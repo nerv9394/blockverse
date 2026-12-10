@@ -42,13 +42,47 @@ function guestUid(): string {
 
 // ---------- output ----------
 
-function out(text: string, cls = ""): void {
+function out(text: string, cls = ""): HTMLParagraphElement {
   const p = document.createElement("p");
   if (cls) p.className = cls;
   p.textContent = text;
   logEl.append(p);
   while (logEl.childElementCount > 400) logEl.firstElementChild!.remove();
   logEl.scrollTop = logEl.scrollHeight;
+  return p;
+}
+
+/** A log line that opens chips when tapped (people in the room). */
+function outTap(text: string, cls: string, onTap: () => void): void {
+  const p = out(text, `${cls} tap`);
+  p.setAttribute("role", "button");
+  p.tabIndex = 0;
+  p.onclick = onTap;
+  p.onkeydown = (e) => { if (e.key === "Enter") onTap(); };
+}
+
+// ---------- status line: name, rank, 時辰, 精氣神 bars ----------
+
+function setBar(id: string, cur: number, max: number): void {
+  const b = $(id);
+  const r = max > 0 ? Math.max(0, Math.min(1, cur / max)) : 0;
+  b.style.width = `${Math.round(r * 100)}%`;
+  b.className = r < 0.3 ? "low" : r < 0.6 ? "mid" : "";
+}
+
+function updateStatus(): void {
+  const p = game?.players.get(ME);
+  const m = p?.martial;
+  const name = p?.character?.name;
+  $("who").replaceChildren(document.createTextNode(name ?? "Blockverse"));
+  if (m) { const r = document.createElement("small"); r.textContent = rankOf(m.exp); $("who").append(r); }
+  $("clock").textContent = game ? formatClock(game.time).replace(/^第\d+日 /, "") : "";
+  $("status").hidden = !m;
+  if (!m) return;
+  setBar("barJing", m.jing.cur, m.jing.max);
+  setBar("barQi", m.qi.cur, m.qi.max);
+  setBar("barShen", m.shen.cur, m.shen.max);
+  $("neili").textContent = `${m.neili}/${m.maxNeili}`;
 }
 
 const me = () => game.players.get(ME)!;
@@ -69,20 +103,17 @@ function showRoom(): void {
   if (v.around) out(v.around, "sys");
   const details = v.scene ? Object.keys(v.scene.details) : [];
   if (details.length) out(`你可以仔細睇睇：${details.join("、")}`, "sys");
-  for (const n of game.npcsAt(p.x, p.y)) out(`  ${npcLabel(n.def)}(${cap(n.def.ids[0])})`, "npc");
+  for (const n of game.npcsAt(p.x, p.y)) outTap(`  ${npcLabel(n.def)}(${cap(n.def.ids[0])})`, "npc", () => npcChips(n.def));
   for (const other of game.players.values()) {
     if (other.id !== ME && other.x === p.x && other.y === p.y && other.character) out(`${other.character.name}企喺度。`, "say");
   }
-  const exits = v.exits.map((d) => DIRS[d].en);
-  out(exits.length ? `    呢度明顯嘅出口係 ${joinList(exits)}。` : "    呢度冇明顯嘅出口。", "exits");
+  const exits = v.exits.map((d) => `${DIRS[d].zh}(${d})`);
+  out(exits.length ? `    出口：${exits.join("、")}` : "    呢度冇明顯嘅出口。", "exits");
   drawMap();
+  updateStatus();
 }
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-
-function joinList(list: string[]): string {
-  return list.length <= 1 ? list.join("") : `${list.slice(0, -1).join("、")} 同 ${list[list.length - 1]}`;
-}
 
 function look(target: string): void {
   const p = me();
@@ -201,7 +232,13 @@ function onEvent(e: SessionEvent): void {
     case "ready": guestReady(); break;
     case "applied": {
       const a = e.action;
-      if (a.type === "tick") { showEvents(e.events); if (game.time % 15 === 0) scheduleSave(); return; }
+      if (a.type === "tick") {
+        showEvents(e.events);
+        updateStatus();
+        if (onMain && stateKey() !== mainKey) showMain();
+        if (game.time % 15 === 0) scheduleSave();
+        return;
+      }
       scheduleSave();
       if (e.mine) {
         if (e.message) out(e.message, "good");
@@ -217,6 +254,7 @@ function onEvent(e: SessionEvent): void {
       break;
     }
     case "fail":
+      updateStatus();
       if (wizard) { out(e.message, "err"); startWizard(); return; }
       out(e.message === "做唔到。" ? "嗰邊過唔到。" : e.message, "err");
       break;
@@ -268,15 +306,31 @@ function run(line: string): void {
     case "emote": session.chat("emote", c.text); break;
     case "error": out(c.message, "err"); break;
   }
-  setChips(mainChips());
+  showMain();
 }
 
 // ---------- tap chips ----------
 
 type Chip = { label: string; cls?: string; onTap: () => void };
 
+let onMain = false;
+let mainKey = "";
+/** Key of what the main chips depend on, to redraw them when it changes on a heartbeat. */
+function stateKey(): string {
+  const p = game?.players.get(ME);
+  const m = p?.martial;
+  return p && m ? `${!!m.fight}|${!!m.busy}|${m.neili >= 20}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}` : "";
+}
+function showMain(): void {
+  updateStatus();
+  setChips(mainChips());
+  onMain = true;
+  mainKey = stateKey();
+}
+
 function setChips(list: Chip[]): void {
-  $("pad").hidden = !!wizard || !game?.players.get(ME)?.character;
+  onMain = false;
+  document.querySelector<HTMLElement>(".nav")!.hidden = !!wizard || !game?.players.get(ME)?.character;
   chipsEl.replaceChildren(...list.map((c) => {
     const b = document.createElement("button");
     b.type = "button";
@@ -288,21 +342,43 @@ function setChips(list: Chip[]): void {
 }
 
 const cmd = (label: string, line: string, cls?: string): Chip => ({ label, cls, onTap: () => run(line) });
-const back: Chip = { label: "返回", cls: "back", onTap: () => setChips(mainChips()) };
+const back: Chip = { label: "返回", cls: "back", onTap: () => showMain() };
 const dirChips = (verb: string, extra = ""): Chip[] =>
   (["n", "s", "e", "w"] as DirId[]).map((d) => cmd(`${DIRS[d].zh}`, `${verb} ${extra}${d}`.replace(/\s+/g, " "), "dir"));
 
 function mainChips(): Chip[] {
-  const here = game?.players.get(ME)?.character ? game.npcsAt(me().x, me().y) : [];
-  const people: Chip[] = here.length ? [{ label: "人物…", onTap: () => setChips([...here.map((n) => ({ label: n.def.name, onTap: () => npcChips(n.def) })), back]) }] : [];
+  const p = game?.players.get(ME);
+  if (!p?.character) return [];
+  const m = p.martial!;
+  // what is here and now comes first: a fight, then the people in the room
+  const now: Chip[] = [];
+  if (m.fight) {
+    if (m.fight.kill) {
+      // a fight to the death cannot just be stopped: walk away (half the time it works)
+      const exits = describeRoom(game.world, p.x, p.y, undefined).exits;
+      if (exits.length) now.push({ label: "逃走", cls: "fight", onTap: () => run(exits[0]) });
+    } else now.push({ label: "停手", cls: "fight", onTap: () => run("halt") });
+    if (m.neili >= 20) now.push({ label: "運氣", cls: "fight", onTap: () => run("exert") });
+  }
+  if (m.busy) now.push({ label: "停止", cls: "fight", onTap: () => run("halt") });
+  for (const n of game.npcsAt(p.x, p.y)) now.push({ label: n.def.name, cls: "person", onTap: () => npcChips(n.def) });
   return [
-    ...people,
+    ...now,
+    { label: "武功…", onTap: martialChips },
+    cmd("背包", "i"), cmd("狀態", "score"),
+    { label: "建造…", onTap: buildChips },
+    cmd("說明", "help"),
+  ];
+}
+
+function buildChips(): void {
+  setChips([
     { label: "掘…", onTap: () => setChips([...dirChips("dig"), back]) },
     { label: "放…", onTap: placeChips },
     { label: "合成…", onTap: craftChips },
-    { label: "武功…", onTap: martialChips },
-    cmd("背包", "i"), cmd("狀態", "score"), cmd("氣血", "hp"), cmd("說明", "help"),
-  ];
+    cmd("配方", "recipes"),
+    back,
+  ]);
 }
 
 function martialChips(): void {
@@ -389,6 +465,7 @@ function newRoll(): number {
 
 function startWizard(): void {
   wizard = { step: "name" };
+  updateStatus();
   out("你嘅意識慢慢清醒過嚟……喺踏入呢個世界之前，請先建立你嘅角色。", "sys");
   out("您的顯示名稱：（最多 8 個字，打好之後撳送出）", "title");
   setChips([]);
@@ -419,7 +496,7 @@ function askRace(): void {
   wizard!.step = "race";
   out("選擇種族：", "title");
   for (const r of C.races.list()) out(`  ${r.name}：${r.hint}`, "sys");
-  cmdEl.placeholder = "撳下面揀種族";
+  cmdEl.placeholder = "撳下面嘅掣揀";
   setChips(C.races.list().map((r) => ({ label: r.name, onTap: () => { wizard!.race = r.id; out(`> ${r.name}`, "echo"); askGender(); } })));
 }
 
@@ -464,7 +541,7 @@ function finishCreation(): void {
   out("打 help 睇指令，或者用下面嘅掣。", "sys");
   save();
   showRoom();
-  setChips(mainChips());
+  showMain();
 }
 
 // ---------- minimap ----------
@@ -473,6 +550,7 @@ let mapOn = true;
 function toggleMap(): void {
   mapOn = !mapOn;
   mapEl.hidden = !mapOn;
+  $("pad").hidden = mapOn;
   $("mapBtn").setAttribute("aria-pressed", String(mapOn));
   try { localStorage.setItem("blockverse.map", mapOn ? "1" : "0"); } catch { /* ignore */ }
   drawMap();
@@ -483,7 +561,7 @@ function drawMap(): void {
   const p = me();
   const cells: HTMLSpanElement[] = [];
   for (let dy = -3; dy <= 3; dy++) {
-    for (let dx = -5; dx <= 5; dx++) {
+    for (let dx = -4; dx <= 4; dx++) {
       const x = p.x + dx, y = p.y + dy;
       const t = C.tiles.get(game.world.get(x, y)) ?? C.tiles.get("grass")!;
       const s = document.createElement("span");
@@ -521,7 +599,7 @@ function openWorld(seed: string): void {
     wizard = null;
     out(`歡迎返嚟，${me().character!.name}。`, "good");
     showRoom();
-    setChips(mainChips());
+    showMain();
   }
 }
 
@@ -601,7 +679,7 @@ function guestReady(): void {
   if (p.character) {
     out(`歡迎返嚟，${p.character.name}。`, "good");
     showRoom();
-    setChips(mainChips());
+    showMain();
     return;
   }
   out("你喺呢個世界未有角色。可以帶你單機世界嘅角色入嚟（要經評定），或者建立新角色。", "sys");
@@ -676,14 +754,19 @@ document.querySelectorAll<HTMLButtonElement>("#pad [data-dir]").forEach((b) => {
 });
 document.querySelector<HTMLButtonElement>("#pad [data-look]")!.onclick = () => run("look");
 
-// tap a map square: take one step towards it
-mapEl.addEventListener("click", (e) => {
+// the map is also the compass: tap a square to step towards it, hold to keep walking, tap yourself to look
+mapEl.addEventListener("pointerdown", (e) => {
   const t = (e.target as HTMLElement).closest<HTMLElement>("span[data-dx]");
   if (!t) return;
+  e.preventDefault();
   const dx = Number(t.dataset.dx), dy = Number(t.dataset.dy);
+  stopWalk();
   if (!dx && !dy) { run("look"); return; }
-  step(Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? "e" : "w") : dy > 0 ? "s" : "n");
+  const dir: DirId = Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? "e" : "w") : dy > 0 ? "s" : "n";
+  step(dir);
+  walkTimer = window.setInterval(() => step(dir), 320);
 });
+for (const ev of ["pointerup", "pointerleave", "pointercancel"]) mapEl.addEventListener(ev, stopWalk);
 
 const ARROWS: Record<string, DirId> = { ArrowUp: "n", ArrowDown: "s", ArrowLeft: "w", ArrowRight: "e" };
 window.addEventListener("keydown", (e) => {
@@ -704,6 +787,7 @@ $<HTMLFormElement>("cmdForm").addEventListener("submit", (e) => {
 });
 $("menuBtn").onclick = openWorlds;
 $("mapBtn").onclick = toggleMap;
+$("status").onclick = () => run("hp");
 document.querySelectorAll<HTMLElement>("[data-close]").forEach((b) => (b.onclick = closeSheet));
 $("worldSheet").addEventListener("click", (e) => { if (e.target === $("worldSheet")) closeSheet(); });
 const randomSeed = () => Math.random().toString(36).slice(2, 8);
@@ -725,6 +809,7 @@ window.setInterval(() => {
 // ---------- start ----------
 try { mapOn = localStorage.getItem("blockverse.map") !== "0"; } catch { /* ignore */ }
 mapEl.hidden = !mapOn;
+$("pad").hidden = mapOn;
 $("mapBtn").setAttribute("aria-pressed", String(mapOn));
 let last: string | null = null;
 try { last = localStorage.getItem("blockverse.last"); } catch { /* ignore */ }

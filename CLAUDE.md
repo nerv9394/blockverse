@@ -109,6 +109,10 @@ Reply to the owner in Cantonese (Traditional Chinese).
   (https://nerv9394.github.io/blockverse/).
 
 ## UI
-Mobile first: text log, tap chips for common commands, a command input, optional small tile map.
+Mobile first (reviewed 2026-12-10 on an iPhone: the log must keep most of the screen). Top: menu, name + rank,
+時辰, map toggle; a thin 精/氣/神 bar line (tap = hp). Middle: the text log; people in a room are tappable lines.
+Bottom: the small map doubles as the compass (tap / hold a square to walk; the pad shows only when the map is
+off) beside at most three rows of chips (fight and people first, then 武功… 背包 狀態 建造… 說明), then the
+command input.
 44px touch targets, 16px inputs. UI and game text in Traditional Chinese (Cantonese wording is fine).
 Commands accept English (ES2/LPMud habits) and Chinese aliases.

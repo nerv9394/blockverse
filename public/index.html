@@ -11,23 +11,31 @@
 <body>
 <div id="app">
   <header class="top">
-    <button id="menuBtn" class="chip" aria-label="世界選單">☰ 世界</button>
-    <span id="worldLabel" class="label"></span>
+    <button id="menuBtn" class="chip icon" aria-label="世界選單">☰</button>
+    <span id="who" class="who"></span>
+    <span id="clock" class="clock"></span>
     <button id="mapBtn" class="chip" aria-pressed="true">地圖</button>
   </header>
-
-  <div id="minimap" class="minimap" aria-label="小地圖"></div>
+  <button id="status" class="status" type="button" aria-label="精氣神，撳一下睇詳細">
+    <span class="stat"><em>精</em><i><b id="barJing"></b></i></span>
+    <span class="stat"><em>氣</em><i><b id="barQi"></b></i></span>
+    <span class="stat"><em>神</em><i><b id="barShen"></b></i></span>
+    <span class="stat neili"><em>內力</em><span id="neili">0</span></span>
+  </button>
 
   <main id="log" class="log" role="log" aria-live="polite"></main>
 
   <section class="controls">
     <div class="deck">
-      <div id="pad" class="pad" role="group" aria-label="行路">
-        <button type="button" data-dir="n" class="n" aria-label="北">北</button>
-        <button type="button" data-dir="w" class="w" aria-label="西">西</button>
-        <button type="button" data-look class="c" aria-label="睇周圍">看</button>
-        <button type="button" data-dir="e" class="e" aria-label="東">東</button>
-        <button type="button" data-dir="s" class="s" aria-label="南">南</button>
+      <div class="nav">
+        <div id="minimap" class="minimap" aria-label="地圖：撳格仔向嗰邊行，撳住一直行，撳中間睇周圍"></div>
+        <div id="pad" class="pad" role="group" aria-label="行路">
+          <button type="button" data-dir="n" class="n" aria-label="北">北</button>
+          <button type="button" data-dir="w" class="w" aria-label="西">西</button>
+          <button type="button" data-look class="c" aria-label="睇周圍">看</button>
+          <button type="button" data-dir="e" class="e" aria-label="東">東</button>
+          <button type="button" data-dir="s" class="s" aria-label="南">南</button>
+        </div>
       </div>
       <div id="chips" class="chips"></div>
     </div>
@@ -40,7 +48,7 @@
 
 <div id="worldSheet" class="sheet" hidden>
   <div class="sheet-card">
-    <div class="sheet-head"><strong>世界</strong><button class="chip" data-close>✕</button></div>
+    <div class="sheet-head"><strong id="worldLabel">世界</strong><button class="chip" data-close>✕</button></div>
     <form id="newWorld" class="new">
       <input id="seedInput" placeholder="輸入 seed，例如 dragon" autocomplete="off" maxlength="40">
       <button type="button" id="randomSeed" class="chip" aria-label="隨機 seed">🎲</button>

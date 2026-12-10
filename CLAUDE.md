@@ -12,7 +12,8 @@ Reply to the owner in Cantonese (Traditional Chinese).
   2. 劍仙篇 (main xianxia): 還珠樓主《蜀山劍俠傳》 (author d. 1961).
   3. 神魔篇 (high realms, 渡劫飛升): 《封神演義》《西遊記》.
   《山海經》 supplies beasts and wild places throughout (seed world spawns).
-- 《運天月影》 (owner's own novel, private repo nerv9394/yuntianyueying, author Terry) is a secondary part, not
+- 《運天月影》 (owner's own novel, private repo nerv9394/yuntianyueying; author Terry, who is also "Luco" in its
+  notes, i.e. the owner) is a secondary part, not
   the main line: add it later as its own region/arc, following its `GLOSSARY.md` when used. Ask the owner before
   putting its unpublished plot into this public repo.
 - Never use Jin Yong material or 侠客行/XKX code or text. XKX is the model for mechanics and feel only.

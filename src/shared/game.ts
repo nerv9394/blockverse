@@ -2,6 +2,8 @@
 // so the same code can later run on a host and receive actions over the network.
 import { DUG_TILE, ITEMS, RECIPES, TILES } from "./content.js";
 import { World, key } from "./world.js";
+import { checkDesc, checkName, rollAttributes, RACES, GENDERS, type Character } from "./character.js";
+import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
 
 export type Dir = "n" | "s" | "e" | "w";
 
@@ -9,7 +11,10 @@ export type Action =
   | { type: "move"; player: string; dir: Dir }
   | { type: "dig"; player: string; x: number; y: number }
   | { type: "place"; player: string; x: number; y: number; item: string }
-  | { type: "craft"; player: string; recipe: string };
+  | { type: "craft"; player: string; recipe: string }
+  | { type: "create"; player: string; name: string; race: string; gender: string; roll: number; desc?: string }
+  | { type: "describe"; player: string; text: string }
+  | { type: "scene"; player: string; field: "name" | "desc" | "detail" | "undetail"; text: string; key?: string };
 
 export interface Player {
   id: string;
@@ -17,6 +22,8 @@ export interface Player {
   x: number;
   y: number;
   inventory: Record<string, number>;
+  /** Missing until the player finishes character creation. */
+  character?: Character;
 }
 
 export interface Result {
@@ -30,15 +37,18 @@ const DELTA: Record<Dir, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0],
 export const isWalkable = (tile: string) => TILES[tile]?.walkable ?? false;
 
 export interface SaveData {
-  version: 1;
+  version: 1 | 2;
   seed: string;
   edits: [string, string][];
   players: Player[];
+  scenes?: [string, Scene][];
 }
 
 export class Game {
   readonly world: World;
   readonly players = new Map<string, Player>();
+  /** Player-built rooms, by tile key. */
+  readonly scenes = new Map<string, Scene>();
   /** Hits so far on tiles being dug; not saved. */
   private damage = new Map<string, number>();
 
@@ -63,7 +73,55 @@ export class Game {
   apply(a: Action): Result {
     const p = this.players.get(a.player);
     if (!p) return { ok: false, message: "未知玩家" };
+    if (!p.character && a.type !== "create") return { ok: false, message: "請先建立角色" };
     switch (a.type) {
+      case "create": {
+        if (p.character) return { ok: false, message: "角色已經建立咗" };
+        const err = checkName(a.name) ?? (a.desc ? checkDesc(a.desc) : null);
+        if (err) return { ok: false, message: err };
+        if (!RACES.some((r) => r.id === a.race)) return { ok: false, message: "冇呢個種族" };
+        const gender = GENDERS.find((g) => g.id === a.gender);
+        if (!gender) return { ok: false, message: "冇呢個性別" };
+        for (const other of this.players.values()) {
+          if (other.character?.name === a.name.trim()) return { ok: false, message: "呢個名已經有人用" };
+        }
+        p.character = {
+          name: a.name.trim(), race: a.race, gender: gender.id,
+          attrs: rollAttributes(a.roll >>> 0, a.race), desc: a.desc?.trim() ?? "",
+        };
+        p.name = p.character.name;
+        return { ok: true, message: `歡迎你，${p.character.name}。` };
+      }
+      case "describe": {
+        const err = checkDesc(a.text);
+        if (err) return { ok: false, message: err };
+        p.character!.desc = a.text.trim();
+        return { ok: true, message: "Ok。" };
+      }
+      case "scene": {
+        const k = key(p.x, p.y);
+        if (!SCENE_TILES.includes(this.world.get(p.x, p.y))) {
+          return { ok: false, message: "要企喺自己鋪嘅木地板上面先可以起場景。" };
+        }
+        const scene = this.scenes.get(k) ?? { owner: p.id, name: "", desc: "", details: {} };
+        if (scene.owner !== p.id) return { ok: false, message: "呢度唔係你嘅地方。" };
+        if (a.field === "undetail") {
+          if (!a.key || !(a.key in scene.details)) return { ok: false, message: "冇呢樣細節。" };
+          delete scene.details[a.key];
+        } else {
+          const err = checkSceneText(a.field, a.text) ?? (a.field === "detail" && !a.key?.trim() ? "要講明係咩細節。" : null);
+          if (err) return { ok: false, message: err };
+          if (a.field === "detail") {
+            const dk = a.key!.trim();
+            if (!(dk in scene.details) && Object.keys(scene.details).length >= DETAILS_MAX) {
+              return { ok: false, message: `每個場景最多 ${DETAILS_MAX} 樣細節。` };
+            }
+            scene.details[dk] = a.text.trim();
+          } else scene[a.field] = a.text.trim();
+        }
+        this.scenes.set(k, scene);
+        return { ok: true, message: "Ok。" };
+      }
       case "move": {
         const [dx, dy] = DELTA[a.dir];
         const nx = p.x + dx, ny = p.y + dy;
@@ -78,12 +136,14 @@ export class Game {
         if (!tile || !tile.drop) return { ok: false, message: `${tile?.name ?? "呢格"}掘唔到` };
         const k = key(a.x, a.y);
         const hits = (this.damage.get(k) ?? 0) + 1;
-        if (hits < tile.hardness) {
+        const need = Math.max(1, tile.hardness - (p.character!.attrs.str >= 17 ? 1 : 0));
+        if (hits < need) {
           this.damage.set(k, hits);
-          return { ok: true, message: `${tile.name} ${hits}/${tile.hardness}` };
+          return { ok: true, message: `你用力掘${tile.name}……（${hits}/${need}）` };
         }
         this.damage.delete(k);
         this.world.set(a.x, a.y, DUG_TILE);
+        this.scenes.delete(k);
         p.inventory[tile.drop] = (p.inventory[tile.drop] ?? 0) + 1;
         return { ok: true, message: `+1 ${ITEMS[tile.drop]?.name ?? tile.drop}` };
       }
@@ -96,6 +156,7 @@ export class Game {
         if (!isWalkable(here)) return { ok: false, message: "呢格有嘢" };
         if (this.playerAt(a.x, a.y)) return { ok: false, message: "有人企喺度" };
         this.world.set(a.x, a.y, item.places);
+        this.scenes.delete(key(a.x, a.y));
         take(p, a.item, 1);
         return { ok: true };
       }
@@ -114,17 +175,19 @@ export class Game {
 
   save(): SaveData {
     return {
-      version: 1,
+      version: 2,
       seed: this.world.seedText,
       edits: [...this.world.edits.entries()],
-      players: [...this.players.values()].map((p) => ({ ...p, inventory: { ...p.inventory } })),
+      players: [...this.players.values()].map((p) => structuredClone(p)),
+      scenes: [...this.scenes.entries()].map(([k, sc]) => [k, structuredClone(sc)]),
     };
   }
 
   static load(data: SaveData): Game {
     const g = new Game(data.seed);
     for (const [k, t] of data.edits) if (TILES[t]) g.world.edits.set(k, t);
-    for (const p of data.players) g.players.set(p.id, { ...p, inventory: { ...p.inventory } });
+    for (const p of data.players) g.players.set(p.id, structuredClone(p));
+    for (const [k, sc] of data.scenes ?? []) g.scenes.set(k, structuredClone(sc));
     return g;
   }
 }

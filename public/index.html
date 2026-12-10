@@ -2,58 +2,42 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#1d2a1a">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14110d">
 <title>Blockverse</title>
-<meta name="claude:search" content="A 2D tile sandbox game in the spirit of Minecraft, drawn as coloured character tiles. Players type a seed to generate a world, walk with an on-screen d-pad, dig trees, stone and ore, craft planks, bricks and glass, and place blocks. Several worlds can be kept, each saved in the browser."><link rel="stylesheet" href="style.css">
+<meta name="claude:search" content="A text MUD in the style of Chinese wuxia MUDs such as Eastern Stories 2, with a sandbox world. Players create a character, read room descriptions, type or tap commands to walk, dig, craft, place blocks and build named rooms of their own. A small tile map sits above a scrolling text log, with command buttons for phones.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="app">
   <header class="top">
     <button id="menuBtn" class="chip" aria-label="世界選單">☰ 世界</button>
     <span id="worldLabel" class="label"></span>
-    <span id="coords" class="label"></span>
+    <button id="mapBtn" class="chip" aria-pressed="true">地圖</button>
   </header>
 
-  <main class="stage">
-    <canvas id="map" aria-label="世界地圖"></canvas>
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  </main>
+  <div id="minimap" class="minimap" aria-label="小地圖"></div>
+
+  <main id="log" class="log" role="log" aria-live="polite"></main>
 
   <section class="controls">
-    <div class="bar">
-      <div class="modes" role="group" aria-label="動作">
-        <button id="modeDig" class="mode on">⛏ 掘</button>
-        <button id="modePlace" class="mode">▣ 放</button>
-      </div>
-      <button id="craftBtn" class="chip">⚒ 合成</button>
-    </div>
-    <div id="hotbar" class="hotbar" aria-label="物品欄"></div>
-    <div class="dpad" aria-label="方向">
-      <button data-dir="n" class="d n" aria-label="上">▲</button>
-      <button data-dir="w" class="d w" aria-label="左">◀</button>
-      <button data-dir="e" class="d e" aria-label="右">▶</button>
-      <button data-dir="s" class="d s" aria-label="下">▼</button>
-    </div>
+    <div id="chips" class="chips"></div>
+    <form id="cmdForm" class="cmd">
+      <input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="輸入指令，例如 look、dig e、help">
+      <button class="chip primary" type="submit">送出</button>
+    </form>
   </section>
-</div>
-
-<div id="craftSheet" class="sheet" hidden>
-  <div class="sheet-card">
-    <div class="sheet-head"><strong>合成</strong><button class="chip close" data-close>✕</button></div>
-    <div id="recipes" class="list"></div>
-  </div>
 </div>
 
 <div id="worldSheet" class="sheet" hidden>
   <div class="sheet-card">
-    <div class="sheet-head"><strong>世界</strong><button class="chip close" data-close>✕</button></div>
+    <div class="sheet-head"><strong>世界</strong><button class="chip" data-close>✕</button></div>
     <form id="newWorld" class="new">
-      <input id="seedInput" name="seed" placeholder="輸入 seed，例如 dragon" autocomplete="off" maxlength="40">
-      <button type="button" id="randomSeed" class="chip">🎲</button>
-      <button type="submit" class="chip primary">建立 / 進入</button>
+      <input id="seedInput" placeholder="輸入 seed，例如 dragon" autocomplete="off" maxlength="40">
+      <button type="button" id="randomSeed" class="chip" aria-label="隨機 seed">🎲</button>
+      <button type="submit" class="chip primary">進入</button>
     </form>
-    <p class="hint">同一個 seed 一定生成同一個世界。</p>
+    <p class="hint">同一個 seed 一定生成同一個世界。每個世界有自己嘅角色同進度。</p>
     <div id="worldList" class="list"></div>
   </div>
 </div>

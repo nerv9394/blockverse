@@ -4,6 +4,14 @@ import assert from "node:assert/strict";
 import { Game } from "../dist/shared/game.js";
 import { generateTile } from "../dist/shared/world.js";
 import { seedFromText } from "../dist/shared/noise.js";
+import { parse } from "../dist/shared/commands.js";
+import { describeRoom } from "../dist/shared/rooms.js";
+
+function newPlayer(g, id = "p", name = "阿明") {
+  const p = g.addPlayer(id, name);
+  assert.equal(g.apply({ type: "create", player: id, name, race: "human", gender: "male", roll: 42 }).ok, true);
+  return p;
+}
 
 test("same seed gives the same world", () => {
   const a = seedFromText("dragon"), b = seedFromText("dragon"), c = seedFromText("tiger");
@@ -40,7 +48,8 @@ function nextTo(game, tileId) {
 
 test("dig a tree, craft planks, place them, save and load", () => {
   const g = new Game("hello");
-  g.addPlayer("p", "P");
+  newPlayer(g);
+  g.players.get("p").character.attrs.str = 13; // two hits for a tree
   const t = nextTo(g, "tree");
   assert.equal(g.apply({ type: "dig", player: "p", ...t }).ok, true); // hit 1 of 2
   assert.equal(g.world.get(t.x, t.y), "tree");
@@ -63,7 +72,56 @@ test("dig a tree, craft planks, place them, save and load", () => {
 
 test("cannot act out of reach or place without items", () => {
   const g = new Game("hello");
-  const p = g.addPlayer("p", "P");
+  const p = newPlayer(g);
   assert.equal(g.apply({ type: "dig", player: "p", x: p.x + 5, y: p.y }).ok, false);
   assert.equal(g.apply({ type: "place", player: "p", x: p.x + 1, y: p.y, item: "planks" }).ok, false);
+});
+
+test("no actions before a character exists; names are checked", () => {
+  const g = new Game("hello");
+  const p = g.addPlayer("p", "P");
+  assert.equal(g.apply({ type: "move", player: "p", dir: "n" }).ok, false);
+  assert.equal(g.apply({ type: "create", player: "p", name: "我", race: "human", gender: "male", roll: 1 }).ok, false);
+  assert.equal(g.apply({ type: "create", player: "p", name: "阿明", race: "dragon", gender: "male", roll: 1 }).ok, false);
+  assert.equal(g.apply({ type: "create", player: "p", name: "阿明", race: "hill", gender: "female", roll: 1 }).ok, true);
+  const a = p.character.attrs;
+  for (const v of Object.values(a)) assert.ok(v >= 11 && v <= 20);
+  g.addPlayer("q", "Q");
+  assert.equal(g.apply({ type: "create", player: "q", name: "阿明", race: "human", gender: "male", roll: 2 }).ok, false);
+});
+
+test("build a named scene on your own floor, others cannot edit it", () => {
+  const g = new Game("hello");
+  const p = newPlayer(g);
+  newPlayer(g, "q", "阿強");
+  assert.equal(g.apply({ type: "scene", player: "p", field: "name", text: "小屋" }).ok, false); // not on floor
+  p.inventory.floor = 1;
+  const spot = { x: p.x + 1, y: p.y };
+  g.world.set(spot.x, spot.y, "grass");
+  assert.equal(g.apply({ type: "place", player: "p", item: "floor", ...spot }).ok, true);
+  p.x = spot.x;
+  assert.equal(g.apply({ type: "scene", player: "p", field: "name", text: "阿明的木屋" }).ok, true);
+  assert.equal(g.apply({ type: "scene", player: "p", field: "detail", key: "匾額", text: "寫住「有朋自遠方來」。" }).ok, true);
+  const q = g.players.get("q"); q.x = p.x; q.y = p.y;
+  assert.equal(g.apply({ type: "scene", player: "q", field: "name", text: "我的屋" }).ok, false);
+  const view = describeRoom(g.world.seed, p.x, p.y, (x, y) => g.world.get(x, y), g.scenes.get(`${p.x},${p.y}`));
+  assert.equal(view.title, "阿明的木屋");
+  const g2 = Game.load(JSON.parse(JSON.stringify(g.save())));
+  assert.equal(g2.scenes.get(`${p.x},${p.y}`).details["匾額"], "寫住「有朋自遠方來」。");
+});
+
+test("v1 saves still load", () => {
+  const g = Game.load({ version: 1, seed: "old", edits: [["0,0", "planks"]], players: [{ id: "p", name: "P", x: 1, y: 1, inventory: { wood: 2 } }] });
+  assert.equal(g.world.get(0, 0), "planks");
+  assert.equal(g.players.get("p").character, undefined);
+});
+
+test("commands parse into actions", () => {
+  const at = { x: 5, y: 5 };
+  assert.deepEqual(parse("dig e", "p", at), { kind: "action", action: { type: "dig", player: "p", x: 6, y: 5 } });
+  assert.deepEqual(parse("放 木板 北", "p", at), { kind: "action", action: { type: "place", player: "p", item: "planks", x: 5, y: 4 } });
+  assert.equal(parse("craft 木板", "p", at).action.recipe, "planks");
+  assert.equal(parse("north", "p", at).action.dir, "n");
+  assert.equal(parse("look 匾額", "p", at).target, "匾額");
+  assert.equal(parse("xyz", "p", at).kind, "error");
 });

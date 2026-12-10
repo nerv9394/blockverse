@@ -1,0 +1,127 @@
+// Turns typed MUD commands into Actions (which change the game) or views (which only read it).
+// English commands follow ES2/LPMud habits; Chinese aliases are accepted too.
+import { ITEMS, RECIPES } from "./content.js";
+import type { Action } from "./game.js";
+import { DIRS, type DirId } from "./rooms.js";
+
+export type Parsed =
+  | { kind: "action"; action: Action }
+  | { kind: "look"; target?: string }
+  | { kind: "inventory" }
+  | { kind: "score" }
+  | { kind: "recipes" }
+  | { kind: "help" }
+  | { kind: "map" }
+  | { kind: "worlds" }
+  | { kind: "say"; text: string }
+  | { kind: "emote"; text: string }
+  | { kind: "error"; message: string };
+
+const DIR_WORDS: Record<string, DirId> = {
+  n: "n", north: "n", 北: "n",
+  s: "s", south: "s", 南: "s",
+  e: "e", east: "e", 東: "e", 东: "e",
+  w: "w", west: "w", 西: "w",
+};
+
+export function parseDir(word: string | undefined): DirId | null {
+  return word ? DIR_WORDS[word.toLowerCase()] ?? null : null;
+}
+
+/** Find an item by id or Chinese name. */
+export function findItem(word: string): string | null {
+  const w = word.trim();
+  if (ITEMS[w]) return w;
+  return Object.values(ITEMS).find((i) => i.name === w)?.id ?? null;
+}
+
+export const HELP = `常用指令（括號入面係中文寫法）：
+  n s e w（北 南 東 西）  行去嗰個方向
+  look / l（看） [目標]    睇周圍，或者睇人、細節
+  dig <方向>（掘）        掘隔籬格，例如 dig e
+  place <物品> <方向>（放） 例如 place 木板 n
+  craft <物品>（合成）     例如 craft 木板
+  recipes（配方）          睇合成配方
+  i / inventory（背包）    睇身上有咩
+  score / sc（狀態）       睇角色資料
+  describe <描述>         寫自己嘅外觀
+  say <說話> 或者 '說話     講嘢
+  emote <動作> 或者 :動作   做動作
+起場景（要企喺自己鋪嘅木地板上面）：
+  roomname <名>          改場景名
+  roomdesc <描述>         寫場景描述
+  detail <細節> <描述>     加細節，人哋可以 look <細節>
+  undetail <細節>          刪除細節
+其他：map（地圖）開關小地圖、world（世界）切換世界、help（說明）`;
+
+export function parse(input: string, player: string, at: { x: number; y: number }): Parsed {
+  const offset = (d: DirId) => ({ x: at.x + DIRS[d].dx, y: at.y + DIRS[d].dy });
+  const line = input.trim();
+  if (!line) return { kind: "look" };
+  if (line.startsWith("'")) return { kind: "say", text: line.slice(1).trim() };
+  if (line.startsWith(":")) return { kind: "emote", text: line.slice(1).trim() };
+  const space = line.search(/\s/);
+  const verb = (space < 0 ? line : line.slice(0, space)).toLowerCase();
+  const rest = space < 0 ? "" : line.slice(space + 1).trim();
+  const args = rest.split(/\s+/).filter(Boolean);
+
+  const dir = parseDir(verb);
+  if (dir) return { kind: "action", action: { type: "move", player, dir } };
+
+  switch (verb) {
+    case "go": case "走": {
+      const d = parseDir(args[0]);
+      return d ? { kind: "action", action: { type: "move", player, dir: d } } : { kind: "error", message: "去邊個方向？例如 go north" };
+    }
+    case "look": case "l": case "看":
+      return { kind: "look", target: rest || undefined };
+    case "i": case "inv": case "inventory": case "背包":
+      return { kind: "inventory" };
+    case "score": case "sc": case "狀態":
+      return { kind: "score" };
+    case "recipes": case "配方":
+      return { kind: "recipes" };
+    case "help": case "?": case "說明":
+      return { kind: "help" };
+    case "map": case "地圖":
+      return { kind: "map" };
+    case "world": case "worlds": case "世界":
+      return { kind: "worlds" };
+    case "say": case "說":
+      return rest ? { kind: "say", text: rest } : { kind: "error", message: "你想講咩？" };
+    case "emote": case "動作":
+      return rest ? { kind: "emote", text: rest } : { kind: "error", message: "你想做咩動作？" };
+    case "dig": case "掘": {
+      const d = parseDir(args[0]);
+      if (!d) return { kind: "error", message: "掘邊個方向？例如 dig e" };
+      return { kind: "action", action: { type: "dig", player, ...offset(d) } };
+    }
+    case "place": case "放": {
+      const d = parseDir(args[args.length - 1]);
+      const name = args.slice(0, -1).join(" ");
+      const item = name ? findItem(name) : null;
+      if (!d || !item) return { kind: "error", message: "用法：place <物品> <方向>，例如 place 木板 n" };
+      return { kind: "action", action: { type: "place", player, item, ...offset(d) } };
+    }
+    case "craft": case "合成": {
+      const item = findItem(rest);
+      const recipe = RECIPES.find((r) => r.output.item === item);
+      if (!recipe) return { kind: "error", message: "合成咩？打 recipes 睇配方。" };
+      return { kind: "action", action: { type: "craft", player, recipe: recipe.id } };
+    }
+    case "describe": case "描述":
+      return rest ? { kind: "action", action: { type: "describe", player, text: rest.replace(/\\n/g, "\n") } }
+        : { kind: "error", message: "用法：describe <描述>" };
+    case "roomname":
+      return { kind: "action", action: { type: "scene", player, field: "name", text: rest } };
+    case "roomdesc":
+      return { kind: "action", action: { type: "scene", player, field: "desc", text: rest.replace(/\\n/g, "\n") } };
+    case "detail": {
+      const [k, ...t] = args;
+      return { kind: "action", action: { type: "scene", player, field: "detail", key: k, text: t.join(" ") } };
+    }
+    case "undetail":
+      return { kind: "action", action: { type: "scene", player, field: "undetail", key: args[0], text: "" } };
+  }
+  return { kind: "error", message: `冇「${verb}」呢個指令，打 help 睇說明。` };
+}

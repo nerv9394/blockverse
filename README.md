@@ -1,13 +1,17 @@
 # Blockverse
 
-2D 格仔沙盒遊戲：輸入 seed 生成世界，掘、放方塊、合成。
+文字武俠 MUD，加上用 seed 生成嘅沙盒世界：建立角色、睇房間描述、掘、合成、放方塊，仲可以起自己嘅場景。
+
+試玩：https://nerv9394.github.io/blockverse/
 
 ## 玩法
-- 方向掣（或者鍵盤方向鍵 / WASD）行路，撳遠處都會向嗰邊行一步。
-- 「掘」模式：撳框入面嘅樹、石、礦，硬嘅要撳多幾下。
-- 「放」模式：喺物品欄揀方塊，撳框入面嘅空地放低。
-- 「合成」：木頭 → 木板 → 木地板；石頭 → 石磚；沙 + 鐵 → 玻璃。
-- 「世界」：用唔同 seed 開新世界，同一個 seed 一定生成同一個世界，進度自動儲存喺瀏覽器。
+- 第一次入世界會建立角色：名稱、種族、性別、天賦（可以重擲）、外觀描述。
+- 打指令或者撳下面嘅掣。打 `help` 睇全部指令，例如：
+  - `n` `s` `e` `w`（北 南 東 西）行路，`look` 睇周圍，`look 阿明` 睇人
+  - `dig e` 掘東面，`craft 木板` 合成，`place 木板 n` 放方塊
+  - `i` 背包、`score` 狀態、`describe` 寫自己外觀
+- 起場景：鋪好木地板，企喺上面打 `roomname`、`roomdesc`、`detail` 寫名、描述同細節。
+- 「世界」可以用唔同 seed 開新世界，同一個 seed 一定生成同一個世界，進度儲存喺瀏覽器。
 
 ## 開發
 ```
@@ -15,7 +19,11 @@ npm install
 npm test        # build + 測試
 npm run serve   # http://localhost:8080
 ```
-架構同規則見 `CLAUDE.md`。
+架構、路線圖同規則見 `CLAUDE.md`。
+
+## 鳴謝
+介面同角色創建流程參考咗《東方故事2》（ES2）mudlib 嘅設計，ES2 由 Annihilator 開發，以 MIT 授權發佈：
+https://github.com/taedlar/es2_mudlib 。Blockverse 冇使用 ES2 嘅程式碼或者文字。
 
 ## License
 [PolyForm Noncommercial 1.0.0](LICENSE.md)：可以自由玩、學習、改同分享，但只限非商業用途。商業用途要先得到作者書面同意。

@@ -22,7 +22,7 @@ export function loadWorld(seed: string): SaveData | null {
   try {
     const raw = localStorage.getItem(worldKey(seed));
     const data = raw ? (JSON.parse(raw) as SaveData) : null;
-    return data && data.version === 1 ? data : null;
+    return data && (data.version === 1 || data.version === 2) ? data : null;
   } catch {
     return null;
   }

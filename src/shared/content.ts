@@ -13,6 +13,8 @@ import { PLACES } from "./data/places.js";
 import { ROOM_TEXTS } from "./data/roomtext.js";
 import { SHICHEN } from "./data/clock.js";
 import { VERBS } from "./data/verbs.js";
+import { QUESTS } from "./data/quests.js";
+import type { QuestDef } from "./quests.js";
 import type { VerbDef } from "./commands.js";
 import { TILES } from "./data/tiles.js";
 import { ITEMS } from "./data/items.js";
@@ -78,6 +80,8 @@ export const C = {
   shichen: new Registry<ShichenDef>("shichen", SHICHEN),
   /** Command words: each record is a command and every way of saying it. */
   verbs: new Registry<VerbDef>("verbs", VERBS),
+  /** Errands people give. */
+  quests: new Registry<QuestDef>("quests", QUESTS),
 };
 
 /** Every reference between records that points at nothing (empty when the content is sound). */
@@ -91,6 +95,15 @@ export function checkContent(): string[] {
   for (const t of C.roomtexts.list()) need(C.tiles.has(t.id) && t.names.length > 0 && t.descs.length > 0, `roomtext ${t.id}`);
   need(C.shichen.size === 12, "shichen: need exactly 12");
   bad.push(...checkPlaces((id) => C.tiles.has(id)));
+  for (const q of C.quests.list()) {
+    need(C.npcs.has(q.giver), `quest ${q.id}: giver ${q.giver}`);
+    if (q.needs) need(C.quests.has(q.needs), `quest ${q.id}: needs ${q.needs}`);
+    const g = q.goal;
+    if ("kill" in g) need(C.npcs.has(g.kill.npc), `quest ${q.id}: kill ${g.kill.npc}`);
+    if ("bring" in g) need(C.items.has(g.bring.item), `quest ${q.id}: bring ${g.bring.item}`);
+    if ("visit" in g) need(C.places.list().some((p) => !!p.rooms[g.visit.room]), `quest ${q.id}: visit ${g.visit.room}`);
+    if (q.reward.item) need(C.items.has(q.reward.item.id), `quest ${q.id}: reward ${q.reward.item.id}`);
+  }
   for (const r of C.recipes.list()) {
     for (const id of Object.keys(r.inputs)) need(C.items.has(id), `recipe ${r.id}: input ${id}`);
     need(C.items.has(r.output.item), `recipe ${r.id}: output ${r.output.item}`);

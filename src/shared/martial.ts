@@ -1,6 +1,7 @@
 // 武者 stats in the style of XKX / ES2: 精 氣 神 pools, 內力, experience and rank.
 // Pure data and functions; Game.apply calls these.
 import type { Attributes } from "./character.js";
+import type { QuestLog } from "./quests.js";
 
 /** A pool like XKX's qi / eff_qi / max_qi: cur ≤ eff ≤ max. eff below max means injured. */
 export interface Pool { cur: number; eff: number; max: number }
@@ -36,6 +37,8 @@ export interface Martial {
   faint?: number;
   wield?: string;
   wear?: string;
+  /** Errands (v0.5+; missing on older characters). */
+  quests?: QuestLog;
 }
 
 export const RANKS: [number, string][] = [

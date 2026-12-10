@@ -54,7 +54,9 @@ Reply to the owner in Cantonese (Traditional Chinese).
    weapon in hand. World generation 4 adds the first sect grounds as places: 官道 east from 青石鎮 to 茉花村
    (丁兆蘭 master, 丁兆蕙; fish and tea), a plank walk over the 蘆葦蕩, and 陷空島 盧家莊 (盧方 and 白玉堂
    masters; 蔣平, 韓彰, 徐慶). NPCs of a place use `home: { room }` and are absent from worlds without it.
-   Still open from steps 3–6: quests, weather, channels.
+   Quests (`quests.ts`, `data/quests.ts`, `C.quests`): one errand at a time from an NPC (`quest <npc>` or ask about
+   任務), goals kill / bring / visit, `report` for rewards, `giveup`; `needs`, `minExp`, `repeat`; errands whose NPC
+   or room a world lacks are not offered there. Still open from steps 3–6: weather, channels.
 2b. v0.4 Starting town 青石鎮 (`town.ts`, world generation 2, protected, spawn on the square; gen-1 worlds keep
    no town), `retire` to abandon a character, compass pad / map-tap / arrow-key walking. (done)
 3. XKX core: 精/氣/神 and 內力, 打坐/吐納, combat, death/recovery.
@@ -84,7 +86,7 @@ Reply to the owner in Cantonese (Traditional Chinese).
 - Only tiles players changed are saved (`World.edits`); scenes are saved by tile key.
 - All content is records in registries (owner's wish, 2026-12-10: every kind of data handled the same way,
   addable and removable, nothing hard-coded). `content.ts` holds `C` = { tiles, items, recipes, races, genders,
-  skills, npcs, topics, places, roomtexts, shichen }, each a `Registry` (`registry.ts`: add / remove / get / list / find), filled from
+  skills, npcs, topics, places, roomtexts, shichen, verbs, quests }, each a `Registry` (`registry.ts`: add / remove / get / list / find), filled from
   `src/shared/data/*.ts` (plain records). Rules read record fields and never name a record id in code (look a
   thing up by a field, e.g. the basic skill whose `weapon` matches). `checkContent()` lists broken references
   and must stay empty (tested). A world records what it needs from content in its save (e.g. NPC states), and a

@@ -147,6 +147,15 @@ function inventory(): void {
     + `\n  錢：${formatMoney(m.money)}`, "box");
 }
 
+function questView(): void {
+  const log = me().martial!.quests;
+  const q = log?.active ? C.quests.get(log.active.id) : undefined;
+  const done = Object.entries(log?.done ?? {}).map(([id, n]) => `${C.quests.get(id)?.name ?? id}${n > 1 ? ` ×${n}` : ""}`);
+  out((q ? `手上任務：「${q.name}」（${C.npcs.get(q.giver)?.name ?? ""}）\n  ${game.goalOf(q, log!.active!.progress)}`
+    : "你手上冇任務。搵人問吓「任務」，例如：問王教頭任務。")
+    + (done.length ? `\n做過：${done.join("、")}` : ""), "box");
+}
+
 function shopList(): void {
   const here = game.npcsAt(me().x, me().y).filter((n) => n.def.sells?.length || n.def.buys || n.def.bank);
   if (!here.length) { out("呢度冇人做買賣。", "err"); return; }
@@ -387,6 +396,7 @@ function run(input: string): void {
     case "hp": hp(); break;
     case "skills": skillsView(c.target); break;
     case "list": shopList(); break;
+    case "quest": questView(); break;
     case "time": out(`而家係${formatClock(game.time)}。${skyLine(game.time)}`, "sys"); break;
     case "recipes": recipes(); break;
     case "help": out(HELP, "box"); break;
@@ -452,6 +462,7 @@ function mainChips(): Chip[] {
   }
   if (m.busy) now.push({ label: "停止", cls: "fight", onTap: () => run("halt") });
   for (const n of game.npcsAt(p.x, p.y)) now.push({ label: n.def.name, cls: "person", onTap: () => npcChips(n.def) });
+  if (m.quests?.active) now.push(cmd("任務", "quest"));
   return [
     ...now,
     { label: "武功…", onTap: martialChips },
@@ -517,8 +528,15 @@ function npcChips(n: NpcDef): void {
   }
   if (n.bank) trade.push({ label: "全部存入", onTap: keep("deposit all") }, { label: "全部取出", onTap: keep("withdraw all") });
   const fightChips: Chip[] = n.beast ? [cmd("殺", `kill ${n.name}`, "back")] : [cmd("比試", `fight ${n.name}`), cmd("殺", `kill ${n.name}`, "back")];
+  const quests: Chip[] = [];
+  if (!n.beast && C.quests.find((q) => q.giver === n.id)) {
+    const active = m.quests?.active ? C.quests.get(m.quests.active.id) : undefined;
+    if (active?.giver === n.id) quests.push({ label: "交差", cls: "primary", onTap: keep(`report ${n.name}`) });
+    else if (!active) quests.push({ label: "攞任務", onTap: keep(`quest ${n.name}`) });
+  }
   setChips([
     cmd("睇", `look ${n.name}`),
+    ...quests,
     ...trade,
     ...teach,
     ...fightChips,

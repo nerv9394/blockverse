@@ -7,7 +7,9 @@ import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js
 import { MEDITATE_MIN, canRaise, effLevel, formatMoney, meditateStep, newMartial, recover, type Martial } from "./martial.js";
 import { clockAt, shichenNews } from "./time.js";
 import { npcAnswer, npcMatches, npcTopics, type NpcDef } from "./npcs.js";
-import { findRoom, findTile, gateSpot, respawnSpot, spawnSpot } from "./places.js";
+import { findRoom, findTile, gateSpot, placeAt, respawnSpot, spawnSpot } from "./places.js";
+import { goalText, type QuestDef } from "./quests.js";
+import { QUEST_WORDS } from "./data/quests.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, improve, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
 import { phrase, potCap, strike, type Fighter } from "./combat.js";
@@ -61,7 +63,11 @@ export type Action =
   | { type: "wear"; player: string; item: string }
   | { type: "unwield"; player: string }
   | { type: "remove"; player: string }
-  | { type: "eat"; player: string; item: string };
+  | { type: "eat"; player: string; item: string }
+  /** Ask someone for an errand; report back to them; give up the errand in hand. */
+  | { type: "quest"; player: string; target: string }
+  | { type: "report"; player: string; target?: string }
+  | { type: "giveup"; player: string };
 
 /** One applied action and when it happened (ms, from the client clock). */
 export interface JournalEntry { a: Action; t: number }
@@ -613,6 +619,43 @@ export class Game {
         this.room(p, `${p.name}${f.heal ? "敷咗啲" : "食咗啲"}${item.name}。`);
         return { ok: true, message: f.heal ? `你將${item.name}敷喺傷口上，覺得好返好多。` : `你食咗${item.name}，精神返晒嚟。` };
       }
+      case "quest": {
+        const n = this.findNpc(p, a.target);
+        if (!n) return { ok: false, message: "呢度冇呢個人。" };
+        return this.offerQuest(p, n.def);
+      }
+      case "report": {
+        const log = m!.quests;
+        const q = log?.active ? C.quests.get(log.active.id) : undefined;
+        if (!log?.active || !q) { if (log) delete log.active; return { ok: false, message: "你手上冇任務。" }; }
+        const giver = this.npcsAt(p.x, p.y).find((n) => n.def.id === q.giver && (!a.target || npcMatches(n.def, a.target) || n.def.name.includes(a.target)));
+        if (!giver) return { ok: false, message: `要搵${C.npcs.get(q.giver)?.name ?? "交任務嘅人"}交差。` };
+        const g = q.goal;
+        if ("kill" in g && log.active.progress < g.kill.count) return { ok: false, message: say(giver.def, `「仲未搞掂喎：${this.goalOf(q, log.active.progress)}。」`) };
+        if ("visit" in g && log.active.progress < 1) return { ok: false, message: say(giver.def, `「你都未去過${g.visit.name}！」`) };
+        if ("bring" in g) {
+          if ((p.inventory[g.bring.item] ?? 0) < g.bring.count) return { ok: false, message: say(giver.def, `「我要${g.bring.count}件${C.items.get(g.bring.item)?.name ?? g.bring.item}，你帶夠未？」`) };
+          take(p, g.bring.item, g.bring.count);
+        }
+        const mm = m!;
+        const r = q.reward;
+        const got: string[] = [];
+        if (r.exp) { mm.exp += r.exp; got.push(`${r.exp} 點經驗`); }
+        if (r.pot) { mm.pot = Math.min(potCap(mm), mm.pot + r.pot); got.push(`${r.pot} 點潛能`); }
+        if (r.money) { mm.money += r.money; got.push(formatMoney(r.money)); }
+        if (r.item && C.items.has(r.item.id)) { p.inventory[r.item.id] = (p.inventory[r.item.id] ?? 0) + r.item.count; got.push(`${r.item.count}件${C.items.get(r.item.id)!.name}`); }
+        log.done[q.id] = (log.done[q.id] ?? 0) + 1;
+        delete log.active;
+        this.room(p, `${p.name}向${giver.def.name}交咗差。`);
+        return { ok: true, message: `${say(giver.def, q.done)}\n你完成咗任務「${q.name}」，得到${got.join("、") || "一聲多謝"}。` };
+      }
+      case "giveup": {
+        const log = m!.quests;
+        const q = log?.active ? C.quests.get(log.active.id) : undefined;
+        if (!log?.active) return { ok: false, message: "你手上冇任務。" };
+        delete log.active;
+        return { ok: true, message: `你放棄咗任務「${q?.name ?? "？"}」。` };
+      }
       case "describe": {
         const err = checkDesc(a.text);
         if (err) return { ok: false, message: err };
@@ -658,6 +701,7 @@ export class Game {
           this.room(p, `${p.name}見勢色唔對，轉身就走！`);
         }
         p.x = nx; p.y = ny;
+        this.visited(p);
         for (const n of this.npcsAt(nx, ny)) if (n.def.greet) this.emit({ to: p.id, text: say(n.def, n.def.greet) });
         return { ok: true };
       }
@@ -666,6 +710,7 @@ export class Game {
         if (!n) return { ok: false, message: "呢度冇呢個人。" };
         if (n.def.beast) return { ok: false, message: `${n.def.name}望住你，當然乜都冇講。` };
         const topic = a.topic.trim().slice(0, 20);
+        if (QUEST_WORDS.includes(topic.toLowerCase())) return this.offerQuest(p, n.def);
         if (!topic) return { ok: true, message: `${say(n.def, "「你想問啲咩？」")}\n（可以問：${npcTopics(n.def).join("、")}）` };
         const reply = say(n.def, npcAnswer(n.def, topic) ?? "「呢件事……我唔係好清楚。」");
         this.room(p, `${p.name}向${n.def.name}打聽「${topic}」。\n${reply}`);
@@ -747,6 +792,53 @@ export class Game {
           this.room(p, `${p.name}${kind === "dazuo" ? "打坐" : "吐納"}完畢，企返起身。`);
         }
       }
+    }
+  }
+
+  /** A quest's goal and progress, in words. */
+  goalOf(q: QuestDef, progress: number): string {
+    return goalText(q, progress, (id) => C.items.get(id)?.name ?? id, (id) => C.npcs.get(id)?.name ?? id);
+  }
+
+  /** Can this world give this quest to p now? */
+  private questOpen(m: Martial, q: QuestDef): boolean {
+    const done = m.quests?.done ?? {};
+    if (!q.repeat && done[q.id]) return false;
+    if (q.needs && !done[q.needs]) return false;
+    const g = q.goal;
+    if ("kill" in g && !this.npcs.has(g.kill.npc)) return false;
+    if ("visit" in g && !findRoom(g.visit.room, this.world.gen)) return false;
+    return true;
+  }
+
+  /** p asks n for work. */
+  private offerQuest(p: Player, n: NpcDef): Result {
+    const m = p.martial!;
+    const log = (m.quests ??= { done: {} });
+    if (log.active) {
+      const q = C.quests.get(log.active.id);
+      if (q?.giver === n.id) return { ok: true, message: `${say(n, q.intro)}\n（任務「${q.name}」：${this.goalOf(q, log.active.progress)}）` };
+      return { ok: false, message: `你手上已經有任務「${q?.name ?? "？"}」，做完或者放棄（giveup）先。` };
+    }
+    const mine = C.quests.filter((q) => q.giver === n.id && this.questOpen(m, q));
+    const q = mine.find((x) => m.exp >= (x.minExp ?? 0));
+    if (!q) {
+      if (mine.length) return { ok: false, message: say(n, "「你仲未夠火候，再練吓先嚟搵我。」") };
+      return { ok: false, message: n.beast ? `${n.name}當然冇嘢要你做。` : say(n, "「而家冇嘢要麻煩你。」") };
+    }
+    log.active = { id: q.id, progress: 0 };
+    this.visited(p);
+    return { ok: true, message: `${say(n, q.intro)}\n（接咗任務「${q.name}」：${this.goalOf(q, 0)}）` };
+  }
+
+  /** p is standing somewhere: does it finish a visit errand? */
+  private visited(p: Player): void {
+    const log = p.martial?.quests;
+    const q = log?.active ? C.quests.get(log.active.id) : undefined;
+    if (!q || !("visit" in q.goal) || log!.active!.progress) return;
+    if (placeAt(p.x, p.y, this.world.gen)?.room === q.goal.visit.room) {
+      log!.active!.progress = 1;
+      this.emit({ to: p.id, text: `（任務「${q.name}」：你已經去到${q.goal.visit.name}，可以返去交差喇）` });
     }
   }
 
@@ -853,6 +945,12 @@ export class Game {
         this.emit({ to: a.id, text: `你得到 ${r.exp} 點經驗同潛能。` });
       }
       if (r?.money) { a.m.money += r.money; this.emit({ to: a.id, text: `你喺${def.name}身上搵到一啲錢。` }); }
+      const log = a.m.quests;
+      const q = log?.active ? C.quests.get(log.active.id) : undefined;
+      if (q && "kill" in q.goal && q.goal.kill.npc === d.id && log!.active!.progress < q.goal.kill.count) {
+        log!.active!.progress += 1;
+        this.emit({ to: a.id, text: `（任務「${q.name}」：${this.goalOf(q, log!.active!.progress)}${log!.active!.progress >= q.goal.kill.count ? "，可以返去交差喇" : ""}）` });
+      }
       if (a.m.master === d.id) { delete a.m.master; this.emit({ to: a.id, text: "你親手殺咗自己師父，從此俾逐出師門！" }); }
     }
     if (!d.player) {

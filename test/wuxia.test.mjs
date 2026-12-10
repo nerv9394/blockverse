@@ -665,3 +665,79 @@ test("茉花村 sells fish and tea", () => {
   g.apply({ type: "eat", player: "p", item: "qingcha" });
   assert.equal(p.martial.jing.cur, 35);
 });
+
+// ---------- quests ----------
+
+test("王教頭's errand: three wild dogs, then report for the reward; the next one opens", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  const m = p.martial;
+  p.x = -5; p.y = 2; // 武館
+  const r = g.apply({ type: "ask", player: "p", target: "王教頭", topic: "任務" });
+  assert.equal(r.ok, true);
+  assert.ok(r.message.includes("野狗"));
+  assert.equal(m.quests.active.id, "wang-dogs");
+  assert.equal(g.apply({ type: "quest", player: "p", target: "店小二" }).ok, false, "not here");
+  assert.ok(g.apply({ type: "report", player: "p" }).message.includes("0/3"));
+  m.skills.unarmed = { lv: 30, pts: 0 }; m.skills.dodge = { lv: 30, pts: 0 }; m.exp = 50;
+  const dog = g.npcs.get("yegou");
+  for (let k = 0; k < 3; k++) {
+    p.x = dog.x; p.y = dog.y;
+    g.apply({ type: "kill", player: "p", target: "野狗" });
+    for (let i = 0; i < 200 && !dog.dead; i++) { m.qi.cur = m.qi.max; m.qi.eff = m.qi.max; g.apply({ type: "tick", player: "p" }); }
+    for (let i = 0; i < 50 && dog.dead; i++) g.apply({ type: "tick", player: "p" });
+  }
+  assert.equal(m.quests.active.progress, 3);
+  p.x = -5; p.y = 2;
+  const exp = m.exp, money = m.money;
+  const done = g.apply({ type: "report", player: "p" });
+  assert.equal(done.ok, true, done.message);
+  assert.equal(m.exp, exp + 30);
+  assert.equal(m.money, money + 50);
+  assert.equal(m.quests.done["wang-dogs"], 1);
+  assert.equal(m.quests.active, undefined);
+  assert.ok(g.apply({ type: "quest", player: "p", target: "王教頭" }).message.includes("狌狌"), "the next errand");
+});
+
+test("bring and visit errands; repeatable ones come again; give up", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  const m = p.martial;
+  p.x = -2; p.y = -3; // 客店
+  assert.equal(g.apply({ type: "quest", player: "p", target: "店小二" }).ok, true);
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, false);
+  p.inventory.wood = 6;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(p.inventory.wood, 1);
+  assert.equal(g.apply({ type: "quest", player: "p", target: "小二" }).ok, true, "again");
+  assert.equal(g.apply({ type: "giveup", player: "p" }).ok, true);
+  // visit: 說書先生 sends you to 茉花村
+  p.x = 5; p.y = -2;
+  assert.equal(g.apply({ type: "quest", player: "p", target: "說書先生" }).ok, true);
+  p.x = 36; p.y = 2;
+  const r = g.apply({ type: "move", player: "p", dir: "s" }); // into 丁家莊大廳
+  assert.ok(r.events.some((e) => e.to === "p" && e.text.includes("交差")));
+  p.x = 5; p.y = -2;
+  assert.equal(g.apply({ type: "report", player: "p", target: "說書先生" }).ok, true);
+  assert.equal(m.quests.done["storyteller-mohua"], 1);
+  // a gen-3 world has no 茉花村: that errand is not offered there
+  const old = new Game("jianghu", 3);
+  const q = hero(old);
+  q.x = 5; q.y = -2;
+  assert.equal(old.apply({ type: "quest", player: "p", target: "說書先生" }).ok, false);
+});
+
+test("some errands wait for experience; parser for quest words", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  p.x = -2; p.y = -3;
+  assert.ok(g.apply({ type: "quest", player: "p", target: "展昭" }).message.includes("火候"));
+  p.martial.exp = 200;
+  assert.equal(g.apply({ type: "quest", player: "p", target: "展昭" }).ok, true);
+  const at = { x: 0, y: 0 };
+  assert.equal(parse("任務", "p", at).kind, "quest");
+  assert.deepEqual(parse("向王教頭攞任務", "p", at).action, { type: "quest", player: "p", target: "王教頭" });
+  assert.equal(parse("問王教頭任務", "p", at, { people: ["王教頭"] }).action.topic, "任務");
+  assert.equal(parse("交差", "p", at).action.type, "report");
+  assert.equal(parse("放棄任務", "p", at).action.type, "giveup");
+});

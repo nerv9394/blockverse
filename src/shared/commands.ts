@@ -13,6 +13,7 @@ export type Parsed =
   | { kind: "hp" }
   | { kind: "skills"; target?: string }
   | { kind: "list" }
+  | { kind: "quest" }
   | { kind: "time" }
   | { kind: "recipes" }
   | { kind: "help" }
@@ -98,6 +99,10 @@ export const HELP = `指令可以自由噉打，唔使空格：殺野狗、問�
   withdraw <文> / all（取） 喺錢莊取錢
   wield / unwield <兵器>   拎起或者收起兵器；wear / remove <衣甲> 著或者除
   eat <食物>（食）          食嘢補氣，金創藥醫傷
+任務：
+  quest <人>（任務）        向人攞任務，或者 ask <人> about 任務；淨打 quest 睇手上嘅任務
+  report（交差）            做完返去搵俾任務嗰個人交差
+  giveup（放棄任務）        放棄手上嘅任務
   打鬥中行開有一半機會走得甩；死咗會喺城隍廟醒返，但會失去身上啲錢同少少經驗
   describe <描述>         寫自己嘅外觀
   retire <角色名>（歸隱）  放棄呢個角色，身上物品全部消失，重新建立角色
@@ -412,6 +417,12 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "action", action: { type: "remove", player } };
     case "halt":
       return { kind: "action", action: { type: "halt", player } };
+    case "quest":
+      return rest ? { kind: "action", action: { type: "quest", player, target: rest.replace(/^(搵|揾|向|問)/, "").trim() } } : { kind: "quest" };
+    case "report":
+      return { kind: "action", action: { type: "report", player, target: rest || undefined } };
+    case "giveup":
+      return { kind: "action", action: { type: "giveup", player } };
     case "recipes":
       return { kind: "recipes" };
     case "help":

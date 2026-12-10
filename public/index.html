@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1d2a1a">
+<title>Blockverse</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <button id="menuBtn" class="chip" aria-label="世界選單">☰ 世界</button>
+    <span id="worldLabel" class="label"></span>
+    <span id="coords" class="label"></span>
+  </header>
+
+  <main class="stage">
+    <canvas id="map" aria-label="世界地圖"></canvas>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <section class="controls">
+    <div class="bar">
+      <div class="modes" role="group" aria-label="動作">
+        <button id="modeDig" class="mode on">⛏ 掘</button>
+        <button id="modePlace" class="mode">▣ 放</button>
+      </div>
+      <button id="craftBtn" class="chip">⚒ 合成</button>
+    </div>
+    <div id="hotbar" class="hotbar" aria-label="物品欄"></div>
+    <div class="dpad" aria-label="方向">
+      <button data-dir="n" class="d n" aria-label="上">▲</button>
+      <button data-dir="w" class="d w" aria-label="左">◀</button>
+      <button data-dir="e" class="d e" aria-label="右">▶</button>
+      <button data-dir="s" class="d s" aria-label="下">▼</button>
+    </div>
+  </section>
+</div>
+
+<div id="craftSheet" class="sheet" hidden>
+  <div class="sheet-card">
+    <div class="sheet-head"><strong>合成</strong><button class="chip close" data-close>✕</button></div>
+    <div id="recipes" class="list"></div>
+  </div>
+</div>
+
+<div id="worldSheet" class="sheet" hidden>
+  <div class="sheet-card">
+    <div class="sheet-head"><strong>世界</strong><button class="chip close" data-close>✕</button></div>
+    <form id="newWorld" class="new">
+      <input id="seedInput" name="seed" placeholder="輸入 seed，例如 dragon" autocomplete="off" maxlength="40">
+      <button type="button" id="randomSeed" class="chip">🎲</button>
+      <button type="submit" class="chip primary">建立 / 進入</button>
+    </form>
+    <p class="hint">同一個 seed 一定生成同一個世界。</p>
+    <div id="worldList" class="list"></div>
+  </div>
+</div>
+
+<script type="module" src="client/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+import { fbm, hash2, seedFromText } from "./noise.js";
+
+/** Terrain from the seed alone. Same seed + same (x, y) => same tile, everywhere. */
+export function generateTile(seed: number, x: number, y: number): string {
+  const height = fbm(seed, x, y, 24, 4, 1);
+  const moisture = fbm(seed, x, y, 40, 3, 2);
+  if (height < 0.36) return "water";
+  if (height < 0.40) return "sand";
+  if (height > 0.66) {
+    return hash2(seed, x, y, 7) < 0.06 ? "ore" : "stone";
+  }
+  const treeChance = moisture > 0.55 ? 0.28 : 0.05;
+  if (hash2(seed, x, y, 3) < treeChance) return "tree";
+  return "grass";
+}
+
+export const key = (x: number, y: number) => `${x},${y}`;
+
+/** A world = seed + the tiles players have changed. Only changes are ever saved. */
+export class World {
+  readonly seedText: string;
+  readonly seed: number;
+  readonly edits = new Map<string, string>();
+
+  constructor(seedText: string) {
+    this.seedText = seedText;
+    this.seed = seedFromText(seedText);
+  }
+
+  get(x: number, y: number): string {
+    return this.edits.get(key(x, y)) ?? generateTile(this.seed, x, y);
+  }
+
+  set(x: number, y: number, tile: string): void {
+    if (generateTile(this.seed, x, y) === tile) this.edits.delete(key(x, y));
+    else this.edits.set(key(x, y), tile);
+  }
+
+  /** Find a walkable tile near the origin to start on. */
+  findSpawn(walkable: (tile: string) => boolean): { x: number; y: number } {
+    for (let r = 0; r < 200; r++) {
+      for (let dx = -r; dx <= r; dx++) {
+        for (const dy of [-r, r]) {
+          if (walkable(this.get(dx, dy))) return { x: dx, y: dy };
+          if (walkable(this.get(dy, dx))) return { x: dy, y: dx };
+        }
+      }
+    }
+    return { x: 0, y: 0 };
+  }
+}

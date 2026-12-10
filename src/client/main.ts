@@ -55,6 +55,12 @@ function out(text: string, cls = ""): HTMLParagraphElement {
   return p;
 }
 
+/** Clear the old lines; keep where you are in sight. */
+function clearLog(): void {
+  logEl.replaceChildren();
+  if (game?.players.get(ME)?.character && !wizard) showRoom();
+}
+
 /** A log line that opens chips when tapped (people in the room). */
 function outTap(text: string, cls: string, onTap: () => void): void {
   const p = out(text, `${cls} tap`);
@@ -619,6 +625,7 @@ function carryOn(a: Action, message: string | undefined): void {
 
 function run(input: string, fromAi = false, again = false): void {
   if (wizard) { wizardInput(input); return; }
+  if (/^\s*(?:cls|clear|清屏|清除|清畫面|清空)\s*$/i.test(input)) { clearLog(); return; }
   if (!again && !fromAi) {
     stopRepeat();
     if (/^\s*(?:再|再嚟|再來|再做|again|!|！)\s*$/i.test(input)) {
@@ -1220,6 +1227,7 @@ $<HTMLFormElement>("cmdForm").addEventListener("submit", (e) => {
 });
 $("menuBtn").onclick = openWorlds;
 $("mapBtn").onclick = toggleMap;
+$("clearBtn").onclick = clearLog;
 $("status").onclick = () => run("hp");
 $("aiBtn").onclick = () => { void toggleAi(); };
 document.querySelectorAll<HTMLElement>("[data-close]").forEach((b) => (b.onclick = closeSheet));

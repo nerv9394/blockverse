@@ -133,10 +133,9 @@ test("parser: dazuo, tuna, halt, hp, time", () => {
 });
 
 test("gen 3 town has 武館, 茶館 and 城隍廟; gen 2 towns keep their layout", async () => {
-  const { findTile } = await import("../dist/shared/places.js");
-  assert.deepEqual(findTile("wuguan", 3), { x: -5, y: 2 });
-  assert.deepEqual(findTile("teahouse", 3), { x: 5, y: -2 });
-  assert.equal(findTile("temple", 2), null);
+  assert.deepEqual(new Game("a", 3).world.places.findTile("wuguan"), { x: -5, y: 2 });
+  assert.deepEqual(new Game("a", 3).world.places.findTile("teahouse"), { x: 5, y: -2 });
+  assert.equal(new Game("a", 2).world.places.findTile("temple"), null);
   assert.equal(new Game("a", 2).world.get(-5, 2), "house");
   assert.equal(new Game("a").world.get(-5, 2), "wuguan");
 });
@@ -602,8 +601,7 @@ test("part of a name finds the one person who fits", () => {
 // ---------- sect grounds (world generation 4) ----------
 
 test("gen 4: walk the road east to 茉花村, over the 蘆葦蕩 to 陷空島; older worlds do not have them", async () => {
-  const { findRoom } = await import("../dist/shared/places.js");
-  const g = new Game("jianghu");
+  const g = new Game("jianghu", 4);
   assert.equal(g.world.gen, 4);
   const p = hero(g);
   const go = (d, n) => { for (let i = 0; i < n; i++) assert.equal(g.apply({ type: "move", player: "p", dir: d }).ok, true, `${d} at ${p.x},${p.y}`); };
@@ -619,7 +617,7 @@ test("gen 4: walk the road east to 茉花村, over the 蘆葦蕩 to 陷空島; o
   assert.deepEqual(g.npcsAt(p.x, p.y).map((n) => n.s.id), ["xuqing"]);
   go("n", 3); // 盧家莊正廳 (36,-23)
   assert.deepEqual(g.npcsAt(p.x, p.y).map((n) => n.s.id), ["lufang"]);
-  assert.deepEqual(findRoom("xk_bai", 4), { x: 33, y: -22 });
+  assert.deepEqual(g.world.places.findRoom("xk_bai"), { x: 33, y: -22 });
   assert.equal(g.world.isTown(36, -10), true, "the plank walk is protected too");
   const old = new Game("jianghu", 3);
   assert.equal(old.world.get(31, 0) === "gate", false);
@@ -627,7 +625,7 @@ test("gen 4: walk the road east to 茉花村, over the 蘆葦蕩 to 陷空島; o
 });
 
 test("the new masters: 丁兆蘭 wants 敏捷, 盧方 experience, 白玉堂 悟性", () => {
-  const g = new Game("jianghu");
+  const g = new Game("jianghu", 4);
   const p = hero(g);
   const at = (x, y) => { p.x = x; p.y = y; };
   const attrs = p.character.attrs;
@@ -639,13 +637,13 @@ test("the new masters: 丁兆蘭 wants 敏捷, 盧方 experience, 白玉堂 悟�
   p.martial.exp = 200; p.martial.pot = 300;
   assert.equal(g.apply({ type: "learn", player: "p", target: "丁兆蘭", skill: "mohuajian", times: 5 }).ok, true);
   assert.ok(p.martial.skills.mohuajian.lv > 0);
-  const g2 = new Game("jianghu");
+  const g2 = new Game("jianghu", 4);
   const q = hero(g2);
   q.x = 36; q.y = -23;
   assert.ok(g2.apply({ type: "apprentice", player: "p", target: "盧方" }).message.includes("三百"));
   q.martial.exp = 300;
   assert.equal(g2.apply({ type: "apprentice", player: "p", target: "鑽天鼠" }).ok, true);
-  const g3 = new Game("jianghu");
+  const g3 = new Game("jianghu", 4);
   const r = hero(g3);
   r.x = 33; r.y = -22;
   r.character.attrs.wis = 16;
@@ -655,7 +653,7 @@ test("the new masters: 丁兆蘭 wants 敏捷, 盧方 experience, 白玉堂 悟�
 });
 
 test("茉花村 sells fish and tea", () => {
-  const g = new Game("jianghu");
+  const g = new Game("jianghu", 4);
   const p = hero(g);
   p.x = 34; p.y = -2; // 漁家
   assert.equal(g.apply({ type: "buy", player: "p", item: "xianyu" }).ok, true);
@@ -700,7 +698,7 @@ test("王教頭's errand: three wild dogs, then report for the reward; the next 
 });
 
 test("bring and visit errands; repeatable ones come again; give up", () => {
-  const g = new Game("jianghu");
+  const g = new Game("jianghu", 4);
   const p = hero(g);
   const m = p.martial;
   p.x = -2; p.y = -3; // 客店
@@ -745,7 +743,7 @@ test("some errands wait for experience; parser for quest words", () => {
 // ---------- NPC reactions ----------
 
 test("NPCs react: words, gestures, fights, deaths, disciples, pairs; once-only and cooldowns hold", () => {
-  const g = new Game("jianghu");
+  const g = new Game("jianghu", 4);
   const p = hero(g);
   const q = hero(g, "q", "阿強");
   const seen = (r, who = "p") => (r.events ?? []).filter((e) => e.to === who || (e.at && !(e.not ?? []).includes(who))).map((e) => e.text).join("\n");
@@ -783,7 +781,7 @@ test("NPCs react: words, gestures, fights, deaths, disciples, pairs; once-only a
 });
 
 test("disciples get special welcomes, once; 王教頭 mends the hurt", () => {
-  const g = new Game("jianghu");
+  const g = new Game("jianghu", 4);
   const p = hero(g);
   p.martial.master = "baiyutang";
   p.x = 36; p.y = -22;
@@ -828,4 +826,41 @@ test("reactions replay exactly (say and emote are journaled)", () => {
   const save = JSON.parse(JSON.stringify(g.save()));
   const v = verifyImport({ seed: save.seed, gen: save.gen, playerId: "local", journal: save.journal, claim: save.players[0] });
   assert.equal(v.ok, true, v.reason);
+});
+
+// ---------- gen 5: towns fixed, sect grounds placed by the seed ----------
+
+test("gen 5: the town stays put, sect grounds move with the seed, and a road always leads there", () => {
+  const where = (seed) => Object.fromEntries(new Game(seed).world.places.where().map((p) => [p.id, [p.x, p.y, p.kind]]));
+  const a = where("jianghu"), b = where("dragon"), a2 = where("jianghu");
+  assert.deepEqual(a, a2, "same seed, same places");
+  assert.deepEqual(a.qingshi, [0, 0, "town"]);
+  assert.deepEqual(b.qingshi, [0, 0, "town"], "towns are fixed");
+  assert.notDeepEqual(a["mohuacun-5"], b["mohuacun-5"], "sects move with the seed");
+  assert.notDeepEqual(a["xiankongdao-5"], b["xiankongdao-5"]);
+  // walk there: find a path over walkable tiles from the square to each sect's hall
+  for (const seed of ["jianghu", "dragon", "hello", "tiger", "1", "abc"]) {
+    const g = new Game(seed);
+    for (const room of ["mh_hall", "xk_hall"]) {
+      const goal = g.world.places.findRoom(room);
+      assert.ok(goal, `${seed}: ${room}`);
+      const seen = new Set(["0,0"]);
+      const queue = [[0, 0]];
+      let found = false;
+      while (queue.length && !found) {
+        const [x, y] = queue.shift();
+        if (x === goal.x && y === goal.y) { found = true; break; }
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const nx = x + dx, ny = y + dy, k = `${nx},${ny}`;
+          if (seen.has(k) || Math.abs(nx) > 90 || Math.abs(ny) > 90) continue;
+          seen.add(k);
+          if (["road", "lane", "square", "gate", "pier", "hall", "hut", "cave", "inn", "bank", "store", "smithy", "wuguan", "teahouse", "temple"].includes(g.world.get(nx, ny))
+            && g.world.isTown(nx, ny)) queue.push([nx, ny]);
+        }
+      }
+      assert.ok(found, `${seed}: road to ${room}`);
+    }
+    // their people live there
+    assert.deepEqual(g.npcsAt(g.world.places.findRoom("xk_hall").x, g.world.places.findRoom("xk_hall").y).map((n) => n.s.id), ["lufang"]);
+  }
 });

@@ -95,9 +95,14 @@ Reply to the owner in Cantonese (Traditional Chinese).
   `src/shared/data/*.ts` (plain records). Rules read record fields and never name a record id in code (look a
   thing up by a field, e.g. the basic skill whose `weapon` matches). `checkContent()` lists broken references
   and must stay empty (tested). A world records what it needs from content in its save (e.g. NPC states), and a
-  removed record must not crash old saves (skip unknown ids). Places (`places.ts`, `data/places.ts`) are hand-made grids
-  (towns now, sect grounds later) shown in worlds whose generation is in `since..until`; 青石鎮 has a gen-2 and a
-  gen-3 record. Balance rule: race bonuses sum to the same
+  removed record must not crash old saves (skip unknown ids). Places (`places.ts`, `data/places.ts`) are hand-made grids shown in
+  worlds whose generation is in `since..until`, each with a `kind` (owner's decision 2026-12-10): `town` (fixed
+  position), `sect` (拜師派系 grounds: same layout, but from gen 5 the position comes from the seed via `scatter`,
+  so different seeds give different worlds) and `scene` (fixed special places). Each `World` builds a
+  `PlaceLayout` (seed + gen): fixed places, then scattered ones (no overlaps), then a road (ROAD_STYLE: 官道,
+  bridges over water) from the starting town's nearest gate to each scattered place's `entrance`. Use
+  `world.placeAt` / `world.places.findRoom|findTile|spawnSpot|respawnSpot|gateSpot`. 青石鎮 has gen-2 and gen-3
+  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter. Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - `src/client/` is the browser UI only. It turns input into commands/Actions and prints what it reads.
 - Saves (`SaveData`) are versioned (now 4: v3 added journal, dig damage, import hashes; v4 adds `time` and

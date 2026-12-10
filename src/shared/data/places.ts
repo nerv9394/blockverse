@@ -1,7 +1,7 @@
 // Hand-made places laid over the seed world (towns now; sect grounds and other sites later).
 // A place shows in worlds whose generation is between `since` and `until`: changing what a world of some
 // generation contains needs a new generation (CURRENT_GEN in world.ts), so old worlds stay the same.
-import type { PlaceDef, RoomText } from "../places.js";
+import type { PlaceDef, RoadStyle, RoomText } from "../places.js";
 
 const QINGSHI_ROOMS: Record<string, RoomText> = {
   square: {
@@ -66,7 +66,7 @@ const QINGSHI_GATES: PlaceDef["gates"] = { n: { x: 0, y: -5 }, s: { x: 0, y: 5 }
 export const PLACES: PlaceDef[] = [
   // 青石鎮 as first built (world generation 2). Never change it: gen-2 saves depend on it.
   {
-    id: "qingshi-2", name: "青石鎮", since: 2, until: 2, start: true,
+    id: "qingshi-2", name: "青石鎮", kind: "town", since: 2, until: 2, start: true,
     origin: { x: 0, y: 0 }, spawn: { x: 0, y: 0 },
     rows: [
       "#######^#######",
@@ -85,7 +85,7 @@ export const PLACES: PlaceDef[] = [
   },
   // 青石鎮 from world generation 3 (v0.5): 武館 (W), 茶館 (T) and 城隍廟 (M) off the side lanes.
   {
-    id: "qingshi", name: "青石鎮", since: 3, start: true,
+    id: "qingshi", name: "青石鎮", kind: "town", since: 3, start: true,
     origin: { x: 0, y: 0 }, spawn: { x: 0, y: 0 }, respawn: "temple",
     rows: [
       "#######^#######",
@@ -109,7 +109,7 @@ export const PLACES: PlaceDef[] = [
 PLACES.push(
   // 官道 from 青石鎮's east gate (x 7) to 茉花村's gate (x 31)
   {
-    id: "guandao-east", name: "東邊官道", since: 4,
+    id: "guandao-east", name: "東邊官道", kind: "scene", since: 4, until: 4,
     origin: { x: 19, y: 0 }, spawn: { x: 0, y: 0 },
     rows: ["ddddddddddddddddddddddd"],
     legend: { d: { tile: "road", room: "guandao" } },
@@ -117,7 +117,7 @@ PLACES.push(
   },
   // 茉花村: home of the 雙俠 丁兆蘭 and 丁兆蕙, by the water; the 渡口 at its north leads over the reeds
   {
-    id: "mohuacun", name: "茉花村", since: 4,
+    id: "mohuacun", name: "茉花村", kind: "sect", since: 4, until: 4,
     origin: { x: 36, y: 0 }, spawn: { x: -5, y: 0 },
     rows: [
       "~~~~~j~~~~~",
@@ -151,7 +151,7 @@ PLACES.push(
   },
   // 蘆葦蕩: a plank walk over the water between 茉花村 and 陷空島
   {
-    id: "luweidang", name: "蘆葦蕩", since: 4,
+    id: "luweidang", name: "蘆葦蕩", kind: "scene", since: 4, until: 4,
     origin: { x: 36, y: -10 }, spawn: { x: 0, y: 0 },
     rows: ["~p~", "~p~", "~p~", "~p~", "~p~", "~p~", "~p~", "~p~", "~p~", "~p~", "~p~"],
     legend: { "~": { tile: "water", room: "reeds" }, p: { tile: "pier", room: "plank" } },
@@ -162,7 +162,7 @@ PLACES.push(
   },
   // 陷空島 盧家莊: the 五鼠 (盧方, 韓彰, 徐慶, 蔣平, 白玉堂)
   {
-    id: "xiankongdao", name: "陷空島", since: 4,
+    id: "xiankongdao", name: "陷空島", kind: "sect", since: 4, until: 4,
     origin: { x: 36, y: -20 }, spawn: { x: 0, y: 4 },
     rows: [
       "~~~~~~~~~~~",
@@ -193,6 +193,43 @@ PLACES.push(
       xk_cave: { name: "通天窟", desc: "一個陰森森嘅石洞，洞口窄、入面闊，抬頭只見一線天光。聽講南俠展昭都曾經俾人困喺呢度。" },
       xk_jetty: { name: "水寨", desc: "一間臨水嘅竹屋，牆上掛滿魚叉同水靠，地板下就係湖水，水聲咚咚。" },
       xk_tunnel: { name: "地道口", desc: "一個斜斜向下嘅地洞，洞壁有新鮮嘅鋤痕，唔知通去邊度。" },
+    },
+  },
+);
+
+// ---------- world generation 5: sect grounds stand where the seed puts them ----------
+// Towns stay fixed; each sect keeps its layout but moves with the seed, and a 官道 (with bridges over water)
+// is laid from 青石鎮's nearest gate to its entrance.
+
+export const ROAD_STYLE: RoadStyle = {
+  tile: "road",
+  room: { name: "官道", desc: "一條黃泥官道，兩旁係田野同疏林，車轍深深，一頭通去青石鎮，另一頭通去遠方。" },
+  bridgeTile: "pier",
+  bridgeRoom: { name: "木橋", desc: "一條窄窄嘅木橋橫跨水面，橋板喺腳下吱吱作響。" },
+  overTiles: ["water"],
+};
+
+const MOHUA4 = PLACES.find((p) => p.id === "mohuacun")!;
+const XIANKONG4 = PLACES.find((p) => p.id === "xiankongdao")!;
+
+PLACES.push(
+  {
+    ...MOHUA4, id: "mohuacun-5", since: 5, until: undefined,
+    scatter: { minDist: 22, maxDist: 42 }, entrance: { x: -5, y: 0, facing: "w" },
+    rooms: {
+      ...MOHUA4.rooms,
+      mh_ferry: { name: "渡口", desc: "一條木棧橋伸出湖面，泊住幾隻小艇。船家話陷空島喺好遠嘅另一邊，要行官道先去到。" },
+    },
+  },
+  {
+    // 陷空島 with its plank walk over the 蘆葦蕩 (rows below the island), moved as one
+    ...XIANKONG4, id: "xiankongdao-5", since: 5, until: undefined,
+    scatter: { minDist: 30, maxDist: 55 }, entrance: { x: 0, y: 7, facing: "s" },
+    rows: [...XIANKONG4.rows, "~~~~~q~~~~~", "~~~~~q~~~~~", "~~~~~q~~~~~", "~~~~~q~~~~~", "~~~~~q~~~~~", "~~~~~q~~~~~"],
+    legend: { ...XIANKONG4.legend, q: { tile: "pier", room: "plank" } },
+    rooms: {
+      ...XIANKONG4.rooms,
+      plank: { name: "蘆葦蕩", desc: "窄窄嘅木板橋喺一人多高嘅蘆葦中間穿過，四周只聽到風吹蘆葦沙沙聲，好容易蕩失路。北面就係陷空島。" },
     },
   },
 );

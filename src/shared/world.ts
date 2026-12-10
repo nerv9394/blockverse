@@ -1,9 +1,11 @@
 import { fbm, hash2, seedFromText } from "./noise.js";
-import { placeTile, spawnSpot } from "./places.js";
+import { PlaceLayout, type PlaceCell } from "./places.js";
+import { ROAD_STYLE } from "./data/places.js";
 
 /** World generation version. 1: wild only. 2: adds the starting town 青石鎮 at the centre.
- *  3: the town gains 武館, 茶館 and 城隍廟 (v0.5). 4: the road east to 茉花村 and 陷空島 (places, since 4). */
-export const CURRENT_GEN = 4;
+ *  3: the town gains 武館, 茶館 and 城隍廟 (v0.5). 4: the road east to 茉花村 and 陷空島 (places, since 4).
+ *  5: sect grounds stand where the seed puts them, with roads laid to them; towns stay fixed. */
+export const CURRENT_GEN = 5;
 
 /** Terrain from the seed alone. Same seed + same (x, y) => same tile, everywhere. */
 export function generateTile(seed: number, x: number, y: number): string {
@@ -28,20 +30,29 @@ export class World {
   readonly edits = new Map<string, string>();
   readonly gen: number;
 
+  /** Hand-made places of this world (towns, sect grounds) and the roads to them. */
+  readonly places: PlaceLayout;
+
   constructor(seedText: string, gen = CURRENT_GEN) {
     this.seedText = seedText;
     this.seed = seedFromText(seedText);
     this.gen = gen;
+    this.places = new PlaceLayout(this.seed, gen, (x, y) => generateTile(this.seed, x, y), gen >= 5 ? ROAD_STYLE : undefined);
+  }
+
+  /** The hand-made place cell here, if any. */
+  placeAt(x: number, y: number): PlaceCell | null {
+    return this.gen >= 2 ? this.places.at(x, y) : null;
   }
 
   /** The tile before any player changes. */
   base(x: number, y: number): string {
-    return placeTile(x, y, this.gen) ?? generateTile(this.seed, x, y);
+    return this.placeAt(x, y)?.tile ?? generateTile(this.seed, x, y);
   }
 
   /** Inside a protected hand-made place (a town)? */
   isTown(x: number, y: number): boolean {
-    return placeTile(x, y, this.gen) !== null;
+    return this.placeAt(x, y) !== null;
   }
 
   get(x: number, y: number): string {
@@ -55,7 +66,7 @@ export class World {
 
   /** Find a walkable tile near the origin to start on. */
   findSpawn(walkable: (tile: string) => boolean): { x: number; y: number } {
-    const start = spawnSpot(this.gen);
+    const start = this.places.spawnSpot();
     if (start) return start;
     for (let r = 0; r < 200; r++) {
       for (let dx = -r; dx <= r; dx++) {

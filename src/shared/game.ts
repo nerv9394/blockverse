@@ -7,7 +7,7 @@ import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js
 import { MEDITATE_MIN, canRaise, effLevel, formatMoney, meditateStep, newMartial, recover, type Martial } from "./martial.js";
 import { clockAt, shichenNews } from "./time.js";
 import { npcAnswer, npcMatches, npcTopics, type NpcDef } from "./npcs.js";
-import { findRoom, findTile, gateSpot, placeAt, respawnSpot, spawnSpot } from "./places.js";
+
 import { goalText, type QuestDef } from "./quests.js";
 import { QUEST_WORDS } from "./data/quests.js";
 import type { ReactionDef, ReactionTrigger } from "./reactions.js";
@@ -206,14 +206,14 @@ export class Game {
 
   /** Where an NPC lives in this world, or null (worlds without a town have none). */
   homeOf(n: NpcDef): { x: number; y: number } | null {
-    const gen = this.world.gen;
     // people of a place this world does not have are simply not in it
-    if ("room" in n.home) return findRoom(n.home.room, gen);
+    const places = this.world.places;
+    if ("room" in n.home) return places.findRoom(n.home.room);
     if ("tile" in n.home) {
       // a building this world's town lacks (gen-2 towns have no 武館 / 茶館 / 城隍廟): wait where people start
-      return findTile(n.home.tile, gen) ?? spawnSpot(gen);
+      return places.findTile(n.home.tile) ?? places.spawnSpot();
     }
-    const gate = gateSpot(n.home.gate, gen);
+    const gate = places.gateSpot(n.home.gate);
     if (!gate) return null;
     const [dx, dy] = DELTA[n.home.gate];
     const cx = gate.x + dx * n.home.dist, cy = gate.y + dy * n.home.dist;
@@ -843,7 +843,7 @@ export class Game {
     if (q.needs && !done[q.needs]) return false;
     const g = q.goal;
     if ("kill" in g && !this.npcs.has(g.kill.npc)) return false;
-    if ("visit" in g && !findRoom(g.visit.room, this.world.gen)) return false;
+    if ("visit" in g && !this.world.places.findRoom(g.visit.room)) return false;
     return true;
   }
 
@@ -872,7 +872,7 @@ export class Game {
     const log = p.martial?.quests;
     const q = log?.active ? C.quests.get(log.active.id) : undefined;
     if (!q || !("visit" in q.goal) || log!.active!.progress) return;
-    if (placeAt(p.x, p.y, this.world.gen)?.room === q.goal.visit.room) {
+    if (this.world.placeAt(p.x, p.y)?.room === q.goal.visit.room) {
       log!.active!.progress = 1;
       this.emit({ to: p.id, text: `（任務「${q.name}」：你已經去到${q.goal.visit.name}，可以返去交差喇）` });
     }
@@ -1080,7 +1080,7 @@ export class Game {
     m.money = 0;
     delete m.fight; delete m.faint; delete m.busy;
     for (const pool of [m.jing, m.qi, m.shen]) { pool.eff = pool.max; pool.cur = Math.ceil(pool.max / 2); }
-    const spot = respawnSpot(this.world.gen) ?? this.world.findSpawn(isWalkable);
+    const spot = this.world.places.respawnSpot() ?? this.world.findSpawn(isWalkable);
     p.x = spot.x; p.y = spot.y;
     this.emit({ to: p.id, text: "你眼前一黑，乜都唔知……\n唔知過咗幾耐，你醒返過嚟，發覺自己瞓喺一堆禾草上面。身上啲錢唔見晒，功力都好似退步咗少少。" });
     this.emit({ at: [p.x, p.y], not: [p.id], text: `${p.name}迷迷糊糊咁醒咗過嚟。` });

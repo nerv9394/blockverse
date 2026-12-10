@@ -798,7 +798,7 @@ export class Game {
         const text = String(a.text ?? "").replace(/\s+/g, " ").trim().slice(0, SAY_MAX);
         if (!text) return { ok: false, message: a.type === "say" ? "你想講咩？" : "你想做咩動作？" };
         if (a.type === "say") {
-          this.room(p, `${p.name}講：「${text}」`);
+          this.emit({ text: `${p.name}講：「${text}」`, at: [p.x, p.y], not: [p.id], channel: "say", from: p.id });
           this.react("say", p, { text });
           return { ok: true, message: `你講：「${text}」` };
         }

@@ -159,8 +159,9 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 Mobile first (reviewed 2026-12-10 on an iPhone: the log must keep most of the screen). Top: menu, name + rank,
 時辰, map toggle; a thin 精/氣/神 bar line (tap = hp); then the map strip (13×5 tiles; moved up from beside the
 chips on the owner's wish, as taps there hit chips and the input). The map doubles as the compass: a tap walks one
-step when the finger lifts, a slide does nothing, holding keeps walking. Middle: the text log; people in a room are
-tappable lines. Bottom: the pad (only when the map is off) beside at most three rows of chips (fight and people first, then 武功… 背包 狀態 建造… 說明), then the
+step when the finger lifts, a slide does nothing, holding keeps walking. Middle: two pages, 江湖 (the text log; people in a room are
+tappable lines; 清屏 / cls clears it) and 傾偈 (what players say, shout, tell and channels, with times, kept per world
+in localStorage, unread badge; never cleared by 清屏; typing there talks on chat, a leading / runs a command). Bottom: the pad (only when the map is off) beside at most three rows of chips (fight and people first, then 武功… 背包 狀態 建造… 說明), then the
 command input.
 44px touch targets, 16px inputs. UI and game text in Traditional Chinese (Cantonese wording is fine).
 Commands are free-form (owner's wish 2026-12-10, "唔好咁死"): `C.verbs` holds every word for each command

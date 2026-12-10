@@ -55,6 +55,58 @@ function out(text: string, cls = ""): HTMLParagraphElement {
   return p;
 }
 
+// ---------- the 傾偈 page: what players say, kept apart so the game text never washes it away ----------
+
+const chatEl = $("chat");
+const CHAT_KEEP = 200;
+let chatView = false;
+let unread = 0;
+let chatLines: { t: number; text: string; cls: string }[] = [];
+const chatKey = () => `blockverse.chat.${mode === "guest" ? `room-${roomCode}` : localSeed}`;
+function chatLine(l: { t: number; text: string; cls: string }): void {
+  const p = document.createElement("p");
+  p.className = l.cls;
+  const w = document.createElement("span");
+  w.className = "when";
+  const d = new Date(l.t);
+  w.textContent = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  p.append(w, l.text);
+  chatEl.append(p);
+  while (chatEl.childElementCount > CHAT_KEEP) chatEl.firstElementChild!.remove();
+  chatEl.scrollTop = chatEl.scrollHeight;
+}
+function chatOut(text: string, cls: string): void {
+  const l = { t: Date.now(), text, cls };
+  chatLines.push(l);
+  if (chatLines.length > CHAT_KEEP) chatLines = chatLines.slice(-CHAT_KEEP);
+  chatLine(l);
+  try { localStorage.setItem(chatKey(), JSON.stringify(chatLines.slice(-100))); } catch { /* ignore */ }
+  if (!chatView && cls !== "mine") { unread++; showUnread(); }
+}
+function loadChat(): void {
+  chatEl.replaceChildren();
+  try { chatLines = JSON.parse(localStorage.getItem(chatKey()) ?? "[]"); } catch { chatLines = []; }
+  for (const l of chatLines) chatLine(l);
+  unread = 0;
+  showUnread();
+}
+function showUnread(): void {
+  const u = $("unread");
+  u.hidden = !unread;
+  u.textContent = unread > 99 ? "99+" : String(unread);
+}
+function showView(chat: boolean): void {
+  chatView = chat;
+  logEl.hidden = chat;
+  chatEl.hidden = !chat;
+  $("tabLog").setAttribute("aria-selected", String(!chat));
+  $("tabChat").setAttribute("aria-selected", String(chat));
+  if (chat) { unread = 0; showUnread(); chatEl.scrollTop = chatEl.scrollHeight; }
+  else logEl.scrollTop = logEl.scrollHeight;
+  cmdEl.placeholder = chat ? "直接打字就喺 chat 講；指令前面加 /" : "輸入指令，例如 look、dig e、help";
+}
+const TALK_ACTIONS = new Set(["say", "shout", "channel", "tell", "whisper"]);
+
 /** Clear the old lines; keep where you are in sight. */
 function clearLog(): void {
   logEl.replaceChildren();
@@ -326,6 +378,7 @@ function showEvents(events: GameEvent[] | undefined): void {
     if (e.from && ignored.has(e.from)) continue;
     if (e.channel === "tell" && e.to === ME && e.from) lastTeller = e.from;
     out(e.text, e.channel ? "chan" : e.to ? "good" : "say");
+    if (e.channel && e.from !== undefined || e.channel === "rumor") chatOut(e.text, e.channel === "say" ? "say" : "chan");
   }
 }
 
@@ -383,6 +436,7 @@ function onEvent(e: SessionEvent): void {
       scheduleSave();
       if (e.mine) {
         if (e.message) out(e.message, "good");
+        if (e.message && (TALK_ACTIONS.has(a.type) || (a.type === "clan" && a.op === "say"))) chatOut(e.message, "mine");
         carryOn(a, e.message);
         if (a.type === "create" || a.type === "admit") { finishCreation(); return; }
         if (a.type === "retire") { save(); startWizard(); return; }
@@ -405,6 +459,7 @@ function onEvent(e: SessionEvent): void {
       const p = game?.players.get(ME);
       if (p && Math.max(Math.abs(p.x - e.x), Math.abs(p.y - e.y)) > 4) return;
       out(e.chat === "say" ? `${e.from}講：「${e.text}」` : `${e.from}${e.text}`, "say");
+      if (e.chat === "say") chatOut(`${e.from}講：「${e.text}」`, "say");
       break;
     }
     case "notice": out(e.text, "sys"); break;
@@ -646,7 +701,7 @@ function run(input: string, fromAi = false, again = false): void {
   // several commands in one go: n;n;w
   const parts = /^['":]/.test(input.trim()) ? [input] : input.split(/[;；]/).map((x) => x.trim()).filter(Boolean);
   if (parts.length > 1) { for (const p of parts.slice(0, 20)) run(p); return; }
-  let line = input;
+  let line = input.replace(/^\s*[/／]/, "");
   const first = line.trim().split(/\s+/)[0];
   if (macros[first]) line = `${macros[first]} ${line.trim().slice(first.length)}`.trim();
   if (!fromAi) out(`> ${input}`, "echo");
@@ -654,6 +709,12 @@ function run(input: string, fromAi = false, again = false): void {
   if (verbWord === "alias") { alias(restWords.join(" ")); return; }
   if (verbWord === "unalias") { unalias(restWords.join(" ")); return; }
   const c = parse(line, ME, pos(), { people: peopleHere() });
+  // on the 傾偈 page what you type is said on the chat channel, unless it is a talk command or starts with /
+  if (chatView && !fromAi && !again) {
+    const talk = (c.kind === "action" && (TALK_ACTIONS.has(c.action.type) || (c.action.type === "clan" && c.action.op === "say"))) || c.kind === "reply";
+    if (!talk && !/^[/／]/.test(input.trim())) { act({ type: "channel", player: ME, channel: "chat", text: input.trim() }); return; }
+    if (!talk) showView(false);
+  }
   if (c.kind === "unknown") {
     if (fromAi) { out(c.message, "err"); guessChips(c.word, c.options); return; }
     notUnderstood(input, c.message, c.word, c.options);
@@ -1010,6 +1071,7 @@ function openWorld(seed: string): void {
   $("worldLabel").textContent = `世界：${seed}`;
   try { localStorage.setItem("blockverse.last", seed); } catch { /* ignore */ }
   logEl.replaceChildren();
+  loadChat();
   out(`══ Blockverse ══　世界「${seed}」`, "title");
   if (!me().character) startWizard();
   else {
@@ -1092,6 +1154,7 @@ function guestReady(): void {
   game = session.game();
   updateLabel();
   logEl.replaceChildren();
+  loadChat();
   out(`══ 已加入房 ${roomCode} ══　世界「${game.world.seedText}」`, "title");
   const p = game.players.get(ME)!;
   if (p.character) {
@@ -1228,6 +1291,8 @@ $<HTMLFormElement>("cmdForm").addEventListener("submit", (e) => {
 $("menuBtn").onclick = openWorlds;
 $("mapBtn").onclick = toggleMap;
 $("clearBtn").onclick = clearLog;
+$("tabLog").onclick = () => showView(false);
+$("tabChat").onclick = () => showView(true);
 $("status").onclick = () => run("hp");
 $("aiBtn").onclick = () => { void toggleAi(); };
 document.querySelectorAll<HTMLElement>("[data-close]").forEach((b) => (b.onclick = closeSheet));

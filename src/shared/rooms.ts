@@ -2,6 +2,7 @@
 // rooms players build (on floor tiles) get the name, description and details they write.
 import { TILES } from "./content.js";
 import { hash2 } from "./noise.js";
+import { townRoom } from "./town.js";
 
 export interface Scene {
   owner: string;            // player id
@@ -68,15 +69,20 @@ export interface RoomView {
   scene?: Scene;
 }
 
-export function describeRoom(
-  seed: number,
-  x: number,
-  y: number,
-  getTile: (x: number, y: number) => string,
-  scene: Scene | undefined,
-): RoomView {
+/** What room text needs from a world. */
+export interface RoomSource {
+  seed: number;
+  get(x: number, y: number): string;
+  isTown(x: number, y: number): boolean;
+}
+
+export function describeRoom(world: RoomSource, x: number, y: number, scene: Scene | undefined): RoomView {
+  const seed = world.seed;
+  const getTile = (x: number, y: number) => world.get(x, y);
   const tile = getTile(x, y);
-  const text = WILD[tile] ?? { names: [TILES[tile]?.name ?? tile], descs: [""], seen: tile };
+  const town = world.isTown(x, y) ? townRoom(x, y) : null;
+  const text = town ? { names: [town.name], descs: [town.desc], seen: town.name }
+    : WILD[tile] ?? { names: [TILES[tile]?.name ?? tile], descs: [""], seen: tile };
   const pick = (list: string[], salt: number) => list[Math.floor(hash2(seed, x, y, salt) * list.length)];
   const exits: DirId[] = [];
   const sides: string[] = [];

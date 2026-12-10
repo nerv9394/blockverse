@@ -6,6 +6,7 @@ import { generateTile } from "../dist/shared/world.js";
 import { seedFromText } from "../dist/shared/noise.js";
 import { parse } from "../dist/shared/commands.js";
 import { describeRoom } from "../dist/shared/rooms.js";
+import { verifyImport } from "../dist/shared/journal.js";
 
 function newPlayer(g, id = "p", name = "阿明") {
   const p = g.addPlayer(id, name);
@@ -91,7 +92,7 @@ test("no actions before a character exists; names are checked", () => {
 });
 
 test("build a named scene on your own floor, others cannot edit it", () => {
-  const g = new Game("hello");
+  const g = new Game("hello", 1);
   const p = newPlayer(g);
   newPlayer(g, "q", "阿強");
   assert.equal(g.apply({ type: "scene", player: "p", field: "name", text: "小屋" }).ok, false); // not on floor
@@ -104,7 +105,7 @@ test("build a named scene on your own floor, others cannot edit it", () => {
   assert.equal(g.apply({ type: "scene", player: "p", field: "detail", key: "匾額", text: "寫住「有朋自遠方來」。" }).ok, true);
   const q = g.players.get("q"); q.x = p.x; q.y = p.y;
   assert.equal(g.apply({ type: "scene", player: "q", field: "name", text: "我的屋" }).ok, false);
-  const view = describeRoom(g.world.seed, p.x, p.y, (x, y) => g.world.get(x, y), g.scenes.get(`${p.x},${p.y}`));
+  const view = describeRoom(g.world, p.x, p.y, g.scenes.get(`${p.x},${p.y}`));
   assert.equal(view.title, "阿明的木屋");
   const g2 = Game.load(JSON.parse(JSON.stringify(g.save())));
   assert.equal(g2.scenes.get(`${p.x},${p.y}`).details["匾額"], "寫住「有朋自遠方來」。");
@@ -124,4 +125,40 @@ test("commands parse into actions", () => {
   assert.equal(parse("north", "p", at).action.dir, "n");
   assert.equal(parse("look 匾額", "p", at).target, "匾額");
   assert.equal(parse("xyz", "p", at).kind, "error");
+});
+
+test("new worlds start in 青石鎮; town is protected; old worlds have no town", async () => {
+  const { TOWN_NAME } = await import("../dist/shared/town.js");
+  const g = new Game("hello");
+  const p = newPlayer(g);
+  assert.deepEqual([p.x, p.y], [0, 0]);
+  assert.equal(g.world.get(0, 0), "square");
+  assert.equal(describeRoom(g.world, 0, 0, undefined).title, `${TOWN_NAME}廣場`);
+  assert.equal(describeRoom(g.world, 0, -5, undefined).title, `${TOWN_NAME}北門`);
+  assert.equal(g.apply({ type: "dig", player: "p", x: -1, y: -1 }).ok, false);
+  p.inventory.planks = 1;
+  assert.equal(g.apply({ type: "place", player: "p", item: "planks", x: 0, y: 1 }).ok, false);
+  // walk out of the north gate
+  for (let i = 0; i < 6; i++) assert.equal(g.apply({ type: "move", player: "p", dir: "n" }).ok, true);
+  assert.equal(g.world.isTown(p.x, p.y), false);
+  // old save without gen loads as gen 1: no town
+  const old = Game.load({ version: 2, seed: "hello", edits: [], players: [] });
+  assert.equal(old.world.gen, 1);
+  assert.equal(old.world.isTown(0, 0), false);
+  // save/load keeps gen
+  assert.equal(Game.load(JSON.parse(JSON.stringify(g.save()))).world.gen, 2);
+});
+
+test("retire needs the name, clears the character and items, then a new one can be made", () => {
+  const g = new Game("hello");
+  const p = newPlayer(g);
+  p.inventory.wood = 3;
+  assert.equal(g.apply({ type: "retire", player: "p", confirm: "錯名" }).ok, false);
+  assert.equal(g.apply({ type: "retire", player: "p", confirm: "阿明" }).ok, true);
+  assert.equal(p.character, undefined);
+  assert.deepEqual(p.inventory, {});
+  assert.equal(g.apply({ type: "move", player: "p", dir: "n" }).ok, false);
+  assert.equal(g.apply({ type: "create", player: "p", name: "阿明", race: "sylvan", gender: "female", roll: 5 }).ok, true);
+  const save = g.save();
+  assert.equal(verifyImport({ seed: save.seed, gen: save.gen, playerId: "p", journal: save.journal, claim: save.players[0] }).ok, true);
 });

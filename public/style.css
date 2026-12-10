@@ -57,7 +57,19 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .log .box { font-variant-numeric: tabular-nums; }
 
 .controls { border-top: 1px solid var(--line); background: var(--panel); padding: 8px 10px 10px; display: grid; gap: 8px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.deck { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+.pad { display: grid; grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(3, 48px); gap: 4px; }
+.pad button {
+  border-radius: 10px; border: 1px solid var(--line); background: #2a241b; font-size: 18px; font-weight: 600;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.pad button:active, .pad button.held { background: var(--gold); color: #2a1d05; }
+.pad .n { grid-area: 1 / 2; } .pad .w { grid-area: 2 / 1; } .pad .c { grid-area: 2 / 2; font-size: 15px; color: var(--muted); }
+.pad .e { grid-area: 2 / 3; } .pad .s { grid-area: 3 / 2; }
+.pad[hidden] { display: none; }
+.deck:has(.pad[hidden]) { grid-template-columns: 1fr; }
+.minimap span { cursor: pointer; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; }
 .chips .chip { min-height: 44px; flex: 1 0 auto; }
 .chips .chip.dir { flex: 0 0 auto; min-width: 52px; }
 .chips .chip.back { color: var(--muted); }

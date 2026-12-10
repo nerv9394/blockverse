@@ -15,6 +15,8 @@ export type Action =
   | { type: "create"; player: string; name: string; race: string; gender: string; roll: number; desc?: string }
   | { type: "describe"; player: string; text: string }
   | { type: "scene"; player: string; field: "name" | "desc" | "detail" | "undetail"; text: string; key?: string }
+  /** Give up the character: it and everything carried are gone; creation starts again. */
+  | { type: "retire"; player: string; confirm: string }
   /** Only a host issues this, after verifying a guest's journal (see journal.ts). */
   | { type: "admit"; player: string; name: string; character: Character; inventory: Record<string, number> };
 
@@ -47,6 +49,8 @@ export const isWalkable = (tile: string) => TILES[tile]?.walkable ?? false;
 export interface SaveData {
   version: 1 | 2 | 3;
   seed: string;
+  /** World generation version; missing means 1 (no town). */
+  gen?: number;
   edits: [string, string][];
   players: Player[];
   scenes?: [string, Scene][];
@@ -68,8 +72,8 @@ export class Game {
   readonly journal: JournalEntry[] = [];
   readonly imports = new Set<string>();
 
-  constructor(seedText: string) {
-    this.world = new World(seedText);
+  constructor(seedText: string, gen?: number) {
+    this.world = new World(seedText, gen);
   }
 
   addPlayer(id: string, name: string): Player {
@@ -130,6 +134,14 @@ export class Game {
         p.name = p.character.name;
         return { ok: true, message: `歡迎你，${p.character.name}。` };
       }
+      case "retire": {
+        if (a.confirm !== p.character!.name) return { ok: false, message: `要確認嘅話，請打 retire ${p.character!.name}` };
+        const name = p.character!.name;
+        delete p.character;
+        p.inventory = {};
+        for (const sc of this.scenes.values()) if (sc.owner === p.id) sc.owner = "";
+        return { ok: true, message: `${name}決定歸隱江湖，從此再冇人見過佢。` };
+      }
       case "describe": {
         const err = checkDesc(a.text);
         if (err) return { ok: false, message: err };
@@ -142,7 +154,8 @@ export class Game {
           return { ok: false, message: "要企喺自己鋪嘅木地板上面先可以起場景。" };
         }
         const scene = this.scenes.get(k) ?? { owner: p.id, name: "", desc: "", details: {} };
-        if (scene.owner !== p.id) return { ok: false, message: "呢度唔係你嘅地方。" };
+        if (scene.owner && scene.owner !== p.id) return { ok: false, message: "呢度唔係你嘅地方。" };
+        scene.owner = p.id;
         if (a.field === "undetail") {
           if (!a.key || !(a.key in scene.details)) return { ok: false, message: "冇呢樣細節。" };
           delete scene.details[a.key];
@@ -170,6 +183,7 @@ export class Game {
       }
       case "dig": {
         if (!inReach(p, a.x, a.y)) return { ok: false, message: "太遠" };
+        if (this.world.isTown(a.x, a.y)) return { ok: false, message: "鎮上唔可以亂掘。" };
         const tile = TILES[this.world.get(a.x, a.y)];
         if (!tile || !tile.drop) return { ok: false, message: `${tile?.name ?? "呢格"}掘唔到` };
         const k = key(a.x, a.y);
@@ -187,6 +201,7 @@ export class Game {
       }
       case "place": {
         if (!inReach(p, a.x, a.y)) return { ok: false, message: "太遠" };
+        if (this.world.isTown(a.x, a.y)) return { ok: false, message: "鎮上唔可以亂起嘢。" };
         const item = ITEMS[a.item];
         if (!item?.places) return { ok: false, message: "呢樣放唔到" };
         if ((p.inventory[a.item] ?? 0) < 1) return { ok: false, message: "唔夠材料" };
@@ -215,6 +230,7 @@ export class Game {
     return {
       version: 3,
       seed: this.world.seedText,
+      gen: this.world.gen,
       edits: [...this.world.edits.entries()],
       players: [...this.players.values()].map((p) => structuredClone(p)),
       scenes: [...this.scenes.entries()].map(([k, sc]) => [k, structuredClone(sc)]),
@@ -225,7 +241,7 @@ export class Game {
   }
 
   static load(data: SaveData): Game {
-    const g = new Game(data.seed);
+    const g = new Game(data.seed, data.gen ?? 1);
     for (const [k, t] of data.edits) if (TILES[t]) g.world.edits.set(k, t);
     for (const p of data.players) g.players.set(p.id, structuredClone(p));
     for (const [k, sc] of data.scenes ?? []) g.scenes.set(k, structuredClone(sc));

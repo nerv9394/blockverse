@@ -56,7 +56,7 @@ function scheduleSave(): void { clearTimeout(saveTimer); saveTimer = window.setT
 
 function showRoom(): void {
   const p = me();
-  const v = describeRoom(game.world.seed, p.x, p.y, (x, y) => game.world.get(x, y), game.scenes.get(key(p.x, p.y)));
+  const v = describeRoom(game.world, p.x, p.y, game.scenes.get(key(p.x, p.y)));
   out(`【${v.title}】`, "title");
   if (v.desc) out(v.desc);
   if (v.around) out(v.around, "sys");
@@ -132,6 +132,7 @@ function onEvent(e: SessionEvent): void {
       if (e.mine) {
         if (e.message) out(e.message, "good");
         if (a.type === "create" || a.type === "admit") { finishCreation(); return; }
+        if (a.type === "retire") { save(); startWizard(); return; }
         if (a.type === "move" || a.type === "scene") showRoom(); else drawMap();
       } else {
         othersMoved(a);
@@ -195,6 +196,7 @@ function run(line: string): void {
 type Chip = { label: string; cls?: string; onTap: () => void };
 
 function setChips(list: Chip[]): void {
+  $("pad").hidden = !!wizard || !game?.players.get(ME)?.character;
   chipsEl.replaceChildren(...list.map((c) => {
     const b = document.createElement("button");
     b.type = "button";
@@ -212,8 +214,6 @@ const dirChips = (verb: string, extra = ""): Chip[] =>
 
 function mainChips(): Chip[] {
   return [
-    cmd("北", "n", "dir"), cmd("南", "s", "dir"), cmd("東", "e", "dir"), cmd("西", "w", "dir"),
-    cmd("看", "look"),
     { label: "掘…", onTap: () => setChips([...dirChips("dig"), back]) },
     { label: "放…", onTap: placeChips },
     { label: "合成…", onTap: craftChips },
@@ -351,6 +351,8 @@ function drawMap(): void {
       s.style.color = t.color;
       s.textContent = t.glyph;
       if (game.scenes.has(key(x, y))) s.textContent = "⌂";
+      s.dataset.dx = String(dx);
+      s.dataset.dy = String(dy);
       if (dx === 0 && dy === 0) { s.className = "me"; s.textContent = "@"; }
       else if ([...game.players.values()].some((o) => o.id !== ME && o.x === x && o.y === y)) s.className = "other";
       cells.push(s);
@@ -477,7 +479,7 @@ function bringCharacter(): void {
   const claim = data?.players.find((p) => p.id === LOCAL_ID);
   if (!data || !claim?.character) { out(`你嘅單機世界「${localSeed}」未有角色。`, "err"); return; }
   out(`正在評定「${claim.character.name}」……（伺服器會由頭重播你嘅 ${data.journal?.length ?? 0} 個動作）`, "sys");
-  session.requestImport({ seed: data.seed, playerId: LOCAL_ID, journal: data.journal ?? [], claim });
+  session.requestImport({ seed: data.seed, gen: data.gen ?? 1, playerId: LOCAL_ID, journal: data.journal ?? [], claim });
 }
 
 function who(): void {
@@ -511,6 +513,45 @@ function updateLabel(): void {
   $("worldLabel").textContent = mode === "local" ? `世界：${game.world.seedText}`
     : mode === "host" ? `開房中 ${roomCode}｜${game.world.seedText}` : `房 ${roomCode}｜${game.world.seedText}`;
 }
+
+// ---------- walking: pad (hold to keep walking), map taps, arrow keys ----------
+
+let walkTimer = 0;
+function stopWalk(): void { clearInterval(walkTimer); document.querySelectorAll(".pad .held").forEach((b) => b.classList.remove("held")); }
+function step(dir: DirId): void {
+  if (wizard || !game?.players.get(ME)?.character) return;
+  run(dir);
+}
+document.querySelectorAll<HTMLButtonElement>("#pad [data-dir]").forEach((b) => {
+  const dir = b.dataset.dir as DirId;
+  b.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    stopWalk();
+    b.classList.add("held");
+    step(dir);
+    walkTimer = window.setInterval(() => step(dir), 320);
+  });
+  for (const ev of ["pointerup", "pointerleave", "pointercancel"]) b.addEventListener(ev, stopWalk);
+  b.addEventListener("click", (e) => e.preventDefault());
+});
+document.querySelector<HTMLButtonElement>("#pad [data-look]")!.onclick = () => run("look");
+
+// tap a map square: take one step towards it
+mapEl.addEventListener("click", (e) => {
+  const t = (e.target as HTMLElement).closest<HTMLElement>("span[data-dx]");
+  if (!t) return;
+  const dx = Number(t.dataset.dx), dy = Number(t.dataset.dy);
+  if (!dx && !dy) { run("look"); return; }
+  step(Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? "e" : "w") : dy > 0 ? "s" : "n");
+});
+
+const ARROWS: Record<string, DirId> = { ArrowUp: "n", ArrowDown: "s", ArrowLeft: "w", ArrowRight: "e" };
+window.addEventListener("keydown", (e) => {
+  const dir = ARROWS[e.key];
+  if (!dir || cmdEl.value) return;
+  e.preventDefault();
+  step(dir);
+});
 
 // ---------- wiring ----------
 

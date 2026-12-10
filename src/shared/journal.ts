@@ -9,6 +9,8 @@ export const SPEED_MAX_ACTIONS = 30;
 
 export interface ImportRequest {
   seed: string;
+  /** World generation version of the world the journal comes from (missing = 1). */
+  gen?: number;
   playerId: string;
   journal: JournalEntry[];
   claim: Player;
@@ -43,7 +45,7 @@ export function verifyImport(req: ImportRequest): Verdict {
     const j = i + SPEED_MAX_ACTIONS;
     if (j < journal.length && journal[j].t - e.t < SPEED_WINDOW_MS) return { ok: false, reason: "動作快得唔合理，似係外掛。" };
   }
-  const g = new Game(req.seed);
+  const g = new Game(req.seed, req.gen ?? 1);
   g.addPlayer(playerId, req.claim.name);
   for (const e of journal) {
     if (!g.apply(e.a, e.t).ok) return { ok: false, reason: "紀錄同規則對唔上，資料可能俾人改過。" };

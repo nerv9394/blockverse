@@ -39,6 +39,17 @@ export const TILES: Record<string, TileDef> = {
   brick:  { id: "brick",  name: "石磚",   glyph: "▦", color: "#3a3a3a", bg: "#9a9a9a", walkable: false, drop: "brick",  hardness: 3 },
   floor:  { id: "floor",  name: "木地板", glyph: "□", color: "#8a5e30", bg: "#c99a62", walkable: true,  drop: "floor",  hardness: 1 },
   glass:  { id: "glass",  name: "玻璃",   glyph: "▢", color: "#e8f7ff", bg: "#8fc6d8", walkable: false, drop: "glass",  hardness: 1 },
+  // 青石鎮 (town.ts): never diggable, never built on
+  road:     { id: "road",     name: "石板路", glyph: "＝", color: "#cfc6b4", bg: "#7d766a", walkable: true,  drop: null, hardness: 0 },
+  lane:     { id: "lane",     name: "小巷",   glyph: "·", color: "#b9b09c", bg: "#625b50", walkable: true,  drop: null, hardness: 0 },
+  square:   { id: "square",   name: "廣場",   glyph: "◎", color: "#ffe9a8", bg: "#8e8572", walkable: true,  drop: null, hardness: 0 },
+  citywall: { id: "citywall", name: "城牆",   glyph: "█", color: "#4a4538", bg: "#3a362d", walkable: false, drop: null, hardness: 0 },
+  house:    { id: "house",    name: "民居",   glyph: "▤", color: "#2e2a24", bg: "#9b6b4a", walkable: false, drop: null, hardness: 0 },
+  gate:     { id: "gate",     name: "城門",   glyph: "門", color: "#ffe9a8", bg: "#6b4a2e", walkable: true,  drop: null, hardness: 0 },
+  inn:      { id: "inn",      name: "客店",   glyph: "客", color: "#fff3d6", bg: "#a8442f", walkable: true,  drop: null, hardness: 0 },
+  bank:     { id: "bank",     name: "錢莊",   glyph: "錢", color: "#fff3d6", bg: "#a8442f", walkable: true,  drop: null, hardness: 0 },
+  store:    { id: "store",    name: "雜貨鋪", glyph: "雜", color: "#fff3d6", bg: "#a8442f", walkable: true,  drop: null, hardness: 0 },
+  smithy:   { id: "smithy",   name: "鐵匠鋪", glyph: "鐵", color: "#fff3d6", bg: "#a8442f", walkable: true,  drop: null, hardness: 0 },
 };
 
 export const ITEMS: Record<string, ItemDef> = {

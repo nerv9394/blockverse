@@ -21,7 +21,16 @@
   <main id="log" class="log" role="log" aria-live="polite"></main>
 
   <section class="controls">
-    <div id="chips" class="chips"></div>
+    <div class="deck">
+      <div id="pad" class="pad" role="group" aria-label="行路">
+        <button type="button" data-dir="n" class="n" aria-label="北">北</button>
+        <button type="button" data-dir="w" class="w" aria-label="西">西</button>
+        <button type="button" data-look class="c" aria-label="睇周圍">看</button>
+        <button type="button" data-dir="e" class="e" aria-label="東">東</button>
+        <button type="button" data-dir="s" class="s" aria-label="南">南</button>
+      </div>
+      <div id="chips" class="chips"></div>
+    </div>
     <form id="cmdForm" class="cmd">
       <input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="輸入指令，例如 look、dig e、help">
       <button class="chip primary" type="submit">送出</button>

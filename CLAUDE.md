@@ -16,6 +16,8 @@ Reply to the owner in Cantonese (Traditional Chinese).
 1. v0.1 Sandbox: seed worlds, dig, place, craft, local saves. (done)
 2. v0.2 ES2-style character creation (race, gender, 8 attributes, describe), room text for every tile,
    MUD text UI with tap chips, player-built scenes (roomname/roomdesc/detail). (done)
+2b. v0.4 Starting town 青石鎮 (`town.ts`, world generation 2, protected, spawn on the square; gen-1 worlds keep
+   no town), `retire` to abandon a character, compass pad / map-tap / arrow-key walking. (done)
 3. XKX core: 精/氣/神 and 內力, 打坐/吐納, combat, death/recovery.
 4. Skills: basic + special skills, `enable`, learning from masters, practice.
 5. Sects (門派) with masters to apprentice to (all original), NPCs with chat and greetings.
@@ -37,8 +39,9 @@ Reply to the owner in Cantonese (Traditional Chinese).
   random numbers in, e.g. the attribute `roll`).
 - Every change to game state goes through `Game.apply(action)`, with `Action` as plain JSON. That is what
   will travel over the network, and what the host validates. Views (look, score, inventory) only read state.
-- Same seed must produce the same world on every platform. Do not change `generateTile`, `noise.ts` or the
-  wild room text pools' order without bumping a world-generation version.
+- Same seed must produce the same world on every platform. Do not change `generateTile`, `noise.ts`, the town
+  layout or the wild room text pools' order without bumping the world-generation version (`CURRENT_GEN` in
+  `world.ts`; saves store `gen`, missing = 1). Journals carry `gen` so replay uses the right generator.
 - Only tiles players changed are saved (`World.edits`); scenes are saved by tile key.
 - Content is data (`content.ts`, `character.ts` races, `rooms.ts` text pools). Balance rule: race bonuses
   sum to the same total; anything a player can author must be checked by the shared rules.

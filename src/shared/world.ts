@@ -1,4 +1,8 @@
 import { fbm, hash2, seedFromText } from "./noise.js";
+import { townTile } from "./town.js";
+
+/** World generation version. 1: wild only. 2: adds the starting town 青石鎮 at the centre. */
+export const CURRENT_GEN = 2;
 
 /** Terrain from the seed alone. Same seed + same (x, y) => same tile, everywhere. */
 export function generateTile(seed: number, x: number, y: number): string {
@@ -21,23 +25,36 @@ export class World {
   readonly seedText: string;
   readonly seed: number;
   readonly edits = new Map<string, string>();
+  readonly gen: number;
 
-  constructor(seedText: string) {
+  constructor(seedText: string, gen = CURRENT_GEN) {
     this.seedText = seedText;
     this.seed = seedFromText(seedText);
+    this.gen = gen;
+  }
+
+  /** The tile before any player changes. */
+  base(x: number, y: number): string {
+    return (this.gen >= 2 ? townTile(x, y) : null) ?? generateTile(this.seed, x, y);
+  }
+
+  /** Inside the protected starting town? */
+  isTown(x: number, y: number): boolean {
+    return this.gen >= 2 && townTile(x, y) !== null;
   }
 
   get(x: number, y: number): string {
-    return this.edits.get(key(x, y)) ?? generateTile(this.seed, x, y);
+    return this.edits.get(key(x, y)) ?? this.base(x, y);
   }
 
   set(x: number, y: number, tile: string): void {
-    if (generateTile(this.seed, x, y) === tile) this.edits.delete(key(x, y));
+    if (this.base(x, y) === tile) this.edits.delete(key(x, y));
     else this.edits.set(key(x, y), tile);
   }
 
   /** Find a walkable tile near the origin to start on. */
   findSpawn(walkable: (tile: string) => boolean): { x: number; y: number } {
+    if (this.gen >= 2) return { x: 0, y: 0 };
     for (let r = 0; r < 200; r++) {
       for (let dx = -r; dx <= r; dx++) {
         for (const dy of [-r, r]) {

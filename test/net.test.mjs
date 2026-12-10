@@ -21,7 +21,7 @@ const tick = () => new Promise((r) => setTimeout(r, 5));
 
 function soloWorld(seed = "hello") {
   let t = 1_000;
-  const g = new Game(seed);
+  const g = new Game(seed, 1); // wild world (no town) so there is something to dig near spawn
   g.addPlayer("local", "阿明");
   const act = (a) => g.apply({ ...a, player: "local" }, (t += 500));
   assert.equal(act({ type: "create", name: "阿明", race: "hill", gender: "male", roll: 7 }).ok, true);
@@ -43,7 +43,7 @@ test("an honest single-player journal passes verification", () => {
   act({ type: "describe", text: "一個高大嘅山民。" });
   const save = g.save();
   const claim = save.players.find((p) => p.id === "local");
-  const v = verifyImport({ seed: save.seed, playerId: "local", journal: save.journal, claim });
+  const v = verifyImport({ seed: save.seed, gen: save.gen, playerId: "local", journal: save.journal, claim });
   assert.equal(v.ok, true, v.reason);
 });
 
@@ -53,12 +53,12 @@ test("edited inventory or a forged journal fails verification", () => {
   const save = g.save();
   const claim = structuredClone(save.players.find((p) => p.id === "local"));
   claim.inventory.iron = 999;
-  assert.equal(verifyImport({ seed: save.seed, playerId: "local", journal: save.journal, claim }).ok, false);
+  assert.equal(verifyImport({ seed: save.seed, gen: save.gen, playerId: "local", journal: save.journal, claim }).ok, false);
 
   const forged = structuredClone(save.journal);
   forged.push({ a: { type: "craft", player: "local", recipe: "glass" }, t: forged.at(-1).t + 1000 });
   const claim2 = save.players.find((p) => p.id === "local");
-  assert.equal(verifyImport({ seed: save.seed, playerId: "local", journal: forged, claim: claim2 }).ok, false);
+  assert.equal(verifyImport({ seed: save.seed, gen: save.gen, playerId: "local", journal: forged, claim: claim2 }).ok, false);
 });
 
 test("too-fast journals are refused", () => {
@@ -67,7 +67,7 @@ test("too-fast journals are refused", () => {
   g.apply({ type: "create", player: "local", name: "快手", race: "human", gender: "male", roll: 1 }, 0);
   for (let i = 0; i < 40; i++) g.apply({ type: "describe", player: "local", text: "快" + i }, 10 + i * 10);
   const save = g.save();
-  const v = verifyImport({ seed: save.seed, playerId: "local", journal: save.journal, claim: save.players[0] });
+  const v = verifyImport({ seed: save.seed, gen: save.gen, playerId: "local", journal: save.journal, claim: save.players[0] });
   assert.equal(v.ok, false);
   assert.match(v.reason, /快/);
 });
@@ -91,7 +91,7 @@ test("host and guest share one world; guest imports a verified character once", 
   const { g: solo, act } = soloWorld("elsewhere");
   digSomeWood(solo, act);
   const s = solo.save();
-  const req = { seed: s.seed, playerId: "local", journal: s.journal, claim: s.players[0] };
+  const req = { seed: s.seed, gen: s.gen, playerId: "local", journal: s.journal, claim: s.players[0] };
   gs.requestImport(req);
   await tick();
   assert.deepEqual(guestEvents.find((e) => e.kind === "verdict"), { kind: "verdict", ok: true, reason: undefined });

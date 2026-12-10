@@ -50,6 +50,7 @@ export const HELP = `常用指令（括號入面係中文寫法）：
   i / inventory（背包）    睇身上有咩
   score / sc（狀態）       睇角色資料
   describe <描述>         寫自己嘅外觀
+  retire <角色名>（歸隱）  放棄呢個角色，身上物品全部消失，重新建立角色
   say <說話> 或者 '說話     講嘢
   emote <動作> 或者 :動作   做動作
 起場景（要企喺自己鋪嘅木地板上面）：
@@ -130,6 +131,8 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       if (!recipe) return { kind: "error", message: "合成咩？打 recipes 睇配方。" };
       return { kind: "action", action: { type: "craft", player, recipe: recipe.id } };
     }
+    case "retire": case "歸隱":
+      return { kind: "action", action: { type: "retire", player, confirm: rest } };
     case "describe": case "描述":
       return rest ? { kind: "action", action: { type: "describe", player, text: rest.replace(/\\n/g, "\n") } }
         : { kind: "error", message: "用法：describe <描述>" };

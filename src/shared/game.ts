@@ -11,6 +11,7 @@ import { npcAnswer, npcMatches, npcTopics, type NpcDef } from "./npcs.js";
 import { goalText, type QuestDef } from "./quests.js";
 import { QUEST_WORDS } from "./data/quests.js";
 import type { ReactionDef, ReactionTrigger } from "./reactions.js";
+import { bareName } from "./socials.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, improve, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
 import { phrase, potCap, strike, type Fighter } from "./combat.js";
@@ -71,7 +72,9 @@ export type Action =
   | { type: "giveup"; player: string }
   /** Speech and gestures in the room (actions, so NPCs can react the same way on every copy). */
   | { type: "say"; player: string; text: string }
-  | { type: "emote"; player: string; text: string };
+  | { type: "emote"; player: string; text: string }
+  /** A social gesture (C.socials), maybe aimed at someone here. */
+  | { type: "social"; player: string; social: string; target?: string };
 
 /** One applied action and when it happened (ms, from the client clock). */
 export interface JournalEntry { a: Action; t: number }
@@ -282,10 +285,15 @@ export class Game {
     const here = this.npcsAt(p.x, p.y);
     const exact = here.find((n) => npcMatches(n.def, word));
     if (exact) return exact;
-    // part of a name is enough when only one person here fits ("展" -> 展昭, "小二" -> 店小二)
-    const w = word.trim();
-    const some = w ? here.filter((n) => n.def.name.includes(w) || !!n.def.title?.includes(w)) : [];
-    return some.length === 1 ? some[0] : undefined;
+    // part of a name is enough when only one person here fits ("展" -> 展昭, "小二" -> 店小二),
+    // and so are names people call each other ("昭哥", "展爺", "白五爺")
+    for (const w of [word.trim(), bareName(word)]) {
+      const some = w ? here.filter((n) => n.def.name.includes(w) || !!n.def.title?.includes(w)) : [];
+      if (some.length === 1) return some[0];
+    }
+    const chars = [...bareName(word)];
+    const share = here.filter((n) => chars.some((c) => n.def.name.includes(c)));
+    return share.length === 1 ? share[0] : undefined;
   }
 
   addPlayer(id: string, name: string): Player {
@@ -684,6 +692,24 @@ export class Game {
         this.room(p, `${p.name}${text}`);
         this.react("emote", p, { text });
         return { ok: true, message: `你${text}` };
+      }
+      case "social": {
+        const so = C.socials.get(a.social);
+        if (!so) return { ok: false, message: "冇呢個動作。" };
+        let target: { id: string; name: string } | undefined;
+        if (a.target) {
+          const n = this.findNpc(p, a.target);
+          const o = n ? undefined : [...this.players.values()].find((x) => x.id !== p.id && x.character && x.x === p.x && x.y === p.y
+            && (x.character.name === a.target || x.character.name.includes(bareName(a.target!))));
+          target = n ? { id: n.s.id, name: n.def.name } : o ? { id: o.id, name: o.name } : undefined;
+          if (!target) return { ok: false, message: `呢度冇「${a.target}」呢個人。` };
+        }
+        const line = (who: string, them: string) => (target ? so.to : so.alone).replace(/\$P/g, who).replace(/\$T/g, them);
+        if (target && this.players.has(target.id)) this.emit({ to: target.id, text: line(p.name, "你") });
+        this.emit({ at: [p.x, p.y], not: [p.id, ...(target ? [target.id] : [])], text: line(p.name, target?.name ?? "") });
+        // reactions see the gesture's words, so 拱手 to anyone gets a bow back
+        this.react("emote", p, { text: `${so.words.join(" ")} ${target?.name ?? ""}` });
+        return { ok: true, message: line("你", target?.name ?? "") };
       }
       case "describe": {
         const err = checkDesc(a.text);

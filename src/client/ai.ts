@@ -24,9 +24,20 @@ export function aiReady(): boolean {
   return !!base;
 }
 
-const SYSTEM = `你係一個文字武俠遊戲嘅指令翻譯員。玩家用任何講法（廣東話、書面語、英文）講佢想做咩，你就將佢翻譯成「一行」遊戲指令。
-只可以用下面列出嘅指令格式同名稱；人名、物品名要照抄提供嘅名單。如果玩家講嘅唔係遊戲動作（例如閒聊），就用 say 指令講返佢講嘅說話。
-如果完全唔知點譯，command 就留空。只回覆 JSON：{"command": "..."}`;
+const SYSTEM = `你係一個文字武俠遊戲嘅指令助手。玩家用廣東話、書面語或者英文講佢想做咩，你要喺「候選指令」入面揀一個最貼切嘅。
+規則：
+- 人名可能係暱稱：「昭哥」「展爺」即係展昭，「小二」即係店小二，「五爺」即係白玉堂。
+- 笑、拱手、點頭、揮手呢類動作揀 smile / bow / nod / wave 等，並揀對象啱嘅一個。
+- 問人嘢就揀 ask，題目揀最接近嗰個。
+- 打、揍、挑戰係比試（fight）；殺、斬係 kill。
+- 只係講嘢、閒聊，就揀 say 開頭嗰個。
+- 真係冇一個啱，就揀 none。
+例子：
+「笑昭哥」→ smile 展昭
+「同展爺打過」→ fight 展昭
+「展昭係咪御貓」→ ask 展昭 about 御貓
+「肚餓」→ buy 饅頭（如果有得買）或者 eat 饅頭（如果身上有）
+「今日天氣好好」→ say 今日天氣好好`;
 
 /** Start a session. Call from a tap: the first time, this starts downloading the model. */
 export async function aiStart(onProgress?: (share: number) => void): Promise<boolean> {
@@ -48,17 +59,18 @@ export function aiStop(): void {
   base = null;
 }
 
-/** Ask for one command line for `line`, given what the game can do and what is around. Null if no answer. */
-export async function aiTranslate(line: string, context: string): Promise<string | null> {
+/** Ask the model to pick, for `line`, one of `choices` (full command lines). Null if none fits. */
+export async function aiTranslate(line: string, context: string, choices: string[]): Promise<string | null> {
   if (!base) return null;
   let s: any = null;
   try {
     s = typeof base.clone === "function" ? await base.clone() : base;
-    const answer: string = await s.prompt(`${context}\n\n玩家輸入：${line}`, {
-      responseConstraint: { type: "object", properties: { command: { type: "string" } }, required: ["command"] },
+    const options = [...choices, "none"];
+    const answer: string = await s.prompt(`${context}\n候選指令：\n${options.join("\n")}\n\n玩家輸入：${line}`, {
+      responseConstraint: { type: "object", properties: { command: { type: "string", enum: options } }, required: ["command"] },
     });
     const cmd = String(JSON.parse(answer)?.command ?? "").trim();
-    return cmd && cmd.length <= 80 ? cmd : null;
+    return cmd && cmd !== "none" && choices.includes(cmd) ? cmd : null;
   } catch {
     return null;
   } finally {

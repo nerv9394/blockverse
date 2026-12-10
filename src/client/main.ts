@@ -372,22 +372,48 @@ const AI_KEY = "blockverse.ai";
 let aiOn = false;
 try { aiOn = localStorage.getItem(AI_KEY) === "1"; } catch { /* ignore */ }
 
-const AI_EXAMPLES = [
-  "n / s / e / w（行路）", "look 展昭", "ask 展昭 about 御貓", "fight 王教頭", "kill 野狗", "apprentice 展昭",
-  "learn 王教頭 unarmed 10", "practice sword 10", "enable sword 南俠劍法", "dazuo 30", "tuna 30", "exert", "halt",
-  "buy 饅頭 2", "sell 鐵 3", "list", "eat 饅頭", "wield 鐵劍", "wear 皮甲", "deposit 100", "withdraw all",
-  "quest 王教頭", "report", "giveup", "dig e", "place 木板 n", "craft 木板", "say 你好", "i", "score", "hp", "skills", "time", "help",
-];
-
-/** What the AI needs to know to turn a line into a command: the commands, and what is around. */
+/** What is around, in a few words, for the AI. */
 function aiContext(): string {
   const p = me();
-  const exits = describeRoom(game.world, p.x, p.y, undefined).exits.join(" ");
+  const v = describeRoom(game.world, p.x, p.y, game.scenes.get(key(p.x, p.y)));
+  const people = game.npcsAt(p.x, p.y).map((n) => `${n.def.title ? n.def.title : ""}${n.def.name}`).join("、");
   const items = Object.keys(p.inventory).map((id) => C.items.get(id)?.name ?? id).join("、");
-  const skills = Object.keys(p.martial?.skills ?? {}).map((id) => `${C.skills.get(id)?.name ?? id}(${id})`).join("、");
-  return `遊戲指令例子：\n${AI_EXAMPLES.join("\n")}\n基本武功 id：unarmed 拳腳、sword 劍、blade 刀、parry 招架、dodge 輕功、force 內功\n`
-    + `呢度嘅人：${peopleHere().filter((n) => !/^[\x00-\x7f]+$/.test(n)).join("、") || "冇"}\n出口：${exits || "冇"}\n`
-    + `身上物品：${items || "冇"}\n識嘅武功：${skills || "冇"}`;
+  return `地點：${v.title}\n呢度嘅人：${people || "冇"}\n身上物品：${items || "冇"}`;
+}
+
+/** Every command that makes sense here and now, as full lines: the AI only picks one of these. */
+function aiChoices(input: string): string[] {
+  const p = me();
+  const m = p.martial!;
+  const out = new Set<string>();
+  for (const d of describeRoom(game.world, p.x, p.y, undefined).exits) out.add(d);
+  for (const n of game.npcsAt(p.x, p.y)) {
+    const who = n.def.name;
+    out.add(`look ${who}`);
+    if (!n.def.beast) {
+      out.add(`ask ${who}`);
+      for (const t of npcTopics(n.def)) out.add(`ask ${who} about ${t}`);
+      for (const so of C.socials.list()) out.add(`${so.id} ${who}`);
+      out.add(`fight ${who}`);
+      if (n.def.master && !m.master) out.add(`apprentice ${who}`);
+      if (C.quests.find((q) => q.giver === n.def.id)) out.add(`quest ${who}`);
+    }
+    out.add(`kill ${who}`);
+    for (const id of n.def.sells ?? []) { const it = C.items.get(id); if (it) out.add(`buy ${it.name}`); }
+    if (n.def.sells?.length || n.def.buys || n.def.bank) out.add("list");
+  }
+  for (const [id, n] of Object.entries(p.inventory)) {
+    const it = C.items.get(id);
+    if (!it || !n) continue;
+    if (it.food) out.add(`eat ${it.name}`);
+    if (it.weapon) out.add(`wield ${it.name}`);
+    if (it.armor) out.add(`wear ${it.name}`);
+  }
+  for (const so of C.socials.list()) out.add(so.id);
+  for (const c of ["look", "i", "score", "hp", "skills", "time", "quest", "report", "help", "exert", "halt"]) out.add(c);
+  if (m.fight) for (const d of describeRoom(game.world, p.x, p.y, undefined).exits) out.add(d);
+  out.add(`say ${input}`);
+  return [...out];
 }
 
 async function refreshAiRow(): Promise<void> {
@@ -420,7 +446,7 @@ async function toggleAi(): Promise<void> {
 function notUnderstood(input: string, message: string, word: string, options: Guess[]): void {
   if (!(aiOn && aiReady())) { out(message, "err"); guessChips(word, options); return; }
   out("（AI 幫緊你諗……）", "sys");
-  void aiTranslate(input, aiContext()).then((cmd) => {
+  void aiTranslate(input, aiContext(), aiChoices(input)).then((cmd) => {
     const c = cmd ? parse(cmd, ME, pos(), { people: peopleHere() }) : null;
     if (cmd && c && c.kind !== "unknown" && c.kind !== "error") {
       out(`AI 理解為：${cmd}`, "sys");

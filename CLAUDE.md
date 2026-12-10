@@ -91,7 +91,7 @@ Reply to the owner in Cantonese (Traditional Chinese).
 - Only tiles players changed are saved (`World.edits`); scenes are saved by tile key.
 - All content is records in registries (owner's wish, 2026-12-10: every kind of data handled the same way,
   addable and removable, nothing hard-coded). `content.ts` holds `C` = { tiles, items, recipes, races, genders,
-  skills, npcs, topics, places, roomtexts, shichen, verbs, quests, reactions }, each a `Registry` (`registry.ts`: add / remove / get / list / find), filled from
+  skills, npcs, topics, places, roomtexts, shichen, verbs, quests, reactions, socials }, each a `Registry` (`registry.ts`: add / remove / get / list / find), filled from
   `src/shared/data/*.ts` (plain records). Rules read record fields and never name a record id in code (look a
   thing up by a field, e.g. the basic skill whose `weapon` matches). `checkContent()` lists broken references
   and must stay empty (tested). A world records what it needs from content in its save (e.g. NPC states), and a
@@ -138,6 +138,9 @@ choosing one teaches the unknown word (`teachWord`, saved per browser), and `ali
 words and shortcuts themselves, so nobody has to ask a developer for each new word. 打 = fight (a fight with a
 beast is always to the death). Optional AI fallback (`client/ai.ts`, owner's choice 2026-12-10): if the browser has Chrome's built-in
 AI (Prompt API, `LanguageModel`, on-device Gemini Nano; desktop Chrome with enough GPU/RAM, not iPhone), the ☰
-sheet shows an "AI 幫手" switch, off by default. When on, a line the parser cannot handle is sent with a short
-list of example commands and what is around; the answer must itself parse (it then runs as if typed, shown as
-"AI 理解為"), otherwise the normal guesses appear. No keys, no servers; the game never depends on it.
+sheet shows an "AI 幫手" switch, off by default. When on, a line the parser cannot handle is sent with what is around
+and a list of every command that makes sense here (people's topics, gestures, items, exits, `say <line>`); the
+model must pick one of them (`responseConstraint` enum; small models choose far better than they write). The
+pick runs as if typed, shown as "AI 理解為"; otherwise the normal guesses appear. Social gestures (`C.socials`:
+笑, 拱手, 拍膊頭… with a target, `social` action) and nicknames (`bareName`: 昭哥, 展爺 → 展昭; unique shared
+characters) are understood without any AI. No keys, no servers; the game never depends on it.

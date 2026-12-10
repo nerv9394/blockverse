@@ -133,13 +133,16 @@ export interface ParseContext {
 
 const ASCII = /^[\x00-\x7f]*$/;
 
-let verbIndex: { version: number; byWord: Map<string, string>; chinese: string[] } | null = null;
+let verbIndex: { version: string; byWord: Map<string, string>; chinese: string[] } | null = null;
+/** Command words, and social gestures as "social:<id>" (a command word wins over a gesture with the same word). */
 function verbs(): { byWord: Map<string, string>; chinese: string[] } {
-  if (verbIndex?.version !== C.verbs.version) {
+  const version = `${C.verbs.version}/${C.socials.version}`;
+  if (verbIndex?.version !== version) {
     const byWord = new Map<string, string>();
+    for (const s of C.socials.list()) for (const w of [s.id, ...s.words]) byWord.set(w.toLowerCase(), `social:${s.id}`);
     for (const v of C.verbs.list()) for (const w of v.words) byWord.set(w.toLowerCase(), v.id);
     const chinese = [...byWord.keys()].filter((w) => !ASCII.test(w)).sort((a, b) => b.length - a.length);
-    verbIndex = { version: C.verbs.version, byWord, chinese };
+    verbIndex = { version, byWord, chinese };
   }
   return verbIndex;
 }
@@ -328,6 +331,9 @@ export function parse(input: string, player: string, at: { x: number; y: number 
   const rest = sv.rest;
   const args = rest.split(/\s+/).filter(Boolean);
 
+  if (verb.startsWith("social:")) {
+    return { kind: "action", action: { type: "social", player, social: verb.slice(7), target: rest || undefined } };
+  }
   switch (verb) {
     case "go": {
       const d = parseDir(rest);

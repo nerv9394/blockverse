@@ -17,6 +17,8 @@ import { QUESTS } from "./data/quests.js";
 import type { QuestDef } from "./quests.js";
 import type { ReactionDef } from "./reactions.js";
 import { REACTIONS } from "./data/reactions.js";
+import type { SocialDef } from "./socials.js";
+import { SOCIALS } from "./data/socials.js";
 import type { VerbDef } from "./commands.js";
 import { TILES } from "./data/tiles.js";
 import { ITEMS } from "./data/items.js";
@@ -86,6 +88,8 @@ export const C = {
   quests: new Registry<QuestDef>("quests", QUESTS),
   /** How NPCs react to what happens around them (by NPC or by tag). */
   reactions: new Registry<ReactionDef>("reactions", REACTIONS),
+  /** Social gestures with a target (笑, 拱手, 拍膊頭…). */
+  socials: new Registry<SocialDef>("socials", SOCIALS),
 };
 
 /** Every reference between records that points at nothing (empty when the content is sound). */

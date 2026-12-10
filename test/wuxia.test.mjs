@@ -864,3 +864,28 @@ test("gen 5: the town stays put, sect grounds move with the seed, and a road alw
     assert.deepEqual(g.npcsAt(g.world.places.findRoom("xk_hall").x, g.world.places.findRoom("xk_hall").y).map((n) => n.s.id), ["lufang"]);
   }
 });
+
+// ---------- social gestures and nicknames ----------
+
+test("笑昭哥: social gestures find people by nickname, others see it, reactions answer", () => {
+  const g = new Game("jianghu", 4);
+  const p = hero(g);
+  const q = hero(g, "q", "阿強");
+  p.x = q.x = -2; p.y = q.y = -3; // 客店
+  const at = { x: 0, y: 0 };
+  assert.deepEqual(parse("笑昭哥", "p", at).action, { type: "social", player: "p", social: "smile", target: "昭哥" });
+  assert.equal(parse("smile 展昭", "p", at).action.social, "smile");
+  assert.equal(parse("deepbow", "p", at).action.social, "deepbow");
+  const r = g.apply(parse("笑昭哥", "p", at).action);
+  assert.equal(r.ok, true, r.message);
+  assert.equal(r.message, "你對住展昭笑咗一笑。");
+  assert.ok(r.events.some((e) => e.at && !e.not.includes("q") && e.text === "阿明對住展昭笑咗一笑。"));
+  const b = g.apply(parse("拱手展爺", "p", at).action);
+  assert.ok(b.events.some((e) => e.to === "p" && e.text.includes("還禮")), "a bow gets a bow back");
+  const toQ = g.apply(parse("揮手阿強", "p", at).action);
+  assert.ok(toQ.events.some((e) => e.to === "q" && e.text === "阿明向你揮揮手。"));
+  assert.equal(g.apply(parse("笑包公", "p", at).action).ok, false, "nobody by that name here");
+  assert.equal(g.apply(parse("嘆氣", "p", at).action).message, "你嘆咗一口氣。");
+  // nicknames elsewhere too
+  assert.equal(g.apply({ type: "ask", player: "p", target: "昭哥", topic: "南俠" }).ok, true);
+});

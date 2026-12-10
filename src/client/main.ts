@@ -227,10 +227,51 @@ function hp(): void {
     + (m.conditions && Object.keys(m.conditions).length ? `\n  狀況：${Object.keys(m.conditions).map((id) => C.conditions.get(id)?.name ?? id).join("、")}` : ""), "box");
 }
 
+// what this screen tunes out: channels switched off, players ignored (kept in this browser)
+const TUNE_KEY = "blockverse.tuneoff";
+const IGNORE_KEY = "blockverse.ignore";
+const readList = (k: string): string[] => { try { return JSON.parse(localStorage.getItem(k) ?? "[]") ?? []; } catch { return []; } };
+const writeList = (k: string, v: string[]) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } };
+let tunedOff = new Set(readList(TUNE_KEY));
+let ignored = new Set(readList(IGNORE_KEY));
+let lastTeller = "";
+const CHANNEL_NAMES: Record<string, string> = { shout: "大叫", chat: "閒聊", rumor: "謠言", team: "隊伍", tell: "私訊" };
+
 function showEvents(events: GameEvent[] | undefined): void {
   const p = game.players.get(ME);
   if (!p || !events) return;
-  for (const e of events) if (seesEvent(e, p)) out(e.text, e.to ? "good" : "say");
+  for (const e of events) {
+    if (!seesEvent(e, p)) continue;
+    if (e.channel && tunedOff.has(e.channel)) continue;
+    if (e.from && ignored.has(e.from)) continue;
+    if (e.channel === "tell" && e.to === ME && e.from) lastTeller = e.from;
+    out(e.text, e.channel ? "chan" : e.to ? "good" : "say");
+  }
+}
+
+function tune(channel?: string): void {
+  if (!channel) {
+    out(Object.entries(CHANNEL_NAMES).map(([id, n]) => `  ${id}（${n}）：${tunedOff.has(id) ? "閂咗" : "開住"}`).join("\n"), "box");
+    return;
+  }
+  const id = Object.entries(CHANNEL_NAMES).find(([k, n]) => k === channel || n === channel)?.[0];
+  if (!id) { out("冇呢個頻道。", "err"); return; }
+  if (tunedOff.has(id)) tunedOff.delete(id); else tunedOff.add(id);
+  writeList(TUNE_KEY, [...tunedOff]);
+  out(`${CHANNEL_NAMES[id]}頻道${tunedOff.has(id) ? "閂咗" : "開返"}。`, "sys");
+}
+
+function ignore(name?: string): void {
+  if (!name) {
+    const names = [...ignored].map((id) => game.players.get(id)?.name ?? id);
+    out(names.length ? `你唔聽緊：${names.join("、")}` : "你冇屏蔽任何人。", "sys");
+    return;
+  }
+  const o = [...game.players.values()].find((x) => x.name === name || x.id === name);
+  if (!o || o.id === ME) { out("冇呢個玩家。", "err"); return; }
+  if (ignored.has(o.id)) ignored.delete(o.id); else ignored.add(o.id);
+  writeList(IGNORE_KEY, [...ignored]);
+  out(ignored.has(o.id) ? `你唔再聽${o.name}講嘢。` : `你再聽返${o.name}講嘢。`, "sys");
 }
 
 function recipes(): void {
@@ -360,6 +401,8 @@ function peopleHere(): string[] {
   const names: string[] = [];
   for (const n of game.npcsAt(p.x, p.y)) names.push(n.def.name, ...(n.def.title ? [n.def.title, n.def.title + n.def.name] : []), ...n.def.ids);
   for (const o of game.players.values()) if (o.id !== ME && o.character && o.x === p.x && o.y === p.y) names.push(o.character.name);
+  // everyone else in the world too, for tell
+  for (const o of game.players.values()) if (o.id !== ME && o.character && !names.includes(o.character.name)) names.push(o.character.name);
   return names;
 }
 
@@ -498,6 +541,14 @@ function run(input: string, fromAi = false): void {
     case "skills": skillsView(c.target); break;
     case "list": shopList(); break;
     case "quest": questView(); break;
+    case "tune": tune(c.channel); break;
+    case "ignore": ignore(c.target); break;
+    case "reply": {
+      const o = game.players.get(lastTeller);
+      if (!o) { out("最近冇人搵過你。", "err"); break; }
+      act({ type: "tell", player: ME, target: o.id, text: c.text });
+      break;
+    }
     case "estimate": {
       const t = game.findNpc(me(), c.target);
       const them = t ? game.fighter(t.s.id) : [...game.players.values()].find((o) => o.id !== ME && o.name === c.target && o.x === me().x && o.y === me().y);

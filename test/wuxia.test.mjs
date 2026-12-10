@@ -1126,3 +1126,34 @@ test("guard takes blows; charge strikes first; wimpy runs away; estimate reads s
   assert.equal(parse("估山賊", "p", at).kind, "estimate");
   assert.equal(parse("wimpy 30", "p", at).action.percent, 30);
 });
+
+// ---------- ES2: talking beyond the room ----------
+
+test("shout, channels, tell and whisper reach the right people, tagged for tune and ignore", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  const q = hero(g, "q", "阿強");
+  const r = hero(g, "r", "阿珍");
+  r.x = 40; r.y = 40;
+  const sees = (res, who) => (res.events ?? []).filter((e) => seesEvent(e, g.players.get(who)));
+  const s = g.apply({ type: "shout", player: "p", text: "救命呀" });
+  assert.equal(sees(s, "r").length, 1, "heard far away");
+  assert.equal(sees(s, "r")[0].channel, "shout");
+  assert.equal(sees(s, "r")[0].from, "p");
+  assert.equal(sees(s, "p").length, 0);
+  const rumor = g.apply({ type: "channel", player: "p", channel: "rumor", text: "聽講有寶" });
+  assert.ok(sees(rumor, "q")[0].text.includes("某人"), "rumors hide who spoke");
+  assert.equal(sees(rumor, "q")[0].from, undefined);
+  const t = g.apply({ type: "tell", player: "p", target: "阿珍", text: "今晚見" });
+  assert.equal(sees(t, "r").length, 1);
+  assert.equal(sees(t, "q").length, 0, "private");
+  assert.equal(g.apply({ type: "whisper", player: "p", target: "阿珍", text: "喂" }).ok, false, "not here");
+  const w = g.apply({ type: "whisper", player: "p", target: "阿強", text: "小心" });
+  assert.ok(sees(w, "q")[0].text.includes("小心"));
+  assert.equal(g.apply({ type: "channel", player: "p", channel: "team", text: "hi" }).ok, false, "no team");
+  const at = { x: 0, y: 0 };
+  assert.deepEqual(parse("話俾阿珍知今晚見", "p", at, { people: ["阿珍"] }).action, { type: "tell", player: "p", target: "阿珍", text: "今晚見" });
+  assert.equal(parse("閒聊 大家好", "p", at).action.channel, "chat");
+  assert.equal(parse("大叫 救命", "p", at).action.type, "shout");
+  assert.equal(parse("tune rumor", "p", at).kind, "tune");
+});

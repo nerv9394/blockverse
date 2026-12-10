@@ -91,6 +91,8 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 - Done: follow (players; chains walk along), team (both `team with`; the one who asked first leads, members follow),
   guard (a guard may take a blow, `GUARD_CHANCE`), charge (20 氣, first blow +20% hit / damage), wimpy (auto-flee
   below a 氣 percent), estimate (client view from `rules/party.ts`).
+- Done: shout (everyone), channels chat / rumor (anonymous) / team, tell (any player), whisper (same room), reply,
+  tune and ignore (per screen: events carry `channel` and `from`; rules/talk.ts).
 - Not planned: wizard commands (content is records + git), ES2 classes (commoner / fighter; replaced by 師承).
 
 ## Architecture rules

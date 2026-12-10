@@ -15,6 +15,9 @@ export type Parsed =
   | { kind: "list" }
   | { kind: "quest" }
   | { kind: "estimate"; target: string }
+  | { kind: "reply"; text: string }
+  | { kind: "tune"; channel?: string }
+  | { kind: "ignore"; target?: string }
   | { kind: "time" }
   | { kind: "recipes" }
   | { kind: "help" }
@@ -117,6 +120,13 @@ export const HELP = `指令可以自由噉打，唔使空格：殺野狗、問�
   charge <人>（衝鋒）          用 20 點氣搶先出手，第一擊特別準同重
   wimpy <百分比>               氣跌到呢個百分比以下自動逃走，例如 wimpy 30
   estimate <人>（估）          估吓對方有幾犀利
+傾偈：
+  shout <說話>（大叫）         全世界都聽到
+  chat <說話>（閒聊）、rumor <說話>（謠言，唔會顯示邊個講）、tt <說話>（隊聊）
+  tell <玩家> <說話>（私訊）   淨係佢收到，佢喺邊都得；reply <說話> 覆最後搵你嗰個
+  whisper <玩家> <說話>（耳語） 同一間房，其他人只知你哋講咗悄悄話
+  tune [頻道]                  開或者閂某個頻道（shout、chat、rumor、team、tell）；淨打 tune 睇狀態
+  ignore [玩家]                唔再收某個玩家講嘅嘢；再打一次取消；淨打 ignore 睇名單
 任務：
   quest <人>（任務）        向人攞任務，或者 ask <人> about 任務；淨打 quest 睇手上嘅任務
   report（交差）            做完返去搵俾任務嗰個人交差
@@ -469,6 +479,24 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     }
     case "estimate":
       return rest ? { kind: "estimate", target: rest } : { kind: "error", message: "估邊個？例如 估山賊" };
+    case "shout":
+      return rest ? { kind: "action", action: { type: "shout", player, text: rest } } : { kind: "error", message: "你想叫咩？" };
+    case "chat": case "rumor": case "teamtalk": {
+      const channel = verb === "teamtalk" ? "team" : verb;
+      return rest ? { kind: "action", action: { type: "channel", player, channel, text: rest } } : { kind: "error", message: "你想講咩？" };
+    }
+    case "tell": case "whisper": {
+      // tell <玩家> <說話> | 話俾阿強知今晚見
+      const [who, text] = splitTarget(rest, ctx);
+      const t = text.replace(/^知\s*/, "");
+      return who && t ? { kind: "action", action: { type: verb, player, target: who, text: t } } : { kind: "error", message: `用法：${verb} <玩家> <說話>` };
+    }
+    case "reply":
+      return rest ? { kind: "reply", text: rest } : { kind: "error", message: "覆咩？" };
+    case "tune":
+      return { kind: "tune", channel: rest || undefined };
+    case "ignore":
+      return { kind: "ignore", target: rest || undefined };
     case "get": {
       // get <item|all> [n] [from <bag>] | 執饅頭 | 由布袋攞饅頭
       const m = rest.match(/^(.+?)\s*(?:from|由|從)\s*(.+)$/i);

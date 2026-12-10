@@ -13,6 +13,7 @@ import { QUEST_WORDS } from "./data/quests.js";
 import type { ReactionDef, ReactionTrigger } from "./reactions.js";
 import { bareName } from "./socials.js";
 import { addGround, itemRules } from "./rules/items.js";
+import { talkRules } from "./rules/talk.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, guardOf, partyRules } from "./rules/party.js";
 import { bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, stagger } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, improve, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
@@ -96,7 +97,12 @@ export type Action =
   /** Stand guard over someone (no target: stop); charge into a fight; flee by yourself below some 氣. */
   | { type: "guard"; player: string; target?: string }
   | { type: "charge"; player: string; target: string }
-  | { type: "wimpy"; player: string; percent: number };
+  | { type: "wimpy"; player: string; percent: number }
+  /** Talk beyond the room: shout to all, a channel (chat, rumor, team), a private word, a whisper here. */
+  | { type: "shout"; player: string; text: string }
+  | { type: "channel"; player: string; channel: string; text: string }
+  | { type: "tell"; player: string; target: string; text: string }
+  | { type: "whisper"; player: string; target: string; text: string };
 
 /** One applied action and when it happened (ms, from the client clock). */
 export interface JournalEntry { a: Action; t: number }
@@ -135,6 +141,10 @@ export interface Player {
  */
 export interface GameEvent {
   text: string;
+  /** Talk channel (shout, chat, rumor, team, tell), so each screen may tune it out. */
+  channel?: string;
+  /** Who spoke, so each screen may ignore them. */
+  from?: string;
   to?: string;
   at?: [number, number];
   not?: string[];
@@ -892,7 +902,7 @@ export class Game {
         return { ok: true, message: `+${r.output.count} ${C.items.get(r.output.item)?.name}` };
       }
     }
-    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? { ok: false, message: "做唔到。" };
+    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? { ok: false, message: "做唔到。" };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */

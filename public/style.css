@@ -77,9 +77,10 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .log .chan { color: #c9a8ef; }
 .log .box { font-variant-numeric: tabular-nums; }
 
-.controls { border-top: 1px solid var(--line); background: var(--panel); padding: 8px 10px 10px; display: grid; gap: 12px; }
-.deck { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; }
-.deck .nav { padding-right: 12px; border-right: 1px solid var(--line); }
+.controls { border-top: 1px solid var(--line); background: var(--panel); padding: 8px 10px 10px; display: grid; gap: 0; }
+.controls .cmd { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.deck { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; }
+.deck .nav { padding-right: 16px; border-right: 1px solid var(--line); }
 .nav[hidden] { display: none; }
 .pad { display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 44px); gap: 4px; }
 .pad button {

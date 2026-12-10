@@ -25,7 +25,7 @@ export interface NpcDef {
   /** What `look` shows. */
   desc: string;
   /** Where it stands: a town building (tile id), or out in the wild `dist` steps beyond a town gate. */
-  home: { tile: string } | { gate: "n" | "s" | "e" | "w"; dist: number };
+  home: { tile: string } | { room: string } | { gate: "n" | "s" | "e" | "w"; dist: number };
   /** Seen by a player who walks in. Starting with 「 means speech, otherwise an action. */
   greet?: string;
   /** Idle lines, one now and then when someone is there. */

@@ -51,7 +51,10 @@ Reply to the owner in Cantonese (Traditional Chinese).
    and a bandit live outside the gates (`home: { gate, dist }`). Dice reset each heartbeat (`rolls`), so merged
    ticks replay the same. Money in 文 (`formatMoney`), shops from NPC records (`sells`, `buys` at half price,
    `bank`), items with `price`, `food`, `weapon`, `armor`; wield / wear / eat; practising a weapon skill needs that
-   weapon in hand. Still open from steps 3–6: sects as real places, quests, weather, channels.
+   weapon in hand. World generation 4 adds the first sect grounds as places: 官道 east from 青石鎮 to 茉花村
+   (丁兆蘭 master, 丁兆蕙; fish and tea), a plank walk over the 蘆葦蕩, and 陷空島 盧家莊 (盧方 and 白玉堂
+   masters; 蔣平, 韓彰, 徐慶). NPCs of a place use `home: { room }` and are absent from worlds without it.
+   Still open from steps 3–6: quests, weather, channels.
 2b. v0.4 Starting town 青石鎮 (`town.ts`, world generation 2, protected, spawn on the square; gen-1 worlds keep
    no town), `retire` to abandon a character, compass pad / map-tap / arrow-key walking. (done)
 3. XKX core: 精/氣/神 and 內力, 打坐/吐納, combat, death/recovery.

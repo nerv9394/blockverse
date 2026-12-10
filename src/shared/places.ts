@@ -74,6 +74,20 @@ export function findTile(tile: string, gen: number): { x: number; y: number } | 
   return null;
 }
 
+/** World position of the first cell whose room key is `room` (only in places of this generation). */
+export function findRoom(room: string, gen: number): { x: number; y: number } | null {
+  for (const p of placesFor(gen)) {
+    const hh = (p.rows.length - 1) / 2, hw = (p.rows[0].length - 1) / 2;
+    for (let gy = 0; gy < p.rows.length; gy++) {
+      for (let gx = 0; gx < p.rows[gy].length; gx++) {
+        const c = p.legend[p.rows[gy][gx]];
+        if (c && (c.room ?? c.tile) === room) return { x: p.origin.x + gx - hw, y: p.origin.y + gy - hh };
+      }
+    }
+  }
+  return null;
+}
+
 export function startPlace(gen: number): PlaceDef | undefined {
   return placesFor(gen).find((p) => p.start);
 }

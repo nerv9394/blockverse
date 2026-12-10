@@ -71,4 +71,43 @@ export const SKILLS: SkillDef[] = [
     id: "talangbu", name: "踏浪步", basic: ["dodge"],
     dodge: ["$n腳下好似踩住浪頭，一起一伏，已經閃咗開去。", "$n向後一仰，好似海浪退潮，避開咗呢招。"],
   },
+  // 茉花村 丁氏雙俠
+  {
+    id: "mohuajian", name: "茉花劍法", basic: ["sword", "parry"], weapon: "sword",
+    moves: [
+      { text: "$N劍尖一抖，使出「茉莉初開」，$w化出幾朵劍花，點向$n嘅$l。", hit: 10 },
+      { text: "$N身隨劍走，一招「松江夜月」，$w平平削向$n嘅$l。", dmg: 10 },
+      { text: "$N雙腳一錯，使出「雙俠並肩」，$w左右齊出，攻向$n嘅$l！", hit: 5, dmg: 15 },
+    ],
+    parry: ["$n$w輕輕一搭，使出「柳絲纏腕」，將呢招黏咗開去。"],
+  },
+  {
+    id: "luhuabu", name: "蘆花步", basic: ["dodge"],
+    dodge: ["$n好似風吹蘆花咁一飄，已經閃咗開去。", "$n腳步輕輕一點，身子斜斜蕩開，避過咗呢招。"],
+  },
+  // 陷空島 盧方
+  {
+    id: "zuantianshu", name: "鑽天術", basic: ["dodge"],
+    dodge: ["$n一縱身，好似猴子上竿咁竄上半空，呢招落咗空。", "$n雙臂一振，整個人拔高幾尺，輕輕避開。"],
+  },
+  {
+    id: "xiankongquan", name: "陷空拳", basic: ["unarmed", "parry"],
+    moves: [
+      { text: "$N沉腰坐馬，一招「五鼠鬧東京」，連環五拳打向$n嘅$l！", hit: 5, dmg: 15 },
+      { text: "$N腳下一絆，使出「陷空落井」，趁勢一拳搥向$n嘅$l。", hit: 15 },
+      { text: "$N雙掌一合，「聚義歸堂」，推向$n嘅$l。", dmg: 20 },
+    ],
+    parry: ["$n雙臂一圈，使出「閉門謝客」，封死咗呢招。"],
+  },
+  // 陷空島 白玉堂
+  {
+    id: "jinmaojian", name: "錦毛劍法", basic: ["sword", "parry"], weapon: "sword",
+    moves: [
+      { text: "$N傲然一笑，使出「錦毛橫江」，$w一道白光掃向$n嘅$l！", dmg: 20 },
+      { text: "$N身形一閃，「夜探開封」，$w無聲無息刺向$n嘅$l。", hit: 20 },
+      { text: "$N長笑一聲，一招「玉堂春暖」，$w劍光點點，罩住$n嘅$l。", hit: 10, dmg: 10 },
+      { text: "$N劍走偏鋒，「銅網難羈」，$w由下而上挑向$n嘅$l！", hit: 15, dmg: 15 },
+    ],
+    parry: ["$n$w一擺，使出「白衣勝雪」，輕描淡寫咁化解咗呢招。"],
+  },
 ];

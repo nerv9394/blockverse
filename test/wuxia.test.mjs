@@ -598,3 +598,70 @@ test("part of a name finds the one person who fits", () => {
   assert.ok(g.apply({ type: "ask", player: "p", target: "展", topic: "南俠" }).ok);
   assert.ok(g.apply({ type: "ask", player: "p", target: "小二", topic: "消息" }).ok);
 });
+
+// ---------- sect grounds (world generation 4) ----------
+
+test("gen 4: walk the road east to 茉花村, over the 蘆葦蕩 to 陷空島; older worlds do not have them", async () => {
+  const { findRoom } = await import("../dist/shared/places.js");
+  const g = new Game("jianghu");
+  assert.equal(g.world.gen, 4);
+  const p = hero(g);
+  const go = (d, n) => { for (let i = 0; i < n; i++) assert.equal(g.apply({ type: "move", player: "p", dir: d }).ok, true, `${d} at ${p.x},${p.y}`); };
+  go("e", 31); // square (0,0) -> 茉花村口 (31,0)
+  assert.equal(g.world.get(31, 0), "gate");
+  go("e", 5); // 曬網場 (36,0)
+  go("s", 3); // 丁家莊大廳 (36,3)
+  assert.deepEqual(g.npcsAt(p.x, p.y).map((n) => n.s.id).sort(), ["dingzhaohui", "dingzhaolan"]);
+  go("n", 7); // up through the village to the 渡口 (36,-4)
+  go("n", 11); // the plank walk
+  go("n", 1); // 陷空島碼頭 (36,-16)
+  go("n", 4); // 練武場 (36,-20)
+  assert.deepEqual(g.npcsAt(p.x, p.y).map((n) => n.s.id), ["xuqing"]);
+  go("n", 3); // 盧家莊正廳 (36,-23)
+  assert.deepEqual(g.npcsAt(p.x, p.y).map((n) => n.s.id), ["lufang"]);
+  assert.deepEqual(findRoom("xk_bai", 4), { x: 33, y: -22 });
+  assert.equal(g.world.isTown(36, -10), true, "the plank walk is protected too");
+  const old = new Game("jianghu", 3);
+  assert.equal(old.world.get(31, 0) === "gate", false);
+  assert.equal(old.npcs.has("lufang"), false, "no 陷空島, no 盧方");
+});
+
+test("the new masters: 丁兆蘭 wants 敏捷, 盧方 experience, 白玉堂 悟性", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  const at = (x, y) => { p.x = x; p.y = y; };
+  const attrs = p.character.attrs;
+  at(36, 3);
+  attrs.dex = 12;
+  assert.ok(g.apply({ type: "apprentice", player: "p", target: "丁兆蘭" }).message.includes("手腳太慢"));
+  attrs.dex = 16;
+  assert.equal(g.apply({ type: "apprentice", player: "p", target: "丁兆蘭" }).ok, true);
+  p.martial.exp = 200; p.martial.pot = 300;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "丁兆蘭", skill: "mohuajian", times: 5 }).ok, true);
+  assert.ok(p.martial.skills.mohuajian.lv > 0);
+  const g2 = new Game("jianghu");
+  const q = hero(g2);
+  q.x = 36; q.y = -23;
+  assert.ok(g2.apply({ type: "apprentice", player: "p", target: "盧方" }).message.includes("三百"));
+  q.martial.exp = 300;
+  assert.equal(g2.apply({ type: "apprentice", player: "p", target: "鑽天鼠" }).ok, true);
+  const g3 = new Game("jianghu");
+  const r = hero(g3);
+  r.x = 33; r.y = -22;
+  r.character.attrs.wis = 16;
+  assert.equal(g3.apply({ type: "apprentice", player: "p", target: "白玉堂" }).ok, false);
+  r.character.attrs.wis = 18;
+  assert.equal(g3.apply({ type: "apprentice", player: "p", target: "錦毛鼠" }).ok, true);
+});
+
+test("茉花村 sells fish and tea", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  p.x = 34; p.y = -2; // 漁家
+  assert.equal(g.apply({ type: "buy", player: "p", item: "xianyu" }).ok, true);
+  p.x = 38; p.y = -2; // 茶寮
+  assert.equal(g.apply({ type: "buy", player: "p", item: "qingcha" }).ok, true);
+  p.martial.jing.cur = 10;
+  g.apply({ type: "eat", player: "p", item: "qingcha" });
+  assert.equal(p.martial.jing.cur, 35);
+});

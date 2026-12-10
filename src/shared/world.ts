@@ -2,8 +2,8 @@ import { fbm, hash2, seedFromText } from "./noise.js";
 import { placeTile, spawnSpot } from "./places.js";
 
 /** World generation version. 1: wild only. 2: adds the starting town 青石鎮 at the centre.
- *  3: the town gains 武館, 茶館 and 城隍廟 (v0.5). */
-export const CURRENT_GEN = 3;
+ *  3: the town gains 武館, 茶館 and 城隍廟 (v0.5). 4: the road east to 茉花村 and 陷空島 (places, since 4). */
+export const CURRENT_GEN = 4;
 
 /** Terrain from the seed alone. Same seed + same (x, y) => same tile, everywhere. */
 export function generateTile(seed: number, x: number, y: number): string {

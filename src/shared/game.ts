@@ -7,7 +7,7 @@ import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js
 import { MEDITATE_MIN, canRaise, effLevel, formatMoney, meditateStep, newMartial, recover, type Martial } from "./martial.js";
 import { clockAt, shichenNews } from "./time.js";
 import { npcAnswer, npcMatches, npcTopics, type NpcDef } from "./npcs.js";
-import { findTile, gateSpot, respawnSpot, spawnSpot } from "./places.js";
+import { findRoom, findTile, gateSpot, respawnSpot, spawnSpot } from "./places.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, improve, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
 import { phrase, potCap, strike, type Fighter } from "./combat.js";
@@ -190,6 +190,8 @@ export class Game {
   /** Where an NPC lives in this world, or null (worlds without a town have none). */
   homeOf(n: NpcDef): { x: number; y: number } | null {
     const gen = this.world.gen;
+    // people of a place this world does not have are simply not in it
+    if ("room" in n.home) return findRoom(n.home.room, gen);
     if ("tile" in n.home) {
       // a building this world's town lacks (gen-2 towns have no 武館 / 茶館 / 城隍廟): wait where people start
       return findTile(n.home.tile, gen) ?? spawnSpot(gen);

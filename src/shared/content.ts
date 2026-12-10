@@ -100,6 +100,7 @@ export function checkContent(): string[] {
     for (const id of Object.keys(n.skills ?? {})) need(C.skills.has(id), `npc ${n.id}: skill ${id}`);
     for (const [b, sp] of Object.entries(n.enabled ?? {})) need(!!C.skills.get(sp)?.basic?.includes(b), `npc ${n.id}: enable ${b} ${sp}`);
     if ("tile" in n.home) need(C.tiles.has(n.home.tile), `npc ${n.id}: home ${n.home.tile}`);
+    if ("room" in n.home) { const r = n.home.room; need(C.places.list().some((p) => !!p.rooms[r]), `npc ${n.id}: home room ${r}`); }
     for (const id of n.sells ?? []) need(!!C.items.get(id)?.price, `npc ${n.id}: sells ${id} (needs a price)`);
   }
   return bad;

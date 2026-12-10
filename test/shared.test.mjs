@@ -145,7 +145,7 @@ test("new worlds start in 青石鎮; town is protected; old worlds have no town"
   assert.equal(old.world.gen, 1);
   assert.equal(old.world.isTown(0, 0), false);
   // save/load keeps gen
-  assert.equal(Game.load(JSON.parse(JSON.stringify(g.save()))).world.gen, 3);
+  assert.equal(Game.load(JSON.parse(JSON.stringify(g.save()))).world.gen, 4);
 });
 
 test("retire needs the name, clears the character and items, then a new one can be made", () => {

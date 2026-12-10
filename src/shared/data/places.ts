@@ -103,3 +103,96 @@ export const PLACES: PlaceDef[] = [
     legend: QINGSHI_LEGEND, rooms: QINGSHI_ROOMS, gates: QINGSHI_GATES,
   },
 ];
+
+// ---------- world generation 4: the road east, 茉花村 and 陷空島 (《三俠五義》) ----------
+
+PLACES.push(
+  // 官道 from 青石鎮's east gate (x 7) to 茉花村's gate (x 31)
+  {
+    id: "guandao-east", name: "東邊官道", since: 4,
+    origin: { x: 19, y: 0 }, spawn: { x: 0, y: 0 },
+    rows: ["ddddddddddddddddddddddd"],
+    legend: { d: { tile: "road", room: "guandao" } },
+    rooms: { guandao: { name: "官道", desc: "一條黃泥官道向東延伸，兩旁係田野同疏林，間中有馬車轆轆駛過。東面遠處隱約見到一條臨水嘅村莊，西面就係青石鎮。" } },
+  },
+  // 茉花村: home of the 雙俠 丁兆蘭 and 丁兆蕙, by the water; the 渡口 at its north leads over the reeds
+  {
+    id: "mohuacun", name: "茉花村", since: 4,
+    origin: { x: 36, y: 0 }, spawn: { x: -5, y: 0 },
+    rows: [
+      "~~~~~j~~~~~",
+      "#hhhh:hhhh#",
+      "#hhFh:hGhh#",
+      "#hh.....hh#",
+      "<...:::...#",
+      "#hh.....hh#",
+      "#hhhh:hhhh#",
+      "#hhhhDhhhh#",
+      "###########",
+    ],
+    legend: {
+      "~": { tile: "water", room: "lake" }, j: { tile: "pier", room: "mh_ferry" }, "#": { tile: "fence" },
+      h: { tile: "house" }, ".": { tile: "lane", room: "mh_lane" }, ":": { tile: "road", room: "mh_square" },
+      "<": { tile: "gate", room: "mh_gate" }, F: { tile: "hut", room: "mh_fisher" }, G: { tile: "hut", room: "mh_tea" },
+      D: { tile: "hall", room: "mh_hall" },
+    },
+    rooms: {
+      lake: { name: "湖水", desc: "茫茫湖水。" },
+      fence: { name: "籬笆", desc: "竹枝紮成嘅籬笆。" },
+      house: { name: "村屋", desc: "一間村屋。" },
+      mh_gate: { name: "茉花村口", desc: "村口有棵大柳樹，樹下立住一塊石碑，刻住「茉花村」三個字。村入面傳嚟雞啼狗吠，仲有陣陣魚腥味。" },
+      mh_lane: { name: "村中小路", desc: "泥路兩旁種滿茉莉花，花香混住湖邊吹嚟嘅水氣。" },
+      mh_square: { name: "曬網場", desc: "一片空地上晾滿魚網，幾個村童喺網下面鑽嚟鑽去。北面通去渡口，南面就係丁家莊。" },
+      mh_fisher: { name: "漁家", desc: "屋簷下掛住一串串曬乾嘅魚，門口幾個竹簍仲有鮮魚喺度跳。" },
+      mh_tea: { name: "茶寮", desc: "幾張竹枱竹凳，一個大銅壺喺爐上滾住水，過路嘅人都喺度歇腳飲杯茶。" },
+      mh_hall: { name: "丁家莊大廳", desc: "大廳寬敞明亮，正中掛住一幅水墨蘆花圖，兩邊兵器架上插滿刀劍。丁家世代住喺松江茉花村，兩位莊主人稱雙俠。" },
+      mh_ferry: { name: "渡口", desc: "一條木棧橋伸出湖面，向北穿過一大片蘆葦蕩。聽講橋嘅盡頭就係陷空島，五鼠嘅地方。" },
+    },
+  },
+  // 蘆葦蕩: a plank walk over the water between 茉花村 and 陷空島
+  {
+    id: "luweidang", name: "蘆葦蕩", since: 4,
+    origin: { x: 36, y: -10 }, spawn: { x: 0, y: 0 },
+    rows: ["~p~", "~p~", "~p~", "~p~", "~p~", "~p~", "~p~", "~p~", "~p~", "~p~", "~p~"],
+    legend: { "~": { tile: "water", room: "reeds" }, p: { tile: "pier", room: "plank" } },
+    rooms: {
+      reeds: { name: "蘆葦", desc: "密密麻麻嘅蘆葦。" },
+      plank: { name: "蘆葦蕩", desc: "窄窄嘅木板橋喺一人多高嘅蘆葦中間穿過，四周只聽到風吹蘆葦沙沙聲，好容易蕩失路。" },
+    },
+  },
+  // 陷空島 盧家莊: the 五鼠 (盧方, 韓彰, 徐慶, 蔣平, 白玉堂)
+  {
+    id: "xiankongdao", name: "陷空島", since: 4,
+    origin: { x: 36, y: -20 }, spawn: { x: 0, y: 4 },
+    rows: [
+      "~~~~~~~~~~~",
+      "~hhhhLhhhh~",
+      "~hBh.:.hTh~",
+      "~h...:...h~",
+      "~hJ..S..Kh~",
+      "~h...:...h~",
+      "~hhhh:hhhh~",
+      "~~~~~:~~~~~",
+      "~~~~~p~~~~~",
+    ],
+    legend: {
+      "~": { tile: "water", room: "lake" }, h: { tile: "house" }, ".": { tile: "lane", room: "xk_garden" },
+      ":": { tile: "road", room: "xk_path" }, p: { tile: "pier", room: "xk_pier" }, S: { tile: "road", room: "xk_yard" },
+      L: { tile: "hall", room: "xk_hall" }, B: { tile: "hut", room: "xk_bai" }, T: { tile: "cave", room: "xk_cave" },
+      J: { tile: "hut", room: "xk_jetty" }, K: { tile: "cave", room: "xk_tunnel" },
+    },
+    rooms: {
+      lake: { name: "湖水", desc: "茫茫湖水。" },
+      house: { name: "莊院", desc: "盧家莊嘅高牆。" },
+      xk_pier: { name: "陷空島碼頭", desc: "木橋喺呢度上岸。岸邊泊住幾隻小船，一條石板路向北通入盧家莊。" },
+      xk_path: { name: "石板路", desc: "石板路兩旁種滿竹，竹林後面隱約見到高高嘅莊牆。" },
+      xk_garden: { name: "莊園", desc: "園入面假山水池佈置得好精巧，不過小心啲：聽講盧家莊周圍佈滿機關。" },
+      xk_yard: { name: "練武場", desc: "一片沙地練武場，四周擺住石鎖、梅花樁，地上有幾個好深嘅腳印。" },
+      xk_hall: { name: "盧家莊正廳", desc: "正廳上高懸一塊匾，寫住「聚義」兩個大字。五張交椅一字排開，係陷空島五位義士議事嘅地方。" },
+      xk_bai: { name: "錦毛小築", desc: "一間雅緻嘅小屋，窗前掛住一把古劍，枱上擺住文房四寶。主人似乎文武雙全，又極之講究。" },
+      xk_cave: { name: "通天窟", desc: "一個陰森森嘅石洞，洞口窄、入面闊，抬頭只見一線天光。聽講南俠展昭都曾經俾人困喺呢度。" },
+      xk_jetty: { name: "水寨", desc: "一間臨水嘅竹屋，牆上掛滿魚叉同水靠，地板下就係湖水，水聲咚咚。" },
+      xk_tunnel: { name: "地道口", desc: "一個斜斜向下嘅地洞，洞壁有新鮮嘅鋤痕，唔知通去邊度。" },
+    },
+  },
+);

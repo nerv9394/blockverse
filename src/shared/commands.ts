@@ -24,6 +24,7 @@ export type Parsed =
   | { kind: "tune"; channel?: string }
   | { kind: "ignore"; target?: string }
   | { kind: "time" }
+  | { kind: "socials" }
   | { kind: "recipes" }
   | { kind: "help" }
   | { kind: "map" }
@@ -75,7 +76,7 @@ export function findItem(word: string): string | null {
 export const HELP = `指令可以自由噉打，唔使空格：殺野狗、問展昭御貓、向說書先生打聽五鼠、學王教頭基本拳腳十次、
 買兩個饅頭、拜展昭為師、去北。名講一半都得（展、小二）。我唔明嘅字，你揀一次我就記住；
 都可以自己教：alias 揍 打（教新字）、alias kk 殺野狗（快捷指令）、unalias kk、alias 睇全部。
-一次打幾個指令用分號：n;n;w　　重複：東 5次、掘東×3、#4 西；再做上一個指令打「再」或者撳 ↻ 掣　　清走舊文字：清屏 / cls，或者撳頂部「清屏」
+一次打幾個指令用分號：n;n;w　　重複：東 5次、掘東×3、#4 西；再做上一個指令打「再」或者撳 ↻ 掣　　清走舊文字：清屏 / cls，或者撳頂部「清屏」　　表情動作一覽：表情 / socials（例如 dunno、hmm、笑展昭）
 
 常用指令（括號入面係中文寫法）：
   n s e w（北 南 東 西）  行去嗰個方向
@@ -397,6 +398,8 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "hp" };
     case "time":
       return { kind: "time" };
+    case "socials":
+      return { kind: "socials" };
     case "dazuo": case "tuna": {
       const amount = parseNumber(rest.replace(/點$/, "")) ?? takeCount(rest).n;
       return amount && amount > 0 ? { kind: "action", action: { type: verb, player, amount } }

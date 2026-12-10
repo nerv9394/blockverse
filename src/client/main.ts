@@ -755,6 +755,9 @@ function run(input: string, fromAi = false, again = false): void {
     }
     case "time": out(`而家係${formatClock(game.time)}。${skyLine(game.time)}`, "sys"); break;
     case "recipes": recipes(); break;
+    case "socials":
+      out(`表情動作（可以加人名，例如 笑展昭、dunno 小二）：\n${C.socials.list().map((so) => `  ${so.words.find((w) => !/^[\x00-\x7f]+$/.test(w)) ?? so.id}（${so.words.filter((w) => /^[\x00-\x7f]+$/.test(w)).join("/") || so.id}）`).join("\n")}`, "box");
+      break;
     case "help": out(HELP, "box"); break;
     case "map": toggleMap(); break;
     case "worlds": openWorlds(); break;

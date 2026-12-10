@@ -115,4 +115,10 @@ Bottom: the small map doubles as the compass (tap / hold a square to walk; the p
 off) beside at most three rows of chips (fight and people first, then 武功… 背包 狀態 建造… 說明), then the
 command input.
 44px touch targets, 16px inputs. UI and game text in Traditional Chinese (Cantonese wording is fine).
-Commands accept English (ES2/LPMud habits) and Chinese aliases.
+Commands are free-form (owner's wish 2026-12-10, "唔好咁死"): `C.verbs` holds every word for each command
+(data/verbs.ts); Chinese needs no spaces (longest command word at the start wins: 打坐 > 打), "向/同/跟 X <verb>"
+puts the person first, counts in Chinese numerals, polite padding stripped, partial names when only one fits.
+`parse(line, player, at, { people })` gets the names in the room from the client. Unknown lines return guesses;
+choosing one teaches the unknown word (`teachWord`, saved per browser), and `alias` / `unalias` let players add
+words and shortcuts themselves, so nobody has to ask a developer for each new word. 打 = fight (a fight with a
+beast is always to the death). An optional AI fallback (player's own key) is an open question for the owner.

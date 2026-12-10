@@ -255,7 +255,13 @@ export class Game {
 
   /** The NPC called `word` on p's tile. */
   findNpc(p: { x: number; y: number }, word: string): { s: NpcState; def: NpcDef } | undefined {
-    return this.npcsAt(p.x, p.y).find((n) => npcMatches(n.def, word));
+    const here = this.npcsAt(p.x, p.y);
+    const exact = here.find((n) => npcMatches(n.def, word));
+    if (exact) return exact;
+    // part of a name is enough when only one person here fits ("展" -> 展昭, "小二" -> 店小二)
+    const w = word.trim();
+    const some = w ? here.filter((n) => n.def.name.includes(w) || !!n.def.title?.includes(w)) : [];
+    return some.length === 1 ? some[0] : undefined;
   }
 
   addPlayer(id: string, name: string): Player {
@@ -493,8 +499,8 @@ export class Game {
         if (!foe) return { ok: false, message: "呢度冇呢個人。" };
         const def = foe.player ? undefined : C.npcs.get(foe.id);
         if (foe.m.faint && a.type === "fight") return { ok: false, message: `${foe.name}已經暈咗。` };
-        if (a.type === "fight" && def?.beast) return { ok: false, message: `${foe.name}聽唔明咩叫比試，要打就要 kill。` };
-        const kill = a.type === "kill";
+        // beasts know no friendly bouts: fighting one is a fight to the death
+        const kill = a.type === "kill" || !!def?.beast;
         mm.fight = { target: foe.id, kill };
         if (mm.busy) delete mm.busy;
         if (!foe.m.fight) foe.m.fight = { target: p.id, kill };

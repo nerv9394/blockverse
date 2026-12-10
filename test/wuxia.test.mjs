@@ -319,7 +319,8 @@ test("kill a wild dog: rounds on the heartbeat, experience, 潛能 and skills gr
   const p = hero(g);
   const m = p.martial;
   const dog = nextTo(g, p, "yegou");
-  assert.equal(g.apply({ type: "fight", player: "p", target: "野狗" }).ok, false, "beasts do not spar");
+  assert.equal(g.apply({ type: "fight", player: "p", target: "野狗" }).ok, true);
+  assert.equal(m.fight.kill, true, "fighting a beast is to the death");
   assert.equal(g.apply({ type: "ask", player: "p", target: "野狗", topic: "name" }).ok, false);
   assert.equal(g.apply({ type: "kill", player: "p", target: "dog" }).ok, true);
   assert.equal(g.npcs.get("yegou").m.fight.target, "p", "it fights back");
@@ -541,4 +542,59 @@ test("parser: list, buy, sell, deposit, withdraw, wield, wear, eat", () => {
   assert.equal(parse("著 皮甲", "p", at).action.type, "wear");
   assert.equal(parse("食 燒雞", "p", at).action.item, "shaoji");
   assert.equal(parse("unwield", "p", at).action.type, "unwield");
+});
+
+// ---------- free-form commands ----------
+
+test("commands without spaces, in everyday order, with Chinese numbers and partial names", async () => {
+  const { normalize, parseNumber, takeCount, teachWord, verbOf } = await import("../dist/shared/commands.js");
+  const at = { x: 0, y: 0 };
+  const inn = { people: ["店小二", "xiao er", "xiaoer", "waiter", "展昭", "南俠", "南俠展昭", "zhan zhao", "zhanzhao", "zhan"] };
+  const a = (line, ctx = inn) => parse(line, "p", at, ctx).action;
+  assert.deepEqual(a("打展昭"), { type: "fight", player: "p", target: "展昭" });
+  assert.deepEqual(a("殺野狗", {}), { type: "kill", player: "p", target: "野狗" });
+  assert.deepEqual(a("問展昭御貓"), { type: "ask", player: "p", target: "展昭", topic: "御貓" });
+  assert.deepEqual(a("向展昭打聽御貓"), { type: "ask", player: "p", target: "展昭", topic: "御貓" });
+  assert.deepEqual(a("向說書先生打聽五鼠", {}), { type: "ask", player: "p", target: "說書先生", topic: "五鼠" });
+  assert.deepEqual(a("ask xiao er about 展昭"), { type: "ask", player: "p", target: "xiao er", topic: "展昭" });
+  assert.deepEqual(a("同王教頭比試", {}), { type: "fight", player: "p", target: "王教頭" });
+  assert.deepEqual(a("拜展昭為師"), { type: "apprentice", player: "p", target: "展昭" });
+  assert.deepEqual(a("學王教頭基本拳腳十次", { people: ["王教頭"] }), { type: "learn", player: "p", target: "王教頭", skill: "unarmed", times: 10 });
+  assert.deepEqual(a("跟展昭學劍"), { type: "learn", player: "p", target: "展昭", skill: "sword", times: undefined });
+  assert.deepEqual(a("學劍 from 展昭"), { type: "learn", player: "p", target: "展昭", skill: "sword", times: undefined });
+  assert.deepEqual(a("練劍十次"), { type: "practice", player: "p", skill: "sword", times: 10 });
+  assert.deepEqual(a("打坐30"), { type: "dazuo", player: "p", amount: 30 });
+  assert.deepEqual(a("打坐 三十"), { type: "dazuo", player: "p", amount: 30 });
+  assert.deepEqual(a("買兩個饅頭"), { type: "buy", player: "p", item: "mantou", count: 2 });
+  assert.deepEqual(a("我想買饅頭"), { type: "buy", player: "p", item: "mantou", count: undefined });
+  assert.deepEqual(a("食饅"), { type: "eat", player: "p", item: "mantou" });
+  assert.deepEqual(a("存全部"), { type: "deposit", player: "p", amount: "all" });
+  assert.equal(a("去北").dir, "n");
+  assert.equal(a("向東行").dir, "e");
+  assert.equal(a("北面").dir, "n");
+  assert.equal(a("ｎ").dir, "n", "full-width letters");
+  assert.equal(a("放木板北").item, "planks");
+  assert.equal(a("掘東").type, "dig");
+  assert.equal(parseNumber("一百五十"), 150);
+  assert.equal(parseNumber("兩"), 2);
+  assert.deepEqual(takeCount("饅頭 3"), { text: "饅頭", n: 3 });
+  assert.equal(normalize("請幫我睇吓啦！"), "睇吓");
+  // unknown: guesses, then the chosen guess teaches the word
+  const u = parse("揍展昭", "p", at, inn);
+  assert.equal(u.kind, "unknown");
+  assert.equal(u.word, "揍");
+  assert.ok(u.options.some((o) => o.verb === "fight" && o.line === "fight 展昭"));
+  assert.equal(teachWord("揍", "fight"), true);
+  assert.equal(verbOf("揍"), "fight");
+  assert.deepEqual(a("揍展昭"), { type: "fight", player: "p", target: "展昭" });
+  assert.equal(teachWord("殺", "fight"), false, "a word with another meaning is not taken");
+  assert.ok(parse("kil 野狗", "p", at).message.includes("kill"), "did you mean");
+});
+
+test("part of a name finds the one person who fits", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  p.x = -2; p.y = -3; // 客店: 店小二 and 展昭
+  assert.ok(g.apply({ type: "ask", player: "p", target: "展", topic: "南俠" }).ok);
+  assert.ok(g.apply({ type: "ask", player: "p", target: "小二", topic: "消息" }).ok);
 });

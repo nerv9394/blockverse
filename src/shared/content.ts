@@ -12,6 +12,8 @@ import type { ShichenDef } from "./time.js";
 import { PLACES } from "./data/places.js";
 import { ROOM_TEXTS } from "./data/roomtext.js";
 import { SHICHEN } from "./data/clock.js";
+import { VERBS } from "./data/verbs.js";
+import type { VerbDef } from "./commands.js";
 import { TILES } from "./data/tiles.js";
 import { ITEMS } from "./data/items.js";
 import { RECIPES } from "./data/recipes.js";
@@ -74,6 +76,8 @@ export const C = {
   roomtexts: new Registry<WildText>("roomtexts", ROOM_TEXTS),
   /** The twelve 時辰, in order. */
   shichen: new Registry<ShichenDef>("shichen", SHICHEN),
+  /** Command words: each record is a command and every way of saying it. */
+  verbs: new Registry<VerbDef>("verbs", VERBS),
 };
 
 /** Every reference between records that points at nothing (empty when the content is sound). */

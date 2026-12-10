@@ -1,7 +1,7 @@
 // Browser client: a MUD-style text screen. Typed or tapped commands become Actions;
 // everything shown is read from the shared game state.
 import { ATTRS, checkDesc, checkName, describeCharacter, rollAttributes, type GenderId } from "../shared/character.js";
-import { HELP, parse } from "../shared/commands.js";
+import { HELP, parse, teachWord, verbOf, type Guess } from "../shared/commands.js";
 import { C } from "../shared/content.js";
 import { Game, seesEvent, type Action, type GameEvent } from "../shared/game.js";
 import { formatMoney, healthWord, rankOf, type Pool } from "../shared/martial.js";
@@ -280,10 +280,100 @@ function othersMoved(a: Action): void {
   else if (!near(o.x, o.y) && near(o.x - d.dx, o.y - d.dy)) out(`${o.character.name}向${d.zh}面離開。`, "say");
 }
 
-function run(line: string): void {
-  if (wizard) { wizardInput(line); return; }
-  out(`> ${line}`, "echo");
-  const c = parse(line, ME, pos());
+// ---------- words the player taught, and their own short commands (kept in this browser) ----------
+
+const WORDS_KEY = "blockverse.words";
+const MACROS_KEY = "blockverse.macros";
+const readMap = (k: string): Record<string, string> => { try { return JSON.parse(localStorage.getItem(k) ?? "{}") ?? {}; } catch { return {}; } };
+const writeMap = (k: string, v: Record<string, string>) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } };
+let macros = readMap(MACROS_KEY);
+for (const [w, v] of Object.entries(readMap(WORDS_KEY))) teachWord(w, v);
+
+function learn(word: string, verb: string): boolean {
+  if (!teachWord(word, verb)) return false;
+  writeMap(WORDS_KEY, { ...readMap(WORDS_KEY), [word]: verb });
+  return true;
+}
+
+/** alias: list; alias <word> <command word>: teach a word; alias <name> <a whole command>: a shortcut. */
+function alias(rest: string): void {
+  const [name, ...more] = rest.trim().split(/\s+/);
+  const body = more.join(" ");
+  if (!name) {
+    const words = Object.entries(readMap(WORDS_KEY)).map(([w, v]) => `  ${w} → ${C.verbs.get(v)?.words.find((x) => !/^[\x00-\x7f]+$/.test(x)) ?? v}`);
+    const ms = Object.entries(macros).map(([k, v]) => `  ${k} → ${v}`);
+    out(words.length || ms.length ? `你教過嘅字：\n${words.join("\n") || "  （冇）"}\n你嘅快捷指令：\n${ms.join("\n") || "  （冇）"}` : "你未教過我任何字。例如：alias 揍 打，或者 alias kk 殺野狗", "box");
+    return;
+  }
+  if (!body) { out("用法：alias <新字> <指令>，例如 alias 揍 打；alias kk 殺野狗", "err"); return; }
+  const verb = more.length === 1 ? verbOf(body) : null;
+  if (verb) {
+    if (learn(name, verb)) out(`記住咗：「${name}」即係「${body}」。`, "good");
+    else out(`「${name}」已經有其他意思，或者唔可以用。`, "err");
+    return;
+  }
+  macros = { ...macros, [name]: body };
+  writeMap(MACROS_KEY, macros);
+  out(`記住咗：打「${name}」就等於打「${body}」。`, "good");
+}
+
+function unalias(name: string): void {
+  const w = name.trim();
+  const words = readMap(WORDS_KEY);
+  if (words[w]) {
+    const rec = C.verbs.get(words[w]);
+    if (rec) C.verbs.add({ ...rec, words: rec.words.filter((x) => x !== w) });
+    delete words[w];
+    writeMap(WORDS_KEY, words);
+    out(`唔再記住「${w}」。`, "sys");
+  } else if (macros[w]) {
+    delete macros[w];
+    writeMap(MACROS_KEY, macros);
+    out(`刪除咗快捷指令「${w}」。`, "sys");
+  } else out(`你冇教過「${w}」。`, "err");
+}
+
+/** Names that may start a command's target here: NPC names, titles, English ids, other players. */
+function peopleHere(): string[] {
+  const p = game?.players.get(ME);
+  if (!p) return [];
+  const names: string[] = [];
+  for (const n of game.npcsAt(p.x, p.y)) names.push(n.def.name, ...(n.def.title ? [n.def.title, n.def.title + n.def.name] : []), ...n.def.ids);
+  for (const o of game.players.values()) if (o.id !== ME && o.character && o.x === p.x && o.y === p.y) names.push(o.character.name);
+  return names;
+}
+
+function guessChips(word: string, options: Guess[]): void {
+  setChips([
+    ...options.map((o) => ({
+      label: o.label,
+      onTap: () => {
+        if (word && learn(word, o.verb)) out(`記住咗：以後「${word}」就係「${o.label.slice(0, 1)}」。`, "good");
+        run(o.line);
+      },
+    })),
+    back,
+  ]);
+}
+
+function run(input: string): void {
+  if (wizard) { wizardInput(input); return; }
+  // several commands in one go: n;n;w
+  const parts = /^['":]/.test(input.trim()) ? [input] : input.split(/[;；]/).map((x) => x.trim()).filter(Boolean);
+  if (parts.length > 1) { for (const p of parts.slice(0, 20)) run(p); return; }
+  let line = input;
+  const first = line.trim().split(/\s+/)[0];
+  if (macros[first]) line = `${macros[first]} ${line.trim().slice(first.length)}`.trim();
+  out(`> ${input}`, "echo");
+  const [verbWord, ...restWords] = line.trim().split(/\s+/);
+  if (verbWord === "alias") { alias(restWords.join(" ")); return; }
+  if (verbWord === "unalias") { unalias(restWords.join(" ")); return; }
+  const c = parse(line, ME, pos(), { people: peopleHere() });
+  if (c.kind === "unknown") {
+    out(c.message, "err");
+    guessChips(c.word, c.options);
+    return;
+  }
   switch (c.kind) {
     case "action": act(c.action); break;
     case "host": startHosting(); break;

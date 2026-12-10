@@ -1,7 +1,7 @@
 // Browser client: a MUD-style text screen. Typed or tapped commands become Actions;
 // everything shown is read from the shared game state.
 import { ATTRS, TRAIT_MAX, traitNames, checkDesc, checkName, describeCharacter, rollAttributes, type GenderId } from "../shared/character.js";
-import { HELP, parse, teachWord, verbOf, type Guess } from "../shared/commands.js";
+import { HELP, parse, parseNumber, teachWord, verbOf, type Guess } from "../shared/commands.js";
 import { C } from "../shared/content.js";
 import { Game, seesEvent, type Action, type GameEvent } from "../shared/game.js";
 import { formatMoney, healthWord, rankOf, type Pool } from "../shared/martial.js";
@@ -377,6 +377,7 @@ function onEvent(e: SessionEvent): void {
       scheduleSave();
       if (e.mine) {
         if (e.message) out(e.message, "good");
+        carryOn(a, e.message);
         if (a.type === "create" || a.type === "admit") { finishCreation(); return; }
         if (a.type === "retire") { save(); startWizard(); return; }
         if (a.type === "move" || a.type === "scene") showRoom(); else drawMap();
@@ -389,6 +390,7 @@ function onEvent(e: SessionEvent): void {
       break;
     }
     case "fail":
+      stopRepeat();
       updateStatus();
       if (wizard) { out(e.message, "err"); startWizard(); return; }
       out(e.message === "做唔到。" ? "嗰邊過唔到。" : e.message, "err");
@@ -582,8 +584,58 @@ function notUnderstood(input: string, message: string, word: string, options: Gu
   });
 }
 
-function run(input: string, fromAi = false): void {
+// ---------- doing things again ----------
+// 再 / ! repeats the last command that did something; "掘東 4次", "東×5", "#3 練劍" repeat a command (one after
+// another as each one lands, stopping at the first failure); digging keeps on until the block breaks.
+const REPEAT_MAX = 20;
+let lastLine = "";
+let repeat: { line: string; left: number } | null = null;
+let autoDig: Action | null = null;
+let againTimer = 0;
+function stopRepeat(): void { repeat = null; autoDig = null; clearTimeout(againTimer); }
+function splitRepeat(line: string): { line: string; n: number } | null {
+  const t = line.trim();
+  const m = t.match(/^#\s*(\d+)\s+(.+)$/);
+  const [cmd, num] = m ? [m[2], m[1]]
+    : (t.match(/^(.+?)\s*[x×*]\s*(\d+)$/i) ?? t.match(/^(.+?)\s*([0-9一二兩三四五六七八九十廿]+)\s*(?:次|下|遍|回)$/) ?? []).slice(1);
+  const n = num ? parseNumber(num) : null;
+  if (!cmd?.trim() || !n || n < 2) return null;
+  return { line: cmd.trim(), n: Math.min(n, REPEAT_MAX) };
+}
+/** After one of my actions lands: carry on with a repeat or a dig in progress. */
+function carryOn(a: Action, message: string | undefined): void {
+  if (a.type === "dig" && /（\d+\/\d+）/.test(message ?? "")) {
+    autoDig = a;
+    againTimer = window.setTimeout(() => { if (autoDig) act(autoDig); }, 220);
+    return;
+  }
+  autoDig = null;
+  if (repeat && repeat.left > 0) {
+    const r = repeat;
+    r.left--;
+    againTimer = window.setTimeout(() => { if (repeat === r) run(r.line, false, true); }, 260);
+  } else repeat = null;
+}
+
+function run(input: string, fromAi = false, again = false): void {
   if (wizard) { wizardInput(input); return; }
+  if (!again && !fromAi) {
+    stopRepeat();
+    if (/^\s*(?:再|再嚟|再來|再做|again|!|！)\s*$/i.test(input)) {
+      if (!lastLine) { out("仲未有可以再做嘅指令。", "err"); return; }
+      input = lastLine;
+    }
+    const r = splitRepeat(input);
+    // learn / practice / buy already take a count themselves (學…十次, 買兩個): leave those to the parser
+    const whole = r ? parse(input, ME, pos(), { people: peopleHere() }) : null;
+    const counted = whole?.kind === "action" && ["times", "count", "amount"].some((k) => k in whole.action);
+    if (r && !counted && !/[;；]/.test(r.line)) {
+      repeat = { line: r.line, left: r.n - 1 };
+      out(`（重複 ${r.n} 次：${r.line}，打其他嘢就停）`, "sys");
+      run(r.line, false, true);
+      return;
+    }
+  }
   // several commands in one go: n;n;w
   const parts = /^['":]/.test(input.trim()) ? [input] : input.split(/[;；]/).map((x) => x.trim()).filter(Boolean);
   if (parts.length > 1) { for (const p of parts.slice(0, 20)) run(p); return; }
@@ -602,7 +654,11 @@ function run(input: string, fromAi = false): void {
   }
   if (c.kind === "error" && !fromAi && aiOn && aiReady()) { notUnderstood(input, c.message, "", []); return; }
   switch (c.kind) {
-    case "action": act(c.action); break;
+    case "action":
+      if (!again && !fromAi) lastLine = input.trim();
+      else if (again && repeat) lastLine = repeat.line;
+      act(c.action);
+      break;
     case "host": startHosting(); break;
     case "join": startJoin(c.code); break;
     case "leave": leaveRoom(); break;
@@ -706,6 +762,7 @@ function mainChips(): Chip[] {
   for (const n of game.npcsAt(p.x, p.y)) now.push({ label: n.def.name, cls: "person", onTap: () => npcChips(n.def) });
   if (m.quests?.active) now.push(cmd("任務", "quest"));
   if (Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) now.push(cmd("執晒", "get all"));
+  if (lastLine) now.push({ label: `↻ ${[...lastLine].slice(0, 6).join("")}`, onTap: () => run("再") });
   return [
     ...now,
     { label: "武功…", onTap: martialChips },

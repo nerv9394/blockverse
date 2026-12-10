@@ -126,4 +126,8 @@ puts the person first, counts in Chinese numerals, polite padding stripped, part
 `parse(line, player, at, { people })` gets the names in the room from the client. Unknown lines return guesses;
 choosing one teaches the unknown word (`teachWord`, saved per browser), and `alias` / `unalias` let players add
 words and shortcuts themselves, so nobody has to ask a developer for each new word. 打 = fight (a fight with a
-beast is always to the death). An optional AI fallback (player's own key) is an open question for the owner.
+beast is always to the death). Optional AI fallback (`client/ai.ts`, owner's choice 2026-12-10): if the browser has Chrome's built-in
+AI (Prompt API, `LanguageModel`, on-device Gemini Nano; desktop Chrome with enough GPU/RAM, not iPhone), the ☰
+sheet shows an "AI 幫手" switch, off by default. When on, a line the parser cannot handle is sent with a short
+list of example commands and what is around; the answer must itself parse (it then runs as if typed, shown as
+"AI 理解為"), otherwise the normal guesses appear. No keys, no servers; the game never depends on it.

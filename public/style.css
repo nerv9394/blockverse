@@ -114,6 +114,11 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .new input { flex: 1; min-height: 44px; font-size: 16px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); }
 .hint { color: var(--muted); font-size: 13px; margin: 8px 0 12px; }
 .list { display: grid; gap: 8px; }
+.ai-row { display: flex; gap: 10px; align-items: center; padding: 10px 0 14px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+.ai-row[hidden] { display: none; }
+.ai-row .grow { flex: 1; }
+.ai-row .hint { margin: 0; }
+#aiBtn[aria-pressed="true"] { background: var(--jade); border-color: var(--jade); color: #10241a; font-weight: 600; }
 .row { display: flex; gap: 8px; align-items: center; }
 .row .grow { flex: 1; text-align: left; }
 .del { min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid #7a3b32; background: transparent; color: #f0a196; }

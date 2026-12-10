@@ -11,6 +11,7 @@ import { basicSkills, isBasic, pointsFor, skillName } from "../shared/skills.js"
 import { effLevel } from "../shared/martial.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
 import { hostRoom, joinRoom, newRoomCode, peerAvailable } from "./net.js";
+import { aiAvailability, aiReady, aiStart, aiStop, aiTranslate } from "./ai.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
 import { key } from "../shared/world.js";
 import { deleteWorld, listWorlds, loadWorld, saveWorld } from "./storage.js";
@@ -365,7 +366,70 @@ function guessChips(word: string, options: Guess[]): void {
   ]);
 }
 
-function run(input: string): void {
+// ---------- optional AI helper (Chrome's built-in model, only if this browser has it) ----------
+
+const AI_KEY = "blockverse.ai";
+let aiOn = false;
+try { aiOn = localStorage.getItem(AI_KEY) === "1"; } catch { /* ignore */ }
+
+const AI_EXAMPLES = [
+  "n / s / e / w（行路）", "look 展昭", "ask 展昭 about 御貓", "fight 王教頭", "kill 野狗", "apprentice 展昭",
+  "learn 王教頭 unarmed 10", "practice sword 10", "enable sword 南俠劍法", "dazuo 30", "tuna 30", "exert", "halt",
+  "buy 饅頭 2", "sell 鐵 3", "list", "eat 饅頭", "wield 鐵劍", "wear 皮甲", "deposit 100", "withdraw all",
+  "quest 王教頭", "report", "giveup", "dig e", "place 木板 n", "craft 木板", "say 你好", "i", "score", "hp", "skills", "time", "help",
+];
+
+/** What the AI needs to know to turn a line into a command: the commands, and what is around. */
+function aiContext(): string {
+  const p = me();
+  const exits = describeRoom(game.world, p.x, p.y, undefined).exits.join(" ");
+  const items = Object.keys(p.inventory).map((id) => C.items.get(id)?.name ?? id).join("、");
+  const skills = Object.keys(p.martial?.skills ?? {}).map((id) => `${C.skills.get(id)?.name ?? id}(${id})`).join("、");
+  return `遊戲指令例子：\n${AI_EXAMPLES.join("\n")}\n基本武功 id：unarmed 拳腳、sword 劍、blade 刀、parry 招架、dodge 輕功、force 內功\n`
+    + `呢度嘅人：${peopleHere().filter((n) => !/^[\x00-\x7f]+$/.test(n)).join("、") || "冇"}\n出口：${exits || "冇"}\n`
+    + `身上物品：${items || "冇"}\n識嘅武功：${skills || "冇"}`;
+}
+
+async function refreshAiRow(): Promise<void> {
+  const state = await aiAvailability();
+  const row = $("aiRow");
+  row.hidden = state === "none" || state === "unavailable";
+  if (row.hidden) return;
+  const btn = $("aiBtn");
+  btn.setAttribute("aria-pressed", String(aiOn));
+  btn.textContent = aiOn ? "開" : "關";
+  $("aiStatus").textContent = aiOn && aiReady() ? "已開：我唔明你打乜嗰陣，會用部機入面嘅 Chrome AI 自動翻譯成指令。"
+    : state === "available" ? "呢部機嘅 Chrome 有內置 AI，可以幫你將自由講法翻譯成指令（唔使上網、免費）。"
+      : "呢部機嘅 Chrome 有內置 AI，第一次開要下載模型（幾 GB，要 Wi-Fi）。";
+}
+
+async function toggleAi(): Promise<void> {
+  if (aiOn) {
+    aiOn = false;
+    aiStop();
+  } else {
+    $("aiStatus").textContent = "準備緊 AI……";
+    aiOn = await aiStart((share) => { $("aiStatus").textContent = `下載緊 AI 模型……${Math.round(share * 100)}%`; });
+    if (!aiOn) out("開唔到 Chrome AI，可能部機唔夠力或者未下載好，遲啲再試。", "err");
+  }
+  try { localStorage.setItem(AI_KEY, aiOn ? "1" : "0"); } catch { /* ignore */ }
+  void refreshAiRow();
+}
+
+/** The parser did not understand: ask the AI (if on), else show guesses. */
+function notUnderstood(input: string, message: string, word: string, options: Guess[]): void {
+  if (!(aiOn && aiReady())) { out(message, "err"); guessChips(word, options); return; }
+  out("（AI 幫緊你諗……）", "sys");
+  void aiTranslate(input, aiContext()).then((cmd) => {
+    const c = cmd ? parse(cmd, ME, pos(), { people: peopleHere() }) : null;
+    if (cmd && c && c.kind !== "unknown" && c.kind !== "error") {
+      out(`AI 理解為：${cmd}`, "sys");
+      run(cmd, true);
+    } else { out(message, "err"); guessChips(word, options); }
+  });
+}
+
+function run(input: string, fromAi = false): void {
   if (wizard) { wizardInput(input); return; }
   // several commands in one go: n;n;w
   const parts = /^['":]/.test(input.trim()) ? [input] : input.split(/[;；]/).map((x) => x.trim()).filter(Boolean);
@@ -373,16 +437,17 @@ function run(input: string): void {
   let line = input;
   const first = line.trim().split(/\s+/)[0];
   if (macros[first]) line = `${macros[first]} ${line.trim().slice(first.length)}`.trim();
-  out(`> ${input}`, "echo");
+  if (!fromAi) out(`> ${input}`, "echo");
   const [verbWord, ...restWords] = line.trim().split(/\s+/);
   if (verbWord === "alias") { alias(restWords.join(" ")); return; }
   if (verbWord === "unalias") { unalias(restWords.join(" ")); return; }
   const c = parse(line, ME, pos(), { people: peopleHere() });
   if (c.kind === "unknown") {
-    out(c.message, "err");
-    guessChips(c.word, c.options);
+    if (fromAi) { out(c.message, "err"); guessChips(c.word, c.options); return; }
+    notUnderstood(input, c.message, c.word, c.options);
     return;
   }
+  if (c.kind === "error" && !fromAi && aiOn && aiReady()) { notUnderstood(input, c.message, "", []); return; }
   switch (c.kind) {
     case "action": act(c.action); break;
     case "host": startHosting(); break;
@@ -712,6 +777,7 @@ function openWorld(seed: string): void {
 }
 
 function openWorlds(): void {
+  void refreshAiRow();
   const list = $("worldList");
   list.replaceChildren();
   const worlds = listWorlds();
@@ -896,6 +962,7 @@ $<HTMLFormElement>("cmdForm").addEventListener("submit", (e) => {
 $("menuBtn").onclick = openWorlds;
 $("mapBtn").onclick = toggleMap;
 $("status").onclick = () => run("hp");
+$("aiBtn").onclick = () => { void toggleAi(); };
 document.querySelectorAll<HTMLElement>("[data-close]").forEach((b) => (b.onclick = closeSheet));
 $("worldSheet").addEventListener("click", (e) => { if (e.target === $("worldSheet")) closeSheet(); });
 const randomSeed = () => Math.random().toString(36).slice(2, 8);
@@ -922,3 +989,6 @@ $("mapBtn").setAttribute("aria-pressed", String(mapOn));
 let last: string | null = null;
 try { last = localStorage.getItem("blockverse.last"); } catch { /* ignore */ }
 openWorld(last ?? "hello");
+
+// the AI helper was on last time and the model is already here: start it quietly (downloads need a tap)
+if (aiOn) void aiAvailability().then((st) => { if (st === "available") void aiStart().then((ok) => { aiOn = ok; }); else aiOn = false; });

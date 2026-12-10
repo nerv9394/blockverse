@@ -913,8 +913,8 @@ function drawMap(): void {
   if (!mapOn || !game) return;
   const p = me();
   const cells: HTMLSpanElement[] = [];
-  for (let dy = -3; dy <= 3; dy++) {
-    for (let dx = -4; dx <= 4; dx++) {
+  for (let dy = -2; dy <= 2; dy++) {
+    for (let dx = -6; dx <= 6; dx++) {
       const x = p.x + dx, y = p.y + dy;
       const t = C.tiles.get(game.world.get(x, y)) ?? C.tiles.get("grass")!;
       const s = document.createElement("span");

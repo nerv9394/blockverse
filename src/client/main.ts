@@ -1243,6 +1243,9 @@ mapEl.addEventListener("pointerdown", (e) => {
   const dx = Number(t.dataset.dx), dy = Number(t.dataset.dy);
   const dir: DirId | null = !dx && !dy ? null : Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? "e" : "w") : dy > 0 ? "s" : "n";
   t.classList.add("touch");
+  // keep the finger's events on the map even if the squares are redrawn under it (iPhone may otherwise drop the
+  // tap, so it seemed to need two)
+  try { mapEl.setPointerCapture(e.pointerId); } catch { /* ignore */ }
   const touch = { dir, x: e.clientX, y: e.clientY, held: 0, walked: false };
   mapTouch = touch;
   if (dir) touch.held = window.setTimeout(() => {
@@ -1265,7 +1268,7 @@ mapEl.addEventListener("pointermove", (e) => {
   if (mapTouch && !mapTouch.walked && Math.hypot(e.clientX - mapTouch.x, e.clientY - mapTouch.y) > MAP_SLOP) endMapTouch(false);
 });
 mapEl.addEventListener("pointerup", () => endMapTouch(true));
-for (const ev of ["pointerleave", "pointercancel"]) mapEl.addEventListener(ev, () => endMapTouch(false));
+mapEl.addEventListener("pointercancel", () => endMapTouch(false));
 
 const ARROWS: Record<string, DirId> = { ArrowUp: "n", ArrowDown: "s", ArrowLeft: "w", ArrowRight: "e" };
 window.addEventListener("keydown", (e) => {

@@ -10,7 +10,7 @@ export const COMMON_TOPICS: Record<string, string> = {
 
 export const NPCS: NpcDef[] = [
   {
-    id: "xiaoer", name: "店小二", ids: ["xiao er", "xiaoer", "waiter"], gender: "male",
+    id: "xiaoer", name: "店小二", ids: ["xiao er", "xiaoer", "waiter"], gender: "male", tags: ["鎮民", "商人"],
     desc: "一個廿幾歲嘅後生，膊頭搭住條白毛巾，手腳勤快，對住邊個都笑口噬噬。",
     home: { tile: "inn" },
     greet: "「客官，裡邊請！住店定食嘢呀？」",
@@ -23,7 +23,7 @@ export const NPCS: NpcDef[] = [
     sells: ["mantou", "shaoji"],
   },
   {
-    id: "qianzhanggui", name: "錢掌櫃", ids: ["qian zhanggui", "zhanggui", "banker"], gender: "male",
+    id: "qianzhanggui", name: "錢掌櫃", ids: ["qian zhanggui", "zhanggui", "banker"], gender: "male", tags: ["鎮民", "商人"],
     desc: "一個瘦削嘅中年人，戴住副圓眼鏡，一手撥算盤，一手按住賬簿，眼角不時瞄住門口。",
     home: { tile: "bank" },
     greet: "「客官係存錢定取錢？通寶錢莊童叟無欺。」",
@@ -35,7 +35,7 @@ export const NPCS: NpcDef[] = [
     bank: true,
   },
   {
-    id: "yanglaoban", name: "楊老闆", ids: ["yang laoban", "laoban", "shopkeeper"], gender: "male",
+    id: "yanglaoban", name: "楊老闆", ids: ["yang laoban", "laoban", "shopkeeper"], gender: "male", tags: ["鎮民", "商人"],
     desc: "雜貨鋪老闆，胖胖地，笑起上嚟兩隻眼瞇埋一條線。",
     home: { tile: "store" },
     greet: "「隨便睇吓，隨便睇吓！」",
@@ -48,7 +48,7 @@ export const NPCS: NpcDef[] = [
     buys: true,
   },
   {
-    id: "zhangtiejiang", name: "張鐵匠", ids: ["zhang tiejiang", "tiejiang", "smith"], gender: "male",
+    id: "zhangtiejiang", name: "張鐵匠", ids: ["zhang tiejiang", "tiejiang", "smith"], gender: "male", tags: ["鎮民", "商人"],
     desc: "一條赤膊大漢，手臂粗過人哋條腳，成身都係爐灰同汗水。",
     home: { tile: "smithy" },
     greet: "張鐵匠停低手上個鎚，向你點一點頭。",
@@ -61,7 +61,7 @@ export const NPCS: NpcDef[] = [
     buys: true,
   },
   {
-    id: "wangjiaotou", name: "王教頭", ids: ["wang jiaotou", "jiaotou", "trainer"], gender: "male",
+    id: "wangjiaotou", name: "王教頭", ids: ["wang jiaotou", "jiaotou", "trainer"], gender: "male", tags: ["鎮民", "武師"],
     desc: "武館嘅教頭，五十出頭，一身短打，雙目有神，雙手滿佈老繭。",
     home: { tile: "wuguan" },
     greet: "「年輕人，想學功夫就要肯捱！」",
@@ -77,7 +77,7 @@ export const NPCS: NpcDef[] = [
     teachesAnyone: true,
   },
   {
-    id: "shuoshu", name: "說書先生", ids: ["shuoshu", "storyteller"], gender: "male",
+    id: "shuoshu", name: "說書先生", ids: ["shuoshu", "storyteller"], gender: "male", tags: ["鎮民"],
     desc: "一位穿長衫嘅老先生，手執摺扇同醒木，講到興起就成個企起身。",
     home: { tile: "teahouse" },
     greet: "說書先生摺扇一揮：「新來嘅客官請坐！今日講三俠五義，下回講唐朝傳奇。」",
@@ -103,7 +103,7 @@ export const NPCS: NpcDef[] = [
     },
   },
   {
-    id: "zhanzhao", name: "展昭", title: "南俠", ids: ["zhan zhao", "zhanzhao", "zhan"], gender: "male",
+    id: "zhanzhao", name: "展昭", title: "南俠", ids: ["zhan zhao", "zhanzhao", "zhan"], gender: "male", tags: ["俠客", "師父"],
     desc: "一位二十出頭嘅年輕俠客，劍眉星目，身穿藍衫，腰間掛住一把古樸嘅寶劍，坐喺度好似一隻收埋爪嘅貓。",
     home: { tile: "inn" },
     greet: "展昭抬頭望咗你一眼，向你拱一拱手。",
@@ -128,7 +128,7 @@ export const NPCS: NpcDef[] = [
     },
   },
   {
-    id: "ouyangchun", name: "歐陽春", title: "北俠", ids: ["ouyang chun", "ouyangchun", "ouyang"], gender: "male",
+    id: "ouyangchun", name: "歐陽春", title: "北俠", ids: ["ouyang chun", "ouyangchun", "ouyang"], gender: "male", tags: ["俠客", "師父"],
     desc: "一位四十幾歲嘅大漢，一把紫色長鬚垂喺胸前，背住一口刀，坐喺蒲團上面，神態從容。",
     home: { tile: "temple" },
     greet: "歐陽春捋一捋紫鬚，微微一笑。",
@@ -154,7 +154,7 @@ export const NPCS: NpcDef[] = [
     },
   },
   {
-    id: "qiuranke", name: "虬髯客", ids: ["qiuran ke", "qiuranke", "qiuran"], gender: "male",
+    id: "qiuranke", name: "虬髯客", ids: ["qiuran ke", "qiuranke", "qiuran"], gender: "male", tags: ["俠客", "師父"],
     desc: "一個中等身材嘅大漢，滿面赤色捲鬚好似虬龍，坐喺角落自斟自飲，腳邊放住一個皮囊。",
     home: { tile: "teahouse" },
     greet: "虬髯客斜眼望咗你一眼，又繼續飲佢嘅酒。",
@@ -179,7 +179,7 @@ export const NPCS: NpcDef[] = [
   },
   // Out in the wild: beasts of 《山海經》 (南山經) and a bandit, for a first taste of the 江湖.
   {
-    id: "yegou", name: "野狗", ids: ["dog", "ye gou"], gender: "male", beast: true,
+    id: "yegou", name: "野狗", ids: ["dog", "ye gou"], gender: "male", tags: ["野獸"], beast: true,
     desc: "一隻瘦骨嶙峋嘅野狗，毛甩甩下，見到人就齜牙。",
     home: { gate: "s", dist: 3 },
     chat: ["野狗喺地上嗅嚟嗅去。", "野狗對住你低聲咆哮。"],
@@ -190,7 +190,7 @@ export const NPCS: NpcDef[] = [
     reward: { exp: 10 }, respawn: 40,
   },
   {
-    id: "xingxing", name: "狌狌", ids: ["xingxing", "monkey"], gender: "male", beast: true,
+    id: "xingxing", name: "狌狌", ids: ["xingxing", "monkey"], gender: "male", tags: ["野獸"], beast: true,
     desc: "一隻似猴嘅怪獸，兩隻耳仔雪白，時而四腳伏地爬行，時而好似人咁企起身行路。據講食咗佢嘅肉，行路就特別快。",
     home: { gate: "n", dist: 5 },
     chat: ["狌狌企起身，學人咁行咗兩步。", "狌狌搔搔白色嘅耳仔，好奇咁望住你。"],
@@ -201,7 +201,7 @@ export const NPCS: NpcDef[] = [
     reward: { exp: 25 }, respawn: 60,
   },
   {
-    id: "lushu", name: "鹿蜀", ids: ["lushu"], gender: "male", beast: true,
+    id: "lushu", name: "鹿蜀", ids: ["lushu"], gender: "male", tags: ["野獸"], beast: true,
     desc: "一隻似馬嘅異獸，頭係白色，身上有老虎咁嘅斑紋，條尾紅過火。佢叫起上嚟好似有人唱歌。",
     home: { gate: "e", dist: 7 },
     chat: ["鹿蜀仰頭長嘶，聲音好似有人喺度唱歌。", "鹿蜀甩一甩條紅色嘅尾。"],
@@ -212,7 +212,7 @@ export const NPCS: NpcDef[] = [
     reward: { exp: 100 }, respawn: 90,
   },
   {
-    id: "huahuai", name: "猾褢", ids: ["huahuai"], gender: "male", beast: true, aggressive: true,
+    id: "huahuai", name: "猾褢", ids: ["huahuai"], gender: "male", tags: ["野獸"], beast: true, aggressive: true,
     desc: "一隻似人嘅怪物，背脊生滿豬咁嘅硬鬣，平時住喺山洞。聽講佢一出現，附近就有大徭役。",
     home: { gate: "w", dist: 8 },
     chat: ["猾褢喺洞口低聲嘶吼。", "猾褢背上嘅硬鬣一條條豎起。"],
@@ -223,7 +223,7 @@ export const NPCS: NpcDef[] = [
     reward: { exp: 180 }, respawn: 120,
   },
   {
-    id: "shanzei", name: "山賊", ids: ["bandit", "shan zei"], gender: "male", aggressive: true,
+    id: "shanzei", name: "山賊", ids: ["bandit", "shan zei"], gender: "male", tags: ["賊"], aggressive: true,
     desc: "一個滿面橫肉嘅大漢，頭上包住塊黑布，手執一把鋼刀，眼神兇狠。",
     home: { gate: "s", dist: 9 },
     greet: "「此山係我開，此樹係我栽！留低買路錢！」",
@@ -235,7 +235,7 @@ export const NPCS: NpcDef[] = [
   },
   // ---------- 茉花村 (world generation 4) ----------
   {
-    id: "dingzhaolan", name: "丁兆蘭", title: "雙俠", ids: ["ding zhaolan", "dingzhaolan"], gender: "male",
+    id: "dingzhaolan", name: "丁兆蘭", title: "雙俠", ids: ["ding zhaolan", "dingzhaolan"], gender: "male", tags: ["俠客", "師父", "丁家"],
     desc: "茉花村丁家莊嘅大莊主，三十出頭，面容斯文，腰間佩劍，舉手投足都有世家風範。",
     home: { room: "mh_hall" },
     greet: "「遠來係客，請坐請坐！」",
@@ -258,7 +258,7 @@ export const NPCS: NpcDef[] = [
     },
   },
   {
-    id: "dingzhaohui", name: "丁兆蕙", title: "雙俠", ids: ["ding zhaohui", "dingzhaohui"], gender: "male",
+    id: "dingzhaohui", name: "丁兆蕙", title: "雙俠", ids: ["ding zhaohui", "dingzhaohui"], gender: "male", tags: ["俠客", "丁家"],
     desc: "丁家二莊主，比哥哥後生幾年，眉目間多咗幾分頑皮，一睇就知係愛熱鬧嘅人。",
     home: { room: "mh_hall" },
     greet: "丁兆蕙向你眨一眨眼，笑咗一笑。",
@@ -274,7 +274,7 @@ export const NPCS: NpcDef[] = [
     exp: 500_000,
   },
   {
-    id: "yuweng", name: "老漁翁", ids: ["yu weng", "yuweng", "fisherman"], gender: "male",
+    id: "yuweng", name: "老漁翁", ids: ["yu weng", "yuweng", "fisherman"], gender: "male", tags: ["村民", "商人"],
     desc: "一個曬到黑實嘅老漁翁，戴住頂竹笠，手上補緊魚網。",
     home: { room: "mh_fisher" },
     greet: "「今朝啱啱打上嚟嘅魚，好新鮮㗎！」",
@@ -287,7 +287,7 @@ export const NPCS: NpcDef[] = [
     buys: true,
   },
   {
-    id: "chapo", name: "茶寮阿婆", ids: ["cha po", "chapo"], gender: "female",
+    id: "chapo", name: "茶寮阿婆", ids: ["cha po", "chapo"], gender: "female", tags: ["村民", "商人"],
     desc: "一位頭髮花白嘅阿婆，手腳仲好爽利，見到客人就笑。",
     home: { room: "mh_tea" },
     greet: "「後生仔，飲杯茶歇吓腳啦。」",
@@ -297,7 +297,7 @@ export const NPCS: NpcDef[] = [
   },
   // ---------- 陷空島 盧家莊: 五鼠 (world generation 4) ----------
   {
-    id: "lufang", name: "盧方", title: "鑽天鼠", ids: ["lu fang", "lufang"], gender: "male",
+    id: "lufang", name: "盧方", title: "鑽天鼠", ids: ["lu fang", "lufang"], gender: "male", tags: ["俠客", "師父", "五鼠"],
     desc: "陷空島盧家莊莊主，五鼠之首，四十來歲，面相忠厚，身材高瘦，據講爬高嘅本事天下無雙。",
     home: { room: "xk_hall" },
     greet: "「朋友遠道而嚟，請坐。」",
@@ -318,7 +318,7 @@ export const NPCS: NpcDef[] = [
     },
   },
   {
-    id: "baiyutang", name: "白玉堂", title: "錦毛鼠", ids: ["bai yutang", "baiyutang", "bai"], gender: "male",
+    id: "baiyutang", name: "白玉堂", title: "錦毛鼠", ids: ["bai yutang", "baiyutang", "bai"], gender: "male", tags: ["俠客", "師父", "五鼠"],
     desc: "一位二十出頭嘅白衣少年，相貌俊美，眉宇之間帶住一股傲氣，腰間懸住一把古劍。",
     home: { room: "xk_bai" },
     greet: "白玉堂斜眼睇咗你一下，冷冷咁哼咗一聲。",
@@ -341,7 +341,7 @@ export const NPCS: NpcDef[] = [
     },
   },
   {
-    id: "jiangping", name: "蔣平", title: "翻江鼠", ids: ["jiang ping", "jiangping"], gender: "male",
+    id: "jiangping", name: "蔣平", title: "翻江鼠", ids: ["jiang ping", "jiangping"], gender: "male", tags: ["俠客", "五鼠"],
     desc: "一個身材瘦細嘅中年人，面色黃黃，似乎有病，但雙眼精光四射。佢水性之好，可以喺水底睜眼視物。",
     home: { room: "xk_jetty" },
     greet: "蔣平擘大雙眼打量你：「咦，又有生面人上島？」",
@@ -354,7 +354,7 @@ export const NPCS: NpcDef[] = [
     exp: 500_000,
   },
   {
-    id: "hanzhang", name: "韓彰", title: "徹地鼠", ids: ["han zhang", "hanzhang"], gender: "male",
+    id: "hanzhang", name: "韓彰", title: "徹地鼠", ids: ["han zhang", "hanzhang"], gender: "male", tags: ["俠客", "五鼠"],
     desc: "一條粗壯嘅漢子，雙手滿佈泥漿，身旁放住一把小鋤頭。",
     home: { room: "xk_tunnel" },
     greet: "韓彰拍拍手上嘅泥：「小心腳下，呢度周圍都係地道。」",
@@ -364,7 +364,7 @@ export const NPCS: NpcDef[] = [
     exp: 450_000,
   },
   {
-    id: "xuqing", name: "徐慶", title: "穿山鼠", ids: ["xu qing", "xuqing"], gender: "male",
+    id: "xuqing", name: "徐慶", title: "穿山鼠", ids: ["xu qing", "xuqing"], gender: "male", tags: ["俠客", "五鼠"],
     desc: "一個黑面大漢，粗手大腳，說話大聲，一望就知係直腸直肚嘅人。",
     home: { room: "xk_yard" },
     greet: "「喂！你係邊個？嚟同我過兩招吖！」",
@@ -373,5 +373,33 @@ export const NPCS: NpcDef[] = [
     skills: { unarmed: 110, dodge: 80, parry: 100, force: 80 },
     attrs: { str: 24, con: 22 },
     exp: 450_000,
+  },
+  // ---------- people of the night ----------
+  {
+    id: "gengfu", name: "更夫", ids: ["geng fu", "gengfu", "watchman"], gender: "male", tags: ["鎮民"],
+    desc: "一個駝背嘅老更夫，一手提燈籠，一手拎住梆子同銅鑼，喺街上慢慢行。",
+    home: { room: "street_n" }, night: true, wander: { chance: 0.3, radius: 6, inPlace: true },
+    greet: "「咁夜仲喺街度行？後生仔，早啲返去瞓啦。」",
+    chat: ["咚——咚！更夫敲住梆子：「天乾物燥，小心火燭！」", "更夫提高燈籠，四圍照咗一照。"],
+    ask: {
+      "消息|rumors|news": "「夜晚行得多，乜都見過。前幾晚我見到有條黑影喺屋頂飛過，快到好似一陣風……」",
+      "黑影|屋頂": "「一眨眼就唔見咗，似係個女人。我老人家眼花，你當我冇講過。」",
+    },
+  },
+  {
+    id: "nieyinniang", name: "聶隱娘", ids: ["nie yinniang", "nieyinniang", "yinniang"], gender: "female", tags: ["俠客", "隱士"],
+    desc: "一個瘦削嘅黑衣女子，背後插住一把羊角匕首，眼神冷得好似冰。你眨一眨眼，佢好似又唔喺原來嗰度。",
+    home: { room: "roadside" }, night: true, wander: { chance: 0.15, radius: 4, inPlace: true },
+    chat: ["聶隱娘望住屋頂，好似聽緊啲你聽唔到嘅聲。", "一陣冷風吹過，聶隱娘嘅衣角紋風不動。"],
+    ask: {
+      "師父|尼姑": "「我十歲嗰年，師父將我帶入深山，教我白日刺人，人不能見。其他嘅……我唔想講。」",
+      "精精兒|空空兒|劉昌裔": "「魏帥派精精兒、空空兒嚟行刺劉公。精精兒俾我斬咗；空空兒神出鬼沒，我唯有叫劉公頸上圍住于闐玉，自己化成蠛蠓躲入佢腸中，先避得過。」",
+      "匕首|羊角匕首": "「呢把匕首，殺過嘅人比你見過嘅人仲多。」",
+      "name|名字|你係邊個": "「聶隱娘。記住咗，就當你冇見過我。」",
+    },
+    skills: { dodge: 200, parry: 150, unarmed: 120, force: 150, sword: 180 },
+    attrs: { dex: 28, wis: 24, cor: 24 },
+    weapon: { name: "羊角匕首", kind: "sword", damage: 50 },
+    exp: 2_000_000,
   },
 ];

@@ -15,6 +15,8 @@ import { SHICHEN } from "./data/clock.js";
 import { VERBS } from "./data/verbs.js";
 import { QUESTS } from "./data/quests.js";
 import type { QuestDef } from "./quests.js";
+import type { ReactionDef } from "./reactions.js";
+import { REACTIONS } from "./data/reactions.js";
 import type { VerbDef } from "./commands.js";
 import { TILES } from "./data/tiles.js";
 import { ITEMS } from "./data/items.js";
@@ -82,6 +84,8 @@ export const C = {
   verbs: new Registry<VerbDef>("verbs", VERBS),
   /** Errands people give. */
   quests: new Registry<QuestDef>("quests", QUESTS),
+  /** How NPCs react to what happens around them (by NPC or by tag). */
+  reactions: new Registry<ReactionDef>("reactions", REACTIONS),
 };
 
 /** Every reference between records that points at nothing (empty when the content is sound). */
@@ -103,6 +107,14 @@ export function checkContent(): string[] {
     if ("bring" in g) need(C.items.has(g.bring.item), `quest ${q.id}: bring ${g.bring.item}`);
     if ("visit" in g) need(C.places.list().some((p) => !!p.rooms[g.visit.room]), `quest ${q.id}: visit ${g.visit.room}`);
     if (q.reward.item) need(C.items.has(q.reward.item.id), `quest ${q.id}: reward ${q.reward.item.id}`);
+  }
+  const tags = new Set(C.npcs.list().flatMap((n) => n.tags ?? []));
+  for (const r of C.reactions.list()) {
+    if (r.npc) need(C.npcs.has(r.npc), `reaction ${r.id}: npc ${r.npc}`);
+    else need(!!r.tags?.length && r.tags.some((t) => tags.has(t)), `reaction ${r.id}: no NPC has its tags`);
+    if (r.with) need(C.npcs.has(r.with), `reaction ${r.id}: with ${r.with}`);
+    if (r.disciple && r.disciple !== "self") need(C.npcs.has(r.disciple), `reaction ${r.id}: disciple of ${r.disciple}`);
+    need(r.lines.length > 0 || !!r.effect, `reaction ${r.id}: does nothing`);
   }
   for (const r of C.recipes.list()) {
     for (const id of Object.keys(r.inputs)) need(C.items.has(id), `recipe ${r.id}: input ${id}`);

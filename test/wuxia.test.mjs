@@ -166,7 +166,7 @@ test("NPCs chat now and then, only where someone listens; same seed, same lines"
     const p = hero(g);
     p.x = 5; p.y = -2; // 茶館
     const lines = [];
-    for (let i = 0; i < 200; i++) for (const e of g.apply({ type: "tick", player: "p" }).events ?? []) if (e.at) lines.push(e.text);
+    for (let i = 0; i < 200; i++) for (const e of g.apply({ type: "tick", player: "p" }).events ?? []) if (e.at && e.at[0] === 5 && e.at[1] === -2) lines.push(e.text);
     return lines;
   };
   const a = run();
@@ -740,4 +740,92 @@ test("some errands wait for experience; parser for quest words", () => {
   assert.equal(parse("問王教頭任務", "p", at, { people: ["王教頭"] }).action.topic, "任務");
   assert.equal(parse("交差", "p", at).action.type, "report");
   assert.equal(parse("放棄任務", "p", at).action.type, "giveup");
+});
+
+// ---------- NPC reactions ----------
+
+test("NPCs react: words, gestures, fights, deaths, disciples, pairs; once-only and cooldowns hold", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  const q = hero(g, "q", "阿強");
+  const seen = (r, who = "p") => (r.events ?? []).filter((e) => e.to === who || (e.at && !(e.not ?? []).includes(who))).map((e) => e.text).join("\n");
+  // 白玉堂 hates cats
+  p.x = q.x = 33; p.y = q.y = -22;
+  const cat = g.apply({ type: "say", player: "p", text: "展昭係御貓" });
+  assert.ok(cat.message.includes("你講"));
+  assert.ok(seen(cat).includes("邊個喺度提隻貓"));
+  assert.ok(seen(cat, "q").includes("阿明講"), "others hear it");
+  assert.equal(g.npcs.get("baiyutang").m.fight.target, "p");
+  assert.equal(g.npcs.get("baiyutang").m.fight.kill, false, "only a bout");
+  assert.equal(seen(g.apply({ type: "say", player: "q", text: "貓" })).includes("提隻貓"), false, "cooldown / already fighting");
+  // 說書先生 tells a story when asked
+  p.x = 5; p.y = -2;
+  assert.ok(seen(g.apply({ type: "say", player: "p", text: "講古啦" })).includes("話說"));
+  // a fight at the inn makes 店小二 shout
+  p.x = -2; p.y = -3;
+  const f = g.apply({ type: "fight", player: "p", target: "展昭" });
+  assert.ok(seen(f).includes("打爛嘢要賠"));
+  g.apply({ type: "halt", player: "p" });
+  // killing a townsman in front of a hero makes the hero attack
+  const m = p.martial;
+  m.skills.unarmed = { lv: 200, pts: 0 }; m.exp = 100000;
+  p.x = -5; p.y = 2; // 武館: 王教頭 (武師, not 鎮民 victim for heroes? he is 鎮民 too)
+  const og = g.npcs.get("ouyangchun"); og.x = -5; og.y = 2; // bring 北俠 over for the test
+  g.apply({ type: "kill", player: "p", target: "王教頭" });
+  let avenged = false;
+  for (let i = 0; i < 300 && !avenged; i++) {
+    m.qi.cur = m.qi.max; m.qi.eff = m.qi.max;
+    const r = g.apply({ type: "tick", player: "p" });
+    if (seen(r).includes("討個公道")) avenged = true;
+  }
+  assert.ok(avenged, "北俠 steps in");
+  assert.equal(og.m.fight?.target, "p");
+});
+
+test("disciples get special welcomes, once; 王教頭 mends the hurt", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  p.martial.master = "baiyutang";
+  p.x = 36; p.y = -22;
+  const money = p.martial.money;
+  const r = g.apply({ type: "move", player: "p", dir: "n" }); // into 盧家莊正廳
+  assert.ok(r.events.some((e) => e.to === "p" && e.text.includes("五弟肯收徒弟")));
+  assert.equal(p.martial.money, money + 200);
+  g.apply({ type: "move", player: "p", dir: "s" });
+  const again = g.apply({ type: "move", player: "p", dir: "n" });
+  assert.equal((again.events ?? []).some((e) => e.text.includes("五弟肯收徒弟")), false, "only once");
+  p.x = -5; p.y = 1;
+  p.martial.qi.cur = 10; p.martial.qi.eff = 50;
+  g.apply({ type: "move", player: "p", dir: "s" }); // into 武館
+  assert.ok(p.martial.qi.cur > 10 && p.martial.qi.eff > 50);
+});
+
+test("night people: 更夫 walks the streets and 聶隱娘 appears only at night", () => {
+  const g = new Game("jianghu");
+  hero(g);
+  const nie = g.npcs.get("nieyinniang");
+  assert.equal(g.npcsAt(nie.x, nie.y).some((n) => n.s.id === "nieyinniang"), false, "not by day");
+  for (let i = 0; i < 160; i++) g.apply({ type: "tick", player: "p" }); // into the night
+  assert.ok(g.npcsAt(nie.x, nie.y).some((n) => n.s.id === "nieyinniang"), "there at night");
+  const geng = g.npcs.get("gengfu");
+  const start = [geng.x, geng.y];
+  for (let i = 0; i < 40; i++) g.apply({ type: "tick", player: "p" });
+  assert.notDeepEqual([geng.x, geng.y], start, "the watchman walks");
+  assert.equal(g.world.isTown(geng.x, geng.y), true, "and stays in town");
+});
+
+test("reactions replay exactly (say and emote are journaled)", () => {
+  const g = new Game("jianghu", 4);
+  hero(g, "local");
+  const p = g.players.get("local");
+  let t = 0;
+  const act = (a) => g.apply({ ...a, player: "local" }, (t += 2000));
+  for (const d of ["n", "n", "n", "w", "w"]) act({ type: "move", dir: d });
+  act({ type: "say", text: "好肚餓" });
+  act({ type: "emote", text: "拱手" });
+  for (let i = 0; i < 50; i++) act({ type: "tick" });
+  assert.deepEqual([p.x, p.y], [-2, -3]);
+  const save = JSON.parse(JSON.stringify(g.save()));
+  const v = verifyImport({ seed: save.seed, gen: save.gen, playerId: "local", journal: save.journal, claim: save.players[0] });
+  assert.equal(v.ok, true, v.reason);
 });

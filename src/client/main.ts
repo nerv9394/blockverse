@@ -467,8 +467,8 @@ function run(input: string, fromAi = false): void {
     case "help": out(HELP, "box"); break;
     case "map": toggleMap(); break;
     case "worlds": openWorlds(); break;
-    case "say": session.chat("say", c.text); break;
-    case "emote": session.chat("emote", c.text); break;
+    case "say": act({ type: "say", player: ME, text: c.text }); break;
+    case "emote": act({ type: "emote", player: ME, text: c.text }); break;
     case "error": out(c.message, "err"); break;
   }
   showMain();

@@ -62,6 +62,12 @@ export interface NpcDef {
   buys?: boolean;
   /** Keeps money for people (錢莊). */
   bank?: boolean;
+  /** Groups it belongs to, for reactions shared by many NPCs (鎮民, 商人, 俠客, 師父, 五鼠, 野獸…). */
+  tags?: string[];
+  /** Only about at night (true) or by day (false); missing: always. */
+  night?: boolean;
+  /** Walks about: each tick this chance of a step, staying within `radius` of home (and inside places if `inPlace`). */
+  wander?: { chance: number; radius: number; inPlace?: boolean };
   /** A beast: no speech, no 拜師, not a person. */
   beast?: boolean;
 }

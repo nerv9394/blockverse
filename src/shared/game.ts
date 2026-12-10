@@ -10,6 +10,7 @@ import { npcAnswer, npcMatches, npcTopics, type NpcDef } from "./npcs.js";
 import { findRoom, findTile, gateSpot, placeAt, respawnSpot, spawnSpot } from "./places.js";
 import { goalText, type QuestDef } from "./quests.js";
 import { QUEST_WORDS } from "./data/quests.js";
+import type { ReactionDef, ReactionTrigger } from "./reactions.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, improve, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
 import { phrase, potCap, strike, type Fighter } from "./combat.js";
@@ -67,7 +68,10 @@ export type Action =
   /** Ask someone for an errand; report back to them; give up the errand in hand. */
   | { type: "quest"; player: string; target: string }
   | { type: "report"; player: string; target?: string }
-  | { type: "giveup"; player: string };
+  | { type: "giveup"; player: string }
+  /** Speech and gestures in the room (actions, so NPCs can react the same way on every copy). */
+  | { type: "say"; player: string; text: string }
+  | { type: "emote"; player: string; text: string };
 
 /** One applied action and when it happened (ms, from the client clock). */
 export interface JournalEntry { a: Action; t: number }
@@ -117,7 +121,14 @@ export interface NpcState {
   m?: Martial;
   /** Ticks until it comes back, while dead. */
   dead?: number;
+  /** Reaction id -> game time before which it will not be used again. */
+  cool?: Record<string, number>;
+  /** Reaction id -> players who already saw a once-only reaction. */
+  once?: Record<string, string[]>;
 }
+
+/** Longest say / emote text. */
+export const SAY_MAX = 200;
 
 /** Ticks a beaten fighter lies unconscious. */
 export const FAINT_TICKS = 6;
@@ -222,9 +233,14 @@ export class Game {
     const out: { s: NpcState; def: NpcDef }[] = [];
     for (const s of this.npcs.values()) {
       const def = C.npcs.get(s.id);
-      if (def && !s.dead && s.x === x && s.y === y) out.push({ s, def });
+      if (def && !s.dead && s.x === x && s.y === y && this.about(def, s)) out.push({ s, def });
     }
     return out;
+  }
+
+  /** Is this NPC about at this hour (night-only people sleep by day, unless caught in a fight)? */
+  private about(def: NpcDef, s: NpcState): boolean {
+    return def.night === undefined || def.night === clockAt(this.time).night || !!s.m?.fight;
   }
 
   /** A player or a living NPC, as a fighter. */
@@ -241,7 +257,7 @@ export class Game {
     }
     const s = this.npcs.get(id);
     const def = s && C.npcs.get(s.id);
-    if (!s || !def || s.dead) return undefined;
+    if (!s || !def || s.dead || !this.about(def, s)) return undefined;
     s.m ??= npcMartial(def);
     return { id, name: def.name, x: s.x, y: s.y, m: s.m, attrs: npcAttrs(def), armor: 0, weapon: def.weapon, moves: def.moves, defend: def.defend, player: false };
   }
@@ -516,6 +532,7 @@ export class Game {
         if (foe.m.busy) { delete foe.m.busy; this.emit({ to: foe.id, text: "你被打斷，唯有停止運功！" }); }
         const line = kill ? `$N大喝一聲：「納命嚟！」向$n撲過去！` : `$N向$n拱一拱手：「請指教！」`;
         this.fightText(this.fighter(p.id)!, foe, line);
+        this.react("fight", p, { skip: foe.id });
         return { ok: true };
       }
       case "jiali": {
@@ -656,6 +673,18 @@ export class Game {
         delete log.active;
         return { ok: true, message: `你放棄咗任務「${q?.name ?? "？"}」。` };
       }
+      case "say": case "emote": {
+        const text = String(a.text ?? "").replace(/\s+/g, " ").trim().slice(0, SAY_MAX);
+        if (!text) return { ok: false, message: a.type === "say" ? "你想講咩？" : "你想做咩動作？" };
+        if (a.type === "say") {
+          this.room(p, `${p.name}講：「${text}」`);
+          this.react("say", p, { text });
+          return { ok: true, message: `你講：「${text}」` };
+        }
+        this.room(p, `${p.name}${text}`);
+        this.react("emote", p, { text });
+        return { ok: true, message: `你${text}` };
+      }
       case "describe": {
         const err = checkDesc(a.text);
         if (err) return { ok: false, message: err };
@@ -703,6 +732,7 @@ export class Game {
         p.x = nx; p.y = ny;
         this.visited(p);
         for (const n of this.npcsAt(nx, ny)) if (n.def.greet) this.emit({ to: p.id, text: say(n.def, n.def.greet) });
+        this.react("enter", p);
         return { ok: true };
       }
       case "ask": {
@@ -771,9 +801,15 @@ export class Game {
     this.npcLife();
     this.combatRound();
     for (const n of this.npcs.values()) {
+      const def = C.npcs.get(n.id);
+      if (!def || n.dead || !this.about(def, n) || n.m?.fight || n.m?.faint) continue;
+      if (![...this.players.values()].some((p) => p.character && p.x === n.x && p.y === n.y)) continue;
+      if (this.reactOne(n, def, "idle", undefined, {})) continue;
+    }
+    for (const n of this.npcs.values()) {
       const i = seedFromText(n.id);
       const def = C.npcs.get(n.id);
-      if (n.dead || !def?.chat?.length || n.m?.fight || n.m?.faint || hash2(this.world.seed, this.time, i, 31) * NPC_CHAT_EVERY >= 1) continue;
+      if (n.dead || !def?.chat?.length || !this.about(def, n) || n.m?.fight || n.m?.faint || hash2(this.world.seed, this.time, i, 31) * NPC_CHAT_EVERY >= 1) continue;
       if (![...this.players.values()].some((p) => p.character && p.x === n.x && p.y === n.y)) continue;
       this.emit({ at: [n.x, n.y], text: def.chat[Math.floor(hash2(this.world.seed, this.time, i, 32) * def.chat.length)] });
     }
@@ -842,6 +878,82 @@ export class Game {
     }
   }
 
+  /** A wandering NPC may take a step, staying near home (and inside places, if it must). */
+  private wander(s: NpcState, def: NpcDef): void {
+    const w = def.wander!;
+    if (this.rand() >= w.chance) return;
+    const home = this.homeOf(def);
+    const dirs: Dir[] = ["n", "s", "e", "w"];
+    const dir = dirs[Math.floor(this.rand() * 4)];
+    const [dx, dy] = DELTA[dir];
+    const nx = s.x + dx, ny = s.y + dy;
+    if (!isWalkable(this.world.get(nx, ny))) return;
+    if (w.inPlace && !this.world.isTown(nx, ny)) return;
+    if (home && Math.max(Math.abs(nx - home.x), Math.abs(ny - home.y)) > w.radius) return;
+    const zh = { n: "北", s: "南", e: "東", w: "西" }[dir];
+    this.emit({ at: [s.x, s.y], text: `${def.name}向${zh}面行咗去。` });
+    s.x = nx; s.y = ny;
+    this.emit({ at: [nx, ny], text: `${def.name}行咗過嚟。` });
+  }
+
+  /** Reactions of the NPCs on p's tile to something p did or saw. */
+  private react(on: ReactionTrigger, p: Player, extra: { text?: string; skip?: string; victim?: NpcDef } = {}): void {
+    for (const n of this.npcsAt(p.x, p.y)) {
+      if (n.s.id === extra.skip || n.s.m?.faint || (n.s.m?.fight && on !== "death")) continue;
+      this.reactOne(n.s, n.def, on, p, extra);
+    }
+  }
+
+  /** The first reaction of this NPC that fits; true if one happened. */
+  private reactOne(s: NpcState, def: NpcDef, on: ReactionTrigger, p: Player | undefined, extra: { text?: string; victim?: NpcDef }): boolean {
+    const m = p?.martial;
+    const night = clockAt(this.time).night;
+    for (const r of C.reactions.list()) {
+      if (r.on !== on) continue;
+      if (r.npc ? r.npc !== def.id : !r.tags?.some((t) => def.tags?.includes(t))) continue;
+      if (r.words && !r.words.some((w) => extra.text?.includes(w))) continue;
+      if (r.night !== undefined && r.night !== night) continue;
+      if (r.with && !this.npcsAt(s.x, s.y).some((o) => o.s.id === r.with)) continue;
+      if (r.minExp !== undefined && (m?.exp ?? 0) < r.minExp) continue;
+      if (r.hurt && !(m && m.qi.cur < m.qi.max / 2)) continue;
+      if (r.armed && !(p && this.fighter(p.id)?.weapon)) continue;
+      if (r.minMoney !== undefined && (m?.money ?? 0) < r.minMoney) continue;
+      if (r.disciple && m?.master !== (r.disciple === "self" ? def.id : r.disciple)) continue;
+      if (r.victimTags && !r.victimTags.some((t) => extra.victim?.tags?.includes(t))) continue;
+      if ((s.cool?.[r.id] ?? 0) > this.time) continue;
+      if (r.once && p && s.once?.[r.id]?.includes(p.id)) continue;
+      if (r.chance !== undefined && this.rand() >= r.chance) continue;
+      this.doReaction(s, def, r, p, extra.victim);
+      return true;
+    }
+    return false;
+  }
+
+  private doReaction(s: NpcState, def: NpcDef, r: ReactionDef, p: Player | undefined, victim?: NpcDef): void {
+    if (r.cooldown) (s.cool ??= {})[r.id] = this.time + r.cooldown;
+    if (r.once && p) ((s.once ??= {})[r.id] ??= []).push(p.id);
+    const line = r.lines[Math.floor(this.rand() * r.lines.length)] ?? "";
+    const fill = (who: string) => line.replace(/\$N/g, def.name).replace(/\$P/g, who).replace(/\$V/g, victim?.name ?? "");
+    if (line) {
+      if (p) {
+        this.emit({ to: p.id, text: fill("你") });
+        this.emit({ at: [s.x, s.y], not: [p.id], text: fill(p.name) });
+      } else this.emit({ at: [s.x, s.y], text: fill("") });
+    }
+    if (!p?.martial || !r.effect) return;
+    const pm = p.martial;
+    if (r.effect === "attack" || r.effect === "spar") {
+      const kill = r.effect === "attack";
+      const m = (s.m ??= npcMartial(def));
+      m.fight = { target: p.id, kill };
+      if (pm.busy) delete pm.busy;
+      if (!pm.fight || kill) pm.fight = { target: s.id, kill };
+    } else if (r.effect === "heal") {
+      pm.qi.eff = Math.min(pm.qi.max, pm.qi.eff + 20);
+      pm.qi.cur = Math.min(pm.qi.eff, pm.qi.cur + 30);
+    } else if (r.effect === "gift" && r.gift) pm.money += r.gift;
+  }
+
   /** Everyone fighting p. */
   private foesOf(id: string): Fighter[] {
     const out: Fighter[] = [];
@@ -875,6 +987,7 @@ export class Game {
       }
       const m = (s.m ??= npcMartial(def));
       recover(m, npcAttrs(def), this.time);
+      if (def.wander && !m.fight && !m.faint && this.about(def, s)) this.wander(s, def);
       if (!def.aggressive || m.fight || m.faint) continue;
       const prey = [...this.players.values()].find((p) => p.character && p.martial && !p.martial.faint && p.x === s.x && p.y === s.y);
       if (prey) {
@@ -932,6 +1045,8 @@ export class Game {
   /** d is killed by a. */
   private die(d: Fighter, a: Fighter): void {
     this.fightText(a, d, "$n慘叫一聲，倒喺地上，抽搐咗幾下就冇咗聲氣。");
+    const killer = a.player ? this.players.get(a.id) : undefined;
+    if (killer && !d.player) this.react("death", killer, { skip: d.id, victim: C.npcs.get(d.id) });
     for (const id of [...this.players.keys(), ...this.npcs.keys()]) {
       const f = this.fighter(id);
       if (f?.m.fight?.target === d.id) delete f.m.fight;

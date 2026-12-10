@@ -1062,3 +1062,67 @@ test("poison from the 猾褢, cured by 解毒丹; wine makes you drunk; flasks f
   assert.deepEqual(parse("使出御貓三撲", "p", at).action, { type: "perform", player: "p", name: "御貓三撲" });
   assert.equal(parse("fill 酒袋", "p", at).action.item, "jiudai");
 });
+
+// ---------- ES2: team, follow, guard, charge, wimpy, estimate ----------
+
+test("follow and team: followers walk along; teams form when both ask", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  const q = hero(g, "q", "阿強");
+  const r = hero(g, "r", "阿珍");
+  assert.equal(g.apply({ type: "team", player: "q", op: "with", target: "阿明" }).ok, true);
+  assert.equal(q.team, undefined, "not yet");
+  assert.equal(g.apply({ type: "team", player: "p", op: "with", target: "阿強" }).ok, true);
+  assert.equal(p.team, q.team);
+  // 阿強 asked first, so 阿強 leads
+  assert.equal(g.apply({ type: "follow", player: "r", target: "阿明" }).ok, true);
+  g.apply({ type: "move", player: "q", dir: "e" });
+  assert.deepEqual([p.x, p.y], [q.x, q.y], "the team follows its leader");
+  assert.deepEqual([r.x, r.y], [q.x, q.y], "and those following them");
+  assert.equal(g.apply({ type: "follow", player: "r" }).ok, true);
+  g.apply({ type: "move", player: "q", dir: "e" });
+  assert.notDeepEqual([r.x, r.y], [q.x, q.y]);
+  assert.equal(g.apply({ type: "team", player: "q", op: "leave" }).ok, true);
+  assert.equal(q.team, undefined);
+});
+
+test("guard takes blows; charge strikes first; wimpy runs away; estimate reads strength", async () => {
+  const { estimate } = await import("../dist/shared/rules/party.js");
+  const g = new Game("jianghu");
+  const p = hero(g);
+  const q = hero(g, "q", "阿強");
+  const bandit = g.npcs.get("shanzei");
+  p.x = q.x = bandit.x; p.y = q.y = bandit.y;
+  g.apply({ type: "guard", player: "q", target: "阿明" });
+  let guarded = false;
+  for (let i = 0; i < 40; i++) {
+    p.martial.qi.cur = p.martial.qi.max; q.martial.qi.cur = q.martial.qi.max;
+    const r = g.apply({ type: "tick", player: "p" });
+    if ((r.events ?? []).some((e) => e.text.includes("擋喺阿明前面"))) guarded = true;
+  }
+  assert.ok(guarded, "阿強 stepped in");
+  // charge
+  const g2 = new Game("jianghu");
+  const a = hero(g2);
+  a.x = -5; a.y = 2;
+  const qi = a.martial.qi.cur;
+  const c = g2.apply({ type: "charge", player: "p", target: "王教頭" });
+  assert.equal(c.ok, true);
+  assert.equal(a.martial.qi.cur, qi - 20);
+  assert.ok(c.events.some((e) => e.to === "p" && e.text.includes("搶先")));
+  // wimpy
+  g2.apply({ type: "wimpy", player: "p", percent: 50 });
+  a.martial.qi.cur = 5;
+  let fled = false;
+  for (let i = 0; i < 20 && !fled; i++) { g2.apply({ type: "tick", player: "p" }); fled = !a.martial.fight && !a.martial.faint; }
+  assert.ok(fled, "ran away");
+  // estimate
+  const wang = g2.fighter("wangjiaotou");
+  assert.ok(estimate(g2.fighter("p"), wang).includes("王教頭"));
+  assert.ok(/高明|遠勝|深不可測/.test(estimate(g2.fighter("p"), g2.fighter("ouyangchun"))));
+  const at = { x: 0, y: 0 };
+  assert.equal(parse("跟住阿強", "p", at, { people: ["阿強"] }).action.target, "阿強");
+  assert.equal(parse("保護阿強", "p", at).action.type, "guard");
+  assert.equal(parse("估山賊", "p", at).kind, "estimate");
+  assert.equal(parse("wimpy 30", "p", at).action.percent, 30);
+});

@@ -41,6 +41,10 @@ export interface Martial {
   conditions?: Record<string, number>;
   /** Ticks left unable to strike (stunned by a 絕招). */
   stun?: number;
+  /** Fighter id this one stands guard over. */
+  guard?: string;
+  /** Flee by yourself when 氣 falls below this percent. */
+  wimpy?: number;
   /** Ticks before another 絕招. */
   pfCool?: number;
   /** Errands (v0.5+; missing on older characters). */

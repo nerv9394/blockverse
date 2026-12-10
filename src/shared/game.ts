@@ -13,6 +13,7 @@ import { QUEST_WORDS } from "./data/quests.js";
 import type { ReactionDef, ReactionTrigger } from "./reactions.js";
 import { bareName } from "./socials.js";
 import { addGround, itemRules } from "./rules/items.js";
+import { GUARD_CHANCE, exitsFrom, followersOf, guardOf, partyRules } from "./rules/party.js";
 import { bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, stagger } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, improve, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
@@ -88,7 +89,14 @@ export type Action =
   /** 絕招: by name (empty: the first one known), at the one fought or the one named. */
   | { type: "perform"; player: string; name: string; target?: string }
   /** Fill a flask: water from nearby water, or a drink from someone who sells it. */
-  | { type: "fill"; player: string; item: string; liquid?: string };
+  | { type: "fill"; player: string; item: string; liquid?: string }
+  /** Follow another player (no target: stop); team up (both ask) or leave the team. */
+  | { type: "follow"; player: string; target?: string }
+  | { type: "team"; player: string; op: "with" | "leave"; target?: string }
+  /** Stand guard over someone (no target: stop); charge into a fight; flee by yourself below some 氣. */
+  | { type: "guard"; player: string; target?: string }
+  | { type: "charge"; player: string; target: string }
+  | { type: "wimpy"; player: string; percent: number };
 
 /** One applied action and when it happened (ms, from the client clock). */
 export interface JournalEntry { a: Action; t: number }
@@ -110,6 +118,11 @@ export interface Player {
   character?: Character;
   /** 武者 stats; made with the character (and for older characters when loaded). */
   martial?: Martial;
+  /** Player id this one walks after. */
+  follow?: string;
+  /** Team id (its leader's player id), and a pending ask to team up with someone. */
+  team?: string;
+  teamAsk?: string;
   /** What is in the flasks carried: flask item id -> drink and sips left. */
   liquids?: Record<string, { kind: string; sips: number }>;
   /** What is inside the bags carried: bag item id -> contents. */
@@ -804,8 +817,23 @@ export class Game {
           delete m!.fight;
           this.room(p, `${p.name}見勢色唔對，轉身就走！`);
         }
+        const [ox, oy] = [p.x, p.y];
         p.x = nx; p.y = ny;
         this.visited(p);
+        // those following walk along (and those following them)
+        const walked = new Set([p.id]);
+        const queue = [{ leader: p, x: ox, y: oy }];
+        while (queue.length) {
+          const { leader, x, y } = queue.shift()!;
+          for (const f of followersOf(this, leader, x, y)) {
+            if (walked.has(f.id)) continue;
+            walked.add(f.id);
+            f.x = leader.x; f.y = leader.y;
+            this.emit({ to: f.id, text: `你跟住${leader.name}行。` });
+            this.visited(f);
+            queue.push({ leader: f, x, y });
+          }
+        }
         for (const n of this.npcsAt(nx, ny)) if (n.def.greet) this.emit({ to: p.id, text: say(n.def, n.def.greet) });
         this.react("enter", p);
         return { ok: true };
@@ -864,7 +892,7 @@ export class Game {
         return { ok: true, message: `+${r.output.count} ${C.items.get(r.output.item)?.name}` };
       }
     }
-    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? { ok: false, message: "做唔到。" };
+    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? { ok: false, message: "做唔到。" };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */
@@ -883,6 +911,7 @@ export class Game {
       conditionTick(this, f);
     }
     this.combatRound();
+    this.wimpyRun();
     for (const n of this.npcs.values()) {
       const def = C.npcs.get(n.id);
       if (!def || n.dead || !this.about(def, n) || n.m?.fight || n.m?.faint) continue;
@@ -967,6 +996,22 @@ export class Game {
     if (this.world.placeAt(p.x, p.y)?.room === q.goal.visit.room) {
       log!.active!.progress = 1;
       this.emit({ to: p.id, text: `（任務「${q.name}」：你已經去到${q.goal.visit.name}，可以返去交差喇）` });
+    }
+  }
+
+  /** Players set to flee below some 氣 try to get away (half the time they do). */
+  private wimpyRun(): void {
+    for (const p of this.players.values()) {
+      const m = p.martial;
+      if (!m?.fight || !m.wimpy || m.faint || m.qi.cur >= (m.qi.max * m.wimpy) / 100) continue;
+      const exits = exitsFrom(this, p.x, p.y, (t) => isWalkable(t));
+      if (!exits.length || this.rand() >= FLEE_CHANCE) { this.emit({ to: p.id, text: "你想逃，但係走唔甩！" }); continue; }
+      const dir = exits[Math.floor(this.rand() * exits.length)];
+      for (const f of this.foesOf(p.id)) delete f.m.fight;
+      delete m.fight;
+      this.room(p, `${p.name}見勢色唔對，轉身就走！`);
+      p.x += DELTA[dir][0]; p.y += DELTA[dir][1];
+      this.emit({ to: p.id, text: "你見勢色唔對，轉身就走！" });
     }
   }
 
@@ -1121,7 +1166,15 @@ export class Game {
         continue;
       }
       if (!d.m.fight) d.m.fight = { target: a.id, kill };
-      const blow = strike(a, d, () => this.rand());
+      // someone guarding the target may take the blow
+      const gd = guardOf(this, d);
+      let dd = d;
+      if (gd && gd.id !== a.id && this.rand() < GUARD_CHANCE) {
+        this.fightText(a, gd, `$n閃身擋喺${d.name}前面！`);
+        gd.m.fight ??= { target: a.id, kill };
+        dd = gd;
+      }
+      const blow = strike(a, dd, () => this.rand());
       this.fightText(a, d, blow.text);
       if (blow.condition) this.fightText(a, d, C.conditions.get(blow.condition)?.start.replace(/\$N/g, "$n") ?? "");
       if (!blow.hit) continue;

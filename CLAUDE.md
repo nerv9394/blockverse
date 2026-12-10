@@ -88,6 +88,9 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   condition), cooldown `pfCool`; conditions (`C.conditions`: 中毒 poison, 醉酒 drunk; hurt per tick, stop natural
   healing of that pool, drunk staggers walking and lowers hitting; from beast moves, food, drink; cured by
   `food.cure`); flasks (`ItemDef.liquid`, `C.liquids`; `fill` near water or from an NPC with `fills`, drink by eat).
+- Done: follow (players; chains walk along), team (both `team with`; the one who asked first leads, members follow),
+  guard (a guard may take a blow, `GUARD_CHANCE`), charge (20 氣, first blow +20% hit / damage), wimpy (auto-flee
+  below a 氣 percent), estimate (client view from `rules/party.ts`).
 - Not planned: wizard commands (content is records + git), ES2 classes (commoner / fighter; replaced by 師承).
 
 ## Architecture rules

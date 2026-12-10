@@ -12,6 +12,7 @@ import { effLevel } from "../shared/martial.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
 import { hostRoom, joinRoom, newRoomCode, peerAvailable } from "./net.js";
 import { performsOf } from "../shared/rules/body.js";
+import { estimate } from "../shared/rules/party.js";
 import { aiAvailability, aiReady, aiStart, aiStop, aiTranslate } from "./ai.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
 import { key } from "../shared/world.js";
@@ -497,6 +498,14 @@ function run(input: string, fromAi = false): void {
     case "skills": skillsView(c.target); break;
     case "list": shopList(); break;
     case "quest": questView(); break;
+    case "estimate": {
+      const t = game.findNpc(me(), c.target);
+      const them = t ? game.fighter(t.s.id) : [...game.players.values()].find((o) => o.id !== ME && o.name === c.target && o.x === me().x && o.y === me().y);
+      const f = them && "m" in them ? them : them ? game.fighter((them as { id: string }).id) : undefined;
+      if (!f) { out("呢度冇呢個人。", "err"); break; }
+      out(estimate(game.fighter(ME)!, f), "sys");
+      break;
+    }
     case "time": out(`而家係${formatClock(game.time)}。${skyLine(game.time)}`, "sys"); break;
     case "recipes": recipes(); break;
     case "help": out(HELP, "box"); break;

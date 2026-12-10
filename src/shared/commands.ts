@@ -14,6 +14,7 @@ export type Parsed =
   | { kind: "skills"; target?: string }
   | { kind: "list" }
   | { kind: "quest" }
+  | { kind: "estimate"; target: string }
   | { kind: "time" }
   | { kind: "recipes" }
   | { kind: "help" }
@@ -109,6 +110,13 @@ export const HELP = `指令可以自由噉打，唔使空格：殺野狗、問�
   perform [絕招] [人]（使出） 例如 使出御貓三撲；淨打 perform 用第一個識嘅絕招（要內力，有冷卻）
   fill <酒袋>（裝水）         喺水邊裝清水，喺客店向小二裝酒
   eat / drink（食、飲）       解毒丹解毒、醒酒湯醒酒；飲酒會醉，醉咗打唔準、行路會行錯
+組隊同戰術：
+  follow <玩家>（跟住）       佢行你就跟住行；follow none 唔再跟
+  team with <玩家>（組隊）     兩個人都打就組成一隊，隊員跟住隊長；team leave 離隊
+  guard <人>（保護）           有人打佢時你有機會擋喺前面；guard none 停
+  charge <人>（衝鋒）          用 20 點氣搶先出手，第一擊特別準同重
+  wimpy <百分比>               氣跌到呢個百分比以下自動逃走，例如 wimpy 30
+  estimate <人>（估）          估吓對方有幾犀利
 任務：
   quest <人>（任務）        向人攞任務，或者 ask <人> about 任務；淨打 quest 睇手上嘅任務
   report（交差）            做完返去搵俾任務嗰個人交差
@@ -442,6 +450,25 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       const item = findItem(rest) ?? C.items.find((i) => !!i.liquid)?.id ?? null;
       return item ? { kind: "action", action: { type: "fill", player, item } } : { kind: "error", message: "裝邊樣？例如 fill 酒袋" };
     }
+    case "follow": {
+      const t = rest.replace(/^(住)/, "").trim();
+      return { kind: "action", action: { type: "follow", player, ...(t && !["none", "冇", "唔跟"].includes(t) ? { target: t } : {}) } };
+    }
+    case "team": {
+      if (["leave", "離開", "退出"].includes(rest)) return { kind: "action", action: { type: "team", player, op: "leave" } };
+      const t = rest.replace(/^(with|同)\s*/i, "").trim();
+      return t ? { kind: "action", action: { type: "team", player, op: "with", target: t } } : { kind: "error", message: "用法：team with <玩家>（兩個人都要打），team leave 離隊" };
+    }
+    case "guard":
+      return { kind: "action", action: { type: "guard", player, ...(rest && !["none", "cancel", "冇"].includes(rest) ? { target: rest } : {}) } };
+    case "charge":
+      return rest ? { kind: "action", action: { type: "charge", player, target: rest } } : { kind: "error", message: "衝向邊個？例如 衝鋒山賊" };
+    case "wimpy": {
+      const n = parseNumber(rest.replace(/%$/, ""));
+      return n !== null ? { kind: "action", action: { type: "wimpy", player, percent: n } } : { kind: "error", message: "用法：wimpy <百分比>，例如 wimpy 30；wimpy 0 唔逃" };
+    }
+    case "estimate":
+      return rest ? { kind: "estimate", target: rest } : { kind: "error", message: "估邊個？例如 估山賊" };
     case "get": {
       // get <item|all> [n] [from <bag>] | 執饅頭 | 由布袋攞饅頭
       const m = rest.match(/^(.+?)\s*(?:from|由|從)\s*(.+)$/i);

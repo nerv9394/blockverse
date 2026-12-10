@@ -1108,19 +1108,41 @@ document.querySelectorAll<HTMLButtonElement>("#pad [data-dir]").forEach((b) => {
 });
 document.querySelector<HTMLButtonElement>("#pad [data-look]")!.onclick = () => run("look");
 
-// the map is also the compass: tap a square to step towards it, hold to keep walking, tap yourself to look
+// the map is also the compass. A quick tap steps once when the finger lifts (so a brush on the way to a chip,
+// or a finger that slides off, does nothing); holding still for a moment keeps walking; tap yourself to look.
+let mapTouch: { dir: DirId | null; x: number; y: number; held: number; walked: boolean } | null = null;
+const MAP_SLOP = 12;
 mapEl.addEventListener("pointerdown", (e) => {
   const t = (e.target as HTMLElement).closest<HTMLElement>("span[data-dx]");
   if (!t) return;
   e.preventDefault();
-  const dx = Number(t.dataset.dx), dy = Number(t.dataset.dy);
   stopWalk();
-  if (!dx && !dy) { run("look"); return; }
-  const dir: DirId = Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? "e" : "w") : dy > 0 ? "s" : "n";
-  step(dir);
-  walkTimer = window.setInterval(() => step(dir), 320);
+  const dx = Number(t.dataset.dx), dy = Number(t.dataset.dy);
+  const dir: DirId | null = !dx && !dy ? null : Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? "e" : "w") : dy > 0 ? "s" : "n";
+  t.classList.add("touch");
+  const touch = { dir, x: e.clientX, y: e.clientY, held: 0, walked: false };
+  mapTouch = touch;
+  if (dir) touch.held = window.setTimeout(() => {
+    touch.walked = true;
+    step(dir);
+    walkTimer = window.setInterval(() => step(dir), 320);
+  }, 350);
 });
-for (const ev of ["pointerup", "pointerleave", "pointercancel"]) mapEl.addEventListener(ev, stopWalk);
+function endMapTouch(fire: boolean): void {
+  const t = mapTouch;
+  mapTouch = null;
+  mapEl.querySelectorAll(".touch").forEach((x) => x.classList.remove("touch"));
+  if (!t) return;
+  clearTimeout(t.held);
+  stopWalk();
+  if (!fire || t.walked) return;
+  if (t.dir) step(t.dir); else run("look");
+}
+mapEl.addEventListener("pointermove", (e) => {
+  if (mapTouch && !mapTouch.walked && Math.hypot(e.clientX - mapTouch.x, e.clientY - mapTouch.y) > MAP_SLOP) endMapTouch(false);
+});
+mapEl.addEventListener("pointerup", () => endMapTouch(true));
+for (const ev of ["pointerleave", "pointercancel"]) mapEl.addEventListener(ev, () => endMapTouch(false));
 
 const ARROWS: Record<string, DirId> = { ArrowUp: "n", ArrowDown: "s", ArrowLeft: "w", ArrowRight: "e" };
 window.addEventListener("keydown", (e) => {

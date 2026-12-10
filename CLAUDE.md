@@ -18,6 +18,16 @@ Reply to the owner in Cantonese (Traditional Chinese).
   putting its unpublished plot into this public repo.
 - Never use Jin Yong material or 侠客行/XKX code or text. XKX is the model for mechanics and feel only.
 
+## Progression system (decided by Claude 2026-12-10; the owner left it to us, not tied to the novel)
+- Two stages, all names generic genre terms:
+  - 武者 (江湖篇): 不入流 → 三流 → 二流 → 一流 → 宗師. Driven by XKX-style combat experience (經驗) and skill
+    levels; skills are capped by experience (level³ ≤ exp × 10, like XKX).
+  - 修士 (劍仙篇 onwards, unlocked by finding a spiritual root / 仙緣 in the story): 煉氣 → 築基 → 金丹 → 元嬰 →
+    化神 → 渡劫 → 飛升. Each realm has 初期 / 中期 / 後期 / 大圓滿; breaking into the next realm needs a
+    breakthrough (閉關, pills, and from 元嬰 up a 天劫 fight).
+- 內力 (wuxia) becomes 真元 once cultivating; 精/氣/神 stay throughout. Martial skills keep working after the
+  switch, so a strong 武者 background still matters.
+
 ## Direction (decided)
 - Rewrite in TypeScript ("route A"). Do NOT copy code or text from 侠客行 / XKX libs or any MUD without
   a clear licence, and do not use Jin Yong names, sects, characters or plots: the owner may sell the game.

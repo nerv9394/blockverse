@@ -6,7 +6,9 @@ import { ITEMS, RECIPES, TILES } from "../shared/content.js";
 import { Game, seesEvent, type Action, type GameEvent } from "../shared/game.js";
 import { formatMoney, healthWord, rankOf, type Pool } from "../shared/martial.js";
 import { TICK_MS, formatClock, skyLine } from "../shared/time.js";
-import { npcLabel, npcTopics, type NpcDef } from "../shared/npcs.js";
+import { NPC_BY_ID, npcLabel, npcTopics, type NpcDef } from "../shared/npcs.js";
+import { BASIC_SKILLS, SKILLS, isBasic, pointsFor, skillName } from "../shared/skills.js";
+import { effLevel } from "../shared/martial.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
 import { hostRoom, joinRoom, newRoomCode, peerAvailable } from "./net.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
@@ -117,8 +119,28 @@ function score(): void {
     const [a, b] = [ATTRS[i], ATTRS[i + 1]];
     rows.push(`  ${a[1]}：${String(c.attrs[a[0]]).padStart(2)}    ${b[1]}：${String(c.attrs[b[0]]).padStart(2)}`);
   }
-  out(`【${rankOf(m.exp)}】${c.name}　${race}　${gender}\n${rows.join("\n")}\n`
+  const master = m.master ? NPC_BY_ID[m.master] : undefined;
+  out(`【${rankOf(m.exp)}】${c.name}　${race}　${gender}${master ? `　${master.master?.family ?? ""}（師父：${master.name}）` : ""}\n${rows.join("\n")}\n`
     + `  經驗：${m.exp}　　潛能：${m.pot}\n  身上：${formatMoney(m.money)}　　錢莊：${formatMoney(m.bank)}`, "box");
+}
+
+function skillsView(target?: string): void {
+  if (target) {
+    const n = game.findNpc(me(), target);
+    if (!n) { out("呢度冇呢個人。", "err"); return; }
+    const list = Object.entries(n.def.skills ?? {}).filter(([id]) => n.def.master || (n.def.teachesAnyone && isBasic(id)));
+    if (!list.length || !(n.def.master || n.def.teachesAnyone)) { out(`${n.def.name}唔教人武功。`, "sys"); return; }
+    out(`${n.def.name}教得：\n${list.map(([id, lv]) => `  ${skillName(id).padEnd(5, "　")}（最高 ${lv} 級）`).join("\n")}`
+      + (n.def.master ? `\n（要先拜師：apprentice ${n.def.name}）` : ""), "box");
+    return;
+  }
+  const m = me().martial!;
+  const rows = Object.entries(m.skills).filter(([, s]) => s.lv > 0 || s.pts > 0)
+    .sort(([a], [b]) => Number(isBasic(b)) - Number(isBasic(a)))
+    .map(([id, s]) => `  ${skillName(id).padEnd(5, "　")} ${String(s.lv).padStart(3)} 級　（${s.pts}/${pointsFor(s.lv)}）`);
+  const en = BASIC_SKILLS.filter((b) => m.enabled[b]).map((b) => `  ${skillName(b)} → ${skillName(m.enabled[b])}（有效 ${effLevel(m, b)} 級）`);
+  out((rows.length ? `你識嘅武功：\n${rows.join("\n")}` : "你乜武功都未學過。去武館搵王教頭啦。")
+    + (en.length ? `\n激發緊：\n${en.join("\n")}` : ""), "box");
 }
 
 function poolLine(label: string, p: Pool): string {
@@ -213,6 +235,7 @@ function run(line: string): void {
     case "inventory": inventory(); break;
     case "score": score(); break;
     case "hp": hp(); break;
+    case "skills": skillsView(c.target); break;
     case "time": out(`而家係${formatClock(game.time)}。${skyLine(game.time)}`, "sys"); break;
     case "recipes": recipes(); break;
     case "help": out(HELP, "box"); break;
@@ -254,13 +277,42 @@ function mainChips(): Chip[] {
     { label: "掘…", onTap: () => setChips([...dirChips("dig"), back]) },
     { label: "放…", onTap: placeChips },
     { label: "合成…", onTap: craftChips },
+    { label: "武功…", onTap: martialChips },
     cmd("背包", "i"), cmd("狀態", "score"), cmd("氣血", "hp"), cmd("說明", "help"),
   ];
 }
 
+function martialChips(): void {
+  const m = me().martial!;
+  const keep = (line: string) => () => { run(line); martialChips(); };
+  const chips: Chip[] = [cmd("技能", "skills")];
+  for (const b of BASIC_SKILLS) if (m.enabled[b] && b !== "force") chips.push({ label: `練${skillName(m.enabled[b])}`, onTap: keep(`practice ${b} 10`) });
+  if (effLevel(m, "force") >= 1) {
+    chips.push({ label: "打坐", onTap: keep(`dazuo ${Math.max(10, Math.floor(m.qi.cur / 2))}`) });
+    chips.push({ label: "吐納", onTap: keep(`tuna ${Math.max(10, Math.floor(m.jing.cur / 2))}`) });
+  }
+  // enable choices: every special skill known that is not yet enabled where it fits
+  for (const [id, s] of Object.entries(m.skills)) {
+    for (const b of SKILLS[id]?.basic ?? []) if (s.lv > 0 && m.enabled[b] !== id) chips.push({ label: `${skillName(id)}→${skillName(b)}`, onTap: keep(`enable ${b} ${id}`) });
+  }
+  if (m.busy) chips.push({ label: "停", onTap: keep("halt") });
+  setChips([...chips, back]);
+}
+
 function npcChips(n: NpcDef): void {
+  const m = me().martial!;
+  const keep = (line: string) => () => { run(line); npcChips(n); };
+  const teach: Chip[] = [];
+  const mine = m.master === n.id;
+  if (n.master && !m.master) teach.push({ label: "拜師", cls: "primary", onTap: keep(`apprentice ${n.name}`) });
+  if (mine || n.teachesAnyone) {
+    for (const id of Object.keys(n.skills ?? {})) {
+      if (mine || isBasic(id)) teach.push({ label: `學${skillName(id)}`, onTap: keep(`learn ${n.name} ${id} 10`) });
+    }
+  }
   setChips([
     cmd("睇", `look ${n.name}`),
+    ...teach,
     ...npcTopics(n).map((t) => ({ label: `問${t}`, onTap: () => { run(`ask ${n.name} about ${t}`); npcChips(n); } })),
     back,
   ]);

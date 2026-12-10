@@ -4,10 +4,11 @@ import { DUG_TILE, ITEMS, RECIPES, TILES } from "./content.js";
 import { World, key } from "./world.js";
 import { checkDesc, checkName, rollAttributes, RACES, GENDERS, type Character } from "./character.js";
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
-import { MEDITATE_MIN, effLevel, meditateStep, newMartial, recover, type Martial } from "./martial.js";
+import { MEDITATE_MIN, canRaise, effLevel, meditateStep, newMartial, recover, type Martial } from "./martial.js";
 import { SHICHEN_NEWS, clockAt } from "./time.js";
 import { NPCS, NPC_BY_ID, npcAnswer, npcMatches, npcTopics, type NpcDef } from "./npcs.js";
 import { townSpot } from "./town.js";
+import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, SKILLS, improve, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2 } from "./noise.js";
 
 export type Dir = "n" | "s" | "e" | "w";
@@ -32,7 +33,15 @@ export type Action =
   /** Stop 打坐 / 吐納 (and, later, fighting). */
   | { type: "halt"; player: string }
   /** ask <npc> about <topic>; an empty topic asks what one may ask about. */
-  | { type: "ask"; player: string; target: string; topic: string };
+  | { type: "ask"; player: string; target: string; topic: string }
+  /** 拜師 */
+  | { type: "apprentice"; player: string; target: string }
+  /** learn <skill> from <npc>, up to `times` lessons in one go. */
+  | { type: "learn"; player: string; target: string; skill: string; times?: number }
+  /** practice the special skill enabled on a basic skill. */
+  | { type: "practice"; player: string; skill: string; times?: number }
+  /** enable <basic> <special>; special null clears it. */
+  | { type: "enable"; player: string; basic: string; special: string | null };
 
 /** One applied action and when it happened (ms, from the client clock). */
 export interface JournalEntry { a: Action; t: number }
@@ -279,6 +288,100 @@ export class Game {
           return { ok: true, message: `你停止${what}，未化完嘅都散咗。` };
         }
         return { ok: false, message: "你而家冇做緊咩。" };
+      }
+      case "apprentice": {
+        const mm = m!;
+        const n = this.findNpc(p, a.target);
+        if (!n) return { ok: false, message: "呢度冇呢個人。" };
+        const ap = n.def.master;
+        if (!ap) return { ok: false, message: `${n.def.name}唔收徒弟。` };
+        if (mm.master === n.def.id) return { ok: false, message: `你已經係${n.def.name}嘅徒弟喇。` };
+        if (mm.master) return { ok: false, message: `你已經拜咗${NPC_BY_ID[mm.master]?.name ?? "人"}為師，做人唔可以見異思遷。` };
+        if (ap.needAttr && p.character!.attrs[ap.needAttr.attr] < ap.needAttr.min) return { ok: false, message: ap.needAttr.refuse };
+        if (ap.needExp && mm.exp < ap.needExp.min) return { ok: false, message: ap.needExp.refuse };
+        mm.master = n.def.id;
+        this.room(p, `${p.name}向${n.def.name}恭恭敬敬咁磕咗四個響頭，拜咗佢為師。`);
+        return { ok: true, message: `你恭恭敬敬咁向${n.def.name}磕咗四個響頭，叫一聲：「師父！」\n${ap.accept}` };
+      }
+      case "learn": {
+        const mm = m!;
+        const n = this.findNpc(p, a.target);
+        if (!n) return { ok: false, message: "呢度冇呢個人。" };
+        const sk = SKILLS[a.skill];
+        if (!sk) return { ok: false, message: "冇呢門武功。" };
+        const teacherLv = n.def.skills?.[a.skill] ?? 0;
+        const disciple = mm.master === n.def.id;
+        if (!teacherLv || !(disciple || (n.def.teachesAnyone && isBasic(a.skill)))) {
+          return { ok: false, message: n.def.master && !disciple && teacherLv ? `${n.def.name}話：「你又唔係我徒弟，我點解要教你？」` : `${n.def.name}唔識教你${sk.name}。` };
+        }
+        if (mm.fight) return { ok: false, message: "打緊交仲學乜嘢！" };
+        const times = Math.max(1, Math.min(REPEAT_MAX, Math.floor(a.times ?? 1)));
+        const cost = lessonCost(p.character!.attrs);
+        let done = 0, up = false;
+        let why = "";
+        for (let i = 0; i < times; i++) {
+          const lv = mm.skills[a.skill]?.lv ?? 0;
+          if (lv >= teacherLv) { why = `${sk.name}你已經學到同${n.def.name}一樣咁好，佢冇得再教你。`; break; }
+          if (!canRaise(lv, mm.exp)) { why = "你嘅實戰經驗唔夠，再學都學唔入。"; break; }
+          if (mm.pot < 1) { why = "你嘅潛能已經用晒，要去歷練吓先得。"; break; }
+          if (mm.jing.cur < cost) { why = "你精神唔夠，學唔落去，休息吓先。"; break; }
+          mm.pot -= 1;
+          mm.jing.cur -= cost;
+          const r = improve(mm, a.skill, lessonGain(p.character!.attrs));
+          done += 1;
+          if (r.levelled) up = true;
+          if (r.capped) { why = "你嘅實戰經驗唔夠，再學都學唔入。"; break; }
+        }
+        if (!done) return { ok: false, message: why };
+        this.room(p, `${p.name}向${n.def.name}請教${sk.name}。`);
+        const lvNow = mm.skills[a.skill].lv;
+        return {
+          ok: true,
+          message: `你向${n.def.name}請教咗 ${done} 次${sk.name}，似乎有啲心得。${up ? `\n你嘅${sk.name}進步咗！（而家 ${lvNow} 級）` : ""}${why ? `\n${why}` : ""}`,
+        };
+      }
+      case "practice": {
+        const mm = m!;
+        const basic = a.skill;
+        if (!isBasic(basic)) return { ok: false, message: "要練基本武功，例如 practice sword（練劍）。" };
+        const sp = mm.enabled[basic];
+        if (!sp) return { ok: false, message: `你未將任何特殊武功用喺${skillName(basic)}上，先用 enable。` };
+        if (basic === "force") return { ok: false, message: "內功要靠打坐吐納，唔係咁樣練。" };
+        if (mm.fight) return { ok: false, message: "打緊交仲練乜嘢！" };
+        const times = Math.max(1, Math.min(REPEAT_MAX, Math.floor(a.times ?? 1)));
+        let done = 0, up = false, why = "";
+        for (let i = 0; i < times; i++) {
+          const lv = mm.skills[sp]?.lv ?? 0;
+          if (lv >= (mm.skills[basic]?.lv ?? 0)) { why = `你嘅${skillName(basic)}火候未夠，${skillName(sp)}練唔上去。`; break; }
+          if (!canRaise(lv, mm.exp)) { why = "你嘅實戰經驗唔夠，再練都冇進展。"; break; }
+          if (mm.qi.cur <= PRACTICE_QI || mm.jing.cur < PRACTICE_JING) { why = "你已經累到氣喘，休息吓先。"; break; }
+          mm.qi.cur -= PRACTICE_QI;
+          mm.jing.cur -= PRACTICE_JING;
+          const r = improve(mm, sp, practiceGain(p.character!.attrs, mm.skills[basic]?.lv ?? 0));
+          done += 1;
+          if (r.levelled) up = true;
+          if (r.capped) { why = "你嘅實戰經驗唔夠，再練都冇進展。"; break; }
+        }
+        if (!done) return { ok: false, message: why };
+        this.room(p, `${p.name}喺度練習${skillName(sp)}。`);
+        return {
+          ok: true,
+          message: `你練咗 ${done} 次${skillName(sp)}。${up ? `\n你嘅${skillName(sp)}進步咗！（而家 ${mm.skills[sp].lv} 級）` : ""}${why ? `\n${why}` : ""}`,
+        };
+      }
+      case "enable": {
+        const mm = m!;
+        if (!isBasic(a.basic)) return { ok: false, message: "要講明係邊樣基本武功，例如 enable sword 南俠劍法。" };
+        if (mm.fight) return { ok: false, message: "打緊交換唔到武功。" };
+        if (a.special === null) {
+          delete mm.enabled[a.basic];
+          return { ok: true, message: `你唔再用特殊武功做${skillName(a.basic)}。` };
+        }
+        const sp = SKILLS[a.special];
+        if (!sp?.basic?.includes(a.basic)) return { ok: false, message: `${sp?.name ?? "呢門武功"}唔可以當${skillName(a.basic)}用。` };
+        if (!mm.skills[a.special]?.lv) return { ok: false, message: `你未學識${sp.name}。` };
+        mm.enabled[a.basic] = a.special;
+        return { ok: true, message: `你決定用${sp.name}做${skillName(a.basic)}。` };
       }
       case "describe": {
         const err = checkDesc(a.text);

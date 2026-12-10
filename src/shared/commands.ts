@@ -3,6 +3,7 @@
 import { ITEMS, RECIPES } from "./content.js";
 import type { Action } from "./game.js";
 import { DIRS, type DirId } from "./rooms.js";
+import { findSkill } from "./skills.js";
 
 export type Parsed =
   | { kind: "action"; action: Action }
@@ -10,6 +11,7 @@ export type Parsed =
   | { kind: "inventory" }
   | { kind: "score" }
   | { kind: "hp" }
+  | { kind: "skills"; target?: string }
   | { kind: "time" }
   | { kind: "recipes" }
   | { kind: "help" }
@@ -53,6 +55,11 @@ export const HELP = `常用指令（括號入面係中文寫法）：
   score / sc（狀態）       睇角色資料、武者等級同經驗
   hp（氣血）               睇精、氣、神同內力
   time（時辰）             睇而家係咩時辰
+  skills / sk（技能）       睇你識嘅武功；skills <師父> 睇佢教咩
+  apprentice <人>（拜師）  拜師，例如 apprentice 展昭
+  learn <人> <武功> [次數]（學）  例如 learn 王教頭 基本拳腳 10
+  practice <基本武功> [次數]（練） 練 enable 咗嘅特殊武功，例如 practice sword 10
+  enable <基本> <特殊>（激發）  例如 enable sword 南俠劍法；淨打 enable 睇而家用緊咩
   dazuo <數>（打坐）       用氣練內力，例如 dazuo 30（要學過內功）
   tuna <數>（吐納）        用精練神，例如 tuna 30（要學過內功）
   halt（停）               停止打坐或者吐納
@@ -115,6 +122,37 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       const m = rest.match(/^(.+?)\s+about\s+(.+)$/i) ?? rest.match(/^(\S+)\s*(.*)$/);
       return m ? { kind: "action", action: { type: "ask", player, target: m[1].trim(), topic: (m[2] ?? "").trim() } }
         : { kind: "error", message: "用法：ask <人> about <事>，例如 ask 展昭 about 御貓" };
+    }
+    case "skills": case "sk": case "cha": case "技能": case "武功":
+      return { kind: "skills", target: rest || undefined };
+    case "apprentice": case "bai": case "拜師":
+      return rest ? { kind: "action", action: { type: "apprentice", player, target: rest } } : { kind: "error", message: "拜邊個為師？例如 apprentice 展昭" };
+    case "learn": case "xue": case "學": {
+      // learn <skill> from <npc> [n] | learn <npc> <skill> [n]
+      let times: number | undefined;
+      let words = args;
+      if (words.length > 2 && /^\d+$/.test(words[words.length - 1])) { times = Number(words[words.length - 1]); words = words.slice(0, -1); }
+      const from = words.findIndex((w) => w.toLowerCase() === "from" || w === "從");
+      const [who, what] = from > 0 ? [words.slice(from + 1).join(" "), words.slice(0, from).join(" ")] : [words[0], words.slice(1).join(" ")];
+      const skill = what ? findSkill(what) : null;
+      if (!who || !skill) return { kind: "error", message: "用法：learn <人> <武功> [次數]，例如 learn 王教頭 基本拳腳 10" };
+      return { kind: "action", action: { type: "learn", player, target: who, skill, times } };
+    }
+    case "practice": case "lian": case "練": {
+      const skill = args[0] ? findSkill(args[0]) : null;
+      const times = args[1] ? Number(args[1]) : undefined;
+      if (!skill) return { kind: "error", message: "用法：practice <基本武功> [次數]，例如 practice sword 10" };
+      return { kind: "action", action: { type: "practice", player, skill, times: Number.isFinite(times) ? times : undefined } };
+    }
+    case "enable": case "jifa": case "激發": {
+      if (!args.length) return { kind: "skills" };
+      if (args.length === 1) return { kind: "error", message: "用法：enable <基本武功> <特殊武功>，例如 enable sword 南俠劍法；enable sword none 取消" };
+      const basic = findSkill(args[0]);
+      const special = args[1] && !["none", "無", "冇"].includes(args[1].toLowerCase()) ? findSkill(args.slice(1).join(" ")) : null;
+      if (!basic || (args[1] && !["none", "無", "冇"].includes(args[1].toLowerCase()) && !special)) {
+        return { kind: "error", message: "用法：enable <基本武功> <特殊武功>，例如 enable sword 南俠劍法；enable sword none 取消" };
+      }
+      return { kind: "action", action: { type: "enable", player, basic, special } };
     }
     case "halt": case "停": case "停止":
       return { kind: "action", action: { type: "halt", player } };

@@ -42,7 +42,9 @@ Reply to the owner in Cantonese (Traditional Chinese).
 2c. v0.5 江湖篇 (in progress): game time and heartbeat (`time.ts`), 精氣神/內力/經驗/等級 and 打坐/吐納
    (`martial.ts`), NPCs (`npcs.ts`: heroes from 《三俠五義》 and Tang 傳奇, original town folk; greet, idle
    chat, `ask`). World generation 3 adds 武館 / 茶館 / 城隍廟 to 青石鎮; in gen-2 towns those NPCs stand on
-   the square.
+   the square. Skills (`skills.ts`): basic skills, special skills enabled on them (effective = special + basic/2),
+   `learn` (精 + 1 潛能 a lesson, up to the teacher's level and the experience cap), `practice` (氣 + 精; the
+   special cannot pass its basic), `apprentice` (one master; 展昭 / 歐陽春 / 虬髯客), 王教頭 teaches basics to all.
 2b. v0.4 Starting town 青石鎮 (`town.ts`, world generation 2, protected, spawn on the square; gen-1 worlds keep
    no town), `retire` to abandon a character, compass pad / map-tap / arrow-key walking. (done)
 3. XKX core: 精/氣/神 and 內力, 打坐/吐納, combat, death/recovery.

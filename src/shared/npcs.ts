@@ -1,6 +1,16 @@
 // Non-player characters of 青石鎮 (江湖篇). Data only; Game.apply runs them.
 // Heroes come from the public-domain originals 《三俠五義》 and Tang 傳奇 (《虬髯客傳》, 《聶隱娘》,
 // 《紅線》, 《崑崙奴》); every line here is written for this game. Town folk are original.
+import type { AttrId } from "./character.js";
+
+/** What a master asks of someone who wants to 拜師. */
+export interface Apprenticeship {
+  /** Name of the line, shown in score, e.g. 南俠門下. */
+  family: string;
+  needAttr?: { attr: AttrId; min: number; refuse: string };
+  needExp?: { min: number; refuse: string };
+  accept: string;
+}
 
 export interface NpcDef {
   id: string;
@@ -20,6 +30,14 @@ export interface NpcDef {
   chat?: string[];
   /** Topics for `ask <npc> about <topic>`. A key may list several words, split by |. */
   ask: Record<string, string>;
+  /** Martial skills (id -> level): how it fights and how far it can teach. */
+  skills?: Record<string, number>;
+  enabled?: Record<string, string>;
+  exp?: number;
+  /** Takes disciples, who may learn every skill it has. */
+  master?: Apprenticeship;
+  /** Teaches its basic skills to anyone, no 拜師 needed (王教頭). */
+  teachesAnyone?: boolean;
 }
 
 /** Topic words every NPC understands, before its own. */
@@ -81,9 +99,13 @@ export const NPCS: NpcDef[] = [
     greet: "「年輕人，想學功夫就要肯捱！」",
     chat: ["「腰馬合一！」王教頭大聲喝住一個扎馬扎到腳震嘅後生。", "王教頭隨手一推，個木人樁轉咗幾個圈。"],
     ask: {
-      "學武|功夫|拜師": "「我呢度教基本功夫，唔使拜師，有潛能就學得。真正嘅上乘武功，就要搵高人拜師喇。」",
+      "學武|功夫|拜師": "「我呢度教基本功夫，唔使拜師，有潛能就學得：learn 王教頭 基本拳腳。真正嘅上乘武功，就要搵高人拜師喇。」",
       "高人|師父": "「客店嗰位南俠、城隍廟嗰位北俠，同埋茶館角落嗰個赤鬚大漢，都係一等一嘅高手。」",
+      "潛能|經驗": "「潛能要靠打鬥歷練得返嚟；經驗唔夠，武功練到某個地步就再上唔去。」",
     },
+    skills: { unarmed: 30, sword: 30, blade: 30, parry: 30, dodge: 30, force: 30 },
+    exp: 20_000,
+    teachesAnyone: true,
   },
   {
     id: "shuoshu", name: "說書先生", ids: ["shuoshu", "storyteller"], gender: "male",
@@ -123,6 +145,15 @@ export const NPCS: NpcDef[] = [
       "白玉堂|錦毛鼠|五鼠": "「白五爺武藝高強，只係性子傲咗啲。開封府三寶俾佢攞走咗，我遲早要去陷空島一趟。」",
       "包大人|包公|開封府": "「包大人為民請命，展某甘願追隨左右。」",
       "南俠": "「江湖朋友抬舉，叫我一聲南俠。」",
+      "拜師|學劍": "「學劍先學膽。你有膽識，展某就收你。」",
+    },
+    skills: { sword: 120, nanxiajian: 150, dodge: 120, yanzifei: 160, parry: 120, force: 80, unarmed: 60 },
+    enabled: { sword: "nanxiajian", parry: "nanxiajian", dodge: "yanzifei" },
+    exp: 800_000,
+    master: {
+      family: "南俠門下",
+      needAttr: { attr: "cor", min: 15, refuse: "展昭搖搖頭：「學劍先學膽，你膽識未夠，練我嘅劍法反而害咗你。」" },
+      accept: "展昭扶你起身：「好！由今日起你就係展某嘅弟子，記住劍係用嚟護人，唔係用嚟逞強。」",
     },
   },
   {
@@ -138,6 +169,15 @@ export const NPCS: NpcDef[] = [
       "艾虎|小俠": "「艾虎呢個細路好有俠氣，將來一定有出息。」",
       "展昭|南俠": "「南俠展熊飛，好人物，好身手。」",
       "北俠": "「虛名而已，唔好再提。」",
+      "拜師|學刀": "「想跟我學？先去江湖行走吓，見過啲世面先再嚟搵我。」",
+    },
+    skills: { blade: 130, qibaodao: 160, force: 140, beixiaxinfa: 170, parry: 130, dodge: 100, unarmed: 80 },
+    enabled: { blade: "qibaodao", parry: "qibaodao", force: "beixiaxinfa" },
+    exp: 1_000_000,
+    master: {
+      family: "北俠門下",
+      needExp: { min: 100, refuse: "歐陽春微微一笑：「你未曾見過血，先去城外歷練吓，經驗夠一百再嚟搵我。」" },
+      accept: "歐陽春點點頭：「好，你肯吃苦，就跟住我啦。內功係根本，日日都要打坐。」",
     },
   },
   {
@@ -152,6 +192,15 @@ export const NPCS: NpcDef[] = [
       "扶餘|海外": "「東南海外有個扶餘國，我諗住去嗰度闖一番事業。」",
       "天下": "虬髯客長嘆一聲：「本來我都有心爭一爭，但見過太原李公子之後，就知道呢個天下唔係我嘅。」",
       "皮囊": "虬髯客拍拍個皮囊：「入面係一個天下負心人嘅頭……唔關你事。」",
+      "拜師|學拳": "「想學我嘅拳？手無縛雞之力就唔使諗喇。」",
+    },
+    skills: { unarmed: 140, qiuranquan: 160, force: 120, fuyuxinfa: 150, parry: 120, dodge: 100, talangbu: 120 },
+    enabled: { unarmed: "qiuranquan", parry: "qiuranquan", force: "fuyuxinfa", dodge: "talangbu" },
+    exp: 900_000,
+    master: {
+      family: "虬髯門下",
+      needAttr: { attr: "str", min: 15, refuse: "虬髯客捏一捏你條手臂，哈哈大笑：「咁幼嘅手，返去食多幾碗飯先啦！」" },
+      accept: "虬髯客將碗酒遞俾你：「飲咗佢！由今日起，你就係我虬髯客嘅徒弟。」",
     },
   },
 ];
@@ -166,7 +215,7 @@ export function npcLabel(n: NpcDef): string {
 /** Does `word` name this NPC (name, title + name, id or an English id)? */
 export function npcMatches(n: NpcDef, word: string): boolean {
   const w = word.trim().toLowerCase();
-  return !!w && (w === n.name || w === n.id || w === `${n.title ?? ""}${n.name}` || n.ids.includes(w));
+  return !!w && (w === n.name || w === n.title || w === n.id || w === `${n.title ?? ""}${n.name}` || n.ids.includes(w));
 }
 
 /** The answer to `ask <npc> about <topic>`, or null if it knows nothing of it. */

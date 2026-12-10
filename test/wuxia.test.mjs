@@ -186,3 +186,83 @@ test("in gen-2 towns, people whose building is missing wait on the square", () =
   const s = g.npcs.get("wangjiaotou");
   assert.deepEqual([s.x, s.y], [0, 0]);
 });
+
+function walk(g, id, dirs) {
+  for (const d of dirs) assert.equal(g.apply({ type: "move", player: id, dir: d }).ok, true, `move ${d}`);
+}
+const TO_WUGUAN = ["s", "w", "w", "w", "w", "w", "s"]; // (0,0) -> (0,1) -> (-5,1) -> (-5,2)
+
+test("anyone may learn basic skills from 王教頭; lessons cost 精 and 潛能; experience caps levels", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  walk(g, "p", TO_WUGUAN);
+  const m = p.martial;
+  const r = g.apply({ type: "learn", player: "p", target: "王教頭", skill: "unarmed", times: 50 });
+  assert.equal(r.ok, true, r.message);
+  assert.equal(m.skills.unarmed.lv, 3, "no experience: capped at level 3");
+  assert.ok(r.message.includes("經驗唔夠"));
+  assert.ok(m.pot < 100 && m.jing.cur < m.jing.max);
+  assert.equal(g.apply({ type: "learn", player: "p", target: "王教頭", skill: "nanxiajian" }).ok, false);
+  m.exp = 5000; // enough for level 36
+  m.jing.cur = m.jing.max;
+  for (let i = 0; i < 30; i++) { m.jing.cur = m.jing.max; g.apply({ type: "learn", player: "p", target: "王教頭", skill: "force", times: 50 }); }
+  assert.ok(m.skills.force.lv > 3 && m.skills.force.lv <= 30, `force ${m.skills.force.lv}`);
+  assert.equal(m.pot, 0, "潛能 runs out");
+  assert.equal(g.apply({ type: "learn", player: "p", target: "王教頭", skill: "force" }).message, "你嘅潛能已經用晒，要去歷練吓先得。");
+});
+
+test("拜師 checks the master's demands; disciples learn special skills, enable and practise them", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  const m = p.martial;
+  const attrs = p.character.attrs;
+  p.x = -2; p.y = -3; // 客店
+  attrs.cor = 12;
+  const no = g.apply({ type: "apprentice", player: "p", target: "展昭" });
+  assert.equal(no.ok, false);
+  assert.ok(no.message.includes("膽識"));
+  assert.equal(g.apply({ type: "learn", player: "p", target: "展昭", skill: "nanxiajian" }).ok, false, "not a disciple");
+  attrs.cor = 16;
+  assert.equal(g.apply({ type: "apprentice", player: "p", target: "zhan zhao" }).ok, true);
+  assert.equal(m.master, "zhanzhao");
+  assert.equal(g.apply({ type: "apprentice", player: "p", target: "店小二" }).ok, false);
+  m.exp = 3000; m.pot = 500;
+  for (let i = 0; i < 20; i++) {
+    m.jing.cur = m.jing.max;
+    g.apply({ type: "learn", player: "p", target: "展昭", skill: i % 2 ? "sword" : "nanxiajian", times: 50 });
+  }
+  assert.ok(m.skills.sword.lv >= 10 && m.skills.nanxiajian.lv >= 10);
+  assert.equal(g.apply({ type: "enable", player: "p", basic: "dodge", special: "nanxiajian" }).ok, false, "wrong slot");
+  assert.equal(g.apply({ type: "enable", player: "p", basic: "sword", special: "yanzifei" }).ok, false);
+  assert.equal(g.apply({ type: "enable", player: "p", basic: "sword", special: "nanxiajian" }).ok, true);
+  assert.equal(g.apply({ type: "practice", player: "p", skill: "dodge" }).ok, false, "nothing enabled on dodge");
+  // practice: the special cannot pass the basic
+  m.skills.sword.lv = m.skills.nanxiajian.lv + 2;
+  const before = m.skills.nanxiajian.lv;
+  for (let i = 0; i < 20; i++) { m.qi.cur = m.qi.max; m.jing.cur = m.jing.max; g.apply({ type: "practice", player: "p", skill: "sword", times: 50 }); }
+  assert.equal(m.skills.nanxiajian.lv, before + 2);
+  assert.ok(g.apply({ type: "practice", player: "p", skill: "sword" }).message.includes("火候"));
+  assert.equal(g.apply({ type: "enable", player: "p", basic: "sword", special: null }).ok, true);
+  assert.equal(m.enabled.sword, undefined);
+});
+
+test("歐陽春 wants experience first", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  p.x = 5; p.y = 2; // 城隍廟
+  assert.ok(g.apply({ type: "apprentice", player: "p", target: "歐陽春" }).message.includes("一百"));
+  p.martial.exp = 100;
+  assert.equal(g.apply({ type: "apprentice", player: "p", target: "北俠" }).ok, true, "a title names its holder");
+});
+
+test("parser: learn, practice, enable, skills, apprentice", () => {
+  const at = { x: 0, y: 0 };
+  assert.deepEqual(parse("learn 王教頭 基本拳腳 10", "p", at).action, { type: "learn", player: "p", target: "王教頭", skill: "unarmed", times: 10 });
+  assert.deepEqual(parse("學 劍 from 展昭", "p", at).action, { type: "learn", player: "p", target: "展昭", skill: "sword", times: undefined });
+  assert.deepEqual(parse("練 劍 5", "p", at).action, { type: "practice", player: "p", skill: "sword", times: 5 });
+  assert.deepEqual(parse("enable sword 南俠劍法", "p", at).action, { type: "enable", player: "p", basic: "sword", special: "nanxiajian" });
+  assert.equal(parse("enable sword none", "p", at).action.special, null);
+  assert.equal(parse("enable", "p", at).kind, "skills");
+  assert.equal(parse("sk 展昭", "p", at).target, "展昭");
+  assert.equal(parse("拜師 展昭", "p", at).action.type, "apprentice");
+});

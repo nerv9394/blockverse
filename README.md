@@ -35,5 +35,9 @@ npm run serve   # http://localhost:8080
 介面同角色創建流程參考咗《東方故事2》（ES2）mudlib 嘅設計，ES2 由 Annihilator 開發，以 MIT 授權發佈：
 https://github.com/taedlar/es2_mudlib 。Blockverse 冇使用 ES2 嘅程式碼或者文字。
 
+## 世界觀同故事來源
+- 《運天月影》：作者 Terry 嘅原創小說，世界觀、修煉體系、人物同劇情經作者同意使用。《運天月影》本身嘅版權同授權條款以佢自己嘅 LICENSE 為準。
+- 公有領域古典作品：《山海經》、《封神演義》、《西遊記》、還珠樓主《蜀山劍俠傳》。
+
 ## License
 [PolyForm Noncommercial 1.0.0](LICENSE.md)：可以自由玩、學習、改同分享，但只限非商業用途。商業用途要先得到作者書面同意。

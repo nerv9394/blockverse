@@ -5,6 +5,19 @@ Eastern Stories 2 / ES2 mixed in), on top of a seed-generated sandbox world (dig
 The owner develops from a phone through Claude Code in the cloud, and tests on the GitHub Pages build.
 Reply to the owner in Cantonese (Traditional Chinese).
 
+## Story and world (decided 2026-12-10)
+- Main world, systems and story: the owner's own novel 《運天月影》 (private repo nerv9394/yuntianyueying, author
+  Terry; owner chose to put ALL of it into the game, characters and plot included). Read its `Worldbuilding/`,
+  `Characters/`, `GLOSSARY.md`, `STORY-STATE.md` and the chapter outlines under `Projects/` before writing content.
+  Follow its glossary exactly (e.g. 煉氣/築基/結丹…, 30 levels per realm, 品階 colours 灰白黃藍綠紫橙紅黑,
+  靈石 rates, five paths 修仙/修體/修魔/修職/改造, 納戒 rules). Novel characters (雷鏃, 林阿木, 墨紫嫣…) appear
+  as NPCs; the player is their own character living through the same world and events.
+- Public-domain classics mixed in: 《山海經》 (beasts, places), 《蜀山劍俠傳》 (劍仙 legacy arcs; author d. 1961),
+  《封神演義》 and 《西遊記》 (ancient war, heaven, demon kings) for high realms. Use the original texts only,
+  never modern adaptations (films, TV, rewritten editions such as 紫青雙劍錄).
+- Progression: 凡人江湖 (wuxia start) → 測靈大典 / joining a sect → one of the five paths → 劍仙 legacy → 渡劫飛升.
+- Never use Jin Yong material or 侠客行/XKX code or text. XKX is the model for mechanics and feel only.
+
 ## Direction (decided)
 - Rewrite in TypeScript ("route A"). Do NOT copy code or text from 侠客行 / XKX libs or any MUD without
   a clear licence, and do not use Jin Yong names, sects, characters or plots: the owner may sell the game.

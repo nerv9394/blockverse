@@ -2,6 +2,7 @@
   "name": "blockverse",
   "version": "0.1.0",
   "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "description": "2D tile/text sandbox game: seed worlds, dig, place, craft. Single-player now, multiplayer later.",
   "scripts": {

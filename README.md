@@ -16,3 +16,6 @@ npm test        # build + 測試
 npm run serve   # http://localhost:8080
 ```
 架構同規則見 `CLAUDE.md`。
+
+## License
+[PolyForm Noncommercial 1.0.0](LICENSE.md)：可以自由玩、學習、改同分享，但只限非商業用途。商業用途要先得到作者書面同意。

@@ -21,6 +21,37 @@ export interface RaceDef {
 
 
 export interface GenderDef { id: string; name: string }
+
+/** A trait a description may bring out (C.traits): its words, and what it adds. */
+export interface TraitDef { id: string; name: string; words: string[]; bonus: Partial<Attributes> }
+
+/** Most traits one description may bring out. */
+export const TRAIT_MAX = 2;
+
+/** The traits a description brings out: the earliest mentioned first, at most TRAIT_MAX. */
+export function findTraits(desc: string): string[] {
+  const hits: [number, string][] = [];
+  for (const t of C.traits.list()) {
+    const at = Math.min(...t.words.map((w) => { const i = desc.indexOf(w); return i < 0 ? Infinity : i; }));
+    if (at !== Infinity) hits.push([at, t.id]);
+  }
+  return hits.sort((a, b) => a[0] - b[0]).slice(0, TRAIT_MAX).map(([, id]) => id);
+}
+
+/** What some traits add, all together. */
+export function traitBonus(ids: string[]): Partial<Attributes> {
+  const out: Partial<Attributes> = {};
+  for (const id of ids) for (const [k, v] of Object.entries(C.traits.get(id)?.bonus ?? {})) out[k as AttrId] = (out[k as AttrId] ?? 0) + (v ?? 0);
+  return out;
+}
+
+export function traitNames(ids: string[] | undefined): string {
+  const attr = (k: string) => ATTRS.find(([id]) => id === k)?.[1] ?? k;
+  return (ids ?? []).map((id) => {
+    const t = C.traits.get(id);
+    return t ? `「${t.name}」（${Object.entries(t.bonus).map(([k, v]) => `${attr(k)}+${v}`).join("、")}）` : id;
+  }).join("");
+}
 export type GenderId = string;
 
 export interface Character {
@@ -30,6 +61,8 @@ export interface Character {
   attrs: Attributes;
   /** What others see with `look <name>`. Up to 8 lines / 200 characters, as in ES2. */
   desc: string;
+  /** Traits the first description brought out (missing until a description is first written). */
+  traits?: string[];
 }
 
 export const DESC_MAX_CHARS = 200;

@@ -889,3 +889,39 @@ test("笑昭哥: social gestures find people by nickname, others see it, reactio
   // nicknames elsewhere too
   assert.equal(g.apply({ type: "ask", player: "p", target: "昭哥", topic: "南俠" }).ok, true);
 });
+
+// ---------- traits from the description ----------
+
+test("a description brings out up to two traits, the earliest mentioned; fixed the first time only", async () => {
+  const { findTraits } = await import("../dist/shared/character.js");
+  assert.deepEqual(findTraits("一個虎背熊腰嘅大漢，眼神機靈，身手輕盈。"), ["shenli", "congming"], "two at most, in order");
+  assert.deepEqual(findTraits("身手輕盈，但係虎背熊腰"), ["qingying", "shenli"]);
+  assert.deepEqual(findTraits("平平無奇"), []);
+  const g = new Game("jianghu");
+  const plain = g.addPlayer("a", "甲");
+  g.apply({ type: "create", player: "a", name: "甲", race: "human", gender: "male", roll: 42 });
+  const p = g.addPlayer("p", "乙");
+  const r = g.apply({ type: "create", player: "p", name: "乙", race: "human", gender: "male", roll: 42, desc: "虎背熊腰，性情沉穩，眼神機靈" });
+  assert.ok(r.message.includes("天生神力") && r.message.includes("心如止水"));
+  assert.equal(p.character.attrs.str, plain.character.attrs.str + 1);
+  assert.equal(p.character.attrs.cps, plain.character.attrs.cps + 1);
+  assert.equal(p.character.attrs.wis, plain.character.attrs.wis, "third trait does not count");
+  assert.equal(p.martial.qi.max, plain.martial.qi.max + 2, "pools follow the attributes");
+  // later descriptions change the text, not the traits
+  g.apply({ type: "describe", player: "p", text: "膽大豪氣" });
+  assert.deepEqual(p.character.traits, ["shenli", "zhishui"]);
+  // someone who skipped it gets their traits on their first description
+  assert.equal(plain.character.traits, undefined);
+  const qi = plain.martial.qi.max;
+  const d = g.apply({ type: "describe", player: "a", text: "一身傷疤" });
+  assert.ok(d.message.includes("銅皮鐵骨"));
+  assert.equal(plain.martial.qi.max, qi + 2);
+  g.apply({ type: "describe", player: "a", text: "聰明伶俐" });
+  assert.deepEqual(plain.character.traits, ["tiegu"]);
+  // and it replays
+  const save = JSON.parse(JSON.stringify(g.save()));
+  const g2 = new Game(save.seed, save.gen);
+  g2.addPlayer("a", "甲"); g2.addPlayer("p", "乙");
+  for (const e of save.journal) g2.apply(e.a, e.t);
+  assert.deepEqual(g2.players.get("a").character, plain.character);
+});

@@ -19,6 +19,8 @@ import type { ReactionDef } from "./reactions.js";
 import { REACTIONS } from "./data/reactions.js";
 import type { SocialDef } from "./socials.js";
 import { SOCIALS } from "./data/socials.js";
+import { TRAITS } from "./data/traits.js";
+import type { TraitDef } from "./character.js";
 import type { VerbDef } from "./commands.js";
 import { TILES } from "./data/tiles.js";
 import { ITEMS } from "./data/items.js";
@@ -90,6 +92,8 @@ export const C = {
   reactions: new Registry<ReactionDef>("reactions", REACTIONS),
   /** Social gestures with a target (笑, 拱手, 拍膊頭…). */
   socials: new Registry<SocialDef>("socials", SOCIALS),
+  /** Traits a character's description may bring out. */
+  traits: new Registry<TraitDef>("traits", TRAITS),
 };
 
 /** Every reference between records that points at nothing (empty when the content is sound). */
@@ -102,6 +106,7 @@ export function checkContent(): string[] {
   for (const i of C.items.list()) if (i.weapon) need(!!C.skills.find((s) => !s.basic && s.weapon === i.weapon!.kind), `item ${i.id}: no skill for weapon ${i.weapon.kind}`);
   for (const t of C.roomtexts.list()) need(C.tiles.has(t.id) && t.names.length > 0 && t.descs.length > 0, `roomtext ${t.id}`);
   need(C.shichen.size === 12, "shichen: need exactly 12");
+  for (const t of C.traits.list()) need(t.words.length > 0 && Object.keys(t.bonus).length > 0, `trait ${t.id}`);
   bad.push(...checkPlaces((id) => C.tiles.has(id)));
   for (const q of C.quests.list()) {
     need(C.npcs.has(q.giver), `quest ${q.id}: giver ${q.giver}`);

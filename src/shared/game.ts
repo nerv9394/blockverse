@@ -2,9 +2,9 @@
 // so the same code can later run on a host and receive actions over the network.
 import { C, DUG_TILE } from "./content.js";
 import { World, key } from "./world.js";
-import { checkDesc, checkName, rollAttributes, type Character } from "./character.js";
+import { checkDesc, checkName, findTraits, rollAttributes, traitBonus, traitNames, type Character } from "./character.js";
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
-import { MEDITATE_MIN, canRaise, effLevel, formatMoney, meditateStep, newMartial, recover, type Martial } from "./martial.js";
+import { MEDITATE_MIN, baseMax, canRaise, effLevel, formatMoney, meditateStep, newMartial, recover, type Martial } from "./martial.js";
 import { clockAt, shichenNews } from "./time.js";
 import { npcAnswer, npcMatches, npcTopics, type NpcDef } from "./npcs.js";
 
@@ -382,7 +382,9 @@ export class Game {
           attrs: rollAttributes(a.roll >>> 0, a.race), desc: a.desc?.trim() ?? "",
         };
         p.name = p.character.name;
+        const brought = p.character.desc ? this.giveTraits(p.character) : "";
         p.martial = newMartial(p.character.attrs);
+        if (brought) return { ok: true, message: `歡迎你，${p.character.name}。\n${brought}` };
         return { ok: true, message: `歡迎你，${p.character.name}。` };
       }
       case "retire": {
@@ -715,6 +717,19 @@ export class Game {
         const err = checkDesc(a.text);
         if (err) return { ok: false, message: err };
         p.character!.desc = a.text.trim();
+        if (p.character!.traits === undefined && p.character!.desc) {
+          const before = p.martial ? baseMax(p.character!.attrs) : null;
+          const brought = this.giveTraits(p.character!);
+          if (before && p.martial) {
+            // the new attributes raise the pools they feed
+            const after = baseMax(p.character!.attrs);
+            for (const k of ["jing", "qi", "shen"] as const) {
+              const d = after[k] - before[k];
+              p.martial[k].max += d; p.martial[k].eff += d; p.martial[k].cur += d;
+            }
+          }
+          return { ok: true, message: `Ok。\n${brought}` };
+        }
         return { ok: true, message: "Ok。" };
       }
       case "scene": {
@@ -855,6 +870,13 @@ export class Game {
         }
       }
     }
+  }
+
+  /** Fix a character's traits from its description, and add their bonus; returns what to tell the player. */
+  private giveTraits(c: Character): string {
+    c.traits = findTraits(c.desc);
+    for (const [k, v] of Object.entries(traitBonus(c.traits))) c.attrs[k as keyof Character["attrs"]] += v ?? 0;
+    return c.traits.length ? `你嘅描述令你帶住咗特質：${traitNames(c.traits)}。` : "你嘅描述冇帶出咩特別嘅特質。（特質只會喺第一次寫描述時決定）";
   }
 
   /** A quest's goal and progress, in words. */

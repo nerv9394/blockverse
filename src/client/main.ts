@@ -1,6 +1,6 @@
 // Browser client: a MUD-style text screen. Typed or tapped commands become Actions;
 // everything shown is read from the shared game state.
-import { ATTRS, checkDesc, checkName, describeCharacter, rollAttributes, type GenderId } from "../shared/character.js";
+import { ATTRS, TRAIT_MAX, traitNames, checkDesc, checkName, describeCharacter, rollAttributes, type GenderId } from "../shared/character.js";
 import { HELP, parse, teachWord, verbOf, type Guess } from "../shared/commands.js";
 import { C } from "../shared/content.js";
 import { Game, seesEvent, type Action, type GameEvent } from "../shared/game.js";
@@ -184,6 +184,7 @@ function score(): void {
   }
   const master = m.master ? C.npcs.get(m.master) : undefined;
   out(`【${rankOf(m.exp)}】${c.name}　${race}　${gender}${master ? `　${master.master?.family ?? ""}（師父：${master.name}）` : ""}\n${rows.join("\n")}\n`
+    + (c.traits?.length ? `  特質：${traitNames(c.traits)}\n` : c.traits ? "" : "  特質：未決定（第一次 describe 時決定）\n")
     + `  經驗：${m.exp}　　潛能：${m.pot}\n  身上：${formatMoney(m.money)}　　錢莊：${formatMoney(m.bank)}`, "box");
 }
 
@@ -724,7 +725,9 @@ function askRoll(): void {
 
 function askDesc(): void {
   wizard!.step = "desc";
-  out("寫一段外觀描述，等人哋 look 你時見到；可以略過，之後用 describe 再寫。", "title");
+  out("寫一段外觀描述，等人哋 look 你時見到。", "title");
+  out(`描述會帶出你嘅特質（最多 ${TRAIT_MAX} 項，每項天賦 +1，以最先寫到嘅為準），例如：虎背熊腰、眼神機靈、身手輕盈、`
+    + "斯文讀書、性情沉穩、膽大豪氣、一身傷疤、帶點仙氣。特質只會喺第一次寫描述時決定；略過嘅話，之後第一次 describe 先決定。", "sys");
   cmdEl.placeholder = "外觀描述（可略過）";
   setChips([{ label: "略過", onTap: () => { out("> 略過", "echo"); finishWizard(""); } }]);
 }

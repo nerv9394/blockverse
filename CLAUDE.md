@@ -5,17 +5,16 @@ Eastern Stories 2 / ES2 mixed in), on top of a seed-generated sandbox world (dig
 The owner develops from a phone through Claude Code in the cloud, and tests on the GitHub Pages build.
 Reply to the owner in Cantonese (Traditional Chinese).
 
-## Story and world (decided 2026-12-10)
-- Main world, systems and story: the owner's own novel 《運天月影》 (private repo nerv9394/yuntianyueying, author
-  Terry; owner chose to put ALL of it into the game, characters and plot included). Read its `Worldbuilding/`,
-  `Characters/`, `GLOSSARY.md`, `STORY-STATE.md` and the chapter outlines under `Projects/` before writing content.
-  Follow its glossary exactly (e.g. 煉氣/築基/結丹…, 30 levels per realm, 品階 colours 灰白黃藍綠紫橙紅黑,
-  靈石 rates, five paths 修仙/修體/修魔/修職/改造, 納戒 rules). Novel characters (雷鏃, 林阿木, 墨紫嫣…) appear
-  as NPCs; the player is their own character living through the same world and events.
-- Public-domain classics mixed in: 《山海經》 (beasts, places), 《蜀山劍俠傳》 (劍仙 legacy arcs; author d. 1961),
-  《封神演義》 and 《西遊記》 (ancient war, heaven, demon kings) for high realms. Use the original texts only,
-  never modern adaptations (films, TV, rewritten editions such as 紫青雙劍錄).
-- Progression: 凡人江湖 (wuxia start) → 測靈大典 / joining a sect → one of the five paths → 劍仙 legacy → 渡劫飛升.
+## Story and world (decided 2026-12-10, revised)
+- Main story comes from mature public-domain works, used from the original texts only (never modern films, TV
+  or rewritten editions such as 紫青雙劍錄):
+  1. 江湖篇 (wuxia start): 《三俠五義》 and Tang 傳奇 (《聶隱娘》《虬髯客傳》《紅線》《崑崙奴》).
+  2. 劍仙篇 (main xianxia): 還珠樓主《蜀山劍俠傳》 (author d. 1961).
+  3. 神魔篇 (high realms, 渡劫飛升): 《封神演義》《西遊記》.
+  《山海經》 supplies beasts and wild places throughout (seed world spawns).
+- 《運天月影》 (owner's own novel, private repo nerv9394/yuntianyueying, author Terry) is a secondary part, not
+  the main line: add it later as its own region/arc, following its `GLOSSARY.md` when used. Ask the owner before
+  putting its unpublished plot into this public repo.
 - Never use Jin Yong material or 侠客行/XKX code or text. XKX is the model for mechanics and feel only.
 
 ## Direction (decided)

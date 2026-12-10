@@ -93,6 +93,11 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   below a 氣 percent), estimate (client view from `rules/party.ts`).
 - Done: shout (everyone), channels chat / rumor (anonymous) / team, tell (any player), whisper (same room), reply,
   tune and ignore (per screen: events carry `channel` and `from`; rules/talk.ts).
+- Done (rules/rogue.ts): backstab (stealth + dex vs the target's dodge; double blow and a stun), berserk (30 神, 10
+  ticks: +30% damage, guard ×0.7), sneak (quiet move; `hidden` keeps aggressive NPCs off), steal (money or a
+  shop item; caught → a bout), search (wild herbs by tile, `FINDS`, spent per tile for a day), identify (client
+  view), study (`ItemDef.book`, needs 讀書識字), heal (醫術: mends injuries, draws poison at 30+; ES2 acupuncture).
+  Teachers: 說書先生 (讀書識字, sells books), 磨勒 崑崙奴 (night; 潛蹤術, 妙手).
 - Not planned: wizard commands (content is records + git), ES2 classes (commoner / fighter; replaced by 師承).
 
 ## Architecture rules

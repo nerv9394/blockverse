@@ -87,7 +87,8 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
 
   // dodge
   const dodgeSp = special(d, "dodge");
-  const dp = power(effLevel(d.m, "dodge"), d.m.exp, d.attrs.dex);
+  const guardDown = d.m.berserk ? 0.7 : 1;
+  const dp = power(effLevel(d.m, "dodge"), d.m.exp, d.attrs.dex) * guardDown;
   if (rand() * (ap + dp) < dp) {
     const texts = d.defend ?? dodgeSp?.dodge ?? C.skills.get("dodge")?.dodge ?? ["$n閃開咗。"];
     learn(d, "dodge");
@@ -96,7 +97,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
   }
   // parry (counts half: a parry only turns part of the blows)
   const parrySp = special(d, "parry");
-  const pp = power(effLevel(d.m, "parry"), d.m.exp, d.attrs.str);
+  const pp = power(effLevel(d.m, "parry"), d.m.exp, d.attrs.str) * guardDown;
   if (rand() * (ap + pp) < pp / 2) {
     const own = d.weapon ? C.skills.find((s) => !s.basic && s.weapon === d.weapon!.kind) : C.skills.find((s) => !s.basic && !!s.moves && !s.weapon);
     const texts = d.defend ?? parrySp?.parry ?? own?.parry ?? C.skills.get("parry")?.parry ?? ["$n擋開咗。"];
@@ -106,7 +107,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
   }
   // damage
   const base = a.attrs.str + attLv + (a.weapon?.damage ?? 0);
-  let dmg = Math.floor(base * (0.5 + 0.5 * rand()) * (100 + (move.dmg ?? 0) + (opts.dmg ?? 0)) / 100);
+  let dmg = Math.floor(base * (0.5 + 0.5 * rand()) * (100 + (move.dmg ?? 0) + (opts.dmg ?? 0) + (a.m.berserk ? 30 : 0)) / 100);
   if (a.m.jiali > 0 && a.m.neili >= a.m.jiali) {
     a.m.neili -= a.m.jiali;
     dmg += a.m.jiali;

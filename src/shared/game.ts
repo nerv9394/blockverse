@@ -14,6 +14,7 @@ import type { ReactionDef, ReactionTrigger } from "./reactions.js";
 import { bareName } from "./socials.js";
 import { addGround, itemRules } from "./rules/items.js";
 import { talkRules } from "./rules/talk.js";
+import { rogueRules } from "./rules/rogue.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, guardOf, partyRules } from "./rules/party.js";
 import { bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, stagger } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, improve, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
@@ -102,7 +103,15 @@ export type Action =
   | { type: "shout"; player: string; text: string }
   | { type: "channel"; player: string; channel: string; text: string }
   | { type: "tell"; player: string; target: string; text: string }
-  | { type: "whisper"; player: string; target: string; text: string };
+  | { type: "whisper"; player: string; target: string; text: string }
+  /** Skills outside plain fighting. */
+  | { type: "backstab"; player: string; target: string }
+  | { type: "berserk"; player: string }
+  | { type: "sneak"; player: string; dir: Dir }
+  | { type: "steal"; player: string; target: string; item: string }
+  | { type: "search"; player: string }
+  | { type: "study"; player: string; item: string; times?: number }
+  | { type: "heal"; player: string; target?: string };
 
 /** One applied action and when it happened (ms, from the client clock). */
 export interface JournalEntry { a: Action; t: number }
@@ -223,6 +232,7 @@ export interface SaveData {
   /** v5: things on the ground, by tile key, and locked doors. */
   ground?: [string, Record<string, number>][];
   locks?: string[];
+  searched?: [string, number][];
 }
 
 export const SAVE_VERSION = 5;
@@ -246,6 +256,8 @@ export class Game {
   readonly ground = new Map<string, Record<string, number>>();
   /** Locked doors, by tile key. */
   readonly locks = new Set<string>();
+  /** Searched tiles: tile key -> game time before which nothing more is found there. */
+  readonly searched = new Map<string, number>();
 
   constructor(seedText: string, gen?: number) {
     this.world = new World(seedText, gen);
@@ -902,7 +914,7 @@ export class Game {
         return { ok: true, message: `+${r.output.count} ${C.items.get(r.output.item)?.name}` };
       }
     }
-    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? { ok: false, message: "做唔到。" };
+    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? { ok: false, message: "做唔到。" };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */
@@ -918,6 +930,8 @@ export class Game {
       if (!f) continue;
       if (f.m.stun && --f.m.stun <= 0) delete f.m.stun;
       if (f.m.pfCool && --f.m.pfCool <= 0) delete f.m.pfCool;
+      if (f.m.berserk && --f.m.berserk <= 0) { delete f.m.berserk; if (f.player) this.emit({ to: f.id, text: "你冷靜返落嚟。" }); }
+      if (f.m.hidden && --f.m.hidden <= 0) delete f.m.hidden;
       conditionTick(this, f);
     }
     this.combatRound();
@@ -1140,7 +1154,7 @@ export class Game {
       recover(m, npcAttrs(def), this.time, hurtPools(m));
       if (def.wander && !m.fight && !m.faint && this.about(def, s)) this.wander(s, def);
       if (!def.aggressive || m.fight || m.faint) continue;
-      const prey = [...this.players.values()].find((p) => p.character && p.martial && !p.martial.faint && p.x === s.x && p.y === s.y);
+      const prey = [...this.players.values()].find((p) => p.character && p.martial && !p.martial.faint && !p.martial.hidden && p.x === s.x && p.y === s.y);
       if (prey) {
         m.fight = { target: prey.id, kill: true };
         const pm = prey.martial!;
@@ -1262,6 +1276,7 @@ export class Game {
       time: this.time,
       ground: [...this.ground.entries()].map(([k, v]) => [k, { ...v }]),
       locks: [...this.locks],
+      searched: [...this.searched.entries()],
       npcs: [...this.npcs.values()].map((n) => structuredClone(n)),
     };
   }
@@ -1277,6 +1292,7 @@ export class Game {
     g.time = data.time ?? 0;
     for (const [k, pile] of data.ground ?? []) g.ground.set(k, Object.fromEntries(Object.entries(pile).filter(([id]) => C.items.has(id))));
     for (const k of data.locks ?? []) g.locks.add(k);
+    for (const [k, t] of data.searched ?? []) g.searched.set(k, t);
     for (const n of data.npcs ?? []) {
       const def = C.npcs.get(n.id);
       if (g.npcs.has(n.id) && def) g.npcs.set(n.id, { ...structuredClone(n), m: n.m ? structuredClone(n.m) : n.dead ? undefined : npcMartial(def) });

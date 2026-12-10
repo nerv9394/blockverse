@@ -54,7 +54,8 @@ const GUEST_ACTIONS = new Set<Action["type"]>(["move", "dig", "place", "craft", 
   "quest", "report", "giveup", "say", "emote", "social",
   "get", "drop", "put", "give", "door", "perform", "fill",
   "follow", "team", "guard", "charge", "wimpy",
-  "shout", "channel", "tell", "whisper"]);
+  "shout", "channel", "tell", "whisper",
+  "backstab", "berserk", "sneak", "steal", "search", "study", "heal"]);
 
 export class HostSession implements Session {
   readonly me: string;

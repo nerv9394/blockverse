@@ -1157,3 +1157,86 @@ test("shout, channels, tell and whisper reach the right people, tagged for tune 
   assert.equal(parse("大叫 救命", "p", at).action.type, "shout");
   assert.equal(parse("tune rumor", "p", at).kind, "tune");
 });
+
+// ---------- ES2: backstab, berserk, sneak, steal, search, study, heal ----------
+
+test("study books with enough reading; heal with 醫術; search finds herbs once in a while", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  const m = p.martial;
+  p.inventory.quanjing = 1;
+  assert.ok(g.apply({ type: "study", player: "p", item: "quanjing" }).message.includes("識字唔夠"));
+  m.skills.literate = { lv: 10, pts: 0 }; m.exp = 3000; m.pot = 500;
+  for (let i = 0; i < 10; i++) { m.jing.cur = m.jing.max; g.apply({ type: "study", player: "p", item: "quanjing", times: 50 }); }
+  assert.ok(m.skills.unarmed.lv > 5 && m.skills.unarmed.lv <= 30);
+  // heal
+  assert.ok(g.apply({ type: "heal", player: "p" }).message.includes("唔識"));
+  m.skills.medicine = { lv: 30, pts: 0 };
+  m.qi.eff = 20; m.qi.cur = 10; m.jing.cur = m.jing.max; m.conditions = { poison: 10 };
+  assert.equal(g.apply({ type: "heal", player: "p" }).ok, true);
+  assert.equal(m.qi.eff, 90);
+  assert.equal(m.conditions.poison, undefined, "good doctors draw poison out");
+  // search in the wild
+  const g2 = new Game("jianghu", 1);
+  const q = hero(g2);
+  let found = 0;
+  for (let i = 0; i < 400 && !found; i++) {
+    q.martial.jing.cur = q.martial.jing.max;
+    g2.apply({ type: "move", player: "p", dir: i % 2 ? "e" : "s" });
+    g2.apply({ type: "tick", player: "p" });
+    g2.apply({ type: "search", player: "p" });
+    found = (q.inventory.caoyao ?? 0) + (q.inventory.lingzhi ?? 0);
+  }
+  assert.ok(found > 0, "found something");
+  const k = `${q.x},${q.y}`;
+  assert.ok(g2.searched.get(k) > g2.time, "that spot is spent for a while");
+});
+
+test("backstab and berserk hit hard; sneak slips past a bandit; steal can fail and get you caught", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  const m = p.martial;
+  m.skills.stealth = { lv: 100, pts: 0 }; p.character.attrs.dex = 30; m.exp = 50000;
+  p.x = -5; p.y = 2;
+  const wang = g.fighter("wangjiaotou");
+  const before = wang.m.qi.cur;
+  const r = g.apply({ type: "backstab", player: "p", target: "王教頭" });
+  assert.equal(r.ok, true);
+  assert.ok(g.fighter("wangjiaotou").m.qi.cur <= before);
+  assert.equal(g.apply({ type: "backstab", player: "p", target: "王教頭" }).ok, false, "not once the fight is on");
+  g.apply({ type: "berserk", player: "p" });
+  assert.equal(m.berserk, 10);
+  // sneak past the bandit
+  const g2 = new Game("jianghu");
+  const q = hero(g2);
+  q.martial.skills.stealth = { lv: 200, pts: 0 }; q.character.attrs.dex = 30;
+  const bandit = g2.npcs.get("shanzei");
+  q.x = bandit.x; q.y = bandit.y - 1;
+  if (g2.world.get(q.x, q.y + 1) && g2.apply({ type: "sneak", player: "p", dir: "s" }).ok) {
+    assert.deepEqual([q.x, q.y], [bandit.x, bandit.y]);
+    assert.ok(q.martial.hidden > 0);
+    g2.apply({ type: "tick", player: "p" });
+    assert.equal(q.martial.fight, undefined, "the bandit did not notice");
+  }
+  // steal: with no skill, mostly caught
+  const g3 = new Game("jianghu");
+  const s = hero(g3);
+  s.x = -2; s.y = -3;
+  s.character.attrs.dex = 10;
+  let caught = false, got = false;
+  for (let i = 0; i < 30 && !(caught && got); i++) {
+    for (let k = 0; k < 31; k++) g3.apply({ type: "tick", player: "p" });
+    delete s.martial.fight;
+    const money = s.martial.money;
+    const r3 = g3.apply({ type: "steal", player: "p", target: "店小二", item: "money" });
+    if (r3.message.includes("捉個正著")) caught = true;
+    if (s.martial.money > money) got = true;
+  }
+  assert.ok(caught, "caught at least once");
+  const at = { x: 0, y: 0 };
+  assert.deepEqual(parse("偷小二錢", "p", at, { people: ["店小二", "小二"] }).action, { type: "steal", player: "p", target: "小二", item: "money" });
+  assert.equal(parse("偷襲山賊", "p", at).action.type, "backstab");
+  assert.equal(parse("潛行北", "p", at).action.dir, "n");
+  assert.equal(parse("讀拳經十次", "p", at).action.times, 10);
+  assert.equal(parse("鑑定鐵劍", "p", at).kind, "identify");
+});

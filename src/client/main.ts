@@ -165,6 +165,28 @@ function questView(): void {
     + (done.length ? `\n做過：${done.join("、")}` : ""), "box");
 }
 
+function identify(id: string): void {
+  const it = C.items.get(id);
+  if (!it) return;
+  if (!me().inventory[id] && !Object.keys(game.ground.get(`${me().x},${me().y}`) ?? {}).includes(id)) { out("你身邊冇呢樣嘢。", "err"); return; }
+  const lines = [`【${it.name}】`];
+  if (it.weapon) lines.push(`  兵器：配合${C.skills.find((s) => !s.basic && s.weapon === it.weapon!.kind)?.name ?? it.weapon.kind}使用，傷害 +${it.weapon.damage}`);
+  if (it.armor) lines.push(`  護甲：受傷減 ${it.armor}`);
+  const f = it.food;
+  if (f) {
+    const parts = [f.qi && `氣 +${f.qi}`, f.jing && `精 +${f.jing}`, f.heal && `醫傷 ${f.heal}`, f.cure && `解${C.conditions.get(f.cure)?.name ?? f.cure}`,
+      f.condition && `會${C.conditions.get(f.condition.id)?.name ?? f.condition.id}`].filter(Boolean);
+    lines.push(`  食用：${parts.join("、")}`);
+  }
+  if (it.book) lines.push(`  書：讀咗可以將${C.skills.get(it.book.skill)?.name}練到 ${it.book.max} 級（讀書識字要 ${it.book.literate} 級）`);
+  if (it.container) lines.push(`  可以裝 ${it.container} 件嘢`);
+  if (it.liquid) lines.push(`  可以裝 ${it.liquid} 啖水或者酒`);
+  if (it.key) lines.push("  可以開鎖同鎖門");
+  if (it.places) lines.push(`  可以放喺地上起建築（${C.tiles.get(it.places)?.name ?? it.places}）`);
+  lines.push(`  價值：${it.price ? formatMoney(it.price) : "唔值錢"}`);
+  out(lines.join("\n"), "box");
+}
+
 function shopList(): void {
   const here = game.npcsAt(me().x, me().y).filter((n) => n.def.sells?.length || n.def.buys || n.def.bank);
   if (!here.length) { out("呢度冇人做買賣。", "err"); return; }
@@ -541,6 +563,7 @@ function run(input: string, fromAi = false): void {
     case "skills": skillsView(c.target); break;
     case "list": shopList(); break;
     case "quest": questView(); break;
+    case "identify": identify(c.item); break;
     case "tune": tune(c.channel); break;
     case "ignore": ignore(c.target); break;
     case "reply": {

@@ -1,0 +1,173 @@
+// Skills outside plain fighting (ES2 backstab, berserk, sneak, steal, search, study, acupuncture).
+import { C } from "../content.js";
+import type { Action, Game, Player, Result } from "../game.js";
+import { canRaise, effLevel, skillLevel } from "../martial.js";
+import { power, strike } from "../combat.js";
+import { improve, lessonCost, lessonGain, REPEAT_MAX } from "../skills.js";
+import { DIRS, type DirId } from "../rooms.js";
+
+/** 神 spent to go berserk, and how long it lasts. */
+export const BERSERK_SHEN = 30;
+export const BERSERK_TICKS = 10;
+/** Ticks a sneaker stays unnoticed. */
+export const HIDDEN_TICKS = 6;
+/** Ticks before the same tile gives anything to search again (about a game day). */
+export const SEARCH_AGAIN = 288;
+/** 精 spent on one search or one healing. */
+export const SEARCH_JING = 5;
+export const HEAL_JING = 15;
+
+/** What searching may turn up, by the tile you stand on (or next to): item, chance. */
+export const FINDS: Record<string, [string, number][]> = {
+  grass: [["caoyao", 0.3]],
+  dirt: [["caoyao", 0.15]],
+  sand: [["caoyao", 0.05]],
+  tree: [["lingzhi", 0.03], ["caoyao", 0.2]],
+};
+
+const key = (x: number, y: number) => `${x},${y}`;
+const chance = (mine: number, theirs: number) => Math.max(0.05, Math.min(0.9, mine / (mine + theirs)));
+
+export function rogueRules(g: Game, p: Player, a: Action): Result | undefined {
+  const m = p.martial!;
+  const attrs = p.character!.attrs;
+  switch (a.type) {
+    case "backstab": {
+      const foe = g.findTarget(p, a.target);
+      if (!foe) return { ok: false, message: "呢度冇呢個人。" };
+      if (foe.m.fight) return { ok: false, message: `${foe.name}打緊交，周圍都提防住，偷襲唔到。` };
+      const me = g.fighter(p.id)!;
+      m.fight = { target: foe.id, kill: true };
+      foe.m.fight = { target: p.id, kill: true };
+      const sneaky = effLevel(m, "stealth") * 3 + attrs.dex * 2;
+      const watch = Math.sqrt(power(effLevel(foe.m, "dodge"), foe.m.exp, foe.attrs.dex)) + 20;
+      if (g.rand() < chance(sneaky, watch)) {
+        g.fightText(me, foe, "$N悄悄閃到$n身後，突然出手！");
+        const blow = strike(me, foe, () => g.rand(), { hit: 100, dmg: 100 });
+        g.fightText(me, foe, blow.text);
+        if (blow.hit) foe.m.stun = Math.max(foe.m.stun ?? 0, 2);
+        improve(m, "stealth", 2);
+      } else g.fightText(me, foe, "$N想偷襲$n，點知$n一早察覺，轉身就擋！");
+      return { ok: true };
+    }
+    case "berserk": {
+      if (m.shen.cur < BERSERK_SHEN) return { ok: false, message: "你心神唔夠，發唔起狂。" };
+      m.shen.cur -= BERSERK_SHEN;
+      m.berserk = BERSERK_TICKS;
+      g.room(p, `${p.name}雙眼通紅，大喝一聲，好似發咗狂咁！`);
+      return { ok: true, message: "你雙眼通紅，大喝一聲：拚咗喇！（出手重咗，但守得差咗）" };
+    }
+    case "sneak": {
+      const d = DIRS[a.dir as DirId];
+      const nx = p.x + d.dx, ny = p.y + d.dy;
+      if (!C.tiles.get(g.world.get(nx, ny))?.walkable) return { ok: false };
+      if (m.fight) return { ok: false, message: "打緊交，冇得偷偷行。" };
+      const quiet = g.rand() < chance(effLevel(m, "stealth") * 3 + attrs.dex * 2, 60);
+      p.x = nx; p.y = ny;
+      if (!quiet) {
+        // heard: everyone there notices you come in
+        g.visited(p);
+        g.room(p, `${p.name}行咗過嚟。`);
+        g.react("enter", p);
+        return { ok: true, message: `你想偷偷行過去，但係腳步聲出賣咗你。` };
+      }
+      m.hidden = HIDDEN_TICKS;
+      g.visited(p);
+      improve(m, "stealth", 1);
+      return { ok: true, message: `你屏住呼吸，無聲無息咁向${d.zh}面行咗過去。` };
+    }
+    case "steal": {
+      const n = g.findNpc(p, a.target);
+      if (!n) return { ok: false, message: "呢度冇呢個人。" };
+      if (n.def.beast) return { ok: false, message: `${n.def.name}身上冇嘢偷。` };
+      if (m.fight || n.s.m?.fight) return { ok: false, message: "打緊交仲偷？" };
+      const cool = `steal:${p.id}`;
+      if ((n.s.cool?.[cool] ?? 0) > g.time) return { ok: false, message: `${n.def.name}而家好提防你，遲啲先算。` };
+      (n.s.cool ??= {})[cool] = g.time + 30;
+      const wantItem = a.item !== "money" ? a.item : undefined;
+      if (wantItem && !n.def.sells?.includes(wantItem)) return { ok: false, message: `${n.def.name}身上冇${C.items.get(wantItem)?.name ?? "呢樣嘢"}。` };
+      const hands = skillLevel(m, "pickpocket") * 3 + attrs.dex * 2;
+      const eyes = Math.sqrt(n.def.exp ?? 0) / 4 + 30;
+      improve(m, "pickpocket", 1);
+      if (g.rand() < chance(hands, eyes)) {
+        if (wantItem) {
+          p.inventory[wantItem] = (p.inventory[wantItem] ?? 0) + 1;
+          return { ok: true, message: `你趁${n.def.name}唔為意，順手牽羊咗一件${C.items.get(wantItem)!.name}。` };
+        }
+        const got = 10 + Math.floor(g.rand() * 60);
+        m.money += got;
+        return { ok: true, message: `你趁${n.def.name}唔為意，摸走咗${got}文錢。` };
+      }
+      g.room(p, `${n.def.name}大叫：「捉賊呀！」一手捉住${p.name}隻手！`);
+      if (n.def.skills) {
+        n.s.m!.fight = { target: p.id, kill: false };
+        m.fight ??= { target: n.s.id, kill: false };
+      }
+      return { ok: true, message: `你伸手去${n.def.name}身上摸，點知俾佢捉個正著！「捉賊呀！」` };
+    }
+    case "search": {
+      if (m.fight) return { ok: false, message: "打緊交仲搵乜嘢！" };
+      if (m.jing.cur < SEARCH_JING) return { ok: false, message: "你精神唔夠，搵唔落去。" };
+      m.jing.cur -= SEARCH_JING;
+      const k = key(p.x, p.y);
+      if ((g.searched.get(k) ?? -Infinity) > g.time || g.world.isTown(p.x, p.y)) {
+        return { ok: true, message: "你四圍搵咗一輪，乜都搵唔到。" };
+      }
+      const here = [g.world.get(p.x, p.y), ...(Object.keys(DIRS) as DirId[]).map((d) => g.world.get(p.x + DIRS[d].dx, p.y + DIRS[d].dy))];
+      for (const t of new Set(here)) {
+        for (const [item, c] of FINDS[t] ?? []) {
+          if (g.rand() < c * (1 + attrs.wis / 30)) {
+            g.searched.set(k, g.time + SEARCH_AGAIN);
+            p.inventory[item] = (p.inventory[item] ?? 0) + 1;
+            return { ok: true, message: `你撥開草叢，搵到一份${C.items.get(item)?.name}！` };
+          }
+        }
+      }
+      return { ok: true, message: "你四圍搵咗一輪，乜都搵唔到。" };
+    }
+    case "study": {
+      const book = C.items.get(a.item);
+      if (!book?.book || !p.inventory[book.id]) return { ok: false, message: "你身上冇呢本書。" };
+      const b = book.book;
+      if (skillLevel(m, "literate") < b.literate) return { ok: false, message: `你識字唔夠多（讀書識字要 ${b.literate} 級），睇唔明${book.name}。` };
+      if (m.fight) return { ok: false, message: "打緊交仲讀書？" };
+      const times = Math.max(1, Math.min(REPEAT_MAX, Math.floor(a.times ?? 1)));
+      const cost = lessonCost(attrs);
+      let done = 0, why = "";
+      for (let i = 0; i < times; i++) {
+        const lv = skillLevel(m, b.skill);
+        if (lv >= b.max) { why = `${book.name}入面嘅嘢你已經全部明晒。`; break; }
+        if (!canRaise(lv, m.exp)) { why = "你嘅實戰經驗唔夠，讀極都唔明。"; break; }
+        if (m.pot < 1) { why = "你嘅潛能用晒。"; break; }
+        if (m.jing.cur < cost) { why = "你睇到眼花，休息吓先。"; break; }
+        m.pot -= 1;
+        m.jing.cur -= cost;
+        const r = improve(m, b.skill, Math.max(1, Math.floor(lessonGain(attrs) * 0.8)));
+        done += 1;
+        if (r.capped) { why = "你嘅實戰經驗唔夠，讀極都唔明。"; break; }
+      }
+      if (!done) return { ok: false, message: why };
+      return { ok: true, message: `你捧住${book.name}讀咗 ${done} 次，${C.skills.get(b.skill)?.name}有啲進步。（而家 ${skillLevel(m, b.skill)} 級）${why ? `\n${why}` : ""}` };
+    }
+    case "heal": {
+      const lv = skillLevel(m, "medicine");
+      if (lv < 5) return { ok: false, message: "你唔識醫術。（先讀醫書或者搵大夫學）" };
+      if (m.fight) return { ok: false, message: "打緊交冇得醫人。" };
+      if (m.jing.cur < HEAL_JING) return { ok: false, message: "你精神唔夠，落唔到針。" };
+      const who = a.target ? g.findTarget(p, a.target) : g.fighter(p.id);
+      if (!who) return { ok: false, message: "呢度冇呢個人。" };
+      m.jing.cur -= HEAL_JING;
+      const amount = 10 + lv * 2;
+      who.m.qi.eff = Math.min(who.m.qi.max, who.m.qi.eff + amount);
+      who.m.qi.cur = Math.min(who.m.qi.eff, who.m.qi.cur + lv);
+      let cured = "";
+      if (lv >= 30 && who.m.conditions?.poison) { delete who.m.conditions.poison; cured = "，順便逼走咗體內嘅毒"; }
+      improve(m, "medicine", 1);
+      const self = who.id === p.id;
+      if (!self && g.players.has(who.id)) g.emit({ to: who.id, text: `${p.name}幫你施針推拿，你覺得傷勢好返好多${cured}。` });
+      g.room(p, `${p.name}${self ? "幫自己" : `幫${who.name}`}施針推拿。`);
+      return { ok: true, message: `你${self ? "幫自己" : `幫${who.name}`}施針推拿，傷勢好返好多${cured}。` };
+    }
+  }
+  return undefined;
+}

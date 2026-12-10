@@ -61,6 +61,8 @@ export interface ItemDef {
   key?: boolean;
   /** Eaten: restores 氣 / 精, and `heal` mends injuries (effective 氣); may bring or `cure` a condition. */
   food?: { qi?: number; jing?: number; heal?: number; condition?: { id: string; ticks: number }; cure?: string };
+  /** A book: study it to raise `skill` up to `max`, if you can read well enough (讀書識字 ≥ `literate`). */
+  book?: { skill: string; max: number; literate: number };
   /** A flask: holds this many sips of a drink (fill, drink). */
   liquid?: number;
 }

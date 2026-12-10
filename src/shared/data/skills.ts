@@ -25,6 +25,11 @@ export const SKILLS: SkillDef[] = [
   { id: "parry", name: "基本招架", aliases: ["招架"], parry: ["$n見招拆招，擋開咗呢一擊。"] },
   { id: "dodge", name: "基本輕功", aliases: ["輕功"], dodge: ["$n向旁邊一閃，避開咗。", "$n身子一縮，呢招落咗空。"] },
   { id: "force", name: "基本內功", aliases: ["內功"] },
+  // skills outside fighting (ES2 sneak, steal, study, acupuncture)
+  { id: "stealth", name: "潛蹤術", aliases: ["潛行", "潛蹤"] },
+  { id: "pickpocket", name: "妙手", aliases: ["偷竊", "妙手空空"] },
+  { id: "literate", name: "讀書識字", aliases: ["讀書", "識字"] },
+  { id: "medicine", name: "醫術", aliases: ["醫", "針灸"] },
 
   // 南俠展昭
   {

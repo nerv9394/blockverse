@@ -16,6 +16,7 @@ export type Parsed =
   | { kind: "quest" }
   | { kind: "estimate"; target: string }
   | { kind: "reply"; text: string }
+  | { kind: "identify"; item: string }
   | { kind: "tune"; channel?: string }
   | { kind: "ignore"; target?: string }
   | { kind: "time" }
@@ -127,6 +128,15 @@ export const HELP = `指令可以自由噉打，唔使空格：殺野狗、問�
   whisper <玩家> <說話>（耳語） 同一間房，其他人只知你哋講咗悄悄話
   tune [頻道]                  開或者閂某個頻道（shout、chat、rumor、team、tell）；淨打 tune 睇狀態
   ignore [玩家]                唔再收某個玩家講嘅嘢；再打一次取消；淨打 ignore 睇名單
+江湖技藝：
+  backstab <人>（偷襲）       對方未打交時偷襲，成功就重擊兼令佢暈一陣；靠潛蹤術同敏捷
+  berserk（拚命）             用 30 點神發狂一陣：出手重三成，但守得差
+  sneak <方向>（潛行）         靜靜雞行過去，冇人察覺，兇獸一陣間都唔會撲你
+  steal <物品|錢> from <人>（偷） 靠妙手同敏捷；失手會俾人捉住
+  search（搜索）              喺野外搵草藥、靈芝
+  identify <物品>（鑑定）      睇清楚件嘢有咩用
+  study <書> [次數]（讀）      讀書學武功，要識字；說書先生教讀書識字同賣書
+  heal [人]（醫）             用醫術幫人或者自己醫傷，醫術高可以逼毒
 任務：
   quest <人>（任務）        向人攞任務，或者 ask <人> about 任務；淨打 quest 睇手上嘅任務
   report（交差）            做完返去搵俾任務嗰個人交差
@@ -497,6 +507,35 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "tune", channel: rest || undefined };
     case "ignore":
       return { kind: "ignore", target: rest || undefined };
+    case "backstab":
+      return rest ? { kind: "action", action: { type: "backstab", player, target: rest } } : { kind: "error", message: "偷襲邊個？" };
+    case "berserk":
+      return { kind: "action", action: { type: "berserk", player } };
+    case "sneak": {
+      const d = parseDir(rest);
+      return d ? { kind: "action", action: { type: "sneak", player, dir: d } } : { kind: "error", message: "潛行去邊？例如 潛行北" };
+    }
+    case "steal": {
+      // steal <item|money> from <npc> | 偷小二錢 | 偷楊老闆嘅解毒丹
+      const m = rest.match(/^(.+?)\s+from\s+(.+)$/i);
+      const [who, what] = m ? [m[2], m[1]] : splitTarget(rest.replace(/嘅/, " "), ctx);
+      const w = what.replace(/^嘅/, "").trim();
+      const item = !w || /^(money|錢|銀|銅錢)$/i.test(w) ? "money" : findItem(w);
+      return who && item ? { kind: "action", action: { type: "steal", player, target: who, item } } : { kind: "error", message: "偷邊個嘅咩？例如 偷小二錢、steal 解毒丹 from 楊老闆" };
+    }
+    case "search":
+      return { kind: "action", action: { type: "search", player } };
+    case "identify": {
+      const item = findItem(rest);
+      return item ? { kind: "identify", item } : { kind: "error", message: "鑑定咩？" };
+    }
+    case "study": {
+      const c = takeCount(rest);
+      const item = findItem(c.text.replace(/^(本)/, ""));
+      return item ? { kind: "action", action: { type: "study", player, item, times: c.n } } : { kind: "error", message: "讀邊本書？例如 讀拳經十次" };
+    }
+    case "heal":
+      return { kind: "action", action: { type: "heal", player, ...(rest && !["自己", "me", "self"].includes(rest) ? { target: rest } : {}) } };
     case "get": {
       // get <item|all> [n] [from <bag>] | 執饅頭 | 由布袋攞饅頭
       const m = rest.match(/^(.+?)\s*(?:from|由|從)\s*(.+)$/i);

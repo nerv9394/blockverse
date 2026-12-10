@@ -102,6 +102,9 @@ export const NPCS: NpcDef[] = [
       "崑崙奴|磨勒": "「崔生有個老奴叫磨勒，人稱崑崙奴。佢打死咗一品官府上嘅猛犬，背住崔生同紅綃姑娘飛越十幾重高牆。」",
       "虬髯客|赤鬚大漢": "「隋朝末年，李靖同紅拂喺靈石旅舍遇到一個赤鬚大漢，就係虬髯客。佢本來有心爭天下，見過太原李公子之後，知道真命天子已出，就將成副家財送咗俾李靖，自己去咗海外。」說書先生講完，偷偷望咗角落一眼。",
     },
+    skills: { literate: 60 },
+    teachesAnyone: true,
+    sells: ["quanjing", "jianpu", "neijing", "yishu"],
   },
   {
     id: "zhanzhao", name: "展昭", title: "南俠", ids: ["zhan zhao", "zhanzhao", "zhan"], gender: "male", tags: ["俠客", "師父"],
@@ -407,5 +410,21 @@ export const NPCS: NpcDef[] = [
     attrs: { dex: 28, wis: 24, cor: 24 },
     weapon: { name: "羊角匕首", kind: "sword", damage: 50 },
     exp: 2_000_000,
+  },
+  {
+    id: "mole", name: "磨勒", title: "崑崙奴", ids: ["mo le", "mole", "kunlunnu"], gender: "male", tags: ["俠客"],
+    desc: "一個黝黑結實嘅老僕，赤住雙腳，行路無聲無息。佢望落平平無奇，但你見過佢一躍就上咗屋頂。",
+    home: { room: "street_s" }, night: true, wander: { chance: 0.2, radius: 5, inPlace: true },
+    greet: "磨勒向你點點頭，腳步一啲聲都冇。",
+    chat: ["磨勒企喺牆邊，一陣間就唔見咗人影，再望已經喺屋頂。", "磨勒低聲講：「夜晚行路，要學貓咁行。」"],
+    ask: {
+      "崔生|紅綃": "「崔郎同紅綃姑娘情投意合，我老奴揹佢哋過咗十幾重牆，總算成全咗一對。」",
+      "猛犬|一品": "「一品官府上隻猛犬，兇過老虎。我一錘就收拾咗佢。」",
+      "潛行|偷": "「想學點樣行路冇聲、手腳快？我可以教你：learn 磨勒 潛蹤術、learn 磨勒 妙手。用嚟做壞事就唔好嚟搵我。」",
+    },
+    skills: { stealth: 80, pickpocket: 60, dodge: 120, unarmed: 90, parry: 80 },
+    teachesAnyone: true,
+    attrs: { dex: 24, str: 20 },
+    exp: 400_000,
   },
 ];

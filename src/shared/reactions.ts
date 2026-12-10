@@ -2,14 +2,14 @@
 // NPC with one of the tags), to what (`on`), under which conditions, and says a line and/or does something.
 import type { Rec } from "./registry.js";
 
-export type ReactionTrigger = "enter" | "say" | "emote" | "fight" | "death" | "idle";
+export type ReactionTrigger = "enter" | "say" | "emote" | "fight" | "death" | "idle" | "give";
 
 export interface ReactionDef extends Rec {
   /** Who reacts: this NPC, or any NPC carrying one of these tags. */
   npc?: string;
   tags?: string[];
   on: ReactionTrigger;
-  /** say / emote: the words must contain one of these. */
+  /** say / emote / give: the words (for give, the item's name) must contain one of these. */
   words?: string[];
   /** Only at night (true) or only by day (false). */
   night?: boolean;

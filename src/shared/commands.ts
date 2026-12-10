@@ -99,6 +99,12 @@ export const HELP = `指令可以自由噉打，唔使空格：殺野狗、問�
   withdraw <文> / all（取） 喺錢莊取錢
   wield / unwield <兵器>   拎起或者收起兵器；wear / remove <衣甲> 著或者除
   eat <食物>（食）          食嘢補氣，金創藥醫傷
+物品同門：
+  get <物品|all> [數量]（執）  執地上嘅嘢；get 饅頭 from 布袋 由袋攞出嚟
+  drop <物品|all>（放低）      放低喺地上
+  put <物品> in <袋>（放入）   放入布袋（布袋可以裝 20 件）
+  give <物品> to <人>（俾）    例如 俾小二兩個饅頭、送展昭100文
+  open / close / lock / unlock <方向>（開門、閂門、鎖門、開鎖） 自己起嘅木門；鎖要有鑰匙
 任務：
   quest <人>（任務）        向人攞任務，或者 ask <人> about 任務；淨打 quest 睇手上嘅任務
   report（交差）            做完返去搵俾任務嗰個人交差
@@ -423,6 +429,44 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "action", action: { type: "remove", player } };
     case "halt":
       return { kind: "action", action: { type: "halt", player } };
+    case "get": {
+      // get <item|all> [n] [from <bag>] | 執饅頭 | 由布袋攞饅頭
+      const m = rest.match(/^(.+?)\s*(?:from|由|從)\s*(.+)$/i);
+      const bag = m ? findItem(m[2]) : undefined;
+      const c = takeCount(m ? m[1] : rest);
+      const all = ["all", "全部", "晒", "所有", ""].includes(c.text.toLowerCase());
+      const item = all ? "all" : findItem(c.text);
+      if (!item || (m && !bag)) return { kind: "error", message: "執咩？例如 執饅頭、get all、get 饅頭 from 布袋" };
+      return { kind: "action", action: { type: "get", player, item, count: c.n, ...(bag ? { from: bag } : {}) } };
+    }
+    case "drop": {
+      const c = takeCount(rest);
+      const item = ["all", "全部", "晒", "所有"].includes(c.text.toLowerCase()) ? "all" : findItem(c.text);
+      return item ? { kind: "action", action: { type: "drop", player, item, count: c.n } } : { kind: "error", message: "放低咩？例如 放低狗皮、drop all" };
+    }
+    case "put": {
+      const m = rest.match(/^(.+?)\s*(?:in|into|入|入去|落)\s*(.+)$/i);
+      const c = m ? takeCount(m[1]) : null;
+      const item = c ? findItem(c.text) : null;
+      const into = m ? findItem(m[2]) : null;
+      return item && into ? { kind: "action", action: { type: "put", player, item, count: c!.n, into } }
+        : { kind: "error", message: "用法：put <物品> in <袋>，例如 放饅頭入布袋" };
+    }
+    case "give": {
+      // give <item> [n] to <who> | give <who> <item> | 俾小二兩個饅頭 | 送展昭100文
+      const to = rest.match(/^(.+?)\s+to\s+(.+)$/i);
+      const [who, what] = to ? [to[2].trim(), to[1].trim()] : splitTarget(rest, ctx);
+      const c = takeCount(what);
+      const moneyWord = /^(money|錢|銅錢|文|文錢|銀|銀両|銀兩)$/i.test(c.text) || (/^\d+$/.test(what.replace(/文$|文錢$/, "")) && /文/.test(what));
+      const item = moneyWord ? "money" : findItem(c.text);
+      if (!who || !item) return { kind: "error", message: "俾咩俾邊個？例如 俾小二兩個饅頭、送展昭100文、give 饅頭 to 小二" };
+      return { kind: "action", action: { type: "give", player, target: who, item, count: c.n } };
+    }
+    case "open": case "close": case "lock": case "unlock": {
+      const d = parseDir(rest.replace(/(道門|度門|扇門|門)/g, "").trim() || "");
+      return d ? { kind: "action", action: { type: "door", player, dir: d, op: verb } }
+        : { kind: "error", message: "邊個方向嘅門？例如 開門北、close s、lock e" };
+    }
     case "quest":
       return rest ? { kind: "action", action: { type: "quest", player, target: rest.replace(/^(搵|揾|向|問)/, "").trim() } } : { kind: "quest" };
     case "report":
@@ -457,6 +501,13 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "action", action: { type: "dig", player, ...offset(d) } };
     }
     case "place": {
+      // 放饅頭入布袋: put into a bag
+      const into = rest.match(/^(.+?)\s*(?:入|落)去?\s*(.+)$/);
+      if (into && C.items.get(findItem(into[2]) ?? "")?.container) {
+        const c = takeCount(into[1]);
+        const item = findItem(c.text);
+        if (item) return { kind: "action", action: { type: "put", player, item, count: c.n, into: findItem(into[2])! } };
+      }
       // place <item> <dir> | 放木板北 | 放木板喺北面
       const m = rest.match(/^(.+?)\s*(?:喺|在|去|向)?\s*((?:向|往)?[東南西北nsew](?:面|邊)?|north|south|east|west)$/i);
       const d = m ? parseDir(m[2]) : null;

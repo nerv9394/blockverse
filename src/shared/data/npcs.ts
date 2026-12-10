@@ -187,6 +187,7 @@ export const NPCS: NpcDef[] = [
     skills: { unarmed: 6, dodge: 6 }, exp: 30, qi: 50, attrs: { str: 8, dex: 12, con: 8 },
     moves: [{ text: "$N撲上嚟，張口就咬$n嘅$l。" }, { text: "$N前爪一揮，抓向$n嘅$l。" }],
     defend: ["$n夾住條尾向旁邊一跳，避開咗。", "$n一縮頭，呢招落咗空。"],
+    drops: [{ item: "goupi", chance: 0.6 }],
     reward: { exp: 10 }, respawn: 40,
   },
   {
@@ -198,6 +199,7 @@ export const NPCS: NpcDef[] = [
     skills: { unarmed: 12, dodge: 18 }, exp: 200, qi: 110, attrs: { str: 12, dex: 18, con: 12 },
     moves: [{ text: "$N一下跳到$n身邊，伸手抓向$n嘅$l。" }, { text: "$N四腳一伏，猛然撞向$n嘅$l。", dmg: 10 }],
     defend: ["$n吱吱一叫，跳上咗半空，避開咗。", "$n伏低身子，靈活咁閃咗開去。"],
+    drops: [{ item: "xingmao", chance: 0.5 }],
     reward: { exp: 25 }, respawn: 60,
   },
   {
@@ -209,6 +211,7 @@ export const NPCS: NpcDef[] = [
     skills: { unarmed: 22, dodge: 30 }, exp: 1_500, qi: 220, attrs: { str: 16, dex: 18, con: 16 },
     moves: [{ text: "$N後腳一撐，踢向$n嘅$l。", dmg: 15 }, { text: "$N低頭衝前，撞向$n嘅$l。" }],
     defend: ["$n四蹄一蹬，輕輕巧巧咁跳開咗。", "$n一聲長嘶，轉身避過咗。"],
+    drops: [{ item: "lushuwei", chance: 0.5 }],
     reward: { exp: 100 }, respawn: 90,
   },
   {
@@ -220,6 +223,7 @@ export const NPCS: NpcDef[] = [
     skills: { unarmed: 32, dodge: 22, parry: 22 }, exp: 3_000, qi: 320, attrs: { str: 20, dex: 14, con: 18 },
     moves: [{ text: "$N雙臂一合，箍向$n嘅$l！", dmg: 20 }, { text: "$N低頭用背上嘅硬鬣刺向$n嘅$l。", hit: 10 }],
     defend: ["$n背上硬鬣一豎，呢招打落去好似打中咗刺蝟，滑咗開去。", "$n怪叫一聲，向後一縮，避開咗。"],
+    drops: [{ item: "hualie", chance: 0.5 }],
     reward: { exp: 180 }, respawn: 120,
   },
   {
@@ -231,6 +235,7 @@ export const NPCS: NpcDef[] = [
     ask: { "買路錢": "「識做就乖乖交出嚟，唔係就問過我把刀！」" },
     skills: { blade: 18, unarmed: 12, dodge: 12, parry: 14 }, exp: 800, attrs: { str: 16, con: 14 },
     weapon: { name: "鋼刀", kind: "blade", damage: 10 },
+    drops: [{ item: "gangdao", chance: 0.3 }, { item: "mantou", chance: 0.5, count: 2 }],
     reward: { exp: 60, money: 180 }, respawn: 90,
   },
   // ---------- 茉花村 (world generation 4) ----------

@@ -12,6 +12,7 @@ import { goalText, type QuestDef } from "./quests.js";
 import { QUEST_WORDS } from "./data/quests.js";
 import type { ReactionDef, ReactionTrigger } from "./reactions.js";
 import { bareName } from "./socials.js";
+import { addGround, itemRules } from "./rules/items.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, improve, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
 import { phrase, potCap, strike, type Fighter } from "./combat.js";
@@ -74,7 +75,15 @@ export type Action =
   | { type: "say"; player: string; text: string }
   | { type: "emote"; player: string; text: string }
   /** A social gesture (C.socials), maybe aimed at someone here. */
-  | { type: "social"; player: string; social: string; target?: string };
+  | { type: "social"; player: string; social: string; target?: string }
+  /** Things on the ground and in bags; "all" takes or drops everything. */
+  | { type: "get"; player: string; item: string; count?: number; from?: string }
+  | { type: "drop"; player: string; item: string; count?: number }
+  | { type: "put"; player: string; item: string; count?: number; into: string }
+  /** Give an item (or "money", in 文) to someone here. */
+  | { type: "give"; player: string; target: string; item: string; count?: number }
+  /** Doors players built. */
+  | { type: "door"; player: string; dir: Dir; op: "open" | "close" | "lock" | "unlock" };
 
 /** One applied action and when it happened (ms, from the client clock). */
 export interface JournalEntry { a: Action; t: number }
@@ -96,6 +105,8 @@ export interface Player {
   character?: Character;
   /** 武者 stats; made with the character (and for older characters when loaded). */
   martial?: Martial;
+  /** What is inside the bags carried: bag item id -> contents. */
+  bags?: Record<string, Record<string, number>>;
 }
 
 /**
@@ -162,7 +173,7 @@ const DELTA: Record<Dir, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0],
 export const isWalkable = (tile: string) => C.tiles.get(tile)?.walkable ?? false;
 
 export interface SaveData {
-  version: 1 | 2 | 3 | 4;
+  version: 1 | 2 | 3 | 4 | 5;
   seed: string;
   /** World generation version; missing means 1 (no town). */
   gen?: number;
@@ -179,9 +190,12 @@ export interface SaveData {
   time?: number;
   /** v4: NPC states (missing: every NPC at home). */
   npcs?: NpcState[];
+  /** v5: things on the ground, by tile key, and locked doors. */
+  ground?: [string, Record<string, number>][];
+  locks?: string[];
 }
 
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 
 export class Game {
   readonly world: World;
@@ -198,6 +212,10 @@ export class Game {
   /** Counter for this apply's dice, so every copy rolls the same numbers. */
   private rolls = 0;
   readonly npcs = new Map<string, NpcState>();
+  /** Things lying on the ground, by tile key. */
+  readonly ground = new Map<string, Record<string, number>>();
+  /** Locked doors, by tile key. */
+  readonly locks = new Set<string>();
 
   constructor(seedText: string, gen?: number) {
     this.world = new World(seedText, gen);
@@ -266,7 +284,8 @@ export class Game {
   }
 
   /** Someone to fight on p's tile: an NPC by name, or another player by name. */
-  private findTarget(p: Player, word: string): Fighter | undefined {
+  /** (also used by rules/*) */
+  findTarget(p: Player, word: string): Fighter | undefined {
     const n = this.findNpc(p, word);
     if (n) return this.fighter(n.s.id);
     const w = word.trim();
@@ -276,7 +295,8 @@ export class Game {
     return undefined;
   }
 
-  private rand(): number {
+  /** (also used by rules/*) */
+  rand(): number {
     return hash2(this.world.seed, this.time, this.rolls++, 7001);
   }
 
@@ -326,10 +346,12 @@ export class Game {
     return r;
   }
 
-  private emit(e: GameEvent): void { this.events.push(e); }
+  /** (also used by rules/*) */
+  emit(e: GameEvent): void { this.events.push(e); }
 
   /** Tell everyone else on p's tile. */
-  private room(p: Player, text: string): void { this.emit({ text, at: [p.x, p.y], not: [p.id] }); }
+  /** (also used by rules/*) */
+  room(p: Player, text: string): void { this.emit({ text, at: [p.x, p.y], not: [p.id] }); }
 
   private rules(a: Action): Result {
     const p = this.players.get(a.player);
@@ -830,6 +852,7 @@ export class Game {
         return { ok: true, message: `+${r.output.count} ${C.items.get(r.output.item)?.name}` };
       }
     }
+    return itemRules(this, p, a) ?? { ok: false, message: "做唔到。" };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */
@@ -896,7 +919,8 @@ export class Game {
   }
 
   /** p asks n for work. */
-  private offerQuest(p: Player, n: NpcDef): Result {
+  /** (also used by rules/*) */
+  offerQuest(p: Player, n: NpcDef): Result {
     const m = p.martial!;
     const log = (m.quests ??= { done: {} });
     if (log.active) {
@@ -916,7 +940,8 @@ export class Game {
   }
 
   /** p is standing somewhere: does it finish a visit errand? */
-  private visited(p: Player): void {
+  /** (also used by rules/*) */
+  visited(p: Player): void {
     const log = p.martial?.quests;
     const q = log?.active ? C.quests.get(log.active.id) : undefined;
     if (!q || !("visit" in q.goal) || log!.active!.progress) return;
@@ -945,7 +970,8 @@ export class Game {
   }
 
   /** Reactions of the NPCs on p's tile to something p did or saw. */
-  private react(on: ReactionTrigger, p: Player, extra: { text?: string; skip?: string; victim?: NpcDef } = {}): void {
+  /** (also used by rules/*) */
+  react(on: ReactionTrigger, p: Player, extra: { text?: string; skip?: string; victim?: NpcDef } = {}): void {
     for (const n of this.npcsAt(p.x, p.y)) {
       if (n.s.id === extra.skip || n.s.m?.faint || (n.s.m?.fight && on !== "death")) continue;
       this.reactOne(n.s, n.def, on, p, extra);
@@ -953,7 +979,8 @@ export class Game {
   }
 
   /** The first reaction of this NPC that fits; true if one happened. */
-  private reactOne(s: NpcState, def: NpcDef, on: ReactionTrigger, p: Player | undefined, extra: { text?: string; victim?: NpcDef }): boolean {
+  /** (also used by rules/*) */
+  reactOne(s: NpcState, def: NpcDef, on: ReactionTrigger, p: Player | undefined, extra: { text?: string; victim?: NpcDef }): boolean {
     const m = p?.martial;
     const night = clockAt(this.time).night;
     for (const r of C.reactions.list()) {
@@ -1003,7 +1030,8 @@ export class Game {
   }
 
   /** Everyone fighting p. */
-  private foesOf(id: string): Fighter[] {
+  /** (also used by rules/*) */
+  foesOf(id: string): Fighter[] {
     const out: Fighter[] = [];
     for (const x of [...this.players.keys(), ...this.npcs.keys()]) {
       const f = x !== id ? this.fighter(x) : undefined;
@@ -1013,7 +1041,8 @@ export class Game {
   }
 
   /** Show a combat line ($N a, $n d) to both sides and to the room. */
-  private fightText(a: Fighter, d: Fighter, text: string): void {
+  /** (also used by rules/*) */
+  fightText(a: Fighter, d: Fighter, text: string): void {
     if (a.player) this.emit({ to: a.id, text: phrase(text, a, d, a.id) });
     if (d.player) this.emit({ to: d.id, text: phrase(text, a, d, d.id) });
     this.emit({ at: [d.x, d.y], not: [a.id, d.id], text: phrase(text, a, d) });
@@ -1091,7 +1120,8 @@ export class Game {
   }
 
   /** d is killed by a. */
-  private die(d: Fighter, a: Fighter): void {
+  /** (also used by rules/*) */
+  die(d: Fighter, a: Fighter): void {
     this.fightText(a, d, "$n慘叫一聲，倒喺地上，抽搐咗幾下就冇咗聲氣。");
     const killer = a.player ? this.players.get(a.id) : undefined;
     if (killer && !d.player) this.react("death", killer, { skip: d.id, victim: C.npcs.get(d.id) });
@@ -1117,6 +1147,7 @@ export class Game {
       if (a.m.master === d.id) { delete a.m.master; this.emit({ to: a.id, text: "你親手殺咗自己師父，從此俾逐出師門！" }); }
     }
     if (!d.player) {
+      for (const dr of C.npcs.get(d.id)?.drops ?? []) if (this.rand() < dr.chance) addGround(this, d.x, d.y, dr.item, dr.count ?? 1);
       const s = this.npcs.get(d.id)!;
       s.dead = C.npcs.get(d.id)?.respawn ?? RESPAWN_TICKS;
       delete s.m;
@@ -1146,6 +1177,8 @@ export class Game {
       damage: [...this.damage.entries()],
       imports: [...this.imports],
       time: this.time,
+      ground: [...this.ground.entries()].map(([k, v]) => [k, { ...v }]),
+      locks: [...this.locks],
       npcs: [...this.npcs.values()].map((n) => structuredClone(n)),
     };
   }
@@ -1159,6 +1192,8 @@ export class Game {
     for (const [k, n] of data.damage ?? []) g.damage.set(k, n);
     for (const h of data.imports ?? []) g.imports.add(h);
     g.time = data.time ?? 0;
+    for (const [k, pile] of data.ground ?? []) g.ground.set(k, Object.fromEntries(Object.entries(pile).filter(([id]) => C.items.has(id))));
+    for (const k of data.locks ?? []) g.locks.add(k);
     for (const n of data.npcs ?? []) {
       const def = C.npcs.get(n.id);
       if (g.npcs.has(n.id) && def) g.npcs.set(n.id, { ...structuredClone(n), m: n.m ? structuredClone(n.m) : n.dead ? undefined : npcMartial(def) });
@@ -1203,7 +1238,7 @@ function inReach(p: Player, x: number, y: number): boolean {
   return d >= 1 && d <= REACH;
 }
 
-function take(p: Player, item: string, n: number): void {
+export function take(p: Player, item: string, n: number): void {
   const left = (p.inventory[item] ?? 0) - n;
   if (left > 0) { p.inventory[item] = left; return; }
   delete p.inventory[item];

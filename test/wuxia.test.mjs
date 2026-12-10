@@ -925,3 +925,84 @@ test("a description brings out up to two traits, the earliest mentioned; fixed t
   for (const e of save.journal) g2.apply(e.a, e.t);
   assert.deepEqual(g2.players.get("a").character, plain.character);
 });
+
+// ---------- ES2: things on the ground, bags, giving, doors ----------
+
+test("get, drop, put in a bag, give to people and NPCs", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  const q = hero(g, "q", "阿強");
+  const at = { x: 0, y: 0 };
+  const run = (line, who = "p") => g.apply(parse(line, who, at, { people: ["阿強", "店小二"] }).action);
+  p.inventory.mantou = 3; p.inventory.budai = 1;
+  assert.equal(run("放低兩個饅頭").ok, true);
+  assert.equal(p.inventory.mantou, 1);
+  assert.deepEqual(g.ground.get("0,0"), { mantou: 2 });
+  assert.equal(run("執饅頭", "q").ok, true, "anyone can pick it up");
+  assert.equal(q.inventory.mantou, 1);
+  assert.equal(run("get all", "q").ok, true);
+  assert.equal(g.ground.has("0,0"), false);
+  assert.equal(run("放饅頭入布袋").ok, true);
+  assert.deepEqual(p.bags.budai, { mantou: 1 });
+  assert.equal(p.inventory.mantou, undefined);
+  assert.equal(run("drop 布袋").ok, false, "empty it first");
+  assert.equal(run("get 饅頭 from 布袋").ok, true);
+  assert.equal(p.inventory.mantou, 1);
+  assert.equal(run("俾阿強饅頭").ok, true);
+  assert.equal(q.inventory.mantou, 3);
+  const money = q.martial.money;
+  assert.equal(run("送阿強100文").ok, true);
+  assert.equal(q.martial.money, money + 100);
+  p.x = -2; p.y = -3;
+  p.inventory.mantou = 1;
+  assert.equal(g.apply({ type: "give", player: "p", target: "店小二", item: "mantou" }).ok, true);
+  // saved and loaded
+  run("放低布袋");
+  const g2 = Game.load(JSON.parse(JSON.stringify(g.save())));
+  assert.deepEqual(g2.ground.get("-2,-3"), { budai: 1 });
+});
+
+test("beasts leave things behind", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  const m = p.martial;
+  m.skills.unarmed = { lv: 60, pts: 0 }; m.exp = 100;
+  let drops = 0;
+  const dog = g.npcs.get("yegou");
+  for (let k = 0; k < 6; k++) {
+    p.x = dog.x; p.y = dog.y;
+    g.apply({ type: "kill", player: "p", target: "野狗" });
+    for (let i = 0; i < 200 && !dog.dead; i++) { m.qi.cur = m.qi.max; m.qi.eff = m.qi.max; g.apply({ type: "tick", player: "p" }); }
+    drops = g.ground.get(`${dog.x},${dog.y}`)?.goupi ?? drops;
+    for (let i = 0; i < 50 && dog.dead; i++) g.apply({ type: "tick", player: "p" });
+  }
+  assert.ok(drops >= 1, "some 狗皮 on the ground");
+});
+
+test("doors: build one, close it, lock it with a key; locked doors keep people out", () => {
+  const g = new Game("jianghu", 1);
+  const p = hero(g);
+  const q = hero(g, "q", "阿強");
+  // clear a spot east of p and put a door there
+  const x = p.x + 1, y = p.y;
+  g.world.set(x, y, "grass"); g.world.set(x + 1, y, "grass");
+  p.inventory.mumen = 1;
+  assert.equal(g.apply({ type: "place", player: "p", item: "mumen", x, y }).ok, true);
+  assert.equal(g.world.get(x, y), "door");
+  assert.equal(g.apply({ type: "move", player: "p", dir: "e" }).ok, false, "a closed door blocks");
+  assert.equal(g.apply({ type: "door", player: "p", dir: "e", op: "open" }).ok, true);
+  assert.equal(g.apply({ type: "move", player: "p", dir: "e" }).ok, true);
+  g.apply({ type: "move", player: "p", dir: "e" });
+  assert.equal(g.apply({ type: "door", player: "p", dir: "w", op: "close" }).ok, true);
+  assert.equal(g.apply({ type: "door", player: "p", dir: "w", op: "lock" }).ok, false, "no key");
+  p.inventory.yaoshi = 1;
+  assert.equal(g.apply({ type: "door", player: "p", dir: "w", op: "lock" }).ok, true);
+  q.x = x - 1; q.y = y;
+  assert.ok(g.apply({ type: "door", player: "q", dir: "e", op: "open" }).message.includes("鎖"));
+  assert.equal(g.apply({ type: "door", player: "p", dir: "w", op: "unlock" }).ok, true);
+  assert.equal(g.apply({ type: "door", player: "q", dir: "e", op: "open" }).ok, true);
+  const at = { x: 0, y: 0 };
+  assert.deepEqual(parse("開門北", "p", at).action, { type: "door", player: "p", dir: "n", op: "open" });
+  assert.equal(parse("閂門 s", "p", at).action.op, "close");
+  assert.equal(parse("開鎖東", "p", at).action.op, "unlock");
+});

@@ -79,6 +79,13 @@ Reply to the owner in Cantonese (Traditional Chinese).
    game must always be fully playable without AI.
 10. Installable builds: Electron/Tauri, Capacitor, PWA.
 
+## ES2 parity (owner asked 2026-12-10 for every ES2 feature; compared against taedlar/es2_mudlib cmds/std, cmds/usr)
+Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules` after the main switch).
+- Done: get / drop / put (bags, `ItemDef.container`) / give (items or money, to players or NPCs; NPC reactions
+  `on: "give"`), doors players build (`door` / `door_open` tiles; open / close / lock / unlock, any `key` item),
+  NPC `drops` on death; things on the ground saved per tile (save v5: `ground`, `locks`).
+- Not planned: wizard commands (content is records + git), ES2 classes (commoner / fighter; replaced by 師承).
+
 ## Architecture rules
 - `src/shared/` holds ALL game rules, world generation, room text and command parsing. Pure TypeScript:
   no DOM, no storage, no network, no `Math.random` (use seed helpers in `noise.ts`; the client passes
@@ -109,7 +116,7 @@ Reply to the owner in Cantonese (Traditional Chinese).
   if creation skipped it) fixes `Character.traits`: the earliest-mentioned traits, at most `TRAIT_MAX` = 2, so at
   most +2 attribute points; pools grow with them. Later descriptions change the text only.
 - `src/client/` is the browser UI only. It turns input into commands/Actions and prints what it reads.
-- Saves (`SaveData`) are versioned (now 4: v3 added journal, dig damage, import hashes; v4 adds `time` and
+- Saves (`SaveData`) are versioned (now 5; v5 adds `ground` and `locks`; was 4: v3 added journal, dig damage, import hashes; v4 adds `time` and
   `Player.martial`); old saves must keep loading (`client/storage.ts` accepts 1..SAVE_VERSION).
 - Time only moves with `tick` actions (heartbeat, `TICK_MS` = 2 s, sent by the single player or the host, never
   by guests). Heartbeat work (recovery, 打坐, NPCs, combat rounds) runs inside `tick`, and any "randomness"

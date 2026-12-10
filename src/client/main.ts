@@ -104,6 +104,8 @@ function showRoom(): void {
   if (v.around) out(v.around, "sys");
   const details = v.scene ? Object.keys(v.scene.details) : [];
   if (details.length) out(`你可以仔細睇睇：${details.join("、")}`, "sys");
+  const pile = Object.entries(game.ground.get(`${p.x},${p.y}`) ?? {});
+  if (pile.length) out(`  地上有：${pile.map(([id, n]) => `${C.items.get(id)?.name ?? id}${n > 1 ? ` × ${n}` : ""}`).join("、")}`, "sys");
   for (const n of game.npcsAt(p.x, p.y)) outTap(`  ${npcLabel(n.def)}(${cap(n.def.ids[0])})`, "npc", () => npcChips(n.def));
   for (const other of game.players.values()) {
     if (other.id !== ME && other.x === p.x && other.y === p.y && other.character) out(`${other.character.name}企喺度。`, "say");
@@ -144,7 +146,11 @@ function inventory(): void {
   const m = me().martial!;
   const inv = Object.entries(me().inventory).filter(([, n]) => n > 0);
   const mark = (id: string) => (m.wield === id ? "（拎住）" : m.wear === id ? "（著住）" : "");
-  out((inv.length ? `你身上帶住：\n${inv.map(([id, n]) => `  ${C.items.get(id)?.name ?? id} × ${n}${mark(id)}`).join("\n")}` : "你身上冇物品。")
+  const inside = (id: string) => {
+    const b = Object.entries(me().bags?.[id] ?? {});
+    return b.length ? `（入面：${b.map(([x, k]) => `${C.items.get(x)?.name ?? x} × ${k}`).join("、")}）` : "";
+  };
+  out((inv.length ? `你身上帶住：\n${inv.map(([id, n]) => `  ${C.items.get(id)?.name ?? id} × ${n}${mark(id)}${inside(id)}`).join("\n")}` : "你身上冇物品。")
     + `\n  錢：${formatMoney(m.money)}`, "box");
 }
 
@@ -511,7 +517,7 @@ let mainKey = "";
 function stateKey(): string {
   const p = game?.players.get(ME);
   const m = p?.martial;
-  return p && m ? `${!!m.fight}|${!!m.busy}|${m.neili >= 20}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}` : "";
+  return p && m ? `${!!m.fight}|${!!m.busy}|${m.neili >= 20}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}|${Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length}` : "";
 }
 function showMain(): void {
   updateStatus();
@@ -555,6 +561,7 @@ function mainChips(): Chip[] {
   if (m.busy) now.push({ label: "停止", cls: "fight", onTap: () => run("halt") });
   for (const n of game.npcsAt(p.x, p.y)) now.push({ label: n.def.name, cls: "person", onTap: () => npcChips(n.def) });
   if (m.quests?.active) now.push(cmd("任務", "quest"));
+  if (Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) now.push(cmd("執晒", "get all"));
   return [
     ...now,
     { label: "武功…", onTap: martialChips },

@@ -11,4 +11,7 @@ export const RECIPES: Recipe[] = [
 RECIPES.push(
   { id: "tiejian", inputs: { iron: 3, planks: 1 }, output: { item: "tiejian", count: 1 } },
   { id: "gangdao", inputs: { iron: 3, planks: 1 }, output: { item: "gangdao", count: 1 } },
+  { id: "mumen",   inputs: { planks: 4 },          output: { item: "mumen",   count: 1 } },
+  { id: "yaoshi",  inputs: { iron: 1 },            output: { item: "yaoshi",  count: 1 } },
+  { id: "budai",   inputs: { goupi: 2 },           output: { item: "budai",   count: 1 } },
 );

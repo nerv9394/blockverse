@@ -21,5 +21,14 @@ export const ITEMS: ItemDef[] = [
   { id: "tiejian", name: "鐵劍",   places: null, price: 300, weapon: { kind: "sword", damage: 10 } },
   { id: "gangdao", name: "鋼刀",   places: null, price: 300, weapon: { kind: "blade", damage: 11 } },
   { id: "buyi",    name: "布衣",   places: null, price: 60,  armor: 1 },
+  // bags, doors and keys
+  { id: "budai",   name: "布袋",   places: null, price: 30,  container: 20 },
+  { id: "yaoshi",  name: "鑰匙",   places: null, price: 50,  key: true },
+  { id: "mumen",   name: "木門",   places: "door", price: 20 },
+  // what beasts leave behind
+  { id: "goupi",   name: "狗皮",   places: null, price: 20 },
+  { id: "xingmao", name: "狌狌白毛", places: null, price: 60 },
+  { id: "lushuwei", name: "鹿蜀紅尾", places: null, price: 160 },
+  { id: "hualie",  name: "猾褢硬鬣", places: null, price: 260 },
   { id: "pijia",   name: "皮甲",   places: null, price: 600, armor: 5 },
 ];

@@ -53,6 +53,10 @@ export interface ItemDef {
   armor?: number;
   /** Value in 文: shops sell it for this and buy it back for half. */
   price?: number;
+  /** A bag: holds this many things. */
+  container?: number;
+  /** Opens (and locks) doors. */
+  key?: boolean;
   /** Eaten: restores 氣 / 精, and `heal` mends injuries (effective 氣). */
   food?: { qi?: number; jing?: number; heal?: number };
 }

@@ -4,7 +4,7 @@ import { C, DUG_TILE } from "./content.js";
 import { World, key } from "./world.js";
 import { checkDesc, checkName, rollAttributes, type Character } from "./character.js";
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
-import { MEDITATE_MIN, canRaise, effLevel, meditateStep, newMartial, recover, type Martial } from "./martial.js";
+import { MEDITATE_MIN, canRaise, effLevel, formatMoney, meditateStep, newMartial, recover, type Martial } from "./martial.js";
 import { SHICHEN_NEWS, clockAt } from "./time.js";
 import { npcAnswer, npcMatches, npcTopics, type NpcDef } from "./npcs.js";
 import { townSpot } from "./town.js";
@@ -50,7 +50,18 @@ export type Action =
   /** 加力: 內力 put into each blow. */
   | { type: "jiali"; player: string; amount: number }
   /** 運氣: spend 內力 to get 氣 back. */
-  | { type: "exert"; player: string };
+  | { type: "exert"; player: string }
+  /** Shops and the 錢莊. Money amounts are in 文; "all" is everything. */
+  | { type: "buy"; player: string; item: string; count?: number }
+  | { type: "sell"; player: string; item: string; count?: number }
+  | { type: "deposit"; player: string; amount: number | "all" }
+  | { type: "withdraw"; player: string; amount: number | "all" }
+  /** Equipment and food. */
+  | { type: "wield"; player: string; item: string }
+  | { type: "wear"; player: string; item: string }
+  | { type: "unwield"; player: string }
+  | { type: "remove"; player: string }
+  | { type: "eat"; player: string; item: string };
 
 /** One applied action and when it happened (ms, from the client clock). */
 export interface JournalEntry { a: Action; t: number }
@@ -213,8 +224,8 @@ export class Game {
     const p = this.players.get(id);
     if (p) {
       if (!p.character || !p.martial) return undefined;
-      const w = p.martial.wield ? C.items.get(p.martial.wield) : undefined;
-      const armor = p.martial.wear ? C.items.get(p.martial.wear)?.armor ?? 0 : 0;
+      const w = p.martial.wield && p.inventory[p.martial.wield] ? C.items.get(p.martial.wield) : undefined;
+      const armor = p.martial.wear && p.inventory[p.martial.wear] ? C.items.get(p.martial.wear)?.armor ?? 0 : 0;
       return {
         id, name: p.name, x: p.x, y: p.y, m: p.martial, attrs: p.character.attrs, armor, player: true,
         weapon: w?.weapon ? { name: w.name, kind: w.weapon.kind, damage: w.weapon.damage } : undefined,
@@ -438,6 +449,8 @@ export class Game {
         const sp = mm.enabled[basic];
         if (!sp) return { ok: false, message: `你未將任何特殊武功用喺${skillName(basic)}上，先用 enable。` };
         if (basic === "force") return { ok: false, message: "內功要靠打坐吐納，唔係咁樣練。" };
+        const kind = C.skills.get(basic)?.weapon;
+        if (kind && C.items.get(mm.wield ?? "")?.weapon?.kind !== kind) return { ok: false, message: `練${skillName(basic)}要手上有合適嘅兵器。` };
         if (mm.fight) return { ok: false, message: "打緊交仲練乜嘢！" };
         const times = Math.max(1, Math.min(REPEAT_MAX, Math.floor(a.times ?? 1)));
         let done = 0, up = false, why = "";
@@ -509,6 +522,88 @@ export class Game {
         mm.qi.cur = Math.min(mm.qi.eff, mm.qi.cur + EXERT_COST + effLevel(mm, "force"));
         this.room(p, `${p.name}深深吸一口氣，臉色好返啲。`);
         return { ok: true, message: "你運起內功，深深吸一口氣，精神好返啲。" };
+      }
+      case "buy": {
+        const mm = m!;
+        const item = C.items.get(a.item);
+        if (!item) return { ok: false, message: "冇呢樣嘢。" };
+        const shop = this.npcsAt(p.x, p.y).find((n) => n.def.sells?.includes(item.id));
+        if (!shop) return { ok: false, message: `呢度冇人賣${item.name}。` };
+        if (shop.s.m?.fight) return { ok: false, message: `${shop.def.name}忙住打交，冇空理你。` };
+        const n = Math.max(1, Math.min(IMPORT_CAP, Math.floor(a.count ?? 1)));
+        const cost = (item.price ?? 0) * n;
+        if (!(cost > 0)) return { ok: false, message: "呢樣唔賣。" };
+        if (mm.money < cost) return { ok: false, message: `${shop.def.name}話：「${item.name}要${formatMoney(cost)}，你嘅錢唔夠喎。」` };
+        mm.money -= cost;
+        p.inventory[item.id] = (p.inventory[item.id] ?? 0) + n;
+        this.room(p, `${p.name}向${shop.def.name}買咗${item.name}。`);
+        return { ok: true, message: `你用${formatMoney(cost)}向${shop.def.name}買咗 ${n} 件${item.name}。` };
+      }
+      case "sell": {
+        const mm = m!;
+        const item = C.items.get(a.item);
+        if (!item) return { ok: false, message: "冇呢樣嘢。" };
+        const have = p.inventory[item.id] ?? 0;
+        if (!have) return { ok: false, message: `你身上冇${item.name}。` };
+        const shop = this.npcsAt(p.x, p.y).find((x) => x.def.buys);
+        if (!shop) return { ok: false, message: "呢度冇人收貨。" };
+        const each = Math.floor((item.price ?? 0) / 2);
+        if (!each) return { ok: false, message: `${shop.def.name}話：「${item.name}？呢啲嘢一文錢都唔值。」` };
+        const n = Math.max(1, Math.min(have, Math.floor(a.count ?? 1)));
+        take(p, item.id, n);
+        mm.money += each * n;
+        this.room(p, `${p.name}將啲${item.name}賣咗俾${shop.def.name}。`);
+        return { ok: true, message: `你將 ${n} 件${item.name}賣咗俾${shop.def.name}，得到${formatMoney(each * n)}。` };
+      }
+      case "deposit": case "withdraw": {
+        const mm = m!;
+        const bank = this.npcsAt(p.x, p.y).find((x) => x.def.bank);
+        if (!bank) return { ok: false, message: "要去錢莊先得。" };
+        const from = a.type === "deposit" ? "money" : "bank";
+        const to = a.type === "deposit" ? "bank" : "money";
+        const amount = a.amount === "all" ? mm[from] : Math.floor(a.amount);
+        if (!(amount > 0)) return { ok: false, message: a.type === "deposit" ? "你身上冇錢可以存。" : "你喺錢莊冇存款。" };
+        if (amount > mm[from]) return { ok: false, message: a.type === "deposit" ? "你身上冇咁多錢。" : "你喺錢莊冇咁多存款。" };
+        mm[from] -= amount;
+        mm[to] += amount;
+        return { ok: true, message: `${bank.def.name}${a.type === "deposit" ? "收咗" : "點咗"}${formatMoney(amount)}${a.type === "deposit" ? "，記低喺賬簿上" : "俾你"}。你而家存咗${formatMoney(mm.bank)}。` };
+      }
+      case "wield": case "wear": {
+        const mm = m!;
+        const item = C.items.get(a.item);
+        if (!item || !p.inventory[item.id]) return { ok: false, message: "你身上冇呢樣嘢。" };
+        if (a.type === "wield") {
+          if (!item.weapon) return { ok: false, message: `${item.name}唔係兵器。` };
+          mm.wield = item.id;
+          this.room(p, `${p.name}拎出一把${item.name}握喺手。`);
+          return { ok: true, message: `你拎出${item.name}握喺手。` };
+        }
+        if (!item.armor) return { ok: false, message: `${item.name}唔著得。` };
+        mm.wear = item.id;
+        this.room(p, `${p.name}著上${item.name}。`);
+        return { ok: true, message: `你著上${item.name}。` };
+      }
+      case "unwield": case "remove": {
+        const mm = m!;
+        const slot = a.type === "unwield" ? "wield" : "wear";
+        const id = mm[slot];
+        if (!id) return { ok: false, message: a.type === "unwield" ? "你手上冇拎住兵器。" : "你冇著住護甲。" };
+        delete mm[slot];
+        return { ok: true, message: `你${a.type === "unwield" ? "收起" : "除低"}${C.items.get(id)?.name ?? id}。` };
+      }
+      case "eat": {
+        const mm = m!;
+        const item = C.items.get(a.item);
+        if (!item || !p.inventory[item.id]) return { ok: false, message: "你身上冇呢樣嘢。" };
+        const f = item.food;
+        if (!f) return { ok: false, message: `${item.name}食唔落肚。` };
+        if (mm.fight && !f.heal) return { ok: false, message: "打緊交仲有心情食嘢？" };
+        if (f.heal) mm.qi.eff = Math.min(mm.qi.max, mm.qi.eff + f.heal);
+        if (f.qi) mm.qi.cur = Math.min(mm.qi.eff, mm.qi.cur + f.qi);
+        if (f.jing) mm.jing.cur = Math.min(mm.jing.eff, mm.jing.cur + f.jing);
+        take(p, item.id, 1);
+        this.room(p, `${p.name}${f.heal ? "敷咗啲" : "食咗啲"}${item.name}。`);
+        return { ok: true, message: f.heal ? `你將${item.name}敷喺傷口上，覺得好返好多。` : `你食咗${item.name}，精神返晒嚟。` };
       }
       case "describe": {
         const err = checkDesc(a.text);
@@ -844,6 +939,9 @@ function inReach(p: Player, x: number, y: number): boolean {
 
 function take(p: Player, item: string, n: number): void {
   const left = (p.inventory[item] ?? 0) - n;
-  if (left > 0) p.inventory[item] = left;
-  else delete p.inventory[item];
+  if (left > 0) { p.inventory[item] = left; return; }
+  delete p.inventory[item];
+  // the last one is gone: it cannot stay in hand or on the body
+  if (p.martial?.wield === item) delete p.martial.wield;
+  if (p.martial?.wear === item) delete p.martial.wear;
 }

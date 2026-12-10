@@ -12,6 +12,7 @@ export type Parsed =
   | { kind: "score" }
   | { kind: "hp" }
   | { kind: "skills"; target?: string }
+  | { kind: "list" }
   | { kind: "time" }
   | { kind: "recipes" }
   | { kind: "help" }
@@ -67,6 +68,14 @@ export const HELP = `常用指令（括號入面係中文寫法）：
   kill <人或野獸>（殺）     拚命，打到一方暈低或者死
   jiali <數>（加力）       每招用幾多內力加強傷害
   exert（運氣）            用 20 點內力補返氣
+買賣同錢莊（100 文 = 1 兩白銀，100 兩白銀 = 1 兩黃金）：
+  list（價目）             睇呢度啲人賣咩
+  buy <物品> [數量]（買）   例如 buy 饅頭 2
+  sell <物品> [數量]（賣）  雜貨鋪同鐵匠鋪會用半價收
+  deposit <文> / all（存）  喺錢莊存錢；死咗身上啲錢會冇，存咗就唔會
+  withdraw <文> / all（取） 喺錢莊取錢
+  wield / unwield <兵器>   拎起或者收起兵器；wear / remove <衣甲> 著或者除
+  eat <食物>（食）          食嘢補氣，金創藥醫傷
   打鬥中行開有一半機會走得甩；死咗會喺城隍廟醒返，但會失去身上啲錢同少少經驗
   describe <描述>         寫自己嘅外觀
   retire <角色名>（歸隱）  放棄呢個角色，身上物品全部消失，重新建立角色
@@ -169,6 +178,30 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     }
     case "exert": case "yun": case "運氣": case "運功":
       return { kind: "action", action: { type: "exert", player } };
+    case "list": case "價目": case "貨品":
+      return { kind: "list" };
+    case "buy": case "買": case "sell": case "賣": {
+      const type = verb === "buy" || verb === "買" ? "buy" : "sell";
+      const last = args[args.length - 1];
+      const count = args.length > 1 && /^\d+$/.test(last) ? Number(last) : undefined;
+      const item = findItem((count ? args.slice(0, -1) : args).join(" "));
+      return item ? { kind: "action", action: { type, player, item, count } } : { kind: "error", message: `用法：${type} <物品> [數量]，例如 ${type} 饅頭 2` };
+    }
+    case "deposit": case "存": case "withdraw": case "取": {
+      const type = verb === "deposit" || verb === "存" ? "deposit" : "withdraw";
+      const amount = ["all", "全部"].includes(args[0]?.toLowerCase() ?? "") ? "all" : Number(args[0]);
+      return amount === "all" || (Number.isFinite(amount) && amount > 0) ? { kind: "action", action: { type, player, amount } }
+        : { kind: "error", message: `用法：${type} <文數> 或者 ${type} all，100 文 = 1 兩白銀` };
+    }
+    case "wield": case "拎": case "wear": case "著": case "穿": case "eat": case "食": case "吃": {
+      const type = ["wield", "拎"].includes(verb) ? "wield" : ["wear", "著", "穿"].includes(verb) ? "wear" : "eat";
+      const item = findItem(rest);
+      return item ? { kind: "action", action: { type, player, item } } : { kind: "error", message: `用法：${type} <物品>` };
+    }
+    case "unwield": case "收起":
+      return { kind: "action", action: { type: "unwield", player } };
+    case "remove": case "除":
+      return { kind: "action", action: { type: "remove", player } };
     case "halt": case "停": case "停止":
       return { kind: "action", action: { type: "halt", player } };
     case "recipes": case "配方":

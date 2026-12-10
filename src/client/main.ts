@@ -109,8 +109,26 @@ function look(target: string): void {
 }
 
 function inventory(): void {
+  const m = me().martial!;
   const inv = Object.entries(me().inventory).filter(([, n]) => n > 0);
-  out(inv.length ? `你身上帶住：\n${inv.map(([id, n]) => `  ${C.items.get(id)?.name ?? id} × ${n}`).join("\n")}` : "你身上乜都冇。", "box");
+  const mark = (id: string) => (m.wield === id ? "（拎住）" : m.wear === id ? "（著住）" : "");
+  out((inv.length ? `你身上帶住：\n${inv.map(([id, n]) => `  ${C.items.get(id)?.name ?? id} × ${n}${mark(id)}`).join("\n")}` : "你身上冇物品。")
+    + `\n  錢：${formatMoney(m.money)}`, "box");
+}
+
+function shopList(): void {
+  const here = game.npcsAt(me().x, me().y).filter((n) => n.def.sells?.length || n.def.buys || n.def.bank);
+  if (!here.length) { out("呢度冇人做買賣。", "err"); return; }
+  const lines: string[] = [];
+  for (const n of here) {
+    if (n.def.sells?.length) {
+      lines.push(`${n.def.name}賣：`);
+      for (const id of n.def.sells) { const it = C.items.get(id); if (it) lines.push(`  ${it.name.padEnd(4, "　")} ${formatMoney(it.price ?? 0)}`); }
+    }
+    if (n.def.buys) lines.push(`${n.def.name}收貨，用半價。`);
+    if (n.def.bank) lines.push(`${n.def.name}幫人存錢：deposit / withdraw。你存咗${formatMoney(me().martial!.bank)}。`);
+  }
+  out(lines.join("\n"), "box");
 }
 
 function score(): void {
@@ -240,6 +258,7 @@ function run(line: string): void {
     case "score": score(); break;
     case "hp": hp(); break;
     case "skills": skillsView(c.target); break;
+    case "list": shopList(); break;
     case "time": out(`而家係${formatClock(game.time)}。${skyLine(game.time)}`, "sys"); break;
     case "recipes": recipes(); break;
     case "help": out(HELP, "box"); break;
@@ -301,6 +320,13 @@ function martialChips(): void {
   }
   if (m.busy || m.fight) chips.push({ label: "停", onTap: keep("halt") });
   if (m.neili >= 20) chips.push({ label: "運氣", onTap: keep("exert") });
+  for (const [id, n] of Object.entries(me().inventory)) {
+    const it = C.items.get(id);
+    if (!it || !n) continue;
+    if (it.weapon && m.wield !== id) chips.push({ label: `拎${it.name}`, onTap: keep(`wield ${it.name}`) });
+    if (it.armor && m.wear !== id) chips.push({ label: `著${it.name}`, onTap: keep(`wear ${it.name}`) });
+    if (it.food) chips.push({ label: `食${it.name}`, onTap: keep(`eat ${it.name}`) });
+  }
   setChips([...chips, back]);
 }
 
@@ -315,9 +341,19 @@ function npcChips(n: NpcDef): void {
       if (mine || isBasic(id)) teach.push({ label: `學${skillName(id)}`, onTap: keep(`learn ${n.name} ${id} 10`) });
     }
   }
+  const trade: Chip[] = [];
+  for (const id of n.sells ?? []) { const it = C.items.get(id); if (it) trade.push({ label: `買${it.name}`, onTap: keep(`buy ${it.name}`) }); }
+  if (n.buys) {
+    for (const id of Object.keys(me().inventory)) {
+      const it = C.items.get(id);
+      if (it?.price && it.price >= 2 && me().inventory[id] > 0) trade.push({ label: `賣${it.name}`, onTap: keep(`sell ${it.name} ${me().inventory[id]}`) });
+    }
+  }
+  if (n.bank) trade.push({ label: "全部存入", onTap: keep("deposit all") }, { label: "全部取出", onTap: keep("withdraw all") });
   const fightChips: Chip[] = n.beast ? [cmd("殺", `kill ${n.name}`, "back")] : [cmd("比試", `fight ${n.name}`), cmd("殺", `kill ${n.name}`, "back")];
   setChips([
     cmd("睇", `look ${n.name}`),
+    ...trade,
     ...teach,
     ...fightChips,
     ...npcTopics(n).map((t) => ({ label: `問${t}`, onTap: () => { run(`ask ${n.name} about ${t}`); npcChips(n); } })),

@@ -236,7 +236,8 @@ test("拜師 checks the master's demands; disciples learn special skills, enable
   assert.equal(g.apply({ type: "enable", player: "p", basic: "sword", special: "yanzifei" }).ok, false);
   assert.equal(g.apply({ type: "enable", player: "p", basic: "sword", special: "nanxiajian" }).ok, true);
   assert.equal(g.apply({ type: "practice", player: "p", skill: "dodge" }).ok, false, "nothing enabled on dodge");
-  // practice: the special cannot pass the basic
+  // practice: the special cannot pass the basic (and needs a sword in hand)
+  p.inventory.tiejian = 1; m.wield = "tiejian";
   m.skills.sword.lv = m.skills.nanxiajian.lv + 2;
   const before = m.skills.nanxiajian.lv;
   for (let i = 0; i < 20; i++) { m.qi.cur = m.qi.max; m.jing.cur = m.jing.max; g.apply({ type: "practice", player: "p", skill: "sword", times: 50 }); }
@@ -429,4 +430,115 @@ test("parser: kill, fight, jiali, exert", () => {
   assert.equal(parse("比試 王教頭", "p", at).action.type, "fight");
   assert.equal(parse("jiali 5", "p", at).action.amount, 5);
   assert.equal(parse("運氣", "p", at).action.type, "exert");
+});
+
+// ---------- money, shops, bank, equipment ----------
+
+test("buy food at the inn, eat it; buy a sword at the smithy, wield it, practise with it", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  const m = p.martial;
+  assert.equal(m.money, 300);
+  p.x = -2; p.y = -3; // 客店
+  assert.equal(g.apply({ type: "buy", player: "p", item: "tiejian" }).ok, false, "the inn sells no swords");
+  assert.equal(g.apply({ type: "buy", player: "p", item: "mantou", count: 2 }).ok, true);
+  assert.equal(m.money, 280);
+  m.qi.cur = 10;
+  assert.equal(g.apply({ type: "eat", player: "p", item: "mantou" }).ok, true);
+  assert.equal(m.qi.cur, 35);
+  assert.equal(p.inventory.mantou, 1);
+  p.x = 2; p.y = 3; // 鐵匠鋪
+  const poor = g.apply({ type: "buy", player: "p", item: "tiejian" });
+  assert.equal(poor.ok, false);
+  assert.ok(poor.message.includes("唔夠"));
+  m.money = 1000;
+  assert.equal(g.apply({ type: "buy", player: "p", item: "tiejian" }).ok, true);
+  assert.equal(m.money, 700);
+  assert.equal(g.apply({ type: "wield", player: "p", item: "mantou" }).ok, false);
+  m.skills.sword = { lv: 5, pts: 0 }; m.skills.nanxiajian = { lv: 1, pts: 0 }; m.enabled.sword = "nanxiajian"; m.exp = 500;
+  assert.ok(g.apply({ type: "practice", player: "p", skill: "sword" }).message.includes("兵器"), "needs a sword in hand");
+  assert.equal(g.apply({ type: "wield", player: "p", item: "tiejian" }).ok, true);
+  assert.equal(g.fighter("p").weapon.damage, 10);
+  assert.equal(g.apply({ type: "practice", player: "p", skill: "sword" }).ok, true);
+  // selling the last one takes it out of your hand
+  assert.equal(g.apply({ type: "sell", player: "p", item: "tiejian" }).ok, true);
+  assert.equal(m.wield, undefined);
+  assert.equal(g.fighter("p").weapon, undefined);
+});
+
+test("shops buy materials for half price; worthless things are refused", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  p.x = -2; p.y = 3; // 雜貨鋪
+  p.inventory.iron = 3; p.inventory.planks = 1;
+  assert.equal(g.apply({ type: "sell", player: "p", item: "iron", count: 3 }).ok, true);
+  assert.equal(p.martial.money, 360);
+  assert.equal(g.apply({ type: "sell", player: "p", item: "planks" }).ok, true, "1 文 each");
+  p.inventory.sand = 1; // price 2 -> 1 文
+  assert.equal(g.apply({ type: "sell", player: "p", item: "sand" }).ok, true);
+  p.x = 0; p.y = 0;
+  p.inventory.iron = 1;
+  assert.equal(g.apply({ type: "sell", player: "p", item: "iron" }).ok, false, "nobody buys on the square");
+});
+
+test("the 錢莊 keeps money safe through death", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  const m = p.martial;
+  assert.equal(g.apply({ type: "deposit", player: "p", amount: 100 }).ok, false, "not at a bank");
+  p.x = 2; p.y = -3; // 錢莊
+  assert.equal(g.apply({ type: "deposit", player: "p", amount: 1000 }).ok, false);
+  assert.equal(g.apply({ type: "deposit", player: "p", amount: 200 }).ok, true);
+  assert.deepEqual([m.money, m.bank], [100, 200]);
+  assert.equal(g.apply({ type: "withdraw", player: "p", amount: "all" }).ok, true);
+  assert.deepEqual([m.money, m.bank], [300, 0]);
+  g.apply({ type: "deposit", player: "p", amount: "all" });
+  // die to the 猾褢
+  const beast = g.npcs.get("huahuai");
+  p.x = beast.x; p.y = beast.y;
+  for (let i = 0; i < 400 && p.x !== 5; i++) g.apply({ type: "tick", player: "p" });
+  assert.deepEqual([m.money, m.bank], [0, 300]);
+});
+
+test("armour lowers damage; 金創藥 mends injuries", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  const m = p.martial;
+  p.inventory.pijia = 1; p.inventory.jinchuang = 1;
+  assert.equal(g.apply({ type: "wear", player: "p", item: "pijia" }).ok, true);
+  assert.equal(g.fighter("p").armor, 5);
+  assert.equal(g.apply({ type: "remove", player: "p" }).ok, true);
+  assert.equal(g.fighter("p").armor, 0);
+  m.qi.eff = 40; m.qi.cur = 30;
+  assert.equal(g.apply({ type: "eat", player: "p", item: "jinchuang" }).ok, true);
+  assert.equal(m.qi.eff, 90);
+  assert.equal(m.qi.cur, 50);
+});
+
+test("killing the bandit pays; crafted swords use iron", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  const m = p.martial;
+  m.exp = 300; m.skills.unarmed = { lv: 40, pts: 0 }; m.skills.dodge = { lv: 40, pts: 0 }; m.skills.parry = { lv: 40, pts: 0 };
+  const bandit = g.npcs.get("shanzei");
+  p.x = bandit.x; p.y = bandit.y;
+  for (let i = 0; i < 300 && !bandit.dead; i++) { m.qi.cur = m.qi.max; m.qi.eff = m.qi.max; g.apply({ type: "tick", player: "p" }); }
+  assert.ok(bandit.dead);
+  assert.equal(m.money, 300 + 180);
+  p.inventory.iron = 3; p.inventory.planks = 1;
+  assert.equal(g.apply({ type: "craft", player: "p", recipe: "tiejian" }).ok, true);
+  assert.equal(p.inventory.tiejian, 1);
+});
+
+test("parser: list, buy, sell, deposit, withdraw, wield, wear, eat", () => {
+  const at = { x: 0, y: 0 };
+  assert.equal(parse("list", "p", at).kind, "list");
+  assert.deepEqual(parse("buy 饅頭 2", "p", at).action, { type: "buy", player: "p", item: "mantou", count: 2 });
+  assert.deepEqual(parse("賣 鐵", "p", at).action, { type: "sell", player: "p", item: "iron", count: undefined });
+  assert.equal(parse("存 all", "p", at).action.amount, "all");
+  assert.equal(parse("withdraw 150", "p", at).action.amount, 150);
+  assert.equal(parse("wield 鐵劍", "p", at).action.item, "tiejian");
+  assert.equal(parse("著 皮甲", "p", at).action.type, "wear");
+  assert.equal(parse("食 燒雞", "p", at).action.item, "shaoji");
+  assert.equal(parse("unwield", "p", at).action.type, "unwield");
 });

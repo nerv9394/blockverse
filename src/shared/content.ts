@@ -35,6 +35,10 @@ export interface ItemDef {
   weapon?: { kind: string; damage: number };
   /** Armour: damage taken is reduced by this much. */
   armor?: number;
+  /** Value in 文: shops sell it for this and buy it back for half. */
+  price?: number;
+  /** Eaten: restores 氣 / 精, and `heal` mends injuries (effective 氣). */
+  food?: { qi?: number; jing?: number; heal?: number };
 }
 
 export interface Recipe {
@@ -67,6 +71,7 @@ export function checkContent(): string[] {
   need(C.tiles.has(DUG_TILE), `DUG_TILE ${DUG_TILE}`);
   for (const t of C.tiles.list()) if (t.drop) need(C.items.has(t.drop), `tile ${t.id}: drop ${t.drop}`);
   for (const i of C.items.list()) if (i.places) need(C.tiles.has(i.places), `item ${i.id}: places ${i.places}`);
+  for (const i of C.items.list()) if (i.weapon) need(!!C.skills.find((s) => !s.basic && s.weapon === i.weapon!.kind), `item ${i.id}: no skill for weapon ${i.weapon.kind}`);
   for (const r of C.recipes.list()) {
     for (const id of Object.keys(r.inputs)) need(C.items.has(id), `recipe ${r.id}: input ${id}`);
     need(C.items.has(r.output.item), `recipe ${r.id}: output ${r.output.item}`);
@@ -76,6 +81,7 @@ export function checkContent(): string[] {
     for (const id of Object.keys(n.skills ?? {})) need(C.skills.has(id), `npc ${n.id}: skill ${id}`);
     for (const [b, sp] of Object.entries(n.enabled ?? {})) need(!!C.skills.get(sp)?.basic?.includes(b), `npc ${n.id}: enable ${b} ${sp}`);
     if ("tile" in n.home) need(C.tiles.has(n.home.tile), `npc ${n.id}: home ${n.home.tile}`);
+    for (const id of n.sells ?? []) need(!!C.items.get(id)?.price, `npc ${n.id}: sells ${id} (needs a price)`);
   }
   return bad;
 }

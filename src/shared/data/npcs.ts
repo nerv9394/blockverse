@@ -18,8 +18,9 @@ export const NPCS: NpcDef[] = [
     ask: {
       "展昭|南俠|藍衫客": "「窗邊嗰位展爺？佢住咗幾日喇，日日都坐喺度抹佢把劍，出手又闊綽，係好人嚟㗎。」",
       "消息|rumors|news": "「呢排鎮上多咗好多江湖人物，連北俠都喺城隍廟借宿，你話奇唔奇？」",
-      "住店|食嘢": "「客官稍等，掌櫃話小店廚房仲執緊，過多排先開。」",
+      "住店|食嘢": "「小店嘅饅頭同燒雞最出名！打 list 睇吓價錢啦。」",
     },
+    sells: ["mantou", "shaoji"],
   },
   {
     id: "qianzhanggui", name: "錢掌櫃", ids: ["qian zhanggui", "zhanggui", "banker"], gender: "male",
@@ -28,9 +29,10 @@ export const NPCS: NpcDef[] = [
     greet: "「客官係存錢定取錢？通寶錢莊童叟無欺。」",
     chat: ["錢掌櫃噼哩啪啦咁撥算盤，口中唸唸有詞。"],
     ask: {
-      "錢莊|存錢|取錢": "「銀兩放喺身上，萬一俾人打劫或者有咩三長兩短就冇晒；存喺小號就穩陣得多。」",
+      "錢莊|存錢|取錢": "「銀兩放喺身上，萬一俾人打劫或者有咩三長兩短就冇晒；存喺小號就穩陣得多。deposit 存，withdraw 取。」",
       "消息|rumors|news": "「聽講開封府有三樣寶物失咗，查咗成個月都未有下落。」",
     },
+    bank: true,
   },
   {
     id: "yanglaoban", name: "楊老闆", ids: ["yang laoban", "laoban", "shopkeeper"], gender: "male",
@@ -40,8 +42,10 @@ export const NPCS: NpcDef[] = [
     chat: ["楊老闆將貨架上嘅繩索重新捲好。"],
     ask: {
       "消息|rumors|news": "「早幾日有個好似猴子咁嘅白耳怪獸喺北門外出沒，識企起身行路，你出城要小心。」",
-      "木頭|石頭|鐵": "「你喺城外掘到嘅材料，小店都收㗎。」",
+      "木頭|石頭|鐵": "「你喺城外掘到嘅材料，小店都收㗎，sell 就得。」",
     },
+    sells: ["mantou", "jinchuang", "buyi"],
+    buys: true,
   },
   {
     id: "zhangtiejiang", name: "張鐵匠", ids: ["zhang tiejiang", "tiejiang", "smith"], gender: "male",
@@ -53,6 +57,8 @@ export const NPCS: NpcDef[] = [
       "兵器|刀|劍": "「好兵器要好鐵。你帶鐵嚟，我打得出鐵劍鋼刀；想要七寶刀咁嘅神兵，就要睇緣份喇。」",
       "七寶刀": "「聽講北俠歐陽春把七寶刀削鐵如泥，我打咗一世鐵都未見過。」",
     },
+    sells: ["tiejian", "gangdao", "pijia"],
+    buys: true,
   },
   {
     id: "wangjiaotou", name: "王教頭", ids: ["wang jiaotou", "jiaotou", "trainer"], gender: "male",

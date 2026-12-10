@@ -56,6 +56,12 @@ export interface NpcDef {
   reward?: { exp: number; money?: number };
   /** Ticks until it comes back after being killed (default 90). */
   respawn?: number;
+  /** Items it sells (each needs a price). */
+  sells?: string[];
+  /** Buys anything with a price, for half. */
+  buys?: boolean;
+  /** Keeps money for people (錢莊). */
+  bank?: boolean;
   /** A beast: no speech, no 拜師, not a person. */
   beast?: boolean;
 }

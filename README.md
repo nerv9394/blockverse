@@ -13,6 +13,15 @@
   - `n` `s` `e` `w`（北 南 東 西）行路，`look` 睇周圍，`look 阿明` 睇人
   - `dig e` 掘東面，`craft 木板` 合成，`place 木板 n` 放方塊
   - `i` 背包、`score` 狀態、`describe` 寫自己外觀
+- 江湖（v0.5）：
+  - `hp` 睇精氣神同內力，`score` 睇等級（不入流 → 三流 → 二流 → 一流 → 宗師）、經驗、潛能同錢，`time` 睇時辰
+  - 武館王教頭教基本功夫：`learn 王教頭 基本拳腳 10`
+  - 拜師學上乘武功：`apprentice 展昭`、`learn 展昭 南俠劍法`、`enable sword 南俠劍法`、`practice sword 10`
+  - 學識內功之後可以 `dazuo 30` 打坐練內力、`tuna 30` 吐納練神
+  - 向人打聽：`ask 說書先生 about 五鼠`
+  - 出城打野獸賺經驗：`kill 野狗`；同人切磋：`fight 王教頭`。可以 `jiali` 加力、`exert` 運氣
+  - 客店、雜貨鋪、鐵匠鋪 `list` / `buy` / `sell`，錢莊 `deposit` / `withdraw`，`wield` 兵器、`wear` 衣甲、`eat` 食物
+  - 死咗會喺城隍廟醒返，但會失去身上啲錢同 2% 經驗；存喺錢莊嘅錢唔會冇
 - 起場景：鋪好木地板，企喺上面打 `roomname`、`roomdesc`、`detail` 寫名、描述同細節。
 - 「世界」可以用唔同 seed 開新世界，同一個 seed 一定生成同一個世界，進度儲存喺瀏覽器。
 
@@ -29,7 +38,8 @@ npm install
 npm test        # build + 測試
 npm run serve   # http://localhost:8080
 ```
-架構、路線圖同規則見 `CLAUDE.md`。
+架構、路線圖同規則見 `CLAUDE.md`。所有遊戲資料（地形、物品、配方、種族、武功、NPC）都係 `src/shared/data/` 入面嘅 record，
+經 `C`（`src/shared/content.ts`）嘅 registry 讀取，可以加、減、換，`checkContent()` 會檢查引用。
 
 ## 鳴謝
 介面同角色創建流程參考咗《東方故事2》（ES2）mudlib 嘅設計，ES2 由 Annihilator 開發，以 MIT 授權發佈：

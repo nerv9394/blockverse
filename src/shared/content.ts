@@ -50,6 +50,9 @@ export const TILES: Record<string, TileDef> = {
   bank:     { id: "bank",     name: "錢莊",   glyph: "錢", color: "#fff3d6", bg: "#a8442f", walkable: true,  drop: null, hardness: 0 },
   store:    { id: "store",    name: "雜貨鋪", glyph: "雜", color: "#fff3d6", bg: "#a8442f", walkable: true,  drop: null, hardness: 0 },
   smithy:   { id: "smithy",   name: "鐵匠鋪", glyph: "鐵", color: "#fff3d6", bg: "#a8442f", walkable: true,  drop: null, hardness: 0 },
+  wuguan:   { id: "wuguan",   name: "武館",   glyph: "武", color: "#fff3d6", bg: "#7a3d8f", walkable: true,  drop: null, hardness: 0 },
+  teahouse: { id: "teahouse", name: "茶館",   glyph: "茶", color: "#fff3d6", bg: "#3d7a5a", walkable: true,  drop: null, hardness: 0 },
+  temple:   { id: "temple",   name: "城隍廟", glyph: "廟", color: "#fff3d6", bg: "#8a6a2a", walkable: true,  drop: null, hardness: 0 },
 };
 
 export const ITEMS: Record<string, ItemDef> = {

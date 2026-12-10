@@ -39,6 +39,10 @@ Reply to the owner in Cantonese (Traditional Chinese).
 1. v0.1 Sandbox: seed worlds, dig, place, craft, local saves. (done)
 2. v0.2 ES2-style character creation (race, gender, 8 attributes, describe), room text for every tile,
    MUD text UI with tap chips, player-built scenes (roomname/roomdesc/detail). (done)
+2c. v0.5 江湖篇 (in progress): game time and heartbeat (`time.ts`), 精氣神/內力/經驗/等級 and 打坐/吐納
+   (`martial.ts`), NPCs (`npcs.ts`: heroes from 《三俠五義》 and Tang 傳奇, original town folk; greet, idle
+   chat, `ask`). World generation 3 adds 武館 / 茶館 / 城隍廟 to 青石鎮; in gen-2 towns those NPCs stand on
+   the square.
 2b. v0.4 Starting town 青石鎮 (`town.ts`, world generation 2, protected, spawn on the square; gen-1 worlds keep
    no town), `retire` to abandon a character, compass pad / map-tap / arrow-key walking. (done)
 3. XKX core: 精/氣/神 and 內力, 打坐/吐納, combat, death/recovery.

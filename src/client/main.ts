@@ -6,6 +6,7 @@ import { ITEMS, RECIPES, TILES } from "../shared/content.js";
 import { Game, seesEvent, type Action, type GameEvent } from "../shared/game.js";
 import { formatMoney, healthWord, rankOf, type Pool } from "../shared/martial.js";
 import { TICK_MS, formatClock, skyLine } from "../shared/time.js";
+import { npcLabel, npcTopics, type NpcDef } from "../shared/npcs.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
 import { hostRoom, joinRoom, newRoomCode, peerAvailable } from "./net.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
@@ -66,6 +67,7 @@ function showRoom(): void {
   if (v.around) out(v.around, "sys");
   const details = v.scene ? Object.keys(v.scene.details) : [];
   if (details.length) out(`你可以仔細睇睇：${details.join("、")}`, "sys");
+  for (const n of game.npcsAt(p.x, p.y)) out(`  ${npcLabel(n.def)}(${cap(n.def.ids[0])})`, "npc");
   for (const other of game.players.values()) {
     if (other.id !== ME && other.x === p.x && other.y === p.y && other.character) out(`${other.character.name}企喺度。`, "say");
   }
@@ -73,6 +75,8 @@ function showRoom(): void {
   out(exits.length ? `    呢度明顯嘅出口係 ${joinList(exits)}。` : "    呢度冇明顯嘅出口。", "exits");
   drawMap();
 }
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 function joinList(list: string[]): string {
   return list.length <= 1 ? list.join("") : `${list.slice(0, -1).join("、")} 同 ${list[list.length - 1]}`;
@@ -85,6 +89,8 @@ function look(target: string): void {
   for (const other of game.players.values()) {
     if (other.character?.name === t && other.x === p.x && other.y === p.y) { out(describeCharacter(other.character)); return; }
   }
+  const npc = game.findNpc(p, t);
+  if (npc) { out(`${npcLabel(npc.def)}\n${npc.def.desc}`); return; }
   const scene = game.scenes.get(key(p.x, p.y));
   if (scene && t in scene.details) { out(scene.details[t]); return; }
   const d = Object.entries(DIRS).find(([id, dir]) => t === id || t === dir.en || t === dir.zh);
@@ -155,10 +161,10 @@ function onEvent(e: SessionEvent): void {
       scheduleSave();
       if (e.mine) {
         if (e.message) out(e.message, "good");
-        showEvents(e.events);
         if (a.type === "create" || a.type === "admit") { finishCreation(); return; }
         if (a.type === "retire") { save(); startWizard(); return; }
         if (a.type === "move" || a.type === "scene") showRoom(); else drawMap();
+        showEvents(e.events);
       } else {
         othersMoved(a);
         showEvents(e.events);
@@ -241,12 +247,23 @@ const dirChips = (verb: string, extra = ""): Chip[] =>
   (["n", "s", "e", "w"] as DirId[]).map((d) => cmd(`${DIRS[d].zh}`, `${verb} ${extra}${d}`.replace(/\s+/g, " "), "dir"));
 
 function mainChips(): Chip[] {
+  const here = game?.players.get(ME)?.character ? game.npcsAt(me().x, me().y) : [];
+  const people: Chip[] = here.length ? [{ label: "人物…", onTap: () => setChips([...here.map((n) => ({ label: n.def.name, onTap: () => npcChips(n.def) })), back]) }] : [];
   return [
+    ...people,
     { label: "掘…", onTap: () => setChips([...dirChips("dig"), back]) },
     { label: "放…", onTap: placeChips },
     { label: "合成…", onTap: craftChips },
     cmd("背包", "i"), cmd("狀態", "score"), cmd("氣血", "hp"), cmd("說明", "help"),
   ];
+}
+
+function npcChips(n: NpcDef): void {
+  setChips([
+    cmd("睇", `look ${n.name}`),
+    ...npcTopics(n).map((t) => ({ label: `問${t}`, onTap: () => { run(`ask ${n.name} about ${t}`); npcChips(n); } })),
+    back,
+  ]);
 }
 
 function placeChips(): void {

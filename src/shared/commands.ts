@@ -58,6 +58,7 @@ export const HELP = `常用指令（括號入面係中文寫法）：
   halt（停）               停止打坐或者吐納
   describe <描述>         寫自己嘅外觀
   retire <角色名>（歸隱）  放棄呢個角色，身上物品全部消失，重新建立角色
+  ask <人> about <事>（問） 向人打聽，例如 ask 說書先生 about 五鼠；唔講事就會話你知可以問咩
   say <說話> 或者 '說話     講嘢
   emote <動作> 或者 :動作   做動作
 起場景（要企喺自己鋪嘅木地板上面）：
@@ -108,6 +109,12 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       const amount = Number(args[0]);
       return Number.isFinite(amount) && amount > 0 ? { kind: "action", action: { type, player, amount } }
         : { kind: "error", message: `用法：${type} <數量>，例如 ${type} 30` };
+    }
+    case "ask": case "問": case "打聽": {
+      // ask <npc> about <topic> | ask <npc> <topic>
+      const m = rest.match(/^(.+?)\s+about\s+(.+)$/i) ?? rest.match(/^(\S+)\s*(.*)$/);
+      return m ? { kind: "action", action: { type: "ask", player, target: m[1].trim(), topic: (m[2] ?? "").trim() } }
+        : { kind: "error", message: "用法：ask <人> about <事>，例如 ask 展昭 about 御貓" };
     }
     case "halt": case "停": case "停止":
       return { kind: "action", action: { type: "halt", player } };

@@ -1,8 +1,9 @@
 import { fbm, hash2, seedFromText } from "./noise.js";
 import { townTile } from "./town.js";
 
-/** World generation version. 1: wild only. 2: adds the starting town 青石鎮 at the centre. */
-export const CURRENT_GEN = 2;
+/** World generation version. 1: wild only. 2: adds the starting town 青石鎮 at the centre.
+ *  3: the town gains 武館, 茶館 and 城隍廟 (v0.5). */
+export const CURRENT_GEN = 3;
 
 /** Terrain from the seed alone. Same seed + same (x, y) => same tile, everywhere. */
 export function generateTile(seed: number, x: number, y: number): string {
@@ -35,12 +36,12 @@ export class World {
 
   /** The tile before any player changes. */
   base(x: number, y: number): string {
-    return (this.gen >= 2 ? townTile(x, y) : null) ?? generateTile(this.seed, x, y);
+    return (this.gen >= 2 ? townTile(x, y, this.gen) : null) ?? generateTile(this.seed, x, y);
   }
 
   /** Inside the protected starting town? */
   isTown(x: number, y: number): boolean {
-    return this.gen >= 2 && townTile(x, y) !== null;
+    return this.gen >= 2 && townTile(x, y, this.gen) !== null;
   }
 
   get(x: number, y: number): string {

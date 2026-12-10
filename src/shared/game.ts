@@ -6,6 +6,9 @@ import { checkDesc, checkName, rollAttributes, RACES, GENDERS, type Character } 
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
 import { MEDITATE_MIN, effLevel, meditateStep, newMartial, recover, type Martial } from "./martial.js";
 import { SHICHEN_NEWS, clockAt } from "./time.js";
+import { NPCS, NPC_BY_ID, npcAnswer, npcMatches, npcTopics, type NpcDef } from "./npcs.js";
+import { townSpot } from "./town.js";
+import { hash2 } from "./noise.js";
 
 export type Dir = "n" | "s" | "e" | "w";
 
@@ -27,7 +30,9 @@ export type Action =
   | { type: "dazuo"; player: string; amount: number }
   | { type: "tuna"; player: string; amount: number }
   /** Stop 打坐 / 吐納 (and, later, fighting). */
-  | { type: "halt"; player: string };
+  | { type: "halt"; player: string }
+  /** ask <npc> about <topic>; an empty topic asks what one may ask about. */
+  | { type: "ask"; player: string; target: string; topic: string };
 
 /** One applied action and when it happened (ms, from the client clock). */
 export interface JournalEntry { a: Action; t: number }
@@ -68,6 +73,16 @@ export function seesEvent(e: GameEvent, p: Player): boolean {
   return !e.at || (e.at[0] === p.x && e.at[1] === p.y);
 }
 
+/** A non-player character in this world. What it is comes from NPC_BY_ID[id]. */
+export interface NpcState {
+  id: string;
+  x: number;
+  y: number;
+}
+
+/** About one idle line per NPC every this many ticks, when someone is there to hear it. */
+const NPC_CHAT_EVERY = 25;
+
 export interface Result {
   ok: boolean;
   /** For the player who acted. */
@@ -100,6 +115,8 @@ export interface SaveData {
   imports?: string[];
   /** v4: ticks since the world began (game time). */
   time?: number;
+  /** v4: NPC states (missing: every NPC at home). */
+  npcs?: NpcState[];
 }
 
 export const SAVE_VERSION = 4;
@@ -116,9 +133,27 @@ export class Game {
   /** Ticks since the world began. */
   time = 0;
   private events: GameEvent[] = [];
+  readonly npcs = new Map<string, NpcState>();
 
   constructor(seedText: string, gen?: number) {
     this.world = new World(seedText, gen);
+    for (const n of NPCS) {
+      // gen-2 towns have no 武館 / 茶館 / 城隍廟: those people wait on the square instead
+      const at = townSpot(n.home.tile, this.world.gen) ?? townSpot("square", this.world.gen);
+      if (at) this.npcs.set(n.id, { id: n.id, x: at.x, y: at.y });
+    }
+  }
+
+  /** NPCs standing on a tile, with their definitions. */
+  npcsAt(x: number, y: number): { s: NpcState; def: NpcDef }[] {
+    const out: { s: NpcState; def: NpcDef }[] = [];
+    for (const s of this.npcs.values()) if (s.x === x && s.y === y) out.push({ s, def: NPC_BY_ID[s.id] });
+    return out;
+  }
+
+  /** The NPC called `word` on p's tile. */
+  findNpc(p: { x: number; y: number }, word: string): { s: NpcState; def: NpcDef } | undefined {
+    return this.npcsAt(p.x, p.y).find((n) => npcMatches(n.def, word));
   }
 
   addPlayer(id: string, name: string): Player {
@@ -280,9 +315,20 @@ export class Game {
         const [dx, dy] = DELTA[a.dir];
         const nx = p.x + dx, ny = p.y + dy;
         if (!isWalkable(this.world.get(nx, ny))) return { ok: false };
-        if (this.playerAt(nx, ny)) return { ok: false };
+        // in the wild people block each other; town rooms hold any number
+        if (!this.world.isTown(nx, ny) && this.playerAt(nx, ny)) return { ok: false };
         p.x = nx; p.y = ny;
+        for (const n of this.npcsAt(nx, ny)) if (n.def.greet) this.emit({ to: p.id, text: say(n.def, n.def.greet) });
         return { ok: true };
+      }
+      case "ask": {
+        const n = this.findNpc(p, a.target);
+        if (!n) return { ok: false, message: "呢度冇呢個人。" };
+        const topic = a.topic.trim().slice(0, 20);
+        if (!topic) return { ok: true, message: `${say(n.def, "「你想問啲咩？」")}\n（可以問：${npcTopics(n.def).join("、")}）` };
+        const reply = say(n.def, npcAnswer(n.def, topic) ?? "「呢件事……我唔係好清楚。」");
+        this.room(p, `${p.name}向${n.def.name}打聽「${topic}」。\n${reply}`);
+        return { ok: true, message: `你向${n.def.name}打聽「${topic}」。\n${reply}` };
       }
       case "dig": {
         if (!inReach(p, a.x, a.y)) return { ok: false, message: "太遠" };
@@ -334,6 +380,14 @@ export class Game {
     this.time += 1;
     const c = clockAt(this.time);
     if (c.shichen !== clockAt(this.time - 1).shichen && SHICHEN_NEWS[c.shichen]) this.emit({ text: SHICHEN_NEWS[c.shichen]! });
+    let i = 0;
+    for (const n of this.npcs.values()) {
+      i += 1;
+      const def = NPC_BY_ID[n.id];
+      if (!def.chat?.length || hash2(this.world.seed, this.time, i, 31) * NPC_CHAT_EVERY >= 1) continue;
+      if (![...this.players.values()].some((p) => p.character && p.x === n.x && p.y === n.y)) continue;
+      this.emit({ at: [n.x, n.y], text: def.chat[Math.floor(hash2(this.world.seed, this.time, i, 32) * def.chat.length)] });
+    }
     for (const p of this.players.values()) {
       const m = p.martial;
       if (!m || !p.character) continue;
@@ -364,6 +418,7 @@ export class Game {
       damage: [...this.damage.entries()],
       imports: [...this.imports],
       time: this.time,
+      npcs: [...this.npcs.values()].map((n) => structuredClone(n)),
     };
   }
 
@@ -376,10 +431,16 @@ export class Game {
     for (const [k, n] of data.damage ?? []) g.damage.set(k, n);
     for (const h of data.imports ?? []) g.imports.add(h);
     g.time = data.time ?? 0;
+    for (const n of data.npcs ?? []) if (g.npcs.has(n.id)) g.npcs.set(n.id, structuredClone(n));
     // characters made before v0.5 get 武者 stats now
     for (const p of g.players.values()) if (p.character && !p.martial) p.martial = newMartial(p.character.attrs);
     return g;
   }
+}
+
+/** An NPC line: speech (starting with 「) gets "X話：", an action is shown as is. */
+function say(n: NpcDef, line: string): string {
+  return line.startsWith("「") ? `${n.name}話：${line}` : line;
 }
 
 function inReach(p: Player, x: number, y: number): boolean {

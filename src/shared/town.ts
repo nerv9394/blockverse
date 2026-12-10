@@ -4,7 +4,8 @@
 export const TOWN_NAME = "青石鎮";
 
 // x runs -7..7 left to right, y runs -5..5 top to bottom; the square "S" is (0, 0).
-const LAYOUT = [
+// World generation 2 layout; never change it (gen-2 saves depend on it).
+const LAYOUT_2 = [
   "#######^#######",
   "#hhhhh.:.hhhhh#",
   "#hhhhI.:.Khhhh#",
@@ -17,12 +18,26 @@ const LAYOUT = [
   "#hhhhh.:.hhhhh#",
   "#######v#######",
 ];
+// World generation 3 (v0.5 江湖篇): adds 武館 (W), 茶館 (T) and 城隍廟 (M) off the side lanes.
+const LAYOUT_3 = [
+  "#######^#######",
+  "#hhhhh.:.hhhhh#",
+  "#hhhhI.:.Khhhh#",
+  "#hhhhh.:.hhhTh#",
+  "#.....:::.....#",
+  "<::::::S::::::>",
+  "#.....:::.....#",
+  "#hWhhh.:.hhhMh#",
+  "#hhhhG.:.Bhhhh#",
+  "#hhhhh.:.hhhhh#",
+  "#######v#######",
+];
 export const TOWN_HALF_W = 7;
 export const TOWN_HALF_H = 5;
 
 const LEGEND: Record<string, string> = {
   "#": "citywall", h: "house", ".": "lane", ":": "road", S: "square",
-  I: "inn", K: "bank", G: "store", B: "smithy",
+  I: "inn", K: "bank", G: "store", B: "smithy", W: "wuguan", T: "teahouse", M: "temple",
   "^": "gate", v: "gate", "<": "gate", ">": "gate",
 };
 
@@ -30,9 +45,19 @@ export function inTown(x: number, y: number): boolean {
   return Math.abs(x) <= TOWN_HALF_W && Math.abs(y) <= TOWN_HALF_H;
 }
 
-export function townTile(x: number, y: number): string | null {
+export function townTile(x: number, y: number, gen = 3): string | null {
   if (!inTown(x, y)) return null;
-  return LEGEND[LAYOUT[y + TOWN_HALF_H][x + TOWN_HALF_W]] ?? "road";
+  const layout = gen >= 3 ? LAYOUT_3 : LAYOUT_2;
+  return LEGEND[layout[y + TOWN_HALF_H][x + TOWN_HALF_W]] ?? "road";
+}
+
+/** Where a town building is (the first tile of that kind), or null if this generation has none. */
+export function townSpot(tile: string, gen: number): { x: number; y: number } | null {
+  if (gen < 2) return null;
+  for (let y = -TOWN_HALF_H; y <= TOWN_HALF_H; y++) {
+    for (let x = -TOWN_HALF_W; x <= TOWN_HALF_W; x++) if (townTile(x, y, gen) === tile) return { x, y };
+  }
+  return null;
 }
 
 interface TownText { name: string; desc: string }
@@ -58,6 +83,18 @@ const FIXED: Record<string, TownText> = {
     name: "鐵匠鋪",
     desc: "爐火燒得正旺，鐵匠赤住膊揮動鐵鎚，火星四濺，叮噹聲響個不停。牆上掛住幾把新打嘅鋤頭同斧頭。",
   },
+  wuguan: {
+    name: "青石武館",
+    desc: "武館前院係一片黃泥練武場，木人樁、石鎖、兵器架排得整整齊齊，幾個後生赤住膊喺度扎馬，嗌聲震天。",
+  },
+  teahouse: {
+    name: "清風茶館",
+    desc: "茶館入面擺滿方枱，茶客飲住茶、嗑住瓜子。正中有張高枱，係說書先生講古嘅地方；角落嗰幾張枱就多數坐住啲帶刀嘅江湖人。",
+  },
+  temple: {
+    name: "城隍廟",
+    desc: "廟入面香火唔算旺，城隍爺嘅泥像漆色都剝落咗。供桌前面擺住幾個蒲團，牆角堆住啲禾草，似乎有人喺度借宿。",
+  },
   lane: { name: "小巷", desc: "兩邊都係民居嘅外牆，巷仔窄窄，晾衫竹喺頭頂伸嚟伸去。" },
   citywall: { name: "城牆", desc: "高大嘅青磚城牆。" },
   house: { name: "民居", desc: "一間普通民居。" },
@@ -71,8 +108,8 @@ function side(x: number, y: number): "n" | "s" | "e" | "w" {
 }
 
 /** Title and description of a town room, or null outside town. */
-export function townRoom(x: number, y: number): TownText | null {
-  const tile = townTile(x, y);
+export function townRoom(x: number, y: number, gen = 3): TownText | null {
+  const tile = townTile(x, y, gen);
   if (!tile) return null;
   if (tile === "gate") {
     const s = side(x, y);

@@ -131,3 +131,58 @@ test("parser: dazuo, tuna, halt, hp, time", () => {
   assert.equal(parse("hp", "p", { x: 0, y: 0 }).kind, "hp");
   assert.equal(parse("時辰", "p", { x: 0, y: 0 }).kind, "time");
 });
+
+test("gen 3 town has 武館, 茶館 and 城隍廟; gen 2 towns keep their layout", async () => {
+  const { townSpot } = await import("../dist/shared/town.js");
+  assert.deepEqual(townSpot("wuguan", 3), { x: -5, y: 2 });
+  assert.deepEqual(townSpot("teahouse", 3), { x: 5, y: -2 });
+  assert.equal(townSpot("temple", 2), null);
+  assert.equal(new Game("a", 2).world.get(-5, 2), "house");
+  assert.equal(new Game("a").world.get(-5, 2), "wuguan");
+});
+
+test("NPCs stand in their buildings, greet visitors and answer questions", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  assert.ok(g.npcs.size >= 9);
+  assert.equal(new Game("old", 1).npcs.size, 0, "wild-only worlds have no town folk");
+  // walk to the inn: north ×3, west ×2
+  for (const d of ["n", "n", "n", "w"]) assert.equal(g.apply({ type: "move", player: "p", dir: d }).ok, true);
+  const r = g.apply({ type: "move", player: "p", dir: "w" });
+  assert.ok(r.events.some((e) => e.to === "p" && e.text.includes("客官")));
+  assert.deepEqual(g.npcsAt(p.x, p.y).map((n) => n.s.id).sort(), ["xiaoer", "zhanzhao"]);
+  const a = g.apply({ type: "ask", player: "p", target: "展昭", topic: "御貓" });
+  assert.equal(a.ok, true);
+  assert.ok(a.message.includes("戲言"));
+  assert.ok(g.apply({ type: "ask", player: "p", target: "zhan zhao", topic: "" }).message.includes("巨闕"));
+  assert.ok(g.apply({ type: "ask", player: "p", target: "南俠展昭", topic: "name" }).message.includes("在下展昭"));
+  assert.ok(g.apply({ type: "ask", player: "p", target: "展昭", topic: "天氣" }).message.includes("唔係好清楚"));
+  assert.equal(g.apply({ type: "ask", player: "p", target: "說書先生", topic: "五鼠" }).ok, false, "not here");
+});
+
+test("NPCs chat now and then, only where someone listens; same seed, same lines", () => {
+  const run = () => {
+    const g = new Game("jianghu");
+    const p = hero(g);
+    p.x = 5; p.y = -2; // 茶館
+    const lines = [];
+    for (let i = 0; i < 200; i++) for (const e of g.apply({ type: "tick", player: "p" }).events ?? []) if (e.at) lines.push(e.text);
+    return lines;
+  };
+  const a = run();
+  assert.ok(a.length >= 3 && a.length <= 40, `got ${a.length}`);
+  assert.deepEqual(a, run());
+});
+
+test("parser: ask forms", () => {
+  const at = { x: 0, y: 0 };
+  assert.deepEqual(parse("ask xiao er about 展昭", "p", at).action, { type: "ask", player: "p", target: "xiao er", topic: "展昭" });
+  assert.deepEqual(parse("問 展昭 御貓", "p", at).action, { type: "ask", player: "p", target: "展昭", topic: "御貓" });
+  assert.equal(parse("ask 展昭", "p", at).action.topic, "");
+});
+
+test("in gen-2 towns, people whose building is missing wait on the square", () => {
+  const g = new Game("old", 2);
+  const s = g.npcs.get("wangjiaotou");
+  assert.deepEqual([s.x, s.y], [0, 0]);
+});

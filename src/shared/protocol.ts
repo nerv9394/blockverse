@@ -49,7 +49,7 @@ export interface Session {
 
 const CHAT_MAX = 200;
 /** What a guest may ask for. Not tick (only the host's clock moves time), not admit (host only). */
-const GUEST_ACTIONS = new Set<Action["type"]>(["move", "dig", "place", "craft", "create", "describe", "scene", "retire", "dazuo", "tuna", "halt"]);
+const GUEST_ACTIONS = new Set<Action["type"]>(["move", "dig", "place", "craft", "create", "describe", "scene", "retire", "dazuo", "tuna", "halt", "ask"]);
 
 export class HostSession implements Session {
   readonly me: string;

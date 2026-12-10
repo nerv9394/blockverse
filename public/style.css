@@ -54,6 +54,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .log .echo { color: var(--muted); margin-top: 10px; }
 .log .good { color: var(--jade); }
 .log .say { color: #f3d79b; }
+.log .npc { color: #9fd8c4; }
 .log .box { font-variant-numeric: tabular-nums; }
 
 .controls { border-top: 1px solid var(--line); background: var(--panel); padding: 8px 10px 10px; display: grid; gap: 8px; }

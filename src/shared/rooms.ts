@@ -72,6 +72,7 @@ export interface RoomView {
 /** What room text needs from a world. */
 export interface RoomSource {
   seed: number;
+  gen: number;
   get(x: number, y: number): string;
   isTown(x: number, y: number): boolean;
 }
@@ -80,7 +81,7 @@ export function describeRoom(world: RoomSource, x: number, y: number, scene: Sce
   const seed = world.seed;
   const getTile = (x: number, y: number) => world.get(x, y);
   const tile = getTile(x, y);
-  const town = world.isTown(x, y) ? townRoom(x, y) : null;
+  const town = world.isTown(x, y) ? townRoom(x, y, world.gen) : null;
   const text = town ? { names: [town.name], descs: [town.desc], seen: town.name }
     : WILD[tile] ?? { names: [TILES[tile]?.name ?? tile], descs: [""], seen: tile };
   const pick = (list: string[], salt: number) => list[Math.floor(hash2(seed, x, y, salt) * list.length)];

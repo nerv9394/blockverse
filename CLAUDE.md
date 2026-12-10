@@ -21,7 +21,12 @@ Reply to the owner in Cantonese (Traditional Chinese).
 5. Sects (門派) with masters to apprentice to (all original), NPCs with chat and greetings.
 6. Quests, shops, money/bank, time of day and weather, channels and emotes.
 7. Player-made content (blocks, items, recipes, scenes) under a point budget so it cannot break balance.
-8. Multiplayer: host-in-client over WebRTC + small signalling server; later accounts and cloud saves.
+8. Multiplayer, pure web (no database): one player hosts in their browser (`HostSession`), friends join over
+   WebRTC via PeerJS's free public broker (`client/net.ts`). Single-player characters may enter a room only
+   after replay verification (`journal.ts`: whole-world journal replayed with the shared rules, speed check,
+   item caps, one import per journal). Leaving or losing the link returns a guest to their own local world.
+   (v0.3, done; live WebRTC not yet tested from the build sandbox). Later: optional always-on server
+   reusing `shared/` and `HostSession`, with accounts.
 9. Optional AI "director" (player pays): picks from predefined options within a difficulty budget;
    game must always be fully playable without AI.
 10. Installable builds: Electron/Tauri, Capacitor, PWA.
@@ -38,7 +43,11 @@ Reply to the owner in Cantonese (Traditional Chinese).
 - Content is data (`content.ts`, `character.ts` races, `rooms.ts` text pools). Balance rule: race bonuses
   sum to the same total; anything a player can author must be checked by the shared rules.
 - `src/client/` is the browser UI only. It turns input into commands/Actions and prints what it reads.
-- Saves (`SaveData`) are versioned (now 2); old saves must keep loading.
+- Saves (`SaveData`) are versioned (now 3: adds journal, dig damage, import hashes); old saves must keep loading.
+- Replay must stay exact: any state change must come from `Game.apply`, and nothing in `apply` may depend on
+  anything outside the game state and the action (no clocks, no randomness).
+- The UI talks to a `Session` (`LocalSession`, `HostSession`, `GuestSession` in `protocol.ts`), never to
+  `Game.apply` directly, so single-player and multiplayer share one code path.
 
 ## Commands
 - `npm install` then `npm test` (tsc into `dist/`, then `node --test test/*.test.mjs`).

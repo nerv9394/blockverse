@@ -13,6 +13,11 @@ export type Parsed =
   | { kind: "help" }
   | { kind: "map" }
   | { kind: "worlds" }
+  | { kind: "host" }
+  | { kind: "join"; code: string }
+  | { kind: "leave" }
+  | { kind: "who" }
+  | { kind: "export" }
   | { kind: "say"; text: string }
   | { kind: "emote"; text: string }
   | { kind: "error"; message: string };
@@ -52,6 +57,12 @@ export const HELP = `常用指令（括號入面係中文寫法）：
   roomdesc <描述>         寫場景描述
   detail <細節> <描述>     加細節，人哋可以 look <細節>
   undetail <細節>          刪除細節
+多人（同朋友玩）：
+  host（開房）            將而家嘅世界開放俾朋友，會顯示房號
+  join <房號>（加入）      加入朋友嘅房
+  bring（帶入）            加入之後，申請帶你嘅單機角色入去（要經評定）
+  who（邊個）              睇邊個喺度
+  leave（離開）            離開房，返去自己嘅世界
 其他：map（地圖）開關小地圖、world（世界）切換世界、help（說明）`;
 
 export function parse(input: string, player: string, at: { x: number; y: number }): Parsed {
@@ -87,6 +98,16 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "map" };
     case "world": case "worlds": case "世界":
       return { kind: "worlds" };
+    case "host": case "開房":
+      return { kind: "host" };
+    case "join": case "加入":
+      return /^[a-z0-9]{6}$/i.test(args[0] ?? "") ? { kind: "join", code: args[0].toLowerCase() } : { kind: "error", message: "用法：join <6 個字母嘅房號>" };
+    case "leave": case "離開":
+      return { kind: "leave" };
+    case "who": case "邊個":
+      return { kind: "who" };
+    case "bring": case "帶入":
+      return { kind: "export" };
     case "say": case "說":
       return rest ? { kind: "say", text: rest } : { kind: "error", message: "你想講咩？" };
     case "emote": case "動作":

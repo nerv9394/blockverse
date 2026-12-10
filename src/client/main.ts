@@ -4,11 +4,14 @@ import { ATTRS, GENDERS, RACES, checkDesc, checkName, describeCharacter, rollAtt
 import { HELP, parse } from "../shared/commands.js";
 import { ITEMS, RECIPES, TILES } from "../shared/content.js";
 import { Game, type Action } from "../shared/game.js";
+import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
+import { hostRoom, joinRoom, newRoomCode, peerAvailable } from "./net.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
 import { key } from "../shared/world.js";
 import { deleteWorld, listWorlds, loadWorld, saveWorld } from "./storage.js";
 
-const ME = "local";
+const LOCAL_ID = "local";
+let ME = LOCAL_ID;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const logEl = $("log");
 const chipsEl = $("chips");
@@ -16,7 +19,21 @@ const cmdEl = $<HTMLInputElement>("cmd");
 const mapEl = $("minimap");
 
 let game: Game;
+let session: Session;
+let mode: "local" | "host" | "guest" = "local";
+let localSeed = "hello";
+let stopNet: (() => void) | null = null;
+let roomCode = "";
 let saveTimer = 0;
+const now = () => Date.now();
+
+function guestUid(): string {
+  try {
+    let id = localStorage.getItem("blockverse.uid");
+    if (!id) { id = "g-" + newRoomCode() + newRoomCode(); localStorage.setItem("blockverse.uid", id); }
+    return id;
+  } catch { return "g-" + newRoomCode() + newRoomCode(); }
+}
 
 // ---------- output ----------
 
@@ -32,7 +49,7 @@ function out(text: string, cls = ""): void {
 const me = () => game.players.get(ME)!;
 const pos = () => ({ x: me().x, y: me().y });
 
-function save(): void { if (game) saveWorld(game.save()); }
+function save(): void { if (game && mode !== "guest") saveWorld(game.save()); }
 function scheduleSave(): void { clearTimeout(saveTimer); saveTimer = window.setTimeout(save, 600); }
 
 // ---------- room and views ----------
@@ -102,11 +119,50 @@ function recipes(): void {
 
 // ---------- commands ----------
 
-function act(a: Action): boolean {
-  const r = game.apply(a);
-  if (r.message) out(r.message, r.ok ? "good" : "err");
-  if (r.ok) scheduleSave();
-  return r.ok;
+function act(a: Action): void { session.act(a); }
+
+// ---------- session events (local, host and guest all arrive here) ----------
+
+function onEvent(e: SessionEvent): void {
+  switch (e.kind) {
+    case "ready": guestReady(); break;
+    case "applied": {
+      scheduleSave();
+      const a = e.action;
+      if (e.mine) {
+        if (e.message) out(e.message, "good");
+        if (a.type === "create" || a.type === "admit") { finishCreation(); return; }
+        if (a.type === "move" || a.type === "scene") showRoom(); else drawMap();
+      } else {
+        othersMoved(a);
+        drawMap();
+      }
+      break;
+    }
+    case "fail":
+      if (wizard) { out(e.message, "err"); startWizard(); return; }
+      out(e.message === "做唔到。" ? "嗰邊過唔到。" : e.message, "err");
+      break;
+    case "said": {
+      const p = game?.players.get(ME);
+      if (p && Math.max(Math.abs(p.x - e.x), Math.abs(p.y - e.y)) > 4) return;
+      out(e.chat === "say" ? `${e.from}講：「${e.text}」` : `${e.from}${e.text}`, "say");
+      break;
+    }
+    case "notice": out(e.text, "sys"); break;
+    case "verdict": out(e.ok ? "評定通過！" : `評定唔通過：${e.reason ?? ""}`, e.ok ? "good" : "err"); if (!e.ok) guestReady(); break;
+    case "closed": backHome("同房主嘅連線斷咗，返回你自己嘅世界。"); break;
+  }
+}
+
+function othersMoved(a: Action): void {
+  if (a.type !== "move" || a.player === ME) return;
+  const o = game.players.get(a.player), p = game.players.get(ME);
+  if (!o?.character || !p) return;
+  const d = DIRS[a.dir];
+  const near = (x: number, y: number) => Math.abs(x - p.x) <= 1 && Math.abs(y - p.y) <= 1;
+  if (near(o.x, o.y) && !near(o.x - d.dx, o.y - d.dy)) out(`${o.character.name}行咗過嚟。`, "say");
+  else if (!near(o.x, o.y) && near(o.x - d.dx, o.y - d.dy)) out(`${o.character.name}向${d.zh}面離開。`, "say");
 }
 
 function run(line: string): void {
@@ -114,13 +170,12 @@ function run(line: string): void {
   out(`> ${line}`, "echo");
   const c = parse(line, ME, pos());
   switch (c.kind) {
-    case "action": {
-      const ok = act(c.action);
-      if (c.action.type === "move") { if (ok) showRoom(); else out("嗰邊過唔到。", "err"); }
-      else if (c.action.type === "scene" && ok) showRoom();
-      else drawMap();
-      break;
-    }
+    case "action": act(c.action); break;
+    case "host": startHosting(); break;
+    case "join": startJoin(c.code); break;
+    case "leave": leaveRoom(); break;
+    case "who": who(); break;
+    case "export": bringCharacter(); break;
     case "look": if (c.target) look(c.target); else showRoom(); break;
     case "inventory": inventory(); break;
     case "score": score(); break;
@@ -128,8 +183,8 @@ function run(line: string): void {
     case "help": out(HELP, "box"); break;
     case "map": toggleMap(); break;
     case "worlds": openWorlds(); break;
-    case "say": out(`你講：「${c.text}」`, "say"); break;
-    case "emote": out(`${me().character!.name}${c.text}`, "say"); break;
+    case "say": session.chat("say", c.text); break;
+    case "emote": session.chat("emote", c.text); break;
     case "error": out(c.message, "err"); break;
   }
   setChips(mainChips());
@@ -260,8 +315,10 @@ function askDesc(): void {
 
 function finishWizard(desc: string): void {
   const w = wizard!;
-  const ok = act({ type: "create", player: ME, name: w.name!, race: w.race!, gender: w.gender!, roll: w.roll!, desc });
-  if (!ok) { startWizard(); return; }
+  act({ type: "create", player: ME, name: w.name!, race: w.race!, gender: w.gender!, roll: w.roll!, desc });
+}
+
+function finishCreation(): void {
   wizard = null;
   cmdEl.placeholder = "輸入指令，例如 look、dig e、help";
   out("打 help 睇指令，或者用下面嘅掣。", "sys");
@@ -305,9 +362,14 @@ function drawMap(): void {
 // ---------- worlds ----------
 
 function openWorld(seed: string): void {
+  stopNetwork();
+  mode = "local";
+  ME = LOCAL_ID;
+  localSeed = seed;
   const data = loadWorld(seed);
   game = data ? Game.load(data) : new Game(seed);
   game.addPlayer(ME, "你");
+  session = new LocalSession(game, ME, onEvent, now);
   $("worldLabel").textContent = `世界：${seed}`;
   try { localStorage.setItem("blockverse.last", seed); } catch { /* ignore */ }
   logEl.replaceChildren();
@@ -348,6 +410,107 @@ function openWorlds(): void {
 }
 
 function closeSheet(): void { $("worldSheet").hidden = true; }
+
+// ---------- multiplayer ----------
+
+function stopNetwork(): void {
+  if (session && mode !== "local") session.close();
+  stopNet?.();
+  stopNet = null;
+  roomCode = "";
+}
+
+function startHosting(): void {
+  if (mode !== "local") { out(mode === "host" ? `你已經開咗房，房號：${roomCode}` : "你而家喺人哋嘅房，先 leave。", "err"); return; }
+  if (!peerAvailable()) { out("呢個環境用唔到點對點連線。請用 GitHub Pages 版本：https://nerv9394.github.io/blockverse/", "err"); return; }
+  if (!me().character) { out("請先建立角色。", "err"); return; }
+  const code = newRoomCode();
+  const hs = new HostSession(game, ME, onEvent, now);
+  stopNet = hostRoom(code, (link) => hs.accept(link), (msg) => { out(msg, "err"); stopNetwork(); mode = "local"; session = new LocalSession(game, ME, onEvent, now); updateLabel(); });
+  session = hs;
+  mode = "host";
+  roomCode = code;
+  updateLabel();
+  out(`房已經開咗。房號：${code}\n叫朋友打 join ${code} 加入。開住呢個網頁，房先會繼續開住。`, "good");
+  out("提示：有朋友入過嚟之後，呢個世界就唔再係純單機，你喺度嘅角色之後唔可以用 bring 帶去其他世界。", "sys");
+}
+
+function startJoin(code: string): void {
+  if (mode !== "local") { out("請先 leave 離開而家嘅房。", "err"); return; }
+  if (!peerAvailable()) { out("呢個環境用唔到點對點連線。請用 GitHub Pages 版本：https://nerv9394.github.io/blockverse/", "err"); return; }
+  save();
+  out(`正在連去房 ${code}……`, "sys");
+  const uid = guestUid();
+  const name = me().character?.name ?? "旅人";
+  stopNet = joinRoom(code, (link) => {
+    mode = "guest";
+    roomCode = code;
+    ME = uid;
+    session = new GuestSession(link, uid, name, onEvent);
+  }, (msg) => { out(msg, "err"); stopNet?.(); stopNet = null; });
+}
+
+function guestReady(): void {
+  game = session.game();
+  updateLabel();
+  logEl.replaceChildren();
+  out(`══ 已加入房 ${roomCode} ══　世界「${game.world.seedText}」`, "title");
+  const p = game.players.get(ME)!;
+  if (p.character) {
+    out(`歡迎返嚟，${p.character.name}。`, "good");
+    showRoom();
+    setChips(mainChips());
+    return;
+  }
+  out("你喺呢個世界未有角色。可以帶你單機世界嘅角色入嚟（要經評定），或者建立新角色。", "sys");
+  setChips([
+    { label: "帶入單機角色", cls: "primary", onTap: bringCharacter },
+    { label: "建立新角色", onTap: startWizard },
+    { label: "離開", cls: "back", onTap: leaveRoom },
+  ]);
+}
+
+function bringCharacter(): void {
+  if (mode !== "guest" || !(session instanceof GuestSession)) { out("要先 join 朋友嘅房，先可以帶入角色。", "err"); return; }
+  if (game.players.get(ME)?.character) { out("你喺呢個世界已經有角色。", "err"); return; }
+  const data = loadWorld(localSeed);
+  const claim = data?.players.find((p) => p.id === LOCAL_ID);
+  if (!data || !claim?.character) { out(`你嘅單機世界「${localSeed}」未有角色。`, "err"); return; }
+  out(`正在評定「${claim.character.name}」……（伺服器會由頭重播你嘅 ${data.journal?.length ?? 0} 個動作）`, "sys");
+  session.requestImport({ seed: data.seed, playerId: LOCAL_ID, journal: data.journal ?? [], claim });
+}
+
+function who(): void {
+  const names = [...game.players.values()].filter((p) => p.character).map((p) => p.character!.name + (p.id === ME ? "（你）" : ""));
+  const where = mode === "local" ? "單機" : mode === "host" ? `你開嘅房 ${roomCode}` : `房 ${roomCode}`;
+  out(`${where}：${names.join("、") || "冇人"}`, "box");
+}
+
+function leaveRoom(): void {
+  if (mode === "local") { out("你而家喺自己嘅世界。", "sys"); return; }
+  if (mode === "host") {
+    stopNetwork();
+    mode = "local";
+    session = new LocalSession(game, ME, onEvent, now);
+    save();
+    updateLabel();
+    out("已經關房，繼續喺你自己嘅世界。", "sys");
+    return;
+  }
+  backHome("已經離開房間。");
+}
+
+function backHome(msg: string): void {
+  if (mode !== "guest") return;
+  mode = "local";
+  openWorld(localSeed);
+  out(msg, "sys");
+}
+
+function updateLabel(): void {
+  $("worldLabel").textContent = mode === "local" ? `世界：${game.world.seedText}`
+    : mode === "host" ? `開房中 ${roomCode}｜${game.world.seedText}` : `房 ${roomCode}｜${game.world.seedText}`;
+}
 
 // ---------- wiring ----------
 

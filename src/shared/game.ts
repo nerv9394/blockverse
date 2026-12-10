@@ -14,7 +14,15 @@ export type Action =
   | { type: "craft"; player: string; recipe: string }
   | { type: "create"; player: string; name: string; race: string; gender: string; roll: number; desc?: string }
   | { type: "describe"; player: string; text: string }
-  | { type: "scene"; player: string; field: "name" | "desc" | "detail" | "undetail"; text: string; key?: string };
+  | { type: "scene"; player: string; field: "name" | "desc" | "detail" | "undetail"; text: string; key?: string }
+  /** Only a host issues this, after verifying a guest's journal (see journal.ts). */
+  | { type: "admit"; player: string; name: string; character: Character; inventory: Record<string, number> };
+
+/** One applied action and when it happened (ms, from the client clock). */
+export interface JournalEntry { a: Action; t: number }
+
+/** Most of any one item a character may bring into another world. */
+export const IMPORT_CAP = 64;
 
 export interface Player {
   id: string;
@@ -37,11 +45,17 @@ const DELTA: Record<Dir, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0],
 export const isWalkable = (tile: string) => TILES[tile]?.walkable ?? false;
 
 export interface SaveData {
-  version: 1 | 2;
+  version: 1 | 2 | 3;
   seed: string;
   edits: [string, string][];
   players: Player[];
   scenes?: [string, Scene][];
+  /** v3: every successful action, in order, so a world can be replayed and checked. */
+  journal?: JournalEntry[];
+  /** v3: dig progress, so a reload does not change what replay sees. */
+  damage?: [string, number][];
+  /** v3: hashes of journals already admitted into this world, to stop double imports. */
+  imports?: string[];
 }
 
 export class Game {
@@ -49,8 +63,10 @@ export class Game {
   readonly players = new Map<string, Player>();
   /** Player-built rooms, by tile key. */
   readonly scenes = new Map<string, Scene>();
-  /** Hits so far on tiles being dug; not saved. */
-  private damage = new Map<string, number>();
+  /** Hits so far on tiles being dug. */
+  readonly damage = new Map<string, number>();
+  readonly journal: JournalEntry[] = [];
+  readonly imports = new Set<string>();
 
   constructor(seedText: string) {
     this.world = new World(seedText);
@@ -70,11 +86,33 @@ export class Game {
     return undefined;
   }
 
-  apply(a: Action): Result {
+  /** Apply an action; successful ones are added to the journal with time `t`. */
+  apply(a: Action, t = 0): Result {
+    const r = this.rules(a);
+    if (r.ok) this.journal.push({ a: structuredClone(a), t });
+    return r;
+  }
+
+  private rules(a: Action): Result {
     const p = this.players.get(a.player);
     if (!p) return { ok: false, message: "未知玩家" };
-    if (!p.character && a.type !== "create") return { ok: false, message: "請先建立角色" };
+    if (!p.character && a.type !== "create" && a.type !== "admit") return { ok: false, message: "請先建立角色" };
     switch (a.type) {
+      case "admit": {
+        if (p.character) return { ok: false, message: "角色已經存在" };
+        const err = checkName(a.character.name);
+        if (err) return { ok: false, message: err };
+        for (const other of this.players.values()) {
+          if (other.character?.name === a.character.name) return { ok: false, message: "呢個名已經有人用" };
+        }
+        p.character = structuredClone(a.character);
+        p.name = a.character.name;
+        p.inventory = {};
+        for (const [id, n] of Object.entries(a.inventory)) {
+          if (ITEMS[id] && n > 0) p.inventory[id] = Math.min(IMPORT_CAP, Math.floor(n));
+        }
+        return { ok: true, message: `${p.name}帶住行裝，踏入呢個世界。` };
+      }
       case "create": {
         if (p.character) return { ok: false, message: "角色已經建立咗" };
         const err = checkName(a.name) ?? (a.desc ? checkDesc(a.desc) : null);
@@ -175,11 +213,14 @@ export class Game {
 
   save(): SaveData {
     return {
-      version: 2,
+      version: 3,
       seed: this.world.seedText,
       edits: [...this.world.edits.entries()],
       players: [...this.players.values()].map((p) => structuredClone(p)),
       scenes: [...this.scenes.entries()].map(([k, sc]) => [k, structuredClone(sc)]),
+      journal: structuredClone(this.journal),
+      damage: [...this.damage.entries()],
+      imports: [...this.imports],
     };
   }
 
@@ -188,6 +229,9 @@ export class Game {
     for (const [k, t] of data.edits) if (TILES[t]) g.world.edits.set(k, t);
     for (const p of data.players) g.players.set(p.id, structuredClone(p));
     for (const [k, sc] of data.scenes ?? []) g.scenes.set(k, structuredClone(sc));
+    for (const e of data.journal ?? []) g.journal.push(structuredClone(e));
+    for (const [k, n] of data.damage ?? []) g.damage.set(k, n);
+    for (const h of data.imports ?? []) g.imports.add(h);
     return g;
   }
 }

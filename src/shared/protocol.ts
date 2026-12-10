@@ -1,0 +1,210 @@
+// Host-in-client multiplayer. The host's game is the authority: guests send actions,
+// the host checks them with the shared rules and broadcasts the ones that succeed,
+// and every guest applies the same actions in the same order to its own copy.
+// A Link is any message pipe (WebRTC data channel, or an in-memory pair in tests).
+import { Game, type Action, type SaveData } from "./game.js";
+import { verifyImport, type ImportRequest } from "./journal.js";
+
+export interface Link {
+  send(msg: Msg): void;
+  onMessage(cb: (msg: Msg) => void): void;
+  onClose(cb: () => void): void;
+  close(): void;
+}
+
+export type ChatKind = "say" | "emote";
+
+export type Msg =
+  // guest -> host
+  | { t: "hello"; uid: string; name: string }
+  | { t: "action"; action: Action }
+  | { t: "import"; req: ImportRequest }
+  | { t: "chat"; kind: ChatKind; text: string }
+  // host -> guest
+  | { t: "welcome"; you: string; save: SaveData }
+  | { t: "join"; uid: string; name: string }
+  | { t: "applied"; action: Action; time: number; message?: string }
+  | { t: "fail"; message: string }
+  | { t: "said"; from: string; kind: ChatKind; text: string; x: number; y: number }
+  | { t: "notice"; text: string }
+  | { t: "verdict"; ok: boolean; reason?: string };
+
+export type SessionEvent =
+  | { kind: "ready" }
+  | { kind: "applied"; action: Action; mine: boolean; message?: string }
+  | { kind: "fail"; message: string }
+  | { kind: "said"; from: string; chat: ChatKind; text: string; x: number; y: number }
+  | { kind: "notice"; text: string }
+  | { kind: "verdict"; ok: boolean; reason?: string }
+  | { kind: "closed" };
+
+/** What the client UI talks to, whether it is the host or a guest. */
+export interface Session {
+  readonly me: string;
+  game(): Game;
+  act(a: Action): void;
+  chat(kind: ChatKind, text: string): void;
+  close(): void;
+}
+
+const CHAT_MAX = 200;
+const GUEST_ACTIONS = new Set<Action["type"]>(["move", "dig", "place", "craft", "create", "describe", "scene"]);
+
+export class HostSession implements Session {
+  readonly me: string;
+  private links = new Map<string, Link>();
+
+  constructor(private g: Game, me: string, private emit: (e: SessionEvent) => void, private clock: () => number) {
+    this.me = me;
+  }
+
+  game(): Game { return this.g; }
+  guests(): number { return this.links.size; }
+
+  act(a: Action): void {
+    const r = this.g.apply({ ...a, player: this.me } as Action, this.clock());
+    if (!r.ok) { this.emit({ kind: "fail", message: r.message ?? "做唔到。" }); return; }
+    this.emit({ kind: "applied", action: a, mine: true, message: r.message });
+    this.broadcast({ t: "applied", action: { ...a, player: this.me } as Action, time: this.now() });
+  }
+
+  chat(kind: ChatKind, text: string): void { this.say(this.me, kind, text); }
+
+  /** A guest connected. Nothing is trusted until its hello. */
+  accept(link: Link): void {
+    let uid: string | null = null;
+    link.onMessage((m) => {
+      if (!uid) {
+        if (m.t !== "hello" || !/^[a-z0-9-]{6,40}$/i.test(m.uid) || this.links.has(m.uid) || m.uid === this.me) { link.close(); return; }
+        uid = m.uid;
+        this.links.set(uid, link);
+        const fresh = !this.g.players.has(uid);
+        const p = this.g.addPlayer(uid, String(m.name).slice(0, 8) || "旅人");
+        if (fresh) this.broadcast({ t: "join", uid, name: p.name }, uid);
+        link.send({ t: "welcome", you: uid, save: this.g.save() });
+        this.notice(`${p.character?.name ?? "一位新來嘅旅人"}連線咗入嚟。`);
+        return;
+      }
+      this.fromGuest(uid, link, m);
+    });
+    link.onClose(() => {
+      if (!uid || this.links.get(uid) !== link) return;
+      this.links.delete(uid);
+      this.notice(`${this.g.players.get(uid)?.name ?? "有人"}離線咗。`);
+    });
+  }
+
+  close(): void {
+    for (const l of this.links.values()) l.close();
+    this.links.clear();
+  }
+
+  private fromGuest(uid: string, link: Link, m: Msg): void {
+    switch (m.t) {
+      case "action": {
+        if (!m.action || !GUEST_ACTIONS.has(m.action.type)) return;
+        const a = { ...m.action, player: uid } as Action;
+        const r = this.g.apply(a, this.clock());
+        if (!r.ok) { link.send({ t: "fail", message: r.message ?? "做唔到。" }); return; }
+        link.send({ t: "applied", action: a, time: this.now(), message: r.message });
+        this.broadcast({ t: "applied", action: a, time: this.now() }, uid);
+        this.emit({ kind: "applied", action: a, mine: false });
+        break;
+      }
+      case "chat": this.say(uid, m.kind, m.text); break;
+      case "import": {
+        const p = this.g.players.get(uid);
+        if (p?.character) { link.send({ t: "verdict", ok: false, reason: "你喺呢個世界已經有角色。" }); return; }
+        const v = verifyImport(m.req);
+        if (!v.ok) { link.send({ t: "verdict", ok: false, reason: v.reason }); return; }
+        if (this.g.imports.has(v.hash)) { link.send({ t: "verdict", ok: false, reason: "呢個角色已經帶入過呢個世界。" }); return; }
+        const a: Action = { type: "admit", player: uid, name: v.player.character!.name, character: v.player.character!, inventory: v.player.inventory };
+        const r = this.g.apply(a, this.clock());
+        if (!r.ok) { link.send({ t: "verdict", ok: false, reason: r.message }); return; }
+        this.g.imports.add(v.hash);
+        link.send({ t: "verdict", ok: true });
+        link.send({ t: "applied", action: a, time: this.now(), message: r.message });
+        this.broadcast({ t: "applied", action: a, time: this.now() }, uid);
+        this.emit({ kind: "applied", action: a, mine: false });
+        break;
+      }
+    }
+  }
+
+  private say(uid: string, kind: ChatKind, text: string): void {
+    const p = this.g.players.get(uid);
+    const clean = String(text).slice(0, CHAT_MAX).trim();
+    if (!p?.character || !clean) return;
+    const msg: Msg = { t: "said", from: p.character.name, kind, text: clean, x: p.x, y: p.y };
+    this.broadcast(msg);
+    this.emit({ kind: "said", from: msg.from, chat: kind, text: clean, x: p.x, y: p.y });
+  }
+
+  private notice(text: string): void {
+    this.broadcast({ t: "notice", text });
+    this.emit({ kind: "notice", text });
+  }
+
+  private broadcast(m: Msg, except?: string): void {
+    for (const [uid, l] of this.links) if (uid !== except) l.send(m);
+  }
+
+  private now(): number { return this.clock(); }
+}
+
+export class GuestSession implements Session {
+  readonly me: string;
+  private g: Game | null = null;
+
+  constructor(private link: Link, uid: string, name: string, private emit: (e: SessionEvent) => void) {
+    this.me = uid;
+    link.onMessage((m) => this.onMessage(m));
+    link.onClose(() => emit({ kind: "closed" }));
+    link.send({ t: "hello", uid, name });
+  }
+
+  game(): Game {
+    if (!this.g) throw new Error("not ready");
+    return this.g;
+  }
+  ready(): boolean { return !!this.g; }
+
+  act(a: Action): void { this.link.send({ t: "action", action: { ...a, player: this.me } as Action }); }
+  chat(kind: ChatKind, text: string): void { this.link.send({ t: "chat", kind, text }); }
+  requestImport(req: ImportRequest): void { this.link.send({ t: "import", req }); }
+  close(): void { this.link.close(); }
+
+  private onMessage(m: Msg): void {
+    switch (m.t) {
+      case "welcome": this.g = Game.load(m.save); this.emit({ kind: "ready" }); break;
+      case "join": this.g?.addPlayer(m.uid, m.name); break;
+      case "applied": {
+        if (!this.g) return;
+        this.g.apply(m.action, m.time);
+        this.emit({ kind: "applied", action: m.action, mine: m.action.player === this.me, message: m.message });
+        break;
+      }
+      case "fail": this.emit({ kind: "fail", message: m.message }); break;
+      case "said": this.emit({ kind: "said", from: m.from, chat: m.kind, text: m.text, x: m.x, y: m.y }); break;
+      case "notice": this.emit({ kind: "notice", text: m.text }); break;
+      case "verdict": this.emit({ kind: "verdict", ok: m.ok, reason: m.reason }); break;
+    }
+  }
+}
+
+/** Single-player: the same Session interface over a local game, so the UI has one code path. */
+export class LocalSession implements Session {
+  readonly me: string;
+  constructor(private g: Game, me: string, private emit: (e: SessionEvent) => void, private clock: () => number) { this.me = me; }
+  game(): Game { return this.g; }
+  act(a: Action): void {
+    const r = this.g.apply({ ...a, player: this.me } as Action, this.clock());
+    if (!r.ok) this.emit({ kind: "fail", message: r.message ?? "做唔到。" });
+    else this.emit({ kind: "applied", action: a, mine: true, message: r.message });
+  }
+  chat(kind: ChatKind, text: string): void {
+    const p = this.g.players.get(this.me);
+    if (p?.character) this.emit({ kind: "said", from: p.character.name, chat: kind, text, x: p.x, y: p.y });
+  }
+  close(): void { /* nothing */ }
+}

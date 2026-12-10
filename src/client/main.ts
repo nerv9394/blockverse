@@ -1251,3 +1251,22 @@ openWorld(last ?? "hello");
 
 // the AI helper was on last time and the model is already here: start it quietly (downloads need a tap)
 if (aiOn) void aiAvailability().then((st) => { if (st === "available") void aiStart().then((ok) => { aiOn = ok; }); else aiOn = false; });
+
+// ---------- new builds ----------
+// Every build serves its scripts from its own folder (scripts/copy-public.mjs). Now and then, and when the page
+// comes back to the front, look at index.html without the cache; if it names another folder, offer a reload.
+const BUILD = new URL(import.meta.url).pathname.match(/\/(b-[^/]+)\//)?.[1] ?? "";
+let newBuildShown = false;
+async function checkBuild(): Promise<void> {
+  if (!BUILD || newBuildShown || !navigator.onLine) return;
+  try {
+    const html = await (await fetch(`index.html?r=${Date.now()}`, { cache: "no-store" })).text();
+    const other = html.match(/src="(b-[^/"]+)\/client\/main\.js"/)?.[1];
+    if (!other || other === BUILD) return;
+    newBuildShown = true;
+    save();
+    outTap("有新版本！撳呢度更新（你嘅進度已經存咗）。", "good", () => location.replace(`${location.pathname}?r=${Date.now()}`));
+  } catch { /* offline or blocked: try later */ }
+}
+window.setInterval(() => { void checkBuild(); }, 3 * 60_000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) void checkBuild(); });

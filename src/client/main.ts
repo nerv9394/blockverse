@@ -187,6 +187,53 @@ function identify(id: string): void {
   out(lines.join("\n"), "box");
 }
 
+function boardView(id?: number): void {
+  if (!game.world.placeAt(me().x, me().y)?.text?.board) { out("呢度冇告示板。", "err"); return; }
+  if (!game.board.length) { out("告示板上乜都冇。打 post <標題> <內容> 貼一張。", "sys"); return; }
+  if (id !== undefined) {
+    const n = game.board.find((x) => x.id === id);
+    out(n ? `【第 ${n.id} 號】${n.title}　（${n.author}，${formatClock(n.time)}）\n${n.text}` : "冇呢張告示。", n ? "box" : "err");
+    return;
+  }
+  out(`告示板：\n${game.board.slice(-15).map((n) => `  ${String(n.id).padStart(3)}. ${n.title}（${n.author}）`).join("\n")}\n（read <號碼> 睇內容）`, "box");
+}
+
+function fingerView(name: string): void {
+  const o = [...game.players.values()].find((x) => x.character && (x.name === name || x.id === name));
+  if (!o?.character || !o.martial) { out("冇呢個玩家。", "err"); return; }
+  const m = o.martial;
+  const master = m.master ? C.npcs.get(m.master) : undefined;
+  out(`${o.nick ? `「${o.nick}」` : ""}${o.name}　【${rankOf(m.exp)}】${master ? `　${master.master?.family ?? ""}（師父：${master.name}）` : ""}`
+    + `${o.clan ? `\n  幫派：${o.clan}${game.clans.get(o.clan)?.leader === o.id ? "（幫主）" : ""}` : ""}`
+    + `${o.praise?.length ? `\n  得到 ${o.praise.length} 人稱讚` : ""}${o.character.desc ? `\n  ${o.character.desc}` : ""}`, "box");
+}
+
+function clanView(): void {
+  const mine = me().clan ? game.clans.get(me().clan!) : undefined;
+  const all = [...game.clans.values()];
+  const name = (id: string) => game.players.get(id)?.name ?? id;
+  out((mine ? `你嘅幫派：「${mine.name}」　幫主：${name(mine.leader)}\n  幫眾：${mine.members.map(name).join("、")}\n` : "你未有幫派。（clan create <名> 開幫，要五十兩）\n")
+    + (all.length ? `江湖上嘅幫派：${all.map((c) => `「${c.name}」(${c.members.length}人)`).join("、")}` : "江湖上仲未有人開幫。"), "box");
+}
+
+let gainBase: { exp: number; pot: number; skills: Record<string, number> } | null = null;
+function gainView(): void {
+  const m = me().martial!;
+  const now = { exp: m.exp, pot: m.pot, skills: Object.fromEntries(Object.entries(m.skills).map(([id, s]) => [id, s.lv * 10000 + s.pts])) };
+  if (gainBase) {
+    const lines = [`經驗：${now.exp - gainBase.exp >= 0 ? "+" : ""}${now.exp - gainBase.exp}`, `潛能：${now.pot - gainBase.pot >= 0 ? "+" : ""}${now.pot - gainBase.pot}`];
+    for (const [id, v] of Object.entries(now.skills)) {
+      const was = gainBase.skills[id] ?? 0;
+      if (v !== was) {
+        const lv = Math.floor(v / 10000) - Math.floor(was / 10000);
+        lines.push(`${skillName(id)}：${lv ? `+${lv} 級` : "有進步"}`);
+      }
+    }
+    out(`由上次 gain 到而家：\n  ${lines.join("\n  ")}`, "box");
+  } else out("開始記錄你嘅進度，遲啲再打 gain 睇。", "sys");
+  gainBase = now;
+}
+
 function shopList(): void {
   const here = game.npcsAt(me().x, me().y).filter((n) => n.def.sells?.length || n.def.buys || n.def.bank);
   if (!here.length) { out("呢度冇人做買賣。", "err"); return; }
@@ -196,7 +243,12 @@ function shopList(): void {
       lines.push(`${n.def.name}賣：`);
       for (const id of n.def.sells) { const it = C.items.get(id); if (it) lines.push(`  ${it.name.padEnd(4, "　")} ${formatMoney(it.price ?? 0)}`); }
     }
-    if (n.def.buys) lines.push(`${n.def.name}收貨，用半價。`);
+    const stock = Object.entries(game.stock.get(n.s.id) ?? {});
+    if (stock.length) {
+      lines.push(`${n.def.name}當咗落嚟、而家放賣嘅：`);
+      for (const [id, k] of stock) { const it = C.items.get(id); if (it) lines.push(`  ${it.name.padEnd(4, "　")} ${formatMoney(it.price ?? 0)}　× ${k}`); }
+    }
+    if (n.def.buys) lines.push(`${n.def.name}收貨，${n.def.pawn ? "用六成價" : "用半價"}。`);
     if (n.def.bank) lines.push(`${n.def.name}幫人存錢：deposit / withdraw。你存咗${formatMoney(me().martial!.bank)}。`);
   }
   out(lines.join("\n"), "box");
@@ -563,6 +615,10 @@ function run(input: string, fromAi = false): void {
     case "skills": skillsView(c.target); break;
     case "list": shopList(); break;
     case "quest": questView(); break;
+    case "board": boardView(c.id); break;
+    case "finger": fingerView(c.target); break;
+    case "clan": clanView(); break;
+    case "gain": gainView(); break;
     case "identify": identify(c.item); break;
     case "tune": tune(c.channel); break;
     case "ignore": ignore(c.target); break;

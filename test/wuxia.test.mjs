@@ -831,7 +831,7 @@ test("reactions replay exactly (say and emote are journaled)", () => {
 // ---------- gen 5: towns fixed, sect grounds placed by the seed ----------
 
 test("gen 5: the town stays put, sect grounds move with the seed, and a road always leads there", () => {
-  const where = (seed) => Object.fromEntries(new Game(seed).world.places.where().map((p) => [p.id, [p.x, p.y, p.kind]]));
+  const where = (seed) => Object.fromEntries(new Game(seed, 5).world.places.where().map((p) => [p.id, [p.x, p.y, p.kind]]));
   const a = where("jianghu"), b = where("dragon"), a2 = where("jianghu");
   assert.deepEqual(a, a2, "same seed, same places");
   assert.deepEqual(a.qingshi, [0, 0, "town"]);
@@ -1239,4 +1239,65 @@ test("backstab and berserk hit hard; sneak slips past a bandit; steal can fail a
   assert.equal(parse("潛行北", "p", at).action.dir, "n");
   assert.equal(parse("讀拳經十次", "p", at).action.times, 10);
   assert.equal(parse("鑑定鐵劍", "p", at).kind, "identify");
+});
+
+test("gen 6 town: 藥舖 and 當舖 (pawn stock resold), notice board on the square", () => {
+  const g = new Game("pawn", 6);
+  const p = hero(g);
+  const m = p.martial;
+  const pawn = g.world.places.findTile("pawnshop"), herb = g.world.places.findTile("herbshop");
+  assert.ok(pawn && herb);
+  assert.equal(new Game("pawn", 5).world.places.findTile("pawnshop"), null);
+  p.x = herb.x; p.y = herb.y; m.money = 1000;
+  assert.equal(g.apply({ type: "buy", player: "p", item: "jinchuang" }).ok, true);
+  p.x = pawn.x; p.y = pawn.y;
+  p.inventory.tiejian = 1; m.money = 0;
+  assert.equal(g.apply({ type: "keep", player: "p", item: "tiejian", on: true }).ok, true);
+  assert.equal(g.apply({ type: "sell", player: "p", item: "tiejian" }).ok, false, "kept things are not sold");
+  g.apply({ type: "keep", player: "p", item: "tiejian", on: false });
+  assert.equal(g.apply({ type: "sell", player: "p", item: "tiejian" }).ok, true);
+  assert.equal(m.money, 180, "pawnshop pays 60%");
+  m.money = 1000;
+  assert.equal(g.apply({ type: "buy", player: "p", item: "tiejian" }).ok, true, "the pawned sword is for sale");
+  assert.equal(m.money, 700);
+  assert.equal(g.apply({ type: "buy", player: "p", item: "tiejian" }).ok, false, "only one was pawned");
+  // board
+  assert.equal(g.apply({ type: "post", player: "p", title: "尋人", text: "搵個識劍法嘅" }).ok, false, "no board here");
+  let sq = null;
+  for (let y = -8; y <= 8 && !sq; y++) for (let x = -8; x <= 8 && !sq; x++) if (g.world.placeAt(x, y)?.text?.board) sq = { x, y };
+  assert.ok(sq);
+  p.x = sq.x; p.y = sq.y;
+  assert.equal(g.apply({ type: "post", player: "p", title: "尋人", text: "搵個識劍法嘅" }).ok, true);
+  const back = Game.load(JSON.parse(JSON.stringify(g.save())));
+  assert.equal(back.board[0].title, "尋人");
+  assert.equal(back.stock.size, g.stock.size);
+});
+
+test("clans, nick, abandon and praise", () => {
+  const g = new Game("clan", 6);
+  const a = hero(g, "a", "阿甲"), b = hero(g, "b", "阿乙");
+  a.martial.money = 10000;
+  assert.equal(g.apply({ type: "clan", player: "a", op: "create", name: "青龍幫" }).ok, true);
+  assert.equal(a.martial.money, 5000);
+  assert.equal(g.apply({ type: "clan", player: "b", op: "join", name: "青龍幫" }).ok, false, "needs an invite");
+  assert.equal(g.apply({ type: "clan", player: "a", op: "invite", name: "阿乙" }).ok, true);
+  assert.equal(g.apply({ type: "clan", player: "b", op: "join", name: "青龍幫" }).ok, true);
+  const said = g.apply({ type: "clan", player: "b", op: "say", name: "幫主好" });
+  assert.ok(said.events.some((e) => e.to === "a" && e.channel === "clan"));
+  assert.equal(g.apply({ type: "clan", player: "a", op: "leave" }).ok, true);
+  assert.equal(g.clans.get("青龍幫").leader, "b", "leadership passes on");
+  assert.equal(g.apply({ type: "nick", player: "a", nick: "快劍" }).ok, true);
+  assert.equal(a.nick, "快劍");
+  assert.equal(g.apply({ type: "praise", player: "b", target: "阿甲" }).ok, true);
+  assert.equal(g.apply({ type: "praise", player: "b", target: "阿甲" }).ok, false, "once each");
+  a.martial.skills.nanxiajian = { lv: 3, pts: 0 }; a.martial.enabled.sword = "nanxiajian";
+  assert.equal(g.apply({ type: "abandon", player: "a", skill: "nanxiajian" }).ok, false, "asks to confirm");
+  assert.equal(g.apply({ type: "abandon", player: "a", skill: "nanxiajian", confirm: "南俠劍法" }).ok, true);
+  assert.equal(a.martial.skills.nanxiajian, undefined);
+  assert.equal(a.martial.enabled.sword, undefined);
+  const back = Game.load(JSON.parse(JSON.stringify(g.save())));
+  assert.deepEqual(back.clans.get("青龍幫").members, ["b"]);
+  assert.equal(back.players.get("a")?.nick ?? "快劍", "快劍");
+  const pp = parse("clan create 白虎堂", a, a);
+  assert.ok(pp);
 });

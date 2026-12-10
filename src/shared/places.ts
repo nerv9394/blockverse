@@ -8,7 +8,12 @@ import { C } from "./content.js";
 import { hash2 } from "./noise.js";
 import type { Rec } from "./registry.js";
 
-export interface RoomText { name: string; desc: string }
+export interface RoomText {
+  name: string;
+  desc: string;
+  /** A notice board stands here (read board, post). */
+  board?: boolean;
+}
 export type Side = "n" | "s" | "e" | "w";
 export type PlaceKind = "town" | "sect" | "scene";
 

@@ -427,4 +427,31 @@ export const NPCS: NpcDef[] = [
     attrs: { dex: 24, str: 20 },
     exp: 400_000,
   },
+  // ---------- 青石鎮 from world generation 6 (older towns: on the square) ----------
+  {
+    id: "hudafu", name: "胡大夫", ids: ["hu dafu", "dafu", "doctor"], gender: "male", tags: ["鎮民", "商人"],
+    desc: "一位白鬚垂胸嘅老大夫，眼神溫和，手指修長，身上一陣藥香。",
+    home: { tile: "herbshop" },
+    greet: "「邊度唔舒服？伸隻手出嚟我把吓脈。」",
+    chat: ["胡大夫搗住藥，口中唸唸有詞：「當歸三錢，川芎二錢……」"],
+    ask: {
+      "醫術|學醫": "「醫者父母心。想學就同我講：learn 胡大夫 醫術。學識咗，heal 就可以幫人醫傷。」",
+      "中毒|解毒": "「中咗毒唔好亂走，食粒解毒丹；醫術夠深嘅，仲可以用針逼毒出嚟。」",
+      "草藥|靈芝": "「城外草叢間中搵到草藥；靈芝就要喺大樹附近碰運氣。」",
+    },
+    skills: { medicine: 120, literate: 80 },
+    teachesAnyone: true,
+    sells: ["jinchuang", "jiedu", "caoyao", "xingjiu", "yishu"],
+    buys: true,
+  },
+  {
+    id: "chaofeng", name: "當舖朝奉", ids: ["chaofeng", "pawnbroker"], gender: "male", tags: ["鎮民", "商人"],
+    desc: "一個瘦削嘅中年人，坐喺高高嘅櫃枱後面，眼睛半開半合，似乎一眼就睇得出你件嘢值幾錢。",
+    home: { tile: "pawnshop" },
+    greet: "「當嘢？擺上嚟睇吓。」",
+    chat: ["朝奉用指甲彈一彈件古玩，聽吓把聲。"],
+    ask: { "當嘢|當舖": "「我收嘢俾價高過人哋（六成），你當咗嘅嘢我會擺出嚟賣，人人都買得。打 list 睇吓有咩好嘢。」" },
+    buys: true,
+    pawn: true,
+  },
 ];

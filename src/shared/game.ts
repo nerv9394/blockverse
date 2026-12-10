@@ -15,6 +15,7 @@ import { bareName } from "./socials.js";
 import { addGround, itemRules } from "./rules/items.js";
 import { talkRules } from "./rules/talk.js";
 import { rogueRules } from "./rules/rogue.js";
+import { societyRules } from "./rules/society.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, guardOf, partyRules } from "./rules/party.js";
 import { bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, stagger } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, improve, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
@@ -111,7 +112,14 @@ export type Action =
   | { type: "steal"; player: string; target: string; item: string }
   | { type: "search"; player: string }
   | { type: "study"; player: string; item: string; times?: number }
-  | { type: "heal"; player: string; target?: string };
+  | { type: "heal"; player: string; target?: string }
+  /** Living among others: notice board, clans, nickname, keeping things, forgetting a skill, praise. */
+  | { type: "post"; player: string; title: string; text: string }
+  | { type: "clan"; player: string; op: "create" | "invite" | "join" | "leave" | "say"; name?: string }
+  | { type: "nick"; player: string; nick: string }
+  | { type: "keep"; player: string; item: string; on: boolean }
+  | { type: "abandon"; player: string; skill: string; confirm?: string }
+  | { type: "praise"; player: string; target: string };
 
 /** One applied action and when it happened (ms, from the client clock). */
 export interface JournalEntry { a: Action; t: number }
@@ -135,6 +143,14 @@ export interface Player {
   martial?: Martial;
   /** Player id this one walks after. */
   follow?: string;
+  /** A nickname shown before the name (nick). */
+  nick?: string;
+  /** Items this player will not sell or drop with "all" (keep). */
+  keep?: string[];
+  /** Clan name, if in one. */
+  clan?: string;
+  /** How many have praised this player, and who praised (once each). */
+  praise?: string[];
   /** Team id (its leader's player id), and a pending ask to team up with someone. */
   team?: string;
   teamAsk?: string;
@@ -233,9 +249,18 @@ export interface SaveData {
   ground?: [string, Record<string, number>][];
   locks?: string[];
   searched?: [string, number][];
+  stock?: [string, Record<string, number>][];
+  board?: BoardNote[];
+  clans?: Clan[];
 }
 
 export const SAVE_VERSION = 5;
+/** A pawnshop pays this share of the price, and keeps at most STOCK_MAX of a thing to sell. */
+export const PAWN_RATE = 0.6;
+export const STOCK_MAX = 20;
+
+export interface BoardNote { id: number; author: string; title: string; text: string; time: number }
+export interface Clan { name: string; leader: string; members: string[]; invited: string[] }
 
 export class Game {
   readonly world: World;
@@ -256,6 +281,12 @@ export class Game {
   readonly ground = new Map<string, Record<string, number>>();
   /** Locked doors, by tile key. */
   readonly locks = new Set<string>();
+  /** What pawnshops sell again: NPC id -> item -> count. */
+  readonly stock = new Map<string, Record<string, number>>();
+  /** The notice board (newest last). */
+  readonly board: BoardNote[] = [];
+  /** Clans players made, by name. */
+  readonly clans = new Map<string, Clan>();
   /** Searched tiles: tile key -> game time before which nothing more is found there. */
   readonly searched = new Map<string, number>();
 
@@ -632,15 +663,21 @@ export class Game {
         const mm = m!;
         const item = C.items.get(a.item);
         if (!item) return { ok: false, message: "冇呢樣嘢。" };
-        const shop = this.npcsAt(p.x, p.y).find((n) => n.def.sells?.includes(item.id));
+        const shop = this.npcsAt(p.x, p.y).find((n) => n.def.sells?.includes(item.id) || (this.stock.get(n.s.id)?.[item.id] ?? 0) > 0);
         if (!shop) return { ok: false, message: `呢度冇人賣${item.name}。` };
+        const fromStock = !shop.def.sells?.includes(item.id);
         if (shop.s.m?.fight) return { ok: false, message: `${shop.def.name}忙住打交，冇空理你。` };
-        const n = Math.max(1, Math.min(IMPORT_CAP, Math.floor(a.count ?? 1)));
+        const n = Math.max(1, Math.min(fromStock ? this.stock.get(shop.s.id)![item.id] : IMPORT_CAP, Math.floor(a.count ?? 1)));
         const cost = (item.price ?? 0) * n;
         if (!(cost > 0)) return { ok: false, message: "呢樣唔賣。" };
         if (mm.money < cost) return { ok: false, message: `${shop.def.name}話：「${item.name}要${formatMoney(cost)}，你嘅錢唔夠喎。」` };
         mm.money -= cost;
         p.inventory[item.id] = (p.inventory[item.id] ?? 0) + n;
+        if (fromStock) {
+          const st = this.stock.get(shop.s.id)!;
+          st[item.id] -= n;
+          if (st[item.id] <= 0) delete st[item.id];
+        }
         this.room(p, `${p.name}向${shop.def.name}買咗${item.name}。`);
         return { ok: true, message: `你用${formatMoney(cost)}向${shop.def.name}買咗 ${n} 件${item.name}。` };
       }
@@ -650,13 +687,20 @@ export class Game {
         if (!item) return { ok: false, message: "冇呢樣嘢。" };
         const have = p.inventory[item.id] ?? 0;
         if (!have) return { ok: false, message: `你身上冇${item.name}。` };
-        const shop = this.npcsAt(p.x, p.y).find((x) => x.def.buys);
+        const shops = this.npcsAt(p.x, p.y).filter((x) => x.def.buys);
+        const shop = shops.find((x) => x.def.pawn) ?? shops[0];
         if (!shop) return { ok: false, message: "呢度冇人收貨。" };
-        const each = Math.floor((item.price ?? 0) / 2);
+        if (p.keep?.includes(item.id)) return { ok: false, message: `你決定保留${item.name}，唔賣。（unkeep 取消）` };
+        const each = Math.floor((item.price ?? 0) * (shop.def.pawn ? PAWN_RATE : 0.5));
         if (!each) return { ok: false, message: `${shop.def.name}話：「${item.name}？呢啲嘢一文錢都唔值。」` };
         const n = Math.max(1, Math.min(have, Math.floor(a.count ?? 1)));
         take(p, item.id, n);
         mm.money += each * n;
+        if (shop.def.pawn) {
+          const st = this.stock.get(shop.s.id) ?? {};
+          st[item.id] = Math.min(STOCK_MAX, (st[item.id] ?? 0) + n);
+          this.stock.set(shop.s.id, st);
+        }
         this.room(p, `${p.name}將啲${item.name}賣咗俾${shop.def.name}。`);
         return { ok: true, message: `你將 ${n} 件${item.name}賣咗俾${shop.def.name}，得到${formatMoney(each * n)}。` };
       }
@@ -914,7 +958,7 @@ export class Game {
         return { ok: true, message: `+${r.output.count} ${C.items.get(r.output.item)?.name}` };
       }
     }
-    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? { ok: false, message: "做唔到。" };
+    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? { ok: false, message: "做唔到。" };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */
@@ -1277,6 +1321,9 @@ export class Game {
       ground: [...this.ground.entries()].map(([k, v]) => [k, { ...v }]),
       locks: [...this.locks],
       searched: [...this.searched.entries()],
+      stock: [...this.stock.entries()].map(([k, v]) => [k, { ...v }]),
+      board: this.board.map((n) => ({ ...n })),
+      clans: [...this.clans.values()].map((c) => structuredClone(c)),
       npcs: [...this.npcs.values()].map((n) => structuredClone(n)),
     };
   }
@@ -1293,6 +1340,9 @@ export class Game {
     for (const [k, pile] of data.ground ?? []) g.ground.set(k, Object.fromEntries(Object.entries(pile).filter(([id]) => C.items.has(id))));
     for (const k of data.locks ?? []) g.locks.add(k);
     for (const [k, t] of data.searched ?? []) g.searched.set(k, t);
+    for (const [k, v] of data.stock ?? []) g.stock.set(k, { ...v });
+    for (const n of data.board ?? []) g.board.push({ ...n });
+    for (const c of data.clans ?? []) g.clans.set(c.name, structuredClone(c));
     for (const n of data.npcs ?? []) {
       const def = C.npcs.get(n.id);
       if (g.npcs.has(n.id) && def) g.npcs.set(n.id, { ...structuredClone(n), m: n.m ? structuredClone(n.m) : n.dead ? undefined : npcMartial(def) });

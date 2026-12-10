@@ -98,6 +98,13 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   shop item; caught → a bout), search (wild herbs by tile, `FINDS`, spent per tile for a day), identify (client
   view), study (`ItemDef.book`, needs 讀書識字), heal (醫術: mends injuries, draws poison at 30+; ES2 acupuncture).
   Teachers: 說書先生 (讀書識字, sells books), 磨勒 崑崙奴 (night; 潛蹤術, 妙手).
+- Done (rules/society.ts, world generation 6): 青石鎮 gains 回春堂藥舖 (胡大夫: 醫術, medicines) and 通濟當舖
+  (當舖朝奉, `NpcDef.pawn`: pays `PAWN_RATE` 60% and resells what was pawned, `Game.stock`, up to `STOCK_MAX`);
+  a notice board on the square (`RoomText.board`; post / read, `Game.board`, `BOARD_MAX`); clans (`clan create`
+  costs `CLAN_COST`, invite / join / leave / clan say on channel "clan", leader passes on; `Game.clans`); nick, keep /
+  unkeep (not sold, not dropped with all), abandon a skill (needs its name to confirm), praise (once per player),
+  finger, gain (client view of progress since the last gain). Save fields `stock`, `board`, `clans` are optional.
+- Later: cast / conjure (法術) with 劍仙篇; ES2 mail (post office) may come with multiplayer accounts.
 - Not planned: wizard commands (content is records + git), ES2 classes (commoner / fighter; replaced by 師承).
 
 ## Architecture rules
@@ -123,7 +130,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `PlaceLayout` (seed + gen): fixed places, then scattered ones (no overlaps), then a road (ROAD_STYLE: 官道,
   bridges over water) from the starting town's nearest gate to each scattered place's `entrance`. Use
   `world.placeAt` / `world.places.findRoom|findTile|spawnSpot|respawnSpot|gateSpot`. 青石鎮 has gen-2 and gen-3
-  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter. Balance rule: race bonuses sum to the same
+  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board). Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner's wish 2026-12-10, rules decided by Claude): `C.traits` (data/traits.ts), each
   with words and an attribute bonus (+1). The first non-empty description (at creation, or the first `describe`

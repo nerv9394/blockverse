@@ -64,6 +64,8 @@ export interface NpcDef {
   buys?: boolean;
   /** Fills flasks with this drink, for this much a sip (店小二: wine). */
   fills?: { liquid: string; price: number };
+  /** A pawnshop: buys at PAWN_RATE (more than other shops) and sells again what it bought. */
+  pawn?: boolean;
   /** Keeps money for people (錢莊). */
   bank?: boolean;
   /** Groups it belongs to, for reactions shared by many NPCs (鎮民, 商人, 俠客, 師父, 五鼠, 野獸…). */

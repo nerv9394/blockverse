@@ -78,7 +78,7 @@ export function itemRules(g: Game, p: Player, a: Action): Result | undefined {
       return { ok: true, message: `你執起${got.join("、")}。` };
     }
     case "drop": {
-      const ids = a.item === "all" ? Object.keys(p.inventory) : [a.item];
+      const ids = a.item === "all" ? Object.keys(p.inventory).filter((id) => !p.keep?.includes(id)) : [a.item];
       const left: string[] = [];
       for (const id of ids) {
         const have = p.inventory[id] ?? 0;

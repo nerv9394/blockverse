@@ -27,6 +27,9 @@ export const TILES: TileDef[] = [
   { id: "wuguan",   name: "武館",   glyph: "武", color: "#fff3d6", bg: "#7a3d8f", walkable: true,  drop: null, hardness: 0 },
   { id: "teahouse", name: "茶館",   glyph: "茶", color: "#fff3d6", bg: "#3d7a5a", walkable: true,  drop: null, hardness: 0 },
   { id: "temple",   name: "城隍廟", glyph: "廟", color: "#fff3d6", bg: "#8a6a2a", walkable: true,  drop: null, hardness: 0 },
+  // 青石鎮 from world generation 6
+  { id: "herbshop", name: "藥舖",   glyph: "藥", color: "#fff3d6", bg: "#3d6a3a", walkable: true,  drop: null, hardness: 0 },
+  { id: "pawnshop", name: "當舖",   glyph: "當", color: "#fff3d6", bg: "#5a3a6a", walkable: true,  drop: null, hardness: 0 },
   // doors players build: closed blocks the way, open lets people through
   { id: "door",      name: "木門（閂住）", glyph: "扉", color: "#fff3d6", bg: "#6b4a2a", walkable: false, drop: "mumen", hardness: 2 },
   { id: "door_open", name: "木門（開咗）", glyph: "口", color: "#fff3d6", bg: "#8a6a4a", walkable: true,  drop: "mumen", hardness: 2 },

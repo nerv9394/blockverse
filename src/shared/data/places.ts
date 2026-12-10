@@ -61,6 +61,13 @@ const QINGSHI_LEGEND: PlaceDef["legend"] = {
   r: { tile: "road", room: "roadside" },
 };
 
+const QINGSHI_ROOMS_6: Record<string, RoomText> = {
+  ...QINGSHI_ROOMS,
+  square: { name: QINGSHI_ROOMS.square.name, desc: `${QINGSHI_ROOMS.square.desc}告示板上貼滿各式各樣嘅告示（read board 睇，post 貼）。`, board: true },
+  herbshop: { name: "回春堂藥舖", desc: "藥舖入面一陣陣藥香，成面牆都係細細格嘅藥櫃，櫃面擺住秤同搗藥嘅銅臼。" },
+  pawnshop: { name: "通濟當舖", desc: "高高嘅櫃枱後面坐住朝奉，枱面有個細窗口。身後架上擺滿人哋當落嘅衫褲兵器、古玩雜物。" },
+};
+
 const QINGSHI_GATES: PlaceDef["gates"] = { n: { x: 0, y: -5 }, s: { x: 0, y: 5 }, w: { x: -7, y: 0 }, e: { x: 7, y: 0 } };
 
 export const PLACES: PlaceDef[] = [
@@ -85,7 +92,7 @@ export const PLACES: PlaceDef[] = [
   },
   // 青石鎮 from world generation 3 (v0.5): 武館 (W), 茶館 (T) and 城隍廟 (M) off the side lanes.
   {
-    id: "qingshi", name: "青石鎮", kind: "town", since: 3, start: true,
+    id: "qingshi", name: "青石鎮", kind: "town", since: 3, until: 5, start: true,
     origin: { x: 0, y: 0 }, spawn: { x: 0, y: 0 }, respawn: "temple",
     rows: [
       "#######^#######",
@@ -103,6 +110,26 @@ export const PLACES: PlaceDef[] = [
     legend: QINGSHI_LEGEND, rooms: QINGSHI_ROOMS, gates: QINGSHI_GATES,
   },
 ];
+
+// 青石鎮 from world generation 6: adds 回春堂藥舖 (Y) and 通濟當舖 (P), and the 告示板 on the square.
+PLACES.push({
+  ...PLACES.find((p) => p.id === "qingshi")!, id: "qingshi-6", since: 6, until: undefined,
+  rows: [
+    "#######^#######",
+    "#hhhhh.1.hhhhh#",
+    "#hhhhI.1.Khhhh#",
+    "#hYhPh.1.hhhTh#",
+    "#.....rrr.....#",
+    "<33333rSr44444>",
+    "#.....rrr.....#",
+    "#hWhhh.2.hhhMh#",
+    "#hhhhG.2.Bhhhh#",
+    "#hhhhh.2.hhhhh#",
+    "#######v#######",
+  ],
+  legend: { ...QINGSHI_LEGEND, Y: { tile: "herbshop" }, P: { tile: "pawnshop" } },
+  rooms: QINGSHI_ROOMS_6,
+});
 
 // ---------- world generation 4: the road east, 茉花村 and 陷空島 (《三俠五義》) ----------
 

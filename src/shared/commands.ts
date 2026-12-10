@@ -17,6 +17,10 @@ export type Parsed =
   | { kind: "estimate"; target: string }
   | { kind: "reply"; text: string }
   | { kind: "identify"; item: string }
+  | { kind: "board"; id?: number }
+  | { kind: "finger"; target: string }
+  | { kind: "clan" }
+  | { kind: "gain" }
   | { kind: "tune"; channel?: string }
   | { kind: "ignore"; target?: string }
   | { kind: "time" }
@@ -137,6 +141,12 @@ export const HELP = `指令可以自由噉打，唔使空格：殺野狗、問�
   identify <物品>（鑑定）      睇清楚件嘢有咩用
   study <書> [次數]（讀）      讀書學武功，要識字；說書先生教讀書識字同賣書
   heal [人]（醫）             用醫術幫人或者自己醫傷，醫術高可以逼毒
+江湖生活：
+  read [號碼]（睇告示）        睇廣場告示板；post <標題> <內容>（貼告示）
+  clan（幫派）                 clan create <名>（開幫，五十兩）、clan invite <玩家>、clan join <名>、clan leave、clan say <說話>
+  nick <綽號>                  改綽號；finger <玩家>（查）睇人哋資料；praise <玩家>（稱讚）
+  keep / unkeep <物品>         保留住唔會賣、唔會 drop all；abandon <武功>（放棄）
+  gain（進度）                 睇上次 gain 之後得咗幾多經驗同技能
 任務：
   quest <人>（任務）        向人攞任務，或者 ask <人> about 任務；淨打 quest 睇手上嘅任務
   report（交差）            做完返去搵俾任務嗰個人交差
@@ -536,6 +546,44 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     }
     case "heal":
       return { kind: "action", action: { type: "heal", player, ...(rest && !["自己", "me", "self"].includes(rest) ? { target: rest } : {}) } };
+    case "post": {
+      const [title, ...text] = args;
+      return title && text.length ? { kind: "action", action: { type: "post", player, title, text: text.join(" ") } }
+        : { kind: "error", message: "用法：post <標題> <內容>，例如 post 求購 收靈芝，價錢好傾" };
+    }
+    case "read": {
+      const n = parseNumber(rest.replace(/^(board|告示|號)/, "").replace(/號$/, "").trim());
+      return { kind: "board", ...(n !== null ? { id: n } : {}) };
+    }
+    case "clan": {
+      const [op, ...more] = args;
+      const name = more.join(" ");
+      if (!op) return { kind: "clan" };
+      const ops: Record<string, "create" | "invite" | "join" | "leave" | "say"> = { create: "create", invite: "invite", join: "join", leave: "leave", say: "say" };
+      return ops[op] ? { kind: "action", action: { type: "clan", player, op: ops[op], ...(name ? { name } : {}) } }
+        : { kind: "error", message: "用法：clan create/invite/join/leave/say …；淨打 clan 睇幫派" };
+    }
+    case "clancreate": case "claninvite": case "clanjoin": case "clanleave": case "clansay": {
+      const op = verb.slice(4) as "create" | "invite" | "join" | "leave" | "say";
+      return { kind: "action", action: { type: "clan", player, op, ...(rest ? { name: rest } : {}) } };
+    }
+    case "nick":
+      return { kind: "action", action: { type: "nick", player, nick: rest } };
+    case "keep": case "unkeep": {
+      const item = findItem(rest);
+      return item ? { kind: "action", action: { type: "keep", player, item, on: verb === "keep" } } : { kind: "error", message: "保留咩？" };
+    }
+    case "abandon": {
+      const [w, confirm] = args;
+      const skill = w ? findSkill(w) : null;
+      return skill ? { kind: "action", action: { type: "abandon", player, skill, ...(confirm ? { confirm } : {}) } } : { kind: "error", message: "放棄邊門武功？" };
+    }
+    case "praise":
+      return rest ? { kind: "action", action: { type: "praise", player, target: rest } } : { kind: "error", message: "讚邊個？" };
+    case "finger":
+      return rest ? { kind: "finger", target: rest } : { kind: "error", message: "查邊個？" };
+    case "gain":
+      return { kind: "gain" };
     case "get": {
       // get <item|all> [n] [from <bag>] | 執饅頭 | 由布袋攞饅頭
       const m = rest.match(/^(.+?)\s*(?:from|由|從)\s*(.+)$/i);

@@ -2,7 +2,7 @@
 // rooms players build (on floor tiles) get the name, description and details they write.
 import { C } from "./content.js";
 import { hash2 } from "./noise.js";
-import { townRoom } from "./town.js";
+import { placeRoom } from "./places.js";
 
 export interface Scene {
   owner: string;            // player id
@@ -26,39 +26,12 @@ export const DIRS = {
 } as const;
 export type DirId = keyof typeof DIRS;
 
-interface RoomText { names: string[]; descs: string[]; seen: string }
+/** Text for wild rooms of one tile kind (C.roomtexts, id = tile id). `seen`: how it reads from next door. */
+export interface WildText { id: string; names: string[]; descs: string[]; seen: string }
 
-/** Original text for wild rooms. `seen` is how the tile reads from next door. */
-const WILD: Record<string, RoomText> = {
-  grass: {
-    names: ["草地", "青草坡", "曠野", "野花地"],
-    descs: [
-      "一片開闊嘅草地，風吹過時草浪一層層咁推開。",
-      "青草長到腳眼咁高，偶然有幾隻蚱蜢跳出嚟。",
-      "四周好靜，只聽到風聲同遠處嘅雀仔叫。",
-      "草叢中間開滿細細粒嘅野花，黃白相間。",
-    ],
-    seen: "草地",
-  },
-  dirt: {
-    names: ["泥地", "翻開嘅泥地"],
-    descs: ["地面俾人掘開過，泥土仲係鬆嘅。", "一塊光禿禿嘅泥地，上面有幾個腳印。"],
-    seen: "泥地",
-  },
-  sand: {
-    names: ["沙灘", "河岸"],
-    descs: ["幼細嘅沙粒喺腳底沙沙作響，水邊有啲細貝殼。", "濕潤嘅沙地，水氣撲面。"],
-    seen: "沙地",
-  },
-  floor: {
-    names: ["木地板"],
-    descs: ["一塊塊木板鋪得平平整整，睇得出係有人親手起嘅。"],
-    seen: "木地板",
-  },
-};
 
 export function seenAs(tile: string): string {
-  return WILD[tile]?.seen ?? C.tiles.get(tile)?.name ?? tile;
+  return C.roomtexts.get(tile)?.seen ?? C.tiles.get(tile)?.name ?? tile;
 }
 
 export interface RoomView {
@@ -81,9 +54,9 @@ export function describeRoom(world: RoomSource, x: number, y: number, scene: Sce
   const seed = world.seed;
   const getTile = (x: number, y: number) => world.get(x, y);
   const tile = getTile(x, y);
-  const town = world.isTown(x, y) ? townRoom(x, y, world.gen) : null;
-  const text = town ? { names: [town.name], descs: [town.desc], seen: town.name }
-    : WILD[tile] ?? { names: [C.tiles.get(tile)?.name ?? tile], descs: [""], seen: tile };
+  const town = world.isTown(x, y) ? placeRoom(x, y, world.gen) : null;
+  const text = town ? { names: [town.name], descs: [town.desc] }
+    : C.roomtexts.get(tile) ?? { names: [C.tiles.get(tile)?.name ?? tile], descs: [""] };
   const pick = (list: string[], salt: number) => list[Math.floor(hash2(seed, x, y, salt) * list.length)];
   const exits: DirId[] = [];
   const sides: string[] = [];

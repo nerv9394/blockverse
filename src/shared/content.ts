@@ -6,6 +6,12 @@ import { Registry } from "./registry.js";
 import type { GenderDef, RaceDef } from "./character.js";
 import type { SkillDef } from "./skills.js";
 import type { NpcDef } from "./npcs.js";
+import { checkPlaces, type PlaceDef } from "./places.js";
+import type { WildText } from "./rooms.js";
+import type { ShichenDef } from "./time.js";
+import { PLACES } from "./data/places.js";
+import { ROOM_TEXTS } from "./data/roomtext.js";
+import { SHICHEN } from "./data/clock.js";
 import { TILES } from "./data/tiles.js";
 import { ITEMS } from "./data/items.js";
 import { RECIPES } from "./data/recipes.js";
@@ -62,6 +68,12 @@ export const C = {
   skills: new Registry<SkillDef>("skills", SKILLS),
   npcs: new Registry<NpcDef>("npcs", NPCS),
   topics: new Registry<TopicDef>("topics", Object.entries(COMMON_TOPICS).map(([id, answer]) => ({ id, answer }))),
+  /** Hand-made places over the seed world (towns). */
+  places: new Registry<PlaceDef>("places", PLACES),
+  /** Wild room text, by tile id. */
+  roomtexts: new Registry<WildText>("roomtexts", ROOM_TEXTS),
+  /** The twelve 時辰, in order. */
+  shichen: new Registry<ShichenDef>("shichen", SHICHEN),
 };
 
 /** Every reference between records that points at nothing (empty when the content is sound). */
@@ -72,6 +84,9 @@ export function checkContent(): string[] {
   for (const t of C.tiles.list()) if (t.drop) need(C.items.has(t.drop), `tile ${t.id}: drop ${t.drop}`);
   for (const i of C.items.list()) if (i.places) need(C.tiles.has(i.places), `item ${i.id}: places ${i.places}`);
   for (const i of C.items.list()) if (i.weapon) need(!!C.skills.find((s) => !s.basic && s.weapon === i.weapon!.kind), `item ${i.id}: no skill for weapon ${i.weapon.kind}`);
+  for (const t of C.roomtexts.list()) need(C.tiles.has(t.id) && t.names.length > 0 && t.descs.length > 0, `roomtext ${t.id}`);
+  need(C.shichen.size === 12, "shichen: need exactly 12");
+  bad.push(...checkPlaces((id) => C.tiles.has(id)));
   for (const r of C.recipes.list()) {
     for (const id of Object.keys(r.inputs)) need(C.items.has(id), `recipe ${r.id}: input ${id}`);
     need(C.items.has(r.output.item), `recipe ${r.id}: output ${r.output.item}`);

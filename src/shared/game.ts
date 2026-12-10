@@ -5,9 +5,9 @@ import { World, key } from "./world.js";
 import { checkDesc, checkName, rollAttributes, type Character } from "./character.js";
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
 import { MEDITATE_MIN, canRaise, effLevel, formatMoney, meditateStep, newMartial, recover, type Martial } from "./martial.js";
-import { SHICHEN_NEWS, clockAt } from "./time.js";
+import { clockAt, shichenNews } from "./time.js";
 import { npcAnswer, npcMatches, npcTopics, type NpcDef } from "./npcs.js";
-import { townSpot } from "./town.js";
+import { findTile, gateSpot, respawnSpot, spawnSpot } from "./places.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, improve, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
 import { phrase, potCap, strike, type Fighter } from "./combat.js";
@@ -189,15 +189,15 @@ export class Game {
 
   /** Where an NPC lives in this world, or null (worlds without a town have none). */
   homeOf(n: NpcDef): { x: number; y: number } | null {
-    if (this.world.gen < 2) return null;
+    const gen = this.world.gen;
     if ("tile" in n.home) {
-      // gen-2 towns have no 武館 / 茶館 / 城隍廟: those people wait on the square instead
-      return townSpot(n.home.tile, this.world.gen) ?? townSpot("square", this.world.gen);
+      // a building this world's town lacks (gen-2 towns have no 武館 / 茶館 / 城隍廟): wait where people start
+      return findTile(n.home.tile, gen) ?? spawnSpot(gen);
     }
-    const gate = townSpot("gate", this.world.gen) && GATES[n.home.gate];
+    const gate = gateSpot(n.home.gate, gen);
     if (!gate) return null;
-    const [gx, gy, dx, dy] = gate;
-    const cx = gx + dx * n.home.dist, cy = gy + dy * n.home.dist;
+    const [dx, dy] = DELTA[n.home.gate];
+    const cx = gate.x + dx * n.home.dist, cy = gate.y + dy * n.home.dist;
     // nearest open ground in the untouched world, so the spot never depends on what players did
     for (let r = 0; r < 12; r++) {
       for (let ox = -r; ox <= r; ox++) for (let oy = -r; oy <= r; oy++) {
@@ -713,7 +713,8 @@ export class Game {
     this.time += 1;
     this.rolls = 0; // each heartbeat rolls the same dice whether ticks came one by one or merged
     const c = clockAt(this.time);
-    if (c.shichen !== clockAt(this.time - 1).shichen && SHICHEN_NEWS[c.shichen]) this.emit({ text: SHICHEN_NEWS[c.shichen]! });
+    const news = c.shichen !== clockAt(this.time - 1).shichen ? shichenNews(c.shichen) : undefined;
+    if (news) this.emit({ text: news });
     this.npcLife();
     this.combatRound();
     for (const n of this.npcs.values()) {
@@ -858,7 +859,7 @@ export class Game {
     m.money = 0;
     delete m.fight; delete m.faint; delete m.busy;
     for (const pool of [m.jing, m.qi, m.shen]) { pool.eff = pool.max; pool.cur = Math.ceil(pool.max / 2); }
-    const spot = townSpot("temple", this.world.gen) ?? this.world.findSpawn(isWalkable);
+    const spot = respawnSpot(this.world.gen) ?? this.world.findSpawn(isWalkable);
     p.x = spot.x; p.y = spot.y;
     this.emit({ to: p.id, text: "你眼前一黑，乜都唔知……\n唔知過咗幾耐，你醒返過嚟，發覺自己瞓喺一堆禾草上面。身上啲錢唔見晒，功力都好似退步咗少少。" });
     this.emit({ at: [p.x, p.y], not: [p.id], text: `${p.name}迷迷糊糊咁醒咗過嚟。` });
@@ -898,10 +899,6 @@ export class Game {
     return g;
   }
 }
-
-const GATES: Record<string, [number, number, number, number]> = {
-  n: [0, -5, 0, -1], s: [0, 5, 0, 1], w: [-7, 0, -1, 0], e: [7, 0, 1, 0],
-};
 
 /** An NPC's attributes: 15 each unless its record says otherwise. */
 export function npcAttrs(def: NpcDef): Attributes {

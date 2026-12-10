@@ -1,5 +1,5 @@
 import { fbm, hash2, seedFromText } from "./noise.js";
-import { townTile } from "./town.js";
+import { placeTile, spawnSpot } from "./places.js";
 
 /** World generation version. 1: wild only. 2: adds the starting town 青石鎮 at the centre.
  *  3: the town gains 武館, 茶館 and 城隍廟 (v0.5). */
@@ -36,12 +36,12 @@ export class World {
 
   /** The tile before any player changes. */
   base(x: number, y: number): string {
-    return (this.gen >= 2 ? townTile(x, y, this.gen) : null) ?? generateTile(this.seed, x, y);
+    return placeTile(x, y, this.gen) ?? generateTile(this.seed, x, y);
   }
 
-  /** Inside the protected starting town? */
+  /** Inside a protected hand-made place (a town)? */
   isTown(x: number, y: number): boolean {
-    return this.gen >= 2 && townTile(x, y, this.gen) !== null;
+    return placeTile(x, y, this.gen) !== null;
   }
 
   get(x: number, y: number): string {
@@ -55,7 +55,8 @@ export class World {
 
   /** Find a walkable tile near the origin to start on. */
   findSpawn(walkable: (tile: string) => boolean): { x: number; y: number } {
-    if (this.gen >= 2) return { x: 0, y: 0 };
+    const start = spawnSpot(this.gen);
+    if (start) return start;
     for (let r = 0; r < 200; r++) {
       for (let dx = -r; dx <= r; dx++) {
         for (const dy of [-r, r]) {

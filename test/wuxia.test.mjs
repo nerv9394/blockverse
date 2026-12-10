@@ -133,10 +133,10 @@ test("parser: dazuo, tuna, halt, hp, time", () => {
 });
 
 test("gen 3 town has 武館, 茶館 and 城隍廟; gen 2 towns keep their layout", async () => {
-  const { townSpot } = await import("../dist/shared/town.js");
-  assert.deepEqual(townSpot("wuguan", 3), { x: -5, y: 2 });
-  assert.deepEqual(townSpot("teahouse", 3), { x: 5, y: -2 });
-  assert.equal(townSpot("temple", 2), null);
+  const { findTile } = await import("../dist/shared/places.js");
+  assert.deepEqual(findTile("wuguan", 3), { x: -5, y: 2 });
+  assert.deepEqual(findTile("teahouse", 3), { x: 5, y: -2 });
+  assert.equal(findTile("temple", 2), null);
   assert.equal(new Game("a", 2).world.get(-5, 2), "house");
   assert.equal(new Game("a").world.get(-5, 2), "wuguan");
 });

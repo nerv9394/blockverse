@@ -8,7 +8,11 @@ export const MINUTES_PER_TICK = 5;
 /** Tick 0 is day 1, 08:00 (辰時). */
 const START_MINUTE = 8 * 60;
 
-export const SHICHEN = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"] as const;
+import { C } from "./content.js";
+
+/** One of the twelve 時辰 (C.shichen, in order from 子). */
+export interface ShichenDef { id: string; name: string; night: boolean; news?: string; sky?: string }
+
 const KE = ["初", "一", "二", "三", "四", "五", "六", "七"];
 
 export interface Clock {
@@ -29,30 +33,22 @@ export function clockAt(time: number): Clock {
     day: Math.floor((total + 60) / 1440) + 1,
     shichen,
     ke: Math.floor((shifted % 120) / 15),
-    night: shichen <= 2 || shichen >= 10, // 戌 to 寅
+    night: C.shichen.list()[shichen]?.night ?? false,
   };
 }
 
 export function formatClock(time: number): string {
   const c = clockAt(time);
   const ke = c.ke === 0 ? "初" : c.ke === 4 ? "正" : `${KE[c.ke]}刻`;
-  return `第${c.day}日 ${SHICHEN[c.shichen]}時${ke}`;
+  return `第${c.day}日 ${C.shichen.list()[c.shichen]?.name ?? ""}時${ke}`;
 }
 
-/** What players see when a new 時辰 begins (only some of them are announced). */
-export const SHICHEN_NEWS: Partial<Record<number, string>> = {
-  0: "遠處傳嚟更鼓聲，已經係子時，夜深人靜。",
-  3: "天邊泛起魚肚白，雞啼聲此起彼落，天快光喇。",
-  4: "太陽升起，街上嘅人漸漸多起嚟。",
-  6: "日頭升到正中，已經係午時。",
-  9: "夕陽西沉，天邊一片紅霞。",
-  10: "天色黑齊，家家戶戶點起油燈。",
-};
+/** The announcement when the 時辰 at this time begins, if any. */
+export function shichenNews(shichen: number): string | undefined {
+  return C.shichen.list()[shichen]?.news;
+}
 
 /** A short line about the sky for room descriptions. */
 export function skyLine(time: number): string {
-  const c = clockAt(time);
-  if (c.shichen === 3) return "天色濛濛光。";
-  if (c.shichen === 9) return "天色漸暗。";
-  return c.night ? "而家係夜晚，四周黑沉沉。" : "";
+  return C.shichen.list()[clockAt(time).shichen]?.sky ?? "";
 }

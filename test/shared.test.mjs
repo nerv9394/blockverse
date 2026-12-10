@@ -128,13 +128,12 @@ test("commands parse into actions", () => {
 });
 
 test("new worlds start in 青石鎮; town is protected; old worlds have no town", async () => {
-  const { TOWN_NAME } = await import("../dist/shared/town.js");
   const g = new Game("hello");
   const p = newPlayer(g);
   assert.deepEqual([p.x, p.y], [0, 0]);
   assert.equal(g.world.get(0, 0), "square");
-  assert.equal(describeRoom(g.world, 0, 0, undefined).title, `${TOWN_NAME}廣場`);
-  assert.equal(describeRoom(g.world, 0, -5, undefined).title, `${TOWN_NAME}北門`);
+  assert.equal(describeRoom(g.world, 0, 0, undefined).title, "青石鎮廣場");
+  assert.equal(describeRoom(g.world, 0, -5, undefined).title, "青石鎮北門");
   assert.equal(g.apply({ type: "dig", player: "p", x: -1, y: -1 }).ok, false);
   p.inventory.planks = 1;
   assert.equal(g.apply({ type: "place", player: "p", item: "planks", x: 0, y: 1 }).ok, false);

@@ -75,18 +75,19 @@ Reply to the owner in Cantonese (Traditional Chinese).
   random numbers in, e.g. the attribute `roll`).
 - Every change to game state goes through `Game.apply(action)`, with `Action` as plain JSON. That is what
   will travel over the network, and what the host validates. Views (look, score, inventory) only read state.
-- Same seed must produce the same world on every platform. Do not change `generateTile`, `noise.ts`, the town
-  layout or the wild room text pools' order without bumping the world-generation version (`CURRENT_GEN` in
+- Same seed must produce the same world on every platform. Do not change `generateTile`, `noise.ts`, a place
+  record that old generations use, or the order inside wild room text records without bumping the world-generation version (`CURRENT_GEN` in
   `world.ts`; saves store `gen`, missing = 1). Journals carry `gen` so replay uses the right generator.
 - Only tiles players changed are saved (`World.edits`); scenes are saved by tile key.
 - All content is records in registries (owner's wish, 2026-12-10: every kind of data handled the same way,
   addable and removable, nothing hard-coded). `content.ts` holds `C` = { tiles, items, recipes, races, genders,
-  skills, npcs, topics }, each a `Registry` (`registry.ts`: add / remove / get / list / find), filled from
+  skills, npcs, topics, places, roomtexts, shichen }, each a `Registry` (`registry.ts`: add / remove / get / list / find), filled from
   `src/shared/data/*.ts` (plain records). Rules read record fields and never name a record id in code (look a
   thing up by a field, e.g. the basic skill whose `weapon` matches). `checkContent()` lists broken references
   and must stay empty (tested). A world records what it needs from content in its save (e.g. NPC states), and a
-  removed record must not crash old saves (skip unknown ids). Still to move into registries: room text pools
-  (`rooms.ts`), town layouts (`town.ts`), 時辰 news (`time.ts`). Balance rule: race bonuses sum to the same
+  removed record must not crash old saves (skip unknown ids). Places (`places.ts`, `data/places.ts`) are hand-made grids
+  (towns now, sect grounds later) shown in worlds whose generation is in `since..until`; 青石鎮 has a gen-2 and a
+  gen-3 record. Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - `src/client/` is the browser UI only. It turns input into commands/Actions and prints what it reads.
 - Saves (`SaveData`) are versioned (now 4: v3 added journal, dig damage, import hashes; v4 adds `time` and

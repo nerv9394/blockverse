@@ -6,6 +6,8 @@ export interface Rec { id: string }
 
 export class Registry<T extends Rec> {
   private readonly map = new Map<string, T>();
+  /** Goes up on every add or remove, so lookups built from the records know when to rebuild. */
+  version = 0;
 
   constructor(readonly kind: string, records: readonly T[] = []) {
     for (const r of records) this.add(r);
@@ -15,12 +17,15 @@ export class Registry<T extends Rec> {
   add(record: T): this {
     if (!record || typeof record.id !== "string" || !record.id) throw new Error(`${this.kind}: record needs an id`);
     this.map.set(record.id, record);
+    this.version += 1;
     return this;
   }
 
   /** Remove a record; true if it was there. */
   remove(id: string): boolean {
-    return this.map.delete(id);
+    const had = this.map.delete(id);
+    if (had) this.version += 1;
+    return had;
   }
 
   get(id: string): T | undefined {

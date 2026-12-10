@@ -1,6 +1,7 @@
 // Character creation, modelled on ES2's login flow: race, gender (appearance only),
 // display name, eight rolled attributes, and a free-text description.
 import { hash2 } from "./noise.js";
+import { C } from "./content.js";
 
 export const ATTRS = [
   ["str", "膂力"], ["int", "學識"], ["wis", "悟性"], ["dex", "敏捷"],
@@ -17,18 +18,10 @@ export interface RaceDef {
   bonus: Partial<Attributes>;
 }
 
-export const RACES: RaceDef[] = [
-  { id: "human",  name: "人類", hint: "最常見嘅種族，冇特別優缺點，啱初學者。", bonus: {} },
-  { id: "hill",   name: "山民", hint: "世代喺山區生活，力大身壯，但較少讀書。", bonus: { str: 2, con: 1, int: -2, wis: -1 } },
-  { id: "sylvan", name: "林族", hint: "住喺深林，身手敏捷、觸覺靈敏，體格較弱。", bonus: { dex: 2, spi: 1, con: -2, str: -1 } },
-];
 
-export const GENDERS = [
-  { id: "male", name: "男性" },
-  { id: "female", name: "女性" },
-  { id: "unknown", name: "不明" },
-] as const;
-export type GenderId = (typeof GENDERS)[number]["id"];
+
+export interface GenderDef { id: string; name: string }
+export type GenderId = string;
 
 export interface Character {
   name: string;
@@ -46,7 +39,7 @@ const BANNED_NAMES = ["你", "妳", "我", "他", "她", "牠", "它"];
 
 /** Roll 13–18 for each attribute, as ES2 humans do, from a roll number the caller picks. */
 export function rollAttributes(roll: number, race: string): Attributes {
-  const bonus = RACES.find((r) => r.id === race)?.bonus ?? {};
+  const bonus = C.races.get(race)?.bonus ?? {};
   const out = {} as Attributes;
   ATTRS.forEach(([id], i) => {
     out[id] = 13 + Math.floor(hash2(roll, i, 7919) * 6) + (bonus[id] ?? 0);
@@ -72,8 +65,8 @@ export function checkDesc(desc: string): string | null {
 
 /** One-line look at a character, in the style of ES2's look command. */
 export function describeCharacter(c: Character): string {
-  const race = RACES.find((r) => r.id === c.race)?.name ?? "人類";
-  const gender = GENDERS.find((g) => g.id === c.gender)?.name ?? "不明";
+  const race = C.races.get(c.race)?.name ?? c.race;
+  const gender = C.genders.get(c.gender)?.name ?? "";
   const body = c.attrs.con >= 17 ? "身形壯健" : c.attrs.dex >= 17 ? "身手輕盈" : c.attrs.int >= 17 ? "一臉書卷氣" : "樣貌平平";
   const self = c.desc ? c.desc.trim() + "\n" : "";
   return `${self}${c.name}係一位${race}${gender}，外表睇落${body}。`;

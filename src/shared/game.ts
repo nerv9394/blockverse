@@ -1,15 +1,17 @@
 // All game rules. Every change to the game goes through apply(), as a plain-data Action,
 // so the same code can later run on a host and receive actions over the network.
-import { DUG_TILE, ITEMS, RECIPES, TILES } from "./content.js";
+import { C, DUG_TILE } from "./content.js";
 import { World, key } from "./world.js";
-import { checkDesc, checkName, rollAttributes, RACES, GENDERS, type Character } from "./character.js";
+import { checkDesc, checkName, rollAttributes, type Character } from "./character.js";
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
 import { MEDITATE_MIN, canRaise, effLevel, meditateStep, newMartial, recover, type Martial } from "./martial.js";
 import { SHICHEN_NEWS, clockAt } from "./time.js";
-import { NPCS, NPC_BY_ID, npcAnswer, npcMatches, npcTopics, type NpcDef } from "./npcs.js";
+import { npcAnswer, npcMatches, npcTopics, type NpcDef } from "./npcs.js";
 import { townSpot } from "./town.js";
-import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, SKILLS, improve, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
-import { hash2 } from "./noise.js";
+import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, improve, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
+import { hash2, seedFromText } from "./noise.js";
+import { phrase, potCap, strike, type Fighter } from "./combat.js";
+import { type Attributes } from "./character.js";
 
 export type Dir = "n" | "s" | "e" | "w";
 
@@ -41,7 +43,14 @@ export type Action =
   /** practice the special skill enabled on a basic skill. */
   | { type: "practice"; player: string; skill: string; times?: number }
   /** enable <basic> <special>; special null clears it. */
-  | { type: "enable"; player: string; basic: string; special: string | null };
+  | { type: "enable"; player: string; basic: string; special: string | null }
+  /** kill: fight to the death. fight: a friendly bout, over when one side is worn down. */
+  | { type: "kill"; player: string; target: string }
+  | { type: "fight"; player: string; target: string }
+  /** 加力: 內力 put into each blow. */
+  | { type: "jiali"; player: string; amount: number }
+  /** 運氣: spend 內力 to get 氣 back. */
+  | { type: "exert"; player: string };
 
 /** One applied action and when it happened (ms, from the client clock). */
 export interface JournalEntry { a: Action; t: number }
@@ -82,12 +91,25 @@ export function seesEvent(e: GameEvent, p: Player): boolean {
   return !e.at || (e.at[0] === p.x && e.at[1] === p.y);
 }
 
-/** A non-player character in this world. What it is comes from NPC_BY_ID[id]. */
+/** A non-player character in this world. What it is comes from C.npcs.get(id). */
 export interface NpcState {
   id: string;
   x: number;
   y: number;
+  /** Its fighting state (pools, skills); rebuilt from the record when it comes back. */
+  m?: Martial;
+  /** Ticks until it comes back, while dead. */
+  dead?: number;
 }
+
+/** Ticks a beaten fighter lies unconscious. */
+export const FAINT_TICKS = 6;
+/** Default ticks before a killed NPC comes back. */
+export const RESPAWN_TICKS = 90;
+/** 內力 spent by one 運氣. */
+export const EXERT_COST = 20;
+/** Chance to get away when walking off in the middle of a fight. */
+export const FLEE_CHANCE = 0.5;
 
 /** About one idle line per NPC every this many ticks, when someone is there to hear it. */
 const NPC_CHAT_EVERY = 25;
@@ -106,7 +128,7 @@ const ALWAYS_OK = new Set<Action["type"]>(["tick", "halt", "describe", "retire",
 export const REACH = 2;
 const DELTA: Record<Dir, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
 
-export const isWalkable = (tile: string) => TILES[tile]?.walkable ?? false;
+export const isWalkable = (tile: string) => C.tiles.get(tile)?.walkable ?? false;
 
 export interface SaveData {
   version: 1 | 2 | 3 | 4;
@@ -142,22 +164,82 @@ export class Game {
   /** Ticks since the world began. */
   time = 0;
   private events: GameEvent[] = [];
+  /** Counter for this apply's dice, so every copy rolls the same numbers. */
+  private rolls = 0;
   readonly npcs = new Map<string, NpcState>();
 
   constructor(seedText: string, gen?: number) {
     this.world = new World(seedText, gen);
-    for (const n of NPCS) {
-      // gen-2 towns have no 武館 / 茶館 / 城隍廟: those people wait on the square instead
-      const at = townSpot(n.home.tile, this.world.gen) ?? townSpot("square", this.world.gen);
-      if (at) this.npcs.set(n.id, { id: n.id, x: at.x, y: at.y });
+    for (const n of C.npcs.list()) {
+      const at = this.homeOf(n);
+      if (at) this.npcs.set(n.id, { id: n.id, x: at.x, y: at.y, m: npcMartial(n) });
     }
   }
 
-  /** NPCs standing on a tile, with their definitions. */
+  /** Where an NPC lives in this world, or null (worlds without a town have none). */
+  homeOf(n: NpcDef): { x: number; y: number } | null {
+    if (this.world.gen < 2) return null;
+    if ("tile" in n.home) {
+      // gen-2 towns have no 武館 / 茶館 / 城隍廟: those people wait on the square instead
+      return townSpot(n.home.tile, this.world.gen) ?? townSpot("square", this.world.gen);
+    }
+    const gate = townSpot("gate", this.world.gen) && GATES[n.home.gate];
+    if (!gate) return null;
+    const [gx, gy, dx, dy] = gate;
+    const cx = gx + dx * n.home.dist, cy = gy + dy * n.home.dist;
+    // nearest open ground in the untouched world, so the spot never depends on what players did
+    for (let r = 0; r < 12; r++) {
+      for (let ox = -r; ox <= r; ox++) for (let oy = -r; oy <= r; oy++) {
+        if (Math.max(Math.abs(ox), Math.abs(oy)) !== r) continue;
+        const x = cx + ox, y = cy + oy;
+        if (!this.world.isTown(x, y) && isWalkable(this.world.base(x, y))) return { x, y };
+      }
+    }
+    return null;
+  }
+
+  /** Living NPCs standing on a tile, with their records. */
   npcsAt(x: number, y: number): { s: NpcState; def: NpcDef }[] {
     const out: { s: NpcState; def: NpcDef }[] = [];
-    for (const s of this.npcs.values()) if (s.x === x && s.y === y) out.push({ s, def: NPC_BY_ID[s.id] });
+    for (const s of this.npcs.values()) {
+      const def = C.npcs.get(s.id);
+      if (def && !s.dead && s.x === x && s.y === y) out.push({ s, def });
+    }
     return out;
+  }
+
+  /** A player or a living NPC, as a fighter. */
+  fighter(id: string): Fighter | undefined {
+    const p = this.players.get(id);
+    if (p) {
+      if (!p.character || !p.martial) return undefined;
+      const w = p.martial.wield ? C.items.get(p.martial.wield) : undefined;
+      const armor = p.martial.wear ? C.items.get(p.martial.wear)?.armor ?? 0 : 0;
+      return {
+        id, name: p.name, x: p.x, y: p.y, m: p.martial, attrs: p.character.attrs, armor, player: true,
+        weapon: w?.weapon ? { name: w.name, kind: w.weapon.kind, damage: w.weapon.damage } : undefined,
+      };
+    }
+    const s = this.npcs.get(id);
+    const def = s && C.npcs.get(s.id);
+    if (!s || !def || s.dead) return undefined;
+    s.m ??= npcMartial(def);
+    return { id, name: def.name, x: s.x, y: s.y, m: s.m, attrs: npcAttrs(def), armor: 0, weapon: def.weapon, moves: def.moves, defend: def.defend, player: false };
+  }
+
+  /** Someone to fight on p's tile: an NPC by name, or another player by name. */
+  private findTarget(p: Player, word: string): Fighter | undefined {
+    const n = this.findNpc(p, word);
+    if (n) return this.fighter(n.s.id);
+    const w = word.trim();
+    for (const o of this.players.values()) {
+      if (o.id !== p.id && o.character && o.x === p.x && o.y === p.y && (o.character.name === w || o.id === w)) return this.fighter(o.id);
+    }
+    return undefined;
+  }
+
+  private rand(): number {
+    return hash2(this.world.seed, this.time, this.rolls++, 7001);
   }
 
   /** The NPC called `word` on p's tile. */
@@ -182,6 +264,7 @@ export class Game {
   /** Apply an action; successful ones are added to the journal with time `t`. */
   apply(a: Action, t = 0): Result {
     this.events = [];
+    this.rolls = 0;
     const r = this.rules(a);
     if (r.ok) {
       const last = this.journal[this.journal.length - 1];
@@ -226,7 +309,7 @@ export class Game {
         p.name = a.character.name;
         p.inventory = {};
         for (const [id, n] of Object.entries(a.inventory)) {
-          if (ITEMS[id] && n > 0) p.inventory[id] = Math.min(IMPORT_CAP, Math.floor(n));
+          if (C.items.get(id) && n > 0) p.inventory[id] = Math.min(IMPORT_CAP, Math.floor(n));
         }
         p.martial = a.martial ? structuredClone(a.martial) : newMartial(p.character.attrs);
         const mm = p.martial;
@@ -239,8 +322,8 @@ export class Game {
         if (p.character) return { ok: false, message: "角色已經建立咗" };
         const err = checkName(a.name) ?? (a.desc ? checkDesc(a.desc) : null);
         if (err) return { ok: false, message: err };
-        if (!RACES.some((r) => r.id === a.race)) return { ok: false, message: "冇呢個種族" };
-        const gender = GENDERS.find((g) => g.id === a.gender);
+        if (!C.races.has(a.race)) return { ok: false, message: "冇呢個種族" };
+        const gender = C.genders.get(a.gender);
         if (!gender) return { ok: false, message: "冇呢個性別" };
         for (const other of this.players.values()) {
           if (other.character?.name === a.name.trim()) return { ok: false, message: "呢個名已經有人用" };
@@ -287,6 +370,14 @@ export class Game {
           this.room(p, `${p.name}停止${what}，企返起身。`);
           return { ok: true, message: `你停止${what}，未化完嘅都散咗。` };
         }
+        if (mm.fight) {
+          const foe = this.fighter(mm.fight.target);
+          if (mm.fight.kill && foe?.m.fight?.target === p.id && foe.m.fight.kill) return { ok: false, message: `${foe.name}要取你性命，點會俾你話停就停！` };
+          delete mm.fight;
+          if (foe?.m.fight?.target === p.id) delete foe.m.fight;
+          this.room(p, `${p.name}向後一跳，跳出戰圈。`);
+          return { ok: true, message: "你向後一跳，跳出戰圈。" };
+        }
         return { ok: false, message: "你而家冇做緊咩。" };
       }
       case "apprentice": {
@@ -296,7 +387,7 @@ export class Game {
         const ap = n.def.master;
         if (!ap) return { ok: false, message: `${n.def.name}唔收徒弟。` };
         if (mm.master === n.def.id) return { ok: false, message: `你已經係${n.def.name}嘅徒弟喇。` };
-        if (mm.master) return { ok: false, message: `你已經拜咗${NPC_BY_ID[mm.master]?.name ?? "人"}為師，做人唔可以見異思遷。` };
+        if (mm.master) return { ok: false, message: `你已經拜咗${C.npcs.get(mm.master)?.name ?? "人"}為師，做人唔可以見異思遷。` };
         if (ap.needAttr && p.character!.attrs[ap.needAttr.attr] < ap.needAttr.min) return { ok: false, message: ap.needAttr.refuse };
         if (ap.needExp && mm.exp < ap.needExp.min) return { ok: false, message: ap.needExp.refuse };
         mm.master = n.def.id;
@@ -307,7 +398,7 @@ export class Game {
         const mm = m!;
         const n = this.findNpc(p, a.target);
         if (!n) return { ok: false, message: "呢度冇呢個人。" };
-        const sk = SKILLS[a.skill];
+        const sk = C.skills.get(a.skill);
         if (!sk) return { ok: false, message: "冇呢門武功。" };
         const teacherLv = n.def.skills?.[a.skill] ?? 0;
         const disciple = mm.master === n.def.id;
@@ -377,11 +468,47 @@ export class Game {
           delete mm.enabled[a.basic];
           return { ok: true, message: `你唔再用特殊武功做${skillName(a.basic)}。` };
         }
-        const sp = SKILLS[a.special];
+        const sp = C.skills.get(a.special);
         if (!sp?.basic?.includes(a.basic)) return { ok: false, message: `${sp?.name ?? "呢門武功"}唔可以當${skillName(a.basic)}用。` };
         if (!mm.skills[a.special]?.lv) return { ok: false, message: `你未學識${sp.name}。` };
         mm.enabled[a.basic] = a.special;
         return { ok: true, message: `你決定用${sp.name}做${skillName(a.basic)}。` };
+      }
+      case "kill": case "fight": {
+        const mm = m!;
+        const foe = this.findTarget(p, a.target);
+        if (!foe) return { ok: false, message: "呢度冇呢個人。" };
+        const def = foe.player ? undefined : C.npcs.get(foe.id);
+        if (foe.m.faint && a.type === "fight") return { ok: false, message: `${foe.name}已經暈咗。` };
+        if (a.type === "fight" && def?.beast) return { ok: false, message: `${foe.name}聽唔明咩叫比試，要打就要 kill。` };
+        const kill = a.type === "kill";
+        mm.fight = { target: foe.id, kill };
+        if (mm.busy) delete mm.busy;
+        if (!foe.m.fight) foe.m.fight = { target: p.id, kill };
+        else if (kill && foe.m.fight.target === p.id) foe.m.fight.kill = true;
+        if (foe.m.busy) { delete foe.m.busy; this.emit({ to: foe.id, text: "你被打斷，唯有停止運功！" }); }
+        const line = kill ? `$N大喝一聲：「納命嚟！」向$n撲過去！` : `$N向$n拱一拱手：「請指教！」`;
+        this.fightText(this.fighter(p.id)!, foe, line);
+        return { ok: true };
+      }
+      case "jiali": {
+        const mm = m!;
+        const max = Math.floor(effLevel(mm, "force") / 2);
+        const n = Math.floor(a.amount);
+        if (!(n >= 0)) return { ok: false, message: "用法：jiali <數>，0 係唔加力。" };
+        if (n > max) return { ok: false, message: max ? `你嘅內功最多只可以加力 ${max}。` : "你嘅內功未夠火候，加唔到力。" };
+        mm.jiali = n;
+        return { ok: true, message: n ? `你決定每招加 ${n} 點內力。` : "你唔再加力。" };
+      }
+      case "exert": {
+        const mm = m!;
+        if (effLevel(mm, "force") < 1) return { ok: false, message: "你未學過內功。" };
+        if (mm.neili < EXERT_COST) return { ok: false, message: "你嘅內力唔夠。" };
+        if (mm.qi.cur >= mm.qi.eff) return { ok: false, message: "你而家唔使運氣調息。" };
+        mm.neili -= EXERT_COST;
+        mm.qi.cur = Math.min(mm.qi.eff, mm.qi.cur + EXERT_COST + effLevel(mm, "force"));
+        this.room(p, `${p.name}深深吸一口氣，臉色好返啲。`);
+        return { ok: true, message: "你運起內功，深深吸一口氣，精神好返啲。" };
       }
       case "describe": {
         const err = checkDesc(a.text);
@@ -420,6 +547,13 @@ export class Game {
         if (!isWalkable(this.world.get(nx, ny))) return { ok: false };
         // in the wild people block each other; town rooms hold any number
         if (!this.world.isTown(nx, ny) && this.playerAt(nx, ny)) return { ok: false };
+        const foes = this.foesOf(p.id);
+        if (foes.length) {
+          if (this.rand() >= FLEE_CHANCE) return { ok: false, message: `你想走，但係俾${foes[0].name}攔住咗！` };
+          for (const f of foes) delete f.m.fight;
+          delete m!.fight;
+          this.room(p, `${p.name}見勢色唔對，轉身就走！`);
+        }
         p.x = nx; p.y = ny;
         for (const n of this.npcsAt(nx, ny)) if (n.def.greet) this.emit({ to: p.id, text: say(n.def, n.def.greet) });
         return { ok: true };
@@ -427,6 +561,7 @@ export class Game {
       case "ask": {
         const n = this.findNpc(p, a.target);
         if (!n) return { ok: false, message: "呢度冇呢個人。" };
+        if (n.def.beast) return { ok: false, message: `${n.def.name}望住你，當然乜都冇講。` };
         const topic = a.topic.trim().slice(0, 20);
         if (!topic) return { ok: true, message: `${say(n.def, "「你想問啲咩？」")}\n（可以問：${npcTopics(n.def).join("、")}）` };
         const reply = say(n.def, npcAnswer(n.def, topic) ?? "「呢件事……我唔係好清楚。」");
@@ -436,7 +571,7 @@ export class Game {
       case "dig": {
         if (!inReach(p, a.x, a.y)) return { ok: false, message: "太遠" };
         if (this.world.isTown(a.x, a.y)) return { ok: false, message: "鎮上唔可以亂掘。" };
-        const tile = TILES[this.world.get(a.x, a.y)];
+        const tile = C.tiles.get(this.world.get(a.x, a.y));
         if (!tile || !tile.drop) return { ok: false, message: `${tile?.name ?? "呢格"}掘唔到` };
         const k = key(a.x, a.y);
         const hits = (this.damage.get(k) ?? 0) + 1;
@@ -449,12 +584,12 @@ export class Game {
         this.world.set(a.x, a.y, DUG_TILE);
         this.scenes.delete(k);
         p.inventory[tile.drop] = (p.inventory[tile.drop] ?? 0) + 1;
-        return { ok: true, message: `+1 ${ITEMS[tile.drop]?.name ?? tile.drop}` };
+        return { ok: true, message: `+1 ${C.items.get(tile.drop)?.name ?? tile.drop}` };
       }
       case "place": {
         if (!inReach(p, a.x, a.y)) return { ok: false, message: "太遠" };
         if (this.world.isTown(a.x, a.y)) return { ok: false, message: "鎮上唔可以亂起嘢。" };
-        const item = ITEMS[a.item];
+        const item = C.items.get(a.item);
         if (!item?.places) return { ok: false, message: "呢樣放唔到" };
         if ((p.inventory[a.item] ?? 0) < 1) return { ok: false, message: "唔夠材料" };
         const here = this.world.get(a.x, a.y);
@@ -466,14 +601,14 @@ export class Game {
         return { ok: true };
       }
       case "craft": {
-        const r = RECIPES.find((x) => x.id === a.recipe);
+        const r = C.recipes.find((x) => x.id === a.recipe);
         if (!r) return { ok: false, message: "冇呢個配方" };
         for (const [item, n] of Object.entries(r.inputs)) {
           if ((p.inventory[item] ?? 0) < n) return { ok: false, message: "唔夠材料" };
         }
         for (const [item, n] of Object.entries(r.inputs)) take(p, item, n);
         p.inventory[r.output.item] = (p.inventory[r.output.item] ?? 0) + r.output.count;
-        return { ok: true, message: `+${r.output.count} ${ITEMS[r.output.item]?.name}` };
+        return { ok: true, message: `+${r.output.count} ${C.items.get(r.output.item)?.name}` };
       }
     }
   }
@@ -481,13 +616,15 @@ export class Game {
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */
   private heartbeat(): void {
     this.time += 1;
+    this.rolls = 0; // each heartbeat rolls the same dice whether ticks came one by one or merged
     const c = clockAt(this.time);
     if (c.shichen !== clockAt(this.time - 1).shichen && SHICHEN_NEWS[c.shichen]) this.emit({ text: SHICHEN_NEWS[c.shichen]! });
-    let i = 0;
+    this.npcLife();
+    this.combatRound();
     for (const n of this.npcs.values()) {
-      i += 1;
-      const def = NPC_BY_ID[n.id];
-      if (!def.chat?.length || hash2(this.world.seed, this.time, i, 31) * NPC_CHAT_EVERY >= 1) continue;
+      const i = seedFromText(n.id);
+      const def = C.npcs.get(n.id);
+      if (n.dead || !def?.chat?.length || n.m?.fight || n.m?.faint || hash2(this.world.seed, this.time, i, 31) * NPC_CHAT_EVERY >= 1) continue;
       if (![...this.players.values()].some((p) => p.character && p.x === n.x && p.y === n.y)) continue;
       this.emit({ at: [n.x, n.y], text: def.chat[Math.floor(hash2(this.world.seed, this.time, i, 32) * def.chat.length)] });
     }
@@ -509,6 +646,129 @@ export class Game {
     }
   }
 
+  /** Everyone fighting p. */
+  private foesOf(id: string): Fighter[] {
+    const out: Fighter[] = [];
+    for (const x of [...this.players.keys(), ...this.npcs.keys()]) {
+      const f = x !== id ? this.fighter(x) : undefined;
+      if (f?.m.fight?.target === id) out.push(f);
+    }
+    return out;
+  }
+
+  /** Show a combat line ($N a, $n d) to both sides and to the room. */
+  private fightText(a: Fighter, d: Fighter, text: string): void {
+    if (a.player) this.emit({ to: a.id, text: phrase(text, a, d, a.id) });
+    if (d.player) this.emit({ to: d.id, text: phrase(text, a, d, d.id) });
+    this.emit({ at: [d.x, d.y], not: [a.id, d.id], text: phrase(text, a, d) });
+  }
+
+  /** NPCs: recover, come back after death, and the aggressive ones start fights. */
+  private npcLife(): void {
+    for (const s of this.npcs.values()) {
+      const def = C.npcs.get(s.id);
+      if (!def) continue;
+      if (s.dead) {
+        if (--s.dead > 0) continue;
+        delete s.dead;
+        const home = this.homeOf(def);
+        if (home) { s.x = home.x; s.y = home.y; }
+        s.m = npcMartial(def);
+        this.emit({ at: [s.x, s.y], text: `${def.name}${def.beast ? "由草叢入面鑽咗出嚟。" : "行咗過嚟。"}` });
+        continue;
+      }
+      const m = (s.m ??= npcMartial(def));
+      recover(m, npcAttrs(def), this.time);
+      if (!def.aggressive || m.fight || m.faint) continue;
+      const prey = [...this.players.values()].find((p) => p.character && p.martial && !p.martial.faint && p.x === s.x && p.y === s.y);
+      if (prey) {
+        m.fight = { target: prey.id, kill: true };
+        const pm = prey.martial!;
+        if (pm.busy) delete pm.busy;
+        pm.fight ??= { target: s.id, kill: true };
+        this.fightText(this.fighter(s.id)!, this.fighter(prey.id)!, "$N雙眼一紅，向$n撲過嚟！");
+      }
+    }
+  }
+
+  /** One round: everyone in a fight strikes once, in a fixed order (players, then NPCs). */
+  private combatRound(): void {
+    const ids = [...this.players.keys(), ...this.npcs.keys()];
+    for (const id of ids) {
+      const f = this.fighter(id);
+      if (!f?.m.faint) continue;
+      if (--f.m.faint <= 0) {
+        delete f.m.faint;
+        f.m.qi.cur = Math.max(f.m.qi.cur, 1);
+        if (f.player) this.emit({ to: f.id, text: "你慢慢醒返過嚟，周身骨痛。" });
+        this.emit({ at: [f.x, f.y], not: [f.id], text: `${f.name}慢慢醒返過嚟。` });
+      }
+    }
+    for (const id of ids) {
+      const a = this.fighter(id);
+      if (!a?.m.fight || a.m.faint) continue;
+      const d = this.fighter(a.m.fight.target);
+      if (!d || d.x !== a.x || d.y !== a.y) { delete a.m.fight; continue; }
+      const kill = a.m.fight.kill;
+      if (d.m.faint) {
+        if (kill) this.die(d, a);
+        else { delete a.m.fight; if (d.m.fight?.target === a.id) delete d.m.fight; }
+        continue;
+      }
+      if (!d.m.fight) d.m.fight = { target: a.id, kill };
+      const blow = strike(a, d, () => this.rand());
+      this.fightText(a, d, blow.text);
+      if (!blow.hit) continue;
+      if (!kill && d.m.qi.cur < d.m.qi.max / 2) {
+        delete a.m.fight;
+        if (d.m.fight?.target === a.id) delete d.m.fight;
+        this.fightText(a, d, "$n向後一跳，拱手話：「佩服佩服，係我輸咗。」");
+      } else if (d.m.qi.eff <= 0) this.die(d, a);
+      else if (d.m.qi.cur <= 0) {
+        d.m.qi.cur = 0;
+        d.m.faint = FAINT_TICKS;
+        delete d.m.fight;
+        this.fightText(a, d, "$n腳下一軟，倒喺地上，暈咗過去。");
+      }
+    }
+  }
+
+  /** d is killed by a. */
+  private die(d: Fighter, a: Fighter): void {
+    this.fightText(a, d, "$n慘叫一聲，倒喺地上，抽搐咗幾下就冇咗聲氣。");
+    for (const id of [...this.players.keys(), ...this.npcs.keys()]) {
+      const f = this.fighter(id);
+      if (f?.m.fight?.target === d.id) delete f.m.fight;
+    }
+    if (a.player && !d.player) {
+      const def = C.npcs.get(d.id)!;
+      const r = def.reward;
+      if (r && a.m.exp <= d.m.exp * 5 + 100) {
+        a.m.exp += r.exp;
+        a.m.pot = Math.min(potCap(a.m), a.m.pot + r.exp);
+        this.emit({ to: a.id, text: `你得到 ${r.exp} 點經驗同潛能。` });
+      }
+      if (r?.money) { a.m.money += r.money; this.emit({ to: a.id, text: `你喺${def.name}身上搵到一啲錢。` }); }
+      if (a.m.master === d.id) { delete a.m.master; this.emit({ to: a.id, text: "你親手殺咗自己師父，從此俾逐出師門！" }); }
+    }
+    if (!d.player) {
+      const s = this.npcs.get(d.id)!;
+      s.dead = C.npcs.get(d.id)?.respawn ?? RESPAWN_TICKS;
+      delete s.m;
+      return;
+    }
+    const p = this.players.get(d.id)!;
+    const m = p.martial!;
+    m.exp -= Math.floor(m.exp / 50);
+    m.money = 0;
+    delete m.fight; delete m.faint; delete m.busy;
+    for (const pool of [m.jing, m.qi, m.shen]) { pool.eff = pool.max; pool.cur = Math.ceil(pool.max / 2); }
+    const spot = townSpot("temple", this.world.gen) ?? this.world.findSpawn(isWalkable);
+    p.x = spot.x; p.y = spot.y;
+    this.emit({ to: p.id, text: "你眼前一黑，乜都唔知……\n唔知過咗幾耐，你醒返過嚟，發覺自己瞓喺一堆禾草上面。身上啲錢唔見晒，功力都好似退步咗少少。" });
+    this.emit({ at: [p.x, p.y], not: [p.id], text: `${p.name}迷迷糊糊咁醒咗過嚟。` });
+  }
+
   save(): SaveData {
     return {
       version: SAVE_VERSION,
@@ -527,18 +787,49 @@ export class Game {
 
   static load(data: SaveData): Game {
     const g = new Game(data.seed, data.gen ?? 1);
-    for (const [k, t] of data.edits) if (TILES[t]) g.world.edits.set(k, t);
+    for (const [k, t] of data.edits) if (C.tiles.get(t)) g.world.edits.set(k, t);
     for (const p of data.players) g.players.set(p.id, structuredClone(p));
     for (const [k, sc] of data.scenes ?? []) g.scenes.set(k, structuredClone(sc));
     for (const e of data.journal ?? []) g.journal.push(structuredClone(e));
     for (const [k, n] of data.damage ?? []) g.damage.set(k, n);
     for (const h of data.imports ?? []) g.imports.add(h);
     g.time = data.time ?? 0;
-    for (const n of data.npcs ?? []) if (g.npcs.has(n.id)) g.npcs.set(n.id, structuredClone(n));
+    for (const n of data.npcs ?? []) {
+      const def = C.npcs.get(n.id);
+      if (g.npcs.has(n.id) && def) g.npcs.set(n.id, { ...structuredClone(n), m: n.m ? structuredClone(n.m) : n.dead ? undefined : npcMartial(def) });
+    }
     // characters made before v0.5 get 武者 stats now
     for (const p of g.players.values()) if (p.character && !p.martial) p.martial = newMartial(p.character.attrs);
     return g;
   }
+}
+
+const GATES: Record<string, [number, number, number, number]> = {
+  n: [0, -5, 0, -1], s: [0, 5, 0, 1], w: [-7, 0, -1, 0], e: [7, 0, 1, 0],
+};
+
+/** An NPC's attributes: 15 each unless its record says otherwise. */
+export function npcAttrs(def: NpcDef): Attributes {
+  return { str: 15, int: 15, wis: 15, dex: 15, con: 15, spi: 15, cor: 15, cps: 15, ...def.attrs };
+}
+
+/** A fresh fighting state for an NPC, from its record. */
+export function npcMartial(def: NpcDef): Martial {
+  const attrs = npcAttrs(def);
+  const m = newMartial(attrs);
+  m.exp = def.exp ?? 0;
+  m.pot = 0;
+  m.money = 0;
+  for (const [id, lv] of Object.entries(def.skills ?? {})) m.skills[id] = { lv, pts: 0 };
+  m.enabled = { ...def.enabled };
+  const bonus = Math.floor(Math.sqrt(m.exp));
+  const set = (p: Martial["qi"], max: number) => { p.max = p.eff = p.cur = max; };
+  set(m.qi, def.qi ?? m.qi.max + bonus);
+  set(m.jing, m.jing.max + Math.floor(bonus / 2));
+  set(m.shen, m.shen.max + Math.floor(bonus / 2));
+  m.maxNeili = m.neili = effLevel(m, "force") * 10;
+  m.jiali = Math.floor(effLevel(m, "force") / 4);
+  return m;
 }
 
 /** An NPC line: speech (starting with 「) gets "X話：", an action is shown as is. */

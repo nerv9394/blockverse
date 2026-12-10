@@ -45,6 +45,11 @@ Reply to the owner in Cantonese (Traditional Chinese).
    the square. Skills (`skills.ts`): basic skills, special skills enabled on them (effective = special + basic/2),
    `learn` (精 + 1 潛能 a lesson, up to the teacher's level and the experience cap), `practice` (氣 + 精; the
    special cannot pass its basic), `apprentice` (one master; 展昭 / 歐陽春 / 虬髯客), 王教頭 teaches basics to all.
+   Combat (`combat.ts`): `kill` / `fight`, one blow per fighter per heartbeat (attack power vs dodge, then parry
+   at half weight, then damage; 加力, 運氣), experience and 潛能 from hits and kills, faint then death (lose 2%
+   exp and carried money, wake in the 城隍廟), NPCs come back after `respawn` ticks. Wild 《山海經》 beasts
+   and a bandit live outside the gates (`home: { gate, dist }`). Dice reset each heartbeat (`rolls`), so merged
+   ticks replay the same.
 2b. v0.4 Starting town 青石鎮 (`town.ts`, world generation 2, protected, spawn on the square; gen-1 worlds keep
    no town), `retire` to abandon a character, compass pad / map-tap / arrow-key walking. (done)
 3. XKX core: 精/氣/神 and 內力, 打坐/吐納, combat, death/recovery.
@@ -72,8 +77,15 @@ Reply to the owner in Cantonese (Traditional Chinese).
   layout or the wild room text pools' order without bumping the world-generation version (`CURRENT_GEN` in
   `world.ts`; saves store `gen`, missing = 1). Journals carry `gen` so replay uses the right generator.
 - Only tiles players changed are saved (`World.edits`); scenes are saved by tile key.
-- Content is data (`content.ts`, `character.ts` races, `rooms.ts` text pools). Balance rule: race bonuses
-  sum to the same total; anything a player can author must be checked by the shared rules.
+- All content is records in registries (owner's wish, 2026-12-10: every kind of data handled the same way,
+  addable and removable, nothing hard-coded). `content.ts` holds `C` = { tiles, items, recipes, races, genders,
+  skills, npcs, topics }, each a `Registry` (`registry.ts`: add / remove / get / list / find), filled from
+  `src/shared/data/*.ts` (plain records). Rules read record fields and never name a record id in code (look a
+  thing up by a field, e.g. the basic skill whose `weapon` matches). `checkContent()` lists broken references
+  and must stay empty (tested). A world records what it needs from content in its save (e.g. NPC states), and a
+  removed record must not crash old saves (skip unknown ids). Still to move into registries: room text pools
+  (`rooms.ts`), town layouts (`town.ts`), 時辰 news (`time.ts`). Balance rule: race bonuses sum to the same
+  total; anything a player can author must be checked by the shared rules.
 - `src/client/` is the browser UI only. It turns input into commands/Actions and prints what it reads.
 - Saves (`SaveData`) are versioned (now 4: v3 added journal, dig damage, import hashes; v4 adds `time` and
   `Player.martial`); old saves must keep loading (`client/storage.ts` accepts 1..SAVE_VERSION).

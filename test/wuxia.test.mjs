@@ -266,3 +266,167 @@ test("parser: learn, practice, enable, skills, apprentice", () => {
   assert.equal(parse("sk 展昭", "p", at).target, "展昭");
   assert.equal(parse("拜師 展昭", "p", at).action.type, "apprentice");
 });
+
+// ---------- content registry ----------
+
+test("all content lives in registries: records can be added and removed, and references are checked", async () => {
+  const { C, checkContent } = await import("../dist/shared/content.js");
+  assert.deepEqual(checkContent(), []);
+  for (const kind of ["tiles", "items", "recipes", "races", "genders", "skills", "npcs", "topics"]) assert.ok(C[kind].size > 0, kind);
+  // a new item and recipe work at once, without code changes
+  C.items.add({ id: "rope", name: "麻繩", places: null });
+  C.recipes.add({ id: "rope", inputs: { wood: 1 }, output: { item: "rope", count: 2 } });
+  const g = new Game("jianghu");
+  const p = hero(g);
+  p.inventory.wood = 1;
+  assert.equal(parse("craft 麻繩", "p", p).action.recipe, "rope");
+  assert.equal(g.apply({ type: "craft", player: "p", recipe: "rope" }).ok, true);
+  assert.equal(p.inventory.rope, 2);
+  // a broken reference is reported
+  C.recipes.add({ id: "bad", inputs: { nothing: 1 }, output: { item: "rope", count: 1 } });
+  assert.deepEqual(checkContent(), ["recipe bad: input nothing"]);
+  C.recipes.remove("bad"); C.recipes.remove("rope"); C.items.remove("rope");
+  assert.deepEqual(checkContent(), []);
+  // an NPC record removed: worlds made afterwards do not have it
+  const dog = C.npcs.get("yegou");
+  C.npcs.remove("yegou");
+  assert.equal(new Game("jianghu").npcs.has("yegou"), false);
+  C.npcs.add(dog);
+  assert.equal(new Game("jianghu").npcs.has("yegou"), true);
+});
+
+// ---------- combat ----------
+
+function nextTo(g, p, npcId) {
+  const s = g.npcs.get(npcId);
+  p.x = s.x; p.y = s.y;
+  return s;
+}
+
+test("wild beasts live outside the gates on open ground", () => {
+  const g = new Game("jianghu");
+  for (const id of ["yegou", "xingxing", "lushu", "huahuai", "shanzei"]) {
+    const s = g.npcs.get(id);
+    assert.ok(s, id);
+    assert.equal(g.world.isTown(s.x, s.y), false, id);
+    assert.equal(g.world.base(s.x, s.y) === "water", false, id);
+  }
+});
+
+test("kill a wild dog: rounds on the heartbeat, experience, 潛能 and skills grow; it comes back later", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  const m = p.martial;
+  const dog = nextTo(g, p, "yegou");
+  assert.equal(g.apply({ type: "fight", player: "p", target: "野狗" }).ok, false, "beasts do not spar");
+  assert.equal(g.apply({ type: "ask", player: "p", target: "野狗", topic: "name" }).ok, false);
+  assert.equal(g.apply({ type: "kill", player: "p", target: "dog" }).ok, true);
+  assert.equal(g.npcs.get("yegou").m.fight.target, "p", "it fights back");
+  let texts = [];
+  for (let i = 0; i < 200 && !dog.dead; i++) {
+    m.qi.cur = m.qi.max; m.qi.eff = m.qi.max; // keep the hero standing for the test
+    for (const e of g.apply({ type: "tick", player: "p" }).events ?? []) if (e.to === "p") texts.push(e.text);
+  }
+  assert.ok(dog.dead > 0, "the dog died");
+  assert.ok(m.exp >= 10, `exp ${m.exp}`);
+  assert.ok(m.pot > 100);
+  assert.ok(m.skills.unarmed?.pts > 0 || m.skills.unarmed?.lv > 0, "fighting trains the attack skill");
+  assert.ok(texts.some((t) => t.startsWith("你")), "the player reads 你");
+  assert.ok(texts.some((t) => t.includes("經驗")));
+  assert.equal(m.fight, undefined);
+  assert.equal(g.npcsAt(dog.x, dog.y).some((n) => n.s.id === "yegou"), false, "dead NPCs are not there");
+  for (let i = 0; i < 45; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal(dog.dead, undefined, "back again");
+  assert.ok(dog.m.qi.cur > 0);
+});
+
+test("a friendly bout ends when one side is worn down; nobody dies", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  p.x = -5; p.y = 2; // 武館
+  assert.equal(g.apply({ type: "fight", player: "p", target: "王教頭" }).ok, true);
+  for (let i = 0; i < 200 && p.martial.fight; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal(p.martial.fight, undefined);
+  assert.ok(p.martial.qi.cur > 0);
+  assert.ok(p.martial.qi.cur < p.martial.qi.max / 2 + 1, "the hero lost");
+  assert.equal(g.npcs.get("wangjiaotou").dead, undefined);
+});
+
+test("aggressive beasts attack; losing to them knocks you out, then kills you: you wake in the 城隍廟 poorer", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  p.martial.exp = 1000; p.martial.money = 500;
+  nextTo(g, p, "huahuai");
+  let fainted = false;
+  for (let i = 0; i < 400 && p.x !== 5; i++) {
+    g.apply({ type: "tick", player: "p" });
+    if (p.martial.faint) fainted = true;
+  }
+  assert.ok(fainted, "knocked out first");
+  assert.deepEqual([p.x, p.y], [5, 2], "woke in the 城隍廟");
+  assert.equal(p.martial.exp, 980);
+  assert.equal(p.martial.money, 0);
+  assert.equal(p.martial.fight, undefined);
+  assert.equal(g.npcs.get("huahuai").m.fight, undefined);
+});
+
+test("walking off may fail in a fight; halt cannot stop someone who wants you dead", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  nextTo(g, p, "shanzei");
+  g.apply({ type: "tick", player: "p" });
+  assert.equal(p.martial.fight?.target, "shanzei", "the bandit attacked");
+  assert.equal(g.apply({ type: "halt", player: "p" }).ok, false);
+  let left = false;
+  for (let i = 0; i < 20 && !left; i++) {
+    p.martial.qi.cur = p.martial.qi.max;
+    for (const d of ["n", "s", "e", "w"]) {
+      const r = g.apply({ type: "move", player: "p", dir: d });
+      if (r.ok) { left = true; break; }
+    }
+    g.apply({ type: "tick", player: "p" });
+  }
+  assert.ok(left);
+  assert.equal(p.martial.fight, undefined);
+});
+
+test("加力 and 運氣 use 內力", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  const m = p.martial;
+  assert.equal(g.apply({ type: "jiali", player: "p", amount: 3 }).ok, false);
+  m.skills.force = { lv: 20, pts: 0 };
+  assert.equal(g.apply({ type: "jiali", player: "p", amount: 6 }).ok, false, "max is force/2 = 5");
+  assert.equal(g.apply({ type: "jiali", player: "p", amount: 5 }).ok, true);
+  m.neili = 30; m.qi.cur = 10;
+  assert.equal(g.apply({ type: "exert", player: "p" }).ok, true);
+  assert.equal(m.neili, 10);
+  assert.equal(m.qi.cur, 10 + 20 + 10);
+});
+
+test("combat replays exactly and passes 評定", () => {
+  const g = new Game("jianghu");
+  hero(g, "local");
+  const p = g.players.get("local");
+  let t = 0;
+  const act = (a) => g.apply({ ...a, player: "local" }, (t += 2000));
+  // walk south out of town to the dog
+  const dog = g.npcs.get("yegou");
+  for (let i = 0; i < 20 && p.y < dog.y; i++) act({ type: "move", dir: "s" });
+  for (let i = 0; i < 20 && p.x !== dog.x; i++) act({ type: "move", dir: dog.x > p.x ? "e" : "w" });
+  assert.deepEqual([p.x, p.y], [dog.x, dog.y], "walked to the dog");
+  assert.equal(act({ type: "kill", target: "野狗" }).ok, true);
+  for (let i = 0; i < 60; i++) act({ type: "tick" });
+  assert.ok(p.martial.exp > 0);
+  const save = JSON.parse(JSON.stringify(g.save()));
+  const v = verifyImport({ seed: save.seed, gen: save.gen, playerId: "local", journal: save.journal, claim: save.players[0] });
+  assert.equal(v.ok, true, v.reason);
+});
+
+test("parser: kill, fight, jiali, exert", () => {
+  const at = { x: 0, y: 0 };
+  assert.deepEqual(parse("kill 野狗", "p", at).action, { type: "kill", player: "p", target: "野狗" });
+  assert.equal(parse("比試 王教頭", "p", at).action.type, "fight");
+  assert.equal(parse("jiali 5", "p", at).action.amount, 5);
+  assert.equal(parse("運氣", "p", at).action.type, "exert");
+});

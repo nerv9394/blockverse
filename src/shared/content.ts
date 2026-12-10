@@ -1,5 +1,17 @@
-// Game content as plain data. Later, player-made blocks and recipes will be loaded
-// into these same shapes and checked by validate.ts before they take effect.
+// All game content, held the same way: one Registry (table of records) per kind, in `C`.
+// The records start from the data files in ./data/; anything may add, replace or remove records at run time
+// (`C.items.add({...})`, `C.npcs.remove("yegou")`), and `checkContent()` reports broken references.
+// Game rules read records' fields and never name a record in code.
+import { Registry } from "./registry.js";
+import type { GenderDef, RaceDef } from "./character.js";
+import type { SkillDef } from "./skills.js";
+import type { NpcDef } from "./npcs.js";
+import { TILES } from "./data/tiles.js";
+import { ITEMS } from "./data/items.js";
+import { RECIPES } from "./data/recipes.js";
+import { GENDERS, RACES } from "./data/races.js";
+import { SKILLS } from "./data/skills.js";
+import { COMMON_TOPICS, NPCS } from "./data/npcs.js";
 
 export interface TileDef {
   id: string;
@@ -19,6 +31,10 @@ export interface ItemDef {
   name: string;
   /** Tile this item becomes when placed; null means it cannot be placed. */
   places: string | null;
+  /** A weapon: which basic skill it is used with ("sword", "blade") and how much damage it adds. */
+  weapon?: { kind: string; damage: number };
+  /** Armour: damage taken is reduced by this much. */
+  armor?: number;
 }
 
 export interface Recipe {
@@ -27,51 +43,39 @@ export interface Recipe {
   output: { item: string; count: number };
 }
 
-export const TILES: Record<string, TileDef> = {
-  grass:  { id: "grass",  name: "草地",   glyph: "·", color: "#7fbf5a", bg: "#3f6b2c", walkable: true,  drop: null,     hardness: 0 },
-  sand:   { id: "sand",   name: "沙",     glyph: "∴", color: "#c9ae6a", bg: "#d9c48a", walkable: true,  drop: "sand",   hardness: 1 },
-  water:  { id: "water",  name: "水",     glyph: "≈", color: "#9fd4ff", bg: "#2a5f9e", walkable: false, drop: null,     hardness: 0 },
-  tree:   { id: "tree",   name: "樹",     glyph: "♣", color: "#a6e07a", bg: "#2f5a22", walkable: false, drop: "wood",   hardness: 2 },
-  stone:  { id: "stone",  name: "石",     glyph: "▲", color: "#d0d0d0", bg: "#6b6b6b", walkable: false, drop: "stone",  hardness: 3 },
-  ore:    { id: "ore",    name: "鐵礦",   glyph: "◆", color: "#f2b27a", bg: "#6b6b6b", walkable: false, drop: "iron",   hardness: 4 },
-  dirt:   { id: "dirt",   name: "泥",     glyph: "·", color: "#8a6a48", bg: "#5c4330", walkable: true,  drop: null,     hardness: 0 },
-  planks: { id: "planks", name: "木板",   glyph: "≡", color: "#5a3c1e", bg: "#b8874e", walkable: false, drop: "planks", hardness: 2 },
-  brick:  { id: "brick",  name: "石磚",   glyph: "▦", color: "#3a3a3a", bg: "#9a9a9a", walkable: false, drop: "brick",  hardness: 3 },
-  floor:  { id: "floor",  name: "木地板", glyph: "□", color: "#8a5e30", bg: "#c99a62", walkable: true,  drop: "floor",  hardness: 1 },
-  glass:  { id: "glass",  name: "玻璃",   glyph: "▢", color: "#e8f7ff", bg: "#8fc6d8", walkable: false, drop: "glass",  hardness: 1 },
-  // 青石鎮 (town.ts): never diggable, never built on
-  road:     { id: "road",     name: "石板路", glyph: "＝", color: "#cfc6b4", bg: "#7d766a", walkable: true,  drop: null, hardness: 0 },
-  lane:     { id: "lane",     name: "小巷",   glyph: "·", color: "#b9b09c", bg: "#625b50", walkable: true,  drop: null, hardness: 0 },
-  square:   { id: "square",   name: "廣場",   glyph: "◎", color: "#ffe9a8", bg: "#8e8572", walkable: true,  drop: null, hardness: 0 },
-  citywall: { id: "citywall", name: "城牆",   glyph: "█", color: "#4a4538", bg: "#3a362d", walkable: false, drop: null, hardness: 0 },
-  house:    { id: "house",    name: "民居",   glyph: "▤", color: "#2e2a24", bg: "#9b6b4a", walkable: false, drop: null, hardness: 0 },
-  gate:     { id: "gate",     name: "城門",   glyph: "門", color: "#ffe9a8", bg: "#6b4a2e", walkable: true,  drop: null, hardness: 0 },
-  inn:      { id: "inn",      name: "客店",   glyph: "客", color: "#fff3d6", bg: "#a8442f", walkable: true,  drop: null, hardness: 0 },
-  bank:     { id: "bank",     name: "錢莊",   glyph: "錢", color: "#fff3d6", bg: "#a8442f", walkable: true,  drop: null, hardness: 0 },
-  store:    { id: "store",    name: "雜貨鋪", glyph: "雜", color: "#fff3d6", bg: "#a8442f", walkable: true,  drop: null, hardness: 0 },
-  smithy:   { id: "smithy",   name: "鐵匠鋪", glyph: "鐵", color: "#fff3d6", bg: "#a8442f", walkable: true,  drop: null, hardness: 0 },
-  wuguan:   { id: "wuguan",   name: "武館",   glyph: "武", color: "#fff3d6", bg: "#7a3d8f", walkable: true,  drop: null, hardness: 0 },
-  teahouse: { id: "teahouse", name: "茶館",   glyph: "茶", color: "#fff3d6", bg: "#3d7a5a", walkable: true,  drop: null, hardness: 0 },
-  temple:   { id: "temple",   name: "城隍廟", glyph: "廟", color: "#fff3d6", bg: "#8a6a2a", walkable: true,  drop: null, hardness: 0 },
-};
-
-export const ITEMS: Record<string, ItemDef> = {
-  wood:   { id: "wood",   name: "木頭",   places: null },
-  stone:  { id: "stone",  name: "石頭",   places: "stone" },
-  sand:   { id: "sand",   name: "沙",     places: "sand" },
-  iron:   { id: "iron",   name: "鐵",     places: null },
-  planks: { id: "planks", name: "木板",   places: "planks" },
-  brick:  { id: "brick",  name: "石磚",   places: "brick" },
-  floor:  { id: "floor",  name: "木地板", places: "floor" },
-  glass:  { id: "glass",  name: "玻璃",   places: "glass" },
-};
-
-export const RECIPES: Recipe[] = [
-  { id: "planks", inputs: { wood: 1 },              output: { item: "planks", count: 4 } },
-  { id: "floor",  inputs: { planks: 2 },            output: { item: "floor",  count: 2 } },
-  { id: "brick",  inputs: { stone: 2 },             output: { item: "brick",  count: 1 } },
-  { id: "glass",  inputs: { sand: 2, iron: 1 },     output: { item: "glass",  count: 2 } },
-];
+/** A topic every NPC answers, from data/npcs.ts (COMMON_TOPICS). */
+export interface TopicDef { id: string; answer: string }
 
 /** The tile left behind after digging something out. */
 export const DUG_TILE = "dirt";
+
+export const C = {
+  tiles: new Registry<TileDef>("tiles", TILES),
+  items: new Registry<ItemDef>("items", ITEMS),
+  recipes: new Registry<Recipe>("recipes", RECIPES),
+  races: new Registry<RaceDef>("races", RACES),
+  genders: new Registry<GenderDef>("genders", GENDERS),
+  skills: new Registry<SkillDef>("skills", SKILLS),
+  npcs: new Registry<NpcDef>("npcs", NPCS),
+  topics: new Registry<TopicDef>("topics", Object.entries(COMMON_TOPICS).map(([id, answer]) => ({ id, answer }))),
+};
+
+/** Every reference between records that points at nothing (empty when the content is sound). */
+export function checkContent(): string[] {
+  const bad: string[] = [];
+  const need = (ok: boolean, what: string) => { if (!ok) bad.push(what); };
+  need(C.tiles.has(DUG_TILE), `DUG_TILE ${DUG_TILE}`);
+  for (const t of C.tiles.list()) if (t.drop) need(C.items.has(t.drop), `tile ${t.id}: drop ${t.drop}`);
+  for (const i of C.items.list()) if (i.places) need(C.tiles.has(i.places), `item ${i.id}: places ${i.places}`);
+  for (const r of C.recipes.list()) {
+    for (const id of Object.keys(r.inputs)) need(C.items.has(id), `recipe ${r.id}: input ${id}`);
+    need(C.items.has(r.output.item), `recipe ${r.id}: output ${r.output.item}`);
+  }
+  for (const s of C.skills.list()) for (const b of s.basic ?? []) need(C.skills.get(b)?.basic === undefined && C.skills.has(b), `skill ${s.id}: basic ${b}`);
+  for (const n of C.npcs.list()) {
+    for (const id of Object.keys(n.skills ?? {})) need(C.skills.has(id), `npc ${n.id}: skill ${id}`);
+    for (const [b, sp] of Object.entries(n.enabled ?? {})) need(!!C.skills.get(sp)?.basic?.includes(b), `npc ${n.id}: enable ${b} ${sp}`);
+    if ("tile" in n.home) need(C.tiles.has(n.home.tile), `npc ${n.id}: home ${n.home.tile}`);
+  }
+  return bad;
+}

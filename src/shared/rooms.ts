@@ -1,6 +1,6 @@
 // Every tile is a MUD "room". Wild rooms get text generated from the seed;
 // rooms players build (on floor tiles) get the name, description and details they write.
-import { TILES } from "./content.js";
+import { C } from "./content.js";
 import { hash2 } from "./noise.js";
 import { townRoom } from "./town.js";
 
@@ -58,7 +58,7 @@ const WILD: Record<string, RoomText> = {
 };
 
 export function seenAs(tile: string): string {
-  return WILD[tile]?.seen ?? TILES[tile]?.name ?? tile;
+  return WILD[tile]?.seen ?? C.tiles.get(tile)?.name ?? tile;
 }
 
 export interface RoomView {
@@ -83,13 +83,13 @@ export function describeRoom(world: RoomSource, x: number, y: number, scene: Sce
   const tile = getTile(x, y);
   const town = world.isTown(x, y) ? townRoom(x, y, world.gen) : null;
   const text = town ? { names: [town.name], descs: [town.desc], seen: town.name }
-    : WILD[tile] ?? { names: [TILES[tile]?.name ?? tile], descs: [""], seen: tile };
+    : WILD[tile] ?? { names: [C.tiles.get(tile)?.name ?? tile], descs: [""], seen: tile };
   const pick = (list: string[], salt: number) => list[Math.floor(hash2(seed, x, y, salt) * list.length)];
   const exits: DirId[] = [];
   const sides: string[] = [];
   for (const [id, d] of Object.entries(DIRS) as [DirId, (typeof DIRS)[DirId]][]) {
     const t = getTile(x + d.dx, y + d.dy);
-    if (TILES[t]?.walkable) exits.push(id);
+    if (C.tiles.get(t)?.walkable) exits.push(id);
     if (t !== tile) sides.push(`${d.zh}面係${seenAs(t)}`);
   }
   return {

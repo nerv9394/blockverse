@@ -1,6 +1,6 @@
 // Turns typed MUD commands into Actions (which change the game) or views (which only read it).
 // English commands follow ES2/LPMud habits; Chinese aliases are accepted too.
-import { ITEMS, RECIPES } from "./content.js";
+import { C } from "./content.js";
 import type { Action } from "./game.js";
 import { DIRS, type DirId } from "./rooms.js";
 import { findSkill } from "./skills.js";
@@ -40,8 +40,8 @@ export function parseDir(word: string | undefined): DirId | null {
 /** Find an item by id or Chinese name. */
 export function findItem(word: string): string | null {
   const w = word.trim();
-  if (ITEMS[w]) return w;
-  return Object.values(ITEMS).find((i) => i.name === w)?.id ?? null;
+  if (C.items.get(w)) return w;
+  return C.items.list().find((i) => i.name === w)?.id ?? null;
 }
 
 export const HELP = `常用指令（括號入面係中文寫法）：
@@ -62,7 +62,12 @@ export const HELP = `常用指令（括號入面係中文寫法）：
   enable <基本> <特殊>（激發）  例如 enable sword 南俠劍法；淨打 enable 睇而家用緊咩
   dazuo <數>（打坐）       用氣練內力，例如 dazuo 30（要學過內功）
   tuna <數>（吐納）        用精練神，例如 tuna 30（要學過內功）
-  halt（停）               停止打坐或者吐納
+  halt（停）               停止打坐、吐納，或者停止比試
+  fight <人>（比試）       同人切磋，打到一方唔夠氣就停
+  kill <人或野獸>（殺）     拚命，打到一方暈低或者死
+  jiali <數>（加力）       每招用幾多內力加強傷害
+  exert（運氣）            用 20 點內力補返氣
+  打鬥中行開有一半機會走得甩；死咗會喺城隍廟醒返，但會失去身上啲錢同少少經驗
   describe <描述>         寫自己嘅外觀
   retire <角色名>（歸隱）  放棄呢個角色，身上物品全部消失，重新建立角色
   ask <人> about <事>（問） 向人打聽，例如 ask 說書先生 about 五鼠；唔講事就會話你知可以問咩
@@ -154,6 +159,16 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       }
       return { kind: "action", action: { type: "enable", player, basic, special } };
     }
+    case "kill": case "k": case "殺":
+      return rest ? { kind: "action", action: { type: "kill", player, target: rest } } : { kind: "error", message: "殺邊個？例如 kill 野狗" };
+    case "fight": case "比試": case "切磋":
+      return rest ? { kind: "action", action: { type: "fight", player, target: rest } } : { kind: "error", message: "同邊個比試？例如 fight 王教頭" };
+    case "jiali": case "加力": {
+      const n = Number(args[0]);
+      return Number.isFinite(n) ? { kind: "action", action: { type: "jiali", player, amount: n } } : { kind: "error", message: "用法：jiali <數>，例如 jiali 5；jiali 0 唔加力" };
+    }
+    case "exert": case "yun": case "運氣": case "運功":
+      return { kind: "action", action: { type: "exert", player } };
     case "halt": case "停": case "停止":
       return { kind: "action", action: { type: "halt", player } };
     case "recipes": case "配方":
@@ -192,7 +207,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     }
     case "craft": case "合成": {
       const item = findItem(rest);
-      const recipe = RECIPES.find((r) => r.output.item === item);
+      const recipe = C.recipes.find((r) => r.output.item === item);
       if (!recipe) return { kind: "error", message: "合成咩？打 recipes 睇配方。" };
       return { kind: "action", action: { type: "craft", player, recipe: recipe.id } };
     }

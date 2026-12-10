@@ -17,6 +17,10 @@ export const ITEMS: ItemDef[] = [
   { id: "jinchuang", name: "金創藥", places: null, price: 200, food: { heal: 50, qi: 20 } },
   { id: "xianyu",  name: "鮮魚",   places: null, price: 15,  food: { qi: 35 } },
   { id: "qingcha", name: "清茶",   places: null, price: 5,   food: { jing: 25 } },
+  { id: "shaojiu", name: "燒酒",   places: null, price: 20,  food: { qi: 15, condition: { id: "drunk", ticks: 15 } } },
+  { id: "jiedu",   name: "解毒丹", places: null, price: 150, food: { cure: "poison" } },
+  { id: "xingjiu", name: "醒酒湯", places: null, price: 15,  food: { jing: 10, cure: "drunk" } },
+  { id: "jiudai",  name: "酒袋",   places: null, price: 40,  liquid: 5 },
   // weapons and armour
   { id: "tiejian", name: "鐵劍",   places: null, price: 300, weapon: { kind: "sword", damage: 10 } },
   { id: "gangdao", name: "鋼刀",   places: null, price: 300, weapon: { kind: "blade", damage: 11 } },

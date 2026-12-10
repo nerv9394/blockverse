@@ -43,6 +43,8 @@ export const VERBS: VerbDef[] = [
   { id: "close", words: ["close", "閂門", "關門", "閂"] },
   { id: "lock", words: ["lock", "鎖門", "上鎖"] },
   { id: "unlock", words: ["unlock", "開鎖"] },
+  { id: "perform", words: ["perform", "pf", "絕招", "使出", "使絕招"] },
+  { id: "fill", words: ["fill", "裝水", "裝酒", "斟"] },
   { id: "halt", words: ["halt", "stop", "停", "停止", "停手"] },
   { id: "recipes", words: ["recipes", "配方"] },
   { id: "help", words: ["help", "?", "說明", "幫助", "點玩"] },

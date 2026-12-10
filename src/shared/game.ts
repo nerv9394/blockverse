@@ -13,6 +13,7 @@ import { QUEST_WORDS } from "./data/quests.js";
 import type { ReactionDef, ReactionTrigger } from "./reactions.js";
 import { bareName } from "./socials.js";
 import { addGround, itemRules } from "./rules/items.js";
+import { bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, stagger } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, improve, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
 import { phrase, potCap, strike, type Fighter } from "./combat.js";
@@ -83,7 +84,11 @@ export type Action =
   /** Give an item (or "money", in 文) to someone here. */
   | { type: "give"; player: string; target: string; item: string; count?: number }
   /** Doors players built. */
-  | { type: "door"; player: string; dir: Dir; op: "open" | "close" | "lock" | "unlock" };
+  | { type: "door"; player: string; dir: Dir; op: "open" | "close" | "lock" | "unlock" }
+  /** 絕招: by name (empty: the first one known), at the one fought or the one named. */
+  | { type: "perform"; player: string; name: string; target?: string }
+  /** Fill a flask: water from nearby water, or a drink from someone who sells it. */
+  | { type: "fill"; player: string; item: string; liquid?: string };
 
 /** One applied action and when it happened (ms, from the client clock). */
 export interface JournalEntry { a: Action; t: number }
@@ -105,6 +110,8 @@ export interface Player {
   character?: Character;
   /** 武者 stats; made with the character (and for older characters when loaded). */
   martial?: Martial;
+  /** What is in the flasks carried: flask item id -> drink and sips left. */
+  liquids?: Record<string, { kind: string; sips: number }>;
   /** What is inside the bags carried: bag item id -> contents. */
   bags?: Record<string, Record<string, number>>;
 }
@@ -658,9 +665,12 @@ export class Game {
         const mm = m!;
         const item = C.items.get(a.item);
         if (!item || !p.inventory[item.id]) return { ok: false, message: "你身上冇呢樣嘢。" };
+        if (item.liquid) return drinkFrom(this, p, item.id);
         const f = item.food;
         if (!f) return { ok: false, message: `${item.name}食唔落肚。` };
-        if (mm.fight && !f.heal) return { ok: false, message: "打緊交仲有心情食嘢？" };
+        if (f.cure && mm.conditions?.[f.cure]) { delete mm.conditions[f.cure]; this.emit({ to: p.id, text: C.conditions.get(f.cure)?.end ?? "" }); }
+        if (f.condition) catchCondition(mm, f.condition.id, (mm.conditions?.[f.condition.id] ?? 0) + f.condition.ticks);
+        if (mm.fight && !f.heal && !f.cure) return { ok: false, message: "打緊交仲有心情食嘢？" };
         if (f.heal) mm.qi.eff = Math.min(mm.qi.max, mm.qi.eff + f.heal);
         if (f.qi) mm.qi.cur = Math.min(mm.qi.eff, mm.qi.cur + f.qi);
         if (f.jing) mm.jing.cur = Math.min(mm.jing.eff, mm.jing.cur + f.jing);
@@ -780,7 +790,9 @@ export class Game {
         return { ok: true, message: "Ok。" };
       }
       case "move": {
-        const [dx, dy] = DELTA[a.dir];
+        const dir = m ? stagger(this, m, a.dir) : a.dir;
+        if (dir !== a.dir) this.emit({ to: p.id, text: "你醉醺醺咁行錯咗路……" });
+        const [dx, dy] = DELTA[dir];
         const nx = p.x + dx, ny = p.y + dy;
         if (!isWalkable(this.world.get(nx, ny))) return { ok: false };
         // in the wild people block each other; town rooms hold any number
@@ -852,7 +864,7 @@ export class Game {
         return { ok: true, message: `+${r.output.count} ${C.items.get(r.output.item)?.name}` };
       }
     }
-    return itemRules(this, p, a) ?? { ok: false, message: "做唔到。" };
+    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? { ok: false, message: "做唔到。" };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */
@@ -863,6 +875,13 @@ export class Game {
     const news = c.shichen !== clockAt(this.time - 1).shichen ? shichenNews(c.shichen) : undefined;
     if (news) this.emit({ text: news });
     this.npcLife();
+    for (const id of [...this.players.keys(), ...this.npcs.keys()]) {
+      const f = this.fighter(id);
+      if (!f) continue;
+      if (f.m.stun && --f.m.stun <= 0) delete f.m.stun;
+      if (f.m.pfCool && --f.m.pfCool <= 0) delete f.m.pfCool;
+      conditionTick(this, f);
+    }
     this.combatRound();
     for (const n of this.npcs.values()) {
       const def = C.npcs.get(n.id);
@@ -880,7 +899,7 @@ export class Game {
     for (const p of this.players.values()) {
       const m = p.martial;
       if (!m || !p.character) continue;
-      recover(m, p.character.attrs, this.time);
+      recover(m, p.character.attrs, this.time, hurtPools(m));
       if (m.busy) {
         const kind = m.busy.kind;
         const s = meditateStep(m, p.character.attrs, effLevel(m, "force"));
@@ -1063,7 +1082,7 @@ export class Game {
         continue;
       }
       const m = (s.m ??= npcMartial(def));
-      recover(m, npcAttrs(def), this.time);
+      recover(m, npcAttrs(def), this.time, hurtPools(m));
       if (def.wander && !m.fight && !m.faint && this.about(def, s)) this.wander(s, def);
       if (!def.aggressive || m.fight || m.faint) continue;
       const prey = [...this.players.values()].find((p) => p.character && p.martial && !p.martial.faint && p.x === s.x && p.y === s.y);
@@ -1092,7 +1111,7 @@ export class Game {
     }
     for (const id of ids) {
       const a = this.fighter(id);
-      if (!a?.m.fight || a.m.faint) continue;
+      if (!a?.m.fight || a.m.faint || a.m.stun) continue;
       const d = this.fighter(a.m.fight.target);
       if (!d || d.x !== a.x || d.y !== a.y) { delete a.m.fight; continue; }
       const kill = a.m.fight.kill;
@@ -1104,6 +1123,7 @@ export class Game {
       if (!d.m.fight) d.m.fight = { target: a.id, kill };
       const blow = strike(a, d, () => this.rand());
       this.fightText(a, d, blow.text);
+      if (blow.condition) this.fightText(a, d, C.conditions.get(blow.condition)?.start.replace(/\$N/g, "$n") ?? "");
       if (!blow.hit) continue;
       if (!kill && d.m.qi.cur < d.m.qi.max / 2) {
         delete a.m.fight;

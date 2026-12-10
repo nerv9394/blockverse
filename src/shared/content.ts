@@ -20,6 +20,8 @@ import { REACTIONS } from "./data/reactions.js";
 import type { SocialDef } from "./socials.js";
 import { SOCIALS } from "./data/socials.js";
 import { TRAITS } from "./data/traits.js";
+import { CONDITIONS, LIQUIDS } from "./data/conditions.js";
+import type { ConditionDef, LiquidDef } from "./rules/body.js";
 import type { TraitDef } from "./character.js";
 import type { VerbDef } from "./commands.js";
 import { TILES } from "./data/tiles.js";
@@ -57,8 +59,10 @@ export interface ItemDef {
   container?: number;
   /** Opens (and locks) doors. */
   key?: boolean;
-  /** Eaten: restores 氣 / 精, and `heal` mends injuries (effective 氣). */
-  food?: { qi?: number; jing?: number; heal?: number };
+  /** Eaten: restores 氣 / 精, and `heal` mends injuries (effective 氣); may bring or `cure` a condition. */
+  food?: { qi?: number; jing?: number; heal?: number; condition?: { id: string; ticks: number }; cure?: string };
+  /** A flask: holds this many sips of a drink (fill, drink). */
+  liquid?: number;
 }
 
 export interface Recipe {
@@ -98,6 +102,10 @@ export const C = {
   socials: new Registry<SocialDef>("socials", SOCIALS),
   /** Traits a character's description may bring out. */
   traits: new Registry<TraitDef>("traits", TRAITS),
+  /** Body conditions: 中毒, 醉酒… */
+  conditions: new Registry<ConditionDef>("conditions", CONDITIONS),
+  /** Drinks a flask can hold. */
+  liquids: new Registry<LiquidDef>("liquids", LIQUIDS),
 };
 
 /** Every reference between records that points at nothing (empty when the content is sound). */
@@ -110,6 +118,15 @@ export function checkContent(): string[] {
   for (const i of C.items.list()) if (i.weapon) need(!!C.skills.find((s) => !s.basic && s.weapon === i.weapon!.kind), `item ${i.id}: no skill for weapon ${i.weapon.kind}`);
   for (const t of C.roomtexts.list()) need(C.tiles.has(t.id) && t.names.length > 0 && t.descs.length > 0, `roomtext ${t.id}`);
   need(C.shichen.size === 12, "shichen: need exactly 12");
+  const cond = (id: string | undefined, what: string) => { if (id) need(C.conditions.has(id), `${what}: condition ${id}`); };
+  for (const i of C.items.list()) { cond(i.food?.condition?.id, `item ${i.id}`); cond(i.food?.cure, `item ${i.id}`); }
+  for (const l of C.liquids.list()) cond(l.condition?.id, `liquid ${l.id}`);
+  for (const sk of C.skills.list()) for (const mv of sk.moves ?? []) cond(mv.condition?.id, `skill ${sk.id}`);
+  for (const n of C.npcs.list()) {
+    for (const mv of n.moves ?? []) cond(mv.condition?.id, `npc ${n.id}`);
+    if (n.fills) need(C.liquids.has(n.fills.liquid), `npc ${n.id}: fills ${n.fills.liquid}`);
+    for (const d of n.drops ?? []) need(C.items.has(d.item), `npc ${n.id}: drops ${d.item}`);
+  }
   for (const t of C.traits.list()) need(t.words.length > 0 && Object.keys(t.bonus).length > 0, `trait ${t.id}`);
   bad.push(...checkPlaces((id) => C.tiles.has(id)));
   for (const q of C.quests.list()) {

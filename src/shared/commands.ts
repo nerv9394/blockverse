@@ -105,6 +105,10 @@ export const HELP = `指令可以自由噉打，唔使空格：殺野狗、問�
   put <物品> in <袋>（放入）   放入布袋（布袋可以裝 20 件）
   give <物品> to <人>（俾）    例如 俾小二兩個饅頭、送展昭100文
   open / close / lock / unlock <方向>（開門、閂門、鎖門、開鎖） 自己起嘅木門；鎖要有鑰匙
+絕招同身體：
+  perform [絕招] [人]（使出） 例如 使出御貓三撲；淨打 perform 用第一個識嘅絕招（要內力，有冷卻）
+  fill <酒袋>（裝水）         喺水邊裝清水，喺客店向小二裝酒
+  eat / drink（食、飲）       解毒丹解毒、醒酒湯醒酒；飲酒會醉，醉咗打唔準、行路會行錯
 任務：
   quest <人>（任務）        向人攞任務，或者 ask <人> about 任務；淨打 quest 睇手上嘅任務
   report（交差）            做完返去搵俾任務嗰個人交差
@@ -429,6 +433,15 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "action", action: { type: "remove", player } };
     case "halt":
       return { kind: "action", action: { type: "halt", player } };
+    case "perform": {
+      // perform <絕招> [人] | 使出御貓三撲 | pf 御貓三撲 野狗
+      const [name, who] = rest.split(/\s+/);
+      return { kind: "action", action: { type: "perform", player, name: name ?? "", ...(who ? { target: who } : {}) } };
+    }
+    case "fill": {
+      const item = findItem(rest) ?? C.items.find((i) => !!i.liquid)?.id ?? null;
+      return item ? { kind: "action", action: { type: "fill", player, item } } : { kind: "error", message: "裝邊樣？例如 fill 酒袋" };
+    }
     case "get": {
       // get <item|all> [n] [from <bag>] | 執饅頭 | 由布袋攞饅頭
       const m = rest.match(/^(.+?)\s*(?:from|由|從)\s*(.+)$/i);

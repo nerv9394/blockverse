@@ -37,6 +37,12 @@ export interface Martial {
   faint?: number;
   wield?: string;
   wear?: string;
+  /** Conditions (C.conditions id -> ticks left): 中毒, 醉酒… */
+  conditions?: Record<string, number>;
+  /** Ticks left unable to strike (stunned by a 絕招). */
+  stun?: number;
+  /** Ticks before another 絕招. */
+  pfCool?: number;
   /** Errands (v0.5+; missing on older characters). */
   quests?: QuestLog;
 }
@@ -101,9 +107,10 @@ export function shenCap(attrs: Attributes, forceEff: number): number {
 }
 
 /** Heartbeat recovery of 精 氣 神 (injuries heal slowly, every 5th tick). */
-export function recover(m: Martial, attrs: Attributes, time: number): void {
+export function recover(m: Martial, attrs: Attributes, time: number, blocked?: Set<string>): void {
   const fighting = !!m.fight;
-  for (const [pool, attr] of [[m.jing, attrs.spi], [m.qi, attrs.con], [m.shen, attrs.cps]] as const) {
+  for (const [name, pool, attr] of [["jing", m.jing, attrs.spi], ["qi", m.qi, attrs.con], ["shen", m.shen, attrs.cps]] as const) {
+    if (blocked?.has(name)) continue; // a condition (poison…) stops it healing on its own
     if (!fighting && time % 5 === 0 && pool.eff < pool.max) pool.eff += 1;
     if (pool.cur < pool.eff) {
       const gain = fighting ? 1 : 1 + Math.floor(pool.max / 40) + Math.floor(attr / 10);

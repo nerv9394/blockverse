@@ -1006,3 +1006,59 @@ test("doors: build one, close it, lock it with a key; locked doors keep people o
   assert.equal(parse("閂門 s", "p", at).action.op, "close");
   assert.equal(parse("開鎖東", "p", at).action.op, "unlock");
 });
+
+// ---------- ES2: 絕招, conditions, drinks ----------
+
+test("絕招: needs level, 內力 and the right weapon; several blows; cooldown; stun", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  const m = p.martial;
+  p.x = -5; p.y = 2; // 武館
+  assert.ok(g.apply({ type: "perform", player: "p", name: "" }).message.includes("未識"));
+  m.skills.unarmed = { lv: 40, pts: 0 }; m.skills.qiuranquan = { lv: 20, pts: 0 }; m.enabled.unarmed = "qiuranquan"; m.exp = 50000;
+  assert.ok(g.apply({ type: "perform", player: "p", name: "醉打金樽", target: "王教頭" }).message.includes("30 級"));
+  m.skills.qiuranquan.lv = 35;
+  assert.ok(g.apply({ type: "perform", player: "p", name: "醉打金樽", target: "王教頭" }).message.includes("內力"));
+  m.neili = 100; m.maxNeili = 100;
+  const r = g.apply({ type: "perform", player: "p", name: "醉打", target: "王教頭" });
+  assert.equal(r.ok, true, r.message);
+  assert.ok(r.events.some((e) => e.to === "p" && e.text.includes("醉打金樽")));
+  assert.equal(m.neili, 60);
+  assert.equal(m.fight.target, "wangjiaotou");
+  assert.equal(g.apply({ type: "perform", player: "p", name: "" }).ok, false, "cooldown");
+  // swords need a sword in hand
+  m.skills.sword = { lv: 40, pts: 0 }; m.skills.nanxiajian = { lv: 40, pts: 0 }; m.enabled.sword = "nanxiajian";
+  for (let i = 0; i < 4; i++) g.apply({ type: "tick", player: "p" });
+  assert.ok(g.apply({ type: "perform", player: "p", name: "御貓三撲" }).message.includes("兵器"));
+});
+
+test("poison from the 猾褢, cured by 解毒丹; wine makes you drunk; flasks fill and run dry", () => {
+  const g = new Game("jianghu");
+  const p = hero(g);
+  const m = p.martial;
+  m.conditions = { poison: 5 };
+  const qi = m.qi.cur;
+  g.apply({ type: "tick", player: "p" });
+  assert.ok(m.qi.cur < qi, "poison hurts");
+  p.inventory.jiedu = 1;
+  assert.equal(g.apply({ type: "eat", player: "p", item: "jiedu" }).ok, true);
+  assert.equal(m.conditions?.poison, undefined);
+  p.inventory.shaojiu = 1;
+  g.apply({ type: "eat", player: "p", item: "shaojiu" });
+  assert.ok(m.conditions.drunk > 0);
+  for (let i = 0; i < 20; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal(m.conditions?.drunk, undefined, "sobered up");
+  // fill a flask with wine at the inn, drink it
+  p.x = -2; p.y = -3;
+  p.inventory.jiudai = 1;
+  const money = m.money;
+  assert.equal(g.apply({ type: "fill", player: "p", item: "jiudai" }).ok, true);
+  assert.equal(m.money, money - 25);
+  for (let i = 0; i < 5; i++) assert.equal(g.apply({ type: "eat", player: "p", item: "jiudai" }).ok, true);
+  assert.ok(g.apply({ type: "eat", player: "p", item: "jiudai" }).message.includes("空"));
+  assert.ok(m.conditions.drunk > 0);
+  // checkContent still sound
+  const at = { x: 0, y: 0 };
+  assert.deepEqual(parse("使出御貓三撲", "p", at).action, { type: "perform", player: "p", name: "御貓三撲" });
+  assert.equal(parse("fill 酒袋", "p", at).action.item, "jiudai");
+});

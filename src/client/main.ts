@@ -11,6 +11,7 @@ import { basicSkills, isBasic, pointsFor, skillName } from "../shared/skills.js"
 import { effLevel } from "../shared/martial.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
 import { hostRoom, joinRoom, newRoomCode, peerAvailable } from "./net.js";
+import { performsOf } from "../shared/rules/body.js";
 import { aiAvailability, aiReady, aiStart, aiStop, aiTranslate } from "./ai.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
 import { key } from "../shared/world.js";
@@ -221,7 +222,8 @@ function hp(): void {
   const m = me().martial!;
   out(`${poolLine("精", m.jing)}\n${poolLine("氣", m.qi)}\n${poolLine("神", m.shen)}\n`
     + `  內力：${String(m.neili).padStart(4)} / ${String(m.maxNeili).padStart(4)}${m.jiali ? `　（加力 ${m.jiali}）` : ""}\n`
-    + `  你而家睇落${healthWord(m.qi)}。`, "box");
+    + `  你而家睇落${healthWord(m.qi)}。`
+    + (m.conditions && Object.keys(m.conditions).length ? `\n  狀況：${Object.keys(m.conditions).map((id) => C.conditions.get(id)?.name ?? id).join("、")}` : ""), "box");
 }
 
 function showEvents(events: GameEvent[] | undefined): void {
@@ -557,6 +559,9 @@ function mainChips(): Chip[] {
       if (exits.length) now.push({ label: "逃走", cls: "fight", onTap: () => run(exits[0]) });
     } else now.push({ label: "停手", cls: "fight", onTap: () => run("halt") });
     if (m.neili >= 20) now.push({ label: "運氣", cls: "fight", onTap: () => run("exert") });
+    for (const pf of performsOf(m)) {
+      if ((m.skills[pf.skill]?.lv ?? 0) >= pf.p.minLevel) now.push({ label: pf.p.name, cls: "fight", onTap: () => run(`perform ${pf.p.name}`) });
+    }
   }
   if (m.busy) now.push({ label: "停止", cls: "fight", onTap: () => run("halt") });
   for (const n of game.npcsAt(p.x, p.y)) now.push({ label: n.def.name, cls: "person", onTap: () => npcChips(n.def) });

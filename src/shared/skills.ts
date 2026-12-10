@@ -7,10 +7,30 @@ import { C } from "./content.js";
 /** One move of a skill. $N attacker, $n defender, $l body part, $w weapon. */
 export interface Move {
   text: string;
+  /** Leaves a condition (C.conditions) on whoever it hits, with this chance (default 1). */
+  condition?: { id: string; ticks: number; chance?: number };
   /** Extra chance to hit, in percent. */
   hit?: number;
   /** Extra damage, in percent. */
   dmg?: number;
+}
+
+/** A 絕招: a set of blows with more to hit / damage, a stun, or a condition; costs 內力. */
+export interface PerformDef {
+  name: string;
+  /** Level of the skill needed. */
+  minLevel: number;
+  neili: number;
+  /** The opening line ($N, $n, $w). */
+  text: string;
+  /** How many blows (default 1), and extra hit / damage in percent for each. */
+  hits?: number;
+  hit?: number;
+  dmg?: number;
+  /** Ticks the target cannot strike back. */
+  stun?: number;
+  /** Leaves a condition on a hit. */
+  condition?: { id: string; ticks: number; chance?: number };
 }
 
 export interface SkillDef {
@@ -23,6 +43,8 @@ export interface SkillDef {
   /** Weapon kind needed to attack with it ("sword", "blade"); missing for fists and non-attack skills. */
   weapon?: string;
   moves?: Move[];
+  /** 絕招 (perform): special moves for those who know this skill well enough. */
+  performs?: PerformDef[];
   /** Texts for a dodge ($n dodges) or a parry ($n parries, $w the defender's weapon). */
   dodge?: string[];
   parry?: string[];

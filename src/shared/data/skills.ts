@@ -29,6 +29,7 @@ export const SKILLS: SkillDef[] = [
   // 南俠展昭
   {
     id: "nanxiajian", name: "南俠劍法", basic: ["sword", "parry"], weapon: "sword",
+    performs: [{ name: "御貓三撲", minLevel: 30, neili: 40, hits: 3, hit: 10, text: "$N身形連閃，使出絕招「御貓三撲」，$w化作三道寒光，連環撲向$n！" }],
     moves: [
       { text: "$N身形一晃，使出一招「穿簾燕」，$w斜斜刺向$n嘅$l。", hit: 10 },
       { text: "$N一招「夜雨敲窗」，$w點點寒光，籠罩住$n嘅$l。", hit: 5, dmg: 10 },
@@ -48,6 +49,7 @@ export const SKILLS: SkillDef[] = [
   // 北俠歐陽春
   {
     id: "qibaodao", name: "七寶刀法", basic: ["blade", "parry"], weapon: "blade",
+    performs: [{ name: "七寶連環", minLevel: 30, neili: 50, hits: 2, dmg: 40, text: "$N刀柄七寶齊閃，使出絕招「七寶連環」，刀光一浪接一浪捲向$n！" }],
     moves: [
       { text: "$N大喝一聲，一招「七星落地」，$w化作七道刀光，斬向$n嘅$l。", dmg: 20 },
       { text: "$N刀鋒一轉，使出「寶光照夜」，$w挾住一陣風聲劈向$n嘅$l。", hit: 10, dmg: 10 },
@@ -59,6 +61,7 @@ export const SKILLS: SkillDef[] = [
   // 虬髯客
   {
     id: "qiuranquan", name: "虬髯拳", basic: ["unarmed", "parry"],
+    performs: [{ name: "醉打金樽", minLevel: 30, neili: 40, dmg: 20, stun: 2, text: "$N搖搖晃晃，忽然使出絕招「醉打金樽」，一拳正中$n心口，打到$n眼前發黑！" }],
     moves: [
       { text: "$N赤鬚一張，一招「虬龍出海」，右拳轟向$n嘅$l！", dmg: 20 },
       { text: "$N身子一側，使出「醉擲金樽」，左掌斜劈$n嘅$l。", hit: 10 },
@@ -74,6 +77,7 @@ export const SKILLS: SkillDef[] = [
   // 茉花村 丁氏雙俠
   {
     id: "mohuajian", name: "茉花劍法", basic: ["sword", "parry"], weapon: "sword",
+    performs: [{ name: "雙俠合璧", minLevel: 30, neili: 40, hits: 2, hit: 20, text: "$N劍分陰陽，使出絕招「雙俠合璧」，兩道劍光一左一右夾擊$n！" }],
     moves: [
       { text: "$N劍尖一抖，使出「茉莉初開」，$w化出幾朵劍花，點向$n嘅$l。", hit: 10 },
       { text: "$N身隨劍走，一招「松江夜月」，$w平平削向$n嘅$l。", dmg: 10 },
@@ -92,6 +96,7 @@ export const SKILLS: SkillDef[] = [
   },
   {
     id: "xiankongquan", name: "陷空拳", basic: ["unarmed", "parry"],
+    performs: [{ name: "陷空迷蹤", minLevel: 30, neili: 40, stun: 3, hit: 15, text: "$N腳步亂中有序，使出絕招「陷空迷蹤」，繞住$n轉咗幾個圈，$n一時摸唔清方向！" }],
     moves: [
       { text: "$N沉腰坐馬，一招「五鼠鬧東京」，連環五拳打向$n嘅$l！", hit: 5, dmg: 15 },
       { text: "$N腳下一絆，使出「陷空落井」，趁勢一拳搥向$n嘅$l。", hit: 15 },
@@ -102,6 +107,7 @@ export const SKILLS: SkillDef[] = [
   // 陷空島 白玉堂
   {
     id: "jinmaojian", name: "錦毛劍法", basic: ["sword", "parry"], weapon: "sword",
+    performs: [{ name: "白虹貫日", minLevel: 40, neili: 60, hit: 20, dmg: 80, text: "$N白衣一揚，使出絕招「白虹貫日」，$w化作一道白虹，直貫$n！" }],
     moves: [
       { text: "$N傲然一笑，使出「錦毛橫江」，$w一道白光掃向$n嘅$l！", dmg: 20 },
       { text: "$N身形一閃，「夜探開封」，$w無聲無息刺向$n嘅$l。", hit: 20 },

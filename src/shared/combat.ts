@@ -47,6 +47,8 @@ export interface Blow {
   text: string;
   hit: boolean;
   damage: number;
+  /** A condition the blow left on the defender (e.g. poison). */
+  condition?: string;
 }
 
 const pick = <T>(list: T[], r: number): T => list[Math.min(list.length - 1, Math.floor(r * list.length))];
@@ -64,16 +66,21 @@ function hitWord(dmg: number, max: number, weapon: boolean): string {
  * a attacks d once. Changes both fighters' state (pools, 內力, skills, experience) and
  * returns the text. `rand` gives numbers in [0, 1).
  */
-export function strike(a: Fighter, d: Fighter, rand: () => number): Blow {
+/** For special moves (絕招): the move to use instead of a random one, and extra hit / damage in percent. */
+export interface StrikeOptions { move?: Move; hit?: number; dmg?: number }
+
+export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeOptions = {}): Blow {
   const basic = attackBasic(a);
   const sp = basic ? special(a, basic.id) : undefined;
   const attLv = basic ? effLevel(a.m, basic.id) : 0;
   const moves = sp?.moves?.length ? sp.moves : !a.weapon && a.moves?.length ? a.moves : basic?.moves ?? [{ text: "$N撲向$n嘅$l。" }];
-  const move = pick(moves, rand());
+  const move = opts.move ?? pick(moves, rand());
   const limb = pick(LIMBS, rand());
+  let blowCondition: string | undefined;
   let text = move.text.replace(/\$l/g, limb).replace(/\$w/g, a.weapon?.name ?? "雙手");
 
-  const ap = power(attLv, a.m.exp, a.attrs.str) * (100 + (move.hit ?? 0)) / 100;
+  const ap = power(attLv, a.m.exp, a.attrs.str) * (100 + (move.hit ?? 0) + (opts.hit ?? 0)) / 100
+    * (a.m.conditions?.drunk ? 0.8 : 1);
   const learn = (f: Fighter, id: string | undefined) => { if (f.player && id) improve(f.m, id, 1); };
   learn(a, basic?.id);
   learn(a, sp?.id);
@@ -99,7 +106,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number): Blow {
   }
   // damage
   const base = a.attrs.str + attLv + (a.weapon?.damage ?? 0);
-  let dmg = Math.floor(base * (0.5 + 0.5 * rand()) * (100 + (move.dmg ?? 0)) / 100);
+  let dmg = Math.floor(base * (0.5 + 0.5 * rand()) * (100 + (move.dmg ?? 0) + (opts.dmg ?? 0)) / 100);
   if (a.m.jiali > 0 && a.m.neili >= a.m.jiali) {
     a.m.neili -= a.m.jiali;
     dmg += a.m.jiali;
@@ -111,13 +118,18 @@ export function strike(a: Fighter, d: Fighter, rand: () => number): Blow {
   d.m.qi.eff = Math.max(0, d.m.qi.eff - Math.floor(dmg / (a.weapon ? 3 : 5)));
   if (d.m.qi.cur > d.m.qi.eff) d.m.qi.cur = d.m.qi.eff;
   text += `\n${hitWord(dmg, d.m.qi.max, !!a.weapon)}`;
+  if (move.condition && rand() < (move.condition.chance ?? 1)) {
+    const c = (d.m.conditions ??= {});
+    c[move.condition.id] = Math.max(c[move.condition.id] ?? 0, move.condition.ticks);
+    blowCondition = move.condition.id;
+  }
   if (d.m.qi.cur > 0) text += `（$n睇落${healthWord(d.m.qi)}）`;
   // experience: only for hitting someone not far below you
   if (a.player && d.m.exp * 3 + 30 >= a.m.exp) {
     a.m.exp += 1 + Math.min(4, Math.floor(Math.max(0, d.m.exp - a.m.exp) / 2000));
     a.m.pot = Math.min(potCap(a.m), a.m.pot + 1);
   }
-  return { text, hit: true, damage: dmg };
+  return { text, hit: true, damage: dmg, condition: blowCondition };
 }
 
 /** Most 潛能 one may hold. */

@@ -84,6 +84,10 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 - Done: get / drop / put (bags, `ItemDef.container`) / give (items or money, to players or NPCs; NPC reactions
   `on: "give"`), doors players build (`door` / `door_open` tiles; open / close / lock / unlock, any `key` item),
   NPC `drops` on death; things on the ground saved per tile (save v5: `ground`, `locks`).
+- Done: 絕招 (`perform`, rules/body.ts): `SkillDef.performs` (level, 內力, several blows, extra hit / damage, stun,
+  condition), cooldown `pfCool`; conditions (`C.conditions`: 中毒 poison, 醉酒 drunk; hurt per tick, stop natural
+  healing of that pool, drunk staggers walking and lowers hitting; from beast moves, food, drink; cured by
+  `food.cure`); flasks (`ItemDef.liquid`, `C.liquids`; `fill` near water or from an NPC with `fills`, drink by eat).
 - Not planned: wizard commands (content is records + git), ES2 classes (commoner / fighter; replaced by 師承).
 
 ## Architecture rules
@@ -98,7 +102,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 - Only tiles players changed are saved (`World.edits`); scenes are saved by tile key.
 - All content is records in registries (owner's wish, 2026-12-10: every kind of data handled the same way,
   addable and removable, nothing hard-coded). `content.ts` holds `C` = { tiles, items, recipes, races, genders,
-  skills, npcs, topics, places, roomtexts, shichen, verbs, quests, reactions, socials, traits }, each a `Registry` (`registry.ts`: add / remove / get / list / find), filled from
+  skills, npcs, topics, places, roomtexts, shichen, verbs, quests, reactions, socials, traits, conditions, liquids }, each a `Registry` (`registry.ts`: add / remove / get / list / find), filled from
   `src/shared/data/*.ts` (plain records). Rules read record fields and never name a record id in code (look a
   thing up by a field, e.g. the basic skill whose `weapon` matches). `checkContent()` lists broken references
   and must stay empty (tested). A world records what it needs from content in its save (e.g. NPC states), and a

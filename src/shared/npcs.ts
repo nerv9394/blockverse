@@ -62,6 +62,8 @@ export interface NpcDef {
   sells?: string[];
   /** Buys anything with a price, for half. */
   buys?: boolean;
+  /** Fills flasks with this drink, for this much a sip (店小二: wine). */
+  fills?: { liquid: string; price: number };
   /** Keeps money for people (錢莊). */
   bank?: boolean;
   /** Groups it belongs to, for reactions shared by many NPCs (鎮民, 商人, 俠客, 師父, 五鼠, 野獸…). */

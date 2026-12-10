@@ -20,7 +20,8 @@ export const NPCS: NpcDef[] = [
       "消息|rumors|news": "「呢排鎮上多咗好多江湖人物，連北俠都喺城隍廟借宿，你話奇唔奇？」",
       "住店|食嘢": "「小店嘅饅頭同燒雞最出名！打 list 睇吓價錢啦。」",
     },
-    sells: ["mantou", "shaoji"],
+    sells: ["mantou", "shaoji", "shaojiu", "xingjiu", "jiudai"],
+    fills: { liquid: "wine", price: 5 },
   },
   {
     id: "qianzhanggui", name: "錢掌櫃", ids: ["qian zhanggui", "zhanggui", "banker"], gender: "male", tags: ["鎮民", "商人"],
@@ -44,7 +45,7 @@ export const NPCS: NpcDef[] = [
       "消息|rumors|news": "「早幾日有個好似猴子咁嘅白耳怪獸喺北門外出沒，識企起身行路，你出城要小心。」",
       "木頭|石頭|鐵": "「你喺城外掘到嘅材料，小店都收㗎，sell 就得。」",
     },
-    sells: ["mantou", "jinchuang", "buyi"],
+    sells: ["mantou", "jinchuang", "jiedu", "buyi", "budai", "yaoshi"],
     buys: true,
   },
   {
@@ -221,7 +222,7 @@ export const NPCS: NpcDef[] = [
     chat: ["猾褢喺洞口低聲嘶吼。", "猾褢背上嘅硬鬣一條條豎起。"],
     ask: {},
     skills: { unarmed: 32, dodge: 22, parry: 22 }, exp: 3_000, qi: 320, attrs: { str: 20, dex: 14, con: 18 },
-    moves: [{ text: "$N雙臂一合，箍向$n嘅$l！", dmg: 20 }, { text: "$N低頭用背上嘅硬鬣刺向$n嘅$l。", hit: 10 }],
+    moves: [{ text: "$N雙臂一合，箍向$n嘅$l！", dmg: 20 }, { text: "$N低頭用背上嘅硬鬣刺向$n嘅$l，鬣尖泛住青光。", hit: 10, condition: { id: "poison", ticks: 12, chance: 0.5 } }],
     defend: ["$n背上硬鬣一豎，呢招打落去好似打中咗刺蝟，滑咗開去。", "$n怪叫一聲，向後一縮，避開咗。"],
     drops: [{ item: "hualie", chance: 0.5 }],
     reward: { exp: 180 }, respawn: 120,

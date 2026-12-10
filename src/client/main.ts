@@ -437,7 +437,7 @@ function onEvent(e: SessionEvent): void {
       if (e.mine) {
         if (e.message) out(e.message, "good");
         if (e.message && (TALK_ACTIONS.has(a.type) || (a.type === "clan" && a.op === "say"))) chatOut(e.message, "mine");
-        carryOn(a, e.message);
+        carryOn();
         if (a.type === "create" || a.type === "admit") { finishCreation(); return; }
         if (a.type === "retire") { save(); startWizard(); return; }
         if (a.type === "move" || a.type === "scene") showRoom(); else drawMap();
@@ -647,13 +647,12 @@ function notUnderstood(input: string, message: string, word: string, options: Gu
 
 // ---------- doing things again ----------
 // 再 / ! repeats the last command that did something; "掘東 4次", "東×5", "#3 練劍" repeat a command (one after
-// another as each one lands, stopping at the first failure); digging keeps on until the block breaks.
+// another as each one lands, stopping at the first failure). Without a count a command runs once (owner's wish).
 const REPEAT_MAX = 20;
 let lastLine = "";
 let repeat: { line: string; left: number } | null = null;
-let autoDig: Action | null = null;
 let againTimer = 0;
-function stopRepeat(): void { repeat = null; autoDig = null; clearTimeout(againTimer); }
+function stopRepeat(): void { repeat = null; clearTimeout(againTimer); }
 function splitRepeat(line: string): { line: string; n: number } | null {
   const t = line.trim();
   const m = t.match(/^#\s*(\d+)\s+(.+)$/);
@@ -664,13 +663,7 @@ function splitRepeat(line: string): { line: string; n: number } | null {
   return { line: cmd.trim(), n: Math.min(n, REPEAT_MAX) };
 }
 /** After one of my actions lands: carry on with a repeat or a dig in progress. */
-function carryOn(a: Action, message: string | undefined): void {
-  if (a.type === "dig" && /（\d+\/\d+）/.test(message ?? "")) {
-    autoDig = a;
-    againTimer = window.setTimeout(() => { if (autoDig) act(autoDig); }, 220);
-    return;
-  }
-  autoDig = null;
+function carryOn(): void {
   if (repeat && repeat.left > 0) {
     const r = repeat;
     r.left--;

@@ -9,6 +9,8 @@ export type Parsed =
   | { kind: "look"; target?: string }
   | { kind: "inventory" }
   | { kind: "score" }
+  | { kind: "hp" }
+  | { kind: "time" }
   | { kind: "recipes" }
   | { kind: "help" }
   | { kind: "map" }
@@ -48,7 +50,12 @@ export const HELP = `常用指令（括號入面係中文寫法）：
   craft <物品>（合成）     例如 craft 木板
   recipes（配方）          睇合成配方
   i / inventory（背包）    睇身上有咩
-  score / sc（狀態）       睇角色資料
+  score / sc（狀態）       睇角色資料、武者等級同經驗
+  hp（氣血）               睇精、氣、神同內力
+  time（時辰）             睇而家係咩時辰
+  dazuo <數>（打坐）       用氣練內力，例如 dazuo 30（要學過內功）
+  tuna <數>（吐納）        用精練神，例如 tuna 30（要學過內功）
+  halt（停）               停止打坐或者吐納
   describe <描述>         寫自己嘅外觀
   retire <角色名>（歸隱）  放棄呢個角色，身上物品全部消失，重新建立角色
   say <說話> 或者 '說話     講嘢
@@ -91,6 +98,19 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "inventory" };
     case "score": case "sc": case "狀態":
       return { kind: "score" };
+    case "hp": case "氣血":
+      return { kind: "hp" };
+    case "time": case "時辰": case "時間":
+      return { kind: "time" };
+    case "dazuo": case "exercise": case "打坐":
+    case "tuna": case "respirate": case "吐納": {
+      const type = ["dazuo", "exercise", "打坐"].includes(verb) ? "dazuo" : "tuna";
+      const amount = Number(args[0]);
+      return Number.isFinite(amount) && amount > 0 ? { kind: "action", action: { type, player, amount } }
+        : { kind: "error", message: `用法：${type} <數量>，例如 ${type} 30` };
+    }
+    case "halt": case "停": case "停止":
+      return { kind: "action", action: { type: "halt", player } };
     case "recipes": case "配方":
       return { kind: "recipes" };
     case "help": case "?": case "說明":

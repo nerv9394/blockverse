@@ -1,5 +1,5 @@
 // Local saves, one per world (seed). Storage can be missing or throw, so every call is guarded.
-import type { SaveData } from "../shared/game.js";
+import { SAVE_VERSION, type SaveData } from "../shared/game.js";
 
 const INDEX = "blockverse.worlds";
 const worldKey = (seed: string) => `blockverse.world.${seed}`;
@@ -22,7 +22,8 @@ export function loadWorld(seed: string): SaveData | null {
   try {
     const raw = localStorage.getItem(worldKey(seed));
     const data = raw ? (JSON.parse(raw) as SaveData) : null;
-    return data && (data.version === 1 || data.version === 2) ? data : null;
+    // every save version so far (1 to SAVE_VERSION) still loads
+    return data && Number.isInteger(data.version) && data.version >= 1 && data.version <= SAVE_VERSION ? data : null;
   } catch {
     return null;
   }

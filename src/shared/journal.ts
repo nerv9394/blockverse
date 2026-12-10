@@ -52,7 +52,8 @@ export function verifyImport(req: ImportRequest): Verdict {
   }
   const replayed = g.players.get(playerId)!;
   if (!replayed.character) return { ok: false, reason: "未建立角色。" };
-  if (!sameJson(replayed.character, req.claim.character) || !sameJson(replayed.inventory, req.claim.inventory)) {
+  if (!sameJson(replayed.character, req.claim.character) || !sameJson(replayed.inventory, req.claim.inventory)
+    || (req.claim.martial && !sameJson(replayed.martial, req.claim.martial))) {
     return { ok: false, reason: "角色資料同紀錄對唔上，資料可能俾人改過。" };
   }
   return { ok: true, player: replayed, hash: journalHash(req) };

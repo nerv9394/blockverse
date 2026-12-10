@@ -3,7 +3,9 @@
 import { ATTRS, GENDERS, RACES, checkDesc, checkName, describeCharacter, rollAttributes, type GenderId } from "../shared/character.js";
 import { HELP, parse } from "../shared/commands.js";
 import { ITEMS, RECIPES, TILES } from "../shared/content.js";
-import { Game, type Action } from "../shared/game.js";
+import { Game, seesEvent, type Action, type GameEvent } from "../shared/game.js";
+import { formatMoney, healthWord, rankOf, type Pool } from "../shared/martial.js";
+import { TICK_MS, formatClock, skyLine } from "../shared/time.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
 import { hostRoom, joinRoom, newRoomCode, peerAvailable } from "./net.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
@@ -59,6 +61,8 @@ function showRoom(): void {
   const v = describeRoom(game.world, p.x, p.y, game.scenes.get(key(p.x, p.y)));
   out(`【${v.title}】`, "title");
   if (v.desc) out(v.desc);
+  const sky = game.world.isTown(p.x, p.y) || !v.scene ? skyLine(game.time) : "";
+  if (sky) out(sky, "sys");
   if (v.around) out(v.around, "sys");
   const details = v.scene ? Object.keys(v.scene.details) : [];
   if (details.length) out(`你可以仔細睇睇：${details.join("、")}`, "sys");
@@ -99,6 +103,7 @@ function inventory(): void {
 
 function score(): void {
   const c = me().character!;
+  const m = me().martial!;
   const race = RACES.find((r) => r.id === c.race)?.name;
   const gender = GENDERS.find((g) => g.id === c.gender)?.name;
   const rows: string[] = [];
@@ -106,7 +111,25 @@ function score(): void {
     const [a, b] = [ATTRS[i], ATTRS[i + 1]];
     rows.push(`  ${a[1]}：${String(c.attrs[a[0]]).padStart(2)}    ${b[1]}：${String(c.attrs[b[0]]).padStart(2)}`);
   }
-  out(`【${c.name}】${race}　${gender}\n${rows.join("\n")}`, "box");
+  out(`【${rankOf(m.exp)}】${c.name}　${race}　${gender}\n${rows.join("\n")}\n`
+    + `  經驗：${m.exp}　　潛能：${m.pot}\n  身上：${formatMoney(m.money)}　　錢莊：${formatMoney(m.bank)}`, "box");
+}
+
+function poolLine(label: string, p: Pool): string {
+  return `  ${label}：${String(p.cur).padStart(4)} / ${String(p.eff).padStart(4)}${p.eff < p.max ? `（受傷，上限 ${p.max}）` : ""}`;
+}
+
+function hp(): void {
+  const m = me().martial!;
+  out(`${poolLine("精", m.jing)}\n${poolLine("氣", m.qi)}\n${poolLine("神", m.shen)}\n`
+    + `  內力：${String(m.neili).padStart(4)} / ${String(m.maxNeili).padStart(4)}${m.jiali ? `　（加力 ${m.jiali}）` : ""}\n`
+    + `  你而家睇落${healthWord(m.qi)}。`, "box");
+}
+
+function showEvents(events: GameEvent[] | undefined): void {
+  const p = game.players.get(ME);
+  if (!p || !events) return;
+  for (const e of events) if (seesEvent(e, p)) out(e.text, e.to ? "good" : "say");
 }
 
 function recipes(): void {
@@ -127,15 +150,18 @@ function onEvent(e: SessionEvent): void {
   switch (e.kind) {
     case "ready": guestReady(); break;
     case "applied": {
-      scheduleSave();
       const a = e.action;
+      if (a.type === "tick") { showEvents(e.events); if (game.time % 15 === 0) scheduleSave(); return; }
+      scheduleSave();
       if (e.mine) {
         if (e.message) out(e.message, "good");
+        showEvents(e.events);
         if (a.type === "create" || a.type === "admit") { finishCreation(); return; }
         if (a.type === "retire") { save(); startWizard(); return; }
         if (a.type === "move" || a.type === "scene") showRoom(); else drawMap();
       } else {
         othersMoved(a);
+        showEvents(e.events);
         drawMap();
       }
       break;
@@ -180,6 +206,8 @@ function run(line: string): void {
     case "look": if (c.target) look(c.target); else showRoom(); break;
     case "inventory": inventory(); break;
     case "score": score(); break;
+    case "hp": hp(); break;
+    case "time": out(`而家係${formatClock(game.time)}。${skyLine(game.time)}`, "sys"); break;
     case "recipes": recipes(); break;
     case "help": out(HELP, "box"); break;
     case "map": toggleMap(); break;
@@ -217,7 +245,7 @@ function mainChips(): Chip[] {
     { label: "掘…", onTap: () => setChips([...dirChips("dig"), back]) },
     { label: "放…", onTap: placeChips },
     { label: "合成…", onTap: craftChips },
-    cmd("背包", "i"), cmd("狀態", "score"), cmd("說明", "help"),
+    cmd("背包", "i"), cmd("狀態", "score"), cmd("氣血", "hp"), cmd("說明", "help"),
   ];
 }
 
@@ -575,6 +603,12 @@ $<HTMLFormElement>("newWorld").addEventListener("submit", (e) => {
   openWorld(seed);
 });
 document.addEventListener("visibilitychange", () => { if (document.hidden) save(); });
+window.addEventListener("pagehide", save);
+
+// the heartbeat: single player and host move time on; a guest follows the host's ticks
+window.setInterval(() => {
+  if (session && mode !== "guest") session.act({ type: "tick", player: ME });
+}, TICK_MS);
 
 // ---------- start ----------
 try { mapOn = localStorage.getItem("blockverse.map") !== "0"; } catch { /* ignore */ }

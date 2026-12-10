@@ -69,7 +69,13 @@ Reply to the owner in Cantonese (Traditional Chinese).
 - Content is data (`content.ts`, `character.ts` races, `rooms.ts` text pools). Balance rule: race bonuses
   sum to the same total; anything a player can author must be checked by the shared rules.
 - `src/client/` is the browser UI only. It turns input into commands/Actions and prints what it reads.
-- Saves (`SaveData`) are versioned (now 3: adds journal, dig damage, import hashes); old saves must keep loading.
+- Saves (`SaveData`) are versioned (now 4: v3 added journal, dig damage, import hashes; v4 adds `time` and
+  `Player.martial`); old saves must keep loading (`client/storage.ts` accepts 1..SAVE_VERSION).
+- Time only moves with `tick` actions (heartbeat, `TICK_MS` = 2 s, sent by the single player or the host, never
+  by guests). Heartbeat work (recovery, 打坐, NPCs, combat rounds) runs inside `tick`, and any "randomness"
+  there comes from `hash2(world seed, game time, …)`. Runs of ticks are merged into one journal entry (`n`).
+- What other players should see comes back as `Result.events` (`GameEvent`: `to` one player, `at` a tile, or
+  everyone); every copy of the game makes the same events, so they never travel over the network.
 - Replay must stay exact: any state change must come from `Game.apply`, and nothing in `apply` may depend on
   anything outside the game state and the action (no clocks, no randomness).
 - The UI talks to a `Session` (`LocalSession`, `HostSession`, `GuestSession` in `protocol.ts`), never to

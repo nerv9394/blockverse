@@ -2,7 +2,7 @@
 // the host checks them with the shared rules and broadcasts the ones that succeed,
 // and every guest applies the same actions in the same order to its own copy.
 // A Link is any message pipe (WebRTC data channel, or an in-memory pair in tests).
-import { Game, type Action, type SaveData } from "./game.js";
+import { Game, type Action, type GameEvent, type SaveData } from "./game.js";
 import { verifyImport, type ImportRequest } from "./journal.js";
 
 export interface Link {
@@ -31,7 +31,7 @@ export type Msg =
 
 export type SessionEvent =
   | { kind: "ready" }
-  | { kind: "applied"; action: Action; mine: boolean; message?: string }
+  | { kind: "applied"; action: Action; mine: boolean; message?: string; events?: GameEvent[] }
   | { kind: "fail"; message: string }
   | { kind: "said"; from: string; chat: ChatKind; text: string; x: number; y: number }
   | { kind: "notice"; text: string }
@@ -48,7 +48,8 @@ export interface Session {
 }
 
 const CHAT_MAX = 200;
-const GUEST_ACTIONS = new Set<Action["type"]>(["move", "dig", "place", "craft", "create", "describe", "scene"]);
+/** What a guest may ask for. Not tick (only the host's clock moves time), not admit (host only). */
+const GUEST_ACTIONS = new Set<Action["type"]>(["move", "dig", "place", "craft", "create", "describe", "scene", "retire", "dazuo", "tuna", "halt"]);
 
 export class HostSession implements Session {
   readonly me: string;
@@ -63,8 +64,8 @@ export class HostSession implements Session {
 
   act(a: Action): void {
     const r = this.g.apply({ ...a, player: this.me } as Action, this.clock());
-    if (!r.ok) { this.emit({ kind: "fail", message: r.message ?? "做唔到。" }); return; }
-    this.emit({ kind: "applied", action: a, mine: true, message: r.message });
+    if (!r.ok) { if (a.type !== "tick") this.emit({ kind: "fail", message: r.message ?? "做唔到。" }); return; }
+    this.emit({ kind: "applied", action: a, mine: true, message: r.message, events: r.events });
     this.broadcast({ t: "applied", action: { ...a, player: this.me } as Action, time: this.now() });
   }
 
@@ -108,7 +109,7 @@ export class HostSession implements Session {
         if (!r.ok) { link.send({ t: "fail", message: r.message ?? "做唔到。" }); return; }
         link.send({ t: "applied", action: a, time: this.now(), message: r.message });
         this.broadcast({ t: "applied", action: a, time: this.now() }, uid);
-        this.emit({ kind: "applied", action: a, mine: false });
+        this.emit({ kind: "applied", action: a, mine: false, events: r.events });
         break;
       }
       case "chat": this.say(uid, m.kind, m.text); break;
@@ -118,14 +119,14 @@ export class HostSession implements Session {
         const v = verifyImport(m.req);
         if (!v.ok) { link.send({ t: "verdict", ok: false, reason: v.reason }); return; }
         if (this.g.imports.has(v.hash)) { link.send({ t: "verdict", ok: false, reason: "呢個角色已經帶入過呢個世界。" }); return; }
-        const a: Action = { type: "admit", player: uid, name: v.player.character!.name, character: v.player.character!, inventory: v.player.inventory };
+        const a: Action = { type: "admit", player: uid, name: v.player.character!.name, character: v.player.character!, inventory: v.player.inventory, martial: v.player.martial };
         const r = this.g.apply(a, this.clock());
         if (!r.ok) { link.send({ t: "verdict", ok: false, reason: r.message }); return; }
         this.g.imports.add(v.hash);
         link.send({ t: "verdict", ok: true });
         link.send({ t: "applied", action: a, time: this.now(), message: r.message });
         this.broadcast({ t: "applied", action: a, time: this.now() }, uid);
-        this.emit({ kind: "applied", action: a, mine: false });
+        this.emit({ kind: "applied", action: a, mine: false, events: r.events });
         break;
       }
     }
@@ -180,8 +181,8 @@ export class GuestSession implements Session {
       case "join": this.g?.addPlayer(m.uid, m.name); break;
       case "applied": {
         if (!this.g) return;
-        this.g.apply(m.action, m.time);
-        this.emit({ kind: "applied", action: m.action, mine: m.action.player === this.me, message: m.message });
+        const r = this.g.apply(m.action, m.time);
+        this.emit({ kind: "applied", action: m.action, mine: m.action.player === this.me, message: m.message, events: r.events });
         break;
       }
       case "fail": this.emit({ kind: "fail", message: m.message }); break;
@@ -199,8 +200,8 @@ export class LocalSession implements Session {
   game(): Game { return this.g; }
   act(a: Action): void {
     const r = this.g.apply({ ...a, player: this.me } as Action, this.clock());
-    if (!r.ok) this.emit({ kind: "fail", message: r.message ?? "做唔到。" });
-    else this.emit({ kind: "applied", action: a, mine: true, message: r.message });
+    if (!r.ok) { if (a.type !== "tick") this.emit({ kind: "fail", message: r.message ?? "做唔到。" }); }
+    else this.emit({ kind: "applied", action: a, mine: true, message: r.message, events: r.events });
   }
   chat(kind: ChatKind, text: string): void {
     const p = this.g.players.get(this.me);

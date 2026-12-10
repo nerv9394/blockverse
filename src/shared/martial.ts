@@ -1,0 +1,165 @@
+// 武者 stats in the style of XKX / ES2: 精 氣 神 pools, 內力, experience and rank.
+// Pure data and functions; Game.apply calls these.
+import type { Attributes } from "./character.js";
+
+/** A pool like XKX's qi / eff_qi / max_qi: cur ≤ eff ≤ max. eff below max means injured. */
+export interface Pool { cur: number; eff: number; max: number }
+
+export interface SkillState { lv: number; pts: number }
+
+export type BusyKind = "dazuo" | "tuna";
+
+export interface Martial {
+  /** 經驗: from combat (and later quests). Caps skill levels. */
+  exp: number;
+  /** 潛能: spent to learn from masters, earned with experience. */
+  pot: number;
+  /** 精: spent studying. 氣: health, spent by practice and 打坐. 神: clarity, hurt by 內力 blows. */
+  jing: Pool;
+  qi: Pool;
+  shen: Pool;
+  neili: number;
+  maxNeili: number;
+  /** 加力: extra 內力 put into each blow. */
+  jiali: number;
+  skills: Record<string, SkillState>;
+  /** basic skill id -> special skill id */
+  enabled: Record<string, string>;
+  /** NPC id of the master the player is apprenticed to. */
+  master?: string;
+  /** Money carried and in the bank, in 文 (copper coins). */
+  money: number;
+  bank: number;
+  busy?: { kind: BusyKind; left: number };
+  fight?: { target: string; kill: boolean };
+  /** Ticks left lying unconscious. */
+  faint?: number;
+  wield?: string;
+  wear?: string;
+}
+
+export const RANKS: [number, string][] = [
+  [0, "不入流"], [1_000, "三流"], [8_000, "二流"], [50_000, "一流"], [300_000, "宗師"],
+];
+
+export function rankOf(exp: number): string {
+  let name = RANKS[0][1];
+  for (const [min, n] of RANKS) if (exp >= min) name = n;
+  return name;
+}
+
+/** Highest level any skill may reach with this much experience (XKX: level³ / 10 ≤ exp). */
+export function canRaise(level: number, exp: number): boolean {
+  return Math.floor((level * level * level) / 10) <= exp;
+}
+
+export const START_POT = 100;
+export const START_MONEY = 300;
+
+export function baseMax(attrs: Attributes) {
+  return {
+    jing: 50 + (attrs.wis + attrs.spi) * 2,
+    qi: 50 + (attrs.con + attrs.str) * 2,
+    shen: 50 + (attrs.cps + attrs.cor) * 2,
+  };
+}
+
+const full = (max: number): Pool => ({ cur: max, eff: max, max });
+
+export function newMartial(attrs: Attributes): Martial {
+  const b = baseMax(attrs);
+  return {
+    exp: 0, pot: START_POT,
+    jing: full(b.jing), qi: full(b.qi), shen: full(b.shen),
+    neili: 0, maxNeili: 0, jiali: 0,
+    skills: {}, enabled: {},
+    money: START_MONEY, bank: 0,
+  };
+}
+
+export function skillLevel(m: Martial, id: string): number {
+  return m.skills[id]?.lv ?? 0;
+}
+
+/** Effective level of a basic skill: half the basic level, plus the special skill enabled on it (XKX). */
+export function effLevel(m: Martial, basic: string): number {
+  const sp = m.enabled[basic];
+  return Math.floor(skillLevel(m, basic) / 2) + (sp ? skillLevel(m, sp) : 0);
+}
+
+/** Upper limit for 最大內力: 10 per level of 內功 (special + half basic, as in XKX). */
+export function neiliCap(forceEff: number): number {
+  return forceEff * 10;
+}
+
+/** Upper limit for 最大神: the starting value plus 3 per level of 內功. */
+export function shenCap(attrs: Attributes, forceEff: number): number {
+  return baseMax(attrs).shen + forceEff * 3;
+}
+
+/** Heartbeat recovery of 精 氣 神 (injuries heal slowly, every 5th tick). */
+export function recover(m: Martial, attrs: Attributes, time: number): void {
+  const fighting = !!m.fight;
+  for (const [pool, attr] of [[m.jing, attrs.spi], [m.qi, attrs.con], [m.shen, attrs.cps]] as const) {
+    if (!fighting && time % 5 === 0 && pool.eff < pool.max) pool.eff += 1;
+    if (pool.cur < pool.eff) {
+      const gain = fighting ? 1 : 1 + Math.floor(pool.max / 40) + Math.floor(attr / 10);
+      pool.cur = Math.min(pool.eff, pool.cur + gain);
+    }
+  }
+}
+
+export const MEDITATE_MIN = 10;
+export const MEDITATE_PER_TICK = 10;
+
+export interface BusyStep { done: boolean; grew?: "neili" | "shen"; capped?: boolean }
+
+/**
+ * One tick of 打坐 (氣 -> 內力) or 吐納 (精 -> 神). The cost was paid when it started;
+ * here it flows in. Overflowing twice the maximum raises the maximum by one, up to the cap.
+ */
+export function meditateStep(m: Martial, attrs: Attributes, forceEff: number): BusyStep {
+  const b = m.busy!;
+  const n = Math.min(MEDITATE_PER_TICK, b.left);
+  b.left -= n;
+  const out: BusyStep = { done: b.left <= 0 };
+  if (b.kind === "dazuo") {
+    m.neili += n;
+    if (m.neili > m.maxNeili * 2) {
+      if (m.maxNeili < neiliCap(forceEff)) { m.maxNeili += 1; out.grew = "neili"; }
+      else out.capped = true;
+      m.neili = m.maxNeili;
+    }
+  } else {
+    m.shen.cur += n;
+    if (m.shen.cur > m.shen.max * 2) {
+      if (m.shen.max < shenCap(attrs, forceEff)) { m.shen.max += 1; m.shen.eff = m.shen.max; out.grew = "shen"; }
+      else out.capped = true;
+      m.shen.cur = m.shen.max;
+    }
+  }
+  if (out.done) delete m.busy;
+  return out;
+}
+
+/** Money in words: 3兩黃金 12兩白銀 50文銅錢 (100 文 = 1 兩白銀, 100 兩白銀 = 1 兩黃金). */
+export function formatMoney(wen: number): string {
+  if (wen <= 0) return "冇錢";
+  const gold = Math.floor(wen / 10_000), silver = Math.floor((wen % 10_000) / 100), copper = wen % 100;
+  const parts: string[] = [];
+  if (gold) parts.push(`${gold}兩黃金`);
+  if (silver) parts.push(`${silver}兩白銀`);
+  if (copper) parts.push(`${copper}文銅錢`);
+  return parts.join(" ");
+}
+
+/** A word for how hurt someone looks, from the share of 氣 left (XKX status_msg style). */
+export function healthWord(p: Pool): string {
+  const r = p.max ? p.cur / p.max : 0;
+  if (r >= 1) return "精神飽滿";
+  if (r > 0.8) return "略有倦意";
+  if (r > 0.6) return "氣喘吁吁";
+  if (r > 0.4) return "腳步踉蹌";
+  if (r > 0.2) return "搖搖欲墜";
+  return "奄奄一息";
+}

@@ -4,6 +4,8 @@ import { DUG_TILE, ITEMS, RECIPES, TILES } from "./content.js";
 import { World, key } from "./world.js";
 import { checkDesc, checkName, rollAttributes, RACES, GENDERS, type Character } from "./character.js";
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
+import { MEDITATE_MIN, effLevel, meditateStep, newMartial, recover, type Martial } from "./martial.js";
+import { SHICHEN_NEWS, clockAt } from "./time.js";
 
 export type Dir = "n" | "s" | "e" | "w";
 
@@ -18,13 +20,24 @@ export type Action =
   /** Give up the character: it and everything carried are gone; creation starts again. */
   | { type: "retire"; player: string; confirm: string }
   /** Only a host issues this, after verifying a guest's journal (see journal.ts). */
-  | { type: "admit"; player: string; name: string; character: Character; inventory: Record<string, number> };
+  | { type: "admit"; player: string; name: string; character: Character; inventory: Record<string, number>; martial?: Martial }
+  /** The heartbeat: time moves on by n ticks. Sent by the single player or the host, never by guests. */
+  | { type: "tick"; player: string; n?: number }
+  /** 打坐 (氣 -> 內力) and 吐納 (精 -> 神). */
+  | { type: "dazuo"; player: string; amount: number }
+  | { type: "tuna"; player: string; amount: number }
+  /** Stop 打坐 / 吐納 (and, later, fighting). */
+  | { type: "halt"; player: string };
 
 /** One applied action and when it happened (ms, from the client clock). */
 export interface JournalEntry { a: Action; t: number }
 
 /** Most of any one item a character may bring into another world. */
 export const IMPORT_CAP = 64;
+/** Most money (文) a character may bring into another world; bank savings stay behind. */
+export const IMPORT_MONEY_CAP = 10_000;
+/** Most ticks one tick action may carry. */
+export const TICK_MAX = 10_000;
 
 export interface Player {
   id: string;
@@ -34,12 +47,37 @@ export interface Player {
   inventory: Record<string, number>;
   /** Missing until the player finishes character creation. */
   character?: Character;
+  /** 武者 stats; made with the character (and for older characters when loaded). */
+  martial?: Martial;
+}
+
+/**
+ * Something players see. `to`: only that player. `at`: everyone standing on that tile except `not`.
+ * Neither: everyone in the world (except `not`).
+ */
+export interface GameEvent {
+  text: string;
+  to?: string;
+  at?: [number, number];
+  not?: string[];
+}
+
+export function seesEvent(e: GameEvent, p: Player): boolean {
+  if (e.to) return e.to === p.id;
+  if (e.not?.includes(p.id)) return false;
+  return !e.at || (e.at[0] === p.x && e.at[1] === p.y);
 }
 
 export interface Result {
   ok: boolean;
+  /** For the player who acted. */
   message?: string;
+  /** For whoever can see them (see seesEvent); every copy of the game makes the same ones. */
+  events?: GameEvent[];
 }
+
+/** Actions that may still be done while busy (打坐) or unconscious. */
+const ALWAYS_OK = new Set<Action["type"]>(["tick", "halt", "describe", "retire", "admit", "create"]);
 
 export const REACH = 2;
 const DELTA: Record<Dir, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
@@ -47,7 +85,7 @@ const DELTA: Record<Dir, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0],
 export const isWalkable = (tile: string) => TILES[tile]?.walkable ?? false;
 
 export interface SaveData {
-  version: 1 | 2 | 3;
+  version: 1 | 2 | 3 | 4;
   seed: string;
   /** World generation version; missing means 1 (no town). */
   gen?: number;
@@ -60,7 +98,11 @@ export interface SaveData {
   damage?: [string, number][];
   /** v3: hashes of journals already admitted into this world, to stop double imports. */
   imports?: string[];
+  /** v4: ticks since the world began (game time). */
+  time?: number;
 }
+
+export const SAVE_VERSION = 4;
 
 export class Game {
   readonly world: World;
@@ -71,6 +113,9 @@ export class Game {
   readonly damage = new Map<string, number>();
   readonly journal: JournalEntry[] = [];
   readonly imports = new Set<string>();
+  /** Ticks since the world began. */
+  time = 0;
+  private events: GameEvent[] = [];
 
   constructor(seedText: string, gen?: number) {
     this.world = new World(seedText, gen);
@@ -92,15 +137,39 @@ export class Game {
 
   /** Apply an action; successful ones are added to the journal with time `t`. */
   apply(a: Action, t = 0): Result {
+    this.events = [];
     const r = this.rules(a);
-    if (r.ok) this.journal.push({ a: structuredClone(a), t });
+    if (r.ok) {
+      const last = this.journal[this.journal.length - 1];
+      // runs of heartbeats are kept as one entry, so idle time does not swell the journal
+      if (a.type === "tick" && last?.a.type === "tick" && last.a.player === a.player) last.a.n = (last.a.n ?? 1) + (a.n ?? 1);
+      else this.journal.push({ a: structuredClone(a), t });
+      if (this.events.length) r.events = this.events;
+    }
+    this.events = [];
     return r;
   }
+
+  private emit(e: GameEvent): void { this.events.push(e); }
+
+  /** Tell everyone else on p's tile. */
+  private room(p: Player, text: string): void { this.emit({ text, at: [p.x, p.y], not: [p.id] }); }
 
   private rules(a: Action): Result {
     const p = this.players.get(a.player);
     if (!p) return { ok: false, message: "未知玩家" };
+    if (a.type === "tick") {
+      const n = Math.floor(a.n ?? 1);
+      if (!(n >= 1 && n <= TICK_MAX)) return { ok: false };
+      for (let i = 0; i < n; i++) this.heartbeat();
+      return { ok: true };
+    }
     if (!p.character && a.type !== "create" && a.type !== "admit") return { ok: false, message: "請先建立角色" };
+    const m = p.martial;
+    if (m && !ALWAYS_OK.has(a.type)) {
+      if (m.faint) return { ok: false, message: "你昏迷不醒，乜都做唔到。" };
+      if (m.busy) return { ok: false, message: `你正在${m.busy.kind === "dazuo" ? "打坐" : "吐納"}，打 halt 可以停止。` };
+    }
     switch (a.type) {
       case "admit": {
         if (p.character) return { ok: false, message: "角色已經存在" };
@@ -115,6 +184,11 @@ export class Game {
         for (const [id, n] of Object.entries(a.inventory)) {
           if (ITEMS[id] && n > 0) p.inventory[id] = Math.min(IMPORT_CAP, Math.floor(n));
         }
+        p.martial = a.martial ? structuredClone(a.martial) : newMartial(p.character.attrs);
+        const mm = p.martial;
+        delete mm.fight; delete mm.busy; delete mm.faint;
+        mm.money = Math.min(IMPORT_MONEY_CAP, Math.max(0, Math.floor(mm.money)));
+        mm.bank = 0;
         return { ok: true, message: `${p.name}帶住行裝，踏入呢個世界。` };
       }
       case "create": {
@@ -132,15 +206,44 @@ export class Game {
           attrs: rollAttributes(a.roll >>> 0, a.race), desc: a.desc?.trim() ?? "",
         };
         p.name = p.character.name;
+        p.martial = newMartial(p.character.attrs);
         return { ok: true, message: `歡迎你，${p.character.name}。` };
       }
       case "retire": {
         if (a.confirm !== p.character!.name) return { ok: false, message: `要確認嘅話，請打 retire ${p.character!.name}` };
         const name = p.character!.name;
         delete p.character;
+        delete p.martial;
         p.inventory = {};
         for (const sc of this.scenes.values()) if (sc.owner === p.id) sc.owner = "";
         return { ok: true, message: `${name}決定歸隱江湖，從此再冇人見過佢。` };
+      }
+      case "dazuo": case "tuna": {
+        const mm = m!;
+        const what = a.type === "dazuo" ? "打坐" : "吐納";
+        if (mm.fight) return { ok: false, message: `打緊交點${what}呀！` };
+        if (effLevel(mm, "force") < 1) return { ok: false, message: `你未學過內功，${what}都係白費。先去學基本內功。` };
+        const amount = Math.floor(a.amount);
+        if (!(amount >= MEDITATE_MIN)) return { ok: false, message: `最少要用 ${MEDITATE_MIN} 點，例如 ${a.type} 30。` };
+        const pool = a.type === "dazuo" ? mm.qi : mm.jing;
+        if (amount >= pool.cur) return { ok: false, message: `你嘅${a.type === "dazuo" ? "氣" : "精"}唔夠。` };
+        pool.cur -= amount;
+        mm.busy = { kind: a.type, left: amount };
+        this.room(p, `${p.name}盤膝坐低，開始${what}。`);
+        return {
+          ok: true,
+          message: a.type === "dazuo" ? "你坐低嚟，閉目運氣，將體內嘅氣慢慢化成內力……" : "你閉目調息，一呼一吸之間收攝精神……",
+        };
+      }
+      case "halt": {
+        const mm = m!;
+        if (mm.busy) {
+          const what = mm.busy.kind === "dazuo" ? "打坐" : "吐納";
+          delete mm.busy;
+          this.room(p, `${p.name}停止${what}，企返起身。`);
+          return { ok: true, message: `你停止${what}，未化完嘅都散咗。` };
+        }
+        return { ok: false, message: "你而家冇做緊咩。" };
       }
       case "describe": {
         const err = checkDesc(a.text);
@@ -226,9 +329,32 @@ export class Game {
     }
   }
 
+  /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */
+  private heartbeat(): void {
+    this.time += 1;
+    const c = clockAt(this.time);
+    if (c.shichen !== clockAt(this.time - 1).shichen && SHICHEN_NEWS[c.shichen]) this.emit({ text: SHICHEN_NEWS[c.shichen]! });
+    for (const p of this.players.values()) {
+      const m = p.martial;
+      if (!m || !p.character) continue;
+      recover(m, p.character.attrs, this.time);
+      if (m.busy) {
+        const kind = m.busy.kind;
+        const s = meditateStep(m, p.character.attrs, effLevel(m, "force"));
+        if (s.grew === "neili") this.emit({ to: p.id, text: "你只覺丹田一熱，內力又深厚咗一分！" });
+        if (s.grew === "shen") this.emit({ to: p.id, text: "你只覺靈台清明，神又充沛咗一分！" });
+        if (s.capped) this.emit({ to: p.id, text: `你嘅${kind === "dazuo" ? "內力" : "神"}修為似乎到咗瓶頸，要再提升內功先得。` });
+        if (s.done) {
+          this.emit({ to: p.id, text: kind === "dazuo" ? "你行功完畢，吸一口氣，企返起身。" : "你吐納完畢，緩緩睜開眼。" });
+          this.room(p, `${p.name}${kind === "dazuo" ? "打坐" : "吐納"}完畢，企返起身。`);
+        }
+      }
+    }
+  }
+
   save(): SaveData {
     return {
-      version: 3,
+      version: SAVE_VERSION,
       seed: this.world.seedText,
       gen: this.world.gen,
       edits: [...this.world.edits.entries()],
@@ -237,6 +363,7 @@ export class Game {
       journal: structuredClone(this.journal),
       damage: [...this.damage.entries()],
       imports: [...this.imports],
+      time: this.time,
     };
   }
 
@@ -248,6 +375,9 @@ export class Game {
     for (const e of data.journal ?? []) g.journal.push(structuredClone(e));
     for (const [k, n] of data.damage ?? []) g.damage.set(k, n);
     for (const h of data.imports ?? []) g.imports.add(h);
+    g.time = data.time ?? 0;
+    // characters made before v0.5 get 武者 stats now
+    for (const p of g.players.values()) if (p.character && !p.martial) p.martial = newMartial(p.character.attrs);
     return g;
   }
 }

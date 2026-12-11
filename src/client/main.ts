@@ -1220,6 +1220,7 @@ function drawMap(): void {
   if (!mapOn || !game) return;
   const p = me();
   const cells: HTMLSpanElement[] = [];
+  const seen: { id: string; name: string }[] = [];
   const rx = stickSide === "off" || !mapOn ? 6 : 4;
   mapEl.style.setProperty("--cols", String(rx * 2 + 1));
   for (let dy = -2; dy <= 2; dy++) {
@@ -1234,12 +1235,47 @@ function drawMap(): void {
       s.dataset.dx = String(dx);
       s.dataset.dy = String(dy);
       if (walkGoal && walkGoal.x === x && walkGoal.y === y) s.className = "goal";
+      const others = [...game.players.values()].filter((o) => o.id !== ME && o.character && o.x === x && o.y === y);
+      const npcs = game.npcsAt(x, y);
       if (dx === 0 && dy === 0) { s.className = "me"; s.textContent = "@"; }
-      else if ([...game.players.values()].some((o) => o.id !== ME && o.x === x && o.y === y)) s.className = "other";
+      else if (others.length) {
+        // other players: the first character of their name on their own colour, so each can be told apart
+        s.className = "other";
+        s.style.background = playerColor(others[0].id);
+        s.style.color = "#1a1a1a";
+        s.textContent = [...others[0].name][0] ?? "?";
+        if (others.length > 1) s.dataset.more = String(others.length);
+        s.title = others.map((o) => o.name).join("、");
+        for (const o of others) if (!seen.some((x) => x.id === o.id)) seen.push(o);
+      } else if (npcs.length) {
+        s.className = npcs[0].def.beast ? "npc beast" : "npc";
+        s.textContent = [...npcs[0].def.name][0] ?? "?";
+        s.title = npcs.map((n) => n.def.name).join("、");
+      }
       cells.push(s);
     }
   }
+  if (seen.length) {
+    // who the coloured squares are
+    const key = document.createElement("div");
+    key.className = "legend";
+    for (const o of seen) {
+      const dot = document.createElement("b");
+      dot.style.background = playerColor(o.id);
+      dot.textContent = [...o.name][0] ?? "?";
+      key.append(dot, ` ${o.name}　`);
+    }
+    cells.push(key as unknown as HTMLSpanElement);
+  }
   mapEl.replaceChildren(...cells);
+}
+
+/** A steady colour for each player, so the same friend always looks the same on the map. */
+const PLAYER_COLORS = ["#7fd6b2", "#8fb8ff", "#f2a5c9", "#f5c96b", "#b9a2f5", "#ff9e7a", "#9be07f", "#7fd3e8"];
+function playerColor(id: string): string {
+  let h = 0;
+  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return PLAYER_COLORS[h % PLAYER_COLORS.length];
 }
 
 // ---------- worlds ----------

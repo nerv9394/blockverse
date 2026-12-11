@@ -4,6 +4,8 @@
 // Game rules read records' fields and never name a record in code.
 import { Registry } from "./registry.js";
 import { MEALS, type MealDef } from "./data/meals.js";
+import { LOCALES } from "./data/locales.js";
+import type { LocaleDef } from "./i18n.js";
 import type { GenderDef, RaceDef } from "./character.js";
 import type { SkillDef } from "./skills.js";
 import type { NpcDef } from "./npcs.js";
@@ -118,6 +120,8 @@ export const C = {
   liquids: new Registry<LiquidDef>("liquids", LIQUIDS),
   /** 飽食加成: what a good meal or drink leaves for a while. */
   meals: new Registry<MealDef>("meals", MEALS),
+  /** Languages (i18n.ts): string catalogs and record overlays. */
+  locales: new Registry<LocaleDef>("locales", LOCALES),
 };
 
 /** Every reference between records that points at nothing (empty when the content is sound). */

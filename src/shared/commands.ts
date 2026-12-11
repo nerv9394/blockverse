@@ -1,5 +1,6 @@
 // Turns typed MUD commands into Actions (which change the game) or views (which only read it).
 // English commands follow ES2/LPMud habits; Chinese aliases are accepted too.
+import { HELP_TOPICS, type HelpTopic } from "./data/help.js";
 import { C } from "./content.js";
 import type { Action } from "./game.js";
 import { DIRS, type DirId } from "./rooms.js";
@@ -26,7 +27,7 @@ export type Parsed =
   | { kind: "time" }
   | { kind: "socials" }
   | { kind: "recipes" }
-  | { kind: "help" }
+  | { kind: "help"; topic?: string }
   | { kind: "map" }
   | { kind: "worlds" }
   | { kind: "host" }
@@ -73,104 +74,10 @@ export function findItem(word: string): string | null {
   return some.length === 1 ? some[0].id : null;
 }
 
-export const HELP = `指令可以自由地打，不用空格：殺野狗、問展昭御貓、向說書先生打聽五鼠、學王教頭基本拳腳十次、
-買兩個饅頭、拜展昭為師、去北。名字說一半也行（展、小二）。看不懂的字，你選一次我就記住；
-也可以自己教：alias 揍 打（教新字）、alias kk 殺野狗（快捷指令）、unalias kk、alias 看全部。
-國語和粵語的說法都通（例如 挖／掘、撿／執、看／睇）。
-一次打幾個指令用分號：n;n;w　　重複：東 5次、挖東×3、#4 西；再做上一個指令打「再」或者按 ↻ 按鈕　　清除舊文字：清屏 / cls，或者按頂部「清屏」　　表情動作一覽：表情 / socials（例如 dunno、hmm、笑展昭）
-
-常用指令（括號裡是中文寫法）：
-  n s e w（北 南 東 西）  往那個方向走
-  look / l（看） [目標]    看四周，或者看人、細節
-  dig <方向>（挖）        挖旁邊的格子，例如 dig e
-  place <物品> <方向>（放） 例如 place 木板 n
-  craft <物品>（合成）     例如 craft 木板
-  recipes（配方）          看合成配方
-  i / inventory（背包）    看身上有什麼
-  score / sc（狀態）       看角色資料、武者等級和經驗
-  hp（氣血）               看精、氣、神和內力
-  time（時辰）             看現在是什麼時辰
-  skills / sk（技能）       看你會的武功；skills <師父> 看他教什麼
-  apprentice <人>（拜師）  拜師，例如 apprentice 展昭
-  learn <人> <武功> [次數]（學）  例如 learn 王教頭 基本拳腳 10
-  practice <基本武功> [次數]（練） 練 enable 了的特殊武功，例如 practice sword 10
-  enable <基本> <特殊>（激發）  例如 enable sword 南俠劍法；只打 enable 看現在用的是什麼
-  dazuo <數>（打坐）       用氣練內力，例如 dazuo 30（要學過內功）
-  tuna <數>（吐納）        用精練神，例如 tuna 30（要學過內功）
-  halt（停）               停止打坐、吐納，或者停止比試
-  fight <人>（比試）       和人切磋，打到一方氣不夠就停
-  kill <人或野獸>（殺）     拚命，打到一方昏倒或死亡
-  jiali <數>（加力）       每招用多少內力加強傷害
-  exert（運氣）            用 20 點內力補回氣
-買賣和錢莊（100 文 = 1 兩白銀，100 兩白銀 = 1 兩黃金）：
-  list（價目）             看這裡的人賣什麼
-  buy <物品> [數量]（買）   例如 buy 饅頭 2
-  sell <物品> [數量]（賣）  雜貨鋪和鐵匠鋪用半價收，當舖用六成價收
-  deposit <文> / all（存）  在錢莊存錢；死了身上的錢會不見，存起來就不會
-  withdraw <文> / all（取） 在錢莊取錢
-  wield / unwield <兵器>   拿起或收起兵器；wear / remove <衣甲> 穿上或脫下
-  eat <食物>（吃）          吃東西補氣，金創藥治傷
-物品和門：
-  get <物品|all> [數量]（撿）  撿地上的東西；get 饅頭 from 布袋 從袋子拿出來
-  drop <物品|all>（放下）      放在地上
-  put <物品> in <袋>（放進）   放進布袋（布袋可以裝 20 件）
-  give <物品> to <人>（給）    例如 給小二兩個饅頭、送展昭100文
-  open / close / lock / unlock <方向>（開門、關門、鎖門、開鎖） 自己蓋的木門；鎖門要有鑰匙
-絕招和身體：
-  perform [絕招] [人]（使出） 例如 使出御貓三撲；只打 perform 就用第一個會的絕招（要內力，有冷卻）
-  fill <酒袋>（裝水）         在水邊裝清水，在客店向小二裝酒
-  eat / drink（吃、喝）       解毒丹解毒、醒酒湯醒酒；喝酒會醉，醉了打不準、走路會走錯
-組隊和戰術：
-  follow <玩家>（跟隨）       他走你就跟著走；follow none 不再跟
-  team with <玩家>（組隊）     兩人都打就組成一隊，隊員跟著隊長；team leave 離隊
-  guard <人>（保護）           有人打他時你有機會擋在前面；guard none 停止
-  charge <人>（衝鋒）          用 20 點氣搶先出手，第一擊特別準又重
-  wimpy <百分比>               氣降到這個百分比以下就自動逃走，例如 wimpy 30
-  estimate <人>（估量）        估量一下對方有多厲害
-聊天：
-  shout <話>（大喊）           全世界都聽得到
-  chat <話>（閒聊）、rumor <話>（謠言，不顯示是誰說的）、tt <話>（隊伍頻道）
-  tell <玩家> <話>（私訊）     只有他收得到，他在哪裡都行；reply <話> 回覆最後找你的人
-  whisper <玩家> <話>（耳語）  同一個地方，其他人只知道你們說了悄悄話
-  tune [頻道]                  開啟或關閉某個頻道（shout、chat、rumor、team、tell）；只打 tune 看狀態
-  ignore [玩家]                不再收某個玩家說的話；再打一次取消；只打 ignore 看名單
-江湖技藝：
-  backstab <人>（偷襲）       趁對方還沒交手時偷襲，成功就重擊並讓他暈眩一陣；靠潛蹤術和敏捷
-  berserk（拚命）             用 30 點神發狂一陣：出手重三成，但防守變差
-  sneak <方向>（潛行）         悄悄走過去，沒有人察覺，兇獸一時也不會撲向你
-  steal <物品|錢> from <人>（偷） 靠妙手和敏捷；失手會被人抓住
-  search（搜索）              在野外找草藥、靈芝
-  identify <物品>（鑑定）      看清楚東西有什麼用
-  study <書> [次數]（讀）      讀書學武功，要識字；說書先生教讀書識字也賣書
-  heal [人]（醫）             用醫術替人或自己治傷，醫術高還能逼毒
-江湖生活：
-  read [號碼]（看告示）        看廣場告示板；post <標題> <內容>（貼告示）
-  clan（幫派）                 clan create <名>（開幫，五十兩）、clan invite <玩家>、clan join <名>、clan leave、clan say <話>
-  nick <綽號>                  改綽號；finger <玩家>（查）看別人的資料；praise <玩家>（稱讚）
-  keep / unkeep <物品>         保留著不會賣出、不會 drop all；abandon <武功>（放棄）
-  gain（進度）                 看上次 gain 之後得到多少經驗和技能
-任務：
-  quest <人>（任務）        向人接任務，或者 ask <人> about 任務；只打 quest 看手上的任務
-  report（交差）            做完回去找給任務的人交差
-  giveup（放棄任務）        放棄手上的任務
-  打鬥中離開有一半機會逃得掉；死了會在城隍廟醒來，但會失去身上的錢和一點經驗
-  describe <描述>         寫自己的外觀
-  retire <角色名>（歸隱）  放棄這個角色，身上物品全部消失，重新建立角色
-  ask <人> about <事>（問） 向人打聽，例如 ask 說書先生 about 五鼠；不說什麼事就會告訴你可以問什麼
-  say <話> 或者 '話        說話
-  emote <動作> 或者 :動作   做動作
-建立場景（要站在自己鋪的木地板上）：
-  roomname <名>          改場景名稱
-  roomdesc <描述>         寫場景描述
-  detail <細節> <描述>     加細節，別人可以 look <細節>
-  undetail <細節>          刪除細節
-多人（和朋友一起玩）：
-  host（開房）            把現在的世界開放給朋友，會顯示房號
-  join <房號>（加入）      加入朋友的房間
-  bring（帶入）            加入之後，申請帶你的單機角色進去（要經過驗證）
-  who（誰）              看誰在這裡
-  leave（離開）            離開房間，回到自己的世界
-其他：map（地圖）開關小地圖、world（世界）切換世界、help（說明）`;
+/** The whole help, page by page (data/help.ts). */
+export const HELP = HELP_TOPICS.map((t) => `【${t.title}】\n${t.lines.map((l) => `  ${l}`).join("\n")}`).join("\n\n");
+export const helpTopic = (word: string): HelpTopic | undefined =>
+  HELP_TOPICS.find((t) => t.id === word || t.title === word || t.words.some((w) => w.toLowerCase() === word.toLowerCase()));
 
 /** One command and every word for it (C.verbs, from data/verbs.ts). */
 export interface VerbDef { id: string; words: string[] }
@@ -635,7 +542,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     case "recipes":
       return { kind: "recipes" };
     case "help":
-      return { kind: "help" };
+      return { kind: "help", ...(rest ? { topic: rest } : {}) };
     case "map":
       return { kind: "map" };
     case "worlds":

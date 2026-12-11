@@ -1,7 +1,8 @@
 // Browser client: a MUD-style text screen. Typed or tapped commands become Actions;
 // everything shown is read from the shared game state.
 import { ATTRS, TRAIT_MAX, traitNames, checkDesc, checkName, describeCharacter, rollAttributes, type GenderId } from "../shared/character.js";
-import { HELP, parse, parseNumber, teachWord, verbOf, type Guess } from "../shared/commands.js";
+import { helpTopic, parse, parseNumber, teachWord, verbOf, type Guess } from "../shared/commands.js";
+import { HELP_TOPICS } from "../shared/data/help.js";
 import { C } from "../shared/content.js";
 import { Game, isWalkable, seesEvent, type Action, type GameEvent } from "../shared/game.js";
 import { formatMoney, healthWord, rankOf, type Pool } from "../shared/martial.js";
@@ -290,6 +291,20 @@ function gainView(): void {
     out(`由上次 gain 到而家：\n  ${lines.join("\n  ")}`, "box");
   } else out("開始記錄你的進度，過一陣子再打 gain 看看。", "sys");
   gainBase = now;
+}
+
+/** 說明: a list of pages (chips), or one page. */
+function helpView(topic?: string): void {
+  if (topic) {
+    const t = helpTopic(topic.trim());
+    if (!t) { out(`沒有「${topic}」這一頁。說明有：${HELP_TOPICS.map((x) => x.title).join("、")}`, "err"); return; }
+    const page = out(`【${t.title}】\n${t.lines.map((l) => `• ${l}`).join("\n")}`, "box");
+    logEl.scrollTop = page.offsetTop - logEl.offsetTop - 8; // a long page is read from its title down
+    return;
+  }
+  out(`說明分成幾頁，按下面的按鈕或打 help <頁名> 看：\n${HELP_TOPICS.map((x) => x.title).join("、")}\n（例如 help 武功）`, "box");
+  setChips([...HELP_TOPICS.map((t) => ({ label: t.title, onTap: () => helpView(t.id) })), back]);
+  stayChips = true;
 }
 
 function shopList(): void {
@@ -807,15 +822,17 @@ function run(input: string, fromAi = false, again = false): void {
     case "socials":
       out(`表情動作（可以加人名，例如 笑展昭、dunno 小二）：\n${C.socials.list().map((so) => `  ${so.words.find((w) => !/^[\x00-\x7f]+$/.test(w)) ?? so.id}（${so.words.filter((w) => /^[\x00-\x7f]+$/.test(w)).join("/") || so.id}）`).join("\n")}`, "box");
       break;
-    case "help": out(HELP, "box"); break;
+    case "help": helpView(c.topic); break;
     case "map": toggleMap(); break;
     case "worlds": openWorlds(); break;
     case "say": act({ type: "say", player: ME, text: c.text }); break;
     case "emote": act({ type: "emote", player: ME, text: c.text }); break;
     case "error": out(c.message, "err"); break;
   }
-  showMain();
+  if (stayChips) stayChips = false; else showMain();
 }
+/** Set by a view that put up its own chips (說明's pages), so run() does not put the main chips back. */
+let stayChips = false;
 
 // ---------- tap chips ----------
 
@@ -885,9 +902,14 @@ function mainChips(): Chip[] {
   ];
 }
 
+function digChips(): void {
+  const again = (d: DirId): Chip => ({ label: DIRS[d].zh, cls: "dir", onTap: () => { run(`dig ${d}`); digChips(); } });
+  setChips([...(["n", "s", "e", "w"] as DirId[]).map(again), { label: "返回", cls: "back", onTap: buildChips }]);
+}
 function buildChips(): void {
+  out("建造：在野外挖方塊（樹、石、泥、沙、礦），拿去合成木板、工具、門，再放在地上蓋房子。鎮上不能挖也不能蓋。\n挖：選方向，每按一下挖一次；放：選方塊再選方向；合成：看身上材料夠做什麼。", "sys");
   setChips([
-    { label: "挖…", onTap: () => setChips([...dirChips("dig"), back]) },
+    { label: "挖…", onTap: digChips },
     { label: "放…", onTap: placeChips },
     { label: "合成…", onTap: craftChips },
     cmd("配方", "recipes"),

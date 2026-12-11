@@ -7,8 +7,37 @@ import type { QuestDef } from "../quests.js";
 export const QUEST_WORDS = ["任務", "quest", "job", "工作", "幫手", "幫忙", "差事"];
 
 export const QUESTS: QuestDef[] = [
+  // ---------- 引導劇情: the first steps for a newcomer, enough to get by (`guide` shows the next one) ----------
   {
-    id: "wang-dogs", name: "練膽", giver: "wangjiaotou",
+    id: "guide-arrive", name: "初到青石鎮", giver: "xiaoer", guide: 1,
+    intro: "「客官新來的吧？江湖險惡，先學點防身的本事。武館的王教頭人很好，不用拜師也肯教，你去武館找他吧！」",
+    done: "「找到王教頭了？那就好。這兩個饅頭送你，肚子餓了就吃（eat 饅頭），吃飽了力氣恢復得快。」",
+    goal: { visit: { room: "wuguan", name: "武館" } },
+    reward: { exp: 5, money: 50, item: { id: "mantou", count: 2 } },
+  },
+  {
+    id: "guide-basics", name: "打好根基", giver: "wangjiaotou", guide: 2,
+    intro: "「想在江湖立足，先打好根基。跟我學基本拳腳（學王教頭基本拳腳五次），練到三級再來找我。」",
+    done: "「有點樣子了！記住：學武功要花精和潛能，累了就休息，精神回來再學。」",
+    goal: { skill: { id: "unarmed", level: 3 } },
+    reward: { exp: 10, pot: 20 },
+  },
+  {
+    id: "guide-wood", name: "出城挖材料", giver: "yanglaoban", guide: 3,
+    intro: "「出了城門就是荒野，樹、石頭、沙子都挖得到（挖東、dig e）。幫我挖三塊木頭回來，教你認識一下城外。」",
+    done: "「好木頭！這瓶金創藥送你，受了傷就敷上（eat 金創藥）。在野外小心野獸。」",
+    goal: { bring: { item: "wood", count: 3 } },
+    reward: { exp: 10, money: 30, item: { id: "jinchuang", count: 1 } },
+  },
+  {
+    id: "guide-temple", name: "城隍廟", giver: "qianzhanggui", guide: 5,
+    intro: "「客官，在江湖上行走，難免有失手的時候。要是被人打昏、打死，醒來就在城隍廟，身上的錢也會丟。你先去城隍廟認認路吧。」",
+    done: "「認得路就好。記住：錢放身上會丟，存在錢莊就不會（deposit 存錢）。這點小錢給你當本錢。」",
+    goal: { visit: { room: "temple", name: "城隍廟" } },
+    reward: { exp: 5, money: 100 },
+  },
+  {
+    id: "wang-dogs", name: "練膽", giver: "wangjiaotou", guide: 4,
     intro: "「學武先要練膽。南門外有幾隻野狗常常嚇壞小孩，你去打死三隻回來告訴我。」",
     done: "王教頭拍拍你的肩膀：「好！膽色有了，以後練功就快些。」",
     goal: { kill: { npc: "yegou", count: 3 } },
@@ -69,5 +98,27 @@ export const QUESTS: QuestDef[] = [
     done: "盧方抱拳：「好！五鼠欠你一個人情。」",
     goal: { kill: { npc: "huahuai", count: 1 } },
     reward: { exp: 300, pot: 300, money: 500 },
+  },
+  // ---------- 天命: offered only to those born with it ----------
+  {
+    id: "destiny-smith", name: "鐵匠的傳人", giver: "zhangtiejiang", destiny: ["jiangxin"], needs: "smith-iron",
+    intro: "「你這雙手，是打鐵的料！我年紀大了，想找個傳人。給我帶五塊鐵來，我把壓箱底的手藝教給你。」",
+    done: "張鐵匠一邊打鐵一邊講解火候，你看得如痴如醉。「好好練，青石鎮的爐火就靠你了。」",
+    goal: { bring: { item: "iron", count: 5 } },
+    reward: { exp: 50, pot: 50, item: { id: "gangdao", count: 1 } },
+  },
+  {
+    id: "destiny-herbs", name: "採藥", giver: "hudafu", destiny: ["yizhe"],
+    intro: "「你和醫藥有緣，我看得出來。城外草叢裡有草藥，你去找三份回來（search 搜索），我教你認藥。」",
+    done: "「這是當歸，這是川芎……你記性真好。這顆解毒丹拿著，行走江湖用得著。」",
+    goal: { bring: { item: "caoyao", count: 3 } },
+    reward: { exp: 30, pot: 40, item: { id: "jiedu", count: 1 } },
+  },
+  {
+    id: "destiny-hero", name: "路見不平", giver: "zhanzhao", destiny: ["xiagu"],
+    intro: "「我看你一身俠骨，將來必有作為。南門外的山賊又出來害人了，你敢不敢去教訓他？」",
+    done: "展昭點點頭：「好！行俠仗義，不在武功高低，在於肯不肯出手。」",
+    goal: { kill: { npc: "shanzei", count: 1 } },
+    reward: { exp: 80, pot: 60, money: 200 },
   },
 ];

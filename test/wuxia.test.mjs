@@ -606,6 +606,41 @@ test("dug ore veins and trees grow back after a while, unless built over", () =>
   assert.equal(Game.load(JSON.parse(JSON.stringify(g.save()))).regrow.size, 0);
 });
 
+test("引導劇情 and 天命: a newcomer is led step by step; a 天命 is drawn at birth and opens its own errands", async () => {
+  const { C } = await import("../dist/shared/content.js");
+  const { drawDestiny } = await import("../dist/shared/game.js");
+  const seen = new Set();
+  for (let r = 0; r < 400; r++) seen.add(drawDestiny(r, "阿明"));
+  assert.ok(seen.size >= 5, "many 天命 come up");
+  assert.equal(drawDestiny(42, "阿明"), drawDestiny(42, "阿明"), "the same roll and name give the same 天命");
+  const g = new Game("guide", 6);
+  const p = hero(g);
+  const m = p.martial;
+  assert.ok(C.destinies.has(p.character.destiny));
+  // step 1: 店小二 sends you to the 武館
+  const inn = g.world.places.findRoom("inn"), wuguan = g.world.places.findRoom("wuguan");
+  p.x = inn.x; p.y = inn.y;
+  assert.ok(g.apply({ type: "quest", player: "p", target: "店小二" }).message.includes("初到青石鎮"));
+  p.x = wuguan.x; p.y = wuguan.y; g.visited(p);
+  p.x = inn.x; p.y = inn.y;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(p.inventory.mantou, 2);
+  // step 2: a skill goal
+  p.x = wuguan.x; p.y = wuguan.y;
+  assert.ok(g.apply({ type: "quest", player: "p", target: "王教頭" }).message.includes("打好根基"));
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, false, "not yet level 3");
+  m.skills.unarmed = { lv: 3, pts: 0 };
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  // a 天命 errand is only for those born with it
+  p.character.destiny = "pingfan";
+  m.quests.done["smith-iron"] = 1;
+  const smith = g.npcs.get("zhangtiejiang");
+  p.x = smith.x; p.y = smith.y;
+  assert.equal(g.questOpen(p, C.quests.get("destiny-smith")), false);
+  p.character.destiny = "jiangxin";
+  assert.equal(g.questOpen(p, C.quests.get("destiny-smith")), true);
+});
+
 test("crafts are learnt and trained like 武功: basic for anyone, trades from 張鐵匠 / 楊老闆, 修士 crafts wait for 仙緣", () => {
   const g = new Game("crafts", 6);
   const p = hero(g);
@@ -776,6 +811,7 @@ test("王教頭's errand: three wild dogs, then report for the reward; the next 
   const g = new Game("jianghu");
   const p = hero(g);
   const m = p.martial;
+  m.quests = { done: { "guide-arrive": 1, "guide-basics": 1, "guide-wood": 1, "guide-temple": 1 } }; // the newcomer's steps are done
   p.x = -5; p.y = 2; // 武館
   const r = g.apply({ type: "ask", player: "p", target: "王教頭", topic: "任務" });
   assert.equal(r.ok, true);
@@ -807,6 +843,7 @@ test("bring and visit errands; repeatable ones come again; give up", () => {
   const g = new Game("jianghu", 4);
   const p = hero(g);
   const m = p.martial;
+  m.quests = { done: { "guide-arrive": 1, "guide-basics": 1, "guide-wood": 1, "guide-temple": 1 } };
   p.x = -2; p.y = -3; // 客店
   assert.equal(g.apply({ type: "quest", player: "p", target: "店小二" }).ok, true);
   assert.equal(g.apply({ type: "report", player: "p" }).ok, false);

@@ -64,6 +64,8 @@ export interface Character {
   desc: string;
   /** Traits the first description brought out (missing until a description is first written). */
   traits?: string[];
+  /** 天命 drawn at birth (C.destinies); missing for characters made before there were any. */
+  destiny?: string;
 }
 
 export const DESC_MAX_CHARS = 200;

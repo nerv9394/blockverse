@@ -10,6 +10,7 @@ export const VERBS: VerbDef[] = [
   { id: "score", words: ["score", "sc", "狀態", "資料"] },
   { id: "hp", words: ["hp", "氣血", "精氣神"] },
   { id: "time", words: ["time", "時辰", "時間", "幾點"] },
+  { id: "guide", words: ["guide", "指引", "引導", "下一步", "提示", "點算"] },
   { id: "socials", words: ["socials", "emotes", "表情", "動作表", "表情指令"] },
   { id: "dazuo", words: ["dazuo", "exercise", "打坐", "坐禪"] },
   { id: "tuna", words: ["tuna", "respirate", "吐納", "調息"] },

@@ -31,6 +31,8 @@ export interface ReactionDef extends Rec {
   chance?: number;
   /** Ticks before the same NPC uses it again (default 0; idle and enter reactions want some). */
   cooldown?: number;
+  /** Only for players born with this 天命 (C.destinies). */
+  destiny?: string;
   /** Only once for each player. */
   once?: boolean;
   /** One is picked. $N the NPC, $P the player, $V the one who died. */

@@ -5,6 +5,7 @@
 import { Registry } from "./registry.js";
 import { MEALS, type MealDef } from "./data/meals.js";
 import { LOCALES } from "./data/locales.js";
+import { DESTINIES, type DestinyDef } from "./data/destinies.js";
 import type { LocaleDef } from "./i18n.js";
 import type { GenderDef, RaceDef } from "./character.js";
 import type { SkillDef } from "./skills.js";
@@ -122,6 +123,8 @@ export const C = {
   meals: new Registry<MealDef>("meals", MEALS),
   /** Languages (i18n.ts): string catalogs and record overlays. */
   locales: new Registry<LocaleDef>("locales", LOCALES),
+  /** 天命 drawn at birth. */
+  destinies: new Registry<DestinyDef>("destinies", DESTINIES),
 };
 
 /** Every reference between records that points at nothing (empty when the content is sound). */
@@ -163,6 +166,8 @@ export function checkContent(): string[] {
     if ("kill" in g) need(C.npcs.has(g.kill.npc), `quest ${q.id}: kill ${g.kill.npc}`);
     if ("bring" in g) need(C.items.has(g.bring.item), `quest ${q.id}: bring ${g.bring.item}`);
     if ("visit" in g) need(C.places.list().some((p) => !!p.rooms[g.visit.room]), `quest ${q.id}: visit ${g.visit.room}`);
+    if ("skill" in g) need(C.skills.has(g.skill.id), `quest ${q.id}: skill ${g.skill.id}`);
+    for (const d of q.destiny ?? []) need(C.destinies.has(d), `quest ${q.id}: destiny ${d}`);
     if (q.reward.item) need(C.items.has(q.reward.item.id), `quest ${q.id}: reward ${q.reward.item.id}`);
   }
   const tags = new Set(C.npcs.list().flatMap((n) => n.tags ?? []));

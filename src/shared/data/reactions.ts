@@ -5,6 +5,19 @@ import type { ReactionDef } from "../reactions.js";
 
 export const REACTIONS: ReactionDef[] = [
   // ---------- someone walks in ----------
+  // 天命: people who notice what a newcomer was born with (hints only; nothing is needed)
+  { id: "destiny-xiagu-zhan", npc: "zhanzhao", on: "enter", destiny: "xiagu", once: true,
+    lines: ["展昭打量了你一眼，眼中閃過一絲讚許：「這位朋友一身正氣，日後若有不平事，展某願與你同行。」（quest 展昭）"] },
+  { id: "destiny-xianyuan-nie", npc: "nieyinniang", on: "enter", destiny: "xianyuan", once: true,
+    lines: ["聶隱娘盯著你看了很久，淡淡地說：「你身上有一點仙骨……可惜還沒醒。」說完一閃就不見了。"] },
+  { id: "destiny-jiangxin-smith", npc: "zhangtiejiang", on: "enter", destiny: "jiangxin", once: true,
+    lines: ["張鐵匠看了看你的手，停下鎚子：「好一雙巧手！學打鐵吧（learn 張鐵匠 鍛造），將來或許能接我的班。」"] },
+  { id: "destiny-yizhe-hu", npc: "hudafu", on: "enter", destiny: "yizhe", once: true,
+    lines: ["胡大夫替你把了一下脈，微微一笑：「心性溫和，是學醫的好材料。有空來幫我採藥吧（quest 胡大夫）。」"] },
+  { id: "destiny-shangjia-pawn", npc: "chaofeng", on: "enter", destiny: "shangjia", once: true,
+    lines: ["當舖朝奉抬起眼皮：「客官眼光精明，是做買賣的人。好東西拿來，我給好價錢。」"] },
+  { id: "destiny-langzi-mole", npc: "mole", on: "enter", destiny: "langzi", once: true,
+    lines: ["磨勒看了你一眼，低聲說：「你也是個不肯待在一個地方的人。官道盡頭還有很多地方，去走走吧。」"] },
   { id: "nie-first", npc: "nieyinniang", on: "enter", once: true,
     lines: ["一陣冷風吹過，你覺得背後有人……回頭一看，一個黑衣女子已經站在你身後。她淡淡地說：「你走路太大聲了。」"] },
   { id: "bai-vs-cat", npc: "baiyutang", on: "enter", disciple: "zhanzhao", cooldown: 60,

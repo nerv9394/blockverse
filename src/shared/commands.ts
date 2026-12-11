@@ -26,6 +26,7 @@ export type Parsed =
   | { kind: "tune"; channel?: string }
   | { kind: "ignore"; target?: string }
   | { kind: "time" }
+  | { kind: "guide" }
   | { kind: "socials" }
   | { kind: "recipes" }
   | { kind: "help"; topic?: string }
@@ -307,6 +308,8 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "hp" };
     case "time":
       return { kind: "time" };
+    case "guide":
+      return { kind: "guide" };
     case "socials":
       return { kind: "socials" };
     case "dazuo": case "tuna": {

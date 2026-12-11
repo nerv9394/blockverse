@@ -235,6 +235,14 @@ export function mealGain(m: Martial, pts: number): number {
   const learn = mealOf(m)?.learn ?? 0;
   return learn ? Math.max(pts + 1, Math.floor(pts * (100 + learn) / 100)) : pts;
 }
+/** Draw a 天命 at birth from the creation roll and the name (C.destinies, by weight). */
+export function drawDestiny(roll: number, name: string): string | undefined {
+  const all = C.destinies.list();
+  const total = all.reduce((n, d) => n + d.weight, 0);
+  let x = hash2(roll, seedFromText(name), 7, 77) * total;
+  for (const d of all) { x -= d.weight; if (x < 0) return d.id; }
+  return all[all.length - 1]?.id;
+}
 export const isWalkable = (tile: string) => C.tiles.get(tile)?.walkable ?? false;
 
 export interface SaveData {
@@ -490,6 +498,7 @@ export class Game {
           name: a.name.trim(), race: a.race, gender: gender.id,
           attrs: rollAttributes(a.roll >>> 0, a.race), desc: a.desc?.trim() ?? "",
         };
+        p.character.destiny = drawDestiny(a.roll >>> 0, p.character.name);
         p.name = p.character.name;
         const brought = p.character.desc ? this.giveTraits(p.character) : "";
         p.martial = newMartial(p.character.attrs);
@@ -787,7 +796,8 @@ export class Game {
         const giver = this.npcsAt(p.x, p.y).find((n) => n.def.id === q.giver && (!a.target || npcMatches(n.def, a.target) || n.def.name.includes(a.target)));
         if (!giver) return { ok: false, message: tr("要找{0}交差。", C.npcs.get(q.giver)?.name ?? tr("交任務的人")) };
         const g = q.goal;
-        if ("kill" in g && log.active.progress < g.kill.count) return { ok: false, message: say(giver.def, tr("「還沒搞定喔：{0}。」", this.goalOf(q, log.active.progress))) };
+        if ("kill" in g && log.active.progress < g.kill.count) return { ok: false, message: say(giver.def, tr("「還沒搞定喔：{0}。」", this.goalOf(q, log.active.progress, m))) };
+        if ("skill" in g && (m!.skills[g.skill.id]?.lv ?? 0) < g.skill.level) return { ok: false, message: say(giver.def, tr("「還沒搞定喔：{0}。」", this.goalOf(q, 0, m))) };
         if ("visit" in g && log.active.progress < 1) return { ok: false, message: say(giver.def, tr("「你都未去過{0}！」", g.visit.name)) };
         if ("bring" in g) {
           if ((p.inventory[g.bring.item] ?? 0) < g.bring.count) return { ok: false, message: say(giver.def, tr("「我要{0}件{1}，你帶夠未？」", g.bring.count, C.items.get(g.bring.item)?.name ?? g.bring.item)) };
@@ -1058,12 +1068,15 @@ export class Game {
   }
 
   /** A quest's goal and progress, in words. */
-  goalOf(q: QuestDef, progress: number): string {
-    return goalText(q, progress, (id) => C.items.get(id)?.name ?? id, (id) => C.npcs.get(id)?.name ?? id);
+  goalOf(q: QuestDef, progress: number, m?: Martial): string {
+    return goalText(q, progress, (id) => C.items.get(id)?.name ?? id, (id) => C.npcs.get(id)?.name ?? id,
+      (id) => ({ name: skillName(id), level: m?.skills[id]?.lv ?? 0 }));
   }
 
   /** Can this world give this quest to p now? */
-  private questOpen(m: Martial, q: QuestDef): boolean {
+  questOpen(p: Player, q: QuestDef): boolean {
+    const m = p.martial!;
+    if (q.destiny && !q.destiny.includes(p.character?.destiny ?? "")) return false;
     const done = m.quests?.done ?? {};
     if (!q.repeat && done[q.id]) return false;
     if (q.needs && !done[q.needs]) return false;
@@ -1080,10 +1093,10 @@ export class Game {
     const log = (m.quests ??= { done: {} });
     if (log.active) {
       const q = C.quests.get(log.active.id);
-      if (q?.giver === n.id) return { ok: true, message: tr("{0}\n（任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, log.active.progress)) };
+      if (q?.giver === n.id) return { ok: true, message: tr("{0}\n（任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, log.active.progress, m)) };
       return { ok: false, message: tr("你手上已經有任務「{0}」，請先做完或放棄（giveup）。", q?.name ?? "？") };
     }
-    const mine = C.quests.filter((q) => q.giver === n.id && this.questOpen(m, q));
+    const mine = C.quests.filter((q) => q.giver === n.id && this.questOpen(p, q));
     const q = mine.find((x) => m.exp >= (x.minExp ?? 0));
     if (!q) {
       if (mine.length) return { ok: false, message: say(n, tr("「你還不夠火候，再練一陣子再來找我。」")) };
@@ -1091,7 +1104,7 @@ export class Game {
     }
     log.active = { id: q.id, progress: 0 };
     this.visited(p);
-    return { ok: true, message: tr("{0}\n（接了任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, 0)) };
+    return { ok: true, message: tr("{0}\n（接了任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, 0, m)) };
   }
 
   /** p is standing somewhere: does it finish a visit errand? */
@@ -1185,6 +1198,7 @@ export class Game {
       if (r.disciple && m?.master !== (r.disciple === "self" ? def.id : r.disciple)) continue;
       if (r.victimTags && !r.victimTags.some((t) => extra.victim?.tags?.includes(t))) continue;
       if ((s.cool?.[r.id] ?? 0) > this.time) continue;
+      if (r.destiny && p?.character?.destiny !== r.destiny) continue;
       if (r.once && p && s.once?.[r.id]?.includes(p.id)) continue;
       if (r.chance !== undefined && this.rand() >= r.chance) continue;
       this.doReaction(s, def, r, p, extra.victim);

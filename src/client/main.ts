@@ -310,6 +310,38 @@ function helpView(topic?: string): void {
   stayChips = true;
 }
 
+// ---------- 引導劇情: what to do next ----------
+/** The next step of the newcomer's story this world can give, or undefined when all are done. */
+function nextGuide() {
+  const p = me();
+  if (!p?.martial) return undefined;
+  return C.quests.filter((q) => q.guide !== undefined).sort((a, b) => a.guide! - b.guide!).find((q) => game.questOpen(p, q));
+}
+function guideView(): void {
+  const p = me();
+  const m = p.martial!;
+  const active = m.quests?.active ? C.quests.get(m.quests.active.id) : undefined;
+  const where = (npcId: string) => {
+    const n = game.npcs.get(npcId);
+    return n ? game.world.placeAt(n.x, n.y)?.text?.name ?? tr("附近") : tr("某處");
+  };
+  if (active) {
+    const giver = C.npcs.get(active.giver);
+    out(tr("【指引】你手上的任務是「{0}」：{1}\n做完就回{2}找{3}交差（report）。", active.name, game.goalOf(active, m.quests!.active!.progress, m), where(active.giver), giver?.name ?? ""), "box");
+    return;
+  }
+  const next = nextGuide();
+  if (next) {
+    const giver = C.npcs.get(next.giver);
+    out(tr("【指引】下一步：「{0}」\n去{1}找{2}，打「quest {2}」接任務。", next.name, where(next.giver), giver?.name ?? ""), "box");
+    return;
+  }
+  const d = p.character?.destiny ? C.destinies.get(p.character.destiny) : undefined;
+  const hint = d?.hints.length ? d.hints[Math.floor(game.time / 30) % d.hints.length] : "";
+  out(tr("【指引】基本的生存本事你都會了：吃東西補氣、受傷敷藥、挖材料、存錢、去哪裡醒來。\n接下來隨你：拜師學武（展昭、歐陽春、虬髯客），學手藝，接各人的任務，或者沿官道去茉花村、陷空島看看。")
+    + (d ? tr("\n天命「{0}」的提示：{1}（不照做也沒關係）", tr(d.name), tr(hint)) : ""), "box");
+}
+
 function shopList(): void {
   const here = game.npcsAt(me().x, me().y).filter((n) => n.def.sells?.length || n.def.buys || n.def.bank);
   if (!here.length) { out(tr("這裡沒有人做買賣。"), "err"); return; }
@@ -343,6 +375,7 @@ function score(): void {
   const master = m.master ? C.npcs.get(m.master) : undefined;
   out(tr("【{0}】{1}　{2}　{3}{4}\n{5}\n", rankOf(m.exp), c.name, race, gender, master ? tr("　{0}（師父：{1}）", master.master?.family ?? "", master.name) : "", rows.join("\n"))
     + (c.traits?.length ? tr("  特質：{0}\n", traitNames(c.traits)) : c.traits ? "" : tr("  特質：未決定（第一次 describe 時決定）\n"))
+    + (c.destiny && C.destinies.get(c.destiny) ? tr("  天命：{0}——{1}\n", tr(C.destinies.get(c.destiny)!.name), tr(C.destinies.get(c.destiny)!.desc)) : "")
     + tr("  經驗：{0}　　潛能：{1}\n  身上：{2}　　錢莊：{3}", m.exp, m.pot, formatMoney(m.money), formatMoney(m.bank)), "box");
 }
 
@@ -845,6 +878,7 @@ function run(input: string, fromAi = false, again = false): void {
       out(tr("表情動作（可以加人名，例如 笑展昭、dunno 小二）：\n{0}", C.socials.list().map((so) => `  ${so.words.find((w) => !/^[\x00-\x7f]+$/.test(w)) ?? so.id}（${so.words.filter((w) => /^[\x00-\x7f]+$/.test(w)).join("/") || so.id}）`).join("\n")), "box");
       break;
     case "help": helpView(c.topic); break;
+    case "guide": guideView(); break;
     case "map": toggleMap(); break;
     case "worlds": openWorlds(); break;
     case "say": act({ type: "say", player: ME, text: c.text }); break;
@@ -913,8 +947,9 @@ function mainChips(): Chip[] {
   if (m.busy) now.push({ label: tr("停止"), cls: "fight", onTap: () => run("halt") });
   for (const n of game.npcsAt(p.x, p.y)) now.push({ label: n.def.name, cls: "person", onTap: () => npcChips(n.def) });
   if (m.quests?.active) now.push(cmd(tr("任務"), "quest"));
+  else if (nextGuide()) now.push(cmd(tr("指引"), "guide"));
   if (Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) now.push(cmd(tr("全部撿起"), "get all"));
-  if (lastLine) now.push({ label: `↻ ${[...lastLine].slice(0, 6).join("")}`, onTap: () => run(tr("再")) });
+  if (lastLine) now.push({ label: `↻ ${[...lastLine].slice(0, 6).join("")}`, onTap: () => run("再") });
   return [
     ...now,
     { label: tr("武功…"), onTap: martialChips },
@@ -1106,9 +1141,13 @@ function finishWizard(desc: string): void {
 function finishCreation(): void {
   wizard = null;
   cmdEl.placeholder = tr("輸入指令，例如 look、dig e、help");
-  out(tr("打 help 看指令，或者用下面的按鈕。"), "sys");
+  out(tr("打 help 看指令，或者用下面的按鈕。不知道做什麼的時候，打「指引」（guide）。"), "sys");
   save();
   showRoom();
+  const c = me().character;
+  const d = c?.destiny ? C.destinies.get(c.destiny) : undefined;
+  if (d) out(tr("冥冥之中，你的天命是「{0}」：{1}", d.name, d.desc), "good");
+  guideView();
   showMain();
 }
 

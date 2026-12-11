@@ -1,6 +1,6 @@
 // Skills outside plain fighting (ES2 backstab, berserk, sneak, steal, search, study, acupuncture).
 import { C } from "../content.js";
-import type { Action, Game, Player, Result } from "../game.js";
+import { mealGain, type Action, type Game, type Player, type Result } from "../game.js";
 import { canRaise, effLevel, skillLevel } from "../martial.js";
 import { power, strike } from "../combat.js";
 import { artLevel, improve, lessonCost, lessonGain, REPEAT_MAX, useArt } from "../skills.js";
@@ -144,7 +144,7 @@ export function rogueRules(g: Game, p: Player, a: Action): Result | undefined {
         if (m.jing.cur < cost) { why = "你看得眼花，先休息一下吧。"; break; }
         m.pot -= 1;
         m.jing.cur -= cost;
-        const r = improve(m, b.skill, Math.max(1, Math.floor(lessonGain(attrs) * 0.8)));
+        const r = improve(m, b.skill, mealGain(m, Math.max(1, Math.floor(lessonGain(attrs) * 0.8))));
         done += 1;
         if (r.capped) { why = "你的實戰經驗不夠，怎麼讀都讀不懂。"; break; }
       }

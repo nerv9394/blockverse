@@ -17,7 +17,7 @@ import { talkRules } from "./rules/talk.js";
 import { rogueRules } from "./rules/rogue.js";
 import { societyRules } from "./rules/society.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, guardOf, partyRules } from "./rules/party.js";
-import { bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, stagger } from "./rules/body.js";
+import { bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, mealOf, mealTick, stagger, startMeal } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
 import { phrase, potCap, strike, type Fighter } from "./combat.js";
@@ -229,6 +229,11 @@ const DELTA: Record<Dir, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0],
 export const DIG_HANDY = 10;
 /** Recipes needing at least this craft level give 1 experience each time. */
 export const CRAFT_EXP_LEVEL = 5;
+/** Points from a lesson, practice or a book, with a 飽食加成 that helps learning (清茶 and the like). */
+export function mealGain(m: Martial, pts: number): number {
+  const learn = mealOf(m)?.learn ?? 0;
+  return learn ? Math.max(pts + 1, Math.floor(pts * (100 + learn) / 100)) : pts;
+}
 export const isWalkable = (tile: string) => C.tiles.get(tile)?.walkable ?? false;
 
 export interface SaveData {
@@ -574,7 +579,7 @@ export class Game {
           if (mm.jing.cur < cost) { why = "你精神不夠，學不下去，先休息一下吧。"; break; }
           mm.pot -= 1;
           mm.jing.cur -= cost;
-          const r = improve(mm, a.skill, lessonGain(p.character!.attrs));
+          const r = improve(mm, a.skill, mealGain(mm, lessonGain(p.character!.attrs)));
           done += 1;
           if (r.levelled) up = true;
           if (r.capped) { why = "你的實戰經驗不夠，再學也學不進去。"; break; }
@@ -606,7 +611,7 @@ export class Game {
           if (mm.qi.cur <= PRACTICE_QI || mm.jing.cur < PRACTICE_JING) { why = "你已經累得氣喘吁吁，先休息一下吧。"; break; }
           mm.qi.cur -= PRACTICE_QI;
           mm.jing.cur -= PRACTICE_JING;
-          const r = improve(mm, sp, practiceGain(p.character!.attrs, mm.skills[basic]?.lv ?? 0));
+          const r = improve(mm, sp, mealGain(mm, practiceGain(p.character!.attrs, mm.skills[basic]?.lv ?? 0)));
           done += 1;
           if (r.levelled) up = true;
           if (r.capped) { why = "你的實戰經驗不夠，再練都沒有進展。"; break; }
@@ -765,8 +770,9 @@ export class Game {
         if (f.qi) mm.qi.cur = Math.min(mm.qi.eff, mm.qi.cur + f.qi);
         if (f.jing) mm.jing.cur = Math.min(mm.jing.eff, mm.jing.cur + f.jing);
         take(p, item.id, 1);
+        const meal = f.meal ? startMeal(mm, f.meal) : "";
         this.room(p, `${p.name}${f.heal ? "敷了些" : "吃了些"}${item.name}。`);
-        return { ok: true, message: f.heal ? `你把${item.name}敷在傷口上，覺得好多了。` : `你吃了${item.name}，精神都回來了。` };
+        return { ok: true, message: (f.heal ? `你把${item.name}敷在傷口上，覺得好多了。` : `你吃了${item.name}，精神都回來了。`) + meal };
       }
       case "quest": {
         const n = this.findNpc(p, a.target);
@@ -1027,6 +1033,8 @@ export class Game {
       const m = p.martial;
       if (!m || !p.character) continue;
       recover(m, p.character.attrs, this.time, hurtPools(m));
+      const full = mealTick(m);
+      if (full) this.emit({ to: p.id, text: full });
       if (m.busy) {
         const kind = m.busy.kind;
         const s = meditateStep(m, p.character.attrs, effLevel(m, "force"));

@@ -234,7 +234,8 @@ function identify(id: string): void {
   const f = it.food;
   if (f) {
     const parts = [f.qi && `氣 +${f.qi}`, f.jing && `精 +${f.jing}`, f.heal && `醫傷 ${f.heal}`, f.cure && `解${C.conditions.get(f.cure)?.name ?? f.cure}`,
-      f.condition && `會${C.conditions.get(f.condition.id)?.name ?? f.condition.id}`].filter(Boolean);
+      f.condition && `會${C.conditions.get(f.condition.id)?.name ?? f.condition.id}`,
+      f.meal && C.meals.get(f.meal) && `飽食加成「${C.meals.get(f.meal)!.name}」`].filter(Boolean);
     lines.push(`  食用：${parts.join("、")}`);
   }
   if (it.book) lines.push(`  書：讀了可以把${C.skills.get(it.book.skill)?.name}練到 ${it.book.max} 級（讀書識字要 ${it.book.literate} 級）`);
@@ -380,7 +381,8 @@ function hp(): void {
   out(`${poolLine("精", m.jing)}\n${poolLine("氣", m.qi)}\n${poolLine("神", m.shen)}\n`
     + `  內力：${String(m.neili).padStart(4)} / ${String(m.maxNeili).padStart(4)}${m.jiali ? `　（加力 ${m.jiali}）` : ""}\n`
     + `  你現在看起來${healthWord(m.qi)}。`
-    + (m.conditions && Object.keys(m.conditions).length ? `\n  狀況：${Object.keys(m.conditions).map((id) => C.conditions.get(id)?.name ?? id).join("、")}` : ""), "box");
+    + (m.conditions && Object.keys(m.conditions).length ? `\n  狀況：${Object.keys(m.conditions).map((id) => C.conditions.get(id)?.name ?? id).join("、")}` : "")
+    + (m.meal && C.meals.get(m.meal.id) ? `\n  飽食：${C.meals.get(m.meal.id)!.name}（還有約 ${Math.max(1, Math.round(m.meal.left * TICK_MS / 60000))} 分鐘）` : ""), "box");
 }
 
 // what this screen tunes out: channels switched off, players ignored (kept in this browser)

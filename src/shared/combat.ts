@@ -79,7 +79,8 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
   let blowCondition: string | undefined;
   let text = move.text.replace(/\$l/g, limb).replace(/\$w/g, a.weapon?.name ?? "雙手");
 
-  const ap = power(attLv, a.m.exp, a.attrs.str) * (100 + (move.hit ?? 0) + (opts.hit ?? 0)) / 100
+  const meal = a.m.meal ? C.meals.get(a.m.meal.id) : undefined; // 飽食加成 (酒膽, 酒足飯飽…)
+  const ap = power(attLv, a.m.exp, a.attrs.str) * (100 + (move.hit ?? 0) + (opts.hit ?? 0) + (meal?.hit ?? 0)) / 100
     * (a.m.conditions?.drunk ? 0.8 : 1);
   const learn = (f: Fighter, id: string | undefined) => { if (f.player && id) improve(f.m, id, 1); };
   learn(a, basic?.id);
@@ -107,7 +108,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
   }
   // damage
   const base = a.attrs.str + attLv + (a.weapon?.damage ?? 0);
-  let dmg = Math.floor(base * (0.5 + 0.5 * rand()) * (100 + (move.dmg ?? 0) + (opts.dmg ?? 0) + (a.m.berserk ? 30 : 0)) / 100);
+  let dmg = Math.floor(base * (0.5 + 0.5 * rand()) * (100 + (move.dmg ?? 0) + (opts.dmg ?? 0) + (meal?.dmg ?? 0) + (a.m.berserk ? 30 : 0)) / 100);
   if (a.m.jiali > 0 && a.m.neili >= a.m.jiali) {
     a.m.neili -= a.m.jiali;
     dmg += a.m.jiali;

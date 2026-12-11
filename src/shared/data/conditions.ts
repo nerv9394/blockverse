@@ -16,6 +16,6 @@ export const CONDITIONS: ConditionDef[] = [
 ];
 
 export const LIQUIDS: LiquidDef[] = [
-  { id: "water", name: "清水", qi: 8, jing: 8 },
-  { id: "wine", name: "米酒", qi: 5, condition: { id: "drunk", ticks: 8 } },
+  { id: "water", name: "清水", qi: 8, jing: 8, meal: "cool" },
+  { id: "wine", name: "米酒", qi: 5, condition: { id: "drunk", ticks: 8 }, meal: "courage" },
 ];

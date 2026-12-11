@@ -126,11 +126,14 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   record that old generations use, or the order inside wild room text records without bumping the world-generation version (`CURRENT_GEN` in
   `world.ts`; saves store `gen`, missing = 1). Journals carry `gen` so replay uses the right generator.
 - Only tiles players changed are saved (`World.edits`); scenes are saved by tile key.
+- No hunger or thirst (owner 2026-12-11): food and drink are restoratives. 飽食加成 instead: `C.meals` (data/meals.ts),
+  `ItemDef.food.meal` / `LiquidDef.meal` start one (`Martial.meal`, one at a time, a new one replaces it): regen per tick,
+  `learn` % (lessons, practice, books via `mealGain`), `hit` / `dmg` % in `strike`.
 - Dug trees and ore veins grow back (`TileDef.regrow` ticks; `Game.regrow`, saved; only where the world made them and the
   spot is still bare dirt with nobody on it), so iron and wood never run out near town (owner 2026-12-11).
 - All content is records in registries (owner's wish, 2026-12-10: every kind of data handled the same way,
   addable and removable, nothing hard-coded). `content.ts` holds `C` = { tiles, items, recipes, races, genders,
-  skills, npcs, topics, places, roomtexts, shichen, verbs, quests, reactions, socials, traits, conditions, liquids }, each a `Registry` (`registry.ts`: add / remove / get / list / find), filled from
+  skills, npcs, topics, places, roomtexts, shichen, verbs, quests, reactions, socials, traits, conditions, liquids, meals }, each a `Registry` (`registry.ts`: add / remove / get / list / find), filled from
   `src/shared/data/*.ts` (plain records). Rules read record fields and never name a record id in code (look a
   thing up by a field, e.g. the basic skill whose `weapon` matches). `checkContent()` lists broken references
   and must stay empty (tested). A world records what it needs from content in its save (e.g. NPC states), and a

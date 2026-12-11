@@ -3,6 +3,7 @@
 // (`C.items.add({...})`, `C.npcs.remove("yegou")`), and `checkContent()` reports broken references.
 // Game rules read records' fields and never name a record in code.
 import { Registry } from "./registry.js";
+import { MEALS, type MealDef } from "./data/meals.js";
 import type { GenderDef, RaceDef } from "./character.js";
 import type { SkillDef } from "./skills.js";
 import type { NpcDef } from "./npcs.js";
@@ -64,7 +65,7 @@ export interface ItemDef {
   /** Opens (and locks) doors. */
   key?: boolean;
   /** Eaten: restores 氣 / 精, and `heal` mends injuries (effective 氣); may bring or `cure` a condition. */
-  food?: { qi?: number; jing?: number; heal?: number; condition?: { id: string; ticks: number }; cure?: string };
+  food?: { qi?: number; jing?: number; heal?: number; condition?: { id: string; ticks: number }; cure?: string; meal?: string };
   /** A book: study it to raise `skill` up to `max`, if you can read well enough (讀書識字 ≥ `literate`). */
   book?: { skill: string; max: number; literate: number };
   /** A flask: holds this many sips of a drink (fill, drink). */
@@ -115,6 +116,8 @@ export const C = {
   conditions: new Registry<ConditionDef>("conditions", CONDITIONS),
   /** Drinks a flask can hold. */
   liquids: new Registry<LiquidDef>("liquids", LIQUIDS),
+  /** 飽食加成: what a good meal or drink leaves for a while. */
+  meals: new Registry<MealDef>("meals", MEALS),
 };
 
 /** Every reference between records that points at nothing (empty when the content is sound). */
@@ -130,6 +133,8 @@ export function checkContent(): string[] {
   const cond = (id: string | undefined, what: string) => { if (id) need(C.conditions.has(id), `${what}: condition ${id}`); };
   for (const i of C.items.list()) { cond(i.food?.condition?.id, `item ${i.id}`); cond(i.food?.cure, `item ${i.id}`); }
   for (const l of C.liquids.list()) cond(l.condition?.id, `liquid ${l.id}`);
+  for (const i of C.items.list()) if (i.food?.meal) need(C.meals.has(i.food.meal), `item ${i.id}: meal ${i.food.meal}`);
+  for (const l of C.liquids.list()) if (l.meal) need(C.meals.has(l.meal), `liquid ${l.id}: meal ${l.meal}`);
   for (const sk of C.skills.list()) for (const mv of sk.moves ?? []) cond(mv.condition?.id, `skill ${sk.id}`);
   for (const n of C.npcs.list()) {
     for (const mv of n.moves ?? []) cond(mv.condition?.id, `npc ${n.id}`);

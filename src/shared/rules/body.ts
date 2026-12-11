@@ -21,7 +21,7 @@ export interface ConditionDef {
   end: string;
 }
 
-export interface LiquidDef { id: string; name: string; qi?: number; jing?: number; condition?: { id: string; ticks: number } }
+export interface LiquidDef { id: string; name: string; qi?: number; jing?: number; condition?: { id: string; ticks: number }; meal?: string }
 
 /** Ticks before another 絕招. */
 export const PERFORM_COOLDOWN = 3;
@@ -152,10 +152,34 @@ export function drinkFrom(g: Game, p: Player, flaskId: string): Result {
   if (d?.qi) m.qi.cur = Math.min(m.qi.eff, m.qi.cur + d.qi);
   if (d?.jing) m.jing.cur = Math.min(m.jing.eff, m.jing.cur + d.jing);
   if (d?.condition) catchCondition(m, d.condition.id, (m.conditions?.[d.condition.id] ?? 0) + d.condition.ticks);
+  const meal = d?.meal ? startMeal(m, d.meal) : "";
   inside.sips -= 1;
   if (inside.sips <= 0) delete p.liquids![flaskId];
   g.room(p, `${p.name}拿起${flask.name}喝了一口${d?.name ?? ""}。`);
-  return { ok: true, message: `你拿起${flask.name}喝了一口${d?.name ?? ""}。${inside.sips > 0 ? `（還剩 ${inside.sips} 口）` : "（喝完了）"}` };
+  return { ok: true, message: `你拿起${flask.name}喝了一口${d?.name ?? ""}。${inside.sips > 0 ? `（還剩 ${inside.sips} 口）` : "（喝完了）"}${meal}` };
+}
+
+/** Start a 飽食加成 (replacing any other); returns the line to add to the eating message. */
+export function startMeal(m: Martial, id: string): string {
+  const def = C.meals.get(id);
+  if (!def) return "";
+  m.meal = { id, left: def.ticks };
+  return `\n${def.text}`;
+}
+
+/** The 飽食加成 one has now, if any. */
+export function mealOf(m: Martial) { return m.meal ? C.meals.get(m.meal.id) : undefined; }
+
+/** One heartbeat of a 飽食加成: its regeneration, and its end. Returns the line to tell when it wears off. */
+export function mealTick(m: Martial): string | undefined {
+  const def = mealOf(m);
+  if (!m.meal || !def) { delete m.meal; return undefined; }
+  for (const k of ["jing", "qi", "shen"] as const) {
+    const n = def.regen?.[k];
+    if (n) m[k].cur = Math.min(m[k].eff, m[k].cur + n);
+  }
+  if (--m.meal.left <= 0) { delete m.meal; return def.end; }
+  return undefined;
 }
 
 export { effLevel, phrase };

@@ -28,6 +28,8 @@ export interface Martial {
   enabled: Record<string, string>;
   /** NPC id of the master the player is apprenticed to. */
   master?: string;
+  /** 飽食加成 now on (C.meals) and ticks left. */
+  meal?: { id: string; left: number };
   /** Found a spiritual root (仙緣): a 修士 from now on (劍仙篇), able to learn 煉器, 陣法, 煉丹, 符籙. */
   cultivator?: boolean;
   /** Money carried and in the bank, in 文 (copper coins). */

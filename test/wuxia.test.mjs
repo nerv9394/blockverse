@@ -570,6 +570,23 @@ test("every 技藝 is a family like 武功: 針灸 on 基本醫術 draws poison;
   assert.ok(m.skills.zhenjiu.pts > 0 || m.skills.zhenjiu.lv > 5, "針灸 trained by use");
 });
 
+test("飽食加成: a meal leaves one small benefit for a while; tea helps learning; nothing is lost by not eating", () => {
+  const g = new Game("meals", 6);
+  const p = hero(g);
+  const m = p.martial;
+  p.inventory.qingcha = 1; p.inventory.shaoji = 1;
+  const r = g.apply({ type: "eat", player: "p", item: "qingcha" });
+  assert.ok(r.message.includes("神清氣爽") || r.message.includes("學什麼都特別快"));
+  assert.equal(m.meal.id, "tea");
+  g.apply({ type: "eat", player: "p", item: "shaoji" });
+  assert.equal(m.meal.id, "feast", "a new meal replaces the old one");
+  m.qi.cur = 10;
+  g.apply({ type: "tick", player: "p" });
+  assert.ok(m.qi.cur > 10);
+  g.apply({ type: "tick", player: "p", n: 300 });
+  assert.equal(m.meal, undefined, "it wears off");
+});
+
 test("dug ore veins and trees grow back after a while, unless built over", () => {
   const g = new Game("regrow", 6);
   const p = hero(g);

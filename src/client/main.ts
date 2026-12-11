@@ -4,8 +4,8 @@ import { ATTRS, TRAIT_MAX, traitNames, checkDesc, checkName, describeCharacter, 
 import { helpTopic, parse, parseNumber, teachWord, verbOf, type Guess } from "../shared/commands.js";
 import { HELP_TOPICS } from "../shared/data/help.js";
 import { C } from "../shared/content.js";
-import { Game, isWalkable, seesEvent, type Action, type GameEvent } from "../shared/game.js";
-import { formatMoney, healthWord, rankOf, type Pool } from "../shared/martial.js";
+import { Game, isWalkable, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
+import { formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
 import { TICK_MS, formatClock, skyLine } from "../shared/time.js";
 import { npcLabel, npcTopics, type NpcDef } from "../shared/npcs.js";
 import { artLevel, basicSkills, isBasic, pointsFor, skillName } from "../shared/skills.js";
@@ -931,6 +931,31 @@ const back: Chip = { get label() { return tr("返回"); }, cls: "back", onTap: (
 const dirChips = (verb: string, extra = ""): Chip[] =>
   (["n", "s", "e", "w"] as DirId[]).map((d) => cmd(tr(DIRS[d].zh), `${verb} ${extra}${d}`.replace(/\s+/g, " "), "dir"));
 
+// ---------- typing bar: hidden by default use of chips; tucking it away gives the map more rows ----------
+let typingOn = true;
+try { typingOn = localStorage.getItem("blockverse.typing") !== "0"; } catch { /* ignore */ }
+/** Rows above and below you on the map: more when the typing bar is tucked away. */
+function mapRows(): number { return typingOn ? 2 : 3; }
+function setTyping(on: boolean): void {
+  typingOn = on;
+  try { localStorage.setItem("blockverse.typing", on ? "1" : "0"); } catch { /* ignore */ }
+  $("cmdForm").hidden = !on;
+  document.body.classList.toggle("typing-off", !on);
+  drawMap();
+  if (onMain) showMain();
+  if (on) cmdEl.focus();
+}
+
+/** Food or medicine worth a quick chip now: medicine when hurt, food when 氣 is low. */
+function quickEat(p: Player, m: Martial): Chip | undefined {
+  const have = Object.keys(p.inventory).filter((id) => p.inventory[id] > 0).map((id) => C.items.get(id)).filter((it) => it?.food);
+  const hurt = m.qi.eff < m.qi.max * 0.8;
+  const med = hurt ? have.find((it) => it!.food!.heal) : undefined;
+  if (med) return cmd(tr("敷{0}", med.name), `eat ${med.name}`);
+  const food = m.qi.cur < m.qi.eff * 0.6 ? have.find((it) => it!.food!.qi && !it!.food!.heal) : undefined;
+  return food ? cmd(tr("吃{0}", food.name), `eat ${food.name}`) : undefined;
+}
+
 function mainChips(): Chip[] {
   const p = game?.players.get(ME);
   if (!p?.character) return [];
@@ -953,13 +978,24 @@ function mainChips(): Chip[] {
   if (m.quests?.active) now.push(cmd(tr("任務"), "quest"));
   else if (nextGuide()) now.push(cmd(tr("指引"), "guide"));
   if (Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) now.push(cmd(tr("全部撿起"), "get all"));
+  const eat = !m.fight ? quickEat(p, m) : undefined;
+  if (eat) now.push(eat);
+  // the everyday things, so typing is only for the unusual
+  if (!m.fight && !m.busy) {
+    const forceLv = m.skills[m.enabled.force ?? ""]?.lv ?? m.skills.force?.lv ?? 0;
+    if (forceLv > 0 && m.qi.cur > 30) now.push(cmd(tr("打坐"), `dazuo ${Math.floor(m.qi.cur * 0.6)}`));
+    if (forceLv > 0 && m.jing.cur > 30) now.push(cmd(tr("吐納"), `tuna ${Math.floor(m.jing.cur * 0.6)}`));
+    if (!game.world.isTown(p.x, p.y) && (Object.values(DIRS)).some((d) => (C.tiles.get(game.world.get(p.x + d.dx, p.y + d.dy))?.hardness ?? 0) > 0)) now.push({ label: tr("挖…"), onTap: digChips });
+  }
   if (lastLine) now.push({ label: `↻ ${[...lastLine].slice(0, 6).join("")}`, onTap: () => run("再") });
   return [
     ...now,
+    cmd(tr("看"), "look"),
     { label: tr("武功…"), onTap: martialChips },
     cmd(tr("背包"), "i"), cmd(tr("狀態"), "score"),
     { label: tr("建造…"), onTap: buildChips },
     cmd(tr("說明"), "help"),
+    ...(typingOn ? [] : [{ label: tr("⌨ 打字"), cls: "kb", onTap: () => setTyping(true) }]),
   ];
 }
 
@@ -1010,9 +1046,9 @@ function npcChips(n: NpcDef): void {
   const teach: Chip[] = [];
   const mine = m.master === n.id;
   if (n.master && !m.master) teach.push({ label: tr("拜師"), cls: "primary", onTap: keep(`apprentice ${n.name}`) });
-  if (mine || n.teachesAnyone) {
+  if (mine || n.teachesAnyone || n.teaches?.length) {
     for (const id of Object.keys(n.skills ?? {})) {
-      if (mine || isBasic(id)) teach.push({ label: tr("學{0}", skillName(id)), onTap: keep(`learn ${n.name} ${id} 10`) });
+      if (mine || (n.teachesAnyone && isBasic(id)) || n.teaches?.includes(id)) teach.push({ label: tr("學{0}", skillName(id)), onTap: keep(`learn ${n.name} ${id} 10`) });
     }
   }
   const trade: Chip[] = [];
@@ -1226,7 +1262,7 @@ let lastMapSig = "";
 function mapSig(): string {
   if (!mapOn || !game || !me()) return "";
   const p = me();
-  const near = (x: number, y: number) => Math.abs(x - p.x) <= 6 && Math.abs(y - p.y) <= 2;
+  const near = (x: number, y: number) => Math.abs(x - p.x) <= 6 && Math.abs(y - p.y) <= mapRows();
   const npcs = [...game.npcs.entries()].filter(([, n]) => near(n.x, n.y) && game.npcsAt(n.x, n.y).some((v) => v.s === n)).map(([id, n]) => `${id}@${n.x},${n.y}`);
   const players = [...game.players.values()].filter((o) => near(o.x, o.y)).map((o) => `${o.id}@${o.x},${o.y}${o.away ? "z" : ""}${o.gone ? "g" : ""}`);
   return `${p.x},${p.y}|${npcs.join(";")}|${players.join(";")}|${game.world.edits.size}`;
@@ -1239,7 +1275,7 @@ function drawMap(): void {
   const seen: { id: string; name: string }[] = [];
   const rx = stickSide === "off" || !mapOn ? 6 : 4;
   mapEl.style.setProperty("--cols", String(rx * 2 + 1));
-  for (let dy = -2; dy <= 2; dy++) {
+  for (let dy = -mapRows(); dy <= mapRows(); dy++) {
     for (let dx = -rx; dx <= rx; dx++) {
       const x = p.x + dx, y = p.y + dy;
       const t = C.tiles.get(game.world.get(x, y)) ?? C.tiles.get("grass")!;
@@ -1625,6 +1661,7 @@ $<HTMLFormElement>("cmdForm").addEventListener("submit", (e) => {
 $("menuBtn").onclick = openWorlds;
 $("mapBtn").onclick = toggleMap;
 $("stickBtn").onclick = cycleStick;
+$("kbHide").onclick = () => setTyping(false);
 $("langBtn").onclick = cycleLang;
 $("clearBtn").onclick = clearLog;
 $("tabLog").onclick = () => showView(false);
@@ -1651,6 +1688,8 @@ window.setInterval(() => {
 
 // ---------- start ----------
 try { mapOn = localStorage.getItem("blockverse.map") !== "0"; } catch { /* ignore */ }
+$("cmdForm").hidden = !typingOn;
+document.body.classList.toggle("typing-off", !typingOn);
 translatePage();
 layoutNav();
 $("mapBtn").setAttribute("aria-pressed", String(mapOn));

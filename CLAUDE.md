@@ -215,7 +215,10 @@ the text (owner's wish 2026-12-11: map and text swapped): the map strip (13×5 t
 square walks there by itself (client BFS over walkable tiles, a fresh path before each step, each step a normal move;
 any other command stops it; tap yourself = look). Beside it a joystick (hold and drag = keep walking, light tap = look),
 on the right, left or off from the ☰ sheet (`blockverse.stick`). Bottom: the pad (only when both map and joystick are
-off), at most three rows of chips (fight and people first, then 武功… 背包 狀態 建造… 說明), then the command input.
+off), at most three rows of chips, then the command input. Chips are the everyday way to play (owner 2026-12-11: typing
+only for the unusual): fight, people, 任務/指引, 撿, a medicine or food when hurt or tired, 打坐 / 吐納 once 內功 is
+learnt, 挖… beside something to dig outside town, ↻ again, then 看 武功… 背包 狀態 建造… 說明. The ▾ button tucks the
+typing bar away (`blockverse.typing`), giving the map 7 rows of bigger squares; a ⌨ 打字 chip brings it back.
 說明 is paged (`data/help.ts`, HELP_TOPICS: 入門 角色 武功 戰鬥 物品 買賣 任務 技藝 聊天 幫派 建造 多人 設定): `help` lists pages
 as chips, `help <頁>` shows one. 44px touch targets, 16px inputs. UI and game text in Traditional Chinese, Taiwan written style (台灣書面語; owner's wish
 2026-12-11: no Cantonese in game text). Command words keep both: Mandarin and Cantonese (挖/掘, 撿/執, 看/睇, 說/講);

@@ -1,4 +1,4 @@
-// 天命: drawn at birth, at random, shown in `score` and `guide`. It never forces anything (owner 2026-12-11: advanced
+// 天命: drawn at birth, at random, and hidden from the player (owner 2026-12-11): never named in the game. It never forces anything (owner 2026-12-11: advanced
 // stories may follow a character's 天命, but none is needed). It gives hints (in `guide`, and when meeting people:
 // reactions with `destiny`), and quests with `destiny` are offered only to those born with it.
 // weight: how often it is drawn.

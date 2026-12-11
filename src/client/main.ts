@@ -339,7 +339,7 @@ function guideView(): void {
   const d = p.character?.destiny ? C.destinies.get(p.character.destiny) : undefined;
   const hint = d?.hints.length ? d.hints[Math.floor(game.time / 30) % d.hints.length] : "";
   out(tr("【指引】基本的生存本事你都會了：吃東西補氣、受傷敷藥、挖材料、存錢、去哪裡醒來。\n接下來隨你：拜師學武（展昭、歐陽春、虬髯客），學手藝，接各人的任務，或者沿官道去茉花村、陷空島看看。")
-    + (d ? tr("\n天命「{0}」的提示：{1}（不照做也沒關係）", tr(d.name), tr(hint)) : ""), "box");
+    + (d && hint ? tr("\n冥冥之中，你隱約覺得：{0}（不照做也沒關係）", tr(hint)) : ""), "box");
 }
 
 function shopList(): void {
@@ -375,7 +375,6 @@ function score(): void {
   const master = m.master ? C.npcs.get(m.master) : undefined;
   out(tr("【{0}】{1}　{2}　{3}{4}\n{5}\n", rankOf(m.exp), c.name, race, gender, master ? tr("　{0}（師父：{1}）", master.master?.family ?? "", master.name) : "", rows.join("\n"))
     + (c.traits?.length ? tr("  特質：{0}\n", traitNames(c.traits)) : c.traits ? "" : tr("  特質：未決定（第一次 describe 時決定）\n"))
-    + (c.destiny && C.destinies.get(c.destiny) ? tr("  天命：{0}——{1}\n", tr(C.destinies.get(c.destiny)!.name), tr(C.destinies.get(c.destiny)!.desc)) : "")
     + tr("  經驗：{0}　　潛能：{1}\n  身上：{2}　　錢莊：{3}", m.exp, m.pot, formatMoney(m.money), formatMoney(m.bank)), "box");
 }
 
@@ -1144,9 +1143,6 @@ function finishCreation(): void {
   out(tr("打 help 看指令，或者用下面的按鈕。不知道做什麼的時候，打「指引」（guide）。"), "sys");
   save();
   showRoom();
-  const c = me().character;
-  const d = c?.destiny ? C.destinies.get(c.destiny) : undefined;
-  if (d) out(tr("冥冥之中，你的天命是「{0}」：{1}", d.name, d.desc), "good");
   guideView();
   showMain();
 }

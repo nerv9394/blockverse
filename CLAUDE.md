@@ -130,8 +130,8 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   by a character's 天命, never required, drawn at random at birth): quests with `guide: n` form the newcomer's chain
   (店小二 → 武館, 王教頭 skill goal `{ skill: { id, level } }`, 楊老闆 wood, 練膽, 錢掌櫃 → 城隍廟); `guide` / 指引 shows the
   next step (or the active quest) with where the giver is, and a 指引 chip until done. `Character.destiny` from
-  `drawDestiny(roll, name)` over `C.destinies` (weights; data/destinies.ts: 平凡 俠骨 仙緣 匠心 醫者 商賈 浪子), shown in
-  score; its `hints` come in `guide` after the chain; reactions with `destiny` (once) let people notice it; quests with
+  `drawDestiny(roll, name)` over `C.destinies` (weights; data/destinies.ts: 平凡 俠骨 仙緣 匠心 醫者 商賈 浪子), hidden
+  (owner 2026-12-11: never named to the player); its `hints` come unnamed in `guide` after the chain; reactions with `destiny` (once) let people notice it; quests with
   `destiny` are offered only to those born with it. 仙緣 is only flavour until 劍仙篇 decides how it becomes `cultivator`.
 - No hunger or thirst (owner 2026-12-11): food and drink are restoratives. 飽食加成 instead: `C.meals` (data/meals.ts),
   `ItemDef.food.meal` / `LiquidDef.meal` start one (`Martial.meal`, one at a time, a new one replaces it): regen per tick,

@@ -1269,6 +1269,16 @@ mapEl.addEventListener("pointermove", (e) => {
 });
 mapEl.addEventListener("pointerup", () => endMapTouch(true));
 mapEl.addEventListener("pointercancel", () => endMapTouch(false));
+// iPhone zooms on a quick second tap; the map (and the page outside text fields) must never zoom
+mapEl.addEventListener("dblclick", (e) => e.preventDefault());
+mapEl.addEventListener("touchend", (e) => e.preventDefault(), { passive: false });
+let lastTouchEnd = 0;
+document.addEventListener("touchend", (e) => {
+  const t = e.target as HTMLElement;
+  const now = Date.now();
+  if (now - lastTouchEnd < 350 && !t.closest("input, textarea, .log")) e.preventDefault();
+  lastTouchEnd = now;
+}, { passive: false });
 
 const ARROWS: Record<string, DirId> = { ArrowUp: "n", ArrowDown: "s", ArrowLeft: "w", ArrowRight: "e" };
 window.addEventListener("keydown", (e) => {

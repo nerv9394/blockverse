@@ -1248,7 +1248,7 @@ function drawMap(): void {
 
 // ---------- worlds ----------
 
-function openWorld(seed: string): void {
+function openWorld(seed: string, note?: string): void {
   stopNetwork();
   mode = "local";
   ME = LOCAL_ID;
@@ -1262,6 +1262,7 @@ function openWorld(seed: string): void {
   logEl.replaceChildren();
   loadChat();
   out(tr("══ Blockverse ══　世界「{0}」", seed), "title");
+  if (note) out(note, "sys");
   if (!me().character) startWizard();
   else {
     wizard = null;
@@ -1289,13 +1290,29 @@ function openWorlds(): void {
     const del = document.createElement("button");
     del.className = "del"; del.textContent = tr("刪除");
     del.onclick = () => {
-      if (del.dataset.confirm) { deleteWorld(w.seed); openWorlds(); }
-      else { del.dataset.confirm = "1"; del.textContent = tr("確定？"); }
+      if (del.dataset.confirm) { removeWorld(w.seed); }
+      else { del.dataset.confirm = "1"; del.textContent = game?.world.seedText === w.seed && mode !== "guest" ? tr("確定？要重生") : tr("確定？"); }
     };
     row.append(open, del);
     list.append(row);
   }
   $("worldSheet").hidden = false;
+}
+
+/**
+ * Delete a saved world. Deleting the world you are in ends it for good: your character goes with it and you are
+ * reborn in a new world (a new seed, character creation again); it is never saved back.
+ */
+function removeWorld(seed: string): void {
+  const current = mode !== "guest" && game?.world.seedText === seed;
+  deleteWorld(seed);
+  try { localStorage.removeItem(`blockverse.chat.${seed}`); } catch { /* ignore */ }
+  if (!current) { openWorlds(); return; }
+  stopRepeat();
+  stopNetwork();
+  const fresh = randomSeed();
+  closeSheet();
+  openWorld(fresh, tr("世界「{0}」已經刪除，你的角色也隨之消逝。你在新世界「{1}」重新出生。", seed, fresh));
 }
 
 function closeSheet(): void { $("worldSheet").hidden = true; }

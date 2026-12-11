@@ -157,6 +157,8 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   with words and an attribute bonus (+1). The first non-empty description (at creation, or the first `describe`
   if creation skipped it) fixes `Character.traits`: the earliest-mentioned traits, at most `TRAIT_MAX` = 2, so at
   most +2 attribute points; pools grow with them. Later descriptions change the text only.
+- Deleting the world you are in (☰, 確定？要重生) ends it with its character: you are reborn in a new world with a new
+  random seed and make a character again; it is never saved back (owner 2026-12-11). Other worlds are just deleted.
 - `src/client/` is the browser UI only. It turns input into commands/Actions and prints what it reads.
 - Saves (`SaveData`) are versioned (now 5; v5 adds `ground` and `locks`; was 4: v3 added journal, dig damage, import hashes; v4 adds `time` and
   `Player.martial`); old saves must keep loading (`client/storage.ts` accepts 1..SAVE_VERSION).

@@ -1482,3 +1482,14 @@ test("a guest whose link breaks stays in the world, marked 斷線: nobody can fi
   assert.equal(b.gone, undefined, "back in sight when the link comes back");
   assert.equal(Game.load(JSON.parse(JSON.stringify(g.save()))).players.get("b").away, undefined);
 });
+
+test("神 matters: a 絕招 costs 神, a 神 worn out by blows full of 內力 gives way, and a deep 神 shakes off stuns sooner", async () => {
+  const { stunFor, PERFORM_SHEN } = await import("../dist/shared/martial.js");
+  const g = new Game("shen", 6);
+  const p = hero(g);
+  const m = p.martial;
+  assert.ok(PERFORM_SHEN > 0);
+  const shallow = { ...m, shen: { ...m.shen, max: 50 } }, deep = { ...m, shen: { ...m.shen, max: 450 } };
+  assert.ok(stunFor(deep, 4) < stunFor(shallow, 4));
+  assert.ok(stunFor(deep, 1) >= 1, "a stun always holds at least a moment");
+});

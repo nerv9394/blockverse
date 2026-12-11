@@ -2,7 +2,7 @@
 // Pure: everything comes from the fighters, the content registries and the `rand` passed in.
 import type { Attributes } from "./character.js";
 import { C } from "./content.js";
-import { effLevel, healthWord, type Martial } from "./martial.js";
+import { effLevel, healthWord, stunFor, type Martial } from "./martial.js";
 import { improve, type Move, type SkillDef } from "./skills.js";
 
 import { t as tr } from "./i18n.js";
@@ -110,17 +110,25 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
   // damage
   const base = a.attrs.str + attLv + (a.weapon?.damage ?? 0);
   let dmg = Math.floor(base * (0.5 + 0.5 * rand()) * (100 + (move.dmg ?? 0) + (opts.dmg ?? 0) + (meal?.dmg ?? 0) + (a.m.berserk ? 30 : 0)) / 100);
+  let shaken = false;
   if (a.m.jiali > 0 && a.m.neili >= a.m.jiali) {
     a.m.neili -= a.m.jiali;
     dmg += a.m.jiali;
     const toShen = Math.max(0, Math.floor(a.m.jiali / 2) - Math.floor(effLevel(d.m, "force") / 4));
     d.m.shen.cur = Math.max(0, d.m.shen.cur - toShen);
+    // a 神 worn out by blows full of 內力 gives way: 心神失守 for a moment (吐納 makes 神 deeper)
+    if (toShen > 0 && d.m.shen.cur === 0) {
+      d.m.stun = Math.max(d.m.stun ?? 0, stunFor(d.m, 2));
+      d.m.shen.cur = Math.floor(d.m.shen.max / 10);
+      shaken = true;
+    }
   }
   dmg = Math.max(1, dmg - d.armor);
   d.m.qi.cur -= dmg;
   d.m.qi.eff = Math.max(0, d.m.qi.eff - Math.floor(dmg / (a.weapon ? 3 : 5)));
   if (d.m.qi.cur > d.m.qi.eff) d.m.qi.cur = d.m.qi.eff;
   text += `\n${hitWord(dmg, d.m.qi.max, !!a.weapon)}`;
+  if (shaken) text += `\n${tr("$n被這一擊震得心神失守，一時呆住了！")}`;
   if (move.condition && rand() < (move.condition.chance ?? 1)) {
     const c = (d.m.conditions ??= {});
     c[move.condition.id] = Math.max(c[move.condition.id] ?? 0, move.condition.ticks);

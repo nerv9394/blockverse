@@ -1,4 +1,5 @@
 // The body (ES2 perform, conditions, fill / drink): 絕招, poison and drink, flasks.
+import { PERFORM_SHEN, stunFor } from "../martial.js";
 import { C } from "../content.js";
 import type { Action, Game, Player, Result } from "../game.js";
 import type { Martial } from "../martial.js";
@@ -93,6 +94,7 @@ export function bodyRules(g: Game, p: Player, a: Action): Result | undefined {
       if (!pf) return { ok: false, message: tr("你會的絕招：{0}。", all.map((x) => x.p.name).join("、")) };
       if ((m.skills[pf.skill]?.lv ?? 0) < pf.p.minLevel) return { ok: false, message: tr("{0}要練到 {1} 級才使得出「{2}」。", C.skills.get(pf.skill)?.name, pf.p.minLevel, pf.p.name) };
       if (m.neili < pf.p.neili) return { ok: false, message: tr("「{0}」要 {1} 點內力。", pf.p.name, pf.p.neili) };
+      if (m.shen.cur < PERFORM_SHEN) return { ok: false, message: tr("你心神不定，使不出絕招。（要 {0} 點神，吐納可以把神練深）", PERFORM_SHEN) };
       if (m.pfCool) return { ok: false, message: tr("你剛使完絕招，氣息還沒調順。") };
       const me = g.fighter(p.id)!;
       const basic = attackBasic(me);
@@ -100,6 +102,7 @@ export function bodyRules(g: Game, p: Player, a: Action): Result | undefined {
       let foe = a.target ? g.findTarget(p, a.target) : m.fight ? g.fighter(m.fight.target) : undefined;
       if (!foe || foe.x !== p.x || foe.y !== p.y) return { ok: false, message: tr("你要對誰使？（在打鬥中使，或者 perform <絕招> <人>）") };
       m.neili -= pf.p.neili;
+      m.shen.cur -= PERFORM_SHEN;
       m.pfCool = PERFORM_COOLDOWN;
       m.fight ??= { target: foe.id, kill: true };
       foe.m.fight ??= { target: p.id, kill: m.fight.kill };
@@ -114,7 +117,7 @@ export function bodyRules(g: Game, p: Player, a: Action): Result | undefined {
         if (!foe || foe.m.qi.cur <= 0) break;
       }
       if (foe && hits) {
-        if (pf.p.stun) foe.m.stun = Math.max(foe.m.stun ?? 0, pf.p.stun);
+        if (pf.p.stun) foe.m.stun = Math.max(foe.m.stun ?? 0, stunFor(foe.m, pf.p.stun));
         if (pf.p.condition && g.rand() < (pf.p.condition.chance ?? 1)) catchCondition(foe.m, pf.p.condition.id, pf.p.condition.ticks);
       }
       return { ok: true };

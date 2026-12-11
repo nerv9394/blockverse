@@ -1,4 +1,5 @@
 // Skills outside plain fighting (ES2 backstab, berserk, sneak, steal, search, study, acupuncture).
+import { stunFor } from "../martial.js";
 import { C } from "../content.js";
 import { mealGain, type Action, type Game, type Player, type Result } from "../game.js";
 import { canRaise, effLevel, skillLevel } from "../martial.js";
@@ -48,7 +49,7 @@ export function rogueRules(g: Game, p: Player, a: Action): Result | undefined {
         g.fightText(me, foe, tr("$N悄悄閃到$n身後，突然出手！"));
         const blow = strike(me, foe, () => g.rand(), { hit: 100, dmg: 100 });
         g.fightText(me, foe, blow.text);
-        if (blow.hit) foe.m.stun = Math.max(foe.m.stun ?? 0, 2);
+        if (blow.hit) foe.m.stun = Math.max(foe.m.stun ?? 0, stunFor(foe.m, 2));
         useArt(m, "stealth", 2, p.character);
       } else g.fightText(me, foe, tr("$N想偷襲$n，點知$n一早察覺，轉身就擋！"));
       return { ok: true };

@@ -142,6 +142,9 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `drawDestiny(roll, name)` over `C.destinies` (weights; data/destinies.ts: 平凡 俠骨 仙緣 匠心 醫者 商賈 浪子), hidden
   (owner 2026-12-11: never named to the player); its `hints` come unnamed in `guide` after the chain; reactions with `destiny` (once) let people notice it; quests with
   `destiny` are offered only to those born with it. 仙緣 is only flavour until 劍仙篇 decides how it becomes `cultivator`.
+- 神 has uses (owner asked 2026-12-11 "吐納沒用？"): a 絕招 costs `PERFORM_SHEN` 神 besides 內力; blows with 加力 wear 神 down
+  and at 0 the target is 心神失守 (stunned a moment, 神 back to a tenth); `stunFor` shortens every stun by one tick per
+  `SHEN_STEADY` of 神 max. 吐納 raises 神 max.
 - No hunger or thirst (owner 2026-12-11): food and drink are restoratives. 飽食加成 instead: `C.meals` (data/meals.ts),
   `ItemDef.food.meal` / `LiquidDef.meal` start one (`Martial.meal`, one at a time, a new one replaces it): regen per tick,
   `learn` % (lessons, practice, books via `mealGain`), `hit` / `dmg` % in `strike`.

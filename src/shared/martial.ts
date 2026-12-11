@@ -115,6 +115,14 @@ export function neiliCap(forceEff: number): number {
 }
 
 /** Upper limit for 最大神: the starting value plus 3 per level of 內功. */
+/** 神 a 絕招 costs besides 內力: a deep 神 (raised by 吐納) lets you use more of them. */
+export const PERFORM_SHEN = 10;
+/** How long a stun holds someone: a deep 神 shakes it off sooner (one tick less for each SHEN_STEADY of 神). */
+export const SHEN_STEADY = 150;
+export function stunFor(m: Martial, ticks: number): number {
+  return Math.max(1, ticks - Math.floor(m.shen.max / SHEN_STEADY));
+}
+
 export function shenCap(attrs: Attributes, forceEff: number): number {
   return baseMax(attrs).shen + forceEff * 3;
 }

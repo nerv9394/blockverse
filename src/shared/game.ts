@@ -18,7 +18,7 @@ import { rogueRules } from "./rules/rogue.js";
 import { societyRules } from "./rules/society.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, guardOf, partyRules } from "./rules/party.js";
 import { bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, stagger } from "./rules/body.js";
-import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, cannotLearn, craftBasic, craftLevel, improve, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
+import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
 import { phrase, potCap, strike, type Fighter } from "./combat.js";
 import { type Attributes } from "./character.js";
@@ -623,7 +623,7 @@ export class Game {
           return { ok: true, message: `你不再用特殊武功作為${skillName(a.basic)}。` };
         }
         const sp = C.skills.get(a.special);
-        if (sp?.craft) return { ok: false, message: "手藝不用激發，做東西時自然用得上。" };
+        if (sp?.art) return { ok: false, message: "技藝不用激發，用的時候自然用得上。" };
         if (!sp?.basic?.includes(a.basic)) return { ok: false, message: `${sp?.name ?? "這門武功"}不能當${skillName(a.basic)}用。` };
         if (!mm.skills[a.special]?.lv) return { ok: false, message: `你還沒學會${sp.name}。` };
         mm.enabled[a.basic] = a.special;
@@ -929,7 +929,7 @@ export class Game {
         if (!tile || !tile.drop) return { ok: false, message: `${tile?.name ?? "這格"}挖不動` };
         const k = key(a.x, a.y);
         const hits = (this.damage.get(k) ?? 0) + 1;
-        const cb = craftBasic();
+        const cb = digSkill();
         const handy = !!m && !!cb && (m.skills[cb]?.lv ?? 0) >= DIG_HANDY;
         const need = Math.max(1, tile.hardness - (p.character!.attrs.str >= 17 ? 1 : 0) - (handy ? 1 : 0));
         if (hits < need) {
@@ -960,11 +960,10 @@ export class Game {
       case "craft": {
         const r = C.recipes.find((x) => x.id === a.recipe);
         if (!r) return { ok: false, message: "沒有這個配方" };
-        const cb = craftBasic();
-        const skill = r.skill ?? cb;
+        const skill = r.skill ?? digSkill();
         const need = r.level ?? 0;
         if (skill && need > 0) {
-          const have = m ? craftLevel(m, skill) : 0;
+          const have = m ? artLevel(m, skill) : 0;
           if (have < need) {
             const teacher = C.npcs.find((d) => !!d.skills?.[skill] && (!!d.teaches?.includes(skill) || (!!d.teachesAnyone && isBasic(skill))));
             return { ok: false, message: `做${C.items.get(r.output.item)?.name}要${skillName(skill)} ${need} 級，你現在只有 ${have} 級。${teacher ? `可以找${teacher.name}學（learn ${teacher.name} ${skillName(skill)}），學了再多做。` : ""}` };
@@ -976,17 +975,9 @@ export class Game {
         if (m?.fight) return { ok: false, message: "正在打鬥，做不了東西。" };
         for (const [item, n] of Object.entries(r.inputs)) take(p, item, n);
         p.inventory[r.output.item] = (p.inventory[r.output.item] ?? 0) + r.output.count;
-        // making things trains the craft, as practice trains 武功: the trade cannot pass the basic craft
-        const notes: string[] = [];
-        if (m && skill) {
-          const sk = C.skills.get(skill);
-          const base = sk?.basic?.[0];
-          const gain = 2 + Math.floor(need / 3);
-          if (base && (m.skills[skill]?.lv ?? 0) >= (m.skills[base]?.lv ?? 0)) notes.push(`你的${skillName(base)}火候不夠，${sk!.name}練不上去。`);
-          else if (improve(m, skill, gain).levelled) notes.push(`你的${skillName(skill)}進步了！（現在 ${m.skills[skill].lv} 級）`);
-          if (base && improve(m, base, 1).levelled) notes.push(`你的${skillName(base)}進步了！（現在 ${m.skills[base].lv} 級）`);
-          if (need >= CRAFT_EXP_LEVEL) m.exp += 1;
-        }
+        // making things trains the craft, as practice trains 武功 (useArt: the trade cannot pass its basic)
+        const notes = m && skill ? useArt(m, skill, 2 + Math.floor(need / 3)) : [];
+        if (m && need >= CRAFT_EXP_LEVEL) m.exp += 1;
         return { ok: true, message: `+${r.output.count} ${C.items.get(r.output.item)?.name}${notes.length ? `\n${notes.join("\n")}` : ""}` };
       }
     }

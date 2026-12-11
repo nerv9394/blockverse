@@ -135,14 +135,14 @@ export function checkContent(): string[] {
     for (const d of n.drops ?? []) need(C.items.has(d.item), `npc ${n.id}: drops ${d.item}`);
   }
   for (const r of C.recipes.list()) {
-    if (r.skill) need(!!C.skills.get(r.skill)?.craft, `recipe ${r.id}: craft skill ${r.skill}`);
+    if (r.skill) need(!!C.skills.get(r.skill)?.art, `recipe ${r.id}: 技藝 ${r.skill}`);
   }
   for (const n of C.npcs.list()) for (const id of [...(n.teaches ?? []), ...Object.keys(n.skills ?? {})]) need(C.skills.has(id), `npc ${n.id}: skill ${id}`);
   for (const sk of C.skills.list()) {
     for (const id of [...(sk.basic ?? []), ...Object.keys(sk.requires ?? {})]) need(C.skills.has(id), `skill ${sk.id}: needs ${id}`);
-    if (sk.craft && sk.basic) need(!!C.skills.get(sk.basic[0])?.craft, `skill ${sk.id}: craft on a craft basic`);
+    if (sk.art && sk.basic) need(!!C.skills.get(sk.basic[0])?.art && !C.skills.get(sk.basic[0])?.basic, `skill ${sk.id}: a 技藝 on a basic 技藝`);
   }
-  need(C.skills.filter((s) => !!s.craft && !s.basic).length <= 1, "only one basic craft skill");
+  need(C.skills.filter((s) => !!s.dig).length <= 1, "only one skill trained by digging");
   for (const t of C.traits.list()) need(t.words.length > 0 && Object.keys(t.bonus).length > 0, `trait ${t.id}`);
   bad.push(...checkPlaces((id) => C.tiles.has(id)));
   for (const q of C.quests.list()) {

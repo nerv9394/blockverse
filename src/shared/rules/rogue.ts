@@ -3,10 +3,12 @@ import { C } from "../content.js";
 import type { Action, Game, Player, Result } from "../game.js";
 import { canRaise, effLevel, skillLevel } from "../martial.js";
 import { power, strike } from "../combat.js";
-import { improve, lessonCost, lessonGain, REPEAT_MAX } from "../skills.js";
+import { artLevel, improve, lessonCost, lessonGain, REPEAT_MAX, useArt } from "../skills.js";
 import { DIRS, type DirId } from "../rooms.js";
 
 /** 神 spent to go berserk, and how long it lasts. */
+/** 針灸 level that draws poison out while healing. */
+export const ZHENJIU_DRAW = 10;
 export const BERSERK_SHEN = 30;
 export const BERSERK_TICKS = 10;
 /** Ticks a sneaker stays unnoticed. */
@@ -39,14 +41,14 @@ export function rogueRules(g: Game, p: Player, a: Action): Result | undefined {
       const me = g.fighter(p.id)!;
       m.fight = { target: foe.id, kill: true };
       foe.m.fight = { target: p.id, kill: true };
-      const sneaky = effLevel(m, "stealth") * 3 + attrs.dex * 2;
+      const sneaky = artLevel(m, "stealth") * 3 + attrs.dex * 2;
       const watch = Math.sqrt(power(effLevel(foe.m, "dodge"), foe.m.exp, foe.attrs.dex)) + 20;
       if (g.rand() < chance(sneaky, watch)) {
         g.fightText(me, foe, "$N悄悄閃到$n身後，突然出手！");
         const blow = strike(me, foe, () => g.rand(), { hit: 100, dmg: 100 });
         g.fightText(me, foe, blow.text);
         if (blow.hit) foe.m.stun = Math.max(foe.m.stun ?? 0, 2);
-        improve(m, "stealth", 2);
+        useArt(m, "stealth", 2);
       } else g.fightText(me, foe, "$N想偷襲$n，點知$n一早察覺，轉身就擋！");
       return { ok: true };
     }
@@ -62,7 +64,7 @@ export function rogueRules(g: Game, p: Player, a: Action): Result | undefined {
       const nx = p.x + d.dx, ny = p.y + d.dy;
       if (!C.tiles.get(g.world.get(nx, ny))?.walkable) return { ok: false };
       if (m.fight) return { ok: false, message: "正在打鬥，沒辦法偷偷走。" };
-      const quiet = g.rand() < chance(effLevel(m, "stealth") * 3 + attrs.dex * 2, 60);
+      const quiet = g.rand() < chance(artLevel(m, "stealth") * 3 + attrs.dex * 2, 60);
       p.x = nx; p.y = ny;
       if (!quiet) {
         // heard: everyone there notices you come in
@@ -73,7 +75,7 @@ export function rogueRules(g: Game, p: Player, a: Action): Result | undefined {
       }
       m.hidden = HIDDEN_TICKS;
       g.visited(p);
-      improve(m, "stealth", 1);
+      useArt(m, "stealth", 1);
       return { ok: true, message: `你屏住呼吸，無聲無息地向${d.zh}邊走了過去。` };
     }
     case "steal": {
@@ -86,9 +88,9 @@ export function rogueRules(g: Game, p: Player, a: Action): Result | undefined {
       (n.s.cool ??= {})[cool] = g.time + 30;
       const wantItem = a.item !== "money" ? a.item : undefined;
       if (wantItem && !n.def.sells?.includes(wantItem)) return { ok: false, message: `${n.def.name}身上沒有${C.items.get(wantItem)?.name ?? "這樣東西"}。` };
-      const hands = skillLevel(m, "pickpocket") * 3 + attrs.dex * 2;
+      const hands = artLevel(m, "pickpocket") * 3 + attrs.dex * 2;
       const eyes = Math.sqrt(n.def.exp ?? 0) / 4 + 30;
-      improve(m, "pickpocket", 1);
+      useArt(m, "pickpocket", 1);
       if (g.rand() < chance(hands, eyes)) {
         if (wantItem) {
           p.inventory[wantItem] = (p.inventory[wantItem] ?? 0) + 1;
@@ -150,8 +152,8 @@ export function rogueRules(g: Game, p: Player, a: Action): Result | undefined {
       return { ok: true, message: `你捧著${book.name}讀了 ${done} 次，${C.skills.get(b.skill)?.name}有些進步。（現在 ${skillLevel(m, b.skill)} 級）${why ? `\n${why}` : ""}` };
     }
     case "heal": {
-      const lv = skillLevel(m, "medicine");
-      if (lv < 5) return { ok: false, message: "你不會醫術。（先讀醫書或者找大夫學）" };
+      const lv = artLevel(m, "medicine");
+      if (lv < 5) return { ok: false, message: "你不會醫術。（先讀醫書或者找胡大夫學）" };
       if (m.fight) return { ok: false, message: "正在打鬥，沒辦法醫人。" };
       if (m.jing.cur < HEAL_JING) return { ok: false, message: "你精神不夠，下不了針。" };
       const who = a.target ? g.findTarget(p, a.target) : g.fighter(p.id);
@@ -161,8 +163,10 @@ export function rogueRules(g: Game, p: Player, a: Action): Result | undefined {
       who.m.qi.eff = Math.min(who.m.qi.max, who.m.qi.eff + amount);
       who.m.qi.cur = Math.min(who.m.qi.eff, who.m.qi.cur + lv);
       let cured = "";
-      if (lv >= 30 && who.m.conditions?.poison) { delete who.m.conditions.poison; cured = "，順便逼走了體內的毒"; }
-      improve(m, "medicine", 1);
+      if (who.m.conditions?.poison && artLevel(m, "zhenjiu") >= ZHENJIU_DRAW) {
+        delete who.m.conditions.poison; cured = "，順便用針逼走了體內的毒";
+        useArt(m, "zhenjiu", 2);
+      } else improve(m, "medicine", 1);
       const self = who.id === p.id;
       if (!self && g.players.has(who.id)) g.emit({ to: who.id, text: `${p.name}替你施針推拿，你覺得傷勢好多了${cured}。` });
       g.room(p, `${p.name}${self ? "幫自己" : `幫${who.name}`}施針推拿。`);

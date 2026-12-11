@@ -8,7 +8,7 @@ import { Game, isWalkable, seesEvent, type Action, type GameEvent } from "../sha
 import { formatMoney, healthWord, rankOf, type Pool } from "../shared/martial.js";
 import { TICK_MS, formatClock, skyLine } from "../shared/time.js";
 import { npcLabel, npcTopics, type NpcDef } from "../shared/npcs.js";
-import { basicSkills, craftLevel, isBasic, pointsFor, skillName } from "../shared/skills.js";
+import { artLevel, basicSkills, isBasic, pointsFor, skillName } from "../shared/skills.js";
 import { effLevel } from "../shared/martial.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
 import { hostRoom, joinRoom, newRoomCode, peerAvailable } from "./net.js";
@@ -357,12 +357,18 @@ function skillsView(target?: string): void {
   const line = ([id, s]: [string, { lv: number; pts: number }]) => `  ${skillName(id).padEnd(5, "　")} ${String(s.lv).padStart(3)} 級　（${s.pts}/${pointsFor(s.lv)}）`;
   const known = Object.entries(m.skills).filter(([, s]) => s.lv > 0 || s.pts > 0)
     .sort(([a], [b]) => Number(isBasic(b)) - Number(isBasic(a)));
-  const rows = known.filter(([id]) => !C.skills.get(id)?.craft).map(line);
-  const crafts = known.filter(([id]) => C.skills.get(id)?.craft).map(line);
+  const rows = known.filter(([id]) => !C.skills.get(id)?.art).map(line);
+  // 技藝 by family: the basic, then the advanced ones on it with the level that counts
+  const arts = known.filter(([id]) => C.skills.get(id)?.art);
+  const families = [...new Set(arts.map(([id]) => C.skills.get(id)?.basic?.[0] ?? id))];
+  const crafts = families.flatMap((b) => [
+    ...arts.filter(([id]) => id === b).map(line),
+    ...arts.filter(([id]) => C.skills.get(id)?.basic?.[0] === b).map((e) => `${line(e)}（有效 ${artLevel(m, e[0])}）`),
+  ]);
   const en = basicSkills().filter((b) => m.enabled[b]).map((b) => `  ${skillName(b)} → ${skillName(m.enabled[b])}（有效 ${effLevel(m, b)} 級）`);
   out((rows.length ? `你會的武功：\n${rows.join("\n")}` : "你什麼武功都還沒學過。去武館找王教頭吧。")
     + (en.length ? `\n激發中：\n${en.join("\n")}` : "")
-    + (crafts.length ? `\n你會的手藝：\n${crafts.join("\n")}` : ""), "box");
+    + (crafts.length ? `\n你會的技藝：\n${crafts.join("\n")}` : ""), "box");
 }
 
 function poolLine(label: string, p: Pool): string {
@@ -429,7 +435,7 @@ function recipes(): void {
   const inv = me().inventory;
   out("合成配方：\n" + C.recipes.list().map((r) => {
     const need = Object.entries(r.inputs).map(([i, n]) => `${C.items.get(i)?.name}×${n}（有${inv[i] ?? 0}）`).join(" + ");
-    const skill = r.skill && r.level ? `　〔${skillName(r.skill)} ${r.level} 級，你有 ${craftLevel(me().martial!, r.skill)}〕` : "";
+    const skill = r.skill && r.level ? `　〔${skillName(r.skill)} ${r.level} 級，你有 ${artLevel(me().martial!, r.skill)}〕` : "";
     return `  ${C.items.get(r.output.item)?.name}×${r.output.count}　←　${need}${skill}`;
   }).join("\n"), "box");
 }
@@ -940,7 +946,7 @@ function martialChips(): void {
   }
   // enable choices: every special skill known that is not yet enabled where it fits
   for (const [id, s] of Object.entries(m.skills)) {
-    if (C.skills.get(id)?.craft) continue;
+    if (C.skills.get(id)?.art) continue;
     for (const b of C.skills.get(id)?.basic ?? []) if (s.lv > 0 && m.enabled[b] !== id) chips.push({ label: `${skillName(id)}→${skillName(b)}`, onTap: keep(`enable ${b} ${id}`) });
   }
   if (m.busy || m.fight) chips.push({ label: "停", onTap: keep("halt") });
@@ -1006,7 +1012,7 @@ function placeChips(): void {
 function craftChips(): void {
   const inv = me().inventory;
   setChips([...C.recipes.list().map((r) => {
-    const can = Object.entries(r.inputs).every(([i, n]) => (inv[i] ?? 0) >= n) && (!r.skill || !r.level || craftLevel(me().martial!, r.skill) >= r.level);
+    const can = Object.entries(r.inputs).every(([i, n]) => (inv[i] ?? 0) >= n) && (!r.skill || !r.level || artLevel(me().martial!, r.skill) >= r.level);
     return cmd(`${C.items.get(r.output.item)?.name ?? r.output.item}${can ? "" : "（不夠）"}`, `craft ${C.items.get(r.output.item)?.name ?? r.output.item}`, can ? "" : "back");
   }), cmd("配方", "recipes"), back]);
 }

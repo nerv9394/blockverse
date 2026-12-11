@@ -48,12 +48,31 @@ export interface SkillDef {
   /** Texts for a dodge ($n dodges) or a parry ($n parries, $w the defender's weapon). */
   dodge?: string[];
   parry?: string[];
-  /** A crafting skill (基本工藝 and the trades on it): raised by making things, never enabled for fighting. */
-  craft?: boolean;
+  /** A skill outside fighting (技藝): 工藝, 醫術, 讀書識字, 巧技 and the arts built on them. Every family works the same:
+   *  a basic skill and advanced ones on it, learnt from teachers, raised by use; the level that counts is the
+   *  advanced one plus half the basic (like 武功); never enabled. */
+  art?: boolean;
+  /** Digging trains it (基本工藝). */
+  dig?: boolean;
   /** Skills (and levels) needed before it can be learnt (煉器 needs 鍛造…). */
   requires?: Record<string, number>;
   /** Only for 修士 (劍仙篇): learnt once a spiritual root is found (`Martial.cultivator`). */
   cultivator?: boolean;
+}
+
+/**
+ * Using a 技藝 trains it, as practice trains 武功: the advanced one gains `pts` (but cannot pass its basic), the
+ * basic gains 1. Returns the lines to show for any level gained.
+ */
+export function useArt(m: Martial, id: string, pts: number): string[] {
+  const notes: string[] = [];
+  const sk = C.skills.get(id);
+  const base = sk?.basic?.[0];
+  const up = (sid: string, n: number) => { if (improve(m, sid, n).levelled) notes.push(`你的${skillName(sid)}進步了！（現在 ${m.skills[sid].lv} 級）`); };
+  if (base && (m.skills[id]?.lv ?? 0) >= (m.skills[base]?.lv ?? 0)) notes.push(`你的${skillName(base)}火候不夠，${sk!.name}練不上去。`);
+  else up(id, pts);
+  if (base) up(base, 1);
+  return notes;
 }
 
 /** Why this skill cannot be learnt yet, or null. */
@@ -67,13 +86,13 @@ export function cannotLearn(m: Martial, id: string): string | null {
   return null;
 }
 
-/** The basic crafting skill (the craft skill with no `basic`). */
-export function craftBasic(): string | undefined {
-  return C.skills.find((s) => !!s.craft && !s.basic)?.id;
+/** The skill digging trains (基本工藝). */
+export function digSkill(): string | undefined {
+  return C.skills.find((s) => !!s.dig)?.id;
 }
 
-/** Level that counts for a craft: a trade is its own level plus half the basic craft (like 武功). */
-export function craftLevel(m: Martial, id: string): number {
+/** Level that counts for a 技藝: an advanced one is its own level plus half its basic (like 武功). */
+export function artLevel(m: Martial, id: string): number {
   const s = C.skills.get(id);
   const lv = m.skills[id]?.lv ?? 0;
   if (!s?.basic) return lv;

@@ -104,12 +104,15 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   costs `CLAN_COST`, invite / join / leave / clan say on channel "clan", leader passes on; `Game.clans`); nick, keep /
   unkeep (not sold, not dropped with all), abandon a skill (needs its name to confirm), praise (once per player),
   finger, gain (client view of progress since the last gain). Save fields `stock`, `board`, `clans` are optional.
-- Crafts (owner's wish 2026-12-11: building and making learnt like 武功): `SkillDef.craft` skills, 基本工藝 (basic, anyone;
-  digging trains it, from level `DIG_HANDY` one blow less) and trades on it (木工 from 楊老闆, 鍛造 / 石工 from 張鐵匠;
-  `NpcDef.teaches` = skills taught to anyone). `Recipe.skill` / `level`; `craftLevel` = trade + basic/2; making a thing
-  trains its trade (not past the basic) and the basic, recipes from `CRAFT_EXP_LEVEL` give 1 exp. Crafts are never enabled.
-  修士 crafts (owner 2026-12-11: 煉器, 陣法, 煉丹, 符籙) exist as records with `cultivator: true` and `requires`
-  (鍛造 30, 石工 20, 醫術 30, 讀書識字 30); `Martial.cultivator` (仙緣) unlocks them in 劍仙篇; no teachers or recipes yet.
+- 技藝 (owner 2026-12-11: building and making learnt like 武功, and "所有技能都一樣"): every skill outside fighting has
+  `SkillDef.art` and sits in a family like 武功: a basic for anyone and advanced ones on it (`basic`), taught by NPCs
+  (`teachesAnyone` for basics, `NpcDef.teaches` for advanced ones), raised by use with `useArt` (advanced cannot pass
+  its basic, the basic gains too); the level that counts is `artLevel` = advanced + basic/2; never enabled. Families:
+  巧技 (磨勒: 潛蹤術, 妙手), 學問 (說書先生: 讀書識字 → 書法, trained by posting), 醫 (胡大夫: 基本醫術 → 針灸 draws
+  poison from `ZHENJIU_DRAW`, 藥理 makes medicine), 工藝 (`dig: true`, digging trains it, from `DIG_HANDY` one blow
+  less; 楊老闆 木工, 張鐵匠 鍛造 / 石工, 韓彰 機關: 捕獸夾 `TileDef.trap` holds an NPC that roams onto it). `Recipe.skill` /
+  `level`; recipes from `CRAFT_EXP_LEVEL` give 1 exp. 修士 arts (煉器 ← 鍛造, 陣法 ← 機關, 煉丹 ← 藥理, 符籙 ← 書法) are
+  records with `cultivator: true` and `requires`; `Martial.cultivator` (仙緣) unlocks them in 劍仙篇; no teachers yet.
 - Later: cast / conjure (法術) with 劍仙篇; ES2 mail (post office) may come with multiplayer accounts.
 - Not planned: wizard commands (content is records + git), ES2 classes (commoner / fighter; replaced by 師承).
 

@@ -552,6 +552,24 @@ test("機關: a 捕獸夾 set where a beast roams holds it; 藥理 turns herbs i
   assert.ok(dog.m.stun > 0, "and is held");
 });
 
+test("every 技藝 is a family like 武功: 針灸 on 基本醫術 draws poison; using an art trains it and its basic", async () => {
+  const { C } = await import("../dist/shared/content.js");
+  for (const s of C.skills.list().filter((x) => x.art && x.basic)) assert.ok(C.skills.get(s.basic[0])?.art, `${s.id} sits on a basic 技藝`);
+  const g = new Game("arts", 6);
+  const p = hero(g);
+  const m = p.martial;
+  m.jing.cur = m.jing.max = 500;
+  m.skills.medicine = { lv: 10, pts: 0 }; // half of it (5) counts towards 針灸: not enough
+  m.conditions = { poison: 50 };
+  g.apply({ type: "heal", player: "p" });
+  assert.ok(m.conditions.poison, "基本醫術 alone does not draw poison");
+  m.skills.zhenjiu = { lv: 5, pts: 0 }; // 5 + 10 / 2 = 10
+  const r = g.apply({ type: "heal", player: "p" });
+  assert.ok(r.message.includes("逼走"), r.message);
+  assert.equal(m.conditions.poison, undefined);
+  assert.ok(m.skills.zhenjiu.pts > 0 || m.skills.zhenjiu.lv > 5, "針灸 trained by use");
+});
+
 test("crafts are learnt and trained like 武功: basic for anyone, trades from 張鐵匠 / 楊老闆, 修士 crafts wait for 仙緣", () => {
   const g = new Game("crafts", 6);
   const p = hero(g);

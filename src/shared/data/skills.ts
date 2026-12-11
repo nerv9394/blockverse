@@ -25,24 +25,30 @@ export const SKILLS: SkillDef[] = [
   { id: "parry", name: "基本招架", aliases: ["招架"], parry: ["$n見招拆招，擋開了這一擊。"] },
   { id: "dodge", name: "基本輕功", aliases: ["輕功"], dodge: ["$n向旁邊一閃，避開了。", "$n身子一縮，這招落了空。"] },
   { id: "force", name: "基本內功", aliases: ["內功"] },
-  // skills outside fighting (ES2 sneak, steal, study, acupuncture)
-  { id: "stealth", name: "潛蹤術", aliases: ["潛行", "潛蹤"] },
-  { id: "pickpocket", name: "妙手", aliases: ["偷竊", "妙手空空"] },
-  { id: "literate", name: "讀書識字", aliases: ["讀書", "識字"] },
-  { id: "medicine", name: "醫術", aliases: ["醫", "針灸"] },
-  // crafts: 基本工藝 for anyone, trades on it to be learnt (張鐵匠, 楊老闆); raised by making things
-  { id: "craft", name: "基本工藝", aliases: ["工藝", "手藝"], craft: true },
-  { id: "carpentry", name: "木工", basic: ["craft"], aliases: ["木匠", "木藝"], craft: true },
-  { id: "smithing", name: "鍛造", basic: ["craft"], aliases: ["打鐵", "鍛冶"], craft: true },
-  { id: "masonry", name: "石工", basic: ["craft"], aliases: ["石匠", "燒窯"], craft: true },
-  { id: "pharmacy", name: "藥理", basic: ["craft"], aliases: ["配藥", "製藥", "藥"], craft: true },
-  { id: "jiguan", name: "機關", basic: ["craft"], aliases: ["機關術", "陷阱", "奇門"], craft: true },
+  // 技藝: skills outside fighting, in families like 武功 (a basic for anyone, advanced ones to learn, raised by use)
+  // 巧技 (磨勒): ES2 sneak and steal
+  { id: "knack", name: "基本巧技", aliases: ["巧技"], art: true },
+  { id: "stealth", name: "潛蹤術", basic: ["knack"], aliases: ["潛行", "潛蹤"], art: true },
+  { id: "pickpocket", name: "妙手", basic: ["knack"], aliases: ["偷竊", "妙手空空"], art: true },
+  // 學問 (說書先生): reading, and writing
+  { id: "literate", name: "讀書識字", aliases: ["讀書", "識字"], art: true },
+  { id: "shufa", name: "書法", basic: ["literate"], aliases: ["寫字", "練字"], art: true },
+  // 醫 (胡大夫): healing; 針灸 draws poison; 藥理 makes medicine
+  { id: "medicine", name: "基本醫術", aliases: ["醫術", "醫"], art: true },
+  { id: "zhenjiu", name: "針灸", basic: ["medicine"], aliases: ["施針", "逼毒"], art: true },
+  { id: "pharmacy", name: "藥理", basic: ["medicine"], aliases: ["配藥", "製藥", "藥"], art: true },
+  // 工藝 (張鐵匠, 楊老闆, 韓彰): making and building; digging trains the basic
+  { id: "craft", name: "基本工藝", aliases: ["工藝", "手藝"], art: true, dig: true },
+  { id: "carpentry", name: "木工", basic: ["craft"], aliases: ["木匠", "木藝"], art: true },
+  { id: "smithing", name: "鍛造", basic: ["craft"], aliases: ["打鐵", "鍛冶"], art: true },
+  { id: "masonry", name: "石工", basic: ["craft"], aliases: ["石匠", "燒窯"], art: true },
+  { id: "jiguan", name: "機關", basic: ["craft"], aliases: ["機關術", "陷阱", "奇門"], art: true },
   // 修士 crafts (劍仙篇): only once a spiritual root is found, each built on a mortal root
-  // (煉器 ← 鍛造, 陣法 ← 機關, 煉丹 ← 藥理 + 醫術, 符籙 ← 讀書識字). No teachers yet.
-  { id: "refining", name: "煉器", basic: ["craft"], aliases: ["煉寶", "法器"], craft: true, cultivator: true, requires: { smithing: 30 } },
-  { id: "formation", name: "陣法", basic: ["craft"], aliases: ["佈陣", "陣"], craft: true, cultivator: true, requires: { jiguan: 30, masonry: 10 } },
-  { id: "alchemy", name: "煉丹", basic: ["craft"], aliases: ["丹道", "煉藥"], craft: true, cultivator: true, requires: { pharmacy: 30, medicine: 20 } },
-  { id: "talisman", name: "符籙", basic: ["craft"], aliases: ["畫符", "符咒"], craft: true, cultivator: true, requires: { literate: 30 } },
+  // (煉器 ← 鍛造, 陣法 ← 機關, 煉丹 ← 藥理, 符籙 ← 書法). No teachers yet.
+  { id: "refining", name: "煉器", basic: ["craft"], aliases: ["煉寶", "法器"], art: true, cultivator: true, requires: { smithing: 30 } },
+  { id: "formation", name: "陣法", basic: ["craft"], aliases: ["佈陣", "陣"], art: true, cultivator: true, requires: { jiguan: 30, masonry: 10 } },
+  { id: "alchemy", name: "煉丹", basic: ["medicine"], aliases: ["丹道", "煉藥"], art: true, cultivator: true, requires: { pharmacy: 30 } },
+  { id: "talisman", name: "符籙", basic: ["literate"], aliases: ["畫符", "符咒"], art: true, cultivator: true, requires: { shufa: 30 } },
 
   // 南俠展昭
   {

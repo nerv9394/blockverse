@@ -1,4 +1,5 @@
 // Living among others (ES2 board, cestablish / ccmd clans, nick, keep, abandon, praise).
+import { useArt } from "../skills.js";
 import { C } from "../content.js";
 import type { Action, Game, Player, Result } from "../game.js";
 import { SAY_MAX } from "../game.js";
@@ -21,7 +22,8 @@ export function societyRules(g: Game, p: Player, a: Action): Result | undefined 
       g.board.push({ id, author: p.name, title, text, time: g.time });
       while (g.board.length > BOARD_MAX) g.board.shift();
       g.room(p, `${p.name}在告示板上貼了一張告示。`);
-      return { ok: true, message: `你貼了第 ${id} 號告示：「${title}」。` };
+      const notes = p.martial && (p.martial.skills.literate?.lv ?? 0) > 0 ? useArt(p.martial, "shufa", 1) : [];
+      return { ok: true, message: `你貼了第 ${id} 號告示：「${title}」。${notes.length ? `\n${notes.join("\n")}` : ""}` };
     }
     case "clan": {
       const mine = p.clan ? g.clans.get(p.clan) : undefined;

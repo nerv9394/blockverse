@@ -15,3 +15,10 @@ RECIPES.push(
   { id: "yaoshi",  inputs: { iron: 1 },            output: { item: "yaoshi",  count: 1 }, skill: "smithing", level: 5 },
   { id: "budai",   inputs: { goupi: 2 },           output: { item: "budai",   count: 1 }, skill: "craft", level: 3 },
 );
+// 藥理 (胡大夫) and 機關 (韓彰): the mortal roots of 煉丹 and 陣法
+RECIPES.push(
+  { id: "xingjiu", inputs: { caoyao: 1 },          output: { item: "xingjiu", count: 2 }, skill: "pharmacy", level: 1 },
+  { id: "jinchuang", inputs: { caoyao: 3 },        output: { item: "jinchuang", count: 1 }, skill: "pharmacy", level: 3 },
+  { id: "jiedu",   inputs: { caoyao: 4 },          output: { item: "jiedu",   count: 1 }, skill: "pharmacy", level: 8 },
+  { id: "jiazi",   inputs: { iron: 1, planks: 1 }, output: { item: "jiazi",   count: 1 }, skill: "jiguan", level: 3 },
+);

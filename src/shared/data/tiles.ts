@@ -39,4 +39,7 @@ export const TILES: TileDef[] = [
   { id: "hall",     name: "廳堂",   glyph: "廳", color: "#fff3d6", bg: "#8a3a2a", walkable: true,  drop: null, hardness: 0 },
   { id: "hut",      name: "小屋",   glyph: "屋", color: "#fff3d6", bg: "#6b5a3a", walkable: true,  drop: null, hardness: 0 },
   { id: "cave",     name: "石洞",   glyph: "洞", color: "#e0e0e0", bg: "#3a3a40", walkable: true,  drop: null, hardness: 0 },
+  // a trap players set (機關): catches an NPC walking onto it
+  { id: "trap", name: "捕獸夾", glyph: "⊼", color: "#c9c9c9", bg: "#3f6b2c", walkable: true, drop: "jiazi", hardness: 1,
+    trap: { stun: 8, text: "$N一腳踩中捕獸夾，「喀嚓」一聲被夾住了，動彈不得！" } },
 ];

@@ -21,6 +21,7 @@ export const ITEMS: ItemDef[] = [
   { id: "jiedu",   name: "解毒丹", places: null, price: 150, food: { cure: "poison" } },
   { id: "xingjiu", name: "醒酒湯", places: null, price: 15,  food: { jing: 10, cure: "drunk" } },
   { id: "caoyao",  name: "草藥",   places: null, price: 10,  food: { heal: 10, qi: 10 } },
+  { id: "jiazi",   name: "捕獸夾", places: "trap", price: 30 },
   { id: "lingzhi", name: "靈芝",   places: null, price: 400, food: { heal: 60, qi: 60, jing: 30 } },
   { id: "quanjing", name: "拳經",  places: null, price: 300, book: { skill: "unarmed", max: 30, literate: 10 } },
   { id: "jianpu",  name: "劍譜",   places: null, price: 300, book: { skill: "sword", max: 30, literate: 10 } },

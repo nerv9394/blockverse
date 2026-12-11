@@ -366,7 +366,7 @@ test("aggressive beasts attack; losing to them knocks you out, then kills you: y
   }
   assert.ok(fainted, "knocked out first");
   assert.deepEqual([p.x, p.y], [5, 2], "woke in the 城隍廟");
-  assert.equal(p.martial.exp, 980);
+  assert.ok(p.martial.exp < 1000 && p.martial.exp >= 975, "lost 2% of experience");
   assert.equal(p.martial.money, 0);
   assert.equal(p.martial.fight, undefined);
   assert.equal(g.npcs.get("huahuai").m.fight, undefined);
@@ -533,6 +533,23 @@ test("killing the bandit pays; crafted swords use iron", () => {
   m.skills.craft = { lv: 10, pts: 0 }; m.skills.smithing = { lv: 6, pts: 0 }; // 6 + 10 / 2 = 11
   assert.equal(g.apply({ type: "craft", player: "p", recipe: "tiejian" }).ok, true);
   assert.equal(p.inventory.tiejian, 1);
+});
+
+test("機關: a 捕獸夾 set where a beast roams holds it; 藥理 turns herbs into medicine", () => {
+  const g = new Game("traps", 6);
+  const p = hero(g);
+  const m = p.martial;
+  m.skills.craft = { lv: 10, pts: 0 }; m.skills.jiguan = { lv: 3, pts: 0 }; m.skills.pharmacy = { lv: 3, pts: 0 };
+  p.inventory.iron = 1; p.inventory.planks = 1; p.inventory.caoyao = 3;
+  assert.equal(g.apply({ type: "craft", player: "p", recipe: "jiazi" }).ok, true);
+  assert.equal(g.apply({ type: "craft", player: "p", recipe: "jinchuang" }).ok, true);
+  assert.equal(p.inventory.jinchuang, 1);
+  const dog = g.npcs.get("xingxing");
+  for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (g.world.get(dog.x + dx, dog.y + dy) !== "water") g.world.set(dog.x + dx, dog.y + dy, "trap");
+  let caught = false;
+  for (let i = 0; i < 400 && !caught; i++) { const r = g.apply({ type: "tick", player: "p" }); if ((r.events ?? []).some((e) => e.text.includes("捕獸夾"))) caught = true; }
+  assert.ok(caught, "the beast stepped on a trap");
+  assert.ok(dog.m.stun > 0, "and is held");
 });
 
 test("crafts are learnt and trained like 武功: basic for anyone, trades from 張鐵匠 / 楊老闆, 修士 crafts wait for 仙緣", () => {

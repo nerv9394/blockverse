@@ -194,7 +194,7 @@ export const NPCS: NpcDef[] = [
   {
     id: "yegou", name: "野狗", ids: ["dog", "ye gou"], gender: "male", tags: ["野獸"], beast: true,
     desc: "一隻瘦骨嶙峋的野狗，毛掉得斑斑駁駁，見到人就齜牙。",
-    home: { gate: "s", dist: 3 },
+    home: { gate: "s", dist: 3 }, wander: { chance: 0.15, radius: 3 },
     chat: ["野狗在地上嗅來嗅去。", "野狗對著你低聲咆哮。"],
     ask: {},
     skills: { unarmed: 6, dodge: 6 }, exp: 30, qi: 50, attrs: { str: 8, dex: 12, con: 8 },
@@ -206,7 +206,7 @@ export const NPCS: NpcDef[] = [
   {
     id: "xingxing", name: "狌狌", ids: ["xingxing", "monkey"], gender: "male", tags: ["野獸"], beast: true,
     desc: "一隻似猴的怪獸，兩隻耳朵雪白，時而四腳伏地爬行，時而像人一樣站起來走路。據說吃了牠的肉，走路就特別快。",
-    home: { gate: "n", dist: 5 },
+    home: { gate: "n", dist: 5 }, wander: { chance: 0.15, radius: 3 },
     chat: ["狌狌站了起來，學人的樣子走了兩步。", "狌狌搔搔白色的耳朵，好奇地望著你。"],
     ask: {},
     skills: { unarmed: 12, dodge: 18 }, exp: 200, qi: 110, attrs: { str: 12, dex: 18, con: 12 },
@@ -218,7 +218,7 @@ export const NPCS: NpcDef[] = [
   {
     id: "lushu", name: "鹿蜀", ids: ["lushu"], gender: "male", tags: ["野獸"], beast: true,
     desc: "一隻似馬的異獸，頭是白色，身上有老虎般的斑紋，尾巴比火還紅。牠叫起來就像有人在唱歌。",
-    home: { gate: "e", dist: 7 },
+    home: { gate: "e", dist: 7 }, wander: { chance: 0.15, radius: 3 },
     chat: ["鹿蜀仰頭長嘶，聲音就像有人在唱歌。", "鹿蜀甩了甩紅色的尾巴。"],
     ask: {},
     skills: { unarmed: 22, dodge: 30 }, exp: 1_500, qi: 220, attrs: { str: 16, dex: 18, con: 16 },
@@ -230,7 +230,7 @@ export const NPCS: NpcDef[] = [
   {
     id: "huahuai", name: "猾褢", ids: ["huahuai"], gender: "male", tags: ["野獸"], beast: true, aggressive: true,
     desc: "一隻似人的怪物，背脊長滿豬一樣的硬鬣，平時住在山洞裡。聽說牠一出現，附近就會有大徭役。",
-    home: { gate: "w", dist: 8 },
+    home: { gate: "w", dist: 8 }, wander: { chance: 0.15, radius: 3 },
     chat: ["猾褢在洞口低聲嘶吼。", "猾褢背上的硬鬣一條條豎起。"],
     ask: {},
     skills: { unarmed: 32, dodge: 22, parry: 22 }, exp: 3_000, qi: 320, attrs: { str: 20, dex: 14, con: 18 },
@@ -377,8 +377,12 @@ export const NPCS: NpcDef[] = [
     home: { room: "xk_tunnel" },
     greet: "韓彰拍拍手上的泥：「小心腳下，這裡周圍都是地道。」",
     chat: ["韓彰在地洞裡敲敲打打。"],
-    ask: { "地道|徹地鼠": "「挖地道要看泥色、聽水聲，急不來。」" },
-    skills: { unarmed: 100, dodge: 90, parry: 100, force: 80 },
+    ask: {
+      "地道|徹地鼠": "「挖地道要看泥色、聽水聲，急不來。」",
+      "機關|陷阱|陣|奇門": "「盧家莊周圍的機關，一半是我佈的。想學就跟我說：learn 韓彰 機關。先學做捕獸夾，佈在野獸出沒的地方。聽說神仙佈的陣法能困住千軍萬馬，根子也是這門學問。」",
+    },
+    skills: { unarmed: 100, dodge: 90, parry: 100, force: 80, craft: 50, jiguan: 100 },
+    teaches: ["jiguan"],
     exp: 450_000,
   },
   {
@@ -447,10 +451,12 @@ export const NPCS: NpcDef[] = [
       "醫術|學醫": "「醫者父母心。想學就跟我說：learn 胡大夫 醫術。學會了，heal 就能替人治傷。」",
       "中毒|解毒": "「中了毒別亂走，吃顆解毒丹；醫術夠深的，還能用針把毒逼出來。」",
       "草藥|靈芝": "「城外草叢間偶爾找得到草藥；靈芝就要在大樹附近碰碰運氣。」",
+      "藥理|配藥|製藥|煉丹": "「醫是治人，藥是配方。藥理我也肯教：learn 胡大夫 藥理。草藥配得好，就做得出醒酒湯、金創藥、解毒丹。聽說修道的人還會煉丹，那是藥理練到極處的事。」",
     },
-    skills: { medicine: 120, literate: 80 },
+    skills: { medicine: 120, literate: 80, craft: 40, pharmacy: 100 },
     teachesAnyone: true,
-    sells: ["jinchuang", "jiedu", "caoyao", "xingjiu", "yishu"],
+    teaches: ["pharmacy"],
+    sells: ["jinchuang", "jiedu", "xingjiu", "yishu"],
     buys: true,
   },
   {

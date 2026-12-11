@@ -1131,6 +1131,12 @@ export class Game {
     this.emit({ at: [s.x, s.y], text: `${def.name}往${zh}邊走了過去。` });
     s.x = nx; s.y = ny;
     this.emit({ at: [nx, ny], text: `${def.name}走了過來。` });
+    const trap = C.tiles.get(this.world.get(nx, ny))?.trap;
+    if (trap && s.m) {
+      s.m.stun = Math.max(s.m.stun ?? 0, trap.stun);
+      this.world.set(nx, ny, DUG_TILE);
+      this.emit({ at: [nx, ny], text: trap.text.replace(/\$N/g, def.name) });
+    }
   }
 
   /** Reactions of the NPCs on p's tile to something p did or saw. */
@@ -1228,9 +1234,11 @@ export class Game {
       }
       const m = (s.m ??= npcMartial(def));
       recover(m, npcAttrs(def), this.time, hurtPools(m));
-      if (def.wander && !m.fight && !m.faint && this.about(def, s)) this.wander(s, def);
-      if (!def.aggressive || m.fight || m.faint) continue;
-      const prey = [...this.players.values()].find((p) => p.character && p.martial && !p.martial.faint && !p.martial.hidden && p.x === s.x && p.y === s.y);
+      const preyHere = () => [...this.players.values()].find((p) => p.character && p.martial && !p.martial.faint && !p.martial.hidden && p.x === s.x && p.y === s.y);
+      // a beast with someone to bite stays put; otherwise it may roam
+      if (def.wander && !m.fight && !m.faint && !m.stun && this.about(def, s) && !(def.aggressive && preyHere())) this.wander(s, def);
+      if (!def.aggressive || m.fight || m.faint || m.stun) continue;
+      const prey = preyHere();
       if (prey) {
         m.fight = { target: prey.id, kill: true };
         const pm = prey.martial!;

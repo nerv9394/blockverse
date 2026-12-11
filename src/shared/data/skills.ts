@@ -35,10 +35,13 @@ export const SKILLS: SkillDef[] = [
   { id: "carpentry", name: "木工", basic: ["craft"], aliases: ["木匠", "木藝"], craft: true },
   { id: "smithing", name: "鍛造", basic: ["craft"], aliases: ["打鐵", "鍛冶"], craft: true },
   { id: "masonry", name: "石工", basic: ["craft"], aliases: ["石匠", "燒窯"], craft: true },
-  // 修士 crafts (劍仙篇): only once a spiritual root is found, each built on a mortal trade. No teachers yet.
+  { id: "pharmacy", name: "藥理", basic: ["craft"], aliases: ["配藥", "製藥", "藥"], craft: true },
+  { id: "jiguan", name: "機關", basic: ["craft"], aliases: ["機關術", "陷阱", "奇門"], craft: true },
+  // 修士 crafts (劍仙篇): only once a spiritual root is found, each built on a mortal root
+  // (煉器 ← 鍛造, 陣法 ← 機關, 煉丹 ← 藥理 + 醫術, 符籙 ← 讀書識字). No teachers yet.
   { id: "refining", name: "煉器", basic: ["craft"], aliases: ["煉寶", "法器"], craft: true, cultivator: true, requires: { smithing: 30 } },
-  { id: "formation", name: "陣法", basic: ["craft"], aliases: ["佈陣", "陣"], craft: true, cultivator: true, requires: { masonry: 20 } },
-  { id: "alchemy", name: "煉丹", basic: ["craft"], aliases: ["丹道", "煉藥"], craft: true, cultivator: true, requires: { medicine: 30 } },
+  { id: "formation", name: "陣法", basic: ["craft"], aliases: ["佈陣", "陣"], craft: true, cultivator: true, requires: { jiguan: 30, masonry: 10 } },
+  { id: "alchemy", name: "煉丹", basic: ["craft"], aliases: ["丹道", "煉藥"], craft: true, cultivator: true, requires: { pharmacy: 30, medicine: 20 } },
   { id: "talisman", name: "符籙", basic: ["craft"], aliases: ["畫符", "符咒"], craft: true, cultivator: true, requires: { literate: 30 } },
 
   // 南俠展昭

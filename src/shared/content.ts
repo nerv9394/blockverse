@@ -42,6 +42,8 @@ export interface TileDef {
   drop: string | null;
   /** Number of hits needed to dig it. */
   hardness: number;
+  /** A trap (捕獸夾): an NPC that walks onto it is held this many ticks, and the trap is spent. $N is the NPC. */
+  trap?: { stun: number; text: string };
 }
 
 export interface ItemDef {

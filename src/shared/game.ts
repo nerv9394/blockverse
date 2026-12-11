@@ -791,7 +791,7 @@ export class Game {
         const id = mm[slot];
         if (!id) return { ok: false, message: a.type === "unwield" ? tr("你手上沒有拿著兵器。") : tr("你沒有穿著護甲。") };
         delete mm[slot];
-        return { ok: true, message: tr("你{0}{1}。", a.type === "unwield" ? tr("收起") : tr("除低"), C.items.get(id)?.name ?? id) };
+        return { ok: true, message: tr("你{0}{1}。", a.type === "unwield" ? tr("收起") : tr("脫下"), C.items.get(id)?.name ?? id) };
       }
       case "eat": {
         const mm = m!;

@@ -217,7 +217,10 @@ any other command stops it; tap yourself = look). Beside it a joystick (hold and
 on the right, left or off from the ☰ sheet (`blockverse.stick`). Bottom: the pad (only when both map and joystick are
 off), at most three rows of chips, then the command input. Chips are the everyday way to play (owner 2026-12-11: typing
 only for the unusual): fight, people, 任務/指引, 撿, a medicine or food when hurt or tired, 打坐 / 吐納 once 內功 is
-learnt, 挖… beside something to dig outside town, ↻ again, then 看 武功… 背包 狀態 建造… 說明. The ▾ button tucks the
+learnt, 挖… beside something to dig outside town, ↻ again, then 看 武功… 背包 狀態 建造… 說明. 武功… holds every martial setting by taps (技能, 氣血, 練功… ×5/10/20, 激發… per basic with ✓, 打坐, 吐納,
+加力…, 運氣, 絕招…, 逃命線…, 停); 背包… lists what you carry (拿著 / 穿著 marked), and each item opens its own chips (吃/敷,
+喝, 裝水, 拿在手上/收起, 穿上/脫下, 讀, 放在地上…, 拿出/放進 bags, 給…, 賣給, 放下, 保留, 鑑定) (owner 2026-12-11: items,
+equipment and martial settings never only by typing). The ▾ button tucks the
 typing bar away (`blockverse.typing`), giving the map 7 rows of bigger squares; a ⌨ 打字 chip brings it back.
 說明 is paged (`data/help.ts`, HELP_TOPICS: 入門 角色 武功 戰鬥 物品 買賣 任務 技藝 聊天 幫派 建造 多人 設定): `help` lists pages
 as chips, `help <頁>` shows one. 44px touch targets, 16px inputs. UI and game text in Traditional Chinese, Taiwan written style (台灣書面語; owner's wish

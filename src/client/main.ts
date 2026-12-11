@@ -992,7 +992,7 @@ function mainChips(): Chip[] {
     ...now,
     cmd(tr("看"), "look"),
     { label: tr("武功…"), onTap: martialChips },
-    cmd(tr("背包"), "i"), cmd(tr("狀態"), "score"),
+    { label: tr("背包…"), onTap: bagChips }, cmd(tr("狀態"), "score"),
     { label: tr("建造…"), onTap: buildChips },
     cmd(tr("說明"), "help"),
     ...(typingOn ? [] : [{ label: tr("⌨ 打字"), cls: "kb", onTap: () => setTyping(true) }]),
@@ -1014,30 +1014,104 @@ function buildChips(): void {
   ]);
 }
 
+// ---------- 武功: everything about fighting skills by taps ----------
 function martialChips(): void {
   const m = me().martial!;
   const keep = (line: string) => () => { run(line); martialChips(); };
-  const chips: Chip[] = [cmd(tr("技能"), "skills")];
-  for (const b of basicSkills()) if (m.enabled[b] && b !== "force") chips.push({ label: tr("練{0}", skillName(m.enabled[b])), onTap: keep(`practice ${b} 10`) });
+  const chips: Chip[] = [cmd(tr("技能"), "skills"), cmd(tr("氣血"), "hp")];
+  if (Object.values(m.enabled).some(Boolean)) chips.push({ label: tr("練功…"), onTap: practiceChips });
+  if (Object.entries(m.skills).some(([id, s]) => s.lv > 0 && C.skills.get(id)?.basic && !C.skills.get(id)?.art)) chips.push({ label: tr("激發…"), onTap: enableChips });
   if (effLevel(m, "force") >= 1) {
-    chips.push({ label: tr("打坐"), onTap: keep(`dazuo ${Math.max(10, Math.floor(m.qi.cur / 2))}`) });
-    chips.push({ label: tr("吐納"), onTap: keep(`tuna ${Math.max(10, Math.floor(m.jing.cur / 2))}`) });
+    chips.push({ label: tr("打坐"), onTap: keep(`dazuo ${Math.max(10, Math.floor(m.qi.cur * 0.6))}`) });
+    chips.push({ label: tr("吐納"), onTap: keep(`tuna ${Math.max(10, Math.floor(m.jing.cur * 0.6))}`) });
+    chips.push({ label: tr("加力 {0}…", m.jiali), onTap: jialiChips });
   }
-  // enable choices: every special skill known that is not yet enabled where it fits
-  for (const [id, s] of Object.entries(m.skills)) {
-    if (C.skills.get(id)?.art) continue;
-    for (const b of C.skills.get(id)?.basic ?? []) if (s.lv > 0 && m.enabled[b] !== id) chips.push({ label: `${skillName(id)}→${skillName(b)}`, onTap: keep(`enable ${b} ${id}`) });
-  }
-  if (m.busy || m.fight) chips.push({ label: tr("停"), onTap: keep("halt") });
   if (m.neili >= 20) chips.push({ label: tr("運氣"), onTap: keep("exert") });
-  for (const [id, n] of Object.entries(me().inventory)) {
-    const it = C.items.get(id);
-    if (!it || !n) continue;
-    if (it.weapon && m.wield !== id) chips.push({ label: tr("拎{0}", it.name), onTap: keep(`wield ${it.name}`) });
-    if (it.armor && m.wear !== id) chips.push({ label: tr("穿{0}", it.name), onTap: keep(`wear ${it.name}`) });
-    if (it.food) chips.push({ label: tr("吃{0}", it.name), onTap: keep(`eat ${it.name}`) });
-  }
+  const pfs = performsOf(m).filter((pf) => (m.skills[pf.skill]?.lv ?? 0) >= pf.p.minLevel);
+  if (pfs.length) chips.push({ label: tr("絕招…"), onTap: () => setChips([...pfs.map((pf) => ({ label: pf.p.name, cls: "fight", onTap: () => run(`perform ${pf.p.name}`) })), { label: tr("返回"), cls: "back", onTap: martialChips }]) });
+  chips.push({ label: tr("逃命線 {0}%…", m.wimpy ?? 0), onTap: wimpyChips });
+  if (m.busy || m.fight) chips.push({ label: tr("停"), onTap: keep("halt") });
   setChips([...chips, back]);
+}
+function subBack(to: () => void): Chip { return { label: tr("返回"), cls: "back", onTap: to }; }
+function practiceChips(): void {
+  const m = me().martial!;
+  const chips: Chip[] = [];
+  for (const b of basicSkills()) {
+    const sp = m.enabled[b];
+    if (!sp || b === "force") continue;
+    for (const n of [5, 10, 20]) chips.push({ label: tr("練{0}×{1}", skillName(sp), n), onTap: () => { run(`practice ${b} ${n}`); practiceChips(); } });
+  }
+  setChips([...chips, subBack(martialChips)]);
+}
+function enableChips(): void {
+  const m = me().martial!;
+  const chips: Chip[] = [];
+  for (const b of basicSkills()) {
+    const options = Object.entries(m.skills).filter(([id, s]) => s.lv > 0 && C.skills.get(id)?.basic?.includes(b) && !C.skills.get(id)?.art).map(([id]) => id);
+    if (!options.length) continue;
+    for (const id of options) chips.push({ label: `${m.enabled[b] === id ? "✓ " : ""}${skillName(b)}：${skillName(id)}`, cls: m.enabled[b] === id ? "primary" : undefined, onTap: () => { run(`enable ${b} ${id}`); enableChips(); } });
+    if (m.enabled[b]) chips.push({ label: tr("{0}：不用", skillName(b)), onTap: () => { run(`enable ${b} none`); enableChips(); } });
+  }
+  setChips([...chips, subBack(martialChips)]);
+}
+function jialiChips(): void {
+  const m = me().martial!;
+  const top = Math.max(0, Math.floor(effLevel(m, "force") / 2));
+  const steps = [...new Set([0, Math.floor(top / 4), Math.floor(top / 2), top])];
+  setChips([...steps.map((n) => ({ label: `${m.jiali === n ? "✓ " : ""}${tr("加力 {0}", n)}`, onTap: () => { run(`jiali ${n}`); jialiChips(); } })), subBack(martialChips)]);
+}
+function wimpyChips(): void {
+  const m = me().martial!;
+  setChips([...[0, 20, 30, 50].map((n) => ({ label: `${(m.wimpy ?? 0) === n ? "✓ " : ""}${n ? tr("氣低於 {0}% 就逃", n) : tr("不逃")}`, onTap: () => { run(`wimpy ${n}`); wimpyChips(); } })), subBack(martialChips)]);
+}
+
+// ---------- 背包: every thing you carry, and what you can do with it, by taps ----------
+function bagChips(): void {
+  inventory();
+  const p = me();
+  const m = p.martial!;
+  const items = Object.entries(p.inventory).filter(([, n]) => n > 0);
+  const chips: Chip[] = items.map(([id, n]) => {
+    const it = C.items.get(id);
+    const mark = m.wield === id ? tr("（拿著）") : m.wear === id ? tr("（穿著）") : "";
+    return { label: `${it?.name ?? id}${n > 1 ? `×${n}` : ""}${mark}`, onTap: () => itemChips(id) };
+  });
+  setChips([...chips, back]);
+}
+function itemChips(id: string): void {
+  const p = me();
+  const m = p.martial!;
+  const it = C.items.get(id);
+  const n = p.inventory[id] ?? 0;
+  if (!it || n <= 0) { bagChips(); return; }
+  const name = it.name;
+  const keep = (line: string) => () => { run(line); itemChips(id); };
+  const chips: Chip[] = [];
+  if (it.food) chips.push({ label: it.food.heal ? tr("敷") : tr("吃"), cls: "primary", onTap: keep(`eat ${name}`) });
+  if (it.liquid) {
+    if (p.liquids?.[id]?.sips) chips.push({ label: tr("喝"), cls: "primary", onTap: keep(`eat ${name}`) });
+    chips.push({ label: tr("裝水／裝酒"), onTap: keep(`fill ${name}`) });
+  }
+  if (it.weapon) chips.push(m.wield === id ? { label: tr("收起"), onTap: keep("unwield") } : { label: tr("拿在手上"), cls: "primary", onTap: keep(`wield ${name}`) });
+  if (it.armor) chips.push(m.wear === id ? { label: tr("脫下"), onTap: keep("remove") } : { label: tr("穿上"), cls: "primary", onTap: keep(`wear ${name}`) });
+  if (it.book) chips.push({ label: tr("讀×5"), cls: "primary", onTap: keep(`study ${name} 5`) });
+  if (it.places) chips.push({ label: tr("放在地上…"), onTap: () => setChips([...dirChips("place", `${name} `), subBack(() => itemChips(id))]) });
+  if (it.container) {
+    for (const [x, k] of Object.entries(p.bags?.[id] ?? {})) chips.push({ label: tr("拿出{0}", C.items.get(x)?.name ?? x), onTap: keep(`get ${C.items.get(x)?.name ?? x} ${k} from ${name}`) });
+  } else {
+    for (const bag of Object.keys(p.inventory).filter((b) => p.inventory[b] > 0 && C.items.get(b)?.container)) chips.push({ label: tr("放進{0}", C.items.get(bag)!.name), onTap: keep(`put ${name} in ${C.items.get(bag)!.name}`) });
+  }
+  // give to someone here
+  const here = [...game.players.values()].filter((o) => o.id !== ME && o.character && !o.gone && o.x === p.x && o.y === p.y).map((o) => o.character!.name)
+    .concat(game.npcsAt(p.x, p.y).filter((x) => !x.def.beast).map((x) => x.def.name));
+  if (here.length) chips.push({ label: tr("給…"), onTap: () => setChips([...here.map((who) => ({ label: tr("給{0}", who), onTap: () => { run(`give ${name} to ${who}`); itemChips(id); } })), subBack(() => itemChips(id))]) });
+  const buyer = game.npcsAt(p.x, p.y).find((x) => x.def.buys);
+  if (buyer && it.price) chips.push({ label: tr("賣給{0}", buyer.def.name), onTap: keep(`sell ${name} ${n}`) });
+  chips.push({ label: tr("放下"), onTap: keep(`drop ${name}`) });
+  chips.push(p.keep?.includes(id) ? { label: tr("不再保留"), onTap: keep(`unkeep ${name}`) } : { label: tr("保留"), onTap: keep(`keep ${name}`) });
+  chips.push({ label: tr("鑑定"), onTap: () => identify(id) });
+  setChips([...chips, subBack(bagChips)]);
 }
 
 function npcChips(n: NpcDef): void {

@@ -492,6 +492,7 @@ function onEvent(e: SessionEvent): void {
       if (a.type === "tick") {
         showEvents(e.events);
         updateStatus();
+        if (mapSig() !== lastMapSig) drawMap(); // people and beasts move about between your own steps
         if (onMain && stateKey() !== mainKey) showMain();
         if (game.time % 15 === 0) scheduleSave();
         return;
@@ -1219,8 +1220,19 @@ function cycleStick(): void {
   layoutNav();
 }
 
+/** Who stands where around you (and how the tiles are), so the map is redrawn only when that changes. */
+let lastMapSig = "";
+function mapSig(): string {
+  if (!mapOn || !game || !me()) return "";
+  const p = me();
+  const near = (x: number, y: number) => Math.abs(x - p.x) <= 6 && Math.abs(y - p.y) <= 2;
+  const npcs = [...game.npcs.entries()].filter(([, n]) => near(n.x, n.y) && game.npcsAt(n.x, n.y).some((v) => v.s === n)).map(([id, n]) => `${id}@${n.x},${n.y}`);
+  const players = [...game.players.values()].filter((o) => near(o.x, o.y)).map((o) => `${o.id}@${o.x},${o.y}${o.away ? "z" : ""}`);
+  return `${p.x},${p.y}|${npcs.join(";")}|${players.join(";")}|${game.world.edits.size}`;
+}
 function drawMap(): void {
   if (!mapOn || !game) return;
+  lastMapSig = mapSig();
   const p = me();
   const cells: HTMLSpanElement[] = [];
   const seen: { id: string; name: string }[] = [];

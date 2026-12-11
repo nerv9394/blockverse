@@ -5,6 +5,7 @@
 import { Game, type Action, type GameEvent, type SaveData } from "./game.js";
 import { verifyImport, type ImportRequest } from "./journal.js";
 
+import { t as tr } from "./i18n.js";
 export interface Link {
   send(msg: Msg): void;
   onMessage(cb: (msg: Msg) => void): void;
@@ -71,7 +72,7 @@ export class HostSession implements Session {
 
   act(a: Action): void {
     const r = this.g.apply({ ...a, player: this.me } as Action, this.clock());
-    if (!r.ok) { if (a.type !== "tick") this.emit({ kind: "fail", message: r.message ?? "做不到。" }); return; }
+    if (!r.ok) { if (a.type !== "tick") this.emit({ kind: "fail", message: r.message ?? tr("做不到。") }); return; }
     this.emit({ kind: "applied", action: a, mine: true, message: r.message, events: r.events });
     this.broadcast({ t: "applied", action: { ...a, player: this.me } as Action, time: this.now() });
   }
@@ -87,10 +88,10 @@ export class HostSession implements Session {
         uid = m.uid;
         this.links.set(uid, link);
         const fresh = !this.g.players.has(uid);
-        const p = this.g.addPlayer(uid, String(m.name).slice(0, 8) || "旅人");
+        const p = this.g.addPlayer(uid, String(m.name).slice(0, 8) || tr("旅人"));
         if (fresh) this.broadcast({ t: "join", uid, name: p.name }, uid);
         link.send({ t: "welcome", you: uid, save: this.g.save() });
-        this.notice(`${p.character?.name ?? "一位新來的旅人"}連線了進來。`);
+        this.notice(tr("{0}連線了進來。", p.character?.name ?? tr("一位新來的旅人")));
         return;
       }
       this.fromGuest(uid, link, m);
@@ -98,7 +99,7 @@ export class HostSession implements Session {
     link.onClose(() => {
       if (!uid || this.links.get(uid) !== link) return;
       this.links.delete(uid);
-      this.notice(`${this.g.players.get(uid)?.name ?? "有人"}離線了。`);
+      this.notice(tr("{0}離線了。", this.g.players.get(uid)?.name ?? tr("有人")));
     });
   }
 
@@ -113,7 +114,7 @@ export class HostSession implements Session {
         if (!m.action || !GUEST_ACTIONS.has(m.action.type)) return;
         const a = { ...m.action, player: uid } as Action;
         const r = this.g.apply(a, this.clock());
-        if (!r.ok) { link.send({ t: "fail", message: r.message ?? "做不到。" }); return; }
+        if (!r.ok) { link.send({ t: "fail", message: r.message ?? tr("做不到。") }); return; }
         link.send({ t: "applied", action: a, time: this.now(), message: r.message });
         this.broadcast({ t: "applied", action: a, time: this.now() }, uid);
         this.emit({ kind: "applied", action: a, mine: false, events: r.events });
@@ -122,10 +123,10 @@ export class HostSession implements Session {
       case "chat": this.say(uid, m.kind, m.text); break;
       case "import": {
         const p = this.g.players.get(uid);
-        if (p?.character) { link.send({ t: "verdict", ok: false, reason: "你在這個世界已經有角色。" }); return; }
+        if (p?.character) { link.send({ t: "verdict", ok: false, reason: tr("你在這個世界已經有角色。") }); return; }
         const v = verifyImport(m.req);
         if (!v.ok) { link.send({ t: "verdict", ok: false, reason: v.reason }); return; }
-        if (this.g.imports.has(v.hash)) { link.send({ t: "verdict", ok: false, reason: "這個角色已經帶入過這個世界。" }); return; }
+        if (this.g.imports.has(v.hash)) { link.send({ t: "verdict", ok: false, reason: tr("這個角色已經帶入過這個世界。") }); return; }
         const a: Action = { type: "admit", player: uid, name: v.player.character!.name, character: v.player.character!, inventory: v.player.inventory, martial: v.player.martial };
         const r = this.g.apply(a, this.clock());
         if (!r.ok) { link.send({ t: "verdict", ok: false, reason: r.message }); return; }
@@ -207,7 +208,7 @@ export class LocalSession implements Session {
   game(): Game { return this.g; }
   act(a: Action): void {
     const r = this.g.apply({ ...a, player: this.me } as Action, this.clock());
-    if (!r.ok) { if (a.type !== "tick") this.emit({ kind: "fail", message: r.message ?? "做不到。" }); }
+    if (!r.ok) { if (a.type !== "tick") this.emit({ kind: "fail", message: r.message ?? tr("做不到。") }); }
     else this.emit({ kind: "applied", action: a, mine: true, message: r.message, events: r.events });
   }
   chat(kind: ChatKind, text: string): void {

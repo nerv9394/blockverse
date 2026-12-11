@@ -163,6 +163,17 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 - The UI talks to a `Session` (`LocalSession`, `HostSession`, `GuestSession` in `protocol.ts`), never to
   `Game.apply` directly, so single-player and multiplayer share one code path.
 
+## Languages (owner 2026-12-11: support multilingual, only one language for now)
+- `src/shared/i18n.ts`: the text as written (zh-Hant, 台灣書面語) is the key. Code lines a player reads go through
+  `tr("原文{0}", arg)` (imported as `t as tr`); arguments that are words (directions, channel names, ranks, limbs,
+  attribute names) are wrapped too (`tr(d.zh)`). Never call tr() at module load (a const evaluated on import would not
+  follow a language change): keep the plain word in the constant and translate where it is shown.
+- Languages are records (`C.locales`, data/locales.ts): `strings` (原文 -> translation, same {n} slots) and `records`
+  (registry -> id -> fields shown instead), applied by `setLocale` and undone on switching. Help pages are translated
+  through `strings` too. `checkLocale` (tested) reports unknown ids and slot mismatches. The client keeps the choice
+  (`blockverse.lang`, ☰ 語言) and `translatePage` puts the page's fixed words through tr(). Command words stay
+  language-neutral: add a language's words to `C.verbs` / socials. Text never changes game state.
+
 ## Commands
 - `npm install` then `npm test` (tsc into `dist/`, then `node --test test/*.test.mjs`).
 - No bundler: imports use `.js` extensions so tsc output runs directly in the browser.

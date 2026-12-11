@@ -10,6 +10,7 @@ const START_MINUTE = 8 * 60;
 
 import { C } from "./content.js";
 
+import { t as tr } from "./i18n.js";
 /** One of the twelve 時辰 (C.shichen, in order from 子). */
 export interface ShichenDef { id: string; name: string; night: boolean; news?: string; sky?: string }
 
@@ -39,8 +40,8 @@ export function clockAt(time: number): Clock {
 
 export function formatClock(time: number): string {
   const c = clockAt(time);
-  const ke = c.ke === 0 ? "初" : c.ke === 4 ? "正" : `${KE[c.ke]}刻`;
-  return `第${c.day}日 ${C.shichen.list()[c.shichen]?.name ?? ""}時${ke}`;
+  const ke = c.ke === 0 ? tr("初") : c.ke === 4 ? tr("正") : tr("{0}刻", tr(KE[c.ke]));
+  return tr("第{0}日 {1}時{2}", c.day, C.shichen.list()[c.shichen]?.name ?? "", ke);
 }
 
 /** The announcement when the 時辰 at this time begins, if any. */

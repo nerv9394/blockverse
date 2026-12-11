@@ -23,6 +23,7 @@ import { hash2, seedFromText } from "./noise.js";
 import { phrase, potCap, strike, type Fighter } from "./combat.js";
 import { type Attributes } from "./character.js";
 
+import { t as tr } from "./i18n.js";
 export type Dir = "n" | "s" | "e" | "w";
 
 export type Action =
@@ -441,26 +442,26 @@ export class Game {
 
   private rules(a: Action): Result {
     const p = this.players.get(a.player);
-    if (!p) return { ok: false, message: "未知玩家" };
+    if (!p) return { ok: false, message: tr("未知玩家") };
     if (a.type === "tick") {
       const n = Math.floor(a.n ?? 1);
       if (!(n >= 1 && n <= TICK_MAX)) return { ok: false };
       for (let i = 0; i < n; i++) this.heartbeat();
       return { ok: true };
     }
-    if (!p.character && a.type !== "create" && a.type !== "admit") return { ok: false, message: "請先建立角色" };
+    if (!p.character && a.type !== "create" && a.type !== "admit") return { ok: false, message: tr("請先建立角色") };
     const m = p.martial;
     if (m && !ALWAYS_OK.has(a.type)) {
-      if (m.faint) return { ok: false, message: "你昏迷不醒，什麼都做不了。" };
-      if (m.busy) return { ok: false, message: `你正在${m.busy.kind === "dazuo" ? "打坐" : "吐納"}，打 halt 可以停止。` };
+      if (m.faint) return { ok: false, message: tr("你昏迷不醒，什麼都做不了。") };
+      if (m.busy) return { ok: false, message: tr("你正在{0}，打 halt 可以停止。", m.busy.kind === "dazuo" ? tr("打坐") : tr("吐納")) };
     }
     switch (a.type) {
       case "admit": {
-        if (p.character) return { ok: false, message: "角色已經存在" };
+        if (p.character) return { ok: false, message: tr("角色已經存在") };
         const err = checkName(a.character.name);
         if (err) return { ok: false, message: err };
         for (const other of this.players.values()) {
-          if (other.character?.name === a.character.name) return { ok: false, message: "這個名字已經有人用了" };
+          if (other.character?.name === a.character.name) return { ok: false, message: tr("這個名字已經有人用了") };
         }
         p.character = structuredClone(a.character);
         p.name = a.character.name;
@@ -473,17 +474,17 @@ export class Game {
         delete mm.fight; delete mm.busy; delete mm.faint;
         mm.money = Math.min(IMPORT_MONEY_CAP, Math.max(0, Math.floor(mm.money)));
         mm.bank = 0;
-        return { ok: true, message: `${p.name}帶著行裝，踏入這個世界。` };
+        return { ok: true, message: tr("{0}帶著行裝，踏入這個世界。", p.name) };
       }
       case "create": {
-        if (p.character) return { ok: false, message: "角色已經建立了" };
+        if (p.character) return { ok: false, message: tr("角色已經建立了") };
         const err = checkName(a.name) ?? (a.desc ? checkDesc(a.desc) : null);
         if (err) return { ok: false, message: err };
-        if (!C.races.has(a.race)) return { ok: false, message: "沒有這個種族" };
+        if (!C.races.has(a.race)) return { ok: false, message: tr("沒有這個種族") };
         const gender = C.genders.get(a.gender);
-        if (!gender) return { ok: false, message: "沒有這個性別" };
+        if (!gender) return { ok: false, message: tr("沒有這個性別") };
         for (const other of this.players.values()) {
-          if (other.character?.name === a.name.trim()) return { ok: false, message: "這個名字已經有人用了" };
+          if (other.character?.name === a.name.trim()) return { ok: false, message: tr("這個名字已經有人用了") };
         }
         p.character = {
           name: a.name.trim(), race: a.race, gender: gender.id,
@@ -492,79 +493,79 @@ export class Game {
         p.name = p.character.name;
         const brought = p.character.desc ? this.giveTraits(p.character) : "";
         p.martial = newMartial(p.character.attrs);
-        if (brought) return { ok: true, message: `歡迎你，${p.character.name}。\n${brought}` };
-        return { ok: true, message: `歡迎你，${p.character.name}。` };
+        if (brought) return { ok: true, message: tr("歡迎你，{0}。\n{1}", p.character.name, brought) };
+        return { ok: true, message: tr("歡迎你，{0}。", p.character.name) };
       }
       case "retire": {
-        if (a.confirm !== p.character!.name) return { ok: false, message: `要確認的話，請打 retire ${p.character!.name}` };
+        if (a.confirm !== p.character!.name) return { ok: false, message: tr("要確認的話，請打 retire {0}", p.character!.name) };
         const name = p.character!.name;
         delete p.character;
         delete p.martial;
         p.inventory = {};
         for (const sc of this.scenes.values()) if (sc.owner === p.id) sc.owner = "";
-        return { ok: true, message: `${name}決定歸隱江湖，從此再也沒有人見過他。` };
+        return { ok: true, message: tr("{0}決定歸隱江湖，從此再也沒有人見過他。", name) };
       }
       case "dazuo": case "tuna": {
         const mm = m!;
-        const what = a.type === "dazuo" ? "打坐" : "吐納";
-        if (mm.fight) return { ok: false, message: `正在打鬥，怎麼${what}！` };
-        if (effLevel(mm, "force") < 1) return { ok: false, message: `你還沒學過內功，${what}都是白費。先去學基本內功。` };
+        const what = a.type === "dazuo" ? tr("打坐") : tr("吐納");
+        if (mm.fight) return { ok: false, message: tr("正在打鬥，怎麼{0}！", what) };
+        if (effLevel(mm, "force") < 1) return { ok: false, message: tr("你還沒學過內功，{0}都是白費。先去學基本內功。", what) };
         const amount = Math.floor(a.amount);
-        if (!(amount >= MEDITATE_MIN)) return { ok: false, message: `最少要用 ${MEDITATE_MIN} 點，例如 ${a.type} 30。` };
+        if (!(amount >= MEDITATE_MIN)) return { ok: false, message: tr("最少要用 {0} 點，例如 {1} 30。", MEDITATE_MIN, a.type) };
         const pool = a.type === "dazuo" ? mm.qi : mm.jing;
-        if (amount >= pool.cur) return { ok: false, message: `你的${a.type === "dazuo" ? "氣" : "精"}不夠。` };
+        if (amount >= pool.cur) return { ok: false, message: tr("你的{0}不夠。", a.type === "dazuo" ? tr("氣") : tr("精")) };
         pool.cur -= amount;
         mm.busy = { kind: a.type, left: amount };
-        this.room(p, `${p.name}盤膝坐低，開始${what}。`);
+        this.room(p, tr("{0}盤膝坐低，開始{1}。", p.name, what));
         return {
           ok: true,
-          message: a.type === "dazuo" ? "你坐了下來，閉目運氣，將體內的氣慢慢化成內力……" : "你閉目調息，一呼一吸之間收攝精神……",
+          message: a.type === "dazuo" ? tr("你坐了下來，閉目運氣，將體內的氣慢慢化成內力……") : tr("你閉目調息，一呼一吸之間收攝精神……"),
         };
       }
       case "halt": {
         const mm = m!;
         if (mm.busy) {
-          const what = mm.busy.kind === "dazuo" ? "打坐" : "吐納";
+          const what = mm.busy.kind === "dazuo" ? tr("打坐") : tr("吐納");
           delete mm.busy;
-          this.room(p, `${p.name}停止${what}，站了起來。`);
-          return { ok: true, message: `你停止${what}，還沒化完的都散了。` };
+          this.room(p, tr("{0}停止{1}，站了起來。", p.name, what));
+          return { ok: true, message: tr("你停止{0}，還沒化完的都散了。", what) };
         }
         if (mm.fight) {
           const foe = this.fighter(mm.fight.target);
-          if (mm.fight.kill && foe?.m.fight?.target === p.id && foe.m.fight.kill) return { ok: false, message: `${foe.name}要取你性命，哪會讓你說停就停！` };
+          if (mm.fight.kill && foe?.m.fight?.target === p.id && foe.m.fight.kill) return { ok: false, message: tr("{0}要取你性命，哪會讓你說停就停！", foe.name) };
           delete mm.fight;
           if (foe?.m.fight?.target === p.id) delete foe.m.fight;
-          this.room(p, `${p.name}向後一跳，跳出戰圈。`);
-          return { ok: true, message: "你向後一跳，跳出戰圈。" };
+          this.room(p, tr("{0}向後一跳，跳出戰圈。", p.name));
+          return { ok: true, message: tr("你向後一跳，跳出戰圈。") };
         }
-        return { ok: false, message: "你現在沒有在做什麼。" };
+        return { ok: false, message: tr("你現在沒有在做什麼。") };
       }
       case "apprentice": {
         const mm = m!;
         const n = this.findNpc(p, a.target);
-        if (!n) return { ok: false, message: "這裡沒有這個人。" };
+        if (!n) return { ok: false, message: tr("這裡沒有這個人。") };
         const ap = n.def.master;
-        if (!ap) return { ok: false, message: `${n.def.name}不收徒弟。` };
-        if (mm.master === n.def.id) return { ok: false, message: `你已經是${n.def.name}的徒弟了。` };
-        if (mm.master) return { ok: false, message: `你已經拜了${C.npcs.get(mm.master)?.name ?? "人"}為師，做人不可以見異思遷。` };
+        if (!ap) return { ok: false, message: tr("{0}不收徒弟。", n.def.name) };
+        if (mm.master === n.def.id) return { ok: false, message: tr("你已經是{0}的徒弟了。", n.def.name) };
+        if (mm.master) return { ok: false, message: tr("你已經拜了{0}為師，做人不可以見異思遷。", C.npcs.get(mm.master)?.name ?? tr("人")) };
         if (ap.needAttr && p.character!.attrs[ap.needAttr.attr] < ap.needAttr.min) return { ok: false, message: ap.needAttr.refuse };
         if (ap.needExp && mm.exp < ap.needExp.min) return { ok: false, message: ap.needExp.refuse };
         mm.master = n.def.id;
-        this.room(p, `${p.name}向${n.def.name}恭恭敬敬地磕了四個響頭，拜他為師。`);
-        return { ok: true, message: `你恭恭敬敬地向${n.def.name}磕了四個響頭，叫了一聲：「師父！」\n${ap.accept}` };
+        this.room(p, tr("{0}向{1}恭恭敬敬地磕了四個響頭，拜他為師。", p.name, n.def.name));
+        return { ok: true, message: tr("你恭恭敬敬地向{0}磕了四個響頭，叫了一聲：「師父！」\n{1}", n.def.name, ap.accept) };
       }
       case "learn": {
         const mm = m!;
         const n = this.findNpc(p, a.target);
-        if (!n) return { ok: false, message: "這裡沒有這個人。" };
+        if (!n) return { ok: false, message: tr("這裡沒有這個人。") };
         const sk = C.skills.get(a.skill);
-        if (!sk) return { ok: false, message: "沒有這門功夫。" };
+        if (!sk) return { ok: false, message: tr("沒有這門功夫。") };
         const teacherLv = n.def.skills?.[a.skill] ?? 0;
         const disciple = mm.master === n.def.id;
         if (!teacherLv || !(disciple || (n.def.teachesAnyone && isBasic(a.skill)) || n.def.teaches?.includes(a.skill))) {
-          return { ok: false, message: n.def.master && !disciple && teacherLv ? `${n.def.name}說：「你又不是我徒弟，我為什麼要教你？」` : `${n.def.name}不會教你${sk.name}。` };
+          return { ok: false, message: n.def.master && !disciple && teacherLv ? tr("{0}說：「你又不是我徒弟，我為什麼要教你？」", n.def.name) : tr("{0}不會教你{1}。", n.def.name, sk.name) };
         }
-        if (mm.fight) return { ok: false, message: "正在打鬥，還學什麼！" };
+        if (mm.fight) return { ok: false, message: tr("正在打鬥，還學什麼！") };
         const blocked = cannotLearn(mm, a.skill);
         if (blocked) return { ok: false, message: blocked };
         const times = Math.max(1, Math.min(REPEAT_MAX, Math.floor(a.times ?? 1)));
@@ -573,85 +574,85 @@ export class Game {
         let why = "";
         for (let i = 0; i < times; i++) {
           const lv = mm.skills[a.skill]?.lv ?? 0;
-          if (lv >= teacherLv) { why = `你的${sk.name}已經學得和${n.def.name}一樣好，他沒辦法再教你了。`; break; }
-          if (!canRaise(lv, mm.exp)) { why = "你的實戰經驗不夠，再學也學不進去。"; break; }
-          if (mm.pot < 1) { why = "你的潛能已經用完，要先去歷練一番才行。"; break; }
-          if (mm.jing.cur < cost) { why = "你精神不夠，學不下去，先休息一下吧。"; break; }
+          if (lv >= teacherLv) { why = tr("你的{0}已經學得和{1}一樣好，他沒辦法再教你了。", sk.name, n.def.name); break; }
+          if (!canRaise(lv, mm.exp)) { why = tr("你的實戰經驗不夠，再學也學不進去。"); break; }
+          if (mm.pot < 1) { why = tr("你的潛能已經用完，要先去歷練一番才行。"); break; }
+          if (mm.jing.cur < cost) { why = tr("你精神不夠，學不下去，先休息一下吧。"); break; }
           mm.pot -= 1;
           mm.jing.cur -= cost;
           const r = improve(mm, a.skill, mealGain(mm, lessonGain(p.character!.attrs)));
           done += 1;
           if (r.levelled) up = true;
-          if (r.capped) { why = "你的實戰經驗不夠，再學也學不進去。"; break; }
+          if (r.capped) { why = tr("你的實戰經驗不夠，再學也學不進去。"); break; }
         }
         if (!done) return { ok: false, message: why };
-        this.room(p, `${p.name}向${n.def.name}請教${sk.name}。`);
+        this.room(p, tr("{0}向{1}請教{2}。", p.name, n.def.name, sk.name));
         const lvNow = mm.skills[a.skill].lv;
         return {
           ok: true,
-          message: `你向${n.def.name}請教了 ${done} 次${sk.name}，似乎有些心得。${up ? `\n你的${sk.name}進步了！（現在 ${lvNow} 級）` : ""}${why ? `\n${why}` : ""}`,
+          message: tr("你向{0}請教了 {1} 次{2}，似乎有些心得。{3}{4}", n.def.name, done, sk.name, up ? tr("\n你的{0}進步了！（現在 {1} 級）", sk.name, lvNow) : "", why ? `\n${why}` : ""),
         };
       }
       case "practice": {
         const mm = m!;
         const basic = a.skill;
-        if (!isBasic(basic)) return { ok: false, message: "要練基本武功，例如 practice sword（練劍）。" };
+        if (!isBasic(basic)) return { ok: false, message: tr("要練基本武功，例如 practice sword（練劍）。") };
         const sp = mm.enabled[basic];
-        if (!sp) return { ok: false, message: `你還沒把任何特殊武功用在${skillName(basic)}上，先用 enable。` };
-        if (basic === "force") return { ok: false, message: "內功要靠打坐吐納，不是這樣練。" };
+        if (!sp) return { ok: false, message: tr("你還沒把任何特殊武功用在{0}上，先用 enable。", skillName(basic)) };
+        if (basic === "force") return { ok: false, message: tr("內功要靠打坐吐納，不是這樣練。") };
         const kind = C.skills.get(basic)?.weapon;
-        if (kind && C.items.get(mm.wield ?? "")?.weapon?.kind !== kind) return { ok: false, message: `練${skillName(basic)}要手上有合適的兵器。` };
-        if (mm.fight) return { ok: false, message: "正在打鬥，還練什麼！" };
+        if (kind && C.items.get(mm.wield ?? "")?.weapon?.kind !== kind) return { ok: false, message: tr("練{0}要手上有合適的兵器。", skillName(basic)) };
+        if (mm.fight) return { ok: false, message: tr("正在打鬥，還練什麼！") };
         const times = Math.max(1, Math.min(REPEAT_MAX, Math.floor(a.times ?? 1)));
         let done = 0, up = false, why = "";
         for (let i = 0; i < times; i++) {
           const lv = mm.skills[sp]?.lv ?? 0;
-          if (lv >= (mm.skills[basic]?.lv ?? 0)) { why = `你的${skillName(basic)}火候不夠，${skillName(sp)}練不上去。`; break; }
-          if (!canRaise(lv, mm.exp)) { why = "你的實戰經驗不夠，再練都沒有進展。"; break; }
-          if (mm.qi.cur <= PRACTICE_QI || mm.jing.cur < PRACTICE_JING) { why = "你已經累得氣喘吁吁，先休息一下吧。"; break; }
+          if (lv >= (mm.skills[basic]?.lv ?? 0)) { why = tr("你的{0}火候不夠，{1}練不上去。", skillName(basic), skillName(sp)); break; }
+          if (!canRaise(lv, mm.exp)) { why = tr("你的實戰經驗不夠，再練都沒有進展。"); break; }
+          if (mm.qi.cur <= PRACTICE_QI || mm.jing.cur < PRACTICE_JING) { why = tr("你已經累得氣喘吁吁，先休息一下吧。"); break; }
           mm.qi.cur -= PRACTICE_QI;
           mm.jing.cur -= PRACTICE_JING;
           const r = improve(mm, sp, mealGain(mm, practiceGain(p.character!.attrs, mm.skills[basic]?.lv ?? 0)));
           done += 1;
           if (r.levelled) up = true;
-          if (r.capped) { why = "你的實戰經驗不夠，再練都沒有進展。"; break; }
+          if (r.capped) { why = tr("你的實戰經驗不夠，再練都沒有進展。"); break; }
         }
         if (!done) return { ok: false, message: why };
-        this.room(p, `${p.name}在那裡練習${skillName(sp)}。`);
+        this.room(p, tr("{0}在那裡練習{1}。", p.name, skillName(sp)));
         return {
           ok: true,
-          message: `你練了 ${done} 次${skillName(sp)}。${up ? `\n你的${skillName(sp)}進步了！（現在 ${mm.skills[sp].lv} 級）` : ""}${why ? `\n${why}` : ""}`,
+          message: tr("你練了 {0} 次{1}。{2}{3}", done, skillName(sp), up ? tr("\n你的{0}進步了！（現在 {1} 級）", skillName(sp), mm.skills[sp].lv) : "", why ? `\n${why}` : ""),
         };
       }
       case "enable": {
         const mm = m!;
-        if (!isBasic(a.basic)) return { ok: false, message: "要說明是哪一種基本武功，例如 enable sword 南俠劍法。" };
-        if (mm.fight) return { ok: false, message: "正在打鬥，換不了武功。" };
+        if (!isBasic(a.basic)) return { ok: false, message: tr("要說明是哪一種基本武功，例如 enable sword 南俠劍法。") };
+        if (mm.fight) return { ok: false, message: tr("正在打鬥，換不了武功。") };
         if (a.special === null) {
           delete mm.enabled[a.basic];
-          return { ok: true, message: `你不再用特殊武功作為${skillName(a.basic)}。` };
+          return { ok: true, message: tr("你不再用特殊武功作為{0}。", skillName(a.basic)) };
         }
         const sp = C.skills.get(a.special);
-        if (sp?.art) return { ok: false, message: "技藝不用激發，用的時候自然用得上。" };
-        if (!sp?.basic?.includes(a.basic)) return { ok: false, message: `${sp?.name ?? "這門武功"}不能當${skillName(a.basic)}用。` };
-        if (!mm.skills[a.special]?.lv) return { ok: false, message: `你還沒學會${sp.name}。` };
+        if (sp?.art) return { ok: false, message: tr("技藝不用激發，用的時候自然用得上。") };
+        if (!sp?.basic?.includes(a.basic)) return { ok: false, message: tr("{0}不能當{1}用。", sp?.name ?? tr("這門武功"), skillName(a.basic)) };
+        if (!mm.skills[a.special]?.lv) return { ok: false, message: tr("你還沒學會{0}。", sp.name) };
         mm.enabled[a.basic] = a.special;
-        return { ok: true, message: `你決定用${sp.name}做${skillName(a.basic)}。` };
+        return { ok: true, message: tr("你決定用{0}做{1}。", sp.name, skillName(a.basic)) };
       }
       case "kill": case "fight": {
         const mm = m!;
         const foe = this.findTarget(p, a.target);
-        if (!foe) return { ok: false, message: "這裡沒有這個人。" };
+        if (!foe) return { ok: false, message: tr("這裡沒有這個人。") };
         const def = foe.player ? undefined : C.npcs.get(foe.id);
-        if (foe.m.faint && a.type === "fight") return { ok: false, message: `${foe.name}已經暈了。` };
+        if (foe.m.faint && a.type === "fight") return { ok: false, message: tr("{0}已經暈了。", foe.name) };
         // beasts know no friendly bouts: fighting one is a fight to the death
         const kill = a.type === "kill" || !!def?.beast;
         mm.fight = { target: foe.id, kill };
         if (mm.busy) delete mm.busy;
         if (!foe.m.fight) foe.m.fight = { target: p.id, kill };
         else if (kill && foe.m.fight.target === p.id) foe.m.fight.kill = true;
-        if (foe.m.busy) { delete foe.m.busy; this.emit({ to: foe.id, text: "你被打斷，唯有停止運功！" }); }
-        const line = kill ? `$N大喝一聲：「納命來！」向$n撲過去！` : `$N向$n拱一拱手：「請指教！」`;
+        if (foe.m.busy) { delete foe.m.busy; this.emit({ to: foe.id, text: tr("你被打斷，唯有停止運功！") }); }
+        const line = kill ? tr("$N大喝一聲：「納命來！」向$n撲過去！") : tr("$N向$n拱一拱手：「請指教！」");
         this.fightText(this.fighter(p.id)!, foe, line);
         this.react("fight", p, { skip: foe.id });
         return { ok: true };
@@ -660,33 +661,33 @@ export class Game {
         const mm = m!;
         const max = Math.floor(effLevel(mm, "force") / 2);
         const n = Math.floor(a.amount);
-        if (!(n >= 0)) return { ok: false, message: "用法：jiali <數>，0 是不加力。" };
-        if (n > max) return { ok: false, message: max ? `你的內功最多只能加力 ${max}。` : "你的內功火候不夠，加不了力。" };
+        if (!(n >= 0)) return { ok: false, message: tr("用法：jiali <數>，0 是不加力。") };
+        if (n > max) return { ok: false, message: max ? tr("你的內功最多只能加力 {0}。", max) : tr("你的內功火候不夠，加不了力。") };
         mm.jiali = n;
-        return { ok: true, message: n ? `你決定每招加 ${n} 點內力。` : "你不再加力。" };
+        return { ok: true, message: n ? tr("你決定每招加 {0} 點內力。", n) : tr("你不再加力。") };
       }
       case "exert": {
         const mm = m!;
-        if (effLevel(mm, "force") < 1) return { ok: false, message: "你未學過內功。" };
-        if (mm.neili < EXERT_COST) return { ok: false, message: "你的內力不夠。" };
-        if (mm.qi.cur >= mm.qi.eff) return { ok: false, message: "你現在不用運氣調息。" };
+        if (effLevel(mm, "force") < 1) return { ok: false, message: tr("你未學過內功。") };
+        if (mm.neili < EXERT_COST) return { ok: false, message: tr("你的內力不夠。") };
+        if (mm.qi.cur >= mm.qi.eff) return { ok: false, message: tr("你現在不用運氣調息。") };
         mm.neili -= EXERT_COST;
         mm.qi.cur = Math.min(mm.qi.eff, mm.qi.cur + EXERT_COST + effLevel(mm, "force"));
-        this.room(p, `${p.name}深深吸了一口氣，臉色好了些。`);
-        return { ok: true, message: "你運起內功，深深吸了一口氣，精神好了些。" };
+        this.room(p, tr("{0}深深吸了一口氣，臉色好了些。", p.name));
+        return { ok: true, message: tr("你運起內功，深深吸了一口氣，精神好了些。") };
       }
       case "buy": {
         const mm = m!;
         const item = C.items.get(a.item);
-        if (!item) return { ok: false, message: "沒有這樣東西。" };
+        if (!item) return { ok: false, message: tr("沒有這樣東西。") };
         const shop = this.npcsAt(p.x, p.y).find((n) => n.def.sells?.includes(item.id) || (this.stock.get(n.s.id)?.[item.id] ?? 0) > 0);
-        if (!shop) return { ok: false, message: `這裡沒有人賣${item.name}。` };
+        if (!shop) return { ok: false, message: tr("這裡沒有人賣{0}。", item.name) };
         const fromStock = !shop.def.sells?.includes(item.id);
-        if (shop.s.m?.fight) return { ok: false, message: `${shop.def.name}正在打鬥，沒空理你。` };
+        if (shop.s.m?.fight) return { ok: false, message: tr("{0}正在打鬥，沒空理你。", shop.def.name) };
         const n = Math.max(1, Math.min(fromStock ? this.stock.get(shop.s.id)![item.id] : IMPORT_CAP, Math.floor(a.count ?? 1)));
         const cost = (item.price ?? 0) * n;
-        if (!(cost > 0)) return { ok: false, message: "這樣東西不賣。" };
-        if (mm.money < cost) return { ok: false, message: `${shop.def.name}說：「${item.name}要${formatMoney(cost)}，你的錢不夠喔。」` };
+        if (!(cost > 0)) return { ok: false, message: tr("這樣東西不賣。") };
+        if (mm.money < cost) return { ok: false, message: tr("{0}說：「{1}要{2}，你的錢不夠喔。」", shop.def.name, item.name, formatMoney(cost)) };
         mm.money -= cost;
         p.inventory[item.id] = (p.inventory[item.id] ?? 0) + n;
         if (fromStock) {
@@ -694,21 +695,21 @@ export class Game {
           st[item.id] -= n;
           if (st[item.id] <= 0) delete st[item.id];
         }
-        this.room(p, `${p.name}向${shop.def.name}買了${item.name}。`);
-        return { ok: true, message: `你用${formatMoney(cost)}向${shop.def.name}買了 ${n} 件${item.name}。` };
+        this.room(p, tr("{0}向{1}買了{2}。", p.name, shop.def.name, item.name));
+        return { ok: true, message: tr("你用{0}向{1}買了 {2} 件{3}。", formatMoney(cost), shop.def.name, n, item.name) };
       }
       case "sell": {
         const mm = m!;
         const item = C.items.get(a.item);
-        if (!item) return { ok: false, message: "沒有這樣東西。" };
+        if (!item) return { ok: false, message: tr("沒有這樣東西。") };
         const have = p.inventory[item.id] ?? 0;
-        if (!have) return { ok: false, message: `你身上沒有${item.name}。` };
+        if (!have) return { ok: false, message: tr("你身上沒有{0}。", item.name) };
         const shops = this.npcsAt(p.x, p.y).filter((x) => x.def.buys);
         const shop = shops.find((x) => x.def.pawn) ?? shops[0];
-        if (!shop) return { ok: false, message: "這裡沒有人收貨。" };
-        if (p.keep?.includes(item.id)) return { ok: false, message: `你決定保留${item.name}，不賣。（unkeep 取消）` };
+        if (!shop) return { ok: false, message: tr("這裡沒有人收貨。") };
+        if (p.keep?.includes(item.id)) return { ok: false, message: tr("你決定保留{0}，不賣。（unkeep 取消）", item.name) };
         const each = Math.floor((item.price ?? 0) * (shop.def.pawn ? PAWN_RATE : 0.5));
-        if (!each) return { ok: false, message: `${shop.def.name}說：「${item.name}？這種東西一文錢都不值。」` };
+        if (!each) return { ok: false, message: tr("{0}說：「{1}？這種東西一文錢都不值。」", shop.def.name, item.name) };
         const n = Math.max(1, Math.min(have, Math.floor(a.count ?? 1)));
         take(p, item.id, n);
         mm.money += each * n;
@@ -717,129 +718,129 @@ export class Game {
           st[item.id] = Math.min(STOCK_MAX, (st[item.id] ?? 0) + n);
           this.stock.set(shop.s.id, st);
         }
-        this.room(p, `${p.name}把一些${item.name}賣給了${shop.def.name}。`);
-        return { ok: true, message: `你把 ${n} 件${item.name}賣給了${shop.def.name}，得到${formatMoney(each * n)}。` };
+        this.room(p, tr("{0}把一些{1}賣給了{2}。", p.name, item.name, shop.def.name));
+        return { ok: true, message: tr("你把 {0} 件{1}賣給了{2}，得到{3}。", n, item.name, shop.def.name, formatMoney(each * n)) };
       }
       case "deposit": case "withdraw": {
         const mm = m!;
         const bank = this.npcsAt(p.x, p.y).find((x) => x.def.bank);
-        if (!bank) return { ok: false, message: "要到錢莊才行。" };
+        if (!bank) return { ok: false, message: tr("要到錢莊才行。") };
         const from = a.type === "deposit" ? "money" : "bank";
         const to = a.type === "deposit" ? "bank" : "money";
         const amount = a.amount === "all" ? mm[from] : Math.floor(a.amount);
-        if (!(amount > 0)) return { ok: false, message: a.type === "deposit" ? "你身上沒有錢可以存。" : "你在錢莊沒有存款。" };
-        if (amount > mm[from]) return { ok: false, message: a.type === "deposit" ? "你身上沒有這麼多錢。" : "你在錢莊沒有這麼多存款。" };
+        if (!(amount > 0)) return { ok: false, message: a.type === "deposit" ? tr("你身上沒有錢可以存。") : tr("你在錢莊沒有存款。") };
+        if (amount > mm[from]) return { ok: false, message: a.type === "deposit" ? tr("你身上沒有這麼多錢。") : tr("你在錢莊沒有這麼多存款。") };
         mm[from] -= amount;
         mm[to] += amount;
-        return { ok: true, message: `${bank.def.name}${a.type === "deposit" ? "收下" : "點了"}${formatMoney(amount)}${a.type === "deposit" ? "，記在賬簿上" : "給你"}。你現在存了${formatMoney(mm.bank)}。` };
+        return { ok: true, message: tr("{0}{1}{2}{3}。你現在存了{4}。", bank.def.name, a.type === "deposit" ? tr("收下") : tr("點了"), formatMoney(amount), a.type === "deposit" ? tr("，記在賬簿上") : tr("給你"), formatMoney(mm.bank)) };
       }
       case "wield": case "wear": {
         const mm = m!;
         const item = C.items.get(a.item);
-        if (!item || !p.inventory[item.id]) return { ok: false, message: "你身上沒有這樣東西。" };
+        if (!item || !p.inventory[item.id]) return { ok: false, message: tr("你身上沒有這樣東西。") };
         if (a.type === "wield") {
-          if (!item.weapon) return { ok: false, message: `${item.name}不是兵器。` };
+          if (!item.weapon) return { ok: false, message: tr("{0}不是兵器。", item.name) };
           mm.wield = item.id;
-          this.room(p, `${p.name}拿出一把${item.name}握在手中。`);
-          return { ok: true, message: `你拿出${item.name}握在手中。` };
+          this.room(p, tr("{0}拿出一把{1}握在手中。", p.name, item.name));
+          return { ok: true, message: tr("你拿出{0}握在手中。", item.name) };
         }
-        if (!item.armor) return { ok: false, message: `${item.name}不能穿。` };
+        if (!item.armor) return { ok: false, message: tr("{0}不能穿。", item.name) };
         mm.wear = item.id;
-        this.room(p, `${p.name}穿上${item.name}。`);
-        return { ok: true, message: `你穿上${item.name}。` };
+        this.room(p, tr("{0}穿上{1}。", p.name, item.name));
+        return { ok: true, message: tr("你穿上{0}。", item.name) };
       }
       case "unwield": case "remove": {
         const mm = m!;
         const slot = a.type === "unwield" ? "wield" : "wear";
         const id = mm[slot];
-        if (!id) return { ok: false, message: a.type === "unwield" ? "你手上沒有拿著兵器。" : "你沒有穿著護甲。" };
+        if (!id) return { ok: false, message: a.type === "unwield" ? tr("你手上沒有拿著兵器。") : tr("你沒有穿著護甲。") };
         delete mm[slot];
-        return { ok: true, message: `你${a.type === "unwield" ? "收起" : "除低"}${C.items.get(id)?.name ?? id}。` };
+        return { ok: true, message: tr("你{0}{1}。", a.type === "unwield" ? tr("收起") : tr("除低"), C.items.get(id)?.name ?? id) };
       }
       case "eat": {
         const mm = m!;
         const item = C.items.get(a.item);
-        if (!item || !p.inventory[item.id]) return { ok: false, message: "你身上沒有這樣東西。" };
+        if (!item || !p.inventory[item.id]) return { ok: false, message: tr("你身上沒有這樣東西。") };
         if (item.liquid) return drinkFrom(this, p, item.id);
         const f = item.food;
-        if (!f) return { ok: false, message: `${item.name}不能吃。` };
+        if (!f) return { ok: false, message: tr("{0}不能吃。", item.name) };
         if (f.cure && mm.conditions?.[f.cure]) { delete mm.conditions[f.cure]; this.emit({ to: p.id, text: C.conditions.get(f.cure)?.end ?? "" }); }
         if (f.condition) catchCondition(mm, f.condition.id, (mm.conditions?.[f.condition.id] ?? 0) + f.condition.ticks);
-        if (mm.fight && !f.heal && !f.cure) return { ok: false, message: "正在打鬥，還有心情吃東西？" };
+        if (mm.fight && !f.heal && !f.cure) return { ok: false, message: tr("正在打鬥，還有心情吃東西？") };
         if (f.heal) mm.qi.eff = Math.min(mm.qi.max, mm.qi.eff + f.heal);
         if (f.qi) mm.qi.cur = Math.min(mm.qi.eff, mm.qi.cur + f.qi);
         if (f.jing) mm.jing.cur = Math.min(mm.jing.eff, mm.jing.cur + f.jing);
         take(p, item.id, 1);
         const meal = f.meal ? startMeal(mm, f.meal) : "";
-        this.room(p, `${p.name}${f.heal ? "敷了些" : "吃了些"}${item.name}。`);
-        return { ok: true, message: (f.heal ? `你把${item.name}敷在傷口上，覺得好多了。` : `你吃了${item.name}，精神都回來了。`) + meal };
+        this.room(p, tr("{0}{1}{2}。", p.name, f.heal ? tr("敷了些") : tr("吃了些"), item.name));
+        return { ok: true, message: (f.heal ? tr("你把{0}敷在傷口上，覺得好多了。", item.name) : tr("你吃了{0}，精神都回來了。", item.name)) + meal };
       }
       case "quest": {
         const n = this.findNpc(p, a.target);
-        if (!n) return { ok: false, message: "這裡沒有這個人。" };
+        if (!n) return { ok: false, message: tr("這裡沒有這個人。") };
         return this.offerQuest(p, n.def);
       }
       case "report": {
         const log = m!.quests;
         const q = log?.active ? C.quests.get(log.active.id) : undefined;
-        if (!log?.active || !q) { if (log) delete log.active; return { ok: false, message: "你手上沒有任務。" }; }
+        if (!log?.active || !q) { if (log) delete log.active; return { ok: false, message: tr("你手上沒有任務。") }; }
         const giver = this.npcsAt(p.x, p.y).find((n) => n.def.id === q.giver && (!a.target || npcMatches(n.def, a.target) || n.def.name.includes(a.target)));
-        if (!giver) return { ok: false, message: `要找${C.npcs.get(q.giver)?.name ?? "交任務的人"}交差。` };
+        if (!giver) return { ok: false, message: tr("要找{0}交差。", C.npcs.get(q.giver)?.name ?? tr("交任務的人")) };
         const g = q.goal;
-        if ("kill" in g && log.active.progress < g.kill.count) return { ok: false, message: say(giver.def, `「還沒搞定喔：${this.goalOf(q, log.active.progress)}。」`) };
-        if ("visit" in g && log.active.progress < 1) return { ok: false, message: say(giver.def, `「你都未去過${g.visit.name}！」`) };
+        if ("kill" in g && log.active.progress < g.kill.count) return { ok: false, message: say(giver.def, tr("「還沒搞定喔：{0}。」", this.goalOf(q, log.active.progress))) };
+        if ("visit" in g && log.active.progress < 1) return { ok: false, message: say(giver.def, tr("「你都未去過{0}！」", g.visit.name)) };
         if ("bring" in g) {
-          if ((p.inventory[g.bring.item] ?? 0) < g.bring.count) return { ok: false, message: say(giver.def, `「我要${g.bring.count}件${C.items.get(g.bring.item)?.name ?? g.bring.item}，你帶夠未？」`) };
+          if ((p.inventory[g.bring.item] ?? 0) < g.bring.count) return { ok: false, message: say(giver.def, tr("「我要{0}件{1}，你帶夠未？」", g.bring.count, C.items.get(g.bring.item)?.name ?? g.bring.item)) };
           take(p, g.bring.item, g.bring.count);
         }
         const mm = m!;
         const r = q.reward;
         const got: string[] = [];
-        if (r.exp) { mm.exp += r.exp; got.push(`${r.exp} 點經驗`); }
-        if (r.pot) { mm.pot = Math.min(potCap(mm), mm.pot + r.pot); got.push(`${r.pot} 點潛能`); }
+        if (r.exp) { mm.exp += r.exp; got.push(tr("{0} 點經驗", r.exp)); }
+        if (r.pot) { mm.pot = Math.min(potCap(mm), mm.pot + r.pot); got.push(tr("{0} 點潛能", r.pot)); }
         if (r.money) { mm.money += r.money; got.push(formatMoney(r.money)); }
-        if (r.item && C.items.has(r.item.id)) { p.inventory[r.item.id] = (p.inventory[r.item.id] ?? 0) + r.item.count; got.push(`${r.item.count}件${C.items.get(r.item.id)!.name}`); }
+        if (r.item && C.items.has(r.item.id)) { p.inventory[r.item.id] = (p.inventory[r.item.id] ?? 0) + r.item.count; got.push(tr("{0}件{1}", r.item.count, C.items.get(r.item.id)!.name)); }
         log.done[q.id] = (log.done[q.id] ?? 0) + 1;
         delete log.active;
-        this.room(p, `${p.name}向${giver.def.name}交了差。`);
-        return { ok: true, message: `${say(giver.def, q.done)}\n你完成了任務「${q.name}」，得到${got.join("、") || "一聲多謝"}。` };
+        this.room(p, tr("{0}向{1}交了差。", p.name, giver.def.name));
+        return { ok: true, message: tr("{0}\n你完成了任務「{1}」，得到{2}。", say(giver.def, q.done), q.name, got.join("、") || tr("一聲多謝")) };
       }
       case "giveup": {
         const log = m!.quests;
         const q = log?.active ? C.quests.get(log.active.id) : undefined;
-        if (!log?.active) return { ok: false, message: "你手上沒有任務。" };
+        if (!log?.active) return { ok: false, message: tr("你手上沒有任務。") };
         delete log.active;
-        return { ok: true, message: `你放棄了任務「${q?.name ?? "？"}」。` };
+        return { ok: true, message: tr("你放棄了任務「{0}」。", q?.name ?? "？") };
       }
       case "say": case "emote": {
         const text = String(a.text ?? "").replace(/\s+/g, " ").trim().slice(0, SAY_MAX);
-        if (!text) return { ok: false, message: a.type === "say" ? "你想說什麼？" : "你想做什麼動作？" };
+        if (!text) return { ok: false, message: a.type === "say" ? tr("你想說什麼？") : tr("你想做什麼動作？") };
         if (a.type === "say") {
-          this.emit({ text: `${p.name}說：「${text}」`, at: [p.x, p.y], not: [p.id], channel: "say", from: p.id });
+          this.emit({ text: tr("{0}說：「{1}」", p.name, text), at: [p.x, p.y], not: [p.id], channel: "say", from: p.id });
           this.react("say", p, { text });
-          return { ok: true, message: `你說：「${text}」` };
+          return { ok: true, message: tr("你說：「{0}」", text) };
         }
         this.room(p, `${p.name}${text}`);
         this.react("emote", p, { text });
-        return { ok: true, message: `你${text}` };
+        return { ok: true, message: tr("你{0}", text) };
       }
       case "social": {
         const so = C.socials.get(a.social);
-        if (!so) return { ok: false, message: "沒有這個動作。" };
+        if (!so) return { ok: false, message: tr("沒有這個動作。") };
         let target: { id: string; name: string } | undefined;
         if (a.target) {
           const n = this.findNpc(p, a.target);
           const o = n ? undefined : [...this.players.values()].find((x) => x.id !== p.id && x.character && x.x === p.x && x.y === p.y
             && (x.character.name === a.target || x.character.name.includes(bareName(a.target!))));
           target = n ? { id: n.s.id, name: n.def.name } : o ? { id: o.id, name: o.name } : undefined;
-          if (!target) return { ok: false, message: `這裡沒有「${a.target}」這個人。` };
+          if (!target) return { ok: false, message: tr("這裡沒有「{0}」這個人。", a.target) };
         }
         const line = (who: string, them: string) => (target ? so.to : so.alone).replace(/\$P/g, who).replace(/\$T/g, them);
-        if (target && this.players.has(target.id)) this.emit({ to: target.id, text: line(p.name, "你") });
+        if (target && this.players.has(target.id)) this.emit({ to: target.id, text: line(p.name, tr("你")) });
         this.emit({ at: [p.x, p.y], not: [p.id, ...(target ? [target.id] : [])], text: line(p.name, target?.name ?? "") });
         // reactions see the gesture's words, so 拱手 to anyone gets a bow back
         this.react("emote", p, { text: `${so.words.join(" ")} ${target?.name ?? ""}` });
-        return { ok: true, message: line("你", target?.name ?? "") };
+        return { ok: true, message: line(tr("你"), target?.name ?? "") };
       }
       case "describe": {
         const err = checkDesc(a.text);
@@ -863,21 +864,21 @@ export class Game {
       case "scene": {
         const k = key(p.x, p.y);
         if (!SCENE_TILES.includes(this.world.get(p.x, p.y))) {
-          return { ok: false, message: "要站在自己鋪的木地板上才能建立場景。" };
+          return { ok: false, message: tr("要站在自己鋪的木地板上才能建立場景。") };
         }
         const scene = this.scenes.get(k) ?? { owner: p.id, name: "", desc: "", details: {} };
-        if (scene.owner && scene.owner !== p.id) return { ok: false, message: "這裡不是你的地方。" };
+        if (scene.owner && scene.owner !== p.id) return { ok: false, message: tr("這裡不是你的地方。") };
         scene.owner = p.id;
         if (a.field === "undetail") {
-          if (!a.key || !(a.key in scene.details)) return { ok: false, message: "沒有這個細節。" };
+          if (!a.key || !(a.key in scene.details)) return { ok: false, message: tr("沒有這個細節。") };
           delete scene.details[a.key];
         } else {
-          const err = checkSceneText(a.field, a.text) ?? (a.field === "detail" && !a.key?.trim() ? "要說明是什麼細節。" : null);
+          const err = checkSceneText(a.field, a.text) ?? (a.field === "detail" && !a.key?.trim() ? tr("要說明是什麼細節。") : null);
           if (err) return { ok: false, message: err };
           if (a.field === "detail") {
             const dk = a.key!.trim();
             if (!(dk in scene.details) && Object.keys(scene.details).length >= DETAILS_MAX) {
-              return { ok: false, message: `每個場景最多 ${DETAILS_MAX} 樣細節。` };
+              return { ok: false, message: tr("每個場景最多 {0} 樣細節。", DETAILS_MAX) };
             }
             scene.details[dk] = a.text.trim();
           } else scene[a.field] = a.text.trim();
@@ -887,7 +888,7 @@ export class Game {
       }
       case "move": {
         const dir = m ? stagger(this, m, a.dir) : a.dir;
-        if (dir !== a.dir) this.emit({ to: p.id, text: "你醉醺醺地走錯了路……" });
+        if (dir !== a.dir) this.emit({ to: p.id, text: tr("你醉醺醺地走錯了路……") });
         const [dx, dy] = DELTA[dir];
         const nx = p.x + dx, ny = p.y + dy;
         if (!isWalkable(this.world.get(nx, ny))) return { ok: false };
@@ -895,10 +896,10 @@ export class Game {
         if (!this.world.isTown(nx, ny) && this.playerAt(nx, ny)) return { ok: false };
         const foes = this.foesOf(p.id);
         if (foes.length) {
-          if (this.rand() >= FLEE_CHANCE) return { ok: false, message: `你想走，但是被${foes[0].name}攔住了！` };
+          if (this.rand() >= FLEE_CHANCE) return { ok: false, message: tr("你想走，但是被{0}攔住了！", foes[0].name) };
           for (const f of foes) delete f.m.fight;
           delete m!.fight;
-          this.room(p, `${p.name}見勢不妙，轉身就走！`);
+          this.room(p, tr("{0}見勢不妙，轉身就走！", p.name));
         }
         const [ox, oy] = [p.x, p.y];
         p.x = nx; p.y = ny;
@@ -912,7 +913,7 @@ export class Game {
             if (walked.has(f.id)) continue;
             walked.add(f.id);
             f.x = leader.x; f.y = leader.y;
-            this.emit({ to: f.id, text: `你跟著${leader.name}走。` });
+            this.emit({ to: f.id, text: tr("你跟著{0}走。", leader.name) });
             this.visited(f);
             queue.push({ leader: f, x, y });
           }
@@ -923,20 +924,20 @@ export class Game {
       }
       case "ask": {
         const n = this.findNpc(p, a.target);
-        if (!n) return { ok: false, message: "這裡沒有這個人。" };
-        if (n.def.beast) return { ok: false, message: `${n.def.name}望著你，當然什麼都沒說。` };
+        if (!n) return { ok: false, message: tr("這裡沒有這個人。") };
+        if (n.def.beast) return { ok: false, message: tr("{0}望著你，當然什麼都沒說。", n.def.name) };
         const topic = a.topic.trim().slice(0, 20);
         if (QUEST_WORDS.includes(topic.toLowerCase())) return this.offerQuest(p, n.def);
-        if (!topic) return { ok: true, message: `${say(n.def, "「你想問些什麼？」")}\n（可以問：${npcTopics(n.def).join("、")}）` };
-        const reply = say(n.def, npcAnswer(n.def, topic) ?? "「這件事……我不是很清楚。」");
-        this.room(p, `${p.name}向${n.def.name}打聽「${topic}」。\n${reply}`);
-        return { ok: true, message: `你向${n.def.name}打聽「${topic}」。\n${reply}` };
+        if (!topic) return { ok: true, message: tr("{0}\n（可以問：{1}）", say(n.def, tr("「你想問些什麼？」")), npcTopics(n.def).join("、")) };
+        const reply = say(n.def, npcAnswer(n.def, topic) ?? tr("「這件事……我不是很清楚。」"));
+        this.room(p, tr("{0}向{1}打聽「{2}」。\n{3}", p.name, n.def.name, topic, reply));
+        return { ok: true, message: tr("你向{0}打聽「{1}」。\n{2}", n.def.name, topic, reply) };
       }
       case "dig": {
-        if (!inReach(p, a.x, a.y)) return { ok: false, message: "太遠" };
-        if (this.world.isTown(a.x, a.y)) return { ok: false, message: "鎮上不可以亂挖。" };
+        if (!inReach(p, a.x, a.y)) return { ok: false, message: tr("太遠") };
+        if (this.world.isTown(a.x, a.y)) return { ok: false, message: tr("鎮上不可以亂挖。") };
         const tile = C.tiles.get(this.world.get(a.x, a.y));
-        if (!tile || !tile.drop) return { ok: false, message: `${tile?.name ?? "這格"}挖不動` };
+        if (!tile || !tile.drop) return { ok: false, message: tr("{0}挖不動", tile?.name ?? tr("這格")) };
         const k = key(a.x, a.y);
         const hits = (this.damage.get(k) ?? 0) + 1;
         const cb = digSkill();
@@ -944,7 +945,7 @@ export class Game {
         const need = Math.max(1, tile.hardness - (p.character!.attrs.str >= 17 ? 1 : 0) - (handy ? 1 : 0));
         if (hits < need) {
           this.damage.set(k, hits);
-          return { ok: true, message: `你用力挖${tile.name}……（${hits}/${need}）` };
+          return { ok: true, message: tr("你用力挖{0}……（{1}/{2}）", tile.name, hits, need) };
         }
         this.damage.delete(k);
         // trees and ore veins the world made grow back in time (only where nothing else was put since)
@@ -953,17 +954,17 @@ export class Game {
         this.scenes.delete(k);
         p.inventory[tile.drop] = (p.inventory[tile.drop] ?? 0) + 1;
         const learnt = m && cb ? improve(m, cb, 1).levelled : false;
-        return { ok: true, message: `+1 ${C.items.get(tile.drop)?.name ?? tile.drop}${learnt ? `\n你的${skillName(cb!)}進步了！（現在 ${m!.skills[cb!].lv} 級）` : ""}` };
+        return { ok: true, message: tr("+1 {0}{1}", C.items.get(tile.drop)?.name ?? tile.drop, learnt ? tr("\n你的{0}進步了！（現在 {1} 級）", skillName(cb!), m!.skills[cb!].lv) : "") };
       }
       case "place": {
-        if (!inReach(p, a.x, a.y)) return { ok: false, message: "太遠" };
-        if (this.world.isTown(a.x, a.y)) return { ok: false, message: "鎮上不可以亂蓋東西。" };
+        if (!inReach(p, a.x, a.y)) return { ok: false, message: tr("太遠") };
+        if (this.world.isTown(a.x, a.y)) return { ok: false, message: tr("鎮上不可以亂蓋東西。") };
         const item = C.items.get(a.item);
-        if (!item?.places) return { ok: false, message: "這樣東西放不了" };
-        if ((p.inventory[a.item] ?? 0) < 1) return { ok: false, message: "不夠材料" };
+        if (!item?.places) return { ok: false, message: tr("這樣東西放不了") };
+        if ((p.inventory[a.item] ?? 0) < 1) return { ok: false, message: tr("不夠材料") };
         const here = this.world.get(a.x, a.y);
-        if (!isWalkable(here)) return { ok: false, message: "這格有東西" };
-        if (this.playerAt(a.x, a.y)) return { ok: false, message: "有人站在那裡" };
+        if (!isWalkable(here)) return { ok: false, message: tr("這格有東西") };
+        if (this.playerAt(a.x, a.y)) return { ok: false, message: tr("有人站在那裡") };
         this.world.set(a.x, a.y, item.places);
         this.scenes.delete(key(a.x, a.y));
         take(p, a.item, 1);
@@ -971,20 +972,20 @@ export class Game {
       }
       case "craft": {
         const r = C.recipes.find((x) => x.id === a.recipe);
-        if (!r) return { ok: false, message: "沒有這個配方" };
+        if (!r) return { ok: false, message: tr("沒有這個配方") };
         const skill = r.skill ?? digSkill();
         const need = r.level ?? 0;
         if (skill && need > 0) {
           const have = m ? artLevel(m, skill) : 0;
           if (have < need) {
             const teacher = C.npcs.find((d) => !!d.skills?.[skill] && (!!d.teaches?.includes(skill) || (!!d.teachesAnyone && isBasic(skill))));
-            return { ok: false, message: `做${C.items.get(r.output.item)?.name}要${skillName(skill)} ${need} 級，你現在只有 ${have} 級。${teacher ? `可以找${teacher.name}學（learn ${teacher.name} ${skillName(skill)}），學了再多做。` : ""}` };
+            return { ok: false, message: tr("做{0}要{1} {2} 級，你現在只有 {3} 級。{4}", C.items.get(r.output.item)?.name, skillName(skill), need, have, teacher ? tr("可以找{0}學（learn {1} {2}），學了再多做。", teacher.name, teacher.name, skillName(skill)) : "") };
           }
         }
         for (const [item, n] of Object.entries(r.inputs)) {
-          if ((p.inventory[item] ?? 0) < n) return { ok: false, message: "不夠材料" };
+          if ((p.inventory[item] ?? 0) < n) return { ok: false, message: tr("不夠材料") };
         }
-        if (m?.fight) return { ok: false, message: "正在打鬥，做不了東西。" };
+        if (m?.fight) return { ok: false, message: tr("正在打鬥，做不了東西。") };
         for (const [item, n] of Object.entries(r.inputs)) take(p, item, n);
         p.inventory[r.output.item] = (p.inventory[r.output.item] ?? 0) + r.output.count;
         // making things trains the craft, as practice trains 武功 (useArt: the trade cannot pass its basic)
@@ -993,7 +994,7 @@ export class Game {
         return { ok: true, message: `+${r.output.count} ${C.items.get(r.output.item)?.name}${notes.length ? `\n${notes.join("\n")}` : ""}` };
       }
     }
-    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? { ok: false, message: "做不到。" };
+    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */
@@ -1010,7 +1011,7 @@ export class Game {
       if (!f) continue;
       if (f.m.stun && --f.m.stun <= 0) delete f.m.stun;
       if (f.m.pfCool && --f.m.pfCool <= 0) delete f.m.pfCool;
-      if (f.m.berserk && --f.m.berserk <= 0) { delete f.m.berserk; if (f.player) this.emit({ to: f.id, text: "你冷靜了下來。" }); }
+      if (f.m.berserk && --f.m.berserk <= 0) { delete f.m.berserk; if (f.player) this.emit({ to: f.id, text: tr("你冷靜了下來。") }); }
       if (f.m.hidden && --f.m.hidden <= 0) delete f.m.hidden;
       conditionTick(this, f);
     }
@@ -1038,12 +1039,12 @@ export class Game {
       if (m.busy) {
         const kind = m.busy.kind;
         const s = meditateStep(m, p.character.attrs, effLevel(m, "force"));
-        if (s.grew === "neili") this.emit({ to: p.id, text: "你只覺丹田一熱，內力又深厚了一分！" });
-        if (s.grew === "shen") this.emit({ to: p.id, text: "你只覺靈台清明，神又充沛了一分！" });
-        if (s.capped) this.emit({ to: p.id, text: `你的${kind === "dazuo" ? "內力" : "神"}修為似乎到了瓶頸，要先提升內功才行。` });
+        if (s.grew === "neili") this.emit({ to: p.id, text: tr("你只覺丹田一熱，內力又深厚了一分！") });
+        if (s.grew === "shen") this.emit({ to: p.id, text: tr("你只覺靈台清明，神又充沛了一分！") });
+        if (s.capped) this.emit({ to: p.id, text: tr("你的{0}修為似乎到了瓶頸，要先提升內功才行。", kind === "dazuo" ? tr("內力") : tr("神")) });
         if (s.done) {
-          this.emit({ to: p.id, text: kind === "dazuo" ? "你行功完畢，吸了一口氣，站了起來。" : "你吐納完畢，緩緩睜開眼。" });
-          this.room(p, `${p.name}${kind === "dazuo" ? "打坐" : "吐納"}完畢，站了起來。`);
+          this.emit({ to: p.id, text: kind === "dazuo" ? tr("你行功完畢，吸了一口氣，站了起來。") : tr("你吐納完畢，緩緩睜開眼。") });
+          this.room(p, tr("{0}{1}完畢，站了起來。", p.name, kind === "dazuo" ? tr("打坐") : tr("吐納")));
         }
       }
     }
@@ -1053,7 +1054,7 @@ export class Game {
   private giveTraits(c: Character): string {
     c.traits = findTraits(c.desc);
     for (const [k, v] of Object.entries(traitBonus(c.traits))) c.attrs[k as keyof Character["attrs"]] += v ?? 0;
-    return c.traits.length ? `你的描述讓你帶有這些特質：${traitNames(c.traits)}。` : "你的描述沒有帶出什麼特別的特質。（特質只在第一次寫描述時決定）";
+    return c.traits.length ? tr("你的描述讓你帶有這些特質：{0}。", traitNames(c.traits)) : tr("你的描述沒有帶出什麼特別的特質。（特質只在第一次寫描述時決定）");
   }
 
   /** A quest's goal and progress, in words. */
@@ -1079,18 +1080,18 @@ export class Game {
     const log = (m.quests ??= { done: {} });
     if (log.active) {
       const q = C.quests.get(log.active.id);
-      if (q?.giver === n.id) return { ok: true, message: `${say(n, q.intro)}\n（任務「${q.name}」：${this.goalOf(q, log.active.progress)}）` };
-      return { ok: false, message: `你手上已經有任務「${q?.name ?? "？"}」，請先做完或放棄（giveup）。` };
+      if (q?.giver === n.id) return { ok: true, message: tr("{0}\n（任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, log.active.progress)) };
+      return { ok: false, message: tr("你手上已經有任務「{0}」，請先做完或放棄（giveup）。", q?.name ?? "？") };
     }
     const mine = C.quests.filter((q) => q.giver === n.id && this.questOpen(m, q));
     const q = mine.find((x) => m.exp >= (x.minExp ?? 0));
     if (!q) {
-      if (mine.length) return { ok: false, message: say(n, "「你還不夠火候，再練一陣子再來找我。」") };
-      return { ok: false, message: n.beast ? `${n.name}當然沒有東西要你做。` : say(n, "「現在沒有東西要麻煩你。」") };
+      if (mine.length) return { ok: false, message: say(n, tr("「你還不夠火候，再練一陣子再來找我。」")) };
+      return { ok: false, message: n.beast ? tr("{0}當然沒有東西要你做。", n.name) : say(n, tr("「現在沒有東西要麻煩你。」")) };
     }
     log.active = { id: q.id, progress: 0 };
     this.visited(p);
-    return { ok: true, message: `${say(n, q.intro)}\n（接了任務「${q.name}」：${this.goalOf(q, 0)}）` };
+    return { ok: true, message: tr("{0}\n（接了任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, 0)) };
   }
 
   /** p is standing somewhere: does it finish a visit errand? */
@@ -1101,7 +1102,7 @@ export class Game {
     if (!q || !("visit" in q.goal) || log!.active!.progress) return;
     if (this.world.placeAt(p.x, p.y)?.room === q.goal.visit.room) {
       log!.active!.progress = 1;
-      this.emit({ to: p.id, text: `（任務「${q.name}」：你已經去到${q.goal.visit.name}，可以回去交差了）` });
+      this.emit({ to: p.id, text: tr("（任務「{0}」：你已經去到{1}，可以回去交差了）", q.name, q.goal.visit.name) });
     }
   }
 
@@ -1111,13 +1112,13 @@ export class Game {
       const m = p.martial;
       if (!m?.fight || !m.wimpy || m.faint || m.qi.cur >= (m.qi.max * m.wimpy) / 100) continue;
       const exits = exitsFrom(this, p.x, p.y, (t) => isWalkable(t));
-      if (!exits.length || this.rand() >= FLEE_CHANCE) { this.emit({ to: p.id, text: "你想逃，但是甩不掉！" }); continue; }
+      if (!exits.length || this.rand() >= FLEE_CHANCE) { this.emit({ to: p.id, text: tr("你想逃，但是甩不掉！") }); continue; }
       const dir = exits[Math.floor(this.rand() * exits.length)];
       for (const f of this.foesOf(p.id)) delete f.m.fight;
       delete m.fight;
-      this.room(p, `${p.name}見勢不妙，轉身就走！`);
+      this.room(p, tr("{0}見勢不妙，轉身就走！", p.name));
       p.x += DELTA[dir][0]; p.y += DELTA[dir][1];
-      this.emit({ to: p.id, text: "你見勢不妙，轉身就走！" });
+      this.emit({ to: p.id, text: tr("你見勢不妙，轉身就走！") });
     }
   }
 
@@ -1145,10 +1146,10 @@ export class Game {
     if (!isWalkable(this.world.get(nx, ny))) return;
     if (w.inPlace && !this.world.isTown(nx, ny)) return;
     if (home && Math.max(Math.abs(nx - home.x), Math.abs(ny - home.y)) > w.radius) return;
-    const zh = { n: "北", s: "南", e: "東", w: "西" }[dir];
-    this.emit({ at: [s.x, s.y], text: `${def.name}往${zh}邊走了過去。` });
+    const zh = { n: tr("北"), s: tr("南"), e: tr("東"), w: tr("西") }[dir];
+    this.emit({ at: [s.x, s.y], text: tr("{0}往{1}邊走了過去。", def.name, zh) });
     s.x = nx; s.y = ny;
-    this.emit({ at: [nx, ny], text: `${def.name}走了過來。` });
+    this.emit({ at: [nx, ny], text: tr("{0}走了過來。", def.name) });
     const trap = C.tiles.get(this.world.get(nx, ny))?.trap;
     if (trap && s.m) {
       s.m.stun = Math.max(s.m.stun ?? 0, trap.stun);
@@ -1199,7 +1200,7 @@ export class Game {
     const fill = (who: string) => line.replace(/\$N/g, def.name).replace(/\$P/g, who).replace(/\$V/g, victim?.name ?? "");
     if (line) {
       if (p) {
-        this.emit({ to: p.id, text: fill("你") });
+        this.emit({ to: p.id, text: fill(tr("你")) });
         this.emit({ at: [s.x, s.y], not: [p.id], text: fill(p.name) });
       } else this.emit({ at: [s.x, s.y], text: fill("") });
     }
@@ -1247,7 +1248,7 @@ export class Game {
         const home = this.homeOf(def);
         if (home) { s.x = home.x; s.y = home.y; }
         s.m = npcMartial(def);
-        this.emit({ at: [s.x, s.y], text: `${def.name}${def.beast ? "從草叢裡鑽了出來。" : "走了過來。"}` });
+        this.emit({ at: [s.x, s.y], text: tr("{0}{1}", def.name, def.beast ? tr("從草叢裡鑽了出來。") : tr("走了過來。")) });
         continue;
       }
       const m = (s.m ??= npcMartial(def));
@@ -1262,7 +1263,7 @@ export class Game {
         const pm = prey.martial!;
         if (pm.busy) delete pm.busy;
         pm.fight ??= { target: s.id, kill: true };
-        this.fightText(this.fighter(s.id)!, this.fighter(prey.id)!, "$N雙眼一紅，向$n撲過來！");
+        this.fightText(this.fighter(s.id)!, this.fighter(prey.id)!, tr("$N雙眼一紅，向$n撲過來！"));
       }
     }
   }
@@ -1276,8 +1277,8 @@ export class Game {
       if (--f.m.faint <= 0) {
         delete f.m.faint;
         f.m.qi.cur = Math.max(f.m.qi.cur, 1);
-        if (f.player) this.emit({ to: f.id, text: "你慢慢醒了過來，渾身骨頭痠痛。" });
-        this.emit({ at: [f.x, f.y], not: [f.id], text: `${f.name}慢慢醒了過來。` });
+        if (f.player) this.emit({ to: f.id, text: tr("你慢慢醒了過來，渾身骨頭痠痛。") });
+        this.emit({ at: [f.x, f.y], not: [f.id], text: tr("{0}慢慢醒了過來。", f.name) });
       }
     }
     for (const id of ids) {
@@ -1296,7 +1297,7 @@ export class Game {
       const gd = guardOf(this, d);
       let dd = d;
       if (gd && gd.id !== a.id && this.rand() < GUARD_CHANCE) {
-        this.fightText(a, gd, `$n閃身擋在${d.name}前面！`);
+        this.fightText(a, gd, tr("$n閃身擋在{0}前面！", d.name));
         gd.m.fight ??= { target: a.id, kill };
         dd = gd;
       }
@@ -1307,13 +1308,13 @@ export class Game {
       if (!kill && d.m.qi.cur < d.m.qi.max / 2) {
         delete a.m.fight;
         if (d.m.fight?.target === a.id) delete d.m.fight;
-        this.fightText(a, d, "$n向後一跳，拱手說：「佩服佩服，是我輸了。」");
+        this.fightText(a, d, tr("$n向後一跳，拱手說：「佩服佩服，是我輸了。」"));
       } else if (d.m.qi.eff <= 0) this.die(d, a);
       else if (d.m.qi.cur <= 0) {
         d.m.qi.cur = 0;
         d.m.faint = FAINT_TICKS;
         delete d.m.fight;
-        this.fightText(a, d, "$n腳下一軟，倒在地上，暈了過去。");
+        this.fightText(a, d, tr("$n腳下一軟，倒在地上，暈了過去。"));
       }
     }
   }
@@ -1321,7 +1322,7 @@ export class Game {
   /** d is killed by a. */
   /** (also used by rules/*) */
   die(d: Fighter, a: Fighter): void {
-    this.fightText(a, d, "$n慘叫一聲，倒在地上，抽搐了幾下就沒了聲息。");
+    this.fightText(a, d, tr("$n慘叫一聲，倒在地上，抽搐了幾下就沒了聲息。"));
     const killer = a.player ? this.players.get(a.id) : undefined;
     if (killer && !d.player) this.react("death", killer, { skip: d.id, victim: C.npcs.get(d.id) });
     for (const id of [...this.players.keys(), ...this.npcs.keys()]) {
@@ -1334,16 +1335,16 @@ export class Game {
       if (r && a.m.exp <= d.m.exp * 5 + 100) {
         a.m.exp += r.exp;
         a.m.pot = Math.min(potCap(a.m), a.m.pot + r.exp);
-        this.emit({ to: a.id, text: `你得到 ${r.exp} 點經驗和潛能。` });
+        this.emit({ to: a.id, text: tr("你得到 {0} 點經驗和潛能。", r.exp) });
       }
-      if (r?.money) { a.m.money += r.money; this.emit({ to: a.id, text: `你在${def.name}身上找到一些錢。` }); }
+      if (r?.money) { a.m.money += r.money; this.emit({ to: a.id, text: tr("你在{0}身上找到一些錢。", def.name) }); }
       const log = a.m.quests;
       const q = log?.active ? C.quests.get(log.active.id) : undefined;
       if (q && "kill" in q.goal && q.goal.kill.npc === d.id && log!.active!.progress < q.goal.kill.count) {
         log!.active!.progress += 1;
-        this.emit({ to: a.id, text: `（任務「${q.name}」：${this.goalOf(q, log!.active!.progress)}${log!.active!.progress >= q.goal.kill.count ? "，可以回去交差了" : ""}）` });
+        this.emit({ to: a.id, text: tr("（任務「{0}」：{1}{2}）", q.name, this.goalOf(q, log!.active!.progress), log!.active!.progress >= q.goal.kill.count ? tr("，可以回去交差了") : "") });
       }
-      if (a.m.master === d.id) { delete a.m.master; this.emit({ to: a.id, text: "你親手殺了自己的師父，從此被逐出師門！" }); }
+      if (a.m.master === d.id) { delete a.m.master; this.emit({ to: a.id, text: tr("你親手殺了自己的師父，從此被逐出師門！") }); }
     }
     if (!d.player) {
       for (const dr of C.npcs.get(d.id)?.drops ?? []) if (this.rand() < dr.chance) addGround(this, d.x, d.y, dr.item, dr.count ?? 1);
@@ -1360,8 +1361,8 @@ export class Game {
     for (const pool of [m.jing, m.qi, m.shen]) { pool.eff = pool.max; pool.cur = Math.ceil(pool.max / 2); }
     const spot = this.world.places.respawnSpot() ?? this.world.findSpawn(isWalkable);
     p.x = spot.x; p.y = spot.y;
-    this.emit({ to: p.id, text: "你眼前一黑，什麼都不知道了……\n不知過了多久，你醒了過來，發覺自己躺在一堆稻草上。身上的錢全不見了，功力也好像退步了一點。" });
-    this.emit({ at: [p.x, p.y], not: [p.id], text: `${p.name}迷迷糊糊地醒了過來。` });
+    this.emit({ to: p.id, text: tr("你眼前一黑，什麼都不知道了……\n不知過了多久，你醒了過來，發覺自己躺在一堆稻草上。身上的錢全不見了，功力也好像退步了一點。") });
+    this.emit({ at: [p.x, p.y], not: [p.id], text: tr("{0}迷迷糊糊地醒了過來。", p.name) });
   }
 
   save(): SaveData {
@@ -1439,7 +1440,7 @@ export function npcMartial(def: NpcDef): Martial {
 
 /** An NPC line: speech (starting with 「) gets "X話：", an action is shown as is. */
 function say(n: NpcDef, line: string): string {
-  return line.startsWith("「") ? `${n.name}說：${line}` : line;
+  return line.startsWith("「") ? tr("{0}說：{1}", n.name, line) : line;
 }
 
 function inReach(p: Player, x: number, y: number): boolean {

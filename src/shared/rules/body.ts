@@ -7,6 +7,7 @@ import { attackBasic, phrase, strike, type Fighter } from "../combat.js";
 import { DIRS, type DirId } from "../rooms.js";
 import type { PerformDef } from "../skills.js";
 
+import { t as tr } from "../i18n.js";
 export interface ConditionDef {
   id: string;
   name: string;
@@ -86,23 +87,23 @@ export function bodyRules(g: Game, p: Player, a: Action): Result | undefined {
   switch (a.type) {
     case "perform": {
       const all = performsOf(m);
-      if (!all.length) return { ok: false, message: "你還不會任何絕招。（要 enable 有絕招的武功）" };
+      if (!all.length) return { ok: false, message: tr("你還不會任何絕招。（要 enable 有絕招的武功）") };
       const want = a.name.trim();
       const pf = want ? all.find((x) => x.p.name === want || x.p.name.includes(want)) : all[0];
-      if (!pf) return { ok: false, message: `你會的絕招：${all.map((x) => x.p.name).join("、")}。` };
-      if ((m.skills[pf.skill]?.lv ?? 0) < pf.p.minLevel) return { ok: false, message: `${C.skills.get(pf.skill)?.name}要練到 ${pf.p.minLevel} 級才使得出「${pf.p.name}」。` };
-      if (m.neili < pf.p.neili) return { ok: false, message: `「${pf.p.name}」要 ${pf.p.neili} 點內力。` };
-      if (m.pfCool) return { ok: false, message: "你剛使完絕招，氣息還沒調順。" };
+      if (!pf) return { ok: false, message: tr("你會的絕招：{0}。", all.map((x) => x.p.name).join("、")) };
+      if ((m.skills[pf.skill]?.lv ?? 0) < pf.p.minLevel) return { ok: false, message: tr("{0}要練到 {1} 級才使得出「{2}」。", C.skills.get(pf.skill)?.name, pf.p.minLevel, pf.p.name) };
+      if (m.neili < pf.p.neili) return { ok: false, message: tr("「{0}」要 {1} 點內力。", pf.p.name, pf.p.neili) };
+      if (m.pfCool) return { ok: false, message: tr("你剛使完絕招，氣息還沒調順。") };
       const me = g.fighter(p.id)!;
       const basic = attackBasic(me);
-      if (!basic || !C.skills.get(pf.skill)?.basic?.includes(basic.id)) return { ok: false, message: "你手上的兵器使不出這招。" };
+      if (!basic || !C.skills.get(pf.skill)?.basic?.includes(basic.id)) return { ok: false, message: tr("你手上的兵器使不出這招。") };
       let foe = a.target ? g.findTarget(p, a.target) : m.fight ? g.fighter(m.fight.target) : undefined;
-      if (!foe || foe.x !== p.x || foe.y !== p.y) return { ok: false, message: "你要對誰使？（在打鬥中使，或者 perform <絕招> <人>）" };
+      if (!foe || foe.x !== p.x || foe.y !== p.y) return { ok: false, message: tr("你要對誰使？（在打鬥中使，或者 perform <絕招> <人>）") };
       m.neili -= pf.p.neili;
       m.pfCool = PERFORM_COOLDOWN;
       m.fight ??= { target: foe.id, kill: true };
       foe.m.fight ??= { target: p.id, kill: m.fight.kill };
-      g.fightText(me, foe, pf.p.text.replace(/\$w/g, me.weapon?.name ?? "雙手"));
+      g.fightText(me, foe, pf.p.text.replace(/\$w/g, me.weapon?.name ?? tr("雙手")));
       let hits = 0;
       for (let i = 0; i < (pf.p.hits ?? 1); i++) {
         const blow = strike(me, foe, () => g.rand(), { hit: pf.p.hit, dmg: pf.p.dmg });
@@ -120,7 +121,7 @@ export function bodyRules(g: Game, p: Player, a: Action): Result | undefined {
     }
     case "fill": {
       const flask = C.items.get(a.item);
-      if (!flask?.liquid || !p.inventory[flask.id]) return { ok: false, message: "你身上沒有可以裝水的容器。" };
+      if (!flask?.liquid || !p.inventory[flask.id]) return { ok: false, message: tr("你身上沒有可以裝水的容器。") };
       const nearWater = (Object.keys(DIRS) as DirId[]).some((d) => g.world.get(p.x + DIRS[d].dx, p.y + DIRS[d].dy) === "water")
         || g.world.get(p.x, p.y) === "water";
       const seller = g.npcsAt(p.x, p.y).find((n) => n.def.fills);
@@ -129,14 +130,14 @@ export function bodyRules(g: Game, p: Player, a: Action): Result | undefined {
       if (seller && (a.liquid ? seller.def.fills!.liquid === a.liquid : true)) {
         kind = seller.def.fills!.liquid;
         cost = seller.def.fills!.price * flask.liquid;
-        if (m.money < cost) return { ok: false, message: `裝滿要${cost}文，你的錢不夠。` };
+        if (m.money < cost) return { ok: false, message: tr("裝滿要{0}文，你的錢不夠。", cost) };
       } else if (nearWater) kind = "water";
-      if (!kind) return { ok: false, message: "附近沒有水，也沒有人賣酒。" };
+      if (!kind) return { ok: false, message: tr("附近沒有水，也沒有人賣酒。") };
       m.money -= cost;
       (p.liquids ??= {})[flask.id] = { kind, sips: flask.liquid };
       const name = C.liquids.get(kind)?.name ?? kind;
-      g.room(p, `${p.name}將${flask.name}裝滿${name}。`);
-      return { ok: true, message: `你把${flask.name}裝滿了${name}${cost ? `，花了${cost}文` : ""}。` };
+      g.room(p, tr("{0}將{1}裝滿{2}。", p.name, flask.name, name));
+      return { ok: true, message: tr("你把{0}裝滿了{1}{2}。", flask.name, name, cost ? tr("，花了{0}文", cost) : "") };
     }
   }
   return undefined;
@@ -146,7 +147,7 @@ export function bodyRules(g: Game, p: Player, a: Action): Result | undefined {
 export function drinkFrom(g: Game, p: Player, flaskId: string): Result {
   const flask = C.items.get(flaskId)!;
   const inside = p.liquids?.[flaskId];
-  if (!inside || inside.sips <= 0) return { ok: false, message: `${flask.name}是空的，要先裝（fill）。` };
+  if (!inside || inside.sips <= 0) return { ok: false, message: tr("{0}是空的，要先裝（fill）。", flask.name) };
   const d = C.liquids.get(inside.kind);
   const m = p.martial!;
   if (d?.qi) m.qi.cur = Math.min(m.qi.eff, m.qi.cur + d.qi);
@@ -155,8 +156,8 @@ export function drinkFrom(g: Game, p: Player, flaskId: string): Result {
   const meal = d?.meal ? startMeal(m, d.meal) : "";
   inside.sips -= 1;
   if (inside.sips <= 0) delete p.liquids![flaskId];
-  g.room(p, `${p.name}拿起${flask.name}喝了一口${d?.name ?? ""}。`);
-  return { ok: true, message: `你拿起${flask.name}喝了一口${d?.name ?? ""}。${inside.sips > 0 ? `（還剩 ${inside.sips} 口）` : "（喝完了）"}${meal}` };
+  g.room(p, tr("{0}拿起{1}喝了一口{2}。", p.name, flask.name, d?.name ?? ""));
+  return { ok: true, message: tr("你拿起{0}喝了一口{1}。{2}{3}", flask.name, d?.name ?? "", inside.sips > 0 ? tr("（還剩 {0} 口）", inside.sips) : tr("（喝完了）"), meal) };
 }
 
 /** Start a 飽食加成 (replacing any other); returns the line to add to the eating message. */

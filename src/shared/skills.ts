@@ -4,6 +4,7 @@ import type { Attributes } from "./character.js";
 import { canRaise, type Martial } from "./martial.js";
 import { C } from "./content.js";
 
+import { t as tr } from "./i18n.js";
 /** One move of a skill. $N attacker, $n defender, $l body part, $w weapon. */
 export interface Move {
   text: string;
@@ -68,8 +69,8 @@ export function useArt(m: Martial, id: string, pts: number): string[] {
   const notes: string[] = [];
   const sk = C.skills.get(id);
   const base = sk?.basic?.[0];
-  const up = (sid: string, n: number) => { if (improve(m, sid, n).levelled) notes.push(`你的${skillName(sid)}進步了！（現在 ${m.skills[sid].lv} 級）`); };
-  if (base && (m.skills[id]?.lv ?? 0) >= (m.skills[base]?.lv ?? 0)) notes.push(`你的${skillName(base)}火候不夠，${sk!.name}練不上去。`);
+  const up = (sid: string, n: number) => { if (improve(m, sid, n).levelled) notes.push(tr("你的{0}進步了！（現在 {1} 級）", skillName(sid), m.skills[sid].lv)); };
+  if (base && (m.skills[id]?.lv ?? 0) >= (m.skills[base]?.lv ?? 0)) notes.push(tr("你的{0}火候不夠，{1}練不上去。", skillName(base), sk!.name));
   else up(id, pts);
   if (base) up(base, 1);
   return notes;
@@ -78,10 +79,10 @@ export function useArt(m: Martial, id: string, pts: number): string[] {
 /** Why this skill cannot be learnt yet, or null. */
 export function cannotLearn(m: Martial, id: string): string | null {
   const s = C.skills.get(id);
-  if (!s) return "沒有這門功夫。";
-  if (s.cultivator && !m.cultivator) return `${s.name}是修士的本事，凡人學不來。要先有仙緣。`;
+  if (!s) return tr("沒有這門功夫。");
+  if (s.cultivator && !m.cultivator) return tr("{0}是修士的本事，凡人學不來。要先有仙緣。", s.name);
   for (const [need, lv] of Object.entries(s.requires ?? {})) {
-    if ((m.skills[need]?.lv ?? 0) < lv) return `要先把${skillName(need)}練到 ${lv} 級，才學得了${s.name}。`;
+    if ((m.skills[need]?.lv ?? 0) < lv) return tr("要先把{0}練到 {1} 級，才學得了{2}。", skillName(need), lv, s.name);
   }
   return null;
 }

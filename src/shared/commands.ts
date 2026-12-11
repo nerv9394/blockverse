@@ -6,6 +6,7 @@ import type { Action } from "./game.js";
 import { DIRS, type DirId } from "./rooms.js";
 import { findSkill } from "./skills.js";
 
+import { t as tr } from "./i18n.js";
 export type Parsed =
   | { kind: "action"; action: Action }
   | { kind: "look"; target?: string }
@@ -245,7 +246,7 @@ function unknown(line: string, ctx: ParseContext): Parsed {
     const word = line.replace(who, "").trim();
     return {
       kind: "unknown", word,
-      message: `不確定你想對${who}做什麼，選一個吧${word ? `（選了之後，我會記住「${word}」的意思）` : ""}：`,
+      message: tr("不確定你想對{0}做什麼，選一個吧{1}：", who, word ? tr("（選了之後，我會記住「{0}」的意思）", word) : ""),
       options: FOR_PERSON.map(([verb, zh]) => ({ label: `${zh}${who}`, line: `${verb} ${who}`, verb })),
     };
   }
@@ -254,7 +255,7 @@ function unknown(line: string, ctx: ParseContext): Parsed {
     const word = line.replace(itemWord, "").replace(new RegExp(NUM + UNIT), "").trim();
     return {
       kind: "unknown", word,
-      message: `不確定你想怎麼處理${itemWord}，選一個吧${word ? `（選了之後，我會記住「${word}」的意思）` : ""}：`,
+      message: tr("不確定你想怎麼處理{0}，選一個吧{1}：", itemWord, word ? tr("（選了之後，我會記住「{0}」的意思）", word) : ""),
       options: FOR_ITEM.map(([verb, zh]) => ({ label: `${zh}${itemWord}`, line: `${verb} ${itemWord}`, verb })),
     };
   }
@@ -266,9 +267,9 @@ function unknown(line: string, ctx: ParseContext): Parsed {
       const dd = distance(first, w);
       if (dd < bd) { bd = dd; best = w; }
     }
-    if (best) return { kind: "error", message: `沒有「${first}」這個指令。你是不是想打 ${best}？` };
+    if (best) return { kind: "error", message: tr("沒有「{0}」這個指令。你是不是想打 {1}？", first, best) };
   }
-  return { kind: "error", message: `看不懂「${line}」。打 help 看說明，或者按下面的按鈕。` };
+  return { kind: "error", message: tr("看不懂「{0}」。打 help 看說明，或者按下面的按鈕。", line) };
 }
 
 export function parse(input: string, player: string, at: { x: number; y: number }, ctx: ParseContext = {}): Parsed {
@@ -294,7 +295,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
   switch (verb) {
     case "go": {
       const d = parseDir(rest);
-      return d ? { kind: "action", action: { type: "move", player, dir: d } } : { kind: "error", message: "去邊個方向？例如 go north、去北" };
+      return d ? { kind: "action", action: { type: "move", player, dir: d } } : { kind: "error", message: tr("往哪個方向走？例如 go north、去北") };
     }
     case "look":
       return { kind: "look", target: rest || undefined };
@@ -311,10 +312,10 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     case "dazuo": case "tuna": {
       const amount = parseNumber(rest.replace(/點$/, "")) ?? takeCount(rest).n;
       return amount && amount > 0 ? { kind: "action", action: { type: verb, player, amount } }
-        : { kind: "error", message: `用法：${verb} <數量>，例如 ${verb} 30、${verb === "dazuo" ? "打坐" : "吐納"}三十` };
+        : { kind: "error", message: tr("用法：{0} <數量>，例如 {1} 30、{2}三十", verb, verb, verb === "dazuo" ? tr("打坐") : tr("吐納")) };
     }
     case "ask": {
-      if (!rest) return { kind: "error", message: "問邊個？例如 問展昭御貓、ask 展昭 about 御貓" };
+      if (!rest) return { kind: "error", message: tr("問誰？例如 問展昭御貓、ask 展昭 about 御貓") };
       const [who, topic] = splitTarget(rest, ctx);
       return { kind: "action", action: { type: "ask", player, target: who, topic } };
     }
@@ -322,7 +323,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "skills", target: rest || undefined };
     case "apprentice": {
       const who = rest.replace(/\s*(為師|做師父|做師傅|做老師)$/, "").trim();
-      return who ? { kind: "action", action: { type: "apprentice", player, target: who } } : { kind: "error", message: "拜邊個為師？例如 拜展昭為師" };
+      return who ? { kind: "action", action: { type: "apprentice", player, target: who } } : { kind: "error", message: tr("拜誰為師？例如 拜展昭為師") };
     }
     case "learn": {
       // learn <npc> <skill> [n] | learn <skill> from <npc> [n] | 學王教頭基本拳腳十次
@@ -331,30 +332,30 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       let [who, what] = from ? [from[2].trim(), from[1].trim()] : splitTarget(c.text, ctx);
       if (!from && findSkill(who) && what && !findSkill(what)) [who, what] = [what, who];
       const skill = what ? findSkill(what) : null;
-      if (!who || !skill) return { kind: "error", message: "用法：學 <人> <武功> [次數]，例如 學王教頭基本拳腳十次、learn 王教頭 unarmed 10" };
+      if (!who || !skill) return { kind: "error", message: tr("用法：學 <人> <武功> [次數]，例如 學王教頭基本拳腳十次、learn 王教頭 unarmed 10") };
       return { kind: "action", action: { type: "learn", player, target: who, skill, times: c.n } };
     }
     case "practice": {
       const c = takeCount(rest);
       const skill = c.text ? findSkill(c.text) : null;
-      if (!skill) return { kind: "error", message: "用法：練 <基本武功> [次數]，例如 練劍十次、practice sword 10" };
+      if (!skill) return { kind: "error", message: tr("用法：練 <基本武功> [次數]，例如 練劍十次、practice sword 10") };
       return { kind: "action", action: { type: "practice", player, skill, times: c.n } };
     }
     case "enable": {
       if (!args.length) return { kind: "skills" };
-      if (args.length === 1) return { kind: "error", message: "用法：enable <基本武功> <特殊武功>，例如 enable sword 南俠劍法；enable sword none 取消" };
+      if (args.length === 1) return { kind: "error", message: tr("用法：enable <基本武功> <特殊武功>，例如 enable sword 南俠劍法；enable sword none 取消") };
       const basic = findSkill(args[0]);
       const none = ["none", "無", "冇"].includes(args[1].toLowerCase());
       const special = none ? null : findSkill(args.slice(1).join(" "));
-      if (!basic || (!none && !special)) return { kind: "error", message: "用法：enable <基本武功> <特殊武功>，例如 enable sword 南俠劍法；enable sword none 取消" };
+      if (!basic || (!none && !special)) return { kind: "error", message: tr("用法：enable <基本武功> <特殊武功>，例如 enable sword 南俠劍法；enable sword none 取消") };
       return { kind: "action", action: { type: "enable", player, basic, special } };
     }
     case "kill": case "fight":
       return rest ? { kind: "action", action: { type: verb, player, target: rest } }
-        : { kind: "error", message: verb === "kill" ? "殺邊個？例如 殺野狗" : "跟誰打？例如 打王教頭" };
+        : { kind: "error", message: verb === "kill" ? tr("殺誰？例如 殺野狗") : tr("跟誰打？例如 打王教頭") };
     case "jiali": {
       const n = parseNumber(rest) ?? takeCount(rest).n;
-      return n !== undefined && n !== null ? { kind: "action", action: { type: "jiali", player, amount: n } } : { kind: "error", message: "用法：加力 <數>，例如 加力5；加力0 不加力" };
+      return n !== undefined && n !== null ? { kind: "action", action: { type: "jiali", player, amount: n } } : { kind: "error", message: tr("用法：加力 <數>，例如 加力5；加力0 不加力") };
     }
     case "exert":
       return { kind: "action", action: { type: "exert", player } };
@@ -364,17 +365,17 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       const c = takeCount(rest);
       const item = findItem(c.text);
       return item ? { kind: "action", action: { type: verb, player, item, count: c.n } }
-        : { kind: "error", message: `${verb === "buy" ? "買" : "賣"}什麼？例如 ${verb === "buy" ? "買兩個饅頭" : "賣鐵 3"}` };
+        : { kind: "error", message: tr("{0}什麼？例如 {1}", verb === "buy" ? tr("買") : tr("賣"), verb === "buy" ? tr("買兩個饅頭") : tr("賣鐵 3")) };
     }
     case "deposit": case "withdraw": {
       const all = ["all", "全部", "晒", "所有"].includes(rest.toLowerCase()) || rest === "" && false;
       const amount = all ? "all" : parseNumber(rest.replace(/文$/, "")) ?? takeCount(rest).n;
       return amount === "all" || (typeof amount === "number" && amount > 0) ? { kind: "action", action: { type: verb, player, amount } }
-        : { kind: "error", message: `用法：${verb === "deposit" ? "存" : "取"} <文數> 或者 全部，100 文 = 1 兩白銀` };
+        : { kind: "error", message: tr("用法：{0} <文數> 或者 全部，100 文 = 1 兩白銀", verb === "deposit" ? tr("存") : tr("取")) };
     }
     case "wield": case "wear": case "eat": {
       const item = findItem(rest);
-      return item ? { kind: "action", action: { type: verb, player, item } } : { kind: "error", message: `${verb === "eat" ? "吃" : verb === "wear" ? "穿" : "拿"}什麼？` };
+      return item ? { kind: "action", action: { type: verb, player, item } } : { kind: "error", message: tr("{0}什麼？", verb === "eat" ? tr("吃") : verb === "wear" ? tr("穿") : tr("拿")) };
     }
     case "unwield":
       return { kind: "action", action: { type: "unwield", player } };
@@ -389,7 +390,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     }
     case "fill": {
       const item = findItem(rest) ?? C.items.find((i) => !!i.liquid)?.id ?? null;
-      return item ? { kind: "action", action: { type: "fill", player, item } } : { kind: "error", message: "裝邊樣？例如 fill 酒袋" };
+      return item ? { kind: "action", action: { type: "fill", player, item } } : { kind: "error", message: tr("裝什麼？例如 fill 酒袋") };
     }
     case "follow": {
       const t = rest.replace(/^(住)/, "").trim();
@@ -398,43 +399,43 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     case "team": {
       if (["leave", "離開", "退出"].includes(rest)) return { kind: "action", action: { type: "team", player, op: "leave" } };
       const t = rest.replace(/^(with|同)\s*/i, "").trim();
-      return t ? { kind: "action", action: { type: "team", player, op: "with", target: t } } : { kind: "error", message: "用法：team with <玩家>（兩個人都要打），team leave 離隊" };
+      return t ? { kind: "action", action: { type: "team", player, op: "with", target: t } } : { kind: "error", message: tr("用法：team with <玩家>（兩個人都要打），team leave 離隊") };
     }
     case "guard":
       return { kind: "action", action: { type: "guard", player, ...(rest && !["none", "cancel", "冇"].includes(rest) ? { target: rest } : {}) } };
     case "charge":
-      return rest ? { kind: "action", action: { type: "charge", player, target: rest } } : { kind: "error", message: "衝向邊個？例如 衝鋒山賊" };
+      return rest ? { kind: "action", action: { type: "charge", player, target: rest } } : { kind: "error", message: tr("衝向誰？例如 衝鋒山賊") };
     case "wimpy": {
       const n = parseNumber(rest.replace(/%$/, ""));
-      return n !== null ? { kind: "action", action: { type: "wimpy", player, percent: n } } : { kind: "error", message: "用法：wimpy <百分比>，例如 wimpy 30；wimpy 0 不逃" };
+      return n !== null ? { kind: "action", action: { type: "wimpy", player, percent: n } } : { kind: "error", message: tr("用法：wimpy <百分比>，例如 wimpy 30；wimpy 0 不逃") };
     }
     case "estimate":
-      return rest ? { kind: "estimate", target: rest } : { kind: "error", message: "估邊個？例如 估山賊" };
+      return rest ? { kind: "estimate", target: rest } : { kind: "error", message: tr("估量誰？例如 估山賊") };
     case "shout":
-      return rest ? { kind: "action", action: { type: "shout", player, text: rest } } : { kind: "error", message: "你想喊什麼？" };
+      return rest ? { kind: "action", action: { type: "shout", player, text: rest } } : { kind: "error", message: tr("你想喊什麼？") };
     case "chat": case "rumor": case "teamtalk": {
       const channel = verb === "teamtalk" ? "team" : verb;
-      return rest ? { kind: "action", action: { type: "channel", player, channel, text: rest } } : { kind: "error", message: "你想說什麼？" };
+      return rest ? { kind: "action", action: { type: "channel", player, channel, text: rest } } : { kind: "error", message: tr("你想說什麼？") };
     }
     case "tell": case "whisper": {
       // tell <玩家> <說話> | 話俾阿強知今晚見
       const [who, text] = splitTarget(rest, ctx);
       const t = text.replace(/^知\s*/, "");
-      return who && t ? { kind: "action", action: { type: verb, player, target: who, text: t } } : { kind: "error", message: `用法：${verb} <玩家> <說話>` };
+      return who && t ? { kind: "action", action: { type: verb, player, target: who, text: t } } : { kind: "error", message: tr("用法：{0} <玩家> <說話>", verb) };
     }
     case "reply":
-      return rest ? { kind: "reply", text: rest } : { kind: "error", message: "回覆什麼？" };
+      return rest ? { kind: "reply", text: rest } : { kind: "error", message: tr("回覆什麼？") };
     case "tune":
       return { kind: "tune", channel: rest || undefined };
     case "ignore":
       return { kind: "ignore", target: rest || undefined };
     case "backstab":
-      return rest ? { kind: "action", action: { type: "backstab", player, target: rest } } : { kind: "error", message: "偷襲邊個？" };
+      return rest ? { kind: "action", action: { type: "backstab", player, target: rest } } : { kind: "error", message: tr("偷襲誰？") };
     case "berserk":
       return { kind: "action", action: { type: "berserk", player } };
     case "sneak": {
       const d = parseDir(rest);
-      return d ? { kind: "action", action: { type: "sneak", player, dir: d } } : { kind: "error", message: "潛行去哪裡？例如 潛行北" };
+      return d ? { kind: "action", action: { type: "sneak", player, dir: d } } : { kind: "error", message: tr("潛行去哪裡？例如 潛行北") };
     }
     case "steal": {
       // steal <item|money> from <npc> | 偷小二錢 | 偷楊老闆嘅解毒丹
@@ -442,25 +443,25 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       const [who, what] = m ? [m[2], m[1]] : splitTarget(rest.replace(/嘅/, " "), ctx);
       const w = what.replace(/^嘅/, "").trim();
       const item = !w || /^(money|錢|銀|銅錢)$/i.test(w) ? "money" : findItem(w);
-      return who && item ? { kind: "action", action: { type: "steal", player, target: who, item } } : { kind: "error", message: "偷誰的什麼？例如 偷小二錢、steal 解毒丹 from 楊老闆" };
+      return who && item ? { kind: "action", action: { type: "steal", player, target: who, item } } : { kind: "error", message: tr("偷誰的什麼？例如 偷小二錢、steal 解毒丹 from 楊老闆") };
     }
     case "search":
       return { kind: "action", action: { type: "search", player } };
     case "identify": {
       const item = findItem(rest);
-      return item ? { kind: "identify", item } : { kind: "error", message: "鑑定什麼？" };
+      return item ? { kind: "identify", item } : { kind: "error", message: tr("鑑定什麼？") };
     }
     case "study": {
       const c = takeCount(rest);
       const item = findItem(c.text.replace(/^(本)/, ""));
-      return item ? { kind: "action", action: { type: "study", player, item, times: c.n } } : { kind: "error", message: "讀邊本書？例如 讀拳經十次" };
+      return item ? { kind: "action", action: { type: "study", player, item, times: c.n } } : { kind: "error", message: tr("讀哪本書？例如 讀拳經十次") };
     }
     case "heal":
       return { kind: "action", action: { type: "heal", player, ...(rest && !["自己", "me", "self"].includes(rest) ? { target: rest } : {}) } };
     case "post": {
       const [title, ...text] = args;
       return title && text.length ? { kind: "action", action: { type: "post", player, title, text: text.join(" ") } }
-        : { kind: "error", message: "用法：post <標題> <內容>，例如 post 求購 收靈芝，價錢好商量" };
+        : { kind: "error", message: tr("用法：post <標題> <內容>，例如 post 求購 收靈芝，價錢好商量") };
     }
     case "read": {
       const n = parseNumber(rest.replace(/^(board|告示|號)/, "").replace(/號$/, "").trim());
@@ -472,7 +473,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       if (!op) return { kind: "clan" };
       const ops: Record<string, "create" | "invite" | "join" | "leave" | "say"> = { create: "create", invite: "invite", join: "join", leave: "leave", say: "say" };
       return ops[op] ? { kind: "action", action: { type: "clan", player, op: ops[op], ...(name ? { name } : {}) } }
-        : { kind: "error", message: "用法：clan create/invite/join/leave/say …；只打 clan 看幫派" };
+        : { kind: "error", message: tr("用法：clan create/invite/join/leave/say …；只打 clan 看幫派") };
     }
     case "clancreate": case "claninvite": case "clanjoin": case "clanleave": case "clansay": {
       const op = verb.slice(4) as "create" | "invite" | "join" | "leave" | "say";
@@ -482,17 +483,17 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "action", action: { type: "nick", player, nick: rest } };
     case "keep": case "unkeep": {
       const item = findItem(rest);
-      return item ? { kind: "action", action: { type: "keep", player, item, on: verb === "keep" } } : { kind: "error", message: "保留什麼？" };
+      return item ? { kind: "action", action: { type: "keep", player, item, on: verb === "keep" } } : { kind: "error", message: tr("保留什麼？") };
     }
     case "abandon": {
       const [w, confirm] = args;
       const skill = w ? findSkill(w) : null;
-      return skill ? { kind: "action", action: { type: "abandon", player, skill, ...(confirm ? { confirm } : {}) } } : { kind: "error", message: "放棄邊門武功？" };
+      return skill ? { kind: "action", action: { type: "abandon", player, skill, ...(confirm ? { confirm } : {}) } } : { kind: "error", message: tr("放棄哪門功夫？") };
     }
     case "praise":
-      return rest ? { kind: "action", action: { type: "praise", player, target: rest } } : { kind: "error", message: "讚邊個？" };
+      return rest ? { kind: "action", action: { type: "praise", player, target: rest } } : { kind: "error", message: tr("稱讚誰？") };
     case "finger":
-      return rest ? { kind: "finger", target: rest } : { kind: "error", message: "查邊個？" };
+      return rest ? { kind: "finger", target: rest } : { kind: "error", message: tr("查誰？") };
     case "gain":
       return { kind: "gain" };
     case "get": {
@@ -502,13 +503,13 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       const c = takeCount(m ? m[1] : rest);
       const all = ["all", "全部", "晒", "所有", ""].includes(c.text.toLowerCase());
       const item = all ? "all" : findItem(c.text);
-      if (!item || (m && !bag)) return { kind: "error", message: "撿什麼？例如 撿饅頭、get all、get 饅頭 from 布袋" };
+      if (!item || (m && !bag)) return { kind: "error", message: tr("撿什麼？例如 撿饅頭、get all、get 饅頭 from 布袋") };
       return { kind: "action", action: { type: "get", player, item, count: c.n, ...(bag ? { from: bag } : {}) } };
     }
     case "drop": {
       const c = takeCount(rest);
       const item = ["all", "全部", "晒", "所有"].includes(c.text.toLowerCase()) ? "all" : findItem(c.text);
-      return item ? { kind: "action", action: { type: "drop", player, item, count: c.n } } : { kind: "error", message: "放下什麼？例如 放下狗皮、drop all" };
+      return item ? { kind: "action", action: { type: "drop", player, item, count: c.n } } : { kind: "error", message: tr("放下什麼？例如 放下狗皮、drop all") };
     }
     case "put": {
       const m = rest.match(/^(.+?)\s*(?:in|into|入|入去|落)\s*(.+)$/i);
@@ -516,7 +517,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       const item = c ? findItem(c.text) : null;
       const into = m ? findItem(m[2]) : null;
       return item && into ? { kind: "action", action: { type: "put", player, item, count: c!.n, into } }
-        : { kind: "error", message: "用法：put <物品> in <袋>，例如 放饅頭進布袋" };
+        : { kind: "error", message: tr("用法：put <物品> in <袋>，例如 放饅頭進布袋") };
     }
     case "give": {
       // give <item> [n] to <who> | give <who> <item> | 俾小二兩個饅頭 | 送展昭100文
@@ -525,13 +526,13 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       const c = takeCount(what);
       const moneyWord = /^(money|錢|銅錢|文|文錢|銀|銀両|銀兩)$/i.test(c.text) || (/^\d+$/.test(what.replace(/文$|文錢$/, "")) && /文/.test(what));
       const item = moneyWord ? "money" : findItem(c.text);
-      if (!who || !item) return { kind: "error", message: "把什麼給誰？例如 給小二兩個饅頭、送展昭100文、give 饅頭 to 小二" };
+      if (!who || !item) return { kind: "error", message: tr("把什麼給誰？例如 給小二兩個饅頭、送展昭100文、give 饅頭 to 小二") };
       return { kind: "action", action: { type: "give", player, target: who, item, count: c.n } };
     }
     case "open": case "close": case "lock": case "unlock": {
       const d = parseDir(rest.replace(/(道門|度門|扇門|門)/g, "").trim() || "");
       return d ? { kind: "action", action: { type: "door", player, dir: d, op: verb } }
-        : { kind: "error", message: "哪個方向的門？例如 開門北、close s、lock e" };
+        : { kind: "error", message: tr("哪個方向的門？例如 開門北、close s、lock e") };
     }
     case "quest":
       return rest ? { kind: "action", action: { type: "quest", player, target: rest.replace(/^(搵|揾|向|問)/, "").trim() } } : { kind: "quest" };
@@ -550,7 +551,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     case "host":
       return { kind: "host" };
     case "join":
-      return /^[a-z0-9]{6}$/i.test(args[0] ?? "") ? { kind: "join", code: args[0].toLowerCase() } : { kind: "error", message: "用法：join <6 個字母的房號>" };
+      return /^[a-z0-9]{6}$/i.test(args[0] ?? "") ? { kind: "join", code: args[0].toLowerCase() } : { kind: "error", message: tr("用法：join <6 個字母的房號>") };
     case "leave":
       return { kind: "leave" };
     case "who":
@@ -558,12 +559,12 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     case "bring":
       return { kind: "export" };
     case "say":
-      return rest ? { kind: "say", text: rest } : { kind: "error", message: "你想說什麼？" };
+      return rest ? { kind: "say", text: rest } : { kind: "error", message: tr("你想說什麼？") };
     case "emote":
-      return rest ? { kind: "emote", text: rest } : { kind: "error", message: "你想做什麼動作？" };
+      return rest ? { kind: "emote", text: rest } : { kind: "error", message: tr("你想做什麼動作？") };
     case "dig": {
       const d = parseDir(rest);
-      if (!d) return { kind: "error", message: "挖哪個方向？例如 挖東、dig e" };
+      if (!d) return { kind: "error", message: tr("挖哪個方向？例如 挖東、dig e") };
       return { kind: "action", action: { type: "dig", player, ...offset(d) } };
     }
     case "place": {
@@ -578,20 +579,20 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       const m = rest.match(/^(.+?)\s*(?:喺|在|去|向)?\s*((?:向|往)?[東南西北nsew](?:面|邊)?|north|south|east|west)$/i);
       const d = m ? parseDir(m[2]) : null;
       const item = m ? findItem(m[1]) : null;
-      if (!d || !item) return { kind: "error", message: "用法：放 <物品> <方向>，例如 放木板北、place 木板 n" };
+      if (!d || !item) return { kind: "error", message: tr("用法：放 <物品> <方向>，例如 放木板北、place 木板 n") };
       return { kind: "action", action: { type: "place", player, item, ...offset(d) } };
     }
     case "craft": {
       const item = findItem(takeCount(rest).text);
       const recipe = C.recipes.find((r) => r.output.item === item);
-      if (!recipe) return { kind: "error", message: "合成什麼？打 recipes 看配方。" };
+      if (!recipe) return { kind: "error", message: tr("合成什麼？打 recipes 看配方。") };
       return { kind: "action", action: { type: "craft", player, recipe: recipe.id } };
     }
     case "retire":
       return { kind: "action", action: { type: "retire", player, confirm: rest } };
     case "describe":
       return rest ? { kind: "action", action: { type: "describe", player, text: rest.replace(/\\n/g, "\n") } }
-        : { kind: "error", message: "用法：describe <描述>" };
+        : { kind: "error", message: tr("用法：describe <描述>") };
     case "roomname":
       return { kind: "action", action: { type: "scene", player, field: "name", text: rest } };
     case "roomdesc":

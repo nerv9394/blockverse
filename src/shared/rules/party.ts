@@ -4,6 +4,7 @@ import { effLevel } from "../martial.js";
 import { attackBasic, power, strike, type Fighter } from "../combat.js";
 import { DIRS, type DirId } from "../rooms.js";
 
+import { t as tr } from "../i18n.js";
 /** Chance a guard steps in front of a blow meant for the one guarded. */
 export const GUARD_CHANCE = 0.4;
 /** 氣 a charge costs. */
@@ -14,66 +15,66 @@ export function partyRules(g: Game, p: Player, a: Action): Result | undefined {
   switch (a.type) {
     case "follow": {
       if (!a.target) {
-        if (!p.follow) return { ok: false, message: "你沒有跟著任何人。" };
+        if (!p.follow) return { ok: false, message: tr("你沒有跟著任何人。") };
         const was = g.players.get(p.follow)?.name ?? "";
         delete p.follow;
-        return { ok: true, message: `你不再跟著${was}。` };
+        return { ok: true, message: tr("你不再跟著{0}。", was) };
       }
       const o = [...g.players.values()].find((x) => x.id !== p.id && x.character && x.x === p.x && x.y === p.y && x.name === a.target!.trim());
-      if (!o) return { ok: false, message: "這裡沒有這個人。（只能跟隨其他玩家）" };
+      if (!o) return { ok: false, message: tr("這裡沒有這個人。（只能跟隨其他玩家）") };
       p.follow = o.id;
-      g.emit({ to: o.id, text: `${p.name}決定跟著你走。` });
-      return { ok: true, message: `你決定跟著${o.name}。` };
+      g.emit({ to: o.id, text: tr("{0}決定跟著你走。", p.name) });
+      return { ok: true, message: tr("你決定跟著{0}。", o.name) };
     }
     case "team": {
       if (a.op === "leave") {
-        if (!p.team) return { ok: false, message: "你不在任何隊伍裡。" };
-        for (const o of g.players.values()) if (o.team === p.team && o.id !== p.id) g.emit({ to: o.id, text: `${p.name}離開了隊伍。` });
+        if (!p.team) return { ok: false, message: tr("你不在任何隊伍裡。") };
+        for (const o of g.players.values()) if (o.team === p.team && o.id !== p.id) g.emit({ to: o.id, text: tr("{0}離開了隊伍。", p.name) });
         delete p.team; delete p.follow;
-        return { ok: true, message: "你離開了隊伍。" };
+        return { ok: true, message: tr("你離開了隊伍。") };
       }
       const o = [...g.players.values()].find((x) => x.id !== p.id && x.character && x.x === p.x && x.y === p.y && x.name === (a.target ?? "").trim());
-      if (!o) return { ok: false, message: "要和在場的玩家才能組隊。" };
-      if (p.team && p.team === o.team) return { ok: false, message: `你們已經是同一隊了。` };
+      if (!o) return { ok: false, message: tr("要和在場的玩家才能組隊。") };
+      if (p.team && p.team === o.team) return { ok: false, message: tr("你們已經是同一隊了。") };
       if (o.teamAsk === p.id) {
         // both asked: one team, led by whoever asked first
         const id = o.team ?? o.id;
         o.team = id; p.team = id;
         delete o.teamAsk; delete p.teamAsk;
         if (id === o.id) p.follow = o.id;
-        g.emit({ to: o.id, text: `${p.name}加入了你的隊伍。` });
-        return { ok: true, message: `你加入了${o.name}的隊伍，會跟著隊長走。` };
+        g.emit({ to: o.id, text: tr("{0}加入了你的隊伍。", p.name) });
+        return { ok: true, message: tr("你加入了{0}的隊伍，會跟著隊長走。", o.name) };
       }
       p.teamAsk = o.id;
-      g.emit({ to: o.id, text: `${p.name}想和你組隊。同意就打：team with ${p.name}` });
-      return { ok: true, message: `你邀請${o.name}組隊，等他答應。` };
+      g.emit({ to: o.id, text: tr("{0}想和你組隊。同意就打：team with {1}", p.name, p.name) });
+      return { ok: true, message: tr("你邀請{0}組隊，等他答應。", o.name) };
     }
     case "guard": {
-      if (!a.target) { delete m.guard; return { ok: true, message: "你不再保護任何人。" }; }
+      if (!a.target) { delete m.guard; return { ok: true, message: tr("你不再保護任何人。") }; }
       const f = g.findTarget(p, a.target);
-      if (!f) return { ok: false, message: "這裡沒有這個人。" };
+      if (!f) return { ok: false, message: tr("這裡沒有這個人。") };
       m.guard = f.id;
-      g.room(p, `${p.name}站到${f.name}身邊，擺明要保護他。`);
-      return { ok: true, message: `你決定保護${f.name}。有人打他，你會擋在前面。` };
+      g.room(p, tr("{0}站到{1}身邊，擺明要保護他。", p.name, f.name));
+      return { ok: true, message: tr("你決定保護{0}。有人打他，你會擋在前面。", f.name) };
     }
     case "charge": {
       const foe = g.findTarget(p, a.target);
-      if (!foe) return { ok: false, message: "這裡沒有這個人。" };
-      if (m.qi.cur <= CHARGE_QI) return { ok: false, message: "你沒有力氣衝鋒。" };
+      if (!foe) return { ok: false, message: tr("這裡沒有這個人。") };
+      if (m.qi.cur <= CHARGE_QI) return { ok: false, message: tr("你沒有力氣衝鋒。") };
       m.qi.cur -= CHARGE_QI;
       m.fight = { target: foe.id, kill: true };
       foe.m.fight ??= { target: p.id, kill: true };
       const me = g.fighter(p.id)!;
-      g.fightText(me, foe, "$N大吼一聲，搶先衝向$n！");
+      g.fightText(me, foe, tr("$N大吼一聲，搶先衝向$n！"));
       const blow = strike(me, foe, () => g.rand(), { hit: 20, dmg: 20 });
       g.fightText(me, foe, blow.text);
       return { ok: true };
     }
     case "wimpy": {
       const n = Math.floor(a.percent);
-      if (!(n >= 0 && n <= 80)) return { ok: false, message: "用法：wimpy <0 至 80>，氣降到這個百分比就自動逃走；0 是不逃。" };
+      if (!(n >= 0 && n <= 80)) return { ok: false, message: tr("用法：wimpy <0 至 80>，氣降到這個百分比就自動逃走；0 是不逃。") };
       m.wimpy = n || undefined;
-      return { ok: true, message: n ? `氣跌到 ${n}% 以下，你就會自動逃走。` : "你不會自動逃走。" };
+      return { ok: true, message: n ? tr("氣跌到 {0}% 以下，你就會自動逃走。", n) : tr("你不會自動逃走。") };
     }
   }
   return undefined;
@@ -107,7 +108,7 @@ export function estimate(me: Fighter, them: Fighter): string {
     + power(effLevel(them.m, "dodge"), them.m.exp, them.attrs.dex);
   const r = theirs / Math.max(1, mine);
   const life = them.m.qi.max / Math.max(1, me.m.qi.max);
-  const strength = r > 20 ? "深不可測，你在他面前就像個小孩" : r > 4 ? "武功遠勝於你" : r > 1.5 ? "比你高明" : r > 0.67 ? "和你差不多"
-    : r > 0.25 ? "比你遜色" : "完全不是你的對手";
-  return `${them.name}${strength}${life > 2 ? "，而且很耐打" : life < 0.5 ? "，看起來不太經打" : ""}。`;
+  const strength = r > 20 ? tr("深不可測，你在他面前就像個小孩") : r > 4 ? tr("武功遠勝於你") : r > 1.5 ? tr("比你高明") : r > 0.67 ? tr("和你差不多")
+    : r > 0.25 ? tr("比你遜色") : tr("完全不是你的對手");
+  return tr("{0}{1}{2}。", them.name, strength, life > 2 ? tr("，而且很耐打") : life < 0.5 ? tr("，看起來不太經打") : "");
 }

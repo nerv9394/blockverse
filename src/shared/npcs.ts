@@ -5,6 +5,7 @@ import type { AttrId, Attributes } from "./character.js";
 import type { Move } from "./skills.js";
 import { C } from "./content.js";
 
+import { t as tr } from "./i18n.js";
 /** What a master asks of someone who wants to 拜師. */
 export interface Apprenticeship {
   /** Name of the line, shown in score, e.g. 南俠門下. */
@@ -100,7 +101,7 @@ export function npcAnswer(n: NpcDef, topic: string): string | null {
   const t = topic.trim().toLowerCase();
   const hit = (k: string) => k.split("|").some((w) => w.toLowerCase() === t);
   for (const c of C.topics.list()) {
-    if (hit(c.id)) return c.answer.replace("{name}", n.name).replace("{titled}", n.title ? `，江湖朋友叫我一聲${n.title}` : "");
+    if (hit(c.id)) return c.answer.replace("{name}", n.name).replace("{titled}", n.title ? tr("，江湖朋友叫我一聲{0}", n.title) : "");
   }
   for (const [k, v] of Object.entries(n.ask)) if (hit(k)) return v;
   return null;

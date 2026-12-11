@@ -19,6 +19,7 @@ import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
 import { key } from "../shared/world.js";
 import { deleteWorld, listWorlds, loadWorld, saveWorld } from "./storage.js";
 
+import { locale, setLocale, t as tr } from "../shared/i18n.js";
 const LOCAL_ID = "local";
 let ME = LOCAL_ID;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -104,7 +105,7 @@ function showView(chat: boolean): void {
   $("tabChat").setAttribute("aria-selected", String(chat));
   if (chat) { unread = 0; showUnread(); chatEl.scrollTop = chatEl.scrollHeight; }
   else logEl.scrollTop = logEl.scrollHeight;
-  cmdEl.placeholder = chat ? "直接打字就是在 chat 說話；指令前面加 /" : "輸入指令，例如 look、dig e、help";
+  cmdEl.placeholder = chat ? tr("直接打字就是在 chat 說話；指令前面加 /") : tr("輸入指令，例如 look、dig e、help");
 }
 const TALK_ACTIONS = new Set(["say", "shout", "channel", "tell", "whisper"]);
 
@@ -164,15 +165,15 @@ function showRoom(): void {
   if (sky) out(sky, "sys");
   if (v.around) out(v.around, "sys");
   const details = v.scene ? Object.keys(v.scene.details) : [];
-  if (details.length) out(`你可以仔細看看：${details.join("、")}`, "sys");
+  if (details.length) out(tr("你可以仔細看看：{0}", details.join("、")), "sys");
   const pile = Object.entries(game.ground.get(`${p.x},${p.y}`) ?? {});
-  if (pile.length) out(`  地上有：${pile.map(([id, n]) => `${C.items.get(id)?.name ?? id}${n > 1 ? ` × ${n}` : ""}`).join("、")}`, "sys");
+  if (pile.length) out(tr("  地上有：{0}", pile.map(([id, n]) => `${C.items.get(id)?.name ?? id}${n > 1 ? ` × ${n}` : ""}`).join("、")), "sys");
   for (const n of game.npcsAt(p.x, p.y)) outTap(`  ${npcLabel(n.def)}(${cap(n.def.ids[0])})`, "npc", () => npcChips(n.def));
   for (const other of game.players.values()) {
-    if (other.id !== ME && other.x === p.x && other.y === p.y && other.character) out(`${other.character.name}站在這裡。`, "say");
+    if (other.id !== ME && other.x === p.x && other.y === p.y && other.character) out(tr("{0}站在這裡。", other.character.name), "say");
   }
-  const exits = v.exits.map((d) => `${DIRS[d].zh}(${d})`);
-  out(exits.length ? `    出口：${exits.join("、")}` : "    這裡沒有明顯的出口。", "exits");
+  const exits = v.exits.map((d) => `${tr(DIRS[d].zh)}(${d})`);
+  out(exits.length ? tr("    出口：{0}", exits.join("、")) : tr("    這裡沒有明顯的出口。"), "exits");
   drawMap();
   updateStatus();
 }
@@ -189,7 +190,7 @@ function look(target: string): void {
   const npc = game.findNpc(p, t);
   if (npc) {
     const f = game.fighter(npc.s.id);
-    out(`${npcLabel(npc.def)}\n${npc.def.desc}${f ? `\n看起來${f.m.faint ? "暈過去了" : healthWord(f.m.qi)}。` : ""}`);
+    out(tr("{0}\n{1}{2}", npcLabel(npc.def), npc.def.desc, f ? tr("\n看起來{0}。", f.m.faint ? tr("暈過去了") : healthWord(f.m.qi)) : ""));
     return;
   }
   const scene = game.scenes.get(key(p.x, p.y));
@@ -197,83 +198,83 @@ function look(target: string): void {
   const d = Object.entries(DIRS).find(([id, dir]) => t === id || t === dir.en || t === dir.zh);
   if (d) {
     const tile = C.tiles.get(game.world.get(p.x + d[1].dx, p.y + d[1].dy));
-    out(`${d[1].zh}邊是${tile?.name ?? "一片模糊"}。`);
+    out(tr("{0}邊是{1}。", tr(d[1].zh), tile?.name ?? tr("一片模糊")));
     return;
   }
-  out("你要看什麼？", "err");
+  out(tr("你要看什麼？"), "err");
 }
 
 function inventory(): void {
   const m = me().martial!;
   const inv = Object.entries(me().inventory).filter(([, n]) => n > 0);
-  const mark = (id: string) => (m.wield === id ? "（拿著）" : m.wear === id ? "（穿著）" : "");
+  const mark = (id: string) => (m.wield === id ? tr("（拿著）") : m.wear === id ? tr("（穿著）") : "");
   const inside = (id: string) => {
     const b = Object.entries(me().bags?.[id] ?? {});
-    return b.length ? `（裡面：${b.map(([x, k]) => `${C.items.get(x)?.name ?? x} × ${k}`).join("、")}）` : "";
+    return b.length ? tr("（裡面：{0}）", b.map(([x, k]) => `${C.items.get(x)?.name ?? x} × ${k}`).join("、")) : "";
   };
-  out((inv.length ? `你身上帶著：\n${inv.map(([id, n]) => `  ${C.items.get(id)?.name ?? id} × ${n}${mark(id)}${inside(id)}`).join("\n")}` : "你身上沒有物品。")
-    + `\n  錢：${formatMoney(m.money)}`, "box");
+  out((inv.length ? tr("你身上帶著：\n{0}", inv.map(([id, n]) => `  ${C.items.get(id)?.name ?? id} × ${n}${mark(id)}${inside(id)}`).join("\n")) : tr("你身上沒有物品。"))
+    + tr("\n  錢：{0}", formatMoney(m.money)), "box");
 }
 
 function questView(): void {
   const log = me().martial!.quests;
   const q = log?.active ? C.quests.get(log.active.id) : undefined;
   const done = Object.entries(log?.done ?? {}).map(([id, n]) => `${C.quests.get(id)?.name ?? id}${n > 1 ? ` ×${n}` : ""}`);
-  out((q ? `手上任務：「${q.name}」（${C.npcs.get(q.giver)?.name ?? ""}）\n  ${game.goalOf(q, log!.active!.progress)}`
-    : "你手上沒有任務。找人問問「任務」，例如：問王教頭任務。")
-    + (done.length ? `\n做過：${done.join("、")}` : ""), "box");
+  out((q ? tr("手上任務：「{0}」（{1}）\n  {2}", q.name, C.npcs.get(q.giver)?.name ?? "", game.goalOf(q, log!.active!.progress))
+    : tr("你手上沒有任務。找人問問「任務」，例如：問王教頭任務。"))
+    + (done.length ? tr("\n做過：{0}", done.join("、")) : ""), "box");
 }
 
 function identify(id: string): void {
   const it = C.items.get(id);
   if (!it) return;
-  if (!me().inventory[id] && !Object.keys(game.ground.get(`${me().x},${me().y}`) ?? {}).includes(id)) { out("你身邊沒有這樣東西。", "err"); return; }
+  if (!me().inventory[id] && !Object.keys(game.ground.get(`${me().x},${me().y}`) ?? {}).includes(id)) { out(tr("你身邊沒有這樣東西。"), "err"); return; }
   const lines = [`【${it.name}】`];
-  if (it.weapon) lines.push(`  兵器：配合${C.skills.find((s) => !s.basic && s.weapon === it.weapon!.kind)?.name ?? it.weapon.kind}使用，傷害 +${it.weapon.damage}`);
-  if (it.armor) lines.push(`  護甲：受傷減 ${it.armor}`);
+  if (it.weapon) lines.push(tr("  兵器：配合{0}使用，傷害 +{1}", C.skills.find((s) => !s.basic && s.weapon === it.weapon!.kind)?.name ?? it.weapon.kind, it.weapon.damage));
+  if (it.armor) lines.push(tr("  護甲：受傷減 {0}", it.armor));
   const f = it.food;
   if (f) {
-    const parts = [f.qi && `氣 +${f.qi}`, f.jing && `精 +${f.jing}`, f.heal && `醫傷 ${f.heal}`, f.cure && `解${C.conditions.get(f.cure)?.name ?? f.cure}`,
-      f.condition && `會${C.conditions.get(f.condition.id)?.name ?? f.condition.id}`,
-      f.meal && C.meals.get(f.meal) && `飽食加成「${C.meals.get(f.meal)!.name}」`].filter(Boolean);
-    lines.push(`  食用：${parts.join("、")}`);
+    const parts = [f.qi && tr("氣 +{0}", f.qi), f.jing && tr("精 +{0}", f.jing), f.heal && tr("醫傷 {0}", f.heal), f.cure && tr("解{0}", C.conditions.get(f.cure)?.name ?? f.cure),
+      f.condition && tr("會{0}", C.conditions.get(f.condition.id)?.name ?? f.condition.id),
+      f.meal && C.meals.get(f.meal) && tr("飽食加成「{0}」", C.meals.get(f.meal)!.name)].filter(Boolean);
+    lines.push(tr("  食用：{0}", parts.join("、")));
   }
-  if (it.book) lines.push(`  書：讀了可以把${C.skills.get(it.book.skill)?.name}練到 ${it.book.max} 級（讀書識字要 ${it.book.literate} 級）`);
-  if (it.container) lines.push(`  可以裝 ${it.container} 件東西`);
-  if (it.liquid) lines.push(`  可以裝 ${it.liquid} 啖水或者酒`);
-  if (it.key) lines.push("  可以開鎖和鎖門");
-  if (it.places) lines.push(`  可以放在地上建造（${C.tiles.get(it.places)?.name ?? it.places}）`);
-  lines.push(`  價值：${it.price ? formatMoney(it.price) : "不值錢"}`);
+  if (it.book) lines.push(tr("  書：讀了可以把{0}練到 {1} 級（讀書識字要 {2} 級）", C.skills.get(it.book.skill)?.name, it.book.max, it.book.literate));
+  if (it.container) lines.push(tr("  可以裝 {0} 件東西", it.container));
+  if (it.liquid) lines.push(tr("  可以裝 {0} 啖水或者酒", it.liquid));
+  if (it.key) lines.push(tr("  可以開鎖和鎖門"));
+  if (it.places) lines.push(tr("  可以放在地上建造（{0}）", C.tiles.get(it.places)?.name ?? it.places));
+  lines.push(tr("  價值：{0}", it.price ? formatMoney(it.price) : tr("不值錢")));
   out(lines.join("\n"), "box");
 }
 
 function boardView(id?: number): void {
-  if (!game.world.placeAt(me().x, me().y)?.text?.board) { out("這裡沒有告示板。", "err"); return; }
-  if (!game.board.length) { out("告示板上什麼都沒有。打 post <標題> <內容> 貼一張。", "sys"); return; }
+  if (!game.world.placeAt(me().x, me().y)?.text?.board) { out(tr("這裡沒有告示板。"), "err"); return; }
+  if (!game.board.length) { out(tr("告示板上什麼都沒有。打 post <標題> <內容> 貼一張。"), "sys"); return; }
   if (id !== undefined) {
     const n = game.board.find((x) => x.id === id);
-    out(n ? `【第 ${n.id} 號】${n.title}　（${n.author}，${formatClock(n.time)}）\n${n.text}` : "沒有這張告示。", n ? "box" : "err");
+    out(n ? tr("【第 {0} 號】{1}　（{2}，{3}）\n{4}", n.id, n.title, n.author, formatClock(n.time), n.text) : tr("沒有這張告示。"), n ? "box" : "err");
     return;
   }
-  out(`告示板：\n${game.board.slice(-15).map((n) => `  ${String(n.id).padStart(3)}. ${n.title}（${n.author}）`).join("\n")}\n（read <號碼> 看內容）`, "box");
+  out(tr("告示板：\n{0}\n（read <號碼> 看內容）", game.board.slice(-15).map((n) => `  ${String(n.id).padStart(3)}. ${n.title}（${n.author}）`).join("\n")), "box");
 }
 
 function fingerView(name: string): void {
   const o = [...game.players.values()].find((x) => x.character && (x.name === name || x.id === name));
-  if (!o?.character || !o.martial) { out("沒有這個玩家。", "err"); return; }
+  if (!o?.character || !o.martial) { out(tr("沒有這個玩家。"), "err"); return; }
   const m = o.martial;
   const master = m.master ? C.npcs.get(m.master) : undefined;
-  out(`${o.nick ? `「${o.nick}」` : ""}${o.name}　【${rankOf(m.exp)}】${master ? `　${master.master?.family ?? ""}（師父：${master.name}）` : ""}`
-    + `${o.clan ? `\n  幫派：${o.clan}${game.clans.get(o.clan)?.leader === o.id ? "（幫主）" : ""}` : ""}`
-    + `${o.praise?.length ? `\n  得到 ${o.praise.length} 人稱讚` : ""}${o.character.desc ? `\n  ${o.character.desc}` : ""}`, "box");
+  out(tr("{0}{1}　【{2}】{3}", o.nick ? `「${o.nick}」` : "", o.name, rankOf(m.exp), master ? tr("　{0}（師父：{1}）", master.master?.family ?? "", master.name) : "")
+    + tr("{0}", o.clan ? tr("\n  幫派：{0}{1}", o.clan, game.clans.get(o.clan)?.leader === o.id ? tr("（幫主）") : "") : "")
+    + tr("{0}{1}", o.praise?.length ? tr("\n  得到 {0} 人稱讚", o.praise.length) : "", o.character.desc ? `\n  ${o.character.desc}` : ""), "box");
 }
 
 function clanView(): void {
   const mine = me().clan ? game.clans.get(me().clan!) : undefined;
   const all = [...game.clans.values()];
   const name = (id: string) => game.players.get(id)?.name ?? id;
-  out((mine ? `你的幫派：「${mine.name}」　幫主：${name(mine.leader)}\n  幫眾：${mine.members.map(name).join("、")}\n` : "你未有幫派。（clan create <名> 開幫，要五十兩）\n")
-    + (all.length ? `江湖上的幫派：${all.map((c) => `「${c.name}」(${c.members.length}人)`).join("、")}` : "江湖上還沒有人開幫。"), "box");
+  out((mine ? tr("你的幫派：「{0}」　幫主：{1}\n  幫眾：{2}\n", mine.name, name(mine.leader), mine.members.map(name).join("、")) : tr("你未有幫派。（clan create <名> 開幫，要五十兩）\n"))
+    + (all.length ? tr("江湖上的幫派：{0}", all.map((c) => tr("「{0}」({1}人)", c.name, c.members.length)).join("、")) : tr("江湖上還沒有人開幫。")), "box");
 }
 
 let gainBase: { exp: number; pot: number; skills: Record<string, number> } | null = null;
@@ -281,16 +282,17 @@ function gainView(): void {
   const m = me().martial!;
   const now = { exp: m.exp, pot: m.pot, skills: Object.fromEntries(Object.entries(m.skills).map(([id, s]) => [id, s.lv * 10000 + s.pts])) };
   if (gainBase) {
-    const lines = [`經驗：${now.exp - gainBase.exp >= 0 ? "+" : ""}${now.exp - gainBase.exp}`, `潛能：${now.pot - gainBase.pot >= 0 ? "+" : ""}${now.pot - gainBase.pot}`];
+    const sign = (n: number) => `${n >= 0 ? "+" : ""}${n}`;
+    const lines = [tr("經驗：{0}", sign(now.exp - gainBase.exp)), tr("潛能：{0}", sign(now.pot - gainBase.pot))];
     for (const [id, v] of Object.entries(now.skills)) {
       const was = gainBase.skills[id] ?? 0;
       if (v !== was) {
         const lv = Math.floor(v / 10000) - Math.floor(was / 10000);
-        lines.push(`${skillName(id)}：${lv ? `+${lv} 級` : "有進步"}`);
+        lines.push(tr("{0}：{1}", skillName(id), lv ? tr("+{0} 級", lv) : tr("有進步")));
       }
     }
-    out(`由上次 gain 到而家：\n  ${lines.join("\n  ")}`, "box");
-  } else out("開始記錄你的進度，過一陣子再打 gain 看看。", "sys");
+    out(tr("由上次 gain 到而家：\n  {0}", lines.join("\n  ")), "box");
+  } else out(tr("開始記錄你的進度，過一陣子再打 gain 看看。"), "sys");
   gainBase = now;
 }
 
@@ -298,32 +300,32 @@ function gainView(): void {
 function helpView(topic?: string): void {
   if (topic) {
     const t = helpTopic(topic.trim());
-    if (!t) { out(`沒有「${topic}」這一頁。說明有：${HELP_TOPICS.map((x) => x.title).join("、")}`, "err"); return; }
-    const page = out(`【${t.title}】\n${t.lines.map((l) => `• ${l}`).join("\n")}`, "box");
+    if (!t) { out(tr("沒有「{0}」這一頁。說明有：{1}", topic, HELP_TOPICS.map((x) => tr(x.title)).join("、")), "err"); return; }
+    const page = out(`【${tr(t.title)}】\n${t.lines.map((l) => `• ${tr(l)}`).join("\n")}`, "box");
     logEl.scrollTop = page.offsetTop - logEl.offsetTop - 8; // a long page is read from its title down
     return;
   }
-  out(`說明分成幾頁，按下面的按鈕或打 help <頁名> 看：\n${HELP_TOPICS.map((x) => x.title).join("、")}\n（例如 help 武功）`, "box");
-  setChips([...HELP_TOPICS.map((t) => ({ label: t.title, onTap: () => helpView(t.id) })), back]);
+  out(tr("說明分成幾頁，按下面的按鈕或打 help <頁名> 看：\n{0}\n（例如 help 武功）", HELP_TOPICS.map((x) => tr(x.title)).join("、")), "box");
+  setChips([...HELP_TOPICS.map((t) => ({ label: tr(t.title), onTap: () => helpView(t.id) })), back]);
   stayChips = true;
 }
 
 function shopList(): void {
   const here = game.npcsAt(me().x, me().y).filter((n) => n.def.sells?.length || n.def.buys || n.def.bank);
-  if (!here.length) { out("這裡沒有人做買賣。", "err"); return; }
+  if (!here.length) { out(tr("這裡沒有人做買賣。"), "err"); return; }
   const lines: string[] = [];
   for (const n of here) {
     if (n.def.sells?.length) {
-      lines.push(`${n.def.name}賣：`);
+      lines.push(tr("{0}賣：", n.def.name));
       for (const id of n.def.sells) { const it = C.items.get(id); if (it) lines.push(`  ${it.name.padEnd(4, "　")} ${formatMoney(it.price ?? 0)}`); }
     }
     const stock = Object.entries(game.stock.get(n.s.id) ?? {});
     if (stock.length) {
-      lines.push(`${n.def.name}收當後、現在放售的：`);
+      lines.push(tr("{0}收當後、現在放售的：", n.def.name));
       for (const [id, k] of stock) { const it = C.items.get(id); if (it) lines.push(`  ${it.name.padEnd(4, "　")} ${formatMoney(it.price ?? 0)}　× ${k}`); }
     }
-    if (n.def.buys) lines.push(`${n.def.name}收貨，${n.def.pawn ? "用六成價" : "用半價"}。`);
-    if (n.def.bank) lines.push(`${n.def.name}替人存錢：deposit / withdraw。你存了${formatMoney(me().martial!.bank)}。`);
+    if (n.def.buys) lines.push(tr("{0}收貨，{1}。", n.def.name, n.def.pawn ? tr("用六成價") : tr("用半價")));
+    if (n.def.bank) lines.push(tr("{0}替人存錢：deposit / withdraw。你存了{1}。", n.def.name, formatMoney(me().martial!.bank)));
   }
   out(lines.join("\n"), "box");
 }
@@ -336,26 +338,26 @@ function score(): void {
   const rows: string[] = [];
   for (let i = 0; i < ATTRS.length; i += 2) {
     const [a, b] = [ATTRS[i], ATTRS[i + 1]];
-    rows.push(`  ${a[1]}：${String(c.attrs[a[0]]).padStart(2)}    ${b[1]}：${String(c.attrs[b[0]]).padStart(2)}`);
+    rows.push(`  ${tr(a[1])}：${String(c.attrs[a[0]]).padStart(2)}    ${tr(b[1])}：${String(c.attrs[b[0]]).padStart(2)}`);
   }
   const master = m.master ? C.npcs.get(m.master) : undefined;
-  out(`【${rankOf(m.exp)}】${c.name}　${race}　${gender}${master ? `　${master.master?.family ?? ""}（師父：${master.name}）` : ""}\n${rows.join("\n")}\n`
-    + (c.traits?.length ? `  特質：${traitNames(c.traits)}\n` : c.traits ? "" : "  特質：未決定（第一次 describe 時決定）\n")
-    + `  經驗：${m.exp}　　潛能：${m.pot}\n  身上：${formatMoney(m.money)}　　錢莊：${formatMoney(m.bank)}`, "box");
+  out(tr("【{0}】{1}　{2}　{3}{4}\n{5}\n", rankOf(m.exp), c.name, race, gender, master ? tr("　{0}（師父：{1}）", master.master?.family ?? "", master.name) : "", rows.join("\n"))
+    + (c.traits?.length ? tr("  特質：{0}\n", traitNames(c.traits)) : c.traits ? "" : tr("  特質：未決定（第一次 describe 時決定）\n"))
+    + tr("  經驗：{0}　　潛能：{1}\n  身上：{2}　　錢莊：{3}", m.exp, m.pot, formatMoney(m.money), formatMoney(m.bank)), "box");
 }
 
 function skillsView(target?: string): void {
   if (target) {
     const n = game.findNpc(me(), target);
-    if (!n) { out("這裡沒有這個人。", "err"); return; }
+    if (!n) { out(tr("這裡沒有這個人。"), "err"); return; }
     const list = Object.entries(n.def.skills ?? {}).filter(([id]) => n.def.master || (n.def.teachesAnyone && isBasic(id)) || n.def.teaches?.includes(id));
-    if (!list.length) { out(`${n.def.name}不教人武功。`, "sys"); return; }
-    out(`${n.def.name}教得：\n${list.map(([id, lv]) => `  ${skillName(id).padEnd(5, "　")}（最高 ${lv} 級）`).join("\n")}`
-      + (n.def.master ? `\n（要先拜師：apprentice ${n.def.name}）` : ""), "box");
+    if (!list.length) { out(tr("{0}不教人武功。", n.def.name), "sys"); return; }
+    out(tr("{0}教得：\n{1}", n.def.name, list.map(([id, lv]) => tr("  {0}（最高 {1} 級）", skillName(id).padEnd(5, "　"), lv)).join("\n"))
+      + (n.def.master ? tr("\n（要先拜師：apprentice {0}）", n.def.name) : ""), "box");
     return;
   }
   const m = me().martial!;
-  const line = ([id, s]: [string, { lv: number; pts: number }]) => `  ${skillName(id).padEnd(5, "　")} ${String(s.lv).padStart(3)} 級　（${s.pts}/${pointsFor(s.lv)}）`;
+  const line = ([id, s]: [string, { lv: number; pts: number }]) => tr("  {0} {1} 級　（{2}/{3}）", skillName(id).padEnd(5, "　"), String(s.lv).padStart(3), s.pts, pointsFor(s.lv));
   const known = Object.entries(m.skills).filter(([, s]) => s.lv > 0 || s.pts > 0)
     .sort(([a], [b]) => Number(isBasic(b)) - Number(isBasic(a)));
   const rows = known.filter(([id]) => !C.skills.get(id)?.art).map(line);
@@ -364,25 +366,25 @@ function skillsView(target?: string): void {
   const families = [...new Set(arts.map(([id]) => C.skills.get(id)?.basic?.[0] ?? id))];
   const crafts = families.flatMap((b) => [
     ...arts.filter(([id]) => id === b).map(line),
-    ...arts.filter(([id]) => C.skills.get(id)?.basic?.[0] === b).map((e) => `${line(e)}（有效 ${artLevel(m, e[0])}）`),
+    ...arts.filter(([id]) => C.skills.get(id)?.basic?.[0] === b).map((e) => tr("{0}（有效 {1}）", line(e), artLevel(m, e[0]))),
   ]);
-  const en = basicSkills().filter((b) => m.enabled[b]).map((b) => `  ${skillName(b)} → ${skillName(m.enabled[b])}（有效 ${effLevel(m, b)} 級）`);
-  out((rows.length ? `你會的武功：\n${rows.join("\n")}` : "你什麼武功都還沒學過。去武館找王教頭吧。")
-    + (en.length ? `\n激發中：\n${en.join("\n")}` : "")
-    + (crafts.length ? `\n你會的技藝：\n${crafts.join("\n")}` : ""), "box");
+  const en = basicSkills().filter((b) => m.enabled[b]).map((b) => tr("  {0} → {1}（有效 {2} 級）", skillName(b), skillName(m.enabled[b]), effLevel(m, b)));
+  out((rows.length ? tr("你會的武功：\n{0}", rows.join("\n")) : tr("你什麼武功都還沒學過。去武館找王教頭吧。"))
+    + (en.length ? tr("\n激發中：\n{0}", en.join("\n")) : "")
+    + (crafts.length ? tr("\n你會的技藝：\n{0}", crafts.join("\n")) : ""), "box");
 }
 
 function poolLine(label: string, p: Pool): string {
-  return `  ${label}：${String(p.cur).padStart(4)} / ${String(p.eff).padStart(4)}${p.eff < p.max ? `（受傷，上限 ${p.max}）` : ""}`;
+  return tr("  {0}：{1} / {2}{3}", label, String(p.cur).padStart(4), String(p.eff).padStart(4), p.eff < p.max ? tr("（受傷，上限 {0}）", p.max) : "");
 }
 
 function hp(): void {
   const m = me().martial!;
-  out(`${poolLine("精", m.jing)}\n${poolLine("氣", m.qi)}\n${poolLine("神", m.shen)}\n`
-    + `  內力：${String(m.neili).padStart(4)} / ${String(m.maxNeili).padStart(4)}${m.jiali ? `　（加力 ${m.jiali}）` : ""}\n`
-    + `  你現在看起來${healthWord(m.qi)}。`
-    + (m.conditions && Object.keys(m.conditions).length ? `\n  狀況：${Object.keys(m.conditions).map((id) => C.conditions.get(id)?.name ?? id).join("、")}` : "")
-    + (m.meal && C.meals.get(m.meal.id) ? `\n  飽食：${C.meals.get(m.meal.id)!.name}（還有約 ${Math.max(1, Math.round(m.meal.left * TICK_MS / 60000))} 分鐘）` : ""), "box");
+  out(tr("{0}\n{1}\n{2}\n", poolLine(tr("精"), m.jing), poolLine(tr("氣"), m.qi), poolLine(tr("神"), m.shen))
+    + tr("  內力：{0} / {1}{2}\n", String(m.neili).padStart(4), String(m.maxNeili).padStart(4), m.jiali ? tr("　（加力 {0}）", m.jiali) : "")
+    + tr("  你現在看起來{0}。", healthWord(m.qi))
+    + (m.conditions && Object.keys(m.conditions).length ? tr("\n  狀況：{0}", Object.keys(m.conditions).map((id) => C.conditions.get(id)?.name ?? id).join("、")) : "")
+    + (m.meal && C.meals.get(m.meal.id) ? tr("\n  飽食：{0}（還有約 {1} 分鐘）", C.meals.get(m.meal.id)!.name, Math.max(1, Math.round(m.meal.left * TICK_MS / 60000))) : ""), "box");
 }
 
 // what this screen tunes out: channels switched off, players ignored (kept in this browser)
@@ -410,34 +412,34 @@ function showEvents(events: GameEvent[] | undefined): void {
 
 function tune(channel?: string): void {
   if (!channel) {
-    out(Object.entries(CHANNEL_NAMES).map(([id, n]) => `  ${id}（${n}）：${tunedOff.has(id) ? "關閉" : "開啟"}`).join("\n"), "box");
+    out(Object.entries(CHANNEL_NAMES).map(([id, n]) => tr("  {0}（{1}）：{2}", id, tr(n), tunedOff.has(id) ? tr("關閉") : tr("開啟"))).join("\n"), "box");
     return;
   }
-  const id = Object.entries(CHANNEL_NAMES).find(([k, n]) => k === channel || n === channel)?.[0];
-  if (!id) { out("沒有這個頻道。", "err"); return; }
+  const id = Object.entries(CHANNEL_NAMES).find(([k, n]) => k === channel || n === channel || tr(n) === channel)?.[0];
+  if (!id) { out(tr("沒有這個頻道。"), "err"); return; }
   if (tunedOff.has(id)) tunedOff.delete(id); else tunedOff.add(id);
   writeList(TUNE_KEY, [...tunedOff]);
-  out(`${CHANNEL_NAMES[id]}頻道${tunedOff.has(id) ? "已關閉" : "已開啟"}。`, "sys");
+  out(tr("{0}頻道{1}。", tr(CHANNEL_NAMES[id]), tunedOff.has(id) ? tr("已關閉") : tr("已開啟")), "sys");
 }
 
 function ignore(name?: string): void {
   if (!name) {
     const names = [...ignored].map((id) => game.players.get(id)?.name ?? id);
-    out(names.length ? `你不聽這些人說話：${names.join("、")}` : "你沒有屏蔽任何人。", "sys");
+    out(names.length ? tr("你不聽這些人說話：{0}", names.join("、")) : tr("你沒有屏蔽任何人。"), "sys");
     return;
   }
   const o = [...game.players.values()].find((x) => x.name === name || x.id === name);
-  if (!o || o.id === ME) { out("沒有這個玩家。", "err"); return; }
+  if (!o || o.id === ME) { out(tr("沒有這個玩家。"), "err"); return; }
   if (ignored.has(o.id)) ignored.delete(o.id); else ignored.add(o.id);
   writeList(IGNORE_KEY, [...ignored]);
-  out(ignored.has(o.id) ? `你不再聽${o.name}說話。` : `你重新聽${o.name}說話。`, "sys");
+  out(ignored.has(o.id) ? tr("你不再聽{0}說話。", o.name) : tr("你重新聽{0}說話。", o.name), "sys");
 }
 
 function recipes(): void {
   const inv = me().inventory;
-  out("合成配方：\n" + C.recipes.list().map((r) => {
-    const need = Object.entries(r.inputs).map(([i, n]) => `${C.items.get(i)?.name}×${n}（有${inv[i] ?? 0}）`).join(" + ");
-    const skill = r.skill && r.level ? `　〔${skillName(r.skill)} ${r.level} 級，你有 ${artLevel(me().martial!, r.skill)}〕` : "";
+  out(tr("合成配方：\n") + C.recipes.list().map((r) => {
+    const need = Object.entries(r.inputs).map(([i, n]) => tr("{0}×{1}（有{2}）", C.items.get(i)?.name, n, inv[i] ?? 0)).join(" + ");
+    const skill = r.skill && r.level ? tr("　〔{0} {1} 級，你有 {2}〕", skillName(r.skill), r.level, artLevel(me().martial!, r.skill)) : "";
     return `  ${C.items.get(r.output.item)?.name}×${r.output.count}　←　${need}${skill}`;
   }).join("\n"), "box");
 }
@@ -480,18 +482,18 @@ function onEvent(e: SessionEvent): void {
       stopRepeat();
       updateStatus();
       if (wizard) { out(e.message, "err"); startWizard(); return; }
-      out(e.message === "做不到。" ? "那邊過不去。" : e.message, "err");
+      out(e.message === tr("做不到。") ? tr("那邊過不去。") : e.message, "err");
       break;
     case "said": {
       const p = game?.players.get(ME);
       if (p && Math.max(Math.abs(p.x - e.x), Math.abs(p.y - e.y)) > 4) return;
-      out(e.chat === "say" ? `${e.from}說：「${e.text}」` : `${e.from}${e.text}`, "say");
-      if (e.chat === "say") chatOut(`${e.from}說：「${e.text}」`, "say");
+      out(e.chat === "say" ? tr("{0}說：「{1}」", e.from, e.text) : `${e.from}${e.text}`, "say");
+      if (e.chat === "say") chatOut(tr("{0}說：「{1}」", e.from, e.text), "say");
       break;
     }
     case "notice": out(e.text, "sys"); break;
-    case "verdict": out(e.ok ? "評定通過！" : `評定不通過：${e.reason ?? ""}`, e.ok ? "good" : "err"); if (!e.ok) guestReady(); break;
-    case "closed": backHome("和房主的連線斷了，返回你自己的世界。"); break;
+    case "verdict": out(e.ok ? tr("評定通過！") : tr("評定不通過：{0}", e.reason ?? ""), e.ok ? "good" : "err"); if (!e.ok) guestReady(); break;
+    case "closed": backHome(tr("和房主的連線斷了，返回你自己的世界。")); break;
   }
 }
 
@@ -501,8 +503,8 @@ function othersMoved(a: Action): void {
   if (!o?.character || !p) return;
   const d = DIRS[a.dir];
   const near = (x: number, y: number) => Math.abs(x - p.x) <= 1 && Math.abs(y - p.y) <= 1;
-  if (near(o.x, o.y) && !near(o.x - d.dx, o.y - d.dy)) out(`${o.character.name}走了過來。`, "say");
-  else if (!near(o.x, o.y) && near(o.x - d.dx, o.y - d.dy)) out(`${o.character.name}向${d.zh}面離開。`, "say");
+  if (near(o.x, o.y) && !near(o.x - d.dx, o.y - d.dy)) out(tr("{0}走了過來。", o.character.name), "say");
+  else if (!near(o.x, o.y) && near(o.x - d.dx, o.y - d.dy)) out(tr("{0}往{1}邊離開了。", o.character.name, tr(d.zh)), "say");
 }
 
 // ---------- words the player taught, and their own short commands (kept in this browser) ----------
@@ -527,19 +529,19 @@ function alias(rest: string): void {
   if (!name) {
     const words = Object.entries(readMap(WORDS_KEY)).map(([w, v]) => `  ${w} → ${C.verbs.get(v)?.words.find((x) => !/^[\x00-\x7f]+$/.test(x)) ?? v}`);
     const ms = Object.entries(macros).map(([k, v]) => `  ${k} → ${v}`);
-    out(words.length || ms.length ? `你教過的字：\n${words.join("\n") || "  （沒有）"}\n你的快捷指令：\n${ms.join("\n") || "  （沒有）"}` : "你未教過我任何字。例如：alias 揍 打，或者 alias kk 殺野狗", "box");
+    out(words.length || ms.length ? tr("你教過的字：\n{0}\n你的快捷指令：\n{1}", words.join("\n") || tr("  （沒有）"), ms.join("\n") || tr("  （沒有）")) : tr("你未教過我任何字。例如：alias 揍 打，或者 alias kk 殺野狗"), "box");
     return;
   }
-  if (!body) { out("用法：alias <新字> <指令>，例如 alias 揍 打；alias kk 殺野狗", "err"); return; }
+  if (!body) { out(tr("用法：alias <新字> <指令>，例如 alias 揍 打；alias kk 殺野狗"), "err"); return; }
   const verb = more.length === 1 ? verbOf(body) : null;
   if (verb) {
-    if (learn(name, verb)) out(`記住了：「${name}」就是「${body}」。`, "good");
-    else out(`「${name}」已經有其他意思，或者不可以用。`, "err");
+    if (learn(name, verb)) out(tr("記住了：「{0}」就是「{1}」。", name, body), "good");
+    else out(tr("「{0}」已經有其他意思，或者不可以用。", name), "err");
     return;
   }
   macros = { ...macros, [name]: body };
   writeMap(MACROS_KEY, macros);
-  out(`記住了：打「${name}」就等於打「${body}」。`, "good");
+  out(tr("記住了：打「{0}」就等於打「{1}」。", name, body), "good");
 }
 
 function unalias(name: string): void {
@@ -550,12 +552,12 @@ function unalias(name: string): void {
     if (rec) C.verbs.add({ ...rec, words: rec.words.filter((x) => x !== w) });
     delete words[w];
     writeMap(WORDS_KEY, words);
-    out(`不再記住「${w}」。`, "sys");
+    out(tr("不再記住「{0}」。", w), "sys");
   } else if (macros[w]) {
     delete macros[w];
     writeMap(MACROS_KEY, macros);
-    out(`刪除了快捷指令「${w}」。`, "sys");
-  } else out(`你沒有教過「${w}」。`, "err");
+    out(tr("刪除了快捷指令「{0}」。", w), "sys");
+  } else out(tr("你沒有教過「{0}」。", w), "err");
 }
 
 /** Names that may start a command's target here: NPC names, titles, English ids, other players. */
@@ -575,7 +577,7 @@ function guessChips(word: string, options: Guess[]): void {
     ...options.map((o) => ({
       label: o.label,
       onTap: () => {
-        if (word && learn(word, o.verb)) out(`記住了：以後「${word}」就是「${o.label.slice(0, 1)}」。`, "good");
+        if (word && learn(word, o.verb)) out(tr("記住了：以後「{0}」就是「{1}」。", word, o.label.slice(0, 1)), "good");
         run(o.line);
       },
     })),
@@ -595,7 +597,7 @@ function aiContext(): string {
   const v = describeRoom(game.world, p.x, p.y, game.scenes.get(key(p.x, p.y)));
   const people = game.npcsAt(p.x, p.y).map((n) => `${n.def.title ? n.def.title : ""}${n.def.name}`).join("、");
   const items = Object.keys(p.inventory).map((id) => C.items.get(id)?.name ?? id).join("、");
-  return `地點：${v.title}\n這裡的人：${people || "沒有"}\n身上物品：${items || "沒有"}`;
+  return tr("地點：{0}\n這裡的人：{1}\n身上物品：{2}", v.title, people || tr("沒有"), items || tr("沒有"));
 }
 
 /** Every command that makes sense here and now, as full lines: the AI only picks one of these. */
@@ -640,10 +642,10 @@ async function refreshAiRow(): Promise<void> {
   if (row.hidden) return;
   const btn = $("aiBtn");
   btn.setAttribute("aria-pressed", String(aiOn));
-  btn.textContent = aiOn ? "開" : "關";
-  $("aiStatus").textContent = aiOn && aiReady() ? "已開啟：我看不懂你打的內容時，會用這台裝置裡的 Chrome AI 自動轉成指令。"
-    : state === "available" ? "這台裝置的 Chrome 有內建 AI，可以幫你把自由的說法轉成指令（不用上網、免費）。"
-      : "這台裝置的 Chrome 有內建 AI，第一次開啟要下載模型（數 GB，請用 Wi-Fi）。";
+  btn.textContent = aiOn ? tr("開") : tr("關");
+  $("aiStatus").textContent = aiOn && aiReady() ? tr("已開啟：我看不懂你打的內容時，會用這台裝置裡的 Chrome AI 自動轉成指令。")
+    : state === "available" ? tr("這台裝置的 Chrome 有內建 AI，可以幫你把自由的說法轉成指令（不用上網、免費）。")
+      : tr("這台裝置的 Chrome 有內建 AI，第一次開啟要下載模型（數 GB，請用 Wi-Fi）。");
 }
 
 async function toggleAi(): Promise<void> {
@@ -651,9 +653,9 @@ async function toggleAi(): Promise<void> {
     aiOn = false;
     aiStop();
   } else {
-    $("aiStatus").textContent = "正在準備 AI……";
-    aiOn = await aiStart((share) => { $("aiStatus").textContent = `正在下載 AI 模型……${Math.round(share * 100)}%`; });
-    if (!aiOn) out("無法開啟 Chrome AI，可能裝置效能不足或模型還沒下載好，請稍後再試。", "err");
+    $("aiStatus").textContent = tr("正在準備 AI……");
+    aiOn = await aiStart((share) => { $("aiStatus").textContent = tr("正在下載 AI 模型……{0}%", Math.round(share * 100)); });
+    if (!aiOn) out(tr("無法開啟 Chrome AI，可能裝置效能不足或模型還沒下載好，請稍後再試。"), "err");
   }
   try { localStorage.setItem(AI_KEY, aiOn ? "1" : "0"); } catch { /* ignore */ }
   void refreshAiRow();
@@ -662,11 +664,11 @@ async function toggleAi(): Promise<void> {
 /** The parser did not understand: ask the AI (if on), else show guesses. */
 function notUnderstood(input: string, message: string, word: string, options: Guess[]): void {
   if (!(aiOn && aiReady())) { out(message, "err"); guessChips(word, options); return; }
-  out("（AI 正在幫你想……）", "sys");
+  out(tr("（AI 正在幫你想……）"), "sys");
   void aiTranslate(input, aiContext(), aiChoices(input)).then((cmd) => {
     const c = cmd ? parse(cmd, ME, pos(), { people: peopleHere() }) : null;
     if (cmd && c && c.kind !== "unknown" && c.kind !== "error") {
-      out(`AI 理解為：${cmd}`, "sys");
+      out(tr("AI 理解為：{0}", cmd), "sys");
       run(cmd, true);
     } else { out(message, "err"); guessChips(word, options); }
   });
@@ -730,7 +732,7 @@ function walkTo(x: number, y: number): void {
   stopRepeat();
   const p = me();
   const d = pathStep(p.x, p.y, x, y);
-  if (!d) { out(isWalkable(game.world.get(x, y)) ? "找不到路走過去。" : "那一格走不進去。", "err"); return; }
+  if (!d) { out(isWalkable(game.world.get(x, y)) ? tr("找不到路走過去。") : tr("那一格走不進去。"), "err"); return; }
   walkGoal = { x, y, left: WALK_MAX };
   drawMap();
   run(d, false, true);
@@ -761,7 +763,7 @@ function run(input: string, fromAi = false, again = false): void {
   if (!again && !fromAi) {
     stopRepeat();
     if (/^\s*(?:再|再嚟|再來|再做|again|!|！)\s*$/i.test(input)) {
-      if (!lastLine) { out("還沒有可以再做的指令。", "err"); return; }
+      if (!lastLine) { out(tr("還沒有可以再做的指令。"), "err"); return; }
       input = lastLine;
     }
     const r = splitRepeat(input);
@@ -770,7 +772,7 @@ function run(input: string, fromAi = false, again = false): void {
     const counted = (whole?.kind === "action" && ["times", "count", "amount"].some((k) => k in whole.action)) || COUNTED.has(leadVerb(input) ?? "");
     if (r && !counted && !/[;；]/.test(r.line)) {
       repeat = { line: r.line, left: r.n - 1 };
-      out(`（重複 ${r.n} 次：${r.line}，輸入其他指令就停止）`, "sys");
+      out(tr("（重複 {0} 次：{1}，輸入其他指令就停止）", r.n, r.line), "sys");
       run(r.line, false, true);
       return;
     }
@@ -825,7 +827,7 @@ function run(input: string, fromAi = false, again = false): void {
     case "ignore": ignore(c.target); break;
     case "reply": {
       const o = game.players.get(lastTeller);
-      if (!o) { out("最近沒有人找過你。", "err"); break; }
+      if (!o) { out(tr("最近沒有人找過你。"), "err"); break; }
       act({ type: "tell", player: ME, target: o.id, text: c.text });
       break;
     }
@@ -833,14 +835,14 @@ function run(input: string, fromAi = false, again = false): void {
       const t = game.findNpc(me(), c.target);
       const them = t ? game.fighter(t.s.id) : [...game.players.values()].find((o) => o.id !== ME && o.name === c.target && o.x === me().x && o.y === me().y);
       const f = them && "m" in them ? them : them ? game.fighter((them as { id: string }).id) : undefined;
-      if (!f) { out("這裡沒有這個人。", "err"); break; }
+      if (!f) { out(tr("這裡沒有這個人。"), "err"); break; }
       out(estimate(game.fighter(ME)!, f), "sys");
       break;
     }
-    case "time": out(`現在是${formatClock(game.time)}。${skyLine(game.time)}`, "sys"); break;
+    case "time": out(tr("現在是{0}。{1}", formatClock(game.time), skyLine(game.time)), "sys"); break;
     case "recipes": recipes(); break;
     case "socials":
-      out(`表情動作（可以加人名，例如 笑展昭、dunno 小二）：\n${C.socials.list().map((so) => `  ${so.words.find((w) => !/^[\x00-\x7f]+$/.test(w)) ?? so.id}（${so.words.filter((w) => /^[\x00-\x7f]+$/.test(w)).join("/") || so.id}）`).join("\n")}`, "box");
+      out(tr("表情動作（可以加人名，例如 笑展昭、dunno 小二）：\n{0}", C.socials.list().map((so) => `  ${so.words.find((w) => !/^[\x00-\x7f]+$/.test(w)) ?? so.id}（${so.words.filter((w) => /^[\x00-\x7f]+$/.test(w)).join("/") || so.id}）`).join("\n")), "box");
       break;
     case "help": helpView(c.topic); break;
     case "map": toggleMap(); break;
@@ -887,9 +889,9 @@ function setChips(list: Chip[]): void {
 }
 
 const cmd = (label: string, line: string, cls?: string): Chip => ({ label, cls, onTap: () => run(line) });
-const back: Chip = { label: "返回", cls: "back", onTap: () => showMain() };
+const back: Chip = { get label() { return tr("返回"); }, cls: "back", onTap: () => showMain() };
 const dirChips = (verb: string, extra = ""): Chip[] =>
-  (["n", "s", "e", "w"] as DirId[]).map((d) => cmd(`${DIRS[d].zh}`, `${verb} ${extra}${d}`.replace(/\s+/g, " "), "dir"));
+  (["n", "s", "e", "w"] as DirId[]).map((d) => cmd(tr(DIRS[d].zh), `${verb} ${extra}${d}`.replace(/\s+/g, " "), "dir"));
 
 function mainChips(): Chip[] {
   const p = game?.players.get(ME);
@@ -901,38 +903,38 @@ function mainChips(): Chip[] {
     if (m.fight.kill) {
       // a fight to the death cannot just be stopped: walk away (half the time it works)
       const exits = describeRoom(game.world, p.x, p.y, undefined).exits;
-      if (exits.length) now.push({ label: "逃走", cls: "fight", onTap: () => run(exits[0]) });
-    } else now.push({ label: "停手", cls: "fight", onTap: () => run("halt") });
-    if (m.neili >= 20) now.push({ label: "運氣", cls: "fight", onTap: () => run("exert") });
+      if (exits.length) now.push({ label: tr("逃走"), cls: "fight", onTap: () => run(exits[0]) });
+    } else now.push({ label: tr("停手"), cls: "fight", onTap: () => run("halt") });
+    if (m.neili >= 20) now.push({ label: tr("運氣"), cls: "fight", onTap: () => run("exert") });
     for (const pf of performsOf(m)) {
       if ((m.skills[pf.skill]?.lv ?? 0) >= pf.p.minLevel) now.push({ label: pf.p.name, cls: "fight", onTap: () => run(`perform ${pf.p.name}`) });
     }
   }
-  if (m.busy) now.push({ label: "停止", cls: "fight", onTap: () => run("halt") });
+  if (m.busy) now.push({ label: tr("停止"), cls: "fight", onTap: () => run("halt") });
   for (const n of game.npcsAt(p.x, p.y)) now.push({ label: n.def.name, cls: "person", onTap: () => npcChips(n.def) });
-  if (m.quests?.active) now.push(cmd("任務", "quest"));
-  if (Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) now.push(cmd("全部撿起", "get all"));
-  if (lastLine) now.push({ label: `↻ ${[...lastLine].slice(0, 6).join("")}`, onTap: () => run("再") });
+  if (m.quests?.active) now.push(cmd(tr("任務"), "quest"));
+  if (Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) now.push(cmd(tr("全部撿起"), "get all"));
+  if (lastLine) now.push({ label: `↻ ${[...lastLine].slice(0, 6).join("")}`, onTap: () => run(tr("再")) });
   return [
     ...now,
-    { label: "武功…", onTap: martialChips },
-    cmd("背包", "i"), cmd("狀態", "score"),
-    { label: "建造…", onTap: buildChips },
-    cmd("說明", "help"),
+    { label: tr("武功…"), onTap: martialChips },
+    cmd(tr("背包"), "i"), cmd(tr("狀態"), "score"),
+    { label: tr("建造…"), onTap: buildChips },
+    cmd(tr("說明"), "help"),
   ];
 }
 
 function digChips(): void {
-  const again = (d: DirId): Chip => ({ label: DIRS[d].zh, cls: "dir", onTap: () => { run(`dig ${d}`); digChips(); } });
-  setChips([...(["n", "s", "e", "w"] as DirId[]).map(again), { label: "返回", cls: "back", onTap: buildChips }]);
+  const again = (d: DirId): Chip => ({ label: tr(DIRS[d].zh), cls: "dir", onTap: () => { run(`dig ${d}`); digChips(); } });
+  setChips([...(["n", "s", "e", "w"] as DirId[]).map(again), { label: tr("返回"), cls: "back", onTap: buildChips }]);
 }
 function buildChips(): void {
-  out("建造：在野外挖方塊（樹、石、泥、沙、礦），拿去合成木板、工具、門，再放在地上蓋房子。鎮上不能挖也不能蓋。\n挖：選方向，每按一下挖一次；放：選方塊再選方向；合成：看身上材料和手藝夠做什麼。\n手藝要學：木工找楊老闆，鍛造、石工找張鐵匠。詳情：help 建造", "sys");
+  out(tr("建造：在野外挖方塊（樹、石、泥、沙、礦），拿去合成木板、工具、門，再放在地上蓋房子。鎮上不能挖也不能蓋。\n挖：選方向，每按一下挖一次；放：選方塊再選方向；合成：看身上材料和手藝夠做什麼。\n手藝要學：木工找楊老闆，鍛造、石工找張鐵匠。詳情：help 建造"), "sys");
   setChips([
-    { label: "挖…", onTap: digChips },
-    { label: "放…", onTap: placeChips },
-    { label: "合成…", onTap: craftChips },
-    cmd("配方", "recipes"),
+    { label: tr("挖…"), onTap: digChips },
+    { label: tr("放…"), onTap: placeChips },
+    { label: tr("合成…"), onTap: craftChips },
+    cmd(tr("配方"), "recipes"),
     back,
   ]);
 }
@@ -940,25 +942,25 @@ function buildChips(): void {
 function martialChips(): void {
   const m = me().martial!;
   const keep = (line: string) => () => { run(line); martialChips(); };
-  const chips: Chip[] = [cmd("技能", "skills")];
-  for (const b of basicSkills()) if (m.enabled[b] && b !== "force") chips.push({ label: `練${skillName(m.enabled[b])}`, onTap: keep(`practice ${b} 10`) });
+  const chips: Chip[] = [cmd(tr("技能"), "skills")];
+  for (const b of basicSkills()) if (m.enabled[b] && b !== "force") chips.push({ label: tr("練{0}", skillName(m.enabled[b])), onTap: keep(`practice ${b} 10`) });
   if (effLevel(m, "force") >= 1) {
-    chips.push({ label: "打坐", onTap: keep(`dazuo ${Math.max(10, Math.floor(m.qi.cur / 2))}`) });
-    chips.push({ label: "吐納", onTap: keep(`tuna ${Math.max(10, Math.floor(m.jing.cur / 2))}`) });
+    chips.push({ label: tr("打坐"), onTap: keep(`dazuo ${Math.max(10, Math.floor(m.qi.cur / 2))}`) });
+    chips.push({ label: tr("吐納"), onTap: keep(`tuna ${Math.max(10, Math.floor(m.jing.cur / 2))}`) });
   }
   // enable choices: every special skill known that is not yet enabled where it fits
   for (const [id, s] of Object.entries(m.skills)) {
     if (C.skills.get(id)?.art) continue;
     for (const b of C.skills.get(id)?.basic ?? []) if (s.lv > 0 && m.enabled[b] !== id) chips.push({ label: `${skillName(id)}→${skillName(b)}`, onTap: keep(`enable ${b} ${id}`) });
   }
-  if (m.busy || m.fight) chips.push({ label: "停", onTap: keep("halt") });
-  if (m.neili >= 20) chips.push({ label: "運氣", onTap: keep("exert") });
+  if (m.busy || m.fight) chips.push({ label: tr("停"), onTap: keep("halt") });
+  if (m.neili >= 20) chips.push({ label: tr("運氣"), onTap: keep("exert") });
   for (const [id, n] of Object.entries(me().inventory)) {
     const it = C.items.get(id);
     if (!it || !n) continue;
-    if (it.weapon && m.wield !== id) chips.push({ label: `拎${it.name}`, onTap: keep(`wield ${it.name}`) });
-    if (it.armor && m.wear !== id) chips.push({ label: `穿${it.name}`, onTap: keep(`wear ${it.name}`) });
-    if (it.food) chips.push({ label: `吃${it.name}`, onTap: keep(`eat ${it.name}`) });
+    if (it.weapon && m.wield !== id) chips.push({ label: tr("拎{0}", it.name), onTap: keep(`wield ${it.name}`) });
+    if (it.armor && m.wear !== id) chips.push({ label: tr("穿{0}", it.name), onTap: keep(`wear ${it.name}`) });
+    if (it.food) chips.push({ label: tr("吃{0}", it.name), onTap: keep(`eat ${it.name}`) });
   }
   setChips([...chips, back]);
 }
@@ -968,35 +970,35 @@ function npcChips(n: NpcDef): void {
   const keep = (line: string) => () => { run(line); npcChips(n); };
   const teach: Chip[] = [];
   const mine = m.master === n.id;
-  if (n.master && !m.master) teach.push({ label: "拜師", cls: "primary", onTap: keep(`apprentice ${n.name}`) });
+  if (n.master && !m.master) teach.push({ label: tr("拜師"), cls: "primary", onTap: keep(`apprentice ${n.name}`) });
   if (mine || n.teachesAnyone) {
     for (const id of Object.keys(n.skills ?? {})) {
-      if (mine || isBasic(id)) teach.push({ label: `學${skillName(id)}`, onTap: keep(`learn ${n.name} ${id} 10`) });
+      if (mine || isBasic(id)) teach.push({ label: tr("學{0}", skillName(id)), onTap: keep(`learn ${n.name} ${id} 10`) });
     }
   }
   const trade: Chip[] = [];
-  for (const id of n.sells ?? []) { const it = C.items.get(id); if (it) trade.push({ label: `買${it.name}`, onTap: keep(`buy ${it.name}`) }); }
+  for (const id of n.sells ?? []) { const it = C.items.get(id); if (it) trade.push({ label: tr("買{0}", it.name), onTap: keep(`buy ${it.name}`) }); }
   if (n.buys) {
     for (const id of Object.keys(me().inventory)) {
       const it = C.items.get(id);
-      if (it?.price && it.price >= 2 && me().inventory[id] > 0) trade.push({ label: `賣${it.name}`, onTap: keep(`sell ${it.name} ${me().inventory[id]}`) });
+      if (it?.price && it.price >= 2 && me().inventory[id] > 0) trade.push({ label: tr("賣{0}", it.name), onTap: keep(`sell ${it.name} ${me().inventory[id]}`) });
     }
   }
-  if (n.bank) trade.push({ label: "全部存入", onTap: keep("deposit all") }, { label: "全部取出", onTap: keep("withdraw all") });
-  const fightChips: Chip[] = n.beast ? [cmd("殺", `kill ${n.name}`, "back")] : [cmd("比試", `fight ${n.name}`), cmd("殺", `kill ${n.name}`, "back")];
+  if (n.bank) trade.push({ label: tr("全部存入"), onTap: keep("deposit all") }, { label: tr("全部取出"), onTap: keep("withdraw all") });
+  const fightChips: Chip[] = n.beast ? [cmd(tr("殺"), `kill ${n.name}`, "back")] : [cmd(tr("比試"), `fight ${n.name}`), cmd(tr("殺"), `kill ${n.name}`, "back")];
   const quests: Chip[] = [];
   if (!n.beast && C.quests.find((q) => q.giver === n.id)) {
     const active = m.quests?.active ? C.quests.get(m.quests.active.id) : undefined;
-    if (active?.giver === n.id) quests.push({ label: "交差", cls: "primary", onTap: keep(`report ${n.name}`) });
-    else if (!active) quests.push({ label: "接任務", onTap: keep(`quest ${n.name}`) });
+    if (active?.giver === n.id) quests.push({ label: tr("交差"), cls: "primary", onTap: keep(`report ${n.name}`) });
+    else if (!active) quests.push({ label: tr("接任務"), onTap: keep(`quest ${n.name}`) });
   }
   setChips([
-    cmd("看", `look ${n.name}`),
+    cmd(tr("看"), `look ${n.name}`),
     ...quests,
     ...trade,
     ...teach,
     ...fightChips,
-    ...npcTopics(n).map((t) => ({ label: `問${t}`, onTap: () => { run(`ask ${n.name} about ${t}`); npcChips(n); } })),
+    ...npcTopics(n).map((t) => ({ label: tr("問{0}", t), onTap: () => { run(`ask ${n.name} about ${t}`); npcChips(n); } })),
     back,
   ]);
 }
@@ -1004,7 +1006,7 @@ function npcChips(n: NpcDef): void {
 function placeChips(): void {
   const inv = me().inventory;
   const items = Object.keys(inv).filter((id) => inv[id] > 0 && C.items.get(id)?.places);
-  if (!items.length) { out("你沒有可以放下的方塊。先挖些東西，或者合成木板。", "err"); return; }
+  if (!items.length) { out(tr("你沒有可以放下的方塊。先挖些東西，或者合成木板。"), "err"); return; }
   setChips([...items.map((id) => ({
     label: `${C.items.get(id)!.name}×${inv[id]}`,
     onTap: () => setChips([...dirChips("place", C.items.get(id)!.name + " "), back]),
@@ -1015,8 +1017,8 @@ function craftChips(): void {
   const inv = me().inventory;
   setChips([...C.recipes.list().map((r) => {
     const can = Object.entries(r.inputs).every(([i, n]) => (inv[i] ?? 0) >= n) && (!r.skill || !r.level || artLevel(me().martial!, r.skill) >= r.level);
-    return cmd(`${C.items.get(r.output.item)?.name ?? r.output.item}${can ? "" : "（不夠）"}`, `craft ${C.items.get(r.output.item)?.name ?? r.output.item}`, can ? "" : "back");
-  }), cmd("配方", "recipes"), back]);
+    return cmd(tr("{0}{1}", C.items.get(r.output.item)?.name ?? r.output.item, can ? "" : tr("（不夠）")), `craft ${C.items.get(r.output.item)?.name ?? r.output.item}`, can ? "" : "back");
+  }), cmd(tr("配方"), "recipes"), back]);
 }
 
 // ---------- character creation (ES2 style) ----------
@@ -1030,10 +1032,10 @@ function newRoll(): number {
 function startWizard(): void {
   wizard = { step: "name" };
   updateStatus();
-  out("你的意識慢慢清醒過來……在踏入這個世界之前，請先建立你的角色。", "sys");
-  out("你的顯示名稱：（最多 8 個字，輸入後按送出）", "title");
+  out(tr("你的意識慢慢清醒過來……在踏入這個世界之前，請先建立你的角色。"), "sys");
+  out(tr("你的顯示名稱：（最多 8 個字，輸入後按送出）"), "title");
   setChips([]);
-  cmdEl.placeholder = "輸入名稱";
+  cmdEl.placeholder = tr("輸入名稱");
   cmdEl.focus();
 }
 
@@ -1042,7 +1044,7 @@ function wizardInput(line: string): void {
   if (w.step === "name") {
     const err = checkName(line);
     if (err) { out(err, "err"); return; }
-    for (const p of game.players.values()) if (p.character?.name === line.trim()) { out("這個名字已經有人用了。", "err"); return; }
+    for (const p of game.players.values()) if (p.character?.name === line.trim()) { out(tr("這個名字已經有人用了。"), "err"); return; }
     w.name = line.trim();
     out(`> ${w.name}`, "echo");
     askRace();
@@ -1052,21 +1054,21 @@ function wizardInput(line: string): void {
     out(`> ${line}`, "echo");
     finishWizard(line.replace(/\\n/g, "\n"));
   } else {
-    out("請按下面的選項。", "sys");
+    out(tr("請按下面的選項。"), "sys");
   }
 }
 
 function askRace(): void {
   wizard!.step = "race";
-  out("選擇種族：", "title");
+  out(tr("選擇種族："), "title");
   for (const r of C.races.list()) out(`  ${r.name}：${r.hint}`, "sys");
-  cmdEl.placeholder = "按下面的按鈕選擇";
+  cmdEl.placeholder = tr("按下面的按鈕選擇");
   setChips(C.races.list().map((r) => ({ label: r.name, onTap: () => { wizard!.race = r.id; out(`> ${r.name}`, "echo"); askGender(); } })));
 }
 
 function askGender(): void {
   wizard!.step = "gender";
-  out("性別：（只影響外觀）", "title");
+  out(tr("性別：（只影響外觀）"), "title");
   setChips(C.genders.list().map((g) => ({ label: g.name, onTap: () => { wizard!.gender = g.id; out(`> ${g.name}`, "echo"); askRoll(); } })));
 }
 
@@ -1075,25 +1077,25 @@ function askRoll(): void {
   w.step = "roll";
   w.roll = newRoll();
   const a = rollAttributes(w.roll, w.race!);
-  out("天賦：", "title");
+  out(tr("天賦："), "title");
   const rows: string[] = [];
   for (let i = 0; i < ATTRS.length; i += 2) {
-    rows.push(`  ${ATTRS[i][1]}：${String(a[ATTRS[i][0]]).padStart(2)}    ${ATTRS[i + 1][1]}：${String(a[ATTRS[i + 1][0]]).padStart(2)}`);
+    rows.push(`  ${tr(ATTRS[i][1])}：${String(a[ATTRS[i][0]]).padStart(2)}    ${tr(ATTRS[i + 1][1])}：${String(a[ATTRS[i + 1][0]]).padStart(2)}`);
   }
   out(rows.join("\n"), "box");
   setChips([
-    { label: "接受", cls: "primary", onTap: () => { out("> 接受", "echo"); askDesc(); } },
-    { label: "重擲", onTap: () => { out("> 重擲", "echo"); askRoll(); } },
+    { label: tr("接受"), cls: "primary", onTap: () => { out(tr("> 接受"), "echo"); askDesc(); } },
+    { label: tr("重擲"), onTap: () => { out(tr("> 重擲"), "echo"); askRoll(); } },
   ]);
 }
 
 function askDesc(): void {
   wizard!.step = "desc";
-  out("寫一段外觀描述，讓別人 look 你時看到。", "title");
-  out(`描述會帶出你的特質（最多 ${TRAIT_MAX} 項，每項天賦 +1，以最先寫到的為準），例如：虎背熊腰、眼神機靈、身手輕盈、`
-    + "斯文讀書、性情沉穩、膽大豪氣、一身傷疤、帶點仙氣。特質只在第一次寫描述時決定；略過的話，就在之後第一次 describe 時決定。", "sys");
-  cmdEl.placeholder = "外觀描述（可略過）";
-  setChips([{ label: "略過", onTap: () => { out("> 略過", "echo"); finishWizard(""); } }]);
+  out(tr("寫一段外觀描述，讓別人 look 你時看到。"), "title");
+  out(tr("描述會帶出你的特質（最多 {0} 項，每項天賦 +1，以最先寫到的為準），例如：虎背熊腰、眼神機靈、身手輕盈、", TRAIT_MAX)
+    + tr("斯文讀書、性情沉穩、膽大豪氣、一身傷疤、帶點仙氣。特質只在第一次寫描述時決定；略過的話，就在之後第一次 describe 時決定。"), "sys");
+  cmdEl.placeholder = tr("外觀描述（可略過）");
+  setChips([{ label: tr("略過"), onTap: () => { out(tr("> 略過"), "echo"); finishWizard(""); } }]);
 }
 
 function finishWizard(desc: string): void {
@@ -1103,8 +1105,8 @@ function finishWizard(desc: string): void {
 
 function finishCreation(): void {
   wizard = null;
-  cmdEl.placeholder = "輸入指令，例如 look、dig e、help";
-  out("打 help 看指令，或者用下面的按鈕。", "sys");
+  cmdEl.placeholder = tr("輸入指令，例如 look、dig e、help");
+  out(tr("打 help 看指令，或者用下面的按鈕。"), "sys");
   save();
   showRoom();
   showMain();
@@ -1119,6 +1121,44 @@ function toggleMap(): void {
   layoutNav();
 }
 
+// ---------- language: the page's own words, and the game's through tr() and record overlays ----------
+const pageText = new WeakMap<Node, string>();
+const pageAttr = new WeakMap<Element, Record<string, string>>();
+/** Put the page's fixed words (buttons, hints, placeholders) in the current language. */
+function translatePage(): void {
+  const walk = (n: Node) => {
+    if (n.nodeType === Node.TEXT_NODE) {
+      const orig = pageText.get(n) ?? n.textContent ?? "";
+      if (/[\u3400-\u9fff]/.test(orig)) { pageText.set(n, orig); n.textContent = orig.replace(/\S.*\S|\S/s, (w) => tr(w)); }
+      return;
+    }
+    if (n instanceof Element) {
+      if (n.id === "log" || n.id === "chat" || n.id === "chips" || n.id === "minimap") return; // game output
+      const saved = pageAttr.get(n) ?? {};
+      for (const at of ["placeholder", "aria-label", "title"]) {
+        const orig = saved[at] ?? n.getAttribute(at);
+        if (orig && /[\u3400-\u9fff]/.test(orig)) { saved[at] = orig; n.setAttribute(at, tr(orig)); }
+      }
+      pageAttr.set(n, saved);
+    }
+    n.childNodes.forEach(walk);
+  };
+  walk(document.body);
+  document.documentElement.lang = locale();
+  $("langBtn").textContent = C.locales.get(locale())?.name ?? locale();
+}
+function cycleLang(): void {
+  const ids = C.locales.ids();
+  const next = ids[(ids.indexOf(locale()) + 1) % ids.length];
+  setLocale(next);
+  try { localStorage.setItem("blockverse.lang", next); } catch { /* ignore */ }
+  translatePage();
+  layoutNav();
+  if (game?.players.get(ME)?.character) { showMain(); }
+  if (ids.length < 2) out(tr("現在只有繁體中文。之後加入其他語言，就可以在這裡切換。"), "sys");
+}
+try { setLocale(localStorage.getItem("blockverse.lang") ?? ""); } catch { setLocale(""); }
+
 // the joystick beside the map: "right", "left" or "off" (☰ settings)
 type StickSide = "right" | "left" | "off";
 let stickSide: StickSide = "right";
@@ -1132,7 +1172,7 @@ function layoutNav(): void {
   $("navbar").classList.toggle("empty", !mapOn && !stick);
   $("pad").hidden = mapOn || stick;
   $("mapBtn").setAttribute("aria-pressed", String(mapOn));
-  $("stickBtn").textContent = STICK_LABEL[stickSide];
+  $("stickBtn").textContent = tr(STICK_LABEL[stickSide]);
   drawMap();
 }
 function cycleStick(): void {
@@ -1176,17 +1216,17 @@ function openWorld(seed: string): void {
   localSeed = seed;
   const data = loadWorld(seed);
   game = data ? Game.load(data) : new Game(seed);
-  game.addPlayer(ME, "你");
+  game.addPlayer(ME, tr("你"));
   session = new LocalSession(game, ME, onEvent, now);
-  $("worldLabel").textContent = `世界：${seed}`;
+  $("worldLabel").textContent = tr("世界：{0}", seed);
   try { localStorage.setItem("blockverse.last", seed); } catch { /* ignore */ }
   logEl.replaceChildren();
   loadChat();
-  out(`══ Blockverse ══　世界「${seed}」`, "title");
+  out(tr("══ Blockverse ══　世界「{0}」", seed), "title");
   if (!me().character) startWizard();
   else {
     wizard = null;
-    out(`歡迎回來，${me().character!.name}。`, "good");
+    out(tr("歡迎回來，{0}。", me().character!.name), "good");
     showRoom();
     showMain();
   }
@@ -1198,20 +1238,20 @@ function openWorlds(): void {
   list.replaceChildren();
   const worlds = listWorlds();
   if (!worlds.length) {
-    const p = document.createElement("p"); p.className = "hint"; p.textContent = "還沒有已儲存的世界。";
+    const p = document.createElement("p"); p.className = "hint"; p.textContent = tr("還沒有已儲存的世界。");
     list.append(p);
   }
   for (const w of worlds) {
     const row = document.createElement("div"); row.className = "row";
     const open = document.createElement("button");
     open.className = "chip grow";
-    open.textContent = w.seed + (game?.world.seedText === w.seed ? "（而家）" : "");
+    open.textContent = w.seed + (game?.world.seedText === w.seed ? tr("（而家）") : "");
     open.onclick = () => { closeSheet(); openWorld(w.seed); };
     const del = document.createElement("button");
-    del.className = "del"; del.textContent = "刪除";
+    del.className = "del"; del.textContent = tr("刪除");
     del.onclick = () => {
       if (del.dataset.confirm) { deleteWorld(w.seed); openWorlds(); }
-      else { del.dataset.confirm = "1"; del.textContent = "確定？"; }
+      else { del.dataset.confirm = "1"; del.textContent = tr("確定？"); }
     };
     row.append(open, del);
     list.append(row);
@@ -1231,9 +1271,9 @@ function stopNetwork(): void {
 }
 
 function startHosting(): void {
-  if (mode !== "local") { out(mode === "host" ? `你已經開了房，房號：${roomCode}` : "你現在在別人的房間，請先 leave。", "err"); return; }
-  if (!peerAvailable()) { out("這個環境無法使用點對點連線。請用 GitHub Pages 版本：https://nerv9394.github.io/blockverse/", "err"); return; }
-  if (!me().character) { out("請先建立角色。", "err"); return; }
+  if (mode !== "local") { out(mode === "host" ? tr("你已經開了房，房號：{0}", roomCode) : tr("你現在在別人的房間，請先 leave。"), "err"); return; }
+  if (!peerAvailable()) { out(tr("這個環境無法使用點對點連線。請用 GitHub Pages 版本：https://nerv9394.github.io/blockverse/"), "err"); return; }
+  if (!me().character) { out(tr("請先建立角色。"), "err"); return; }
   const code = newRoomCode();
   const hs = new HostSession(game, ME, onEvent, now);
   stopNet = hostRoom(code, (link) => hs.accept(link), (msg) => { out(msg, "err"); stopNetwork(); mode = "local"; session = new LocalSession(game, ME, onEvent, now); updateLabel(); });
@@ -1241,17 +1281,17 @@ function startHosting(): void {
   mode = "host";
   roomCode = code;
   updateLabel();
-  out(`房間已經開好。房號：${code}\n請朋友打 join ${code} 加入。要開著這個網頁，房間才會繼續存在。`, "good");
-  out("提示：有朋友加入之後，這個世界就不再是純單機，你在這裡的角色之後不能用 bring 帶到其他世界。", "sys");
+  out(tr("房間已經開好。房號：{0}\n請朋友打 join {1} 加入。要開著這個網頁，房間才會繼續存在。", code, code), "good");
+  out(tr("提示：有朋友加入之後，這個世界就不再是純單機，你在這裡的角色之後不能用 bring 帶到其他世界。"), "sys");
 }
 
 function startJoin(code: string): void {
-  if (mode !== "local") { out("請先 leave 離開現在的房間。", "err"); return; }
-  if (!peerAvailable()) { out("這個環境無法使用點對點連線。請用 GitHub Pages 版本：https://nerv9394.github.io/blockverse/", "err"); return; }
+  if (mode !== "local") { out(tr("請先 leave 離開現在的房間。"), "err"); return; }
+  if (!peerAvailable()) { out(tr("這個環境無法使用點對點連線。請用 GitHub Pages 版本：https://nerv9394.github.io/blockverse/"), "err"); return; }
   save();
-  out(`正在連去房 ${code}……`, "sys");
+  out(tr("正在連去房 {0}……", code), "sys");
   const uid = guestUid();
-  const name = me().character?.name ?? "旅人";
+  const name = me().character?.name ?? tr("旅人");
   stopNet = joinRoom(code, (link) => {
     mode = "guest";
     roomCode = code;
@@ -1265,50 +1305,50 @@ function guestReady(): void {
   updateLabel();
   logEl.replaceChildren();
   loadChat();
-  out(`══ 已加入房 ${roomCode} ══　世界「${game.world.seedText}」`, "title");
+  out(tr("══ 已加入房 {0} ══　世界「{1}」", roomCode, game.world.seedText), "title");
   const p = game.players.get(ME)!;
   if (p.character) {
-    out(`歡迎回來，${p.character.name}。`, "good");
+    out(tr("歡迎回來，{0}。", p.character.name), "good");
     showRoom();
     showMain();
     return;
   }
-  out("你在這個世界還沒有角色。可以把單機世界的角色帶進來（要經過驗證），或者建立新角色。", "sys");
+  out(tr("你在這個世界還沒有角色。可以把單機世界的角色帶進來（要經過驗證），或者建立新角色。"), "sys");
   setChips([
-    { label: "帶入單機角色", cls: "primary", onTap: bringCharacter },
-    { label: "建立新角色", onTap: startWizard },
-    { label: "離開", cls: "back", onTap: leaveRoom },
+    { label: tr("帶入單機角色"), cls: "primary", onTap: bringCharacter },
+    { label: tr("建立新角色"), onTap: startWizard },
+    { label: tr("離開"), cls: "back", onTap: leaveRoom },
   ]);
 }
 
 function bringCharacter(): void {
-  if (mode !== "guest" || !(session instanceof GuestSession)) { out("要先 join 朋友的房間，才能帶入角色。", "err"); return; }
-  if (game.players.get(ME)?.character) { out("你在這個世界已經有角色。", "err"); return; }
+  if (mode !== "guest" || !(session instanceof GuestSession)) { out(tr("要先 join 朋友的房間，才能帶入角色。"), "err"); return; }
+  if (game.players.get(ME)?.character) { out(tr("你在這個世界已經有角色。"), "err"); return; }
   const data = loadWorld(localSeed);
   const claim = data?.players.find((p) => p.id === LOCAL_ID);
-  if (!data || !claim?.character) { out(`你的單機世界「${localSeed}」還沒有角色。`, "err"); return; }
-  out(`正在驗證「${claim.character.name}」……（會從頭重播你的 ${data.journal?.length ?? 0} 個動作）`, "sys");
+  if (!data || !claim?.character) { out(tr("你的單機世界「{0}」還沒有角色。", localSeed), "err"); return; }
+  out(tr("正在驗證「{0}」……（會從頭重播你的 {1} 個動作）", claim.character.name, data.journal?.length ?? 0), "sys");
   session.requestImport({ seed: data.seed, gen: data.gen ?? 1, playerId: LOCAL_ID, journal: data.journal ?? [], claim });
 }
 
 function who(): void {
-  const names = [...game.players.values()].filter((p) => p.character).map((p) => p.character!.name + (p.id === ME ? "（你）" : ""));
-  const where = mode === "local" ? "單機" : mode === "host" ? `你開的房間 ${roomCode}` : `房 ${roomCode}`;
-  out(`${where}：${names.join("、") || "沒有人"}`, "box");
+  const names = [...game.players.values()].filter((p) => p.character).map((p) => p.character!.name + (p.id === ME ? tr("（你）") : ""));
+  const where = mode === "local" ? tr("單機") : mode === "host" ? tr("你開的房間 {0}", roomCode) : tr("房 {0}", roomCode);
+  out(tr("{0}：{1}", where, names.join("、") || tr("沒有人")), "box");
 }
 
 function leaveRoom(): void {
-  if (mode === "local") { out("你現在在自己的世界。", "sys"); return; }
+  if (mode === "local") { out(tr("你現在在自己的世界。"), "sys"); return; }
   if (mode === "host") {
     stopNetwork();
     mode = "local";
     session = new LocalSession(game, ME, onEvent, now);
     save();
     updateLabel();
-    out("已經關閉房間，繼續在你自己的世界。", "sys");
+    out(tr("已經關閉房間，繼續在你自己的世界。"), "sys");
     return;
   }
-  backHome("已經離開房間。");
+  backHome(tr("已經離開房間。"));
 }
 
 function backHome(msg: string): void {
@@ -1319,8 +1359,8 @@ function backHome(msg: string): void {
 }
 
 function updateLabel(): void {
-  $("worldLabel").textContent = mode === "local" ? `世界：${game.world.seedText}`
-    : mode === "host" ? `開房中 ${roomCode}｜${game.world.seedText}` : `房 ${roomCode}｜${game.world.seedText}`;
+  $("worldLabel").textContent = mode === "local" ? tr("世界：{0}", game.world.seedText)
+    : mode === "host" ? tr("開房中 {0}｜{1}", roomCode, game.world.seedText) : tr("房 {0}｜{1}", roomCode, game.world.seedText);
 }
 
 // ---------- walking: pad (hold to keep walking), map taps, arrow keys ----------
@@ -1437,6 +1477,7 @@ $<HTMLFormElement>("cmdForm").addEventListener("submit", (e) => {
 $("menuBtn").onclick = openWorlds;
 $("mapBtn").onclick = toggleMap;
 $("stickBtn").onclick = cycleStick;
+$("langBtn").onclick = cycleLang;
 $("clearBtn").onclick = clearLog;
 $("tabLog").onclick = () => showView(false);
 $("tabChat").onclick = () => showView(true);
@@ -1462,6 +1503,7 @@ window.setInterval(() => {
 
 // ---------- start ----------
 try { mapOn = localStorage.getItem("blockverse.map") !== "0"; } catch { /* ignore */ }
+translatePage();
 layoutNav();
 $("mapBtn").setAttribute("aria-pressed", String(mapOn));
 let last: string | null = null;
@@ -1484,7 +1526,7 @@ async function checkBuild(): Promise<void> {
     if (!other || other === BUILD) return;
     newBuildShown = true;
     save();
-    outTap("有新版本！按這裡更新（你的進度已經存好了）。", "good", () => location.replace(`${location.pathname}?r=${Date.now()}`));
+    outTap(tr("有新版本！按這裡更新（你的進度已經存好了）。"), "good", () => location.replace(`${location.pathname}?r=${Date.now()}`));
   } catch { /* offline or blocked: try later */ }
 }
 window.setInterval(() => { void checkBuild(); }, 3 * 60_000);

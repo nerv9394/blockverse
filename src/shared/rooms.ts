@@ -4,6 +4,7 @@ import { C } from "./content.js";
 import { hash2 } from "./noise.js";
 import type { PlaceCell } from "./places.js";
 
+import { t as tr } from "./i18n.js";
 export interface Scene {
   owner: string;            // player id
   name: string;
@@ -64,7 +65,7 @@ export function describeRoom(world: RoomSource, x: number, y: number, scene: Sce
   for (const [id, d] of Object.entries(DIRS) as [DirId, (typeof DIRS)[DirId]][]) {
     const t = getTile(x + d.dx, y + d.dy);
     if (C.tiles.get(t)?.walkable) exits.push(id);
-    if (t !== tile) sides.push(`${d.zh}邊是${seenAs(t)}`);
+    if (t !== tile) sides.push(tr("{0}邊是{1}", tr(d.zh), seenAs(t)));
   }
   return {
     title: scene?.name || pick(text.names, 11),
@@ -77,7 +78,7 @@ export function describeRoom(world: RoomSource, x: number, y: number, scene: Sce
 
 export function checkSceneText(kind: "name" | "desc" | "detail", text: string): string | null {
   const max = kind === "name" ? SCENE_NAME_MAX : kind === "desc" ? SCENE_DESC_MAX : DETAIL_MAX;
-  if (!text.trim()) return "內容不可以空白。";
-  if ([...text].length > max) return `太長了，最多 ${max} 字。`;
+  if (!text.trim()) return tr("內容不可以空白。");
+  if ([...text].length > max) return tr("太長了，最多 {0} 字。", max);
   return null;
 }

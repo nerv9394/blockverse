@@ -3,6 +3,7 @@
 import { Game, type JournalEntry, type Player } from "./game.js";
 import { seedFromText } from "./noise.js";
 
+import { t as tr } from "./i18n.js";
 /** At most this many actions inside any 3-second window (holding a direction key is about 7/s). */
 export const SPEED_WINDOW_MS = 3000;
 export const SPEED_MAX_ACTIONS = 30;
@@ -35,26 +36,26 @@ function sameJson(a: unknown, b: unknown): boolean {
 
 export function verifyImport(req: ImportRequest): Verdict {
   const { journal, playerId } = req;
-  if (!journal.length) return { ok: false, reason: "沒有行動紀錄（舊版世界不能帶出）。" };
-  if (journal.length > 200_000) return { ok: false, reason: "紀錄太大。" };
+  if (!journal.length) return { ok: false, reason: tr("沒有行動紀錄（舊版世界不能帶出）。") };
+  if (journal.length > 200_000) return { ok: false, reason: tr("紀錄太大。") };
   for (let i = 0; i < journal.length; i++) {
     const e = journal[i];
-    if (e.a.player !== playerId) return { ok: false, reason: "世界裡有其他玩家，只能帶出純單機角色。" };
-    if (e.a.type === "admit") return { ok: false, reason: "角色曾經從其他世界帶入，不能再帶出。" };
-    if (i > 0 && e.t < journal[i - 1].t) return { ok: false, reason: "紀錄時間錯亂。" };
+    if (e.a.player !== playerId) return { ok: false, reason: tr("世界裡有其他玩家，只能帶出純單機角色。") };
+    if (e.a.type === "admit") return { ok: false, reason: tr("角色曾經從其他世界帶入，不能再帶出。") };
+    if (i > 0 && e.t < journal[i - 1].t) return { ok: false, reason: tr("紀錄時間錯亂。") };
     const j = i + SPEED_MAX_ACTIONS;
-    if (j < journal.length && journal[j].t - e.t < SPEED_WINDOW_MS) return { ok: false, reason: "動作快得不合理，疑似外掛。" };
+    if (j < journal.length && journal[j].t - e.t < SPEED_WINDOW_MS) return { ok: false, reason: tr("動作快得不合理，疑似外掛。") };
   }
   const g = new Game(req.seed, req.gen ?? 1);
   g.addPlayer(playerId, req.claim.name);
   for (const e of journal) {
-    if (!g.apply(e.a, e.t).ok) return { ok: false, reason: "紀錄和規則對不上，資料可能被人改過。" };
+    if (!g.apply(e.a, e.t).ok) return { ok: false, reason: tr("紀錄和規則對不上，資料可能被人改過。") };
   }
   const replayed = g.players.get(playerId)!;
-  if (!replayed.character) return { ok: false, reason: "未建立角色。" };
+  if (!replayed.character) return { ok: false, reason: tr("未建立角色。") };
   if (!sameJson(replayed.character, req.claim.character) || !sameJson(replayed.inventory, req.claim.inventory)
     || (req.claim.martial && !sameJson(replayed.martial, req.claim.martial))) {
-    return { ok: false, reason: "角色資料和紀錄對不上，資料可能被人改過。" };
+    return { ok: false, reason: tr("角色資料和紀錄對不上，資料可能被人改過。") };
   }
   return { ok: true, player: replayed, hash: journalHash(req) };
 }

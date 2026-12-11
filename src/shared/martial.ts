@@ -3,6 +3,7 @@
 import type { Attributes } from "./character.js";
 import type { QuestLog } from "./quests.js";
 
+import { t as tr } from "./i18n.js";
 /** A pool like XKX's qi / eff_qi / max_qi: cur ≤ eff ≤ max. eff below max means injured. */
 export interface Pool { cur: number; eff: number; max: number }
 
@@ -66,7 +67,7 @@ export const RANKS: [number, string][] = [
 export function rankOf(exp: number): string {
   let name = RANKS[0][1];
   for (const [min, n] of RANKS) if (exp >= min) name = n;
-  return name;
+  return tr(name);
 }
 
 /** Highest level any skill may reach with this much experience (XKX: level³ / 10 ≤ exp). */
@@ -166,22 +167,22 @@ export function meditateStep(m: Martial, attrs: Attributes, forceEff: number): B
 
 /** Money in words: 3兩黃金 12兩白銀 50文銅錢 (100 文 = 1 兩白銀, 100 兩白銀 = 1 兩黃金). */
 export function formatMoney(wen: number): string {
-  if (wen <= 0) return "沒有錢";
+  if (wen <= 0) return tr("沒有錢");
   const gold = Math.floor(wen / 10_000), silver = Math.floor((wen % 10_000) / 100), copper = wen % 100;
   const parts: string[] = [];
-  if (gold) parts.push(`${gold}兩黃金`);
-  if (silver) parts.push(`${silver}兩白銀`);
-  if (copper) parts.push(`${copper}文銅錢`);
+  if (gold) parts.push(tr("{0}兩黃金", gold));
+  if (silver) parts.push(tr("{0}兩白銀", silver));
+  if (copper) parts.push(tr("{0}文銅錢", copper));
   return parts.join(" ");
 }
 
 /** A word for how hurt someone looks, from the share of 氣 left (XKX status_msg style). */
 export function healthWord(p: Pool): string {
   const r = p.max ? p.cur / p.max : 0;
-  if (r >= 1) return "精神飽滿";
-  if (r > 0.8) return "略有倦意";
-  if (r > 0.6) return "氣喘吁吁";
-  if (r > 0.4) return "腳步踉蹌";
-  if (r > 0.2) return "搖搖欲墜";
-  return "奄奄一息";
+  if (r >= 1) return tr("精神飽滿");
+  if (r > 0.8) return tr("略有倦意");
+  if (r > 0.6) return tr("氣喘吁吁");
+  if (r > 0.4) return tr("腳步踉蹌");
+  if (r > 0.2) return tr("搖搖欲墜");
+  return tr("奄奄一息");
 }

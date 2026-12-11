@@ -131,6 +131,7 @@ function setBar(id: string, cur: number, max: number): void {
   const r = max > 0 ? Math.max(0, Math.min(1, cur / max)) : 0;
   b.style.width = `${Math.round(r * 100)}%`;
   b.className = r < 0.3 ? "low" : r < 0.6 ? "mid" : "";
+  b.parentElement!.dataset.n = `${Math.max(0, Math.round(cur))}/${max}`; // the numbers, on the bar itself
 }
 
 function updateStatus(): void {

@@ -71,6 +71,9 @@ export interface Recipe {
   id: string;
   inputs: Record<string, number>;
   output: { item: string; count: number };
+  /** The craft skill it needs and trains (missing: anyone, trains the basic craft), and the level needed. */
+  skill?: string;
+  level?: number;
 }
 
 /** A topic every NPC answers, from data/npcs.ts (COMMON_TOPICS). */
@@ -129,6 +132,15 @@ export function checkContent(): string[] {
     if (n.fills) need(C.liquids.has(n.fills.liquid), `npc ${n.id}: fills ${n.fills.liquid}`);
     for (const d of n.drops ?? []) need(C.items.has(d.item), `npc ${n.id}: drops ${d.item}`);
   }
+  for (const r of C.recipes.list()) {
+    if (r.skill) need(!!C.skills.get(r.skill)?.craft, `recipe ${r.id}: craft skill ${r.skill}`);
+  }
+  for (const n of C.npcs.list()) for (const id of [...(n.teaches ?? []), ...Object.keys(n.skills ?? {})]) need(C.skills.has(id), `npc ${n.id}: skill ${id}`);
+  for (const sk of C.skills.list()) {
+    for (const id of [...(sk.basic ?? []), ...Object.keys(sk.requires ?? {})]) need(C.skills.has(id), `skill ${sk.id}: needs ${id}`);
+    if (sk.craft && sk.basic) need(!!C.skills.get(sk.basic[0])?.craft, `skill ${sk.id}: craft on a craft basic`);
+  }
+  need(C.skills.filter((s) => !!s.craft && !s.basic).length <= 1, "only one basic craft skill");
   for (const t of C.traits.list()) need(t.words.length > 0 && Object.keys(t.bonus).length > 0, `trait ${t.id}`);
   bad.push(...checkPlaces((id) => C.tiles.has(id)));
   for (const q of C.quests.list()) {

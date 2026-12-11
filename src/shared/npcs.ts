@@ -40,6 +40,8 @@ export interface NpcDef {
   master?: Apprenticeship;
   /** Teaches its basic skills to anyone, no 拜師 needed (王教頭). */
   teachesAnyone?: boolean;
+  /** Other skills it teaches to anyone (crafts: 張鐵匠 鍛造, 楊老闆 木工). */
+  teaches?: string[];
   /** Attributes other than the default 15. */
   attrs?: Partial<Attributes>;
   /** Max 氣, instead of the usual one from attributes and experience (for small beasts). */

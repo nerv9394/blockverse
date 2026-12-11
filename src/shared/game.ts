@@ -18,7 +18,7 @@ import { rogueRules } from "./rules/rogue.js";
 import { societyRules } from "./rules/society.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, guardOf, partyRules } from "./rules/party.js";
 import { bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, stagger } from "./rules/body.js";
-import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, improve, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
+import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, cannotLearn, craftBasic, craftLevel, improve, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
 import { phrase, potCap, strike, type Fighter } from "./combat.js";
 import { type Attributes } from "./character.js";
@@ -225,6 +225,10 @@ const ALWAYS_OK = new Set<Action["type"]>(["tick", "halt", "describe", "retire",
 export const REACH = 2;
 const DELTA: Record<Dir, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
 
+/** 基本工藝 level from which digging takes one blow less. */
+export const DIG_HANDY = 10;
+/** Recipes needing at least this craft level give 1 experience each time. */
+export const CRAFT_EXP_LEVEL = 5;
 export const isWalkable = (tile: string) => C.tiles.get(tile)?.walkable ?? false;
 
 export interface SaveData {
@@ -545,13 +549,15 @@ export class Game {
         const n = this.findNpc(p, a.target);
         if (!n) return { ok: false, message: "這裡沒有這個人。" };
         const sk = C.skills.get(a.skill);
-        if (!sk) return { ok: false, message: "沒有這門武功。" };
+        if (!sk) return { ok: false, message: "沒有這門功夫。" };
         const teacherLv = n.def.skills?.[a.skill] ?? 0;
         const disciple = mm.master === n.def.id;
-        if (!teacherLv || !(disciple || (n.def.teachesAnyone && isBasic(a.skill)))) {
+        if (!teacherLv || !(disciple || (n.def.teachesAnyone && isBasic(a.skill)) || n.def.teaches?.includes(a.skill))) {
           return { ok: false, message: n.def.master && !disciple && teacherLv ? `${n.def.name}說：「你又不是我徒弟，我為什麼要教你？」` : `${n.def.name}不會教你${sk.name}。` };
         }
         if (mm.fight) return { ok: false, message: "正在打鬥，還學什麼！" };
+        const blocked = cannotLearn(mm, a.skill);
+        if (blocked) return { ok: false, message: blocked };
         const times = Math.max(1, Math.min(REPEAT_MAX, Math.floor(a.times ?? 1)));
         const cost = lessonCost(p.character!.attrs);
         let done = 0, up = false;
@@ -617,6 +623,7 @@ export class Game {
           return { ok: true, message: `你不再用特殊武功作為${skillName(a.basic)}。` };
         }
         const sp = C.skills.get(a.special);
+        if (sp?.craft) return { ok: false, message: "手藝不用激發，做東西時自然用得上。" };
         if (!sp?.basic?.includes(a.basic)) return { ok: false, message: `${sp?.name ?? "這門武功"}不能當${skillName(a.basic)}用。` };
         if (!mm.skills[a.special]?.lv) return { ok: false, message: `你還沒學會${sp.name}。` };
         mm.enabled[a.basic] = a.special;
@@ -922,7 +929,9 @@ export class Game {
         if (!tile || !tile.drop) return { ok: false, message: `${tile?.name ?? "這格"}挖不動` };
         const k = key(a.x, a.y);
         const hits = (this.damage.get(k) ?? 0) + 1;
-        const need = Math.max(1, tile.hardness - (p.character!.attrs.str >= 17 ? 1 : 0));
+        const cb = craftBasic();
+        const handy = !!m && !!cb && (m.skills[cb]?.lv ?? 0) >= DIG_HANDY;
+        const need = Math.max(1, tile.hardness - (p.character!.attrs.str >= 17 ? 1 : 0) - (handy ? 1 : 0));
         if (hits < need) {
           this.damage.set(k, hits);
           return { ok: true, message: `你用力挖${tile.name}……（${hits}/${need}）` };
@@ -931,7 +940,8 @@ export class Game {
         this.world.set(a.x, a.y, DUG_TILE);
         this.scenes.delete(k);
         p.inventory[tile.drop] = (p.inventory[tile.drop] ?? 0) + 1;
-        return { ok: true, message: `+1 ${C.items.get(tile.drop)?.name ?? tile.drop}` };
+        const learnt = m && cb ? improve(m, cb, 1).levelled : false;
+        return { ok: true, message: `+1 ${C.items.get(tile.drop)?.name ?? tile.drop}${learnt ? `\n你的${skillName(cb!)}進步了！（現在 ${m!.skills[cb!].lv} 級）` : ""}` };
       }
       case "place": {
         if (!inReach(p, a.x, a.y)) return { ok: false, message: "太遠" };
@@ -950,12 +960,34 @@ export class Game {
       case "craft": {
         const r = C.recipes.find((x) => x.id === a.recipe);
         if (!r) return { ok: false, message: "沒有這個配方" };
+        const cb = craftBasic();
+        const skill = r.skill ?? cb;
+        const need = r.level ?? 0;
+        if (skill && need > 0) {
+          const have = m ? craftLevel(m, skill) : 0;
+          if (have < need) {
+            const teacher = C.npcs.find((d) => !!d.skills?.[skill] && (!!d.teaches?.includes(skill) || (!!d.teachesAnyone && isBasic(skill))));
+            return { ok: false, message: `做${C.items.get(r.output.item)?.name}要${skillName(skill)} ${need} 級，你現在只有 ${have} 級。${teacher ? `可以找${teacher.name}學（learn ${teacher.name} ${skillName(skill)}），學了再多做。` : ""}` };
+          }
+        }
         for (const [item, n] of Object.entries(r.inputs)) {
           if ((p.inventory[item] ?? 0) < n) return { ok: false, message: "不夠材料" };
         }
+        if (m?.fight) return { ok: false, message: "正在打鬥，做不了東西。" };
         for (const [item, n] of Object.entries(r.inputs)) take(p, item, n);
         p.inventory[r.output.item] = (p.inventory[r.output.item] ?? 0) + r.output.count;
-        return { ok: true, message: `+${r.output.count} ${C.items.get(r.output.item)?.name}` };
+        // making things trains the craft, as practice trains 武功: the trade cannot pass the basic craft
+        const notes: string[] = [];
+        if (m && skill) {
+          const sk = C.skills.get(skill);
+          const base = sk?.basic?.[0];
+          const gain = 2 + Math.floor(need / 3);
+          if (base && (m.skills[skill]?.lv ?? 0) >= (m.skills[base]?.lv ?? 0)) notes.push(`你的${skillName(base)}火候不夠，${sk!.name}練不上去。`);
+          else if (improve(m, skill, gain).levelled) notes.push(`你的${skillName(skill)}進步了！（現在 ${m.skills[skill].lv} 級）`);
+          if (base && improve(m, base, 1).levelled) notes.push(`你的${skillName(base)}進步了！（現在 ${m.skills[base].lv} 級）`);
+          if (need >= CRAFT_EXP_LEVEL) m.exp += 1;
+        }
+        return { ok: true, message: `+${r.output.count} ${C.items.get(r.output.item)?.name}${notes.length ? `\n${notes.join("\n")}` : ""}` };
       }
     }
     return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? { ok: false, message: "做不到。" };

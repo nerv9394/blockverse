@@ -48,6 +48,36 @@ export interface SkillDef {
   /** Texts for a dodge ($n dodges) or a parry ($n parries, $w the defender's weapon). */
   dodge?: string[];
   parry?: string[];
+  /** A crafting skill (基本工藝 and the trades on it): raised by making things, never enabled for fighting. */
+  craft?: boolean;
+  /** Skills (and levels) needed before it can be learnt (煉器 needs 鍛造…). */
+  requires?: Record<string, number>;
+  /** Only for 修士 (劍仙篇): learnt once a spiritual root is found (`Martial.cultivator`). */
+  cultivator?: boolean;
+}
+
+/** Why this skill cannot be learnt yet, or null. */
+export function cannotLearn(m: Martial, id: string): string | null {
+  const s = C.skills.get(id);
+  if (!s) return "沒有這門功夫。";
+  if (s.cultivator && !m.cultivator) return `${s.name}是修士的本事，凡人學不來。要先有仙緣。`;
+  for (const [need, lv] of Object.entries(s.requires ?? {})) {
+    if ((m.skills[need]?.lv ?? 0) < lv) return `要先把${skillName(need)}練到 ${lv} 級，才學得了${s.name}。`;
+  }
+  return null;
+}
+
+/** The basic crafting skill (the craft skill with no `basic`). */
+export function craftBasic(): string | undefined {
+  return C.skills.find((s) => !!s.craft && !s.basic)?.id;
+}
+
+/** Level that counts for a craft: a trade is its own level plus half the basic craft (like 武功). */
+export function craftLevel(m: Martial, id: string): number {
+  const s = C.skills.get(id);
+  const lv = m.skills[id]?.lv ?? 0;
+  if (!s?.basic) return lv;
+  return lv + Math.floor((m.skills[s.basic[0]]?.lv ?? 0) / 2);
 }
 
 /** Ids of the basic skills (records without `basic`), in data order. */

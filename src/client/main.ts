@@ -8,7 +8,7 @@ import { Game, isWalkable, seesEvent, type Action, type GameEvent } from "../sha
 import { formatMoney, healthWord, rankOf, type Pool } from "../shared/martial.js";
 import { TICK_MS, formatClock, skyLine } from "../shared/time.js";
 import { npcLabel, npcTopics, type NpcDef } from "../shared/npcs.js";
-import { basicSkills, isBasic, pointsFor, skillName } from "../shared/skills.js";
+import { basicSkills, craftLevel, isBasic, pointsFor, skillName } from "../shared/skills.js";
 import { effLevel } from "../shared/martial.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
 import { hostRoom, joinRoom, newRoomCode, peerAvailable } from "./net.js";
@@ -347,19 +347,22 @@ function skillsView(target?: string): void {
   if (target) {
     const n = game.findNpc(me(), target);
     if (!n) { out("這裡沒有這個人。", "err"); return; }
-    const list = Object.entries(n.def.skills ?? {}).filter(([id]) => n.def.master || (n.def.teachesAnyone && isBasic(id)));
-    if (!list.length || !(n.def.master || n.def.teachesAnyone)) { out(`${n.def.name}不教人武功。`, "sys"); return; }
+    const list = Object.entries(n.def.skills ?? {}).filter(([id]) => n.def.master || (n.def.teachesAnyone && isBasic(id)) || n.def.teaches?.includes(id));
+    if (!list.length) { out(`${n.def.name}不教人武功。`, "sys"); return; }
     out(`${n.def.name}教得：\n${list.map(([id, lv]) => `  ${skillName(id).padEnd(5, "　")}（最高 ${lv} 級）`).join("\n")}`
       + (n.def.master ? `\n（要先拜師：apprentice ${n.def.name}）` : ""), "box");
     return;
   }
   const m = me().martial!;
-  const rows = Object.entries(m.skills).filter(([, s]) => s.lv > 0 || s.pts > 0)
-    .sort(([a], [b]) => Number(isBasic(b)) - Number(isBasic(a)))
-    .map(([id, s]) => `  ${skillName(id).padEnd(5, "　")} ${String(s.lv).padStart(3)} 級　（${s.pts}/${pointsFor(s.lv)}）`);
+  const line = ([id, s]: [string, { lv: number; pts: number }]) => `  ${skillName(id).padEnd(5, "　")} ${String(s.lv).padStart(3)} 級　（${s.pts}/${pointsFor(s.lv)}）`;
+  const known = Object.entries(m.skills).filter(([, s]) => s.lv > 0 || s.pts > 0)
+    .sort(([a], [b]) => Number(isBasic(b)) - Number(isBasic(a)));
+  const rows = known.filter(([id]) => !C.skills.get(id)?.craft).map(line);
+  const crafts = known.filter(([id]) => C.skills.get(id)?.craft).map(line);
   const en = basicSkills().filter((b) => m.enabled[b]).map((b) => `  ${skillName(b)} → ${skillName(m.enabled[b])}（有效 ${effLevel(m, b)} 級）`);
   out((rows.length ? `你會的武功：\n${rows.join("\n")}` : "你什麼武功都還沒學過。去武館找王教頭吧。")
-    + (en.length ? `\n激發中：\n${en.join("\n")}` : ""), "box");
+    + (en.length ? `\n激發中：\n${en.join("\n")}` : "")
+    + (crafts.length ? `\n你會的手藝：\n${crafts.join("\n")}` : ""), "box");
 }
 
 function poolLine(label: string, p: Pool): string {
@@ -426,7 +429,8 @@ function recipes(): void {
   const inv = me().inventory;
   out("合成配方：\n" + C.recipes.list().map((r) => {
     const need = Object.entries(r.inputs).map(([i, n]) => `${C.items.get(i)?.name}×${n}（有${inv[i] ?? 0}）`).join(" + ");
-    return `  ${C.items.get(r.output.item)?.name}×${r.output.count}　←　${need}`;
+    const skill = r.skill && r.level ? `　〔${skillName(r.skill)} ${r.level} 級，你有 ${craftLevel(me().martial!, r.skill)}〕` : "";
+    return `  ${C.items.get(r.output.item)?.name}×${r.output.count}　←　${need}${skill}`;
   }).join("\n"), "box");
 }
 
@@ -668,6 +672,14 @@ let lastLine = "";
 let repeat: { line: string; left: number } | null = null;
 let againTimer = 0;
 function stopRepeat(): void { repeat = null; clearTimeout(againTimer); if (walkGoal) { walkGoal = null; drawMap(); } }
+/** Commands that take a count of their own (學…十次, 買兩個, 打坐 30): never split into repeats. */
+const COUNTED = new Set(["learn", "practice", "buy", "sell", "dazuo", "tuna", "study", "deposit", "withdraw", "get", "drop", "give", "put"]);
+function leadVerb(line: string): string | null {
+  const t = line.trim();
+  const en = t.split(/\s+/)[0];
+  for (let n = Math.min(5, t.length); n >= 1; n--) { const v = verbOf(t.slice(0, n)); if (v) return v; }
+  return verbOf(en);
+}
 function splitRepeat(line: string): { line: string; n: number } | null {
   const t = line.trim();
   const m = t.match(/^#\s*(\d+)\s+(.+)$/);
@@ -747,7 +759,7 @@ function run(input: string, fromAi = false, again = false): void {
     const r = splitRepeat(input);
     // learn / practice / buy already take a count themselves (學…十次, 買兩個): leave those to the parser
     const whole = r ? parse(input, ME, pos(), { people: peopleHere() }) : null;
-    const counted = whole?.kind === "action" && ["times", "count", "amount"].some((k) => k in whole.action);
+    const counted = (whole?.kind === "action" && ["times", "count", "amount"].some((k) => k in whole.action)) || COUNTED.has(leadVerb(input) ?? "");
     if (r && !counted && !/[;；]/.test(r.line)) {
       repeat = { line: r.line, left: r.n - 1 };
       out(`（重複 ${r.n} 次：${r.line}，輸入其他指令就停止）`, "sys");
@@ -907,7 +919,7 @@ function digChips(): void {
   setChips([...(["n", "s", "e", "w"] as DirId[]).map(again), { label: "返回", cls: "back", onTap: buildChips }]);
 }
 function buildChips(): void {
-  out("建造：在野外挖方塊（樹、石、泥、沙、礦），拿去合成木板、工具、門，再放在地上蓋房子。鎮上不能挖也不能蓋。\n挖：選方向，每按一下挖一次；放：選方塊再選方向；合成：看身上材料夠做什麼。", "sys");
+  out("建造：在野外挖方塊（樹、石、泥、沙、礦），拿去合成木板、工具、門，再放在地上蓋房子。鎮上不能挖也不能蓋。\n挖：選方向，每按一下挖一次；放：選方塊再選方向；合成：看身上材料和手藝夠做什麼。\n手藝要學：木工找楊老闆，鍛造、石工找張鐵匠。詳情：help 建造", "sys");
   setChips([
     { label: "挖…", onTap: digChips },
     { label: "放…", onTap: placeChips },
@@ -928,6 +940,7 @@ function martialChips(): void {
   }
   // enable choices: every special skill known that is not yet enabled where it fits
   for (const [id, s] of Object.entries(m.skills)) {
+    if (C.skills.get(id)?.craft) continue;
     for (const b of C.skills.get(id)?.basic ?? []) if (s.lv > 0 && m.enabled[b] !== id) chips.push({ label: `${skillName(id)}→${skillName(b)}`, onTap: keep(`enable ${b} ${id}`) });
   }
   if (m.busy || m.fight) chips.push({ label: "停", onTap: keep("halt") });
@@ -993,7 +1006,7 @@ function placeChips(): void {
 function craftChips(): void {
   const inv = me().inventory;
   setChips([...C.recipes.list().map((r) => {
-    const can = Object.entries(r.inputs).every(([i, n]) => (inv[i] ?? 0) >= n);
+    const can = Object.entries(r.inputs).every(([i, n]) => (inv[i] ?? 0) >= n) && (!r.skill || !r.level || craftLevel(me().martial!, r.skill) >= r.level);
     return cmd(`${C.items.get(r.output.item)?.name ?? r.output.item}${can ? "" : "（不夠）"}`, `craft ${C.items.get(r.output.item)?.name ?? r.output.item}`, can ? "" : "back");
   }), cmd("配方", "recipes"), back]);
 }

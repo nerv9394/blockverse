@@ -44,9 +44,13 @@ export const NPCS: NpcDef[] = [
     ask: {
       "消息|rumors|news": "「前幾天有隻像猴子一樣的白耳怪獸在北門外出沒，會站起來走路，你出城要小心。」",
       "木頭|石頭|鐵": "「你在城外挖到的材料，小店都收，sell 就行。」",
+      "木工|木匠|學|手藝|工藝": "「我年輕時做過木匠！基本工藝和木工我都可以教你：learn 楊老闆 木工。木板、木地板、木門，做多了自然熟手。」",
     },
     sells: ["mantou", "jinchuang", "jiedu", "buyi", "budai", "yaoshi"],
     buys: true,
+    skills: { craft: 30, carpentry: 40 },
+    teachesAnyone: true,
+    teaches: ["carpentry"]
   },
   {
     id: "zhangtiejiang", name: "張鐵匠", ids: ["zhang tiejiang", "tiejiang", "smith"], gender: "male", tags: ["鎮民", "商人"],
@@ -57,9 +61,14 @@ export const NPCS: NpcDef[] = [
     ask: {
       "兵器|刀|劍": "「好兵器要好鐵。你帶鐵來，我打得出鐵劍鋼刀；想要七寶刀那樣的神兵，就要看緣分了。」",
       "七寶刀": "「聽說北俠歐陽春那把七寶刀削鐵如泥，我打了一輩子鐵都沒見過。」",
+      "打鐵|鍛造|石工|工藝|學|手藝": "「手藝和武功一樣，先打好根基。基本工藝人人都能學，鍛造、石工我也肯教：learn 張鐵匠 鍛造。學了還要多做，做得越多越熟手。」",
+      "煉器|法器|修仙|陣法": "「聽說修道的人能把鐵煉成會飛的法器，還會佈什麼陣法……那是神仙的本事，要有仙緣才行。我這雙手，先把鍛造練好再說。」",
     },
     sells: ["tiejian", "gangdao", "pijia"],
     buys: true,
+    skills: { craft: 40, smithing: 50, masonry: 30 },
+    teachesAnyone: true,
+    teaches: ["smithing", "masonry"],
   },
   {
     id: "wangjiaotou", name: "王教頭", ids: ["wang jiaotou", "jiaotou", "trainer"], gender: "male", tags: ["鎮民", "武師"],

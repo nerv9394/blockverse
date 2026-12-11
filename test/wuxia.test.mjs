@@ -1,6 +1,7 @@
 // v0.5 江湖篇 rules: time, 精氣神, 打坐 / 吐納, and (later parts) NPCs, skills, combat and money.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { cannotLearn as cannotLearnMsg } from "../dist/shared/skills.js";
 import { Game, seesEvent } from "../dist/shared/game.js";
 import { verifyImport } from "../dist/shared/journal.js";
 import { canRaise, rankOf, formatMoney } from "../dist/shared/martial.js";
@@ -526,8 +527,42 @@ test("killing the bandit pays; crafted swords use iron", () => {
   assert.ok(bandit.dead);
   assert.equal(m.money, 300 + 180);
   p.inventory.iron = 3; p.inventory.planks = 1;
+  const no = g.apply({ type: "craft", player: "p", recipe: "tiejian" });
+  assert.equal(no.ok, false, "a sword needs 鍛造");
+  assert.ok(no.message.includes("張鐵匠"), "says who teaches it");
+  m.skills.craft = { lv: 10, pts: 0 }; m.skills.smithing = { lv: 6, pts: 0 }; // 6 + 10 / 2 = 11
   assert.equal(g.apply({ type: "craft", player: "p", recipe: "tiejian" }).ok, true);
   assert.equal(p.inventory.tiejian, 1);
+});
+
+test("crafts are learnt and trained like 武功: basic for anyone, trades from 張鐵匠 / 楊老闆, 修士 crafts wait for 仙緣", () => {
+  const g = new Game("crafts", 6);
+  const p = hero(g);
+  const m = p.martial;
+  m.jing.cur = m.jing.max = 1000;
+  const smith = g.npcs.get("zhangtiejiang");
+  p.x = smith.x; p.y = smith.y;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "張鐵匠", skill: "craft", times: 3 }).ok, true, "basic craft for anyone");
+  assert.equal(g.apply({ type: "learn", player: "p", target: "張鐵匠", skill: "smithing", times: 3 }).ok, true, "a trade he teaches");
+  assert.equal(g.apply({ type: "learn", player: "p", target: "張鐵匠", skill: "carpentry" }).ok, false, "not his trade");
+  assert.ok(m.skills.smithing.lv > 0);
+  // making things trains the trade, which cannot pass the basic craft
+  p.inventory.wood = 20;
+  const before = m.skills.craft?.pts ?? 0;
+  assert.equal(g.apply({ type: "craft", player: "p", recipe: "planks" }).ok, true, "planks for anyone");
+  assert.ok((m.skills.craft.pts ?? 0) > before || m.skills.craft.lv > 0);
+  p.inventory.planks = 10;
+  m.skills.craft = { lv: 1, pts: 0 }; // half of the basic craft counts too: 0 + 1/2 is still 0
+  assert.equal(g.apply({ type: "craft", player: "p", recipe: "floor" }).ok, false, "木地板 needs 木工");
+  m.skills.carpentry = { lv: 1, pts: 0 };
+  assert.equal(g.apply({ type: "craft", player: "p", recipe: "floor" }).ok, true);
+  // 煉器: 修士 only, after 鍛造 30
+  m.skills.smithing = { lv: 40, pts: 0 };
+  assert.ok(cannotLearnMsg(m, "refining").includes("仙緣"));
+  m.cultivator = true;
+  assert.equal(cannotLearnMsg(m, "refining"), null);
+  // enabling a craft for fighting is refused
+  assert.equal(g.apply({ type: "enable", player: "p", basic: "craft", special: "smithing" }).ok, false);
 });
 
 test("parser: list, buy, sell, deposit, withdraw, wield, wear, eat", () => {

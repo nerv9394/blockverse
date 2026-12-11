@@ -104,6 +104,12 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   costs `CLAN_COST`, invite / join / leave / clan say on channel "clan", leader passes on; `Game.clans`); nick, keep /
   unkeep (not sold, not dropped with all), abandon a skill (needs its name to confirm), praise (once per player),
   finger, gain (client view of progress since the last gain). Save fields `stock`, `board`, `clans` are optional.
+- Crafts (owner's wish 2026-12-11: building and making learnt like 武功): `SkillDef.craft` skills, 基本工藝 (basic, anyone;
+  digging trains it, from level `DIG_HANDY` one blow less) and trades on it (木工 from 楊老闆, 鍛造 / 石工 from 張鐵匠;
+  `NpcDef.teaches` = skills taught to anyone). `Recipe.skill` / `level`; `craftLevel` = trade + basic/2; making a thing
+  trains its trade (not past the basic) and the basic, recipes from `CRAFT_EXP_LEVEL` give 1 exp. Crafts are never enabled.
+  修士 crafts (owner 2026-12-11: 煉器, 陣法, 煉丹, 符籙) exist as records with `cultivator: true` and `requires`
+  (鍛造 30, 石工 20, 醫術 30, 讀書識字 30); `Martial.cultivator` (仙緣) unlocks them in 劍仙篇; no teachers or recipes yet.
 - Later: cast / conjure (法術) with 劍仙篇; ES2 mail (post office) may come with multiplayer accounts.
 - Not planned: wizard commands (content is records + git), ES2 classes (commoner / fighter; replaced by 師承).
 

@@ -162,7 +162,7 @@ export function meditateStep(m: Martial, attrs: Attributes, forceEff: number): B
 
 /** Money in words: 3兩黃金 12兩白銀 50文銅錢 (100 文 = 1 兩白銀, 100 兩白銀 = 1 兩黃金). */
 export function formatMoney(wen: number): string {
-  if (wen <= 0) return "冇錢";
+  if (wen <= 0) return "沒有錢";
   const gold = Math.floor(wen / 10_000), silver = Math.floor((wen % 10_000) / 100), copper = wen % 100;
   const parts: string[] = [];
   if (gold) parts.push(`${gold}兩黃金`);

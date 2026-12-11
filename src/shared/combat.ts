@@ -55,11 +55,11 @@ const pick = <T>(list: T[], r: number): T => list[Math.min(list.length - 1, Math
 
 function hitWord(dmg: number, max: number, weapon: boolean): string {
   const r = max ? dmg / max : 1;
-  if (r < 0.05) return weapon ? "結果輕輕劃過，只係擦損咗少少皮。" : "結果輕輕擦中，$n似乎冇咩感覺。";
-  if (r < 0.1) return weapon ? "結果「嗤」一聲劃出一道血口！" : "結果打中咗，$n痛到皺一皺眉。";
-  if (r < 0.2) return weapon ? "結果砍個正著，鮮血即刻湧咗出嚟！" : "結果「砰」一聲打個正著，$n退咗幾步！";
-  if (r < 0.35) return weapon ? "結果深深砍入去，$n痛到成個人一震！" : "結果重重擊中，$n悶哼一聲，嘴角滲出血嚟！";
-  return weapon ? "結果一下見骨，$n慘叫一聲，鮮血狂噴！" : "結果呢一擊勢大力沉，$n成個人飛咗出去！";
+  if (r < 0.05) return weapon ? "結果輕輕劃過，只擦破了一點皮。" : "結果輕輕擦中，$n似乎沒什麼感覺。";
+  if (r < 0.1) return weapon ? "結果「嗤」一聲劃出一道血口！" : "結果打中了，$n痛得皺了皺眉。";
+  if (r < 0.2) return weapon ? "結果砍個正著，鮮血立刻湧了出來！" : "結果「砰」一聲打個正著，$n退了幾步！";
+  if (r < 0.35) return weapon ? "結果深深砍了進去，$n痛得整個人一震！" : "結果重重擊中，$n悶哼一聲，嘴角滲出血來！";
+  return weapon ? "結果一下見骨，$n慘叫一聲，鮮血狂噴！" : "結果這一擊勢大力沉，$n整個人飛了出去！";
 }
 
 /**
@@ -73,7 +73,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
   const basic = attackBasic(a);
   const sp = basic ? special(a, basic.id) : undefined;
   const attLv = basic ? effLevel(a.m, basic.id) : 0;
-  const moves = sp?.moves?.length ? sp.moves : !a.weapon && a.moves?.length ? a.moves : basic?.moves ?? [{ text: "$N撲向$n嘅$l。" }];
+  const moves = sp?.moves?.length ? sp.moves : !a.weapon && a.moves?.length ? a.moves : basic?.moves ?? [{ text: "$N撲向$n的$l。" }];
   const move = opts.move ?? pick(moves, rand());
   const limb = pick(LIMBS, rand());
   let blowCondition: string | undefined;
@@ -90,7 +90,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
   const guardDown = d.m.berserk ? 0.7 : 1;
   const dp = power(effLevel(d.m, "dodge"), d.m.exp, d.attrs.dex) * guardDown;
   if (rand() * (ap + dp) < dp) {
-    const texts = d.defend ?? dodgeSp?.dodge ?? C.skills.get("dodge")?.dodge ?? ["$n閃開咗。"];
+    const texts = d.defend ?? dodgeSp?.dodge ?? C.skills.get("dodge")?.dodge ?? ["$n閃開了。"];
     learn(d, "dodge");
     learn(d, dodgeSp?.id);
     return { text: `${text}\n${pick(texts, rand())}`, hit: false, damage: 0 };
@@ -100,7 +100,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
   const pp = power(effLevel(d.m, "parry"), d.m.exp, d.attrs.str) * guardDown;
   if (rand() * (ap + pp) < pp / 2) {
     const own = d.weapon ? C.skills.find((s) => !s.basic && s.weapon === d.weapon!.kind) : C.skills.find((s) => !s.basic && !!s.moves && !s.weapon);
-    const texts = d.defend ?? parrySp?.parry ?? own?.parry ?? C.skills.get("parry")?.parry ?? ["$n擋開咗。"];
+    const texts = d.defend ?? parrySp?.parry ?? own?.parry ?? C.skills.get("parry")?.parry ?? ["$n擋開了。"];
     learn(d, "parry");
     learn(d, parrySp?.id);
     return { text: `${text}\n${pick(texts, rand()).replace(/\$w/g, d.weapon?.name ?? "雙手")}`, hit: false, damage: 0 };
@@ -124,7 +124,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
     c[move.condition.id] = Math.max(c[move.condition.id] ?? 0, move.condition.ticks);
     blowCondition = move.condition.id;
   }
-  if (d.m.qi.cur > 0) text += `（$n睇落${healthWord(d.m.qi)}）`;
+  if (d.m.qi.cur > 0) text += `（$n看起來${healthWord(d.m.qi)}）`;
   // experience: only for hitting someone not far below you
   if (a.player && d.m.exp * 3 + 30 >= a.m.exp) {
     a.m.exp += 1 + Math.min(4, Math.floor(Math.max(0, d.m.exp - a.m.exp) / 2000));

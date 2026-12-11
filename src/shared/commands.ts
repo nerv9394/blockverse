@@ -73,102 +73,103 @@ export function findItem(word: string): string | null {
   return some.length === 1 ? some[0].id : null;
 }
 
-export const HELP = `指令可以自由噉打，唔使空格：殺野狗、問展昭御貓、向說書先生打聽五鼠、學王教頭基本拳腳十次、
-買兩個饅頭、拜展昭為師、去北。名講一半都得（展、小二）。我唔明嘅字，你揀一次我就記住；
-都可以自己教：alias 揍 打（教新字）、alias kk 殺野狗（快捷指令）、unalias kk、alias 睇全部。
-一次打幾個指令用分號：n;n;w　　重複：東 5次、掘東×3、#4 西；再做上一個指令打「再」或者撳 ↻ 掣　　清走舊文字：清屏 / cls，或者撳頂部「清屏」　　表情動作一覽：表情 / socials（例如 dunno、hmm、笑展昭）
+export const HELP = `指令可以自由地打，不用空格：殺野狗、問展昭御貓、向說書先生打聽五鼠、學王教頭基本拳腳十次、
+買兩個饅頭、拜展昭為師、去北。名字說一半也行（展、小二）。看不懂的字，你選一次我就記住；
+也可以自己教：alias 揍 打（教新字）、alias kk 殺野狗（快捷指令）、unalias kk、alias 看全部。
+國語和粵語的說法都通（例如 挖／掘、撿／執、看／睇）。
+一次打幾個指令用分號：n;n;w　　重複：東 5次、挖東×3、#4 西；再做上一個指令打「再」或者按 ↻ 按鈕　　清除舊文字：清屏 / cls，或者按頂部「清屏」　　表情動作一覽：表情 / socials（例如 dunno、hmm、笑展昭）
 
-常用指令（括號入面係中文寫法）：
-  n s e w（北 南 東 西）  行去嗰個方向
-  look / l（看） [目標]    睇周圍，或者睇人、細節
-  dig <方向>（掘）        掘隔籬格，例如 dig e
+常用指令（括號裡是中文寫法）：
+  n s e w（北 南 東 西）  往那個方向走
+  look / l（看） [目標]    看四周，或者看人、細節
+  dig <方向>（挖）        挖旁邊的格子，例如 dig e
   place <物品> <方向>（放） 例如 place 木板 n
   craft <物品>（合成）     例如 craft 木板
-  recipes（配方）          睇合成配方
-  i / inventory（背包）    睇身上有咩
-  score / sc（狀態）       睇角色資料、武者等級同經驗
-  hp（氣血）               睇精、氣、神同內力
-  time（時辰）             睇而家係咩時辰
-  skills / sk（技能）       睇你識嘅武功；skills <師父> 睇佢教咩
+  recipes（配方）          看合成配方
+  i / inventory（背包）    看身上有什麼
+  score / sc（狀態）       看角色資料、武者等級和經驗
+  hp（氣血）               看精、氣、神和內力
+  time（時辰）             看現在是什麼時辰
+  skills / sk（技能）       看你會的武功；skills <師父> 看他教什麼
   apprentice <人>（拜師）  拜師，例如 apprentice 展昭
   learn <人> <武功> [次數]（學）  例如 learn 王教頭 基本拳腳 10
-  practice <基本武功> [次數]（練） 練 enable 咗嘅特殊武功，例如 practice sword 10
-  enable <基本> <特殊>（激發）  例如 enable sword 南俠劍法；淨打 enable 睇而家用緊咩
+  practice <基本武功> [次數]（練） 練 enable 了的特殊武功，例如 practice sword 10
+  enable <基本> <特殊>（激發）  例如 enable sword 南俠劍法；只打 enable 看現在用的是什麼
   dazuo <數>（打坐）       用氣練內力，例如 dazuo 30（要學過內功）
   tuna <數>（吐納）        用精練神，例如 tuna 30（要學過內功）
   halt（停）               停止打坐、吐納，或者停止比試
-  fight <人>（比試）       同人切磋，打到一方唔夠氣就停
-  kill <人或野獸>（殺）     拚命，打到一方暈低或者死
-  jiali <數>（加力）       每招用幾多內力加強傷害
-  exert（運氣）            用 20 點內力補返氣
-買賣同錢莊（100 文 = 1 兩白銀，100 兩白銀 = 1 兩黃金）：
-  list（價目）             睇呢度啲人賣咩
+  fight <人>（比試）       和人切磋，打到一方氣不夠就停
+  kill <人或野獸>（殺）     拚命，打到一方昏倒或死亡
+  jiali <數>（加力）       每招用多少內力加強傷害
+  exert（運氣）            用 20 點內力補回氣
+買賣和錢莊（100 文 = 1 兩白銀，100 兩白銀 = 1 兩黃金）：
+  list（價目）             看這裡的人賣什麼
   buy <物品> [數量]（買）   例如 buy 饅頭 2
-  sell <物品> [數量]（賣）  雜貨鋪同鐵匠鋪會用半價收
-  deposit <文> / all（存）  喺錢莊存錢；死咗身上啲錢會冇，存咗就唔會
-  withdraw <文> / all（取） 喺錢莊取錢
-  wield / unwield <兵器>   拎起或者收起兵器；wear / remove <衣甲> 著或者除
-  eat <食物>（食）          食嘢補氣，金創藥醫傷
-物品同門：
-  get <物品|all> [數量]（執）  執地上嘅嘢；get 饅頭 from 布袋 由袋攞出嚟
-  drop <物品|all>（放低）      放低喺地上
-  put <物品> in <袋>（放入）   放入布袋（布袋可以裝 20 件）
-  give <物品> to <人>（俾）    例如 俾小二兩個饅頭、送展昭100文
-  open / close / lock / unlock <方向>（開門、閂門、鎖門、開鎖） 自己起嘅木門；鎖要有鑰匙
-絕招同身體：
-  perform [絕招] [人]（使出） 例如 使出御貓三撲；淨打 perform 用第一個識嘅絕招（要內力，有冷卻）
-  fill <酒袋>（裝水）         喺水邊裝清水，喺客店向小二裝酒
-  eat / drink（食、飲）       解毒丹解毒、醒酒湯醒酒；飲酒會醉，醉咗打唔準、行路會行錯
-組隊同戰術：
-  follow <玩家>（跟住）       佢行你就跟住行；follow none 唔再跟
-  team with <玩家>（組隊）     兩個人都打就組成一隊，隊員跟住隊長；team leave 離隊
-  guard <人>（保護）           有人打佢時你有機會擋喺前面；guard none 停
-  charge <人>（衝鋒）          用 20 點氣搶先出手，第一擊特別準同重
-  wimpy <百分比>               氣跌到呢個百分比以下自動逃走，例如 wimpy 30
-  estimate <人>（估）          估吓對方有幾犀利
-傾偈：
-  shout <說話>（大叫）         全世界都聽到
-  chat <說話>（閒聊）、rumor <說話>（謠言，唔會顯示邊個講）、tt <說話>（隊聊）
-  tell <玩家> <說話>（私訊）   淨係佢收到，佢喺邊都得；reply <說話> 覆最後搵你嗰個
-  whisper <玩家> <說話>（耳語） 同一間房，其他人只知你哋講咗悄悄話
-  tune [頻道]                  開或者閂某個頻道（shout、chat、rumor、team、tell）；淨打 tune 睇狀態
-  ignore [玩家]                唔再收某個玩家講嘅嘢；再打一次取消；淨打 ignore 睇名單
+  sell <物品> [數量]（賣）  雜貨鋪和鐵匠鋪用半價收，當舖用六成價收
+  deposit <文> / all（存）  在錢莊存錢；死了身上的錢會不見，存起來就不會
+  withdraw <文> / all（取） 在錢莊取錢
+  wield / unwield <兵器>   拿起或收起兵器；wear / remove <衣甲> 穿上或脫下
+  eat <食物>（吃）          吃東西補氣，金創藥治傷
+物品和門：
+  get <物品|all> [數量]（撿）  撿地上的東西；get 饅頭 from 布袋 從袋子拿出來
+  drop <物品|all>（放下）      放在地上
+  put <物品> in <袋>（放進）   放進布袋（布袋可以裝 20 件）
+  give <物品> to <人>（給）    例如 給小二兩個饅頭、送展昭100文
+  open / close / lock / unlock <方向>（開門、關門、鎖門、開鎖） 自己蓋的木門；鎖門要有鑰匙
+絕招和身體：
+  perform [絕招] [人]（使出） 例如 使出御貓三撲；只打 perform 就用第一個會的絕招（要內力，有冷卻）
+  fill <酒袋>（裝水）         在水邊裝清水，在客店向小二裝酒
+  eat / drink（吃、喝）       解毒丹解毒、醒酒湯醒酒；喝酒會醉，醉了打不準、走路會走錯
+組隊和戰術：
+  follow <玩家>（跟隨）       他走你就跟著走；follow none 不再跟
+  team with <玩家>（組隊）     兩人都打就組成一隊，隊員跟著隊長；team leave 離隊
+  guard <人>（保護）           有人打他時你有機會擋在前面；guard none 停止
+  charge <人>（衝鋒）          用 20 點氣搶先出手，第一擊特別準又重
+  wimpy <百分比>               氣降到這個百分比以下就自動逃走，例如 wimpy 30
+  estimate <人>（估量）        估量一下對方有多厲害
+聊天：
+  shout <話>（大喊）           全世界都聽得到
+  chat <話>（閒聊）、rumor <話>（謠言，不顯示是誰說的）、tt <話>（隊伍頻道）
+  tell <玩家> <話>（私訊）     只有他收得到，他在哪裡都行；reply <話> 回覆最後找你的人
+  whisper <玩家> <話>（耳語）  同一個地方，其他人只知道你們說了悄悄話
+  tune [頻道]                  開啟或關閉某個頻道（shout、chat、rumor、team、tell）；只打 tune 看狀態
+  ignore [玩家]                不再收某個玩家說的話；再打一次取消；只打 ignore 看名單
 江湖技藝：
-  backstab <人>（偷襲）       對方未打交時偷襲，成功就重擊兼令佢暈一陣；靠潛蹤術同敏捷
-  berserk（拚命）             用 30 點神發狂一陣：出手重三成，但守得差
-  sneak <方向>（潛行）         靜靜雞行過去，冇人察覺，兇獸一陣間都唔會撲你
-  steal <物品|錢> from <人>（偷） 靠妙手同敏捷；失手會俾人捉住
-  search（搜索）              喺野外搵草藥、靈芝
-  identify <物品>（鑑定）      睇清楚件嘢有咩用
-  study <書> [次數]（讀）      讀書學武功，要識字；說書先生教讀書識字同賣書
-  heal [人]（醫）             用醫術幫人或者自己醫傷，醫術高可以逼毒
+  backstab <人>（偷襲）       趁對方還沒交手時偷襲，成功就重擊並讓他暈眩一陣；靠潛蹤術和敏捷
+  berserk（拚命）             用 30 點神發狂一陣：出手重三成，但防守變差
+  sneak <方向>（潛行）         悄悄走過去，沒有人察覺，兇獸一時也不會撲向你
+  steal <物品|錢> from <人>（偷） 靠妙手和敏捷；失手會被人抓住
+  search（搜索）              在野外找草藥、靈芝
+  identify <物品>（鑑定）      看清楚東西有什麼用
+  study <書> [次數]（讀）      讀書學武功，要識字；說書先生教讀書識字也賣書
+  heal [人]（醫）             用醫術替人或自己治傷，醫術高還能逼毒
 江湖生活：
-  read [號碼]（睇告示）        睇廣場告示板；post <標題> <內容>（貼告示）
-  clan（幫派）                 clan create <名>（開幫，五十兩）、clan invite <玩家>、clan join <名>、clan leave、clan say <說話>
-  nick <綽號>                  改綽號；finger <玩家>（查）睇人哋資料；praise <玩家>（稱讚）
-  keep / unkeep <物品>         保留住唔會賣、唔會 drop all；abandon <武功>（放棄）
-  gain（進度）                 睇上次 gain 之後得咗幾多經驗同技能
+  read [號碼]（看告示）        看廣場告示板；post <標題> <內容>（貼告示）
+  clan（幫派）                 clan create <名>（開幫，五十兩）、clan invite <玩家>、clan join <名>、clan leave、clan say <話>
+  nick <綽號>                  改綽號；finger <玩家>（查）看別人的資料；praise <玩家>（稱讚）
+  keep / unkeep <物品>         保留著不會賣出、不會 drop all；abandon <武功>（放棄）
+  gain（進度）                 看上次 gain 之後得到多少經驗和技能
 任務：
-  quest <人>（任務）        向人攞任務，或者 ask <人> about 任務；淨打 quest 睇手上嘅任務
-  report（交差）            做完返去搵俾任務嗰個人交差
-  giveup（放棄任務）        放棄手上嘅任務
-  打鬥中行開有一半機會走得甩；死咗會喺城隍廟醒返，但會失去身上啲錢同少少經驗
-  describe <描述>         寫自己嘅外觀
-  retire <角色名>（歸隱）  放棄呢個角色，身上物品全部消失，重新建立角色
-  ask <人> about <事>（問） 向人打聽，例如 ask 說書先生 about 五鼠；唔講事就會話你知可以問咩
-  say <說話> 或者 '說話     講嘢
+  quest <人>（任務）        向人接任務，或者 ask <人> about 任務；只打 quest 看手上的任務
+  report（交差）            做完回去找給任務的人交差
+  giveup（放棄任務）        放棄手上的任務
+  打鬥中離開有一半機會逃得掉；死了會在城隍廟醒來，但會失去身上的錢和一點經驗
+  describe <描述>         寫自己的外觀
+  retire <角色名>（歸隱）  放棄這個角色，身上物品全部消失，重新建立角色
+  ask <人> about <事>（問） 向人打聽，例如 ask 說書先生 about 五鼠；不說什麼事就會告訴你可以問什麼
+  say <話> 或者 '話        說話
   emote <動作> 或者 :動作   做動作
-起場景（要企喺自己鋪嘅木地板上面）：
-  roomname <名>          改場景名
+建立場景（要站在自己鋪的木地板上）：
+  roomname <名>          改場景名稱
   roomdesc <描述>         寫場景描述
-  detail <細節> <描述>     加細節，人哋可以 look <細節>
+  detail <細節> <描述>     加細節，別人可以 look <細節>
   undetail <細節>          刪除細節
-多人（同朋友玩）：
-  host（開房）            將而家嘅世界開放俾朋友，會顯示房號
-  join <房號>（加入）      加入朋友嘅房
-  bring（帶入）            加入之後，申請帶你嘅單機角色入去（要經評定）
-  who（邊個）              睇邊個喺度
-  leave（離開）            離開房，返去自己嘅世界
+多人（和朋友一起玩）：
+  host（開房）            把現在的世界開放給朋友，會顯示房號
+  join <房號>（加入）      加入朋友的房間
+  bring（帶入）            加入之後，申請帶你的單機角色進去（要經過驗證）
+  who（誰）              看誰在這裡
+  leave（離開）            離開房間，回到自己的世界
 其他：map（地圖）開關小地圖、world（世界）切換世界、help（說明）`;
 
 /** One command and every word for it (C.verbs, from data/verbs.ts). */
@@ -328,8 +329,8 @@ export function teachWord(word: string, verb: string): boolean {
 }
 
 /** Commands worth offering for someone or something named in a line. */
-const FOR_PERSON: [string, string][] = [["ask", "問"], ["fight", "打"], ["kill", "殺"], ["apprentice", "拜"], ["look", "睇"]];
-const FOR_ITEM: [string, string][] = [["buy", "買"], ["sell", "賣"], ["eat", "食"], ["wield", "拎"], ["wear", "著"]];
+const FOR_PERSON: [string, string][] = [["ask", "問"], ["fight", "打"], ["kill", "殺"], ["apprentice", "拜"], ["look", "看"]];
+const FOR_ITEM: [string, string][] = [["buy", "買"], ["sell", "賣"], ["eat", "吃"], ["wield", "拿"], ["wear", "穿"]];
 
 function unknown(line: string, ctx: ParseContext): Parsed {
   const who = [...(ctx.people ?? [])].sort((a, b) => b.length - a.length).find((n) => n && line.includes(n));
@@ -337,7 +338,7 @@ function unknown(line: string, ctx: ParseContext): Parsed {
     const word = line.replace(who, "").trim();
     return {
       kind: "unknown", word,
-      message: `唔肯定你想同${who}做咩，揀一個吖${word ? `（揀咗之後，我會記住「${word}」嘅意思）` : ""}：`,
+      message: `不確定你想對${who}做什麼，選一個吧${word ? `（選了之後，我會記住「${word}」的意思）` : ""}：`,
       options: FOR_PERSON.map(([verb, zh]) => ({ label: `${zh}${who}`, line: `${verb} ${who}`, verb })),
     };
   }
@@ -346,7 +347,7 @@ function unknown(line: string, ctx: ParseContext): Parsed {
     const word = line.replace(itemWord, "").replace(new RegExp(NUM + UNIT), "").trim();
     return {
       kind: "unknown", word,
-      message: `唔肯定你想點處理${itemWord}，揀一個吖${word ? `（揀咗之後，我會記住「${word}」嘅意思）` : ""}：`,
+      message: `不確定你想怎麼處理${itemWord}，選一個吧${word ? `（選了之後，我會記住「${word}」的意思）` : ""}：`,
       options: FOR_ITEM.map(([verb, zh]) => ({ label: `${zh}${itemWord}`, line: `${verb} ${itemWord}`, verb })),
     };
   }
@@ -358,9 +359,9 @@ function unknown(line: string, ctx: ParseContext): Parsed {
       const dd = distance(first, w);
       if (dd < bd) { bd = dd; best = w; }
     }
-    if (best) return { kind: "error", message: `冇「${first}」呢個指令。你係咪想打 ${best}？` };
+    if (best) return { kind: "error", message: `沒有「${first}」這個指令。你是不是想打 ${best}？` };
   }
-  return { kind: "error", message: `唔明「${line}」。打 help 睇說明，或者撳下面嘅掣。` };
+  return { kind: "error", message: `看不懂「${line}」。打 help 看說明，或者按下面的按鈕。` };
 }
 
 export function parse(input: string, player: string, at: { x: number; y: number }, ctx: ParseContext = {}): Parsed {
@@ -443,10 +444,10 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     }
     case "kill": case "fight":
       return rest ? { kind: "action", action: { type: verb, player, target: rest } }
-        : { kind: "error", message: verb === "kill" ? "殺邊個？例如 殺野狗" : "同邊個打？例如 打王教頭" };
+        : { kind: "error", message: verb === "kill" ? "殺邊個？例如 殺野狗" : "跟誰打？例如 打王教頭" };
     case "jiali": {
       const n = parseNumber(rest) ?? takeCount(rest).n;
-      return n !== undefined && n !== null ? { kind: "action", action: { type: "jiali", player, amount: n } } : { kind: "error", message: "用法：加力 <數>，例如 加力5；加力0 唔加力" };
+      return n !== undefined && n !== null ? { kind: "action", action: { type: "jiali", player, amount: n } } : { kind: "error", message: "用法：加力 <數>，例如 加力5；加力0 不加力" };
     }
     case "exert":
       return { kind: "action", action: { type: "exert", player } };
@@ -456,7 +457,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       const c = takeCount(rest);
       const item = findItem(c.text);
       return item ? { kind: "action", action: { type: verb, player, item, count: c.n } }
-        : { kind: "error", message: `${verb === "buy" ? "買" : "賣"}咩？例如 ${verb === "buy" ? "買兩個饅頭" : "賣鐵 3"}` };
+        : { kind: "error", message: `${verb === "buy" ? "買" : "賣"}什麼？例如 ${verb === "buy" ? "買兩個饅頭" : "賣鐵 3"}` };
     }
     case "deposit": case "withdraw": {
       const all = ["all", "全部", "晒", "所有"].includes(rest.toLowerCase()) || rest === "" && false;
@@ -466,7 +467,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     }
     case "wield": case "wear": case "eat": {
       const item = findItem(rest);
-      return item ? { kind: "action", action: { type: verb, player, item } } : { kind: "error", message: `${verb === "eat" ? "食" : verb === "wear" ? "著" : "拎"}咩？` };
+      return item ? { kind: "action", action: { type: verb, player, item } } : { kind: "error", message: `${verb === "eat" ? "吃" : verb === "wear" ? "穿" : "拿"}什麼？` };
     }
     case "unwield":
       return { kind: "action", action: { type: "unwield", player } };
@@ -498,15 +499,15 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return rest ? { kind: "action", action: { type: "charge", player, target: rest } } : { kind: "error", message: "衝向邊個？例如 衝鋒山賊" };
     case "wimpy": {
       const n = parseNumber(rest.replace(/%$/, ""));
-      return n !== null ? { kind: "action", action: { type: "wimpy", player, percent: n } } : { kind: "error", message: "用法：wimpy <百分比>，例如 wimpy 30；wimpy 0 唔逃" };
+      return n !== null ? { kind: "action", action: { type: "wimpy", player, percent: n } } : { kind: "error", message: "用法：wimpy <百分比>，例如 wimpy 30；wimpy 0 不逃" };
     }
     case "estimate":
       return rest ? { kind: "estimate", target: rest } : { kind: "error", message: "估邊個？例如 估山賊" };
     case "shout":
-      return rest ? { kind: "action", action: { type: "shout", player, text: rest } } : { kind: "error", message: "你想叫咩？" };
+      return rest ? { kind: "action", action: { type: "shout", player, text: rest } } : { kind: "error", message: "你想喊什麼？" };
     case "chat": case "rumor": case "teamtalk": {
       const channel = verb === "teamtalk" ? "team" : verb;
-      return rest ? { kind: "action", action: { type: "channel", player, channel, text: rest } } : { kind: "error", message: "你想講咩？" };
+      return rest ? { kind: "action", action: { type: "channel", player, channel, text: rest } } : { kind: "error", message: "你想說什麼？" };
     }
     case "tell": case "whisper": {
       // tell <玩家> <說話> | 話俾阿強知今晚見
@@ -515,7 +516,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return who && t ? { kind: "action", action: { type: verb, player, target: who, text: t } } : { kind: "error", message: `用法：${verb} <玩家> <說話>` };
     }
     case "reply":
-      return rest ? { kind: "reply", text: rest } : { kind: "error", message: "覆咩？" };
+      return rest ? { kind: "reply", text: rest } : { kind: "error", message: "回覆什麼？" };
     case "tune":
       return { kind: "tune", channel: rest || undefined };
     case "ignore":
@@ -526,7 +527,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "action", action: { type: "berserk", player } };
     case "sneak": {
       const d = parseDir(rest);
-      return d ? { kind: "action", action: { type: "sneak", player, dir: d } } : { kind: "error", message: "潛行去邊？例如 潛行北" };
+      return d ? { kind: "action", action: { type: "sneak", player, dir: d } } : { kind: "error", message: "潛行去哪裡？例如 潛行北" };
     }
     case "steal": {
       // steal <item|money> from <npc> | 偷小二錢 | 偷楊老闆嘅解毒丹
@@ -534,13 +535,13 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       const [who, what] = m ? [m[2], m[1]] : splitTarget(rest.replace(/嘅/, " "), ctx);
       const w = what.replace(/^嘅/, "").trim();
       const item = !w || /^(money|錢|銀|銅錢)$/i.test(w) ? "money" : findItem(w);
-      return who && item ? { kind: "action", action: { type: "steal", player, target: who, item } } : { kind: "error", message: "偷邊個嘅咩？例如 偷小二錢、steal 解毒丹 from 楊老闆" };
+      return who && item ? { kind: "action", action: { type: "steal", player, target: who, item } } : { kind: "error", message: "偷誰的什麼？例如 偷小二錢、steal 解毒丹 from 楊老闆" };
     }
     case "search":
       return { kind: "action", action: { type: "search", player } };
     case "identify": {
       const item = findItem(rest);
-      return item ? { kind: "identify", item } : { kind: "error", message: "鑑定咩？" };
+      return item ? { kind: "identify", item } : { kind: "error", message: "鑑定什麼？" };
     }
     case "study": {
       const c = takeCount(rest);
@@ -552,7 +553,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     case "post": {
       const [title, ...text] = args;
       return title && text.length ? { kind: "action", action: { type: "post", player, title, text: text.join(" ") } }
-        : { kind: "error", message: "用法：post <標題> <內容>，例如 post 求購 收靈芝，價錢好傾" };
+        : { kind: "error", message: "用法：post <標題> <內容>，例如 post 求購 收靈芝，價錢好商量" };
     }
     case "read": {
       const n = parseNumber(rest.replace(/^(board|告示|號)/, "").replace(/號$/, "").trim());
@@ -564,7 +565,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       if (!op) return { kind: "clan" };
       const ops: Record<string, "create" | "invite" | "join" | "leave" | "say"> = { create: "create", invite: "invite", join: "join", leave: "leave", say: "say" };
       return ops[op] ? { kind: "action", action: { type: "clan", player, op: ops[op], ...(name ? { name } : {}) } }
-        : { kind: "error", message: "用法：clan create/invite/join/leave/say …；淨打 clan 睇幫派" };
+        : { kind: "error", message: "用法：clan create/invite/join/leave/say …；只打 clan 看幫派" };
     }
     case "clancreate": case "claninvite": case "clanjoin": case "clanleave": case "clansay": {
       const op = verb.slice(4) as "create" | "invite" | "join" | "leave" | "say";
@@ -574,7 +575,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "action", action: { type: "nick", player, nick: rest } };
     case "keep": case "unkeep": {
       const item = findItem(rest);
-      return item ? { kind: "action", action: { type: "keep", player, item, on: verb === "keep" } } : { kind: "error", message: "保留咩？" };
+      return item ? { kind: "action", action: { type: "keep", player, item, on: verb === "keep" } } : { kind: "error", message: "保留什麼？" };
     }
     case "abandon": {
       const [w, confirm] = args;
@@ -594,13 +595,13 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       const c = takeCount(m ? m[1] : rest);
       const all = ["all", "全部", "晒", "所有", ""].includes(c.text.toLowerCase());
       const item = all ? "all" : findItem(c.text);
-      if (!item || (m && !bag)) return { kind: "error", message: "執咩？例如 執饅頭、get all、get 饅頭 from 布袋" };
+      if (!item || (m && !bag)) return { kind: "error", message: "撿什麼？例如 撿饅頭、get all、get 饅頭 from 布袋" };
       return { kind: "action", action: { type: "get", player, item, count: c.n, ...(bag ? { from: bag } : {}) } };
     }
     case "drop": {
       const c = takeCount(rest);
       const item = ["all", "全部", "晒", "所有"].includes(c.text.toLowerCase()) ? "all" : findItem(c.text);
-      return item ? { kind: "action", action: { type: "drop", player, item, count: c.n } } : { kind: "error", message: "放低咩？例如 放低狗皮、drop all" };
+      return item ? { kind: "action", action: { type: "drop", player, item, count: c.n } } : { kind: "error", message: "放下什麼？例如 放下狗皮、drop all" };
     }
     case "put": {
       const m = rest.match(/^(.+?)\s*(?:in|into|入|入去|落)\s*(.+)$/i);
@@ -608,7 +609,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       const item = c ? findItem(c.text) : null;
       const into = m ? findItem(m[2]) : null;
       return item && into ? { kind: "action", action: { type: "put", player, item, count: c!.n, into } }
-        : { kind: "error", message: "用法：put <物品> in <袋>，例如 放饅頭入布袋" };
+        : { kind: "error", message: "用法：put <物品> in <袋>，例如 放饅頭進布袋" };
     }
     case "give": {
       // give <item> [n] to <who> | give <who> <item> | 俾小二兩個饅頭 | 送展昭100文
@@ -617,13 +618,13 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       const c = takeCount(what);
       const moneyWord = /^(money|錢|銅錢|文|文錢|銀|銀両|銀兩)$/i.test(c.text) || (/^\d+$/.test(what.replace(/文$|文錢$/, "")) && /文/.test(what));
       const item = moneyWord ? "money" : findItem(c.text);
-      if (!who || !item) return { kind: "error", message: "俾咩俾邊個？例如 俾小二兩個饅頭、送展昭100文、give 饅頭 to 小二" };
+      if (!who || !item) return { kind: "error", message: "把什麼給誰？例如 給小二兩個饅頭、送展昭100文、give 饅頭 to 小二" };
       return { kind: "action", action: { type: "give", player, target: who, item, count: c.n } };
     }
     case "open": case "close": case "lock": case "unlock": {
       const d = parseDir(rest.replace(/(道門|度門|扇門|門)/g, "").trim() || "");
       return d ? { kind: "action", action: { type: "door", player, dir: d, op: verb } }
-        : { kind: "error", message: "邊個方向嘅門？例如 開門北、close s、lock e" };
+        : { kind: "error", message: "哪個方向的門？例如 開門北、close s、lock e" };
     }
     case "quest":
       return rest ? { kind: "action", action: { type: "quest", player, target: rest.replace(/^(搵|揾|向|問)/, "").trim() } } : { kind: "quest" };
@@ -642,7 +643,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     case "host":
       return { kind: "host" };
     case "join":
-      return /^[a-z0-9]{6}$/i.test(args[0] ?? "") ? { kind: "join", code: args[0].toLowerCase() } : { kind: "error", message: "用法：join <6 個字母嘅房號>" };
+      return /^[a-z0-9]{6}$/i.test(args[0] ?? "") ? { kind: "join", code: args[0].toLowerCase() } : { kind: "error", message: "用法：join <6 個字母的房號>" };
     case "leave":
       return { kind: "leave" };
     case "who":
@@ -650,17 +651,17 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     case "bring":
       return { kind: "export" };
     case "say":
-      return rest ? { kind: "say", text: rest } : { kind: "error", message: "你想講咩？" };
+      return rest ? { kind: "say", text: rest } : { kind: "error", message: "你想說什麼？" };
     case "emote":
-      return rest ? { kind: "emote", text: rest } : { kind: "error", message: "你想做咩動作？" };
+      return rest ? { kind: "emote", text: rest } : { kind: "error", message: "你想做什麼動作？" };
     case "dig": {
       const d = parseDir(rest);
-      if (!d) return { kind: "error", message: "掘邊個方向？例如 掘東、dig e" };
+      if (!d) return { kind: "error", message: "挖哪個方向？例如 挖東、dig e" };
       return { kind: "action", action: { type: "dig", player, ...offset(d) } };
     }
     case "place": {
       // 放饅頭入布袋: put into a bag
-      const into = rest.match(/^(.+?)\s*(?:入|落)去?\s*(.+)$/);
+      const into = rest.match(/^(.+?)\s*(?:入|落|進)去?\s*(.+)$/);
       if (into && C.items.get(findItem(into[2]) ?? "")?.container) {
         const c = takeCount(into[1]);
         const item = findItem(c.text);
@@ -676,7 +677,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     case "craft": {
       const item = findItem(takeCount(rest).text);
       const recipe = C.recipes.find((r) => r.output.item === item);
-      if (!recipe) return { kind: "error", message: "合成咩？打 recipes 睇配方。" };
+      if (!recipe) return { kind: "error", message: "合成什麼？打 recipes 看配方。" };
       return { kind: "action", action: { type: "craft", player, recipe: recipe.id } };
     }
     case "retire":

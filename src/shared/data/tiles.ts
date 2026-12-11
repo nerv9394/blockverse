@@ -31,8 +31,8 @@ export const TILES: TileDef[] = [
   { id: "herbshop", name: "藥舖",   glyph: "藥", color: "#fff3d6", bg: "#3d6a3a", walkable: true,  drop: null, hardness: 0 },
   { id: "pawnshop", name: "當舖",   glyph: "當", color: "#fff3d6", bg: "#5a3a6a", walkable: true,  drop: null, hardness: 0 },
   // doors players build: closed blocks the way, open lets people through
-  { id: "door",      name: "木門（閂住）", glyph: "扉", color: "#fff3d6", bg: "#6b4a2a", walkable: false, drop: "mumen", hardness: 2 },
-  { id: "door_open", name: "木門（開咗）", glyph: "口", color: "#fff3d6", bg: "#8a6a4a", walkable: true,  drop: "mumen", hardness: 2 },
+  { id: "door",      name: "木門（關著）", glyph: "扉", color: "#fff3d6", bg: "#6b4a2a", walkable: false, drop: "mumen", hardness: 2 },
+  { id: "door_open", name: "木門（開了）", glyph: "口", color: "#fff3d6", bg: "#8a6a4a", walkable: true,  drop: "mumen", hardness: 2 },
   // 茉花村 and 陷空島 (world generation 4)
   { id: "pier",     name: "木橋",   glyph: "≡", color: "#e8d3a8", bg: "#7a5a36", walkable: true,  drop: null, hardness: 0 },
   { id: "fence",    name: "籬笆",   glyph: "#", color: "#c9b48a", bg: "#4a3d2a", walkable: false, drop: null, hardness: 0 },

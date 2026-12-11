@@ -155,7 +155,7 @@ test("NPCs stand in their buildings, greet visitors and answer questions", () =>
   assert.ok(a.message.includes("戲言"));
   assert.ok(g.apply({ type: "ask", player: "p", target: "zhan zhao", topic: "" }).message.includes("巨闕"));
   assert.ok(g.apply({ type: "ask", player: "p", target: "南俠展昭", topic: "name" }).message.includes("在下展昭"));
-  assert.ok(g.apply({ type: "ask", player: "p", target: "展昭", topic: "天氣" }).message.includes("唔係好清楚"));
+  assert.ok(g.apply({ type: "ask", player: "p", target: "展昭", topic: "天氣" }).message.includes("不是很清楚"));
   assert.equal(g.apply({ type: "ask", player: "p", target: "說書先生", topic: "五鼠" }).ok, false, "not here");
 });
 
@@ -199,7 +199,7 @@ test("anyone may learn basic skills from 王教頭; lessons cost 精 and 潛能;
   const r = g.apply({ type: "learn", player: "p", target: "王教頭", skill: "unarmed", times: 50 });
   assert.equal(r.ok, true, r.message);
   assert.equal(m.skills.unarmed.lv, 3, "no experience: capped at level 3");
-  assert.ok(r.message.includes("經驗唔夠"));
+  assert.ok(r.message.includes("經驗不夠"));
   assert.ok(m.pot < 100 && m.jing.cur < m.jing.max);
   assert.equal(g.apply({ type: "learn", player: "p", target: "王教頭", skill: "nanxiajian" }).ok, false);
   m.exp = 5000; // enough for level 36
@@ -207,7 +207,7 @@ test("anyone may learn basic skills from 王教頭; lessons cost 精 and 潛能;
   for (let i = 0; i < 30; i++) { m.jing.cur = m.jing.max; g.apply({ type: "learn", player: "p", target: "王教頭", skill: "force", times: 50 }); }
   assert.ok(m.skills.force.lv > 3 && m.skills.force.lv <= 30, `force ${m.skills.force.lv}`);
   assert.equal(m.pot, 0, "潛能 runs out");
-  assert.equal(g.apply({ type: "learn", player: "p", target: "王教頭", skill: "force" }).message, "你嘅潛能已經用晒，要去歷練吓先得。");
+  assert.equal(g.apply({ type: "learn", player: "p", target: "王教頭", skill: "force" }).message, "你的潛能已經用完，要先去歷練一番才行。");
 });
 
 test("拜師 checks the master's demands; disciples learn special skills, enable and practise them", () => {
@@ -450,7 +450,7 @@ test("buy food at the inn, eat it; buy a sword at the smithy, wield it, practise
   p.x = 2; p.y = 3; // 鐵匠鋪
   const poor = g.apply({ type: "buy", player: "p", item: "tiejian" });
   assert.equal(poor.ok, false);
-  assert.ok(poor.message.includes("唔夠"));
+  assert.ok(poor.message.includes("不夠"));
   m.money = 1000;
   assert.equal(g.apply({ type: "buy", player: "p", item: "tiejian" }).ok, true);
   assert.equal(m.money, 700);
@@ -750,19 +750,19 @@ test("NPCs react: words, gestures, fights, deaths, disciples, pairs; once-only a
   // 白玉堂 hates cats
   p.x = q.x = 33; p.y = q.y = -22;
   const cat = g.apply({ type: "say", player: "p", text: "展昭係御貓" });
-  assert.ok(cat.message.includes("你講"));
-  assert.ok(seen(cat).includes("邊個喺度提隻貓"));
-  assert.ok(seen(cat, "q").includes("阿明講"), "others hear it");
+  assert.ok(cat.message.includes("你說"));
+  assert.ok(seen(cat).includes("誰在那裡提那隻貓"));
+  assert.ok(seen(cat, "q").includes("阿明說"), "others hear it");
   assert.equal(g.npcs.get("baiyutang").m.fight.target, "p");
   assert.equal(g.npcs.get("baiyutang").m.fight.kill, false, "only a bout");
-  assert.equal(seen(g.apply({ type: "say", player: "q", text: "貓" })).includes("提隻貓"), false, "cooldown / already fighting");
+  assert.equal(seen(g.apply({ type: "say", player: "q", text: "貓" })).includes("提那隻貓"), false, "cooldown / already fighting");
   // 說書先生 tells a story when asked
   p.x = 5; p.y = -2;
   assert.ok(seen(g.apply({ type: "say", player: "p", text: "講古啦" })).includes("話說"));
   // a fight at the inn makes 店小二 shout
   p.x = -2; p.y = -3;
   const f = g.apply({ type: "fight", player: "p", target: "展昭" });
-  assert.ok(seen(f).includes("打爛嘢要賠"));
+  assert.ok(seen(f).includes("打壞東西要賠"));
   g.apply({ type: "halt", player: "p" });
   // killing a townsman in front of a hero makes the hero attack
   const m = p.martial;
@@ -878,14 +878,14 @@ test("笑昭哥: social gestures find people by nickname, others see it, reactio
   assert.equal(parse("deepbow", "p", at).action.social, "deepbow");
   const r = g.apply(parse("笑昭哥", "p", at).action);
   assert.equal(r.ok, true, r.message);
-  assert.equal(r.message, "你對住展昭笑咗一笑。");
-  assert.ok(r.events.some((e) => e.at && !e.not.includes("q") && e.text === "阿明對住展昭笑咗一笑。"));
+  assert.equal(r.message, "你對著展昭笑了一笑。");
+  assert.ok(r.events.some((e) => e.at && !e.not.includes("q") && e.text === "阿明對著展昭笑了一笑。"));
   const b = g.apply(parse("拱手展爺", "p", at).action);
   assert.ok(b.events.some((e) => e.to === "p" && e.text.includes("還禮")), "a bow gets a bow back");
   const toQ = g.apply(parse("揮手阿強", "p", at).action);
   assert.ok(toQ.events.some((e) => e.to === "q" && e.text === "阿明向你揮揮手。"));
   assert.equal(g.apply(parse("笑包公", "p", at).action).ok, false, "nobody by that name here");
-  assert.equal(g.apply(parse("嘆氣", "p", at).action).message, "你嘆咗一口氣。");
+  assert.equal(g.apply(parse("嘆氣", "p", at).action).message, "你嘆了一口氣。");
   // nicknames elsewhere too
   assert.equal(g.apply({ type: "ask", player: "p", target: "昭哥", topic: "南俠" }).ok, true);
 });
@@ -1014,7 +1014,7 @@ test("絕招: needs level, 內力 and the right weapon; several blows; cooldown;
   const p = hero(g);
   const m = p.martial;
   p.x = -5; p.y = 2; // 武館
-  assert.ok(g.apply({ type: "perform", player: "p", name: "" }).message.includes("未識"));
+  assert.ok(g.apply({ type: "perform", player: "p", name: "" }).message.includes("還不會"));
   m.skills.unarmed = { lv: 40, pts: 0 }; m.skills.qiuranquan = { lv: 20, pts: 0 }; m.enabled.unarmed = "qiuranquan"; m.exp = 50000;
   assert.ok(g.apply({ type: "perform", player: "p", name: "醉打金樽", target: "王教頭" }).message.includes("30 級"));
   m.skills.qiuranquan.lv = 35;
@@ -1098,7 +1098,7 @@ test("guard takes blows; charge strikes first; wimpy runs away; estimate reads s
   for (let i = 0; i < 40; i++) {
     p.martial.qi.cur = p.martial.qi.max; q.martial.qi.cur = q.martial.qi.max;
     const r = g.apply({ type: "tick", player: "p" });
-    if ((r.events ?? []).some((e) => e.text.includes("擋喺阿明前面"))) guarded = true;
+    if ((r.events ?? []).some((e) => e.text.includes("擋在阿明前面"))) guarded = true;
   }
   assert.ok(guarded, "阿強 stepped in");
   // charge
@@ -1165,12 +1165,12 @@ test("study books with enough reading; heal with 醫術; search finds herbs once
   const p = hero(g);
   const m = p.martial;
   p.inventory.quanjing = 1;
-  assert.ok(g.apply({ type: "study", player: "p", item: "quanjing" }).message.includes("識字唔夠"));
+  assert.ok(g.apply({ type: "study", player: "p", item: "quanjing" }).message.includes("識字不夠"));
   m.skills.literate = { lv: 10, pts: 0 }; m.exp = 3000; m.pot = 500;
   for (let i = 0; i < 10; i++) { m.jing.cur = m.jing.max; g.apply({ type: "study", player: "p", item: "quanjing", times: 50 }); }
   assert.ok(m.skills.unarmed.lv > 5 && m.skills.unarmed.lv <= 30);
   // heal
-  assert.ok(g.apply({ type: "heal", player: "p" }).message.includes("唔識"));
+  assert.ok(g.apply({ type: "heal", player: "p" }).message.includes("不會"));
   m.skills.medicine = { lv: 30, pts: 0 };
   m.qi.eff = 20; m.qi.cur = 10; m.jing.cur = m.jing.max; m.conditions = { poison: 10 };
   assert.equal(g.apply({ type: "heal", player: "p" }).ok, true);
@@ -1229,7 +1229,7 @@ test("backstab and berserk hit hard; sneak slips past a bandit; steal can fail a
     delete s.martial.fight;
     const money = s.martial.money;
     const r3 = g3.apply({ type: "steal", player: "p", target: "店小二", item: "money" });
-    if (r3.message.includes("捉個正著")) caught = true;
+    if (r3.message.includes("抓個正著")) caught = true;
     if (s.martial.money > money) got = true;
   }
   assert.ok(caught, "caught at least once");

@@ -28,6 +28,6 @@ export interface QuestLog {
 export function goalText(q: QuestDef, progress: number, itemName: (id: string) => string, npcName: (id: string) => string): string {
   const g = q.goal;
   if ("kill" in g) return `殺${npcName(g.kill.npc)}（${Math.min(progress, g.kill.count)}/${g.kill.count}）`;
-  if ("bring" in g) return `帶${g.bring.count}件${itemName(g.bring.item)}返嚟`;
-  return `去${g.visit.name}${progress ? "（去過喇）" : ""}`;
+  if ("bring" in g) return `帶${g.bring.count}件${itemName(g.bring.item)}回來`;
+  return `去${g.visit.name}${progress ? "（去過了）" : ""}`;
 }

@@ -163,7 +163,8 @@ step when the finger lifts, a slide does nothing, holding keeps walking. Middle:
 tappable lines; 清屏 / cls clears it) and 傾偈 (what players say, shout, tell and channels, with times, kept per world
 in localStorage, unread badge; never cleared by 清屏; typing there talks on chat, a leading / runs a command). Bottom: the pad (only when the map is off) beside at most three rows of chips (fight and people first, then 武功… 背包 狀態 建造… 說明), then the
 command input.
-44px touch targets, 16px inputs. UI and game text in Traditional Chinese (Cantonese wording is fine).
+44px touch targets, 16px inputs. UI and game text in Traditional Chinese, Taiwan written style (台灣書面語; owner's wish
+2026-12-11: no Cantonese in game text). Command words keep both: Mandarin and Cantonese (挖/掘, 撿/執, 看/睇, 說/講).
 Commands are free-form (owner's wish 2026-12-10, "唔好咁死"): `C.verbs` holds every word for each command
 (data/verbs.ts); Chinese needs no spaces (longest command word at the start wins: 打坐 > 打), "向/同/跟 X <verb>"
 puts the person first, counts in Chinese numerals, polite padding stripped, partial names when only one fits.

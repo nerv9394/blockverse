@@ -82,16 +82,16 @@ export function rollAttributes(roll: number, race: string): Attributes {
 
 export function checkName(name: string): string | null {
   const n = name.trim();
-  if (!n) return "名唔可以留空。";
+  if (!n) return "名字不能空白。";
   if ([...n].length > NAME_MAX) return `名最多 ${NAME_MAX} 個字。`;
-  if (/[\s<>&"'`]/.test(n)) return "名唔可以有空格或者符號。";
-  if (BANNED_NAMES.some((b) => n === b)) return "呢個名唔可以用。";
+  if (/[\s<>&"'`]/.test(n)) return "名字不能有空格或符號。";
+  if (BANNED_NAMES.some((b) => n === b)) return "這個名字不能用。";
   return null;
 }
 
 export function checkDesc(desc: string): string | null {
   if ([...desc].length > DESC_MAX_CHARS || desc.split("\n").length > DESC_MAX_LINES) {
-    return `描述太長，請控制喺 ${DESC_MAX_LINES} 行、${DESC_MAX_CHARS} 字以內。`;
+    return `描述太長，請控制在 ${DESC_MAX_LINES} 行、${DESC_MAX_CHARS} 字以內。`;
   }
   return null;
 }
@@ -102,5 +102,5 @@ export function describeCharacter(c: Character): string {
   const gender = C.genders.get(c.gender)?.name ?? "";
   const body = c.attrs.con >= 17 ? "身形壯健" : c.attrs.dex >= 17 ? "身手輕盈" : c.attrs.int >= 17 ? "一臉書卷氣" : "樣貌平平";
   const self = c.desc ? c.desc.trim() + "\n" : "";
-  return `${self}${c.name}係一位${race}${gender}，外表睇落${body}。`;
+  return `${self}${c.name}是一位${race}${gender}，外表看起來${body}。`;
 }

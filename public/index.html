@@ -14,22 +14,22 @@
     <button id="menuBtn" class="chip icon" aria-label="世界選單">☰</button>
     <span id="who" class="who"></span>
     <span id="clock" class="clock"></span>
-    <button id="clearBtn" class="chip" type="button" aria-label="清除舊嘅文字">清屏</button>
+    <button id="clearBtn" class="chip" type="button" aria-label="清除舊的文字">清屏</button>
     <button id="mapBtn" class="chip" aria-pressed="true">地圖</button>
   </header>
-  <button id="status" class="status" type="button" aria-label="精氣神，撳一下睇詳細">
+  <button id="status" class="status" type="button" aria-label="精氣神，按一下看詳細">
     <span class="stat"><em>精</em><i><b id="barJing"></b></i></span>
     <span class="stat"><em>氣</em><i><b id="barQi"></b></i></span>
     <span class="stat"><em>神</em><i><b id="barShen"></b></i></span>
     <span class="stat neili"><em>內力</em><span id="neili">0</span></span>
   </button>
 
-  <div id="minimap" class="minimap" aria-label="地圖：撳格仔向嗰邊行，撳住一直行，撳中間睇周圍"></div>
+  <div id="minimap" class="minimap" aria-label="地圖：按格子往那邊走，按住一直走，按中間看四周"></div>
 
   <div class="views">
     <nav class="tabs" role="tablist">
       <button id="tabLog" class="tab" role="tab" aria-selected="true" type="button">江湖</button>
-      <button id="tabChat" class="tab" role="tab" aria-selected="false" type="button">傾偈<span id="unread" class="unread" hidden></span></button>
+      <button id="tabChat" class="tab" role="tab" aria-selected="false" type="button">聊天<span id="unread" class="unread" hidden></span></button>
     </nav>
     <main id="log" class="log" role="log" aria-live="polite"></main>
     <section id="chat" class="log chatlog" role="log" aria-live="polite" hidden></section>
@@ -38,10 +38,10 @@
   <section class="controls">
     <div class="deck">
       <div class="nav">
-        <div id="pad" class="pad" role="group" aria-label="行路">
+        <div id="pad" class="pad" role="group" aria-label="走路">
           <button type="button" data-dir="n" class="n" aria-label="北">北</button>
           <button type="button" data-dir="w" class="w" aria-label="西">西</button>
-          <button type="button" data-look class="c" aria-label="睇周圍">看</button>
+          <button type="button" data-look class="c" aria-label="看四周">看</button>
           <button type="button" data-dir="e" class="e" aria-label="東">東</button>
           <button type="button" data-dir="s" class="s" aria-label="南">南</button>
         </div>
@@ -63,7 +63,7 @@
       <button type="button" id="randomSeed" class="chip" aria-label="隨機 seed">🎲</button>
       <button type="submit" class="chip primary">進入</button>
     </form>
-    <p class="hint">同一個 seed 一定生成同一個世界。每個世界有自己嘅角色同進度。</p>
+    <p class="hint">同一個 seed 一定生成同一個世界。每個世界有自己的角色和進度。</p>
     <div id="aiRow" class="ai-row" hidden>
       <div class="grow"><strong>AI 幫手</strong><br><span id="aiStatus" class="hint"></span></div>
       <button id="aiBtn" type="button" class="chip" aria-pressed="false">關</button>

@@ -50,7 +50,7 @@ export function hostRoom(code: string, onGuest: (l: Link) => void, onError: (msg
   const Peer = (globalThis as unknown as { Peer: PeerCtor }).Peer;
   const peer = new Peer(PREFIX + code);
   peer.on("connection", (c) => c.on("open", () => onGuest(wrap(c))));
-  peer.on("error", (e) => onError(e.type === "unavailable-id" ? "呢個房號用緊，再試一次。" : `連線出錯：${e.type ?? e.message ?? ""}`));
+  peer.on("error", (e) => onError(e.type === "unavailable-id" ? "這個房號正在使用中，請再試一次。" : `連線出錯：${e.type ?? e.message ?? ""}`));
   return () => peer.destroy();
 }
 
@@ -59,11 +59,11 @@ export function joinRoom(code: string, onOpen: (l: Link) => void, onError: (msg:
   const Peer = (globalThis as unknown as { Peer: PeerCtor }).Peer;
   const peer = new Peer();
   let done = false;
-  const timer = setTimeout(() => { if (!done) { onError("連唔到個房，可能房號錯咗或者主人已經離線。"); peer.destroy(); } }, 15000);
+  const timer = setTimeout(() => { if (!done) { onError("連不上房間，可能房號錯了或房主已經離線。"); peer.destroy(); } }, 15000);
   peer.on("open", () => {
     const c = peer.connect(PREFIX + code.toLowerCase(), { reliable: true, serialization: "json" });
     c.on("open", () => { done = true; clearTimeout(timer); onOpen(wrap(c)); });
   });
-  peer.on("error", (e) => { if (done) return; done = true; clearTimeout(timer); onError(e.type === "peer-unavailable" ? "搵唔到呢個房。" : `連線出錯：${e.type ?? e.message ?? ""}`); peer.destroy(); });
+  peer.on("error", (e) => { if (done) return; done = true; clearTimeout(timer); onError(e.type === "peer-unavailable" ? "找不到這個房間。" : `連線出錯：${e.type ?? e.message ?? ""}`); peer.destroy(); });
   return () => peer.destroy();
 }

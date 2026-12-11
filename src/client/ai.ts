@@ -24,20 +24,20 @@ export function aiReady(): boolean {
   return !!base;
 }
 
-const SYSTEM = `你係一個文字武俠遊戲嘅指令助手。玩家用廣東話、書面語或者英文講佢想做咩，你要喺「候選指令」入面揀一個最貼切嘅。
+const SYSTEM = `你是一個文字武俠遊戲的指令助手。玩家會用國語、粵語或英文說他想做什麼，你要在「候選指令」裡選一個最貼切的。
 規則：
-- 人名可能係暱稱：「昭哥」「展爺」即係展昭，「小二」即係店小二，「五爺」即係白玉堂。
-- 笑、拱手、點頭、揮手呢類動作揀 smile / bow / nod / wave 等，並揀對象啱嘅一個。
-- 問人嘢就揀 ask，題目揀最接近嗰個。
-- 打、揍、挑戰係比試（fight）；殺、斬係 kill。
-- 只係講嘢、閒聊，就揀 say 開頭嗰個。
-- 真係冇一個啱，就揀 none。
+- 人名可能是暱稱：「昭哥」「展爺」就是展昭，「小二」就是店小二，「五爺」就是白玉堂。
+- 笑、拱手、點頭、揮手這類動作選 smile / bow / nod / wave 等，並選對的對象。
+- 向人問事情就選 ask，題目選最接近的那個。
+- 打、揍、挑戰是比試（fight）；殺、斬是 kill。
+- 只是說話、閒聊，就選 say 開頭的那個。
+- 真的沒有一個合適，就選 none。
 例子：
 「笑昭哥」→ smile 展昭
-「同展爺打過」→ fight 展昭
-「展昭係咪御貓」→ ask 展昭 about 御貓
-「肚餓」→ buy 饅頭（如果有得買）或者 eat 饅頭（如果身上有）
-「今日天氣好好」→ say 今日天氣好好`;
+「跟展爺打一場」→ fight 展昭
+「展昭是不是御貓」→ ask 展昭 about 御貓
+「肚子餓」→ buy 饅頭（如果買得到）或者 eat 饅頭（如果身上有）
+「今天天氣真好」→ say 今天天氣真好`;
 
 /** Start a session. Call from a tap: the first time, this starts downloading the model. */
 export async function aiStart(onProgress?: (share: number) => void): Promise<boolean> {

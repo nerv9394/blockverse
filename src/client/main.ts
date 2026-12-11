@@ -103,7 +103,7 @@ function showView(chat: boolean): void {
   $("tabChat").setAttribute("aria-selected", String(chat));
   if (chat) { unread = 0; showUnread(); chatEl.scrollTop = chatEl.scrollHeight; }
   else logEl.scrollTop = logEl.scrollHeight;
-  cmdEl.placeholder = chat ? "直接打字就喺 chat 講；指令前面加 /" : "輸入指令，例如 look、dig e、help";
+  cmdEl.placeholder = chat ? "直接打字就是在 chat 說話；指令前面加 /" : "輸入指令，例如 look、dig e、help";
 }
 const TALK_ACTIONS = new Set(["say", "shout", "channel", "tell", "whisper"]);
 
@@ -163,15 +163,15 @@ function showRoom(): void {
   if (sky) out(sky, "sys");
   if (v.around) out(v.around, "sys");
   const details = v.scene ? Object.keys(v.scene.details) : [];
-  if (details.length) out(`你可以仔細睇睇：${details.join("、")}`, "sys");
+  if (details.length) out(`你可以仔細看看：${details.join("、")}`, "sys");
   const pile = Object.entries(game.ground.get(`${p.x},${p.y}`) ?? {});
   if (pile.length) out(`  地上有：${pile.map(([id, n]) => `${C.items.get(id)?.name ?? id}${n > 1 ? ` × ${n}` : ""}`).join("、")}`, "sys");
   for (const n of game.npcsAt(p.x, p.y)) outTap(`  ${npcLabel(n.def)}(${cap(n.def.ids[0])})`, "npc", () => npcChips(n.def));
   for (const other of game.players.values()) {
-    if (other.id !== ME && other.x === p.x && other.y === p.y && other.character) out(`${other.character.name}企喺度。`, "say");
+    if (other.id !== ME && other.x === p.x && other.y === p.y && other.character) out(`${other.character.name}站在這裡。`, "say");
   }
   const exits = v.exits.map((d) => `${DIRS[d].zh}(${d})`);
-  out(exits.length ? `    出口：${exits.join("、")}` : "    呢度冇明顯嘅出口。", "exits");
+  out(exits.length ? `    出口：${exits.join("、")}` : "    這裡沒有明顯的出口。", "exits");
   drawMap();
   updateStatus();
 }
@@ -188,7 +188,7 @@ function look(target: string): void {
   const npc = game.findNpc(p, t);
   if (npc) {
     const f = game.fighter(npc.s.id);
-    out(`${npcLabel(npc.def)}\n${npc.def.desc}${f ? `\n佢睇落${f.m.faint ? "暈咗" : healthWord(f.m.qi)}。` : ""}`);
+    out(`${npcLabel(npc.def)}\n${npc.def.desc}${f ? `\n看起來${f.m.faint ? "暈過去了" : healthWord(f.m.qi)}。` : ""}`);
     return;
   }
   const scene = game.scenes.get(key(p.x, p.y));
@@ -196,21 +196,21 @@ function look(target: string): void {
   const d = Object.entries(DIRS).find(([id, dir]) => t === id || t === dir.en || t === dir.zh);
   if (d) {
     const tile = C.tiles.get(game.world.get(p.x + d[1].dx, p.y + d[1].dy));
-    out(`${d[1].zh}面係${tile?.name ?? "一片模糊"}。`);
+    out(`${d[1].zh}邊是${tile?.name ?? "一片模糊"}。`);
     return;
   }
-  out("你要睇咩？", "err");
+  out("你要看什麼？", "err");
 }
 
 function inventory(): void {
   const m = me().martial!;
   const inv = Object.entries(me().inventory).filter(([, n]) => n > 0);
-  const mark = (id: string) => (m.wield === id ? "（拎住）" : m.wear === id ? "（著住）" : "");
+  const mark = (id: string) => (m.wield === id ? "（拿著）" : m.wear === id ? "（穿著）" : "");
   const inside = (id: string) => {
     const b = Object.entries(me().bags?.[id] ?? {});
-    return b.length ? `（入面：${b.map(([x, k]) => `${C.items.get(x)?.name ?? x} × ${k}`).join("、")}）` : "";
+    return b.length ? `（裡面：${b.map(([x, k]) => `${C.items.get(x)?.name ?? x} × ${k}`).join("、")}）` : "";
   };
-  out((inv.length ? `你身上帶住：\n${inv.map(([id, n]) => `  ${C.items.get(id)?.name ?? id} × ${n}${mark(id)}${inside(id)}`).join("\n")}` : "你身上冇物品。")
+  out((inv.length ? `你身上帶著：\n${inv.map(([id, n]) => `  ${C.items.get(id)?.name ?? id} × ${n}${mark(id)}${inside(id)}`).join("\n")}` : "你身上沒有物品。")
     + `\n  錢：${formatMoney(m.money)}`, "box");
 }
 
@@ -219,14 +219,14 @@ function questView(): void {
   const q = log?.active ? C.quests.get(log.active.id) : undefined;
   const done = Object.entries(log?.done ?? {}).map(([id, n]) => `${C.quests.get(id)?.name ?? id}${n > 1 ? ` ×${n}` : ""}`);
   out((q ? `手上任務：「${q.name}」（${C.npcs.get(q.giver)?.name ?? ""}）\n  ${game.goalOf(q, log!.active!.progress)}`
-    : "你手上冇任務。搵人問吓「任務」，例如：問王教頭任務。")
+    : "你手上沒有任務。找人問問「任務」，例如：問王教頭任務。")
     + (done.length ? `\n做過：${done.join("、")}` : ""), "box");
 }
 
 function identify(id: string): void {
   const it = C.items.get(id);
   if (!it) return;
-  if (!me().inventory[id] && !Object.keys(game.ground.get(`${me().x},${me().y}`) ?? {}).includes(id)) { out("你身邊冇呢樣嘢。", "err"); return; }
+  if (!me().inventory[id] && !Object.keys(game.ground.get(`${me().x},${me().y}`) ?? {}).includes(id)) { out("你身邊沒有這樣東西。", "err"); return; }
   const lines = [`【${it.name}】`];
   if (it.weapon) lines.push(`  兵器：配合${C.skills.find((s) => !s.basic && s.weapon === it.weapon!.kind)?.name ?? it.weapon.kind}使用，傷害 +${it.weapon.damage}`);
   if (it.armor) lines.push(`  護甲：受傷減 ${it.armor}`);
@@ -236,29 +236,29 @@ function identify(id: string): void {
       f.condition && `會${C.conditions.get(f.condition.id)?.name ?? f.condition.id}`].filter(Boolean);
     lines.push(`  食用：${parts.join("、")}`);
   }
-  if (it.book) lines.push(`  書：讀咗可以將${C.skills.get(it.book.skill)?.name}練到 ${it.book.max} 級（讀書識字要 ${it.book.literate} 級）`);
-  if (it.container) lines.push(`  可以裝 ${it.container} 件嘢`);
+  if (it.book) lines.push(`  書：讀了可以把${C.skills.get(it.book.skill)?.name}練到 ${it.book.max} 級（讀書識字要 ${it.book.literate} 級）`);
+  if (it.container) lines.push(`  可以裝 ${it.container} 件東西`);
   if (it.liquid) lines.push(`  可以裝 ${it.liquid} 啖水或者酒`);
-  if (it.key) lines.push("  可以開鎖同鎖門");
-  if (it.places) lines.push(`  可以放喺地上起建築（${C.tiles.get(it.places)?.name ?? it.places}）`);
-  lines.push(`  價值：${it.price ? formatMoney(it.price) : "唔值錢"}`);
+  if (it.key) lines.push("  可以開鎖和鎖門");
+  if (it.places) lines.push(`  可以放在地上建造（${C.tiles.get(it.places)?.name ?? it.places}）`);
+  lines.push(`  價值：${it.price ? formatMoney(it.price) : "不值錢"}`);
   out(lines.join("\n"), "box");
 }
 
 function boardView(id?: number): void {
-  if (!game.world.placeAt(me().x, me().y)?.text?.board) { out("呢度冇告示板。", "err"); return; }
-  if (!game.board.length) { out("告示板上乜都冇。打 post <標題> <內容> 貼一張。", "sys"); return; }
+  if (!game.world.placeAt(me().x, me().y)?.text?.board) { out("這裡沒有告示板。", "err"); return; }
+  if (!game.board.length) { out("告示板上什麼都沒有。打 post <標題> <內容> 貼一張。", "sys"); return; }
   if (id !== undefined) {
     const n = game.board.find((x) => x.id === id);
-    out(n ? `【第 ${n.id} 號】${n.title}　（${n.author}，${formatClock(n.time)}）\n${n.text}` : "冇呢張告示。", n ? "box" : "err");
+    out(n ? `【第 ${n.id} 號】${n.title}　（${n.author}，${formatClock(n.time)}）\n${n.text}` : "沒有這張告示。", n ? "box" : "err");
     return;
   }
-  out(`告示板：\n${game.board.slice(-15).map((n) => `  ${String(n.id).padStart(3)}. ${n.title}（${n.author}）`).join("\n")}\n（read <號碼> 睇內容）`, "box");
+  out(`告示板：\n${game.board.slice(-15).map((n) => `  ${String(n.id).padStart(3)}. ${n.title}（${n.author}）`).join("\n")}\n（read <號碼> 看內容）`, "box");
 }
 
 function fingerView(name: string): void {
   const o = [...game.players.values()].find((x) => x.character && (x.name === name || x.id === name));
-  if (!o?.character || !o.martial) { out("冇呢個玩家。", "err"); return; }
+  if (!o?.character || !o.martial) { out("沒有這個玩家。", "err"); return; }
   const m = o.martial;
   const master = m.master ? C.npcs.get(m.master) : undefined;
   out(`${o.nick ? `「${o.nick}」` : ""}${o.name}　【${rankOf(m.exp)}】${master ? `　${master.master?.family ?? ""}（師父：${master.name}）` : ""}`
@@ -270,8 +270,8 @@ function clanView(): void {
   const mine = me().clan ? game.clans.get(me().clan!) : undefined;
   const all = [...game.clans.values()];
   const name = (id: string) => game.players.get(id)?.name ?? id;
-  out((mine ? `你嘅幫派：「${mine.name}」　幫主：${name(mine.leader)}\n  幫眾：${mine.members.map(name).join("、")}\n` : "你未有幫派。（clan create <名> 開幫，要五十兩）\n")
-    + (all.length ? `江湖上嘅幫派：${all.map((c) => `「${c.name}」(${c.members.length}人)`).join("、")}` : "江湖上仲未有人開幫。"), "box");
+  out((mine ? `你的幫派：「${mine.name}」　幫主：${name(mine.leader)}\n  幫眾：${mine.members.map(name).join("、")}\n` : "你未有幫派。（clan create <名> 開幫，要五十兩）\n")
+    + (all.length ? `江湖上的幫派：${all.map((c) => `「${c.name}」(${c.members.length}人)`).join("、")}` : "江湖上還沒有人開幫。"), "box");
 }
 
 let gainBase: { exp: number; pot: number; skills: Record<string, number> } | null = null;
@@ -288,13 +288,13 @@ function gainView(): void {
       }
     }
     out(`由上次 gain 到而家：\n  ${lines.join("\n  ")}`, "box");
-  } else out("開始記錄你嘅進度，遲啲再打 gain 睇。", "sys");
+  } else out("開始記錄你的進度，過一陣子再打 gain 看看。", "sys");
   gainBase = now;
 }
 
 function shopList(): void {
   const here = game.npcsAt(me().x, me().y).filter((n) => n.def.sells?.length || n.def.buys || n.def.bank);
-  if (!here.length) { out("呢度冇人做買賣。", "err"); return; }
+  if (!here.length) { out("這裡沒有人做買賣。", "err"); return; }
   const lines: string[] = [];
   for (const n of here) {
     if (n.def.sells?.length) {
@@ -303,11 +303,11 @@ function shopList(): void {
     }
     const stock = Object.entries(game.stock.get(n.s.id) ?? {});
     if (stock.length) {
-      lines.push(`${n.def.name}當咗落嚟、而家放賣嘅：`);
+      lines.push(`${n.def.name}收當後、現在放售的：`);
       for (const [id, k] of stock) { const it = C.items.get(id); if (it) lines.push(`  ${it.name.padEnd(4, "　")} ${formatMoney(it.price ?? 0)}　× ${k}`); }
     }
     if (n.def.buys) lines.push(`${n.def.name}收貨，${n.def.pawn ? "用六成價" : "用半價"}。`);
-    if (n.def.bank) lines.push(`${n.def.name}幫人存錢：deposit / withdraw。你存咗${formatMoney(me().martial!.bank)}。`);
+    if (n.def.bank) lines.push(`${n.def.name}替人存錢：deposit / withdraw。你存了${formatMoney(me().martial!.bank)}。`);
   }
   out(lines.join("\n"), "box");
 }
@@ -331,9 +331,9 @@ function score(): void {
 function skillsView(target?: string): void {
   if (target) {
     const n = game.findNpc(me(), target);
-    if (!n) { out("呢度冇呢個人。", "err"); return; }
+    if (!n) { out("這裡沒有這個人。", "err"); return; }
     const list = Object.entries(n.def.skills ?? {}).filter(([id]) => n.def.master || (n.def.teachesAnyone && isBasic(id)));
-    if (!list.length || !(n.def.master || n.def.teachesAnyone)) { out(`${n.def.name}唔教人武功。`, "sys"); return; }
+    if (!list.length || !(n.def.master || n.def.teachesAnyone)) { out(`${n.def.name}不教人武功。`, "sys"); return; }
     out(`${n.def.name}教得：\n${list.map(([id, lv]) => `  ${skillName(id).padEnd(5, "　")}（最高 ${lv} 級）`).join("\n")}`
       + (n.def.master ? `\n（要先拜師：apprentice ${n.def.name}）` : ""), "box");
     return;
@@ -343,8 +343,8 @@ function skillsView(target?: string): void {
     .sort(([a], [b]) => Number(isBasic(b)) - Number(isBasic(a)))
     .map(([id, s]) => `  ${skillName(id).padEnd(5, "　")} ${String(s.lv).padStart(3)} 級　（${s.pts}/${pointsFor(s.lv)}）`);
   const en = basicSkills().filter((b) => m.enabled[b]).map((b) => `  ${skillName(b)} → ${skillName(m.enabled[b])}（有效 ${effLevel(m, b)} 級）`);
-  out((rows.length ? `你識嘅武功：\n${rows.join("\n")}` : "你乜武功都未學過。去武館搵王教頭啦。")
-    + (en.length ? `\n激發緊：\n${en.join("\n")}` : ""), "box");
+  out((rows.length ? `你會的武功：\n${rows.join("\n")}` : "你什麼武功都還沒學過。去武館找王教頭吧。")
+    + (en.length ? `\n激發中：\n${en.join("\n")}` : ""), "box");
 }
 
 function poolLine(label: string, p: Pool): string {
@@ -355,7 +355,7 @@ function hp(): void {
   const m = me().martial!;
   out(`${poolLine("精", m.jing)}\n${poolLine("氣", m.qi)}\n${poolLine("神", m.shen)}\n`
     + `  內力：${String(m.neili).padStart(4)} / ${String(m.maxNeili).padStart(4)}${m.jiali ? `　（加力 ${m.jiali}）` : ""}\n`
-    + `  你而家睇落${healthWord(m.qi)}。`
+    + `  你現在看起來${healthWord(m.qi)}。`
     + (m.conditions && Object.keys(m.conditions).length ? `\n  狀況：${Object.keys(m.conditions).map((id) => C.conditions.get(id)?.name ?? id).join("、")}` : ""), "box");
 }
 
@@ -384,27 +384,27 @@ function showEvents(events: GameEvent[] | undefined): void {
 
 function tune(channel?: string): void {
   if (!channel) {
-    out(Object.entries(CHANNEL_NAMES).map(([id, n]) => `  ${id}（${n}）：${tunedOff.has(id) ? "閂咗" : "開住"}`).join("\n"), "box");
+    out(Object.entries(CHANNEL_NAMES).map(([id, n]) => `  ${id}（${n}）：${tunedOff.has(id) ? "關閉" : "開啟"}`).join("\n"), "box");
     return;
   }
   const id = Object.entries(CHANNEL_NAMES).find(([k, n]) => k === channel || n === channel)?.[0];
-  if (!id) { out("冇呢個頻道。", "err"); return; }
+  if (!id) { out("沒有這個頻道。", "err"); return; }
   if (tunedOff.has(id)) tunedOff.delete(id); else tunedOff.add(id);
   writeList(TUNE_KEY, [...tunedOff]);
-  out(`${CHANNEL_NAMES[id]}頻道${tunedOff.has(id) ? "閂咗" : "開返"}。`, "sys");
+  out(`${CHANNEL_NAMES[id]}頻道${tunedOff.has(id) ? "已關閉" : "已開啟"}。`, "sys");
 }
 
 function ignore(name?: string): void {
   if (!name) {
     const names = [...ignored].map((id) => game.players.get(id)?.name ?? id);
-    out(names.length ? `你唔聽緊：${names.join("、")}` : "你冇屏蔽任何人。", "sys");
+    out(names.length ? `你不聽這些人說話：${names.join("、")}` : "你沒有屏蔽任何人。", "sys");
     return;
   }
   const o = [...game.players.values()].find((x) => x.name === name || x.id === name);
-  if (!o || o.id === ME) { out("冇呢個玩家。", "err"); return; }
+  if (!o || o.id === ME) { out("沒有這個玩家。", "err"); return; }
   if (ignored.has(o.id)) ignored.delete(o.id); else ignored.add(o.id);
   writeList(IGNORE_KEY, [...ignored]);
-  out(ignored.has(o.id) ? `你唔再聽${o.name}講嘢。` : `你再聽返${o.name}講嘢。`, "sys");
+  out(ignored.has(o.id) ? `你不再聽${o.name}說話。` : `你重新聽${o.name}說話。`, "sys");
 }
 
 function recipes(): void {
@@ -453,18 +453,18 @@ function onEvent(e: SessionEvent): void {
       stopRepeat();
       updateStatus();
       if (wizard) { out(e.message, "err"); startWizard(); return; }
-      out(e.message === "做唔到。" ? "嗰邊過唔到。" : e.message, "err");
+      out(e.message === "做不到。" ? "那邊過不去。" : e.message, "err");
       break;
     case "said": {
       const p = game?.players.get(ME);
       if (p && Math.max(Math.abs(p.x - e.x), Math.abs(p.y - e.y)) > 4) return;
-      out(e.chat === "say" ? `${e.from}講：「${e.text}」` : `${e.from}${e.text}`, "say");
-      if (e.chat === "say") chatOut(`${e.from}講：「${e.text}」`, "say");
+      out(e.chat === "say" ? `${e.from}說：「${e.text}」` : `${e.from}${e.text}`, "say");
+      if (e.chat === "say") chatOut(`${e.from}說：「${e.text}」`, "say");
       break;
     }
     case "notice": out(e.text, "sys"); break;
-    case "verdict": out(e.ok ? "評定通過！" : `評定唔通過：${e.reason ?? ""}`, e.ok ? "good" : "err"); if (!e.ok) guestReady(); break;
-    case "closed": backHome("同房主嘅連線斷咗，返回你自己嘅世界。"); break;
+    case "verdict": out(e.ok ? "評定通過！" : `評定不通過：${e.reason ?? ""}`, e.ok ? "good" : "err"); if (!e.ok) guestReady(); break;
+    case "closed": backHome("和房主的連線斷了，返回你自己的世界。"); break;
   }
 }
 
@@ -474,7 +474,7 @@ function othersMoved(a: Action): void {
   if (!o?.character || !p) return;
   const d = DIRS[a.dir];
   const near = (x: number, y: number) => Math.abs(x - p.x) <= 1 && Math.abs(y - p.y) <= 1;
-  if (near(o.x, o.y) && !near(o.x - d.dx, o.y - d.dy)) out(`${o.character.name}行咗過嚟。`, "say");
+  if (near(o.x, o.y) && !near(o.x - d.dx, o.y - d.dy)) out(`${o.character.name}走了過來。`, "say");
   else if (!near(o.x, o.y) && near(o.x - d.dx, o.y - d.dy)) out(`${o.character.name}向${d.zh}面離開。`, "say");
 }
 
@@ -500,19 +500,19 @@ function alias(rest: string): void {
   if (!name) {
     const words = Object.entries(readMap(WORDS_KEY)).map(([w, v]) => `  ${w} → ${C.verbs.get(v)?.words.find((x) => !/^[\x00-\x7f]+$/.test(x)) ?? v}`);
     const ms = Object.entries(macros).map(([k, v]) => `  ${k} → ${v}`);
-    out(words.length || ms.length ? `你教過嘅字：\n${words.join("\n") || "  （冇）"}\n你嘅快捷指令：\n${ms.join("\n") || "  （冇）"}` : "你未教過我任何字。例如：alias 揍 打，或者 alias kk 殺野狗", "box");
+    out(words.length || ms.length ? `你教過的字：\n${words.join("\n") || "  （沒有）"}\n你的快捷指令：\n${ms.join("\n") || "  （沒有）"}` : "你未教過我任何字。例如：alias 揍 打，或者 alias kk 殺野狗", "box");
     return;
   }
   if (!body) { out("用法：alias <新字> <指令>，例如 alias 揍 打；alias kk 殺野狗", "err"); return; }
   const verb = more.length === 1 ? verbOf(body) : null;
   if (verb) {
-    if (learn(name, verb)) out(`記住咗：「${name}」即係「${body}」。`, "good");
-    else out(`「${name}」已經有其他意思，或者唔可以用。`, "err");
+    if (learn(name, verb)) out(`記住了：「${name}」就是「${body}」。`, "good");
+    else out(`「${name}」已經有其他意思，或者不可以用。`, "err");
     return;
   }
   macros = { ...macros, [name]: body };
   writeMap(MACROS_KEY, macros);
-  out(`記住咗：打「${name}」就等於打「${body}」。`, "good");
+  out(`記住了：打「${name}」就等於打「${body}」。`, "good");
 }
 
 function unalias(name: string): void {
@@ -523,12 +523,12 @@ function unalias(name: string): void {
     if (rec) C.verbs.add({ ...rec, words: rec.words.filter((x) => x !== w) });
     delete words[w];
     writeMap(WORDS_KEY, words);
-    out(`唔再記住「${w}」。`, "sys");
+    out(`不再記住「${w}」。`, "sys");
   } else if (macros[w]) {
     delete macros[w];
     writeMap(MACROS_KEY, macros);
-    out(`刪除咗快捷指令「${w}」。`, "sys");
-  } else out(`你冇教過「${w}」。`, "err");
+    out(`刪除了快捷指令「${w}」。`, "sys");
+  } else out(`你沒有教過「${w}」。`, "err");
 }
 
 /** Names that may start a command's target here: NPC names, titles, English ids, other players. */
@@ -548,7 +548,7 @@ function guessChips(word: string, options: Guess[]): void {
     ...options.map((o) => ({
       label: o.label,
       onTap: () => {
-        if (word && learn(word, o.verb)) out(`記住咗：以後「${word}」就係「${o.label.slice(0, 1)}」。`, "good");
+        if (word && learn(word, o.verb)) out(`記住了：以後「${word}」就是「${o.label.slice(0, 1)}」。`, "good");
         run(o.line);
       },
     })),
@@ -568,7 +568,7 @@ function aiContext(): string {
   const v = describeRoom(game.world, p.x, p.y, game.scenes.get(key(p.x, p.y)));
   const people = game.npcsAt(p.x, p.y).map((n) => `${n.def.title ? n.def.title : ""}${n.def.name}`).join("、");
   const items = Object.keys(p.inventory).map((id) => C.items.get(id)?.name ?? id).join("、");
-  return `地點：${v.title}\n呢度嘅人：${people || "冇"}\n身上物品：${items || "冇"}`;
+  return `地點：${v.title}\n這裡的人：${people || "沒有"}\n身上物品：${items || "沒有"}`;
 }
 
 /** Every command that makes sense here and now, as full lines: the AI only picks one of these. */
@@ -614,9 +614,9 @@ async function refreshAiRow(): Promise<void> {
   const btn = $("aiBtn");
   btn.setAttribute("aria-pressed", String(aiOn));
   btn.textContent = aiOn ? "開" : "關";
-  $("aiStatus").textContent = aiOn && aiReady() ? "已開：我唔明你打乜嗰陣，會用部機入面嘅 Chrome AI 自動翻譯成指令。"
-    : state === "available" ? "呢部機嘅 Chrome 有內置 AI，可以幫你將自由講法翻譯成指令（唔使上網、免費）。"
-      : "呢部機嘅 Chrome 有內置 AI，第一次開要下載模型（幾 GB，要 Wi-Fi）。";
+  $("aiStatus").textContent = aiOn && aiReady() ? "已開啟：我看不懂你打的內容時，會用這台裝置裡的 Chrome AI 自動轉成指令。"
+    : state === "available" ? "這台裝置的 Chrome 有內建 AI，可以幫你把自由的說法轉成指令（不用上網、免費）。"
+      : "這台裝置的 Chrome 有內建 AI，第一次開啟要下載模型（數 GB，請用 Wi-Fi）。";
 }
 
 async function toggleAi(): Promise<void> {
@@ -624,9 +624,9 @@ async function toggleAi(): Promise<void> {
     aiOn = false;
     aiStop();
   } else {
-    $("aiStatus").textContent = "準備緊 AI……";
-    aiOn = await aiStart((share) => { $("aiStatus").textContent = `下載緊 AI 模型……${Math.round(share * 100)}%`; });
-    if (!aiOn) out("開唔到 Chrome AI，可能部機唔夠力或者未下載好，遲啲再試。", "err");
+    $("aiStatus").textContent = "正在準備 AI……";
+    aiOn = await aiStart((share) => { $("aiStatus").textContent = `正在下載 AI 模型……${Math.round(share * 100)}%`; });
+    if (!aiOn) out("無法開啟 Chrome AI，可能裝置效能不足或模型還沒下載好，請稍後再試。", "err");
   }
   try { localStorage.setItem(AI_KEY, aiOn ? "1" : "0"); } catch { /* ignore */ }
   void refreshAiRow();
@@ -635,7 +635,7 @@ async function toggleAi(): Promise<void> {
 /** The parser did not understand: ask the AI (if on), else show guesses. */
 function notUnderstood(input: string, message: string, word: string, options: Guess[]): void {
   if (!(aiOn && aiReady())) { out(message, "err"); guessChips(word, options); return; }
-  out("（AI 幫緊你諗……）", "sys");
+  out("（AI 正在幫你想……）", "sys");
   void aiTranslate(input, aiContext(), aiChoices(input)).then((cmd) => {
     const c = cmd ? parse(cmd, ME, pos(), { people: peopleHere() }) : null;
     if (cmd && c && c.kind !== "unknown" && c.kind !== "error") {
@@ -677,7 +677,7 @@ function run(input: string, fromAi = false, again = false): void {
   if (!again && !fromAi) {
     stopRepeat();
     if (/^\s*(?:再|再嚟|再來|再做|again|!|！)\s*$/i.test(input)) {
-      if (!lastLine) { out("仲未有可以再做嘅指令。", "err"); return; }
+      if (!lastLine) { out("還沒有可以再做的指令。", "err"); return; }
       input = lastLine;
     }
     const r = splitRepeat(input);
@@ -686,7 +686,7 @@ function run(input: string, fromAi = false, again = false): void {
     const counted = whole?.kind === "action" && ["times", "count", "amount"].some((k) => k in whole.action);
     if (r && !counted && !/[;；]/.test(r.line)) {
       repeat = { line: r.line, left: r.n - 1 };
-      out(`（重複 ${r.n} 次：${r.line}，打其他嘢就停）`, "sys");
+      out(`（重複 ${r.n} 次：${r.line}，輸入其他指令就停止）`, "sys");
       run(r.line, false, true);
       return;
     }
@@ -741,7 +741,7 @@ function run(input: string, fromAi = false, again = false): void {
     case "ignore": ignore(c.target); break;
     case "reply": {
       const o = game.players.get(lastTeller);
-      if (!o) { out("最近冇人搵過你。", "err"); break; }
+      if (!o) { out("最近沒有人找過你。", "err"); break; }
       act({ type: "tell", player: ME, target: o.id, text: c.text });
       break;
     }
@@ -749,11 +749,11 @@ function run(input: string, fromAi = false, again = false): void {
       const t = game.findNpc(me(), c.target);
       const them = t ? game.fighter(t.s.id) : [...game.players.values()].find((o) => o.id !== ME && o.name === c.target && o.x === me().x && o.y === me().y);
       const f = them && "m" in them ? them : them ? game.fighter((them as { id: string }).id) : undefined;
-      if (!f) { out("呢度冇呢個人。", "err"); break; }
+      if (!f) { out("這裡沒有這個人。", "err"); break; }
       out(estimate(game.fighter(ME)!, f), "sys");
       break;
     }
-    case "time": out(`而家係${formatClock(game.time)}。${skyLine(game.time)}`, "sys"); break;
+    case "time": out(`現在是${formatClock(game.time)}。${skyLine(game.time)}`, "sys"); break;
     case "recipes": recipes(); break;
     case "socials":
       out(`表情動作（可以加人名，例如 笑展昭、dunno 小二）：\n${C.socials.list().map((so) => `  ${so.words.find((w) => !/^[\x00-\x7f]+$/.test(w)) ?? so.id}（${so.words.filter((w) => /^[\x00-\x7f]+$/.test(w)).join("/") || so.id}）`).join("\n")}`, "box");
@@ -825,7 +825,7 @@ function mainChips(): Chip[] {
   if (m.busy) now.push({ label: "停止", cls: "fight", onTap: () => run("halt") });
   for (const n of game.npcsAt(p.x, p.y)) now.push({ label: n.def.name, cls: "person", onTap: () => npcChips(n.def) });
   if (m.quests?.active) now.push(cmd("任務", "quest"));
-  if (Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) now.push(cmd("執晒", "get all"));
+  if (Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) now.push(cmd("全部撿起", "get all"));
   if (lastLine) now.push({ label: `↻ ${[...lastLine].slice(0, 6).join("")}`, onTap: () => run("再") });
   return [
     ...now,
@@ -838,7 +838,7 @@ function mainChips(): Chip[] {
 
 function buildChips(): void {
   setChips([
-    { label: "掘…", onTap: () => setChips([...dirChips("dig"), back]) },
+    { label: "挖…", onTap: () => setChips([...dirChips("dig"), back]) },
     { label: "放…", onTap: placeChips },
     { label: "合成…", onTap: craftChips },
     cmd("配方", "recipes"),
@@ -865,8 +865,8 @@ function martialChips(): void {
     const it = C.items.get(id);
     if (!it || !n) continue;
     if (it.weapon && m.wield !== id) chips.push({ label: `拎${it.name}`, onTap: keep(`wield ${it.name}`) });
-    if (it.armor && m.wear !== id) chips.push({ label: `著${it.name}`, onTap: keep(`wear ${it.name}`) });
-    if (it.food) chips.push({ label: `食${it.name}`, onTap: keep(`eat ${it.name}`) });
+    if (it.armor && m.wear !== id) chips.push({ label: `穿${it.name}`, onTap: keep(`wear ${it.name}`) });
+    if (it.food) chips.push({ label: `吃${it.name}`, onTap: keep(`eat ${it.name}`) });
   }
   setChips([...chips, back]);
 }
@@ -896,10 +896,10 @@ function npcChips(n: NpcDef): void {
   if (!n.beast && C.quests.find((q) => q.giver === n.id)) {
     const active = m.quests?.active ? C.quests.get(m.quests.active.id) : undefined;
     if (active?.giver === n.id) quests.push({ label: "交差", cls: "primary", onTap: keep(`report ${n.name}`) });
-    else if (!active) quests.push({ label: "攞任務", onTap: keep(`quest ${n.name}`) });
+    else if (!active) quests.push({ label: "接任務", onTap: keep(`quest ${n.name}`) });
   }
   setChips([
-    cmd("睇", `look ${n.name}`),
+    cmd("看", `look ${n.name}`),
     ...quests,
     ...trade,
     ...teach,
@@ -912,7 +912,7 @@ function npcChips(n: NpcDef): void {
 function placeChips(): void {
   const inv = me().inventory;
   const items = Object.keys(inv).filter((id) => inv[id] > 0 && C.items.get(id)?.places);
-  if (!items.length) { out("你冇可以放低嘅方塊。先掘啲嘢，或者合成木板。", "err"); return; }
+  if (!items.length) { out("你沒有可以放下的方塊。先挖些東西，或者合成木板。", "err"); return; }
   setChips([...items.map((id) => ({
     label: `${C.items.get(id)!.name}×${inv[id]}`,
     onTap: () => setChips([...dirChips("place", C.items.get(id)!.name + " "), back]),
@@ -923,7 +923,7 @@ function craftChips(): void {
   const inv = me().inventory;
   setChips([...C.recipes.list().map((r) => {
     const can = Object.entries(r.inputs).every(([i, n]) => (inv[i] ?? 0) >= n);
-    return cmd(`${C.items.get(r.output.item)?.name ?? r.output.item}${can ? "" : "（唔夠）"}`, `craft ${C.items.get(r.output.item)?.name ?? r.output.item}`, can ? "" : "back");
+    return cmd(`${C.items.get(r.output.item)?.name ?? r.output.item}${can ? "" : "（不夠）"}`, `craft ${C.items.get(r.output.item)?.name ?? r.output.item}`, can ? "" : "back");
   }), cmd("配方", "recipes"), back]);
 }
 
@@ -938,8 +938,8 @@ function newRoll(): number {
 function startWizard(): void {
   wizard = { step: "name" };
   updateStatus();
-  out("你嘅意識慢慢清醒過嚟……喺踏入呢個世界之前，請先建立你嘅角色。", "sys");
-  out("您的顯示名稱：（最多 8 個字，打好之後撳送出）", "title");
+  out("你的意識慢慢清醒過來……在踏入這個世界之前，請先建立你的角色。", "sys");
+  out("你的顯示名稱：（最多 8 個字，輸入後按送出）", "title");
   setChips([]);
   cmdEl.placeholder = "輸入名稱";
   cmdEl.focus();
@@ -950,7 +950,7 @@ function wizardInput(line: string): void {
   if (w.step === "name") {
     const err = checkName(line);
     if (err) { out(err, "err"); return; }
-    for (const p of game.players.values()) if (p.character?.name === line.trim()) { out("呢個名已經有人用。", "err"); return; }
+    for (const p of game.players.values()) if (p.character?.name === line.trim()) { out("這個名字已經有人用了。", "err"); return; }
     w.name = line.trim();
     out(`> ${w.name}`, "echo");
     askRace();
@@ -960,7 +960,7 @@ function wizardInput(line: string): void {
     out(`> ${line}`, "echo");
     finishWizard(line.replace(/\\n/g, "\n"));
   } else {
-    out("請撳下面嘅選項。", "sys");
+    out("請按下面的選項。", "sys");
   }
 }
 
@@ -968,7 +968,7 @@ function askRace(): void {
   wizard!.step = "race";
   out("選擇種族：", "title");
   for (const r of C.races.list()) out(`  ${r.name}：${r.hint}`, "sys");
-  cmdEl.placeholder = "撳下面嘅掣揀";
+  cmdEl.placeholder = "按下面的按鈕選擇";
   setChips(C.races.list().map((r) => ({ label: r.name, onTap: () => { wizard!.race = r.id; out(`> ${r.name}`, "echo"); askGender(); } })));
 }
 
@@ -997,9 +997,9 @@ function askRoll(): void {
 
 function askDesc(): void {
   wizard!.step = "desc";
-  out("寫一段外觀描述，等人哋 look 你時見到。", "title");
-  out(`描述會帶出你嘅特質（最多 ${TRAIT_MAX} 項，每項天賦 +1，以最先寫到嘅為準），例如：虎背熊腰、眼神機靈、身手輕盈、`
-    + "斯文讀書、性情沉穩、膽大豪氣、一身傷疤、帶點仙氣。特質只會喺第一次寫描述時決定；略過嘅話，之後第一次 describe 先決定。", "sys");
+  out("寫一段外觀描述，讓別人 look 你時看到。", "title");
+  out(`描述會帶出你的特質（最多 ${TRAIT_MAX} 項，每項天賦 +1，以最先寫到的為準），例如：虎背熊腰、眼神機靈、身手輕盈、`
+    + "斯文讀書、性情沉穩、膽大豪氣、一身傷疤、帶點仙氣。特質只在第一次寫描述時決定；略過的話，就在之後第一次 describe 時決定。", "sys");
   cmdEl.placeholder = "外觀描述（可略過）";
   setChips([{ label: "略過", onTap: () => { out("> 略過", "echo"); finishWizard(""); } }]);
 }
@@ -1012,7 +1012,7 @@ function finishWizard(desc: string): void {
 function finishCreation(): void {
   wizard = null;
   cmdEl.placeholder = "輸入指令，例如 look、dig e、help";
-  out("打 help 睇指令，或者用下面嘅掣。", "sys");
+  out("打 help 看指令，或者用下面的按鈕。", "sys");
   save();
   showRoom();
   showMain();
@@ -1072,7 +1072,7 @@ function openWorld(seed: string): void {
   if (!me().character) startWizard();
   else {
     wizard = null;
-    out(`歡迎返嚟，${me().character!.name}。`, "good");
+    out(`歡迎回來，${me().character!.name}。`, "good");
     showRoom();
     showMain();
   }
@@ -1084,7 +1084,7 @@ function openWorlds(): void {
   list.replaceChildren();
   const worlds = listWorlds();
   if (!worlds.length) {
-    const p = document.createElement("p"); p.className = "hint"; p.textContent = "未有已儲存嘅世界。";
+    const p = document.createElement("p"); p.className = "hint"; p.textContent = "還沒有已儲存的世界。";
     list.append(p);
   }
   for (const w of worlds) {
@@ -1117,8 +1117,8 @@ function stopNetwork(): void {
 }
 
 function startHosting(): void {
-  if (mode !== "local") { out(mode === "host" ? `你已經開咗房，房號：${roomCode}` : "你而家喺人哋嘅房，先 leave。", "err"); return; }
-  if (!peerAvailable()) { out("呢個環境用唔到點對點連線。請用 GitHub Pages 版本：https://nerv9394.github.io/blockverse/", "err"); return; }
+  if (mode !== "local") { out(mode === "host" ? `你已經開了房，房號：${roomCode}` : "你現在在別人的房間，請先 leave。", "err"); return; }
+  if (!peerAvailable()) { out("這個環境無法使用點對點連線。請用 GitHub Pages 版本：https://nerv9394.github.io/blockverse/", "err"); return; }
   if (!me().character) { out("請先建立角色。", "err"); return; }
   const code = newRoomCode();
   const hs = new HostSession(game, ME, onEvent, now);
@@ -1127,13 +1127,13 @@ function startHosting(): void {
   mode = "host";
   roomCode = code;
   updateLabel();
-  out(`房已經開咗。房號：${code}\n叫朋友打 join ${code} 加入。開住呢個網頁，房先會繼續開住。`, "good");
-  out("提示：有朋友入過嚟之後，呢個世界就唔再係純單機，你喺度嘅角色之後唔可以用 bring 帶去其他世界。", "sys");
+  out(`房間已經開好。房號：${code}\n請朋友打 join ${code} 加入。要開著這個網頁，房間才會繼續存在。`, "good");
+  out("提示：有朋友加入之後，這個世界就不再是純單機，你在這裡的角色之後不能用 bring 帶到其他世界。", "sys");
 }
 
 function startJoin(code: string): void {
-  if (mode !== "local") { out("請先 leave 離開而家嘅房。", "err"); return; }
-  if (!peerAvailable()) { out("呢個環境用唔到點對點連線。請用 GitHub Pages 版本：https://nerv9394.github.io/blockverse/", "err"); return; }
+  if (mode !== "local") { out("請先 leave 離開現在的房間。", "err"); return; }
+  if (!peerAvailable()) { out("這個環境無法使用點對點連線。請用 GitHub Pages 版本：https://nerv9394.github.io/blockverse/", "err"); return; }
   save();
   out(`正在連去房 ${code}……`, "sys");
   const uid = guestUid();
@@ -1154,12 +1154,12 @@ function guestReady(): void {
   out(`══ 已加入房 ${roomCode} ══　世界「${game.world.seedText}」`, "title");
   const p = game.players.get(ME)!;
   if (p.character) {
-    out(`歡迎返嚟，${p.character.name}。`, "good");
+    out(`歡迎回來，${p.character.name}。`, "good");
     showRoom();
     showMain();
     return;
   }
-  out("你喺呢個世界未有角色。可以帶你單機世界嘅角色入嚟（要經評定），或者建立新角色。", "sys");
+  out("你在這個世界還沒有角色。可以把單機世界的角色帶進來（要經過驗證），或者建立新角色。", "sys");
   setChips([
     { label: "帶入單機角色", cls: "primary", onTap: bringCharacter },
     { label: "建立新角色", onTap: startWizard },
@@ -1168,30 +1168,30 @@ function guestReady(): void {
 }
 
 function bringCharacter(): void {
-  if (mode !== "guest" || !(session instanceof GuestSession)) { out("要先 join 朋友嘅房，先可以帶入角色。", "err"); return; }
-  if (game.players.get(ME)?.character) { out("你喺呢個世界已經有角色。", "err"); return; }
+  if (mode !== "guest" || !(session instanceof GuestSession)) { out("要先 join 朋友的房間，才能帶入角色。", "err"); return; }
+  if (game.players.get(ME)?.character) { out("你在這個世界已經有角色。", "err"); return; }
   const data = loadWorld(localSeed);
   const claim = data?.players.find((p) => p.id === LOCAL_ID);
-  if (!data || !claim?.character) { out(`你嘅單機世界「${localSeed}」未有角色。`, "err"); return; }
-  out(`正在評定「${claim.character.name}」……（伺服器會由頭重播你嘅 ${data.journal?.length ?? 0} 個動作）`, "sys");
+  if (!data || !claim?.character) { out(`你的單機世界「${localSeed}」還沒有角色。`, "err"); return; }
+  out(`正在驗證「${claim.character.name}」……（會從頭重播你的 ${data.journal?.length ?? 0} 個動作）`, "sys");
   session.requestImport({ seed: data.seed, gen: data.gen ?? 1, playerId: LOCAL_ID, journal: data.journal ?? [], claim });
 }
 
 function who(): void {
   const names = [...game.players.values()].filter((p) => p.character).map((p) => p.character!.name + (p.id === ME ? "（你）" : ""));
-  const where = mode === "local" ? "單機" : mode === "host" ? `你開嘅房 ${roomCode}` : `房 ${roomCode}`;
-  out(`${where}：${names.join("、") || "冇人"}`, "box");
+  const where = mode === "local" ? "單機" : mode === "host" ? `你開的房間 ${roomCode}` : `房 ${roomCode}`;
+  out(`${where}：${names.join("、") || "沒有人"}`, "box");
 }
 
 function leaveRoom(): void {
-  if (mode === "local") { out("你而家喺自己嘅世界。", "sys"); return; }
+  if (mode === "local") { out("你現在在自己的世界。", "sys"); return; }
   if (mode === "host") {
     stopNetwork();
     mode = "local";
     session = new LocalSession(game, ME, onEvent, now);
     save();
     updateLabel();
-    out("已經關房，繼續喺你自己嘅世界。", "sys");
+    out("已經關閉房間，繼續在你自己的世界。", "sys");
     return;
   }
   backHome("已經離開房間。");
@@ -1341,7 +1341,7 @@ async function checkBuild(): Promise<void> {
     if (!other || other === BUILD) return;
     newBuildShown = true;
     save();
-    outTap("有新版本！撳呢度更新（你嘅進度已經存咗）。", "good", () => location.replace(`${location.pathname}?r=${Date.now()}`));
+    outTap("有新版本！按這裡更新（你的進度已經存好了）。", "good", () => location.replace(`${location.pathname}?r=${Date.now()}`));
   } catch { /* offline or blocked: try later */ }
 }
 window.setInterval(() => { void checkBuild(); }, 3 * 60_000);

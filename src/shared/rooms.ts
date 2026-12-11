@@ -64,7 +64,7 @@ export function describeRoom(world: RoomSource, x: number, y: number, scene: Sce
   for (const [id, d] of Object.entries(DIRS) as [DirId, (typeof DIRS)[DirId]][]) {
     const t = getTile(x + d.dx, y + d.dy);
     if (C.tiles.get(t)?.walkable) exits.push(id);
-    if (t !== tile) sides.push(`${d.zh}面係${seenAs(t)}`);
+    if (t !== tile) sides.push(`${d.zh}邊是${seenAs(t)}`);
   }
   return {
     title: scene?.name || pick(text.names, 11),
@@ -77,7 +77,7 @@ export function describeRoom(world: RoomSource, x: number, y: number, scene: Sce
 
 export function checkSceneText(kind: "name" | "desc" | "detail", text: string): string | null {
   const max = kind === "name" ? SCENE_NAME_MAX : kind === "desc" ? SCENE_DESC_MAX : DETAIL_MAX;
-  if (!text.trim()) return "內容唔可以留空。";
-  if ([...text].length > max) return `太長喇，最多 ${max} 字。`;
+  if (!text.trim()) return "內容不可以空白。";
+  if ([...text].length > max) return `太長了，最多 ${max} 字。`;
   return null;
 }

@@ -46,7 +46,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .stat b { position: absolute; inset: 0 auto 0 0; width: 100%; border-radius: 5px; background: var(--jade); }
 .stat b.mid { background: var(--gold); }
 .stat b.low { background: var(--accent); }
-.stat.neili { flex: 0 0 auto; font-variant-numeric: tabular-nums; color: var(--ink); }
+.stat.neili b, .stat.neili b.mid, .stat.neili b.low { background: #5f8fd6; }
 .chip {
   min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line);
   background: var(--panel); white-space: nowrap;

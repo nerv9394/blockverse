@@ -148,7 +148,7 @@ function updateStatus(): void {
   setBar("barJing", m.jing.cur, m.jing.max);
   setBar("barQi", m.qi.cur, m.qi.max);
   setBar("barShen", m.shen.cur, m.shen.max);
-  $("neili").textContent = `${m.neili}/${m.maxNeili}`;
+  setBar("barNeili", m.neili, m.maxNeili); // 打坐 can fill it past the top, up to twice
 }
 
 const me = () => game.players.get(ME)!;

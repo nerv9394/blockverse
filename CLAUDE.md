@@ -208,7 +208,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 
 ## UI
 Mobile first (reviewed 2026-12-10 on an iPhone: the log must keep most of the screen). Top: menu, name + rank,
-時辰, 清屏, map toggle; a thin 精/氣/神 bar line with the numbers on the bars (tap = hp). Middle: two pages, 江湖 (the text log; people in a room are
+時辰, 清屏, map toggle; a thin 精/氣/神/內力 bar line with the numbers on the bars (tap = hp). Middle: two pages, 江湖 (the text log; people in a room are
 tappable lines; 清屏 / cls clears it) and 聊天 (what players say, shout, tell and channels, with times, kept per world
 in localStorage, unread badge; never cleared by 清屏; typing there talks on chat, a leading / runs a command). Below
 the text (owner's wish 2026-12-11: map and text swapped): the map strip (13×5 tiles, 9×5 beside the joystick). Tapping a

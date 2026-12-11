@@ -16,7 +16,10 @@ interface PeerLike {
   on(ev: "error", cb: (e: { type?: string; message?: string }) => void): void;
   on(ev: "disconnected" | "close", cb: () => void): void;
   connect(id: string, opts?: object): PeerConn;
+  reconnect(): void;
   destroy(): void;
+  disconnected: boolean;
+  destroyed: boolean;
 }
 type PeerCtor = new (id?: string, opts?: object) => PeerLike;
 
@@ -46,13 +49,24 @@ export function newRoomCode(): string {
   return [...r].map((n) => abc[n % abc.length]).join("");
 }
 
-/** Open a room. Calls onGuest for each guest that connects. */
+/**
+ * Open a room. Calls onGuest for each guest that connects. A phone drops its link to the broker when the page goes
+ * to the background; when it comes back the room is registered again under the same code, so friends can rejoin.
+ */
 export function hostRoom(code: string, onGuest: (l: Link) => void, onError: (msg: string) => void): () => void {
   const Peer = (globalThis as unknown as { Peer: PeerCtor }).Peer;
   const peer = new Peer(PREFIX + code);
+  let tries = 0;
   peer.on("connection", (c) => c.on("open", () => onGuest(wrap(c))));
-  peer.on("error", (e) => onError(e.type === "unavailable-id" ? tr("這個房號正在使用中，請再試一次。") : tr("連線出錯：{0}", e.type ?? e.message ?? "")));
-  return () => peer.destroy();
+  peer.on("open", () => { tries = 0; });
+  peer.on("disconnected", () => { if (!peer.destroyed && tries++ < 5) setTimeout(() => { if (!peer.destroyed && peer.disconnected) peer.reconnect(); }, 1000 * tries); });
+  peer.on("error", (e) => {
+    if (e.type === "network" || e.type === "server-error" || e.type === "socket-error" || e.type === "socket-closed") return; // the reconnect above handles these
+    onError(e.type === "unavailable-id" ? tr("這個房號正在使用中，請再試一次。") : tr("連線出錯：{0}", e.type ?? e.message ?? ""));
+  });
+  const back = () => { if (!document.hidden && !peer.destroyed && peer.disconnected) { tries = 0; peer.reconnect(); } };
+  document.addEventListener("visibilitychange", back);
+  return () => { document.removeEventListener("visibilitychange", back); peer.destroy(); };
 }
 
 /** Join a room by code. */

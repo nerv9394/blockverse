@@ -525,7 +525,7 @@ function onEvent(e: SessionEvent): void {
     }
     case "notice": out(e.text, "sys"); break;
     case "verdict": out(e.ok ? tr("評定通過！") : tr("評定不通過：{0}", e.reason ?? ""), e.ok ? "good" : "err"); if (!e.ok) guestReady(); break;
-    case "closed": backHome(tr("和房主的連線斷了，返回你自己的世界。")); break;
+    case "closed": lostHost(); break;
   }
 }
 
@@ -794,6 +794,7 @@ function run(input: string, fromAi = false, again = false): void {
   if (/^\s*(?:cls|clear|清屏|清除|清畫面|清空)\s*$/i.test(input)) { clearLog(); return; }
   if (!again && !fromAi) {
     stopRepeat();
+    rejoin = null;
     if (/^\s*(?:再|再嚟|再來|再做|again|!|！)\s*$/i.test(input)) {
       if (!lastLine) { out(tr("還沒有可以再做的指令。"), "err"); return; }
       input = lastLine;
@@ -1352,6 +1353,7 @@ function closeSheet(): void { $("worldSheet").hidden = true; }
 // ---------- multiplayer ----------
 
 function stopNetwork(): void {
+  void keepAwake(false);
   if (session && mode !== "local") session.close();
   stopNet?.();
   stopNet = null;
@@ -1369,7 +1371,9 @@ function startHosting(): void {
   mode = "host";
   roomCode = code;
   updateLabel();
+  void keepAwake(true);
   out(tr("房間已經開好。房號：{0}\n請朋友打 join {1} 加入。要開著這個網頁，房間才會繼續存在。", code, code), "good");
+  out(tr("手機要留意：切去其他 App 或鎖機，房間會暫停，朋友會斷線；回來之後房間會自動重新開放，朋友會自動重連。開房時螢幕會保持不關。"), "sys");
   out(tr("提示：有朋友加入之後，這個世界就不再是純單機，你在這裡的角色之後不能用 bring 帶到其他世界。"), "sys");
 }
 
@@ -1385,7 +1389,10 @@ function startJoin(code: string): void {
     roomCode = code;
     ME = uid;
     session = new GuestSession(link, uid, name, onEvent);
-  }, (msg) => { out(msg, "err"); stopNet?.(); stopNet = null; });
+  }, (msg) => {
+    out(msg, "err"); stopNet?.(); stopNet = null;
+    if (rejoin?.code === code && rejoin.left-- > 0) { out(tr("稍後再試……"), "sys"); const r = rejoin; setTimeout(() => { if (rejoin === r && mode === "local") startJoin(code); }, 3000); }
+  });
 }
 
 function guestReady(): void {
@@ -1393,6 +1400,7 @@ function guestReady(): void {
   updateLabel();
   logEl.replaceChildren();
   loadChat();
+  rejoin = null;
   out(tr("══ 已加入房 {0} ══　世界「{1}」", roomCode, game.world.seedText), "title");
   const p = game.players.get(ME)!;
   if (p.character) {
@@ -1438,6 +1446,35 @@ function leaveRoom(): void {
   }
   backHome(tr("已經離開房間。"));
 }
+
+// A phone puts the page to sleep when you switch apps or lock the screen, and the link to the room breaks. A guest
+// tries to rejoin the same room by itself (the host keeps your character there); a host keeps the screen awake.
+let rejoin: { code: string; left: number } | null = null;
+const REJOIN_TRIES = 4;
+function lostHost(): void {
+  const code = roomCode;
+  if (mode !== "guest") return;
+  if (!rejoin || rejoin.code !== code) rejoin = { code, left: REJOIN_TRIES };
+  if (rejoin.left-- > 0) {
+    backHome(tr("和房主的連線斷了，正在重新連接房 {0}……（打其他指令就不再重試）", code));
+    const r = rejoin;
+    const go = () => { if (rejoin === r && mode === "local") startJoin(code); };
+    if (document.hidden) document.addEventListener("visibilitychange", function once() { if (!document.hidden) { document.removeEventListener("visibilitychange", once); setTimeout(go, 500); } });
+    else setTimeout(go, 1500);
+  } else {
+    rejoin = null;
+    backHome(tr("和房主的連線斷了，返回你自己的世界。可以再打 join {0} 重新加入。", code));
+  }
+}
+
+let wakeLock: { release(): Promise<void> } | null = null;
+async function keepAwake(on: boolean): Promise<void> {
+  try {
+    if (on && !wakeLock && !document.hidden) wakeLock = await (navigator as unknown as { wakeLock?: { request(t: string): Promise<{ release(): Promise<void> }> } }).wakeLock?.request("screen") ?? null;
+    if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+  } catch { wakeLock = null; }
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && mode === "host") { wakeLock = null; void keepAwake(true); } });
 
 function backHome(msg: string): void {
   if (mode !== "guest") return;

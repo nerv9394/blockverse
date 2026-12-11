@@ -73,7 +73,11 @@ Reply to the owner in Cantonese (Traditional Chinese).
    WebRTC via PeerJS's free public broker (`client/net.ts`). Single-player characters may enter a room only
    after replay verification (`journal.ts`: whole-world journal replayed with the shared rules, speed check,
    item caps, one import per journal). Leaving or losing the link returns a guest to their own local world.
-   (v0.3, done; live WebRTC not yet tested from the build sandbox). Later: optional always-on server
+   (v0.3, done; live WebRTC not yet tested from the build sandbox). Phones (iPhone above all) suspend a page in the
+   background: the host re-registers its room code with the broker when it comes back (`hostRoom` reconnect) and keeps
+   the screen awake while hosting (Wake Lock); a guest whose link breaks rejoins the same room by itself (`lostHost`,
+   a few tries, waiting until the page is visible; any typed command stops it). Map: other players are the first
+   character of their name on their own colour (`playerColor`), with a key; NPCs and beasts are marked too. Later: optional always-on server
    reusing `shared/` and `HostSession`, with accounts.
 9. Optional AI "director" (player pays): picks from predefined options within a difficulty budget;
    game must always be fully playable without AI.

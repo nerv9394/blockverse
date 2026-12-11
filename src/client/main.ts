@@ -1251,9 +1251,13 @@ function drawMap(): void {
         s.title = others.map((o) => o.name).join("、");
         for (const o of others) if (!seen.some((x) => x.id === o.id)) seen.push(o);
       } else if (npcs.length) {
-        s.className = npcs[0].def.beast ? "npc beast" : "npc";
-        s.textContent = [...npcs[0].def.name][0] ?? "?";
         s.title = npcs.map((n) => n.def.name).join("、");
+        // a shop or hall keeps its sign (客 鐵 藥…); people in it show as a small dot
+        if (/[\u3400-\u9fff]/.test(t.glyph)) s.className = npcs.some((n) => n.def.beast) ? "hasnpc beast" : "hasnpc";
+        else {
+          s.className = npcs[0].def.beast ? "npc beast" : "npc";
+          s.textContent = [...npcs[0].def.name][0] ?? "?";
+        }
       }
       cells.push(s);
     }

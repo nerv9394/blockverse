@@ -80,7 +80,8 @@ Reply to the owner in Cantonese (Traditional Chinese).
    host applies `presence` actions when a guest's link breaks or comes back: `Player.away` (斷線) stays in the world,
    cannot be fought, ends its bout, beasts leave it be, shown grey on the map and 斷線中 in the room. Nobody is
    removed automatically: the character waits in the host's world for its owner. Map: other players are the first
-   character of their name on their own colour (`playerColor`), with a key; NPCs and beasts are marked too. Later: optional always-on server
+   character of their name on their own colour (`playerColor`), with a key; NPCs and beasts are marked by their first character, except on a tile with a sign (a CJK glyph: shops,
+   halls), which keeps it and shows a small dot. Later: optional always-on server
    reusing `shared/` and `HostSession`, with accounts.
 9. Optional AI "director" (player pays): picks from predefined options within a difficulty budget;
    game must always be fully playable without AI.

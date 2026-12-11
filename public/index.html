@@ -24,8 +24,6 @@
     <span class="stat neili"><em>內力</em><span id="neili">0</span></span>
   </button>
 
-  <div id="minimap" class="minimap" aria-label="地圖：按格子往那邊走，按住一直走，按中間看四周"></div>
-
   <div class="views">
     <nav class="tabs" role="tablist">
       <button id="tabLog" class="tab" role="tab" aria-selected="true" type="button">江湖</button>
@@ -33,6 +31,11 @@
     </nav>
     <main id="log" class="log" role="log" aria-live="polite"></main>
     <section id="chat" class="log chatlog" role="log" aria-live="polite" hidden></section>
+  </div>
+
+  <div id="navbar" class="navbar">
+    <div id="minimap" class="minimap" aria-label="地圖：按一格就自動走過去，按中間看四周"></div>
+    <div id="stick" class="stick" role="group" aria-label="搖桿：按住拖向一個方向就一直走，輕按看四周"><div class="knob"></div></div>
   </div>
 
   <section class="controls">
@@ -67,6 +70,10 @@
     <div id="aiRow" class="ai-row" hidden>
       <div class="grow"><strong>AI 幫手</strong><br><span id="aiStatus" class="hint"></span></div>
       <button id="aiBtn" type="button" class="chip" aria-pressed="false">關</button>
+    </div>
+    <div class="ai-row">
+      <div class="grow"><strong>搖桿</strong><br><span class="hint">在地圖旁邊放一個搖桿，按住拖動就一直走</span></div>
+      <button id="stickBtn" type="button" class="chip">右邊</button>
     </div>
     <div id="worldList" class="list"></div>
   </div>

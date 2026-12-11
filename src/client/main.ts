@@ -3,7 +3,7 @@
 import { ATTRS, TRAIT_MAX, traitNames, checkDesc, checkName, describeCharacter, rollAttributes, type GenderId } from "../shared/character.js";
 import { HELP, parse, parseNumber, teachWord, verbOf, type Guess } from "../shared/commands.js";
 import { C } from "../shared/content.js";
-import { Game, seesEvent, type Action, type GameEvent } from "../shared/game.js";
+import { Game, isWalkable, seesEvent, type Action, type GameEvent } from "../shared/game.js";
 import { formatMoney, healthWord, rankOf, type Pool } from "../shared/martial.js";
 import { TICK_MS, formatClock, skyLine } from "../shared/time.js";
 import { npcLabel, npcTopics, type NpcDef } from "../shared/npcs.js";
@@ -652,7 +652,7 @@ const REPEAT_MAX = 20;
 let lastLine = "";
 let repeat: { line: string; left: number } | null = null;
 let againTimer = 0;
-function stopRepeat(): void { repeat = null; clearTimeout(againTimer); }
+function stopRepeat(): void { repeat = null; clearTimeout(againTimer); if (walkGoal) { walkGoal = null; drawMap(); } }
 function splitRepeat(line: string): { line: string; n: number } | null {
   const t = line.trim();
   const m = t.match(/^#\s*(\d+)\s+(.+)$/);
@@ -662,8 +662,57 @@ function splitRepeat(line: string): { line: string; n: number } | null {
   if (!cmd?.trim() || !n || n < 2) return null;
   return { line: cmd.trim(), n: Math.min(n, REPEAT_MAX) };
 }
-/** After one of my actions lands: carry on with a repeat or a dig in progress. */
+// walking to a map square: a fresh path from where you stand before every step (drink may make you stagger)
+const WALK_MAX = 80, WALK_SPAN = 14;
+let walkGoal: { x: number; y: number; left: number } | null = null;
+function pathStep(fx: number, fy: number, tx: number, ty: number): DirId | null {
+  if (fx === tx && fy === ty) return null;
+  const open = (x: number, y: number) => (x === tx && y === ty) || isWalkable(game.world.get(x, y));
+  if (!isWalkable(game.world.get(tx, ty))) return null;
+  const k = (x: number, y: number) => `${x},${y}`;
+  const first = new Map<string, DirId>();
+  const queue: [number, number][] = [];
+  for (const [d, v] of Object.entries(DIRS) as [DirId, { dx: number; dy: number }][]) {
+    const x = fx + v.dx, y = fy + v.dy;
+    if (!open(x, y)) continue;
+    if (x === tx && y === ty) return d;
+    first.set(k(x, y), d); queue.push([x, y]);
+  }
+  while (queue.length) {
+    const [x, y] = queue.shift()!;
+    const d0 = first.get(k(x, y))!;
+    for (const v of Object.values(DIRS)) {
+      const nx = x + v.dx, ny = y + v.dy;
+      if (Math.abs(nx - fx) > WALK_SPAN || Math.abs(ny - fy) > WALK_SPAN || first.has(k(nx, ny)) || !open(nx, ny)) continue;
+      if (nx === tx && ny === ty) return d0;
+      first.set(k(nx, ny), d0); queue.push([nx, ny]);
+    }
+  }
+  return null;
+}
+function walkTo(x: number, y: number): void {
+  if (wizard || !game?.players.get(ME)?.character) return;
+  stopRepeat();
+  const p = me();
+  const d = pathStep(p.x, p.y, x, y);
+  if (!d) { out(isWalkable(game.world.get(x, y)) ? "找不到路走過去。" : "那一格走不進去。", "err"); return; }
+  walkGoal = { x, y, left: WALK_MAX };
+  drawMap();
+  run(d, false, true);
+}
+function walkOn(): boolean {
+  const g = walkGoal;
+  if (!g) return false;
+  const p = me();
+  const d = g.left-- > 0 ? pathStep(p.x, p.y, g.x, g.y) : null;
+  if (!d) { walkGoal = null; drawMap(); return true; }
+  againTimer = window.setTimeout(() => { if (walkGoal === g) run(d, false, true); }, 200);
+  return true;
+}
+
+/** After one of my actions lands: carry on with a walk, a repeat or a dig in progress. */
 function carryOn(): void {
+  if (walkOn()) return;
   if (repeat && repeat.left > 0) {
     const r = repeat;
     r.left--;
@@ -1023,19 +1072,40 @@ function finishCreation(): void {
 let mapOn = true;
 function toggleMap(): void {
   mapOn = !mapOn;
-  mapEl.hidden = !mapOn;
-  $("pad").hidden = mapOn;
-  $("mapBtn").setAttribute("aria-pressed", String(mapOn));
   try { localStorage.setItem("blockverse.map", mapOn ? "1" : "0"); } catch { /* ignore */ }
+  layoutNav();
+}
+
+// the joystick beside the map: "right", "left" or "off" (☰ settings)
+type StickSide = "right" | "left" | "off";
+let stickSide: StickSide = "right";
+try { stickSide = (localStorage.getItem("blockverse.stick") as StickSide) || "right"; } catch { /* ignore */ }
+const STICK_LABEL: Record<StickSide, string> = { right: "右邊", left: "左邊", off: "關" };
+function layoutNav(): void {
+  const stick = stickSide !== "off";
+  mapEl.hidden = !mapOn;
+  $("stick").hidden = !stick;
+  $("navbar").classList.toggle("left", stickSide === "left");
+  $("navbar").classList.toggle("empty", !mapOn && !stick);
+  $("pad").hidden = mapOn || stick;
+  $("mapBtn").setAttribute("aria-pressed", String(mapOn));
+  $("stickBtn").textContent = STICK_LABEL[stickSide];
   drawMap();
+}
+function cycleStick(): void {
+  stickSide = stickSide === "right" ? "left" : stickSide === "left" ? "off" : "right";
+  try { localStorage.setItem("blockverse.stick", stickSide); } catch { /* ignore */ }
+  layoutNav();
 }
 
 function drawMap(): void {
   if (!mapOn || !game) return;
   const p = me();
   const cells: HTMLSpanElement[] = [];
+  const rx = stickSide === "off" || !mapOn ? 6 : 4;
+  mapEl.style.setProperty("--cols", String(rx * 2 + 1));
   for (let dy = -2; dy <= 2; dy++) {
-    for (let dx = -6; dx <= 6; dx++) {
+    for (let dx = -rx; dx <= rx; dx++) {
       const x = p.x + dx, y = p.y + dy;
       const t = C.tiles.get(game.world.get(x, y)) ?? C.tiles.get("grass")!;
       const s = document.createElement("span");
@@ -1045,6 +1115,7 @@ function drawMap(): void {
       if (game.scenes.has(key(x, y))) s.textContent = "⌂";
       s.dataset.dx = String(dx);
       s.dataset.dy = String(dy);
+      if (walkGoal && walkGoal.x === x && walkGoal.y === y) s.className = "goal";
       if (dx === 0 && dy === 0) { s.className = "me"; s.textContent = "@"; }
       else if ([...game.players.values()].some((o) => o.id !== ME && o.x === x && o.y === y)) s.className = "other";
       cells.push(s);
@@ -1231,42 +1302,71 @@ document.querySelectorAll<HTMLButtonElement>("#pad [data-dir]").forEach((b) => {
 });
 document.querySelector<HTMLButtonElement>("#pad [data-look]")!.onclick = () => run("look");
 
-// the map is also the compass. A quick tap steps once when the finger lifts (so a brush on the way to a chip,
-// or a finger that slides off, does nothing); holding still for a moment keeps walking; tap yourself to look.
-let mapTouch: { dir: DirId | null; x: number; y: number; held: number; walked: boolean } | null = null;
+// the map: tap a square and you walk there by yourself (a path round walls and water, one step at a time, each
+// step a normal move); tap yourself to look. A finger that slides off does nothing. Any other command stops the walk.
+let mapTouch: { dx: number; dy: number; x: number; y: number } | null = null;
 const MAP_SLOP = 12;
 mapEl.addEventListener("pointerdown", (e) => {
   const t = (e.target as HTMLElement).closest<HTMLElement>("span[data-dx]");
   if (!t) return;
   e.preventDefault();
   stopWalk();
-  const dx = Number(t.dataset.dx), dy = Number(t.dataset.dy);
-  const dir: DirId | null = !dx && !dy ? null : Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? "e" : "w") : dy > 0 ? "s" : "n";
   t.classList.add("touch");
-  // keep the finger's events on the map even if the squares are redrawn under it (iPhone may otherwise drop the
-  // tap, so it seemed to need two)
+  // keep the finger's events on the map even if the squares are redrawn under it
   try { mapEl.setPointerCapture(e.pointerId); } catch { /* ignore */ }
-  const touch = { dir, x: e.clientX, y: e.clientY, held: 0, walked: false };
-  mapTouch = touch;
-  if (dir) touch.held = window.setTimeout(() => {
-    touch.walked = true;
-    step(dir);
-    walkTimer = window.setInterval(() => step(dir), 320);
-  }, 350);
+  mapTouch = { dx: Number(t.dataset.dx), dy: Number(t.dataset.dy), x: e.clientX, y: e.clientY };
 });
 function endMapTouch(fire: boolean): void {
   const t = mapTouch;
   mapTouch = null;
   mapEl.querySelectorAll(".touch").forEach((x) => x.classList.remove("touch"));
-  if (!t) return;
-  clearTimeout(t.held);
-  stopWalk();
-  if (!fire || t.walked) return;
-  if (t.dir) step(t.dir); else run("look");
+  if (!t || !fire) return;
+  if (!t.dx && !t.dy) { run("look"); return; }
+  const p = me();
+  walkTo(p.x + t.dx, p.y + t.dy);
 }
 mapEl.addEventListener("pointermove", (e) => {
-  if (mapTouch && !mapTouch.walked && Math.hypot(e.clientX - mapTouch.x, e.clientY - mapTouch.y) > MAP_SLOP) endMapTouch(false);
+  if (mapTouch && Math.hypot(e.clientX - mapTouch.x, e.clientY - mapTouch.y) > MAP_SLOP) endMapTouch(false);
 });
+
+// ---------- the joystick: hold and drag towards a way to keep walking; a light tap looks ----------
+const stickEl = $("stick");
+const knobEl = stickEl.querySelector<HTMLElement>(".knob")!;
+let stickDir: DirId | null = null;
+let stickHeld = false;
+const STICK_DEAD = 14, STICK_REACH = 34;
+function stickMove(e: PointerEvent): void {
+  const r = stickEl.getBoundingClientRect();
+  let vx = e.clientX - (r.left + r.width / 2), vy = e.clientY - (r.top + r.height / 2);
+  const len = Math.hypot(vx, vy);
+  if (len > STICK_REACH) { vx = vx / len * STICK_REACH; vy = vy / len * STICK_REACH; }
+  knobEl.style.transform = `translate(${vx}px, ${vy}px)`;
+  const dir: DirId | null = len < STICK_DEAD ? null : Math.abs(vx) >= Math.abs(vy) ? (vx > 0 ? "e" : "w") : vy > 0 ? "s" : "n";
+  if (dir === stickDir) return;
+  stickDir = dir;
+  clearInterval(walkTimer);
+  if (dir) { stickHeld = true; step(dir); walkTimer = window.setInterval(() => { if (stickDir) step(stickDir); }, 300); }
+}
+stickEl.addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  stopWalk();
+  try { stickEl.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+  stickEl.classList.add("active");
+  stickDir = null; stickHeld = false;
+  stickMove(e);
+});
+stickEl.addEventListener("pointermove", (e) => { if (stickEl.classList.contains("active")) stickMove(e); });
+function stickEnd(tap: boolean): void {
+  if (!stickEl.classList.contains("active")) return;
+  stickEl.classList.remove("active");
+  knobEl.style.transform = "";
+  clearInterval(walkTimer);
+  if (tap && !stickHeld) run("look");
+  stickDir = null; stickHeld = false;
+}
+stickEl.addEventListener("pointerup", () => stickEnd(true));
+stickEl.addEventListener("pointercancel", () => stickEnd(false));
+stickEl.addEventListener("touchend", (e) => e.preventDefault(), { passive: false });
 mapEl.addEventListener("pointerup", () => endMapTouch(true));
 mapEl.addEventListener("pointercancel", () => endMapTouch(false));
 // iPhone zooms on a quick second tap: the map never zooms (the page has touch-action: manipulation)
@@ -1293,6 +1393,7 @@ $<HTMLFormElement>("cmdForm").addEventListener("submit", (e) => {
 });
 $("menuBtn").onclick = openWorlds;
 $("mapBtn").onclick = toggleMap;
+$("stickBtn").onclick = cycleStick;
 $("clearBtn").onclick = clearLog;
 $("tabLog").onclick = () => showView(false);
 $("tabChat").onclick = () => showView(true);
@@ -1318,8 +1419,7 @@ window.setInterval(() => {
 
 // ---------- start ----------
 try { mapOn = localStorage.getItem("blockverse.map") !== "0"; } catch { /* ignore */ }
-mapEl.hidden = !mapOn;
-$("pad").hidden = mapOn;
+layoutNav();
 $("mapBtn").setAttribute("aria-pressed", String(mapOn));
 let last: string | null = null;
 try { last = localStorage.getItem("blockverse.last"); } catch { /* ignore */ }

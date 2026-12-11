@@ -23,7 +23,7 @@ export function societyRules(g: Game, p: Player, a: Action): Result | undefined 
       g.board.push({ id, author: p.name, title, text, time: g.time });
       while (g.board.length > BOARD_MAX) g.board.shift();
       g.room(p, tr("{0}在告示板上貼了一張告示。", p.name));
-      const notes = p.martial && (p.martial.skills.literate?.lv ?? 0) > 0 ? useArt(p.martial, "shufa", 1) : [];
+      const notes = p.martial && (p.martial.skills.literate?.lv ?? 0) > 0 ? useArt(p.martial, "shufa", 1, p.character) : [];
       return { ok: true, message: tr("你貼了第 {0} 號告示：「{1}」。{2}", id, title, notes.length ? `\n${notes.join("\n")}` : "") };
     }
     case "clan": {

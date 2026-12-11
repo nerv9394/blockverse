@@ -1,5 +1,6 @@
 // Martial skills (XKX style): basic skills, special skills enabled onto them, learning and practice.
 // Special skills belong to the masters in npcs.ts; all names and move texts are written for this game.
+import { traitPerk, type Character } from "./character.js";
 import type { Attributes } from "./character.js";
 import { canRaise, type Martial } from "./martial.js";
 import { C } from "./content.js";
@@ -65,7 +66,9 @@ export interface SkillDef {
  * Using a 技藝 trains it, as practice trains 武功: the advanced one gains `pts` (but cannot pass its basic), the
  * basic gains 1. Returns the lines to show for any level gained.
  */
-export function useArt(m: Martial, id: string, pts: number): string[] {
+export function useArt(m: Martial, id: string, pts: number, c?: Character): string[] {
+  const perk = traitPerk(c, id, (x) => C.skills.get(x)?.basic?.[0], (x) => !!C.skills.get(x)?.art);
+  if (perk) pts = Math.max(pts + 1, Math.floor(pts * (100 + perk) / 100));
   const notes: string[] = [];
   const sk = C.skills.get(id);
   const base = sk?.basic?.[0];

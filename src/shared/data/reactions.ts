@@ -5,6 +5,17 @@ import type { ReactionDef } from "../reactions.js";
 
 export const REACTIONS: ReactionDef[] = [
   // ---------- someone walks in ----------
+  // hidden traits: people who notice something about a newcomer (never naming it)
+  { id: "trait-yexing-mole", npc: "mole", on: "enter", trait: "yexing", once: true,
+    lines: ["磨勒側耳聽了聽你的腳步，咧嘴一笑：「你是走慣夜路的人。想學怎樣走得更輕，就來找我。」"] },
+  { id: "trait-jiangshou-smith", npc: "zhangtiejiang", on: "enter", trait: "jiangshou", once: true,
+    lines: ["張鐵匠瞄了你的手一眼：「這雙手是做活的手，學手藝一定比別人快。」"] },
+  { id: "trait-renxin-hu", npc: "hudafu", on: "enter", trait: "renxin", once: true,
+    lines: ["胡大夫看了你一會兒：「你身上有股藥香，心又軟，學醫事半功倍。」"] },
+  { id: "trait-guomu-storyteller", npc: "shuoshu", on: "enter", trait: "guomu", once: true,
+    lines: ["說書先生搖著摺扇打量你：「這位客官眼神專注，一看就是過目不忘的讀書人。」"] },
+  { id: "trait-wuchi-wang", npc: "wangjiaotou", on: "enter", trait: "wuchi", once: true,
+    lines: ["王教頭一見你就樂了：「又是個練功練到忘了吃飯的！好，這種人進步最快。」"] },
   // 天命: people who notice what a newcomer was born with (hints only; nothing is needed)
   { id: "destiny-xiagu-zhan", npc: "zhanzhao", on: "enter", destiny: "xiagu", once: true,
     lines: ["展昭打量了你一眼，眼中閃過一絲讚許：「這位朋友一身正氣，日後若有不平事，展某願與你同行。」（quest 展昭）"] },

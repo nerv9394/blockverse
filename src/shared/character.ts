@@ -24,19 +24,79 @@ export interface RaceDef {
 export interface GenderDef { id: string; name: string }
 
 /** A trait a description may bring out (C.traits): its words, and what it adds. */
-export interface TraitDef { id: string; name: string; words: string[]; bonus: Partial<Attributes> }
+export interface TraitCue {
+  /** A pattern (regular expression source) to look for. */
+  re: string;
+  w: number;
+  /** For hidden traits: what kind of wording this is; they need several kinds. */
+  group?: string;
+}
+export interface TraitDef {
+  id: string;
+  name: string;
+  /** Attribute points it adds (visible traits). */
+  bonus: Partial<Attributes>;
+  cues: TraitCue[];
+  /** Score it needs. */
+  need: number;
+  /** Never named to the player; needs `groups` kinds of wording and gives a `perk`. */
+  hidden?: boolean;
+  groups?: number;
+  /** More from lessons, practice and books: in these skill families (by basic or id), or in all 武功. */
+  perk?: { skills?: string[]; martial?: boolean; pct: number };
+}
 
-/** Most traits one description may bring out. */
+/** Most traits one description may bring out (visible ones; a hidden one may come besides). */
 export const TRAIT_MAX = 2;
+/** A hidden trait needs at least this long a description. */
+export const HIDDEN_MIN_CHARS = 16;
+/** Words that, just before a cue, turn it around: 「不算高大」. */
+const NEGATION = /(不|沒|没|無|未|毫無|並非|不算|不太|談不上|唔)$/;
 
-/** The traits a description brings out: the earliest mentioned first, at most TRAIT_MAX. */
-export function findTraits(desc: string): string[] {
-  const hits: [number, string][] = [];
-  for (const t of C.traits.list()) {
-    const at = Math.min(...t.words.map((w) => { const i = desc.indexOf(w); return i < 0 ? Infinity : i; }));
-    if (at !== Infinity) hits.push([at, t.id]);
+/** How strongly a description shows a trait: score, first place, and the kinds of wording found. */
+function score(desc: string, t: TraitDef): { score: number; at: number; groups: Set<string> } {
+  let total = 0, at = Infinity;
+  const groups = new Set<string>();
+  for (const cue of t.cues) {
+    let n = 0;
+    for (const m of desc.matchAll(new RegExp(cue.re, "g"))) {
+      const i = m.index ?? 0;
+      if (NEGATION.test(desc.slice(Math.max(0, i - 3), i))) continue;
+      total += cue.w; at = Math.min(at, i);
+      if (cue.group) groups.add(cue.group);
+      if (++n >= 2) break;
+    }
   }
-  return hits.sort((a, b) => a[0] - b[0]).slice(0, TRAIT_MAX).map(([, id]) => id);
+  return { score: total, at, groups };
+}
+
+/** What a description brings out: visible traits (the strongest first, at most TRAIT_MAX) and maybe one hidden. */
+export function readTraits(desc: string): { traits: string[]; hidden?: string } {
+  const text = desc.replace(/\s+/g, "");
+  const shown = C.traits.filter((t) => !t.hidden)
+    .map((t) => ({ t, ...score(text, t) }))
+    .filter((x) => x.score >= x.t.need)
+    .sort((a, b) => b.score - a.score || a.at - b.at)
+    .slice(0, TRAIT_MAX).map((x) => x.t.id);
+  const hidden = text.length < HIDDEN_MIN_CHARS ? undefined : C.traits.filter((t) => !!t.hidden)
+    .map((t) => ({ t, ...score(text, t) }))
+    .filter((x) => x.score >= x.t.need && x.groups.size >= (x.t.groups ?? 2))
+    .sort((a, b) => b.score - a.score || a.at - b.at)[0]?.t.id;
+  return { traits: shown, ...(hidden ? { hidden } : {}) };
+}
+
+/** The visible traits a description brings out. */
+export function findTraits(desc: string): string[] {
+  return readTraits(desc).traits;
+}
+
+/** % more from lessons, practice and books in this skill, from a hidden trait. */
+export function traitPerk(c: Character | undefined, skill: string, basicOf: (id: string) => string | undefined, isArt: (id: string) => boolean): number {
+  const perk = c?.hidden ? C.traits.get(c.hidden)?.perk : undefined;
+  if (!perk) return 0;
+  if (perk.martial && !isArt(skill)) return perk.pct;
+  const fam = basicOf(skill) ?? skill;
+  return perk.skills?.includes(fam) || perk.skills?.includes(skill) ? perk.pct : 0;
 }
 
 /** What some traits add, all together. */
@@ -64,6 +124,8 @@ export interface Character {
   desc: string;
   /** Traits the first description brought out (missing until a description is first written). */
   traits?: string[];
+  /** A hidden trait it brought out, never named to the player. */
+  hidden?: string;
   /** 天命 drawn at birth (C.destinies); missing for characters made before there were any. */
   destiny?: string;
 }

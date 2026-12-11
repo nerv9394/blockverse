@@ -157,7 +157,11 @@ export function checkContent(): string[] {
     if (sk.art && sk.basic) need(!!C.skills.get(sk.basic[0])?.art && !C.skills.get(sk.basic[0])?.basic, `skill ${sk.id}: a 技藝 on a basic 技藝`);
   }
   need(C.skills.filter((s) => !!s.dig).length <= 1, "only one skill trained by digging");
-  for (const t of C.traits.list()) need(t.words.length > 0 && Object.keys(t.bonus).length > 0, `trait ${t.id}`);
+  for (const t of C.traits.list()) {
+    need(t.cues.length > 0 && (t.hidden ? !!t.perk : Object.keys(t.bonus).length > 0), `trait ${t.id}`);
+    for (const c of t.cues) { try { new RegExp(c.re); } catch { need(false, `trait ${t.id}: bad pattern ${c.re}`); } }
+    for (const s of t.perk?.skills ?? []) need(C.skills.has(s), `trait ${t.id}: perk skill ${s}`);
+  }
   bad.push(...checkPlaces((id) => C.tiles.has(id)));
   for (const q of C.quests.list()) {
     need(C.npcs.has(q.giver), `quest ${q.id}: giver ${q.giver}`);

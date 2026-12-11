@@ -153,10 +153,15 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `world.placeAt` / `world.places.findRoom|findTile|spawnSpot|respawnSpot|gateSpot`. 青石鎮 has gen-2 and gen-3
   records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board). Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
-- Traits from the description (owner's wish 2026-12-10, rules decided by Claude): `C.traits` (data/traits.ts), each
-  with words and an attribute bonus (+1). The first non-empty description (at creation, or the first `describe`
-  if creation skipped it) fixes `Character.traits`: the earliest-mentioned traits, at most `TRAIT_MAX` = 2, so at
-  most +2 attribute points; pools grow with them. Later descriptions change the text only.
+- Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
+  a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.
+  `readTraits` scores a description (a cue counts at most twice; a cue right after a negation such as 不、沒、不算 does
+  not count), shows the strongest traits reaching `need` (one ordinary word is not enough), at most `TRAIT_MAX` = 2,
+  each +1 to an attribute (pools grow with them). Hidden traits (`hidden`, never named; the player only hears that they
+  feel different) need cues from several `group`s, `HIDDEN_MIN_CHARS` and their `need`; at most one, kept in
+  `Character.hidden`, giving a `perk` (% more from lessons, practice, books and use in some skill families or all 武功,
+  via `mealGain` / `useArt`); reactions with `trait` let people notice. Decided by the first non-empty description
+  (at creation or the first `describe`); later descriptions change the text only.
 - Deleting the world you are in (☰, 確定？要重生) ends it with its character: you are reborn in a new world with a new
   random seed and make a character again; it is never saved back (owner 2026-12-11). Other worlds are just deleted.
 - `src/client/` is the browser UI only. It turns input into commands/Actions and prints what it reads.

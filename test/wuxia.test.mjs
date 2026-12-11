@@ -1035,7 +1035,26 @@ test("笑昭哥: social gestures find people by nickname, others see it, reactio
 
 // ---------- traits from the description ----------
 
-test("a description brings out up to two traits, the earliest mentioned; fixed the first time only", async () => {
+test("trait reading: scores not single words, negation, hidden traits need several kinds of wording and help learning", async () => {
+  const { readTraits } = await import("../dist/shared/character.js");
+  assert.deepEqual(readTraits("高大").traits, [], "one ordinary word is not enough");
+  assert.deepEqual(readTraits("高大魁梧").traits, ["shenli"], "two are");
+  assert.deepEqual(readTraits("他不算高大，也不魁梧").traits, [], "negated words do not count");
+  assert.equal(readTraits("黑衣").hidden, undefined, "a hidden trait is never one or two characters");
+  assert.equal(readTraits("一身黑衣，總在夜裡出沒，來去無蹤，走路一點腳步聲都沒有").hidden, "yexing");
+  assert.equal(readTraits("夜裡出沒，夜裡出沒，夜裡出沒，月亮很圓").hidden, undefined, "needs more than one kind of wording");
+  const g = new Game("hidden", 6);
+  const a = g.addPlayer("a", "甲"), b = g.addPlayer("b", "乙");
+  g.apply({ type: "create", player: "a", name: "甲", race: "human", gender: "male", roll: 7 });
+  const r = g.apply({ type: "create", player: "b", name: "乙", race: "human", gender: "male", roll: 7, desc: "一身黑衣，總在夜裡出沒，來去無蹤，走路一點腳步聲都沒有" });
+  assert.ok(!r.message.includes("夜行者"), "never named");
+  assert.equal(b.character.hidden, "yexing");
+  const { mealGain } = await import("../dist/shared/game.js");
+  assert.ok(mealGain(b.martial, 10, b.character, "stealth") > mealGain(a.martial, 10, a.character, "stealth"), "learns 潛蹤術 faster");
+  assert.equal(mealGain(b.martial, 10, b.character, "unarmed"), 10, "but not everything");
+});
+
+test("a description brings out up to two traits, the strongest first; fixed the first time only", async () => {
   const { findTraits } = await import("../dist/shared/character.js");
   assert.deepEqual(findTraits("一個虎背熊腰嘅大漢，眼神機靈，身手輕盈。"), ["shenli", "congming"], "two at most, in order");
   assert.deepEqual(findTraits("身手輕盈，但係虎背熊腰"), ["qingying", "shenli"]);
@@ -1044,7 +1063,7 @@ test("a description brings out up to two traits, the earliest mentioned; fixed t
   const plain = g.addPlayer("a", "甲");
   g.apply({ type: "create", player: "a", name: "甲", race: "human", gender: "male", roll: 42 });
   const p = g.addPlayer("p", "乙");
-  const r = g.apply({ type: "create", player: "p", name: "乙", race: "human", gender: "male", roll: 42, desc: "虎背熊腰，性情沉穩，眼神機靈" });
+  const r = g.apply({ type: "create", player: "p", name: "乙", race: "human", gender: "male", roll: 42, desc: "虎背熊腰，力大無窮，性情沉穩，眼神機靈" });
   assert.ok(r.message.includes("天生神力") && r.message.includes("心如止水"));
   assert.equal(p.character.attrs.str, plain.character.attrs.str + 1);
   assert.equal(p.character.attrs.cps, plain.character.attrs.cps + 1);

@@ -2,7 +2,7 @@
 // so the same code can later run on a host and receive actions over the network.
 import { C, DUG_TILE } from "./content.js";
 import { World, key } from "./world.js";
-import { checkDesc, checkName, findTraits, rollAttributes, traitBonus, traitNames, type Character } from "./character.js";
+import { checkDesc, checkName, readTraits, rollAttributes, traitBonus, traitNames, traitPerk, type Character } from "./character.js";
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
 import { MEDITATE_MIN, baseMax, canRaise, effLevel, formatMoney, meditateStep, newMartial, recover, type Martial } from "./martial.js";
 import { clockAt, shichenNews } from "./time.js";
@@ -230,9 +230,10 @@ const DELTA: Record<Dir, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0],
 export const DIG_HANDY = 10;
 /** Recipes needing at least this craft level give 1 experience each time. */
 export const CRAFT_EXP_LEVEL = 5;
-/** Points from a lesson, practice or a book, with a 飽食加成 that helps learning (清茶 and the like). */
-export function mealGain(m: Martial, pts: number): number {
-  const learn = mealOf(m)?.learn ?? 0;
+/** Points from a lesson, practice or a book, with a 飽食加成 that helps learning (清茶 and the like) and a hidden
+ *  trait's perk for that skill (character and skill given). */
+export function mealGain(m: Martial, pts: number, c?: Character, skill?: string): number {
+  const learn = (mealOf(m)?.learn ?? 0) + (skill ? traitPerk(c, skill, (id) => C.skills.get(id)?.basic?.[0], (id) => !!C.skills.get(id)?.art) : 0);
   return learn ? Math.max(pts + 1, Math.floor(pts * (100 + learn) / 100)) : pts;
 }
 /** Draw a 天命 at birth from the creation roll and the name (C.destinies, by weight). */
@@ -589,7 +590,7 @@ export class Game {
           if (mm.jing.cur < cost) { why = tr("你精神不夠，學不下去，先休息一下吧。"); break; }
           mm.pot -= 1;
           mm.jing.cur -= cost;
-          const r = improve(mm, a.skill, mealGain(mm, lessonGain(p.character!.attrs)));
+          const r = improve(mm, a.skill, mealGain(mm, lessonGain(p.character!.attrs), p.character, a.skill));
           done += 1;
           if (r.levelled) up = true;
           if (r.capped) { why = tr("你的實戰經驗不夠，再學也學不進去。"); break; }
@@ -621,7 +622,7 @@ export class Game {
           if (mm.qi.cur <= PRACTICE_QI || mm.jing.cur < PRACTICE_JING) { why = tr("你已經累得氣喘吁吁，先休息一下吧。"); break; }
           mm.qi.cur -= PRACTICE_QI;
           mm.jing.cur -= PRACTICE_JING;
-          const r = improve(mm, sp, mealGain(mm, practiceGain(p.character!.attrs, mm.skills[basic]?.lv ?? 0)));
+          const r = improve(mm, sp, mealGain(mm, practiceGain(p.character!.attrs, mm.skills[basic]?.lv ?? 0), p.character, sp));
           done += 1;
           if (r.levelled) up = true;
           if (r.capped) { why = tr("你的實戰經驗不夠，再練都沒有進展。"); break; }
@@ -999,7 +1000,7 @@ export class Game {
         for (const [item, n] of Object.entries(r.inputs)) take(p, item, n);
         p.inventory[r.output.item] = (p.inventory[r.output.item] ?? 0) + r.output.count;
         // making things trains the craft, as practice trains 武功 (useArt: the trade cannot pass its basic)
-        const notes = m && skill ? useArt(m, skill, 2 + Math.floor(need / 3)) : [];
+        const notes = m && skill ? useArt(m, skill, 2 + Math.floor(need / 3), p.character) : [];
         if (m && need >= CRAFT_EXP_LEVEL) m.exp += 1;
         return { ok: true, message: `+${r.output.count} ${C.items.get(r.output.item)?.name}${notes.length ? `\n${notes.join("\n")}` : ""}` };
       }
@@ -1062,9 +1063,12 @@ export class Game {
 
   /** Fix a character's traits from its description, and add their bonus; returns what to tell the player. */
   private giveTraits(c: Character): string {
-    c.traits = findTraits(c.desc);
+    const found = readTraits(c.desc);
+    c.traits = found.traits;
+    if (found.hidden) c.hidden = found.hidden;
     for (const [k, v] of Object.entries(traitBonus(c.traits))) c.attrs[k as keyof Character["attrs"]] += v ?? 0;
-    return c.traits.length ? tr("你的描述讓你帶有這些特質：{0}。", traitNames(c.traits)) : tr("你的描述沒有帶出什麼特別的特質。（特質只在第一次寫描述時決定）");
+    const shown = c.traits.length ? tr("你的描述讓你帶有這些特質：{0}。", traitNames(c.traits)) : tr("你的描述沒有帶出什麼特別的特質。（特質只在第一次寫描述時決定）");
+    return found.hidden ? `${shown}\n${tr("……你隱約覺得，自己身上還有些說不出的與眾不同。")}` : shown;
   }
 
   /** A quest's goal and progress, in words. */
@@ -1199,6 +1203,7 @@ export class Game {
       if (r.victimTags && !r.victimTags.some((t) => extra.victim?.tags?.includes(t))) continue;
       if ((s.cool?.[r.id] ?? 0) > this.time) continue;
       if (r.destiny && p?.character?.destiny !== r.destiny) continue;
+      if (r.trait && !(p?.character?.traits?.includes(r.trait) || p?.character?.hidden === r.trait)) continue;
       if (r.once && p && s.once?.[r.id]?.includes(p.id)) continue;
       if (r.chance !== undefined && this.rand() >= r.chance) continue;
       this.doReaction(s, def, r, p, extra.victim);

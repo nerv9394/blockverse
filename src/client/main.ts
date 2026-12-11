@@ -1126,8 +1126,8 @@ function askRoll(): void {
 function askDesc(): void {
   wizard!.step = "desc";
   out(tr("寫一段外觀描述，讓別人 look 你時看到。"), "title");
-  out(tr("描述會帶出你的特質（最多 {0} 項，每項天賦 +1，以最先寫到的為準），例如：虎背熊腰、眼神機靈、身手輕盈、", TRAIT_MAX)
-    + tr("斯文讀書、性情沉穩、膽大豪氣、一身傷疤、帶點仙氣。特質只在第一次寫描述時決定；略過的話，就在之後第一次 describe 時決定。"), "sys");
+  out(tr("描述會帶出你的特質（最多 {0} 項，每項天賦 +1）。寫得越具體、越貼切，越容易帶出來；只寫一兩個字不夠，說「不」的不算。例如：虎背熊腰、眼神機靈、身手輕盈、", TRAIT_MAX)
+    + tr("斯文讀書、性情沉穩、膽大豪氣、一身傷疤、帶點仙氣。有些描述也許還會帶出說不出的隱藏特質。特質只在第一次寫描述時決定；略過的話，就在之後第一次 describe 時決定。"), "sys");
   cmdEl.placeholder = tr("外觀描述（可略過）");
   setChips([{ label: tr("略過"), onTap: () => { out(tr("> 略過"), "echo"); finishWizard(""); } }]);
 }

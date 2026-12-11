@@ -144,6 +144,9 @@ export interface Player {
   character?: Character;
   /** Linked off (a guest whose link broke): stays in the world, marked 斷線, cannot be fought, beasts leave it be. */
   away?: boolean;
+  /** Game time the link broke; after AWAY_FADE ticks the character fades from sight (`gone`) until it comes back. */
+  awaySince?: number;
+  gone?: boolean;
   /** 武者 stats; made with the character (and for older characters when loaded). */
   martial?: Martial;
   /** Player id this one walks after. */
@@ -230,6 +233,8 @@ const ALWAYS_OK = new Set<Action["type"]>(["tick", "halt", "describe", "retire",
 export const REACH = 2;
 const DELTA: Record<Dir, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
 
+/** Ticks a player whose link broke stays in sight before fading away (150 ticks = 5 minutes). */
+export const AWAY_FADE = 150;
 /** 基本工藝 level from which digging takes one blow less. */
 export const DIG_HANDY = 10;
 /** Recipes needing at least this craft level give 1 experience each time. */
@@ -390,7 +395,7 @@ export class Game {
     if (n) return this.fighter(n.s.id);
     const w = word.trim();
     for (const o of this.players.values()) {
-      if (o.id !== p.id && o.character && o.x === p.x && o.y === p.y && (o.character.name === w || o.id === w)) return this.fighter(o.id);
+      if (o.id !== p.id && o.character && !o.gone && o.x === p.x && o.y === p.y && (o.character.name === w || o.id === w)) return this.fighter(o.id);
     }
     return undefined;
   }
@@ -656,11 +661,13 @@ export class Game {
       case "presence": {
         if (!p.away === a.online) return { ok: true };
         if (a.online) {
-          delete p.away;
-          this.room(p, tr("{0}回過神來，連線恢復了。", p.name));
+          const was = p.gone;
+          delete p.away; delete p.awaySince; delete p.gone;
+          this.room(p, was ? tr("{0}的身影慢慢浮現，又回到了這裡。", p.name) : tr("{0}回過神來，連線恢復了。", p.name));
           return { ok: true };
         }
         p.away = true;
+        p.awaySince = this.time;
         // a fight cannot go on with someone who is not there
         for (const f of this.foesOf(p.id)) delete f.m.fight;
         if (m) { delete m.fight; delete m.busy; }
@@ -1035,6 +1042,7 @@ export class Game {
     const news = c.shichen !== clockAt(this.time - 1).shichen ? shichenNews(c.shichen) : undefined;
     if (news) this.emit({ text: news });
     this.regrowTiles();
+    this.fadeAway();
     this.npcLife();
     for (const id of [...this.players.keys(), ...this.npcs.keys()]) {
       const f = this.fighter(id);
@@ -1139,6 +1147,15 @@ export class Game {
     if (this.world.placeAt(p.x, p.y)?.room === q.goal.visit.room) {
       log!.active!.progress = 1;
       this.emit({ to: p.id, text: tr("（任務「{0}」：你已經去到{1}，可以回去交差了）", q.name, q.goal.visit.name) });
+    }
+  }
+
+  /** Players whose link broke a while ago fade from sight (they come back when they rejoin). */
+  private fadeAway(): void {
+    for (const p of this.players.values()) {
+      if (!p.away || p.gone || p.awaySince === undefined || this.time - p.awaySince < AWAY_FADE) continue;
+      p.gone = true;
+      this.emit({ at: [p.x, p.y], not: [p.id], text: tr("{0}的身影漸漸淡去，消失不見了。", p.name) });
     }
   }
 

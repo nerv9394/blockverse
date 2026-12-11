@@ -79,7 +79,8 @@ Reply to the owner in Cantonese (Traditional Chinese).
    a few tries, waiting until the page is visible; any typed command stops it; the top bar shows 斷線・重連中). The
    host applies `presence` actions when a guest's link breaks or comes back: `Player.away` (斷線) stays in the world,
    cannot be fought, ends its bout, beasts leave it be, shown grey on the map and 斷線中 in the room. Nobody is
-   removed automatically: the character waits in the host's world for its owner. Map: other players are the first
+   removed: the character waits in the host's world; after `AWAY_FADE` ticks (5 min) it fades from sight (`gone`: not
+   shown, not targeted, `who` says 離線) and reappears where it stood when its owner rejoins. Map: other players are the first
    character of their name on their own colour (`playerColor`), with a key; NPCs and beasts are marked by their first character, except on a tile with a sign (a CJK glyph: shops,
    halls), which keeps it and shows a small dot. Later: optional always-on server
    reusing `shared/` and `HostSession`, with accounts.

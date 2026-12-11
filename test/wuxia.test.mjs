@@ -1474,7 +1474,11 @@ test("a guest whose link breaks stays in the world, marked 斷線: nobody can fi
   assert.equal(b.away, true);
   assert.equal(a.martial.fight, undefined, "the bout ends");
   assert.equal(g.apply({ type: "fight", player: "a", target: "阿乙" }).ok, false);
+  g.apply({ type: "tick", player: "a", n: 160 });
+  assert.equal(b.gone, true, "fades from sight after a while");
+  assert.equal(g.findTarget(a, "阿乙"), undefined);
   g.apply({ type: "presence", player: "b", online: true });
   assert.equal(b.away, undefined);
+  assert.equal(b.gone, undefined, "back in sight when the link comes back");
   assert.equal(Game.load(JSON.parse(JSON.stringify(g.save()))).players.get("b").away, undefined);
 });

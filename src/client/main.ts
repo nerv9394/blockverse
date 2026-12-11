@@ -172,7 +172,7 @@ function showRoom(): void {
   if (pile.length) out(tr("  地上有：{0}", pile.map(([id, n]) => `${C.items.get(id)?.name ?? id}${n > 1 ? ` × ${n}` : ""}`).join("、")), "sys");
   for (const n of game.npcsAt(p.x, p.y)) outTap(`  ${npcLabel(n.def)}(${cap(n.def.ids[0])})`, "npc", () => npcChips(n.def));
   for (const other of game.players.values()) {
-    if (other.id !== ME && other.x === p.x && other.y === p.y && other.character) out(other.away ? tr("{0}站在這裡，一動也不動。（斷線中）", other.character.name) : tr("{0}站在這裡。", other.character.name), "say");
+    if (other.id !== ME && other.x === p.x && other.y === p.y && other.character && !other.gone) out(other.away ? tr("{0}站在這裡，一動也不動。（斷線中）", other.character.name) : tr("{0}站在這裡。", other.character.name), "say");
   }
   const exits = v.exits.map((d) => `${tr(DIRS[d].zh)}(${d})`);
   out(exits.length ? tr("    出口：{0}", exits.join("、")) : tr("    這裡沒有明顯的出口。"), "exits");
@@ -187,7 +187,7 @@ function look(target: string): void {
   const t = target.trim();
   if (t === "me" || t === "自己" || t === p.character?.name) { out(describeCharacter(p.character!)); return; }
   for (const other of game.players.values()) {
-    if (other.character?.name === t && other.x === p.x && other.y === p.y) { out(describeCharacter(other.character)); return; }
+    if (other.character?.name === t && !other.gone && other.x === p.x && other.y === p.y) { out(describeCharacter(other.character)); return; }
   }
   const npc = game.findNpc(p, t);
   if (npc) {
@@ -601,7 +601,7 @@ function peopleHere(): string[] {
   if (!p) return [];
   const names: string[] = [];
   for (const n of game.npcsAt(p.x, p.y)) names.push(n.def.name, ...(n.def.title ? [n.def.title, n.def.title + n.def.name] : []), ...n.def.ids);
-  for (const o of game.players.values()) if (o.id !== ME && o.character && o.x === p.x && o.y === p.y) names.push(o.character.name);
+  for (const o of game.players.values()) if (o.id !== ME && o.character && !o.gone && o.x === p.x && o.y === p.y) names.push(o.character.name);
   // everyone else in the world too, for tell
   for (const o of game.players.values()) if (o.id !== ME && o.character && !names.includes(o.character.name)) names.push(o.character.name);
   return names;
@@ -1227,7 +1227,7 @@ function mapSig(): string {
   const p = me();
   const near = (x: number, y: number) => Math.abs(x - p.x) <= 6 && Math.abs(y - p.y) <= 2;
   const npcs = [...game.npcs.entries()].filter(([, n]) => near(n.x, n.y) && game.npcsAt(n.x, n.y).some((v) => v.s === n)).map(([id, n]) => `${id}@${n.x},${n.y}`);
-  const players = [...game.players.values()].filter((o) => near(o.x, o.y)).map((o) => `${o.id}@${o.x},${o.y}${o.away ? "z" : ""}`);
+  const players = [...game.players.values()].filter((o) => near(o.x, o.y)).map((o) => `${o.id}@${o.x},${o.y}${o.away ? "z" : ""}${o.gone ? "g" : ""}`);
   return `${p.x},${p.y}|${npcs.join(";")}|${players.join(";")}|${game.world.edits.size}`;
 }
 function drawMap(): void {
@@ -1250,7 +1250,7 @@ function drawMap(): void {
       s.dataset.dx = String(dx);
       s.dataset.dy = String(dy);
       if (walkGoal && walkGoal.x === x && walkGoal.y === y) s.className = "goal";
-      const others = [...game.players.values()].filter((o) => o.id !== ME && o.character && o.x === x && o.y === y);
+      const others = [...game.players.values()].filter((o) => o.id !== ME && o.character && !o.gone && o.x === x && o.y === y);
       const npcs = game.npcsAt(x, y);
       if (dx === 0 && dy === 0) { s.className = "me"; s.textContent = "@"; }
       else if (others.length) {
@@ -1447,7 +1447,7 @@ function bringCharacter(): void {
 }
 
 function who(): void {
-  const names = [...game.players.values()].filter((p) => p.character).map((p) => p.character!.name + (p.id === ME ? tr("（你）") : ""));
+  const names = [...game.players.values()].filter((p) => p.character).map((p) => p.character!.name + (p.id === ME ? tr("（你）") : p.gone ? tr("（離線）") : p.away ? tr("（斷線）") : ""));
   const where = mode === "local" ? tr("單機") : mode === "host" ? tr("你開的房間 {0}", roomCode) : tr("房 {0}", roomCode);
   out(tr("{0}：{1}", where, names.join("、") || tr("沒有人")), "box");
 }

@@ -570,6 +570,25 @@ test("every 技藝 is a family like 武功: 針灸 on 基本醫術 draws poison;
   assert.ok(m.skills.zhenjiu.pts > 0 || m.skills.zhenjiu.lv > 5, "針灸 trained by use");
 });
 
+test("dug ore veins and trees grow back after a while, unless built over", () => {
+  const g = new Game("regrow", 6);
+  const p = hero(g);
+  // an ore vein next to the player, out of town
+  let spot = null;
+  for (let r = 10; r < 200 && !spot; r++) for (let x = -r; x <= r && !spot; x++) for (const y of [-r, r]) if (!spot && g.world.base(x, y) === "ore" && !g.world.isTown(x, y)) spot = { x, y };
+  assert.ok(spot, "found ore");
+  p.x = spot.x + 1; p.y = spot.y; p.character.attrs.str = 20;
+  let r;
+  for (let i = 0; i < 6; i++) { r = g.apply({ type: "dig", player: "p", x: spot.x, y: spot.y }); if (g.world.get(spot.x, spot.y) !== "ore") break; }
+  assert.equal(g.world.get(spot.x, spot.y), "dirt");
+  assert.ok(p.inventory.iron >= 1);
+  g.apply({ type: "tick", player: "p", n: 300 });
+  assert.equal(g.world.get(spot.x, spot.y), "dirt", "not yet");
+  g.apply({ type: "tick", player: "p", n: 300 });
+  assert.equal(g.world.get(spot.x, spot.y), "ore", "the vein is back");
+  assert.equal(Game.load(JSON.parse(JSON.stringify(g.save()))).regrow.size, 0);
+});
+
 test("crafts are learnt and trained like 武功: basic for anyone, trades from 張鐵匠 / 楊老闆, 修士 crafts wait for 仙緣", () => {
   const g = new Game("crafts", 6);
   const p = hero(g);

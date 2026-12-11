@@ -253,6 +253,8 @@ export interface SaveData {
   ground?: [string, Record<string, number>][];
   locks?: string[];
   searched?: [string, number][];
+  /** Dug natural tiles and the time they grow back. */
+  regrow?: [string, number][];
   stock?: [string, Record<string, number>][];
   board?: BoardNote[];
   clans?: Clan[];
@@ -293,6 +295,8 @@ export class Game {
   readonly clans = new Map<string, Clan>();
   /** Searched tiles: tile key -> game time before which nothing more is found there. */
   readonly searched = new Map<string, number>();
+  /** Tile key -> game time a dug tree or ore vein grows back (TileDef.regrow). */
+  readonly regrow = new Map<string, number>();
 
   constructor(seedText: string, gen?: number) {
     this.world = new World(seedText, gen);
@@ -937,6 +941,8 @@ export class Game {
           return { ok: true, message: `你用力挖${tile.name}……（${hits}/${need}）` };
         }
         this.damage.delete(k);
+        // trees and ore veins the world made grow back in time (only where nothing else was put since)
+        if (tile.regrow && this.world.base(a.x, a.y) === tile.id) this.regrow.set(k, this.time + tile.regrow);
         this.world.set(a.x, a.y, DUG_TILE);
         this.scenes.delete(k);
         p.inventory[tile.drop] = (p.inventory[tile.drop] ?? 0) + 1;
@@ -991,6 +997,7 @@ export class Game {
     const c = clockAt(this.time);
     const news = c.shichen !== clockAt(this.time - 1).shichen ? shichenNews(c.shichen) : undefined;
     if (news) this.emit({ text: news });
+    this.regrowTiles();
     this.npcLife();
     for (const id of [...this.players.keys(), ...this.npcs.keys()]) {
       const f = this.fighter(id);
@@ -1103,6 +1110,18 @@ export class Game {
       this.room(p, `${p.name}見勢不妙，轉身就走！`);
       p.x += DELTA[dir][0]; p.y += DELTA[dir][1];
       this.emit({ to: p.id, text: "你見勢不妙，轉身就走！" });
+    }
+  }
+
+  /** Dug trees and ore veins come back when their time is up, if the spot is still bare dirt and nobody stands on it. */
+  private regrowTiles(): void {
+    for (const [k, t] of this.regrow) {
+      if (t > this.time) continue;
+      const [x, y] = k.split(",").map(Number);
+      if (this.world.get(x, y) !== DUG_TILE) { this.regrow.delete(k); continue; } // built over: never mind
+      if (this.playerAt(x, y) || [...this.npcs.values()].some((s) => s.x === x && s.y === y)) continue;
+      this.regrow.delete(k);
+      this.world.set(x, y, this.world.base(x, y));
     }
   }
 
@@ -1352,6 +1371,7 @@ export class Game {
       ground: [...this.ground.entries()].map(([k, v]) => [k, { ...v }]),
       locks: [...this.locks],
       searched: [...this.searched.entries()],
+      regrow: [...this.regrow.entries()],
       stock: [...this.stock.entries()].map(([k, v]) => [k, { ...v }]),
       board: this.board.map((n) => ({ ...n })),
       clans: [...this.clans.values()].map((c) => structuredClone(c)),
@@ -1371,6 +1391,7 @@ export class Game {
     for (const [k, pile] of data.ground ?? []) g.ground.set(k, Object.fromEntries(Object.entries(pile).filter(([id]) => C.items.has(id))));
     for (const k of data.locks ?? []) g.locks.add(k);
     for (const [k, t] of data.searched ?? []) g.searched.set(k, t);
+    for (const [k, t] of data.regrow ?? []) g.regrow.set(k, t);
     for (const [k, v] of data.stock ?? []) g.stock.set(k, { ...v });
     for (const n of data.board ?? []) g.board.push({ ...n });
     for (const c of data.clans ?? []) g.clans.set(c.name, structuredClone(c));

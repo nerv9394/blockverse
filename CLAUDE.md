@@ -126,6 +126,8 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   record that old generations use, or the order inside wild room text records without bumping the world-generation version (`CURRENT_GEN` in
   `world.ts`; saves store `gen`, missing = 1). Journals carry `gen` so replay uses the right generator.
 - Only tiles players changed are saved (`World.edits`); scenes are saved by tile key.
+- Dug trees and ore veins grow back (`TileDef.regrow` ticks; `Game.regrow`, saved; only where the world made them and the
+  spot is still bare dirt with nobody on it), so iron and wood never run out near town (owner 2026-12-11).
 - All content is records in registries (owner's wish, 2026-12-10: every kind of data handled the same way,
   addable and removable, nothing hard-coded). `content.ts` holds `C` = { tiles, items, recipes, races, genders,
   skills, npcs, topics, places, roomtexts, shichen, verbs, quests, reactions, socials, traits, conditions, liquids }, each a `Registry` (`registry.ts`: add / remove / get / list / find), filled from

@@ -139,7 +139,9 @@ function updateStatus(): void {
   const name = p?.character?.name;
   $("who").replaceChildren(document.createTextNode(name ?? "Blockverse"));
   if (m) { const r = document.createElement("small"); r.textContent = rankOf(m.exp); $("who").append(r); }
-  $("clock").textContent = game ? formatClock(game.time).replace(/^第\d+日 /, "") : "";
+  // the 時辰, or how the link to a room stands (斷線 while a guest tries to rejoin)
+  $("clock").textContent = rejoin && mode === "local" ? tr("斷線・重連中")
+    : (mode !== "local" ? tr("連線中・") : "") + (game ? formatClock(game.time).replace(/^第\d+日 /, "") : "");
   $("status").hidden = !m;
   if (!m) return;
   setBar("barJing", m.jing.cur, m.jing.max);
@@ -170,7 +172,7 @@ function showRoom(): void {
   if (pile.length) out(tr("  地上有：{0}", pile.map(([id, n]) => `${C.items.get(id)?.name ?? id}${n > 1 ? ` × ${n}` : ""}`).join("、")), "sys");
   for (const n of game.npcsAt(p.x, p.y)) outTap(`  ${npcLabel(n.def)}(${cap(n.def.ids[0])})`, "npc", () => npcChips(n.def));
   for (const other of game.players.values()) {
-    if (other.id !== ME && other.x === p.x && other.y === p.y && other.character) out(tr("{0}站在這裡。", other.character.name), "say");
+    if (other.id !== ME && other.x === p.x && other.y === p.y && other.character) out(other.away ? tr("{0}站在這裡，一動也不動。（斷線中）", other.character.name) : tr("{0}站在這裡。", other.character.name), "say");
   }
   const exits = v.exits.map((d) => `${tr(DIRS[d].zh)}(${d})`);
   out(exits.length ? tr("    出口：{0}", exits.join("、")) : tr("    這裡沒有明顯的出口。"), "exits");
@@ -1241,8 +1243,8 @@ function drawMap(): void {
       if (dx === 0 && dy === 0) { s.className = "me"; s.textContent = "@"; }
       else if (others.length) {
         // other players: the first character of their name on their own colour, so each can be told apart
-        s.className = "other";
-        s.style.background = playerColor(others[0].id);
+        s.className = others.every((o) => o.away) ? "other away" : "other";
+        s.style.background = others.every((o) => o.away) ? "#8a8a8a" : playerColor(others[0].id);
         s.style.color = "#1a1a1a";
         s.textContent = [...others[0].name][0] ?? "?";
         if (others.length > 1) s.dataset.more = String(others.length);
@@ -1262,9 +1264,10 @@ function drawMap(): void {
     key.className = "legend";
     for (const o of seen) {
       const dot = document.createElement("b");
-      dot.style.background = playerColor(o.id);
+      const away = game.players.get(o.id)?.away;
+      dot.style.background = away ? "#8a8a8a" : playerColor(o.id);
       dot.textContent = [...o.name][0] ?? "?";
-      key.append(dot, ` ${o.name}　`);
+      key.append(dot, away ? tr(" {0}（斷線）　", o.name) : ` ${o.name}　`);
     }
     cells.push(key as unknown as HTMLSpanElement);
   }
@@ -1457,6 +1460,7 @@ function lostHost(): void {
   if (!rejoin || rejoin.code !== code) rejoin = { code, left: REJOIN_TRIES };
   if (rejoin.left-- > 0) {
     backHome(tr("和房主的連線斷了，正在重新連接房 {0}……（打其他指令就不再重試）", code));
+    updateLabel(); updateStatus();
     const r = rejoin;
     const go = () => { if (rejoin === r && mode === "local") startJoin(code); };
     if (document.hidden) document.addEventListener("visibilitychange", function once() { if (!document.hidden) { document.removeEventListener("visibilitychange", once); setTimeout(go, 500); } });
@@ -1464,6 +1468,7 @@ function lostHost(): void {
   } else {
     rejoin = null;
     backHome(tr("和房主的連線斷了，返回你自己的世界。可以再打 join {0} 重新加入。", code));
+    updateLabel();
   }
 }
 
@@ -1484,7 +1489,8 @@ function backHome(msg: string): void {
 }
 
 function updateLabel(): void {
-  $("worldLabel").textContent = mode === "local" ? tr("世界：{0}", game.world.seedText)
+  $("worldLabel").textContent = rejoin && mode === "local" ? tr("斷線中，正在重連房 {0}……", rejoin.code)
+    : mode === "local" ? tr("世界：{0}", game.world.seedText)
     : mode === "host" ? tr("開房中 {0}｜{1}", roomCode, game.world.seedText) : tr("房 {0}｜{1}", roomCode, game.world.seedText);
 }
 

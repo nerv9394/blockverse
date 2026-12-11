@@ -1463,3 +1463,18 @@ test("clans, nick, abandon and praise", () => {
   const pp = parse("clan create 白虎堂", a, a);
   assert.ok(pp);
 });
+
+test("a guest whose link breaks stays in the world, marked 斷線: nobody can fight them and beasts leave them be", () => {
+  const g = new Game("away", 6);
+  const a = hero(g, "a", "阿甲"), b = hero(g, "b", "阿乙");
+  b.x = a.x; b.y = a.y;
+  assert.equal(g.apply({ type: "fight", player: "a", target: "阿乙" }).ok, true);
+  const r = g.apply({ type: "presence", player: "b", online: false });
+  assert.equal(r.ok, true);
+  assert.equal(b.away, true);
+  assert.equal(a.martial.fight, undefined, "the bout ends");
+  assert.equal(g.apply({ type: "fight", player: "a", target: "阿乙" }).ok, false);
+  g.apply({ type: "presence", player: "b", online: true });
+  assert.equal(b.away, undefined);
+  assert.equal(Game.load(JSON.parse(JSON.stringify(g.save()))).players.get("b").away, undefined);
+});

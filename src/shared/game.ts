@@ -45,6 +45,8 @@ export type Action =
   | { type: "tuna"; player: string; amount: number }
   /** Stop 打坐 / 吐納 (and, later, fighting). */
   | { type: "halt"; player: string }
+  /** Sent by the host when a guest's link breaks or comes back (never by guests). */
+  | { type: "presence"; player: string; online: boolean }
   /** ask <npc> about <topic>; an empty topic asks what one may ask about. */
   | { type: "ask"; player: string; target: string; topic: string }
   /** 拜師 */
@@ -140,6 +142,8 @@ export interface Player {
   inventory: Record<string, number>;
   /** Missing until the player finishes character creation. */
   character?: Character;
+  /** Linked off (a guest whose link broke): stays in the world, marked 斷線, cannot be fought, beasts leave it be. */
+  away?: boolean;
   /** 武者 stats; made with the character (and for older characters when loaded). */
   martial?: Martial;
   /** Player id this one walks after. */
@@ -649,10 +653,25 @@ export class Game {
         mm.enabled[a.basic] = a.special;
         return { ok: true, message: tr("你決定用{0}做{1}。", sp.name, skillName(a.basic)) };
       }
+      case "presence": {
+        if (!p.away === a.online) return { ok: true };
+        if (a.online) {
+          delete p.away;
+          this.room(p, tr("{0}回過神來，連線恢復了。", p.name));
+          return { ok: true };
+        }
+        p.away = true;
+        // a fight cannot go on with someone who is not there
+        for (const f of this.foesOf(p.id)) delete f.m.fight;
+        if (m) { delete m.fight; delete m.busy; }
+        this.room(p, tr("{0}的身影一動也不動，似乎神遊太虛去了。（斷線）", p.name));
+        return { ok: true };
+      }
       case "kill": case "fight": {
         const mm = m!;
         const foe = this.findTarget(p, a.target);
         if (!foe) return { ok: false, message: tr("這裡沒有這個人。") };
+        if (foe.player && this.players.get(foe.id)?.away) return { ok: false, message: tr("{0}斷線了，神遊太虛，不能和他動手。", foe.name) };
         const def = foe.player ? undefined : C.npcs.get(foe.id);
         if (foe.m.faint && a.type === "fight") return { ok: false, message: tr("{0}已經暈了。", foe.name) };
         // beasts know no friendly bouts: fighting one is a fight to the death
@@ -1272,7 +1291,7 @@ export class Game {
       }
       const m = (s.m ??= npcMartial(def));
       recover(m, npcAttrs(def), this.time, hurtPools(m));
-      const preyHere = () => [...this.players.values()].find((p) => p.character && p.martial && !p.martial.faint && !p.martial.hidden && p.x === s.x && p.y === s.y);
+      const preyHere = () => [...this.players.values()].find((p) => p.character && p.martial && !p.martial.faint && !p.martial.hidden && !p.away && p.x === s.x && p.y === s.y);
       // a beast with someone to bite stays put; otherwise it may roam
       if (def.wander && !m.fight && !m.faint && !m.stun && this.about(def, s) && !(def.aggressive && preyHere())) this.wander(s, def);
       if (!def.aggressive || m.fight || m.faint || m.stun) continue;

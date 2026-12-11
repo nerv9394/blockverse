@@ -90,6 +90,7 @@ export class HostSession implements Session {
         const fresh = !this.g.players.has(uid);
         const p = this.g.addPlayer(uid, String(m.name).slice(0, 8) || tr("旅人"));
         if (fresh) this.broadcast({ t: "join", uid, name: p.name }, uid);
+        if (p.away) this.hostAction({ type: "presence", player: uid, online: true }, uid); // before the welcome, which carries it
         link.send({ t: "welcome", you: uid, save: this.g.save() });
         this.notice(tr("{0}連線了進來。", p.character?.name ?? tr("一位新來的旅人")));
         return;
@@ -100,7 +101,16 @@ export class HostSession implements Session {
       if (!uid || this.links.get(uid) !== link) return;
       this.links.delete(uid);
       this.notice(tr("{0}離線了。", this.g.players.get(uid)?.name ?? tr("有人")));
+      if (this.g.players.get(uid)?.character) this.hostAction({ type: "presence", player: uid, online: false });
     });
+  }
+
+  /** An action the host itself applies for someone (presence): applied here and sent to everyone. */
+  private hostAction(a: Action, except?: string): void {
+    const r = this.g.apply(a, this.clock());
+    if (!r.ok) return;
+    this.broadcast({ t: "applied", action: a, time: this.now() }, except);
+    this.emit({ kind: "applied", action: a, mine: false, events: r.events });
   }
 
   close(): void {

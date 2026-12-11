@@ -76,7 +76,10 @@ Reply to the owner in Cantonese (Traditional Chinese).
    (v0.3, done; live WebRTC not yet tested from the build sandbox). Phones (iPhone above all) suspend a page in the
    background: the host re-registers its room code with the broker when it comes back (`hostRoom` reconnect) and keeps
    the screen awake while hosting (Wake Lock); a guest whose link breaks rejoins the same room by itself (`lostHost`,
-   a few tries, waiting until the page is visible; any typed command stops it). Map: other players are the first
+   a few tries, waiting until the page is visible; any typed command stops it; the top bar shows 斷線・重連中). The
+   host applies `presence` actions when a guest's link breaks or comes back: `Player.away` (斷線) stays in the world,
+   cannot be fought, ends its bout, beasts leave it be, shown grey on the map and 斷線中 in the room. Nobody is
+   removed automatically: the character waits in the host's world for its owner. Map: other players are the first
    character of their name on their own colour (`playerColor`), with a key; NPCs and beasts are marked too. Later: optional always-on server
    reusing `shared/` and `HostSession`, with accounts.
 9. Optional AI "director" (player pays): picks from predefined options within a difficulty budget;

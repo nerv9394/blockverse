@@ -160,11 +160,30 @@ function scheduleSave(): void { clearTimeout(saveTimer); saveTimer = window.setT
 
 // ---------- room and views ----------
 
+/** Spots of places you have been to in this world (place|room), the only ones 去… offers: helping a newcomer
+ *  find the way is fine, but the rest of the world is for finding out. Kept per world in this browser. */
+let seen: Set<string> | null = null;
+const seenKey = () => `blockverse.seen.${game.world.seedText}`;
+function seenSpots(): Set<string> {
+  if (!seen) { try { seen = new Set(JSON.parse(localStorage.getItem(seenKey()) ?? "[]")); } catch { seen = new Set(); } }
+  return seen;
+}
+function markSeen(): void {
+  const p = me();
+  const c = game.world.placeAt(p.x, p.y);
+  if (!c?.place) return;
+  const k = `${c.place}|${c.room}`;
+  const s = seenSpots();
+  if (s.has(k)) return;
+  s.add(k);
+  try { localStorage.setItem(seenKey(), JSON.stringify([...s])); } catch { /* ignore */ }
+}
 /** While walking by itself, each room passed is only named, on one line: 小巷 → 小巷 → 武館. */
 let walkLine: HTMLElement | null = null;
 function showRoom(): void {
   const p = me();
   const v = describeRoom(game.world, p.x, p.y, game.scenes.get(key(p.x, p.y)));
+  markSeen();
   if (walkGoal) {
     if (walkLine && walkLine === logEl.lastElementChild) walkLine.textContent += ` → ${v.title}`;
     else walkLine = out(tr("（走路中）{0}", v.title), "sys");
@@ -349,6 +368,7 @@ function guideTarget(): { x: number; y: number; name: string } | undefined {
   const a = m.quests?.active;
   const q = a ? C.quests.get(a.id) : undefined;
   if (a && q) {
+    if (q.guide === undefined) return undefined; // only the newcomer's steps are walked to; later ones are for finding out
     const g = q.goal;
     if ("kill" in g && a.progress < g.kill.count) return npcSpot(g.kill.npc);
     if ("visit" in g && !a.progress) { const r = game.world.places.findRoom(g.visit.room); if (r) return { ...r, name: g.visit.name }; }
@@ -378,8 +398,9 @@ function leadWay(): void {
 /** 去…: walk by itself to a named spot (shop, hall, temple) of the nearest place, or to another place. */
 function goChips(place?: string): void {
   const p = me();
-  const marks = game.world.places.landmarks(p);
-  if (!marks.length) { out(tr("附近沒有認得的地方。"), "err"); return; }
+  const known = seenSpots();
+  const marks = game.world.places.landmarks(p).filter((l) => known.has(`${l.place}|${l.room}`));
+  if (!marks.length) { out(tr("你還沒認得什麼地方，先到處走走吧。"), "err"); return; }
   const here = place ?? marks[0].place;
   const gate = (name: string) => /門$/.test(name) ? 1 : 0;
   const chips: Chip[] = marks.filter((l) => l.place === here).sort((a, b) => gate(a.name) - gate(b.name)).map((l) => {
@@ -1544,6 +1565,7 @@ function openWorld(seed: string, note?: string): void {
   $("worldLabel").textContent = tr("世界：{0}", seed);
   try { localStorage.setItem("blockverse.last", seed); } catch { /* ignore */ }
   logEl.replaceChildren();
+  seen = null;
   loadChat();
   out(tr("══ Blockverse ══　世界「{0}」", seed), "title");
   if (note) out(note, "sys");
@@ -1590,7 +1612,7 @@ function openWorlds(): void {
 function removeWorld(seed: string): void {
   const current = mode !== "guest" && game?.world.seedText === seed;
   deleteWorld(seed);
-  try { localStorage.removeItem(`blockverse.chat.${seed}`); } catch { /* ignore */ }
+  try { localStorage.removeItem(`blockverse.chat.${seed}`); localStorage.removeItem(`blockverse.seen.${seed}`); } catch { /* ignore */ }
   if (!current) { openWorlds(); return; }
   stopRepeat();
   stopNetwork();
@@ -1650,6 +1672,7 @@ function guestReady(): void {
   game = session.game();
   updateLabel();
   logEl.replaceChildren();
+  seen = null;
   loadChat();
   rejoin = null;
   out(tr("══ 已加入房 {0} ══　世界「{1}」", roomCode, game.world.seedText), "title");

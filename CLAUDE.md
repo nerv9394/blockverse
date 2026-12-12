@@ -220,7 +220,9 @@ only for the unusual): fight, people, 任務/指引, 撿, a medicine or food whe
 learnt, 挖… beside something to dig outside town, ↻ again, then 看 武功… 背包 狀態 建造… 說明. 武功… holds every martial setting by taps (技能, 氣血, 練功… ×5/10/20, 激發… per basic with ✓, 打坐, 吐納,
 加力…, 運氣, 絕招…, 逃命線…, 停); 背包… lists what you carry (拿著 / 穿著 marked), and each item opens its own chips (吃/敷,
 喝, 裝水, 拿在手上/收起, 穿上/脫下, 讀, 放在地上…, 拿出/放進 bags, 給…, 賣給, 放下, 保留, 鑑定) (owner 2026-12-11: items,
-equipment and martial settings never only by typing). Getting about by taps (owner's playtest 2026-12-13, birth → a 武功 learnt and a weapon wielded): 去… lists the
+equipment and martial settings never only by typing). Getting about by taps (owner's playtest 2026-12-13, birth → a 武功 learnt and a weapon wielded): Newcomers are helped, the rest is for
+finding out (owner 2026-12-13): 帶路 and its which-way-how-far only for the 引導 quests; 去… offers only spots you have
+been to (`markSeen`, kept per world in `blockverse.seen.<seed>`). 去… lists the
 named spots of the nearest place (`PlaceLayout.landmarks`: rooms of few cells; who stands where is not shown) and other places
 (their own lists), and walks there; 帶路→X walks to the guide's target (`guideTarget`: the quest's kill / visit target
 while unfinished, else the giver; else the next guide giver), and 指引 says which way and how far (`bearing`). Walking by

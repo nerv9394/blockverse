@@ -1493,3 +1493,34 @@ test("神 matters: a 絕招 costs 神, a 神 worn out by blows full of 內力 gi
   assert.ok(stunFor(deep, 4) < stunFor(shallow, 4));
   assert.ok(stunFor(deep, 1) >= 1, "a stun always holds at least a moment");
 });
+
+test("人物劇情 and 迷題: hidden topics, a quest found by asking, a secret goal at night, and a skill taught after the story", async () => {
+  const { C } = await import("../dist/shared/content.js");
+  const { npcTopics } = await import("../dist/shared/npcs.js");
+  const g = new Game("story", 6);
+  const p = hero(g);
+  const m = p.martial;
+  m.exp = 200;
+  const nie = C.npcs.get("nieyinniang");
+  assert.ok(!npcTopics(nie).includes("于闐玉"), "a hidden topic is never offered");
+  while (!clockAt(g.time).night) g.apply({ type: "tick", player: "p" });
+  const n = g.npcs.get("nieyinniang");
+  p.x = n.x; p.y = n.y;
+  assert.ok(!(g.apply({ type: "quest", player: "p", target: "聶隱娘" }).message ?? "").includes("一擊不中"), "plain 任務 does not give it");
+  assert.ok(g.apply({ type: "ask", player: "p", target: "聶隱娘", topic: "于闐玉" }).message.includes("接了任務「一擊不中」"));
+  assert.equal(g.apply({ type: "learn", player: "p", target: "聶隱娘", skill: "miemengshen", times: 1 }).ok, false, "not before the story");
+  const temple = g.world.places.findRoom("temple");
+  p.x = temple.x; p.y = temple.y;
+  g.apply({ type: "tick", player: "p" });
+  assert.equal(m.quests.active.progress, 0, "no jade on the neck yet");
+  p.inventory.yutianyu = 1;
+  assert.equal(g.apply({ type: "wear", player: "p", item: "yutianyu" }).ok, true);
+  g.apply({ type: "tick", player: "p" });
+  assert.equal(m.quests.active.progress, 1, "空空兒 strikes once and misses");
+  while (!clockAt(g.time).night) g.apply({ type: "tick", player: "p" });
+  const n2 = g.npcs.get("nieyinniang");
+  p.x = n2.x; p.y = n2.y;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  m.jing.cur = m.jing.max = 1000;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "聶隱娘", skill: "miemengshen", times: 1 }).ok, true, "taught after the story");
+});

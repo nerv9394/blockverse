@@ -152,6 +152,10 @@ export function checkContent(): string[] {
     if (r.skill) need(!!C.skills.get(r.skill)?.art, `recipe ${r.id}: 技藝 ${r.skill}`);
   }
   for (const n of C.npcs.list()) for (const id of [...(n.teaches ?? []), ...Object.keys(n.skills ?? {})]) need(C.skills.has(id), `npc ${n.id}: skill ${id}`);
+  for (const n of C.npcs.list()) if (n.teachAfter) {
+    need(C.quests.has(n.teachAfter.quest), `npc ${n.id}: teachAfter quest ${n.teachAfter.quest}`);
+    for (const id of n.teachAfter.skills) need(!!n.skills?.[id], `npc ${n.id}: teachAfter ${id} not known`);
+  }
   for (const sk of C.skills.list()) {
     for (const id of [...(sk.basic ?? []), ...Object.keys(sk.requires ?? {})]) need(C.skills.has(id), `skill ${sk.id}: needs ${id}`);
     if (sk.art && sk.basic) need(!!C.skills.get(sk.basic[0])?.art && !C.skills.get(sk.basic[0])?.basic, `skill ${sk.id}: a 技藝 on a basic 技藝`);
@@ -171,6 +175,11 @@ export function checkContent(): string[] {
     if ("bring" in g) need(C.items.has(g.bring.item), `quest ${q.id}: bring ${g.bring.item}`);
     if ("visit" in g) need(C.places.list().some((p) => !!p.rooms[g.visit.room]), `quest ${q.id}: visit ${g.visit.room}`);
     if ("skill" in g) need(C.skills.has(g.skill.id), `quest ${q.id}: skill ${g.skill.id}`);
+    if ("secret" in g) {
+      need(C.places.list().some((p) => !!p.rooms[g.secret.room]) || C.tiles.has(g.secret.room), `quest ${q.id}: secret room ${g.secret.room}`);
+      for (const it of [g.secret.wear, g.secret.wield]) if (it) need(C.items.has(it), `quest ${q.id}: secret item ${it}`);
+    }
+    if (q.askTopic) need(Object.keys(C.npcs.get(q.giver)?.ask ?? {}).some((k) => k.replace(/^~/, "").split("|").some((w) => q.askTopic!.split("|").includes(w))), `quest ${q.id}: giver has no topic ${q.askTopic}`);
     for (const d of q.destiny ?? []) need(C.destinies.has(d), `quest ${q.id}: destiny ${d}`);
     if (q.reward.item) need(C.items.has(q.reward.item.id), `quest ${q.id}: reward ${q.reward.item.id}`);
   }

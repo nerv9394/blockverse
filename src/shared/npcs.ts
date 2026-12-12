@@ -43,6 +43,8 @@ export interface NpcDef {
   teachesAnyone?: boolean;
   /** Other skills it teaches to anyone (crafts: 張鐵匠 鍛造, 楊老闆 木工). */
   teaches?: string[];
+  /** Skills it teaches once you have done one of its stories (a 奇遇: no 拜師 needed). */
+  teachAfter?: { quest: string; skills: string[] };
   /** Attributes other than the default 15. */
   attrs?: Partial<Attributes>;
   /** Max 氣, instead of the usual one from attributes and experience (for small beasts). */
@@ -99,7 +101,7 @@ export function npcMatches(n: NpcDef, word: string): boolean {
 /** The answer to `ask <npc> about <topic>`, or null if it knows nothing of it. */
 export function npcAnswer(n: NpcDef, topic: string): string | null {
   const t = topic.trim().toLowerCase();
-  const hit = (k: string) => k.split("|").some((w) => w.toLowerCase() === t);
+  const hit = (k: string) => k.replace(/^~/, "").split("|").some((w) => w.toLowerCase() === t);
   for (const c of C.topics.list()) {
     if (hit(c.id)) return c.answer.replace("{name}", n.name).replace("{titled}", n.title ? tr("，江湖朋友叫我一聲{0}", n.title) : "");
   }
@@ -109,5 +111,11 @@ export function npcAnswer(n: NpcDef, topic: string): string | null {
 
 /** Topics to suggest when someone asks without saying what about. */
 export function npcTopics(n: NpcDef): string[] {
-  return Object.keys(n.ask).map((k) => k.split("|")[0]);
+  // a topic written "~…" is answered but never offered: someone else's story has to lead you to it
+  return Object.keys(n.ask).filter((k) => !k.startsWith("~")).map((k) => k.split("|")[0]);
+}
+
+/** Does n teach `skill` to someone who has done its story (`teachAfter`)? */
+export function teachesAfter(n: NpcDef, m: { quests?: { done: Record<string, number> } }, skill: string): boolean {
+  return !!n.teachAfter && !!m.quests?.done[n.teachAfter.quest] && n.teachAfter.skills.includes(skill);
 }

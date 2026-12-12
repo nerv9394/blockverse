@@ -94,6 +94,15 @@ export const SKILLS: SkillDef[] = [
     parry: ["$n大笑一聲，左臂一攔，硬生生擋住這招。"],
   },
   { id: "fuyuxinfa", name: "扶餘心法", basic: ["force"] },
+  // 聶隱娘 (taught after her story 一擊不中, no 拜師)
+  {
+    id: "miemengshen", name: "蠛蠓身法", basic: ["dodge"],
+    dodge: [
+      "$n身子一縮，小得像一隻蠛蠓，這招從$n身邊擦了過去。",
+      "$n一晃就不在原處，只留下一陣若有若無的風。",
+      "$n貼著$N的招式滑開，輕得像一片影子。",
+    ],
+  },
   {
     id: "talangbu", name: "踏浪步", basic: ["dodge"],
     dodge: ["$n腳下像踩著浪頭，一起一伏，已經閃了開去。", "$n向後一仰，像海浪退潮，避開了這招。"],

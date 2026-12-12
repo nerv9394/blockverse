@@ -7,7 +7,7 @@ import { C } from "../shared/content.js";
 import { Game, isWalkable, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
 import { formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
 import { TICK_MS, formatClock, skyLine } from "../shared/time.js";
-import { npcLabel, npcTopics, type NpcDef } from "../shared/npcs.js";
+import { npcLabel, npcTopics, teachesAfter, type NpcDef } from "../shared/npcs.js";
 import { artLevel, basicSkills, isBasic, pointsFor, skillName } from "../shared/skills.js";
 import { effLevel } from "../shared/martial.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
@@ -1251,9 +1251,9 @@ function npcChips(n: NpcDef, group?: string): void {
   const teach: Chip[] = [];
   const mine = m.master === n.id;
   if (n.master && !m.master) teach.push({ label: tr("拜師"), cls: "primary", onTap: keep(`apprentice ${n.name}`) });
-  if (mine || n.teachesAnyone || n.teaches?.length) {
+  if (mine || n.teachesAnyone || n.teaches?.length || n.teachAfter) {
     for (const id of Object.keys(n.skills ?? {})) {
-      if (mine || (n.teachesAnyone && isBasic(id)) || n.teaches?.includes(id)) teach.push({ label: tr("學{0}", skillName(id)), onTap: keep(`learn ${n.name} ${id} 10`) });
+      if (mine || (n.teachesAnyone && isBasic(id)) || n.teaches?.includes(id) || teachesAfter(n, m, id)) teach.push({ label: tr("學{0}", skillName(id)), onTap: keep(`learn ${n.name} ${id} 10`) });
     }
   }
   const trade: Chip[] = [];
@@ -1267,7 +1267,7 @@ function npcChips(n: NpcDef, group?: string): void {
   if (n.bank) trade.push({ label: tr("全部存入"), onTap: keep("deposit all") }, { label: tr("全部取出"), onTap: keep("withdraw all") });
   const fightChips: Chip[] = n.beast ? [cmd(tr("殺"), `kill ${n.name}`, "back")] : [cmd(tr("比試"), `fight ${n.name}`), cmd(tr("殺"), `kill ${n.name}`, "back")];
   const quests: Chip[] = [];
-  if (!n.beast && C.quests.find((q) => q.giver === n.id)) {
+  if (!n.beast && C.quests.find((q) => q.giver === n.id && !q.askTopic) || m.quests?.active && C.quests.get(m.quests.active.id)?.giver === n.id) {
     const active = m.quests?.active ? C.quests.get(m.quests.active.id) : undefined;
     if (active?.giver === n.id) quests.push({ label: tr("交差"), cls: "primary", onTap: keep(`report ${n.name}`) });
     else if (!active) quests.push({ label: tr("接任務"), onTap: keep(`quest ${n.name}`) });

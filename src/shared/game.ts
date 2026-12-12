@@ -6,7 +6,7 @@ import { checkDesc, checkName, readTraits, rollAttributes, traitBonus, traitName
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
 import { MEDITATE_MIN, baseMax, canRaise, effLevel, formatMoney, meditateStep, newMartial, recover, type Martial } from "./martial.js";
 import { clockAt, shichenNews } from "./time.js";
-import { npcAnswer, npcMatches, npcTopics, type NpcDef } from "./npcs.js";
+import { npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./npcs.js";
 
 import { goalText, type QuestDef } from "./quests.js";
 import { QUEST_WORDS } from "./data/quests.js";
@@ -581,7 +581,7 @@ export class Game {
         if (!sk) return { ok: false, message: tr("沒有這門功夫。") };
         const teacherLv = n.def.skills?.[a.skill] ?? 0;
         const disciple = mm.master === n.def.id;
-        if (!teacherLv || !(disciple || (n.def.teachesAnyone && isBasic(a.skill)) || n.def.teaches?.includes(a.skill))) {
+        if (!teacherLv || !(disciple || (n.def.teachesAnyone && isBasic(a.skill)) || n.def.teaches?.includes(a.skill) || teachesAfter(n.def, mm, a.skill))) {
           return { ok: false, message: n.def.master && !disciple && teacherLv ? tr("{0}說：「你又不是我徒弟，我為什麼要教你？」", n.def.name) : tr("{0}不會教你{1}。", n.def.name, sk.name) };
         }
         if (mm.fight) return { ok: false, message: tr("正在打鬥，還學什麼！") };
@@ -825,7 +825,8 @@ export class Game {
         const g = q.goal;
         if ("kill" in g && log.active.progress < g.kill.count) return { ok: false, message: say(giver.def, tr("「還沒搞定喔：{0}。」", this.goalOf(q, log.active.progress, m))) };
         if ("skill" in g && (m!.skills[g.skill.id]?.lv ?? 0) < g.skill.level) return { ok: false, message: say(giver.def, tr("「還沒搞定喔：{0}。」", this.goalOf(q, 0, m))) };
-        if ("visit" in g && log.active.progress < 1) return { ok: false, message: say(giver.def, tr("「你都未去過{0}！」", g.visit.name)) };
+        if ("secret" in g && log.active.progress < 1) return { ok: false, message: say(giver.def, tr("「事情還沒辦成。」")) };
+        if ("visit" in g && log.active.progress < 1) return { ok: false, message: say(giver.def, tr("「你還沒去過{0}！」", g.visit.name)) };
         if ("bring" in g) {
           if ((p.inventory[g.bring.item] ?? 0) < g.bring.count) return { ok: false, message: say(giver.def, tr("「我要{0}件{1}，你帶夠未？」", g.bring.count, C.items.get(g.bring.item)?.name ?? g.bring.item)) };
           take(p, g.bring.item, g.bring.count);
@@ -855,10 +856,12 @@ export class Game {
         if (a.type === "say") {
           this.emit({ text: tr("{0}說：「{1}」", p.name, text), at: [p.x, p.y], not: [p.id], channel: "say", from: p.id });
           this.react("say", p, { text });
+          this.secretCheck(p, text);
           return { ok: true, message: tr("你說：「{0}」", text) };
         }
         this.room(p, `${p.name}${text}`);
         this.react("emote", p, { text });
+        this.secretCheck(p, text);
         return { ok: true, message: tr("你{0}", text) };
       }
       case "social": {
@@ -965,6 +968,8 @@ export class Game {
         if (n.def.beast) return { ok: false, message: tr("{0}望著你，當然什麼都沒說。", n.def.name) };
         const topic = a.topic.trim().slice(0, 20);
         if (QUEST_WORDS.includes(topic.toLowerCase())) return this.offerQuest(p, n.def);
+        const hidden = this.topicQuest(p, n.def, topic);
+        if (hidden) return hidden;
         if (!topic) return { ok: true, message: tr("{0}\n（可以問：{1}）", say(n.def, tr("「你想問些什麼？」")), npcTopics(n.def).join("、")) };
         const reply = say(n.def, npcAnswer(n.def, topic) ?? tr("「這件事……我不是很清楚。」"));
         this.room(p, tr("{0}向{1}打聽「{2}」。\n{3}", p.name, n.def.name, topic, reply));
@@ -1043,6 +1048,7 @@ export class Game {
     if (news) this.emit({ text: news });
     this.regrowTiles();
     this.fadeAway();
+    for (const pl of this.players.values()) if (pl.martial?.quests?.active) this.secretCheck(pl);
     this.npcLife();
     for (const id of [...this.players.keys(), ...this.npcs.keys()]) {
       const f = this.fighter(id);
@@ -1114,6 +1120,7 @@ export class Game {
     const g = q.goal;
     if ("kill" in g && !this.npcs.has(g.kill.npc)) return false;
     if ("visit" in g && !this.world.places.findRoom(g.visit.room)) return false;
+    if ("secret" in g && !this.world.places.findRoom(g.secret.room)) return false;
     return true;
   }
 
@@ -1127,7 +1134,7 @@ export class Game {
       if (q?.giver === n.id) return { ok: true, message: tr("{0}\n（任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, log.active.progress, m)) };
       return { ok: false, message: tr("你手上已經有任務「{0}」，請先做完或放棄（giveup）。", q?.name ?? "？") };
     }
-    const mine = C.quests.filter((q) => q.giver === n.id && this.questOpen(p, q));
+    const mine = C.quests.filter((q) => q.giver === n.id && !q.askTopic && this.questOpen(p, q));
     const q = mine.find((x) => m.exp >= (x.minExp ?? 0));
     if (!q) {
       if (mine.length) return { ok: false, message: say(n, tr("「你還不夠火候，再練一陣子再來找我。」")) };
@@ -1138,11 +1145,42 @@ export class Game {
     return { ok: true, message: tr("{0}\n（接了任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, 0, m)) };
   }
 
+  /** p asked n about a topic that hides a quest: offer it (or undefined when there is none to give now). */
+  topicQuest(p: Player, n: NpcDef, topic: string): Result | undefined {
+    const t = topic.trim().toLowerCase();
+    const q = C.quests.find((x) => x.giver === n.id && !!x.askTopic && x.askTopic.split("|").some((w) => w.toLowerCase() === t) && this.questOpen(p, x));
+    if (!q) return undefined;
+    const m = p.martial!;
+    const log = (m.quests ??= { done: {} });
+    if (log.active?.id === q.id) return { ok: true, message: tr("{0}\n（任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, log.active.progress, m)) };
+    if (log.active || m.exp < (q.minExp ?? 0)) return undefined;
+    log.active = { id: q.id, progress: 0 };
+    this.secretCheck(p);
+    return { ok: true, message: tr("{0}\n（接了任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, 0, m)) };
+  }
+
+  /** Does p, where and how it is now (and saying `words`), make its 迷題 come true? */
+  secretCheck(p: Player, words?: string): void {
+    const log = p.martial?.quests;
+    const q = log?.active ? C.quests.get(log.active.id) : undefined;
+    if (!q || !("secret" in q.goal) || log!.active!.progress) return;
+    const g = q.goal.secret;
+    const m = p.martial!;
+    if (this.world.placeAt(p.x, p.y)?.room !== g.room) return;
+    if (g.night !== undefined && clockAt(this.time).night !== g.night) return;
+    if (g.wear && m.wear !== g.wear) return;
+    if (g.wield && m.wield !== g.wield) return;
+    if (g.words && !(words && g.words.some((w) => words.includes(w)))) return;
+    log!.active!.progress = 1;
+    this.emit({ to: p.id, text: `${g.text}\n${tr("（任務「{0}」：辦成了，可以回去交差了）", q.name)}` });
+  }
+
   /** p is standing somewhere: does it finish a visit errand? */
   /** (also used by rules/*) */
   visited(p: Player): void {
     const log = p.martial?.quests;
     const q = log?.active ? C.quests.get(log.active.id) : undefined;
+    if (q && "secret" in q.goal) { this.secretCheck(p); return; }
     if (!q || !("visit" in q.goal) || log!.active!.progress) return;
     if (this.world.placeAt(p.x, p.y)?.room === q.goal.visit.room) {
       log!.active!.progress = 1;

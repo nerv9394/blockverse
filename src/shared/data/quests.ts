@@ -101,6 +101,15 @@ export const QUESTS: QuestDef[] = [
   },
   // ---------- 天命: offered only to those born with it ----------
   {
+    // ---------- 人物劇情 and 迷題: found by asking around, never offered by plain 任務 ----------
+    id: "nie-kongkong", name: "一擊不中", giver: "nieyinniang", askTopic: "于闐玉|于闐|玉", minExp: 100,
+    intro: "聶隱娘盯了你一眼：「你也知道于闐玉？……空空兒又回來了，夜裡專找學武的人試手。他出手只有一擊，一擊不中，便羞於再出手。你若有膽，夜裡到城隍廟，把于闐玉戴在頸上等他。」",
+    done: "聶隱娘難得笑了一下：「好膽色。空空兒這一走，又不知要多少年。走夜路的本事，我教你一點，別說是我教的。」",
+    goal: { secret: { room: "temple", night: true, wear: "yutianyu", hint: "夜裡在城隍廟，頸上戴著于闐玉等空空兒",
+      text: "夜深人靜，城隍廟裡的油燈忽然一暗。你只覺得頸上「鏗」的一聲，于闐玉上多了一道深深的刀痕，火星四濺。\n黑暗中有人輕輕「咦」了一聲，跟著一陣風聲，遠遠去了。空空兒一擊不中，已經走了。" } },
+    reward: { exp: 300, pot: 150 },
+  },
+  {
     id: "destiny-smith", name: "鐵匠的傳人", giver: "zhangtiejiang", destiny: ["jiangxin"], needs: "smith-iron",
     intro: "「你這雙手，是打鐵的料！我年紀大了，想找個傳人。給我帶五塊鐵來，我把壓箱底的手藝教給你。」",
     done: "張鐵匠一邊打鐵一邊講解火候，你看得如痴如醉。「好好練，青石鎮的爐火就靠你了。」",

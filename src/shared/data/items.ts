@@ -42,4 +42,6 @@ export const ITEMS: ItemDef[] = [
   { id: "lushuwei", name: "鹿蜀紅尾", places: null, price: 160 },
   { id: "hualie",  name: "猾褢硬鬣", places: null, price: 260 },
   { id: "pijia",   name: "皮甲",   places: null, price: 600, armor: 5 },
+  // stories
+  { id: "yutianyu", name: "于闐玉", places: null, price: 800, armor: 1 },
 ];

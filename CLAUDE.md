@@ -125,6 +125,18 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 - Later: cast / conjure (法術) with 劍仙篇; ES2 mail (post office) may come with multiplayer accounts.
 - Not planned: wizard commands (content is records + git), ES2 classes (commoner / fighter; replaced by 師承).
 
+## Content growth (owner 2026-12-13: add 武功, character stories, 迷題 and 門派 a little at a time)
+- Tools for stories and puzzles (all records): an ask topic written `"~…"` is answered but never offered (`npcTopics`), so
+  one person's story leads you to ask another; `QuestDef.askTopic` hides a quest until its giver is asked that word (plain
+  任務 never gives it, and no 接任務 chip shows); goal `secret` (`room`, `night`, `wear`, `wield`, `words`; checked on
+  entering, each heartbeat and on say / emote by `Game.secretCheck`; the quest log shows only `hint`, `text` is the scene
+  when it comes true); `NpcDef.teachAfter` (a 奇遇: skills taught once its story is done, no 拜師).
+- Done: 聶隱娘「一擊不中」 (from 《聶隱娘》: 空空兒 strikes once; 于闐玉 on the neck): 更夫 黑影 → 說書先生 ~聶隱娘 / ~于闐玉
+  → 當舖朝奉 ~于闐玉 (sells it) → 聶隱娘 ~于闐玉 gives the quest → at night in the 城隍廟 wearing it → she teaches 蠛蠓身法.
+- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 《紅線》 the golden box at night (紅線 and 薛嵩);
+  智化 黑妖狐 and 艾虎 from 《三俠五義》 (a 霸王莊 place, disguise and stealth); a sect for 歐陽春 (北俠) with grounds; more
+  《山海經》 beasts guarding herbs; later 劍仙篇.
+
 ## Architecture rules
 - `src/shared/` holds ALL game rules, world generation, room text and command parsing. Pure TypeScript:
   no DOM, no storage, no network, no `Math.random` (use seed helpers in `noise.ts`; the client passes

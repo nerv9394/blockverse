@@ -10,7 +10,10 @@ export interface QuestDef extends Rec {
   intro: string;
   done: string;
   goal: { kill: { npc: string; count: number } } | { bring: { item: string; count: number } } | { visit: { room: string; name: string } }
-    | { skill: { id: string; level: number } };
+    | { skill: { id: string; level: number } }
+    /** A 迷題: be in `room` (at night / wearing an item / wielding one / saying one of `words` there); `hint` is all the
+     *  quest log says, `text` is what happens when it comes true. */
+    | { secret: { room: string; hint: string; text: string; night?: boolean; wear?: string; wield?: string; words?: string[] } };
   reward: { exp?: number; pot?: number; money?: number; item?: { id: string; count: number } };
   /** May be taken again after it is done. */
   repeat?: boolean;
@@ -20,6 +23,8 @@ export interface QuestDef extends Rec {
   minExp?: number;
   /** A step of the 引導劇情 (the newcomer's first steps), in this order; `guide` points to the next one. */
   guide?: number;
+  /** Offered only when the giver is asked about this topic (a word found out elsewhere), never by plain 任務. */
+  askTopic?: string;
   /** Offered only to characters born with one of these 天命. */
   destiny?: string[];
 }
@@ -36,5 +41,6 @@ export function goalText(q: QuestDef, progress: number, itemName: (id: string) =
   if ("skill" in g) { const s = skillOf?.(g.skill.id); return tr("把{0}練到 {1} 級（現在 {2} 級）", s?.name ?? g.skill.id, g.skill.level, s?.level ?? 0); }
   if ("kill" in g) return tr("殺{0}（{1}/{2}）", npcName(g.kill.npc), Math.min(progress, g.kill.count), g.kill.count);
   if ("bring" in g) return tr("帶{0}件{1}回來", g.bring.count, itemName(g.bring.item));
+  if ("secret" in g) return progress ? tr("{0}（辦成了）", g.secret.hint) : g.secret.hint;
   return tr("去{0}{1}", g.visit.name, progress ? tr("（去過了）") : "");
 }

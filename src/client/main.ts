@@ -1064,6 +1064,11 @@ function quickEat(p: Player, m: Martial): Chip | undefined {
   return food ? cmd(tr("吃{0}", food.name), `eat ${food.name}`) : undefined;
 }
 
+/** Name of the starting town (searching there finds nothing). */
+function homeTown(): string | undefined {
+  const sp = game.world.places.spawnSpot();
+  return sp ? game.world.placeAt(sp.x, sp.y)?.place : undefined;
+}
 function mainChips(): Chip[] {
   const p = game?.players.get(ME);
   if (!p?.character) return [];
@@ -1095,6 +1100,8 @@ function mainChips(): Chip[] {
     const forceLv = m.skills[m.enabled.force ?? ""]?.lv ?? m.skills.force?.lv ?? 0;
     if (forceLv > 0 && m.qi.cur > 30) now.push(cmd(tr("打坐"), `dazuo ${Math.floor(m.qi.cur * 0.6)}`));
     if (forceLv > 0 && m.jing.cur > 30) now.push(cmd(tr("吐納"), `tuna ${Math.floor(m.jing.cur * 0.6)}`));
+    const at = game.world.placeAt(p.x, p.y);
+    if (!game.world.isTown(p.x, p.y) || (at?.place && !at.text?.board && at.place !== homeTown())) now.push(cmd(tr("搜索"), "search"));
     if (!game.world.isTown(p.x, p.y) && (Object.values(DIRS)).some((d) => (C.tiles.get(game.world.get(p.x + d.dx, p.y + d.dy))?.hardness ?? 0) > 0)) now.push({ label: tr("挖…"), onTap: digChips });
   }
   if (lastLine) now.push({ label: `↻ ${[...(lastLabel || lastLine)].slice(0, 6).join("")}`, onTap: () => run("再") });

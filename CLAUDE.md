@@ -227,7 +227,9 @@ while unfinished, else the giver; else the next guide giver), and 指引 says wh
 itself prints one line of room names (小巷 → 武館) and the full room on arrival. Hints, not answers (owner 2026-12-13: finding things out is part of
 the game): before any 拜師, 武功… only says masters exist and to ask 王教頭, never who or what they want; an empty
 裝備… and the end of 指引 point to 張鐵匠's errands (送鐵 pays a 鐵劍) rather than money. 裝備… holds weapons and armour. ↻ shows the label of
-the chip that ran the line. The ▾ button tucks the
+the chip that ran the line. Every submenu puts ‹ 返回 first; when chips overflow three rows the last row fades (`chipsMore`) to show
+there is more to scroll. A person's menu with more than 10 chips folds into 買賣… / 學藝… / 問話… (`npcChips(n, group)`,
+the group stays open while you tap in it); 去… lists gates last. The ▾ button tucks the
 typing bar away (`blockverse.typing`), giving the map 7 rows of bigger squares; a ⌨ 打字 chip brings it back.
 說明 is paged (`data/help.ts`, HELP_TOPICS: 入門 角色 武功 戰鬥 物品 買賣 任務 技藝 聊天 幫派 建造 多人 設定): `help` lists pages
 as chips, `help <頁>` shows one. 44px touch targets, 16px inputs. UI and game text in Traditional Chinese, Taiwan written style (台灣書面語; owner's wish

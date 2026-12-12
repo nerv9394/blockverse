@@ -142,6 +142,8 @@ body.typing-off .minimap { grid-auto-rows: 30px; }
 .chips .chip.fight { color: #f0907a; border-color: #6a3328; }
 .chips .chip.dir { flex: 0 0 auto; min-width: 52px; }
 .chips .chip.back { color: var(--muted); }
+/* more chips below: fade the last row so it reads as "scroll for more" */
+.chips.more { -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
 .cmd { display: flex; gap: 6px; }
 .cmd input {
   flex: 1; min-height: 44px; font-size: 16px; padding: 0 12px; border-radius: 8px;

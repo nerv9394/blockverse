@@ -25,6 +25,7 @@ let ME = LOCAL_ID;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const logEl = $("log");
 const chipsEl = $("chips");
+chipsEl.addEventListener("scroll", () => chipsMore(), { passive: true });
 const cmdEl = $<HTMLInputElement>("cmd");
 const mapEl = $("minimap");
 
@@ -380,7 +381,8 @@ function goChips(place?: string): void {
   const marks = game.world.places.landmarks(p);
   if (!marks.length) { out(tr("附近沒有認得的地方。"), "err"); return; }
   const here = place ?? marks[0].place;
-  const chips: Chip[] = marks.filter((l) => l.place === here).map((l) => {
+  const gate = (name: string) => /門$/.test(name) ? 1 : 0;
+  const chips: Chip[] = marks.filter((l) => l.place === here).sort((a, b) => gate(a.name) - gate(b.name)).map((l) => {
     return { label: tr(l.name), onTap: () => { out(tr("（往{0}去，{1}）", tr(l.name), bearing(l.x, l.y)), "sys"); walkTo(l.x, l.y, true); showMain(); } };
   });
   const others = new Map<string, (typeof marks)[number]>();
@@ -991,6 +993,9 @@ function showMain(): void {
 
 function setChips(list: Chip[]): void {
   onMain = false;
+  // 返回 always first, so a long menu never hides the way out
+  const backAt = list.findIndex((c) => c.cls === "back" && c.label === tr("返回"));
+  if (backAt > 0) list = [{ ...list[backAt], label: tr("‹ 返回") }, ...list.slice(0, backAt), ...list.slice(backAt + 1)];
   document.querySelector<HTMLElement>(".nav")!.hidden = !!wizard || !game?.players.get(ME)?.character;
   chipsEl.replaceChildren(...list.map((c) => {
     const b = document.createElement("button");
@@ -1000,8 +1005,14 @@ function setChips(list: Chip[]): void {
     b.onclick = () => { tapLabel = c.label; try { c.onTap(); } finally { tapLabel = ""; } };
     return b;
   }));
+  chipsEl.scrollTop = 0;
+  chipsMore();
 }
 
+/** A fade at the bottom of the chips while more of them are below. */
+function chipsMore(): void {
+  chipsEl.classList.toggle("more", chipsEl.scrollHeight - chipsEl.scrollTop - chipsEl.clientHeight > 4);
+}
 const cmd = (label: string, line: string, cls?: string): Chip => ({ label, cls, onTap: () => run(line) });
 const back: Chip = { get label() { return tr("返回"); }, cls: "back", onTap: () => showMain() };
 const dirChips = (verb: string, extra = ""): Chip[] =>
@@ -1213,9 +1224,9 @@ function itemChips(id: string): void {
 function mastersNote(): void {
   out(tr("基本功可以向武館的王教頭學；進階武功要拜師。鎮上和附近都有高人，各有各的脾氣，收不收你要自己去問。（不知道找誰的話，問問王教頭）"), "sys");
 }
-function npcChips(n: NpcDef): void {
+function npcChips(n: NpcDef, group?: string): void {
   const m = me().martial!;
-  const keep = (line: string) => () => { run(line); npcChips(n); };
+  const keep = (line: string) => () => { run(line); npcChips(n, group); };
   const teach: Chip[] = [];
   const mine = m.master === n.id;
   if (n.master && !m.master) teach.push({ label: tr("拜師"), cls: "primary", onTap: keep(`apprentice ${n.name}`) });
@@ -1240,13 +1251,24 @@ function npcChips(n: NpcDef): void {
     if (active?.giver === n.id) quests.push({ label: tr("交差"), cls: "primary", onTap: keep(`report ${n.name}`) });
     else if (!active) quests.push({ label: tr("接任務"), onTap: keep(`quest ${n.name}`) });
   }
+  const asks: Chip[] = npcTopics(n).map((t) => ({ label: tr("問{0}", t), onTap: keep(`ask ${n.name} about ${t}`) }));
+  const apprentice = teach.filter((c) => c.cls === "primary");
+  const lessons = teach.filter((c) => c.cls !== "primary");
+  const groups: Record<string, { label: string; list: Chip[] }> = {
+    trade: { label: tr("買賣…"), list: trade }, teach: { label: tr("學藝…"), list: lessons }, ask: { label: tr("問話…"), list: asks },
+  };
+  if (group && groups[group]) { setChips([...groups[group].list, subBack(() => npcChips(n))]); return; }
+  // a long menu folds its groups away, so the everyday ones fit without scrolling
+  const fold = 1 + quests.length + trade.length + teach.length + fightChips.length + asks.length > 10;
+  const part = (id: string): Chip[] => !fold || groups[id].list.length <= 2 ? groups[id].list : [{ label: groups[id].label, onTap: () => npcChips(n, id) }];
   setChips([
     cmd(tr("看"), `look ${n.name}`),
     ...quests,
-    ...trade,
-    ...teach,
+    ...part("trade"),
+    ...apprentice,
+    ...part("teach"),
     ...fightChips,
-    ...npcTopics(n).map((t) => ({ label: tr("問{0}", t), onTap: () => { run(`ask ${n.name} about ${t}`); npcChips(n); } })),
+    ...part("ask"),
     back,
   ]);
 }

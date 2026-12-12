@@ -114,6 +114,13 @@ export function rogueRules(g: Game, p: Player, a: Action): Result | undefined {
       if (m.jing.cur < SEARCH_JING) return { ok: false, message: tr("你精神不夠，找不下去。") };
       m.jing.cur -= SEARCH_JING;
       const k = key(p.x, p.y);
+      const cell = g.world.placeAt(p.x, p.y);
+      const hid = cell?.text?.finds;
+      if (hid && C.items.has(hid.item) && !m.found?.includes(cell!.room)) {
+        (m.found ??= []).push(cell!.room);
+        p.inventory[hid.item] = (p.inventory[hid.item] ?? 0) + 1;
+        return { ok: true, message: hid.text };
+      }
       if ((g.searched.get(k) ?? -Infinity) > g.time || g.world.isTown(p.x, p.y)) {
         return { ok: true, message: tr("你四處找了一遍，什麼都沒找到。") };
       }

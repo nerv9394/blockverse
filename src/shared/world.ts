@@ -6,8 +6,9 @@ import { ROAD_STYLE } from "./data/places.js";
  *  3: the town gains 武館, 茶館 and 城隍廟 (v0.5). 4: the road east to 茉花村 and 陷空島 (places, since 4).
  *  5: sect grounds stand where the seed puts them, with roads laid to them; towns stay fixed.
  *  6: 青石鎮 gains 回春堂藥舖, 通濟當舖 and a notice board on the square.
- *  7: 臥虎溝 (沙龍 and 智化, from 《三俠五義》) stands where the seed puts it. */
-export const CURRENT_GEN = 7;
+ *  7: 臥虎溝 (沙龍 and 智化, from 《三俠五義》) stands where the seed puts it.
+ *  8: 霸王莊 (惡霸 馬強) stands where the seed puts it. */
+export const CURRENT_GEN = 8;
 
 /** Terrain from the seed alone. Same seed + same (x, y) => same tile, everywhere. */
 export function generateTile(seed: number, x: number, y: number): string {

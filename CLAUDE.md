@@ -131,7 +131,8 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   任務 never gives it, and no 接任務 chip shows); goal `secret` (`room`, `night`, `wear`, `wield`, `carry`, `words`; checked on
   entering, each heartbeat and on say / emote by `Game.secretCheck`; the quest log shows only `hint`, `text` is the scene
   when it comes true); `NpcDef.teachAfter` (a 奇遇: skills taught once its story is done, no 拜師); `ReactionDef.item` hands the player
-  something (a token, a clue).
+  something (a token, a clue); `RoomText.finds` hides an item that `search` in that room turns up once per character
+  (`Martial.found`).
 - Done: 聶隱娘「一擊不中」 (from 《聶隱娘》: 空空兒 strikes once; 于闐玉 on the neck): 更夫 黑影 → 說書先生 ~聶隱娘 / ~于闐玉
   → 當舖朝奉 ~于闐玉 (sells it) → 聶隱娘 ~于闐玉 gives the quest → at night in the 城隍廟 wearing it → she teaches 蠛蠓身法.
 - Done: 展昭「巧取三寶」 (《三俠五義》 ch. 50 / 56: 白玉堂 steals 三寶; 丁二爺 poses as 費七 with a 腰牌): 展昭 ~三寶 gives it →
@@ -145,8 +146,9 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 - Done: 虬髯客「風塵三俠」 (杜光庭《虬髯客傳》: 紅拂 「妾亦姓張，合是妹」): 說書先生 ~虬髯客 → 虬髯客 ~姓張 → say the words in the
   茶館 → he teaches 踏浪步 (`teachAfter`). 《山海經》 招搖之山: 狌狌 may drop 祝餘 (food) and 迷穀 (`ItemDef.steady`: worn, no
   drunken staggering, 「佩之不迷」); 說書先生 ~山海經 tells of them.
-- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 霸王莊 (馬強; 艾虎 and 智化's stories); a sect for
-  歐陽春 (北俠) with grounds; more
+- Done (world generation 8): 霸王莊 (惡霸 馬強, aggressive 惡奴 in the yard): 艾虎 ~賬簿 → search the 書房 (sneaking past the
+  惡奴 helps) for the 黑賬簿 → back to 艾虎 → 歐陽春 ~馬強 gives 北俠除霸 (kill 馬強) → he teaches 北俠心法.
+- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): a sect for 歐陽春 (北俠) with grounds; more
   《山海經》 beasts guarding herbs; later 劍仙篇.
 
 ## Architecture rules
@@ -187,7 +189,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `PlaceLayout` (seed + gen): fixed places, then scattered ones (no overlaps), then a road (ROAD_STYLE: 官道,
   bridges over water) from the starting town's nearest gate to each scattered place's `entrance`. Use
   `world.placeAt` / `world.places.findRoom|findTile|spawnSpot|respawnSpot|gateSpot`. 青石鎮 has gen-2 and gen-3
-  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds). Balance rule: race bonuses sum to the same
+  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter). Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.

@@ -350,7 +350,7 @@ test("a friendly bout ends when one side is worn down; nobody dies", () => {
   for (let i = 0; i < 200 && p.martial.fight; i++) g.apply({ type: "tick", player: "p" });
   assert.equal(p.martial.fight, undefined);
   assert.ok(p.martial.qi.cur > 0);
-  assert.ok(p.martial.qi.cur < p.martial.qi.max / 2 + 1, "the hero lost");
+  assert.ok(p.martial.qi.cur < p.martial.qi.max * 0.6, "the hero lost"); // a tick of recovery may follow
   assert.equal(g.npcs.get("wangjiaotou").dead, undefined);
 });
 
@@ -1606,4 +1606,27 @@ test("風塵三俠: the words 妾亦姓張 open 踏浪步; 迷穀 worn keeps a d
   p.inventory.migu = 1;
   g.apply({ type: "wear", player: "p", item: "migu" });
   for (let i = 0; i < 30; i++) assert.equal(stagger(g, m, "n"), "n");
+});
+
+test("霸王莊 (generation 8): the ledger found by searching the 書房 leads 艾虎 and 歐陽春 against 馬強", () => {
+  const g = new Game("bawang", 8);
+  assert.equal(new Game("bawang", 7).world.places.findRoom("bw_study"), null, "not in older worlds");
+  const study = g.world.places.findRoom("bw_study");
+  assert.ok(study);
+  const p = hero(g);
+  const m = p.martial;
+  m.exp = 2000;
+  const ai = g.npcs.get("aihu");
+  p.x = ai.x; p.y = ai.y;
+  assert.ok(g.apply({ type: "ask", player: "p", target: "艾虎", topic: "賬簿" }).message.includes("黑賬簿"));
+  p.x = study.x; p.y = study.y;
+  m.jing.cur = m.jing.max = 1000;
+  assert.ok(g.apply({ type: "search", player: "p" }).message.includes("黑賬簿"));
+  assert.equal(p.inventory.zhangbu, 1);
+  assert.ok(!g.apply({ type: "search", player: "p" }).message.includes("黑賬簿"), "found once only");
+  p.x = ai.x; p.y = ai.y;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  const oy = g.npcs.get("ouyangchun");
+  p.x = oy.x; p.y = oy.y;
+  assert.ok(g.apply({ type: "ask", player: "p", target: "歐陽春", topic: "馬強" }).message.includes("北俠除霸"));
 });

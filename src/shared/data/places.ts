@@ -296,3 +296,37 @@ PLACES.push({
     wh_cave: { name: "山洞", desc: "山壁上一個幽深的洞穴，洞口有新鮮的腳印，裡面黑漆漆的，隱約有水滴聲。" },
   },
 });
+
+// ---------- world generation 8: 霸王莊 (《三俠五義》: the bully 馬強's manor, brought down by 北俠, 智化 and 艾虎) ----------
+PLACES.push({
+  id: "bawangzhuang", name: "霸王莊", kind: "scene", since: 8,
+  origin: { x: 40, y: 30 }, spawn: { x: 0, y: 3 },
+  scatter: { minDist: 24, maxDist: 48 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "#########",
+    "#hhSKhhh#",
+    "#h..:..h#",
+    "#hD.:.Gh#",
+    "#h..:..h#",
+    "#hh.:.hh#",
+    "####<####",
+  ],
+  legend: {
+    "#": { tile: "citywall", room: "bw_wall" }, h: { tile: "house", room: "bw_house" }, ".": { tile: "lane", room: "bw_yard" },
+    ":": { tile: "road", room: "bw_path" }, "<": { tile: "gate", room: "bw_gate" }, S: { tile: "hut", room: "bw_study" },
+    K: { tile: "hall", room: "bw_hall" }, D: { tile: "hut", room: "bw_guard" }, G: { tile: "hut", room: "bw_kitchen" },
+  },
+  rooms: {
+    bw_wall: { name: "高牆", desc: "又高又厚的磚牆，牆頭插滿碎瓷片。" },
+    bw_house: { name: "莊院", desc: "霸王莊的房舍。" },
+    bw_gate: { name: "霸王莊門口", desc: "兩扇朱漆大門，門口蹲著一對石獅子，門楣上掛著「霸王莊」的金字匾。幾個家丁抱著手站在那裡，眼睛直往路人身上打量。附近的百姓遠遠就繞路走。" },
+    bw_path: { name: "甬道", desc: "青磚甬道直通正廳，兩旁種著名貴的花木，一看就知道花了不少錢。" },
+    bw_yard: { name: "院子", desc: "院子很大，牆角拴著幾條惡犬，一見生人就狂吠。" },
+    bw_hall: { name: "霸王莊正廳", desc: "廳裡金碧輝煌，擺設俗不可耐。正中一張太師椅上鋪著錦緞，霸王莊的莊主馬強就坐在這裡發號施令。" },
+    bw_study: { name: "書房", desc: "說是書房，架上的書卻一本也沒翻過，灰塵積得厚厚的。書案的抽屜都上了鎖，床底下好像塞著什麼東西。",
+      finds: { item: "zhangbu", text: "你趴在地上，從床底下拖出一個小木匣，打開一看：是一本黑賬簿，上面密密麻麻記著馬強強搶民田、私設公堂的勾當！" } },
+    bw_guard: { name: "家丁房", desc: "一間又髒又亂的屋子，地上滿是酒罈和骰子。" },
+    bw_kitchen: { name: "廚房", desc: "灶上燉著一大鍋肉，香氣四溢。廚子說莊主天天大魚大肉，佃戶卻餓得吃樹皮。" },
+  },
+});
+

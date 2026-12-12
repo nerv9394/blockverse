@@ -13,6 +13,8 @@ export interface RoomText {
   desc: string;
   /** A notice board stands here (read board, post). */
   board?: boolean;
+  /** Something hidden here: `search` in this room finds it, once for each character (a 迷題's clue or key). */
+  finds?: { item: string; text: string };
 }
 export type Side = "n" | "s" | "e" | "w";
 export type PlaceKind = "town" | "sect" | "scene";

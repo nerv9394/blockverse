@@ -148,6 +148,20 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 150, pot: 120 },
   },
   {
+    id: "aihu-ledger", name: "黑賬簿", giver: "aihu", askTopic: "賬簿|罪證|書房", minExp: 500,
+    intro: "艾虎握緊拳頭：「你肯幫我？那本黑賬簿在霸王莊書房的床底下。莊裡惡奴多，最好別讓他們發現你……」",
+    done: "艾虎翻著賬簿，氣得臉都紅了：「就是這個！快，拿給歐陽大俠看！」",
+    goal: { bring: { item: "zhangbu", count: 1 } },
+    reward: { exp: 300, pot: 200 },
+  },
+  {
+    id: "ouyang-maqiang", name: "北俠除霸", giver: "ouyangchun", needs: "aihu-ledger", askTopic: "霸王莊|馬強|除霸", minExp: 1500,
+    intro: "歐陽春接過你轉述的賬簿內容，緩緩站起：「真憑實據在此，馬強不能再留。你先去霸王莊，把他拿下。我隨後就到。」",
+    done: "歐陽春點點頭：「好！地方上的百姓可以過幾天安樂日子了。我這套北俠心法，你拿去練，內力深了，什麼都好說。」",
+    goal: { kill: { npc: "maqiang", count: 1 } },
+    reward: { exp: 800, pot: 400, money: 1000 },
+  },
+  {
     id: "destiny-smith", name: "鐵匠的傳人", giver: "zhangtiejiang", destiny: ["jiangxin"], needs: "smith-iron",
     intro: "「你這雙手，是打鐵的料！我年紀大了，想找個傳人。給我帶五塊鐵來，我把壓箱底的手藝教給你。」",
     done: "張鐵匠一邊打鐵一邊講解火候，你看得如痴如醉。「好好練，青石鎮的爐火就靠你了。」",

@@ -155,6 +155,7 @@ export const NPCS: NpcDef[] = [
     greet: "歐陽春捋一捋紫鬚，微微一笑。",
     chat: ["歐陽春閉目養神，呼吸悠長，幾乎聽不到聲。", "歐陽春把背上的刀解下來，擦了擦，又揹了回去。"],
     ask: {
+      "~霸王莊|馬強|除霸": "歐陽春紫鬚一動，眼中精光一閃：「霸王莊馬強，仗著宮裡有人，欺壓良善。我早想管這件事，可惜沒有真憑實據。誰拿得到他的罪證，我就出手。」",
       "七寶刀|刀": "「這口刀刀柄鑲了七顆寶石，所以叫七寶刀，削鐵如泥。刀是好刀，最要緊的是用來做對的事。」",
       "紫髯伯|鬍鬚": "「哈哈，人家見我的鬍鬚帶點紫色，就這麼叫我了。」",
       "智化|黑妖狐": "「黑妖狐智化是我的好兄弟，足智多謀，就是太喜歡捉弄人。」",
@@ -165,6 +166,7 @@ export const NPCS: NpcDef[] = [
     },
     skills: { blade: 130, qibaodao: 160, force: 140, beixiaxinfa: 170, parry: 130, dodge: 100, unarmed: 80 },
     enabled: { blade: "qibaodao", parry: "qibaodao", force: "beixiaxinfa" },
+    teachAfter: { quest: "ouyang-maqiang", skills: ["beixiaxinfa"] },
     weapon: { name: "七寶刀", kind: "blade", damage: 45 },
     attrs: { con: 20, str: 18 },
     exp: 1_000_000,
@@ -558,7 +560,8 @@ export const NPCS: NpcDef[] = [
     ask: {
       "師父|智化": "「我師父什麼都會，就是不准我多喝酒！」",
       "酒|喝酒": "「酒是好東西！可惜山溝裡打不到酒，要出山去買。」",
-      "霸王莊|馬強": "艾虎臉一紅：「我小時候在霸王莊當過書童，馬強那惡霸做的壞事，我全都告發了！」",
+      "霸王莊|馬強": "艾虎臉一紅：「我小時候在霸王莊當過書童，馬強那惡霸做的壞事，我全都知道！只可惜光憑我一張嘴，官府不信。」",
+      "~賬簿|罪證|書房": "艾虎壓低聲音：「馬強有一本黑賬簿，記著他所有的壞事。我當書童的時候見過，他藏在書房的床底下。可是莊裡惡奴多，我一個人進不去……」",
     },
     skills: { unarmed: 80, dodge: 80, parry: 70, blade: 60, force: 50 },
     attrs: { str: 18, dex: 18, cor: 22 },
@@ -574,6 +577,32 @@ export const NPCS: NpcDef[] = [
     moves: [{ text: "$N張開虎齒，一口咬向$n的$l！", dmg: 25 }, { text: "$N伸出人一樣的手，一把抓向$n的$l。", hit: 10 }],
     defend: ["$n腋下的眼睛一轉，早就看到這招，閃了開去。", "$n哇哇怪叫，向後一跳。"],
     reward: { exp: 260 }, respawn: 240,
+  },
+  // ---------- 霸王莊 (world generation 8; 《三俠五義》) ----------
+  {
+    id: "maqiang", name: "馬強", title: "惡霸", ids: ["ma qiang", "maqiang"], gender: "male", tags: ["惡霸"],
+    desc: "一個腦滿腸肥的財主，穿得花花綠綠，手指上戴滿金戒指，說話時下巴一抬，好像天下都是他家的。",
+    home: { room: "bw_hall" },
+    greet: "馬強斜眼看了你一眼：「哪裡來的野小子？來人，給我看緊點！」",
+    chat: ["馬強拍著桌子罵家丁：「沒用的東西！田租收到了沒有？」", "馬強得意洋洋地說：「我叔叔在京城做大官，誰敢動我？」"],
+    ask: {
+      "田|田租|佃戶": "「這方圓幾十里的地，都是我馬家的！不交租的，打斷腿！」",
+      "叔叔|京城": "「我叔叔是宮裡的總管馬朝賢！哼哼，識相的就少管閒事。」",
+    },
+    skills: { unarmed: 70, dodge: 50, parry: 60, force: 40 },
+    attrs: { str: 18, con: 18 },
+    exp: 40_000,
+    reward: { exp: 300, money: 800 }, respawn: 600,
+  },
+  {
+    id: "enu", name: "惡奴", ids: ["e nu", "enu", "thug"], gender: "male", tags: ["惡霸"], aggressive: true,
+    desc: "一個橫眉豎眼的家丁，捲著袖子，手上拿著一根短棍，見人就想動手。",
+    home: { room: "bw_yard" }, wander: { chance: 0.2, radius: 2, inPlace: true },
+    greet: "「站住！霸王莊也是你亂闖的地方？」",
+    chat: ["惡奴把短棍在手心敲得啪啪響。"],
+    ask: {},
+    skills: { unarmed: 30, dodge: 25, parry: 25 }, exp: 3_000, attrs: { str: 16 },
+    reward: { exp: 40, money: 60 }, respawn: 120,
   },
   // ---------- 青石鎮 from world generation 6 (older towns: on the square) ----------
   {

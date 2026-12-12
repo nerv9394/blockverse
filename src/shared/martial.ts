@@ -58,6 +58,8 @@ export interface Martial {
   pfCool?: number;
   /** Errands (v0.5+; missing on older characters). */
   quests?: QuestLog;
+  /** Rooms whose hidden thing (`RoomText.finds`) this character has already found. */
+  found?: string[];
 }
 
 export const RANKS: [number, string][] = [

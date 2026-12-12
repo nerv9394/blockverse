@@ -56,7 +56,7 @@ export const NPCS: NpcDef[] = [
     id: "zhangtiejiang", name: "張鐵匠", ids: ["zhang tiejiang", "tiejiang", "smith"], gender: "male", tags: ["鎮民", "商人"],
     desc: "一條赤膊大漢，手臂比別人的腿還粗，渾身都是爐灰和汗水。",
     home: { tile: "smithy" },
-    greet: "張鐵匠停低手上個鎚，向你點一點頭。",
+    greet: "張鐵匠停下手上的鐵鎚，向你點了點頭。",
     chat: ["叮！叮！叮！張鐵匠一鎚一鎚地打著一把刀胚。"],
     ask: {
       "兵器|刀|劍": "「好兵器要好鐵。你帶鐵來，我打得出鐵劍鋼刀；想要七寶刀那樣的神兵，就要看緣分了。」",

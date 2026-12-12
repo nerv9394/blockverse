@@ -48,7 +48,7 @@ export interface PlaceDef extends Rec {
 /** How the roads laid to scattered places look (data/places.ts ROAD_STYLE). */
 export interface RoadStyle { tile: string; room: RoomText; bridgeTile: string; bridgeRoom: RoomText; overTiles: string[] }
 
-export interface PlaceCell { tile: string; room: string; text: RoomText | null }
+export interface PlaceCell { tile: string; room: string; text: RoomText | null; place?: string }
 
 interface Placed { def: PlaceDef; origin: { x: number; y: number }; hw: number; hh: number }
 
@@ -161,7 +161,7 @@ export class PlaceLayout {
       const cell = p.def.legend[p.def.rows[gy][gx]];
       if (!cell) continue;
       const room = cell.room ?? cell.tile;
-      return { tile: cell.tile, room, text: p.def.rooms[room] ?? null };
+      return { tile: cell.tile, room, text: p.def.rooms[room] ?? null, place: p.def.name };
     }
     const r = this.roads.get(key(x, y));
     if (r && this.style) {
@@ -169,6 +169,30 @@ export class PlaceLayout {
         : { tile: this.style.tile, room: "road", text: this.style.room };
     }
     return null;
+  }
+
+  /** Named spots worth walking to (shops, halls, a temple): rooms of a place that take up few cells, the first cell of
+   *  each; streets and lanes, which fill many cells, are left out. Grouped by place, nearest place first. */
+  landmarks(near: { x: number; y: number }): { place: string; room: string; name: string; x: number; y: number }[] {
+    const out: { place: string; room: string; name: string; x: number; y: number; d: number }[] = [];
+    for (const p of this.placed) {
+      const cells = new Map<string, { x: number; y: number; n: number }>();
+      for (let gy = 0; gy < p.def.rows.length; gy++) {
+        for (let gx = 0; gx < p.def.rows[gy].length; gx++) {
+          const c = p.def.legend[p.def.rows[gy][gx]];
+          if (!c) continue;
+          const room = c.room ?? c.tile;
+          const had = cells.get(room);
+          if (had) had.n++; else cells.set(room, { x: p.origin.x + gx - p.hw, y: p.origin.y + gy - p.hh, n: 1 });
+        }
+      }
+      const d = Math.abs(p.origin.x - near.x) + Math.abs(p.origin.y - near.y);
+      for (const [room, c] of cells) {
+        const text = p.def.rooms[room];
+        if (text && c.n <= 4) out.push({ place: p.def.name, room, name: text.name, x: c.x, y: c.y, d });
+      }
+    }
+    return out.sort((a, b) => a.d - b.d).map(({ d: _d, ...r }) => r);
   }
 
   /** World position of the first cell matching. */

@@ -159,9 +159,19 @@ function scheduleSave(): void { clearTimeout(saveTimer); saveTimer = window.setT
 
 // ---------- room and views ----------
 
+/** While walking by itself, each room passed is only named, on one line: 小巷 → 小巷 → 武館. */
+let walkLine: HTMLElement | null = null;
 function showRoom(): void {
   const p = me();
   const v = describeRoom(game.world, p.x, p.y, game.scenes.get(key(p.x, p.y)));
+  if (walkGoal) {
+    if (walkLine && walkLine === logEl.lastElementChild) walkLine.textContent += ` → ${v.title}`;
+    else walkLine = out(tr("（走路中）{0}", v.title), "sys");
+    drawMap();
+    updateStatus();
+    return;
+  }
+  walkLine = null;
   out(`【${v.title}】`, "title");
   if (v.desc) out(v.desc);
   const sky = game.world.isTown(p.x, p.y) || !v.scene ? skyLine(game.time) : "";
@@ -320,6 +330,67 @@ function nextGuide() {
   if (!p?.martial) return undefined;
   return C.quests.filter((q) => q.guide !== undefined).sort((a, b) => a.guide! - b.guide!).find((q) => game.questOpen(p, q));
 }
+/** Where 帶路 takes you now: the quest's target while it is unfinished, else who to report to, else the next guide giver. */
+function guideTarget(): { x: number; y: number; name: string } | undefined {
+  const p = me();
+  const m = p?.martial;
+  if (!m) return undefined;
+  const npcSpot = (id: string) => {
+    let best: { x: number; y: number; name: string } | undefined;
+    let bd = Infinity;
+    for (const n of game.npcs.values()) {
+      if ((n.id !== id && !n.id.startsWith(id + "#")) || n.dead) continue;
+      const d = Math.abs(n.x - p.x) + Math.abs(n.y - p.y);
+      if (d < bd) { bd = d; best = { x: n.x, y: n.y, name: C.npcs.get(id)?.name ?? id }; }
+    }
+    return best;
+  };
+  const a = m.quests?.active;
+  const q = a ? C.quests.get(a.id) : undefined;
+  if (a && q) {
+    const g = q.goal;
+    if ("kill" in g && a.progress < g.kill.count) return npcSpot(g.kill.npc);
+    if ("visit" in g && !a.progress) { const r = game.world.places.findRoom(g.visit.room); if (r) return { ...r, name: g.visit.name }; }
+    return npcSpot(q.giver);
+  }
+  const next = nextGuide();
+  return next ? npcSpot(next.giver) : undefined;
+}
+/** Which way and how far, in words: 「東北邊約 12 步」. */
+function bearing(x: number, y: number): string {
+  const p = me();
+  const dx = x - p.x, dy = y - p.y;
+  if (!dx && !dy) return tr("就在這裡");
+  const ns = dy < 0 && -dy * 2 >= Math.abs(dx) ? tr("北") : dy > 0 && dy * 2 >= Math.abs(dx) ? tr("南") : "";
+  const ew = dx > 0 && dx * 2 >= Math.abs(dy) ? tr("東") : dx < 0 && -dx * 2 >= Math.abs(dy) ? tr("西") : "";
+  return tr("{0}邊約 {1} 步", ew + ns, Math.abs(dx) + Math.abs(dy));
+}
+/** Walk to the guide's target by itself. */
+function leadWay(): void {
+  const t = guideTarget();
+  if (!t) { out(tr("現在沒有要去的地方。"), "err"); return; }
+  const p = me();
+  if (t.x === p.x && t.y === p.y) { out(tr("{0}就在這裡。", t.name), "sys"); return; }
+  out(tr("（帶路：往{0}去，{1}）", t.name, bearing(t.x, t.y)), "sys");
+  walkTo(t.x, t.y, true);
+}
+/** 去…: walk by itself to a named spot (shop, hall, temple) of the nearest place, or to another place. */
+function goChips(place?: string): void {
+  const p = me();
+  const marks = game.world.places.landmarks(p);
+  if (!marks.length) { out(tr("附近沒有認得的地方。"), "err"); return; }
+  const here = place ?? marks[0].place;
+  const who = (room: string, place: string) => [...game.npcs.values()].filter((n) => !n.dead && game.world.placeAt(n.x, n.y)?.room === room
+    && game.world.placeAt(n.x, n.y)?.place === place).map((n) => C.npcs.get(n.id)?.name).filter(Boolean);
+  const chips: Chip[] = marks.filter((l) => l.place === here).map((l) => {
+    const names = who(l.room, l.place);
+    return { label: names.length ? `${tr(l.name)}（${names.slice(0, 2).join("、")}）` : tr(l.name), onTap: () => { out(tr("（往{0}去，{1}）", tr(l.name), bearing(l.x, l.y)), "sys"); walkTo(l.x, l.y, true); showMain(); } };
+  });
+  const others = new Map<string, (typeof marks)[number]>();
+  for (const l of marks) if (l.place !== here && !others.has(l.place)) others.set(l.place, l);
+  for (const l of others.values()) chips.push({ label: `${tr(l.place)}…`, onTap: () => goChips(l.place) });
+  setChips([...chips, back]);
+}
 function guideView(): void {
   const p = me();
   const m = p.martial!;
@@ -330,13 +401,16 @@ function guideView(): void {
   };
   if (active) {
     const giver = C.npcs.get(active.giver);
-    out(tr("【指引】你手上的任務是「{0}」：{1}\n做完就回{2}找{3}交差（report）。", active.name, game.goalOf(active, m.quests!.active!.progress, m), where(active.giver), giver?.name ?? ""), "box");
+    const t = guideTarget();
+    out(tr("【指引】你手上的任務是「{0}」：{1}\n做完就回{2}找{3}交差（按{3}→「交差」）。", active.name, game.goalOf(active, m.quests!.active!.progress, m), where(active.giver), giver?.name ?? "")
+      + (t ? tr("\n現在要去：{0}（{1}），按「帶路」自己走過去。", t.name, bearing(t.x, t.y)) : ""), "box");
     return;
   }
   const next = nextGuide();
   if (next) {
     const giver = C.npcs.get(next.giver);
-    out(tr("【指引】下一步：「{0}」\n去{1}找{2}，打「quest {2}」接任務。", next.name, where(next.giver), giver?.name ?? ""), "box");
+    const t = guideTarget();
+    out(tr("【指引】下一步：「{0}」\n去{1}找{2}（{3}），按「帶路」自己走過去，到了按{2}→「接任務」。", next.name, where(next.giver), giver?.name ?? "", t ? bearing(t.x, t.y) : tr("某處")), "box");
     return;
   }
   const d = p.character?.destiny ? C.destinies.get(p.character.destiny) : undefined;
@@ -715,6 +789,10 @@ function notUnderstood(input: string, message: string, word: string, options: Gu
 // another as each one lands, stopping at the first failure). Without a count a command runs once (owner's wish).
 const REPEAT_MAX = 20;
 let lastLine = "";
+/** What ↻ shows for lastLine: the chip that ran it, or the line typed. */
+let lastLabel = "";
+/** Label of the chip being tapped, while its command runs. */
+let tapLabel = "";
 let repeat: { line: string; left: number } | null = null;
 let againTimer = 0;
 function stopRepeat(): void { repeat = null; clearTimeout(againTimer); if (walkGoal) { walkGoal = null; drawMap(); } }
@@ -737,8 +815,8 @@ function splitRepeat(line: string): { line: string; n: number } | null {
 }
 // walking to a map square: a fresh path from where you stand before every step (drink may make you stagger)
 const WALK_MAX = 80, WALK_SPAN = 14;
-let walkGoal: { x: number; y: number; left: number } | null = null;
-function pathStep(fx: number, fy: number, tx: number, ty: number): DirId | null {
+let walkGoal: { x: number; y: number; left: number; span: number } | null = null;
+function pathStep(fx: number, fy: number, tx: number, ty: number, span = WALK_SPAN): DirId | null {
   if (fx === tx && fy === ty) return null;
   const open = (x: number, y: number) => (x === tx && y === ty) || isWalkable(game.world.get(x, y));
   if (!isWalkable(game.world.get(tx, ty))) return null;
@@ -756,20 +834,21 @@ function pathStep(fx: number, fy: number, tx: number, ty: number): DirId | null 
     const d0 = first.get(k(x, y))!;
     for (const v of Object.values(DIRS)) {
       const nx = x + v.dx, ny = y + v.dy;
-      if (Math.abs(nx - fx) > WALK_SPAN || Math.abs(ny - fy) > WALK_SPAN || first.has(k(nx, ny)) || !open(nx, ny)) continue;
+      if (Math.abs(nx - fx) > span || Math.abs(ny - fy) > span || first.has(k(nx, ny)) || !open(nx, ny)) continue;
       if (nx === tx && ny === ty) return d0;
       first.set(k(nx, ny), d0); queue.push([nx, ny]);
     }
   }
   return null;
 }
-function walkTo(x: number, y: number): void {
+function walkTo(x: number, y: number, far = false): void {
   if (wizard || !game?.players.get(ME)?.character) return;
   stopRepeat();
   const p = me();
-  const d = pathStep(p.x, p.y, x, y);
+  const span = far ? Math.max(WALK_SPAN, Math.abs(x - p.x) + 8, Math.abs(y - p.y) + 8) : WALK_SPAN;
+  const d = pathStep(p.x, p.y, x, y, span);
   if (!d) { out(isWalkable(game.world.get(x, y)) ? tr("找不到路走過去。") : tr("那一格走不進去。"), "err"); return; }
-  walkGoal = { x, y, left: WALK_MAX };
+  walkGoal = { x, y, left: far ? WALK_MAX * 3 : WALK_MAX, span };
   drawMap();
   run(d, false, true);
 }
@@ -777,7 +856,7 @@ function walkOn(): boolean {
   const g = walkGoal;
   if (!g) return false;
   const p = me();
-  const d = g.left-- > 0 ? pathStep(p.x, p.y, g.x, g.y) : null;
+  const d = g.left-- > 0 ? pathStep(p.x, p.y, g.x, g.y, g.span) : null;
   if (!d) { walkGoal = null; drawMap(); return true; }
   againTimer = window.setTimeout(() => { if (walkGoal === g) run(d, false, true); }, 200);
   return true;
@@ -820,7 +899,7 @@ function run(input: string, fromAi = false, again = false): void {
   let line = input.replace(/^\s*[/／]/, "");
   const first = line.trim().split(/\s+/)[0];
   if (macros[first]) line = `${macros[first]} ${line.trim().slice(first.length)}`.trim();
-  if (!fromAi) out(`> ${input}`, "echo");
+  if (!fromAi && !(again && walkGoal)) out(`> ${input}`, "echo");
   const [verbWord, ...restWords] = line.trim().split(/\s+/);
   if (verbWord === "alias") { alias(restWords.join(" ")); return; }
   if (verbWord === "unalias") { unalias(restWords.join(" ")); return; }
@@ -839,7 +918,7 @@ function run(input: string, fromAi = false, again = false): void {
   if (c.kind === "error" && !fromAi && aiOn && aiReady()) { notUnderstood(input, c.message, "", []); return; }
   switch (c.kind) {
     case "action":
-      if (!again && !fromAi) lastLine = input.trim();
+      if (!again && !fromAi) { lastLine = input.trim(); lastLabel = (tapLabel.startsWith("↻") ? lastLabel : tapLabel) || lastLine; }
       else if (again && repeat) lastLine = repeat.line;
       act(c.action);
       break;
@@ -921,7 +1000,7 @@ function setChips(list: Chip[]): void {
     b.type = "button";
     b.className = "chip" + (c.cls ? " " + c.cls : "");
     b.textContent = c.label;
-    b.onclick = c.onTap;
+    b.onclick = () => { tapLabel = c.label; try { c.onTap(); } finally { tapLabel = ""; } };
     return b;
   }));
 }
@@ -977,6 +1056,8 @@ function mainChips(): Chip[] {
   for (const n of game.npcsAt(p.x, p.y)) now.push({ label: n.def.name, cls: "person", onTap: () => npcChips(n.def) });
   if (m.quests?.active) now.push(cmd(tr("任務"), "quest"));
   else if (nextGuide()) now.push(cmd(tr("指引"), "guide"));
+  const lead = !m.fight ? guideTarget() : undefined;
+  if (lead && (lead.x !== p.x || lead.y !== p.y)) now.push({ label: tr("帶路→{0}", lead.name), cls: "primary", onTap: leadWay });
   if (Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) now.push(cmd(tr("全部撿起"), "get all"));
   const eat = !m.fight ? quickEat(p, m) : undefined;
   if (eat) now.push(eat);
@@ -987,10 +1068,11 @@ function mainChips(): Chip[] {
     if (forceLv > 0 && m.jing.cur > 30) now.push(cmd(tr("吐納"), `tuna ${Math.floor(m.jing.cur * 0.6)}`));
     if (!game.world.isTown(p.x, p.y) && (Object.values(DIRS)).some((d) => (C.tiles.get(game.world.get(p.x + d.dx, p.y + d.dy))?.hardness ?? 0) > 0)) now.push({ label: tr("挖…"), onTap: digChips });
   }
-  if (lastLine) now.push({ label: `↻ ${[...lastLine].slice(0, 6).join("")}`, onTap: () => run("再") });
+  if (lastLine) now.push({ label: `↻ ${[...(lastLabel || lastLine)].slice(0, 6).join("")}`, onTap: () => run("再") });
   return [
     ...now,
     cmd(tr("看"), "look"),
+    { label: tr("去…"), onTap: goChips },
     { label: tr("武功…"), onTap: martialChips },
     { label: tr("背包…"), onTap: bagChips }, cmd(tr("狀態"), "score"),
     { label: tr("建造…"), onTap: buildChips },
@@ -1019,6 +1101,8 @@ function martialChips(): void {
   const m = me().martial!;
   const keep = (line: string) => () => { run(line); martialChips(); };
   const chips: Chip[] = [cmd(tr("技能"), "skills"), cmd(tr("氣血"), "hp")];
+  const gear = Object.keys(me().inventory).filter((id) => me().inventory[id] > 0 && (C.items.get(id)?.weapon || C.items.get(id)?.armor));
+  if (gear.length || m.wield || m.wear) chips.push({ label: tr("裝備…"), onTap: gearChips });
   if (Object.values(m.enabled).some(Boolean)) chips.push({ label: tr("練功…"), onTap: practiceChips });
   if (Object.entries(m.skills).some(([id, s]) => s.lv > 0 && C.skills.get(id)?.basic && !C.skills.get(id)?.art)) chips.push({ label: tr("激發…"), onTap: enableChips });
   if (effLevel(m, "force") >= 1) {
@@ -1031,7 +1115,21 @@ function martialChips(): void {
   if (pfs.length) chips.push({ label: tr("絕招…"), onTap: () => setChips([...pfs.map((pf) => ({ label: pf.p.name, cls: "fight", onTap: () => run(`perform ${pf.p.name}`) })), { label: tr("返回"), cls: "back", onTap: martialChips }]) });
   chips.push({ label: tr("逃命線 {0}%…", m.wimpy ?? 0), onTap: wimpyChips });
   if (m.busy || m.fight) chips.push({ label: tr("停"), onTap: keep("halt") });
+  if (!m.master && !Object.keys(m.skills).some((id) => !isBasic(id) && !C.skills.get(id)?.art)) mastersNote();
   setChips([...chips, back]);
+}
+/** 裝備…: weapons and armour you carry, to take up or put away. */
+function gearChips(): void {
+  const p = me();
+  const m = p.martial!;
+  const chips: Chip[] = [];
+  for (const id of Object.keys(p.inventory).filter((x) => p.inventory[x] > 0)) {
+    const it = C.items.get(id);
+    if (it?.weapon) chips.push(m.wield === id ? { label: tr("✓ 收起{0}", it.name), onTap: () => { run("unwield"); gearChips(); } } : { label: tr("拿起{0}", it.name), cls: "primary", onTap: () => { run(`wield ${it.name}`); gearChips(); } });
+    if (it?.armor) chips.push(m.wear === id ? { label: tr("✓ 脫下{0}", it.name), onTap: () => { run("remove"); gearChips(); } } : { label: tr("穿上{0}", it.name), cls: "primary", onTap: () => { run(`wear ${it.name}`); gearChips(); } });
+  }
+  if (!chips.length) out(tr("你身上沒有兵器或護甲。鐵匠鋪有得賣。"), "sys");
+  setChips([...chips, subBack(martialChips)]);
 }
 function subBack(to: () => void): Chip { return { label: tr("返回"), cls: "back", onTap: to }; }
 function practiceChips(): void {
@@ -1114,12 +1212,31 @@ function itemChips(id: string): void {
   setChips([...chips, subBack(bagChips)]);
 }
 
+/** What a master still wants of you before taking you in, in words (empty when nothing). */
+function masterLacks(n: NpcDef): string[] {
+  const ap = n.master;
+  const p = me();
+  if (!ap || !p.character) return [];
+  const lacks: string[] = [];
+  if (ap.needAttr && p.character.attrs[ap.needAttr.attr] < ap.needAttr.min) {
+    lacks.push(tr("{0}要 {1}（你 {2}）", tr(ATTRS.find((a) => a[0] === ap.needAttr!.attr)?.[1] ?? ap.needAttr.attr), ap.needAttr.min, p.character.attrs[ap.needAttr.attr]));
+  }
+  if (ap.needExp && p.martial!.exp < ap.needExp.min) lacks.push(tr("經驗要 {0}（你 {1}）", ap.needExp.min, p.martial!.exp));
+  return lacks;
+}
+/** Where to go for a master: who takes disciples here, and what each still wants of you. */
+function mastersNote(): void {
+  const masters = C.npcs.filter((n) => !!n.master && game.npcs.has(n.id));
+  if (!masters.length) return;
+  out(tr("基本功向王教頭學；進階武功要拜師才學得到，學會了在「激發…」裝上，再「練功…」。\n可以拜的師父：\n{0}",
+    masters.map((n) => { const l = masterLacks(n); const at = game.npcs.get(n.id)!; return `  ${n.name}（${tr(game.world.placeAt(at.x, at.y)?.text?.name ?? "")}）：${l.length ? l.join("，") : tr("可以拜師")}`; }).join("\n")), "box");
+}
 function npcChips(n: NpcDef): void {
   const m = me().martial!;
   const keep = (line: string) => () => { run(line); npcChips(n); };
   const teach: Chip[] = [];
   const mine = m.master === n.id;
-  if (n.master && !m.master) teach.push({ label: tr("拜師"), cls: "primary", onTap: keep(`apprentice ${n.name}`) });
+  if (n.master && !m.master) { const l = masterLacks(n); teach.push({ label: l.length ? tr("拜師（{0}）", l[0]) : tr("拜師"), cls: l.length ? undefined : "primary", onTap: keep(`apprentice ${n.name}`) }); }
   if (mine || n.teachesAnyone || n.teaches?.length) {
     for (const id of Object.keys(n.skills ?? {})) {
       if (mine || (n.teachesAnyone && isBasic(id)) || n.teaches?.includes(id)) teach.push({ label: tr("學{0}", skillName(id)), onTap: keep(`learn ${n.name} ${id} 10`) });

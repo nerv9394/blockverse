@@ -220,7 +220,13 @@ only for the unusual): fight, people, 任務/指引, 撿, a medicine or food whe
 learnt, 挖… beside something to dig outside town, ↻ again, then 看 武功… 背包 狀態 建造… 說明. 武功… holds every martial setting by taps (技能, 氣血, 練功… ×5/10/20, 激發… per basic with ✓, 打坐, 吐納,
 加力…, 運氣, 絕招…, 逃命線…, 停); 背包… lists what you carry (拿著 / 穿著 marked), and each item opens its own chips (吃/敷,
 喝, 裝水, 拿在手上/收起, 穿上/脫下, 讀, 放在地上…, 拿出/放進 bags, 給…, 賣給, 放下, 保留, 鑑定) (owner 2026-12-11: items,
-equipment and martial settings never only by typing). The ▾ button tucks the
+equipment and martial settings never only by typing). Getting about by taps (owner's playtest 2026-12-13, birth → a 武功 learnt and a weapon wielded): 去… lists the
+named spots of the nearest place (`PlaceLayout.landmarks`: rooms of few cells, with who stands there) and other places
+(their own lists), and walks there; 帶路→X walks to the guide's target (`guideTarget`: the quest's kill / visit target
+while unfinished, else the giver; else the next guide giver), and 指引 says which way and how far (`bearing`). Walking by
+itself prints one line of room names (小巷 → 武館) and the full room on arrival. 武功… shows, before any 拜師, the masters
+and what each still wants (`masterLacks`, also on the 拜師 chip), and 裝備… for weapons and armour. ↻ shows the label of
+the chip that ran the line. The ▾ button tucks the
 typing bar away (`blockverse.typing`), giving the map 7 rows of bigger squares; a ⌨ 打字 chip brings it back.
 說明 is paged (`data/help.ts`, HELP_TOPICS: 入門 角色 武功 戰鬥 物品 買賣 任務 技藝 聊天 幫派 建造 多人 設定): `help` lists pages
 as chips, `help <頁>` shows one. 44px touch targets, 16px inputs. UI and game text in Traditional Chinese, Taiwan written style (台灣書面語; owner's wish

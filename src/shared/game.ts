@@ -594,7 +594,7 @@ export class Game {
         for (let i = 0; i < times; i++) {
           const lv = mm.skills[a.skill]?.lv ?? 0;
           if (lv >= teacherLv) { why = tr("你的{0}已經學得和{1}一樣好，他沒辦法再教你了。", sk.name, n.def.name); break; }
-          if (!canRaise(lv, mm.exp)) { why = tr("你的實戰經驗不夠，再學也學不進去。"); break; }
+          if (!canRaise(lv, mm.exp)) { why = tr("你的實戰經驗不夠，再學也學不進去。（跟人比試、打野獸或做任務可以累積經驗）"); break; }
           if (mm.pot < 1) { why = tr("你的潛能已經用完，要先去歷練一番才行。"); break; }
           if (mm.jing.cur < cost) { why = tr("你精神不夠，學不下去，先休息一下吧。"); break; }
           mm.pot -= 1;
@@ -602,7 +602,7 @@ export class Game {
           const r = improve(mm, a.skill, mealGain(mm, lessonGain(p.character!.attrs), p.character, a.skill));
           done += 1;
           if (r.levelled) up = true;
-          if (r.capped) { why = tr("你的實戰經驗不夠，再學也學不進去。"); break; }
+          if (r.capped) { why = tr("你的實戰經驗不夠，再學也學不進去。（跟人比試、打野獸或做任務可以累積經驗）"); break; }
         }
         if (!done) return { ok: false, message: why };
         this.room(p, tr("{0}向{1}請教{2}。", p.name, n.def.name, sk.name));
@@ -626,15 +626,15 @@ export class Game {
         let done = 0, up = false, why = "";
         for (let i = 0; i < times; i++) {
           const lv = mm.skills[sp]?.lv ?? 0;
-          if (lv >= (mm.skills[basic]?.lv ?? 0)) { why = tr("你的{0}火候不夠，{1}練不上去。", skillName(basic), skillName(sp)); break; }
-          if (!canRaise(lv, mm.exp)) { why = tr("你的實戰經驗不夠，再練都沒有進展。"); break; }
+          if (lv >= (mm.skills[basic]?.lv ?? 0)) { why = tr("你的{0}火候不夠，{1}練不上去。（先向師父多學{0}）", skillName(basic), skillName(sp)); break; }
+          if (!canRaise(lv, mm.exp)) { why = tr("你的實戰經驗不夠，再練都沒有進展。（跟人比試、打野獸或做任務可以累積經驗）"); break; }
           if (mm.qi.cur <= PRACTICE_QI || mm.jing.cur < PRACTICE_JING) { why = tr("你已經累得氣喘吁吁，先休息一下吧。"); break; }
           mm.qi.cur -= PRACTICE_QI;
           mm.jing.cur -= PRACTICE_JING;
           const r = improve(mm, sp, mealGain(mm, practiceGain(p.character!.attrs, mm.skills[basic]?.lv ?? 0), p.character, sp));
           done += 1;
           if (r.levelled) up = true;
-          if (r.capped) { why = tr("你的實戰經驗不夠，再練都沒有進展。"); break; }
+          if (r.capped) { why = tr("你的實戰經驗不夠，再練都沒有進展。（跟人比試、打野獸或做任務可以累積經驗）"); break; }
         }
         if (!done) return { ok: false, message: why };
         this.room(p, tr("{0}在那裡練習{1}。", p.name, skillName(sp)));

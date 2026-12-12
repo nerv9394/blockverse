@@ -118,6 +118,14 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 400, pot: 200, money: 500 },
   },
   {
+    id: "hong-taiyi", name: "紅線之問", giver: "hongxian", askTopic: "金合|北斗|生辰", minExp: 100,
+    intro: "紅線把金合放回袖中：「想好了，就在我面前說出來。說對了，我教你一點夜裡走路用得著的東西。」",
+    done: "紅線點點頭：「龍文匕首的用法，本來不該外傳。你記住，這把匕首是用來嚇人的，不是用來殺人的。」",
+    goal: { secret: { room: "teahouse", night: true, words: ["太乙"], hint: "夜裡在茶館，說出紅線那夜額上寫的字",
+      text: "紅線手上的阮咸「錚」的一聲停了，她看著你，微微一笑：「太乙神名。你倒是用心聽過我的事。」" } },
+    reward: { exp: 250, pot: 150 },
+  },
+  {
     id: "destiny-smith", name: "鐵匠的傳人", giver: "zhangtiejiang", destiny: ["jiangxin"], needs: "smith-iron",
     intro: "「你這雙手，是打鐵的料！我年紀大了，想找個傳人。給我帶五塊鐵來，我把壓箱底的手藝教給你。」",
     done: "張鐵匠一邊打鐵一邊講解火候，你看得如痴如醉。「好好練，青石鎮的爐火就靠你了。」",

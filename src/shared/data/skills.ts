@@ -94,6 +94,17 @@ export const SKILLS: SkillDef[] = [
     parry: ["$n大笑一聲，左臂一攔，硬生生擋住這招。"],
   },
   { id: "fuyuxinfa", name: "扶餘心法", basic: ["force"] },
+  // 紅線 (taught after her story 紅線之問)
+  {
+    id: "longwenbi", name: "龍文匕法", basic: ["sword", "parry"], weapon: "sword",
+    performs: [{ name: "金合探囊", minLevel: 30, neili: 40, hit: 30, stun: 2, text: "$N身形一閃已到$n身前，使出絕招「金合探囊」，$w輕輕一探，$n還沒看清就已經著了道兒！" }],
+    moves: [
+      { text: "$N胸前寒光一閃，一招「龍文出鞘」，$w直刺$n的$l。", hit: 10 },
+      { text: "$N足下青絲輕履一點，使出「夜渡漳河」，$w斜斜劃向$n的$l。", hit: 15 },
+      { text: "$N一招「七百里月」，$w如月光瀉地，籠住$n的$l。", dmg: 15 },
+    ],
+    parry: ["$n$w輕輕一撥，這招便像撞進了棉花裡。"],
+  },
   // 聶隱娘 (taught after her story 一擊不中, no 拜師)
   {
     id: "miemengshen", name: "蠛蠓身法", basic: ["dodge"],

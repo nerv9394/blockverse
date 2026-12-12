@@ -1551,3 +1551,21 @@ test("巧取三寶: a drink buys the 莊丁's 腰牌; with it and the name 費�
   m.jing.cur = m.jing.max = 1000;
   assert.equal(g.apply({ type: "learn", player: "p", target: "展昭", skill: "yanzifei", times: 1 }).ok, true);
 });
+
+test("紅線之問: asked about the 金合 at night, the answer 太乙 said in the 茶館 opens 龍文匕法", () => {
+  const g = new Game("hongxian", 6);
+  const p = hero(g);
+  const m = p.martial;
+  m.exp = 200;
+  while (!clockAt(g.time).night) g.apply({ type: "tick", player: "p" });
+  const h = g.npcs.get("hongxian");
+  p.x = h.x; p.y = h.y;
+  assert.ok(g.apply({ type: "ask", player: "p", target: "紅線", topic: "金合" }).message.includes("紅線之問"));
+  g.apply({ type: "say", player: "p", text: "北斗" });
+  assert.equal(m.quests.active.progress, 0, "a wrong answer does nothing");
+  g.apply({ type: "say", player: "p", text: "是太乙神名" });
+  assert.equal(m.quests.active.progress, 1);
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  m.jing.cur = m.jing.max = 1000;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "紅線", skill: "longwenbi", times: 1 }).ok, true);
+});

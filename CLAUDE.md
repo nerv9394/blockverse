@@ -137,7 +137,9 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 - Done: 展昭「巧取三寶」 (《三俠五義》 ch. 50 / 56: 白玉堂 steals 三寶; 丁二爺 poses as 費七 with a 腰牌): 展昭 ~三寶 gives it →
   丁兆蕙 ~三寶/費七 tells the trick → 莊丁 (陷空島 莊園) gives his 腰牌 for 燒酒 (reaction `item`) → in 通天窟 carrying it,
   say 費七 to 醉李 (goal `carry` + `words`) → 展昭 teaches 燕子飛 (`teachAfter`).
-- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 《紅線》 the golden box at night (紅線 and 薛嵩);
+- Done: 紅線「紅線之問」 (袁郊《紅線》: the 金合 from 田承嗣's pillow, 太乙神名 on her brow): 說書先生 ~紅線 tells the tale →
+  紅線 (night, 茶館, plays 阮咸) ~金合 asks what was on her brow → say 太乙 there at night → she teaches 龍文匕法 (絕招 金合探囊).
+- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect):
   智化 黑妖狐 and 艾虎 from 《三俠五義》 (a 霸王莊 place, disguise and stealth); a sect for 歐陽春 (北俠) with grounds; more
   《山海經》 beasts guarding herbs; later 劍仙篇.
 

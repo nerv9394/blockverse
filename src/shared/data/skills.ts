@@ -94,6 +94,32 @@ export const SKILLS: SkillDef[] = [
     parry: ["$n大笑一聲，左臂一攔，硬生生擋住這招。"],
   },
   { id: "fuyuxinfa", name: "扶餘心法", basic: ["force"] },
+  // 臥虎溝: 鐵面金剛 沙龍
+  {
+    id: "jingangzhang", name: "金剛掌", basic: ["unarmed", "parry"],
+    performs: [{ name: "鐵面金剛", minLevel: 30, neili: 50, dmg: 35, stun: 1, text: "$N臉色一沉，鐵青如面具，使出絕招「鐵面金剛」，雙掌如兩扇鐵門般拍向$n！" }],
+    moves: [
+      { text: "$N沉肩墜肘，一招「金剛開山」，右掌直推$n的$l。", dmg: 20 },
+      { text: "$N大喝一聲，使出「伏虎掌」，掌風呼呼，壓向$n的$l。", hit: 5, dmg: 15 },
+      { text: "$N左掌虛晃，右掌一招「臥虎翻身」，反手拍向$n的$l。", hit: 15 },
+    ],
+    parry: ["$n雙掌一封，使出「金剛守門」，穩穩接住這招。"],
+  },
+  // 臥虎溝: 黑妖狐 智化
+  {
+    id: "heihudao", name: "黑狐刀", basic: ["blade", "parry"], weapon: "blade",
+    performs: [{ name: "妖狐回首", minLevel: 30, neili: 40, hits: 2, hit: 20, text: "$N假裝敗走，忽然使出絕招「妖狐回首」，$w一回一轉，連劈$n兩刀！" }],
+    moves: [
+      { text: "$N身形一矮，一招「狐行草偃」，$w貼地削向$n的$l。", hit: 10 },
+      { text: "$N使出「月下拜斗」，$w由下而上挑向$n的$l。", dmg: 15 },
+      { text: "$N刀光一閃，一招「黑狐穿林」，$w忽左忽右，突然砍向$n的$l。", hit: 15, dmg: 5 },
+    ],
+    parry: ["$n$w一斜，使出「狐尾掃塵」，把這招輕輕掃開。"],
+  },
+  {
+    id: "huzongbu", name: "狐蹤步", basic: ["dodge"],
+    dodge: ["$n腳步一錯，留下一個虛影，人已經到了旁邊。", "$n像狐狸一樣一閃，鑽到了$N身後。", "$n東一晃西一晃，叫人摸不清往哪邊走。"],
+  },
   // 紅線 (taught after her story 紅線之問)
   {
     id: "longwenbi", name: "龍文匕法", basic: ["sword", "parry"], weapon: "sword",

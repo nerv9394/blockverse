@@ -1569,3 +1569,22 @@ test("紅線之問: asked about the 金合 at night, the answer 太乙 said in t
   m.jing.cur = m.jing.max = 1000;
   assert.equal(g.apply({ type: "learn", player: "p", target: "紅線", skill: "longwenbi", times: 1 }).ok, true);
 });
+
+test("臥虎溝 (generation 7): 沙龍 and 智化 take disciples, 艾虎 wants wine, and 沙龍's cave hides a night beast", async () => {
+  const { C } = await import("../dist/shared/content.js");
+  const g = new Game("wohugou", 7);
+  const hall = g.world.places.findRoom("wh_hall");
+  assert.ok(hall, "the valley is in the world");
+  assert.equal(new Game("wohugou", 6).world.places.findRoom("wh_hall"), null, "but not in older worlds");
+  assert.equal(new Game("wohugou", 6).npcs.has("shalong"), false);
+  const p = hero(g);
+  const m = p.martial;
+  p.x = hall.x; p.y = hall.y;
+  p.character.attrs.con = 18;
+  assert.equal(g.apply({ type: "apprentice", player: "p", target: "沙龍" }).ok, true);
+  m.jing.cur = m.jing.max = 1000;
+  m.exp = 2000;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "沙龍", skill: "jingangzhang", times: 1 }).ok, true);
+  assert.ok(g.apply({ type: "ask", player: "p", target: "沙龍", topic: "山洞" }).message.includes("山洞怪聲"));
+  assert.ok(C.npcs.get("paoxiao").night, "the beast comes out at night");
+});

@@ -126,6 +126,20 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 250, pot: 150 },
   },
   {
+    id: "shalong-paoxiao", name: "山洞怪聲", giver: "shalong", askTopic: "山洞|腳印|獵物", minExp: 1000,
+    intro: "沙龍把鐵鞭往桌上一放：「你肯替我去看看？那東西只在夜裡出來，就在溝西的山洞。小心，聽人說那是吃人的東西。」",
+    done: "沙龍看著狍鴞的屍首，倒吸一口涼氣：「原來是《山海經》裡的狍鴞！好本事！今晚我請你喝酒！」",
+    goal: { kill: { npc: "paoxiao", count: 1 } },
+    reward: { exp: 500, pot: 300, money: 600 },
+  },
+  {
+    id: "aihu-wine", name: "艾虎的酒", giver: "aihu", repeat: true,
+    intro: "艾虎湊過來小聲說：「好朋友，幫我帶兩壺燒酒來，別給我師父知道！」",
+    done: "艾虎接過酒，笑得眼睛都瞇了：「夠朋友！我教你一招——算了，我師父會罵的，給你這個吧。」",
+    goal: { bring: { item: "shaojiu", count: 2 } },
+    reward: { exp: 40, pot: 40, money: 60 },
+  },
+  {
     id: "destiny-smith", name: "鐵匠的傳人", giver: "zhangtiejiang", destiny: ["jiangxin"], needs: "smith-iron",
     intro: "「你這雙手，是打鐵的料！我年紀大了，想找個傳人。給我帶五塊鐵來，我把壓箱底的手藝教給你。」",
     done: "張鐵匠一邊打鐵一邊講解火候，你看得如痴如醉。「好好練，青石鎮的爐火就靠你了。」",

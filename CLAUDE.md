@@ -139,8 +139,11 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   say 費七 to 醉李 (goal `carry` + `words`) → 展昭 teaches 燕子飛 (`teachAfter`).
 - Done: 紅線「紅線之問」 (袁郊《紅線》: the 金合 from 田承嗣's pillow, 太乙神名 on her brow): 說書先生 ~紅線 tells the tale →
   紅線 (night, 茶館, plays 阮咸) ~金合 asks what was on her brow → say 太乙 there at night → she teaches 龍文匕法 (絕招 金合探囊).
-- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect):
-  智化 黑妖狐 and 艾虎 from 《三俠五義》 (a 霸王莊 place, disguise and stealth); a sect for 歐陽春 (北俠) with grounds; more
+- Done (world generation 7): 臥虎溝 (《三俠五義》 沙龍's valley): 沙龍 鐵面金剛 (master, 體格 16; 金剛掌, 絕招 鐵面金剛),
+  智化 黑妖狐 (master, 悟性 16; 黑狐刀 絕招 妖狐回首, 狐蹤步), 艾虎 (repeatable 艾虎的酒); 沙龍 ~山洞 hides 山洞怪聲: the
+  《山海經》 狍鴞 (北山經, night only) in the cave.
+- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 霸王莊 (馬強; 艾虎 and 智化's stories); a sect for
+  歐陽春 (北俠) with grounds; more
   《山海經》 beasts guarding herbs; later 劍仙篇.
 
 ## Architecture rules
@@ -181,7 +184,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `PlaceLayout` (seed + gen): fixed places, then scattered ones (no overlaps), then a road (ROAD_STYLE: 官道,
   bridges over water) from the starting town's nearest gate to each scattered place's `entrance`. Use
   `world.placeAt` / `world.places.findRoom|findTile|spawnSpot|respawnSpot|gateSpot`. 青石鎮 has gen-2 and gen-3
-  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board). Balance rule: race bonuses sum to the same
+  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds). Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.

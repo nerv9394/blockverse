@@ -260,3 +260,39 @@ PLACES.push(
     },
   },
 );
+
+// ---------- world generation 7: 臥虎溝 (《三俠五義》: 鐵面金剛 沙龍's valley, where 智化 and 艾虎 gather) ----------
+PLACES.push({
+  id: "wohugou", name: "臥虎溝", kind: "sect", since: 7,
+  origin: { x: -40, y: 20 }, spawn: { x: 0, y: 4 },
+  scatter: { minDist: 26, maxDist: 50 }, entrance: { x: 0, y: 4, facing: "s" },
+  rows: [
+    "sssssssssss",
+    "stthhLhhtts",
+    "st.......ts",
+    "st.Z...Y.ts",
+    "sC...:...ts",
+    "sttt.:.ttts",
+    "sssst:tssss",
+    "sssst:tssss",
+    "sssss<sssss",
+  ],
+  legend: {
+    s: { tile: "stone", room: "wh_cliff" }, t: { tile: "tree", room: "wh_wood" }, h: { tile: "house", room: "wh_house" },
+    ".": { tile: "lane", room: "wh_yard" }, ":": { tile: "road", room: "wh_road" }, "<": { tile: "gate", room: "wh_gate" },
+    L: { tile: "hall", room: "wh_hall" }, Z: { tile: "hut", room: "wh_zhi" }, Y: { tile: "hut", room: "wh_tower" },
+    C: { tile: "cave", room: "wh_cave" },
+  },
+  rooms: {
+    wh_cliff: { name: "山壁", desc: "陡峭的山壁。" },
+    wh_wood: { name: "樹林", desc: "密密的松林。" },
+    wh_house: { name: "莊院", desc: "沙家莊的院牆。" },
+    wh_gate: { name: "臥虎溝口", desc: "兩邊山壁夾著一條窄窄的溝口，好像一頭臥著的老虎張開了口。石壁上刻著「臥虎溝」三個大字，筆力雄渾。" },
+    wh_road: { name: "溝中大路", desc: "一條石子路沿著山溝往裡走，兩旁松樹高聳，山風吹過，松濤陣陣。" },
+    wh_yard: { name: "山溝空地", desc: "山溝裡一片平坦的空地，地上散落著獵叉、弓箭和曬乾的獸皮，遠處傳來幾聲犬吠。" },
+    wh_hall: { name: "沙家大廳", desc: "大廳全用松木搭成，粗獷結實。正中一張虎皮交椅，牆上掛著一對鐵鞭。臥虎溝的主人沙龍，人稱鐵面金剛。" },
+    wh_zhi: { name: "竹舍", desc: "一間小小的竹舍，桌上攤著幾張畫得密密麻麻的圖，牆角堆著各式各樣的衣帽，好像隨時要扮成別人似的。" },
+    wh_tower: { name: "繡樓", desc: "一座小樓，窗台上擺著幾盆山花，牆上卻掛著兩把彈弓和一袋石子。沙家兩位小姐都練得一手好彈弓。" },
+    wh_cave: { name: "山洞", desc: "山壁上一個幽深的洞穴，洞口有新鮮的腳印，裡面黑漆漆的，隱約有水滴聲。" },
+  },
+});

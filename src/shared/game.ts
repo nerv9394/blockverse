@@ -1170,6 +1170,7 @@ export class Game {
     if (g.night !== undefined && clockAt(this.time).night !== g.night) return;
     if (g.wear && m.wear !== g.wear) return;
     if (g.wield && m.wield !== g.wield) return;
+    if (g.carry && !p.inventory[g.carry]) return;
     if (g.words && !(words && g.words.some((w) => words.includes(w)))) return;
     log!.active!.progress = 1;
     this.emit({ to: p.id, text: `${g.text}\n${tr("（任務「{0}」：辦成了，可以回去交差了）", q.name)}` });
@@ -1297,6 +1298,7 @@ export class Game {
         this.emit({ at: [s.x, s.y], not: [p.id], text: fill(p.name) });
       } else this.emit({ at: [s.x, s.y], text: fill("") });
     }
+    if (p && r.item && C.items.has(r.item.id)) p.inventory[r.item.id] = (p.inventory[r.item.id] ?? 0) + r.item.count;
     if (!p?.martial || !r.effect) return;
     const pm = p.martial;
     if (r.effect === "attack" || r.effect === "spar") {

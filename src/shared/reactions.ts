@@ -42,4 +42,6 @@ export interface ReactionDef extends Rec {
   /** And then: start a fight to the death, a friendly bout, mend the player, or give money. */
   effect?: "attack" | "spar" | "heal" | "gift";
   gift?: number;
+  /** Hands the player this (with or without an effect): a token, a clue, a story's reward. */
+  item?: { id: string; count: number };
 }

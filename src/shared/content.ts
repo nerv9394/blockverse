@@ -177,7 +177,7 @@ export function checkContent(): string[] {
     if ("skill" in g) need(C.skills.has(g.skill.id), `quest ${q.id}: skill ${g.skill.id}`);
     if ("secret" in g) {
       need(C.places.list().some((p) => !!p.rooms[g.secret.room]) || C.tiles.has(g.secret.room), `quest ${q.id}: secret room ${g.secret.room}`);
-      for (const it of [g.secret.wear, g.secret.wield]) if (it) need(C.items.has(it), `quest ${q.id}: secret item ${it}`);
+      for (const it of [g.secret.wear, g.secret.wield, g.secret.carry]) if (it) need(C.items.has(it), `quest ${q.id}: secret item ${it}`);
     }
     if (q.askTopic) need(Object.keys(C.npcs.get(q.giver)?.ask ?? {}).some((k) => k.replace(/^~/, "").split("|").some((w) => q.askTopic!.split("|").includes(w))), `quest ${q.id}: giver has no topic ${q.askTopic}`);
     for (const d of q.destiny ?? []) need(C.destinies.has(d), `quest ${q.id}: destiny ${d}`);
@@ -188,6 +188,7 @@ export function checkContent(): string[] {
     if (r.npc) need(C.npcs.has(r.npc), `reaction ${r.id}: npc ${r.npc}`);
     else need(!!r.tags?.length && r.tags.some((t) => tags.has(t)), `reaction ${r.id}: no NPC has its tags`);
     if (r.with) need(C.npcs.has(r.with), `reaction ${r.id}: with ${r.with}`);
+    if (r.item) need(C.items.has(r.item.id), `reaction ${r.id}: item ${r.item.id}`);
     if (r.disciple && r.disciple !== "self") need(C.npcs.has(r.disciple), `reaction ${r.id}: disciple of ${r.disciple}`);
     need(r.lines.length > 0 || !!r.effect, `reaction ${r.id}: does nothing`);
   }

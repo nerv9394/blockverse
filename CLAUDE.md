@@ -128,11 +128,15 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 ## Content growth (owner 2026-12-13: add 武功, character stories, 迷題 and 門派 a little at a time)
 - Tools for stories and puzzles (all records): an ask topic written `"~…"` is answered but never offered (`npcTopics`), so
   one person's story leads you to ask another; `QuestDef.askTopic` hides a quest until its giver is asked that word (plain
-  任務 never gives it, and no 接任務 chip shows); goal `secret` (`room`, `night`, `wear`, `wield`, `words`; checked on
+  任務 never gives it, and no 接任務 chip shows); goal `secret` (`room`, `night`, `wear`, `wield`, `carry`, `words`; checked on
   entering, each heartbeat and on say / emote by `Game.secretCheck`; the quest log shows only `hint`, `text` is the scene
-  when it comes true); `NpcDef.teachAfter` (a 奇遇: skills taught once its story is done, no 拜師).
+  when it comes true); `NpcDef.teachAfter` (a 奇遇: skills taught once its story is done, no 拜師); `ReactionDef.item` hands the player
+  something (a token, a clue).
 - Done: 聶隱娘「一擊不中」 (from 《聶隱娘》: 空空兒 strikes once; 于闐玉 on the neck): 更夫 黑影 → 說書先生 ~聶隱娘 / ~于闐玉
   → 當舖朝奉 ~于闐玉 (sells it) → 聶隱娘 ~于闐玉 gives the quest → at night in the 城隍廟 wearing it → she teaches 蠛蠓身法.
+- Done: 展昭「巧取三寶」 (《三俠五義》 ch. 50 / 56: 白玉堂 steals 三寶; 丁二爺 poses as 費七 with a 腰牌): 展昭 ~三寶 gives it →
+  丁兆蕙 ~三寶/費七 tells the trick → 莊丁 (陷空島 莊園) gives his 腰牌 for 燒酒 (reaction `item`) → in 通天窟 carrying it,
+  say 費七 to 醉李 (goal `carry` + `words`) → 展昭 teaches 燕子飛 (`teachAfter`).
 - Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 《紅線》 the golden box at night (紅線 and 薛嵩);
   智化 黑妖狐 and 艾虎 from 《三俠五義》 (a 霸王莊 place, disguise and stealth); a sect for 歐陽春 (北俠) with grounds; more
   《山海經》 beasts guarding herbs; later 劍仙篇.

@@ -63,6 +63,10 @@ export const REACTIONS: ReactionDef[] = [
     lines: ["展昭聽到，輕輕嘆了口氣：「白五弟呀白五弟……」"] },
   { id: "qiuran-tianxia", npc: "qiuranke", on: "say", words: ["李世民", "李公子", "天下", "皇帝"], cooldown: 30,
     lines: ["虬髯客手上碗酒一停，良久才說：「真命天子已出，你我何必再想。」"] },
+  // 《三俠五義》: the 莊丁 trades his 腰牌 for a drink
+  { id: "zhuangding-wine", npc: "zhuangding", on: "give", words: ["燒酒", "酒"], once: true,
+    lines: ["莊丁一把搶過酒，咕嘟咕嘟喝了半壺，眉開眼笑，腰牌「啪」的一聲掉在地上也不管：「好人！好人吶！」你順手把腰牌撿了起來。"],
+    item: { id: "yaopai", count: 1 } },
   { id: "xiaoer-hungry", npc: "xiaoer", on: "say", words: ["餓", "食飯", "食嘢", "吃飯", "吃東西"], cooldown: 20,
     lines: ["店小二立刻湊過來：「客官餓了？試試我們的饅頭和燒雞，打 list 看價錢！」"] },
   { id: "story-request", npc: "shuoshu", on: "say", words: ["講古", "故事", "說書"], cooldown: 15,

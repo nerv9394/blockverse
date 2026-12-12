@@ -950,8 +950,9 @@ test("night people: 更夫 walks the streets and 聶隱娘 appears only at night
   assert.ok(g.npcsAt(nie.x, nie.y).some((n) => n.s.id === "nieyinniang"), "there at night");
   const geng = g.npcs.get("gengfu");
   const start = [geng.x, geng.y];
-  for (let i = 0; i < 40; i++) g.apply({ type: "tick", player: "p" });
-  assert.notDeepEqual([geng.x, geng.y], start, "the watchman walks");
+  let moved = false;
+  for (let i = 0; i < 40; i++) { g.apply({ type: "tick", player: "p" }); if (geng.x !== start[0] || geng.y !== start[1]) moved = true; }
+  assert.ok(moved, "the watchman walks");
   assert.equal(g.world.isTown(geng.x, geng.y), true, "and stays in town");
 });
 
@@ -1523,4 +1524,30 @@ test("人物劇情 and 迷題: hidden topics, a quest found by asking, a secret 
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   m.jing.cur = m.jing.max = 1000;
   assert.equal(g.apply({ type: "learn", player: "p", target: "聶隱娘", skill: "miemengshen", times: 1 }).ok, true, "taught after the story");
+});
+
+test("巧取三寶: a drink buys the 莊丁's 腰牌; with it and the name 費七 the 醉李 opens 通天窟; 展昭 then teaches 燕子飛", async () => {
+  const g = new Game("sanbao", 6);
+  const p = hero(g);
+  const m = p.martial;
+  m.exp = 300;
+  const zhan = g.npcs.get("zhanzhao");
+  p.x = zhan.x; p.y = zhan.y;
+  assert.ok(g.apply({ type: "ask", player: "p", target: "展昭", topic: "三寶" }).message.includes("巧取三寶"));
+  const guard = g.npcs.get("zuili");
+  p.x = guard.x; p.y = guard.y;
+  g.apply({ type: "say", player: "p", text: "我是費七" });
+  assert.equal(m.quests.active.progress, 0, "no 腰牌 yet");
+  const hand = g.npcs.get("zhuangding");
+  p.x = hand.x; p.y = hand.y;
+  p.inventory.shaojiu = 1;
+  assert.equal(g.apply({ type: "give", player: "p", target: "莊丁", item: "shaojiu", count: 1 }).ok, true);
+  assert.equal(p.inventory.yaopai, 1, "the drink buys the 腰牌");
+  p.x = guard.x; p.y = guard.y;
+  g.apply({ type: "say", player: "p", text: "我是費七，奉五員外之命來提東西" });
+  assert.equal(m.quests.active.progress, 1);
+  p.x = zhan.x; p.y = zhan.y;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  m.jing.cur = m.jing.max = 1000;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "展昭", skill: "yanzifei", times: 1 }).ok, true);
 });

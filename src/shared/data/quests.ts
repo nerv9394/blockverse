@@ -110,6 +110,14 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 300, pot: 150 },
   },
   {
+    id: "zhan-sanbao", name: "巧取三寶", giver: "zhanzhao", askTopic: "三寶|古今盆|遊仙枕", minExp: 150,
+    intro: "展昭抱拳：「你肯替展某走一趟陷空島？三寶藏在通天窟，硬闖是闖不進去的。去問問丁家二爺，他有辦法。」",
+    done: "展昭打開包袱，見三寶完好無缺，大喜：「白五弟知道了，只怕又要氣上半天！這份情，展某記下了。燕子飛的身法，我教你幾手。」",
+    goal: { secret: { room: "xk_cave", carry: "yaopai", words: ["費七"], hint: "從陷空島通天窟取回開封府三寶",
+      text: "醉李瞇眼看了看你腰間的腰牌，又聽你自稱費七，奉五員外之命而來，嘟囔著：「好兄弟，五員外的事，快辦了罷！」\n他推開石門，從洞裡捧出一個沉甸甸的包袱交給你：開封府三寶就在裡面。" } },
+    reward: { exp: 400, pot: 200, money: 500 },
+  },
+  {
     id: "destiny-smith", name: "鐵匠的傳人", giver: "zhangtiejiang", destiny: ["jiangxin"], needs: "smith-iron",
     intro: "「你這雙手，是打鐵的料！我年紀大了，想找個傳人。給我帶五塊鐵來，我把壓箱底的手藝教給你。」",
     done: "張鐵匠一邊打鐵一邊講解火候，你看得如痴如醉。「好好練，青石鎮的爐火就靠你了。」",

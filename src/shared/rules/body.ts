@@ -76,6 +76,7 @@ export function hurtPools(m: Martial): Set<string> {
 
 /** A drunk walker may stagger off another way. */
 export function stagger(g: Game, m: Martial, dir: DirId): DirId {
+  if (m.wear && C.items.get(m.wear)?.steady) return dir;
   for (const id of Object.keys(m.conditions ?? {})) {
     const s = C.conditions.get(id)?.stagger ?? 0;
     if (s && g.rand() < s) return (["n", "s", "e", "w"] as DirId[])[Math.floor(g.rand() * 4)];

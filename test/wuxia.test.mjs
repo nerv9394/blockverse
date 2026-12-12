@@ -1588,3 +1588,22 @@ test("臥虎溝 (generation 7): 沙龍 and 智化 take disciples, 艾虎 wants w
   assert.ok(g.apply({ type: "ask", player: "p", target: "沙龍", topic: "山洞" }).message.includes("山洞怪聲"));
   assert.ok(C.npcs.get("paoxiao").night, "the beast comes out at night");
 });
+
+test("風塵三俠: the words 妾亦姓張 open 踏浪步; 迷穀 worn keeps a drunk from staggering", async () => {
+  const { stagger } = await import("../dist/shared/rules/body.js");
+  const g = new Game("fengchen", 6);
+  const p = hero(g);
+  const m = p.martial;
+  m.exp = 100;
+  const q = g.npcs.get("qiuranke");
+  p.x = q.x; p.y = q.y;
+  assert.ok(g.apply({ type: "ask", player: "p", target: "虬髯客", topic: "姓張" }).message.includes("風塵三俠"));
+  g.apply({ type: "say", player: "p", text: "妾亦姓張，合是妹" });
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  m.jing.cur = m.jing.max = 1000;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "虬髯客", skill: "talangbu", times: 1 }).ok, true);
+  m.conditions = { drunk: 50 };
+  p.inventory.migu = 1;
+  g.apply({ type: "wear", player: "p", item: "migu" });
+  for (let i = 0; i < 30; i++) assert.equal(stagger(g, m, "n"), "n");
+});

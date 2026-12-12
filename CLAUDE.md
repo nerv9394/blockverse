@@ -142,6 +142,9 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 - Done (world generation 7): 臥虎溝 (《三俠五義》 沙龍's valley): 沙龍 鐵面金剛 (master, 體格 16; 金剛掌, 絕招 鐵面金剛),
   智化 黑妖狐 (master, 悟性 16; 黑狐刀 絕招 妖狐回首, 狐蹤步), 艾虎 (repeatable 艾虎的酒); 沙龍 ~山洞 hides 山洞怪聲: the
   《山海經》 狍鴞 (北山經, night only) in the cave.
+- Done: 虬髯客「風塵三俠」 (杜光庭《虬髯客傳》: 紅拂 「妾亦姓張，合是妹」): 說書先生 ~虬髯客 → 虬髯客 ~姓張 → say the words in the
+  茶館 → he teaches 踏浪步 (`teachAfter`). 《山海經》 招搖之山: 狌狌 may drop 祝餘 (food) and 迷穀 (`ItemDef.steady`: worn, no
+  drunken staggering, 「佩之不迷」); 說書先生 ~山海經 tells of them.
 - Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 霸王莊 (馬強; 艾虎 and 智化's stories); a sect for
   歐陽春 (北俠) with grounds; more
   《山海經》 beasts guarding herbs; later 劍仙篇.

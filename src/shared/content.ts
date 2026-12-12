@@ -61,6 +61,8 @@ export interface ItemDef {
   weapon?: { kind: string; damage: number };
   /** Armour: damage taken is reduced by this much. */
   armor?: number;
+  /** Worn, it keeps you from losing your way (no staggering when drunk): 《山海經》's 迷穀, 「佩之不迷」. */
+  steady?: boolean;
   /** Value in 文: shops sell it for this and buy it back for half. */
   price?: number;
   /** A bag: holds this many things. */

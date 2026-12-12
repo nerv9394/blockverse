@@ -140,6 +140,14 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 40, pot: 40, money: 60 },
   },
   {
+    id: "qiuran-mei", name: "風塵三俠", giver: "qiuranke", askTopic: "姓張|姓氏|大哥|相認", minExp: 50,
+    intro: "虬髯客把小刀插在桌上：「說對了，我請你喝酒；說錯了，你請我。」",
+    done: "虬髯客大笑：「好！你這人有心。我那套在海上練的步法，教你兩步，到了船上也站得穩。」",
+    goal: { secret: { room: "teahouse", words: ["亦姓張", "也姓張", "合是妹"], hint: "在茶館說出紅拂認虬髯客做大哥時說的話",
+      text: "虬髯客一拍桌子，酒碗都跳了起來：「哈哈！就是這句！一妹當年就是這樣說的！」他給你斟了滿滿一碗酒。" } },
+    reward: { exp: 150, pot: 120 },
+  },
+  {
     id: "destiny-smith", name: "鐵匠的傳人", giver: "zhangtiejiang", destiny: ["jiangxin"], needs: "smith-iron",
     intro: "「你這雙手，是打鐵的料！我年紀大了，想找個傳人。給我帶五塊鐵來，我把壓箱底的手藝教給你。」",
     done: "張鐵匠一邊打鐵一邊講解火候，你看得如痴如醉。「好好練，青石鎮的爐火就靠你了。」",

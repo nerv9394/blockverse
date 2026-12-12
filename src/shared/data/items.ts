@@ -45,4 +45,7 @@ export const ITEMS: ItemDef[] = [
   // stories
   { id: "yutianyu", name: "于闐玉", places: null, price: 800, armor: 1 },
   { id: "yaopai",   name: "腰牌",   places: null, price: 10 },
+  // 《山海經·南山經》 招搖之山: 祝餘 (eat it and you are not hungry) and 迷穀 (wear it and you never lose your way)
+  { id: "zhuyu",    name: "祝餘",   places: null, price: 80, food: { qi: 50, jing: 20 } },
+  { id: "migu",     name: "迷穀",   places: null, price: 200, armor: 1, steady: true },
 ];

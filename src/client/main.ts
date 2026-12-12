@@ -380,11 +380,8 @@ function goChips(place?: string): void {
   const marks = game.world.places.landmarks(p);
   if (!marks.length) { out(tr("附近沒有認得的地方。"), "err"); return; }
   const here = place ?? marks[0].place;
-  const who = (room: string, place: string) => [...game.npcs.values()].filter((n) => !n.dead && game.world.placeAt(n.x, n.y)?.room === room
-    && game.world.placeAt(n.x, n.y)?.place === place).map((n) => C.npcs.get(n.id)?.name).filter(Boolean);
   const chips: Chip[] = marks.filter((l) => l.place === here).map((l) => {
-    const names = who(l.room, l.place);
-    return { label: names.length ? `${tr(l.name)}（${names.slice(0, 2).join("、")}）` : tr(l.name), onTap: () => { out(tr("（往{0}去，{1}）", tr(l.name), bearing(l.x, l.y)), "sys"); walkTo(l.x, l.y, true); showMain(); } };
+    return { label: tr(l.name), onTap: () => { out(tr("（往{0}去，{1}）", tr(l.name), bearing(l.x, l.y)), "sys"); walkTo(l.x, l.y, true); showMain(); } };
   });
   const others = new Map<string, (typeof marks)[number]>();
   for (const l of marks) if (l.place !== here && !others.has(l.place)) others.set(l.place, l);
@@ -415,7 +412,7 @@ function guideView(): void {
   }
   const d = p.character?.destiny ? C.destinies.get(p.character.destiny) : undefined;
   const hint = d?.hints.length ? d.hints[Math.floor(game.time / 30) % d.hints.length] : "";
-  out(tr("【指引】基本的生存本事你都會了：吃東西補氣、受傷敷藥、挖材料、存錢、去哪裡醒來。\n接下來隨你：拜師學武（展昭、歐陽春、虬髯客），學手藝，接各人的任務，或者沿官道去茉花村、陷空島看看。")
+  out(tr("【指引】基本的生存本事你都會了：吃東西補氣、受傷敷藥、挖材料、存錢、去哪裡醒來。\n接下來隨你：拜師學武，學手藝，接各人的任務，或者沿官道去茉花村、陷空島看看。手上沒兵器的話，不妨問問張鐵匠有沒有差事。")
     + (d && hint ? tr("\n冥冥之中，你隱約覺得：{0}（不照做也沒關係）", tr(hint)) : ""), "box");
 }
 
@@ -1128,7 +1125,7 @@ function gearChips(): void {
     if (it?.weapon) chips.push(m.wield === id ? { label: tr("✓ 收起{0}", it.name), onTap: () => { run("unwield"); gearChips(); } } : { label: tr("拿起{0}", it.name), cls: "primary", onTap: () => { run(`wield ${it.name}`); gearChips(); } });
     if (it?.armor) chips.push(m.wear === id ? { label: tr("✓ 脫下{0}", it.name), onTap: () => { run("remove"); gearChips(); } } : { label: tr("穿上{0}", it.name), cls: "primary", onTap: () => { run(`wear ${it.name}`); gearChips(); } });
   }
-  if (!chips.length) out(tr("你身上沒有兵器或護甲。鐵匠鋪有得賣。"), "sys");
+  if (!chips.length) out(tr("你身上沒有兵器或護甲。沒錢買的話，鐵匠鋪的張鐵匠常常缺人跑腿，說不定肯拿兵器當工錢。"), "sys");
   setChips([...chips, subBack(martialChips)]);
 }
 function subBack(to: () => void): Chip { return { label: tr("返回"), cls: "back", onTap: to }; }
@@ -1212,31 +1209,16 @@ function itemChips(id: string): void {
   setChips([...chips, subBack(bagChips)]);
 }
 
-/** What a master still wants of you before taking you in, in words (empty when nothing). */
-function masterLacks(n: NpcDef): string[] {
-  const ap = n.master;
-  const p = me();
-  if (!ap || !p.character) return [];
-  const lacks: string[] = [];
-  if (ap.needAttr && p.character.attrs[ap.needAttr.attr] < ap.needAttr.min) {
-    lacks.push(tr("{0}要 {1}（你 {2}）", tr(ATTRS.find((a) => a[0] === ap.needAttr!.attr)?.[1] ?? ap.needAttr.attr), ap.needAttr.min, p.character.attrs[ap.needAttr.attr]));
-  }
-  if (ap.needExp && p.martial!.exp < ap.needExp.min) lacks.push(tr("經驗要 {0}（你 {1}）", ap.needExp.min, p.martial!.exp));
-  return lacks;
-}
-/** Where to go for a master: who takes disciples here, and what each still wants of you. */
+/** A hint about masters, no more: who takes disciples and what they want is for the player to find out. */
 function mastersNote(): void {
-  const masters = C.npcs.filter((n) => !!n.master && game.npcs.has(n.id));
-  if (!masters.length) return;
-  out(tr("基本功向王教頭學；進階武功要拜師才學得到，學會了在「激發…」裝上，再「練功…」。\n可以拜的師父：\n{0}",
-    masters.map((n) => { const l = masterLacks(n); const at = game.npcs.get(n.id)!; return `  ${n.name}（${tr(game.world.placeAt(at.x, at.y)?.text?.name ?? "")}）：${l.length ? l.join("，") : tr("可以拜師")}`; }).join("\n")), "box");
+  out(tr("基本功可以向武館的王教頭學；進階武功要拜師。鎮上和附近都有高人，各有各的脾氣，收不收你要自己去問。（不知道找誰的話，問問王教頭）"), "sys");
 }
 function npcChips(n: NpcDef): void {
   const m = me().martial!;
   const keep = (line: string) => () => { run(line); npcChips(n); };
   const teach: Chip[] = [];
   const mine = m.master === n.id;
-  if (n.master && !m.master) { const l = masterLacks(n); teach.push({ label: l.length ? tr("拜師（{0}）", l[0]) : tr("拜師"), cls: l.length ? undefined : "primary", onTap: keep(`apprentice ${n.name}`) }); }
+  if (n.master && !m.master) teach.push({ label: tr("拜師"), cls: "primary", onTap: keep(`apprentice ${n.name}`) });
   if (mine || n.teachesAnyone || n.teaches?.length) {
     for (const id of Object.keys(n.skills ?? {})) {
       if (mine || (n.teachesAnyone && isBasic(id)) || n.teaches?.includes(id)) teach.push({ label: tr("學{0}", skillName(id)), onTap: keep(`learn ${n.name} ${id} 10`) });

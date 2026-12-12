@@ -221,11 +221,12 @@ learnt, 挖… beside something to dig outside town, ↻ again, then 看 武功�
 加力…, 運氣, 絕招…, 逃命線…, 停); 背包… lists what you carry (拿著 / 穿著 marked), and each item opens its own chips (吃/敷,
 喝, 裝水, 拿在手上/收起, 穿上/脫下, 讀, 放在地上…, 拿出/放進 bags, 給…, 賣給, 放下, 保留, 鑑定) (owner 2026-12-11: items,
 equipment and martial settings never only by typing). Getting about by taps (owner's playtest 2026-12-13, birth → a 武功 learnt and a weapon wielded): 去… lists the
-named spots of the nearest place (`PlaceLayout.landmarks`: rooms of few cells, with who stands there) and other places
+named spots of the nearest place (`PlaceLayout.landmarks`: rooms of few cells; who stands where is not shown) and other places
 (their own lists), and walks there; 帶路→X walks to the guide's target (`guideTarget`: the quest's kill / visit target
 while unfinished, else the giver; else the next guide giver), and 指引 says which way and how far (`bearing`). Walking by
-itself prints one line of room names (小巷 → 武館) and the full room on arrival. 武功… shows, before any 拜師, the masters
-and what each still wants (`masterLacks`, also on the 拜師 chip), and 裝備… for weapons and armour. ↻ shows the label of
+itself prints one line of room names (小巷 → 武館) and the full room on arrival. Hints, not answers (owner 2026-12-13: finding things out is part of
+the game): before any 拜師, 武功… only says masters exist and to ask 王教頭, never who or what they want; an empty
+裝備… and the end of 指引 point to 張鐵匠's errands (送鐵 pays a 鐵劍) rather than money. 裝備… holds weapons and armour. ↻ shows the label of
 the chip that ran the line. The ▾ button tucks the
 typing bar away (`blockverse.typing`), giving the map 7 rows of bigger squares; a ⌨ 打字 chip brings it back.
 說明 is paged (`data/help.ts`, HELP_TOPICS: 入門 角色 武功 戰鬥 物品 買賣 任務 技藝 聊天 幫派 建造 多人 設定): `help` lists pages

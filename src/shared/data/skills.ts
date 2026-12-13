@@ -217,6 +217,17 @@ export const SKILLS: SkillDef[] = [
     ],
     parry: ["$n的$w一攔一挑，把這招化解了。"],
   },
+  // 《東遊記》: 呂洞賓 (修士 only)
+  {
+    id: "chunyangjian", name: "純陽劍法", basic: ["sword", "parry"], weapon: "sword", cultivator: true,
+    performs: [{ name: "飛劍斬黃龍", minLevel: 50, neili: 90, hits: 2, hit: 25, dmg: 35, text: "$N背後$w鏗然出鞘，化作一道青光，一招「飛劍斬黃龍」，盤旋著斬向$n！" }],
+    moves: [
+      { text: "$N$w輕揮，劍氣如一縷清風，拂向$n的$l。", hit: 20 },
+      { text: "$N朗吟道：「三醉岳陽人不識，朗吟飛過洞庭湖。」$w隨聲刺向$n的$l。", dmg: 20 },
+      { text: "$N身形飄逸，$w一招「純陽正氣」，堂堂正正點向$n的$l。", hit: 15, dmg: 15 },
+    ],
+    parry: ["$n的$w一圈，劍光如水，把來勢化去了。"],
+  },
   // 《聊齋志異·聶小倩》: 燕赤霞's sword, from the leather 劍囊
   {
     id: "yanshijian", name: "燕氏劍訣", basic: ["sword", "parry"], weapon: "sword",

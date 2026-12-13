@@ -194,7 +194,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 ## Content growth (owner 2026-12-13: add 武功, character stories, 迷題 and 門派 a little at a time)
 - Tools for stories and puzzles (all records): an ask topic written `"~…"` is answered but never offered (`npcTopics`), so
   one person's story leads you to ask another; `QuestDef.askTopic` hides a quest until its giver is asked that word (plain
-  任務 never gives it, and no 接任務 chip shows); goal `secret` (`room`, `night`, `shichen`, `weather`, `wear`, `wield`, `carry`, `minSkill`, `noArmy`, `guise`, `words`, `waits`: heartbeats of silence in
+  任務 never gives it, and no 接任務 chip shows); goal `secret` (`room`, `night`, `shichen`, `weather`, `wear`, `wield`, `carry`, `minSkill`, `noArmy`, `guise`, `clean`, `words`, `waits`: heartbeats of silence in
   the room, a word or leaving starts over (`active.waited`); checked on
   entering, each heartbeat and on say / emote by `Game.secretCheck`; the quest log shows only `hint`, `text` is the scene
   when it comes true); `NpcDef.teachAfter` (a 奇遇: skills taught once its story is done, no 拜師); `ReactionDef.item` hands the player
@@ -271,8 +271,13 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   (search under the 白楊, bury: 葬/埋) → 燕赤霞 teaches 燕氏劍訣 (絕招 劍囊白光); night 夜叉. 太原王生宅 (〈畫皮〉): 道士 ~邪氣 →
   peek through the window at night → kill the 佳人 for the 人皮 → 桃木劍. 白虎嶺 (《西遊記》 第二十七回): 土地 ~白骨 → kill
   the 村姑 (白骨夫人, respawns fast) three times.
-- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 封神 (more 法寶), 西遊 (女兒國), the 外傳
-  (四遊記 八仙), more 聊齋 (勞山道士, 嬰寧), 三言二拍.
+- Done (world generation 23): 東海之濱 (《東遊記》): 呂洞賓's 八仙過海 = reach the 蓬萊仙島 by any means of your own (swim,
+  開水犀, …; no boat), then 鐵拐李的葫蘆 (法寶 heal), 呂洞賓 teaches 純陽劍法 (修士); 張果老's 紙驢 carries you back. 漢鍾離 ~十試
+  (minExp 30000): sit silent on the 蓬萊閣 with clean hands (secret `clean`: no `Martial.taint`) → a 修士 (another bridge).
+  勞山 (〈勞山道士〉): 砍柴 (ten 木頭) → 剪紙為月 (night, silent) → 穿牆術: say/emote 低頭+衝 in the 道觀 with clean hands
+  (moveTo the walled 後院; 道童 lets you out) → 道袍.
+- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 封神 (more 法寶), 西遊 (女兒國), more 聊齋 (嬰寧),
+  三言二拍, 南遊記 / 北遊記.
 
 ## Architecture rules
 - `src/shared/` holds ALL game rules, world generation, room text and command parsing. Pure TypeScript:
@@ -312,7 +317,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `PlaceLayout` (seed + gen): fixed places, then scattered ones (no overlaps), then a road (ROAD_STYLE: 官道,
   bridges over water) from the starting town's nearest gate to each scattered place's `entrance`. Use
   `world.placeAt` / `world.places.findRoom|findTile|spawnSpot|respawnSpot|gateSpot`. 青石鎮 has gen-2 and gen-3
-  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山; gen 17 adds 應天府; gen 18 adds 清平縣 and 祝家莊; gen 19 adds 東京校場 and 西城; gen 20 adds 赤壁; gen 21 adds 高老莊 and 火焰山; gen 22 adds 蘭若寺, 太原王生宅 and 白虎嶺. Balance rule: race bonuses sum to the same
+  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山; gen 17 adds 應天府; gen 18 adds 清平縣 and 祝家莊; gen 19 adds 東京校場 and 西城; gen 20 adds 赤壁; gen 21 adds 高老莊 and 火焰山; gen 22 adds 蘭若寺, 太原王生宅 and 白虎嶺; gen 23 adds 東海之濱 (蓬萊 an island) and 勞山. Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.

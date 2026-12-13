@@ -1121,3 +1121,60 @@ PLACES.push({
     bh_path: { name: "上嶺山道", desc: "上白虎嶺的山道，曲曲折折。" },
   },
 });
+
+// ---------- world generation 23: 東海 蓬萊 (《東遊記》 八仙過海) and 勞山 (《聊齋志異·勞山道士》) ----------
+PLACES.push({
+  id: "donghai", name: "東海之濱", kind: "scene", since: 23,
+  origin: { x: 110, y: 40 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 40, maxDist: 80 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "~~~PPP~~~",
+    "~~~~~~~~~",
+    "~~~~~~~~~",
+    "~~~~~~~~~",
+    "bbbbGbbbb",
+    "gggg:gggg",
+    "gggg:gggg",
+  ],
+  legend: {
+    "~": { tile: "water", room: "dh_sea" }, P: { tile: "grass", room: "dh_penglai" }, b: { tile: "sand", room: "dh_beach" },
+    G: { tile: "hall", room: "dh_ge" }, g: { tile: "grass", room: "dh_shore" }, ":": { tile: "road", room: "dh_road" },
+  },
+  rooms: {
+    dh_sea: { name: "東海", desc: "茫茫東海，白浪滔天，一眼望不到邊。遠遠的海上，隱隱有一座仙山，雲霧繚繞。" },
+    dh_penglai: { name: "蓬萊仙島", desc: "海上的蓬萊仙島，瑤草琪花，白鶴成群。島上的仙人都說：凡人渡不過這片海，渡得過的，就不是凡人了。" },
+    dh_beach: { name: "海灘", desc: "東海邊的沙灘，浪頭一陣陣打上來。" },
+    dh_ge: { name: "蓬萊閣", desc: "海邊一座高閣，閣上幾位仙人正在飲酒。憑欄東望，海天一色。" },
+    dh_shore: { name: "海岸", desc: "東海之濱的海岸，海風帶著鹹味。" },
+    dh_road: { name: "海邊大路", desc: "往東海去的大路。" },
+  },
+});
+
+PLACES.push({
+  id: "laoshan", name: "勞山", kind: "scene", since: 23,
+  origin: { x: -110, y: 40 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 32, maxDist: 70 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "^^^^^^^",
+    "^#Y##t^",
+    "^##K.t^",
+    "^^^:^^^",
+    "tt.:.tt",
+    "tt.:.tt",
+    "ttt:ttt",
+  ],
+  legend: {
+    "^": { tile: "stone", room: "ls2_rock" }, "#": { tile: "house", room: "ls2_wall" }, Y: { tile: "floor", room: "ls2_back" },
+    K: { tile: "hall", room: "ls2_guan" }, ".": { tile: "grass", room: "ls2_yard" }, t: { tile: "tree", room: "ls2_forest" },
+    ":": { tile: "road", room: "ls2_path" },
+  },
+  rooms: {
+    ls2_rock: { name: "勞山", desc: "勞山的峭壁，雲霧在石間流動。" },
+    ls2_wall: { name: "觀牆", desc: "道觀的院牆，青磚厚實。" },
+    ls2_back: { name: "後院", desc: "道觀的後院，四面圍牆，一株老松，石桌上放著一隻酒壺。" },
+    ls2_guan: { name: "道觀", desc: "勞山上的一座道觀，觀中一位老道士，素髮垂領，而神觀爽邁，坐在蒲團上。" },
+    ls2_yard: { name: "觀前", desc: "道觀前的空地，堆著一捆捆砍好的柴。" },
+    ls2_forest: { name: "山林", desc: "勞山的松林。" },
+    ls2_path: { name: "上山石徑", desc: "上勞山的石徑，越走越陡。" },
+  },
+});

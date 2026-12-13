@@ -2603,3 +2603,46 @@ test("聊齋 and 白虎嶺 (generation 22): refuse the 羅剎 gold and bury 小�
   cur(m).progress = 3;
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
 });
+
+test("東海 and 勞山 (generation 23): cross to 蓬萊 by your own means; 漢鍾離's 十試 needs clean hands; the 勞山 wall", () => {
+  const g = new Game("baxian", 23);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const room = (id) => { const r = g.world.places.findRoom(id); p.x = r.x; p.y = r.y; };
+  to("lvdongbin");
+  g.apply({ type: "quest", player: "p", target: "呂洞賓" });
+  const ge = g.world.places.findRoom("dh_ge"); p.x = ge.x; p.y = ge.y;
+  assert.equal(g.apply({ type: "move", player: "p", dir: "n" }).ok, false, "no swimming yet");
+  m.skills.shuixing = { lv: 40, pts: 0 }; m.qi.cur = m.qi.max = 500;
+  for (let i = 0; i < 4; i++) assert.equal(g.apply({ type: "move", player: "p", dir: "n" }).ok, true);
+  assert.equal(g.world.placeAt(p.x, p.y).room, "dh_penglai");
+  assert.equal(cur(m).progress, 1);
+  to("zhangguolao"); g.apply({ type: "ferry", player: "p", target: "張果老" });
+  to("lvdongbin"); g.apply({ type: "report", player: "p" });
+  assert.equal(p.inventory.hulu, 1);
+  // 十試: a single bribe on record and the 蓬萊閣 sits in vain
+  m.exp = 50_000; m.taint = 1;
+  to("zhongliquan"); g.apply({ type: "ask", player: "p", target: "漢鍾離", topic: "十試" });
+  for (let i = 0; i < 50; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal(cur(m).progress, 0, "greed shows");
+  m.taint = 0;
+  for (let i = 0; i < 50; i++) g.apply({ type: "tick", player: "p" });
+  g.apply({ type: "report", player: "p" });
+  assert.equal(m.cultivator, true, "a 修士 now");
+  // 勞山
+  to("laoshandaoshi");
+  g.apply({ type: "quest", player: "p", target: "勞山道士" });
+  p.inventory.wood = 10;
+  g.apply({ type: "report", player: "p" });
+  g.apply({ type: "quest", player: "p", target: "勞山道士" });
+  while (!clockAt(g.time).night) g.time++;
+  for (let i = 0; i < 24; i++) g.apply({ type: "tick", player: "p" });
+  g.apply({ type: "report", player: "p" });
+  g.apply({ type: "quest", player: "p", target: "勞山道士" });
+  g.apply({ type: "emote", player: "p", text: "低頭往牆裡一衝" });
+  assert.equal(g.world.placeAt(p.x, p.y).room, "ls2_back");
+  to("laoshandaotong"); g.apply({ type: "ferry", player: "p", target: "道童" });
+  to("laoshandaoshi"); g.apply({ type: "report", player: "p" });
+  assert.equal(p.inventory.daopao, 1);
+});

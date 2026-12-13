@@ -739,4 +739,44 @@ export const QUESTS: QuestDef[] = [
     goal: { kill: { npc: "baigujing", count: 3 } },
     reward: { exp: 2_000, pot: 800, money: 2_000 },
   },
+  // ---------- 東海之濱 (world generation 23; 《東遊記》) ----------
+  {
+    id: "dh-guohai", name: "八仙過海", giver: "lvdongbin",
+    intro: "呂洞賓笑道：「八仙過海，各顯神通！不許坐船，你自己想辦法渡過東海，到蓬萊仙島上去。」",
+    done: "呂洞賓撫掌大笑：「好！不靠船、不靠人，自己渡了東海，這才叫各顯神通！」鐵拐李把一個小葫蘆拋給你。",
+    goal: { visit: { room: "dh_penglai", name: "蓬萊仙島" } },
+    reward: { exp: 3_000, pot: 1_000, item: { id: "hulu", count: 1 } },
+  },
+  {
+    id: "dh-shishi", name: "十試", giver: "zhongliquan", askTopic: "十試|度化|成仙|修道", minExp: 30_000,
+    intro: "漢鍾離指了指閣上的蒲團：「坐下。不許說話，不許走開。」",
+    done: "漢鍾離收起扇子，鄭重地點了點頭：「心無貪念，身無俗累。你這塊料，可以修道了。」他在你頂上拍了一掌，你只覺一股清氣直透四肢百骸。",
+    goal: { secret: { room: "dh_ge", clean: true, waits: 48, hint: "在蓬萊閣上靜坐，心中不能有一絲貪念",
+      text: "你在閣上坐了很久。海風吹來，彷彿有人在耳邊說：「地下埋著黃金，去挖吧。」又有人說：「家裡出事了，快回去。」你都不動心，一句話也不說。" } },
+    reward: { exp: 2_000, pot: 800, cultivator: true },
+  },
+  // ---------- 勞山 (world generation 23; 《聊齋志異·勞山道士》) ----------
+  {
+    id: "ls2-kanchai", name: "砍柴", giver: "laoshandaoshi",
+    intro: "老道士遞給你一把斧頭：「先去砍十擔柴來。」",
+    done: "老道士看了看你手上的繭：「嗯，倒還吃得苦。」",
+    goal: { bring: { item: "wood", count: 10 } },
+    reward: { exp: 200, pot: 100 },
+  },
+  {
+    id: "ls2-jianyue", name: "剪紙為月", giver: "laoshandaoshi", needs: "ls2-kanchai",
+    intro: "老道士道：「今夜有客來飲酒，你夜裡在觀中伺候，不許多嘴。」",
+    done: "老道士淡淡道：「看見了？這不過是小術。」",
+    goal: { secret: { room: "ls2_guan", night: true, waits: 24, hint: "夜裡在觀中靜靜伺候師父和客人飲酒",
+      text: "兩位客人來了，與師父共酌。天色已暗，師父剪紙如鏡，黏在牆上，俄頃月明輝室，光鑑毫芒。客人拿一壺酒分給眾弟子，大家輪流倒，一壺酒竟然倒之不盡。又有客人把一根筷子擲向月中，只見一個美人從月光裡走出來，翩翩起舞……一會兒，三人移席進了月宮，月光漸暗，眾人點燭，只見師父獨坐，桌上的肴核還在，牆上的月亮，不過是一張圓紙。" } },
+    reward: { exp: 500, pot: 200 },
+  },
+  {
+    id: "ls2-chuanqiang", name: "穿牆術", giver: "laoshandaoshi", needs: "ls2-jianyue",
+    intro: "老道士道：「你要學穿牆，我就傳你口訣。後院四面是牆，你就在觀裡對著那面牆試試。記住：歸宜潔持，否則不驗。」",
+    done: "老道士捋著鬍子：「穿過去了？好。下山之後，莫在人前賣弄，否則……」他沒有說下去，送了你一件道袍。",
+    goal: { secret: { room: "ls2_guan", clean: true, words: ["俛首+入", "低頭+入", "低頭+衝"], moveTo: "ls2_back", hint: "照師父的口訣，低頭往牆裡一衝，不要遲疑（心要乾淨）",
+      text: "你低下頭，往牆上一衝——並沒有撞到什麼，回頭一看，人已經在後院裡了！" } },
+    reward: { exp: 800, pot: 300, item: { id: "daopao", count: 1 } },
+  },
 ];

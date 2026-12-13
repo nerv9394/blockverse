@@ -110,4 +110,7 @@ export const ITEMS: ItemDef[] = [
   { id: "luochagu", name: "羅剎鬼骨", places: null, price: 0 },
   { id: "taomujian", name: "桃木劍", places: null, price: 500, weapon: { kind: "sword", damage: 18 } },
   { id: "huapi", name: "人皮", places: null, price: 0 },
+  // 東海 / 勞山 (world generation 23)
+  { id: "hulu", name: "鐵拐李的葫蘆", places: null, price: 0, charm: { neili: 60, heal: 120, keep: true } },
+  { id: "daopao", name: "道袍", places: null, price: 400, armor: 3 },
 ];

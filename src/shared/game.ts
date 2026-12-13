@@ -1323,6 +1323,7 @@ export class Game {
     if (g.minSkill && (m.skills[g.minSkill.id]?.lv ?? 0) < g.minSkill.level) return;
     if (g.noArmy && m.army?.men) return;
     if (g.guise && !m.guise) return;
+    if (g.clean && m.taint) return;
     // a word "A+B" needs every part said (in one line)
     if (g.words && !(words && g.words.some((w) => w.split("+").every((part) => words.includes(part))))) return;
     if (g.waits) {

@@ -22,6 +22,13 @@ RECIPES.push(
   { id: "jiedu",   inputs: { caoyao: 4 },          output: { item: "jiedu",   count: 1 }, skill: "pharmacy", level: 8 },
   { id: "jiazi",   inputs: { iron: 1, planks: 1 }, output: { item: "jiazi",   count: 1 }, skill: "jiguan", level: 3 },
 );
+// 符籙 (修士 only): charms drawn with cinnabar on yellow paper
+RECIPES.push(
+  { id: "huichunfu", inputs: { huangzhi: 1, zhusha: 1 }, output: { item: "huichunfu", count: 1 }, skill: "talisman", level: 1 },
+  { id: "hushenfu", inputs: { huangzhi: 1, zhusha: 1 }, output: { item: "hushenfu", count: 1 }, skill: "talisman", level: 5 },
+  { id: "dingshenfu", inputs: { huangzhi: 1, zhusha: 2 }, output: { item: "dingshenfu", count: 1 }, skill: "talisman", level: 10 },
+  { id: "huoyanfu", inputs: { huangzhi: 1, zhusha: 2 }, output: { item: "huoyanfu", count: 1 }, skill: "talisman", level: 15 },
+);
 // 煉丹 (修士 only): the pills that open 築基 and 金丹
 RECIPES.push(
   { id: "zhujidan", inputs: { lingzhi: 2, caoyao: 4 }, output: { item: "zhujidan", count: 1 }, skill: "alchemy", level: 10 },

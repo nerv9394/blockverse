@@ -122,6 +122,7 @@ export type Action =
   | { type: "clan"; player: string; op: "create" | "invite" | "join" | "leave" | "say"; name?: string }
   | { type: "nick"; player: string; nick: string }
   | { type: "breakthrough"; player: string }
+  | { type: "use"; player: string; item: string }
   | { type: "keep"; player: string; item: string; on: boolean }
   | { type: "abandon"; player: string; skill: string; confirm?: string }
   | { type: "praise"; player: string; target: string };
@@ -1082,6 +1083,7 @@ export class Game {
       if (!f) continue;
       if (f.m.stun && --f.m.stun <= 0) delete f.m.stun;
       if (f.m.pfCool && --f.m.pfCool <= 0) delete f.m.pfCool;
+      if (f.m.ward && --f.m.ward <= 0) { delete f.m.ward; if (f.player) this.emit({ to: f.id, text: tr("身上的護身符化成了灰。") }); }
       if (f.m.berserk && --f.m.berserk <= 0) { delete f.m.berserk; if (f.player) this.emit({ to: f.id, text: tr("你冷靜了下來。") }); }
       if (f.m.hidden && --f.m.hidden <= 0) delete f.m.hidden;
       conditionTick(this, f);

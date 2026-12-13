@@ -51,6 +51,8 @@ export interface Martial {
   conditions?: Record<string, number>;
   /** Ticks left unable to strike (stunned by a 絕招). */
   stun?: number;
+  /** Ticks left under a 護身符: blows taken are halved. */
+  ward?: number;
   /** Ticks left of 拚命 (berserk): hits harder, guards worse. */
   berserk?: number;
   /** Ticks left unnoticed after sneaking (aggressive beasts leave you be). */

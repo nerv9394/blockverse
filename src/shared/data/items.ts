@@ -47,6 +47,13 @@ export const ITEMS: ItemDef[] = [
   { id: "yaopai",   name: "腰牌",   places: null, price: 10 },
   // 修士 (劍仙篇): pills for 突破, made with 煉丹
   { id: "zhujidan", name: "築基丹", places: null, price: 5000 },
+  // 符籙: paper and cinnabar, and the charms 修士 draw with them (用 / use)
+  { id: "huangzhi", name: "黃紙", places: null, price: 5 },
+  { id: "zhusha",   name: "硃砂", places: null, price: 30 },
+  { id: "dingshenfu", name: "定身符", places: null, price: 300, charm: { neili: 40, stun: 3 } },
+  { id: "huoyanfu",   name: "火焰符", places: null, price: 300, charm: { neili: 50, dmg: 80 } },
+  { id: "hushenfu",   name: "護身符", places: null, price: 300, charm: { neili: 30, ward: 15 } },
+  { id: "huichunfu",  name: "回春符", places: null, price: 200, charm: { neili: 30, heal: 120 } },
   { id: "ningyuandan", name: "凝元丹", places: null, price: 20000 },
   { id: "jiashu",   name: "家書",   places: null, price: 0 },
   { id: "qingcizhen", name: "青瓷枕", places: null, price: 0 },

@@ -1825,3 +1825,28 @@ test("黃粱一夢 (《枕中記》): 呂翁 lends the 青瓷枕; sleeping on it
   m.jing.cur = m.jing.max = 1000; m.exp = 5000; m.pot = 100;
   assert.equal(g.apply({ type: "learn", player: "p", target: "呂翁", skill: "qingxinjue", times: 1 }).ok, true);
 });
+
+test("符籙: a 修士 draws charms with paper and cinnabar; 定身符 holds the foe, 護身符 halves blows; a mortal cannot use them", async () => {
+  const g = new Game("fulu", 6);
+  const p = hero(g);
+  const m = p.martial;
+  p.inventory.dingshenfu = 1; p.inventory.hushenfu = 1;
+  m.neili = m.maxNeili = 200;
+  assert.equal(g.apply({ type: "use", player: "p", item: "hushenfu" }).ok, false, "a mortal");
+  m.cultivator = true; m.realm = 0;
+  assert.equal(g.apply({ type: "use", player: "p", item: "dingshenfu" }).ok, false, "needs a foe");
+  assert.equal(g.apply({ type: "use", player: "p", item: "hushenfu" }).ok, true);
+  assert.ok(m.ward > 0);
+  assert.equal(m.neili, 170);
+  p.x = -5; p.y = 2; // 武館
+  g.apply({ type: "fight", player: "p", target: "王教頭" });
+  assert.equal(g.apply({ type: "use", player: "p", item: "dingshenfu" }).ok, true);
+  assert.ok(g.npcs.get("wangjiaotou").m.stun >= 3, "held fast");
+  assert.equal(p.inventory.dingshenfu, undefined, "used up");
+  // drawing one: 符籙 from paper and cinnabar
+  g.apply({ type: "halt", player: "p" });
+  p.inventory.huangzhi = 1; p.inventory.zhusha = 1;
+  m.skills.talisman = { lv: 5, pts: 0 };
+  { const cr = g.apply({ type: "craft", player: "p", recipe: "huichunfu" }); assert.equal(cr.ok, true, cr.message); }
+  assert.equal(p.inventory.huichunfu, 1);
+});

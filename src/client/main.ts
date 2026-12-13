@@ -285,6 +285,7 @@ function identify(id: string): void {
   if (it.container) lines.push(tr("  可以裝 {0} 件東西", it.container));
   if (it.liquid) lines.push(tr("  可以裝 {0} 口水或者酒", it.liquid));
   if (it.key) lines.push(tr("  可以開鎖和鎖門"));
+  if (it.charm) lines.push(tr("  符：修士用 {0} 真元催動{1}", it.charm.neili, [it.charm.stun && tr("，定住敵人 {0} 招", it.charm.stun), it.charm.dmg && tr("，燒傷敵人 {0} 氣", it.charm.dmg), it.charm.heal && tr("，回 {0} 氣", it.charm.heal), it.charm.ward && tr("，{0} 招內受傷減半", it.charm.ward)].filter(Boolean).join("")));
   if (it.wading) lines.push(tr("  戴在身上，水會向兩邊分開，可以在水上走"));
   if (it.steady) lines.push(tr("  佩在身上，不會迷路（喝醉了也不會走錯）"));
   if (it.places) lines.push(tr("  可以放在地上建造（{0}）", C.tiles.get(it.places)?.name ?? it.places));
@@ -1115,6 +1116,11 @@ function mainChips(): Chip[] {
     for (const pf of performsOf(m)) {
       if ((m.skills[pf.skill]?.lv ?? 0) >= pf.p.minLevel) now.push({ label: pf.p.name, cls: "fight", onTap: () => run(`perform ${pf.p.name}`) });
     }
+    // a 修士's charms, one chip each
+    if (m.cultivator) for (const id of Object.keys(p.inventory)) {
+      const it = C.items.get(id);
+      if (it?.charm && p.inventory[id] > 0 && m.neili >= it.charm.neili) now.push({ label: tr("{0}×{1}", it.name, p.inventory[id]), cls: "fight", onTap: () => run(`use ${it.name}`) });
+    }
   }
   if (m.busy) now.push({ label: tr("停止"), cls: "fight", onTap: () => run("halt") });
   for (const n of game.npcsAt(p.x, p.y)) now.push({ label: n.def.name, cls: "person", onTap: () => npcChips(n.def) });
@@ -1254,6 +1260,7 @@ function itemChips(id: string): void {
   const keep = (line: string) => () => { run(line); itemChips(id); };
   const chips: Chip[] = [];
   if (it.food) chips.push({ label: it.food.heal ? tr("敷") : tr("吃"), cls: "primary", onTap: keep(`eat ${name}`) });
+  if (it.charm) chips.push({ label: tr("用"), cls: "primary", onTap: keep(`use ${name}`) });
   if (it.liquid) {
     if (p.liquids?.[id]?.sips) chips.push({ label: tr("喝"), cls: "primary", onTap: keep(`eat ${name}`) });
     chips.push({ label: tr("裝水／裝酒"), onTap: keep(`fill ${name}`) });

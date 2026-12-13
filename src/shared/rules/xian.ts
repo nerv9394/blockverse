@@ -12,6 +12,7 @@ export const TRIBULATION_HIT = 18;
 
 export function xianRules(g: Game, p: Player, a: Action): Result | undefined {
   const m = p.martial!;
+  if (a.type === "use") return useCharm(g, p, a.item);
   if (a.type !== "breakthrough") return undefined;
   if (!m.cultivator) return { ok: false, message: tr("你是凡人，沒有境界可以突破。") };
   if (m.fight) return { ok: false, message: tr("正在打鬥，怎麼突破！") };
@@ -37,6 +38,29 @@ export function xianRules(g: Game, p: Player, a: Action): Result | undefined {
   m.neili = 0;
   rise(g, p, now + 1);
   return { ok: true, message: tr("你運轉真元，衝開關隘，一舉突破到{0}！精、氣、神都長了 {1}。", tr(next.name), next.bonus) };
+}
+
+/** 符: burn one with 真元. */
+function useCharm(g: Game, p: Player, id: string): Result {
+  const m = p.martial!;
+  const it = C.items.get(id);
+  if (!it || !p.inventory[id]) return { ok: false, message: tr("你身上沒有這樣東西。") };
+  const c = it.charm;
+  if (!c) return { ok: false, message: tr("{0}不是能這樣用的東西。", it.name) };
+  if (!m.cultivator) return { ok: false, message: tr("你拿著{0}比畫了半天，它一點反應也沒有：凡人催動不了符籙。", it.name) };
+  if (m.neili < c.neili) return { ok: false, message: tr("你的真元不夠，催動不了{0}。", it.name) };
+  const foe = m.fight ? g.fighter(m.fight.target) : undefined;
+  if ((c.stun || c.dmg) && !foe) return { ok: false, message: tr("{0}要對著敵人用。", it.name) };
+  m.neili -= c.neili;
+  p.inventory[id] -= 1;
+  if (!p.inventory[id]) delete p.inventory[id];
+  const said: string[] = [tr("你捏著{0}唸了幾句咒語，往前一拋，符紙無火自燃！", it.name)];
+  if (foe && c.stun) { foe.m.stun = Math.max(foe.m.stun ?? 0, c.stun); said.push(tr("{0}全身一僵，動彈不得！", foe.name)); }
+  if (foe && c.dmg) { foe.m.qi.cur -= c.dmg; foe.m.qi.eff = Math.max(0, foe.m.qi.eff - Math.floor(c.dmg / 3)); said.push(tr("一道火光打在{0}身上，燒得他慘叫一聲（氣 -{1}）！", foe.name, c.dmg)); }
+  if (c.heal) { m.qi.cur = Math.min(m.qi.eff, m.qi.cur + c.heal); said.push(tr("一股暖流流遍全身（氣 +{0}）。", c.heal)); }
+  if (c.ward) { m.ward = Math.max(m.ward ?? 0, c.ward); said.push(tr("一層淡淡的金光罩住了你。")); }
+  g.room(p, tr("{0}拋出一張{1}，符紙在半空中燒了起來！", p.name, it.name));
+  return { ok: true, message: said.join("\n") };
 }
 
 /** Reach realm `to`: 精氣神 grow by its bonus and are filled. */

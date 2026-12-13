@@ -124,7 +124,7 @@ export const NPCS: NpcDef[] = [
     skills: { literate: 60, shufa: 50 },
     teachesAnyone: true,
     teaches: ["shufa"],
-    sells: ["quanjing", "jianpu", "neijing", "yishu"],
+    sells: ["quanjing", "jianpu", "neijing", "yishu", "huangzhi"],
   },
   {
     id: "zhanzhao", name: "展昭", title: "南俠", ids: ["zhan zhao", "zhanzhao", "zhan"], gender: "male", tags: ["俠客", "師父"],
@@ -707,7 +707,7 @@ export const NPCS: NpcDef[] = [
     skills: { medicine: 120, literate: 80, zhenjiu: 100, pharmacy: 100 },
     teachesAnyone: true,
     teaches: ["zhenjiu", "pharmacy"],
-    sells: ["jinchuang", "jiedu", "xingjiu", "yishu"],
+    sells: ["jinchuang", "jiedu", "xingjiu", "yishu", "zhusha"],
     buys: true,
   },
   {

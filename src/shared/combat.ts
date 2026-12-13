@@ -124,6 +124,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
     }
   }
   dmg = Math.max(1, dmg - d.armor);
+  if (d.m.ward) dmg = Math.max(1, Math.floor(dmg / 2)); // a 護身符
   d.m.qi.cur -= dmg;
   d.m.qi.eff = Math.max(0, d.m.qi.eff - Math.floor(dmg / (a.weapon ? 3 : 5)));
   if (d.m.qi.cur > d.m.qi.eff) d.m.qi.cur = d.m.qi.eff;

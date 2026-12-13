@@ -1246,7 +1246,8 @@ export class Game {
     if (!q) return undefined;
     const mine = held.find((x) => x.id === q.id);
     if (mine) return { ok: true, message: tr("{0}\n（任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, mine.progress, m)) };
-    if (held.length >= QUEST_MAX || m.exp < (q.minExp ?? 0)) return undefined;
+    if (held.length >= QUEST_MAX) return { ok: true, message: tr("{0}\n（{1}似乎有事相託，可是你手上的任務太多了，先做完或放棄幾件吧。）", say(n, n.ask?.[Object.keys(n.ask ?? {}).find((k) => k.replace(/^~/, "").split("|").includes(topic.trim())) ?? ""] ?? ""), n.name).trim() };
+    if (m.exp < (q.minExp ?? 0)) return undefined;
     this.takeQuest(p, q);
     this.secretCheck(p);
     return { ok: true, message: tr("{0}\n（接了任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, 0, m)) };

@@ -218,28 +218,42 @@ function showRoom(): void {
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-function look(target: string): void {
+/** Offers 說出來 / 做出來 chips for a line of Chinese that is not a command; false when it is not such a line. */
+function offerSayDo(input: string): boolean {
+  const t = input.trim();
+  if ([...t].length > 40 || /^[\x00-\x7f]+$/.test(t)) return false;
+  setChips([
+    { label: tr("說出來：「{0}」", [...t].slice(0, 8).join("")), cls: "primary", onTap: () => run(`say ${t}`) },
+    { label: tr("做出來：{0}", [...t].slice(0, 8).join("")), onTap: () => run(`emote ${t}`) },
+    back,
+  ]);
+  return true;
+}
+
+/** Looks at something; false when there is nothing of that name here. */
+function look(target: string): boolean {
   const p = me();
   const t = target.trim();
-  if (t === "me" || t === "自己" || t === p.character?.name) { out(describeCharacter(p.character!)); return; }
+  if (t === "me" || t === "自己" || t === p.character?.name) { out(describeCharacter(p.character!)); return true; }
   for (const other of game.players.values()) {
-    if (other.character?.name === t && !other.gone && other.x === p.x && other.y === p.y) { out(describeCharacter(other.character)); return; }
+    if (other.character?.name === t && !other.gone && other.x === p.x && other.y === p.y) { out(describeCharacter(other.character)); return true; }
   }
   const npc = game.findNpc(p, t);
   if (npc) {
     const f = game.fighter(npc.s.id);
     out(tr("{0}\n{1}{2}", npcLabel(npc.def), npc.def.desc, f ? tr("\n看起來{0}。", f.m.faint ? tr("暈過去了") : healthWord(f.m.qi)) : ""));
-    return;
+    return true;
   }
   const scene = game.scenes.get(key(p.x, p.y));
-  if (scene && t in scene.details) { out(scene.details[t]); return; }
+  if (scene && t in scene.details) { out(scene.details[t]); return true; }
   const d = Object.entries(DIRS).find(([id, dir]) => t === id || t === dir.en || t === dir.zh);
   if (d) {
     const tile = C.tiles.get(game.world.get(p.x + d[1].dx, p.y + d[1].dy));
     out(tr("{0}邊是{1}。", tr(d[1].zh), tile?.name ?? tr("一片模糊")));
-    return;
+    return true;
   }
   out(tr("你要看什麼？"), "err");
+  return false;
 }
 
 function inventory(): void {
@@ -989,7 +1003,11 @@ function run(input: string, fromAi = false, again = false): void {
     case "leave": leaveRoom(); break;
     case "who": who(); break;
     case "export": bringCharacter(); break;
-    case "look": if (c.target) look(c.target); else showRoom(); break;
+    case "look":
+      // 看準消息, 看清楚燈草… : a line that only starts like 看 may be meant to be done or said
+      if (!c.target) showRoom();
+      else if (!look(c.target) && offerSayDo(input)) stayChips = true;
+      break;
     case "inventory": inventory(); break;
     case "score": score(); break;
     case "hp": hp(); break;
@@ -1031,15 +1049,7 @@ function run(input: string, fromAi = false, again = false): void {
     case "error":
       out(c.message, "err");
       // words that are not a command may be meant to be said or done (a riddle's answer, knocking on a tree…)
-      if (!fromAi && !leadVerb(input) && [...input.trim()].length <= 40 && !/^[\x00-\x7f]+$/.test(input.trim())) {
-        const t = input.trim();
-        setChips([
-          { label: tr("說出來：「{0}」", [...t].slice(0, 8).join("")), cls: "primary", onTap: () => run(`say ${t}`) },
-          { label: tr("做出來：{0}", [...t].slice(0, 8).join("")), onTap: () => run(`emote ${t}`) },
-          back,
-        ]);
-        stayChips = true;
-      }
+      if (!fromAi && !leadVerb(input) && offerSayDo(input)) stayChips = true;
       break;
   }
   if (stayChips) stayChips = false; else showMain();

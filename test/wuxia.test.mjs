@@ -2837,3 +2837,18 @@ test("generation 28: 嬰寧's 梅花; free 華光's mother or keep her in 酆都
   to("zhenwu"); m.jing.cur = m.jing.max = 3000; m.exp = 300_000; m.pot = 500;
   assert.equal(g.apply({ type: "learn", player: "p", target: "真武", skill: "xuantianjian", times: 1 }).ok, true);
 });
+
+test("a shouted line counts for a 迷題 like a said one; a hidden errand when hands are full says so", () => {
+  const g = new Game("shout", 18);
+  const p = hero(g);
+  const m = p.martial;
+  m.degrees = { "官職": "zhixian" };
+  const n = g.npcs.get("zhanghaitang"); p.x = n.x; p.y = n.y;
+  g.apply({ type: "quest", player: "p", target: "張海棠" });
+  const c = g.world.places.findRoom("qp_court"); p.x = c.x; p.y = c.y;
+  g.apply({ type: "shout", player: "p", text: "衙役取石灰畫個灰闌" });
+  assert.equal(cur(m).progress, 1);
+  m.quests.list = [1, 2, 3, 4, 5].map((i) => ({ id: "x" + i, progress: 0 }));
+  const md = g.npcs.get("madaniang"); p.x = md.x; p.y = md.y;
+  assert.ok(g.apply({ type: "ask", player: "p", target: "馬大娘", topic: "銀子" }).message.includes("任務太多"));
+});

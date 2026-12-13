@@ -19,6 +19,7 @@ export function talkRules(g: Game, p: Player, a: Action): Result | undefined {
       const text = clean(a.text);
       if (!text) return { ok: false, message: tr("你想喊什麼？") };
       g.emit({ text: tr("{0}大叫：「{1}」", p.name, text), not: [p.id], channel: "shout", from: p.id });
+      g.secretCheck(p, text); // a word shouted is said too (叫衙役取石灰…)
       return { ok: true, message: tr("你大叫：「{0}」", text) };
     }
     case "channel": {

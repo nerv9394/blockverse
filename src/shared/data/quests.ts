@@ -874,7 +874,7 @@ export const QUESTS: QuestDef[] = [
     id: "zz-powang", name: "破銅網陣", giver: "zhanzhao", askTopic: "沖霄樓|盟書|襄陽王",
     intro: "展昭道：「銅網陣的機關，全在消息上。你若懂得機關，到陣前仔細看準了消息，再闖上沖霄樓。千萬別像五弟那樣蠻闖。」",
     done: "展昭聽說你上了沖霄樓，又驚又喜：「好本事！盟書呢？」",
-    goal: { secret: { room: "xy_net", minSkill: { id: "jiguan", level: 30 }, words: ["消息", "機關", "破陣"], moveTo: "xy_tower", hint: "看準銅網陣的消息機關，破陣上沖霄樓（要懂機關）",
+    goal: { secret: { room: "xy_net", minSkill: { id: "jiguan", level: 30 }, words: ["消息", "機關", "破陣", "破"], moveTo: "xy_tower", hint: "找出銅網陣的消息機關，破陣上沖霄樓（要懂機關）",
       text: "你蹲下身，看準了地上的消息：哪塊磚是活的，哪根樑上連著絲繩，一一記在心裡。你踩著死磚，一步一步走過陣去，頭頂的銅網始終沒有落下。到了樓前，你縱身一躍，上了沖霄樓。" } },
     reward: { exp: 800, pot: 300 },
   },

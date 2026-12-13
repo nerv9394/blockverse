@@ -2316,7 +2316,7 @@ export const NPCS: NpcDef[] = [
   },
   // ---------- 武當山 (world generation 28; 《北遊記》) ----------
   {
-    id: "mozhenpo", name: "磨針婆婆", ids: ["mozhen popo", "老婆婆"], gender: "female", tags: ["隱士"],
+    id: "mozhenpo", name: "老婆婆", ids: ["mozhen popo", "磨針婆婆", "婆婆"], gender: "female", tags: ["隱士"],
     desc: "一個白髮老婆婆，坐在井邊大石上，手裡拿著一根鐵杵，一下一下地磨，磨了不知多少年。",
     home: { room: "wd_well" },
     greet: "老婆婆頭也不抬：「年輕人，又是學道學不下去，要下山的吧？」",

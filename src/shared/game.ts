@@ -16,7 +16,7 @@ import { addGround, itemRules } from "./rules/items.js";
 import { talkRules } from "./rules/talk.js";
 import { rogueRules } from "./rules/rogue.js";
 import { societyRules } from "./rules/society.js";
-import { xianRules } from "./rules/xian.js";
+import { tribulationTick, xianRules } from "./rules/xian.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, guardOf, partyRules } from "./rules/party.js";
 import { bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, mealOf, mealTick, stagger, startMeal } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
@@ -1072,6 +1072,7 @@ export class Game {
     this.regrowTiles();
     this.fadeAway();
     for (const pl of this.players.values()) if (pl.martial?.quests?.active) this.secretCheck(pl);
+    for (const pl of this.players.values()) if (pl.martial?.tribulation) tribulationTick(this, pl);
     this.npcLife();
     for (const id of [...this.players.keys(), ...this.npcs.keys()]) {
       const f = this.fighter(id);

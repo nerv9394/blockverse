@@ -36,6 +36,8 @@ export interface Martial {
   cultivator?: boolean;
   /** 修士 realm: index into C.realms (0 = 煉氣初期). */
   realm?: number;
+  /** A 天劫 under way: strikes still to come and the realm it opens. */
+  tribulation?: { left: number; to: number };
   /** Money carried and in the bank, in 文 (copper coins). */
   money: number;
   bank: number;

@@ -133,6 +133,17 @@ export const SKILLS: SkillDef[] = [
     ],
     parry: ["$n$w輕輕一撥，這招便像撞進了棉花裡。"],
   },
+  // 劍仙篇: 峨眉's flying sword (修士 only; 醉道人)
+  {
+    id: "yujian", name: "御劍術", basic: ["sword", "parry"], weapon: "sword", cultivator: true, aliases: ["飛劍", "御劍"],
+    performs: [{ name: "飛劍取首", minLevel: 40, neili: 120, hits: 2, hit: 40, dmg: 40, text: "$N掐了個劍訣，$w「嗆」的一聲脫手飛出，化作一道長虹，繞著$n上下翻飛，直取要害！" }],
+    moves: [
+      { text: "$N劍訣一引，$w離手三尺，嗡的一聲刺向$n的$l。", hit: 20 },
+      { text: "$N身隨劍走，$w化作一道白光，從半空中斬向$n的$l。", dmg: 25 },
+      { text: "$N運起真元，$w光芒大盛，一分為三，罩住$n的$l。", hit: 15, dmg: 15 },
+    ],
+    parry: ["$n的$w自己飛了起來，叮的一聲把這招擋開。"],
+  },
   // 磨勒 崑崙奴 (taught after his story 三指之謎)
   {
     id: "feiteng", name: "崑崙飛騰", basic: ["dodge"],

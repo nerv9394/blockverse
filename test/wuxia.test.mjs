@@ -1768,3 +1768,43 @@ test("劍仙篇: 醉道人 makes a 修士 of one born with 仙緣; realms climb 
   assert.equal(g.apply({ type: "learn", player: "p", target: "醉道人", skill: "alchemy", times: 1 }).ok, true);
   assert.ok(C.realms.list().some((r) => r.tribulation), "天劫 from 元嬰 up");
 });
+
+test("天劫: from 元嬰 the breakthrough brings nine strikes of lightning over heartbeats; 真元 shields, and falling ends it", async () => {
+  const { TRIBULATION_STRIKES } = await import("../dist/shared/rules/xian.js");
+  const { C } = await import("../dist/shared/content.js");
+  const g = new Game("tianjie", 6);
+  const p = hero(g);
+  const m = p.martial;
+  const to = C.realms.list().findIndex((r) => r.tribulation);
+  m.cultivator = true; m.realm = to - 1;
+  const need = C.realms.list()[to].need;
+  // a strong body weathers it
+  m.maxNeili = m.neili = need;
+  m.qi.max = m.qi.cur = m.qi.eff = 5000; m.shen.max = m.shen.cur = 2000;
+  assert.ok(g.apply({ type: "breakthrough", player: "p" }).message.includes("天劫"));
+  assert.ok(m.tribulation);
+  for (let i = 0; i < TRIBULATION_STRIKES; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal(m.tribulation, undefined);
+  assert.equal(m.realm, to, "through the 天劫");
+  // a frail one falls
+  m.realm = to - 1;
+  m.maxNeili = m.neili = need;
+  m.qi.max = m.qi.cur = m.qi.eff = 60; m.shen.cur = 0;
+  g.apply({ type: "breakthrough", player: "p" });
+  for (let i = 0; i < TRIBULATION_STRIKES && m.tribulation; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal(m.realm, to - 1, "the 天劫 was not weathered");
+  assert.ok(m.maxNeili < need, "真元 scattered");
+});
+
+test("御劍術 is for 修士 only: 醉道人 will not teach it to a mortal", () => {
+  const g = new Game("yujian", 6);
+  const p = hero(g);
+  const m = p.martial;
+  m.exp = 100000; m.pot = 1000; m.jing.cur = m.jing.max = 5000;
+  m.skills.sword = { lv: 50, pts: 0 };
+  const zd = g.npcs.get("zuidaoren");
+  p.x = zd.x; p.y = zd.y;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "醉道人", skill: "yujian", times: 1 }).ok, false);
+  m.cultivator = true; m.realm = 0;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "醉道人", skill: "yujian", times: 1 }).ok, true);
+});

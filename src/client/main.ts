@@ -523,6 +523,7 @@ function hp(): void {
   out(tr("{0}\n{1}\n{2}\n", poolLine(tr("精"), m.jing), poolLine(tr("氣"), m.qi), poolLine(tr("神"), m.shen))
     + (m.cultivator ? tr("  真元：{0} / {1}{2}\n", String(m.neili).padStart(4), String(m.maxNeili).padStart(4), m.jiali ? tr("　（加力 {0}）", m.jiali) : "")
       : tr("  內力：{0} / {1}{2}\n", String(m.neili).padStart(4), String(m.maxNeili).padStart(4), m.jiali ? tr("　（加力 {0}）", m.jiali) : ""))
+    + (m.tribulation ? tr("  天劫：還有 {0} 道天雷！（真元護體；可以吃藥、運氣）\n", m.tribulation.left) : "")
     + (m.cultivator && C.realms.list()[(m.realm ?? 0) + 1] ? tr("  境界：{0}（下一境界{1}要最大真元 {2}）\n", tr(C.realms.list()[m.realm ?? 0].name), tr(C.realms.list()[(m.realm ?? 0) + 1].name), C.realms.list()[(m.realm ?? 0) + 1].need) : "")
     + tr("  你現在看起來{0}。", healthWord(m.qi))
     + (m.conditions && Object.keys(m.conditions).length ? tr("\n  狀況：{0}", Object.keys(m.conditions).map((id) => C.conditions.get(id)?.name ?? id).join("、")) : "")

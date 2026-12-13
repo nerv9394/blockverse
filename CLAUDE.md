@@ -31,7 +31,8 @@ Reply to the owner in Cantonese (Traditional Chinese).
   精氣神 max); `Martial.realm` indexes them; `breakthrough` (突破, rules/xian.ts) climbs one step when 真元 is full and
   deep enough, eating the pill (築基丹 for 築基, 凝元丹 for 金丹; made with 煉丹), and from 元嬰 up a 天劫 that may fail
   (`TRIBULATION_BASE` + 神 max/50, keeps `TRIBULATION_KEEP`% 最大真元). `rankOf(exp, m)` names the realm for a 修士;
-  the 內 bar becomes 元, hp shows 真元 and the next realm, 武功… has 突破. A quest reward `cultivator: true` makes a
+  each realm widens `neiliCap` by a quarter (so high realms are
+  reachable without absurd 內功); the 內 bar becomes 元, hp shows 真元 and the next realm, 武功… has 突破. A quest reward `cultivator: true` makes a
   修士: 醉道人 (峨眉, 《蜀山劍俠傳》; at the 客店; teaches 煉丹 符籙 陣法 煉器 to 修士) gives 醉道人的酒 to those born
   with 仙緣 (3000 exp) and 求道 to anyone (50000 exp), both behind ~仙緣; 說書先生 ~劍仙 points to him.
 

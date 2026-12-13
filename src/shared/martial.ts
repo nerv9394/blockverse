@@ -117,8 +117,10 @@ export function effLevel(m: Martial, basic: string): number {
 }
 
 /** Upper limit for 最大內力: 10 per level of 內功 (special + half basic, as in XKX). */
-export function neiliCap(forceEff: number): number {
-  return forceEff * 10;
+export function neiliCap(forceEff: number, m?: { cultivator?: boolean; realm?: number }): number {
+  // each realm a 修士 climbs widens the vessel by a quarter: 真元 can grow past what 內功 alone allows
+  const realm = m?.cultivator ? (m.realm ?? 0) : 0;
+  return Math.floor(forceEff * 10 * (1 + realm / 4));
 }
 
 /** Upper limit for 最大神: the starting value plus 3 per level of 內功. */
@@ -164,7 +166,7 @@ export function meditateStep(m: Martial, attrs: Attributes, forceEff: number): B
   if (b.kind === "dazuo") {
     m.neili += n;
     if (m.neili > m.maxNeili * 2) {
-      if (m.maxNeili < neiliCap(forceEff)) { m.maxNeili += 1; out.grew = "neili"; }
+      if (m.maxNeili < neiliCap(forceEff, m)) { m.maxNeili += 1; out.grew = "neili"; }
       else out.capped = true;
       m.neili = m.maxNeili;
     }

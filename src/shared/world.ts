@@ -20,8 +20,9 @@ import { ROAD_STYLE } from "./data/places.js";
  * 18: 清平縣衙 (a post: cases, troops) and 祝家莊 (《水滸傳》 盤陀路, a siege) stand where the seed puts them.
  * 19: 東京校場 (《說岳全傳》 武舉) and 西城 (《三國演義》 空城計) stand where the seed puts them.
  * 20: 赤壁 (《三國演義》 草船借箭, 借東風, 火燒連環船) stands where the seed puts it.
- * 21: 高老莊 (豬八戒) and 火焰山 (三調芭蕉扇; 《西遊記》) stand where the seed puts them. */
-export const CURRENT_GEN = 21;
+ * 21: 高老莊 (豬八戒) and 火焰山 (三調芭蕉扇; 《西遊記》) stand where the seed puts them.
+ * 22: 蘭若寺 and 太原王生宅 (《聊齋志異》 聶小倩, 畫皮) and 白虎嶺 (三打白骨精) stand where the seed puts them. */
+export const CURRENT_GEN = 22;
 
 /** Terrain from the seed alone. Same seed + same (x, y) => same tile, everywhere. */
 export function generateTile(seed: number, x: number, y: number): string {

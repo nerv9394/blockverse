@@ -2561,3 +2561,45 @@ test("高老莊 and 火焰山 (generation 21): the bride's clothes at night, 取
   room("hy_foot"); g.apply({ type: "say", player: "p", text: "呬嘘呵吸嘻吹呼" });
   to("hytudi"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
 });
+
+test("聊齋 and 白虎嶺 (generation 22): refuse the 羅剎 gold and bury 小倩 (燕赤霞 teaches), or take it; peek at the 畫皮; strike the 屍魔 three times", () => {
+  const g = new Game("liaozhai", 22);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const room = (id) => { const r = g.world.places.findRoom(id); p.x = r.x; p.y = r.y; };
+  while (!clockAt(g.time).night) g.time++;
+  g.apply({ type: "tick", player: "p" });
+  to("xiaoqian");
+  g.apply({ type: "ask", player: "p", target: "聶小倩", topic: "黃金" });
+  g.apply({ type: "ask", player: "p", target: "聶小倩", topic: "黃金" });
+  assert.equal(m.quests.list.length, 2, "both sides of the gold");
+  g.apply({ type: "say", player: "p", text: "非義之物，我不要" });
+  const r = g.apply({ type: "report", player: "p" });
+  assert.ok(r.message.includes("收下黃金"), "taking it is closed now");
+  g.apply({ type: "quest", player: "p", target: "聶小倩" });
+  room("lr_back");
+  g.apply({ type: "search", player: "p" });
+  assert.equal(p.inventory.xiaoqiangu, 1);
+  g.apply({ type: "emote", player: "p", text: "把骸骨好好安葬" });
+  to("xiaoqian"); g.apply({ type: "report", player: "p" });
+  assert.equal(p.inventory.xiaoqiangu ?? 0, 0);
+  to("yanchixia");
+  m.jing.cur = m.jing.max = 3000; m.exp = 200_000; m.pot = 500;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "燕赤霞", skill: "yanshijian", times: 1 }).ok, true);
+  // 畫皮
+  to("taiyuandaoshi");
+  g.apply({ type: "ask", player: "p", target: "道士", topic: "邪氣" });
+  room("ty_window"); g.apply({ type: "emote", player: "p", text: "從窗縫偷看" });
+  to("taiyuandaoshi"); g.apply({ type: "report", player: "p" });
+  g.apply({ type: "quest", player: "p", target: "道士" });
+  p.inventory.huapi = 1;
+  g.apply({ type: "report", player: "p" });
+  assert.equal(p.inventory.taomujian, 1);
+  // 白骨精
+  to("bhtudi");
+  g.apply({ type: "ask", player: "p", target: "土地", topic: "白骨" });
+  assert.equal(cur(m).id, "bh-sanda");
+  cur(m).progress = 3;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+});

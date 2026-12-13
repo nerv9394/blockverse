@@ -687,4 +687,56 @@ export const QUESTS: QuestDef[] = [
       text: "你捻著柄上第七縷紅絲，念一聲口訣，那扇子霎時長成一丈二尺。你對著火焰山一連扇了四十九扇：一扇息火，二扇生風，三扇下雨，那大雨淙淙，火焰山的火，從此斷了根。" } },
     reward: { exp: 3_000, pot: 1_200 },
   },
+  // ---------- 蘭若寺 (world generation 22; 《聊齋志異·聶小倩》) ----------
+  {
+    id: "xq-jujin", name: "非義之物", giver: "xiaoqian", askTopic: "黃金|金子|一鋌",
+    intro: "小倩把黃金推到你面前，燭光一閃一閃。",
+    done: "小倩怔怔地望著你，忽然拜倒：「妾閱人多矣，未有剛腸如君者。君誠聖賢，妾不敢欺……」她哭著說出了自己的身世：姥姥逼她害人，那黃金是羅剎鬼骨，留之能截取人心肝。「求君收妾朽骨，歸葬安宅，不啻再造。」",
+    goal: { secret: { room: "lr_east", night: true, words: ["不要", "非義", "不取", "拿走"], hint: "那一鋌黃金，收還是不收？",
+      text: "你把黃金拿起來，扔出門外：「非義之物，污我囊橐！」小倩羞慚地拾起黃金，自言自語：「此漢當是鐵石。」" } },
+    reward: { exp: 600, pot: 300 },
+    against: ["xq-shoujin"],
+  },
+  {
+    id: "xq-shoujin", name: "收下黃金", giver: "xiaoqian", askTopic: "黃金|金子|一鋌",
+    intro: "小倩的手在發抖：「收下吧……收下就好了。」",
+    done: "你把黃金收進懷裡，沉甸甸的。小倩看著你，眼裡含著淚，轉身就不見了。半夜裡，你覺得胸口一陣冰涼，像有一把錐子要鑽進來——你猛然驚醒，那鋌黃金竟化成一塊白骨！幸虧醒得早，只是驚出一身冷汗。",
+    goal: { secret: { room: "lr_east", night: true, words: ["收下", "我要", "謝謝"], hint: "那一鋌黃金，收還是不收？",
+      text: "你把黃金收了下來。" } },
+    reward: { money: 3_000, item: { id: "luochagu", count: 1 } },
+    against: ["xq-jujin"],
+  },
+  {
+    id: "xq-guizang", name: "歸葬小倩", giver: "xiaoqian", needs: "xq-jujin",
+    intro: "小倩道：「妾的朽骨，埋在寺後白楊樹下，樹上有個烏鴉窩的就是。求君掘出來，另找地方好好安葬。」",
+    done: "小倩在月光下向你盈盈下拜：「君之大德，粉身難報。從此妾得託生，再不受姥姥役使了。」西廂的燕赤霞遠遠點了點頭。",
+    goal: { secret: { room: "lr_back", carry: "xiaoqiangu", words: ["葬", "埋"], hint: "在寺後白楊樹下找到小倩的朽骨，好好安葬",
+      text: "你在荒地向陽處另掘了一個坑，把小倩的骸骨用新席子裹好，端端正正地葬下，堆起一座小墳，又祝告道：「憐卿孤魂，葬近蝸居，歌哭相聞，庶不見陵於雄鬼。」" } },
+    takes: "xiaoqiangu",
+    reward: { exp: 1_500, pot: 600 },
+  },
+  // ---------- 太原王生宅 (world generation 22; 《聊齋志異·畫皮》) ----------
+  {
+    id: "hp-kuichuang", name: "窺窗", giver: "taiyuandaoshi", askTopic: "邪氣|妖氣|王生",
+    intro: "道士道：「夜裡到王生書齋窗下，看看裡面是個什麼東西。千萬別出聲。」",
+    done: "道士聽你說完，點頭道：「果然是個惡鬼。這鬼害人，不除不行。」",
+    goal: { secret: { room: "ty_window", night: true, words: ["窺", "偷看", "看"], hint: "夜裡到書齋窗下，往裡偷看",
+      text: "你從窗縫往裡一看：屋裡哪有什麼佳人，只有一個翠色面皮、齒巉巉如鋸的厲鬼，把一張人皮鋪在榻上，拿著彩筆一筆一筆地描畫。畫完了，把筆一扔，舉起人皮，像抖衣服一樣抖一抖，往身上一披——又是一個絕色佳人！你嚇得差點叫出聲來。" } },
+    reward: { exp: 600, pot: 250 },
+  },
+  {
+    id: "hp-chugui", name: "除畫皮鬼", giver: "taiyuandaoshi", needs: "hp-kuichuang",
+    intro: "道士把一柄桃木劍遞給你：「那鬼披著人皮，看著可憐，你可別心軟。打掉了她的人皮，拿來給我看。」",
+    done: "道士把那張人皮捲起來，像捲畫軸一樣，收進袋裡：「這張皮，留著它害人不得。」他把桃木劍送給了你。",
+    goal: { bring: { item: "huapi", count: 1 } },
+    reward: { exp: 1_500, pot: 500, item: { id: "taomujian", count: 1 } },
+  },
+  // ---------- 白虎嶺 (world generation 22; 《西遊記》 第二十七回) ----------
+  {
+    id: "bh-sanda", name: "三打白骨精", giver: "bhtudi", askTopic: "妖怪|白骨|屍魔|提飯罐",
+    intro: "土地道：「你若有膽子，就上嶺去，把那屍魔連打三次。可千萬別被她的模樣騙了！」",
+    done: "土地跑出廟來，看著嶺上那一堆粉骷髏，脊樑上還有一行字，寫著「白骨夫人」，喜得連連作揖：「從此過嶺的人，再不怕了！」",
+    goal: { kill: { npc: "baigujing", count: 3 } },
+    reward: { exp: 2_000, pot: 800, money: 2_000 },
+  },
 ];

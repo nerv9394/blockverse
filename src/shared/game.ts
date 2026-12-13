@@ -1233,11 +1233,13 @@ export class Game {
   /** p asked n about a topic that hides a quest: offer it (or undefined when there is none to give now). */
   topicQuest(p: Player, n: NpcDef, topic: string): Result | undefined {
     const t = topic.trim().toLowerCase();
-    const q = C.quests.find((x) => x.giver === n.id && !!x.askTopic && x.askTopic.split("|").some((w) => w.toLowerCase() === t) && this.questOpen(p, x));
-    if (!q) return undefined;
     const m = p.martial!;
     const log = (m.quests ??= { done: {} });
     const held = actives(log);
+    // several quests may hide behind one word (both sides of a choice): the first not yet in hand, else the one in hand
+    const all = C.quests.filter((x) => x.giver === n.id && !!x.askTopic && x.askTopic.split("|").some((w) => w.toLowerCase() === t) && this.questOpen(p, x));
+    const q = all.find((x) => !held.some((h) => h.id === x.id)) ?? all[0];
+    if (!q) return undefined;
     const mine = held.find((x) => x.id === q.id);
     if (mine) return { ok: true, message: tr("{0}\n（任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, mine.progress, m)) };
     if (held.length >= QUEST_MAX || m.exp < (q.minExp ?? 0)) return undefined;

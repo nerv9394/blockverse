@@ -266,8 +266,13 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   disguise art). 火焰山: 土地 ~芭蕉扇 → 羅剎女 hands a 假芭蕉扇 to anyone who says 借 (reaction) → 一調: fan the 火焰山下, the fire
   flares → 二調 (`cultivator`): in a borrowed shape (secret `guise`: `Martial.guise`, set by `transform`) say/emote 茶 in the
   芭蕉洞 → the real 芭蕉扇 (法寶) → 三調: 牛魔王 ~口訣 lets slip 「呬嘘呵吸嘻吹呼」 → say it at the 火焰山下.
-- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 封神 (more 法寶), 西遊 (more stops: 女兒國,
-  三打白骨精), the 外傳 (四遊記 八仙), 副劇 (聊齋).
+- Done (world generation 22): 蘭若寺 (《聊齋志異·聶小倩》): at night 小倩 ~黃金 offers both sides (one hidden word may hide
+  several quests: `topicQuest` gives the first not yet in hand): 非義之物 (say 不要) against 收下黃金 (a 羅剎鬼骨) → 歸葬小倩
+  (search under the 白楊, bury: 葬/埋) → 燕赤霞 teaches 燕氏劍訣 (絕招 劍囊白光); night 夜叉. 太原王生宅 (〈畫皮〉): 道士 ~邪氣 →
+  peek through the window at night → kill the 佳人 for the 人皮 → 桃木劍. 白虎嶺 (《西遊記》 第二十七回): 土地 ~白骨 → kill
+  the 村姑 (白骨夫人, respawns fast) three times.
+- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 封神 (more 法寶), 西遊 (女兒國), the 外傳
+  (四遊記 八仙), more 聊齋 (勞山道士, 嬰寧), 三言二拍.
 
 ## Architecture rules
 - `src/shared/` holds ALL game rules, world generation, room text and command parsing. Pure TypeScript:
@@ -307,7 +312,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `PlaceLayout` (seed + gen): fixed places, then scattered ones (no overlaps), then a road (ROAD_STYLE: 官道,
   bridges over water) from the starting town's nearest gate to each scattered place's `entrance`. Use
   `world.placeAt` / `world.places.findRoom|findTile|spawnSpot|respawnSpot|gateSpot`. 青石鎮 has gen-2 and gen-3
-  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山; gen 17 adds 應天府; gen 18 adds 清平縣 and 祝家莊; gen 19 adds 東京校場 and 西城; gen 20 adds 赤壁; gen 21 adds 高老莊 and 火焰山. Balance rule: race bonuses sum to the same
+  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山; gen 17 adds 應天府; gen 18 adds 清平縣 and 祝家莊; gen 19 adds 東京校場 and 西城; gen 20 adds 赤壁; gen 21 adds 高老莊 and 火焰山; gen 22 adds 蘭若寺, 太原王生宅 and 白虎嶺. Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.

@@ -217,6 +217,17 @@ export const SKILLS: SkillDef[] = [
     ],
     parry: ["$n的$w一攔一挑，把這招化解了。"],
   },
+  // 《聊齋志異·聶小倩》: 燕赤霞's sword, from the leather 劍囊
+  {
+    id: "yanshijian", name: "燕氏劍訣", basic: ["sword", "parry"], weapon: "sword",
+    performs: [{ name: "劍囊白光", minLevel: 40, neili: 70, hits: 2, hit: 20, dmg: 20, text: "$N身邊的小皮囊裡忽地飛出一道白光，耀若匹練，繞著$n連閃兩下！" }],
+    moves: [
+      { text: "$N$w一指，劍光如一匹白練，直射$n的$l。", hit: 20 },
+      { text: "$N劍走輕靈，$w一挑一刺，專找$n的$l下手。", dmg: 15 },
+      { text: "$N低喝一聲：「何物老魅，直爾大膽！」$w照著$n的$l劈下。", hit: 10, dmg: 15 },
+    ],
+    parry: ["$n的$w一圈，把來招盡數絞開。"],
+  },
   // 梁山泊 (《水滸傳》)
   {
     id: "spear", name: "基本槍法", aliases: ["槍", "槍法"], weapon: "spear",

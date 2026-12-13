@@ -105,4 +105,9 @@ export const ITEMS: ItemDef[] = [
   { id: "dingpa", name: "九齒釘鈀", places: null, price: 2000, weapon: { kind: "spear", damage: 38 } },
   { id: "jiashan", name: "假芭蕉扇", places: null, price: 0 },
   { id: "bajiaoshan", name: "芭蕉扇", places: null, price: 0, charm: { neili: 100, stun: 4, dmg: 100, keep: true } },
+  // 蘭若寺 / 王生宅 / 白虎嶺 (world generation 22)
+  { id: "xiaoqiangu", name: "小倩的遺骨", places: null, price: 0 },
+  { id: "luochagu", name: "羅剎鬼骨", places: null, price: 0 },
+  { id: "taomujian", name: "桃木劍", places: null, price: 500, weapon: { kind: "sword", damage: 18 } },
+  { id: "huapi", name: "人皮", places: null, price: 0 },
 ];

@@ -1044,3 +1044,80 @@ PLACES.push({
     hy_sand: { name: "熱沙", desc: "滾燙的沙地，熱風一陣陣撲面而來。" },
   },
 });
+
+// ---------- world generation 22: 蘭若寺 (《聊齋志異·聶小倩》), 太原 王生宅 (《聊齋志異·畫皮》), 白虎嶺 (《西遊記》 第二十七回) ----------
+PLACES.push({
+  id: "lanruosi", name: "蘭若寺", kind: "scene", since: 22,
+  origin: { x: 40, y: -100 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 28, maxDist: 66 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "tBtt^",
+    "tEMWt",
+    "tt:tt",
+    "tt:tt",
+    "tt:tt",
+  ],
+  legend: {
+    t: { tile: "tree", room: "lr_woods" }, B: { tile: "grass", room: "lr_back" }, E: { tile: "floor", room: "lr_east" },
+    M: { tile: "hall", room: "lr_hall" }, W: { tile: "floor", room: "lr_west" }, ":": { tile: "road", room: "lr_path" },
+    "^": { tile: "stone", room: "lr_woods" },
+  },
+  rooms: {
+    lr_woods: { name: "荒林", desc: "寺外一片荒林，蓬蒿沒人，陰風陣陣。" },
+    lr_back: { name: "寺後荒地", desc: "寺後一片荒地，一棵大白楊樹上有個烏鴉窩，樹下的土堆隱隱可見，荒草裡似乎埋著什麼。",
+      finds: { item: "xiaoqiangu", text: "你在白楊樹下扒開荒草，挖出一具小小的骸骨，用破席子裹著——這就是小倩說的地方。" } },
+    lr_east: { name: "東廂", desc: "蘭若寺的東廂，門窗都朽壞了，一個書生在這裡借住讀書。" },
+    lr_hall: { name: "蘭若寺", desc: "一座荒廢的古寺，殿塔壯麗，可是蓬蒿沒人，似絕行蹤。月光從破屋頂漏下來，照著滿地落葉。" },
+    lr_west: { name: "西廂", desc: "寺的西廂，窗下放著一隻小小的皮箱，一個黑臉的劍客常坐在這裡。" },
+    lr_path: { name: "寺前小路", desc: "通往蘭若寺的小路，荒草掩沒了石階。" },
+  },
+});
+
+PLACES.push({
+  id: "taiyuan", name: "太原王生宅", kind: "scene", since: 22,
+  origin: { x: -40, y: -100 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 28, maxDist: 66 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "hhhhh",
+    "hSwM.",
+    "..:..",
+    "..:..",
+    "..:..",
+  ],
+  legend: {
+    h: { tile: "house", room: "ty_house" }, S: { tile: "floor", room: "ty_study" }, w: { tile: "lane", room: "ty_window" },
+    M: { tile: "lane", room: "ty_market" }, ".": { tile: "grass", room: "ty_field" }, ":": { tile: "road", room: "ty_road" },
+  },
+  rooms: {
+    ty_house: { name: "王家院牆", desc: "王生家的院牆。" },
+    ty_study: { name: "書齋", desc: "王生的書齋，門戶緊閉。屋裡似乎還藏著一個人。" },
+    ty_window: { name: "書齋窗外", desc: "書齋窗下，窗紙上映出屋裡昏黃的燈光。湊近了，從窗縫可以往裡看。" },
+    ty_market: { name: "太原市集", desc: "太原城裡的市集，一個道士在人群裡東張西望。" },
+    ty_field: { name: "城郊", desc: "太原城外的田野。" },
+    ty_road: { name: "大路", desc: "通往太原城的大路。" },
+  },
+});
+
+PLACES.push({
+  id: "baihuling", name: "白虎嶺", kind: "scene", since: 22,
+  origin: { x: 0, y: -110 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 36, maxDist: 76 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^^^^",
+    "^RLT^",
+    "^^:^^",
+    "^^:^^",
+    "^^:^^",
+  ],
+  legend: {
+    "^": { tile: "stone", room: "bh_rock" }, R: { tile: "grass", room: "bh_ridge" }, L: { tile: "grass", room: "bh_ling" },
+    T: { tile: "hut", room: "bh_tudi" }, ":": { tile: "road", room: "bh_path" },
+  },
+  rooms: {
+    bh_rock: { name: "山石", desc: "嶙峋的山石。" },
+    bh_ridge: { name: "白虎嶺頭", desc: "嶺頭上陰風颯颯，草叢裡散著幾根白骨。" },
+    bh_ling: { name: "白虎嶺", desc: "一座峻嶺，峰巖重疊，澗壑灣環。虎狼成陣走，麂鹿作群行。山中人煙稀少，卻常有人提著飯罐走過。" },
+    bh_tudi: { name: "土地廟", desc: "嶺下一座小土地廟。" },
+    bh_path: { name: "上嶺山道", desc: "上白虎嶺的山道，曲曲折折。" },
+  },
+});

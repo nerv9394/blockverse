@@ -663,3 +663,90 @@ PLACES.push({
   },
 });
 
+// ---------- world generation 15: 渭水 磻溪 (《封神演義》 第二十三、二十四回: 姜子牙直鉤釣魚, 文王訪賢) ----------
+PLACES.push({
+  id: "weishui", name: "渭水", kind: "scene", since: 15,
+  origin: { x: 40, y: -70 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 30, maxDist: 60 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "~~~~~~~",
+    "~~~~~~~",
+    "gggFggg",
+    "gtt:ttg",
+    "gtt:ttg",
+  ],
+  legend: {
+    "~": { tile: "water", room: "ws_river" }, g: { tile: "grass", room: "ws_bank" }, F: { tile: "grass", room: "ws_fish" },
+    t: { tile: "tree", room: "ws_wood" }, ":": { tile: "road", room: "ws_path" },
+  },
+  rooms: {
+    ws_river: { name: "渭水", desc: "渭水滔滔東去，水色清碧。" },
+    ws_wood: { name: "柳林", desc: "河岸柳林。" },
+    ws_bank: { name: "渭水岸邊", desc: "渭水岸邊綠柳成蔭，水波粼粼，偶爾有打柴的樵夫挑著擔子經過。" },
+    ws_path: { name: "磻溪小路", desc: "一條小路通往磻溪，路邊的溪水叮咚作響。" },
+    ws_fish: { name: "磻溪釣台", desc: "溪邊一塊大青石，石上坐著一位白髮老翁，手持釣竿，釣線上的鉤子竟是直的，離水面還有三尺高，鉤上也沒有魚餌。" },
+  },
+});
+
+// ---------- world generation 15: 陳塘關 (《封神演義》 第十二至十四回: 哪吒) ----------
+PLACES.push({
+  id: "chentangguan", name: "陳塘關", kind: "scene", since: 15,
+  origin: { x: 70, y: 60 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 36, maxDist: 70 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "~~~~~~~",
+    "~~~R~~~",
+    "gggWggg",
+    "gLg:gHg",
+    "ggg:ggg",
+    "ggg:ggg",
+    "ggg:ggg",
+  ],
+  legend: {
+    "~": { tile: "water", room: "ct_sea" }, R: { tile: "pier", room: "ct_river" }, W: { tile: "grass", room: "ct_bank" },
+    L: { tile: "hall", room: "ct_fu" }, H: { tile: "lane", room: "ct_pond" }, g: { tile: "grass", room: "ct_field" },
+    ":": { tile: "road", room: "ct_road" },
+  },
+  rooms: {
+    ct_sea: { name: "東海", desc: "東海波濤滾滾，海水碧藍，據說海底就是東海龍宮。" },
+    ct_river: { name: "九灣河口", desc: "九灣河流入東海的地方，水清見底。據說那年有個孩子在這裡洗澡，用一條紅綾在水裡一攪，攪得龍宮都搖動了。" },
+    ct_bank: { name: "九灣河岸", desc: "河岸邊綠柳垂陰，一個七歲上下的孩子正光著腳丫在水邊玩耍。" },
+    ct_field: { name: "陳塘關外", desc: "關外一片平野，遠遠望見東海。" },
+    ct_road: { name: "關前大道", desc: "大道通往陳塘關，關上旌旗招展。" },
+    ct_fu: { name: "總兵府", desc: "陳塘關總兵李靖的府第，堂上掛著一張大弓，弓旁一枝箭，叫做震天箭。" },
+    ct_pond: { name: "荷塘", desc: "府後一片荷塘，蓮葉田田，荷花開得正盛，塘底的蓮藕又白又嫩。",
+      finds: { item: "lianhua", text: "你脫了鞋走進荷塘，採了幾枝最好的蓮花，又從塘泥裡挖出幾節雪白的蓮藕。" } },
+  },
+});
+
+// ---------- world generation 15: 許都 魏王宮 (《三國演義》 第六十八回: 左慈擲杯戲曹操) ----------
+PLACES.push({
+  id: "xudu", name: "許都", kind: "scene", since: 15,
+  origin: { x: -70, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 30, maxDist: 60 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "#######",
+    "#hhPhh#",
+    "#..:..#",
+    "###G###",
+    "ggg:ggg",
+    "gMg:ggg",
+    "ggg:ggg",
+  ],
+  legend: {
+    "#": { tile: "citywall", room: "xd_wall" }, h: { tile: "house", room: "xd_house" }, P: { tile: "hall", room: "xd_palace" },
+    ".": { tile: "lane", room: "xd_street" }, ":": { tile: "road", room: "xd_road" }, G: { tile: "gate", room: "xd_gate" },
+    g: { tile: "grass", room: "xd_field" }, M: { tile: "grass", room: "xd_market" },
+  },
+  rooms: {
+    xd_wall: { name: "城牆", desc: "許都的城牆。" },
+    xd_house: { name: "宮牆", desc: "魏王宮的宮牆。" },
+    xd_street: { name: "許都城內", desc: "許都城內人煙稠密，車馬往來。" },
+    xd_road: { name: "御道", desc: "一條寬闊的御道直通魏王宮。" },
+    xd_gate: { name: "許都城門", desc: "城門高大，守兵盤查往來行人。" },
+    xd_field: { name: "城外", desc: "許都城外一片田野。" },
+    xd_market: { name: "城外集市", desc: "城外的集市上，有個挑夫歇著擔子，擔子裡是從南方運來的大柑子，金黃金黃的。" },
+    xd_palace: { name: "魏王宮", desc: "魏王宮中正在大宴群臣，魏王曹操坐在上首，左右文武分列兩旁，觥籌交錯，十分熱鬧。" },
+  },
+});
+

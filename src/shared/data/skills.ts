@@ -135,6 +135,9 @@ export const SKILLS: SkillDef[] = [
     ],
     parry: ["$n$w輕輕一撥，這招便像撞進了棉花裡。"],
   },
+  // 左慈 《遁甲天書》 (修士 only)
+  { id: "dunjiashu", name: "遁甲術", basic: ["dodge"], cultivator: true, aliases: ["遁甲"],
+    dodge: ["$n身子一晃，化作一陣青煙，在三步外又現了出來。", "$n往地上一縮，竟從$N腳下鑽了過去。", "$n口中念念有詞，忽然變成一隻白鳩飛開了。"] },
   // 《封神演義》 闡教 (太乙真人) and 截教 (多寶道人): 修士 only
   { id: "yuqingjue", name: "玉清訣", basic: ["force"], cultivator: true, aliases: ["玉清"] },
   { id: "shangqingjue", name: "上清訣", basic: ["force"], cultivator: true, aliases: ["上清"] },

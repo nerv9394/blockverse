@@ -2137,3 +2137,39 @@ test("封神 (generation 14): 闡教 and 截教 take only 修士, after their tr
   assert.equal(g.apply({ type: "ferry", player: "p", target: "截教道童" }).ok, true);
   assert.equal(g.world.placeAt(p.x, p.y)?.room, "ja_beach");
 });
+
+test("generation 15: 姜子牙's straight hook fishes for 王侯 (打神鞭); 陳塘關 lotus for 太乙 (混天綾); 左慈's 柑子 makes a 修士", () => {
+  const g = new Game("weishui", 15);
+  const p = hero(g);
+  const m = p.martial;
+  m.exp = 10000;
+  // 渭水
+  const jz = g.npcs.get("jiangziya");
+  p.x = jz.x; p.y = jz.y;
+  assert.ok(g.apply({ type: "ask", player: "p", target: "姜子牙", topic: "釣什麼" }).message.includes("願者上鉤"));
+  g.apply({ type: "say", player: "p", text: "你釣的是魚" });
+  assert.equal(m.quests.active.progress, 0);
+  g.apply({ type: "say", player: "p", text: "你釣的是王與侯" });
+  assert.equal(m.quests.active.progress, 1);
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(p.inventory.dashenbian, 1);
+  // 許都
+  const zc = g.npcs.get("zuoci");
+  p.x = zc.x; p.y = zc.y;
+  assert.ok(g.apply({ type: "ask", player: "p", target: "左慈", topic: "柑子" }).message.includes("擲杯戲曹操"));
+  p.inventory.ganzi = 1;
+  g.apply({ type: "emote", player: "p", text: "當眾剝開柑子" });
+  assert.equal(m.quests.active.progress, 1);
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(m.cultivator, true);
+  // 陳塘關 → 崑崙
+  const pond = g.world.places.findRoom("ct_pond");
+  p.x = pond.x; p.y = pond.y;
+  m.jing.cur = m.jing.max = 1000;
+  assert.ok(g.apply({ type: "search", player: "p" }).message.includes("蓮"));
+  const ty = g.npcs.get("taiyi");
+  p.x = ty.x; p.y = ty.y;
+  assert.ok(g.apply({ type: "ask", player: "p", target: "太乙真人", topic: "蓮花" }).message.includes("蓮花化身"));
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(p.inventory.hutianling, 1);
+});

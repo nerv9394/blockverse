@@ -272,6 +272,32 @@ export const QUESTS: QuestDef[] = [
     goal: { bring: { item: "hupi", count: 1 } },
     reward: { exp: 800, item: { id: "dinghaizhu", count: 1 } },
   },
+  // 《封神演義》 渭水: what the straight hook fishes for (「不為錦鱗設，只釣王與侯」)
+  {
+    id: "jiang-wanghou", name: "願者上鉤", giver: "jiangziya", askTopic: "釣什麼|釣的是什麼|不是魚",
+    intro: "姜子牙把釣竿往石上一擱，等著你回答。",
+    done: "姜子牙大笑：「知我者，你也！這條打神鞭，是師尊賜我的，專打封神榜上有名之人。我留著也是留著，借你使使。」",
+    goal: { secret: { room: "ws_fish", words: ["王+侯"], hint: "說出姜子牙直鉤釣的是什麼",
+      text: "姜子牙聽了，連連點頭：「寧在直中取，不向曲中求。不為錦鱗設，只釣王與侯。」" } },
+    reward: { exp: 800, pot: 400, item: { id: "dashenbian", count: 1 } },
+  },
+  // 《封神演義》 蓮花化身: lotus from 陳塘關 for 太乙真人 (修士)
+  {
+    id: "taiyi-lianhua", name: "蓮花化身", giver: "taiyi", askTopic: "蓮花|蓮藕|化身", cultivator: true,
+    intro: "太乙真人道：「金光洞裡蓮花用完了，你替貧道到陳塘關的荷塘裡採些蓮花蓮藕來。」",
+    done: "太乙真人收下蓮花，笑道：「好！這條混天綾，原是給哪吒的，他另有寶貝了，就給了你吧。」",
+    goal: { bring: { item: "lianhua", count: 1 } },
+    reward: { exp: 800, pot: 400, item: { id: "hutianling", count: 1 } },
+  },
+  // 《三國演義》 左慈擲杯戲曹操: bring a 柑子 into the feast and peel it; the 遁甲天書 makes a 修士
+  {
+    id: "zuoci-ganzi", name: "擲杯戲曹操", giver: "zuoci", askTopic: "柑子|柑|空殼", minExp: 5000,
+    intro: "左慈嘻嘻笑道：「去城外挑夫那裡買個柑子，到宴席上當著魏王的面剝開來。」",
+    done: "左慈拍手大笑，把酒杯往空中一擲，杯子化成一隻白鳩，在殿梁上繞了一圈。眾人抬頭看時，左慈已經不見了，只有你耳邊響起他的聲音：「你這人有趣。貧道傳你一點遁甲之術，從此你也是修道之人了。」",
+    goal: { secret: { room: "xd_palace", carry: "ganzi", words: ["剝"], hint: "在魏王的宴席上，當眾剝開一個柑子",
+      text: "你當著眾人剝開柑子，果肉飽滿，汁水淋漓。曹操取過一個剝開，裡面卻空空如也，只有一層殼！曹操大驚，滿座嘩然。" } },
+    reward: { exp: 1500, pot: 500, cultivator: true },
+  },
   // 《三國演義》 溫酒斬華雄: before the wine cools (`within`)
   {
     id: "sg-wenjiu", name: "溫酒斬華雄", giver: "guanyu", askTopic: "華雄|溫酒|斬華雄", minExp: 30000, within: 24,

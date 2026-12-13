@@ -175,6 +175,9 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   the client's path-finding).
 - Done: 呂翁「黃粱一夢」 (沈既濟《枕中記》): 說書先生 ~呂翁 → 呂翁 (客店) ~黃粱 lends the 青瓷枕 (`gives`; whatever a quest
   `gives` is taken back on report or giveup) → emote/say 睡 or 枕 in the 客店 carrying it: the whole dream of a life → 清心訣.
+- Done: 張別古「烏盆訴冤」→ 展昭「烏盆案」 (《三俠五義》 ch. 5): 張別古 (square) ~冤魂 hands the 烏盆 → at night in the 城隍廟
+  carrying it, say something with 冤 → the pot tells of 劉世昌 → report → 展昭 ~趙大 → kill the 窯戶 趙大 (south gate).
+  符籙 also has 遁地符 (`charm.recall`: out of a fight to the 城隍廟).
 - Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): a sect for 歐陽春 (北俠) with grounds; 劍仙篇
   places (峨眉) and stories; 法術.
 

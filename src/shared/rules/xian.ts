@@ -59,6 +59,16 @@ function useCharm(g: Game, p: Player, id: string): Result {
   if (foe && c.dmg) { foe.m.qi.cur -= c.dmg; foe.m.qi.eff = Math.max(0, foe.m.qi.eff - Math.floor(c.dmg / 3)); said.push(tr("一道火光打在{0}身上，燒得他慘叫一聲（氣 -{1}）！", foe.name, c.dmg)); }
   if (c.heal) { m.qi.cur = Math.min(m.qi.eff, m.qi.cur + c.heal); said.push(tr("一股暖流流遍全身（氣 +{0}）。", c.heal)); }
   if (c.ward) { m.ward = Math.max(m.ward ?? 0, c.ward); said.push(tr("一層淡淡的金光罩住了你。")); }
+  if (c.recall) {
+    const home = g.world.places.respawnSpot();
+    if (home) {
+      g.room(p, tr("{0}往地上一鑽，就不見了！", p.name));
+      if (foe) { delete foe.m.fight; }
+      delete m.fight;
+      p.x = home.x; p.y = home.y;
+      said.push(tr("你只覺得身子一沉，眼前一黑，再睜開眼，已經站在城隍廟裡了。"));
+    }
+  }
   g.room(p, tr("{0}拋出一張{1}，符紙在半空中燒了起來！", p.name, it.name));
   return { ok: true, message: said.join("\n") };
 }

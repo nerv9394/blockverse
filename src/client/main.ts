@@ -285,7 +285,7 @@ function identify(id: string): void {
   if (it.container) lines.push(tr("  可以裝 {0} 件東西", it.container));
   if (it.liquid) lines.push(tr("  可以裝 {0} 口水或者酒", it.liquid));
   if (it.key) lines.push(tr("  可以開鎖和鎖門"));
-  if (it.charm) lines.push(tr("  符：修士用 {0} 真元催動{1}", it.charm.neili, [it.charm.stun && tr("，定住敵人 {0} 招", it.charm.stun), it.charm.dmg && tr("，燒傷敵人 {0} 氣", it.charm.dmg), it.charm.heal && tr("，回 {0} 氣", it.charm.heal), it.charm.ward && tr("，{0} 招內受傷減半", it.charm.ward)].filter(Boolean).join("")));
+  if (it.charm) lines.push(tr("  符：修士用 {0} 真元催動{1}", it.charm.neili, [it.charm.stun && tr("，定住敵人 {0} 招", it.charm.stun), it.charm.dmg && tr("，燒傷敵人 {0} 氣", it.charm.dmg), it.charm.heal && tr("，回 {0} 氣", it.charm.heal), it.charm.ward && tr("，{0} 招內受傷減半", it.charm.ward), it.charm.recall && tr("，遁回城隍廟")].filter(Boolean).join("")));
   if (it.wading) lines.push(tr("  戴在身上，水會向兩邊分開，可以在水上走"));
   if (it.steady) lines.push(tr("  佩在身上，不會迷路（喝醉了也不會走錯）"));
   if (it.places) lines.push(tr("  可以放在地上建造（{0}）", C.tiles.get(it.places)?.name ?? it.places));

@@ -57,10 +57,12 @@ export const ITEMS: ItemDef[] = [
   { id: "zhenqi", name: "陣旗", places: "zhen", price: 400 },
   { id: "qingfeng", name: "青鋒飛劍", places: null, price: 4000, weapon: { kind: "sword", damage: 50 } },
   { id: "huxinjing", name: "護心鏡", places: null, price: 2500, armor: 8 },
+  { id: "dundifu",    name: "遁地符", places: null, price: 400, charm: { neili: 60, recall: true } },
   { id: "huichunfu",  name: "回春符", places: null, price: 200, charm: { neili: 30, heal: 120 } },
   { id: "ningyuandan", name: "凝元丹", places: null, price: 20000 },
   { id: "jiashu",   name: "家書",   places: null, price: 0 },
   { id: "qingcizhen", name: "青瓷枕", places: null, price: 0 },
+  { id: "wupen",    name: "烏盆",   places: null, price: 0 },
   // 《柳毅傳》: 洞庭君's gift; worn, the water parts before you
   { id: "kaishuixi", name: "開水犀", places: null, price: 3000, armor: 2, wading: true },
   { id: "zhangbu",  name: "黑賬簿", places: null, price: 0 },

@@ -28,6 +28,7 @@ RECIPES.push(
   { id: "hushenfu", inputs: { huangzhi: 1, zhusha: 1 }, output: { item: "hushenfu", count: 1 }, skill: "talisman", level: 5 },
   { id: "dingshenfu", inputs: { huangzhi: 1, zhusha: 2 }, output: { item: "dingshenfu", count: 1 }, skill: "talisman", level: 10 },
   { id: "huoyanfu", inputs: { huangzhi: 1, zhusha: 2 }, output: { item: "huoyanfu", count: 1 }, skill: "talisman", level: 15 },
+  { id: "dundifu", inputs: { huangzhi: 2, zhusha: 2 }, output: { item: "dundifu", count: 1 }, skill: "talisman", level: 20 },
 );
 // 陣法 and 煉器 (修士 only)
 RECIPES.push(

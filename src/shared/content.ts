@@ -69,8 +69,9 @@ export interface ItemDef {
   /** Worn, it keeps you from losing your way (no staggering when drunk): 《山海經》's 迷穀, 「佩之不迷」. */
   steady?: boolean;
   /** A 符 (修士 only, `use`): spends `neili` 真元; `stun` ticks on the one you fight, `dmg` 氣 off them, `heal` 氣 back to
-   *  you, `ward` ticks of halved blows. Used up when used. */
-  charm?: { neili: number; stun?: number; dmg?: number; heal?: number; ward?: number };
+   *  you, `ward` ticks of halved blows, `recall`: sink into the ground and come up at the 城隍廟 (out of any fight).
+   *  Used up when used. */
+  charm?: { neili: number; stun?: number; dmg?: number; heal?: number; ward?: number; recall?: boolean };
   /** Worn, it parts the water before you: tiles with `wade` become walkable. */
   wading?: boolean;
   /** Value in 文: shops sell it for this and buy it back for half. */

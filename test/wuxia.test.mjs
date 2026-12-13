@@ -1864,3 +1864,40 @@ test("陣法 and 煉器 for 修士: 陣旗 lays a 迷蹤陣 that stays; 煉器 f
   assert.equal(C.items.get("qingfeng").weapon.damage, 50);
   assert.equal(C.tiles.get("zhen").trap.keep, true, "a 陣 is not spent");
 });
+
+test("烏盆 (《三俠五義》): the pot tells its wrong at midnight in the 城隍廟; 展昭 then sends you after 趙大", () => {
+  const g = new Game("wupen", 6);
+  const p = hero(g);
+  const m = p.martial;
+  m.exp = 2000;
+  while (!clockAt(g.time).night) g.apply({ type: "tick", player: "p" });
+  const zb = g.npcs.get("zhangbiegu");
+  p.x = zb.x; p.y = zb.y;
+  assert.ok(g.apply({ type: "ask", player: "p", target: "張別古", topic: "冤魂" }).message.includes("烏盆訴冤"));
+  assert.equal(p.inventory.wupen, 1);
+  const t = g.world.places.findRoom("temple");
+  p.x = t.x; p.y = t.y;
+  const r = g.apply({ type: "say", player: "p", text: "你有什麼冤屈？" });
+  assert.ok((r.events ?? []).some((e) => (e.text ?? "").includes("名世昌")));
+  const zb2 = g.npcs.get("zhangbiegu");
+  p.x = zb2.x; p.y = zb2.y;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(p.inventory.wupen, undefined, "he takes the pot to court");
+  const zz = g.npcs.get("zhanzhao");
+  p.x = zz.x; p.y = zz.y;
+  assert.ok(g.apply({ type: "ask", player: "p", target: "展昭", topic: "趙大" }).message.includes("烏盆案"));
+  assert.ok(g.npcs.has("zhaoda"));
+});
+
+test("遁地符 takes a 修士 out of a fight to the 城隍廟", () => {
+  const g = new Game("dundi", 6);
+  const p = hero(g);
+  const m = p.martial;
+  m.cultivator = true; m.realm = 0; m.neili = m.maxNeili = 100;
+  p.inventory.dundifu = 1;
+  p.x = -5; p.y = 2;
+  g.apply({ type: "fight", player: "p", target: "王教頭" });
+  assert.equal(g.apply({ type: "use", player: "p", item: "dundifu" }).ok, true);
+  assert.equal(m.fight, undefined);
+  assert.equal(g.world.placeAt(p.x, p.y)?.room, "temple");
+});

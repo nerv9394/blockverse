@@ -178,6 +178,21 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 400, pot: 250, item: { id: "kaishuixi", count: 1 } },
   },
   {
+    id: "wupen-cry", name: "烏盆訴冤", giver: "zhangbiegu", askTopic: "冤|冤魂|伸冤|鬼|哭", gives: { id: "wupen", count: 1 },
+    intro: "張別古把烏盆塞到你手上：「拜託你了。問清楚了，回來告訴我。」",
+    done: "張別古聽得老淚縱橫：「好可憐的劉老爺！我這把老骨頭豁出去了，明天就抱著盆子去開封府擊鼓喊冤！」他接過烏盆，「對了，你去找開封府的展護衛說一聲，他一定管。」",
+    goal: { secret: { room: "temple", night: true, carry: "wupen", words: ["冤"], hint: "半夜抱著烏盆到城隍廟，問它有什麼冤屈",
+      text: "夜深了，城隍廟裡一片死寂。你懷裡的烏盆忽然發出幽幽的聲音：「我姓劉，名世昌，是做綢緞生意的。那年回鄉路過趙大的窯，在他家借宿，他們夫妻見我帶著銀子，就在酒裡下了毒，害了我的性命，還把我的屍骨和著泥燒成了這個盆子……求求你，替我伸冤！」\n說完，盆子裡傳來一陣低低的哭聲，就再沒有動靜了。" } },
+    reward: { exp: 200, pot: 150 },
+  },
+  {
+    id: "wupen-case", name: "烏盆案", giver: "zhanzhao", needs: "wupen-cry", askTopic: "烏盆|趙大|劉世昌|烏盆案", minExp: 1000,
+    intro: "展昭按著巨闕劍：「拿住趙大，人證物證俱在，包大人自會替劉世昌伸冤。」",
+    done: "展昭點頭：「趙大已經伏法，包大人當堂斷案，劉世昌的冤情總算昭雪了。你這回立了大功。」",
+    goal: { kill: { npc: "zhaoda", count: 1 } },
+    reward: { exp: 600, pot: 300, money: 800 },
+  },
+  {
     id: "lv-huangliang", name: "黃粱一夢", giver: "lvweng", askTopic: "青瓷枕|枕頭|枕|黃粱", gives: { id: "qingcizhen", count: 1 },
     intro: "呂翁把青瓷枕遞給你：「你枕著它睡一覺，所有想要的，都會有。」",
     done: "呂翁收回枕頭，淡淡地說：「人生之適，亦如是矣。」你呆了半晌，好像有什麼東西放下了，心裡一片清明。「我有一套清心的口訣，你要學，我便教你。」",

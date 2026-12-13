@@ -254,6 +254,9 @@ export function drawDestiny(roll: number, name: string): string | undefined {
   return all[all.length - 1]?.id;
 }
 export const isWalkable = (tile: string) => C.tiles.get(tile)?.walkable ?? false;
+/** Can p step onto this tile? Walkable ones, and water while wearing something that parts it. */
+export const canStep = (p: { martial?: { wear?: string } }, tile: string) =>
+  isWalkable(tile) || (!!C.tiles.get(tile)?.wade && !!p.martial?.wear && !!C.items.get(p.martial.wear)?.wading);
 
 export interface SaveData {
   version: 1 | 2 | 3 | 4 | 5;
@@ -931,7 +934,7 @@ export class Game {
         if (dir !== a.dir) this.emit({ to: p.id, text: tr("你醉醺醺地走錯了路……") });
         const [dx, dy] = DELTA[dir];
         const nx = p.x + dx, ny = p.y + dy;
-        if (!isWalkable(this.world.get(nx, ny))) return { ok: false };
+        if (!canStep(p, this.world.get(nx, ny))) return { ok: false };
         // in the wild people block each other; town rooms hold any number
         if (!this.world.isTown(nx, ny) && this.playerAt(nx, ny)) return { ok: false };
         const foes = this.foesOf(p.id);
@@ -1141,6 +1144,7 @@ export class Game {
       return { ok: false, message: n.beast ? tr("{0}當然沒有東西要你做。", n.name) : say(n, tr("「現在沒有東西要麻煩你。」")) };
     }
     log.active = { id: q.id, progress: 0 };
+    if (q.gives && C.items.has(q.gives.id)) p.inventory[q.gives.id] = (p.inventory[q.gives.id] ?? 0) + q.gives.count;
     this.visited(p);
     return { ok: true, message: tr("{0}\n（接了任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, 0, m)) };
   }
@@ -1155,6 +1159,7 @@ export class Game {
     if (log.active?.id === q.id) return { ok: true, message: tr("{0}\n（任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, log.active.progress, m)) };
     if (log.active || m.exp < (q.minExp ?? 0)) return undefined;
     log.active = { id: q.id, progress: 0 };
+    if (q.gives && C.items.has(q.gives.id)) p.inventory[q.gives.id] = (p.inventory[q.gives.id] ?? 0) + q.gives.count;
     this.secretCheck(p);
     return { ok: true, message: tr("{0}\n（接了任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, 0, m)) };
   }

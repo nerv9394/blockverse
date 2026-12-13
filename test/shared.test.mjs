@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Game } from "../dist/shared/game.js";
-import { generateTile } from "../dist/shared/world.js";
+import { generateTile, CURRENT_GEN } from "../dist/shared/world.js";
 import { seedFromText } from "../dist/shared/noise.js";
 import { parse } from "../dist/shared/commands.js";
 import { describeRoom } from "../dist/shared/rooms.js";
@@ -145,7 +145,7 @@ test("new worlds start in 青石鎮; town is protected; old worlds have no town"
   assert.equal(old.world.gen, 1);
   assert.equal(old.world.isTown(0, 0), false);
   // save/load keeps gen
-  assert.equal(Game.load(JSON.parse(JSON.stringify(g.save()))).world.gen, 8);
+  assert.equal(Game.load(JSON.parse(JSON.stringify(g.save()))).world.gen, CURRENT_GEN);
 });
 
 test("retire needs the name, clears the character and items, then a new one can be made", () => {

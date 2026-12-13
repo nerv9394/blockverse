@@ -4,7 +4,7 @@ import { ATTRS, TRAIT_MAX, traitNames, checkDesc, checkName, describeCharacter, 
 import { helpTopic, parse, parseNumber, teachWord, verbOf, type Guess } from "../shared/commands.js";
 import { HELP_TOPICS } from "../shared/data/help.js";
 import { C } from "../shared/content.js";
-import { Game, isWalkable, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
+import { Game, canStep, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
 import { formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
 import { TICK_MS, formatClock, skyLine } from "../shared/time.js";
 import { npcLabel, npcTopics, teachesAfter, type NpcDef } from "../shared/npcs.js";
@@ -838,8 +838,9 @@ const WALK_MAX = 80, WALK_SPAN = 14;
 let walkGoal: { x: number; y: number; left: number; span: number } | null = null;
 function pathStep(fx: number, fy: number, tx: number, ty: number, span = WALK_SPAN): DirId | null {
   if (fx === tx && fy === ty) return null;
-  const open = (x: number, y: number) => (x === tx && y === ty) || isWalkable(game.world.get(x, y));
-  if (!isWalkable(game.world.get(tx, ty))) return null;
+  const p = me();
+  const open = (x: number, y: number) => (x === tx && y === ty) || canStep(p, game.world.get(x, y));
+  if (!canStep(p, game.world.get(tx, ty))) return null;
   const k = (x: number, y: number) => `${x},${y}`;
   const first = new Map<string, DirId>();
   const queue: [number, number][] = [];
@@ -867,7 +868,7 @@ function walkTo(x: number, y: number, far = false): void {
   const p = me();
   const span = far ? Math.max(WALK_SPAN, Math.abs(x - p.x) + 8, Math.abs(y - p.y) + 8) : WALK_SPAN;
   const d = pathStep(p.x, p.y, x, y, span);
-  if (!d) { out(isWalkable(game.world.get(x, y)) ? tr("找不到路走過去。") : tr("那一格走不進去。"), "err"); return; }
+  if (!d) { out(canStep(me(), game.world.get(x, y)) ? tr("找不到路走過去。") : tr("那一格走不進去。"), "err"); return; }
   walkGoal = { x, y, left: far ? WALK_MAX * 3 : WALK_MAX, span };
   drawMap();
   run(d, false, true);

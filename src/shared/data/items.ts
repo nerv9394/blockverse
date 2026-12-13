@@ -45,6 +45,9 @@ export const ITEMS: ItemDef[] = [
   // stories
   { id: "yutianyu", name: "于闐玉", places: null, price: 800, armor: 1 },
   { id: "yaopai",   name: "腰牌",   places: null, price: 10 },
+  { id: "jiashu",   name: "家書",   places: null, price: 0 },
+  // 《柳毅傳》: 洞庭君's gift; worn, the water parts before you
+  { id: "kaishuixi", name: "開水犀", places: null, price: 3000, armor: 2, wading: true },
   { id: "zhangbu",  name: "黑賬簿", places: null, price: 0 },
   // 《山海經·南山經》 招搖之山: 祝餘 (eat it and you are not hungry) and 迷穀 (wear it and you never lose your way)
   { id: "hurou",    name: "九尾狐肉", places: null, price: 120, food: { qi: 30, cure: "poison" } },

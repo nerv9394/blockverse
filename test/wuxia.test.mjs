@@ -1652,3 +1652,31 @@ test("三指之謎 (《崑崙奴》): both parts of the answer, said to 磨勒 a
   assert.equal(C.items.get("hurou").food.cure, "poison");
   assert.ok(g.npcs.has("jiuweihu") && g.npcs.has("boyi"), "the 山海經 beasts roam outside town");
 });
+
+test("柳毅傳書 (generation 9): the letter knocked three times on the 社橘 brings the 開水犀, and wearing it you walk on water", async () => {
+  const { canStep } = await import("../dist/shared/game.js");
+  const g = new Game("liuyi", 9);
+  assert.equal(new Game("liuyi", 8).world.places.findRoom("dt_orange"), null, "not in older worlds");
+  const p = hero(g);
+  const m = p.martial;
+  const nu = g.npcs.get("longnu");
+  p.x = nu.x; p.y = nu.y;
+  assert.ok(!g.apply({ type: "quest", player: "p", target: "牧羊女" }).message?.includes("柳毅傳書"));
+  assert.ok(g.apply({ type: "ask", player: "p", target: "牧羊女", topic: "家書" }).message.includes("柳毅傳書"));
+  assert.equal(p.inventory.jiashu, 1, "she hands over the letter");
+  const tree = g.world.places.findRoom("dt_orange");
+  p.x = tree.x; p.y = tree.y;
+  g.apply({ type: "emote", player: "p", text: "在樹上叩了一下" });
+  assert.equal(m.quests.active.progress, 0, "once is not the way");
+  g.apply({ type: "emote", player: "p", text: "解下腰帶，在橘樹上叩了三下" });
+  assert.equal(m.quests.active.progress, 1);
+  p.x = nu.x; p.y = nu.y;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(p.inventory.kaishuixi, 1);
+  assert.equal(canStep(p, "water"), false);
+  g.apply({ type: "wear", player: "p", item: "kaishuixi" });
+  assert.equal(canStep(p, "water"), true, "the water parts");
+  p.x = tree.x; p.y = tree.y;
+  assert.equal(g.apply({ type: "move", player: "p", dir: "n" }).ok, true, "onto the lake");
+  assert.equal(g.world.get(p.x, p.y), "water");
+});

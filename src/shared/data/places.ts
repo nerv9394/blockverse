@@ -330,3 +330,31 @@ PLACES.push({
   },
 });
 
+// ---------- world generation 9: 洞庭湖畔 (李朝威《柳毅傳》: the 社橘 on the lake shore, the dragon's daughter herding 雨工) ----------
+PLACES.push({
+  id: "dongting", name: "洞庭湖畔", kind: "scene", since: 9,
+  origin: { x: 30, y: -40 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 30, maxDist: 56 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "~~~~~~~~~",
+    "~~~~~~~~~",
+    "~~~~~~~~~",
+    "ggggOgggg",
+    "gg..:.Fgg",
+    "gggg:gggg",
+    "gggg:gggg",
+  ],
+  legend: {
+    "~": { tile: "water", room: "dt_lake" }, g: { tile: "grass", room: "dt_shore" }, ".": { tile: "lane", room: "dt_path" },
+    ":": { tile: "road", room: "dt_road" }, O: { tile: "grass", room: "dt_orange" }, F: { tile: "grass", room: "dt_field" },
+  },
+  rooms: {
+    dt_lake: { name: "洞庭湖", desc: "湖水浩浩蕩蕩，一眼望不到邊。湖面上霧氣迷濛，偶爾有魚躍出水面。傳說湖底住著龍君。" },
+    dt_shore: { name: "湖邊草地", desc: "湖邊長滿了青草，水鳥在淺灘上踱步，風裡帶著水氣。" },
+    dt_path: { name: "湖邊小徑", desc: "一條沿著湖岸彎彎曲曲的小路，路邊的蘆花在風裡搖。" },
+    dt_road: { name: "往洞庭的路", desc: "一條土路通到湖邊，路上很少有人走。" },
+    dt_orange: { name: "社橘", desc: "湖的南岸有一棵老大的橘樹，樹幹要幾個人才合抱得過來，枝葉濃密，鄉人叫它「社橘」，逢年過節都來這裡祭拜。樹下的泥土踩得很結實，好像常有人在這裡站著。" },
+    dt_field: { name: "路旁草坡", desc: "路旁一片青青的草坡，幾隻羊在吃草。那些羊樣子很奇怪，昂首闊步，吃草喝水都和尋常的羊不同。" },
+  },
+});
+

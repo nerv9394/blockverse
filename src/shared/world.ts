@@ -7,8 +7,9 @@ import { ROAD_STYLE } from "./data/places.js";
  *  5: sect grounds stand where the seed puts them, with roads laid to them; towns stay fixed.
  *  6: 青石鎮 gains 回春堂藥舖, 通濟當舖 and a notice board on the square.
  *  7: 臥虎溝 (沙龍 and 智化, from 《三俠五義》) stands where the seed puts it.
- *  8: 霸王莊 (惡霸 馬強) stands where the seed puts it. */
-export const CURRENT_GEN = 8;
+ *  8: 霸王莊 (惡霸 馬強) stands where the seed puts it.
+ *  9: 洞庭湖畔 (《柳毅傳》's 社橘 and the shepherdess) stands where the seed puts it. */
+export const CURRENT_GEN = 9;
 
 /** Terrain from the seed alone. Same seed + same (x, y) => same tile, everywhere. */
 export function generateTile(seed: number, x: number, y: number): string {

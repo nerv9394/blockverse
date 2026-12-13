@@ -42,6 +42,8 @@ export interface TileDef {
   color: string;       // glyph colour
   bg: string;          // tile background
   walkable: boolean;
+  /** Water: walkable for someone wearing an item with `wading` (《柳毅傳》's 開水犀). */
+  wade?: boolean;
   /** Item given when dug; null means it cannot be dug. */
   drop: string | null;
   /** Number of hits needed to dig it. */
@@ -63,6 +65,8 @@ export interface ItemDef {
   armor?: number;
   /** Worn, it keeps you from losing your way (no staggering when drunk): 《山海經》's 迷穀, 「佩之不迷」. */
   steady?: boolean;
+  /** Worn, it parts the water before you: tiles with `wade` become walkable. */
+  wading?: boolean;
   /** Value in 文: shops sell it for this and buy it back for half. */
   price?: number;
   /** A bag: holds this many things. */
@@ -181,6 +185,7 @@ export function checkContent(): string[] {
       need(C.places.list().some((p) => !!p.rooms[g.secret.room]) || C.tiles.has(g.secret.room), `quest ${q.id}: secret room ${g.secret.room}`);
       for (const it of [g.secret.wear, g.secret.wield, g.secret.carry]) if (it) need(C.items.has(it), `quest ${q.id}: secret item ${it}`);
     }
+    if (q.gives) need(C.items.has(q.gives.id), `quest ${q.id}: gives ${q.gives.id}`);
     if (q.askTopic) need(Object.keys(C.npcs.get(q.giver)?.ask ?? {}).some((k) => k.replace(/^~/, "").split("|").some((w) => q.askTopic!.split("|").includes(w))), `quest ${q.id}: giver has no topic ${q.askTopic}`);
     for (const d of q.destiny ?? []) need(C.destinies.has(d), `quest ${q.id}: destiny ${d}`);
     if (q.reward.item) need(C.items.has(q.reward.item.id), `quest ${q.id}: reward ${q.reward.item.id}`);

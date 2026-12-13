@@ -37,6 +37,9 @@ export interface ReactionDef extends Rec {
   trait?: string;
   /** Only for players born with this 天命 (C.destinies). */
   destiny?: string;
+  /** Only for players whose 正邪 is at least / at most this. */
+  virtueMin?: number;
+  virtueMax?: number;
   /** Only for players holding this degree (功名, or higher in its track). */
   degree?: string;
   /** Only once for each player. */

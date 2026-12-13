@@ -4,6 +4,17 @@
 import type { ReactionDef } from "../reactions.js";
 
 export const REACTIONS: ReactionDef[] = [
+  // 正邪 (owner 2026-12-13: 正 and 邪 are two ways, not good and evil): folk, 俠客 and 惡霸 know a name
+  { id: "folk-wary", tags: ["鎮民", "村民"], on: "enter", virtueMax: -150, chance: 0.3, cooldown: 120,
+    lines: ["$N一見你，連忙低下頭讓到一邊，不敢多看。"] },
+  { id: "folk-hail", tags: ["鎮民", "村民"], on: "enter", virtueMin: 150, chance: 0.2, cooldown: 120,
+    lines: ["$N認出了你，連連作揖：「是那位俠士！上回多虧了您！」"] },
+  { id: "hero-hunts", tags: ["俠客"], on: "enter", virtueMax: -500, chance: 0.4, cooldown: 300,
+    lines: ["$N一見你，拔出兵刃：「正邪不兩立！今日撞在我手裡，接招吧！」"], effect: "attack" },
+  { id: "bully-hunts", tags: ["惡霸"], on: "enter", virtueMin: 500, chance: 0.4, cooldown: 300,
+    lines: ["$N冷笑：「自命正道的偽君子！今日叫你知道厲害！」"], effect: "attack" },
+  { id: "bully-nod", tags: ["惡霸"], on: "enter", virtueMax: -150, chance: 0.3, cooldown: 120,
+    lines: ["$N朝你咧嘴一笑：「原來是道上的朋友，失敬失敬！」"] },
   // weather (first: the most particular lines win over general ones)
   { id: "xiaoer-rain", npc: "xiaoer", on: "enter", weather: ["drizzle", "storm"], cooldown: 60,
     lines: ["店小二拿了條乾布迎上來：「客官快進來躲躲雨！先喝碗熱茶暖暖身子。」"] },

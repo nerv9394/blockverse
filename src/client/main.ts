@@ -6,7 +6,7 @@ import { HELP_TOPICS } from "../shared/data/help.js";
 import { C } from "../shared/content.js";
 import { Game, canStep, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
 import { QUEST_MAX, actives } from "../shared/quests.js";
-import { degreeNames, formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
+import { degreeNames, virtueName, formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
 import { TICK_MS, formatClock, skyLine, weatherAt, weatherLine } from "../shared/time.js";
 import { npcLabel, npcTopics, teachesAfter, type NpcDef } from "../shared/npcs.js";
 import { artLevel, basicSkills, isBasic, pointsFor, skillName } from "../shared/skills.js";
@@ -312,6 +312,7 @@ function fingerView(name: string): void {
   const m = o.martial;
   const master = m.master ? C.npcs.get(m.master) : undefined;
   out(tr("{0}{1}　【{2}】{3}", o.nick ? `「${o.nick}」` : "", o.name, rankOf(m.exp, m), master ? tr("　{0}（師父：{1}）", master.master?.family ?? "", master.name) : "")
+    + tr("\n  名聲：{0}", virtueName(m.virtue))
     + (degreeNames(m) ? tr("\n  功名：{0}", degreeNames(m)) : "")
     + tr("{0}", o.clan ? tr("\n  幫派：{0}{1}", o.clan, game.clans.get(o.clan)?.leader === o.id ? tr("（幫主）") : "") : "")
     + tr("{0}{1}", o.praise?.length ? tr("\n  得到 {0} 人稱讚", o.praise.length) : "", o.character.desc ? `\n  ${o.character.desc}` : ""), "box");
@@ -502,6 +503,7 @@ function score(): void {
   }
   const master = m.master ? C.npcs.get(m.master) : undefined;
   out(tr("【{0}】{1}　{2}　{3}{4}\n{5}\n", rankOf(m.exp, m), c.name, race, gender, master ? tr("　{0}（師父：{1}）", master.master?.family ?? "", master.name) : "", rows.join("\n"))
+    + tr("  正邪：{0}（{1}）\n", virtueName(m.virtue), m.virtue ?? 0)
     + (degreeNames(m) ? tr("  功名：{0}\n", degreeNames(m)) : "")
     + (c.traits?.length ? tr("  特質：{0}\n", traitNames(c.traits)) : c.traits ? "" : tr("  特質：未決定（第一次 describe 時決定）\n"))
     + tr("  經驗：{0}　　潛能：{1}\n  身上：{2}　　錢莊：{3}", m.exp, m.pot, formatMoney(m.money), formatMoney(m.bank)), "box");

@@ -4,7 +4,7 @@ import { C, DUG_TILE } from "./content.js";
 import { World, key } from "./world.js";
 import { checkDesc, checkName, readTraits, rollAttributes, traitBonus, traitNames, traitPerk, type Character } from "./character.js";
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
-import { MEDITATE_MIN, baseMax, canRaise, effLevel, aloof, formatMoney, holdsDegree, meditateStep, newMartial, recover, type Martial } from "./martial.js";
+import { MEDITATE_MIN, baseMax, canRaise, effLevel, aloof, formatMoney, holdsDegree, karmaOf, meditateStep, newMartial, recover, type Martial } from "./martial.js";
 import { WEATHER_TICKS, clockAt, shichenNews, weatherAt } from "./time.js";
 import { npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./npcs.js";
 
@@ -596,6 +596,7 @@ export class Game {
         if (ap.needAttr && p.character!.attrs[ap.needAttr.attr] < ap.needAttr.min) return { ok: false, message: ap.needAttr.refuse };
         if (ap.needExp && mm.exp < ap.needExp.min) return { ok: false, message: ap.needExp.refuse };
         if (ap.needQuest && !mm.quests?.done[ap.needQuest.id]) return { ok: false, message: ap.needQuest.refuse };
+        if (ap.virtue && ((ap.virtue.min !== undefined && (mm.virtue ?? 0) < ap.virtue.min) || (ap.virtue.max !== undefined && (mm.virtue ?? 0) > ap.virtue.max))) return { ok: false, message: ap.virtue.refuse };
         mm.master = n.def.id;
         this.room(p, tr("{0}向{1}恭恭敬敬地磕了四個響頭，拜他為師。", p.name, n.def.name));
         return { ok: true, message: (leaving ? tr("你辭別了凡間的師門（{0}），從此一心向道。\n", old!.name) : "") + tr("你恭恭敬敬地向{0}磕了四個響頭，叫了一聲：「師父！」\n{1}", n.def.name, ap.accept) };
@@ -876,6 +877,7 @@ export class Game {
           if (d && !holdsDegree(mm, d.id)) { (mm.degrees ??= {})[d.track] = d.id; got.push(tr("功名：{0}", tr(d.name))); }
         }
         if (r.strip && mm.degrees?.[r.strip]) { delete mm.degrees[r.strip]; got.push(tr("革去{0}功名", tr(r.strip))); }
+        if (r.virtue) { mm.virtue = (mm.virtue ?? 0) + r.virtue; got.push(r.virtue > 0 ? tr("{0} 點正氣", r.virtue) : tr("{0} 點邪氣", -r.virtue)); }
         if (r.taint) mm.taint = (mm.taint ?? 0) + r.taint;
         if ((mm.taint ?? 0) >= TAINT_IMPEACH && mm.degrees && Object.keys(mm.degrees).some((t) => C.degrees.list().some((d) => d.track === t && d.pay))) {
           // the 御史 has your posts (those that pay), and half of what you carry as a fine
@@ -1190,6 +1192,7 @@ export class Game {
     if (q.cultivator && !m.cultivator) return false;
     if (q.degree && !holdsDegree(m, q.degree)) return false;
     if (q.mortal && aloof(m)) return false;
+    if (q.virtue && ((q.virtue.min !== undefined && (m.virtue ?? 0) < q.virtue.min) || (q.virtue.max !== undefined && (m.virtue ?? 0) > q.virtue.max))) return false;
     const done = m.quests?.done ?? {};
     if (!q.repeat && done[q.id]) return false;
     if (q.needs && !done[q.needs]) return false;
@@ -1442,6 +1445,8 @@ export class Game {
       if ((s.cool?.[r.id] ?? 0) > this.time) continue;
       if (r.destiny && p?.character?.destiny !== r.destiny) continue;
       if (r.degree && !holdsDegree(m, r.degree)) continue;
+      if (r.virtueMin !== undefined && (m?.virtue ?? 0) < r.virtueMin) continue;
+      if (r.virtueMax !== undefined && (m?.virtue ?? 0) > r.virtueMax) continue;
       if (r.trait && !(p?.character?.traits?.includes(r.trait) || p?.character?.hidden === r.trait)) continue;
       if (r.once && p && s.once?.[r.id]?.includes(p.id)) continue;
       if (r.chance !== undefined && this.rand() >= r.chance) continue;
@@ -1600,6 +1605,8 @@ export class Game {
         this.emit({ to: a.id, text: tr("你得到 {0} 點經驗和潛能。", r.exp) });
       }
       if (r?.money) { a.m.money += r.money; this.emit({ to: a.id, text: tr("你在{0}身上找到一些錢。", def.name) }); }
+      const k = karmaOf(def);
+      if (k) a.m.virtue = (a.m.virtue ?? 0) + k;
       for (const act of actives(a.m.quests)) {
         const q = C.quests.get(act.id);
         if (q && "kill" in q.goal && q.goal.kill.npc === d.id && act.progress < q.goal.kill.count) {

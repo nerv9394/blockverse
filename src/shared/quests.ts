@@ -39,6 +39,8 @@ export interface QuestDef extends Rec {
     degree?: string;
     /** 革去功名: every degree of this track is taken away. */
     strip?: string;
+    /** 正邪 moved (+ 正氣, − 邪氣). */
+    virtue?: number;
     /** 貪名 gained (a bribe taken): at TAINT_IMPEACH the 御史 has your posts. */
     taint?: number };
   /** May be taken again after it is done. */
@@ -51,6 +53,8 @@ export interface QuestDef extends Rec {
   guide?: number;
   /** Offered only to those holding this degree (or higher in its track). */
   degree?: string;
+  /** 正邪: offered only to those whose virtue is at least `min` / at most `max`. */
+  virtue?: { min?: number; max?: number };
   /** 凡間事 (功名, posts, lawsuits, wars): a 修士 from an `aloof` realm (金丹) no longer takes it up. */
   mortal?: boolean;
   /** Offered only to 修士. */

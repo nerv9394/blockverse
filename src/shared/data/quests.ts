@@ -152,7 +152,8 @@ export const QUESTS: QuestDef[] = [
     intro: "艾虎握緊拳頭：「你肯幫我？那本黑賬簿在霸王莊書房的床底下。莊裡惡奴多，最好別讓他們發現你……」",
     done: "艾虎翻著賬簿，氣得臉都紅了：「就是這個！快，拿給歐陽大俠看！」",
     goal: { bring: { item: "zhangbu", count: 1 } },
-    reward: { exp: 300, pot: 200 },
+    reward: { exp: 300, pot: 200, virtue: 20 },
+    against: ["bw-shaozhang"],
   },
   {
     id: "ouyang-maqiang", name: "北俠除霸", giver: "ouyangchun", needs: "aihu-ledger", askTopic: "霸王莊|馬強|除霸", minExp: 1500,
@@ -832,5 +833,40 @@ export const QUESTS: QuestDef[] = [
       text: "你湊到白娘子耳邊低聲道：「法海要來收你，快走！」白娘子臉色一變，深深看了許宣一眼，拉著青青從後門出去了。" } },
     reward: { exp: 2_000, pot: 800, item: { id: "lingzhi", count: 2 } },
     against: ["xh-boyu"],
+  },
+  // ---------- 正邪: the other side of the stories (2026-12-13) ----------
+  // 霸王莊: go over to 馬強
+  {
+    id: "bw-shaozhang", name: "燒賬簿", giver: "maqiang", askTopic: "投靠|入夥|跟你混|效力",
+    intro: "馬強把一壺酒推給你：「那本黑賬簿，藏在書房床底下。拿來給我，我親手燒了它。」",
+    done: "馬強把賬簿往火盆裡一扔，看著它燒成灰，哈哈大笑：「好兄弟！從今往後，你就是霸王莊的人了！」他賞了你一包銀子。",
+    goal: { bring: { item: "zhangbu", count: 1 } },
+    reward: { money: 3_000, exp: 300, virtue: -40 },
+    against: ["aihu-ledger", "ouyang-maqiang"],
+  },
+  {
+    id: "bw-jiebiao", name: "劫鏢", giver: "maqiang", needs: "bw-shaozhang", askTopic: "劫鏢|發財|買賣", repeat: true,
+    intro: "馬強道：「清平縣衙前街，走鏢的鏢師。手腳乾淨點。」",
+    done: "馬強掂了掂你帶回的鏢銀，分了一半給你：「爽快！下回有買賣，還找你。」",
+    goal: { kill: { npc: "biaoshi", count: 1 } },
+    reward: { money: 2_000, virtue: -10 },
+  },
+  // 長坂坡 / 許都: the 曹營 side
+  {
+    id: "xd-qiangadou", name: "獻阿斗", giver: "caocao", askTopic: "劉備|阿斗|長坂坡", mortal: true,
+    intro: "曹操道：「到長坂坡去，把劉備的兒子給孤帶回來。」",
+    done: "曹操抱著阿斗，哈哈大笑：「劉備啊劉備，你的兒子在孤手裡了！」他賞了你千金，又許你在帳下領兵。",
+    goal: { bring: { item: "adou", count: 1 } },
+    reward: { money: 10_000, exp: 1_500, virtue: -10 },
+    against: ["cb-jiuzhu"],
+  },
+  {
+    id: "xd-shouzhai", name: "赤壁守寨", giver: "caocao", needs: "xd-qiangadou", askTopic: "赤壁|周瑜|水寨|東吳", mortal: true,
+    intro: "曹操把令旗交給你：「孤的水寨就交給你了。到赤壁江心去，擋住東吳的火船，一連三陣！」",
+    done: "曹操大喜：「東吳的火船都被擋回去了！這江南，早晚是孤的！」他賜你一口寶刀和一箱黃金。",
+    goal: { siege: { room: "cb_river", name: "曹營水寨", men: 350, wall: 1.3, hold: true, waves: 3, hint: "帶兵到赤壁江心，守住曹營水寨，擋住東吳三波火船",
+      text: "第三波火船也被你的弓弩手射退了，那些火船在江心自己燒成了一片，東吳的人馬只好退回南岸。" } },
+    reward: { exp: 4_000, pot: 1_500, money: 30_000, virtue: -10 },
+    against: ["cb-huogong"],
   },
 ];

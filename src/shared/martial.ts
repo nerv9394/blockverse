@@ -5,6 +5,7 @@ import type { QuestLog } from "./quests.js";
 
 import { t as tr } from "./i18n.js";
 import { C } from "./content.js";
+import { TAG_KARMA, VIRTUE_RANKS } from "./data/virtue.js";
 /** A pool like XKX's qi / eff_qi / max_qi: cur ≤ eff ≤ max. eff below max means injured. */
 export interface Pool { cur: number; eff: number; max: number }
 
@@ -71,11 +72,25 @@ export interface Martial {
   found?: string[];
   /** 功名: degree id held in each track (C.degrees), e.g. 文舉 -> 舉人. */
   degrees?: Record<string, string>;
+  /** 正邪: above 0 正氣, below 邪氣 (data/virtue.ts). */
+  virtue?: number;
   /** 貪名: bribes taken; the 御史 impeaches at TAINT_IMPEACH. */
   taint?: number;
   /** 兵馬 led (rules/army.ts) and the siege quest being fought. */
   army?: { men: number; morale: number };
   battle?: string;
+}
+
+/** The 正邪 name for a virtue. */
+export function virtueName(v = 0): string {
+  return tr((VIRTUE_RANKS.find((r) => r.min === undefined || v >= r.min) ?? VIRTUE_RANKS[VIRTUE_RANKS.length - 1]).name);
+}
+
+/** Virtue a killing earns: the victim's own karma, else its first tag that has one. */
+export function karmaOf(def: { karma?: number; tags?: string[] }): number {
+  if (def.karma !== undefined) return def.karma;
+  for (const t of def.tags ?? []) if (TAG_KARMA[t] !== undefined) return TAG_KARMA[t];
+  return 0;
 }
 
 /** A 修士 high enough to stand apart from mortal affairs (金丹 on)? */

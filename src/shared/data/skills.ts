@@ -159,6 +159,11 @@ export const SKILLS: SkillDef[] = [
   // 《封神演義》 闡教 (太乙真人) and 截教 (多寶道人): 修士 only
   { id: "yuqingjue", name: "玉清訣", basic: ["force"], cultivator: true, aliases: ["玉清"] },
   { id: "shangqingjue", name: "上清訣", basic: ["force"], cultivator: true, aliases: ["上清"] },
+  // 申公豹's 旁門左道 (《封神演義》): the same root as 闡 and 截, walked the other way
+  { id: "pangmenzuodao", name: "旁門左道", basic: ["force"], cultivator: true, aliases: ["左道", "旁門"] },
+  {
+    id: "feitoushu", name: "飛頭術", basic: ["dodge"], cultivator: true, aliases: ["飛頭"],
+    dodge: ["$n把頭往空中一拋，身子一閃，頭顱在半空中打了個轉，又落回頸上。", "$n的頭忽然離了脖子，飛到一旁冷笑，$N這一招落了空。", "$n身形一晃，化作一道黑氣，在三尺外又凝成人形。"] },
   {
     id: "huojianqiang", name: "火尖槍法", basic: ["spear", "parry"], weapon: "spear", cultivator: true,
     performs: [{ name: "風火輪", minLevel: 40, neili: 100, hits: 2, dmg: 35, text: "$N腳下風火二輪呼呼作響，人隨輪轉，$w吐出三尺火焰，連刺$n兩槍！" }],

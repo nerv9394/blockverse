@@ -16,6 +16,8 @@ export interface Apprenticeship {
   needCultivator?: string;
   /** A quest that must be done first (a 投名狀). */
   needQuest?: { id: string; refuse: string };
+  /** 正邪: takes only those whose virtue is at least `min` / at most `max`. */
+  virtue?: { min?: number; max?: number; refuse: string };
   accept: string;
 }
 
@@ -51,6 +53,8 @@ export interface NpcDef {
   ferry?: { to: string; price?: number; text: string; label?: string };
   /** Raises troops for you (`recruit`, 募兵): `price` 文 a man; `cap` men at most (else your posts' troops); `needQuest`
    *  done first (else `refuse`). */
+  /** 正邪 a killer gains from this death (else by tag, data/virtue.ts). */
+  karma?: number;
   recruit?: { price: number; cap?: number; needQuest?: string; refuse?: string; text?: string };
   /** Skills it teaches once you have done one of its stories (a 奇遇: no 拜師 needed). */
   teachAfter?: { quest: string; skills: string[] };

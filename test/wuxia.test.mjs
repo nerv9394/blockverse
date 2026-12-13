@@ -2686,3 +2686,36 @@ test("女兒國 and 西湖 (generation 24): the 子母河 and the 落胎泉; mar
   assert.equal(p.inventory.boyu ?? 0, 0, "the bowl goes back");
   assert.equal(p.inventory.lingzhi, 2);
 });
+
+test("正邪: the other side of the stories (馬強's men, 曹營), virtue from deeds and killings, and 申公豹 for 修士 who lean 邪", () => {
+  const g = new Game("zhengxie", 24);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  // 霸王莊: burn the ledger for 馬強; 艾虎's errand closes
+  to("maqiang");
+  g.apply({ type: "ask", player: "p", target: "馬強", topic: "投靠" });
+  p.inventory.zhangbu = 1;
+  const r = g.apply({ type: "report", player: "p" });
+  assert.ok(r.message.includes("黑賬簿") && r.message.includes("邪氣"));
+  assert.equal(m.virtue, -40);
+  to("aihu");
+  assert.equal(g.apply({ type: "ask", player: "p", target: "艾虎", topic: "賬簿" }).message.includes("接了任務"), false);
+  // 劫鏢: killing a 鏢師 (a 武師) costs more virtue
+  to("maqiang"); g.apply({ type: "ask", player: "p", target: "馬強", topic: "劫鏢" });
+  cur(m).progress = 1;
+  g.apply({ type: "report", player: "p" });
+  assert.equal(m.virtue, -50);
+  // 曹營: 獻阿斗 closes 單騎救主
+  to("caocao"); g.apply({ type: "ask", player: "p", target: "曹操", topic: "阿斗" });
+  p.inventory.adou = 1;
+  assert.ok(g.apply({ type: "report", player: "p" }).message.includes("單騎救主"));
+  m.money = 1_000_000;
+  assert.equal(g.apply({ type: "recruit", player: "p", target: "曹操" }).ok, true, "曹操 lends troops now");
+  // 申公豹 takes only 修士 who lean 邪
+  m.cultivator = true; m.realm = 0;
+  to("shengongbao");
+  assert.equal(g.apply({ type: "apprentice", player: "p", target: "申公豹" }).ok, false, "-60 is not far enough");
+  m.virtue = -200;
+  assert.equal(g.apply({ type: "apprentice", player: "p", target: "申公豹" }).ok, true);
+});

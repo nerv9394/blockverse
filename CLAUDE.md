@@ -88,6 +88,18 @@ how to play, like GTA, with day-to-day things to do on every road, not only stor
   with a run (≈ strength × men² on each side).
 - Next: more posts and wars (水滸 征方臘, 三國 more battles), 修仙 / 西遊 batches again.
 
+## 正邪 (owner 2026-12-13: quests leaned 正派, add villains and opposed sides; then "正反只是修行方式，沒有絕對", like
+the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad one)
+- `Martial.virtue` (data/virtue.ts): neutral names from 正道領袖 to 魔道巨擘 (`virtueName`, shown in score as 正邪 and in
+  finger as 名聲). Moved by quest `reward.virtue` and by killings (`karmaOf`: `NpcDef.karma`, else `TAG_KARMA` by tag:
+  killing 鎮民 / 俠客 / 師父 leans 邪, killing 惡霸 / 賊 / 妖怪 leans 正). Gates: `QuestDef.virtue` {min,max},
+  `Apprenticeship.virtue` {min,max,refuse}, reactions `virtueMin` / `virtueMax` (folk wary of 邪 or hail 正; 俠客 attack
+  a 魔道巨擘, 惡霸 attack a 正道領袖, 惡霸 nod to their own).
+- Built: 馬強 ~投靠 燒賬簿 (against 艾虎's 黑賬簿 and 北俠除霸) → repeatable 劫鏢 (kill the 鏢師 on 清平縣's 衙前街); 曹操 ~阿斗
+  獻阿斗 (against 單騎救主; then 曹操 recruits) → ~赤壁 赤壁守寨 (hold the 曹營水寨 in three waves, against 火燒赤壁);
+  申公豹 at 崑崙's 登天石階: master (family 旁門) for 修士 with virtue ≤ −150: 旁門左道 (force), 飛頭術 (dodge).
+- Next: more 邪 sides (a mortal 邪派 master, 妖怪 sides in 西遊, 截教 against 闡教 quests), each with its own perks.
+
 ## Direction (decided)
 - Rewrite in TypeScript ("route A"). Do NOT copy code or text from 侠客行 / XKX libs or any MUD without
   a clear licence, and do not use Jin Yong names, sects, characters or plots: the owner may sell the game.

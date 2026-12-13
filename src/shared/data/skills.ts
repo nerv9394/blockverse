@@ -194,6 +194,17 @@ export const SKILLS: SkillDef[] = [
     ],
     parry: ["$n的$w一挑，把這招撥了開去。"],
   },
+  // 《說岳全傳》: 岳飛, after 槍挑小梁王
+  {
+    id: "yuejiaqiang", name: "岳家槍法", basic: ["spear", "parry"], weapon: "spear",
+    performs: [{ name: "槍挑小梁王", minLevel: 50, neili: 80, hits: 2, hit: 25, dmg: 30, text: "$N大喝一聲，$w一抖，一招「槍挑小梁王」，槍尖連挑$n兩處要害！" }],
+    moves: [
+      { text: "$N$w一擺，一招「瀝泉出水」，槍尖如毒龍出洞，刺向$n的$l。", hit: 20 },
+      { text: "$N沉肩墜肘，$w一招「精忠報國」，堂堂正正地扎向$n的$l。", dmg: 25 },
+      { text: "$N把$w舞成一團銀光，一招「八面威風」，罩住了$n的$l。", hit: 15, dmg: 10 },
+    ],
+    parry: ["$n的$w一攔一挑，把這招化解了。"],
+  },
   // 梁山泊 (《水滸傳》)
   {
     id: "spear", name: "基本槍法", aliases: ["槍", "槍法"], weapon: "spear",

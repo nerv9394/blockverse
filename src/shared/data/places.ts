@@ -892,3 +892,64 @@ PLACES.push({
     zj_road: { name: "村口", desc: "通往祝家莊的村口，路邊立著一塊石碑：「填平水泊擒晁蓋，踏破梁山捉宋江。」" },
   },
 });
+
+// ---------- world generation 19: 東京校場 (《說岳全傳》 第十一、十二回: 槍挑小梁王) and 西城 (《三國演義》 第九十五回: 空城計) ----------
+PLACES.push({
+  id: "dongjing", name: "東京校場", kind: "scene", since: 19,
+  origin: { x: 80, y: 60 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 30, maxDist: 64 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "#######",
+    "#aaTaa#",
+    "#FFFFF#",
+    "#FFFFF#",
+    "#R:::C#",
+    "###G###",
+    "ggg:ggg",
+  ],
+  legend: {
+    "#": { tile: "citywall", room: "dj_wall" }, a: { tile: "house", room: "dj_house" }, T: { tile: "hall", room: "dj_stand" },
+    F: { tile: "grass", room: "dj_field" }, R: { tile: "lane", room: "dj_range" }, C: { tile: "floor", room: "dj_camp" },
+    ":": { tile: "road", room: "dj_road" }, G: { tile: "gate", room: "dj_gate" }, g: { tile: "grass", room: "dj_out" },
+  },
+  rooms: {
+    dj_wall: { name: "校場圍牆", desc: "校場四周的圍牆。" },
+    dj_house: { name: "看臺", desc: "校場北面的看臺，坐滿了來看武舉的人。" },
+    dj_stand: { name: "演武廳", desc: "演武廳上並排擺著幾張公案，主考官坐在上面，看校場上的舉子比試弓馬刀石。" },
+    dj_field: { name: "校場", desc: "好大一片校場，四面插著五色旗號，各路應武舉的舉子都在這裡比試。場邊放著一排大小不等的石墩。" },
+    dj_range: { name: "箭道", desc: "一條長長的箭道，盡頭立著幾個箭垛，紅心小得像一枚銅錢。" },
+    dj_camp: { name: "營房", desc: "校場邊上的營房，一個黑臉大漢正在裡面大口吃肉。" },
+    dj_road: { name: "校場甬道", desc: "從校場大門通進來的甬道。" },
+    dj_gate: { name: "校場大門", desc: "東京校場的大門，門口兵丁盤查應試的舉子。" },
+    dj_out: { name: "校場外", desc: "校場外面的空地，看熱鬧的人擠來擠去。" },
+  },
+});
+
+PLACES.push({
+  id: "xicheng", name: "西城", kind: "scene", since: 19,
+  origin: { x: -80, y: 60 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 30, maxDist: 64 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "#######",
+    "#hhhhh#",
+    "#..:..#",
+    "##ZGZ##",
+    "ggg:ggg",
+    "ggg:ggg",
+    "ggg:ggg",
+  ],
+  legend: {
+    "#": { tile: "citywall", room: "xc_wall" }, h: { tile: "house", room: "xc_house" }, ".": { tile: "lane", room: "xc_street" },
+    ":": { tile: "road", room: "xc_road" }, Z: { tile: "floor", room: "xc_tower" }, G: { tile: "gate", room: "xc_gate" },
+    g: { tile: "grass", room: "xc_out" },
+  },
+  rooms: {
+    xc_wall: { name: "城牆", desc: "西城低矮的土城牆。" },
+    xc_house: { name: "民居", desc: "城裡的民居，百姓聽說魏兵要來，都關門閉戶。" },
+    xc_street: { name: "西城城內", desc: "一座小小的西城，城中只有些老弱殘兵，人人臉上都帶著驚慌。" },
+    xc_road: { name: "城中大道", desc: "城中的大道直通城門。" },
+    xc_tower: { name: "城樓", desc: "城門上的敵樓，憑欄望去，城外大道一覽無遺。樓上擺著一張几案、一座香爐。" },
+    xc_gate: { name: "西城城門", desc: "西城的城門，兩扇大門厚重陳舊。" },
+    xc_out: { name: "西城城外", desc: "城外塵土飛揚，遠遠傳來戰鼓的聲音。" },
+  },
+});

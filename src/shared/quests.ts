@@ -22,7 +22,11 @@ export interface QuestDef extends Rec {
        *  it over; leaving does too). */
       waits?: number;
       /** Where it takes you when it comes true (through the waterfall into 水簾洞). */
-      moveTo?: string } }
+      moveTo?: string;
+      /** Only with this skill at least this level (舉石 needs strength in the fists). */
+      minSkill?: { id: string; level: number };
+      /** Only with no troops at your back (空城計). */
+      noArmy?: boolean } }
     /** 攻城: lead troops against `men` defenders (each counted `wall` times) from `room`; `moveTo` when it falls. */
     | { siege: { room: string; name: string; men: number; wall?: number; hint: string; text: string; moveTo?: string } };
   reward: { exp?: number; pot?: number; money?: number; item?: { id: string; count: number }; cultivator?: boolean;

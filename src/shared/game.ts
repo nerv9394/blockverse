@@ -1317,6 +1317,8 @@ export class Game {
     if (g.wear && m.wear !== g.wear) return;
     if (g.wield && m.wield !== g.wield) return;
     if (g.carry && !p.inventory[g.carry]) return;
+    if (g.minSkill && (m.skills[g.minSkill.id]?.lv ?? 0) < g.minSkill.level) return;
+    if (g.noArmy && m.army?.men) return;
     // a word "A+B" needs every part said (in one line)
     if (g.words && !(words && g.words.some((w) => w.split("+").every((part) => words.includes(part))))) return;
     if (g.waits) {

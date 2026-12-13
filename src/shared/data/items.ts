@@ -94,4 +94,8 @@ export const ITEMS: ItemDef[] = [
   // 清平縣 / 祝家莊 (world generation 18)
   { id: "liangcao", name: "糧草", places: null, price: 60, grain: true },
   { id: "xingletu", name: "行樂圖", places: null, price: 0 },
+  // 東京校場 / 西城 (world generation 19)
+  { id: "gong", name: "長弓", places: null, price: 300 },
+  { id: "qin", name: "瑤琴", places: null, price: 0 },
+  { id: "yushan", name: "羽扇", places: null, price: 800, armor: 2, steady: true },
 ];

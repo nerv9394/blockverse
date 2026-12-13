@@ -2391,3 +2391,70 @@ test("祝家莊 (generation 18): 盤陀路 by the 白楊, then a siege with 梁�
   m.cultivator = true; m.realm = C.realms.list().findIndex((r) => r.aloof);
   assert.equal(g.apply({ type: "recruit", player: "p", target: "宋江" }).ok, false);
 });
+
+test("東京校場 (generation 19): 武舉 by bow and stone; 槍挑小梁王 against 讓魁; then a 統制 raising troops", () => {
+  const g = new Game("wuju", 19);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const room = (id) => { const r = g.world.places.findRoom(id); p.x = r.x; p.y = r.y; };
+  to("zongze");
+  g.apply({ type: "quest", player: "p", target: "宗澤" });
+  room("dj_range");
+  g.apply({ type: "emote", player: "p", text: "拉弓射箭" });
+  assert.equal(cur(m).progress, 0, "no bow, no arms");
+  p.inventory.gong = 1; m.skills.unarmed = { lv: 60, pts: 0 };
+  g.apply({ type: "emote", player: "p", text: "拉弓射箭" });
+  assert.equal(cur(m).progress, 1);
+  to("zongze"); g.apply({ type: "report", player: "p" });
+  g.apply({ type: "quest", player: "p", target: "宗澤" });
+  room("dj_field"); g.apply({ type: "emote", player: "p", text: "雙手舉起石墩" });
+  to("zongze"); g.apply({ type: "report", player: "p" });
+  assert.equal(m.degrees["武舉"], "wujuren");
+  // both offers in hand; killing 小梁王 wins the day and closes the bribe
+  g.apply({ type: "quest", player: "p", target: "宗澤" });
+  to("zhangbangchang");
+  g.apply({ type: "ask", player: "p", target: "張邦昌", topic: "銀子" });
+  assert.equal(m.quests.list.length, 2);
+  m.quests.list.find((x) => x.id === "dj-duokui").progress = 1;
+  to("zongze");
+  const r = g.apply({ type: "report", player: "p" });
+  assert.ok(r.message.includes("讓魁"));
+  assert.equal(m.degrees["武舉"], "wuzhuangyuan");
+  // 岳飛 teaches; 從軍 makes a 統制 who raises 1500 with 牛皋
+  to("yuefei");
+  m.jing.cur = m.jing.max = 3000; m.exp = 200_000; m.pot = 500;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "岳飛", skill: "yuejiaqiang", times: 1 }).ok, true);
+  to("zongze"); g.apply({ type: "quest", player: "p", target: "宗澤" });
+  const camp = g.world.places.findRoom("dj_camp"); p.x = camp.x - 1; p.y = camp.y;
+  g.apply({ type: "move", player: "p", dir: "e" });
+  to("zongze"); g.apply({ type: "report", player: "p" });
+  assert.equal(m.degrees["武職"], "tongzhi");
+  to("niugao"); m.money = 1_000_000;
+  g.apply({ type: "recruit", player: "p", target: "牛皋" });
+  assert.equal(m.army.men, 1500);
+});
+
+test("西城 (generation 19): 空城計: open the gate, then play the 琴 on the tower alone and silent", () => {
+  const g = new Game("xicheng", 19);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const room = (id) => { const r = g.world.places.findRoom(id); p.x = r.x; p.y = r.y; };
+  to("wangping");
+  g.apply({ type: "ask", player: "p", target: "王平", topic: "司馬懿" });
+  room("xc_gate"); g.apply({ type: "say", player: "p", text: "把城門大大打開" });
+  to("wangping"); g.apply({ type: "report", player: "p" });
+  g.apply({ type: "quest", player: "p", target: "王平" });
+  assert.equal(p.inventory.qin, 1);
+  m.army = { men: 100, morale: 100 };
+  room("xc_tower");
+  for (let i = 0; i < 31; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal(cur(m).progress, 0, "troops at your back: 司馬懿 sees through it");
+  delete m.army;
+  for (let i = 0; i < 31; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal(cur(m).progress, 1);
+  to("wangping"); g.apply({ type: "report", player: "p" });
+  assert.equal(p.inventory.yushan, 1);
+  assert.equal(p.inventory.qin ?? 0, 0, "the 琴 goes back");
+});

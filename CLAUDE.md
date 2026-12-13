@@ -75,7 +75,11 @@ how to play, like GTA, with day-to-day things to do on every road, not only stor
   sells 糧草; 灰闌記 (張海棠, the chalk circle) against 馬大娘's 收下茶錢 (taint); 梅氏 鬼斷家私 (《喻世明言》 滕大尹: the will in the
   行樂圖's mount); 考績 after 灰闌 → 知府). 祝家莊 (《水滸傳》): 宋江 ~祝家莊 → 鍾離老人's 白楊樹 rule gets you through the 盤陀路
   (moveTo 獨龍岡下) → 三打祝家莊 with 宋江's troops (recruit for 梁山 after 投名狀), 孫立 opens the gate (moveTo 莊內), 祝彪.
-- Next: 武舉 (《說岳全傳》 槍挑小梁王), 守城 (空城計), more posts and wars (三國 赤壁, 水滸 征方臘).
+- Built (world generation 19): 東京校場 (《說岳全傳》): 宗澤's 武舉 (箭道: carry 長弓 from 牛皋 + 射, secret `minSkill` 拳腳 20 →
+  武秀才; 舉+石 with 拳腳 50 → 武舉人; 槍挑小梁王 = kill 柴桂 → 武狀元) against 張邦昌's 讓魁 (認輸: money, taint, 武進士);
+  岳飛 teaches 岳家槍法 after it; 從軍 → 統制 (track 武職, 1500 troops, 牛皋 recruits). 西城 (《三國演義》 空城計): 王平 ~司馬懿 →
+  open the gate (開+門) → on the 城樓 with the 瑤琴, `noArmy` (secret: no troops led) and `waits` 30 → 羽扇.
+- Next: real 守城 battles (defenders' side), more posts and wars (三國 赤壁, 水滸 征方臘).
 
 ## Direction (decided)
 - Rewrite in TypeScript ("route A"). Do NOT copy code or text from 侠客行 / XKX libs or any MUD without
@@ -183,7 +187,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 ## Content growth (owner 2026-12-13: add 武功, character stories, 迷題 and 門派 a little at a time)
 - Tools for stories and puzzles (all records): an ask topic written `"~…"` is answered but never offered (`npcTopics`), so
   one person's story leads you to ask another; `QuestDef.askTopic` hides a quest until its giver is asked that word (plain
-  任務 never gives it, and no 接任務 chip shows); goal `secret` (`room`, `night`, `shichen`, `weather`, `wear`, `wield`, `carry`, `words`, `waits`: heartbeats of silence in
+  任務 never gives it, and no 接任務 chip shows); goal `secret` (`room`, `night`, `shichen`, `weather`, `wear`, `wield`, `carry`, `minSkill`, `noArmy`, `words`, `waits`: heartbeats of silence in
   the room, a word or leaving starts over (`active.waited`); checked on
   entering, each heartbeat and on say / emote by `Game.secretCheck`; the quest log shows only `hint`, `text` is the scene
   when it comes true); `NpcDef.teachAfter` (a 奇遇: skills taught once its story is done, no 拜師); `ReactionDef.item` hands the player
@@ -291,7 +295,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `PlaceLayout` (seed + gen): fixed places, then scattered ones (no overlaps), then a road (ROAD_STYLE: 官道,
   bridges over water) from the starting town's nearest gate to each scattered place's `entrance`. Use
   `world.placeAt` / `world.places.findRoom|findTile|spawnSpot|respawnSpot|gateSpot`. 青石鎮 has gen-2 and gen-3
-  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山; gen 17 adds 應天府; gen 18 adds 清平縣 and 祝家莊. Balance rule: race bonuses sum to the same
+  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山; gen 17 adds 應天府; gen 18 adds 清平縣 and 祝家莊; gen 19 adds 東京校場 and 西城. Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.

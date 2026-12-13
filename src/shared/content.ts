@@ -203,6 +203,7 @@ export function checkContent(): string[] {
       if (g.secret.moveTo) need(C.places.list().some((p) => !!p.rooms[g.secret.moveTo!]), `quest ${q.id}: moveTo ${g.secret.moveTo}`);
       for (const w of g.secret.weather ?? []) need(C.weathers.has(w), `quest ${q.id}: weather ${w}`);
       for (const it of [g.secret.wear, g.secret.wield, g.secret.carry]) if (it) need(C.items.has(it), `quest ${q.id}: secret item ${it}`);
+      if (g.secret.minSkill) need(C.skills.has(g.secret.minSkill.id), `quest ${q.id}: secret skill ${g.secret.minSkill.id}`);
     }
     if ("siege" in g) {
       need(C.places.list().some((p) => !!p.rooms[g.siege.room]), `quest ${q.id}: siege room ${g.siege.room}`);

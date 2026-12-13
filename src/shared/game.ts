@@ -1192,6 +1192,7 @@ export class Game {
     if (q.cultivator && !m.cultivator) return false;
     if (q.degree && !holdsDegree(m, q.degree)) return false;
     if (q.mortal && aloof(m)) return false;
+    if (q.family && (m.master ? C.npcs.get(m.master)?.master?.family : undefined) !== q.family) return false;
     if (q.virtue && ((q.virtue.min !== undefined && (m.virtue ?? 0) < q.virtue.min) || (q.virtue.max !== undefined && (m.virtue ?? 0) > q.virtue.max))) return false;
     const done = m.quests?.done ?? {};
     if (!q.repeat && done[q.id]) return false;

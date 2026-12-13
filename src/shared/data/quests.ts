@@ -904,4 +904,21 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 1_500, pot: 600, virtue: -15 },
     against: ["hy-erdiao"],
   },
+  // ---------- 誅仙陣 (world generation 26; 《封神演義》): 闡教 against 截教 ----------
+  {
+    id: "zx-pozhen", name: "破誅仙陣", giver: "guangchengzi", askTopic: "誅仙陣|破陣|四劍", family: "闡教",
+    intro: "廣成子道：「去八卦臺，拿下烏雲仙，把誅仙劍帶回來。這一陣，關係兩教的氣數。」",
+    done: "廣成子接過誅仙劍看了看，又還給你：「此劍凶厲，你好生收著，莫要輕用。」蘆篷前慶雲大盛，闡教眾仙齊聲稱善。",
+    goal: { kill: { npc: "wuyunxian", count: 1 } },
+    reward: { exp: 8_000, pot: 3_000 },
+    against: ["zx-shouzhen"],
+  },
+  {
+    id: "zx-shouzhen", name: "守誅仙陣", giver: "wuyunxian", askTopic: "誅仙陣|守陣|廣成子", family: "截教",
+    intro: "烏雲仙道：「去蘆篷，把廣成子打下來！他的番天印，就歸你了。」",
+    done: "烏雲仙大笑：「闡教少了廣成子，看他們還怎麼破陣！」截教營裡萬仙齊聲吶喊。",
+    goal: { kill: { npc: "guangchengzi", count: 1 } },
+    reward: { exp: 8_000, pot: 3_000 },
+    against: ["zx-pozhen"],
+  },
 ];

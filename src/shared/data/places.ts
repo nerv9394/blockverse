@@ -1272,3 +1272,34 @@ PLACES.push({
     xy_out: { name: "襄陽城外", desc: "襄陽城外，遠遠望得見王府裡那座高聳的沖霄樓。" },
   },
 });
+
+// ---------- world generation 26: 界牌關 誅仙陣 (《封神演義》 第七十七、七十八回): 闡教 and 截教 face each other ----------
+PLACES.push({
+  id: "zhuxianzhen", name: "誅仙陣", kind: "scene", since: 26,
+  origin: { x: -60, y: 130 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 44, maxDist: 84 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "^^^^^^^",
+    "^AzZzB^",
+    "^z:::z^",
+    "^^^:^^^",
+    "gg.:.gg",
+    "gg.:.gg",
+    "ggg:ggg",
+  ],
+  legend: {
+    "^": { tile: "stone", room: "zx_rock" }, A: { tile: "hut", room: "zx_chan" }, B: { tile: "hut", room: "zx_jie" },
+    z: { tile: "grass", room: "zx_fog" }, Z: { tile: "floor", room: "zx_tai" }, ":": { tile: "road", room: "zx_path" },
+    ".": { tile: "grass", room: "zx_camp" }, g: { tile: "grass", room: "zx_out" },
+  },
+  rooms: {
+    zx_rock: { name: "山石", desc: "界牌關外的山石。" },
+    zx_chan: { name: "蘆篷", desc: "闡教門人搭起的蘆篷，篷前慶雲繚繞，幾位仙人正在商議破陣。" },
+    zx_jie: { name: "截教營", desc: "截教門人的營帳，旌旗上畫著奇形怪狀的符籙，萬仙來朝的聲勢。" },
+    zx_fog: { name: "陣中殺氣", desc: "陣裡殺氣騰騰，陰風颯颯，冷霧飄飄，看不清前後左右。" },
+    zx_tai: { name: "八卦臺", desc: "誅仙陣的中央，一座八卦臺，四面懸著四口寶劍：誅仙、戮仙、陷仙、絕仙。劍光一動，便是天仙也難逃。" },
+    zx_path: { name: "陣門", desc: "誅仙陣的陣門，門上掛著一口寶劍，寒光逼人。" },
+    zx_camp: { name: "關前", desc: "界牌關前，兩教的門人各守一邊，誰也不讓誰。" },
+    zx_out: { name: "界牌關外", desc: "界牌關外的荒野。" },
+  },
+});

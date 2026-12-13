@@ -121,4 +121,7 @@ export const ITEMS: ItemDef[] = [
   { id: "boyu", name: "缽盂", places: null, price: 0 },
   // 襄陽王府 (world generation 25)
   { id: "mengshu", name: "盟書", places: null, price: 0 },
+  // 誅仙陣 (world generation 26)
+  { id: "zhuxianjian", name: "誅仙劍", places: null, price: 0, weapon: { kind: "sword", damage: 60 } },
+  { id: "fantianyin", name: "番天印", places: null, price: 0, charm: { neili: 110, dmg: 150, stun: 2, keep: true } },
 ];

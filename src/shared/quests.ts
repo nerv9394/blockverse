@@ -53,6 +53,8 @@ export interface QuestDef extends Rec {
   guide?: number;
   /** Offered only to those holding this degree (or higher in its track). */
   degree?: string;
+  /** Offered only to disciples of this line (the master's `master.family`, e.g. 闡教 or 截教). */
+  family?: string;
   /** 正邪: offered only to those whose virtue is at least `min` / at most `max`. */
   virtue?: { min?: number; max?: number };
   /** 凡間事 (功名, posts, lawsuits, wars): a 修士 from an `aloof` realm (金丹) no longer takes it up. */

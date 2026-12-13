@@ -2179,4 +2179,39 @@ export const NPCS: NpcDef[] = [
     ferry: { to: "xy_yard", label: "隨沈仲元下樓", text: "沈仲元領著你，從樓後一條暗梯下去，避開了所有的機關。" },
     skills: { unarmed: 120, dodge: 150, jiguan: 150 }, exp: 300_000,
   },
+  // ---------- 誅仙陣 (world generation 26; 《封神演義》) ----------
+  {
+    id: "guangchengzi", name: "廣成子", ids: ["guangchengzi", "廣成子"], gender: "male", tags: ["修士"],
+    desc: "闡教十二金仙之首，頭挽雙髻，手托一方番天印，站在蘆篷前望著誅仙陣，神色凝重。",
+    home: { room: "zx_chan" },
+    greet: "廣成子稽首道：「道友是闡教門下？來得正好。」",
+    chat: ["廣成子嘆道：「通天師叔擺下這誅仙陣，非四聖不能破。」"],
+    ask: {
+      "~誅仙陣|破陣|四劍": "廣成子道：「陣中懸著四口寶劍，有守劍的截教門人烏雲仙。你若是闡教門下，便去八卦臺，替貧道把烏雲仙拿下，奪了那口誅仙劍。」",
+      "番天印": "廣成子把番天印一托：「此印打下來，便是山也壓得粉碎。」",
+    },
+    skills: { force: 250, yuqingjue: 260, dodge: 200, parry: 200, sword: 200 }, exp: 6_000_000,
+    drops: [{ item: "fantianyin", chance: 1 }],
+  },
+  {
+    id: "wuyunxian", name: "烏雲仙", ids: ["wuyunxian", "烏雲仙"], gender: "male", tags: ["修士"],
+    desc: "截教的烏雲仙，面如黑漆，手執一口混元錘，守在八卦臺上，四口寶劍在他身後寒光閃閃。",
+    home: { room: "zx_tai" },
+    greet: "烏雲仙喝道：「誰敢闖我誅仙陣！」",
+    chat: ["烏雲仙按著寶劍：「闡教欺我截教太甚！」"],
+    ask: {
+      "~誅仙陣|守陣|廣成子": "烏雲仙咬牙道：「闡教仗著人多，要破我師父的誅仙陣。那廣成子就在蘆篷裡。你若是截教門下，去替我把他打下來，奪了他的番天印！」",
+    },
+    skills: { unarmed: 200, force: 220, shangqingjue: 220, dodge: 160, parry: 180 }, exp: 2_500_000,
+    drops: [{ item: "zhuxianjian", chance: 1 }],
+  },
+  {
+    id: "zhenmen", name: "守陣童子", ids: ["tongzi", "守陣童子"], gender: "male", tags: ["修士"],
+    desc: "一個守陣門的童子，見了人就問是哪一教的門下。",
+    home: { room: "zx_path" },
+    greet: "守陣童子道：「這是誅仙陣，凡人進去，有死無生。」",
+    chat: ["守陣童子打了個寒噤：「陣裡殺氣好重。」"],
+    ask: { "誅仙陣": "守陣童子道：「通天教主擺的陣。闡教在左邊的蘆篷，截教在右邊的營帳。兩邊都在找幫手。」" },
+    skills: {}, exp: 500,
+  },
 ];

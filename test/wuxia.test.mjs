@@ -2758,3 +2758,20 @@ test("襄陽王府 (generation 25): break the 銅網陣 with 機關 and take the
     to2("niumowang"); assert.ok(g2.apply({ type: "report", player: "p" }).message.includes("二調芭蕉扇"));
   }
 });
+
+test("誅仙陣 (generation 26): only a 闡教 disciple may break it, only a 截教 one may hold it; one side closes the other", () => {
+  const g = new Game("zhuxian", 26);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  m.cultivator = true; m.realm = 0;
+  to("guangchengzi");
+  assert.equal(g.apply({ type: "ask", player: "p", target: "廣成子", topic: "誅仙陣" }).message.includes("接了任務"), false, "not 闡教");
+  m.master = "taiyi";
+  assert.ok(g.apply({ type: "ask", player: "p", target: "廣成子", topic: "誅仙陣" }).message.includes("接了任務"));
+  cur(m).progress = 1;
+  g.apply({ type: "report", player: "p" });
+  m.master = "duobao";
+  to("wuyunxian");
+  assert.equal(g.apply({ type: "ask", player: "p", target: "烏雲仙", topic: "誅仙陣" }).message.includes("接了任務"), false, "closed by the other side");
+});

@@ -162,6 +162,14 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 800, pot: 400, money: 1000 },
   },
   {
+    id: "mole-sanzhi", name: "三指之謎", giver: "mole", askTopic: "啞謎|三指|手語|暗號|鏡子", minExp: 50,
+    intro: "磨勒抱著手臂：「猜中了，老奴教你兩手翻牆的本事；猜不中，就回去再想想。」",
+    done: "磨勒哈哈一笑：「好心思！崔郎要是有你一半機靈，也不用老奴費事了。來，老奴教你怎樣揹著人翻牆。」",
+    goal: { secret: { room: "street_s", night: true, words: ["十五+三院", "十五+第三"], hint: "夜裡在南大街，對磨勒說出紅綃啞謎的答案（什麼時候、在哪裡）",
+      text: "磨勒眼睛一亮：「對了！一品府裡有十院歌姬，立三指是說第三院；反掌三次，十五根指頭，是十五日；胸前的小鏡子，是十五夜月圓如鏡。崔郎就是那夜三更去的！」" } },
+    reward: { exp: 200, pot: 150 },
+  },
+  {
     id: "destiny-smith", name: "鐵匠的傳人", giver: "zhangtiejiang", destiny: ["jiangxin"], needs: "smith-iron",
     intro: "「你這雙手，是打鐵的料！我年紀大了，想找個傳人。給我帶五塊鐵來，我把壓箱底的手藝教給你。」",
     done: "張鐵匠一邊打鐵一邊講解火候，你看得如痴如醉。「好好練，青石鎮的爐火就靠你了。」",

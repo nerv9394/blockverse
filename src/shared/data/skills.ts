@@ -131,6 +131,11 @@ export const SKILLS: SkillDef[] = [
     ],
     parry: ["$n$w輕輕一撥，這招便像撞進了棉花裡。"],
   },
+  // 磨勒 崑崙奴 (taught after his story 三指之謎)
+  {
+    id: "feiteng", name: "崑崙飛騰", basic: ["dodge"],
+    dodge: ["$n雙足一點，像揹著人越過十重高牆那樣，輕飄飄地落到一旁。", "$n赤腳一蹬，人已經在$N頭頂上了。", "$n往後一縱，無聲無息，好像一片落葉。"],
+  },
   // 聶隱娘 (taught after her story 一擊不中, no 拜師)
   {
     id: "miemengshen", name: "蠛蠓身法", basic: ["dodge"],

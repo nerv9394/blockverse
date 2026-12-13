@@ -1171,7 +1171,8 @@ export class Game {
     if (g.wear && m.wear !== g.wear) return;
     if (g.wield && m.wield !== g.wield) return;
     if (g.carry && !p.inventory[g.carry]) return;
-    if (g.words && !(words && g.words.some((w) => words.includes(w)))) return;
+    // a word "A+B" needs every part said (in one line)
+    if (g.words && !(words && g.words.some((w) => w.split("+").every((part) => words.includes(part))))) return;
     log!.active!.progress = 1;
     this.emit({ to: p.id, text: `${g.text}\n${tr("（任務「{0}」：辦成了，可以回去交差了）", q.name)}` });
   }

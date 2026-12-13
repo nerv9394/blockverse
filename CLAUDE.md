@@ -148,8 +148,11 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   drunken staggering, 「佩之不迷」); 說書先生 ~山海經 tells of them.
 - Done (world generation 8): 霸王莊 (惡霸 馬強, aggressive 惡奴 in the yard): 艾虎 ~賬簿 → search the 書房 (sneaking past the
   惡奴 helps) for the 黑賬簿 → back to 艾虎 → 歐陽春 ~馬強 gives 北俠除霸 (kill 馬強) → he teaches 北俠心法.
-- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): a sect for 歐陽春 (北俠) with grounds; more
-  《山海經》 beasts guarding herbs; later 劍仙篇.
+- Done: 磨勒「三指之謎」 (裴鉶《崑崙奴》: 紅綃 立三指、反三掌、指胸前小鏡子 = 第三院, 十五夜月圓): 說書先生 ~崑崙奴 → 磨勒
+  (night, 南大街) ~啞謎 → say both 十五 and 第三院 there (a `words` entry "A+B" needs every part) → 崑崙飛騰. 《山海經》:
+  九尾狐 (east, aggressive; 九尾狐肉 cures poison, 「食者不蠱」) and 猼訑 (south; 猼訑皮 armour); 說書先生 ~九尾狐.
+- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): a sect for 歐陽春 (北俠) with grounds; later
+  劍仙篇.
 
 ## Architecture rules
 - `src/shared/` holds ALL game rules, world generation, room text and command parsing. Pure TypeScript:

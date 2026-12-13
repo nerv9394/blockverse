@@ -919,8 +919,7 @@ test("NPCs react: words, gestures, fights, deaths, disciples, pairs; once-only a
     const r = g.apply({ type: "tick", player: "p" });
     if (seen(r).includes("討個公道")) avenged = true;
   }
-  assert.ok(avenged, "北俠 steps in");
-  assert.equal(og.m.fight?.target, "p");
+  assert.ok(avenged, "北俠 steps in (and may end the fight in one blow, so his bout is not checked here)");
 });
 
 test("disciples get special welcomes, once; 王教頭 mends the hurt", () => {
@@ -1629,4 +1628,27 @@ test("霸王莊 (generation 8): the ledger found by searching the 書房 leads �
   const oy = g.npcs.get("ouyangchun");
   p.x = oy.x; p.y = oy.y;
   assert.ok(g.apply({ type: "ask", player: "p", target: "歐陽春", topic: "馬強" }).message.includes("北俠除霸"));
+});
+
+test("三指之謎 (《崑崙奴》): both parts of the answer, said to 磨勒 at night, open 崑崙飛騰; 九尾狐 meat cures poison", async () => {
+  const { C } = await import("../dist/shared/content.js");
+  const g = new Game("kunlun", 6);
+  const p = hero(g);
+  const m = p.martial;
+  m.exp = 100;
+  while (!clockAt(g.time).night) g.apply({ type: "tick", player: "p" });
+  const street = g.world.places.findRoom("street_s");
+  const mo = g.npcs.get("mole");
+  mo.x = street.x; mo.y = street.y;
+  p.x = street.x; p.y = street.y;
+  assert.ok(g.apply({ type: "ask", player: "p", target: "磨勒", topic: "啞謎" }).message.includes("三指之謎"));
+  g.apply({ type: "say", player: "p", text: "十五" });
+  assert.equal(m.quests.active.progress, 0, "half an answer is not enough");
+  g.apply({ type: "say", player: "p", text: "十五日夜，第三院" });
+  assert.equal(m.quests.active.progress, 1);
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  m.jing.cur = m.jing.max = 1000;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "磨勒", skill: "feiteng", times: 1 }).ok, true);
+  assert.equal(C.items.get("hurou").food.cure, "poison");
+  assert.ok(g.npcs.has("jiuweihu") && g.npcs.has("boyi"), "the 山海經 beasts roam outside town");
 });

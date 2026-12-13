@@ -11,7 +11,7 @@ export interface QuestDef extends Rec {
   done: string;
   goal: { kill: { npc: string; count: number } } | { bring: { item: string; count: number } } | { visit: { room: string; name: string } }
     | { skill: { id: string; level: number } }
-    /** A 迷題: be in `room` (at night / wearing an item / wielding one / saying one of `words` there); `hint` is all the
+    /** A 迷題: be in `room` (at night / wearing an item / wielding one / saying one of `words` there, where "A+B" needs both); `hint` is all the
      *  quest log says, `text` is what happens when it comes true. */
     | { secret: { room: string; hint: string; text: string; night?: boolean; wear?: string; wield?: string; carry?: string; words?: string[] } };
   reward: { exp?: number; pot?: number; money?: number; item?: { id: string; count: number } };

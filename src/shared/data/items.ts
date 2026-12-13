@@ -47,6 +47,8 @@ export const ITEMS: ItemDef[] = [
   { id: "yaopai",   name: "腰牌",   places: null, price: 10 },
   { id: "zhangbu",  name: "黑賬簿", places: null, price: 0 },
   // 《山海經·南山經》 招搖之山: 祝餘 (eat it and you are not hungry) and 迷穀 (wear it and you never lose your way)
+  { id: "hurou",    name: "九尾狐肉", places: null, price: 120, food: { qi: 30, cure: "poison" } },
+  { id: "boyipi",   name: "猼訑皮", places: null, price: 400, armor: 4 },
   { id: "zhuyu",    name: "祝餘",   places: null, price: 80, food: { qi: 50, jing: 20 } },
   { id: "migu",     name: "迷穀",   places: null, price: 200, armor: 1, steady: true },
 ];

@@ -1440,3 +1440,33 @@ PLACES.push({
       finds: { item: "qingxiangjinchi", text: "你循著蟲鳴撥開荊棘，只見一隻蟲伏在石下，巨身修尾，青項金翅——好一隻上等的促織！你屏住氣，用手一撲，把牠罩住了。" } },
   },
 });
+
+// ---------- world generation 30: 海外諸國 (《鏡花緣》 第十一至十四回: 君子國, 大人國) ----------
+PLACES.push({
+  id: "haiwai", name: "海外諸國", kind: "scene", since: 30,
+  origin: { x: -150, y: 20 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 40, maxDist: 80 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "~~~~~~~",
+    "JJ~P~DD",
+    "JJ:::DD",
+    "~~~:~~~",
+    "bbb:bbb",
+    "ggg:ggg",
+    "ggg:ggg",
+  ],
+  legend: {
+    "~": { tile: "water", room: "hw_sea" }, J: { tile: "lane", room: "hw_junzi" }, P: { tile: "pier", room: "hw_ship" },
+    D: { tile: "grass", room: "hw_daren" }, ":": { tile: "pier", room: "hw_plank" }, b: { tile: "sand", room: "hw_beach" },
+    g: { tile: "grass", room: "hw_shore" },
+  },
+  rooms: {
+    hw_sea: { name: "海上", desc: "茫茫大海，海外諸國像珠子一樣散在海上。" },
+    hw_junzi: { name: "君子國", desc: "君子國的市集，人人衣冠整齊，好讓不爭。賣東西的說自己的貨不好、價錢太高，買東西的反說人家貨好價賤，硬要多給錢。" },
+    hw_ship: { name: "林之洋的船", desc: "一艘販貨的海船，船頭一個商人在清點貨物，一位老舵工在看海圖。" },
+    hw_daren: { name: "大人國", desc: "大人國的人，腳下都踏著一朵雲，雲的顏色隨心而生：光明正大的生彩雲，心術不正的生黑雲，想藏也藏不住。" },
+    hw_plank: { name: "棧橋", desc: "連接各國的木棧橋。" },
+    hw_beach: { name: "海灘", desc: "海邊的沙灘。" },
+    hw_shore: { name: "海岸", desc: "通往海外諸國的海岸。" },
+  },
+});

@@ -2882,3 +2882,21 @@ test("華陰縣 (generation 29): 鬥蟲 for stakes (odds by strength, a beaten c
   to("chengming"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.equal(p.inventory.xiaocuzhi ?? 0, 0);
 });
+
+test("海外諸國 (generation 30): 君子國 haggles upward; in 大人國 the cloud underfoot shows 正邪", () => {
+  const g = new Game("jinghua", 30);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const room = (id) => { const r = g.world.places.findRoom(id); p.x = r.x; p.y = r.y; };
+  to("tangao"); g.apply({ type: "ask", player: "p", target: "唐敖", topic: "君子國" });
+  room("hw_junzi"); g.apply({ type: "say", player: "p", text: "這價錢太便宜了，我多給你些" });
+  to("tangao"); g.apply({ type: "report", player: "p" });
+  assert.equal(m.virtue, 10);
+  m.virtue = -300;
+  const d = g.npcs.get("darenmin");
+  p.x = d.x - 1; p.y = d.y;
+  const r = g.apply({ type: "move", player: "p", dir: "e" });
+  const text = [r.message, ...(r.events ?? []).map((e) => e.text)].join(" ");
+  assert.ok(text.includes("黑雲"), text);
+});

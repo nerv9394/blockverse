@@ -4,6 +4,13 @@
 import type { ReactionDef } from "../reactions.js";
 
 export const REACTIONS: ReactionDef[] = [
+  // 大人國 (《鏡花緣》): the cloud under your feet shows your heart (正邪)
+  { id: "daren-cloud-good", npc: "darenmin", on: "enter", virtueMin: 150, cooldown: 30,
+    lines: ["你腳下忽然生出一朵五彩祥雲，托著你離地半尺。大人國百姓紛紛拱手：「好一朵彩雲！」"] },
+  { id: "daren-cloud-bad", npc: "darenmin", on: "enter", virtueMax: -150, cooldown: 30,
+    lines: ["你腳下忽然湧起一團黑雲，怎麼也甩不掉。大人國百姓遠遠地繞開了你。"] },
+  { id: "daren-cloud-grey", npc: "darenmin", on: "enter", cooldown: 30,
+    lines: ["你腳下生出一朵灰濛濛的雲，不黑不白，就像大多數人一樣。"] },
   // 正邪 (owner 2026-12-13: 正 and 邪 are two ways, not good and evil): folk, 俠客 and 惡霸 know a name
   { id: "folk-wary", tags: ["鎮民", "村民"], on: "enter", virtueMax: -150, chance: 0.3, cooldown: 120,
     lines: ["$N一見你，連忙低下頭讓到一邊，不敢多看。"] },

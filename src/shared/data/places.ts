@@ -1333,3 +1333,78 @@ PLACES.push({
     cy_out: { name: "林外", desc: "長葉林外的田野。" },
   },
 });
+
+// ---------- world generation 28: 西南山村 (《聊齋志異·嬰寧》), 酆都 (《南遊記》 華光三下酆都), 武當山 (《北遊記》 真武) ----------
+PLACES.push({
+  id: "yingning", name: "西南山村", kind: "scene", since: 28,
+  origin: { x: 140, y: -120 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 30, maxDist: 70 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "tthtt",
+    "tYW.t",
+    "tt:tt",
+    "tt:tt",
+    "tt:tt",
+  ],
+  legend: {
+    t: { tile: "tree", room: "yn_woods" }, h: { tile: "house", room: "yn_wall" }, Y: { tile: "grass", room: "yn_yard" },
+    W: { tile: "hut", room: "yn_house" }, ".": { tile: "grass", room: "yn_garden" }, ":": { tile: "road", room: "yn_path" },
+  },
+  rooms: {
+    yn_woods: { name: "亂山", desc: "亂山合沓，空翠爽肌，寂無人行，只有鳥道。" },
+    yn_wall: { name: "短牆", desc: "一道矮矮的土牆。" },
+    yn_yard: { name: "嬰寧小院", desc: "門前都是絲柳，牆內桃杏尤繁，間以修竹，野鳥格磔其中。院子裡一架木香，一個少女在花下咯咯地笑。" },
+    yn_house: { name: "茅屋", desc: "一間潔淨的茅屋，裀藉几榻，罔不潔澤。一位老婦人坐在榻上。" },
+    yn_garden: { name: "後園", desc: "屋後一片小園，細草鋪氈，楊花糝徑。" },
+    yn_path: { name: "山中小徑", desc: "一條蜿蜒的小徑，遙望谷底，叢花亂樹中，隱隱有個小里落。" },
+  },
+});
+
+PLACES.push({
+  id: "fengdu", name: "酆都", kind: "scene", since: 28,
+  origin: { x: -140, y: -120 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 40, maxDist: 80 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "#####",
+    "#PJD#",
+    "##:##",
+    "^^:^^",
+    "^^:^^",
+  ],
+  legend: {
+    "#": { tile: "citywall", room: "fd_wall" }, P: { tile: "hall", room: "fd_judge" }, J: { tile: "floor", room: "fd_prison" },
+    D: { tile: "floor", room: "fd_gate" }, ":": { tile: "road", room: "fd_road" }, "^": { tile: "stone", room: "fd_rock" },
+  },
+  rooms: {
+    fd_wall: { name: "陰牆", desc: "酆都城黑沉沉的城牆，牆上爬著鬼火。" },
+    fd_judge: { name: "判官殿", desc: "判官殿上陰風慘慘，一位判官手執生死簿，案前跪滿了鬼魂。" },
+    fd_prison: { name: "陰司地牢", desc: "酆都的地牢，鐵鍊叮噹，一個面目猙獰的婦人被鎖在柱子上，不停地喊餓。" },
+    fd_gate: { name: "鬼門關", desc: "酆都的鬼門關，關前一個三隻眼的神將按著金磚，怒視著關內。" },
+    fd_road: { name: "黃泉路", desc: "一條昏暗的路，兩旁開著血紅的彼岸花。" },
+    fd_rock: { name: "陰山", desc: "陰森森的山石。" },
+  },
+});
+
+PLACES.push({
+  id: "wudang", name: "武當山", kind: "scene", since: 28,
+  origin: { x: 0, y: 140 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 34, maxDist: 74 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^Z^^",
+    "^M:^^",
+    "^^:^^",
+    "tt:tt",
+    "tt:tt",
+  ],
+  legend: {
+    "^": { tile: "stone", room: "wd_rock" }, Z: { tile: "hall", room: "wd_zixiao" }, M: { tile: "grass", room: "wd_well" },
+    ":": { tile: "road", room: "wd_path" }, t: { tile: "tree", room: "wd_forest" },
+  },
+  rooms: {
+    wd_rock: { name: "武當山", desc: "武當山七十二峰，峰峰朝向天柱。" },
+    wd_zixiao: { name: "紫霄宮", desc: "武當山的紫霄宮，殿上供著一位披髮跣足、腳踏龜蛇的神將。" },
+    wd_well: { name: "磨針井", desc: "山腰一口古井，井邊一塊大石，一個白髮老婆婆坐在石上，拿著一根鐵杵，一下一下地磨。" },
+    wd_path: { name: "神道", desc: "上武當山的神道，石階一級一級往雲裡去。" },
+    wd_forest: { name: "松林", desc: "山下的松林。" },
+  },
+});

@@ -109,6 +109,9 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   邪 15) against 秦瓊 ~皇槓 護皇槓 (silent night watch on the 長葉林官道: 熟銅鐧, 秦家鐧法 絕招 撒手鐧, 正 15).
 - 妖怪 sides: 村姑 (白骨夫人) ~土地 堵土地的嘴 (kill the 土地, against 三打白骨精) → 白骨爪; 佳人 ~道士 除道士 (kill the 太原
   道士, against 窺窗 / 除畫皮鬼) → 畫皮術 (修士 disguise art, level 15).
+- Built (world generation 28): 西南山村 (〈嬰寧〉: 王子服 ~梅花 lends the flower → say 梅花 / 王子服 in her yard); 酆都 (《南遊記》,
+  修士): 華光 ~救母 三下酆都 (free 吉芝陀 in the 地牢: 金磚, 邪 15) against 判官 ~華光 守陰司地牢 (silent watch: 判官筆, 正 15);
+  武當山 (《北遊記》): 磨針婆婆 ~鐵杵 鐵杵磨針 (`waits` 72) → 繡花針, 真武 teaches 玄天劍法 (修士; 絕招 龜蛇二將).
 - Next: more opposed pairs wherever a story has two sides.
 
 ## Direction (decided)
@@ -344,7 +347,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `PlaceLayout` (seed + gen): fixed places, then scattered ones (no overlaps), then a road (ROAD_STYLE: 官道,
   bridges over water) from the starting town's nearest gate to each scattered place's `entrance`. Use
   `world.placeAt` / `world.places.findRoom|findTile|spawnSpot|respawnSpot|gateSpot`. 青石鎮 has gen-2 and gen-3
-  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山; gen 17 adds 應天府; gen 18 adds 清平縣 and 祝家莊; gen 19 adds 東京校場 and 西城; gen 20 adds 赤壁; gen 21 adds 高老莊 and 火焰山; gen 22 adds 蘭若寺, 太原王生宅 and 白虎嶺; gen 23 adds 東海之濱 (蓬萊 an island) and 勞山; gen 24 adds 西梁女國 and 西湖; gen 25 adds 襄陽王府; gen 26 adds 誅仙陣; gen 27 adds 長葉林. Balance rule: race bonuses sum to the same
+  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山; gen 17 adds 應天府; gen 18 adds 清平縣 and 祝家莊; gen 19 adds 東京校場 and 西城; gen 20 adds 赤壁; gen 21 adds 高老莊 and 火焰山; gen 22 adds 蘭若寺, 太原王生宅 and 白虎嶺; gen 23 adds 東海之濱 (蓬萊 an island) and 勞山; gen 24 adds 西梁女國 and 西湖; gen 25 adds 襄陽王府; gen 26 adds 誅仙陣; gen 27 adds 長葉林; gen 28 adds 西南山村, 酆都 and 武當山. Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.

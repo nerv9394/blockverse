@@ -956,4 +956,42 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 1_200, pot: 500, virtue: -20 },
     against: ["hp-chugui", "hp-kuichuang"],
   },
+  // ---------- 西南山村 (world generation 28; 《聊齋志異·嬰寧》) ----------
+  {
+    id: "yn-xunmei", name: "拈花一笑", giver: "wangzifu", askTopic: "梅花|嬰寧|姑娘|笑",
+    intro: "王子服把那枝梅花交給你：「拿著它，她一看就知道。」",
+    done: "王子服聽說嬰寧還記得，病一下子好了大半，掙扎著站起來：「我這就去！」後來聽說，他娶了嬰寧，那笑聲從此天天響在他家院子裡。",
+    gives: { id: "meihua", count: 1 },
+    goal: { secret: { room: "yn_yard", carry: "meihua", words: ["梅花", "王子服"], hint: "帶著梅花到西南山中，找到那個愛笑的姑娘",
+      text: "你舉起梅花說了王子服的名字。嬰寧先是笑，笑著笑著，忽然不笑了，低頭拈著衣角：「那枝花……他還留著呀？」她轉身跑進屋裡，屋裡又傳出一陣笑聲。" } },
+    reward: { exp: 800, pot: 300, money: 1_000 },
+  },
+  // ---------- 酆都 (world generation 28; 《南遊記》): 救母 against 守獄 ----------
+  {
+    id: "fd-jiumu", name: "三下酆都", giver: "huaguang", askTopic: "母親|救母|吉芝陀", cultivator: true,
+    intro: "華光道：「我在關前引開鬼卒，你進地牢，把我母親的鎖打開！」",
+    done: "華光背起他的母親，三隻眼裡流下淚來：「娘，孩兒帶你走。」他把金磚塞給你：「大恩不言謝！」只是你聽見，那婦人在他背上仍在喃喃喊餓。",
+    goal: { secret: { room: "fd_prison", words: ["開鎖", "打開", "救"], hint: "進酆都地牢，打開吉芝陀聖母的鎖",
+      text: "你摸到地牢裡，扯斷了鐵鍊。那婦人一躍而起，眼裡閃著餓光，看了你一眼，舔了舔嘴唇，才往關外奔去。" } },
+    reward: { exp: 3_000, pot: 1_000, item: { id: "jinzhuan", count: 1 }, virtue: -15 },
+    against: ["fd-shouyu"],
+  },
+  {
+    id: "fd-shouyu", name: "守陰司地牢", giver: "panguan", askTopic: "吉芝陀|華光|地牢", cultivator: true,
+    intro: "判官道：「今夜華光必來劫獄。你在地牢裡守著，一步也不許離開。」",
+    done: "判官合上生死簿：「華光三下酆都，這一回又空手而回。善惡到頭終有報，誰也劫不走。」他把判官筆交給你。",
+    goal: { secret: { room: "fd_prison", waits: 36, hint: "在陰司地牢裡一聲不響地守著，不叫人劫獄",
+      text: "半夜裡關前一陣大亂，金光亂閃，可地牢的門始終沒有被打開。華光在關外喊了一夜「母親」，天快亮時，喊聲遠去了。" } },
+    reward: { exp: 3_000, pot: 1_000, item: { id: "panguanbi", count: 1 }, virtue: 15 },
+    against: ["fd-jiumu"],
+  },
+  // ---------- 武當山 (world generation 28; 《北遊記》) ----------
+  {
+    id: "wd-mozhen", name: "鐵杵磨針", giver: "mozhenpo", askTopic: "鐵杵|磨針|做什麼",
+    intro: "老婆婆把另一根鐵杵遞給你：「磨吧。不許說話，不許走開。」",
+    done: "老婆婆把手一攤，掌心裡躺著一根亮晶晶的繡花針：「看，磨成了。」再一眨眼，老婆婆和大石都不見了，只有那根針留在你手裡。紫霄宮那邊，傳來一聲悠長的鐘響。",
+    goal: { secret: { room: "wd_well", waits: 72, hint: "在磨針井邊陪老婆婆磨鐵杵，一言不發，不要走開",
+      text: "你磨了很久很久，手掌磨破了，又結了繭。不知道過了多少時辰，你手裡的鐵杵，竟真的細得像一根針了。" } },
+    reward: { exp: 2_500, pot: 1_000, item: { id: "xiuhuazhen", count: 1 } },
+  },
 ];

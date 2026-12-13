@@ -26,8 +26,9 @@ import { ROAD_STYLE } from "./data/places.js";
  * 24: 西梁女國 (《西遊記》) and 西湖 (《警世通言》 白娘子) stand where the seed puts them.
  * 25: 襄陽王府 (《三俠五義》 沖霄樓, 銅網陣) stands where the seed puts it.
  * 26: 誅仙陣 (《封神演義》: 闡教 against 截教) stands where the seed puts it.
- * 27: 長葉林 (《說唐》 劫皇槓) stands where the seed puts it. */
-export const CURRENT_GEN = 27;
+ * 27: 長葉林 (《說唐》 劫皇槓) stands where the seed puts it.
+ * 28: 西南山村 (嬰寧), 酆都 (《南遊記》) and 武當山 (《北遊記》) stand where the seed puts them. */
+export const CURRENT_GEN = 28;
 
 /** Terrain from the seed alone. Same seed + same (x, y) => same tile, everywhere. */
 export function generateTile(seed: number, x: number, y: number): string {

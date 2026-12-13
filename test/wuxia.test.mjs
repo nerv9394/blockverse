@@ -2812,3 +2812,28 @@ test("妖怪 sides: silence the 土地 for 白骨夫人 (白骨爪), or kill the
   m.cultivator = true; m.realm = 0; m.jing.cur = m.jing.max = 3000; m.exp = 300_000; m.pot = 500;
   assert.equal(g.apply({ type: "learn", player: "p", target: "佳人", skill: "huapishu", times: 1 }).ok, true);
 });
+
+test("generation 28: 嬰寧's 梅花; free 華光's mother or keep her in 酆都; 鐵杵磨針 on 武當 (玄天劍法)", () => {
+  const g = new Game("nanbei", 28);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const room = (id) => { const r = g.world.places.findRoom(id); p.x = r.x; p.y = r.y; };
+  to("wangzifu"); g.apply({ type: "ask", player: "p", target: "王子服", topic: "梅花" });
+  assert.equal(p.inventory.meihua, 1);
+  room("yn_yard"); g.apply({ type: "say", player: "p", text: "這枝梅花是王子服托我帶來的" });
+  to("wangzifu"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  m.cultivator = true; m.realm = 0;
+  to("panguan"); g.apply({ type: "ask", player: "p", target: "判官", topic: "華光" });
+  to("huaguang"); g.apply({ type: "ask", player: "p", target: "華光", topic: "救母" });
+  room("fd_prison");
+  for (let i = 0; i < 36; i++) g.apply({ type: "tick", player: "p" });
+  to("panguan");
+  assert.ok(g.apply({ type: "report", player: "p" }).message.includes("三下酆都"));
+  assert.equal(p.inventory.panguanbi, 1);
+  to("mozhenpo"); g.apply({ type: "ask", player: "p", target: "老婆婆", topic: "鐵杵" });
+  for (let i = 0; i < 72; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  to("zhenwu"); m.jing.cur = m.jing.max = 3000; m.exp = 300_000; m.pot = 500;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "真武", skill: "xuantianjian", times: 1 }).ok, true);
+});

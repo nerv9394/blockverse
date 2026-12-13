@@ -127,4 +127,9 @@ export const ITEMS: ItemDef[] = [
   // 長葉林 (world generation 27; 《說唐》)
   { id: "xuanhuafu", name: "宣花斧", places: null, price: 1500, weapon: { kind: "blade", damage: 32 } },
   { id: "shutongjian", name: "熟銅鐧", places: null, price: 1500, weapon: { kind: "blade", damage: 30 } },
+  // 嬰寧 / 酆都 / 武當 (world generation 28)
+  { id: "meihua", name: "梅花", places: null, price: 0 },
+  { id: "jinzhuan", name: "金磚", places: null, price: 0, charm: { neili: 90, dmg: 130, keep: true } },
+  { id: "panguanbi", name: "判官筆", places: null, price: 0, charm: { neili: 70, stun: 4, keep: true } },
+  { id: "xiuhuazhen", name: "繡花針", places: null, price: 0 },
 ];

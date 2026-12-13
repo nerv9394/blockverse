@@ -296,6 +296,17 @@ export const SKILLS: SkillDef[] = [
     ],
     parry: ["$n雙$w一架，把來勢牢牢鎖住。"],
   },
+  // 《北遊記》 真武 at 武當 (修士 only)
+  {
+    id: "xuantianjian", name: "玄天劍法", basic: ["sword", "parry"], weapon: "sword", cultivator: true,
+    performs: [{ name: "龜蛇二將", minLevel: 50, neili: 90, hits: 2, hit: 20, dmg: 30, stun: 1, text: "$N腳踏罡步，$w一分為二，一如靈龜鎮守，一如騰蛇纏繞，左右夾擊$n！" }],
+    moves: [
+      { text: "$N披髮仗$w，一招「披髮跣足」，劍尖直指$n的$l。", hit: 20 },
+      { text: "$N$w緩緩畫圓，一招「磨杵成針」，看似極慢，卻已到了$n的$l。", dmg: 20 },
+      { text: "$N$w一挑，一招「北方黑帝」，劍氣森寒，罩向$n的$l。", hit: 15, dmg: 15 },
+    ],
+    parry: ["$n的$w舉重若輕，輕輕一引，把來勢引到一旁。"],
+  },
   // 梁山泊 (《水滸傳》)
   {
     id: "spear", name: "基本槍法", aliases: ["槍", "槍法"], weapon: "spear",

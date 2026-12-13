@@ -154,7 +154,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   惡奴 helps) for the 黑賬簿 → back to 艾虎 → 歐陽春 ~馬強 gives 北俠除霸 (kill 馬強) → he teaches 北俠心法.
 - Done: 磨勒「三指之謎」 (裴鉶《崑崙奴》: 紅綃 立三指、反三掌、指胸前小鏡子 = 第三院, 十五夜月圓): 說書先生 ~崑崙奴 → 磨勒
   (night, 南大街) ~啞謎 → say both 十五 and 第三院 there (a `words` entry "A+B" needs every part) → 崑崙飛騰. 《山海經》:
-  九尾狐 (east, aggressive; 九尾狐肉 cures poison, 「食者不蠱」) and 猼訑 (south; 猼訑皮 armour); 說書先生 ~九尾狐.
+  九尾狐 (east, night only, aggressive; 九尾狐肉 cures poison, 「食者不蠱」) and 猼訑 (south; 猼訑皮 armour); 說書先生 ~九尾狐.
 - Done (world generation 9): 洞庭湖畔 (李朝威《柳毅傳》): 說書先生 ~柳毅 → 牧羊女 (the dragon's daughter, herding 雨工)
   ~家書 gives 柳毅傳書 and hands the letter (`QuestDef.gives`) → at the 社橘, carrying it, emote knocking three times
   (叩+三) → back to her for the 開水犀 (`ItemDef.wading`: worn, `TileDef.wade` water is walkable; `canStep`, also used by

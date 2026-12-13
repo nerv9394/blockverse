@@ -578,7 +578,7 @@ export const NPCS: NpcDef[] = [
   {
     id: "jiuweihu", name: "九尾狐", ids: ["jiuweihu", "fox"], gender: "female", tags: ["野獸"], beast: true, aggressive: true,
     desc: "一隻火紅色的大狐狸，身後拖著九條蓬鬆的尾巴，一雙眼睛在暗處閃著光。牠一叫，聲音就像嬰兒在哭。",
-    home: { gate: "e", dist: 14 }, wander: { chance: 0.15, radius: 4 },
+    home: { gate: "e", dist: 14 }, night: true, wander: { chance: 0.15, radius: 4 },
     chat: ["九尾狐的九條尾巴像火焰一樣輕輕擺動。", "遠處傳來嬰兒般的哭聲，原來是九尾狐在叫。"],
     ask: {},
     skills: { unarmed: 40, dodge: 45, parry: 25 }, exp: 5_000, qi: 360, attrs: { str: 16, dex: 22, con: 16 },

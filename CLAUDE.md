@@ -32,7 +32,7 @@ Reply to the owner in Cantonese (Traditional Chinese).
 - Two stages, all names generic genre terms:
   - 武者 (江湖篇): 不入流 → 三流 → 二流 → 一流 → 宗師. Driven by XKX-style combat experience (經驗) and skill
     levels; skills are capped by experience (level³ ≤ exp × 10, like XKX).
-  - 修士 (劍仙篇 onwards, unlocked by finding a spiritual root / 仙緣 in the story): 煉氣 → 築基 → 金丹 → 元嬰 →
+  - 修士 (修仙篇 onwards, unlocked by finding a spiritual root / 仙緣 in the story): 煉氣 → 築基 → 金丹 → 元嬰 →
     化神 → 渡劫 → 飛升. Each realm has 初期 / 中期 / 後期 / 大圓滿; breaking into the next realm needs a
     breakthrough (閉關, pills, and from 元嬰 up a 天劫 fight).
 - 內力 (wuxia) becomes 真元 once cultivating; 精/氣/神 stay throughout. Martial skills keep working after the
@@ -149,8 +149,8 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   poison from `ZHENJIU_DRAW`, 藥理 makes medicine), 工藝 (`dig: true`, digging trains it, from `DIG_HANDY` one blow
   less; 楊老闆 木工, 張鐵匠 鍛造 / 石工, 韓彰 機關: 捕獸夾 `TileDef.trap` holds an NPC that roams onto it). `Recipe.skill` /
   `level`; recipes from `CRAFT_EXP_LEVEL` give 1 exp. 修士 arts (煉器 ← 鍛造, 陣法 ← 機關, 煉丹 ← 藥理, 符籙 ← 書法) are
-  records with `cultivator: true` and `requires`; `Martial.cultivator` (仙緣) unlocks them in 劍仙篇; 醉道人 teaches them.
-- Later: cast / conjure (法術) beyond 符籙 with 劍仙篇; ES2 mail (post office) may come with multiplayer accounts.
+  records with `cultivator: true` and `requires`; `Martial.cultivator` (仙緣) unlocks them in 修仙篇; 醉道人 teaches them.
+- Later: cast / conjure (法術) beyond 符籙 with 修仙篇; ES2 mail (post office) may come with multiplayer accounts.
 - Not planned: wizard commands (content is records + git), ES2 classes (commoner / fighter; replaced by 師承).
 
 ## Content growth (owner 2026-12-13: add 武功, character stories, 迷題 and 門派 a little at a time)

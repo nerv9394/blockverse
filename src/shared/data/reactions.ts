@@ -4,6 +4,13 @@
 import type { ReactionDef } from "../reactions.js";
 
 export const REACTIONS: ReactionDef[] = [
+  // weather (first: the most particular lines win over general ones)
+  { id: "xiaoer-rain", npc: "xiaoer", on: "enter", weather: ["drizzle", "storm"], cooldown: 60,
+    lines: ["店小二拿了條乾布迎上來：「客官快進來躲躲雨！先喝碗熱茶暖暖身子。」"] },
+  { id: "shuoshu-storm", npc: "shuoshu", on: "idle", weather: ["storm"], chance: 0.3, cooldown: 60,
+    lines: ["說書先生聽著窗外的雷聲，一拍醒木：「這樣的雷雨天，正好講一段龍王行雨的故事……」"] },
+  { id: "gengfu-fog", npc: "gengfu", on: "idle", weather: ["fog"], night: true, chance: 0.3, cooldown: 60,
+    lines: ["更夫在霧裡敲著梆子，聲音悶悶的：「霧大……小心腳下……」"] },
   // ---------- someone walks in ----------
   // hidden traits: people who notice something about a newcomer (never naming it)
   { id: "trait-yexing-mole", npc: "mole", on: "enter", trait: "yexing", once: true,

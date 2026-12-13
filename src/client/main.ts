@@ -6,7 +6,7 @@ import { HELP_TOPICS } from "../shared/data/help.js";
 import { C } from "../shared/content.js";
 import { Game, canStep, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
 import { formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
-import { TICK_MS, formatClock, skyLine } from "../shared/time.js";
+import { TICK_MS, formatClock, skyLine, weatherAt, weatherLine } from "../shared/time.js";
 import { npcLabel, npcTopics, teachesAfter, type NpcDef } from "../shared/npcs.js";
 import { artLevel, basicSkills, isBasic, pointsFor, skillName } from "../shared/skills.js";
 import { effLevel } from "../shared/martial.js";
@@ -143,7 +143,7 @@ function updateStatus(): void {
   if (m) { const r = document.createElement("small"); r.textContent = rankOf(m.exp); $("who").append(r); }
   // the 時辰, or how the link to a room stands (斷線 while a guest tries to rejoin)
   $("clock").textContent = rejoin && mode === "local" ? tr("斷線・重連中")
-    : (mode !== "local" ? tr("連線中・") : "") + (game ? formatClock(game.time).replace(/^第\d+日 /, "") : "");
+    : (mode !== "local" ? tr("連線中・") : "") + (game ? formatClock(game.time).replace(/^第\d+日 /, "") + (weatherAt(game.world.seed, game.time) ? `・${tr(weatherAt(game.world.seed, game.time)!.name)}` : "") : "");
   $("status").hidden = !m;
   if (!m) return;
   setBar("barJing", m.jing.cur, m.jing.max);
@@ -194,7 +194,7 @@ function showRoom(): void {
   walkLine = null;
   out(`【${v.title}】`, "title");
   if (v.desc) out(v.desc);
-  const sky = game.world.isTown(p.x, p.y) || !v.scene ? skyLine(game.time) : "";
+  const sky = game.world.isTown(p.x, p.y) || !v.scene ? [skyLine(game.time), weatherLine(game.world.seed, game.time)].filter(Boolean).join("") : "";
   if (sky) out(sky, "sys");
   if (v.around) out(v.around, "sys");
   const details = v.scene ? Object.keys(v.scene.details) : [];
@@ -987,7 +987,7 @@ function run(input: string, fromAi = false, again = false): void {
       out(estimate(game.fighter(ME)!, f), "sys");
       break;
     }
-    case "time": out(tr("現在是{0}。{1}", formatClock(game.time), skyLine(game.time)), "sys"); break;
+    case "time": out(tr("現在是{0}。{1}{2}", formatClock(game.time), skyLine(game.time), weatherLine(game.world.seed, game.time)), "sys"); break;
     case "recipes": recipes(); break;
     case "socials":
       out(tr("表情動作（可以加人名，例如 笑展昭、dunno 小二）：\n{0}", C.socials.list().map((so) => `  ${so.words.find((w) => !/^[\x00-\x7f]+$/.test(w)) ?? so.id}（${so.words.filter((w) => /^[\x00-\x7f]+$/.test(w)).join("/") || so.id}）`).join("\n")), "box");

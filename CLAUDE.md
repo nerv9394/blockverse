@@ -61,7 +61,9 @@ Reply to the owner in Cantonese (Traditional Chinese).
    師父, 五鼠, 野獸…), on enter / say / emote / fight / death / idle, with conditions (words, night, another NPC
    present, exp, hurt, armed, disciple, money, victim tags, chance, cooldown, once) and effects (attack, spar, heal,
    gift). `say` / `emote` are actions so reactions replay. NPCs may `wander` and may be `night`-only (更夫,
-   聶隱娘). Still open from steps 3–6: weather, channels.
+   聶隱娘). Weather (`C.weathers`, data/weathers.ts; `weatherAt(seed, time)` in time.ts: a weighted draw every
+   `WEATHER_TICKS` (three 時辰) from the seed and time, so nothing is stored and replay is exact; news when it changes,
+   a line in open-air rooms, on the top bar after the 時辰; `ReactionDef.weather`; weather reactions sit first so they win).
 2b. v0.4 Starting town 青石鎮 (`town.ts`, world generation 2, protected, spawn on the square; gen-1 worlds keep
    no town), `retire` to abandon a character, compass pad / map-tap / arrow-key walking. (done)
 3. XKX core: 精/氣/神 and 內力, 打坐/吐納, combat, death/recovery.
@@ -186,7 +188,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   spot is still bare dirt with nobody on it), so iron and wood never run out near town (owner 2026-12-11).
 - All content is records in registries (owner's wish, 2026-12-10: every kind of data handled the same way,
   addable and removable, nothing hard-coded). `content.ts` holds `C` = { tiles, items, recipes, races, genders,
-  skills, npcs, topics, places, roomtexts, shichen, verbs, quests, reactions, socials, traits, conditions, liquids, meals, locales, destinies }, each a `Registry` (`registry.ts`: add / remove / get / list / find), filled from
+  skills, npcs, topics, places, roomtexts, shichen, verbs, quests, reactions, socials, traits, conditions, liquids, meals, locales, destinies, weathers }, each a `Registry` (`registry.ts`: add / remove / get / list / find), filled from
   `src/shared/data/*.ts` (plain records). Rules read record fields and never name a record id in code (look a
   thing up by a field, e.g. the basic skill whose `weapon` matches). `checkContent()` lists broken references
   and must stay empty (tested). A world records what it needs from content in its save (e.g. NPC states), and a

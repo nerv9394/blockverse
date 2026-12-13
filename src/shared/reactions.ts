@@ -13,6 +13,8 @@ export interface ReactionDef extends Rec {
   words?: string[];
   /** Only at night (true) or only by day (false). */
   night?: boolean;
+  /** Only in one of these weathers (C.weathers ids). */
+  weather?: string[];
   /** Another NPC (id) must be in the room too. */
   with?: string;
   /** The player's experience is at least this. */

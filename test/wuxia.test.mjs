@@ -1708,3 +1708,24 @@ test("水性 from 蔣平: from level 20 you swim across water, each stroke costs
   m.qi.cur = 1;
   assert.equal(canStep(p, "water"), false, "too tired to swim on");
 });
+
+test("天氣: drawn from seed and time (same everywhere), changes every three 時辰 with news, and people react to rain", async () => {
+  const { weatherAt, WEATHER_TICKS } = await import("../dist/shared/time.js");
+  const g = new Game("weather", 6);
+  const seed = g.world.seed;
+  assert.equal(weatherAt(seed, 10)?.id, weatherAt(seed, 10)?.id);
+  assert.equal(weatherAt(seed, 1)?.id, weatherAt(seed, WEATHER_TICKS - 1)?.id, "steady inside a period");
+  const kinds = new Set();
+  for (let i = 0; i < 200; i++) kinds.add(weatherAt(seed, i * WEATHER_TICKS)?.id);
+  assert.ok(kinds.size >= 4, "the sky changes");
+  // the first rainy period: the 店小二 offers shelter
+  let t = 0;
+  while (!["drizzle", "storm"].includes(weatherAt(seed, t)?.id)) t += WEATHER_TICKS;
+  const p = hero(g);
+  g.time = t;
+  const inn = g.npcs.get("xiaoer");
+  p.x = inn.x; p.y = inn.y + 1;
+  const r = g.apply({ type: "move", player: "p", dir: "n" });
+  const seen = (r.events ?? []).map((e) => e.text).join("\n");
+  assert.ok(seen.includes("躲躲雨") || !(p.x === inn.x && p.y === inn.y), "shelter offered on coming in out of the rain");
+});

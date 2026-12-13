@@ -6,6 +6,7 @@ import { Registry } from "./registry.js";
 import { MEALS, type MealDef } from "./data/meals.js";
 import { LOCALES } from "./data/locales.js";
 import { DESTINIES, type DestinyDef } from "./data/destinies.js";
+import { WEATHERS, type WeatherDef } from "./data/weathers.js";
 import type { LocaleDef } from "./i18n.js";
 import type { GenderDef, RaceDef } from "./character.js";
 import type { SkillDef } from "./skills.js";
@@ -131,6 +132,7 @@ export const C = {
   locales: new Registry<LocaleDef>("locales", LOCALES),
   /** 天命 drawn at birth. */
   destinies: new Registry<DestinyDef>("destinies", DESTINIES),
+  weathers: new Registry<WeatherDef>("weathers", WEATHERS),
 };
 
 /** Every reference between records that points at nothing (empty when the content is sound). */
@@ -196,6 +198,7 @@ export function checkContent(): string[] {
     else need(!!r.tags?.length && r.tags.some((t) => tags.has(t)), `reaction ${r.id}: no NPC has its tags`);
     if (r.with) need(C.npcs.has(r.with), `reaction ${r.id}: with ${r.with}`);
     if (r.item) need(C.items.has(r.item.id), `reaction ${r.id}: item ${r.item.id}`);
+    for (const w of r.weather ?? []) need(C.weathers.has(w), `reaction ${r.id}: weather ${w}`);
     if (r.disciple && r.disciple !== "self") need(C.npcs.has(r.disciple), `reaction ${r.id}: disciple of ${r.disciple}`);
     need(r.lines.length > 0 || !!r.effect, `reaction ${r.id}: does nothing`);
   }

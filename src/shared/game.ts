@@ -5,7 +5,7 @@ import { World, key } from "./world.js";
 import { checkDesc, checkName, readTraits, rollAttributes, traitBonus, traitNames, traitPerk, type Character } from "./character.js";
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
 import { MEDITATE_MIN, baseMax, canRaise, effLevel, formatMoney, meditateStep, newMartial, recover, type Martial } from "./martial.js";
-import { clockAt, shichenNews } from "./time.js";
+import { WEATHER_TICKS, clockAt, shichenNews, weatherAt } from "./time.js";
 import { npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./npcs.js";
 
 import { goalText, type QuestDef } from "./quests.js";
@@ -1062,6 +1062,10 @@ export class Game {
     const c = clockAt(this.time);
     const news = c.shichen !== clockAt(this.time - 1).shichen ? shichenNews(c.shichen) : undefined;
     if (news) this.emit({ text: news });
+    if (this.time % WEATHER_TICKS === 0) {
+      const w = weatherAt(this.world.seed, this.time);
+      if (w && w.id !== weatherAt(this.world.seed, this.time - 1)?.id) this.emit({ text: w.news });
+    }
     this.regrowTiles();
     this.fadeAway();
     for (const pl of this.players.values()) if (pl.martial?.quests?.active) this.secretCheck(pl);
@@ -1288,6 +1292,7 @@ export class Game {
       if (r.npc ? r.npc !== def.id : !r.tags?.some((t) => def.tags?.includes(t))) continue;
       if (r.words && !r.words.some((w) => extra.text?.includes(w))) continue;
       if (r.night !== undefined && r.night !== night) continue;
+      if (r.weather && !r.weather.includes(weatherAt(this.world.seed, this.time)?.id ?? "")) continue;
       if (r.with && !this.npcsAt(s.x, s.y).some((o) => o.s.id === r.with)) continue;
       if (r.minExp !== undefined && (m?.exp ?? 0) < r.minExp) continue;
       if (r.hurt && !(m && m.qi.cur < m.qi.max / 2)) continue;

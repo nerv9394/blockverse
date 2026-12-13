@@ -9,6 +9,7 @@ export const MINUTES_PER_TICK = 5;
 const START_MINUTE = 8 * 60;
 
 import { C } from "./content.js";
+import { hash2 } from "./noise.js";
 
 import { t as tr } from "./i18n.js";
 /** One of the twelve 時辰 (C.shichen, in order from 子). */
@@ -47,6 +48,25 @@ export function formatClock(time: number): string {
 /** The announcement when the 時辰 at this time begins, if any. */
 export function shichenNews(shichen: number): string | undefined {
   return C.shichen.list()[shichen]?.news;
+}
+
+/** Ticks between changes of weather: three 時辰. */
+export const WEATHER_TICKS = 72;
+/** The weather at this time in the world with this seed (C.weathers, weighted). */
+export function weatherAt(seed: number, time: number): { id: string; name: string; sky: string; nightSky?: string; news: string } | undefined {
+  const all = C.weathers.list();
+  const total = all.reduce((s, w) => s + w.weight, 0);
+  if (!total) return undefined;
+  const period = Math.floor(time / WEATHER_TICKS);
+  let r = hash2(seed ^ 0x5eed, period, 911) * total;
+  for (const w of all) { r -= w.weight; if (r < 0) return w; }
+  return all[all.length - 1];
+}
+/** The weather's line for a room under the open sky. */
+export function weatherLine(seed: number, time: number): string {
+  const w = weatherAt(seed, time);
+  if (!w) return "";
+  return clockAt(time).night && w.nightSky ? w.nightSky : w.sky;
 }
 
 /** A short line about the sky for room descriptions. */

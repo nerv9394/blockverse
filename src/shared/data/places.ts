@@ -1239,3 +1239,36 @@ PLACES.push({
     xh_road: { name: "蘇堤大路", desc: "通往西湖的大路，兩旁楊柳依依。" },
   },
 });
+
+// ---------- world generation 25: 襄陽王府 沖霄樓 (《三俠五義》 第九十九回起: 銅網陣, 盟書) ----------
+PLACES.push({
+  id: "xiangyang", name: "襄陽王府", kind: "scene", since: 25,
+  origin: { x: 60, y: 120 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 34, maxDist: 74 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "#######",
+    "#T##WD#",
+    "##N:..#",
+    "###G###",
+    "gg.:.gg",
+    "gg.:.gg",
+    "ggg:ggg",
+  ],
+  legend: {
+    "#": { tile: "citywall", room: "xy_wall" }, T: { tile: "hall", room: "xy_tower" }, W: { tile: "hall", room: "xy_hall" },
+    D: { tile: "hut", room: "xy_deng" }, N: { tile: "lane", room: "xy_net" }, ".": { tile: "lane", room: "xy_yard" },
+    ":": { tile: "road", room: "xy_path" }, G: { tile: "gate", room: "xy_gate" }, g: { tile: "grass", room: "xy_out" },
+  },
+  rooms: {
+    xy_wall: { name: "王府高牆", desc: "襄陽王府的高牆，牆頭上暗藏著弩機。" },
+    xy_tower: { name: "沖霄樓", desc: "一座八角三層的高樓，樓頂懸著一個錦匣，據說裡面藏著襄陽王謀反的盟書。樓裡一片死寂。",
+      finds: { item: "mengshu", text: "你踩著樑木，摸到樓頂那個錦匣，打開一看：一卷盟書，上面密密麻麻寫著與襄陽王同謀的人名！" } },
+    xy_hall: { name: "銀安殿", desc: "襄陽王府的銀安殿，雕樑畫棟，比皇宮還要氣派。襄陽王趙爵坐在殿上，一臉陰沉。" },
+    xy_deng: { name: "偏院", desc: "王府的偏院，一個瘦長的漢子在這裡練彈弓，彈子打得石壁砰砰響。" },
+    xy_net: { name: "銅網陣", desc: "沖霄樓前的院子，看似平常，地底下卻佈滿了消息機關：一步踏錯，頭頂就落下一張銅網，網上全是倒鉤利刃。據說錦毛鼠白玉堂就喪身在這裡。" },
+    xy_yard: { name: "王府內院", desc: "王府的內院，巡夜的家將來回走動。" },
+    xy_path: { name: "王府甬道", desc: "王府的青石甬道。" },
+    xy_gate: { name: "王府大門", desc: "襄陽王府的大門，門口站著一排披甲的家將。" },
+    xy_out: { name: "襄陽城外", desc: "襄陽城外，遠遠望得見王府裡那座高聳的沖霄樓。" },
+  },
+});

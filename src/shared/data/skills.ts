@@ -244,6 +244,26 @@ export const SKILLS: SkillDef[] = [
     ],
     parry: ["$n的$w一圈，把來招盡數絞開。"],
   },
+  // 《三俠五義》 鄧車 神手大聖 (襄陽王府, a 邪派 line)
+  {
+    id: "dashengqinna", name: "大聖擒拿手", basic: ["unarmed", "parry"],
+    performs: [{ name: "神手摘星", minLevel: 40, neili: 60, hits: 2, hit: 25, stun: 2, text: "$N身形一晃，雙手如鉤，一招「神手摘星」，連拿$n兩處要穴！" }],
+    moves: [
+      { text: "$N五指如鉤，扣向$n的$l。", hit: 20 },
+      { text: "$N反手一拿，扭住$n的$l往外一折。", dmg: 20 },
+      { text: "$N左手虛晃，右手閃電般抓向$n的$l。", hit: 15, dmg: 10 },
+    ],
+  },
+  // 《西遊記》 牛魔王 (for those who took his side)
+  {
+    id: "niumoquan", name: "大力牛魔拳", basic: ["unarmed", "parry"],
+    performs: [{ name: "蠻牛衝陣", minLevel: 50, neili: 80, hits: 1, dmg: 70, text: "$N大吼一聲，低頭一衝，像一頭發狂的巨牛撞向$n！" }],
+    moves: [
+      { text: "$N掄起拳頭，像鐵錘一樣砸向$n的$l。", dmg: 25 },
+      { text: "$N雙拳齊出，勢大力沉，轟向$n的$l。", hit: 10, dmg: 15 },
+      { text: "$N猛一跺腳，一拳搗向$n的$l。", hit: 15 },
+    ],
+  },
   // 梁山泊 (《水滸傳》)
   {
     id: "spear", name: "基本槍法", aliases: ["槍", "槍法"], weapon: "spear",

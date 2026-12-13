@@ -869,4 +869,39 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 4_000, pot: 1_500, money: 30_000, virtue: -10 },
     against: ["cb-huogong"],
   },
+  // ---------- 襄陽王府 (world generation 25; 《三俠五義》): 盜盟書 against 投效襄陽王 ----------
+  {
+    id: "zz-powang", name: "破銅網陣", giver: "zhanzhao", askTopic: "沖霄樓|盟書|襄陽王",
+    intro: "展昭道：「銅網陣的機關，全在消息上。你若懂得機關，到陣前仔細看準了消息，再闖上沖霄樓。千萬別像五弟那樣蠻闖。」",
+    done: "展昭聽說你上了沖霄樓，又驚又喜：「好本事！盟書呢？」",
+    goal: { secret: { room: "xy_net", minSkill: { id: "jiguan", level: 30 }, words: ["消息", "機關", "破陣"], moveTo: "xy_tower", hint: "看準銅網陣的消息機關，破陣上沖霄樓（要懂機關）",
+      text: "你蹲下身，看準了地上的消息：哪塊磚是活的，哪根樑上連著絲繩，一一記在心裡。你踩著死磚，一步一步走過陣去，頭頂的銅網始終沒有落下。到了樓前，你縱身一躍，上了沖霄樓。" } },
+    reward: { exp: 800, pot: 300 },
+  },
+  {
+    id: "zz-mengshu", name: "盜盟書", giver: "zhanzhao", needs: "zz-powang", askTopic: "沖霄樓|盟書|襄陽王",
+    intro: "展昭道：「盟書就在樓頂的錦匣裡。拿到了，交給我，襄陽王的謀反就有了鐵證。」",
+    done: "展昭捧著盟書，眼眶一紅：「五弟，你的仇，有人替你報了。」他把盟書收好，向你深深一揖。",
+    goal: { bring: { item: "mengshu", count: 1 } },
+    reward: { exp: 3_000, pot: 1_000, virtue: 30 },
+    against: ["xy-chumao"],
+  },
+  {
+    id: "xy-chumao", name: "除錦毛鼠", giver: "xiangyangwang", askTopic: "投效|投靠|效力|招攬",
+    intro: "襄陽王道：「錦毛鼠白玉堂，在陷空島。除了他，孤王保你富貴。」",
+    done: "襄陽王哈哈大笑：「好！開封府斷了一條臂膀！從今往後，你就是孤王的上賓。」他賞了你一盤黃金，鄧車也朝你點了點頭。",
+    goal: { kill: { npc: "baiyutang", count: 1 } },
+    reward: { money: 20_000, exp: 2_000, virtue: -30 },
+    against: ["zz-mengshu"],
+  },
+  // 火焰山: 牛魔王's side of the fan
+  {
+    id: "hy-hushan", name: "護扇", giver: "niumowang", askTopic: "護扇|那猴子|孫悟空",
+    intro: "牛魔王道：「快去芭蕉洞，告訴我渾家：那猴子會變化，喝茶的時候小心點！」",
+    done: "牛魔王哈哈大笑：「好！那猴頭這回討不了便宜了！來，本王教你幾招大力牛魔拳！」",
+    goal: { secret: { room: "hy_bajiao", words: ["小心", "猴"], hint: "趕到芭蕉洞，叫羅剎女提防那猴子的變化",
+      text: "你對羅剎女說：「大王叫你小心，那猴子會變作小蟲兒，鑽到你的茶裡！」羅剎女一驚，把茶碗往地上一摔：「好險！」從此她喝茶，都先用銀針攪三遍。" } },
+    reward: { exp: 1_500, pot: 600, virtue: -15 },
+    against: ["hy-erdiao"],
+  },
 ];

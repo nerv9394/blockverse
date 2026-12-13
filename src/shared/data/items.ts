@@ -119,4 +119,6 @@ export const ITEMS: ItemDef[] = [
   { id: "tongguanwendie", name: "通關文牒", places: null, price: 0 },
   { id: "yusan", name: "雨傘", places: null, price: 40 },
   { id: "boyu", name: "缽盂", places: null, price: 0 },
+  // 襄陽王府 (world generation 25)
+  { id: "mengshu", name: "盟書", places: null, price: 0 },
 ];

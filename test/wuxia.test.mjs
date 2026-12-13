@@ -2921,3 +2921,32 @@ test("《搜神記》 (generation 31): the sword behind the pine, for 眉間尺 
   g.apply({ type: "report", player: "p" });
   assert.equal(m.virtue, 35);
 });
+
+test("everyday jobs: 押大小 at the 莊家, 押鏢 for the 威遠鏢局 (in time); 杜十娘 either way", () => {
+  const g = new Game("jobs", 32);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const room = (id) => { const r = g.world.places.findRoom(id); p.x = r.x; p.y = r.y; };
+  to("zhuangjia"); m.money = 100_000;
+  let changed = 0;
+  for (let i = 0; i < 20; i++) { const b = m.money; const r = g.apply({ type: "gamble", player: "p", target: "莊家", big: i % 2 === 0, stake: 100 }); assert.ok(r.ok, r.message); if (m.money !== b) changed++; g.apply({ type: "tick", player: "p" }); }
+  assert.equal(changed, 20, "every throw wins or loses");
+  // 押鏢: three routes in hand by asking thrice; deliver one
+  to("zongbiaotou");
+  for (let i = 0; i < 3; i++) g.apply({ type: "ask", player: "p", target: "總鏢頭", topic: "押鏢" });
+  assert.equal(m.quests.list.length, 3);
+  assert.equal(p.inventory.biaohuo, 3);
+  room("yt_market"); g.apply({ type: "tick", player: "p" });
+  to("zongbiaotou");
+  const before = m.money;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(m.money - before, 800);
+  // 杜十娘: both sides in hand; 一片真心 closes 說合
+  to("sunfu"); g.apply({ type: "ask", player: "p", target: "孫富", topic: "十娘" });
+  to("dushiniang"); g.apply({ type: "ask", player: "p", target: "杜十娘", topic: "箱子" });
+  g.apply({ type: "say", player: "p", text: "十娘待你一片真心" });
+  const r = g.apply({ type: "report", player: "p" });
+  assert.ok(r.message.includes("說合"));
+  assert.equal(p.inventory.yemingzhu, 1);
+});

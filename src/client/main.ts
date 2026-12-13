@@ -1370,6 +1370,8 @@ function npcChips(n: NpcDef, group?: string): void {
   setChips([
     cmd(tr("看"), `look ${n.name}`),
     ...(n.ferry ? [{ label: tr(n.ferry.label ?? "坐船"), cls: "primary", onTap: () => { run(`ferry ${n.name}`); showMain(); } }] : []),
+    ...(n.dice ? [{ label: tr("押大 {0}", formatMoney(n.dice.min)), onTap: keep(`gamble ${n.name} 大 ${n.dice.min}`) }, { label: tr("押小 {0}", formatMoney(n.dice.min)), onTap: keep(`gamble ${n.name} 小 ${n.dice.min}`) },
+      { label: tr("押大 {0}", formatMoney(n.dice.max)), onTap: keep(`gamble ${n.name} 大 ${n.dice.max}`) }, { label: tr("押小 {0}", formatMoney(n.dice.max)), onTap: keep(`gamble ${n.name} 小 ${n.dice.max}`) }] : []),
     ...(n.cricket ? [{ label: tr("鬥蟲 {0}", formatMoney(n.cricket.min)), onTap: keep(`cricket ${n.name} ${n.cricket.min}`) }, { label: tr("鬥蟲 {0}", formatMoney(n.cricket.max)), onTap: keep(`cricket ${n.name} ${n.cricket.max}`) }] : []),
     ...(n.recruit ? [{ label: tr("募兵 100"), onTap: keep(`recruit ${n.name} 100`) }, { label: tr("募滿"), onTap: keep(`recruit ${n.name}`) }] : []),
     ...quests,

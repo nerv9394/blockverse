@@ -30,8 +30,9 @@ import { ROAD_STYLE } from "./data/places.js";
  * 28: 西南山村 (嬰寧), 酆都 (《南遊記》) and 武當山 (《北遊記》) stand where the seed puts them.
  * 29: 華陰縣 (《聊齋志異·促織》, 鬥蟲) stands where the seed puts it.
  * 30: 海外諸國 (《鏡花緣》 君子國, 大人國) stands where the seed puts it.
- * 31: 干將舊宅 and 庸嶺 (《搜神記》) stand where the seed puts them. */
-export const CURRENT_GEN = 31;
+ * 31: 干將舊宅 and 庸嶺 (《搜神記》) stand where the seed puts them.
+ * 32: 瓜洲渡口 (《警世通言》 杜十娘) stands where the seed puts it. */
+export const CURRENT_GEN = 32;
 
 /** Terrain from the seed alone. Same seed + same (x, y) => same tile, everywhere. */
 export function generateTile(seed: number, x: number, y: number): string {

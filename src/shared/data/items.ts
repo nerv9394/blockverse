@@ -141,4 +141,8 @@ export const ITEMS: ItemDef[] = [
   { id: "ganjiangjian", name: "干將劍", places: null, price: 0, weapon: { kind: "sword", damage: 45 } },
   { id: "mojianjian", name: "莫邪劍", places: null, price: 0, weapon: { kind: "sword", damage: 42 } },
   { id: "michao", name: "蜜麨", places: null, price: 20, food: { qi: 15 } },
+  // 鏢局 (押鏢, an everyday job)
+  { id: "biaohuo", name: "鏢貨", places: null, price: 0 },
+  // 瓜洲渡口 (world generation 32)
+  { id: "yemingzhu", name: "夜明珠", places: null, price: 20000 },
 ];

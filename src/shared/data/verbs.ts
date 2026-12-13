@@ -83,6 +83,7 @@ export const VERBS: VerbDef[] = [
   { id: "breakthrough", words: ["breakthrough", "突破", "破境", "衝關"] },
   { id: "use", words: ["use", "使用", "用", "貼", "燒符"] },
   { id: "fly", words: ["fly", "筋斗雲", "駕雲", "翻筋斗"] },
+  { id: "gamble", words: ["gamble", "押", "賭", "擲骰", "賭大小", "下注"] },
   { id: "cricket", words: ["cricket", "鬥蟲", "鬥蟋蟀", "鬥促織", "鬥蛐蛐", "鬥蟀"] },
   { id: "recruit", words: ["recruit", "募兵", "招兵", "徵兵", "點兵"] },
   { id: "dismiss", words: ["dismiss", "散兵", "遣散", "解散兵馬"] },

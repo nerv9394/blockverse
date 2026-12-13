@@ -1524,3 +1524,34 @@ PLACES.push({
     yl_path: { name: "上嶺小路", desc: "通往蛇穴的小路，路邊有一座祭蛇的小廟。" },
   },
 });
+
+// ---------- world generation 32: 瓜洲渡口 (《警世通言·杜十娘怒沉百寶箱》) ----------
+PLACES.push({
+  id: "guazhou", name: "瓜洲渡口", kind: "scene", since: 32,
+  origin: { x: 160, y: -20 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 30, maxDist: 70 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "~~~~~~~",
+    "~LP~PS~",
+    "~~:::~~",
+    "bbb:bbT",
+    "ggg:ggg",
+    "ggg:ggg",
+    "ggg:ggg",
+  ],
+  legend: {
+    "~": { tile: "water", room: "gz_river" }, L: { tile: "pier", room: "gz_liboat" }, S: { tile: "pier", room: "gz_sunboat" },
+    P: { tile: "pier", room: "gz_plank" }, ":": { tile: "pier", room: "gz_dock" }, b: { tile: "sand", room: "gz_bank" },
+    T: { tile: "teahouse", room: "gz_inn" }, g: { tile: "grass", room: "gz_shore" },
+  },
+  rooms: {
+    gz_river: { name: "大江", desc: "瓜洲渡口外的大江，月色下波光粼粼。" },
+    gz_liboat: { name: "李甲的船", desc: "一條雇來的客船，艙裡一個描金文具箱擺在角落，鎖得嚴嚴實實。一位美麗的女子倚著船窗，望著江上的月亮。" },
+    gz_sunboat: { name: "孫富的船", desc: "一條華麗的大船，艙中擺著酒席，一個穿綢裹緞的鹽商正自斟自飲，眼睛不時瞟向鄰船。" },
+    gz_plank: { name: "跳板", desc: "船與船之間搭著的跳板。" },
+    gz_dock: { name: "瓜洲渡口", desc: "瓜洲渡口，大小船隻泊在岸邊，等著過江。" },
+    gz_bank: { name: "江岸", desc: "江邊的沙岸。" },
+    gz_inn: { name: "江邊酒樓", desc: "渡口邊的一座酒樓，過往客商在這裡吃酒歇腳。" },
+    gz_shore: { name: "瓜洲鎮外", desc: "瓜洲鎮外的田野。" },
+  },
+});

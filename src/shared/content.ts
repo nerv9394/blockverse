@@ -168,6 +168,8 @@ export function checkContent(): string[] {
   }
   for (const n of C.npcs.list()) for (const id of [...(n.teaches ?? []), ...Object.keys(n.skills ?? {})]) need(C.skills.has(id), `npc ${n.id}: skill ${id}`);
   for (const r of C.realms.list()) if (r.pill) need(C.items.has(r.pill), `realm ${r.id}: pill ${r.pill}`);
+  for (const n of C.npcs.list()) if (n.ferry) need(C.places.list().some((p) => !!p.rooms[n.ferry!.to]), `npc ${n.id}: ferry to ${n.ferry.to}`);
+  for (const n of C.npcs.list()) if (n.master?.needQuest) need(C.quests.has(n.master.needQuest.id), `npc ${n.id}: needQuest ${n.master.needQuest.id}`);
   for (const n of C.npcs.list()) if (n.teachAfter) {
     need(C.quests.has(n.teachAfter.quest), `npc ${n.id}: teachAfter quest ${n.teachAfter.quest}`);
     for (const id of n.teachAfter.skills) need(!!n.skills?.[id], `npc ${n.id}: teachAfter ${id} not known`);

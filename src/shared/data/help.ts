@@ -4,6 +4,7 @@ export interface HelpTopic { id: string; title: string; words: string[]; lines: 
 
 export const HELP_TOPICS: HelpTopic[] = [
   { id: "start", title: "入門", words: ["入門", "基本", "start", "basic"], lines: [
+    "坐船 ferry <人>：有船的人可以載你過水，例如梁山泊的朱貴。",
     "指令可以自由地打，不用空格，國語和粵語都通：殺野狗、問展昭御貓、學王教頭基本拳腳十次、買兩個饅頭、去北。",
     "名字說一半也行（展、小二）。看不懂的字，你選一次我就記住。",
     "走路：北 南 東 西（n s e w）；按地圖上一格就自動走過去；按住搖桿拖動就一直走。",

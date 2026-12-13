@@ -1949,3 +1949,34 @@ test("方寸山求道 (generation 10, 《西遊記》): the 祖師's three knock
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.equal(m.cultivator, true);
 });
+
+test("梁山泊 (generation 11): 朱貴's arrow brings the boat; a 投名狀 before 林沖 takes a disciple; 張順 teaches swimming", () => {
+  const g = new Game("liangshan", 11);
+  assert.equal(new Game("liangshan", 10).world.places.findRoom("ls_hall"), null);
+  const p = hero(g);
+  const m = p.martial;
+  m.exp = 5000;
+  const zg = g.npcs.get("zhugui");
+  p.x = zg.x; p.y = zg.y;
+  assert.ok(g.apply({ type: "ferry", player: "p", target: "朱貴" }).message.includes("響箭"));
+  assert.equal(g.world.placeAt(p.x, p.y)?.room, "ls_beach");
+  const lc = g.npcs.get("linchong");
+  p.x = lc.x; p.y = lc.y;
+  p.character.attrs.dex = 20;
+  assert.ok(g.apply({ type: "apprentice", player: "p", target: "林沖" }).message.includes("投名狀"));
+  const sj = g.npcs.get("songjiang");
+  p.x = sj.x; p.y = sj.y;
+  assert.ok(g.apply({ type: "quest", player: "p", target: "宋江" }).message.includes("投名狀"));
+  m.quests.active.progress = 1;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  p.x = lc.x; p.y = lc.y;
+  assert.equal(g.apply({ type: "apprentice", player: "p", target: "林沖" }).ok, true);
+  const zs = g.npcs.get("zhangshun");
+  p.x = zs.x; p.y = zs.y;
+  m.jing.cur = m.jing.max = 1000;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "張順", skill: "shuixing", times: 1 }).ok, true);
+  const rx = g.npcs.get("ruanxiaoer");
+  assert.equal(g.apply({ type: "ferry", player: "p", target: "阮小二" }).ok, true);
+  assert.equal(g.world.placeAt(p.x, p.y)?.room, "ls_tavern", "back across the water");
+  assert.ok(rx);
+});

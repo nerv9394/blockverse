@@ -1331,6 +1331,7 @@ function npcChips(n: NpcDef, group?: string): void {
   const part = (id: string): Chip[] => !fold || groups[id].list.length <= 2 ? groups[id].list : [{ label: groups[id].label, onTap: () => npcChips(n, id) }];
   setChips([
     cmd(tr("看"), `look ${n.name}`),
+    ...(n.ferry ? [{ label: tr("坐船"), cls: "primary", onTap: () => { run(`ferry ${n.name}`); showMain(); } }] : []),
     ...quests,
     ...part("trade"),
     ...apprentice,

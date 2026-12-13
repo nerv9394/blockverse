@@ -123,6 +123,7 @@ export type Action =
   | { type: "nick"; player: string; nick: string }
   | { type: "breakthrough"; player: string }
   | { type: "use"; player: string; item: string }
+  | { type: "ferry"; player: string; target: string }
   | { type: "keep"; player: string; item: string; on: boolean }
   | { type: "abandon"; player: string; skill: string; confirm?: string }
   | { type: "praise"; player: string; target: string };
@@ -581,6 +582,7 @@ export class Game {
         if (mm.master) return { ok: false, message: tr("你已經拜了{0}為師，做人不可以見異思遷。", C.npcs.get(mm.master)?.name ?? tr("人")) };
         if (ap.needAttr && p.character!.attrs[ap.needAttr.attr] < ap.needAttr.min) return { ok: false, message: ap.needAttr.refuse };
         if (ap.needExp && mm.exp < ap.needExp.min) return { ok: false, message: ap.needExp.refuse };
+        if (ap.needQuest && !mm.quests?.done[ap.needQuest.id]) return { ok: false, message: ap.needQuest.refuse };
         mm.master = n.def.id;
         this.room(p, tr("{0}向{1}恭恭敬敬地磕了四個響頭，拜他為師。", p.name, n.def.name));
         return { ok: true, message: tr("你恭恭敬敬地向{0}磕了四個響頭，叫了一聲：「師父！」\n{1}", n.def.name, ap.accept) };

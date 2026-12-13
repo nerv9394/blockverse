@@ -135,6 +135,44 @@ export const SKILLS: SkillDef[] = [
     ],
     parry: ["$n$w輕輕一撥，這招便像撞進了棉花裡。"],
   },
+  // 梁山泊 (《水滸傳》)
+  {
+    id: "spear", name: "基本槍法", aliases: ["槍", "槍法"], weapon: "spear",
+    moves: [
+      { text: "$N挺起$w，一槍直搠$n的$l。", hit: 5 },
+      { text: "$N把$w一抖，槍尖亂顫，刺向$n的$l。", dmg: 5 },
+    ],
+    parry: ["$n把$w一橫，架住了這招。"],
+  },
+  {
+    id: "linjiaqiang", name: "林家槍法", basic: ["spear", "parry"], weapon: "spear",
+    performs: [{ name: "豹子頭", minLevel: 30, neili: 40, hit: 25, dmg: 25, text: "$N環眼圓睜，大喝一聲，$w如出洞毒蛇，正是一招「豹子頭」，直搠$n心窩！" }],
+    moves: [
+      { text: "$N使一招「風雪山神廟」，$w裹著一陣寒風，搠向$n的$l。", hit: 15 },
+      { text: "$N槍桿一絞，使出「棒打洪教頭」，掃向$n的$l。", dmg: 15 },
+      { text: "$N一招「夜奔」，人隨槍走，$w連刺$n的$l。", hit: 10, dmg: 10 },
+    ],
+    parry: ["$n的$w舞得水潑不進，把這招磕了開去。"],
+  },
+  {
+    id: "luohanquan", name: "羅漢拳", basic: ["unarmed", "parry"],
+    performs: [{ name: "拳打鎮關西", minLevel: 30, neili: 40, hits: 3, dmg: 15, text: "$N喝一聲「著！」一拳正打在$n鼻子上，再一拳打在眼眶上，第三拳正中太陽穴——三拳打得$n眼前五顏六色！" }],
+    moves: [
+      { text: "$N大吼一聲，一拳搗向$n的$l。", dmg: 20 },
+      { text: "$N使出「倒拔垂楊柳」，雙臂一抱，往$n的$l一扳。", hit: 10, dmg: 10 },
+      { text: "$N提起醋缽兒大小的拳頭，打向$n的$l。", dmg: 15 },
+    ],
+    parry: ["$n袒著胸膛，硬生生受了這招，竟然紋絲不動。"],
+  },
+  {
+    id: "yanqingpu", name: "燕青撲", basic: ["unarmed", "dodge"],
+    moves: [
+      { text: "$N一個側身，鑽到$n脇下，使出「鵓鴿旋」，把$n撲向一邊。", hit: 20 },
+      { text: "$N右手扭住$n，左手插入$n的$l，借力一掀。", dmg: 15 },
+    ],
+    dodge: ["$n身子靈活，一鑽就從$N脇下鑽了過去。", "$n左一轉，右一轉，叫$N摸不著。"],
+  },
+  { id: "langlibaitiao", name: "浪裡白條", basic: ["shuixing"], aliases: ["浪裡"], art: true, swim: 15 },
   // 《水滸傳》 武松 (taught after 景陽岡): 玉環步, 鴛鴦腳 (醉打蔣門神)
   { id: "yuhuanbu", name: "玉環步", basic: ["dodge"],
     dodge: ["$n腳下踩著玉環步，身子一轉，輕輕巧巧避了開去。", "$n踉踉蹌蹌，似醉非醉，這招卻落了空。"] },

@@ -192,6 +192,21 @@ export const QUESTS: QuestDef[] = [
     goal: { kill: { npc: "zhaoda", count: 1 } },
     reward: { exp: 600, pot: 300, money: 800 },
   },
+  // 《水滸傳》 梁山泊
+  {
+    id: "song-toumingzhuang", name: "投名狀", giver: "songjiang", minExp: 3000,
+    intro: "宋江點點頭：「霸王莊的馬強，仗著宮裡有人，欺壓良善，民憤極大。你去除了他，就是投名狀。」",
+    done: "宋江大喜，親自斟酒：「好兄弟！從今天起，你就是梁山泊的好漢了。山上的頭領，你想跟誰學本事，儘管開口。」",
+    goal: { kill: { npc: "maqiang", count: 1 } },
+    reward: { exp: 800, pot: 300, money: 1000 },
+  },
+  {
+    id: "shiqian-ji", name: "時遷的雞", giver: "shiqian", repeat: true,
+    intro: "時遷舔舔嘴唇：「兄弟，替我弄隻燒雞來，我饞死了。」",
+    done: "時遷一把搶過燒雞，三兩口啃個精光：「夠意思！下回我教你兩手。」",
+    goal: { bring: { item: "shaoji", count: 1 } },
+    reward: { exp: 30, pot: 30 },
+  },
   // 《水滸傳》 景陽岡
   {
     id: "jy-dachong", name: "景陽岡", giver: "liehu", minExp: 5000,

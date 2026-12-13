@@ -13,6 +13,8 @@ Reply to the owner in Cantonese (Traditional Chinese).
   2. 修仙篇 (修士): 《西遊記》 and 《封神演義》, with their 外傳: 《西遊補》《續西遊記》《後西遊記》, the 四遊記 (《東遊記》
      八仙, 《南遊記》 華光, 《北遊記》 真武), 《武王伐紂平話》. Also 《綠野仙蹤》, 《列仙傳》《神仙傳》, Tang 《杜子春》《裴航》.
   《山海經》 supplies beasts and wild places throughout (seed world spawns).
+  副劇 (side stories; owner 2026-12-13): any other Chinese classical novel or short story may come in, and there may be
+  many: 唐傳奇, 宋元話本, 三言二拍, 《聊齋志異》, 《閱微草堂筆記》, 《搜神記》, 《太平廣記》, 《儒林外史》, 《鏡花緣》, 《說岳》, 《說唐》…
 - How they mix (Claude's design, 2026-12-13): one timeless 江湖, no forced chronology. Each source arrives as scattered
   places (`scene` / `sect`, new world generations) whose own text keeps its era and words; heroes of different books meet
   only as passers-by and in hints. Stories follow the originals (a famous episode becomes a puzzle: 三碗不過岡 and the
@@ -192,8 +194,12 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   獵戶's 景陽岡 errand, the 吊睛白額大蟲 (night, 岡頂; 虎皮) → 武松 teaches 玉環步 and 鴛鴦腳 (絕招 醉打). 靈臺方寸山 斜月三星洞
   (《西遊記》 第一、二回): 樵夫 points the way, 須菩提祖師 answers 術 / 流 / 靜 / 動 with 不能長生 and ~長生 gives 求道方寸山:
   he strikes thrice, hands behind his back, shuts the 中門 → be at the 後門 at 三更 (`secret.shichen: [0]`) → a 修士.
-- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 梁山泊 (林沖 魯智深 燕青 張順 時遷 戴宗 公孫勝 →
-  羅真人), 三國 (隆中 三顧茅廬, 華佗, 左慈, 關羽 趙雲), 封神 闡教 / 截教 sects and 法寶, 西遊 七十二變 and 筋斗雲;
+- Done (world generation 11): 梁山泊 (《水滸傳》), an island in the 八百里水泊: 朱貴's tavern on the shore shoots a 響箭 and his boat
+  takes you to 金沙灘 (`NpcDef.ferry` + `ferry` action 坐船, chip on the person), 阮小二 rows you back. 宋江 (聚義廳) asks a
+  投名狀 (kill 馬強 of 霸王莊); 林沖 (教場; 基本槍法 / 林家槍法, 絕招 豹子頭; 長槍 from 張鐵匠) and 魯智深 (菜園; 羅漢拳, 絕招
+  拳打鎮關西) take disciples only after it (`Apprenticeship.needQuest`); 燕青 teaches 燕青撲, 張順 水性 and 浪裡白條 (swim 15),
+  時遷 潛蹤 妙手 (and wants 燒雞), 戴宗 tells of 神行 甲馬, 公孫勝 (符籙 陣法 to 修士) ~羅真人 points to 二仙山.
+- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 二仙山 羅真人 (修仙 bridge), 三國 (隆中 三顧茅廬, 華佗, 左慈, 關羽 趙雲), 封神 闡教 / 截教 sects and 法寶, 西遊 七十二變 and 筋斗雲;
   later the 外傳.
 
 ## Architecture rules
@@ -234,7 +240,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `PlaceLayout` (seed + gen): fixed places, then scattered ones (no overlaps), then a road (ROAD_STYLE: 官道,
   bridges over water) from the starting town's nearest gate to each scattered place's `entrance`. Use
   `world.placeAt` / `world.places.findRoom|findTile|spawnSpot|respawnSpot|gateSpot`. 青石鎮 has gen-2 and gen-3
-  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山. Balance rule: race bonuses sum to the same
+  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it). Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.

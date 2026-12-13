@@ -64,6 +64,7 @@ export const ITEMS: ItemDef[] = [
   { id: "qingcizhen", name: "青瓷枕", places: null, price: 0 },
   { id: "wupen",    name: "烏盆",   places: null, price: 0 },
   // 《水滸傳》: 景陽岡 的 透瓶香 (出門倒), and the tiger's hide
+  { id: "changqiang", name: "長槍", places: null, price: 350, weapon: { kind: "spear", damage: 22 } },
   { id: "toupingxiang", name: "透瓶香", places: null, price: 30, food: { qi: 30, condition: { id: "drunk", ticks: 30 }, meal: "courage" } },
   { id: "hupi",     name: "虎皮",   places: null, price: 800, armor: 6 },
   // 《柳毅傳》: 洞庭君's gift; worn, the water parts before you

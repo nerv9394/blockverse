@@ -423,3 +423,48 @@ PLACES.push({
   },
 });
 
+// ---------- world generation 11: 梁山泊 (《水滸傳》: 八百里水泊, 朱貴's tavern on the shore, 金沙灘, 聚義廳) ----------
+PLACES.push({
+  id: "liangshan", name: "梁山泊", kind: "sect", since: 11,
+  origin: { x: -60, y: 40 }, spawn: { x: 0, y: 3 },
+  scatter: { minDist: 34, maxDist: 60 }, entrance: { x: 0, y: 6, facing: "s" },
+  rows: [
+    "~~~~~~~~~~~~~",
+    "~~~hhhHhhh~~~",
+    "~~~h.....h~~~",
+    "~~~L.....Y~~~",
+    "~~~T..:..G~~~",
+    "~~~hhD:Ehh~~~",
+    "~~~~~~P~~~~~~",
+    "~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~",
+    "ggggggKgggggg",
+    "gggggg:gggggg",
+    "gggggg:gggggg",
+    "gggggg:gggggg",
+  ],
+  legend: {
+    "~": { tile: "water", room: "ls_lake" }, h: { tile: "house", room: "ls_house" }, ".": { tile: "lane", room: "ls_yard" },
+    ":": { tile: "road", room: "ls_path" }, H: { tile: "hall", room: "ls_hall" }, L: { tile: "hut", room: "ls_jiaochang" },
+    Y: { tile: "hut", room: "ls_caiyuan" }, T: { tile: "hut", room: "ls_loft" }, G: { tile: "hut", room: "ls_daoyuan" },
+    D: { tile: "hut", room: "ls_yizhan" }, E: { tile: "hut", room: "ls_yanqing" }, P: { tile: "pier", room: "ls_beach" },
+    K: { tile: "hut", room: "ls_tavern" }, g: { tile: "grass", room: "ls_shore" },
+  },
+  rooms: {
+    ls_lake: { name: "八百里水泊", desc: "茫茫一片水泊，蘆葦叢生，港汊縱橫，不知道路的人進去了就出不來。" },
+    ls_house: { name: "寨牆", desc: "梁山泊的寨柵。" },
+    ls_shore: { name: "水泊岸邊", desc: "水泊岸邊一片蘆葦，遠遠望見水中一座大山，山上隱隱有旌旗飄動。" },
+    ls_path: { name: "上山大路", desc: "一條大路從金沙灘直通山上，兩旁排著三關的寨柵，有嘍囉把守。" },
+    ls_yard: { name: "山寨", desc: "山寨裡人來人往，有的磨刀，有的操練，有的扛著糧食，熱鬧得很。" },
+    ls_tavern: { name: "朱貴酒店", desc: "水泊岸邊一家酒店，看著尋常，其實是梁山泊的眼目。店後的水亭裡掛著一張弓，箭壺裡插著幾支響箭。" },
+    ls_beach: { name: "金沙灘", desc: "山腳下一片金黃的沙灘，泊著幾隻小船，對面就是茫茫的水泊。" },
+    ls_hall: { name: "聚義廳", desc: "一座大廳，正中掛著一面杏黃旗，上書「替天行道」四個大字。兩邊交椅排得整整齊齊，坐的都是江湖上有名的好漢。" },
+    ls_jiaochang: { name: "教場", desc: "一片寬闊的教場，刀槍劍戟排滿了兵器架，林教頭天天在這裡教嘍囉們使槍棒。" },
+    ls_caiyuan: { name: "菜園", desc: "一塊菜園子，角落裡有一棵連根拔起的柳樹倒在地上，樹根上還沾著泥。旁邊放著一條六十二斤的水磨禪杖。" },
+    ls_loft: { name: "柴房", desc: "一間柴房，房梁上掛著一隻燒雞，也不知道是誰的。屋頂上的瓦片有幾塊鬆動了。" },
+    ls_daoyuan: { name: "道院", desc: "一座小小的道院，香爐裡燒著清香，牆上掛著一把松紋古定劍，桌上攤著幾卷天書。" },
+    ls_yizhan: { name: "驛舍", desc: "一間驛舍，牆上掛著好幾副甲馬，畫著奇奇怪怪的符。" },
+    ls_yanqing: { name: "燕青房", desc: "一間收拾得乾乾淨淨的屋子，桌上放著一支洞簫，牆上掛著一張川弩。" },
+  },
+});
+

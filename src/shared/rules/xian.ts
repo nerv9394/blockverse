@@ -13,6 +13,7 @@ export const TRIBULATION_HIT = 18;
 export function xianRules(g: Game, p: Player, a: Action): Result | undefined {
   const m = p.martial!;
   if (a.type === "use") return useCharm(g, p, a.item);
+  if (a.type === "ferry") return ferry(g, p, a.target);
   if (a.type !== "breakthrough") return undefined;
   if (!m.cultivator) return { ok: false, message: tr("你是凡人，沒有境界可以突破。") };
   if (m.fight) return { ok: false, message: tr("正在打鬥，怎麼突破！") };
@@ -38,6 +39,24 @@ export function xianRules(g: Game, p: Player, a: Action): Result | undefined {
   m.neili = 0;
   rise(g, p, now + 1);
   return { ok: true, message: tr("你運轉真元，衝開關隘，一舉突破到{0}！精、氣、神都長了 {1}。", tr(next.name), next.bonus) };
+}
+
+/** 坐船: an NPC with a boat takes you to its room. */
+function ferry(g: Game, p: Player, target: string): Result {
+  const m = p.martial!;
+  const n = g.findNpc(p, target);
+  if (!n) return { ok: false, message: tr("這裡沒有這個人。") };
+  const f = n.def.ferry;
+  if (!f) return { ok: false, message: tr("{0}沒有船。", n.def.name) };
+  if (m.fight) return { ok: false, message: tr("正在打鬥，上不了船！") };
+  const to = g.world.places.findRoom(f.to);
+  if (!to) return { ok: false, message: tr("{0}搖搖頭：「那邊去不了。」", n.def.name) };
+  if (f.price && m.money < f.price) return { ok: false, message: tr("{0}說：「船錢要 {1} 文。」", n.def.name, f.price) };
+  if (f.price) m.money -= f.price;
+  g.room(p, tr("{0}上了{1}的船，船慢慢地划遠了。", p.name, n.def.name));
+  p.x = to.x; p.y = to.y;
+  g.room(p, tr("一艘小船靠了岸，{0}跳了上來。", p.name));
+  return { ok: true, message: f.text };
 }
 
 /** 符: burn one with 真元. */

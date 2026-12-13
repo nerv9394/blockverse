@@ -53,7 +53,7 @@ export function shichenNews(shichen: number): string | undefined {
 /** Ticks between changes of weather: three 時辰. */
 export const WEATHER_TICKS = 72;
 /** The weather at this time in the world with this seed (C.weathers, weighted). */
-export function weatherAt(seed: number, time: number): { id: string; name: string; sky: string; nightSky?: string; news: string } | undefined {
+export function weatherAt(seed: number, time: number): { id: string; name: string; sky: string; nightSky?: string; news: string; hide?: number } | undefined {
   const all = C.weathers.list();
   const total = all.reduce((s, w) => s + w.weight, 0);
   if (!total) return undefined;

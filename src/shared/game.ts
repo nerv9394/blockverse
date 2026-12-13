@@ -1377,6 +1377,9 @@ export class Game {
       if (def.wander && !m.fight && !m.faint && !m.stun && this.about(def, s) && !(def.aggressive && preyHere())) this.wander(s, def);
       if (!def.aggressive || m.fight || m.faint || m.stun) continue;
       const prey = preyHere();
+      // fog and heavy rain hide you from beasts in the wild
+      const hide = weatherAt(this.world.seed, this.time)?.hide;
+      if (prey && hide !== undefined && !this.world.isTown(s.x, s.y) && this.rand() >= hide) continue;
       if (prey) {
         m.fight = { target: prey.id, kill: true };
         const pm = prey.martial!;

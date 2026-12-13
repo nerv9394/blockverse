@@ -63,7 +63,8 @@ Reply to the owner in Cantonese (Traditional Chinese).
    gift). `say` / `emote` are actions so reactions replay. NPCs may `wander` and may be `night`-only (更夫,
    聶隱娘). Weather (`C.weathers`, data/weathers.ts; `weatherAt(seed, time)` in time.ts: a weighted draw every
    `WEATHER_TICKS` (three 時辰) from the seed and time, so nothing is stored and replay is exact; news when it changes,
-   a line in open-air rooms, on the top bar after the 時辰; `ReactionDef.weather`; weather reactions sit first so they win).
+   a line in open-air rooms, on the top bar after the 時辰; `ReactionDef.weather`; weather reactions sit first so they win; `WeatherDef.hide`: in fog / storm an aggressive
+   beast in the wild springs only with that chance each heartbeat).
 2b. v0.4 Starting town 青石鎮 (`town.ts`, world generation 2, protected, spawn on the square; gen-1 worlds keep
    no town), `retire` to abandon a character, compass pad / map-tap / arrow-key walking. (done)
 3. XKX core: 精/氣/神 and 內力, 打坐/吐納, combat, death/recovery.

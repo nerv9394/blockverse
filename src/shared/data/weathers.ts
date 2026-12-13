@@ -8,13 +8,15 @@ export interface WeatherDef {
   sky: string;
   nightSky?: string;
   news: string;
+  /** Out in the wild, beasts notice you less: an aggressive one springs only with this chance each heartbeat. */
+  hide?: number;
 }
 
 export const WEATHERS: WeatherDef[] = [
   { id: "clear", name: "晴", weight: 5, sky: "天色晴朗，萬里無雲。", nightSky: "夜空清朗，滿天星斗。", news: "雲開霧散，天晴了。" },
   { id: "cloudy", name: "多雲", weight: 3, sky: "天上雲層厚厚的，太陽時隱時現。", nightSky: "雲遮住了月亮，四周黑沉沉的。", news: "天上的雲漸漸多了起來。" },
   { id: "drizzle", name: "細雨", weight: 2, sky: "細雨濛濛，打在臉上涼涼的。", news: "天上飄起了細雨。" },
-  { id: "storm", name: "大雨", weight: 1, sky: "大雨傾盆，雷聲隆隆，雨水打得人睜不開眼。", news: "一聲霹靂，大雨傾盆而下！" },
-  { id: "fog", name: "霧", weight: 1, sky: "四周起了濃霧，幾步外就看不清人影。", news: "四周慢慢起了霧。" },
+  { id: "storm", name: "大雨", weight: 1, sky: "大雨傾盆，雷聲隆隆，雨水打得人睜不開眼。", news: "一聲霹靂，大雨傾盆而下！", hide: 0.6 },
+  { id: "fog", name: "霧", weight: 1, sky: "四周起了濃霧，幾步外就看不清人影。", news: "四周慢慢起了霧。", hide: 0.3 },
   { id: "wind", name: "大風", weight: 1, sky: "大風呼呼地吹，塵土飛揚，樹枝亂搖。", news: "忽然颳起了大風。" },
 ];

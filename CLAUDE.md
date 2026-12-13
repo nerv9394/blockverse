@@ -117,7 +117,8 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `SkillDef.art` and sits in a family like 武功: a basic for anyone and advanced ones on it (`basic`), taught by NPCs
   (`teachesAnyone` for basics, `NpcDef.teaches` for advanced ones), raised by use with `useArt` (advanced cannot pass
   its basic, the basic gains too); the level that counts is `artLevel` = advanced + basic/2; never enabled. Families:
-  巧技 (磨勒: 潛蹤術, 妙手), 學問 (說書先生: 讀書識字 → 書法, trained by posting), 醫 (胡大夫: 基本醫術 → 針灸 draws
+  巧技 (磨勒: 潛蹤術, 妙手), 水性 (蔣平, anyone; `SkillDef.swim`: from that artLevel water can be crossed, `SWIM_QI` 氣
+  a stroke, trained by swimming), 學問 (說書先生: 讀書識字 → 書法, trained by posting), 醫 (胡大夫: 基本醫術 → 針灸 draws
   poison from `ZHENJIU_DRAW`, 藥理 makes medicine), 工藝 (`dig: true`, digging trains it, from `DIG_HANDY` one blow
   less; 楊老闆 木工, 張鐵匠 鍛造 / 石工, 韓彰 機關: 捕獸夾 `TileDef.trap` holds an NPC that roams onto it). `Recipe.skill` /
   `level`; recipes from `CRAFT_EXP_LEVEL` give 1 exp. 修士 arts (煉器 ← 鍛造, 陣法 ← 機關, 煉丹 ← 藥理, 符籙 ← 書法) are

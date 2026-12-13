@@ -30,6 +30,8 @@ export const SKILLS: SkillDef[] = [
   { id: "knack", name: "基本巧技", aliases: ["巧技"], art: true },
   { id: "stealth", name: "潛蹤術", basic: ["knack"], aliases: ["潛行", "潛蹤"], art: true },
   { id: "pickpocket", name: "妙手", basic: ["knack"], aliases: ["偷竊", "妙手空空"], art: true },
+  // 水性 (蔣平 翻江鼠): from 20 you can swim across water, each stroke costs 氣 and trains it
+  { id: "shuixing", name: "水性", aliases: ["游水", "泅水", "游泳"], art: true, swim: 20 },
   // 學問 (說書先生): reading, and writing
   { id: "literate", name: "讀書識字", aliases: ["讀書", "識字"], art: true },
   { id: "shufa", name: "書法", basic: ["literate"], aliases: ["寫字", "練字"], art: true },

@@ -255,8 +255,14 @@ export function drawDestiny(roll: number, name: string): string | undefined {
 }
 export const isWalkable = (tile: string) => C.tiles.get(tile)?.walkable ?? false;
 /** Can p step onto this tile? Walkable ones, and water while wearing something that parts it. */
-export const canStep = (p: { martial?: { wear?: string } }, tile: string) =>
-  isWalkable(tile) || (!!C.tiles.get(tile)?.wade && !!p.martial?.wear && !!C.items.get(p.martial.wear)?.wading);
+export const canStep = (p: { martial?: Martial }, tile: string) =>
+  isWalkable(tile) || (!!C.tiles.get(tile)?.wade && (wades(p.martial) || !!swimSkill(p.martial)));
+/** Wearing something that parts the water (開水犀). */
+const wades = (m?: Martial) => !!m?.wear && !!C.items.get(m.wear)?.wading;
+/** The swimming art this character knows well enough to swim with, if any (and has the 氣 for a stroke). */
+const swimSkill = (m?: Martial) => m ? C.skills.find((s) => !!s.swim && artLevel(m, s.id) >= s.swim! && m.qi.cur > SWIM_QI)?.id : undefined;
+/** 氣 spent on each step through water when swimming. */
+export const SWIM_QI = 3;
 
 export interface SaveData {
   version: 1 | 2 | 3 | 4 | 5;
@@ -934,7 +940,14 @@ export class Game {
         if (dir !== a.dir) this.emit({ to: p.id, text: tr("你醉醺醺地走錯了路……") });
         const [dx, dy] = DELTA[dir];
         const nx = p.x + dx, ny = p.y + dy;
-        if (!canStep(p, this.world.get(nx, ny))) return { ok: false };
+        const into = this.world.get(nx, ny);
+        if (!canStep(p, into)) return { ok: false };
+        if (m && !isWalkable(into) && !wades(m)) {
+          // swimming: costs 氣 and trains the art
+          const sw = swimSkill(m)!;
+          m.qi.cur -= SWIM_QI;
+          for (const note of useArt(m, sw, 1, p.character)) this.emit({ to: p.id, text: note });
+        }
         // in the wild people block each other; town rooms hold any number
         if (!this.world.isTown(nx, ny) && this.playerAt(nx, ny)) return { ok: false };
         const foes = this.foesOf(p.id);

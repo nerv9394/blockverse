@@ -1680,3 +1680,31 @@ test("柳毅傳書 (generation 9): the letter knocked three times on the 社橘 
   assert.equal(g.apply({ type: "move", player: "p", dir: "n" }).ok, true, "onto the lake");
   assert.equal(g.world.get(p.x, p.y), "water");
 });
+
+test("水性 from 蔣平: from level 20 you swim across water, each stroke costs 氣 and trains it", async () => {
+  const { canStep, SWIM_QI } = await import("../dist/shared/game.js");
+  const g = new Game("swim", 6);
+  const p = hero(g);
+  const m = p.martial;
+  m.exp = 5000;
+  const jp = g.npcs.get("jiangping");
+  p.x = jp.x; p.y = jp.y;
+  m.jing.cur = m.jing.max = 5000;
+  m.pot = 1000;
+  assert.equal(canStep(p, "water"), false);
+  g.apply({ type: "learn", player: "p", target: "蔣平", skill: "shuixing", times: 10 });
+  assert.ok(m.skills.shuixing.lv >= 1);
+  m.skills.shuixing = { lv: 20, pts: 0 };
+  assert.equal(canStep(p, "water"), true, "a swimmer");
+  // find water next to dry land and swim in
+  let from;
+  for (let x = -60; x < 60 && !from; x++) for (let y = -60; y < 60 && !from; y++) {
+    if (g.world.get(x, y) === "water" && !g.world.placeAt(x, y) && canStep({}, g.world.get(x - 1, y)) && !g.world.placeAt(x - 1, y)) from = { x: x - 1, y };
+  }
+  p.x = from.x; p.y = from.y;
+  const qi = m.qi.cur;
+  assert.equal(g.apply({ type: "move", player: "p", dir: "e" }).ok, true);
+  assert.equal(m.qi.cur, qi - SWIM_QI);
+  m.qi.cur = 1;
+  assert.equal(canStep(p, "water"), false, "too tired to swim on");
+});

@@ -60,6 +60,9 @@ export interface SkillDef {
   requires?: Record<string, number>;
   /** Only for 修士 (劍仙篇): learnt once a spiritual root is found (`Martial.cultivator`). */
   cultivator?: boolean;
+  /** An art that lets you swim: with at least this level (artLevel) water tiles (`TileDef.wade`) can be crossed, each
+   *  step costing `SWIM_QI` 氣 and training it. */
+  swim?: number;
 }
 
 /**

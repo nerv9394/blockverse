@@ -2458,3 +2458,58 @@ test("西城 (generation 19): 空城計: open the gate, then play the 琴 on the
   assert.equal(p.inventory.yushan, 1);
   assert.equal(p.inventory.qin ?? 0, 0, "the 琴 goes back");
 });
+
+test("赤壁 (generation 20): arrows in the fog, the east wind at 三更, fire on the chained ships; 梁山 holds 金沙灘 in three waves", async () => {
+  const { weatherAt, WEATHER_TICKS } = await import("../dist/shared/time.js");
+  const g = new Game("chibi", 20);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const room = (id) => { const r = g.world.places.findRoom(id); p.x = r.x; p.y = r.y; };
+  to("zhouyu");
+  g.apply({ type: "quest", player: "p", target: "周瑜" });
+  to("lusu");
+  assert.equal(g.apply({ type: "ferry", player: "p", target: "魯肅" }).ok, true);
+  assert.equal(g.world.placeAt(p.x, p.y).room, "cb_river");
+  while (weatherAt(g.world.seed, g.time)?.id === "fog") g.time += WEATHER_TICKS;
+  g.apply({ type: "emote", player: "p", text: "擂鼓吶喊" });
+  assert.equal(cur(m).progress, 0, "no fog, no arrows");
+  while (weatherAt(g.world.seed, g.time)?.id !== "fog") g.time += WEATHER_TICKS;
+  cur(m).since = g.time;
+  g.apply({ type: "emote", player: "p", text: "擂鼓吶喊" });
+  assert.equal(cur(m).progress, 1);
+  to("zhouyu"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  to("lusu"); g.apply({ type: "ask", player: "p", target: "魯肅", topic: "東風" });
+  while (clockAt(g.time).shichen === 0) g.time++;
+  while (clockAt(g.time).shichen !== 0) g.time++;
+  room("cb_altar");
+  for (let i = 0; i < 12; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal(cur(m).progress, 1);
+  to("lusu"); g.apply({ type: "report", player: "p" });
+  to("zhouyu"); g.apply({ type: "quest", player: "p", target: "周瑜" });
+  m.money = 1_000_000;
+  assert.equal(g.apply({ type: "recruit", player: "p", target: "周瑜" }).ok, true);
+  m.skills.bingfa = { lv: 30, pts: 0 }; p.inventory.liangcao = 30;
+  room("cb_river");
+  g.apply({ type: "siege", player: "p" });
+  for (let i = 0; i < 80 && m.battle; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal(cur(m).progress, 1, "the chained ships burn");
+  to("zhouyu"); g.apply({ type: "report", player: "p" });
+  assert.equal(p.inventory.duduji, 1);
+  // 金沙灘: three waves, held from behind the shore
+  const g2 = new Game("gaoqiu", 20);
+  const q = hero(g2);
+  const n = q.martial;
+  n.quests = { done: { "song-toumingzhuang": 1, "zj-dazhuang": 1 } };
+  const sj = g2.npcs.get("songjiang"); q.x = sj.x; q.y = sj.y;
+  g2.apply({ type: "quest", player: "p", target: "宋江" });
+  n.money = 100_000;
+  g2.apply({ type: "recruit", player: "p", target: "宋江" });
+  q.inventory.liangcao = 30;
+  const beach = g2.world.places.findRoom("ls_beach"); q.x = beach.x; q.y = beach.y;
+  assert.equal(g2.apply({ type: "siege", player: "p" }).ok, true);
+  let waves = 1;
+  for (let i = 0; i < 150 && n.battle; i++) { g2.apply({ type: "tick", player: "p" }); waves = Math.max(waves, cur(n).wave ?? 1); }
+  assert.equal(waves, 3, "three waves came");
+  assert.equal(cur(n).progress, 1, "held");
+});

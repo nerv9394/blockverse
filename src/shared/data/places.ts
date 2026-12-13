@@ -953,3 +953,35 @@ PLACES.push({
     xc_out: { name: "西城城外", desc: "城外塵土飛揚，遠遠傳來戰鼓的聲音。" },
   },
 });
+
+// ---------- world generation 20: 赤壁 (《三國演義》 第四十六至五十回: 草船借箭, 借東風, 火燒連環船) ----------
+PLACES.push({
+  id: "chibi", name: "赤壁", kind: "scene", since: 20,
+  origin: { x: 0, y: 90 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 36, maxDist: 72 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "~~~SSS~~~",
+    "~~~~R~~~~",
+    "~~~~~~~~~",
+    "bbbbJbbbb",
+    "gggTgYggg",
+    "ggggggggg",
+    "gggg:gggg",
+  ],
+  legend: {
+    "~": { tile: "water", room: "cb_jiang" }, S: { tile: "water", room: "cb_caoying" }, R: { tile: "pier", room: "cb_river" },
+    b: { tile: "grass", room: "cb_shore" }, J: { tile: "pier", room: "cb_dock" }, T: { tile: "floor", room: "cb_altar" },
+    Y: { tile: "hall", room: "cb_tent" }, g: { tile: "grass", room: "cb_camp" }, ":": { tile: "road", room: "cb_road" },
+  },
+  rooms: {
+    cb_jiang: { name: "長江", desc: "大江東去，浪濤滾滾。" },
+    cb_caoying: { name: "曹營水寨", desc: "北岸曹操的水寨，戰船用鐵環連在一起，首尾相接，上鋪闊板，人馬在上面走如平地。" },
+    cb_river: { name: "江心", desc: "大江中心，一條小船隨著浪頭起伏。北岸曹營的水寨就在眼前，燈火連綿數十里。" },
+    cb_shore: { name: "南岸", desc: "長江南岸，東吳的戰船一字排開。" },
+    cb_dock: { name: "江邊碼頭", desc: "南岸的碼頭，停著幾十條小船，船上紮著草人，蒙著青布。" },
+    cb_altar: { name: "七星壇", desc: "南屏山上築起的七星壇，高九尺，分三層，插著二十八宿的旗號，壇上香煙繚繞。" },
+    cb_tent: { name: "都督帳", desc: "東吳大都督周瑜的中軍帳，帳中掛著一幅長江地圖。" },
+    cb_camp: { name: "吳軍營寨", desc: "東吳的營寨，兵丁們正在操練水戰。" },
+    cb_road: { name: "江岸大道", desc: "沿江的大道，遠遠望見對岸赤色的山崖。" },
+  },
+});

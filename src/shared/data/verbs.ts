@@ -85,7 +85,7 @@ export const VERBS: VerbDef[] = [
   { id: "fly", words: ["fly", "筋斗雲", "駕雲", "翻筋斗"] },
   { id: "recruit", words: ["recruit", "募兵", "招兵", "徵兵", "點兵"] },
   { id: "dismiss", words: ["dismiss", "散兵", "遣散", "解散兵馬"] },
-  { id: "siege", words: ["siege", "攻城", "攻打", "進攻", "攻莊"] },
+  { id: "siege", words: ["siege", "攻城", "攻打", "進攻", "攻莊", "守城", "迎戰", "佈防"] },
   { id: "retreat", words: ["retreat", "撤兵", "收兵", "鳴金", "退兵"] },
   { id: "transform", words: ["transform", "變身", "搖身一變", "七十二變", "變化"] },
   { id: "ferry", words: ["ferry", "坐船", "乘船", "上船", "搭船", "渡河"] },

@@ -3,7 +3,8 @@
 // how many you may lead comes from your posts (`DegreeDef.troops`) or the recruiter's own `cap`. A quest goal `siege`
 // is fought from its room with `siege` (攻): each heartbeat both sides lose men by the other's strength (yours grows
 // with 兵法, any skill with `command`), morale falls when you lose more than you kill, and without grain; below
-// ROUT_MORALE the troops break. Leaving the room or `retreat` (撤兵) ends it; the defenders stay as they were.
+// ROUT_MORALE the troops break. Leaving the room or `retreat` (撤兵) ends it; the defenders stay as they were. A `hold`
+// goal is a defence in `waves`, with `wall` on your side; giving it up or breaking starts the waves over.
 import { C } from "../content.js";
 import { artLevel, useArt } from "../skills.js";
 import { actives } from "../quests.js";
@@ -66,20 +67,33 @@ export function armyRules(g: Game, p: Player, a: Action): Result | undefined {
     if (!m.army?.men) return { ok: false, message: tr("你手下沒有兵，拿什麼去打？") };
     const here = g.world.placeAt(p.x, p.y)?.room;
     const act = actives(m.quests).find((x) => { const q = C.quests.get(x.id); return !!q && "siege" in q.goal && q.goal.siege.room === here && !x.progress; });
-    if (!act) return { ok: false, message: tr("這裡沒有要攻打的地方。") };
+    if (!act) return { ok: false, message: tr("這裡沒有要攻打或守住的地方。") };
     const q = C.quests.get(act.id)!;
     if (!("siege" in q.goal)) return undefined;
-    act.foe ??= q.goal.siege.men;
+    const s = q.goal.siege;
+    act.foe ??= s.men;
     m.battle = act.id;
-    g.room(p, tr("{0}一聲令下，{1}名兵丁吶喊著殺向{2}！", p.name, m.army.men, q.goal.siege.name));
-    return { ok: true, message: tr("你揮旗下令，攻打{0}！（守軍約 {1} 人；你帶著 {2} 人，士氣 {3}）", q.goal.siege.name, act.foe, m.army.men, m.army.morale) };
+    if (s.hold) {
+      g.room(p, tr("{0}帶著{1}名兵丁守住了{2}！", p.name, m.army.men, s.name));
+      return { ok: true, message: tr("你帶兵佈防，死守{0}！（敵軍第 {1} 波約 {2} 人，共 {3} 波；你帶著 {4} 人，士氣 {5}）", s.name, act.wave ?? 1, act.foe, s.waves ?? 1, m.army.men, m.army.morale) };
+    }
+    g.room(p, tr("{0}一聲令下，{1}名兵丁吶喊著殺向{2}！", p.name, m.army.men, s.name));
+    return { ok: true, message: tr("你揮旗下令，攻打{0}！（守軍約 {1} 人；你帶著 {2} 人，士氣 {3}）", s.name, act.foe, m.army.men, m.army.morale) };
   }
   if (a.type === "retreat") {
     if (!m.battle) return { ok: false, message: tr("你沒有在打仗。") };
+    giveUpHold(m);
     delete m.battle;
     return { ok: true, message: tr("你鳴金收兵，帶著 {0} 名兵丁退了下來。", m.army?.men ?? 0) };
   }
   return undefined;
+}
+
+/** Leaving a defence lets the place fall: the waves start over next time. */
+function giveUpHold(m: NonNullable<Player["martial"]>): void {
+  const act = actives(m.quests).find((x) => x.id === m.battle);
+  const q = act ? C.quests.get(act.id) : undefined;
+  if (act && q && "siege" in q.goal && q.goal.siege.hold) { delete act.foe; delete act.wave; }
 }
 
 /** One heartbeat of a battle (and morale coming back when there is none). */
@@ -91,14 +105,15 @@ export function armyTick(g: Game, p: Player): void {
   const act = actives(m.quests).find((x) => x.id === m.battle);
   const q = act ? C.quests.get(act.id) : undefined;
   if (!act || !q || !("siege" in q.goal) || g.world.placeAt(p.x, p.y)?.room !== q.goal.siege.room) {
+    giveUpHold(m);
     delete m.battle;
     g.emit({ to: p.id, text: tr("你離開了戰場，兵馬也跟著退了下來。") });
     return;
   }
   const s = q.goal.siege;
   const lv = commandLevel(p);
-  const mine = army.men * army.morale / 100 * (1 + lv / 100);
-  const theirs = (act.foe ?? s.men) * (s.wall ?? 1);
+  const mine = army.men * army.morale / 100 * (1 + lv / 100) * (s.hold ? s.wall ?? 1 : 1);
+  const theirs = (act.foe ?? s.men) * (s.hold ? 1 : s.wall ?? 1);
   const lose = Math.max(1, Math.round(theirs * BATTLE_RATE / 100 * (0.8 + 0.4 * g.rand())));
   const kill = Math.max(1, Math.round(mine * BATTLE_RATE / 100 * (0.8 + 0.4 * g.rand())));
   army.men = Math.max(0, army.men - lose);
@@ -115,19 +130,30 @@ export function armyTick(g: Game, p: Player): void {
     if (have < need) { army.morale = Math.max(0, army.morale - 10); g.emit({ to: p.id, text: tr("軍中斷了糧，兵丁們餓著肚子，士氣低落。") }); }
   }
   for (const sk of C.skills.filter((x) => !!x.command && (m.skills[x.id]?.lv ?? 0) > 0)) for (const note of useArt(m, sk.id, 1, p.character)) g.emit({ to: p.id, text: note });
+  if (act.foe <= 0 && (act.wave ?? 1) < (s.waves ?? 1)) {
+    // 守城: the next wave comes on; holding heartens the men
+    act.wave = (act.wave ?? 1) + 1;
+    act.foe = s.men;
+    army.morale = Math.min(100, army.morale + 10);
+    g.emit({ to: p.id, text: tr("打退了一波！可是敵軍又湧上來了——第 {0} 波（共 {1} 波），約 {2} 人。", act.wave, s.waves ?? 1, act.foe) });
+    return;
+  }
   if (act.foe <= 0) {
     delete m.battle;
     act.progress = 1;
     if (s.moveTo) { const to = g.world.places.findRoom(s.moveTo); if (to) { p.x = to.x; p.y = to.y; } }
-    g.emit({ to: p.id, text: `${s.text}\n${tr("（任務「{0}」：攻下來了！剩下 {1} 名兵丁。可以回去交差了）", q.name, army.men)}` });
+    g.emit({ to: p.id, text: `${s.text}\n${s.hold ? tr("（任務「{0}」：守住了！剩下 {1} 名兵丁。可以回去交差了）", q.name, army.men) : tr("（任務「{0}」：攻下來了！剩下 {1} 名兵丁。可以回去交差了）", q.name, army.men)}` });
     return;
   }
   if (army.men <= 0 || army.morale < ROUT_MORALE) {
     delete m.battle;
     army.men = Math.floor(army.men * (ROUT_LOSS - 1) / ROUT_LOSS);
     if (!army.men) delete m.army;
-    g.emit({ to: p.id, text: tr("兵敗如山倒！你的人馬潰散了，只收攏回 {0} 人。{1}還剩約 {2} 名守軍。", army.men, s.name, act.foe) });
+    // a lost defence starts over from the first wave next time; an attack leaves the defenders as they were
+    if (s.hold) { delete act.foe; delete act.wave; }
+    g.emit({ to: p.id, text: s.hold ? tr("兵敗如山倒！你的人馬潰散了，只收攏回 {0} 人，{1}失守了。", army.men, s.name)
+      : tr("兵敗如山倒！你的人馬潰散了，只收攏回 {0} 人。{1}還剩約 {2} 名守軍。", army.men, s.name, act.foe) });
     return;
   }
-  g.emit({ to: p.id, text: tr("兩軍廝殺：你折了 {0} 人，殺傷敵軍 {1} 人。（你 {2} 人，士氣 {3}；守軍約 {4} 人）", lose, kill, army.men, army.morale, act.foe) });
+  g.emit({ to: p.id, text: tr("兩軍廝殺：你折了 {0} 人，殺傷敵軍 {1} 人。（你 {2} 人，士氣 {3}；{4}約 {5} 人）", lose, kill, army.men, army.morale, s.hold ? tr("敵軍") : tr("守軍"), act.foe) });
 }

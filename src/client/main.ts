@@ -1145,8 +1145,10 @@ function mainChips(): Chip[] {
   }
   if (m.busy) now.push({ label: tr("停止"), cls: "fight", onTap: () => run("halt") });
   if (m.battle) now.push({ label: tr("撤兵"), cls: "fight", onTap: () => run("retreat") });
-  else if (m.army?.men && actives(m.quests).some((x) => { const q = C.quests.get(x.id); return !!q && "siege" in q.goal && !x.progress && q.goal.siege.room === game.world.placeAt(p.x, p.y)?.room; }))
-    now.push({ label: tr("攻城"), cls: "fight", onTap: () => run("siege") });
+  else if (m.army?.men) {
+    const war = actives(m.quests).map((x) => ({ x, q: C.quests.get(x.id) })).find(({ x, q }) => !!q && "siege" in q.goal && !x.progress && q.goal.siege.room === game.world.placeAt(p.x, p.y)?.room);
+    if (war?.q && "siege" in war.q.goal) now.push({ label: war.q.goal.siege.hold ? tr("守城") : tr("攻城"), cls: "fight", onTap: () => run("siege") });
+  }
   for (const n of game.npcsAt(p.x, p.y)) now.push({ label: n.def.name, cls: "person", onTap: () => npcChips(n.def) });
   if (actives(m.quests).length) now.push({ label: actives(m.quests).some((x) => game.questReady(p, x)) ? tr("任務✓") : tr("任務"), onTap: () => { run("quest"); questChips(); } });
   else if (nextGuide()) now.push(cmd(tr("指引"), "guide"));

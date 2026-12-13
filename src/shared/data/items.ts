@@ -98,4 +98,6 @@ export const ITEMS: ItemDef[] = [
   { id: "gong", name: "長弓", places: null, price: 300 },
   { id: "qin", name: "瑤琴", places: null, price: 0 },
   { id: "yushan", name: "羽扇", places: null, price: 800, armor: 2, steady: true },
+  // 赤壁 (world generation 20)
+  { id: "duduji", name: "都督佩劍", places: null, price: 3000, weapon: { kind: "sword", damage: 35 } },
 ];

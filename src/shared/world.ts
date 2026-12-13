@@ -18,8 +18,9 @@ import { ROAD_STYLE } from "./data/places.js";
   * 16: 花果山 水簾洞 (《西遊記》 第一回) stands where the seed puts it.
  * 17: 應天府 貢院 (《儒林外史》: the 文舉 road to 狀元) stands where the seed puts it.
  * 18: 清平縣衙 (a post: cases, troops) and 祝家莊 (《水滸傳》 盤陀路, a siege) stand where the seed puts them.
- * 19: 東京校場 (《說岳全傳》 武舉) and 西城 (《三國演義》 空城計) stand where the seed puts them. */
-export const CURRENT_GEN = 19;
+ * 19: 東京校場 (《說岳全傳》 武舉) and 西城 (《三國演義》 空城計) stand where the seed puts them.
+ * 20: 赤壁 (《三國演義》 草船借箭, 借東風, 火燒連環船) stands where the seed puts it. */
+export const CURRENT_GEN = 20;
 
 /** Terrain from the seed alone. Same seed + same (x, y) => same tile, everywhere. */
 export function generateTile(seed: number, x: number, y: number): string {

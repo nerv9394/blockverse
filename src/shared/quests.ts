@@ -28,7 +28,8 @@ export interface QuestDef extends Rec {
       /** Only with no troops at your back (空城計). */
       noArmy?: boolean } }
     /** 攻城: lead troops against `men` defenders (each counted `wall` times) from `room`; `moveTo` when it falls. */
-    | { siege: { room: string; name: string; men: number; wall?: number; hint: string; text: string; moveTo?: string } };
+    /** 守城 (`hold`): you defend `room` against `waves` waves of `men` each, and `wall` counts for your side instead. */
+    | { siege: { room: string; name: string; men: number; wall?: number; hint: string; text: string; moveTo?: string; hold?: boolean; waves?: number } };
   reward: { exp?: number; pot?: number; money?: number; item?: { id: string; count: number }; cultivator?: boolean;
     /** 功名 granted (C.degrees id; never lowers what is held). */
     degree?: string;
@@ -70,7 +71,7 @@ export interface QuestDef extends Rec {
 /** One quest in hand, with its progress. */
 export interface ActiveQuest { id: string; progress: number; waited?: number; since?: number;
   /** 攻城: defenders left, and heartbeats since the troops last ate. */
-  foe?: number; fed?: number }
+  foe?: number; fed?: number; wave?: number }
 
 /** A character's quests: those in hand (several at once, up to QUEST_MAX), and how many times each was done. */
 export interface QuestLog {

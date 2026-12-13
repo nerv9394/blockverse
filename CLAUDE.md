@@ -79,7 +79,14 @@ how to play, like GTA, with day-to-day things to do on every road, not only stor
   武秀才; 舉+石 with 拳腳 50 → 武舉人; 槍挑小梁王 = kill 柴桂 → 武狀元) against 張邦昌's 讓魁 (認輸: money, taint, 武進士);
   岳飛 teaches 岳家槍法 after it; 從軍 → 統制 (track 武職, 1500 troops, 牛皋 recruits). 西城 (《三國演義》 空城計): 王平 ~司馬懿 →
   open the gate (開+門) → on the 城樓 with the 瑤琴, `noArmy` (secret: no troops led) and `waits` 30 → 羽扇.
-- Next: real 守城 battles (defenders' side), more posts and wars (三國 赤壁, 水滸 征方臘).
+- 守城: a `siege` goal with `hold` (and `waves`): `wall` counts for your side, each wave of `men` comes on when one is
+  beaten (+10 morale); retreating, leaving or breaking starts the waves over. Chip reads 守城.
+- Built (world generation 20): 赤壁 (《三國演義》): 周瑜's 草船借箭 (`within` 1440; on 魯肅's boat at 江心, in `fog`, 擂鼓/吶喊) →
+  魯肅 ~東風 借東風 (七星壇 at 三更, silent `waits`) → 周瑜 recruits (needQuest) → 火燒赤壁 (siege of the 曹營水寨, wall 0.3) →
+  都督佩劍; 黃蓋 tells of 苦肉計. 梁山: 宋江 ~高俅, 三敗高太尉 (after 祝家莊): hold 金沙灘 in three waves.
+- Battle maths are Lanchester-like (losses follow the other side's strength): men count squared, so check new sieges
+  with a run (≈ strength × men² on each side).
+- Next: more posts and wars (水滸 征方臘, 三國 more battles), 修仙 / 西遊 batches again.
 
 ## Direction (decided)
 - Rewrite in TypeScript ("route A"). Do NOT copy code or text from 侠客行 / XKX libs or any MUD without
@@ -295,7 +302,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `PlaceLayout` (seed + gen): fixed places, then scattered ones (no overlaps), then a road (ROAD_STYLE: 官道,
   bridges over water) from the starting town's nearest gate to each scattered place's `entrance`. Use
   `world.placeAt` / `world.places.findRoom|findTile|spawnSpot|respawnSpot|gateSpot`. 青石鎮 has gen-2 and gen-3
-  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山; gen 17 adds 應天府; gen 18 adds 清平縣 and 祝家莊; gen 19 adds 東京校場 and 西城. Balance rule: race bonuses sum to the same
+  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山; gen 17 adds 應天府; gen 18 adds 清平縣 and 祝家莊; gen 19 adds 東京校場 and 西城; gen 20 adds 赤壁. Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.

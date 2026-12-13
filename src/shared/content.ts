@@ -195,6 +195,7 @@ export function checkContent(): string[] {
     if ("skill" in g) need(C.skills.has(g.skill.id), `quest ${q.id}: skill ${g.skill.id}`);
     if ("secret" in g) {
       need(C.places.list().some((p) => !!p.rooms[g.secret.room]) || C.tiles.has(g.secret.room), `quest ${q.id}: secret room ${g.secret.room}`);
+      for (const w of g.secret.weather ?? []) need(C.weathers.has(w), `quest ${q.id}: weather ${w}`);
       for (const it of [g.secret.wear, g.secret.wield, g.secret.carry]) if (it) need(C.items.has(it), `quest ${q.id}: secret item ${it}`);
     }
     if (q.gives) need(C.items.has(q.gives.id), `quest ${q.id}: gives ${q.gives.id}`);

@@ -15,7 +15,12 @@ export interface QuestDef extends Rec {
      *  quest log says, `text` is what happens when it comes true. */
     | { secret: { room: string; hint: string; text: string; night?: boolean; wear?: string; wield?: string; carry?: string; words?: string[];
       /** Only in these 時辰 (0 = 子 … 11 = 亥), e.g. [0] for 三更. */
-      shichen?: number[] } };
+      shichen?: number[];
+      /** Only in one of these weathers (C.weathers ids). */
+      weather?: string[];
+      /** Patience: stay this many heartbeats with every condition holding and without a word (saying anything starts
+       *  it over; leaving does too). */
+      waits?: number } };
   reward: { exp?: number; pot?: number; money?: number; item?: { id: string; count: number }; cultivator?: boolean };
   /** May be taken again after it is done. */
   repeat?: boolean;
@@ -35,7 +40,7 @@ export interface QuestDef extends Rec {
 
 /** A character's quests: the one in hand (with progress), and how many times each was done. */
 export interface QuestLog {
-  active?: { id: string; progress: number };
+  active?: { id: string; progress: number; waited?: number };
   done: Record<string, number>;
 }
 

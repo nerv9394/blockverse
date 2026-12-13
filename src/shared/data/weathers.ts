@@ -18,5 +18,6 @@ export const WEATHERS: WeatherDef[] = [
   { id: "drizzle", name: "細雨", weight: 2, sky: "細雨濛濛，打在臉上涼涼的。", news: "天上飄起了細雨。" },
   { id: "storm", name: "大雨", weight: 1, sky: "大雨傾盆，雷聲隆隆，雨水打得人睜不開眼。", news: "一聲霹靂，大雨傾盆而下！", hide: 0.6 },
   { id: "fog", name: "霧", weight: 1, sky: "四周起了濃霧，幾步外就看不清人影。", news: "四周慢慢起了霧。", hide: 0.3 },
+  { id: "snow", name: "雪", weight: 1, sky: "彤雲密布，朔風凜凜，大雪紛紛揚揚地下著，四下一片白茫茫。", news: "朔風一起，天上飄起了大雪。" },
   { id: "wind", name: "大風", weight: 1, sky: "大風呼呼地吹，塵土飛揚，樹枝亂搖。", news: "忽然颳起了大風。" },
 ];

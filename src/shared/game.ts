@@ -1077,7 +1077,7 @@ export class Game {
     }
     this.regrowTiles();
     this.fadeAway();
-    for (const pl of this.players.values()) if (pl.martial?.quests?.active) this.secretCheck(pl);
+    for (const pl of this.players.values()) if (pl.martial?.quests?.active) this.secretCheck(pl, undefined, true);
     for (const pl of this.players.values()) if (pl.martial?.tribulation) tribulationTick(this, pl);
     this.npcLife();
     for (const id of [...this.players.keys(), ...this.npcs.keys()]) {
@@ -1193,13 +1193,16 @@ export class Game {
   }
 
   /** Does p, where and how it is now (and saying `words`), make its 迷題 come true? */
-  secretCheck(p: Player, words?: string): void {
+  secretCheck(p: Player, words?: string, beat = false): void {
     const log = p.martial?.quests;
     const q = log?.active ? C.quests.get(log.active.id) : undefined;
     if (!q || !("secret" in q.goal) || log!.active!.progress) return;
     const g = q.goal.secret;
     const m = p.martial!;
+    const act = log!.active!;
+    if (g.waits && (words !== undefined || this.world.placeAt(p.x, p.y)?.room !== g.room)) delete act.waited; // spoke or left: start over
     if (this.world.placeAt(p.x, p.y)?.room !== g.room) return;
+    if (g.weather && !g.weather.includes(weatherAt(this.world.seed, this.time)?.id ?? "")) return;
     if (g.night !== undefined && clockAt(this.time).night !== g.night) return;
     if (g.shichen && !g.shichen.includes(clockAt(this.time).shichen)) return;
     if (g.wear && m.wear !== g.wear) return;
@@ -1207,6 +1210,12 @@ export class Game {
     if (g.carry && !p.inventory[g.carry]) return;
     // a word "A+B" needs every part said (in one line)
     if (g.words && !(words && g.words.some((w) => w.split("+").every((part) => words.includes(part))))) return;
+    if (g.waits) {
+      if (!beat) return;
+      act.waited = (act.waited ?? 0) + 1;
+      if (act.waited < g.waits) return;
+      delete act.waited;
+    }
     log!.active!.progress = 1;
     this.emit({ to: p.id, text: `${g.text}\n${tr("（任務「{0}」：辦成了，可以回去交差了）", q.name)}` });
   }

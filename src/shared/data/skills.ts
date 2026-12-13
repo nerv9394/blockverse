@@ -135,6 +135,14 @@ export const SKILLS: SkillDef[] = [
     ],
     parry: ["$n$w輕輕一撥，這招便像撞進了棉花裡。"],
   },
+  // 羅真人 (《水滸傳》 二仙山): 五雷天心正法, a 修士's 內功 that strikes with thunder
+  { id: "wuleifa", name: "五雷天心正法", basic: ["force"], cultivator: true, aliases: ["五雷", "五雷法"],
+    performs: [{ name: "五雷轟頂", minLevel: 40, neili: 150, dmg: 60, stun: 2, text: "$N捏訣唸咒，喝一聲「疾！」半空裡忽然一聲霹靂，五道雷光直劈$n頭頂！" }] },
+  // 華佗 (《三國演義》): 五禽戲, a 內功 for anyone (taught after his errand)
+  { id: "wuqinxi", name: "五禽戲", basic: ["force"] },
+  // 諸葛亮 (《三國演義》 三顧茅廬): 八陣步
+  { id: "bazhenbu", name: "八陣步", basic: ["dodge"],
+    dodge: ["$n腳下按八門方位一轉，從生門走了出去，這招落了空。", "$n踏著休、生、傷、杜四步，忽左忽右，叫$N摸不著方向。"] },
   // 梁山泊 (《水滸傳》)
   {
     id: "spear", name: "基本槍法", aliases: ["槍", "槍法"], weapon: "spear",

@@ -207,6 +207,56 @@ export const QUESTS: QuestDef[] = [
     goal: { bring: { item: "shaoji", count: 1 } },
     reward: { exp: 30, pot: 30 },
   },
+  // 《水滸傳》 二仙山: 公孫勝's letter, then 羅真人's test of patience (the opposite of 李逵)
+  {
+    id: "gongsun-yinjian", name: "上二仙山", giver: "gongsunsheng", askTopic: "羅真人|師父|二仙山|引見", minExp: 10000, gives: { id: "gongsunxin", count: 1 },
+    intro: "公孫勝寫了一封書信交給你：「你帶著這封信去二仙山紫虛觀見家師。家師見了信，自然會見你。」",
+    done: "公孫勝點點頭：「家師肯見你，就是有緣了。往後的路，要看你自己的心。」",
+    goal: { secret: { room: "ex_guan", carry: "gongsunxin", hint: "帶著公孫勝的書信，到二仙山紫虛觀見羅真人",
+      text: "羅真人接過書信看了，緩緩點頭：「一清倒是有心。你既然來了，就在這裡住下吧。」" } },
+    reward: { exp: 500, pot: 300 },
+  },
+  {
+    id: "luo-jingzuo", name: "靜坐松鶴軒", giver: "luozhenren", needs: "gongsun-yinjian", askTopic: "修道|道法|求道|長生", minExp: 10000,
+    intro: "羅真人指著觀旁的松鶴軒：「當年有個黑大漢，坐不住一刻，提斧頭來劈貧道。你去軒中靜坐，一言不發，坐到心靜了，再來見我。」",
+    done: "羅真人撫鬚而笑：「心已定了。修道之門，從今為你打開。你打坐練的，從此便是真元。」",
+    goal: { secret: { room: "ex_ge", waits: 48, hint: "在松鶴軒裡靜坐，一言不發，坐到心靜",
+      text: "你在松鶴軒裡靜坐了不知多久，窗外的白鶴叫了幾聲，松風吹過，你心裡的雜念一點一點散了，只覺得一片清明。" } },
+    reward: { exp: 1000, cultivator: true },
+  },
+  // 《三國演義》 三顧茅廬: once (leave word), again in the snow, and the third time wait while he sleeps
+  {
+    id: "lz-yigu", name: "一顧茅廬", giver: "tongzi", askTopic: "先生|孔明|臥龍|諸葛",
+    intro: "童子說先生不在家，蹤跡不定，歸期也不定。",
+    done: "童子點點頭：「先生回來，我一定轉告。」",
+    goal: { secret: { room: "lz_chaimen", words: ["轉告", "再來", "來訪", "留言"], hint: "先生不在，給先生留句話",
+      text: "童子認真地點頭：「我記住了，等先生回來就告訴他。」" } },
+    reward: { exp: 100 },
+  },
+  {
+    id: "lz-ergu", name: "二顧茅廬", giver: "tongzi", needs: "lz-yigu", askTopic: "先生|孔明|臥龍|諸葛",
+    intro: "童子說先生又出門去了。",
+    done: "童子收下你冒雪寫的書信：「先生回來，一定讓他看。」",
+    goal: { secret: { room: "lz_chaimen", weather: ["snow"], hint: "冒著風雪再來拜訪一次",
+      text: "朔風凜凜，大雪紛飛，你冒雪來到柴門前。先生仍不在家，你借了紙筆，寫了一封書信留下。" } },
+    reward: { exp: 200 },
+  },
+  {
+    id: "lz-sangu", name: "三顧茅廬", giver: "tongzi", needs: "lz-ergu", askTopic: "先生|孔明|臥龍|諸葛",
+    intro: "童子道：「先生今日雖在家，但今在草堂上晝寢未醒。」",
+    done: "童子笑著說：「先生說了，客官的誠心，他都知道了。」",
+    goal: { secret: { room: "lz_yard", waits: 24, hint: "先生在草堂上睡著，在階下等他醒來，不要出聲",
+      text: "你在階下拱立，等了許久。先生翻身起來，口吟詩曰：「大夢誰先覺？平生我自知。草堂春睡足，窗外日遲遲。」\n先生整衣出迎，與你促膝長談，指點天下大勢，你只覺得茅塞頓開。臨別時，先生說：「我有一套步法，是從八陣裡化出來的，你若想學，儘管來找我。」" } },
+    reward: { exp: 1500, pot: 800 },
+  },
+  // 《三國演義》 華佗
+  {
+    id: "huatuo-herbs", name: "華佗採藥", giver: "huatuo",
+    intro: "華佗道：「我要配一劑藥，還缺八份草藥，你替我去山野裡採來。」",
+    done: "華佗把草藥一一聞過：「好藥！來，我教你五禽戲：學虎之猛，學鹿之靈，學熊之穩，學猿之巧，學鳥之輕。」",
+    goal: { bring: { item: "caoyao", count: 8 } },
+    reward: { exp: 200, pot: 200 },
+  },
   // 《水滸傳》 景陽岡
   {
     id: "jy-dachong", name: "景陽岡", giver: "liehu", minExp: 5000,

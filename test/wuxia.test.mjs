@@ -1980,3 +1980,76 @@ test("梁山泊 (generation 11): 朱貴's arrow brings the boat; a 投名狀 bef
   assert.equal(g.world.placeAt(p.x, p.y)?.room, "ls_tavern", "back across the water");
   assert.ok(rx);
 });
+
+test("三顧茅廬 (generation 12): leave word, come again in the snow, then wait quietly while 諸葛亮 sleeps; speaking starts the wait over", async () => {
+  const { weatherAt, WEATHER_TICKS } = await import("../dist/shared/time.js");
+  const g = new Game("longzhong", 12);
+  const p = hero(g);
+  const m = p.martial;
+  const tz = g.npcs.get("tongzi");
+  p.x = tz.x; p.y = tz.y;
+  assert.ok(g.apply({ type: "ask", player: "p", target: "童子", topic: "孔明" }).message.includes("一顧茅廬"));
+  g.apply({ type: "say", player: "p", text: "請轉告先生，我改日再來" });
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.ok(g.apply({ type: "ask", player: "p", target: "童子", topic: "孔明" }).message.includes("二顧茅廬"));
+  // wait for snow
+  let guard = 0;
+  while (weatherAt(g.world.seed, g.time)?.id !== "snow" && guard++ < 400) g.time += WEATHER_TICKS;
+  g.apply({ type: "tick", player: "p" });
+  assert.equal(m.quests.active.progress, 1, "in the snow");
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.ok(g.apply({ type: "ask", player: "p", target: "童子", topic: "孔明" }).message.includes("三顧茅廬"));
+  const yard = g.world.places.findRoom("lz_yard");
+  p.x = yard.x; p.y = yard.y;
+  for (let i = 0; i < 20; i++) g.apply({ type: "tick", player: "p" });
+  g.apply({ type: "say", player: "p", text: "先生醒了沒有？" });
+  for (let i = 0; i < 20; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal(m.quests.active.progress, 0, "speaking started the wait over");
+  for (let i = 0; i < 10; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal(m.quests.active.progress, 1, "he wakes");
+  p.x = tz.x; p.y = tz.y;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  const zg = g.npcs.get("zhugeliang");
+  p.x = zg.x; p.y = zg.y;
+  m.jing.cur = m.jing.max = 1000; m.exp = 5000; m.pot = 100;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "諸葛亮", skill: "bazhenbu", times: 1 }).ok, true);
+});
+
+test("二仙山 (generation 12): 公孫勝's letter, then 羅真人's quiet night in the 松鶴軒 makes a 修士 who may learn 五雷", () => {
+  const g = new Game("erxian", 12);
+  const p = hero(g);
+  const m = p.martial;
+  m.exp = 20000;
+  const gs = g.npcs.get("gongsunsheng");
+  p.x = gs.x; p.y = gs.y;
+  assert.ok(g.apply({ type: "ask", player: "p", target: "公孫勝", topic: "羅真人" }).message.includes("上二仙山"));
+  const guan = g.world.places.findRoom("ex_guan");
+  p.x = guan.x; p.y = guan.y;
+  g.apply({ type: "tick", player: "p" });
+  p.x = gs.x; p.y = gs.y;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  p.x = guan.x; p.y = guan.y;
+  assert.ok(g.apply({ type: "ask", player: "p", target: "羅真人", topic: "修道" }).message.includes("靜坐松鶴軒"));
+  const ge = g.world.places.findRoom("ex_ge");
+  p.x = ge.x; p.y = ge.y;
+  for (let i = 0; i < 48; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal(m.quests.active.progress, 1);
+  p.x = guan.x; p.y = guan.y;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(m.cultivator, true);
+  m.jing.cur = m.jing.max = 1000; m.pot = 100; m.skills.force = { lv: 60, pts: 0 };
+  assert.equal(g.apply({ type: "learn", player: "p", target: "羅真人", skill: "wuleifa", times: 1 }).ok, true);
+});
+
+test("華佗 teaches 五禽戲 for eight herbs", () => {
+  const g = new Game("huatuo", 6);
+  const p = hero(g);
+  const m = p.martial;
+  const ht = g.npcs.get("huatuo");
+  p.x = ht.x; p.y = ht.y;
+  g.apply({ type: "quest", player: "p", target: "華佗" });
+  p.inventory.caoyao = 8;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  m.jing.cur = m.jing.max = 1000; m.exp = 3000; m.pot = 100;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "華佗", skill: "wuqinxi", times: 1 }).ok, true);
+});

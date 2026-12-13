@@ -468,3 +468,64 @@ PLACES.push({
   },
 });
 
+// ---------- world generation 12: 二仙山 紫虛觀 (《水滸傳》 第五十三回: 羅真人) ----------
+PLACES.push({
+  id: "erxianshan", name: "二仙山", kind: "scene", since: 12,
+  origin: { x: 60, y: 30 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 36, maxDist: 64 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "sssssss",
+    "ssLsAss",
+    "ss...ss",
+    "sss:sss",
+    "ttt:ttt",
+    "tttMttt",
+    "ttt:ttt",
+  ],
+  legend: {
+    s: { tile: "stone", room: "ex_cliff" }, L: { tile: "hall", room: "ex_guan" }, A: { tile: "hut", room: "ex_ge" },
+    ".": { tile: "lane", room: "ex_yard" }, ":": { tile: "road", room: "ex_path" }, t: { tile: "tree", room: "ex_pine" },
+    M: { tile: "grass", room: "ex_gate" },
+  },
+  rooms: {
+    ex_cliff: { name: "山崖", desc: "峭壁千仞。" },
+    ex_pine: { name: "松林", desc: "古松蒼翠的林子。" },
+    ex_gate: { name: "二仙山下", desc: "一座大山，山上兩峰對峙，好像兩位仙人相對而坐，所以叫二仙山。山腳一條石徑，蜿蜒向上。" },
+    ex_path: { name: "石徑", desc: "石徑兩旁古松參天，偶爾聽見鶴唳之聲，山風吹來，帶著一股松香。" },
+    ex_yard: { name: "觀前", desc: "一座道觀前的空地，掃得乾乾淨淨，香爐裡青煙裊裊。觀門上一塊匾，寫著「紫虛觀」三字。" },
+    ex_guan: { name: "紫虛觀", desc: "觀內供著三清聖像，一位老真人正端坐在雲床上，閉目養神，兩邊侍立著道童。" },
+    ex_ge: { name: "松鶴軒", desc: "觀旁一座小軒，窗外古松上棲著兩隻白鶴，案上放著幾卷道書和一個葫蘆。" },
+  },
+});
+
+// ---------- world generation 12: 隆中 臥龍崗 (《三國演義》 第三十七、三十八回: 三顧茅廬) ----------
+PLACES.push({
+  id: "longzhong", name: "隆中", kind: "scene", since: 12,
+  origin: { x: -50, y: -60 }, spawn: { x: 0, y: 3 },
+  scatter: { minDist: 30, maxDist: 58 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "ttttttt",
+    "tbbCbbt",
+    "tb.R.bt",
+    "tgg:ggt",
+    "tgg:ggt",
+    "ggF:ggg",
+    "ggg:ggg",
+  ],
+  legend: {
+    t: { tile: "tree", room: "lz_wood" }, b: { tile: "tree", room: "lz_bamboo" }, C: { tile: "hut", room: "lz_hut" },
+    R: { tile: "lane", room: "lz_chaimen" }, ".": { tile: "lane", room: "lz_yard" }, g: { tile: "grass", room: "lz_field" },
+    ":": { tile: "road", room: "lz_path" }, F: { tile: "grass", room: "lz_farm" },
+  },
+  rooms: {
+    lz_wood: { name: "山林", desc: "松篁交翠的山林。" },
+    lz_bamboo: { name: "竹林", desc: "修竹茂林，風過處沙沙作響。" },
+    lz_field: { name: "臥龍崗", desc: "山不高而秀雅，水不深而澄清，地不廣而平坦，林不大而茂盛。猿鶴相親，松篁交翠。" },
+    lz_farm: { name: "田間", desc: "田間有幾個農夫，荷鋤耕作，口中唱著歌：「蒼天如圓蓋，陸地似棋局……」" },
+    lz_path: { name: "崗前小路", desc: "一條小路通向崗上，路邊溪水潺潺。" },
+    lz_yard: { name: "草廬前", desc: "竹籬茅舍，院中幾株古松，籬笆門虛掩著。" },
+    lz_chaimen: { name: "柴門", desc: "一扇柴門，門前站著一個童子。" },
+    lz_hut: { name: "草廬", desc: "一間草堂，堂上掛著一副對聯：「淡泊以明志，寧靜而致遠。」屋裡靜悄悄的，只有一張草榻。" },
+  },
+});
+

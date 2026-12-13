@@ -158,7 +158,8 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 ## Content growth (owner 2026-12-13: add 武功, character stories, 迷題 and 門派 a little at a time)
 - Tools for stories and puzzles (all records): an ask topic written `"~…"` is answered but never offered (`npcTopics`), so
   one person's story leads you to ask another; `QuestDef.askTopic` hides a quest until its giver is asked that word (plain
-  任務 never gives it, and no 接任務 chip shows); goal `secret` (`room`, `night`, `wear`, `wield`, `carry`, `words`; checked on
+  任務 never gives it, and no 接任務 chip shows); goal `secret` (`room`, `night`, `shichen`, `weather`, `wear`, `wield`, `carry`, `words`, `waits`: heartbeats of silence in
+  the room, a word or leaving starts over (`active.waited`); checked on
   entering, each heartbeat and on say / emote by `Game.secretCheck`; the quest log shows only `hint`, `text` is the scene
   when it comes true); `NpcDef.teachAfter` (a 奇遇: skills taught once its story is done, no 拜師); `ReactionDef.item` hands the player
   something (a token, a clue); `RoomText.finds` hides an item that `search` in that room turns up once per character
@@ -199,7 +200,12 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   投名狀 (kill 馬強 of 霸王莊); 林沖 (教場; 基本槍法 / 林家槍法, 絕招 豹子頭; 長槍 from 張鐵匠) and 魯智深 (菜園; 羅漢拳, 絕招
   拳打鎮關西) take disciples only after it (`Apprenticeship.needQuest`); 燕青 teaches 燕青撲, 張順 水性 and 浪裡白條 (swim 15),
   時遷 潛蹤 妙手 (and wants 燒雞), 戴宗 tells of 神行 甲馬, 公孫勝 (符籙 陣法 to 修士) ~羅真人 points to 二仙山.
-- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 二仙山 羅真人 (修仙 bridge), 三國 (隆中 三顧茅廬, 華佗, 左慈, 關羽 趙雲), 封神 闡教 / 截教 sects and 法寶, 西遊 七十二變 and 筋斗雲;
+- Done (world generation 12): 二仙山 紫虛觀 (《水滸傳》 第五十三回): 公孫勝 ~羅真人 gives 上二仙山 with his letter → 羅真人 ~修道
+  gives 靜坐松鶴軒 (`waits` 48: the patience 李逵 lacked) → a 修士; 羅真人 teaches 五雷天心正法 (修士 內功, 絕招 五雷轟頂),
+  符籙, 陣法. 隆中 (《三國演義》 三顧茅廬): 說書先生 ~臥龍 → 童子 ~孔明 three times: leave word (一顧), come back in snow
+  (二顧, `weather: ["snow"]`; 雪 added to C.weathers), wait silent in the yard while he sleeps (三顧, `waits` 24) → 諸葛亮
+  teaches 八陣步. 華佗 (藥舖) teaches 五禽戲 for eight 草藥 (and 針灸, 藥理).
+- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 三國 (左慈, 關羽 趙雲, 長坂坡), 封神 闡教 / 截教 sects and 法寶, 西遊 七十二變 and 筋斗雲;
   later the 外傳.
 
 ## Architecture rules
@@ -240,7 +246,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `PlaceLayout` (seed + gen): fixed places, then scattered ones (no overlaps), then a road (ROAD_STYLE: 官道,
   bridges over water) from the starting town's nearest gate to each scattered place's `entrance`. Use
   `world.placeAt` / `world.places.findRoom|findTile|spawnSpot|respawnSpot|gateSpot`. 青石鎮 has gen-2 and gen-3
-  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it). Balance rule: race bonuses sum to the same
+  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中. Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.

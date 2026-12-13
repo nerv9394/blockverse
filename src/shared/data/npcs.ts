@@ -1917,9 +1917,11 @@ export const NPCS: NpcDef[] = [
     home: { room: "ty_study" },
     greet: "那女子低頭垂淚：「奴家是逃難的，求公子不要聲張……」",
     chat: ["那女子對鏡梳妝，梳了很久很久。"],
-    ask: { "身世|你是誰": "女子幽幽道：「父母貪賂，把奴家賣給朱門，大婦嫉妒，朝打暮罵……」" },
-    skills: { unarmed: 120, dodge: 100, parry: 80, force: 80 }, exp: 80_000,
+    ask: {
+      "~道士|蠅拂|求你": "那女子忽然跪下，淚如雨下：「市集上那個道士，要捉我去煉了！求你救救我……你若替我除了他，我把畫皮的法子教給你——人皮一披，誰也認不出你來。」", "身世|你是誰": "女子幽幽道：「父母貪賂，把奴家賣給朱門，大婦嫉妒，朝打暮罵……」" },
+    skills: { unarmed: 120, dodge: 100, parry: 80, force: 80, huapishu: 80 }, exp: 80_000,
     drops: [{ item: "huapi", chance: 1 }],
+    teachAfter: { quest: "hp-chudaoshi", skills: ["huapishu"] },
   },
   // ---------- 白虎嶺 (world generation 22; 《西遊記》 第二十七回) ----------
   {
@@ -1939,8 +1941,10 @@ export const NPCS: NpcDef[] = [
     home: { room: "bh_ling" },
     greet: "村姑嬌聲道：「這罐裡是香米飯，瓶裡是炒麵筋，送給過路的人吃……」",
     chat: ["村姑把飯罐往你面前遞了遞。", "村姑在嶺上走來走去，腳下竟沒有影子。"],
-    ask: { "飯|飯罐": "村姑笑道：「香噴噴的米飯，你嚐一口嘛。」——你湊近一看，罐裡哪是什麼米飯，分明是一罐長尾的蛆！" },
-    skills: { unarmed: 100, dodge: 110, parry: 70, force: 80 }, exp: 60_000,
+    ask: {
+      "~土地|多嘴": "村姑把飯罐一放，臉上的笑忽然冷了：「那土地老兒，見人就說我的壞話。你若肯替我堵住他的嘴，我教你一手好爪功。」", "飯|飯罐": "村姑笑道：「香噴噴的米飯，你嚐一口嘛。」——你湊近一看，罐裡哪是什麼米飯，分明是一罐長尾的蛆！" },
+    skills: { unarmed: 100, baiguzhua: 150, dodge: 110, parry: 70, force: 80 }, exp: 60_000,
+    teachAfter: { quest: "bh-zhutudi", skills: ["baiguzhua"] },
   },
   // ---------- 東海之濱 (world generation 23; 《東遊記》) ----------
   {

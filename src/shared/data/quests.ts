@@ -939,4 +939,21 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 2_000, pot: 800, virtue: 15, item: { id: "shutongjian", count: 1 } },
     against: ["cy-jiegang"],
   },
+  // 妖怪 sides (2026-12-13)
+  {
+    id: "bh-zhutudi", name: "堵土地的嘴", giver: "baigujing", askTopic: "土地|多嘴",
+    intro: "村姑柔聲道：「嶺下廟裡那個土地老兒，多嘴多舌。去叫他再也說不出話來。」",
+    done: "村姑咯咯一笑，笑聲卻像骨頭相碰：「好，好。從此這白虎嶺上，再沒人壞我的事了。」",
+    goal: { kill: { npc: "bhtudi", count: 1 } },
+    reward: { exp: 1_000, pot: 400, virtue: -20 },
+    against: ["bh-sanda"],
+  },
+  {
+    id: "hp-chudaoshi", name: "除道士", giver: "huapigui", askTopic: "道士|蠅拂|求你",
+    intro: "那女子抹著眼淚：「那道士就在太原市集上。你替我除了他，我就安心了。」",
+    done: "那女子破涕為笑，對鏡理了理鬢髮：「好人。來，我把畫皮的法子教給你：一張皮、一枝筆，想做誰，就做誰。」",
+    goal: { kill: { npc: "taiyuandaoshi", count: 1 } },
+    reward: { exp: 1_200, pot: 500, virtue: -20 },
+    against: ["hp-chugui", "hp-kuichuang"],
+  },
 ];

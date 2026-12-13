@@ -141,6 +141,17 @@ export const SKILLS: SkillDef[] = [
   // 《西遊記》 須菩提祖師 (taught after 求道): 筋斗雲 and 七十二變, 修士 arts
   { id: "jindouyun", name: "筋斗雲", aliases: ["筋斗", "雲"], art: true, cultivator: true, fly: 10 },
   { id: "qishierbian", name: "七十二變", aliases: ["變化", "七十二般變化"], art: true, cultivator: true, disguise: 10 },
+  // 妖怪 sides: the 畫皮 ghost's art of a painted skin (修士), and 白骨夫人's claws
+  { id: "huapishu", name: "畫皮術", aliases: ["畫皮"], art: true, cultivator: true, disguise: 15 },
+  {
+    id: "baiguzhua", name: "白骨爪", basic: ["unarmed", "parry"],
+    performs: [{ name: "解屍化影", minLevel: 40, neili: 60, hits: 3, hit: 15, text: "$N身形一散，化作三道白影，三隻白骨森森的手爪同時抓向$n！" }],
+    moves: [
+      { text: "$N五指箕張，指尖泛著慘白的光，抓向$n的$l。", hit: 20 },
+      { text: "$N身子一晃，到了$n身後，一爪撕向$n的$l。", dmg: 20 },
+      { text: "$N陰惻惻一笑，雙爪交錯，扣向$n的$l。", hit: 10, dmg: 15 },
+    ],
+  },
   // 豬八戒 (《西遊記》 第十九回: 「也會天罡數的三十六般變化」)
   { id: "sanshiliubian", name: "天罡三十六變", aliases: ["三十六變", "三十六般變化"], art: true, cultivator: true, disguise: 20 },
   {

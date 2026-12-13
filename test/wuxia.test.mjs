@@ -2796,3 +2796,19 @@ test("長葉林 (generation 27): rob the 皇槓 with 程咬金 (三板斧) or gu
   m.jing.cur = m.jing.max = 3000; m.exp = 300_000; m.pot = 500;
   assert.equal(g.apply({ type: "learn", player: "p", target: "秦瓊", skill: "qinjiajian", times: 1 }).ok, true);
 });
+
+test("妖怪 sides: silence the 土地 for 白骨夫人 (白骨爪), or kill the 道士 for the painted ghost (畫皮術, a disguise art)", () => {
+  const g = new Game("yaoguai", 24);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  to("baigujing"); g.apply({ type: "ask", player: "p", target: "村姑", topic: "土地" });
+  cur(m).progress = 1; g.apply({ type: "report", player: "p" });
+  to("bhtudi");
+  assert.equal(g.apply({ type: "ask", player: "p", target: "土地", topic: "白骨" }).message.includes("接了任務"), false);
+  to("huapigui"); g.apply({ type: "ask", player: "p", target: "佳人", topic: "道士" });
+  cur(m).progress = 1; g.apply({ type: "report", player: "p" });
+  assert.equal(m.virtue, -40);
+  m.cultivator = true; m.realm = 0; m.jing.cur = m.jing.max = 3000; m.exp = 300_000; m.pot = 500;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "佳人", skill: "huapishu", times: 1 }).ok, true);
+});

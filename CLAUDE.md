@@ -107,7 +107,9 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   正邪 either way (two teachings of one root).
 - Built (world generation 27): 長葉林 (《說唐》): 程咬金 ~皇槓 劫皇槓 (kill the 押槓官: 宣花斧, 三板斧 絕招 劈腦袋鬼剔牙掏耳朵,
   邪 15) against 秦瓊 ~皇槓 護皇槓 (silent night watch on the 長葉林官道: 熟銅鐧, 秦家鐧法 絕招 撒手鐧, 正 15).
-- Next: more 妖怪 sides, each with its own perks.
+- 妖怪 sides: 村姑 (白骨夫人) ~土地 堵土地的嘴 (kill the 土地, against 三打白骨精) → 白骨爪; 佳人 ~道士 除道士 (kill the 太原
+  道士, against 窺窗 / 除畫皮鬼) → 畫皮術 (修士 disguise art, level 15).
+- Next: more opposed pairs wherever a story has two sides.
 
 ## Direction (decided)
 - Rewrite in TypeScript ("route A"). Do NOT copy code or text from 侠客行 / XKX libs or any MUD without

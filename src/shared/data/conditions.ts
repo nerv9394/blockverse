@@ -13,6 +13,12 @@ export const CONDITIONS: ConditionDef[] = [
     start: "$N喝得滿臉通紅，開始有些醉意。", tick: ["你醉醺醺地打了個酒嗝。", "你覺得天旋地轉，頭重腳輕。"],
     end: "你酒醒了，頭腦清醒過來。",
   },
+  // 《西遊記》 第五十三回: whoever drinks of the 子母河 feels a child stir (and only the 落胎泉 undoes it)
+  {
+    id: "huaitai", name: "懷胎", perTick: { qi: -2, jing: -1 },
+    start: "$N喝了水，不多時肚子就疼起來，一摸，竟然鼓起了一塊！", tick: ["你肚子裡一陣絞痛，像有個血團肉塊在左右亂動。", "你捧著越來越大的肚子，直哼哼。"],
+    end: "你肚子裡的東西總算化了，輕鬆了許多。",
+  },
 ];
 
 export const LIQUIDS: LiquidDef[] = [

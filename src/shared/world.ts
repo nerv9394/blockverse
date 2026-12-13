@@ -22,8 +22,9 @@ import { ROAD_STYLE } from "./data/places.js";
  * 20: 赤壁 (《三國演義》 草船借箭, 借東風, 火燒連環船) stands where the seed puts it.
  * 21: 高老莊 (豬八戒) and 火焰山 (三調芭蕉扇; 《西遊記》) stand where the seed puts them.
  * 22: 蘭若寺 and 太原王生宅 (《聊齋志異》 聶小倩, 畫皮) and 白虎嶺 (三打白骨精) stand where the seed puts them.
- * 23: 東海之濱 (《東遊記》 八仙過海, 蓬萊 an island) and 勞山 (《聊齋志異·勞山道士》) stand where the seed puts them. */
-export const CURRENT_GEN = 23;
+ * 23: 東海之濱 (《東遊記》 八仙過海, 蓬萊 an island) and 勞山 (《聊齋志異·勞山道士》) stand where the seed puts them.
+ * 24: 西梁女國 (《西遊記》) and 西湖 (《警世通言》 白娘子) stand where the seed puts them. */
+export const CURRENT_GEN = 24;
 
 /** Terrain from the seed alone. Same seed + same (x, y) => same tile, everywhere. */
 export function generateTile(seed: number, x: number, y: number): string {

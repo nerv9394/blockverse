@@ -1178,3 +1178,64 @@ PLACES.push({
     ls2_path: { name: "上山石徑", desc: "上勞山的石徑，越走越陡。" },
   },
 });
+
+// ---------- world generation 24: 西梁女國 (《西遊記》 第五十三、五十四回) and 西湖 (《警世通言·白娘子永鎮雷峰塔》) ----------
+PLACES.push({
+  id: "nverguo", name: "西梁女國", kind: "scene", since: 24,
+  origin: { x: 120, y: -60 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 40, maxDist: 80 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "^^J^hhh",
+    "^^:^hQh",
+    ".:::::.",
+    "~~F:~~~",
+    "..Y:...",
+    "...:...",
+    "...:...",
+  ],
+  legend: {
+    "^": { tile: "stone", room: "nv_hill" }, J: { tile: "hut", room: "nv_an" }, h: { tile: "house", room: "nv_palacewall" },
+    Q: { tile: "hall", room: "nv_palace" }, ".": { tile: "grass", room: "nv_field" }, ":": { tile: "road", room: "nv_road" },
+    "~": { tile: "water", room: "nv_water" }, F: { tile: "pier", room: "nv_river" }, Y: { tile: "hut", room: "nv_yi" },
+  },
+  rooms: {
+    nv_hill: { name: "解陽山", desc: "解陽山的山石。" },
+    nv_an: { name: "聚仙庵", desc: "解陽山破兒洞前的聚仙庵，庵後有一眼落胎泉。一個道人把著庵門，凡要取水的，都得送他花紅表禮。" },
+    nv_palacewall: { name: "宮牆", desc: "女王宮城的紅牆。" },
+    nv_palace: { name: "女王宮", desc: "西梁女國的王宮，金殿上坐著一位女王，兩旁站滿了女官，滿朝上下，沒有一個男子。" },
+    nv_field: { name: "女國城郊", desc: "西梁女國的郊外，耕田的、趕集的，全是女子，見了男人都拍手笑道：「人種來了！人種來了！」" },
+    nv_road: { name: "女國大街", desc: "女國的大街，兩旁店舖林立，賣東西的都是女子。" },
+    nv_water: { name: "子母河", desc: "一條清亮亮的河，看著就叫人口渴。" },
+    nv_river: { name: "子母河渡口", desc: "子母河的渡口，一個老艄婆撐著船。河水清澈見底。這國中女子年滿二十，就來喝這河裡的水，喝了便有身孕。" },
+    nv_yi: { name: "迎陽驛", desc: "女國的驛館，驛丞是一位老婆婆，專門接待往來的客人。" },
+  },
+});
+
+PLACES.push({
+  id: "xihu", name: "西湖", kind: "scene", since: 24,
+  origin: { x: -120, y: -60 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 32, maxDist: 72 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "~~~~~~~",
+    "~~~D~~~",
+    "~~~D~~~",
+    "hP.:.Jh",
+    "...:...",
+    "...:...",
+    "...:...",
+  ],
+  legend: {
+    "~": { tile: "water", room: "xh_lake" }, D: { tile: "pier", room: "xh_bridge" }, h: { tile: "house", room: "xh_wall" },
+    P: { tile: "hut", room: "xh_shop" }, J: { tile: "hall", room: "xh_temple" }, ".": { tile: "lane", room: "xh_street" },
+    ":": { tile: "road", room: "xh_road" },
+  },
+  rooms: {
+    xh_lake: { name: "西湖", desc: "水光瀲灩的西湖，遠處雷峰塔的影子映在水裡。" },
+    xh_bridge: { name: "斷橋", desc: "西湖上的斷橋，橋下湖水清清。一下雨，湖上煙雨濛濛，遊人都躲到橋頭去。" },
+    xh_wall: { name: "院牆", desc: "臨湖人家的院牆。" },
+    xh_shop: { name: "保安堂", desc: "一間生藥舖，櫃檯後面掛著許多藥斗子。舖裡一個年輕的主管，一位白衣娘子和一個青衣丫鬟。" },
+    xh_temple: { name: "淨慈寺", desc: "湖邊一座古寺，香煙繚繞。一個老和尚手持禪杖，站在寺門前，望著保安堂的方向。" },
+    xh_street: { name: "湖濱街", desc: "臨湖的街道，遊人如織。" },
+    xh_road: { name: "蘇堤大路", desc: "通往西湖的大路，兩旁楊柳依依。" },
+  },
+});

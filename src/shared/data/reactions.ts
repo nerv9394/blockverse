@@ -148,4 +148,10 @@ export const REACTIONS: ReactionDef[] = [
   { id: "luocha-jiashan", npc: "luocha", on: "say", words: ["借扇", "芭蕉扇", "借"], once: true,
     lines: ["羅剎女冷笑一聲，從袖子裡摸出一把扇子丟給你：「拿去！扇不扇得滅，看你的造化。」"],
     item: { id: "jiashan", count: 1 } },
+  // 女兒國: the ferrywoman hands a bowl of 子母河水 to whoever owns up to thirst
+  { id: "shaopo-water", npc: "shaopo", on: "say", words: ["渴", "喝", "水"], cooldown: 20,
+    lines: ["艄婆笑嘻嘻地舀了一瓢河水遞給你：「喝吧喝吧，甜得很！」旁邊趕路的女子們卻都捂著嘴偷笑。"],
+    item: { id: "zimuheshui", count: 1 } },
+  { id: "nv-men", tags: ["鎮民"], npc: "yicheng", on: "enter", chance: 0.3, cooldown: 60,
+    lines: ["驛丞拍手笑道：「人種來了！人種來了！」"] },
 ];

@@ -2646,3 +2646,43 @@ test("東海 and 勞山 (generation 23): cross to 蓬萊 by your own means; 漢�
   to("laoshandaoshi"); g.apply({ type: "report", player: "p" });
   assert.equal(p.inventory.daopao, 1);
 });
+
+test("女兒國 and 西湖 (generation 24): the 子母河 and the 落胎泉; marry the queen or go west; 法海's bowl or a warning", async () => {
+  const { weatherAt, WEATHER_TICKS } = await import("../dist/shared/time.js");
+  const g = new Game("nverguo", 24);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const room = (id) => { const r = g.world.places.findRoom(id); p.x = r.x; p.y = r.y; };
+  to("shaopo");
+  g.apply({ type: "say", player: "p", text: "好渴啊" });
+  assert.equal(p.inventory.zimuheshui, 1);
+  g.apply({ type: "eat", player: "p", item: "zimuheshui" });
+  assert.ok(m.conditions?.huaitai, "with child");
+  to("yicheng"); g.apply({ type: "ask", player: "p", target: "驛丞", topic: "肚子痛" });
+  cur(m).progress = 1; p.inventory.luotaiquan = 1;
+  g.apply({ type: "report", player: "p" });
+  g.apply({ type: "eat", player: "p", item: "luotaiquan" });
+  assert.ok(!m.conditions?.huaitai, "the spring undoes it");
+  to("nvwang");
+  g.apply({ type: "ask", player: "p", target: "女王", topic: "婚事" });
+  g.apply({ type: "ask", player: "p", target: "女王", topic: "婚事" });
+  g.apply({ type: "say", player: "p", text: "陛下厚意，我還要西行取經，告辭了" });
+  const r = g.apply({ type: "report", player: "p" });
+  assert.ok(r.message.includes("招贅為王"));
+  assert.equal(p.inventory.tongguanwendie, 1);
+  // 西湖: the umbrella in the rain; then the warning closes 法海's bowl
+  to("xuxuan"); g.apply({ type: "ask", player: "p", target: "許宣", topic: "借傘" });
+  p.inventory.yusan = 1;
+  while (!["drizzle", "storm"].includes(weatherAt(g.world.seed, g.time)?.id)) g.time += WEATHER_TICKS;
+  room("xh_bridge"); g.apply({ type: "say", player: "p", text: "這傘借給兩位" });
+  to("xuxuan"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  to("fahai"); g.apply({ type: "ask", player: "p", target: "法海", topic: "白娘子" });
+  assert.equal(p.inventory.boyu, 1);
+  to("qingqing"); g.apply({ type: "ask", player: "p", target: "青青", topic: "救" });
+  g.apply({ type: "say", player: "p", text: "法海要來了，快走" });
+  const w = g.apply({ type: "report", player: "p" });
+  assert.ok(w.message.includes("缽盂收妖"), "the bowl errand is over");
+  assert.equal(p.inventory.boyu ?? 0, 0, "the bowl goes back");
+  assert.equal(p.inventory.lingzhi, 2);
+});

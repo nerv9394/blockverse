@@ -113,4 +113,10 @@ export const ITEMS: ItemDef[] = [
   // 東海 / 勞山 (world generation 23)
   { id: "hulu", name: "鐵拐李的葫蘆", places: null, price: 0, charm: { neili: 60, heal: 120, keep: true } },
   { id: "daopao", name: "道袍", places: null, price: 400, armor: 3 },
+  // 女兒國 / 西湖 (world generation 24)
+  { id: "zimuheshui", name: "子母河水", places: null, price: 0, food: { qi: 5, condition: { id: "huaitai", ticks: 600 } } },
+  { id: "luotaiquan", name: "落胎泉水", places: null, price: 0, food: { qi: 20, cure: "huaitai" } },
+  { id: "tongguanwendie", name: "通關文牒", places: null, price: 0 },
+  { id: "yusan", name: "雨傘", places: null, price: 40 },
+  { id: "boyu", name: "缽盂", places: null, price: 0 },
 ];

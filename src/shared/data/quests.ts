@@ -177,6 +177,14 @@ export const QUESTS: QuestDef[] = [
       text: "你解下腰帶，換一條繩子綁好，在橘樹上叩了三下。湖面忽然分開，一個武夫從水裡走出來，向你行禮：「貴客從哪裡來？」你說要見龍君，他引你看了家書，大驚失色，捧著信沉入湖中。\n過了好一會兒，湖底傳來一陣哭聲，接著雷聲隆隆，一道紅光往西北飛去……武夫再出來時，躬身說道：「龍君說，請恩公回去告訴公主，一切都辦妥了。」" } },
     reward: { exp: 400, pot: 250, item: { id: "kaishuixi", count: 1 } },
   },
+  {
+    id: "lv-huangliang", name: "黃粱一夢", giver: "lvweng", askTopic: "青瓷枕|枕頭|枕|黃粱", gives: { id: "qingcizhen", count: 1 },
+    intro: "呂翁把青瓷枕遞給你：「你枕著它睡一覺，所有想要的，都會有。」",
+    done: "呂翁收回枕頭，淡淡地說：「人生之適，亦如是矣。」你呆了半晌，好像有什麼東西放下了，心裡一片清明。「我有一套清心的口訣，你要學，我便教你。」",
+    goal: { secret: { room: "inn", carry: "qingcizhen", words: ["睡", "枕"], hint: "枕著呂翁的青瓷枕，在客店裡睡一覺",
+      text: "你枕著青瓷枕躺下，只見枕頭的孔越來越大，裡面明亮亮的，你一縱身就走了進去……\n你娶了名門之女，中了進士，做了大官，帶兵打退了外敵，又被人誣陷下獄，差點拔劍自刎；後來沉冤得雪，封了國公，子孫滿堂，活到八十多歲，在病榻上合上了眼睛……\n你打了個呵欠，醒了過來：還是躺在客店裡，灶上的黃粱還沒有蒸熟。" } },
+    reward: { exp: 300, pot: 300 },
+  },
   // 劍仙篇: becoming a 修士. Those born with 仙緣 are found early; anyone may get there with enough 江湖 behind them.
   {
     id: "zui-xianyuan", name: "醉道人的酒", giver: "zuidaoren", askTopic: "仙緣|修道|求仙|峨眉|成仙", destiny: ["xianyuan"], minExp: 3000,

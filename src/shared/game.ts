@@ -852,6 +852,8 @@ export class Game {
         if (r.cultivator && !mm.cultivator) { mm.cultivator = true; mm.realm = 0; got.push(tr("仙緣（從此踏上修道之路，境界：{0}）", tr(C.realms.list()[0]?.name ?? ""))); }
         log.done[q.id] = (log.done[q.id] ?? 0) + 1;
         delete log.active;
+        // what was handed over for the errand goes back (the letter delivered, the pillow returned)
+        if (q.gives && p.inventory[q.gives.id]) take(p, q.gives.id, Math.min(q.gives.count, p.inventory[q.gives.id]));
         this.room(p, tr("{0}向{1}交了差。", p.name, giver.def.name));
         return { ok: true, message: tr("{0}\n你完成了任務「{1}」，得到{2}。", say(giver.def, q.done), q.name, got.join("、") || tr("一聲多謝")) };
       }
@@ -860,6 +862,7 @@ export class Game {
         const q = log?.active ? C.quests.get(log.active.id) : undefined;
         if (!log?.active) return { ok: false, message: tr("你手上沒有任務。") };
         delete log.active;
+        if (q?.gives && p.inventory[q.gives.id]) take(p, q.gives.id, Math.min(q.gives.count, p.inventory[q.gives.id]));
         return { ok: true, message: tr("你放棄了任務「{0}」。", q?.name ?? "？") };
       }
       case "say": case "emote": {

@@ -150,7 +150,8 @@ test("NPCs stand in their buildings, greet visitors and answer questions", () =>
   for (const d of ["n", "n", "n", "w"]) assert.equal(g.apply({ type: "move", player: "p", dir: d }).ok, true);
   const r = g.apply({ type: "move", player: "p", dir: "w" });
   assert.ok(r.events.some((e) => e.to === "p" && e.text.includes("客官")));
-  assert.deepEqual(g.npcsAt(p.x, p.y).map((n) => n.s.id).sort(), ["xiaoer", "zhanzhao", "zuidaoren"]);
+  const here = g.npcsAt(p.x, p.y).map((n) => n.s.id);
+  assert.ok(here.includes("xiaoer") && here.includes("zhanzhao"), "the inn's own people are in");
   const a = g.apply({ type: "ask", player: "p", target: "展昭", topic: "御貓" });
   assert.equal(a.ok, true);
   assert.ok(a.message.includes("戲言"));
@@ -1807,4 +1808,20 @@ test("御劍術 is for 修士 only: 醉道人 will not teach it to a mortal", ()
   assert.equal(g.apply({ type: "learn", player: "p", target: "醉道人", skill: "yujian", times: 1 }).ok, false);
   m.cultivator = true; m.realm = 0;
   assert.equal(g.apply({ type: "learn", player: "p", target: "醉道人", skill: "yujian", times: 1 }).ok, true);
+});
+
+test("黃粱一夢 (《枕中記》): 呂翁 lends the 青瓷枕; sleeping on it at the inn and reporting opens 清心訣", () => {
+  const g = new Game("huangliang", 6);
+  const p = hero(g);
+  const m = p.martial;
+  const lv = g.npcs.get("lvweng");
+  p.x = lv.x; p.y = lv.y;
+  assert.ok(g.apply({ type: "ask", player: "p", target: "呂翁", topic: "黃粱" }).message.includes("黃粱一夢"));
+  assert.equal(p.inventory.qingcizhen, 1);
+  const r = g.apply({ type: "emote", player: "p", text: "枕著青瓷枕睡下" });
+  assert.ok((r.events ?? []).some((e) => (e.text ?? "").includes("黃粱還沒有蒸熟")));
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(p.inventory.qingcizhen, undefined, "the pillow goes back");
+  m.jing.cur = m.jing.max = 1000; m.exp = 5000; m.pot = 100;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "呂翁", skill: "qingxinjue", times: 1 }).ok, true);
 });

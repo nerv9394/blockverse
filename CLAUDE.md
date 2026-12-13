@@ -169,8 +169,10 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   ~家書 gives 柳毅傳書 and hands the letter (`QuestDef.gives`) → at the 社橘, carrying it, emote knocking three times
   (叩+三) → back to her for the 開水犀 (`ItemDef.wading`: worn, `TileDef.wade` water is walkable; `canStep`, also used by
   the client's path-finding).
-- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): a sect for 歐陽春 (北俠) with grounds; later
-  劍仙篇.
+- Done: 呂翁「黃粱一夢」 (沈既濟《枕中記》): 說書先生 ~呂翁 → 呂翁 (客店) ~黃粱 lends the 青瓷枕 (`gives`; whatever a quest
+  `gives` is taken back on report or giveup) → emote/say 睡 or 枕 in the 客店 carrying it: the whole dream of a life → 清心訣.
+- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): a sect for 歐陽春 (北俠) with grounds; 劍仙篇
+  places (峨眉) and stories; 法術.
 
 ## Architecture rules
 - `src/shared/` holds ALL game rules, world generation, room text and command parsing. Pure TypeScript:

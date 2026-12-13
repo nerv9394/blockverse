@@ -23,7 +23,7 @@ export interface QuestDef extends Rec {
   minExp?: number;
   /** A step of the 引導劇情 (the newcomer's first steps), in this order; `guide` points to the next one. */
   guide?: number;
-  /** Handed over when the quest is taken (a letter to deliver, a token). */
+  /** Handed over when the quest is taken (a letter to deliver, a token); taken back on report or giveup. */
   gives?: { id: string; count: number };
   /** Offered only when the giver is asked about this topic (a word found out elsewhere), never by plain 任務. */
   askTopic?: string;

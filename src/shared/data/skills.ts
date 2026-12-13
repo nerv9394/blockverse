@@ -96,6 +96,8 @@ export const SKILLS: SkillDef[] = [
     parry: ["$n大笑一聲，左臂一攔，硬生生擋住這招。"],
   },
   { id: "fuyuxinfa", name: "扶餘心法", basic: ["force"] },
+  // 呂翁 (沈既濟《枕中記》; taught after 黃粱一夢)
+  { id: "qingxinjue", name: "清心訣", basic: ["force"] },
   // 臥虎溝: 鐵面金剛 沙龍
   {
     id: "jingangzhang", name: "金剛掌", basic: ["unarmed", "parry"],

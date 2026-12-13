@@ -64,6 +64,10 @@ export const ITEMS: ItemDef[] = [
   { id: "qingcizhen", name: "青瓷枕", places: null, price: 0 },
   { id: "wupen",    name: "烏盆",   places: null, price: 0 },
   { id: "adou", name: "阿斗", places: null, price: 0 },
+  // 《封神演義》 法寶: used again and again with 真元 (修士 only)
+  { id: "qiankunquan", name: "乾坤圈", places: null, price: 0, charm: { neili: 80, dmg: 120, keep: true } },
+  { id: "hutianling", name: "混天綾", places: null, price: 0, charm: { neili: 60, stun: 2, keep: true } },
+  { id: "dinghaizhu", name: "定海珠", places: null, price: 0, charm: { neili: 100, stun: 4, keep: true } },
   { id: "gongsunxin", name: "公孫勝的書信", places: null, price: 0 },
   // 《水滸傳》: 景陽岡 的 透瓶香 (出門倒), and the tiger's hide
   { id: "changqiang", name: "長槍", places: null, price: 350, weapon: { kind: "spear", damage: 22 } },

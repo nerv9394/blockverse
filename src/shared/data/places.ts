@@ -592,3 +592,74 @@ PLACES.push({
   },
 });
 
+// ---------- world generation 14: 崑崙山 玉虛宮 (《封神演義》 闡教, 元始天尊) ----------
+PLACES.push({
+  id: "kunlun", name: "崑崙山", kind: "sect", since: 14,
+  origin: { x: 80, y: -20 }, spawn: { x: 0, y: 3 },
+  scatter: { minDist: 50, maxDist: 80 }, entrance: { x: 0, y: 4, facing: "s" },
+  rows: [
+    "sssssssss",
+    "sssYXYsss",
+    "ss.....ss",
+    "ssT.:.Nss",
+    "ssss:ssss",
+    "ssss:ssss",
+    "sssscssss",
+    "ssss:ssss",
+    "ssss:ssss",
+  ],
+  legend: {
+    s: { tile: "stone", room: "kl_peak" }, X: { tile: "hall", room: "kl_yuxu" }, Y: { tile: "hut", room: "kl_side" },
+    ".": { tile: "lane", room: "kl_court" }, T: { tile: "hut", room: "kl_taiyi" }, N: { tile: "hut", room: "kl_nanji" },
+    ":": { tile: "road", room: "kl_steps" }, c: { tile: "grass", room: "kl_qilin" },
+  },
+  rooms: {
+    kl_peak: { name: "雪峰", desc: "崑崙雪峰，終年積雪。" },
+    kl_steps: { name: "登天石階", desc: "一級級白玉石階，直上雲霄。兩旁仙鶴飛舞，祥雲繚繞。" },
+    kl_qilin: { name: "麒麟崖", desc: "一塊突出的崖石，雲霧在腳下翻湧。崖邊立著一塊石碑，上書「崑崙」二字。" },
+    kl_court: { name: "玉虛宮前", desc: "宮前一片白玉廣場，金光萬道，瑞氣千條。闡教門人往來其間，個個仙風道骨。" },
+    kl_yuxu: { name: "玉虛宮", desc: "宮中金碧輝煌，正中九龍沉香輦上，坐著闡教教主元始天尊，周身清光繚繞，叫人不敢仰視。" },
+    kl_side: { name: "偏殿", desc: "玉虛宮的偏殿，供奉著三清聖像，香煙繚繞。" },
+    kl_taiyi: { name: "金光洞府", desc: "太乙真人在崑崙的居所，洞中一池蓮花開得正盛，牆上掛著一個金圈、一條紅綾。" },
+    kl_nanji: { name: "南極殿", desc: "南極仙翁的居所，壽桃滿樹，一隻白鶴立在殿前，童子們正在煎茶。" },
+  },
+});
+
+// ---------- world generation 14: 金鰲島 碧遊宮 (《封神演義》 截教, 通天教主) ----------
+PLACES.push({
+  id: "jinao", name: "金鰲島", kind: "sect", since: 14,
+  origin: { x: 90, y: 40 }, spawn: { x: 0, y: 4 },
+  scatter: { minDist: 50, maxDist: 84 }, entrance: { x: 0, y: 5, facing: "s" },
+  rows: [
+    "~~~~~~~~~~~",
+    "~~~hhBhh~~~",
+    "~~~D...Z~~~",
+    "~~~~.:.~~~~",
+    "~~~~~P~~~~~",
+    "~~~~~~~~~~~",
+    "ggggg~ggggg",
+    "gggggSggggg",
+    "ggggg:ggggg",
+    "ggggg:ggggg",
+    "ggggg:ggggg",
+  ],
+  legend: {
+    "~": { tile: "water", room: "ja_sea" }, h: { tile: "house", room: "ja_wall" }, B: { tile: "hall", room: "ja_biyou" },
+    D: { tile: "hut", room: "ja_duobao" }, Z: { tile: "hut", room: "ja_zhao" }, ".": { tile: "lane", room: "ja_court" },
+    ":": { tile: "road", room: "ja_path" }, P: { tile: "pier", room: "ja_beach" }, g: { tile: "grass", room: "ja_shore" },
+    S: { tile: "pier", room: "ja_cliff" },
+  },
+  rooms: {
+    ja_sea: { name: "東海", desc: "茫茫東海，波濤洶湧。" },
+    ja_wall: { name: "宮牆", desc: "碧遊宮的宮牆。" },
+    ja_shore: { name: "海邊", desc: "海邊礁石嶙峋，遠遠望去，海中有一座島，島上隱隱有宮闕。" },
+    ja_cliff: { name: "望鰲崖", desc: "海邊一處高崖，崖下有一塊大石，常有截教門人在此等候，駕雲往來島上。" },
+    ja_beach: { name: "金鰲島岸", desc: "島岸的沙灘金燦燦的，一隻巨大的金鰲化成的礁石伏在岸邊。" },
+    ja_path: { name: "島上大道", desc: "大道兩旁奇花異草，各種奇禽異獸往來其間，都是截教門下修成人形的精靈。" },
+    ja_court: { name: "碧遊宮前", desc: "宮前廣場上，三教九流、披毛戴角之輩齊聚一堂。截教有教無類，萬仙來朝。" },
+    ja_biyou: { name: "碧遊宮", desc: "宮中碧光盈盈，正中雲床上坐著截教教主通天教主。宮中掛著四口寶劍，殺氣隱隱。" },
+    ja_duobao: { name: "多寶洞府", desc: "多寶道人的洞府，滿屋都是奇珍異寶，一件件都閃著寶光。" },
+    ja_zhao: { name: "羅浮洞", desc: "趙公明在島上的居所，洞口臥著一隻黑虎，睜著銅鈴大的眼睛。" },
+  },
+});
+

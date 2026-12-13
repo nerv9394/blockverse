@@ -70,8 +70,8 @@ export interface ItemDef {
   steady?: boolean;
   /** A 符 (修士 only, `use`): spends `neili` 真元; `stun` ticks on the one you fight, `dmg` 氣 off them, `heal` 氣 back to
    *  you, `ward` ticks of halved blows, `recall`: sink into the ground and come up at the 城隍廟 (out of any fight).
-   *  Used up when used. */
-  charm?: { neili: number; stun?: number; dmg?: number; heal?: number; ward?: number; recall?: boolean };
+   *  Used up when used, unless `keep`: a 法寶, used again and again (真元 each time). */
+  charm?: { neili: number; stun?: number; dmg?: number; heal?: number; ward?: number; recall?: boolean; keep?: boolean };
   /** Worn, it parts the water before you: tiles with `wade` become walkable. */
   wading?: boolean;
   /** Value in 文: shops sell it for this and buy it back for half. */

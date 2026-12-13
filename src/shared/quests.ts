@@ -30,6 +30,8 @@ export interface QuestDef extends Rec {
   minExp?: number;
   /** A step of the 引導劇情 (the newcomer's first steps), in this order; `guide` points to the next one. */
   guide?: number;
+  /** Offered only to 修士. */
+  cultivator?: boolean;
   /** An item taken from you when you report (a child handed back, a found treasure). */
   takes?: string;
   /** Must be done within this many heartbeats of taking it (溫酒斬華雄: before the wine cools), or it fails. */

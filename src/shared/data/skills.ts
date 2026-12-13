@@ -135,6 +135,27 @@ export const SKILLS: SkillDef[] = [
     ],
     parry: ["$n$w輕輕一撥，這招便像撞進了棉花裡。"],
   },
+  // 《封神演義》 闡教 (太乙真人) and 截教 (多寶道人): 修士 only
+  { id: "yuqingjue", name: "玉清訣", basic: ["force"], cultivator: true, aliases: ["玉清"] },
+  { id: "shangqingjue", name: "上清訣", basic: ["force"], cultivator: true, aliases: ["上清"] },
+  {
+    id: "huojianqiang", name: "火尖槍法", basic: ["spear", "parry"], weapon: "spear", cultivator: true,
+    performs: [{ name: "風火輪", minLevel: 40, neili: 100, hits: 2, dmg: 35, text: "$N腳下風火二輪呼呼作響，人隨輪轉，$w吐出三尺火焰，連刺$n兩槍！" }],
+    moves: [
+      { text: "$N$w一抖，槍尖噴出一團火光，刺向$n的$l。", dmg: 25 },
+      { text: "$N身形一閃，$w從意想不到的地方刺向$n的$l。", hit: 20 },
+    ],
+    parry: ["$n的$w一攪，火光中把這招絞了開去。"],
+  },
+  {
+    id: "shangqingjian", name: "上清劍訣", basic: ["sword", "parry"], weapon: "sword", cultivator: true,
+    performs: [{ name: "誅仙劍氣", minLevel: 40, neili: 120, hits: 3, hit: 25, text: "$N掐訣一指，$w化作誅、戮、陷、絕四道劍氣，交織成陣，殺氣沖天，罩向$n！" }],
+    moves: [
+      { text: "$N$w一指，一道劍氣破空而出，直取$n的$l。", hit: 20 },
+      { text: "$N劍走偏鋒，$w帶起一片碧光，斬向$n的$l。", dmg: 25 },
+    ],
+    parry: ["$n的$w碧光一閃，把這招化解於無形。"],
+  },
   // 羅真人 (《水滸傳》 二仙山): 五雷天心正法, a 修士's 內功 that strikes with thunder
   { id: "wuleifa", name: "五雷天心正法", basic: ["force"], cultivator: true, aliases: ["五雷", "五雷法"],
     performs: [{ name: "五雷轟頂", minLevel: 40, neili: 150, dmg: 60, stun: 2, text: "$N捏訣唸咒，喝一聲「疾！」半空裡忽然一聲霹靂，五道雷光直劈$n頭頂！" }] },

@@ -249,6 +249,29 @@ export const QUESTS: QuestDef[] = [
       text: "你在階下拱立，等了許久。先生翻身起來，口吟詩曰：「大夢誰先覺？平生我自知。草堂春睡足，窗外日遲遲。」\n先生整衣出迎，與你促膝長談，指點天下大勢，你只覺得茅塞頓開。臨別時，先生說：「我有一套步法，是從八陣裡化出來的，你若想學，儘管來找我。」" } },
     reward: { exp: 1500, pot: 800 },
   },
+  // 《封神演義》 闡教 and 截教 (修士 only)
+  {
+    id: "kl-qiujian", name: "崑崙求見", giver: "nanji", askTopic: "拜師|入門|求見", cultivator: true,
+    intro: "南極仙翁道：「玉虛宮裡缺幾味仙草，你替貧道採三棵靈芝來。」",
+    done: "南極仙翁收下靈芝，點點頭：「根行不錯。去見太乙師弟吧，他會收你。這個乾坤圈，是貧道替他借你的，好生使用。」",
+    goal: { bring: { item: "lingzhi", count: 3 } },
+    reward: { exp: 1000, pot: 500, item: { id: "qiankunquan", count: 1 } },
+  },
+  {
+    id: "ja-tingjiang", name: "碧遊宮聽講", giver: "duobao", cultivator: true,
+    intro: "多寶道人道：「去碧遊宮聽師尊講道，從頭聽到尾，不可喧嘩。」",
+    done: "多寶道人點點頭：「聽得進去，就是有緣人。」",
+    goal: { secret: { room: "ja_biyou", waits: 24, hint: "在碧遊宮安安靜靜地聽通天教主講道",
+      text: "通天教主講的是天地萬物、生生不息之理，你聽得如癡如醉，不知不覺時辰就過去了。" } },
+    reward: { exp: 1000, pot: 500 },
+  },
+  {
+    id: "zhao-hupi", name: "黑虎的鞍子", giver: "zhaogongming", cultivator: true,
+    intro: "趙公明道：「替我找一張上好的虎皮來，給黑虎做副新鞍子。」",
+    done: "趙公明把虎皮往黑虎背上一搭，大笑道：「好！這顆定海珠送你，算是謝禮。」",
+    goal: { bring: { item: "hupi", count: 1 } },
+    reward: { exp: 800, item: { id: "dinghaizhu", count: 1 } },
+  },
   // 《三國演義》 溫酒斬華雄: before the wine cools (`within`)
   {
     id: "sg-wenjiu", name: "溫酒斬華雄", giver: "guanyu", askTopic: "華雄|溫酒|斬華雄", minExp: 30000, within: 24,

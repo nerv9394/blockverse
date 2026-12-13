@@ -579,13 +579,17 @@ export class Game {
         const ap = n.def.master;
         if (!ap) return { ok: false, message: tr("{0}不收徒弟。", n.def.name) };
         if (mm.master === n.def.id) return { ok: false, message: tr("你已經是{0}的徒弟了。", n.def.name) };
-        if (mm.master) return { ok: false, message: tr("你已經拜了{0}為師，做人不可以見異思遷。", C.npcs.get(mm.master)?.name ?? tr("人")) };
+        if (ap.needCultivator && !mm.cultivator) return { ok: false, message: ap.needCultivator };
+        // a 修士 may leave a mortal master for one of the 仙家 (修士-only) lines; never one 仙家 for another
+        const old = mm.master ? C.npcs.get(mm.master) : undefined;
+        const leaving = !!old && !old.master?.needCultivator && !!ap.needCultivator;
+        if (mm.master && !leaving) return { ok: false, message: tr("你已經拜了{0}為師，做人不可以見異思遷。", old?.name ?? tr("人")) };
         if (ap.needAttr && p.character!.attrs[ap.needAttr.attr] < ap.needAttr.min) return { ok: false, message: ap.needAttr.refuse };
         if (ap.needExp && mm.exp < ap.needExp.min) return { ok: false, message: ap.needExp.refuse };
         if (ap.needQuest && !mm.quests?.done[ap.needQuest.id]) return { ok: false, message: ap.needQuest.refuse };
         mm.master = n.def.id;
         this.room(p, tr("{0}向{1}恭恭敬敬地磕了四個響頭，拜他為師。", p.name, n.def.name));
-        return { ok: true, message: tr("你恭恭敬敬地向{0}磕了四個響頭，叫了一聲：「師父！」\n{1}", n.def.name, ap.accept) };
+        return { ok: true, message: (leaving ? tr("你辭別了凡間的師門（{0}），從此一心向道。\n", old!.name) : "") + tr("你恭恭敬敬地向{0}磕了四個響頭，叫了一聲：「師父！」\n{1}", n.def.name, ap.accept) };
       }
       case "learn": {
         const mm = m!;
@@ -1146,6 +1150,7 @@ export class Game {
   questOpen(p: Player, q: QuestDef): boolean {
     const m = p.martial!;
     if (q.destiny && !q.destiny.includes(p.character?.destiny ?? "")) return false;
+    if (q.cultivator && !m.cultivator) return false;
     const done = m.quests?.done ?? {};
     if (!q.repeat && done[q.id]) return false;
     if (q.needs && !done[q.needs]) return false;

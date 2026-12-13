@@ -2097,3 +2097,43 @@ test("單騎救主 (generation 13): 阿斗 is found in the dry well, carried to 
   m.pot = 100;
   assert.equal(g.apply({ type: "learn", player: "p", target: "趙雲", skill: "longdanqiang", times: 1 }).ok, true);
 });
+
+test("封神 (generation 14): 闡教 and 截教 take only 修士, after their trials; a 修士 may leave a mortal master; 法寶 are kept", () => {
+  const g = new Game("fengshen", 14);
+  const p = hero(g);
+  const m = p.martial;
+  m.exp = 50000;
+  const ty = g.npcs.get("taiyi");
+  p.x = ty.x; p.y = ty.y;
+  assert.ok(g.apply({ type: "apprentice", player: "p", target: "太乙真人" }).message.includes("凡人"));
+  m.cultivator = true; m.realm = 0;
+  m.master = "zhanzhao"; // a mortal master first
+  assert.ok(g.apply({ type: "apprentice", player: "p", target: "太乙真人" }).message.includes("南極"));
+  const nj = g.npcs.get("nanji");
+  p.x = nj.x; p.y = nj.y;
+  assert.ok(g.apply({ type: "ask", player: "p", target: "南極仙翁", topic: "拜師" }).message.includes("崑崙求見"));
+  p.inventory.lingzhi = 3;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(p.inventory.qiankunquan, 1);
+  p.x = ty.x; p.y = ty.y;
+  const r = g.apply({ type: "apprentice", player: "p", target: "太乙真人" });
+  assert.equal(r.ok, true);
+  assert.ok(r.message.includes("辭別"), "left the mortal master");
+  assert.equal(m.master, "taiyi");
+  // the 乾坤圈 is a 法寶: used, and kept
+  p.x = -5; p.y = 2;
+  g.apply({ type: "fight", player: "p", target: "王教頭" });
+  m.neili = m.maxNeili = 300;
+  assert.equal(g.apply({ type: "use", player: "p", item: "qiankunquan" }).ok, true);
+  assert.equal(p.inventory.qiankunquan, 1, "a 法寶 is not used up");
+  g.apply({ type: "halt", player: "p" });
+  // and the other line will not take one of 闡教
+  const db = g.npcs.get("duobao");
+  p.x = db.x; p.y = db.y;
+  assert.equal(g.apply({ type: "apprentice", player: "p", target: "多寶道人" }).ok, false);
+  // 金鰲島 is reached by cloud from 望鰲崖
+  const dt = g.npcs.get("jiejiaodizi");
+  p.x = dt.x; p.y = dt.y;
+  assert.equal(g.apply({ type: "ferry", player: "p", target: "截教道童" }).ok, true);
+  assert.equal(g.world.placeAt(p.x, p.y)?.room, "ja_beach");
+});

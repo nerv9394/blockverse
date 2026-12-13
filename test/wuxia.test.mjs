@@ -1850,3 +1850,17 @@ test("符籙: a 修士 draws charms with paper and cinnabar; 定身符 holds the
   { const cr = g.apply({ type: "craft", player: "p", recipe: "huichunfu" }); assert.equal(cr.ok, true, cr.message); }
   assert.equal(p.inventory.huichunfu, 1);
 });
+
+test("陣法 and 煉器 for 修士: 陣旗 lays a 迷蹤陣 that stays; 煉器 forges 青鋒飛劍", async () => {
+  const { C } = await import("../dist/shared/content.js");
+  const g = new Game("zhenfa", 6);
+  const p = hero(g);
+  const m = p.martial;
+  m.cultivator = true; m.realm = 0;
+  m.skills.craft = { lv: 30, pts: 0 }; m.skills.formation = { lv: 10, pts: 0 }; m.skills.refining = { lv: 15, pts: 0 };
+  Object.assign(p.inventory, { stone: 4, planks: 2, zhusha: 3, iron: 6 });
+  for (const recipe of ["zhenqi", "qingfeng"]) { const r = g.apply({ type: "craft", player: "p", recipe }); assert.equal(r.ok, true, r.message); }
+  assert.equal(p.inventory.zhenqi, 1);
+  assert.equal(C.items.get("qingfeng").weapon.damage, 50);
+  assert.equal(C.tiles.get("zhen").trap.keep, true, "a 陣 is not spent");
+});

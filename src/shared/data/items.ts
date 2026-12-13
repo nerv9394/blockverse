@@ -53,6 +53,10 @@ export const ITEMS: ItemDef[] = [
   { id: "dingshenfu", name: "定身符", places: null, price: 300, charm: { neili: 40, stun: 3 } },
   { id: "huoyanfu",   name: "火焰符", places: null, price: 300, charm: { neili: 50, dmg: 80 } },
   { id: "hushenfu",   name: "護身符", places: null, price: 300, charm: { neili: 30, ward: 15 } },
+  // 陣法 and 煉器 (修士 only)
+  { id: "zhenqi", name: "陣旗", places: "zhen", price: 400 },
+  { id: "qingfeng", name: "青鋒飛劍", places: null, price: 4000, weapon: { kind: "sword", damage: 50 } },
+  { id: "huxinjing", name: "護心鏡", places: null, price: 2500, armor: 8 },
   { id: "huichunfu",  name: "回春符", places: null, price: 200, charm: { neili: 30, heal: 120 } },
   { id: "ningyuandan", name: "凝元丹", places: null, price: 20000 },
   { id: "jiashu",   name: "家書",   places: null, price: 0 },

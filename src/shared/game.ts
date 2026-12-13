@@ -1277,7 +1277,7 @@ export class Game {
     const trap = C.tiles.get(this.world.get(nx, ny))?.trap;
     if (trap && s.m) {
       s.m.stun = Math.max(s.m.stun ?? 0, trap.stun);
-      this.world.set(nx, ny, DUG_TILE);
+      if (!trap.keep) this.world.set(nx, ny, DUG_TILE);
       this.emit({ at: [nx, ny], text: trap.text.replace(/\$N/g, def.name) });
     }
   }

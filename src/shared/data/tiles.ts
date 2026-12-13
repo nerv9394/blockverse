@@ -43,4 +43,7 @@ export const TILES: TileDef[] = [
   // a trap players set (機關): catches an NPC walking onto it
   { id: "trap", name: "捕獸夾", glyph: "⊼", color: "#c9c9c9", bg: "#3f6b2c", walkable: true, drop: "jiazi", hardness: 1,
     trap: { stun: 8, text: "$N一腳踩中捕獸夾，「喀嚓」一聲被夾住了，動彈不得！" } },
+  // a 陣 a 修士 lays (陣法): holds whoever walks in, and stays
+  { id: "zhen", name: "迷蹤陣", glyph: "卍", color: "#ffd27a", bg: "#3f6b2c", walkable: true, drop: "zhenqi", hardness: 2,
+    trap: { stun: 12, keep: true, text: "$N一走進陣中，四周忽然起了一陣白霧，團團轉了半天也走不出來！" } },
 ];

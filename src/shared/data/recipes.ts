@@ -29,6 +29,12 @@ RECIPES.push(
   { id: "dingshenfu", inputs: { huangzhi: 1, zhusha: 2 }, output: { item: "dingshenfu", count: 1 }, skill: "talisman", level: 10 },
   { id: "huoyanfu", inputs: { huangzhi: 1, zhusha: 2 }, output: { item: "huoyanfu", count: 1 }, skill: "talisman", level: 15 },
 );
+// 陣法 and 煉器 (修士 only)
+RECIPES.push(
+  { id: "zhenqi", inputs: { stone: 4, planks: 2, zhusha: 1 }, output: { item: "zhenqi", count: 1 }, skill: "formation", level: 10 },
+  { id: "huxinjing", inputs: { iron: 4, glass: 2 }, output: { item: "huxinjing", count: 1 }, skill: "refining", level: 5 },
+  { id: "qingfeng", inputs: { iron: 6, zhusha: 2 }, output: { item: "qingfeng", count: 1 }, skill: "refining", level: 15 },
+);
 // 煉丹 (修士 only): the pills that open 築基 and 金丹
 RECIPES.push(
   { id: "zhujidan", inputs: { lingzhi: 2, caoyao: 4 }, output: { item: "zhujidan", count: 1 }, skill: "alchemy", level: 10 },

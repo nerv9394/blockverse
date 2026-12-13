@@ -34,7 +34,9 @@ Reply to the owner in Cantonese (Traditional Chinese).
   growing, lessened by 神 and half-shielded by 真元 (burnt doing it); food and 運氣 between strikes; 氣 to 0 fails it
   (keeps `TRIBULATION_KEEP`% 最大真元). 御劍術 (`cultivator` 武功, sword, 絕招 飛劍取首) from 醉道人.
   符籙 charms (`ItemDef.charm`: `neili`, `stun`, `dmg`, `heal`, `ward` = `Martial.ward` ticks of halved blows) are drawn
-  with 黃紙 (說書先生) + 硃砂 (胡大夫) by talisman recipes and burnt with `use` (用, 修士 only; chips in a fight and in the bag). `rankOf(exp, m)` names the realm for a 修士;
+  with 黃紙 (說書先生) + 硃砂 (胡大夫) by talisman recipes and burnt with `use` (用, 修士 only; chips in a fight and in the bag).
+  陣法: 陣旗 lays a 迷蹤陣 (`TileDef.trap.keep`: holds NPCs who wander in and is not spent); 煉器: 護心鏡 (armour 8)
+  and 青鋒飛劍 (sword 50). The 修士 arts are taught by 醉道人; recipes need their mortal roots first (`requires`). `rankOf(exp, m)` names the realm for a 修士;
   each realm widens `neiliCap` by a quarter (so high realms are
   reachable without absurd 內功); the 內 bar becomes 元, hp shows 真元 and the next realm, 武功… has 突破. A quest reward `cultivator: true` makes a
   修士: 醉道人 (峨眉, 《蜀山劍俠傳》; at the 客店; teaches 煉丹 符籙 陣法 煉器 to 修士) gives 醉道人的酒 to those born
@@ -137,7 +139,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   poison from `ZHENJIU_DRAW`, 藥理 makes medicine), 工藝 (`dig: true`, digging trains it, from `DIG_HANDY` one blow
   less; 楊老闆 木工, 張鐵匠 鍛造 / 石工, 韓彰 機關: 捕獸夾 `TileDef.trap` holds an NPC that roams onto it). `Recipe.skill` /
   `level`; recipes from `CRAFT_EXP_LEVEL` give 1 exp. 修士 arts (煉器 ← 鍛造, 陣法 ← 機關, 煉丹 ← 藥理, 符籙 ← 書法) are
-  records with `cultivator: true` and `requires`; `Martial.cultivator` (仙緣) unlocks them in 劍仙篇; no teachers yet.
+  records with `cultivator: true` and `requires`; `Martial.cultivator` (仙緣) unlocks them in 劍仙篇; 醉道人 teaches them.
 - Later: cast / conjure (法術) beyond 符籙 with 劍仙篇; ES2 mail (post office) may come with multiplayer accounts.
 - Not planned: wizard commands (content is records + git), ES2 classes (commoner / fighter; replaced by 師承).
 

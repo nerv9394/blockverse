@@ -52,8 +52,9 @@ export interface TileDef {
   hardness: number;
   /** A natural tile that grows back this many ticks after it was dug out (trees, ore veins). */
   regrow?: number;
-  /** A trap (捕獸夾): an NPC that walks onto it is held this many ticks, and the trap is spent. $N is the NPC. */
-  trap?: { stun: number; text: string };
+  /** A trap (捕獸夾): an NPC that walks onto it is held this many ticks, and the trap is spent (unless `keep`: a 陣).
+   *  $N is the NPC. */
+  trap?: { stun: number; text: string; keep?: boolean };
 }
 
 export interface ItemDef {

@@ -1303,3 +1303,33 @@ PLACES.push({
     zx_out: { name: "界牌關外", desc: "界牌關外的荒野。" },
   },
 });
+
+// ---------- world generation 27: 長葉林 (《說唐》: 程咬金劫皇槓, 秦瓊) ----------
+PLACES.push({
+  id: "changyelin", name: "長葉林", kind: "scene", since: 27,
+  origin: { x: 130, y: 100 }, spawn: { x: 0, y: 3 },
+  scatter: { minDist: 30, maxDist: 70 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "ttttttt",
+    "tY.:.Qt",
+    "ttL:Ltt",
+    "ttL:Ltt",
+    "ttt:ttt",
+    "ggg:ggg",
+    "ggg:ggg",
+  ],
+  legend: {
+    t: { tile: "tree", room: "cy_forest" }, Y: { tile: "hut", room: "cy_you" }, Q: { tile: "hut", room: "cy_qin" },
+    ".": { tile: "lane", room: "cy_village" }, L: { tile: "lane", room: "cy_lin" }, ":": { tile: "road", room: "cy_road" },
+    g: { tile: "grass", room: "cy_out" },
+  },
+  rooms: {
+    cy_forest: { name: "密林", desc: "長葉林的密林，枝葉遮天，白天也陰森森的。" },
+    cy_you: { name: "尤家莊", desc: "武南莊尤員外家，外面看是個財主莊院，後院卻藏著刀槍。一個黑臉大漢正在院裡掄斧頭。" },
+    cy_qin: { name: "驛館", desc: "官道旁的驛館，一個黃臉漢子在這裡歇腳，身邊靠著一對熟銅鐧，門外拴著一匹黃驃馬。" },
+    cy_village: { name: "村口", desc: "林邊的小村口。" },
+    cy_lin: { name: "長葉林官道", desc: "官道穿過長葉林，兩旁樹木參天，正是剪徑的好去處。據說每年各州的皇槓銀兩，都要從這裡經過。" },
+    cy_road: { name: "官道", desc: "通往長葉林的官道。" },
+    cy_out: { name: "林外", desc: "長葉林外的田野。" },
+  },
+});

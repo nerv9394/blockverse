@@ -921,4 +921,22 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 8_000, pot: 3_000 },
     against: ["zx-pozhen"],
   },
+  // ---------- 長葉林 (world generation 27; 《說唐》): 劫皇槓 against 護皇槓 ----------
+  {
+    id: "cy-jiegang", name: "劫皇槓", giver: "chengyaojin", askTopic: "皇槓|發財|劫", mortal: true,
+    intro: "程咬金把一頂紅包巾往頭上一紮：「到長葉林官道上等著！見了押槓官，俺先喊一聲『呔』，你就上！」",
+    done: "程咬金扛著銀鞘子，笑得合不攏嘴：「發財了！發財了！」他把宣花斧塞給你：「這斧子送你，俺再去打一柄！來，俺教你三下半！」",
+    goal: { kill: { npc: "yaganguan", count: 1 } },
+    reward: { money: 8_000, exp: 1_500, virtue: -15, item: { id: "xuanhuafu", count: 1 } },
+    against: ["qq-hugang"],
+  },
+  {
+    id: "qq-hugang", name: "護皇槓", giver: "qinqiong", askTopic: "皇槓|押送|官差", mortal: true,
+    intro: "秦瓊道：「皇槓今夜要過長葉林。你先到林中官道上守著，有什麼動靜，就擋一擋，別讓人劫了去。」",
+    done: "秦瓊抱拳道：「多謝朋友仗義！」他看了看林子深處，又低聲笑了：「聽說那劫槓的黑大漢，自報姓名叫程咬金……也是個實心眼的好漢。罷了。來，我教你幾路鐧法。」",
+    goal: { secret: { room: "cy_lin", night: true, waits: 24, hint: "夜裡在長葉林官道上守著皇槓，不出一聲，嚇退剪徑的響馬",
+      text: "三更時分，林子裡一聲大喝：「呔！此山是我開，此樹是我栽！」一個黑臉大漢掄著斧頭衝出來，劈腦袋、鬼剔牙、掏耳朵，三斧頭砍完，見你紋絲不動，竟愣住了，撓撓頭：「後面的……忘了！」扛著斧頭鑽回林子裡去了。" } },
+    reward: { exp: 2_000, pot: 800, virtue: 15, item: { id: "shutongjian", count: 1 } },
+    against: ["cy-jiegang"],
+  },
 ];

@@ -264,6 +264,27 @@ export const SKILLS: SkillDef[] = [
       { text: "$N猛一跺腳，一拳搗向$n的$l。", hit: 15 },
     ],
   },
+  // 《說唐》: 程咬金's three axe strokes from a dream, and 秦瓊's 鐧
+  {
+    id: "sanbanfu", name: "三板斧", basic: ["blade", "parry"], weapon: "blade",
+    performs: [{ name: "劈腦袋鬼剔牙掏耳朵", minLevel: 30, neili: 50, hits: 3, hit: 20, text: "$N大吼一聲，$w連劈三下：「劈腦袋！鬼剔牙！掏耳朵！」一斧快似一斧，砍向$n！" }],
+    moves: [
+      { text: "$N掄起$w，一招「劈腦袋」，當頭劈向$n的$l。", dmg: 30 },
+      { text: "$N$w一翻，一招「鬼剔牙」，斜削$n的$l。", hit: 15 },
+      { text: "$N$w一轉，一招「掏耳朵」，橫掃$n的$l。", hit: 10, dmg: 10 },
+    ],
+    parry: ["$n的$w胡亂一擋，竟把這招擋開了。"],
+  },
+  {
+    id: "qinjiajian", name: "秦家鐧法", basic: ["blade", "parry"], weapon: "blade",
+    performs: [{ name: "撒手鐧", minLevel: 50, neili: 80, hits: 1, hit: 30, dmg: 50, stun: 2, text: "$N趁$n一個破綻，手中$w脫手飛出，一招「撒手鐧」，正中$n！" }],
+    moves: [
+      { text: "$N雙$w一分，左鐧護身，右鐧砸向$n的$l。", dmg: 20 },
+      { text: "$N雙$w交叉，一招「鎖喉」，壓向$n的$l。", hit: 20 },
+      { text: "$N$w一揚，橫掃$n的$l，勢沉力猛。", hit: 10, dmg: 15 },
+    ],
+    parry: ["$n雙$w一架，把來勢牢牢鎖住。"],
+  },
   // 梁山泊 (《水滸傳》)
   {
     id: "spear", name: "基本槍法", aliases: ["槍", "槍法"], weapon: "spear",

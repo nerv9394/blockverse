@@ -2775,3 +2775,24 @@ test("誅仙陣 (generation 26): only a 闡教 disciple may break it, only a 截
   to("wuyunxian");
   assert.equal(g.apply({ type: "ask", player: "p", target: "烏雲仙", topic: "誅仙陣" }).message.includes("接了任務"), false, "closed by the other side");
 });
+
+test("長葉林 (generation 27): rob the 皇槓 with 程咬金 (三板斧) or guard it for 秦瓊 (秦家鐧法)", () => {
+  const g = new Game("shuotang", 27);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const room = (id) => { const r = g.world.places.findRoom(id); p.x = r.x; p.y = r.y; };
+  to("qinqiong"); g.apply({ type: "ask", player: "p", target: "秦瓊", topic: "皇槓" });
+  to("chengyaojin"); g.apply({ type: "ask", player: "p", target: "程咬金", topic: "皇槓" });
+  assert.equal(m.quests.list.length, 2);
+  while (!clockAt(g.time).night) g.time++;
+  room("cy_lin");
+  for (let i = 0; i < 24; i++) g.apply({ type: "tick", player: "p" });
+  to("qinqiong");
+  const r = g.apply({ type: "report", player: "p" });
+  assert.ok(r.message.includes("劫皇槓"));
+  assert.equal(p.inventory.shutongjian, 1);
+  assert.equal(m.virtue, 15);
+  m.jing.cur = m.jing.max = 3000; m.exp = 300_000; m.pot = 500;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "秦瓊", skill: "qinjiajian", times: 1 }).ok, true);
+});

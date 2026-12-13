@@ -124,4 +124,7 @@ export const ITEMS: ItemDef[] = [
   // 誅仙陣 (world generation 26)
   { id: "zhuxianjian", name: "誅仙劍", places: null, price: 0, weapon: { kind: "sword", damage: 60 } },
   { id: "fantianyin", name: "番天印", places: null, price: 0, charm: { neili: 110, dmg: 150, stun: 2, keep: true } },
+  // 長葉林 (world generation 27; 《說唐》)
+  { id: "xuanhuafu", name: "宣花斧", places: null, price: 1500, weapon: { kind: "blade", damage: 32 } },
+  { id: "shutongjian", name: "熟銅鐧", places: null, price: 1500, weapon: { kind: "blade", damage: 30 } },
 ];

@@ -494,6 +494,10 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       const c = takeCount(rest.replace(/^(向|找|跟)/, ""));
       return c.text ? { kind: "action", action: { type: "recruit", player, target: c.text, count: c.n } } : { kind: "error", message: tr("找誰募兵？例如 募兵 兵曹 100") };
     }
+    case "cricket": {
+      const c = takeCount(rest.replace(/^(跟|和|同|與)/, ""));
+      return c.text ? { kind: "action", action: { type: "cricket", player, target: c.text, stake: c.n } } : { kind: "error", message: tr("跟誰鬥蟲？例如 鬥蟲 少年 100") };
+    }
     case "dismiss":
       return { kind: "action", action: { type: "dismiss", player } };
     case "siege":

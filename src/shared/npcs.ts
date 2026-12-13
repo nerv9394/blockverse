@@ -53,6 +53,8 @@ export interface NpcDef {
   ferry?: { to: string; price?: number; text: string; label?: string };
   /** Raises troops for you (`recruit`, 募兵): `price` 文 a man; `cap` men at most (else your posts' troops); `needQuest`
    *  done first (else `refuse`). */
+  /** Keeps a cricket and takes bets (鬥蟲): its name and strength, and the stake limits in 文. */
+  cricket?: { name: string; power: number; min: number; max: number };
   /** 正邪 a killer gains from this death (else by tag, data/virtue.ts). */
   karma?: number;
   recruit?: { price: number; cap?: number; needQuest?: string; refuse?: string; text?: string };

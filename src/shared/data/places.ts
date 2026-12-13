@@ -1408,3 +1408,35 @@ PLACES.push({
     wd_forest: { name: "松林", desc: "山下的松林。" },
   },
 });
+
+// ---------- world generation 29: 華陰縣 (《聊齋志異·促織》): 鬥蟲 every day ----------
+PLACES.push({
+  id: "huayin", name: "華陰縣", kind: "scene", since: 29,
+  origin: { x: 150, y: 20 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 28, maxDist: 66 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "hhhhhhh",
+    "hYh.hCh",
+    "h..:..h",
+    "hBT:..h",
+    "...:.G.",
+    "...:...",
+    "...:...",
+  ],
+  legend: {
+    h: { tile: "house", room: "hy2_wall" }, Y: { tile: "hall", room: "hy2_yamen" }, C: { tile: "hut", room: "hy2_cheng" },
+    ".": { tile: "lane", room: "hy2_street" }, ":": { tile: "road", room: "hy2_road" }, B: { tile: "hut", room: "hy2_wu" },
+    T: { tile: "teahouse", room: "hy2_arena" }, G: { tile: "grass", room: "hy2_tomb" },
+  },
+  rooms: {
+    hy2_wall: { name: "民居", desc: "華陰縣的民居。" },
+    hy2_yamen: { name: "華陰縣衙", desc: "縣衙大堂，縣令為了討好上官，限期要百姓交上好蟋蟀，交不上的，就是一頓板子。" },
+    hy2_cheng: { name: "成家", desc: "成名家徒四壁，連鍋都揭不開了。牆角放著幾個空蟲罐。" },
+    hy2_street: { name: "華陰街上", desc: "華陰縣的街上，市中遊俠兒個個養著蟋蟀，籠子裡吱吱地叫。" },
+    hy2_road: { name: "縣前大路", desc: "通往華陰縣的大路。" },
+    hy2_wu: { name: "駝背巫家", desc: "村東一個駝背的女巫家裡，香案前垂著簾子，問卜的人在外面焚香拜祝。" },
+    hy2_arena: { name: "鬥蟲場", desc: "一間茶館，中間擺著幾隻瓦盆，好事的少年圍著盆子吆喝下注，蟋蟀鳴聲此起彼落。" },
+    hy2_tomb: { name: "古陵", desc: "村東大佛閣後的一座古陵，蒿萊叢生，亂石間蹲著一隻癩蛤蟆。草叢裡似乎有蟲鳴。",
+      finds: { item: "qingxiangjinchi", text: "你循著蟲鳴撥開荊棘，只見一隻蟲伏在石下，巨身修尾，青項金翅——好一隻上等的促織！你屏住氣，用手一撲，把牠罩住了。" } },
+  },
+});

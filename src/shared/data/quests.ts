@@ -994,4 +994,21 @@ export const QUESTS: QuestDef[] = [
       text: "你磨了很久很久，手掌磨破了，又結了繭。不知道過了多少時辰，你手裡的鐵杵，竟真的細得像一根針了。" } },
     reward: { exp: 2_500, pot: 1_000, item: { id: "xiuhuazhen", count: 1 } },
   },
+  // ---------- 華陰縣 (world generation 29; 《聊齋志異·促織》) ----------
+  {
+    id: "hy2-cuzhi", name: "促織", giver: "chengming", askTopic: "促織|蟋蟀|蟲",
+    intro: "成名拄著拐杖：「村東大佛閣後的古陵……蛤蟆旁邊……求你了。」",
+    done: "成名捧著那隻青項金翅，喜得手都抖了：「有救了，有救了！」他一定要把家裡僅剩的一點錢塞給你。",
+    goal: { bring: { item: "qingxiangjinchi", count: 1 } },
+    reward: { exp: 800, pot: 300, money: 500 },
+  },
+  {
+    id: "hy2-xiaochong", name: "小促織", giver: "chengming", needs: "hy2-cuzhi", askTopic: "兒子|小蟲|小促織",
+    intro: "成名把一個小蟲罐交給你，罐裡是那隻黑赤色的小蟲：「我不敢再碰牠了。你替我送到縣衙去，獻給縣令吧。」",
+    done: "成名聽說小蟲鬥敗了縣令所有的蟲，還被送進宮去，喜極而泣。過了一年多，他的兒子忽然醒了，說：「我變成了一隻促織，輕捷善鬥……」",
+    gives: { id: "xiaocuzhi", count: 1 },
+    goal: { secret: { room: "hy2_yamen", carry: "xiaocuzhi", words: ["獻", "交"], hint: "把小促織送到縣衙，獻給縣令",
+      text: "縣令看那小蟲短小，起初大不高興。試著跟別的蟲鬥，小蟲竟所向無敵！又拿雞來試，雞一啄，小蟲跳到雞冠上，死死咬住不放。縣令大喜，用金籠裝了，送上撫軍。" } },
+    reward: { exp: 2_000, pot: 800, money: 10_000 },
+  },
 ];

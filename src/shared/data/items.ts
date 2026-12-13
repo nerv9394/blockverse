@@ -132,4 +132,9 @@ export const ITEMS: ItemDef[] = [
   { id: "jinzhuan", name: "金磚", places: null, price: 0, charm: { neili: 90, dmg: 130, keep: true } },
   { id: "panguanbi", name: "判官筆", places: null, price: 0, charm: { neili: 70, stun: 4, keep: true } },
   { id: "xiuhuazhen", name: "繡花針", places: null, price: 0 },
+  // 華陰縣 (world generation 29): crickets for 鬥蟲
+  { id: "tugouzi", name: "土狗子", places: null, price: 30, cricket: 15 },
+  { id: "qingmatou", name: "青麻頭", places: null, price: 300, cricket: 40 },
+  { id: "qingxiangjinchi", name: "青項金翅", places: null, price: 0, cricket: 75 },
+  { id: "xiaocuzhi", name: "小促織", places: null, price: 0, cricket: 95 },
 ];

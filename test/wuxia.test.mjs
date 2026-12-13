@@ -2852,3 +2852,33 @@ test("a shouted line counts for a 迷題 like a said one; a hidden errand when h
   const md = g.npcs.get("madaniang"); p.x = md.x; p.y = md.y;
   assert.ok(g.apply({ type: "ask", player: "p", target: "馬大娘", topic: "銀子" }).message.includes("任務太多"));
 });
+
+test("華陰縣 (generation 29): 鬥蟲 for stakes (odds by strength, a beaten cricket may die); 促織 for 成名, then the little cricket", () => {
+  const g = new Game("cuzhi", 29);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const room = (id) => { const r = g.world.places.findRoom(id); p.x = r.x; p.y = r.y; };
+  to("chongfan");
+  assert.equal(g.apply({ type: "cricket", player: "p", target: "蟲販", stake: 100 }).ok, false, "no cricket");
+  m.money = 100_000;
+  g.apply({ type: "buy", player: "p", target: "蟲販", item: "qingmatou", count: 3 });
+  assert.equal(p.inventory.qingmatou, 3);
+  let wins = 0, bouts = 0;
+  for (let i = 0; i < 30 && p.inventory.qingmatou; i++) {
+    const before = m.money;
+    assert.equal(g.apply({ type: "cricket", player: "p", target: "蟲販", stake: 100 }).ok, true);
+    bouts++; if (m.money > before) wins++;
+    g.apply({ type: "tick", player: "p" });
+  }
+  assert.ok(wins >= 1 && bouts >= 3, `some bouts are won (${wins}/${bouts})`);
+  // 促織
+  to("chengming"); g.apply({ type: "ask", player: "p", target: "成名", topic: "促織" });
+  room("hy2_tomb"); g.apply({ type: "search", player: "p" });
+  assert.equal(p.inventory.qingxiangjinchi, 1);
+  to("chengming"); g.apply({ type: "report", player: "p" });
+  g.apply({ type: "ask", player: "p", target: "成名", topic: "小促織" });
+  room("hy2_yamen"); g.apply({ type: "say", player: "p", text: "獻上一隻小促織" });
+  to("chengming"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(p.inventory.xiaocuzhi ?? 0, 0);
+});

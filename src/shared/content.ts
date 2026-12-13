@@ -75,6 +75,8 @@ export interface ItemDef {
   charm?: { neili: number; stun?: number; dmg?: number; heal?: number; ward?: number; recall?: boolean; keep?: boolean };
   /** Worn, it parts the water before you: tiles with `wade` become walkable. */
   wading?: boolean;
+  /** A cricket's strength (鬥蟲, rules/cricket.ts). */
+  cricket?: number;
   /** 糧草: troops in battle eat it (rules/army.ts). */
   grain?: boolean;
   /** Value in 文: shops sell it for this and buy it back for half. */

@@ -69,6 +69,16 @@ export interface Martial {
   found?: string[];
   /** 功名: degree id held in each track (C.degrees), e.g. 文舉 -> 舉人. */
   degrees?: Record<string, string>;
+  /** 貪名: bribes taken; the 御史 impeaches at TAINT_IMPEACH. */
+  taint?: number;
+  /** 兵馬 led (rules/army.ts) and the siege quest being fought. */
+  army?: { men: number; morale: number };
+  battle?: string;
+}
+
+/** A 修士 high enough to stand apart from mortal affairs (金丹 on)? */
+export function aloof(m: { cultivator?: boolean; realm?: number } | undefined): boolean {
+  return !!m?.cultivator && !!C.realms.list()[m.realm ?? 0]?.aloof;
 }
 
 /** Does m hold this degree (or a higher one in its track)? */

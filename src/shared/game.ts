@@ -4,7 +4,7 @@ import { C, DUG_TILE } from "./content.js";
 import { World, key } from "./world.js";
 import { checkDesc, checkName, readTraits, rollAttributes, traitBonus, traitNames, traitPerk, type Character } from "./character.js";
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
-import { MEDITATE_MIN, baseMax, canRaise, effLevel, formatMoney, holdsDegree, meditateStep, newMartial, recover, type Martial } from "./martial.js";
+import { MEDITATE_MIN, baseMax, canRaise, effLevel, aloof, formatMoney, holdsDegree, meditateStep, newMartial, recover, type Martial } from "./martial.js";
 import { WEATHER_TICKS, clockAt, shichenNews, weatherAt } from "./time.js";
 import { npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./npcs.js";
 
@@ -17,6 +17,7 @@ import { talkRules } from "./rules/talk.js";
 import { rogueRules } from "./rules/rogue.js";
 import { societyRules } from "./rules/society.js";
 import { tribulationTick, xianRules } from "./rules/xian.js";
+import { armyRules, armyTick } from "./rules/army.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, guardOf, partyRules } from "./rules/party.js";
 import { bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, mealOf, mealTick, stagger, startMeal } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
@@ -126,6 +127,10 @@ export type Action =
   | { type: "ferry"; player: string; target: string }
   | { type: "fly"; player: string; room: string }
   | { type: "transform"; player: string }
+  | { type: "recruit"; player: string; target: string; count?: number }
+  | { type: "dismiss"; player: string }
+  | { type: "siege"; player: string }
+  | { type: "retreat"; player: string }
   | { type: "keep"; player: string; item: string; on: boolean }
   | { type: "abandon"; player: string; skill: string; confirm?: string }
   | { type: "praise"; player: string; target: string };
@@ -210,6 +215,8 @@ export interface NpcState {
   once?: Record<string, string[]>;
 }
 
+/** 貪名 at which the 御史 impeaches. */
+export const TAINT_IMPEACH = 3;
 /** Longest say / emote text. */
 export const SAY_MAX = 200;
 
@@ -851,6 +858,7 @@ export class Game {
         if ("kill" in g && act.progress < g.kill.count) return { ok: false, message: say(giver.def, tr("「還沒搞定喔：{0}。」", this.goalOf(q, act.progress, m))) };
         if ("skill" in g && (m!.skills[g.skill.id]?.lv ?? 0) < g.skill.level) return { ok: false, message: say(giver.def, tr("「還沒搞定喔：{0}。」", this.goalOf(q, 0, m))) };
         if ("secret" in g && act.progress < 1) return { ok: false, message: say(giver.def, tr("「事情還沒辦成。」")) };
+        if ("siege" in g && act.progress < 1) return { ok: false, message: say(giver.def, tr("「{0}還沒攻下來！」", g.siege.name)) };
         if ("visit" in g && act.progress < 1) return { ok: false, message: say(giver.def, tr("「你還沒去過{0}！」", g.visit.name)) };
         if ("bring" in g) {
           if ((p.inventory[g.bring.item] ?? 0) < g.bring.count) return { ok: false, message: say(giver.def, tr("「我要{0}件{1}，你帶夠了沒？」", g.bring.count, C.items.get(g.bring.item)?.name ?? g.bring.item)) };
@@ -868,6 +876,14 @@ export class Game {
           if (d && !holdsDegree(mm, d.id)) { (mm.degrees ??= {})[d.track] = d.id; got.push(tr("功名：{0}", tr(d.name))); }
         }
         if (r.strip && mm.degrees?.[r.strip]) { delete mm.degrees[r.strip]; got.push(tr("革去{0}功名", tr(r.strip))); }
+        if (r.taint) mm.taint = (mm.taint ?? 0) + r.taint;
+        if ((mm.taint ?? 0) >= TAINT_IMPEACH && mm.degrees && Object.keys(mm.degrees).some((t) => C.degrees.list().some((d) => d.track === t && d.pay))) {
+          // the 御史 has your posts (those that pay), and half of what you carry as a fine
+          for (const t of Object.keys(mm.degrees)) if (C.degrees.list().some((d) => d.track === t && d.pay)) delete mm.degrees[t];
+          mm.taint = 0;
+          mm.money = Math.floor(mm.money / 2);
+          got.push(tr("……不料御史參了你一本，說你貪贓枉法：革去官職，家產罰沒一半"));
+        }
         if (r.cultivator && !mm.cultivator) { mm.cultivator = true; mm.realm = 0; got.push(tr("仙緣（從此踏上修道之路，境界：{0}）", tr(C.realms.list()[0]?.name ?? ""))); }
         log.done[q.id] = (log.done[q.id] ?? 0) + 1;
         dropActive(log, q.id);
@@ -1084,7 +1100,7 @@ export class Game {
         return { ok: true, message: `+${r.output.count} ${C.items.get(r.output.item)?.name}${notes.length ? `\n${notes.join("\n")}` : ""}` };
       }
     }
-    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
+    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */
@@ -1102,6 +1118,8 @@ export class Game {
     this.fadeAway();
     for (const pl of this.players.values()) if (actives(pl.martial?.quests).length) { this.questClock(pl); this.secretCheck(pl, undefined, true); }
     for (const pl of this.players.values()) if (pl.martial?.tribulation) tribulationTick(this, pl);
+    for (const pl of this.players.values()) if (pl.martial?.army) armyTick(this, pl);
+    if (clockAt(this.time).day !== clockAt(this.time - 1).day) this.payDay();
     this.npcLife();
     for (const id of [...this.players.keys(), ...this.npcs.keys()]) {
       const f = this.fighter(id);
@@ -1170,6 +1188,7 @@ export class Game {
     if (q.destiny && !q.destiny.includes(p.character?.destiny ?? "")) return false;
     if (q.cultivator && !m.cultivator) return false;
     if (q.degree && !holdsDegree(m, q.degree)) return false;
+    if (q.mortal && aloof(m)) return false;
     const done = m.quests?.done ?? {};
     if (!q.repeat && done[q.id]) return false;
     if (q.needs && !done[q.needs]) return false;
@@ -1179,6 +1198,7 @@ export class Game {
     if ("kill" in g && !this.npcs.has(g.kill.npc)) return false;
     if ("visit" in g && !this.world.places.findRoom(g.visit.room)) return false;
     if ("secret" in g && !this.world.places.findRoom(g.secret.room)) return false;
+    if ("siege" in g && !this.world.places.findRoom(g.siege.room)) return false;
     return true;
   }
 
@@ -1192,6 +1212,8 @@ export class Game {
     if (own) return { ok: true, message: tr("{0}\n（任務「{1}」：{2}）", say(n, own.intro), own.name, this.goalOf(own, held.find((x) => x.id === own.id)!.progress, m)) };
     if (held.length >= QUEST_MAX) return { ok: false, message: tr("你手上已經有 {0} 件任務了，先做完或放棄（giveup）幾件吧。", held.length) };
     const mine = C.quests.filter((q) => q.giver === n.id && !q.askTopic && this.questOpen(p, q));
+    if (!mine.length && aloof(m) && C.quests.find((q) => q.giver === n.id && !!q.mortal && !m.quests?.done[q.id]))
+      return { ok: false, message: tr("你已是修道之人，凡間的功名利祿、恩怨官司，不便再插手了。") };
     const q = mine.find((x) => m.exp >= (x.minExp ?? 0));
     if (!q) {
       if (mine.length) return { ok: false, message: say(n, tr("「你還不夠火候，再練一陣子再來找我。」")) };
@@ -1221,6 +1243,17 @@ export class Game {
     this.takeQuest(p, q);
     this.secretCheck(p);
     return { ok: true, message: tr("{0}\n（接了任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, 0, m)) };
+  }
+
+  /** A new day: 俸祿 for everyone holding a post. */
+  private payDay(): void {
+    for (const pl of this.players.values()) {
+      const m = pl.martial;
+      const pay = Object.values(m?.degrees ?? {}).reduce((s, id) => s + (C.degrees.get(id)?.pay ?? 0), 0);
+      if (!m || !pay) continue;
+      m.bank += pay;
+      this.emit({ to: pl.id, text: tr("（新的一天，{0}的俸祿已經存進錢莊。）", formatMoney(pay)) });
+    }
   }
 
   /** Is this quest in hand ready to report? */

@@ -63,7 +63,19 @@ how to play, like GTA, with day-to-day things to do on every road, not only stor
   鄉試 (號舍 at night) → 會試 (策問: 蘇軾 was 宋) → 黃門官's 殿試 (午門 at 寅時) → 狀元 and 狀元袍. 范進中舉 (范母; 燒酒 to 胡屠戶
   with 范進 there: the slap, the 老母雞), 兩莖燈草 (嚴監生, 趙氏 ~手指), 王冕 (湖邊, teaches 書法), 馬二先生 (選文, repeatable for
   秀才), 潘三 ~槍手 (槍替: 500 兩, then 革去功名) against 周進 ~槍替 (查辦槍替: hand the 浮票 to the 學道).
-- Next: 官職 from 功名 (斷案, 收稅, 受賄 with consequences), 兵馬 (troops, grain, morale), 攻城 / 守城 quests with 三國 and 水滸 battles.
+- 官職 are degrees too (track 官職: 知縣, 知府; `DegreeDef.pay` 俸祿 into the bank each game day via `Game.payDay`,
+  `troops` = men one may lead). Bribes: quest `reward.taint` adds `Martial.taint`; at `TAINT_IMPEACH` (3) the report ends
+  with the 御史: every paying post struck off, half the money carried fined. 不問凡事 (owner 2026-12-13): `RealmDef.aloof`
+  (金丹 on) closes quests with `QuestDef.mortal` (功名, posts, cases, wars) and `recruit`.
+- 兵馬 (rules/army.ts): `NpcDef.recruit` (price a man, `cap` or the posts' troops, `needQuest`); `Martial.army` {men,
+  morale}; quest goal `siege` {room, name, men, wall, moveTo}: `siege` (攻城 chip there) starts `Martial.battle`, `armyTick`
+  each heartbeat (`BATTLE_RATE`, 兵法 = skills with `SkillDef.command`: 基本兵法 from 兵曹, 孫子兵法 from 諸葛亮 after 三顧;
+  morale falls when losing; `ItemDef.grain` 糧草 eaten every `GRAIN_TICKS`; rout below `ROUT_MORALE`), `retreat`, `dismiss`.
+- Built (world generation 18): 清平縣衙 (師爺: 上任 for a 進士 → 知縣, repeatable 審理積案; 兵曹: recruit, 剿匪, 基本兵法; 倉官
+  sells 糧草; 灰闌記 (張海棠, the chalk circle) against 馬大娘's 收下茶錢 (taint); 梅氏 鬼斷家私 (《喻世明言》 滕大尹: the will in the
+  行樂圖's mount); 考績 after 灰闌 → 知府). 祝家莊 (《水滸傳》): 宋江 ~祝家莊 → 鍾離老人's 白楊樹 rule gets you through the 盤陀路
+  (moveTo 獨龍岡下) → 三打祝家莊 with 宋江's troops (recruit for 梁山 after 投名狀), 孫立 opens the gate (moveTo 莊內), 祝彪.
+- Next: 武舉 (《說岳全傳》 槍挑小梁王), 守城 (空城計), more posts and wars (三國 赤壁, 水滸 征方臘).
 
 ## Direction (decided)
 - Rewrite in TypeScript ("route A"). Do NOT copy code or text from 侠客行 / XKX libs or any MUD without
@@ -279,7 +291,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `PlaceLayout` (seed + gen): fixed places, then scattered ones (no overlaps), then a road (ROAD_STYLE: 官道,
   bridges over water) from the starting town's nearest gate to each scattered place's `entrance`. Use
   `world.placeAt` / `world.places.findRoom|findTile|spawnSpot|respawnSpot|gateSpot`. 青石鎮 has gen-2 and gen-3
-  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山; gen 17 adds 應天府. Balance rule: race bonuses sum to the same
+  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山; gen 17 adds 應天府; gen 18 adds 清平縣 and 祝家莊. Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.

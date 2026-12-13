@@ -126,7 +126,7 @@ export function parseNumber(s: string): number | null {
 }
 
 const NUM = "[0-9零一二兩三四五六七八九十百千]+";
-const UNIT = "(?:個|件|隻|次|下|碗|份|粒|塊|把|套|包|點|文)?";
+const UNIT = "(?:個|件|隻|次|下|碗|份|粒|塊|把|套|包|點|文|人|名|擔)?";
 
 /** Take a count off the end ("學劍 10", "練十次") or the front ("兩個饅頭") of some words. */
 export function takeCount(text: string): { text: string; n?: number } {
@@ -490,6 +490,16 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return rest ? { kind: "action", action: { type: "fly", player, room: rest } } : { kind: "error", message: tr("要去哪裡？") };
     case "transform":
       return { kind: "action", action: { type: "transform", player } };
+    case "recruit": {
+      const c = takeCount(rest.replace(/^(向|找|跟)/, ""));
+      return c.text ? { kind: "action", action: { type: "recruit", player, target: c.text, count: c.n } } : { kind: "error", message: tr("找誰募兵？例如 募兵 兵曹 100") };
+    }
+    case "dismiss":
+      return { kind: "action", action: { type: "dismiss", player } };
+    case "siege":
+      return { kind: "action", action: { type: "siege", player } };
+    case "retreat":
+      return { kind: "action", action: { type: "retreat", player } };
     case "ferry":
       return rest ? { kind: "action", action: { type: "ferry", player, target: rest } } : { kind: "error", message: tr("坐誰的船？") };
     case "use": {

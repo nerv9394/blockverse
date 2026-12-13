@@ -1,0 +1,133 @@
+// 兵馬 (owner 2026-12-13: with a post, raise and lead troops; sieges from 三國 / 水滸). Troops are a number, with 士氣
+// (morale) and 糧草 (any item with `grain`, carried, burnt in battle). People who raise troops have `NpcDef.recruit`;
+// how many you may lead comes from your posts (`DegreeDef.troops`) or the recruiter's own `cap`. A quest goal `siege`
+// is fought from its room with `siege` (攻): each heartbeat both sides lose men by the other's strength (yours grows
+// with 兵法, any skill with `command`), morale falls when you lose more than you kill, and without grain; below
+// ROUT_MORALE the troops break. Leaving the room or `retreat` (撤兵) ends it; the defenders stay as they were.
+import { C } from "../content.js";
+import { artLevel, useArt } from "../skills.js";
+import { actives } from "../quests.js";
+import { aloof, formatMoney } from "../martial.js";
+import type { Action, Game, Player, Result } from "../game.js";
+import { t as tr } from "../i18n.js";
+
+/** Men lost per heartbeat for every hundred points of the other side's strength. */
+export const BATTLE_RATE = 4;
+/** Troops break below this morale. */
+export const ROUT_MORALE = 30;
+/** Every this many heartbeats of battle the troops eat; one 擔 of grain feeds GRAIN_MEN men. */
+export const GRAIN_TICKS = 6;
+export const GRAIN_MEN = 250;
+/** A third of the men are lost in a rout. */
+export const ROUT_LOSS = 3;
+
+/** Most men p may lead with this recruiter. */
+export function troopCap(p: Player, cap?: number): number {
+  if (cap) return cap;
+  const m = p.martial!;
+  return Math.max(0, ...Object.values(m.degrees ?? {}).map((id) => C.degrees.get(id)?.troops ?? 0));
+}
+
+/** The 兵法 level that counts. */
+export function commandLevel(p: Player): number {
+  const m = p.martial!;
+  return Math.max(0, ...C.skills.filter((s) => !!s.command).map((s) => artLevel(m, s.id)));
+}
+
+export function armyRules(g: Game, p: Player, a: Action): Result | undefined {
+  const m = p.martial!;
+  if (a.type === "recruit") {
+    const n = g.findNpc(p, a.target);
+    const r = n?.def.recruit;
+    if (!n || !r) return { ok: false, message: tr("這裡沒有人替你募兵。") };
+    if (aloof(m)) return { ok: false, message: tr("你已是修道之人，不再過問凡間的兵戈之事。") };
+    if (r.needQuest && !m.quests?.done[r.needQuest]) return { ok: false, message: `${n.def.name}${r.refuse ?? tr("搖搖頭：「你還不是自己人。」")}` };
+    const cap = troopCap(p, r.cap);
+    if (!cap) return { ok: false, message: tr("{0}說：「沒有官職，私自募兵可是要殺頭的！」", n.def.name) };
+    const have = m.army?.men ?? 0;
+    const want = Math.min(Math.max(1, Math.floor(a.count ?? cap - have)), cap - have);
+    if (want <= 0) return { ok: false, message: tr("你最多只能帶 {0} 人，已經帶滿了。", cap) };
+    const afford = r.price ? Math.min(want, Math.floor(m.money / r.price)) : want;
+    if (afford <= 0) return { ok: false, message: tr("募一個兵要{0}，你的錢不夠。", formatMoney(r.price)) };
+    m.money -= afford * r.price;
+    m.army = { men: have + afford, morale: m.army?.morale ?? 100 };
+    g.room(p, tr("{0}在{1}那裡點起了一隊人馬。", p.name, n.def.name));
+    return { ok: true, message: tr("{0}\n你募了 {1} 名兵丁（花了{2}），現在帶著 {3} 人。", r.text ?? "", afford, formatMoney(afford * r.price), m.army.men).trim() };
+  }
+  if (a.type === "dismiss") {
+    if (!m.army?.men) return { ok: false, message: tr("你手下沒有兵。") };
+    if (m.battle) return { ok: false, message: tr("正在打仗，怎能散兵？") };
+    const n = m.army.men;
+    delete m.army;
+    return { ok: true, message: tr("你把 {0} 名兵丁都遣散回家了。", n) };
+  }
+  if (a.type === "siege") {
+    if (m.battle) return { ok: false, message: tr("已經在攻打了。") };
+    if (!m.army?.men) return { ok: false, message: tr("你手下沒有兵，拿什麼去打？") };
+    const here = g.world.placeAt(p.x, p.y)?.room;
+    const act = actives(m.quests).find((x) => { const q = C.quests.get(x.id); return !!q && "siege" in q.goal && q.goal.siege.room === here && !x.progress; });
+    if (!act) return { ok: false, message: tr("這裡沒有要攻打的地方。") };
+    const q = C.quests.get(act.id)!;
+    if (!("siege" in q.goal)) return undefined;
+    act.foe ??= q.goal.siege.men;
+    m.battle = act.id;
+    g.room(p, tr("{0}一聲令下，{1}名兵丁吶喊著殺向{2}！", p.name, m.army.men, q.goal.siege.name));
+    return { ok: true, message: tr("你揮旗下令，攻打{0}！（守軍約 {1} 人；你帶著 {2} 人，士氣 {3}）", q.goal.siege.name, act.foe, m.army.men, m.army.morale) };
+  }
+  if (a.type === "retreat") {
+    if (!m.battle) return { ok: false, message: tr("你沒有在打仗。") };
+    delete m.battle;
+    return { ok: true, message: tr("你鳴金收兵，帶著 {0} 名兵丁退了下來。", m.army?.men ?? 0) };
+  }
+  return undefined;
+}
+
+/** One heartbeat of a battle (and morale coming back when there is none). */
+export function armyTick(g: Game, p: Player): void {
+  const m = p.martial!;
+  const army = m.army;
+  if (!army) { delete m.battle; return; }
+  if (!m.battle) { if (army.morale < 100) army.morale = Math.min(100, army.morale + 1); return; }
+  const act = actives(m.quests).find((x) => x.id === m.battle);
+  const q = act ? C.quests.get(act.id) : undefined;
+  if (!act || !q || !("siege" in q.goal) || g.world.placeAt(p.x, p.y)?.room !== q.goal.siege.room) {
+    delete m.battle;
+    g.emit({ to: p.id, text: tr("你離開了戰場，兵馬也跟著退了下來。") });
+    return;
+  }
+  const s = q.goal.siege;
+  const lv = commandLevel(p);
+  const mine = army.men * army.morale / 100 * (1 + lv / 100);
+  const theirs = (act.foe ?? s.men) * (s.wall ?? 1);
+  const lose = Math.max(1, Math.round(theirs * BATTLE_RATE / 100 * (0.8 + 0.4 * g.rand())));
+  const kill = Math.max(1, Math.round(mine * BATTLE_RATE / 100 * (0.8 + 0.4 * g.rand())));
+  army.men = Math.max(0, army.men - lose);
+  act.foe = Math.max(0, (act.foe ?? s.men) - kill);
+  if (lose > kill) army.morale = Math.max(0, army.morale - 3);
+  // the troops eat
+  act.fed = (act.fed ?? 0) + 1;
+  if (act.fed >= GRAIN_TICKS) {
+    act.fed = 0;
+    const need = Math.ceil(army.men / GRAIN_MEN);
+    const grain = Object.keys(p.inventory).find((id) => C.items.get(id)?.grain && p.inventory[id] > 0);
+    const have = grain ? p.inventory[grain] : 0;
+    if (grain) { p.inventory[grain] -= Math.min(have, need); if (p.inventory[grain] <= 0) delete p.inventory[grain]; }
+    if (have < need) { army.morale = Math.max(0, army.morale - 10); g.emit({ to: p.id, text: tr("軍中斷了糧，兵丁們餓著肚子，士氣低落。") }); }
+  }
+  for (const sk of C.skills.filter((x) => !!x.command && (m.skills[x.id]?.lv ?? 0) > 0)) for (const note of useArt(m, sk.id, 1, p.character)) g.emit({ to: p.id, text: note });
+  if (act.foe <= 0) {
+    delete m.battle;
+    act.progress = 1;
+    if (s.moveTo) { const to = g.world.places.findRoom(s.moveTo); if (to) { p.x = to.x; p.y = to.y; } }
+    g.emit({ to: p.id, text: `${s.text}\n${tr("（任務「{0}」：攻下來了！剩下 {1} 名兵丁。可以回去交差了）", q.name, army.men)}` });
+    return;
+  }
+  if (army.men <= 0 || army.morale < ROUT_MORALE) {
+    delete m.battle;
+    army.men = Math.floor(army.men * (ROUT_LOSS - 1) / ROUT_LOSS);
+    if (!army.men) delete m.army;
+    g.emit({ to: p.id, text: tr("兵敗如山倒！你的人馬潰散了，只收攏回 {0} 人。{1}還剩約 {2} 名守軍。", army.men, s.name, act.foe) });
+    return;
+  }
+  g.emit({ to: p.id, text: tr("兩軍廝殺：你折了 {0} 人，殺傷敵軍 {1} 人。（你 {2} 人，士氣 {3}；守軍約 {4} 人）", lose, kill, army.men, army.morale, act.foe) });
+}

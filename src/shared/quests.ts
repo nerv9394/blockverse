@@ -22,12 +22,16 @@ export interface QuestDef extends Rec {
        *  it over; leaving does too). */
       waits?: number;
       /** Where it takes you when it comes true (through the waterfall into 水簾洞). */
-      moveTo?: string } };
+      moveTo?: string } }
+    /** 攻城: lead troops against `men` defenders (each counted `wall` times) from `room`; `moveTo` when it falls. */
+    | { siege: { room: string; name: string; men: number; wall?: number; hint: string; text: string; moveTo?: string } };
   reward: { exp?: number; pot?: number; money?: number; item?: { id: string; count: number }; cultivator?: boolean;
     /** 功名 granted (C.degrees id; never lowers what is held). */
     degree?: string;
     /** 革去功名: every degree of this track is taken away. */
-    strip?: string };
+    strip?: string;
+    /** 貪名 gained (a bribe taken): at TAINT_IMPEACH the 御史 has your posts. */
+    taint?: number };
   /** May be taken again after it is done. */
   repeat?: boolean;
   /** Another quest that must be done first. */
@@ -38,6 +42,8 @@ export interface QuestDef extends Rec {
   guide?: number;
   /** Offered only to those holding this degree (or higher in its track). */
   degree?: string;
+  /** 凡間事 (功名, posts, lawsuits, wars): a 修士 from an `aloof` realm (金丹) no longer takes it up. */
+  mortal?: boolean;
   /** Offered only to 修士. */
   cultivator?: boolean;
   /** An item taken from you when you report (a child handed back, a found treasure). */
@@ -58,7 +64,9 @@ export interface QuestDef extends Rec {
 }
 
 /** One quest in hand, with its progress. */
-export interface ActiveQuest { id: string; progress: number; waited?: number; since?: number }
+export interface ActiveQuest { id: string; progress: number; waited?: number; since?: number;
+  /** 攻城: defenders left, and heartbeats since the troops last ate. */
+  foe?: number; fed?: number }
 
 /** A character's quests: those in hand (several at once, up to QUEST_MAX), and how many times each was done. */
 export interface QuestLog {
@@ -98,5 +106,6 @@ export function goalText(q: QuestDef, progress: number, itemName: (id: string) =
   if ("kill" in g) return tr("殺{0}（{1}/{2}）", npcName(g.kill.npc), Math.min(progress, g.kill.count), g.kill.count);
   if ("bring" in g) return tr("帶{0}件{1}回來", g.bring.count, itemName(g.bring.item));
   if ("secret" in g) return progress ? tr("{0}（辦成了）", g.secret.hint) : g.secret.hint;
+  if ("siege" in g) return progress ? tr("{0}（攻下來了）", g.siege.hint) : g.siege.hint;
   return tr("去{0}{1}", g.visit.name, progress ? tr("（去過了）") : "");
 }

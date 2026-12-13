@@ -49,6 +49,9 @@ export interface NpcDef {
   teaches?: string[];
   /** A boat: `ferry` (坐船) takes you to `to` (a place room) for `price` 文, with `text` told on the way. */
   ferry?: { to: string; price?: number; text: string; label?: string };
+  /** Raises troops for you (`recruit`, 募兵): `price` 文 a man; `cap` men at most (else your posts' troops); `needQuest`
+   *  done first (else `refuse`). */
+  recruit?: { price: number; cap?: number; needQuest?: string; refuse?: string; text?: string };
   /** Skills it teaches once you have done one of its stories (a 奇遇: no 拜師 needed). */
   teachAfter?: { quest: string; skills: string[] };
   /** Attributes other than the default 15. */

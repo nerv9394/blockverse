@@ -7,6 +7,7 @@ import { verifyImport } from "../dist/shared/journal.js";
 import { canRaise, rankOf, formatMoney } from "../dist/shared/martial.js";
 import { clockAt, formatClock } from "../dist/shared/time.js";
 import { parse } from "../dist/shared/commands.js";
+import { C } from "../dist/shared/content.js";
 const cur = (m) => (m.quests?.list ?? (m.quests?.active ? [m.quests.active] : [])).at(-1);
 const actives = (m) => (m.quests?.list ?? (m.quests?.active ? [m.quests.active] : [])).length;
 
@@ -2304,4 +2305,89 @@ test("槍替: the money, then 革去功名 and the 文舉 road closed", () => {
   assert.equal(m.degrees["文舉"], undefined, "革去功名");
   const z = g.npcs.get("zhoujin"); p.x = z.x; p.y = z.y;
   assert.equal(g.apply({ type: "quest", player: "p", target: "周進" }).ok, false, "no 鄉試 for the stripped");
+});
+
+test("清平縣 (generation 18): a post (俸祿, troops), cases, a bribe against the truth, and the 御史", () => {
+  const g = new Game("qingping", 18);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  m.degrees = { "文舉": "jinshi" };
+  to("shiye");
+  assert.equal(g.apply({ type: "quest", player: "p", target: "師爺" }).ok, true);
+  const court = g.world.places.findRoom("qp_court");
+  const intoCourt = () => { p.x = court.x; p.y = court.y + 1; assert.equal(g.apply({ type: "move", player: "p", dir: "n" }).ok, true); };
+  intoCourt();
+  to("shiye");
+  assert.ok(g.apply({ type: "report", player: "p" }).ok);
+  assert.equal(m.degrees["官職"], "zhixian");
+  // 俸祿 at the turn of the day
+  const bank = m.bank;
+  while (clockAt(g.time + 1).day === clockAt(g.time).day) g.time++;
+  g.apply({ type: "tick", player: "p" });
+  assert.equal(m.bank - bank, 300);
+  // troops: the 兵曹 raises up to the post's 300
+  to("bingcao");
+  m.money = 100_000;
+  assert.equal(g.apply({ type: "recruit", player: "p", target: "兵曹", count: 500 }).ok, true);
+  assert.equal(m.army.men, 300);
+  // both sides of 灰闌: the bribe closes the true verdict
+  to("madaniang");
+  g.apply({ type: "ask", player: "p", target: "馬大娘", topic: "銀子" });
+  to("zhanghaitang");
+  g.apply({ type: "quest", player: "p", target: "張海棠" });
+  p.x = court.x; p.y = court.y;
+  g.apply({ type: "say", player: "p", text: "孩子判歸大娘" });
+  to("madaniang");
+  const r = g.apply({ type: "report", player: "p" });
+  assert.ok(r.message.includes("灰闌記"), "the true verdict is gone");
+  assert.equal(m.taint, 1);
+  // two more bribes and the 御史 has the post
+  m.taint = 2;
+  const q = { id: "test-bribe", name: "又一封銀子", giver: "shiye", intro: "", done: "", goal: { visit: { room: "qp_court", name: "公堂" } }, reward: { money: 100, taint: 1 } };
+  C.quests.add(q);
+  (m.quests.list ??= []).push({ id: "test-bribe", progress: 1 });
+  to("shiye");
+  const imp = g.apply({ type: "report", player: "p" });
+  C.quests.remove("test-bribe");
+  assert.ok(imp.message.includes("御史"));
+  assert.equal(m.degrees["官職"], undefined, "革職");
+  assert.equal(m.degrees["文舉"], "jinshi", "the degree stays");
+});
+
+test("祝家莊 (generation 18): 盤陀路 by the 白楊, then a siege with 梁山 troops; a 金丹 修士 stays out of mortal affairs", () => {
+  const g = new Game("zhujia", 18);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const room = (id) => { const r = g.world.places.findRoom(id); p.x = r.x; p.y = r.y; };
+  to("songjiang");
+  assert.equal(g.apply({ type: "recruit", player: "p", target: "宋江" }).ok, false, "not one of us yet");
+  m.quests = { done: { "song-toumingzhuang": 1 } };
+  g.apply({ type: "ask", player: "p", target: "宋江", topic: "祝家莊" });
+  room("zj_maze");
+  g.apply({ type: "say", player: "p", text: "見了白楊樹就轉彎" });
+  assert.equal(g.world.placeAt(p.x, p.y).room, "zj_front");
+  to("shixiu");
+  g.apply({ type: "ferry", player: "p", target: "石秀" });
+  to("songjiang");
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  g.apply({ type: "quest", player: "p", target: "宋江" });
+  m.money = 100_000;
+  assert.equal(g.apply({ type: "recruit", player: "p", target: "宋江" }).ok, true);
+  assert.equal(m.army.men, 500);
+  m.skills.bingfa = { lv: 40, pts: 0 };
+  p.inventory.liangcao = 20;
+  room("zj_front");
+  assert.equal(g.apply({ type: "siege", player: "p" }).ok, true);
+  for (let i = 0; i < 80 && m.battle; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal(g.world.placeAt(p.x, p.y).room, "zj_yard", "the 莊 falls; 孫立 opens the gate");
+  assert.ok(m.army.men > 0 && m.army.men < 500);
+  assert.ok(p.inventory.liangcao < 20, "the troops ate");
+  to("sunli"); g.apply({ type: "ferry", player: "p", target: "孫立" });
+  to("songjiang");
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  // a 修士 at 金丹 no longer raises troops or sits exams
+  m.cultivator = true; m.realm = C.realms.list().findIndex((r) => r.aloof);
+  assert.equal(g.apply({ type: "recruit", player: "p", target: "宋江" }).ok, false);
 });

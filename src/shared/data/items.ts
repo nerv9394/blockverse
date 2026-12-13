@@ -91,4 +91,7 @@ export const ITEMS: ItemDef[] = [
   { id: "zhurou",   name: "豬肉",   places: null, price: 30, food: { qi: 25 } },
   { id: "zhuangyuanpao", name: "狀元袍", places: null, price: 3000, armor: 3 },
   { id: "sishu",    name: "四書集註", places: null, price: 250, book: { skill: "literate", max: 50, literate: 10 } },
+  // 清平縣 / 祝家莊 (world generation 18)
+  { id: "liangcao", name: "糧草", places: null, price: 60, grain: true },
+  { id: "xingletu", name: "行樂圖", places: null, price: 0 },
 ];

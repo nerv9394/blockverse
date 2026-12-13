@@ -16,8 +16,9 @@ import { ROAD_STYLE } from "./data/places.js";
  * 14: 崑崙山 玉虛宮 (闡教) and 金鰲島 碧遊宮 (截教, an island) from 《封神演義》 stand where the seed puts them.
  * 15: 渭水 磻溪 and 陳塘關 (《封神演義》) and 許都 (《三國演義》) stand where the seed puts them.
   * 16: 花果山 水簾洞 (《西遊記》 第一回) stands where the seed puts it.
- * 17: 應天府 貢院 (《儒林外史》: the 文舉 road to 狀元) stands where the seed puts it. */
-export const CURRENT_GEN = 17;
+ * 17: 應天府 貢院 (《儒林外史》: the 文舉 road to 狀元) stands where the seed puts it.
+ * 18: 清平縣衙 (a post: cases, troops) and 祝家莊 (《水滸傳》 盤陀路, a siege) stand where the seed puts them. */
+export const CURRENT_GEN = 18;
 
 /** Terrain from the seed alone. Same seed + same (x, y) => same tile, everywhere. */
 export function generateTile(seed: number, x: number, y: number): string {

@@ -139,7 +139,7 @@ test("new worlds start in 青石鎮; town is protected; old worlds have no town"
   assert.equal(g.apply({ type: "place", player: "p", item: "planks", x: 0, y: 1 }).ok, false);
   // walk out of the north gate
   for (let i = 0; i < 6; i++) assert.equal(g.apply({ type: "move", player: "p", dir: "n" }).ok, true);
-  assert.equal(g.world.isTown(p.x, p.y), false);
+  assert.ok(!describeRoom(g.world, p.x, p.y, undefined).title.startsWith("青石鎮"), "out of the town (a road to a place may run on)");
   // old save without gen loads as gen 1: no town
   const old = Game.load({ version: 2, seed: "hello", edits: [], players: [] });
   assert.equal(old.world.gen, 1);

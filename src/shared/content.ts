@@ -75,6 +75,8 @@ export interface ItemDef {
   charm?: { neili: number; stun?: number; dmg?: number; heal?: number; ward?: number; recall?: boolean; keep?: boolean };
   /** Worn, it parts the water before you: tiles with `wade` become walkable. */
   wading?: boolean;
+  /** 糧草: troops in battle eat it (rules/army.ts). */
+  grain?: boolean;
   /** Value in 文: shops sell it for this and buy it back for half. */
   price?: number;
   /** A bag: holds this many things. */
@@ -201,6 +203,10 @@ export function checkContent(): string[] {
       if (g.secret.moveTo) need(C.places.list().some((p) => !!p.rooms[g.secret.moveTo!]), `quest ${q.id}: moveTo ${g.secret.moveTo}`);
       for (const w of g.secret.weather ?? []) need(C.weathers.has(w), `quest ${q.id}: weather ${w}`);
       for (const it of [g.secret.wear, g.secret.wield, g.secret.carry]) if (it) need(C.items.has(it), `quest ${q.id}: secret item ${it}`);
+    }
+    if ("siege" in g) {
+      need(C.places.list().some((p) => !!p.rooms[g.siege.room]), `quest ${q.id}: siege room ${g.siege.room}`);
+      if (g.siege.moveTo) need(C.places.list().some((p) => !!p.rooms[g.siege.moveTo!]), `quest ${q.id}: siege moveTo ${g.siege.moveTo}`);
     }
     if (q.takes) need(C.items.has(q.takes), `quest ${q.id}: takes ${q.takes}`);
     if (q.gives) need(C.items.has(q.gives.id), `quest ${q.id}: gives ${q.gives.id}`);

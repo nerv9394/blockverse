@@ -1,5 +1,5 @@
 // 功名 (科舉): a mortal road beside 武者 and 修士, from 《儒林外史》. Each record is one degree in a `track`
-// (文舉 now; 武舉 to come). `rank` orders them within the track: holding one counts as holding every lower one.
+// (文舉, 官職; 武舉 to come). `rank` orders them within the track: holding one counts as holding every lower one.
 // A quest reward `degree` grants one; `strip` takes a whole track away (革去功名). Quests and reactions may ask for
 // a degree (at least that rank in its track).
 export interface DegreeDef {
@@ -9,6 +9,10 @@ export interface DegreeDef {
   rank: number;
   /** What people call one who holds it. */
   call?: string;
+  /** 俸祿: 文 paid into the bank each game day. */
+  pay?: number;
+  /** Men one may lead (募兵) while holding it. */
+  troops?: number;
 }
 
 export const DEGREES: DegreeDef[] = [
@@ -17,4 +21,7 @@ export const DEGREES: DegreeDef[] = [
   { id: "juren", name: "舉人", track: "文舉", rank: 3, call: "老爺" },
   { id: "jinshi", name: "進士", track: "文舉", rank: 4, call: "老爺" },
   { id: "zhuangyuan", name: "狀元", track: "文舉", rank: 5, call: "狀元公" },
+  // 官職 (posts): granted by quests like any degree; `strip: "官職"` is 革職.
+  { id: "zhixian", name: "知縣", track: "官職", rank: 1, call: "大老爺", pay: 300, troops: 300 },
+  { id: "zhifu", name: "知府", track: "官職", rank: 2, call: "太尊", pay: 800, troops: 1_000 },
 ];

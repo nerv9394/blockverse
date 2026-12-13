@@ -826,3 +826,69 @@ PLACES.push({
     yt_water: { name: "湖水", desc: "一片清亮的湖水。" },
   },
 });
+
+// ---------- world generation 18: 清平縣衙 (a post to hold: 斷案, troops) and 祝家莊 (《水滸傳》 三打祝家莊, 盤陀路) ----------
+PLACES.push({
+  id: "qingping", name: "清平縣", kind: "scene", since: 18,
+  origin: { x: 60, y: -60 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 26, maxDist: 56 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "#######",
+    "#bAAAk#",
+    "#..:..#",
+    "###D###",
+    "gLL:SSg",
+    "gLL:SSg",
+    "ggg:ggg",
+  ],
+  legend: {
+    "#": { tile: "citywall", room: "qp_wall" }, b: { tile: "floor", room: "qp_back" }, A: { tile: "hall", room: "qp_court" },
+    k: { tile: "floor", room: "qp_jail" }, ".": { tile: "lane", room: "qp_yard" }, ":": { tile: "road", room: "qp_road" },
+    D: { tile: "gate", room: "qp_gate" }, L: { tile: "grass", room: "qp_camp" }, S: { tile: "floor", room: "qp_granary" },
+    g: { tile: "grass", room: "qp_field" },
+  },
+  rooms: {
+    qp_wall: { name: "縣衙圍牆", desc: "縣衙的青磚圍牆。" },
+    qp_back: { name: "後衙", desc: "知縣辦公起居的後衙，書案上堆著公文，一位師爺正在燈下撥算盤。" },
+    qp_court: { name: "公堂", desc: "公堂正中一張公案，上懸「明鏡高懸」的匾額，兩旁衙役手執水火棍，站班喝堂威。" },
+    qp_jail: { name: "監牢", desc: "陰暗潮濕的監牢，柵欄後面關著幾個犯人。" },
+    qp_yard: { name: "縣衙院子", desc: "縣衙的院子，打官司的人在廊下等著傳喚。" },
+    qp_road: { name: "衙前街", desc: "縣衙前的大街，小販吆喝，百姓來往。" },
+    qp_gate: { name: "縣衙大門", desc: "縣衙大門口，左邊架著一面鳴冤鼓，有冤情的人擊鼓喊冤。" },
+    qp_camp: { name: "校場", desc: "縣城的校場，兵曹在這裡招募兵丁、操練人馬。" },
+    qp_granary: { name: "糧倉", desc: "官府的糧倉，一袋袋糧草堆得像小山一樣，倉官在門口記賬。" },
+    qp_field: { name: "城郊", desc: "清平縣城外的田地。" },
+  },
+});
+
+PLACES.push({
+  id: "zhujiazhuang", name: "祝家莊", kind: "scene", since: 18,
+  origin: { x: -60, y: -60 }, spawn: { x: 0, y: 3 },
+  scatter: { minDist: 34, maxDist: 70 }, entrance: { x: 0, y: 4, facing: "s" },
+  rows: [
+    "ttttttttt",
+    "tWWWWWWWt",
+    "tWhhHhhWt",
+    "tWhhhhhWt",
+    "tWWWGWWWt",
+    "ttt.F.ttt",
+    "ttttttttt",
+    "tttPPPttt",
+    "tttt:tttt",
+  ],
+  legend: {
+    t: { tile: "tree", room: "zj_woods" }, W: { tile: "citywall", room: "zj_wall" }, h: { tile: "lane", room: "zj_yard" },
+    H: { tile: "hall", room: "zj_hall" }, G: { tile: "citywall", room: "zj_gate" }, ".": { tile: "grass", room: "zj_front" },
+    F: { tile: "grass", room: "zj_front" }, P: { tile: "lane", room: "zj_maze" }, ":": { tile: "road", room: "zj_road" },
+  },
+  rooms: {
+    zj_woods: { name: "樹林", desc: "密密的樹林，白楊和雜木混在一起，看不見路。" },
+    zj_wall: { name: "莊牆", desc: "祝家莊的莊牆，又高又厚，牆頭上插滿了刀槍旗號。" },
+    zj_yard: { name: "祝家莊內", desc: "祝家莊裡面的院落，房屋一層套一層。" },
+    zj_hall: { name: "祝家大廳", desc: "祝家莊的大廳，正中掛著「祝氏三傑」的旗號。" },
+    zj_gate: { name: "莊門", desc: "祝家莊的莊門，吊橋高高拉起，門樓上弓弩手密密排著。" },
+    zj_front: { name: "獨龍岡下", desc: "獨龍岡下，祝家莊就在眼前，莊門緊閉，門樓上旌旗招展。這裡可以紮營攻莊。" },
+    zj_maze: { name: "盤陀路", desc: "進莊的路曲曲折折，左一條右一條，看著都像活路，地上卻到處埋著竹籤、鐵蒺藜。走錯一步，就再也轉不出來。路旁有一位老人在挑柴。" },
+    zj_road: { name: "村口", desc: "通往祝家莊的村口，路邊立著一塊石碑：「填平水泊擒晁蓋，踏破梁山捉宋江。」" },
+  },
+});

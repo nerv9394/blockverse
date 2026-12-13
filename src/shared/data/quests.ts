@@ -396,14 +396,14 @@ export const QUESTS: QuestDef[] = [
   },
   // ---------- 應天府 (world generation 17; 《儒林外史》): 功名, the 文舉 road ----------
   {
-    id: "yt-tongsheng", name: "讀書應考", giver: "zhoujin",
+    id: "yt-tongsheng", mortal: true, name: "讀書應考", giver: "zhoujin",
     intro: "周學道道：「要應考，先得把書讀通。把讀書識字練到二十級，再來找我，我准你做個童生，進院試。」",
     done: "周學道點點頭：「好，書是讀通了。你如今是個童生了，下回院試，你就進號舍去考。」",
     goal: { skill: { id: "literate", level: 20 } },
     reward: { exp: 100, pot: 50, degree: "tongsheng" },
   },
   {
-    id: "yt-yuanshi", name: "院試", giver: "zhoujin", needs: "yt-tongsheng", degree: "tongsheng",
+    id: "yt-yuanshi", mortal: true, name: "院試", giver: "zhoujin", needs: "yt-tongsheng", degree: "tongsheng",
     intro: "周學道把題目交給你：「進號舍去，靜下心來做一篇文章。號舍裡說話是要扣卷的，記住了。」",
     done: "周學道把你的卷子看了三遍，拍案道：「好文章！取你進學！」從今天起，你就是秀才了，見了知縣也不必下跪。",
     goal: { secret: { room: "yt_cell", waits: 24, hint: "在號舍裡一言不發，把文章做完",
@@ -411,7 +411,7 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 300, pot: 150, degree: "xiucai" },
   },
   {
-    id: "yt-xiangshi", name: "鄉試", giver: "zhoujin", needs: "yt-yuanshi", degree: "xiucai",
+    id: "yt-xiangshi", mortal: true, name: "鄉試", giver: "zhoujin", needs: "yt-yuanshi", degree: "xiucai",
     intro: "周學道道：「三年一回的鄉試到了。要在號舍裡熬上三場，連夜裡也在號板上睡。熬得過去，就是舉人。」",
     done: "報錄的人一路敲鑼打進來：「捷報貴府老爺高中鄉試第七名亞元！」周學道撚鬚笑道：「恭喜，恭喜，從此是舉人老爺了。」",
     goal: { secret: { room: "yt_cell", night: true, waits: 36, hint: "鄉試三場，夜裡也得在號舍裡熬著，一聲不吭",
@@ -419,7 +419,7 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 800, pot: 300, money: 5_000, degree: "juren" },
   },
   {
-    id: "yt-huishi", name: "會試", giver: "zhoujin", needs: "yt-xiangshi", degree: "juren",
+    id: "yt-huishi", mortal: true, name: "會試", giver: "zhoujin", needs: "yt-xiangshi", degree: "juren",
     intro: "周學道道：「會試的策問，問的是古今人物。有些考官自己也弄不清楚，你可別跟著糊塗。」",
     done: "周學道大喜：「中了！中了會試，就是進士了。下一步，五更天到午門外候著殿試吧。」",
     goal: { secret: { room: "yt_hall", words: ["宋"], hint: "至公堂上答策問：「眉山蘇軾，是哪一朝的人？」",
@@ -427,7 +427,7 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 1_500, pot: 500, degree: "jinshi" },
   },
   {
-    id: "yt-dianshi", name: "殿試", giver: "huangmen", needs: "yt-huishi", degree: "jinshi",
+    id: "yt-dianshi", mortal: true, name: "殿試", giver: "huangmen", needs: "yt-huishi", degree: "jinshi",
     intro: "黃門官道：「殿試在五更。寅時以前到午門外排班，靜靜候著，不許喧嘩。」",
     done: "金殿上傳臚，一聲聲傳出來：「一甲第一名——」念的正是你的名字！黃門官捧出一件大紅狀元袍：「狀元公，請更衣，跨馬遊街！」",
     goal: { secret: { room: "yt_wumen", shichen: [2], waits: 12, hint: "寅時（五更）在午門外排班，靜候傳喚",
@@ -450,7 +450,7 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 400, pot: 200, money: 2_000 },
   },
   {
-    id: "yt-qiangshou", name: "槍替", giver: "pansan", askTopic: "槍手|替考|門路|關節", degree: "xiucai",
+    id: "yt-qiangshou", mortal: true, name: "槍替", giver: "pansan", askTopic: "槍手|替考|門路|關節", degree: "xiucai",
     intro: "潘三把一張浮票塞到你手裡：「揣好了，冒金躍的名進號舍，做完文章出來，五百兩銀子就是你的。這事天知地知，你知我知。」",
     done: "潘三把五百兩銀子推到你面前：「辦得乾淨！」……誰知沒過幾天，潘三犯了事，供出了槍替的案子。學道衙門貼出告示：革去你的功名，永不許再應考。",
     gives: { id: "fupiao", count: 1 },
@@ -461,7 +461,7 @@ export const QUESTS: QuestDef[] = [
   },
   // 對立: take 潘三's 浮票 and hand it to the 學道 instead
   {
-    id: "yt-chabi", name: "查辦槍替", giver: "zhoujin", askTopic: "槍替|作弊|槍手",
+    id: "yt-chabi", mortal: true, name: "查辦槍替", giver: "zhoujin", askTopic: "槍替|作弊|槍手",
     intro: "周學道道：「這樁案子，就託付給你了。拿到浮票，就來見我。」",
     done: "周學道看了浮票，拍案大怒：「好大的膽子！」當即發簽拿人，潘三一干人都下了獄。他向你一拱手：「為朝廷除了一害，老夫記你一功。」",
     goal: { bring: { item: "fupiao", count: 1 } },
@@ -469,11 +469,85 @@ export const QUESTS: QuestDef[] = [
     against: ["yt-qiangshou"],
   },
   {
-    id: "yt-xuanwen", name: "選文", giver: "maer", degree: "xiucai", repeat: true,
+    id: "yt-xuanwen", mortal: true, name: "選文", giver: "maer", degree: "xiucai", repeat: true,
     intro: "馬二先生遞給你一疊時文：「到茶樓上去，靜靜地替我看完這幾篇，圈點批語，書坊照篇數給銀子。」",
     done: "馬二先生把你批的文章翻了翻：「批得好，批得好！」照數付了銀子。",
     goal: { secret: { room: "yt_tea", waits: 12, hint: "在秦淮茶樓上靜靜地把時文批完",
       text: "你在茶樓上泡了一壺茶，把一疊時文逐篇圈點，寫上批語。" } },
     reward: { exp: 40, pot: 30, money: 200 },
+  },
+  // ---------- 清平縣衙 (world generation 18): holding a post ----------
+  {
+    id: "qp-shangren", name: "上任", giver: "shiye", mortal: true, degree: "jinshi",
+    intro: "師爺遞上吏部的文書：「進士老爺，本縣知縣出缺，請到公堂上升座，就算上任了。」",
+    done: "師爺帶著衙役一齊跪下：「參見大老爺！」從今天起，你就是清平縣的知縣了。",
+    goal: { visit: { room: "qp_court", name: "公堂升座" } },
+    reward: { exp: 500, degree: "zhixian" },
+  },
+  {
+    id: "qp-jian", name: "審理積案", giver: "shiye", mortal: true, degree: "zhixian", repeat: true,
+    intro: "師爺抱來一疊案卷：「老爺請坐堂，把這幾件案子審一審。」",
+    done: "師爺把結了的案卷收好：「老爺斷得明白，百姓都說是青天。」",
+    goal: { secret: { room: "qp_court", waits: 12, hint: "在公堂上坐堂，靜心把案卷看完",
+      text: "你坐在公案後面，一件件傳人、問話、看證據，驚堂木一拍，把幾件積案都斷了。" } },
+    reward: { exp: 60, pot: 40, money: 300 },
+  },
+  {
+    id: "qp-jiaofei", name: "剿匪", giver: "bingcao", mortal: true, degree: "zhixian", repeat: true,
+    intro: "兵曹抱拳道：「城外山賊又出來劫道了，請老爺帶人去剿一剿！」",
+    done: "兵曹大喜：「老爺親自出馬，賊人聞風喪膽！」",
+    goal: { kill: { npc: "shanzei", count: 2 } },
+    reward: { exp: 150, pot: 60, money: 500 },
+  },
+  {
+    id: "qp-huilan", name: "灰闌記", giver: "zhanghaitang", mortal: true, degree: "zhixian",
+    intro: "張海棠磕頭道：「求老爺在公堂上分辨分辨，到底誰是壽郎的親娘！」",
+    done: "張海棠抱著壽郎，哭得說不出話，只是一個勁地磕頭。百姓都說，清平縣出了個包龍圖。",
+    goal: { secret: { room: "qp_court", words: ["灰闌"], hint: "在公堂上想個法子，分出誰才是孩子的親娘",
+      text: "你叫衙役取石灰來，在階下畫了一個闌，叫孩子站在中間，兩個婦人各拉一隻手：「誰拉得出來，孩子就是誰的。」馬大娘使勁一扯就把孩子扯了出來；張海棠卻怕扯傷了孩子，兩次都鬆了手。你一拍驚堂木：「親娘哪捨得用力扯自己的骨肉！」馬大娘頓時面如土色。" } },
+    reward: { exp: 800, pot: 300 },
+    against: ["qp-shouhui"],
+  },
+  {
+    id: "qp-shouhui", name: "收下茶錢", giver: "madaniang", mortal: true, degree: "zhixian", askTopic: "銀子|打點|紅包",
+    intro: "馬大娘把銀子塞過來：「老爺只要在公堂上說一句，孩子判歸大娘，這三百兩就是老爺的。」",
+    done: "馬大娘喜孜孜地抱著孩子走了，又塞給你一封銀子。張海棠被押下去時，回頭看了你一眼，那眼神你一輩子都忘不了。",
+    goal: { secret: { room: "qp_court", words: ["歸+大娘"], hint: "在公堂上把孩子判歸大娘",
+      text: "你一拍驚堂木：「人證俱在，孩子判歸大娘！」堂下張海棠一聲慘叫，昏了過去。" } },
+    reward: { money: 30_000, taint: 1 },
+    against: ["qp-huilan"],
+  },
+  {
+    id: "qp-xingletu", name: "鬼斷家私", giver: "meishi", mortal: true, degree: "zhixian", askTopic: "家私|分家|行樂圖|畫",
+    intro: "梅氏把畫軸交給你：「求老爺細看這幅行樂圖。」",
+    done: "梅氏拉著善述向你磕頭：「老太守九泉之下，也該瞑目了！」她把一罈銀子送到後衙，說是老太守遺命酬謝明官。",
+    gives: { id: "xingletu", count: 1 },
+    goal: { secret: { room: "qp_back", carry: "xingletu", words: ["拆+軸", "拆+畫", "揭+裱"], hint: "細看行樂圖：畫裡自有分曉",
+      text: "畫上倪太守抱著一個嬰孩，一手指著地下。你看了半天，忽然想到：莫非裝裱裡面藏著東西？拆開畫軸，裡面果然夾著一紙遺囑：「……左壁埋銀五罈，右壁埋銀五罈，金一罈，與幼子善述。」" } },
+    reward: { exp: 600, pot: 250, money: 10_000 },
+  },
+  {
+    id: "qp-kaoji", name: "考績", giver: "shiye", mortal: true, degree: "zhixian", needs: "qp-huilan",
+    intro: "師爺道：「灰闌一案，上頭都聽說了。老爺再去把城外的山賊清一清，考績就是上等。」",
+    done: "吏部的文書到了：清平縣知縣政績卓異，擢升知府！師爺笑得合不攏嘴：「恭喜太尊，賀喜太尊！」",
+    goal: { kill: { npc: "shanzei", count: 3 } },
+    reward: { exp: 1_500, pot: 500, degree: "zhifu" },
+  },
+  // ---------- 祝家莊 (world generation 18; 《水滸傳》 三打祝家莊) ----------
+  {
+    id: "zj-tanlu", name: "探盤陀路", giver: "songjiang", mortal: true, needs: "song-toumingzhuang", askTopic: "祝家莊|獨龍岡|盤陀路",
+    intro: "宋江道：「兄弟，你先去獨龍岡探一探盤陀路，看怎麼走得進去。」",
+    done: "宋江大喜：「原來只看白楊樹轉彎！這回有了路徑，可以點起人馬，三打祝家莊了！」",
+    goal: { secret: { room: "zj_maze", words: ["白楊"], moveTo: "zj_front", hint: "找出盤陀路的走法，走到獨龍岡下",
+      text: "你照著老人的話，見了白楊樹就轉彎，沒有白楊樹的岔路一概不走。左轉右轉，腳下竟一根竹籤也沒踏著，不多時就到了獨龍岡下，祝家莊的莊門就在眼前。" } },
+    reward: { exp: 800, pot: 300 },
+  },
+  {
+    id: "zj-dazhuang", name: "三打祝家莊", giver: "songjiang", mortal: true, needs: "zj-tanlu",
+    intro: "宋江把令旗交給你：「點起人馬，帶足糧草，到獨龍岡下攻莊！孫立兄弟已經混進莊裡做內應了。」",
+    done: "宋江拍著你的肩膀：「打破祝家莊，得糧五十萬石，兄弟頭功一件！」他叫人把一車糧草和一包金銀分給你。",
+    goal: { siege: { room: "zj_front", name: "祝家莊", men: 400, wall: 1.2, moveTo: "zj_yard", hint: "帶兵到獨龍岡下，攻破祝家莊",
+      text: "殺到後來，莊裡忽然火起，孫立在莊內舉起號旗，放下吊橋，裡應外合！梁山人馬一擁而入，祝家莊就此打破。" } },
+    reward: { exp: 4_000, pot: 1_500, money: 20_000, item: { id: "liangcao", count: 10 } },
   },
 ];

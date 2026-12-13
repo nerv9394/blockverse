@@ -546,6 +546,7 @@ function hp(): void {
       : tr("  內力：{0} / {1}{2}\n", String(m.neili).padStart(4), String(m.maxNeili).padStart(4), m.jiali ? tr("　（加力 {0}）", m.jiali) : ""))
     + (m.tribulation ? tr("  天劫：還有 {0} 道天雷！（真元護體；可以吃藥、運氣）\n", m.tribulation.left) : "")
     + (m.cultivator && C.realms.list()[(m.realm ?? 0) + 1] ? tr("  境界：{0}（下一境界{1}要最大真元 {2}）\n", tr(C.realms.list()[m.realm ?? 0].name), tr(C.realms.list()[(m.realm ?? 0) + 1].name), C.realms.list()[(m.realm ?? 0) + 1].need) : "")
+    + (m.army ? tr("  兵馬：{0} 人，士氣 {1}{2}\n", m.army.men, m.army.morale, m.battle ? tr("（正在攻打）") : "") : "")
     + tr("  你現在看起來{0}。", healthWord(m.qi))
     + (m.conditions && Object.keys(m.conditions).length ? tr("\n  狀況：{0}", Object.keys(m.conditions).map((id) => C.conditions.get(id)?.name ?? id).join("、")) : "")
     + (m.meal && C.meals.get(m.meal.id) ? tr("\n  飽食：{0}（還有約 {1} 分鐘）", C.meals.get(m.meal.id)!.name, Math.max(1, Math.round(m.meal.left * TICK_MS / 60000))) : ""), "box");
@@ -1143,6 +1144,9 @@ function mainChips(): Chip[] {
     }
   }
   if (m.busy) now.push({ label: tr("停止"), cls: "fight", onTap: () => run("halt") });
+  if (m.battle) now.push({ label: tr("撤兵"), cls: "fight", onTap: () => run("retreat") });
+  else if (m.army?.men && actives(m.quests).some((x) => { const q = C.quests.get(x.id); return !!q && "siege" in q.goal && !x.progress && q.goal.siege.room === game.world.placeAt(p.x, p.y)?.room; }))
+    now.push({ label: tr("攻城"), cls: "fight", onTap: () => run("siege") });
   for (const n of game.npcsAt(p.x, p.y)) now.push({ label: n.def.name, cls: "person", onTap: () => npcChips(n.def) });
   if (actives(m.quests).length) now.push({ label: actives(m.quests).some((x) => game.questReady(p, x)) ? tr("任務✓") : tr("任務"), onTap: () => { run("quest"); questChips(); } });
   else if (nextGuide()) now.push(cmd(tr("指引"), "guide"));
@@ -1197,6 +1201,7 @@ function martialChips(): void {
   if (gear.length || m.wield || m.wear) chips.push({ label: tr("裝備…"), onTap: gearChips });
   if (Object.values(m.enabled).some(Boolean)) chips.push({ label: tr("練功…"), onTap: practiceChips });
   if (m.cultivator && C.skills.find((sk) => !!sk.disguise && artLevel(m, sk.id) >= sk.disguise!)) chips.push({ label: tr("七十二變"), onTap: keep("transform") });
+  if (m.army?.men && !m.battle) chips.push({ label: tr("遣散兵馬"), onTap: keep("dismiss") });
   if (m.cultivator && C.realms.list()[(m.realm ?? 0) + 1]) chips.push({ label: tr("突破"), cls: m.maxNeili >= C.realms.list()[(m.realm ?? 0) + 1].need ? "primary" : undefined, onTap: keep("breakthrough") });
   if (Object.entries(m.skills).some(([id, s]) => s.lv > 0 && C.skills.get(id)?.basic && !C.skills.get(id)?.art)) chips.push({ label: tr("激發…"), onTap: enableChips });
   if (effLevel(m, "force") >= 1) {
@@ -1351,6 +1356,7 @@ function npcChips(n: NpcDef, group?: string): void {
   setChips([
     cmd(tr("看"), `look ${n.name}`),
     ...(n.ferry ? [{ label: tr(n.ferry.label ?? "坐船"), cls: "primary", onTap: () => { run(`ferry ${n.name}`); showMain(); } }] : []),
+    ...(n.recruit ? [{ label: tr("募兵 100"), onTap: keep(`recruit ${n.name} 100`) }, { label: tr("募滿"), onTap: keep(`recruit ${n.name}`) }] : []),
     ...quests,
     ...part("trade"),
     ...apprentice,

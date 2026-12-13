@@ -151,4 +151,6 @@ export const ITEMS: ItemDef[] = [
   { id: "guiyu", name: "鱖魚", places: null, price: 120, food: { qi: 70, jing: 20, meal: "full" }, catch: { weight: 2, level: 25 } },
   { id: "jinli", name: "金色鯉魚", places: null, price: 3000, catch: { weight: 0.3, level: 50 } },
   { id: "pojiaoxie", name: "破草鞋", places: null, price: 0, catch: { weight: 1, level: 0 } },
+  // 滄州 (world generation 33)
+  { id: "shishou", name: "石獸", places: null, price: 0 },
 ];

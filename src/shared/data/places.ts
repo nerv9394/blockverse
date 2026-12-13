@@ -1555,3 +1555,40 @@ PLACES.push({
     gz_shore: { name: "瓜洲鎮外", desc: "瓜洲鎮外的田野。" },
   },
 });
+
+// ---------- world generation 33: 滄州 (《閱微草堂筆記》: 河中石獸, 曹竹虛之縊鬼) ----------
+PLACES.push({
+  id: "cangzhou", name: "滄州", kind: "scene", since: 33,
+  origin: { x: -160, y: -20 }, spawn: { x: 0, y: 3 },
+  scatter: { minDist: 30, maxDist: 70 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "U~~~~~~",
+    "uKr~~~d",
+    "uu:~~dD",
+    "hS:...h",
+    "hH:...h",
+    "...:...",
+    "...:...",
+  ],
+  legend: {
+    "~": { tile: "water", room: "cz_river" }, U: { tile: "sand", room: "cz_up" }, u: { tile: "sand", room: "cz_upbank" },
+    K: { tile: "hall", room: "cz_temple" }, r: { tile: "sand", room: "cz_bank" }, d: { tile: "sand", room: "cz_downbank" },
+    D: { tile: "sand", room: "cz_down" }, ":": { tile: "road", room: "cz_road" }, ".": { tile: "grass", room: "cz_field" },
+    h: { tile: "house", room: "cz_wall" }, S: { tile: "hut", room: "cz_study" }, H: { tile: "hut", room: "cz_school" },
+  },
+  rooms: {
+    cz_river: { name: "河", desc: "滄州南的一條大河，河水渾黃，水底是鬆軟的流沙。" },
+    cz_up: { name: "上游河灘", desc: "河的上游，沙灘上的流沙被水沖出一個個坑窪，石頭都半埋在沙裡。",
+      finds: { item: "shishou", text: "你沿著上游的河灘一路找去，在一處水深的沙窩裡，竟摸到了一塊石頭——是那對石獸中的一隻！牠在河底，居然逆著水往上游滾了好幾里。" } },
+    cz_upbank: { name: "上游河岸", desc: "往上游去的河岸。" },
+    cz_temple: { name: "河干寺", desc: "河邊一座古寺，山門已經坍了一角。據說十多年前山門倒塌，兩隻石獸一起掉進了河裡。" },
+    cz_bank: { name: "寺前河岸", desc: "寺前的河岸，石獸就是從這裡掉下去的。" },
+    cz_downbank: { name: "下游河岸", desc: "往下游去的河岸。" },
+    cz_down: { name: "下游河灘", desc: "河的下游，寺裡的僧人曾划著小船、拖著鐵鈀，在這裡找了十幾里，什麼也沒找到。" },
+    cz_road: { name: "滄州大路", desc: "滄州城外的大路。" },
+    cz_field: { name: "滄州郊外", desc: "滄州郊外的田地。" },
+    cz_wall: { name: "院牆", desc: "宅子的院牆。" },
+    cz_study: { name: "書齋", desc: "一間空了很久的書齋，據說夜裡不乾淨，主人家誰也不敢住。" },
+    cz_school: { name: "設帳處", desc: "一位講學先生在這裡設帳教書，滿口道理。" },
+  },
+});

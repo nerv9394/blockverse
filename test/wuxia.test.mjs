@@ -2978,3 +2978,22 @@ test("everyday: 釣魚 by water with a rod (the art widens the catch); 懸賞 no
   for (let i = 0; i < 3; i++) g.apply({ type: "ask", player: "p", target: "捕頭", topic: "懸賞" });
   assert.equal(m.quests.list.length, 3);
 });
+
+test("滄州 (generation 33): the stone beast is found upstream, not downstream; laugh at the hanged ghost", () => {
+  const g = new Game("yuewei", 33);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const room = (id) => { const r = g.world.places.findRoom(id); p.x = r.x; p.y = r.y; };
+  to("hegansi"); g.apply({ type: "ask", player: "p", target: "老僧", topic: "石獸" });
+  to("laohebing"); assert.ok(g.apply({ type: "ask", player: "p", target: "老河兵", topic: "石獸" }).message.includes("上流"));
+  room("cz_down"); g.apply({ type: "search", player: "p" });
+  assert.equal(p.inventory.shishou ?? 0, 0, "not downstream");
+  room("cz_up"); g.apply({ type: "search", player: "p" });
+  assert.equal(p.inventory.shishou, 1);
+  to("hegansi"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  to("shuzhaizhu"); g.apply({ type: "ask", player: "p", target: "主人", topic: "鬼" });
+  while (!clockAt(g.time).night) g.time++;
+  room("cz_study"); g.apply({ type: "say", player: "p", text: "猶是髮，但稍亂；猶是舌，但稍長，亦何足畏" });
+  to("shuzhaizhu"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+});

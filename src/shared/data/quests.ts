@@ -1142,4 +1142,20 @@ export const QUESTS: QuestDef[] = [
     goal: { kill: { npc: "huahuai", count: 2 } },
     reward: { money: 2000, exp: 100 },
   },
+  // ---------- 滄州 (world generation 33; 《閱微草堂筆記》) ----------
+  {
+    id: "cz-shishou", name: "河中石獸", giver: "hegansi", askTopic: "石獸|山門",
+    intro: "老僧道：「施主若能找回一隻石獸，就送到寺裡來。」",
+    done: "老僧看著那隻石獸，半晌才嘆道：「原來在上游……天下之事，但知其一，不知其二者多矣，可據理臆斷歟？」",
+    goal: { bring: { item: "shishou", count: 1 } },
+    reward: { exp: 1_500, pot: 600 },
+  },
+  {
+    id: "cz-yigui", name: "亦何足畏", giver: "shuzhaizhu", askTopic: "鬼|書齋|鬧鬼",
+    intro: "主人把書齋的鑰匙交給你：「夜裡去住一宿。若是撐得住，我重重謝你。」",
+    done: "主人聽說那鬼自己走了，又驚又喜：「曹先生說得對：心中無鬼，鬼就沒法子。」",
+    goal: { secret: { room: "cz_study", night: true, words: ["何足畏", "何懼", "不怕", "有何可怕"], hint: "夜裡住進那間書齋，鬼來嚇你，你要不怕",
+      text: "那鬼披髮吐舌作吊死狀，你笑道：「猶是髮，但稍亂；猶是舌，但稍長，亦何足畏！」鬼又摘下頭來放在桌上，你又笑：「有首尚不足畏，況無首耶！」那鬼技窮，倏然而滅。" } },
+    reward: { exp: 1_000, pot: 400, money: 2_000, virtue: 5 },
+  },
 ];

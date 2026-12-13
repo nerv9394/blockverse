@@ -1592,3 +1592,31 @@ PLACES.push({
     cz_school: { name: "設帳處", desc: "一位講學先生在這裡設帳教書，滿口道理。" },
   },
 });
+
+// ---------- world generation 34: 南陽 宛市 (《列異傳》 / 《搜神記》 宋定伯捉鬼) ----------
+PLACES.push({
+  id: "wanshi", name: "宛市", kind: "scene", since: 34,
+  origin: { x: 0, y: -150 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 28, maxDist: 66 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "hhMhh",
+    "~~R~~",
+    "..:..",
+    "..N..",
+    "..:..",
+  ],
+  legend: {
+    h: { tile: "house", room: "ws_house" }, M: { tile: "lane", room: "ws_market" }, "~": { tile: "water", room: "ws_river" },
+    R: { tile: "pier", room: "ws_ford" }, ".": { tile: "grass", room: "ws_field" }, ":": { tile: "road", room: "ws_road" },
+    N: { tile: "road", room: "ws_night" },
+  },
+  rooms: {
+    ws_house: { name: "宛城民居", desc: "宛城的民居。" },
+    ws_market: { name: "宛市", desc: "南陽宛城的市集，天還沒亮，賣菜的、賣羊的已經擺開了攤子。" },
+    ws_river: { name: "河水", desc: "一條不深不淺的河。" },
+    ws_ford: { name: "渡水處", desc: "河上一處淺灘，可以涉水過去。" },
+    ws_field: { name: "南陽郊外", desc: "南陽郊外的田野。" },
+    ws_road: { name: "往宛市的路", desc: "通往宛市的大路。" },
+    ws_night: { name: "夜路", desc: "一段荒僻的夜路，月黑風高，四下無人。" },
+  },
+});

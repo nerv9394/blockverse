@@ -48,6 +48,7 @@ export const SKILLS: SkillDef[] = [
   { id: "craft", name: "基本工藝", aliases: ["工藝", "手藝"], art: true, dig: true },
   { id: "carpentry", name: "木工", basic: ["craft"], aliases: ["木匠", "木藝"], art: true },
   { id: "smithing", name: "鍛造", basic: ["craft"], aliases: ["打鐵", "鍛冶"], art: true },
+  { id: "pige", name: "皮革", basic: ["craft"], aliases: ["硝皮", "皮匠"], art: true },
   { id: "masonry", name: "石工", basic: ["craft"], aliases: ["石匠", "燒窯"], art: true },
   { id: "jiguan", name: "機關", basic: ["craft"], aliases: ["機關術", "陷阱", "奇門"], art: true },
   // 修士 crafts (劍仙篇): only once a spiritual root is found, each built on a mortal root

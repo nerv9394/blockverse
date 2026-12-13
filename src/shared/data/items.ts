@@ -153,4 +153,6 @@ export const ITEMS: ItemDef[] = [
   { id: "pojiaoxie", name: "破草鞋", places: null, price: 0, catch: { weight: 1, level: 0 } },
   // 滄州 (world generation 33)
   { id: "shishou", name: "石獸", places: null, price: 0 },
+  // 皮革 work
+  { id: "hupijia", name: "虎皮甲", places: null, price: 2500, armor: 9 },
 ];

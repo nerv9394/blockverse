@@ -2997,3 +2997,29 @@ test("滄州 (generation 33): the stone beast is found upstream, not downstream;
   room("cz_study"); g.apply({ type: "say", player: "p", text: "猶是髮，但稍亂；猶是舌，但稍長，亦何足畏" });
   to("shuzhaizhu"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
 });
+
+test("宛市 (generation 34): say you are a ghost too, then spit at the 宛市; hides into armour with 皮革", () => {
+  const g = new Game("dingbo", 34);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const room = (id) => { const r = g.world.places.findRoom(id); p.x = r.x; p.y = r.y; };
+  while (!clockAt(g.time).night) g.time++;
+  g.apply({ type: "tick", player: "p" });
+  to("yegui");
+  g.apply({ type: "ask", player: "p", target: "夜行人", topic: "誰" });
+  g.apply({ type: "say", player: "p", text: "我亦鬼" });
+  g.apply({ type: "report", player: "p" });
+  assert.ok(g.apply({ type: "ask", player: "p", target: "夜行人", topic: "怕" }).message.includes("唾"));
+  g.apply({ type: "ask", player: "p", target: "夜行人", topic: "宛市" });
+  room("ws_market"); g.apply({ type: "emote", player: "p", text: "往羊身上吐了一口唾沫" });
+  to("yegui");
+  const before = m.money;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(m.money - before, 1500);
+  // 皮革: four dog hides make a 皮甲
+  m.skills.craft = { lv: 30, pts: 0 }; m.skills.pige = { lv: 10, pts: 0 };
+  p.inventory.goupi = 4;
+  assert.equal(g.apply({ type: "craft", player: "p", recipe: "pijia-goupi" }).ok, true);
+  assert.equal(p.inventory.pijia, 1);
+});

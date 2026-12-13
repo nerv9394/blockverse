@@ -41,3 +41,8 @@ RECIPES.push(
   { id: "zhujidan", inputs: { lingzhi: 2, caoyao: 4 }, output: { item: "zhujidan", count: 1 }, skill: "alchemy", level: 10 },
   { id: "ningyuandan", inputs: { lingzhi: 5, zhuyu: 2 }, output: { item: "ningyuandan", count: 1 }, skill: "alchemy", level: 30 },
 );
+// 皮革 (景陽岡's 獵戶 teaches it): hides from the hunt into armour
+RECIPES.push(
+  { id: "pijia-goupi", inputs: { goupi: 4 }, output: { item: "pijia", count: 1 }, skill: "pige", level: 5 },
+  { id: "hupijia", inputs: { hupi: 1, goupi: 2 }, output: { item: "hupijia", count: 1 }, skill: "pige", level: 30 },
+);

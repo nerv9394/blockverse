@@ -4,6 +4,7 @@ import type { Attributes } from "./character.js";
 import type { QuestLog } from "./quests.js";
 
 import { t as tr } from "./i18n.js";
+import { C } from "./content.js";
 /** A pool like XKX's qi / eff_qi / max_qi: cur ≤ eff ≤ max. eff below max means injured. */
 export interface Pool { cur: number; eff: number; max: number }
 
@@ -33,6 +34,8 @@ export interface Martial {
   meal?: { id: string; left: number };
   /** Found a spiritual root (仙緣): a 修士 from now on (劍仙篇), able to learn 煉器, 陣法, 煉丹, 符籙. */
   cultivator?: boolean;
+  /** 修士 realm: index into C.realms (0 = 煉氣初期). */
+  realm?: number;
   /** Money carried and in the bank, in 文 (copper coins). */
   money: number;
   bank: number;
@@ -66,7 +69,9 @@ export const RANKS: [number, string][] = [
   [0, "不入流"], [1_000, "三流"], [8_000, "二流"], [50_000, "一流"], [300_000, "宗師"],
 ];
 
-export function rankOf(exp: number): string {
+export function rankOf(exp: number, m?: { cultivator?: boolean; realm?: number }): string {
+  // a 修士 goes by realm
+  if (m?.cultivator) { const r = C.realms.list()[m.realm ?? 0]; if (r) return tr(r.name); }
   let name = RANKS[0][1];
   for (const [min, n] of RANKS) if (exp >= min) name = n;
   return tr(name);

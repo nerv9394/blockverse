@@ -484,6 +484,8 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     }
     case "nick":
       return { kind: "action", action: { type: "nick", player, nick: rest } };
+    case "breakthrough":
+      return { kind: "action", action: { type: "breakthrough", player } };
     case "keep": case "unkeep": {
       const item = findItem(rest);
       return item ? { kind: "action", action: { type: "keep", player, item, on: verb === "keep" } } : { kind: "error", message: tr("保留什麼？") };

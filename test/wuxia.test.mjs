@@ -150,7 +150,7 @@ test("NPCs stand in their buildings, greet visitors and answer questions", () =>
   for (const d of ["n", "n", "n", "w"]) assert.equal(g.apply({ type: "move", player: "p", dir: d }).ok, true);
   const r = g.apply({ type: "move", player: "p", dir: "w" });
   assert.ok(r.events.some((e) => e.to === "p" && e.text.includes("客官")));
-  assert.deepEqual(g.npcsAt(p.x, p.y).map((n) => n.s.id).sort(), ["xiaoer", "zhanzhao"]);
+  assert.deepEqual(g.npcsAt(p.x, p.y).map((n) => n.s.id).sort(), ["xiaoer", "zhanzhao", "zuidaoren"]);
   const a = g.apply({ type: "ask", player: "p", target: "展昭", topic: "御貓" });
   assert.equal(a.ok, true);
   assert.ok(a.message.includes("戲言"));
@@ -1728,4 +1728,43 @@ test("天氣: drawn from seed and time (same everywhere), changes every three �
   const r = g.apply({ type: "move", player: "p", dir: "n" });
   const seen = (r.events ?? []).map((e) => e.text).join("\n");
   assert.ok(seen.includes("躲躲雨") || !(p.x === inn.x && p.y === inn.y), "shelter offered on coming in out of the rain");
+});
+
+test("劍仙篇: 醉道人 makes a 修士 of one born with 仙緣; realms climb by 突破 with 真元, 築基 needs its pill, 天劫 may fail", async () => {
+  const { C } = await import("../dist/shared/content.js");
+  const { rankOf } = await import("../dist/shared/martial.js");
+  const g = new Game("xian", 6);
+  const p = hero(g);
+  const m = p.martial;
+  m.exp = 5000;
+  const zd = g.npcs.get("zuidaoren");
+  p.x = zd.x; p.y = zd.y;
+  assert.equal(g.apply({ type: "breakthrough", player: "p" }).ok, false, "a mortal has no realm");
+  p.character.destiny = "pingfan";
+  assert.ok(!(g.apply({ type: "ask", player: "p", target: "醉道人", topic: "仙緣" }).message ?? "").includes("接了任務"), "no 仙緣, too little 江湖");
+  p.character.destiny = "xianyuan";
+  assert.ok(g.apply({ type: "ask", player: "p", target: "醉道人", topic: "仙緣" }).message.includes("醉道人的酒"));
+  p.inventory.shaojiu = 5;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(m.cultivator, true);
+  assert.equal(rankOf(m.exp, m), "煉氣初期");
+  // 煉氣 中期 by 真元
+  m.maxNeili = m.neili = 150;
+  const qiMax = m.qi.max;
+  assert.equal(g.apply({ type: "breakthrough", player: "p" }).ok, true);
+  assert.equal(rankOf(m.exp, m), "煉氣中期");
+  assert.ok(m.qi.max > qiMax, "a realm makes you stronger");
+  assert.equal(g.apply({ type: "breakthrough", player: "p" }).ok, false, "真元 spent: fill it again first");
+  // to 築基 a pill is needed
+  m.realm = 3; m.maxNeili = m.neili = 800;
+  assert.ok(g.apply({ type: "breakthrough", player: "p" }).message.includes("築基丹"));
+  p.inventory.zhujidan = 1;
+  assert.equal(g.apply({ type: "breakthrough", player: "p" }).ok, true);
+  assert.equal(rankOf(m.exp, m), "築基初期");
+  assert.equal(p.inventory.zhujidan, undefined, "the pill is taken");
+  // 煉丹 is now open to learn from him
+  m.skills.medicine = { lv: 50, pts: 0 }; m.skills.pharmacy = { lv: 40, pts: 0 };
+  m.jing.cur = m.jing.max = 2000; m.pot = 500;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "醉道人", skill: "alchemy", times: 1 }).ok, true);
+  assert.ok(C.realms.list().some((r) => r.tribulation), "天劫 from 元嬰 up");
 });

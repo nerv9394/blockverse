@@ -14,7 +14,7 @@ export interface QuestDef extends Rec {
     /** A 迷題: be in `room` (at night / wearing an item / wielding one / saying one of `words` there, where "A+B" needs both); `hint` is all the
      *  quest log says, `text` is what happens when it comes true. */
     | { secret: { room: string; hint: string; text: string; night?: boolean; wear?: string; wield?: string; carry?: string; words?: string[] } };
-  reward: { exp?: number; pot?: number; money?: number; item?: { id: string; count: number } };
+  reward: { exp?: number; pot?: number; money?: number; item?: { id: string; count: number }; cultivator?: boolean };
   /** May be taken again after it is done. */
   repeat?: boolean;
   /** Another quest that must be done first. */

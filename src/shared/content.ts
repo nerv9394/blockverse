@@ -7,6 +7,7 @@ import { MEALS, type MealDef } from "./data/meals.js";
 import { LOCALES } from "./data/locales.js";
 import { DESTINIES, type DestinyDef } from "./data/destinies.js";
 import { WEATHERS, type WeatherDef } from "./data/weathers.js";
+import { REALMS, type RealmDef } from "./data/realms.js";
 import type { LocaleDef } from "./i18n.js";
 import type { GenderDef, RaceDef } from "./character.js";
 import type { SkillDef } from "./skills.js";
@@ -133,6 +134,7 @@ export const C = {
   /** 天命 drawn at birth. */
   destinies: new Registry<DestinyDef>("destinies", DESTINIES),
   weathers: new Registry<WeatherDef>("weathers", WEATHERS),
+  realms: new Registry<RealmDef>("realms", REALMS),
 };
 
 /** Every reference between records that points at nothing (empty when the content is sound). */
@@ -160,6 +162,7 @@ export function checkContent(): string[] {
     if (r.skill) need(!!C.skills.get(r.skill)?.art, `recipe ${r.id}: 技藝 ${r.skill}`);
   }
   for (const n of C.npcs.list()) for (const id of [...(n.teaches ?? []), ...Object.keys(n.skills ?? {})]) need(C.skills.has(id), `npc ${n.id}: skill ${id}`);
+  for (const r of C.realms.list()) if (r.pill) need(C.items.has(r.pill), `realm ${r.id}: pill ${r.pill}`);
   for (const n of C.npcs.list()) if (n.teachAfter) {
     need(C.quests.has(n.teachAfter.quest), `npc ${n.id}: teachAfter quest ${n.teachAfter.quest}`);
     for (const id of n.teachAfter.skills) need(!!n.skills?.[id], `npc ${n.id}: teachAfter ${id} not known`);

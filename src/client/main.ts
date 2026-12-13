@@ -140,7 +140,7 @@ function updateStatus(): void {
   const m = p?.martial;
   const name = p?.character?.name;
   $("who").replaceChildren(document.createTextNode(name ?? "Blockverse"));
-  if (m) { const r = document.createElement("small"); r.textContent = rankOf(m.exp); $("who").append(r); }
+  if (m) { const r = document.createElement("small"); r.textContent = rankOf(m.exp, m); $("who").append(r); }
   // the 時辰, or how the link to a room stands (斷線 while a guest tries to rejoin)
   $("clock").textContent = rejoin && mode === "local" ? tr("斷線・重連中")
     : (mode !== "local" ? tr("連線中・") : "") + (game ? formatClock(game.time).replace(/^第\d+日 /, "") + (weatherAt(game.world.seed, game.time) ? `・${tr(weatherAt(game.world.seed, game.time)!.name)}` : "") : "");
@@ -150,6 +150,9 @@ function updateStatus(): void {
   setBar("barQi", m.qi.cur, m.qi.max);
   setBar("barShen", m.shen.cur, m.shen.max);
   setBar("barNeili", m.neili, m.maxNeili); // 打坐 can fill it past the top, up to twice
+  // a 修士's 內力 is 真元
+  const ne = document.querySelector(".stat.neili em");
+  if (ne) ne.textContent = m.cultivator ? tr("元") : tr("內");
 }
 
 const me = () => game.players.get(ME)!;
@@ -305,7 +308,7 @@ function fingerView(name: string): void {
   if (!o?.character || !o.martial) { out(tr("沒有這個玩家。"), "err"); return; }
   const m = o.martial;
   const master = m.master ? C.npcs.get(m.master) : undefined;
-  out(tr("{0}{1}　【{2}】{3}", o.nick ? `「${o.nick}」` : "", o.name, rankOf(m.exp), master ? tr("　{0}（師父：{1}）", master.master?.family ?? "", master.name) : "")
+  out(tr("{0}{1}　【{2}】{3}", o.nick ? `「${o.nick}」` : "", o.name, rankOf(m.exp, m), master ? tr("　{0}（師父：{1}）", master.master?.family ?? "", master.name) : "")
     + tr("{0}", o.clan ? tr("\n  幫派：{0}{1}", o.clan, game.clans.get(o.clan)?.leader === o.id ? tr("（幫主）") : "") : "")
     + tr("{0}{1}", o.praise?.length ? tr("\n  得到 {0} 人稱讚", o.praise.length) : "", o.character.desc ? `\n  ${o.character.desc}` : ""), "box");
 }
@@ -478,7 +481,7 @@ function score(): void {
     rows.push(`  ${tr(a[1])}：${String(c.attrs[a[0]]).padStart(2)}    ${tr(b[1])}：${String(c.attrs[b[0]]).padStart(2)}`);
   }
   const master = m.master ? C.npcs.get(m.master) : undefined;
-  out(tr("【{0}】{1}　{2}　{3}{4}\n{5}\n", rankOf(m.exp), c.name, race, gender, master ? tr("　{0}（師父：{1}）", master.master?.family ?? "", master.name) : "", rows.join("\n"))
+  out(tr("【{0}】{1}　{2}　{3}{4}\n{5}\n", rankOf(m.exp, m), c.name, race, gender, master ? tr("　{0}（師父：{1}）", master.master?.family ?? "", master.name) : "", rows.join("\n"))
     + (c.traits?.length ? tr("  特質：{0}\n", traitNames(c.traits)) : c.traits ? "" : tr("  特質：未決定（第一次 describe 時決定）\n"))
     + tr("  經驗：{0}　　潛能：{1}\n  身上：{2}　　錢莊：{3}", m.exp, m.pot, formatMoney(m.money), formatMoney(m.bank)), "box");
 }
@@ -518,7 +521,9 @@ function poolLine(label: string, p: Pool): string {
 function hp(): void {
   const m = me().martial!;
   out(tr("{0}\n{1}\n{2}\n", poolLine(tr("精"), m.jing), poolLine(tr("氣"), m.qi), poolLine(tr("神"), m.shen))
-    + tr("  內力：{0} / {1}{2}\n", String(m.neili).padStart(4), String(m.maxNeili).padStart(4), m.jiali ? tr("　（加力 {0}）", m.jiali) : "")
+    + (m.cultivator ? tr("  真元：{0} / {1}{2}\n", String(m.neili).padStart(4), String(m.maxNeili).padStart(4), m.jiali ? tr("　（加力 {0}）", m.jiali) : "")
+      : tr("  內力：{0} / {1}{2}\n", String(m.neili).padStart(4), String(m.maxNeili).padStart(4), m.jiali ? tr("　（加力 {0}）", m.jiali) : ""))
+    + (m.cultivator && C.realms.list()[(m.realm ?? 0) + 1] ? tr("  境界：{0}（下一境界{1}要最大真元 {2}）\n", tr(C.realms.list()[m.realm ?? 0].name), tr(C.realms.list()[(m.realm ?? 0) + 1].name), C.realms.list()[(m.realm ?? 0) + 1].need) : "")
     + tr("  你現在看起來{0}。", healthWord(m.qi))
     + (m.conditions && Object.keys(m.conditions).length ? tr("\n  狀況：{0}", Object.keys(m.conditions).map((id) => C.conditions.get(id)?.name ?? id).join("、")) : "")
     + (m.meal && C.meals.get(m.meal.id) ? tr("\n  飽食：{0}（還有約 {1} 分鐘）", C.meals.get(m.meal.id)!.name, Math.max(1, Math.round(m.meal.left * TICK_MS / 60000))) : ""), "box");
@@ -1164,6 +1169,7 @@ function martialChips(): void {
   const gear = Object.keys(me().inventory).filter((id) => me().inventory[id] > 0 && (C.items.get(id)?.weapon || C.items.get(id)?.armor));
   if (gear.length || m.wield || m.wear) chips.push({ label: tr("裝備…"), onTap: gearChips });
   if (Object.values(m.enabled).some(Boolean)) chips.push({ label: tr("練功…"), onTap: practiceChips });
+  if (m.cultivator && C.realms.list()[(m.realm ?? 0) + 1]) chips.push({ label: tr("突破"), cls: m.maxNeili >= C.realms.list()[(m.realm ?? 0) + 1].need ? "primary" : undefined, onTap: keep("breakthrough") });
   if (Object.entries(m.skills).some(([id, s]) => s.lv > 0 && C.skills.get(id)?.basic && !C.skills.get(id)?.art)) chips.push({ label: tr("激發…"), onTap: enableChips });
   if (effLevel(m, "force") >= 1) {
     chips.push({ label: tr("打坐"), onTap: keep(`dazuo ${Math.max(10, Math.floor(m.qi.cur * 0.6))}`) });

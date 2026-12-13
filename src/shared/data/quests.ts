@@ -177,6 +177,21 @@ export const QUESTS: QuestDef[] = [
       text: "你解下腰帶，換一條繩子綁好，在橘樹上叩了三下。湖面忽然分開，一個武夫從水裡走出來，向你行禮：「貴客從哪裡來？」你說要見龍君，他引你看了家書，大驚失色，捧著信沉入湖中。\n過了好一會兒，湖底傳來一陣哭聲，接著雷聲隆隆，一道紅光往西北飛去……武夫再出來時，躬身說道：「龍君說，請恩公回去告訴公主，一切都辦妥了。」" } },
     reward: { exp: 400, pot: 250, item: { id: "kaishuixi", count: 1 } },
   },
+  // 劍仙篇: becoming a 修士. Those born with 仙緣 are found early; anyone may get there with enough 江湖 behind them.
+  {
+    id: "zui-xianyuan", name: "醉道人的酒", giver: "zuidaoren", askTopic: "仙緣|修道|求仙|峨眉|成仙", destiny: ["xianyuan"], minExp: 3000,
+    intro: "醉道人忽然坐直了身子，盯著你看了半天，喃喃道：「怪了，怪了……你身上有一點仙緣。這樣吧，你替我打五壺燒酒來，我喝得高興，就點化你。」",
+    done: "醉道人一口氣喝了三壺，拍拍你的頭頂。你只覺得一股清涼之氣從頭頂直貫腳底，好像有什麼東西被打開了。「從今天起，你打坐練的就是真元了。真元夠了，就試試突破。」",
+    goal: { bring: { item: "shaojiu", count: 5 } },
+    reward: { exp: 500, cultivator: true },
+  },
+  {
+    id: "zui-qiudao", name: "求道", giver: "zuidaoren", askTopic: "仙緣|修道|求仙|峨眉|成仙", minExp: 50000,
+    intro: "醉道人放下葫蘆，正色道：「你在江湖上闖蕩多年，也算有點根基了。修道要先固本：你去找三棵靈芝來，我替你打通關竅。」",
+    done: "醉道人把靈芝捏碎，運起真氣按在你背心。一股熱流在你周身轉了幾圈，衝開了一道道關竅。「凡人修道，比有仙緣的人難十倍，你好自為之。」",
+    goal: { bring: { item: "lingzhi", count: 3 } },
+    reward: { exp: 1000, cultivator: true },
+  },
   {
     id: "destiny-smith", name: "鐵匠的傳人", giver: "zhangtiejiang", destiny: ["jiangxin"], needs: "smith-iron",
     intro: "「你這雙手，是打鐵的料！我年紀大了，想找個傳人。給我帶五塊鐵來，我把壓箱底的手藝教給你。」",

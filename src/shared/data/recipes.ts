@@ -22,3 +22,8 @@ RECIPES.push(
   { id: "jiedu",   inputs: { caoyao: 4 },          output: { item: "jiedu",   count: 1 }, skill: "pharmacy", level: 8 },
   { id: "jiazi",   inputs: { iron: 1, planks: 1 }, output: { item: "jiazi",   count: 1 }, skill: "jiguan", level: 3 },
 );
+// 煉丹 (修士 only): the pills that open 築基 and 金丹
+RECIPES.push(
+  { id: "zhujidan", inputs: { lingzhi: 2, caoyao: 4 }, output: { item: "zhujidan", count: 1 }, skill: "alchemy", level: 10 },
+  { id: "ningyuandan", inputs: { lingzhi: 5, zhuyu: 2 }, output: { item: "ningyuandan", count: 1 }, skill: "alchemy", level: 30 },
+);

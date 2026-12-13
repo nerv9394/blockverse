@@ -45,6 +45,9 @@ export const ITEMS: ItemDef[] = [
   // stories
   { id: "yutianyu", name: "于闐玉", places: null, price: 800, armor: 1 },
   { id: "yaopai",   name: "腰牌",   places: null, price: 10 },
+  // 修士 (劍仙篇): pills for 突破, made with 煉丹
+  { id: "zhujidan", name: "築基丹", places: null, price: 5000 },
+  { id: "ningyuandan", name: "凝元丹", places: null, price: 20000 },
   { id: "jiashu",   name: "家書",   places: null, price: 0 },
   // 《柳毅傳》: 洞庭君's gift; worn, the water parts before you
   { id: "kaishuixi", name: "開水犀", places: null, price: 3000, armor: 2, wading: true },

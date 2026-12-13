@@ -27,6 +27,13 @@ Reply to the owner in Cantonese (Traditional Chinese).
     breakthrough (閉關, pills, and from 元嬰 up a 天劫 fight).
 - 內力 (wuxia) becomes 真元 once cultivating; 精/氣/神 stay throughout. Martial skills keep working after the
   switch, so a strong 武者 background still matters.
+- Built (2026-12-13): realms are records (`C.realms`, data/realms.ts: `need` 最大真元, `pill`, `tribulation`, `bonus` to
+  精氣神 max); `Martial.realm` indexes them; `breakthrough` (突破, rules/xian.ts) climbs one step when 真元 is full and
+  deep enough, eating the pill (築基丹 for 築基, 凝元丹 for 金丹; made with 煉丹), and from 元嬰 up a 天劫 that may fail
+  (`TRIBULATION_BASE` + 神 max/50, keeps `TRIBULATION_KEEP`% 最大真元). `rankOf(exp, m)` names the realm for a 修士;
+  the 內 bar becomes 元, hp shows 真元 and the next realm, 武功… has 突破. A quest reward `cultivator: true` makes a
+  修士: 醉道人 (峨眉, 《蜀山劍俠傳》; at the 客店; teaches 煉丹 符籙 陣法 煉器 to 修士) gives 醉道人的酒 to those born
+  with 仙緣 (3000 exp) and 求道 to anyone (50000 exp), both behind ~仙緣; 說書先生 ~劍仙 points to him.
 
 ## Direction (decided)
 - Rewrite in TypeScript ("route A"). Do NOT copy code or text from 侠客行 / XKX libs or any MUD without
@@ -178,7 +185,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   next step (or the active quest) with where the giver is, and a 指引 chip until done. `Character.destiny` from
   `drawDestiny(roll, name)` over `C.destinies` (weights; data/destinies.ts: 平凡 俠骨 仙緣 匠心 醫者 商賈 浪子), hidden
   (owner 2026-12-11: never named to the player); its `hints` come unnamed in `guide` after the chain; reactions with `destiny` (once) let people notice it; quests with
-  `destiny` are offered only to those born with it. 仙緣 is only flavour until 劍仙篇 decides how it becomes `cultivator`.
+  `destiny` are offered only to those born with it. 仙緣 opens 醉道人's early way to become a 修士 (see Progression).
 - 神 has uses (owner asked 2026-12-11 "吐納沒用？"): a 絕招 costs `PERFORM_SHEN` 神 besides 內力; blows with 加力 wear 神 down
   and at 0 the target is 心神失守 (stunned a moment, 神 back to a tenth); `stunFor` shortens every stun by one tick per
   `SHEN_STEADY` of 神 max. 吐納 raises 神 max.
@@ -189,7 +196,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   spot is still bare dirt with nobody on it), so iron and wood never run out near town (owner 2026-12-11).
 - All content is records in registries (owner's wish, 2026-12-10: every kind of data handled the same way,
   addable and removable, nothing hard-coded). `content.ts` holds `C` = { tiles, items, recipes, races, genders,
-  skills, npcs, topics, places, roomtexts, shichen, verbs, quests, reactions, socials, traits, conditions, liquids, meals, locales, destinies, weathers }, each a `Registry` (`registry.ts`: add / remove / get / list / find), filled from
+  skills, npcs, topics, places, roomtexts, shichen, verbs, quests, reactions, socials, traits, conditions, liquids, meals, locales, destinies, weathers, realms }, each a `Registry` (`registry.ts`: add / remove / get / list / find), filled from
   `src/shared/data/*.ts` (plain records). Rules read record fields and never name a record id in code (look a
   thing up by a field, e.g. the basic skill whose `weapon` matches). `checkContent()` lists broken references
   and must stay empty (tested). A world records what it needs from content in its save (e.g. NPC states), and a

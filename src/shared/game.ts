@@ -837,7 +837,7 @@ export class Game {
         if ("secret" in g && log.active.progress < 1) return { ok: false, message: say(giver.def, tr("「事情還沒辦成。」")) };
         if ("visit" in g && log.active.progress < 1) return { ok: false, message: say(giver.def, tr("「你還沒去過{0}！」", g.visit.name)) };
         if ("bring" in g) {
-          if ((p.inventory[g.bring.item] ?? 0) < g.bring.count) return { ok: false, message: say(giver.def, tr("「我要{0}件{1}，你帶夠未？」", g.bring.count, C.items.get(g.bring.item)?.name ?? g.bring.item)) };
+          if ((p.inventory[g.bring.item] ?? 0) < g.bring.count) return { ok: false, message: say(giver.def, tr("「我要{0}件{1}，你帶夠了沒？」", g.bring.count, C.items.get(g.bring.item)?.name ?? g.bring.item)) };
           take(p, g.bring.item, g.bring.count);
         }
         const mm = m!;

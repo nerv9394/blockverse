@@ -266,7 +266,8 @@ the game): before any 拜師, 武功… only says masters exist and to ask 王�
 the chip that ran the line. Every submenu puts ‹ 返回 first; when chips overflow three rows the last row fades (`chipsMore`) to show
 there is more to scroll. A person's menu with more than 10 chips folds into 買賣… / 學藝… / 問話… (`npcChips(n, group)`,
 the group stays open while you tap in it); 去… lists gates last. A line that is not a command (a riddle's answer, 叩樹三下) offers
-說出來 / 做出來 chips (say / emote it); counts like 三下 repeat only real commands, never say or emote. The ▾ button tucks the
+說出來 / 做出來 chips (say / emote it); a person's 問話 ends with 問別的… (opens the typing bar with 問<name>, for words
+heard elsewhere); 任務 lists 江湖奇遇 done and how many more this world holds (never which); counts like 三下 repeat only real commands, never say or emote. The ▾ button tucks the
 typing bar away (`blockverse.typing`), giving the map 7 rows of bigger squares; a ⌨ 打字 chip brings it back.
 說明 is paged (`data/help.ts`, HELP_TOPICS: 入門 角色 武功 戰鬥 物品 買賣 任務 技藝 聊天 幫派 建造 多人 設定): `help` lists pages
 as chips, `help <頁>` shows one. 44px touch targets, 16px inputs. UI and game text in Traditional Chinese, Taiwan written style (台灣書面語; owner's wish

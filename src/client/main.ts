@@ -252,10 +252,16 @@ function inventory(): void {
 function questView(): void {
   const log = me().martial!.quests;
   const q = log?.active ? C.quests.get(log.active.id) : undefined;
-  const done = Object.entries(log?.done ?? {}).map(([id, n]) => `${C.quests.get(id)?.name ?? id}${n > 1 ? ` ×${n}` : ""}`);
+  const isStory = (id: string) => !!C.quests.get(id)?.askTopic;
+  const done = Object.entries(log?.done ?? {}).filter(([id]) => !isStory(id)).map(([id, n]) => `${C.quests.get(id)?.name ?? id}${n > 1 ? ` ×${n}` : ""}`);
+  const stories = Object.keys(log?.done ?? {}).filter(isStory).map((id) => C.quests.get(id)!.name);
+  // stories in this world (their teller lives here): how many are left to find, never which
+  const here = C.quests.filter((x) => !!x.askTopic && game.npcs.has(x.giver)).length;
   out((q ? tr("手上任務：「{0}」（{1}）\n  {2}", q.name, C.npcs.get(q.giver)?.name ?? "", game.goalOf(q, log!.active!.progress))
     : tr("你手上沒有任務。找人問問「任務」，例如：問王教頭任務。"))
-    + (done.length ? tr("\n做過：{0}", done.join("、")) : ""), "box");
+    + (done.length ? tr("\n做過：{0}", done.join("、")) : "")
+    + (stories.length ? tr("\n江湖奇遇：{0}", stories.join("、")) : "")
+    + (here > stories.length ? tr("\n（這個江湖還有 {0} 段奇遇，藏在人們的話裡。）", here - stories.length) : ""), "box");
 }
 
 function identify(id: string): void {
@@ -274,8 +280,10 @@ function identify(id: string): void {
   }
   if (it.book) lines.push(tr("  書：讀了可以把{0}練到 {1} 級（讀書識字要 {2} 級）", C.skills.get(it.book.skill)?.name, it.book.max, it.book.literate));
   if (it.container) lines.push(tr("  可以裝 {0} 件東西", it.container));
-  if (it.liquid) lines.push(tr("  可以裝 {0} 啖水或者酒", it.liquid));
+  if (it.liquid) lines.push(tr("  可以裝 {0} 口水或者酒", it.liquid));
   if (it.key) lines.push(tr("  可以開鎖和鎖門"));
+  if (it.wading) lines.push(tr("  戴在身上，水會向兩邊分開，可以在水上走"));
+  if (it.steady) lines.push(tr("  佩在身上，不會迷路（喝醉了也不會走錯）"));
   if (it.places) lines.push(tr("  可以放在地上建造（{0}）", C.tiles.get(it.places)?.name ?? it.places));
   lines.push(tr("  價值：{0}", it.price ? formatMoney(it.price) : tr("不值錢")));
   out(lines.join("\n"), "box");
@@ -1296,6 +1304,8 @@ function npcChips(n: NpcDef, group?: string): void {
     else if (!active) quests.push({ label: tr("接任務"), onTap: keep(`quest ${n.name}`) });
   }
   const asks: Chip[] = npcTopics(n).map((t) => ({ label: tr("問{0}", t), onTap: keep(`ask ${n.name} about ${t}`) }));
+  // anything else you heard of: type it after the name
+  if (!n.beast) asks.push({ label: tr("問別的…"), onTap: () => { if (!typingOn) setTyping(true); cmdEl.value = tr("問{0}", n.name); cmdEl.focus(); } });
   const apprentice = teach.filter((c) => c.cls === "primary");
   const lessons = teach.filter((c) => c.cls !== "primary");
   const groups: Record<string, { label: string; list: Chip[] }> = {

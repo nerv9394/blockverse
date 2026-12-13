@@ -135,6 +135,9 @@ export const SKILLS: SkillDef[] = [
     ],
     parry: ["$n$w輕輕一撥，這招便像撞進了棉花裡。"],
   },
+  // 《西遊記》 須菩提祖師 (taught after 求道): 筋斗雲 and 七十二變, 修士 arts
+  { id: "jindouyun", name: "筋斗雲", aliases: ["筋斗", "雲"], art: true, cultivator: true, fly: 10 },
+  { id: "qishierbian", name: "七十二變", aliases: ["變化", "七十二般變化"], art: true, cultivator: true, disguise: 10 },
   // 左慈 《遁甲天書》 (修士 only)
   { id: "dunjiashu", name: "遁甲術", basic: ["dodge"], cultivator: true, aliases: ["遁甲"],
     dodge: ["$n身子一晃，化作一陣青煙，在三步外又現了出來。", "$n往地上一縮，竟從$N腳下鑽了過去。", "$n口中念念有詞，忽然變成一隻白鳩飛開了。"] },

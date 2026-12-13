@@ -272,6 +272,15 @@ export const QUESTS: QuestDef[] = [
     goal: { bring: { item: "hupi", count: 1 } },
     reward: { exp: 800, item: { id: "dinghaizhu", count: 1 } },
   },
+  // 《西遊記》 花果山: jump through the 水簾 and the monkeys make you king
+  {
+    id: "hg-shuilian", name: "水簾洞", giver: "laohou", askTopic: "大王|王",
+    intro: "群猴都看著你，等你往瀑布裡跳。",
+    done: "群猴一個個序齒排班，朝上禮拜，都稱「千歲大王」。牠們捧出一罈自釀的猴兒酒來孝敬你。",
+    goal: { secret: { room: "hg_pool", words: ["跳"], moveTo: "hg_cave", hint: "瞑目蹲身，往瀑布裡一跳",
+      text: "你瞑目蹲身，將身一縱，徑跳入瀑布泉中，睜眼抬頭觀看，那裡邊卻無水無波，明明朗朗的一架橋梁，橋那邊是一座石洞。石碣上寫著：「花果山福地，水簾洞洞天。」" } },
+    reward: { exp: 500, pot: 200, item: { id: "houerjiu", count: 3 } },
+  },
   // 《封神演義》 渭水: what the straight hook fishes for (「不為錦鱗設，只釣王與侯」)
   {
     id: "jiang-wanghou", name: "願者上鉤", giver: "jiangziya", askTopic: "釣什麼|釣的是什麼|不是魚",

@@ -124,6 +124,8 @@ export type Action =
   | { type: "breakthrough"; player: string }
   | { type: "use"; player: string; item: string }
   | { type: "ferry"; player: string; target: string }
+  | { type: "fly"; player: string; room: string }
+  | { type: "transform"; player: string }
   | { type: "keep"; player: string; item: string; on: boolean }
   | { type: "abandon"; player: string; skill: string; confirm?: string }
   | { type: "praise"; player: string; target: string };
@@ -1237,6 +1239,7 @@ export class Game {
       delete act.waited;
     }
     log!.active!.progress = 1;
+    if (g.moveTo) { const to = this.world.places.findRoom(g.moveTo); if (to) { p.x = to.x; p.y = to.y; } }
     this.emit({ to: p.id, text: `${g.text}\n${tr("（任務「{0}」：辦成了，可以回去交差了）", q.name)}` });
   }
 

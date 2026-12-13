@@ -863,6 +863,41 @@ export const NPCS: NpcDef[] = [
       accept: "太乙真人扶起你：「好，好。從今天起，你就是闡教門人了。順天應人，莫要學那申公豹。」",
     },
   },
+  // ---------- 花果山 (world generation 16; 《西遊記》 第一回) ----------
+  {
+    id: "laohou", name: "老猴", ids: ["lao hou", "laohou", "monkey"], gender: "male", tags: ["野獸"],
+    desc: "一隻白毛老猴，蹲在澗邊石頭上，瞇著眼睛看著那道瀑布。",
+    home: { room: "hg_pool" },
+    greet: "老猴吱吱叫了兩聲，指了指瀑布。",
+    chat: ["群猴圍著瀑布，誰也不敢往裡跳。", "老猴拍著手叫：「誰敢進去？誰敢進去？」"],
+    ask: {
+      "瀑布|水簾|源頭": "老猴吱吱地說：「哪一個有本事的，鑽進去尋個源頭出來，不傷身體者，我等即拜他為王！」",
+      "~大王|王": "老猴看著你，眼睛一亮：「你敢跳？跳進去，再跳出來，我們就拜你做大王！」",
+    },
+    skills: { dodge: 80, unarmed: 40 }, exp: 3_000,
+  },
+  {
+    id: "xiaohou", name: "小猴", ids: ["xiao hou", "xiaohou"], gender: "male", tags: ["野獸"],
+    desc: "一隻跟著跳進洞來的小猴子，在石凳上翻跟頭。",
+    home: { room: "hg_cave" },
+    greet: "小猴吱吱叫著，拉你往洞口去。",
+    chat: ["小猴在石床上翻了個跟頭。"],
+    ask: {},
+    ferry: { to: "hg_pool", label: "跳出瀑布", text: "你閉上眼睛，又一縱身跳出了瀑布，渾身一點也沒有濕。" },
+    skills: { dodge: 60 }, exp: 500,
+  },
+  {
+    id: "tongbei", name: "通背猿猴", ids: ["tongbei yuanhou", "tongbei"], gender: "male", tags: ["野獸"],
+    desc: "一隻通背猿猴，雙臂長過膝蓋，神情老成，好像見過許多世面。",
+    home: { room: "hg_glade" },
+    greet: "通背猿猴作了個揖：「客人從哪裡來？」",
+    chat: ["通背猿猴嘆道：「今日雖不歸人王法律，不懼禽獸威服，將來年老血衰，暗中有閻王老子管著……」"],
+    ask: {
+      "閻王|生死|長生": "通背猿猴道：「五蟲之內，惟有三等名色，不伏閻王老子所管：乃是佛與仙與神聖三者，躲過輪迴，不生不滅，與天地山川齊壽。」",
+      "~神仙|仙|哪裡": "「他們在閻浮世界之中，古洞仙山之內。聽說西牛賀洲有座靈臺方寸山，山中有位神仙，你去尋訪尋訪。」",
+    },
+    skills: { dodge: 120, unarmed: 80, parry: 60 }, exp: 20_000,
+  },
   // ---------- 陳塘關 (world generation 15; 《封神演義》) ----------
   {
     id: "nezha", name: "哪吒", ids: ["ne zha", "nezha"], gender: "male", tags: ["修士"],
@@ -939,7 +974,7 @@ export const NPCS: NpcDef[] = [
     greet: "截教道童眨眨眼：「要去金鰲島麼？我駕雲帶你過去。」",
     chat: ["截教道童望著海上，等著來往的同門。"],
     ask: { "截教|金鰲島": "「金鰲島上有碧遊宮，是我們通天教主講道的地方。截教有教無類，人也好，獸也好，誰都能來。」" },
-    ferry: { to: "ja_beach", text: "截教道童拉著你的手，腳下生起一朵白雲，飄飄蕩蕩地飛過東海，落在金鰲島的沙灘上。" },
+    ferry: { to: "ja_beach", label: "駕雲過海", text: "截教道童拉著你的手，腳下生起一朵白雲，飄飄蕩蕩地飛過東海，落在金鰲島的沙灘上。" },
     skills: { dodge: 80, unarmed: 40 }, exp: 50_000,
   },
   {
@@ -949,7 +984,7 @@ export const NPCS: NpcDef[] = [
     greet: "金鰲童子慢吞吞地說：「要……回岸上去麼？」",
     chat: ["金鰲童子縮著脖子打了個盹。"],
     ask: {},
-    ferry: { to: "ja_cliff", text: "金鰲童子馱著你游過東海，雖然慢，卻穩穩當當地把你送回了望鰲崖下。" },
+    ferry: { to: "ja_cliff", label: "回岸", text: "金鰲童子馱著你游過東海，雖然慢，卻穩穩當當地把你送回了望鰲崖下。" },
     skills: { dodge: 60, parry: 120 }, exp: 60_000,
   },
   {
@@ -1212,9 +1247,11 @@ export const NPCS: NpcDef[] = [
       "靜|靜字門": "「靜字門中，乃是休糧守穀，清靜無為，參禪打坐，戒語持齋。」你問能不能長生，祖師道：「也似窯頭土坯。」",
       "動|動字門": "「動字門中，乃是有為有作，採陰補陽，攀弓踏弩，摩臍過氣，用方炮製。」你問能不能長生，祖師道：「此欲長生，亦如水中撈月。」",
       "~長生|長生不老|道": "祖師聽了，咄的一聲跳下高臺。",
+      "筋斗雲|七十二變|變化": "「此乃天罡數七十二般變化、觔斗雲一縱十萬八千里，須是修道之人，又得了我的真傳，方能學得。」",
     },
-    skills: { force: 300, dodge: 300, parry: 250, unarmed: 200, literate: 300, talisman: 200, alchemy: 200, formation: 200 },
+    skills: { force: 300, dodge: 300, parry: 250, unarmed: 200, literate: 300, talisman: 200, alchemy: 200, formation: 200, jindouyun: 300, qishierbian: 300 },
     teaches: ["alchemy", "talisman", "formation"],
+    teachAfter: { quest: "puti-qiudao", skills: ["jindouyun", "qishierbian"] },
     attrs: { wis: 30, spi: 30 },
     exp: 50_000_000,
   },

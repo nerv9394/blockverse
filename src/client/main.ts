@@ -9,6 +9,7 @@ import { formatMoney, healthWord, rankOf, type Martial, type Pool } from "../sha
 import { TICK_MS, formatClock, skyLine, weatherAt, weatherLine } from "../shared/time.js";
 import { npcLabel, npcTopics, teachesAfter, type NpcDef } from "../shared/npcs.js";
 import { artLevel, basicSkills, isBasic, pointsFor, skillName } from "../shared/skills.js";
+import { FLY_NEILI } from "../shared/rules/xian.js";
 import { effLevel } from "../shared/martial.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
 import { hostRoom, joinRoom, newRoomCode, peerAvailable } from "./net.js";
@@ -421,6 +422,11 @@ function goChips(place?: string): void {
   const others = new Map<string, (typeof marks)[number]>();
   for (const l of marks) if (l.place !== here && !others.has(l.place)) others.set(l.place, l);
   for (const l of others.values()) chips.push({ label: `${tr(l.place)}…`, onTap: () => goChips(l.place) });
+  // 筋斗雲: fly to any spot known, instead of walking
+  const flier = p.martial?.cultivator && C.skills.find((sk) => !!sk.fly && artLevel(p.martial!, sk.id) >= sk.fly!);
+  if (flier && p.martial!.neili >= FLY_NEILI) {
+    for (const l of marks.filter((x) => x.place === here)) chips.push({ label: tr("☁ {0}", tr(l.name)), onTap: () => { run(`fly ${l.room}`); showMain(); } });
+  }
   setChips([...chips, back]);
 }
 function guideView(): void {
@@ -1176,6 +1182,7 @@ function martialChips(): void {
   const gear = Object.keys(me().inventory).filter((id) => me().inventory[id] > 0 && (C.items.get(id)?.weapon || C.items.get(id)?.armor));
   if (gear.length || m.wield || m.wear) chips.push({ label: tr("裝備…"), onTap: gearChips });
   if (Object.values(m.enabled).some(Boolean)) chips.push({ label: tr("練功…"), onTap: practiceChips });
+  if (m.cultivator && C.skills.find((sk) => !!sk.disguise && artLevel(m, sk.id) >= sk.disguise!)) chips.push({ label: tr("七十二變"), onTap: keep("transform") });
   if (m.cultivator && C.realms.list()[(m.realm ?? 0) + 1]) chips.push({ label: tr("突破"), cls: m.maxNeili >= C.realms.list()[(m.realm ?? 0) + 1].need ? "primary" : undefined, onTap: keep("breakthrough") });
   if (Object.entries(m.skills).some(([id, s]) => s.lv > 0 && C.skills.get(id)?.basic && !C.skills.get(id)?.art)) chips.push({ label: tr("激發…"), onTap: enableChips });
   if (effLevel(m, "force") >= 1) {
@@ -1331,7 +1338,7 @@ function npcChips(n: NpcDef, group?: string): void {
   const part = (id: string): Chip[] => !fold || groups[id].list.length <= 2 ? groups[id].list : [{ label: groups[id].label, onTap: () => npcChips(n, id) }];
   setChips([
     cmd(tr("看"), `look ${n.name}`),
-    ...(n.ferry ? [{ label: tr("坐船"), cls: "primary", onTap: () => { run(`ferry ${n.name}`); showMain(); } }] : []),
+    ...(n.ferry ? [{ label: tr(n.ferry.label ?? "坐船"), cls: "primary", onTap: () => { run(`ferry ${n.name}`); showMain(); } }] : []),
     ...quests,
     ...part("trade"),
     ...apprentice,

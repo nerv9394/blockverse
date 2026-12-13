@@ -220,7 +220,12 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   hook, ~釣什麼 → say 王 and 侯 (「只釣王與侯」) → 打神鞭. 陳塘關: 哪吒 (九灣河, 混天綾), 李靖 (總兵府, 震天箭); the 荷塘 hides
   蓮花 for 太乙真人's ~蓮花 (蓮花化身, 修士) → 混天綾. 許都 (《三國演義》 第六十八回): 曹操's feast, 左慈 ~柑子 / ~天書, a 挑夫
   sells 柑子 → peel one (剝) at the feast carrying it: 曹操's are empty → 擲杯戲曹操 makes a 修士 and opens 遁甲術 (修士 dodge).
-- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 西遊 (七十二變, 筋斗雲, 花果山), 封神 (more 法寶) 闡教 / 截教 sects and 法寶, 西遊 七十二變 and 筋斗雲;
+- Done (world generation 16): 花果山 (《西遊記》 第一回): the monkeys at the 澗水源頭 promise to crown whoever dares the falls;
+  老猴 ~大王 → say/emote 跳 there (`secret.moveTo`: you land in 水簾洞, 「花果山福地，水簾洞洞天」); 小猴 (`ferry.label`
+  跳出瀑布) takes you back → 猴兒酒. 通背猿猴 tells of 佛、仙、神聖 and points to 方寸山. After 求道 須菩提 teaches 筋斗雲
+  (`SkillDef.fly`: `fly` to any named spot for `FLY_NEILI` 真元; 去… shows ☁ chips) and 七十二變 (`SkillDef.disguise`:
+  `transform` hides you from beasts `TRANSFORM_TICKS`; chip in 武功…).
+- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 西遊 (高老莊, 火焰山 芭蕉扇), 封神 (more 法寶) 闡教 / 截教 sects and 法寶, 西遊 七十二變 and 筋斗雲;
   later the 外傳.
 
 ## Architecture rules
@@ -261,7 +266,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `PlaceLayout` (seed + gen): fixed places, then scattered ones (no overlaps), then a road (ROAD_STYLE: 官道,
   bridges over water) from the starting town's nearest gate to each scattered place's `entrance`. Use
   `world.placeAt` / `world.places.findRoom|findTile|spawnSpot|respawnSpot|gateSpot`. 青石鎮 has gen-2 and gen-3
-  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都. Balance rule: race bonuses sum to the same
+  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山. Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.

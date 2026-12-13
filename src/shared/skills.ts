@@ -63,6 +63,10 @@ export interface SkillDef {
   /** An art that lets you swim: with at least this level (artLevel) water tiles (`TileDef.wade`) can be crossed, each
    *  step costing `SWIM_QI` 氣 and training it. */
   swim?: number;
+  /** 筋斗雲: from this artLevel, `fly` takes you to any named spot of a place for `FLY_NEILI` 真元. */
+  fly?: number;
+  /** 七十二變: from this artLevel, `transform` (變) hides you from beasts for a while (`TRANSFORM_TICKS`). */
+  disguise?: number;
 }
 
 /**

@@ -65,6 +65,7 @@ export const ITEMS: ItemDef[] = [
   { id: "wupen",    name: "烏盆",   places: null, price: 0 },
   { id: "adou", name: "阿斗", places: null, price: 0 },
   { id: "lianhua", name: "蓮花", places: null, price: 0 },
+  { id: "houerjiu", name: "猴兒酒", places: null, price: 50, food: { qi: 60, jing: 30, meal: "courage" } },
   { id: "ganzi", name: "柑子", places: null, price: 10, food: { qi: 10, jing: 5 } },
   { id: "dashenbian", name: "打神鞭", places: null, price: 0, charm: { neili: 120, dmg: 160, keep: true } },
   // 《封神演義》 法寶: used again and again with 真元 (修士 only)

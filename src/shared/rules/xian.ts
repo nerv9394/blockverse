@@ -1,5 +1,6 @@
 // 修士 (劍仙篇): climbing the realms with 突破 (breakthrough). The realms are records (C.realms, data/realms.ts).
 import { C } from "../content.js";
+import { artLevel, useArt } from "../skills.js";
 import type { Action, Game, Player, Result } from "../game.js";
 import { t as tr } from "../i18n.js";
 
@@ -10,9 +11,42 @@ export const TRIBULATION_STRIKES = 9;
 /** Each strike hurts this share of 氣 max (in percent), lessened by 神 and 真元 (護體). */
 export const TRIBULATION_HIT = 18;
 
+/** 真元 for one 筋斗雲 and one 變. */
+export const FLY_NEILI = 60;
+export const TRANSFORM_NEILI = 30;
+export const TRANSFORM_TICKS = 40;
+/** What you may turn into (just words: the beasts no longer see a person). */
+const SHAPES = ["一隻麻雀", "一隻蜜蜂", "一棵松樹", "一塊石頭", "一隻小狐狸", "一個樵夫", "一隻蝴蝶", "一縷青煙"];
+
 export function xianRules(g: Game, p: Player, a: Action): Result | undefined {
   const m = p.martial!;
   if (a.type === "use") return useCharm(g, p, a.item);
+  if (a.type === "fly") {
+    const sk = m.cultivator ? C.skills.find((s) => !!s.fly && artLevel(m, s.id) >= s.fly!) : undefined;
+    if (!sk) return { ok: false, message: tr("你又不會駕雲，跳了半天還在原地。") };
+    if (m.fight) return { ok: false, message: tr("正在打鬥，翻不了筋斗！") };
+    if (m.neili < FLY_NEILI) return { ok: false, message: tr("你的真元不夠，翻不起筋斗雲。") };
+    const named = g.world.places.landmarks(p).find((l) => l.room === a.room || l.name === a.room || l.place === a.room);
+    const to = named ? { x: named.x, y: named.y } : g.world.places.findRoom(a.room);
+    if (!to) return { ok: false, message: tr("你不知道那個地方在哪裡。") };
+    m.neili -= FLY_NEILI;
+    g.room(p, tr("{0}一個筋斗翻上雲頭，眨眼就不見了。", p.name));
+    p.x = to.x; p.y = to.y;
+    g.room(p, tr("一朵雲從天上落下，{0}跳了下來。", p.name));
+    const notes = useArt(m, sk.id, 1, p.character);
+    return { ok: true, message: [tr("你縱身一躍，一個筋斗翻上雲頭，耳邊風聲呼呼，轉眼就到了。"), ...notes].join("\n") };
+  }
+  if (a.type === "transform") {
+    const sk = m.cultivator ? C.skills.find((s) => !!s.disguise && artLevel(m, s.id) >= s.disguise!) : undefined;
+    if (!sk) return { ok: false, message: tr("你搖了半天身子，還是原來的樣子。") };
+    if (m.neili < TRANSFORM_NEILI) return { ok: false, message: tr("你的真元不夠，變不了。") };
+    m.neili -= TRANSFORM_NEILI;
+    m.hidden = Math.max(m.hidden ?? 0, TRANSFORM_TICKS);
+    const shape = SHAPES[Math.floor(g.rand() * SHAPES.length)];
+    g.room(p, tr("{0}搖身一變，竟然不見了，原地多了{1}。", p.name, tr(shape)));
+    const notes = useArt(m, sk.id, 1, p.character);
+    return { ok: true, message: [tr("你捏訣念咒，搖身一變，變成了{0}。野獸都認不出你了。", tr(shape)), ...notes].join("\n") };
+  }
   if (a.type === "ferry") return ferry(g, p, a.target);
   if (a.type !== "breakthrough") return undefined;
   if (!m.cultivator) return { ok: false, message: tr("你是凡人，沒有境界可以突破。") };

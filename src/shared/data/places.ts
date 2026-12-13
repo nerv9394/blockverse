@@ -750,3 +750,35 @@ PLACES.push({
   },
 });
 
+// ---------- world generation 16: 花果山 水簾洞 (《西遊記》 第一回: 石猴跳入水簾, 拜為美猴王) ----------
+PLACES.push({
+  id: "huaguoshan", name: "花果山", kind: "scene", since: 16,
+  origin: { x: 100, y: 0 }, spawn: { x: 0, y: 3 },
+  scatter: { minDist: 40, maxDist: 76 }, entrance: { x: 0, y: 4, facing: "s" },
+  rows: [
+    "sssssssss",
+    "sssCCCsss",
+    "sss~W~sss",
+    "sttt.ttts",
+    "stt...tts",
+    "sttt:ttts",
+    "ssss:ssss",
+    "ttt.:.ttt",
+    "tttt:tttt",
+  ],
+  legend: {
+    s: { tile: "stone", room: "hg_cliff" }, C: { tile: "cave", room: "hg_cave" }, "~": { tile: "water", room: "hg_fall" },
+    W: { tile: "grass", room: "hg_pool" }, t: { tile: "tree", room: "hg_trees" }, ".": { tile: "lane", room: "hg_glade" },
+    ":": { tile: "road", room: "hg_path" },
+  },
+  rooms: {
+    hg_cliff: { name: "山崖", desc: "花果山的峭壁，猿聲不絕。" },
+    hg_trees: { name: "果林", desc: "滿山的桃樹、李樹、梅樹，奇花瑤草，四時不謝。" },
+    hg_glade: { name: "林間空地", desc: "一群猴子在林間嬉戲，有的跳樹攀枝，有的採花覓果，有的拋彈子耍子。" },
+    hg_path: { name: "上山小路", desc: "一條小路蜿蜒上山，路邊的猴子吱吱亂叫，搶著摘果子。" },
+    hg_pool: { name: "澗水源頭", desc: "順澗爬山，直到源流之處，只見一股瀑布飛泉，從山崖上直瀉下來，像一道白虹，好似一幅水簾。猴子們都圍在這裡，嘰嘰喳喳地說：「哪一個有本事的，鑽進去尋個源頭出來不傷身體者，我等即拜他為王！」" },
+    hg_fall: { name: "瀑布", desc: "飛流直下，水聲轟鳴。" },
+    hg_cave: { name: "水簾洞", desc: "瀑布後面原來是一座鐵板橋，橋那邊是一座天造地設的石洞，石鍋石灶、石碗石盆、石床石凳，一應俱全。正當中一塊石碣，上有一行楷書大字：「花果山福地，水簾洞洞天。」" },
+  },
+});
+

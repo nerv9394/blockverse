@@ -2173,3 +2173,30 @@ test("generation 15: 姜子牙's straight hook fishes for 王侯 (打神鞭); �
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.equal(p.inventory.hutianling, 1);
 });
+
+test("花果山 (generation 16): jump through the 水簾 into the cave and back; 須菩提 then teaches 筋斗雲 and 七十二變", () => {
+  const g = new Game("huaguo", 16);
+  const p = hero(g);
+  const m = p.martial;
+  const lh = g.npcs.get("laohou");
+  p.x = lh.x; p.y = lh.y;
+  assert.ok(g.apply({ type: "ask", player: "p", target: "老猴", topic: "大王" }).message.includes("水簾洞"));
+  g.apply({ type: "emote", player: "p", text: "瞑目蹲身，往瀑布裡一跳" });
+  assert.equal(g.world.placeAt(p.x, p.y)?.room, "hg_cave", "through the waterfall");
+  assert.equal(g.apply({ type: "ferry", player: "p", target: "小猴" }).ok, true);
+  assert.equal(g.world.placeAt(p.x, p.y)?.room, "hg_pool");
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(p.inventory.houerjiu, 3);
+  // 方寸山: after 求道, the two arts
+  m.cultivator = true; m.realm = 0; m.quests.done["puti-qiudao"] = 1;
+  const zs = g.npcs.get("puti");
+  p.x = zs.x; p.y = zs.y;
+  m.jing.cur = m.jing.max = 3000; m.exp = 20000; m.pot = 500;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "須菩提祖師", skill: "jindouyun", times: 1 }).ok, true);
+  m.skills.jindouyun = { lv: 10, pts: 0 }; m.skills.qishierbian = { lv: 10, pts: 0 };
+  m.neili = m.maxNeili = 500;
+  assert.equal(g.apply({ type: "fly", player: "p", room: "hg_pool" }).ok, true);
+  assert.equal(g.world.placeAt(p.x, p.y)?.room, "hg_pool", "a 筋斗雲 away");
+  assert.equal(g.apply({ type: "transform", player: "p" }).ok, true);
+  assert.ok(m.hidden > 0, "the beasts no longer see you");
+});

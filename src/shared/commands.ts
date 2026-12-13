@@ -486,6 +486,10 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "action", action: { type: "nick", player, nick: rest } };
     case "breakthrough":
       return { kind: "action", action: { type: "breakthrough", player } };
+    case "fly":
+      return rest ? { kind: "action", action: { type: "fly", player, room: rest } } : { kind: "error", message: tr("要去哪裡？") };
+    case "transform":
+      return { kind: "action", action: { type: "transform", player } };
     case "ferry":
       return rest ? { kind: "action", action: { type: "ferry", player, target: rest } } : { kind: "error", message: tr("坐誰的船？") };
     case "use": {

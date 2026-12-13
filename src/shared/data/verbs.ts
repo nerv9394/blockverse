@@ -82,6 +82,8 @@ export const VERBS: VerbDef[] = [
   { id: "nick", words: ["nick", "綽號", "外號"] },
   { id: "breakthrough", words: ["breakthrough", "突破", "破境", "衝關"] },
   { id: "use", words: ["use", "使用", "用", "貼", "燒符"] },
+  { id: "fly", words: ["fly", "筋斗雲", "駕雲", "翻筋斗"] },
+  { id: "transform", words: ["transform", "變身", "搖身一變", "七十二變", "變化"] },
   { id: "ferry", words: ["ferry", "坐船", "乘船", "上船", "搭船", "渡河"] },
   { id: "keep", words: ["keep", "保留"] },
   { id: "unkeep", words: ["unkeep", "不保留", "唔保留"] },

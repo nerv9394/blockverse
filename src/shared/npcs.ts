@@ -48,7 +48,7 @@ export interface NpcDef {
   /** Other skills it teaches to anyone (crafts: 張鐵匠 鍛造, 楊老闆 木工). */
   teaches?: string[];
   /** A boat: `ferry` (坐船) takes you to `to` (a place room) for `price` 文, with `text` told on the way. */
-  ferry?: { to: string; price?: number; text: string };
+  ferry?: { to: string; price?: number; text: string; label?: string };
   /** Skills it teaches once you have done one of its stories (a 奇遇: no 拜師 needed). */
   teachAfter?: { quest: string; skills: string[] };
   /** Attributes other than the default 15. */

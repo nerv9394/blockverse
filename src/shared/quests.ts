@@ -20,7 +20,9 @@ export interface QuestDef extends Rec {
       weather?: string[];
       /** Patience: stay this many heartbeats with every condition holding and without a word (saying anything starts
        *  it over; leaving does too). */
-      waits?: number } };
+      waits?: number;
+      /** Where it takes you when it comes true (through the waterfall into 水簾洞). */
+      moveTo?: string } };
   reward: { exp?: number; pot?: number; money?: number; item?: { id: string; count: number }; cultivator?: boolean };
   /** May be taken again after it is done. */
   repeat?: boolean;

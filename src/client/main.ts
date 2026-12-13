@@ -831,6 +831,9 @@ function splitRepeat(line: string): { line: string; n: number } | null {
     : (t.match(/^(.+?)\s*[x×*]\s*(\d+)$/i) ?? t.match(/^(.+?)\s*([0-9一二兩三四五六七八九十廿]+)\s*(?:次|下|遍|回)$/) ?? []).slice(1);
   const n = num ? parseNumber(num) : null;
   if (!cmd?.trim() || !n || n < 2) return null;
+  // only a command is repeated: 「叩樹三下」 is something to say or do once
+  const c = parse(cmd.trim(), ME, pos(), { people: peopleHere() });
+  if (c.kind === "error" || c.kind === "unknown" || c.kind === "say" || c.kind === "emote") return null;
   return { line: cmd.trim(), n: Math.min(n, REPEAT_MAX) };
 }
 // walking to a map square: a fresh path from where you stand before every step (drink may make you stagger)
@@ -987,7 +990,19 @@ function run(input: string, fromAi = false, again = false): void {
     case "worlds": openWorlds(); break;
     case "say": act({ type: "say", player: ME, text: c.text }); break;
     case "emote": act({ type: "emote", player: ME, text: c.text }); break;
-    case "error": out(c.message, "err"); break;
+    case "error":
+      out(c.message, "err");
+      // words that are not a command may be meant to be said or done (a riddle's answer, knocking on a tree…)
+      if (!fromAi && !leadVerb(input) && [...input.trim()].length <= 40 && !/^[\x00-\x7f]+$/.test(input.trim())) {
+        const t = input.trim();
+        setChips([
+          { label: tr("說出來：「{0}」", [...t].slice(0, 8).join("")), cls: "primary", onTap: () => run(`say ${t}`) },
+          { label: tr("做出來：{0}", [...t].slice(0, 8).join("")), onTap: () => run(`emote ${t}`) },
+          back,
+        ]);
+        stayChips = true;
+      }
+      break;
   }
   if (stayChips) stayChips = false; else showMain();
 }

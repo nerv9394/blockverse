@@ -63,6 +63,7 @@ export const ITEMS: ItemDef[] = [
   { id: "jiashu",   name: "家書",   places: null, price: 0 },
   { id: "qingcizhen", name: "青瓷枕", places: null, price: 0 },
   { id: "wupen",    name: "烏盆",   places: null, price: 0 },
+  { id: "adou", name: "阿斗", places: null, price: 0 },
   { id: "gongsunxin", name: "公孫勝的書信", places: null, price: 0 },
   // 《水滸傳》: 景陽岡 的 透瓶香 (出門倒), and the tiger's hide
   { id: "changqiang", name: "長槍", places: null, price: 350, weapon: { kind: "spear", damage: 22 } },

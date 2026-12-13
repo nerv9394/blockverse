@@ -529,3 +529,66 @@ PLACES.push({
   },
 });
 
+// ---------- world generation 13: 汜水關 (《三國演義》 第五回: 溫酒斬華雄) ----------
+PLACES.push({
+  id: "sishuiguan", name: "汜水關", kind: "scene", since: 13,
+  origin: { x: 20, y: 60 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 28, maxDist: 56 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "#######",
+    "#..H..#",
+    "###G###",
+    "ggg:ggg",
+    "gTg:gYg",
+    "ggg:ggg",
+    "ggg:ggg",
+  ],
+  legend: {
+    "#": { tile: "citywall", room: "sg_wall" }, ".": { tile: "lane", room: "sg_inside" }, H: { tile: "hall", room: "sg_huaxiong" },
+    G: { tile: "gate", room: "sg_gate" }, g: { tile: "grass", room: "sg_camp" }, ":": { tile: "road", room: "sg_road" },
+    T: { tile: "hut", room: "sg_jiu" }, Y: { tile: "hut", room: "sg_tent" },
+  },
+  rooms: {
+    sg_wall: { name: "關牆", desc: "高大的關牆。" },
+    sg_inside: { name: "關內", desc: "關內排滿了西涼兵的營帳，刀槍林立。" },
+    sg_huaxiong: { name: "關樓", desc: "關樓上旌旗獵獵，一面大旗上寫著一個「華」字。" },
+    sg_gate: { name: "汜水關下", desc: "一座雄關橫在兩山之間，關門緊閉，關上的守兵居高臨下，弓箭都對著關外。" },
+    sg_camp: { name: "聯軍大營", desc: "十八路諸侯的營寨連綿數十里，各家旗號在風中翻捲。" },
+    sg_road: { name: "營中大道", desc: "營中一條大道直通關下，馬蹄聲、號角聲此起彼落。" },
+    sg_jiu: { name: "中軍帳", desc: "中軍帳裡擺著幾張案几，案上溫著一壺酒，熱氣還在裊裊上升。" },
+    sg_tent: { name: "關公帳", desc: "一頂樸素的營帳，帳中擺著一部《春秋》，帳門邊倚著一口青龍偃月刀，刀光冷冷的。" },
+  },
+});
+
+// ---------- world generation 13: 長坂坡 (《三國演義》 第四十一、四十二回: 趙子龍單騎救主, 張翼德大鬧長坂橋) ----------
+PLACES.push({
+  id: "changbanpo", name: "長坂坡", kind: "scene", since: 13,
+  origin: { x: -20, y: 70 }, spawn: { x: 0, y: 3 },
+  scatter: { minDist: 30, maxDist: 60 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "~~~~B~~~~",
+    "ggggrgggg",
+    "gtt.r.ttg",
+    "gtW.r..tg",
+    "gtt.r.ttg",
+    "ggggZgggg",
+    "ggggrgggg",
+  ],
+  legend: {
+    "~": { tile: "water", room: "cb_river" }, B: { tile: "pier", room: "cb_bridge" }, g: { tile: "grass", room: "cb_slope" },
+    r: { tile: "road", room: "cb_road" }, t: { tile: "tree", room: "cb_wood" }, ".": { tile: "lane", room: "cb_village" },
+    W: { tile: "lane", room: "cb_well" }, Z: { tile: "grass", room: "cb_zhao" },
+  },
+  rooms: {
+    cb_river: { name: "河水", desc: "一條河水滔滔流過。" },
+    cb_wood: { name: "樹林", desc: "密林。" },
+    cb_slope: { name: "長坂坡", desc: "坡上一片狼藉，到處是丟棄的車仗、包袱，百姓哭喊著四散奔逃，遠處曹兵的喊殺聲越來越近。" },
+    cb_road: { name: "大路", desc: "一條大路通向北邊的長坂橋，路上滿是逃難的百姓，扶老攜幼，哭聲震天。" },
+    cb_village: { name: "燒毀的莊院", desc: "幾處莊院被燒得只剩斷壁殘垣，煙還沒散盡。" },
+    cb_well: { name: "枯井邊", desc: "一堵燒壞的土牆後面，有一口枯井。井邊的地上落著一支婦人的金釵，井裡隱隱傳來嬰兒的啼哭聲。",
+      finds: { item: "adou", text: "你探身往枯井裡一看，井底有個小小的襁褓，裡面裹著一個嬰兒，正哇哇大哭。你小心翼翼地把他抱了上來：這就是劉皇叔的公子阿斗！" } },
+    cb_zhao: { name: "坡下", desc: "坡下的路口，地上插著一桿長槍，槍纓已經被血染紅了。" },
+    cb_bridge: { name: "長坂橋", desc: "一座木橋橫跨河上，橋東樹林裡塵土飛揚，好像埋伏著千軍萬馬。橋上立著一員黑臉大將，橫矛立馬，圓睜環眼。" },
+  },
+});
+

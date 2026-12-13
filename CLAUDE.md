@@ -205,7 +205,12 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   符籙, 陣法. 隆中 (《三國演義》 三顧茅廬): 說書先生 ~臥龍 → 童子 ~孔明 three times: leave word (一顧), come back in snow
   (二顧, `weather: ["snow"]`; 雪 added to C.weathers), wait silent in the yard while he sleeps (三顧, `waits` 24) → 諸葛亮
   teaches 八陣步. 華佗 (藥舖) teaches 五禽戲 for eight 草藥 (and 針灸, 藥理).
-- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 三國 (左慈, 關羽 趙雲, 長坂坡), 封神 闡教 / 截教 sects and 法寶, 西遊 七十二變 and 筋斗雲;
+- Done (world generation 13, 《三國演義》): 汜水關: 關羽 (關公帳, reading 《春秋》) ~華雄 gives 溫酒斬華雄, a timed quest
+  (`QuestDef.within` heartbeats from `active.since`, `late` text; `Game.questClock` fails it) → kill 華雄 on the 關樓 before
+  the wine cools → 春秋刀法. 長坂坡: 趙雲 ~阿斗 gives 單騎救主 → search the 枯井 (finds 阿斗) past wandering 曹兵 → carry him
+  to 張飛 on 長坂橋 (he roars the pursuers back) → back to 趙雲 (`QuestDef.takes` removes 阿斗) → 龍膽槍法. 說書先生 ~關公 /
+  ~長坂坡 tell the tales.
+- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 三國 (左慈), 封神 闡教 / 截教 sects and 法寶, 西遊 七十二變 and 筋斗雲;
   later the 外傳.
 
 ## Architecture rules
@@ -246,7 +251,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `PlaceLayout` (seed + gen): fixed places, then scattered ones (no overlaps), then a road (ROAD_STYLE: 官道,
   bridges over water) from the starting town's nearest gate to each scattered place's `entrance`. Use
   `world.placeAt` / `world.places.findRoom|findTile|spawnSpot|respawnSpot|gateSpot`. 青石鎮 has gen-2 and gen-3
-  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中. Balance rule: race bonuses sum to the same
+  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡. Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.

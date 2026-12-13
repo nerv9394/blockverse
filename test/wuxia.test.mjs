@@ -2053,3 +2053,47 @@ test("華佗 teaches 五禽戲 for eight herbs", () => {
   m.jing.cur = m.jing.max = 1000; m.exp = 3000; m.pot = 100;
   assert.equal(g.apply({ type: "learn", player: "p", target: "華佗", skill: "wuqinxi", times: 1 }).ok, true);
 });
+
+test("溫酒斬華雄 (generation 13): the quest fails if the wine cools first (`within`)", () => {
+  const g = new Game("wenjiu", 13);
+  const p = hero(g);
+  const m = p.martial;
+  m.exp = 40000;
+  const gy = g.npcs.get("guanyu");
+  p.x = gy.x; p.y = gy.y;
+  assert.ok(g.apply({ type: "ask", player: "p", target: "關羽", topic: "華雄" }).message.includes("溫酒斬華雄"));
+  let late = "";
+  for (let i = 0; i < 30; i++) { const r = g.apply({ type: "tick", player: "p" }); late += (r.events ?? []).map((e) => e.text).join(""); }
+  assert.equal(m.quests.active, undefined, "the wine went cold");
+  assert.ok(late.includes("涼透"));
+  // in time
+  assert.ok(g.apply({ type: "ask", player: "p", target: "關羽", topic: "華雄" }).message.includes("溫酒斬華雄"));
+  m.quests.active.progress = 1;
+  for (let i = 0; i < 30; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  m.jing.cur = m.jing.max = 1000; m.pot = 100;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "關羽", skill: "chunqiudao", times: 1 }).ok, true);
+});
+
+test("單騎救主 (generation 13): 阿斗 is found in the dry well, carried to 張飛 on the bridge, and handed back to 趙雲", () => {
+  const g = new Game("changban", 13);
+  const p = hero(g);
+  const m = p.martial;
+  m.exp = 30000;
+  const zy = g.npcs.get("zhaoyun");
+  p.x = zy.x; p.y = zy.y;
+  assert.ok(g.apply({ type: "ask", player: "p", target: "趙雲", topic: "阿斗" }).message.includes("單騎救主"));
+  const well = g.world.places.findRoom("cb_well");
+  p.x = well.x; p.y = well.y;
+  m.jing.cur = m.jing.max = 1000;
+  assert.ok(g.apply({ type: "search", player: "p" }).message.includes("阿斗"));
+  const bridge = g.world.places.findRoom("cb_bridge");
+  p.x = bridge.x; p.y = bridge.y;
+  g.apply({ type: "tick", player: "p" });
+  assert.equal(m.quests.active.progress, 1);
+  p.x = zy.x; p.y = zy.y;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(p.inventory.adou, undefined, "阿斗 goes back to his people");
+  m.pot = 100;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "趙雲", skill: "longdanqiang", times: 1 }).ok, true);
+});

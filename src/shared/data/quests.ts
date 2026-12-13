@@ -249,6 +249,24 @@ export const QUESTS: QuestDef[] = [
       text: "你在階下拱立，等了許久。先生翻身起來，口吟詩曰：「大夢誰先覺？平生我自知。草堂春睡足，窗外日遲遲。」\n先生整衣出迎，與你促膝長談，指點天下大勢，你只覺得茅塞頓開。臨別時，先生說：「我有一套步法，是從八陣裡化出來的，你若想學，儘管來找我。」" } },
     reward: { exp: 1500, pot: 800 },
   },
+  // 《三國演義》 溫酒斬華雄: before the wine cools (`within`)
+  {
+    id: "sg-wenjiu", name: "溫酒斬華雄", giver: "guanyu", askTopic: "華雄|溫酒|斬華雄", minExp: 30000, within: 24,
+    intro: "關羽斟了一杯熱酒放在案上：「你若有膽，就趁這杯酒還溫，去關上斬了華雄回來。酒一涼，就不算數了。」",
+    done: "關羽摸摸酒杯，還是溫的，撫髯大笑：「好！其酒尚溫！某的春秋刀法，就傳你幾招。」",
+    late: "你回到帳中，案上那杯酒早已涼透了。關羽搖搖頭，把酒倒了。",
+    goal: { kill: { npc: "huaxiong", count: 1 } },
+    reward: { exp: 2000, pot: 800 },
+  },
+  // 《三國演義》 長坂坡: find 阿斗 in the dry well, carry him to 張飛 on the bridge, back to 趙雲
+  {
+    id: "cb-jiuzhu", name: "單騎救主", giver: "zhaoyun", askTopic: "阿斗|少主|小主人|公子", minExp: 20000, takes: "adou",
+    intro: "趙雲一把抓住你：「求你幫忙找找小主人！找到了，抱到長坂橋去，三將軍在那裡斷後。雲再殺進去一趟！」",
+    done: "趙雲接過阿斗，熱淚盈眶。後來聽說劉皇叔接過孩子，往地下一擲：「為汝這孺子，幾損我一員大將！」趙雲忙抱起阿斗，泣拜道：「雲雖肝腦塗地，不能報也！」他回頭對你說：「這份恩情，雲沒齒難忘。我這套槍法，你學去吧。」",
+    goal: { secret: { room: "cb_bridge", carry: "adou", hint: "找到阿斗，抱到長坂橋交給張飛",
+      text: "你抱著阿斗衝上長坂橋，張飛一把護住你，橫矛立馬，大喝一聲：「燕人張翼德在此！誰敢與我決一死戰？」聲如巨雷，追兵嚇得連退數十步，有的竟然肝膽碎裂，墜馬而亡！" } },
+    reward: { exp: 2000, pot: 800 },
+  },
   // 《三國演義》 華佗
   {
     id: "huatuo-herbs", name: "華佗採藥", giver: "huatuo",

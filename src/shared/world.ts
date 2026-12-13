@@ -11,8 +11,9 @@ import { ROAD_STYLE } from "./data/places.js";
  *  9: 洞庭湖畔 (《柳毅傳》's 社橘 and the shepherdess) stands where the seed puts it.
  * 10: 景陽岡 (《水滸傳》) and 靈臺方寸山 (《西遊記》) stand where the seed puts them.
  * 11: 梁山泊 (《水滸傳》) stands where the seed puts it, an island reached by boat from 朱貴's tavern.
- * 12: 二仙山 紫虛觀 (《水滸傳》 羅真人) and 隆中 臥龍崗 (《三國演義》) stand where the seed puts them. */
-export const CURRENT_GEN = 12;
+ * 12: 二仙山 紫虛觀 (《水滸傳》 羅真人) and 隆中 臥龍崗 (《三國演義》) stand where the seed puts them.
+ * 13: 汜水關 and 長坂坡 (《三國演義》) stand where the seed puts them. */
+export const CURRENT_GEN = 13;
 
 /** Terrain from the seed alone. Same seed + same (x, y) => same tile, everywhere. */
 export function generateTile(seed: number, x: number, y: number): string {

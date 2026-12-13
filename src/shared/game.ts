@@ -855,6 +855,7 @@ export class Game {
         if (r.cultivator && !mm.cultivator) { mm.cultivator = true; mm.realm = 0; got.push(tr("仙緣（從此踏上修道之路，境界：{0}）", tr(C.realms.list()[0]?.name ?? ""))); }
         log.done[q.id] = (log.done[q.id] ?? 0) + 1;
         delete log.active;
+        if (q.takes && p.inventory[q.takes]) take(p, q.takes, p.inventory[q.takes]);
         // what was handed over for the errand goes back (the letter delivered, the pillow returned)
         if (q.gives && p.inventory[q.gives.id]) take(p, q.gives.id, Math.min(q.gives.count, p.inventory[q.gives.id]));
         this.room(p, tr("{0}向{1}交了差。", p.name, giver.def.name));
@@ -1077,7 +1078,7 @@ export class Game {
     }
     this.regrowTiles();
     this.fadeAway();
-    for (const pl of this.players.values()) if (pl.martial?.quests?.active) this.secretCheck(pl, undefined, true);
+    for (const pl of this.players.values()) if (pl.martial?.quests?.active) { this.questClock(pl); this.secretCheck(pl, undefined, true); }
     for (const pl of this.players.values()) if (pl.martial?.tribulation) tribulationTick(this, pl);
     this.npcLife();
     for (const id of [...this.players.keys(), ...this.npcs.keys()]) {
@@ -1171,7 +1172,7 @@ export class Game {
       if (mine.length) return { ok: false, message: say(n, tr("「你還不夠火候，再練一陣子再來找我。」")) };
       return { ok: false, message: n.beast ? tr("{0}當然沒有東西要你做。", n.name) : say(n, tr("「現在沒有東西要麻煩你。」")) };
     }
-    log.active = { id: q.id, progress: 0 };
+    log.active = { id: q.id, progress: 0, ...(q.within ? { since: this.time } : {}) };
     if (q.gives && C.items.has(q.gives.id)) p.inventory[q.gives.id] = (p.inventory[q.gives.id] ?? 0) + q.gives.count;
     this.visited(p);
     return { ok: true, message: tr("{0}\n（接了任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, 0, m)) };
@@ -1186,10 +1187,24 @@ export class Game {
     const log = (m.quests ??= { done: {} });
     if (log.active?.id === q.id) return { ok: true, message: tr("{0}\n（任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, log.active.progress, m)) };
     if (log.active || m.exp < (q.minExp ?? 0)) return undefined;
-    log.active = { id: q.id, progress: 0 };
+    log.active = { id: q.id, progress: 0, ...(q.within ? { since: this.time } : {}) };
     if (q.gives && C.items.has(q.gives.id)) p.inventory[q.gives.id] = (p.inventory[q.gives.id] ?? 0) + q.gives.count;
     this.secretCheck(p);
     return { ok: true, message: tr("{0}\n（接了任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, 0, m)) };
+  }
+
+  /** A quest with `within` fails when its time is up and its goal is not reached. */
+  private questClock(p: Player): void {
+    const log = p.martial?.quests;
+    const act = log?.active;
+    const q = act ? C.quests.get(act.id) : undefined;
+    if (!act || !q?.within || act.since === undefined) return;
+    const g = q.goal;
+    const reached = "kill" in g ? act.progress >= g.kill.count : act.progress >= 1;
+    if (reached || this.time - act.since < q.within) return;
+    delete log!.active;
+    if (q.gives && p.inventory[q.gives.id]) take(p, q.gives.id, Math.min(q.gives.count, p.inventory[q.gives.id]));
+    this.emit({ to: p.id, text: tr("{0}\n（任務「{1}」失敗了：時間過了。）", q.late ?? "", q.name).trim() });
   }
 
   /** Does p, where and how it is now (and saying `words`), make its 迷題 come true? */

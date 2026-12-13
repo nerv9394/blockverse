@@ -198,6 +198,7 @@ export function checkContent(): string[] {
       for (const w of g.secret.weather ?? []) need(C.weathers.has(w), `quest ${q.id}: weather ${w}`);
       for (const it of [g.secret.wear, g.secret.wield, g.secret.carry]) if (it) need(C.items.has(it), `quest ${q.id}: secret item ${it}`);
     }
+    if (q.takes) need(C.items.has(q.takes), `quest ${q.id}: takes ${q.takes}`);
     if (q.gives) need(C.items.has(q.gives.id), `quest ${q.id}: gives ${q.gives.id}`);
     if (q.askTopic) need(Object.keys(C.npcs.get(q.giver)?.ask ?? {}).some((k) => k.replace(/^~/, "").split("|").some((w) => q.askTopic!.split("|").includes(w))), `quest ${q.id}: giver has no topic ${q.askTopic}`);
     for (const d of q.destiny ?? []) need(C.destinies.has(d), `quest ${q.id}: destiny ${d}`);

@@ -30,6 +30,12 @@ export interface QuestDef extends Rec {
   minExp?: number;
   /** A step of the 引導劇情 (the newcomer's first steps), in this order; `guide` points to the next one. */
   guide?: number;
+  /** An item taken from you when you report (a child handed back, a found treasure). */
+  takes?: string;
+  /** Must be done within this many heartbeats of taking it (溫酒斬華雄: before the wine cools), or it fails. */
+  within?: number;
+  /** Text told when time runs out. */
+  late?: string;
   /** Handed over when the quest is taken (a letter to deliver, a token); taken back on report or giveup. */
   gives?: { id: string; count: number };
   /** Offered only when the giver is asked about this topic (a word found out elsewhere), never by plain 任務. */
@@ -40,7 +46,7 @@ export interface QuestDef extends Rec {
 
 /** A character's quests: the one in hand (with progress), and how many times each was done. */
 export interface QuestLog {
-  active?: { id: string; progress: number; waited?: number };
+  active?: { id: string; progress: number; waited?: number; since?: number };
   done: Record<string, number>;
 }
 

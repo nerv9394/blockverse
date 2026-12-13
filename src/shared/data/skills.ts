@@ -143,6 +143,27 @@ export const SKILLS: SkillDef[] = [
   // 諸葛亮 (《三國演義》 三顧茅廬): 八陣步
   { id: "bazhenbu", name: "八陣步", basic: ["dodge"],
     dodge: ["$n腳下按八門方位一轉，從生門走了出去，這招落了空。", "$n踏著休、生、傷、杜四步，忽左忽右，叫$N摸不著方向。"] },
+  // 《三國演義》 關羽 (taught after 溫酒斬華雄) and 趙雲 (after 單騎救主)
+  {
+    id: "chunqiudao", name: "春秋刀法", basic: ["blade", "parry"], weapon: "blade",
+    performs: [{ name: "溫酒斬華雄", minLevel: 40, neili: 60, hit: 40, dmg: 40, text: "$N丹鳳眼一睜，臥蠶眉一豎，提$w飛身而出，刀光一閃——其酒尚溫，$n已經著了這一刀！" }],
+    moves: [
+      { text: "$N倒拖$w，一招「拖刀計」，猛地回身劈向$n的$l。", hit: 15, dmg: 15 },
+      { text: "$N舞動$w，一招「青龍出水」，刀鋒直取$n的$l。", dmg: 20 },
+      { text: "$N大喝一聲，$w一招「過關斬將」，橫掃$n的$l。", hit: 10, dmg: 10 },
+    ],
+    parry: ["$n的$w一立，如同一面門板，把這招擋了回去。"],
+  },
+  {
+    id: "longdanqiang", name: "龍膽槍法", basic: ["spear", "parry"], weapon: "spear",
+    performs: [{ name: "七進七出", minLevel: 40, neili: 60, hits: 3, hit: 20, text: "$N懷抱幼主，挺$w左衝右突，如入無人之境，連挑$n三槍！" }],
+    moves: [
+      { text: "$N挺$w直刺，一招「長坂坡前」，槍尖如梨花亂舞，刺向$n的$l。", hit: 20 },
+      { text: "$N回馬一槍，$w從脇下穿出，直取$n的$l。", dmg: 20 },
+      { text: "$N$w一抖，一招「一身是膽」，連刺$n的$l。", hit: 10, dmg: 10 },
+    ],
+    parry: ["$n的$w一挑，把這招撥了開去。"],
+  },
   // 梁山泊 (《水滸傳》)
   {
     id: "spear", name: "基本槍法", aliases: ["槍", "槍法"], weapon: "spear",

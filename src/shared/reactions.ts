@@ -37,6 +37,8 @@ export interface ReactionDef extends Rec {
   trait?: string;
   /** Only for players born with this 天命 (C.destinies). */
   destiny?: string;
+  /** Only for players holding this degree (功名, or higher in its track). */
+  degree?: string;
   /** Only once for each player. */
   once?: boolean;
   /** One is picked. $N the NPC, $P the player, $V the one who died. */

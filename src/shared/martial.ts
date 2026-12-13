@@ -67,6 +67,20 @@ export interface Martial {
   quests?: QuestLog;
   /** Rooms whose hidden thing (`RoomText.finds`) this character has already found. */
   found?: string[];
+  /** 功名: degree id held in each track (C.degrees), e.g. 文舉 -> 舉人. */
+  degrees?: Record<string, string>;
+}
+
+/** Does m hold this degree (or a higher one in its track)? */
+export function holdsDegree(m: { degrees?: Record<string, string> } | undefined, id: string): boolean {
+  const want = C.degrees.get(id);
+  const have = want && m?.degrees?.[want.track] ? C.degrees.get(m.degrees[want.track]) : undefined;
+  return !!want && !!have && have.rank >= want.rank;
+}
+
+/** The degrees held, in words (舉人、武秀才…), or "". */
+export function degreeNames(m: { degrees?: Record<string, string> }): string {
+  return Object.values(m.degrees ?? {}).map((id) => C.degrees.get(id)).filter((d) => !!d).map((d) => tr(d!.name)).join("、");
 }
 
 export const RANKS: [number, string][] = [

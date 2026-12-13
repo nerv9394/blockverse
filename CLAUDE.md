@@ -54,6 +54,17 @@ Reply to the owner in Cantonese (Traditional Chinese).
   修士: 醉道人 (峨眉, 《蜀山劍俠傳》; at the 客店; teaches 煉丹 符籙 陣法 煉器 to 修士) gives 醉道人的酒 to those born
   with 仙緣 (3000 exp) and 求道 to anyone (50000 exp), both behind ~仙緣; 說書先生 ~劍仙 points to him.
 
+## 功名 (科舉; owner 2026-12-13: a mortal road of 文武狀元 from the novels, then 官職, troops and sieges; players choose freely
+how to play, like GTA, with day-to-day things to do on every road, not only stories)
+- `C.degrees` (data/degrees.ts): records with a `track` (文舉 now: 童生 秀才 舉人 進士 狀元; 武舉 to come from 《說岳全傳》
+  槍挑小梁王) and `rank`. `Martial.degrees` (track -> id); `holdsDegree` counts higher ranks; quest `reward.degree` grants,
+  `reward.strip` takes a whole track (革去功名); `QuestDef.degree` / `ReactionDef.degree` ask for one. score / finger show 功名.
+- Built (world generation 17, 應天府 from 《儒林外史》): 周進 (學道, 至公堂): 讀書應考 (讀書識字 20) → 院試 (號舍, silent `waits`) →
+  鄉試 (號舍 at night) → 會試 (策問: 蘇軾 was 宋) → 黃門官's 殿試 (午門 at 寅時) → 狀元 and 狀元袍. 范進中舉 (范母; 燒酒 to 胡屠戶
+  with 范進 there: the slap, the 老母雞), 兩莖燈草 (嚴監生, 趙氏 ~手指), 王冕 (湖邊, teaches 書法), 馬二先生 (選文, repeatable for
+  秀才), 潘三 ~槍手 (槍替: 500 兩, then 革去功名) against 周進 ~槍替 (查辦槍替: hand the 浮票 to the 學道).
+- Next: 官職 from 功名 (斷案, 收稅, 受賄 with consequences), 兵馬 (troops, grain, morale), 攻城 / 守城 quests with 三國 and 水滸 battles.
+
 ## Direction (decided)
 - Rewrite in TypeScript ("route A"). Do NOT copy code or text from 侠客行 / XKX libs or any MUD without
   a clear licence, and do not use Jin Yong names, sects, characters or plots: the owner may sell the game.
@@ -80,8 +91,10 @@ Reply to the owner in Cantonese (Traditional Chinese).
    weapon in hand. World generation 4 adds the first sect grounds as places: 官道 east from 青石鎮 to 茉花村
    (丁兆蘭 master, 丁兆蕙; fish and tea), a plank walk over the 蘆葦蕩, and 陷空島 盧家莊 (盧方 and 白玉堂
    masters; 蔣平, 韓彰, 徐慶). NPCs of a place use `home: { room }` and are absent from worlds without it.
-   Quests (`quests.ts`, `data/quests.ts`, `C.quests`): one errand at a time from an NPC (`quest <npc>` or ask about
-   任務), goals kill / bring / visit, `report` for rewards, `giveup`; `needs`, `minExp`, `repeat`; errands whose NPC
+   Quests (`quests.ts`, `data/quests.ts`, `C.quests`): several errands in hand at once (`QuestLog.list`, up to `QUEST_MAX` 5;
+   old saves' single `active` is read by `actives` and moved on the next change; owner 2026-12-13), each from an NPC (`quest <npc>` or ask about
+   任務), goals kill / bring / visit, `report` for rewards (the giver here; a finished one first), `giveup <name>` (chips per quest);
+   `QuestDef.against` (對立): doing one fails the other side in hand and closes it for good (`QuestLog.failed`); `needs`, `minExp`, `repeat`; errands whose NPC
    or room a world lacks are not offered there. NPC reactions (`reactions.ts`, `data/reactions.ts`, `C.reactions`,
    owner's wish 2026-12-10: NPCs less rigid, more surprises): by one NPC or by tag (NpcDef.tags: 鎮民, 商人, 俠客,
    師父, 五鼠, 野獸…), on enter / say / emote / fight / death / idle, with conditions (words, night, another NPC
@@ -266,7 +279,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `PlaceLayout` (seed + gen): fixed places, then scattered ones (no overlaps), then a road (ROAD_STYLE: 官道,
   bridges over water) from the starting town's nearest gate to each scattered place's `entrance`. Use
   `world.placeAt` / `world.places.findRoom|findTile|spawnSpot|respawnSpot|gateSpot`. 青石鎮 has gen-2 and gen-3
-  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山. Balance rule: race bonuses sum to the same
+  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山; gen 17 adds 應天府. Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.

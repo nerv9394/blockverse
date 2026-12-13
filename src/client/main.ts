@@ -5,7 +5,8 @@ import { helpTopic, parse, parseNumber, teachWord, verbOf, type Guess } from "..
 import { HELP_TOPICS } from "../shared/data/help.js";
 import { C } from "../shared/content.js";
 import { Game, canStep, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
-import { formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
+import { QUEST_MAX, actives } from "../shared/quests.js";
+import { degreeNames, formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
 import { TICK_MS, formatClock, skyLine, weatherAt, weatherLine } from "../shared/time.js";
 import { npcLabel, npcTopics, teachesAfter, type NpcDef } from "../shared/npcs.js";
 import { artLevel, basicSkills, isBasic, pointsFor, skillName } from "../shared/skills.js";
@@ -255,13 +256,13 @@ function inventory(): void {
 
 function questView(): void {
   const log = me().martial!.quests;
-  const q = log?.active ? C.quests.get(log.active.id) : undefined;
+  const held = actives(log).filter((x) => C.quests.has(x.id));
   const isStory = (id: string) => !!C.quests.get(id)?.askTopic;
   const done = Object.entries(log?.done ?? {}).filter(([id]) => !isStory(id)).map(([id, n]) => `${C.quests.get(id)?.name ?? id}${n > 1 ? ` ×${n}` : ""}`);
   const stories = Object.keys(log?.done ?? {}).filter(isStory).map((id) => C.quests.get(id)!.name);
   // stories in this world (their teller lives here): how many are left to find, never which
   const here = C.quests.filter((x) => !!x.askTopic && game.npcs.has(x.giver)).length;
-  out((q ? tr("手上任務：「{0}」（{1}）\n  {2}", q.name, C.npcs.get(q.giver)?.name ?? "", game.goalOf(q, log!.active!.progress))
+  out((held.length ? tr("手上任務：\n{0}", held.map((x) => { const q = C.quests.get(x.id)!; return tr("  「{0}」（{1}）{2}\n    {3}", q.name, C.npcs.get(q.giver)?.name ?? "", game.questReady(me(), x) ? tr("✓ 可交差") : "", game.goalOf(q, x.progress, me().martial)); }).join("\n"))
     : tr("你手上沒有任務。找人問問「任務」，例如：問王教頭任務。"))
     + (done.length ? tr("\n做過：{0}", done.join("、")) : "")
     + (stories.length ? tr("\n江湖奇遇：{0}", stories.join("、")) : "")
@@ -311,6 +312,7 @@ function fingerView(name: string): void {
   const m = o.martial;
   const master = m.master ? C.npcs.get(m.master) : undefined;
   out(tr("{0}{1}　【{2}】{3}", o.nick ? `「${o.nick}」` : "", o.name, rankOf(m.exp, m), master ? tr("　{0}（師父：{1}）", master.master?.family ?? "", master.name) : "")
+    + (degreeNames(m) ? tr("\n  功名：{0}", degreeNames(m)) : "")
     + tr("{0}", o.clan ? tr("\n  幫派：{0}{1}", o.clan, game.clans.get(o.clan)?.leader === o.id ? tr("（幫主）") : "") : "")
     + tr("{0}{1}", o.praise?.length ? tr("\n  得到 {0} 人稱讚", o.praise.length) : "", o.character.desc ? `\n  ${o.character.desc}` : ""), "box");
 }
@@ -378,7 +380,8 @@ function guideTarget(): { x: number; y: number; name: string } | undefined {
     }
     return best;
   };
-  const a = m.quests?.active;
+  // the newcomer's step in hand, if any (later quests are for finding out)
+  const a = actives(m.quests).find((x) => C.quests.get(x.id)?.guide !== undefined) ?? actives(m.quests)[0];
   const q = a ? C.quests.get(a.id) : undefined;
   if (a && q) {
     if (q.guide === undefined) return undefined; // only the newcomer's steps are walked to; later ones are for finding out
@@ -429,10 +432,20 @@ function goChips(place?: string): void {
   }
   setChips([...chips, back]);
 }
+/** The quests in hand, each with a chip to give it up. */
+function questChips(): void {
+  const held = actives(me().martial?.quests).filter((x) => C.quests.has(x.id));
+  setChips([...held.map((x): Chip => {
+    const name = C.quests.get(x.id)!.name;
+    return { label: tr("放棄「{0}」", name), onTap: () => { run(`giveup ${name}`); questChips(); } };
+  }), back]);
+}
+
 function guideView(): void {
   const p = me();
   const m = p.martial!;
-  const active = m.quests?.active ? C.quests.get(m.quests.active.id) : undefined;
+  const act = actives(m.quests).find((x) => C.quests.get(x.id)?.guide !== undefined) ?? actives(m.quests).find((x) => C.quests.has(x.id));
+  const active = act ? C.quests.get(act.id) : undefined;
   const where = (npcId: string) => {
     const n = game.npcs.get(npcId);
     return n ? game.world.placeAt(n.x, n.y)?.text?.name ?? tr("附近") : tr("某處");
@@ -440,7 +453,7 @@ function guideView(): void {
   if (active) {
     const giver = C.npcs.get(active.giver);
     const t = guideTarget();
-    out(tr("【指引】你手上的任務是「{0}」：{1}\n做完就回{2}找{3}交差（按{3}→「交差」）。", active.name, game.goalOf(active, m.quests!.active!.progress, m), where(active.giver), giver?.name ?? "")
+    out(tr("【指引】你手上的任務是「{0}」：{1}\n做完就回{2}找{3}交差（按{3}→「交差」）。", active.name, game.goalOf(active, act!.progress, m), where(active.giver), giver?.name ?? "")
       + (t ? tr("\n現在要去：{0}（{1}），按「帶路」自己走過去。", t.name, bearing(t.x, t.y)) : ""), "box");
     return;
   }
@@ -489,6 +502,7 @@ function score(): void {
   }
   const master = m.master ? C.npcs.get(m.master) : undefined;
   out(tr("【{0}】{1}　{2}　{3}{4}\n{5}\n", rankOf(m.exp, m), c.name, race, gender, master ? tr("　{0}（師父：{1}）", master.master?.family ?? "", master.name) : "", rows.join("\n"))
+    + (degreeNames(m) ? tr("  功名：{0}\n", degreeNames(m)) : "")
     + (c.traits?.length ? tr("  特質：{0}\n", traitNames(c.traits)) : c.traits ? "" : tr("  特質：未決定（第一次 describe 時決定）\n"))
     + tr("  經驗：{0}　　潛能：{1}\n  身上：{2}　　錢莊：{3}", m.exp, m.pot, formatMoney(m.money), formatMoney(m.bank)), "box");
 }
@@ -1130,7 +1144,7 @@ function mainChips(): Chip[] {
   }
   if (m.busy) now.push({ label: tr("停止"), cls: "fight", onTap: () => run("halt") });
   for (const n of game.npcsAt(p.x, p.y)) now.push({ label: n.def.name, cls: "person", onTap: () => npcChips(n.def) });
-  if (m.quests?.active) now.push(cmd(tr("任務"), "quest"));
+  if (actives(m.quests).length) now.push({ label: actives(m.quests).some((x) => game.questReady(p, x)) ? tr("任務✓") : tr("任務"), onTap: () => { run("quest"); questChips(); } });
   else if (nextGuide()) now.push(cmd(tr("指引"), "guide"));
   const lead = !m.fight ? guideTarget() : undefined;
   if (lead && (lead.x !== p.x || lead.y !== p.y)) now.push({ label: tr("帶路→{0}", lead.name), cls: "primary", onTap: leadWay });
@@ -1319,11 +1333,9 @@ function npcChips(n: NpcDef, group?: string): void {
   if (n.bank) trade.push({ label: tr("全部存入"), onTap: keep("deposit all") }, { label: tr("全部取出"), onTap: keep("withdraw all") });
   const fightChips: Chip[] = n.beast ? [cmd(tr("殺"), `kill ${n.name}`, "back")] : [cmd(tr("比試"), `fight ${n.name}`), cmd(tr("殺"), `kill ${n.name}`, "back")];
   const quests: Chip[] = [];
-  if (!n.beast && C.quests.find((q) => q.giver === n.id && !q.askTopic) || m.quests?.active && C.quests.get(m.quests.active.id)?.giver === n.id) {
-    const active = m.quests?.active ? C.quests.get(m.quests.active.id) : undefined;
-    if (active?.giver === n.id) quests.push({ label: tr("交差"), cls: "primary", onTap: keep(`report ${n.name}`) });
-    else if (!active) quests.push({ label: tr("接任務"), onTap: keep(`quest ${n.name}`) });
-  }
+  const heldHere = actives(m.quests).filter((x) => C.quests.get(x.id)?.giver === n.id);
+  if (heldHere.length) quests.push({ label: tr("交差"), cls: "primary", onTap: keep(`report ${n.name}`) });
+  else if (!n.beast && actives(m.quests).length < QUEST_MAX && C.quests.find((q) => q.giver === n.id && !q.askTopic && game.questOpen(me(), q))) quests.push({ label: tr("接任務"), onTap: keep(`quest ${n.name}`) });
   const asks: Chip[] = npcTopics(n).map((t) => ({ label: tr("問{0}", t), onTap: keep(`ask ${n.name} about ${t}`) }));
   // anything else you heard of: type it after the name
   if (!n.beast) asks.push({ label: tr("問別的…"), onTap: () => { if (!typingOn) setTyping(true); cmdEl.value = tr("問{0}", n.name); cmdEl.focus(); } });

@@ -554,7 +554,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     case "report":
       return { kind: "action", action: { type: "report", player, target: rest || undefined } };
     case "giveup":
-      return { kind: "action", action: { type: "giveup", player } };
+      return { kind: "action", action: { type: "giveup", player, target: rest || undefined } };
     case "recipes":
       return { kind: "recipes" };
     case "help":

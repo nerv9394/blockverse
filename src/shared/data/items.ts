@@ -85,4 +85,10 @@ export const ITEMS: ItemDef[] = [
   { id: "boyipi",   name: "猼訑皮", places: null, price: 400, armor: 4 },
   { id: "zhuyu",    name: "祝餘",   places: null, price: 80, food: { qi: 50, jing: 20 } },
   { id: "migu",     name: "迷穀",   places: null, price: 200, armor: 1, steady: true },
+  // 應天府 (world generation 17; 《儒林外史》)
+  { id: "laomuji",  name: "老母雞", places: null, price: 0 },
+  { id: "fupiao",   name: "浮票",   places: null, price: 0 },
+  { id: "zhurou",   name: "豬肉",   places: null, price: 30, food: { qi: 25 } },
+  { id: "zhuangyuanpao", name: "狀元袍", places: null, price: 3000, armor: 3 },
+  { id: "sishu",    name: "四書集註", places: null, price: 250, book: { skill: "literate", max: 50, literate: 10 } },
 ];

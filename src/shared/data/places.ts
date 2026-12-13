@@ -782,3 +782,47 @@ PLACES.push({
   },
 });
 
+
+// ---------- world generation 17: 應天府 貢院 (《儒林外史》: 周進撞號板, 范進中舉, 嚴監生兩莖燈草, 王冕畫荷) ----------
+PLACES.push({
+  id: "yingtianfu", name: "應天府", kind: "scene", since: 17,
+  origin: { x: -100, y: 40 }, spawn: { x: 0, y: 3 },
+  scatter: { minDist: 30, maxDist: 64 }, entrance: { x: 0, y: 4, facing: "s" },
+  rows: [
+    "#########",
+    "#cccAccc#",
+    "#cccyccc#",
+    "####L####",
+    "#F..:..T#",
+    "#M..:.QY#",
+    "####G####",
+    "~Wgg:ggg~",
+    "gggg:gggg",
+  ],
+  legend: {
+    "#": { tile: "citywall", room: "yt_wall" }, c: { tile: "floor", room: "yt_cell" }, A: { tile: "hall", room: "yt_hall" },
+    L: { tile: "gate", room: "yt_longmen" }, F: { tile: "floor", room: "yt_fan" }, T: { tile: "teahouse", room: "yt_tea" },
+    M: { tile: "lane", room: "yt_market" }, Q: { tile: "hall", room: "yt_wumen" }, Y: { tile: "floor", room: "yt_yan" },
+    G: { tile: "gate", room: "yt_gate" }, W: { tile: "grass", room: "yt_lake" }, "~": { tile: "water", room: "yt_water" },
+    g: { tile: "grass", room: "yt_field" }, y: { tile: "lane", room: "yt_yong" },
+    ".": { tile: "lane", room: "yt_street" }, ":": { tile: "road", room: "yt_road" },
+  },
+  rooms: {
+    yt_wall: { name: "城牆", desc: "應天府的城牆，高大厚實。" },
+    yt_cell: { name: "號舍", desc: "一排排低矮的號舍，每間只容一人，裡面兩塊號板，白天當桌，夜裡當床。號板上滿是前人的墨跡和指甲刻痕。" },
+    yt_hall: { name: "至公堂", desc: "貢院正中的至公堂，堂上懸著「至公堂」三個大字的匾額，主考在這裡收卷閱文。" },
+    yt_yong: { name: "貢院甬道", desc: "號舍之間一條窄窄的甬道，巡綽的號軍來回走著。" },
+    yt_longmen: { name: "龍門", desc: "貢院的大門，人稱龍門。讀書人一輩子的盼頭，就是從這裡進去，跳過龍門。" },
+    yt_street: { name: "秦淮街", desc: "秦淮河邊的大街，酒樓茶肆一家挨著一家，河裡畫舫往來，笙歌不絕。" },
+    yt_road: { name: "府前大街", desc: "一條寬闊的石板大街，北通貢院，南出聚寶門。報錄的人騎著馬，敲著鑼，在街上飛跑。" },
+    yt_fan: { name: "范家茅舍", desc: "一間破舊的茅草棚，門外是個小院子，屋裡連張像樣的桌子也沒有。" },
+    yt_market: { name: "菜市", desc: "熱鬧的菜市，賣菜的、殺豬的、賣雞鴨的，吵吵嚷嚷。" },
+    yt_tea: { name: "秦淮茶樓", desc: "臨河的一座茶樓，衙門裡的書辦、說合官司的掮客，常在這裡喝茶談事。" },
+    yt_wumen: { name: "午門", desc: "宮城的午門，五更天不到，應殿試的新科進士就在這裡排班候著。" },
+    yt_yan: { name: "嚴家", desc: "一戶殷實人家的臥房，床上躺著一個病得奄奄一息的人，桌上點著一盞燈，燈盞裡點著兩莖燈草。" },
+    yt_gate: { name: "聚寶門", desc: "應天府南面的城門聚寶門，進城出城的人絡繹不絕。" },
+    yt_field: { name: "城外", desc: "聚寶門外的田野，遠遠可以看見城牆。" },
+    yt_lake: { name: "湖邊", desc: "城外一片湖，湖裡十來枝荷花，苞子上清水滴滴，荷葉上水珠滾來滾去。湖邊柳樹下坐著一個少年，正在畫荷花。" },
+    yt_water: { name: "湖水", desc: "一片清亮的湖水。" },
+  },
+});

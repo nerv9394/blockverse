@@ -7,6 +7,8 @@ import { verifyImport } from "../dist/shared/journal.js";
 import { canRaise, rankOf, formatMoney } from "../dist/shared/martial.js";
 import { clockAt, formatClock } from "../dist/shared/time.js";
 import { parse } from "../dist/shared/commands.js";
+const cur = (m) => (m.quests?.list ?? (m.quests?.active ? [m.quests.active] : [])).at(-1);
+const actives = (m) => (m.quests?.list ?? (m.quests?.active ? [m.quests.active] : [])).length;
 
 export function hero(g, id = "p", name = "阿明") {
   const p = g.addPlayer(id, name);
@@ -817,7 +819,7 @@ test("王教頭's errand: three wild dogs, then report for the reward; the next 
   const r = g.apply({ type: "ask", player: "p", target: "王教頭", topic: "任務" });
   assert.equal(r.ok, true);
   assert.ok(r.message.includes("野狗"));
-  assert.equal(m.quests.active.id, "wang-dogs");
+  assert.equal(cur(m).id, "wang-dogs");
   assert.equal(g.apply({ type: "quest", player: "p", target: "店小二" }).ok, false, "not here");
   assert.ok(g.apply({ type: "report", player: "p" }).message.includes("0/3"));
   m.skills.unarmed = { lv: 30, pts: 0 }; m.skills.dodge = { lv: 30, pts: 0 }; m.exp = 50;
@@ -828,7 +830,7 @@ test("王教頭's errand: three wild dogs, then report for the reward; the next 
     for (let i = 0; i < 200 && !dog.dead; i++) { m.qi.cur = m.qi.max; m.qi.eff = m.qi.max; g.apply({ type: "tick", player: "p" }); }
     for (let i = 0; i < 50 && dog.dead; i++) g.apply({ type: "tick", player: "p" });
   }
-  assert.equal(m.quests.active.progress, 3);
+  assert.equal(cur(m).progress, 3);
   p.x = -5; p.y = 2;
   const exp = m.exp, money = m.money;
   const done = g.apply({ type: "report", player: "p" });
@@ -836,7 +838,7 @@ test("王教頭's errand: three wild dogs, then report for the reward; the next 
   assert.equal(m.exp, exp + 30);
   assert.equal(m.money, money + 50);
   assert.equal(m.quests.done["wang-dogs"], 1);
-  assert.equal(m.quests.active, undefined);
+  assert.equal(cur(m), undefined);
   assert.ok(g.apply({ type: "quest", player: "p", target: "王教頭" }).message.includes("狌狌"), "the next errand");
 });
 
@@ -1513,11 +1515,11 @@ test("人物劇情 and 迷題: hidden topics, a quest found by asking, a secret 
   const temple = g.world.places.findRoom("temple");
   p.x = temple.x; p.y = temple.y;
   g.apply({ type: "tick", player: "p" });
-  assert.equal(m.quests.active.progress, 0, "no jade on the neck yet");
+  assert.equal(cur(m).progress, 0, "no jade on the neck yet");
   p.inventory.yutianyu = 1;
   assert.equal(g.apply({ type: "wear", player: "p", item: "yutianyu" }).ok, true);
   g.apply({ type: "tick", player: "p" });
-  assert.equal(m.quests.active.progress, 1, "空空兒 strikes once and misses");
+  assert.equal(cur(m).progress, 1, "空空兒 strikes once and misses");
   while (!clockAt(g.time).night) g.apply({ type: "tick", player: "p" });
   const n2 = g.npcs.get("nieyinniang");
   p.x = n2.x; p.y = n2.y;
@@ -1537,7 +1539,7 @@ test("巧取三寶: a drink buys the 莊丁's 腰牌; with it and the name 費�
   const guard = g.npcs.get("zuili");
   p.x = guard.x; p.y = guard.y;
   g.apply({ type: "say", player: "p", text: "我是費七" });
-  assert.equal(m.quests.active.progress, 0, "no 腰牌 yet");
+  assert.equal(cur(m).progress, 0, "no 腰牌 yet");
   const hand = g.npcs.get("zhuangding");
   p.x = hand.x; p.y = hand.y;
   p.inventory.shaojiu = 1;
@@ -1545,7 +1547,7 @@ test("巧取三寶: a drink buys the 莊丁's 腰牌; with it and the name 費�
   assert.equal(p.inventory.yaopai, 1, "the drink buys the 腰牌");
   p.x = guard.x; p.y = guard.y;
   g.apply({ type: "say", player: "p", text: "我是費七，奉五員外之命來提東西" });
-  assert.equal(m.quests.active.progress, 1);
+  assert.equal(cur(m).progress, 1);
   p.x = zhan.x; p.y = zhan.y;
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   m.jing.cur = m.jing.max = 1000;
@@ -1562,9 +1564,9 @@ test("紅線之問: asked about the 金合 at night, the answer 太乙 said in t
   p.x = h.x; p.y = h.y;
   assert.ok(g.apply({ type: "ask", player: "p", target: "紅線", topic: "金合" }).message.includes("紅線之問"));
   g.apply({ type: "say", player: "p", text: "北斗" });
-  assert.equal(m.quests.active.progress, 0, "a wrong answer does nothing");
+  assert.equal(cur(m).progress, 0, "a wrong answer does nothing");
   g.apply({ type: "say", player: "p", text: "是太乙神名" });
-  assert.equal(m.quests.active.progress, 1);
+  assert.equal(cur(m).progress, 1);
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   m.jing.cur = m.jing.max = 1000;
   assert.equal(g.apply({ type: "learn", player: "p", target: "紅線", skill: "longwenbi", times: 1 }).ok, true);
@@ -1644,9 +1646,9 @@ test("三指之謎 (《崑崙奴》): both parts of the answer, said to 磨勒 a
   p.x = street.x; p.y = street.y;
   assert.ok(g.apply({ type: "ask", player: "p", target: "磨勒", topic: "啞謎" }).message.includes("三指之謎"));
   g.apply({ type: "say", player: "p", text: "十五" });
-  assert.equal(m.quests.active.progress, 0, "half an answer is not enough");
+  assert.equal(cur(m).progress, 0, "half an answer is not enough");
   g.apply({ type: "say", player: "p", text: "十五日夜，第三院" });
-  assert.equal(m.quests.active.progress, 1);
+  assert.equal(cur(m).progress, 1);
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   m.jing.cur = m.jing.max = 1000;
   assert.equal(g.apply({ type: "learn", player: "p", target: "磨勒", skill: "feiteng", times: 1 }).ok, true);
@@ -1668,9 +1670,9 @@ test("柳毅傳書 (generation 9): the letter knocked three times on the 社橘 
   const tree = g.world.places.findRoom("dt_orange");
   p.x = tree.x; p.y = tree.y;
   g.apply({ type: "emote", player: "p", text: "在樹上叩了一下" });
-  assert.equal(m.quests.active.progress, 0, "once is not the way");
+  assert.equal(cur(m).progress, 0, "once is not the way");
   g.apply({ type: "emote", player: "p", text: "解下腰帶，在橘樹上叩了三下" });
-  assert.equal(m.quests.active.progress, 1);
+  assert.equal(cur(m).progress, 1);
   p.x = nu.x; p.y = nu.y;
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.equal(p.inventory.kaishuixi, 1);
@@ -1942,9 +1944,9 @@ test("方寸山求道 (generation 10, 《西遊記》): the 祖師's three knock
   const back = g.world.places.findRoom("fc_back");
   p.x = back.x; p.y = back.y;
   g.apply({ type: "tick", player: "p" });
-  assert.equal(m.quests.active.progress, 0, "only at 三更");
+  assert.equal(cur(m).progress, 0, "only at 三更");
   while (clockAt(g.time).shichen !== 0) g.apply({ type: "tick", player: "p" });
-  assert.equal(m.quests.active.progress, 1, "at 子時 by the back door");
+  assert.equal(cur(m).progress, 1, "at 子時 by the back door");
   p.x = zs.x; p.y = zs.y;
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.equal(m.cultivator, true);
@@ -1967,7 +1969,7 @@ test("梁山泊 (generation 11): 朱貴's arrow brings the boat; a 投名狀 bef
   const sj = g.npcs.get("songjiang");
   p.x = sj.x; p.y = sj.y;
   assert.ok(g.apply({ type: "quest", player: "p", target: "宋江" }).message.includes("投名狀"));
-  m.quests.active.progress = 1;
+  cur(m).progress = 1;
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   p.x = lc.x; p.y = lc.y;
   assert.equal(g.apply({ type: "apprentice", player: "p", target: "林沖" }).ok, true);
@@ -1996,7 +1998,7 @@ test("三顧茅廬 (generation 12): leave word, come again in the snow, then wai
   let guard = 0;
   while (weatherAt(g.world.seed, g.time)?.id !== "snow" && guard++ < 400) g.time += WEATHER_TICKS;
   g.apply({ type: "tick", player: "p" });
-  assert.equal(m.quests.active.progress, 1, "in the snow");
+  assert.equal(cur(m).progress, 1, "in the snow");
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.ok(g.apply({ type: "ask", player: "p", target: "童子", topic: "孔明" }).message.includes("三顧茅廬"));
   const yard = g.world.places.findRoom("lz_yard");
@@ -2004,9 +2006,9 @@ test("三顧茅廬 (generation 12): leave word, come again in the snow, then wai
   for (let i = 0; i < 20; i++) g.apply({ type: "tick", player: "p" });
   g.apply({ type: "say", player: "p", text: "先生醒了沒有？" });
   for (let i = 0; i < 20; i++) g.apply({ type: "tick", player: "p" });
-  assert.equal(m.quests.active.progress, 0, "speaking started the wait over");
+  assert.equal(cur(m).progress, 0, "speaking started the wait over");
   for (let i = 0; i < 10; i++) g.apply({ type: "tick", player: "p" });
-  assert.equal(m.quests.active.progress, 1, "he wakes");
+  assert.equal(cur(m).progress, 1, "he wakes");
   p.x = tz.x; p.y = tz.y;
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   const zg = g.npcs.get("zhugeliang");
@@ -2033,7 +2035,7 @@ test("二仙山 (generation 12): 公孫勝's letter, then 羅真人's quiet nigh
   const ge = g.world.places.findRoom("ex_ge");
   p.x = ge.x; p.y = ge.y;
   for (let i = 0; i < 48; i++) g.apply({ type: "tick", player: "p" });
-  assert.equal(m.quests.active.progress, 1);
+  assert.equal(cur(m).progress, 1);
   p.x = guan.x; p.y = guan.y;
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.equal(m.cultivator, true);
@@ -2064,11 +2066,11 @@ test("溫酒斬華雄 (generation 13): the quest fails if the wine cools first (
   assert.ok(g.apply({ type: "ask", player: "p", target: "關羽", topic: "華雄" }).message.includes("溫酒斬華雄"));
   let late = "";
   for (let i = 0; i < 30; i++) { const r = g.apply({ type: "tick", player: "p" }); late += (r.events ?? []).map((e) => e.text).join(""); }
-  assert.equal(m.quests.active, undefined, "the wine went cold");
+  assert.equal(cur(m), undefined, "the wine went cold");
   assert.ok(late.includes("涼透"));
   // in time
   assert.ok(g.apply({ type: "ask", player: "p", target: "關羽", topic: "華雄" }).message.includes("溫酒斬華雄"));
-  m.quests.active.progress = 1;
+  cur(m).progress = 1;
   for (let i = 0; i < 30; i++) g.apply({ type: "tick", player: "p" });
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   m.jing.cur = m.jing.max = 1000; m.pot = 100;
@@ -2090,7 +2092,7 @@ test("單騎救主 (generation 13): 阿斗 is found in the dry well, carried to 
   const bridge = g.world.places.findRoom("cb_bridge");
   p.x = bridge.x; p.y = bridge.y;
   g.apply({ type: "tick", player: "p" });
-  assert.equal(m.quests.active.progress, 1);
+  assert.equal(cur(m).progress, 1);
   p.x = zy.x; p.y = zy.y;
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.equal(p.inventory.adou, undefined, "阿斗 goes back to his people");
@@ -2148,9 +2150,9 @@ test("generation 15: 姜子牙's straight hook fishes for 王侯 (打神鞭); �
   p.x = jz.x; p.y = jz.y;
   assert.ok(g.apply({ type: "ask", player: "p", target: "姜子牙", topic: "釣什麼" }).message.includes("願者上鉤"));
   g.apply({ type: "say", player: "p", text: "你釣的是魚" });
-  assert.equal(m.quests.active.progress, 0);
+  assert.equal(cur(m).progress, 0);
   g.apply({ type: "say", player: "p", text: "你釣的是王與侯" });
-  assert.equal(m.quests.active.progress, 1);
+  assert.equal(cur(m).progress, 1);
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.equal(p.inventory.dashenbian, 1);
   // 許都
@@ -2159,7 +2161,7 @@ test("generation 15: 姜子牙's straight hook fishes for 王侯 (打神鞭); �
   assert.ok(g.apply({ type: "ask", player: "p", target: "左慈", topic: "柑子" }).message.includes("擲杯戲曹操"));
   p.inventory.ganzi = 1;
   g.apply({ type: "emote", player: "p", text: "當眾剝開柑子" });
-  assert.equal(m.quests.active.progress, 1);
+  assert.equal(cur(m).progress, 1);
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.equal(m.cultivator, true);
   // 陳塘關 → 崑崙
@@ -2199,4 +2201,107 @@ test("花果山 (generation 16): jump through the 水簾 into the cave and back;
   assert.equal(g.world.placeAt(p.x, p.y)?.room, "hg_pool", "a 筋斗雲 away");
   assert.equal(g.apply({ type: "transform", player: "p" }).ok, true);
   assert.ok(m.hidden > 0, "the beasts no longer see you");
+});
+
+test("應天府 (generation 17): the 文舉 road from 童生 to 狀元, 范進中舉, 兩莖燈草, and 槍替 against 查辦 (several quests at once)", () => {
+  const g = new Game("rulin", 17);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const room = (id) => { const r = g.world.places.findRoom(id); p.x = r.x; p.y = r.y; };
+  const ticks = (n) => { for (let i = 0; i < n; i++) g.apply({ type: "tick", player: "p" }); };
+  // several quests in hand at once
+  to("zhoujin");
+  assert.equal(g.apply({ type: "quest", player: "p", target: "周進" }).ok, true);
+  to("fanmu");
+  assert.equal(g.apply({ type: "quest", player: "p", target: "范母" }).ok, true);
+  assert.equal(m.quests.list.length, 2);
+  // 范進中舉: wine for the butcher, who slaps him awake
+  to("hutuhu");
+  p.inventory.shaojiu = 1;
+  assert.equal(g.apply({ type: "give", player: "p", target: "胡屠戶", item: "shaojiu", count: 1 }).ok, true);
+  assert.equal(p.inventory.laomuji, 1);
+  to("fanmu");
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(m.quests.list.length, 1);
+  // 童生 → 秀才
+  m.skills.literate = { lv: 20, pts: 0 };
+  to("zhoujin");
+  assert.ok(g.apply({ type: "report", player: "p" }).message.includes("童生"));
+  assert.equal(m.degrees["文舉"], "tongsheng");
+  assert.equal(g.apply({ type: "quest", player: "p", target: "周進" }).ok, true);
+  room("yt_cell");
+  ticks(10); g.apply({ type: "say", player: "p", text: "好難" }); ticks(20);
+  assert.equal(cur(m).progress, 0, "a word in the cell starts it over");
+  ticks(5);
+  assert.equal(cur(m).progress, 1);
+  to("zhoujin");
+  g.apply({ type: "report", player: "p" });
+  assert.equal(m.degrees["文舉"], "xiucai");
+  // 對立: take 潘三's 浮票, then hand it to the 學道
+  to("pansan");
+  assert.equal(g.apply({ type: "ask", player: "p", target: "潘三", topic: "槍手" }).ok, true);
+  assert.equal(p.inventory.fupiao, 1);
+  to("zhoujin");
+  assert.equal(g.apply({ type: "ask", player: "p", target: "周進", topic: "槍替" }).ok, true);
+  assert.equal(m.quests.list.length, 2, "both sides in hand");
+  const r = g.apply({ type: "report", player: "p" });
+  assert.ok(r.message.includes("槍替"), "the cheat's errand is closed");
+  assert.equal(actives(m), 0);
+  assert.equal(m.degrees["文舉"], "xiucai", "an honest 秀才 still");
+  to("pansan");
+  assert.equal(g.apply({ type: "ask", player: "p", target: "潘三", topic: "槍手" }).message.includes("接了任務"), false, "closed for good");
+  // 鄉試 at night → 舉人; the butcher fawns
+  to("zhoujin");
+  g.apply({ type: "quest", player: "p", target: "周進" });
+  while (!clockAt(g.time).night) g.time++;
+  room("yt_cell");
+  ticks(36);
+  to("zhoujin");
+  g.apply({ type: "report", player: "p" });
+  assert.equal(m.degrees["文舉"], "juren");
+  room("yt_street");
+  const mk = g.world.places.findRoom("yt_market");
+  p.x = mk.x + 1; p.y = mk.y;
+  g.apply({ type: "move", player: "p", dir: "w" });
+  assert.equal(p.inventory.zhurou, 2, "老爺！");
+  // 會試: 蘇軾 was a 宋 man; 殿試 at 寅時 by the 午門
+  to("zhoujin");
+  g.apply({ type: "quest", player: "p", target: "周進" });
+  g.apply({ type: "say", player: "p", text: "蘇軾是宋朝人" });
+  g.apply({ type: "report", player: "p" });
+  assert.equal(m.degrees["文舉"], "jinshi");
+  to("huangmen");
+  g.apply({ type: "quest", player: "p", target: "黃門官" });
+  while (clockAt(g.time).shichen !== 2) g.time++;
+  room("yt_wumen");
+  ticks(12);
+  to("huangmen");
+  g.apply({ type: "report", player: "p" });
+  assert.equal(m.degrees["文舉"], "zhuangyuan");
+  assert.equal(p.inventory.zhuangyuanpao, 1);
+  // 嚴監生: the second wick
+  to("zhaoshi");
+  g.apply({ type: "ask", player: "p", target: "趙氏", topic: "手指" });
+  g.apply({ type: "emote", player: "p", text: "挑掉一莖燈草" });
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+});
+
+test("槍替: the money, then 革去功名 and the 文舉 road closed", () => {
+  const g = new Game("rulin2", 17);
+  const p = hero(g);
+  const m = p.martial;
+  m.degrees = { "文舉": "xiucai" };
+  m.quests = { done: { "yt-tongsheng": 1, "yt-yuanshi": 1 } };
+  const n = g.npcs.get("pansan"); p.x = n.x; p.y = n.y;
+  g.apply({ type: "ask", player: "p", target: "潘三", topic: "槍手" });
+  const c = g.world.places.findRoom("yt_cell"); p.x = c.x; p.y = c.y;
+  for (let i = 0; i < 24; i++) g.apply({ type: "tick", player: "p" });
+  p.x = n.x; p.y = n.y;
+  const before = m.money;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(m.money - before, 50_000);
+  assert.equal(m.degrees["文舉"], undefined, "革去功名");
+  const z = g.npcs.get("zhoujin"); p.x = z.x; p.y = z.y;
+  assert.equal(g.apply({ type: "quest", player: "p", target: "周進" }).ok, false, "no 鄉試 for the stripped");
 });

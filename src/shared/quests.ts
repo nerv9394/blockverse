@@ -23,7 +23,11 @@ export interface QuestDef extends Rec {
       waits?: number;
       /** Where it takes you when it comes true (through the waterfall into 水簾洞). */
       moveTo?: string } };
-  reward: { exp?: number; pot?: number; money?: number; item?: { id: string; count: number }; cultivator?: boolean };
+  reward: { exp?: number; pot?: number; money?: number; item?: { id: string; count: number }; cultivator?: boolean;
+    /** 功名 granted (C.degrees id; never lowers what is held). */
+    degree?: string;
+    /** 革去功名: every degree of this track is taken away. */
+    strip?: string };
   /** May be taken again after it is done. */
   repeat?: boolean;
   /** Another quest that must be done first. */
@@ -32,6 +36,8 @@ export interface QuestDef extends Rec {
   minExp?: number;
   /** A step of the 引導劇情 (the newcomer's first steps), in this order; `guide` points to the next one. */
   guide?: number;
+  /** Offered only to those holding this degree (or higher in its track). */
+  degree?: string;
   /** Offered only to 修士. */
   cultivator?: boolean;
   /** An item taken from you when you report (a child handed back, a found treasure). */
@@ -44,14 +50,45 @@ export interface QuestDef extends Rec {
   gives?: { id: string; count: number };
   /** Offered only when the giver is asked about this topic (a word found out elsewhere), never by plain 任務. */
   askTopic?: string;
+  /** 對立: quests on the other side. Doing this one fails any of them in hand and closes them for good (and the
+   *  other way round). */
+  against?: string[];
   /** Offered only to characters born with one of these 天命. */
   destiny?: string[];
 }
 
-/** A character's quests: the one in hand (with progress), and how many times each was done. */
+/** One quest in hand, with its progress. */
+export interface ActiveQuest { id: string; progress: number; waited?: number; since?: number }
+
+/** A character's quests: those in hand (several at once, up to QUEST_MAX), and how many times each was done. */
 export interface QuestLog {
-  active?: { id: string; progress: number; waited?: number; since?: number };
+  /** Older saves: the single quest in hand (read by `actives`, moved into `list` on the next change). */
+  active?: ActiveQuest;
+  list?: ActiveQuest[];
   done: Record<string, number>;
+  /** Quests closed for good: an opposed one (`against`) was done first. */
+  failed?: string[];
+}
+
+/** How many quests a character may carry at once. */
+export const QUEST_MAX = 5;
+
+/** The quests in hand. */
+export function actives(log?: QuestLog): ActiveQuest[] {
+  return log?.list ?? (log?.active ? [log.active] : []);
+}
+
+/** Take one up. */
+export function addActive(log: QuestLog, a: ActiveQuest): void {
+  log.list = [...actives(log), a];
+  delete log.active;
+}
+
+/** Put one down (done, failed or given up). */
+export function dropActive(log: QuestLog, id: string): void {
+  const rest = actives(log).filter((a) => a.id !== id);
+  delete log.active;
+  if (rest.length) log.list = rest; else delete log.list;
 }
 
 /** How far a quest is, in words. */

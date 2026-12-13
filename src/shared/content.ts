@@ -8,6 +8,7 @@ import { LOCALES } from "./data/locales.js";
 import { DESTINIES, type DestinyDef } from "./data/destinies.js";
 import { WEATHERS, type WeatherDef } from "./data/weathers.js";
 import { REALMS, type RealmDef } from "./data/realms.js";
+import { DEGREES, type DegreeDef } from "./data/degrees.js";
 import type { LocaleDef } from "./i18n.js";
 import type { GenderDef, RaceDef } from "./character.js";
 import type { SkillDef } from "./skills.js";
@@ -140,6 +141,8 @@ export const C = {
   destinies: new Registry<DestinyDef>("destinies", DESTINIES),
   weathers: new Registry<WeatherDef>("weathers", WEATHERS),
   realms: new Registry<RealmDef>("realms", REALMS),
+  /** 功名 (科舉 degrees), by track. */
+  degrees: new Registry<DegreeDef>("degrees", DEGREES),
 };
 
 /** Every reference between records that points at nothing (empty when the content is sound). */
@@ -204,6 +207,10 @@ export function checkContent(): string[] {
     if (q.askTopic) need(Object.keys(C.npcs.get(q.giver)?.ask ?? {}).some((k) => k.replace(/^~/, "").split("|").some((w) => q.askTopic!.split("|").includes(w))), `quest ${q.id}: giver has no topic ${q.askTopic}`);
     for (const d of q.destiny ?? []) need(C.destinies.has(d), `quest ${q.id}: destiny ${d}`);
     if (q.reward.item) need(C.items.has(q.reward.item.id), `quest ${q.id}: reward ${q.reward.item.id}`);
+    if (q.reward.degree) need(C.degrees.has(q.reward.degree), `quest ${q.id}: degree ${q.reward.degree}`);
+    if (q.reward.strip) need(C.degrees.list().some((d) => d.track === q.reward.strip), `quest ${q.id}: strip track ${q.reward.strip}`);
+    for (const x of q.against ?? []) need(C.quests.has(x), `quest ${q.id}: against ${x}`);
+    if (q.degree) need(C.degrees.has(q.degree), `quest ${q.id}: needs degree ${q.degree}`);
   }
   const tags = new Set(C.npcs.list().flatMap((n) => n.tags ?? []));
   for (const r of C.reactions.list()) {
@@ -211,6 +218,7 @@ export function checkContent(): string[] {
     else need(!!r.tags?.length && r.tags.some((t) => tags.has(t)), `reaction ${r.id}: no NPC has its tags`);
     if (r.with) need(C.npcs.has(r.with), `reaction ${r.id}: with ${r.with}`);
     if (r.item) need(C.items.has(r.item.id), `reaction ${r.id}: item ${r.item.id}`);
+    if (r.degree) need(C.degrees.has(r.degree), `reaction ${r.id}: degree ${r.degree}`);
     for (const w of r.weather ?? []) need(C.weathers.has(w), `reaction ${r.id}: weather ${w}`);
     if (r.disciple && r.disciple !== "self") need(C.npcs.has(r.disciple), `reaction ${r.id}: disciple of ${r.disciple}`);
     need(r.lines.length > 0 || !!r.effect, `reaction ${r.id}: does nothing`);

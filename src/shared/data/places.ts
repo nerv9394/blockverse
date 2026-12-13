@@ -1470,3 +1470,57 @@ PLACES.push({
     hw_shore: { name: "海岸", desc: "通往海外諸國的海岸。" },
   },
 });
+
+// ---------- world generation 31: 《搜神記》 干將舊宅 (〈三王墓〉) and 庸嶺 (〈李寄〉) ----------
+PLACES.push({
+  id: "ganjiang", name: "干將舊宅", kind: "scene", since: 31,
+  origin: { x: 160, y: 60 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 28, maxDist: 66 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^S^^",
+    "hTFh^",
+    "..:..",
+    "..:..",
+    "..:..",
+  ],
+  legend: {
+    "^": { tile: "stone", room: "gj_hill" }, S: { tile: "grass", room: "gj_pine" }, h: { tile: "house", room: "gj_wall" },
+    T: { tile: "hut", room: "gj_hall" }, F: { tile: "hut", room: "gj_forge" }, ".": { tile: "grass", room: "gj_field" },
+    ":": { tile: "road", room: "gj_road" },
+  },
+  rooms: {
+    gj_hill: { name: "南山", desc: "舊宅南面的山。" },
+    gj_pine: { name: "堂後石上", desc: "屋後一塊大石，石上長著一棵老松，松根盤在石頭上。",
+      finds: { item: "ganjiangjian", text: "你想起那句話：「出戶望南山，松生石上，劍在其背。」你繞到松樹背後，用斧子劈開松根——裡面藏著一口劍，寒光照人，正是干將的雄劍！" } },
+    gj_wall: { name: "院牆", desc: "舊宅的院牆。" },
+    gj_hall: { name: "舊宅堂屋", desc: "一間破舊的堂屋，堂前一根老柱，柱下墊著一塊石頭。一個婦人坐在堂中，望著南山發呆。" },
+    gj_forge: { name: "劍爐", desc: "早已熄滅的劍爐，爐邊堆著冷了的鐵渣。這是干將當年為楚王鑄劍的地方，三年乃成。" },
+    gj_field: { name: "楚地田野", desc: "楚國的田野。" },
+    gj_road: { name: "鄉路", desc: "通往干將舊宅的小路。" },
+  },
+});
+
+PLACES.push({
+  id: "yongling", name: "庸嶺", kind: "scene", since: 31,
+  origin: { x: -160, y: 60 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 32, maxDist: 70 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^C^^",
+    "^h:L^",
+    "..:..",
+    "..:..",
+    "..:..",
+  ],
+  legend: {
+    "^": { tile: "stone", room: "yl_rock" }, C: { tile: "cave", room: "yl_cave" }, h: { tile: "house", room: "yl_house" },
+    L: { tile: "hut", room: "yl_li" }, ".": { tile: "grass", room: "yl_field" }, ":": { tile: "road", room: "yl_path" },
+  },
+  rooms: {
+    yl_rock: { name: "庸嶺", desc: "東越閩中的庸嶺，高數十里。" },
+    yl_cave: { name: "蛇穴", desc: "嶺西北隰中的一個大穴，洞口腥風陣陣，地上散著白骨。據說洞裡的大蛇長七八丈，大十餘圍。" },
+    yl_house: { name: "村舍", desc: "嶺下的村舍。" },
+    yl_li: { name: "李家", desc: "將樂縣李誕的家。家裡有六個女兒，最小的叫李寄。" },
+    yl_field: { name: "嶺下", desc: "庸嶺下的田野，村人說起那條大蛇，個個色變。" },
+    yl_path: { name: "上嶺小路", desc: "通往蛇穴的小路，路邊有一座祭蛇的小廟。" },
+  },
+});

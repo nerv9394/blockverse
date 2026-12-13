@@ -137,4 +137,8 @@ export const ITEMS: ItemDef[] = [
   { id: "qingmatou", name: "青麻頭", places: null, price: 300, cricket: 40 },
   { id: "qingxiangjinchi", name: "青項金翅", places: null, price: 0, cricket: 75 },
   { id: "xiaocuzhi", name: "小促織", places: null, price: 0, cricket: 95 },
+  // 《搜神記》 (world generation 31)
+  { id: "ganjiangjian", name: "干將劍", places: null, price: 0, weapon: { kind: "sword", damage: 45 } },
+  { id: "mojianjian", name: "莫邪劍", places: null, price: 0, weapon: { kind: "sword", damage: 42 } },
+  { id: "michao", name: "蜜麨", places: null, price: 20, food: { qi: 15 } },
 ];

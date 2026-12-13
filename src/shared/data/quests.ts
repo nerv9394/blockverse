@@ -1020,4 +1020,30 @@ export const QUESTS: QuestDef[] = [
       text: "你對商人說：「這價錢太便宜了，我得多給些！」商人大驚：「豈有此理！貨這麼差，怎能多收？」兩人推讓半天，最後各讓一步，你按原價買了下來，旁邊的人都點頭稱讚：「這才是君子！」" } },
     reward: { exp: 800, pot: 300, virtue: 10 },
   },
+  // ---------- 干將舊宅 (world generation 31; 《搜神記·三王墓》): the hidden sword, for the son or for the king ----------
+  {
+    id: "gj-gei-chi", name: "劍歸眉間尺", giver: "moye", askTopic: "干將|丈夫|雄劍",
+    intro: "莫邪道：「你若找到了那口雄劍，交給我兒子赤吧。」",
+    done: "赤捧著父親的劍，跪在地上，對著南山磕了三個頭。莫邪把自己的雌劍交給你：「這口莫邪劍，你拿著吧。」",
+    goal: { bring: { item: "ganjiangjian", count: 1 } },
+    reward: { exp: 1_500, pot: 600, virtue: 15, item: { id: "mojianjian", count: 1 } },
+    against: ["gj-xian-wang"],
+  },
+  {
+    id: "gj-xian-wang", name: "獻劍楚王", giver: "chuwangshi", askTopic: "雄劍|懸賞|千金",
+    intro: "使者道：「找到劍，交給我。」",
+    done: "使者捧著雄劍，眉開眼笑，把千金推給你：「大王從此可以高枕無憂了！」你走出門時，聽見舊宅裡傳來少年壓抑的哭聲。",
+    goal: { bring: { item: "ganjiangjian", count: 1 } },
+    reward: { money: 100_000, virtue: -20 },
+    against: ["gj-gei-chi"],
+  },
+  // ---------- 庸嶺 (world generation 31; 《搜神記·李寄》) ----------
+  {
+    id: "yl-zhanshe", name: "李寄斬蛇", giver: "liji", askTopic: "大蛇|蛇|祭蛇",
+    intro: "李寄把一包蜜麨交給你：「夜裡帶著它到蛇穴去，等那大蛇出來吃，趁牠埋頭的時候動手！」",
+    done: "李寄提著劍，到洞裡看了看那九個女子的骸骨，一一收了出來，嘆道：「汝曹怯弱，為蛇所食，甚可哀愍。」她把劍還給主人，回家去了。後來越王聽說了，聘她為后。",
+    gives: { id: "michao", count: 3 },
+    goal: { kill: { npc: "dashe", count: 1 } },
+    reward: { exp: 3_000, pot: 1_000, virtue: 20 },
+  },
 ];

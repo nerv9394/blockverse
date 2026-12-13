@@ -2900,3 +2900,24 @@ test("海外諸國 (generation 30): 君子國 haggles upward; in 大人國 the c
   const text = [r.message, ...(r.events ?? []).map((e) => e.text)].join(" ");
   assert.ok(text.includes("黑雲"), text);
 });
+
+test("《搜神記》 (generation 31): the sword behind the pine, for 眉間尺 or for the king; 李寄 and the great snake", () => {
+  const g = new Game("soushen", 31);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const room = (id) => { const r = g.world.places.findRoom(id); p.x = r.x; p.y = r.y; };
+  to("moye"); g.apply({ type: "ask", player: "p", target: "莫邪", topic: "雄劍" });
+  to("chuwangshi"); g.apply({ type: "ask", player: "p", target: "使者", topic: "千金" });
+  room("gj_pine"); g.apply({ type: "search", player: "p" });
+  assert.equal(p.inventory.ganjiangjian, 1);
+  to("moye");
+  const r = g.apply({ type: "report", player: "p" });
+  assert.ok(r.message.includes("獻劍楚王"));
+  assert.equal(p.inventory.mojianjian, 1);
+  to("liji"); g.apply({ type: "ask", player: "p", target: "李寄", topic: "大蛇" });
+  assert.equal(p.inventory.michao, 3);
+  cur(m).progress = 1;
+  g.apply({ type: "report", player: "p" });
+  assert.equal(m.virtue, 35);
+});

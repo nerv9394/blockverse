@@ -9,8 +9,11 @@ export class Registry<T extends Rec> {
   /** Goes up on every add or remove, so lookups built from the records know when to rebuild. */
   version = 0;
 
+  /** Ids given twice in the records it was built from (the later one wins; checkContent reports them). */
+  readonly dupes: string[] = [];
+
   constructor(readonly kind: string, records: readonly T[] = []) {
-    for (const r of records) this.add(r);
+    for (const r of records) { if (this.map.has(r.id)) this.dupes.push(r.id); this.add(r); }
   }
 
   /** Add a record, or replace the one with the same id. */

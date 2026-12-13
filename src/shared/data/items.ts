@@ -15,7 +15,7 @@ export const ITEMS: ItemDef[] = [
   { id: "mantou",  name: "饅頭",   places: null, price: 10,  food: { qi: 25, meal: "full" } },
   { id: "shaoji",  name: "燒雞",   places: null, price: 50,  food: { qi: 80, jing: 30, meal: "feast" } },
   { id: "jinchuang", name: "金創藥", places: null, price: 200, food: { heal: 50, qi: 20 } },
-  { id: "xianyu",  name: "鮮魚",   places: null, price: 15,  food: { qi: 35, meal: "full" } },
+  { id: "xianyu",  name: "鮮魚",   places: null, price: 15,  food: { qi: 35, meal: "full" }, catch: { weight: 6, level: 0 } },
   { id: "qingcha", name: "清茶",   places: null, price: 5,   food: { jing: 25, meal: "tea" } },
   { id: "shaojiu", name: "燒酒",   places: null, price: 20,  food: { qi: 15, condition: { id: "drunk", ticks: 15 }, meal: "courage" } },
   { id: "jiedu",   name: "解毒丹", places: null, price: 150, food: { cure: "poison" } },
@@ -145,4 +145,10 @@ export const ITEMS: ItemDef[] = [
   { id: "biaohuo", name: "鏢貨", places: null, price: 0 },
   // 瓜洲渡口 (world generation 32)
   { id: "yemingzhu", name: "夜明珠", places: null, price: 20000 },
+  // 釣魚 (an everyday pastime)
+  { id: "yugan", name: "魚竿", places: null, price: 60, rod: true },
+  { id: "liyu", name: "鯉魚", places: null, price: 40, food: { qi: 50, meal: "full" }, catch: { weight: 3, level: 10 } },
+  { id: "guiyu", name: "鱖魚", places: null, price: 120, food: { qi: 70, jing: 20, meal: "full" }, catch: { weight: 2, level: 25 } },
+  { id: "jinli", name: "金色鯉魚", places: null, price: 3000, catch: { weight: 0.3, level: 50 } },
+  { id: "pojiaoxie", name: "破草鞋", places: null, price: 0, catch: { weight: 1, level: 0 } },
 ];

@@ -75,6 +75,10 @@ export interface ItemDef {
   charm?: { neili: number; stun?: number; dmg?: number; heal?: number; ward?: number; recall?: boolean; keep?: boolean };
   /** Worn, it parts the water before you: tiles with `wade` become walkable. */
   wading?: boolean;
+  /** A fishing rod (釣魚, rules/fishing.ts). */
+  rod?: boolean;
+  /** What a line may bring up: drawn by `weight` once the 釣魚 art reaches `level`. */
+  catch?: { weight: number; level: number };
   /** A cricket's strength (鬥蟲, rules/cricket.ts). */
   cricket?: number;
   /** 糧草: troops in battle eat it (rules/army.ts). */
@@ -154,6 +158,7 @@ export function checkContent(): string[] {
   const bad: string[] = [];
   const need = (ok: boolean, what: string) => { if (!ok) bad.push(what); };
   need(C.tiles.has(DUG_TILE), `DUG_TILE ${DUG_TILE}`);
+  for (const reg of Object.values(C) as Registry<{ id: string }>[]) for (const d of reg.dupes ?? []) bad.push(`${reg.kind}: id ${d} given twice`);
   for (const t of C.tiles.list()) if (t.drop) need(C.items.has(t.drop), `tile ${t.id}: drop ${t.drop}`);
   for (const i of C.items.list()) if (i.places) need(C.tiles.has(i.places), `item ${i.id}: places ${i.places}`);
   for (const i of C.items.list()) if (i.weapon) need(!!C.skills.find((s) => !s.basic && s.weapon === i.weapon!.kind), `item ${i.id}: no skill for weapon ${i.weapon.kind}`);

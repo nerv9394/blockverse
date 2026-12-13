@@ -124,6 +124,10 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - Everyday jobs: 賭坊 (rules/dice.ts, `NpcDef.dice` {min,max}: `gamble` 大/小 with three dice, triples the house's; 莊家 in
   應天府's 秦淮茶樓, chips 押大 / 押小); 押鏢 (威遠鏢局 總鏢頭 on 清平縣's 衙前街: repeatable askTopic quests per route, each
   `gives` a 鏢貨 and `within` a time, a carry secret at the destination; asking again gives the next route). Help page 營生.
+- More everyday: 釣魚 (rules/fishing.ts: a rod `ItemDef.rod` beside water, `fish` costs `FISH_JING` 精; catches are items with
+  `ItemDef.catch` {weight, level} drawn by weight under the 釣魚 art (`SkillDef.angling`, taught by 茉花村's 老漁翁, who sells
+  魚竿); a 釣魚 chip shows by water); 懸賞 (清平縣 捕頭 ~懸賞: repeatable kill notices for 山賊, 野狗, 九尾狐, 狍鴞, 猾褢).
+  Registry ids given twice are reported by checkContent (`Registry.dupes`; a second 漁翁 once silently replaced 茉花村's).
 - Built (world generation 32): 瓜洲渡口 (《警世通言·杜十娘怒沉百寶箱》): 孫富 ~十娘 說合 (persuade 李甲 to sell: money, 邪 25;
   the original ending) against 杜十娘 ~箱子 一片真心 (say 真心 to 李甲: 夜明珠, 正 20; a kinder ending).
 - Next: more opposed pairs wherever a story has two sides.

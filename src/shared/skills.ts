@@ -67,6 +67,8 @@ export interface SkillDef {
   fly?: number;
   /** 七十二變: from this artLevel, `transform` (變) hides you from beasts for a while (`TRANSFORM_TICKS`). */
   disguise?: number;
+  /** 釣魚: its artLevel widens what a line brings up (rules/fishing.ts). */
+  angling?: boolean;
   /** 兵法: its artLevel makes troops you lead stronger (rules/army.ts). */
   command?: boolean;
 }

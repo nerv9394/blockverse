@@ -1106,4 +1106,40 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 2_000, pot: 800, virtue: 20, item: { id: "yemingzhu", count: 1 } },
     against: ["gz-shuohe"],
   },
+  // 懸賞 (捕頭's 海捕文書): repeatable bounties; asking again gives the next notice
+  {
+    id: "bounty-shanzei", name: "懸賞・山賊", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true,
+    intro: "捕頭撕下一張海捕文書交給你：「山賊，3隻（個）。拿下了回來領賞。」",
+    done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
+    goal: { kill: { npc: "shanzei", count: 3 } },
+    reward: { money: 1500, exp: 100 },
+  },
+  {
+    id: "bounty-yegou", name: "懸賞・野狗", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true,
+    intro: "捕頭撕下一張海捕文書交給你：「野狗，5隻（個）。拿下了回來領賞。」",
+    done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
+    goal: { kill: { npc: "yegou", count: 5 } },
+    reward: { money: 600, exp: 100 },
+  },
+  {
+    id: "bounty-jiuweihu", name: "懸賞・九尾狐", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true,
+    intro: "捕頭撕下一張海捕文書交給你：「九尾狐，1隻（個）。拿下了回來領賞。」",
+    done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
+    goal: { kill: { npc: "jiuweihu", count: 1 } },
+    reward: { money: 3000, exp: 100 },
+  },
+  {
+    id: "bounty-paoxiao", name: "懸賞・狍鴞", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true,
+    intro: "捕頭撕下一張海捕文書交給你：「狍鴞，1隻（個）。拿下了回來領賞。」",
+    done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
+    goal: { kill: { npc: "paoxiao", count: 1 } },
+    reward: { money: 3000, exp: 100 },
+  },
+  {
+    id: "bounty-huahuai", name: "懸賞・猾褢", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true,
+    intro: "捕頭撕下一張海捕文書交給你：「猾褢，2隻（個）。拿下了回來領賞。」",
+    done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
+    goal: { kill: { npc: "huahuai", count: 2 } },
+    reward: { money: 2000, exp: 100 },
+  },
 ];

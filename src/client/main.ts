@@ -1177,6 +1177,7 @@ function mainChips(): Chip[] {
     const at = game.world.placeAt(p.x, p.y);
     if (!game.world.isTown(p.x, p.y) || (at?.place && !at.text?.board && at.place !== homeTown())) now.push(cmd(tr("搜索"), "search"));
     if (!game.world.isTown(p.x, p.y) && (Object.values(DIRS)).some((d) => (C.tiles.get(game.world.get(p.x + d.dx, p.y + d.dy))?.hardness ?? 0) > 0)) now.push({ label: tr("挖…"), onTap: digChips });
+    if (Object.keys(p.inventory).some((id) => p.inventory[id] > 0 && C.items.get(id)?.rod) && Object.values(DIRS).some((d) => game.world.get(p.x + d.dx, p.y + d.dy) === "water")) now.push(cmd(tr("釣魚"), "fish"));
   }
   if (lastLine) now.push({ label: `↻ ${[...(lastLabel || lastLine)].slice(0, 6).join("")}`, onTap: () => run("再") });
   return [

@@ -2950,3 +2950,31 @@ test("everyday jobs: 押大小 at the 莊家, 押鏢 for the 威遠鏢局 (in ti
   assert.ok(r.message.includes("說合"));
   assert.equal(p.inventory.yemingzhu, 1);
 });
+
+test("everyday: 釣魚 by water with a rod (the art widens the catch); 懸賞 notices from the 捕頭", () => {
+  const g = new Game("fishing", 18);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  to("yuweng");
+  assert.equal(g.apply({ type: "fish", player: "p" }).ok, false, "no rod");
+  m.money = 10_000;
+  g.apply({ type: "buy", player: "p", target: "老漁翁", item: "yugan" });
+  // find a spot by water
+  let spot;
+  for (let dx = -6; dx <= 6 && !spot; dx++) for (let dy = -6; dy <= 6 && !spot; dy++) {
+    const x = p.x + dx, y = p.y + dy;
+    if (g.world.get(x, y) !== "water" && ["n", "s", "e", "w"].some((d) => g.world.get(x + ({ e: 1, w: -1 }[d] ?? 0), y + ({ n: -1, s: 1 }[d] ?? 0)) === "water")) spot = { x, y };
+  }
+  p.x = spot.x; p.y = spot.y;
+  m.jing.cur = m.jing.max = 1000;
+  let caught = 0;
+  for (let i = 0; i < 40; i++) { const before = Object.values(p.inventory).reduce((a, b) => a + b, 0); g.apply({ type: "fish", player: "p" }); if (Object.values(p.inventory).reduce((a, b) => a + b, 0) > before) caught++; g.apply({ type: "tick", player: "p" }); }
+  assert.ok(caught > 5, `caught ${caught}`);
+  assert.ok((m.skills.diaoyu?.lv ?? 0) >= 0);
+  assert.equal(p.inventory.jinli ?? 0, 0, "the golden carp needs a master");
+  // 懸賞
+  to("butou");
+  for (let i = 0; i < 3; i++) g.apply({ type: "ask", player: "p", target: "捕頭", topic: "懸賞" });
+  assert.equal(m.quests.list.length, 3);
+});

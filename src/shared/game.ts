@@ -1129,6 +1129,7 @@ export class Game {
       if (f.m.ward && --f.m.ward <= 0) { delete f.m.ward; if (f.player) this.emit({ to: f.id, text: tr("身上的護身符化成了灰。") }); }
       if (f.m.berserk && --f.m.berserk <= 0) { delete f.m.berserk; if (f.player) this.emit({ to: f.id, text: tr("你冷靜了下來。") }); }
       if (f.m.hidden && --f.m.hidden <= 0) delete f.m.hidden;
+      if (f.m.guise && --f.m.guise <= 0) delete f.m.guise;
       conditionTick(this, f);
     }
     this.combatRound();
@@ -1319,6 +1320,7 @@ export class Game {
     if (g.carry && !p.inventory[g.carry]) return;
     if (g.minSkill && (m.skills[g.minSkill.id]?.lv ?? 0) < g.minSkill.level) return;
     if (g.noArmy && m.army?.men) return;
+    if (g.guise && !m.guise) return;
     // a word "A+B" needs every part said (in one line)
     if (g.words && !(words && g.words.some((w) => w.split("+").every((part) => words.includes(part))))) return;
     if (g.waits) {

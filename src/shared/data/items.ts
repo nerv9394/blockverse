@@ -100,4 +100,9 @@ export const ITEMS: ItemDef[] = [
   { id: "yushan", name: "羽扇", places: null, price: 800, armor: 2, steady: true },
   // 赤壁 (world generation 20)
   { id: "duduji", name: "都督佩劍", places: null, price: 3000, weapon: { kind: "sword", damage: 35 } },
+  // 高老莊 / 火焰山 (world generation 21; 《西遊記》)
+  { id: "xiuyi", name: "翠蘭的繡衣", places: null, price: 0, armor: 0 },
+  { id: "dingpa", name: "九齒釘鈀", places: null, price: 2000, weapon: { kind: "spear", damage: 38 } },
+  { id: "jiashan", name: "假芭蕉扇", places: null, price: 0 },
+  { id: "bajiaoshan", name: "芭蕉扇", places: null, price: 0, charm: { neili: 100, stun: 4, dmg: 100, keep: true } },
 ];

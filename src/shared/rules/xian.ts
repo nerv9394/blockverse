@@ -42,6 +42,7 @@ export function xianRules(g: Game, p: Player, a: Action): Result | undefined {
     if (m.neili < TRANSFORM_NEILI) return { ok: false, message: tr("你的真元不夠，變不了。") };
     m.neili -= TRANSFORM_NEILI;
     m.hidden = Math.max(m.hidden ?? 0, TRANSFORM_TICKS);
+    m.guise = TRANSFORM_TICKS;
     const shape = SHAPES[Math.floor(g.rand() * SHAPES.length)];
     g.room(p, tr("{0}搖身一變，竟然不見了，原地多了{1}。", p.name, tr(shape)));
     const notes = useArt(m, sk.id, 1, p.character);

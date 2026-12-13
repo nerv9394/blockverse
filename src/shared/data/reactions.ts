@@ -144,4 +144,8 @@ export const REACTIONS: ReactionDef[] = [
     effect: "gift", gift: 5_000 },
   { id: "fanjin-laugh", npc: "fanjin", on: "idle", chance: 0.05, cooldown: 60,
     lines: ["范進拍著手大笑：「噫！好了！我中了！」"] },
+  // 火焰山: 羅剎女 hands a fan, the false one, to whoever asks to borrow it
+  { id: "luocha-jiashan", npc: "luocha", on: "say", words: ["借扇", "芭蕉扇", "借"], once: true,
+    lines: ["羅剎女冷笑一聲，從袖子裡摸出一把扇子丟給你：「拿去！扇不扇得滅，看你的造化。」"],
+    item: { id: "jiashan", count: 1 } },
 ];

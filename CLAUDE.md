@@ -194,7 +194,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 ## Content growth (owner 2026-12-13: add 武功, character stories, 迷題 and 門派 a little at a time)
 - Tools for stories and puzzles (all records): an ask topic written `"~…"` is answered but never offered (`npcTopics`), so
   one person's story leads you to ask another; `QuestDef.askTopic` hides a quest until its giver is asked that word (plain
-  任務 never gives it, and no 接任務 chip shows); goal `secret` (`room`, `night`, `shichen`, `weather`, `wear`, `wield`, `carry`, `minSkill`, `noArmy`, `words`, `waits`: heartbeats of silence in
+  任務 never gives it, and no 接任務 chip shows); goal `secret` (`room`, `night`, `shichen`, `weather`, `wear`, `wield`, `carry`, `minSkill`, `noArmy`, `guise`, `words`, `waits`: heartbeats of silence in
   the room, a word or leaving starts over (`active.waited`); checked on
   entering, each heartbeat and on say / emote by `Game.secretCheck`; the quest log shows only `hint`, `text` is the scene
   when it comes true); `NpcDef.teachAfter` (a 奇遇: skills taught once its story is done, no 拜師); `ReactionDef.item` hands the player
@@ -261,8 +261,13 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   跳出瀑布) takes you back → 猴兒酒. 通背猿猴 tells of 佛、仙、神聖 and points to 方寸山. After 求道 須菩提 teaches 筋斗雲
   (`SkillDef.fly`: `fly` to any named spot for `FLY_NEILI` 真元; 去… shows ☁ chips) and 七十二變 (`SkillDef.disguise`:
   `transform` hides you from beasts `TRANSFORM_TICKS`; chip in 武功…).
-- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 西遊 (高老莊, 火焰山 芭蕉扇), 封神 (more 法寶) 闡教 / 截教 sects and 法寶, 西遊 七十二變 and 筋斗雲;
-  later the 外傳.
+- Done (world generation 21, 《西遊記》): 高老莊: 高太公 ~妖怪 lends 翠蘭的繡衣 → wear it in her 繡房 at night, silent →
+  the pig flees → 雲棧洞: say 取經 → 豬剛鬣 kneels (九齒釘鈀) and teaches 九齒釘鈀法 and 天罡三十六變 (修士; a second
+  disguise art). 火焰山: 土地 ~芭蕉扇 → 羅剎女 hands a 假芭蕉扇 to anyone who says 借 (reaction) → 一調: fan the 火焰山下, the fire
+  flares → 二調 (`cultivator`): in a borrowed shape (secret `guise`: `Martial.guise`, set by `transform`) say/emote 茶 in the
+  芭蕉洞 → the real 芭蕉扇 (法寶) → 三調: 牛魔王 ~口訣 lets slip 「呬嘘呵吸嘻吹呼」 → say it at the 火焰山下.
+- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 封神 (more 法寶), 西遊 (more stops: 女兒國,
+  三打白骨精), the 外傳 (四遊記 八仙), 副劇 (聊齋).
 
 ## Architecture rules
 - `src/shared/` holds ALL game rules, world generation, room text and command parsing. Pure TypeScript:
@@ -302,7 +307,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `PlaceLayout` (seed + gen): fixed places, then scattered ones (no overlaps), then a road (ROAD_STYLE: 官道,
   bridges over water) from the starting town's nearest gate to each scattered place's `entrance`. Use
   `world.placeAt` / `world.places.findRoom|findTile|spawnSpot|respawnSpot|gateSpot`. 青石鎮 has gen-2 and gen-3
-  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山; gen 17 adds 應天府; gen 18 adds 清平縣 and 祝家莊; gen 19 adds 東京校場 and 西城; gen 20 adds 赤壁. Balance rule: race bonuses sum to the same
+  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山; gen 17 adds 應天府; gen 18 adds 清平縣 and 祝家莊; gen 19 adds 東京校場 and 西城; gen 20 adds 赤壁; gen 21 adds 高老莊 and 火焰山. Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.

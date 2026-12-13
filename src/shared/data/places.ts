@@ -985,3 +985,62 @@ PLACES.push({
     cb_road: { name: "江岸大道", desc: "沿江的大道，遠遠望見對岸赤色的山崖。" },
   },
 });
+
+// ---------- world generation 21: 高老莊 and 福陵山 雲棧洞 (《西遊記》 第十八、十九回); 火焰山 (第五十九至六十一回) ----------
+PLACES.push({
+  id: "gaolaozhuang", name: "高老莊", kind: "scene", since: 21,
+  origin: { x: 90, y: -20 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 32, maxDist: 70 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "^^^C^^^",
+    "^^^:^^^",
+    "hhh:hhh",
+    "hRH:...",
+    "hhh:...",
+    "...:...",
+    "...:...",
+  ],
+  legend: {
+    "^": { tile: "stone", room: "gl_hill" }, C: { tile: "cave", room: "gl_cave" }, h: { tile: "house", room: "gl_house" },
+    R: { tile: "floor", room: "gl_room" }, H: { tile: "hall", room: "gl_hall" }, ":": { tile: "road", room: "gl_road" },
+    ".": { tile: "grass", room: "gl_field" },
+  },
+  rooms: {
+    gl_hill: { name: "福陵山", desc: "一座險峻的大山，山石嶙峋。" },
+    gl_cave: { name: "雲棧洞", desc: "福陵山的雲棧洞，洞口兩扇石門，門上寫著「雲棧洞」三個大字。洞裡一股豬騷氣。" },
+    gl_road: { name: "上山小路", desc: "從高老莊通往福陵山的小路，路上隱約有些大腳印。" },
+    gl_house: { name: "高家院牆", desc: "高太公家的院牆。" },
+    gl_room: { name: "翠蘭繡房", desc: "高家小姐翠蘭的繡房，被那妖怪關在後宅已有半年。窗戶上的紙都破了，一到夜裡，就有怪風颳進來。" },
+    gl_hall: { name: "高家廳堂", desc: "高太公家的廳堂，老太公愁眉苦臉地坐著，桌上供著求來的符咒，都已經撕破了。" },
+    gl_field: { name: "高老莊", desc: "烏斯藏國的高老莊，田地平整，村人都說莊上高太公家招了個妖怪女婿。" },
+  },
+});
+
+PLACES.push({
+  id: "huoyanshan", name: "火焰山", kind: "scene", since: 21,
+  origin: { x: -90, y: -20 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 40, maxDist: 76 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "FFFFFFF",
+    "FFFfFFF",
+    "ssTfsBs",
+    "sss:sMs",
+    "sss:sss",
+    "sss:sss",
+    "sss:sss",
+  ],
+  legend: {
+    F: { tile: "stone", room: "hy_fire" }, f: { tile: "sand", room: "hy_foot" }, T: { tile: "hut", room: "hy_tudi" },
+    B: { tile: "cave", room: "hy_bajiao" }, M: { tile: "cave", room: "hy_moyun" }, ":": { tile: "road", room: "hy_road" },
+    s: { tile: "sand", room: "hy_sand" },
+  },
+  rooms: {
+    hy_fire: { name: "火焰山", desc: "八百里火焰，四周寸草不生。若過得山，就是銅腦蓋、鐵身軀，也要化成汁哩。" },
+    hy_foot: { name: "火焰山下", desc: "火焰山腳下，熱氣蒸人，地上的沙子燙得冒煙，再往前一步，眉毛都要燒焦了。" },
+    hy_tudi: { name: "土地廟", desc: "火焰山下一座小小的土地廟，香火冷落。" },
+    hy_bajiao: { name: "芭蕉洞", desc: "翠雲山的芭蕉洞，洞門緊閉，洞外松篁交翠。這是鐵扇仙羅剎女的洞府。" },
+    hy_moyun: { name: "摩雲洞", desc: "積雷山的摩雲洞，洞裡金碧輝煌，香氣撲鼻。牛魔王招了玉面公主做妾，就住在這裡。" },
+    hy_road: { name: "西去大路", desc: "往西去的大路，越走越熱，路邊的人家都在門口潑水。" },
+    hy_sand: { name: "熱沙", desc: "滾燙的沙地，熱風一陣陣撲面而來。" },
+  },
+});

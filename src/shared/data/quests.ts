@@ -644,4 +644,47 @@ export const QUESTS: QuestDef[] = [
       text: "第三陣官軍也潰了，高俅的戰船被張順帶人鑿漏，一條條沉下水去，官軍哭爹喊娘，金沙灘上到處是丟下的盔甲旗號。" } },
     reward: { exp: 4_000, pot: 1_500, money: 15_000 },
   },
+  // ---------- 高老莊 (world generation 21; 《西遊記》) ----------
+  {
+    id: "gl-xiangyao", name: "高老莊降妖", giver: "gaotaigong", askTopic: "妖怪|女婿|翠蘭",
+    intro: "高太公把一件繡衣交給你：「長老若肯降妖，小女這身衣裳，你穿上，夜裡坐在她繡房裡等那怪來……」",
+    done: "高太公跪下磕頭：「那怪跑了！小女總算救出來了！」翠蘭哭著和老太公抱在一起。",
+    gives: { id: "xiuyi", count: 1 },
+    goal: { secret: { room: "gl_room", night: true, wear: "xiuyi", waits: 6, hint: "扮成翠蘭，夜裡坐在繡房裡，一聲不響地等那妖怪來",
+      text: "二更時分，一陣狂風颳進來，一個長嘴大耳的怪物摸到床邊：「姐姐，你怎麼今日不理我？」你掀開蓋頭，現出本相，大喝一聲！那怪吃了一驚，化作一陣狂風，往福陵山去了。" } },
+    reward: { exp: 800, pot: 300, money: 3_000 },
+  },
+  {
+    id: "gl-yunzhan", name: "雲棧洞收八戒", giver: "gaotaigong", needs: "gl-xiangyao",
+    intro: "高太公道：「那怪逃回福陵山雲棧洞去了，只怕還要回來。長老索性去收了他吧！」",
+    done: "高太公道：「那怪跪在你面前叫師父，口口聲聲要去西天取經……阿彌陀佛，老漢這下放心了。」",
+    goal: { secret: { room: "gl_cave", words: ["取經"], hint: "到福陵山雲棧洞，降伏那妖怪（打不如說：他在等一個人）",
+      text: "那怪聽你說起取經人，撲地跪下，把釘鈀丟在一旁：「菩薩教我在此等候取經人，原來是你！」他磕頭道：「老豬情願從今以後持齋把素，再不吃人了。」" } },
+    reward: { exp: 1_500, pot: 600, item: { id: "dingpa", count: 1 } },
+  },
+  // ---------- 火焰山 (world generation 21; 《西遊記》 三調芭蕉扇) ----------
+  {
+    id: "hy-yidiao", name: "一調芭蕉扇", giver: "hytudi", askTopic: "芭蕉扇|鐵扇公主|羅剎女",
+    intro: "土地道：「客官不妨先去翠雲山芭蕉洞，向那鐵扇仙借借看。借到了，到山下扇一扇。」",
+    done: "土地看了看你燒焦的眉毛，連連跺腳：「上當了！那是一把假扇！她的真扇子，平日都噙在嘴裡。只除非……變作個什麼，鑽進她肚裡去，她才肯給真的。」",
+    goal: { secret: { room: "hy_foot", carry: "jiashan", words: ["扇"], hint: "向鐵扇公主借來芭蕉扇，在火焰山下扇一扇",
+      text: "你舉起扇子，對著火焰山用力一扇——那山上的火光，不但不滅，反而轟的一聲騰起一丈多高！你被燎得眉毛都焦了，抱頭就跑。" } },
+    reward: { exp: 500, pot: 200 },
+  },
+  {
+    id: "hy-erdiao", name: "二調芭蕉扇", giver: "hytudi", needs: "hy-yidiao", cultivator: true,
+    intro: "土地道：「那羅剎女最愛喝茶。客官若有變化的本事，變個小蟲兒，趁她喝茶時……嘿嘿。」",
+    done: "土地接過扇子細看，喜道：「這才是真的！」",
+    goal: { secret: { room: "hy_bajiao", guise: true, words: ["茶"], hint: "變成小蟲，鑽進羅剎女的茶裡",
+      text: "你搖身一變，變作一個蟭蟟蟲兒，趁丫鬟遞茶時飛進茶沫之下。羅剎女一口喝下，你在她肚裡拳打腳踢，疼得她在地上打滾：「孫……好漢饒命！扇子給你，扇子給你！」她張口吐出一把杏葉兒大的小扇子。" } },
+    reward: { exp: 1_500, pot: 600, item: { id: "bajiaoshan", count: 1 } },
+  },
+  {
+    id: "hy-miehuo", name: "三調芭蕉扇", giver: "hytudi", needs: "hy-erdiao", cultivator: true,
+    intro: "土地道：「扇子是真的了，可這麼點大，怎麼扇？聽說牛魔王知道長大的口訣……客官去摩雲洞套套他的話，再到山下念訣扇火。」",
+    done: "土地向你深深一拜：「這一方的百姓，從此可以種田過日子了！」",
+    goal: { secret: { room: "hy_foot", carry: "bajiaoshan", words: ["呬嘘呵吸嘻吹呼", "噓呵吸嘻吹呼"], hint: "知道了芭蕉扇長大的口訣，到火焰山下念訣扇火",
+      text: "你捻著柄上第七縷紅絲，念一聲口訣，那扇子霎時長成一丈二尺。你對著火焰山一連扇了四十九扇：一扇息火，二扇生風，三扇下雨，那大雨淙淙，火焰山的火，從此斷了根。" } },
+    reward: { exp: 3_000, pot: 1_200 },
+  },
 ];

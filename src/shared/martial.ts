@@ -57,6 +57,8 @@ export interface Martial {
   berserk?: number;
   /** Ticks left unnoticed after sneaking (aggressive beasts leave you be). */
   hidden?: number;
+  /** Heartbeats left in a borrowed shape (七十二變 / 三十六變): what a 迷題 with `guise` asks for. */
+  guise?: number;
   /** Fighter id this one stands guard over. */
   guard?: string;
   /** Flee by yourself when 氣 falls below this percent. */

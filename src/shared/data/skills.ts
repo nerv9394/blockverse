@@ -141,6 +141,18 @@ export const SKILLS: SkillDef[] = [
   // 《西遊記》 須菩提祖師 (taught after 求道): 筋斗雲 and 七十二變, 修士 arts
   { id: "jindouyun", name: "筋斗雲", aliases: ["筋斗", "雲"], art: true, cultivator: true, fly: 10 },
   { id: "qishierbian", name: "七十二變", aliases: ["變化", "七十二般變化"], art: true, cultivator: true, disguise: 10 },
+  // 豬八戒 (《西遊記》 第十九回: 「也會天罡數的三十六般變化」)
+  { id: "sanshiliubian", name: "天罡三十六變", aliases: ["三十六變", "三十六般變化"], art: true, cultivator: true, disguise: 20 },
+  {
+    id: "dingpafa", name: "九齒釘鈀法", basic: ["spear", "parry"], weapon: "spear", cultivator: true,
+    performs: [{ name: "築破雲山", minLevel: 40, neili: 70, hits: 1, dmg: 60, text: "$N雙手掄起$w，一招「築破雲山」，九個鈀齒帶著呼呼風聲，當頭築向$n！" }],
+    moves: [
+      { text: "$N掄起$w，摟頭蓋臉地往$n的$l築去。", dmg: 20 },
+      { text: "$N把$w一橫，鈀齒一翻，向$n的$l耙去。", hit: 15 },
+      { text: "$N嘴裡哼哼唧唧，$w卻又快又狠，直搗$n的$l。", hit: 10, dmg: 10 },
+    ],
+    parry: ["$n把$w一架，鈀齒鉤住了來勢。"],
+  },
   // 左慈 《遁甲天書》 (修士 only)
   { id: "dunjiashu", name: "遁甲術", basic: ["dodge"], cultivator: true, aliases: ["遁甲"],
     dodge: ["$n身子一晃，化作一陣青煙，在三步外又現了出來。", "$n往地上一縮，竟從$N腳下鑽了過去。", "$n口中念念有詞，忽然變成一隻白鳩飛開了。"] },

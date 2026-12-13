@@ -26,7 +26,9 @@ export interface QuestDef extends Rec {
       /** Only with this skill at least this level (舉石 needs strength in the fists). */
       minSkill?: { id: string; level: number };
       /** Only with no troops at your back (空城計). */
-      noArmy?: boolean } }
+      noArmy?: boolean;
+      /** Only in a borrowed shape (`transform`: 七十二變, 三十六變). */
+      guise?: boolean } }
     /** 攻城: lead troops against `men` defenders (each counted `wall` times) from `room`; `moveTo` when it falls. */
     /** 守城 (`hold`): you defend `room` against `waves` waves of `men` each, and `wall` counts for your side instead. */
     | { siege: { room: string; name: string; men: number; wall?: number; hint: string; text: string; moveTo?: string; hold?: boolean; waves?: number } };

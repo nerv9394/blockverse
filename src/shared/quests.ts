@@ -13,7 +13,9 @@ export interface QuestDef extends Rec {
     | { skill: { id: string; level: number } }
     /** A 迷題: be in `room` (at night / wearing an item / wielding one / saying one of `words` there, where "A+B" needs both); `hint` is all the
      *  quest log says, `text` is what happens when it comes true. */
-    | { secret: { room: string; hint: string; text: string; night?: boolean; wear?: string; wield?: string; carry?: string; words?: string[] } };
+    | { secret: { room: string; hint: string; text: string; night?: boolean; wear?: string; wield?: string; carry?: string; words?: string[];
+      /** Only in these 時辰 (0 = 子 … 11 = 亥), e.g. [0] for 三更. */
+      shichen?: number[] } };
   reward: { exp?: number; pot?: number; money?: number; item?: { id: string; count: number }; cultivator?: boolean };
   /** May be taken again after it is done. */
   repeat?: boolean;

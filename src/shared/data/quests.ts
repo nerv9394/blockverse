@@ -192,6 +192,23 @@ export const QUESTS: QuestDef[] = [
     goal: { kill: { npc: "zhaoda", count: 1 } },
     reward: { exp: 600, pot: 300, money: 800 },
   },
+  // 《水滸傳》 景陽岡
+  {
+    id: "jy-dachong", name: "景陽岡", giver: "liehu", minExp: 5000,
+    intro: "獵戶抓住你的手：「好漢，你若真有膽量，夜裡上岡去，替我們除了這隻大蟲！縣裡賞三千貫哩！」",
+    done: "獵戶們聽說大蟲死了，又驚又喜，抬著虎屍敲鑼打鼓下岡去。消息傳到酒店，武松拍案而起：「好漢子！咱們交個朋友，我這幾手拳腳，你要學，我便教你。」",
+    goal: { kill: { npc: "dachong", count: 1 } },
+    reward: { exp: 1000, pot: 400, money: 3000 },
+  },
+  // 《西遊記》 求道: the 祖師's riddle (打三下, 背著手, 關中門 = 三更時分, 從後門進來)
+  {
+    id: "puti-qiudao", name: "求道方寸山", giver: "puti", askTopic: "長生|長生不老|道", minExp: 5000,
+    intro: "祖師手持戒尺，指著你道：「這般不學，那般不學，卻待怎麼！」走上前來，在你頭上打了三下，倒背著手，走入裡面，將中門關了，撇下大眾而去。眾仙都怪你衝撞了師父，你卻要細想想，這是什麼意思。",
+    done: "祖師點點頭，替你說了長生的妙道：「此乃天機，不可輕洩。你既識得盤中暗謎，就算有緣。從今以後，你打坐練的就是真元了。」",
+    goal: { secret: { room: "fc_back", shichen: [0], hint: "揣摩祖師打你三下、倒背著手、關上中門的意思",
+      text: "三更時分，你悄悄繞到後門，門兒半開半掩。你輕手輕腳進去，跪在祖師榻前。祖師翻身醒來，叫道：「你不在前邊去睡，卻來我這裡做什麼？」你答：「師父昨日當眾說：教弟子三更時候，從後門裡傳我道理。」祖師聽了，暗暗歡喜。" } },
+    reward: { exp: 1000, cultivator: true },
+  },
   {
     id: "lv-huangliang", name: "黃粱一夢", giver: "lvweng", askTopic: "青瓷枕|枕頭|枕|黃粱", gives: { id: "qingcizhen", count: 1 },
     intro: "呂翁把青瓷枕遞給你：「你枕著它睡一覺，所有想要的，都會有。」",

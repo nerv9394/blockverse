@@ -1199,6 +1199,7 @@ export class Game {
     const m = p.martial!;
     if (this.world.placeAt(p.x, p.y)?.room !== g.room) return;
     if (g.night !== undefined && clockAt(this.time).night !== g.night) return;
+    if (g.shichen && !g.shichen.includes(clockAt(this.time).shichen)) return;
     if (g.wear && m.wear !== g.wear) return;
     if (g.wield && m.wield !== g.wield) return;
     if (g.carry && !p.inventory[g.carry]) return;

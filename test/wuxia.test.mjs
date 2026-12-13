@@ -1901,3 +1901,51 @@ test("遁地符 takes a 修士 out of a fight to the 城隍廟", () => {
   assert.equal(m.fight, undefined);
   assert.equal(g.world.placeAt(p.x, p.y)?.room, "temple");
 });
+
+test("景陽岡 (generation 10, 《水滸傳》): the tiger is out only at night; killing it makes 武松 teach 鴛鴦腳", () => {
+  const g = new Game("jingyang", 10);
+  assert.equal(new Game("jingyang", 9).world.places.findRoom("jy_inn"), null, "not in older worlds");
+  const p = hero(g);
+  const m = p.martial;
+  m.exp = 6000;
+  const hunter = g.npcs.get("liehu");
+  p.x = hunter.x; p.y = hunter.y;
+  assert.ok(g.apply({ type: "quest", player: "p", target: "獵戶" }).message.includes("景陽岡"));
+  const tiger = g.npcs.get("dachong");
+  assert.ok(tiger, "the tiger lives on the ridge");
+  // kill it (a strong hero, at night)
+  while (!clockAt(g.time).night) g.apply({ type: "tick", player: "p" });
+  p.x = tiger.x; p.y = tiger.y;
+  m.skills.unarmed = { lv: 300, pts: 0 }; m.skills.dodge = { lv: 300, pts: 0 }; m.skills.parry = { lv: 300, pts: 0 };
+  m.qi.max = m.qi.cur = m.qi.eff = 20000;
+  g.apply({ type: "kill", player: "p", target: "大蟲" });
+  for (let i = 0; i < 400 && !tiger.dead; i++) { m.qi.cur = m.qi.eff = m.qi.max; g.apply({ type: "tick", player: "p" }); }
+  assert.ok(tiger.dead, "the tiger falls");
+  assert.ok(g.ground.get(`${tiger.x},${tiger.y}`)?.hupi, "its hide lies on the ground");
+  p.x = hunter.x; p.y = hunter.y;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  const ws = g.npcs.get("wusong");
+  p.x = ws.x; p.y = ws.y;
+  m.jing.cur = m.jing.max = 1000; m.pot = 100;
+  assert.equal(g.apply({ type: "learn", player: "p", target: "武松", skill: "yuanyangjiao", times: 1 }).ok, true);
+});
+
+test("方寸山求道 (generation 10, 《西遊記》): the 祖師's three knocks mean 三更 by the back door; it makes a 修士", () => {
+  const g = new Game("fangcun", 10);
+  const p = hero(g);
+  const m = p.martial;
+  m.exp = 6000;
+  const zs = g.npcs.get("puti");
+  p.x = zs.x; p.y = zs.y;
+  assert.ok(g.apply({ type: "ask", player: "p", target: "須菩提祖師", topic: "術" }).message.includes("不能"));
+  assert.ok(g.apply({ type: "ask", player: "p", target: "須菩提祖師", topic: "長生" }).message.includes("求道方寸山"));
+  const back = g.world.places.findRoom("fc_back");
+  p.x = back.x; p.y = back.y;
+  g.apply({ type: "tick", player: "p" });
+  assert.equal(m.quests.active.progress, 0, "only at 三更");
+  while (clockAt(g.time).shichen !== 0) g.apply({ type: "tick", player: "p" });
+  assert.equal(m.quests.active.progress, 1, "at 子時 by the back door");
+  p.x = zs.x; p.y = zs.y;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(m.cultivator, true);
+});

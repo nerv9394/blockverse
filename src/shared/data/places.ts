@@ -358,3 +358,68 @@ PLACES.push({
   },
 });
 
+// ---------- world generation 10: 景陽岡 (《水滸傳》 第二十三回: 武松打虎) ----------
+PLACES.push({
+  id: "jingyanggang", name: "景陽岡", kind: "scene", since: 10,
+  origin: { x: -30, y: -40 }, spawn: { x: 0, y: 4 },
+  scatter: { minDist: 22, maxDist: 44 }, entrance: { x: 0, y: 4, facing: "s" },
+  rows: [
+    "ttttttttt",
+    "tt..R..tt",
+    "tt.....tt",
+    "ttt.:.ttt",
+    "ttt.:.ttt",
+    "gggN:Wggg",
+    "gggg:gggg",
+    "gggg:gggg",
+    "gggg:gggg",
+  ],
+  legend: {
+    t: { tile: "tree", room: "jy_wood" }, ".": { tile: "lane", room: "jy_slope" }, R: { tile: "grass", room: "jy_ridge" },
+    ":": { tile: "road", room: "jy_road" }, N: { tile: "lane", room: "jy_notice" }, W: { tile: "hut", room: "jy_inn" }, g: { tile: "grass", room: "jy_field" },
+  },
+  rooms: {
+    jy_wood: { name: "亂樹林", desc: "密密的雜樹林。" },
+    jy_field: { name: "岡下田野", desc: "岡下一片田野，遠處有幾戶人家。" },
+    jy_road: { name: "上岡的路", desc: "一條土路彎彎曲曲地往岡上去，路邊的樹越來越密。" },
+    jy_slope: { name: "亂樹林中", desc: "樹林裡亂石嶙峋，枯葉積得厚厚的，四周靜得出奇，偶爾一陣風過，吹得枝葉嘩嘩作響。" },
+    jy_ridge: { name: "景陽岡上", desc: "岡頂一塊光撻撻的大青石，四周都是亂樹。石頭旁邊的草被壓倒了一大片，地上散著些骨頭，叫人心裡發毛。" },
+    jy_notice: { name: "山神廟前", desc: "路邊一座破敗的山神廟，廟門上貼著一張官府的印信榜文：「景陽岡上新有一隻大蟲，傷害人命。過往客商，可於巳、午、未三個時辰結夥成隊過岡，其餘時分，不許過岡。」" },
+    jy_inn: { name: "三碗不過岡", desc: "岡下一家小酒店，門前挑著一面招旗，上頭寫著五個字：「三碗不過岡」。店裡的酒叫「透瓶香」，又叫「出門倒」，入口綿甜，後勁卻大。" },
+  },
+});
+
+// ---------- world generation 10: 靈臺方寸山 斜月三星洞 (《西遊記》 第一、二回: 美猴王求道) ----------
+PLACES.push({
+  id: "fangcunshan", name: "靈臺方寸山", kind: "scene", since: 10,
+  origin: { x: 50, y: -50 }, spawn: { x: 0, y: 3 },
+  scatter: { minDist: 40, maxDist: 70 }, entrance: { x: 0, y: 4, facing: "s" },
+  rows: [
+    "sssssssss",
+    "ss..K..ss",
+    "ss.sLs.ss",
+    "ss.sDs.ss",
+    "ss.....ss",
+    "ssss:ssss",
+    "tttt:tttt",
+    "tttgWgttt",
+    "tttt:tttt",
+  ],
+  legend: {
+    s: { tile: "stone", room: "fc_cliff" }, ".": { tile: "lane", room: "fc_path" }, K: { tile: "hut", room: "fc_back" },
+    L: { tile: "hall", room: "fc_hall" }, D: { tile: "gate", room: "fc_door" }, ":": { tile: "road", room: "fc_trail" },
+    t: { tile: "tree", room: "fc_wood" }, g: { tile: "grass", room: "fc_glade" }, W: { tile: "grass", room: "fc_woodcut" },
+  },
+  rooms: {
+    fc_cliff: { name: "山崖", desc: "高聳的山崖。" },
+    fc_wood: { name: "深林", desc: "古木參天的深林。" },
+    fc_glade: { name: "林間空地", desc: "林中一小塊空地，鋪著厚厚的落葉。" },
+    fc_woodcut: { name: "砍柴處", desc: "林子深處，有人在這裡砍柴，地上堆著劈好的柴薪，遠遠傳來伐木的丁丁聲。" },
+    fc_trail: { name: "上山小徑", desc: "一條小徑穿過深林往山上去，林間時有仙鶴飛過，空氣清得發甜。" },
+    fc_path: { name: "洞府外", desc: "洞府四周繞著一條小路，崖壁上長著奇花異草，有白鹿在石邊吃草。" },
+    fc_door: { name: "斜月三星洞", desc: "崖頭立著一座石碑，約有三丈餘高，上面十個大字：「靈臺方寸山，斜月三星洞」。洞門緊閉，靜悄悄的杳無人跡。" },
+    fc_hall: { name: "講堂", desc: "洞裡一座瑤臺，臺上坐著一位老祖，兩邊侍立著三十多個小仙。四下香煙裊裊，靜得只聽見祖師講經的聲音。" },
+    fc_back: { name: "後門", desc: "洞府的後門，平時虛掩著，夜裡只有一盞小燈。門裡就是祖師的寢榻。" },
+  },
+});
+

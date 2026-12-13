@@ -135,6 +135,19 @@ export const SKILLS: SkillDef[] = [
     ],
     parry: ["$n$w輕輕一撥，這招便像撞進了棉花裡。"],
   },
+  // 《水滸傳》 武松 (taught after 景陽岡): 玉環步, 鴛鴦腳 (醉打蔣門神)
+  { id: "yuhuanbu", name: "玉環步", basic: ["dodge"],
+    dodge: ["$n腳下踩著玉環步，身子一轉，輕輕巧巧避了開去。", "$n踉踉蹌蹌，似醉非醉，這招卻落了空。"] },
+  {
+    id: "yuanyangjiao", name: "鴛鴦腳", basic: ["unarmed", "parry"],
+    performs: [{ name: "醉打", minLevel: 30, neili: 40, hits: 2, dmg: 20, text: "$N假裝酒醉，身子一晃，忽然左腳一起、右腳跟上，正是一對「鴛鴦腳」，連踢$n兩腳！" }],
+    moves: [
+      { text: "$N先把拳頭在$n臉上虛影一影，忽地轉身，右腳飛起，踢向$n的$l。", hit: 15 },
+      { text: "$N一個轉身，左腳踢出，緊跟著右腳又到，踢向$n的$l。", dmg: 20 },
+      { text: "$N揪住$n，一拳往$n的$l打去。", dmg: 10 },
+    ],
+    parry: ["$n腳下一錯，用手一撥，把這招撥了開去。"],
+  },
   // 劍仙篇: 峨眉's flying sword (修士 only; 醉道人)
   {
     id: "yujian", name: "御劍術", basic: ["sword", "parry"], weapon: "sword", cultivator: true, aliases: ["飛劍", "御劍"],

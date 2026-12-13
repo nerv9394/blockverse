@@ -5,13 +5,23 @@ Eastern Stories 2 / ES2 mixed in), on top of a seed-generated sandbox world (dig
 The owner develops from a phone through Claude Code in the cloud, and tests on the GitHub Pages build.
 Reply to the owner in Cantonese (Traditional Chinese).
 
-## Story and world (decided 2026-12-10, revised)
+## Story and world (decided 2026-12-10, revised 2026-12-13 by the owner: 三國 and 水滸 into the mortal part, 封神 and 西遊 as the 修仙 part; how to mix them left to Claude, 外傳 welcome)
 - Main story comes from mature public-domain works, used from the original texts only (never modern films, TV
   or rewritten editions such as 紫青雙劍錄):
-  1. 江湖篇 (wuxia start): 《三俠五義》 and Tang 傳奇 (《聶隱娘》《虬髯客傳》《紅線》《崑崙奴》).
-  2. 劍仙篇 (main xianxia): 還珠樓主《蜀山劍俠傳》 (author d. 1961).
-  3. 神魔篇 (high realms, 渡劫飛升): 《封神演義》《西遊記》.
+  1. 凡人篇 / 江湖篇 (武者): 《三俠五義》, Tang 傳奇 (《聶隱娘》《虬髯客傳》《紅線》《崑崙奴》《柳毅傳》《枕中記》…),
+     《水滸傳》 and 《三國演義》. 外傳 welcome: 《水滸後傳》 (陳忱), 《大宋宣和遺事》, 《三國志平話》, 《花關索傳》.
+  2. 修仙篇 (修士): 《西遊記》 and 《封神演義》, with their 外傳: 《西遊補》《續西遊記》《後西遊記》, the 四遊記 (《東遊記》
+     八仙, 《南遊記》 華光, 《北遊記》 真武), 《武王伐紂平話》. Also 《綠野仙蹤》, 《列仙傳》《神仙傳》, Tang 《杜子春》《裴航》.
   《山海經》 supplies beasts and wild places throughout (seed world spawns).
+- How they mix (Claude's design, 2026-12-13): one timeless 江湖, no forced chronology. Each source arrives as scattered
+  places (`scene` / `sect`, new world generations) whose own text keeps its era and words; heroes of different books meet
+  only as passers-by and in hints. Stories follow the originals (a famous episode becomes a puzzle: 三碗不過岡 and the
+  tiger at night, 三顧茅廬, 祖師's 打三下 riddle). Bridges from 凡人 to 修仙 are the books' own Taoists: 水滸 公孫勝 and
+  羅真人 (二仙山), 三國 左慈, 于吉, 南華老仙 (天書), 華佗 (青囊書); 西遊 求道 at 方寸山 makes a 修士 (done). 封神's 闡教
+  (玉虛宮, 元始天尊) and 截教 (碧遊宮, 通天教主) are the 修士 sects, with 法寶 as items; 西遊 gives 七十二變 / 筋斗雲.
+- 《蜀山劍俠傳》 (還珠樓主, d. 1961) is public domain in Taiwan and China but probably still under copyright in the US
+  (URAA restored, 95 years from publication: 1932–49 → 2028–45). What exists (醉道人, 御劍術) stays; add no more 蜀山
+  material, take new 修仙 content from 封神 / 西遊 and the classics above.
 - 《運天月影》 (owner's own novel, private repo nerv9394/yuntianyueying; author Terry, who is also "Luco" in its
   notes, i.e. the owner) is a secondary part, not
   the main line: add it later as its own region/arc, following its `GLOSSARY.md` when used. Ask the owner before
@@ -178,8 +188,13 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 - Done: 張別古「烏盆訴冤」→ 展昭「烏盆案」 (《三俠五義》 ch. 5): 張別古 (square) ~冤魂 hands the 烏盆 → at night in the 城隍廟
   carrying it, say something with 冤 → the pot tells of 劉世昌 → report → 展昭 ~趙大 → kill the 窯戶 趙大 (south gate).
   符籙 also has 遁地符 (`charm.recall`: out of a fight to the 城隍廟).
-- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): a sect for 歐陽春 (北俠) with grounds; 劍仙篇
-  places (峨眉) and stories; 法術.
+- Done (world generation 10): 景陽岡 (《水滸傳》 第二十三回): 酒家 (三碗不過岡, 透瓶香), the 榜文 at the 山神廟 (巳午未 only),
+  獵戶's 景陽岡 errand, the 吊睛白額大蟲 (night, 岡頂; 虎皮) → 武松 teaches 玉環步 and 鴛鴦腳 (絕招 醉打). 靈臺方寸山 斜月三星洞
+  (《西遊記》 第一、二回): 樵夫 points the way, 須菩提祖師 answers 術 / 流 / 靜 / 動 with 不能長生 and ~長生 gives 求道方寸山:
+  he strikes thrice, hands behind his back, shuts the 中門 → be at the 後門 at 三更 (`secret.shichen: [0]`) → a 修士.
+- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 梁山泊 (林沖 魯智深 燕青 張順 時遷 戴宗 公孫勝 →
+  羅真人), 三國 (隆中 三顧茅廬, 華佗, 左慈, 關羽 趙雲), 封神 闡教 / 截教 sects and 法寶, 西遊 七十二變 and 筋斗雲;
+  later the 外傳.
 
 ## Architecture rules
 - `src/shared/` holds ALL game rules, world generation, room text and command parsing. Pure TypeScript:
@@ -219,7 +234,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `PlaceLayout` (seed + gen): fixed places, then scattered ones (no overlaps), then a road (ROAD_STYLE: 官道,
   bridges over water) from the starting town's nearest gate to each scattered place's `entrance`. Use
   `world.placeAt` / `world.places.findRoom|findTile|spawnSpot|respawnSpot|gateSpot`. 青石鎮 has gen-2 and gen-3
-  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔. Balance rule: race bonuses sum to the same
+  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山. Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.

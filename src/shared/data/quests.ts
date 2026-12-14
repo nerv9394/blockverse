@@ -1253,4 +1253,29 @@ export const QUESTS: QuestDef[] = [
       text: "你說：「無他，但手熟爾。」賣油翁哈哈一笑，又酌了一葫蘆油，油線細如一根絲，穿過錢孔，錢上一點油星也沒有。" } },
     reward: { exp: 500, pot: 1_500 },
   },
+  // ---------- 蘇州閶門 / 吉零國 (world generation 37): a trade run and the 鼉龍殼 ----------
+  {
+    id: "dt-fanhong", name: "販洞庭紅", giver: "jilingshang", repeat: true,
+    intro: "吉零國商人伸出十根手指，又指指你的包袱：十個紅果子。",
+    done: "吉零國商人把一大把刻著龍鳳紋的銀錢塞給你，捧著橘子樂得合不攏嘴。",
+    goal: { bring: { item: "dongtinghong", count: 10 } },
+    reward: { money: 3_000, exp: 40 },
+  },
+  {
+    id: "dt-tuolong", name: "鼉龍殼", giver: "mabaoha", askTopic: "寶貝|鼉龍|龜殼",
+    intro: "瑪寶哈道：「找到了，就拿來。我瑪寶哈說話算話。」",
+    done: "瑪寶哈撫著龜殼，數那二十四肋：「果然是鼉龍殼！龍有九子，這是一種，生在海外，壽數萬年，蛻下殼來，肋間便結出夜明珠。」他當場兌了五萬兩銀子給你。從此人人都說：你是轉運漢。",
+    goal: { bring: { item: "tuolongke", count: 1 } },
+    reward: { money: 50_000, exp: 1_000 },
+  },
+  // ---------- 鳳臺 (world generation 37; 《列仙傳》): play the phoenix call ----------
+  {
+    id: "ft-fengming", name: "吹簫引鳳", giver: "xiaoshi", askTopic: "鳳|鳳鳴|吹簫", cultivator: true,
+    intro: "蕭史把一支玉簫交給你：「心中沒有雜念，簫聲才像鳳鳴。」",
+    done: "蕭史接回玉簫，看著你袖上的一根鳳翎，微微一笑：「鳳凰肯留下一根羽毛給你，你的道緣不淺。」那一夜之後，蕭史和弄玉就不見了，有人說，看見他們隨鳳凰飛去了。",
+    gives: { id: "yuxiao", count: 1 },
+    goal: { secret: { room: "ft_tai", night: true, carry: "yuxiao", words: ["吹簫", "吹"], hint: "夜裡帶著玉簫，上鳳臺吹一曲",
+      text: "你在鳳臺上吹起玉簫，簫聲清越，像鳳在鳴。吹了一曲，有清風徐來；吹了二曲，彩雲四合；吹到第三曲，一對鳳凰從雲中飛下，繞著高臺翩翩起舞，臨去時落下一根金紅色的鳳翎。" } },
+    reward: { exp: 2_000, pot: 800, item: { id: "fengling", count: 1 } },
+  },
 ];

@@ -1703,3 +1703,61 @@ PLACES.push({
     la_field: { name: "臨安郊外", desc: "臨安城外的田野。" },
   },
 });
+
+// ---------- world generation 37: 洞庭紅 (《初刻拍案驚奇·轉運漢遇巧洞庭紅》) and 鳳臺 (《列仙傳·蕭史》) ----------
+PLACES.push({
+  id: "dongtinghong", name: "蘇州閶門", kind: "scene", since: 37,
+  origin: { x: -150, y: 150 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 32, maxDist: 74 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "~~~~~~~",
+    "~JJI~~~",
+    "~~~~~~~",
+    "~~~~~~~",
+    "sMsDsBs",
+    "...:...",
+    "...:...",
+  ],
+  legend: {
+    "~": { tile: "water", room: "dt_sea" }, J: { tile: "lane", room: "dt_jiling" }, I: { tile: "sand", room: "dt_island" },
+    s: { tile: "sand", room: "dt_shore" }, M: { tile: "lane", room: "dt_market" }, D: { tile: "pier", room: "dt_dock" },
+    B: { tile: "hut", room: "dt_persian" }, ".": { tile: "grass", room: "dt_field" }, ":": { tile: "road", room: "dt_road" },
+  },
+  rooms: {
+    dt_sea: { name: "大海", desc: "茫茫大海，望不見邊。" },
+    dt_jiling: { name: "吉零國市", desc: "海外吉零國的市集，人人穿著短衣，說著聽不懂的話。他們從沒見過紅橘子，圍著看稀奇。" },
+    dt_island: { name: "荒島", desc: "海中一座無人的荒島，沙灘上長著些野草。草叢裡隱隱約約，像是伏著一張床那麼大的什麼東西。",
+      finds: { item: "tuolongke", text: "你撥開野草，竟是一隻大龜殼，大得像一張床。你想：「拿回去做張床，倒也是件稀罕的東西。」費了好大力氣，才把它拖了出來。" } },
+    dt_shore: { name: "閶門海邊", desc: "蘇州閶門外的江海口，海風帶著鹹味。" },
+    dt_market: { name: "閶門市", desc: "閶門外的市集，筐筐都是太湖洞庭山出的紅橘子，色澤如火，叫做洞庭紅。" },
+    dt_dock: { name: "海船碼頭", desc: "一艘大海船正要出洋，一夥客商正往船上搬貨。" },
+    dt_persian: { name: "波斯胡商店", desc: "一間掛著異國織毯的店，坐著一個高鼻深目的胡商，滿屋的珠寶香料。" },
+    dt_field: { name: "蘇州郊外", desc: "蘇州城外的田野。" },
+    dt_road: { name: "往閶門的路", desc: "通往閶門的大路。" },
+  },
+});
+
+PLACES.push({
+  id: "fengtai", name: "秦宮鳳臺", kind: "scene", since: 37,
+  origin: { x: 0, y: 160 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 32, maxDist: 74 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "hhFhh",
+    "hG:Hh",
+    "..:..",
+    "..:..",
+    "..:..",
+  ],
+  legend: {
+    h: { tile: "house", room: "ft_wall" }, F: { tile: "stone", room: "ft_tai" }, G: { tile: "hall", room: "ft_gong" },
+    H: { tile: "hut", room: "ft_lou" }, ":": { tile: "road", room: "ft_road" }, ".": { tile: "grass", room: "ft_field" },
+  },
+  rooms: {
+    ft_wall: { name: "宮牆", desc: "秦宮高高的宮牆。" },
+    ft_tai: { name: "鳳臺", desc: "秦穆公為女兒築的高臺，臺上空空蕩蕩，四面無遮，夜裡月光照得一片雪白。" },
+    ft_gong: { name: "秦宮", desc: "秦穆公的宮殿，殿上陳列著鐘鼎，氣象莊嚴。" },
+    ft_lou: { name: "弄玉樓", desc: "公主弄玉的小樓，窗前掛著一支玉簫。" },
+    ft_road: { name: "宮前大道", desc: "通往秦宮的大道。" },
+    ft_field: { name: "雍城郊外", desc: "雍城外的原野。" },
+  },
+});

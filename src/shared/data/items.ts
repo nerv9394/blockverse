@@ -161,4 +161,9 @@ export const ITEMS: ItemDef[] = [
   { id: "youdan", name: "油擔", places: null, price: 0 },
   { id: "shiliang", name: "十兩銀包", places: null, price: 0 },
   { id: "hanjin", name: "汗巾", places: null, price: 60, armor: 1 },
+  // 洞庭紅 / 鳳臺 (world generation 37)
+  { id: "dongtinghong", name: "洞庭紅", places: null, price: 30, food: { qi: 15, jing: 5 } },
+  { id: "tuolongke", name: "鼉龍殼", places: null, price: 0 },
+  { id: "yuxiao", name: "玉簫", places: null, price: 0 },
+  { id: "fengling", name: "鳳翎", places: null, price: 0, charm: { neili: 70, heal: 150, keep: true } },
 ];

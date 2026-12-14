@@ -3092,3 +3092,32 @@ test("generation 36: 臨安 — 賣油 job, 秦重's ten taels and night watch, 
   g.apply({ type: "say", player: "p", text: "無他，但手熟爾" });
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
 });
+
+test("generation 37: 洞庭紅 sails to 吉零國 for silver, the 鼉龍殼 from the 荒島 sells for 五萬兩; 蕭史's phoenix call (修士 only)", () => {
+  const g = new Game("zhuanyun", 37);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const toRoom = (r) => { const s = g.world.places.findRoom(r); p.x = s.x; p.y = s.y; };
+  m.money = 1_000;
+  to("juzifan"); assert.equal(g.apply({ type: "buy", player: "p", item: "dongtinghong", count: 10 }).ok, true);
+  to("haichuan"); assert.equal(g.apply({ type: "ferry", player: "p", target: "張大" }).ok, true);
+  g.apply({ type: "quest", player: "p", target: "吉零國商人" });
+  const before = m.money;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.ok(m.money >= before + 3_000);
+  toRoom("dt_island"); g.apply({ type: "search", player: "p" });
+  assert.ok(p.inventory.tuolongke, "the shell is found on the island");
+  to("mabaoha"); g.apply({ type: "ask", player: "p", target: "瑪寶哈", topic: "鼉龍" });
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.ok(m.money >= 50_000);
+  // 鳳臺
+  to("xiaoshi"); g.apply({ type: "ask", player: "p", target: "蕭史", topic: "吹簫" });
+  assert.equal(actives(m), 0, "a mortal gets no phoenix");
+  m.cultivator = true;
+  g.apply({ type: "ask", player: "p", target: "蕭史", topic: "吹簫" });
+  while (!clockAt(g.time).night) g.time++;
+  toRoom("ft_tai"); g.apply({ type: "say", player: "p", text: "吹簫" });
+  to("xiaoshi"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.ok(p.inventory.fengling);
+});

@@ -415,11 +415,13 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 
 ## UI
 Mobile first (reviewed 2026-12-10 on an iPhone: the log must keep most of the screen). Menu layout (owner 2026-12-14: "buttons
-should be well organised and redesigned"): a fixed dock at the bottom (眼前 / 去 / 武功 / 背包 / 更多: `openTab`, the open
-tab lit; 更多 holds 狀態 氣血 任務 指引 建造… 說明 and the typing bar switch), chips in an even 4-column grid (a label over five
-characters spans two; a label ending … opens a submenu and shows ›; people green, fighting red), and a submenu's way back is
-a header line with its name (`menuTitle`, from the chip that opened it), never a chip. 眼前 shows 看, the people here and
-what can be done right now. Top: menu, name + rank,
+should be well organised and redesigned", then "pop up or scroll, too many buttons"): 眼前 is ONE row of chips that
+swipes sideways (看, the people here, what can be done right now; `setChips(list, true)`); every other menu pops up over
+the map (`#popup`: a header with the menu's name as the way back (`menuTitle`, from the chip that opened it) and ✕, then a
+3-column grid; a label over six characters spans two; … opens a submenu and shows ›; people green, fighting red); a
+one-off command closes it (run → showMain), menus that re-open themselves stay. A fixed dock at the bottom (眼前 / 去 /
+武功 / 背包 / 更多: `openTab`, the open tab lit, tapping it again closes its menu; 更多 holds 狀態 氣血 任務 指引 建造… 說明
+and the typing bar switch). An empty menu does not pop up. Top: menu, name + rank,
 時辰, 清屏, map toggle; a thin 精/氣/神/內力 bar line with the numbers on the bars (tap = hp). Middle: two pages, 江湖 (the text log; people in a room are
 tappable lines; 清屏 / cls clears it) and 聊天 (what players say, shout, tell and channels, with times, kept per world
 in localStorage, unread badge; never cleared by 清屏; typing there talks on chat, a leading / runs a command). Below

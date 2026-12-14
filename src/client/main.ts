@@ -28,6 +28,7 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const logEl = $("log");
 const chipsEl = $("chips");
 chipsEl.addEventListener("scroll", () => chipsMore(), { passive: true });
+$("popChips").addEventListener("scroll", () => chipsMore(), { passive: true });
 const cmdEl = $<HTMLInputElement>("cmd");
 const mapEl = $("minimap");
 
@@ -1074,7 +1075,8 @@ for (const b of document.querySelectorAll<HTMLButtonElement>("#dock button")) b.
 function showMain(): void {
   updateStatus();
   dockTab = "here";
-  setChips(mainChips());
+  menuTitle = "";
+  setChips(mainChips(), true);
   onMain = true;
   mainKey = stateKey();
 }
@@ -1086,7 +1088,8 @@ let menuTitle = "";
 let dockTab = "here";
 let tapCls = "";
 
-function setChips(list: Chip[]): void {
+/** Shows chips: the 眼前 row (`inline`), or a menu popping up over the map. */
+function setChips(list: Chip[], inline = false): void {
   onMain = false;
   // a chip that opens a menu names it
   if (tapLabel && (tapLabel.endsWith("…") || tapCls.includes("person"))) menuTitle = tapLabel.replace(/…$/, "");
@@ -1096,24 +1099,32 @@ function setChips(list: Chip[]): void {
   if (backAt >= 0) list = [...list.slice(0, backAt), ...list.slice(backAt + 1)];
   const playing = !wizard && !!game?.players.get(ME)?.character;
   document.querySelector<HTMLElement>(".nav")!.hidden = !playing;
-  const head = $("chipHead");
-  head.hidden = !backChip;
-  if (backChip) {
-    $("headTitle").textContent = menuTitle || tr("返回");
-    $("headBack").onclick = () => { tapLabel = ""; tapCls = ""; backChip.onTap(); };
-  }
   renderDock(playing);
-  chipsEl.replaceChildren(...list.map((c) => {
+  // a menu without a way back (character making, a riddle's 說出來 / 做出來) still pops up, closing to 眼前
+  const popup = $("popup");
+  // nothing to choose (a name to type, an empty bag): no menu at all
+  popup.hidden = inline || !list.length;
+  if (!inline) {
+    // making a character: no way out of the menu but its own choices
+    $("headBack").hidden = !playing;
+    $("popClose").hidden = !playing;
+    $("headTitle").textContent = menuTitle || (backChip ? tr("返回") : "");
+    $("headBack").onclick = () => { tapLabel = ""; tapCls = ""; (backChip ?? back).onTap(); };
+    $("popClose").onclick = () => showMain();
+  }
+  const target = inline ? chipsEl : $("popChips");
+  target.replaceChildren(...list.map((c) => {
     const b = document.createElement("button");
     b.type = "button";
-    const wide = [...c.label].length > 5;
+    const wide = !inline && [...c.label].length > 6;
     const sub = c.label.endsWith("…");
     b.className = "chip" + (c.cls ? " " + c.cls : "") + (wide ? " wide" : "") + (sub ? " sub" : "");
     b.textContent = sub ? c.label.slice(0, -1) : c.label;
     b.onclick = () => { tapLabel = c.label; tapCls = c.cls ?? ""; try { c.onTap(); } finally { tapLabel = ""; tapCls = ""; } };
     return b;
   }));
-  chipsEl.scrollTop = 0;
+  target.scrollTop = 0;
+  target.scrollLeft = 0;
   chipsMore();
 }
 
@@ -1125,6 +1136,8 @@ function renderDock(playing: boolean): void {
 }
 
 function openTab(tab: string): void {
+  // the open tab again closes its menu
+  if (tab === dockTab && !$("popup").hidden) { showMain(); return; }
   dockTab = tab;
   tapLabel = ""; tapCls = "";
   const names: Record<string, string> = { go: tr("去"), martial: tr("武功"), bag: tr("背包"), more: tr("更多") };
@@ -1154,7 +1167,9 @@ function moreChips(): void {
 
 /** A fade at the bottom of the chips while more of them are below. */
 function chipsMore(): void {
-  chipsEl.classList.toggle("more", chipsEl.scrollHeight - chipsEl.scrollTop - chipsEl.clientHeight > 4);
+  chipsEl.classList.toggle("more", chipsEl.scrollWidth - chipsEl.scrollLeft - chipsEl.clientWidth > 4);
+  const pop = $("popChips");
+  pop.classList.toggle("more", pop.scrollHeight - pop.scrollTop - pop.clientHeight > 4);
 }
 const cmd = (label: string, line: string, cls?: string): Chip => ({ label, cls, onTap: () => run(line) });
 const back: Chip = { get label() { return tr("返回"); }, cls: "back", onTap: () => showMain() };

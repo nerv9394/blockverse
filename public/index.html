@@ -39,6 +39,13 @@
   </div>
 
   <section class="controls">
+    <div id="popup" class="popup" hidden>
+      <div class="pophead">
+        <button type="button" id="headBack" class="headback">‹ <span id="headTitle"></span></button>
+        <button type="button" id="popClose" class="popclose" aria-label="收起">✕</button>
+      </div>
+      <div id="popChips" class="chips grid"></div>
+    </div>
     <div class="deck">
       <div class="nav">
         <div id="pad" class="pad" role="group" aria-label="走路" hidden>
@@ -50,8 +57,7 @@
         </div>
       </div>
       <div class="menu">
-        <div id="chipHead" class="chiphead" hidden><button type="button" id="headBack" class="headback">‹ <span id="headTitle"></span></button></div>
-        <div id="chips" class="chips"></div>
+        <div id="chips" class="chips row"></div>
       </div>
     </div>
     <nav id="dock" class="dock" hidden>

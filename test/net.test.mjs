@@ -131,3 +131,63 @@ test("host and guest share one world; guest imports a verified character once", 
   await tick();
   assert.ok(guestEvents.some((e) => e.kind === "closed"));
 });
+
+test("shared rooms: a password at the door, the order of who takes over, and a branch played apart is not lost", async () => {
+  let t = 0;
+  const clock = () => (t += 10);
+  const host = new Game("shared", 39);
+  host.addPlayer("hostid", "主人");
+  host.apply({ type: "create", player: "hostid", name: "主人", race: "human", gender: "female", roll: 3 }, clock());
+  const hs = new HostSession(host, "hostid", () => {}, clock, "secret");
+
+  // wrong password: refused, and the guest is told not to try again
+  const [hl0, gl0] = pair();
+  hs.accept(hl0);
+  const ev0 = [];
+  new GuestSession(gl0, "guest-wrong1", "錯", (e) => ev0.push(e), "nope");
+  await new Promise((r) => setTimeout(r, 400));
+  assert.ok(ev0.some((e) => e.kind === "denied"));
+  assert.ok(!ev0.some((e) => e.kind === "closed"), "a refusal is not a lost link");
+
+  // right password: in, and told who takes over
+  const [hl, gl] = pair();
+  hs.accept(hl);
+  const ev = [];
+  const gs = new GuestSession(gl, "guest-aaaaaa", "甲", (e) => ev.push(e), "secret");
+  await tick();
+  assert.ok(gs.ready());
+  assert.deepEqual(gs.order, ["hostid", "guest-aaaaaa"]);
+  gs.act({ type: "create", name: "阿甲", race: "human", gender: "male", roll: 5 });
+  await tick();
+  const copy = gs.game().save(); // the guest keeps a copy of the room's world
+  gs.close();
+  await tick();
+
+  // apart: the guest plays on in its own copy (it hosts it), gaining money
+  const apart = Game.load(copy);
+  const mineBefore = apart.players.get("guest-aaaaaa");
+  for (let i = 0; i < 5; i++) apart.apply({ type: "tick", player: "guest-aaaaaa" }, clock());
+  apart.apply({ type: "say", player: "guest-aaaaaa", text: "我自己練" }, clock());
+  mineBefore.martial.money += 777;
+  const mine = structuredClone(apart.players.get("guest-aaaaaa"));
+  assert.ok(mine.last > (host.players.get("guest-aaaaaa").last ?? -1));
+
+  // back together: its newer copy of itself wins; the host's own character is untouched
+  const hostMoney = host.players.get("hostid").martial.money;
+  const [hl2, gl2] = pair();
+  hs.accept(hl2);
+  const gs2 = new GuestSession(gl2, "guest-aaaaaa", "甲", () => {}, "secret", mine);
+  await tick();
+  assert.equal(host.players.get("guest-aaaaaa").martial.money, mine.martial.money);
+  assert.equal(gs2.game().players.get("guest-aaaaaa").martial.money, mine.martial.money, "the guest's copy follows");
+  assert.equal(host.players.get("hostid").martial.money, hostMoney);
+
+  // an older copy changes nothing
+  const stale = structuredClone(mine); stale.last = 1; stale.martial.money = 1;
+  gs2.close(); await tick();
+  const [hl3, gl3] = pair();
+  hs.accept(hl3);
+  new GuestSession(gl3, "guest-aaaaaa", "甲", () => {}, "secret", stale);
+  await tick();
+  assert.equal(host.players.get("guest-aaaaaa").martial.money, mine.martial.money);
+});

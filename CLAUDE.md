@@ -214,7 +214,18 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
    host applies `presence` actions when a guest's link breaks or comes back: `Player.away` (斷線) stays in the world,
    cannot be fought, ends its bout, beasts leave it be, shown grey on the map and 斷線中 in the room. Nobody is
    removed: the character waits in the host's world; after `AWAY_FADE` ticks (5 min) it fades from sight (`gone`: not
-   shown, not targeted, `who` says 離線) and reappears where it stood when its owner rejoins. Map: other players are the first
+   shown, not targeted, `who` says 離線) and reappears where it stood when its owner rejoins. Live WebRTC tested by the owner
+   (2026-12-14, works). Shared rooms (owner 2026-12-14: "唔想一個 offline 就玩唔到", rooms always hidden with a password):
+   `host [密碼]` copies the world you are in into a room world (your character renamed from `local` to your browser's
+   `blockverse.uid`, `renameId`), so the room is separate from your own world; `HostSession` takes a password (`hello.pass`,
+   wrong → `denied`, no retry) and broadcasts a `roster` (host, then guests by arrival). Every member keeps a copy
+   (`client/storage.ts` `saveRoom` / `loadRoom`, key `blockverse.room.<code>`). When the host's link breaks, the next in the
+   roster tries to join and, finding nobody, opens the room from its own copy under the same code; the rest join a few
+   seconds later (`lostHost`, staggered by roster place). `join` to a room nobody hosts opens it from your copy; a host
+   whose code was taken while away (`hostRoom` `onTaken`) joins instead. Branches played apart: `hello.mine` carries the
+   member's own character from its copy with `Player.last` (game time of its last own action); if newer, the host applies
+   the host-only `restore` action (that character only). World changes of the losing branch are not merged. UI: 更多 →
+   朋友… (開房, 加入…, 進入房 <code> for rooms kept, 忘記房間…; in a room: 房號密碼, 誰在, 離開房間). Map: other players are the first
    character of their name on their own colour (`playerColor`), with a key; NPCs and beasts are marked by their first character, except on a tile with a sign (a CJK glyph: shops,
    halls), which keeps it and shows a small dot. Later: optional always-on server
    reusing `shared/` and `HostSession`, with accounts.

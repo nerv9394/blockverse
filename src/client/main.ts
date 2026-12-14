@@ -19,7 +19,7 @@ import { estimate } from "../shared/rules/party.js";
 import { aiAvailability, aiReady, aiStart, aiStop, aiTranslate } from "./ai.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
 import { key } from "../shared/world.js";
-import { deleteWorld, listWorlds, loadWorld, saveWorld } from "./storage.js";
+import { deleteRoom, deleteWorld, listRooms, listWorlds, loadRoom, loadWorld, saveRoom, saveWorld } from "./storage.js";
 
 import { locale, setLocale, t as tr } from "../shared/i18n.js";
 const LOCAL_ID = "local";
@@ -38,6 +38,9 @@ let mode: "local" | "host" | "guest" = "local";
 let localSeed = "hello";
 let stopNet: (() => void) | null = null;
 let roomCode = "";
+let roomPass = "";
+/** How many times in a row the room's code was still held when you tried to open it. */
+let takeTries = 0;
 let saveTimer = 0;
 const now = () => Date.now();
 
@@ -68,7 +71,7 @@ const CHAT_KEEP = 200;
 let chatView = false;
 let unread = 0;
 let chatLines: { t: number; text: string; cls: string }[] = [];
-const chatKey = () => `blockverse.chat.${mode === "guest" ? `room-${roomCode}` : localSeed}`;
+const chatKey = () => `blockverse.chat.${mode !== "local" ? `room-${roomCode}` : localSeed}`;
 function chatLine(l: { t: number; text: string; cls: string }): void {
   const p = document.createElement("p");
   p.className = l.cls;
@@ -163,7 +166,12 @@ function updateStatus(): void {
 const me = () => game.players.get(ME)!;
 const pos = () => ({ x: me().x, y: me().y });
 
-function save(): void { if (game && mode !== "guest") saveWorld(game.save()); }
+// a room's world is kept by every member (host and guests alike), so anyone can open the room again later
+function save(): void {
+  if (!game) return;
+  if (mode === "local") saveWorld(game.save());
+  else if (roomCode && session && (mode === "host" || (session instanceof GuestSession && session.ready()))) saveRoom({ code: roomCode, pass: roomPass, me: ME, save: game.save() });
+}
 function scheduleSave(): void { clearTimeout(saveTimer); saveTimer = window.setTimeout(save, 600); }
 
 // ---------- room and views ----------
@@ -683,6 +691,7 @@ function onEvent(e: SessionEvent): void {
     }
     case "notice": out(e.text, "sys"); break;
     case "verdict": out(e.ok ? tr("評定通過！") : tr("評定不通過：{0}", e.reason ?? ""), e.ok ? "good" : "err"); if (!e.ok) guestReady(); break;
+    case "denied": rejoin = null; out(tr("進不了房間：{0}", e.reason), "err"); backHome(tr("回到你自己的世界。")); break;
     case "closed": lostHost(); break;
   }
 }
@@ -1006,8 +1015,8 @@ function run(input: string, fromAi = false, again = false): void {
       else if (again && repeat) lastLine = repeat.line;
       act(c.action);
       break;
-    case "host": startHosting(); break;
-    case "join": startJoin(c.code); break;
+    case "host": startHosting(c.pass); break;
+    case "join": startJoin(c.code, c.pass); break;
     case "leave": leaveRoom(); break;
     case "who": who(); break;
     case "export": bringCharacter(); break;
@@ -1165,10 +1174,37 @@ function moreChips(): void {
     { label: tr("任務"), onTap: () => { run("quest"); questChips(); } },
     ...(nextGuide() ? [cmd(tr("指引"), "guide")] : []),
     { label: tr("建造…"), onTap: buildChips },
+    { label: tr("朋友…"), onTap: friendChips },
     cmd(tr("說明"), "help"),
     ...(m.army ? [cmd(tr("兵馬"), "hp")] : []),
     typingOn ? { label: tr("⌨ 收起打字"), cls: "kb", onTap: () => { setTyping(false); moreChips(); } } : { label: tr("⌨ 打字"), cls: "kb", onTap: () => setTyping(true) },
     back,
+  ]);
+}
+
+/** 朋友…: open a room, join one, or go back into one you have been in (each member keeps a copy). */
+function friendChips(): void {
+  const typeIn = (line: string) => () => { if (!typingOn) setTyping(true); cmdEl.value = line; cmdEl.focus(); };
+  const rooms = listRooms().slice(0, 8);
+  const chips: Chip[] = mode === "local"
+    ? [
+      { label: tr("開房"), cls: "primary", onTap: () => run("host") },
+      { label: tr("開房（自訂密碼）…"), onTap: typeIn("host ") },
+      { label: tr("加入…"), onTap: typeIn("join ") },
+      ...rooms.map((r) => ({ label: tr("進入房 {0}", r.code), onTap: () => run(`join ${r.code}`) })),
+    ]
+    : [
+      { label: tr("房號密碼"), onTap: () => out(tr("房號：{0}　密碼：{1}\n朋友打 join {0} {1} 加入。", roomCode, roomPass), "box") },
+      cmd(tr("誰在"), "who"),
+      { label: tr("離開房間"), onTap: () => run("leave") },
+    ];
+  if (mode === "local" && rooms.length) chips.push({ label: tr("忘記房間…"), onTap: forgetRoomChips });
+  setChips([...chips, back]);
+}
+function forgetRoomChips(): void {
+  setChips([
+    ...listRooms().slice(0, 8).map((r) => ({ label: tr("忘記 {0}", r.code), onTap: () => { deleteRoom(r.code); out(tr("已經刪除你存的房 {0}。", r.code), "sys"); friendChips(); } })),
+    { label: tr("返回"), cls: "back", onTap: friendChips },
   ]);
 }
 
@@ -1801,43 +1837,106 @@ function stopNetwork(): void {
   roomCode = "";
 }
 
-function startHosting(): void {
-  if (mode !== "local") { out(mode === "host" ? tr("你已經開了房，房號：{0}", roomCode) : tr("你現在在別人的房間，請先 leave。"), "err"); return; }
+/** A copy of a save where one player id is another (every string equal to it, as a value or a key). */
+function renameId<T>(v: T, from: string, to: string): T {
+  const walk = (x: unknown): unknown => {
+    if (x === from) return to;
+    if (Array.isArray(x)) return x.map(walk);
+    if (x && typeof x === "object") return Object.fromEntries(Object.entries(x).map(([k, y]) => [k === from ? to : k, walk(y)]));
+    return x;
+  };
+  return walk(v) as T;
+}
+
+/**
+ * Open a shared room from the world you are in. The room's world is a copy of it, with your character under your
+ * browser's id (so it is yours in the room whoever hosts it); your own world goes on as it was.
+ */
+function startHosting(pass?: string): void {
+  if (mode !== "local") { out(mode === "host" ? tr("你已經開了房，房號：{0}　密碼：{1}", roomCode, roomPass) : tr("你現在在別人的房間，請先 leave。"), "err"); return; }
   if (!peerAvailable()) { out(tr("這個環境無法使用點對點連線。請用 GitHub Pages 版本：https://nerv9394.github.io/blockverse/"), "err"); return; }
   if (!me().character) { out(tr("請先建立角色。"), "err"); return; }
+  save();
+  const uid = guestUid();
   const code = newRoomCode();
-  const hs = new HostSession(game, ME, onEvent, now);
-  stopNet = hostRoom(code, (link) => hs.accept(link), (msg) => { out(msg, "err"); stopNetwork(); mode = "local"; session = new LocalSession(game, ME, onEvent, now); updateLabel(); });
+  const word = pass || newRoomCode().slice(0, 4);
+  const g = Game.load(renameId(game.save(), LOCAL_ID, uid));
+  openHost(code, word, g, uid);
+  out(tr("房間已經開好。\n房號：{0}　密碼：{1}\n請朋友打 join {0} {1} 加入（或者在「更多 → 朋友…」裡輸入）。", code, word), "good");
+  out(tr("房間的世界是從你現在的世界複製出來的，之後和你的單機世界分開。每個加入過的人都會存一份：你離線了，朋友照樣可以繼續玩；之後誰先上線，誰就重新開房，房號密碼不變。"), "sys");
+  out(tr("手機要留意：切去其他 App 或鎖機，你的連線會斷，房間會自動交給下一位朋友。開房時螢幕會保持不關。"), "sys");
+}
+
+/** Host a room (a new one, or one taken over / opened again from your own copy). */
+function openHost(code: string, pass: string, g: Game, uid: string): void {
+  stopNetwork();
+  game = g;
+  ME = uid;
+  game.addPlayer(ME, me()?.name ?? tr("你"));
+  if (me().away) game.apply({ type: "presence", player: ME, online: true }, now());
+  const hs = new HostSession(game, ME, onEvent, now, pass);
+  // all the guests that were away are marked so (they rejoin by themselves)
+  for (const p of game.players.values()) if (p.id !== ME && p.character && !p.away) game.apply({ type: "presence", player: p.id, online: false }, now());
+  stopNet = hostRoom(code, (link) => hs.accept(link),
+    (msg) => { out(msg, "err"); leaveRoom(); },
+    // someone else holds the code: the room was handed over while you were away (join them), or the last host's
+    // link has not let go of it yet (try again shortly)
+    (wasOpen) => {
+      save();
+      stopNetwork();
+      mode = "local";
+      if (wasOpen) { out(tr("房間已經由別人接手，你改為加入。"), "sys"); startJoin(code, pass); return; }
+      if (++takeTries > 12) { takeTries = 0; out(tr("房號 {0} 一直被佔用，暫時開不了。稍後再打 join {0} 試試。", code), "err"); openWorld(localSeed); return; }
+      out(tr("房號還沒有放出來，稍後再試……"), "sys");
+      setTimeout(() => { if (mode === "local") startJoin(code, pass); }, 5000);
+    });
   session = hs;
   mode = "host";
   roomCode = code;
+  roomPass = pass;
+  rejoin = null;
+  save();
   updateLabel();
   void keepAwake(true);
-  out(tr("房間已經開好。房號：{0}\n請朋友打 join {1} 加入。要開著這個網頁，房間才會繼續存在。", code, code), "good");
-  out(tr("手機要留意：切去其他 App 或鎖機，房間會暫停，朋友會斷線；回來之後房間會自動重新開放，朋友會自動重連。開房時螢幕會保持不關。"), "sys");
-  out(tr("提示：有朋友加入之後，這個世界就不再是純單機，你在這裡的角色之後不能用 bring 帶到其他世界。"), "sys");
+  logEl.replaceChildren();
+  seen = null;
+  loadChat();
+  out(tr("══ 開房中 {0} ══　世界「{1}」", code, game.world.seedText), "title");
+  if (me().character) { showRoom(); showMain(); }
 }
 
-function startJoin(code: string): void {
+/** Join a room by code (and password). If nobody is hosting it and you keep a copy, you open it yourself. */
+function startJoin(code: string, pass?: string): void {
   if (mode !== "local") { out(tr("請先 leave 離開現在的房間。"), "err"); return; }
   if (!peerAvailable()) { out(tr("這個環境無法使用點對點連線。請用 GitHub Pages 版本：https://nerv9394.github.io/blockverse/"), "err"); return; }
   save();
+  const kept = loadRoom(code);
+  const word = pass ?? kept?.pass ?? "";
   out(tr("正在連去房 {0}……", code), "sys");
-  const uid = guestUid();
+  const uid = kept?.me ?? guestUid();
   const name = me().character?.name ?? tr("旅人");
+  const mine = kept?.save.players.find((p) => p.id === uid);
+  const token = rejoin;
   stopNet = joinRoom(code, (link) => {
     mode = "guest";
     roomCode = code;
+    roomPass = word;
     ME = uid;
-    session = new GuestSession(link, uid, name, onEvent);
-  }, (msg) => {
-    out(msg, "err"); stopNet?.(); stopNet = null;
-    if (rejoin?.code === code && rejoin.left-- > 0) { out(tr("稍後再試……"), "sys"); const r = rejoin; setTimeout(() => { if (rejoin === r && mode === "local") startJoin(code); }, 3000); }
+    session = new GuestSession(link, uid, name, onEvent, word, mine?.character ? mine : undefined);
+  }, (msg, missing) => {
+    stopNet?.(); stopNet = null;
+    if (token !== rejoin) return; // stopped meanwhile
+    // nobody hosts it now: open it from your own copy
+    if (missing && kept) { out(tr("房 {0} 現在沒有人開，你用自己存的那一份重新開房。", code), "sys"); openHost(code, kept.pass, Game.load(kept.save), kept.me); return; }
+    out(msg, "err");
+    if (rejoin?.code === code && rejoin.left-- > 0) { out(tr("稍後再試……"), "sys"); const r = rejoin; setTimeout(() => { if (rejoin === r && mode === "local") startJoin(code, word); }, 3000); }
   });
 }
 
 function guestReady(): void {
   game = session.game();
+  takeTries = 0;
+  save();
   updateLabel();
   logEl.replaceChildren();
   seen = null;
@@ -1878,12 +1977,10 @@ function who(): void {
 function leaveRoom(): void {
   if (mode === "local") { out(tr("你現在在自己的世界。"), "sys"); return; }
   if (mode === "host") {
+    save(); // your copy of the room stays, so it can be opened again
     stopNetwork();
     mode = "local";
-    session = new LocalSession(game, ME, onEvent, now);
-    save();
-    updateLabel();
-    out(tr("已經關閉房間，繼續在你自己的世界。"), "sys");
+    openWorld(localSeed, tr("你離開了房間，回到自己的世界。房間交給還在的朋友；之後可以在「更多 → 朋友…」再進去。"));
     return;
   }
   backHome(tr("已經離開房間。"));
@@ -1892,23 +1989,23 @@ function leaveRoom(): void {
 // A phone puts the page to sleep when you switch apps or lock the screen, and the link to the room breaks. A guest
 // tries to rejoin the same room by itself (the host keeps your character there); a host keeps the screen awake.
 let rejoin: { code: string; left: number } | null = null;
-const REJOIN_TRIES = 4;
+const REJOIN_TRIES = 20;
+/** The link to the host broke. Whoever is next in the room's order takes over (from their own copy); the others try
+ *  to join again a little later, by which time the room is back under the same code. */
 function lostHost(): void {
-  const code = roomCode;
+  const code = roomCode, pass = roomPass;
   if (mode !== "guest") return;
+  const order = session instanceof GuestSession ? session.order : [];
+  const place = Math.max(1, order.indexOf(ME)); // 1 = next in line
+  save();
   if (!rejoin || rejoin.code !== code) rejoin = { code, left: REJOIN_TRIES };
-  if (rejoin.left-- > 0) {
-    backHome(tr("和房主的連線斷了，正在重新連接房 {0}……（打其他指令就不再重試）", code));
-    updateLabel(); updateStatus();
-    const r = rejoin;
-    const go = () => { if (rejoin === r && mode === "local") startJoin(code); };
-    if (document.hidden) document.addEventListener("visibilitychange", function once() { if (!document.hidden) { document.removeEventListener("visibilitychange", once); setTimeout(go, 500); } });
-    else setTimeout(go, 1500);
-  } else {
-    rejoin = null;
-    backHome(tr("和房主的連線斷了，返回你自己的世界。可以再打 join {0} 重新加入。", code));
-    updateLabel();
-  }
+  backHome(tr("和房主的連線斷了，房 {0} 正在交給下一位……（打其他指令就停止）", code));
+  updateLabel(); updateStatus();
+  const r = rejoin;
+  const go = () => { if (rejoin === r && mode === "local") startJoin(code, pass); };
+  const wait = place === 1 ? 1500 : 1500 + (place - 1) * 5000;
+  if (document.hidden) document.addEventListener("visibilitychange", function once() { if (!document.hidden) { document.removeEventListener("visibilitychange", once); setTimeout(go, 500); } });
+  else setTimeout(go, wait);
 }
 
 let wakeLock: { release(): Promise<void> } | null = null;

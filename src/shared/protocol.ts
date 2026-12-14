@@ -2,7 +2,7 @@
 // the host checks them with the shared rules and broadcasts the ones that succeed,
 // and every guest applies the same actions in the same order to its own copy.
 // A Link is any message pipe (WebRTC data channel, or an in-memory pair in tests).
-import { Game, type Action, type GameEvent, type SaveData } from "./game.js";
+import { Game, type Action, type GameEvent, type Player, type SaveData } from "./game.js";
 import { verifyImport, type ImportRequest } from "./journal.js";
 
 import { t as tr } from "./i18n.js";
@@ -17,7 +17,9 @@ export type ChatKind = "say" | "emote";
 
 export type Msg =
   // guest -> host
-  | { t: "hello"; uid: string; name: string }
+  /** `pass`: the room's password. `mine`: the guest's own copy of its character from its saved copy of this room's world
+   *  (shared rooms), with when it last acted there, so a branch played apart is not lost. */
+  | { t: "hello"; uid: string; name: string; pass?: string; mine?: Player }
   | { t: "action"; action: Action }
   | { t: "import"; req: ImportRequest }
   | { t: "chat"; kind: ChatKind; text: string }
@@ -28,7 +30,11 @@ export type Msg =
   | { t: "fail"; message: string }
   | { t: "said"; from: string; kind: ChatKind; text: string; x: number; y: number }
   | { t: "notice"; text: string }
-  | { t: "verdict"; ok: boolean; reason?: string };
+  | { t: "verdict"; ok: boolean; reason?: string }
+  /** Refused at the door (wrong password): do not try again by yourself. */
+  | { t: "denied"; reason: string }
+  /** Who is in the room, in the order they would take over if the host leaves (the host first). */
+  | { t: "roster"; order: string[] };
 
 export type SessionEvent =
   | { kind: "ready" }
@@ -37,6 +43,7 @@ export type SessionEvent =
   | { kind: "said"; from: string; chat: ChatKind; text: string; x: number; y: number }
   | { kind: "notice"; text: string }
   | { kind: "verdict"; ok: boolean; reason?: string }
+  | { kind: "denied"; reason: string }
   | { kind: "closed" };
 
 /** What the client UI talks to, whether it is the host or a guest. */
@@ -62,10 +69,16 @@ const GUEST_ACTIONS = new Set<Action["type"]>(["move", "dig", "place", "craft", 
 export class HostSession implements Session {
   readonly me: string;
   private links = new Map<string, Link>();
+  /** The room's password ("" = none, as in older rooms). */
+  private pass: string;
 
-  constructor(private g: Game, me: string, private emit: (e: SessionEvent) => void, private clock: () => number) {
+  constructor(private g: Game, me: string, private emit: (e: SessionEvent) => void, private clock: () => number, pass = "") {
     this.me = me;
+    this.pass = pass;
   }
+
+  /** Who would take over, in order: the host, then guests by the time they came in. */
+  roster(): string[] { return [this.me, ...this.links.keys()]; }
 
   game(): Game { return this.g; }
   guests(): number { return this.links.size; }
@@ -85,6 +98,7 @@ export class HostSession implements Session {
     link.onMessage((m) => {
       if (!uid) {
         if (m.t !== "hello" || !/^[a-z0-9-]{6,40}$/i.test(m.uid) || this.links.has(m.uid) || m.uid === this.me) { link.close(); return; }
+        if (this.pass && m.pass !== this.pass) { link.send({ t: "denied", reason: tr("密碼不對。") }); setTimeout(() => link.close(), 300); return; } // let the word arrive first
         uid = m.uid;
         this.links.set(uid, link);
         const fresh = !this.g.players.has(uid);
@@ -92,7 +106,14 @@ export class HostSession implements Session {
         if (fresh) this.broadcast({ t: "join", uid, name: p.name }, uid);
         if (p.away) this.hostAction({ type: "presence", player: uid, online: true }, uid); // before the welcome, which carries it
         link.send({ t: "welcome", you: uid, save: this.g.save() });
+        // a branch played apart: their own newer copy of their character wins (nobody else's is touched)
+        const mine = m.mine;
+        if (mine && mine.character && typeof mine.last === "number" && mine.last > (p.last ?? -1)) {
+          this.hostAction({ type: "restore", player: uid, name: mine.character.name, character: mine.character, inventory: mine.inventory ?? {},
+            martial: mine.martial, x: mine.x, y: mine.y, last: mine.last });
+        }
         this.notice(tr("{0}連線了進來。", p.character?.name ?? tr("一位新來的旅人")));
+        this.sendRoster();
         return;
       }
       this.fromGuest(uid, link, m);
@@ -100,6 +121,7 @@ export class HostSession implements Session {
     link.onClose(() => {
       if (!uid || this.links.get(uid) !== link) return;
       this.links.delete(uid);
+      this.sendRoster();
       this.notice(tr("{0}離線了。", this.g.players.get(uid)?.name ?? tr("有人")));
       if (this.g.players.get(uid)?.character) this.hostAction({ type: "presence", player: uid, online: false });
     });
@@ -159,6 +181,8 @@ export class HostSession implements Session {
     this.emit({ kind: "said", from: msg.from, chat: kind, text: clean, x: p.x, y: p.y });
   }
 
+  private sendRoster(): void { this.broadcast({ t: "roster", order: this.roster() }); }
+
   private notice(text: string): void {
     this.broadcast({ t: "notice", text });
     this.emit({ kind: "notice", text });
@@ -175,11 +199,15 @@ export class GuestSession implements Session {
   readonly me: string;
   private g: Game | null = null;
 
-  constructor(private link: Link, uid: string, name: string, private emit: (e: SessionEvent) => void) {
+  /** Who takes over if the host leaves (the host first), as last told. */
+  order: string[] = [];
+  private denied = false;
+
+  constructor(private link: Link, uid: string, name: string, private emit: (e: SessionEvent) => void, pass?: string, mine?: Player) {
     this.me = uid;
     link.onMessage((m) => this.onMessage(m));
-    link.onClose(() => emit({ kind: "closed" }));
-    link.send({ t: "hello", uid, name });
+    link.onClose(() => { if (!this.denied) emit({ kind: "closed" }); });
+    link.send({ t: "hello", uid, name, pass, mine });
   }
 
   game(): Game {
@@ -207,6 +235,8 @@ export class GuestSession implements Session {
       case "said": this.emit({ kind: "said", from: m.from, chat: m.kind, text: m.text, x: m.x, y: m.y }); break;
       case "notice": this.emit({ kind: "notice", text: m.text }); break;
       case "verdict": this.emit({ kind: "verdict", ok: m.ok, reason: m.reason }); break;
+      case "denied": this.denied = true; this.emit({ kind: "denied", reason: m.reason }); break;
+      case "roster": if (Array.isArray(m.order)) this.order = m.order.filter((x) => typeof x === "string"); break;
     }
   }
 }

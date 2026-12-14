@@ -43,6 +43,9 @@ export type Action =
   | { type: "retire"; player: string; confirm: string }
   /** Only a host issues this, after verifying a guest's journal (see journal.ts). */
   | { type: "admit"; player: string; name: string; character: Character; inventory: Record<string, number>; martial?: Martial }
+  /** Host only (shared rooms): a member comes back with a newer copy of their own character from another branch of the
+   *  room's world (played while apart); it replaces the one here. `last` is when they last acted in that copy. */
+  | { type: "restore"; player: string; name: string; character: Character; inventory: Record<string, number>; martial?: Martial; x: number; y: number; last: number }
   /** The heartbeat: time moves on by n ticks. Sent by the single player or the host, never by guests. */
   | { type: "tick"; player: string; n?: number }
   /** 打坐 (氣 -> 內力) and 吐納 (精 -> 神). */
@@ -166,6 +169,8 @@ export interface Player {
   gone?: boolean;
   /** 武者 stats; made with the character (and for older characters when loaded). */
   martial?: Martial;
+  /** Game time of this player's own last action (not heartbeats): which copy of a character is newer after a fork. */
+  last?: number;
   /** Player id this one walks after. */
   follow?: string;
   /** A nickname shown before the name (nick). */
@@ -247,7 +252,7 @@ export interface Result {
 }
 
 /** Actions that may still be done while busy (打坐) or unconscious. */
-const ALWAYS_OK = new Set<Action["type"]>(["tick", "halt", "describe", "retire", "admit", "create"]);
+const ALWAYS_OK = new Set<Action["type"]>(["tick", "halt", "describe", "retire", "admit", "create", "restore"]);
 
 export const REACH = 2;
 const DELTA: Record<Dir, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
@@ -468,6 +473,10 @@ export class Game {
     this.events = [];
     this.rolls = 0;
     const r = this.rules(a);
+    if (r.ok && a.type !== "tick" && a.type !== "presence" && a.type !== "restore") {
+      const who = this.players.get(a.player);
+      if (who) who.last = this.time;
+    }
     if (r.ok) {
       const last = this.journal[this.journal.length - 1];
       // runs of heartbeats are kept as one entry, so idle time does not swell the journal
@@ -502,6 +511,23 @@ export class Game {
       if (m.busy) return { ok: false, message: tr("你正在{0}，打 halt 可以停止。", m.busy.kind === "dazuo" ? tr("打坐") : tr("吐納")) };
     }
     switch (a.type) {
+      case "restore": {
+        // the newer copy of a member's own character wins; nobody else's state is touched
+        if (p.character && p.character.name !== a.character.name) return { ok: false, message: tr("角色不符") };
+        if ((p.last ?? -1) >= a.last) return { ok: false };
+        for (const other of this.players.values()) {
+          if (other !== p && other.character?.name === a.character.name) return { ok: false, message: tr("這個名字已經有人用了") };
+        }
+        p.character = structuredClone(a.character);
+        p.name = a.character.name;
+        p.inventory = {};
+        for (const [id, n] of Object.entries(a.inventory)) if (C.items.get(id) && n > 0) p.inventory[id] = Math.floor(n);
+        p.martial = a.martial ? structuredClone(a.martial) : newMartial(p.character.attrs);
+        delete p.martial.fight; delete p.martial.busy; delete p.martial.battle;
+        if (Number.isFinite(a.x) && Number.isFinite(a.y) && canStep(p, this.world.get(a.x, a.y))) { p.x = Math.floor(a.x); p.y = Math.floor(a.y); }
+        p.last = a.last;
+        return { ok: true, message: tr("{0}帶著另一段經歷回來了。", p.name) };
+      }
       case "admit": {
         if (p.character) return { ok: false, message: tr("角色已經存在") };
         const err = checkName(a.character.name);

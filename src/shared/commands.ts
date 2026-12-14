@@ -32,8 +32,8 @@ export type Parsed =
   | { kind: "help"; topic?: string }
   | { kind: "map" }
   | { kind: "worlds" }
-  | { kind: "host" }
-  | { kind: "join"; code: string }
+  | { kind: "host"; pass?: string }
+  | { kind: "join"; code: string; pass?: string }
   | { kind: "leave" }
   | { kind: "who" }
   | { kind: "export" }
@@ -586,9 +586,11 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     case "worlds":
       return { kind: "worlds" };
     case "host":
-      return { kind: "host" };
+      return args[0] ? { kind: "host", pass: args[0].slice(0, 20) } : { kind: "host" };
     case "join":
-      return /^[a-z0-9]{6}$/i.test(args[0] ?? "") ? { kind: "join", code: args[0].toLowerCase() } : { kind: "error", message: tr("用法：join <6 個字母的房號>") };
+      return /^[a-z0-9]{6}$/i.test(args[0] ?? "")
+        ? { kind: "join", code: args[0].toLowerCase(), ...(args[1] ? { pass: args[1].slice(0, 20) } : {}) }
+        : { kind: "error", message: tr("用法：join <6 個字母的房號> <密碼>") };
     case "leave":
       return { kind: "leave" };
     case "who":

@@ -49,3 +49,57 @@ export function deleteWorld(seed: string): void {
     /* nothing to do */
   }
 }
+
+// ---------- shared rooms: every member keeps a copy of the room's world, so anyone can open it again ----------
+
+const ROOMS = "blockverse.rooms";
+const roomKey = (code: string) => `blockverse.room.${code}`;
+
+export interface RoomEntry {
+  code: string;
+  pass: string;
+  /** This browser's player id in the room's world. */
+  me: string;
+  save: SaveData;
+  updated: number;
+}
+
+export function listRooms(): { code: string; updated: number }[] {
+  try {
+    const list = JSON.parse(localStorage.getItem(ROOMS) ?? "[]") as { code: string; updated: number }[];
+    return Array.isArray(list) ? list.sort((a, b) => b.updated - a.updated) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function loadRoom(code: string): RoomEntry | null {
+  try {
+    const raw = localStorage.getItem(roomKey(code));
+    const e = raw ? (JSON.parse(raw) as RoomEntry) : null;
+    return e && e.save && Number.isInteger(e.save.version) && e.save.version >= 1 && e.save.version <= SAVE_VERSION ? e : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveRoom(e: Omit<RoomEntry, "updated">): boolean {
+  try {
+    localStorage.setItem(roomKey(e.code), JSON.stringify({ ...e, updated: Date.now() }));
+    const list = listRooms().filter((r) => r.code !== e.code);
+    list.unshift({ code: e.code, updated: Date.now() });
+    localStorage.setItem(ROOMS, JSON.stringify(list));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function deleteRoom(code: string): void {
+  try {
+    localStorage.removeItem(roomKey(code));
+    localStorage.setItem(ROOMS, JSON.stringify(listRooms().filter((r) => r.code !== code)));
+  } catch {
+    /* nothing to do */
+  }
+}

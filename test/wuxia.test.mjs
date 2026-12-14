@@ -56,7 +56,7 @@ test("打坐 turns 氣 into 內力 and raises 最大內力 up to the 內功 cap"
   const p = hero(g);
   const m = p.martial;
   assert.equal(g.apply({ type: "dazuo", player: "p", amount: 30 }).ok, false, "needs 內功");
-  m.skills.force = { lv: 4, pts: 0 }; // effective 2 -> cap 20
+  m.skills.force = { lv: 4, pts: 0 }; // basic 4 counts in full while no special 內功 is enabled -> cap 40
   assert.equal(g.apply({ type: "dazuo", player: "p", amount: 5 }).ok, false, "too little");
   assert.equal(g.apply({ type: "dazuo", player: "p", amount: 9999 }).ok, false, "not enough 氣");
   const before = m.qi.cur;
@@ -71,8 +71,8 @@ test("打坐 turns 氣 into 內力 and raises 最大內力 up to the 內功 cap"
     g.apply({ type: "dazuo", player: "p", amount: 60 });
     for (let i = 0; i < 6; i++) g.apply({ type: "tick", player: "p" });
   }
-  assert.equal(m.maxNeili, 20, "capped by 內功");
-  assert.ok(m.neili <= 40);
+  assert.equal(m.maxNeili, 40, "capped by 內功");
+  assert.ok(m.neili <= 80, "內力 holds at most twice the maximum");
 });
 
 test("吐納 can be halted; others in the room see it", () => {
@@ -3162,6 +3162,6 @@ test("打坐 fills 內力 to twice its maximum, then presses the rest into 最�
     g.apply({ type: "dazuo", player: "p", amount: 60 });
     while (m.busy) g.apply({ type: "tick", player: "p" });
   }
-  assert.equal(m.maxNeili, 50, "最大內力 stops at the cap of 內功 (effective 5 × 10)");
-  assert.equal(m.neili, 100);
+  assert.equal(m.maxNeili, 100, "最大內力 stops at the cap of 內功 (basic 10 × 10)");
+  assert.equal(m.neili, 200);
 });

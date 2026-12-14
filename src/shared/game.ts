@@ -4,7 +4,7 @@ import { C, DUG_TILE } from "./content.js";
 import { World, key } from "./world.js";
 import { checkDesc, checkName, readTraits, rollAttributes, traitBonus, traitNames, traitPerk, type Character } from "./character.js";
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
-import { MEDITATE_MIN, baseMax, canRaise, effLevel, aloof, formatMoney, holdsDegree, karmaOf, meditateStep, newMartial, recover, type Martial } from "./martial.js";
+import { MEDITATE_MIN, baseMax, canRaise, effLevel, aloof, formatMoney, holdsDegree, karmaOf, meditateStep, neiliCap, newMartial, skillLevel, recover, type Martial } from "./martial.js";
 import { WEATHER_TICKS, clockAt, shichenNews, weatherAt } from "./time.js";
 import { npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./npcs.js";
 
@@ -1163,10 +1163,14 @@ export class Game {
       if (full) this.emit({ to: p.id, text: full });
       if (m.busy) {
         const kind = m.busy.kind;
-        const s = meditateStep(m, p.character.attrs, effLevel(m, "force"));
+        // the vessel follows 內功: with no special 內功 enabled yet, the basic counts in full (a beginner's 打坐 still grows)
+        const force = Math.max(effLevel(m, "force"), skillLevel(m, "force"));
+        const s = meditateStep(m, p.character.attrs, force);
         if (s.grew === "neili") this.emit({ to: p.id, text: tr("你只覺丹田一熱，內力又深厚了一分！") });
         if (s.grew === "shen") this.emit({ to: p.id, text: tr("你只覺靈台清明，神又充沛了一分！") });
-        if (s.capped) this.emit({ to: p.id, text: tr("你的{0}修為似乎到了瓶頸，要先提升內功才行。", kind === "dazuo" ? tr("內力") : tr("神")) });
+        if (s.capped) this.emit({ to: p.id, text: kind === "dazuo"
+          ? tr("你的內力修為到了瓶頸：以你現在的內功，最大內力只能到 {0}。要先把內功練高（每高一級，上限多 10）。", neiliCap(force, m))
+          : tr("你的神到了瓶頸，要先把內功練高才行。") });
         if (s.done) {
           this.emit({ to: p.id, text: kind === "dazuo" ? tr("你行功完畢，吸了一口氣，站了起來。") : tr("你吐納完畢，緩緩睜開眼。") });
           this.room(p, tr("{0}{1}完畢，站了起來。", p.name, kind === "dazuo" ? tr("打坐") : tr("吐納")));

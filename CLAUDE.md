@@ -363,6 +363,10 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `drawDestiny(roll, name)` over `C.destinies` (weights; data/destinies.ts: 平凡 俠骨 仙緣 匠心 醫者 商賈 浪子), hidden
   (owner 2026-12-11: never named to the player); its `hints` come unnamed in `guide` after the chain; reactions with `destiny` (once) let people notice it; quests with
   `destiny` are offered only to those born with it. 仙緣 opens 醉道人's early way to become a 修士 (see Progression).
+- 打坐 / 吐納 growth (owner 2026-12-14: "打坐內力無加？"): `meditateStep` flows `MEDITATE_PER_TICK` + 內功/2 a heartbeat; the pool
+  holds twice its maximum, and what flows in past that is pressed into the maximum at `pressCost` (3 + max/50) a point, up
+  to `neiliCap` / `shenCap`, the pool staying full (XKX dropped it back to the maximum and wasted the overflow); the 瓶頸
+  line is told once a sitting. The 內 bar spans twice the maximum with a mark at the maximum.
 - 神 has uses (owner asked 2026-12-11 "吐納沒用？"): a 絕招 costs `PERFORM_SHEN` 神 besides 內力; blows with 加力 wear 神 down
   and at 0 the target is 心神失守 (stunned a moment, 神 back to a tenth); `stunFor` shortens every stun by one tick per
   `SHEN_STEADY` of 神 max. 吐納 raises 神 max.

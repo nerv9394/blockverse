@@ -3142,3 +3142,26 @@ test("other ways through: 暗盤 (typed buy only), and a 迷題 solved by a thin
   toRoom("ws_night"); g.apply({ type: "tick", player: "p" });
   assert.equal(cur(m).progress, 1);
 });
+
+test("打坐 fills 內力 to twice its maximum, then presses the rest into 最大內力 (nothing thrown away), up to the 內功 cap", () => {
+  const g = new Game("dazuo2", 38);
+  const p = hero(g);
+  const m = p.martial;
+  m.skills.force = { lv: 10, xp: 0 };
+  let last = m.maxNeili;
+  for (let round = 0; round < 3; round++) {
+    m.qi.cur = m.qi.eff;
+    assert.equal(g.apply({ type: "dazuo", player: "p", amount: 60 }).ok, true);
+    while (m.busy) g.apply({ type: "tick", player: "p" });
+    assert.ok(m.maxNeili > last, "each sitting raises 最大內力");
+    assert.ok(m.neili >= m.maxNeili, "and leaves 內力 full");
+    last = m.maxNeili;
+  }
+  for (let round = 0; round < 10; round++) {
+    m.qi.cur = m.qi.eff;
+    g.apply({ type: "dazuo", player: "p", amount: 60 });
+    while (m.busy) g.apply({ type: "tick", player: "p" });
+  }
+  assert.equal(m.maxNeili, 50, "最大內力 stops at the cap of 內功 (effective 5 × 10)");
+  assert.equal(m.neili, 100);
+});

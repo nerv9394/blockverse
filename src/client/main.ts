@@ -130,9 +130,9 @@ function outTap(text: string, cls: string, onTap: () => void): void {
 
 // ---------- status line: name, rank, 時辰, 精氣神 bars ----------
 
-function setBar(id: string, cur: number, max: number): void {
+function setBar(id: string, cur: number, max: number, scale = max): void {
   const b = $(id);
-  const r = max > 0 ? Math.max(0, Math.min(1, cur / max)) : 0;
+  const r = scale > 0 ? Math.max(0, Math.min(1, cur / scale)) : 0;
   b.style.width = `${Math.round(r * 100)}%`;
   b.className = r < 0.3 ? "low" : r < 0.6 ? "mid" : "";
   b.parentElement!.dataset.n = `${Math.max(0, Math.round(cur))}/${max}`; // the numbers, on the bar itself
@@ -152,7 +152,9 @@ function updateStatus(): void {
   setBar("barJing", m.jing.cur, m.jing.max);
   setBar("barQi", m.qi.cur, m.qi.max);
   setBar("barShen", m.shen.cur, m.shen.max);
-  setBar("barNeili", m.neili, m.maxNeili); // 打坐 can fill it past the top, up to twice
+  // 打坐 fills 內力 up to twice its maximum: the bar spans that, with a mark at the maximum, so every sitting shows
+  setBar("barNeili", m.neili, m.maxNeili, m.maxNeili * 2);
+  $("barNeili").className = "";
   // a 修士's 內力 is 真元
   const ne = document.querySelector(".stat.neili em");
   if (ne) ne.textContent = m.cultivator ? tr("元") : tr("內");

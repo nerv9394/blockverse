@@ -42,7 +42,7 @@ export interface Martial {
   /** Money carried and in the bank, in 文 (copper coins). */
   money: number;
   bank: number;
-  busy?: { kind: BusyKind; left: number };
+  busy?: { kind: BusyKind; left: number; /** told of the 瓶頸 already this sitting */ capped?: boolean };
   fight?: { target: string; kill: boolean };
   /** Ticks left lying unconscious. */
   faint?: number;
@@ -199,29 +199,46 @@ export const MEDITATE_PER_TICK = 10;
 
 export interface BusyStep { done: boolean; grew?: "neili" | "shen"; capped?: boolean }
 
+/** 氣 (or 精) pressed into one more point of 最大內力 (最大神) once the pool is full to twice its maximum: cheap at first,
+ *  dearer as the vessel grows (owner 2026-12-14: 打坐 felt like it gave nothing). */
+export function pressCost(max: number): number {
+  return 3 + Math.floor(max / 50);
+}
+
 /**
- * One tick of 打坐 (氣 -> 內力) or 吐納 (精 -> 神). The cost was paid when it started;
- * here it flows in. Overflowing twice the maximum raises the maximum by one, up to the cap.
+ * One tick of 打坐 (氣 -> 內力) or 吐納 (精 -> 神). The cost was paid when it started; here it flows in, faster with
+ * deeper 內功. Once the pool is full (twice its maximum), what keeps flowing in is pressed into the maximum
+ * (`pressCost` a point), up to the cap; the pool stays full, nothing is thrown away.
  */
 export function meditateStep(m: Martial, attrs: Attributes, forceEff: number): BusyStep {
   const b = m.busy!;
-  const n = Math.min(MEDITATE_PER_TICK, b.left);
+  const n = Math.min(MEDITATE_PER_TICK + Math.floor(forceEff / 2), b.left);
   b.left -= n;
   const out: BusyStep = { done: b.left <= 0 };
+  const flow = (cur: number, max: number, cap: number): { cur: number; max: number } => {
+    cur += n;
+    let grew = false;
+    while (cur > max * 2 && max < cap) {
+      const cost = pressCost(max);
+      if (cur - max * 2 < cost && max > 0) break; // not enough left over for another point yet
+      cur -= cost;
+      max += 1;
+      grew = true;
+    }
+    if (grew) out.grew = b.kind === "dazuo" ? "neili" : "shen";
+    if (cur > max * 2) {
+      cur = max * 2;
+      if (max >= cap && !b.capped) { out.capped = true; b.capped = true; }
+    }
+    return { cur, max };
+  };
   if (b.kind === "dazuo") {
-    m.neili += n;
-    if (m.neili > m.maxNeili * 2) {
-      if (m.maxNeili < neiliCap(forceEff, m)) { m.maxNeili += 1; out.grew = "neili"; }
-      else out.capped = true;
-      m.neili = m.maxNeili;
-    }
+    const r = flow(m.neili, m.maxNeili, neiliCap(forceEff, m));
+    m.neili = r.cur; m.maxNeili = r.max;
   } else {
-    m.shen.cur += n;
-    if (m.shen.cur > m.shen.max * 2) {
-      if (m.shen.max < shenCap(attrs, forceEff)) { m.shen.max += 1; m.shen.eff = m.shen.max; out.grew = "shen"; }
-      else out.capped = true;
-      m.shen.cur = m.shen.max;
-    }
+    const r = flow(m.shen.cur, m.shen.max, shenCap(attrs, forceEff));
+    m.shen.cur = r.cur;
+    if (r.max !== m.shen.max) { m.shen.max = r.max; m.shen.eff = r.max; }
   }
   if (out.done) delete m.busy;
   return out;

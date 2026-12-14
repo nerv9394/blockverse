@@ -3053,3 +3053,42 @@ test("generation 35: 杜子春's furnace (silent through the illusions → 修�
   assert.equal(g2.apply({ type: "report", player: "p" }).ok, true);
   assert.equal(n.cultivator, true);
 });
+
+test("generation 36: 臨安 — 賣油 job, 秦重's ten taels and night watch, 花魁 saved or taken (opposed)", () => {
+  const g = new Game("linan", 36);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const toRoom = (r) => { const s = g.world.places.findRoom(r); p.x = s.x; p.y = s.y; };
+  // 賣油
+  to("zhushilao"); g.apply({ type: "ask", player: "p", target: "朱十老", topic: "賣油" });
+  assert.equal(cur(m).id, "la-maiyou");
+  toRoom("la_temple"); g.apply({ type: "tick", player: "p" });
+  to("zhushilao"); const before = m.money;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.ok(m.money > before);
+  // 秦重
+  to("qinzhong"); g.apply({ type: "ask", player: "p", target: "秦重", topic: "花魁" });
+  toRoom("la_wang"); g.apply({ type: "tick", player: "p" });
+  to("qinzhong"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  g.apply({ type: "quest", player: "p", target: "秦重" });
+  assert.equal(cur(m).id, "la-shouye");
+  while (!clockAt(g.time).night) g.time++;
+  toRoom("la_meiniang");
+  for (let i = 0; i < 31; i++) g.apply({ type: "tick", player: "p" });
+  to("qinzhong"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  // both sides in hand; taking 吳八's side closes 九媽's
+  to("wangjiuma"); g.apply({ type: "ask", player: "p", target: "王九媽", topic: "吳八" });
+  to("wubagong"); g.apply({ type: "ask", player: "p", target: "吳八公子", topic: "花魁" });
+  assert.equal(actives(m), 2);
+  toRoom("la_wang"); g.apply({ type: "say", player: "p", text: "吳八公子有請" });
+  to("wubagong"); const v = m.virtue ?? 0;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.ok((m.virtue ?? 0) < v);
+  assert.ok(!(m.quests.list ?? []).some((a) => a.id === "la-jiuhuakui"));
+  assert.ok(m.quests.failed?.includes("la-jiuhuakui"));
+  // 賣油翁
+  to("maiyouweng"); g.apply({ type: "ask", player: "p", target: "賣油翁", topic: "射箭" });
+  g.apply({ type: "say", player: "p", text: "無他，但手熟爾" });
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+});

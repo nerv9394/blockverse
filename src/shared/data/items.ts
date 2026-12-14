@@ -157,4 +157,8 @@ export const ITEMS: ItemDef[] = [
   { id: "hupijia", name: "虎皮甲", places: null, price: 2500, armor: 9 },
   // 〈裴航〉 (world generation 35)
   { id: "yuchujiu", name: "玉杵臼", places: null, price: 20000 },
+  // 臨安 (world generation 36)
+  { id: "youdan", name: "油擔", places: null, price: 0 },
+  { id: "shiliang", name: "十兩銀包", places: null, price: 0 },
+  { id: "hanjin", name: "汗巾", places: null, price: 60, armor: 1 },
 ];

@@ -1671,3 +1671,35 @@ PLACES.push({
     lq_road: { name: "驛路", desc: "通往藍橋驛的大路。" },
   },
 });
+
+// ---------- world generation 36: 臨安 (《醒世恆言·賣油郎獨佔花魁》; 歐陽修〈賣油翁〉) ----------
+PLACES.push({
+  id: "linan", name: "臨安", kind: "scene", since: 36,
+  origin: { x: 150, y: 150 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 30, maxDist: 72 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "~~B~~",
+    "SQ:WS",
+    "hO:Th",
+    "..:..",
+    "..:..",
+  ],
+  legend: {
+    "~": { tile: "water", room: "la_lake" }, B: { tile: "pier", room: "la_boat" }, S: { tile: "grass", room: "la_shore" },
+    Q: { tile: "hall", room: "la_temple" }, ":": { tile: "road", room: "la_street" }, W: { tile: "house", room: "la_wang" },
+    h: { tile: "house", room: "la_house" }, O: { tile: "hut", room: "la_oil" }, T: { tile: "house", room: "la_meiniang" },
+    ".": { tile: "grass", room: "la_field" },
+  },
+  rooms: {
+    la_lake: { name: "西湖", desc: "臨安城外的西湖，湖光山色。" },
+    la_boat: { name: "湖船", desc: "西湖上一艘華麗的遊船，船頭掛著「吳」字燈籠，艙裡猜拳行令，鬧哄哄的。" },
+    la_shore: { name: "湖岸", desc: "西湖邊的湖岸，楊柳成行。" },
+    la_temple: { name: "昭慶寺", desc: "西湖邊的昭慶寺，香火鼎盛，寺裡的和尚常要買油點燈。" },
+    la_street: { name: "臨安大街", desc: "臨安城的大街，車馬往來，叫賣聲不絕。" },
+    la_wang: { name: "王九媽家", desc: "湧金門內一座臨湖的大宅，門前車馬不斷。院裡隱隱傳來琴聲。" },
+    la_house: { name: "臨安民居", desc: "臨安城的民居。" },
+    la_oil: { name: "朱十老油坊", desc: "一間小小的油坊，牆邊排著幾隻油桶，門口歇著一副油擔。一個老人在櫃後算帳。" },
+    la_meiniang: { name: "花魁繡房", desc: "王九媽家樓上的一間繡房，香氣襲人，床邊一張琴桌，桌上擺著一隻茶壺。" },
+    la_field: { name: "臨安郊外", desc: "臨安城外的田野。" },
+  },
+});

@@ -1175,4 +1175,29 @@ export const QUESTS: QuestDef[] = [
       text: "到了宛市，你把揹著的鬼往地上一放，緊緊抓住。鬼大叫一聲，咋咋索下，變成一頭羊。你怕牠再變，往牠身上啐了一口唾沫，牽到市上賣了一千五百錢。" } },
     reward: { exp: 600, pot: 200, money: 1_500 },
   },
+  // ---------- 華山雲臺峰 (world generation 35; 〈杜子春〉): the furnace and silence ----------
+  {
+    id: "zc-shoulu", name: "守藥爐", giver: "zsdaoshi", askTopic: "煉丹|藥爐|守爐", minExp: 20_000,
+    intro: "道士指著西壁的虎皮：「坐下。不論看見什麼，一聲也不能出。」",
+    done: "道士扶起你，看著爐中紫焰漸漸凝成一顆丹：「喜、怒、哀、懼、惡、欲，你都忘了；連愛，你也放下了。仙才難得，你可以修道了。」",
+    goal: { secret: { room: "yt2_dan", waits: 60, hint: "坐在藥爐前的虎皮上，不論看見什麼，一聲也不能出",
+      text: "你坐了一夜：尊神喝問，你不應；猛虎毒蛇撲來，你不動；大雨雷電，你不驚；夜叉押你妻子來，萬般拷打，她哭著求你說一句話，你仍不語……最後你投生為一個啞女，嫁了人，生了孩兒，丈夫怒你不言，把孩子摔在石上——你心中劇痛，卻咬緊了牙。忽然紫焰穿屋上，大火四起，又倏然而滅。天亮了，你還坐在虎皮上。" } },
+    reward: { exp: 3_000, pot: 1_000, cultivator: true },
+  },
+  // ---------- 藍橋驛 (world generation 35; 〈裴航〉): the jade mortar, a hundred days of pounding ----------
+  {
+    id: "lq-yuchu", name: "玉杵臼", giver: "lqlaoyu", askTopic: "玉杵臼|求親|提親",
+    intro: "老嫗道：「以百日為期，必攜杵臼而至，更無他許人。」",
+    done: "老嫗大笑：「有如是信士乎！吾豈愛惜女子，而不酬其勞哉？」她把靈丹交給你：「搗吧，搗足了日子。」",
+    goal: { bring: { item: "yuchujiu", count: 1 } },
+    reward: { exp: 800, pot: 300 },
+  },
+  {
+    id: "lq-daoyao", name: "藍橋搗藥", giver: "lqlaoyu", needs: "lq-yuchu",
+    intro: "老嫗道：「就在這茅舍裡，晝為搗之，夜則息。百日之後，自有分曉。」",
+    done: "藥成了。老嫗吞了靈丹，說：「吾當入洞而告姻戚，為裴郎具帳幃。」後來你才知道，藍橋便是神仙窟，雲英本是玉皇的女仙。你們入了玉峰洞，從此也得了長生之道。",
+    goal: { secret: { room: "lq_hut", night: false, waits: 48, hint: "在茅舍裡日日搗藥，一心一意，不說閒話",
+      text: "你日日搗藥，杵臼聲丁丁不絕。夜裡你歇了，隱隱還聽見搗藥聲，偷偷一看，竟是一隻玉兔持杵而舂，雪光輝室。" } },
+    reward: { exp: 3_000, pot: 1_000, cultivator: true },
+  },
 ];

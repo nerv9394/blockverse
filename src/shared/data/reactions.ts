@@ -179,4 +179,7 @@ export const REACTIONS: ReactionDef[] = [
   { id: "shaopo-water-emote", npc: "shaopo", on: "emote", words: ["渴", "喝", "水"], cooldown: 20,
     lines: ["艄婆笑嘻嘻地舀了一瓢河水遞給你：「喝吧喝吧，甜得很！」旁邊趕路的女子們卻都捂著嘴偷笑。"],
     item: { id: "zimuheshui", count: 1 } },
+  // 〈杜子春〉: illusions come to whoever sits by the furnace
+  { id: "dan-huanjing", npc: "zsdaoshi", on: "idle", chance: 0.25, cooldown: 3,
+    lines: ["一位尊神帶著千乘萬騎衝進堂來，厲聲喝問：「你是何人？敢不避大將軍！」", "一隻猛虎和一條毒蛇張牙舞爪，爭著撲向你。", "大雨滂澍，雷電晦暝，火輪走其左右，電光掣其前後。", "夜叉押著一個婦人進來，那婦人哭道：「誠為陋拙，有辱君子……只求你說一句話！」", "牛頭獄卒把你拖到鑊湯之前，獄吏喝道：「說！」"] },
 ];

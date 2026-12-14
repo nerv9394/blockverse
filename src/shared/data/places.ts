@@ -1620,3 +1620,54 @@ PLACES.push({
     ws_night: { name: "夜路", desc: "一段荒僻的夜路，月黑風高，四下無人。" },
   },
 });
+
+// ---------- world generation 35: 華山雲臺峰 (李復言〈杜子春〉) and 藍橋驛 (裴鉶〈裴航〉) ----------
+PLACES.push({
+  id: "yuntaifeng", name: "華山雲臺峰", kind: "scene", since: 35,
+  origin: { x: 170, y: -100 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 34, maxDist: 74 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^D^^",
+    "^^:^^",
+    "^^:^^",
+    "tt:tt",
+    "tt:tt",
+  ],
+  legend: {
+    "^": { tile: "stone", room: "yt2_rock" }, D: { tile: "hall", room: "yt2_dan" }, ":": { tile: "road", room: "yt2_path" },
+    t: { tile: "tree", room: "yt2_pine" },
+  },
+  rooms: {
+    yt2_rock: { name: "華山", desc: "華山的絕壁，雲氣在腳下翻湧。" },
+    yt2_dan: { name: "丹房", desc: "雲臺峰頂四十里處，一座屋室嚴潔非常人居。堂中一座藥爐，高九尺餘，紫焰光發，灼煥窗戶。爐前鋪著一張虎皮，正對西壁。" },
+    yt2_path: { name: "雲臺峰山道", desc: "上雲臺峰的山道，彩雲遙覆，驚鶴飛翔。" },
+    yt2_pine: { name: "松林", desc: "峰下的古松林。" },
+  },
+});
+
+PLACES.push({
+  id: "lanqiao", name: "藍橋驛", kind: "scene", since: 35,
+  origin: { x: -170, y: -100 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 30, maxDist: 70 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "~~B~~",
+    "hY:Mh",
+    "..:..",
+    "..:..",
+    "..:..",
+  ],
+  legend: {
+    "~": { tile: "water", room: "lq_river" }, B: { tile: "pier", room: "lq_bridge" }, h: { tile: "house", room: "lq_wall" },
+    Y: { tile: "hut", room: "lq_hut" }, M: { tile: "hut", room: "lq_jade" }, ".": { tile: "grass", room: "lq_field" },
+    ":": { tile: "road", room: "lq_road" },
+  },
+  rooms: {
+    lq_river: { name: "藍溪", desc: "藍橋下的溪水。" },
+    lq_bridge: { name: "藍橋", desc: "藍溪上一座小橋，橋邊是驛站。" },
+    lq_wall: { name: "茅舍短牆", desc: "茅舍的短牆。" },
+    lq_hut: { name: "茅舍", desc: "路旁三四間低矮的茅屋，一個老婦人在門口緝麻苧。簾子後面，露出一雙玉樣的手。" },
+    lq_jade: { name: "玉器舖", desc: "一間小小的玉器舖，老掌櫃守著一櫃子玉器，最裡面的錦盒從不打開。" },
+    lq_field: { name: "藍橋郊外", desc: "藍橋附近的田野。" },
+    lq_road: { name: "驛路", desc: "通往藍橋驛的大路。" },
+  },
+});

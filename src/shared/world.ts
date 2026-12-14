@@ -33,8 +33,9 @@ import { ROAD_STYLE } from "./data/places.js";
  * 31: 干將舊宅 and 庸嶺 (《搜神記》) stand where the seed puts them.
  * 32: 瓜洲渡口 (《警世通言》 杜十娘) stands where the seed puts it.
  * 33: 滄州 (《閱微草堂筆記》 河中石獸, 縊鬼) stands where the seed puts it.
- * 34: 宛市 (宋定伯捉鬼) stands where the seed puts it. */
-export const CURRENT_GEN = 34;
+ * 34: 宛市 (宋定伯捉鬼) stands where the seed puts it.
+ * 35: 華山雲臺峰 (杜子春) and 藍橋驛 (裴航) stand where the seed puts them. */
+export const CURRENT_GEN = 35;
 
 /** Terrain from the seed alone. Same seed + same (x, y) => same tile, everywhere. */
 export function generateTile(seed: number, x: number, y: number): string {

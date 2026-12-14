@@ -155,4 +155,6 @@ export const ITEMS: ItemDef[] = [
   { id: "shishou", name: "石獸", places: null, price: 0 },
   // 皮革 work
   { id: "hupijia", name: "虎皮甲", places: null, price: 2500, armor: 9 },
+  // 〈裴航〉 (world generation 35)
+  { id: "yuchujiu", name: "玉杵臼", places: null, price: 20000 },
 ];

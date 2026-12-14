@@ -3023,3 +3023,33 @@ test("宛市 (generation 34): say you are a ghost too, then spit at the 宛市; 
   assert.equal(g.apply({ type: "craft", player: "p", recipe: "pijia-goupi" }).ok, true);
   assert.equal(p.inventory.pijia, 1);
 });
+
+test("generation 35: 杜子春's furnace (silent through the illusions → 修士); 裴航's jade mortar and a hundred days of pounding", () => {
+  const g = new Game("tangchuanqi", 35);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  m.exp = 30_000;
+  to("zsdaoshi"); g.apply({ type: "ask", player: "p", target: "老道士", topic: "煉丹" });
+  for (let i = 0; i < 30; i++) g.apply({ type: "tick", player: "p" });
+  g.apply({ type: "say", player: "p", text: "噫！" });
+  for (let i = 0; i < 40; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal(cur(m).progress, 0, "one word and it starts over");
+  for (let i = 0; i < 30; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal(cur(m).progress, 1);
+  g.apply({ type: "report", player: "p" });
+  assert.equal(m.cultivator, true);
+  // 裴航
+  const g2 = new Game("peihang", 35);
+  const q = hero(g2); const n = q.martial;
+  const to2 = (id) => { const x = g2.npcs.get(id); q.x = x.x; q.y = x.y; };
+  to2("lqlaoyu"); g2.apply({ type: "ask", player: "p", target: "老嫗", topic: "玉杵臼" });
+  n.money = 50_000;
+  to2("yuqilao"); assert.equal(g2.apply({ type: "buy", player: "p", target: "老翁", item: "yuchujiu" }).ok, true);
+  to2("lqlaoyu"); g2.apply({ type: "report", player: "p" });
+  g2.apply({ type: "quest", player: "p", target: "老嫗" });
+  while (clockAt(g2.time).night) g2.time++;
+  for (let i = 0; i < 48; i++) g2.apply({ type: "tick", player: "p" });
+  assert.equal(g2.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(n.cultivator, true);
+});

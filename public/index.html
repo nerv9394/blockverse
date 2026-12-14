@@ -49,8 +49,18 @@
           <button type="button" data-dir="s" class="s" aria-label="南">南</button>
         </div>
       </div>
-      <div id="chips" class="chips"></div>
+      <div class="menu">
+        <div id="chipHead" class="chiphead" hidden><button type="button" id="headBack" class="headback">‹ <span id="headTitle"></span></button></div>
+        <div id="chips" class="chips"></div>
+      </div>
     </div>
+    <nav id="dock" class="dock" hidden>
+      <button type="button" data-tab="here"><b>◉</b>眼前</button>
+      <button type="button" data-tab="go"><b>➜</b>去</button>
+      <button type="button" data-tab="martial"><b>⚔</b>武功</button>
+      <button type="button" data-tab="bag"><b>▣</b>背包</button>
+      <button type="button" data-tab="more"><b>☰</b>更多</button>
+    </nav>
     <form id="cmdForm" class="cmd">
       <input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="輸入指令，例如 look、dig e、help">
       <button class="chip primary" type="submit">送出</button>

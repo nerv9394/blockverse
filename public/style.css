@@ -118,7 +118,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .controls .cmd { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .controls .cmd[hidden] { display: none; }
 body.typing-off .minimap { grid-auto-rows: 30px; }
-.chips .chip.kb { flex: 0 0 auto; color: var(--muted); }
+.chips .chip.kb { color: var(--muted); }
 .deck { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; }
 .deck .nav { padding-right: 16px; border-right: 1px solid var(--line); }
 .deck:has(.pad[hidden]) { grid-template-columns: 1fr; }
@@ -135,13 +135,25 @@ body.typing-off .minimap { grid-auto-rows: 30px; }
 .pad[hidden] { display: none; }
 .deck:has(.nav[hidden]) { grid-template-columns: 1fr; }
 .minimap span { cursor: pointer; }
-/* at most three rows of chips; more scroll inside */
-.chips { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; max-height: 144px; overflow-y: auto; }
-.chips .chip { min-height: 44px; flex: 1 0 auto; padding: 0 10px; }
-.chips .chip.person { color: #9fd8c4; border-color: #35584a; }
-.chips .chip.fight { color: #f0907a; border-color: #6a3328; }
-.chips .chip.dir { flex: 0 0 auto; min-width: 52px; }
+/* chips: a grid of even cells (a long label takes two); at most three rows, more scroll inside */
+.menu { min-width: 0; }
+.chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; align-content: start; max-height: 150px; overflow-y: auto; }
+.chips .chip { min-height: 44px; padding: 0 6px; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chips .chip.wide { grid-column: span 2; }
+.chips .chip.person { color: #9fd8c4; border-color: #35584a; background: #1f2a24; }
+.chips .chip.fight { color: #f0907a; border-color: #6a3328; background: #2c1d18; }
+.chips .chip.sub::after { content: " ›"; color: var(--muted); }
 .chips .chip.back { color: var(--muted); }
+/* the open menu's name, tap to go back */
+.chiphead { display: flex; margin-bottom: 6px; }
+.chiphead[hidden] { display: none; }
+.headback { background: none; border: none; color: var(--gold); font-size: 15px; padding: 2px 4px; min-height: 28px; }
+/* the dock: five fixed places to go, always in the same spot */
+.dock { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); }
+.dock[hidden] { display: none; }
+.dock button { background: none; border: none; color: var(--muted); font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 1px; min-height: 44px; padding: 2px 0; }
+.dock button b { font-size: 18px; font-weight: 400; line-height: 1.2; }
+.dock button.on { color: var(--gold); }
 /* more chips below: fade the last row so it reads as "scroll for more" */
 .chips.more { -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
 .cmd { display: flex; gap: 6px; }

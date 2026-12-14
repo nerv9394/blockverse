@@ -1069,29 +1069,87 @@ function stateKey(): string {
   const m = p?.martial;
   return p && m ? `${!!m.fight}|${!!m.busy}|${m.neili >= 20}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}|${Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length}` : "";
 }
+for (const b of document.querySelectorAll<HTMLButtonElement>("#dock button")) b.onclick = () => openTab(b.dataset.tab ?? "here");
+
 function showMain(): void {
   updateStatus();
+  dockTab = "here";
   setChips(mainChips());
   onMain = true;
   mainKey = stateKey();
 }
 
+// ---------- the menu: a header with the open menu's name (tap = back), a grid of chips, and the dock below ----------
+/** The open menu's name, shown in the header: set when a chip that opens a menu (…, a person, a dock tab) is tapped. */
+let menuTitle = "";
+/** The dock tab the menu belongs to. */
+let dockTab = "here";
+let tapCls = "";
+
 function setChips(list: Chip[]): void {
   onMain = false;
-  // 返回 always first, so a long menu never hides the way out
-  const backAt = list.findIndex((c) => c.cls === "back" && c.label === tr("返回"));
-  if (backAt > 0) list = [{ ...list[backAt], label: tr("‹ 返回") }, ...list.slice(0, backAt), ...list.slice(backAt + 1)];
-  document.querySelector<HTMLElement>(".nav")!.hidden = !!wizard || !game?.players.get(ME)?.character;
+  // a chip that opens a menu names it
+  if (tapLabel && (tapLabel.endsWith("…") || tapCls.includes("person"))) menuTitle = tapLabel.replace(/…$/, "");
+  // the way back goes in the header, never among the chips
+  const backAt = list.findIndex((c) => c.cls === "back" && (c.label === tr("返回") || c.label === tr("‹ 返回")));
+  const backChip = backAt >= 0 ? list[backAt] : undefined;
+  if (backAt >= 0) list = [...list.slice(0, backAt), ...list.slice(backAt + 1)];
+  const playing = !wizard && !!game?.players.get(ME)?.character;
+  document.querySelector<HTMLElement>(".nav")!.hidden = !playing;
+  const head = $("chipHead");
+  head.hidden = !backChip;
+  if (backChip) {
+    $("headTitle").textContent = menuTitle || tr("返回");
+    $("headBack").onclick = () => { tapLabel = ""; tapCls = ""; backChip.onTap(); };
+  }
+  renderDock(playing);
   chipsEl.replaceChildren(...list.map((c) => {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "chip" + (c.cls ? " " + c.cls : "");
-    b.textContent = c.label;
-    b.onclick = () => { tapLabel = c.label; try { c.onTap(); } finally { tapLabel = ""; } };
+    const wide = [...c.label].length > 5;
+    const sub = c.label.endsWith("…");
+    b.className = "chip" + (c.cls ? " " + c.cls : "") + (wide ? " wide" : "") + (sub ? " sub" : "");
+    b.textContent = sub ? c.label.slice(0, -1) : c.label;
+    b.onclick = () => { tapLabel = c.label; tapCls = c.cls ?? ""; try { c.onTap(); } finally { tapLabel = ""; tapCls = ""; } };
     return b;
   }));
   chipsEl.scrollTop = 0;
   chipsMore();
+}
+
+/** The dock: 眼前 / 去 / 武功 / 背包 / 更多, the current one lit. */
+function renderDock(playing: boolean): void {
+  const dock = $("dock");
+  dock.hidden = !playing;
+  for (const b of dock.querySelectorAll<HTMLButtonElement>("button")) b.classList.toggle("on", b.dataset.tab === dockTab);
+}
+
+function openTab(tab: string): void {
+  dockTab = tab;
+  tapLabel = ""; tapCls = "";
+  const names: Record<string, string> = { go: tr("去"), martial: tr("武功"), bag: tr("背包"), more: tr("更多") };
+  menuTitle = names[tab] ?? "";
+  if (tab === "go") goChips();
+  else if (tab === "martial") martialChips();
+  else if (tab === "bag") bagChips();
+  else if (tab === "more") moreChips();
+  else showMain();
+}
+
+/** 更多: everything that is not about what is in front of you. */
+function moreChips(): void {
+  const m = me().martial!;
+  setChips([
+    cmd(tr("狀態"), "score"),
+    cmd(tr("氣血"), "hp"),
+    { label: tr("任務"), onTap: () => { run("quest"); questChips(); } },
+    ...(nextGuide() ? [cmd(tr("指引"), "guide")] : []),
+    { label: tr("建造…"), onTap: buildChips },
+    cmd(tr("說明"), "help"),
+    ...(m.army ? [cmd(tr("兵馬"), "hp")] : []),
+    typingOn ? { label: tr("⌨ 收起打字"), cls: "kb", onTap: () => { setTyping(false); moreChips(); } } : { label: tr("⌨ 打字"), cls: "kb", onTap: () => setTyping(true) },
+    back,
+  ]);
 }
 
 /** A fade at the bottom of the chips while more of them are below. */
@@ -1181,13 +1239,8 @@ function mainChips(): Chip[] {
   }
   if (lastLine) now.push({ label: `↻ ${[...(lastLabel || lastLine)].slice(0, 6).join("")}`, onTap: () => run("再") });
   return [
-    ...now,
     cmd(tr("看"), "look"),
-    { label: tr("去…"), onTap: goChips },
-    { label: tr("武功…"), onTap: martialChips },
-    { label: tr("背包…"), onTap: bagChips }, cmd(tr("狀態"), "score"),
-    { label: tr("建造…"), onTap: buildChips },
-    cmd(tr("說明"), "help"),
+    ...now,
     ...(typingOn ? [] : [{ label: tr("⌨ 打字"), cls: "kb", onTap: () => setTyping(true) }]),
   ];
 }
@@ -1351,7 +1404,7 @@ function npcChips(n: NpcDef, group?: string): void {
     }
   }
   if (n.bank) trade.push({ label: tr("全部存入"), onTap: keep("deposit all") }, { label: tr("全部取出"), onTap: keep("withdraw all") });
-  const fightChips: Chip[] = n.beast ? [cmd(tr("殺"), `kill ${n.name}`, "back")] : [cmd(tr("比試"), `fight ${n.name}`), cmd(tr("殺"), `kill ${n.name}`, "back")];
+  const fightChips: Chip[] = n.beast ? [cmd(tr("殺"), `kill ${n.name}`, "fight")] : [cmd(tr("比試"), `fight ${n.name}`), cmd(tr("殺"), `kill ${n.name}`, "fight")];
   const quests: Chip[] = [];
   const heldHere = actives(m.quests).filter((x) => C.quests.get(x.id)?.giver === n.id);
   if (heldHere.length) quests.push({ label: tr("交差"), cls: "primary", onTap: keep(`report ${n.name}`) });

@@ -209,6 +209,13 @@ export function checkContent(): string[] {
       need(C.places.list().some((p) => !!p.rooms[g.secret.room]) || C.tiles.has(g.secret.room), `quest ${q.id}: secret room ${g.secret.room}`);
       if (g.secret.moveTo) need(C.places.list().some((p) => !!p.rooms[g.secret.moveTo!]), `quest ${q.id}: moveTo ${g.secret.moveTo}`);
       for (const w of g.secret.weather ?? []) need(C.weathers.has(w), `quest ${q.id}: weather ${w}`);
+      for (const a of g.secret.alt ?? []) {
+        const room = (r: string) => C.places.list().some((p) => !!p.rooms[r]);
+        if (a.room) need(room(a.room), `quest ${q.id}: alt room ${a.room}`);
+        if (a.moveTo) need(room(a.moveTo), `quest ${q.id}: alt moveTo ${a.moveTo}`);
+        for (const it of [a.wear, a.wield, a.carry]) if (it) need(C.items.has(it), `quest ${q.id}: alt item ${it}`);
+        if (a.minSkill) need(C.skills.has(a.minSkill.id), `quest ${q.id}: alt skill ${a.minSkill.id}`);
+      }
       for (const it of [g.secret.wear, g.secret.wield, g.secret.carry]) if (it) need(C.items.has(it), `quest ${q.id}: secret item ${it}`);
       if (g.secret.minSkill) need(C.skills.has(g.secret.minSkill.id), `quest ${q.id}: secret skill ${g.secret.minSkill.id}`);
     }
@@ -247,6 +254,7 @@ export function checkContent(): string[] {
     for (const [b, sp] of Object.entries(n.enabled ?? {})) need(!!C.skills.get(sp)?.basic?.includes(b), `npc ${n.id}: enable ${b} ${sp}`);
     if ("tile" in n.home) need(C.tiles.has(n.home.tile), `npc ${n.id}: home ${n.home.tile}`);
     if ("room" in n.home) { const r = n.home.room; need(C.places.list().some((p) => !!p.rooms[r]), `npc ${n.id}: home room ${r}`); }
+    for (const id of n.hiddenSells ?? []) need(!!C.items.get(id)?.price, `npc ${n.id}: hiddenSells ${id} (needs a price)`);
     for (const id of n.sells ?? []) need(!!C.items.get(id)?.price, `npc ${n.id}: sells ${id} (needs a price)`);
   }
   return bad;

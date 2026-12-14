@@ -8,7 +8,7 @@ import { MEDITATE_MIN, baseMax, canRaise, effLevel, aloof, formatMoney, holdsDeg
 import { WEATHER_TICKS, clockAt, shichenNews, weatherAt } from "./time.js";
 import { npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./npcs.js";
 
-import { QUEST_MAX, actives, addActive, dropActive, goalText, type ActiveQuest, type QuestDef } from "./quests.js";
+import { QUEST_MAX, actives, addActive, dropActive, goalText, type ActiveQuest, type QuestDef, type SecretAlt } from "./quests.js";
 import { QUEST_WORDS } from "./data/quests.js";
 import type { ReactionDef, ReactionTrigger } from "./reactions.js";
 import { bareName } from "./socials.js";
@@ -750,9 +750,9 @@ export class Game {
         const mm = m!;
         const item = C.items.get(a.item);
         if (!item) return { ok: false, message: tr("沒有這樣東西。") };
-        const shop = this.npcsAt(p.x, p.y).find((n) => n.def.sells?.includes(item.id) || (this.stock.get(n.s.id)?.[item.id] ?? 0) > 0);
+        const shop = this.npcsAt(p.x, p.y).find((n) => n.def.sells?.includes(item.id) || n.def.hiddenSells?.includes(item.id) || (this.stock.get(n.s.id)?.[item.id] ?? 0) > 0);
         if (!shop) return { ok: false, message: tr("這裡沒有人賣{0}。", item.name) };
-        const fromStock = !shop.def.sells?.includes(item.id);
+        const fromStock = !shop.def.sells?.includes(item.id) && !shop.def.hiddenSells?.includes(item.id);
         if (shop.s.m?.fight) return { ok: false, message: tr("{0}正在打鬥，沒空理你。", shop.def.name) };
         const n = Math.max(1, Math.min(fromStock ? this.stock.get(shop.s.id)![item.id] : IMPORT_CAP, Math.floor(a.count ?? 1)));
         const cost = (item.price ?? 0) * n;
@@ -1324,19 +1324,34 @@ export class Game {
     const g = q.goal.secret;
     const m = p.martial!;
     if (g.waits && (words !== undefined || this.world.placeAt(p.x, p.y)?.room !== g.room)) delete act.waited; // spoke or left: start over
-    if (this.world.placeAt(p.x, p.y)?.room !== g.room) return;
-    if (g.weather && !g.weather.includes(weatherAt(this.world.seed, this.time)?.id ?? "")) return;
-    if (g.night !== undefined && clockAt(this.time).night !== g.night) return;
-    if (g.shichen && !g.shichen.includes(clockAt(this.time).shichen)) return;
-    if (g.wear && m.wear !== g.wear) return;
-    if (g.wield && m.wield !== g.wield) return;
-    if (g.carry && !p.inventory[g.carry]) return;
-    if (g.minSkill && (m.skills[g.minSkill.id]?.lv ?? 0) < g.minSkill.level) return;
-    if (g.noArmy && m.army?.men) return;
-    if (g.guise && !m.guise) return;
-    if (g.clean && m.taint) return;
-    // a word "A+B" needs every part said (in one line)
-    if (g.words && !(words && g.words.some((w) => w.split("+").every((part) => words.includes(part))))) return;
+    const here = this.world.placeAt(p.x, p.y)?.room;
+    const holds = (c: SecretAlt): boolean => {
+      if (here !== (c.room ?? g.room)) return false;
+      if (c.weather && !c.weather.includes(weatherAt(this.world.seed, this.time)?.id ?? "")) return false;
+      if (c.night !== undefined && clockAt(this.time).night !== c.night) return false;
+      if (c.shichen && !c.shichen.includes(clockAt(this.time).shichen)) return false;
+      if (c.wear && m.wear !== c.wear) return false;
+      if (c.wield && m.wield !== c.wield) return false;
+      if (c.carry && !p.inventory[c.carry]) return false;
+      if (c.minSkill && (m.skills[c.minSkill.id]?.lv ?? 0) < c.minSkill.level) return false;
+      if (c.noArmy && m.army?.men) return false;
+      if (c.guise && !m.guise) return false;
+      if (c.clean && m.taint) return false;
+      // a word "A+B" needs every part said (in one line)
+      if (c.words && !(words && c.words.some((w) => w.split("+").every((part) => words.includes(part))))) return false;
+      return true;
+    };
+    // another way through (a thing, a skill, a trick): done at once, no waiting
+    const other = g.alt?.find(holds);
+    if (other) {
+      act.progress = 1;
+      delete act.waited;
+      const to = other.moveTo ?? g.moveTo;
+      if (to) { const spot = this.world.places.findRoom(to); if (spot) { p.x = spot.x; p.y = spot.y; } }
+      this.emit({ to: p.id, text: `${other.text ?? g.text}\n${tr("（任務「{0}」：辦成了，可以回去交差了）", q.name)}` });
+      return;
+    }
+    if (!holds(g)) return;
     if (g.waits) {
       if (!beat) return;
       act.waited = (act.waited ?? 0) + 1;

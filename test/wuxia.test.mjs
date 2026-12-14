@@ -3121,3 +3121,24 @@ test("generation 37: 洞庭紅 sails to 吉零國 for silver, the 鼉龍殼 from
   to("xiaoshi"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.ok(p.inventory.fengling);
 });
+
+test("other ways through: 暗盤 (typed buy only), and a 迷題 solved by a thing or a skill of your own", () => {
+  const g = new Game("altways", 37);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const toRoom = (r) => { const s = g.world.places.findRoom(r); p.x = s.x; p.y = s.y; };
+  m.money = 10_000;
+  to("liehu");
+  assert.deepEqual(parse("買虎皮", "p", { x: p.x, y: p.y }).action, { type: "buy", player: "p", item: "hupi", count: undefined });
+  assert.equal(g.apply({ type: "buy", player: "p", item: "hupi" }).ok, true, "the hunter sells his hidden hide to whoever names it");
+  assert.ok(!C.npcs.get("liehu").sells?.includes("hupi"), "but never lists it");
+  to("chaofeng"); assert.equal(g.apply({ type: "buy", player: "p", item: "migu" }).ok, true);
+  // 宋定伯: in a ghost's shape the ghost takes you for one of his own, no words needed
+  while (!clockAt(g.time).night) g.time++;
+  to("yegui"); g.apply({ type: "ask", player: "p", target: "夜行人", topic: "誰" });
+  assert.equal(cur(m).id, "ws-yigui");
+  m.guise = 10;
+  toRoom("ws_night"); g.apply({ type: "tick", player: "p" });
+  assert.equal(cur(m).progress, 1);
+});

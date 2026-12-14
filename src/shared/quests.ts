@@ -2,6 +2,13 @@
 import type { Rec } from "./registry.js";
 
 import { t as tr } from "./i18n.js";
+/** Another way through a 迷題: the same fields as a secret goal's conditions. */
+export interface SecretAlt {
+  room?: string; text?: string; night?: boolean; wear?: string; wield?: string; carry?: string; words?: string[];
+  shichen?: number[]; weather?: string[]; moveTo?: string; minSkill?: { id: string; level: number }; noArmy?: boolean;
+  guise?: boolean; clean?: boolean;
+}
+
 export interface QuestDef extends Rec {
   name: string;
   /** NPC id of who gives it and takes the report. */
@@ -30,7 +37,10 @@ export interface QuestDef extends Rec {
       /** Only in a borrowed shape (`transform`: 七十二變, 三十六變). */
       guise?: boolean;
       /** Only with clean hands: no 貪名 (`Martial.taint`) at all (「歸宜潔持，否則不驗」). */
-      clean?: boolean } }
+      clean?: boolean;
+      /** Other ways to the same end (one way is the story's; another may be a thing, a skill or a trick of your own): each
+       *  holds its own conditions (no `waits`); `room` defaults to the main one, `text` and `moveTo` too. */
+      alt?: SecretAlt[] } }
     /** 攻城: lead troops against `men` defenders (each counted `wall` times) from `room`; `moveTo` when it falls. */
     /** 守城 (`hold`): you defend `room` against `waves` waves of `men` each, and `wall` counts for your side instead. */
     | { siege: { room: string; name: string; men: number; wall?: number; hint: string; text: string; moveTo?: string; hold?: boolean; waves?: number } };

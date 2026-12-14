@@ -57,6 +57,10 @@ interface Placed { def: PlaceDef; origin: { x: number; y: number }; hw: number; 
 const SIDE: Record<Side, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
 const key = (x: number, y: number) => `${x},${y}`;
 
+/** From this world generation, scattered places keep at least PLACE_GAP cells between them. */
+export const SPREAD_GEN = 38;
+export const PLACE_GAP = 20;
+
 /** The places of one world (by seed and generation), and the roads to them. */
 export class PlaceLayout {
   readonly placed: Placed[] = [];
@@ -71,11 +75,15 @@ export class PlaceLayout {
     defs.filter((p) => p.scatter).forEach((d, i) => {
       const s = d.scatter!;
       let at: { x: number; y: number } | null = null;
-      for (let tries = 0; tries < 80 && !at; tries++) {
+      // from gen 38 (owner 2026-12-14: the map was too crowded) places keep PLACE_GAP apart, and a place that finds no
+      // room moves further out instead of falling back on its fixed origin
+      const spread = gen >= SPREAD_GEN;
+      const gap = spread ? PLACE_GAP : 6;
+      for (let tries = 0; tries < (spread ? 400 : 80) && !at; tries++) {
         const angle = hash2(seed, i, tries, 9101) * Math.PI * 2;
-        const dist = s.minDist + hash2(seed, i, tries, 9102) * (s.maxDist - s.minDist);
+        const dist = s.minDist + hash2(seed, i, tries, 9102) * (s.maxDist - s.minDist) + (spread ? tries * 2 : 0);
         const c = { x: Math.round(centre.x + Math.cos(angle) * dist), y: Math.round(centre.y + Math.sin(angle) * dist) };
-        if (!this.placed.some((p) => this.overlaps(p, d, c, 6))) at = c;
+        if (!this.placed.some((p) => this.overlaps(p, d, c, gap))) at = c;
       }
       this.placed.push(this.make(d, at ?? d.origin));
     });

@@ -1,0 +1,29 @@
+name: 回報錯誤（Bug）
+description: 遊戲出錯、卡住、畫面不對、指令沒反應
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: 謝謝回報！請盡量寫清楚怎樣能重現。修好之後會在這裡回覆。
+  - type: textarea
+    id: what
+    attributes:
+      label: 發生了什麼
+      description: 你看到什麼？原本應該怎樣？
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 怎樣重現
+      description: 你打了什麼指令、按了什麼、在哪裡（地點、時辰、任務）
+      placeholder: "1. 在青石鎮武館\n2. 打 學 基本拳腳\n3. ……"
+  - type: input
+    id: device
+    attributes:
+      label: 裝置與瀏覽器
+      placeholder: 例如 iPhone 15 Safari、Android Chrome、電腦 Chrome
+  - type: textarea
+    id: log
+    attributes:
+      label: 畫面文字或截圖（可選）

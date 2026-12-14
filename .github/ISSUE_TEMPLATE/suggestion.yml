@@ -1,0 +1,17 @@
+name: 建議（新玩法、新劇情、改動）
+description: 想加的東西、想改的地方。建議要作者同意才會動手。
+labels: ["建議"]
+body:
+  - type: markdown
+    attributes:
+      value: 歡迎提建議！建議會先整理給作者看，作者同意後才會做，做好了會在這裡回覆。
+  - type: textarea
+    id: idea
+    attributes:
+      label: 建議內容
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 為什麼想要這樣（可選）

@@ -81,7 +81,7 @@ export const VERBS: VerbDef[] = [
   { id: "clansay", words: ["幫聊"] },
   { id: "nick", words: ["nick", "綽號", "外號"] },
   { id: "breakthrough", words: ["breakthrough", "突破", "破境", "衝關"] },
-  { id: "use", words: ["use", "使用", "用", "貼", "燒符"] },
+  { id: "use", words: ["use", "absorb", "使用", "用", "貼", "燒符", "吸收", "煉化"] },
   { id: "fly", words: ["fly", "筋斗雲", "駕雲", "翻筋斗"] },
   { id: "fish", words: ["fish", "釣魚", "垂釣", "下竿", "釣"] },
   { id: "gamble", words: ["gamble", "押", "賭", "擲骰", "賭大小", "下注"] },

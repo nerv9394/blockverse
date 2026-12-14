@@ -149,6 +149,12 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   typed `buy`, never listed or chipped; a `~` topic hints at it: 獵戶 虎皮, 華佗 靈芝/草藥, 胡大夫 草藥, 胡屠戶 老母雞, 當舖朝奉 迷穀);
   `secret.alt` (other conditions that also solve a 迷題, at once: 迷穀 worn through the 盤陀路, 水性 40 + 潛 for 柳毅's letter, a
   ghost's `guise` for 宋定伯). Hints never spell out a riddle's answer.
+- 靈石 (owner 2026-12-14: for cultivating, and usable as money; world generation 39): items 下品靈石 (1000 文) and 中品靈石 (a
+  hundred 下品; recipes lingshi-he / lingshi-fen both ways) with `ItemDef.spirit`: `use` (吸收 / 煉化, 修士 only, not in a fight)
+  pours it into 真元 through `pressInto` (the same pressing as 打坐). `NpcDef.currency`: a shop that asks its prices in that item
+  (坊主 in the 坊市: 築基丹 5, 凝元丹 20 下品靈石). 靈石礦脈 (scene): `lingkuang` tiles with `TileDef.cultivator` (only a 修士 digs
+  them) and `TileDef.mine` (dug even inside a place; grows back); 兌換商 sells 靈石 for silver and buys them back at half; 礦頭
+  tells how. 夜叉, 大蛇 and 烏雲仙 may drop 靈石.
 - Next: more opposed pairs wherever a story has two sides.
 
 ## Direction (decided)
@@ -388,7 +394,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `PlaceLayout` (seed + gen): fixed places, then scattered ones (no overlaps), then a road (ROAD_STYLE: 官道,
   bridges over water) from the starting town's nearest gate to each scattered place's `entrance`. Use
   `world.placeAt` / `world.places.findRoom|findTile|spawnSpot|respawnSpot|gateSpot`. 青石鎮 has gen-2 and gen-3
-  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山; gen 17 adds 應天府; gen 18 adds 清平縣 and 祝家莊; gen 19 adds 東京校場 and 西城; gen 20 adds 赤壁; gen 21 adds 高老莊 and 火焰山; gen 22 adds 蘭若寺, 太原王生宅 and 白虎嶺; gen 23 adds 東海之濱 (蓬萊 an island) and 勞山; gen 24 adds 西梁女國 and 西湖; gen 25 adds 襄陽王府; gen 26 adds 誅仙陣; gen 27 adds 長葉林; gen 28 adds 西南山村, 酆都 and 武當山; gen 29 adds 華陰縣; gen 30 adds 海外諸國; gen 31 adds 干將舊宅 and 庸嶺; gen 32 adds 瓜洲渡口; gen 33 adds 滄州; gen 34 adds 宛市; gen 35 adds 華山雲臺峰 and 藍橋驛; gen 36 adds 臨安; gen 37 adds 蘇州閶門 (吉零國 an island) and 秦宮鳳臺; gen 38 adds no place but spreads them out (owner 2026-12-14, the map was too crowded: `SPREAD_GEN`, scattered places keep `PLACE_GAP` 20 cells apart and move further out when crowded, so the farthest stand ~160 cells from 青石鎮). Balance rule: race bonuses sum to the same
+  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山; gen 17 adds 應天府; gen 18 adds 清平縣 and 祝家莊; gen 19 adds 東京校場 and 西城; gen 20 adds 赤壁; gen 21 adds 高老莊 and 火焰山; gen 22 adds 蘭若寺, 太原王生宅 and 白虎嶺; gen 23 adds 東海之濱 (蓬萊 an island) and 勞山; gen 24 adds 西梁女國 and 西湖; gen 25 adds 襄陽王府; gen 26 adds 誅仙陣; gen 27 adds 長葉林; gen 28 adds 西南山村, 酆都 and 武當山; gen 29 adds 華陰縣; gen 30 adds 海外諸國; gen 31 adds 干將舊宅 and 庸嶺; gen 32 adds 瓜洲渡口; gen 33 adds 滄州; gen 34 adds 宛市; gen 35 adds 華山雲臺峰 and 藍橋驛; gen 36 adds 臨安; gen 37 adds 蘇州閶門 (吉零國 an island) and 秦宮鳳臺; gen 39 adds 靈石礦脈; gen 38 adds no place but spreads them out (owner 2026-12-14, the map was too crowded: `SPREAD_GEN`, scattered places keep `PLACE_GAP` 20 cells apart and move further out when crowded, so the farthest stand ~160 cells from 青石鎮). Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.

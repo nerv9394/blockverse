@@ -37,8 +37,9 @@ import { ROAD_STYLE } from "./data/places.js";
  * 35: 華山雲臺峰 (杜子春) and 藍橋驛 (裴航) stand where the seed puts them.
  * 36: 臨安 (賣油郎獨佔花魁, 賣油翁) stands where the seed puts it.
  * 37: 蘇州閶門 (轉運漢遇巧洞庭紅) and 秦宮鳳臺 (蕭史) stand where the seed puts them.
- * 38: no new place; scattered places keep 20 cells apart (PLACE_GAP) and move further out when crowded. */
-export const CURRENT_GEN = 38;
+ * 38: no new place; scattered places keep 20 cells apart (PLACE_GAP) and move further out when crowded.
+ * 39: 靈石礦脈 and its 坊市 stand where the seed puts them. */
+export const CURRENT_GEN = 39;
 
 /** Terrain from the seed alone. Same seed + same (x, y) => same tile, everywhere. */
 export function generateTile(seed: number, x: number, y: number): string {

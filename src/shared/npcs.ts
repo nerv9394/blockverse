@@ -84,6 +84,8 @@ export interface NpcDef {
   sells?: string[];
   /** 暗盤: sold to whoever names it (typed `buy`), never listed or offered as a chip; ask topics may hint at it. */
   hiddenSells?: string[];
+  /** Prices asked in this item instead of 文 (a 修士's 坊市 counts in 靈石): each costs ceil(price / its price) of it. */
+  currency?: string;
   /** Buys anything with a price, for half. */
   buys?: boolean;
   /** Fills flasks with this drink, for this much a sip (店小二: wine). */

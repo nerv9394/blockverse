@@ -49,6 +49,10 @@ export interface TileDef {
   wade?: boolean;
   /** Item given when dug; null means it cannot be dug. */
   drop: string | null;
+  /** May be dug even inside a place (a mine left there to be worked; it grows back). */
+  mine?: boolean;
+  /** Only a 修士 can dig it (a 靈石礦: to mortals it is plain rock). */
+  cultivator?: boolean;
   /** Number of hits needed to dig it. */
   hardness: number;
   /** A natural tile that grows back this many ticks after it was dug out (trees, ore veins). */
@@ -72,6 +76,8 @@ export interface ItemDef {
   /** A 符 (修士 only, `use`): spends `neili` 真元; `stun` ticks on the one you fight, `dmg` 氣 off them, `heal` 氣 back to
    *  you, `ward` ticks of halved blows, `recall`: sink into the ground and come up at the 城隍廟 (out of any fight).
    *  Used up when used, unless `keep`: a 法寶, used again and again (真元 each time). */
+  /** 靈石: a 修士 draws this much 真元 from it with `use` (吸收), pressed into 最大真元 like 打坐. */
+  spirit?: number;
   charm?: { neili: number; stun?: number; dmg?: number; heal?: number; ward?: number; recall?: boolean; keep?: boolean };
   /** Worn, it parts the water before you: tiles with `wade` become walkable. */
   wading?: boolean;
@@ -254,6 +260,7 @@ export function checkContent(): string[] {
     for (const [b, sp] of Object.entries(n.enabled ?? {})) need(!!C.skills.get(sp)?.basic?.includes(b), `npc ${n.id}: enable ${b} ${sp}`);
     if ("tile" in n.home) need(C.tiles.has(n.home.tile), `npc ${n.id}: home ${n.home.tile}`);
     if ("room" in n.home) { const r = n.home.room; need(C.places.list().some((p) => !!p.rooms[r]), `npc ${n.id}: home room ${r}`); }
+    if (n.currency) need(!!C.items.get(n.currency)?.price, `npc ${n.id}: currency ${n.currency} (needs a price)`);
     for (const id of n.hiddenSells ?? []) need(!!C.items.get(id)?.price, `npc ${n.id}: hiddenSells ${id} (needs a price)`);
     for (const id of n.sells ?? []) need(!!C.items.get(id)?.price, `npc ${n.id}: sells ${id} (needs a price)`);
   }

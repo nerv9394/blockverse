@@ -9,6 +9,8 @@ export const TILES: TileDef[] = [
   { id: "tree",   name: "樹",     glyph: "♣", color: "#a6e07a", bg: "#2f5a22", walkable: false, drop: "wood",   hardness: 2, regrow: 288 },
   { id: "stone",  name: "石",     glyph: "▲", color: "#d0d0d0", bg: "#6b6b6b", walkable: false, drop: "stone",  hardness: 3 },
   { id: "ore",    name: "鐵礦",   glyph: "◆", color: "#f2b27a", bg: "#6b6b6b", walkable: false, drop: "iron",   hardness: 4, regrow: 576 },
+  // a vein of 靈石: only a 修士 senses and digs it (world generation 39, 靈石礦脈)
+  { id: "lingkuang", name: "靈石礦", glyph: "◇", color: "#b8f0ff", bg: "#4a5a6b", walkable: false, drop: "lingshi", hardness: 5, regrow: 576, cultivator: true, mine: true },
   { id: "dirt",   name: "泥",     glyph: "·", color: "#8a6a48", bg: "#5c4330", walkable: true,  drop: null,     hardness: 0 },
   { id: "planks", name: "木板",   glyph: "≡", color: "#5a3c1e", bg: "#b8874e", walkable: false, drop: "planks", hardness: 2 },
   { id: "brick",  name: "石磚",   glyph: "▦", color: "#3a3a3a", bg: "#9a9a9a", walkable: false, drop: "brick",  hardness: 3 },

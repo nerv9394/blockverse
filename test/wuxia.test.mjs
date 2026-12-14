@@ -3165,3 +3165,48 @@ test("打坐 fills 內力 to twice its maximum, then presses the rest into 最�
   assert.equal(m.maxNeili, 100, "最大內力 stops at the cap of 內功 (basic 10 × 10)");
   assert.equal(m.neili, 200);
 });
+
+test("generation 39: 靈石 — only a 修士 digs the vein; drawn for 真元; the 坊市 counts in 靈石; 兌換 and 下品 ⇄ 中品", () => {
+  const g = new Game("lingshi", 39);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const vein = g.world.places.findRoom("lk_vein");
+  const cave = g.world.places.findRoom("lk_cave");
+  assert.ok(vein && cave);
+  // stand in the cave under the vein
+  let spot = null;
+  for (let dx = -1; dx <= 1 && !spot; dx++) for (let dy = -1; dy <= 1 && !spot; dy++)
+    if (g.world.get(cave.x + dx, cave.y + dy) === "lingkuang") spot = { x: cave.x + dx, y: cave.y + dy };
+  assert.ok(spot, "a vein cell beside the cave");
+  p.x = cave.x; p.y = cave.y;
+  assert.equal(g.apply({ type: "dig", player: "p", x: spot.x, y: spot.y }).ok, false, "to a mortal it is plain rock");
+  m.cultivator = true; m.realm = 0;
+  for (let i = 0; i < 8 && g.world.get(spot.x, spot.y) === "lingkuang"; i++) g.apply({ type: "dig", player: "p", x: spot.x, y: spot.y });
+  assert.equal(p.inventory.lingshi, 1);
+  // draw it in
+  m.skills.force = { lv: 30, pts: 0 };
+  const before = m.maxNeili + m.neili;
+  assert.equal(g.apply({ type: "use", player: "p", item: "lingshi" }).ok, true);
+  assert.ok(m.maxNeili + m.neili > before);
+  assert.ok(!p.inventory.lingshi);
+  // buy 靈石 with silver, then a pill with 靈石
+  m.money = 20_000;
+  to("lkduihuan"); assert.equal(g.apply({ type: "buy", player: "p", item: "lingshi", count: 6 }).ok, true);
+  assert.equal(p.inventory.lingshi, 6);
+  to("lkfangzhu");
+  const money = m.money;
+  assert.equal(g.apply({ type: "buy", player: "p", item: "zhujidan" }).ok, true);
+  assert.equal(p.inventory.lingshi, 1, "築基丹 costs five 下品靈石");
+  assert.equal(m.money, money, "and no silver");
+  assert.equal(g.apply({ type: "buy", player: "p", item: "zhujidan" }).ok, false);
+  // a hundred 下品 make one 中品, and back
+  p.inventory.lingshi = 100;
+  assert.equal(g.apply({ type: "craft", player: "p", recipe: "lingshi-he" }).ok, true);
+  assert.equal(p.inventory.zhongpinlingshi, 1);
+  assert.equal(g.apply({ type: "craft", player: "p", recipe: "lingshi-fen" }).ok, true);
+  assert.equal(p.inventory.lingshi, 100);
+  // a mortal cannot draw a stone
+  m.cultivator = false;
+  assert.equal(g.apply({ type: "use", player: "p", item: "lingshi" }).ok, false);
+});

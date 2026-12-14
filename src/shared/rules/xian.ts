@@ -3,6 +3,7 @@ import { C } from "../content.js";
 import { artLevel, useArt } from "../skills.js";
 import type { Action, Game, Player, Result } from "../game.js";
 import { t as tr } from "../i18n.js";
+import { effLevel, neiliCap, pressInto, skillLevel } from "../martial.js";
 
 /** 最大真元 kept after a failed 天劫, in percent. */
 export const TRIBULATION_KEEP = 80;
@@ -95,10 +96,29 @@ function ferry(g: Game, p: Player, target: string): Result {
 }
 
 /** 符: burn one with 真元. */
+/** 吸收靈石: a 修士 draws the stone's 真元 into himself, pressed into 最大真元 like 打坐 (no 氣 spent, no waiting). */
+function absorb(g: Game, p: Player, id: string): Result {
+  const m = p.martial!;
+  const it = C.items.get(id)!;
+  if (!m.cultivator) return { ok: false, message: tr("你捧著{0}看了半天，只覺得是塊漂亮的石頭。凡人吸收不了靈氣。", it.name) };
+  if (m.fight) return { ok: false, message: tr("正在打鬥，哪有空煉化靈石！") };
+  const force = Math.max(effLevel(m, "force"), skillLevel(m, "force"));
+  const cap = neiliCap(force, m);
+  if (m.maxNeili >= cap && m.neili >= m.maxNeili * 2) return { ok: false, message: tr("你的真元已經滿到瓶頸，靈石的靈氣吸不進去。要先把內功練高。") };
+  const r = pressInto(m.neili, m.maxNeili, cap, it.spirit!);
+  m.neili = r.cur; m.maxNeili = r.max;
+  p.inventory[id] -= 1;
+  if (p.inventory[id] <= 0) delete p.inventory[id];
+  g.room(p, tr("{0}握著一塊{1}閉目運功，石上的光芒漸漸黯淡下去。", p.name, it.name));
+  return { ok: true, message: tr("你握住{0}運轉真元，一股清涼的靈氣順著掌心流進經脈。{1}", it.name,
+    r.grew ? tr("最大真元增加了 {0}！", r.grew) : tr("真元充盈了不少。")) + (r.atCap ? tr("\n你覺得真元已到瓶頸，再吸也是白費。") : "") };
+}
+
 function useCharm(g: Game, p: Player, id: string): Result {
   const m = p.martial!;
   const it = C.items.get(id);
   if (!it || !p.inventory[id]) return { ok: false, message: tr("你身上沒有這樣東西。") };
+  if (it.spirit) return absorb(g, p, id);
   const c = it.charm;
   if (!c) return { ok: false, message: tr("{0}不是能這樣用的東西。", it.name) };
   if (!m.cultivator) return { ok: false, message: tr("你拿著{0}比畫了半天，它一點反應也沒有：凡人催動不了符籙。", it.name) };

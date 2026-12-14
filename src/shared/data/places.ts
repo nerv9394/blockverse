@@ -1761,3 +1761,29 @@ PLACES.push({
     ft_field: { name: "雍城郊外", desc: "雍城外的原野。" },
   },
 });
+
+// ---------- world generation 39: 靈石礦脈 and its 坊市 (修士 trade in 靈石) ----------
+PLACES.push({
+  id: "lingkuangmai", name: "靈石礦脈", kind: "scene", since: 39,
+  origin: { x: 120, y: -170 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 36, maxDist: 80 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "KKKKK",
+    "K...K",
+    "hF:Xh",
+    "..:..",
+    "..:..",
+  ],
+  legend: {
+    K: { tile: "lingkuang", room: "lk_vein" }, ".": { tile: "road", room: "lk_cave" }, h: { tile: "house", room: "lk_wall" },
+    F: { tile: "hut", room: "lk_shop" }, ":": { tile: "road", room: "lk_street" }, X: { tile: "hut", room: "lk_bank" },
+  },
+  rooms: {
+    lk_vein: { name: "靈石礦脈", desc: "山腹裡的岩壁上嵌著一塊塊半透明的石頭，隱隱透出淡青色的光，摸上去冰涼，帶著一股說不出的清氣。" },
+    lk_cave: { name: "礦洞", desc: "開在山腹裡的礦洞，四壁鑿痕累累。洞裡的空氣格外清新，叫人精神一振。" },
+    lk_wall: { name: "坊市石牆", desc: "坊市的石牆。" },
+    lk_shop: { name: "坊市丹舖", desc: "一間小小的丹舖，架上擺滿貼著紅籤的玉瓶。這裡的東西只收靈石，不收銀子。" },
+    lk_street: { name: "坊市", desc: "礦洞外自然形成的一條小市集，來往的多是修道之人，討價還價說的都是靈石。" },
+    lk_bank: { name: "兌換舖", desc: "一間兌換舖，櫃上擺著一桿秤和一盤靈石，凡人修士都來這裡兌換。" },
+  },
+});

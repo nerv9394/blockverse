@@ -46,3 +46,9 @@ RECIPES.push(
   { id: "pijia-goupi", inputs: { goupi: 4 }, output: { item: "pijia", count: 1 }, skill: "pige", level: 5 },
   { id: "hupijia", inputs: { hupi: 1, goupi: 2 }, output: { item: "hupijia", count: 1 }, skill: "pige", level: 30 },
 );
+
+// 靈石 change hands in two sizes: a hundred 下品 make one 中品, and one 中品 breaks back into a hundred
+RECIPES.push(
+  { id: "lingshi-he", inputs: { lingshi: 100 }, output: { item: "zhongpinlingshi", count: 1 } },
+  { id: "lingshi-fen", inputs: { zhongpinlingshi: 1 }, output: { item: "lingshi", count: 100 } },
+);

@@ -304,6 +304,7 @@ function identify(id: string): void {
   if (it.container) lines.push(tr("  可以裝 {0} 件東西", it.container));
   if (it.liquid) lines.push(tr("  可以裝 {0} 口水或者酒", it.liquid));
   if (it.key) lines.push(tr("  可以開鎖和鎖門"));
+  if (it.spirit) lines.push(tr("  靈石：修士握在手裡運功，可吸收 {0} 點真元；修士之間也拿它當錢用", it.spirit));
   if (it.charm) lines.push(tr("  符：修士用 {0} 真元催動{1}", it.charm.neili, [it.charm.stun && tr("，定住敵人 {0} 招", it.charm.stun), it.charm.dmg && tr("，燒傷敵人 {0} 氣", it.charm.dmg), it.charm.heal && tr("，回 {0} 氣", it.charm.heal), it.charm.ward && tr("，{0} 招內受傷減半", it.charm.ward), it.charm.recall && tr("，遁回城隍廟")].filter(Boolean).join("")));
   if (it.wading) lines.push(tr("  戴在身上，水會向兩邊分開，可以在水上走"));
   if (it.steady) lines.push(tr("  佩在身上，不會迷路（喝醉了也不會走錯）"));
@@ -495,7 +496,11 @@ function shopList(): void {
   for (const n of here) {
     if (n.def.sells?.length) {
       lines.push(tr("{0}賣：", n.def.name));
-      for (const id of n.def.sells) { const it = C.items.get(id); if (it) lines.push(`  ${it.name.padEnd(4, "　")} ${formatMoney(it.price ?? 0)}`); }
+      const cur = n.def.currency ? C.items.get(n.def.currency) : undefined;
+      for (const id of n.def.sells) {
+        const it = C.items.get(id);
+        if (it) lines.push(`  ${it.name.padEnd(4, "　")} ${cur ? tr("{0} 塊{1}", Math.ceil((it.price ?? 0) / (cur.price ?? 1)), cur.name) : formatMoney(it.price ?? 0)}`);
+      }
     }
     const stock = Object.entries(game.stock.get(n.s.id) ?? {});
     if (stock.length) {
@@ -1251,7 +1256,8 @@ function mainChips(): Chip[] {
     if (forceLv > 0 && m.jing.cur > 30) now.push(cmd(tr("吐納"), `tuna ${Math.floor(m.jing.cur * 0.6)}`));
     const at = game.world.placeAt(p.x, p.y);
     if (!game.world.isTown(p.x, p.y) || (at?.place && !at.text?.board && at.place !== homeTown())) now.push(cmd(tr("搜索"), "search"));
-    if (!game.world.isTown(p.x, p.y) && (Object.values(DIRS)).some((d) => (C.tiles.get(game.world.get(p.x + d.dx, p.y + d.dy))?.hardness ?? 0) > 0)) now.push({ label: tr("挖…"), onTap: digChips });
+    const mineHere = (Object.values(DIRS)).some((d) => { const t = C.tiles.get(game.world.get(p.x + d.dx, p.y + d.dy)); return !!t?.mine && (!t.cultivator || !!m.cultivator); });
+    if (mineHere || (!game.world.isTown(p.x, p.y) && (Object.values(DIRS)).some((d) => (C.tiles.get(game.world.get(p.x + d.dx, p.y + d.dy))?.hardness ?? 0) > 0))) now.push({ label: tr("挖…"), onTap: digChips });
     if (Object.keys(p.inventory).some((id) => p.inventory[id] > 0 && C.items.get(id)?.rod) && Object.values(DIRS).some((d) => game.world.get(p.x + d.dx, p.y + d.dy) === "water")) now.push(cmd(tr("釣魚"), "fish"));
   }
   if (lastLine) now.push({ label: `↻ ${[...(lastLabel || lastLine)].slice(0, 6).join("")}`, onTap: () => run("再") });
@@ -1372,6 +1378,7 @@ function itemChips(id: string): void {
   const chips: Chip[] = [];
   if (it.food) chips.push({ label: it.food.heal ? tr("敷") : tr("吃"), cls: "primary", onTap: keep(`eat ${name}`) });
   if (it.charm) chips.push({ label: tr("用"), cls: "primary", onTap: keep(`use ${name}`) });
+  if (it.spirit && me().martial?.cultivator) chips.push({ label: tr("吸收"), cls: "primary", onTap: keep(`use ${name}`) });
   if (it.liquid) {
     if (p.liquids?.[id]?.sips) chips.push({ label: tr("喝"), cls: "primary", onTap: keep(`eat ${name}`) });
     chips.push({ label: tr("裝水／裝酒"), onTap: keep(`fill ${name}`) });

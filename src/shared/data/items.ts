@@ -166,4 +166,7 @@ export const ITEMS: ItemDef[] = [
   { id: "tuolongke", name: "鼉龍殼", places: null, price: 0 },
   { id: "yuxiao", name: "玉簫", places: null, price: 0 },
   { id: "fengling", name: "鳳翎", places: null, price: 0, charm: { neili: 70, heal: 150, keep: true } },
+  // 靈石 (world generation 39): money among 修士, and 真元 for whoever can draw it
+  { id: "lingshi", name: "下品靈石", places: null, price: 1000, spirit: 40 },
+  { id: "zhongpinlingshi", name: "中品靈石", places: null, price: 100000, spirit: 4000 },
 ];

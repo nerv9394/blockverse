@@ -205,6 +205,23 @@ export function pressCost(max: number): number {
   return 3 + Math.floor(max / 50);
 }
 
+/** Pour n into a pool that holds twice its maximum; what overflows is pressed into the maximum (`pressCost` a point)
+ *  up to cap, the rest lost once the maximum is at its cap. Shared by 打坐, 吐納 and 靈石. */
+export function pressInto(cur: number, max: number, cap: number, n: number): { cur: number; max: number; grew: number; atCap: boolean } {
+  cur += n;
+  let grew = 0;
+  while (cur > max * 2 && max < cap) {
+    const cost = pressCost(max);
+    if (cur - max * 2 < cost && max > 0) break; // not enough left over for another point yet
+    cur -= cost;
+    max += 1;
+    grew++;
+  }
+  let atCap = false;
+  if (cur > max * 2) { cur = max * 2; atCap = max >= cap; }
+  return { cur, max, grew, atCap };
+}
+
 /**
  * One tick of 打坐 (氣 -> 內力) or 吐納 (精 -> 神). The cost was paid when it started; here it flows in, faster with
  * deeper 內功. Once the pool is full (twice its maximum), what keeps flowing in is pressed into the maximum
@@ -216,21 +233,10 @@ export function meditateStep(m: Martial, attrs: Attributes, forceEff: number): B
   b.left -= n;
   const out: BusyStep = { done: b.left <= 0 };
   const flow = (cur: number, max: number, cap: number): { cur: number; max: number } => {
-    cur += n;
-    let grew = false;
-    while (cur > max * 2 && max < cap) {
-      const cost = pressCost(max);
-      if (cur - max * 2 < cost && max > 0) break; // not enough left over for another point yet
-      cur -= cost;
-      max += 1;
-      grew = true;
-    }
-    if (grew) out.grew = b.kind === "dazuo" ? "neili" : "shen";
-    if (cur > max * 2) {
-      cur = max * 2;
-      if (max >= cap && !b.capped) { out.capped = true; b.capped = true; }
-    }
-    return { cur, max };
+    const r = pressInto(cur, max, cap, n);
+    if (r.grew) out.grew = b.kind === "dazuo" ? "neili" : "shen";
+    if (r.atCap && !b.capped) { out.capped = true; b.capped = true; }
+    return r;
   };
   if (b.kind === "dazuo") {
     const r = flow(m.neili, m.maxNeili, neiliCap(forceEff, m));

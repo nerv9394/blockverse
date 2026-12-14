@@ -757,6 +757,17 @@ export class Game {
         const n = Math.max(1, Math.min(fromStock ? this.stock.get(shop.s.id)![item.id] : IMPORT_CAP, Math.floor(a.count ?? 1)));
         const cost = (item.price ?? 0) * n;
         if (!(cost > 0)) return { ok: false, message: tr("這樣東西不賣。") };
+        const cur = shop.def.currency ? C.items.get(shop.def.currency) : undefined;
+        if (cur && !fromStock) {
+          // a 坊市 counts in 靈石, not in 文
+          const stones = Math.ceil(cost / (cur.price ?? 1));
+          if ((p.inventory[cur.id] ?? 0) < stones) return { ok: false, message: tr("{0}說：「{1}要 {2} 塊{3}，你的{3}不夠。」", shop.def.name, item.name, stones, cur.name) };
+          p.inventory[cur.id] -= stones;
+          if (p.inventory[cur.id] <= 0) delete p.inventory[cur.id];
+          p.inventory[item.id] = (p.inventory[item.id] ?? 0) + n;
+          this.room(p, tr("{0}向{1}買了{2}。", p.name, shop.def.name, item.name));
+          return { ok: true, message: tr("你用 {0} 塊{1}向{2}買了 {3} 件{4}。", stones, cur.name, shop.def.name, n, item.name) };
+        }
         if (mm.money < cost) return { ok: false, message: tr("{0}說：「{1}要{2}，你的錢不夠喔。」", shop.def.name, item.name, formatMoney(cost)) };
         mm.money -= cost;
         p.inventory[item.id] = (p.inventory[item.id] ?? 0) + n;
@@ -1049,9 +1060,11 @@ export class Game {
       }
       case "dig": {
         if (!inReach(p, a.x, a.y)) return { ok: false, message: tr("太遠") };
-        if (this.world.isTown(a.x, a.y)) return { ok: false, message: tr("鎮上不可以亂挖。") };
         const tile = C.tiles.get(this.world.get(a.x, a.y));
+        // places are kept as they were made, except a vein left there to be mined (`TileDef.mine`)
+        if (this.world.isTown(a.x, a.y) && !(tile?.mine && this.world.base(a.x, a.y) === tile.id)) return { ok: false, message: tr("鎮上不可以亂挖。") };
         if (!tile || !tile.drop) return { ok: false, message: tr("{0}挖不動", tile?.name ?? tr("這格")) };
+        if (tile.cultivator && !m?.cultivator) return { ok: false, message: tr("你敲了半天，這不過是一塊普通的石頭。") };
         const k = key(a.x, a.y);
         const hits = (this.damage.get(k) ?? 0) + 1;
         const cb = digSkill();

@@ -41,6 +41,11 @@ let roomCode = "";
 let roomPass = "";
 /** In a room on the room server (not one hosted by a player). */
 let online = false;
+/** When you last did something (real time): a 線上房 lets go of you after ONLINE_IDLE_MS without input, so the server
+ *  sleeps while everyone is away from the screen; your next tap or command brings you back in. */
+let lastInput = Date.now();
+const ONLINE_IDLE_MS = 5 * 60_000;
+let idleOut: { code: string; pass: string } | null = null;
 /** How many times in a row the room's code was still held when you tried to open it. */
 let takeTries = 0;
 let saveTimer = 0;
@@ -645,7 +650,12 @@ function recipes(): void {
 
 // ---------- commands ----------
 
-function act(a: Action): void { session.act(a); }
+function act(a: Action): void {
+  lastInput = Date.now();
+  // a step on the map or the joystick also brings you back into a 線上房 you were let go of
+  if (idleOut && mode === "local") { const r = idleOut; idleOut = null; out(tr("重新連回線上房 {0}……", r.code), "sys"); joinOnline(r.code, r.pass, null); return; }
+  session.act(a);
+}
 
 // ---------- session events (local, host and guest all arrive here) ----------
 
@@ -968,6 +978,9 @@ function carryOn(): void {
 }
 
 function run(input: string, fromAi = false, again = false): void {
+  lastInput = Date.now();
+  // let go of a 線上房 while idle: this first command takes you back in
+  if (idleOut && mode === "local") { const r = idleOut; idleOut = null; out(tr("重新連回線上房 {0}……", r.code), "sys"); joinOnline(r.code, r.pass, null); return; }
   if (wizard) { wizardInput(input); return; }
   if (/^\s*(?:cls|clear|清屏|清除|清畫面|清空)\s*$/i.test(input)) { clearLog(); return; }
   if (!again && !fromAi) {
@@ -2274,6 +2287,16 @@ $<HTMLFormElement>("newWorld").addEventListener("submit", (e) => {
 });
 document.addEventListener("visibilitychange", () => { if (document.hidden) save(); });
 window.addEventListener("pagehide", save);
+
+// a 線上房 lets go of whoever has been idle for a while (nothing in a fight, a sitting or a battle), so the server sleeps
+window.setInterval(() => {
+  if (!online || mode !== "guest" || Date.now() - lastInput < ONLINE_IDLE_MS) return;
+  const m = me()?.martial;
+  if (m?.fight || m?.busy || m?.battle || m?.tribulation) return;
+  idleOut = { code: roomCode, pass: roomPass };
+  rejoin = null;
+  backHome(tr("你閒置了一陣子，暫時離開線上房 {0}（世界照樣在）。按任何按鈕或打任何指令就會連回去。", roomCode));
+}, 30_000);
 
 // the heartbeat: single player and host move time on; a guest follows the host's ticks
 window.setInterval(() => {

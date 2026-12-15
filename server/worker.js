@@ -8,8 +8,8 @@ import { CURRENT_GEN } from "../dist/shared/world.js";
 
 /** The server's own place in the room: a player with no character, kept out of the way, whose heartbeats move time. */
 const HOST = "room-server";
-/** Save the world every this many heartbeats while people are in. */
-const SAVE_EVERY = 15;
+/** Save the world every this many heartbeats while people are in (5 minutes), and whenever the last one leaves. */
+const SAVE_EVERY = 150;
 
 const CODE = /^[a-z0-9]{6}$/;
 

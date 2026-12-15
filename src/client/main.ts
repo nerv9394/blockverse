@@ -1162,6 +1162,14 @@ function setChips(list: Chip[], inline = false): void {
   chipsMore();
 }
 
+/** A sheet (☰ worlds and settings, the join form) covers the button area and the map, not the text (owner 2026-12-15:
+ *  盡量文字區不要遮擋); it keeps at least 250px to work in, scrolling inside. */
+function placeSheet(el: HTMLElement): void {
+  const region = (mapShown ? $("navbar") : document.querySelector<HTMLElement>(".controls")!).getBoundingClientRect();
+  const top = region.height > 0 ? Math.max(0, Math.min(region.top, innerHeight - 250)) : 0;
+  el.style.top = `${Math.round(top)}px`;
+}
+
 /** A menu opens in the button area and nowhere else (owner 2026-12-15: 按鍵維持在按鍵區，不要擋文字): over the buttons and
  *  the dock, or over the map when the map has their place; it scrolls inside. */
 function placePopup(): void {
@@ -1236,6 +1244,7 @@ function openJoin(kind: "join" | "host" | "online"): void {
   ($("joinCode") as HTMLInputElement).value = "";
   showMain();
   $("joinSheet").hidden = false;
+  placeSheet($("joinSheet"));
   (join ? $("joinCode") : $("joinPass")).focus();
 }
 $("panelBack").onclick = () => { setPanel("chips"); showMain(); };
@@ -1905,6 +1914,7 @@ function openWorlds(): void {
   }
   roomRows();
   $("worldSheet").hidden = false;
+  placeSheet($("worldSheet"));
 }
 
 /** 多人房間 in the ☰ sheet (owner 2026-12-15: worlds and rooms are the same kind of thing, so they sit together). */
@@ -2412,7 +2422,7 @@ $("cmdForm").hidden = !typingOn;
 document.body.classList.toggle("typing-off", !typingOn);
 translatePage();
 layoutNav();
-addEventListener("resize", () => placePopup());
+addEventListener("resize", () => { placePopup(); for (const id of ["worldSheet", "joinSheet"]) if (!$(id).hidden) placeSheet($(id)); });
 let last: string | null = null;
 try { last = localStorage.getItem("blockverse.last"); } catch { /* ignore */ }
 openWorld(last ?? "hello");

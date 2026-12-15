@@ -172,11 +172,13 @@ body.typing-off .minimap { grid-auto-rows: 30px; }
 }
 
 /* world sheet */
-.sheet { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: grid; align-items: end; z-index: 10; }
+/* sheets sit over the button area (and the map), not over the text (placeSheet sets top) */
+.sheet { position: fixed; inset: 0; display: grid; align-items: stretch; z-index: 10; }
 .sheet[hidden] { display: none; }
 .sheet-card {
   background: var(--panel); border-radius: 14px 14px 0 0; padding: 14px 14px calc(14px + env(safe-area-inset-bottom));
-  max-height: 80dvh; overflow-y: auto; width: 100%; max-width: 560px; justify-self: center;
+  box-sizing: border-box; max-height: 100%; overflow-y: auto; width: 100%; max-width: 560px; justify-self: center;
+  border-top: 1px solid var(--line); box-shadow: 0 -4px 12px rgba(0,0,0,.35);
 }
 .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 18px; }
 .new { display: flex; gap: 6px; }

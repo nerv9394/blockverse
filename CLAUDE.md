@@ -478,7 +478,8 @@ Mobile first (reviewed 2026-12-10 on an iPhone: the log must keep most of the sc
 should be well organised and redesigned", then "pop up or scroll, too many buttons"): 眼前 is ONE row of chips that
 swipes sideways (看, the people here, what can be done right now; `setChips(list, true)`); every other menu opens in the
 button area only, never over the text (owner 2026-12-15: 按鍵維持在按鍵區; `placePopup`: fixed over the buttons and the dock,
-or over the map while it has their place; it scrolls inside) (`#popup`: a header with the menu's name as the way back (`menuTitle`, from the chip that opened it) and ✕, then a
+or over the map while it has their place; it scrolls inside; the ☰ and join sheets likewise sit over the controls,
+`placeSheet`, keeping at least 250px) (`#popup`: a header with the menu's name as the way back (`menuTitle`, from the chip that opened it) and ✕, then a
 3-column grid; a label over six characters spans two; … opens a submenu and shows ›; people green, fighting red); a
 one-off command closes it (run → showMain), menus that re-open themselves stay. A fixed dock at the bottom (眼前 / 去 /
 武功 / 背包 / 更多: `openTab`, the open tab lit, tapping it again closes its menu; 更多 holds 狀態 氣血 任務 指引 建造… 說明

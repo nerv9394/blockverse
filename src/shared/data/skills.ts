@@ -364,6 +364,8 @@ export const SKILLS: SkillDef[] = [
   // 劍仙篇: 峨眉's flying sword (修士 only; 醉道人)
   {
     id: "yujian", name: "御劍術", basic: ["sword", "parry"], weapon: "sword", cultivator: true, aliases: ["飛劍", "御劍"],
+    // 御劍飛行 (owner 2026-12-15): from this level, with a sword in hand, fly like 筋斗雲
+    fly: 30,
     performs: [{ name: "飛劍取首", minLevel: 40, neili: 120, hits: 2, hit: 40, dmg: 40, text: "$N掐了個劍訣，$w「嗆」的一聲脫手飛出，化作一道長虹，繞著$n上下翻飛，直取要害！" }],
     moves: [
       { text: "$N劍訣一引，$w離手三尺，嗡的一聲刺向$n的$l。", hit: 20 },

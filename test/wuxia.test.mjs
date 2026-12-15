@@ -3401,3 +3401,56 @@ test("反震: 加力 into a far deeper 內功 comes back on the striker; without
   // a dry well throws nothing back
   assert.ok(!strike(mk(10, 5, 100), mk(120, 0, 0), hit).rebound);
 });
+
+test("車馬行: 坐轎 and 騎馬 to stations stood at, priced by the road; a 轎 dear and slow, a horse cheap, quick and tiring; halt gets off", () => {
+  const g = new Game("chema");
+  const p = hero(g);
+  const m = p.martial;
+  const at = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; g.visited(p); };
+  assert.ok(g.npcs.get("chema-qs") && g.npcs.get("chema-la"), "stations in 青石鎮 and 臨安");
+  at("chema-la");
+  m.money = 100_000;
+  assert.equal(g.apply({ type: "travel", player: "p", how: "ma", to: "青石鎮" }).ok, false, "never stood at 青石鎮's station");
+  at("chema-qs");
+  const ma = (() => { const before = m.money; assert.equal(g.apply({ type: "travel", player: "p", how: "ma", to: "臨安" }).ok, true); return before - m.money; })();
+  assert.ok(m.journey);
+  assert.equal(g.apply({ type: "say", player: "p", text: "快點" }).ok, false, "nothing else on the road");
+  const qi = m.qi.cur;
+  let n = 0;
+  while (m.journey && n < 500) { g.apply({ type: "tick", player: "p" }); n++; }
+  const la = g.npcs.get("chema-la");
+  assert.ok(p.x === la.x && p.y === la.y, "arrived");
+  assert.ok(m.qi.cur < qi, "the horse shakes 氣 out");
+  // the 轎 back: dearer and slower
+  m.qi.cur = m.qi.eff;
+  const before = m.money;
+  assert.equal(g.apply({ type: "travel", player: "p", how: "jiao", to: "青石鎮" }).ok, true);
+  assert.ok(before - m.money > ma, "a 轎 costs more");
+  let k = 0;
+  while (m.journey && k < 1000) { g.apply({ type: "tick", player: "p" }); k++; }
+  assert.ok(k > n, "and takes longer");
+  // halt: off where you started, the fare gone
+  const qs = g.npcs.get("chema-qs");
+  assert.ok(p.x === qs.x && p.y === qs.y);
+  const m0 = m.money;
+  g.apply({ type: "travel", player: "p", how: "jiao", to: "臨安" });
+  assert.equal(g.apply({ type: "halt", player: "p" }).ok, true);
+  assert.ok(!m.journey && m.money < m0 && p.x === qs.x);
+});
+
+test("御劍飛行: a 修士 with 御劍術 flies like 筋斗雲, but only with a sword in hand", () => {
+  const g = new Game("yujian");
+  const p = hero(g);
+  const m = p.martial;
+  m.cultivator = true; m.realm = 0; m.neili = 500; m.maxNeili = 300;
+  m.skills.sword = { lv: 20, pts: 0 }; m.skills.yujian = { lv: 30, pts: 0 };
+  const room = g.world.places.list?.()?.[0];
+  const target = "temple";
+  assert.equal(g.apply({ type: "fly", player: "p", room: target }).ok, false, "no sword, no flight");
+  const sword = C.items.list().find((i) => i.weapon?.kind === "sword").id;
+  p.inventory[sword] = 1;
+  assert.equal(g.apply({ type: "wield", player: "p", item: sword }).ok, true);
+  const r = g.apply({ type: "fly", player: "p", room: target });
+  assert.equal(r.ok, true, r.message);
+  assert.ok(m.neili < 500);
+});

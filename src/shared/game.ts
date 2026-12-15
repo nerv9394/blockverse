@@ -21,6 +21,7 @@ import { armyRules, armyTick } from "./rules/army.js";
 import { cricketRules } from "./rules/cricket.js";
 import { diceRules } from "./rules/dice.js";
 import { fishingRules } from "./rules/fishing.js";
+import { journeyTick, noteStation, travelRules } from "./rules/travel.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, guardOf, partyRules } from "./rules/party.js";
 import { bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, mealOf, mealTick, stagger, startMeal } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
@@ -139,6 +140,8 @@ export type Action =
   | { type: "retreat"; player: string }
   | { type: "cricket"; player: string; target: string; stake?: number }
   | { type: "fish"; player: string }
+  /** 坐轎 / 騎馬 from a 車馬行 to another one stood at (rules/travel.ts). */
+  | { type: "travel"; player: string; how: "jiao" | "ma"; to?: string }
   | { type: "gamble"; player: string; target: string; big?: boolean; stake?: number }
   | { type: "keep"; player: string; item: string; on: boolean }
   | { type: "abandon"; player: string; skill: string; confirm?: string }
@@ -509,6 +512,7 @@ export class Game {
     if (m && !ALWAYS_OK.has(a.type)) {
       if (m.faint) return { ok: false, message: tr("你昏迷不醒，什麼都做不了。") };
       if (m.busy) return { ok: false, message: tr("你正在{0}，打 halt 可以停止。", m.busy.kind === "dazuo" ? tr("打坐") : tr("吐納")) };
+      if (m.journey) return { ok: false, message: tr("你正在路上，打 halt 可以{0}。", m.journey.how === "jiao" ? tr("下轎") : tr("下馬")) };
     }
     switch (a.type) {
       case "restore": {
@@ -597,6 +601,11 @@ export class Game {
       }
       case "halt": {
         const mm = m!;
+        if (mm.journey) {
+          const how = mm.journey.how;
+          delete mm.journey;
+          return { ok: true, message: how === "jiao" ? tr("你叫轎夫停下，走了出來。轎錢是不退的。") : tr("你勒住馬跳了下來，牽回車馬行。租金是不退的。") };
+        }
         if (mm.busy) {
           const what = mm.busy.kind === "dazuo" ? tr("打坐") : tr("吐納");
           delete mm.busy;
@@ -1147,7 +1156,7 @@ export class Game {
         return { ok: true, message: `+${r.output.count} ${C.items.get(r.output.item)?.name}${notes.length ? `\n${notes.join("\n")}` : ""}` };
       }
     }
-    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
+    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */
@@ -1166,6 +1175,7 @@ export class Game {
     for (const pl of this.players.values()) if (actives(pl.martial?.quests).length) { this.questClock(pl); this.secretCheck(pl, undefined, true); }
     for (const pl of this.players.values()) if (pl.martial?.tribulation) tribulationTick(this, pl);
     for (const pl of this.players.values()) if (pl.martial?.army) armyTick(this, pl);
+    for (const pl of this.players.values()) if (pl.martial?.journey) journeyTick(this, pl);
     if (clockAt(this.time).day !== clockAt(this.time - 1).day) this.payDay();
     this.npcLife();
     for (const id of [...this.players.keys(), ...this.npcs.keys()]) {
@@ -1411,6 +1421,7 @@ export class Game {
   /** (also used by rules/*) */
   visited(p: Player): void {
     this.secretCheck(p);
+    noteStation(this, p);
     for (const act of actives(p.martial?.quests)) {
       const q = C.quests.get(act.id);
       if (!q || !("visit" in q.goal) || act.progress) continue;

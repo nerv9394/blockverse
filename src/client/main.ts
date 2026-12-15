@@ -19,6 +19,7 @@ import { estimate } from "../shared/rules/party.js";
 import { aiAvailability, aiReady, aiStart, aiStop, aiTranslate } from "./ai.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
 import { key } from "../shared/world.js";
+import { TRAVEL, destinations, quote, stationHere, stationName } from "../shared/rules/travel.js";
 import { deleteRoom, deleteWorld, listRooms, listWorlds, loadRoom, loadWorld, saveRoom, saveWorld } from "./storage.js";
 
 import { locale, setLocale, t as tr } from "../shared/i18n.js";
@@ -472,9 +473,13 @@ function goChips(place?: string): void {
   for (const l of marks) if (l.place !== here && !others.has(l.place)) others.set(l.place, l);
   for (const l of others.values()) chips.push({ label: `${tr(l.place)}…`, onTap: () => goChips(l.place) });
   // 筋斗雲: fly to any spot known, instead of walking
-  const flier = p.martial?.cultivator && C.skills.find((sk) => !!sk.fly && artLevel(p.martial!, sk.id) >= sk.fly!);
-  if (flier && p.martial!.neili >= FLY_NEILI) {
-    for (const l of marks.filter((x) => x.place === here)) chips.push({ label: tr("☁ {0}", tr(l.name)), onTap: () => { run(`fly ${l.room}`); showMain(); } });
+  // (御劍術 flies too, with a sword in hand)
+  const mm = p.martial!;
+  const flier = mm.cultivator && C.skills.find((sk) => !!sk.fly && artLevel(mm, sk.id) >= sk.fly!
+    && (!sk.weapon || (!!mm.wield && C.items.get(mm.wield)?.weapon?.kind === sk.weapon)));
+  if (flier && mm.neili >= FLY_NEILI) {
+    const mark = flier.weapon ? "🗡" : "☁";
+    for (const l of marks.filter((x) => x.place === here)) chips.push({ label: `${mark} ${tr(l.name)}`, onTap: () => { run(`fly ${l.room}`); showMain(); } });
   }
   setChips([...chips, back]);
 }
@@ -1126,7 +1131,7 @@ let mainKey = "";
 function stateKey(): string {
   const p = game?.players.get(ME);
   const m = p?.martial;
-  return p && m ? `${!!m.fight}|${!!m.busy}|${m.neili >= 20}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}|${Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length}|${history.map((h) => h.line).join("\u0001")}` : "";
+  return p && m ? `${!!m.fight}|${!!m.busy}|${!!m.journey}|${m.neili >= 20}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}|${Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length}|${history.map((h) => h.line).join("\u0001")}` : "";
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>("#dock button")) b.onclick = () => openTab(b.dataset.tab ?? "here");
 
@@ -1363,6 +1368,7 @@ function mainChips(): Chip[] {
     }
   }
   if (m.busy) now.push({ label: tr("停止"), cls: "fight", onTap: () => run("halt") });
+  if (m.journey) now.push({ label: m.journey.how === "jiao" ? tr("下轎") : tr("下馬"), cls: "fight", onTap: () => run("halt") });
   if (m.battle) now.push({ label: tr("撤兵"), cls: "fight", onTap: () => run("retreat") });
   else if (m.army?.men) {
     const war = actives(m.quests).map((x) => ({ x, q: C.quests.get(x.id) })).find(({ x, q }) => !!q && "siege" in q.goal && !x.progress && q.goal.siege.room === game.world.placeAt(p.x, p.y)?.room);
@@ -1393,6 +1399,18 @@ function mainChips(): Chip[] {
     ...now,
     ...(typingOn ? [] : [{ label: tr("⌨ 打字"), cls: "kb", onTap: () => setTyping(true) }]),
   ];
+}
+
+/** 坐轎 / 騎馬: every other 車馬行 stood at, with its fare. */
+function rideChips(n: NpcDef, how: "jiao" | "ma"): void {
+  const p = me();
+  const here = stationHere(game, p);
+  const list = here ? destinations(game, p) : [];
+  if (!here || !list.length) { out(tr("車馬行掌櫃道：「別處的車馬行您都還沒去過，小號不認得路。」"), "sys"); return; }
+  setChips([...list.map((d) => {
+    const q = quote(here, d, how);
+    return { label: tr("{0} {1}", stationName(game, d), formatMoney(q.price)), onTap: () => { run(`${tr(TRAVEL[how].name)} ${stationName(game, d)}`); showMain(); } };
+  }), subBack(() => npcChips(n))]);
 }
 
 function digChips(): void {
@@ -1575,6 +1593,7 @@ function npcChips(n: NpcDef, group?: string): void {
   setChips([
     cmd(tr("看"), `look ${n.name}`),
     ...(n.ferry ? [{ label: tr(n.ferry.label ?? "坐船"), cls: "primary", onTap: () => { run(`ferry ${n.name}`); showMain(); } }] : []),
+    ...(n.travel ? [{ label: tr("坐轎…"), onTap: () => rideChips(n, "jiao") }, { label: tr("騎馬…"), onTap: () => rideChips(n, "ma") }] : []),
     ...(n.dice ? [{ label: tr("押大 {0}", formatMoney(n.dice.min)), onTap: keep(`gamble ${n.name} 大 ${n.dice.min}`) }, { label: tr("押小 {0}", formatMoney(n.dice.min)), onTap: keep(`gamble ${n.name} 小 ${n.dice.min}`) },
       { label: tr("押大 {0}", formatMoney(n.dice.max)), onTap: keep(`gamble ${n.name} 大 ${n.dice.max}`) }, { label: tr("押小 {0}", formatMoney(n.dice.max)), onTap: keep(`gamble ${n.name} 小 ${n.dice.max}`) }] : []),
     ...(n.cricket ? [{ label: tr("鬥蟲 {0}", formatMoney(n.cricket.min)), onTap: keep(`cricket ${n.name} ${n.cricket.min}`) }, { label: tr("鬥蟲 {0}", formatMoney(n.cricket.max)), onTap: keep(`cricket ${n.name} ${n.cricket.max}`) }] : []),

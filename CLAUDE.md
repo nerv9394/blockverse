@@ -124,6 +124,12 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - Everyday jobs: 賭坊 (rules/dice.ts, `NpcDef.dice` {min,max}: `gamble` 大/小 with three dice, triples the house's; 莊家 in
   應天府's 秦淮茶樓, chips 押大 / 押小); 押鏢 (威遠鏢局 總鏢頭 on 清平縣's 衙前街: repeatable askTopic quests per route, each
   `gives` a 鏢貨 and `within` a time, a carry secret at the destination; asking again gives the next route). Help page 營生.
+- 車馬行 (owner 2026-12-15: a shortcut between towns, paid, at different prices, with a cost; rules/travel.ts): NPCs with
+  `NpcDef.travel` (車馬行掌櫃 in 青石鎮 客店, 應天府, 清平縣, 東京, 許都, 臨安, 蘇州, 滄州, 華陰, 南陽); standing in one's room
+  remembers it (`Martial.stations`, via `visited`); `travel` {how: jiao | ma, to} (坐轎 / 騎馬 <地方>, chips 坐轎… / 騎馬… on the
+  keeper, priced per cell) puts you on the road (`Martial.journey`, heartbeats by speed; nothing else allowed; halt gets off,
+  no refund); 轎 5 文 a cell at 3 cells a beat, 馬 2 文 at 8 but costs 氣 (a third of the cells) and 精 (a sixth) on arrival.
+  御劍術 now has `fly` 30: a 修士 flies with it like 筋斗雲 but only with a sword in hand (🗡 chips in 去…).
 - More everyday: 釣魚 (rules/fishing.ts: a rod `ItemDef.rod` beside water, `fish` costs `FISH_JING` 精; catches are items with
   `ItemDef.catch` {weight, level} drawn by weight under the 釣魚 art (`SkillDef.angling`, taught by 茉花村's 老漁翁, who sells
   魚竿); a 釣魚 chip shows by water); 懸賞 (清平縣 捕頭 ~懸賞: repeatable kill notices for 山賊, 野狗, 九尾狐, 狍鴞, 猾褢).

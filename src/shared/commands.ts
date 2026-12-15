@@ -498,6 +498,10 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     }
     case "fish":
       return { kind: "action", action: { type: "fish", player } };
+    case "sedan": case "ride": {
+      const to = rest.replace(/^(?:去|到|往)/, "").trim();
+      return { kind: "action", action: { type: "travel", player, how: verb === "sedan" ? "jiao" : "ma", ...(to ? { to } : {}) } };
+    }
     case "gamble": {
       // 押大 100、押小 莊家 50、賭 大 1000…: 大 or 小 anywhere, the dealer's name if given, the stake
       const big = !/小|small/.test(rest);

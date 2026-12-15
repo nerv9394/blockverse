@@ -51,6 +51,8 @@ export interface NpcDef {
   teaches?: string[];
   /** A boat: `ferry` (坐船) takes you to `to` (a place room) for `price` 文, with `text` told on the way. */
   ferry?: { to: string; price?: number; text: string; label?: string };
+  /** A 車馬行 (owner 2026-12-15): hires out sedan chairs and horses to any other station one has stood at (rules/travel.ts). */
+  travel?: boolean;
   /** Raises troops for you (`recruit`, 募兵): `price` 文 a man; `cap` men at most (else your posts' troops); `needQuest`
    *  done first (else `refuse`). */
   /** Keeps a 大小 table (賭坊): stake limits in 文. */

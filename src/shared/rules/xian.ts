@@ -23,19 +23,23 @@ export function xianRules(g: Game, p: Player, a: Action): Result | undefined {
   const m = p.martial!;
   if (a.type === "use") return useCharm(g, p, a.item);
   if (a.type === "fly") {
-    const sk = m.cultivator ? C.skills.find((s) => !!s.fly && artLevel(m, s.id) >= s.fly!) : undefined;
-    if (!sk) return { ok: false, message: tr("你又不會駕雲，跳了半天還在原地。") };
+    // 筋斗雲 needs nothing; a flying sword (御劍術: a weapon art with `fly`) needs that weapon in hand
+    const armed = (s: { weapon?: string }) => !s.weapon || (!!m.wield && C.items.get(m.wield)?.weapon?.kind === s.weapon);
+    const can = m.cultivator ? C.skills.filter((s) => !!s.fly && artLevel(m, s.id) >= s.fly!) : [];
+    const sk = can.find(armed);
+    if (!sk) return { ok: false, message: can.length ? tr("手裡沒有劍，御不了劍。") : tr("你又不會駕雲，跳了半天還在原地。") };
+    const sword = !!sk.weapon;
     if (m.fight) return { ok: false, message: tr("正在打鬥，翻不了筋斗！") };
-    if (m.neili < FLY_NEILI) return { ok: false, message: tr("你的真元不夠，翻不起筋斗雲。") };
+    if (m.neili < FLY_NEILI) return { ok: false, message: sword ? tr("你的真元不夠，飛劍載不動你。") : tr("你的真元不夠，翻不起筋斗雲。") };
     const named = g.world.places.landmarks(p).find((l) => l.room === a.room || l.name === a.room || l.place === a.room);
     const to = named ? { x: named.x, y: named.y } : g.world.places.findRoom(a.room);
     if (!to) return { ok: false, message: tr("你不知道那個地方在哪裡。") };
     m.neili -= FLY_NEILI;
-    g.room(p, tr("{0}一個筋斗翻上雲頭，眨眼就不見了。", p.name));
+    g.room(p, sword ? tr("{0}把劍往空中一拋，縱身踏上，化作一道劍光破空而去。", p.name) : tr("{0}一個筋斗翻上雲頭，眨眼就不見了。", p.name));
     p.x = to.x; p.y = to.y;
-    g.room(p, tr("一朵雲從天上落下，{0}跳了下來。", p.name));
+    g.room(p, sword ? tr("一道劍光從天而降，{0}收劍落地。", p.name) : tr("一朵雲從天上落下，{0}跳了下來。", p.name));
     const notes = useArt(m, sk.id, 1, p.character);
-    return { ok: true, message: [tr("你縱身一躍，一個筋斗翻上雲頭，耳邊風聲呼呼，轉眼就到了。"), ...notes].join("\n") };
+    return { ok: true, message: [sword ? tr("你掐個劍訣，劍身一沉托住雙足，人隨劍走，化作一道長虹，轉眼就到了。") : tr("你縱身一躍，一個筋斗翻上雲頭，耳邊風聲呼呼，轉眼就到了。"), ...notes].join("\n") };
   }
   if (a.type === "transform") {
     const sk = m.cultivator ? C.skills.find((s) => !!s.disguise && artLevel(m, s.id) >= s.disguise!) : undefined;

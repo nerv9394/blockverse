@@ -497,7 +497,7 @@ they give up (`layoutNav` measures `.controls` before and after; `mapRows` fits 
 stretches the squares; `mapShown`, `mapFit`; `renderDock` keeps the dock hidden while the map shows; the strip clips (`overflow: hidden`) and
 the players' key floats over the map's bottom edge, taking no row: the map never covers the text nor shrinks); the way back is a
 按鈕 button under the joystick (`#panelBack` in `.stickcol`, owner 2026-12-15: so the map can show more); the dock's
-first tab (地圖) brings the map; a fight shows the buttons until it ends. (owner's wish 2026-12-11: map and text swapped): the map strip (13×5 tiles, 9×5 beside the joystick). Tapping a
+地圖 tab (just before 更多; first when the joystick is on the left) brings the map; a fight shows the buttons until it ends. (owner's wish 2026-12-11: map and text swapped): the map strip (13×5 tiles, 9×5 beside the joystick). Tapping a
 square walks there by itself (client BFS over walkable tiles, a fresh path before each step, each step a normal move;
 any other command stops it; tap yourself = look). Beside it a joystick (hold and drag = keep walking, light tap = look),
 on the right, left or off from the ☰ sheet (`blockverse.stick`). Bottom: the pad (only when both map and joystick are

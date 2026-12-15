@@ -1775,6 +1775,10 @@ function layoutNav(): void {
     $("stick").style.width = knob; $("stick").style.height = knob;
   }
   $("hereLabel").textContent = mapShown ? tr("按鈕") : tr("地圖");
+  // the 地圖 tab sits just before 更多, on the joystick's side; with the joystick on the left it stays first (owner 2026-12-15)
+  { const dock = $("dock"), tab = $("hereTab"), more = dock.querySelector<HTMLElement>("[data-tab=more]")!;
+    if (stickSide === "left") { if (dock.firstElementChild !== tab) dock.prepend(tab); }
+    else if (tab.nextElementSibling !== more) dock.insertBefore(tab, more); }
   mapEl.hidden = !mapOn;
   $("stick").hidden = !stick;
   $("navbar").classList.toggle("left", stickSide === "left");

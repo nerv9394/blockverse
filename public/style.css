@@ -205,5 +205,5 @@ body.typing-off .minimap { grid-auto-rows: 30px; }
 .deck .chips.row { flex-wrap: wrap; align-content: flex-start; overflow-y: auto; overflow-x: hidden; height: 100%; }
 .deck .chips.row.more { -webkit-mask-image: none; mask-image: none; }
 .navbar { position: relative; box-sizing: border-box; }
-.panelback { position: absolute; top: 6px; right: 8px; z-index: 3; min-height: 36px; padding: 0 12px; font-size: 14px; }
-.navbar.left .panelback { right: auto; left: 8px; }
+/* with the map up, the dock keeps only its first cell (the swap button), in the same place */
+.dock.maponly button:not(:first-child) { visibility: hidden; }

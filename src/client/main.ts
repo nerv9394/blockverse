@@ -1164,7 +1164,7 @@ function setChips(list: Chip[], inline = false): void {
 /** The dock: 眼前 / 去 / 武功 / 背包 / 更多, the current one lit. */
 function renderDock(playing: boolean): void {
   const dock = $("dock");
-  dock.hidden = !playing || mapShown;
+  dock.hidden = !playing;
   for (const b of dock.querySelectorAll<HTMLButtonElement>("button")) b.classList.toggle("on", b.dataset.tab === dockTab);
 }
 
@@ -1220,7 +1220,6 @@ function openJoin(kind: "join" | "host" | "online"): void {
   $("joinSheet").hidden = false;
   (join ? $("joinCode") : $("joinPass")).focus();
 }
-$("panelBack").onclick = () => { setPanel("chips"); showMain(); };
 $("joinClose").onclick = () => { $("joinSheet").hidden = true; };
 $("joinSheet").addEventListener("click", (e) => { if (e.target === $("joinSheet")) $("joinSheet").hidden = true; });
 $("joinForm").addEventListener("submit", (e) => {
@@ -1710,26 +1709,31 @@ function layoutNav(): void {
   const p = game?.players.get(ME);
   // a fight needs its buttons: the map steps aside until it is over
   const showMap = panel === "map" && !!p?.character && !p.martial?.fight;
-  // the map takes the place of the buttons AND the dock below them, in exactly their height, so the text above never moves
-  // when they swap (owner 2026-12-15: swapping made the text jump; an overlay was hard to use; the bottom row may go too,
-  // leaving only a way back)
+  // the map takes the place of the buttons in exactly their height, so the text above never moves when they swap; the
+  // dock below keeps only its first cell, the swap button, in the same place either way (owner 2026-12-15: swapping
+  // made the text jump; an overlay was hard to use; the bottom row may go, leaving the way back where it was)
   const nav = $("navbar"), deck = document.querySelector<HTMLElement>(".deck")!, dock = $("dock");
   const playing = !wizard && !!p?.character;
   mapShown = false;
   nav.hidden = true;
   deck.hidden = false;
   dock.hidden = !playing;
-  const top = deck.getBoundingClientRect().top;
-  const h = Math.round((playing ? dock : deck).getBoundingClientRect().bottom - top);
+  dock.classList.remove("maponly");
+  // the dock's own top margin stays with the dock, so it is not the map's to take
+  // the map takes exactly the room the buttons leave (the controls shrink by the deck's own height)
+  const h = Math.round(deck.getBoundingClientRect().height);
   if (showMap && h > 0) {
     mapShown = true;
     deck.hidden = true;
-    dock.hidden = true;
+    dock.classList.add("maponly");
     nav.hidden = false;
     nav.style.height = `${h}px`;
     mapFit = h;
+    // the joystick fits the strip too
+    const knob = `${Math.min(112, h - 12)}px`;
+    $("stick").style.width = knob; $("stick").style.height = knob;
   }
-  $("hereLabel").textContent = tr("地圖");
+  $("hereLabel").textContent = mapShown ? tr("按鈕") : tr("地圖");
   mapEl.hidden = !mapOn;
   $("stick").hidden = !stick;
   $("navbar").classList.toggle("left", stickSide === "left");

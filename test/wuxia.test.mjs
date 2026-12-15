@@ -3210,3 +3210,56 @@ test("generation 39: 靈石 — only a 修士 digs the vein; drawn for 真元; t
   m.cultivator = false;
   assert.equal(g.apply({ type: "use", player: "p", item: "lingshi" }).ok, false);
 });
+
+test("generation 40: 伯牙's 知音 and 摔琴; 秋先's garden kept or wrecked (opposed); out of the 萬鏡樓 by the true name (修士)", () => {
+  const g = new Game("zhiyin", 40);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const toRoom = (r) => { const s = g.world.places.findRoom(r); p.x = s.x; p.y = s.y; };
+  for (const r of ["hy_boat", "hy_grave", "gy_garden", "gy_zhang", "wj_mirror", "wj_tower", "wj_xukong"]) assert.ok(g.world.places.findRoom(r), r);
+  // 高山流水
+  to("boya"); g.apply({ type: "ask", player: "p", target: "俞伯牙", topic: "知音" });
+  assert.equal(cur(m).id, "hy-zhiyin");
+  while (clockAt(g.time).night) g.time++;
+  g.apply({ type: "say", player: "p", text: "高山流水" });
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, false, "by day there is no tune");
+  while (!clockAt(g.time).night) g.time++;
+  g.apply({ type: "say", player: "p", text: "峨峨兮若泰山" });
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, false, "the mountain alone is half the tune");
+  g.apply({ type: "say", player: "p", text: "巍巍乎高山，湯湯乎流水" });
+  const money = m.money;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.ok(m.money > money);
+  // 摔琴
+  g.apply({ type: "ask", player: "p", target: "俞伯牙", topic: "子期" });
+  assert.equal(cur(m).id, "hy-shuaiqin");
+  toRoom("hy_grave"); g.apply({ type: "tick", player: "p" });
+  to("boya"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(p.inventory.duanxian, 1);
+  // 灌園: take both sides, wreck the garden, the other side closes
+  to("qiuxian"); g.apply({ type: "ask", player: "p", target: "秋先", topic: "張委" });
+  to("zhangwei"); g.apply({ type: "ask", player: "p", target: "張委", topic: "花園" });
+  assert.equal(actives(m), 2);
+  toRoom("gy_garden"); g.apply({ type: "say", player: "p", text: "把花都踩爛" });
+  to("zhangwei"); const v = m.virtue ?? 0;
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.ok((m.virtue ?? 0) < v);
+  assert.ok(m.quests.failed?.includes("gy-huhua"));
+  // 萬鏡樓: only a 修士; the reflection lets you out, the true name wakes you
+  to("xukong");
+  g.apply({ type: "ask", player: "p", target: "虛空主人", topic: "萬鏡樓" });
+  assert.ok(!(m.quests.list ?? []).some((a) => a.id === "wj-chumeng"), "not for a mortal");
+  m.cultivator = true; m.realm = 0;
+  g.apply({ type: "ask", player: "p", target: "虛空主人", topic: "萬鏡樓" });
+  assert.equal(cur(m).id, "wj-chumeng");
+  to("saojing"); assert.equal(g.apply({ type: "ferry", player: "p", target: "掃鏡童子" }).ok, true);
+  assert.equal(g.world.places.findRoom("wj_mirror").x, p.x);
+  g.apply({ type: "say", player: "p", text: "鯖魚" });
+  assert.equal(g.world.places.findRoom("wj_mirror").y, p.y, "the fish's name keeps you in");
+  g.apply({ type: "say", player: "p", text: "情" });
+  const tower = g.world.places.findRoom("wj_tower");
+  assert.ok(p.x === tower.x && p.y === tower.y, "awake in the tower");
+  to("xukong"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(p.inventory.qushanduo, 1);
+});

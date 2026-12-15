@@ -1787,3 +1787,83 @@ PLACES.push({
     lk_bank: { name: "兌換舖", desc: "一間兌換舖，櫃上擺著一桿秤和一盤靈石，凡人修士都來這裡兌換。" },
   },
 });
+
+// ---------- world generation 40: 漢陽江口 (《警世通言·俞伯牙摔琴謝知音》) ----------
+PLACES.push({
+  id: "hanyangjiang", name: "漢陽江口", kind: "scene", since: 40,
+  origin: { x: -150, y: 60 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 30, maxDist: 76 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "~~~~~",
+    "~~B~~",
+    "ss:sG",
+    "..:.V",
+    "..:..",
+  ],
+  legend: {
+    "~": { tile: "water", room: "hy_river" }, B: { tile: "pier", room: "hy_boat" }, s: { tile: "sand", room: "hy_shore" },
+    ":": { tile: "road", room: "hy_path" }, G: { tile: "stone", room: "hy_grave" }, V: { tile: "hut", room: "hy_village" },
+    ".": { tile: "grass", room: "hy_hill" },
+  },
+  rooms: {
+    hy_river: { name: "漢陽江", desc: "江水浩浩蕩蕩，往東流去。" },
+    hy_boat: { name: "官船", desc: "一條晉國的大官船，泊在山崖之下。船頭擺著一張几案，案上一具瑤琴，琴尾有焦痕。" },
+    hy_shore: { name: "江邊", desc: "江邊的沙灘，崖下一片蘆葦，夜裡江風吹得颯颯作響。" },
+    hy_path: { name: "江口小路", desc: "從江口通往馬安山的一條小路，常有樵夫挑柴走過。" },
+    hy_grave: { name: "江邊新墳", desc: "江邊一座新墳，墳前立著一塊小石碑，對著江面。" },
+    hy_village: { name: "集賢村", desc: "馬安山下的一個小村子，十來戶人家，多半靠打柴過活。村口一間茅屋，住著一位老人。" },
+    hy_hill: { name: "馬安山", desc: "江邊的一座小山，山上樹木蔥蘢，樵徑縱橫。" },
+  },
+});
+
+// ---------- world generation 40: 灌園 (《醒世恆言·灌園叟晚逢仙女》) ----------
+PLACES.push({
+  id: "guanyuansou", name: "長樂村花園", kind: "scene", since: 40,
+  origin: { x: 60, y: 150 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 30, maxDist: 76 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "FFFhZ",
+    "FFHh:",
+    "FF:::",
+    "..:..",
+    "..:..",
+  ],
+  legend: {
+    F: { tile: "grass", room: "gy_garden" }, H: { tile: "hut", room: "gy_hut" }, h: { tile: "house", room: "gy_wall" },
+    Z: { tile: "hall", room: "gy_zhang" }, ":": { tile: "road", room: "gy_road" }, ".": { tile: "grass", room: "gy_field" },
+  },
+  rooms: {
+    gy_garden: { name: "秋家花園", desc: "一座不大的花園，四時花卉開得錦簇一般：牡丹、芍藥、海棠、木香，一層一層，香氣撲鼻。籬邊插著竹竿，掛著一面小鑼，是用來嚇鳥的。" },
+    gy_hut: { name: "茅屋", desc: "秋老兒的三間茅屋，屋裡除了鋤頭水桶，便是一張舊竹床。" },
+    gy_wall: { name: "院牆", desc: "張家莊的院牆，又高又厚。" },
+    gy_zhang: { name: "張家莊", desc: "城裡宦家子弟張委的莊院，門前拴著幾匹馬，院裡傳出喝酒划拳的聲音。" },
+    gy_road: { name: "村路", desc: "長樂村的村路，一邊是秋家的花園，一邊是張家莊的院牆。" },
+    gy_field: { name: "長樂村", desc: "平江府東門外的長樂村，田畝之間，桑麻遍野。" },
+  },
+});
+
+// ---------- world generation 40: 萬鏡樓 (董說《西遊補》: 青青世界, 鯖魚之夢) ----------
+PLACES.push({
+  id: "wanjinglou", name: "青青世界", kind: "scene", since: 40,
+  origin: { x: -60, y: -160 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 36, maxDist: 80 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "GGG..",
+    "GMGW.",
+    "GGG:X",
+    "..::.",
+    "..:..",
+  ],
+  legend: {
+    G: { tile: "glass", room: "wj_glass" }, M: { tile: "floor", room: "wj_mirror" }, W: { tile: "hall", room: "wj_tower" },
+    X: { tile: "temple", room: "wj_xukong" }, ":": { tile: "road", room: "wj_road" }, ".": { tile: "grass", room: "wj_field" },
+  },
+  rooms: {
+    wj_glass: { name: "鏡壁", desc: "一面接一面的鏡子，照得四下裡都是你自己。" },
+    wj_mirror: { name: "鏡中", desc: "你站在一面鏡子裡頭。四面八方又都是鏡子，每面鏡子裡各是一個世界：有的照見古人，有的照見未來，有的照見你自己小時候。看得久了，竟分不清哪一個是真的你。" },
+    wj_tower: { name: "萬鏡樓", desc: "一座高樓，四壁團團嵌著百萬面鏡子，大的有一丈，小的只有銅錢大，每一面都在發光。" },
+    wj_xukong: { name: "虛空殿", desc: "一間空空的小殿，殿中什麼也沒有，只有一個人坐在蒲團上，似睡非睡。" },
+    wj_road: { name: "青青世界", desc: "一座牌樓上寫著「青青世界」四個大字。牌樓後的路兩邊，花是青的，樹是青的，連天也是青的。" },
+    wj_field: { name: "青青原野", desc: "一片青色的原野，靜得聽不到一點聲音，像在夢裡一樣。" },
+  },
+});

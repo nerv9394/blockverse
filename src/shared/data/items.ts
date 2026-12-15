@@ -169,4 +169,8 @@ export const ITEMS: ItemDef[] = [
   // 靈石 (world generation 39): money among 修士, and 真元 for whoever can draw it
   { id: "lingshi", name: "下品靈石", places: null, price: 1000, spirit: 40 },
   { id: "zhongpinlingshi", name: "中品靈石", places: null, price: 100000, spirit: 4000 },
+  // world generation 40
+  { id: "duanxian", name: "斷弦", places: null, price: 0 },
+  { id: "huaguo", name: "園中鮮果", places: null, price: 30, food: { qi: 60, jing: 20, meal: "full" } },
+  { id: "qushanduo", name: "驅山鐸", places: null, price: 0, charm: { neili: 90, stun: 3, keep: true } },
 ];

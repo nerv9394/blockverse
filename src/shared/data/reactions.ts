@@ -182,4 +182,9 @@ export const REACTIONS: ReactionDef[] = [
   // 〈杜子春〉: illusions come to whoever sits by the furnace
   { id: "dan-huanjing", npc: "zsdaoshi", on: "idle", chance: 0.25, cooldown: 3,
     lines: ["一位尊神帶著千乘萬騎衝進堂來，厲聲喝問：「你是何人？敢不避大將軍！」", "一隻猛虎和一條毒蛇張牙舞爪，爭著撲向你。", "大雨滂澍，雷電晦暝，火輪走其左右，電光掣其前後。", "夜叉押著一個婦人進來，那婦人哭道：「誠為陋拙，有辱君子……只求你說一句話！」", "牛頭獄卒把你拖到鑊湯之前，獄吏喝道：「說！」"] },
+  // 漢陽江口: 伯牙's tune at night says without words what is in his heart
+  { id: "boya-qin", npc: "boya", on: "idle", night: true, chance: 0.2, cooldown: 6,
+    lines: ["俞伯牙焚香撫琴，琴聲忽然峻拔起來，一聲高過一聲，好像一步一步攀上了千仞的峭壁。", "俞伯牙換了一調，琴聲浩浩蕩蕩，一瀉千里，好像江水從腳下奔騰而過。", "俞伯牙彈到一半，忽然「崩」的一聲斷了一根弦，他皺眉道：「莫非附近有人偷聽？」換了弦又彈起來。"] },
+  { id: "huashen-garden", npc: "huashen", on: "enter", once: true,
+    lines: ["月光下，一個素衣女子站在花叢裡，向著滿地殘花輕輕一吹。那些花瓣竟像蝴蝶一樣飛起來，一片片回到了枝頭上。"] },
 ];

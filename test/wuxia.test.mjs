@@ -3327,3 +3327,49 @@ test("generation 41: 王子喬's word to 緱氏 and the crane at night; 博望 b
   to("zldaoshi"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.equal(p.inventory.xiangli, 6);
 });
+
+test("generation 42: 南柯 — only drunk on the 東廡 does the dream come; 征方臘 against 守幫源洞 (opposed sieges)", () => {
+  const g = new Game("nanke", 42);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const toRoom = (r) => { const s = g.world.places.findRoom(r); p.x = s.x; p.y = s.y; };
+  to("chunyufen"); g.apply({ type: "ask", player: "p", target: "淳于棼", topic: "槐安國" });
+  assert.equal(cur(m).id, "nk-nanke");
+  m.money = 1_000;
+  assert.equal(g.apply({ type: "buy", player: "p", item: "shaojiu" }).ok, true);
+  toRoom("nk_porch");
+  g.apply({ type: "say", player: "p", text: "睡一覺" });
+  assert.equal(cur(m).progress ?? 0, 0, "sober, it is only a nap");
+  g.apply({ type: "eat", player: "p", item: "shaojiu" });
+  assert.ok(m.conditions?.drunk);
+  g.apply({ type: "emote", player: "p", text: "倒頭便睡" });
+  assert.equal(cur(m).progress, 1);
+  to("chunyufen"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  // 征方臘 with 梁山's men
+  m.quests.done["song-toumingzhuang"] = 1; m.quests.done["zj-dazhuang"] = 1; m.quests.done["ls-gaoqiu"] = 1;
+  to("songjiang"); g.apply({ type: "ask", player: "p", target: "宋江", topic: "方臘" });
+  to("fangla"); g.apply({ type: "ask", player: "p", target: "方臘", topic: "守洞" });
+  assert.equal(actives(m), 2);
+  m.money = 1_000_000;
+  to("songjiang"); assert.equal(g.apply({ type: "recruit", player: "p", target: "宋江" }).ok, true);
+  m.skills.bingfa = { lv: 30, pts: 0 }; p.inventory.liangcao = 30;
+  toRoom("fl_gate");
+  assert.equal(g.apply({ type: "siege", player: "p" }).ok, true);
+  for (let i = 0; i < 120 && m.battle; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal((m.quests.list ?? []).find((a) => a.id === "fl-zhengfang")?.progress, 1, "the cave falls");
+  to("songjiang"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.ok(m.quests.failed?.includes("fl-shoudong"));
+  // 方臘's side holds three waves
+  const g2 = new Game("fangla", 42);
+  const q = hero(g2); const n = q.martial;
+  const f = g2.npcs.get("fangla"); q.x = f.x; q.y = f.y;
+  g2.apply({ type: "ask", player: "p", target: "方臘", topic: "守洞" });
+  n.money = 1_000_000;
+  assert.equal(g2.apply({ type: "recruit", player: "p", target: "方臘" }).ok, true);
+  n.skills.bingfa = { lv: 30, pts: 0 }; q.inventory.liangcao = 30;
+  const gate = g2.world.places.findRoom("fl_gate"); q.x = gate.x; q.y = gate.y;
+  assert.equal(g2.apply({ type: "siege", player: "p" }).ok, true);
+  for (let i = 0; i < 200 && n.battle; i++) g2.apply({ type: "tick", player: "p" });
+  assert.equal(cur(n).progress, 1, "held");
+});

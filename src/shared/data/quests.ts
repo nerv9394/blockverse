@@ -1374,4 +1374,32 @@ export const QUESTS: QuestDef[] = [
     goal: { bring: { item: "xiangli", count: 1 } },
     reward: { exp: 600, pot: 300, virtue: 5, item: { id: "xiangli", count: 6 } },
   },
+  // ---------- 淳于棼宅 (world generation 42, 〈南柯太守傳〉) ----------
+  {
+    id: "nk-nanke", name: "南柯一夢", giver: "chunyufen", askTopic: "槐|槐安國|夢|南柯",
+    intro: "淳于棼哈哈大笑：「好！先喝個痛快！」",
+    done: "淳于棼聽完你的夢，拉著你走到古槐下，叫人掘開樹根：只見一個大穴，土城小樓，群蟻隱聚其中，兩隻大蟻，素翼朱首，便是槐安國王和王后。南枝上又有一穴，便是南柯郡。淳于棼長嘆一聲：「感南柯之浮虛，悟人世之倏忽……」從此他棄絕酒色，棲心道門。",
+    goal: { secret: { room: "nk_porch", condition: "drunk", words: ["睡", "躺", "眠", "夢"], hint: "照淳于棼當日的樣子，再做一回他的夢",
+      text: "你醉醺醺地倒在竹榻上，迷迷糊糊之間，兩個紫衣使者來請：「槐安國王遣小臣致命奉邀。」你上了一輛青油小車，往古槐穴中駛去……你做了駙馬，出守南柯郡二十年，風化廣被，百姓歌謠；後來檀蘿國來伐，兵敗；公主病逝，國人疑懼，你被送了回來。一睜眼，斜日未隱於西垣，餘樽尚湛於東牖。" } },
+    reward: { exp: 1_500, pot: 800 },
+  },
+  // ---------- 幫源洞 (world generation 42): 宋江 takes 方臘, or 方臘 holds the cave ----------
+  {
+    id: "fl-zhengfang", name: "征方臘", giver: "songjiang", mortal: true, needs: "ls-gaoqiu", askTopic: "方臘|征方臘|招安",
+    intro: "宋江道：「朝廷招安了我們，命我們去征方臘。兄弟，帶上人馬，打進幫源洞！」",
+    done: "宋江聽說方臘被擒，卻沒有笑。他把出征時的花名冊攤開，一個個名字劃去：「一百單八人，去時何其多，回時何其少……」他把一箱賞銀交給你，轉身望著南方，久久不語。",
+    goal: { siege: { room: "fl_gate", name: "幫源洞", men: 500, wall: 0.6, moveTo: "fl_hall", hint: "帶兵到睦州清溪，攻破幫源洞",
+      text: "洞口的拒馬被推倒了，梁山人馬一擁而入。方臘逃進深山，被一個胖大和尚一禪杖打翻在地，活捉了去。" } },
+    reward: { exp: 5_000, pot: 2_000, money: 30_000 },
+    against: ["fl-shoudong"],
+  },
+  {
+    id: "fl-shoudong", name: "守幫源洞", giver: "fangla", mortal: true, askTopic: "官軍|宋江|守洞",
+    intro: "方臘道：「宋江一連攻打三陣，你守住了，朕的江山就保住了！」",
+    done: "方臘大喜，脫下身上的龍袍要賜給你，想了想又穿了回去，改賞了一箱金子：「大將軍！朕的大將軍！」",
+    goal: { siege: { room: "fl_gate", name: "幫源洞", men: 250, wall: 1.5, hold: true, waves: 3, hint: "帶兵守住幫源洞口，擋住梁山人馬三波進攻",
+      text: "第三陣梁山人馬也退了，洞前山路上丟滿了旗號。遠遠聽得宋江鳴金收兵，嘆息之聲隨風傳來。" } },
+    reward: { exp: 4_000, pot: 1_500, money: 25_000, virtue: -10 },
+    against: ["fl-zhengfang"],
+  },
 ];

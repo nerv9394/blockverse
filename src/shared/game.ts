@@ -1380,6 +1380,7 @@ export class Game {
       if (c.noArmy && m.army?.men) return false;
       if (c.guise && !m.guise) return false;
       if (c.clean && m.taint) return false;
+      if (c.condition && !m.conditions?.[c.condition]) return false;
       // a word "A+B" needs every part said (in one line)
       if (c.words && !(words && c.words.some((w) => w.split("+").every((part) => words.includes(part))))) return false;
       return true;

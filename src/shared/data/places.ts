@@ -1947,3 +1947,57 @@ PLACES.push({
     zl_field: { name: "鄉野", desc: "市集外的田野。" },
   },
 });
+
+// ---------- world generation 42: 淳于棼宅 (李公佐〈南柯太守傳〉) ----------
+PLACES.push({
+  id: "nanke", name: "淳于棼宅", kind: "scene", since: 42,
+  origin: { x: 170, y: 40 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 30, maxDist: 78 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "hhHhh",
+    "hP:Kh",
+    "..:..",
+    "..:..",
+    "..:..",
+  ],
+  legend: {
+    h: { tile: "house", room: "nk_wall" }, H: { tile: "hall", room: "nk_hall" }, P: { tile: "floor", room: "nk_porch" },
+    K: { tile: "grass", room: "nk_huai" }, ":": { tile: "lane", room: "nk_yard" }, ".": { tile: "grass", room: "nk_field" },
+  },
+  rooms: {
+    nk_wall: { name: "院牆", desc: "淳于家的院牆，牆頭爬滿了青苔。" },
+    nk_hall: { name: "正堂", desc: "淳于棼家的正堂，酒罈子東倒西歪，桌上還擺著昨夜的殘杯。" },
+    nk_porch: { name: "東廡", desc: "堂東的廊廡，廊下放著一張竹榻，涼風習習，正好睡覺。" },
+    nk_huai: { name: "古槐", desc: "宅南一株大古槐，枝幹修長，濃陰數畝。樹根底下有一個小穴，螞蟻進進出出，排得整整齊齊，像一隊隊兵馬。" },
+    nk_yard: { name: "院子", desc: "淳于家的院子，從這裡望得見宅南那株古槐。" },
+    nk_field: { name: "廣陵郊外", desc: "廣陵郡東十里的郊野。" },
+  },
+});
+
+// ---------- world generation 42: 幫源洞 (《水滸傳》 征方臘) ----------
+PLACES.push({
+  id: "banyuandong", name: "幫源洞", kind: "scene", since: 42,
+  origin: { x: -170, y: 20 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 36, maxDist: 80 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "hhFhh",
+    "hhDhh",
+    "..:..",
+    "T.:.S",
+    "..:..",
+  ],
+  legend: {
+    h: { tile: "citywall", room: "fl_cliff" }, F: { tile: "hall", room: "fl_hall" }, D: { tile: "cave", room: "fl_gate" },
+    ":": { tile: "road", room: "fl_road" }, T: { tile: "temple", room: "fl_temple" }, S: { tile: "hut", room: "fl_camp" },
+    ".": { tile: "grass", room: "fl_field" },
+  },
+  rooms: {
+    fl_cliff: { name: "清溪山崖", desc: "幫源洞外的山崖，壁立千仞，只有一條路通進洞去。" },
+    fl_hall: { name: "幫源洞金殿", desc: "方臘在洞中修的宮殿，金碧輝煌，殿上一張龍椅，兩旁站著他封的文武百官。" },
+    fl_gate: { name: "幫源洞口", desc: "睦州清溪縣的幫源洞口，洞口窄狹，一夫當關，萬夫莫開。洞前堆著鹿角拒馬。" },
+    fl_road: { name: "清溪道", desc: "通往幫源洞的山道，路邊盡是燒焦的旗號和斷槍。" },
+    fl_temple: { name: "六和寺", desc: "錢塘江邊的六和寺，寺前江面空闊。到了八月十五，潮水從海上湧來，聲如雷震。" },
+    fl_camp: { name: "宋軍大營", desc: "宋江征方臘的大營，營中掛著一面「替天行道」的舊旗，旗角已經破了。" },
+    fl_field: { name: "清溪郊野", desc: "睦州清溪一帶的山野。" },
+  },
+});

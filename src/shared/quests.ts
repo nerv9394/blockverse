@@ -6,7 +6,7 @@ import { t as tr } from "./i18n.js";
 export interface SecretAlt {
   room?: string; text?: string; night?: boolean; wear?: string; wield?: string; carry?: string; words?: string[];
   shichen?: number[]; weather?: string[]; moveTo?: string; minSkill?: { id: string; level: number }; noArmy?: boolean;
-  guise?: boolean; clean?: boolean;
+  guise?: boolean; clean?: boolean; condition?: string;
 }
 
 export interface QuestDef extends Rec {
@@ -38,6 +38,8 @@ export interface QuestDef extends Rec {
       guise?: boolean;
       /** Only with clean hands: no 貪名 (`Martial.taint`) at all (「歸宜潔持，否則不驗」). */
       clean?: boolean;
+      /** Only while under this condition (C.conditions id: drunk under the 古槐 for 南柯). */
+      condition?: string;
       /** Other ways to the same end (one way is the story's; another may be a thing, a skill or a trick of your own): each
        *  holds its own conditions (no `waits`); `room` defaults to the main one, `text` and `moveTo` too. */
       alt?: SecretAlt[] } }

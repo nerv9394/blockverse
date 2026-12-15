@@ -170,7 +170,10 @@ function updateStatus(): void {
   if (!m) return;
   setBar("barJing", m.jing.cur, m.jing.max);
   setBar("barQi", m.qi.cur, m.qi.max);
-  setBar("barShen", m.shen.cur, m.shen.max);
+  // 吐納 fills 神 past its maximum too, up to twice it, before the maximum grows: the bar spans that, marked at the maximum
+  // (owner 2026-12-15: "精神用了又回到56 / 好像沒更新": a bar full at the maximum never showed the 吐納)
+  setBar("barShen", m.shen.cur, m.shen.max, m.shen.max * 2);
+  { const r = m.shen.max ? m.shen.cur / m.shen.max : 0; $("barShen").className = r < 0.3 ? "low" : r < 0.6 ? "mid" : ""; }
   // 打坐 fills 內力 up to twice its maximum: the bar spans that, with a mark at the maximum, so every sitting shows
   setBar("barNeili", m.neili, m.maxNeili, m.maxNeili * 2);
   $("barNeili").className = "";

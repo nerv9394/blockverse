@@ -47,7 +47,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .stat b.mid { background: var(--gold); }
 .stat b.low { background: var(--accent); }
 .stat.neili b, .stat.neili b.mid, .stat.neili b.low { background: #5f8fd6; }
-.stat.neili i::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(255,255,255,.45); z-index: 1; }
+.stat.neili i::before, .stat.deep i::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(255,255,255,.45); z-index: 1; }
 .chip {
   min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line);
   background: var(--panel); white-space: nowrap;

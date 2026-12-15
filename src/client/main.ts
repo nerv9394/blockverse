@@ -1705,17 +1705,18 @@ function layoutNav(): void {
   const p = game?.players.get(ME);
   // a fight needs its buttons: the map steps aside until it is over
   const showMap = panel === "map" && !!p?.character && !p.martial?.fight;
+  // the map lies over the text and the buttons stay put, so nothing below moves when it comes or goes (owner 2026-12-15:
+  // swapping made the text jump)
   $("navbar").hidden = !showMap;
   $("navbar").classList.add("overlay");
-  document.querySelector<HTMLElement>(".deck")!.hidden = showMap;
-  $("mapBtn").textContent = showMap ? tr("按鈕") : tr("地圖");
-  $("hereLabel").textContent = showMap ? tr("按鈕") : tr("地圖");
+  $("mapBtn").textContent = tr("地圖");
+  $("hereLabel").textContent = showMap ? tr("收地圖") : tr("地圖");
   mapEl.hidden = !mapOn;
   $("stick").hidden = !stick;
   $("navbar").classList.toggle("left", stickSide === "left");
   $("navbar").classList.toggle("empty", !mapOn && !stick);
   $("pad").hidden = mapOn || stick;
-  $("mapBtn").setAttribute("aria-pressed", String(mapOn));
+  $("mapBtn").setAttribute("aria-pressed", String(showMap));
   $("stickBtn").textContent = tr(STICK_LABEL[stickSide]);
   drawMap();
 }

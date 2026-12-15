@@ -196,3 +196,5 @@ body.typing-off .minimap { grid-auto-rows: 30px; }
 .join { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
 .join input { font-size: 16px; padding: 10px; border-radius: 8px; border: 1px solid #555; background: #1b1b1b; color: inherit; }
 .deck[hidden] { display: none; }
+.sheet-sub { font-size: 14px; color: var(--muted); margin: 14px 0 6px; font-weight: normal; }
+.list .row .chip.grow { text-align: left; }

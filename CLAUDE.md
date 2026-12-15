@@ -224,8 +224,9 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
    seconds later (`lostHost`, staggered by roster place). `join` to a room nobody hosts opens it from your copy; a host
    whose code was taken while away (`hostRoom` `onTaken`) joins instead. Branches played apart: `hello.mine` carries the
    member's own character from its copy with `Player.last` (game time of its last own action); if newer, the host applies
-   the host-only `restore` action (that character only). World changes of the losing branch are not merged. UI: 更多 →
-   朋友… (開房, 加入…, 進入房 <code> for rooms kept, 忘記房間…; in a room: 房號密碼, 誰在, 離開房間).
+   the host-only `restore` action (that character only). World changes of the losing branch are not merged. UI (owner 2026-12-15: 朋友 was confusing): 更多 → 多人遊戲… — 開房間 / 開房間（自訂密碼）… (on the room server), 加入房間… (the form;
+   either kind), 回到房間 <code> for rooms kept, and 手機直連（不經伺服器）… for phone-hosted rooms (用手機開房, their 回到房間, 忘記房間…);
+   in a room: 房號密碼, 誰在, 離開房間.
    Room server (owner 2026-12-15, Cloudflare free plan): `server/worker.js` (plain JS, imports `dist/shared`), one
    SQLite-backed Durable Object `Room` per code (`/room/<code>`, WebSocket): the same `HostSession` with a hidden host
    player `room-server` (moved far off) whose heartbeats move time only while someone is connected; `meta` {pass, seed,
@@ -234,7 +235,7 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
    (connected to this repo: `npm run build`, then `npx wrangler deploy` reading the root `wrangler.toml`, which also serves
    dist/ as static assets) at https://blockverse.luxchord.workers.dev; `.github/workflows/server.yml` is a spare way (secrets). Client:
    `online new [密碼]`, `online <code> <密碼>`, `online server <網址>` (`blockverse.server`, else `ROOM_SERVER_DEFAULT` in
-   net.ts); 線上房 chips in 朋友… once a server is known; `join` serves both kinds (a code kept as online goes to the server, an unknown code is tried there); rooms are joined and opened by buttons (owner 2026-12-15: a `#joinSheet` form with 房號 and 密碼 fields, `openJoin`); a lost link just reconnects; a guest idle `ONLINE_IDLE_MS` (5 min, not fighting, sitting or in a battle) is let go (`idleOut`) so the server can sleep (Durable Objects bill wall time while a socket is open), and the next tap or command (`run` / `act`) rejoins; characters come in new or by 帶入. Map: other players are the first
+   net.ts); the server's rooms come first in 多人遊戲… once a server is known; `join` serves both kinds (a code kept as online goes to the server, an unknown code is tried there); rooms are joined and opened by buttons (owner 2026-12-15: a `#joinSheet` form with 房號 and 密碼 fields, `openJoin`); a lost link just reconnects; a guest idle `ONLINE_IDLE_MS` (5 min, not fighting, sitting or in a battle) is let go (`idleOut`) so the server can sleep (Durable Objects bill wall time while a socket is open), and the next tap or command (`run` / `act`) rejoins; characters come in new or by 帶入. Map: other players are the first
    character of their name on their own colour (`playerColor`), with a key; NPCs and beasts are marked by their first character, except on a tile with a sign (a CJK glyph: shops,
    halls), which keeps it and shows a small dot. Later: optional always-on server
    reusing `shared/` and `HostSession`, with accounts.

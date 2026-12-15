@@ -1190,7 +1190,7 @@ function moreChips(): void {
     { label: tr("任務"), onTap: () => { run("quest"); questChips(); } },
     ...(nextGuide() ? [cmd(tr("指引"), "guide")] : []),
     { label: tr("建造…"), onTap: buildChips },
-    { label: tr("朋友…"), onTap: friendChips },
+    { label: tr("多人遊戲…"), onTap: friendChips },
     cmd(tr("說明"), "help"),
     ...(m.army ? [cmd(tr("兵馬"), "hp")] : []),
     typingOn ? { label: tr("⌨ 收起打字"), cls: "kb", onTap: () => { setTyping(false); moreChips(); } } : { label: tr("⌨ 打字"), cls: "kb", onTap: () => setTyping(true) },
@@ -1203,9 +1203,9 @@ let joinKind: "join" | "host" | "online" = "join";
 function openJoin(kind: "join" | "host" | "online"): void {
   joinKind = kind;
   const join = kind === "join";
-  $("joinLabel").textContent = join ? tr("加入房間") : kind === "online" ? tr("開線上房") : tr("開房");
+  $("joinLabel").textContent = join ? tr("加入房間") : kind === "online" ? tr("開房間") : tr("用手機開房");
   $("joinCode").hidden = !join;
-  $("joinHint").textContent = join ? tr("朋友開的房或線上房都可以。") : tr("自己定一個密碼，朋友要用它才進得來。");
+  $("joinHint").textContent = join ? tr("填上朋友給你的房號和密碼。") : tr("自己定一個密碼，朋友要用它才進得來。");
   $("joinGo").textContent = join ? tr("加入") : tr("開房");
   ($("joinPass") as HTMLInputElement).value = "";
   ($("joinCode") as HTMLInputElement).value = "";
@@ -1225,28 +1225,40 @@ $("joinForm").addEventListener("submit", (e) => {
   else run(`${joinKind === "online" ? "online new" : "host"}${pass ? ` ${pass}` : ""}`);
 });
 
-/** 朋友…: open a room, join one, or go back into one you have been in (each member keeps a copy). */
+/** 多人遊戲…: open a room, join one, or go back into one you have been in (each member keeps a copy). */
 function friendChips(): void {
-  const rooms = listRooms().slice(0, 8);
-  const chips: Chip[] = mode === "local"
-    ? [
-      { label: tr("開房"), cls: "primary", onTap: () => run("host") },
-      { label: tr("開房（自訂密碼）…"), onTap: () => openJoin("host") },
-      { label: tr("加入…"), cls: "primary", onTap: () => openJoin("join") },
-      ...rooms.map((r) => ({ label: tr("進入房 {0}", r.code), onTap: () => run(`join ${r.code}`) })),
-      ...(roomServer() ? [
-        { label: tr("開線上房"), cls: "primary", onTap: () => run("online new") },
-        { label: tr("開線上房（自訂密碼）…"), onTap: () => openJoin("online") },
-        ...onlineRooms().slice(0, 6).map((r) => ({ label: tr("線上房 {0}", r.code), onTap: () => run(`online ${r.code}`) })),
-      ] : []),
-    ]
-    : [
-      { label: tr("房號密碼"), onTap: () => out(tr("房號：{0}　密碼：{1}\n朋友打 {2} {0} {1} 加入。", roomCode, roomPass, online ? "online" : "join"), "box") },
+  if (mode !== "local") {
+    setChips([
+      { label: tr("房號密碼"), cls: "primary", onTap: () => out(tr("房號：{0}　密碼：{1}\n朋友在「多人遊戲 → 加入房間」填上就能進來。", roomCode, roomPass), "box") },
       cmd(tr("誰在"), "who"),
       { label: tr("離開房間"), onTap: () => run("leave") },
-    ];
-  if (mode === "local" && rooms.length) chips.push({ label: tr("忘記房間…"), onTap: forgetRoomChips });
-  setChips([...chips, back]);
+      back,
+    ]);
+    return;
+  }
+  // the room server first (always on); rooms that phones host themselves are tucked under 手機直連…
+  const server = !!roomServer();
+  setChips([
+    ...(server ? [
+      { label: tr("開房間"), cls: "primary", onTap: () => run("online new") },
+      { label: tr("開房間（自訂密碼）…"), onTap: () => openJoin("online") },
+    ] : []),
+    { label: tr("加入房間…"), cls: "primary", onTap: () => openJoin("join") },
+    ...onlineRooms().slice(0, 6).map((r) => ({ label: tr("回到房間 {0}", r.code), onTap: () => run(`online ${r.code}`) })),
+    { label: server ? tr("手機直連（不經伺服器）…") : tr("開房…"), onTap: directChips },
+    back,
+  ]);
+}
+/** Rooms hosted on a player's own phone (no server): open one, or go back into one kept. */
+function directChips(): void {
+  const rooms = listRooms().slice(0, 8);
+  setChips([
+    { label: tr("用手機開房"), cls: "primary", onTap: () => run("host") },
+    { label: tr("用手機開房（自訂密碼）…"), onTap: () => openJoin("host") },
+    ...rooms.map((r) => ({ label: tr("回到房間 {0}", r.code), onTap: () => run(`join ${r.code}`) })),
+    ...(rooms.length ? [{ label: tr("忘記房間…"), onTap: forgetRoomChips }] : []),
+    { label: tr("返回"), cls: "back", onTap: friendChips },
+  ]);
 }
 function forgetRoomChips(): void {
   setChips([
@@ -1935,7 +1947,7 @@ function joinOnline(code: string, pass: string, create: { pass: string; seed: st
     ME = uid;
     keepOnlineRoom(code, pass);
     session = new GuestSession(link, uid, name, onEvent, pass);
-    if (create) out(tr("線上房開好了。\n房號：{0}　密碼：{1}\n請朋友打 online {0} {1} 加入（或者在「更多 → 朋友…」裡）。房間開在伺服器上，大家都下線也不會停，下次照樣進得去。", code, pass), "good");
+    if (create) out(tr("房間開好了。\n房號：{0}　密碼：{1}\n把房號和密碼給朋友，他們在「更多 → 多人遊戲 → 加入房間」填上就能進來。大家都下線了房間也還在，下次在「多人遊戲」按「回到房間」就行。", code, pass), "good");
   }, (msg) => {
     stopNet = null;
     if (token !== rejoin) return;
@@ -1969,7 +1981,7 @@ function startHosting(pass?: string): void {
   const word = pass || newRoomCode().slice(0, 4);
   const g = Game.load(renameId(game.save(), LOCAL_ID, uid));
   openHost(code, word, g, uid);
-  out(tr("房間已經開好。\n房號：{0}　密碼：{1}\n請朋友打 join {0} {1} 加入（或者在「更多 → 朋友…」裡輸入）。", code, word), "good");
+  out(tr("房間已經開好（開在你的手機上）。\n房號：{0}　密碼：{1}\n朋友在「更多 → 多人遊戲 → 加入房間」填上就能進來。", code, word), "good");
   out(tr("房間的世界是從你現在的世界複製出來的，之後和你的單機世界分開。每個加入過的人都會存一份：你離線了，朋友照樣可以繼續玩；之後誰先上線，誰就重新開房，房號密碼不變。"), "sys");
   out(tr("手機要留意：切去其他 App 或鎖機，你的連線會斷，房間會自動交給下一位朋友。開房時螢幕會保持不關。"), "sys");
 }
@@ -2092,7 +2104,7 @@ function leaveRoom(): void {
     save(); // your copy of the room stays, so it can be opened again
     stopNetwork();
     mode = "local";
-    openWorld(localSeed, tr("你離開了房間，回到自己的世界。房間交給還在的朋友；之後可以在「更多 → 朋友…」再進去。"));
+    openWorld(localSeed, tr("你離開了房間，回到自己的世界。房間交給還在的朋友；之後可以在「更多 → 多人遊戲」再進去。"));
     return;
   }
   backHome(tr("已經離開房間。"));

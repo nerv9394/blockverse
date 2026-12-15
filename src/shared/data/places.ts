@@ -1867,3 +1867,83 @@ PLACES.push({
     wj_field: { name: "青青原野", desc: "一片青色的原野，靜得聽不到一點聲音，像在夢裡一樣。" },
   },
 });
+
+// ---------- world generation 41: 緱氏山 (《列仙傳·王子喬》) ----------
+PLACES.push({
+  id: "goushishan", name: "緱氏山", kind: "scene", since: 41,
+  origin: { x: 150, y: 120 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 32, maxDist: 78 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "..S..",
+    "..:..",
+    "K.:..",
+    "..:.V",
+    "..:..",
+  ],
+  legend: {
+    S: { tile: "stone", room: "gs_song" }, ":": { tile: "road", room: "gs_path" }, K: { tile: "stone", room: "gs_peak" },
+    V: { tile: "hut", room: "gs_village" }, ".": { tile: "grass", room: "gs_slope" },
+  },
+  rooms: {
+    gs_song: { name: "嵩高山", desc: "嵩高山上，雲氣繚繞，松風陣陣。夜深時，隱隱約約有笙聲從雲裡傳來，像鳳凰在叫。" },
+    gs_path: { name: "伊洛山道", desc: "伊水、洛水之間的一條山道，彎彎曲曲通上嵩高山。" },
+    gs_peak: { name: "緱氏山巔", desc: "緱氏山的山頭，四面望去，一片空曠，只有一塊大石，像是等人坐的。" },
+    gs_village: { name: "緱氏村", desc: "緱氏山下的小村，村口一間草堂，堂上供著一位王子的牌位，香火不斷。" },
+    gs_slope: { name: "山坡", desc: "長滿野草的山坡。" },
+  },
+});
+
+// ---------- world generation 41: 新野 and 博望坡 (《三國演義》 第三十九回 博望坡軍師初用兵) ----------
+PLACES.push({
+  id: "bowangpo", name: "博望坡", kind: "scene", since: 41,
+  origin: { x: -130, y: -110 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 34, maxDist: 80 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "hhYhhh.",
+    "hh:hhC.",
+    "hhGhh:.",
+    "..::::.",
+    "...:VVV",
+    "...:VVV",
+    "...:...",
+  ],
+  legend: {
+    h: { tile: "citywall", room: "xn_wall" }, Y: { tile: "hall", room: "xn_yamen" }, G: { tile: "gate", room: "xn_gate" },
+    C: { tile: "hall", room: "bw_camp" }, ":": { tile: "road", room: "bw_road" }, V: { tile: "grass", room: "bw_valley" },
+    ".": { tile: "grass", room: "bw_field" },
+  },
+  rooms: {
+    xn_wall: { name: "新野城牆", desc: "新野是個小縣，城牆不高，牆上的垛口有好幾處已經塌了。" },
+    xn_yamen: { name: "新野縣衙", desc: "劉皇叔暫駐的縣衙，堂上掛著一幅地圖，一位頭戴綸巾的年輕人正對著地圖出神。" },
+    xn_gate: { name: "新野城門", desc: "新野的城門，守門的兵卒不多，城門口的吊橋吱吱呀呀地響。" },
+    bw_camp: { name: "夏侯惇營", desc: "曹軍的大營，旌旗如林，一面大旗上寫著斗大一個「夏」字。" },
+    bw_road: { name: "官道", desc: "通往新野的官道，路邊豎著一塊石碑：博望坡。" },
+    bw_valley: { name: "博望坡", desc: "博望坡下，兩山夾著一條窄窄的山路。左邊是豫山，右邊是安林，路旁蘆葦乾枯，一點就著。" },
+    bw_field: { name: "博望郊野", desc: "博望一帶的郊野，四下裡一片枯黃。" },
+  },
+});
+
+// ---------- world generation 41: 鄉市 (《聊齋志異·種梨》) ----------
+PLACES.push({
+  id: "zhongli", name: "鄉市", kind: "scene", since: 41,
+  origin: { x: 40, y: -150 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 28, maxDist: 74 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "hhhhh",
+    "hM:Th",
+    "..:..",
+    "..:..",
+    "..:..",
+  ],
+  legend: {
+    h: { tile: "house", room: "zl_house" }, M: { tile: "store", room: "zl_stall" }, ":": { tile: "road", room: "zl_market" },
+    T: { tile: "teahouse", room: "zl_tea" }, ".": { tile: "grass", room: "zl_field" },
+  },
+  rooms: {
+    zl_house: { name: "市房", desc: "市集兩邊的鋪面。" },
+    zl_stall: { name: "梨車", desc: "一個鄉下人推著一車梨來市上賣，梨又甜又香，他把價錢喊得老高。" },
+    zl_market: { name: "鄉市", desc: "鄉間的市集，趕集的人摩肩接踵，吆喝聲此起彼落。" },
+    zl_tea: { name: "市口茶棚", desc: "市口的茶棚，趕集的人在這裡歇腳喝茶，看熱鬧。" },
+    zl_field: { name: "鄉野", desc: "市集外的田野。" },
+  },
+});

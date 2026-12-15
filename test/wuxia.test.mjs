@@ -3263,3 +3263,67 @@ test("generation 40: 伯牙's 知音 and 摔琴; 秋先's garden kept or wrecked
   to("xukong"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.equal(p.inventory.qushanduo, 1);
 });
+
+test("generation 41: 王子喬's word to 緱氏 and the crane at night; 博望 burnt or 新野 taken (opposed sieges); 種梨", () => {
+  const g = new Game("goushi", 41);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const toRoom = (r) => { const s = g.world.places.findRoom(r); p.x = s.x; p.y = s.y; };
+  // 王子喬 comes only at night
+  while (!clockAt(g.time).night) g.time++;
+  g.apply({ type: "tick", player: "p" });
+  to("wangziqiao"); g.apply({ type: "ask", player: "p", target: "王子喬", topic: "家人" });
+  assert.equal(cur(m).id, "gs-jiaxin");
+  toRoom("gs_village"); g.apply({ type: "say", player: "p", text: "七月七日，在緱氏山頭等他" });
+  to("wangziqiao"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  to("huanliang"); g.apply({ type: "ask", player: "p", target: "桓良", topic: "子喬" });
+  assert.equal(cur(m).id, "gs-baihe");
+  toRoom("gs_peak");
+  for (let i = 0; i < 10; i++) g.apply({ type: "tick", player: "p" });
+  g.apply({ type: "say", player: "p", text: "太子！" });
+  for (let i = 0; i < 20; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal(cur(m).progress ?? 0, 0, "a word starts the wait over");
+  while (!clockAt(g.time).night) g.time++;
+  for (let i = 0; i < 25; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal(cur(m).progress, 1);
+  to("huanliang"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(p.inventory.baiheling, 1);
+  // 博望坡: 劉備 lends troops only to one who has seen 臥龍; 夏侯惇's side closes
+  to("liubei"); g.apply({ type: "ask", player: "p", target: "劉備", topic: "夏侯惇" });
+  to("xiahoudun"); g.apply({ type: "ask", player: "p", target: "夏侯惇", topic: "新野" });
+  assert.equal(actives(m), 2);
+  m.money = 1_000_000;
+  to("liubei"); assert.equal(g.apply({ type: "recruit", player: "p", target: "劉備" }).ok, false);
+  m.quests.done["lz-sangu"] = 1;
+  assert.equal(g.apply({ type: "recruit", player: "p", target: "劉備" }).ok, true);
+  m.skills.bingfa = { lv: 30, pts: 0 }; p.inventory.liangcao = 30;
+  toRoom("bw_valley");
+  assert.equal(g.apply({ type: "siege", player: "p" }).ok, true);
+  for (let i = 0; i < 80 && m.battle; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal((m.quests.list ?? []).find((a) => a.id === "bw-shaotun")?.progress, 1, "the valley burns");
+  to("liubei"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.ok(m.quests.failed?.includes("bw-quxinye"));
+  // the other way: 新野 taken
+  const g2 = new Game("xinye", 41);
+  const q = hero(g2); const n = q.martial;
+  const to2 = (id) => { const x = g2.npcs.get(id); q.x = x.x; q.y = x.y; };
+  to2("xiahoudun"); g2.apply({ type: "ask", player: "p", target: "夏侯惇", topic: "新野" });
+  const gate = g2.world.places.findRoom("xn_gate"); q.x = gate.x; q.y = gate.y; g2.apply({ type: "tick", player: "p" });
+  to2("xiahoudun"); assert.equal(g2.apply({ type: "report", player: "p" }).ok, true);
+  g2.apply({ type: "quest", player: "p", target: "夏侯惇" });
+  assert.equal(cur(n).id, "bw-quxinye");
+  n.money = 1_000_000;
+  assert.equal(g2.apply({ type: "recruit", player: "p", target: "夏侯惇" }).ok, true);
+  n.skills.bingfa = { lv: 30, pts: 0 }; q.inventory.liangcao = 30;
+  q.x = gate.x; q.y = gate.y;
+  assert.equal(g2.apply({ type: "siege", player: "p" }).ok, true);
+  for (let i = 0; i < 120 && n.battle; i++) g2.apply({ type: "tick", player: "p" });
+  assert.equal(cur(n).progress, 1, "新野 falls");
+  // 種梨
+  to("zldaoshi"); g.apply({ type: "ask", player: "p", target: "道士", topic: "梨" });
+  assert.equal(cur(m).id, "zl-zhongli");
+  to("lixiangren"); assert.equal(g.apply({ type: "buy", player: "p", item: "xiangli" }).ok, true);
+  to("zldaoshi"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(p.inventory.xiangli, 6);
+});

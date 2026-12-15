@@ -173,4 +173,7 @@ export const ITEMS: ItemDef[] = [
   { id: "duanxian", name: "斷弦", places: null, price: 0 },
   { id: "huaguo", name: "園中鮮果", places: null, price: 30, food: { qi: 60, jing: 20, meal: "full" } },
   { id: "qushanduo", name: "驅山鐸", places: null, price: 0, charm: { neili: 90, stun: 3, keep: true } },
+  // world generation 41
+  { id: "baiheling", name: "白鶴翎", places: null, price: 0, charm: { neili: 60, heal: 120, keep: true } },
+  { id: "xiangli", name: "香梨", places: null, price: 200, food: { qi: 40, jing: 20, meal: "full" } },
 ];

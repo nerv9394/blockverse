@@ -1322,4 +1322,56 @@ export const QUESTS: QuestDef[] = [
       text: "你對著鏡中千千萬萬個自己，說出了那個字。滿樓的鏡子一齊碎了，像一場大雪落下。耳邊有人大喝一聲，你一驚而醒，原來仍站在萬鏡樓裡，窗外的日色一分也沒有移動。" } },
     reward: { exp: 3_000, pot: 1_200, item: { id: "qushanduo", count: 1 } },
   },
+  // ---------- 緱氏山 (world generation 41, 《列仙傳·王子喬》) ----------
+  {
+    id: "gs-jiaxin", name: "山中捎話", giver: "wangziqiao", askTopic: "家|家人|桓良|緱氏",
+    intro: "王子喬道：「記住了，一個字也不要錯。」",
+    done: "王子喬點點頭，又吹起笙來。笙聲在山間繚繞，久久不散。",
+    goal: { secret: { room: "gs_village", words: ["七月七", "七+七"], hint: "把王子喬的話帶到緱氏村",
+      text: "你把王子喬的話說了。桓良手中的香跌在地上，老淚縱橫：「太子……太子還在！」" } },
+    reward: { exp: 800, pot: 300 },
+  },
+  {
+    id: "gs-baihe", name: "緱氏山頭", giver: "huanliang", askTopic: "子喬|王子喬|太子|白鶴", needs: "gs-jiaxin",
+    intro: "桓良道：「我們一家都上山頭去等他。你也去吧，夜裡山上靜，莫要出聲驚了太子。」",
+    done: "桓良拉著你的手，說不出話來，只是不住地點頭。從此緱氏山下的人都說：太子晉成仙去了。",
+    goal: { secret: { room: "gs_peak", night: true, waits: 24, hint: "夜裡到緱氏山巔，靜靜等候",
+      text: "夜半時分，雲開月出，一隻白鶴從嵩高山方向飛來，停在山頭。鶴背上的人正是王子喬。山下的人望著他，卻怎麼也走不近。他舉起手來，向眾人作別，一連幾日，方才乘鶴而去。一根雪白的鶴翎，飄落在你的腳邊。" } },
+    reward: { exp: 2_000, pot: 800, item: { id: "baiheling", count: 1 } },
+  },
+  // ---------- 博望坡 (world generation 41): the first fire of 孔明, or 新野 taken for 曹操 ----------
+  {
+    id: "bw-shaotun", name: "火燒博望", giver: "liubei", mortal: true, askTopic: "夏侯惇|博望|曹兵",
+    intro: "劉備道：「軍師將令：曹兵到了博望坡下，便放起火來。先生帶兵去吧！」",
+    done: "劉備大喜，親自出城迎接：「軍師初用兵，便燒得夏侯惇只剩殘兵敗將！」關羽、張飛也拜服道：「孔明真英傑也！」劉備取出一箱金子相謝。",
+    goal: { siege: { room: "bw_valley", name: "夏侯惇軍", men: 1_500, wall: 0.3, hint: "帶兵到博望坡下，等曹兵進了窄路，放火燒他",
+      text: "黃昏時分，曹兵追進了博望坡的窄路，兩邊蘆葦一齊點著，四面八方都是火，又颳起了狂風。人馬自相踐踏，死者不計其數。夏侯惇冒煙突火，只帶著幾騎逃了出去。" } },
+    reward: { exp: 4_000, pot: 1_500, money: 20_000, virtue: 10 },
+    against: ["bw-quxinye"],
+  },
+  {
+    id: "bw-tanma", name: "探新野", giver: "xiahoudun", mortal: true, askTopic: "新野|劉備|探",
+    intro: "夏侯惇道：「去新野城下走一趟，看看劉備有多少人馬。」",
+    done: "夏侯惇聽了，仰天大笑：「城牆都塌了，守兵不滿一千，劉備是死定了！」",
+    goal: { secret: { room: "xn_gate", hint: "到新野城下，探明虛實",
+      text: "你在新野城門口轉了一圈：城牆塌了好幾處，守門的兵卒稀稀落落，一個個面黃肌瘦。" } },
+    reward: { exp: 800, money: 2_000 },
+  },
+  {
+    id: "bw-quxinye", name: "取新野", giver: "xiahoudun", mortal: true, needs: "bw-tanma",
+    intro: "夏侯惇拔劍一揮：「帶兵去，拿下新野，活捉劉備！」",
+    done: "夏侯惇大喜：「新野一下，荊州門戶大開！丞相面前，我替你請功！」他賞你一箱金子。",
+    goal: { siege: { room: "xn_gate", name: "新野", men: 500, wall: 1.5, hint: "帶兵到新野城下，攻破城門",
+      text: "城門被撞開了，守兵四散奔逃。劉備帶著百姓，扶老攜幼，往樊城去了，一路上哭聲震天。" } },
+    reward: { exp: 4_000, pot: 1_500, money: 25_000, virtue: -10 },
+    against: ["bw-shaotun"],
+  },
+  // ---------- 鄉市 (world generation 41, 《聊齋志異·種梨》) ----------
+  {
+    id: "zl-zhongli", name: "種梨", giver: "zldaoshi", askTopic: "梨|乞梨|討梨",
+    intro: "道士笑道：「居士若肯給老衲一顆梨，老衲請大家吃梨。」",
+    done: "道士接過梨，大口吃完，把梨核放在手心，拿一把小鋤在地上挖了個坑，埋了核，又向茶棚討了熱水澆上。轉眼間，一株嫩芽鑽出地面，越長越大，枝葉扶疏，開花，結果，碩大芳馥，累累滿樹。道士摘了梨分給圍觀的人，一下子分完了，又用鋤頭把樹砍倒，扛在肩上，從容而去。賣梨的看得張大了嘴，回頭一看，自己一車梨竟一個也不剩，車把也少了一根——正是道士剛才扛走的那棵「梨樹」。",
+    goal: { bring: { item: "xiangli", count: 1 } },
+    reward: { exp: 600, pot: 300, virtue: 5, item: { id: "xiangli", count: 6 } },
+  },
 ];

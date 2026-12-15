@@ -1618,6 +1618,8 @@ export class Game {
     for (const id of ids) {
       const a = this.fighter(id);
       if (!a?.m.fight || a.m.faint || a.m.stun) continue;
+      // knocked out by one's own 內力 thrown back (反震), here or in a 絕招
+      if (a.m.qi.cur <= 0) { this.knockOut(a); continue; }
       const d = this.fighter(a.m.fight.target);
       if (!d || d.x !== a.x || d.y !== a.y) { delete a.m.fight; continue; }
       const kill = a.m.fight.kill;
@@ -1637,6 +1639,7 @@ export class Game {
       }
       const blow = strike(a, dd, () => this.rand());
       this.fightText(a, d, blow.text);
+      if (blow.rebound && a.m.qi.cur <= 0) { this.knockOut(a); continue; }
       if (blow.condition) this.fightText(a, d, C.conditions.get(blow.condition)?.start.replace(/\$N/g, "$n") ?? "");
       if (!blow.hit) continue;
       if (!kill && d.m.qi.cur < d.m.qi.max / 2) {
@@ -1651,6 +1654,16 @@ export class Game {
         this.fightText(a, d, tr("$n腳下一軟，倒在地上，暈了過去。"));
       }
     }
+  }
+
+  /** f falls senseless (反震 took its last 氣): out of the fight, the foe's bout with it ends. */
+  knockOut(f: Fighter): void {
+    f.m.qi.cur = 0;
+    f.m.faint = FAINT_TICKS;
+    const foe = f.m.fight ? this.fighter(f.m.fight.target) : undefined;
+    delete f.m.fight;
+    if (foe?.m.fight?.target === f.id && !foe.m.fight.kill) delete foe.m.fight;
+    this.emit({ at: [f.x, f.y], text: tr("{0}腳下一軟，倒在地上，暈了過去。", f.name) });
   }
 
   /** d is killed by a. */

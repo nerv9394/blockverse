@@ -412,6 +412,10 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 - 神 has uses (owner asked 2026-12-11 "吐納沒用？"): a 絕招 costs `PERFORM_SHEN` 神 besides 內力; blows with 加力 wear 神 down
   and at 0 the target is 心神失守 (stunned a moment, 神 back to a tenth); `stunFor` shortens every stun by one tick per
   `SHEN_STEADY` of 神 max. 吐納 raises 神 max.
+- 反震 (owner 2026-12-15): in `strike`, a blow with 加力 that lands on someone whose effective 內功 is more than `REBOUND_GAP`
+  (20) levels deeper sends `jiali × min(REBOUND_MAX 1.5, (gap − 20) / REBOUND_SPAN 40)` back into the striker's 氣 (eff too, a
+  fifth), the defender paying half of it in 內力 (none left, none thrown); `Blow.rebound`; a striker drained to 0 faints
+  (`Game.knockOut`, also checked at the start of each round for 絕招 paths). No 加力, no rebound. Help page 戰鬥 says so.
 - No hunger or thirst (owner 2026-12-11): food and drink are restoratives. 飽食加成 instead: `C.meals` (data/meals.ts),
   `ItemDef.food.meal` / `LiquidDef.meal` start one (`Martial.meal`, one at a time, a new one replaces it): regen per tick,
   `learn` % (lessons, practice, books via `mealGain`), `hit` / `dmg` % in `strike`.

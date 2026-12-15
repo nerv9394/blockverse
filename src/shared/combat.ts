@@ -23,6 +23,12 @@ export interface Fighter {
   player: boolean;
 }
 
+/** 反震 (owner 2026-12-15): a blow full of 內力 on someone whose 內功 runs this many levels deeper comes back on the striker. */
+export const REBOUND_GAP = 20;
+/** Past the gap, every this many levels more send back the whole 加力 (up to `REBOUND_MAX` times it). */
+export const REBOUND_SPAN = 40;
+export const REBOUND_MAX = 1.5;
+
 export const LIMBS = ["頭部", "頸", "胸口", "後心", "左肩", "右肩", "左臂", "右臂", "左手", "右手", "腰間", "小腹", "左腿", "右腿"];
 
 /** XKX-like power of a skill: level³ / 3, plus experience, plus a little from the attribute behind it. */
@@ -48,6 +54,8 @@ export interface Blow {
   text: string;
   hit: boolean;
   damage: number;
+  /** 反震: what came back on the striker's 氣. */
+  rebound?: number;
   /** A condition the blow left on the defender (e.g. poison). */
   condition?: string;
 }
@@ -123,6 +131,21 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
       shaken = true;
     }
   }
+  // 反震: 內力 thrown at a far deeper 內功 comes back; the defender spends 內力 to throw it (half of what returns), so it
+  // stops once the defender runs dry. Without 加力, or between near equals, nothing comes back.
+  let rebound = 0;
+  if (a.m.jiali > 0) {
+    const gap = effLevel(d.m, "force") - effLevel(a.m, "force") - REBOUND_GAP;
+    if (gap > 0 && d.m.neili > 0) {
+      rebound = Math.min(Math.floor(a.m.jiali * Math.min(REBOUND_MAX, gap / REBOUND_SPAN)), d.m.neili * 2);
+      if (rebound > 0) {
+        d.m.neili -= Math.ceil(rebound / 2);
+        a.m.qi.cur = Math.max(0, a.m.qi.cur - rebound);
+        a.m.qi.eff = Math.max(1, a.m.qi.eff - Math.floor(rebound / 5));
+        if (a.m.qi.cur > a.m.qi.eff) a.m.qi.cur = a.m.qi.eff;
+      }
+    }
+  }
   dmg = Math.max(1, dmg - d.armor);
   if (d.m.ward) dmg = Math.max(1, Math.floor(dmg / 2)); // a 護身符
   d.m.qi.cur -= dmg;
@@ -130,6 +153,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
   if (d.m.qi.cur > d.m.qi.eff) d.m.qi.cur = d.m.qi.eff;
   text += `\n${hitWord(dmg, d.m.qi.max, !!a.weapon)}`;
   if (shaken) text += `\n${tr("$n被這一擊震得心神失守，一時呆住了！")}`;
+  if (rebound) text += `\n${rebound * 4 >= a.m.qi.max ? tr("$N的內力撞上$n深厚的內功，竟被原路震了回來，$N胸口如遭重擊，「哇」地噴出一口鮮血！") : tr("$N只覺一股反震之力從$n身上湧回，震得手臂發麻，氣血翻湧！")}`;
   if (move.condition && rand() < (move.condition.chance ?? 1)) {
     const c = (d.m.conditions ??= {});
     c[move.condition.id] = Math.max(c[move.condition.id] ?? 0, move.condition.ticks);
@@ -141,7 +165,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
     a.m.exp += 1 + Math.min(4, Math.floor(Math.max(0, d.m.exp - a.m.exp) / 2000));
     a.m.pot = Math.min(potCap(a.m), a.m.pot + 1);
   }
-  return { text, hit: true, damage: dmg, condition: blowCondition };
+  return { text, hit: true, damage: dmg, condition: blowCondition, ...(rebound ? { rebound } : {}) };
 }
 
 /** Most 潛能 one may hold. */

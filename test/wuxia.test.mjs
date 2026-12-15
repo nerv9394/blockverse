@@ -3373,3 +3373,31 @@ test("generation 42: 南柯 — only drunk on the 東廡 does the dream come; �
   for (let i = 0; i < 200 && n.battle; i++) g2.apply({ type: "tick", player: "p" });
   assert.equal(cur(n).progress, 1, "held");
 });
+
+test("反震: 加力 into a far deeper 內功 comes back on the striker; without 加力, or between equals, nothing does", async () => {
+  const { strike } = await import("../dist/shared/combat.js");
+  const g = new Game("fanzhen");
+  const p = hero(g);
+  const mk = (force, jiali, neili) => {
+    const m = structuredClone(p.martial);
+    m.skills = { force: { lv: force, pts: 0 }, unarmed: { lv: 10, pts: 0 } };
+    m.jiali = jiali; m.neili = neili; m.exp = 10_000;
+    m.qi = { cur: 300, eff: 300, max: 300 };
+    return { id: "x" + force, name: "某人", x: 0, y: 0, m, attrs: p.character.attrs, armor: 0, player: true };
+  };
+  // a rand that never lets the defender dodge or parry
+  const hit = () => 0.999;
+  const low = mk(10, 5, 100), high = mk(120, 0, 500);
+  const b = strike(low, high, hit);
+  assert.equal(b.hit, true);
+  assert.ok(b.rebound > 0, "it comes back");
+  assert.ok(low.m.qi.cur < 300);
+  assert.ok(high.m.neili < 500, "the deeper side spends 內力 throwing it");
+  // no 加力: nothing comes back
+  const calm = mk(10, 0, 100);
+  assert.ok(!strike(calm, mk(120, 0, 500), hit).rebound);
+  // near equals: nothing either
+  assert.ok(!strike(mk(100, 20, 500), mk(110, 0, 500), hit).rebound);
+  // a dry well throws nothing back
+  assert.ok(!strike(mk(10, 5, 100), mk(120, 0, 0), hit).rebound);
+});

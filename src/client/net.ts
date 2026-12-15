@@ -89,7 +89,7 @@ export function joinRoom(code: string, onOpen: (l: Link) => void, onError: (msg:
 // ---------- the room server (Cloudflare; server/worker.js): an always-on host over a WebSocket ----------
 
 /** Where the room server is: set by `online server <網址>` (kept in this browser), else the built-in address. */
-export const ROOM_SERVER_DEFAULT = "";
+export const ROOM_SERVER_DEFAULT = "https://blockverse.luxchord.workers.dev";
 export function roomServer(): string {
   try { return localStorage.getItem("blockverse.server") || ROOM_SERVER_DEFAULT; } catch { return ROOM_SERVER_DEFAULT; }
 }

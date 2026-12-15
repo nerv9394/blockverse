@@ -230,8 +230,9 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
    SQLite-backed Durable Object `Room` per code (`/room/<code>`, WebSocket): the same `HostSession` with a hidden host
    player `room-server` (moved far off) whose heartbeats move time only while someone is connected; `meta` {pass, seed,
    gen} made on the first visit with `?create=1&pass=&seed=`; the world saved every 15 beats and when the last one leaves,
-   without its journal. Tested in Node with fake WebSockets (test/server.test.mjs). Deployed by
-   `.github/workflows/server.yml` (wrangler-action; secrets CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID). Client:
+   without its journal. Tested in Node with fake WebSockets (test/server.test.mjs). Deployed by Cloudflare's own Git build
+   (connected to this repo: `npm run build`, then `npx wrangler deploy` reading the root `wrangler.toml`, which also serves
+   dist/ as static assets) at https://blockverse.luxchord.workers.dev; `.github/workflows/server.yml` is a spare way (secrets). Client:
    `online new [密碼]`, `online <code> <密碼>`, `online server <網址>` (`blockverse.server`, else `ROOM_SERVER_DEFAULT` in
    net.ts); 線上房 chips in 朋友… once a server is known; a lost link just reconnects; characters come in new or by 帶入. Map: other players are the first
    character of their name on their own colour (`playerColor`), with a key; NPCs and beasts are marked by their first character, except on a tile with a sign (a CJK glyph: shops,

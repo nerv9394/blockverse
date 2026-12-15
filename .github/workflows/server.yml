@@ -1,4 +1,4 @@
-# Deploys the room server (server/) to Cloudflare Workers on every push to main that touches it or the game rules.
+# (Not needed when Cloudflare builds from Git, as it does now.) Deploys the room server (server/) to Cloudflare Workers on every push to main that touches it or the game rules.
 # Needs two repository secrets: CLOUDFLARE_API_TOKEN (template "Edit Cloudflare Workers") and CLOUDFLARE_ACCOUNT_ID.
 # Without them the job only builds and says it skipped the deploy.
 name: Room server
@@ -27,7 +27,6 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: server
       - name: No secrets yet
         if: env.HAS_TOKEN != 'true'
         run: echo "CLOUDFLARE_API_TOKEN is not set; the room server was built and tested but not deployed."

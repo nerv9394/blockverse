@@ -1158,7 +1158,25 @@ function setChips(list: Chip[], inline = false): void {
   }));
   target.scrollTop = 0;
   target.scrollLeft = 0;
+  placePopup();
   chipsMore();
+}
+
+/** A menu opens in the button area and nowhere else (owner 2026-12-15: 按鍵維持在按鍵區，不要擋文字): over the buttons and
+ *  the dock, or over the map when the map has their place; it scrolls inside. */
+function placePopup(): void {
+  const pop = $("popup");
+  if (pop.hidden) return;
+  const deck = document.querySelector<HTMLElement>(".deck")!;
+  const parts = (mapShown ? [$("navbar")] : [deck, $("dock")]).filter((e) => !e.hidden);
+  const rects = parts.map((e) => e.getBoundingClientRect()).filter((r) => r.height > 0);
+  if (!rects.length) return;
+  const top = Math.min(...rects.map((r) => r.top)), bottom = Math.max(...rects.map((r) => r.bottom));
+  const ctl = document.querySelector<HTMLElement>(".controls")!.getBoundingClientRect();
+  pop.style.top = `${Math.round(top)}px`;
+  pop.style.height = `${Math.round(bottom - top)}px`;
+  pop.style.left = `${Math.round(ctl.left)}px`;
+  pop.style.width = `${Math.round(ctl.width)}px`;
 }
 
 /** The dock: 眼前 / 去 / 武功 / 背包 / 更多, the current one lit. */
@@ -1742,6 +1760,7 @@ function layoutNav(): void {
   $("pad").hidden = mapOn || stick;
   $("stickBtn").textContent = tr(STICK_LABEL[stickSide]);
   drawMap();
+  placePopup();
 }
 function cycleStick(): void {
   stickSide = stickSide === "right" ? "left" : stickSide === "left" ? "off" : "right";
@@ -2376,6 +2395,7 @@ $("cmdForm").hidden = !typingOn;
 document.body.classList.toggle("typing-off", !typingOn);
 translatePage();
 layoutNav();
+addEventListener("resize", () => placePopup());
 let last: string | null = null;
 try { last = localStorage.getItem("blockverse.last"); } catch { /* ignore */ }
 openWorld(last ?? "hello");

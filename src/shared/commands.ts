@@ -35,6 +35,8 @@ export type Parsed =
   | { kind: "host"; pass?: string }
   | { kind: "join"; code: string; pass?: string }
   | { kind: "leave" }
+  /** The room server: list, `new [密碼]`, `<房號> <密碼>`, `server <網址>`. */
+  | { kind: "online"; op: "list" | "new" | "join" | "server"; code?: string; pass?: string; url?: string }
   | { kind: "who" }
   | { kind: "export" }
   | { kind: "say"; text: string }
@@ -593,6 +595,15 @@ export function parse(input: string, player: string, at: { x: number; y: number 
         : { kind: "error", message: tr("用法：join <6 個字母的房號> <密碼>") };
     case "leave":
       return { kind: "leave" };
+    case "online": {
+      const [a0, a1] = args;
+      if (!a0) return { kind: "online", op: "list" };
+      if (/^(?:new|開|開房|新)$/i.test(a0)) return { kind: "online", op: "new", ...(a1 ? { pass: a1.slice(0, 20) } : {}) };
+      if (/^(?:server|伺服器)$/i.test(a0)) return a1 ? { kind: "online", op: "server", url: a1.slice(0, 200) } : { kind: "error", message: tr("用法：online server <網址>") };
+      return /^[a-z0-9]{6}$/i.test(a0)
+        ? { kind: "online", op: "join", code: a0.toLowerCase(), ...(a1 ? { pass: a1.slice(0, 20) } : {}) }
+        : { kind: "error", message: tr("用法：online new [密碼]，或 online <房號> <密碼>") };
+    }
     case "who":
       return { kind: "who" };
     case "bring":

@@ -1,0 +1,13 @@
+# Blockverse room server. Deployed by .github/workflows/server.yml (needs the CLOUDFLARE_API_TOKEN and
+# CLOUDFLARE_ACCOUNT_ID secrets). Build dist/ first (npx tsc): the worker imports the game rules from there.
+name = "blockverse"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]

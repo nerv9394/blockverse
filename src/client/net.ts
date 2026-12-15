@@ -85,3 +85,43 @@ export function joinRoom(code: string, onOpen: (l: Link) => void, onError: (msg:
   peer.on("error", (e) => { if (done) return; done = true; clearTimeout(timer); onError(e.type === "peer-unavailable" ? tr("找不到這個房間。") : tr("連線出錯：{0}", e.type ?? e.message ?? ""), e.type === "peer-unavailable"); peer.destroy(); });
   return () => peer.destroy();
 }
+
+// ---------- the room server (Cloudflare; server/worker.js): an always-on host over a WebSocket ----------
+
+/** Where the room server is: set by `online server <網址>` (kept in this browser), else the built-in address. */
+export const ROOM_SERVER_DEFAULT = "";
+export function roomServer(): string {
+  try { return localStorage.getItem("blockverse.server") || ROOM_SERVER_DEFAULT; } catch { return ROOM_SERVER_DEFAULT; }
+}
+
+/** Connect to a room on the server (making it when `create` holds a password and a seed). */
+export function joinServerRoom(code: string, create: { pass: string; seed: string } | null, onOpen: (l: Link) => void,
+  onError: (msg: string) => void): () => void {
+  const base = roomServer().replace(/\/+$/, "").replace(/^http/, "ws");
+  const q = create ? `?create=1&pass=${encodeURIComponent(create.pass)}&seed=${encodeURIComponent(create.seed)}` : "";
+  let ws: WebSocket;
+  try { ws = new WebSocket(`${base}/room/${code}${q}`); } catch { onError(tr("伺服器地址不對。")); return () => {}; }
+  let opened = false;
+  const closeCbs: (() => void)[] = [];
+  const msgCbs: ((m: Msg) => void)[] = [];
+  ws.addEventListener("open", () => {
+    opened = true;
+    onOpen({
+      send: (m) => { try { ws.send(JSON.stringify(m)); } catch { /* closing */ } },
+      onMessage: (cb) => { msgCbs.push(cb); },
+      onClose: (cb) => { closeCbs.push(cb); },
+      close: () => ws.close(),
+    });
+  });
+  ws.addEventListener("message", (e) => {
+    if (typeof e.data !== "string") return;
+    let m: Msg;
+    try { m = JSON.parse(e.data) as Msg; } catch { return; }
+    msgCbs.forEach((cb) => cb(m));
+  });
+  ws.addEventListener("close", () => {
+    if (!opened) onError(create ? tr("連不上伺服器。") : tr("找不到這個線上房，或者伺服器連不上。"));
+    else closeCbs.forEach((cb) => cb());
+  });
+  return () => { try { ws.close(); } catch { /* gone */ } };
+}

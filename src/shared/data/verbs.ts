@@ -105,6 +105,7 @@ export const VERBS: VerbDef[] = [
   { id: "worlds", words: ["world", "worlds", "世界"] },
   { id: "host", words: ["host", "開房"] },
   { id: "join", words: ["join", "加入"] },
+  { id: "online", words: ["online", "線上房", "線上"] },
   { id: "leave", words: ["leave", "離開"] },
   { id: "who", words: ["who", "誰", "邊個", "邊個喺度", "誰在這裡"] },
   { id: "bring", words: ["bring", "帶入"] },

@@ -225,7 +225,15 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
    whose code was taken while away (`hostRoom` `onTaken`) joins instead. Branches played apart: `hello.mine` carries the
    member's own character from its copy with `Player.last` (game time of its last own action); if newer, the host applies
    the host-only `restore` action (that character only). World changes of the losing branch are not merged. UI: 更多 →
-   朋友… (開房, 加入…, 進入房 <code> for rooms kept, 忘記房間…; in a room: 房號密碼, 誰在, 離開房間). Map: other players are the first
+   朋友… (開房, 加入…, 進入房 <code> for rooms kept, 忘記房間…; in a room: 房號密碼, 誰在, 離開房間).
+   Room server (owner 2026-12-15, Cloudflare free plan): `server/worker.js` (plain JS, imports `dist/shared`), one
+   SQLite-backed Durable Object `Room` per code (`/room/<code>`, WebSocket): the same `HostSession` with a hidden host
+   player `room-server` (moved far off) whose heartbeats move time only while someone is connected; `meta` {pass, seed,
+   gen} made on the first visit with `?create=1&pass=&seed=`; the world saved every 15 beats and when the last one leaves,
+   without its journal. Tested in Node with fake WebSockets (test/server.test.mjs). Deployed by
+   `.github/workflows/server.yml` (wrangler-action; secrets CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID). Client:
+   `online new [密碼]`, `online <code> <密碼>`, `online server <網址>` (`blockverse.server`, else `ROOM_SERVER_DEFAULT` in
+   net.ts); 線上房 chips in 朋友… once a server is known; a lost link just reconnects; characters come in new or by 帶入. Map: other players are the first
    character of their name on their own colour (`playerColor`), with a key; NPCs and beasts are marked by their first character, except on a tile with a sign (a CJK glyph: shops,
    halls), which keeps it and shows a small dot. Later: optional always-on server
    reusing `shared/` and `HostSession`, with accounts.

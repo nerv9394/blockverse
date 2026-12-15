@@ -13,7 +13,7 @@ import { artLevel, basicSkills, isBasic, pointsFor, skillName } from "../shared/
 import { FLY_NEILI } from "../shared/rules/xian.js";
 import { effLevel } from "../shared/martial.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
-import { hostRoom, joinRoom, newRoomCode, peerAvailable } from "./net.js";
+import { hostRoom, joinRoom, joinServerRoom, newRoomCode, peerAvailable, roomServer } from "./net.js";
 import { performsOf } from "../shared/rules/body.js";
 import { estimate } from "../shared/rules/party.js";
 import { aiAvailability, aiReady, aiStart, aiStop, aiTranslate } from "./ai.js";
@@ -39,6 +39,8 @@ let localSeed = "hello";
 let stopNet: (() => void) | null = null;
 let roomCode = "";
 let roomPass = "";
+/** In a room on the room server (not one hosted by a player). */
+let online = false;
 /** How many times in a row the room's code was still held when you tried to open it. */
 let takeTries = 0;
 let saveTimer = 0;
@@ -170,7 +172,7 @@ const pos = () => ({ x: me().x, y: me().y });
 function save(): void {
   if (!game) return;
   if (mode === "local") saveWorld(game.save());
-  else if (roomCode && session && (mode === "host" || (session instanceof GuestSession && session.ready()))) saveRoom({ code: roomCode, pass: roomPass, me: ME, save: game.save() });
+  else if (roomCode && !online && session && (mode === "host" || (session instanceof GuestSession && session.ready()))) saveRoom({ code: roomCode, pass: roomPass, me: ME, save: game.save() });
 }
 function scheduleSave(): void { clearTimeout(saveTimer); saveTimer = window.setTimeout(save, 600); }
 
@@ -1018,6 +1020,7 @@ function run(input: string, fromAi = false, again = false): void {
     case "host": startHosting(c.pass); break;
     case "join": startJoin(c.code, c.pass); break;
     case "leave": leaveRoom(); break;
+    case "online": onlineCmd(c); break;
     case "who": who(); break;
     case "export": bringCharacter(); break;
     case "look":
@@ -1192,9 +1195,14 @@ function friendChips(): void {
       { label: tr("開房（自訂密碼）…"), onTap: typeIn("host ") },
       { label: tr("加入…"), onTap: typeIn("join ") },
       ...rooms.map((r) => ({ label: tr("進入房 {0}", r.code), onTap: () => run(`join ${r.code}`) })),
+      ...(roomServer() ? [
+        { label: tr("開線上房"), cls: "primary", onTap: () => run("online new") },
+        { label: tr("加入線上房…"), onTap: typeIn("online ") },
+        ...onlineRooms().slice(0, 6).map((r) => ({ label: tr("線上房 {0}", r.code), onTap: () => run(`online ${r.code}`) })),
+      ] : []),
     ]
     : [
-      { label: tr("房號密碼"), onTap: () => out(tr("房號：{0}　密碼：{1}\n朋友打 join {0} {1} 加入。", roomCode, roomPass), "box") },
+      { label: tr("房號密碼"), onTap: () => out(tr("房號：{0}　密碼：{1}\n朋友打 {2} {0} {1} 加入。", roomCode, roomPass, online ? "online" : "join"), "box") },
       cmd(tr("誰在"), "who"),
       { label: tr("離開房間"), onTap: () => run("leave") },
     ];
@@ -1835,6 +1843,66 @@ function stopNetwork(): void {
   stopNet?.();
   stopNet = null;
   roomCode = "";
+  online = false;
+}
+
+// ---------- 線上房: rooms on the room server (always on; the world lives there) ----------
+
+const ONLINE_KEY = "blockverse.online";
+function onlineRooms(): { code: string; pass: string }[] {
+  try { const l = JSON.parse(localStorage.getItem(ONLINE_KEY) ?? "[]"); return Array.isArray(l) ? l : []; } catch { return []; }
+}
+function keepOnlineRoom(code: string, pass: string): void {
+  try { localStorage.setItem(ONLINE_KEY, JSON.stringify([{ code, pass }, ...onlineRooms().filter((r) => r.code !== code)].slice(0, 10))); } catch { /* full */ }
+}
+
+function onlineCmd(c: { op: "list" | "new" | "join" | "server"; code?: string; pass?: string; url?: string }): void {
+  if (c.op === "server") {
+    if (!/^https?:\/\/[\w.-]+(?::\d+)?\/?$/i.test(c.url ?? "")) { out(tr("網址要像 https://blockverse.名字.workers.dev"), "err"); return; }
+    try { localStorage.setItem("blockverse.server", c.url!); } catch { /* ignore */ }
+    out(tr("線上房伺服器設為 {0}。", c.url!), "good");
+    return;
+  }
+  if (c.op === "list") {
+    const rooms = onlineRooms();
+    out(tr("線上房（房間開在伺服器上，誰都不在也不會停）：\n  online new [密碼]　開一間\n  online <房號> <密碼>　加入\n{0}",
+      rooms.length ? rooms.map((r) => tr("  去過：{0}", r.code)).join("\n") : tr("  （還沒去過）")), "box");
+    if (!roomServer()) out(tr("伺服器還沒設定好。"), "sys");
+    return;
+  }
+  if (c.op === "new") {
+    const code = newRoomCode();
+    const pass = c.pass || newRoomCode().slice(0, 4);
+    joinOnline(code, pass, { pass, seed: game.world.seedText });
+    return;
+  }
+  joinOnline(c.code!, c.pass ?? onlineRooms().find((r) => r.code === c.code)?.pass ?? "", null);
+}
+
+/** Go into a room on the server (making it with `create`). Your character there is a new one, or bring yours. */
+function joinOnline(code: string, pass: string, create: { pass: string; seed: string } | null): void {
+  if (mode !== "local") { out(tr("請先 leave 離開現在的房間。"), "err"); return; }
+  if (!roomServer()) { out(tr("線上房的伺服器還沒設定好。"), "err"); return; }
+  save();
+  out(create ? tr("正在伺服器上開房……") : tr("正在連去線上房 {0}……", code), "sys");
+  const uid = guestUid();
+  const name = me().character?.name ?? tr("旅人");
+  const token = rejoin;
+  stopNet = joinServerRoom(code, create, (link) => {
+    mode = "guest";
+    online = true;
+    roomCode = code;
+    roomPass = pass;
+    ME = uid;
+    keepOnlineRoom(code, pass);
+    session = new GuestSession(link, uid, name, onEvent, pass);
+    if (create) out(tr("線上房開好了。\n房號：{0}　密碼：{1}\n請朋友打 online {0} {1} 加入（或者在「更多 → 朋友…」裡）。房間開在伺服器上，大家都下線也不會停，下次照樣進得去。", code, pass), "good");
+  }, (msg) => {
+    stopNet = null;
+    if (token !== rejoin) return;
+    out(msg, "err");
+    if (rejoin?.code === code && rejoin.left-- > 0) { const r = rejoin; setTimeout(() => { if (rejoin === r && mode === "local") joinOnline(code, pass, null); }, 3000); }
+  });
 }
 
 /** A copy of a save where one player id is another (every string equal to it, as a value or a key). */
@@ -1995,6 +2063,18 @@ const REJOIN_TRIES = 20;
 function lostHost(): void {
   const code = roomCode, pass = roomPass;
   if (mode !== "guest") return;
+  if (online) {
+    // the server is always there: just connect again
+    save();
+    if (!rejoin || rejoin.code !== code) rejoin = { code, left: REJOIN_TRIES };
+    backHome(tr("和伺服器的連線斷了，正在重連線上房 {0}……（打其他指令就停止）", code));
+    updateLabel(); updateStatus();
+    const r = rejoin;
+    const go = () => { if (rejoin === r && mode === "local") joinOnline(code, pass, null); };
+    if (document.hidden) document.addEventListener("visibilitychange", function once() { if (!document.hidden) { document.removeEventListener("visibilitychange", once); setTimeout(go, 500); } });
+    else setTimeout(go, 2000);
+    return;
+  }
   const order = session instanceof GuestSession ? session.order : [];
   const place = Math.max(1, order.indexOf(ME)); // 1 = next in line
   save();

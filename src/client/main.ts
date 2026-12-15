@@ -71,6 +71,15 @@ function out(text: string, cls = ""): HTMLParagraphElement {
   return p;
 }
 
+// the text stays at its last line when its box changes size (the map and the buttons swap, a menu, the typing bar, the
+// phone's keyboard; owner 2026-12-15: "有時字沒有拉到底"), unless the player has scrolled up to read
+const pinned = new WeakMap<HTMLElement, boolean>();
+for (const el of [logEl, $("chat")]) {
+  pinned.set(el, true);
+  el.addEventListener("scroll", () => pinned.set(el, el.scrollHeight - el.scrollTop - el.clientHeight < 40));
+  new ResizeObserver(() => { if (pinned.get(el)) el.scrollTop = el.scrollHeight; }).observe(el);
+}
+
 // ---------- the 傾偈 page: what players say, kept apart so the game text never washes it away ----------
 
 const chatEl = $("chat");

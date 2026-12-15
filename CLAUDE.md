@@ -473,7 +473,8 @@ tappable lines; 清屏 / cls clears it) and 聊天 (what players say, shout, tel
 in localStorage, unread badge; never cleared by 清屏; typing there talks on chat, a leading / runs a command). Below
 the text one panel (owner 2026-12-15: walking by the map needs no buttons, keep the text's room): the map OR the row of
 buttons (`panel`, `blockverse.panel`), swapped by the dock's first tab (labelled with what it brings: 地圖 / 按鈕) or the
-top button; a fight shows the buttons until it ends. (owner's wish 2026-12-11: map and text swapped): the map strip (13×5 tiles, 9×5 beside the joystick). Tapping a
+top button; a fight shows the buttons until it ends. The map lies over the text (owner 2026-12-15: `.navbar.overlay`, sharing the
+text's grid cell), see-through by ☰ 地圖透明度 (30–100 %, `--map-alpha`, `blockverse.mapAlpha`, default 75). (owner's wish 2026-12-11: map and text swapped): the map strip (13×5 tiles, 9×5 beside the joystick). Tapping a
 square walks there by itself (client BFS over walkable tiles, a fresh path before each step, each step a normal move;
 any other command stops it; tap yourself = look). Beside it a joystick (hold and drag = keep walking, light tap = look),
 on the right, left or off from the ☰ sheet (`blockverse.stick`). Bottom: the pad (only when both map and joystick are

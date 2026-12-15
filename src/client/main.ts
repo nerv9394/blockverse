@@ -1639,6 +1639,14 @@ let mapOn = true;
  *  its room): the map (with the joystick) or the row of buttons, swapped with one tap. */
 let panel: "map" | "chips" = "chips";
 try { panel = localStorage.getItem("blockverse.panel") === "map" ? "map" : "chips"; } catch { /* ignore */ }
+/** How see-through the map is, laid over the text (☰ 地圖透明度; 30–100 %). */
+let mapAlpha = 75;
+try { mapAlpha = Math.min(100, Math.max(30, Number(localStorage.getItem("blockverse.mapAlpha") ?? 75) || 75)); } catch { /* ignore */ }
+function applyMapAlpha(): void {
+  document.documentElement.style.setProperty("--map-alpha", String(mapAlpha / 100));
+  const r = document.getElementById("mapAlpha") as HTMLInputElement | null;
+  if (r) r.value = String(mapAlpha);
+}
 function setPanel(to: "map" | "chips"): void {
   panel = to;
   try { localStorage.setItem("blockverse.panel", to); } catch { /* ignore */ }
@@ -1698,6 +1706,7 @@ function layoutNav(): void {
   // a fight needs its buttons: the map steps aside until it is over
   const showMap = panel === "map" && !!p?.character && !p.martial?.fight;
   $("navbar").hidden = !showMap;
+  $("navbar").classList.add("overlay");
   document.querySelector<HTMLElement>(".deck")!.hidden = showMap;
   $("mapBtn").textContent = showMap ? tr("按鈕") : tr("地圖");
   $("hereLabel").textContent = showMap ? tr("按鈕") : tr("地圖");
@@ -2301,6 +2310,12 @@ $<HTMLFormElement>("cmdForm").addEventListener("submit", (e) => {
 });
 $("menuBtn").onclick = openWorlds;
 $("mapBtn").onclick = toggleMap;
+applyMapAlpha();
+$("mapAlpha").addEventListener("input", (e) => {
+  mapAlpha = Number((e.target as HTMLInputElement).value) || 75;
+  try { localStorage.setItem("blockverse.mapAlpha", String(mapAlpha)); } catch { /* ignore */ }
+  applyMapAlpha();
+});
 $("stickBtn").onclick = cycleStick;
 $("kbHide").onclick = () => setTyping(false);
 $("langBtn").onclick = cycleLang;

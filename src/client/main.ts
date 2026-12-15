@@ -1185,19 +1185,45 @@ function moreChips(): void {
   ]);
 }
 
+/** The small form for a room: join (code + password), or open one with your own password (host / online). */
+let joinKind: "join" | "host" | "online" = "join";
+function openJoin(kind: "join" | "host" | "online"): void {
+  joinKind = kind;
+  const join = kind === "join";
+  $("joinLabel").textContent = join ? tr("加入房間") : kind === "online" ? tr("開線上房") : tr("開房");
+  $("joinCode").hidden = !join;
+  $("joinHint").textContent = join ? tr("朋友開的房或線上房都可以。") : tr("自己定一個密碼，朋友要用它才進得來。");
+  $("joinGo").textContent = join ? tr("加入") : tr("開房");
+  ($("joinPass") as HTMLInputElement).value = "";
+  ($("joinCode") as HTMLInputElement).value = "";
+  showMain();
+  $("joinSheet").hidden = false;
+  (join ? $("joinCode") : $("joinPass")).focus();
+}
+$("joinClose").onclick = () => { $("joinSheet").hidden = true; };
+$("joinSheet").addEventListener("click", (e) => { if (e.target === $("joinSheet")) $("joinSheet").hidden = true; });
+$("joinForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const code = ($("joinCode") as HTMLInputElement).value.trim().toLowerCase();
+  const pass = ($("joinPass") as HTMLInputElement).value.trim().replace(/\s+/g, "");
+  if (joinKind === "join" && !/^[a-z0-9]{6}$/.test(code)) { $("joinHint").textContent = tr("房號是 6 個英文字母或數字。"); return; }
+  $("joinSheet").hidden = true;
+  if (joinKind === "join") run(pass ? `join ${code} ${pass}` : `join ${code}`);
+  else run(`${joinKind === "online" ? "online new" : "host"}${pass ? ` ${pass}` : ""}`);
+});
+
 /** 朋友…: open a room, join one, or go back into one you have been in (each member keeps a copy). */
 function friendChips(): void {
-  const typeIn = (line: string) => () => { if (!typingOn) setTyping(true); cmdEl.value = line; cmdEl.focus(); };
   const rooms = listRooms().slice(0, 8);
   const chips: Chip[] = mode === "local"
     ? [
       { label: tr("開房"), cls: "primary", onTap: () => run("host") },
-      { label: tr("開房（自訂密碼）…"), onTap: typeIn("host ") },
-      { label: tr("加入…"), onTap: typeIn("join ") },
+      { label: tr("開房（自訂密碼）…"), onTap: () => openJoin("host") },
+      { label: tr("加入…"), cls: "primary", onTap: () => openJoin("join") },
       ...rooms.map((r) => ({ label: tr("進入房 {0}", r.code), onTap: () => run(`join ${r.code}`) })),
       ...(roomServer() ? [
         { label: tr("開線上房"), cls: "primary", onTap: () => run("online new") },
-        { label: tr("加入線上房…"), onTap: typeIn("online ") },
+        { label: tr("開線上房（自訂密碼）…"), onTap: () => openJoin("online") },
         ...onlineRooms().slice(0, 6).map((r) => ({ label: tr("線上房 {0}", r.code), onTap: () => run(`online ${r.code}`) })),
       ] : []),
     ]

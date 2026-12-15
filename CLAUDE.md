@@ -234,7 +234,7 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
    (connected to this repo: `npm run build`, then `npx wrangler deploy` reading the root `wrangler.toml`, which also serves
    dist/ as static assets) at https://blockverse.luxchord.workers.dev; `.github/workflows/server.yml` is a spare way (secrets). Client:
    `online new [密碼]`, `online <code> <密碼>`, `online server <網址>` (`blockverse.server`, else `ROOM_SERVER_DEFAULT` in
-   net.ts); 線上房 chips in 朋友… once a server is known; a lost link just reconnects; characters come in new or by 帶入. Map: other players are the first
+   net.ts); 線上房 chips in 朋友… once a server is known; `join` serves both kinds (a code kept as online goes to the server, an unknown code is tried there); rooms are joined and opened by buttons (owner 2026-12-15: a `#joinSheet` form with 房號 and 密碼 fields, `openJoin`); a lost link just reconnects; characters come in new or by 帶入. Map: other players are the first
    character of their name on their own colour (`playerColor`), with a key; NPCs and beasts are marked by their first character, except on a tile with a sign (a CJK glyph: shops,
    halls), which keeps it and shows a small dot. Later: optional always-on server
    reusing `shared/` and `HostSession`, with accounts.

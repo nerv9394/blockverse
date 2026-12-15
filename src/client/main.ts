@@ -1290,7 +1290,8 @@ let mapFit = 0;
 /** Rows of the map above and below you: as many as fit in the space the buttons and the dock leave. */
 function mapRows(): number {
   if (!mapShown || !mapFit) { mapEl.style.gridAutoRows = ""; return typingOn ? 2 : 3; }
-  const row = typingOn ? 26 : 30;
+  // as many rows as fit at about 26px a square (owner 2026-12-15: "地圖顯示現在只有3格高": 30px gave three tall rows)
+  const row = 24;
   let n = Math.max(3, Math.floor((mapFit - 16 + 2) / (row + 2)));
   if (n % 2 === 0) n--;
   // the squares grow to fill the height exactly

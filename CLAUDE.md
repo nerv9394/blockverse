@@ -470,7 +470,9 @@ and the typing bar switch). An empty menu does not pop up. Top: menu, name + ran
 時辰, 清屏, map toggle; a thin 精/氣/神/內力 bar line with the numbers on the bars (tap = hp). Middle: two pages, 江湖 (the text log; people in a room are
 tappable lines; 清屏 / cls clears it) and 聊天 (what players say, shout, tell and channels, with times, kept per world
 in localStorage, unread badge; never cleared by 清屏; typing there talks on chat, a leading / runs a command). Below
-the text (owner's wish 2026-12-11: map and text swapped): the map strip (13×5 tiles, 9×5 beside the joystick). Tapping a
+the text one panel (owner 2026-12-15: walking by the map needs no buttons, keep the text's room): the map OR the row of
+buttons (`panel`, `blockverse.panel`), swapped by the dock's first tab (labelled with what it brings: 地圖 / 按鈕) or the
+top button; a fight shows the buttons until it ends. (owner's wish 2026-12-11: map and text swapped): the map strip (13×5 tiles, 9×5 beside the joystick). Tapping a
 square walks there by itself (client BFS over walkable tiles, a fresh path before each step, each step a normal move;
 any other command stops it; tap yourself = look). Beside it a joystick (hold and drag = keep walking, light tap = look),
 on the right, left or off from the ☰ sheet (`blockverse.stick`). Bottom: the pad (only when both map and joystick are

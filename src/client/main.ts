@@ -1106,6 +1106,7 @@ for (const b of document.querySelectorAll<HTMLButtonElement>("#dock button")) b.
 
 function showMain(): void {
   updateStatus();
+  layoutNav();
   dockTab = "here";
   menuTitle = "";
   setChips(mainChips(), true);
@@ -1168,6 +1169,13 @@ function renderDock(playing: boolean): void {
 }
 
 function openTab(tab: string): void {
+  // 眼前 swaps the panel: the map, or the row of buttons (or, with a menu open, just closes it to the buttons)
+  if (tab === "here") {
+    if ($("popup").hidden) setPanel(panel === "map" ? "chips" : "map");
+    else setPanel("chips");
+    showMain();
+    return;
+  }
   // the open tab again closes its menu
   if (tab === dockTab && !$("popup").hidden) { showMain(); return; }
   dockTab = tab;
@@ -1670,10 +1678,18 @@ function finishCreation(): void {
 // ---------- minimap ----------
 
 let mapOn = true;
-function toggleMap(): void {
-  mapOn = !mapOn;
-  try { localStorage.setItem("blockverse.map", mapOn ? "1" : "0"); } catch { /* ignore */ }
+/** One panel below the text, not two (owner 2026-12-15: walking by the map needs no buttons, and the text should keep
+ *  its room): the map (with the joystick) or the row of buttons, swapped with one tap. */
+let panel: "map" | "chips" = "chips";
+try { panel = localStorage.getItem("blockverse.panel") === "map" ? "map" : "chips"; } catch { /* ignore */ }
+function setPanel(to: "map" | "chips"): void {
+  panel = to;
+  try { localStorage.setItem("blockverse.panel", to); } catch { /* ignore */ }
   layoutNav();
+}
+function toggleMap(): void {
+  if (!mapOn) { mapOn = true; try { localStorage.setItem("blockverse.map", "1"); } catch { /* ignore */ } }
+  setPanel(panel === "map" ? "chips" : "map");
 }
 
 // ---------- language: the page's own words, and the game's through tr() and record overlays ----------
@@ -1721,6 +1737,13 @@ try { stickSide = (localStorage.getItem("blockverse.stick") as StickSide) || "ri
 const STICK_LABEL: Record<StickSide, string> = { right: "右邊", left: "左邊", off: "關" };
 function layoutNav(): void {
   const stick = stickSide !== "off";
+  const p = game?.players.get(ME);
+  // a fight needs its buttons: the map steps aside until it is over
+  const showMap = panel === "map" && !!p?.character && !p.martial?.fight;
+  $("navbar").hidden = !showMap;
+  document.querySelector<HTMLElement>(".deck")!.hidden = showMap;
+  $("mapBtn").textContent = showMap ? tr("按鈕") : tr("地圖");
+  $("hereLabel").textContent = showMap ? tr("按鈕") : tr("地圖");
   mapEl.hidden = !mapOn;
   $("stick").hidden = !stick;
   $("navbar").classList.toggle("left", stickSide === "left");

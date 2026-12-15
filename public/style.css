@@ -195,3 +195,4 @@ body.typing-off .minimap { grid-auto-rows: 30px; }
 /* the join form: two fields and a button */
 .join { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
 .join input { font-size: 16px; padding: 10px; border-radius: 8px; border: 1px solid #555; background: #1b1b1b; color: inherit; }
+.deck[hidden] { display: none; }

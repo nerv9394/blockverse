@@ -199,9 +199,8 @@ body.typing-off .minimap { grid-auto-rows: 30px; }
 .sheet-sub { font-size: 14px; color: var(--muted); margin: 14px 0 6px; font-weight: normal; }
 .list .row .chip.grow { text-align: left; }
 
-/* the map laid over the text (owner 2026-12-15): it shares the text's grid cell, see-through by a setting */
-.navbar.overlay { grid-row: 3; grid-column: 1; align-self: end; z-index: 5; border-top: none; opacity: var(--map-alpha, .75);
-  background: transparent; pointer-events: none; }
-.navbar.overlay .minimap, .navbar.overlay .stick { pointer-events: auto; }
-.views { grid-row: 3; grid-column: 1; min-height: 0; }
-.range-row input[type=range] { width: 140px; accent-color: var(--gold); }
+/* the map and the buttons take turns in one panel of the same height (--panel-h, measured from the map) */
+.deck { height: var(--panel-h, auto); }
+.deck .menu { height: 100%; }
+.deck .chips.row { flex-wrap: wrap; align-content: flex-start; overflow-y: auto; overflow-x: hidden; height: 100%; }
+.deck .chips.row.more { -webkit-mask-image: none; mask-image: none; }

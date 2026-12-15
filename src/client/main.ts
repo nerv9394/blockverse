@@ -1639,14 +1639,6 @@ let mapOn = true;
  *  its room): the map (with the joystick) or the row of buttons, swapped with one tap. */
 let panel: "map" | "chips" = "chips";
 try { panel = localStorage.getItem("blockverse.panel") === "map" ? "map" : "chips"; } catch { /* ignore */ }
-/** How see-through the map is, laid over the text (☰ 地圖透明度; 30–100 %). */
-let mapAlpha = 75;
-try { mapAlpha = Math.min(100, Math.max(30, Number(localStorage.getItem("blockverse.mapAlpha") ?? 75) || 75)); } catch { /* ignore */ }
-function applyMapAlpha(): void {
-  document.documentElement.style.setProperty("--map-alpha", String(mapAlpha / 100));
-  const r = document.getElementById("mapAlpha") as HTMLInputElement | null;
-  if (r) r.value = String(mapAlpha);
-}
 function setPanel(to: "map" | "chips"): void {
   panel = to;
   try { localStorage.setItem("blockverse.panel", to); } catch { /* ignore */ }
@@ -1705,18 +1697,21 @@ function layoutNav(): void {
   const p = game?.players.get(ME);
   // a fight needs its buttons: the map steps aside until it is over
   const showMap = panel === "map" && !!p?.character && !p.martial?.fight;
-  // the map lies over the text and the buttons stay put, so nothing below moves when it comes or goes (owner 2026-12-15:
-  // swapping made the text jump)
-  $("navbar").hidden = !showMap;
-  $("navbar").classList.add("overlay");
-  $("mapBtn").textContent = tr("地圖");
-  $("hereLabel").textContent = showMap ? tr("收地圖") : tr("地圖");
+  // the map and the buttons take turns in one panel of the same height, so the text above never moves when they swap
+  // (owner 2026-12-15: swapping made the text jump, and a map laid over the text was hard to use)
+  const nav = $("navbar"), deck = document.querySelector<HTMLElement>(".deck")!;
+  nav.hidden = false;
+  deck.hidden = false;
+  const h = nav.offsetHeight;
+  if (h > 0) document.documentElement.style.setProperty("--panel-h", `${h}px`);
+  nav.hidden = !showMap;
+  deck.hidden = showMap;
+  $("hereLabel").textContent = showMap ? tr("按鈕") : tr("地圖");
   mapEl.hidden = !mapOn;
   $("stick").hidden = !stick;
   $("navbar").classList.toggle("left", stickSide === "left");
   $("navbar").classList.toggle("empty", !mapOn && !stick);
   $("pad").hidden = mapOn || stick;
-  $("mapBtn").setAttribute("aria-pressed", String(showMap));
   $("stickBtn").textContent = tr(STICK_LABEL[stickSide]);
   drawMap();
 }
@@ -2310,13 +2305,7 @@ $<HTMLFormElement>("cmdForm").addEventListener("submit", (e) => {
   run(line);
 });
 $("menuBtn").onclick = openWorlds;
-$("mapBtn").onclick = toggleMap;
-applyMapAlpha();
-$("mapAlpha").addEventListener("input", (e) => {
-  mapAlpha = Number((e.target as HTMLInputElement).value) || 75;
-  try { localStorage.setItem("blockverse.mapAlpha", String(mapAlpha)); } catch { /* ignore */ }
-  applyMapAlpha();
-});
+
 $("stickBtn").onclick = cycleStick;
 $("kbHide").onclick = () => setTyping(false);
 $("langBtn").onclick = cycleLang;
@@ -2359,7 +2348,6 @@ $("cmdForm").hidden = !typingOn;
 document.body.classList.toggle("typing-off", !typingOn);
 translatePage();
 layoutNav();
-$("mapBtn").setAttribute("aria-pressed", String(mapOn));
 let last: string | null = null;
 try { last = localStorage.getItem("blockverse.last"); } catch { /* ignore */ }
 openWorld(last ?? "hello");

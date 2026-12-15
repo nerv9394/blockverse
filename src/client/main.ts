@@ -373,7 +373,7 @@ function gainView(): void {
         lines.push(tr("{0}：{1}", skillName(id), lv ? tr("+{0} 級", lv) : tr("有進步")));
       }
     }
-    out(tr("由上次 gain 到而家：\n  {0}", lines.join("\n  ")), "box");
+    out(tr("從上次 gain 到現在：\n  {0}", lines.join("\n  ")), "box");
   } else out(tr("開始記錄你的進度，過一陣子再打 gain 看看。"), "sys");
   gainBase = now;
 }
@@ -1867,7 +1867,7 @@ function openWorlds(): void {
     const row = document.createElement("div"); row.className = "row";
     const open = document.createElement("button");
     open.className = "chip grow";
-    open.textContent = w.seed + (game?.world.seedText === w.seed ? tr("（而家）") : "");
+    open.textContent = w.seed + (game?.world.seedText === w.seed ? tr("（目前）") : "");
     open.onclick = () => { closeSheet(); openWorld(w.seed); };
     const del = document.createElement("button");
     del.className = "del"; del.textContent = tr("刪除");

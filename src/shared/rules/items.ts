@@ -97,7 +97,7 @@ export function itemRules(g: Game, p: Player, a: Action): Result | undefined {
     case "put": {
       const bag = C.items.get(a.into);
       if (!bag?.container || !p.inventory[a.into]) return { ok: false, message: tr("你身上沒有可以裝東西的容器。") };
-      if (a.item === a.into) return { ok: false, message: tr("個袋點樣裝自己？") };
+      if (a.item === a.into) return { ok: false, message: tr("袋子怎麼裝得下自己？") };
       const have = p.inventory[a.item] ?? 0;
       if (!have) return { ok: false, message: tr("你身上沒有這樣東西。") };
       const n = count(a, have);

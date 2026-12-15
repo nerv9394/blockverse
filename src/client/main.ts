@@ -1976,6 +1976,9 @@ function openHost(code: string, pass: string, g: Game, uid: string): void {
 /** Join a room by code (and password). If nobody is hosting it and you keep a copy, you open it yourself. */
 function startJoin(code: string, pass?: string): void {
   if (mode !== "local") { out(tr("請先 leave 離開現在的房間。"), "err"); return; }
+  // one word for both kinds of room: a 線上房 you have been in goes to the server
+  const onlineKept = onlineRooms().find((r) => r.code === code);
+  if (onlineKept && roomServer()) { joinOnline(code, pass ?? onlineKept.pass, null); return; }
   if (!peerAvailable()) { out(tr("這個環境無法使用點對點連線。請用 GitHub Pages 版本：https://nerv9394.github.io/blockverse/"), "err"); return; }
   save();
   const kept = loadRoom(code);
@@ -1996,6 +1999,8 @@ function startJoin(code: string, pass?: string): void {
     if (token !== rejoin) return; // stopped meanwhile
     // nobody hosts it now: open it from your own copy
     if (missing && kept) { out(tr("房 {0} 現在沒有人開，你用自己存的那一份重新開房。", code), "sys"); openHost(code, kept.pass, Game.load(kept.save), kept.me); return; }
+    // no friend's room by that code: perhaps it is a 線上房
+    if (missing && !kept && roomServer() && token === null) { joinOnline(code, word, null); return; }
     out(msg, "err");
     if (rejoin?.code === code && rejoin.left-- > 0) { out(tr("稍後再試……"), "sys"); const r = rejoin; setTimeout(() => { if (rejoin === r && mode === "local") startJoin(code, word); }, 3000); }
   });

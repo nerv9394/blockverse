@@ -1854,12 +1854,6 @@ function drawMap(): void {
     cells.push(key as unknown as HTMLSpanElement);
   }
   mapEl.replaceChildren(...cells);
-  // the map never grows past its strip (owner 2026-12-15: "地圖還是會擋到文字"): the players' key takes its row out of the squares
-  if (mapShown && mapFit) {
-    const n = mapRows() * 2 + 1 + (seen.length ? 1 : 0); // the key is a row of the grid too
-    const rowH = Math.max(12, Math.floor((mapFit - 16 - (n - 1) * 2) / n));
-    mapEl.style.gridAutoRows = `${rowH}px`;
-  }
 }
 
 /** A steady colour for each player, so the same friend always looks the same on the map. */

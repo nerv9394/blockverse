@@ -472,10 +472,11 @@ and the typing bar switch). An empty menu does not pop up. Top: menu, name + ran
 tappable lines; 清屏 / cls clears it) and 聊天 (what players say, shout, tell and channels, with times, kept per world
 in localStorage, unread badge; never cleared by 清屏; typing there talks on chat, a leading / runs a command). Below
 the text one panel (owner 2026-12-15, after trying an overlay: walking by the map needs no buttons, the text must not jump
-or be covered, and the bottom row may go too): the buttons (two wrapping rows, `.deck` 100px) OR the map with its joystick in exactly the deck's height (`layoutNav`;
-`mapRows` fits as many odd rows as that holds and stretches the squares; the joystick shrinks to fit; `mapShown`, `mapFit`);
-the dock stays, and with the map up keeps only its first cell (`.dock.maponly`), the swap button (地圖 / 按鈕) in the same
-place both ways (owner 2026-12-15); a fight shows the buttons until it ends. (owner's wish 2026-12-11: map and text swapped): the map strip (13×5 tiles, 9×5 beside the joystick). Tapping a
+or be covered, and the bottom row may go too): the buttons (two wrapping rows, `.deck` 100px) with the dock below, OR the map with its joystick in exactly the height
+they give up (`layoutNav` measures `.controls` before and after; `mapRows` fits as many odd rows as that holds and
+stretches the squares; `mapShown`, `mapFit`; `renderDock` keeps the dock hidden while the map shows); the way back is a
+按鈕 button under the joystick (`#panelBack` in `.stickcol`, owner 2026-12-15: so the map can show more); the dock's
+first tab (地圖) brings the map; a fight shows the buttons until it ends. (owner's wish 2026-12-11: map and text swapped): the map strip (13×5 tiles, 9×5 beside the joystick). Tapping a
 square walks there by itself (client BFS over walkable tiles, a fresh path before each step, each step a normal move;
 any other command stops it; tap yourself = look). Beside it a joystick (hold and drag = keep walking, light tap = look),
 on the right, left or off from the ☰ sheet (`blockverse.stick`). Bottom: the pad (only when both map and joystick are

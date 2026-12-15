@@ -1164,7 +1164,7 @@ function setChips(list: Chip[], inline = false): void {
 /** The dock: 眼前 / 去 / 武功 / 背包 / 更多, the current one lit. */
 function renderDock(playing: boolean): void {
   const dock = $("dock");
-  dock.hidden = !playing;
+  dock.hidden = !playing || mapShown;
   for (const b of dock.querySelectorAll<HTMLButtonElement>("button")) b.classList.toggle("on", b.dataset.tab === dockTab);
 }
 
@@ -1220,6 +1220,7 @@ function openJoin(kind: "join" | "host" | "online"): void {
   $("joinSheet").hidden = false;
   (join ? $("joinCode") : $("joinPass")).focus();
 }
+$("panelBack").onclick = () => { setPanel("chips"); showMain(); };
 $("joinClose").onclick = () => { $("joinSheet").hidden = true; };
 $("joinSheet").addEventListener("click", (e) => { if (e.target === $("joinSheet")) $("joinSheet").hidden = true; });
 $("joinForm").addEventListener("submit", (e) => {
@@ -1247,7 +1248,19 @@ const dirChips = (verb: string, extra = ""): Chip[] =>
 let typingOn = true;
 try { typingOn = localStorage.getItem("blockverse.typing") !== "0"; } catch { /* ignore */ }
 /** Rows above and below you on the map: more when the typing bar is tucked away. */
-function mapRows(): number { return typingOn ? 2 : 3; }
+/** Whether the map is showing (in the buttons' place), and the height it has there. */
+let mapShown = false;
+let mapFit = 0;
+/** Rows of the map above and below you: as many as fit in the space the buttons and the dock leave. */
+function mapRows(): number {
+  if (!mapShown || !mapFit) { mapEl.style.gridAutoRows = ""; return typingOn ? 2 : 3; }
+  const row = typingOn ? 26 : 30;
+  let n = Math.max(3, Math.floor((mapFit - 16 + 2) / (row + 2)));
+  if (n % 2 === 0) n--;
+  // the squares grow to fill the height exactly
+  mapEl.style.gridAutoRows = `${Math.floor((mapFit - 16 - (n - 1) * 2) / n)}px`;
+  return (n - 1) / 2;
+}
 function setTyping(on: boolean): void {
   typingOn = on;
   try { localStorage.setItem("blockverse.typing", on ? "1" : "0"); } catch { /* ignore */ }
@@ -1697,16 +1710,26 @@ function layoutNav(): void {
   const p = game?.players.get(ME);
   // a fight needs its buttons: the map steps aside until it is over
   const showMap = panel === "map" && !!p?.character && !p.martial?.fight;
-  // the map and the buttons take turns in one panel of the same height, so the text above never moves when they swap
-  // (owner 2026-12-15: swapping made the text jump, and a map laid over the text was hard to use)
-  const nav = $("navbar"), deck = document.querySelector<HTMLElement>(".deck")!;
-  nav.hidden = false;
+  // the map takes the place of the buttons AND the dock below them, in exactly their height, so the text above never moves
+  // when they swap (owner 2026-12-15: swapping made the text jump; an overlay was hard to use; the bottom row may go too,
+  // leaving only a way back)
+  const nav = $("navbar"), deck = document.querySelector<HTMLElement>(".deck")!, dock = $("dock");
+  const playing = !wizard && !!p?.character;
+  mapShown = false;
+  nav.hidden = true;
   deck.hidden = false;
-  const h = nav.offsetHeight;
-  if (h > 0) document.documentElement.style.setProperty("--panel-h", `${h}px`);
-  nav.hidden = !showMap;
-  deck.hidden = showMap;
-  $("hereLabel").textContent = showMap ? tr("按鈕") : tr("地圖");
+  dock.hidden = !playing;
+  const top = deck.getBoundingClientRect().top;
+  const h = Math.round((playing ? dock : deck).getBoundingClientRect().bottom - top);
+  if (showMap && h > 0) {
+    mapShown = true;
+    deck.hidden = true;
+    dock.hidden = true;
+    nav.hidden = false;
+    nav.style.height = `${h}px`;
+    mapFit = h;
+  }
+  $("hereLabel").textContent = tr("地圖");
   mapEl.hidden = !mapOn;
   $("stick").hidden = !stick;
   $("navbar").classList.toggle("left", stickSide === "left");

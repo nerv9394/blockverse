@@ -199,8 +199,11 @@ body.typing-off .minimap { grid-auto-rows: 30px; }
 .sheet-sub { font-size: 14px; color: var(--muted); margin: 14px 0 6px; font-weight: normal; }
 .list .row .chip.grow { text-align: left; }
 
-/* the map and the buttons take turns in one panel of the same height (--panel-h, measured from the map) */
-.deck { height: var(--panel-h, auto); }
+/* the buttons: two rows that wrap; the map takes their place and the dock's, in the same height */
+.deck { height: 100px; }
 .deck .menu { height: 100%; }
 .deck .chips.row { flex-wrap: wrap; align-content: flex-start; overflow-y: auto; overflow-x: hidden; height: 100%; }
 .deck .chips.row.more { -webkit-mask-image: none; mask-image: none; }
+.navbar { position: relative; box-sizing: border-box; }
+.panelback { position: absolute; top: 6px; right: 8px; z-index: 3; min-height: 36px; padding: 0 12px; font-size: 14px; }
+.navbar.left .panelback { right: auto; left: 8px; }

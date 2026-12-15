@@ -1749,7 +1749,7 @@ function layoutNav(): void {
     nav.style.height = `${h}px`;
     mapFit = h;
     // the joystick and the way back fit the strip
-    const knob = `${Math.max(56, Math.min(112, h - 16 - 42))}px`;
+    const knob = `${Math.max(36, Math.min(112, h - 16 - 42))}px`;
     $("stick").style.width = knob; $("stick").style.height = knob;
   }
   $("hereLabel").textContent = mapShown ? tr("按鈕") : tr("地圖");
@@ -1836,6 +1836,12 @@ function drawMap(): void {
     cells.push(key as unknown as HTMLSpanElement);
   }
   mapEl.replaceChildren(...cells);
+  // the map never grows past its strip (owner 2026-12-15: "地圖還是會擋到文字"): the players' key takes its row out of the squares
+  if (mapShown && mapFit) {
+    const n = mapRows() * 2 + 1 + (seen.length ? 1 : 0); // the key is a row of the grid too
+    const rowH = Math.max(12, Math.floor((mapFit - 16 - (n - 1) * 2) / n));
+    mapEl.style.gridAutoRows = `${rowH}px`;
+  }
 }
 
 /** A steady colour for each player, so the same friend always looks the same on the map. */
@@ -2332,6 +2338,17 @@ mapEl.addEventListener("pointercancel", () => endMapTouch(false));
 // iPhone zooms on a quick second tap: the map never zooms (the page has touch-action: manipulation)
 mapEl.addEventListener("dblclick", (e) => e.preventDefault());
 mapEl.addEventListener("touchend", (e) => e.preventDefault(), { passive: false });
+// a quick second tap anywhere else (the strip around the map, the 按鈕 button, the chips) must not zoom the page either
+// (owner 2026-12-15: "double click 地圖又會放大"): the second touch's default is dropped and a button still gets its tap
+let lastTouchEnd = 0;
+document.addEventListener("touchend", (e) => {
+  const t = e.target as HTMLElement;
+  const quick = e.timeStamp - lastTouchEnd < 400;
+  lastTouchEnd = e.timeStamp;
+  if (!quick || e.defaultPrevented || t.closest("input, textarea, select")) return;
+  e.preventDefault();
+  t.closest<HTMLElement>("button, [role=button]")?.click();
+}, { passive: false });
 
 
 const ARROWS: Record<string, DirId> = { ArrowUp: "n", ArrowDown: "s", ArrowLeft: "w", ArrowRight: "e" };

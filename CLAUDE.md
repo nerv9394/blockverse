@@ -489,7 +489,8 @@ in localStorage, unread badge; never cleared by 清屏; typing there talks on ch
 the text one panel (owner 2026-12-15, after trying an overlay: walking by the map needs no buttons, the text must not jump
 or be covered, and the bottom row may go too): the buttons (two wrapping rows, `.deck` 100px) with the dock below, OR the map with its joystick in exactly the height
 they give up (`layoutNav` measures `.controls` before and after; `mapRows` fits as many odd rows as that holds and
-stretches the squares; `mapShown`, `mapFit`; `renderDock` keeps the dock hidden while the map shows); the way back is a
+stretches the squares; `mapShown`, `mapFit`; `renderDock` keeps the dock hidden while the map shows; the strip clips (`overflow: hidden`) and
+`drawMap` shrinks the squares so the players' key row fits too: the map never covers the text); the way back is a
 按鈕 button under the joystick (`#panelBack` in `.stickcol`, owner 2026-12-15: so the map can show more); the dock's
 first tab (地圖) brings the map; a fight shows the buttons until it ends. (owner's wish 2026-12-11: map and text swapped): the map strip (13×5 tiles, 9×5 beside the joystick). Tapping a
 square walks there by itself (client BFS over walkable tiles, a fresh path before each step, each step a normal move;
@@ -516,7 +517,8 @@ the group stays open while you tap in it); 去… lists gates last. A line that 
 heard elsewhere); 任務 lists 江湖奇遇 done and how many more this world holds (never which); counts like 三下 repeat only real commands, never say or emote. The ▾ button tucks the
 typing bar away (`blockverse.typing`), giving the map 7 rows of bigger squares; a ⌨ 打字 chip brings it back.
 說明 is paged (`data/help.ts`, HELP_TOPICS: 入門 角色 武功 戰鬥 物品 買賣 任務 技藝 聊天 幫派 建造 多人 設定): `help` lists pages
-as chips, `help <頁>` shows one. 44px touch targets, 16px inputs. UI and game text in Traditional Chinese, Taiwan written style (台灣書面語; owner's wish
+as chips, `help <頁>` shows one. 44px touch targets, 16px inputs. No double-tap zoom: touch-action manipulation everywhere, and a quick second touchend is
+dropped page-wide (a button still gets its click). UI and game text in Traditional Chinese, Taiwan written style (台灣書面語; owner's wish
 2026-12-11: no Cantonese in game text). Command words keep both: Mandarin and Cantonese (挖/掘, 撿/執, 看/睇, 說/講);
 where a command word is shown (verbs and socials lists, hints), the first non-ASCII word is used, so keep it 書面語.
 Commands are free-form (owner's wish 2026-12-10, "唔好咁死"): `C.verbs` holds every word for each command

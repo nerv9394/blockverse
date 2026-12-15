@@ -204,7 +204,7 @@ body.typing-off .minimap { grid-auto-rows: 30px; }
 .deck .menu { height: 100%; }
 .deck .chips.row { flex-wrap: wrap; align-content: flex-start; overflow-y: auto; overflow-x: hidden; height: 100%; }
 .deck .chips.row.more { -webkit-mask-image: none; mask-image: none; }
-.navbar { position: relative; box-sizing: border-box; }
+.navbar { position: relative; box-sizing: border-box; overflow: hidden; align-items: flex-start; }
 /* with the map up, the dock goes too; the way back sits under the joystick */
-.stickcol { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.stickcol { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; align-self: stretch; }
 .panelback { min-height: 36px; padding: 0 14px; font-size: 14px; }

@@ -2067,6 +2067,9 @@ function guestReady(): void {
   loadChat();
   rejoin = null;
   out(tr("══ 已加入房 {0} ══　世界「{1}」", roomCode, game.world.seedText), "title");
+  // the top bar and map are the room's now, not your own world's (owner 2026-12-15: the old character showed while making a new one)
+  updateStatus();
+  drawMap();
   const p = game.players.get(ME)!;
   if (p.character) {
     out(tr("歡迎回來，{0}。", p.character.name), "good");

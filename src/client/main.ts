@@ -904,6 +904,16 @@ const REPEAT_MAX = 20;
 let lastLine = "";
 /** What ↻ shows for lastLine: the chip that ran it, or the line typed. */
 let lastLabel = "";
+/** The last few commands run (owner 2026-12-15: 按鍵 history up to 5), newest first, each a ↻ chip; kept per browser.
+ *  Walking and looking are left out, they would wash everything else away. */
+const HISTORY_MAX = 5;
+let history: { line: string; label: string }[] = [];
+try { history = JSON.parse(localStorage.getItem("blockverse.history") ?? "[]").slice(0, HISTORY_MAX); } catch { history = []; }
+let historyTap: { line: string; label: string } | null = null;
+function remember(line: string, label: string): void {
+  history = [{ line, label }, ...history.filter((h) => h.line !== line)].slice(0, HISTORY_MAX);
+  try { localStorage.setItem("blockverse.history", JSON.stringify(history)); } catch { /* ignore */ }
+}
 /** Label of the chip being tapped, while its command runs. */
 let tapLabel = "";
 let repeat: { line: string; left: number } | null = null;
@@ -1038,7 +1048,11 @@ function run(input: string, fromAi = false, again = false): void {
   if (c.kind === "error" && !fromAi && aiOn && aiReady()) { notUnderstood(input, c.message, "", []); return; }
   switch (c.kind) {
     case "action":
-      if (!again && !fromAi) { lastLine = input.trim(); lastLabel = (tapLabel.startsWith("↻") ? lastLabel : tapLabel) || lastLine; }
+      if (!again && !fromAi) {
+        lastLine = input.trim();
+        lastLabel = historyTap?.line === lastLine ? historyTap.label : (tapLabel.startsWith("↻") ? lastLabel : tapLabel) || lastLine;
+        if (!["move", "look"].includes(c.action.type)) remember(lastLine, lastLabel);
+      }
       else if (again && repeat) lastLine = repeat.line;
       act(c.action);
       break;
@@ -1112,7 +1126,7 @@ let mainKey = "";
 function stateKey(): string {
   const p = game?.players.get(ME);
   const m = p?.martial;
-  return p && m ? `${!!m.fight}|${!!m.busy}|${m.neili >= 20}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}|${Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length}` : "";
+  return p && m ? `${!!m.fight}|${!!m.busy}|${m.neili >= 20}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}|${Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length}|${history.map((h) => h.line).join("\u0001")}` : "";
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>("#dock button")) b.onclick = () => openTab(b.dataset.tab ?? "here");
 
@@ -1373,7 +1387,7 @@ function mainChips(): Chip[] {
     if (mineHere || (!game.world.isTown(p.x, p.y) && (Object.values(DIRS)).some((d) => (C.tiles.get(game.world.get(p.x + d.dx, p.y + d.dy))?.hardness ?? 0) > 0))) now.push({ label: tr("挖…"), onTap: digChips });
     if (Object.keys(p.inventory).some((id) => p.inventory[id] > 0 && C.items.get(id)?.rod) && Object.values(DIRS).some((d) => game.world.get(p.x + d.dx, p.y + d.dy) === "water")) now.push(cmd(tr("釣魚"), "fish"));
   }
-  if (lastLine) now.push({ label: `↻ ${[...(lastLabel || lastLine)].slice(0, 6).join("")}`, onTap: () => run("再") });
+  for (const h of history) now.push({ label: `↻ ${[...h.label].slice(0, 6).join("")}`, onTap: () => { historyTap = h; try { run(h.line); } finally { historyTap = null; } } });
   return [
     cmd(tr("看"), "look"),
     ...now,

@@ -41,6 +41,8 @@ export interface Martial {
   tribulation?: { left: number; to: number };
   /** 車馬行 stood at (NPC ids): where a 轎 or a horse can take you. */
   stations?: string[];
+  /** A companion NPC at your side (rules/ally.ts): its id and heartbeats left. */
+  ally?: { npc: string; left: number };
   /** On the road in a hired 轎 or on a horse: to that station, heartbeats left (rules/travel.ts). */
   journey?: { to: string; how: "jiao" | "ma"; left: number; cells?: number };
   /** Money carried and in the bank, in 文 (copper coins). */

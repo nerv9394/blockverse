@@ -86,6 +86,8 @@ export const VERBS: VerbDef[] = [
   { id: "fish", words: ["fish", "釣魚", "垂釣", "下竿", "釣"] },
   { id: "sedan", words: ["坐轎", "僱轎", "乘轎", "sedan"] },
   { id: "ride", words: ["騎馬", "租馬", "僱馬", "ride"] },
+  { id: "hire", words: ["hire", "邀同行", "邀請", "僱用", "調派", "同行"] },
+  { id: "unhire", words: ["unhire", "散夥", "解僱", "分道揚鑣", "分手"] },
   { id: "gamble", words: ["gamble", "押", "賭", "擲骰", "賭大小", "下注"] },
   { id: "cricket", words: ["cricket", "鬥蟲", "鬥蟋蟀", "鬥促織", "鬥蛐蛐", "鬥蟀"] },
   { id: "recruit", words: ["recruit", "募兵", "招兵", "徵兵", "點兵"] },

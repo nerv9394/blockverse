@@ -133,6 +133,13 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - 青石鎮 everyday errands (owner 2026-12-16: more work so a newcomer is never stuck for money), all repeatable: 胡大夫 採藥
   (three 草藥, 250 文), 張鐵匠 收鐵 (five 鐵 after 送鐵, 400), 王教頭 清剿野狗 (five 野狗 after the first hunt, 300), 錢掌櫃 送信 (to
   茉花村's 丁家莊大廳, minExp 300, 400). The 接任務 chip shows only when a quest within the player's experience is open.
+- 同行 (owner 2026-12-16: 名、利、權, three ways to bring a strong NPC to fight for you, each dearer than training yourself;
+  rules/ally.ts): `NpcDef.ally` {way, virtue | price | degree, ticks}: 名 (`fame`: 正邪 ≥ virtue and it costs that much: 展昭 150,
+  武松 200, 秦瓊 150, 歐陽春 300; leaves if you turn 邪), 利 (`money`: 時遷 15000, 程咬金 30000, 鄧車 60000 文), 權 (`power`: an
+  office, each call +1 taint: 捕頭 for 知縣, 牛皋 for 統制). `hire` / `unhire` (邀同行 / 僱用 / 調派, 散夥; chips on the person and
+  請X回去 in 眼前); one at a time (`Martial.ally` {npc, left: ALLY_TICKS 600}, `NpcState.ally`); `allyTick` keeps it at your side
+  (no wandering) and joins your fight; its kills count for your quests and 正邪 (in `die`), never your experience; it goes
+  home when time is up, when you fall, or when it falls.
 - More everyday: 釣魚 (rules/fishing.ts: a rod `ItemDef.rod` beside water, `fish` costs `FISH_JING` 精; catches are items with
   `ItemDef.catch` {weight, level} drawn by weight under the 釣魚 art (`SkillDef.angling`, taught by 茉花村's 老漁翁, who sells
   魚竿); a 釣魚 chip shows by water); 懸賞 (清平縣 捕頭 ~懸賞: repeatable kill notices for 山賊, 野狗, 九尾狐, 狍鴞, 猾褢).

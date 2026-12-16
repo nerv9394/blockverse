@@ -22,6 +22,7 @@ import { cricketRules } from "./rules/cricket.js";
 import { diceRules } from "./rules/dice.js";
 import { fishingRules } from "./rules/fishing.js";
 import { journeyTick, noteStation, travelRules } from "./rules/travel.js";
+import { allyRules, allyTick, part } from "./rules/ally.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, guardOf, partyRules } from "./rules/party.js";
 import { bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, mealOf, mealTick, stagger, startMeal } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
@@ -143,6 +144,9 @@ export type Action =
   | { type: "fish"; player: string }
   /** 坐轎 / 騎馬 from a 車馬行 to another one stood at (rules/travel.ts). */
   | { type: "travel"; player: string; how: "jiao" | "ma"; to?: string }
+  /** 同行: bring a companion NPC along (rules/ally.ts), or send it home. */
+  | { type: "hire"; player: string; target: string }
+  | { type: "unhire"; player: string }
   | { type: "gamble"; player: string; target: string; big?: boolean; stake?: number }
   | { type: "keep"; player: string; item: string; on: boolean }
   | { type: "abandon"; player: string; skill: string; confirm?: string }
@@ -228,6 +232,8 @@ export interface NpcState {
   cool?: Record<string, number>;
   /** Reaction id -> players who already saw a once-only reaction. */
   once?: Record<string, string[]>;
+  /** The player it walks and fights beside (rules/ally.ts). */
+  ally?: string;
 }
 
 /** 貪名 at which the 御史 impeaches. */
@@ -1165,7 +1171,7 @@ export class Game {
         return { ok: true, message: `+${r.output.count} ${C.items.get(r.output.item)?.name}${notes.length ? `\n${notes.join("\n")}` : ""}` };
       }
     }
-    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
+    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */
@@ -1185,6 +1191,7 @@ export class Game {
     for (const pl of this.players.values()) if (pl.martial?.tribulation) tribulationTick(this, pl);
     for (const pl of this.players.values()) if (pl.martial?.army) armyTick(this, pl);
     for (const pl of this.players.values()) if (pl.martial?.journey) journeyTick(this, pl);
+    for (const pl of this.players.values()) if (pl.martial?.ally) allyTick(this, pl);
     if (clockAt(this.time).day !== clockAt(this.time - 1).day) this.payDay();
     this.npcLife();
     for (const id of [...this.players.keys(), ...this.npcs.keys()]) {
@@ -1606,7 +1613,7 @@ export class Game {
       recover(m, npcAttrs(def), this.time, hurtPools(m));
       const preyHere = () => [...this.players.values()].find((p) => p.character && p.martial && !p.martial.faint && !p.martial.hidden && !p.away && p.x === s.x && p.y === s.y);
       // a beast with someone to bite stays put; otherwise it may roam
-      if (def.wander && !m.fight && !m.faint && !m.stun && this.about(def, s) && !(def.aggressive && preyHere())) this.wander(s, def);
+      if (def.wander && !s.ally && !m.fight && !m.faint && !m.stun && this.about(def, s) && !(def.aggressive && preyHere())) this.wander(s, def);
       if (!def.aggressive || m.fight || m.faint || m.stun) continue;
       const prey = preyHere();
       // fog and heavy rain hide you from beasts in the wild
@@ -1716,6 +1723,23 @@ export class Game {
       }
       if (a.m.master === d.id) { delete a.m.master; this.emit({ to: a.id, text: tr("你親手殺了自己的師父，從此被逐出師門！") }); }
     }
+    // a companion's kill counts for its employer's errands and name, not for experience (rules/ally.ts)
+    const boss = !a.player && !d.player ? this.players.get(this.npcs.get(a.id)?.ally ?? "") : undefined;
+    if (boss?.martial) {
+      const bm = boss.martial;
+      const k = karmaOf(C.npcs.get(d.id)!);
+      if (k) bm.virtue = (bm.virtue ?? 0) + k;
+      for (const act of actives(bm.quests)) {
+        const q = C.quests.get(act.id);
+        if (q && "kill" in q.goal && q.goal.kill.npc === d.id && act.progress < q.goal.kill.count) {
+          act.progress += 1;
+          this.emit({ to: boss.id, text: tr("（任務「{0}」：{1}{2}）", q.name, this.goalOf(q, act.progress), act.progress >= q.goal.kill.count ? tr("，可以回去交差了") : "") });
+        }
+      }
+    }
+    // a companion who falls is gone from your side
+    const fallen = !d.player ? this.npcs.get(d.id)?.ally : undefined;
+    if (fallen) { const emp = this.players.get(fallen); if (emp?.martial?.ally?.npc === d.id) delete emp.martial.ally; delete this.npcs.get(d.id)!.ally; }
     if (!d.player) {
       for (const dr of C.npcs.get(d.id)?.drops ?? []) if (this.rand() < dr.chance) addGround(this, d.x, d.y, dr.item, dr.count ?? 1);
       const s = this.npcs.get(d.id)!;
@@ -1725,6 +1749,7 @@ export class Game {
     }
     const p = this.players.get(d.id)!;
     const m = p.martial!;
+    if (m.ally) part(this, p, "{0}見你倒下，嘆了口氣，自己走了。");
     m.exp -= Math.floor(m.exp / 50);
     m.money = 0;
     delete m.fight; delete m.faint; delete m.busy;

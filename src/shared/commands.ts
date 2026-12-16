@@ -503,6 +503,10 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     }
     case "fish":
       return { kind: "action", action: { type: "fish", player } };
+    case "hire":
+      return rest ? { kind: "action", action: { type: "hire", player, target: rest } } : { kind: "error", message: tr("請誰同行？例如 邀同行 展昭") };
+    case "unhire":
+      return { kind: "action", action: { type: "unhire", player } };
     case "sedan": case "ride": {
       const to = rest.replace(/^(?:去|到|往)/, "").trim();
       return { kind: "action", action: { type: "travel", player, how: verb === "sedan" ? "jiao" : "ma", ...(to ? { to } : {}) } };

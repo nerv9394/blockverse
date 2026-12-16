@@ -3494,3 +3494,45 @@ test("青石鎮 everyday errands: 採藥 pays and comes again; 送信 waits for 
   assert.equal(g.apply({ type: "quest", player: "p", target: "錢掌櫃" }).ok, true);
   assert.equal(cur(m).id, "qian-songxin");
 });
+
+test("同行: 名 (a 俠客 for a high 正邪, paid in it), 利 (a great sum), 權 (an office, at the price of taint); the companion follows and joins the fight", () => {
+  const g = new Game("tongxing", 42);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  to("zhanzhao");
+  assert.equal(g.apply({ type: "hire", player: "p", target: "展昭" }).ok, false, "no name yet");
+  m.virtue = 200;
+  assert.equal(g.apply({ type: "hire", player: "p", target: "展昭" }).ok, true);
+  assert.equal(m.virtue, 50, "a debt of honour");
+  const zz = g.npcs.get("zhanzhao");
+  // he walks along
+  const dog = g.npcs.get("yegou");
+  p.x = dog.x; p.y = dog.y;
+  g.apply({ type: "tick", player: "p" });
+  assert.ok(zz.x === p.x && zz.y === p.y, "follows");
+  // and joins the fight
+  assert.equal(g.apply({ type: "kill", player: "p", target: "野狗" }).ok, true);
+  g.apply({ type: "tick", player: "p" });
+  assert.ok(zz.m.fight?.target === "yegou" || g.npcs.get("yegou").dead, "joins in");
+  for (let i = 0; i < 30 && !g.npcs.get("yegou").dead; i++) g.apply({ type: "tick", player: "p" });
+  assert.ok(g.npcs.get("yegou").dead);
+  // only one at a time; 散夥 sends him home
+  assert.equal(g.apply({ type: "unhire", player: "p" }).ok, true);
+  assert.ok(!m.ally && !zz.ally);
+  // 利: money
+  to("chengyaojin");
+  m.money = 1_000;
+  assert.equal(g.apply({ type: "hire", player: "p", target: "程咬金" }).ok, false);
+  m.money = 50_000;
+  assert.equal(g.apply({ type: "hire", player: "p", target: "程咬金" }).ok, true);
+  assert.equal(m.money, 20_000);
+  g.apply({ type: "unhire", player: "p" });
+  // 權: an office, and taint
+  to("butou");
+  assert.equal(g.apply({ type: "hire", player: "p", target: "捕頭" }).ok, false);
+  m.degrees = { ...(m.degrees ?? {}), 官職: "zhixian" };
+  const t0 = m.taint ?? 0;
+  assert.equal(g.apply({ type: "hire", player: "p", target: "捕頭" }).ok, true);
+  assert.equal(m.taint, t0 + 1);
+});

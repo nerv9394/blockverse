@@ -167,6 +167,7 @@ export function checkContent(): string[] {
   for (const reg of Object.values(C) as Registry<{ id: string }>[]) for (const d of reg.dupes ?? []) bad.push(`${reg.kind}: id ${d} given twice`);
   for (const t of C.tiles.list()) if (t.drop) need(C.items.has(t.drop), `tile ${t.id}: drop ${t.drop}`);
   for (const i of C.items.list()) if (i.places) need(C.tiles.has(i.places), `item ${i.id}: places ${i.places}`);
+  for (const n of C.npcs.list()) if (n.ally?.way === "power") need(!!n.ally.degree && C.degrees.has(n.ally.degree), `npc ${n.id}: ally degree ${n.ally.degree}`);
   for (const i of C.items.list()) if (i.weapon) need(!!C.skills.find((s) => !s.basic && s.weapon === i.weapon!.kind), `item ${i.id}: no skill for weapon ${i.weapon.kind}`);
   for (const t of C.roomtexts.list()) need(C.tiles.has(t.id) && t.names.length > 0 && t.descs.length > 0, `roomtext ${t.id}`);
   need(C.shichen.size === 12, "shichen: need exactly 12");

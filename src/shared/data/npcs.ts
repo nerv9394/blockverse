@@ -172,6 +172,7 @@ export const NPCS: NpcDef[] = [
   },
   {
     id: "zhanzhao", name: "展昭", title: "南俠", ids: ["zhan zhao", "zhanzhao", "zhan"], gender: "male", tags: ["俠客", "師父"],
+    ally: { way: "fame", virtue: 150 },
     desc: "一位二十出頭的年輕俠客，劍眉星目，身穿藍衫，腰間掛著一把古樸的寶劍，坐在那裡就像一隻收起爪子的貓。",
     home: { tile: "inn" },
     greet: "展昭抬頭望了你一眼，向你拱一拱手。",
@@ -201,6 +202,7 @@ export const NPCS: NpcDef[] = [
   },
   {
     id: "ouyangchun", name: "歐陽春", title: "北俠", ids: ["ouyang chun", "ouyangchun", "ouyang"], gender: "male", tags: ["俠客", "師父"],
+    ally: { way: "fame", virtue: 300 },
     desc: "一位四十多歲的大漢，一把紫色長鬚垂在胸前，背著一口刀，坐在蒲團上，神態從容。",
     home: { tile: "temple" },
     greet: "歐陽春捋一捋紫鬚，微微一笑。",
@@ -804,6 +806,7 @@ export const NPCS: NpcDef[] = [
   },
   {
     id: "shiqian", name: "時遷", title: "鼓上蚤", ids: ["shi qian", "shiqian"], gender: "male", tags: ["梁山"],
+    ally: { way: "money", price: 15_000 },
     desc: "一個瘦小精幹的漢子，眼睛賊亮，走路輕得像隻跳蚤，一轉眼就上了房梁。",
     home: { room: "ls_loft" },
     greet: "時遷從房梁上探出頭來：「嘿嘿，兄弟，你身上有好東西沒有？」",
@@ -1264,6 +1267,7 @@ export const NPCS: NpcDef[] = [
   },
   {
     id: "wusong", name: "武松", title: "行者", ids: ["wu song", "wusong"], gender: "male", tags: ["俠客"],
+    ally: { way: "fame", virtue: 200 },
     desc: "一條身長八尺的大漢，相貌堂堂，渾身上下有千百斤氣力，手裡提著一條哨棒，正一碗一碗地喝酒。",
     home: { room: "jy_inn" },
     greet: "武松把碗一放：「你也是要過岡的？」",
@@ -1732,6 +1736,7 @@ export const NPCS: NpcDef[] = [
   },
   {
     id: "niugao", name: "牛皋", ids: ["niu gao", "niugao"], gender: "male", tags: ["鎮民", "商人"],
+    ally: { way: "power", degree: "tongzhi" },
     desc: "一個黑臉大漢，手執兩條鐵鐧，大口吃肉，大碗喝酒，說話粗聲粗氣，卻是個直心腸。",
     home: { room: "dj_camp" },
     greet: "牛皋把肉一放：「你是來投軍的？好！俺最愛跟有本事的人打交道！」",
@@ -2199,6 +2204,7 @@ export const NPCS: NpcDef[] = [
   },
   {
     id: "dengche", name: "鄧車", title: "神手大聖", ids: ["deng che", "dengche"], gender: "male", tags: ["惡霸", "師父"],
+    ally: { way: "money", price: 60_000 },
     desc: "一個瘦長的漢子，手腳細長，十指如鉤，腰間掛著一張彈弓。他是襄陽王府的頭號高手，飛簷走壁，偷盜擒拿，樣樣精通。",
     home: { room: "xy_deng" },
     greet: "鄧車頭也不回，一彈子打在石壁上：「有話快說。」",
@@ -2265,6 +2271,7 @@ export const NPCS: NpcDef[] = [
   // ---------- 長葉林 (world generation 27; 《說唐》) ----------
   {
     id: "chengyaojin", name: "程咬金", title: "混世魔王", ids: ["cheng yaojin", "chengyaojin", "程知節"], gender: "male", tags: ["賊"],
+    ally: { way: "money", price: 30_000 },
     desc: "一個身長八尺的黑臉大漢，虎背熊腰，手提一柄宣花斧，說話粗聲大嗓，笑起來震得屋瓦都響。",
     home: { room: "cy_you" },
     greet: "程咬金把斧頭往地上一頓：「呔！來者何人？哈哈，說笑的，進來喝酒！」",
@@ -2287,6 +2294,7 @@ export const NPCS: NpcDef[] = [
   },
   {
     id: "qinqiong", name: "秦瓊", title: "秦叔寶", ids: ["qin qiong", "qinqiong", "shubao"], gender: "male", tags: ["俠客"],
+    ally: { way: "fame", virtue: 150 },
     desc: "一個面如淡金的漢子，身材魁偉，腰懸一對熟銅鐧，人稱「賽專諸，似孟嘗」。他如今是濟南府的捕頭。",
     home: { room: "cy_qin" },
     greet: "秦瓊抱拳道：「在下秦瓊，山東歷城人。朋友是走哪條路的？」",
@@ -2574,6 +2582,7 @@ export const NPCS: NpcDef[] = [
   // everyday: a 捕頭 posting bounties in 清平縣 (world generation 18 on); 茉花村's 老漁翁 teaches 釣魚
   {
     id: "butou", name: "捕頭", ids: ["butou", "捕頭"], gender: "male", tags: ["武師"],
+    ally: { way: "power", degree: "zhixian" },
     desc: "一個精悍的捕頭，腰掛鐵尺鎖鏈，手裡拿著一疊海捕文書，正往牆上貼。",
     home: { room: "qp_gate" },
     greet: "捕頭打量著你：「要領賞嗎？牆上的海捕文書，看準了再接。」",

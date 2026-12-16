@@ -3470,3 +3470,27 @@ test("激發 with only the special's name: every basic it serves at once; short 
   assert.equal(run("enable parry none").ok, true);
   assert.equal(m.enabled.sword, "nanxiajian");
 });
+
+test("青石鎮 everyday errands: 採藥 pays and comes again; 送信 waits for some experience", () => {
+  const g = new Game("errands");
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  to("hudafu");
+  (m.quests ??= { done: {} }).done["destiny-herbs"] = 1; // a 醫者 is offered that one first
+  for (let round = 0; round < 2; round++) {
+    assert.equal(g.apply({ type: "quest", player: "p", target: "胡大夫" }).ok, true);
+    assert.equal(cur(m).id, "hu-caiyao");
+    p.inventory.caoyao = 3;
+    const money = m.money;
+    assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+    assert.equal(m.money - money, 250);
+  }
+  to("qianzhanggui");
+  m.quests.done["guide-temple"] = 1;
+  m.exp = 0;
+  assert.equal(g.apply({ type: "quest", player: "p", target: "錢掌櫃" }).ok, false, "not yet");
+  m.exp = 500;
+  assert.equal(g.apply({ type: "quest", player: "p", target: "錢掌櫃" }).ok, true);
+  assert.equal(cur(m).id, "qian-songxin");
+});

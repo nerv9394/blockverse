@@ -1402,4 +1402,33 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 4_000, pot: 1_500, money: 25_000, virtue: -10 },
     against: ["fl-zhengfang"],
   },
+  // ---------- 青石鎮 everyday errands (owner 2026-12-16: more work for newcomers, so nobody is stuck for money) ----------
+  {
+    id: "hu-caiyao", name: "採藥", giver: "hudafu", repeat: true,
+    intro: "胡大夫道：「藥舖裡的草藥又不夠了。城外山野裡搜一搜（search），常能找到草藥，採三份來，我照價收。」",
+    done: "胡大夫把草藥攤開聞了聞：「成色不錯。」數了錢給你。",
+    goal: { bring: { item: "caoyao", count: 3 } },
+    reward: { exp: 15, money: 250 },
+  },
+  {
+    id: "smith-shoutie", name: "收鐵", giver: "zhangtiejiang", repeat: true, needs: "smith-iron",
+    intro: "張鐵匠道：「上回那幾塊鐵不錯。往後再有鐵礦，五塊一批送來，我按批給錢。」",
+    done: "張鐵匠掂了掂鐵塊：「好！這是工錢。」",
+    goal: { bring: { item: "iron", count: 5 } },
+    reward: { exp: 20, money: 400 },
+  },
+  {
+    id: "wang-qinggou", name: "清剿野狗", giver: "wangjiaotou", repeat: true, needs: "wang-dogs",
+    intro: "王教頭道：「城外的野狗又多起來了，咬傷了好幾個挑夫。去打五隻回來，鎮上湊了點錢給你。」",
+    done: "王教頭拍拍你的肩：「好樣的！鎮上的人都記著你。」",
+    goal: { kill: { npc: "yegou", count: 5 } },
+    reward: { exp: 40, pot: 10, money: 300 },
+  },
+  {
+    id: "qian-songxin", name: "送信", giver: "qianzhanggui", repeat: true, minExp: 300,
+    intro: "錢掌櫃從櫃檯底下抽出一封信：「茉花村丁家莊有筆賬要對，替我把信送到丁家大廳。路上小心。」",
+    done: "錢掌櫃點點頭，撥了幾下算盤：「辛苦了，這是腳錢。」",
+    goal: { visit: { room: "mh_hall", name: "茉花村丁家莊大廳" } },
+    reward: { exp: 30, money: 400 },
+  },
 ];

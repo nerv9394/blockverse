@@ -130,6 +130,9 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   keeper, priced per cell) puts you on the road (`Martial.journey`, heartbeats by speed; nothing else allowed; halt gets off,
   no refund); 轎 5 文 a cell at 3 cells a beat, 馬 2 文 at 8 but costs 氣 (a third of the cells) and 精 (a sixth) on arrival.
   御劍術 now has `fly` 30: a 修士 flies with it like 筋斗雲 but only with a sword in hand (🗡 chips in 去…).
+- 青石鎮 everyday errands (owner 2026-12-16: more work so a newcomer is never stuck for money), all repeatable: 胡大夫 採藥
+  (three 草藥, 250 文), 張鐵匠 收鐵 (five 鐵 after 送鐵, 400), 王教頭 清剿野狗 (five 野狗 after the first hunt, 300), 錢掌櫃 送信 (to
+  茉花村's 丁家莊大廳, minExp 300, 400). The 接任務 chip shows only when a quest within the player's experience is open.
 - More everyday: 釣魚 (rules/fishing.ts: a rod `ItemDef.rod` beside water, `fish` costs `FISH_JING` 精; catches are items with
   `ItemDef.catch` {weight, level} drawn by weight under the 釣魚 art (`SkillDef.angling`, taught by 茉花村's 老漁翁, who sells
   魚竿); a 釣魚 chip shows by water); 懸賞 (清平縣 捕頭 ~懸賞: repeatable kill notices for 山賊, 野狗, 九尾狐, 狍鴞, 猾褢).

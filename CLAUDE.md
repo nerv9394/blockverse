@@ -509,8 +509,8 @@ any other command stops it; tap yourself = look). Beside it a joystick (hold and
 on the right, left or off from the ☰ sheet (`blockverse.stick`). Bottom: the pad (only when both map and joystick are
 off), at most three rows of chips, then the command input. Chips are the everyday way to play (owner 2026-12-11: typing
 only for the unusual): fight, people, 任務/指引, 撿, a medicine or food when hurt or tired, 打坐 / 吐納 once 內功 is
-learnt, 挖… beside something to dig outside town, ↻ chips for the last five commands run (`history`, `HISTORY_MAX`, kept per browser in `blockverse.history`; walking and
-looking left out), then 看 武功… 背包 狀態 建造… 說明. 武功… holds every martial setting by taps (技能, 氣血, 練功… ×5/10/20, 激發… per basic with ✓, 打坐, 吐納,
+learnt, 挖… beside something to dig outside town, one ↻ chip (owner 2026-12-16) that opens the last five commands run, newest first (`historyChips`; `history`, `HISTORY_MAX`, kept per
+browser in `blockverse.history`; walking and looking left out), then 看 武功… 背包 狀態 建造… 說明. 武功… holds every martial setting by taps (技能, 氣血, 練功… ×5/10/20, 激發… per basic with ✓, 打坐, 吐納,
 加力…, 運氣, 絕招…, 逃命線…, 停); 背包… lists what you carry (拿著 / 穿著 marked), and each item opens its own chips (吃/敷,
 喝, 裝水, 拿在手上/收起, 穿上/脫下, 讀, 放在地上…, 拿出/放進 bags, 給…, 賣給, 放下, 保留, 鑑定) (owner 2026-12-11: items,
 equipment and martial settings never only by typing). Getting about by taps (owner's playtest 2026-12-13, birth → a 武功 learnt and a weapon wielded): Newcomers are helped, the rest is for

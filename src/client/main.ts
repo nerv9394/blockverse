@@ -68,8 +68,19 @@ function out(text: string, cls = ""): HTMLParagraphElement {
   p.textContent = text;
   logEl.append(p);
   while (logEl.childElementCount > 400) logEl.firstElementChild!.remove();
-  logEl.scrollTop = logEl.scrollHeight;
+  toEnd(logEl);
   return p;
+}
+
+/** Bring a text box to its last line now and once more after the page has laid itself out (iPhone Safari sometimes drops
+ *  a scroll set mid-layout or during a fling: owner 2026-12-16, "學習後還是會被擋"). */
+const endQueued = new WeakSet<HTMLElement>();
+function toEnd(el: HTMLElement): void {
+  el.scrollTop = el.scrollHeight;
+  if (endQueued.has(el)) return;
+  endQueued.add(el);
+  requestAnimationFrame(() => requestAnimationFrame(() => { endQueued.delete(el); el.scrollTop = el.scrollHeight; }));
+  setTimeout(() => { el.scrollTop = el.scrollHeight; }, 120);
 }
 
 // the text stays at its last line when its box changes size (the map and the buttons swap, a menu, the typing bar, the
@@ -78,7 +89,7 @@ const pinned = new WeakMap<HTMLElement, boolean>();
 for (const el of [logEl, $("chat")]) {
   pinned.set(el, true);
   el.addEventListener("scroll", () => pinned.set(el, el.scrollHeight - el.scrollTop - el.clientHeight < 40));
-  new ResizeObserver(() => { if (pinned.get(el)) el.scrollTop = el.scrollHeight; }).observe(el);
+  new ResizeObserver(() => { if (pinned.get(el)) toEnd(el); }).observe(el);
 }
 
 // ---------- the 傾偈 page: what players say, kept apart so the game text never washes it away ----------
@@ -1393,12 +1404,19 @@ function mainChips(): Chip[] {
     if (mineHere || (!game.world.isTown(p.x, p.y) && (Object.values(DIRS)).some((d) => (C.tiles.get(game.world.get(p.x + d.dx, p.y + d.dy))?.hardness ?? 0) > 0))) now.push({ label: tr("挖…"), onTap: digChips });
     if (Object.keys(p.inventory).some((id) => p.inventory[id] > 0 && C.items.get(id)?.rod) && Object.values(DIRS).some((d) => game.world.get(p.x + d.dx, p.y + d.dy) === "water")) now.push(cmd(tr("釣魚"), "fish"));
   }
-  for (const h of history) now.push({ label: `↻ ${[...h.label].slice(0, 6).join("")}`, onTap: () => { historyTap = h; try { run(h.line); } finally { historyTap = null; } } });
+  // one ↻ chip for the recent commands (owner 2026-12-16: 集中係一個，用 popup 揀舊): it opens them, newest first
+  if (history.length) now.push({ label: `↻ ${[...history[0].label].slice(0, 5).join("")}…`, onTap: historyChips });
   return [
     cmd(tr("看"), "look"),
     ...now,
     ...(typingOn ? [] : [{ label: tr("⌨ 打字"), cls: "kb", onTap: () => setTyping(true) }]),
   ];
+}
+
+/** The last commands run, newest first; tapping one runs it again. */
+function historyChips(): void {
+  setChips(history.map((h, i) => ({ label: [...h.label].slice(0, 10).join(""), ...(i === 0 ? { cls: "primary" } : {}),
+    onTap: () => { historyTap = h; try { run(h.line); } finally { historyTap = null; } showMain(); } })));
 }
 
 /** 坐轎 / 騎馬: every other 車馬行 stood at, with its fare. */
@@ -2466,7 +2484,8 @@ $("cmdForm").hidden = !typingOn;
 document.body.classList.toggle("typing-off", !typingOn);
 translatePage();
 layoutNav();
-addEventListener("resize", () => { placePopup(); for (const id of ["worldSheet", "joinSheet"]) if (!$(id).hidden) placeSheet($(id)); });
+{ const replace = () => { placePopup(); for (const id of ["worldSheet", "joinSheet"]) if (!$(id).hidden) placeSheet($(id)); if (pinned.get(logEl)) toEnd(logEl); };
+  addEventListener("resize", replace); visualViewport?.addEventListener("resize", replace); }
 let last: string | null = null;
 try { last = localStorage.getItem("blockverse.last"); } catch { /* ignore */ }
 openWorld(last ?? "hello");

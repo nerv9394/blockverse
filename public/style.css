@@ -104,7 +104,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .chatlog .when { color: var(--muted); font-size: 12px; margin-right: 6px; }
 .chatlog .mine { color: var(--muted); }
 /* the text scroll */
-.log { overflow-y: auto; padding: 12px 14px; font-size: 16px; overflow-wrap: anywhere; }
+.log { overflow-y: auto; padding: 12px 14px 16px; overflow-anchor: none; font-size: 16px; overflow-wrap: anywhere; }
 .log p { margin: 0 0 4px; white-space: pre-wrap; }
 .log .title { color: var(--gold); font-weight: 700; margin-top: 12px; }
 .log .tap { cursor: pointer; text-decoration: underline dotted rgba(159, 216, 196, .5); text-underline-offset: 4px; }

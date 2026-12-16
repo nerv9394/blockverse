@@ -53,6 +53,10 @@ export interface NpcDef {
   ferry?: { to: string; price?: number; text: string; label?: string };
   /** A 車馬行 (owner 2026-12-15): hires out sedan chairs and horses to any other station one has stood at (rules/travel.ts). */
   travel?: boolean;
+  /** Sells the throne to one with a post and silver enough (`buythrone`, rules/throne.ts). */
+  sellsThrone?: boolean;
+  /** Sent, ever stronger, against one on the throne when the realm rises (rules/throne.ts). */
+  punisher?: boolean;
   /** Comes along and fights at your side for a while (rules/ally.ts; owner 2026-12-16: 名、利、權 three ways):
    *  `fame`: asked by one whose 正邪 is at least `virtue` (it costs `virtue` of it, a debt of honour);
    *  `money`: hired for `price` 文, then `fee` (else a third of it) every hour of play; `power`: called by one holding `degree` (using the office for one's own fights adds taint). */

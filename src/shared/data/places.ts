@@ -2056,3 +2056,31 @@ PLACES.push({
     cz2_field: { name: "陳州郊外", desc: "陳州城外，田地龜裂，顆粒無收。" },
   },
 });
+
+// ---------- world generation 44: 皇城 (the throne: 禪讓, 謀反, 收買) ----------
+PLACES.push({
+  id: "huangcheng", name: "皇城", kind: "scene", since: 44,
+  origin: { x: 100, y: -170 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 60, maxDist: 100 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "hhThh",
+    "hP:Bh",
+    "..G..",
+    "..:..",
+    "..:..",
+  ],
+  legend: {
+    h: { tile: "citywall", room: "jl_wall" }, T: { tile: "hall", room: "jl_hall" }, P: { tile: "house", room: "jl_pang" },
+    B: { tile: "house", room: "jl_camp" }, G: { tile: "gate", room: "jl_gate" }, ":": { tile: "road", room: "jl_road" },
+    ".": { tile: "grass", room: "jl_out" },
+  },
+  rooms: {
+    jl_wall: { name: "宮牆", desc: "朱紅的宮牆，高得望不見頂，牆頭的琉璃瓦在日頭下閃著金光。" },
+    jl_hall: { name: "金鑾殿", desc: "金鑾殿上，正中一張蟠龍寶座，兩旁站著文武百官。殿外的丹墀下，跪滿了等候宣召的人。" },
+    jl_pang: { name: "太師府", desc: "龐太師在宮城邊上的府第，門前車馬不斷，來的都是巴結的人。" },
+    jl_camp: { name: "禁軍大營", desc: "守衛京城的禁軍大營，刀槍林立，旌旗蔽日。" },
+    jl_gate: { name: "宣德門", desc: "皇城正門宣德門，五個門洞，禁軍持戟把守，閒人不得靠近。" },
+    jl_road: { name: "御道", desc: "宣德門內的御道，青石鋪地，直通金鑾殿。" },
+    jl_out: { name: "京城大街", desc: "京城的大街，車水馬龍，熱鬧非凡。遠遠望去，皇城的宮殿金碧輝煌。" },
+  },
+});

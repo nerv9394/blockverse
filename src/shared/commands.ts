@@ -507,6 +507,14 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return rest ? { kind: "action", action: { type: "hire", player, target: rest } } : { kind: "error", message: tr("請誰同行？例如 邀同行 展昭") };
     case "unhire":
       return { kind: "action", action: { type: "unhire", player } };
+    case "buythrone":
+      return { kind: "action", action: { type: "buythrone", player } };
+    case "tax": {
+      const n = parseNumber(rest) ?? takeCount(rest).n;
+      return n !== undefined && n !== null ? { kind: "action", action: { type: "tax", player, rate: n } } : { kind: "error", message: tr("用法：稅率 <0-60>，例如 稅率 15") };
+    }
+    case "abdicate":
+      return { kind: "action", action: { type: "abdicate", player } };
     case "sedan": case "ride": {
       const to = rest.replace(/^(?:去|到|往)/, "").trim();
       return { kind: "action", action: { type: "travel", player, how: verb === "sedan" ? "jiao" : "ma", ...(to ? { to } : {}) } };

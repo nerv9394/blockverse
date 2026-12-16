@@ -200,6 +200,15 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   against the 管家's ~案子 收下 (100000 文, taint 2: the 御史 strikes you down at the next report) → ~狸貓 狸貓換太子 (巡按,
   minExp 300000, 正邪 ≥ 400; `search` the 破窯 for the 金丸, then at night, clean, carrying it, say 娘娘 there → 龍圖閣大學士,
   rank 4, 俸 5000). 師爺 (清平縣) ~清官 / 升官 points to 包公.
+- 帝位 (owner 2026-12-16; world generation 44, 皇城: 金鑾殿 with 天子 and 太監總管, 太師府 龐吉, 禁軍大營 討伐大將, 宣德門;
+  rules/throne.ts; degree 皇帝 in track 帝位; `Martial.throne` {how, days, tax, unrest, wave}): three ways up. 禪讓 (`shan`,
+  quest jl-shanrang from 天子 ~禪讓: after 狸貓換太子, 龍圖閣大學士, minExp 1000000, 正邪 ≥ 800, silent `waits` 48 in the 金鑾殿
+  with clean hands; 包拯 ~天子 points there) against 逼宮 (`cuan`, quest jl-mouni from 龐吉 ~謀反: 正邪 ≤ −200, his troops, siege
+  the 宣德門 3000 men wall 1.2 → moveTo the 金鑾殿; unrest starts at the revolt mark, so armies come every day); 收買 (`mai`,
+  `buythrone` 收買人心 at an NPC with `NpcDef.sellsThrone`: a post and BUY_PRICE 2000000 文; each day BUY_UPKEEP 50000 × (1 +
+  days/4), revolt when it cannot be paid). Quest reward `throne`. Each game day (`throneDay` from `payDay`): tax × TAX_UNIT 2000
+  into the bank (`tax` 稅率 0–60), unrest + (tax − 20) above TAX_SAFE else −5; at UNREST_REVOLT 100 the `NpcDef.punisher`
+  (討伐大將) is sent onto you, skills and pools × (1 + 0.3 × (wave − 1)). Dying loses the throne; `abdicate` 退位.
 - Next: more opposed pairs wherever a story has two sides.
 
 ## Direction (decided)
@@ -466,7 +475,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `PlaceLayout` (seed + gen): fixed places, then scattered ones (no overlaps), then a road (ROAD_STYLE: 官道,
   bridges over water) from the starting town's nearest gate to each scattered place's `entrance`. Use
   `world.placeAt` / `world.places.findRoom|findTile|spawnSpot|respawnSpot|gateSpot`. 青石鎮 has gen-2 and gen-3
-  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山; gen 17 adds 應天府; gen 18 adds 清平縣 and 祝家莊; gen 19 adds 東京校場 and 西城; gen 20 adds 赤壁; gen 21 adds 高老莊 and 火焰山; gen 22 adds 蘭若寺, 太原王生宅 and 白虎嶺; gen 23 adds 東海之濱 (蓬萊 an island) and 勞山; gen 24 adds 西梁女國 and 西湖; gen 25 adds 襄陽王府; gen 26 adds 誅仙陣; gen 27 adds 長葉林; gen 28 adds 西南山村, 酆都 and 武當山; gen 29 adds 華陰縣; gen 30 adds 海外諸國; gen 31 adds 干將舊宅 and 庸嶺; gen 32 adds 瓜洲渡口; gen 33 adds 滄州; gen 34 adds 宛市; gen 35 adds 華山雲臺峰 and 藍橋驛; gen 36 adds 臨安; gen 37 adds 蘇州閶門 (吉零國 an island) and 秦宮鳳臺; gen 39 adds 靈石礦脈; gen 40 adds 漢陽江口, 長樂村花園 and 青青世界; gen 41 adds 緱氏山, 博望坡 (with 新野) and 鄉市; gen 42 adds 淳于棼宅 and 幫源洞; gen 43 adds 開封府 and 陳州; gen 38 adds no place but spreads them out (owner 2026-12-14, the map was too crowded: `SPREAD_GEN`, scattered places keep `PLACE_GAP` 20 cells apart and move further out when crowded, so the farthest stand ~160 cells from 青石鎮). Balance rule: race bonuses sum to the same
+  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山; gen 17 adds 應天府; gen 18 adds 清平縣 and 祝家莊; gen 19 adds 東京校場 and 西城; gen 20 adds 赤壁; gen 21 adds 高老莊 and 火焰山; gen 22 adds 蘭若寺, 太原王生宅 and 白虎嶺; gen 23 adds 東海之濱 (蓬萊 an island) and 勞山; gen 24 adds 西梁女國 and 西湖; gen 25 adds 襄陽王府; gen 26 adds 誅仙陣; gen 27 adds 長葉林; gen 28 adds 西南山村, 酆都 and 武當山; gen 29 adds 華陰縣; gen 30 adds 海外諸國; gen 31 adds 干將舊宅 and 庸嶺; gen 32 adds 瓜洲渡口; gen 33 adds 滄州; gen 34 adds 宛市; gen 35 adds 華山雲臺峰 and 藍橋驛; gen 36 adds 臨安; gen 37 adds 蘇州閶門 (吉零國 an island) and 秦宮鳳臺; gen 39 adds 靈石礦脈; gen 40 adds 漢陽江口, 長樂村花園 and 青青世界; gen 41 adds 緱氏山, 博望坡 (with 新野) and 鄉市; gen 42 adds 淳于棼宅 and 幫源洞; gen 43 adds 開封府 and 陳州; gen 44 adds 皇城; gen 38 adds no place but spreads them out (owner 2026-12-14, the map was too crowded: `SPREAD_GEN`, scattered places keep `PLACE_GAP` 20 cells apart and move further out when crowded, so the farthest stand ~160 cells from 青石鎮). Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.

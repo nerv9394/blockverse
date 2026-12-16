@@ -1529,4 +1529,23 @@ export const QUESTS: QuestDef[] = [
       text: "你在草堆前跪下，捧著金丸，叫了一聲。瞎眼婆婆渾身一震，摸索著抓住那顆金丸，摸著上面的字，放聲大哭：「二十年了！二十年了！終於有人認我了！」" } },
     reward: { exp: 50_000, pot: 10_000, virtue: 50, degree: "longtu" },
   },
+  // ---------- 皇城 (world generation 44): the throne ----------
+  {
+    id: "jl-shanrang", name: "禪讓", giver: "tianzi", mortal: true, needs: "kf-limao", degree: "longtu", minExp: 1_000_000, virtue: { min: 800 }, askTopic: "禪讓|天下|社稷|江山",
+    intro: "天子走下龍椅，扶起你：「狸貓一案，卿為朕母子伸冤；陳州一案，卿為天下百姓伸冤。朕看了你這許多年，手上沒有一文髒錢。朕要傳位於你。……你先別急著答應，在這殿上跪著想一想：做了皇帝，天下的冤，都是你的冤。」",
+    done: "天子親手把玉璽放在你手裡：「朕效法堯舜，傳賢不傳子。卿好自為之。」鐘鼓齊鳴，百官山呼萬歲。你登基為帝，天下歸心。（稅率：tax <數>；稅收太重，百姓一樣會反。）",
+    goal: { secret: { room: "jl_hall", clean: true, waits: 48, hint: "在金鑾殿上跪著，靜靜想一想做皇帝是怎麼回事（手上不能沾過髒錢）",
+      text: "你在金鑾殿上跪了很久很久。殿外的日影一寸一寸移過丹墀，你想起陳州的饑民，想起破窯裡的瞎眼婆婆……" } },
+    reward: { exp: 100_000, virtue: 100, throne: "shan" },
+    against: ["jl-mouni"],
+  },
+  {
+    id: "jl-mouni", name: "逼宮", giver: "pangji", mortal: true, virtue: { max: -200 }, askTopic: "大事|謀反|皇位|起事",
+    intro: "龐吉一拍桌子：「好！宣德門的禁軍有三千，你帶兵攻進去，金鑾殿上那張椅子就是你的。記住：從此以後，天下人天天都會來要你的命。」",
+    done: "你坐上了龍椅。殿下的百官跪了一地，卻沒有一個人敢抬頭看你。龐吉笑著第一個喊了萬歲，眼睛裡卻閃著別的光。從今天起，每一天，都會有人來討伐你這個篡位的逆賊。",
+    goal: { siege: { room: "jl_gate", name: "宣德門禁軍", men: 3_000, wall: 1.2, moveTo: "jl_hall", hint: "帶兵攻破宣德門",
+      text: "宣德門被撞開了，禁軍潰散，你提劍直上金鑾殿。老天子嘆了一口氣，自己走下了龍椅。" } },
+    reward: { exp: 50_000, virtue: -150, throne: "cuan" },
+    against: ["jl-shanrang"],
+  },
 ];

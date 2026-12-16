@@ -43,6 +43,9 @@ export interface Martial {
   stations?: string[];
   /** A companion NPC at your side (rules/ally.ts): its id and heartbeats left. */
   ally?: { npc: string; left: number; paid?: number };
+  /** On the throne (rules/throne.ts): how it was won (禪讓, 謀反, 收買), days reigned, the tax rate, the people's unrest and
+   *  how many armies have come against you. */
+  throne?: { how: "shan" | "cuan" | "mai"; days: number; tax: number; unrest: number; wave: number };
   /** On the road in a hired 轎 or on a horse: to that station, heartbeats left (rules/travel.ts). */
   journey?: { to: string; how: "jiao" | "ma"; left: number; cells?: number };
   /** Money carried and in the bank, in 文 (copper coins). */

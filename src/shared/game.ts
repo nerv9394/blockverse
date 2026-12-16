@@ -23,6 +23,7 @@ import { diceRules } from "./rules/dice.js";
 import { fishingRules } from "./rules/fishing.js";
 import { journeyTick, noteStation, travelRules } from "./rules/travel.js";
 import { allyRules, allyTick, part } from "./rules/ally.js";
+import { loseThrone, takeThrone, throneDay, throneRules } from "./rules/throne.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, guardOf, partyRules } from "./rules/party.js";
 import { bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, mealOf, mealTick, stagger, startMeal } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
@@ -147,6 +148,10 @@ export type Action =
   /** 同行: bring a companion NPC along (rules/ally.ts), or send it home. */
   | { type: "hire"; player: string; target: string }
   | { type: "unhire"; player: string }
+  /** 帝位 (rules/throne.ts): buy the throne, set the tax rate, step down. */
+  | { type: "buythrone"; player: string }
+  | { type: "tax"; player: string; rate: number }
+  | { type: "abdicate"; player: string }
   | { type: "gamble"; player: string; target: string; big?: boolean; stake?: number }
   | { type: "keep"; player: string; item: string; on: boolean }
   | { type: "abandon"; player: string; skill: string; confirm?: string }
@@ -946,6 +951,7 @@ export class Game {
         if (r.strip && mm.degrees?.[r.strip]) { delete mm.degrees[r.strip]; got.push(tr("革去{0}功名", tr(r.strip))); }
         if (r.virtue) { mm.virtue = (mm.virtue ?? 0) + r.virtue; got.push(r.virtue > 0 ? tr("{0} 點正氣", r.virtue) : tr("{0} 點邪氣", -r.virtue)); }
         if (r.taint) mm.taint = (mm.taint ?? 0) + r.taint;
+        if (r.throne && !mm.throne) { takeThrone(mm, r.throne); got.push(tr("登基為帝")); }
         if ((mm.taint ?? 0) >= TAINT_IMPEACH && mm.degrees && Object.keys(mm.degrees).some((t) => C.degrees.list().some((d) => d.track === t && d.pay))) {
           // the 御史 has your posts (those that pay), and half of what you carry as a fine
           for (const t of Object.keys(mm.degrees)) if (C.degrees.list().some((d) => d.track === t && d.pay)) delete mm.degrees[t];
@@ -1171,7 +1177,7 @@ export class Game {
         return { ok: true, message: `+${r.output.count} ${C.items.get(r.output.item)?.name}${notes.length ? `\n${notes.join("\n")}` : ""}` };
       }
     }
-    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
+    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? throneRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */
@@ -1330,6 +1336,7 @@ export class Game {
 
   /** A new day: 俸祿 for everyone holding a post. */
   private payDay(): void {
+    for (const pl of this.players.values()) if (pl.martial?.throne) throneDay(this, pl);
     for (const pl of this.players.values()) {
       const m = pl.martial;
       const pay = Object.values(m?.degrees ?? {}).reduce((s, id) => s + (C.degrees.get(id)?.pay ?? 0), 0);
@@ -1750,6 +1757,7 @@ export class Game {
     const p = this.players.get(d.id)!;
     const m = p.martial!;
     if (m.ally) part(this, p, "{0}見你倒下，嘆了口氣，自己走了。");
+    if (m.throne) { loseThrone(m); this.emit({ to: p.id, text: tr("你倒下的時候，龍椅上已經坐了別人。你的帝位，沒了。") }); }
     m.exp -= Math.floor(m.exp / 50);
     m.money = 0;
     delete m.fight; delete m.faint; delete m.busy;

@@ -3628,3 +3628,54 @@ test("generation 43: the 清官 road — 包公 takes only clean hands; 陳州�
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.equal(m.degrees.官職, "longtu");
 });
+
+test("帝位: bought with silver and bought again every day; heavy taxes or empty coffers raise armies, stronger each wave; dying loses the throne", async () => {
+  const { TAX_UNIT } = await import("../dist/shared/rules/throne.js");
+  const g = new Game("huangdi", 44);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const nextDay = () => { const d = clockAt(g.time).day; while (clockAt(g.time).day === d) g.apply({ type: "tick", player: "p" }); };
+  to("taijian");
+  m.money = 3_000_000;
+  assert.equal(g.apply({ type: "buythrone", player: "p" }).ok, false, "a commoner");
+  m.degrees = { 官職: "zhixian" };
+  assert.equal(g.apply({ type: "buythrone", player: "p" }).ok, true);
+  assert.equal(m.degrees.帝位, "huangdi");
+  assert.equal(m.throne.how, "mai");
+  m.bank = 0;
+  const before = m.money;
+  nextDay();
+  assert.equal(m.throne.days, 1);
+  assert.ok(m.money + m.bank < before + m.throne.tax * TAX_UNIT, "the court bought again");
+  // silver runs out: the people rise and an army comes
+  m.money = 0; m.bank = 0;
+  nextDay();
+  assert.ok(m.throne.unrest >= 100);
+  const tf = g.npcs.get("taofa");
+  assert.ok(!tf.dead && tf.m.fight?.target === "p", "an army comes for you");
+  const first = tf.m.qi.max;
+  // the next one is stronger
+  g.die(g.fighter("taofa"), g.fighter("p"));
+  nextDay();
+  assert.ok(g.npcs.get("taofa").m.qi.max > first, "stronger each wave");
+  // die on the throne: lose it
+  g.die(g.fighter("p"), g.fighter("taofa"));
+  assert.ok(!m.throne && !m.degrees.帝位);
+});
+
+test("帝位: a rightful throne stays at peace under light taxes, but heavy ones bring revolt", () => {
+  const g = new Game("shanrang", 44);
+  const p = hero(g);
+  const m = p.martial;
+  const nextDay = () => { const d = clockAt(g.time).day; while (clockAt(g.time).day === d) g.apply({ type: "tick", player: "p" }); };
+  m.degrees = { 帝位: "huangdi" }; m.throne = { how: "shan", days: 0, tax: 10, unrest: 0, wave: 0 };
+  nextDay(); nextDay();
+  assert.equal(m.throne.unrest, 0);
+  assert.ok(g.npcs.get("taofa").m?.fight?.target !== "p");
+  assert.equal(g.apply({ type: "tax", player: "p", rate: 60 }).ok, true);
+  for (let i = 0; i < 3; i++) nextDay();
+  assert.ok(m.throne.unrest >= 100 && g.npcs.get("taofa").m.fight?.target === "p", "heavy taxes, a rising");
+  assert.equal(g.apply({ type: "abdicate", player: "p" }).ok, true);
+  assert.ok(!m.throne);
+});

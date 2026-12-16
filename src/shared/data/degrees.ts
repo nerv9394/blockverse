@@ -34,4 +34,6 @@ export const DEGREES: DegreeDef[] = [
   // the 清官 road (owner 2026-12-16: an honest way up through 官場, but very hard): 開封府 包公's cases
   { id: "xunan", name: "巡按御史", track: "官職", rank: 3, call: "按院大人", pay: 2_000, troops: 2_000 },
   { id: "longtu", name: "龍圖閣大學士", track: "官職", rank: 4, call: "閣老", pay: 5_000, troops: 3_000 },
+  // 帝位 (owner 2026-12-16): no pay; a 皇帝 lives on taxes (rules/throne.ts)
+  { id: "huangdi", name: "皇帝", track: "帝位", rank: 1, call: "陛下", troops: 10_000 },
 ];

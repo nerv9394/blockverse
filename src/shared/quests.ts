@@ -54,7 +54,9 @@ export interface QuestDef extends Rec {
     /** 正邪 moved (+ 正氣, − 邪氣). */
     virtue?: number;
     /** 貪名 gained (a bribe taken): at TAINT_IMPEACH the 御史 has your posts. */
-    taint?: number };
+    taint?: number;
+    /** The throne (rules/throne.ts): `shan` 禪讓 (rightful) or `cuan` 謀反 (every day the realm sends armies against you). */
+    throne?: "shan" | "cuan" };
   /** May be taken again after it is done. */
   repeat?: boolean;
   /** Another quest that must be done first. */

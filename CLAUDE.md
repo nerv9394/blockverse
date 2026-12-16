@@ -522,7 +522,8 @@ named spots of the nearest place (`PlaceLayout.landmarks`: rooms of few cells; w
 while unfinished, else the giver; else the next guide giver), and 指引 says which way and how far (`bearing`). Walking by
 itself prints one line of room names (小巷 → 武館) and the full room on arrival. Hints, not answers (owner 2026-12-13: finding things out is part of
 the game): before any 拜師, 武功… only says masters exist and to ask 王教頭, never who or what they want; an empty
-裝備… and the end of 指引 point to 張鐵匠's errands (送鐵 pays a 鐵劍) rather than money. 裝備… holds weapons and armour. ↻ shows the label of
+裝備… and the end of 指引 point to 張鐵匠's errands (送鐵 pays a 鐵劍) rather than money; the end of 指引 also says money lies out
+of town and 店小二 ~發財 (shown topic) tells of 懸賞, 押鏢, 賣油 and a ship of fruit without saying where (owner 2026-12-16). 裝備… holds weapons and armour. ↻ shows the label of
 the chip that ran the line. Every submenu puts ‹ 返回 first; when chips overflow three rows the last row fades (`chipsMore`) to show
 there is more to scroll. A person's menu with more than 10 chips folds into 買賣… / 學藝… / 問話… (`npcChips(n, group)`,
 the group stays open while you tap in it); 去… lists gates last. A line that is not a command (a riddle's answer, 叩樹三下) offers

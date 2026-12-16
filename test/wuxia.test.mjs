@@ -3707,3 +3707,68 @@ test("東京 (gen 45): one walled city holds 校場, 開封府 and 皇城, every
   }
   assert.equal(new Game("old", 44).world.places.findRoom("bj_gate_s"), null, "old worlds keep the old places");
 });
+
+test("圖中圖 (gen 46): 宣德門 and the 開封府 door lead into interiors far off the map and back; the space around them is void", () => {
+  const g = new Game("tuzhong", 46);
+  const p = hero(g);
+  const w = g.world;
+  const go = (dir, n = 1) => { for (let i = 0; i < n; i++) g.apply({ type: "move", player: "p", dir }); };
+  const room = () => w.placeAt(p.x, p.y)?.room;
+  const gate = w.places.findRoom("jl_gate");
+  p.x = gate.x; p.y = gate.y;
+  go("n");
+  assert.equal(room(), "dn_in", "through 宣德門");
+  assert.ok(p.y > 50_000, "in the pocket");
+  go("n", 4);
+  assert.equal(room(), "jl_hall");
+  const tz = g.npcs.get("tianzi"); assert.equal(w.placeAt(tz.x, tz.y)?.room, "jl_hall", "天子 in 金鑾殿");
+  assert.equal(w.get(p.x - 30, p.y), "void");
+  go("s", 4);
+  assert.equal(room(), "dn_in");
+  go("s");
+  assert.equal(room(), "jl_gate", "back out on 御街");
+  // 開封府: in by the door on the street, 包拯 in the 大堂
+  const front = w.places.findRoom("kf_front");
+  p.x = front.x; p.y = front.y;
+  go("s");
+  assert.equal(room(), "kf_in");
+  go("n", 2);
+  assert.equal(room(), "kf_hall");
+  const bz = g.npcs.get("baozheng"); assert.equal(w.placeAt(bz.x, bz.y)?.room, "kf_hall");
+  const out = w.places.outside(p.x, p.y);
+  assert.ok(Math.abs(out.x - front.x) <= 1 && Math.abs(out.y - front.y) <= 1, "measured from its door");
+  // nobody is stranded: every NPC of this generation stands on ground one can walk
+  for (const n of g.npcs.values()) { const d = C.npcs.get(n.id); if (d?.home && "room" in d.home && !d.punisher) assert.ok(C.tiles.get(w.get(n.x, n.y))?.walkable, n.id); }
+});
+
+test("梁山 (gen 46): 金沙灘 → 第一關 into the 山寨 interior, three passes up to the 聚義廳 and its heroes; 楊志賣刀 on 州橋 teaches 楊家刀法", () => {
+  const g = new Game("liangshan46", 46);
+  const p = hero(g);
+  const w = g.world;
+  const room = () => w.placeAt(p.x, p.y)?.room;
+  const go = (dir, n = 1) => { for (let i = 0; i < n; i++) g.apply({ type: "move", player: "p", dir }); };
+  const beach = w.places.findRoom("ls_beach");
+  p.x = beach.x; p.y = beach.y;
+  go("n");
+  assert.equal(room(), "lsn_in");
+  go("n", 4);
+  assert.equal(room(), "lsn_guan2");
+  go("n", 3);
+  assert.equal(room(), "lsn_guan3");
+  go("n", 4);
+  assert.equal(room(), "ls_hall");
+  for (const id of ["songjiang", "wuyong", "likui", "huarong", "linchong", "luzhishen", "andaoquan", "tanglong", "ruanxiaoqi"]) {
+    const n = g.npcs.get(id); assert.ok(n && n.y > 50_000, `${id} in the 山寨`);
+  }
+  // back out to 金沙灘
+  const inn = w.places.findRoom("lsn_in"); p.x = inn.x; p.y = inn.y;
+  go("s");
+  assert.equal(room(), "ls_beach");
+  // 楊志賣刀
+  const yz = g.npcs.get("yangzhi"); p.x = yz.x; p.y = yz.y;
+  assert.match(g.apply({ type: "ask", player: "p", target: "楊志", topic: "牛二" }).message, /牛二又來了/);
+  g.die(g.fighter("niuer"), g.fighter("p"));
+  const r = g.apply({ type: "report", player: "p", target: "楊志" });
+  assert.ok(r.ok, r.message);
+  assert.equal(g.apply({ type: "learn", player: "p", target: "楊志", skill: "yangjiadao" }).ok, true);
+});

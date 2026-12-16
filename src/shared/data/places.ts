@@ -2194,3 +2194,227 @@ mend("goushishan", { gs_song: "grass", gs_peak: "sand" });
 mend("changbanpo", {}, { cb_river: "cbp_river", cb_road: "cbp_road" });
 mend("wanshi", {}, { ws_river: "wsh_river" });
 mend("dongtinghong", {}, { dt_shore: "sz_shore", dt_field: "sz_field", dt_road: "sz_road" });
+
+// ---------- world generation 46: 圖中圖 (owner 2026-12-16). 東京's palace and 開封府 become interiors behind their doors:
+// 宣德門 opens into 大內 and the 府門 into the 開封府 衙門, each far bigger than the block it stands for on the map. ----------
+{
+  const old = PLACES.find((p) => p.id === "bianjing")!;
+  old.until = 45;
+  const legend: PlaceDef["legend"] = {};
+  for (const [ch, l] of Object.entries(old.legend)) if (!/^(jl_(road|hall|gate)|kf_)/.test(l.room ?? "")) legend[ch] = l;
+  Object.assign(legend, {
+    G: { tile: "gate", room: "bj_xuande", to: "dn_in" }, g: { tile: "road", room: "jl_gate" },
+    k: { tile: "citywall", room: "kf_wall" }, d: { tile: "gate", room: "kf_door", to: "kf_in" }, f: { tile: "road", room: "kf_front" },
+    O: { tile: "road", room: "kf_out" },
+  });
+  const rooms: PlaceDef["rooms"] = {};
+  for (const [k, r] of Object.entries(old.rooms)) if (!/^(jl_(road|hall)|kf_)/.test(k)) rooms[k] = r;
+  Object.assign(rooms, {
+    jl_wall: { name: "宮牆", desc: "朱紅的宮牆圍著大內，高得望不見頂，牆頭的琉璃瓦在日頭下閃著金光。" },
+    bj_xuande: { name: "宣德門", desc: "皇城正門宣德門。" },
+    jl_gate: { name: "宣德門前", desc: "宣德門前的御街起頭，五個門洞朱漆金釘，禁軍持戟把守。門裡就是大內。" },
+    kf_wall: { name: "府牆", desc: "開封府的高牆，牆頭插著一面「肅靜」、一面「迴避」的牌子。" },
+    kf_door: { name: "開封府府門", desc: "開封府的府門。" },
+    kf_front: { name: "開封府門前", desc: "開封府的大門，兩個石獅子蹲在門口，門邊立著一面鳴冤鼓。告狀的百姓在門外等著。" },
+    kf_out: { name: "府前大街", desc: "開封府旁邊的大街，人來人往，小販吆喝，說起包青天，人人豎起大拇指。" },
+  });
+  PLACES.push({ ...old, id: "bianjing-46", since: 46, until: undefined, rows: [
+    "###N#################",
+    "#BB.h.ppppppppp.xxxx#",
+    "#BB.h.ppppppppp.xAAA#",
+    "#PP.h.ppppppppp.xFFF#",
+    "#PP...ppppppppp.xFFF#",
+    "#hh...ppppGpppp.xRRC#",
+    "#hh...====g=====xDxx#",
+    "W==f======|======o==E",
+    "#kkdkkOhh.|.LLh.VVh.#",
+    "#kkkkkOhh.|.LLh.VVh.#",
+    "#kkkkkOhh.|.hhh.hhh.#",
+    "#.........|.........#",
+    "#~~~q~~~~~Q~~~~~~~~~#",
+    "#.........|.........#",
+    "#hMMMh.hh.|.hXXXXh.h#",
+    "U=========|=========I",
+    "#hMMMh.hh.|.hXXXXh.h#",
+    "#hhhhh.VV.|.hhhhhh.h#",
+    "#.........|.........#",
+    "#hhhh.hhhh|hhhh.hhhh#",
+    "##########S##########",
+  ], legend, rooms });
+}
+PLACES.push({
+  id: "danei", name: "大內", kind: "scene", since: 46, inside: true,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 5 },
+  rows: [
+    "ppppppppppppppppp",
+    "pgg~~g.pHp.gg~ggp",
+    "pgt~gg..:..gt~ggp",
+    "pggggg.WWW.gggggp",
+    "pppppp.:::.pppppp",
+    "pYY.:::::::::.ZZp",
+    "pYY.:::TTT:::.ZZp",
+    "pdd.:::TTT:::.ffp",
+    "pdd.:::::::::.jjp",
+    "ppp.:::::::::.ppp",
+    "phhh....:....hhhp",
+    "phhh....I....hhhp",
+    "ppppppppDpppppppp",
+  ],
+  legend: {
+    p: { tile: "citywall", room: "dn_wall" }, D: { tile: "gate", room: "dn_gate", to: "jl_gate" }, I: { tile: "road", room: "dn_in" },
+    ".": { tile: "lane", room: "dn_lane" }, ":": { tile: "road", room: "jl_road" }, T: { tile: "hall", room: "jl_hall" },
+    W: { tile: "hall", room: "dn_wende" }, H: { tile: "hall", room: "dn_hougong" }, g: { tile: "grass", room: "dn_garden" },
+    "~": { tile: "water", room: "dn_pond" }, t: { tile: "floor", room: "dn_ting" }, Y: { tile: "hut", room: "dn_zhengshi" },
+    Z: { tile: "hut", room: "dn_shumi" }, d: { tile: "floor", room: "dn_guard" }, f: { tile: "hut", room: "dn_kitchen" },
+    j: { tile: "hut", room: "dn_eunuch" }, h: { tile: "house", room: "dn_house" },
+  },
+  rooms: {
+    dn_wall: { name: "宮牆", desc: "大內的宮牆。" },
+    dn_gate: { name: "宣德門", desc: "出宣德門，就是御街。" },
+    dn_in: { name: "宣德門內", desc: "進了宣德門，眼前一條御道筆直通向金鑾殿，兩旁宮牆夾道，靜得只聽見自己的腳步聲。" },
+    dn_lane: { name: "宮巷", desc: "宮牆夾著的長巷，青磚鋪地，宮女提著食盒低頭走過，誰也不敢多看你一眼。" },
+    jl_road: { name: "大內御道", desc: "宮城裡的御道，青石鋪地，兩旁的漢白玉欄杆一直排到丹墀下。" },
+    jl_hall: { name: "金鑾殿", desc: "金鑾殿上，正中一張蟠龍寶座，兩旁站著文武百官。殿外的丹墀下，跪滿了等候宣召的人。" },
+    dn_wende: { name: "文德殿", desc: "天子平日召見大臣的偏殿，案上堆滿了奏章，一盞宮燈徹夜不熄。" },
+    dn_hougong: { name: "後宮", desc: "後宮的門緊緊閉著，門前兩個老太監守著，外臣到此止步。" },
+    dn_garden: { name: "御花園", desc: "御花園裡奇花異石，曲徑通幽，假山後頭隱約傳來宮女的笑聲。" },
+    dn_pond: { name: "太液池", desc: "御花園裡的一池碧水，水面上浮著幾葉小舟。" },
+    dn_ting: { name: "御亭", desc: "池邊的一座八角亭，石桌上擺著一副沒下完的棋。" },
+    dn_zhengshi: { name: "政事堂", desc: "宰相們議事的地方，滿屋子的公文，幾個小吏抱著卷宗跑進跑出。" },
+    dn_shumi: { name: "樞密院", desc: "掌管天下兵馬的樞密院，牆上掛著一幅大地圖，邊關的軍報一封接一封地送進來。" },
+    dn_guard: { name: "殿前司", desc: "殿前司的值房，宿衛大內的禁軍將校在這裡輪班，兵器架上刀槍雪亮。" },
+    dn_kitchen: { name: "御膳房", desc: "御膳房裡十幾口灶一齊生火，御廚們忙得團團轉，香味飄滿了半座宮城。" },
+    dn_eunuch: { name: "太監值房", desc: "太監們歇腳的值房，桌上擺著茶碗和一副骨牌。" },
+    dn_house: { name: "宮人住處", desc: "宮人們住的一排排矮房。" },
+  },
+});
+PLACES.push({
+  id: "kaifeng-nei", name: "開封府衙", kind: "scene", since: 46, inside: true,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 4 },
+  rows: [
+    "kkkkkkkkkkkkk",
+    "kgggggggggggk",
+    "kggggg.gggggk",
+    "kkkkk...kkkkk",
+    "kSS.EEEEE.JJk",
+    "kSS.......JJk",
+    "kZZ.HHHHH.MMk",
+    "kZZ.HHHHH.MMk",
+    "kkk.......kkk",
+    "kkk:::I:::kkk",
+    "kkkkkkDkkkkkk",
+  ],
+  legend: {
+    k: { tile: "citywall", room: "kfn_wall" }, D: { tile: "gate", room: "kfn_gate", to: "kf_front" }, I: { tile: "road", room: "kf_in" },
+    ":": { tile: "road", room: "kf_yard" }, ".": { tile: "lane", room: "kf_lane" }, H: { tile: "hall", room: "kf_hall" },
+    E: { tile: "hall", room: "kf_erdang" }, S: { tile: "hut", room: "kf_study" }, Z: { tile: "hut", room: "kf_zha" },
+    J: { tile: "hut", room: "kf_jail" }, M: { tile: "hut", room: "kf_ban" }, g: { tile: "grass", room: "kf_garden" },
+  },
+  rooms: {
+    kfn_wall: { name: "府牆", desc: "開封府的高牆。" },
+    kfn_gate: { name: "府門", desc: "出了府門就是東京大街。" },
+    kf_in: { name: "府門內", desc: "進了府門，迎面一座照壁，上頭畫著一隻張口的貔貅，意思是為官不可貪。" },
+    kf_yard: { name: "府衙院子", desc: "開封府的院子，告狀的百姓在廊下排著隊，衙役拿著水火棍在一旁看著。" },
+    kf_lane: { name: "廊下", desc: "大堂兩旁的長廊，牆上貼著歷年的告示，幾個書吏在廊下抄寫公文。" },
+    kf_hall: { name: "開封府大堂", desc: "大堂正中高懸一塊匾額，上書「正大光明」。案後端坐著一位黑面長鬚的大人，額上一彎月牙。兩旁衙役手執水火棍，齊聲喊著「威——武——」。" },
+    kf_erdang: { name: "二堂", desc: "大堂後頭的二堂，包大人在這裡私下問案、與幕僚商議，比前頭安靜得多。" },
+    kf_study: { name: "公孫先生書房", desc: "滿架的卷宗和醫書，一個清瘦的先生正在燈下翻看舊案。" },
+    kf_zha: { name: "鍘房", desc: "屋裡並排放著三口鍘刀：龍頭鍘、虎頭鍘、狗頭鍘，刀口上蓋著黃布。龍頭鍘鍘皇親國戚，虎頭鍘鍘貪官污吏，狗頭鍘鍘土豪惡霸。" },
+    kf_jail: { name: "府牢", desc: "陰暗潮濕的牢房，鐵柵欄後頭關著等候發落的犯人，牢頭拎著一大串鑰匙走來走去。" },
+    kf_ban: { name: "校尉班房", desc: "開封府四位校尉當值的班房，牆上掛著腰刀和鐵尺。" },
+    kf_garden: { name: "府衙後花園", desc: "府衙後頭的小花園，種著幾棵老槐，包大人有時在這裡散步想案子。" },
+  },
+});
+
+// ---------- world generation 46: 梁山泊 as 圖中圖 (owner 2026-12-16: places bigger, the 108 heroes). On the map the island is a
+// mountain with 金沙灘 and the 第一關 door; behind it the 山寨 interior, three passes up to the 聚義廳. ----------
+{
+  const old = PLACES.find((p) => p.id === "liangshan")!;
+  old.until = 45;
+  PLACES.push({
+    ...old, id: "liangshan-46", since: 46, until: undefined,
+    rows: [
+    "~~~~~~~~~~~~~",
+    "~~~^^^^^^^~~~",
+    "~~~^^^^^^^~~~",
+    "~~~^^^^^^^~~~",
+    "~~~^^^^^^^~~~",
+    "~~~^^^Q^^^~~~",
+    "~~~~~~P~~~~~~",
+    "~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~",
+    "ggggggKgggggg",
+    "gggggg:gggggg",
+    "gggggg:gggggg",
+    "gggggg:gggggg",
+    ],
+    legend: {
+      "~": { tile: "water", room: "ls_lake" }, "^": { tile: "stone", room: "ls_hill" }, Q: { tile: "gate", room: "ls_guan", to: "lsn_in" },
+      ":": { tile: "road", room: "ls_path" }, P: { tile: "pier", room: "ls_beach" }, K: { tile: "hut", room: "ls_tavern" },
+      g: { tile: "grass", room: "ls_shore" },
+    },
+    rooms: {
+      ls_lake: old.rooms.ls_lake, ls_shore: old.rooms.ls_shore, ls_path: old.rooms.ls_path, ls_tavern: old.rooms.ls_tavern,
+      ls_hill: { name: "梁山", desc: "水泊中央一座大山，山勢險峻，四面都是懸崖，只有金沙灘一條路上得去。" },
+      ls_guan: { name: "第一關", desc: "上山的第一道關口。" },
+      ls_beach: { name: "金沙灘", desc: "山腳下一片金黃的沙灘，泊著幾隻小船。往北就是上山的第一關，關上旌旗招展，嘍囉把守。" },
+    },
+  });
+}
+PLACES.push({
+  id: "liangshan-zhai", name: "梁山山寨", kind: "sect", since: 46, inside: true,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 6 },
+  rows: [
+    "^^^^^^^^^^^^^^^^^^^",
+    "^bbbb^^.HHH.^^bbbb^",
+    "^bbbb.W.HHH.A.bbbb^",
+    "^^^^.....:.....^^^^",
+    "^L...T...:...G...Y^",
+    "^LE......:......DY^",
+    "^^^^^^^^^Z^^^^^^^^^",
+    "^kk....:::::....~~^",
+    "^mm.rn.:::::.q..w~^",
+    "^^^^^^^^^X^^^^^^^^^",
+    "^^^^^^^^:::^^^^^^^^",
+    "^^^^^^^^:::^^^^^^^^",
+    "^^^^^^^^:::^^^^^^^^",
+    "^^^^^^^^^I^^^^^^^^^",
+    "^^^^^^^^^O^^^^^^^^^",
+  ],
+  legend: {
+    "^": { tile: "stone", room: "lsn_cliff" }, O: { tile: "gate", room: "lsn_gate", to: "ls_beach" }, I: { tile: "road", room: "lsn_in" },
+    ":": { tile: "road", room: "lsn_road" }, X: { tile: "gate", room: "lsn_guan2" }, Z: { tile: "gate", room: "lsn_guan3" },
+    ".": { tile: "lane", room: "ls_yard" }, H: { tile: "hall", room: "ls_hall" }, b: { tile: "grass", room: "lsn_back" },
+    W: { tile: "hut", room: "lsn_wuyong" }, A: { tile: "hut", room: "lsn_jianlou" }, L: { tile: "hut", room: "ls_jiaochang" },
+    T: { tile: "hut", room: "ls_loft" }, G: { tile: "hut", room: "ls_daoyuan" }, Y: { tile: "hut", room: "ls_caiyuan" },
+    E: { tile: "hut", room: "ls_yanqing" }, D: { tile: "hut", room: "ls_yizhan" }, k: { tile: "hut", room: "lsn_wenshu" },
+    m: { tile: "hut", room: "lsn_yaofang" }, r: { tile: "hut", room: "lsn_tielu" }, n: { tile: "floor", room: "lsn_duanjin" },
+    q: { tile: "hut", room: "lsn_likui" }, w: { tile: "pier", room: "lsn_shuizhai" }, "~": { tile: "water", room: "lsn_water" },
+  },
+  rooms: {
+    lsn_cliff: { name: "山崖", desc: "梁山的懸崖峭壁。" },
+    lsn_gate: { name: "第一關", desc: "出了關就是金沙灘。" },
+    lsn_in: { name: "第一關內", desc: "第一道關口裡頭，嘍囉們持槍站著，認得是自家兄弟才放過去。一條山路彎彎曲曲往上去。" },
+    lsn_road: { name: "上山路", desc: "山路兩旁都是峭壁，只容幾個人並肩走，一夫當關，萬夫莫開。" },
+    lsn_guan2: { name: "第二關", desc: "第二道關口，關上擺著擂木炮石，守關的嘍囉吹著號角。" },
+    lsn_guan3: { name: "第三關", desc: "第三道關口，過了這裡就是山寨了。關門上掛著「替天行道」的杏黃旗。" },
+    ls_yard: { name: "山寨", desc: "山寨裡人來人往，有的磨刀，有的操練，有的扛著糧食，熱鬧得很。" },
+    ls_hall: { name: "聚義廳", desc: "一座大廳，正中掛著一面杏黃旗，上書「替天行道」四個大字。兩邊交椅排得整整齊齊，坐的都是江湖上有名的好漢。" },
+    lsn_back: { name: "後山", desc: "山寨後頭的山坡，松林茂密，望下去整片水泊盡收眼底。" },
+    lsn_wuyong: { name: "軍師房", desc: "一間雅靜的屋子，桌上攤著一張水泊的地圖，旁邊壓著一把銅鏈。" },
+    lsn_jianlou: { name: "箭樓", desc: "山寨邊的箭樓，從這裡望得見水泊上的每一條港汊。樓上掛著一張描金鵲畫弓。" },
+    ls_jiaochang: { name: "教場", desc: "一片寬闊的教場，刀槍劍戟排滿了兵器架，林教頭天天在這裡教嘍囉們使槍棒。" },
+    ls_caiyuan: { name: "菜園", desc: "一塊菜園子，角落裡有一棵連根拔起的柳樹倒在地上，樹根上還沾著泥。旁邊放著一條六十二斤的水磨禪杖。" },
+    ls_loft: { name: "柴房", desc: "一間柴房，房梁上掛著一隻燒雞，也不知道是誰的。屋頂上的瓦片有幾塊鬆動了。" },
+    ls_daoyuan: { name: "道院", desc: "一座小小的道院，香爐裡燒著清香，牆上掛著一把松紋古定劍，桌上攤著幾卷天書。" },
+    ls_yizhan: { name: "驛舍", desc: "一間驛舍，牆上掛著好幾副甲馬，畫著奇奇怪怪的符。" },
+    ls_yanqing: { name: "燕青房", desc: "一間收拾得乾乾淨淨的屋子，桌上放著一支洞簫，牆上掛著一張川弩。" },
+    lsn_wenshu: { name: "文書房", desc: "山寨的文書房，筆墨紙硯堆了一桌，牆上掛著幾幅字，旁邊還擺著刻了一半的印章。" },
+    lsn_yaofang: { name: "藥房", desc: "滿屋子的藥香，一排排藥櫃，爐上燉著一罐黑乎乎的湯藥。" },
+    lsn_tielu: { name: "鐵爐", desc: "打造兵器的鐵爐，爐火通紅，鐵砧上擺著幾片鉤鐮槍的槍頭。" },
+    lsn_duanjin: { name: "斷金亭", desc: "山寨裡的一座亭子。當年林沖就在這裡火併了心胸狹窄的王倫，眾人才推晁蓋坐了第一把交椅。" },
+    lsn_likui: { name: "李逵住處", desc: "亂七八糟的一間屋子，地上滾著酒罈子，牆角靠著兩把明晃晃的板斧。" },
+    lsn_shuizhai: { name: "水寨", desc: "山寨的水寨，泊著一排排戰船，阮家兄弟的船就停在最前頭。" },
+    lsn_water: { name: "水寨港灣", desc: "水寨裡的港灣，水深浪靜。" },
+  },
+});

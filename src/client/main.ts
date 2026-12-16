@@ -454,8 +454,10 @@ function guideTarget(): { x: number; y: number; name: string } | undefined {
 /** Which way and how far, in words: 「東北邊約 12 步」. */
 function bearing(x: number, y: number): string {
   const p = me();
-  const dx = x - p.x, dy = y - p.y;
-  if (!dx && !dy) return tr("就在這裡");
+  if (x === p.x && y === p.y) return tr("就在這裡");
+  const a = game.world.places.outside(p.x, p.y), b = game.world.places.outside(x, y);
+  const dx = b.x - a.x, dy = b.y - a.y;
+  if (!dx && !dy) return tr("就在附近");
   const ns = dy < 0 && -dy * 2 >= Math.abs(dx) ? tr("北") : dy > 0 && dy * 2 >= Math.abs(dx) ? tr("南") : "";
   const ew = dx > 0 && dx * 2 >= Math.abs(dy) ? tr("東") : dx < 0 && -dx * 2 >= Math.abs(dy) ? tr("西") : "";
   return tr("{0}邊約 {1} 步", ew + ns, Math.abs(dx) + Math.abs(dy));
@@ -964,20 +966,29 @@ function pathStep(fx: number, fy: number, tx: number, ty: number, span = WALK_SP
   const open = (x: number, y: number) => (x === tx && y === ty) || canStep(p, game.world.get(x, y));
   if (!canStep(p, game.world.get(tx, ty))) return null;
   const k = (x: number, y: number) => `${x},${y}`;
+  // a door (圖中圖) puts you somewhere else: the step lands on its far side
+  const land = (x: number, y: number): [number, number] => {
+    const to = game.world.placeAt(x, y)?.to;
+    const t = to ? game.world.places.doorTarget(to) : null;
+    return t ? [t.x, t.y] : [x, y];
+  };
+  const near = (x: number, y: number) => (Math.abs(x - fx) <= span && Math.abs(y - fy) <= span) || (Math.abs(x - tx) <= span && Math.abs(y - ty) <= span);
   const first = new Map<string, DirId>();
   const queue: [number, number][] = [];
   for (const [d, v] of Object.entries(DIRS) as [DirId, { dx: number; dy: number }][]) {
-    const x = fx + v.dx, y = fy + v.dy;
-    if (!open(x, y)) continue;
+    if (!open(fx + v.dx, fy + v.dy)) continue;
+    const [x, y] = (fx + v.dx === tx && fy + v.dy === ty) ? [tx, ty] : land(fx + v.dx, fy + v.dy);
     if (x === tx && y === ty) return d;
+    if (first.has(k(x, y))) continue;
     first.set(k(x, y), d); queue.push([x, y]);
   }
   while (queue.length) {
     const [x, y] = queue.shift()!;
     const d0 = first.get(k(x, y))!;
     for (const v of Object.values(DIRS)) {
-      const nx = x + v.dx, ny = y + v.dy;
-      if (Math.abs(nx - fx) > span || Math.abs(ny - fy) > span || first.has(k(nx, ny)) || !open(nx, ny)) continue;
+      if (!open(x + v.dx, y + v.dy)) continue;
+      const [nx, ny] = (x + v.dx === tx && y + v.dy === ty) ? [tx, ty] : land(x + v.dx, y + v.dy);
+      if (!near(nx, ny) || first.has(k(nx, ny))) continue;
       if (nx === tx && ny === ty) return d0;
       first.set(k(nx, ny), d0); queue.push([nx, ny]);
     }
@@ -988,7 +999,9 @@ function walkTo(x: number, y: number, far = false): void {
   if (wizard || !game?.players.get(ME)?.character) return;
   stopRepeat();
   const p = me();
-  const span = far ? Math.max(WALK_SPAN, Math.abs(x - p.x) + 8, Math.abs(y - p.y) + 8) : WALK_SPAN;
+  // measured on the world map: an interior counts as where its door stands
+  const a = game.world.places.outside(p.x, p.y), b = game.world.places.outside(x, y);
+  const span = far ? Math.max(WALK_SPAN, Math.abs(b.x - a.x) + 8, Math.abs(b.y - a.y) + 8) : WALK_SPAN;
   const d = pathStep(p.x, p.y, x, y, span);
   if (!d) { out(canStep(me(), game.world.get(x, y)) ? tr("找不到路走過去。") : tr("那一格走不進去。"), "err"); return; }
   walkGoal = { x, y, left: far ? WALK_MAX * 3 : WALK_MAX, span };

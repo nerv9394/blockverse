@@ -266,5 +266,17 @@ export function checkContent(): string[] {
     for (const id of n.hiddenSells ?? []) need(!!C.items.get(id)?.price, `npc ${n.id}: hiddenSells ${id} (needs a price)`);
     for (const id of n.sells ?? []) need(!!C.items.get(id)?.price, `npc ${n.id}: sells ${id} (needs a price)`);
   }
+  // 圖中圖: a door leads to a room some place of the same generations has; an interior is closed but for doors
+  for (const p of C.places.list()) {
+    for (const l of Object.values(p.legend)) if (l.to) {
+      const to = l.to;
+      need(C.places.list().some((q) => q.since <= (p.until ?? Infinity) && (q.until ?? Infinity) >= p.since
+        && Object.values(q.legend).some((m) => (m.room ?? m.tile) === to)), `place ${p.id}: door to ${to}`);
+    }
+    if (p.inside) {
+      const edge = p.rows.flatMap((r, y) => [...r].filter((_, x) => y === 0 || y === p.rows.length - 1 || x === 0 || x === r.length - 1));
+      for (const ch of edge) { const l = p.legend[ch]; need(!!l && (!!l.to || !C.tiles.get(l.tile)?.walkable), `place ${p.id}: open edge ${ch}`); }
+    }
+  }
   return bad;
 }

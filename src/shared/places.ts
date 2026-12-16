@@ -36,13 +36,17 @@ export interface PlaceDef extends Rec {
   entrance?: { x: number; y: number; facing: Side };
   /** Grid rows, all the same length and odd sized; one character per tile. */
   rows: string[];
-  /** Character -> tile, and the room text key (default: the tile id). */
-  legend: Record<string, { tile: string; room?: string }>;
+  /** Character -> tile, and the room text key (default: the tile id). `to`: a door into another place (圖中圖):
+   *  stepping onto this cell puts you on the first cell of that room. */
+  legend: Record<string, { tile: string; room?: string; to?: string }>;
   rooms: Record<string, RoomText>;
   /** Where people appear, relative to origin. */
   spawn: { x: number; y: number };
   /** Tile id of the room where the dead wake up (default: spawn). */
   respawn?: string;
+  /** An interior (圖中圖, owner 2026-12-16): not on the world map but in a pocket of its own far away, reached only
+   *  through cells whose legend has `to`. Its edges must be walls or doors. */
+  inside?: boolean;
   /** Exits to the wild, relative to origin; NPCs may live a distance beyond them. */
   gates?: Partial<Record<Side, { x: number; y: number }>>;
 }
@@ -50,7 +54,7 @@ export interface PlaceDef extends Rec {
 /** How the roads laid to scattered places look (data/places.ts ROAD_STYLE). */
 export interface RoadStyle { tile: string; room: RoomText; bridgeTile: string; bridgeRoom: RoomText; overTiles: string[] }
 
-export interface PlaceCell { tile: string; room: string; text: RoomText | null; place?: string }
+export interface PlaceCell { tile: string; room: string; text: RoomText | null; place?: string; to?: string }
 
 interface Placed { def: PlaceDef; origin: { x: number; y: number }; hw: number; hh: number }
 
@@ -60,6 +64,12 @@ const key = (x: number, y: number) => `${x},${y}`;
 /** From this world generation, scattered places keep at least PLACE_GAP cells between them. */
 export const SPREAD_GEN = 38;
 export const PLACE_GAP = 20;
+/** Interiors lie in a pocket far south of everything (`y` from POCKET_Y), POCKET_STEP apart; anything there that is not
+ *  an interior is VOID_TILE, a wall nobody passes. */
+export const POCKET_Y = 100_000;
+export const POCKET_STEP = 80;
+export const VOID_TILE = "void";
+export const inPocket = (y: number) => y >= POCKET_Y - POCKET_STEP;
 
 /** The places of one world (by seed and generation), and the roads to them. */
 export class PlaceLayout {
@@ -68,7 +78,8 @@ export class PlaceLayout {
   readonly roads = new Map<string, "road" | "bridge">();
 
   constructor(seed: number, gen: number, baseTile: (x: number, y: number) => string, private style?: RoadStyle) {
-    const defs = C.places.filter((p) => gen >= p.since && (p.until === undefined || gen <= p.until));
+    const all = C.places.filter((p) => gen >= p.since && (p.until === undefined || gen <= p.until));
+    const defs = all.filter((p) => !p.inside);
     for (const d of defs.filter((p) => !p.scatter)) this.placed.push(this.make(d, d.origin));
     const start = this.placed.find((p) => p.def.start);
     const centre = start ? start.origin : { x: 0, y: 0 };
@@ -88,6 +99,27 @@ export class PlaceLayout {
       this.placed.push(this.make(d, at ?? d.origin));
     });
     if (start && style) for (const p of this.placed) if (p.def.scatter && p.def.entrance) this.layRoad(start, p, baseTile);
+    // interiors last, in the pocket, one after another along x
+    all.filter((p) => p.inside).forEach((d, i) => this.placed.push(this.make(d, { x: i * POCKET_STEP, y: POCKET_Y })));
+  }
+
+  /** Where a door's room is (its first cell). */
+  doorTarget(to: string): { x: number; y: number } | null {
+    return this.findRoom(to);
+  }
+
+  /** For a cell inside an interior, the cell of the outer world whose door leads (perhaps through other interiors) into
+   *  it; otherwise the cell itself. Lets a long walk be measured on the world map. */
+  outside(x: number, y: number): { x: number; y: number } {
+    for (let hop = 0; hop < 8 && inPocket(y); hop++) {
+      const here = this.placed.find((p) => p.def.inside && Math.abs(x - p.origin.x) <= p.hw && Math.abs(y - p.origin.y) <= p.hh);
+      if (!here) break;
+      const rooms = new Set(Object.values(here.def.legend).map((l) => l.room ?? l.tile));
+      const door = this.first((c, p) => p !== here.def && !!c.to && rooms.has(c.to));
+      if (!door) break;
+      ({ x, y } = door);
+    }
+    return { x, y };
   }
 
   private make(def: PlaceDef, origin: { x: number; y: number }): Placed {
@@ -171,8 +203,9 @@ export class PlaceLayout {
       const cell = p.def.legend[p.def.rows[gy][gx]];
       if (!cell) continue;
       const room = cell.room ?? cell.tile;
-      return { tile: cell.tile, room, text: p.def.rooms[room] ?? null, place: p.def.name };
+      return { tile: cell.tile, room, text: p.def.rooms[room] ?? null, place: p.def.name, ...(cell.to ? { to: cell.to } : {}) };
     }
+    if (inPocket(y)) return { tile: VOID_TILE, room: VOID_TILE, text: null };
     const r = this.roads.get(key(x, y));
     if (r && this.style) {
       return r === "bridge" ? { tile: this.style.bridgeTile, room: "bridge", text: this.style.bridgeRoom }
@@ -206,12 +239,12 @@ export class PlaceLayout {
   }
 
   /** World position of the first cell matching. */
-  private first(match: (c: { tile: string; room?: string }) => boolean): { x: number; y: number } | null {
+  private first(match: (c: { tile: string; room?: string; to?: string }, p: PlaceDef) => boolean): { x: number; y: number } | null {
     for (const p of this.placed) {
       for (let gy = 0; gy < p.def.rows.length; gy++) {
         for (let gx = 0; gx < p.def.rows[gy].length; gx++) {
           const c = p.def.legend[p.def.rows[gy][gx]];
-          if (c && match(c)) return { x: p.origin.x + gx - p.hw, y: p.origin.y + gy - p.hh };
+          if (c && match(c, p.def)) return { x: p.origin.x + gx - p.hw, y: p.origin.y + gy - p.hh };
         }
       }
     }

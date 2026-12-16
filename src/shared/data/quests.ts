@@ -1548,4 +1548,12 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 50_000, virtue: -150, throne: "cuan" },
     against: ["jl-shanrang"],
   },
+  // ---------- 東京 州橋 (world generation 45 on): 楊志賣刀 (《水滸傳》 第十二回) ----------
+  {
+    id: "yz-maidao", name: "楊志賣刀", giver: "yangzhi", askTopic: "牛二|潑皮|糾纏",
+    intro: "楊志握緊了刀柄：「那牛二又來了，要我拿刀砍他試試『殺人刀上沒血』。我若動手，便吃官司；不動手，這刀一輩子也賣不出去。好漢，你替我想想辦法。」",
+    done: "楊志望著倒在橋上的牛二，長嘆一聲：「多謝好漢。這京城的潑皮，總算少了一個。」他把刀收回鞘中：「我楊家刀法，三代相傳，你若想學，我教你。」",
+    goal: { kill: { npc: "niuer", count: 1 } },
+    reward: { exp: 800, pot: 300, virtue: 10 },
+  },
 ];

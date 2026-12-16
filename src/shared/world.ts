@@ -44,8 +44,9 @@ import { ROAD_STYLE } from "./data/places.js";
  * 42: 淳于棼宅 (南柯太守傳) and 幫源洞 (征方臘).
  * 43: 開封府 and 陳州 (三俠五義: 包公, the 清官 road).
  * 44: 皇城 (the throne).
- * 45: 東京 (one great city for 東京校場, 開封府 and 皇城), and rooms nobody could step into mended. */
-export const CURRENT_GEN = 45;
+ * 45: 東京 (one great city for 東京校場, 開封府 and 皇城), and rooms nobody could step into mended.
+ * 46: 圖中圖: 大內 and 開封府衙 as interiors behind their doors in 東京. */
+export const CURRENT_GEN = 46;
 
 /** Terrain from the seed alone. Same seed + same (x, y) => same tile, everywhere. */
 export function generateTile(seed: number, x: number, y: number): string {

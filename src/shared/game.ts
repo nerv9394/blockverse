@@ -1082,6 +1082,10 @@ export class Game {
         }
         const [ox, oy] = [p.x, p.y];
         p.x = nx; p.y = ny;
+        // a door into another place (圖中圖): you come out on its first cell
+        const door = this.world.placeAt(nx, ny)?.to;
+        const through = door ? this.world.places.doorTarget(door) : null;
+        if (through) { p.x = through.x; p.y = through.y; }
         this.visited(p);
         // those following walk along (and those following them)
         const walked = new Set([p.id]);
@@ -1097,7 +1101,7 @@ export class Game {
             queue.push({ leader: f, x, y });
           }
         }
-        for (const n of this.npcsAt(nx, ny)) if (n.def.greet) this.emit({ to: p.id, text: say(n.def, n.def.greet) });
+        for (const n of this.npcsAt(p.x, p.y)) if (n.def.greet) this.emit({ to: p.id, text: say(n.def, n.def.greet) });
         this.react("enter", p);
         return { ok: true };
       }

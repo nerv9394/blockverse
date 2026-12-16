@@ -220,6 +220,25 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   `findRoom` sent people to the first (赤壁's 艄公 and 魯肅's boat stood in 長坂坡's river; 宛市, 蘇州閶門). A test checks that
   no NPC stands on an unwalkable tile and no two places of one world share a room key. NPC homes and secret rooms must be
   walkable tiles (house, stone and citywall are not).
+- 圖中圖 (owner 2026-12-16: interiors, so a place can be far bigger than its block on the map): `PlaceDef.inside` places are
+  laid in a pocket far south (`POCKET_Y` 100000, `POCKET_STEP` apart along x; `inPocket`), never on the map; the rest of the
+  pocket is the `void` tile (not walkable, not dug: places are protected). A legend cell with `to` (a room key) is a door:
+  a `move` onto it puts you (and those following) on the first cell of that room (`Game` move, `PlaceLayout.doorTarget`).
+  Doors go both ways as two records (outer door `to` the arrival room inside, inner door `to` a room outside); land on a plain
+  cell with a room key of its own (a siege or secret room must not be a door cell, which you never stand on).
+  `PlaceLayout.outside(x, y)` gives the outer cell an interior's door stands at, so the client measures 帶路 / bearings / far
+  walks on the world map; the client path-finder (`pathStep`) steps through doors. checkContent: a door's room exists in
+  some place of overlapping generations, and an interior's edge is walls or doors.
+- Built (world generation 46): 東京's palace block is walls with 宣德門 a door into 大內 (17×13: 金鑾殿, 文德殿, 後宮, 御花園,
+  太液池, 政事堂, 樞密院, 殿前司, 御膳房, 太監值房); 宣德門前 (`jl_gate`, the 逼宮 siege room) stands outside it. 開封府 is a door
+  on the street into 開封府衙 (13×11: 大堂, 二堂, 書房, 鍘房, 府牢, 校尉班房, 後花園). 梁山泊's island is a mountain with
+  金沙灘 and the 第一關 door into 梁山山寨 (19×15: three passes, 聚義廳, 軍師房, 箭樓, 文書房, 藥房, 鐵爐, 斷金亭, 水寨, 後山).
+- 一百單八將 (owner 2026-12-16: 梁山 should have its 108), in batches. First batch (gen 46 rooms; those in old rooms show in
+  older worlds too): 吳用 (teaches 基本兵法), 李逵, 花榮, 阮小五, 阮小七, 劉唐, 安道全 (醫術, 針灸, 藥理), 蕭讓 (讀書識字, 書法),
+  金大堅, 湯隆 (鍛造, sells weapons), 扈三娘, 張清, 秦明, 呼延灼, 關勝; 楊志 on 東京's 州橋 (楊志賣刀: ~牛二 → kill the 潑皮 牛二
+  → teaches 楊家刀法, 絕招 吹毛斷髮). With the first ten that makes 26. Next batches: 盧俊義, 晁蓋's men (公孫勝 done, 白勝),
+  朱仝, 雷橫, 解珍解寶, 孫二娘 and 張青 (十字坡), 顧大嫂, 樊瑞, 凌振, 徐寧 (鉤鐮槍), 史進, 朱武…, each with a story where the
+  book gives one.
 - Next: more opposed pairs wherever a story has two sides.
 
 ## Direction (decided)
@@ -486,7 +505,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `PlaceLayout` (seed + gen): fixed places, then scattered ones (no overlaps), then a road (ROAD_STYLE: 官道,
   bridges over water) from the starting town's nearest gate to each scattered place's `entrance`. Use
   `world.placeAt` / `world.places.findRoom|findTile|spawnSpot|respawnSpot|gateSpot`. 青石鎮 has gen-2 and gen-3
-  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山; gen 17 adds 應天府; gen 18 adds 清平縣 and 祝家莊; gen 19 adds 東京校場 and 西城; gen 20 adds 赤壁; gen 21 adds 高老莊 and 火焰山; gen 22 adds 蘭若寺, 太原王生宅 and 白虎嶺; gen 23 adds 東海之濱 (蓬萊 an island) and 勞山; gen 24 adds 西梁女國 and 西湖; gen 25 adds 襄陽王府; gen 26 adds 誅仙陣; gen 27 adds 長葉林; gen 28 adds 西南山村, 酆都 and 武當山; gen 29 adds 華陰縣; gen 30 adds 海外諸國; gen 31 adds 干將舊宅 and 庸嶺; gen 32 adds 瓜洲渡口; gen 33 adds 滄州; gen 34 adds 宛市; gen 35 adds 華山雲臺峰 and 藍橋驛; gen 36 adds 臨安; gen 37 adds 蘇州閶門 (吉零國 an island) and 秦宮鳳臺; gen 39 adds 靈石礦脈; gen 40 adds 漢陽江口, 長樂村花園 and 青青世界; gen 41 adds 緱氏山, 博望坡 (with 新野) and 鄉市; gen 42 adds 淳于棼宅 and 幫源洞; gen 43 adds 開封府 and 陳州; gen 44 adds 皇城; gen 45 merges 東京校場, 開封府 and 皇城 into 東京 (21×21) and mends unreachable rooms; gen 38 adds no place but spreads them out (owner 2026-12-14, the map was too crowded: `SPREAD_GEN`, scattered places keep `PLACE_GAP` 20 cells apart and move further out when crowded, so the farthest stand ~160 cells from 青石鎮). Balance rule: race bonuses sum to the same
+  records; gen-4 sect records are fixed (until 4), gen-5 ones scatter; gen 6 has a third 青石鎮 record (藥舖, 當舖, notice board); gen 7 adds 臥虎溝 (scattered sect grounds); gen 8 adds 霸王莊 (a scattered `scene`: any kind may scatter); gen 9 adds 洞庭湖畔; gen 10 adds 景陽岡 and 靈臺方寸山; gen 11 adds 梁山泊 (an island: only boats, swimming or 開水犀 reach it); gen 12 adds 二仙山 and 隆中; gen 13 adds 汜水關 and 長坂坡; gen 14 adds 崑崙山 and 金鰲島 (an island); gen 15 adds 渭水, 陳塘關 and 許都; gen 16 adds 花果山; gen 17 adds 應天府; gen 18 adds 清平縣 and 祝家莊; gen 19 adds 東京校場 and 西城; gen 20 adds 赤壁; gen 21 adds 高老莊 and 火焰山; gen 22 adds 蘭若寺, 太原王生宅 and 白虎嶺; gen 23 adds 東海之濱 (蓬萊 an island) and 勞山; gen 24 adds 西梁女國 and 西湖; gen 25 adds 襄陽王府; gen 26 adds 誅仙陣; gen 27 adds 長葉林; gen 28 adds 西南山村, 酆都 and 武當山; gen 29 adds 華陰縣; gen 30 adds 海外諸國; gen 31 adds 干將舊宅 and 庸嶺; gen 32 adds 瓜洲渡口; gen 33 adds 滄州; gen 34 adds 宛市; gen 35 adds 華山雲臺峰 and 藍橋驛; gen 36 adds 臨安; gen 37 adds 蘇州閶門 (吉零國 an island) and 秦宮鳳臺; gen 39 adds 靈石礦脈; gen 40 adds 漢陽江口, 長樂村花園 and 青青世界; gen 41 adds 緱氏山, 博望坡 (with 新野) and 鄉市; gen 42 adds 淳于棼宅 and 幫源洞; gen 43 adds 開封府 and 陳州; gen 44 adds 皇城; gen 45 merges 東京校場, 開封府 and 皇城 into 東京 (21×21) and mends unreachable rooms; gen 46 adds the first interiors (大內, 開封府衙, 梁山山寨); gen 38 adds no place but spreads them out (owner 2026-12-14, the map was too crowded: `SPREAD_GEN`, scattered places keep `PLACE_GAP` 20 cells apart and move further out when crowded, so the farthest stand ~160 cells from 青石鎮). Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.

@@ -206,6 +206,17 @@ export const SKILLS: SkillDef[] = [
     dodge: ["$n腳下按八門方位一轉，從生門走了出去，這招落了空。", "$n踏著休、生、傷、杜四步，忽左忽右，叫$N摸不著方向。"] },
   // 《三國演義》 關羽 (taught after 溫酒斬華雄) and 趙雲 (after 單騎救主)
   {
+    // 楊志 (《水滸傳》 第十二回), after 楊志賣刀
+    id: "yangjiadao", name: "楊家刀法", basic: ["blade", "parry"], weapon: "blade",
+    performs: [{ name: "吹毛斷髮", minLevel: 40, neili: 60, hit: 30, dmg: 50, text: "$N把$w往空中一揮，刀風過處，連一根頭髮都斷成兩截，刀鋒已經到了$n的$l！" }],
+    moves: [
+      { text: "$N一招「金刀劈山」，$w自上而下砍向$n的$l。", dmg: 20 },
+      { text: "$N身形一轉，$w一招「楊門三疊」，連劈$n的$l。", hit: 15, dmg: 10 },
+      { text: "$N$w一翻，一招「砍銅剁鐵」，刀口直取$n的$l。", hit: 10, dmg: 15 },
+    ],
+    parry: ["$n的$w一橫，「噹」的一聲，把這招架開了。"],
+  },
+  {
     id: "chunqiudao", name: "春秋刀法", basic: ["blade", "parry"], weapon: "blade",
     performs: [{ name: "溫酒斬華雄", minLevel: 40, neili: 60, hit: 40, dmg: 40, text: "$N丹鳳眼一睜，臥蠶眉一豎，提$w飛身而出，刀光一閃——其酒尚溫，$n已經著了這一刀！" }],
     moves: [

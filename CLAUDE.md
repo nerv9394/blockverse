@@ -546,7 +546,9 @@ the usual strip).
 說明 is paged (`data/help.ts`, HELP_TOPICS: 入門 角色 武功 戰鬥 物品 買賣 任務 技藝 聊天 幫派 建造 多人 設定): `help` lists pages
 as chips, `help <頁>` shows one. 44px touch targets, 16px inputs. No double-tap zoom: touch-action manipulation everywhere, and a quick second touchend is
 dropped page-wide (a button still gets its click; a swipe, moved over 10px, is left alone so it scrolls). UI and game text in Traditional Chinese, Taiwan written style (台灣書面語; owner's wish
-2026-12-11: no Cantonese in game text). Command words keep both: Mandarin and Cantonese (挖/掘, 撿/執, 看/睇, 說/講);
+2026-12-11: no Cantonese in game text). Exception (owner 2026-12-16): what an NPC says aloud may carry its own accent or dialect
+where its background calls for it (a 蘇州 boatman's 吳語, a 山東 man's 俺, a 廣東 trader's 粵語, a 西域 merchant's broken speech…, no
+limit), within its quoted words only; narration, menus, help and system lines stay 書面語. Command words keep both: Mandarin and Cantonese (挖/掘, 撿/執, 看/睇, 說/講);
 where a command word is shown (verbs and socials lists, hints), the first non-ASCII word is used, so keep it 書面語.
 Commands are free-form (owner's wish 2026-12-10, "唔好咁死"): `C.verbs` holds every word for each command
 (data/verbs.ts); Chinese needs no spaces (longest command word at the start wins: 打坐 > 打), "向/同/跟 X <verb>"

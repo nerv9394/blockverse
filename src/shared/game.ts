@@ -65,7 +65,8 @@ export type Action =
   /** practice the special skill enabled on a basic skill. */
   | { type: "practice"; player: string; skill: string; times?: number }
   /** enable <basic> <special>; special null clears it. */
-  | { type: "enable"; player: string; basic: string; special: string | null }
+  /** basic left out: the special on every basic it serves. */
+  | { type: "enable"; player: string; basic?: string; special: string | null }
   /** kill: fight to the death. fight: a friendly bout, over when one side is worn down. */
   | { type: "kill"; player: string; target: string }
   | { type: "fight"; player: string; target: string }
@@ -714,7 +715,15 @@ export class Game {
       }
       case "enable": {
         const mm = m!;
-        if (!isBasic(a.basic)) return { ok: false, message: tr("要說明是哪一種基本武功，例如 enable sword 南俠劍法。") };
+        if (a.basic === undefined && a.special) {
+          const sp = C.skills.get(a.special);
+          if (!sp?.basic?.length || sp.art) return { ok: false, message: tr("要說明是哪一種基本武功，例如 enable sword 南俠劍法。") };
+          if (mm.fight) return { ok: false, message: tr("正在打鬥，換不了武功。") };
+          if (!mm.skills[a.special]?.lv) return { ok: false, message: tr("你還沒學會{0}。", sp.name) };
+          for (const b of sp.basic) mm.enabled[b] = a.special;
+          return { ok: true, message: tr("你決定用{0}做{1}。", sp.name, sp.basic.map((b) => skillName(b)).join("、")) };
+        }
+        if (!a.basic || !isBasic(a.basic)) return { ok: false, message: tr("要說明是哪一種基本武功，例如 enable sword 南俠劍法。") };
         if (mm.fight) return { ok: false, message: tr("正在打鬥，換不了武功。") };
         if (a.special === null) {
           delete mm.enabled[a.basic];

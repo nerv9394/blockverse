@@ -128,7 +128,14 @@ export function skillName(id: string): string {
 export function findSkill(word: string): string | null {
   const w = word.trim().toLowerCase();
   if (C.skills.has(w)) return w;
-  return C.skills.find((s) => s.name === word.trim() || !!s.aliases?.includes(w))?.id ?? null;
+  const exact = C.skills.find((s) => s.name === word.trim() || !!s.aliases?.includes(w));
+  if (exact) return exact.id;
+  // a name said short, its characters in order (燕飛 → 燕子飛), when only one skill fits
+  const t = word.trim();
+  if ([...t].length < 2 || /[a-z]/i.test(t)) return null;
+  const inOrder = (name: string) => { let i = 0; for (const ch of name) if (ch === t[i]) i++; return i >= t.length; };
+  const fits = C.skills.filter((s) => inOrder(s.name));
+  return fits.length === 1 ? fits[0].id : null;
 }
 
 export function isBasic(id: string): boolean {

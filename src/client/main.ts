@@ -1514,6 +1514,13 @@ function enableChips(): void {
     for (const id of options) chips.push({ label: `${m.enabled[b] === id ? "✓ " : ""}${skillName(b)}：${skillName(id)}`, cls: m.enabled[b] === id ? "primary" : undefined, onTap: () => { run(`enable ${b} ${id}`); enableChips(); } });
     if (m.enabled[b]) chips.push({ label: tr("{0}：不用", skillName(b)), onTap: () => { run(`enable ${b} none`); enableChips(); } });
   }
+  // an art that serves several basics: all of them in one tap
+  for (const [id, sk] of Object.entries(m.skills)) {
+    const d = C.skills.get(id);
+    if (sk.lv > 0 && !d?.art && (d?.basic?.length ?? 0) > 1 && d!.basic!.some((b) => m.enabled[b] !== id)) {
+      chips.push({ label: tr("{0}：全部激發", skillName(id)), cls: "primary", onTap: () => { run(`enable ${d!.name}`); enableChips(); } });
+    }
+  }
   setChips([...chips, subBack(martialChips)]);
 }
 function jialiChips(): void {

@@ -191,7 +191,8 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 2c. v0.5 江湖篇 (done): game time and heartbeat (`time.ts`), 精氣神/內力/經驗/等級 and 打坐/吐納
    (`martial.ts`), NPCs (`npcs.ts`: heroes from 《三俠五義》 and Tang 傳奇, original town folk; greet, idle
    chat, `ask`). World generation 3 adds 武館 / 茶館 / 城隍廟 to 青石鎮; in gen-2 towns those NPCs stand on
-   the square. Skills (`skills.ts`): basic skills, special skills enabled on them (effective = special + basic/2),
+   the square. Skills (`skills.ts`): basic skills, special skills enabled on them (effective = special + basic/2; each basic has its own, and an art serving several basics may
+   be enabled on all at once: `enable <special>` alone does that, owner 2026-12-16; `findSkill` also takes a short name in order, 燕飛 → 燕子飛),
    `learn` (精 + 1 潛能 a lesson, up to the teacher's level and the experience cap), `practice` (氣 + 精; the
    special cannot pass its basic), `apprentice` (one master; 展昭 / 歐陽春 / 虬髯客), 王教頭 teaches basics to all.
    Combat (`combat.ts`): `kill` / `fight`, one blow per fighter per heartbeat (attack power vs dodge, then parry

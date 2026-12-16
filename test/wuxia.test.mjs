@@ -3454,3 +3454,19 @@ test("御劍飛行: a 修士 with 御劍術 flies like 筋斗雲, but only with 
   assert.equal(r.ok, true, r.message);
   assert.ok(m.neili < 500);
 });
+
+test("激發 with only the special's name: every basic it serves at once; short names like 燕飛 are understood", async () => {
+  const { parse } = await import("../dist/shared/commands.js");
+  const g = new Game("jifa");
+  const p = hero(g);
+  const m = p.martial;
+  m.skills.yanzifei = { lv: 5, pts: 0 }; m.skills.nanxiajian = { lv: 5, pts: 0 };
+  const run = (line) => { const c = parse(line, "p", { x: p.x, y: p.y }, { people: [] }); assert.equal(c.kind, "action", line); return g.apply(c.action); };
+  assert.equal(run("激發燕飛").ok, true);
+  assert.equal(m.enabled.dodge, "yanzifei");
+  assert.equal(run("激發 南俠劍法").ok, true);
+  assert.equal(m.enabled.sword, "nanxiajian");
+  assert.equal(m.enabled.parry, "nanxiajian", "both its basics");
+  assert.equal(run("enable parry none").ok, true);
+  assert.equal(m.enabled.sword, "nanxiajian");
+});

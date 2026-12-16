@@ -4,7 +4,7 @@ import { HELP_TOPICS, type HelpTopic } from "./data/help.js";
 import { C } from "./content.js";
 import type { Action } from "./game.js";
 import { DIRS, type DirId } from "./rooms.js";
-import { findSkill } from "./skills.js";
+import { findSkill, isBasic } from "./skills.js";
 
 import { t as tr } from "./i18n.js";
 export type Parsed =
@@ -348,7 +348,12 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     }
     case "enable": {
       if (!args.length) return { kind: "skills" };
-      if (args.length === 1) return { kind: "error", message: tr("用法：enable <基本武功> <特殊武功>，例如 enable sword 南俠劍法；enable sword none 取消") };
+      // only a special named: on every basic it serves (owner 2026-12-16: 激發燕子飛; one art may serve several basics at once)
+      if (args.length === 1) {
+        const only = findSkill(args[0]);
+        if (only && !isBasic(only)) return { kind: "action", action: { type: "enable", player, special: only } };
+        return { kind: "error", message: tr("用法：enable <基本武功> <特殊武功>，例如 enable sword 南俠劍法；enable sword none 取消") };
+      }
       const basic = findSkill(args[0]);
       const none = ["none", "無", "冇"].includes(args[1].toLowerCase());
       const special = none ? null : findSkill(args.slice(1).join(" "));

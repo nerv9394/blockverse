@@ -1385,7 +1385,10 @@ function mainChips(): Chip[] {
     const war = actives(m.quests).map((x) => ({ x, q: C.quests.get(x.id) })).find(({ x, q }) => !!q && "siege" in q.goal && !x.progress && q.goal.siege.room === game.world.placeAt(p.x, p.y)?.room);
     if (war?.q && "siege" in war.q.goal) now.push({ label: war.q.goal.siege.hold ? tr("守城") : tr("攻城"), cls: "fight", onTap: () => run("siege") });
   }
-  for (const n of game.npcsAt(p.x, p.y)) now.push({ label: n.def.name, cls: "person", onTap: () => npcChips(n.def) });
+  // the people here: one by name, or one chip that opens them all (owner 2026-12-16: 人物一樣，集中係一個)
+  const folk = game.npcsAt(p.x, p.y);
+  if (folk.length === 1) now.push({ label: folk[0].def.name, cls: "person", onTap: () => npcChips(folk[0].def) });
+  else if (folk.length > 1) now.push({ label: tr("人物×{0}…", folk.length), cls: "person", onTap: () => peopleChips() });
   if (actives(m.quests).length) now.push({ label: actives(m.quests).some((x) => game.questReady(p, x)) ? tr("任務✓") : tr("任務"), onTap: () => { run("quest"); questChips(); } });
   else if (nextGuide()) now.push(cmd(tr("指引"), "guide"));
   const lead = !m.fight ? guideTarget() : undefined;
@@ -1411,6 +1414,13 @@ function mainChips(): Chip[] {
     ...now,
     ...(typingOn ? [] : [{ label: tr("⌨ 打字"), cls: "kb", onTap: () => setTyping(true) }]),
   ];
+}
+
+/** Everyone here, each opening their own menu. */
+function peopleChips(): void {
+  const p = game?.players.get(ME);
+  if (!p) return;
+  setChips(game.npcsAt(p.x, p.y).map((n) => ({ label: n.def.name, cls: "person", onTap: () => npcChips(n.def) })));
 }
 
 /** The last commands run, newest first; tapping one runs it again. */
@@ -2412,12 +2422,16 @@ mapEl.addEventListener("dblclick", (e) => e.preventDefault());
 mapEl.addEventListener("touchend", (e) => e.preventDefault(), { passive: false });
 // a quick second tap anywhere else (the strip around the map, the 按鈕 button, the chips) must not zoom the page either
 // (owner 2026-12-15: "double click 地圖又會放大"): the second touch's default is dropped and a button still gets its tap
-let lastTouchEnd = 0;
+// (a swipe is left alone: it scrolls, and must not press the button it ends on)
+let lastTouchEnd = 0, touchX = 0, touchY = 0;
+document.addEventListener("touchstart", (e) => { touchX = e.touches[0]?.clientX ?? 0; touchY = e.touches[0]?.clientY ?? 0; }, { passive: true });
 document.addEventListener("touchend", (e) => {
   const t = e.target as HTMLElement;
+  const c = e.changedTouches[0];
+  const moved = !!c && Math.abs(c.clientX - touchX) + Math.abs(c.clientY - touchY) > 10;
   const quick = e.timeStamp - lastTouchEnd < 400;
   lastTouchEnd = e.timeStamp;
-  if (!quick || e.defaultPrevented || t.closest("input, textarea, select")) return;
+  if (moved || !quick || e.defaultPrevented || t.closest("input, textarea, select")) return;
   e.preventDefault();
   t.closest<HTMLElement>("button, [role=button]")?.click();
 }, { passive: false });

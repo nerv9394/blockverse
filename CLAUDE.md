@@ -508,7 +508,7 @@ square walks there by itself (client BFS over walkable tiles, a fresh path befor
 any other command stops it; tap yourself = look). Beside it a joystick (hold and drag = keep walking, light tap = look),
 on the right, left or off from the ☰ sheet (`blockverse.stick`). Bottom: the pad (only when both map and joystick are
 off), at most three rows of chips, then the command input. Chips are the everyday way to play (owner 2026-12-11: typing
-only for the unusual): fight, people, 任務/指引, 撿, a medicine or food when hurt or tired, 打坐 / 吐納 once 內功 is
+only for the unusual): fight, people (one by name, or one 人物×N… chip opening them all, `peopleChips`, owner 2026-12-16), 任務/指引, 撿, a medicine or food when hurt or tired, 打坐 / 吐納 once 內功 is
 learnt, 挖… beside something to dig outside town, one ↻ chip (owner 2026-12-16) that opens the last five commands run, newest first (`historyChips`; `history`, `HISTORY_MAX`, kept per
 browser in `blockverse.history`; walking and looking left out), then 看 武功… 背包 狀態 建造… 說明. 武功… holds every martial setting by taps (技能, 氣血, 練功… ×5/10/20, 激發… per basic with ✓, 打坐, 吐納,
 加力…, 運氣, 絕招…, 逃命線…, 停); 背包… lists what you carry (拿著 / 穿著 marked), and each item opens its own chips (吃/敷,
@@ -531,7 +531,7 @@ typing bar away (`blockverse.typing`), giving the strip more height; a ⌨ 打�
 the usual strip).
 說明 is paged (`data/help.ts`, HELP_TOPICS: 入門 角色 武功 戰鬥 物品 買賣 任務 技藝 聊天 幫派 建造 多人 設定): `help` lists pages
 as chips, `help <頁>` shows one. 44px touch targets, 16px inputs. No double-tap zoom: touch-action manipulation everywhere, and a quick second touchend is
-dropped page-wide (a button still gets its click). UI and game text in Traditional Chinese, Taiwan written style (台灣書面語; owner's wish
+dropped page-wide (a button still gets its click; a swipe, moved over 10px, is left alone so it scrolls). UI and game text in Traditional Chinese, Taiwan written style (台灣書面語; owner's wish
 2026-12-11: no Cantonese in game text). Command words keep both: Mandarin and Cantonese (挖/掘, 撿/執, 看/睇, 說/講);
 where a command word is shown (verbs and socials lists, hints), the first non-ASCII word is used, so keep it 書面語.
 Commands are free-form (owner's wish 2026-12-10, "唔好咁死"): `C.verbs` holds every word for each command

@@ -1505,23 +1505,35 @@ function practiceChips(): void {
   }
   setChips([...chips, subBack(martialChips)]);
 }
+/** 激發: one chip per basic that has something to enable (what it uses now), each opening its own choices (owner 2026-12-16:
+ *  "學多左武功會好亂"). */
 function enableChips(): void {
   const m = me().martial!;
   const chips: Chip[] = [];
   for (const b of basicSkills()) {
-    const options = Object.entries(m.skills).filter(([id, s]) => s.lv > 0 && C.skills.get(id)?.basic?.includes(b) && !C.skills.get(id)?.art).map(([id]) => id);
-    if (!options.length) continue;
-    for (const id of options) chips.push({ label: `${m.enabled[b] === id ? "✓ " : ""}${skillName(b)}：${skillName(id)}`, cls: m.enabled[b] === id ? "primary" : undefined, onTap: () => { run(`enable ${b} ${id}`); enableChips(); } });
-    if (m.enabled[b]) chips.push({ label: tr("{0}：不用", skillName(b)), onTap: () => { run(`enable ${b} none`); enableChips(); } });
-  }
-  // an art that serves several basics: all of them in one tap
-  for (const [id, sk] of Object.entries(m.skills)) {
-    const d = C.skills.get(id);
-    if (sk.lv > 0 && !d?.art && (d?.basic?.length ?? 0) > 1 && d!.basic!.some((b) => m.enabled[b] !== id)) {
-      chips.push({ label: tr("{0}：全部激發", skillName(id)), cls: "primary", onTap: () => { run(`enable ${d!.name}`); enableChips(); } });
-    }
+    if (!enableOptions(b).length) continue;
+    const on = m.enabled[b];
+    chips.push({ label: `${skillName(b)}：${on ? skillName(on) : tr("未激發")}…`, ...(on ? { cls: "primary" } : {}), onTap: () => enableBasicChips(b) });
   }
   setChips([...chips, subBack(martialChips)]);
+}
+function enableOptions(b: string): string[] {
+  const m = me().martial!;
+  return Object.entries(m.skills).filter(([id, s]) => s.lv > 0 && C.skills.get(id)?.basic?.includes(b) && !C.skills.get(id)?.art).map(([id]) => id);
+}
+/** The arts one basic may use; an art serving several basics can take them all in one tap. */
+function enableBasicChips(b: string): void {
+  const m = me().martial!;
+  const chips: Chip[] = [];
+  for (const id of enableOptions(b)) {
+    chips.push({ label: `${m.enabled[b] === id ? "✓ " : ""}${skillName(id)}`, ...(m.enabled[b] === id ? { cls: "primary" } : {}), onTap: () => { run(`enable ${b} ${id}`); enableBasicChips(b); } });
+    const d = C.skills.get(id)!;
+    if ((d.basic?.length ?? 0) > 1 && d.basic!.some((x) => m.enabled[x] !== id)) {
+      chips.push({ label: tr("{0}全部激發（{1}）", skillName(id), d.basic!.map((x) => skillName(x)).join("、")), onTap: () => { run(`enable ${d.name}`); enableBasicChips(b); } });
+    }
+  }
+  if (m.enabled[b]) chips.push({ label: tr("不用"), onTap: () => { run(`enable ${b} none`); enableBasicChips(b); } });
+  setChips([...chips, subBack(enableChips)]);
 }
 function jialiChips(): void {
   const m = me().martial!;

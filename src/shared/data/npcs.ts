@@ -806,7 +806,7 @@ export const NPCS: NpcDef[] = [
   },
   {
     id: "shiqian", name: "時遷", title: "鼓上蚤", ids: ["shi qian", "shiqian"], gender: "male", tags: ["梁山"],
-    ally: { way: "money", price: 15_000 },
+    ally: { way: "money", price: 15_000, fee: 5_000 },
     desc: "一個瘦小精幹的漢子，眼睛賊亮，走路輕得像隻跳蚤，一轉眼就上了房梁。",
     home: { room: "ls_loft" },
     greet: "時遷從房梁上探出頭來：「嘿嘿，兄弟，你身上有好東西沒有？」",
@@ -2204,7 +2204,7 @@ export const NPCS: NpcDef[] = [
   },
   {
     id: "dengche", name: "鄧車", title: "神手大聖", ids: ["deng che", "dengche"], gender: "male", tags: ["惡霸", "師父"],
-    ally: { way: "money", price: 60_000 },
+    ally: { way: "money", price: 60_000, fee: 20_000 },
     desc: "一個瘦長的漢子，手腳細長，十指如鉤，腰間掛著一張彈弓。他是襄陽王府的頭號高手，飛簷走壁，偷盜擒拿，樣樣精通。",
     home: { room: "xy_deng" },
     greet: "鄧車頭也不回，一彈子打在石壁上：「有話快說。」",
@@ -2271,7 +2271,7 @@ export const NPCS: NpcDef[] = [
   // ---------- 長葉林 (world generation 27; 《說唐》) ----------
   {
     id: "chengyaojin", name: "程咬金", title: "混世魔王", ids: ["cheng yaojin", "chengyaojin", "程知節"], gender: "male", tags: ["賊"],
-    ally: { way: "money", price: 30_000 },
+    ally: { way: "money", price: 30_000, fee: 10_000 },
     desc: "一個身長八尺的黑臉大漢，虎背熊腰，手提一柄宣花斧，說話粗聲大嗓，笑起來震得屋瓦都響。",
     home: { room: "cy_you" },
     greet: "程咬金把斧頭往地上一頓：「呔！來者何人？哈哈，說笑的，進來喝酒！」",

@@ -1,7 +1,8 @@
 // 同行 (owner 2026-12-16: 名、利、權, three ways to bring a strong NPC along to fight for you, each dearer than training
 // yourself): an NPC with `NpcDef.ally` walks beside you (`NpcState.ally`, `Martial.ally`) and joins your fights.
-//   名 (fame): a 俠客 comes if your 正邪 is high enough, and it costs that much of it (a debt of honour); turn 邪 and he leaves.
-//   利 (money): a 邪 hand fights for a great sum paid at once.
+//   名 (fame): a 俠客 comes for a day of play if your 正邪 is high enough, and it costs that much of it (a debt of honour);
+//   turn 邪 and he leaves.
+//   利 (money): a 邪 hand fights for a great sum paid at once, then asks again every hour of play, and stays as long as it is paid.
 //   權 (power): one holding an office calls its men; using them for your own fights adds `taint` (the 御史 may hear).
 // Whatever it kills counts for your errands, but the experience is its own: you learn nothing from a fight it wins.
 import { C } from "../content.js";
@@ -9,8 +10,10 @@ import { formatMoney, holdsDegree } from "../martial.js";
 import type { Action, Game, NpcState, Player, Result } from "../game.js";
 import { t as tr } from "../i18n.js";
 
-/** Heartbeats a companion stays unless its record says otherwise (about 20 minutes). */
-export const ALLY_TICKS = 600;
+/** Heartbeats a companion stays unless its record says otherwise: a whole day of play (owner 2026-12-16: 跟耐啲，一日). */
+export const ALLY_TICKS = 43_200;
+/** A hired hand (利) asks for its `fee` again every this many heartbeats: an hour of play (owner 2026-12-16: 每小時問你收錢). */
+export const FEE_TICKS = 1_800;
 
 function here(g: Game, p: Player, name: string): NpcState | undefined {
   const want = name.trim();
@@ -49,13 +52,14 @@ export function allyRules(g: Game, p: Player, a: Action): Result | undefined {
     m.taint = (m.taint ?? 0) + 1;
     g.emit({ to: p.id, text: tr("（公器私用，難免落人口實。）") });
   }
-  m.ally = { npc: s.id, left: al.ticks ?? ALLY_TICKS };
+  m.ally = { npc: s.id, left: al.ticks ?? ALLY_TICKS, ...(al.way === "money" ? { paid: FEE_TICKS } : {}) };
   s.ally = p.id;
   g.room(p, tr("{0}和{1}結伴同行。", def.name, p.name));
   const word = al.way === "fame" ? tr("{0}抱拳道：「久仰大名！這一路，我陪你走。」", def.name)
     : al.way === "money" ? tr("{0}把錢揣進懷裡：「有錢好辦事。要打誰，你說一聲。」", def.name)
     : tr("{0}躬身道：「謹遵差遣！」", def.name);
-  return { ok: true, message: tr("{0}\n（{1}會跟著你，你打鬥時出手相助；他打倒的對頭算你的任務，經驗卻是他的。打 散夥 讓他回去。）", word, def.name) };
+  const pay = al.way === "money" ? tr("每過一陣子他會再向你要 {0}，付不出他就走。", formatMoney(al.fee ?? Math.ceil((al.price ?? 10_000) / 3))) : "";
+  return { ok: true, message: tr("{0}\n（{1}會跟著你，你打鬥時出手相助；他打倒的對頭算你的任務，經驗卻是他的。{2}打 散夥 讓他回去。）", word, def.name, pay) };
 }
 
 /** The companion goes home. */
@@ -79,7 +83,16 @@ export function allyTick(g: Game, p: Player): void {
   const def = s && C.npcs.get(s.id);
   if (!s || !def || s.dead || s.ally !== p.id) { delete m.ally; if (s?.ally === p.id) delete s.ally; return; }
   if (def.ally?.way === "fame" && (m.virtue ?? 0) < 0) { part(g, p, "{0}皺眉道：「道不同，不相為謀。」說完拂袖而去。"); return; }
-  if (--m.ally!.left <= 0) { part(g, p, "{0}拱手道：「送君千里，終須一別。我該走了。」"); return; }
+  // a 俠客 (or an officer's men) keeps company for the day it promised and then goes; a hired hand stays while it is paid
+  if (m.ally!.paid === undefined && --m.ally!.left <= 0) { part(g, p, "{0}拱手道：「送君千里，終須一別。我該走了。」"); return; }
+  // a hired hand wants paying again every hour; no money, no more fighting
+  if (m.ally!.paid !== undefined && --m.ally!.paid <= 0) {
+    const fee = def.ally?.fee ?? Math.ceil((def.ally?.price ?? 10_000) / 3);
+    if (m.money < fee) { part(g, p, "{0}伸出手來，見你掏不出錢，冷笑一聲：「沒錢還想使喚人？告辭！」"); return; }
+    m.money -= fee;
+    m.ally!.paid = FEE_TICKS;
+    g.emit({ to: p.id, text: tr("{0}伸出手來：「又一個時辰了，該結賬了。」你付了 {1}。", def.name, formatMoney(fee)) });
+  }
   const sm = s.m;
   if (!sm || sm.faint) return;
   if (!sm.fight && (s.x !== p.x || s.y !== p.y)) { s.x = p.x; s.y = p.y; }

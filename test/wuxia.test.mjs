@@ -3536,3 +3536,26 @@ test("同行: 名 (a 俠客 for a high 正邪, paid in it), 利 (a great sum), �
   assert.equal(g.apply({ type: "hire", player: "p", target: "捕頭" }).ok, true);
   assert.equal(m.taint, t0 + 1);
 });
+
+test("同行 lasts a day of play; a hired hand asks to be paid again every hour and leaves when you cannot", async () => {
+  const { FEE_TICKS } = await import("../dist/shared/rules/ally.js");
+  const g = new Game("feeday", 42);
+  const p = hero(g);
+  const m = p.martial;
+  const c = g.npcs.get("chengyaojin"); p.x = c.x; p.y = c.y;
+  m.money = 45_000;
+  assert.equal(g.apply({ type: "hire", player: "p", target: "程咬金" }).ok, true);
+  assert.equal(m.money, 15_000);
+  for (let i = 0; i < FEE_TICKS; i++) g.apply({ type: "tick", player: "p" });
+  assert.equal(m.money, 5_000, "the second hour paid");
+  assert.ok(m.ally);
+  for (let i = 0; i < FEE_TICKS; i++) g.apply({ type: "tick", player: "p" });
+  assert.ok(!m.ally, "no money, gone");
+  // a 俠客 goes when his day is done, whatever you pay
+  const z = g.npcs.get("zhanzhao"); p.x = z.x; p.y = z.y;
+  m.virtue = 500;
+  assert.equal(g.apply({ type: "hire", player: "p", target: "展昭" }).ok, true);
+  m.ally.left = 3;
+  for (let i = 0; i < 3; i++) g.apply({ type: "tick", player: "p" });
+  assert.ok(!m.ally, "his day is done");
+});

@@ -137,7 +137,9 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   rules/ally.ts): `NpcDef.ally` {way, virtue | price | degree, ticks}: 名 (`fame`: 正邪 ≥ virtue and it costs that much: 展昭 150,
   武松 200, 秦瓊 150, 歐陽春 300; leaves if you turn 邪), 利 (`money`: 時遷 15000, 程咬金 30000, 鄧車 60000 文), 權 (`power`: an
   office, each call +1 taint: 捕頭 for 知縣, 牛皋 for 統制). `hire` / `unhire` (邀同行 / 僱用 / 調派, 散夥; chips on the person and
-  請X回去 in 眼前); one at a time (`Martial.ally` {npc, left: ALLY_TICKS 600}, `NpcState.ally`); `allyTick` keeps it at your side
+  請X回去 in 眼前); one at a time (`Martial.ally` {npc, left, paid}, `NpcState.ally`; owner 2026-12-16: 名 and 權 keep company for a day of play,
+  ALLY_TICKS 43200, then go; a 利 hand has no end but asks its `fee` (else a third of its price) every FEE_TICKS 1800, an hour of
+  play, and leaves when you cannot pay: 時遷 5000, 程咬金 10000, 鄧車 20000); `allyTick` keeps it at your side
   (no wandering) and joins your fight; its kills count for your quests and 正邪 (in `die`), never your experience; it goes
   home when time is up, when you fall, or when it falls.
 - More everyday: 釣魚 (rules/fishing.ts: a rod `ItemDef.rod` beside water, `fish` costs `FISH_JING` 精; catches are items with

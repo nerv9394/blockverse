@@ -3559,3 +3559,23 @@ test("同行 lasts a day of play; a hired hand asks to be paid again every hour 
   for (let i = 0; i < 3; i++) g.apply({ type: "tick", player: "p" });
   assert.ok(!m.ally, "his day is done");
 });
+
+test("每部主劇情都有起步點: 說書先生's 書目 names the books; asking one sends you to where it starts", () => {
+  const g = new Game("shumu", 42);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  to("shuoshu");
+  const list = g.apply({ type: "ask", player: "p", target: "說書先生", topic: "書目" });
+  for (const book of ["水滸", "三國", "西遊", "封神", "儒林外史", "說岳", "說唐", "聊齋", "八仙"]) assert.ok(list.message.includes(book), book);
+  const starts = { 水滸: "jy_inn", 三國: "lz_yard", 西遊: "hg_pool", 封神: "ws_fish", 儒林: "yt_hall", 說岳: "dj_field", 說唐: "cy_lin", 聊齋: "lr_path", 八仙: "dh_road" };
+  for (const [book, room] of Object.entries(starts)) {
+    to("shuoshu");
+    g.apply({ type: "ask", player: "p", target: "說書先生", topic: book });
+    const q = (m.quests.list ?? []).find((a) => C.quests.get(a.id)?.goal.visit?.room === room);
+    assert.ok(q, book);
+    const r = g.world.places.findRoom(room); p.x = r.x; p.y = r.y; g.visited(p);
+    to("shuoshu");
+    assert.equal(g.apply({ type: "report", player: "p" }).ok, true, book);
+  }
+});

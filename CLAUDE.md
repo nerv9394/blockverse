@@ -133,6 +133,12 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - 青石鎮 everyday errands (owner 2026-12-16: more work so a newcomer is never stuck for money), all repeatable: 胡大夫 採藥
   (three 草藥, 250 文), 張鐵匠 收鐵 (five 鐵 after 送鐵, 400), 王教頭 清剿野狗 (five 野狗 after the first hunt, 300), 錢掌櫃 送信 (to
   茉花村's 丁家莊大廳, minExp 300, 400). The 接任務 chip shows only when a quest within the player's experience is open.
+- 主劇情起步點 (owner 2026-12-16: every main story has a starting point, and 青石鎮 leads to each, directly or not, so
+  progress joins up bit by bit): 說書先生's shown topic 書目 names the books; asking a book's name (askTopic) gives a visit
+  errand to its start and, on report, tells who there carries the story on: 水滸 → 景陽岡 酒店, 三國 → 隆中 草廬前, 西遊 →
+  花果山 澗水源頭, 封神 → 渭水 磻溪釣台, 儒林 → 應天府 至公堂, 說岳 → 東京校場, 說唐 → 長葉林官道, 聊齋 → 蘭若寺前, 八仙 →
+  東海邊大路 (`story-*`); 三俠五義 starts in town with 展昭 and 說書先生's 茉花村 errand, 唐傳奇 with the night 黑影. Indirect:
+  店小二 消息 tells of the 景陽岡 tiger, 應天府's examinations and the storyteller.
 - 同行 (owner 2026-12-16: 名、利、權, three ways to bring a strong NPC to fight for you, each dearer than training yourself;
   rules/ally.ts): `NpcDef.ally` {way, virtue | price | degree, ticks}: 名 (`fame`: 正邪 ≥ virtue and it costs that much: 展昭 150,
   武松 200, 秦瓊 150, 歐陽春 300; leaves if you turn 邪), 利 (`money`: 時遷 15000, 程咬金 30000, 鄧車 60000 文), 權 (`power`: an

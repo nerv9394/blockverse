@@ -3679,3 +3679,31 @@ test("帝位: a rightful throne stays at peace under light taxes, but heavy ones
   assert.equal(g.apply({ type: "abdicate", player: "p" }).ok, true);
   assert.ok(!m.throne);
 });
+
+test("東京 (gen 45): one walled city holds 校場, 開封府 and 皇城, every corner reached from 南薰門; nobody stands where no one can step", async () => {
+  const { isWalkable } = await import("../dist/shared/world.js").then((m) => m.isWalkable ? m : import("../dist/shared/game.js"));
+  for (const seed of ["dj1", "dj2"]) {
+    const g = new Game(seed, 45);
+    const at = (x, y) => g.world.get(x, y);
+    const walk = (x, y) => C.tiles.get(at(x, y))?.walkable;
+    const gate = g.world.places.findRoom("bj_gate_s");
+    const seen = new Set([`${gate.x},${gate.y}`]); const q = [gate];
+    while (q.length) { const c = q.shift(); for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) { const x = c.x + dx, y = c.y + dy, k = `${x},${y}`;
+      if (seen.has(k) || Math.abs(x - gate.x) > 11 || y > gate.y || gate.y - y > 21 || !walk(x, y)) continue; seen.add(k); q.push({ x, y }); } }
+    for (const id of ["baozheng", "gongsunce", "tianzi", "taijian", "pangji", "zongze", "niugao", "chema-dj", "fanlou-jiubao", "niuer", "zhikeseng"]) {
+      const n = g.npcs.get(id);
+      assert.ok(n, id);
+      assert.ok(seen.has(`${n.x},${n.y}`), `${id} reached from 南薰門`);
+    }
+    for (const n of g.npcs.values()) {
+      const def = C.npcs.get(n.id);
+      if (def?.home && "room" in def.home && !def.punisher) assert.ok(walk(n.x, n.y), `${n.id} stands on ${at(n.x, n.y)}`);
+    }
+    // no two places of one world share a room key of their own (findRoom would send people to the wrong one)
+    const owner = new Map();
+    for (const p of C.places.list().filter((p) => p.since <= 45 && (p.until ?? 99) >= 45))
+      for (const l of Object.values(p.legend)) if (l.room && !["lake"].includes(l.room)) {
+        assert.ok(!owner.has(l.room) || owner.get(l.room) === p.id, `${l.room} in ${owner.get(l.room)} and ${p.id}`); owner.set(l.room, p.id); }
+  }
+  assert.equal(new Game("old", 44).world.places.findRoom("bj_gate_s"), null, "old worlds keep the old places");
+});

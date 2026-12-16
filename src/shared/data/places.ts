@@ -2084,3 +2084,113 @@ PLACES.push({
     jl_out: { name: "京城大街", desc: "京城的大街，車水馬龍，熱鬧非凡。遠遠望去，皇城的宮殿金碧輝煌。" },
   },
 });
+
+// ---------- world generation 45: 東京 (汴梁), one great city in place of 東京校場, 開封府 and 皇城 (owner 2026-12-16: places too
+// small; the capital first as the model). Old room keys stay so every NPC and quest finds its room; the three old records end at 44.
+for (const id of ["dongjing", "kaifengfu", "huangcheng"]) PLACES.find((p) => p.id === id)!.until = 44;
+PLACES.push({
+  id: "bianjing", name: "東京", kind: "scene", since: 45,
+  origin: { x: 60, y: 120 }, spawn: { x: 0, y: 9 },
+  scatter: { minDist: 50, maxDist: 100 }, entrance: { x: 0, y: 10, facing: "s" },
+  rows: [
+    "###N#################",
+    "#BB.h.ppppppppp.xxxx#",
+    "#BB.h.p:::T:::p.xAAA#",
+    "#PP.h.p:::::::p.xFFF#",
+    "#PP...p:::::::p.xFFF#",
+    "#hh...ppppGpppp.xRRC#",
+    "#hh...====|=====xDxx#",
+    "W=========|======o==E",
+    "#kkykkOhh.|.LLh.VVh.#",
+    "#kYKZkOhh.|.LLh.VVh.#",
+    "#kkkkkOhh.|.hhh.hhh.#",
+    "#.........|.........#",
+    "#~~~q~~~~~Q~~~~~~~~~#",
+    "#.........|.........#",
+    "#hMMMh.hh.|.hXXXXh.h#",
+    "U=========|=========I",
+    "#hMMMh.hh.|.hXXXXh.h#",
+    "#hhhhh.VV.|.hhhhhh.h#",
+    "#.........|.........#",
+    "#hhhh.hhhh|hhhh.hhhh#",
+    "##########S##########",
+  ],
+  legend: {
+    "#": { tile: "citywall", room: "bj_wall" }, h: { tile: "house", room: "bj_house" }, ".": { tile: "lane", room: "bj_lane" },
+    "=": { tile: "road", room: "bj_street" }, "|": { tile: "road", room: "bj_yujie" },
+    N: { tile: "gate", room: "bj_gate_n" }, S: { tile: "gate", room: "bj_gate_s" }, W: { tile: "gate", room: "bj_gate_w" },
+    E: { tile: "gate", room: "bj_gate_e" }, U: { tile: "gate", room: "bj_gate_w2" }, I: { tile: "gate", room: "bj_gate_e2" },
+    p: { tile: "citywall", room: "jl_wall" }, ":": { tile: "road", room: "jl_road" }, T: { tile: "hall", room: "jl_hall" },
+    G: { tile: "gate", room: "jl_gate" }, P: { tile: "hall", room: "jl_pang" }, B: { tile: "floor", room: "jl_camp" },
+    x: { tile: "citywall", room: "dj_wall" }, A: { tile: "hall", room: "dj_stand" }, F: { tile: "grass", room: "dj_field" },
+    R: { tile: "lane", room: "dj_range" }, C: { tile: "floor", room: "dj_camp" }, D: { tile: "gate", room: "dj_gate" },
+    o: { tile: "road", room: "dj_out" },
+    k: { tile: "citywall", room: "kf_wall" }, y: { tile: "road", room: "kf_yard" }, K: { tile: "hall", room: "kf_hall" },
+    Y: { tile: "hut", room: "kf_study" }, Z: { tile: "hut", room: "kf_zha" }, O: { tile: "road", room: "kf_out" },
+    L: { tile: "inn", room: "bj_fanlou" }, V: { tile: "teahouse", room: "bj_wazi" }, M: { tile: "square", room: "bj_market" },
+    X: { tile: "temple", room: "bj_xiangguo" }, "~": { tile: "water", room: "bj_bian" }, Q: { tile: "pier", room: "bj_zhouqiao" },
+    q: { tile: "pier", room: "bj_qiao" },
+  },
+  rooms: {
+    bj_wall: { name: "東京城牆", desc: "東京外城的城牆，又高又厚，城頭上每隔幾步就是一座敵樓，禁軍來回巡邏。" },
+    bj_house: { name: "民居", desc: "京城的民宅，一家挨著一家，屋簷連著屋簷。" },
+    bj_lane: { name: "小巷", desc: "京城的小巷，窄窄長長，兩邊門戶相對。巷口有人支著攤子賣湯餅，巷尾有幾個孩子在踢毽子。" },
+    bj_street: { name: "東京大街", desc: "東京的大街，寬得能並行四輛大車。兩旁店鋪的招牌一個挨一個，綢緞、香藥、金銀鋪子應有盡有，叫賣聲從早到晚不歇。" },
+    bj_yujie: { name: "御街", desc: "從宣德門一直通到南薰門的御街，正中鋪著御道，兩旁挖了御溝，溝邊種著桃李。御道只許皇上走，百姓都走兩旁的廊下。" },
+    bj_gate_n: { name: "封丘門", desc: "東京外城的北門封丘門，出城往北，是一片平野。" },
+    bj_gate_s: { name: "南薰門", desc: "東京外城的正南門南薰門，門洞高大，正對著御街。進出京城的客商在這裡排隊納稅。" },
+    bj_gate_w: { name: "新鄭門", desc: "東京外城的西門新鄭門，往西是去洛陽的大路。" },
+    bj_gate_e: { name: "新宋門", desc: "東京外城的東門新宋門，往東是去應天府的大路。" },
+    bj_gate_w2: { name: "萬勝門", desc: "外城西邊另一座城門萬勝門，守門的兵丁正在盤查一隊駱駝。" },
+    bj_gate_e2: { name: "新曹門", desc: "外城東邊另一座城門新曹門，城門外就是汴河的碼頭。" },
+    bj_fanlou: { name: "樊樓", desc: "京城第一酒樓樊樓，三層高樓，五座樓之間有飛橋欄檻相連。樓上燈燭輝煌，酒客滿座，跑堂的端著盤子在桌間穿來穿去。" },
+    bj_wazi: { name: "瓦子", desc: "京城的瓦子，勾欄一座連著一座，說書的、唱曲的、耍傀儡的、相撲的，各有各的看客，喝彩聲此起彼落。" },
+    bj_market: { name: "馬行街", desc: "馬行街上的集市，白天賣牲口雜貨，入夜還有夜市，燈火通明，賣吃食的攤子一直擺到三更。" },
+    bj_xiangguo: { name: "大相國寺", desc: "大相國寺的殿宇重重疊疊，香火極盛。每月開寺的日子，院子裡擺滿了攤子，從飛禽貓犬到書籍古玩，什麼都有人賣。後面有一片菜園。" },
+    bj_bian: { name: "汴河", desc: "汴河從城中穿過，河上漕船一艘接著一艘，把江南的糧米運進京城。" },
+    bj_zhouqiao: { name: "州橋", desc: "汴河上的州橋，又叫天漢橋，橋面平坦，橋下能過大船。橋頭有人插著草標在賣東西，也有潑皮在那裡閒晃。" },
+    bj_qiao: { name: "相國寺橋", desc: "汴河上一座石橋，橋欄上雕著獅子。" },
+    jl_wall: { name: "宮牆", desc: "朱紅的宮牆，高得望不見頂，牆頭的琉璃瓦在日頭下閃著金光。" },
+    jl_hall: { name: "金鑾殿", desc: "金鑾殿上，正中一張蟠龍寶座，兩旁站著文武百官。殿外的丹墀下，跪滿了等候宣召的人。" },
+    jl_road: { name: "大內御道", desc: "宮城裡的御道，青石鋪地，兩旁宮殿樓閣一重接著一重，太監宮女低著頭來來去去。" },
+    jl_gate: { name: "宣德門", desc: "皇城正門宣德門，五個門洞，禁軍持戟把守，閒人不得靠近。門前就是御街的起頭。" },
+    jl_pang: { name: "太師府", desc: "龐太師在宮城邊上的府第，門前車馬不斷，來的都是巴結的人。" },
+    jl_camp: { name: "禁軍大營", desc: "守衛京城的禁軍大營，刀槍林立，旌旗蔽日。" },
+    dj_wall: { name: "校場圍牆", desc: "校場四周的圍牆。" },
+    dj_stand: { name: "演武廳", desc: "演武廳上並排擺著幾張公案，主考官坐在上面，看校場上的舉子比試弓馬刀石。北面的看臺坐滿了來看武舉的人。" },
+    dj_field: { name: "校場", desc: "好大一片校場，四面插著五色旗號，各路應武舉的舉子都在這裡比試。場邊放著一排大小不等的石墩。" },
+    dj_range: { name: "箭道", desc: "一條長長的箭道，盡頭立著幾個箭垛，紅心小得像一枚銅錢。" },
+    dj_camp: { name: "營房", desc: "校場邊上的營房，一個黑臉大漢正在裡面大口吃肉。" },
+    dj_gate: { name: "校場大門", desc: "東京校場的大門，門口兵丁盤查應試的舉子。" },
+    dj_out: { name: "校場外", desc: "校場大門外的大街，看熱鬧的人擠來擠去，邊上有一家車馬行。" },
+    kf_wall: { name: "府牆", desc: "開封府的高牆，牆頭插著一面「肅靜」、一面「迴避」的牌子。" },
+    kf_hall: { name: "開封府大堂", desc: "大堂正中高懸一塊匾額，上書「正大光明」。案後端坐著一位黑面長鬚的大人，額上一彎月牙。兩旁衙役手執水火棍，齊聲喊著「威——武——」。" },
+    kf_study: { name: "公孫先生書房", desc: "滿架的卷宗和醫書，一個清瘦的先生正在燈下翻看舊案。" },
+    kf_zha: { name: "鍘房", desc: "屋裡並排放著三口鍘刀：龍頭鍘、虎頭鍘、狗頭鍘，刀口上蓋著黃布。龍頭鍘鍘皇親國戚，虎頭鍘鍘貪官污吏，狗頭鍘鍘土豪惡霸。" },
+    kf_yard: { name: "府衙院子", desc: "開封府的院子，告狀的百姓在廊下排著隊，一面鳴冤鼓立在門邊。" },
+    kf_out: { name: "府前大街", desc: "開封府前的大街，人來人往，小販吆喝，說起包青天，人人豎起大拇指。" },
+  },
+});
+
+// ---------- world generation 45 also mends rooms nobody could step into (people and quest spots on stone or house tiles) ----------
+// and gives its own key to a room another place also used (the first place found took the people and boats sent there:
+// 赤壁's 艄公 stood in 長坂坡's river).
+function mend(id: string, tiles: Record<string, string>, rename: Record<string, string> = {}): void {
+  const old = PLACES.find((p) => p.id === id)!;
+  old.until = 44;
+  const legend: PlaceDef["legend"] = {};
+  for (const [ch, l] of Object.entries(old.legend)) {
+    const room = l.room && rename[l.room] ? rename[l.room] : l.room;
+    legend[ch] = { ...l, room, tile: (l.room && tiles[l.room]) || l.tile };
+  }
+  const rooms: PlaceDef["rooms"] = {};
+  for (const [k, r] of Object.entries(old.rooms)) rooms[rename[k] ?? k] = r;
+  PLACES.push({ ...old, id: `${id}-45`, since: 45, until: undefined, legend, rooms });
+}
+mend("linan", { la_wang: "hut", la_meiniang: "hut" });
+mend("fengtai", { ft_tai: "floor" });
+mend("hanyangjiang", { hy_grave: "grass" });
+mend("goushishan", { gs_song: "grass", gs_peak: "sand" });
+mend("changbanpo", {}, { cb_river: "cbp_river", cb_road: "cbp_road" });
+mend("wanshi", {}, { ws_river: "wsh_river" });
+mend("dongtinghong", {}, { dt_shore: "sz_shore", dt_field: "sz_field", dt_road: "sz_road" });

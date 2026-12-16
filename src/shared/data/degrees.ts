@@ -31,4 +31,7 @@ export const DEGREES: DegreeDef[] = [
   // 官職 (posts): granted by quests like any degree; `strip: "官職"` is 革職.
   { id: "zhixian", name: "知縣", track: "官職", rank: 1, call: "大老爺", pay: 300, troops: 300 },
   { id: "zhifu", name: "知府", track: "官職", rank: 2, call: "太尊", pay: 800, troops: 1_000 },
+  // the 清官 road (owner 2026-12-16: an honest way up through 官場, but very hard): 開封府 包公's cases
+  { id: "xunan", name: "巡按御史", track: "官職", rank: 3, call: "按院大人", pay: 2_000, troops: 2_000 },
+  { id: "longtu", name: "龍圖閣大學士", track: "官職", rank: 4, call: "閣老", pay: 5_000, troops: 3_000 },
 ];

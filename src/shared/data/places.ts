@@ -2001,3 +2001,58 @@ PLACES.push({
     fl_field: { name: "清溪郊野", desc: "睦州清溪一帶的山野。" },
   },
 });
+
+// ---------- world generation 43: 開封府 and 陳州 (《三俠五義》: 包公, 陳州放糧, 狸貓換太子) ----------
+PLACES.push({
+  id: "kaifengfu", name: "開封府", kind: "scene", since: 43,
+  origin: { x: 30, y: 170 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 40, maxDist: 84 }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "hhhhhhh",
+    "hWhHhGh",
+    "h.:::.h",
+    "hh:::hh",
+    "...:...",
+    "...:...",
+    "...:...",
+  ],
+  legend: {
+    h: { tile: "citywall", room: "kf_wall" }, H: { tile: "hall", room: "kf_hall" }, W: { tile: "house", room: "kf_study" },
+    G: { tile: "house", room: "kf_zha" }, ":": { tile: "road", room: "kf_yard" }, ".": { tile: "grass", room: "kf_out" },
+  },
+  rooms: {
+    kf_wall: { name: "府牆", desc: "開封府的高牆，牆頭插著一面「肅靜」、一面「迴避」的牌子。" },
+    kf_hall: { name: "開封府大堂", desc: "大堂正中高懸一塊匾額，上書「正大光明」。案後端坐著一位黑面長鬚的大人，額上一彎月牙。兩旁衙役手執水火棍，齊聲喊著「威——武——」。" },
+    kf_study: { name: "公孫先生書房", desc: "滿架的卷宗和醫書，一個清瘦的先生正在燈下翻看舊案。" },
+    kf_zha: { name: "鍘房", desc: "屋裡並排放著三口鍘刀：龍頭鍘、虎頭鍘、狗頭鍘，刀口上蓋著黃布。龍頭鍘鍘皇親國戚，虎頭鍘鍘貪官污吏，狗頭鍘鍘土豪惡霸。" },
+    kf_yard: { name: "府衙院子", desc: "開封府的院子，告狀的百姓在廊下排著隊，一面鳴冤鼓立在門邊。" },
+    kf_out: { name: "府前大街", desc: "開封府前的大街，人來人往，小販吆喝，說起包青天，人人豎起大拇指。" },
+  },
+});
+PLACES.push({
+  id: "chenzhou", name: "陳州", kind: "scene", since: 43,
+  origin: { x: -40, y: 175 }, spawn: { x: 0, y: 1 },
+  scatter: { minDist: 44, maxDist: 88 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "hhRhh",
+    "hY:Lh",
+    "..:.K",
+    "..:..",
+    "..:..",
+  ],
+  legend: {
+    h: { tile: "house", room: "cz2_wall" }, R: { tile: "hall", room: "cz2_ruanhong" }, Y: { tile: "road", room: "cz2_yard" },
+    ":": { tile: "road", room: "cz2_street" }, L: { tile: "house", room: "cz2_granary" }, K: { tile: "hut", room: "cz2_yao" },
+    ".": { tile: "grass", room: "cz2_field" },
+  },
+  rooms: {
+    cz2_wall: { name: "陳州民居", desc: "陳州的民房，家家戶戶門窗緊閉，聽說是遭了荒年，又遇上了惡官。" },
+    cz2_ruanhong: { name: "軟紅堂", desc: "安樂侯龐昱在陳州修的花園，雕樑畫棟，絲竹之聲不絕。據說是拿賑災的錢修的。" },
+    cz2_yard: { name: "侯府前院", desc: "軟紅堂前的院子，家丁一個個挺胸凸肚，凶神惡煞。" },
+    cz2_street: { name: "陳州大街", desc: "陳州的大街，饑民扶老攜幼，沿街乞討，餓得有氣無力。" },
+    cz2_granary: { name: "賑糧倉", desc: "朝廷撥來賑災的糧倉，倉門卻上了大鎖，門口貼著安樂侯的封條。" },
+    cz2_yao: { name: "天齊廟破窯", desc: "城外天齊廟後的一座破窯，又黑又潮。窯裡住著一個雙目失明的老婦人，靠一個窮小子討飯養活。",
+      finds: { item: "jinwan", text: "你在窯角的草堆底下摸到一個小布包，裡面是一顆金丸，丸上刻著一行細字：玉宸宮李妃。" } },
+    cz2_field: { name: "陳州郊外", desc: "陳州城外，田地龜裂，顆粒無收。" },
+  },
+});

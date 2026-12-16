@@ -41,8 +41,9 @@ import { ROAD_STYLE } from "./data/places.js";
  * 39: 靈石礦脈 and its 坊市 stand where the seed puts them.
  * 40: 漢陽江口 (伯牙 子期), 長樂村花園 (灌園叟) and 青青世界 (西遊補 萬鏡樓).
  * 41: 緱氏山 (王子喬), 博望坡 with 新野, and 鄉市 (聊齋 種梨).
- * 42: 淳于棼宅 (南柯太守傳) and 幫源洞 (征方臘). */
-export const CURRENT_GEN = 42;
+ * 42: 淳于棼宅 (南柯太守傳) and 幫源洞 (征方臘).
+ * 43: 開封府 and 陳州 (三俠五義: 包公, the 清官 road). */
+export const CURRENT_GEN = 43;
 
 /** Terrain from the seed alone. Same seed + same (x, y) => same tile, everywhere. */
 export function generateTile(seed: number, x: number, y: number): string {

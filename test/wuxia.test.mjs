@@ -3579,3 +3579,52 @@ test("每部主劇情都有起步點: 說書先生's 書目 names the books; ask
     assert.equal(g.apply({ type: "report", player: "p" }).ok, true, book);
   }
 });
+
+test("generation 43: the 清官 road — 包公 takes only clean hands; 陳州放糧 against the 龐府 bribe; 狸貓換太子 at the 破窯 with the 金丸", () => {
+  const g = new Game("qingguan", 43);
+  const p = hero(g);
+  const m = p.martial;
+  const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+  const toRoom = (r) => { const s = g.world.places.findRoom(r); p.x = s.x; p.y = s.y; };
+  to("baozheng");
+  g.apply({ type: "ask", player: "p", target: "包拯", topic: "清官" });
+  assert.ok(!(m.quests?.list ?? []).length, "not for a commoner");
+  m.degrees = { 官職: "zhifu" }; m.exp = 60_000; m.virtue = 300; m.taint = 1;
+  g.apply({ type: "ask", player: "p", target: "包拯", topic: "清官" });
+  assert.equal(cur(m).id, "kf-toujiao");
+  g.apply({ type: "say", player: "p", text: "為民請命" });
+  assert.equal(cur(m).progress ?? 0, 0, "dirty hands");
+  m.taint = 0;
+  g.apply({ type: "say", player: "p", text: "為百姓做官" });
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  // 陳州放糧, with the bribe on offer
+  g.apply({ type: "ask", player: "p", target: "包拯", topic: "陳州" });
+  assert.equal(cur(m).id, "kf-chenzhou");
+  to("pangguanjia");
+  g.apply({ type: "ask", player: "p", target: "管家", topic: "案子" });
+  assert.equal(actives(m), 2);
+  // kill 龐昱 (made easy here)
+  // (龐昱 is far beyond a test hero: let the blow land)
+  const py = g.npcs.get("pangyu");
+  to("pangyu");
+  g.die(g.fighter("pangyu"), g.fighter("p"));
+  assert.ok(py.dead);
+  to("baozheng");
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(m.degrees.官職, "xunan");
+  assert.ok(m.quests.failed.includes("kf-shouhui"), "the bribe is closed");
+  // 狸貓換太子: needs 宗師 experience, the 金丸 and the right word at night
+  g.apply({ type: "ask", player: "p", target: "包拯", topic: "狸貓" });
+  assert.notEqual(cur(m)?.id, "kf-limao", "not yet experienced enough");
+  m.exp = 400_000; m.virtue = 500;
+  g.apply({ type: "ask", player: "p", target: "包拯", topic: "狸貓" });
+  assert.equal(cur(m).id, "kf-limao");
+  toRoom("cz2_yao");
+  assert.equal(g.apply({ type: "search", player: "p" }).ok, true);
+  assert.equal(p.inventory.jinwan, 1);
+  while (!clockAt(g.time).night) g.time++;
+  g.apply({ type: "say", player: "p", text: "娘娘" });
+  to("baozheng");
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  assert.equal(m.degrees.官職, "longtu");
+});

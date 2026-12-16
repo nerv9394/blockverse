@@ -1495,4 +1495,38 @@ export const QUESTS: QuestDef[] = [
     goal: { visit: { room: "dh_road", name: "東海邊大路" } },
     reward: { exp: 80, pot: 60, money: 100 },
   },
+  // ---------- 開封府 (world generation 43): the 清官 road, an honest way up through 官場, and a hard one ----------
+  {
+    id: "kf-toujiao", name: "投效開封府", giver: "baozheng", mortal: true, degree: "zhifu", minExp: 50_000, virtue: { min: 200 }, askTopic: "清官|為官|做官",
+    intro: "包拯道：「你是知府，又要做清官？好。站在這堂上，當著本府的面，說一句你為誰做官。說錯了，就請回。」",
+    done: "包拯看了你半晌，點點頭：「好，本府記住你了。開封府的門，往後為你開著。只是你要記住：一文髒錢，就前功盡棄。」",
+    goal: { secret: { room: "kf_hall", clean: true, words: ["為民", "百姓"], hint: "在開封府大堂上，當著包大人的面，說出你為誰做官（手上不能沾過髒錢）",
+      text: "堂上一片肅靜。包拯的目光像兩把刀，從你臉上刮過去，又刮回來。" } },
+    reward: { exp: 5_000, pot: 2_000, virtue: 20 },
+  },
+  {
+    id: "kf-chenzhou", name: "陳州放糧", giver: "baozheng", mortal: true, needs: "kf-toujiao", virtue: { min: 250 }, askTopic: "陳州|放糧|龐昱|安樂侯",
+    intro: "包拯拍案而起：「本府奏明聖上，請了尚方寶劍。你先去陳州，拿下龐昱！侯府的護衛都是高手，你多加小心。龐家的人會拿銀子來堵你的嘴，收了，你就不必回來見我了。」",
+    done: "你把龐昱押回開封府。包拯升堂，當著滿朝說情的人，喝一聲：「開龍頭鍘！」……陳州的賑糧倉開了，饑民跪了一地。包拯親自寫了一道本章，保你做了巡按御史：「代天巡狩，替民伸冤。這頂烏紗，比黃金還重。」",
+    goal: { kill: { npc: "pangyu", count: 1 } },
+    reward: { exp: 20_000, pot: 5_000, virtue: 30, degree: "xunan" },
+    against: ["kf-shouhui"],
+  },
+  {
+    id: "kf-shouhui", name: "陳州的銀票", giver: "pangguanjia", mortal: true, askTopic: "案子|陳州|龐昱|放糧",
+    intro: "龐府管家把銀票塞進你的袖子：「大人只要點個頭，說一聲『收下』，這十萬兩就是大人的。」",
+    done: "龐府管家笑得眼睛瞇成一條縫：「大人是明白人！太師爺不會虧待大人的。」可是從今往後，開封府的門，再也不會為你開了。",
+    goal: { secret: { room: "cz2_street", words: ["收下", "答應", "好說"], hint: "收下龐府的銀票，對陳州的事睜一隻眼閉一隻眼",
+      text: "你把銀票揣進懷裡。管家拍拍你的肩：「這才對嘛。」" } },
+    reward: { money: 100_000, taint: 2, virtue: -30 },
+    against: ["kf-chenzhou"],
+  },
+  {
+    id: "kf-limao", name: "狸貓換太子", giver: "baozheng", mortal: true, needs: "kf-chenzhou", degree: "xunan", minExp: 300_000, virtue: { min: 400 }, askTopic: "狸貓|太子|李妃|金丸",
+    intro: "包拯沉吟良久：「這件案子，查不好是滅門之禍，查好了也未必有功。你還要查？……好。陳州天齊廟後有個破窯，聽說住著一個瞎眼的老婦人。你去，帶著證物，用該有的禮數見她。記住：手要乾淨，膽要夠大。」",
+    done: "你把瞎眼婆婆悄悄接進開封府。包拯焚香沐浴，在後堂對她行了大禮，聽她從頭說起那二十年前的冤情：狸貓換太子，冷宮大火，宮女寇珠撞階而死……後來包拯奏明聖上，母子相認，天下大白。郭槐伏法，劉太后自縊。聖上加你為龍圖閣大學士，賜你御前行走：「卿之清正，朕今日方知。」",
+    goal: { secret: { room: "cz2_yao", night: true, clean: true, carry: "jinwan", words: ["娘娘"], hint: "帶著證物，夜裡到陳州破窯，用該有的禮數拜見那位老婦人（手上不能沾過髒錢）",
+      text: "你在草堆前跪下，捧著金丸，叫了一聲。瞎眼婆婆渾身一震，摸索著抓住那顆金丸，摸著上面的字，放聲大哭：「二十年了！二十年了！終於有人認我了！」" } },
+    reward: { exp: 50_000, pot: 10_000, virtue: 50, degree: "longtu" },
+  },
 ];

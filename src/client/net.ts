@@ -89,7 +89,7 @@ export function joinRoom(code: string, onOpen: (l: Link) => void, onError: (msg:
 // ---------- the room server (Cloudflare; server/worker.js): an always-on host over a WebSocket ----------
 
 /** Where the room server is: set by `online server <網址>` (kept in this browser), else the built-in address. */
-export const ROOM_SERVER_DEFAULT = "https://blockverse.luxchord.workers.dev";
+export const ROOM_SERVER_DEFAULT = "https://blockverse.fangcunjianghu.workers.dev";
 /** The page's own address when it is served by the room server itself (its workers.dev name or a domain of its own), so a
  *  new address needs no change here (owner 2026-12-17: the link should not show a user name). */
 function servedByServer(): string | undefined {

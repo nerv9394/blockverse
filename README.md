@@ -2,7 +2,7 @@
 
 文字武俠 MUD，加上用 seed 生成嘅沙盒世界：建立角色、睇房間描述、掘、合成、放方塊，仲可以起自己嘅場景。
 
-試玩：https://nerv9394.github.io/blockverse/
+試玩：https://blockverse.fangcunjianghu.workers.dev
 
 ## 玩法
 - 第一次入世界會建立角色：名稱、種族、性別、天賦（可以重擲）、外觀描述。

@@ -618,3 +618,5 @@ body:has(#live:not([hidden])) .scenebox .scene > .folk.all:not([hidden]) { margi
 .scenebox .scene > .folkline { border-top: 0; padding-top: 0; }
 .scenebox .scene > .exits { order: 2; }
 .scenebox .scene > .ground { order: 2; }
+/* the landscape spans the card's whole width, sitting on its foot (owner 2026-12-17: 「背景是否沒有 fit？」) */
+.scenebox .band::before { inset: 0; background-size: 100% auto; background-position: center bottom; opacity: .65; }

@@ -631,6 +631,106 @@ for _k in ["mountain", "forest", "field", "water", "road", "cave", "town", "stre
 
 
 
+
+# --- the city after the city scrolls (owner 2026-12-17: 「城可以參考城市圖」): 《清明上河圖》 shows a town from a little above and to one
+# side, every house turned the same way (oblique, 界畫-like, no vanishing point: 散點透視), a street or the 汴河 running across on a
+# slant, a 虹橋 arching over the river, a gate tower on the road in, shops with awnings, wine flags (酒旗) and parasols, and a
+# crowd of tiny people and beasts. Drawn here in the same few ink strokes, weighted to one corner.
+def oblique(p, x, y, w, dep=26, h=16, tone=0, o=.9, k=.22, s=1.0):
+    """a house seen from above-front at a slant: the front eave runs up the street, the ridge sits behind it, both ends upturned"""
+    A, B = (x, y), (x + w, y - w * k)
+    dx, dy = dep * .35, -dep * .6
+    A2, B2 = (A[0] + dx + w * .12, A[1] + dy - w * k * .12), (B[0] + dx - w * .12, B[1] + dy + w * k * .12)
+    p.wash(f"M{A[0]:.0f} {A[1]:.0f} L{B[0]:.0f} {B[1]:.0f} L{B2[0]:.0f} {B2[1]:.0f} L{A2[0]:.0f} {A2[1]:.0f}Z", tone + 1, o * .5, min(B2[1], A2[1]), A[1])
+    p.brush([(A[0] - 6 * s, A[1] - 6 * s), A, ((A[0] + B[0]) / 2, (A[1] + B[1]) / 2 + 1.5 * s), B, (B[0] + 6 * s, B[1] - 7 * s)], 3.4 * s, tone, o, (0.15, 1, 0.15))
+    p.brush([A2, B2], 2.4 * s, tone, o * .9, (0.5, 1, 0.5))
+    p.brush([A2, A], 1.3 * s, tone, o * .6, (0.6, 1, 0.4))
+    p.brush([B2, B], 1.3 * s, tone, o * .6, (0.6, 1, 0.4))
+    # the front wall under the eave, a door
+    p.wash(f"M{A[0]:.0f} {A[1]:.0f} L{B[0]:.0f} {B[1]:.0f} L{B[0]:.0f} {B[1] + h:.0f} L{A[0]:.0f} {A[1] + h:.0f}Z", min(3, tone + 2), o * .35, B[1], A[1] + h)
+    p.brush([(A[0] + 2, A[1] + 2), (A[0] + 2, A[1] + h)], 1.2 * s, tone, o * .6, (0.6, 1, 0.6))
+    p.brush([(B[0] - 2, B[1] + 2), (B[0] - 2, B[1] + h)], 1.2 * s, tone, o * .6, (0.6, 1, 0.6))
+    mx, my = A[0] + w * .45, A[1] - w * k * .45
+    p.body.append(f'<path d="M{mx:.0f} {my + 3:.0f} l9 {-9 * k:.1f} v{h - 4:.0f} l-9 {9 * k:.1f}Z" fill="{TONE[tone]}" opacity="{o * .45:.2f}" filter="url(#dry)"/>')
+def person(p, x, y, s=1.0, tone=0, o=.85):
+    p.brush([(x, y), (x + .6 * s, y - 7 * s)], 2.6 * s, tone, o, (1, .8, .6))
+    p.body.append(f'<circle cx="{x + .8 * s:.1f}" cy="{y - 8.6 * s:.1f}" r="{1.5 * s:.1f}" fill="{TONE[tone]}" opacity="{o}"/>')
+def crowd(p, x0, x1, y0, y1, n, tone=0):
+    for _ in range(n):
+        x = p.r.uniform(x0, x1); y = y0 + (y1 - y0) * (x - x0) / max(1, x1 - x0) + p.r.uniform(-4, 4)
+        person(p, x, y, p.r.uniform(.8, 1.1), tone, p.r.uniform(.6, .9))
+def donkey(p, x, y, s=1.0, tone=0, o=.8):
+    p.brush([(x, y - 6 * s), (x + 10 * s, y - 7 * s)], 3.4 * s, tone, o, (0.8, 1, 0.8))
+    p.brush([(x + 10 * s, y - 7 * s), (x + 14 * s, y - 11 * s)], 1.8 * s, tone, o)
+    for lx in (1, 3, 8, 10):
+        p.brush([(x + lx * s, y - 5 * s), (x + lx * s, y)], 1 * s, tone, o * .8)
+def parasol(p, x, y, r=10, tone=0, o=.8):
+    p.brush([(x - r, y), (x, y - r * .45), (x + r, y)], 2 * r / 8, tone, o, (0.3, 1, 0.3))
+    p.brush([(x, y - r * .4), (x, y + r * 1.3)], 1.2, tone, o * .8)
+def wine_flag(p, x, y, tone=0):
+    p.brush([(x, y), (x, y - 34)], 1.6, tone, .8)
+    p.body.append(f'<path d="M{x} {y - 33} l14 2 l-1 14 l-13 -2Z" fill="#b8361f" opacity=".85" filter="url(#dry)"/>')
+def rainbow_bridge(p, x0, x1, y, rise=34, tone=0, o=.9):
+    m = (x0 + x1) / 2
+    p.brush([(x0, y), (x0 + (m - x0) * .4, y - rise * .75), (m, y - rise), (x1 - (x1 - m) * .4, y - rise * .75), (x1, y)], 4, tone, o, (0.6, 1, 0.6))
+    p.brush([(x0 - 6, y - 6), (m, y - rise - 8), (x1 + 6, y - 6)], 1.4, tone, o * .7, (0.6, 1, 0.6))
+    for f in (.2, .35, .5, .65, .8):
+        bx = x0 + (x1 - x0) * f
+        by = y - rise * (1 - (2 * f - 1) ** 2)
+        p.brush([(bx, by - 2), (bx, by - 9)], 1, tone, o * .6)
+    p.wash(f"M{x0} {y} Q{m} {y - rise * 2} {x1} {y} Z", tone + 2, o * .25, y - rise, y)
+
+def city(kind):
+    p = Pic(sum(map(ord, kind)) + 101)
+    p.range_(160, [(-10, .3), (30, .6), (90, .4), (160, .2), (240, .1), (420, .05)], 3, .28, 50)
+    p.mist(150, 30, .16)
+    if kind == "street":
+        # a market street climbing from the bottom left, houses along its far side, a crowd in it
+        for i, (x, y, w) in enumerate(((10, 232, 70), (88, 214, 66), (160, 198, 60), (226, 184, 52))):
+            oblique(p, x, y, w, 26 - i * 2, 16 - i, 0 if i < 2 else 1, .92 - i * .1, s=1 - i * .1)
+        p.brush([(0, 258), (150, 226), (300, 196), (400, 178)], 1.4, 1, .45, (0.3, 1, 0.2))
+        crowd(p, 30, 300, 250, 214, 9)
+        donkey(p, 200, 230); wine_flag(p, 76, 216); parasol(p, 150, 226, 9)
+    elif kind == "town":
+        # the 汴河 with a 虹橋, boats under it, houses on the far bank
+        p.ripples(214, 252, 6)
+        rainbow_bridge(p, 40, 210, 232, 34)
+        crowd(p, 70, 180, 210, 208, 5)
+        p.boat(270, 238, 1.2); p.boat(330, 222, .8, 1, .6)
+        oblique(p, 230, 200, 70, 24, 12, 1, .75, s=.9); oblique(p, 310, 186, 60, 22, 10, 2, .6, s=.8)
+        p.willow(20, 254, 1.1, 1, .7)
+    elif kind == "gate":
+        # the gate tower on the road into town, a wall running off, a camel string of travellers
+        p.brush([(-5, 232), (120, 206), (240, 186)], 3, 1, .8, (0.9, 1, 0.4))
+        p.wash("M-5 232 L240 186 L240 262 L-5 262Z", 2, .3, 186, 262)
+        p.wash("M70 222 L170 202 L170 252 L70 262Z", 1, .5, 200, 262)
+        p.brush([(104, 258), (104, 236), (116, 224), (128, 232), (128, 254)], 3, 0, .9, (1, 1, 1))
+        oblique(p, 60, 204, 120, 34, 14, 0, .95, k=.2, s=1.2)
+        p.brush([(150, 262), (220, 246), (300, 236), (400, 230)], 6, 2, .35, (1, .7, .3))
+        for i in range(3): donkey(p, 230 + i * 26, 244 - i * 3, 1.1)
+        crowd(p, 300, 380, 240, 234, 4)
+    elif kind == "shop":
+        # a shop front close by with its awning on poles, a wine flag, a parasol stall, buyers
+        oblique(p, 10, 214, 170, 40, 22, 0, .95, k=.12, s=1.3)
+        p.brush([(20, 226), (130, 212), (190, 206)], 2.2, 0, .8, (0.3, 1, 0.3))
+        for x in (24, 100, 176): p.brush([(x, 226 - (x - 20) * .1), (x, 254 - (x - 20) * .1)], 1.4, 0, .7)
+        wine_flag(p, 196, 224)
+        parasol(p, 250, 236, 12); p.brush([(238, 246), (262, 246)], 2, 1, .7)
+        crowd(p, 60, 300, 252, 246, 7)
+    elif kind == "square":
+        # the market under the old banyan: parasol stalls, a crowd, the notice board
+        p.brush([(80, 258), (76, 214), (84, 170)], 8, 0, .9, (1, .8, .5))
+        p.brush([(80, 188), (56, 176), (30, 180)], 3, 0, .85); p.brush([(83, 180), (110, 168), (140, 172)], 3, 0, .85)
+        p.wash("M0 162 Q30 104 84 112 Q140 98 170 156 Q124 178 84 170 Q40 180 0 162Z", 1, .45, 100, 180)
+        p.dots(84, 140, 14, 60, 0, .7)
+        for x, y in ((170, 240), (230, 232), (290, 240)): parasol(p, x, y, 11)
+        crowd(p, 120, 340, 254, 246, 10)
+        p.brush([(330, 222), (370, 218)], 2.4, 0, .85, (1, 1, 1)); p.brush([(332, 222), (332, 250)], 1.6, 0, .8); p.brush([(368, 218), (368, 248)], 1.6, 0, .8)
+    return p.svg()
+
+for _k in ("street", "town", "gate", "shop", "square"):
+    lands[_k] = city(_k)
+
 # --- the rest in the same ink (owner 2026-12-17: 「其他都用同一畫風」): the opening banner, the app icon, the seals beside room
 # names and the dock icons are brushed too
 SERIF = "Noto Serif TC, Noto Serif CJK TC, Songti TC, STSong, PMingLiU, serif"

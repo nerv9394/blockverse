@@ -639,3 +639,24 @@ body[data-sky="dusk"] .scenebox .band { background: linear-gradient(180deg, #5a2
 .scenebox .scene > .folkline { color: #c4e8d8; }
 .scenebox .exits { color: #9fe0c4; }
 .scenebox .scene .tapword { background: rgba(10, 8, 6, .65); color: #c8f2e0; }
+/* blows in a fight (owner 2026-12-17: 「敵我的形容文字打時應該不同，招式、狀態、主要字眼要特顯」): your own blows lean left with a
+   gold edge, blows on you lean right with a red edge; the move's name, the wound, the state left and the big moments stand out */
+p.blow { margin: 4px 0; padding: 3px 8px; border-radius: 6px; line-height: 1.55; white-space: pre-line; }
+p.blow.mine { border-left: 3px solid #e2b65c; background: rgba(226, 182, 92, .08); margin-right: 18px; color: #efe3c8; }
+p.blow.foe { border-right: 3px solid #d2472c; background: rgba(200, 67, 43, .12); margin-left: 18px; color: #f1d6cc; }
+p.blow .bl.def { color: #9fd6c0; }
+p.blow .bl.hit { color: #ffb08a; }
+p.blow.mine .bl.hit { color: #ffd27a; }
+p.blow .bl.crit { color: #ff6a4a; font-weight: 700; }
+p.blow.mine .bl.crit { color: #ffcf4a; }
+p.blow .mv { color: #ffe9a8; font-weight: 700; letter-spacing: .04em; }
+p.blow.foe .mv { color: #ffb4a0; }
+p.blow .st { font-size: .92em; color: #cbbd9e; }
+p.blow .st b { font-weight: 700; padding: 0 3px; border-radius: 3px; }
+p.blow .st.lv0 b, p.blow .st.lv1 b { color: #9fe0a8; }
+p.blow .st.lv2 b, p.blow .st.lv3 b { color: #ffd27a; }
+p.blow .st.lv4 b { color: #ff8a5c; }
+p.blow .st.lv5 b { color: #fff; background: #b3341f; }
+/* the sides keep their edges in the live strip and the fight panel too */
+.live > p.blow.mine, body.fighting .live > p.blow.mine { border: 0; border-left: 3px solid #e2b65c; background: rgba(226, 182, 92, .1); margin: 0 18px 6px 0; padding: 4px 9px; border-radius: 6px; }
+.live > p.blow.foe, body.fighting .live > p.blow.foe { border: 0; border-right: 3px solid #d2472c; background: rgba(200, 67, 43, .16); margin: 0 0 6px 18px; padding: 4px 9px; border-radius: 6px; }

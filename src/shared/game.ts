@@ -216,6 +216,9 @@ export interface GameEvent {
   to?: string;
   at?: [number, number];
   not?: string[];
+  /** A blow seen by one of the fighters: "me" when it is that player's own blow, "foe" when it falls on them, so the
+   *  screen can set the two apart (owner 2026-12-17: 「敵我的形容文字打時應該不同」). Never changes game state. */
+  side?: "me" | "foe";
 }
 
 export function seesEvent(e: GameEvent, p: Player): boolean {
@@ -1601,8 +1604,8 @@ export class Game {
   /** Show a combat line ($N a, $n d) to both sides and to the room. */
   /** (also used by rules/*) */
   fightText(a: Fighter, d: Fighter, text: string): void {
-    if (a.player) this.emit({ to: a.id, text: phrase(text, a, d, a.id) });
-    if (d.player) this.emit({ to: d.id, text: phrase(text, a, d, d.id) });
+    if (a.player) this.emit({ to: a.id, text: phrase(text, a, d, a.id), side: "me" });
+    if (d.player) this.emit({ to: d.id, text: phrase(text, a, d, d.id), side: "foe" });
     this.emit({ at: [d.x, d.y], not: [a.id, d.id], text: phrase(text, a, d) });
   }
 

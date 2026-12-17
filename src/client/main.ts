@@ -235,6 +235,27 @@ function clearLog(): void {
 }
 
 /** A log line that opens chips when tapped (people in the room). */
+/** A blow in a fight, set apart by side (owner 2026-12-17: 「敵我的形容文字打時應該不同，招式、狀態、主要字眼要特顯」): your own
+ *  blows gold on the left, blows on you red on the right; inside each, the move's name (「…」), the wound (結果…), the
+ *  state the one struck is left in (看起來…) and the big moments (心神失守, 反震, 噴血) stand out. */
+const HEALTH_LEVEL: Record<string, number> = {};
+function outBlow(text: string, side: "me" | "foe"): void {
+  if (!Object.keys(HEALTH_LEVEL).length) ["精神飽滿", "略有倦意", "氣喘吁吁", "腳步踉蹌", "搖搖欲墜", "奄奄一息"].forEach((w, i) => { HEALTH_LEVEL[tr(w)] = i; });
+  const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
+  const hard = /見骨|慘叫|飛了出去|鮮血狂噴|噴出一口鮮血|心神失守|呆住|反震|震了回來|昏|倒在地/;
+  const lines = text.split("\n").map((raw, i) => {
+    let h = esc(raw)
+      .replace(/「([^」]{2,12})」/g, '<b class="mv">「$1」</b>')
+      .replace(/（([^（）]*?)看起來([^（）]+)）/g, (_m, who: string, word: string) => `<span class="st lv${HEALTH_LEVEL[word] ?? 0}">（${who}看起來<b>${word}</b>）</span>`);
+    const kind = i === 0 ? "atk" : hard.test(raw) ? "crit" : raw.startsWith(tr("結果")) ? "hit" : "def";
+    return `<span class="bl ${kind}">${h}</span>`;
+  });
+  const p = out(text, `blow ${side === "me" ? "mine" : "foe"}`);
+  p.innerHTML = lines.join("\n");
+  const c = mirrors.get(p);
+  if (c) c.innerHTML = p.innerHTML;
+}
+
 function outTap(text: string, cls: string, onTap: () => void): void {
   const p = out(text, `${cls} tap`);
   p.setAttribute("role", "button");
@@ -820,6 +841,7 @@ function showEvents(events: GameEvent[] | undefined): void {
     if (e.channel && tunedOff.has(e.channel)) continue;
     if (e.from && ignored.has(e.from)) continue;
     if (e.channel === "tell" && e.to === ME && e.from) lastTeller = e.from;
+    if (e.side) { outBlow(e.text, e.side); continue; }
     out(e.text, e.channel ? "chan" : e.to ? "good" : "say");
     if (e.channel && e.from !== undefined || e.channel === "rumor") chatOut(e.text, e.channel === "say" ? "say" : "chan");
   }

@@ -607,8 +607,8 @@ Scenes apart (owner 2026-12-17: 「場景跟其他輸出更有條理分開」, �
 overlap」): the room you stand in lives in its own panel `#scene` (`.scenebox`, above the log, at most 60% of the text area,
 solid, scrolling inside); `showRoom` rebuilds it each time (`sink` makes `out` write into the card), so old rooms never stay
 tappable. Inside (CSS `order`): exits named by where they lead and things on the ground first; then the description
-clamped to two lines (tap to open; sky and surroundings show only when opened); people last, at the card's foot: one or two as
-pills, more as one line (`.folkline`, 「此處 5 人：」) turning through their names every 2.2s (`tickerTimer`; tap the name to meet
+clamped to two lines (tap to open; sky and surroundings show only when opened); people right under the room's name (moved from the foot, owner: 「人物放上面比較好，不易被擋」, so notices never cover
+them): one or two as pills, more as one line (`.folkline`, 「此處 5 人：」) turning through their names every 2.2s (`tickerTimer`; tap the name to meet
 them, ▾ opens all as pills, tapping those folds back) (owner: 「人物一多就不好看，壓下面像 promote 一行跳，要睇再打開」). Nothing is
 painted behind text one reads without a veil: the landscape, sun / moon and weather live in the card's `.band`, now the whole
 card's background (owner: 「看不到時間變化圖」, then 「全背景好 d」): sky coloured by the hour (day blue, dawn and dusk orange to

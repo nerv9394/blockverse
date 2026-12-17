@@ -611,3 +611,10 @@ body[data-sky="night"] .scenebox .band .sky { width: 20px; height: 20px; top: 8p
   background: linear-gradient(180deg, rgba(15, 12, 9, 0), rgba(15, 12, 9, .96) 22px); }
 .live > p { background: #1b1610; }
 body.fighting .views > .live:not(:empty) { padding: 8px 12px; background: rgba(36, 16, 12, .97); }
+/* people at the top of the card, under its name, where notices never cover them (owner 2026-12-17: 「人物放上面比較好，不易被擋」) */
+.scenebox .scene > .folkline, .scenebox .scene > .folk, .scenebox .scene > .folk.all { order: 1; margin-top: 4px; }
+body:has(#live:not([hidden])) .scenebox .scene > .folkline, body:has(#live:not([hidden])) .scenebox .scene > .folk,
+body:has(#live:not([hidden])) .scenebox .scene > .folk.all:not([hidden]) { margin-top: 4px; }
+.scenebox .scene > .folkline { border-top: 0; padding-top: 0; }
+.scenebox .scene > .exits { order: 2; }
+.scenebox .scene > .ground { order: 2; }

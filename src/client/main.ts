@@ -346,6 +346,7 @@ function showRoom(): void {
   // the history only keeps a slim marker of where you went
   const card = document.createElement("div");
   card.className = "scene";
+  card.dataset.kind = artKind(game.world.get(p.x, p.y)); // which landscape the band shows (art.css, owner 2026-12-17)
   // the picture of the place (landscape, sun or moon, weather) sits in a band behind the room's name only, never behind words to read
   const band = document.createElement("div");
   band.className = "band";

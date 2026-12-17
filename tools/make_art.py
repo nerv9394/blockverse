@@ -28,6 +28,96 @@ backdrop = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">
 <g fill="none" stroke="{GOLD}" stroke-width="1.2" opacity=".8"><path d="M150 120 q5 -4 10 0 q5 -4 10 0"/><path d="M176 110 q4 -3 8 0 q4 -3 8 0"/></g>
 </svg>'''
 
+# --- one landscape per kind of ground (owner 2026-12-17: 「唔同地方唔同場景可以唔同？」), same gold ink, same defs
+DEFS = f"""<defs>
+ <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{GOLD}" stop-opacity=".55"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></linearGradient>
+ <linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{GOLD}" stop-opacity=".8"/><stop offset=".8" stop-color="{GOLD}" stop-opacity=".05"/></linearGradient>
+ <linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{GOLD}" stop-opacity="1"/><stop offset="1" stop-color="{GOLD}" stop-opacity=".35"/></linearGradient>
+ <filter id="b"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>"""
+def land(body):
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">{DEFS}{body}</svg>'
+FAR = '<path fill="url(#f)" d="M0 170 L40 150 L70 160 L110 132 L150 156 L190 140 L230 158 L270 128 L310 150 L350 138 L400 160 L400 260 L0 260Z"/>'
+MIST = '<rect x="-20" y="{y}" width="440" height="24" fill="#fff6e0" opacity=".10" filter="url(#b)"/>'
+LK = f'stroke="{GOLD}" fill="none" stroke-linecap="round"'
+def roof(x, y, w, h=10):
+    """a curved eave roof with its walls below"""
+    return (f'<path fill="url(#n)" d="M{x-6} {y} Q{x+w/2} {y-h*1.6} {x+w+6} {y} Q{x+w/2} {y-h*.6} {x-6} {y}Z"/>'
+            f'<rect x="{x+3}" y="{y}" width="{w-6}" height="{h*1.6}" fill="url(#n)" opacity=".75"/>')
+lands = {
+  "mountain": backdrop,
+  # a lake: far hills, a moon road on the water, ripples, a little boat with a fisherman
+  "water": land(FAR + MIST.format(y=166) +
+    '<rect x="0" y="182" width="400" height="78" fill="url(#m)" opacity=".35"/>' +
+    f'<g {LK} stroke-width="1.4" opacity=".75"><path d="M20 200 q10 -4 20 0 t20 0"/><path d="M120 214 q10 -4 20 0 t20 0 t20 0"/><path d="M260 206 q10 -4 20 0 t20 0"/><path d="M40 238 q10 -4 20 0 t20 0 t20 0"/><path d="M300 236 q10 -4 20 0 t20 0 t20 0"/><path d="M200 248 q10 -4 20 0 t20 0"/></g>' +
+    '<path fill="url(#n)" d="M150 222 L246 222 Q240 234 222 236 L172 236 Q156 234 150 222Z"/>' +
+    f'<path {LK} stroke-width="2" d="M206 222 L206 196 M206 198 L236 190"/><path fill="url(#n)" d="M196 222 l4 -14 h8 l3 14Z"/><path fill="url(#n)" d="M192 210 q12 -8 24 0Z"/>' +
+    '<path fill="url(#n)" d="M0 260 L0 230 Q30 222 60 232 Q80 240 90 260Z" opacity=".8"/>' +
+    f'<g {LK} stroke-width="1.6"><path d="M18 232 l-4 -22 M26 232 l2 -26 M34 234 l6 -20"/></g>'),
+  # a town: rows of roofs, a pagoda behind, a wall at the foot
+  "town": land(FAR + MIST.format(y=150) +
+    '<path fill="url(#n)" opacity=".6" d="M296 176 v-56 h8 v56Z"/>' +
+    ''.join(f'<path fill="url(#n)" opacity=".7" d="M{286-i*2} {170-i*14} Q300 {162-i*14} {314+i*2} {170-i*14} Q300 {166-i*14} {286-i*2} {170-i*14}Z"/>' for i in range(4)) +
+    roof(20, 196, 80, 9) + roof(110, 188, 90, 10) + roof(214, 198, 76, 9) + roof(300, 192, 92, 10) +
+    roof(-10, 224, 70, 9) + roof(70, 230, 100, 10) + roof(186, 226, 90, 9) + roof(290, 232, 120, 10) +
+    '<rect x="0" y="246" width="400" height="14" fill="url(#n)"/>' +
+    ''.join(f'<rect x="{x}" y="240" width="10" height="7" fill="url(#n)"/>' for x in range(4, 400, 18))),
+  # a great hall: steps, pillars, a double roof, stone lions' plinths, banners
+  "hall": land(FAR + MIST.format(y=158) +
+    '<path fill="url(#n)" d="M70 150 Q200 118 330 150 Q200 136 70 150Z"/>' +
+    '<rect x="108" y="146" width="184" height="16" fill="url(#n)" opacity=".7"/>' +
+    '<path fill="url(#n)" d="M44 178 Q200 140 356 178 Q200 162 44 178Z"/>' +
+    ''.join(f'<rect x="{x}" y="178" width="7" height="42" fill="url(#n)"/>' for x in (82, 132, 182, 211, 261, 311)) +
+    '<rect x="70" y="174" width="260" height="6" fill="url(#n)"/>' +
+    ''.join(f'<rect x="{40-i*8}" y="{220+i*8}" width="{320+i*16}" height="6" fill="url(#n)" opacity="{.9-i*.15}"/>' for i in range(5)) +
+    '<rect x="36" y="206" width="14" height="14" fill="url(#n)"/><rect x="350" y="206" width="14" height="14" fill="url(#n)"/>' +
+    f'<g {LK} stroke-width="1.6"><path d="M14 230 V150"/><path d="M386 230 V150"/></g>' +
+    '<path fill="url(#n)" d="M14 152 h16 l-4 8 l4 8 h-16Z M386 152 h-16 l4 8 l-4 8 h16Z" opacity=".85"/>'),
+  # a temple on a hill: pagoda, a bell, a pine and steps going up
+  "temple": land(FAR + MIST.format(y=170) +
+    '<path fill="url(#m)" d="M0 260 Q120 170 260 186 Q340 196 400 226 L400 260Z" opacity=".8"/>' +
+    '<rect x="196" y="96" width="8" height="90" fill="url(#n)" opacity=".8"/>' +
+    ''.join(f'<path fill="url(#n)" d="M{176+i*3} {184-i*20} Q200 {172-i*20} {224-i*3} {184-i*20} Q200 {180-i*20} {176+i*3} {184-i*20}Z"/>' for i in range(5)) +
+    f'<path {LK} stroke-width="1.6" d="M200 96 v-12"/><circle cx="200" cy="82" r="2.5" fill="{GOLD}"/>' +
+    ''.join(f'<rect x="{150+i*5}" y="{252-i*10}" width="{100-i*10}" height="3" fill="url(#n)" opacity=".8"/>' for i in range(6)) +
+    roof(250, 196, 50, 8) + f'<path {LK} stroke-width="1.4" d="M275 199 v10"/><path fill="url(#n)" d="M268 209 h14 q0 10 -7 10 q-7 0 -7 -10Z"/>' +
+    f'<path {LK} stroke-width="3" d="M70 250 Q66 210 50 190 Q40 180 28 176"/>' +
+    f'<g fill="{GOLD}" opacity=".9"><ellipse cx="36" cy="174" rx="20" ry="5"/><ellipse cx="58" cy="190" rx="16" ry="4.5"/><ellipse cx="66" cy="210" rx="13" ry="4"/></g>'),
+  # fields: rolling terraces, a willow, a thatched hut, birds
+  "field": land(FAR + MIST.format(y=168) +
+    ''.join(f'<path fill="url(#m)" opacity="{.45+i*.15}" d="M0 {196+i*20} Q100 {180+i*20} 200 {194+i*20} T400 {190+i*20} L400 260 L0 260Z"/>' for i in range(3)) +
+    f'<g {LK} stroke-width="1" opacity=".7">' + ''.join(f'<path d="M{x} 250 l-3 -8 M{x+4} 250 l1 -9 M{x+8} 250 l4 -8"/>' for x in range(10, 400, 40)) + '</g>' +
+    '<path fill="url(#n)" d="M250 210 L276 194 L302 210Z"/><rect x="256" y="210" width="40" height="18" fill="url(#n)" opacity=".75"/>' +
+    f'<path {LK} stroke-width="3" d="M90 236 Q92 200 84 176"/>' +
+    f'<g {LK} stroke-width="1.2" opacity=".85"><path d="M84 178 Q60 186 56 222"/><path d="M86 180 Q70 196 70 230"/><path d="M86 178 Q104 190 110 226"/><path d="M84 178 Q118 186 124 216"/><path d="M84 178 Q46 180 40 206"/></g>' +
+    f'<g {LK} stroke-width="1.2" opacity=".8"><path d="M200 118 q5 -4 10 0 q5 -4 10 0"/><path d="M228 108 q4 -3 8 0 q4 -3 8 0"/><path d="M180 104 q4 -3 8 0 q4 -3 8 0"/></g>'),
+  # a cave: a rock arch framing a glow, hanging stones, a little fire
+  "cave": land(
+    '<rect width="400" height="260" fill="#000" opacity=".25"/>' +
+    '<ellipse cx="200" cy="200" rx="120" ry="70" fill="#fff6e0" opacity=".10" filter="url(#b)"/>' +
+    '<path fill="url(#n)" d="M0 0 H400 V260 H330 Q336 140 290 96 Q200 40 110 96 Q64 140 70 260 H0Z" opacity=".85"/>' +
+    ''.join(f'<path fill="url(#n)" d="M{x} {y} l6 {h} l6 -{h}Z"/>' for x, y, h in ((120, 92, 22), (160, 66, 30), (208, 58, 18), (244, 70, 26), (276, 88, 16))) +
+    '<path fill="url(#m)" d="M70 260 Q140 236 200 244 Q260 236 330 260Z"/>' +
+    f'<path fill="{GOLD}" opacity=".9" d="M196 236 q4 -16 8 -22 q2 10 6 12 q2 -6 0 -12 q10 10 6 22Z"/>' +
+    f'<g {LK} stroke-width="2"><path d="M186 240 l30 -6 M188 234 l28 6"/></g>'),
+  # a shop street: roofs with lanterns and hanging shop banners
+  "shop": land(FAR + MIST.format(y=150) +
+    roof(-10, 176, 130, 11) + roof(136, 168, 130, 12) + roof(280, 178, 130, 11) +
+    ''.join(f'<path fill="url(#n)" d="M{x} {y} h16 v40 l-8 -6 l-8 6Z" opacity=".9"/>' for x, y in ((40, 196), (190, 190), (330, 198))) +
+    ''.join(f'<g><path {LK} stroke-width="1" d="M{x} {y-8} v8"/><ellipse cx="{x}" cy="{y+7}" rx="7" ry="9" fill="#e0703a" opacity=".85"/><ellipse cx="{x}" cy="{y+7}" rx="3" ry="5" fill="#ffd08a" opacity=".8"/></g>' for x, y in ((96, 196), (124, 196), (246, 188), (274, 188), (366, 196))) +
+    '<rect x="0" y="244" width="400" height="16" fill="url(#n)" opacity=".8"/>' +
+    f'<g {LK} stroke-width="1.6"><path d="M150 244 l10 -14 h30 l10 14"/><circle cx="160" cy="246" r="6"/><circle cx="190" cy="246" r="6"/></g>'),
+  # a road: a path winding off to the hills, a milestone, a willow, a far gate
+  "road": land(FAR + MIST.format(y=162) +
+    '<path fill="url(#m)" d="M0 260 Q100 196 200 204 Q300 196 400 226 L400 260Z" opacity=".6"/>' +
+    '<path fill="url(#n)" d="M150 260 Q190 230 176 210 Q168 196 200 184 L206 184 Q182 198 192 212 Q208 236 230 260Z" opacity=".85"/>' +
+    '<path fill="url(#n)" d="M212 160 h20 v-14 q-10 -8 -20 0Z M208 146 q14 -8 28 0Z" opacity=".75"/>' +
+    '<path fill="url(#n)" d="M280 252 v-26 q6 -6 12 0 v26Z"/>' +
+    f'<path {LK} stroke-width="3" d="M70 250 Q74 210 64 186"/>' +
+    f'<g {LK} stroke-width="1.2" opacity=".85"><path d="M64 188 Q40 196 36 232"/><path d="M66 190 Q50 206 50 240"/><path d="M66 188 Q86 200 92 236"/><path d="M64 188 Q100 196 106 226"/></g>' +
+    f'<g {LK} stroke-width="1.2" opacity=".8"><path d="M300 120 q5 -4 10 0 q5 -4 10 0"/><path d="M326 110 q4 -3 8 0 q4 -3 8 0"/></g>'),
+}
+
 # --- small seals beside a room's name: white brush lines on cinnabar, one per kind of ground
 S = 'fill="none" stroke="#fff1e0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"'
 def seal(inner):
@@ -75,6 +165,8 @@ css = ["/* written by tools/make_art.py: ink-wash pictures for the page (owner 2
 css.append(f":root {{ --art-backdrop: {uri(backdrop)}; --art-banner: {uri(banner)}; }}")
 # the card picture written out in full too, not only through a variable (owner 2026-12-17: nothing showed on an iPhone)
 css.append(f".scenebox .band::before {{ background-image: {uri(backdrop)}; background-repeat: no-repeat; }}")
+for k, v in lands.items():
+    css.append(f'.scenebox .scene[data-kind="{k}"] .band::before {{ background-image: {uri(v)}; }}')
 for k, v in seals.items():
     css.append(f'.title[data-kind="{k}"]::before {{ content: ""; background-image: {uri(v)}, linear-gradient(160deg, #d4553a, #8f2414); background-size: 16px 16px, cover; background-position: center; background-repeat: no-repeat; }}')
 for k, v in dock.items():

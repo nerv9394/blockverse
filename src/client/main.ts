@@ -62,6 +62,11 @@ function guestUid(): string {
 
 // ---------- output ----------
 
+const sceneEl = $("scene");
+/** The panel fades at its foot while more of the room lies below (scroll it to read on). */
+function sceneMore(): void { requestAnimationFrame(() => sceneEl.classList.toggle("more", sceneEl.scrollHeight - sceneEl.scrollTop - sceneEl.clientHeight > 4)); }
+sceneEl.addEventListener("scroll", sceneMore, { passive: true });
+let sceneFold = (() => { try { return localStorage.getItem("blockverse.fold") === "1"; } catch { return false; } })();
 /** While a room is being shown, its lines go into one scene card (owner 2026-12-17: scenes apart from everything else). */
 let sink: HTMLElement | null = null;
 function out(text: string, cls = ""): HTMLParagraphElement {
@@ -140,6 +145,7 @@ function showView(chat: boolean): void {
   chatView = chat;
   logEl.hidden = chat;
   chatEl.hidden = !chat;
+  sceneEl.hidden = chat || !sceneEl.childElementCount;
   $("tabLog").setAttribute("aria-selected", String(!chat));
   $("tabChat").setAttribute("aria-selected", String(chat));
   if (chat) { unread = 0; showUnread(); chatEl.scrollTop = chatEl.scrollHeight; }
@@ -151,7 +157,6 @@ const TALK_ACTIONS = new Set(["say", "shout", "channel", "tell", "whisper"]);
 /** Clear the old lines; keep where you are in sight. */
 function clearLog(): void {
   logEl.replaceChildren();
-  if (game?.players.get(ME)?.character && !wizard) showRoom();
 }
 
 /** A log line that opens chips when tapped (people in the room). */
@@ -261,11 +266,23 @@ function showRoom(): void {
     return;
   }
   walkLine = null;
-  const card = document.createElement("section");
+  // the room you stand in has a panel of its own above the history (owner 2026-12-17: 「history 分開，場景基本上不會再看」);
+  // the history only keeps a slim marker of where you went
+  const card = document.createElement("div");
   card.className = "scene";
-  logEl.append(card);
   sink = card;
   try { sceneLines(p, v); } finally { sink = null; }
+  const title = card.querySelector<HTMLElement>(".title");
+  if (title) { title.setAttribute("role", "button"); title.onclick = () => { sceneFold = !sceneFold; try { localStorage.setItem("blockverse.fold", sceneFold ? "1" : ""); } catch { /* ignore */ } sceneEl.classList.toggle("fold", sceneFold); sceneMore(); }; }
+  sceneEl.replaceChildren(card);
+  sceneEl.classList.toggle("fold", sceneFold);
+  sceneEl.hidden = chatView;
+  sceneEl.scrollTop = 0;
+  sceneEl.classList.remove("fresh"); void sceneEl.offsetWidth; sceneEl.classList.add("fresh");
+  sceneMore();
+  const last = logEl.lastElementChild as HTMLElement | null;
+  if (last?.classList.contains("moved") && last.textContent!.length < 60) last.textContent = last.textContent!.replace(/ —$/, ` → ${v.title} —`);
+  else out(`— ${v.title} —`, "moved");
   toEnd(logEl);
   drawMap();
   updateStatus();
@@ -283,7 +300,8 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
     const name = C.items.get(id)?.name ?? id;
     return { text: `${name}${n > 1 ? ` × ${n}` : ""}`, onTap: () => run(`get ${name}`) };
   }), "sys ground");
-  for (const n of game.npcsAt(p.x, p.y)) outTap(`${npcLabel(n.def)}(${cap(n.def.ids[0])})`, "npc pill", () => npcChips(n.def));
+  const folk = game.npcsAt(p.x, p.y);
+  if (folk.length) tapRow("", folk.map((n) => ({ text: `${npcLabel(n.def)}(${cap(n.def.ids[0])})`, onTap: () => npcChips(n.def) })), "npc pill folk");
   for (const other of game.players.values()) {
     if (other.id !== ME && other.x === p.x && other.y === p.y && other.character && !other.gone) out(other.away ? tr("{0}站在這裡，一動也不動。（斷線中）", other.character.name) : tr("{0}站在這裡。", other.character.name), "say");
   }
@@ -1110,7 +1128,8 @@ function run(input: string, fromAi = false, again = false): void {
   let line = input.replace(/^\s*[/／]/, "");
   const first = line.trim().split(/\s+/)[0];
   if (macros[first]) line = `${macros[first]} ${line.trim().slice(first.length)}`.trim();
-  if (!fromAi && !(again && walkGoal)) out(`> ${input}`, "echo");
+  // a plain step is not echoed: the history marks where you went (— 廣場邊 → 北大街 —)
+  if (!fromAi && !(again && walkGoal) && !/^\s*(?:[nsew]|北|南|東|西)\s*$/i.test(input)) out(`> ${input}`, "echo");
   const [verbWord, ...restWords] = line.trim().split(/\s+/);
   if (verbWord === "alias") { alias(restWords.join(" ")); return; }
   if (verbWord === "unalias") { unalias(restWords.join(" ")); return; }

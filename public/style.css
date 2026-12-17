@@ -407,3 +407,44 @@ body[data-weather="wind"] .fx { opacity: 1; background-image: repeating-linear-g
 .log .tapword:active { background: rgba(226, 182, 92, .25); }
 .log .exits .tapword { color: #aee6d0; border-color: rgba(120, 194, 160, .35); background: rgba(120, 194, 160, .08); }
 .log .exits::before { content: none; }
+
+/* ===== the room you are in, apart from the history (owner 2026-12-17): its own panel above the log ===== */
+.views { display: flex; flex-direction: column; }
+.views > .log { flex: 1; min-height: 0; }
+.scenebox { flex: none; max-height: 50%; overflow-y: auto; padding: 6px 10px 4px; position: relative; z-index: 1; }
+.scenebox[hidden] { display: none; }
+.scenebox .scene { margin: 0; padding: 2px 14px 10px; border-radius: 12px;
+  background: linear-gradient(180deg, rgba(40, 32, 22, .92), rgba(24, 19, 13, .92));
+  border: 1px solid rgba(226, 182, 92, .3); box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
+  font-family: var(--serif); font-size: 16px; line-height: 1.7; letter-spacing: .02em; overflow-wrap: anywhere; }
+.scenebox p { margin: 0 0 3px; white-space: pre-wrap; }
+.scenebox .title { color: var(--gold-hi); font-size: 18px; letter-spacing: .1em; margin-top: 8px; padding-bottom: 4px; cursor: pointer;
+  background: linear-gradient(90deg, rgba(226, 182, 92, .55), transparent 70%) left bottom / 100% 1px no-repeat; }
+.scenebox .title::after { content: "▴"; float: right; color: var(--muted); font-size: 13px; }
+.scenebox .title::before { content: "印"; display: inline-block; width: 22px; height: 22px; margin-right: 8px; vertical-align: -3px; font-size: 12px; line-height: 22px;
+  text-align: center; color: #fff1e0; background: linear-gradient(160deg, #d4553a, #8f2414); border-radius: 3px; transform: rotate(-4deg); box-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+.scenebox .sys { color: #a3967b; font-size: 14.5px; }
+.scenebox .npc { color: #a6e0cb; }
+.scenebox .pill { display: inline-block; margin: 6px 8px 0 0; padding: 2px 10px; border-radius: 999px; font-size: 14.5px; cursor: pointer;
+  background: rgba(120, 194, 160, .1); border: 1px solid rgba(120, 194, 160, .3); }
+.scenebox .exits { color: var(--jade); margin-top: 8px; padding-top: 6px; border-top: 1px dashed rgba(226, 182, 92, .25); font-size: 14.5px; }
+.scenebox .tapword { display: inline-block; margin: 4px 6px 0 0; padding: 1px 10px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(226, 182, 92, .3); background: rgba(226, 182, 92, .07); color: var(--gold-hi); font-size: 14.5px; }
+.scenebox .exits .tapword { color: #aee6d0; border-color: rgba(120, 194, 160, .35); background: rgba(120, 194, 160, .08); }
+.scenebox .say { color: #f6dca4; }
+/* folded: only the room's name and its ways out */
+.scenebox.fold .scene > p:not(.title):not(.exits) { display: none; }
+.scenebox.fold .title::after { content: "▾"; }
+.scenebox.fresh .scene { animation: inkin .35s ease-out both; }
+/* in the history, where you went is one quiet line */
+.log .moved { color: #8c7f66; font-size: 13.5px; text-align: center; letter-spacing: .06em; margin: 10px 0 6px; }
+/* what you act on first (people, ways out, things here), the words after: the panel may be cut short, never the taps */
+.scenebox .scene { display: flex; flex-direction: column; }
+.scenebox .scene > .title { order: 0; }
+.scenebox .scene > .pill, .scenebox .scene > .ground { order: 1; align-self: flex-start; }
+.scenebox .scene > .exits { order: 2; margin-top: 4px; padding-top: 0; border-top: 0; padding-bottom: 6px; border-bottom: 1px dashed rgba(226, 182, 92, .25); }
+.scenebox .scene > p { order: 3; }
+.scenebox .scene > .pill + .pill { margin-top: 4px; }
+.scenebox .scene > .folk { order: 1; background: none; border: 0; padding: 0; margin: 4px 0 0; align-self: stretch; }
+.scenebox .folk .tapword { color: #aee6d0; border-color: rgba(120, 194, 160, .35); background: rgba(120, 194, 160, .1); }
+.scenebox.more { -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }

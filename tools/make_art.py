@@ -74,7 +74,7 @@ banner = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150">
 css = ["/* written by tools/make_art.py: ink-wash pictures for the page (owner 2026-12-17: 圖像功夫). Edit the script, not this file. */"]
 css.append(f":root {{ --art-backdrop: {uri(backdrop)}; --art-banner: {uri(banner)}; }}")
 for k, v in seals.items():
-    css.append(f'.log .title[data-kind="{k}"]::before {{ content: ""; background-image: {uri(v)}, linear-gradient(160deg, #d4553a, #8f2414); background-size: 16px 16px, cover; background-position: center; background-repeat: no-repeat; }}')
+    css.append(f'.title[data-kind="{k}"]::before {{ content: ""; background-image: {uri(v)}, linear-gradient(160deg, #d4553a, #8f2414); background-size: 16px 16px, cover; background-position: center; background-repeat: no-repeat; }}')
 for k, v in dock.items():
     css.append(f'.dock button[data-tab="{k}"] b {{ font-size: 0; }} .dock button[data-tab="{k}"] b::before {{ content: ""; display: block; width: 22px; height: 22px; background: currentColor; -webkit-mask: {uri(v)} center / contain no-repeat; mask: {uri(v)} center / contain no-repeat; }}')
 open("public/art.css", "w").write("\n".join(css) + "\n")

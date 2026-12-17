@@ -345,6 +345,8 @@ function markSeen(): void {
 function artKind(x: number, y: number): string {
   const w = game.world;
   const tile = w.get(x, y);
+  const settledHere = w.isTown(x, y) || !!w.placeAt(x, y)?.place;
+  if (tile === "pier" && !settledHere) return "bridge";
   if (["water", "pier"].includes(tile)) return "water";
   if (tile === "cave") return "cave";
   if (tile === "temple") return "temple";
@@ -353,7 +355,8 @@ function artKind(x: number, y: number): string {
   if (["inn", "bank", "store", "smithy", "teahouse", "herbshop", "pawnshop"].includes(tile)) return "shop";
   if (tile === "square") return "square";
   const settled = w.isTown(x, y) || !!w.placeAt(x, y)?.place;
-  if (["road", "lane"].includes(tile)) return settled ? "street" : "road";
+  if (tile === "lane") return "lane";
+  if (tile === "road" && settled) return "street";
   if (["house", "hut", "floor", "planks", "brick", "door", "door_open", "fence", "glass"].includes(tile)) return "town";
   if (settled) return "town";
   let trees = 0, rocks = 0, wet = 0;
@@ -362,6 +365,13 @@ function artKind(x: number, y: number): string {
     if (t === "tree") trees++;
     else if (["stone", "ore", "lingkuang"].includes(t)) rocks++;
     else if (t === "water") wet++;
+  }
+  // a road out in the wild takes its picture from what it runs through (owner 2026-12-17: 「路應該要分類，不止一種背景」)
+  if (tile === "road") {
+    if (rocks >= 3 && rocks >= trees) return "pass";
+    if (trees >= 4) return "woodpath";
+    if (wet >= 4) return "riverroad";
+    return "road";
   }
   if (rocks >= 4 && rocks >= trees) return "mountain";
   if (trees >= 5) return "forest";

@@ -785,6 +785,74 @@ def icon(inner):
             f'stroke-linecap="round" stroke-linejoin="round">{inner}</g></svg>')
 dock = {k: icon(v.split("<g ", 1)[1].split(">", 1)[1].rsplit("</g>", 1)[0]) for k, v in dock.items()}
 
+
+# --- roads by what they run through (owner 2026-12-17: 「路應該要分類，不止一種背景」): a lane between town walls, a mountain path,
+# a path through the woods, a road along the river, a stone bridge; the 官道 through fields stays as it was
+def roads(kind):
+    p = Pic(sum(map(ord, kind)) + 202)
+    if kind == "lane":
+        # a narrow lane: a wall on each side running in, bamboo poles with washing overhead, a figure at the far end
+        p.wash("M0 140 L120 200 L120 262 L0 262Z", 1, .55, 140, 262)
+        p.wash("M400 120 L250 196 L250 262 L400 262Z", 1, .45, 120, 262)
+        p.brush([(0, 140), (60, 170), (120, 200)], 3, 0, .9, (0.8, 1, 0.5))
+        p.brush([(400, 120), (320, 160), (250, 196)], 3, 0, .85, (0.8, 1, 0.5))
+        p.brush([(0, 150), (60, 178), (120, 207)], 1.4, 1, .6)
+        p.brush([(120, 200), (120, 262)], 1.6, 1, .6); p.brush([(250, 196), (250, 262)], 1.6, 1, .6)
+        p.brush([(40, 150), (200, 132), (360, 140)], 1.6, 1, .7, (0.5, 1, 0.5))
+        for x, y in ((110, 138), (150, 135), (270, 134)):
+            p.wash(f"M{x} {y} h18 l-2 18 h-14Z", 1, .5, y, y + 18)
+        person(p, 186, 238, 1.2)
+        p.brush([(140, 262), (176, 214), (196, 206)], 1.2, 2, .4); p.brush([(232, 262), (212, 214), (204, 206)], 1.2, 2, .4)
+    elif kind == "pass":
+        # a mountain path: a cliff on one side, the path winding up past a pine, a traveller with a staff
+        p.range_(150, [(-10, .3), (60, .8), (150, 1), (230, .6), (320, .4), (420, .3)], 3, .3, 90)
+        p.mist(140, 30, .18)
+        p.wash("M400 60 Q340 90 330 150 Q320 210 280 262 L400 262Z", 1, .6, 60, 262)
+        p.brush([(398, 62), (350, 90), (334, 150), (318, 210), (282, 262)], 3.4, 0, .9, (0.6, 1, 0.4))
+        for y in (110, 150, 190): p.brush([(360, y), (346, y + 18)], 2, 0, .7, (0.3, 1, 0.1))
+        p.brush([(60, 262), (140, 236), (220, 226), (270, 204), (300, 176)], 7, 2, .4, (1, .6, .15))
+        p.pine(300, 186, .9, 1, .8)
+        person(p, 170, 238, 1.2); p.brush([(176, 240), (180, 222)], 1, 0, .8)
+    elif kind == "woodpath":
+        # a path through the woods: tall trunks on both sides at different depths, light between them
+        for x, s_, t in ((20, 1.7, 0), (70, 1.2, 1), (120, .9, 2), (300, 1.0, 2), (346, 1.4, 1), (392, 1.8, 0)):
+            p.pine(x + 22 * s_, 258, s_, t, .85 - t * .15)
+        p.mist(200, 30, .16)
+        p.brush([(150, 262), (184, 236), (200, 212), (210, 196)], 8, 2, .35, (1, .6, .15))
+        person(p, 204, 214, .8, 1)
+    elif kind == "riverroad":
+        # a road along the river: willows on the bank, the river on the other side with a sail far off
+        p.range_(168, [(-10, .2), (300, .5), (360, .8), (420, .4)], 3, .3, 60)
+        p.mist(156, 26, .16)
+        p.ripples(200, 250, 6)
+        p.brush([(180, 214), (200, 196)], 1.2, 1, .7); p.wash("M186 214 L198 198 L206 214Z", 1, .6, 196, 214)
+        p.brush([(0, 232), (120, 220), (230, 214), (400, 210)], 2, 1, .6, (0.4, 1, 0.3))
+        p.wash("M0 232 L230 214 L230 262 L0 262Z", 2, .35, 214, 262)
+        p.willow(40, 250, 1.3); p.willow(110, 236, .9, 1, .6)
+        person(p, 150, 240, 1.1); donkey(p, 166, 240)
+    elif kind == "bridge":
+        # a stone arch bridge over a stream, reeds at its foot
+        p.range_(166, [(-10, .3), (40, .6), (120, .4), (420, .2)], 3, .3, 60)
+        p.mist(154, 26, .16)
+        p.brush([(60, 236), (120, 200), (200, 190), (280, 200), (340, 236)], 4, 0, .9, (0.6, 1, 0.6))
+        p.brush([(150, 236), (200, 206), (250, 236)], 3, 0, .85, (0.6, 1, 0.6))
+        p.brush([(70, 228), (130, 194), (200, 184), (270, 194), (330, 228)], 1.4, 1, .6)
+        p.wash("M60 236 Q200 160 340 236 L250 236 Q200 200 150 236Z", 1, .4, 180, 236)
+        p.ripples(238, 256, 5)
+        for x in (40, 52, 64, 356, 368): p.brush([(x, 258), (x + 3, 236)], 1, 0, .7, (0.6, 1, 0.1))
+        person(p, 214, 190, 1)
+    return p.svg()
+
+for _k in ("lane", "pass", "woodpath", "riverroad", "bridge"):
+    lands[_k] = roads(_k)
+seals.update({
+    "lane": seal('<path d="M4 18 V4 M16 18 V4"/><path d="M4 7 Q10 5 16 7"/><path d="M9 7 v3 M12 7 v2"/>'),
+    "pass": seal('<path d="M2 17 L9 5 L18 17"/><path d="M6 17 Q10 13 9 10 Q8 8 11 6"/>'),
+    "woodpath": seal('<path d="M4 17 V5 M16 17 V5"/><path d="M8 18 Q10 12 10 6 M12 18 Q11 12 10 6"/>'),
+    "riverroad": seal('<path d="M2 9 q2 -2 4 0 t4 0 t4 0 t4 0"/><path d="M2 15 L18 12"/><path d="M5 15 v-6"/>'),
+    "bridge": seal('<path d="M2 14 Q10 4 18 14"/><path d="M6 14 Q10 9 14 14"/><path d="M2 17 q2 -2 4 0 t4 0 t4 0 t4 0"/>'),
+})
+
 css = ["/* written by tools/make_art.py: ink-wash pictures for the page (owner 2026-12-17: 圖像功夫). Edit the script, not this file. */"]
 css.append(f":root {{ --art-backdrop: {uri(backdrop)}; --art-banner: {uri(banner)}; }}")
 # the card picture written out in full too, not only through a variable (owner 2026-12-17: nothing showed on an iPhone)

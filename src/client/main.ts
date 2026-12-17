@@ -1026,12 +1026,19 @@ function walkTo(x: number, y: number, far = false): void {
   drawMap();
   run(d, false, true);
 }
+/** Where a walk started from the map should end by opening a menu (the people there, owner 2026-12-17). */
+let arriveMenu: { x: number; y: number } | null = null;
 function walkOn(): boolean {
   const g = walkGoal;
   if (!g) return false;
   const p = me();
   const d = g.left-- > 0 ? pathStep(p.x, p.y, g.x, g.y, g.span) : null;
-  if (!d) { walkGoal = null; drawMap(); return true; }
+  if (!d) {
+    walkGoal = null; drawMap();
+    const a = arriveMenu; arriveMenu = null;
+    if (a && p.x === a.x && p.y === a.y) window.setTimeout(openPeopleHere, 0); // after the room is shown
+    return true;
+  }
   againTimer = window.setTimeout(() => { if (walkGoal === g) run(d, false, true); }, 200);
   return true;
 }
@@ -2417,18 +2424,68 @@ mapEl.addEventListener("pointerdown", (e) => {
   try { mapEl.setPointerCapture(e.pointerId); } catch { /* ignore */ }
   mapTouch = { dx: Number(t.dataset.dx), dy: Number(t.dataset.dy), x: e.clientX, y: e.clientY };
 });
+// Doing things from the map without going back to the buttons (owner 2026-12-17): tap yourself opens 眼前 (看 first)
+// over the map; tap a square with people walks there and opens them; hold a square (MAP_HOLD) for what can be done to it.
+const MAP_HOLD = 450;
+let holdTimer = 0;
 function endMapTouch(fire: boolean): void {
   const t = mapTouch;
   mapTouch = null;
+  clearTimeout(holdTimer);
   mapEl.querySelectorAll(".touch").forEach((x) => x.classList.remove("touch"));
   if (!t || !fire) return;
-  if (!t.dx && !t.dy) { run("look"); return; }
+  if (!t.dx && !t.dy) { hereMenu(); return; }
   const p = me();
-  walkTo(p.x + t.dx, p.y + t.dy);
+  const x = p.x + t.dx, y = p.y + t.dy;
+  arriveMenu = game.npcsAt(x, y).length ? { x, y } : null;
+  walkTo(x, y);
 }
 mapEl.addEventListener("pointermove", (e) => {
   if (mapTouch && Math.hypot(e.clientX - mapTouch.x, e.clientY - mapTouch.y) > MAP_SLOP) endMapTouch(false);
 });
+mapEl.addEventListener("pointerdown", () => {
+  clearTimeout(holdTimer);
+  holdTimer = window.setTimeout(() => {
+    const t = mapTouch;
+    if (!t) return;
+    mapTouch = null;
+    mapEl.querySelectorAll(".touch").forEach((x) => x.classList.remove("touch"));
+    try { navigator.vibrate?.(15); } catch { /* ignore */ }
+    if (!t.dx && !t.dy) hereMenu(); else squareMenu(t.dx, t.dy);
+  }, MAP_HOLD);
+});
+/** 眼前 as a menu over the map. */
+function hereMenu(): void {
+  tapLabel = ""; tapCls = "";
+  menuTitle = tr("眼前");
+  setChips(mainChips().filter((c) => c.cls !== "kb"));
+}
+/** The people where I stand: one opens straight away, several give a list. */
+function openPeopleHere(): void {
+  const folk = game.npcsAt(me().x, me().y);
+  tapLabel = ""; tapCls = "person";
+  if (folk.length === 1) { menuTitle = folk[0].def.name; npcChips(folk[0].def); }
+  else if (folk.length > 1) { menuTitle = tr("人物"); peopleChips(); }
+}
+/** What can be done to one square of the map: walk there, meet who is there, dig it or look that way. */
+function squareMenu(dx: number, dy: number): void {
+  const p = me();
+  const x = p.x + dx, y = p.y + dy;
+  const tile = game.world.get(x, y);
+  const def = C.tiles.get(tile);
+  const room = describeRoom(game.world, x, y, game.scenes.get(key(x, y)));
+  const near = Math.abs(dx) + Math.abs(dy) === 1;
+  const dir = (Object.entries(DIRS) as [DirId, { dx: number; dy: number }][]).find(([, v]) => v.dx === dx && v.dy === dy)?.[0];
+  void dir;
+  const list: Chip[] = [];
+  if (canStep(p, tile)) list.push({ label: tr("走過去"), onTap: () => { arriveMenu = null; walkTo(x, y); showMain(); } });
+  for (const n of game.npcsAt(x, y)) list.push({ label: n.def.name, cls: "person", onTap: () => { arriveMenu = { x, y }; walkTo(x, y); showMain(); } });
+  if (near && dir && !game.world.isTown(x, y) && (def?.hardness ?? 0) > 0) list.push({ label: tr("挖這格"), onTap: () => { run(`dig ${dir}`); squareMenu(dx, dy); } });
+  list.push({ label: tr("看那邊"), onTap: () => { out(`【${room.title}】`, "title").dataset.kind = artKind(tile); if (room.desc) out(room.desc); for (const n of game.npcsAt(x, y)) out(`  ${n.def.name}`, "npc"); } });
+  tapLabel = ""; tapCls = "";
+  menuTitle = room.title || def?.name || "";
+  setChips(list);
+}
 
 // ---------- the joystick: hold and drag towards a way to keep walking; a light tap looks ----------
 const stickEl = $("stick");

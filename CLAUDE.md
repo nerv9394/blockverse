@@ -595,6 +595,10 @@ the group stays open while you tap in it); 去… lists gates last. A line that 
 heard elsewhere); 任務 lists 江湖奇遇 done and how many more this world holds (never which); counts like 三下 repeat only real commands, never say or emote. The ▾ button tucks the
 typing bar away (`blockverse.typing`), giving the strip more height; a ⌨ 打字 chip brings it back. The map fits as many odd rows as hold ~24px squares (five in
 the usual strip).
+Doing things from the map (owner 2026-12-17: 「基本動作點地圖自動執行，唔使切」): tapping yourself opens 眼前 as a menu over the
+map (`hereMenu`); tapping a square with people walks there and opens them on arrival (`arriveMenu`, `openPeopleHere`, run
+after `showRoom`); holding a square `MAP_HOLD` 450ms opens `squareMenu` (走過去, each person there, 挖這格 beside you outside
+town, 看那邊 described by the client).
 Look (owner 2026-12-17: 「UI 十分吸引」, 「圖像功夫」): a lamplit scroll at night. style.css ends with a paint-only theme (same
 boxes and heights, so `layoutNav` measures the same): serif narration (`--serif`), the rank a cinnabar seal, gold-ink gauges,
 lacquered chips, a gold hairline over the trays, the newest line inking in. Pictures are SVG drawn by `tools/make_art.py`

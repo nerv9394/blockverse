@@ -3117,3 +3117,5 @@ async function checkBuild(): Promise<void> {
 }
 window.setInterval(() => { void checkBuild(); }, 3 * 60_000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) void checkBuild(); });
+// the page's watchdog (scripts/copy-public.mjs) shows a reload button if this line is never reached
+(window as unknown as { __booted?: boolean }).__booted = true;

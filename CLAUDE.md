@@ -639,6 +639,9 @@ The 聊天 page has its own buttons (owner 2026-12-17: 「切了去聊天，butt
 open (閒聊 說話 謠言 隊伍 幫派 喊話, the chosen one ✓, 私訊… a player online, 回覆 the last teller, 頻道開關… toggles each channel,
 回江湖); what is typed there goes where `chatTo` says (`chatSay`: channel / say / clan say / shout / tell), the placeholder says
 where; the typing bar always shows on that page; a leading / still runs a command.
+Start-up (owner 2026-12-17: 「有時 reload page 冇字，只有外殼」): `public/_headers` tells Cloudflare never to let the page, `/` and the
+manifest be cached (an old index.html pointed at a build folder that was gone); a watchdog in the page (scripts/copy-public.mjs)
+shows 方寸江湖沒有順利載入 with the first error and a 重新載入 button if main.ts has not set `window.__booted` (its last line) in 8 s.
 Talk is one plain line (owner 2026-12-17: 「mud 好像有 bug 可以 hack channel」): `oneLine` (game.ts) strips control and format
 characters (line breaks, bidi overrides, zero-width) from say, emote, shout, channels, tell, clan talk, nick and the host's
 relayed chat (kind only say / emote); fixed tables read by a key from an action go through `own` (channels, travel; a `dir` must be

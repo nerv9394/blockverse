@@ -1,0 +1,8 @@
+# Cloudflare static assets: the page itself is never kept by a phone (owner 2026-12-17: 「有時 reload page 冇字，只有外殼」, an old
+# cached index.html pointed at a build folder that was gone); the build folders are new every push, so they may be kept.
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache

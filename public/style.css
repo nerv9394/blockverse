@@ -776,3 +776,7 @@ body:has(.scene.wiz) .controls { display: none; }
 .popnote.result { background: rgba(120, 170, 140, .16); border-left: 3px solid var(--jade, #7fb89a); color: #f2ead6; }
 .popnote.result.flash { animation: notepulse .6s ease-out; }
 @keyframes notepulse { from { background: rgba(160, 220, 180, .38); } to { background: rgba(120, 170, 140, .16); } }
+/* the game did not start: say so, with a way out (scripts/copy-public.mjs) */
+.bootfail { position: fixed; inset: 30% 10% auto; z-index: 99; padding: 18px; border-radius: 12px; background: #2b241b; border: 1px solid rgba(226, 182, 92, .5); color: #f0e4c8; text-align: center; font-size: 16px; }
+.bootfail .why { font-size: 12px; color: #a99a80; word-break: break-all; }
+.bootfail button { margin-top: 10px; min-height: 44px; padding: 0 20px; border-radius: 10px; border: 1px solid rgba(226, 182, 92, .6); background: #4a3a22; color: #f6e7c2; font-size: 16px; }

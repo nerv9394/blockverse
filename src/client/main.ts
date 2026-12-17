@@ -1116,7 +1116,7 @@ function remember(line: string, label: string): void {
 let tapLabel = "";
 let repeat: { line: string; left: number } | null = null;
 let againTimer = 0;
-function stopRepeat(): void { repeat = null; clearTimeout(againTimer); if (walkGoal) { walkGoal = null; drawMap(); } }
+function stopRepeat(): void { repeat = null; digWalk = null; clearTimeout(againTimer); if (walkGoal) { walkGoal = null; drawMap(); } }
 /** Commands that take a count of their own (學…十次, 買兩個, 打坐 30): never split into repeats. */
 const COUNTED = new Set(["learn", "practice", "buy", "sell", "dazuo", "tuna", "study", "deposit", "withdraw", "get", "drop", "give", "put"]);
 function leadVerb(line: string): string | null {
@@ -1140,11 +1140,16 @@ function splitRepeat(line: string): { line: string; n: number } | null {
 // walking to a map square: a fresh path from where you stand before every step (drink may make you stagger)
 const WALK_MAX = 80, WALK_SPAN = 14;
 let walkGoal: { x: number; y: number; left: number; span: number } | null = null;
-function pathStep(fx: number, fy: number, tx: number, ty: number, span = WALK_SPAN): DirId | null {
+/** Ground one could dig through on the way (outside towns and places, anything with hardness). */
+function diggable(x: number, y: number): boolean {
+  const t = game.world.get(x, y);
+  return t !== "void" && !game.world.isTown(x, y) && (C.tiles.get(t)?.hardness ?? 0) > 0;
+}
+function pathStep(fx: number, fy: number, tx: number, ty: number, span = WALK_SPAN, dig = false): DirId | null {
   if (fx === tx && fy === ty) return null;
   const p = me();
-  const open = (x: number, y: number) => (x === tx && y === ty) || canStep(p, game.world.get(x, y));
-  if (!canStep(p, game.world.get(tx, ty))) return null;
+  const open = (x: number, y: number) => (x === tx && y === ty) || canStep(p, game.world.get(x, y)) || (dig && diggable(x, y));
+  if (!canStep(p, game.world.get(tx, ty)) && !(dig && diggable(tx, ty))) return null;
   const k = (x: number, y: number) => `${x},${y}`;
   // a door (圖中圖) puts you somewhere else: the step lands on its far side
   const land = (x: number, y: number): [number, number] => {
@@ -1183,10 +1188,40 @@ function walkTo(x: number, y: number, far = false): void {
   const a = game.world.places.outside(p.x, p.y), b = game.world.places.outside(x, y);
   const span = far ? Math.max(WALK_SPAN, Math.abs(b.x - a.x) + 8, Math.abs(b.y - a.y) + 8) : WALK_SPAN;
   const d = pathStep(p.x, p.y, x, y, span);
-  if (!d) { out(canStep(me(), game.world.get(x, y)) ? tr("找不到路走過去。") : tr("那一格走不進去。"), "err"); return; }
+  if (!d) {
+    // no way round: a second tap on the same square digs a way there (owner 2026-12-17: 「過不去但再按同一位置可否自動行 dig」)
+    const canDig = !!pathStep(p.x, p.y, x, y, span, true);
+    const again = digAsk && digAsk.x === x && digAsk.y === y && Date.now() - digAsk.at < 10000;
+    if (canDig && again) {
+      digAsk = null;
+      digWalk = { x, y, left: DIG_WALK_MAX, span };
+      out(tr("（一路挖過去……按其他指令就停）"), "sys");
+      drawMap();
+      digOn();
+      return;
+    }
+    digAsk = canDig ? { x, y, at: Date.now() } : null;
+    out((canStep(me(), game.world.get(x, y)) ? tr("找不到路走過去。") : tr("那一格走不進去。")) + (canDig ? tr("再按一次同一格，就一路挖過去。") : ""), "err");
+    return;
+  }
   walkGoal = { x, y, left: far ? WALK_MAX * 3 : WALK_MAX, span };
   drawMap();
   run(d, false, true);
+}
+/** Digging a way: step where one can, dig where one cannot, until there. */
+const DIG_WALK_MAX = 300;
+let digWalk: { x: number; y: number; left: number; span: number } | null = null;
+let digAsk: { x: number; y: number; at: number } | null = null;
+function digOn(): boolean {
+  const g = digWalk;
+  if (!g) return false;
+  const p = me();
+  const d = g.left-- > 0 ? pathStep(p.x, p.y, g.x, g.y, g.span, true) : null;
+  if (!d) { digWalk = null; drawMap(); if (p.x === g.x && p.y === g.y) out(tr("（挖到了。）"), "sys"); return true; }
+  const nx = p.x + DIRS[d].dx, ny = p.y + DIRS[d].dy;
+  const line = canStep(p, game.world.get(nx, ny)) ? d : `dig ${d}`;
+  againTimer = window.setTimeout(() => { if (digWalk === g) run(line, false, true); }, 220);
+  return true;
 }
 function walkOn(): boolean {
   const g = walkGoal;
@@ -1201,6 +1236,7 @@ function walkOn(): boolean {
 /** After one of my actions lands: carry on with a walk, a repeat or a dig in progress. */
 function carryOn(): void {
   if (walkOn()) return;
+  if (digOn()) return;
   if (repeat && repeat.left > 0) {
     const r = repeat;
     r.left--;
@@ -1240,7 +1276,7 @@ function run(input: string, fromAi = false, again = false): void {
   if (macros[first]) line = `${macros[first]} ${line.trim().slice(first.length)}`.trim();
   if (!again && liveMode()) freshLive();
   // a plain step is not echoed: the history marks where you went (— 廣場邊 → 北大街 —)
-  if (!fromAi && !(again && walkGoal) && !/^\s*(?:[nsew]|北|南|東|西)\s*$/i.test(input)) out(`> ${input}`, "echo");
+  if (!fromAi && !(again && (walkGoal || digWalk)) && !/^\s*(?:[nsew]|北|南|東|西)\s*$/i.test(input)) out(`> ${input}`, "echo");
   const [verbWord, ...restWords] = line.trim().split(/\s+/);
   if (verbWord === "alias") { alias(restWords.join(" ")); return; }
   if (verbWord === "unalias") { unalias(restWords.join(" ")); return; }

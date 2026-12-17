@@ -597,7 +597,10 @@ typing bar away (`blockverse.typing`), giving the strip more height; a ⌨ 打�
 the usual strip).
 Doing things from the map (owner 2026-12-17: 「基本動作點地圖自動執行，唔使切」): tapping yourself opens 眼前 as a menu over the
 map (`hereMenu`); holding a square `MAP_HOLD` 450ms opens `squareMenu` (走過去, 挖這格 beside you outside town, 看那邊
-described by the client). People are met in the text, not on the map (owner: 「人物在文字那邊已可揀，應更多利用文字欄」):
+described by the client). A tap on a square that cannot be reached says so and, if digging would get there, that a second
+tap digs the way (owner: 「過不去但再按同一位置可否自動行 dig」): a second tap on the same square within 10s (`digAsk`) starts
+`digWalk` (`digOn` in `carryOn`: `pathStep(…, dig)` treats `diggable` ground — outside towns and places, hardness > 0 — as
+open; steps where it can, `dig <dir>` where it cannot, up to `DIG_WALK_MAX` actions; any other command or a failure stops it). People are met in the text, not on the map (owner: 「人物在文字那邊已可揀，應更多利用文字欄」):
 the scene card's parts are taps (`tapRow`, `.tapword`): people pills, each exit named by where it leads (北・石板路, walks),
 things on the ground (撿), details (look).
 Scenes apart (owner 2026-12-17: 「場景跟其他輸出更有條理分開」, 「history 分開，場景基本上不會再看」, 「舊場景不應互動」, then 「太多

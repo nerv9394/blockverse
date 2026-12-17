@@ -630,6 +630,11 @@ same level), so bosses match their experience while beasts and bandits below kee
 new characters roll attributes whose total stays in `ATTR_TOTAL_MIN`..`MAX` (120–128 before the race; `create.total`, so older
 journals replay their old rolls) and the card shows the sum. Fights by tier and hours per rank after it: 三流 2 h, 二流 3 h, 一流
 12 h, 宗師 40 h by fighting alone.
+The room card follows what changes where you stand (owner 2026-12-17: 「npc 走了沒更新」): `hereSig` (who is here, other players,
+the pile on the ground) is checked after every heartbeat and every action; a change redraws the card quietly (`showRoom(true)`:
+no fade, no copy into the history, scroll and an opened people list kept). A tap in an open sheet shows its answer on the sheet's
+note line (owner 2026-12-17: 「click 了不知道學了，字看不到」): `out` keeps the last good / err line as `sheetResult` and the sheet,
+re-opening itself after the tap, shows it within 4 s (`.popnote.result`, a jade edge that flashes).
 Talk is one plain line (owner 2026-12-17: 「mud 好像有 bug 可以 hack channel」): `oneLine` (game.ts) strips control and format
 characters (line breaks, bidi overrides, zero-width) from say, emote, shout, channels, tell, clan talk, nick and the host's
 relayed chat (kind only say / emote); fixed tables read by a key from an action go through `own` (channels, travel; a `dir` must be

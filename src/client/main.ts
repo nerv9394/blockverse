@@ -80,7 +80,18 @@ function out(text: string, cls = ""): HTMLParagraphElement {
   while (logEl.childElementCount > 400) logEl.firstElementChild!.remove();
   toEnd(logEl);
   if (!sink && liveMode()) mirror(p);
+  // what your own command answered, also on the open sheet's note line, where the eye is (owner 2026-12-17: 「click 了不知道
+  // 學了，字看不到」: the notice under a tall sheet went unseen); kept while the sheet re-opens itself after the tap
+  if (!sink && /\b(good|err)\b/.test(cls)) { sheetResult = text; sheetAt = Date.now(); if (!$("popup").hidden) showSheetResult(); }
   return p;
+}
+let sheetResult = "", sheetAt = 0;
+function showSheetResult(): void {
+  const note = $("popNote");
+  note.textContent = sheetResult;
+  note.hidden = !sheetResult;
+  note.classList.toggle("result", !!sheetResult);
+  note.classList.remove("flash"); void note.offsetWidth; note.classList.add("flash");
 }
 
 // ---------- the live strip (owner 2026-12-17: 「下面的現場文字只要 popup 剛發生，like message；不顯示所有，接 show all 或者去新
@@ -385,7 +396,25 @@ function artKind(x: number, y: number): string {
 }
 /** While walking by itself, each room passed is only named, on one line: 小巷 → 小巷 → 武館. */
 let walkLine: HTMLElement | null = null;
-function showRoom(): void {
+/** Who and what is where you stand: when it changes between your own steps (an NPC wanders off or comes by, someone drops
+ *  or picks something up), the room card is redrawn in place (owner 2026-12-17: 「npc 走了沒更新」). */
+let lastHere = "";
+function hereSig(): string {
+  const p = game?.players.get(ME);
+  if (!p) return "";
+  const folk = game.npcsAt(p.x, p.y).map((n) => n.def.id).sort().join(",");
+  const others = [...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y && o.character && !o.gone).map((o) => `${o.id}${o.away ? "~" : ""}`).sort().join(",");
+  const pile = JSON.stringify(game.ground.get(`${p.x},${p.y}`) ?? {});
+  return `${p.x},${p.y}|${folk}|${others}|${pile}`;
+}
+function refreshHere(): void {
+  if (!me()?.character || wizard || walkGoal) return;
+  if (hereSig() !== lastHere) showRoom(true);
+}
+
+/** `quiet`: the same room redrawn because who or what is here changed: no fade, no copy into the history, the card kept where
+ *  it was scrolled and the people list left open if it was. */
+function showRoom(quiet = false): void {
   const p = me();
   const v = describeRoom(game.world, p.x, p.y, game.scenes.get(key(p.x, p.y)));
   markSeen();
@@ -397,6 +426,9 @@ function showRoom(): void {
     return;
   }
   walkLine = null;
+  lastHere = hereSig();
+  const keepScroll = quiet ? sceneEl.scrollTop : 0;
+  const wasOpen = quiet && !!sceneEl.querySelector(".folk.all:not([hidden])");
   // the room you stand in has a panel of its own above the history (owner 2026-12-17: 「history 分開，場景基本上不會再看」);
   // the history only keeps a slim marker of where you went
   const card = document.createElement("div");
@@ -421,10 +453,12 @@ function showRoom(): void {
   sceneEl.replaceChildren(card);
   sceneEl.classList.toggle("fold", sceneFold);
   sceneEl.hidden = view !== "here";
-  sceneEl.scrollTop = 0;
+  if (wasOpen) { const all = card.querySelector<HTMLElement>(".folk.all"), row = card.querySelector<HTMLElement>(".folkline"); if (all && row) { all.hidden = false; row.hidden = true; } }
+  sceneEl.scrollTop = keepScroll;
   // the card fades in only on reaching a room of another name, not at every step along the same street or field
-  if (!sameRoom) { sceneEl.classList.remove("fresh"); void sceneEl.offsetWidth; sceneEl.classList.add("fresh"); }
+  if (!sameRoom && !quiet) { sceneEl.classList.remove("fresh"); void sceneEl.offsetWidth; sceneEl.classList.add("fresh"); }
   sceneMore();
+  if (quiet) { drawMap(); return; }
   // the history keeps every room too, whole and still (owner 2026-12-17: 「記錄可以所有都包入去，連場景」): a copy with nothing to tap
   const past = card.cloneNode(true) as HTMLElement;
   past.classList.add("past");
@@ -958,6 +992,7 @@ function onEvent(e: SessionEvent): void {
         showEvents(e.events);
         updateStatus();
         if (mapSig() !== lastMapSig) drawMap(); // people and beasts move about between your own steps
+        refreshHere();
         if (onMain && stateKey() !== mainKey) showMain();
         if (game.time % 15 === 0) scheduleSave();
         return;
@@ -969,12 +1004,13 @@ function onEvent(e: SessionEvent): void {
         carryOn();
         if (a.type === "create" || a.type === "admit") { finishCreation(); return; }
         if (a.type === "retire") { save(); startWizard(); return; }
-        if (a.type === "move" || a.type === "scene") showRoom(); else drawMap();
+        if (a.type === "move" || a.type === "scene") showRoom(); else { drawMap(); refreshHere(); }
         showEvents(e.events);
       } else {
         othersMoved(a);
         showEvents(e.events);
         drawMap();
+        refreshHere();
       }
       break;
     }
@@ -1508,7 +1544,11 @@ function setChips(list: Chip[], inline = false): void {
     $("headBack").onclick = () => { tapLabel = ""; tapCls = ""; (backChip ?? back).onTap(); };
     $("popClose").onclick = () => showMain();
   }
-  if (!inline) { const note = $("popNote"); note.textContent = popNote; note.hidden = !popNote; }
+  if (!inline) {
+    const note = $("popNote");
+    if (popNote || !sheetResult || Date.now() - sheetAt > 4000) { note.textContent = popNote; note.hidden = !popNote; note.classList.remove("result", "flash"); sheetResult = ""; }
+    else showSheetResult(); // the sheet came back after a tap: keep showing what that tap did
+  }
   popNote = "";
   const target = inline ? chipsEl : $("popChips");
   target.replaceChildren(...list.map((c) => {

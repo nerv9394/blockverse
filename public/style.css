@@ -772,3 +772,7 @@ body:has(.scene.wiz) .controls { display: none; }
 #worldSheet .ai-row { padding: 10px 0; margin: 0; }
 #worldSheet .ai-row:last-child { border-bottom: none; }
 #worldSheet .ai-row .chip { min-width: 96px; justify-content: center; }
+/* the answer to a tap made in an open sheet, on its note line (owner 2026-12-17: 「click 了不知道學了，字看不到」) */
+.popnote.result { background: rgba(120, 170, 140, .16); border-left: 3px solid var(--jade, #7fb89a); color: #f2ead6; }
+.popnote.result.flash { animation: notepulse .6s ease-out; }
+@keyframes notepulse { from { background: rgba(160, 220, 180, .38); } to { background: rgba(120, 170, 140, .16); } }

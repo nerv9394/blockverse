@@ -1449,6 +1449,7 @@ function setChips(list: Chip[], inline = false): void {
   document.querySelector<HTMLElement>(".nav")!.hidden = !playing;
   // making a character needs the typing bar (a name, a description); once playing it shows only if chosen
   $("cmdForm").hidden = playing && !typingOn;
+  $("kbHide").hidden = !playing;
   document.body.classList.toggle("typing-off", playing && !typingOn);
   // a menu without a way back (character making, a riddle's 說出來 / 做出來) still pops up, closing to 眼前
   const popup = $("popup");
@@ -1617,8 +1618,11 @@ function mapRows(): number {
 function setTyping(on: boolean): void {
   typingOn = on;
   try { localStorage.setItem("blockverse.typing", on ? "1" : "0"); } catch { /* ignore */ }
-  $("cmdForm").hidden = !on;
-  document.body.classList.toggle("typing-off", !on);
+  // while making a character the bar stays (a name, a description), and its ▾ is not offered (owner 2026-12-17: in a new world the
+  // input could be hidden and never come back)
+  const playing = !wizard && !!game?.players.get(ME)?.character;
+  $("cmdForm").hidden = playing && !on;
+  document.body.classList.toggle("typing-off", playing && !on);
   drawMap();
   if (onMain) showMain();
   if (on) cmdEl.focus();

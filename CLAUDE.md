@@ -604,7 +604,7 @@ met in the room card only (no 人物 chip; in a fight the foe keeps one); quests
 sheet rising above the dock (`placePopup`: as tall as its choices, at least the button area, at most 65% of the screen, the rest
 dimmed), with an optional note line on top (`popNote`, set before `setChips`: money in 背包, the errand's goal in 任務). 任務
 lists each errand (✓ when done) opening its goal and 放棄, then 全部進度 and 指引. The typing bar is tucked away unless chosen
-(`blockverse.typing` = "1"), but always shown while making a character.
+(`blockverse.typing` = "1"), but always shown while making a character, its ▾ hidden there (owner 2026-12-17: in a new world it could be hidden and never come back); in play 更多 → ⌨ 打字 brings it back.
 Talk is one plain line (owner 2026-12-17: 「mud 好像有 bug 可以 hack channel」): `oneLine` (game.ts) strips control and format
 characters (line breaks, bidi overrides, zero-width) from say, emote, shout, channels, tell, clan talk, nick and the host's
 relayed chat (kind only say / emote); fixed tables read by a key from an action go through `own` (channels, travel; a `dir` must be

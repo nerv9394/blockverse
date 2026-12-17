@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { C } from "../dist/shared/content.js";
 import { checkLocale, locale, setLocale, t } from "../dist/shared/i18n.js";
 import { Game } from "../dist/shared/game.js";
+import { LOCALE_EN } from "../dist/shared/data/locale_en.js";
+import { boxName } from "../dist/shared/rules/society.js";
 
 test("every language is sound: known registries and ids, the same {n} slots", () => {
   for (const l of C.locales.list()) assert.deepEqual(checkLocale(l), [], l.id);
@@ -37,6 +39,7 @@ test("a language translates the code's lines and overlays records, and switching
 
 test("English (owner 2026-12-17: 「可以做英文版」): the dictionary covers records and lines, and names typed in either language work", () => {
   const zan = C.npcs.get("zhanzhao").name;
+  C.locales.get("en").dict = LOCALE_EN.dict; // the client fetches it when chosen
   setLocale("en");
   try {
     assert.equal(C.npcs.get("zhanzhao").name, "Zhan Zhao");
@@ -54,4 +57,13 @@ test("English (owner 2026-12-17: 「可以做英文版」): the dictionary cover
     assert.equal(g.apply({ type: "learn", player: "p", target: "王教頭", skill: "unarmed", times: 1 }).ok, true, "Chinese name in an English copy");
   } finally { setLocale("zh-Hant"); }
   assert.equal(C.npcs.get("zhanzhao").name, zan, "switching back restores the records");
+});
+
+test("the public world's box is the feedback box, and says so; saves keep the flag", () => {
+  const g = new Game("pub", 6);
+  assert.equal(boxName(g), "留言箱");
+  g.public = true;
+  assert.equal(boxName(g), "意見箱");
+  const back = Game.load(JSON.parse(JSON.stringify(g.save())));
+  assert.equal(back.public, true);
 });

@@ -28,8 +28,8 @@ if (existsSync(idsFile) && existsSync(done)) {
       if (src === undefined) { problems.push(`${f}: no text ${m[1]}`); continue; }
       const out = unesc(m[2]);
       if (slots(src) !== slots(out)) problems.push(`${f} ${m[1]}: slots differ`);
-      if (!dict.has(src)) added++;
-      dict.set(src, out);
+      // the .tsv wins: a line fixed there by hand (a capital, a better word) is not undone by its old chunk
+      if (!dict.has(src)) { added++; dict.set(src, out); }
     }
   }
 }

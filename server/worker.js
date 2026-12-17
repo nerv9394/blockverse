@@ -12,14 +12,21 @@ const HOST = "room-server";
 const SAVE_EVERY = 150;
 
 const CODE = /^[a-z0-9]{6}$/;
+/** The public world (owner 2026-12-18): no password, made on its first visit, at most PUBLIC_CAP people in at once.
+ *  Its world keeps the generation it was made with, so later updates never redraw its map. */
+const PUBLIC = "public";
+const PUBLIC_CAP = 50;
+const PUBLIC_SEED = "fangcun";
 
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    // the public world's 意見箱, read-only, for the developer to check (bug reports and ideas)
+    if (url.pathname === "/feedback") return env.ROOMS.get(env.ROOMS.idFromName(PUBLIC)).fetch(req);
     const m = url.pathname.match(/^\/room\/([a-z0-9]+)$/);
     if (!m) return new Response("Blockverse room server", { headers: { "content-type": "text/plain; charset=utf-8" } });
     if (!CODE.test(m[1])) return new Response("bad room code", { status: 400 });
-    if (req.headers.get("Upgrade") !== "websocket") return new Response("websocket only", { status: 426 });
+    if (req.headers && req.headers.get("Upgrade") !== "websocket") return new Response("websocket only", { status: 426 });
     return env.ROOMS.get(env.ROOMS.idFromName(m[1])).fetch(req);
   },
 };
@@ -59,6 +66,11 @@ export class Room {
   async open(url) {
     if (this.hs) return true;
     let meta = await this.state.storage.get("meta");
+    const isPublic = url.pathname === "/feedback" || url.pathname === `/room/${PUBLIC}`;
+    if (!meta && isPublic) {
+      meta = { pass: "", seed: PUBLIC_SEED, gen: CURRENT_GEN, created: Date.now(), public: true };
+      await this.state.storage.put("meta", meta);
+    }
     if (!meta) {
       const pass = (url.searchParams.get("pass") ?? "").slice(0, 20);
       if (url.searchParams.get("create") !== "1" || !pass) return false;
@@ -68,6 +80,8 @@ export class Room {
     }
     const save = await this.state.storage.get("save");
     this.game = save ? Game.load(save) : new Game(meta.seed, meta.gen);
+    this.public = !!meta.public;
+    this.game.public = this.public;
     const host = this.game.players.get(HOST) ?? this.game.addPlayer(HOST, "江湖");
     host.x = 1_000_000; host.y = 1_000_000; // out of everyone's way
     // anyone still marked as here from before is away until they come back
@@ -81,14 +95,30 @@ export class Room {
   async fetch(req) {
     const url = new URL(req.url);
     if (!(await this.open(url))) return new Response("no such room", { status: 404 });
+    if (url.pathname === "/feedback") return this.feedback();
+    if (req.headers && req.headers.get("Upgrade") !== "websocket") return new Response("websocket only", { status: 426 });
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
     server.accept();
     const link = wsLink(server);
+    if (this.public && this.hs.guests() >= PUBLIC_CAP) {
+      link.send({ t: "denied", reason: `公開世界人滿了（上限 ${PUBLIC_CAP} 人），請稍後再來。` });
+      setTimeout(() => link.close(), 300);
+      return new Response(null, { status: 101, webSocket: client });
+    }
     link.onClose(() => {}); // HostSession.accept sets the real handler
     this.hs.accept(link);
     this.startBeats();
     return new Response(null, { status: 101, webSocket: client });
+  }
+
+  /** Every note in the 意見箱 as plain text, oldest first (no names of who is online, nothing else of the world). */
+  feedback() {
+    const notes = this.game.board.map((n) => `#${n.id}\t${n.author}\t${n.title}\t${n.text}`);
+    const head = `方寸江湖 公開世界 意見箱：${notes.length} 張（遊戲時間 ${this.game.time}）`;
+    return new Response([head, ...notes].join("\n") + "\n", {
+      headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "access-control-allow-origin": "*" },
+    });
   }
 
   startBeats() {

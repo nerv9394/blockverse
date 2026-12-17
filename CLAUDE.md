@@ -552,6 +552,30 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   name works in an English copy and the other way; a value that is already a record id (sell iron) is left alone
   (`isRecordId`). Directions joined in code are looked up as one word (西北 → north-west); `html[lang]` lets CSS follow.
 
+## 公開世界 and the 意見箱 (owner 2026-12-18)
+- One public world on the room server, code `public`, no password (`PUBLIC_*` in server/worker.js): made by itself on the
+  first visit, seed `fangcun`, its `gen` fixed when made (the map is never updated), at most `PUBLIC_CAP` 50 people (the
+  51st is `denied`). Mainly for talking: ☰ → 多人房間 → 公開世界（聊天・意見箱）runs `online public`; joining shows what it is.
+  `Game.public` (saved as `public: true`) marks it.
+- The box on 青石鎮廣場's banyan (`RoomText.board`) is the 意見箱 in the public world, the only place for bug reports and
+  ideas (`boxName` / `boxNote` in rules/society.ts; notes up to 300 characters, `PUBLIC_BOARD_MAX` 500 kept); in every other
+  world it is a 留言箱 and says to use the public one. The room card shows the line under the description.
+- Claude reads it at https://blockverse.fangcunjianghu.workers.dev/feedback (plain text, one note a line: #id, author,
+  title, text) on a schedule, fixes what is clear, and answers in src/shared/data/feedback.ts (`FEEDBACK_REPLIES` by note
+  number: status 已收到 / 修好了 / 會做 / 考慮中 / 不打算做 / 問清楚, date, text). In the public world `read <n>` shows the replies under
+  the note and the list marks each note with its latest status, like comments on an issue.
+
+## Loading
+- The English dictionary (~1 MB) is not in the start-up modules: `LOCALE_MODULES` in main.ts imports
+  data/locale_en.js only when English is chosen (at boot from `blockverse.lang`, or by ☰ 語言), filling `C.locales`'
+  empty `dict`. The choice is kept per browser. A language switch redraws the room card and the status bar.
+- The boot watchdog (scripts/copy-public.mjs) says 載入中 after 8 s and only calls it a failure on an error or after
+  ~40 s (a phone back after a long break has no cache and a slow line), clearing itself once `__booted` is set.
+- English UI (owner 2026-12-18): CSS under `html[lang="en"]` lets labels wrap, drops the wide letter-spacing and
+  capitalises the first letter of labels and lines (not help boxes, where commands are shown as typed); NPC, place and
+  quest names are Title Case in en.tsv; the status bars use short labels (`精（量表）` → E, V, S, F / Q). merge.mjs keeps
+  what en.tsv says over the old chunks, so hand fixes in the .tsv stay.
+
 ## Commands
 - `npm install` then `npm test` (tsc into `dist/`, then `node --test test/*.test.mjs`).
 - No bundler: imports use `.js` extensions so tsc output runs directly in the browser.

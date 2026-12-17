@@ -9,6 +9,18 @@ import { t as tr } from "../i18n.js";
 export const CLAN_COST = 5_000;
 /** Most notes kept on a board. */
 export const BOARD_MAX = 30;
+/** Most notes kept in the public world's 意見箱 (owner 2026-12-18: bug reports and ideas, read by the developer). */
+export const PUBLIC_BOARD_MAX = 500;
+
+/** What the box under the banyan is in this world: the 意見箱 in the public world, a 留言箱 everywhere else. */
+export function boxName(g: { public: boolean }): string { return g.public ? "意見箱" : "留言箱"; }
+
+/** The line on the box itself, saying plainly what it is for. */
+export function boxNote(g: { public: boolean }): string {
+  return g.public
+    ? "樹上掛著【意見箱】：只有這個箱子是給大家報 bug、說哪裡要修、提改善意見的，開發者會來看。（read 看，post <標題> <內容> 投進去）"
+    : "樹上掛著【留言箱】：給這個世界裡的人留言用的。報 bug、提改善意見，請到公開世界的意見箱（☰ →「公開世界」）。（read 看，post <標題> <內容> 留言）";
+}
 
 const clean = (t: string, max = SAY_MAX) => oneLine(t, max);
 
@@ -16,15 +28,15 @@ export function societyRules(g: Game, p: Player, a: Action): Result | undefined 
   const m = p.martial!;
   switch (a.type) {
     case "post": {
-      if (!g.world.placeAt(p.x, p.y)?.text?.board) return { ok: false, message: tr("這裡沒有告示板。") };
-      const title = clean(a.title, 20), text = clean(a.text);
+      if (!g.world.placeAt(p.x, p.y)?.text?.board) return { ok: false, message: tr("這裡沒有留言箱。") };
+      const title = clean(a.title, 20), text = clean(a.text, g.public ? 300 : SAY_MAX);
       if (!title || !text) return { ok: false, message: tr("用法：post <標題> <內容>") };
       const id = (g.board[g.board.length - 1]?.id ?? 0) + 1;
       g.board.push({ id, author: p.name, title, text, time: g.time });
-      while (g.board.length > BOARD_MAX) g.board.shift();
-      g.room(p, tr("{0}在告示板上貼了一張告示。", p.name));
+      while (g.board.length > (g.public ? PUBLIC_BOARD_MAX : BOARD_MAX)) g.board.shift();
+      g.room(p, tr("{0}往{1}裡投了一張字條。", p.name, tr(boxName(g))));
       const notes = p.martial && (p.martial.skills.literate?.lv ?? 0) > 0 ? useArt(p.martial, "shufa", 1, p.character) : [];
-      return { ok: true, message: tr("你貼了第 {0} 號告示：「{1}」。{2}", id, title, notes.length ? `\n${notes.join("\n")}` : "") };
+      return { ok: true, message: tr("你往{0}裡投了第 {1} 號字條：「{2}」。{3}", tr(boxName(g)), id, title, notes.length ? `\n${notes.join("\n")}` : "") };
     }
     case "clan": {
       const mine = p.clan ? g.clans.get(p.clan) : undefined;

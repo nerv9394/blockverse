@@ -6,7 +6,7 @@ import type { PlaceDef, RoadStyle, RoomText } from "../places.js";
 const QINGSHI_ROOMS: Record<string, RoomText> = {
   square: {
     name: "青石鎮廣場",
-    desc: "鎮中心的廣場鋪滿青石板，中間有棵老榕樹，樹下立著一塊告示板。四條大街由這裡通向東南西北四個城門，來往的行人、挑擔的小販絡繹不絕。",
+    desc: "鎮中心的廣場鋪滿青石板，中間有棵老榕樹，樹上掛著一個木箱。四條大街由這裡通向東南西北四個城門，來往的行人、挑擔的小販絡繹不絕。",
   },
   inn: {
     name: "悅來客店",
@@ -63,7 +63,7 @@ const QINGSHI_LEGEND: PlaceDef["legend"] = {
 
 const QINGSHI_ROOMS_6: Record<string, RoomText> = {
   ...QINGSHI_ROOMS,
-  square: { name: QINGSHI_ROOMS.square.name, desc: `${QINGSHI_ROOMS.square.desc}告示板上貼滿各式各樣的告示（read board 看，post 貼）。`, board: true },
+  square: { name: QINGSHI_ROOMS.square.name, desc: QINGSHI_ROOMS.square.desc, board: true },
   herbshop: { name: "回春堂藥舖", desc: "藥舖裡飄著陣陣藥香，整面牆都是一小格一小格的藥櫃，櫃面擺著秤和搗藥的銅臼。" },
   pawnshop: { name: "通濟當舖", desc: "高高的櫃檯後面坐著朝奉，檯面上有個小窗口。身後的架子上擺滿別人當下的衣褲兵器、古玩雜物。" },
 };

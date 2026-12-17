@@ -1,5 +1,7 @@
 // Browser client: a MUD-style text screen. Typed or tapped commands become Actions;
 // everything shown is read from the shared game state.
+import { boxName, boxNote } from "../shared/rules/society.js";
+import { FEEDBACK_REPLIES } from "../shared/data/feedback.js";
 import { ATTRS, TRAIT_MAX, traitNames, checkDesc, checkName, describeCharacter, rollAttributes, type GenderId } from "../shared/character.js";
 import { helpTopic, parse, parseNumber, teachWord, verbOf, type Guess } from "../shared/commands.js";
 import { HELP_TOPICS } from "../shared/data/help.js";
@@ -353,8 +355,10 @@ function updateStatus(): void {
   setBar("barNeili", m.neili, m.maxNeili, m.maxNeili * 2);
   $("barNeili").className = "";
   // a 修士's 內力 is 真元
-  const ne = document.querySelector(".stat.neili em");
-  if (ne) ne.textContent = m.cultivator ? tr("元") : tr("內");
+  // the bars' one-character labels: a language may give a short form (「精（量表）」 → E), else the word itself
+  const short = (w: string) => { const k = `${w}（量表）`, t = tr(k); return t === k ? tr(w) : t; };
+  const labels = document.querySelectorAll<HTMLElement>(".stat em");
+  ["精", "氣", "神", m.cultivator ? "元" : "內"].forEach((w, i) => { if (labels[i]) labels[i].textContent = short(w); });
 }
 
 const me = () => game.players.get(ME)!;
@@ -514,6 +518,8 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   // the words, clamped to a few lines until tapped; the sky shows in the band and the ways round in the exits, so the panel
   // stays short and is never cut mid-line over the history (owner 2026-12-17: 「太多 overlap」)
   if (v.desc) { const d = out(v.desc, "desc"); d.onclick = () => { d.classList.toggle("open"); sceneMore(); }; }
+  // the box under the banyan says what it is for (owner 2026-12-18): the 意見箱 in the public world, a 留言箱 elsewhere
+  if (game.world.placeAt(p.x, p.y)?.text?.board) { const b = out(tr(boxNote(game)), "sys boxnote"); b.onclick = () => run("read"); }
   const sky = game.world.isTown(p.x, p.y) || !v.scene ? [skyLine(game.time), weatherLine(game.world.seed, game.time)].filter(Boolean).join("") : "";
   if (sky) out(sky, "sys sky");
   if (v.around) out(v.around, "sys around");
@@ -669,14 +675,18 @@ function identify(id: string): void {
 }
 
 function boardView(id?: number): void {
-  if (!game.world.placeAt(me().x, me().y)?.text?.board) { out(tr("這裡沒有告示板。"), "err"); return; }
-  if (!game.board.length) { out(tr("告示板上什麼都沒有。打 post <標題> <內容> 貼一張。"), "sys"); return; }
+  if (!game.world.placeAt(me().x, me().y)?.text?.board) { out(tr("這裡沒有留言箱。"), "err"); return; }
+  if (!game.board.length) { out(tr("{0}裡還是空的。打 post <標題> <內容> 投一張字條進去。", tr(boxName(game))), "sys"); return; }
   if (id !== undefined) {
     const n = game.board.find((x) => x.id === id);
-    out(n ? tr("【第 {0} 號】{1}　（{2}，{3}）\n{4}", n.id, n.title, n.author, formatClock(n.time), n.text) : tr("沒有這張告示。"), n ? "box" : "err");
+    if (!n) { out(tr("沒有這張字條。"), "err"); return; }
+    // in the public world the developer's answers follow the note, like comments under an issue
+    const answers = (game.public ? FEEDBACK_REPLIES[n.id] ?? [] : []).map((r) => tr("  ↳ 開發者〔{0}〕{1}：{2}", tr(r.status), r.date, r.text));
+    out([tr("【第 {0} 號】{1}　（{2}，{3}）\n{4}", n.id, n.title, n.author, formatClock(n.time), n.text), ...answers].join("\n"), "box");
     return;
   }
-  out(tr("告示板：\n{0}\n（read <號碼> 看內容）", game.board.slice(-15).map((n) => `  ${String(n.id).padStart(3)}. ${n.title}（${n.author}）`).join("\n")), "box");
+  const mark = (id: number) => { const r = game.public ? FEEDBACK_REPLIES[id] : undefined; return r?.length ? tr("〔{0}〕", tr(r[r.length - 1].status)) : ""; };
+  out(tr("{0}：\n{1}\n（read <號碼> 看內容）", tr(boxName(game)), game.board.slice(-15).map((n) => `  ${String(n.id).padStart(3)}. ${mark(n.id)}${n.title}（${n.author}）`).join("\n")), "box");
 }
 
 function fingerView(name: string): void {
@@ -2294,7 +2304,8 @@ function translatePage(): void {
       return;
     }
     if (n instanceof Element) {
-      if (n.id === "log" || n.id === "chat" || n.id === "chips" || n.id === "minimap") return; // game output
+      if (n.id === "log" || n.id === "chat" || n.id === "chips" || n.id === "minimap" || n.id === "scene") return; // game output
+      if (n.tagName === "EM" && n.parentElement?.classList.contains("stat")) return; // the bars' labels: updateStatus
       const saved = pageAttr.get(n) ?? {};
       for (const at of ["placeholder", "aria-label", "title"]) {
         const orig = saved[at] ?? n.getAttribute(at);
@@ -2308,17 +2319,30 @@ function translatePage(): void {
   document.documentElement.lang = locale();
   $("langBtn").textContent = C.locales.get(locale())?.name ?? locale();
 }
-function cycleLang(): void {
+/** Languages whose dictionary is a module of its own, fetched the first time it is chosen. */
+const LOCALE_MODULES: Record<string, () => Promise<Record<string, string> | undefined>> = {
+  en: () => import("../shared/data/locale_en.js").then((m) => m.LOCALE_EN.dict),
+};
+async function loadLocale(id: string): Promise<void> {
+  const def = C.locales.get(id), get = LOCALE_MODULES[id];
+  if (!def || !get || (def.dict && Object.keys(def.dict).length)) return;
+  try { def.dict = (await get()) ?? {}; } catch { /* offline: the language stays as far as it is */ }
+}
+async function cycleLang(): Promise<void> {
   const ids = C.locales.ids();
   const next = ids[(ids.indexOf(locale()) + 1) % ids.length];
+  await loadLocale(next);
   setLocale(next);
   try { localStorage.setItem("blockverse.lang", next); } catch { /* ignore */ }
   translatePage();
   layoutNav();
-  if (game?.players.get(ME)?.character) { showMain(); }
+  // what is on screen now follows the new language; the history keeps the words it was written in
+  if (game?.players.get(ME)?.character) { showMain(); showRoom(true); updateStatus(); }
   if (ids.length < 2) out(tr("現在只有繁體中文。之後加入其他語言，就可以在這裡切換。"), "sys");
 }
-try { setLocale(localStorage.getItem("blockverse.lang") ?? ""); } catch { setLocale(""); }
+{ let lang = ""; try { lang = localStorage.getItem("blockverse.lang") ?? ""; } catch { /* ignore */ }
+  if (lang && lang !== locale()) await loadLocale(lang);
+  setLocale(lang); }
 
 // the joystick beside the map: "right", "left" or "off" (☰ settings)
 type StickSide = "right" | "left" | "off";
@@ -2542,14 +2566,16 @@ function roomRows(): void {
   const row = (...els: HTMLElement[]) => { const r = document.createElement("div"); r.className = "row"; r.append(...els); list.append(r); };
   if (mode !== "local") {
     const info = document.createElement("p"); info.className = "hint";
-    info.textContent = tr("你在房間 {0}（密碼 {1}）{2}", roomCode, roomPass, online ? tr("，開在伺服器上") : mode === "host" ? tr("，開在你的手機上") : "");
+    info.textContent = game.public ? tr("你在公開世界（不用密碼，最多 {0} 人）。", 50) : tr("你在房間 {0}（密碼 {1}）{2}", roomCode, roomPass, online ? tr("，開在伺服器上") : mode === "host" ? tr("，開在你的手機上") : "");
     list.append(info);
     row(button(tr("誰在"), "", () => run("who")), button(tr("離開房間"), "back", () => run("leave")));
     return;
   }
   const server = !!roomServer();
   // the two everyday ways side by side, the rarer ones smaller under them, then rooms you have been in
-  row(...(server ? [button(tr("開房間"), "primary grow", () => run("online new"))] : []), button(tr("加入房間…"), "primary grow", () => openJoin("join")));
+  // the public world first (owner 2026-12-18): no password, for chatting and the 意見箱
+  if (server) row(button(tr("公開世界（聊天・意見箱）"), "primary grow", () => run("online public")));
+  row(...(server ? [button(tr("開房間"), "grow", () => run("online new"))] : []), button(tr("加入房間…"), "grow", () => openJoin("join")));
   if (server) {
     const r = document.createElement("div"); r.className = "row minor";
     r.append(button(tr("自訂密碼開房…"), "ghost", () => openJoin("online")), button(tr("用手機開房（不經伺服器）"), "ghost", () => run("host")));
@@ -2770,7 +2796,9 @@ function guestReady(): void {
   seen = null;
   loadChat();
   rejoin = null;
-  out(tr("══ 已加入房 {0} ══　世界「{1}」", roomCode, game.world.seedText), "title");
+  out(game.public ? tr("══ 公開世界 ══") : tr("══ 已加入房 {0} ══　世界「{1}」", roomCode, game.world.seedText), "title");
+  // the public world is for talking (owner 2026-12-18): say what it is, and where bug reports and ideas go
+  if (game.public) out(tr("這裡是公開世界，主要給大家聊天交朋友（同時最多 {0} 人）。按上面的「聊天」就能跟大家說話。\n青石鎮廣場中間的老榕樹上掛著意見箱：只有那個箱子是收 bug、修正和改善意見的，開發者會定期來看、在字條下面回覆。其他世界的同一個箱子只是留言箱。", 50), "sys");
   // the top bar and map are the room's now, not your own world's (owner 2026-12-15: the old character showed while making a new one)
   updateStatus();
   drawMap();

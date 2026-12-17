@@ -343,6 +343,8 @@ export interface SaveData {
   regrow?: [string, number][];
   stock?: [string, Record<string, number>][];
   board?: BoardNote[];
+  /** The public world on the room server (owner 2026-12-18): its box under the banyan takes bug reports and ideas. */
+  public?: boolean;
   clans?: Clan[];
 }
 
@@ -377,6 +379,8 @@ export class Game {
   readonly stock = new Map<string, Record<string, number>>();
   /** The notice board (newest last). */
   readonly board: BoardNote[] = [];
+  /** The public world (owner 2026-12-18): the box under the banyan is the 意見箱; elsewhere it is a 留言箱. */
+  public = false;
   /** Clans players made, by name. */
   readonly clans = new Map<string, Clan>();
   /** Searched tiles: tile key -> game time before which nothing more is found there. */
@@ -1808,6 +1812,7 @@ export class Game {
       regrow: [...this.regrow.entries()],
       stock: [...this.stock.entries()].map(([k, v]) => [k, { ...v }]),
       board: this.board.map((n) => ({ ...n })),
+      ...(this.public ? { public: true } : {}),
       clans: [...this.clans.values()].map((c) => structuredClone(c)),
       npcs: [...this.npcs.values()].map((n) => structuredClone(n)),
     };
@@ -1828,6 +1833,7 @@ export class Game {
     for (const [k, t] of data.regrow ?? []) g.regrow.set(k, t);
     for (const [k, v] of data.stock ?? []) g.stock.set(k, { ...v });
     for (const n of data.board ?? []) g.board.push({ ...n });
+    g.public = !!data.public;
     for (const c of data.clans ?? []) g.clans.set(c.name, structuredClone(c));
     for (const n of data.npcs ?? []) {
       const def = C.npcs.get(n.id);

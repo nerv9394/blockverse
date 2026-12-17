@@ -41,8 +41,9 @@ export function clockAt(time: number): Clock {
 
 export function formatClock(time: number): string {
   const c = clockAt(time);
-  const ke = c.ke === 0 ? tr("初") : c.ke === 4 ? tr("正") : tr("{0}刻", tr(KE[c.ke]));
-  return tr("第{0}日 {1}時{2}", c.day, C.shichen.list()[c.shichen]?.name ?? "", ke);
+  // 初 / 正 as clock words of their own (「時初」「時正」), so a language can say them apart from the plain words
+  const ke = c.ke === 0 ? tr("時初") : c.ke === 4 ? tr("時正") : tr("時{0}刻", tr(KE[c.ke]));
+  return tr("第{0}日 {1}{2}", c.day, C.shichen.list()[c.shichen]?.name ?? "", ke);
 }
 
 /** The announcement when the 時辰 at this time begins, if any. */

@@ -118,6 +118,41 @@ lands = {
     f'<path {LK} stroke-width="3" d="M70 250 Q74 210 64 186"/>' +
     f'<g {LK} stroke-width="1.2" opacity=".85"><path d="M64 188 Q40 196 36 232"/><path d="M66 190 Q50 206 50 240"/><path d="M66 188 Q86 200 92 236"/><path d="M64 188 Q100 196 106 226"/></g>' +
     f'<g {LK} stroke-width="1.2" opacity=".8"><path d="M300 120 q5 -4 10 0 q5 -4 10 0"/><path d="M326 110 q4 -3 8 0 q4 -3 8 0"/></g>'),
+  # woods: rows of pines and broadleaf trees in mist, a path between them
+  "forest": land(FAR + MIST.format(y=150) +
+    ''.join(f'<path fill="url(#m)" opacity=".7" d="M{x} {200} l-14 0 l14 -{h} l14 {h}Z"/>' for x, h in ((30, 60), (70, 76), (110, 54), (290, 66), (330, 80), (372, 58))) +
+    MIST.format(y=196) +
+    ''.join(f'<g><rect x="{x-2}" y="{y}" width="4" height="{260-y}" fill="url(#n)"/><path fill="url(#n)" d="M{x} {y-60} l-20 34 h10 l-16 26 h52 l-16 -26 h10Z"/></g>' for x, y in ((24, 210), (92, 222), (318, 216), (384, 206))) +
+    ''.join(f'<g><rect x="{x-3}" y="{y}" width="6" height="{260-y}" fill="url(#n)"/><ellipse cx="{x}" cy="{y-14}" rx="26" ry="20" fill="url(#n)"/><ellipse cx="{x-14}" cy="{y-4}" rx="16" ry="12" fill="url(#n)"/></g>' for x, y in ((150, 236), (254, 230))) +
+    '<path fill="url(#m)" opacity=".7" d="M176 260 Q192 230 198 204 L206 204 Q214 232 232 260Z"/>' +
+    f'<g {LK} stroke-width="1.2" opacity=".8"><path d="M190 120 q5 -4 10 0 q5 -4 10 0"/></g>'),
+  # the town square: the old banyan with its notice board, a well, the town around
+  "square": land(FAR + MIST.format(y=150) +
+    roof(-10, 196, 90, 9) + roof(316, 196, 100, 9) +
+    '<rect x="196" y="160" width="10" height="80" fill="url(#n)"/>' +
+    ''.join(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="url(#n)" opacity="{o}"/>' for cx, cy, rx, ry, o in ((200, 150, 70, 34, .9), (160, 168, 40, 20, .8), (244, 166, 44, 20, .8), (200, 126, 48, 24, .8))) +
+    f'<g {LK} stroke-width="1.2" opacity=".8"><path d="M172 176 v40 M182 180 v36 M222 178 v40 M232 176 v34"/></g>' +
+    '<rect x="252" y="206" width="40" height="26" fill="url(#n)" opacity=".85"/><rect x="258" y="232" width="4" height="18" fill="url(#n)"/><rect x="282" y="232" width="4" height="18" fill="url(#n)"/>' +
+    f'<g stroke="#1a140e" stroke-width="1.4" opacity=".6"><path d="M258 214 h28 M258 220 h22 M258 226 h26"/></g>' +
+    '<path fill="url(#n)" d="M96 236 h30 v14 h-30Z"/><path fill="url(#n)" opacity=".8" d="M92 236 h38 l-4 -6 h-30Z"/>' +
+    '<rect x="0" y="250" width="400" height="10" fill="url(#n)" opacity=".7"/>'),
+  # a town street: houses on both sides running away to a gate tower, shop flags
+  "street": land(FAR + MIST.format(y=150) +
+    '<path fill="url(#n)" opacity=".7" d="M186 168 h28 v14 h-28Z M180 168 q20 -14 40 0Z"/>' +
+    ''.join(roof(x, y, w, h) for x, y, w, h in ((0, 214, 70, 10), (52, 196, 56, 8), (100, 184, 40, 7), (138, 176, 30, 6))) +
+    ''.join(roof(x, y, w, h) for x, y, w, h in ((330, 214, 70, 10), (292, 196, 56, 8), (260, 184, 40, 7), (232, 176, 30, 6))) +
+    '<path fill="url(#m)" opacity=".7" d="M150 260 L186 184 L214 184 L250 260Z"/>' +
+    ''.join(f'<path fill="url(#n)" d="M{x} {y} h10 v26 l-5 -4 l-5 4Z" opacity=".9"/>' for x, y in ((64, 220), (120, 196), (276, 196), (330, 222))) +
+    ''.join(f'<ellipse cx="{x}" cy="{y}" rx="5" ry="7" fill="#e0703a" opacity=".85"/>' for x, y in ((90, 226), (160, 196), (240, 196), (312, 226)))),
+  # the city gate: a stretch of wall with battlements and a gate tower over the arch
+  "gate": land(FAR + MIST.format(y=150) +
+    '<rect x="0" y="178" width="400" height="82" fill="url(#n)" opacity=".85"/>' +
+    ''.join(f'<rect x="{x}" y="170" width="12" height="10" fill="url(#n)"/>' for x in range(2, 400, 22)) +
+    '<rect x="140" y="134" width="120" height="36" fill="url(#n)"/>' +
+    '<path fill="url(#n)" d="M124 136 Q200 108 276 136 Q200 126 124 136Z"/><path fill="url(#n)" d="M150 112 Q200 92 250 112 Q200 104 150 112Z"/><rect x="164" y="112" width="72" height="22" fill="url(#n)" opacity=".85"/>' +
+    '<path fill="#150f0a" opacity=".75" d="M172 260 V214 Q200 186 228 214 V260Z"/>' +
+    f'<g stroke="#150f0a" stroke-width="1.2" opacity=".35"><path d="M0 200 h400 M0 222 h400 M0 244 h400"/></g>' +
+    f'<g {LK} stroke-width="1.6"><path d="M150 134 V96 M250 134 V96"/></g><path fill="#c8432b" opacity=".85" d="M150 96 h16 l-4 6 l4 6 h-16Z M250 96 h16 l-4 6 l4 6 h-16Z"/>'),
 }
 
 # --- small seals beside a room's name: white brush lines on cinnabar, one per kind of ground
@@ -133,6 +168,10 @@ seals = {
     "field": seal('<path d="M10 17 v-7"/><path d="M10 10 Q5 9 4 4 Q9 5 10 10 Q11 5 16 4 Q15 9 10 10"/><path d="M3 17 h14" opacity=".6"/>'),
     "cave": seal('<path d="M2 17 Q2 4 10 4 Q18 4 18 17"/><path d="M6.5 17 Q6.5 10 10 10 Q13.5 10 13.5 17"/>'),
     "shop": seal('<path d="M10 2.5 v2"/><path d="M6 6 Q10 4 14 6 Q15.5 10 14 14 Q10 16 6 14 Q4.5 10 6 6Z"/><path d="M10 16 v2"/><path d="M7.5 9.5 h5" opacity=".7"/>'),
+    "forest": seal('<path d="M6 17 v-4 M6 13 L3 13 L6 7 L9 13Z"/><path d="M14 17 v-5"/><circle cx="14" cy="9" r="3.5"/>'),
+    "square": seal('<path d="M10 17 v-7"/><circle cx="10" cy="7" r="4"/><path d="M3 17 h14"/><path d="M14.5 11 h3 v4 h-3Z" opacity=".8"/>'),
+    "street": seal('<path d="M8 18 L9.5 4 M12 18 L10.5 4"/><path d="M2 8 h4 v8 M18 8 h-4 v8"/>'),
+    "gate": seal('<path d="M2 17 V9 h16 V17"/><path d="M8 17 V13 Q10 11 12 13 V17"/><path d="M5 9 Q10 4 15 9"/>'),
     "road": seal('<path d="M6 18 Q9 12 8 8 Q7 4 10 2"/><path d="M14 18 Q11 12 12 8 Q13 4 10 2" opacity=".55"/>'),
 }
 

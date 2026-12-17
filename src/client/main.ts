@@ -339,15 +339,33 @@ function markSeen(): void {
   try { localStorage.setItem(seenKey(), JSON.stringify([...s])); } catch { /* ignore */ }
 }
 /** Which little seal (art.css) stands beside a room's name, by the ground it is on. */
-function artKind(tile: string): string {
-  if (["water", "pier", "sand"].includes(tile)) return "water";
-  if (["stone", "ore", "lingkuang"].includes(tile)) return "mountain";
+/** Which picture a spot gets (art.css `data-kind`), by its own ground and, in the wild, by what stands around it
+ *  (owner 2026-12-17: 「城的唔同地方同野外唔應該唔同背景？also 山、森」): you never stand on a tree or a rock, so the woods and the
+ *  mountains are told by the squares nearby; in a town the square, its streets, its gate and its houses each have their own. */
+function artKind(x: number, y: number): string {
+  const w = game.world;
+  const tile = w.get(x, y);
+  if (["water", "pier"].includes(tile)) return "water";
   if (tile === "cave") return "cave";
   if (tile === "temple") return "temple";
-  if (["hall", "gate", "citywall", "wuguan"].includes(tile)) return "hall";
+  if (["hall", "wuguan", "zhen"].includes(tile)) return "hall";
+  if (["gate", "citywall"].includes(tile)) return "gate";
   if (["inn", "bank", "store", "smithy", "teahouse", "herbshop", "pawnshop"].includes(tile)) return "shop";
-  if (["house", "hut", "floor", "planks", "brick", "door", "door_open", "square"].includes(tile)) return "town";
-  if (["road", "lane"].includes(tile)) return "road";
+  if (tile === "square") return "square";
+  const settled = w.isTown(x, y) || !!w.placeAt(x, y)?.place;
+  if (["road", "lane"].includes(tile)) return settled ? "street" : "road";
+  if (["house", "hut", "floor", "planks", "brick", "door", "door_open", "fence", "glass"].includes(tile)) return "town";
+  if (settled) return "town";
+  let trees = 0, rocks = 0, wet = 0;
+  for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+    const t = w.get(x + dx, y + dy);
+    if (t === "tree") trees++;
+    else if (["stone", "ore", "lingkuang"].includes(t)) rocks++;
+    else if (t === "water") wet++;
+  }
+  if (rocks >= 4 && rocks >= trees) return "mountain";
+  if (trees >= 5) return "forest";
+  if (wet >= 6 || tile === "sand") return "water";
   return "field";
 }
 /** While walking by itself, each room passed is only named, on one line: 小巷 → 小巷 → 武館. */
@@ -368,7 +386,7 @@ function showRoom(): void {
   // the history only keeps a slim marker of where you went
   const card = document.createElement("div");
   card.className = "scene";
-  card.dataset.kind = artKind(game.world.get(p.x, p.y)); // which landscape the band shows (art.css, owner 2026-12-17)
+  card.dataset.kind = artKind(p.x, p.y); // which landscape the band shows (art.css, owner 2026-12-17)
   // the picture of the place (landscape, sun or moon, weather) sits in a band behind the room's name only, never behind words to read
   const band = document.createElement("div");
   band.className = "band";
@@ -397,7 +415,7 @@ function showRoom(): void {
   updateStatus();
 }
 function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
-  out(`【${v.title}】`, "title").dataset.kind = artKind(game.world.get(p.x, p.y));
+  out(`【${v.title}】`, "title").dataset.kind = artKind(p.x, p.y);
   // the words, clamped to a few lines until tapped; the sky shows in the band and the ways round in the exits, so the panel
   // stays short and is never cut mid-line over the history (owner 2026-12-17: 「太多 overlap」)
   if (v.desc) { const d = out(v.desc, "desc"); d.onclick = () => { d.classList.toggle("open"); sceneMore(); }; }
@@ -2800,7 +2818,7 @@ function squareMenu(dx: number, dy: number): void {
   const list: Chip[] = [];
   if (canStep(p, tile)) list.push({ label: tr("走過去"), onTap: () => { walkTo(x, y); showMain(); } });
   if (near && dir && !game.world.isTown(x, y) && (def?.hardness ?? 0) > 0) list.push({ label: tr("挖這格"), onTap: () => { run(`dig ${dir}`); squareMenu(dx, dy); } });
-  list.push({ label: tr("看那邊"), onTap: () => { out(`【${room.title}】`, "title").dataset.kind = artKind(tile); if (room.desc) out(room.desc); const folk = game.npcsAt(x, y).map((n) => n.def.name); if (folk.length) out(tr("那裡有：{0}", folk.join("、")), "sys"); showMain(); } });
+  list.push({ label: tr("看那邊"), onTap: () => { out(`【${room.title}】`, "title").dataset.kind = artKind(x, y); if (room.desc) out(room.desc); const folk = game.npcsAt(x, y).map((n) => n.def.name); if (folk.length) out(tr("那裡有：{0}", folk.join("、")), "sys"); showMain(); } });
   tapLabel = ""; tapCls = "";
   menuTitle = room.title || def?.name || "";
   setChips(list);

@@ -485,3 +485,13 @@ body[data-weather="fog"] .scenebox .band .wx { background: linear-gradient(180de
 .scenebox .scene > .exits { font-size: 14px; }
 /* the history's first line fades in under the panel instead of being cut against it */
 .views > .log { -webkit-mask-image: linear-gradient(transparent 0, #000 22px); mask-image: linear-gradient(transparent 0, #000 22px); }
+/* many people: one line at the card's foot turning through their names; ▾ opens them all */
+.scenebox .scene > .folkline { order: 5; margin-top: 6px; padding-top: 5px; border-top: 1px dashed rgba(120, 194, 160, .25); color: #8fb8a6; font-size: 14px; white-space: nowrap; overflow: hidden; }
+.scenebox .scene > .folk.all { order: 5; }
+.scenebox .scene > .folkline[hidden], .scenebox .scene > .folk[hidden] { display: none; }
+.scenebox .folkline .tapword { color: #aee6d0; border-color: rgba(120, 194, 160, .35); background: rgba(120, 194, 160, .1); vertical-align: 0; }
+.scenebox .folkline .ticker { min-width: 6em; text-align: center; }
+.scenebox .folkline .ticker.turn { animation: turn .45s ease-out both; }
+@keyframes turn { from { opacity: 0; transform: translateY(8px); } }
+.scenebox .folkline .open { padding: 0 8px; color: var(--gold-hi); border-color: rgba(226, 182, 92, .3); background: rgba(226, 182, 92, .07); }
+.scenebox .scene > .folk { order: 5; margin-top: 6px; }

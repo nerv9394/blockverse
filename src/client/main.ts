@@ -63,6 +63,7 @@ function guestUid(): string {
 // ---------- output ----------
 
 const sceneEl = $("scene");
+let tickerTimer = 0;
 /** The panel fades at its foot while more of the room lies below (scroll it to read on). */
 function sceneMore(): void { requestAnimationFrame(() => sceneEl.classList.toggle("more", sceneEl.scrollHeight - sceneEl.scrollTop - sceneEl.clientHeight > 4)); }
 sceneEl.addEventListener("scroll", sceneMore, { passive: true });
@@ -315,8 +316,31 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
     const name = C.items.get(id)?.name ?? id;
     return { text: `${name}${n > 1 ? ` × ${n}` : ""}`, onTap: () => run(`get ${name}`) };
   }), "sys ground");
+  // people: two at most as pills; more, one line at the card's foot that turns through their names (tap a name to meet them,
+  // tap ▾ to open them all) (owner 2026-12-17: 「人物一多就不好看，壓下面像 promote 一行跳，要睇再打開」)
   const folk = game.npcsAt(p.x, p.y);
-  if (folk.length) tapRow("", folk.map((n) => ({ text: npcLabel(n.def), onTap: () => npcChips(n.def) })), "npc pill folk");
+  clearInterval(tickerTimer);
+  if (folk.length && folk.length <= 2) tapRow("", folk.map((n) => ({ text: npcLabel(n.def), onTap: () => npcChips(n.def) })), "npc pill folk");
+  else if (folk.length) {
+    const row = out(tr("此處 {0} 人：", folk.length), "folkline");
+    const name = document.createElement("span");
+    name.className = "tapword ticker";
+    name.setAttribute("role", "button");
+    let i = 0;
+    const show = () => { name.textContent = npcLabel(folk[i % folk.length].def); name.classList.remove("turn"); void name.offsetWidth; name.classList.add("turn"); };
+    show();
+    name.onclick = (e) => { e.stopPropagation(); npcChips(folk[i % folk.length].def); };
+    const more = document.createElement("span");
+    more.className = "tapword open";
+    more.textContent = "▾";
+    more.setAttribute("role", "button");
+    row.append(name, more);
+    const all = tapRow("", folk.map((n) => ({ text: npcLabel(n.def), onTap: () => npcChips(n.def) })), "npc pill folk all");
+    all.hidden = true;
+    more.onclick = (e) => { e.stopPropagation(); all.hidden = !all.hidden; row.hidden = !all.hidden; sceneMore(); };
+    all.onclick = () => { all.hidden = true; row.hidden = false; sceneMore(); };
+    tickerTimer = window.setInterval(() => { if (!name.isConnected) { clearInterval(tickerTimer); return; } i++; show(); }, 2200);
+  }
   for (const other of game.players.values()) {
     if (other.id !== ME && other.x === p.x && other.y === p.y && other.character && !other.gone) out(other.away ? tr("{0}站在這裡，一動也不動。（斷線中）", other.character.name) : tr("{0}站在這裡。", other.character.name), "say");
   }

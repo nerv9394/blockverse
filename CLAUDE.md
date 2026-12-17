@@ -615,8 +615,8 @@ up to 5s; ×1.5 in a fight), at most `LIVE_MAX` 3 (`LIVE_MAX_FIGHT` 6 while figh
 asked for (`.box`, over 120 characters: 狀態, 說明…) stays (`.stay`) until tapped or your next command (`freshLive`); echoes and
 walk markers are not shown as notices; 記錄 = the whole history `#log` (`#allBtn` is no longer shown); 聊天. Lines rewritten in place go through `setLine`
 so both copies follow. Before a character exists (making one) 江湖 shows the history itself. The history
-(`#log`) keeps only a quiet marker of the way walked (`.moved`: — 廣場邊 → 北大街 —), its first line fading in under the panel;
-plain steps are not echoed. It stays at its end unless the player's own finger or wheel scrolled it up (layout changes never
+(`#log`) keeps everything, rooms too (owner: 「記錄可以所有都包入去，連場景」): each room shown is copied in whole as a still card
+(`.scene.past`: no band, nothing tappable, full description, all the people listed); plain steps are not echoed. It stays at its end unless the player's own finger or wheel scrolled it up (layout changes never
 unpin it). Speech (a plain line with 「 near its start, `.speech`) and NPC lines carry a jade bar; notes stay small. 清屏 clears
 the history only.
 Look (owner 2026-12-17: 「UI 十分吸引」, 「圖像功夫」): a lamplit scroll at night. style.css ends with a paint-only theme (same

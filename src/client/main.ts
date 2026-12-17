@@ -344,9 +344,13 @@ function showRoom(): void {
   sceneEl.scrollTop = 0;
   sceneEl.classList.remove("fresh"); void sceneEl.offsetWidth; sceneEl.classList.add("fresh");
   sceneMore();
-  const last = logEl.lastElementChild as HTMLElement | null;
-  if (last?.classList.contains("moved") && last.textContent!.length < 60) setLine(last, last.textContent!.replace(/ —$/, ` → ${v.title} —`));
-  else out(`— ${v.title} —`, "moved");
+  // the history keeps every room too, whole and still (owner 2026-12-17: 「記錄可以所有都包入去，連場景」): a copy with nothing to tap
+  const past = card.cloneNode(true) as HTMLElement;
+  past.classList.add("past");
+  past.querySelector(".band")?.remove();
+  past.querySelectorAll("[role=button], [tabindex]").forEach((e) => { e.removeAttribute("role"); e.removeAttribute("tabindex"); });
+  logEl.append(past);
+  while (logEl.childElementCount > 400) logEl.firstElementChild!.remove();
   toEnd(logEl);
   drawMap();
   updateStatus();

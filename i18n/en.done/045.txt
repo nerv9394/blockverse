@@ -1,0 +1,83 @@
+6644	You've reached the end; there are no more realms to break through.
+6645	Your True Qi isn't deep enough yet ({0} / {1}) to break through to {2}. Meditate more.
+6646	A breakthrough needs full True Qi; meditate to fill it first.
+6647	To break through to {0}, you must take a {1}.
+6648	{0} drives their True Qi against the barrier... suddenly dark clouds roll across the sky and thunder rumbles: the heavenly tribulation has come!
+6649	You storm the barrier of {0}, and heaven and earth change colour: the heavenly tribulation has come! {1} bolts of heavenly thunder to endure in all; hold on!
+6650	You drive your True Qi, burst through the barrier, and break through to {0} in one stroke! Essence, Vitality and Spirit each grow by {1}.
+6651	{0} has no boat.
+6652	You can't board a boat in the middle of a fight!
+6653	{0} shakes his head: "Can't go over there."
+6654	{0} says: "The fare is {1} coins."
+6655	{0} boards {1}'s boat, and the boat slowly rows away.
+6656	A little boat comes in to shore, and {0} jumps out.
+6657	You turn {0} over in your hands a long while, and it seems just a pretty stone. A mortal can't absorb its spirit energy.
+6658	In the middle of a fight, there's no time to refine spirit stones!
+6659	Your True Qi is full to its bottleneck; the spirit stone's energy won't go in. Raise your inner power first.
+6660	{0} holds a {1}, closes their eyes and works their qi, and the glow on the stone slowly fades.
+6661	You grip {0} and drive your True Qi, and a cool spirit energy flows from your palm into your meridians.{1}
+6662	Maximum True Qi increased by {0}!
+6663	Your True Qi fills up a good deal.
+6664	\nYou feel your True Qi has reached its bottleneck; absorbing more is wasted.
+6665	{0} isn't something you can use like that.
+6666	You wave {0} about for a long while, and nothing happens: mortals can't drive talismans.
+6667	You haven't enough True Qi to drive {0}.
+6668	{0} must be used against an enemy.
+6669	You summon your True Qi and raise {0}!
+6670	You hold {0}, chant a few words of a spell and fling it forward, and the paper bursts into flame of itself!
+6671	{0} goes rigid and can't move!
+6672	A bolt of fire strikes {0}, who screams as it burns (Vitality -{1})!
+6673	A warm current flows through your whole body (Vitality +{0}).
+6674	A faint golden light surrounds you.
+6675	{0} dives into the ground and is gone!
+6676	Your body feels suddenly heavy, everything goes dark, and when you open your eyes you're standing in the City God temple.
+6677	{0} raises {1}, and ten thousand rays of light blaze in the air!
+6678	{0} flings out a {1}, and the paper bursts into flame in mid-air!
+6679	A shimmer of light flows all over {0}, whose aura is utterly changed.
+6680	Heavenly thunderbolt number {0} strikes! {1}You're blasted black all over (Vitality -{2}).
+6681	Your True Qi shields you from some of it;
+6682	A bolt of heavenly thunder strikes {0}, its light blinding!
+6683	At last you can hold out no longer and fall to the ground, most of your True Qi scattered... you have not survived the tribulation.
+6684	The thunder slowly fades, the dark clouds part, and a golden light shines on you: you have survived the heavenly tribulation and broken through to {0}!
+6685	Your {0} has improved! (now level {1})
+6686	Your {0} isn't deep enough; {1} can't be trained any higher.
+6687	{0} is a cultivator's art; mortals can't learn it. You need an immortal's fate first.
+6688	You must train {0} to level {1} before you can learn {2}.
+6689	start
+6690	1
+6691	2
+6692	3
+6693	4
+6694	5
+6695	6
+6696	7
+6697	middle
+6698	, quarter {0}
+6699	Day {0}, hour of {1}{2}
+6700	Spi
+6701	Jianghu
+6702	Log
+6703	Clear
+6704	Send
+6705	Worlds
+6706	My worlds (single-player)
+6707	Enter
+6708	The same seed always makes the same world. Each world has its own characters and progress.
+6709	Multiplayer rooms
+6710	AI helper
+6711	Joystick
+6712	A joystick beside the map; hold and drag to keep walking
+6713	Language
+6714	Traditional Chinese
+6715	World menu
+6716	Essence, Vitality, Spirit; tap for details
+6717	Map: tap a square to walk there, tap the middle to look around
+6718	Joystick: hold and drag in a direction to keep walking; a light tap looks around
+6719	Walk
+6720	Look around
+6721	Hide the typing bar and enlarge the map
+6722	Room code (6 letters)
+6723	Password
+6724	Close
+6725	New world: enter a seed
+6726	Random seed

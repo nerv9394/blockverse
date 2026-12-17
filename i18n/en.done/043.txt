@@ -1,0 +1,127 @@
+6403	(Errand "{0}": held! {1} soldiers left. You can go back and report)
+6404	(Errand "{0}": taken! {1} soldiers left. You can go back and report)
+6405	The army crumbles like a landslide! Your troops break and scatter; you rally only {0} men, and {1} is lost.
+6406	The army crumbles like a landslide! Your troops break and scatter; you rally only {0} men. {1} still has about {2} defenders.
+6407	The armies clash: you lose {0} men and cut down {1} of the enemy. (You: {2} men, morale {3}; {4}: about {5})
+6408	the enemy
+6409	the defenders
+6410	You don't know any special moves yet. (enable an art that has them)
+6411	Your special moves: {0}.
+6412	{0} must reach level {1} before you can use "{2}".
+6413	"{0}" needs {1} Inner Force.
+6414	Your mind is unsettled; you can't use a special move. (It needs {0} Spirit; breathing exercises deepen your Spirit)
+6415	You've just used a special move and haven't got your breath back.
+6416	You can't use this move with the weapon in your hand.
+6417	Use it on whom? (Use it in a fight, or perform <move> <person>)
+6418	You have nothing to hold water.
+6419	Filling it costs {0} coins, and you haven't enough money.
+6420	There's no water nearby, and no one selling wine.
+6421	{0} fills {1} with {2}.
+6422	You fill {0} with {1}{2}.
+6423	, for {0} coins
+6424	{0} is empty; fill it first (fill).
+6425	{0} takes a drink of {2} from {1}.
+6426	You take a drink of {1} from {0}.{2}{3}
+6427	 ({0} mouthfuls left)
+6428	 (all gone)
+6429	No one here will fight crickets with you.
+6430	You have no cricket on you; what would you fight with?
+6431	The stake is {0}, and you haven't enough money.
+6432	You and {0} each put a cricket in the bowl. Your {1} spreads its wings and chirps long, and {2}'s {3} puffs up its wings too.
+6433	The two crickets lunge and bite for a few rounds; your {0} sinks its jaws into the other's neck and flips {1} out of the bowl! You win {2}.
+6434	The two crickets lunge and bite for a few rounds; your {0} slowly gives out, jumps out of the bowl and flees. You lose {1}.
+6435	Your {0}'s legs are broken, and before long it dies.
+6436	{0} and {1} have a cricket fight, and the onlookers cheer without end.
+6437	No one here is keeping a bank.
+6438	{0} shakes the dice cup and slaps it down on the table: "Bets placed, hands off!"... Open! {1}, {2} in all, {3}.\n{4}
+6439	a triple; the house takes all
+6440	big
+6441	small
+6442	You called it and win {0}!
+6443	You called it wrong and lose {0}.
+6444	In the middle of a fight, and you want to go fishing!
+6445	You have no fishing rod.
+6446	There's no water here to fish in.
+6447	You're too drained; you can't even hold the rod steady.
+6448	You cast your line and wait a long while, and the float never stirs.
+6449	{0} lands a {1}.
+6450	The float dips; you flick your wrist and land a {0}!
+6451	There's nothing in your {0}.
+6452	There's no such thing in {0}.
+6453	You take {1} out of {0}.
+6454	There's nothing on the ground.
+6455	There's no such thing on the ground.
+6456	{0} picks up {1}.
+6457	You pick up {0}.
+6458	Empty {0} first.
+6459	{0} puts down {1}.
+6460	You put down {0}.
+6461	You have nothing to put things in.
+6462	How can a bag hold itself?
+6463	{0} can't hold that many ({1} spaces left).
+6464	You put {0} {1} into {2}.
+6465	You have no money on you.
+6466	{0} coins
+6467	{0} isn't interested in {1}.
+6468	{0} gives you {1}.
+6469	{0} gives {1} {2}.
+6470	You give {0} {1}.
+6471	{0} takes {1} in its mouth and wags its tail twice.
+6472	You give {0} {1}. {2} accepts it and nods to you.
+6473	There's no door that way.
+6474	The door is already open.
+6475	The door is locked; unlock it first (unlock).
+6476	The door is locked.
+6477	The door is already shut.
+6478	Someone is standing in the doorway.
+6479	You don't have a key.
+6480	You must close the door before you can lock it.
+6481	The door is already locked.
+6482	This door has no lock.
+6483	opens
+6484	closes
+6485	locks
+6486	unlocks
+6487	{0} {1} the door to the {2}.
+6488	You {0} the door to the {1}.
+6489	You're not following anyone.
+6490	You stop following {0}.
+6491	There's no such person here. (You can only follow other players)
+6492	{0} decides to follow you.
+6493	You decide to follow {0}.
+6494	You're not in any team.
+6495	{0} leaves the team.
+6496	You leave the team.
+6497	You can only team up with players who are here.
+6498	You're already on the same team.
+6499	{0} joins your team.
+6500	You join {0}'s team and will follow the leader.
+6501	{0} wants to team up with you. To agree, type: team with {1}
+6502	You invite {0} to team up and wait for an answer.
+6503	You no longer guard anyone.
+6504	{0} takes a stand beside {1}, plainly guarding them.
+6505	You decide to guard {0}. If anyone attacks them, you'll step in front.
+6506	You haven't the strength to charge.
+6507	$N gives a great roar and charges at $n first!
+6508	Usage: wimpy <0 to 80>; when Vitality falls to this percentage you flee automatically; 0 never flees.
+6509	When your Vitality falls below {0}%, you'll flee automatically.
+6510	You won't flee automatically.
+6511	unfathomable; beside them you're like a child
+6512	far above you in martial arts
+6513	better than you
+6514	about your equal
+6515	not as good as you
+6516	no match for you at all
+6517	, and very tough
+6518	, and doesn't look like they can take much
+6519	{0} is fighting and on guard all round; you can't catch them unawares.
+6520	$N slips silently behind $n and strikes without warning!
+6521	$N tries to catch $n unawares, but $n noticed long ago and turns to block!
+6522	You haven't the spirit to go berserk.
+6523	{0}'s eyes turn red, and with a great shout they go wild!
+6524	Your eyes turn red and you shout: all or nothing! (Your blows are heavier, but your guard is weaker)
+6525	You can't slip away in the middle of a fight.
+6526	You try to slip past, but your footsteps give you away.
+6527	Holding your breath, you move silently off to the {0}.
+6528	{0} has nothing to steal.
+6529	Stealing in the middle of a fight?

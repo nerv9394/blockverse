@@ -774,9 +774,9 @@ function bearing(x: number, y: number): string {
   const a = game.world.places.outside(p.x, p.y), b = game.world.places.outside(x, y);
   const dx = b.x - a.x, dy = b.y - a.y;
   if (!dx && !dy) return tr("就在附近");
-  const ns = dy < 0 && -dy * 2 >= Math.abs(dx) ? tr("北") : dy > 0 && dy * 2 >= Math.abs(dx) ? tr("南") : "";
-  const ew = dx > 0 && dx * 2 >= Math.abs(dy) ? tr("東") : dx < 0 && -dx * 2 >= Math.abs(dy) ? tr("西") : "";
-  return tr("{0}邊約 {1} 步", ew + ns, Math.abs(dx) + Math.abs(dy));
+  const ns = dy < 0 && -dy * 2 >= Math.abs(dx) ? "北" : dy > 0 && dy * 2 >= Math.abs(dx) ? "南" : "";
+  const ew = dx > 0 && dx * 2 >= Math.abs(dy) ? "東" : dx < 0 && -dx * 2 >= Math.abs(dy) ? "西" : "";
+  return tr("{0}邊約 {1} 步", tr(ew + ns), Math.abs(dx) + Math.abs(dy)); // 西北 as one word, so a language may turn it round
 }
 /** Walk to the guide's target by itself. */
 function leadWay(): void {

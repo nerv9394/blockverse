@@ -71,7 +71,7 @@ export function describeRoom(world: RoomSource, x: number, y: number, scene: Sce
     title: scene?.name || pick(text.names, 11),
     desc: scene?.desc || pick(text.descs, 12),
     exits,
-    around: sides.length ? sides.join("，") + "。" : "",
+    around: sides.length ? sides.join(tr("，")) + tr("。") : "",
     scene,
   };
 }

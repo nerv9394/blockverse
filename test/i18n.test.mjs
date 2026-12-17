@@ -34,3 +34,24 @@ test("a language translates the code's lines and overlays records, and switching
   // a translation that drops a slot is reported
   assert.equal(checkLocale({ id: "x", name: "x", strings: { "{0}邊是{1}": "{0}" } }).length, 1);
 });
+
+test("English (owner 2026-12-17: 「可以做英文版」): the dictionary covers records and lines, and names typed in either language work", () => {
+  const zan = C.npcs.get("zhanzhao").name;
+  setLocale("en");
+  try {
+    assert.equal(C.npcs.get("zhanzhao").name, "Zhan Zhao");
+    assert.equal(C.npcs.get("wangjiaotou").name, "Instructor Wang");
+    assert.equal(t("沒有這個方向。"), "There's no such direction.");
+    const g = new Game("en-play", 6);
+    g.addPlayer("p", "Ada");
+    assert.equal(g.apply({ type: "create", player: "p", name: "Ada", race: "human", gender: "male", roll: 42 }).ok, true);
+    const p = g.players.get("p");
+    const teacher = g.npcs.get("wangjiaotou");
+    p.x = teacher.x; p.y = teacher.y;
+    p.martial.pot = 50; p.martial.exp = 5000;
+    // an English name and a Chinese one both reach him; an id stays an id
+    assert.equal(g.apply({ type: "learn", player: "p", target: "Instructor Wang", skill: "unarmed", times: 1 }).ok, true, "English name");
+    assert.equal(g.apply({ type: "learn", player: "p", target: "王教頭", skill: "unarmed", times: 1 }).ok, true, "Chinese name in an English copy");
+  } finally { setLocale("zh-Hant"); }
+  assert.equal(C.npcs.get("zhanzhao").name, zan, "switching back restores the records");
+});

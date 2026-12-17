@@ -1,0 +1,338 @@
+4903	Cloud-Touching Cave on Thunder-Piling Mountain, glittering with gold and jade inside and heavy with perfume. The Bull Demon King has taken the Jade-Faced Princess as his concubine and lives here.
+4904	The westward road grows hotter and hotter as you go, and the households along it throw water on their doorsteps.
+4905	Scorching sand, the hot wind beating in your face gust after gust.
+4906	Lanruo Temple
+4907	wild woods
+4908	Waste Ground Behind the Temple
+4909	East Wing
+4910	West Wing
+4911	Path Before the Temple
+4912	Wild woods outside the temple, the weeds taller than a man, a cold wind blowing in gusts.
+4913	A stretch of waste ground behind the temple; a great white poplar has a crow's nest in it, a mound of earth can just be made out beneath it, and something seems buried in the weeds.
+4914	The east wing of the Lanruo Temple, its doors and windows rotted, where a scholar lodges and studies.
+4915	A deserted old temple, its halls and pagoda grand, yet the weeds are taller than a man and no one seems to come here. Moonlight leaks through the broken roof onto the fallen leaves.
+4916	The west wing of the temple, a small leather case under the window, where a dark-faced swordsman often sits.
+4917	The path to the Lanruo Temple, its stone steps buried in weeds.
+4918	You part the weeds under the white poplar and dig out a small skeleton wrapped in a torn mat; this is the place Xiaoqian spoke of.
+4919	Scholar Wang's House in Taiyuan
+4920	Wang family wall
+4921	Study
+4922	Outside the Study Window
+4923	Taiyuan Market
+4924	The courtyard wall of Scholar Wang's house.
+4925	Scholar Wang's study, its doors shut tight. Someone else seems to be hidden inside.
+4926	Under the study window, dim yellow lamplight showing through the paper. Come closer and you can look in through the crack.
+4927	The market in Taiyuan city, a Taoist looking all about in the crowd.
+4928	Fields outside Taiyuan city.
+4929	The road to Taiyuan city.
+4930	White Tiger Ridge
+4931	rocks
+4932	Top of White Tiger Ridge
+4933	Path Up the Ridge
+4934	Jagged rocks.
+4935	A cold wind sighs over the top of the ridge, and a few white bones lie scattered in the grass.
+4936	A steep ridge of piled peaks and winding ravines. Tigers and wolves go in packs, deer in herds. Few people live in these hills, yet someone often passes carrying a lunch pail.
+4937	A small earth god shrine below the ridge.
+4938	The path up White Tiger Ridge, twisting and turning.
+4939	Shore of the Eastern Sea
+4940	Beach
+4941	Penglai Pavilion
+4942	Coast
+4943	Seaside High Road
+4944	The boundless Eastern Sea, white waves leaping to the sky as far as the eye can see. Far out on the water an immortal mountain can just be seen, wreathed in cloud.
+4945	The immortal isle of Penglai on the sea, with jade grasses and jewelled flowers and flocks of white cranes. The immortals on the isle all say: no mortal can cross this sea, and whoever does is no mortal.
+4946	A sandy beach on the Eastern Sea, the waves breaking on it one after another.
+4947	A tall pavilion by the sea where several immortals are drinking. Leaning on the rail and looking east, sea and sky are one colour.
+4948	The coast of the Eastern Sea, the sea wind tasting of salt.
+4949	The road to the Eastern Sea.
+4950	Laoshan
+4951	temple wall
+4952	Back Court
+4953	Taoist Temple
+4954	Stone Path Up the Mountain
+4955	The cliffs of Laoshan, cloud and mist flowing among the rocks.
+4956	The temple's courtyard wall, solid blue brick.
+4957	The temple's back court, walled on all four sides, with an old pine and a wine pot on a stone table.
+4958	A Taoist temple on Laoshan, where an old Taoist with white hair down to his collar and a bright, lofty air sits on a cushion.
+4959	The open ground before the temple, stacked with bundles of cut firewood.
+4960	Pine woods on Laoshan.
+4961	The stone path up Laoshan, steeper with every step.
+4962	Women's Kingdom of Western Liang
+4963	Jieyang Mountain
+4964	Gathering Immortals Hermitage
+4965	Queen's Palace
+4966	Outskirts of the Women's Kingdom
+4967	Main Street of the Women's Kingdom
+4968	Mother-and-Child River
+4969	Mother-and-Child River Ferry
+4970	Yingyang Post Station
+4971	The rocks of Jieyang Mountain.
+4972	The Gathering Immortals Hermitage before Child-Breaking Cave on Jieyang Mountain, with the Abortion Spring behind it. A Taoist guards the hermitage gate, and anyone who wants water must bring him gifts and offerings.
+4973	The red walls of the Queen's palace city.
+4974	The royal palace of Western Liang; on the golden throne sits a queen, court ladies standing in rows on both sides, and in the whole court not a single man.
+4975	The outskirts of the Women's Kingdom of Western Liang, where everyone ploughing or going to market is a woman; when they see a man they clap and laugh: "Seed has come! Seed has come!"
+4976	The main street of the Women's Kingdom, shops crowded on both sides, every seller a woman.
+4977	A clear, sparkling river that makes you thirsty just to look at.
+4978	The ferry on the Mother-and-Child River, an old boatwoman poling her boat. The water is clear to the bottom. Women of this land who reach twenty come to drink this river's water, and with it they conceive.
+4979	The post house of the Women's Kingdom, its master an old woman who receives travellers coming and going.
+4980	West Lake
+4981	Broken Bridge
+4982	courtyard wall
+4983	Bao'an Pharmacy
+4984	Jingci Temple
+4985	Lakeside Street
+4986	Su Causeway Road
+4987	The shimmering waters of West Lake, the shadow of Leifeng Pagoda reflected far off.
+4988	The Broken Bridge on West Lake, the lake water clear beneath it. When it rains, mist and drizzle veil the lake and the strollers all shelter at the bridgehead.
+4989	The courtyard wall of a house on the lake.
+4990	A herbal pharmacy, many medicine drawers behind the counter. In the shop are a young manager, a lady in white and a maid in green.
+4991	An old temple by the lake, wreathed in incense. An old monk with a staff stands before the gate, looking towards the Bao'an Pharmacy.
+4992	A street along the lake, thronged with strollers.
+4993	The road to West Lake, willows swaying on both sides.
+4994	Palace of the Prince of Xiangyang
+4995	high palace wall
+4996	Tower That Pierces the Clouds
+4997	Silver Peace Hall
+4998	Side Court
+4999	Copper Net Array
+5000	Inner Court of the Palace
+5001	Palace Passage
+5002	Palace Gate
+5003	Outside Xiangyang
+5004	The high walls of the Prince of Xiangyang's palace, crossbow traps hidden along the top.
+5005	A tall octagonal tower of three storeys with a brocade casket hanging at the top; they say it holds the pact of the Prince of Xiangyang's treason. Inside the tower is a deathly silence.
+5006	The Silver Peace Hall of the Prince of Xiangyang's palace, with carved beams and painted rafters grander than the imperial palace. The Prince, Zhao Jue, sits in the hall, his face dark.
+5007	A side court of the palace where a long, lean man practises with a slingshot, his pellets cracking against the stone wall.
+5008	The court before the Tower That Pierces the Clouds looks ordinary, but under the ground it's full of triggers and mechanisms: one wrong step and a copper net drops from overhead, covered in barbed blades. They say the Brocade Rat Bai Yutang met his death here.
+5009	The inner court of the palace, night guards pacing back and forth.
+5010	The palace's bluestone passage.
+5011	The gate of the Prince of Xiangyang's palace, a line of armoured retainers standing before it.
+5012	Outside Xiangyang city; far off you can see the soaring Tower That Pierces the Clouds in the palace.
+5013	Treading on the beams, you feel your way to the brocade casket at the top of the tower and open it: a scroll of the pact, densely written with the names of those plotting with the Prince of Xiangyang!
+5014	Reed Shelter
+5015	Jie Camp
+5016	Killing Air in the Array
+5017	Bagua Terrace
+5018	Array Gate
+5019	Before the Pass
+5020	Outside Jiepai Pass
+5021	Rocks outside Jiepai Pass.
+5022	The reed shelter put up by the followers of the Chan teaching, auspicious clouds curling before it, where several immortals are discussing how to break the array.
+5023	The tents of the followers of the Jie teaching, their banners painted with strange talismans, with all the pomp of ten thousand immortals come to pay court.
+5024	Killing air seethes in the array, a cold wind sighing and freezing mist drifting, so you can't see before or behind, left or right.
+5025	In the heart of the Immortal-Slaying Array is a Bagua Terrace, with four treasured swords hanging on its four sides: Immortal-Slaying, Immortal-Killing, Immortal-Trapping and Immortal-Ending. When their light stirs, not even a heavenly immortal can escape.
+5026	The gate of the Immortal-Slaying Array, a treasured sword hanging over it, its cold light piercing.
+5027	Before Jiepai Pass, the followers of the two teachings each hold one side, and neither gives way.
+5028	The wilds outside Jiepai Pass.
+5029	Changye Forest
+5030	dense forest
+5031	You Estate
+5032	Post House
+5033	Edge of the Forest
+5034	The dense forest of Changye, branches and leaves blotting out the sky, gloomy even by day.
+5035	Squire You's house at the Wunan estate; from outside it looks like a rich man's manor, but the back court hides sabres and spears. A dark-faced brute is swinging an axe in the yard.
+5036	A post house beside the high road where a sallow-faced man is resting, a pair of bronze maces leaning beside him and a yellow horse tied at the door.
+5037	The entrance of a little village at the forest's edge.
+5038	The high road runs through Changye Forest between towering trees on both sides, a perfect place for highway robbery. They say every year the imperial tribute silver of all the provinces passes this way.
+5039	The high road to Changye Forest.
+5040	Fields outside Changye Forest.
+5041	South-Western Hill Village
+5042	tangled hills
+5043	low wall
+5044	Yingning's Little Yard
+5045	Thatched Hut
+5046	Back Garden
+5047	Mountain Path
+5048	Tangled hills fold one on another, the empty green fresh on your skin; it's silent, no one walks here, there are only bird tracks.
+5049	A low earthen wall.
+5050	Silk-willows grow before the gate, and inside the wall peach and apricot trees bloom thickly among tall bamboo, wild birds chattering in them. In the yard is a rose trellis, and a girl is giggling under the flowers.
+5051	A spotless thatched hut, every mat, cushion, table and couch clean and gleaming. An old woman sits on the couch.
+5052	A little garden behind the house, the fine grass spread like a carpet, willow catkins scattered on the path.
+5053	A winding path; looking far down into the valley, among the tangled flowers and trees, a little hamlet can just be seen.
+5054	Fengdu
+5055	underworld wall
+5056	Judge's Hall
+5057	Underworld Dungeon
+5058	Gate of Ghosts
+5059	Road to the Yellow Springs
+5060	Shadow Mountain
+5061	The black, gloomy walls of Fengdu, ghost fires crawling over them.
+5062	A dismal cold wind blows through the Judge's Hall, where a judge holds the Book of Life and Death and ghosts kneel crowded before his bench.
+5063	The dungeon of Fengdu, iron chains clanking; a fierce-faced woman is chained to a pillar, crying without cease that she is hungry.
+5064	The Gate of Ghosts of Fengdu; before it a three-eyed divine general holds a gold brick, glaring through the gate.
+5065	A dim road, blood-red spider lilies blooming on both sides.
+5066	Eerie, gloomy rocks.
+5067	Wudang Mountain
+5068	Purple Cloud Palace
+5069	Needle-Grinding Well
+5070	Spirit Way
+5071	The seventy-two peaks of Wudang, every one turned towards the Pillar of Heaven.
+5072	The Purple Cloud Palace on Wudang, where a divine general with loose hair and bare feet, treading on a turtle and a snake, is enshrined.
+5073	An old well halfway up the mountain with a big stone beside it, where a white-haired old woman sits grinding an iron pestle, stroke after stroke.
+5074	The spirit way up Wudang, stone steps climbing one by one into the clouds.
+5075	Pine woods at the foot of the mountain.
+5076	Huayin County
+5077	Huayin Yamen
+5078	Cheng House
+5079	Huayin Street
+5080	Road Before the County Seat
+5081	Hunchbacked Witch's House
+5082	Cricket Ring
+5083	Old Tomb
+5084	Houses of Huayin County.
+5085	The great hall of the county yamen, where the magistrate, to curry favour with his superiors, has set the people a deadline to hand in good crickets; those who can't get a beating.
+5086	Cheng Ming's house has nothing but four bare walls; there isn't even food for the pot. A few empty cricket jars stand in the corner.
+5087	The streets of Huayin, where every young swell in the market keeps crickets chirping in their cages.
+5088	The road to Huayin County.
+5089	The house of a hunchbacked witch east of the village, a curtain hanging before the incense table, those seeking divination burning incense and praying outside.
+5090	A teahouse with a few earthen bowls set out in the middle, sporting youths crowding round shouting their bets, the chirp of crickets rising and falling.
+5091	An old tomb behind the Great Buddha Pavilion east of the village, overgrown with weeds, a toad crouching among the rocks. There seems to be a cricket chirping in the grass.
+5092	Following the chirping, you part the brambles and see a cricket lying under a stone, big-bodied and long-tailed, green-necked and gold-winged; a superb fighting cricket! You hold your breath, pounce with your hand, and trap it.
+5093	Lands Beyond the Sea
+5094	At Sea
+5095	Land of Gentlemen
+5096	Lin Zhiyang's Ship
+5097	Land of Giants
+5098	Jetty
+5099	The boundless ocean, the lands beyond the sea scattered over it like pearls.
+5100	The market of the Land of Gentlemen, everyone neatly dressed, yielding and never contending. Sellers say their goods are poor and the price too high; buyers say the goods are good and cheap and insist on paying more.
+5101	A trading ship, a merchant at the bow checking his goods, an old helmsman studying the sea chart.
+5102	The people of the Land of Giants all stand on a cloud, its colour born of their hearts: the open and upright grow coloured clouds, the crooked black ones, and there's no hiding them.
+5103	Wooden jetties linking the different lands.
+5104	A sandy beach by the sea.
+5105	The coast leading to the lands beyond the sea.
+5106	Ganjiang's Old House
+5107	Southern Hills
+5108	Stone Behind the Hall
+5109	Main Room of the Old House
+5110	Sword Furnace
+5111	Fields of Chu
+5112	Country Road
+5113	The hills south of the old house.
+5114	A great stone behind the house with an old pine growing on it, its roots coiled over the rock.
+5115	The courtyard wall of the old house.
+5116	A shabby main room with an old pillar before the hall, a stone set under its foot. A woman sits in the room, staring blankly at the southern hills.
+5117	A sword furnace long gone out, cold iron slag heaped beside it. Here Ganjiang forged swords for the King of Chu, and it took three years.
+5118	The fields of Chu.
+5119	The path to Ganjiang's old house.
+5120	You remember the words: "Go out the door and look to the southern hills; a pine grows on a stone; the sword is at its back." You go round behind the pine and split its roots with an axe; hidden inside is a sword gleaming with cold light: Ganjiang's male sword!
+5121	Yongling
+5122	Serpent's Den
+5123	Village Cottage
+5124	Li House
+5125	Below the Ridge
+5126	Path Up the Ridge
+5127	The Yongling ridge in Min in Eastern Yue, dozens of li high.
+5128	A great hole in the marshy ground north-west of the ridge, a rank wind blowing from its mouth, white bones scattered on the ground. They say the great serpent in the hole is seventy or eighty feet long and more than ten spans round.
+5129	A village cottage below the ridge.
+5130	The house of Li Dan of Jiangle county. He has six daughters, and the youngest is called Li Ji.
+5131	Fields below Yongling; the villagers all blanch when they speak of the great serpent.
+5132	The path to the serpent's den, a little shrine for the serpent sacrifice beside it.
+5133	Guazhou Ferry
+5134	Great River
+5135	Li Jia's Boat
+5136	Sun Fu's Boat
+5137	Gangplank
+5138	Riverbank
+5139	Riverside Tavern
+5140	Outside Guazhou Town
+5141	The great river beyond the Guazhou ferry, its waves glittering under the moon.
+5142	A hired passenger boat; in a corner of the cabin is a gilt writing box, locked tight. A beautiful woman leans at the boat's window gazing at the moon on the river.
+5143	A splendid big boat with a feast laid in the cabin, where a salt merchant in silks pours his own wine and keeps glancing at the next boat.
+5144	A gangplank laid between the boats.
+5145	The Guazhou ferry, boats large and small moored at the bank, waiting to cross the river.
+5146	The sandy bank of the river.
+5147	A tavern by the ferry where passing merchants drink and rest.
+5148	Fields outside Guazhou town.
+5149	Cangzhou
+5150	river
+5151	Upstream Shoal
+5152	Upstream Bank
+5153	Riverside Temple
+5154	Riverbank Before the Temple
+5155	Downstream Bank
+5156	Downstream Shoal
+5157	Cangzhou High Road
+5158	Cangzhou Outskirts
+5159	The School
+5160	A great river south of Cangzhou, its water muddy yellow, its bed soft shifting sand.
+5161	Upstream on the river, the shifting sand of the shoal scoured into pits and hollows by the water, stones half buried in the sand.
+5162	The riverbank going upstream.
+5163	An old temple by the river, one corner of its gate collapsed. They say over ten years ago the gate fell, and two stone beasts went into the river with it.
+5164	The riverbank before the temple, where the stone beasts fell in.
+5165	The riverbank going downstream.
+5166	Downstream on the river, where the temple monks rowed little boats and dragged iron rakes for a dozen li and found nothing.
+5167	The high road outside Cangzhou.
+5168	Farmland outside Cangzhou.
+5169	The courtyard wall of the house.
+5170	A study long empty; they say it's not clean at night, and no one in the household dares stay there.
+5171	A scholar keeps a school here and teaches, full of principles.
+5172	You search along the upstream shoal and in a deep, sandy hollow your hand finds a stone: one of the pair of stone beasts! On the riverbed it has actually rolled several li upstream against the current.
+5173	Wan Market
+5174	Houses of Wancheng
+5175	Ford
+5176	Nanyang Outskirts
+5177	Road to Wan Market
+5178	Night Road
+5179	Houses of Wancheng.
+5180	The market of Wancheng in Nanyang; it's not yet dawn, and the vegetable and sheep sellers have already set out their stalls.
+5181	A river, neither deep nor shallow.
+5182	A shallow stretch of the river where you can wade across.
+5183	Fields outside Nanyang.
+5184	The road to Wan market.
+5185	A lonely stretch of night road, moonless and windy, not a soul about.
+5186	Yuntai Peak on Mount Hua
+5187	Mount Hua
+5188	Elixir Chamber
+5189	Yuntai Peak Path
+5190	The sheer cliffs of Mount Hua, clouds churning below your feet.
+5191	Forty li up Yuntai Peak stands a building so clean and stately no ordinary person could live in it. In the hall is an elixir furnace over nine feet tall, its purple flame glowing and lighting the windows. Before the furnace a tiger skin is spread, facing the west wall.
+5192	The path up Yuntai Peak, coloured clouds overhead, startled cranes in flight.
+5193	Ancient pine woods below the peak.
+5194	Blue Bridge Post Station
+5195	Blue Stream
+5196	Blue Bridge
+5197	Low Wall of the Hut
+5198	Thatched Hut
+5199	Jade Shop
+5200	Blue Bridge Outskirts
+5201	Post Road
+5202	The stream below Blue Bridge.
+5203	A little bridge over the Blue Stream, the post station beside it.
+5204	The low wall of the thatched hut.
+5205	Three or four low thatched huts by the road, an old woman twisting hemp at the door. Behind the curtain a pair of hands like jade can be seen.
+5206	A small jade shop, the old dealer keeping watch over a cabinet of jades; the brocade box at the very back is never opened.
+5207	Fields near Blue Bridge.
+5208	The road to the Blue Bridge post station.
+5209	Lin'an
+5210	Pleasure Boat
+5211	Lakeshore
+5212	Zhaoqing Temple
+5213	Lin'an Main Street
+5214	Wang Jiuma's House
+5215	Houses of Lin'an
+5216	Old Zhu's Oil Shop
+5217	Chamber of the Queen of Flowers
+5218	Lin'an Outskirts
+5219	West Lake outside Lin'an, its lake and hills beautiful.
+5220	A splendid pleasure boat on West Lake, a lantern marked "Wu" hanging at the bow, the cabin noisy with drinking games.
+5221	The lakeshore of West Lake, lined with willows.
+5222	Zhaoqing Temple by West Lake, its incense thriving; the monks often need to buy oil for the lamps.
+5223	The main street of Lin'an, carts and horses coming and going, the hawkers' cries unceasing.
+5224	A great house on the lake inside the Yongjin Gate, carriages and horses at its door without end. The sound of a zither drifts from the courtyard.
+5225	Houses of Lin'an.
+5226	A small oil shop, a few oil tubs lined along the wall, a pair of oil baskets on a pole resting at the door. An old man keeps accounts behind the counter.
+5227	An embroidered chamber upstairs in Wang Jiuma's house, its fragrance overwhelming, a zither table by the bed with a teapot on it.
+5228	Fields outside Lin'an.
+5229	Changmen in Suzhou
+5230	Ocean
+5231	Jiling Market
+5232	Deserted Island
+5233	Changmen Seashore
+5234	Changmen Market
+5235	Sea Ship Wharf
+5236	Persian Trader's Shop
+5237	Suzhou Outskirts
+5238	Road to Changmen
+5239	The boundless ocean, no end in sight.
+5240	The market of Jiling overseas, everyone in short coats speaking words you can't understand. They've never seen red oranges and crowd round to gape at the wonder.

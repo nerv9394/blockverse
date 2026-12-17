@@ -1,0 +1,102 @@
+6299	Can't do that.
+6300	The protective charm on you crumbles to ash.
+6301	You calm down.
+6302	A warmth spreads from your dantian, and your Inner Force grows a little deeper!
+6303	Your mind turns clear, and your Spirit grows a little fuller!
+6304	Your Inner Force has reached a bottleneck: with your present inner power, maximum Inner Force can only reach {0}. Raise your inner power first (each level raises the limit by 10).
+6305	Your Spirit has reached a bottleneck; raise your inner power first.
+6306	You finish working your qi, draw a breath and stand up.
+6307	You finish your breathing exercise and slowly open your eyes.
+6308	{0} finishes {1} and stands up.
+6309	Your description gives you these traits: {0}.
+6310	Your description doesn't bring out any special traits. (Traits are decided only by your first description)
+6311	...you have a vague feeling there's something about you that sets you apart, though you can't say what.
+6313	(Errand "{0}": done; you can go back and report)
+6314	(Errand "{0}": you've reached {1}; you can go back and report)
+6315	{0} slowly fades and is gone.
+6316	You try to run, but can't shake them off!
+6317	{0} sees things going badly and turns to flee!
+6318	You see things going badly and turn to flee!
+6319	{0} walks off to the {1}.
+6320	{0} walks up.
+6321	crawls out of the grass.
+6322	walks up.
+6323	$N's eyes turn red, and it springs at $n!
+6324	You slowly come to, every bone aching.
+6325	{0} slowly comes to.
+6326	$n steps in front of {0}!
+6327	$n leaps back and clasps hands: "My admiration; I've lost."
+6328	$n's legs give way; $n falls to the ground, unconscious.
+6329	{0}'s legs give way; {0} falls to the ground, unconscious.
+6330	$n gives a terrible cry, falls to the ground, twitches a few times and lies still.
+6331	You gain {0} experience and potential.
+6332	You find some money on {0}.
+6333	(Errand "{0}": {1}{2})
+6334	; you can go back and report
+6335	You have killed your own master with your own hands, and are cast out of the school for ever!
+6336	{0} sees you fall, sighs, and leaves.
+6337	By the time you fall, someone else is already on the dragon throne. Your throne is gone.
+6338	Everything goes black...\nWho knows how long afterwards, you come to, lying on a heap of straw. All the money you carried is gone, and your skill seems to have slipped a little.
+6339	{0} groggily comes to.
+6340	{0} says: {1}
+6341	No action record (worlds from older versions can't be brought out).
+6342	The record is too large.
+6343	There are other players in that world; only purely single-player characters can be brought out.
+6344	This character was brought in from another world and can't be brought out again.
+6345	The record's times are out of order.
+6346	Actions impossibly fast; suspected cheating.
+6347	The record doesn't fit the rules; the data may have been tampered with.
+6348	No character created.
+6349	The character data doesn't match the record; the data may have been tampered with.
+6350	Unranked
+6351	Third-rate
+6352	Second-rate
+6353	First-rate
+6354	Grandmaster
+6355	no money
+6356	{0} taels of gold
+6357	{0} taels of silver
+6358	{0} copper coins
+6359	; friends in the jianghu call me {0}
+6360	Wrong password.
+6361	{0} has connected.
+6362	a newly arrived traveller
+6363	{0} has gone offline.
+6364	someone
+6365	This character has already been brought into this world.
+6366	Train {0} to level {1} (now level {2})
+6367	Kill {0} ({1}/{2})
+6368	Bring back {0} {1}
+6369	{0} (done)
+6370	{0} (taken)
+6371	Go to {0}{1}
+6372	 (been there)
+6373	{1} to the {0}
+6374	It can't be blank.
+6375	Too long; at most {0} characters.
+6376	No one is following you.
+6377	You clasp hands in farewell; {0} nods, turns and leaves.
+6378	{0} shakes their head: "I don't travel with anyone."
+6379	Someone is already with you; send them home first.
+6380	{0} is already with someone else.
+6381	In the middle of a fight, words won't do any good.
+6382	{0} looks you over: "I've never heard your name in the jianghu. Come back when you've done some gallant deeds."
+6383	(This favour is charged to your name for gallantry. Righteousness −{0})
+6384	{0} sneers: "Without {1}, you'll never get me to move."
+6385	{0} says: "This humble one answers only to {1} or above."
+6386	the government
+6387	(Using public power for private ends is bound to get talked about.)
+6388	{0} and {1} travel together.
+6389	{0} clasps fists: "I've long heard of you! I'll go with you on this road."
+6390	{0} pockets the money: "Money makes things easy. Tell me whom to hit."
+6391	{0} bows: "At your command!"
+6392	Every so often he'll ask you for {0} again, and if you can't pay, he'll go.
+6393	{0}\n({1} will follow you and help in your fights; foes he fells count for your errands, but the experience is his. {2}dismiss to send him home.)
+6394	{0} frowns: "Those whose ways differ don't make plans together." And sweeps off.
+6395	{0} clasps hands: "However far one sees a friend off, there must be a parting. It's time I went."
+6396	{0} holds out a hand, sees you can't pay, and sneers: "No money and you want to give orders? Farewell!"
+6397	{0} holds out a hand: "Another hour gone; time to settle up." You pay {1}.
+6398	$N shouts: "Have at you!" and rushes in to help, attacking $n!
+6399	No one here will recruit troops for you.
+6400	You walk the road of cultivation now and no longer concern yourself with mortal wars.
+6401	shakes their head: "You're not one of us yet."

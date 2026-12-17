@@ -1,0 +1,112 @@
+6531	You don't know medicine. (Read a medical book first, or learn from Dr Hu)
+6532	You can't treat anyone in the middle of a fight.
+6533	You haven't the energy to use the needle.
+6534	, and draws the poison out of the body with the needle as well
+6535	{0} gives you acupuncture and massage, and your wounds feel much better{1}.
+6536	{0} gives {1} acupuncture and massage.
+6537	themselves
+6538	{0}
+6539	You give {0} acupuncture and massage, and the wounds are much better{1}.
+6540	yourself
+6541	{0}
+6542	There's no notice board here.
+6543	Usage: post <title> <text>
+6544	{0} pins a notice to the board.
+6545	You post notice number {0}: "{1}".{2}
+6547	[{0}] You: {1}
+6548	You no longer use a nickname.
+6549	Your nickname is now "{0}".
+6550	You'll keep {0}: it won't be sold or dropped with drop all.
+6551	You no longer keep {0} specially.
+6552	You don't know that art.
+6553	Once abandoned there's no going back. If you're sure, type: abandon {0} {1}
+6554	You forget {0} completely.
+6555	No such player.
+6556	You've already praised {0}.
+6557	{0} praises you as a true hero!
+6558	You publicly praise {0}.
+6559	chat
+6560	rumor
+6561	team
+6562	{0} shouts: "{1}"
+6563	You shout: "{0}"
+6564	No such channel.
+6565	someone
+6566	{0} isn't there.
+6567	{0} whispers in your ear: "{1}"
+6568	{0} whispers something in {1}'s ear.
+6569	You whisper in {0}'s ear: "{1}"
+6570	{0} tells you: "{1}"
+6571	You tell {0}: "{1}"
+6572	the throne
+6573	You're already on the dragon throne.
+6574	No one here can grease the palace for you.
+6575	official post
+6576	{0} laughs in a reedy voice: "A commoner wants the dragon throne? Get yourself some post first."
+6577	{0} holds up two fingers: "The whole court, high and low, will take at least this much: {1}."
+6578	Overnight the whole court changes its tune and cries "Ten thousand years" three times. {0} ascends the dragon throne.
+6579	You spend {0} and buy over the whole court. From today you are emperor. Only, hearts that are bought must be bought again every day, and dearer every day. (Tax rate: tax <number>; abdicate: abdicate)
+6580	You're not the emperor; what taxes would you collect?
+6581	An imperial edict: taxes throughout the realm are now {0} parts in ten. The people cry out in protest.
+6582	An imperial edict: taxes throughout the realm are now {0} parts in ten.
+6583	You're not the emperor.
+6584	{0} takes off the dragon robe and steps down from the throne.
+6585	You issue an edict of abdication, take off the dragon robe, and are once again a person of the jianghu.
+6586	(Day {0} of your reign. Revenue of {1} deposited at the bank.)
+6587	(Greasing the court cost another {0}.)
+6588	Not enough silver to grease the court! The ministers' faces change one by one, and rumours spread through the capital.
+6589	All around they call you a usurping traitor, and another army marches on the capital!
+6590	The people rise all over the realm, and a rebel army marches on the capital!
+6591	Punitive army number {0} arrives! {1} reins in, blade levelled, and roars: "Traitor, your life is mine!"
+6592	sedan
+6593	horse
+6594	There's no carriage house here; you can't hire a {0}.
+6595	sedan chair
+6596	horse
+6597	Who'd give you a ride in the middle of a fight!
+6598	{0} shakes his head: "You've got troops with you, sir; we can't carry that."
+6599	Where to? {0}
+6600	{0} says: "You haven't been to any other carriage house yet, sir; we don't know the way."
+6601	{0} says: "{1}? You haven't been to the carriage house there; we don't know the way."
+6602	{0} says: "To {1}, a {2} is {3} coins." You haven't enough money.
+6603	Riding that far takes a lot of strength, and you can't manage it right now. Rest first, or take a sedan.
+6604	{0} gets into a sedan chair; the bearers give a shout and carry it off.
+6605	{0} swings up into the saddle, shakes the reins, and gallops off in a cloud of dust.
+6606	You pay {0} coins and take a sedan towards {1}. The sedan bobs and sways; it'll be a good while.(halt to get out)
+6607	You pay {0} coins and ride a fast horse towards {1}. The horse is quick, but it shakes you till your bones nearly fall apart. (halt to dismount)
+6608	Something happened on the way, and you had to get off.
+6609	The road's cut, and you're back where you started.
+6610	{0} {1} leaves.
+6611	in a sedan
+6612	on horseback
+6613	A sedan chair stops, and {0} lifts the curtain and steps out.
+6614	A fast horse gallops up, and {0} jumps down.
+6615	The sedan stops; you've arrived at {0}.
+6616	You arrive at {0} and jump down from the horse, legs shaking.
+6617	a sparrow
+6618	a bee
+6619	a pine tree
+6620	a rock
+6621	a little fox
+6622	a woodcutter
+6623	a butterfly
+6624	a wisp of blue smoke
+6625	No sword in hand; you can't fly on it.
+6626	You don't know how to ride the clouds; you jump about and stay where you are.
+6627	You can't turn somersaults in the middle of a fight!
+6628	You haven't enough True Qi; the flying sword can't carry you.
+6629	You haven't enough True Qi to ride the Cloud Somersault.
+6630	You don't know where that place is.
+6631	{0} tosses a sword into the air, leaps onto it, and streaks off through the sky as a ray of sword light.
+6632	{0} turns a somersault up onto a cloud and is gone in the blink of an eye.
+6633	A ray of sword light falls from the sky, and {0} sheathes the sword and lands.
+6634	A cloud drops from the sky, and {0} jumps down.
+6635	You form the sword seal; the blade dips to bear your feet, and you ride with it as a long rainbow, there in an instant.
+6636	You leap up and somersault onto a cloud, the wind whistling in your ears, and you're there in an instant.
+6637	You give yourself a good shake, and you're still the same.
+6638	You haven't enough True Qi to transform.
+6639	{0} gives a shake and vanishes, and in their place is {1}.
+6640	You form a seal, chant a spell, give a shake, and become {0}. Not even the beasts know you.
+6641	You're a mortal; there's no realm to break through.
+6642	How can you break through in the middle of a fight!
+6643	The heavenly tribulation isn't over yet!

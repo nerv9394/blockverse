@@ -1845,12 +1845,18 @@ export class Game {
  *  (describe, post, scenes) are left as typed. */
 const LOCAL_SKIP = new Set(["create", "admit", "restore", "channel", "tell", "shout", "whisper", "nick", "clan", "post", "describe", "scene", "presence", "tick", "team"]);
 const LOCAL_FIELDS = ["target", "text", "topic", "item", "skill", "name", "to", "into", "from", "liquid", "words", "special"];
+/** A value that already names a record by id (sell iron, learn smithing) is left alone: ids are never words. */
+function isRecordId(v: string): boolean {
+  if (!/^[a-z0-9_-]+$/.test(v)) return false;
+  return C.items.has(v) || C.skills.has(v) || C.npcs.has(v) || C.liquids.has(v) || C.quests.has(v) || C.recipes.has(v);
+}
+
 function localizeAction(a: Action): Action {
   if (LOCAL_SKIP.has(a.type)) return a;
   let out: Record<string, unknown> | null = null;
   for (const f of LOCAL_FIELDS) {
     const v = (a as unknown as Record<string, unknown>)[f];
-    if (typeof v !== "string" || !v) continue;
+    if (typeof v !== "string" || !v || isRecordId(v)) continue;
     const l = localize(v);
     if (l !== v) (out ??= { ...a })[f] = l;
   }

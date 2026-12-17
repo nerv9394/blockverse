@@ -1,0 +1,92 @@
+6203	Say which basic skill it's for, for example enable sword Southern Hero Sword.
+6204	You can't change arts in the middle of a fight.
+6205	You haven't learnt {0} yet.
+6206	You decide to use {0} as your {1}.
+6207	You no longer use a special art as your {0}.
+6208	Crafts don't need enabling; they come into play when you use them.
+6209	{0} can't be used as {1}.
+6210	this art
+6211	{0} slowly fades back into view, here once more.
+6212	{0} comes to; the link is back.
+6213	{0} stands perfectly still, as if their spirit has wandered off into the void. (disconnected)
+6214	{0} is disconnected, their spirit wandering in the void; you can't fight them.
+6215	{0} is already unconscious.
+6216	You're interrupted and have to stop working your qi!
+6217	$N bellows: "Your life is mine!" and lunges at $n!
+6218	$N clasps hands to $n: "Please, show me your skill!"
+6219	Usage: jiali <number>; 0 adds no force.
+6220	Your inner power allows at most {0} force.
+6221	Your inner power isn't deep enough to add force.
+6222	You decide to add {0} Inner Force to each blow.
+6223	You no longer add force.
+6224	You haven't learnt any inner power.
+6225	You don't have enough Inner Force.
+6226	You don't need to channel your qi right now.
+6227	{0} draws a deep breath and looks better.
+6228	You work your inner power and draw a deep breath, and feel your spirits revive.
+6229	No such thing.
+6230	No one here sells {0}.
+6231	{0} is fighting and has no time for you.
+6232	That's not for sale.
+6233	{0} says: "{1} costs {2} {3}, and you haven't enough {3}."
+6234	{0} buys {2} from {1}.
+6235	You buy {3} {4} from {2} for {0} {1}.
+6236	{0} says: "{1} costs {2}, and you haven't enough money."
+6237	You buy {2} {3} from {1} for {0}.
+6238	You don't have any {0}.
+6239	No one here buys goods.
+6240	You decide to keep {0} and not sell it. (unkeep to undo)
+6241	{0} says: "{1}? That's not worth a single coin."
+6242	{0} sells some {1} to {2}.
+6243	You sell {0} {1} to {2} for {3}.
+6244	You need to be at a bank.
+6245	You have no money on you to deposit.
+6246	You have no savings at the bank.
+6247	You don't have that much money on you.
+6248	You don't have that much in the bank.
+6249	{0}{1}{2}{3}. You now have {4} in the bank.
+6250	counts out
+6251	, entering it in the ledger
+6252	gives you
+6253	You don't have that.
+6254	{0} isn't a weapon.
+6255	{0} takes out a {1} and grips it.
+6256	You take out {0} and grip it.
+6257	{0} can't be worn.
+6258	{0} puts on {1}.
+6259	You put on {0}.
+6260	You're not holding a weapon.
+6261	You're not wearing any armour.
+6262	You {0} {1}.
+6263	put away
+6264	take off
+6265	{0} can't be eaten.
+6266	In the middle of a fight, and you're in the mood to eat?
+6267	applies some
+6268	eats some
+6269	You apply {0} to your wounds and feel much better.
+6270	You eat {0}, and your strength comes back.
+6271	You have no errands.
+6272	You need to report to {0}.
+6273	whoever gave the errand
+6274	or
+6275	"Not done yet: {0}."
+6276	"The job's not done yet."
+6277	"{0} hasn't been taken yet!"
+6278	"You haven't been to {0} yet!"
+6279	"I want {0} {1}; have you brought enough?"
+6280	{0} experience
+6281	{0} potential
+6282	{0} {1}
+6283	title: {0}
+6284	stripped of {0} rank
+6285	{0} righteousness
+6286	{0} wickedness
+6287	ascending the throne as emperor
+6288	...but a censor impeached you for corruption: stripped of your posts, with half your property fined
+6289	an immortal's fate (from now on you walk the road of cultivation; realm: {0})
+6290	{0} reports back to {1}.
+6291	{0}\nYou complete the errand "{1}" and receive {2}.
+6292	a word of thanks
+6293	\n(It can never be done now: {0})
+6294	Give up which one? {0}

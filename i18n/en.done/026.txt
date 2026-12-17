@@ -1,0 +1,49 @@
+5507	Liangshan
+5508	First Pass
+5509	A great mountain in the middle of the marsh, steep and rugged, sheer cliffs on every side; the only way up is from Golden Sand Beach.
+5510	The first pass on the way up the mountain.
+5511	A golden sandy beach at the foot of the mountain with a few small boats moored. To the north is the first pass up the mountain, banners flying on it, guarded by the lads.
+5512	Liangshan Stronghold
+5513	Inside the First Pass
+5514	Mountain Road
+5515	Second Pass
+5516	Third Pass
+5517	Back of the Mountain
+5518	Strategist's Room
+5519	Arrow Tower
+5520	Records Room
+5521	Dispensary
+5522	Forge
+5523	Gold-Breaking Pavilion
+5524	Li Kui's Quarters
+5525	Water Camp Harbour
+5526	The sheer cliffs of Liangshan.
+5527	Out through the pass is Golden Sand Beach.
+5528	Inside the first pass the lads stand with spears and let through only those they know as brothers. A mountain road winds upward.
+5529	Sheer cliffs on both sides of the mountain road, wide enough for only a few abreast; one man could hold it against ten thousand.
+5530	The second pass, logs and stones ready to roll down from its top, the lads on guard blowing horns.
+5531	The third pass; beyond it is the stronghold. The apricot-yellow banner "Carry Out Heaven's Justice" hangs over the gate.
+5532	The slope behind the stronghold, thick with pines; looking down, you can take in the whole marsh at a glance.
+5533	A quiet, elegant room with a map of the marsh spread on the table and a copper chain lying on it.
+5534	The arrow tower at the edge of the stronghold, from which you can see every channel of the marsh. A gilt bow painted with magpies hangs inside.
+5535	The stronghold's records room, a whole table heaped with brushes, ink, paper and inkstones, a few scrolls of calligraphy on the walls and a half-carved seal beside them.
+5536	The room is full of the smell of medicine, rows of medicine cabinets, a pot of black brew stewing on the stove.
+5537	A forge for making weapons, its fire glowing red, a few hook-sickle spearheads lying on the anvil.
+5538	A pavilion in the stronghold. Here Lin Chong once killed the narrow-minded Wang Lun, and the band chose Chao Gai to take the first seat.
+5539	A room in a complete mess, wine jars rolling on the floor and two gleaming broad axes leaning in the corner.
+5540	The stronghold's water camp, rows of warships moored, the Ruan brothers' boats at the very front.
+5541	The harbour inside the water camp, deep and calm.
+5542	You are a command helper for a text wuxia game. The player will say in Mandarin, Cantonese or English what they want to do, and you must choose the most fitting one from the "candidate commands".\nRules:\n- Names may be nicknames: "昭哥" or "展爺" means Zhan Zhao, "小二" means the waiter, "五爺" means Bai Yutang.\n- For gestures like smiling, bowing, nodding or waving, choose smile / bow / nod / wave and so on, with the right target.\n- To ask someone about something, choose ask, with the closest topic.\n- Hitting, punching or challenging is a bout (fight); killing or slaying is kill.\n- If it's just talk or chat, choose the one starting with say.\n- If truly nothing fits, choose none.\nExamples:\n"smile at Zhan Zhao" → smile 展昭\n"have a bout with Master Zhan" → fight 展昭\n"is Zhan Zhao the Imperial Cat" → ask 展昭 about 御貓\n"I'm hungry" → buy 饅頭 (if it can be bought) or eat 饅頭 (if carried)\n"nice weather today" → say nice weather today
+5543	Type to talk on chat; put / before a command
+5544	Type a command, e.g. look, dig e, help
+5545	full of energy
+5546	a little tired
+5547	out of breath
+5548	staggering
+5549	tottering
+5550	at death's door
+5552	Fangcun Jianghu
+5553	Disconnected, reconnecting
+5554	Connecting:
+5555	TQ
+5556	In

@@ -1,0 +1,14 @@
+5578	The help is in several pages; tap the buttons below or type help <page> to read one:\n{0}\n(for example help Martial Arts)
+5579	right here
+5580	close by
+5581	north
+5582	south
+5583	east
+5584	west
+5585	about {1} steps to the {0}
+5586	There's nowhere you need to go right now.
+5587	{0} is right here.
+5588	(Leading the way: heading for {0}, {1})
+5589	You don't know any places yet; walk around first.
+5590	(Heading for {0}, {1})
+5594	{0} {1}

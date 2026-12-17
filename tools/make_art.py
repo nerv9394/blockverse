@@ -202,6 +202,158 @@ banner = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150">
 <text x="255" y="107.5" text-anchor="middle" font-family="Noto Serif TC, Songti TC, serif" font-size="11" fill="#fff1e0" transform="rotate(-6 255 103)">俠</text>
 </svg>'''
 
+
+# --- architecture drawn properly (owner 2026-12-17: 「背景 style ok 但場景畫太差，似墓多於城，可否成熟 d？」): real Chinese buildings,
+# walls with doors and lattice windows, roofs with a straight ridge, concave slopes and eaves that sweep up at the corners, in
+# three depths (far pale, middle, near solid with dark ink detail) so a town reads as a town
+INK = "#1b140d"
+def tone(depth):
+    """fill and opacity for a depth: 0 far, 1 middle, 2 near"""
+    return [("url(#f)", .55), ("url(#m)", .8), ("url(#n)", 1)][depth]
+
+def roof_path(x, top, w, r, e):
+    """a hip roof seen from the front: ridge, concave slopes, eaves turning up at both corners"""
+    l, rr = x - e, x + w + e
+    rl, rrx = x + w * .2, x + w * .8
+    return (f"M{l-7:.1f} {top-9:.1f} Q{l+2:.1f} {top+1:.1f} {l+12:.1f} {top+2:.1f} L{rr-12:.1f} {top+2:.1f} "
+            f"Q{rr-2:.1f} {top+1:.1f} {rr+7:.1f} {top-9:.1f} Q{rr-6:.1f} {top-r*.35:.1f} {rrx:.1f} {top-r:.1f} "
+            f"L{rl:.1f} {top-r:.1f} Q{l+6:.1f} {top-r*.35:.1f} {l-7:.1f} {top-9:.1f}Z")
+
+def building(x, ground, w, h, depth=2, storeys=1, door=True, sign=False, lantern=False):
+    fill, op = tone(depth)
+    out = []
+    base = ground
+    for s in range(storeys):
+        ww = w * (1 - .14 * s)
+        xx = x + (w - ww) / 2
+        hh = h if s == 0 else h * .75
+        top = base - hh
+        r = hh * .55 + 4
+        e = ww * .13 + 4
+        # wall
+        out.append(f'<rect x="{xx:.1f}" y="{top:.1f}" width="{ww:.1f}" height="{hh:.1f}" fill="{fill}" opacity="{op*.82:.2f}"/>')
+        if depth == 2:
+            # columns, door, lattice windows in dark ink
+            cols = 4 if ww > 50 else 2
+            for i in range(cols + 1):
+                cx = xx + 3 + (ww - 6) * i / cols
+                out.append(f'<rect x="{cx-1.2:.1f}" y="{top+2:.1f}" width="2.4" height="{hh-2:.1f}" fill="{INK}" opacity=".45"/>')
+            if s == 0 and door:
+                dw = min(16, ww * .22)
+                out.append(f'<rect x="{xx+ww/2-dw/2:.1f}" y="{base-hh*.62:.1f}" width="{dw:.1f}" height="{hh*.62:.1f}" fill="{INK}" opacity=".7"/>')
+            for side in (-1, 1):
+                if ww < 44: break
+                wx = xx + ww / 2 + side * ww * .28 - 6
+                wy = top + hh * (.25 if s else .22)
+                out.append(f'<rect x="{wx:.1f}" y="{wy:.1f}" width="12" height="{min(12, hh*.35):.1f}" fill="{INK}" opacity=".55"/>')
+                out.append(f'<path d="M{wx+4:.1f} {wy:.1f} v{min(12, hh*.35):.1f} M{wx+8:.1f} {wy:.1f} v{min(12, hh*.35):.1f} M{wx:.1f} {wy+min(12,hh*.35)/2:.1f} h12" stroke="{GOLD}" stroke-width=".8" opacity=".6"/>')
+        elif depth == 1 and s == 0 and door:
+            out.append(f'<rect x="{xx+ww/2-5:.1f}" y="{base-hh*.55:.1f}" width="10" height="{hh*.55:.1f}" fill="{INK}" opacity=".35"/>')
+        # roof, with a dark eave line under it
+        out.append(f'<path d="{roof_path(xx, top, ww, r, e)}" fill="{fill}" opacity="{op:.2f}"/>')
+        if depth >= 1:
+            out.append(f'<path d="M{xx-e+10:.1f} {top+2.5:.1f} H{xx+ww+e-10:.1f}" stroke="{INK}" stroke-width="1.6" opacity="{.25*depth:.2f}"/>')
+            # ridge ornaments (鴟吻) curling up at both ends
+            rl, rrx = xx + ww * .2, xx + ww * .8
+            out.append(f'<path d="M{rl:.1f} {top-r:.1f} q-3 -5 1 -8 M{rrx:.1f} {top-r:.1f} q3 -5 -1 -8" stroke="{GOLD}" stroke-width="2" fill="none" stroke-linecap="round" opacity="{op:.2f}"/>')
+        if s == 0 and storeys > 1:
+            # a balcony rail between the floors
+            out.append(f'<path d="M{xx:.1f} {top+3:.1f} h{ww:.1f}" stroke="{fill}" stroke-width="3" opacity="{op:.2f}"/>')
+        base = top - r * .45
+    if sign and depth == 2:
+        out.append(f'<rect x="{x+w/2-10:.1f}" y="{ground-h-2:.1f}" width="20" height="9" fill="#7a2a1a" opacity=".9"/>')
+    if lantern:
+        for lx in (x + 4, x + w - 4):
+            out.append(f'<path d="M{lx:.1f} {ground-h+3:.1f} v5" stroke="{GOLD}" stroke-width=".8"/><ellipse cx="{lx:.1f}" cy="{ground-h+12:.1f}" rx="4" ry="5.5" fill="#d9603a" opacity=".9"/>')
+    return "".join(out)
+
+def pagoda(x, ground, w, tiers, depth=0):
+    fill, op = tone(depth)
+    out, base = [], ground
+    for i in range(tiers):
+        ww = w * (1 - .1 * i)
+        h = 12 - i * .6
+        top = base - h
+        out.append(f'<rect x="{x-ww/2:.1f}" y="{top:.1f}" width="{ww:.1f}" height="{h:.1f}" fill="{fill}" opacity="{op*.8:.2f}"/>')
+        out.append(f'<path d="{roof_path(x-ww/2, top, ww, 7, ww*.18)}" fill="{fill}" opacity="{op:.2f}"/>')
+        base = top - 5
+    out.append(f'<path d="M{x:.1f} {base:.1f} v-12" stroke="{GOLD}" stroke-width="1.5" opacity="{op:.2f}"/>')
+    return "".join(out)
+
+def wall(y, h, depth=2, crenel=False):
+    fill, op = tone(depth)
+    out = [f'<rect x="-5" y="{y}" width="410" height="{h}" fill="{fill}" opacity="{op*.85:.2f}"/>']
+    if crenel:
+        out += [f'<rect x="{x}" y="{y-7}" width="11" height="8" fill="{fill}" opacity="{op*.85:.2f}"/>' for x in range(0, 400, 20)]
+    if depth == 2:
+        out += [f'<path d="M-5 {y+yy} H405" stroke="{INK}" stroke-width=".8" opacity=".25"/>' for yy in range(8, h, 9)]
+    return "".join(out)
+
+def tree(x, ground, s=1.0, depth=2):
+    fill, op = tone(depth)
+    return (f'<path d="M{x:.1f} {ground:.1f} q-2 -{16*s:.1f} 1 -{30*s:.1f}" stroke="{fill}" stroke-width="{3*s:.1f}" fill="none" opacity="{op:.2f}"/>'
+            + "".join(f'<ellipse cx="{x+dx*s:.1f}" cy="{ground-dy*s:.1f}" rx="{rx*s:.1f}" ry="{ry*s:.1f}" fill="{fill}" opacity="{op*.9:.2f}"/>'
+                      for dx, dy, rx, ry in ((0, 38, 14, 10), (-11, 30, 10, 8), (11, 31, 10, 8), (0, 46, 9, 7))))
+
+def ground_line(y, depth=2):
+    fill, op = tone(depth)
+    return f'<rect x="-5" y="{y}" width="410" height="{260-y}" fill="{fill}" opacity="{op*.6:.2f}"/>'
+
+lands["town"] = land(FAR + MIST.format(y=146) + pagoda(320, 168, 26, 6, 0) +
+    building(10, 176, 60, 20, 0) + building(90, 172, 70, 22, 0) + building(200, 174, 64, 20, 0) +
+    MIST.format(y=170) +
+    building(-10, 208, 84, 30, 1, 2) + building(140, 204, 90, 28, 1) + building(300, 210, 100, 30, 1, 2) +
+    tree(110, 230, 1.1, 1) +
+    building(30, 250, 110, 40, 2, door=True) + building(250, 252, 120, 42, 2, lantern=True) + ground_line(250))
+
+lands["street"] = land(FAR + MIST.format(y=146) + pagoda(200, 160, 22, 5, 0) +
+    building(130, 178, 40, 16, 0) + building(232, 178, 40, 16, 0) +
+    building(80, 196, 60, 24, 1, sign=True) + building(262, 196, 60, 24, 1) +
+    '<path fill="url(#m)" opacity=".55" d="M150 260 L186 186 L214 186 L250 260Z"/>' +
+    building(-30, 246, 120, 46, 2, 2, sign=True, lantern=True) + building(310, 246, 120, 46, 2, 2, lantern=True) +
+    ground_line(246))
+
+lands["shop"] = land(FAR + MIST.format(y=150) +
+    building(20, 186, 70, 24, 0) + building(300, 186, 80, 24, 0) +
+    building(-20, 244, 140, 52, 2, 2, sign=True, lantern=True) + building(130, 240, 140, 50, 2, sign=True, lantern=True) +
+    building(280, 244, 140, 52, 2, 2, sign=True, lantern=True) +
+    ''.join(f'<path d="M{x} {y} h12 v34 l-6 -5 l-6 5Z" fill="#7a2a1a" opacity=".85"/>' for x, y in ((112, 196), (262, 198))) +
+    ground_line(244) +
+    f'<g stroke="{GOLD}" stroke-width="1.6" fill="none"><path d="M176 254 Q200 248 224 254"/><path d="M180 254 v-6 M220 254 v-6"/></g>' +
+    '<path fill="url(#n)" d="M172 254 h14 l-2 6 h-10Z M214 254 h14 l-2 6 h-10Z"/>')
+
+lands["hall"] = land(FAR + MIST.format(y=150) +
+    building(100, 196, 200, 56, 2, 2, door=True) +
+    ''.join(f'<rect x="{40-i*10}" y="{196+i*8}" width="{320+i*20}" height="7" fill="url(#n)" opacity="{.95-i*.12:.2f}"/>' for i in range(5)) +
+    '<rect x="44" y="180" width="16" height="16" fill="url(#n)"/><rect x="340" y="180" width="16" height="16" fill="url(#n)"/>' +
+    f'<g stroke="{GOLD}" stroke-width="1.6"><path d="M16 236 V150 M384 236 V150"/></g>' +
+    '<path fill="#7a2a1a" opacity=".85" d="M16 152 h18 l-4 8 l4 8 h-18Z M384 152 h-18 l4 8 l-4 8 h18Z"/>')
+
+lands["temple"] = land(FAR + MIST.format(y=160) +
+    '<path fill="url(#m)" d="M0 260 Q120 176 260 186 Q340 196 400 226 L400 260Z" opacity=".8"/>' +
+    pagoda(290, 176, 40, 7, 1) +
+    building(120, 200, 110, 34, 2, 2) +
+    ''.join(f'<rect x="{140+i*5}" y="{252-i*9}" width="{70-i*10}" height="3" fill="url(#n)" opacity=".8"/>' for i in range(6)) +
+    tree(56, 250, 1.4, 2) + tree(350, 252, 1.1, 2))
+
+lands["square"] = land(FAR + MIST.format(y=150) +
+    building(-20, 206, 100, 30, 1, 2) + building(300, 206, 120, 32, 1, 2) + building(110, 192, 70, 22, 0) +
+    '<rect x="194" y="150" width="12" height="96" fill="url(#n)"/>' +
+    ''.join(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="url(#n)" opacity="{o}"/>' for cx, cy, rx, ry, o in ((200, 140, 78, 34, .95), (154, 160, 44, 22, .85), (248, 158, 48, 22, .85), (200, 114, 52, 24, .85))) +
+    f'<g stroke="{GOLD}" stroke-width="1.2" opacity=".85"><path d="M166 170 v44 M176 172 v38 M224 172 v42 M234 170 v34"/></g>' +
+    '<rect x="252" y="208" width="44" height="28" fill="url(#n)"/><rect x="258" y="236" width="4" height="16" fill="url(#n)"/><rect x="286" y="236" width="4" height="16" fill="url(#n)"/>' +
+    f'<g stroke="{INK}" stroke-width="1.4" opacity=".55"><path d="M258 216 h32 M258 222 h26 M258 228 h30"/></g>' +
+    '<rect x="94" y="236" width="34" height="14" fill="url(#n)"/><path fill="url(#n)" d="M88 236 h46 l-6 -8 h-34Z"/>' +
+    ground_line(248))
+
+lands["gate"] = land(FAR + MIST.format(y=146) +
+    wall(178, 82, 2, crenel=True) +
+    building(130, 172, 140, 34, 2, 2, door=False) +
+    '<path fill="#120c08" opacity=".8" d="M172 260 V214 Q200 188 228 214 V260Z"/>' +
+    f'<path d="M172 214 Q200 188 228 214" stroke="{GOLD}" stroke-width="2" fill="none"/>' +
+    f'<g stroke="{GOLD}" stroke-width="1.6"><path d="M120 170 V120 M280 170 V120"/></g>' +
+    '<path fill="#b3341f" opacity=".9" d="M120 120 h18 l-4 6 l4 6 h-18Z M280 120 h18 l-4 6 l4 6 h-18Z"/>')
+
 css = ["/* written by tools/make_art.py: ink-wash pictures for the page (owner 2026-12-17: 圖像功夫). Edit the script, not this file. */"]
 css.append(f":root {{ --art-backdrop: {uri(backdrop)}; --art-banner: {uri(banner)}; }}")
 # the card picture written out in full too, not only through a variable (owner 2026-12-17: nothing showed on an iPhone)

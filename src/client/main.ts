@@ -2440,7 +2440,7 @@ function renameId<T>(v: T, from: string, to: string): T {
  */
 function startHosting(pass?: string): void {
   if (mode !== "local") { out(mode === "host" ? tr("你已經開了房，房號：{0}　密碼：{1}", roomCode, roomPass) : tr("你現在在別人的房間，請先 leave。"), "err"); return; }
-  if (!peerAvailable()) { out(tr("這個環境無法使用點對點連線。請用 GitHub Pages 版本：https://nerv9394.github.io/blockverse/"), "err"); return; }
+  if (!peerAvailable()) { out(tr("這個環境無法使用點對點連線。請改用「開房間」（經伺服器），或在一般瀏覽器開這個遊戲。"), "err"); return; }
   if (!me().character) { out(tr("請先建立角色。"), "err"); return; }
   save();
   const uid = guestUid();
@@ -2497,7 +2497,7 @@ function startJoin(code: string, pass?: string): void {
   // one word for both kinds of room: a 線上房 you have been in goes to the server
   const onlineKept = onlineRooms().find((r) => r.code === code);
   if (onlineKept && roomServer()) { joinOnline(code, pass ?? onlineKept.pass, null); return; }
-  if (!peerAvailable()) { out(tr("這個環境無法使用點對點連線。請用 GitHub Pages 版本：https://nerv9394.github.io/blockverse/"), "err"); return; }
+  if (!peerAvailable()) { out(tr("這個環境無法使用點對點連線。請改用「開房間」（經伺服器），或在一般瀏覽器開這個遊戲。"), "err"); return; }
   save();
   const kept = loadRoom(code);
   const word = pass ?? kept?.pass ?? "";

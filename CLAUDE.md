@@ -320,7 +320,8 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
    without its journal. Tested in Node with fake WebSockets (test/server.test.mjs). Deployed by Cloudflare's own Git build
    (connected to this repo: `npm run build`, then `npx wrangler deploy` reading the root `wrangler.toml`, which also serves
    dist/ as static assets) at https://blockverse.luxchord.workers.dev; `.github/workflows/server.yml` is a spare way (secrets). Client:
-   `online new [密碼]`, `online <code> <密碼>`, `online server <網址>` (`blockverse.server`, else `ROOM_SERVER_DEFAULT` in
+   `online new [密碼]`, `online <code> <密碼>`, `online server <網址>` (`blockverse.server`, else the page's own origin when the room server serves it (`servedByServer`:
+   not github.io or localhost; owner 2026-12-17: a link without a user name, so a new address needs no code change), else `ROOM_SERVER_DEFAULT` in
    net.ts); the server's rooms come first in 多人房間 once a server is known; `join` serves both kinds (a code kept as online goes to the server, an unknown code is tried there); rooms are joined and opened by buttons (owner 2026-12-15: a `#joinSheet` form with 房號 and 密碼 fields, `openJoin`); a lost link just reconnects; a guest idle `ONLINE_IDLE_MS` (5 min, not fighting, sitting or in a battle) is let go (`idleOut`) so the server can sleep (Durable Objects bill wall time while a socket is open), and the next tap or command (`run` / `act`) rejoins; characters come in new or by 帶入. Map: other players are the first
    character of their name on their own colour (`playerColor`), with a key; NPCs and beasts are marked by their first character, except on a tile with a sign (a CJK glyph: shops,
    halls), which keeps it and shows a small dot. Later: optional always-on server

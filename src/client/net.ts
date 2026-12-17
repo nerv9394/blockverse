@@ -90,8 +90,18 @@ export function joinRoom(code: string, onOpen: (l: Link) => void, onError: (msg:
 
 /** Where the room server is: set by `online server <網址>` (kept in this browser), else the built-in address. */
 export const ROOM_SERVER_DEFAULT = "https://blockverse.luxchord.workers.dev";
+/** The page's own address when it is served by the room server itself (its workers.dev name or a domain of its own), so a
+ *  new address needs no change here (owner 2026-12-17: the link should not show a user name). */
+function servedByServer(): string | undefined {
+  try {
+    const h = location.hostname;
+    if (!h || h === "localhost" || /^[\d.]+$/.test(h) || h.endsWith(".github.io") || location.protocol === "file:") return undefined;
+    return location.origin;
+  } catch { return undefined; }
+}
 export function roomServer(): string {
-  try { return localStorage.getItem("blockverse.server") || ROOM_SERVER_DEFAULT; } catch { return ROOM_SERVER_DEFAULT; }
+  const base = servedByServer() ?? ROOM_SERVER_DEFAULT;
+  try { return localStorage.getItem("blockverse.server") || base; } catch { return base; }
 }
 
 /** Connect to a room on the server (making it when `create` holds a password and a seed). */

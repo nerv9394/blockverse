@@ -610,7 +610,8 @@ tappable. Inside (CSS `order`): exits named by where they lead and things on the
 clamped to two lines (tap to open; sky and surroundings show only when opened); people last, at the card's foot: one or two as
 pills, more as one line (`.folkline`, 「此處 5 人：」) turning through their names every 2.2s (`tickerTimer`; tap the name to meet
 them, ▾ opens all as pills, tapping those folds back) (owner: 「人物一多就不好看，壓下面像 promote 一行跳，要睇再打開」). Nothing is
-painted behind text one reads: the landscape, sun / moon and weather live only in a `.band` behind the room's name (the old
+painted behind text one reads: the landscape, sun / moon and weather live only in a `.band` behind the room's name (a 58px
+strip of sky coloured by the hour: day blue, dawn and dusk orange to red, night dark with stars; owner: 「看不到時間變化圖」) (the old
 `.views::before/::after` backdrop and `#fx` are switched off). Tapping the title folds the card (`blockverse.fold`). Three tabs (owner 2026-12-17: 「現場文字只要 popup 剛發生，like message；
 show all 或者去新 tab 睇，tab 加 history」): 江湖 = the room panel (taking the whole page: the card fills it, the description, sky and surroundings show whole, the
 people line sits at the card's foot; owner: 「為何場景卡不全高？」) with notices floating over its foot (`#live`, `liveMode`; owner: 「不佔位置，

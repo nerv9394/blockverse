@@ -354,6 +354,68 @@ lands["gate"] = land(FAR + MIST.format(y=146) +
     f'<g stroke="{GOLD}" stroke-width="1.6"><path d="M120 170 V120 M280 170 V120"/></g>' +
     '<path fill="#b3341f" opacity=".9" d="M120 120 h18 l-4 6 l4 6 h-18Z M280 120 h18 l-4 6 l4 6 h-18Z"/>')
 
+
+# --- ink-wash, simple lines (owner 2026-12-17: 「太複雜…水墨風格，簡單線條」): the town pictures are a few brush strokes, pale ink on
+# the dark card, with one soft wash for the land; most of the picture is left empty, as in a 水墨 painting. These replace the
+# detailed buildings above.
+PALE = "#f1dcae"
+WASH = '<filter id="w"><feGaussianBlur stdDeviation="5"/></filter>'
+def ink(svg_body):
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><defs>{WASH}</defs>{svg_body}</svg>'
+def stroke(d, w=2.0, o=.85):
+    return f'<path d="{d}" fill="none" stroke="{PALE}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" opacity="{o}"/>'
+def wash(d, o=.22):
+    return f'<path d="{d}" fill="{PALE}" opacity="{o}" filter="url(#w)"/>'
+def hills(o=.16):
+    return wash("M0 200 Q70 150 140 182 Q210 140 290 176 Q350 150 400 170 L400 260 L0 260Z", o)
+def house(x, y, w, h, s=1.0, o=.85):
+    """one roof in a single stroke with upturned ends, a ridge, and two wall strokes"""
+    e = w * .14
+    roof = f"M{x-e-6:.0f} {y-6*s:.0f} Q{x-e+4:.0f} {y+1:.0f} {x+8:.0f} {y:.0f} L{x+w-8:.0f} {y:.0f} Q{x+w+e-4:.0f} {y+1:.0f} {x+w+e+6:.0f} {y-6*s:.0f}"
+    slope = f"M{x+w*.18:.0f} {y-h*.5:.0f} Q{x+2:.0f} {y-h*.2:.0f} {x-e+2:.0f} {y-2:.0f} M{x+w*.82:.0f} {y-h*.5:.0f} Q{x+w-2:.0f} {y-h*.2:.0f} {x+w+e-2:.0f} {y-2:.0f}"
+    ridge = f"M{x+w*.16:.0f} {y-h*.5:.0f} L{x+w*.84:.0f} {y-h*.5:.0f}"
+    walls = f"M{x+4:.0f} {y+3:.0f} v{h*.7:.0f} M{x+w-4:.0f} {y+3:.0f} v{h*.7:.0f}"
+    return stroke(roof, 3.2 * s, o) + stroke(slope, 1.5 * s, o * .8) + stroke(ridge, 2.4 * s, o) + stroke(walls, 1.8 * s, o * .7)
+def tower(x, y, tiers=5, s=1.0, o=.6):
+    out = ""
+    for i in range(tiers):
+        w = (22 - i * 2.5) * s
+        out += stroke(f"M{x-w/2-4:.0f} {y-i*11*s-3:.0f} Q{x-w/2:.0f} {y-i*11*s+1:.0f} {x:.0f} {y-i*11*s:.0f} Q{x+w/2:.0f} {y-i*11*s+1:.0f} {x+w/2+4:.0f} {y-i*11*s-3:.0f}", 1.8 * s, o)
+    return out + stroke(f"M{x:.0f} {y-(tiers-1)*11*s:.0f} v{-12*s:.0f}", 1.2, o)
+def willow(x, y, o=.7):
+    return stroke(f"M{x} {y} q2 -26 -4 -46", 2.4, o) + "".join(stroke(f"M{x-4} {y-44} q{dx} 10 {dx*1.4:.0f} {l}", 1, o * .8) for dx, l in ((-14, 34), (-6, 40), (6, 38), (14, 30)))
+def pine(x, y, o=.8):
+    return stroke(f"M{x} {y} q-4 -30 -20 -46", 3, o) + "".join(stroke(f"M{x+dx-14} {y-dy} h{l}", 3.4, o) for dx, dy, l in ((-12, 46, 30), (-4, 34, 26), (-14, 24, 22)))
+def lantern(x, y):
+    return f'<circle cx="{x}" cy="{y}" r="4" fill="#d9603a" opacity=".85"/>'
+def ground(y, o=.5):
+    return stroke(f"M10 {y} Q200 {y+3} 390 {y}", 1.4, o)
+
+lands["town"] = ink(hills() + tower(320, 170, 6, .9, .45) +
+    house(40, 200, 90, 34) + house(170, 214, 70, 26, .8, .7) + house(260, 206, 96, 34) + willow(150, 240, .6) + ground(242))
+lands["street"] = ink(hills(.12) + tower(200, 172, 5, .8, .4) +
+    house(10, 196, 110, 40) + house(282, 196, 110, 40) + house(110, 186, 50, 20, .7, .6) + house(240, 186, 50, 20, .7, .6) +
+    stroke("M170 250 L194 200 M230 250 L206 200", 1.4, .55) + lantern(60, 214) + lantern(340, 214))
+lands["shop"] = ink(hills(.12) +
+    house(30, 190, 150, 44) + house(220, 196, 150, 40) +
+    stroke("M70 196 v40", 6, .55) + stroke("M300 202 v36", 6, .55) + lantern(110, 206) + lantern(150, 206) + lantern(260, 210) +
+    ground(246))
+lands["hall"] = ink(hills(.1) +
+    house(80, 150, 240, 50) + house(110, 190, 180, 46, .9) +
+    "".join(stroke(f"M{70-i*12} {226+i*8} H{330+i*12}", 1.6, .7 - i * .1) for i in range(4)))
+lands["temple"] = ink(wash("M0 260 Q120 176 260 186 Q340 196 400 226 L400 260Z", .2) +
+    house(120, 204, 100, 34) + tower(300, 200, 7, 1, .7) +
+    "".join(stroke(f"M{150+i*4} {256-i*9} h{40-i*8}", 1.6, .7) for i in range(5)) + pine(70, 248))
+lands["square"] = ink(hills(.12) + house(10, 206, 80, 30, .8, .6) + house(310, 206, 80, 30, .8, .6) +
+    stroke("M200 246 q-3 -40 2 -82", 6, .85) + stroke("M201 180 q-20 -14 -48 -10 M203 172 q24 -14 50 -6", 2.4, .75) +
+    wash("M120 150 Q150 96 200 104 Q252 92 282 146 Q240 170 200 162 Q160 172 120 150Z", .32) +
+    stroke("M164 168 v40 M236 168 v34", 1, .55) +
+    stroke("M254 214 h40 v22 h-40Z M262 236 v12 M286 236 v12", 1.6, .8) + ground(248))
+lands["gate"] = ink(hills(.12) +
+    stroke("M0 190 H150 M250 190 H400", 2.4, .8) + "".join(stroke(f"M{x} 190 v-7 h10 v7", 1.4, .7) for x in list(range(4, 150, 22)) + list(range(256, 400, 22))) +
+    stroke("M150 190 V250 M250 190 V250", 2.2, .8) + stroke("M178 250 V222 Q200 200 222 222 V250", 2.4, .85) +
+    house(140, 170, 120, 34) + stroke("M0 250 H400", 1.4, .5))
+
 css = ["/* written by tools/make_art.py: ink-wash pictures for the page (owner 2026-12-17: 圖像功夫). Edit the script, not this file. */"]
 css.append(f":root {{ --art-backdrop: {uri(backdrop)}; --art-banner: {uri(banner)}; }}")
 # the card picture written out in full too, not only through a variable (owner 2026-12-17: nothing showed on an iPhone)

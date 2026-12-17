@@ -618,8 +618,8 @@ Playtest 2026-12-17 (owner: 「test 各條成長 path，從 create 人物開始�
 that person on a button of their own in the deck (`{name}…`, the room card's turning name line may be showing someone else);
 接任務 and 交差 close the person's menu so the 帶路 they bring shows; lessons read 學基本拳腳 3 and say why they stop (・經驗不足 /
 ・師已盡, greyed); a person's menu and its 學藝 / 買賣 / 問話 sheets carry the person's name as title. 大蛇 (respawn 900) and 龐昱
-(2880) had no respawn and came back every 90 ticks with 1000 / 3000 exp. Balance tools: ../sim/fights.mjs (blow-for-blow
-win rates by experience tier, the game's own `strike`) and ../sim/pace.mjs (hours per rank by fighting alone); findings for the
+(2880) had no respawn and came back every 90 ticks with 1000 / 3000 exp. Balance tools: tools/fights.mjs (`node tools/fights.mjs`, blow-for-blow
+win rates by experience tier, the game's own `strike`) and tools/pace.mjs (hours per rank by fighting alone); findings for the
 owner to decide: player 精氣神 maxima never grow with experience while NPCs' get √exp; NPC records list basics only, so they fight
 at half their level (bosses far weaker than their exp); few targets between 一流 and 宗師; late 修士 realms need ~1000 h of 打坐;
 unlimited rerolls of independent 13–18 attributes reward tapping.

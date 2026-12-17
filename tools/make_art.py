@@ -434,8 +434,9 @@ class Pic:
     def __init__(self, seed):
         self.r = random.Random(seed)
         self.defs, self.body, self.n = [INKF], [], 0
-    def svg(self):
-        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><defs>{"".join(self.defs)}</defs>{"".join(self.body)}</svg>'
+        self.vb = "0 0 400 260"
+    def svg(self, extra=""):
+        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{self.vb}"><defs>{"".join(self.defs)}</defs>{"".join(self.body)}{extra}</svg>'
     def brush(self, pts, w, tone=0, o=.9, taper=(0.25, 1, 0.2)):
         """a stroke through the points whose width swells and thins like a pressed brush"""
         if len(pts) < 2: return
@@ -621,6 +622,62 @@ def shanshui(kind):
 for _k in ["mountain", "forest", "field", "water", "road", "cave", "town", "street", "shop", "hall", "temple", "square", "gate"]:
     lands[_k] = shanshui(_k)
 
+
+
+# --- the rest in the same ink (owner 2026-12-17: 「其他都用同一畫風」): the opening banner, the app icon, the seals beside room
+# names and the dock icons are brushed too
+SERIF = "Noto Serif TC, Noto Serif CJK TC, Songti TC, STSong, PMingLiU, serif"
+def crane(p, x, y, s=1.0, tone=0, o=.9):
+    p.brush([(x - 26 * s, y + 4 * s), (x - 10 * s, y - 6 * s), (x, y)], 3 * s, tone, o, (0.2, 1, 0.5))
+    p.brush([(x, y), (x + 14 * s, y - 10 * s), (x + 34 * s, y - 8 * s)], 3 * s, tone, o, (0.5, 1, 0.2))
+    p.brush([(x - 2 * s, y + 1 * s), (x + 12 * s, y + 4 * s)], 2.2 * s, tone, o, (1, 1, 0.3))
+    p.brush([(x + 2 * s, y + 2 * s), (x - 6 * s, y + 14 * s)], 1.2 * s, tone, o * .8)
+def moon(p, x, y, r):
+    p.body.append(f'<circle cx="{x}" cy="{y}" r="{r * 2.2:.0f}" fill="#f4e6c6" opacity=".12" filter="url(#mist)"/>')
+    p.body.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fbeccb" opacity=".92" filter="url(#wet)"/>')
+def seal_block(x, y, size, text_lines, rot=-5):
+    fs = size * .4
+    t = "".join(f'<text x="{x + size / 2:.0f}" y="{y + size * (.44 + .42 * i):.0f}" text-anchor="middle" font-family="{SERIF}" font-weight="900" font-size="{fs:.0f}" fill="#fff1e0">{c}</text>' for i, c in enumerate(text_lines))
+    return (f'<g transform="rotate({rot} {x + size / 2:.0f} {y + size / 2:.0f})" filter="url(#dry)"><rect x="{x}" y="{y}" width="{size}" height="{size}" rx="{size * .08:.0f}" fill="#b8361f"/>'
+            f'<rect x="{x + size * .07:.0f}" y="{y + size * .07:.0f}" width="{size * .86:.0f}" height="{size * .86:.0f}" fill="none" stroke="#fff1e0" stroke-opacity=".75" stroke-width="{size * .025:.1f}"/>{t}</g>')
+
+# the banner
+_b = Pic(17)
+_b.vb = "0 0 400 170"
+moon(_b, 300, 48, 18)
+_b.range_(150, [(-10, .3), (40, .7), (110, .45), (170, .9), (240, .5), (330, .75), (410, .4)], 3, .35, 70)
+_b.mist(140, 24, .16)
+_b.range_(176, [(-10, .3), (30, .6), (90, .35), (330, .45), (390, .6), (430, .3)], 1, .5, 50)
+crane(_b, 232, 70, .8, 1, .85)
+banner = _b.svg(f'<text x="200" y="120" text-anchor="middle" font-family="{SERIF}" font-size="34" font-weight="700" letter-spacing="10" fill="#f6e3b6">方寸江湖</text>' + seal_block(318, 98, 26, ["俠"]))
+
+# the app icon (tools/icon.svg, rendered to public/icons by a headless browser)
+_i = Pic(23)
+_i.vb = "0 0 512 512"
+_i.body.append('<rect width="512" height="512" fill="#15110d"/>')
+for a, b in (((60, 60), (452, 62)), ((452, 60), (450, 452)), ((452, 452), (60, 450)), ((60, 452), (62, 60))):
+    _i.brush([a, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), b], 7, 1, .7, (0.6, 1, 0.5))
+moon(_i, 340, 176, 50)
+_i.range_(360, [(60, .3), (120, .7), (200, 1), (280, .6), (360, .85), (440, .5), (470, .3)], 2, .45, 150)
+_i.mist(330, 40, .2)
+_i.range_(450, [(60, .3), (110, .6), (180, .35), (380, .5), (430, .7), (470, .3)], 0, .6, 90)
+crane(_i, 250, 170, 1.6, 0, .9)
+_icon = _i.svg(seal_block(92, 92, 116, ["方", "寸"]))
+open("tools/icon.svg", "w").write(_icon.replace('viewBox="0 0 512 512"', 'viewBox="0 0 512 512" width="512" height="512"', 1))
+
+# seals: a rough cinnabar block with the sign brushed in white
+DRY_S = ('<filter id="d" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="5"/>'
+         '<feDisplacementMap in="SourceGraphic" scale=".9" xChannelSelector="R" yChannelSelector="G"/></filter>')
+def seal(inner):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><defs>{DRY_S}</defs><g filter="url(#d)"><rect x=".5" y=".5" width="19" height="19" rx="2" fill="#b8361f"/>'
+            f'<g fill="none" stroke="#fff1e0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{inner}</g></g></svg>')
+seals = {k: seal(v.split("<g ", 1)[1].split(">", 1)[1].rsplit("</g>", 1)[0]) for k, v in seals.items()}
+# dock icons: the same lines, roughened like a dry brush (they are masks, so the colour still follows the text)
+def icon(inner):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs>{DRY_S}</defs><g filter="url(#d)" fill="none" stroke="#000" stroke-width="2.1" '
+            f'stroke-linecap="round" stroke-linejoin="round">{inner}</g></svg>')
+dock = {k: icon(v.split("<g ", 1)[1].split(">", 1)[1].rsplit("</g>", 1)[0]) for k, v in dock.items()}
+
 css = ["/* written by tools/make_art.py: ink-wash pictures for the page (owner 2026-12-17: 圖像功夫). Edit the script, not this file. */"]
 css.append(f":root {{ --art-backdrop: {uri(backdrop)}; --art-banner: {uri(banner)}; }}")
 # the card picture written out in full too, not only through a variable (owner 2026-12-17: nothing showed on an iPhone)
@@ -628,7 +685,7 @@ css.append(f".scenebox .band::before {{ background-image: {uri(backdrop)}; backg
 for k, v in lands.items():
     css.append(f'.scenebox .scene[data-kind="{k}"] .band::before {{ background-image: {uri(v)}; }}')
 for k, v in seals.items():
-    css.append(f'.title[data-kind="{k}"]::before {{ content: ""; background-image: {uri(v)}, linear-gradient(160deg, #d4553a, #8f2414); background-size: 16px 16px, cover; background-position: center; background-repeat: no-repeat; }}')
+    css.append(f'.title[data-kind="{k}"]::before {{ content: ""; background-image: {uri(v)}; background-size: 100% 100%; background-repeat: no-repeat; background-color: transparent; }}')
 for k, v in dock.items():
     css.append(f'.dock button[data-tab="{k}"] b {{ font-size: 0; }} .dock button[data-tab="{k}"] b::before {{ content: ""; display: block; width: 22px; height: 22px; background: currentColor; -webkit-mask: {uri(v)} center / contain no-repeat; mask: {uri(v)} center / contain no-repeat; }}')
 open("public/art.css", "w").write("\n".join(css) + "\n")

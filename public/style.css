@@ -740,3 +740,5 @@ body:has(.scene.wiz) .controls { display: none; }
 /* snow: the flakes come from art.css (two random tiles); the near layer falls two tiles, the far one one tile, in the same time,
    so they move at different speeds, the far one drifting a little sideways (owner 2026-12-17: 「雪太密、太一致」) */
 @keyframes snowfall { from { background-position: 0 0, 0 0; } to { background-position: 0 440px, 140px 140px; } }
+/* the 世界 / join sheets fill the screen (owner 2026-12-17) */
+#worldSheet .sheet-card, #joinSheet .sheet-card { border-radius: 0; height: 100%; max-height: none; padding-top: calc(14px + env(safe-area-inset-top)); }

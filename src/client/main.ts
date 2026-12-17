@@ -1530,9 +1530,9 @@ function setChips(list: Chip[], inline = false): void {
 /** A sheet (☰ worlds and settings, the join form) covers the button area and the map, not the text (owner 2026-12-15:
  *  盡量文字區不要遮擋); it keeps at least 250px to work in, scrolling inside. */
 function placeSheet(el: HTMLElement): void {
-  const region = (mapShown ? $("navbar") : document.querySelector<HTMLElement>(".controls")!).getBoundingClientRect();
-  const top = region.height > 0 ? Math.max(0, Math.min(region.top, innerHeight - 250)) : 0;
-  el.style.top = `${Math.round(top)}px`;
+  // the 世界 / join sheets take the whole screen (owner 2026-12-17: 「世界 popup 為何不 full screen？」): a list of worlds
+  // and rooms is read on its own, nothing behind it needs to show
+  el.style.top = "0px";
 }
 
 /** A menu opens in the button area and nowhere else (owner 2026-12-15: 按鍵維持在按鍵區，不要擋文字): over the buttons and

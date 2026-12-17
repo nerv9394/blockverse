@@ -1992,8 +1992,9 @@ const WIZ_STEPS = ["名字", "種族", "性別", "天賦", "外觀"];
 function wizCard(step: number, title: string, hint: string, body: HTMLElement[]): void {
   const card = document.createElement("div");
   card.className = "scene wiz";
+  card.dataset.kind = "mountain";
   const dots = WIZ_STEPS.map((n, i) => `<span class="${i < step ? "done" : i === step ? "on" : ""}">${tr(n)}</span>`).join("");
-  card.innerHTML = `<p class="wizhead">${tr("建立你的角色")}</p><div class="wizsteps">${dots}</div><h2 class="wiztitle"></h2><p class="wizhint"></p><p class="wizerr" hidden></p>`;
+  card.innerHTML = `<div class="band" aria-hidden="true"><i class="sky"></i><i class="wx"></i></div><p class="wizhead">${tr("建立你的角色")}</p><div class="wizsteps">${dots}</div><h2 class="wiztitle"></h2><p class="wizhint"></p><p class="wizerr" hidden></p>`;
   card.querySelector(".wiztitle")!.textContent = title;
   card.querySelector(".wizhint")!.textContent = hint;
   card.append(...body);

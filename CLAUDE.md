@@ -609,7 +609,10 @@ Making a character is one card in the room panel, a step at a time (owner 2026-1
 screenshot where the last world's buttons lingered under the name question): `wizCard` shows the five steps (名字 種族 性別 天賦
 外觀) as a progress line, a question, a hint, an error line (`wizErr`) and the step's own input (`wizField`, with 下一步 / 略過)
 or big choices (races with their hints, a 4 × 2 grid of attributes, high green and low red, 重擲 / 就這樣); the typing bar, the
-history and the deck are hidden meanwhile (setChips clears the deck while not playing).
+history and the deck are hidden meanwhile (setChips clears the deck while not playing). Lighter (owner 2026-12-17: 「但好像很暗」):
+the creation card fills the page over a day landscape (a band like a room's), the controls hidden; the page rows are pinned by
+`grid-row` so a hidden status line or controls leave no dead space; the base colours were raised (--bg #1d1813, --panel
+#282119, brighter --muted and --line, lighter controls, chips and menu veil).
 Talk is one plain line (owner 2026-12-17: 「mud 好像有 bug 可以 hack channel」): `oneLine` (game.ts) strips control and format
 characters (line breaks, bidi overrides, zero-width) from say, emote, shout, channels, tell, clan talk, nick and the host's
 relayed chat (kind only say / emote); fixed tables read by a key from an action go through `own` (channels, travel; a `dir` must be

@@ -709,3 +709,23 @@ p.blow .st.lv5 b { color: #fff; background: #b3341f; }
 body:has(.scene.wiz) .scenebox { max-height: none; flex: 1; }
 .scenebox .scene.wiz > * { order: 0 !important; }
 .scenebox .scene.wiz > p { display: block; -webkit-line-clamp: unset; }
+/* lighter overall (owner 2026-12-17: 「但好像很暗」): a warmer, less black ground, brighter muted text and lines, a lighter
+   veil behind menus, and the creation card over a day landscape */
+:root { --bg: #1d1813; --panel: #282119; --muted: #b9aa8a; --line: #4d3f2d; }
+body { background:
+    radial-gradient(120% 60% at 50% -10%, rgba(226, 182, 92, .22), transparent 60%),
+    radial-gradient(90% 70% at 50% 110%, rgba(200, 67, 43, .12), transparent 60%),
+    var(--bg); }
+.controls { background: linear-gradient(180deg, #2a221a, #1d1812); }
+.popup { background: linear-gradient(180deg, #2e261d, #211b14); box-shadow: 0 -12px 28px rgba(0, 0, 0, .45), 0 0 0 100vmax rgba(0, 0, 0, .14); }
+.chip { background: linear-gradient(180deg, #3a2f23, #2a2219); }
+.scenebox .scene.wiz { background: none; position: relative; overflow: hidden; }
+.scenebox .scene.wiz > :not(.band) { position: relative; z-index: 1; }
+.scenebox .scene.wiz .band::after { background: linear-gradient(180deg, rgba(20, 15, 10, .25), rgba(20, 15, 10, .62) 40%, rgba(20, 15, 10, .55)); }
+.wiz .wizform input, .wiz .wizform textarea { background: rgba(20, 15, 10, .55); }
+.wiz .wizbtn.opt, .wiz .wizattrs div { background: rgba(30, 24, 17, .72); }
+body:has(.scene.wiz) .scenebox { display: flex; flex-direction: column; flex: 1 1 auto; max-height: none; }
+.scenebox .scene.wiz { flex: 1 0 auto; }
+body:has(.scene.wiz) .controls { display: none; }
+/* the page rows stay put when the status line or the controls are hidden (making a character left a dead third of the screen) */
+#app > .top { grid-row: 1; } #app > .status { grid-row: 2; } #app > .views { grid-row: 3; } #app > .navbar { grid-row: 4; } #app > .controls { grid-row: 5; }

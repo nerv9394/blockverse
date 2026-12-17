@@ -416,6 +416,211 @@ lands["gate"] = ink(hills(.12) +
     stroke("M150 190 V250 M250 190 V250", 2.2, .8) + stroke("M178 250 V222 Q200 200 222 222 V250", 2.4, .85) +
     house(140, 170, 120, 34) + stroke("M0 250 H400", 1.4, .5))
 
+
+# --- 水墨 done with the painters' techniques (owner 2026-12-17: 「還是不行，你可以參考別人畫畫 or 技巧」): tapered brush strokes
+# (thin-thick-thin, a dry, ragged edge from turbulence), graded washes that fade into mist (分染), ink in several tones from near
+# and dark to far and pale (墨分五色, 三遠), dots of moss (點苔), and most of the picture left empty (留白). Pale ink on the dark card.
+import math, random
+INKF = ('<filter id="dry" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/>'
+        '<feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>'
+        '<filter id="wet" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7" result="n"/>'
+        '<feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.2"/></filter>'
+        '<filter id="mist" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="12"/></filter>')
+TONE = ["#fbeccb", "#e6d3ab", "#c9b48c", "#a8977a"]   # 焦濃重淡: near is brightest on the dark card
+def grad(i, top, bottom, c, o):
+    return (f'<linearGradient id="g{i}" x1="0" y1="{top}" x2="0" y2="{bottom}" gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0" stop-color="{c}" stop-opacity="{o}"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></linearGradient>')
+class Pic:
+    def __init__(self, seed):
+        self.r = random.Random(seed)
+        self.defs, self.body, self.n = [INKF], [], 0
+    def svg(self):
+        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><defs>{"".join(self.defs)}</defs>{"".join(self.body)}</svg>'
+    def brush(self, pts, w, tone=0, o=.9, taper=(0.25, 1, 0.2)):
+        """a stroke through the points whose width swells and thins like a pressed brush"""
+        if len(pts) < 2: return
+        # densify with a quadratic smoothing
+        P = []
+        Q = [pts[0]] + list(pts) + [pts[-1]]
+        for i in range(1, len(Q) - 2):
+            p0, p1, p2, p3 = Q[i - 1], Q[i], Q[i + 1], Q[i + 2]
+            for t in range(8):
+                f = t / 8
+                P.append(tuple(.5 * (2 * p1[k] + (-p0[k] + p2[k]) * f + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * f * f + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * f ** 3) for k in (0, 1)))
+        P.append(pts[-1])
+        L, R = [], []
+        n = len(P)
+        for i, (x, y) in enumerate(P):
+            a, b = P[max(0, i - 1)], P[min(n - 1, i + 1)]
+            dx, dy = b[0] - a[0], b[1] - a[1]
+            d = math.hypot(dx, dy) or 1
+            nx, ny = -dy / d, dx / d
+            f = i / (n - 1)
+            s = taper[0] + (taper[1] - taper[0]) * math.sin(min(1, f / .35) * math.pi / 2) if f < .35 else taper[1] + (taper[2] - taper[1]) * ((f - .35) / .65) ** 1.6
+            hw = w * s / 2 * (1 + self.r.uniform(-.12, .12))
+            L.append((x + nx * hw, y + ny * hw)); R.append((x - nx * hw, y - ny * hw))
+        d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in L + R[::-1]) + "Z"
+        self.body.append(f'<path d="{d}" fill="{TONE[tone]}" opacity="{o}" filter="url(#dry)"/>')
+    def wash(self, d, tone=2, o=.35, top=150, bottom=260):
+        self.n += 1
+        self.defs.append(grad(self.n, top, bottom, TONE[tone], o))
+        self.body.append(f'<path d="{d}" fill="url(#g{self.n})" filter="url(#wet)"/>')
+    def mist(self, y, h=26, o=.18):
+        self.body.append(f'<ellipse cx="200" cy="{y + h / 2}" rx="260" ry="{h * .7:.0f}" fill="#f4e6c6" opacity="{o * .7:.2f}" filter="url(#mist)"/>')
+    def dots(self, x, y, n=6, spread=10, tone=0, o=.85):
+        for _ in range(n):
+            self.body.append(f'<circle cx="{x + self.r.uniform(-spread, spread):.1f}" cy="{y + self.r.uniform(-spread*.4, spread*.4):.1f}" r="{self.r.uniform(.9, 2):.1f}" fill="{TONE[tone]}" opacity="{o}"/>')
+    # --- things
+    def range_(self, base, peaks, tone, o, height):
+        """a range of rounded peaks: each a soft curve, the ridge brushed in broken pieces (thick where it turns), a graded wash
+        fading into the mist below it (分染), and moss dots along the crest (點苔)"""
+        for (x, h) in peaks[1:-1]:
+            w = self.r.uniform(38, 70)
+            hh = h * height
+            pts = []
+            for k in range(-6, 7):
+                t = k / 6
+                y = base - hh * math.exp(-t * t * 2.6) * (1 + self.r.uniform(-.06, .06))
+                pts.append((x + t * w, y))
+            d = f"M{pts[0][0]:.0f} {base+4} " + " ".join(f"L{a:.1f} {b:.1f}" for a, b in pts) + f" L{pts[-1][0]:.0f} {base+4}Z"
+            self.wash(d, tone, o, base - hh, base + 6)
+            # only the summit is brushed, in one or two pieces, so crests behind never cross the ones in front
+            top = pts[3:10]
+            k = self.r.randint(2, 5)
+            for seg in (top[:k + 1], top[k:]):
+                if len(seg) >= 2 and self.r.random() < .9:
+                    self.brush(seg, 2.4 if tone < 2 else 1.6, tone, min(1, o * 1.8), (0.2, 1, 0.15))
+            if tone <= 2:
+                self.dots(x, base - hh + 4, 4, w * .35, tone, o * 1.4)
+    def roof(self, x, y, w, tone=0, o=.9, s=1.0):
+        """a roof in two strokes: the eave sweeping up at both ends, and the ridge; a pale wash for the wall"""
+        e = w * .16
+        rh = max(14, w * .2) * s
+        self.brush([(x - e - 6, y - 12 * s), (x - e + 4, y - 2 * s), (x + w * .25, y + 2 * s), (x + w * .75, y + 2 * s), (x + w + e - 4, y - 2 * s), (x + w + e + 6, y - 12 * s)], 4.6 * s, tone, o, (0.15, 1, 0.12))
+        self.brush([(x + w * .18, y - rh), (x + w * .5, y - rh - 1), (x + w * .82, y - rh)], 3 * s, tone, o * .9, (0.5, 1, 0.5))
+        self.brush([(x + w * .18, y - rh), (x + w * .02, y - rh * .45), (x - e + 2, y - 3 * s)], 1.6 * s, tone, o * .7, (0.6, 1, 0.3))
+        self.brush([(x + w * .82, y - rh), (x + w * .98, y - rh * .45), (x + w + e - 2, y - 3 * s)], 1.6 * s, tone, o * .7, (0.6, 1, 0.3))
+        self.wash(f"M{x + w * .18:.0f} {y - rh:.0f} L{x + w * .82:.0f} {y - rh:.0f} L{x + w + e:.0f} {y:.0f} L{x - e:.0f} {y:.0f}Z", tone, o * .45, y - rh, y + 2)
+        self.body.append(f'<rect x="{x + w / 2 - 4 * s:.0f}" y="{y + 6 * s:.0f}" width="{8 * s:.0f}" height="{12 * s:.0f}" fill="{TONE[tone]}" opacity="{o * .5:.2f}" filter="url(#dry)"/>')
+        self.wash(f"M{x+2} {y+2} H{x+w-2} V{y+20*s} H{x+2}Z", min(3, tone + 1), o * .35, y, y + 22 * s)
+        self.brush([(x + 3, y + 3), (x + 3, y + 18 * s)], 1.2 * s, tone, o * .6, (0.5, 1, 0.5))
+        self.brush([(x + w - 3, y + 3), (x + w - 3, y + 18 * s)], 1.2 * s, tone, o * .6, (0.5, 1, 0.5))
+    def pagoda(self, x, y, tiers, s=1.0, tone=2, o=.6):
+        for i in range(tiers):
+            w = (24 - i * 2.6) * s
+            yy = y - i * 11 * s
+            self.brush([(x - w / 2 - 4, yy - 4 * s), (x - w / 2 + 3, yy), (x + w / 2 - 3, yy), (x + w / 2 + 4, yy - 4 * s)], 2.8 * s, tone, o, (0.2, 1, 0.2))
+        self.brush([(x, y - tiers * 11 * s + 6), (x, y - tiers * 11 * s - 8)], 1.2, tone, o)
+    def pine(self, x, y, s=1.0, tone=0, o=.9):
+        self.brush([(x, y), (x - 3 * s, y - 20 * s), (x - 10 * s, y - 36 * s), (x - 22 * s, y - 46 * s)], 4 * s, tone, o, (1, .8, .3))
+        for dx, dy, l in ((-26, 46, 30), (-14, 34, 26), (-20, 22, 22), (-4, 40, 18)):
+            self.brush([(x + dx * s, y - dy * s), (x + (dx + l / 2) * s, y - (dy + 2) * s), (x + (dx + l) * s, y - dy * s)], 4.5 * s, tone, o * .9, (0.3, 1, 0.3))
+    def willow(self, x, y, s=1.0, tone=1, o=.8):
+        self.brush([(x, y), (x + 2 * s, y - 24 * s), (x - 4 * s, y - 46 * s)], 3.4 * s, tone, o, (1, .7, .3))
+        for dx, l in ((-16, 36), (-8, 42), (2, 44), (12, 38), (20, 30)):
+            self.brush([(x - 4 * s, y - 46 * s), (x + dx * .6 * s, y - 40 * s), (x + dx * s, y - (46 - l) * s)], 1.1 * s, tone, o * .8, (0.6, 1, 0.1))
+    def ripples(self, y0, y1, n=7, tone=1, o=.55):
+        for _ in range(n):
+            x = self.r.uniform(10, 360); y = self.r.uniform(y0, y1); l = self.r.uniform(20, 50)
+            self.brush([(x, y), (x + l / 2, y - 1.5), (x + l, y)], 1.6, tone, o, (0.2, 1, 0.1))
+    def boat(self, x, y, s=1.0, tone=0, o=.9):
+        self.brush([(x - 22 * s, y - 4 * s), (x - 10 * s, y + 2 * s), (x + 12 * s, y + 2 * s), (x + 24 * s, y - 5 * s)], 4 * s, tone, o, (0.3, 1, 0.3))
+        self.brush([(x + 2 * s, y), (x + 4 * s, y - 14 * s)], 1.6 * s, tone, o)
+        self.dots(x + 3 * s, y - 16 * s, 2, 1.5, tone, o)
+    def figure(self, x, y, tone=0, o=.9):
+        self.brush([(x, y), (x + 1, y - 9)], 3, tone, o, (1, .8, .5)); self.dots(x + 1, y - 11, 1, 0, tone, o)
+    def lantern(self, x, y):
+        self.body.append(f'<circle cx="{x}" cy="{y}" r="3.5" fill="#d9603a" opacity=".85" filter="url(#dry)"/>')
+    def wall(self, y, x0=-5, x1=405, tone=1, o=.8, crenel=True):
+        self.brush([(x0, y), ((x0 + x1) / 2, y + 1), (x1, y)], 3, tone, o, (0.8, 1, 0.8))
+        if crenel:
+            for x in range(int(x0) + 6, int(x1), 20):
+                self.brush([(x, y - 1), (x, y - 7), (x + 9, y - 7), (x + 9, y - 1)], 1.6, tone, o * .8, (1, 1, 1))
+        self.wash(f"M{x0} {y} H{x1} V{y+40} H{x0}Z", tone + 1, o * .3, y, y + 40)
+
+def shanshui(kind):
+    p = Pic(sum(map(ord, kind)))
+    far = [(-10, .3), (40, .6), (90, .4), (150, .8), (210, .5), (270, .7), (330, .45), (410, .55)]
+    mid = [(-10, .2), (60, .5), (120, .3), (200, .6), (280, .35), (350, .5), (410, .3)]
+    if kind in ("mountain", "temple"):
+        p.range_(150, [(-10, .3), (60, .9), (110, .5), (170, 1), (230, .55), (300, .85), (360, .4), (410, .6)], 3, .35, 90)
+        p.mist(150)
+        p.range_(200, mid, 2, .45, 60)
+        p.mist(198, 20, .14)
+    else:
+        p.range_(165, far, 3, .3, 55)
+        p.mist(160)
+    if kind == "mountain":
+        p.range_(250, [(-10, .3), (40, .8), (90, .4), (130, .2)], 1, .55, 70)
+        p.pine(360, 252, 1.2)
+        p.roof(70, 196, 34, 1, .8, .6)
+        p.figure(150, 238)
+    elif kind == "temple":
+        p.pagoda(300, 196, 7, 1, 1, .8)
+        p.roof(140, 208, 80, 0)
+        for i in range(5): p.brush([(160 + i * 4, 250 - i * 8), (200 - i * 4, 250 - i * 8)], 1.6, 1, .7, (1, 1, 1))
+        p.pine(60, 252, 1.3)
+    elif kind == "forest":
+        for x, s in ((30, 1.2), (80, .9), (120, 1.4), (300, 1.1), (350, 1.5), (390, .9)):
+            p.pine(x, 252, s, 0 if s > 1 else 1, .85)
+        p.mist(222, 20, .14)
+        p.brush([(180, 258), (196, 236), (206, 214)], 2, 1, .6)
+    elif kind == "field":
+        for y in (214, 232, 250):
+            p.brush([(0, y), (130, y - 6), (260, y + 2), (400, y - 4)], 1.8, 1, .55, (0.3, 1, 0.3))
+        p.willow(90, 246, 1.2)
+        p.roof(270, 214, 50, 1, .8, .7)
+        p.dots(160, 236, 10, 30, 1, .6)
+    elif kind == "water":
+        p.ripples(200, 250, 9)
+        p.boat(200, 220, 1.2)
+        p.range_(250, [(-10, .3), (30, .7), (70, .3), (100, .1)], 1, .5, 50)
+        p.dots(40, 214, 8, 14, 0, .8)
+    elif kind == "road":
+        p.brush([(150, 262), (180, 232), (176, 212), (206, 192)], 9, 2, .4, (1, .6, .2))
+        p.willow(80, 246, 1.2)
+        p.figure(196, 206, 1)
+        p.roof(250, 186, 40, 2, .6, .6)
+    elif kind == "cave":
+        p.wash("M0 0 H400 V260 H330 Q336 130 280 90 Q200 40 120 90 Q64 130 70 260 H0Z", 2, .5, 0, 260)
+        p.brush([(72, 258), (74, 170), (120, 92), (200, 56), (280, 92), (326, 170), (330, 258)], 4, 1, .8, (0.6, 1, 0.6))
+        for x in (140, 180, 230, 262): p.brush([(x, 80), (x + 2, 100)], 3, 1, .7, (1, .6, .1))
+        p.body.append('<path d="M194 236 q4 -14 8 -20 q2 10 6 12 q2 -6 0 -12 q10 10 6 22Z" fill="#e0703a" opacity=".85"/>')
+    elif kind == "town":
+        p.pagoda(330, 178, 6, .9, 2, .5)
+        p.roof(40, 204, 80, 0, .95, 1.2); p.roof(170, 214, 50, 1, .7, .8); p.roof(262, 202, 90, 0, .95, 1.2)
+        p.willow(150, 250, 1, 1, .6)
+    elif kind == "street":
+        p.pagoda(200, 176, 5, .8, 2, .45)
+        p.roof(10, 202, 90, 0, .95, 1.3); p.roof(300, 202, 90, 0, .95, 1.3); p.roof(120, 190, 40, 1, .65, .7); p.roof(240, 190, 40, 1, .65, .7)
+        p.brush([(172, 258), (196, 206)], 1.6, 1, .6); p.brush([(228, 258), (204, 206)], 1.6, 1, .6)
+        p.lantern(60, 226); p.lantern(340, 226); p.figure(206, 232)
+    elif kind == "shop":
+        p.roof(30, 198, 130, 0, .95, 1.3); p.roof(240, 202, 130, 0, .95, 1.3)
+        p.brush([(70, 204), (70, 236)], 7, 1, .55, (1, 1, .7)); p.brush([(310, 208), (310, 238)], 7, 1, .55, (1, 1, .7))
+        p.lantern(120, 212); p.lantern(150, 212); p.lantern(260, 216)
+        p.figure(200, 246)
+    elif kind == "hall":
+        p.roof(110, 158, 180, 0, .95, 1.4); p.roof(90, 200, 220, 0, .95, 1.3)
+        for i in range(4): p.brush([(70 - i * 12, 232 + i * 8), (330 + i * 12, 232 + i * 8)], 1.6, 1, .7 - i * .1, (1, 1, 1))
+    elif kind == "square":
+        p.roof(0, 212, 80, 1, .7, .8); p.roof(320, 212, 80, 1, .7, .8)
+        p.brush([(200, 252), (198, 210), (204, 170)], 8, 0, .9, (1, .8, .5))
+        p.brush([(201, 186), (180, 176), (156, 178)], 3, 0, .85); p.brush([(203, 178), (226, 168), (252, 172)], 3, 0, .85)
+        p.wash("M118 160 Q150 104 200 112 Q254 100 286 156 Q240 178 200 170 Q160 180 118 160Z", 1, .45, 100, 180)
+        p.dots(200, 140, 16, 60, 0, .7)
+        p.brush([(254, 216), (296, 216)], 2.4, 0, .85, (1, 1, 1)); p.brush([(256, 216), (256, 246)], 1.6, 0, .8); p.brush([(294, 216), (294, 246)], 1.6, 0, .8)
+        p.figure(150, 248)
+    elif kind == "gate":
+        p.wall(196)
+        p.brush([(176, 258), (176, 226), (200, 206), (224, 226), (224, 258)], 3.2, 0, .9, (1, 1, 1))
+        p.roof(140, 178, 120, 0, .95, 1.1)
+        p.figure(120, 250, 1)
+    return p.svg()
+
+for _k in ["mountain", "forest", "field", "water", "road", "cave", "town", "street", "shop", "hall", "temple", "square", "gate"]:
+    lands[_k] = shanshui(_k)
+
 css = ["/* written by tools/make_art.py: ink-wash pictures for the page (owner 2026-12-17: 圖像功夫). Edit the script, not this file. */"]
 css.append(f":root {{ --art-backdrop: {uri(backdrop)}; --art-banner: {uri(banner)}; }}")
 # the card picture written out in full too, not only through a variable (owner 2026-12-17: nothing showed on an iPhone)

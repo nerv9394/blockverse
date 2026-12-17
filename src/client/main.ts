@@ -368,6 +368,11 @@ function artKind(x: number, y: number): string {
   }
   // a road out in the wild takes its picture from what it runs through (owner 2026-12-17: 「路應該要分類，不止一種背景」)
   if (tile === "road") {
+    // just outside a town or place: the road in, with the wall ahead (owner 2026-12-17: 「城內城外官道也要不同」)
+    for (let r = 1; r <= 6; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+      if (w.isTown(x + dx, y + dy) || w.placeAt(x + dx, y + dy)?.place) return "outskirts";
+    }
     if (rocks >= 3 && rocks >= trees) return "pass";
     if (trees >= 4) return "woodpath";
     if (wet >= 4) return "riverroad";

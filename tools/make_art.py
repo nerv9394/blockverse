@@ -853,6 +853,44 @@ seals.update({
     "bridge": seal('<path d="M2 14 Q10 4 18 14"/><path d="M6 14 Q10 9 14 14"/><path d="M2 17 q2 -2 4 0 t4 0 t4 0 t4 0"/>'),
 })
 
+
+# --- the road outside the walls and the 官道 itself apart (owner 2026-12-17: 「城內城外官道也要不同」)
+def road2(kind):
+    p = Pic(sum(map(ord, kind)) + 303)
+    if kind == "outskirts":
+        # the road into town: the wall and its gate tower ahead on the right, a tea stall under a willow by the road, travellers
+        p.range_(156, [(-10, .2), (40, .5), (100, .3), (420, .1)], 3, .28, 50)
+        p.mist(146, 26, .16)
+        p.brush([(200, 196), (300, 186), (410, 180)], 3, 1, .75, (0.8, 1, 0.5))
+        for x in range(206, 400, 20): p.brush([(x, 196 - (x - 200) * .08), (x, 189 - (x - 200) * .08), (x + 9, 189 - (x - 200) * .08), (x + 9, 196 - (x - 200) * .08)], 1.4, 1, .7, (1, 1, 1))
+        p.wash("M200 196 L410 180 L410 222 L200 226Z", 2, .3, 180, 226)
+        oblique(p, 280, 182, 70, 24, 10, 1, .8, k=.08, s=.9)
+        p.brush([(0, 262), (100, 240), (200, 222), (280, 210)], 10, 2, .35, (1, .6, .2))
+        p.willow(60, 236, 1.2, 1, .75)
+        p.roof(84, 226, 40, 1, .8, .7)
+        p.brush([(96, 238), (96, 250)], 1.2, 1, .6); p.brush([(118, 238), (118, 250)], 1.2, 1, .6)
+        crowd(p, 140, 260, 244, 218, 4); donkey(p, 180, 236)
+    elif kind == "road":
+        # the 官道 across open country: a broad road running far off, a roadside pavilion (長亭) and a milestone, a rider
+        p.range_(170, [(-10, .3), (60, .6), (140, .4), (220, .2), (300, .15), (420, .1)], 3, .3, 55)
+        p.mist(158, 28, .16)
+        p.brush([(400, 262), (300, 236), (220, 214), (170, 196), (140, 184)], 16, 2, .3, (1, .7, .15))
+        p.brush([(250, 262), (210, 236), (180, 214), (158, 196), (140, 184)], 1.2, 1, .4, (0.5, 1, 0.2))
+        # 長亭: four posts and a pyramid roof
+        p.brush([(48, 214), (80, 202), (112, 214)], 3.6, 0, .9, (0.2, 1, 0.2)); p.brush([(80, 202), (80, 194)], 1.4, 0, .8)
+        for x in (56, 104): p.brush([(x, 216), (x, 244)], 1.6, 0, .8)
+        p.wash("M48 214 L80 202 L112 214Z", 1, .5, 200, 214)
+        p.brush([(330, 250), (330, 232)], 4, 1, .7, (1, 1, 1))
+        # a rider on the road
+        donkey(p, 196, 222, 1.3); person(p, 204, 214, 1)
+        p.willow(370, 240, 1, 1, .6)
+    return p.svg()
+
+for _k in ("outskirts", "road"):
+    lands[_k] = road2(_k)
+seals["outskirts"] = seal('<path d="M2 9 H18"/><path d="M4 9 v-3 M8 9 v-3 M12 9 v-3 M16 9 v-3"/><path d="M8 18 Q10 13 10 9 M12 18 Q11 13 10 9"/>')
+seals["road"] = seal('<path d="M3 9 L10 5 L17 9"/><path d="M5 9 v6 M15 9 v6"/><path d="M8 18 L10 11 M13 18 L11 11"/>')
+
 css = ["/* written by tools/make_art.py: ink-wash pictures for the page (owner 2026-12-17: 圖像功夫). Edit the script, not this file. */"]
 css.append(f":root {{ --art-backdrop: {uri(backdrop)}; --art-banner: {uri(banner)}; }}")
 # the card picture written out in full too, not only through a variable (owner 2026-12-17: nothing showed on an iPhone)

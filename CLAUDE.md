@@ -609,9 +609,11 @@ pills, more as one line (`.folkline`, 「此處 5 人：」) turning through the
 them, ▾ opens all as pills, tapping those folds back) (owner: 「人物一多就不好看，壓下面像 promote 一行跳，要睇再打開」). Nothing is
 painted behind text one reads: the landscape, sun / moon and weather live only in a `.band` behind the room's name (the old
 `.views::before/::after` backdrop and `#fx` are switched off). Tapping the title folds the card (`blockverse.fold`). Three tabs (owner 2026-12-17: 「現場文字只要 popup 剛發生，like message；
-show all 或者去新 tab 睇，tab 加 history」): 江湖 = the room panel and under it the live strip `#live` (`liveMode`: a copy of
-each line since your own last command, `mirror`, cleared by `freshLive` when you run one; at most `LIVE_MAX` 10, each a small
-notice card), with 全部記錄 › (`#allBtn`); 記錄 = the whole history `#log`; 聊天. Lines rewritten in place go through `setLine`
+show all 或者去新 tab 睇，tab 加 history」): 江湖 = the room panel (taking the whole page) with notices floating over its foot (`#live`, `liveMode`; owner: 「不佔位置，
+顯示 2 秒後消失，一次最多 3 個，打殺可以更多」): `mirror` copies each new line as a notice that fades after `LIVE_MS` 2s (a long line
+up to 5s; ×1.5 in a fight), at most `LIVE_MAX` 3 (`LIVE_MAX_FIGHT` 6 while fighting or in a battle); a table or a long page you
+asked for (`.box`, over 120 characters: 狀態, 說明…) stays (`.stay`) until tapped or your next command (`freshLive`); echoes and
+walk markers are not shown as notices; 記錄 = the whole history `#log` (`#allBtn` is no longer shown); 聊天. Lines rewritten in place go through `setLine`
 so both copies follow. Before a character exists (making one) 江湖 shows the history itself. The history
 (`#log`) keeps only a quiet marker of the way walked (`.moved`: — 廣場邊 → 北大街 —), its first line fading in under the panel;
 plain steps are not echoed. It stays at its end unless the player's own finger or wheel scrolled it up (layout changes never

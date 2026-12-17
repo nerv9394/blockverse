@@ -511,3 +511,15 @@ body[data-weather="fog"] .scenebox .band .wx { background: linear-gradient(180de
   color: var(--gold); background: rgba(226, 182, 92, .06); border: 1px solid rgba(226, 182, 92, .25); }
 .allbtn[hidden] { display: none; }
 .tab { padding: 0 12px; }
+
+/* ===== notices float, take no room, go after a moment (owner 2026-12-17) ===== */
+.views > .live { position: absolute; left: 10px; right: 10px; bottom: 8px; top: auto; flex: none; max-height: 70%; overflow: hidden;
+  padding: 0; z-index: 5; pointer-events: none; display: flex; flex-direction: column; justify-content: flex-end; background: none; }
+.live > p { pointer-events: auto; margin: 6px 0 0; padding: 7px 12px; border-radius: 12px; font-size: 15px;
+  background: rgba(24, 19, 13, .94); border: 1px solid rgba(226, 182, 92, .35); box-shadow: 0 6px 16px rgba(0, 0, 0, .55);
+  transition: opacity .4s, transform .4s; }
+.live > p.gone { opacity: 0; transform: translateY(-6px); }
+.live > .moved, .live > .echo { display: none; }
+body:has(#live:not([hidden])) .scenebox { max-height: none; flex: 1; }
+.live > p.stay { max-height: 60vh; overflow-y: auto; }
+.live > p.stay::after { content: "（按一下收起）"; display: block; margin-top: 4px; color: var(--muted); font-size: 12px; text-align: right; }

@@ -87,17 +87,29 @@ function out(text: string, cls = ""): HTMLParagraphElement {
 // tab 睇，tab 加 history」): under the room panel only what happened since your last command shows, a few lines like
 // notices; the whole story is on the 記錄 tab. ----------
 const liveEl = $("live");
-const LIVE_MAX = 10;
+/** Notices float over the page without taking room, fade after a moment, three at most; in a fight more stay a little
+ *  longer (owner 2026-12-17: 「不佔位置，顯示 2 秒後消失，一次最多 3 個，打殺可以更多」). */
+const LIVE_MAX = 3, LIVE_MAX_FIGHT = 6, LIVE_MS = 2000;
 const mirrors = new WeakMap<HTMLElement, HTMLElement>();
 const liveMode = () => !wizard && !!game?.players.get(ME)?.character;
+const fighting = () => { const m = game?.players.get(ME)?.martial; return !!(m?.fight || m?.battle); };
 function mirror(p: HTMLElement): void {
   const c = p.cloneNode(true) as HTMLElement;
   c.onclick = p.onclick;
   c.classList.add("fresh");
   mirrors.set(p, c);
   liveEl.append(c);
-  while (liveEl.childElementCount > LIVE_MAX) liveEl.firstElementChild!.remove();
-  toEnd(liveEl);
+  const max = fighting() ? LIVE_MAX_FIGHT : LIVE_MAX;
+  while (liveEl.childElementCount > max) liveEl.firstElementChild!.remove();
+  // a table or a long page you asked for (狀態, 說明, 技能…) stays until you tap it or run another command; anything else goes
+  // after two seconds, a long line a little later (at most five)
+  if (c.classList.contains("box") || (c.textContent?.length ?? 0) > 120) {
+    c.classList.add("stay");
+    c.onclick = p.onclick ?? (() => { c.classList.add("gone"); window.setTimeout(() => c.remove(), 400); });
+    return;
+  }
+  const ms = Math.min(5000, LIVE_MS + Math.max(0, (c.textContent?.length ?? 0) - 20) * 40) * (fighting() ? 1.5 : 1);
+  window.setTimeout(() => { c.classList.add("gone"); window.setTimeout(() => c.remove(), 400); }, ms);
 }
 /** A history line rewritten in place (the way walked) is rewritten in the live strip too. */
 function setLine(p: HTMLElement, text: string): void {
@@ -187,7 +199,7 @@ function showView(v: View | boolean): void {
   const live = v === "here" && liveMode();
   logEl.hidden = !(v === "hist" || (v === "here" && !live));
   liveEl.hidden = !live;
-  $("allBtn").hidden = !live;
+  $("allBtn").hidden = true;
   chatEl.hidden = v !== "chat";
   sceneEl.hidden = v !== "here" || !sceneEl.childElementCount;
   $("tabLog").setAttribute("aria-selected", String(v === "here"));

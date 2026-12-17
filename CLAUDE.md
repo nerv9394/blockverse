@@ -555,7 +555,8 @@ should be well organised and redesigned", then "pop up or scroll, too many butto
 swipes sideways (看, the people here, what can be done right now; `setChips(list, true)`); every other menu opens in the
 button area only, never over the text (owner 2026-12-15: 按鍵維持在按鍵區; `placePopup`: fixed over the buttons and the dock,
 or over the map while it has their place; it scrolls inside; the ☰ and join sheets take the whole screen,
-`placeSheet`, owner 2026-12-17) (`#popup`: a header with the menu's name as the way back (`menuTitle`, from the chip that opened it) and ✕, then a
+`placeSheet`, owner 2026-12-17; the ☰ sheet is three cards, worlds / rooms / settings, owner: 「ui 要執一下」: each world a row with its seed and who
+lives there or when last played (`whenText`), the current one lit jade; the new-world field in the worlds card; 開房間 and 加入房間 side by side, the rarer ways small under them) (`#popup`: a header with the menu's name as the way back (`menuTitle`, from the chip that opened it) and ✕, then a
 3-column grid; a label over six characters spans two; … opens a submenu and shows ›; people green, fighting red); a
 one-off command closes it (run → showMain), menus that re-open themselves stay. A fixed dock at the bottom (眼前 / 去 /
 武功 / 背包 / 更多: `openTab`, the open tab lit, tapping it again closes its menu; 更多 holds 狀態 氣血 任務 指引 建造… 說明

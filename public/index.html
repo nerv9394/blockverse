@@ -104,30 +104,36 @@
 </div>
 <div id="worldSheet" class="sheet" hidden>
   <div class="sheet-card">
-    <div class="sheet-head"><strong id="worldLabel">世界</strong><button class="chip" data-close>✕</button></div>
-    <form id="newWorld" class="new">
-      <input id="seedInput" placeholder="輸入 seed，例如 dragon" autocomplete="off" maxlength="40">
-      <button type="button" id="randomSeed" class="chip" aria-label="隨機 seed">🎲</button>
-      <button type="submit" class="chip primary">進入</button>
-    </form>
-    <p class="hint">同一個 seed 一定生成同一個世界。每個世界有自己的角色和進度。</p>
-    <h3 class="sheet-sub">我的世界（單機）</h3>
-    <div id="worldList" class="list"></div>
-    <h3 class="sheet-sub">多人房間</h3>
-    <div id="roomList" class="list"></div>
-    <h3 class="sheet-sub">設定</h3>
-    <div id="aiRow" class="ai-row" hidden>
-      <div class="grow"><strong>AI 幫手</strong><br><span id="aiStatus" class="hint"></span></div>
-      <button id="aiBtn" type="button" class="chip" aria-pressed="false">關</button>
-    </div>
-    <div class="ai-row">
-      <div class="grow"><strong>搖桿</strong><br><span class="hint">在地圖旁邊放一個搖桿，按住拖動就一直走</span></div>
-      <button id="stickBtn" type="button" class="chip">右邊</button>
-    </div>
-    <div class="ai-row">
-      <div class="grow"><strong>語言</strong><br><span class="hint">Language</span></div>
-      <button id="langBtn" type="button" class="chip">繁體中文</button>
-    </div>
+    <div class="sheet-head"><strong id="worldLabel">世界</strong><button class="chip" data-close aria-label="關閉">✕</button></div>
+    <section class="sect">
+      <h3 class="sheet-sub">我的世界（單機）</h3>
+      <div id="worldList" class="list"></div>
+      <form id="newWorld" class="new">
+        <input id="seedInput" placeholder="開新世界：輸入 seed" autocomplete="off" maxlength="40">
+        <button type="button" id="randomSeed" class="chip" aria-label="隨機 seed">🎲</button>
+        <button type="submit" class="chip primary">進入</button>
+      </form>
+      <p class="hint">同一個 seed 一定生成同一個世界。每個世界有自己的角色和進度。</p>
+    </section>
+    <section class="sect">
+      <h3 class="sheet-sub">多人房間</h3>
+      <div id="roomList" class="list"></div>
+    </section>
+    <section class="sect">
+      <h3 class="sheet-sub">設定</h3>
+      <div id="aiRow" class="ai-row" hidden>
+        <div class="grow"><strong>AI 幫手</strong><br><span id="aiStatus" class="hint"></span></div>
+        <button id="aiBtn" type="button" class="chip" aria-pressed="false">關</button>
+      </div>
+      <div class="ai-row">
+        <div class="grow"><strong>搖桿</strong><br><span class="hint">在地圖旁邊放一個搖桿，按住拖動就一直走</span></div>
+        <button id="stickBtn" type="button" class="chip">右邊</button>
+      </div>
+      <div class="ai-row">
+        <div class="grow"><strong>語言</strong><br><span class="hint">Language</span></div>
+        <button id="langBtn" type="button" class="chip">繁體中文</button>
+      </div>
+    </section>
   </div>
 </div>
 

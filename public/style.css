@@ -742,3 +742,33 @@ body:has(.scene.wiz) .controls { display: none; }
 @keyframes snowfall { from { background-position: 0 0, 0 0; } to { background-position: 0 440px, 140px 140px; } }
 /* the 世界 / join sheets fill the screen (owner 2026-12-17) */
 #worldSheet .sheet-card, #joinSheet .sheet-card { border-radius: 0; height: 100%; max-height: none; padding-top: calc(14px + env(safe-area-inset-top)); }
+/* the 世界 sheet tidied (owner 2026-12-17: 「ui 要執一下」): three cards (worlds, rooms, settings) with a gold-ruled heading;
+   each world a row with its seed and, under it, who lives there or when it was last played, the one you are in lit jade; the
+   new-world field inside the worlds card; the two everyday room buttons side by side, the rarer ones small under them; delete
+   and forget quiet until pressed */
+#worldSheet .sheet-head { padding-bottom: 10px; border-bottom: 1px solid rgba(226, 182, 92, .25); margin-bottom: 14px; }
+#worldSheet .sheet-head strong { font-size: 20px; }
+#worldSheet .sect { background: rgba(255, 240, 210, .04); border: 1px solid rgba(226, 182, 92, .16); border-radius: 12px;
+  padding: 4px 12px 12px; margin-bottom: 14px; }
+#worldSheet .sheet-sub { font-family: var(--serif); color: var(--gold-hi); font-size: 15px; letter-spacing: .1em; margin: 10px 0 10px;
+  display: flex; align-items: center; gap: 10px; }
+#worldSheet .sheet-sub::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(226, 182, 92, .35), transparent); }
+#worldSheet .list { gap: 8px; }
+#worldSheet .new { margin-top: 10px; }
+#worldSheet .new input { background: rgba(0, 0, 0, .25); color: inherit; }
+#worldSheet .hint { margin: 8px 2px 2px; }
+.wrow .chip.grow { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 52px;
+  padding: 6px 14px; }
+.wrow .wname { font-size: 16px; }
+.wrow .wsub { font-size: 12px; color: var(--muted); }
+.wrow.here .chip.grow { border-color: var(--jade); box-shadow: inset 3px 0 0 var(--jade); cursor: default; }
+.wrow.here .wsub { color: var(--jade); }
+#worldSheet .del { min-height: 52px; border-color: transparent; color: var(--muted); font-size: 14px; }
+#worldSheet .del[data-confirm] { border-color: #a5483b; color: #f6a99d; background: rgba(165, 72, 59, .18); }
+#roomList .row .chip.primary { flex: 1; min-height: 48px; justify-content: center; text-align: center; }
+#roomList .row.minor .chip { flex: 1; min-height: 38px; font-size: 13px; background: transparent; border-color: rgba(226, 182, 92, .22);
+  color: var(--muted); padding: 0 8px; }
+#roomList .wrow .chip.grow { min-height: 46px; }
+#worldSheet .ai-row { padding: 10px 0; margin: 0; }
+#worldSheet .ai-row:last-child { border-bottom: none; }
+#worldSheet .ai-row .chip { min-width: 96px; justify-content: center; }

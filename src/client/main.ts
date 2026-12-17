@@ -2398,11 +2398,17 @@ function openWorlds(): void {
     list.append(p);
   }
   for (const w of worlds) {
-    const row = document.createElement("div"); row.className = "row";
+    const here = mode !== "guest" && game?.world.seedText === w.seed;
+    const row = document.createElement("div"); row.className = here ? "row wrow here" : "row wrow";
     const open = document.createElement("button");
     open.className = "chip grow";
-    open.textContent = w.seed + (game?.world.seedText === w.seed ? tr("（目前）") : "");
-    open.onclick = () => { closeSheet(); openWorld(w.seed); };
+    // the seed, and under it who lives there (the world you are in) or when it was last played
+    const name = document.createElement("span"); name.className = "wname"; name.textContent = w.seed;
+    const sub = document.createElement("span"); sub.className = "wsub";
+    const who = here ? game?.players.get(ME)?.character?.name : undefined;
+    sub.textContent = here ? (who ? tr("目前・{0}", who) : tr("目前")) : whenText(w.updated);
+    open.append(name, sub);
+    open.onclick = () => { closeSheet(); if (!here) openWorld(w.seed); };
     const del = document.createElement("button");
     del.className = "del"; del.textContent = tr("刪除");
     del.onclick = () => {
@@ -2415,6 +2421,18 @@ function openWorlds(): void {
   roomRows();
   $("worldSheet").hidden = false;
   placeSheet($("worldSheet"));
+}
+
+/** When a world was last played, in plain words (今天 14:30, 昨天, 12 月 3 日). */
+function whenText(ms: number): string {
+  if (!ms) return "";
+  const d = new Date(ms), now = new Date();
+  const day = (x: Date) => Math.floor((x.getTime() - x.getTimezoneOffset() * 60000) / 86400000);
+  const gap = day(now) - day(d);
+  const hm = `${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`;
+  if (gap <= 0) return tr("今天 {0}", hm);
+  if (gap === 1) return tr("昨天 {0}", hm);
+  return tr("{0} 月 {1} 日", d.getMonth() + 1, d.getDate());
 }
 
 /** 多人房間 in the ☰ sheet (owner 2026-12-15: worlds and rooms are the same kind of thing, so they sit together). */
@@ -2436,8 +2454,13 @@ function roomRows(): void {
     return;
   }
   const server = !!roomServer();
-  if (server) row(button(tr("開房間"), "primary grow", () => run("online new")), button(tr("自訂密碼…"), "", () => openJoin("online")));
-  row(button(tr("加入房間…"), "primary grow", () => openJoin("join")));
+  // the two everyday ways side by side, the rarer ones smaller under them, then rooms you have been in
+  row(...(server ? [button(tr("開房間"), "primary grow", () => run("online new"))] : []), button(tr("加入房間…"), "primary grow", () => openJoin("join")));
+  if (server) {
+    const r = document.createElement("div"); r.className = "row minor";
+    r.append(button(tr("自訂密碼開房…"), "ghost", () => openJoin("online")), button(tr("用手機開房（不經伺服器）"), "ghost", () => run("host")));
+    list.append(r);
+  }
   // rooms you have been in: on the server, then on phones
   const kept = [...onlineRooms().map((r) => ({ code: r.code, online: true })), ...listRooms().map((r) => ({ code: r.code, online: false }))];
   for (const r of kept.slice(0, 10)) {
@@ -2450,9 +2473,9 @@ function roomRows(): void {
       roomRows();
     };
     const open = button(tr("房間 {0}{1}", r.code, r.online ? "" : tr("（手機直連）")), "grow", () => run(r.online ? `online ${r.code}` : `join ${r.code}`));
-    row(open, del);
+    open.classList.add("wrow-open");
+    const r2 = document.createElement("div"); r2.className = "row wrow"; r2.append(open, del); list.append(r2);
   }
-  if (server) row(button(tr("用手機開房（不經伺服器）"), "", () => run("host")));
 }
 
 /**

@@ -67,3 +67,21 @@ test("the public world's box is the feedback box, and says so; saves keep the fl
   const back = Game.load(JSON.parse(JSON.stringify(g.save())));
   assert.equal(back.public, true);
 });
+
+test("in the public world a taken name gets a number; the player keeps it by id when coming back", () => {
+  const g = new Game("pubnames", 6);
+  g.public = true;
+  g.addPlayer("a", "test"); g.addPlayer("b", "test");
+  assert.ok(g.apply({ type: "create", player: "a", name: "test", race: "human", gender: "male", roll: 1, total: true }).ok);
+  const r = g.apply({ type: "create", player: "b", name: "test", race: "human", gender: "male", roll: 2, total: true });
+  assert.ok(r.ok);
+  assert.equal(g.players.get("b").character.name, "test2");
+  // a saved copy loaded again still knows player b by its id, with the numbered name
+  const back = Game.load(JSON.parse(JSON.stringify(g.save())));
+  assert.equal(back.players.get("b").character.name, "test2");
+  // elsewhere a taken name is still refused
+  const h = new Game("private", 6);
+  h.addPlayer("a", "x"); h.addPlayer("b", "x");
+  h.apply({ type: "create", player: "a", name: "x", race: "human", gender: "male", roll: 1, total: true });
+  assert.equal(h.apply({ type: "create", player: "b", name: "x", race: "human", gender: "male", roll: 2, total: true }).ok, false);
+});

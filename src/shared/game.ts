@@ -2,7 +2,7 @@
 // so the same code can later run on a host and receive actions over the network.
 import { C, DUG_TILE } from "./content.js";
 import { World, key } from "./world.js";
-import { checkDesc, checkName, readTraits, rollAttributes, traitBonus, traitNames, traitPerk, type Character } from "./character.js";
+import { NAME_MAX, checkDesc, checkName, readTraits, rollAttributes, traitBonus, traitNames, traitPerk, type Character } from "./character.js";
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
 import { MEDITATE_MIN, baseMax, canRaise, effLevel, aloof, formatMoney, holdsDegree, karmaOf, meditateStep, growPools, neiliCap, newMartial, skillLevel, recover, type Martial } from "./martial.js";
 import { WEATHER_TICKS, clockAt, shichenNews, weatherAt } from "./time.js";
@@ -501,6 +501,19 @@ export class Game {
     return undefined;
   }
 
+  /** `name` if nobody else here has it; in the public world, where strangers meet, else the first free one with a number
+   *  after it (test → test2; owner 2026-12-18); undefined when taken in any other world. */
+  freeName(name: string, me?: Player): string | undefined {
+    const taken = (n: string) => [...this.players.values()].some((o) => o !== me && o.character?.name === n);
+    if (!taken(name)) return name;
+    if (!this.public) return undefined;
+    for (let i = 2; i < 1000; i++) {
+      const tail = String(i), base = [...name].slice(0, NAME_MAX - tail.length).join("");
+      if (!taken(base + tail)) return base + tail;
+    }
+    return undefined;
+  }
+
   /** Apply an action; successful ones are added to the journal with time `t`. */
   apply(a: Action, t = 0): Result {
     this.events = [];
@@ -569,11 +582,12 @@ export class Game {
         if (p.character) return { ok: false, message: tr("角色已經存在") };
         const err = checkName(a.character.name);
         if (err) return { ok: false, message: err };
-        for (const other of this.players.values()) {
-          if (other.character?.name === a.character.name) return { ok: false, message: tr("這個名字已經有人用了") };
-        }
+        const given = this.freeName(a.character.name, p);
+        if (!given) return { ok: false, message: tr("這個名字已經有人用了") };
         p.character = structuredClone(a.character);
-        p.name = a.character.name;
+        const renamed = given !== a.character.name ? tr("「{0}」已經有人用了，你在這裡叫「{1}」。\n", a.character.name, given) : "";
+        p.character.name = given;
+        p.name = given;
         p.inventory = {};
         for (const [id, n] of Object.entries(a.inventory)) {
           if (C.items.get(id) && n > 0) p.inventory[id] = Math.min(IMPORT_CAP, Math.floor(n));
@@ -583,7 +597,7 @@ export class Game {
         delete mm.fight; delete mm.busy; delete mm.faint;
         mm.money = Math.min(IMPORT_MONEY_CAP, Math.max(0, Math.floor(mm.money)));
         mm.bank = 0;
-        return { ok: true, message: tr("{0}帶著行裝，踏入這個世界。", p.name) };
+        return { ok: true, message: renamed + tr("{0}帶著行裝，踏入這個世界。", p.name) };
       }
       case "create": {
         if (p.character) return { ok: false, message: tr("角色已經建立了") };
@@ -592,19 +606,19 @@ export class Game {
         if (!C.races.has(a.race)) return { ok: false, message: tr("沒有這個種族") };
         const gender = C.genders.get(a.gender);
         if (!gender) return { ok: false, message: tr("沒有這個性別") };
-        for (const other of this.players.values()) {
-          if (other.character?.name === a.name.trim()) return { ok: false, message: tr("這個名字已經有人用了") };
-        }
+        const named = this.freeName(a.name.trim(), p);
+        if (!named) return { ok: false, message: tr("這個名字已經有人用了") };
+        const renamed = named !== a.name.trim() ? tr("「{0}」已經有人用了，你在這裡叫「{1}」。\n", a.name.trim(), named) : "";
         p.character = {
-          name: a.name.trim(), race: a.race, gender: gender.id,
+          name: named, race: a.race, gender: gender.id,
           attrs: rollAttributes(a.roll >>> 0, a.race, !!a.total), desc: a.desc?.trim() ?? "",
         };
         p.character.destiny = drawDestiny(a.roll >>> 0, p.character.name);
         p.name = p.character.name;
         const brought = p.character.desc ? this.giveTraits(p.character) : "";
         p.martial = newMartial(p.character.attrs);
-        if (brought) return { ok: true, message: tr("歡迎你，{0}。\n{1}", p.character.name, brought) };
-        return { ok: true, message: tr("歡迎你，{0}。", p.character.name) };
+        if (brought) return { ok: true, message: renamed + tr("歡迎你，{0}。\n{1}", p.character.name, brought) };
+        return { ok: true, message: renamed + tr("歡迎你，{0}。", p.character.name) };
       }
       case "retire": {
         if (a.confirm !== p.character!.name) return { ok: false, message: tr("要確認的話，請打 retire {0}", p.character!.name) };

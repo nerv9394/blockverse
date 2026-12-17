@@ -616,7 +616,8 @@ up to 5s; ×1.5 in a fight), at most `LIVE_MAX` 3 (`LIVE_MAX_FIGHT` 6 while figh
 asked for (`.box`, over 120 characters: 狀態, 說明…) stays (`.stay`) until tapped or your next command (`freshLive`); echoes and
 walk markers are not shown as notices; in a fight (`fightMode`, `body.fighting`; owner: 「戰鬥一個個 promote 好難跟」) the notices
 become one steady 戰況 panel in the lower half (`FIGHT_LINES` 40, no fading, your commands do not clear it), lingering
-`FIGHT_LINGER` 4s after the fight before clearing; 記錄 = the whole history `#log` (reached by its tab only; no extra button taking room, owner 2026-12-17); 聊天. Lines rewritten in place go through `setLine`
+`FIGHT_LINGER` 4s after the fight before clearing; while it lasts the top bar, the status line (a pulsing red rule), the
+clock, the open tab's underline and the room card turn red (owner: 「戰爭接狀態變色」); 記錄 = the whole history `#log` (reached by its tab only; no extra button taking room, owner 2026-12-17); 聊天. Lines rewritten in place go through `setLine`
 so both copies follow. Before a character exists (making one) 江湖 shows the history itself. The history
 (`#log`) keeps everything, rooms too (owner: 「記錄可以所有都包入去，連場景」): each room shown is copied in whole as a still card
 (`.scene.past`: no band, nothing tappable, full description, all the people listed); plain steps are not echoed. It stays at its end unless the player's own finger or wheel scrolled it up (layout changes never

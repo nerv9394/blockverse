@@ -557,3 +557,13 @@ body.fighting .live > p { margin: 0 0 4px; padding: 0; border: 0; border-radius:
 body.fighting .live > p.gone { opacity: 1; transform: none; }
 body.fighting .live > p.stay::after { content: none; }
 body.fighting .scenebox { flex: 1 1 auto; min-height: 0; }
+
+/* ===== fighting changes the colours of the status (owner 2026-12-17: 「戰爭接狀態變色」) ===== */
+body.fighting .top { background: linear-gradient(180deg, rgba(120, 24, 14, .55), rgba(60, 12, 8, .25)); transition: background .4s; }
+body.fighting .status { background: rgba(90, 18, 10, .35); transition: background .4s; }
+body.fighting .status::after { background: linear-gradient(90deg, transparent, rgba(240, 120, 90, .9), transparent); animation: alarm 1.2s ease-in-out infinite; }
+body.fighting .stat em { color: #ffb19c; }
+body.fighting .clock { color: #ffb19c; border-color: rgba(240, 120, 90, .5); background: rgba(200, 67, 43, .15); }
+body.fighting .tab[aria-selected="true"]::after { background: linear-gradient(90deg, transparent, #c8432b 20%, #f08a6e 50%, #c8432b 80%, transparent); }
+body.fighting .scenebox .scene { border-color: rgba(200, 67, 43, .45); }
+@keyframes alarm { 50% { opacity: .35; } }

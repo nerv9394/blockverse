@@ -580,6 +580,7 @@ export class Game {
       }
       case "admit": {
         if (p.character) return { ok: false, message: tr("角色已經存在") };
+        if (this.public) return { ok: false, message: tr("公開世界只能建立新角色。") };
         const err = checkName(a.character.name);
         if (err) return { ok: false, message: err };
         const given = this.freeName(a.character.name, p);

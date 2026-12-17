@@ -558,7 +558,9 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   51st is `denied`). Mainly for talking: ☰ → 多人房間 → 公開世界（聊天・意見箱）runs `online public`; joining shows what it is.
   `Game.public` (saved as `public: true`) marks it. A taken name there gets a number (`Game.freeName`: test → test2, on create
   and admit, told in the reply); other worlds still refuse it. Players are known by their browser's `blockverse.uid`, so
-  coming back on the same browser finds the same character under its numbered name.
+  coming back on the same browser finds the same character under its numbered name. It takes new characters only (owner 2026-12-18):
+  `admit` and the host's `import` refuse there, and joining offers only 建立新角色, because a journal replay breaks with
+  almost every update (each heartbeat's dice are drawn in turn, so one new NPC moves every wanderer).
 - The box on 青石鎮廣場's banyan (`RoomText.board`) is the 意見箱 in the public world, the only place for bug reports and
   ideas (`boxName` / `boxNote` in rules/society.ts; notes up to 300 characters, `PUBLIC_BOARD_MAX` 500 kept); in every other
   world it is a 留言箱 and says to use the public one. The room card shows the line under the description.

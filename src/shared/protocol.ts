@@ -158,6 +158,8 @@ export class HostSession implements Session {
       case "import": {
         const p = this.g.players.get(uid);
         if (p?.character) { link.send({ t: "verdict", ok: false, reason: tr("你在這個世界已經有角色。") }); return; }
+        // the public world takes new characters only (owner 2026-12-18): replays of old journals break with every update
+        if (this.g.public) { link.send({ t: "verdict", ok: false, reason: tr("公開世界只能建立新角色。") }); return; }
         const v = verifyImport(m.req);
         if (!v.ok) { link.send({ t: "verdict", ok: false, reason: v.reason }); return; }
         if (this.g.imports.has(v.hash)) { link.send({ t: "verdict", ok: false, reason: tr("這個角色已經帶入過這個世界。") }); return; }

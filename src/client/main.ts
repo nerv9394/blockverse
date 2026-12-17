@@ -2820,6 +2820,15 @@ function guestReady(): void {
     showMain();
     return;
   }
+  if (game.public) {
+    // the public world takes new characters only (owner 2026-12-18)
+    out(tr("公開世界只能建立新角色（單機角色不能帶進來）。"), "sys");
+    setChips([
+      { label: tr("建立新角色"), cls: "primary", onTap: startWizard },
+      { label: tr("離開"), cls: "back", onTap: leaveRoom },
+    ]);
+    return;
+  }
   out(tr("你在這個世界還沒有角色。可以把單機世界的角色帶進來（要經過驗證），或者建立新角色。"), "sys");
   setChips([
     { label: tr("帶入單機角色"), cls: "primary", onTap: bringCharacter },

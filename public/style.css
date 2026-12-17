@@ -448,3 +448,40 @@ body[data-weather="wind"] .fx { opacity: 1; background-image: repeating-linear-g
 .scenebox .scene > .folk { order: 1; background: none; border: 0; padding: 0; margin: 4px 0 0; align-self: stretch; }
 .scenebox .folk .tapword { color: #aee6d0; border-color: rgba(120, 194, 160, .35); background: rgba(120, 194, 160, .1); }
 .scenebox.more { -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+
+/* ===== less overlap (owner 2026-12-17: 「太多 overlap」): nothing painted behind text one reads. The landscape, sun or moon and
+   weather now live only in a band behind the room's name in the scene panel; the panel is solid and does not fade. ===== */
+.views::before, .views::after, .fx { display: none; }
+.scenebox.more { -webkit-mask-image: none; mask-image: none; }
+.scenebox { padding: 6px 10px 6px; border-bottom: 1px solid rgba(226, 182, 92, .18); scrollbar-width: thin; scrollbar-color: rgba(226, 182, 92, .4) transparent; }
+.scenebox::-webkit-scrollbar { width: 4px; }
+.scenebox::-webkit-scrollbar-thumb { background: rgba(226, 182, 92, .4); border-radius: 2px; }
+.scenebox .scene { position: relative; overflow: hidden; background: #1b1610; }
+.scenebox .scene > .title, .scenebox .scene > .folk, .scenebox .scene > .exits, .scenebox .scene > p { position: relative; z-index: 1; }
+.scenebox .band { position: absolute; top: 0; right: 0; width: 62%; height: 46px; pointer-events: none; z-index: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to left, #000 35%, transparent); mask-image: linear-gradient(to left, #000 35%, transparent); }
+.scenebox .band::before { content: ""; position: absolute; inset: 0; background: var(--art-backdrop) right 78% / 130% auto no-repeat; opacity: .5; }
+.scenebox .band .sky { position: absolute; top: 6px; right: 18px; width: 18px; height: 18px; border-radius: 50%;
+  background: radial-gradient(circle, #ffe9b0, #e2a24a 70%); box-shadow: 0 0 14px rgba(226, 162, 74, .6); }
+body[data-sky="dawn"] .scenebox .band .sky { top: 16px; background: radial-gradient(circle, #ffd6aa, #e07a4a 70%); }
+body[data-sky="dusk"] .scenebox .band .sky { top: 20px; background: radial-gradient(circle, #ffbf90, #c8432b 70%); box-shadow: 0 0 16px rgba(200, 67, 43, .6); }
+body[data-sky="night"] .scenebox .band .sky { background: transparent; box-shadow: 5px -3px 0 0 #f3e6c4, 5px -3px 12px 2px rgba(243, 230, 196, .3); }
+body:is([data-weather="cloudy"], [data-weather="fog"], [data-weather="drizzle"], [data-weather="storm"], [data-weather="snow"]) .scenebox .band .sky { opacity: .35; }
+.scenebox .band .wx { position: absolute; inset: 0; }
+body[data-weather="drizzle"] .scenebox .band .wx, body[data-weather="storm"] .scenebox .band .wx {
+  background-image: repeating-linear-gradient(105deg, transparent 0 9px, rgba(200, 220, 255, .35) 9px 10px, transparent 10px 20px); background-size: 60px 60px; animation: rain .6s linear infinite; }
+body[data-weather="snow"] .scenebox .band .wx { background-image: radial-gradient(circle, rgba(255, 255, 255, .8) 1px, transparent 1.6px); background-size: 16px 16px; animation: snow 6s linear infinite; }
+body[data-weather="fog"] .scenebox .band .wx { background: linear-gradient(180deg, transparent, rgba(230, 225, 210, .35) 60%, transparent); }
+/* the history: no picture behind it either */
+.log { background: none; }
+.scenebox .scene > .desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; cursor: pointer; margin-top: 6px; }
+.scenebox .scene > .desc.open { display: block; }
+.scenebox .scene > .sky, .scenebox .scene > .around { display: none; }
+.scenebox .scene > .desc.open ~ .sky, .scenebox .scene > .desc.open ~ .around { display: block; }
+.scenebox { background: #120e0a; box-shadow: 0 6px 10px -4px rgba(0, 0, 0, .7); }
+.views > .log { padding-top: 10px; }
+.scenebox { max-height: 60%; margin-bottom: 2px; }
+.scenebox .tapword { padding: 0 9px; font-size: 14px; margin: 3px 5px 0 0; line-height: 1.75; }
+.scenebox .scene > .exits { font-size: 14px; }
+/* the history's first line fades in under the panel instead of being cut against it */
+.views > .log { -webkit-mask-image: linear-gradient(transparent 0, #000 22px); mask-image: linear-gradient(transparent 0, #000 22px); }

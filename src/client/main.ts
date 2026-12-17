@@ -97,7 +97,14 @@ function toEnd(el: HTMLElement): void {
 const pinned = new WeakMap<HTMLElement, boolean>();
 for (const el of [logEl, $("chat")]) {
   pinned.set(el, true);
-  el.addEventListener("scroll", () => pinned.set(el, el.scrollHeight - el.scrollTop - el.clientHeight < 40));
+  // only the player's own finger or wheel unpins it: a scroll the layout causes (the room panel or the map changing size) does not
+  let touched = 0;
+  for (const ev of ["touchstart", "touchmove", "wheel", "pointerdown"]) el.addEventListener(ev, () => { touched = Date.now(); }, { passive: true });
+  el.addEventListener("scroll", () => {
+    const atEnd = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
+    if (atEnd) pinned.set(el, true);
+    else if (Date.now() - touched < 1500) pinned.set(el, false);
+  });
   new ResizeObserver(() => { if (pinned.get(el)) toEnd(el); }).observe(el);
 }
 
@@ -270,6 +277,12 @@ function showRoom(): void {
   // the history only keeps a slim marker of where you went
   const card = document.createElement("div");
   card.className = "scene";
+  // the picture of the place (landscape, sun or moon, weather) sits in a band behind the room's name only, never behind words to read
+  const band = document.createElement("div");
+  band.className = "band";
+  band.setAttribute("aria-hidden", "true");
+  band.innerHTML = '<i class="sky"></i><i class="wx"></i>';
+  card.append(band);
   sink = card;
   try { sceneLines(p, v); } finally { sink = null; }
   const title = card.querySelector<HTMLElement>(".title");
@@ -289,10 +302,12 @@ function showRoom(): void {
 }
 function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   out(`【${v.title}】`, "title").dataset.kind = artKind(game.world.get(p.x, p.y));
-  if (v.desc) out(v.desc);
+  // the words, clamped to a few lines until tapped; the sky shows in the band and the ways round in the exits, so the panel
+  // stays short and is never cut mid-line over the history (owner 2026-12-17: 「太多 overlap」)
+  if (v.desc) { const d = out(v.desc, "desc"); d.onclick = () => { d.classList.toggle("open"); sceneMore(); }; }
   const sky = game.world.isTown(p.x, p.y) || !v.scene ? [skyLine(game.time), weatherLine(game.world.seed, game.time)].filter(Boolean).join("") : "";
-  if (sky) out(sky, "sys");
-  if (v.around) out(v.around, "sys");
+  if (sky) out(sky, "sys sky");
+  if (v.around) out(v.around, "sys around");
   const details = v.scene ? Object.keys(v.scene.details) : [];
   if (details.length) tapRow(tr("仔細看看："), details.map((d) => ({ text: d, onTap: () => run(`look ${d}`) })), "sys");
   const pile = Object.entries(game.ground.get(`${p.x},${p.y}`) ?? {});
@@ -301,7 +316,7 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
     return { text: `${name}${n > 1 ? ` × ${n}` : ""}`, onTap: () => run(`get ${name}`) };
   }), "sys ground");
   const folk = game.npcsAt(p.x, p.y);
-  if (folk.length) tapRow("", folk.map((n) => ({ text: `${npcLabel(n.def)}(${cap(n.def.ids[0])})`, onTap: () => npcChips(n.def) })), "npc pill folk");
+  if (folk.length) tapRow("", folk.map((n) => ({ text: npcLabel(n.def), onTap: () => npcChips(n.def) })), "npc pill folk");
   for (const other of game.players.values()) {
     if (other.id !== ME && other.x === p.x && other.y === p.y && other.character && !other.gone) out(other.away ? tr("{0}站在這裡，一動也不動。（斷線中）", other.character.name) : tr("{0}站在這裡。", other.character.name), "say");
   }
@@ -328,7 +343,6 @@ function tapRow(label: string, parts: { text: string; onTap: () => void }[], cls
   return p;
 }
 
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** Offers 說出來 / 做出來 chips for a line of Chinese that is not a command; false when it is not such a line. */
 function offerSayDo(input: string): boolean {

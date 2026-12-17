@@ -93,12 +93,30 @@ const LIVE_MAX = 3, LIVE_MAX_FIGHT = 6, LIVE_MS = 2000;
 const mirrors = new WeakMap<HTMLElement, HTMLElement>();
 const liveMode = () => !wizard && !!game?.players.get(ME)?.character;
 const fighting = () => { const m = game?.players.get(ME)?.martial; return !!(m?.fight || m?.battle); };
+/** In a fight the notices become one steady panel (owner 2026-12-17: 「戰鬥一個個 promote 好難跟」): the blows run down it in
+ *  order and stay; when the fight is over it lingers a moment, then clears. */
+const FIGHT_LINES = 40, FIGHT_LINGER = 4000;
+let fightPanel = false, fightEndTimer = 0;
+function fightMode(): void {
+  const on = liveMode() && fighting();
+  if (on === fightPanel) return;
+  fightPanel = on;
+  clearTimeout(fightEndTimer);
+  if (on) { document.body.classList.add("fighting"); liveEl.querySelectorAll("p").forEach((x) => x.classList.remove("gone")); return; }
+  fightEndTimer = window.setTimeout(() => { document.body.classList.remove("fighting"); liveEl.replaceChildren(); }, FIGHT_LINGER);
+}
 function mirror(p: HTMLElement): void {
   const c = p.cloneNode(true) as HTMLElement;
   c.onclick = p.onclick;
   c.classList.add("fresh");
   mirrors.set(p, c);
   liveEl.append(c);
+  fightMode();
+  if (fightPanel || document.body.classList.contains("fighting")) {
+    while (liveEl.childElementCount > FIGHT_LINES) liveEl.firstElementChild!.remove();
+    toEnd(liveEl);
+    return;
+  }
   const max = fighting() ? LIVE_MAX_FIGHT : LIVE_MAX;
   while (liveEl.childElementCount > max) liveEl.firstElementChild!.remove();
   // a table or a long page you asked for (狀態, 說明, 技能…) stays until you tap it or run another command; anything else goes
@@ -119,7 +137,7 @@ function setLine(p: HTMLElement, text: string): void {
 }
 /** A new command of yours: what was live becomes history only. */
 function freshLive(): void {
-  liveEl.replaceChildren();
+  if (!document.body.classList.contains("fighting")) liveEl.replaceChildren();
 }
 
 /** Bring a text box to its last line now and once more after the page has laid itself out (iPhone Safari sometimes drops
@@ -250,6 +268,7 @@ function updateStatus(): void {
     document.body.dataset.sky = sc === 2 || sc === 3 ? "dawn" : sc >= 4 && sc <= 8 ? "day" : sc === 9 ? "dusk" : "night";
     document.body.dataset.weather = weatherAt(game.world.seed, game.time)?.id ?? "clear";
   }
+  fightMode();
   $("status").hidden = !m;
   if (!m) return;
   setBar("barJing", m.jing.cur, m.jing.max);

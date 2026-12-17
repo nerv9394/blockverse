@@ -547,3 +547,13 @@ body:has(#live:not([hidden])) .scenebox .scene > .desc { display: block; -webkit
 body:has(#live:not([hidden])) .scenebox .scene > .sky, body:has(#live:not([hidden])) .scenebox .scene > .around { display: block; }
 body:has(#live:not([hidden])) .scenebox .scene > .folkline, body:has(#live:not([hidden])) .scenebox .scene > .folk { margin-top: auto; }
 body:has(#live:not([hidden])) .scenebox .scene > .folk.all:not([hidden]) { margin-top: auto; }
+
+/* ===== in a fight the notices become one steady panel taking the lower half (owner 2026-12-17) ===== */
+body.fighting .views > .live { position: static; flex: 0 0 52%; max-height: none; margin: 4px 10px 6px; padding: 8px 12px; overflow-y: auto;
+  display: block; pointer-events: auto; border-radius: 12px; background: rgba(36, 16, 12, .9); border: 1px solid rgba(200, 67, 43, .5);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .5); }
+body.fighting .views > .live::before { content: "⚔ 戰況"; display: block; color: #f0a08a; font-size: 13px; letter-spacing: .2em; margin-bottom: 4px; }
+body.fighting .live > p { margin: 0 0 4px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: 15px; line-height: 1.6; }
+body.fighting .live > p.gone { opacity: 1; transform: none; }
+body.fighting .live > p.stay::after { content: none; }
+body.fighting .scenebox { flex: 1 1 auto; min-height: 0; }

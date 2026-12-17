@@ -614,7 +614,9 @@ people line sits at the card's foot; owner: 「為何場景卡不全高？」) w
 顯示 2 秒後消失，一次最多 3 個，打殺可以更多」): `mirror` copies each new line as a notice that fades after `LIVE_MS` 2s (a long line
 up to 5s; ×1.5 in a fight), at most `LIVE_MAX` 3 (`LIVE_MAX_FIGHT` 6 while fighting or in a battle); a table or a long page you
 asked for (`.box`, over 120 characters: 狀態, 說明…) stays (`.stay`) until tapped or your next command (`freshLive`); echoes and
-walk markers are not shown as notices; 記錄 = the whole history `#log` (reached by its tab only; no extra button taking room, owner 2026-12-17); 聊天. Lines rewritten in place go through `setLine`
+walk markers are not shown as notices; in a fight (`fightMode`, `body.fighting`; owner: 「戰鬥一個個 promote 好難跟」) the notices
+become one steady 戰況 panel in the lower half (`FIGHT_LINES` 40, no fading, your commands do not clear it), lingering
+`FIGHT_LINGER` 4s after the fight before clearing; 記錄 = the whole history `#log` (reached by its tab only; no extra button taking room, owner 2026-12-17); 聊天. Lines rewritten in place go through `setLine`
 so both copies follow. Before a character exists (making one) 江湖 shows the history itself. The history
 (`#log`) keeps everything, rooms too (owner: 「記錄可以所有都包入去，連場景」): each room shown is copied in whole as a still card
 (`.scene.past`: no band, nothing tappable, full description, all the people listed); plain steps are not echoed. It stays at its end unless the player's own finger or wheel scrolled it up (layout changes never

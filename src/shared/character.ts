@@ -136,12 +136,27 @@ export const NAME_MAX = 8;
 const BANNED_NAMES = ["你", "妳", "我", "他", "她", "牠", "它"];
 
 /** Roll 13–18 for each attribute, as ES2 humans do, from a roll number the caller picks. */
-export function rollAttributes(roll: number, race: string): Attributes {
+/** The eight attributes before the race's bonus add up to between these (owner 2026-12-17: 「應該要 within 一個 total max and
+ *  min」): a reroll reshuffles where the points go, it no longer piles them all high. */
+export const ATTR_TOTAL_MIN = 120;
+export const ATTR_TOTAL_MAX = 128;
+
+/** `total`: keep the sum inside ATTR_TOTAL_MIN..MAX (every character made since 2026-12-17; older `create` actions in a
+ *  journal replay without it, as they were rolled). */
+export function rollAttributes(roll: number, race: string, total = false): Attributes {
   const bonus = C.races.get(race)?.bonus ?? {};
+  const raw = ATTRS.map(([, ], i) => 13 + Math.floor(hash2(roll, i, 7919) * 6));
+  if (total) {
+    // pull the sum into range one point at a time, the attribute chosen by the roll each time (13..18 kept)
+    let sum = raw.reduce((a, b) => a + b, 0);
+    for (let k = 0; sum > ATTR_TOTAL_MAX || sum < ATTR_TOTAL_MIN; k++) {
+      const i = Math.floor(hash2(roll, k, 104729) * raw.length);
+      if (sum > ATTR_TOTAL_MAX && raw[i] > 13) { raw[i]--; sum--; }
+      else if (sum < ATTR_TOTAL_MIN && raw[i] < 18) { raw[i]++; sum++; }
+    }
+  }
   const out = {} as Attributes;
-  ATTRS.forEach(([id], i) => {
-    out[id] = 13 + Math.floor(hash2(roll, i, 7919) * 6) + (bonus[id] ?? 0);
-  });
+  ATTRS.forEach(([id], i) => { out[id] = raw[i] + (bonus[id] ?? 0); });
   return out;
 }
 

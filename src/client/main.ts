@@ -2143,7 +2143,7 @@ function askRoll(): void {
   const w = wizard!;
   w.step = "roll";
   w.roll = newRoll();
-  const a = rollAttributes(w.roll, w.race!);
+  const a = rollAttributes(w.roll, w.race!, true);
   const grid = document.createElement("div");
   grid.className = "wizattrs";
   for (const [id, name] of ATTRS) {
@@ -2158,7 +2158,8 @@ function askRoll(): void {
   const row = document.createElement("div");
   row.className = "wizrow";
   row.append(wizButton(tr("重擲"), () => askRoll()), wizButton(tr("就這樣"), () => { out(tr("> 接受"), "echo"); askDesc(); }, "primary"));
-  wizCard(3, tr("天賦"), tr("天生的資質。不滿意可以重擲，次數不限。"), [grid, row]);
+  const sum = ATTRS.reduce((t, [id]) => t + a[id], 0);
+  wizCard(3, tr("天賦"), tr("天生的資質，總和 {0}。重擲只會重新分配高低，總和大致不變。", sum), [grid, row]);
 }
 
 function askDesc(): void {
@@ -2171,7 +2172,7 @@ function askDesc(): void {
 
 function finishWizard(desc: string): void {
   const w = wizard!;
-  act({ type: "create", player: ME, name: w.name!, race: w.race!, gender: w.gender!, roll: w.roll!, desc });
+  act({ type: "create", player: ME, name: w.name!, race: w.race!, gender: w.gender!, roll: w.roll!, desc, total: true });
 }
 
 function finishCreation(): void {

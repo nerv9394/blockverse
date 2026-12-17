@@ -3,7 +3,7 @@
 import { npcMartial, npcAttrs } from "../dist/shared/game.js";
 import { strike } from "../dist/shared/combat.js";
 import { C } from "../dist/shared/content.js";
-import { effLevel, neiliCap, newMartial } from "../dist/shared/martial.js";
+import { effLevel, neiliCap, newMartial, growPools } from "../dist/shared/martial.js";
 
 const capLv = (e) => { let l = 0; while (Math.floor(((l + 1) ** 3) / 10) <= e) l++; return l; };
 const TIERS = (process.argv[2] ?? "0,300,1000,3000,8000,20000,50000,150000,300000").split(",").map(Number);
@@ -20,6 +20,7 @@ export function player(E, kind = KIND) {
     : { unarmed: "jingangzhang", parry: "jingangzhang", dodge: "yanzifei", force: "beixiaxinfa" };
   for (const b of ["unarmed", "dodge", "parry", "force", "sword"]) m.skills[b] = { lv: L, pts: 0 };
   for (const [b, s] of Object.entries(sp)) { m.skills[s] = { lv: L, pts: 0 }; m.enabled[b] = s; }
+  growPools(m);
   m.maxNeili = m.neili = neiliCap(effLevel(m, "force"));
   m.jiali = Math.floor(effLevel(m, "force") / 4);
   const weapon = kind === "sword" ? { name: "鐵劍", kind: "sword", damage: C.items.get("tiejian")?.weapon?.damage ?? 10 } : undefined;

@@ -18,9 +18,12 @@ const MAJOR: [string, string, number, number, string?, boolean?][] = [
   ["lianqi", "煉氣", 0, 150],
   ["zhuji", "築基", 800, 300, "zhujidan"],
   ["jindan", "金丹", 2_000, 600, "ningyuandan"],
-  ["yuanying", "元嬰", 4_500, 1_000, undefined, true],
-  ["huashen", "化神", 9_000, 2_000, undefined, true],
-  ["dujie", "渡劫", 18_000, 3_000, undefined, true],
+  // 2026-12-17 (owner: 「去到後期慢好正常，但應該係次方級，最後兩段佔大部份時間」): the 氣 each major realm takes to press grows
+  // about 4.5 times a step (a point costs 3 + 真元/50), so with pools growing by √經驗 each realm takes ~3 times the one
+  // before and 化神 + 渡劫 are most of the road
+  ["yuanying", "元嬰", 4_400, 1_300, undefined, true],
+  ["huashen", "化神", 9_500, 2_600, undefined, true],
+  ["dujie", "渡劫", 20_000, 5_800, undefined, true],
 ];
 const SUB = ["初期", "中期", "後期", "大圓滿"];
 
@@ -29,5 +32,5 @@ export const REALMS: RealmDef[] = [
     id: `${id}-${j}`, name: `${name}${s}`, need: base + step * j, bonus: 10 * (i + 1),
     ...(j === 0 && pill ? { pill } : {}), ...(j === 0 && trib ? { tribulation: true } : {}), ...(i >= 2 ? { aloof: true } : {}),
   }))),
-  { id: "feisheng", name: "飛升", need: 30_000, tribulation: true, bonus: 200, aloof: true },
+  { id: "feisheng", name: "飛升", need: 43_000, tribulation: true, bonus: 200, aloof: true },
 ];

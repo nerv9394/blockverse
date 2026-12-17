@@ -24,6 +24,8 @@ export interface Martial {
   shen: Pool;
   neili: number;
   maxNeili: number;
+  /** How much of √經驗 the pools have already grown by (`growPools`); never shrinks, so a death's lost experience takes none back. */
+  grown?: number;
   /** 加力: extra 內力 put into each blow. */
   jiali: number;
   skills: Record<string, SkillState>;
@@ -191,6 +193,19 @@ export function shenCap(attrs: Attributes, forceEff: number): number {
 }
 
 /** Heartbeat recovery of 精 氣 神 (injuries heal slowly, every 5th tick). */
+/** Pools grow with experience as NPCs' do (playtest 2026-12-17, owner: 「其他可以按 suggest 收」): 氣 by √經驗, 精 and 神 by half of
+ *  it. Before this a player kept the 氣 of the day they were born, so later fights were one or two blows and 打坐 crawled. */
+export function growPools(m: Martial): void {
+  const b = Math.floor(Math.sqrt(Math.max(0, m.exp)));
+  const was = m.grown ?? 0;
+  if (b <= was) return;
+  const add = (p: Pool, n: number) => { if (n > 0) { p.max += n; p.eff += n; p.cur += n; } };
+  add(m.qi, b - was);
+  add(m.jing, Math.floor(b / 2) - Math.floor(was / 2));
+  add(m.shen, Math.floor(b / 2) - Math.floor(was / 2));
+  m.grown = b;
+}
+
 export function recover(m: Martial, attrs: Attributes, time: number, blocked?: Set<string>): void {
   const fighting = !!m.fight;
   for (const [name, pool, attr] of [["jing", m.jing, attrs.spi], ["qi", m.qi, attrs.con], ["shen", m.shen, attrs.cps]] as const) {
@@ -226,8 +241,10 @@ export function pressInto(cur: number, max: number, cap: number, n: number): { c
     max += 1;
     grew++;
   }
+  // what is left over, short of one more point, stays in the pool for the next sitting (playtest 2026-12-17: it was thrown
+  // away, so once a point cost more than one sitting's 氣, or one 靈石, nothing ever grew again: 真元 stuck near 4850)
   let atCap = false;
-  if (cur > max * 2) { cur = max * 2; atCap = max >= cap; }
+  if (cur > max * 2 && max >= cap) { cur = max * 2; atCap = true; }
   return { cur, max, grew, atCap };
 }
 

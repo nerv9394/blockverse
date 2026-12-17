@@ -3793,3 +3793,40 @@ test("talk cannot forge channels or system lines, nor trip a rule with Object's 
   assert.ok(checkName("阿\u200b明"), "invisible characters are refused");
   assert.equal(checkName("阿明"), null);
 });
+
+test("balance pass 2026-12-17: pools grow with experience, leftovers carry over, attribute totals, seasoned NPCs fight in full", async () => {
+  const { growPools, pressInto, pressCost } = await import("../dist/shared/martial.js");
+  const { rollAttributes, ATTR_TOTAL_MIN, ATTR_TOTAL_MAX, ATTRS } = await import("../dist/shared/character.js");
+  const { npcMartial, NPC_MASTERY } = await import("../dist/shared/game.js");
+  const { effLevel } = await import("../dist/shared/martial.js");
+  // pools: √exp to 氣, half to 精 and 神, never taken back
+  const g = new Game("jianghu");
+  const p = hero(g);
+  const m = p.martial;
+  const qi0 = m.qi.max, jing0 = m.jing.max;
+  m.exp = 10_000;
+  g.apply({ type: "tick", player: "p" });
+  assert.equal(m.qi.max, qi0 + 100);
+  assert.equal(m.jing.max, jing0 + 50);
+  m.exp = 9_000; // a death's loss takes nothing back
+  g.apply({ type: "tick", player: "p" });
+  assert.equal(m.qi.max, qi0 + 100);
+  // 打坐: what is left short of a point waits for the next sitting instead of being thrown away
+  let r = pressInto(10_000, 5_000, 99_999, 100);
+  assert.equal(r.max, 5_000);
+  assert.ok(r.cur > 10_000, "leftover kept");
+  r = pressInto(r.cur, r.max, 99_999, 100);
+  assert.equal(r.max, 5_001, `a point once two sittings add up to ${pressCost(5_000)}`);
+  // attributes: the total stays in range for new characters, whatever the roll
+  for (let roll = 1; roll < 400; roll++) {
+    const a = rollAttributes(roll * 7919, "human", true);
+    const sum = ATTRS.reduce((t, [id]) => t + a[id], 0);
+    assert.ok(sum >= ATTR_TOTAL_MIN && sum <= ATTR_TOTAL_MAX, `roll ${roll}: ${sum}`);
+    assert.ok(ATTRS.every(([id]) => a[id] >= 13 && a[id] <= 18));
+  }
+  // seasoned NPCs fight their plain basics in full; small beasts keep half
+  const boss = C.npcs.get("pangyu");
+  assert.ok((boss.exp ?? 0) >= NPC_MASTERY);
+  assert.equal(effLevel(npcMartial(boss), "sword"), 240);
+  assert.equal(effLevel(npcMartial(C.npcs.get("yegou")), "unarmed"), 3);
+});

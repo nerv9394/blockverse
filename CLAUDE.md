@@ -619,10 +619,17 @@ that person on a button of their own in the deck (`{name}…`, the room card's t
 接任務 and 交差 close the person's menu so the 帶路 they bring shows; lessons read 學基本拳腳 3 and say why they stop (・經驗不足 /
 ・師已盡, greyed); a person's menu and its 學藝 / 買賣 / 問話 sheets carry the person's name as title. 大蛇 (respawn 900) and 龐昱
 (2880) had no respawn and came back every 90 ticks with 1000 / 3000 exp. Balance tools: tools/fights.mjs (`node tools/fights.mjs`, blow-for-blow
-win rates by experience tier, the game's own `strike`) and tools/pace.mjs (hours per rank by fighting alone); findings for the
-owner to decide: player 精氣神 maxima never grow with experience while NPCs' get √exp; NPC records list basics only, so they fight
-at half their level (bosses far weaker than their exp); few targets between 一流 and 宗師; late 修士 realms need ~1000 h of 打坐;
-unlimited rerolls of independent 13–18 attributes reward tapping.
+win rates by experience tier, the game's own `strike`) and tools/pace.mjs (hours per rank by fighting alone); then the balance pass (owner: 「去到後期慢好正常，但應該係次方級，最後兩段佔大部份時間」, 「應該要 within 一個 total max and min」,
+「其他可以按 suggest 收」): a player's pools grow with experience as NPCs' do (`growPools` each heartbeat: 氣 +√exp, 精 and 神 half
+of it; `Martial.grown` keeps what was given, so a death takes none back); `pressInto` keeps the leftover short of a point for the
+next sitting (it was thrown away, so once a point cost more than one sitting's 氣 or one 靈石, 真元 stuck near 4850); NPCs from
+`NPC_MASTERY` (50000) experience fight a plain basic with no art enabled in full (enabled on itself, as a player's special at the
+same level), so bosses match their experience while beasts and bandits below keep the half; five 《山海經》 beasts fill 一流 →
+宗師 (窮奇 60k w28, 蠱雕 90k s32, 諸懷 120k n36, 猙 180k e40 night, 馬腹 260k n44); realms re-spaced (元嬰 4400, 化神 9500, 渡劫
+20000, 飛升 43000) so with growing pools each major realm takes ~3× the one before (≈1, 2, 5, 14, 41, 137 h; 化神 + 渡劫 ≈ 90%);
+new characters roll attributes whose total stays in `ATTR_TOTAL_MIN`..`MAX` (120–128 before the race; `create.total`, so older
+journals replay their old rolls) and the card shows the sum. Fights by tier and hours per rank after it: 三流 2 h, 二流 3 h, 一流
+12 h, 宗師 40 h by fighting alone.
 Talk is one plain line (owner 2026-12-17: 「mud 好像有 bug 可以 hack channel」): `oneLine` (game.ts) strips control and format
 characters (line breaks, bidi overrides, zero-width) from say, emote, shout, channels, tell, clan talk, nick and the host's
 relayed chat (kind only say / emote); fixed tables read by a key from an action go through `own` (channels, travel; a `dir` must be

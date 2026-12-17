@@ -4,7 +4,7 @@ import { C, DUG_TILE } from "./content.js";
 import { World, key } from "./world.js";
 import { checkDesc, checkName, readTraits, rollAttributes, traitBonus, traitNames, traitPerk, type Character } from "./character.js";
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
-import { MEDITATE_MIN, baseMax, canRaise, effLevel, aloof, formatMoney, holdsDegree, karmaOf, meditateStep, neiliCap, newMartial, skillLevel, recover, type Martial } from "./martial.js";
+import { MEDITATE_MIN, baseMax, canRaise, effLevel, aloof, formatMoney, holdsDegree, karmaOf, meditateStep, growPools, neiliCap, newMartial, skillLevel, recover, type Martial } from "./martial.js";
 import { WEATHER_TICKS, clockAt, shichenNews, weatherAt } from "./time.js";
 import { npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./npcs.js";
 
@@ -39,7 +39,7 @@ export type Action =
   | { type: "dig"; player: string; x: number; y: number }
   | { type: "place"; player: string; x: number; y: number; item: string }
   | { type: "craft"; player: string; recipe: string }
-  | { type: "create"; player: string; name: string; race: string; gender: string; roll: number; desc?: string }
+  | { type: "create"; player: string; name: string; race: string; gender: string; roll: number; desc?: string; total?: boolean }
   | { type: "describe"; player: string; text: string }
   | { type: "scene"; player: string; field: "name" | "desc" | "detail" | "undetail"; text: string; key?: string }
   /** Give up the character: it and everything carried are gone; creation starts again. */
@@ -592,7 +592,7 @@ export class Game {
         }
         p.character = {
           name: a.name.trim(), race: a.race, gender: gender.id,
-          attrs: rollAttributes(a.roll >>> 0, a.race), desc: a.desc?.trim() ?? "",
+          attrs: rollAttributes(a.roll >>> 0, a.race, !!a.total), desc: a.desc?.trim() ?? "",
         };
         p.character.destiny = drawDestiny(a.roll >>> 0, p.character.name);
         p.name = p.character.name;
@@ -1249,6 +1249,7 @@ export class Game {
     for (const p of this.players.values()) {
       const m = p.martial;
       if (!m || !p.character) continue;
+      growPools(m);
       recover(m, p.character.attrs, this.time, hurtPools(m));
       const full = mealTick(m);
       if (full) this.emit({ to: p.id, text: full });
@@ -1837,6 +1838,9 @@ export class Game {
   }
 }
 
+/** Experience from which an NPC fights its plain basic skills in full (see npcMartial). */
+export const NPC_MASTERY = 50_000;
+
 /** An NPC's attributes: 15 each unless its record says otherwise. */
 export function npcAttrs(def: NpcDef): Attributes {
   return { str: 15, int: 15, wis: 15, dex: 15, con: 15, spi: 15, cor: 15, cps: 15, ...def.attrs };
@@ -1851,6 +1855,10 @@ export function npcMartial(def: NpcDef): Martial {
   m.money = 0;
   for (const [id, lv] of Object.entries(def.skills ?? {})) m.skills[id] = { lv, pts: 0 };
   m.enabled = { ...def.enabled };
+  // a seasoned fighter's plain skills are mastered (playtest 2026-12-17: records list only basics, so 龐昱's 劍 160 fought as
+  // 80, a boss far below its experience): from NPC_MASTERY experience a basic with no art enabled counts as its own art,
+  // as a player's special at the same level would; small beasts and bandits keep the half
+  if (m.exp >= NPC_MASTERY) for (const id of Object.keys(m.skills)) if (C.skills.get(id) && !C.skills.get(id)!.basic && !C.skills.get(id)!.art && !m.enabled[id]) m.enabled[id] = id;
   const bonus = Math.floor(Math.sqrt(m.exp));
   const set = (p: Martial["qi"], max: number) => { p.max = p.eff = p.cur = max; };
   set(m.qi, def.qi ?? m.qi.max + bonus);

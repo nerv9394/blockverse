@@ -632,7 +632,7 @@ the history only.
 Look (owner 2026-12-17: 「UI 十分吸引」, 「圖像功夫」): a lamplit scroll at night. style.css ends with a paint-only theme (same
 boxes and heights, so `layoutNav` measures the same): serif narration (`--serif`), the rank a cinnabar seal, gold-ink gauges,
 lacquered chips, a gold hairline over the trays, the newest line inking in. Pictures are SVG drawn by `tools/make_art.py`
-into `public/art.css` (data URIs; edit the script, never the css): a gold-ink landscape, a sun / setting sun / moon by the 時辰
+into `public/art.css` (data URIs; edit the script, never the css); art.css goes into the per-build folder like style.css (a phone kept an old copy), and the card picture is written as a plain `background-image` rule, not only through `var(--art-backdrop)` (owner 2026-12-17: nothing showed on his iPhone): a gold-ink landscape, a sun / setting sun / moon by the 時辰
 (`body[data-sky]` dawn | day | dusk | night, set in `updateStatus`) and the weather (`body[data-weather]`), all in the scene
 panel's title band (see Scenes apart), a seal picture beside each room name by its ground
 (`artKind(tile)` → `data-kind`: mountain, water, town, hall, temple, field, cave, shop, road), brush icons in the dock, and

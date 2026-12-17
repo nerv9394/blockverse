@@ -73,6 +73,8 @@ banner = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150">
 
 css = ["/* written by tools/make_art.py: ink-wash pictures for the page (owner 2026-12-17: 圖像功夫). Edit the script, not this file. */"]
 css.append(f":root {{ --art-backdrop: {uri(backdrop)}; --art-banner: {uri(banner)}; }}")
+# the card picture written out in full too, not only through a variable (owner 2026-12-17: nothing showed on an iPhone)
+css.append(f".scenebox .band::before {{ background-image: {uri(backdrop)}; background-repeat: no-repeat; }}")
 for k, v in seals.items():
     css.append(f'.title[data-kind="{k}"]::before {{ content: ""; background-image: {uri(v)}, linear-gradient(160deg, #d4553a, #8f2414); background-size: 16px 16px, cover; background-position: center; background-repeat: no-repeat; }}')
 for k, v in dock.items():

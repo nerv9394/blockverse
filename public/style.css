@@ -460,7 +460,7 @@ body[data-weather="wind"] .fx { opacity: 1; background-image: repeating-linear-g
 .scenebox .scene > .title, .scenebox .scene > .folk, .scenebox .scene > .exits, .scenebox .scene > p { position: relative; z-index: 1; }
 .scenebox .band { position: absolute; top: 0; right: 0; width: 62%; height: 46px; pointer-events: none; z-index: 0; overflow: hidden;
   -webkit-mask-image: linear-gradient(to left, #000 35%, transparent); mask-image: linear-gradient(to left, #000 35%, transparent); }
-.scenebox .band::before { content: ""; position: absolute; inset: 0; background: var(--art-backdrop) right 78% / 130% auto no-repeat; opacity: .5; }
+.scenebox .band::before { content: ""; position: absolute; inset: 0; background-repeat: no-repeat; background-position: right 78%; background-size: 130% auto; opacity: .5; }
 .scenebox .band .sky { position: absolute; top: 6px; right: 18px; width: 18px; height: 18px; border-radius: 50%;
   background: radial-gradient(circle, #ffe9b0, #e2a24a 70%); box-shadow: 0 0 14px rgba(226, 162, 74, .6); }
 body[data-sky="dawn"] .scenebox .band .sky { top: 16px; background: radial-gradient(circle, #ffd6aa, #e07a4a 70%); }

@@ -11,9 +11,11 @@ for (const f of readdirSync("dist")) if (f.startsWith("b-")) rmSync(`dist/${f}`,
 const id = `b-${(process.env.GITHUB_SHA ?? Date.now().toString(36)).slice(0, 10)}`;
 for (const d of ["client", "shared"]) cpSync(`dist/${d}`, `dist/${id}/${d}`, { recursive: true });
 cpSync("dist/style.css", `dist/${id}/style.css`);
+cpSync("dist/art.css", `dist/${id}/art.css`);
 const recover = `<script>addEventListener("error",function(e){var t=e.target;if(t&&(t.tagName==="SCRIPT"||t.tagName==="LINK")&&String(t.src||t.href).indexOf("/${id}/")>=0&&!/[?&]r=/.test(location.search)){location.replace(location.pathname+"?r="+Date.now())}},true)</script>`;
 const html = readFileSync("dist/index.html", "utf8")
   .replace('href="style.css"', `href="${id}/style.css"`)
+  .replace('href="art.css"', `href="${id}/art.css"`)
   .replace('src="client/main.js"', `src="${id}/client/main.js"`)
   .replace("</head>", `${recover}\n</head>`);
 if (!html.includes(`${id}/client/main.js`)) throw new Error("index.html: script tag not found");

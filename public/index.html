@@ -7,6 +7,7 @@
 <title>Blockverse</title>
 <meta name="claude:search" content="A text MUD in the style of Chinese wuxia MUDs such as Eastern Stories 2, with a sandbox world. Players create a character, read room descriptions, type or tap commands to walk, dig, craft, place blocks and build named rooms of their own. A small tile map sits above a scrolling text log, with command buttons for phones.">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="art.css">
 </head>
 <body>
 <div id="app">
@@ -28,6 +29,7 @@
       <button id="tabLog" class="tab" role="tab" aria-selected="true" type="button">江湖</button>
       <button id="tabChat" class="tab" role="tab" aria-selected="false" type="button">聊天<span id="unread" class="unread" hidden></span></button>
     </nav>
+    <div id="fx" class="fx" aria-hidden="true"></div>
     <main id="log" class="log" role="log" aria-live="polite"></main>
     <section id="chat" class="log chatlog" role="log" aria-live="polite" hidden></section>
   </div>

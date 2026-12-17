@@ -595,6 +595,14 @@ the group stays open while you tap in it); 去… lists gates last. A line that 
 heard elsewhere); 任務 lists 江湖奇遇 done and how many more this world holds (never which); counts like 三下 repeat only real commands, never say or emote. The ▾ button tucks the
 typing bar away (`blockverse.typing`), giving the strip more height; a ⌨ 打字 chip brings it back. The map fits as many odd rows as hold ~24px squares (five in
 the usual strip).
+Look (owner 2026-12-17: 「UI 十分吸引」, 「圖像功夫」): a lamplit scroll at night. style.css ends with a paint-only theme (same
+boxes and heights, so `layoutNav` measures the same): serif narration (`--serif`), the rank a cinnabar seal, gold-ink gauges,
+lacquered chips, a gold hairline over the trays, the newest line inking in. Pictures are SVG drawn by `tools/make_art.py`
+into `public/art.css` (data URIs; edit the script, never the css): a gold-ink landscape behind the log (`.views::before`), a
+sun / setting sun / moon by the 時辰 (`body[data-sky]` dawn | day | dusk | night, set in `updateStatus`), weather over the
+text (`#fx`, `body[data-weather]`: rain, storm flashes, snow, fog, wind), a seal picture beside each room name by its ground
+(`artKind(tile)` → `data-kind`: mountain, water, town, hall, temple, field, cave, shop, road), brush icons in the dock, and
+an opening banner (`.banner`). All original art; no outside images or fonts.
 說明 is paged (`data/help.ts`, HELP_TOPICS: 入門 角色 武功 戰鬥 物品 買賣 任務 技藝 聊天 幫派 建造 多人 設定): `help` lists pages
 as chips, `help <頁>` shows one. 44px touch targets, 16px inputs. No double-tap zoom: touch-action manipulation everywhere, and a quick second touchend is
 dropped page-wide (a button still gets its click; a swipe, moved over 10px, is left alone so it scrolls). UI and game text in Traditional Chinese, Taiwan written style (台灣書面語; owner's wish

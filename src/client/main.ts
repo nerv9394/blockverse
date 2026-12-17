@@ -7,7 +7,7 @@ import { C } from "../shared/content.js";
 import { Game, canStep, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
 import { QUEST_MAX, actives } from "../shared/quests.js";
 import { degreeNames, virtueName, formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
-import { TICK_MS, formatClock, skyLine, weatherAt, weatherLine } from "../shared/time.js";
+import { TICK_MS, clockAt, formatClock, skyLine, weatherAt, weatherLine } from "../shared/time.js";
 import { npcLabel, npcTopics, teachesAfter, type NpcDef } from "../shared/npcs.js";
 import { artLevel, basicSkills, isBasic, pointsFor, skillName } from "../shared/skills.js";
 import { FLY_NEILI } from "../shared/rules/xian.js";
@@ -178,6 +178,12 @@ function updateStatus(): void {
   // the 時辰, or how the link to a room stands (斷線 while a guest tries to rejoin)
   $("clock").textContent = rejoin && mode === "local" ? tr("斷線・重連中")
     : (mode !== "local" ? tr("連線中・") : "") + (game ? formatClock(game.time).replace(/^第\d+日 /, "") + (weatherAt(game.world.seed, game.time) ? `・${tr(weatherAt(game.world.seed, game.time)!.name)}` : "") : "");
+  // the picture behind the text follows the hour and the weather (art.css, style.css: body[data-sky], body[data-weather])
+  if (game) {
+    const sc = clockAt(game.time).shichen;
+    document.body.dataset.sky = sc === 2 || sc === 3 ? "dawn" : sc >= 4 && sc <= 8 ? "day" : sc === 9 ? "dusk" : "night";
+    document.body.dataset.weather = weatherAt(game.world.seed, game.time)?.id ?? "clear";
+  }
   $("status").hidden = !m;
   if (!m) return;
   setBar("barJing", m.jing.cur, m.jing.max);
@@ -225,6 +231,18 @@ function markSeen(): void {
   s.add(k);
   try { localStorage.setItem(seenKey(), JSON.stringify([...s])); } catch { /* ignore */ }
 }
+/** Which little seal (art.css) stands beside a room's name, by the ground it is on. */
+function artKind(tile: string): string {
+  if (["water", "pier", "sand"].includes(tile)) return "water";
+  if (["stone", "ore", "lingkuang"].includes(tile)) return "mountain";
+  if (tile === "cave") return "cave";
+  if (tile === "temple") return "temple";
+  if (["hall", "gate", "citywall", "wuguan"].includes(tile)) return "hall";
+  if (["inn", "bank", "store", "smithy", "teahouse", "herbshop", "pawnshop"].includes(tile)) return "shop";
+  if (["house", "hut", "floor", "planks", "brick", "door", "door_open", "square"].includes(tile)) return "town";
+  if (["road", "lane"].includes(tile)) return "road";
+  return "field";
+}
 /** While walking by itself, each room passed is only named, on one line: 小巷 → 小巷 → 武館. */
 let walkLine: HTMLElement | null = null;
 function showRoom(): void {
@@ -239,7 +257,7 @@ function showRoom(): void {
     return;
   }
   walkLine = null;
-  out(`【${v.title}】`, "title");
+  out(`【${v.title}】`, "title").dataset.kind = artKind(game.world.get(p.x, p.y));
   if (v.desc) out(v.desc);
   const sky = game.world.isTown(p.x, p.y) || !v.scene ? [skyLine(game.time), weatherLine(game.world.seed, game.time)].filter(Boolean).join("") : "";
   if (sky) out(sky, "sys");
@@ -1983,6 +2001,7 @@ function openWorld(seed: string, note?: string): void {
   logEl.replaceChildren();
   seen = null;
   loadChat();
+  { const b = document.createElement("div"); b.className = "banner"; b.setAttribute("aria-hidden", "true"); logEl.append(b); }
   out(tr("══ Blockverse ══　世界「{0}」", seed), "title");
   if (note) out(note, "sys");
   if (!me().character) startWizard();

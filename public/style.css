@@ -470,7 +470,6 @@ body:is([data-weather="cloudy"], [data-weather="fog"], [data-weather="drizzle"],
 .scenebox .band .wx { position: absolute; inset: 0; }
 body[data-weather="drizzle"] .scenebox .band .wx, body[data-weather="storm"] .scenebox .band .wx {
   background-image: repeating-linear-gradient(105deg, transparent 0 9px, rgba(200, 220, 255, .35) 9px 10px, transparent 10px 20px); background-size: 60px 60px; animation: rain .6s linear infinite; }
-body[data-weather="snow"] .scenebox .band .wx { background-image: radial-gradient(circle, rgba(255, 255, 255, .8) 1px, transparent 1.6px); background-size: 16px 16px; animation: snow 6s linear infinite; }
 body[data-weather="fog"] .scenebox .band .wx { background: linear-gradient(180deg, transparent, rgba(230, 225, 210, .35) 60%, transparent); }
 /* the history: no picture behind it either */
 .log { background: none; }
@@ -738,3 +737,6 @@ body:has(.scene.wiz) .controls { display: none; }
    room of another name; the painted band is carried over */
 .scenebox.fresh .scene { animation: none; }
 .scenebox.fresh .scene > :not(.band) { animation: inkin .3s ease-out both; }
+/* snow: the flakes come from art.css (two random tiles); the near layer falls two tiles, the far one one tile, in the same time,
+   so they move at different speeds, the far one drifting a little sideways (owner 2026-12-17: 「雪太密、太一致」) */
+@keyframes snowfall { from { background-position: 0 0, 0 0; } to { background-position: 0 440px, 140px 140px; } }

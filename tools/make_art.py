@@ -891,8 +891,19 @@ for _k in ("outskirts", "road"):
 seals["outskirts"] = seal('<path d="M2 9 H18"/><path d="M4 9 v-3 M8 9 v-3 M12 9 v-3 M16 9 v-3"/><path d="M8 18 Q10 13 10 9 M12 18 Q11 13 10 9"/>')
 seals["road"] = seal('<path d="M3 9 L10 5 L17 9"/><path d="M5 9 v6 M15 9 v6"/><path d="M8 18 L10 11 M13 18 L11 11"/>')
 
+
+# --- snow that is not a grid (owner 2026-12-17: 「雪太密、太一致」): two tiles of flakes placed at random, of mixed sizes and
+# brightness, few and far between; the near tile is larger and falls faster than the far one (style.css moves them)
+def snow_tile(size, n, rmin, rmax, omin, omax, seed):
+    r = random.Random(seed)
+    dots = "".join(f'<circle cx="{r.uniform(0, size):.1f}" cy="{r.uniform(0, size):.1f}" r="{r.uniform(rmin, rmax):.2f}" fill="#fff" opacity="{r.uniform(omin, omax):.2f}"/>' for _ in range(n))
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}">{dots}</svg>'
+snow_near = snow_tile(220, 9, 1.4, 2.4, .55, .9, 11)
+snow_far = snow_tile(140, 12, .6, 1.2, .3, .6, 12)
+
 css = ["/* written by tools/make_art.py: ink-wash pictures for the page (owner 2026-12-17: 圖像功夫). Edit the script, not this file. */"]
 css.append(f":root {{ --art-backdrop: {uri(backdrop)}; --art-banner: {uri(banner)}; }}")
+css.append(f'body[data-weather="snow"] .scenebox .band .wx {{ background-image: {uri(snow_near)}, {uri(snow_far)}; background-size: 220px 220px, 140px 140px; animation: snowfall 22s linear infinite; }}')
 # the card picture written out in full too, not only through a variable (owner 2026-12-17: nothing showed on an iPhone)
 css.append(f".scenebox .band::before {{ background-image: {uri(backdrop)}; background-repeat: no-repeat; }}")
 for k, v in lands.items():

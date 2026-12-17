@@ -609,7 +609,8 @@ pills, more as one line (`.folkline`, 「此處 5 人：」) turning through the
 them, ▾ opens all as pills, tapping those folds back) (owner: 「人物一多就不好看，壓下面像 promote 一行跳，要睇再打開」). Nothing is
 painted behind text one reads: the landscape, sun / moon and weather live only in a `.band` behind the room's name (the old
 `.views::before/::after` backdrop and `#fx` are switched off). Tapping the title folds the card (`blockverse.fold`). Three tabs (owner 2026-12-17: 「現場文字只要 popup 剛發生，like message；
-show all 或者去新 tab 睇，tab 加 history」): 江湖 = the room panel (taking the whole page) with notices floating over its foot (`#live`, `liveMode`; owner: 「不佔位置，
+show all 或者去新 tab 睇，tab 加 history」): 江湖 = the room panel (taking the whole page: the card fills it, the description, sky and surroundings show whole, the
+people line sits at the card's foot; owner: 「為何場景卡不全高？」) with notices floating over its foot (`#live`, `liveMode`; owner: 「不佔位置，
 顯示 2 秒後消失，一次最多 3 個，打殺可以更多」): `mirror` copies each new line as a notice that fades after `LIVE_MS` 2s (a long line
 up to 5s; ×1.5 in a fight), at most `LIVE_MAX` 3 (`LIVE_MAX_FIGHT` 6 while fighting or in a battle); a table or a long page you
 asked for (`.box`, over 120 characters: 狀態, 說明…) stays (`.stay`) until tapped or your next command (`freshLive`); echoes and

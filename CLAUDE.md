@@ -559,7 +559,7 @@ or over the map while it has their place; it scrolls inside; the ☰ and join sh
 one-off command closes it (run → showMain), menus that re-open themselves stay. A fixed dock at the bottom (眼前 / 去 /
 武功 / 背包 / 更多: `openTab`, the open tab lit, tapping it again closes its menu; 更多 holds 狀態 氣血 任務 指引 建造… 說明
 and the typing bar switch). An empty menu does not pop up. Top (slimmed 2026-12-17, owner: 「header 可以佔少 d 高」: 36px controls, 12px gauges, 30px tabs): menu, name + rank,
-時辰, 清屏, map toggle; a thin 精/氣/神/內力 bar line with the numbers on the bars (tap = hp). Middle: two pages, 江湖 (the text log; people in a room are
+時辰, map toggle (清屏 left it, owner 2026-12-17: 「清屏還有必要？history 同聊天分開清？」: the 記錄 and 聊天 pages each have a 清除 on the tab row, `#tabClear`, clearing that page only; `cls` still clears 記錄); a thin 精/氣/神/內力 bar line with the numbers on the bars (tap = hp). Middle: two pages, 江湖 (the text log; people in a room are
 tappable lines; 清屏 / cls clears it) and 聊天 (what players say, shout, tell and channels, with times, kept per world
 in localStorage, unread badge; never cleared by 清屏; typing there talks on chat, a leading / runs a command). Below
 the text one panel (owner 2026-12-15, after trying an overlay: walking by the map needs no buttons, the text must not jump
@@ -595,6 +595,20 @@ the group stays open while you tap in it); 去… lists gates last. A line that 
 heard elsewhere); 任務 lists 江湖奇遇 done and how many more this world holds (never which); counts like 三下 repeat only real commands, never say or emote. The ▾ button tucks the
 typing bar away (`blockverse.typing`), giving the strip more height; a ⌨ 打字 chip brings it back. The map fits as many odd rows as hold ~24px squares (five in
 the usual strip).
+Buttons and menus tidied (owner 2026-12-17: 「button list 我想再執，ui ux 還是太差，menus 也是」, details left to Claude): the deck is a
+grid of `DECK_SLOTS` 8 equal buttons (4 × 2): what the moment calls for first (fight, 帶路, 撿, 吃, 打坐 / 吐納, 搜索, 挖…, 釣魚),
+then the everyday ones (去…, ↻ recent, 練功…, 狀態, 技能, 看) so it is never half empty; more than fits goes under 其他…. People are
+met in the room card only (no 人物 chip; in a fight the foe keeps one); quests moved to the dock. The dock by use: 武功 / 背包 /
+任務 / 地圖 / 更多 (去 is in the deck; the 地圖 tab is lit only while the map shows, the others while their menu is open). A menu is a
+sheet rising above the dock (`placePopup`: as tall as its choices, at least the button area, at most 65% of the screen, the rest
+dimmed), with an optional note line on top (`popNote`, set before `setChips`: money in 背包, the errand's goal in 任務). 任務
+lists each errand (✓ when done) opening its goal and 放棄, then 全部進度 and 指引. The typing bar is tucked away unless chosen
+(`blockverse.typing` = "1"), but always shown while making a character.
+Talk is one plain line (owner 2026-12-17: 「mud 好像有 bug 可以 hack channel」): `oneLine` (game.ts) strips control and format
+characters (line breaks, bidi overrides, zero-width) from say, emote, shout, channels, tell, clan talk, nick and the host's
+relayed chat (kind only say / emote); fixed tables read by a key from an action go through `own` (channels, travel; a `dir` must be
+one of DELTA's), so constructor / __proto__ cannot pass; names refuse brackets, quotes, colons and invisible characters (a name
+like 【閒聊】展昭 forged a channel line); a guest action that throws is answered 做不到 instead of bringing the room down.
 Doing things from the map (owner 2026-12-17: 「基本動作點地圖自動執行，唔使切」): tapping yourself opens 眼前 as a menu over the
 map (`hereMenu`); holding a square `MAP_HOLD` 450ms opens `squareMenu` (走過去, 挖這格 beside you outside town, 看那邊
 described by the client). A tap on a square that cannot be reached says so and, if digging would get there, that a second

@@ -275,6 +275,17 @@ const ALWAYS_OK = new Set<Action["type"]>(["tick", "halt", "describe", "retire",
 export const REACH = 2;
 const DELTA: Record<Dir, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
 
+/** What a player writes for others to read, made one plain line: control and invisible format characters (line breaks,
+ *  bidi overrides, zero-width marks) go, so nobody can forge a system line or another speaker (owner 2026-12-17: 「mud 好像有
+ *  bug 可以 hack channel」). */
+export function oneLine(t: unknown, max: number): string {
+  return String(t ?? "").replace(/[\p{Cc}\p{Cf}\u2028\u2029]/gu, " ").replace(/\s+/g, " ").trim().slice(0, max);
+}
+/** A key from an action looked up in a fixed table: only the table's own keys, never Object's (constructor, __proto__…). */
+export function own<T>(table: Record<string, T>, key: unknown): T | undefined {
+  return typeof key === "string" && Object.prototype.hasOwnProperty.call(table, key) ? table[key] : undefined;
+}
+
 /** Ticks a player whose link broke stays in sight before fading away (150 ticks = 5 minutes). */
 export const AWAY_FADE = 150;
 /** 基本工藝 level from which digging takes one blow less. */
@@ -516,6 +527,8 @@ export class Game {
   private rules(a: Action): Result {
     const p = this.players.get(a.player);
     if (!p) return { ok: false, message: tr("未知玩家") };
+    // a direction must be one of ours (a guest's hand-made action could name constructor, __proto__…)
+    if ("dir" in a && a.dir !== undefined && !own(DELTA, a.dir)) return { ok: false, message: tr("沒有這個方向。") };
     if (a.type === "tick") {
       const n = Math.floor(a.n ?? 1);
       if (!(n >= 1 && n <= TICK_MAX)) return { ok: false };
@@ -986,7 +999,7 @@ export class Game {
         return { ok: true, message: tr("你放棄了任務「{0}」。", q?.name ?? "？") };
       }
       case "say": case "emote": {
-        const text = String(a.text ?? "").replace(/\s+/g, " ").trim().slice(0, SAY_MAX);
+        const text = oneLine(a.text, SAY_MAX);
         if (!text) return { ok: false, message: a.type === "say" ? tr("你想說什麼？") : tr("你想做什麼動作？") };
         if (a.type === "say") {
           this.emit({ text: tr("{0}說：「{1}」", p.name, text), at: [p.x, p.y], not: [p.id], channel: "say", from: p.id });

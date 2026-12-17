@@ -2,7 +2,7 @@
 import { useArt } from "../skills.js";
 import { C } from "../content.js";
 import type { Action, Game, Player, Result } from "../game.js";
-import { SAY_MAX } from "../game.js";
+import { SAY_MAX, oneLine } from "../game.js";
 
 import { t as tr } from "../i18n.js";
 /** A clan costs this much (文) to found; names are 2 to 8 characters. */
@@ -10,7 +10,7 @@ export const CLAN_COST = 5_000;
 /** Most notes kept on a board. */
 export const BOARD_MAX = 30;
 
-const clean = (t: string, max = SAY_MAX) => String(t ?? "").replace(/\s+/g, " ").trim().slice(0, max);
+const clean = (t: string, max = SAY_MAX) => oneLine(t, max);
 
 export function societyRules(g: Game, p: Player, a: Action): Result | undefined {
   const m = p.martial!;

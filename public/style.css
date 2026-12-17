@@ -660,3 +660,21 @@ p.blow .st.lv5 b { color: #fff; background: #b3341f; }
 /* the sides keep their edges in the live strip and the fight panel too */
 .live > p.blow.mine, body.fighting .live > p.blow.mine { border: 0; border-left: 3px solid #e2b65c; background: rgba(226, 182, 92, .1); margin: 0 18px 6px 0; padding: 4px 9px; border-radius: 6px; }
 .live > p.blow.foe, body.fighting .live > p.blow.foe { border: 0; border-right: 3px solid #d2472c; background: rgba(200, 67, 43, .16); margin: 0 0 6px 18px; padding: 4px 9px; border-radius: 6px; }
+/* buttons and menus, tidied (owner 2026-12-17: 「button list 我想再執，ui ux 還是太差，menus 也是」) */
+/* the deck: a grid of eight equal buttons, two rows, filled by what the moment calls for and then the everyday ones */
+.deck { height: auto; }
+.deck .chips.row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 44px 44px; gap: 6px; overflow: hidden; height: auto; }
+.deck .chips.row .chip { min-width: 0; padding: 0 4px; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.deck .chips.row .chip.sub::after { content: " ›"; }
+/* a menu is a sheet rising above the dock, as tall as it needs, the dock still showing under it */
+.popup { position: fixed; top: auto; border-radius: 14px 14px 0 0; padding: 6px 10px 10px; z-index: 30;
+  box-shadow: 0 -12px 28px rgba(0, 0, 0, .6), 0 0 0 100vmax rgba(0, 0, 0, .28); }
+.popup .pophead { min-height: 40px; border-bottom: 1px solid rgba(226, 182, 92, .15); margin-bottom: 8px; padding-bottom: 2px; }
+.popup .pophead::before { content: ""; position: absolute; left: 50%; top: 5px; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: rgba(226, 182, 92, .3); }
+.popup .headback { font-size: 16px; color: var(--gold-hi); }
+.popnote { margin: 0 2px 8px; padding: 7px 10px; border-radius: 8px; background: rgba(255, 240, 210, .05); color: #e6d8b8; font-size: 14px; line-height: 1.5; white-space: pre-line; flex: none; }
+.popnote[hidden] { display: none; }
+.chips.grid { flex: 0 1 auto; overflow-y: auto; }
+.chips.grid.more { -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
+.tabs .tabclear { margin-left: auto; align-self: center; background: none; border: 1px solid rgba(226, 182, 92, .25); color: var(--muted); border-radius: 12px; font-size: 13px; padding: 2px 12px; min-height: 26px; }
+.tabs .tabclear[hidden] { display: none; }

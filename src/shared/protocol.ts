@@ -2,7 +2,7 @@
 // the host checks them with the shared rules and broadcasts the ones that succeed,
 // and every guest applies the same actions in the same order to its own copy.
 // A Link is any message pipe (WebRTC data channel, or an in-memory pair in tests).
-import { Game, type Action, type GameEvent, type Player, type SaveData } from "./game.js";
+import { Game, oneLine, type Action, type GameEvent, type Player, type SaveData } from "./game.js";
 import { verifyImport, type ImportRequest } from "./journal.js";
 
 import { t as tr } from "./i18n.js";
@@ -145,7 +145,9 @@ export class HostSession implements Session {
       case "action": {
         if (!m.action || !GUEST_ACTIONS.has(m.action.type)) return;
         const a = { ...m.action, player: uid } as Action;
-        const r = this.g.apply(a, this.clock());
+        // a hand-made action that trips a rule must not bring the room down
+        let r: ReturnType<Game["apply"]>;
+        try { r = this.g.apply(a, this.clock()); } catch { link.send({ t: "fail", message: tr("做不到。") }); return; }
         if (!r.ok) { link.send({ t: "fail", message: r.message ?? tr("做不到。") }); return; }
         link.send({ t: "applied", action: a, time: this.now(), message: r.message });
         this.broadcast({ t: "applied", action: a, time: this.now() }, uid);
@@ -174,8 +176,8 @@ export class HostSession implements Session {
 
   private say(uid: string, kind: ChatKind, text: string): void {
     const p = this.g.players.get(uid);
-    const clean = String(text).slice(0, CHAT_MAX).trim();
-    if (!p?.character || !clean) return;
+    const clean = oneLine(text, CHAT_MAX);
+    if (!p?.character || !clean || (kind !== "say" && kind !== "emote")) return;
     const msg: Msg = { t: "said", from: p.character.name, kind, text: clean, x: p.x, y: p.y };
     this.broadcast(msg);
     this.emit({ kind: "said", from: msg.from, chat: kind, text: clean, x: p.x, y: p.y });

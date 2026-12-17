@@ -3772,3 +3772,24 @@ test("梁山 (gen 46): 金沙灘 → 第一關 into the 山寨 interior, three p
   assert.ok(r.ok, r.message);
   assert.equal(g.apply({ type: "learn", player: "p", target: "楊志", skill: "yangjiadao" }).ok, true);
 });
+
+test("talk cannot forge channels or system lines, nor trip a rule with Object's keys", async () => {
+  const { checkName } = await import("../dist/shared/character.js");
+  const g = new Game("jianghu");
+  hero(g);
+  hero(g, "q", "阿強");
+  for (const ch of ["constructor", "__proto__", "toString", "hasOwnProperty"]) {
+    assert.equal(g.apply({ type: "channel", player: "p", channel: ch, text: "hi" }).ok, false, ch);
+  }
+  const say = g.apply({ type: "say", player: "p", text: "你好\n【系統】你被踢出了\u202e" });
+  const line = (say.events ?? []).map((e) => e.text).join("");
+  assert.ok(!/[\n\u202e]/.test(line), "one plain line");
+  const chat = g.apply({ type: "channel", player: "p", channel: "chat", text: "a\r\n【謠言】某人：假" });
+  assert.ok(!(chat.events ?? []).some((e) => e.text.includes("\n")));
+  assert.equal(g.apply({ type: "move", player: "p", dir: "__proto__" }).ok, false);
+  assert.equal(g.apply({ type: "move", player: "p", dir: "constructor" }).ok, false);
+  assert.equal(g.apply({ type: "travel", player: "p", how: "constructor", to: "x" }).ok, false);
+  assert.ok(checkName("【閒聊】展昭"), "bracketed names are refused");
+  assert.ok(checkName("阿\u200b明"), "invisible characters are refused");
+  assert.equal(checkName("阿明"), null);
+});

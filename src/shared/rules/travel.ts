@@ -5,6 +5,7 @@
 // fare spent. Nobody hires to someone leading troops or in a fight.
 import { C } from "../content.js";
 import type { Action, Game, NpcState as Npc, Player, Result } from "../game.js";
+import { own } from "../game.js";
 import { t as tr } from "../i18n.js";
 
 export interface TravelMode { name: string; perCell: number; speed: number; qi: number; jing: number }
@@ -51,7 +52,7 @@ export function noteStation(g: Game, p: Player): void {
 export function travelRules(g: Game, p: Player, a: Action): Result | undefined {
   if (a.type !== "travel") return undefined;
   const m = p.martial!;
-  const t = TRAVEL[a.how];
+  const t = own(TRAVEL, a.how);
   if (!t) return { ok: false };
   const from = stationHere(g, p);
   if (!from) return { ok: false, message: tr("這裡沒有車馬行，僱不到{0}。", a.how === "jiao" ? tr("轎子") : tr("馬")) };

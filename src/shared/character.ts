@@ -149,7 +149,8 @@ export function checkName(name: string): string | null {
   const n = name.trim();
   if (!n) return tr("名字不能空白。");
   if ([...n].length > NAME_MAX) return tr("名最多 {0} 個字。", NAME_MAX);
-  if (/[\s<>&"'`]/.test(n)) return tr("名字不能有空格或符號。");
+  // no brackets or quotes either: a name like 【閒聊】展昭 would pass for a channel line (owner 2026-12-17: hack channel)
+  if (/[\s<>&"'`【】「」『』〔〕［］：:\p{Cc}\p{Cf}]/u.test(n)) return tr("名字不能有空格或符號。");
   if (BANNED_NAMES.some((b) => n === b)) return tr("這個名字不能用。");
   return null;
 }

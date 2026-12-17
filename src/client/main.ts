@@ -222,6 +222,7 @@ function showView(v: View | boolean): void {
   $("tabLog").setAttribute("aria-selected", String(v === "here"));
   $("tabHist").setAttribute("aria-selected", String(v === "hist"));
   $("tabChat").setAttribute("aria-selected", String(v === "chat"));
+  $("tabClear").hidden = v === "here";
   if (v === "chat") { unread = 0; showUnread(); chatEl.scrollTop = chatEl.scrollHeight; }
   else { toEnd(logEl); toEnd(liveEl); }
   cmdEl.placeholder = v === "chat" ? tr("直接打字就是在 chat 說話；指令前面加 /") : tr("輸入指令，例如 look、dig e、help");
@@ -699,12 +700,28 @@ function goChips(place?: string): void {
   setChips([...chips, back]);
 }
 /** The quests in hand, each with a chip to give it up. */
+/** 任務 (a dock tab of its own, owner 2026-12-17: menus by use): each errand in hand opens its own choices; the whole log and
+ *  the 指引 sit beside them. */
 function questChips(): void {
-  const held = actives(me().martial?.quests).filter((x) => C.quests.has(x.id));
+  const p = me();
+  const held = actives(p.martial?.quests).filter((x) => C.quests.has(x.id));
+  popNote = held.length ? tr("手上 {0} 件任務{1}", held.length, held.some((x) => game.questReady(p, x)) ? tr("，有做完可交差的（✓）") : "") : tr("手上沒有任務。鎮上的人多半有事要人幫忙，問問他們「任務」。");
   setChips([...held.map((x): Chip => {
-    const name = C.quests.get(x.id)!.name;
-    return { label: tr("放棄「{0}」", name), onTap: () => { run(`giveup ${name}`); questChips(); } };
-  }), back]);
+    const q = C.quests.get(x.id)!;
+    return { label: `${game.questReady(p, x) ? "✓ " : ""}${q.name}…`, onTap: () => questOne(x.id) };
+  }), cmd(tr("全部進度"), "quest"), ...(nextGuide() || held.length ? [cmd(tr("指引"), "guide")] : []), back]);
+}
+function questOne(id: string): void {
+  const p = me();
+  const x = actives(p.martial?.quests).find((a) => a.id === id);
+  const q = C.quests.get(id);
+  if (!x || !q) { questChips(); return; }
+  const giver = C.npcs.get(q.giver);
+  popNote = tr("{0}：{1}", q.name, game.goalOf(q, x.progress, p.martial!)) + (game.questReady(p, x) && giver ? tr("\n做完了，回去找{0}交差。", giver.name) : "");
+  setChips([
+    { label: tr("放棄"), cls: "fight", onTap: () => { run(`giveup ${q.name}`); questChips(); } },
+    { label: tr("返回"), cls: "back", onTap: questChips },
+  ]);
 }
 
 function guideView(): void {
@@ -1413,6 +1430,8 @@ function showMain(): void {
 // ---------- the menu: a header with the open menu's name (tap = back), a grid of chips, and the dock below ----------
 /** The open menu's name, shown in the header: set when a chip that opens a menu (…, a person, a dock tab) is tapped. */
 let menuTitle = "";
+/** A line of information shown at the top of the next menu (money in the bag, what a menu is for), instead of printing it. */
+let popNote = "";
 /** The dock tab the menu belongs to. */
 let dockTab = "here";
 let tapCls = "";
@@ -1428,11 +1447,14 @@ function setChips(list: Chip[], inline = false): void {
   if (backAt >= 0) list = [...list.slice(0, backAt), ...list.slice(backAt + 1)];
   const playing = !wizard && !!game?.players.get(ME)?.character;
   document.querySelector<HTMLElement>(".nav")!.hidden = !playing;
-  renderDock(playing);
+  // making a character needs the typing bar (a name, a description); once playing it shows only if chosen
+  $("cmdForm").hidden = playing && !typingOn;
+  document.body.classList.toggle("typing-off", playing && !typingOn);
   // a menu without a way back (character making, a riddle's 說出來 / 做出來) still pops up, closing to 眼前
   const popup = $("popup");
   // nothing to choose (a name to type, an empty bag): no menu at all
-  popup.hidden = inline || !list.length;
+  popup.hidden = inline || (!list.length && !popNote);
+  renderDock(playing);
   if (!inline) {
     // making a character: no way out of the menu but its own choices
     $("headBack").hidden = !playing;
@@ -1441,6 +1463,8 @@ function setChips(list: Chip[], inline = false): void {
     $("headBack").onclick = () => { tapLabel = ""; tapCls = ""; (backChip ?? back).onTap(); };
     $("popClose").onclick = () => showMain();
   }
+  if (!inline) { const note = $("popNote"); note.textContent = popNote; note.hidden = !popNote; }
+  popNote = "";
   const target = inline ? chipsEl : $("popChips");
   target.replaceChildren(...list.map((c) => {
     const b = document.createElement("button");
@@ -1471,14 +1495,18 @@ function placeSheet(el: HTMLElement): void {
 function placePopup(): void {
   const pop = $("popup");
   if (pop.hidden) return;
+  // a sheet rising from just above the dock (or the foot of the map), as tall as its choices need and never cut: at least the
+  // button area, at most 65% of the screen, scrolling inside past that (owner 2026-12-17: 「menus 也是」太差, rows were cut)
   const deck = document.querySelector<HTMLElement>(".deck")!;
-  const parts = (mapShown ? [$("navbar")] : [deck, $("dock")]).filter((e) => !e.hidden);
-  const rects = parts.map((e) => e.getBoundingClientRect()).filter((r) => r.height > 0);
-  if (!rects.length) return;
-  const top = Math.min(...rects.map((r) => r.top)), bottom = Math.max(...rects.map((r) => r.bottom));
+  const dock = $("dock");
   const ctl = document.querySelector<HTMLElement>(".controls")!.getBoundingClientRect();
-  pop.style.top = `${Math.round(top)}px`;
-  pop.style.height = `${Math.round(bottom - top)}px`;
+  const floor = !dock.hidden && dock.getBoundingClientRect().height > 0 ? dock.getBoundingClientRect().top : (mapShown ? $("navbar").getBoundingClientRect().bottom : ctl.bottom);
+  const area = (mapShown ? $("navbar") : deck).getBoundingClientRect();
+  pop.style.top = "auto";
+  pop.style.height = "auto";
+  pop.style.bottom = `${Math.round(innerHeight - floor)}px`;
+  pop.style.minHeight = `${Math.max(0, Math.round(floor - area.top))}px`;
+  pop.style.maxHeight = `${Math.round(Math.min(innerHeight * 0.65, floor - 8))}px`;
   pop.style.left = `${Math.round(ctl.left)}px`;
   pop.style.width = `${Math.round(ctl.width)}px`;
 }
@@ -1487,7 +1515,9 @@ function placePopup(): void {
 function renderDock(playing: boolean): void {
   const dock = $("dock");
   dock.hidden = !playing || mapShown;
-  for (const b of dock.querySelectorAll<HTMLButtonElement>("button")) b.classList.toggle("on", b.dataset.tab === dockTab);
+  // the 地圖 tab is lit while the map shows; the others while their menu is open
+  const open = !$("popup").hidden;
+  for (const b of dock.querySelectorAll<HTMLButtonElement>("button")) b.classList.toggle("on", b.dataset.tab === "here" ? mapShown : open && b.dataset.tab === dockTab);
 }
 
 function openTab(tab: string): void {
@@ -1502,9 +1532,10 @@ function openTab(tab: string): void {
   if (tab === dockTab && !$("popup").hidden) { showMain(); return; }
   dockTab = tab;
   tapLabel = ""; tapCls = "";
-  const names: Record<string, string> = { go: tr("去"), martial: tr("武功"), bag: tr("背包"), more: tr("更多") };
+  const names: Record<string, string> = { go: tr("去"), martial: tr("武功"), bag: tr("背包"), quest: tr("任務"), more: tr("更多") };
   menuTitle = names[tab] ?? "";
   if (tab === "go") goChips();
+  else if (tab === "quest") questChips();
   else if (tab === "martial") martialChips();
   else if (tab === "bag") bagChips();
   else if (tab === "more") moreChips();
@@ -1517,8 +1548,6 @@ function moreChips(): void {
   setChips([
     cmd(tr("狀態"), "score"),
     cmd(tr("氣血"), "hp"),
-    { label: tr("任務"), onTap: () => { run("quest"); questChips(); } },
-    ...(nextGuide() ? [cmd(tr("指引"), "guide")] : []),
     { label: tr("建造…"), onTap: buildChips },
     cmd(tr("說明"), "help"),
     ...(m.army ? [cmd(tr("兵馬"), "hp")] : []),
@@ -1569,7 +1598,7 @@ const dirChips = (verb: string, extra = ""): Chip[] =>
 
 // ---------- typing bar: hidden by default use of chips; tucking it away gives the map more rows ----------
 let typingOn = true;
-try { typingOn = localStorage.getItem("blockverse.typing") !== "0"; } catch { /* ignore */ }
+try { typingOn = localStorage.getItem("blockverse.typing") === "1"; } catch { /* ignore */ }
 /** Rows above and below you on the map: more when the typing bar is tucked away. */
 /** Whether the map is showing (in the buttons' place), and the height it has there. */
 let mapShown = false;
@@ -1640,12 +1669,10 @@ function mainChips(): Chip[] {
     const war = actives(m.quests).map((x) => ({ x, q: C.quests.get(x.id) })).find(({ x, q }) => !!q && "siege" in q.goal && !x.progress && q.goal.siege.room === game.world.placeAt(p.x, p.y)?.room);
     if (war?.q && "siege" in war.q.goal) now.push({ label: war.q.goal.siege.hold ? tr("守城") : tr("攻城"), cls: "fight", onTap: () => run("siege") });
   }
-  // the people here: one by name, or one chip that opens them all (owner 2026-12-16: 人物一樣，集中係一個)
-  const folk = game.npcsAt(p.x, p.y);
-  if (folk.length === 1) now.push({ label: folk[0].def.name, cls: "person", onTap: () => npcChips(folk[0].def) });
-  else if (folk.length > 1) now.push({ label: tr("人物×{0}…", folk.length), cls: "person", onTap: () => peopleChips() });
-  if (actives(m.quests).length) now.push({ label: actives(m.quests).some((x) => game.questReady(p, x)) ? tr("任務✓") : tr("任務"), onTap: () => { run("quest"); questChips(); } });
-  else if (nextGuide()) now.push(cmd(tr("指引"), "guide"));
+  // the people are met in the room card, quests under the dock's 任務 (owner 2026-12-17: 「button list 再執」); in a fight the
+  // one you fight stays here
+  if (m.fight) { const foe = game.npcsAt(p.x, p.y).find((n) => n.s.id === m.fight?.target); if (foe) now.push({ label: foe.def.name, cls: "person", onTap: () => npcChips(foe.def) }); }
+  if (!actives(m.quests).length && nextGuide()) now.push(cmd(tr("指引"), "guide"));
   const lead = !m.fight ? guideTarget() : undefined;
   if (lead && (lead.x !== p.x || lead.y !== p.y)) now.push({ label: tr("帶路→{0}", lead.name), cls: "primary", onTap: leadWay });
   if (Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) now.push(cmd(tr("全部撿起"), "get all"));
@@ -1662,21 +1689,23 @@ function mainChips(): Chip[] {
     if (mineHere || (!game.world.isTown(p.x, p.y) && (Object.values(DIRS)).some((d) => (C.tiles.get(game.world.get(p.x + d.dx, p.y + d.dy))?.hardness ?? 0) > 0))) now.push({ label: tr("挖…"), onTap: digChips });
     if (Object.keys(p.inventory).some((id) => p.inventory[id] > 0 && C.items.get(id)?.rod) && Object.values(DIRS).some((d) => game.world.get(p.x + d.dx, p.y + d.dy) === "water")) now.push(cmd(tr("釣魚"), "fish"));
   }
+  // the deck is a tidy grid of DECK_SLOTS buttons (owner 2026-12-17: 「button list 再執，ui ux 還是太差」): what this moment calls for
+  // first, then the everyday ones so it is never half empty; more than fits goes under one 其他… button
+  const fill: Chip[] = [];
+  if (!m.fight) fill.push({ label: tr("去…"), onTap: () => { menuTitle = tr("去"); goChips(); } });
   // one ↻ chip for the recent commands (owner 2026-12-16: 集中係一個，用 popup 揀舊): it opens them, newest first
-  if (history.length) now.push({ label: `↻ ${[...history[0].label].slice(0, 5).join("")}…`, onTap: historyChips });
-  return [
-    cmd(tr("看"), "look"),
-    ...now,
-    ...(typingOn ? [] : [{ label: tr("⌨ 打字"), cls: "kb", onTap: () => setTyping(true) }]),
-  ];
+  if (history.length) fill.push({ label: `↻ ${[...history[0].label].slice(0, 4).join("")}…`, onTap: historyChips });
+  if (!m.fight) {
+    if (Object.values(m.enabled).some(Boolean)) fill.push({ label: tr("練功…"), onTap: () => { menuTitle = tr("練功"); practiceChips(); } });
+    fill.push(cmd(tr("狀態"), "score"), cmd(tr("技能"), "skills"), cmd(tr("看"), "look"));
+  }
+  const all = [...now, ...fill.filter((f) => !now.some((c) => c.label === f.label))];
+  if (all.length <= DECK_SLOTS) return all;
+  const rest = all.slice(DECK_SLOTS - 1);
+  return [...all.slice(0, DECK_SLOTS - 1), { label: tr("其他…"), onTap: () => setChips([...rest, back]) }];
 }
+const DECK_SLOTS = 8;
 
-/** Everyone here, each opening their own menu. */
-function peopleChips(): void {
-  const p = game?.players.get(ME);
-  if (!p) return;
-  setChips(game.npcsAt(p.x, p.y).map((n) => ({ label: n.def.name, cls: "person", onTap: () => npcChips(n.def) })));
-}
 
 /** The last commands run, newest first; tapping one runs it again. */
 function historyChips(): void {
@@ -1803,10 +1832,10 @@ function wimpyChips(): void {
 
 // ---------- 背包: every thing you carry, and what you can do with it, by taps ----------
 function bagChips(): void {
-  inventory();
   const p = me();
   const m = p.martial!;
   const items = Object.entries(p.inventory).filter(([, n]) => n > 0);
+  popNote = items.length ? tr("錢：{0}　共 {1} 樣東西", formatMoney(m.money), items.length) : tr("錢：{0}　身上沒有別的東西。", formatMoney(m.money));
   const chips: Chip[] = items.map(([id, n]) => {
     const it = C.items.get(id);
     const mark = m.wield === id ? tr("（拿著）") : m.wear === id ? tr("（穿著）") : "";
@@ -2779,7 +2808,12 @@ $("menuBtn").onclick = openWorlds;
 $("stickBtn").onclick = cycleStick;
 $("kbHide").onclick = () => setTyping(false);
 $("langBtn").onclick = cycleLang;
-$("clearBtn").onclick = clearLog;
+// 清屏 left the top bar (owner 2026-12-17: 「清屏還有必要？history 同聊天分開清？」): the 記錄 and 聊天 pages each have a 清除 of
+// their own on the tab row, clearing only that page; 江湖 has nothing to clear (the room and fading notices)
+$("tabClear").onclick = () => {
+  if (view === "chat") { chatLines = []; chatEl.replaceChildren(); try { localStorage.removeItem(chatKey()); } catch { /* ignore */ } }
+  else clearLog();
+};
 $("tabLog").onclick = () => showView("here");
 $("tabHist").onclick = () => showView("hist");
 $("tabChat").onclick = () => showView("chat");
@@ -2815,7 +2849,7 @@ window.setInterval(() => {
 
 // ---------- start ----------
 try { mapOn = localStorage.getItem("blockverse.map") !== "0"; } catch { /* ignore */ }
-$("cmdForm").hidden = !typingOn;
+$("cmdForm").hidden = false;
 document.body.classList.toggle("typing-off", !typingOn);
 translatePage();
 layoutNav();

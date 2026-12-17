@@ -16,7 +16,7 @@ export const HELP_TOPICS: HelpTopic[] = [
     "再 / ↻ 按鈕：再做一次上一個指令",
     "重複：東 5次、挖東×3、#4 西（最多 20 次，做不到就停）",
     "一次打幾個指令用分號：n;n;w",
-    "清屏（cls）：清除舊文字（聊天分頁不會被清）",
+    "清除：記錄、聊天分頁各有自己的「清除」（打 cls 清記錄）",
     "自己教字：alias 揍 打（新字）、alias kk 殺野狗（快捷指令）、unalias kk、alias 看全部",
   ] },
   { id: "self", title: "角色", words: ["角色", "自己", "self", "character"], lines: [

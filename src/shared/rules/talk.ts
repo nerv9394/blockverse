@@ -1,7 +1,7 @@
 // Talking beyond the room (ES2 shout, chat channels, tell, whisper). What a player hides (tune, ignore) is up to
 // their own screen: every event carries its `channel` and who it is `from`.
 import type { Action, Game, Player, Result } from "../game.js";
-import { SAY_MAX } from "../game.js";
+import { SAY_MAX, oneLine, own } from "../game.js";
 
 import { t as tr } from "../i18n.js";
 /** The channels anyone may use, and how they look. rumor hides who spoke. */
@@ -11,7 +11,7 @@ export const CHANNELS: Record<string, { name: string; anonymous?: boolean; team?
   team: { name: "隊伍", team: true },
 };
 
-const clean = (t: string) => String(t ?? "").replace(/\s+/g, " ").trim().slice(0, SAY_MAX);
+const clean = (t: string) => oneLine(t, SAY_MAX);
 
 export function talkRules(g: Game, p: Player, a: Action): Result | undefined {
   switch (a.type) {
@@ -23,7 +23,7 @@ export function talkRules(g: Game, p: Player, a: Action): Result | undefined {
       return { ok: true, message: tr("你大叫：「{0}」", text) };
     }
     case "channel": {
-      const ch = CHANNELS[a.channel];
+      const ch = own(CHANNELS, a.channel);
       const text = clean(a.text);
       if (!ch) return { ok: false, message: tr("沒有這個頻道。") };
       if (!text) return { ok: false, message: tr("你想說什麼？") };

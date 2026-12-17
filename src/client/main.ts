@@ -1458,6 +1458,7 @@ function setChips(list: Chip[], inline = false): void {
   const popup = $("popup");
   // nothing to choose (a name to type, an empty bag): no menu at all
   popup.hidden = inline || (!list.length && !popNote);
+  if (popup.hidden) liftLive();
   renderDock(playing);
   if (!inline) {
     // making a character: no way out of the menu but its own choices
@@ -1513,6 +1514,18 @@ function placePopup(): void {
   pop.style.maxHeight = `${Math.round(Math.min(innerHeight * 0.65, floor - 8))}px`;
   pop.style.left = `${Math.round(ctl.left)}px`;
   pop.style.width = `${Math.round(ctl.width)}px`;
+  liftLive();
+}
+
+/** Notices and the fight panel are lifted above an open menu sheet, so what a tap did is never hidden under the buttons
+ *  (owner 2026-12-17: 「下面按鍵會擋 promote，click 完唔知發生咩事」). */
+function liftLive(): void {
+  const pop = $("popup");
+  const views = document.querySelector<HTMLElement>(".views")!.getBoundingClientRect();
+  const over = pop.hidden ? 0 : Math.max(0, views.bottom - pop.getBoundingClientRect().top);
+  liveEl.style.bottom = over ? `${Math.round(over + 8)}px` : "";
+  liveEl.style.marginBottom = over ? `${Math.round(over + 6)}px` : "";
+  liveEl.style.maxHeight = over ? `${Math.max(80, Math.round(views.height - over - 16))}px` : "";
 }
 
 /** The dock: 眼前 / 去 / 武功 / 背包 / 更多, the current one lit. */

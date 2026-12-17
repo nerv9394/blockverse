@@ -602,7 +602,7 @@ then the everyday ones (去…, ↻ recent, 練功…, 狀態, 技能, 看) so i
 met in the room card only (no 人物 chip; in a fight the foe keeps one); quests moved to the dock. The dock by use: 武功 / 背包 /
 任務 / 地圖 / 更多 (去 is in the deck; the 地圖 tab is lit only while the map shows, the others while their menu is open). A menu is a
 sheet rising above the dock (`placePopup`: as tall as its choices, at least the button area, at most 65% of the screen, the rest
-dimmed), with an optional note line on top (`popNote`, set before `setChips`: money in 背包, the errand's goal in 任務). 任務
+dimmed), with an optional note line on top (`popNote`, set before `setChips`: money in 背包, the errand's goal in 任務); the notices and the fight panel are lifted above an open sheet (`liftLive`; owner 2026-12-17: 「下面按鍵會擋 promote，click 完唔知發生咩事」). 任務
 lists each errand (✓ when done) opening its goal and 放棄, then 全部進度 and 指引. The typing bar is tucked away unless chosen
 (`blockverse.typing` = "1"), but always shown while making a character, its ▾ hidden there (owner 2026-12-17: in a new world it could be hidden and never come back); in play 更多 → ⌨ 打字 brings it back.
 Making a character is one card in the room panel, a step at a time (owner 2026-12-17: 「new character ui 怪怪，ui ux 唔好」, and a

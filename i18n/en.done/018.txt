@@ -1,0 +1,178 @@
+3632	axe|three and a half strokes|axe head
+3633	~imperial tribute|get rich|rob
+3634	Cheng Yaojin says proudly: "This axe art of mine was taught me by an old man in a dream! He taught me a hundred and eight strokes, and when I woke I remembered only three and a half. But those three and a half are frightening enough!"
+3635	Cheng Yaojin lowers his booming voice: "Brother You says the Prince Who Leans on the Mountain, Yang Lin, is sending a load of imperial tribute silver through Changye Forest. Let's rob it! Do you dare join in? The government troops are no joke."
+3636	You Junda
+3637	Master of the Wunan estate, who looks like a comfortable squire, but his eyes are shrewd and capable; he's a man of the greenwood.
+3638	You Junda clasps his hands: "Sit, friend."
+3639	You Junda says quietly to Cheng Yaojin: "This has to be done clean."
+3640	imperial tribute|the greenwood
+3641	You Junda says: "That old Yang Lin squeezes the people's sweat and blood and sends it for a foolish ruler to squander. Robbing it is carrying out Heaven's justice."
+3642	Qin Qiong
+3643	Qin Shubao
+3644	A man with a face like pale gold, of massive build, a pair of bronze maces at his waist, said to be "bold as Zhuan Zhu, generous as Lord Mengchang". He is now chief constable of Jinan.
+3645	Qin Qiong clasps his fists: "I am Qin Qiong, of Licheng in Shandong. Which road are you on, friend?"
+3646	Qin Qiong strokes his yellow horse's mane: "When I was down and out in Luzhou I even sold this horse... thanks to Brother Shan."
+3647	Qin Qiong sighs: "Friendship is all about loyalty."
+3648	yellow horse|selling the horse|Luzhou
+3649	~imperial tribute|escort|officials
+3650	mace|mace art
+3651	Qin Qiong smiles wryly: "That year in Luzhou I fell ill at an inn, my money ran out, the innkeeper pressed me for payment, and I had to lead this yellow horse to market to sell. Luckily I met Brother Shan Xiongxin, who not only bought the horse but helped me home."
+3652	Qin Qiong frowns: "My superiors have sent me to escort the imperial tribute through Changye Forest, and I hear there are highwaymen in those woods. If you'd come along, friend, we could look out for each other."
+3653	Qin Qiong strokes his pair of maces: "These are the Qin family maces, handed down from my forebears."
+3654	tribute escort officer
+3655	A military officer escorting the imperial tribute with a few dozen soldiers pushing several heavy carts, looking nervously all round.
+3656	The escort officer shouts: "Halt! Imperial tribute here; stand aside!"
+3657	The escort officer hurries the soldiers: "Move, move, these woods aren't safe."
+3658	imperial tribute
+3659	The escort officer says: "This is the imperial tribute of His Highness Yang Lin, the Prince Who Leans on the Mountain, bound for the capital. Anyone who lays a finger on it, his whole clan dies!"
+3660	A haggard scholar sitting at the mouth of the mountain path, a withered sprig of plum blossom in his hand, muttering who knows what.
+3661	Wang Zifu looks up, his eyes brightening and then dimming: "Have you... seen a girl in the hills who loves to laugh?"
+3662	Wang Zifu raises the plum blossom to his nose and heaves a long sigh.
+3663	~plum blossom|Yingning|the girl|laughter
+3664	Wang Zifu murmurs: "On the Lantern Festival I was out walking beyond the village and met a girl holding a sprig of plum blossom, beautiful beyond compare and all smiles. She dropped the flower and walked away, and I picked it up and could never put it down again... They say she lives in the south-western hills. I'm ill and can't walk. If you'd take this flower and find her, tell her I've never stopped thinking of her."
+3665	Yingning
+3666	A girl of fifteen or sixteen smiling as she plucks flowers under the rose trellis, all smiles, and once she starts laughing she can't stop, clinging to the trellis, unable to stand straight.
+3667	Yingning sees you and giggles, covering her mouth with her handkerchief: "Where did you come from?"
+3668	Yingning can't stop laughing.
+3669	Yingning climbs a tree to pick flowers and laughs so hard she nearly falls out.
+3670	Wang Zifu|plum blossom
+3671	Yingning laughs: "What plum blossom? I don't know." And she laughs again, but her face has turned red.
+3672	Huaguang
+3673	Lingguan of the Five Manifestations
+3674	A three-eyed divine general with red hair and golden armour, a gold brick on his palm, standing before the Gate of Ghosts, the upright eye on his brow blazing with fury.
+3675	All three of Huaguang's eyes glare at you: "Are you a runner of Fengdu, or here to help me?"
+3676	Huaguang shouts through the gate: "Mother! Your son has come to save you!"
+3677	~mother|save his mother|Jizhituo
+3678	Huaguang grits his teeth: "My mother, Holy Mother Jizhituo, is chained in the Fengdu dungeon, suffering. They say she ate people once... but she's my mother! Twice I've come down to Fengdu, and both times the Judge stopped me. If you'll help me a third time, go into the dungeon and break her locks, and this gold brick is yours."
+3679	the Judge
+3680	A dark-faced, long-bearded judge of the underworld holding the Book of Life and Death and a judge's brush, stern of countenance.
+3681	The Judge leafs through the Book of Life and Death: "A living person, come to Fengdu; what for?"
+3682	The Judge lifts his brush and ticks something in the Book of Life and Death.
+3683	~Jizhituo|Huaguang|dungeon
+3684	The Judge says in a deep voice: "Jizhituo ate countless people in life and is paying for it here; Heaven's justice is plain. Her son Huaguang, relying on his powers, keeps trying to break the prison. If you'll stand guard in the dungeon for the underworld and not let him take her, this judge's brush is yours."
+3685	old woman
+3686	A white-haired old woman sitting on a big stone by the well, grinding an iron pestle stroke after stroke, who knows for how many years.
+3687	The old woman doesn't look up: "Young one, another who can't keep on studying the Way and wants to go down the mountain?"
+3688	The old woman grinds the iron pestle, scrape, scrape, scrape.
+3689	~iron pestle|grinding a needle|what are you doing
+3690	The old woman says: "Grinding a needle. Grind this iron pestle thin enough, and it's an embroidery needle." She glances up at you: "Don't believe me? Then sit and grind with me a while, and don't say a word."
+3691	Zhenwu
+3692	Supreme Emperor of the Dark Heaven
+3693	A divine general with loose hair and bare feet, in a black robe, treading on a turtle and a snake, hand on his sword, seated upright in the Purple Cloud Palace.
+3694	Zhenwu opens his eyes slightly: "Have you sat by the Needle-Grinding Well too?"
+3695	Zhenwu closes his eyes and says nothing; the turtle and snake under his feet don't stir.
+3696	cultivation|Wudang
+3697	Zhenwu says: "When I cultivated here long ago, I too lost heart and wanted to go down the mountain. Halfway down I saw an old woman grinding an iron pestle, and learnt that with enough effort, anything comes to be."
+3698	Cheng Ming
+3699	A sallow, wasted old candidate made village headman, beaten for failing to hand in crickets until both thighs ran with blood and pus, leaning on a stick, so miserable he only wants to die.
+3700	Cheng Ming says feebly: "Come to press me for the cricket again?"
+3701	Cheng Ming stares blankly at an empty jar: "Out at dawn and home at dusk, with bamboo tube and copper-wire cage, searching broken walls and tufts of grass, turning stones and digging holes... and not one decent cricket caught."
+3702	~The Cricket|cricket|bug
+3703	~son|little bug|little cricket
+3704	Cheng Ming sighs: "The palace loves cricket fighting and levies them from the people every year. The magistrate wants a good one from me, and the deadline's come again. I've lost what little property we had... They say the hunchbacked witch east of the village can divine, and my wife went to ask and came back with a picture: a pavilion with an old tomb behind it, and a toad crouching in the grass... If you've the strength, go and look for me."
+3705	Cheng Ming's old tears stream down: "My nine-year-old son peeked into the cricket jar, killed the cricket by accident, and threw himself down the well in fright... we pulled him out barely breathing and senseless. That night a little cricket started chirping outside the door, short and small and blackish-red, nothing to look at, yet it could beat any cricket; even a rooster couldn't peck it..."
+3706	cricket seller
+3707	A cricket seller with his carrying pole hung all over with bamboo cages and clay jars, the chirping a deafening din.
+3708	The cricket seller smiles: "Buying a cricket, sir? Every one of mine can fight!"
+3709	The cricket seller puts a cricket in a bowl and teases it with a grass stalk: "Look at those jaws!"
+3710	cricket|fighting cricket|cricket fighting
+3711	The cricket seller says: "In cricket fighting it's the cricket's strength that counts: mole crickets are cheap, good for a bit of fun; green-hemp heads cost more and can win a few bouts. A really fine cricket you find by luck, not by looking. This old general of mine, if you want to bet against him, that's fine too."
+3712	black-headed old general
+3713	sporting youth
+3714	A richly dressed youth holding an exquisite cricket jar, in which he keeps a "crab-shell green" that they say fights the young men every day and never loses.
+3715	The youth raises his jar: "My crab-shell green; dare you fight it?"
+3716	The youth smugly lifts the jar lid: "Look; that's what I call a cricket!"
+3717	crab-shell green|cricket
+3718	The youth says: "This crab-shell green of mine cost three hundred taels and has beaten everything in Huayin. If you want to fight it, the stakes can't be small."
+3719	crab-shell green
+3720	Magistrate of Huayin
+3721	A round-faced magistrate whose only thought is pleasing his superiors, a row of empty cricket jars on his desk.
+3722	The magistrate frowns: "Where's the cricket? The deadline's here!"
+3723	The magistrate mutters to himself: "His Excellency the governor wants a good cricket for tribute; if I can't hand one in, my career's finished."
+3724	The Cricket|cricket
+3725	The magistrate says: "The palace loves cricket fighting, the governor wants them, so this official must supply them. Whoever has a good cricket, this official will reward richly."
+3726	tribute cricket
+3727	hunchbacked witch
+3728	A hunchbacked witch sitting behind a curtain, her face hidden in the incense smoke.
+3729	A hoarse voice comes from behind the curtain: "Whatever you ask, first burn incense."
+3730	Behind the curtain her lips open and close, but you can't make out the words.
+3731	The Cricket|cricket|divination
+3732	A sheet of paper drifts out from behind the curtain, painted with a pavilion like the Great Buddha Pavilion east of the village; behind it an old tomb, a toad lying in the grass, and beside it a cricket that seems about to leap.
+3733	Tang Ao
+3734	A Licentiate who failed the examinations and gave up on rank, now sailing the seas with his brother-in-law Lin Zhiyang, looking about him all the way and finding everything a wonder.
+3735	Tang Ao clasps his hands and smiles: "Are you travelling overseas too, sir? This Land of Gentlemen, this Land of Giants, I've never heard the like!"
+3736	Tang Ao sighs: "Rank and title, they come to so little. Better to travel these overseas lands."
+3737	~Land of Gentlemen|yielding, not contending
+3738	Land of Giants|clouds
+3739	Tang Ao laughs: "In the Land of Gentlemen people trade the wrong way round: the seller says the price is too high, the buyer that it's too low. Just now I saw a runner buying something who insisted on paying more, and the seller would sooner die than take it, and the two of them argued for ages! If you don't believe me, go and buy something in the market. Remember: complain that the price is too cheap."
+3740	Tang Ao says: "In the Land of Giants people have clouds under their feet, and the colour comes from the heart. The open and honest stand on clouds of five colours; those with a ghost in their hearts on black ones, and there's no hiding them. That's why officials there often cover their feet with red silk..."
+3741	merchant of the Land of Gentlemen
+3742	A well-dressed merchant with goods laid out on his stall, arguing with a buyer: arguing to be paid less.
+3743	The merchant bows: "My poor stall's goods are coarse; I dare not ask much. Please look as you like."
+3744	The merchant waves his hands again and again: "This price is far too high; my conscience can't bear it!"
+3745	price|buying
+3746	The merchant says: "This fan is really only worth fifty coins, and asking a hundred already shames me... no, eighty, make it eighty."
+3747	man of the Land of Giants
+3748	A man of the Land of Giants with a coloured cloud under his feet, walking half a foot above the ground.
+3749	The man glances down at your feet.
+3750	The cloud under the man's feet glows faintly.
+3751	clouds
+3752	The man says: "The cloud is born of the heart, not of the feet."
+3753	Moye
+3754	A haggard woman, wife of the great swordsmith Ganjiang. She holds a female sword and gazes at the southern hills, hatred in her eyes.
+3755	Moye looks up: "Are you here looking for the sword too?"
+3756	Moye murmurs: "Go out the door and look to the southern hills; a pine grows on a stone; the sword is at its back..."
+3757	~Ganjiang|husband|male sword
+3758	King of Chu
+3759	Moye grits her teeth: "The King of Chu ordered my husband to forge swords, and it took three years. He knew the king was angry at the delay and would surely kill him, so he presented only the female sword and hid the male one. When he left he told me: 'Go out the door and look to the southern hills; a pine grows on a stone; the sword is at its back.' The king did kill him. My son Chi, a foot between his brows, has sworn to avenge his father... but we've searched every inch of the southern hills and can't find the sword."
+3760	Moye says coldly: "The King of Chu offers a thousand in gold for the male sword. Whoever takes it to him will be rich."
+3761	Chi
+3762	Meijianchi
+3763	A youth with a full foot between his brows and fire burning in his eyes, grinding a blunt knife beside the sword furnace.
+3764	Chi looks up: "Are you the King of Chu's man?"
+3765	Chi grinds the knife stroke by stroke: "I will have revenge."
+3766	revenge|father
+3767	Chi says: "The King of Chu killed my father. When I find the male sword, I'll go after the King of Chu."
+3768	King of Chu's envoy
+3769	An envoy sent by the King of Chu with a few soldiers, prowling round outside the old house.
+3770	The envoy gives you a sidelong look: "Is this Ganjiang's house? Where's his son?"
+3771	The envoy calls loudly: "His Majesty offers a thousand in gold for Ganjiang's male sword!"
+3772	~male sword|reward|thousand in gold
+3773	The envoy says: "His Majesty dreamt a youth with a foot between his brows meant to kill him, so he wants the sword found first. Whoever hands me the male sword, the thousand in gold is theirs."
+3774	Li Ji
+3775	The youngest daughter of the Li family, small and slight, yet with an astonishingly steady gaze. A good borrowed sword hangs at her waist, and a snake-biting dog follows at her side.
+3776	Li Ji looks up: "Have you come to see the great serpent too?"
+3777	Li Ji strokes the dog's head: "Don't be afraid."
+3778	~great serpent|snake|serpent sacrifice
+3779	Li Ji says: "Every year that great serpent must eat a girl of twelve or thirteen, and it's eaten nine already. This year it's my family's turn, and I volunteered myself. I've worked out a plan: make several piculs of rice cakes mixed with honeyed flour and set them at the mouth of the cave, and when it comes out to eat... but I'm not strong enough alone. If you'll help me, take the honeyed cakes to the serpent's den at night and wait for it to come out."
+3780	great serpent
+3781	A great serpent seventy or eighty feet long and more than ten spans round, its head as big as a granary, its eyes like two-foot mirrors, its head down eating the rice cakes at the cave mouth.
+3782	The great serpent smells the honeyed cakes and pokes its head out of the cave, its eyes like two great mirrors.
+3783	The great serpent flicks its tongue with a hiss.
+3784	chief escort
+3785	A square-faced, wide-mouthed middle-aged man, chief of the Weiyuan Escort Agency, a triangular escort pennant behind him, checking the escort carts with his men.
+3786	The chief escort clasps his fists: "Weiyuan Escort Agency, north and south. Friend, have you something to send, or want to make a run?"
+3787	The chief escort calls out: "Escort carts away! Hey-ho!"
+3788	The chief escort says: "The agency's always got consignments to send: Yingtian, Bianjing, Huayin, Changye Forest, near and far. I hand you the goods, you deliver within the time, come back for your silver. Watch out for robbers on the way."
+3789	banker
+3790	A greasy-faced banker behind the gambling table in a corner of the teahouse, rattling a dice cup in his hand.
+3791	The banker chuckles: "Big or small, place your bets and hands off!"
+3792	The banker rattles the dice cup: "Come on, come on, big or small, the house takes all; a little gambling cheers the heart!"
+3793	gambling|big or small|dice
+3794	The banker says: "Three dice; eleven or more is big, ten or less is small; three of a kind is a triple, and the house takes all."
+3795	Du Shiniang
+3796	A woman of refined beauty and sweet fragrance, once a famous courtesan of the capital, now going home with Li Jia. She leans at the boat's window gazing at the moon, and the gilt writing box at her side she never lets anyone touch.
+3797	Du Shiniang turns and smiles faintly: "Are you crossing the river too?"
+3798	Du Shiniang gently strokes the gilt box.
+3799	Du Shiniang softly sings a song, her voice so clear it carries to the next boat.
+3800	~box|writing box|treasure box
+3801	Li Jia|Master Li
+3802	Du Shiniang looks at the box, then at Li Jia outside the cabin, and lowers her voice: "In this box are a few things I saved in my years in the pleasure quarters. I meant to use them when we reached his home, to give him face before his parents... but these two days he's been so unsettled. I don't know what he's thinking. If you'd say a word to him for me, so he trusts my true heart, I could die content."
+3803	Du Shiniang says plaintively: "I followed him because he seemed honest and kind. I only fear he's too easily swayed."
+3804	Li Jia
+3805	A student of the Imperial Academy, refined of feature but full of worry, sitting at the bow sighing and sighing. He's afraid to go home and face his stern father, not knowing how to explain himself.
+3806	Li Jia forces a smile: "Sit, sir."
+3807	Li Jia sighs: "My father is strict; if I take Shiniang home, I'm afraid..."
+3808	Shiniang|going home|father
+3809	Li Jia frowns miserably: "My father cares above all for propriety. If he knew I'd married a courtesan, he'd surely throw me out. Yet Shiniang is so good to me... I truly don't know what to do."

@@ -41,3 +41,8 @@ Keep these the same in every chunk. Slots {0} {1} stay; $N $n $l (fight texts) s
   西遊記 Journey to the West · 封神演義 Investiture of the Gods · 聊齋志異 Strange Tales from a Chinese Studio ·
   儒林外史 The Scholars · 說岳全傳 The Story of Yue Fei · 說唐 Tales of the Tang · 山海經 Classic of Mountains and Seas ·
   唐傳奇 Tang tales · 東遊記 Journey to the East · 鏡花緣 Flowers in the Mirror · 搜神記 In Search of the Supernatural
+- crafts: 基本工藝 Basic Crafts · 木工 Carpentry · 鍛造 Forging · 石工 Masonry · 機關 Mechanisms · 醫術 Medicine · 針灸 Acupuncture ·
+  藥理 Pharmacy · 書法 Calligraphy · 水性 Swimming · 釣魚 Angling · 皮革 Leatherwork
+- 武秀才 Military Licentiate · 武舉人 Military Graduate · 武進士 Military Metropolitan Graduate · 武狀元 Military Top Scholar ·
+  統制 Commander · 巡按御史 Touring Censor · 龍圖閣大學士 Grand Academician of the Dragon Diagram Pavilion · 皇帝 Emperor
+- Command hints in NPC lines use English names as shown (learn Boss Yang Carpentry).

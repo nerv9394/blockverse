@@ -1,0 +1,211 @@
+2462	Zhi Hua traces lines on a map with his finger, muttering to himself.
+2463	Zhi Hua puts on a battered felt hat, stoops and takes a couple of steps, the very image of an old labourer.
+2464	Ai Hu|disciple
+2465	disguise|dressing up
+2466	~pearl crown|stealing the crown|Nine Dragon Crown
+2467	pearl crown|stealing the crown|Nine Dragon Crown
+2468	"They call me the Black Demon Fox because my face is dark and my head is full of tricks. Plenty of tricks is no bad thing, so long as you use them on the right path."
+2469	"That boy is bold and careful, only too fond of his cup. If he gets drunk one day and lets things slip, don't believe half of it."
+2470	"To pass as someone, first learn how they walk, talk and eat; clothes come second."
+2471	Zhi Hua lowers his voice: "That business... I passed myself off as a labourer repairing the palace, came and went in the crowd for days before I had the lie of it. Never tell a soul."
+2472	Zhi Hua raises you up and winks: "Good. Lesson one: don't let anyone know you're my disciple."
+2473	Zhi Hua shakes his head and smiles: "What I teach is half hands and feet, half head. That head of yours... could use some more whetting."
+2474	single sabre
+2475	Ai Hu
+2476	Little Hero
+2477	A youth of sixteen or seventeen, sturdy as a tiger cub, big eyes bright with spirit, a wine gourd at his waist.
+2478	Ai Hu bounds up in front of you: "Hey! Can you drink? If you can, we're friends!"
+2479	Ai Hu shakes his wine gourd, finds it empty, and sighs.
+2480	Ai Hu throws a set of punches at the air, swishing like a tiger.
+2481	master|Zhi Hua
+2482	wine|drinking
+2483	Bawang Manor|Ma Qiang
+2484	~ledger|proof of his crimes|study
+2485	"My master can do anything, only he won't let me drink much!"
+2486	"Wine's a fine thing! Pity you can't get any in this gully; you have to go out of the hills to buy it."
+2487	Ai Hu flushes: "When I was little I was a page at Bawang Manor; I know every wicked thing that bully Ma Qiang has done! Only the officials won't take my word alone."
+2488	Ai Hu lowers his voice: "Ma Qiang has a black ledger with all his crimes in it. I saw it when I was his page; he hides it under the bed in the study. But there are too many vicious servants at the manor; I can't get in alone..."
+2489	nine-tailed fox
+2490	A big fox, red as flame, trailing nine bushy tails, its eyes glinting in the dark. When it cries, it sounds like a baby weeping.
+2491	The nine-tailed fox's nine tails sway gently like flames.
+2492	A baby's crying comes from far off; it's the nine-tailed fox calling.
+2493	$n flicks its nine tails, sways, and slips away.
+2494	$n hops lightly aside.
+2495	$N sways, and all nine tails sweep at $n's $l at once!
+2496	$N snaps at $n's $l.
+2497	bodi
+2498	A sheep-like monster with nine tails and four ears and, of all things, eyes on its back; its head is down grazing, but the eyes on its back never leave you.
+2499	The eyes on the bodi's back blink.
+2500	The bodi twitches its four ears and goes on grazing.
+2501	The eyes on $n's back saw it coming, and it hops aside.
+2502	$N lowers its head and butts $n's $l with its horns!
+2503	paoxiao
+2504	A monster with a sheep's body and a man's face, eyes under its armpits, tiger's fangs showing in its mouth, and human hands. It cries like a baby, and they say it eats men.
+2505	A baby's crying comes out of the dark, enough to make your hair stand on end.
+2506	The paoxiao raises its arms, and the eyes under them roll about.
+2507	The eyes under $n's arms roll, saw the move long before, and it slips aside.
+2508	$n gives a weird wail and jumps back.
+2509	$N bares its tiger's fangs and bites at $n's $l!
+2510	$N reaches out a man's hand and grabs at $n's $l.
+2511	Zhang Biegu
+2512	An old man of over sixty, hunched, a chatterbox but blunt and honest. He clutches a pitch-black clay pot tight to his chest.
+2513	Zhang Biegu hugs the pot and sighs: "Ah, these days you go to collect a debt and come back with a ghost."
+2514	Zhang Biegu clutches the black pot and mutters: "Strange, strange."
+2515	Zhang Biegu shivers and clutches the pot tighter.
+2516	black pot|pot|clay pot
+2517	Zhao Da|kiln man
+2518	~injustice|wronged ghost|redress|ghost|weeping
+2519	"That kiln man Zhao Da owed me a few hundred coins for straw sandals and gave me this broken pot to settle it. But every night I hear someone weeping inside it... I can't sleep a wink for fright. Tell me, how can a pot weep?"
+2520	"Zhao Da works a kiln outside the south gate. A few years ago he was dirt poor, then suddenly he was rich and built a big house. Hmph, who knows where his money came from."
+2521	Zhang Biegu lowers his voice and holds out the pot: "You think it's a wronged ghost too? I'm old and timid. If you dare, carry it to the City God temple at midnight and ask it what wrong it has suffered."
+2522	Zhao Da
+2523	kiln man
+2524	A burly kiln man covered in soot, yet dressed in silks and satins, his eyes shifty, never looking anyone in the face.
+2525	Zhao Da's eyes flicker: "Wh-what are you looking at? Buying a pot?"
+2526	Zhao Da rubs the black ash on his hands, muttering.
+2527	Zhao Da glances back at the mouth of the kiln and shudders.
+2528	pot|black pot|kiln
+2529	Liu Shichang
+2530	Zhao Da goes white at once: "What black pot? I-I fire plenty of pots!"
+2531	Zhao Da's hand jerks and he nearly drops what he's holding: "N-never met him! Never heard of the man!"
+2532	Zhu Gui
+2533	the Dry-Land Crocodile
+2534	A tall tavern keeper, big and burly, with bony fists and a craggy face; he looks like a wine seller, but his eyes keep sizing up every guest who comes and goes.
+2535	Zhu Gui comes over: "How much wine will it be, sir?"
+2536	Zhu Gui wipes the wine bowls, glancing every so often towards the marsh.
+2537	Liangshan|up the mountain|the marsh
+2538	whistling arrow|bow
+2539	Zhu Gui lowers his voice: "Going up the mountain, sir? I've a boat here; just get aboard. The heroes on the mountain stand by their friends, every one."
+2540	"That's for calling the boat. I shoot one over, and the lads across the inlet row out to fetch you."
+2541	Zhu Gui takes out a bow painted with magpies, nocks a whistling arrow and shoots it into the broken reeds across the inlet. Before long a fast boat is rowed out of the reeds and carries you across the marsh to Golden Sand Beach.
+2542	Ruan Xiao'er
+2543	the Earth-Bound Demon
+2544	A fisherman by birth, dark-faced, big feet bare, poling a little boat beside Golden Sand Beach.
+2545	Ruan Xiao'er leans on his pole: "Going down the mountain? Get in!"
+2546	Ruan Xiao'er hums a fishing ditty as he ties off the boat's rope.
+2547	Shijie village|fishing
+2548	"We three brothers used to make our living fishing at Shijie village; now we've all come up the mountain."
+2549	Ruan Xiao'er pushes off, shoots like an arrow through the reedy inlets and creeks, and in no time sets you down at the water pavilion behind Zhu Gui's tavern.
+2550	Song Jiang
+2551	the Timely Rain
+2552	A short, dark man with phoenix eyes and silkworm brows, sitting in the central chair of the Hall of Loyalty, unhurried in his speech, the kind of man you warm to at first sight.
+2553	Song Jiang rises and clasps his hands: "Good sir, you've come far. Please sit, please sit."
+2554	Song Jiang gazes absently at the apricot-yellow banner: "Carrying out Heaven's justice..."
+2555	Song Jiang tells the lads: "Look after our new brother well."
+2556	carrying out Heaven's justice|apricot-yellow banner
+2557	join|up the mountain|become a disciple|learn
+2558	amnesty
+2559	~Zhu Family Manor|Dulong Ridge|coiling path
+2560	~Gao Qiu|Marshal Gao|government troops
+2561	Gao Qiu|Marshal Gao|government troops
+2562	muster|recruit|troops
+2563	"We gather here only to carry out Heaven's justice, put down the cruel and protect the good, and we harm no honest folk."
+2564	Song Jiang looks grave: "Every brother on this mountain fought his way here blade by blade. If you want to join, first bring a proof of loyalty."
+2565	Song Jiang sighs: "The brothers are all good men; we can't be outlaws all our lives. But let's talk of that later."
+2566	Song Jiang frowns: "The Zhu Family Manor on Dulong Ridge boasts it will fill in the marsh and trample Liangshan, and it's holding our brothers. Twice we've attacked, and both times we were caught in that coiling path and lost many men. Someone must scout the way first."
+2567	Song Jiang sighs: "That Gao Qiu hates us to the bone; they say he's calling up the troops of ten regional commanders to flatten Liangshan. When the time comes, someone must hold Golden Sand Beach."
+2568	Song Jiang says: "If brothers on the mountain need troops, just come to me and muster them; give each man a little money for his family, that's all."
+2569	says: "Bring your proof of loyalty first; then you're one of us."
+2570	Song Jiang gives the order, and a company of Liangshan men is mustered and handed to you.
+2571	Lin Chong
+2572	A man with a panther's head and ringed eyes, a swallow's chin and a tiger's whiskers, eight feet tall, once spear and staff instructor to the eight hundred thousand Imperial Guards in the capital, a gloom always hanging about his brow.
+2573	Lin Chong clasps his fists: "Brother, come for a turn on the training ground too?"
+2574	Lin Chong thrusts his spear, and the point carries a rush of wind.
+2575	Lin Chong gazes into the distance and sighs softly: "That night of wind and snow at the mountain god's shrine..."
+2576	spear|spear art|instructor
+2577	Gao Qiu|Bianjing
+2578	Instructor Hong|Chai Jin
+2579	"The spear is king of a hundred weapons; an inch longer, an inch stronger. To learn the spear, first learn your stance, then block, seize and thrust."
+2580	Lin Chong grits his teeth: "That Gao Qiu framed me, had me branded and exiled to Cangzhou, then tried to burn me to death in the fodder depot... I remember."
+2581	"Back at Lord Chai's estate, Instructor Hong insisted on a bout of staves with me, and I swept him to the ground with one stroke."
+2582	Lin Chong raises you up: "Good brother! From today you're one of Liangshan. The Lin family spear art, I'll teach you move by move."
+2583	Lin Chong looks you over: "The spear needs nimble hands and feet; train some more."
+2584	Lin Chong shakes his head: "Brother Song's rule: to join, first bring a proof of loyalty. Go and see him first."
+2585	eighteen-foot snake spear
+2586	Lu Zhishen
+2587	the Flowery Monk
+2588	A big, fat monk stripped to the waist, his back tattooed with flowers, sitting in the vegetable garden drinking wine by the bowlful. Beside him lies a green willow pulled up by the roots.
+2589	Lu Zhishen laughs aloud: "Ha ha! Come, come, have a bowl with this monk!"
+2590	Lu Zhishen picks up his monk's staff in one hand and whirls it till it roars.
+2591	Lu Zhishen rubs his bald head: "This monk hasn't had a good fight in a long while."
+2592	Lord of the West|Butcher Zheng
+2593	willow|pulling up the willow
+2594	Lin Chong|Wild Boar Forest
+2595	"That Butcher Zheng was bullying the singer Jin Cuilian and her father, so this monk killed him with three punches. Who knew he'd be so feeble!"
+2596	"Those rogues said they didn't believe this monk, so this monk pulled that willow up by the roots to show them!"
+2597	"When Instructor Lin was taken to Wild Boar Forest, those two guards meant to murder him, and it was this monk's staff that saved him."
+2598	Lu Zhishen slaps you on the back: "Good! A real man! Learn this monk's fists!"
+2599	Lu Zhishen pats you: "That frame of yours would fall apart at one punch from this monk. Go and eat a few more catties of beef first!"
+2600	Lu Zhishen glares: "First go and see Brother Song Gongming and bring your proof of loyalty, then this monk will teach you!"
+2601	Yan Qing
+2602	A handsome young man with lips as red as paint and eyes as black as lacquer, his body white as silk and covered all over in tattoos. He plays the flute beautifully, shoots a fine crossbow, and at wrestling has no equal under heaven.
+2603	Yan Qing smiles and clasps his hands: "Brother, fancy a bout of wrestling sometime?"
+2604	Yan Qing picks up his flute and plays a tune, clear and bright.
+2605	wrestling|Sky-Propping Pillar
+2606	Lu Junyi|master
+2607	"That Sky-Propping Pillar Ren Yuan at Tai'an called himself the unbeatable wrestler of the land, and still I threw him off the stage with a pigeon spin. Wrestling isn't brute strength; it's nimbleness. I can teach you."
+2608	"Squire Lu is my master; he raised me from a boy. My life is his."
+2609	Zhang Shun
+2610	A man white all over who swims like a white fish in the water and can stay on the bottom seven days and nights.
+2611	Zhang Shun pokes his head out of the water: "Brother, come in for a couple of laps?"
+2612	Zhang Shun dives headfirst into the water, and only after a long while pops up far away.
+2613	swimming|swim|White Streak in the Waves
+2614	Li Kui|Black Whirlwind
+2615	"In the water you've got to be like a fish and go with the flow. I'll teach you to swim; learn it well and you can come and go as you please on all eight hundred li of the marsh."
+2616	Zhang Shun roars with laughter: "That dark fellow picked a fight with me by the river, and I dragged him in and filled him up with water!"
+2617	Shi Qian
+2618	the Flea on a Drum
+2619	A small, wiry man with thief-bright eyes, light on his feet as a flea; in a blink he's up on the roof beams.
+2620	Shi Qian peeks down from a beam: "Heh heh, brother, got anything good on you?"
+2621	Shi Qian rubs his belly: "That dawn-crowing rooster at the Zhu inn, what a taste..."
+2622	chicken|dawn-crowing rooster|Zhu Family Manor
+2623	stealing|deft hands
+2624	Shi Qian chuckles: "Back then I stole a dawn-crowing rooster from the Zhu inn to eat and stirred up a whole lot of trouble; the three attacks on the Zhu Family Manor, no less!"
+2625	"Stealing is all light feet and quick hands, a bold heart and a careful one."
+2626	Dai Zong
+2627	the Marvellous Traveller
+2628	A wiry man with two paper horses painted with charms strapped to his legs, unable to sit still, as if he might run off at any moment.
+2629	Dai Zong stands up: "Got a letter to send? I can cover eight hundred li a day."
+2630	Dai Zong unties the paper horses from his legs and burns them to ash.
+2631	marvellous travel|paper horses|eight hundred li
+2632	Gongsun Sheng|Master Gongsun
+2633	"Tie two paper horses to your legs and work the travelling spell, and you can cover five hundred li a day; tie on four, and it's eight hundred. It's a Taoist art from the line of Master Gongsun's teacher, Perfected Luo; ordinary folk can't learn it."
+2634	"Master Gongsun's Taoist arts are far beyond mine. He's in the Taoist hall."
+2635	Gongsun Sheng
+2636	the Dragon in the Clouds
+2637	A Taoist with an ancient pine-patterned sword on his back and a star cap on his head, eyes as clear as a mountain spring, quite unlike the other heroes on the mountain.
+2638	Gongsun Sheng bows with joined hands: "Boundless Heavenly Lord."
+2639	Gongsun Sheng sits in meditation with closed eyes, a faint cloud-mist drifting round him.
+2640	Taoist arts|Five Thunders|magic
+2641	~Perfected Luo|master|Erxian Mountain|introduction
+2642	"This poor Taoist knows a few small arts, calling wind and rain, riding mist and clouds, all taught by my master Perfected Luo."
+2643	Gongsun Sheng's manner turns reverent: "My master Perfected Luo cultivates at the Purple Void Temple on Erxian Mountain in Jizhou. His Way is profound, and ordinary people rarely get to see him."
+2644	Antarctic Immortal
+2645	An old god of long life with a great domed forehead, white beard down his chest and a dragon-headed staff in hand, all smiles, a white crane standing proudly beside him.
+2646	The Antarctic Immortal chuckles: "Guests! Boy, bring tea."
+2647	The Antarctic Immortal leans on his staff and strolls slowly under the longevity peach tree.
+2648	Kunlun|Jade Void Palace|Chan teaching
+2649	~become a disciple|enter the school|seek an audience
+2650	Jiang Ziya|Ziya
+2651	"This is the Jade Void Palace on Mount Kunlun, where the Primordial Heavenly Lord teaches the Way. The Chan teaching follows Heaven and accords with men, and prizes deep roots and conduct."
+2652	The Antarctic Immortal looks you over: "Want to join our Chan teaching? First do this poor Taoist a service."
+2653	"Ziya cultivated on Kunlun for forty years without reaching immortality, so our master sent him down the mountain to enjoy the riches of the world, help Zhou overthrow Zhou Xin, and invest the gods in their places."
+2654	White Crane Boy
+2655	A clever boy who was once the white crane before the Antarctic Immortal's seat and has taken human form; he runs about carrying messages for his master.
+2656	The White Crane Boy claps his hands: "Someone else has come up Kunlun!"
+2657	The White Crane Boy hops about the square, his sleeves fluttering like wings.
+2658	Shen Gongbao
+2659	The White Crane Boy pouts: "That Shen Gongbao is the worst; he told Uncle Jiang he could cut off his head and put it back on. I carried his head off in my beak; let's see him try that again!"
+2660	Jiang Ziya
+2661	A white-haired old man over seventy, fishing from a green rock by the stream, perfectly at ease. His hook is straight, three feet above the water, with no bait on it.
+2662	Without turning, the old man sings: "Better to take it straight than seek it crooked..."
+2663	Jiang Ziya gazes at the water, murmuring: "Those who are willing take the hook, those who are willing take the hook."
+2664	A fish swims past under the hook; Jiang Ziya doesn't even look.
+2665	going down the mountain|investiture|Roll of Investiture
+2666	fishing|straight hook|those who are willing take the hook
+2667	~what he fishes for|what is he catching|not fish
+2668	Wu Ji|woodcutter
+2669	"Our master said I would not reach immortality and sent me down the mountain to help Zhou overthrow Zhou Xin and invest the gods on Heaven's behalf. I've waited here by the Wei for many years, and what I wait for is a man."
+2670	Jiang Ziya smiles: "A straight hook, three feet above the water: those who are willing take the hook." You ask if he catches anything, and he says: "It was never fish I was fishing for."
+2671	Jiang Ziya strokes his beard and smiles: "You've a mind, then. Tell me, what is this old man fishing for here?"
+2672	"That woodcutter Wu Ji laughed at me fishing with a straight hook, and I told him he'd kill a man that day. It came true, and it was I who taught him how to escape the consequence."

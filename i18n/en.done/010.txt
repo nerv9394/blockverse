@@ -1,0 +1,144 @@
+2104	The storyteller smiles: "Pei Hang failed the examinations and was going home; at the Blue Bridge post station he was thirsty and asked for water, and a pair of jade-white hands reached out from behind the curtain... The old woman said, to marry my granddaughter, first bring a jade pestle and mortar. 'One drink of nectar stirs a hundred feelings; pound the dark frost to the end and you will see Yunying. Blue Bridge is itself the grotto of immortals; why toil up the rugged road to the Jade Capital?'"
+2105	The storyteller says: "Yu Boya of Jin played the zither at the river mouth of Hanyang and met a woodcutter, Zhong Ziqi. Whatever Boya had in his heart, Ziqi heard it at once. Later Ziqi died, and Boya smashed his zither and never played again. That's why they say a true friend is hard to find."
+2106	The storyteller lowers his voice: "There's a book, the Supplement to the Journey to the West, that says after the Great Sage crossed the Flaming Mountains he was bewitched by a mackerel spirit, walked into the Green Green World and then into the Tower of Ten Thousand Mirrors, and in the mirrors saw the ancients, saw the future... one great dream. They say people can still walk into that place today."
+2107	The storyteller says: "In Changle village there's an old Qiu who's loved nothing but growing flowers all his life; when they bloom he pours wine and bows and says 'Long live the flowers'. A young rake next door had his eye on the garden... As to what came after, some say the flower goddess showed herself, some say a hero stepped in."
+2108	The storyteller says: "The Biographies of Immortals says Prince Jin, son of King Ling of Zhou, loved to play the sheng like a phoenix's cry and was taken up Mount Song by the Elder Fuqiu. Over thirty years later someone met him on the mountain... For what came after, go and ask at the foot of Goushi Mountain."
+2109	The storyteller laughs: "There was a countryman selling pears in the market, dear and stingy, and when a Taoist begged one from him he cursed him up and down. A bystander couldn't stand it and paid for one to give the Taoist... and that one pear turned into quite a show."
+2110	The storyteller says: "Li Gongzuo of the Tang wrote of a Chunyu Fen who got drunk under the old locust tree at his house and dreamt he became the royal son-in-law of the Kingdom of Locust Peace and governor of the Southern Branch, twenty years of wealth and rank, and woke to find only the time of a meal had passed. He still lives east of Guangling; go and ask him; he tells it better himself."
+2111	The storyteller sighs: "Song Jiang took the amnesty, and the court sent him against Fang La. They won, but of the hundred and eight heroes, not a third came back. The Flowery Monk Lu Zhishen listened all night to the tide at Liuhe Temple... ah, I'll say no more."
+2112	The storyteller speaks slowly: "In the Kaiyuan years, at an inn on the Handan road, a Taoist called Lü Weng met a scholar named Lu, full of grievances, sighing that he'd come to nothing. Lü Weng took a celadon pillow from his bag and gave it to him, a pillow with holes at both ends. Just then the innkeeper was steaming yellow millet. Scholar Lu lay down on the pillow and dreamt he married a great family's daughter, passed the highest examination, served as general and minister, enjoyed every glory and suffered every wrong, and lived past eighty... and when he woke, the millet wasn't cooked yet. They say this Lü Weng has turned up at the inn again lately."
+2113	The storyteller lowers his voice: "You know only the great heroes of the jianghu, not that there are sword immortals deep in the mountains. On Mount Emei in Sichuan there's a school of sword immortals who fly on their swords and take a man's head a thousand li away. One of their elders, called the Drunken Taoist, loves his wine and often wanders the world as a poor Taoist, looking out for people with an immortal's fate for Emei... A few days ago, at the Yuelai Inn, there was a Taoist drinking on credit and never paying, heh heh."
+2114	The storyteller waves his fan: "In the Yifeng years of the Tang, the scholar Liu Yi, failed and going home, passed Jingyang and saw a woman herding sheep by the road, lovely but full of sorrow. He asked, and she was the youngest daughter of the Dragon Lord of Dongting, married into Jingchuan and badly wronged. Liu Yi carried a letter home to Dongting for her... As for what came after, the Lord of Qiantang's rage, a great flood, imagine it yourselves. They say someone has seen that shepherdess by the lake again lately."
+2115	"The Classic of Mountains and Seas says: on the mountain of Qingqiu there is a beast like a fox with nine tails that cries like a baby and eats men; but eat its flesh and you need not fear poison. On Mount Ji there is a beast like a sheep with nine tails and four ears and eyes on its back, called the bodi; wear its hide and you will fear nothing. They say both have been seen in the wilds east and south of town."
+2116	"The Classic of Mountains and Seas says that on Mount Zhaoyao in the south there's a plant like chives with blue flowers called zhuyu; eat it and you won't go hungry. There's a tree like the paper mulberry with black grain whose flowers shine all around, called mige; wear it and you'll never lose your way. There are xingxing in those hills too; those white-eared monkeys outside the north gate come from there."
+2117	The storyteller lowers his voice: "In the Tang, in the house of Xue Song of Luzhou, there was a maid in dark clothes called Red Thread. When Tian Chengsi of Weibo meant to swallow Luzhou, she went out at the first watch and was back by the fifth, seven hundred li there and back, and took from beside Tian Chengsi's pillow a golden box with his birth date and the names of the Northern Dipper gods inside. That night she wore her hair in the Wuman knot, a dragon-patterned dagger at her breast, and the name of the god Taiyi written on her brow... Tian Chengsi was too frightened to move his troops again. They say she later wandered far and wide, and at night likes to listen to the ruan being played in the teahouse."
+2118	"Khotan jade, a fine thing from the Western Regions. The pawnbroker at the Tongji pawnshop in town has the sharpest eye; the good jade all ends up in his hands."
+2119	"The Heroes are the Southern Hero Zhan Zhao, the Northern Hero Ouyang Chun, and the Twin Heroes, the brothers Ding Zhaolan and Ding Zhaohui of Jasmine Village; the Gallants are the Five Rats of Hollow Island. Which part would you like to hear?"
+2120	"At the Lu manor on Hollow Island are five sworn brothers: Lu Fang the Sky-Boring Rat, Han Zhang the Earth-Piercing Rat, Xu Qing the Mountain-Tunnelling Rat, Jiang Ping the River-Churning Rat, and the youngest and most skilled, Bai Yutang the Brocade Rat."
+2121	"When the Southern Hero Zhan Zhao showed his skills at the Yaowu Tower, the Emperor saw he moved as lightly as a cat and named him the 'Imperial Cat'. The Five Rats of Hollow Island wouldn't stand for it: a cat catching rats, whatever next?"
+2122	"Bai Yutang, young, handsome and proud, wouldn't stand for the name 'Imperial Cat'; he slipped into Kaifeng by night, stole the three treasures and left a note telling Zhan Zhao to come to Hollow Island in person to fetch them."
+2123	"Zhan Zhao, courtesy name Xiongfei, of Changzhou, with his Juque sword, a gallant who stood up for the right, later became a guard of the Kaifeng prefecture."
+2124	"The Northern Hero Ouyang Chun has a long purple beard and is called the Purple-Bearded Elder; his Seven-Jewel Sabre cuts iron like mud, and he's always first to help the weak and put down the strong."
+2125	"The two Ding brothers of Jasmine Village in Songjiang, Ding Zhaolan and Ding Zhaohui, are called the Twin Heroes; they're neighbours of the Five Rats of Hollow Island across the water."
+2126	"Lord Bao of Kaifeng is iron-faced and impartial, with Master Gongsun to plan for him, the four guards Wang Chao, Ma Han, Zhang Long and Zhao Hu at his call, and the Southern Hero Zhan Zhao as his guard."
+2127	"In the Tang, the Weibo general Nie Feng had a daughter called Yinniang who was stolen by a nun at ten, studied the sword for five years, and came back able to run along eaves and walls and take a man's head with a goat-horn dagger."
+2128	"Xue Song, military governor of Luzhou, had a maid called Red Thread who went seven hundred li and back in one night and stole a golden box from beside the bed of Tian Chengsi, governor of Weibo, frightening him out of ever moving against Luzhou again."
+2129	"Master Cui had an old servant called Mole, known as the Kunlun Slave. He killed the fierce dog of a great minister's house and carried Master Cui and the girl in red silk over a dozen high walls."
+2130	"At the end of the Sui, Li Jing and Red Whisk met a red-bearded giant at the Lingshi inn; that was Curly Beard. He had meant to contend for the realm himself, but after meeting young Master Li of Taiyuan he knew the true Son of Heaven had appeared, so he gave all his wealth to Li Jing and went off overseas." When he finishes, the storyteller steals a glance at the corner.
+2131	Southern Hero
+2132	A young gallant just past twenty, with sword-straight brows and starry eyes, dressed in blue, an old, plain treasured sword at his waist; sitting there he looks like a cat with its claws drawn in.
+2133	Zhan Zhao looks up at you and clasps his hands in greeting.
+2134	Zhan Zhao gently wipes the treasured sword in his hands with a soft cloth.
+2135	Zhan Zhao looks out of the window and murmurs to himself: "Hollow Island... sooner or later I'll have to make the trip."
+2136	~Tower That Pierces the Clouds|pact|Prince of Xiangyang
+2137	Juque|sword|treasured sword
+2138	Bai Yutang|Brocade Rat|Five Rats
+2139	Lord Bao|Judge Bao|Kaifeng
+2140	~black pot|Zhao Da|Liu Shichang|black pot case
+2141	~three treasures|Gujin basin|Wandering Immortal Pillow
+2142	become a disciple|learn the sword
+2143	Zhan Zhao frowns: "The Prince of Xiangyang keeps his treasonous pact hidden in the Tower That Pierces the Clouds in his palace. Fifth Brother Bai Yutang wanted to steal it, and I stopped him; before the tower is the Copper Net Array, and its mechanisms are deadly. If someone who understood mechanisms and triggers broke the array first, and then went for the pact..."
+2144	"This is the Juque sword. It's been with me many years and never failed me."
+2145	Zhan Zhao smiles wryly: "'Imperial Cat' was only a jest of the Emperor's; who knew it would upset the gentlemen of Hollow Island so."
+2146	"Fifth Master Bai is a fine fighter, only a bit proud. He's taken Kaifeng's three treasures, and sooner or later I'll have to go to Hollow Island."
+2147	"Lord Bao pleads the people's cause, and I am glad to follow him."
+2148	"Friends in the jianghu are kind enough to call me the Southern Hero."
+2149	When you've finished, Zhan Zhao's face darkens: "Murder for money, and the bones fired into a pot! Lord Bao will surely take up a case like this. Zhao Da works a kiln outside the south gate; go and take him first, and I'll report to His Lordship after."
+2150	Zhan Zhao sighs: "Kaifeng's three treasures, the Gujin basin, the Wandering Immortal Pillow and the rest, Fifth Brother Bai stole and hid on Hollow Island. He means to make me go to the island to get them. Second Master Ding knows all about it."
+2151	"To learn the sword, first learn courage. If you have nerve, I'll take you."
+2152	Zhan Zhao raises you up: "Good! From today you are my disciple. Remember, a sword is for protecting people, not for showing off."
+2153	Zhan Zhao shakes his head: "To learn the sword, first learn courage. You haven't the nerve yet, and my swordplay would only harm you."
+2154	Juque sword
+2155	Ouyang Chun
+2156	Northern Hero
+2157	A big man in his forties, a long purple beard down his chest and a sabre on his back, sitting on a cushion, utterly at ease.
+2158	Ouyang Chun strokes his purple beard and smiles faintly.
+2159	Ouyang Chun rests with eyes closed, his breathing long and slow, almost silent.
+2160	Ouyang Chun unslings the sabre from his back, wipes it, and slings it back again.
+2161	~Bawang Manor|Ma Qiang|ridding the bully
+2162	Seven-Jewel Sabre|sabre
+2163	Purple-Bearded Elder|beard
+2164	Zhi Hua|Black Demon Fox
+2165	Ai Hu|Little Hero
+2166	become a disciple|learn the sabre
+2167	Ouyang Chun's purple beard stirs and a light flashes in his eyes: "Ma Qiang of Bawang Manor leans on friends in the palace to oppress decent folk. I've long wanted to deal with him, but there's no solid proof. Whoever brings me proof of his crimes, I'll act."
+2168	"The hilt of this sabre is set with seven jewels, so it's called the Seven-Jewel Sabre, and it cuts iron like mud. It's a good sabre, but what matters most is using it to do right."
+2169	"Ha ha, people saw my beard has a touch of purple and called me that."
+2170	"The Black Demon Fox Zhi Hua is my good brother, full of wit and plans, only too fond of playing tricks on people."
+2171	"That boy Ai Hu has a hero's spirit; he'll make something of himself."
+2172	"The Southern Hero Zhan Xiongfei: a fine man, fine skills."
+2173	"An empty name, that's all; let's not speak of it."
+2174	"Want to learn from me? First go out and see something of the jianghu, then come to me."
+2175	Ouyang Chun nods: "Good, you can take hardship; follow me. Inner power is the root; meditate every day."
+2176	Ouyang Chun smiles faintly: "You haven't seen blood yet. Go and get some seasoning outside town, and come back when you have a hundred experience."
+2177	Curly Beard
+2178	A man of middle height, his face covered in a red, curling beard like a coiling dragon, drinking alone in the corner, a leather bag at his feet.
+2179	Curly Beard gives you a sidelong look and goes on drinking.
+2180	Curly Beard throws back a bowl of wine and laughs aloud.
+2181	Curly Beard cuts a slice of meat with a little knife and puts it in his mouth, knife and all.
+2182	Li Jing|Master Li
+2183	Red Whisk|little sister
+2184	Fuyu|overseas
+2185	~surname Zhang|surname|elder brother|recognition
+2186	leather bag
+2187	become a disciple|learn the fist
+2188	"Master Li is my sworn brother; one day he'll rise as high as a subject can."
+2189	"Little sister had the eye to know a hero and fled by night to Master Li; a heroine among women."
+2190	"Beyond the sea to the south-east there's the kingdom of Fuyu. I mean to go there and make something of myself."
+2191	Curly Beard heaves a long sigh: "I had a mind to contend for it myself, but once I'd met young Master Li of Taiyuan, I knew this realm wasn't mine."
+2192	Curly Beard sets down his wine bowl and narrows his eyes: "You've heard how we came to know each other? Then tell me: that day, little sister came up and said one thing, and I took her as my sister. What was it?"
+2193	Curly Beard pats the leather bag: "Inside is the head of the most faithless man under heaven... none of your business."
+2194	"Want to learn my fist? Not with arms too weak to tie up a chicken."
+2195	Curly Beard hands you a bowl of wine: "Drain it! From today you are Curly Beard's disciple."
+2196	Curly Beard squeezes your arm and roars with laughter: "Arms that thin? Go home and eat a few more bowls of rice first!"
+2197	wild dog
+2198	A wild dog, all skin and bone, its coat falling out in patches, baring its teeth at anyone it sees.
+2199	The wild dog sniffs here and there on the ground.
+2200	The wild dog growls low at you.
+2201	$n jumps aside with its tail between its legs and dodges.
+2202	$n ducks its head, and the blow misses.
+2203	$N lunges and bites at $n's $l.
+2204	$N swipes a forepaw at $n's $l.
+2205	xingxing
+2206	A monkey-like beast with two snow-white ears, now crawling on all fours, now standing up and walking like a man. They say eating its flesh makes you swift of foot.
+2207	The xingxing stands up and takes two steps, aping a man.
+2208	The xingxing scratches its white ears and looks at you curiously.
+2209	$n squeaks, leaps into the air and dodges.
+2210	$n crouches low and slips nimbly aside.
+2211	$N bounds to $n's side and claws at $n's $l.
+2212	$N drops to all fours and rams $n's $l.
+2213	lushu
+2214	A horse-like creature with a white head, tiger stripes on its body and a tail redder than fire. Its call sounds like someone singing.
+2215	The lushu throws back its head and calls, like someone singing.
+2216	The lushu swishes its red tail.
+2217	$n kicks off with all four hooves and springs lightly away.
+2218	$n gives a long cry and wheels out of the way.
+2219	$N rears on its hind legs and kicks at $n's $l.
+2220	$N lowers its head and charges $n's $l.
+2221	huahuai
+2222	A man-like monster with stiff bristles like a boar's along its back, living in mountain caves. They say whenever it appears, there will be heavy corvée labour nearby.
+2223	The huahuai hisses low at the cave mouth.
+2224	The bristles on the huahuai's back rise one by one.
+2225	$n's bristles stand up, and the blow lands like a hit on a hedgehog and glances off.
+2226	$n gives a weird cry, shrinks back and dodges.
+2227	$N swings both arms together to crush $n's $l!
+2228	$N lowers its head and stabs at $n's $l with the bristles on its back, their tips glinting green.
+2229	qiongqi
+2230	A fierce beast shaped like an ox, its whole body covered in hedgehog-stiff bristles, its cry like a dog's howl. The Classic of the Western Mountains says "it eats men".
+2231	The qiongqi paws the ground, snorts white steam and howls like a dog.
+2232	Every bristle on the qiongqi stands on end.
+2233	$n's bristles take the blow; it's like striking a hedgehog's back.
+2234	$n howls and swerves aside.
+2235	$N lowers its head and charges, its bristles like a thousand steel needles driving into $n's $l!
+2236	$N opens its great jaws and bites down hard on $n's $l!
+2237	gudiao
+2238	A strange bird shaped like an eagle, but with a horn on its head, its cry like a baby's wail. The Classic of the Southern Mountains says "it eats men".
+2239	The gudiao circles in the air, crying like a baby.
+2240	The gudiao folds its wings and perches on a rock, its horn pointed at you.
+2241	$n beats its wings, soars up and dodges.
+2242	$n turns over in the air, and the blow misses.
+2243	$N dives out of the sky, both talons raking at $n's $l!
+2244	$N lowers its head and drives its horn straight at $n's $l!
+2245	zhuhuai
+2246	A four-horned monster shaped like an ox, but with a man's eyes and a pig's ears, crying like a wild goose. The Classic of the Northern Mountains says "it eats men".
+2247	The zhuhuai stares at you with its human eyes and honks like a wild goose.

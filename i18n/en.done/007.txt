@@ -1,0 +1,164 @@
+1643	When Qin Zhong hears that Jiuma took the silver and will let him call another day, he is so happy he doesn't know what to do with himself and bows again and again: "Thank you, thank you! This sash was my mother's; please keep it."
+1644	Queen of Flowers|Meiniang|ten taels
+1645	Take Qin Zhong's ten taels of silver to Wang Jiuma's house
+1646	Wang Jiuma weighs the cloth bundle, looks you over and laughs: "An oil seller, yet with this much heart. Very well, tell him to choose a day and come."
+1647	Watching Through the Night
+1648	Qin Zhong comes to you, his brow knotted: "Meiniang got drunk tonight and was helped back to her chamber. Jiuma told me to go in and wait, but I... I don't know what to do. Will you come and see with me? Remember, don't wake her."
+1649	Qin Zhong tells you about that night: Meiniang woke to find he had watched over her all night, his sleeves soiled with her vomit, holding the teapot and tending her without a word. She wept: "How rare to find such sincerity." Qin Zhong blushed: "I only wanted to see you once, lady. I ask nothing more."
+1650	At night, go to the Queen of Flowers' chamber and quietly watch over the drunken Meiniang without a sound
+1651	Meiniang lies drunk on the bed, and you and Qin Zhong keep watch beside it all night, not daring to close your eyes. In the middle of the night she is sick, and Qin Zhong catches it in his sleeve, then warms the teapot against his chest in case she is thirsty. Outside the window the sky slowly lightens.
+1652	Rescuing the Queen of Flowers in the Snow
+1653	Wang Jiuma tugs at your sleeve: "Young Master Wu the Eighth's pleasure boat is out on West Lake. Hurry, hurry!"
+1654	Meiniang is brought back; Young Master Wu threw away her shoes long ago, and her feet are red with cold. She looks at Qin Zhong, who has come for her, and sighs: "If I am to marry, I will marry a man like this." Wang Jiuma thanks you a thousand times and presses a packet of silver on you.
+1655	Wu the Eighth|young master|missing
+1656	Fetching Her for the Young Master
+1657	Young Master Wu the Eighth fans himself: "After dark, go to Wang Jiuma's house and say Young Master Wu the Eighth requests her company."
+1658	Young Master Wu the Eighth laughs aloud and tosses you a big silver ingot: "Good! I like a man who gets things done." From the pleasure boat far off comes the sound of Meiniang weeping.
+1659	Queen of Flowers|Meiniang|a favour
+1660	At night, go to Wang Jiuma's house and "invite" the Queen of Flowers out for Young Master Wu
+1661	At Wang Jiuma's door you call loudly: "Young Master Wu the Eighth requests the company of the Queen of Flowers!" His servants swarm in and drag Meiniang out, without even letting her put on her shoes. Behind them Wang Jiuma wails to heaven.
+1662	the young master requests
+1663	Wu the Eighth
+1664	come with me
+1665	Only Practice
+1666	The old oil seller smiles: "Tell me, this knack of mine for pouring oil, what's the secret?"
+1667	The old oil seller nods: "Just so. Archery, swordplay, pouring oil, there's nothing to it but practice. Practise enough and you'll hit the mark."
+1668	archery|arrows|Chen Yaozi
+1669	Answer the old oil seller: why does the oil pour through the coin's hole without wetting the coin?
+1670	You say: "Nothing to it; only practice." The old oil seller laughs and pours another gourdful, the stream of oil as thin as a thread, through the coin's hole, and not a speck of oil on the coin.
+1671	practice
+1672	practice makes perfect
+1673	practise more
+1674	Selling Dongting Reds
+1675	The Jiling merchant holds up ten fingers, then points at your bundle: ten red fruits.
+1676	The Jiling merchant presses a great handful of silver coins stamped with dragons and phoenixes on you, clutching the oranges and beaming.
+1677	Mabaoha says: "When you find it, bring it here. Mabaoha keeps his word."
+1678	Mabaoha strokes the shell and counts its twenty-four ribs: "A tuolong shell indeed! The dragon has nine sons, and this is one; it lives beyond the sea and lives ten thousand years, and when it sheds its shell, night-shining pearls form between the ribs." He pays you fifty thousand taels on the spot. From then on everyone calls you the man whose luck turned.
+1679	treasure|tuolong|turtle shell
+1680	Calling the Phoenix with the Flute
+1681	Xiao Shi gives you a jade flute: "Only with no stray thoughts in your heart will the flute sound like the phoenix's cry."
+1682	Xiao Shi takes back the jade flute, looks at a phoenix feather on your sleeve and smiles faintly: "If the phoenix would leave you a feather, your bond with the Way is deep." After that night Xiao Shi and Nongyu are gone; some say they saw them fly off with the phoenixes.
+1683	phoenix|phoenix's cry|playing the flute
+1684	At night, take the jade flute up the Phoenix Terrace and play a tune
+1685	You play the jade flute on the Phoenix Terrace, its notes clear and high like a phoenix's cry. At the first tune a cool breeze stirs; at the second, coloured clouds gather all round; at the third, a pair of phoenixes fly down out of the clouds and dance round the terrace, and as they leave they drop a red-gold feather.
+1686	play the flute
+1687	play
+1688	High Mountains, Flowing Water
+1689	Yu Boya says: "Come aboard at night and hear me play a piece. If you hear what's in it, say so."
+1690	Yu Boya pushes aside the zither, rises, and greets you as an honoured guest: "Three times I ask: may I hear your honoured name..." He sighs: "The world is so wide, and here at the river mouth I meet one who understands." He has his boy bring out a packet of gold as a gift.
+1691	true friend|zither|listening to the zither
+1692	At night, go aboard Boya's boat to hear him play, and say what is in his music
+1693	You say what the music meant. The zither stops dead; Yu Boya sits stunned a long while, then suddenly laughs aloud: "Excellent! Excellent! Your heart is one with mine!"
+1694	high mountains+flowing water
+1695	mountain+water
+1696	Smashing the Zither for a True Friend
+1697	Yu Boya says: "Go ashore and find out for me what became of Ziqi."
+1698	You tell him about Ziqi. Yu Boya bursts into loud weeping, goes to the grave by the river, burns incense and bows again, then plays a piece on his zither. When it is done, he takes out his knife and cuts the strings, lifts the zither in both hands and dashes it on the offering stone, the jade pegs flying and the gold studs scattered: "I smash the zither, its phoenix tail grows cold; with Ziqi gone, for whom should I play? Spring faces everywhere are friends, but one who truly knows is hard, so hard to find." He hands you a broken string: "Ziqi is dead; I will never play again as long as I live. Keep this string."
+1699	Ziqi|Zhong Ziqi|next year
+1700	Find out what became of Zhong Ziqi
+1701	By the river you find a new grave, its stone carved "Tomb of Zhong Ziqi". The grass on it has not yet grown in, and it faces the stretch of river where Boya moors his boat.
+1702	Guarding the Flowers
+1703	Qiu Xian bows: "The Zhang estate is right next door. Do be careful, good sir."
+1704	When Qiu Xian hears Zhang Wei is dead, he is astonished and delighted, chants the Buddha's name again and again, and picks a basket of fresh fruit from his garden for you: "This old man has nothing fine to give; these are from my own trees." That night someone sees a fairy in plain white walking in the moonlight in the Qiu garden, and every flower blooms better than by day.
+1705	Zhang Wei|Young Master Zhang|bullying
+1706	Wrecking the Flowers
+1707	Zhang Wei wags his head: "Go and ruin every last one of that old man's flowers for me!"
+1708	Hearing the flowers are all ruined, Zhang Wei claps and laughs aloud and tosses you a silver ingot. But that night there is weeping in the Qiu garden; and at dawn people say the fallen flowers have gone back onto the branches one by one, blooming brighter than ever. When Zhang Wei hears it, his face goes green and white by turns.
+1709	garden|old Qiu|Qiu Xian
+1710	Go to the Qiu garden and ruin the flowers as Zhang Wei wants
+1711	You thrash and snap your way through the beds, and peonies, herbaceous peonies and crab-apple blossoms lie all over the ground. Qiu Xian throws himself over the flowers, falls sitting in the mud and wails aloud: "My flowers!"
+1712	beat
+1713	snap
+1714	stamp
+1715	trample
+1716	pull up
+1717	ruin
+1718	Out of the Tower of Ten Thousand Mirrors
+1719	The Master of the Void says: "Go in. In the mirror, call by its true name the thing that has bewitched you, and you will wake."
+1720	The Master of the Void opens his eyes: "Awake? When the Great Sage woke, the sun had not moved a hair, yet in his dream he had lived years." From under his cushion he takes a bronze bell: "This is the Mountain-Driving Bell the Great Sage sought in his dream. Things in a dream can't be carried out, but you came here awake, so you may take it."
+1721	Tower of Ten Thousand Mirrors|mirror|mirrors
+1722	Go into the mirror and call by its true name the thing that bewitches
+1723	Facing your thousand thousand selves in the mirrors, you say that word. Every mirror in the tower shatters at once, falling like heavy snow. Someone gives a great shout in your ear, you wake with a start, and you are still standing in the Tower of Ten Thousand Mirrors, the sun outside not moved a hair.
+1724	desire
+1725	A Message from the Mountain
+1726	Wang Ziqiao says: "Remember it, and don't get a single word wrong."
+1727	Wang Ziqiao nods and plays his sheng again. Its notes wind among the hills and linger a long time.
+1728	home|family|Huan Liang|Goushi
+1729	Carry Wang Ziqiao's words to Goushi village
+1730	You give Wang Ziqiao's message. The incense falls from Huan Liang's hand, and old tears stream down his face: "The prince... the prince still lives!"
+1731	seventh day of the seventh month
+1732	seven+seven
+1733	The Summit of Goushi Mountain
+1734	Huan Liang says: "Our whole family is going up the summit to wait for him. You come too. At night the mountain is quiet; don't make a sound and startle the prince."
+1735	Huan Liang holds your hand, unable to speak, only nodding and nodding. From then on the folk below Goushi Mountain say: Prince Jin has become an immortal.
+1736	Ziqiao|Wang Ziqiao|prince|white crane
+1737	At night, go to the summit of Goushi Mountain and wait quietly
+1738	At midnight the clouds part and the moon comes out, and a white crane flies in from the direction of Mount Song and alights on the summit. The one on its back is Wang Ziqiao. The people below gaze up at him, but however they try they cannot come near. He raises a hand in farewell to them all, and after some days rides off on the crane. A snow-white crane feather drifts down at your feet.
+1739	Fire at Bowang
+1740	Liu Bei says: "The Strategist's orders: when Cao's troops reach the foot of Bowang Slope, set the fire. Sir, lead the troops!"
+1741	Liu Bei is overjoyed and rides out of the city to meet you himself: "The Strategist's first battle, and Xiahou Dun is left with nothing but broken remnants!" Guan Yu and Zhang Fei bow in admiration too: "Kongming is a true hero!" Liu Bei brings out a chest of gold in thanks.
+1742	Xiahou Dun|Bowang|Cao's troops
+1743	Lead troops to the foot of Bowang Slope, and when Cao's men enter the narrow road, burn them
+1744	Xiahou Dun's Army
+1745	At dusk Cao's troops chase into the narrow road of Bowang Slope; the reeds on both sides catch all at once, there is fire on every side, and a wild wind rises. Men and horses trample each other, and the dead are past counting. Xiahou Dun charges through smoke and flame and escapes with only a few riders.
+1746	Scouting Xinye
+1747	Xiahou Dun says: "Make a trip to the walls of Xinye and see how many men Liu Bei has."
+1748	Xiahou Dun hears it and laughs at the sky: "The walls have fallen in and there aren't a thousand defenders; Liu Bei is as good as dead!"
+1749	Xinye|Liu Bei|scout
+1750	Go to the walls of Xinye and find out how things stand
+1751	You take a turn round the gate of Xinye: the wall has fallen in at several places, the gate guards are few and far between, every one sallow and thin.
+1752	Taking Xinye
+1753	Xiahou Dun waves his sword: "Take the troops, capture Xinye, and bring me Liu Bei alive!"
+1754	Xiahou Dun is overjoyed: "With Xinye taken, the gates of Jingzhou are wide open! I'll speak for your merit before the Chancellor!" He rewards you with a chest of gold.
+1755	Lead troops to the walls of Xinye and break the city gate
+1756	Xinye
+1757	The gate is battered open and the defenders scatter and flee. Liu Bei leads the townsfolk, old and young, towards Fancheng, and the weeping on the road shakes the sky.
+1758	Planting a Pear
+1759	The Taoist smiles: "If you'll give this old Taoist a pear, I'll treat everyone to pears."
+1760	The Taoist takes the pear, eats it in big bites, holds the core in his palm, digs a hole in the ground with a little hoe, buries the core and asks the tea stall for hot water to pour on it. In a moment a tender shoot pushes up from the earth and grows and grows, spreading branches and leaves; it flowers, it fruits, big and fragrant, the whole tree hung heavy. The Taoist picks the pears and shares them among the onlookers until they are gone, then chops down the tree with his hoe, shoulders it and strolls off. The pear seller watches with his mouth open; he turns round, and not one pear is left on his cart, and one of the cart's shafts is missing; it is the very "pear tree" the Taoist just carried away.
+1761	pear|begging a pear|asking for a pear
+1762	A Dream of the Southern Branch
+1763	Chunyu Fen laughs aloud: "Good! First let's drink our fill!"
+1764	When he has heard your dream, Chunyu Fen leads you to the old locust tree and has the roots dug open: there is a great hollow, earthen walls and little towers, with swarms of ants gathered inside, and two big ants with white wings and red heads, the King and Queen of Locust Peace. On the southern branch is another hollow: the Southern Branch Commandery. Chunyu Fen heaves a long sigh: "Moved by the emptiness of the Southern Branch, I wake to how swiftly the world passes..." From then on he gives up wine and women and turns his heart to the Way.
+1765	locust tree|Kingdom of Locust Peace|dream|Southern Branch
+1766	Do as Chunyu Fen did that day, and dream his dream again
+1767	You fall drunk on the bamboo couch, and in a haze two envoys in purple come to invite you: "The King of Locust Peace sends his humble servants to bid you come." You step into a little green-curtained carriage and ride into the hollow of the old locust... You become the royal son-in-law and govern the Southern Branch for twenty years, your good rule spreading far and the people singing your praises; then the Kingdom of Tanluo attacks and you are defeated; the princess dies, the people grow fearful and suspicious, and you are sent home. You open your eyes: the slanting sun has not yet sunk behind the west wall, and the wine left in the cup by the east window is still clear.
+1768	lie down
+1769	doze
+1770	dream
+1771	Campaign Against Fang La
+1772	Song Jiang says: "The court has granted us amnesty and ordered us to campaign against Fang La. Brother, take the troops and fight your way into Bangyuan Cave!"
+1773	Hearing that Fang La has been taken, Song Jiang does not smile. He spreads out the roll of names from the start of the campaign and strikes them out one by one: "A hundred and eight of us; how many went, and how few come back..." He gives you a chest of reward silver, turns to face the south, and is silent a long time.
+1774	Fang La|campaign against Fang La|amnesty
+1775	Lead troops to Qingxi in Muzhou and break Bangyuan Cave
+1776	Bangyuan Cave
+1777	The barriers at the cave mouth are pushed down and the Liangshan men pour in. Fang La flees into the deep hills, where a big, fat monk knocks him flat with a staff and takes him alive.
+1778	Holding Bangyuan Cave
+1779	Fang La says: "Song Jiang will attack three times in a row. Hold, and Our realm is saved!"
+1780	Fang La is overjoyed and pulls off his dragon robe to give you, then thinks better of it and puts it back on, and rewards you with a chest of gold instead: "Great General! Our Great General!"
+1781	government troops|Song Jiang|hold the cave
+1782	Lead troops to hold the mouth of Bangyuan Cave against three waves of the Liangshan men
+1783	The third Liangshan wave falls back too, the mountain road before the cave littered with their banners. From far off comes the sound of Song Jiang's gongs calling retreat, and his sighs drift in on the wind.
+1784	Dr Hu says: "The pharmacy's short of herbs again. Search the hills and fields outside town (search) and you'll often find herbs. Gather three and I'll pay the going rate."
+1785	Dr Hu spreads the herbs out and sniffs them: "Good quality." He counts out the money.
+1786	Buying Iron
+1787	Zhang the blacksmith says: "That iron last time was good. From now on, when you find more ore, bring it five lumps at a time and I'll pay by the batch."
+1788	Zhang the blacksmith weighs the iron: "Good! Here's your pay."
+1789	Clearing Out the Wild Dogs
+1790	Instructor Wang says: "The wild dogs outside town are multiplying again; they've bitten several porters. Go and kill five. The town's put together a little money for you."
+1791	Instructor Wang pats your shoulder: "Well done! The townsfolk won't forget you."
+1792	Delivering a Letter
+1793	Shopkeeper Qian pulls a letter from under the counter: "There's an account to settle with the Ding estate at Jasmine Village. Take this letter to the Ding family's main hall for me. Careful on the road."
+1794	Shopkeeper Qian nods and flicks a few beads on his abacus: "Thanks for your trouble; here's your fee."
+1795	The Water Margin Begins
+1796	The storyteller slaps his wooden block: "The Water Margin! Wu Song of Qinghe County is going home to see his brother, and passes Jingyang Ridge in Yanggu County. The tavern below the ridge flies a banner: 'Three bowls and you won't cross the ridge.' He drinks eighteen bowls straight and insists on crossing at night, and up on the ridge there is a white-browed tiger with slanting eyes... If you don't believe me, go and see that tavern below Jingyang Ridge for yourself, and come back and tell me."
+1797	The storyteller nods and nods as he listens: "So the tavern's really there! The hunters of Jingyang Ridge know that tiger best; and Zhu Gui's tavern on the shore of the eight-hundred-li marsh is calling the heroes of the land to Liangshan. The tales of the Water Margin, you can walk on into yourself."
+1798	Water Margin|Outlaws of the Marsh|Liangshan|Wu Song
+1799	The tavern below Jingyang Ridge
+1800	The Three Kingdoms Begins
+1801	The storyteller waves his fan: "The Three Kingdoms! The realm long divided must unite, long united must divide. Imperial Uncle Liu hears that at Longzhong lives Master Sleeping Dragon, who could set the realm at peace, and goes again and again to ask for him... Go and stand before that thatched cottage at Longzhong, see where Master Sleeping Dragon lives, and come back and tell me."
+1802	The storyteller smiles: "So long as the cottage is still there! The boy at the cottage knows best where his master goes; Lord Guan at Sishui Pass and Zhao Zilong at Changban Slope are still there too. The tales of the Three Kingdoms follow one on another; take your time."
+1803	Three Kingdoms|Romance of the Three Kingdoms|Liu Bei|Imperial Uncle Liu
+1804	Before the thatched cottage at Longzhong
+1805	The Journey to the West Begins
+1806	The storyteller's eyes dance: "Journey to the West! In the land of Aolai on the Eastern Continent there is Flower-Fruit Mountain in the sea, and on its peak a magic stone that bursts open and out jumps a stone monkey. The monkeys agree at the head of the stream: whoever dares go into the waterfall, they'll make him king... Go and see the head of the stream on Flower-Fruit Mountain, sir, and whether the waterfall's still there."

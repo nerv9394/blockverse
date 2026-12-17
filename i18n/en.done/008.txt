@@ -1,0 +1,173 @@
+1807	The storyteller claps: "The waterfall's still there! Ask the old monkey there how the king came to be king; and the Long-Armed Ape knows the road to the immortals who teach long life. It's a long road to the West."
+1808	Journey to the West|Monkey King|Handsome Monkey King|Sun Wukong
+1809	The head of the stream on Flower-Fruit Mountain
+1810	The Investiture of the Gods Begins
+1811	The storyteller lowers his voice: "The Investiture of the Gods! Jiang Ziya came down from Kunlun at seventy-two and fished at Panxi on the Wei River, his hook straight, three feet above the water, no bait on it, muttering 'those who are willing take the hook'... Go and see the fishing rock at Panxi, sir, and whether the old man is still there."
+1812	The storyteller claps: "Grand Duke Jiang is still fishing! Ask him what he's fishing for. The Jade Void Palace on Kunlun and Golden Turtle Isle in the Eastern Sea are the immortals' seats in the Investiture, but that's for those who cultivate the Way."
+1813	Investiture of the Gods|Fengshen|Grand Duke Jiang|Jiang Ziya
+1814	The fishing rock at Panxi on the Wei River
+1815	The Scholars Begins
+1816	The storyteller wags his head: "The Scholars! A book about men of letters. Zhou Jin was still a mere candidate past sixty; he dashed his head against the cell boards of the examination hall and wept himself senseless, and yet he ended up an examination commissioner. The Hall of Utmost Fairness in the Yingtian examination compound is where he holds court; go and see, sir."
+1817	The storyteller says: "Commissioner Zhou still in the Hall of Utmost Fairness? A scholar seeking rank should go and ask him about study and the examinations. Fan Jin, Yan Jiansheng and that lot are all in Yingtian too."
+1818	The Scholars|scholars
+1819	The Hall of Utmost Fairness in Yingtian
+1820	The Story of Yue Fei Begins
+1821	The storyteller slaps the block: "The Story of Yue Fei! Yue Fei of Tangyin, who shoots three hundred paces and has no equal with the spear, goes up to the capital for the military examinations... The Bianjing drill ground still holds its contests; go and see, sir."
+1822	The storyteller nods: "The old Lord Zong Ze examines on the drill ground. If you've the skill, sit the military examinations."
+1823	Yue Fei|Story of Yue Fei|General Yue
+1824	The Bianjing drill ground
+1825	Tales of the Tang Begins
+1826	The storyteller smiles: "Tales of the Tang! At the end of the Sui, heroes are everywhere. On the Changye Forest road someone means to rob the imperial tribute and someone means to guard it... Take a walk on the Changye Forest road, sir."
+1827	The storyteller says: "Cheng Yaojin lives at the You estate, and Qin Shubao is at the post house. Rob it or guard it, that's your choice."
+1828	Tales of the Tang|Romance of Sui and Tang
+1829	The Changye Forest road
+1830	Strange Tales Begins
+1831	The storyteller lowers his voice: "Strange Tales from a Chinese Studio! North of Jinhua there is the Lanruo Temple, the grass grown taller than a man, yet at night there are figures moving... If you're bold, sir, take a walk down the path before the temple."
+1832	The storyteller hunches his neck: "You really went? What goes on in that temple only shows at night. And if a woman asks whether you want gold... think it through for yourself."
+1833	Strange Tales|Liaozhai
+1834	The path before the Lanruo Temple
+1835	The Eight Immortals Begins
+1836	The storyteller says: "The Eight Immortals! Iron-Crutch Li, Zhongli Quan, Zhang Guolao, Lü Dongbin... the eight immortals drink in the Penglai Pavilion and resolve to cross the Eastern Sea each by his own powers. Go to the high road by the Eastern Sea, sir, and look out towards Penglai."
+1837	The storyteller says: "Across the sea lies the island of Penglai. The way across can't be by boat; it has to be by your own powers."
+1838	Eight Immortals|Journey to the East
+1839	The high road by the Eastern Sea
+1840	Serving Kaifeng
+1841	Bao Zheng says: "You're a prefect, and you want to be an honest official? Good. Stand in this hall, before this prefect, and say in one word whom you serve as an official. Say it wrong, and you may go."
+1842	Bao Zheng looks at you a long while and nods: "Good, this prefect will remember you. The doors of Kaifeng are open to you from now on. But remember: one dirty coin, and everything you've done is lost."
+1843	honest official|serving as an official|holding office
+1844	In the great hall of Kaifeng, before Lord Bao, say whom you serve as an official (your hands must never have touched dirty money)
+1845	The hall is utterly silent. Bao Zheng's gaze is like two knives, scraping across your face and back again.
+1846	the people
+1847	the common folk
+1848	Grain Relief at Chenzhou
+1849	Bao Zheng rises, slamming the table: "This prefect has memorialised the throne and obtained the imperial sword. Go to Chenzhou first and take Pang Yu! The marquis's guards are all masters; be careful. The Pang family will come with silver to shut your mouth; take it, and don't bother coming back to see me."
+1850	You bring Pang Yu back to Kaifeng in chains. Bao Zheng holds court and, before the whole court pleading for him, shouts: "Open the dragon-head guillotine!"... The relief granaries of Chenzhou are opened, and the starving kneel in their thousands. Bao Zheng writes a memorial in his own hand recommending you as Touring Censor: "To tour on Heaven's behalf, righting the people's wrongs. This black cap weighs more than gold."
+1851	Chenzhou|grain relief|Pang Yu|Marquis Anle
+1852	The Chenzhou Banknote
+1853	The Pang steward tucks a banknote into your sleeve: "Your Honour need only nod and say 'I'll take it', and these hundred thousand taels are yours."
+1854	The Pang steward grins until his eyes are slits: "Your Honour is a man of sense! The Grand Preceptor won't treat you badly." But from now on the doors of Kaifeng will never open to you again.
+1855	the case|Chenzhou|Pang Yu|grain relief
+1856	Take the Pang banknote and turn a blind eye to Chenzhou
+1857	You tuck the banknote into your robe. The steward pats your shoulder: "That's more like it."
+1858	all right
+1859	The Civet Cat for the Prince
+1860	Bao Zheng ponders a long while: "Get this case wrong and it means ruin for a whole clan; get it right and there may be no credit in it. You still want to look into it?... Very well. Behind the Tianqi Temple in Chenzhou there's a ruined kiln, and they say a blind old woman lives there. Go, take the evidence, and greet her with the proper courtesy. Remember: clean hands and plenty of nerve."
+1861	You quietly bring the blind old woman to Kaifeng. Bao Zheng bathes and burns incense, bows to her with full ceremony in the rear hall, and hears from the beginning the wrong of twenty years ago: the civet cat swapped for the prince, the fire in the cold palace, the palace maid Kou Zhu who dashed herself to death on the steps... Later Bao Zheng reports to the throne, mother and son are reunited, and all is made plain to the realm. Guo Huai is executed and Empress Dowager Liu hangs herself. The Emperor makes you Grand Academician of the Dragon Diagram Pavilion, with leave to attend him: "Your integrity, We see only today."
+1862	civet cat|prince|Consort Li|golden pellet
+1863	Take the evidence to the ruined kiln at Chenzhou at night, and pay your respects to the old woman with the proper courtesy (your hands must never have touched dirty money)
+1864	You kneel before the straw pile, hold up the golden pellet and say one word. The blind old woman starts, gropes, seizes the pellet, feels the characters on it and bursts into loud weeping: "Twenty years! Twenty years! At last someone knows me!"
+1865	Your Majesty
+1866	Abdication
+1867	The Son of Heaven comes down from the dragon throne and raises you up: "In the civet cat case you righted the wrong done to Our mother and Us; in the Chenzhou case you righted the wrongs of the people. We have watched you all these years, and not one dirty coin has touched your hands. We will pass the throne to you... Don't be quick to accept; kneel in this hall and think: as emperor, every wrong in the realm becomes your wrong."
+1868	The Son of Heaven himself places the jade seal in your hands: "We follow Yao and Shun, passing the throne to the worthy, not to a son. Do well." Bells and drums sound together, and the officials cry "Ten thousand years". You ascend the throne, and the realm turns to you. (Tax rate: tax <number>; tax too heavily and the people will rise all the same.)
+1869	abdication|the realm|the state|rivers and mountains
+1870	Kneel in the Hall of Golden Bells and think quietly what it means to be emperor (your hands must never have touched dirty money)
+1871	You kneel in the Hall of Golden Bells for a long, long time. Outside, the sun's shadow crosses the red steps inch by inch, and you think of the starving of Chenzhou, and the blind old woman in the ruined kiln...
+1872	Forcing the Palace
+1873	Pang Ji slams the table: "Good! There are three thousand guards at the Xuande Gate. Lead your troops in, and that chair in the Hall of Golden Bells is yours. Remember: from then on, every day, the whole realm will come for your life."
+1874	You sit on the dragon throne. The officials below kneel in rows, yet not one dares raise his head to look at you. Pang Ji is the first to cry "Ten thousand years", smiling, but something else glints in his eyes. From today, every day, someone will come to punish you, the usurping traitor.
+1875	the great deed|treason|the throne|rising
+1876	Lead troops to break the Xuande Gate
+1877	Xuande Gate guards
+1878	The Xuande Gate is battered in, the guards scatter, and you go straight up into the Hall of Golden Bells, sword in hand. The old Son of Heaven sighs and steps down from the dragon throne himself.
+1879	Yang Zhi Sells His Sabre
+1880	Yang Zhi grips the hilt: "That Niu Er is back again, wanting me to cut him to prove 'a sabre that kills leaves no blood'. If I strike, I'll be in court; if I don't, I'll never sell this sabre as long as I live. Good sir, help me think of a way."
+1881	Yang Zhi looks at Niu Er lying on the bridge and heaves a long sigh: "Thank you, good sir. One less rogue in the capital at last." He sheathes his sabre: "The Yang family sabre art has come down three generations. If you want to learn it, I'll teach you."
+1882	Niu Er|rogue|pestering
+1883	waiter
+1884	A young man of about twenty with a white towel over his shoulder, quick on his feet and all smiles for everyone.
+1885	"Come in, come in, sir! Staying the night, or something to eat?"
+1886	"Coming, coming!" the waiter calls, hurrying past with a tray.
+1887	The waiter wipes a table with his towel and steals a glance at the guest in blue by the window.
+1888	Zhan Zhao|Southern Hero|man in blue
+1889	news|rumors|gossip
+1890	staying the night|eat|something to eat|a meal
+1891	get rich|make money|earn money|work|silver
+1892	"Master Zhan by the window? He's been here several days, sits there every day polishing that sword of his. Free with his money, too; a good man."
+1893	"Lots of jianghu types in town lately; even the Northern Hero is lodging at the City God temple, would you believe it? Travellers say there's a white-browed tiger with slanting eyes up on some Jingyang Ridge, and plenty have met their end there; and I hear Yingtian is holding the examinations, and scholars are all heading that way. The storyteller at the teahouse knows more; he can tell any tale there is."
+1894	"Our steamed buns and roast chicken are famous! Type list to see the prices."
+1895	The waiter lowers his voice: "You want to get rich, sir? Odd jobs in town: I buy firewood here, and Boss Yang the carpenter buys sand; enough for a meal, that's all. For real money you've got to go out and try your luck: travellers say there's a county town whose yamen always has bounty notices posted, and the escort agency there is often short of men; down south there's an old oil seller who pays you just to carry a load of oil on an errand; and someone said a ship took a cargo of fruit to sea and came back rich. Where? I've only heard tell; you'll have to find out yourself."
+1896	Shopkeeper Qian
+1897	A thin, middle-aged man in round spectacles, one hand on the abacus and the other on the ledger, his eyes flicking now and then to the door.
+1898	"Depositing or withdrawing, sir? Tongbao Bank cheats neither child nor elder."
+1899	Shopkeeper Qian clatters away at his abacus, muttering to himself.
+1900	bank|deposit|withdraw
+1901	"Carry your silver on you, and if you're robbed or anything happens it's all gone; keep it with us and it's much safer. deposit to put in, withdraw to take out."
+1902	"I hear three treasures were stolen from Kaifeng, and after a whole month of searching there's still no trace."
+1903	Boss Yang
+1904	The general store's owner, plump, his eyes turning to slits whenever he smiles.
+1905	"Have a look, have a look!"
+1906	Boss Yang coils the ropes on the shelf neatly again.
+1907	wood|stone|iron
+1908	carpentry|carpenter|learn|craft|crafts
+1909	"A few days ago a white-eared beast like a monkey was seen outside the north gate; it can stand up and walk. Be careful going out of town."
+1910	"Whatever you dig up outside town, I'll buy; just sell. Don't worry when the iron runs out; in a couple of days new veins show in the hills."
+1911	"I was a carpenter when I was young! I can teach you basic crafts and carpentry: learn Boss Yang Carpentry. Planks, wooden floors, wooden doors; make enough of them and you'll get the knack."
+1912	Zhang the blacksmith
+1913	A bare-chested giant whose arms are thicker than other men's legs, covered in forge ash and sweat.
+1914	Zhang the blacksmith stops his hammer and nods to you.
+1915	Clang! Clang! Clang! Zhang the blacksmith hammers away at a blade blank.
+1916	weapons|sabre|sword
+1917	Seven-Jewel Sabre
+1918	smithing|forging|masonry|crafts|learn|craft
+1919	refining artifacts|magic tools|cultivation|formations
+1920	"Good weapons need good iron. Bring me iron and I can make iron swords and steel sabres; but a divine weapon like the Seven-Jewel Sabre, that's down to fate."
+1921	"They say the Northern Hero Ouyang Chun's Seven-Jewel Sabre cuts iron like mud. I've worked iron all my life and never seen the like."
+1922	"Crafts are like martial arts: lay the foundation first. Anyone can learn basic crafts, and I'll teach forging and masonry too: learn Zhang the blacksmith Forging. Then you've got to keep making things; the more you make, the better you get."
+1923	"They say those who cultivate the Way can refine iron into magic tools that fly, and lay out formations or some such... that's immortals' business; you need an immortal's fate for it. These hands of mine, I'll get forging right first."
+1924	Instructor Wang
+1925	The martial hall's instructor, just past fifty, in short fighting clothes, eyes bright, both hands heavy with calluses.
+1926	"Young one, if you want to learn kung fu you've got to be willing to suffer!"
+1927	"Waist and stance as one!" Instructor Wang barks at a youngster whose legs are shaking in his horse stance.
+1928	Instructor Wang gives the wooden dummy a casual push, and it spins round several times.
+1929	learning martial arts|kung fu|becoming a disciple
+1930	masters|master
+1931	potential|experience
+1932	"I teach the basics here; no need to become my disciple, so long as you have potential you can learn: learn Instructor Wang Basic Fist. For the truly high arts, you'll have to find a master and become their disciple."
+1933	"The Southern Hero at the inn, the Northern Hero at the City God temple, and that red-bearded giant in the corner of the teahouse are all masters of the first rank."
+1934	"Potential comes from fighting and hard knocks; without enough experience, your arts will go only so far and no further."
+1935	the storyteller
+1936	An old gentleman in a long gown with a folding fan and a wooden block, who leaps to his feet when the tale gets going.
+1937	The storyteller flourishes his fan: "Newcomers, please sit! Today it's the Seven Heroes and Five Gallants, next time the Tang tales. Want something else? Ask me for the 'repertoire'."
+1938	Slap goes the block! The storyteller: "Now, the Brocade Rat Bai Yutang slipped into Kaifeng by night, stole the three treasures, and left a note..."
+1939	The storyteller: "Friends, Nie Yinniang was carried off by a holy nun at ten; five years later she came back able to kill in broad daylight unseen!"
+1940	The storyteller: "Red Thread went seven hundred li and back in one night, and took a golden box from beside Tian Chengsi's pillow. How about that?"
+1941	The storyteller: "Mole the Kunlun slave carried Master Cui on his back and leapt over a dozen high walls in a single bound!"
+1942	repertoire|storytelling|stories|hear a tale
+1943	~Water Margin|Outlaws of the Marsh|Liangshan|Wu Song
+1944	~Three Kingdoms|Romance of the Three Kingdoms|Liu Bei|Imperial Uncle Liu
+1945	~Journey to the West|Monkey King|Handsome Monkey King|Sun Wukong
+1946	~Investiture of the Gods|Fengshen|Grand Duke Jiang|Jiang Ziya
+1947	~Nie Yinniang|Yinniang|Kongkong'er|Jingjing'er
+1948	Nie Yinniang|Yinniang|Kongkong'er|Jingjing'er
+1949	~Curly Beard|Red Whisk|Li Jing|Three Heroes of the Dusty Road
+1950	Curly Beard|Red Whisk|Li Jing|Three Heroes of the Dusty Road
+1951	~Kunlun Slave|Mole|Master Cui
+1952	Kunlun Slave|Mole|Master Cui
+1953	~Changban Slope|Zhao Zilong|riding alone|A Dou
+1954	Changban Slope|Zhao Zilong|riding alone|A Dou
+1955	~Lord Guan|Guan Yu|Hua Xiong|warm wine
+1956	Lord Guan|Guan Yu|Hua Xiong|warm wine
+1957	~Sleeping Dragon|Kongming|Zhuge Liang|Longzhong|three visits
+1958	Sleeping Dragon|Kongming|Zhuge Liang|Longzhong|three visits
+1959	~Fan Jin|Zhou Jin|The Scholars|passing the exam|examinations
+1960	Fan Jin|Zhou Jin|The Scholars|passing the exam|examinations
+1961	~Yue Fei|Little Prince Liang|military top scholar|military examinations
+1962	Yue Fei|Little Prince Liang|military top scholar|military examinations
+1963	~empty fort|West City|Sima Yi
+1964	empty fort|West City|Sima Yi
+1965	~Red Cliffs|Zhou Yu|straw boats|east wind
+1966	Red Cliffs|Zhou Yu|straw boats|east wind
+1967	~Gao Village|Zhu Bajie|Bajie|Pigsy
+1968	Gao Village|Zhu Bajie|Bajie|Pigsy
+1969	~Flaming Mountains|plantain fan|Princess Iron Fan
+1970	Flaming Mountains|plantain fan|Princess Iron Fan
+1971	~Strange Tales|Nie Xiaoqian|painted skin|Lanruo Temple
+1972	Strange Tales|Nie Xiaoqian|painted skin|Lanruo Temple
+1973	~White Bone Demon|White Tiger Ridge|corpse fiend
+1974	White Bone Demon|White Tiger Ridge|corpse fiend
+1975	~Eight Immortals|crossing the sea|Penglai
+1976	Eight Immortals|crossing the sea|Penglai
+1977	~Laoshan|walking through walls
+1978	Laoshan|walking through walls
+1979	~Women's Kingdom|Mother-and-Child River|Western Liang

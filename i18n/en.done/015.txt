@@ -1,0 +1,173 @@
+3080	Butcher Hu chops his knife into the block: "Want meat?"
+3081	Butcher Hu curses: "That good-for-nothing son-in-law of mine, pointy-mouthed and monkey-cheeked; he ought to piss in a puddle and take a look at himself!"
+3082	Butcher Hu chops meat on the block, bang, bang.
+3083	~old hen|chicken
+3084	old hen|chicken
+3085	~Fan Jin|son-in-law|slap|slap him awake
+3086	Fan Jin|son-in-law|slap|slap him awake
+3087	pork|meat
+3088	Butcher Hu says: "I keep a few old hens in the back yard; they're not for sale... but if you can pay the price, we might talk."
+3089	Butcher Hu hunches his neck: "He may be my son-in-law, but now he's a gentleman, a star in the heavens. You can't hit a star in the heavens! I've heard the lay monks say that if you hit a star in the heavens, the King of Hell will give you a hundred blows with an iron rod... unless, unless I had a couple of bowls of wine for courage."
+3090	Butcher Hu says: "It's good pork; list to see the prices."
+3091	Fan's mother
+3092	An old woman with snow-white hair, nearly blind, sitting at the door, wiping away tears in her distress.
+3093	Fan's mother gropes her way to her feet: "Are you the gentleman with the news? My son, my son..."
+3094	Fan's mother sighs: "There isn't a grain of rice in the house, and he took our laying hen to the market to sell..."
+3095	Fan Jin|son|madness
+3096	Fan's mother weeps: "The herald rode up to say my son had passed as a Provincial Graduate. He read the notice, clapped his hands, laughed once, fell over backwards, and when he came round he was mad, and ran off shouting all the way to the market! The herald said all it needs is for the person he fears most to slap his face... and the person he fears most is his father-in-law, old Hu."
+3097	"It's the only laying hen in the house; he took it to market to sell for a few pints of rice to make gruel."
+3098	Yan Jiansheng
+3099	A rich man wasted by illness to skin and bone, lying in bed, phlegm rattling in and out of his throat, gasping one breath after another and never able to die. He has brought his hand out from under the quilt and holds up two fingers.
+3100	Yan Jiansheng stares wide-eyed at you, holding up two fingers, refusing to die.
+3101	The phlegm rattles in and out of Yan Jiansheng's throat.
+3102	Yan Jiansheng stares with eyes perfectly round, shakes his head hard several times, and points more insistently than ever.
+3103	~fingers|finger|two fingers|two of them
+3104	Yan Jiansheng cannot speak; he only holds his two fingers straighter, his eyes fixed on the table.
+3105	Madam Zhao
+3106	Madam Zhao, raised from concubine to wife by Yan Jiansheng, keeping watch by the bed, her eyes red from weeping.
+3107	Madam Zhao wipes her tears: "The master's last breath just won't go..."
+3108	Madam Zhao says softly: "The elder nephew said there are two relatives he hasn't seen, the second nephew said there are two sums of silver he hasn't settled, the nurse said his two brothers-in-law aren't here... the master shook his head at all of them."
+3109	Yan Gongsheng|the big man
+3110	Madam Zhao weeps: "Since the Mid-Autumn the master has been past hope. Now it's come to this: he just holds up two fingers, gasping one breath after another, and can't die. A roomful of relatives have guessed, and he's shaken his head at all of them... If you can guess it, settle his mind for him."
+3111	Madam Zhao says softly: "His elder brother is a tribute student, poor, but always out to get the better of people; if a neighbour's pig runs into his house, he shuts it in and says it's his..."
+3112	Pan San
+3113	A clerk from the yamen in a ridged cap, his eyes darting about, a pot of good tea on the table, talking business in low tones with someone.
+3114	Pan San grins and clasps his hands: "Don't know your face, friend. Whatever you need, just tell Pan San."
+3115	Pan San crosses his legs: "There's nothing in this yamen Pan San can't get done."
+3116	Pan San says quietly to someone: "Once the silver's here, anything can be arranged..."
+3117	~proxy|sitting for someone|connections|fix
+3118	yamen|lawsuit
+3119	Pan San looks all round and lowers his voice: "There's a candidate called Jin Yue with not a drop of ink in his belly, and his family will pay five hundred taels for him to make Licentiate. If some friend who'd passed the county test took his admission slip and went into the cells under his name to write an essay... heh heh, that's a golden chance. Only if it ever comes out, well..."
+3120	Pan San says: "Anything with the yamen, I'll smooth it over for you; you won't lose by it."
+3121	Wang Mian
+3122	A youth of seventeen or eighteen in old cotton clothes, sitting under a willow by the lake with a sheet of paper before him, painting the lotus in the lake stroke by stroke.
+3123	Wang Mian sets down his brush and nods to you: "Look at these lotuses; after the rain, in the sunshine, they look just like a painting."
+3124	Wang Mian looks at the lotus in the lake and murmurs: "The ancients said 'a man within a painting'; they weren't wrong."
+3125	Wang Mian dips into his colours and dabs a lotus leaf onto the paper.
+3126	lotus|painting|painting pictures
+3127	~rank and title|holding office|eight-legged essays|the examinations
+3128	rank and title|holding office|eight-legged essays|the examinations
+3129	Wang Mian says: "My family was poor; I herded cattle for others and saved a few coins to buy rouge and white lead and learn to paint lotuses. After three months of painting, every lotus had its spirit and colour so true it might have grown in the lake."
+3130	Wang Mian sighs: "I hear the court has fixed its way of choosing men: an examination every three years, on the Five Classics and Four Books in eight-legged essays. It's a bad way to fix it! With that one road to glory, scholars will think little of learning, conduct, and when to serve and when to withdraw."
+3131	Palace Usher
+3132	A palace usher holding a roll of names, standing before the Meridian Gate, waiting to call the new Metropolitan Graduates.
+3133	The Palace Usher glances at you: "For the palace examination? You must wait here at the fifth watch."
+3134	The Palace Usher leafs through the roll and calls the names one by one.
+3135	palace examination|Top Scholar|Golden Hall
+3136	The Palace Usher says: "In the palace examination the Emperor sets the question himself. The new Metropolitan Graduates line up outside the Meridian Gate at the fifth watch and wait quietly to be called. First of the first rank is Top Scholar."
+3137	Mr Ma the Second
+3138	An old Licentiate eight feet tall in a square cap and blue gown, holding a stack of model essays; Ma Chunshang, engaged by the bookshop to select essays, known as Mr Ma the Second.
+3139	Mr Ma the Second bows: "Examination studies are something everyone, from ancient times to now, must undertake."
+3140	Mr Ma the Second wags his head as he reads a model essay aloud, nodding and nodding.
+3141	Mr Ma the Second says: "In writing, principle and method come first. However fashions change, principle and method stay the same."
+3142	selecting essays|model essays|bookshop|writing
+3143	examination studies|study|holding office
+3144	Mr Ma the Second says: "The bookshop has asked me to select a collection of model essays, with comments and marks on every one. If a friend who has passed the county test will calmly look over a few for me, the bookshop pays by the essay."
+3145	Mr Ma the Second turns serious: "In this life, apart from this, there's nothing else by which a man can rise. Never mind fortune-telling and character-reading, which are low; even teaching or serving as a secretary is no way to end up. Only pass the county test, become a Provincial Graduate or Metropolitan Graduate, and at once you bring glory to your ancestors."
+3146	the secretary
+3147	A Shaoxing secretary with a drooping moustache and a skullcap, flicking his abacus at lightning speed; there's nothing in the yamen, large or small, he doesn't know.
+3148	The secretary sets down his abacus and bows: "Your Honour... oh, wrong man. What can I do for you, sir?"
+3149	The secretary leafs through the case files and sighs: "This backlog grows bigger every year."
+3150	The secretary flicks his abacus: "Revenue, grain, justice; His Honour must see to everything."
+3151	honest official|promotion|moving up
+3152	taking office|holding office|County Magistrate|official post
+3153	backlog|cases|judging cases
+3154	promotion|assessment|Prefect
+3155	~bribes|silver|grease|red envelope
+3156	bribes|silver|grease|red envelope
+3157	The secretary lowers his voice: "Your Honour wants to move up? There are two roads in officialdom: one paved with silver, fast, but one day a censor impeaches you and it's all over; the other walked clean, slow and hard, and not one in ten makes it. They say Lord Bao of Kaifeng wants only men with clean hands. If Your Honour reaches Prefect and has some name for gallantry too, you might go and see him."
+3158	The secretary says: "This county's magistracy is vacant, and the Ministry's papers say a Metropolitan Graduate may come and fill it. Once in office there's a stipend every day, you can recruit troops at the drill ground and judge cases in court; His Honour decides everything."
+3159	The secretary says: "For the cases, Your Honour holds court, reads the files through with a calm mind, and they're closed. Each one closed is merit earned."
+3160	The secretary lowers his voice: "Above, they look at your record: cases judged fairly, no bandits in the district. If Your Honour judges one hard case and clears the bandits outside the city, the assessment will be first class, and a prefect's seat isn't out of the question."
+3161	The secretary chuckles: "The yamen's silver can be taken, so long as no censor catches the smell. They say the last magistrate took it three times and was impeached."
+3162	military clerk
+3163	A dark-faced military officer in a half-worn uniform, barking orders at soldiers drilling on the training ground.
+3164	The military clerk clasps his fists: "The training ground is restricted. No idlers."
+3165	The military clerk shouts: "Left turn! Right turn! Draw blades!"
+3166	The military clerk curses: "Soft-legged shrimps, the lot of you; how will you fight in battle?"
+3167	recruiting|enlisting|soldiers
+3168	strategy|fighting|siege
+3169	bandits|suppressing bandits
+3170	The military clerk says: "With an official post you can recruit troops here, one qian of silver a man for his family. How many you lead depends on how high your post is. In war, take plenty of provisions; the granary sells them."
+3171	The military clerk says: "War isn't won by numbers alone. With good strategy one man counts as two; once morale breaks, numbers are no use at all. Run out of food and the army falls apart. I'll teach you some basic strategy."
+3172	The military clerk says: "The bandits outside the city are getting bolder. If Your Honour leads men out to clear them, that's great merit."
+3173	The military clerk takes out the muster roll and assigns you a company of soldiers.
+3174	granary officer
+3175	A plump granary officer with a ledger in his hand, sitting at the granary door.
+3176	The granary officer opens his ledger: "Provisions? Sixty coins a load."
+3177	The granary officer clatters away on his abacus.
+3178	provisions|grain
+3179	The granary officer says: "One load of provisions feeds two hundred and fifty soldiers one meal. Run out of food in battle, and they'll mutiny."
+3180	Zhang Haitang
+3181	A young woman in ragged clothes kneeling before the grievance drum, weeping too hard to speak.
+3182	Zhang Haitang throws herself down: "Righteous Lord, give this humble woman justice!"
+3183	Zhang Haitang weeps: "I carried Shoulang ten months and bore him; how can he be hers?"
+3184	wrong|grievance|the child|Shoulang
+3185	Zhang Haitang weeps: "I married Squire Ma as his concubine and bore Shoulang. The squire was poisoned by his wife, and she accused me of the poisoning, and says the child is hers so she can take the estate! She's bought the midwife and the neighbours..."
+3186	Madam Ma
+3187	A middle-aged woman dripping with gold and silver, holding a child of four or five, but the child keeps crying for his mother.
+3188	Madam Ma eyes you sideways, her gold bangles swinging.
+3189	Madam Ma pats the child: "Stop crying, I'm your mother!" But the child only cries harder.
+3190	the child|lawsuit|Shoulang
+3191	~silver|grease|red envelope
+3192	Madam Ma sneers: "The child is mine; the neighbours and the midwife will all swear to it. That slut wants to grab the estate; dream on!"
+3193	Madam Ma looks all round, then takes a heavy packet of silver from her sleeve: "Three hundred taels, tea money for Your Honour. Only award me the child in court, and there's more to come."
+3194	Madam Mei
+3195	A widow in plain mourning, leading a child of about ten, clutching a scroll tight in her hands.
+3196	Madam Mei leads the child in a bow to you.
+3197	Madam Mei strokes the scroll and murmurs: "The old prefect said on his deathbed that the painting holds the answer..."
+3198	~estate|inheritance|portrait|painting
+3199	Madam Mei weeps: "My late husband, Prefect Ni, was over eighty when Shanshu was born. On his deathbed he left all the estate and land to his elder son Shanji, and left us, mother and son, only a portrait, saying that when we met a wise official we should bring this painting to court, and all would be clear. Now Shanji wants to throw us out; I beg Your Honour to look at the painting."
+3200	Old Zhongli
+3201	A white-haired old man carrying a load of firewood, resting at the mouth of the coiling path.
+3202	The old man sets down his load: "You're not from these parts, are you? You can't go wandering about on the roads here."
+3203	The old man shakes his head: "Such a fine ridge as Dulong, and it had to spawn those three demons of the Zhu family."
+3204	the road|coiling path|getting into the manor
+3205	~white poplars|the way through|which way
+3206	white poplars|the way through|which way
+3207	the Zhu family|Zhu Family Manor
+3208	The old man says: "The road in this village is called the coiling path; easy to get into, but you can't get out. Bamboo spikes and iron caltrops are buried all over; take a wrong turn, step on a spike, and you're dead for sure."
+3209	The old man lowers his voice: "Just look for the turns with white poplars; those are the way through. No white poplar, and it's a dead end. Remember: when you see a white poplar, turn."
+3210	The old man says: "Squire Zhu has three sons, called the Three Heroes of the Zhu Family, and has hired a teacher, Luan Tingyu, a match for ten thousand men. The thousand or two households of the manor all obey his orders."
+3211	Shi Xiu
+3212	the Rash Third
+3213	A sharp-witted man dressed as a firewood seller, scouting the Zhu Family Manor from below the ridge.
+3214	Shi Xiu says quietly: "You got in too, brother? Good work."
+3215	Shi Xiu looks at the manor gate: "The drawbridge is up; without troops there's no getting in."
+3216	Zhu Family Manor|attacking the manor
+3217	Shi Xiu says: "The manor gate has a drawbridge and the gate tower is full of bows and crossbows; one or two men can't break in. You need to bring troops. Brother Song can muster them for you."
+3218	follow Shi Xiu out of the coiling path
+3219	Shi Xiu leads the way, turning wherever there's a white poplar, all the way back to the mouth of the coiling path.
+3220	Sun Li
+3221	the Sickly General
+3222	An officer with a sallow face and a steel whip in his hand, once garrison commander of Dengzhou, who has pretended to join the Zhu Family Manor to work from within.
+3223	Sun Li clasps his fists: "Inside and outside together, we've broken the Zhu Family Manor at last!"
+3224	Sun Li says: "Luan Tingyu is my senior brother in the art; a pity we serve different masters."
+3225	leave the manor
+3226	You come out of the manor gate; the drawbridge is down, and the Liangshan men are gathering up the grain.
+3227	Zhu Biao
+3228	Zhu Biao, youngest of the Three Heroes of the Zhu Family, young and hot-headed, a long spear in his hand, storming about the main hall.
+3229	Zhu Biao roars: "Liangshan bandits, daring to break into my Zhu Family Manor!"
+3230	Zhu Biao curses: "Where are the Hu family? Why haven't they come to help!"
+3231	Zong Ze
+3232	An old minister with snow-white hair and beard and an upright face, presiding over the military examinations in the review hall, his gaze like a knife.
+3233	Zong Ze strokes his beard: "Here for the military examinations? First bow and horse, then blade and stone."
+3234	Zong Ze looks over the drill ground and sighs: "The country needs men just now, but treacherous ministers hold power."
+3235	military examinations|examinations|contest
+3236	~Little Prince Liang|Chai Gui|Zhang Bangchang
+3237	Little Prince Liang|Chai Gui|Zhang Bangchang
+3238	Zong Ze says: "The military examinations test archery first: hit the bullseye on the archery range and you're a Military Licentiate; then lift stone on the drill ground, and if you can lift the three-hundred-catty block you're a Military Graduate; last, the contest for first place, and the winner is Military Top Scholar."
+3239	Zong Ze's face darkens: "Chai Gui, relying on being a descendant of Emperor Shizong of the former dynasty, has been made Prince Liang, and he's come to grab the military top place! Zhang Bangchang and the other examiners have all taken his gifts. This old man looks only at skill; whoever has the best spear wins."
+3240	Zhang Bangchang
+3241	A pale, beardless high official sitting in the review hall, his eyes rolling about, stealing glances at Little Prince Liang.
+3242	Zhang Bangchang puts on his official tone: "This official is the examiner; whatever it is, tell this official."
+3243	Zhang Bangchang nods with a smile to Little Prince Liang.
+3244	military examinations|examinations
+3245	~top scholar|yield|silver|grease
+3246	Zhang Bangchang says: "This military top place, now, this official already has someone in mind, heh heh."
+3247	Zhang Bangchang leans over and whispers: "His Highness Prince Liang means to take first place. If you'll yield to him in the contest and admit defeat on the spot, His Highness won't forget you, and this official will guarantee you a military Metropolitan Graduate's degree."
+3248	Chai Gui
+3249	Little Prince Liang
+3250	A young prince in a python robe with a golden spear, mounted on a tall horse, full of swagger and scornful of everyone.
+3251	Little Prince Liang points his spear at you: "You mean to compete with this prince for first place?"
+3252	Little Prince Liang raises his whip: "This military top place, this prince means to have!"

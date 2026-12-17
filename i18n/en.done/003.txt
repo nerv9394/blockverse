@@ -1,0 +1,157 @@
+958	fifteen+third court
+959	fifteen+third
+960	Liu Yi Carries the Letter
+961	The shepherdess, in tears, takes out a letter and gives it to you: "You'll carry my letter? On the south shore of Lake Dongting there is a great orange tree the villagers call the Shrine Orange. Go to the tree, take off your belt, tie on something else instead, then knock three times on the trunk, and someone will come out to meet you. Whatever you do, don't lose this letter."
+962	When she has heard it all, the shepherdess weeps for joy and bows deeply to you: "Your kindness, my benefactor, the whole Dragon Palace will never forget. Please accept my royal father's gift." She hands you a rhinoceros horn; the moment you hold it, a coolness goes straight to your heart.
+963	Dongting|letter home|letter|carry the letter
+964	Take the letter home to the Shrine Orange beside Lake Dongting, and do as she said
+965	You take off your belt, tie a cord in its place, and knock three times on the orange tree. The lake parts, and a warrior steps out of the water and salutes you: "Honoured guest, where are you from?" You say you wish to see the Dragon Lord; he leads you to read the letter, turns pale, and sinks into the lake with it.\nAfter a long while, weeping rises from the lake bed, then thunder rolls and a red light flies off to the north-west... When the warrior comes out again, he bows: "The Dragon Lord asks you to go back and tell the princess that all is done."
+966	knock+three
+967	tap+three
+968	rap+three
+969	Never mind the knocking; you tuck the letter away and dive straight into Lake Dongting. At the bottom you find a palace. A yaksha bars the way and demands who you are; you hold up the letter and say the dragon's daughter who herds sheep sent you. The yaksha stares a long moment, then leads you into the Hall of Spirit Void.
+970	dive
+971	into the water
+972	swim down
+973	go under
+974	The Black Pot Cries Injustice
+975	Zhang Biegu pushes the black pot into your hands: "I'm counting on you. Find out what happened and come back to tell me."
+976	Old Zhang Biegu weeps as he listens: "Poor Master Liu! I'll risk these old bones; tomorrow I'll carry the pot to Kaifeng, beat the drum and cry injustice!" He takes the pot. "Oh, and go and tell Guard Zhan of Kaifeng; he'll surely take it up."
+977	injustice|wronged ghost|redress|ghost|weeping
+978	At midnight, carry the black pot to the City God temple and ask what wrong it has suffered
+979	It is late, and the City God temple is deathly still. Suddenly a faint voice comes from the black pot in your arms: "My name is Liu Shichang; I traded in silks. One year, going home, I passed Zhao Da's kiln and stayed the night. Seeing the silver I carried, he and his wife poisoned my wine and took my life, then mixed my bones into the clay and fired them into this pot... I beg you, get justice for me!"\nThen low weeping comes from the pot, and after that, nothing more.
+980	injustice
+981	The Black Pot Case
+982	Zhan Zhao rests a hand on the Juque sword: "Take Zhao Da. With the witness and the evidence, Lord Bao will see Liu Shichang avenged."
+983	Zhan Zhao nods: "Zhao Da has paid for his crime. Lord Bao judged the case in open court, and Liu Shichang's wrong is righted at last. You've done great service."
+984	black pot|Zhao Da|Liu Shichang|black pot case
+985	Proof of Loyalty
+986	Song Jiang nods: "Ma Qiang of Bawang Manor leans on friends in the palace to oppress decent folk, and the people hate him. Get rid of him; that will be your proof of loyalty."
+987	Song Jiang is overjoyed and pours the wine himself: "Good brother! From today you are one of the heroes of Liangshan. If there's a chieftain on the mountain you'd like to learn from, just say the word."
+988	Shi Qian's Chicken
+989	Shi Qian licks his lips: "Brother, get me a roast chicken. I'm dying for one."
+990	Shi Qian snatches the roast chicken and gnaws it clean in a few bites: "That's what I call a friend! Next time I'll teach you a trick or two."
+991	Up Erxian Mountain
+992	Gongsun Sheng writes a letter and gives it to you: "Take this letter to my master at the Purple Void Temple on Erxian Mountain. When he has read it, he will surely see you."
+993	Gongsun Sheng nods: "If my master will see you, that means there is a bond. The road from here depends on your own heart."
+994	Perfected Luo|master|Erxian Mountain|introduction
+995	Take Gongsun Sheng's letter to Perfected Luo at the Purple Void Temple on Erxian Mountain
+996	Perfected Luo reads the letter and slowly nods: "Yiqing is thoughtful. Since you've come, stay here."
+997	Still Sitting in the Pine and Crane Pavilion
+998	Perfected Luo points to the Pine and Crane Pavilion beside the temple: "Once a big dark fellow who couldn't sit still for a moment came at this poor Taoist with an axe. Go and sit still in the pavilion, say not a word, and when your heart is quiet, come and see me."
+999	Perfected Luo strokes his beard and smiles: "Your heart is settled. The gate of the Way opens for you from today. What you train in meditation will henceforth be True Qi."
+1000	cultivation|Taoist arts|seeking the Way|long life
+1001	Sit still in the Pine and Crane Pavilion, saying nothing, until your heart is quiet
+1002	You sit still in the Pine and Crane Pavilion for who knows how long. The white cranes call outside the window, the wind passes through the pines, and the stray thoughts in your heart scatter one by one, leaving only clarity.
+1003	First Visit to the Thatched Cottage
+1004	The boy says his master is out, no telling where, and no telling when he'll be back.
+1005	The boy nods: "When my master returns, I'll be sure to tell him."
+1006	master|Kongming|Sleeping Dragon|Zhuge
+1007	The master is out; leave him a word
+1008	The boy nods earnestly: "I'll remember, and tell him when he gets back."
+1009	pass it on
+1010	come again
+1011	visit
+1012	leave a message
+1013	Second Visit to the Thatched Cottage
+1014	The boy says his master has gone out again.
+1015	The boy takes the letter you wrote in the snow: "When my master returns, I'll make sure he reads it."
+1016	Come and call once more, braving the wind and snow
+1017	The north wind bites and snow whirls down as you come through it to the wicker gate. The master is still out; you borrow brush and paper and leave a letter.
+1018	Third Visit to the Thatched Cottage
+1019	The boy says: "My master is home today, but he is taking a nap in the thatched hall and hasn't woken yet."
+1020	The boy smiles: "My master says he knows all about your sincerity, sir."
+1021	The master is asleep in the thatched hall; wait below the steps for him to wake, without a sound
+1022	You stand below the steps with hands clasped and wait a long time. The master turns over, rises, and recites: "Who wakes first from the great dream? I have always known myself. In the thatched hall I've slept my fill of spring; outside the window the day goes slow."\nHe straightens his clothes and comes out to greet you, and you talk long, knee to knee, as he lays out the state of the realm; it is as if a thicket has been cleared from your mind. At parting he says: "I have a set of steps drawn from the Eight Formations. If you want to learn them, come and find me any time."
+1023	Seeking Audience at Kunlun
+1024	The Antarctic Immortal says: "The Jade Void Palace is short of a few immortal herbs. Gather three lingzhi mushrooms for this poor Taoist."
+1025	The Antarctic Immortal takes the lingzhi and nods: "Your roots are good. Go and see my junior brother Taiyi; he will take you. This Cosmos Ring I lend you on his behalf; use it well."
+1026	become a disciple|enter the school|seek an audience
+1027	Listening at the Green Wanderer Palace
+1028	The Taoist Duobao says: "Go to the Green Wanderer Palace and hear our master preach, from beginning to end, without a sound."
+1029	The Taoist Duobao nods: "If you can take it in, you are one with a bond."
+1030	Listen quietly to the Master of Heavenly Teaching preaching in the Green Wanderer Palace
+1031	The Master of Heavenly Teaching speaks of heaven, earth and the ten thousand things, and the principle of endless life. You listen spellbound, and the hours slip away unnoticed.
+1032	The Black Tiger's Saddle
+1033	Zhao Gongming says: "Find me a fine tiger skin to make a new saddle for my black tiger."
+1034	Zhao Gongming throws the tiger skin over the black tiger's back and laughs: "Good! This Sea-Calming Pearl is yours, by way of thanks."
+1035	Water Curtain Cave
+1036	The monkeys all watch you, waiting for you to jump into the waterfall.
+1037	The monkeys line up by age, bow to you, and all call you "Great King of a Thousand Years". They bring out a jar of their own monkey wine in tribute.
+1038	great king|king
+1039	Shut your eyes, crouch, and jump into the waterfall
+1040	You shut your eyes, crouch, and spring straight into the waterfall. Opening your eyes and looking up, you find no water and no waves inside, but a bright, clear bridge, and beyond the bridge a stone cave. On a stone tablet is written: "Blessed Land of Flower-Fruit Mountain, Cave Heaven of the Water Curtain Cave."
+1041	jump
+1042	Those Who Are Willing Take the Hook
+1043	Jiang Ziya lays his rod on a rock and waits for your answer.
+1044	Jiang Ziya laughs: "You understand me! This God-Whipping Rod was given me by my master, for striking those whose names are on the Roll of Investiture. It does nothing lying by me; I'll lend it to you."
+1045	what he fishes for|what is he catching|not fish
+1046	Say what Jiang Ziya fishes for with his straight hook
+1047	Jiang Ziya nods again and again: "Better to take it straight than seek it crooked. Not set for the brocade scales; I fish only for kings and lords."
+1048	king+lord
+1049	Lotus Incarnation
+1050	The Perfected Taiyi says: "The Golden Light Cave has run out of lotus. Go to the lotus pond at Chentang Pass and gather some lotus flowers and roots for this poor Taoist."
+1051	The Perfected Taiyi takes the lotus and smiles: "Good! This Sky-Stirring Sash was meant for Nezha, but he has other treasures now, so it's yours."
+1052	lotus|lotus root|incarnation
+1053	Tossing the Cup to Tease Cao Cao
+1054	Zuo Ci chuckles: "Go to the porter outside the city, buy a tangerine, and peel it at the banquet in front of the King of Wei."
+1055	Zuo Ci claps and roars with laughter and tosses his wine cup into the air; the cup turns into a white dove and circles the hall's beams. When everyone looks up, Zuo Ci has vanished, and only his voice sounds in your ear: "You're an amusing one. This poor Taoist will pass you a little of the art of hidden escape; from now on you too are one who cultivates the Way."
+1056	tangerine|orange|empty shell
+1057	At the King of Wei's banquet, peel a tangerine in front of everyone
+1058	You peel your tangerine in front of everyone: the flesh is plump and dripping with juice. Cao Cao takes one and peels it, and inside there is nothing at all, only the skin! Cao Cao is aghast, and the whole hall is in uproar.
+1059	peel
+1060	Guan Yu pours a cup of hot wine and sets it on the table: "If you have the nerve, go to the pass and slay Hua Xiong while this cup is still warm. Once the wine is cold, it doesn't count."
+1061	Guan Yu touches the cup; it is still warm. He strokes his beard and laughs: "Good! The wine is still warm! I'll pass you a few moves of my Spring and Autumn Blade."
+1062	You come back to the tent; the cup on the table has long gone cold. Guan Yu shakes his head and pours the wine away.
+1063	Hua Xiong|warm wine|slay Hua Xiong
+1064	Riding Alone to Save the Young Lord
+1065	Zhao Yun seizes you: "Please help me find the young lord! When you find him, carry him to Changban Bridge; the Third General is holding the rear there. I'll fight my way in once more!"
+1066	Zhao Yun takes A Dou, his eyes brimming. Later you hear that Imperial Uncle Liu took the child and threw him to the ground: "For you, brat, I nearly lost a great general!" Zhao Yun hurried to pick A Dou up and bowed in tears: "Though my brains and liver were spilled on the ground, I could never repay this!" He turns to you: "I'll never forget this kindness as long as I live. Learn my spear art."
+1067	A Dou|young lord|little master|the prince
+1068	Find A Dou and carry him to Changban Bridge, to Zhang Fei
+1069	You charge onto Changban Bridge with A Dou in your arms. Zhang Fei shields you, spear levelled and horse reined in, and roars: "Zhang Yide of Yan is here! Who dares fight me to the death?" His voice is like thunder; the pursuers fall back dozens of paces, and some even burst their galls and drop dead from their horses!
+1070	Hua Tuo's Herbs
+1071	Hua Tuo says: "I'm making up a medicine and still need eight medicinal herbs. Gather them for me in the hills."
+1072	Hua Tuo sniffs the herbs one by one: "Good medicine! Come, I'll teach you the Five Animal Frolics: the tiger's might, the deer's grace, the bear's steadiness, the ape's cunning, the bird's lightness."
+1073	Jingyang Ridge
+1074	The hunter grabs your hand: "Good fellow, if you really have the nerve, go up the ridge at night and rid us of this great beast! The county pays three thousand strings for it!"
+1075	When the hunters hear the great beast is dead, they are astonished and delighted, and carry the tiger down the ridge with gongs and drums. When the news reaches the tavern, Wu Song slaps the table and stands: "A real man! Let's be friends. If you want to learn my fists and feet, I'll teach you."
+1076	Seeking the Way on Fangcun Mountain
+1077	The Patriarch points his ruler at you: "Won't learn this, won't learn that; what do you want then!" He steps forward, raps you three times on the head, puts his hands behind his back, walks inside, shuts the middle gate, and leaves everyone standing. The immortals all blame you for offending the master, but you should think carefully: what does it mean?
+1078	The Patriarch nods and tells you the wondrous way of long life: "This is a secret of heaven, not to be lightly let out. Since you could read the riddle in the bowl, there is a bond between us. From now on, what you train in meditation is True Qi."
+1079	long life|eternal youth|the Way
+1080	Work out what the Patriarch meant by striking you three times, putting his hands behind his back and shutting the middle gate
+1081	At the third watch you slip round to the back door; it stands half open. You tiptoe in and kneel before the Patriarch's couch. The Patriarch turns over, wakes, and calls: "Why aren't you asleep out front? What are you doing here?" You answer: "Yesterday, before everyone, the master told this disciple to come at the third watch by the back door to be taught the Way." The Patriarch is secretly delighted.
+1082	The Yellow Millet Dream
+1083	Lü Weng hands you the celadon pillow: "Sleep with your head on this, and everything you want will be yours."
+1084	Lü Weng takes the pillow back and says mildly: "Such are the pleasures of a life." You sit stunned a long while; something seems to have been set down, and your heart is clear. "I have a formula for a clear heart. If you want to learn it, I'll teach you."
+1085	celadon pillow|pillow|head-rest|yellow millet
+1086	Sleep in the inn with your head on Lü Weng's celadon pillow
+1087	You lie down on the celadon pillow and see the hole in it grow bigger and bigger, bright inside; you spring up and walk in...\nYou marry the daughter of a great house, pass the highest examination, become a high official, lead troops to drive off invaders, are falsely accused and thrown in prison and nearly fall on your sword; later your name is cleared, you are made a duke, your halls fill with children and grandchildren, and at over eighty you close your eyes on your sickbed...\nYou yawn and wake: you are still lying in the inn, and the yellow millet on the stove is not yet cooked.
+1088	sleep
+1089	pillow
+1090	The Drunken Taoist's Wine
+1091	The Drunken Taoist suddenly sits up straight and stares at you a long while, mumbling: "Strange, strange... there's a trace of an immortal's fate in you. Tell you what: fetch me five jugs of strong liquor, and if I drink happy, I'll show you the way."
+1092	The Drunken Taoist drains three jugs in one go and pats the top of your head. A cool breath runs from your crown straight down to your soles, as if something had been opened. "From today, what you train in meditation is True Qi. When you have enough True Qi, try breaking through."
+1093	immortal's fate|cultivation|seeking immortality|Emei|becoming immortal
+1094	Seeking the Way
+1095	The Drunken Taoist sets down his gourd and says gravely: "You've knocked about the jianghu for years and have some foundation. Cultivation begins with firming the roots: find three lingzhi mushrooms, and I'll open your passes for you."
+1096	The Drunken Taoist crushes the lingzhi, rouses his true breath and presses his palm to your back. A warm current circles your body several times, bursting open pass after pass. "For an ordinary person cultivation is ten times harder than for one with an immortal's fate. Take care of yourself."
+1097	The Blacksmith's Heir
+1098	"Those hands of yours were made for smithing! I'm getting old and want someone to carry it on. Bring me five lumps of iron, and I'll teach you the tricks I've kept back."
+1099	Zhang the blacksmith explains the heat as he hammers, and you watch entranced. "Practise well; the forge fire of Qingshi Town depends on you now."
+1100	Gathering Herbs
+1101	"You have an affinity for medicine, I can tell. There are herbs in the grass outside town. Find me three (search), and I'll teach you to know them."
+1102	"This is angelica, this is lovage... what a memory you have. Take this antidote pill; it'll come in handy on the road."
+1103	Righting a Wrong on the Road
+1104	"I can see you have gallant bones; you'll make something of yourself. The bandit outside the south gate is out preying on folk again. Do you dare go and teach him a lesson?"
+1105	Zhan Zhao nods: "Good! Gallantry isn't about how high your skill is; it's about whether you'll step in."
+1106	Studying for the Examinations
+1107	Commissioner Zhou says: "To sit the examinations, you must first master your books. Train Reading and Writing to level twenty, then come and see me, and I'll pass you as a Candidate to sit the prefectural examination."
+1108	Commissioner Zhou nods: "Good, you've mastered your books. You are now a Candidate. At the next prefectural examination, you'll go into the cells and sit it."
+1109	The Prefectural Examination
+1110	Commissioner Zhou gives you the question: "Go into the examination cell and write an essay with a calm mind. Speaking in the cells forfeits the paper; remember that."
+1111	Commissioner Zhou reads your paper three times and slaps the table: "A fine essay! You are admitted!" From today you are a Licentiate, and need not kneel even before the County Magistrate.
+1112	In the examination cell, say not a word until the essay is done
+1113	You spread the paper on the cell board, grind the ink, take up the brush and write, character by character. The cell guards pace back and forth outside; you never raise your head, and at last the essay is done.
+1114	The Provincial Examination

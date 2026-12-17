@@ -1,0 +1,214 @@
+2248	The zhuhuai grinds its four horns on the rock with a harsh rasping.
+2249	$n turns side-on with a swing of its head, and its four horns turn the blow aside.
+2250	$n's hide is so thick the blow lands as if on stone.
+2251	$N lowers its head and drives its four horns at $n's $l!
+2252	$N rears up like a man and stamps its forehooves down on $n's $l!
+2253	zheng
+2254	A strange beast like a red leopard, with five tails and one horn on its brow, its cry like the striking of stones. It roams only at night.
+2255	The zheng lashes its five tails and gives a cry like stones striking.
+2256	In the dark, the zheng's red coat flashes past.
+2257	$n moves in a flash, so fast you see only a streak of red.
+2258	$n sweeps its five tails and carries the blow aside.
+2259	$N raises all five tails and pounces at $n's $l!
+2260	$N lowers its head and gores at $n's $l with the horn on its brow!
+2261	mafu
+2262	A monster with a man's face and a tiger's body, its cry like a baby's wail. The Classic of the Central Mountains says "it eats men".
+2263	The mafu's human face half smiles, yet its throat gives out a baby's wail.
+2264	The mafu crouches in the grass, its tiger's tail slowly swaying.
+2265	$n twists its tiger's body and dodges.
+2266	$n swats the blow aside with one paw.
+2267	$N roars like a tiger and springs at $n's $l with both paws!
+2268	$N's human face suddenly looms close, and its mouth snaps at $n's $l!
+2269	bandit
+2270	A brute with a face full of hard flesh, a black cloth wrapped round his head, a steel sabre in his hand and murder in his eyes.
+2271	"I opened this mountain, I planted these trees! Pay your toll if you want to pass!"
+2272	The bandit licks his blade and eyes your purse.
+2273	toll
+2274	"If you know what's good for you, hand it over nicely, or you'll have to answer to this sabre first!"
+2275	Ding Zhaolan
+2276	Twin Heroes
+2277	The elder master of the Ding estate at Jasmine Village, just over thirty, refined of face, a sword at his waist, every gesture that of an old family.
+2278	"You've come far; you're our guest. Sit, please sit!"
+2279	Ding Zhaolan talks over estate business in low tones with his brother.
+2280	Ding Zhaolan gazes absently at the painting of reed flowers on the wall.
+2281	Twin Heroes|the Ding family
+2282	Hollow Island|Five Rats
+2283	"We two brothers live at Jasmine Village in Songjiang, and friends in the jianghu are kind enough to call us the Twin Heroes."
+2284	"Brother Zhan is a good friend of the Ding family, and one day he'll be family." Ding Zhaolan smiles and says no more.
+2285	"Hollow Island lies beyond the reed marsh to the north, facing us across the water. Big Brother Lu is a loyal, honest man; as for Fifth Brother Bai Yutang... ah, too proud."
+2286	"The Ding family sword art depends on nimble footwork; without good agility you can't learn it."
+2287	Ding Zhaolan raises you up: "Good! From today you are a disciple of the Ding family. Don't disgrace the name of Jasmine Village."
+2288	Ding Zhaolan shakes his head: "The Ding family sword art demands agility, and you're too slow of hand and foot to learn it."
+2289	Green Blade Sword
+2290	Ding Zhaohui
+2291	The second master of the Ding estate, a few years younger than his brother, with more mischief about the eyes; plainly one who loves a bit of excitement.
+2292	Ding Zhaohui winks at you and smiles.
+2293	Ding Zhaohui waves his fan back and forth, stealing glances at the lake outside the window.
+2294	Zhanlu|treasured sword
+2295	Ding Yuehua|my sister
+2296	~three treasures|Heaven-Reaching Grotto|Fei Qi|waist token
+2297	three treasures|Heaven-Reaching Grotto|Fei Qi|waist token
+2298	"My sister has a Zhanlu sword that makes a pair with Brother Zhan's Juque. Hee hee, about the two of them, you'll know in a while."
+2299	"My sister Yuehua is every bit as good a fighter as any man; even Brother Zhan praises her."
+2300	"Fifth Brother Bai? Clever as they come, only he won't bow to anyone. That 'war of the cat and the rat' between him and Brother Zhan, the whole jianghu knows about it."
+2301	Ding Zhaohui laughs so hard he drops his fan: "That time Brother Zhan was trapped in the Heaven-Reaching Grotto, I was the one who saved him! I dressed as Fifth Brother Bai's new servant, called myself Fei Qi, hung an island waist token on my belt, told Drunken Li who guards the cave that the Fifth Master had sent me to fetch the prisoner, and he opened up like a lamb. The waist token... the estate hands on the island are the thirstiest lot; you get my meaning."
+2302	long sword
+2303	old fisherman
+2304	An old fisherman, sunburnt and sturdy, wearing a bamboo hat, mending a fishing net.
+2305	"Fish caught just this morning, fresh as can be!"
+2306	The old fisherman hums a fishing song as he mends his net.
+2307	reed marsh
+2308	Hollow Island
+2309	fishing|fishing rod
+2310	golden carp|gold carp
+2311	"That reed marsh to the north goes on past where you can see, but follow the plank walk and you won't get lost."
+2312	"The five masters on the island are good men, but don't go wandering about; there are mechanisms everywhere."
+2313	The old fisherman says: "Fishing is all about stillness. Rod in hand, water beside you, and patience; that's all. Fish enough and you'll know where they are. I'll teach you some of the knack and sell you a rod too."
+2314	The old fisherman narrows his eyes: "There's a big golden carp in these waters. I've fished all my life and seen it only once. To catch it you'd have to be a true master."
+2315	estate hand
+2316	A hand of the Lu manor with a wooden waist token at his belt, his nose red and his whole body reeking of drink.
+2317	The estate hand hiccups: "Halt! Where... where'd you come from?"
+2318	The estate hand feels the empty gourd at his waist and sighs.
+2319	The estate hand gazes towards the jetty, muttering: "When's a boat coming with some wine..."
+2320	wine|strong liquor
+2321	"Waist token? It's the island's pass; lose it and you get the rod." He feels his empty gourd. "Mind you... when a man's mouth is dry, he forgets everything."
+2322	"Wine! Good stuff! They're strict on the island; the Fifth Master won't let us drink much."
+2323	Drunken Li
+2324	An old estate hand who guards the Heaven-Reaching Grotto, leaning tipsily against the stone door, humming a ditty and beating time.
+2325	Drunken Li squints: "Who's that? Let me finish this pretty little tune first..."
+2326	Drunken Li hums his ditty, going more off-key with every line.
+2327	Drunken Li pats the stone door: "This door, now, even I can't pull it open."
+2328	Heaven-Reaching Grotto|stone door
+2329	Fifth Master|Bai Yutang
+2330	"This is the Fifth Master's Heaven-Reaching Grotto. Without the Fifth Master's orders, nobody gets in."
+2331	"The Fifth Master's orders? We servants, how could we dare not obey?"
+2332	tea stall granny
+2333	An old woman with greying hair, still quick on her feet, who smiles at every customer.
+2334	"Young one, have a cup of tea and rest your feet."
+2335	The tea stall granny pours boiling water from the copper kettle into a bowl, and the scent of tea fills the air.
+2336	"They say Fifth Master Bai of Hollow Island went up to the capital a while back and turned Kaifeng upside down."
+2337	Lu Fang
+2338	Sky-Boring Rat
+2339	Master of the Lu manor on Hollow Island and eldest of the Five Rats, about forty, with an honest face, tall and lean; they say no one under heaven can climb as he can.
+2340	"Friend, you've come a long way. Please sit."
+2341	Lu Fang sighs: "Fifth Brother, oh, when will he ever rein himself in..."
+2342	Lu Fang looks up at the roof beams as if working out how to climb them.
+2343	Five Rats|brothers
+2344	Imperial Cat|Zhan Zhao
+2345	become a disciple|learn
+2346	"We five are sworn brothers: I'm the eldest, the Sky-Boring Rat; second brother Han Zhang can dig tunnels, third brother Xu Qing has boundless strength, fourth brother Jiang Ping is best in the water, and fifth brother Bai Yutang is the Brocade Rat."
+2347	"Southern Hero Zhan is an upright gentleman; the name Imperial Cat wasn't of his asking. Pity Fifth Brother won't listen."
+2348	"Want to learn from me? Hollow Island isn't so easy to get onto; you'll need some seasoning in the jianghu too."
+2349	Lu Fang nods: "Good, from now on you're one of Hollow Island's own. Remember, the Five Rats stand by their friends, and so must you."
+2350	Lu Fang smiles: "You haven't weathered any storms yet. Go and get some seasoning in the jianghu, and come back with three hundred experience."
+2351	Brocade Rat
+2352	A youth in white just past twenty, strikingly handsome, a haughty air about his brows, an ancient sword at his waist.
+2353	Bai Yutang gives you a sidelong glance and snorts coldly.
+2354	Bai Yutang sneers out of the window: "Imperial Cat? Hmph. Where there's a cat, there are rats."
+2355	Bai Yutang wipes the long sword in his hand, and its gleam lights the whole room.
+2356	three treasures|Kaifeng
+2357	"He's the Imperial Cat and we're the Five Rats; the cat catches the rat? I'll show them who catches whom!"
+2358	Bai Yutang smiles smugly: "Kaifeng's three treasures? I took them, so what? If Zhan Zhao has the skill, let him come and get them himself."
+2359	"That hole once held a cat, ha ha ha!"
+2360	"Want to learn my sword? I don't take fools."
+2361	Bai Yutang looks you over a good while and finally nods: "I'll take you, just. I teach you once, and you remember it for life."
+2362	Bai Yutang smiles coldly: "My sword art takes understanding. You? Forget it."
+2363	ancient sword
+2364	Jiang Ping
+2365	River-Churning Rat
+2366	A small, thin, middle-aged man with a waxen, sickly face, but eyes blazing with light. He's so good in the water he can open his eyes and see on the bottom.
+2367	Jiang Ping opens his eyes wide and looks you over: "Eh, another stranger on the island?"
+2368	Jiang Ping jumps into the lake, and only after a long while does his head pop up far away.
+2369	swimming|River-Churning Rat|swim
+2370	Bai Yutang|Fifth Brother
+2371	"They say I churn rivers and overturn seas; really I just hold my breath a little longer underwater. If you want to learn to swim, I can teach you; once you've some skill, no river or lake will stop you, only it takes a lot of strength to swim."
+2372	"Fifth Brother is too clever by half and will come a cropper sooner or later. He's good at everything except water; if he comes to grief on the water one day, don't say Fourth Brother didn't warn him."
+2373	Han Zhang
+2374	Earth-Piercing Rat
+2375	A burly fellow with both hands caked in mud and a little hoe beside him.
+2376	Han Zhang brushes the mud off his hands: "Watch your step; there are tunnels all round here."
+2377	Han Zhang taps and knocks about in a hole in the ground.
+2378	tunnels|Earth-Piercing Rat
+2379	mechanisms|traps|arrays|occult arts
+2380	"Digging tunnels means reading the colour of the earth and listening for water; you can't rush it."
+2381	"Half the mechanisms round the Lu manor I laid myself. If you want to learn, tell me: learn Han Zhang Mechanisms. First learn to make an animal trap and set it where beasts come and go. They say the formations immortals lay can trap ten thousand men, and they grow from the same root."
+2382	Xu Qing
+2383	Mountain-Tunnelling Rat
+2384	A dark-faced brute with big hands and feet and a loud voice; plainly a man who says what he thinks.
+2385	"Hey! Who are you? Come and trade a few blows with me!"
+2386	Xu Qing lifts a stone lock-weight in one hand, again and again.
+2387	sparring|trading blows
+2388	"They call me the Mountain-Tunnelling Rat because I can find a way through any mountain."
+2389	"Great, great! Come on, hit me!"
+2390	night watchman
+2391	A hunchbacked old watchman with a lantern in one hand and a clapper and gong in the other, walking slowly down the street.
+2392	"Out on the street this late? Young one, go home and get some sleep."
+2393	Tock, tock! The watchman strikes his clapper: "The weather's dry; mind your fires and candles!"
+2394	The watchman raises his lantern and peers all round.
+2395	shadow|rooftops
+2396	"Walk enough at night and you see everything. A few nights ago I saw a shadow fly across the rooftops, quick as a gust of wind..."
+2397	"Gone in the blink of an eye; seemed like a woman. My old eyes aren't what they were; forget I said it."
+2398	Nie Yinniang
+2399	A lean woman in black with a goat-horn dagger at her back and eyes cold as ice. You blink, and she no longer seems to be where she was.
+2400	Nie Yinniang watches the rooftops as if listening to sounds you cannot hear.
+2401	A cold wind blows past, and not a fold of Nie Yinniang's clothes stirs.
+2402	master|nun
+2403	Jingjing'er|Kongkong'er|Liu Changyi
+2404	dagger|goat-horn dagger
+2405	~Khotan jade|Khotan|jade
+2406	name|your name|who are you|who is it
+2407	"When I was ten, my master took me deep into the mountains and taught me to kill in broad daylight unseen. The rest... I'd rather not say."
+2408	"The governor of Wei sent Jingjing'er and Kongkong'er to kill Lord Liu. Jingjing'er I cut down; Kongkong'er comes and goes like a spirit, so I had Lord Liu wear Khotan jade round his neck and turned myself into a gnat hidden in his belly, and so we escaped."
+2409	"This dagger has killed more men than you've ever met."
+2410	"Khotan jade can stop one blow, not a second. Remember that and it's enough."
+2411	"Nie Yinniang. Remember it, and act as if you never saw me."
+2412	goat-horn dagger
+2413	Mole
+2414	Kunlun Slave
+2415	A dark, sturdy old servant, barefoot, his steps making no sound. He looks quite ordinary, but you've seen him reach a rooftop in a single bound.
+2416	Mole nods to you without a sound from his feet.
+2417	Mole stands by the wall, and in a blink he's gone; look again and he's on the roof.
+2418	Mole says softly: "Walking at night, you must walk like a cat."
+2419	Master Cui|Red Silk
+2420	~riddle|three fingers|hand signs|secret sign|mirror
+2421	fierce dog|great minister
+2422	stealth|stealing
+2423	"Master Cui and Miss Red Silk loved each other, and this old servant carried them over a dozen walls and saw the pair united at last. Back then Miss Red Silk set a riddle in signs, and Master Cui went home and couldn't eat for thinking of it; it was this old servant who saw what it meant."
+2424	Mole chuckles: "You want a guess too? Miss Red Silk held up three fingers, then turned her palm over three times, and last pointed at the little mirror on her breast. When and where did she mean to meet Master Cui? When you've got it, come and tell me on South Street at night."
+2425	"That fierce dog at the great minister's house was fiercer than a tiger. I finished it with one blow of my hammer."
+2426	"Want to learn to walk without a sound and work quick hands? I can teach you: learn Mole Stealth, learn Mole Deft Hands. Use it for wickedness and don't come back to me."
+2427	A woman in dark clothes, her hair in the Wuman knot, a dagger carved with dragon patterns at her breast, sitting in the corner with head bowed, plucking a ruan; the tune is rather mournful.
+2428	Red Thread looks up at you once, her hands never leaving the ruan.
+2429	Red Thread plucks the ruan softly, and the tune seems to come from very far away.
+2430	Red Thread gazes at the moon outside the window, lost in thought.
+2431	ruan|pipa|tune
+2432	Xue Song|Lord Xue|Luzhou
+2433	Tian Chengsi|Weibo
+2434	~golden box|Northern Dipper|birth date
+2435	past life|medicine
+2436	"I played this tune long ago in Lord Xue's house. In those days the drums in the house were beaten too sadly."
+2437	"Lord Xue was very good to me. That year Weibo was coming, and he couldn't sleep night after night, so I made the trip for him."
+2438	"Tian Chengsi kept three thousand guards and talked of moving his garrison to Luzhou. I only let him know that someone could take even what lay by his pillow."
+2439	Red Thread takes a little golden box from her sleeve: "It's only an empty box now. If you've really heard my story, tell me: that night, what was written on my brow?"
+2440	Red Thread is silent a long time: "In my past life I was a man who studied medicine, and with one wrong herb I took three lives. In this life I must repay it."
+2441	dragon-patterned dagger
+2442	Sha Long
+2443	A squire of about fifty, his face iron-grey, with thick brows and tiger eyes and a massive frame, sitting in his tiger-skin chair like an iron pagoda. He is master of Wohu Gully, lives by hunting, and befriends heroes from all over.
+2444	Sha Long rises and clasps his fists, his voice like a great bell: "You've come far; you're our guest! Wohu Gully has nothing fine, but there's game enough!"
+2445	Sha Long strokes the iron whip on the wall, lost in thought.
+2446	Sha Long calls loudly to the estate hands: "Roast two more river deer tonight!"
+2447	Wohu Gully
+2448	Iron-Faced Vajra|Vajra Palm
+2449	daughters|Fengxian|Qiukui|slingshot
+2450	~cave|footprints|game
+2451	"This gully is like a crouching tiger. I've hunted here for decades; there's not a beast in these hills I don't know."
+2452	"Jianghu friends call me the Iron-Faced Vajra, because this face of mine was born iron-grey. The Vajra Palm I worked out for myself wrestling beasts in these hills."
+2453	"My two daughters: Fengxian is steady, Qiukui hot-tempered, and both hit with the slingshot every time, better than plenty of men."
+2454	"Brother Zhi? The cleverest man under heaven; anything in his hands, he finds a way."
+2455	Sha Long slaps his thigh: "Don't get me started! The cave west of the gully, something comes out at night to steal the game I hang up, crying like a baby, and twice I've chased it and never caught it."
+2456	Sha Long laughs aloud: "Good! Wohu Gully has one more good fellow! Extra dishes tonight!"
+2457	Sha Long claps your shoulder, and you nearly lose your footing: "Too slight of frame. The Vajra Palm meets force with force; go up the hills and hunt a few years first."
+2458	Zhi Hua
+2459	Black Demon Fox
+2460	A lean, shrewd middle-aged man with a darkish face, eyes that dart about and a faint smile always at the corner of his mouth, as if nothing could be hidden from him.
+2461	Zhi Hua narrows his eyes, looks you over and grins: "Let me guess: here to become a disciple, or here to learn some sense?"

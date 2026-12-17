@@ -1,0 +1,219 @@
+2673	"My junior brother Shen Gongbao has always wanted to draw me into the Jie teaching. I wouldn't listen, so he works against me at every turn."
+2674	Primordial Heavenly Lord
+2675	Master of the Chan teaching, seated upright in a nine-dragon aloeswood carriage, auspicious clouds and three flowers above his head, clear light all about him; one look and your heart is stilled.
+2676	The Primordial Heavenly Lord lowers his eyes and says nothing.
+2677	Bells and chimes ring in the Jade Void Palace; the Primordial Heavenly Lord begins to teach.
+2678	the Way|Chan teaching
+2679	"Those who follow Heaven prosper; those who defy Heaven perish. One who cultivates the Way must understand Heaven's design."
+2680	Perfected Taiyi
+2681	Perfected Taiyi of the Golden Light Cave on Mount Qianyuan, one of the Twelve Golden Immortals of the Chan teaching, all good humour, a fly whisk in his hand. His disciple Nezha was reborn in a body made of lotus.
+2682	Perfected Taiyi flicks his whisk: "Excellent, excellent."
+2683	Perfected Taiyi looks at the lotus in the pool and laughs: "That boy Nezha, I wonder what trouble he's got into now."
+2684	Nezha
+2685	~lotus|lotus root|incarnation
+2686	Cosmos Ring|Sky-Stirring Sash|magic treasures
+2687	"Nezha stirred up the sea and killed the Dragon King's third son, then gave his bones back to his father and his flesh back to his mother. This poor Taoist made him a body of lotus flowers and roots, and so saved his life."
+2688	Perfected Taiyi sighs: "Making that body used up every lotus in the Golden Light Cave. But behind Commander Li's residence at Chentang Pass there's a fine lotus pond."
+2689	"The Cosmos Ring and the Sky-Stirring Sash are the guardian treasures of Mount Qianyuan, and I gave them to Nezha. A magic treasure is driven by True Qi; the better you know it, the greater its power."
+2690	Perfected Taiyi raises you up: "Good, good. From today you are a follower of the Chan teaching. Follow Heaven and accord with men, and don't be like that Shen Gongbao."
+2691	Perfected Taiyi shakes his head: "There's not a trace of the immortal about you. A mortal can't enter our Chan teaching."
+2692	Perfected Taiyi smiles: "Go and pay your respects to Senior Brother Antarctic first. Kunlun's rule: he has to nod."
+2693	old monkey
+2694	An old white-haired monkey squatting on a rock by the stream, eyes narrowed at the waterfall.
+2695	The old monkey chatters twice and points at the waterfall.
+2696	The monkeys crowd round the waterfall, and none dares jump in.
+2697	The old monkey claps and cries: "Who dares go in? Who dares go in?"
+2698	waterfall|water curtain|source
+2699	~great king|king
+2700	The old monkey chatters: "Whoever has the skill to go in, find the source and come out unhurt, we'll all bow to him as king!"
+2701	The old monkey looks at you, eyes lighting up: "You dare jump? Jump in and jump out again, and we'll make you our Great King!"
+2702	little monkey
+2703	A little monkey who jumped into the cave after you, turning somersaults on the stone stools.
+2704	The little monkey chatters and tugs you towards the mouth of the cave.
+2705	The little monkey turns a somersault on the stone bed.
+2706	jump out through the waterfall
+2707	You shut your eyes and spring out through the waterfall again, and not a hair on you is wet.
+2708	Long-Armed Ape
+2709	A long-armed ape whose arms reach past its knees, with a seasoned air, as if it has seen a great deal of the world.
+2710	The Long-Armed Ape bows: "Where does our guest come from?"
+2711	The Long-Armed Ape sighs: "Today we're not bound by the laws of human kings nor cowed by beasts, but when we're old and our blood grows weak, the King of Hell watches over us in the dark..."
+2712	King of Hell|life and death|long life
+2713	~immortals|immortal|where
+2714	immortals|immortal|where
+2715	The Long-Armed Ape says: "Among all living creatures, only three kinds are not ruled by the King of Hell: Buddhas, immortals and holy gods, who escape the wheel of rebirth, neither born nor dying, as long-lived as heaven, earth, mountains and rivers."
+2716	"They live in this mortal world, in ancient caves on immortal mountains. They say on the Western Continent there's a Mount Lingtai Fangcun, and an immortal lives on it. Go and seek him out."
+2717	A child of about seven, face white as powder, lips red as paint, a gold ring on his right wrist and a red silk sash round his belly, kicking the water by the river for fun.
+2718	Nezha tilts his head at you: "Who are you? Want a contest with me?"
+2719	Nezha stirs his red sash in the water, and the river churns and boils.
+2720	Nezha catches a crab, then lets it go again.
+2721	Sky-Stirring Sash|red sash
+2722	Dragon King|Ao Bing|third prince
+2723	Li Jing|father
+2724	"This is the Sky-Stirring Sash my master Perfected Taiyi gave me! Stir it in the water and even the Dragon Palace shakes."
+2725	Nezha snorts: "That yaksha came and cursed me, so I killed him with one throw of my ring; then the third prince came, so I beat him too, and pulled out his sinew to make Father a cord for his armour!"
+2726	Nezha pouts: "Father's always scolding me for making trouble."
+2727	Li Jing
+2728	Commander of Chentang Pass
+2729	Li Jing, commander of Chentang Pass, an imposing general, yet with worry on his brow, sighing every so often.
+2730	Li Jing sighs: "Another one come to complain? What's that boy done now?"
+2731	Li Jing looks at the Sky-Shaking Arrows in the hall and shakes his head.
+2732	Nezha|the boy
+2733	Sky-Shaking Arrows|Cosmos Bow
+2734	lotus pond|lotus
+2735	"That boy was three years and six months in the womb, and when he was born he was a ball of flesh; I split it with my sword and out jumped a child. He's been nothing but trouble since he was small. What am I to do!"
+2736	"These are the Cosmos Bow and the Sky-Shaking Arrows left by the Yellow Emperor, and no one has ever been able to draw the bow. Yet that boy Nezha picked them up and shot, and killed a disciple of Lady Shiji of Skull Mountain..."
+2737	"The lotus pond behind the residence was planted by my wife."
+2738	Cao Cao
+2739	King of Wei
+2740	Cao Cao, King of Wei, narrow-eyed and long-bearded, not tall, presiding over a banquet for his ministers; for all his talk and laughter, his eyes are sharp enough to make your skin crawl.
+2741	Cao Cao narrows his eyes: "Who is this?"
+2742	Cao Cao raises his cup and laughs aloud: "Sing over your wine; how long is a man's life!"
+2743	Cao Cao presses his head and frowns: "This headache's back again."
+2744	tangerines|tangerine
+2745	Zuo Ci|Taoist
+2746	~Liu Bei|A Dou|Changban Slope
+2747	~Red Cliffs|Zhou Yu|river camp|Eastern Wu
+2748	~talent|serve|join you
+2749	talent|serve|join you
+2750	"Tangerines sent as tribute from the south, and when they're peeled they're all empty shells. Strange business."
+2751	Cao Cao gives a cold laugh: "That Taoist blind in one eye and lame in one leg, with his hocus-pocus. I'll catch him sooner or later!"
+2752	Cao Cao narrows his eyes: "Liu Bei, that mat-weaver and sandal-seller, lost his son at Changban Slope. They say the child is somewhere near a dry well... Bring me Liu Bei's son and I'll reward you richly, and let you lead a company under my banner too."
+2753	Cao Cao strokes his long beard: "My eight hundred and thirty thousand are camped at Red Cliffs, the warships chained together with iron rings, steady as dry land. Only I hear someone of Wu is up on Nanping Mountain praying for wind or some such... If you'll hold my river camp for me and stop the Wu army, I guarantee your fortune."
+2754	Cao Cao roars with laughter: "The only heroes under heaven are you, my lord, and I... I've always promoted talent alone, whatever a man's birth. Anyone with skill, I want."
+2755	says coolly: "Win me some merit first, then come and lead troops."
+2756	Cao Cao assigns you a squadron of Tiger and Leopard Cavalry.
+2757	Zuo Ci
+2758	Master Black Horn
+2759	A Taoist blind in one eye and lame in one leg, wearing a white rattan cap and a loose green robe, hobbling about among the banquet tables where no one can stop him.
+2760	Zuo Ci blinks his good eye: "Hee hee, someone else come to watch the fun."
+2761	Zuo Ci tosses his wine cup into the air; the cup turns into a white dove, circles the hall's beams, then turns back into a cup and drops into his hand.
+2762	Taoist name|Black Horn|who are you
+2763	~heavenly book|Dunjia|Heavenly Book of Dunjia
+2764	heavenly book|Dunjia|Heavenly Book of Dunjia
+2765	~tangerines|tangerine|empty shells
+2766	"This poor Taoist is Zuo Ci, courtesy name Yuanfang, Taoist name Master Black Horn, of Lujiang."
+2767	Zuo Ci lowers his voice: "This poor Taoist studied the Way for thirty years in the Emei mountains, when suddenly I heard a voice in the stone cliff calling my name, and when I looked, there was nothing. So it went for days, until a thunderbolt split the cliff and I found three volumes of a heavenly book, called the Heavenly Book of Dunjia: the first volume the Heavenly Escape, the second the Earthly Escape, the third the Human Escape."
+2768	Zuo Ci giggles: "That load of tangerines, this poor Taoist carried a stretch of the road for the porter. Cao Cao peels them and finds empty shells; this poor Taoist peels them and finds fruit. Want to try?"
+2769	porter
+2770	A porter resting his load, his baskets full of big golden tangerines.
+2771	The porter wipes his sweat: "Carried these tangerines all the way, and strange thing, a lame Taoist carried them a stretch for me and after that they weighed nothing at all."
+2772	The porter rubs his shoulders.
+2773	"They're tribute for the King of Wei. If you want some, sir, I don't mind selling you a few."
+2774	Jie Taoist boy
+2775	A Taoist boy with loose hair and two little deer antlers on his head; he is a mountain deer that has cultivated into a spirit. The Jie teaching turns no one away; even birds and beasts may cultivate the Way.
+2776	The Jie Taoist boy blinks: "Going to Golden Turtle Isle? I'll take you over on a cloud."
+2777	The Jie Taoist boy watches the sea, waiting for fellow disciples coming and going.
+2778	Jie teaching|Golden Turtle Isle
+2779	"On Golden Turtle Isle is the Green Wanderer Palace, where our Master of Heavenly Teaching preaches. The Jie teaching turns no one away; man or beast, anyone may come."
+2780	ride the cloud across the sea
+2781	The Jie Taoist boy takes your hand; a white cloud rises under your feet, drifts lightly across the Eastern Sea, and sets you down on the beach of Golden Turtle Isle.
+2782	Golden Turtle Boy
+2783	A boy with a turtle shell on his back, keeping watch on the island's shore.
+2784	The Golden Turtle Boy says slowly: "Want... to go back to the mainland?"
+2785	The Golden Turtle Boy pulls in his neck and dozes.
+2786	back to the shore
+2787	The Golden Turtle Boy carries you on his back across the Eastern Sea; slow, but steady, he sets you down again below Turtle-Watching Cliff.
+2788	Master of Heavenly Teaching
+2789	Master of the Jie teaching, seated on his cloud couch in the Green Wanderer Palace, his gaze like lightning. In the palace hang four treasured swords, Immortal-Slaying, Immortal-Killing, Immortal-Trapping and Immortal-Ending, heavy with killing air.
+2790	The Master of Heavenly Teaching raises his eyes slightly: "Here to hear the teaching? Sit."
+2791	The Master of Heavenly Teaching preaches the Way, and ten thousand immortals in the palace listen in silence; even the furred and horned are rapt.
+2792	Jie teaching|turning no one away
+2793	Immortal-Slaying Sword|Immortal-Slaying Array
+2794	"All things in heaven and earth may cultivate the Way. Why divide man from beast, or deep roots from shallow?"
+2795	"These four swords form the Immortal-Slaying Array, which none but four sages can break."
+2796	Taoist Duobao
+2797	Eldest disciple of the Jie teaching, covered in treasures, even his sleeves bulging with them, all mild good humour when he smiles, yet his eyes glitter sharply.
+2798	The Taoist Duobao chuckles: "Greetings, fellow Taoist."
+2799	The Taoist Duobao toys with a magic treasure, unable to put it down.
+2800	become a disciple|enter the school
+2801	magic treasures|treasures
+2802	The Taoist Duobao says: "The Jie teaching turns no one away. First go to the Green Wanderer Palace and hear our master preach once; if you can take it in, I'll accept you."
+2803	"A magic treasure must be refined with True Qi, and grows more potent the more it's used. The treasures I have here, come and ask for when you've the skill."
+2804	The Taoist Duobao is delighted: "Good! From now on you are a follower of the Jie teaching."
+2805	The Taoist Duobao shakes his head and smiles: "The Jie teaching turns no one away, but you haven't even any True Qi; how am I to teach you?"
+2806	The Taoist Duobao says: "First go to the Green Wanderer Palace and hear our master preach."
+2807	Zhao Gongming
+2808	A dark-faced, heavily bearded Taoist in an iron crown with a steel whip in his hand, a black tiger lying beside him. He is a free immortal of the Jie teaching from the Luofu Cave on Mount Emei.
+2809	Zhao Gongming pats the black tiger's head: "Don't be afraid; he doesn't bite."
+2810	Zhao Gongming toys with a bright pearl whose light fills the cave.
+2811	black tiger|mount
+2812	Sea-Calming Pearls|pearls
+2813	"This black tiger has been with me over a thousand years. His saddle's worn through lately, and I want a good tiger skin to make a new one."
+2814	"These are the Sea-Calming Pearls, twenty-four in all; raise them and they flash in every colour and leave a man dizzy and dazed."
+2815	Guan Yu
+2816	Lord of the Beautiful Beard
+2817	A great general nine feet tall with a beard two feet long, his face the colour of a ripe jujube, lips as if painted, phoenix eyes and silkworm brows, of noble bearing and awesome presence, reading the Spring and Autumn Annals by lamplight.
+2818	Guan Yu sets down the Spring and Autumn Annals, strokes his long beard and nods slightly.
+2819	Guan Yu strokes his long beard and reads the Spring and Autumn Annals, half a day at a stretch.
+2820	Spring and Autumn Annals|reading
+2821	Liu Bei|Zhang Fei|Peach Garden
+2822	~Hua Xiong|warm wine|slaying Hua Xiong
+2823	"The Spring and Autumn Annals carry praise and blame and tell good from evil. A general who doesn't read them doesn't know what loyalty and righteousness are."
+2824	"My elder brother, my younger brother and I swore brotherhood in the Peach Garden: though not born on the same day, we would die on the same day."
+2825	Guan Yu laughs: "That Hua Xiong had cut down several of the allied generals, and the lords went pale. I took up my blade and left the tent; Cao Mengde poured me a cup of hot wine, and I told him set it down, I'll be back. When I returned to the tent with Hua Xiong's head, the wine was still warm."
+2826	Green Dragon Crescent Blade
+2827	Hua Xiong
+2828	Commandant of Valiant Cavalry
+2829	A fierce general of Xiliang, nine feet tall, with a tiger's body and a wolf's waist, a panther's head and an ape's arms, swaggering on the pass with a great blade in his hand.
+2830	Hua Xiong roars with laughter: "These eastern lords are all nobodies! Who dares fight me?"
+2831	Hua Xiong paces the pass with his great blade, cursing without end.
+2832	allied army|the lords
+2833	"Those rats! I've already cut down several of their great generals; who else dares come out?"
+2834	great blade
+2835	Zhao Yun
+2836	Zhao Zilong of Changshan
+2837	A young general in a white robe, eight feet tall, with thick brows and big eyes, a broad face and full chin, covered in blood until his white robe has turned red, yet still perfectly composed.
+2838	Zhao Yun reins in his horse and looks all round: "The lady and the young lord, have you seen them?"
+2839	Zhao Yun wheels his horse and looks back into the routed armies.
+2840	the lady|Lady Mi|Lady Gan
+2841	~A Dou|young master|young lord|the prince
+2842	Changshan|Zilong
+2843	Zhao Yun grits his teeth: "I lost the lady in the rout; ten thousand deaths could not atone for it. Fleeing folk say a woman carrying a child went towards that burnt-out farmstead."
+2844	Zhao Yun's eyes light up: "You know where the young lord is?"
+2845	"I am of Zhending in Changshan."
+2846	Ends-of-the-Earth Spear
+2847	Zhang Fei
+2848	Zhang Yide of Yan
+2849	A dark-faced general with a panther's head and ringed eyes, a swallow's chin and tiger's whiskers, a voice like thunder and the force of a galloping horse, standing on the bridge with his eighteen-foot snake spear levelled.
+2850	Zhang Fei glares with his ringed eyes: "Whose side are you on?"
+2851	Zhang Fei looks at the woods to the east and laughs coldly: "Have the cavalry ride back and forth in the woods and raise the dust, and Cao's men will think there's an ambush!"
+2852	Cao Cao|Cao's troops
+2853	~A Dou|Zilong|Zhao Yun
+2854	A Dou|Zilong|Zhao Yun
+2855	"With me standing on this bridge, let's see who dares cross!"
+2856	Zhang Fei says urgently: "Zilong's not back yet? Elder Brother's frantic!"
+2857	Cao soldier
+2858	A foot soldier of Cao's army, long spear in hand, cutting down fleeing townsfolk.
+2859	"Halt! Where d'you think you're going!"
+2860	The Cao soldier shouts as he rummages through the burnt-out farmstead.
+2861	Perfected Luo
+2862	An old Perfected Man with crane-white hair and a child's face, sitting upright on his cloud couch, eyes half closed, yet seeming to see everything. He is Gongsun Sheng's master, his Way profound.
+2863	Perfected Luo opens his eyes slightly: "Guest from afar, what brings you here?"
+2864	Perfected Luo sits in meditation, eyes closed, unmoving.
+2865	The Taoist boy whispers: "Master knows past and future; whatever is in your heart, he knows."
+2866	Gongsun Sheng|Yiqing
+2867	~cultivation|Taoist arts|seeking the Way|long life
+2868	Five Thunders|True Way of the Five Thunders and the Heart of Heaven
+2869	"Yiqing is this poor Taoist's disciple. His worldly ties are not yet cut, so this poor Taoist let him go down the mountain."
+2870	Perfected Luo smiles faintly: "That big dark fellow came at night with two axes to split this poor Taoist, and all he split was two gourds. This poor Taoist had the yellow-turbaned guardians carry him to the Jizhou prefecture to suffer a little, just to grind down his temper."
+2871	Perfected Luo opens his eyes and looks at you a long time: "To cultivate the Way, first cultivate the heart. If the heart is not settled, whatever you learn is in vain."
+2872	"The True Way of the Five Thunders and the Heart of Heaven cannot be learnt by one who does not cultivate the Way."
+2873	boy
+2874	A bright-eyed little boy standing before the wicker gate, regarding visitors with great seriousness.
+2875	The boy bows: "Whom are you looking for, sir?"
+2876	The boy sweeps the fallen leaves before the wicker gate with his broom.
+2877	~master|Kongming|Sleeping Dragon|Zhuge
+2878	The boy says: "The master went out early this morning." Asked where, "He comes and goes; I don't know where he's gone." Asked when he'll be back, "That's never certain either; maybe three or five days, maybe ten or more."
+2879	Zhuge Liang
+2880	Sleeping Dragon
+2881	A gentleman eight feet tall, his face like jade, wearing a silk kerchief and a crane-feather cloak and waving a feather fan, with an air as light as an immortal's.
+2882	Zhuge Liang waves his feather fan gently and smiles faintly.
+2883	Zhuge Liang gazes out of the window and recites softly: "Who wakes first from the great dream? I have always known myself."
+2884	Zhuge Liang spreads a map on the table and points about it with his feather fan.
+2885	the realm|the Longzhong Plan
+2886	Eight Formations|formations
+2887	Zhuge Liang smiles and doesn't answer: "A man of the hills and fields doesn't concern himself with the realm."
+2888	"The Eight Formations are eight gates: Rest, Life, Harm, Block, View, Death, Fright and Open. Take the right gate, and ten thousand men cannot hold you."
+2889	Hua Tuo
+2890	the Divine Physician
+2891	An old physician with a child's face and crane-white hair, a medicine bag on his back and an air of one apart from the world. They say he can scrape poison from the bone and open the belly to cure disease, and he devised the Five Animal Frolics to strengthen the body.

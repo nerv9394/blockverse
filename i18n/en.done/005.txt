@@ -1,0 +1,185 @@
+1275	Taking Bajie at Cloud Ladder Cave
+1276	Squire Gao says: "The creature has fled back to Cloud Ladder Cave on Fuling Mountain, and I fear he'll come again. Reverend sir, why not go and take him for good!"
+1277	Squire Gao says: "The creature knelt before you calling you master, and keeps saying he'll go to the Western Heaven for the scriptures... Amitabha, this old man can rest easy now."
+1278	Go to Cloud Ladder Cave on Fuling Mountain and subdue the demon (talking beats fighting: he is waiting for someone)
+1279	When the creature hears you speak of the pilgrim seeking scriptures, he drops to his knees and flings his rake aside: "The Bodhisattva told me to wait here for the pilgrim, and it's you!" He kowtows: "Old Pig vows from now on to keep the fast and eat no meat, and never eat a man again."
+1280	scriptures
+1281	First Try for the Plantain Fan
+1282	The local earth god says: "Why not first go to Plantain Cave on Emerald Cloud Mountain and ask the Iron Fan Immortal for a loan? If you get it, fan once at the foot of the mountain."
+1283	The earth god looks at your scorched eyebrows and stamps again and again: "You've been tricked! That was a false fan! Her real fan she always keeps in her mouth. Unless... you turn into something and get into her belly, she'll never give up the real one."
+1284	plantain fan|Princess Iron Fan|Rakshasi
+1285	Borrow the plantain fan from Princess Iron Fan and fan once at the foot of the Flaming Mountains
+1286	You raise the fan and give the Flaming Mountains a mighty sweep; far from going out, the fire on the mountain roars up more than ten feet higher! The flames singe your very eyebrows, and you run with your hands over your head.
+1287	fan
+1288	Second Try for the Plantain Fan
+1289	The earth god says: "That Rakshasi loves her tea. If you have the knack of transformation, sir, turn into a little bug, and when she drinks her tea... heh heh."
+1290	The earth god takes the fan and looks it over, delighted: "This is the real one!"
+1291	Turn into a little bug and get into the Rakshasi's tea
+1292	With a shake you turn into a tiny gnat and, as the maid passes the tea, fly under the froth. The Rakshasi drinks it down in one gulp, and inside her belly you punch and kick until she rolls on the floor in pain: "Sun... spare me, hero! The fan's yours, the fan's yours!" She opens her mouth and spits out a little fan the size of an apricot leaf.
+1293	tea
+1294	Third Try for the Plantain Fan
+1295	The earth god says: "The fan is real now, but it's this small; how can you fan with it? They say the Bull Demon King knows the words that make it grow... Go to Cloud-Touching Cave and worm it out of him, then say the words at the foot of the mountain and fan the fire."
+1296	The earth god bows deeply to you: "The people of these parts can farm and live their lives from now on!"
+1297	Learn the words that make the plantain fan grow, then say them at the foot of the Flaming Mountains and fan the fire
+1298	You twist the seventh red thread on the handle and say the words, and at once the fan grows twelve feet long. You fan the Flaming Mountains forty-nine times: the first fan puts out the fire, the second raises a wind, the third brings rain, the rain pours down, and the fire of the Flaming Mountains is rooted out for good.
+1299	xi xu he xi xi chui hu
+1300	xu he xi xi chui hu
+1301	Ill-Gotten Goods
+1302	Xiaoqian pushes the gold in front of you; the candlelight flickers.
+1303	Xiaoqian stares at you blankly, then suddenly falls to her knees: "I have seen many men, but none with a heart as upright as yours. You are truly a sage; I dare not deceive you..." Weeping, she tells her story: the old hag forced her to harm people, and the gold is a rakshasa's bone that, if kept, can cut out a man's heart and liver. "I beg you to take my rotting bones and bury them in a peaceful place. It would be like giving me life again."
+1304	gold|gold ingot|ingot
+1305	That ingot of gold: take it or not?
+1306	You pick up the gold and throw it out of the door: "Ill-gotten goods, they'd soil my purse!" Ashamed, Xiaoqian picks the gold up, muttering to herself: "This man must be made of iron and stone."
+1307	I don't want it
+1308	ill-gotten
+1309	refuse
+1310	take it
+1311	Taking the Gold
+1312	Xiaoqian's hand is trembling: "Take it... just take it and it'll be all right."
+1313	You tuck the gold into your robe; it is heavy. Xiaoqian looks at you, tears in her eyes, turns, and is gone. In the middle of the night you feel an icy chill in your chest, as if an awl were boring in; you wake with a start, and the ingot has turned into a piece of white bone! Luckily you woke in time, and come off with only a cold sweat.
+1314	You take the gold.
+1315	take it
+1316	I want it
+1317	thank you
+1318	Burying Xiaoqian
+1319	Xiaoqian says: "My rotting bones are buried beneath the white poplar behind the temple, the one with a crow's nest in it. I beg you, dig them up and bury them properly somewhere else."
+1320	In the moonlight Xiaoqian bows gracefully to you: "Your great kindness I could never repay, though I were ground to dust. Now I may be reborn, and never again be the old hag's slave." From the west wing, Yan Chixia nods from afar.
+1321	Find Xiaoqian's bones beneath the white poplar behind the temple, and bury them properly
+1322	On sunny ground in the waste you dig a new pit, wrap Xiaoqian's bones in a new mat and bury them squarely, heap up a small grave, and pray: "In pity for your lonely soul I bury you near my humble lodging, where you may hear my songs and sighs, and no fierce ghost will bully you."
+1323	bury
+1324	inter
+1325	Peeping Through the Window
+1326	The Taoist says: "At night, go under the window of Wang's study and see what thing is inside. On no account make a sound."
+1327	When you have told him, the Taoist nods: "An evil ghost, just as I thought. This ghost harms people; it must be got rid of."
+1328	evil air|demon air|Scholar Wang
+1329	At night, go to the study window and peep inside
+1330	You peep through a crack in the window: there is no beauty in the room, only a fierce ghost with a green face and teeth jagged as a saw, spreading a human skin on the couch and painting it stroke by stroke with a coloured brush. Done, it throws down the brush, lifts the skin, shakes it out like a garment and throws it over itself, and is a peerless beauty once more! You nearly cry out in fright.
+1331	peep
+1332	peek
+1333	look
+1334	Destroying the Painted Skin Ghost
+1335	The Taoist hands you a peachwood sword: "That ghost wears a human skin and looks pitiful; don't you go soft. Knock its skin off and bring it to me."
+1336	The Taoist rolls up the human skin like a scroll and puts it in his bag: "This skin won't harm anyone again." He gives you the peachwood sword.
+1337	Three Blows on the White Bone Demon
+1338	The earth god says: "If you have the nerve, go up the ridge and strike that corpse fiend three times. And whatever you do, don't be fooled by how she looks!"
+1339	The earth god runs out of his shrine and looks at the heap of powdered skeleton on the ridge, a line of words on its spine that reads "Lady White Bone", and bows again and again in delight: "From now on, no one need fear crossing the ridge!"
+1340	demon|white bone|corpse fiend|lunch pail
+1341	The Eight Immortals Cross the Sea
+1342	Lü Dongbin laughs: "When the Eight Immortals cross the sea, each shows his own powers! No boats allowed. Find your own way across the Eastern Sea to the island of Penglai."
+1343	Lü Dongbin claps and laughs aloud: "Good! No boat, no help, across the Eastern Sea by yourself; that's what I call showing your own powers!" Iron-Crutch Li tosses you a little gourd.
+1344	Penglai Isle
+1345	The Ten Trials
+1346	Zhongli Quan points to the cushion in the pavilion: "Sit. No talking, no leaving."
+1347	Zhongli Quan puts away his fan and nods gravely: "No greed in your heart, no worldly ties on your body. You're the stuff to cultivate the Way." He slaps the crown of your head, and you feel a clear breath pass through every limb and bone.
+1348	ten trials|deliverance|becoming immortal|cultivation
+1349	Sit still in the Penglai Pavilion, without a trace of greed in your heart
+1350	You sit in the pavilion a long time. The sea wind blows, and it is as if someone whispers in your ear: "There's gold buried under the ground; go and dig." Another says: "Trouble at home; go back quickly." Nothing moves you, and you say not a word.
+1351	Cutting Firewood
+1352	The old Taoist hands you an axe: "First go and cut ten loads of firewood."
+1353	The old Taoist looks at the calluses on your hands: "Hm, you can take hardship, it seems."
+1354	The Paper Moon
+1355	The old Taoist says: "Guests are coming to drink tonight. You'll wait on us in the temple tonight, and hold your tongue."
+1356	The old Taoist says coolly: "You saw? That's only a small trick."
+1357	At night, wait quietly in the temple on the master and his guests as they drink
+1358	Two guests come and drink with the master. It grows dark; the master cuts paper into a mirror and sticks it on the wall, and in a moment a bright moon lights the room, clear enough to show a hair. A guest gives a pot of wine to the disciples, and they pour in turn, yet the pot never runs dry. Another guest throws a chopstick into the moon, and a beauty steps out of the moonlight and dances lightly... After a while the three move their seats into the Moon Palace; the moonlight dims, the disciples light candles, and there is the master sitting alone, the leftovers still on the table, and the moon on the wall only a round of paper.
+1359	Walking Through Walls
+1360	The old Taoist says: "If you want to learn to pass through walls, I'll give you the words. The back court is walled on all four sides; try it here in the temple against that wall. Remember: keep yourself pure, or it won't work."
+1361	The old Taoist strokes his beard: "Got through? Good. Once you go down the mountain, don't show off before people, or else..." He doesn't finish, and gives you a Taoist robe.
+1362	Follow the master's words: lower your head and charge into the wall without hesitating (your heart must be clean)
+1363	You lower your head and charge at the wall... you hit nothing; you look back, and you are already in the back court!
+1364	bow+in
+1365	head down+in
+1366	head down+charge
+1367	The Abortion Spring
+1368	The post-station master says: "Go to the Gathering Immortals Hermitage on Jieyang Mountain and get a bowl of water from the Abortion Spring from the True Immortal As-You-Wish. If he won't give it, you'll just have to fight."
+1369	The post-station master looks at the bowl of spring water and smiles: "Drink it quickly; drink and you'll be well."
+1370	belly|pregnant|bellyache|abortion
+1371	Marrying In as King
+1372	The Queen gazes at you shyly, waiting for your word.
+1373	The court ladies cheer as one, and the Queen herself sets a tray of gold, silver and jewels before you: "From now on you are King of Western Liang!"... Only at night, looking at the western sky, you always feel something is missing.
+1374	marriage|choosing a husband|wedding|becoming king
+1375	Accept the Queen's hand and stay in the Women's Kingdom as king
+1376	You nod your agreement. The Queen beams with joy and orders a great banquet.
+1377	I'm willing
+1378	agree
+1379	yes
+1380	Declining the Marriage and Going West
+1381	The Queen gazes at you, eyes wet, waiting for your word.
+1382	The Queen stamps her royal seal on the travel papers and hands them to you herself, then sees you out of the city. Far down the road you look back and can still see her standing on the gate tower.
+1383	Decline the Queen's hand and go on westward
+1384	You bow deeply to the Queen: "Your Majesty's kindness I take to heart. But I still have a road to walk." The Queen stands stunned a long while, and at last nods.
+1385	go west
+1386	take my leave
+1387	decline
+1388	Lending an Umbrella on the Broken Bridge
+1389	Xu Xuan sighs: "It was raining just like this that day... If you meet anyone sheltering from the rain on the Broken Bridge, sir, lend them your umbrella."
+1390	When you've told him, Xu Xuan says in a daze: "Just the same... just the same."
+1391	Lady White|lady|lend an umbrella
+1392	When it rains, take an umbrella to the Broken Bridge
+1393	In the drizzle two women stand by the Broken Bridge, sheltering, one in white and one in green, their clothes soaked. You hold out the umbrella: "Take this, the two of you." The lady in white looks back and smiles, and with that smile it is as if all the mist and rain on the lake had lit up. When you come to yourself, the bridge is empty.
+1394	umbrella
+1395	Taking the Demon with the Alms Bowl
+1396	Fahai gives you an alms bowl: "Go to the Bao'an Pharmacy, catch her off guard, clap the bowl down over her head and press hard. Whatever you do, don't let go."
+1397	Fahai takes the bowl; inside lies a white snake seven or eight inches long, its head still raised towards Xu Xuan. He buries the bowl by the lake and raises a seven-storey pagoda over it, named Leifeng Pagoda: "When West Lake runs dry and the rivers no longer rise, when Leifeng Pagoda falls, the white snake shall come forth."
+1398	demon|Lady White|Xu Xuan|take the demon
+1399	Take the alms bowl to the Bao'an Pharmacy and trap Lady White under it
+1400	You clap the bowl down over Lady White's head and press with all your strength. The lady slowly shrinks, down to seven or eight inches, and turns into a white snake coiled in the bowl. From inside it she looks at Xu Xuan, and tears fall one by one.
+1401	trap
+1402	Letting Her Go
+1403	Qingqing tugs at your sleeve: "Please, get there before that old monk!"
+1404	That night a great wind rises on the lake, and two lights, one white and one green, fly off towards its heart. A few days later you find a bundle at your door with two lingzhi in it and a note: "For saving our lives, we will never forget you."
+1405	Fahai|monk|save|run
+1406	Before Fahai strikes, tell Lady White to flee
+1407	You lean to Lady White's ear and whisper: "Fahai is coming to take you. Go, quickly!" Lady White's face changes; she gives Xu Xuan one long look, then takes Qingqing out by the back door.
+1408	go quickly
+1409	run
+1410	Fahai
+1411	Burning the Ledger
+1412	Ma Qiang pushes a pot of wine towards you: "That black ledger is hidden under the bed in the study. Bring it to me and I'll burn it myself."
+1413	Ma Qiang tosses the ledger into the brazier and watches it burn to ash, roaring with laughter: "Good brother! From now on you're one of Bawang Manor's own!" He rewards you with a bundle of silver.
+1414	join you|sign up|work for you|serve
+1415	Robbing the Escort
+1416	Ma Qiang says: "The escort guard on Yamen Street in Qingping County. Keep it clean."
+1417	Ma Qiang weighs the escort silver you've brought back and gives you half: "Smart work! Next time there's business, I'll come to you."
+1418	rob the escort|get rich|business
+1419	Handing Over A Dou
+1420	Cao Cao says: "Go to Changban Slope and bring me Liu Bei's son."
+1421	Cao Cao holds A Dou and laughs aloud: "Liu Bei, oh Liu Bei, your son is in my hands!" He rewards you with a thousand in gold, and lets you lead troops under his banner.
+1422	Liu Bei|A Dou|Changban Slope
+1423	Holding the Camp at Red Cliffs
+1424	Cao Cao gives you the command banner: "I'm leaving my river camp to you. Go to mid-river at Red Cliffs and stop the Wu fire ships, three waves of them!"
+1425	Cao Cao is overjoyed: "The Wu fire ships have all been turned back! The south will be mine sooner or later!" He gives you a fine sabre and a chest of gold.
+1426	Red Cliffs|Zhou Yu|river camp|Eastern Wu
+1427	Lead troops to mid-river at Red Cliffs, hold Cao's river camp and stop three waves of Wu fire ships
+1428	Your archers drive back the third wave of fire ships too; they burn themselves out in a blaze mid-river, and the Wu forces have to fall back to the south bank.
+1429	Breaking the Copper Net Array
+1430	Zhan Zhao says: "The Copper Net Array works entirely by its triggers. If you understand mechanisms, study the triggers carefully at the array, then storm up the Tower That Pierces the Clouds. Whatever you do, don't charge in blind like Fifth Brother did."
+1431	Hearing you made it up the Tower That Pierces the Clouds, Zhan Zhao is astonished and delighted: "What skill! And the pact?"
+1432	Tower That Pierces the Clouds|pact|Prince of Xiangyang
+1433	Find how to break the Copper Net Array and get up the Tower That Pierces the Clouds (you'll need that trade's skill)
+1434	You crouch and study the triggers on the ground: which bricks are live, which beams are strung with wires, you fix each in your mind. Treading only on dead bricks, you cross the array step by step, and the copper net overhead never falls. Before the tower you spring up and land on the Tower That Pierces the Clouds.
+1435	trigger
+1436	break the array
+1437	break
+1438	Stealing the Pact
+1439	Zhan Zhao says: "The pact is in the brocade casket at the top of the tower. Get it and give it to me, and the Prince of Xiangyang's treason will have its iron proof."
+1440	Zhan Zhao holds the pact, his eyes reddening: "Fifth Brother, someone has avenged you." He puts the pact away and bows deeply to you.
+1441	Getting Rid of the Brocade Rat
+1442	The Prince of Xiangyang says: "The Brocade Rat, Bai Yutang, is on Hollow Island. Get rid of him, and this prince guarantees your fortune."
+1443	The Prince of Xiangyang laughs aloud: "Good! Kaifeng has lost an arm! From now on you are this prince's honoured guest." He rewards you with a tray of gold, and Deng Che nods to you too.
+1444	enlist|join you|serve|recruit
+1445	Guarding the Fan
+1446	The Bull Demon King says: "Hurry to Plantain Cave and tell my wife: that monkey can change shape; be careful when she drinks her tea!"
+1447	The Bull Demon King laughs aloud: "Good! That monkey won't get the better of us this time! Come, I'll teach you a few moves of the Mighty Bull Demon Fist!"
+1448	guarding the fan|that monkey|Sun Wukong
+1449	Hurry to Plantain Cave and warn the Rakshasi against the monkey's transformations
+1450	You tell the Rakshasi: "The King says be careful; that monkey can turn into a little bug and get into your tea!" Startled, the Rakshasi dashes her teacup to the floor: "That was close!" From then on she stirs her tea three times with a silver needle before she drinks.
+1451	be careful
+1452	monkey
+1453	Breaking the Immortal-Slaying Array
+1454	Guangchengzi says: "Go to the Bagua Terrace, take down the Immortal Wuyun, and bring back the Immortal-Slaying Sword. This battle decides the fortunes of both teachings."
+1455	Guangchengzi takes the Immortal-Slaying Sword, looks it over and hands it back: "This sword is fierce. Keep it well and don't use it lightly." Auspicious clouds swell before the reed shelter, and the immortals of Chan all cry their approval.
+1456	Immortal-Slaying Array|break the array|four swords
+1457	Holding the Immortal-Slaying Array
+1458	The Immortal Wuyun says: "Go to the reed shelter and strike down Guangchengzi! His Heaven-Overturning Seal will be yours."
+1459	The Immortal Wuyun laughs aloud: "Without Guangchengzi, let's see how Chan breaks the array!" In the Jie camp ten thousand immortals roar as one.

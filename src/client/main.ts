@@ -199,7 +199,6 @@ function showView(v: View | boolean): void {
   const live = v === "here" && liveMode();
   logEl.hidden = !(v === "hist" || (v === "here" && !live));
   liveEl.hidden = !live;
-  $("allBtn").hidden = true;
   chatEl.hidden = v !== "chat";
   sceneEl.hidden = v !== "here" || !sceneEl.childElementCount;
   $("tabLog").setAttribute("aria-selected", String(v === "here"));
@@ -2706,7 +2705,6 @@ $("clearBtn").onclick = clearLog;
 $("tabLog").onclick = () => showView("here");
 $("tabHist").onclick = () => showView("hist");
 $("tabChat").onclick = () => showView("chat");
-$("allBtn").onclick = () => showView("hist");
 $("status").onclick = () => run("hp");
 $("aiBtn").onclick = () => { void toggleAi(); };
 document.querySelectorAll<HTMLElement>("[data-close]").forEach((b) => (b.onclick = closeSheet));

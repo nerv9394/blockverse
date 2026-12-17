@@ -1,0 +1,30 @@
+5617	返回
+5618	‹ 返回
+5619	去
+5620	武功
+5621	背包
+5622	任務
+5623	更多
+5624	狀態
+5625	氣血
+5626	建造…
+5627	說明
+5628	兵馬
+5629	⌨ 收起打字
+5630	⌨ 打字
+5631	加入房間
+5632	開房間
+5633	用手機開房
+5634	填上朋友給你的房號和密碼。
+5635	自己定一個密碼，朋友要用它才進得來。
+5636	加入
+5637	開房
+5638	房號是 6 個英文字母或數字。
+5639	敷{0}
+5640	);\n  const food = m.qi.cur < m.qi.eff * 0.6 ? have.find((it) => it!.food!.qi && !it!.food!.heal) : undefined;\n  return food ? cmd(tr("吃{0}", food.name), 
+5641	) : undefined;\n}\n\n\nfunction homeTown(): string | undefined {\n  const sp = game.world.places.spawnSpot();\n  return sp ? game.world.placeAt(sp.x, sp.y)?.place : undefined;\n}\nfunction mainChips(): Chip[] {\n  const p = game?.players.get(ME);\n  if (!p?.character) return [];\n  const m = p.martial!;\n\n  const now: Chip[] = [];\n  if (m.fight) {\n    if (m.fight.kill) {\n\n      const exits = describeRoom(game.world, p.x, p.y, undefined).exits;\n      if (exits.length) now.push({ label: tr("逃走"), cls: "fight", onTap: () => run(exits[0]) });\n    } else now.push({ label: tr("停手"), cls: "fight", onTap: () => run("halt") });\n    if (m.neili >= 20) now.push({ label: tr("運氣"), cls: "fight", onTap: () => run("exert") });\n    for (const pf of performsOf(m)) {\n      if ((m.skills[pf.skill]?.lv ?? 0) >= pf.p.minLevel) now.push({ label: pf.p.name, cls: "fight", onTap: () => run(
+5642	) });\n    }\n  }\n  if (m.busy) now.push({ label: tr("停止"), cls: "fight", onTap: () => run("halt") });\n  if (m.journey) now.push({ label: m.journey.how === "jiao" ? tr("下轎") : tr("下馬"), cls: "fight", onTap: () => run("halt") });\n  if (m.ally) { const an = C.npcs.get(m.ally.npc); if (an) now.push({ label: tr("請{0}回去", an.name), onTap: () => run("unhire") }); }\n  if (m.battle) now.push({ label: tr("撤兵"), cls: "fight", onTap: () => run("retreat") });\n  else if (m.army?.men) {\n    const war = actives(m.quests).map((x) => ({ x, q: C.quests.get(x.id) })).find(({ x, q }) => !!q && "siege" in q.goal && !x.progress && q.goal.siege.room === game.world.placeAt(p.x, p.y)?.room);\n    if (war?.q && "siege" in war.q.goal) now.push({ label: war.q.goal.siege.hold ? tr("守城") : tr("攻城"), cls: "fight", onTap: () => run("siege") });\n  }\n\n\n  if (m.fight) { const foe = game.npcsAt(p.x, p.y).find((n) => n.s.id === m.fight?.target); if (foe) now.push({ label: foe.def.name, cls: "person", onTap: () => npcChips(foe.def) }); }\n  if (!actives(m.quests).length && nextGuide()) now.push(cmd(tr("指引"), "guide"));\n  const lead = !m.fight ? guideTarget() : undefined;\n  if (lead && (lead.x !== p.x || lead.y !== p.y)) now.push({ label: tr("帶路→{0}", lead.name), cls: "primary", onTap: leadWay });\n\n\n  else if (lead && !m.fight) {\n    const who = game.npcsAt(p.x, p.y).find((n) => n.def.name === lead.name);\n    if (who) now.push({ label: tr("{0}…", who.def.name), cls: "primary", onTap: () => { menuTitle = who.def.name; npcChips(who.def); } });\n  }\n  if (Object.keys(game.ground.get(
+5643	) ?? {}).length) now.push(cmd(tr("全部撿起"), "get all"));\n  const eat = !m.fight ? quickEat(p, m) : undefined;\n  if (eat) now.push(eat);\n\n  if (!m.fight && !m.busy) {\n    const forceLv = m.skills[m.enabled.force ?? ""]?.lv ?? m.skills.force?.lv ?? 0;\n    if (forceLv > 0 && m.qi.cur > 30) now.push(cmd(tr("打坐"), 
+5644	));\n    if (forceLv > 0 && m.jing.cur > 30) now.push(cmd(tr("吐納"), 
+5645	));\n    const at = game.world.placeAt(p.x, p.y);\n    if (!game.world.isTown(p.x, p.y) || (at?.place && !at.text?.board && at.place !== homeTown())) now.push(cmd(tr("搜索"), "search"));\n    const mineHere = (Object.values(DIRS)).some((d) => { const t = C.tiles.get(game.world.get(p.x + d.dx, p.y + d.dy)); return !!t?.mine && (!t.cultivator || !!m.cultivator); });\n    if (mineHere || (!game.world.isTown(p.x, p.y) && (Object.values(DIRS)).some((d) => (C.tiles.get(game.world.get(p.x + d.dx, p.y + d.dy))?.hardness ?? 0) > 0))) now.push({ label: tr("挖…"), onTap: digChips });\n    if (Object.keys(p.inventory).some((id) => p.inventory[id] > 0 && C.items.get(id)?.rod) && Object.values(DIRS).some((d) => game.world.get(p.x + d.dx, p.y + d.dy) === "water")) now.push(cmd(tr("釣魚"), "fish"));\n  }\n\n\n  const fill: Chip[] = [];\n  if (!m.fight) fill.push({ label: tr("去…"), onTap: () => { menuTitle = tr("去"); goChips(); } });\n\n  if (history.length) fill.push({ label: 
+5646	, onTap: historyChips });\n  if (!m.fight) {\n    if (Object.values(m.enabled).some(Boolean)) fill.push({ label: tr("練功…"), onTap: () => { menuTitle = tr("練功"); practiceChips(); } });\n    fill.push(cmd(tr("狀態"), "score"), cmd(tr("技能"), "skills"), cmd(tr("看"), "look"));\n  }\n  const all = [...now, ...fill.filter((f) => !now.some((c) => c.label === f.label))];\n  if (all.length <= DECK_SLOTS) return all;\n  const rest = all.slice(DECK_SLOTS - 1);\n  return [...all.slice(0, DECK_SLOTS - 1), { label: tr("其他…"), onTap: () => setChips([...rest, back]) }];\n}\nconst DECK_SLOTS = 8;\n\n\n\nfunction historyChips(): void {\n  setChips(history.map((h, i) => ({ label: [...h.label].slice(0, 10).join(""), ...(i === 0 ? { cls: "primary" } : {}),\n    onTap: () => { historyTap = h; try { run(h.line); } finally { historyTap = null; } showMain(); } })));\n}\n\n\nfunction rideChips(n: NpcDef, how: "jiao" | "ma"): void {\n  const p = me();\n  const here = stationHere(game, p);\n  const list = here ? destinations(game, p) : [];\n  if (!here || !list.length) { out(tr("車馬行掌櫃道：「別處的車馬行您都還沒去過，小號不認得路。」"), "sys"); return; }\n  setChips([...list.map((d) => {\n    const q = quote(here, d, how);\n    return { label: tr("{0} {1}", stationName(game, d), formatMoney(q.price)), onTap: () => { run(

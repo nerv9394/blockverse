@@ -16,7 +16,63 @@ export interface LocaleDef {
   strings?: Record<string, string>;
   /** Field overlays for records, by registry name and record id. */
   records?: Record<string, Record<string, Record<string, unknown>>>;
+  /** One dictionary, original text -> translation, for the code's lines (when `strings` lacks one) and for every text
+   *  field of every record (TEXT_PATHS), applied when the language is chosen: records are walked as they are now, so a
+   *  translation never carries an old copy of a record's other fields (English, 2026-12-17). */
+  dict?: Record<string, string>;
 }
+
+/** Where each registry keeps words a player reads (the rest are ids, tags and numbers, never translated). A path is
+ *  field names joined by dots; `[]` any item of a list, `*` the value under any key, `{key}` the keys themselves. */
+export const TEXT_PATHS: Record<string, string[]> = {
+  conditions: ["name", "start", "end", "tick.[]"],
+  degrees: ["name", "call"],
+  destinies: ["name", "desc", "hints.[]"],
+  genders: ["name"],
+  races: ["name", "hint"],
+  items: ["name", "desc"],
+  liquids: ["name"],
+  meals: ["name", "text", "end"],
+  npcs: ["name", "title", "desc", "greet", "chat.[]", "defend.[]", "moves.[].text", "ask.{key}", "ask.*", "ferry.label", "ferry.text",
+    "master.accept", "master.needAttr.refuse", "master.needCultivator", "master.needExp.refuse", "master.needQuest.refuse",
+    "master.virtue.refuse", "recruit.refuse", "recruit.text", "weapon.name", "cricket.name"],
+  places: ["name", "rooms.*.name", "rooms.*.desc", "rooms.*.finds.text"],
+  quests: ["name", "intro", "done", "late", "askTopic", "goal.secret.hint", "goal.secret.text", "goal.secret.words.[]",
+    "goal.secret.alt.[].text", "goal.secret.alt.[].words.[]", "goal.siege.hint", "goal.siege.name", "goal.siege.text", "goal.visit.name"],
+  reactions: ["lines.[]", "words.[]"],
+  realms: ["name"],
+  roomtexts: ["names.[]", "descs.[]", "seen"],
+  shichen: ["name", "news", "sky"],
+  skills: ["name", "moves.[].text", "dodge.[]", "parry.[]", "performs.[].name", "performs.[].text"],
+  socials: ["alone", "to"],
+  tiles: ["name", "trap.text"],
+  topics: ["answer"],
+  traits: ["name"],
+  weathers: ["name", "news", "nightSky", "sky"],
+};
+/** Fields whose words a player may type back (names, topics, riddle answers): these are matched across languages. */
+const MATCH_PATHS = new Set(["name", "ask.{key}", "askTopic", "goal.secret.words.[]", "goal.secret.alt.[].words.[]", "words.[]",
+  "goal.visit.name", "rooms.*.name"]);
+
+/** A copy of `v` with the text at `path` (split on dots) passed through `f`; untouched branches are shared. */
+function mapPath(v: unknown, path: string[], f: (s: string, match: boolean) => string, match: boolean): unknown {
+  if (!path.length) return typeof v === "string" ? f(v, match) : v;
+  const [head, ...rest] = path;
+  if (head === "[]") return Array.isArray(v) ? v.map((x) => mapPath(x, rest, f, match)) : v;
+  if (!v || typeof v !== "object" || Array.isArray(v)) return v;
+  const o = v as Record<string, unknown>;
+  if (head === "{key}") { const out: Record<string, unknown> = {}; for (const [k, x] of Object.entries(o)) out[f(k, match)] = x; return out; }
+  if (head === "*") { const out: Record<string, unknown> = {}; for (const [k, x] of Object.entries(o)) out[k] = mapPath(x, rest, f, match); return out; }
+  if (!(head in o)) return v;
+  return { ...o, [head]: mapPath(o[head], rest, f, match) };
+}
+/** A record with every text field passed through `f` (`match` says the words may be typed back by a player). */
+export function mapText<R>(kind: string, rec: R, f: (s: string, match: boolean) => string): R {
+  let out: unknown = rec;
+  for (const p of TEXT_PATHS[kind] ?? []) out = mapPath(out, p.split("."), f, MATCH_PATHS.has(p));
+  return out as R;
+}
+const CJK = /[\u3400-\u9fff]/;
 
 export const DEFAULT_LOCALE = "zh-Hant";
 let current: LocaleDef | undefined;
@@ -27,7 +83,7 @@ export function locale(): string { return current?.id ?? DEFAULT_LOCALE; }
 
 /** A line in the current language; {0} {1}… are filled with the arguments. */
 export function t(text: string, ...args: unknown[]): string {
-  const s = current?.strings?.[text] ?? text;
+  const s = current?.strings?.[text] ?? current?.dict?.[text] ?? text;
   return args.length ? s.replace(/\{(\d+)\}/g, (m, i: string) => (Number(i) < args.length ? String(args[Number(i)]) : m)) : s;
 }
 
@@ -39,6 +95,21 @@ export function setLocale(id: string): string {
   }
   originals.clear();
   current = C.locales.get(id) ?? C.locales.get(DEFAULT_LOCALE);
+  const dict = current?.dict;
+  if (dict) {
+    const tr = (s: string) => (CJK.test(s) ? dict[s] ?? s : s);
+    for (const kind of Object.keys(TEXT_PATHS)) {
+      const reg = (C as unknown as Record<string, { list(): Rec[]; add(r: Rec): unknown }>)[kind];
+      if (!reg) continue;
+      const saved = originals.get(kind) ?? new Map<string, Rec>();
+      originals.set(kind, saved);
+      for (const r of reg.list()) {
+        const t2 = mapText(kind, r, tr);
+        if (t2 !== r) { if (!saved.has(r.id)) saved.set(r.id, r); reg.add(t2); }
+      }
+    }
+  }
+  buildPhrases();
   for (const [kind, byId] of Object.entries(current?.records ?? {})) {
     const reg = (C as unknown as Record<string, { get(id: string): Rec | undefined; add(r: Rec): unknown }>)[kind];
     if (!reg) continue;
@@ -65,4 +136,40 @@ export function checkLocale(l: LocaleDef): string[] {
     for (const rid of Object.keys(byId)) if (!reg.has(rid)) bad.push(`${l.id}: ${kind} ${rid} does not exist`);
   }
   return bad;
+}
+
+/** Words a player may type back (names, topics, riddle answers) in every language, each pointing at the current
+ *  language's form, longest first: `localize` turns what a player of any language typed into the words this copy of
+ *  the game matches against, so a guest playing in English and a host in Chinese agree (English, 2026-12-17). */
+let phrases: [RegExp, string][] = [];
+let phrasesBuilt = false;
+function buildPhrases(): void {
+  phrasesBuilt = true;
+  const pairs = new Map<string, string>(); // any language's form (lower case) -> this language's form
+  const dicts = C.locales.list().map((l) => l.dict).filter((d): d is Record<string, string> => !!d);
+  const here = current?.dict;
+  const add = (zh: string) => {
+    const now = here?.[zh] ?? zh;
+    for (const form of [zh, ...dicts.map((d) => d[zh]).filter((x): x is string => !!x)]) {
+      if (form !== now && form.length >= 2 && !pairs.has(form.toLowerCase())) pairs.set(form.toLowerCase(), now);
+    }
+  };
+  for (const kind of Object.keys(TEXT_PATHS)) {
+    const reg = (C as unknown as Record<string, { list(): Rec[] }>)[kind];
+    for (const r of reg?.list() ?? []) {
+      const orig = originals.get(kind)?.get(r.id) ?? r;
+      mapText(kind, orig, (s, match) => { if (match && CJK.test(s) && [...s].length <= 16) add(s.replace(/^~/, "")); return s; });
+    }
+  }
+  const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  phrases = [...pairs.entries()].sort((a, b) => b[0].length - a[0].length).map(([from, to]) =>
+    [new RegExp(/^[\x00-\x7f]+$/.test(from) ? `\\b${esc(from)}\\b` : esc(from), "gi"), to]);
+}
+/** What a player typed, with any language's names and words put in this copy's language (see buildPhrases). */
+export function localize(text: string): string {
+  if (!phrasesBuilt) buildPhrases(); // a copy that never chose a language (the room server) still understands every one
+  if (!phrases.length || !text) return text;
+  let out = text;
+  for (const [re, to] of phrases) if (re.test(out)) { re.lastIndex = 0; out = out.replace(re, to); }
+  return out;
 }

@@ -1,0 +1,54 @@
+5507	梁山
+5508	第一關
+5509	水泊中央一座大山，山勢險峻，四面都是懸崖，只有金沙灘一條路上得去。
+5510	上山的第一道關口。
+5511	山腳下一片金黃的沙灘，泊著幾隻小船。往北就是上山的第一關，關上旌旗招展，嘍囉把守。
+5512	梁山山寨
+5513	第一關內
+5514	上山路
+5515	第二關
+5516	第三關
+5517	後山
+5518	軍師房
+5519	箭樓
+5520	文書房
+5521	藥房
+5522	鐵爐
+5523	斷金亭
+5524	李逵住處
+5525	水寨港灣
+5526	梁山的懸崖峭壁。
+5527	出了關就是金沙灘。
+5528	第一道關口裡頭，嘍囉們持槍站著，認得是自家兄弟才放過去。一條山路彎彎曲曲往上去。
+5529	山路兩旁都是峭壁，只容幾個人並肩走，一夫當關，萬夫莫開。
+5530	第二道關口，關上擺著擂木炮石，守關的嘍囉吹著號角。
+5531	第三道關口，過了這裡就是山寨了。關門上掛著「替天行道」的杏黃旗。
+5532	山寨後頭的山坡，松林茂密，望下去整片水泊盡收眼底。
+5533	一間雅靜的屋子，桌上攤著一張水泊的地圖，旁邊壓著一把銅鏈。
+5534	山寨邊的箭樓，從這裡望得見水泊上的每一條港汊。樓上掛著一張描金鵲畫弓。
+5535	山寨的文書房，筆墨紙硯堆了一桌，牆上掛著幾幅字，旁邊還擺著刻了一半的印章。
+5536	滿屋子的藥香，一排排藥櫃，爐上燉著一罐黑乎乎的湯藥。
+5537	打造兵器的鐵爐，爐火通紅，鐵砧上擺著幾片鉤鐮槍的槍頭。
+5538	山寨裡的一座亭子。當年林沖就在這裡火併了心胸狹窄的王倫，眾人才推晁蓋坐了第一把交椅。
+5539	亂七八糟的一間屋子，地上滾著酒罈子，牆角靠著兩把明晃晃的板斧。
+5540	山寨的水寨，泊著一排排戰船，阮家兄弟的船就停在最前頭。
+5541	水寨裡的港灣，水深浪靜。
+5542	你是一個文字武俠遊戲的指令助手。玩家會用國語、粵語或英文說他想做什麼，你要在「候選指令」裡選一個最貼切的。\n規則：\n- 人名可能是暱稱：「昭哥」「展爺」就是展昭，「小二」就是店小二，「五爺」就是白玉堂。\n- 笑、拱手、點頭、揮手這類動作選 smile / bow / nod / wave 等，並選對的對象。\n- 向人問事情就選 ask，題目選最接近的那個。\n- 打、揍、挑戰是比試（fight）；殺、斬是 kill。\n- 只是說話、閒聊，就選 say 開頭的那個。\n- 真的沒有一個合適，就選 none。\n例子：\n「笑昭哥」→ smile 展昭\n「跟展爺打一場」→ fight 展昭\n「展昭是不是御貓」→ ask 展昭 about 御貓\n「肚子餓」→ buy 饅頭（如果買得到）或者 eat 饅頭（如果身上有）\n「今天天氣真好」→ say 今天天氣真好
+5543	直接打字就是在 chat 說話；指令前面加 /
+5544	輸入指令，例如 look、dig e、help
+5545	精神飽滿
+5546	略有倦意
+5547	氣喘吁吁
+5548	腳步踉蹌
+5549	搖搖欲墜
+5550	奄奄一息
+5551	);\n    const kind = i === 0 ? "atk" : hard.test(raw) ? "crit" : raw.startsWith(tr("結果")) ? "hit" : "def";\n    return 
+5552	方寸江湖
+5553	斷線・重連中
+5554	連線中・
+5555	元
+5556	內
+5557	);\n    else walkLine = out(tr("（走路中）{0}", v.title), "sys");\n    drawMap();\n    updateStatus();\n    return;\n  }\n  walkLine = null;\n  lastHere = hereSig();\n  const keepScroll = quiet ? sceneEl.scrollTop : 0;\n  const wasOpen = quiet && !!sceneEl.querySelector(".folk.all:not([hidden])");\n\n\n  const card = document.createElement("div");\n  card.className = "scene";\n  card.dataset.kind = artKind(p.x, p.y); // which landscape the band shows (art.css, owner 2026-12-17)\n\n\n\n  let band = sceneEl.querySelector<HTMLElement>(":scope > .scene > .band");\n  if (!band) {\n    band = document.createElement("div");\n    band.className = "band";\n    band.setAttribute("aria-hidden", "true");\n    band.innerHTML = '<i class="sky"></i><i class="wx"></i>';\n  }\n  const sameRoom = sceneEl.querySelector<HTMLElement>(":scope > .scene > .title")?.textContent === 
+5558	, "title").dataset.kind = artKind(p.x, p.y);\n\n\n  if (v.desc) { const d = out(v.desc, "desc"); d.onclick = () => { d.classList.toggle("open"); sceneMore(); }; }\n  const sky = game.world.isTown(p.x, p.y) || !v.scene ? [skyLine(game.time), weatherLine(game.world.seed, game.time)].filter(Boolean).join("") : "";\n  if (sky) out(sky, "sys sky");\n  if (v.around) out(v.around, "sys around");\n  const details = v.scene ? Object.keys(v.scene.details) : [];\n  if (details.length) tapRow(tr("仔細看看："), details.map((d) => ({ text: d, onTap: () => run(
+5559	) ?? {});\n  if (pile.length) tapRow(tr("地上有："), pile.map(([id, n]) => {\n    const name = C.items.get(id)?.name ?? id;\n    return { text: 
+5560	) };\n  }), "sys ground");\n\n\n  const folk = game.npcsAt(p.x, p.y);\n  clearInterval(tickerTimer);\n  if (folk.length && folk.length <= 2) tapRow("", folk.map((n) => ({ text: npcLabel(n.def), onTap: () => npcChips(n.def) })), "npc pill folk");\n  else if (folk.length) {\n    const row = out(tr("此處 {0} 人：", folk.length), "folkline");\n    const name = document.createElement("span");\n    name.className = "tapword ticker";\n    name.setAttribute("role", "button");\n    let i = 0;\n    const show = () => { name.textContent = npcLabel(folk[i % folk.length].def); name.classList.remove("turn"); void name.offsetWidth; name.classList.add("turn"); };\n    show();\n    name.onclick = (e) => { e.stopPropagation(); npcChips(folk[i % folk.length].def); };\n    const more = document.createElement("span");\n    more.className = "tapword open";\n    more.textContent = "▾";\n    more.setAttribute("role", "button");\n    row.append(name, more);\n    const all = tapRow("", folk.map((n) => ({ text: npcLabel(n.def), onTap: () => npcChips(n.def) })), "npc pill folk all");\n    all.hidden = true;\n    more.onclick = (e) => { e.stopPropagation(); all.hidden = !all.hidden; row.hidden = !all.hidden; sceneMore(); };\n    all.onclick = () => { all.hidden = true; row.hidden = false; sceneMore(); };\n    tickerTimer = window.setInterval(() => { if (!name.isConnected) { clearInterval(tickerTimer); return; } i++; show(); }, 2200);\n  }\n  for (const other of game.players.values()) {\n    if (other.id !== ME && other.x === p.x && other.y === p.y && other.character && !other.gone) out(other.away ? tr("{0}站在這裡，一動也不動。（斷線中）", other.character.name) : tr("{0}站在這裡。", other.character.name), "say");\n  }\n\n  if (!v.exits.length) { out(tr("這裡沒有明顯的出口。"), "exits"); return; }\n  tapRow(tr("出口："), v.exits.map((d) => {\n    const to = describeRoom(game.world, p.x + DIRS[d].dx, p.y + DIRS[d].dy, game.scenes.get(key(p.x + DIRS[d].dx, p.y + DIRS[d].dy)));\n    return { text: 

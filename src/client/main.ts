@@ -236,7 +236,46 @@ function showView(v: View | boolean): void {
   $("tabClear").hidden = v === "here";
   if (v === "chat") { unread = 0; showUnread(); chatEl.scrollTop = chatEl.scrollHeight; }
   else { toEnd(logEl); toEnd(liveEl); }
-  cmdEl.placeholder = v === "chat" ? tr("直接打字就是在 chat 說話；指令前面加 /") : tr("輸入指令，例如 look、dig e、help");
+  cmdEl.placeholder = v === "chat" ? chatHint() : tr("輸入指令，例如 look、dig e、help");
+  if (me()?.character && !wizard) showMain(); // the buttons follow the page: the 聊天 page has its own (owner 2026-12-17)
+}
+
+/** Where what you type on the 聊天 page goes (owner 2026-12-17: 「切了去聊天，button 改聊天專用」): a channel, the clan, a
+ *  shout, the room, or one person. Chosen by the chat buttons; a leading / still runs a command. */
+type ChatTo = { kind: "chat" | "rumor" | "team" | "clan" | "shout" | "say" } | { kind: "tell"; who: string; name: string };
+let chatTo: ChatTo = { kind: "chat" };
+const CHAT_KINDS: { kind: "chat" | "rumor" | "team" | "clan" | "shout" | "say"; label: string; hint: string }[] = [
+  { kind: "chat", label: "閒聊", hint: "所有人看得到" },
+  { kind: "say", label: "說話", hint: "同一處的人聽得到" },
+  { kind: "rumor", label: "謠言", hint: "不顯示是誰說的" },
+  { kind: "team", label: "隊伍", hint: "只有隊友" },
+  { kind: "clan", label: "幫派", hint: "只有同幫" },
+  { kind: "shout", label: "喊話", hint: "全世界都聽到" },
+];
+function chatHint(): string {
+  if (chatTo.kind === "tell") return tr("私訊 {0}：直接打字；指令前面加 /", chatTo.name);
+  const k = CHAT_KINDS.find((c) => c.kind === chatTo.kind)!;
+  return tr("{0}（{1}）：直接打字；指令前面加 /", tr(k.label), tr(k.hint));
+}
+function chatSay(text: string): void {
+  const t = chatTo;
+  if (t.kind === "tell") act({ type: "tell", player: ME, target: t.who, text });
+  else if (t.kind === "clan") act({ type: "clan", player: ME, op: "say", name: text });
+  else if (t.kind === "shout") act({ type: "shout", player: ME, text });
+  else if (t.kind === "say") act({ type: "say", player: ME, text });
+  else act({ type: "channel", player: ME, channel: t.kind, text });
+}
+function chatChips(): Chip[] {
+  const pick = (to: ChatTo) => () => { chatTo = to; cmdEl.placeholder = chatHint(); showMain(); cmdEl.focus(); };
+  const list: Chip[] = CHAT_KINDS.map((c) => ({ label: (chatTo.kind === c.kind ? "✓ " : "") + tr(c.label), cls: chatTo.kind === c.kind ? "primary" : "", onTap: pick({ kind: c.kind }) }));
+  const others = [...game.players.values()].filter((o) => o.id !== ME && o.character && !o.gone);
+  if (chatTo.kind === "tell") list.push({ label: tr("✓ 私訊 {0}", chatTo.name), cls: "primary", onTap: () => {} });
+  if (others.length) list.push({ label: tr("私訊…"), onTap: () => setChips([...others.map((o) => ({ label: o.character!.name, cls: "person", onTap: pick({ kind: "tell", who: o.id, name: o.character!.name }) })), subBack(showMain)]) });
+  if (lastTeller) list.push({ label: tr("回覆"), onTap: () => { const o = game.players.get(lastTeller); if (o?.character) pick({ kind: "tell", who: o.id, name: o.character.name })(); } });
+  const tunes = (): void => { setChips([...Object.entries(CHANNEL_NAMES).map(([id, n]) => ({ label: tr("{0}：{1}", tr(n), tunedOff.has(id) ? tr("關") : tr("開")), cls: tunedOff.has(id) ? "back" : "", onTap: () => { tune(id); tunes(); } })), subBack(showMain)]); };
+  list.push({ label: tr("頻道開關…"), onTap: tunes });
+  list.push({ label: tr("回江湖"), cls: "back", onTap: () => showView("here") });
+  return list;
 }
 const TALK_ACTIONS = new Set(["say", "shout", "channel", "tell", "whisper"]);
 
@@ -1400,7 +1439,7 @@ function run(input: string, fromAi = false, again = false): void {
   // on the 傾偈 page what you type is said on the chat channel, unless it is a talk command or starts with /
   if (chatView && !fromAi && !again) {
     const talk = (c.kind === "action" && (TALK_ACTIONS.has(c.action.type) || (c.action.type === "clan" && c.action.op === "say"))) || c.kind === "reply";
-    if (!talk && !/^[/／]/.test(input.trim())) { act({ type: "channel", player: ME, channel: "chat", text: input.trim() }); return; }
+    if (!talk && !/^[/／]/.test(input.trim())) { chatSay(input.trim()); return; }
     if (!talk) showView(false);
   }
   if (c.kind === "unknown") {
@@ -1498,7 +1537,7 @@ function showMain(): void {
   layoutNav();
   dockTab = "here";
   menuTitle = "";
-  setChips(mainChips(), true);
+  setChips(view === "chat" ? chatChips() : mainChips(), true);
   onMain = true;
   mainKey = stateKey();
 }
@@ -1529,7 +1568,7 @@ function setChips(list: Chip[], inline = false): void {
   // making a character: the last world's row of buttons must not linger under its questions (owner 2026-12-17 screenshot:
   // 帶路 and 接任務 still showing over 你的顯示名稱)
   if (!playing && !inline) chipsEl.replaceChildren();
-  document.body.classList.toggle("typing-off", playing && !typingOn);
+  document.body.classList.toggle("typing-off", playing && !typingOn && view !== "chat");
   // a menu without a way back (character making, a riddle's 說出來 / 做出來) still pops up, closing to 眼前
   const popup = $("popup");
   // nothing to choose (a name to type, an empty bag): no menu at all

@@ -635,6 +635,10 @@ the pile on the ground) is checked after every heartbeat and every action; a cha
 no fade, no copy into the history, scroll and an opened people list kept). A tap in an open sheet shows its answer on the sheet's
 note line (owner 2026-12-17: 「click 了不知道學了，字看不到」): `out` keeps the last good / err line as `sheetResult` and the sheet,
 re-opening itself after the tap, shows it within 4 s (`.popnote.result`, a jade edge that flashes).
+The 聊天 page has its own buttons (owner 2026-12-17: 「切了去聊天，button 改聊天專用」): `showMain` shows `chatChips` while the page is
+open (閒聊 說話 謠言 隊伍 幫派 喊話, the chosen one ✓, 私訊… a player online, 回覆 the last teller, 頻道開關… toggles each channel,
+回江湖); what is typed there goes where `chatTo` says (`chatSay`: channel / say / clan say / shout / tell), the placeholder says
+where; the typing bar always shows on that page; a leading / still runs a command.
 Talk is one plain line (owner 2026-12-17: 「mud 好像有 bug 可以 hack channel」): `oneLine` (game.ts) strips control and format
 characters (line breaks, bidi overrides, zero-width) from say, emote, shout, channels, tell, clan talk, nick and the host's
 relayed chat (kind only say / emote); fixed tables read by a key from an action go through `own` (channels, travel; a `dir` must be

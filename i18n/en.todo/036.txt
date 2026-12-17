@@ -1,0 +1,34 @@
+5703	, "echo");\n    finishWizard(line.replace(/\\\\n/g, "\\n"));\n  } else {\n    wizErr(tr("請按上面的選項。"));\n  }\n}\n\nfunction askRace(): void {\n  wizard!.step = "race";\n  const list = document.createElement("div");\n  list.className = "wizopts";\n  list.append(...C.races.list().map((r) => {\n    const b = wizButton("", () => { wizard!.race = r.id; out(
+5704	;\n    b.querySelector("b")!.textContent = r.name;\n    b.querySelector("small")!.textContent = r.hint;\n    return b;\n  }));\n  wizCard(1, tr("{0}，你出身哪一族？", wizard!.name ?? ""), tr("種族會稍稍改變你的天賦。"), [list]);\n}\n\nfunction askGender(): void {\n  wizard!.step = "gender";\n  const list = document.createElement("div");\n  list.className = "wizopts two";\n  list.append(...C.genders.list().map((g) => wizButton(g.name, () => { wizard!.gender = g.id; out(
+5705	, "echo"); askRoll(); }, "opt")));\n  wizCard(2, tr("性別"), tr("只影響外觀與稱呼。"), [list]);\n}\n\nfunction askRoll(): void {\n  const w = wizard!;\n  w.step = "roll";\n  w.roll = newRoll();\n  const a = rollAttributes(w.roll, w.race!, true);\n  const grid = document.createElement("div");\n  grid.className = "wizattrs";\n  for (const [id, name] of ATTRS) {\n    const cell = document.createElement("div");\n    const v = a[id];\n    cell.className = v >= 15 ? "hi" : v <= 8 ? "lo" : "";\n    cell.innerHTML = 
+5706	重擲
+5707	就這樣
+5708	> 接受
+5709	天賦
+5710	天生的資質，總和 {0}。重擲只會重新分配高低，總和大致不變。
+5711	外觀描述（可略過）
+5712	別人看見你時，看見什麼？
+5713	寫一段外觀描述。寫得具體貼切，會帶出你的特質（最多 {0} 項，每項天賦 +1）：例如虎背熊腰、眼神機靈、身手輕盈、斯文讀書、膽大豪氣、帶點仙氣。只在第一次寫時決定；略過也可以，之後第一次 describe 時再決定。
+5714	例如：一身粗布短打，眼神機靈，走路輕得沒有聲音。
+5715	> 略過
+5716	打 help 看指令，或者用下面的按鈕。不知道做什麼的時候，打「指引」（guide）。
+5717	現在只有繁體中文。之後加入其他語言，就可以在這裡切換。
+5718	右邊
+5719	左邊
+5720	按鈕
+5721	地圖
+5722	;\n}\nfunction drawMap(): void {\n  if (!mapOn || !game) return;\n  lastMapSig = mapSig();\n  const p = me();\n  const cells: HTMLSpanElement[] = [];\n  const seen: { id: string; name: string }[] = [];\n  const rx = stickSide === "off" || !mapOn ? 6 : 4;\n  mapEl.style.setProperty("--cols", String(rx * 2 + 1));\n  for (let dy = -mapRows(); dy <= mapRows(); dy++) {\n    for (let dx = -rx; dx <= rx; dx++) {\n      const x = p.x + dx, y = p.y + dy;\n      const t = C.tiles.get(game.world.get(x, y)) ?? C.tiles.get("grass")!;\n      const s = document.createElement("span");\n      s.style.background = t.bg;\n      s.style.color = t.color;\n      s.textContent = t.glyph;\n      if (game.scenes.has(key(x, y))) s.textContent = "⌂";\n      s.dataset.dx = String(dx);\n      s.dataset.dy = String(dy);\n      if (walkGoal && walkGoal.x === x && walkGoal.y === y) s.className = "goal";\n      const others = [...game.players.values()].filter((o) => o.id !== ME && o.character && !o.gone && o.x === x && o.y === y);\n      const npcs = game.npcsAt(x, y);\n      if (dx === 0 && dy === 0) { s.className = "me"; s.textContent = "@"; }\n      else if (others.length) {\n\n        s.className = others.every((o) => o.away) ? "other away" : "other";\n        s.style.background = others.every((o) => o.away) ? "#8a8a8a" : playerColor(others[0].id);\n        s.style.color = "#1a1a1a";\n        s.textContent = [...others[0].name][0] ?? "?";\n        if (others.length > 1) s.dataset.more = String(others.length);\n        s.title = others.map((o) => o.name).join("、");\n        for (const o of others) if (!seen.some((x) => x.id === o.id)) seen.push(o);\n      } else if (npcs.length) {\n        s.title = npcs.map((n) => n.def.name).join("、");\n\n        if (/[\\u3400-\\u9fff]/.test(t.glyph)) s.className = npcs.some((n) => n.def.beast) ? "hasnpc beast" : "hasnpc";\n        else {\n          s.className = npcs[0].def.beast ? "npc beast" : "npc";\n          s.textContent = [...npcs[0].def.name][0] ?? "?";\n        }\n      }\n      cells.push(s);\n    }\n  }\n  if (seen.length) {\n\n    const key = document.createElement("div");\n    key.className = "legend";\n    for (const o of seen) {\n      const dot = document.createElement("b");\n      const away = game.players.get(o.id)?.away;\n      dot.style.background = away ? "#8a8a8a" : playerColor(o.id);\n      dot.textContent = [...o.name][0] ?? "?";\n      key.append(dot, away ? tr(" {0}（斷線）　", o.name) : 
+5723	你
+5724	世界：{0}
+5725	══ 方寸江湖 ══　世界「{0}」
+5726	歡迎回來，{0}。
+5727	還沒有已儲存的世界。
+5728	目前・{0}
+5729	目前
+5730	刪除
+5731	確定？要重生
+5732	確定？
+5733	今天 {0}
+5734	昨天 {0}
+5735	{0} 月 {1} 日
+5736	; b.type = "button"; b.textContent = label;\n    b.onclick = () => { closeSheet(); onTap(); };\n    return b;\n  };\n  const row = (...els: HTMLElement[]) => { const r = document.createElement("div"); r.className = "row"; r.append(...els); list.append(r); };\n  if (mode !== "local") {\n    const info = document.createElement("p"); info.className = "hint";\n    info.textContent = tr("你在房間 {0}（密碼 {1}）{2}", roomCode, roomPass, online ? tr("，開在伺服器上") : mode === "host" ? tr("，開在你的手機上") : "");\n    list.append(info);\n    row(button(tr("誰在"), "", () => run("who")), button(tr("離開房間"), "back", () => run("leave")));\n    return;\n  }\n  const server = !!roomServer();\n\n  row(...(server ? [button(tr("開房間"), "primary grow", () => run("online new"))] : []), button(tr("加入房間…"), "primary grow", () => openJoin("join")));\n  if (server) {\n    const r = document.createElement("div"); r.className = "row minor";\n    r.append(button(tr("自訂密碼開房…"), "ghost", () => openJoin("online")), button(tr("用手機開房（不經伺服器）"), "ghost", () => run("host")));\n    list.append(r);\n  }\n\n  const kept = [...onlineRooms().map((r) => ({ code: r.code, online: true })), ...listRooms().map((r) => ({ code: r.code, online: false }))];\n  for (const r of kept.slice(0, 10)) {\n    const del = document.createElement("button");\n    del.className = "del"; del.textContent = tr("忘記");\n    del.onclick = () => {\n      if (!del.dataset.confirm) { del.dataset.confirm = "1"; del.textContent = tr("確定？"); return; }\n      if (r.online) { try { localStorage.setItem("blockverse.online", JSON.stringify(onlineRooms().filter((x) => x.code !== r.code))); } catch {  } }\n      else deleteRoom(r.code);\n      roomRows();\n    };\n    const open = button(tr("房間 {0}{1}", r.code, r.online ? "" : tr("（手機直連）")), "grow", () => run(r.online ? 

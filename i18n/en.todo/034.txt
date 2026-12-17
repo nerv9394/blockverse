@@ -1,0 +1,25 @@
+5660	, onTap: () => itemChips(id) };\n  });\n  setChips([...chips, back]);\n}\nfunction itemChips(id: string): void {\n  const p = me();\n  const m = p.martial!;\n  const it = C.items.get(id);\n  const n = p.inventory[id] ?? 0;\n  if (!it || n <= 0) { bagChips(); return; }\n  const name = it.name;\n  const keep = (line: string) => () => { run(line); itemChips(id); };\n  const chips: Chip[] = [];\n  if (it.food) chips.push({ label: it.food.heal ? tr("敷") : tr("吃"), cls: "primary", onTap: keep(
+5661	) });\n  if (it.charm) chips.push({ label: tr("用"), cls: "primary", onTap: keep(
+5662	) });\n  if (it.spirit && me().martial?.cultivator) chips.push({ label: tr("吸收"), cls: "primary", onTap: keep(
+5663	) });\n  if (it.liquid) {\n    if (p.liquids?.[id]?.sips) chips.push({ label: tr("喝"), cls: "primary", onTap: keep(
+5664	) });\n    chips.push({ label: tr("裝水／裝酒"), onTap: keep(
+5665	) });\n  }\n  if (it.weapon) chips.push(m.wield === id ? { label: tr("收起"), onTap: keep("unwield") } : { label: tr("拿在手上"), cls: "primary", onTap: keep(
+5666	) });\n  if (it.armor) chips.push(m.wear === id ? { label: tr("脫下"), onTap: keep("remove") } : { label: tr("穿上"), cls: "primary", onTap: keep(
+5667	) });\n  if (it.book) chips.push({ label: tr("讀×5"), cls: "primary", onTap: keep(
+5668	) });\n  if (it.places) chips.push({ label: tr("放在地上…"), onTap: () => setChips([...dirChips("place", 
+5669	), subBack(() => itemChips(id))]) });\n  if (it.container) {\n    for (const [x, k] of Object.entries(p.bags?.[id] ?? {})) chips.push({ label: tr("拿出{0}", C.items.get(x)?.name ?? x), onTap: keep(
+5670	) });\n  } else {\n    for (const bag of Object.keys(p.inventory).filter((b) => p.inventory[b] > 0 && C.items.get(b)?.container)) chips.push({ label: tr("放進{0}", C.items.get(bag)!.name), onTap: keep(
+5671	) });\n  }\n\n  const here = [...game.players.values()].filter((o) => o.id !== ME && o.character && !o.gone && o.x === p.x && o.y === p.y).map((o) => o.character!.name)\n    .concat(game.npcsAt(p.x, p.y).filter((x) => !x.def.beast).map((x) => x.def.name));\n  if (here.length) chips.push({ label: tr("給…"), onTap: () => setChips([...here.map((who) => ({ label: tr("給{0}", who), onTap: () => { run(
+5672	); itemChips(id); } })), subBack(() => itemChips(id))]) });\n  const buyer = game.npcsAt(p.x, p.y).find((x) => x.def.buys);\n  if (buyer && it.price) chips.push({ label: tr("賣給{0}", buyer.def.name), onTap: keep(
+5673	) });\n  chips.push({ label: tr("放下"), onTap: keep(
+5674	) });\n  chips.push(p.keep?.includes(id) ? { label: tr("不再保留"), onTap: keep(
+5675	) } : { label: tr("保留"), onTap: keep(
+5676	) });\n  chips.push({ label: tr("鑑定"), onTap: () => identify(id) });\n  setChips([...chips, subBack(bagChips)]);\n}\n\n\nfunction mastersNote(): void {\n  out(tr("基本功可以向武館的王教頭學；進階武功要拜師。鎮上和附近都有高人，各有各的脾氣，收不收你要自己去問。（不知道找誰的話，問問王教頭）"), "sys");\n}\nfunction npcChips(n: NpcDef, group?: string): void {\n  const m = me().martial!;\n  const keep = (line: string) => () => { run(line); npcChips(n, group); };\n  const teach: Chip[] = [];\n  const mine = m.master === n.id;\n  if (n.master && !m.master) teach.push({ label: tr("拜師"), cls: "primary", onTap: keep(
+5677	) });\n  if (mine || n.teachesAnyone || n.teaches?.length || n.teachAfter) {\n    for (const id of Object.keys(n.skills ?? {})) {\n      if (mine || (n.teachesAnyone && isBasic(id)) || n.teaches?.includes(id) || teachesAfter(n, m, id)) {\n\n        const lv = m.skills[id]?.lv ?? 0;\n        const stop = lv >= (n.skills?.[id] ?? 0) ? tr("師已盡") : !canRaise(lv + 1, m.exp) ? tr("經驗不足") : "";\n        teach.push({ label: stop ? tr("學{0} {1}・{2}", skillName(id), lv, stop) : tr("學{0} {1}", skillName(id), lv), cls: stop ? "back" : "", onTap: keep(
+5678	) });\n      }\n    }\n  }\n  const trade: Chip[] = [];\n  for (const id of n.sells ?? []) { const it = C.items.get(id); if (it) trade.push({ label: tr("買{0}", it.name), onTap: keep(
+5679	) }); }\n  if (n.buys) {\n    for (const id of Object.keys(me().inventory)) {\n      const it = C.items.get(id);\n      if (it?.price && it.price >= 2 && me().inventory[id] > 0) trade.push({ label: tr("賣{0}", it.name), onTap: keep(
+5680	) });\n    }\n  }\n  if (n.bank) trade.push({ label: tr("全部存入"), onTap: keep("deposit all") }, { label: tr("全部取出"), onTap: keep("withdraw all") });\n  const fightChips: Chip[] = n.beast ? [cmd(tr("殺"), 
+5681	, "fight")] : [cmd(tr("比試"), 
+5682	), cmd(tr("殺"), 
+5683	, "fight")];\n  const quests: Chip[] = [];\n  const heldHere = actives(m.quests).filter((x) => C.quests.get(x.id)?.giver === n.id);\n\n  const done = (line: string) => () => { run(line); showMain(); };\n  if (heldHere.length) quests.push({ label: tr("交差"), cls: "primary", onTap: done(
+5684	) });\n  else if (!n.beast && actives(m.quests).length < QUEST_MAX && C.quests.find((q) => q.giver === n.id && !q.askTopic && game.questOpen(me(), q) && m.exp >= (q.minExp ?? 0))) quests.push({ label: tr("接任務"), cls: "primary", onTap: done(

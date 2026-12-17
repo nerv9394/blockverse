@@ -31,7 +31,7 @@ import { hash2, seedFromText } from "./noise.js";
 import { phrase, potCap, strike, type Fighter } from "./combat.js";
 import { type Attributes } from "./character.js";
 
-import { t as tr } from "./i18n.js";
+import { t as tr, localize } from "./i18n.js";
 export type Dir = "n" | "s" | "e" | "w";
 
 export type Action =
@@ -501,6 +501,7 @@ export class Game {
   apply(a: Action, t = 0): Result {
     this.events = [];
     this.rolls = 0;
+    a = localizeAction(a);
     const r = this.rules(a);
     if (r.ok && a.type !== "tick" && a.type !== "presence" && a.type !== "restore") {
       const who = this.players.get(a.player);
@@ -1836,6 +1837,24 @@ export class Game {
     for (const p of g.players.values()) if (p.character && !p.martial) p.martial = newMartial(p.character.attrs);
     return g;
   }
+}
+
+/** Actions whose words name things in the world (people, items, skills, topics, places, a riddle's answer): any
+ *  language's names in them are put into this copy's language before the rules read them (i18n `localize`), so players
+ *  of different languages in one room match the same things. Talk on channels, names of players and written text
+ *  (describe, post, scenes) are left as typed. */
+const LOCAL_SKIP = new Set(["create", "admit", "restore", "channel", "tell", "shout", "whisper", "nick", "clan", "post", "describe", "scene", "presence", "tick", "team"]);
+const LOCAL_FIELDS = ["target", "text", "topic", "item", "skill", "name", "to", "into", "from", "liquid", "words", "special"];
+function localizeAction(a: Action): Action {
+  if (LOCAL_SKIP.has(a.type)) return a;
+  let out: Record<string, unknown> | null = null;
+  for (const f of LOCAL_FIELDS) {
+    const v = (a as unknown as Record<string, unknown>)[f];
+    if (typeof v !== "string" || !v) continue;
+    const l = localize(v);
+    if (l !== v) (out ??= { ...a })[f] = l;
+  }
+  return (out as unknown as Action) ?? a;
 }
 
 /** Experience from which an NPC fights its plain basic skills in full (see npcMartial). */

@@ -2328,6 +2328,14 @@ async function loadLocale(id: string): Promise<void> {
   if (!def || !get || (def.dict && Object.keys(def.dict).length)) return;
   try { def.dict = (await get()) ?? {}; } catch { /* offline: the language stays as far as it is */ }
 }
+/** Every language's dictionary, so this copy understands names typed or replayed in any of them (a room hosted on this
+ *  phone, a guest or a journal from someone playing in another language). */
+async function loadAllLocales(): Promise<void> {
+  const before = C.locales.list().filter((l) => l.dict && Object.keys(l.dict).length).length;
+  await Promise.all(Object.keys(LOCALE_MODULES).map(loadLocale));
+  const after = C.locales.list().filter((l) => l.dict && Object.keys(l.dict).length).length;
+  if (after !== before) setLocale(locale()); // rebuilds the phrases localize() reads
+}
 async function cycleLang(): Promise<void> {
   const ids = C.locales.ids();
   const next = ids[(ids.indexOf(locale()) + 1) % ids.length];
@@ -2662,6 +2670,7 @@ function onlineCmd(c: { op: "list" | "new" | "join" | "server"; code?: string; p
 
 /** Go into a room on the server (making it with `create`). Your character there is a new one, or bring yours. */
 function joinOnline(code: string, pass: string, create: { pass: string; seed: string } | null): void {
+  void loadAllLocales(); // names from players of every language
   if (mode !== "local") { out(tr("請先 leave 離開現在的房間。"), "err"); return; }
   if (!roomServer()) { out(tr("線上房的伺服器還沒設定好。"), "err"); return; }
   save();
@@ -2718,6 +2727,7 @@ function startHosting(pass?: string): void {
 
 /** Host a room (a new one, or one taken over / opened again from your own copy). */
 function openHost(code: string, pass: string, g: Game, uid: string): void {
+  void loadAllLocales(); // names from players of every language
   stopNetwork();
   game = g;
   ME = uid;
@@ -2756,6 +2766,7 @@ function openHost(code: string, pass: string, g: Game, uid: string): void {
 
 /** Join a room by code (and password). If nobody is hosting it and you keep a copy, you open it yourself. */
 function startJoin(code: string, pass?: string): void {
+  void loadAllLocales(); // names from players of every language
   if (mode !== "local") { out(tr("請先 leave 離開現在的房間。"), "err"); return; }
   // one word for both kinds of room: a 線上房 you have been in goes to the server
   const onlineKept = onlineRooms().find((r) => r.code === code);

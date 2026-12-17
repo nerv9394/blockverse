@@ -5171,6 +5171,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 糧倉	Granary
 糧草	provisions
 糧草|糧	provisions|grain
+紀錄和規則對不上（第 {0} 步「{1}」：{2}）。可能是遊戲規則更新了，或者資料被改過。	The record does not match the rules (step {0}, "{1}": {2}). The game rules may have been updated, or the data changed.
 紀錄和規則對不上，資料可能被人改過。	The record doesn't fit the rules; the data may have been tampered with.
 紀錄太大。	The record is too large.
 紀錄時間錯亂。	The record's times are out of order.

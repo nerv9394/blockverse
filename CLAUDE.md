@@ -569,6 +569,10 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 - The English dictionary (~1 MB) is not in the start-up modules: `LOCALE_MODULES` in main.ts imports
   data/locale_en.js only when English is chosen (at boot from `blockverse.lang`, or by ☰ 語言), filling `C.locales`'
   empty `dict`. The choice is kept per browser. A language switch redraws the room card and the status bar.
+- Copies that meet other players load every dictionary: server/worker.js imports locale_en.js at start, and the client's
+  `loadAllLocales` runs when it hosts or joins a room, so names typed or replayed in English (a guest's commands, a journal
+  brought in with 帶入) are understood by a Chinese host and the other way (owner 2026-12-18: 帶入 failed). A failed
+  replay says which step and why (`verifyImport`).
 - The boot watchdog (scripts/copy-public.mjs) says 載入中 after 8 s and only calls it a failure on an error or after
   ~40 s (a phone back after a long break has no cache and a slow line), clearing itself once `__booted` is set.
 - English UI (owner 2026-12-18): CSS under `html[lang="en"]` lets labels wrap, drops the wide letter-spacing and

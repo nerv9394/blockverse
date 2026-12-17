@@ -48,8 +48,10 @@ export function verifyImport(req: ImportRequest): Verdict {
   }
   const g = new Game(req.seed, req.gen ?? 1);
   g.addPlayer(playerId, req.claim.name);
-  for (const e of journal) {
-    if (!g.apply(e.a, e.t).ok) return { ok: false, reason: tr("紀錄和規則對不上，資料可能被人改過。") };
+  for (let i = 0; i < journal.length; i++) {
+    const e = journal[i], r = g.apply(e.a, e.t);
+    // say which step and why, so a player can report it (owner 2026-12-18: 帶入 failed with no clue why)
+    if (!r.ok) return { ok: false, reason: tr("紀錄和規則對不上（第 {0} 步「{1}」：{2}）。可能是遊戲規則更新了，或者資料被改過。", i + 1, e.a.type, (r.message ?? "").slice(0, 60)) };
   }
   const replayed = g.players.get(playerId)!;
   if (!replayed.character) return { ok: false, reason: tr("未建立角色。") };

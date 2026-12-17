@@ -5,6 +5,11 @@ import { Game } from "../dist/shared/game.js";
 import { TICK_MS } from "../dist/shared/time.js";
 import { HostSession } from "../dist/shared/protocol.js";
 import { CURRENT_GEN } from "../dist/shared/world.js";
+import { C } from "../dist/shared/content.js";
+import { LOCALE_EN } from "../dist/shared/data/locale_en.js";
+// The server understands every language a player may type or replay a journal in (owner 2026-12-18: a character
+// played in English failed 帶入 once the client began fetching the English dictionary only when chosen).
+for (const [id, dict] of [["en", LOCALE_EN.dict]]) { const l = C.locales.get(id); if (l && !(l.dict && Object.keys(l.dict).length)) l.dict = dict; }
 
 /** The server's own place in the room: a player with no character, kept out of the way, whose heartbeats move time. */
 const HOST = "room-server";

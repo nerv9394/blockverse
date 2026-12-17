@@ -585,3 +585,29 @@ body[data-sky="dawn"] .scenebox .band .sky { top: 26px; }
 body[data-sky="dusk"] .scenebox .band .sky { top: 28px; }
 body[data-sky="night"] .scenebox .band .sky { width: 20px; height: 20px; top: 8px; box-shadow: 6px -3px 0 0 #f6ecc8, 6px -3px 16px 4px rgba(246, 236, 200, .35); }
 .scenebox .scene > .title { text-shadow: 0 1px 2px #000, 0 0 8px #000; padding-top: 6px; min-height: 46px; }
+
+/* ===== the hour's sky as the whole card's background, and a lower header (owner 2026-12-17: 「全背景好 d，header 可以佔少 d 高」) ===== */
+.scenebox .band { height: 100%; bottom: 0; border-radius: 12px; -webkit-mask-image: none; mask-image: none; }
+.scenebox .band::before { opacity: .55; background-size: 140% auto; background-position: center bottom; }
+/* a veil of ink over the sky so the words stay easy to read; thinnest at the top, where the sky shows */
+.scenebox .band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 12, 9, .15) 0, rgba(15, 12, 9, .72) 70px, rgba(15, 12, 9, .78) 70%, rgba(15, 12, 9, .5)); }
+.scenebox .band .sky { z-index: 1; }
+.scenebox .band .wx { z-index: 1; }
+.scenebox .scene { background: #14100b; }
+/* header: one slim row, thin gauges, short tabs */
+.top { padding: 4px 8px 0; gap: 6px; }
+.top .chip { min-height: 36px; }
+.chip.icon { min-width: 38px; font-size: 18px; }
+.who { font-size: 17px; }
+.who small { font-size: 11px; padding: 0 5px; }
+.clock { font-size: 12px; padding: 2px 8px; }
+.status { min-height: 24px; padding: 2px 10px 4px; }
+.stat i { height: 12px; }
+.stat i::after { line-height: 12px; font-size: 10px; }
+.tab { min-height: 30px; font-size: 15px; }
+.tabs { padding-top: 0; }
+/* notices sit on one solid tray of their own, so the room's words never show between them */
+.views > .live:not(:empty) { padding: 22px 0 0; left: 0; right: 0; bottom: 0; padding-left: 10px; padding-right: 10px; padding-bottom: 8px;
+  background: linear-gradient(180deg, rgba(15, 12, 9, 0), rgba(15, 12, 9, .96) 22px); }
+.live > p { background: #1b1610; }
+body.fighting .views > .live:not(:empty) { padding: 8px 12px; background: rgba(36, 16, 12, .97); }

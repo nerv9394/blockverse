@@ -558,7 +558,7 @@ or over the map while it has their place; it scrolls inside; the ☰ and join sh
 3-column grid; a label over six characters spans two; … opens a submenu and shows ›; people green, fighting red); a
 one-off command closes it (run → showMain), menus that re-open themselves stay. A fixed dock at the bottom (眼前 / 去 /
 武功 / 背包 / 更多: `openTab`, the open tab lit, tapping it again closes its menu; 更多 holds 狀態 氣血 任務 指引 建造… 說明
-and the typing bar switch). An empty menu does not pop up. Top: menu, name + rank,
+and the typing bar switch). An empty menu does not pop up. Top (slimmed 2026-12-17, owner: 「header 可以佔少 d 高」: 36px controls, 12px gauges, 30px tabs): menu, name + rank,
 時辰, 清屏, map toggle; a thin 精/氣/神/內力 bar line with the numbers on the bars (tap = hp). Middle: two pages, 江湖 (the text log; people in a room are
 tappable lines; 清屏 / cls clears it) and 聊天 (what players say, shout, tell and channels, with times, kept per world
 in localStorage, unread badge; never cleared by 清屏; typing there talks on chat, a leading / runs a command). Below
@@ -610,15 +610,17 @@ tappable. Inside (CSS `order`): exits named by where they lead and things on the
 clamped to two lines (tap to open; sky and surroundings show only when opened); people last, at the card's foot: one or two as
 pills, more as one line (`.folkline`, 「此處 5 人：」) turning through their names every 2.2s (`tickerTimer`; tap the name to meet
 them, ▾ opens all as pills, tapping those folds back) (owner: 「人物一多就不好看，壓下面像 promote 一行跳，要睇再打開」). Nothing is
-painted behind text one reads: the landscape, sun / moon and weather live only in a `.band` behind the room's name (a 58px
-strip of sky coloured by the hour: day blue, dawn and dusk orange to red, night dark with stars; owner: 「看不到時間變化圖」) (the old
+painted behind text one reads without a veil: the landscape, sun / moon and weather live in the card's `.band`, now the whole
+card's background (owner: 「看不到時間變化圖」, then 「全背景好 d」): sky coloured by the hour (day blue, dawn and dusk orange to
+red, night dark with stars), the gold-ink hills at its foot, under an ink veil (`.band::after`) thinnest at the top where the
+sky and the sun or moon show (the old
 `.views::before/::after` backdrop and `#fx` are switched off). Tapping the title folds the card (`blockverse.fold`). Three tabs (owner 2026-12-17: 「現場文字只要 popup 剛發生，like message；
 show all 或者去新 tab 睇，tab 加 history」): 江湖 = the room panel (taking the whole page: the card fills it, the description, sky and surroundings show whole, the
 people line sits at the card's foot; owner: 「為何場景卡不全高？」) with notices floating over its foot (`#live`, `liveMode`; owner: 「不佔位置，
 顯示 2 秒後消失，一次最多 3 個，打殺可以更多」): `mirror` copies each new line as a notice that fades after `LIVE_MS` 2s (a long line
 up to 5s; ×1.5 in a fight), at most `LIVE_MAX` 3 (`LIVE_MAX_FIGHT` 6 while fighting or in a battle); a table or a long page you
-asked for (`.box`, over 120 characters: 狀態, 說明…) stays (`.stay`) until tapped or your next command (`freshLive`); echoes and
-walk markers are not shown as notices; in a fight (`fightMode`, `body.fighting`; owner: 「戰鬥一個個 promote 好難跟」) the notices
+asked for (`.box`, over 120 characters: 狀態, 說明…) stays (`.stay`) until tapped or your next command (`freshLive`); notices sit on one solid tray
+(`.live:not(:empty)`) so the room's words never show between them; echoes and walk markers are not shown as notices; in a fight (`fightMode`, `body.fighting`; owner: 「戰鬥一個個 promote 好難跟」) the notices
 become one steady 戰況 panel in the lower half (`FIGHT_LINES` 40, no fading, your commands do not clear it), lingering
 `FIGHT_LINGER` 4s after the fight before clearing; while it lasts the top bar, the status line (a pulsing red rule), the
 clock, the open tab's underline and the room card turn red (owner: 「戰爭接狀態變色」); 記錄 = the whole history `#log` (reached by its tab only; no extra button taking room, owner 2026-12-17); 聊天. Lines rewritten in place go through `setLine`

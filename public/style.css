@@ -620,3 +620,13 @@ body:has(#live:not([hidden])) .scenebox .scene > .folk.all:not([hidden]) { margi
 .scenebox .scene > .ground { order: 2; }
 /* the landscape spans the card's whole width, sitting on its foot (owner 2026-12-17: 「背景是否沒有 fit？」) */
 .scenebox .band::before { inset: 0; background-size: 100% auto; background-position: center bottom; opacity: .65; }
+/* a picture one can actually see on a phone (owner 2026-12-17: 「還是什麼都沒看到」): a lighter veil, the hills strong, the
+   words held up by a shadow instead of by darkening the whole picture */
+.scenebox .band::after { background: linear-gradient(180deg, rgba(15, 12, 9, 0) 0, rgba(15, 12, 9, .28) 90px, rgba(15, 12, 9, .42) 60%, rgba(15, 12, 9, .1)); }
+.scenebox .band::before { opacity: 1; }
+.scenebox .band { background: linear-gradient(180deg, #5a86b4, #b9a77c); }
+body[data-sky="dawn"] .scenebox .band { background: linear-gradient(180deg, #6a6aa0, #f0a070 80%); }
+body[data-sky="dusk"] .scenebox .band { background: linear-gradient(180deg, #5a2e58, #e2703a 80%); }
+.scenebox .scene > p, .scenebox .scene .tapword { text-shadow: 0 1px 2px rgba(0, 0, 0, .95), 0 0 6px rgba(0, 0, 0, .8); }
+.scenebox .scene > .desc { color: #fff3dc; }
+.scenebox .scene .tapword { background: rgba(15, 12, 9, .55); }

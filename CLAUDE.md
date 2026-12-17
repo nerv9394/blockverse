@@ -612,7 +612,7 @@ them): one or two as pills, more as one line (`.folkline`, 「此處 5 人：」
 them, ▾ opens all as pills, tapping those folds back) (owner: 「人物一多就不好看，壓下面像 promote 一行跳，要睇再打開」). Nothing is
 painted behind text one reads without a veil: the landscape, sun / moon and weather live in the card's `.band`, now the whole
 card's background (owner: 「看不到時間變化圖」, then 「全背景好 d」): sky coloured by the hour (day blue, dawn and dusk orange to
-red, night dark with stars), the gold-ink hills spanning its whole width at its foot (`background-size: 100% auto`; owner: 「背景是否沒有 fit？」), under an ink veil (`.band::after`) thinnest at the top where the
+red, night dark with stars), the gold-ink hills spanning its whole width at its foot (`background-size: 100% auto`; owner: 「背景是否沒有 fit？」), under a light ink veil (`.band::after`, at most .42; the words held up by a text shadow instead; owner: 「還是什麼都沒看到」) thinnest at the top where the
 sky and the sun or moon show (the old
 `.views::before/::after` backdrop and `#fx` are switched off). Tapping the title folds the card (`blockverse.fold`). Three tabs (owner 2026-12-17: 「現場文字只要 popup 剛發生，like message；
 show all 或者去新 tab 睇，tab 加 history」): 江湖 = the room panel (taking the whole page: the card fills it, the description, sky and surroundings show whole, the

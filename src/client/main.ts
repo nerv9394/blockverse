@@ -277,15 +277,37 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   if (sky) out(sky, "sys");
   if (v.around) out(v.around, "sys");
   const details = v.scene ? Object.keys(v.scene.details) : [];
-  if (details.length) out(tr("你可以仔細看看：{0}", details.join("、")), "sys");
+  if (details.length) tapRow(tr("仔細看看："), details.map((d) => ({ text: d, onTap: () => run(`look ${d}`) })), "sys");
   const pile = Object.entries(game.ground.get(`${p.x},${p.y}`) ?? {});
-  if (pile.length) out(tr("地上有：{0}", pile.map(([id, n]) => `${C.items.get(id)?.name ?? id}${n > 1 ? ` × ${n}` : ""}`).join("、")), "sys");
+  if (pile.length) tapRow(tr("地上有："), pile.map(([id, n]) => {
+    const name = C.items.get(id)?.name ?? id;
+    return { text: `${name}${n > 1 ? ` × ${n}` : ""}`, onTap: () => run(`get ${name}`) };
+  }), "sys ground");
   for (const n of game.npcsAt(p.x, p.y)) outTap(`${npcLabel(n.def)}(${cap(n.def.ids[0])})`, "npc pill", () => npcChips(n.def));
   for (const other of game.players.values()) {
     if (other.id !== ME && other.x === p.x && other.y === p.y && other.character && !other.gone) out(other.away ? tr("{0}站在這裡，一動也不動。（斷線中）", other.character.name) : tr("{0}站在這裡。", other.character.name), "say");
   }
-  const exits = v.exits.map((d) => `${tr(DIRS[d].zh)}(${d})`);
-  out(exits.length ? tr("出口：{0}", exits.join("、")) : tr("這裡沒有明顯的出口。"), "exits");
+  // the ways out, each a tap that walks that way, named by where it leads (owner 2026-12-17: use the text more)
+  if (!v.exits.length) { out(tr("這裡沒有明顯的出口。"), "exits"); return; }
+  tapRow(tr("出口："), v.exits.map((d) => {
+    const to = describeRoom(game.world, p.x + DIRS[d].dx, p.y + DIRS[d].dy, game.scenes.get(key(p.x + DIRS[d].dx, p.y + DIRS[d].dy)));
+    return { text: `${tr(DIRS[d].zh)}・${to.title}`, onTap: () => run(d) };
+  }), "exits");
+}
+/** A line of text whose parts can be tapped. */
+function tapRow(label: string, parts: { text: string; onTap: () => void }[], cls: string): HTMLParagraphElement {
+  const p = out(label, cls);
+  for (const it of parts) {
+    const b = document.createElement("span");
+    b.className = "tapword";
+    b.textContent = it.text;
+    b.setAttribute("role", "button");
+    b.tabIndex = 0;
+    b.onclick = (e) => { e.stopPropagation(); it.onTap(); };
+    b.onkeydown = (e) => { if (e.key === "Enter") it.onTap(); };
+    p.append(b);
+  }
+  return p;
 }
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -1038,19 +1060,12 @@ function walkTo(x: number, y: number, far = false): void {
   drawMap();
   run(d, false, true);
 }
-/** Where a walk started from the map should end by opening a menu (the people there, owner 2026-12-17). */
-let arriveMenu: { x: number; y: number } | null = null;
 function walkOn(): boolean {
   const g = walkGoal;
   if (!g) return false;
   const p = me();
   const d = g.left-- > 0 ? pathStep(p.x, p.y, g.x, g.y, g.span) : null;
-  if (!d) {
-    walkGoal = null; drawMap();
-    const a = arriveMenu; arriveMenu = null;
-    if (a && p.x === a.x && p.y === a.y) window.setTimeout(openPeopleHere, 0); // after the room is shown
-    return true;
-  }
+  if (!d) { walkGoal = null; drawMap(); return true; }
   againTimer = window.setTimeout(() => { if (walkGoal === g) run(d, false, true); }, 200);
   return true;
 }
@@ -2437,7 +2452,7 @@ mapEl.addEventListener("pointerdown", (e) => {
   mapTouch = { dx: Number(t.dataset.dx), dy: Number(t.dataset.dy), x: e.clientX, y: e.clientY };
 });
 // Doing things from the map without going back to the buttons (owner 2026-12-17): tap yourself opens 眼前 (看 first)
-// over the map; tap a square with people walks there and opens them; hold a square (MAP_HOLD) for what can be done to it.
+// over the map; hold a square (MAP_HOLD) for what can be done to it. People are met in the text (the scene's pills).
 const MAP_HOLD = 450;
 let holdTimer = 0;
 function endMapTouch(fire: boolean): void {
@@ -2449,7 +2464,6 @@ function endMapTouch(fire: boolean): void {
   if (!t.dx && !t.dy) { hereMenu(); return; }
   const p = me();
   const x = p.x + t.dx, y = p.y + t.dy;
-  arriveMenu = game.npcsAt(x, y).length ? { x, y } : null;
   walkTo(x, y);
 }
 mapEl.addEventListener("pointermove", (e) => {
@@ -2472,14 +2486,7 @@ function hereMenu(): void {
   menuTitle = tr("眼前");
   setChips(mainChips().filter((c) => c.cls !== "kb"));
 }
-/** The people where I stand: one opens straight away, several give a list. */
-function openPeopleHere(): void {
-  const folk = game.npcsAt(me().x, me().y);
-  tapLabel = ""; tapCls = "person";
-  if (folk.length === 1) { menuTitle = folk[0].def.name; npcChips(folk[0].def); }
-  else if (folk.length > 1) { menuTitle = tr("人物"); peopleChips(); }
-}
-/** What can be done to one square of the map: walk there, meet who is there, dig it or look that way. */
+/** What can be done to one square of the map: walk there, dig it, or look that way. */
 function squareMenu(dx: number, dy: number): void {
   const p = me();
   const x = p.x + dx, y = p.y + dy;
@@ -2490,10 +2497,9 @@ function squareMenu(dx: number, dy: number): void {
   const dir = (Object.entries(DIRS) as [DirId, { dx: number; dy: number }][]).find(([, v]) => v.dx === dx && v.dy === dy)?.[0];
   void dir;
   const list: Chip[] = [];
-  if (canStep(p, tile)) list.push({ label: tr("走過去"), onTap: () => { arriveMenu = null; walkTo(x, y); showMain(); } });
-  for (const n of game.npcsAt(x, y)) list.push({ label: n.def.name, cls: "person", onTap: () => { arriveMenu = { x, y }; walkTo(x, y); showMain(); } });
+  if (canStep(p, tile)) list.push({ label: tr("走過去"), onTap: () => { walkTo(x, y); showMain(); } });
   if (near && dir && !game.world.isTown(x, y) && (def?.hardness ?? 0) > 0) list.push({ label: tr("挖這格"), onTap: () => { run(`dig ${dir}`); squareMenu(dx, dy); } });
-  list.push({ label: tr("看那邊"), onTap: () => { out(`【${room.title}】`, "title").dataset.kind = artKind(tile); if (room.desc) out(room.desc); for (const n of game.npcsAt(x, y)) out(`  ${n.def.name}`, "npc"); } });
+  list.push({ label: tr("看那邊"), onTap: () => { out(`【${room.title}】`, "title").dataset.kind = artKind(tile); if (room.desc) out(room.desc); const folk = game.npcsAt(x, y).map((n) => n.def.name); if (folk.length) out(tr("那裡有：{0}", folk.join("、")), "sys"); showMain(); } });
   tapLabel = ""; tapCls = "";
   menuTitle = room.title || def?.name || "";
   setChips(list);

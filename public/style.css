@@ -401,3 +401,9 @@ body[data-weather="wind"] .fx { opacity: 1; background-image: repeating-linear-g
 /* outside the card: speech with a bar, notes small and quiet */
 .log > .speech, .log > .npc { padding-left: 10px; border-left: 2px solid rgba(166, 224, 203, .45); color: #e8dcc1; }
 .log > .sys { font-size: 14.5px; }
+/* words in the text that can be tapped: exits (walk that way), things on the ground (pick up), details (look) */
+.log .tapword { display: inline-block; margin: 4px 6px 0 0; padding: 1px 10px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(226, 182, 92, .3); background: rgba(226, 182, 92, .07); color: var(--gold-hi); font-size: 14.5px; }
+.log .tapword:active { background: rgba(226, 182, 92, .25); }
+.log .exits .tapword { color: #aee6d0; border-color: rgba(120, 194, 160, .35); background: rgba(120, 194, 160, .08); }
+.log .exits::before { content: none; }

@@ -596,9 +596,10 @@ heard elsewhere); 任務 lists 江湖奇遇 done and how many more this world ho
 typing bar away (`blockverse.typing`), giving the strip more height; a ⌨ 打字 chip brings it back. The map fits as many odd rows as hold ~24px squares (five in
 the usual strip).
 Doing things from the map (owner 2026-12-17: 「基本動作點地圖自動執行，唔使切」): tapping yourself opens 眼前 as a menu over the
-map (`hereMenu`); tapping a square with people walks there and opens them on arrival (`arriveMenu`, `openPeopleHere`, run
-after `showRoom`); holding a square `MAP_HOLD` 450ms opens `squareMenu` (走過去, each person there, 挖這格 beside you outside
-town, 看那邊 described by the client).
+map (`hereMenu`); holding a square `MAP_HOLD` 450ms opens `squareMenu` (走過去, 挖這格 beside you outside town, 看那邊
+described by the client). People are met in the text, not on the map (owner: 「人物在文字那邊已可揀，應更多利用文字欄」):
+the scene card's parts are taps (`tapRow`, `.tapword`): people pills, each exit named by where it leads (北・石板路, walks),
+things on the ground (撿), details (look).
 Scenes apart (owner 2026-12-17: 「場景跟其他輸出更有條理分開」): `showRoom` writes the room into one `section.scene` card
 (`sink` makes `out` append there): title with its seal, description, sky and surroundings, people as tappable pills
 (`.pill`), exits under a dashed rule. Outside the card, speech (a plain line with 「 near its start becomes `.speech`)

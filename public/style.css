@@ -678,3 +678,34 @@ p.blow .st.lv5 b { color: #fff; background: #b3341f; }
 .chips.grid.more { -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
 .tabs .tabclear { margin-left: auto; align-self: center; background: none; border: 1px solid rgba(226, 182, 92, .25); color: var(--muted); border-radius: 12px; font-size: 13px; padding: 2px 12px; min-height: 26px; }
 .tabs .tabclear[hidden] { display: none; }
+/* making a character: one card, a step at a time (owner 2026-12-17: 「new character ui 怪怪，ui ux 唔好」) */
+.scenebox .scene.wiz { padding: 14px 14px 16px; background: linear-gradient(180deg, #221a12, #15100b); }
+.wiz .wizhead { margin: 0; color: var(--muted); font-size: 13px; letter-spacing: .2em; }
+.wiz .wizsteps { display: flex; gap: 4px; margin: 8px 0 14px; }
+.wiz .wizsteps span { flex: 1; text-align: center; font-size: 12px; color: var(--muted); padding-top: 6px; border-top: 3px solid rgba(226, 182, 92, .15); }
+.wiz .wizsteps span.done { color: #cbbd9e; border-top-color: rgba(226, 182, 92, .55); }
+.wiz .wizsteps span.on { color: var(--gold-hi); border-top-color: var(--gold); }
+.wiz .wiztitle { margin: 0 0 6px; font: 600 22px/1.35 var(--serif, serif); color: var(--gold-hi); letter-spacing: .04em; }
+.wiz .wizhint { margin: 0 0 14px; color: #d8cbb0; font-size: 14.5px; line-height: 1.6; }
+.wiz .wizerr { margin: -6px 0 12px; color: #ff9a80; font-size: 14px; }
+.wiz .wizerr[hidden] { display: none; }
+.wiz .wizform { display: flex; flex-direction: column; gap: 10px; }
+.wiz .wizform input, .wiz .wizform textarea { font: 17px/1.5 var(--serif, serif); color: #fff3dc; background: rgba(0, 0, 0, .35); border: 1px solid rgba(226, 182, 92, .4); border-radius: 10px; padding: 10px 12px; width: 100%; box-sizing: border-box; resize: vertical; }
+.wiz .wizform input:focus, .wiz .wizform textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(226, 182, 92, .15); }
+.wiz .wizrow { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+.wiz .wizrow .wizbtn { min-height: 46px; padding: 0 20px; font-size: 16px; }
+.wiz .wizopts { display: grid; gap: 8px; }
+.wiz .wizopts.two { grid-template-columns: 1fr 1fr; }
+.wiz .wizbtn.opt { min-height: 52px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; text-align: left; padding: 8px 14px; white-space: normal; height: auto; }
+.wiz .wizopts.two .wizbtn.opt { align-items: center; font-size: 17px; }
+.wiz .wizbtn.opt b { font-size: 17px; color: var(--gold-hi); font-weight: 600; }
+.wiz .wizbtn.opt small { font-size: 13px; color: #cbbd9e; line-height: 1.45; margin-top: 2px; }
+.wiz .wizattrs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+.wiz .wizattrs div { display: flex; flex-direction: column; align-items: center; padding: 8px 0; border-radius: 10px; background: rgba(255, 240, 210, .05); border: 1px solid rgba(226, 182, 92, .15); }
+.wiz .wizattrs span { font-size: 13px; color: #cbbd9e; }
+.wiz .wizattrs b { font-size: 22px; color: #fff3dc; font-family: var(--serif, serif); }
+.wiz .wizattrs .hi b { color: #9fe0a8; }
+.wiz .wizattrs .lo b { color: #ff9a80; }
+body:has(.scene.wiz) .scenebox { max-height: none; flex: 1; }
+.scenebox .scene.wiz > * { order: 0 !important; }
+.scenebox .scene.wiz > p { display: block; -webkit-line-clamp: unset; }

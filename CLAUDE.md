@@ -605,6 +605,11 @@ sheet rising above the dock (`placePopup`: as tall as its choices, at least the 
 dimmed), with an optional note line on top (`popNote`, set before `setChips`: money in 背包, the errand's goal in 任務). 任務
 lists each errand (✓ when done) opening its goal and 放棄, then 全部進度 and 指引. The typing bar is tucked away unless chosen
 (`blockverse.typing` = "1"), but always shown while making a character, its ▾ hidden there (owner 2026-12-17: in a new world it could be hidden and never come back); in play 更多 → ⌨ 打字 brings it back.
+Making a character is one card in the room panel, a step at a time (owner 2026-12-17: 「new character ui 怪怪，ui ux 唔好」, and a
+screenshot where the last world's buttons lingered under the name question): `wizCard` shows the five steps (名字 種族 性別 天賦
+外觀) as a progress line, a question, a hint, an error line (`wizErr`) and the step's own input (`wizField`, with 下一步 / 略過)
+or big choices (races with their hints, a 4 × 2 grid of attributes, high green and low red, 重擲 / 就這樣); the typing bar, the
+history and the deck are hidden meanwhile (setChips clears the deck while not playing).
 Talk is one plain line (owner 2026-12-17: 「mud 好像有 bug 可以 hack channel」): `oneLine` (game.ts) strips control and format
 characters (line breaks, bidi overrides, zero-width) from say, emote, shout, channels, tell, clan talk, nick and the host's
 relayed chat (kind only say / emote); fixed tables read by a key from an action go through `own` (channels, travel; a `dir` must be

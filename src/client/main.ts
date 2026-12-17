@@ -215,7 +215,7 @@ function showView(v: View | boolean): void {
   view = v;
   chatView = v === "chat";
   const live = v === "here" && liveMode();
-  logEl.hidden = !(v === "hist" || (v === "here" && !live));
+  logEl.hidden = !(v === "hist" || (v === "here" && !live && !wizard));
   liveEl.hidden = !live;
   chatEl.hidden = v !== "chat";
   sceneEl.hidden = v !== "here" || !sceneEl.childElementCount;
@@ -941,7 +941,7 @@ function onEvent(e: SessionEvent): void {
     case "fail":
       stopRepeat();
       updateStatus();
-      if (wizard) { out(e.message, "err"); startWizard(); return; }
+      if (wizard) { startWizard(); wizErr(e.message); return; }
       out(e.message === tr("做不到。") ? tr("那邊過不去。") : e.message, "err");
       break;
     case "said": {
@@ -1448,8 +1448,11 @@ function setChips(list: Chip[], inline = false): void {
   const playing = !wizard && !!game?.players.get(ME)?.character;
   document.querySelector<HTMLElement>(".nav")!.hidden = !playing;
   // making a character needs the typing bar (a name, a description); once playing it shows only if chosen
-  $("cmdForm").hidden = playing && !typingOn;
+  $("cmdForm").hidden = !!wizard || (playing && !typingOn);
   $("kbHide").hidden = !playing;
+  // making a character: the last world's row of buttons must not linger under its questions (owner 2026-12-17 screenshot:
+  // 帶路 and 接任務 still showing over 你的顯示名稱)
+  if (!playing && !inline) chipsEl.replaceChildren();
   document.body.classList.toggle("typing-off", playing && !typingOn);
   // a menu without a way back (character making, a riddle's 說出來 / 做出來) still pops up, closing to 眼前
   const popup = $("popup");
@@ -1621,7 +1624,7 @@ function setTyping(on: boolean): void {
   // while making a character the bar stays (a name, a description), and its ▾ is not offered (owner 2026-12-17: in a new world the
   // input could be hidden and never come back)
   const playing = !wizard && !!game?.players.get(ME)?.character;
-  $("cmdForm").hidden = playing && !on;
+  $("cmdForm").hidden = !!wizard || (playing && !on);
   document.body.classList.toggle("typing-off", playing && !on);
   drawMap();
   if (onMain) showMain();
@@ -1970,47 +1973,102 @@ function newRoll(): number {
   try { return crypto.getRandomValues(new Uint32Array(1))[0]; } catch { return (Date.now() * 2654435761) >>> 0; }
 }
 
+// ---------- making a character: one card, a step at a time (owner 2026-12-17: 「new character ui 怪怪，ui ux 唔好」). The card sits
+// where the room will be, with its own input and big choices; the typing bar and the menus stay out of the way. ----------
+const WIZ_STEPS = ["名字", "種族", "性別", "天賦", "外觀"];
+function wizCard(step: number, title: string, hint: string, body: HTMLElement[]): void {
+  const card = document.createElement("div");
+  card.className = "scene wiz";
+  const dots = WIZ_STEPS.map((n, i) => `<span class="${i < step ? "done" : i === step ? "on" : ""}">${tr(n)}</span>`).join("");
+  card.innerHTML = `<p class="wizhead">${tr("建立你的角色")}</p><div class="wizsteps">${dots}</div><h2 class="wiztitle"></h2><p class="wizhint"></p><p class="wizerr" hidden></p>`;
+  card.querySelector(".wiztitle")!.textContent = title;
+  card.querySelector(".wizhint")!.textContent = hint;
+  card.append(...body);
+  sceneEl.replaceChildren(card);
+  setChips([]);
+  showView("here");
+  updateStatus();
+}
+function wizErr(msg: string): void {
+  const e = sceneEl.querySelector<HTMLElement>(".wizerr");
+  if (e) { e.textContent = msg; e.hidden = false; } else out(msg, "err");
+}
+function wizButton(label: string, onTap: () => void, cls = ""): HTMLButtonElement {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = `chip wizbtn ${cls}`.trim();
+  b.textContent = label;
+  b.onclick = onTap;
+  return b;
+}
+/** A field with its own 下一步 (a name, or the description). */
+function wizField(placeholder: string, max: number, multi: boolean, onDone: (v: string) => void, skip?: () => void): HTMLElement {
+  const f = document.createElement("form");
+  f.className = "wizform";
+  const input = document.createElement(multi ? "textarea" : "input") as HTMLInputElement;
+  input.placeholder = placeholder;
+  input.maxLength = max;
+  input.autocomplete = "off";
+  input.spellcheck = false;
+  if (multi) (input as unknown as HTMLTextAreaElement).rows = 4;
+  const row = document.createElement("div");
+  row.className = "wizrow";
+  if (skip) row.append(wizButton(tr("略過"), skip));
+  const go = wizButton(tr("下一步"), () => onDone(input.value), "primary");
+  go.type = "submit";
+  row.append(go);
+  f.onsubmit = (ev) => { ev.preventDefault(); onDone(input.value); };
+  f.append(input, row);
+  window.setTimeout(() => input.focus(), 50);
+  return f;
+}
+
 function startWizard(): void {
   wizard = { step: "name" };
-  updateStatus();
-  out(tr("你的意識慢慢清醒過來……在踏入這個世界之前，請先建立你的角色。"), "sys");
-  out(tr("你的顯示名稱：（最多 8 個字，輸入後按送出）"), "title");
-  setChips([]);
   cmdEl.placeholder = tr("輸入名稱");
-  cmdEl.focus();
+  wizCard(0, tr("你叫什麼名字？"), tr("你的意識慢慢清醒過來……在踏入這個世界之前，先說說你是誰。最多 8 個字，不能有空格或符號。"),
+    [wizField(tr("名字"), 8, false, (v) => wizardInput(v))]);
 }
 
 function wizardInput(line: string): void {
   const w = wizard!;
   if (w.step === "name") {
     const err = checkName(line);
-    if (err) { out(err, "err"); return; }
-    for (const p of game.players.values()) if (p.character?.name === line.trim()) { out(tr("這個名字已經有人用了。"), "err"); return; }
+    if (err) { wizErr(err); return; }
+    for (const p of game.players.values()) if (p.character?.name === line.trim()) { wizErr(tr("這個名字已經有人用了。")); return; }
     w.name = line.trim();
     out(`> ${w.name}`, "echo");
     askRace();
   } else if (w.step === "desc") {
     const err = checkDesc(line);
-    if (err) { out(err, "err"); return; }
+    if (err) { wizErr(err); return; }
     out(`> ${line}`, "echo");
     finishWizard(line.replace(/\\n/g, "\n"));
   } else {
-    out(tr("請按下面的選項。"), "sys");
+    wizErr(tr("請按上面的選項。"));
   }
 }
 
 function askRace(): void {
   wizard!.step = "race";
-  out(tr("選擇種族："), "title");
-  for (const r of C.races.list()) out(`  ${r.name}：${r.hint}`, "sys");
-  cmdEl.placeholder = tr("按下面的按鈕選擇");
-  setChips(C.races.list().map((r) => ({ label: r.name, onTap: () => { wizard!.race = r.id; out(`> ${r.name}`, "echo"); askGender(); } })));
+  const list = document.createElement("div");
+  list.className = "wizopts";
+  list.append(...C.races.list().map((r) => {
+    const b = wizButton("", () => { wizard!.race = r.id; out(`> ${r.name}`, "echo"); askGender(); }, "opt");
+    b.innerHTML = `<b></b><small></small>`;
+    b.querySelector("b")!.textContent = r.name;
+    b.querySelector("small")!.textContent = r.hint;
+    return b;
+  }));
+  wizCard(1, tr("{0}，你出身哪一族？", wizard!.name ?? ""), tr("種族會稍稍改變你的天賦。"), [list]);
 }
 
 function askGender(): void {
   wizard!.step = "gender";
-  out(tr("性別：（只影響外觀）"), "title");
-  setChips(C.genders.list().map((g) => ({ label: g.name, onTap: () => { wizard!.gender = g.id; out(`> ${g.name}`, "echo"); askRoll(); } })));
+  const list = document.createElement("div");
+  list.className = "wizopts two";
+  list.append(...C.genders.list().map((g) => wizButton(g.name, () => { wizard!.gender = g.id; out(`> ${g.name}`, "echo"); askRoll(); }, "opt")));
+  wizCard(2, tr("性別"), tr("只影響外觀與稱呼。"), [list]);
 }
 
 function askRoll(): void {
@@ -2018,25 +2076,29 @@ function askRoll(): void {
   w.step = "roll";
   w.roll = newRoll();
   const a = rollAttributes(w.roll, w.race!);
-  out(tr("天賦："), "title");
-  const rows: string[] = [];
-  for (let i = 0; i < ATTRS.length; i += 2) {
-    rows.push(`  ${tr(ATTRS[i][1])}：${String(a[ATTRS[i][0]]).padStart(2)}    ${tr(ATTRS[i + 1][1])}：${String(a[ATTRS[i + 1][0]]).padStart(2)}`);
+  const grid = document.createElement("div");
+  grid.className = "wizattrs";
+  for (const [id, name] of ATTRS) {
+    const cell = document.createElement("div");
+    const v = a[id];
+    cell.className = v >= 15 ? "hi" : v <= 8 ? "lo" : "";
+    cell.innerHTML = `<span></span><b></b>`;
+    cell.querySelector("span")!.textContent = tr(name);
+    cell.querySelector("b")!.textContent = String(v);
+    grid.append(cell);
   }
-  out(rows.join("\n"), "box");
-  setChips([
-    { label: tr("接受"), cls: "primary", onTap: () => { out(tr("> 接受"), "echo"); askDesc(); } },
-    { label: tr("重擲"), onTap: () => { out(tr("> 重擲"), "echo"); askRoll(); } },
-  ]);
+  const row = document.createElement("div");
+  row.className = "wizrow";
+  row.append(wizButton(tr("重擲"), () => askRoll()), wizButton(tr("就這樣"), () => { out(tr("> 接受"), "echo"); askDesc(); }, "primary"));
+  wizCard(3, tr("天賦"), tr("天生的資質。不滿意可以重擲，次數不限。"), [grid, row]);
 }
 
 function askDesc(): void {
   wizard!.step = "desc";
-  out(tr("寫一段外觀描述，讓別人 look 你時看到。"), "title");
-  out(tr("描述會帶出你的特質（最多 {0} 項，每項天賦 +1）。寫得越具體、越貼切，越容易帶出來；只寫一兩個字不夠，說「不」的不算。例如：虎背熊腰、眼神機靈、身手輕盈、", TRAIT_MAX)
-    + tr("斯文讀書、性情沉穩、膽大豪氣、一身傷疤、帶點仙氣。有些描述也許還會帶出說不出的隱藏特質。特質只在第一次寫描述時決定；略過的話，就在之後第一次 describe 時決定。"), "sys");
   cmdEl.placeholder = tr("外觀描述（可略過）");
-  setChips([{ label: tr("略過"), onTap: () => { out(tr("> 略過"), "echo"); finishWizard(""); } }]);
+  wizCard(4, tr("別人看見你時，看見什麼？"),
+    tr("寫一段外觀描述。寫得具體貼切，會帶出你的特質（最多 {0} 項，每項天賦 +1）：例如虎背熊腰、眼神機靈、身手輕盈、斯文讀書、膽大豪氣、帶點仙氣。只在第一次寫時決定；略過也可以，之後第一次 describe 時再決定。", TRAIT_MAX),
+    [wizField(tr("例如：一身粗布短打，眼神機靈，走路輕得沒有聲音。"), 400, true, (v) => wizardInput(v), () => { out(tr("> 略過"), "echo"); finishWizard(""); })]);
 }
 
 function finishWizard(desc: string): void {

@@ -106,7 +106,9 @@ lands = {
     ''.join(f'<path fill="url(#n)" d="M{x} {y} h16 v40 l-8 -6 l-8 6Z" opacity=".9"/>' for x, y in ((40, 196), (190, 190), (330, 198))) +
     ''.join(f'<g><path {LK} stroke-width="1" d="M{x} {y-8} v8"/><ellipse cx="{x}" cy="{y+7}" rx="7" ry="9" fill="#e0703a" opacity=".85"/><ellipse cx="{x}" cy="{y+7}" rx="3" ry="5" fill="#ffd08a" opacity=".8"/></g>' for x, y in ((96, 196), (124, 196), (246, 188), (274, 188), (366, 196))) +
     '<rect x="0" y="244" width="400" height="16" fill="url(#n)" opacity=".8"/>' +
-    f'<g {LK} stroke-width="1.6"><path d="M150 244 l10 -14 h30 l10 14"/><circle cx="160" cy="246" r="6"/><circle cx="190" cy="246" r="6"/></g>'),
+    # a porter's carrying pole with two baskets (it looked like a car as a cart; owner 2026-12-17: 「背景圖有車？」)
+    f'<g {LK} stroke-width="1.6"><path d="M146 226 Q175 220 204 226"/><path d="M152 226 l-5 10 M152 226 l5 10 M198 226 l-5 10 M198 226 l5 10"/></g>' +
+    '<path fill="url(#n)" d="M144 236 h16 l-2 10 h-12Z M190 236 h16 l-2 10 h-12Z"/>'),
   # a road: a path winding off to the hills, a milestone, a willow, a far gate
   "road": land(FAR + MIST.format(y=162) +
     '<path fill="url(#m)" d="M0 260 Q100 196 200 204 Q300 196 400 226 L400 260Z" opacity=".6"/>' +

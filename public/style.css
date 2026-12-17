@@ -729,3 +729,8 @@ body:has(.scene.wiz) .scenebox { display: flex; flex-direction: column; flex: 1 
 body:has(.scene.wiz) .controls { display: none; }
 /* the page rows stay put when the status line or the controls are hidden (making a character left a dead third of the screen) */
 #app > .top { grid-row: 1; } #app > .status { grid-row: 2; } #app > .views { grid-row: 3; } #app > .navbar { grid-row: 4; } #app > .controls { grid-row: 5; }
+/* no darkening around an open menu (owner 2026-12-17: 「button mode 嘅 popup 暗」): the sheet lifts off with a shadow only, a
+   brighter face and a gold edge, the room and notices above stay as bright as before */
+.popup { box-shadow: 0 -10px 24px rgba(0, 0, 0, .35); background: linear-gradient(180deg, #3a3024, #2a2219); border-top: 1px solid rgba(226, 182, 92, .45); }
+.popup .chip { background: linear-gradient(180deg, #4a3c2c, #362c21); }
+.popnote { background: rgba(255, 240, 210, .08); }

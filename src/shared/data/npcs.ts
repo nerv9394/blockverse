@@ -2529,7 +2529,8 @@ export const NPCS: NpcDef[] = [
     ask: {},
     drops: [{ item: "lingshi", chance: 0.8 }],
     skills: { unarmed: 150, dodge: 60, parry: 80, force: 100 }, exp: 150_000, attrs: { str: 25, con: 25 },
-    reward: { exp: 1_000 },
+    // a story beast, not a farm (playtest 2026-12-17: without its own respawn it came back every 90 ticks with 1000 exp)
+    reward: { exp: 1_000 }, respawn: 900,
   },
   // everyday jobs (2026-12-13): a 鏢局 in 清平縣 (world generation 18 on) and a 賭坊 table in 應天府 (17 on)
   {
@@ -3226,7 +3227,8 @@ export const NPCS: NpcDef[] = [
     chat: ["龐昱舉著酒杯：「饑民？餓死幾個算什麼，軟紅堂的花還沒開完呢。」"],
     ask: {},
     skills: { sword: 160, dodge: 150, parry: 150, force: 150 }, attrs: { str: 18, dex: 18 }, exp: 600_000,
-    reward: { exp: 3_000, money: 20_000 },
+    // ten game days before another 安樂侯 sits in the 軟紅堂 (playtest 2026-12-17: he came back every 90 ticks with 20000 文)
+    reward: { exp: 3_000, money: 20_000 }, respawn: 2880,
   },
   {
     id: "panghujia", name: "侯府護衛", ids: ["hu wei", "護衛"], gender: "male", tags: ["惡霸"], aggressive: true,

@@ -11,7 +11,7 @@ import { TICK_MS, clockAt, formatClock, skyLine, weatherAt, weatherLine } from "
 import { npcLabel, npcTopics, teachesAfter, type NpcDef } from "../shared/npcs.js";
 import { artLevel, basicSkills, isBasic, pointsFor, skillName } from "../shared/skills.js";
 import { FLY_NEILI } from "../shared/rules/xian.js";
-import { effLevel } from "../shared/martial.js";
+import { effLevel, canRaise } from "../shared/martial.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
 import { hostRoom, joinRoom, joinServerRoom, newRoomCode, peerAvailable, roomServer } from "./net.js";
 import { performsOf } from "../shared/rules/body.js";
@@ -1735,6 +1735,12 @@ function mainChips(): Chip[] {
   if (!actives(m.quests).length && nextGuide()) now.push(cmd(tr("指引"), "guide"));
   const lead = !m.fight ? guideTarget() : undefined;
   if (lead && (lead.x !== p.x || lead.y !== p.y)) now.push({ label: tr("帶路→{0}", lead.name), cls: "primary", onTap: leadWay });
+  // arrived where 帶路 led (playtest 2026-12-17: the one you came for was hidden in the room card's turning name line): a
+  // button of their own, opening what you can do with them
+  else if (lead && !m.fight) {
+    const who = game.npcsAt(p.x, p.y).find((n) => n.def.name === lead.name);
+    if (who) now.push({ label: tr("{0}…", who.def.name), cls: "primary", onTap: () => { menuTitle = who.def.name; npcChips(who.def); } });
+  }
   if (Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) now.push(cmd(tr("全部撿起"), "get all"));
   const eat = !m.fight ? quickEat(p, m) : undefined;
   if (eat) now.push(eat);
@@ -1952,7 +1958,12 @@ function npcChips(n: NpcDef, group?: string): void {
   if (n.master && !m.master) teach.push({ label: tr("拜師"), cls: "primary", onTap: keep(`apprentice ${n.name}`) });
   if (mine || n.teachesAnyone || n.teaches?.length || n.teachAfter) {
     for (const id of Object.keys(n.skills ?? {})) {
-      if (mine || (n.teachesAnyone && isBasic(id)) || n.teaches?.includes(id) || teachesAfter(n, m, id)) teach.push({ label: tr("學{0}", skillName(id)), onTap: keep(`learn ${n.name} ${id} 10`) });
+      if (mine || (n.teachesAnyone && isBasic(id)) || n.teaches?.includes(id) || teachesAfter(n, m, id)) {
+        // how far you are, and why it stops (playtest 2026-12-17: tapping on at the cap just repeated 經驗不夠)
+        const lv = m.skills[id]?.lv ?? 0;
+        const stop = lv >= (n.skills?.[id] ?? 0) ? tr("師已盡") : !canRaise(lv + 1, m.exp) ? tr("經驗不足") : "";
+        teach.push({ label: stop ? tr("學{0} {1}・{2}", skillName(id), lv, stop) : tr("學{0} {1}", skillName(id), lv), cls: stop ? "back" : "", onTap: keep(`learn ${n.name} ${id} 10`) });
+      }
     }
   }
   const trade: Chip[] = [];
@@ -1967,8 +1978,10 @@ function npcChips(n: NpcDef, group?: string): void {
   const fightChips: Chip[] = n.beast ? [cmd(tr("殺"), `kill ${n.name}`, "fight")] : [cmd(tr("比試"), `fight ${n.name}`), cmd(tr("殺"), `kill ${n.name}`, "fight")];
   const quests: Chip[] = [];
   const heldHere = actives(m.quests).filter((x) => C.quests.get(x.id)?.giver === n.id);
-  if (heldHere.length) quests.push({ label: tr("交差"), cls: "primary", onTap: keep(`report ${n.name}`) });
-  else if (!n.beast && actives(m.quests).length < QUEST_MAX && C.quests.find((q) => q.giver === n.id && !q.askTopic && game.questOpen(me(), q) && m.exp >= (q.minExp ?? 0))) quests.push({ label: tr("接任務"), onTap: keep(`quest ${n.name}`) });
+  // taking an errand or reporting closes the menu (playtest 2026-12-17: it stayed open over the 帶路 that the errand brings)
+  const done = (line: string) => () => { run(line); showMain(); };
+  if (heldHere.length) quests.push({ label: tr("交差"), cls: "primary", onTap: done(`report ${n.name}`) });
+  else if (!n.beast && actives(m.quests).length < QUEST_MAX && C.quests.find((q) => q.giver === n.id && !q.askTopic && game.questOpen(me(), q) && m.exp >= (q.minExp ?? 0))) quests.push({ label: tr("接任務"), cls: "primary", onTap: done(`quest ${n.name}`) });
   const asks: Chip[] = npcTopics(n).map((t) => ({ label: tr("問{0}", t), onTap: keep(`ask ${n.name} about ${t}`) }));
   // anything else you heard of: type it after the name
   if (!n.beast) asks.push({ label: tr("問別的…"), onTap: () => { if (!typingOn) setTyping(true); cmdEl.value = tr("問{0}", n.name); cmdEl.focus(); } });
@@ -1977,7 +1990,8 @@ function npcChips(n: NpcDef, group?: string): void {
   const groups: Record<string, { label: string; list: Chip[] }> = {
     trade: { label: tr("買賣…"), list: trade }, teach: { label: tr("學藝…"), list: lessons }, ask: { label: tr("問話…"), list: asks },
   };
-  if (group && groups[group]) { setChips([...groups[group].list, subBack(() => npcChips(n))]); return; }
+  if (group && groups[group]) { menuTitle = `${n.name}・${groups[group].label.replace("…", "")}`; setChips([...groups[group].list, subBack(() => npcChips(n))]); return; }
+  menuTitle = n.name; // a person's menu says whose it is, however it was opened (the room card's names are not chips)
   // a long menu folds its groups away, so the everyday ones fit without scrolling
   const fold = 1 + quests.length + trade.length + teach.length + fightChips.length + asks.length > 10;
   const part = (id: string): Chip[] => !fold || groups[id].list.length <= 2 ? groups[id].list : [{ label: groups[id].label, onTap: () => npcChips(n, id) }];

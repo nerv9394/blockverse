@@ -79,7 +79,35 @@ function out(text: string, cls = ""): HTMLParagraphElement {
   (sink ?? logEl).append(p);
   while (logEl.childElementCount > 400) logEl.firstElementChild!.remove();
   toEnd(logEl);
+  if (!sink && liveMode()) mirror(p);
   return p;
+}
+
+// ---------- the live strip (owner 2026-12-17: 「下面的現場文字只要 popup 剛發生，like message；不顯示所有，接 show all 或者去新
+// tab 睇，tab 加 history」): under the room panel only what happened since your last command shows, a few lines like
+// notices; the whole story is on the 記錄 tab. ----------
+const liveEl = $("live");
+const LIVE_MAX = 10;
+const mirrors = new WeakMap<HTMLElement, HTMLElement>();
+const liveMode = () => !wizard && !!game?.players.get(ME)?.character;
+function mirror(p: HTMLElement): void {
+  const c = p.cloneNode(true) as HTMLElement;
+  c.onclick = p.onclick;
+  c.classList.add("fresh");
+  mirrors.set(p, c);
+  liveEl.append(c);
+  while (liveEl.childElementCount > LIVE_MAX) liveEl.firstElementChild!.remove();
+  toEnd(liveEl);
+}
+/** A history line rewritten in place (the way walked) is rewritten in the live strip too. */
+function setLine(p: HTMLElement, text: string): void {
+  p.textContent = text;
+  const c = mirrors.get(p);
+  if (c) c.textContent = text;
+}
+/** A new command of yours: what was live becomes history only. */
+function freshLive(): void {
+  liveEl.replaceChildren();
 }
 
 /** Bring a text box to its last line now and once more after the page has laid itself out (iPhone Safari sometimes drops
@@ -96,7 +124,7 @@ function toEnd(el: HTMLElement): void {
 // the text stays at its last line when its box changes size (the map and the buttons swap, a menu, the typing bar, the
 // phone's keyboard; owner 2026-12-15: "有時字沒有拉到底"), unless the player has scrolled up to read
 const pinned = new WeakMap<HTMLElement, boolean>();
-for (const el of [logEl, $("chat")]) {
+for (const el of [logEl, $("chat"), $("live")]) {
   pinned.set(el, true);
   // only the player's own finger or wheel unpins it: a scroll the layout causes (the room panel or the map changing size) does not
   let touched = 0;
@@ -149,22 +177,32 @@ function showUnread(): void {
   u.hidden = !unread;
   u.textContent = unread > 99 ? "99+" : String(unread);
 }
-function showView(chat: boolean): void {
-  chatView = chat;
-  logEl.hidden = chat;
-  chatEl.hidden = !chat;
-  sceneEl.hidden = chat || !sceneEl.childElementCount;
-  $("tabLog").setAttribute("aria-selected", String(!chat));
-  $("tabChat").setAttribute("aria-selected", String(chat));
-  if (chat) { unread = 0; showUnread(); chatEl.scrollTop = chatEl.scrollHeight; }
-  else logEl.scrollTop = logEl.scrollHeight;
-  cmdEl.placeholder = chat ? tr("直接打字就是在 chat 說話；指令前面加 /") : tr("輸入指令，例如 look、dig e、help");
+/** Three pages: 江湖 (the room and what just happened), 記錄 (everything), 聊天. */
+type View = "here" | "hist" | "chat";
+let view: View = "here";
+function showView(v: View | boolean): void {
+  if (typeof v === "boolean") v = v ? "chat" : "here";
+  view = v;
+  chatView = v === "chat";
+  const live = v === "here" && liveMode();
+  logEl.hidden = !(v === "hist" || (v === "here" && !live));
+  liveEl.hidden = !live;
+  $("allBtn").hidden = !live;
+  chatEl.hidden = v !== "chat";
+  sceneEl.hidden = v !== "here" || !sceneEl.childElementCount;
+  $("tabLog").setAttribute("aria-selected", String(v === "here"));
+  $("tabHist").setAttribute("aria-selected", String(v === "hist"));
+  $("tabChat").setAttribute("aria-selected", String(v === "chat"));
+  if (v === "chat") { unread = 0; showUnread(); chatEl.scrollTop = chatEl.scrollHeight; }
+  else { toEnd(logEl); toEnd(liveEl); }
+  cmdEl.placeholder = v === "chat" ? tr("直接打字就是在 chat 說話；指令前面加 /") : tr("輸入指令，例如 look、dig e、help");
 }
 const TALK_ACTIONS = new Set(["say", "shout", "channel", "tell", "whisper"]);
 
 /** Clear the old lines; keep where you are in sight. */
 function clearLog(): void {
   logEl.replaceChildren();
+  liveEl.replaceChildren();
 }
 
 /** A log line that opens chips when tapped (people in the room). */
@@ -267,7 +305,7 @@ function showRoom(): void {
   const v = describeRoom(game.world, p.x, p.y, game.scenes.get(key(p.x, p.y)));
   markSeen();
   if (walkGoal) {
-    if (walkLine && walkLine === logEl.lastElementChild) walkLine.textContent += ` → ${v.title}`;
+    if (walkLine && walkLine === logEl.lastElementChild) setLine(walkLine, `${walkLine.textContent} → ${v.title}`);
     else walkLine = out(tr("（走路中）{0}", v.title), "sys");
     drawMap();
     updateStatus();
@@ -290,12 +328,12 @@ function showRoom(): void {
   if (title) { title.setAttribute("role", "button"); title.onclick = () => { sceneFold = !sceneFold; try { localStorage.setItem("blockverse.fold", sceneFold ? "1" : ""); } catch { /* ignore */ } sceneEl.classList.toggle("fold", sceneFold); sceneMore(); }; }
   sceneEl.replaceChildren(card);
   sceneEl.classList.toggle("fold", sceneFold);
-  sceneEl.hidden = chatView;
+  sceneEl.hidden = view !== "here";
   sceneEl.scrollTop = 0;
   sceneEl.classList.remove("fresh"); void sceneEl.offsetWidth; sceneEl.classList.add("fresh");
   sceneMore();
   const last = logEl.lastElementChild as HTMLElement | null;
-  if (last?.classList.contains("moved") && last.textContent!.length < 60) last.textContent = last.textContent!.replace(/ —$/, ` → ${v.title} —`);
+  if (last?.classList.contains("moved") && last.textContent!.length < 60) setLine(last, last.textContent!.replace(/ —$/, ` → ${v.title} —`));
   else out(`— ${v.title} —`, "moved");
   toEnd(logEl);
   drawMap();
@@ -1166,6 +1204,7 @@ function run(input: string, fromAi = false, again = false): void {
   let line = input.replace(/^\s*[/／]/, "");
   const first = line.trim().split(/\s+/)[0];
   if (macros[first]) line = `${macros[first]} ${line.trim().slice(first.length)}`.trim();
+  if (!again && liveMode()) freshLive();
   // a plain step is not echoed: the history marks where you went (— 廣場邊 → 北大街 —)
   if (!fromAi && !(again && walkGoal) && !/^\s*(?:[nsew]|北|南|東|西)\s*$/i.test(input)) out(`> ${input}`, "echo");
   const [verbWord, ...restWords] = line.trim().split(/\s+/);
@@ -1881,6 +1920,7 @@ function finishWizard(desc: string): void {
 
 function finishCreation(): void {
   wizard = null;
+  showView(view);
   cmdEl.placeholder = tr("輸入指令，例如 look、dig e、help");
   out(tr("打 help 看指令，或者用下面的按鈕。不知道做什麼的時候，打「指引」（guide）。"), "sys");
   save();
@@ -2095,9 +2135,11 @@ function openWorld(seed: string, note?: string): void {
   { const b = document.createElement("div"); b.className = "banner"; b.setAttribute("aria-hidden", "true"); logEl.append(b); }
   out(tr("══ Blockverse ══　世界「{0}」", seed), "title");
   if (note) out(note, "sys");
-  if (!me().character) startWizard();
+  liveEl.replaceChildren();
+  if (!me().character) { startWizard(); showView(view); }
   else {
     wizard = null;
+    showView(view);
     out(tr("歡迎回來，{0}。", me().character!.name), "good");
     showRoom();
     showMain();
@@ -2645,8 +2687,10 @@ $("stickBtn").onclick = cycleStick;
 $("kbHide").onclick = () => setTyping(false);
 $("langBtn").onclick = cycleLang;
 $("clearBtn").onclick = clearLog;
-$("tabLog").onclick = () => showView(false);
-$("tabChat").onclick = () => showView(true);
+$("tabLog").onclick = () => showView("here");
+$("tabHist").onclick = () => showView("hist");
+$("tabChat").onclick = () => showView("chat");
+$("allBtn").onclick = () => showView("hist");
 $("status").onclick = () => run("hp");
 $("aiBtn").onclick = () => { void toggleAi(); };
 document.querySelectorAll<HTMLElement>("[data-close]").forEach((b) => (b.onclick = closeSheet));

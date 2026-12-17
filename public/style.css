@@ -495,3 +495,19 @@ body[data-weather="fog"] .scenebox .band .wx { background: linear-gradient(180de
 @keyframes turn { from { opacity: 0; transform: translateY(8px); } }
 .scenebox .folkline .open { padding: 0 8px; color: var(--gold-hi); border-color: rgba(226, 182, 92, .3); background: rgba(226, 182, 92, .07); }
 .scenebox .scene > .folk { order: 5; margin-top: 6px; }
+
+/* ===== the live strip and the 記錄 tab (owner 2026-12-17): under the room only what just happened, like notices ===== */
+.views > .live { flex: 1; min-height: 0; -webkit-mask-image: none; mask-image: none; padding-top: 8px; }
+.views > .live[hidden] { display: none; }
+.live > p { margin: 0 0 6px; padding: 6px 10px; border-radius: 10px; background: rgba(255, 240, 210, .045); border: 1px solid rgba(226, 182, 92, .12); }
+.live > p.fresh { animation: notice .35s ease-out both; }
+@keyframes notice { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+.live > .moved { background: none; border: 0; padding: 2px 0; }
+.live > .echo { background: none; border: 0; padding: 0 2px; }
+.live > .speech, .live > .npc { border-left: 3px solid rgba(166, 224, 203, .5); }
+.live > .err { border-color: rgba(240, 144, 122, .35); }
+.live > .good { border-color: rgba(120, 194, 160, .35); }
+.allbtn { flex: none; align-self: flex-end; margin: 0 12px 4px; padding: 2px 12px; min-height: 30px; border-radius: 999px; font-size: 13px;
+  color: var(--gold); background: rgba(226, 182, 92, .06); border: 1px solid rgba(226, 182, 92, .25); }
+.allbtn[hidden] { display: none; }
+.tab { padding: 0 12px; }

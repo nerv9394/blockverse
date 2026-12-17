@@ -608,7 +608,11 @@ clamped to two lines (tap to open; sky and surroundings show only when opened); 
 pills, more as one line (`.folkline`, 「此處 5 人：」) turning through their names every 2.2s (`tickerTimer`; tap the name to meet
 them, ▾ opens all as pills, tapping those folds back) (owner: 「人物一多就不好看，壓下面像 promote 一行跳，要睇再打開」). Nothing is
 painted behind text one reads: the landscape, sun / moon and weather live only in a `.band` behind the room's name (the old
-`.views::before/::after` backdrop and `#fx` are switched off). Tapping the title folds the card (`blockverse.fold`). The history
+`.views::before/::after` backdrop and `#fx` are switched off). Tapping the title folds the card (`blockverse.fold`). Three tabs (owner 2026-12-17: 「現場文字只要 popup 剛發生，like message；
+show all 或者去新 tab 睇，tab 加 history」): 江湖 = the room panel and under it the live strip `#live` (`liveMode`: a copy of
+each line since your own last command, `mirror`, cleared by `freshLive` when you run one; at most `LIVE_MAX` 10, each a small
+notice card), with 全部記錄 › (`#allBtn`); 記錄 = the whole history `#log`; 聊天. Lines rewritten in place go through `setLine`
+so both copies follow. Before a character exists (making one) 江湖 shows the history itself. The history
 (`#log`) keeps only a quiet marker of the way walked (`.moved`: — 廣場邊 → 北大街 —), its first line fading in under the panel;
 plain steps are not echoed. It stays at its end unless the player's own finger or wheel scrolled it up (layout changes never
 unpin it). Speech (a plain line with 「 near its start, `.speech`) and NPC lines carry a jade bar; notes stay small. 清屏 clears

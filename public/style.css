@@ -387,3 +387,17 @@ body[data-weather="wind"] .fx { opacity: 1; background-image: repeating-linear-g
 .log .title[data-kind]::before { width: 22px; height: 22px; vertical-align: -3px; }
 /* the opening banner */
 .log .banner { height: 0; padding-bottom: 41.6%; margin: 4px 0 2px; background: var(--art-banner) center / contain no-repeat; animation: inkin .9s ease-out both; }
+
+/* ===== the scene apart from the rest (owner 2026-12-17): each room shown is one card; speech, fights and notes run outside it ===== */
+.log .scene { margin: 14px 0 10px; padding: 4px 14px 10px; border-radius: 12px; position: relative;
+  background: linear-gradient(180deg, rgba(255, 240, 210, .055), rgba(255, 240, 210, .02));
+  border: 1px solid rgba(226, 182, 92, .22); box-shadow: 0 6px 18px rgba(0, 0, 0, .35); animation: inkin .3s ease-out both; }
+.log .scene p { animation: none; }
+.log .scene .title { margin-top: 8px; }
+.log .scene .sys { font-size: 14.5px; }
+.log .scene .pill { display: inline-block; margin: 6px 8px 0 0; padding: 2px 10px; border-radius: 999px; font-size: 14.5px;
+  background: rgba(120, 194, 160, .1); border: 1px solid rgba(120, 194, 160, .3); text-decoration: none; }
+.log .scene .exits { margin-top: 8px; padding-top: 6px; border-top: 1px dashed rgba(226, 182, 92, .25); }
+/* outside the card: speech with a bar, notes small and quiet */
+.log > .speech, .log > .npc { padding-left: 10px; border-left: 2px solid rgba(166, 224, 203, .45); color: #e8dcc1; }
+.log > .sys { font-size: 14.5px; }

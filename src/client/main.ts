@@ -62,11 +62,15 @@ function guestUid(): string {
 
 // ---------- output ----------
 
+/** While a room is being shown, its lines go into one scene card (owner 2026-12-17: scenes apart from everything else). */
+let sink: HTMLElement | null = null;
 function out(text: string, cls = ""): HTMLParagraphElement {
   const p = document.createElement("p");
+  // someone speaking (「…」 near the start of a plain line) reads as speech, set apart from narration
+  if (!cls && !sink && /^[^「\n]{1,16}「/.test(text)) cls = "speech";
   if (cls) p.className = cls;
   p.textContent = text;
-  logEl.append(p);
+  (sink ?? logEl).append(p);
   while (logEl.childElementCount > 400) logEl.firstElementChild!.remove();
   toEnd(logEl);
   return p;
@@ -257,6 +261,16 @@ function showRoom(): void {
     return;
   }
   walkLine = null;
+  const card = document.createElement("section");
+  card.className = "scene";
+  logEl.append(card);
+  sink = card;
+  try { sceneLines(p, v); } finally { sink = null; }
+  toEnd(logEl);
+  drawMap();
+  updateStatus();
+}
+function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   out(`【${v.title}】`, "title").dataset.kind = artKind(game.world.get(p.x, p.y));
   if (v.desc) out(v.desc);
   const sky = game.world.isTown(p.x, p.y) || !v.scene ? [skyLine(game.time), weatherLine(game.world.seed, game.time)].filter(Boolean).join("") : "";
@@ -265,15 +279,13 @@ function showRoom(): void {
   const details = v.scene ? Object.keys(v.scene.details) : [];
   if (details.length) out(tr("你可以仔細看看：{0}", details.join("、")), "sys");
   const pile = Object.entries(game.ground.get(`${p.x},${p.y}`) ?? {});
-  if (pile.length) out(tr("  地上有：{0}", pile.map(([id, n]) => `${C.items.get(id)?.name ?? id}${n > 1 ? ` × ${n}` : ""}`).join("、")), "sys");
-  for (const n of game.npcsAt(p.x, p.y)) outTap(`  ${npcLabel(n.def)}(${cap(n.def.ids[0])})`, "npc", () => npcChips(n.def));
+  if (pile.length) out(tr("地上有：{0}", pile.map(([id, n]) => `${C.items.get(id)?.name ?? id}${n > 1 ? ` × ${n}` : ""}`).join("、")), "sys");
+  for (const n of game.npcsAt(p.x, p.y)) outTap(`${npcLabel(n.def)}(${cap(n.def.ids[0])})`, "npc pill", () => npcChips(n.def));
   for (const other of game.players.values()) {
     if (other.id !== ME && other.x === p.x && other.y === p.y && other.character && !other.gone) out(other.away ? tr("{0}站在這裡，一動也不動。（斷線中）", other.character.name) : tr("{0}站在這裡。", other.character.name), "say");
   }
   const exits = v.exits.map((d) => `${tr(DIRS[d].zh)}(${d})`);
-  out(exits.length ? tr("    出口：{0}", exits.join("、")) : tr("    這裡沒有明顯的出口。"), "exits");
-  drawMap();
-  updateStatus();
+  out(exits.length ? tr("出口：{0}", exits.join("、")) : tr("這裡沒有明顯的出口。"), "exits");
 }
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

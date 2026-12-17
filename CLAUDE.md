@@ -599,6 +599,10 @@ Doing things from the map (owner 2026-12-17: 「基本動作點地圖自動執�
 map (`hereMenu`); tapping a square with people walks there and opens them on arrival (`arriveMenu`, `openPeopleHere`, run
 after `showRoom`); holding a square `MAP_HOLD` 450ms opens `squareMenu` (走過去, each person there, 挖這格 beside you outside
 town, 看那邊 described by the client).
+Scenes apart (owner 2026-12-17: 「場景跟其他輸出更有條理分開」): `showRoom` writes the room into one `section.scene` card
+(`sink` makes `out` append there): title with its seal, description, sky and surroundings, people as tappable pills
+(`.pill`), exits under a dashed rule. Outside the card, speech (a plain line with 「 near its start becomes `.speech`)
+and NPC lines carry a jade bar; notes stay small.
 Look (owner 2026-12-17: 「UI 十分吸引」, 「圖像功夫」): a lamplit scroll at night. style.css ends with a paint-only theme (same
 boxes and heights, so `layoutNav` measures the same): serif narration (`--serif`), the rank a cinnabar seal, gold-ink gauges,
 lacquered chips, a gold hairline over the trays, the newest line inking in. Pictures are SVG drawn by `tools/make_art.py`

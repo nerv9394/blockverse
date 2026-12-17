@@ -734,3 +734,7 @@ body:has(.scene.wiz) .controls { display: none; }
 .popup { box-shadow: 0 -10px 24px rgba(0, 0, 0, .35); background: linear-gradient(180deg, #3a3024, #2a2219); border-top: 1px solid rgba(226, 182, 92, .45); }
 .popup .chip { background: linear-gradient(180deg, #4a3c2c, #362c21); }
 .popnote { background: rgba(255, 240, 210, .08); }
+/* no flash at each step (owner 2026-12-17: 「每行一步場景會閃一下」): the card itself never fades, only its words do, and only on a
+   room of another name; the painted band is carried over */
+.scenebox.fresh .scene { animation: none; }
+.scenebox.fresh .scene > :not(.band) { animation: inkin .3s ease-out both; }

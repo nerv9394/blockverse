@@ -388,10 +388,16 @@ function showRoom(): void {
   card.className = "scene";
   card.dataset.kind = artKind(p.x, p.y); // which landscape the band shows (art.css, owner 2026-12-17)
   // the picture of the place (landscape, sun or moon, weather) sits in a band behind the room's name only, never behind words to read
-  const band = document.createElement("div");
-  band.className = "band";
-  band.setAttribute("aria-hidden", "true");
-  band.innerHTML = '<i class="sky"></i><i class="wx"></i>';
+  // the old card's band is carried over, so the painted picture is not drawn afresh at every step (owner 2026-12-17: 「每行一步
+  // 場景會閃一下」); a new one only when there is none yet
+  let band = sceneEl.querySelector<HTMLElement>(":scope > .scene > .band");
+  if (!band) {
+    band = document.createElement("div");
+    band.className = "band";
+    band.setAttribute("aria-hidden", "true");
+    band.innerHTML = '<i class="sky"></i><i class="wx"></i>';
+  }
+  const sameRoom = sceneEl.querySelector<HTMLElement>(":scope > .scene > .title")?.textContent === `【${v.title}】`;
   card.append(band);
   sink = card;
   try { sceneLines(p, v); } finally { sink = null; }
@@ -401,7 +407,8 @@ function showRoom(): void {
   sceneEl.classList.toggle("fold", sceneFold);
   sceneEl.hidden = view !== "here";
   sceneEl.scrollTop = 0;
-  sceneEl.classList.remove("fresh"); void sceneEl.offsetWidth; sceneEl.classList.add("fresh");
+  // the card fades in only on reaching a room of another name, not at every step along the same street or field
+  if (!sameRoom) { sceneEl.classList.remove("fresh"); void sceneEl.offsetWidth; sceneEl.classList.add("fresh"); }
   sceneMore();
   // the history keeps every room too, whole and still (owner 2026-12-17: 「記錄可以所有都包入去，連場景」): a copy with nothing to tap
   const past = card.cloneNode(true) as HTMLElement;

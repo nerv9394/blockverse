@@ -629,7 +629,8 @@ things on the ground (撿), details (look).
 Scenes apart (owner 2026-12-17: 「場景跟其他輸出更有條理分開」, 「history 分開，場景基本上不會再看」, 「舊場景不應互動」, then 「太多
 overlap」): the room you stand in lives in its own panel `#scene` (`.scenebox`, above the log, at most 60% of the text area,
 solid, scrolling inside); `showRoom` rebuilds it each time (`sink` makes `out` write into the card), so old rooms never stay
-tappable. Inside (CSS `order`): exits named by where they lead and things on the ground first; then the description
+tappable. The painted `.band` is carried from the old card into the new one, and only the words fade in, only on reaching a room of
+another name (owner 2026-12-17: 「每行一步場景會閃一下」). Inside (CSS `order`): exits named by where they lead and things on the ground first; then the description
 clamped to two lines (tap to open; sky and surroundings show only when opened); people right under the room's name (moved from the foot, owner: 「人物放上面比較好，不易被擋」, so notices never cover
 them): one or two as pills, more as one line (`.folkline`, 「此處 5 人：」) turning through their names every 2.2s (`tickerTimer`; tap the name to meet
 them, ▾ opens all as pills, tapping those folds back) (owner: 「人物一多就不好看，壓下面像 promote 一行跳，要睇再打開」). Nothing is

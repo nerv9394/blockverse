@@ -257,7 +257,7 @@ function updateStatus(): void {
   const p = game?.players.get(ME);
   const m = p?.martial;
   const name = p?.character?.name;
-  $("who").replaceChildren(document.createTextNode(name ?? "Blockverse"));
+  $("who").replaceChildren(document.createTextNode(name ?? tr("方寸江湖")));
   if (m) { const r = document.createElement("small"); r.textContent = rankOf(m.exp, m); $("who").append(r); }
   // the 時辰, or how the link to a room stands (斷線 while a guest tries to rejoin)
   $("clock").textContent = rejoin && mode === "local" ? tr("斷線・重連中")
@@ -2203,7 +2203,7 @@ function openWorld(seed: string, note?: string): void {
   seen = null;
   loadChat();
   { const b = document.createElement("div"); b.className = "banner"; b.setAttribute("aria-hidden", "true"); logEl.append(b); }
-  out(tr("══ Blockverse ══　世界「{0}」", seed), "title");
+  out(tr("══ 方寸江湖 ══　世界「{0}」", seed), "title");
   if (note) out(note, "sys");
   liveEl.replaceChildren();
   if (!me().character) { startWizard(); showView(view); }

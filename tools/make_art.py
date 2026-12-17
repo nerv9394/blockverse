@@ -65,7 +65,7 @@ banner = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150">
 <path fill="url(#h)" d="M0 150 L0 112 L34 84 L52 98 L84 60 L110 92 L132 80 L160 110 L188 96 L214 120 L250 94 L280 112 L312 86 L340 104 L360 96 L360 150Z" opacity=".55"/>
 <path fill="url(#h)" d="M0 150 Q60 112 110 132 Q170 108 220 134 Q290 110 360 128 L360 150Z"/>
 <path fill="none" stroke="{GOLD}" stroke-width="1.6" stroke-linecap="round" d="M190 60 q10 -8 20 -2 q8 -10 22 -8 M210 58 l-4 8"/>
-<text x="180" y="112" text-anchor="middle" font-family="Noto Serif TC, Songti TC, STSong, PMingLiU, serif" font-size="34" font-weight="700" letter-spacing="10" fill="#f6d98f">江湖</text>
+<text x="180" y="112" text-anchor="middle" font-family="Noto Serif TC, Songti TC, STSong, PMingLiU, serif" font-size="30" font-weight="700" letter-spacing="8" fill="#f6d98f">方寸江湖</text>
 <text x="180" y="134" text-anchor="middle" font-family="Georgia, serif" font-size="12" letter-spacing="6" fill="{GOLD}" opacity=".85">BLOCKVERSE</text>
 <rect x="246" y="94" width="18" height="18" rx="2" fill="#b3341f" transform="rotate(-6 255 103)"/>
 <text x="255" y="107.5" text-anchor="middle" font-family="Noto Serif TC, Songti TC, serif" font-size="11" fill="#fff1e0" transform="rotate(-6 255 103)">俠</text>

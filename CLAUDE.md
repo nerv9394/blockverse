@@ -635,6 +635,11 @@ into `public/art.css` (data URIs; edit the script, never the css): a gold-ink la
 panel's title band (see Scenes apart), a seal picture beside each room name by its ground
 (`artKind(tile)` → `data-kind`: mountain, water, town, hall, temple, field, cave, shop, road), brush icons in the dock, and
 an opening banner (`.banner`). All original art; no outside images or fonts.
+App name and icon (owner 2026-12-17: 「app icon 同 app 名稱，中文」): the game is called 方寸江湖 on screen (title, home-screen name,
+banner, the opening line; the repo and code keep Blockverse). 方寸 is a small square (the world's blocks) and 方寸山 of
+《西遊記》; the icon (`tools/icon.svg`, rendered to `public/icons/` at 512, 192, 180 apple-touch and 64 favicon by a headless
+Chrome screenshot) is a gold square frame, gold-ink hills and mist, a moon with a crane, and a cinnabar 方寸 seal.
+`public/manifest.webmanifest` (standalone, portrait, relative paths for GitHub Pages) makes it installable.
 說明 is paged (`data/help.ts`, HELP_TOPICS: 入門 角色 武功 戰鬥 物品 買賣 任務 技藝 聊天 幫派 建造 多人 設定): `help` lists pages
 as chips, `help <頁>` shows one. 44px touch targets, 16px inputs. No double-tap zoom: touch-action manipulation everywhere, and a quick second touchend is
 dropped page-wide (a button still gets its click; a swipe, moved over 10px, is left alone so it scrolls). UI and game text in Traditional Chinese, Taiwan written style (台灣書面語; owner's wish

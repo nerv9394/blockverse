@@ -569,6 +569,9 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `post` action (through the parser 「，」 and a closing 「。」 were lost). `read` opens `#noteSheet` (`openNotes`; owner:
   「read list 可以直按 popup 睇？」): the notes newest first as rows (number, title, latest status, author), a tap shows the note
   with the developer's answers under it, ‹ 返回列表 and 投字條…; `read <n>` opens that note.
+  Kinds (owner 2026-12-18: 「公開意見箱可以揀留言類型：一般、bug、許願」): `NOTE_KINDS` (game.ts), `post.kind` kept on the note when it
+  is one of them; the public box's form has three choices (`boxKind`), the list and the note show a coloured tag, and
+  /feedback puts it before the title (`[bug] 標題`).
 - Which kind of world (owner 2026-12-18: 「公開、私人、offline 畫面有明顯不同」): `body[data-world]` solo | room | public, set in
   `updateStatus`; a tag in the top bar (`#worldTag`: 單機 gold, 房間 <code> blue, 公開世界 jade; tap = the ☰ sheet) and the top
   bar tinted with a coloured line across the top for a room (blue) or the public world (jade); 連線中 left the clock.

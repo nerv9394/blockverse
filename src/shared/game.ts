@@ -129,7 +129,7 @@ export type Action =
   | { type: "study"; player: string; item: string; times?: number }
   | { type: "heal"; player: string; target?: string }
   /** Living among others: notice board, clans, nickname, keeping things, forgetting a skill, praise. */
-  | { type: "post"; player: string; title: string; text: string }
+  | { type: "post"; player: string; title: string; text: string; kind?: string }
   | { type: "clan"; player: string; op: "create" | "invite" | "join" | "leave" | "say"; name?: string }
   | { type: "nick"; player: string; nick: string }
   | { type: "breakthrough"; player: string }
@@ -353,7 +353,10 @@ export const SAVE_VERSION = 5;
 export const PAWN_RATE = 0.6;
 export const STOCK_MAX = 20;
 
-export interface BoardNote { id: number; author: string; title: string; text: string; time: number }
+/** `kind` (owner 2026-12-18, the public 意見箱): what the note is, one of NOTE_KINDS; none on older notes. */
+export interface BoardNote { id: number; author: string; title: string; text: string; time: number; kind?: string }
+/** Kinds of note in the box: 一般 (anything), bug (something broken), 許願 (a wish for the game). */
+export const NOTE_KINDS = ["一般", "bug", "許願"] as const;
 export interface Clan { name: string; leader: string; members: string[]; invited: string[] }
 
 export class Game {

@@ -6,7 +6,7 @@ import { ATTRS, TRAIT_MAX, traitNames, checkDesc, checkName, describeCharacter, 
 import { helpTopic, parse, parseNumber, teachWord, verbOf, type Guess } from "../shared/commands.js";
 import { HELP_TOPICS } from "../shared/data/help.js";
 import { C } from "../shared/content.js";
-import { Game, canStep, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
+import { Game, NOTE_KINDS, canStep, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
 import { QUEST_MAX, actives } from "../shared/quests.js";
 import { degreeNames, virtueName, formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
 import { TICK_MS, clockAt, formatClock, skyLine, weatherAt, weatherLine } from "../shared/time.js";
@@ -705,7 +705,10 @@ function openNotes(id?: number): void {
   const n = id !== undefined ? game.board.find((x) => x.id === id) : undefined;
   $("noteBack").hidden = !n;
   if (n) {
-    body.append(el("div", "note-title", tr("第 {0} 號・{1}", n.id, n.title)), el("div", "note-meta", tr("{0}・{1}", n.author, formatClock(n.time))),
+    const t = el("div", "note-title", "");
+    if (n.kind) t.append(el("span", `note-kind k-${n.kind}`, tr(n.kind)));
+    t.append(tr("第 {0} 號・{1}", n.id, n.title));
+    body.append(t, el("div", "note-meta", tr("{0}・{1}", n.author, formatClock(n.time))),
       el("div", "note-text", n.text));
     for (const r of game.public ? FEEDBACK_REPLIES[n.id] ?? [] : []) {
       const d = el("div", "note-reply", "");
@@ -720,7 +723,10 @@ function openNotes(id?: number): void {
       const row = document.createElement("button");
       row.className = "note-row";
       const st = noteStatus(x.id);
-      row.append(el("span", "note-no", `${x.id}`), el("span", "note-head", x.title), ...(st ? [el("span", "note-status", st)] : []),
+      const head = el("span", "note-head", "");
+      if (x.kind) head.append(el("span", `note-kind k-${x.kind}`, tr(x.kind)));
+      head.append(x.title);
+      row.append(el("span", "note-no", `${x.id}`), head, ...(st ? [el("span", "note-status", st)] : []),
         el("span", "note-meta", x.author));
       row.onclick = () => openNotes(x.id);
       body.append(row);
@@ -1779,6 +1785,7 @@ $("joinForm").addEventListener("submit", (e) => {
 });
 
 /** The form for a note in the square's box: a title and the text, sent as `post`. */
+let boxKind: string = NOTE_KINDS[0];
 function openBox(): void {
   const pub = game.public;
   $("boxLabel").textContent = tr("投進{0}", tr(boxName(game)));
@@ -1787,6 +1794,16 @@ function openBox(): void {
   ($("boxTitle") as HTMLInputElement).value = "";
   ($("boxText") as HTMLTextAreaElement).value = "";
   ($("boxText") as HTMLTextAreaElement).maxLength = pub ? 300 : 200;
+  // in the public 意見箱 a note says what it is (owner 2026-12-18: 「留言類型 一般 bug 許願」)
+  const kinds = $("boxKinds");
+  kinds.hidden = !pub;
+  kinds.replaceChildren(...NOTE_KINDS.map((k) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip kind" + (k === boxKind ? " on" : ""); b.textContent = tr(k);
+    b.setAttribute("role", "radio"); b.setAttribute("aria-checked", String(k === boxKind));
+    b.onclick = () => { boxKind = k; for (const c of kinds.children) { c.classList.toggle("on", c === b); c.setAttribute("aria-checked", String(c === b)); } };
+    return b;
+  }));
   showMain();
   $("boxSheet").hidden = false;
   placeSheet($("boxSheet"));
@@ -1803,7 +1820,7 @@ $("boxForm").addEventListener("submit", (e) => {
   if (!text) { $("boxHint").textContent = tr("要寫內容。"); $("boxText").focus(); return; }
   $("boxSheet").hidden = true;
   // straight as an action: through the parser 「，」 and a closing 「。」 would be taken for separators and lost
-  act({ type: "post", player: ME, title, text });
+  act({ type: "post", player: ME, title, text, ...(game.public ? { kind: boxKind } : {}) });
 });
 
 /** A fade at the bottom of the chips while more of them are below. */

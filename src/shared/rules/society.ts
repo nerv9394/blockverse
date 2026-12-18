@@ -2,7 +2,7 @@
 import { useArt } from "../skills.js";
 import { C } from "../content.js";
 import type { Action, Game, Player, Result } from "../game.js";
-import { SAY_MAX, oneLine } from "../game.js";
+import { NOTE_KINDS, SAY_MAX, oneLine } from "../game.js";
 
 import { t as tr } from "../i18n.js";
 /** A clan costs this much (文) to found; names are 2 to 8 characters. */
@@ -32,7 +32,8 @@ export function societyRules(g: Game, p: Player, a: Action): Result | undefined 
       const title = clean(a.title, 20), text = clean(a.text, g.public ? 300 : SAY_MAX);
       if (!title || !text) return { ok: false, message: tr("用法：post <標題> <內容>") };
       const id = (g.board[g.board.length - 1]?.id ?? 0) + 1;
-      g.board.push({ id, author: p.name, title, text, time: g.time });
+      const kind = (NOTE_KINDS as readonly string[]).includes(a.kind ?? "") ? a.kind : undefined;
+      g.board.push({ id, author: p.name, title, text, time: g.time, ...(kind ? { kind } : {}) });
       while (g.board.length > (g.public ? PUBLIC_BOARD_MAX : BOARD_MAX)) g.board.shift();
       g.room(p, tr("{0}往{1}裡投了一張字條。", p.name, tr(boxName(g))));
       const notes = p.martial && (p.martial.skills.literate?.lv ?? 0) > 0 ? useArt(p.martial, "shufa", 1, p.character) : [];

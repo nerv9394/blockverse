@@ -120,7 +120,7 @@ export class Room {
 
   /** Every note in the 意見箱 as plain text, oldest first (no names of who is online, nothing else of the world). */
   feedback() {
-    const notes = this.game.board.map((n) => `#${n.id}\t${n.author}\t${n.title}\t${n.text}`);
+    const notes = this.game.board.map((n) => `#${n.id}\t${n.author}\t${n.kind ? `[${n.kind}] ` : ""}${n.title}\t${n.text}`);
     const head = `方寸江湖 公開世界 意見箱：${notes.length} 張（遊戲時間 ${this.game.time}）`;
     return new Response([head, ...notes].join("\n") + "\n", {
       headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "access-control-allow-origin": "*" },

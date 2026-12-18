@@ -85,3 +85,15 @@ test("in the public world a taken name gets a number; the player keeps it by id 
   h.apply({ type: "create", player: "a", name: "x", race: "human", gender: "male", roll: 1, total: true });
   assert.equal(h.apply({ type: "create", player: "b", name: "x", race: "human", gender: "male", roll: 2, total: true }).ok, false);
 });
+
+test("a note in the box keeps its kind if it is one of the kinds", () => {
+  const g = new Game("kinds", 6);
+  g.public = true;
+  g.addPlayer("a", "x");
+  g.apply({ type: "create", player: "a", name: "甲", race: "human", gender: "male", roll: 1, total: true });
+  assert.ok(g.apply({ type: "post", player: "a", title: "卡住", text: "地圖卡住，按什麼都沒反應。", kind: "bug" }).ok);
+  assert.ok(g.apply({ type: "post", player: "a", title: "想要", text: "多些門派", kind: "<b>" }).ok);
+  assert.equal(g.board[0].kind, "bug");
+  assert.equal(g.board[0].text, "地圖卡住，按什麼都沒反應。");
+  assert.equal(g.board[1].kind, undefined);
+});

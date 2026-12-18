@@ -334,8 +334,15 @@ function updateStatus(): void {
   $("who").replaceChildren(document.createTextNode(name ?? tr("方寸江湖")));
   if (m) { const r = document.createElement("small"); r.textContent = rankOf(m.exp, m); $("who").append(r); }
   // the 時辰, or how the link to a room stands (斷線 while a guest tries to rejoin)
+  // which kind of world this is, plain at a glance (owner 2026-12-18: 「公開、私人、offline 畫面有明顯不同」): a tag and a colour
+  const kind = game?.public ? "public" : mode !== "local" || rejoin ? "room" : "solo";
+  document.body.dataset.world = kind;
+  const tag = $("worldTag");
+  tag.textContent = kind === "public" ? tr("公開世界") : kind === "room" ? tr("房間 {0}", roomCode) : tr("單機");
+  tag.hidden = !game?.players.get(ME)?.character;
+  tag.onclick = () => openWorlds();
   $("clock").textContent = rejoin && mode === "local" ? tr("斷線・重連中")
-    : (mode !== "local" ? tr("連線中・") : "") + (game ? formatClock(game.time).replace(/^第\d+日 /, "") + (weatherAt(game.world.seed, game.time) ? `・${tr(weatherAt(game.world.seed, game.time)!.name)}` : "") : "");
+    : (game ? formatClock(game.time).replace(/^第\d+日 /, "") + (weatherAt(game.world.seed, game.time) ? `・${tr(weatherAt(game.world.seed, game.time)!.name)}` : "") : "");
   // the picture behind the text follows the hour and the weather (art.css, style.css: body[data-sky], body[data-weather])
   if (game) {
     const sc = clockAt(game.time).shichen;
@@ -683,18 +690,51 @@ function identify(id: string): void {
 
 function boardView(id?: number): void {
   if (!game.world.placeAt(me().x, me().y)?.text?.board) { out(tr("這裡沒有留言箱。"), "err"); return; }
-  if (!game.board.length) { out(tr("{0}裡還是空的。打 post <標題> <內容> 投一張字條進去。", tr(boxName(game))), "sys"); return; }
-  if (id !== undefined) {
-    const n = game.board.find((x) => x.id === id);
-    if (!n) { out(tr("沒有這張字條。"), "err"); return; }
-    // in the public world the developer's answers follow the note, like comments under an issue
-    const answers = (game.public ? FEEDBACK_REPLIES[n.id] ?? [] : []).map((r) => tr("  ↳ 開發者〔{0}〕{1}：{2}", tr(r.status), r.date, r.text));
-    out([tr("【第 {0} 號】{1}　（{2}，{3}）\n{4}", n.id, n.title, n.author, formatClock(n.time), n.text), ...answers].join("\n"), "box");
-    return;
-  }
-  const mark = (id: number) => { const r = game.public ? FEEDBACK_REPLIES[id] : undefined; return r?.length ? tr("〔{0}〕", tr(r[r.length - 1].status)) : ""; };
-  out(tr("{0}：\n{1}\n（read <號碼> 看內容）", tr(boxName(game)), game.board.slice(-15).map((n) => `  ${String(n.id).padStart(3)}. ${mark(n.id)}${n.title}（${n.author}）`).join("\n")), "box");
+  if (id !== undefined && !game.board.some((x) => x.id === id)) { out(tr("沒有這張字條。"), "err"); return; }
+  // the box opens as a sheet (owner 2026-12-18: 「read list 可以直按 popup 睇？」): the list, newest first, each a tap; a note
+  // shows with the developer's answers under it in the public world, like comments under an issue
+  openNotes(id);
 }
+
+const noteStatus = (id: number) => { const r = game.public ? FEEDBACK_REPLIES[id] : undefined; return r?.length ? tr(r[r.length - 1].status) : ""; };
+function openNotes(id?: number): void {
+  const body = $("noteBody");
+  body.replaceChildren();
+  const el = (tag: string, cls: string, text: string) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
+  $("noteLabel").textContent = tr(boxName(game));
+  const n = id !== undefined ? game.board.find((x) => x.id === id) : undefined;
+  $("noteBack").hidden = !n;
+  if (n) {
+    body.append(el("div", "note-title", tr("第 {0} 號・{1}", n.id, n.title)), el("div", "note-meta", tr("{0}・{1}", n.author, formatClock(n.time))),
+      el("div", "note-text", n.text));
+    for (const r of game.public ? FEEDBACK_REPLIES[n.id] ?? [] : []) {
+      const d = el("div", "note-reply", "");
+      d.append(el("span", "note-status", tr(r.status)), el("span", "note-meta", tr("開發者・{0}", r.date)), el("div", "note-text", r.text));
+      body.append(d);
+    }
+    if (game.public && !(FEEDBACK_REPLIES[n.id] ?? []).length) body.append(el("div", "note-meta", tr("開發者還沒有回覆。")));
+  } else if (!game.board.length) {
+    body.append(el("div", "note-meta", tr("箱裡還是空的。按「投字條…」寫第一張。")));
+  } else {
+    for (const x of [...game.board].reverse()) {
+      const row = document.createElement("button");
+      row.className = "note-row";
+      const st = noteStatus(x.id);
+      row.append(el("span", "note-no", `${x.id}`), el("span", "note-head", x.title), ...(st ? [el("span", "note-status", st)] : []),
+        el("span", "note-meta", x.author));
+      row.onclick = () => openNotes(x.id);
+      body.append(row);
+    }
+  }
+  showMain();
+  $("noteSheet").hidden = false;
+  placeSheet($("noteSheet"));
+  body.scrollTop = 0;
+}
+$("noteClose").onclick = () => { $("noteSheet").hidden = true; };
+$("noteSheet").addEventListener("click", (e) => { if (e.target === $("noteSheet")) $("noteSheet").hidden = true; });
+$("noteBack").onclick = () => openNotes();
+$("notePost").onclick = () => { $("noteSheet").hidden = true; openBox(); };
 
 function fingerView(name: string): void {
   const o = [...game.players.values()].find((x) => x.character && (x.name === name || x.id === name));
@@ -1762,7 +1802,8 @@ $("boxForm").addEventListener("submit", (e) => {
   if (!title) { $("boxHint").textContent = tr("要寫一個標題。"); $("boxTitle").focus(); return; }
   if (!text) { $("boxHint").textContent = tr("要寫內容。"); $("boxText").focus(); return; }
   $("boxSheet").hidden = true;
-  run(`post ${title} ${text}`);
+  // straight as an action: through the parser 「，」 and a closing 「。」 would be taken for separators and lost
+  act({ type: "post", player: ME, title, text });
 });
 
 /** A fade at the bottom of the chips while more of them are below. */
@@ -3172,7 +3213,7 @@ $("cmdForm").hidden = false;
 document.body.classList.toggle("typing-off", !typingOn);
 translatePage();
 layoutNav();
-{ const replace = () => { placePopup(); for (const id of ["worldSheet", "joinSheet", "boxSheet"]) if (!$(id).hidden) placeSheet($(id)); if (pinned.get(logEl)) toEnd(logEl); };
+{ const replace = () => { placePopup(); for (const id of ["worldSheet", "joinSheet", "boxSheet", "noteSheet"]) if (!$(id).hidden) placeSheet($(id)); if (pinned.get(logEl)) toEnd(logEl); };
   addEventListener("resize", replace); visualViewport?.addEventListener("resize", replace); }
 let last: string | null = null;
 try { last = localStorage.getItem("blockverse.last"); } catch { /* ignore */ }

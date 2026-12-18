@@ -441,6 +441,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}{1}是一位{2}{3}，外表看起來{4}。	{0}{1} is a {2}{3}, who looks {4}.
 {0}{1}走了。	{0} {1} leaves.
 {0}×{1}（有{2}）	{0}×{1} (have {2})
+{0}・{1}	{0} · {1}
 {0}一個筋斗翻上雲頭，眨眼就不見了。	{0} turns a somersault up onto a cloud and is gone in the blink of an eye.
 {0}一聲令下，{1}名兵丁吶喊著殺向{2}！	At {0}'s command, {1} soldiers charge {2} with a roar!
 {0}上了{1}的船，船慢慢地划遠了。	{0} boards {1}'s boat, and the boat slowly rows away.
@@ -798,6 +799,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ……不料御史參了你一本，說你貪贓枉法：革去官職，家產罰沒一半	...but a censor impeached you for corruption: stripped of your posts, with half your property fined
 ……你隱約覺得，自己身上還有些說不出的與眾不同。	...you have a vague feeling there's something about you that sets you apart, though you can't say what.
 ‹ 返回	‹ Back
+‹ 返回列表	‹ Back to the list
 ⌨ 打字	⌨ Type
 ⌨ 收起打字	⌨ Hide typing
 ══ 公開世界 ══	══ Public world ══
@@ -2089,6 +2091,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 公孫策放下卷宗，拱手道：「足下是來投效開封府的？」	Gongsun Ce sets down a case file and clasps his hands: "Have you come to serve Kaifeng, sir?"
 公孫策道：「大人不收送禮的，不收說情的。足下若在官場上沾過一文髒錢，就不必開口了。若是乾乾淨淨，又有幾分俠名，不妨當面向大人說一句為民請命的話。」	Gongsun Ce says: "His Lordship takes no gifts and hears no pleas for favour. If you've ever touched a single dirty coin in office, sir, don't bother opening your mouth. If your hands are clean, and you have some name for gallantry, you might say to His Lordship's face a word for the people's cause."
 公孫策道：「龍頭鍘鍘皇親國戚，虎頭鍘鍘貪官污吏，狗頭鍘鍘土豪惡霸。這三口鍘，是聖上御賜的。」	Gongsun Ce says: "The dragon-head guillotine is for royal kin, the tiger-head for corrupt officials, the dog-head for local tyrants and bullies. These three guillotines were granted by His Majesty himself."
+公開世界	Public world
 公開世界只能建立新角色。	The public world takes new characters only.
 公開世界只能建立新角色（單機角色不能帶進來）。	The public world takes new characters only (single-player characters cannot be brought in).
 公開世界（聊天・意見箱）	Public world (chat · feedback box)
@@ -2484,7 +2487,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 喝	drink
 喝道：「先替我探明新野虛實，再來領兵！」	shouts: "Scout out Xinye for me first, then come and lead troops!"
 單刀	single sabre
-單機	Single-player
+單機	Solo
 單騎救主	Riding Alone to Save the Young Lord
 嘆道：「先生與備素不相識……若是見過臥龍先生的人，備方敢相託。」	sighs: "You and I are strangers, sir... only with one who has met Master Sleeping Dragon would I dare trust this."
 噓呵吸嘻吹呼	xu he xi xi chui hu
@@ -3503,6 +3506,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 房號是 6 個英文字母或數字。	A room code is 6 letters or digits.
 房號還沒有放出來，稍後再試……	The room code hasn't been released yet; trying again shortly...
 房號（6 個字母）	Room code (6 letters)
+房間 {0}	Room {0}
 房間 {0}{1}	Room {0}{1}
 房間已經由別人接手，你改為加入。	Someone else has taken over the room; you'll join instead.
 房間已經開好（開在你的手機上）。\n房號：{0}　密碼：{1}\n朋友在 ☰ →「多人房間」→「加入房間」填上就能進來。	Room open (hosted on your phone).\nCode: {0}  Password: {1}\nFriends enter them in ☰ → "Multiplayer rooms" → "Join a room".
@@ -5137,6 +5141,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 笙|鳳	sheng|phoenix
 符籙	Talismans
 符籙：用黃紙（說書先生有賣）和硃砂（胡大夫有賣）畫符；用 use <符> 以真元催動：回春、護身、定身、火焰、遁地，打鬥時會出現按鈕。	Talismans: draw them with yellow paper (sold by the storyteller) and cinnabar (sold by Dr Hu); use <talisman> drives one with True Qi: healing, warding, binding, fire, earth escape; buttons for them appear in a fight.
+第 {0} 號・{1}	No. {0} · {1}
 第 {0} 路討伐大軍殺到！{1}橫刀立馬，大喝：「逆賊，拿命來！」	Punitive army number {0} arrives! {1} reins in, blade levelled, and roars: "Traitor, your life is mine!"
 第 {0} 道天雷劈了下來！{1}你被劈得渾身焦黑（氣 -{2}）。	Heavenly thunderbolt number {0} strikes! {1}You're blasted black all over (Vitality -{2}).
 第{0}日 {1}{2}	Day {0}, hour of {1}{2}
@@ -5159,6 +5164,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 箭樓	Arrow Tower
 箭道	Archery Range
 箱子|文具箱|百寶箱	box|writing box|treasure box
+箱裡還是空的。按「投字條…」寫第一張。	The box is still empty. Tap "Drop a note…" to write the first.
 築基中期	Foundation Building, middle
 築基丹	Foundation Pill
 築基初期	Foundation Building, early
@@ -6577,6 +6583,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 開房間	Open a room
 開新世界：輸入 seed	New world: enter a seed
 開水犀	water-parting rhino horn
+開發者・{0}	Developer · {0}
+開發者還沒有回覆。	No reply from the developer yet.
 開鎖	unlock
 開門 / 關門 / 鎖門 / 開鎖 <方向>：自己蓋的木門；鎖門要有鑰匙	open / close / lock / unlock <direction>: wooden doors you've built; locking needs a key
 閒聊	chat

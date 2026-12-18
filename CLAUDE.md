@@ -565,7 +565,13 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   ideas (`boxName` / `boxNote` in rules/society.ts; notes up to 300 characters, `PUBLIC_BOARD_MAX` 500 kept); in every other
   world it is a 留言箱 and says to use the public one. The room card shows the line under the description.
   Taps (owner 2026-12-18: 「意見箱可以有投入 button popup」): the room card has a row 意見箱 / 留言箱： 投字條… 看字條; 投字條… opens
-  `#boxSheet` (`openBox`: a title field, a text box, 投進去, 看箱裡的字條, and a hint on what a bug report needs), sent as `post`.
+  `#boxSheet` (`openBox`: a title field, a text box, 投進去, 看箱裡的字條, and a hint on what a bug report needs), sent straight as a
+  `post` action (through the parser 「，」 and a closing 「。」 were lost). `read` opens `#noteSheet` (`openNotes`; owner:
+  「read list 可以直按 popup 睇？」): the notes newest first as rows (number, title, latest status, author), a tap shows the note
+  with the developer's answers under it, ‹ 返回列表 and 投字條…; `read <n>` opens that note.
+- Which kind of world (owner 2026-12-18: 「公開、私人、offline 畫面有明顯不同」): `body[data-world]` solo | room | public, set in
+  `updateStatus`; a tag in the top bar (`#worldTag`: 單機 gold, 房間 <code> blue, 公開世界 jade; tap = the ☰ sheet) and the top
+  bar tinted with a coloured line across the top for a room (blue) or the public world (jade); 連線中 left the clock.
 - Claude reads it at https://blockverse.fangcunjianghu.workers.dev/feedback (plain text, one note a line: #id, author,
   title, text) on a schedule, fixes what is clear, and answers in src/shared/data/feedback.ts (`FEEDBACK_REPLIES` by note
   number: status 已收到 / 修好了 / 會做 / 考慮中 / 不打算做 / 問清楚, date, text). In the public world `read <n>` shows the replies under

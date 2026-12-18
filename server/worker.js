@@ -15,6 +15,7 @@ for (const [id, dict] of [["en", LOCALE_EN.dict]]) { const l = C.locales.get(id)
 const HOST = "room-server";
 /** Save the world every this many heartbeats while people are in (5 minutes), and whenever the last one leaves. */
 const SAVE_EVERY = 150;
+const DIRTY_SAVE = 5; // beats (10 s) after something a player did
 
 const CODE = /^[a-z0-9]{6}$/;
 /** The public world (owner 2026-12-18): no password, made on its first visit, at most PUBLIC_CAP people in at once.
@@ -131,7 +132,11 @@ export class Room {
     this.timer = setInterval(() => {
       if (!this.hs.guests()) { this.stopBeats(); return; }
       this.hs.act({ type: "tick", player: HOST });
-      if (++this.beats % SAVE_EVERY === 0) void this.save();
+      // what players did is kept within DIRTY_SAVE beats (owner 2026-12-18: a note in the 意見箱 was gone on coming back:
+      // a new deploy or an evicted room loses what was not yet written); quiet time still waits for SAVE_EVERY
+      ++this.beats;
+      const dirty = this.game.journal.some((e) => e.a.type !== "tick");
+      if (this.beats % SAVE_EVERY === 0 || (dirty && this.beats % DIRTY_SAVE === 0)) void this.save();
     }, TICK_MS);
   }
 

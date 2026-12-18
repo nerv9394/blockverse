@@ -316,7 +316,7 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
    Room server (owner 2026-12-15, Cloudflare free plan): `server/worker.js` (plain JS, imports `dist/shared`), one
    SQLite-backed Durable Object `Room` per code (`/room/<code>`, WebSocket): the same `HostSession` with a hidden host
    player `room-server` (moved far off) whose heartbeats move time only while someone is connected; `meta` {pass, seed,
-   gen} made on the first visit with `?create=1&pass=&seed=`; the world saved every 150 beats (5 min) and when the last one leaves (owner 2026-12-15: fewer writes, lean on the free plan lightly),
+   gen} made on the first visit with `?create=1&pass=&seed=`; the world saved every 150 beats (5 min), within `DIRTY_SAVE` 5 beats (10 s) of anything a player did (owner 2026-12-18: a note was lost on coming back, as a deploy restarts every room), and when the last one leaves (owner 2026-12-15: fewer writes, lean on the free plan lightly),
    without its journal. Tested in Node with fake WebSockets (test/server.test.mjs). Deployed by Cloudflare's own Git build
    (connected to this repo: `npm run build`, then `npx wrangler deploy` reading the root `wrangler.toml`, which also serves
    dist/ as static assets) at https://blockverse.fangcunjianghu.workers.dev; `.github/workflows/server.yml` is a spare way (secrets). Client:

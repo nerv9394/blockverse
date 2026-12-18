@@ -519,7 +519,14 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   // stays short and is never cut mid-line over the history (owner 2026-12-17: 「太多 overlap」)
   if (v.desc) { const d = out(v.desc, "desc"); d.onclick = () => { d.classList.toggle("open"); sceneMore(); }; }
   // the box under the banyan says what it is for (owner 2026-12-18): the 意見箱 in the public world, a 留言箱 elsewhere
-  if (game.world.placeAt(p.x, p.y)?.text?.board) { const b = out(tr(boxNote(game)), "sys boxnote"); b.onclick = () => run("read"); }
+  if (game.world.placeAt(p.x, p.y)?.text?.board) {
+    const b = out(tr(boxNote(game)), "sys boxnote"); b.onclick = () => run("read");
+    // the box by taps (owner 2026-12-18: 「意見箱可以有投入 button popup」): a form to write a note, and the notes inside
+    tapRow(tr("{0}：", tr(boxName(game))), [
+      { text: tr("投字條…"), onTap: openBox },
+      { text: tr("看字條"), onTap: () => run("read") },
+    ], "sys exits boxrow");
+  }
   const sky = game.world.isTown(p.x, p.y) || !v.scene ? [skyLine(game.time), weatherLine(game.world.seed, game.time)].filter(Boolean).join("") : "";
   if (sky) out(sky, "sys sky");
   if (v.around) out(v.around, "sys around");
@@ -1729,6 +1736,33 @@ $("joinForm").addEventListener("submit", (e) => {
   $("joinSheet").hidden = true;
   if (joinKind === "join") run(pass ? `join ${code} ${pass}` : `join ${code}`);
   else run(`${joinKind === "online" ? "online new" : "host"}${pass ? ` ${pass}` : ""}`);
+});
+
+/** The form for a note in the square's box: a title and the text, sent as `post`. */
+function openBox(): void {
+  const pub = game.public;
+  $("boxLabel").textContent = tr("投進{0}", tr(boxName(game)));
+  $("boxHint").textContent = pub ? tr("報 bug 請寫清楚：發生了什麼、在哪裡、用什麼手機或瀏覽器。開發者會在字條下面回覆。")
+    : tr("這是這個世界的留言箱，只有這個世界裡的人看得到。報 bug 和意見請到公開世界的意見箱。");
+  ($("boxTitle") as HTMLInputElement).value = "";
+  ($("boxText") as HTMLTextAreaElement).value = "";
+  ($("boxText") as HTMLTextAreaElement).maxLength = pub ? 300 : 200;
+  showMain();
+  $("boxSheet").hidden = false;
+  placeSheet($("boxSheet"));
+  $("boxTitle").focus();
+}
+$("boxClose").onclick = () => { $("boxSheet").hidden = true; };
+$("boxSheet").addEventListener("click", (e) => { if (e.target === $("boxSheet")) $("boxSheet").hidden = true; });
+$("boxRead").onclick = () => { $("boxSheet").hidden = true; run("read"); };
+$("boxForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const title = ($("boxTitle") as HTMLInputElement).value.replace(/\s+/g, "").trim();
+  const text = ($("boxText") as HTMLTextAreaElement).value.replace(/\s+/g, " ").trim();
+  if (!title) { $("boxHint").textContent = tr("要寫一個標題。"); $("boxTitle").focus(); return; }
+  if (!text) { $("boxHint").textContent = tr("要寫內容。"); $("boxText").focus(); return; }
+  $("boxSheet").hidden = true;
+  run(`post ${title} ${text}`);
 });
 
 /** A fade at the bottom of the chips while more of them are below. */
@@ -3138,7 +3172,7 @@ $("cmdForm").hidden = false;
 document.body.classList.toggle("typing-off", !typingOn);
 translatePage();
 layoutNav();
-{ const replace = () => { placePopup(); for (const id of ["worldSheet", "joinSheet"]) if (!$(id).hidden) placeSheet($(id)); if (pinned.get(logEl)) toEnd(logEl); };
+{ const replace = () => { placePopup(); for (const id of ["worldSheet", "joinSheet", "boxSheet"]) if (!$(id).hidden) placeSheet($(id)); if (pinned.get(logEl)) toEnd(logEl); };
   addEventListener("resize", replace); visualViewport?.addEventListener("resize", replace); }
 let last: string | null = null;
 try { last = localStorage.getItem("blockverse.last"); } catch { /* ignore */ }

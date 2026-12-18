@@ -564,6 +564,8 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 - The box on 青石鎮廣場's banyan (`RoomText.board`) is the 意見箱 in the public world, the only place for bug reports and
   ideas (`boxName` / `boxNote` in rules/society.ts; notes up to 300 characters, `PUBLIC_BOARD_MAX` 500 kept); in every other
   world it is a 留言箱 and says to use the public one. The room card shows the line under the description.
+  Taps (owner 2026-12-18: 「意見箱可以有投入 button popup」): the room card has a row 意見箱 / 留言箱： 投字條… 看字條; 投字條… opens
+  `#boxSheet` (`openBox`: a title field, a text box, 投進去, 看箱裡的字條, and a hint on what a bug report needs), sent as `post`.
 - Claude reads it at https://blockverse.fangcunjianghu.workers.dev/feedback (plain text, one note a line: #id, author,
   title, text) on a schedule, fixes what is clear, and answers in src/shared/data/feedback.ts (`FEEDBACK_REPLIES` by note
   number: status 已收到 / 修好了 / 會做 / 考慮中 / 不打算做 / 問清楚, date, text). In the public world `read <n>` shows the replies under

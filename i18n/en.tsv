@@ -599,6 +599,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}（有效 {1}）	{0} (effective {1})
 {0}（辦成了）	{0} (done)
 {0}，你出身哪一族？	{0}, what people do you come from?
+{0}：	{0}: 
 {0}：\n{1}\n（read <號碼> 看內容）	{0}:\n{1}\n(read <number> to read one)
 ~三國|三國演義|劉備|劉皇叔	~Three Kingdoms|Romance of the Three Kingdoms|Liu Bei|Imperial Uncle Liu
 ~三寶|古今盆|遊仙枕	~three treasures|Gujin basin|Wandering Immortal Pillow
@@ -2044,6 +2045,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 內功心要	Essentials of Inner Power
 內功要靠打坐吐納，不是這樣練。	Inner power is trained by meditating and breathing, not like this.
 內容不可以空白。	It can't be blank.
+內容：發生了什麼、在哪裡、怎樣才會遇到	What happened, where, and how to make it happen
 內（量表）	F
 全部取出	Withdraw all
 全部存入	Deposit all
@@ -2618,6 +2620,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 堂上一片肅靜。包拯的目光像兩把刀，從你臉上刮過去，又刮回來。	The hall is utterly silent. Bao Zheng's gaze is like two knives, scraping across your face and back again.
 堂後石上	Stone Behind the Hall
 堂東的廊廡，廊下放著一張竹榻，涼風習習，正好睡覺。	The veranda east of the hall, a bamboo couch under it, a cool breeze blowing; just right for sleeping.
+報 bug 請寫清楚：發生了什麼、在哪裡、用什麼手機或瀏覽器。開發者會在字條下面回覆。	For a bug, please say what happened, where, and which phone or browser. The developer replies under each note.
 報仇|父親	revenge|father
 報錄的人一路敲鑼打進來：「捷報貴府老爺高中鄉試第七名亞元！」周學道撚鬚笑道：「恭喜，恭喜，從此是舉人老爺了。」	The heralds come in beating gongs all the way: "Glad tidings! Your honour has passed the provincial examination in seventh place!" Commissioner Zhou twists his beard and smiles: "Congratulations, congratulations. From now on you are a Provincial Graduate."
 堵土地的嘴	Shutting the Earth God's Mouth
@@ -3561,11 +3564,15 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 把王子喬的話帶到緱氏村	Carry Wang Ziqiao's words to Goushi village
 把秦重的十兩銀子送到王九媽家	Take Qin Zhong's ten taels of silver to Wang Jiuma's house
 把西城的城門大大打開	Throw the gate of West City wide open
+投一張字條	Drop a note
 投名狀	Proof of Loyalty
+投字條…	Drop a note…
 投效|包大人|大人	serving|Lord Bao|His Lordship
 投效|投靠|效力|招攬	enlist|join you|serve|recruit
 投效開封府	Serving Kaifeng
 投軍|募兵|兵	joining the army|recruiting|soldiers
+投進{0}	Into the {0}
+投進去	Drop it in
 投靠|入夥|跟你混|效力	join you|sign up|work for you|serve
 折	snap
 抱拳	fist in palm
@@ -4084,6 +4091,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 樊樓酒保端著五六個盤子從你身邊一閃而過，一滴湯都沒灑。	The Fan Tower waiter flashes past you with five or six plates and doesn't spill a drop.
 樊樓酒保笑道：「京城七十二家正店，小號頭一份！客官打 list 看看。」	The Fan Tower waiter smiles: "Of the seventy-two great taverns in the capital, ours is the first! Type list and have a look, sir."
 樓上有人高聲吟詩，酒保搖搖頭：「又是個考不中的。」	Someone upstairs recites poetry loudly; the waiter shakes his head: "Another one who failed the exams."
+標題（例如：地圖卡住）	Title (e.g. Stuck on the map)
 樞密院	Bureau of Military Affairs
 樣貌平平	of ordinary looks
 樵|打柴	woodcutting|chopping wood
@@ -4884,7 +4892,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 看不懂「{0}」。打 help 看說明，或者按下面的按鈕。	I don't understand "{0}". Type help for instructions, or use the buttons below.
 看告示 read [號碼]；貼告示 post <標題> <內容>（在廣場告示板）	read [number] to read notices; post <title> <text> to put one up (on the board in the square)
 看四周	Look around
+看字條	Read notes
 看守通天窟的老莊丁，醉醺醺地靠在石門邊，一邊哼小曲一邊打拍子。	An old estate hand who guards the Heaven-Reaching Grotto, leaning tipsily against the stone door, humming a ditty and beating time.
+看箱裡的字條	Read the notes in the box
 看臺	Grandstand
 看那邊	Look over there
 看（look / l）[目標]：看四周，或者看人、物品、細節	look / l [target]: look around, or look at a person, item or detail
@@ -5798,6 +5808,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 要去哪裡？	Where to?
 要去哪裡？{0}	Where to? {0}
 要和在場的玩家才能組隊。	You can only team up with players who are here.
+要寫一個標題。	Please write a title.
+要寫內容。	Please write something.
 要找{0}交差。	You need to report to {0}.
 要放棄哪一個？{0}	Give up which one? {0}
 要確認的話，請打 retire {0}	To confirm, type retire {0}
@@ -6161,6 +6173,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這個角色已經帶入過這個世界。	This character has already been brought into this world.
 這台裝置的 Chrome 有內建 AI，可以幫你把自由的說法轉成指令（不用上網、免費）。	This device's Chrome has built-in AI that can turn free phrasing into commands (offline, free).
 這台裝置的 Chrome 有內建 AI，第一次開啟要下載模型（數 GB，請用 Wi-Fi）。	This device's Chrome has built-in AI; turning it on the first time downloads a model (several GB; please use Wi-Fi).
+這是這個世界的留言箱，只有這個世界裡的人看得到。報 bug 和意見請到公開世界的意見箱。	This is this world's message box; only people in this world can read it. Bug reports and ideas go in the public world's Feedback Box.
 這格	this square
 這格有東西	there's something on this square
 這樣東西	that

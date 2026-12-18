@@ -741,7 +741,7 @@ body:has(.scene.wiz) .controls { display: none; }
    so they move at different speeds, the far one drifting a little sideways (owner 2026-12-17: 「雪太密、太一致」) */
 @keyframes snowfall { from { background-position: 0 0, 0 0; } to { background-position: 0 440px, 140px 140px; } }
 /* the 世界 / join sheets fill the screen (owner 2026-12-17) */
-#worldSheet .sheet-card, #joinSheet .sheet-card { border-radius: 0; height: 100%; max-height: none; padding-top: calc(14px + env(safe-area-inset-top)); }
+#worldSheet .sheet-card, #joinSheet .sheet-card, #boxSheet .sheet-card { border-radius: 0; height: 100%; max-height: none; padding-top: calc(14px + env(safe-area-inset-top)); }
 /* the 世界 sheet tidied (owner 2026-12-17: 「ui 要執一下」): three cards (worlds, rooms, settings) with a gold-ruled heading;
    each world a row with its seed and, under it, who lives there or when it was last played, the one you are in lit jade; the
    new-world field inside the worlds card; the two everyday room buttons side by side, the rarer ones small under them; delete
@@ -801,3 +801,9 @@ html[lang="en"] .sheet-head::first-letter, html[lang="en"] .headback::first-lett
 html[lang="en"] .wiz .wiztitle::first-letter { text-transform: uppercase; }
 html[lang="en"] .chips .chip, html[lang="en"] .deck .chips.row .chip { white-space: normal; text-overflow: clip; line-height: 1.12;
   font-size: 13.5px; padding: 2px 4px; overflow-wrap: normal; word-break: normal; hyphens: auto; }
+
+/* the box's form (owner 2026-12-18) */
+#boxForm textarea { font: inherit; font-size: 16px; color: inherit; background: #1b1b1b;
+  border: 1px solid #555; border-radius: 8px; padding: 10px; resize: vertical; min-height: 7em; width: 100%; box-sizing: border-box; }
+#boxForm { flex-direction: column; align-items: stretch; }
+#boxSheet .row { margin-top: 10px; }

@@ -116,6 +116,18 @@
     <p class="hint" id="joinHint">填上朋友給你的房號和密碼。</p>
   </div>
 </div>
+<div id="boxSheet" class="sheet" hidden>
+  <div class="sheet-card">
+    <div class="sheet-head"><strong id="boxLabel">投一張字條</strong><button class="chip" id="boxClose">✕</button></div>
+    <form id="boxForm" class="join">
+      <input id="boxTitle" placeholder="標題（例如：地圖卡住）" autocomplete="off" maxlength="20">
+      <textarea id="boxText" placeholder="內容：發生了什麼、在哪裡、怎樣才會遇到" rows="5" maxlength="300"></textarea>
+      <button type="submit" class="chip primary" id="boxGo">投進去</button>
+    </form>
+    <p class="hint" id="boxHint"></p>
+    <div class="row"><button class="chip" id="boxRead">看箱裡的字條</button></div>
+  </div>
+</div>
 <div id="worldSheet" class="sheet" hidden>
   <div class="sheet-card">
     <div class="sheet-head"><strong id="worldLabel">世界</strong><button class="chip" data-close aria-label="關閉">✕</button></div>

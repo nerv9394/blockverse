@@ -579,8 +579,11 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `loadAllLocales` runs when it hosts or joins a room, so names typed or replayed in English (a guest's commands, a journal
   brought in with 帶入) are understood by a Chinese host and the other way (owner 2026-12-18: 帶入 failed). A failed
   replay says which step and why (`verifyImport`).
-- The boot watchdog (scripts/copy-public.mjs) says 載入中 after 8 s and only calls it a failure on an error or after
-  ~40 s (a phone back after a long break has no cache and a slow line), clearing itself once `__booted` is set.
+- A full-screen loading page (`#splash`, put into index.html by scripts/copy-public.mjs with its own inline style, since
+  style.css may be what is still loading; owner 2026-12-18: 「長時間離開回來後先出 loading 畫面全 screen，得內容準備好再顯示」)
+  covers the page from the first moment: the 方寸 seal, the name, a running bar and 載入中; after 8 s it adds that a slow
+  line takes longer, on an error or after ~40 s it says the game did not load with a 重新載入 button (a phone back after a
+  long break has no cache and a slow line); once main.ts sets `__booted` (its last line) it fades out and is removed.
 - English UI (owner 2026-12-18): CSS under `html[lang="en"]` lets labels wrap, drops the wide letter-spacing and
   capitalises the first letter of labels and lines (not help boxes, where commands are shown as typed); NPC, place and
   quest names are Title Case in en.tsv; the status bars use short labels (`精（量表）` → E, V, S, F / Q). merge.mjs keeps

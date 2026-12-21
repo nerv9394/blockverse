@@ -857,3 +857,6 @@ body.fighting[data-world] .top { background: linear-gradient(180deg, rgba(120, 2
 .saga-text { font-family: var(--serif, serif); font-size: 17px; line-height: 1.9; }
 .saga-next { white-space: pre-line; margin-top: 6px; padding: 10px 12px; border-radius: 10px; border: 1px dashed rgba(230, 194, 122, .5); color: #e6c27a; font-size: 15px; }
 .saga .note-row { grid-template-columns: 1fr auto; grid-template-areas: "head st"; min-height: 44px; }
+.saga-links-head { margin-top: 10px; font-size: 13px; color: var(--muted, #a99a80); }
+.saga-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed rgba(255,255,255,.08); font-size: 15px; }
+.saga-link .chip { flex: none; min-height: 38px; padding: 4px 12px; font-size: 14px; }

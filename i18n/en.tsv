@@ -597,6 +597,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}離開了隊伍。	{0} leaves the team.
 {0}頻道{1}。	{0} channel {1}.
 {0}（{1}）：直接打字；指令前面加 /	{0} ({1}): just type; commands need a / in front
+{0}（在辦）	{0} (in hand)
 {0}（攻下來了）	{0} (taken)
 {0}（有效 {1}）	{0} (effective {1})
 {0}（辦成了）	{0} (done)
@@ -811,6 +812,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ══ 開房中 {0} ══　世界「{1}」	══ Hosting {0} ══  World "{1}"
 ☰ →「多人房間」：開房間、加入房間、回到以前去過的房間（和你的單機世界放在一起）	☰ → "Multiplayer rooms": open a room, join a room, go back to rooms you've been to (alongside your single-player worlds)
 ☰ 選單：切換世界、搖桿（右邊／左邊／關）、AI 幫手（有 Chrome 內建 AI 時）	☰ menu: switch worlds, joystick (right / left / off), AI helper (when Chrome's built-in AI is available)
+✓ {0}（辦過了）	✓ {0} (done)
 ✓ 可交差	✓ ready to report
 ✓ 收起{0}	✓ Put away {0}
 ✓ 私訊 {0}	✓ Message {0}
@@ -824,6 +826,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「{0}」已經有人用了，你在這裡叫「{1}」。\n	"{0}" is already taken; here you are "{1}".\n
 「{0}」已經有其他意思，或者不可以用。	"{0}" already means something else, or can't be used.
 「{0}」要 {1} 點內力。	"{0}" needs {1} Inner Force.
+「{0}」：{1}	"{0}": {1}
 「{0}還沒攻下來！」	"{0} hasn't been taken yet!"
 「《山海經》說，南方招搖之山有一種草，樣子像韭菜，開青花，叫祝餘，吃了不餓；有一種樹，樣子像穀樹，木紋是黑的，花光照四方，叫迷穀，佩在身上就不會迷路。山裡還有狌狌——北門外那種白耳朵的猴子，就是從那裡來的。」	"The Classic of Mountains and Seas says that on Mount Zhaoyao in the south there's a plant like chives with blue flowers called zhuyu; eat it and you won't go hungry. There's a tree like the paper mulberry with black grain whose flowers shine all around, called mige; wear it and you'll never lose your way. There are xingxing in those hills too; those white-eared monkeys outside the north gate come from there."
 「《山海經》說：青丘之山有獸，樣子像狐狸，有九條尾巴，叫聲像嬰兒，會吃人，可是吃了牠的肉，就不怕毒蠱。基山有獸，樣子像羊，九條尾巴四隻耳朵，眼睛長在背上，叫做猼訑，把牠的皮佩在身上，就什麼都不怕。據說鎮外東邊和南邊的荒野，都有人見過。」	"The Classic of Mountains and Seas says: on the mountain of Qingqiu there is a beast like a fox with nine tails that cries like a baby and eats men; but eat its flesh and you need not fear poison. On Mount Ji there is a beast like a sheep with nine tails and four ears and eyes on its back, called the bodi; wear its hide and you will fear nothing. They say both have been seen in the wilds east and south of town."
@@ -2326,6 +2329,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 去	Go
 去{0}{1}	Go to {0}{1}
 去…	Go…
+去找{0}	Go to {0}
+去見{0}	Go and meet {0}
 又高又厚的磚牆，牆頭插滿碎瓷片。	A high, thick brick wall, its top studded with broken porcelain.
 及時雨	the Timely Rain
 反震：對方內功比你深得多（差二十級以上）時，你加力打中他，內力會被震回來傷你自己的氣，差得越遠震得越重，甚至震暈；不加力就不會被震	Rebound: when your opponent's inner power is far deeper than yours (more than twenty levels), hitting them with force throws your Inner Force back into your own Vitality; the bigger the gap, the harder the rebound, even knocking you out. No force, no rebound
@@ -2387,6 +2392,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 吏部的文書到了：清平縣知縣政績卓異，擢升知府！師爺笑得合不攏嘴：「恭喜太尊，賀喜太尊！」	The Ministry of Personnel's papers arrive: the Magistrate of Qingping County has served with distinction and is promoted to Prefect! The secretary can't stop grinning: "Congratulations, Your Excellency!"
 吐	spit on it
 吐納	breathe
+向{0}接任務	Take the errand from {0}
 向鐵扇公主借來芭蕉扇，在火焰山下扇一扇	Borrow the plantain fan from Princess Iron Fan and fan once at the foot of the Flaming Mountains
 君子國	Land of Gentlemen
 君子國|好讓不爭	Land of Gentlemen|yielding, not contending
@@ -2505,6 +2511,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 商賈	Merchant
 問 ask <人> about <事>：向人打聽，例如 問說書先生五鼠；不說什麼事就會告訴你可以問什麼	ask <person> about <thing>: ask someone, for example ask storyteller about Five Rats; say no thing and they'll tell you what you can ask
 問{0}	Ask about {0}
+問{0}「{1}」	Ask {0} about "{1}"
 問別的…	Ask about something else…
 問清楚	Need details
 問話…	Talk…
@@ -3490,6 +3497,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 惡奴	Vicious Servant
 惡奴把短棍在手心敲得啪啪響。	The vicious servant slaps his club into his palm with a smack, smack.
 惡霸	the bully
+想親身走一遭？（不必，只是故事裡的人和事）	Want to live it yourself? (Not needed: these are the story's people and deeds)
 意見箱	Feedback Box
 應天府	Yingtian
 應天府南面的城門聚寶門，進城出城的人絡繹不絕。	The Jubao Gate in the south of Yingtian, an endless stream of people going in and out.
@@ -5888,6 +5896,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 要練基本武功，例如 practice sword（練劍）。	Practise a basic skill, for example practice sword.
 要說明是什麼細節。	Say which detail.
 要說明是哪一種基本武功，例如 enable sword 南俠劍法。	Say which basic skill it's for, for example enable sword Southern Hero Sword.
+見{0}	Meet {0}
 規矩|過橋	rules|crossing the bridge
 觀內供著三清聖像，一位老真人正端坐在雲床上，閉目養神，兩邊侍立著道童。	Inside the temple the images of the Three Pure Ones are enshrined, and an old Perfected Man sits upright on his cloud couch, resting with eyes closed, Taoist boys in attendance on either side.
 觀前	Before the Temple

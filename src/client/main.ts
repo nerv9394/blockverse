@@ -8,6 +8,7 @@ import { HELP_TOPICS } from "../shared/data/help.js";
 import { C } from "../shared/content.js";
 import { Game, NOTE_KINDS, canStep, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
 import { QUEST_MAX, actives } from "../shared/quests.js";
+import type { SagaChapter } from "../shared/data/sagas.js";
 import { degreeNames, virtueName, formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
 import { TICK_MS, clockAt, formatClock, skyLine, weatherAt, weatherLine } from "../shared/time.js";
 import { npcLabel, npcTopics, teachesAfter, type NpcDef } from "../shared/npcs.js";
@@ -1830,6 +1831,41 @@ function showSagaSheet(title: string, body: HTMLElement[], buttons: HTMLButtonEl
   placeSheet($("sagaSheet"));
   $("sagaBody").scrollTop = 0;
 }
+/** Is the NPC (by record id) somewhere in this world, and in the player's room now? */
+function npcWhere(id: string): { x: number; y: number; here: boolean } | undefined {
+  const n = [...game.npcs.values()].find((x) => x.id === id && !x.dead);
+  if (!n) return undefined;
+  const p = me(), room = game.world.placeAt(p.x, p.y)?.room;
+  return { x: n.x, y: n.y, here: (n.x === p.x && n.y === p.y) || (!!room && game.world.placeAt(n.x, n.y)?.room === room) };
+}
+/** The chapter's own episode, offered and never pressed (owner 2026-12-21: 「可以接到任務，亦應該可以互動，不過不是強制參加」):
+ *  each of its quests with whom to see (a walk there, or, standing by them, the word or 接任務 that starts it), and its people. */
+function sagaLinks(c: SagaChapter): HTMLElement[] {
+  const m = me().martial!;
+  const rows: HTMLElement[] = [];
+  const row = (text: string, btn?: HTMLButtonElement) => { const d = document.createElement("div"); d.className = "saga-link"; d.append(sagaEl("span", "", text)); if (btn) d.append(btn); rows.push(d); };
+  const go = (at: { x: number; y: number }) => () => { $("sagaSheet").hidden = true; walkTo(at.x, at.y, true); };
+  for (const qid of c.quests ?? []) {
+    const q = C.quests.get(qid);
+    if (!q || m.quests?.failed?.includes(qid)) continue;
+    const giver = C.npcs.get(q.giver);
+    const at = giver && npcWhere(giver.id);
+    if (!giver || !at) continue;
+    if (m.quests?.done?.[qid] && !q.repeat) { row(tr("✓ {0}（辦過了）", tr(q.name))); continue; }
+    if (actives(m.quests).some((x) => x.id === qid)) { row(tr("{0}（在辦）", tr(q.name))); continue; }
+    const topic = q.askTopic?.split("|")[0];
+    const act = at.here
+      ? sagaButton(topic ? tr("問{0}「{1}」", tr(giver.name), tr(topic)) : tr("向{0}接任務", tr(giver.name)), "", () => { $("sagaSheet").hidden = true; run(topic ? `ask ${giver.name} ${topic}` : `quest ${giver.name}`); })
+      : sagaButton(tr("去找{0}", tr(giver.name)), "", go(at));
+    row(tr("「{0}」：{1}", tr(q.name), tr(giver.name)), act);
+  }
+  for (const id of c.people ?? []) {
+    const n = C.npcs.get(id), at = n && npcWhere(id);
+    if (!n || !at) continue;
+    row(tr(n.name), at.here ? sagaButton(tr("見{0}", tr(n.name)), "", () => { $("sagaSheet").hidden = true; npcChips(n); }) : sagaButton(tr("去見{0}", tr(n.name)), "", go(at)));
+  }
+  return rows.length ? [sagaEl("div", "saga-links-head", tr("想親身走一遭？（不必，只是故事裡的人和事）")), ...rows] : [];
+}
 /** Read one chapter (-1: the book's opening), with the way on to the next. */
 function readSaga(id: string, ch: number): void {
   const s = C.sagas.get(id);
@@ -1839,6 +1875,7 @@ function readSaga(id: string, ch: number): void {
   const body = [
     sagaEl("div", "note-title", c ? tr("第 {0} 回・{1}", ch + 1, tr(c.title)) : tr("開篇")),
     sagaEl("div", "note-text saga-text", tr(c ? c.text : s.intro)),
+    ...(c ? sagaLinks(c) : []),
     ...(following ? sagaNextLine(id) : []),
   ];
   const buttons = [sagaButton(tr("‹ 話本"), "", () => openSagas(id))];

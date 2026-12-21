@@ -250,6 +250,10 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   a book's opening and chapters read to reread; `readSaga`: a chapter, then 下一回在<place>・<room>（bearing）, the
   chapter's `way` for islands, and 帶我去下一回 = `walkTo`); not at the storyteller, the book shows where he is and 帶我去說書先生.
   Ways in: 任務 → 話本…, the storyteller's menu 話本…, typed 話本 / saga. checkContent: every chapter room exists, someone tells them.
+  The episode itself is offered, never pressed (owner 2026-12-21: 「可以接到任務，亦應該可以互動，不過不是強制參加」): a chapter's
+  `quests` and `people` show under it (`sagaLinks`, 想親身走一遭？): each quest with its giver, 去找<giver> (a walk) or, standing
+  by them, 問<giver>「<first askTopic word>」 / 向<giver>接任務; done ones ✓, ones in hand 在辦, failed ones gone; people with 去見 /
+  見 (their menu). checkContent checks the ids.
 
 ## Direction (decided)
 - Rewrite in TypeScript ("route A"). Do NOT copy code or text from 侠客行 / XKX libs or any MUD without

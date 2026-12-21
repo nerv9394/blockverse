@@ -171,7 +171,11 @@ export function checkContent(): string[] {
   for (const t of C.tiles.list()) if (t.drop) need(C.items.has(t.drop), `tile ${t.id}: drop ${t.drop}`);
   for (const i of C.items.list()) if (i.places) need(C.tiles.has(i.places), `item ${i.id}: places ${i.places}`);
   const allRooms = new Set(C.places.list().flatMap((p) => Object.keys(p.rooms ?? {})));
-  for (const s of C.sagas.list()) for (const c of s.chapters) need(allRooms.has(c.room), `saga ${s.id}: room ${c.room}`);
+  for (const s of C.sagas.list()) for (const c of s.chapters) {
+    need(allRooms.has(c.room), `saga ${s.id}: room ${c.room}`);
+    for (const q of c.quests ?? []) need(C.quests.has(q), `saga ${s.id}: quest ${q}`);
+    for (const n of c.people ?? []) need(C.npcs.has(n), `saga ${s.id}: npc ${n}`);
+  }
   need(C.npcs.list().some((n) => n.sagas), "sagas: nobody tells them");
   for (const n of C.npcs.list()) if (n.ally?.way === "power") need(!!n.ally.degree && C.degrees.has(n.ally.degree), `npc ${n.id}: ally degree ${n.ally.degree}`);
   for (const i of C.items.list()) if (i.weapon) need(!!C.skills.find((s) => !s.basic && s.weapon === i.weapon!.kind), `item ${i.id}: no skill for weapon ${i.weapon.kind}`);

@@ -259,6 +259,22 @@ export class PlaceLayout {
     return this.first((c) => (c.room ?? c.tile) === room);
   }
 
+  /** The first cell of a room that `open` accepts (one a walker can stand on), else its first cell. */
+  findOpenRoom(room: string, open: (x: number, y: number) => boolean): { x: number; y: number } | null {
+    let found: { x: number; y: number } | null = null;
+    for (const p of this.placed) {
+      for (let gy = 0; gy < p.def.rows.length && !found; gy++) {
+        for (let gx = 0; gx < p.def.rows[gy].length; gx++) {
+          const c = p.def.legend[p.def.rows[gy][gx]];
+          const x = p.origin.x + gx - p.hw, y = p.origin.y + gy - p.hh;
+          if (c && (c.room ?? c.tile) === room && open(x, y)) { found = { x, y }; break; }
+        }
+      }
+      if (found) return found;
+    }
+    return this.findRoom(room);
+  }
+
   private start(): Placed | undefined {
     return this.placed.find((p) => p.def.start);
   }

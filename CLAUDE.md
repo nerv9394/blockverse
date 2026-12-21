@@ -255,10 +255,14 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   by them, 問<giver>「<first askTopic word>」 / 向<giver>接任務; done ones ✓, ones in hand 在辦, failed ones gone; people with 去見 /
   見 (their menu). checkContent checks the ids.
   Length (owner 2026-12-21: 「大作最少每部 50 回，否則連劇情都看不出來；其他會散亂形式在四處出現，與任務相關」): each great book gets
-  at least 50 chapters, a book at a time (水滸傳 52, from 洪太尉誤走妖魔 to 蓼兒洼; 三國演義 53, from 桃園三結義 to 三分歸晉; 西遊, 封神, 三俠五義 still short);
+  at least 50 chapters, a book at a time (水滸傳 52, from 洪太尉誤走妖魔 to 蓼兒洼; 三國演義 53, from 桃園三結義 to 三分歸晉; 西遊記 57, from 仙石孕猴 to 五聖成真, with
+  《西遊補》's 鯖魚夢 told as an aside; 封神演義 51, from 女媧宮題詩 to 武王分封; 三俠五義 54, from 狸貓換太子 to 盜回盟書);
   the lesser stories stay scattered as places and quests. Several chapters may share a room: arriving reads every chapter
   that comes next there (`sagaStep` runs on; one event from the first), and the sheet pages through what was read (‹ 上一回 /
-  下一回 ›). Chapters are edited in data/sagas.ts (English added to en.tsv by hand, then merge.mjs).
+  下一回 ›). Chapters are edited in data/sagas.ts (English added to en.tsv by hand, then merge.mjs). Where a book's place is
+  missing from the world, a chapter is told in a stand-in room of a near place (天宮 on 崑崙, 朝歌's palace in 大內, 西岐 in
+  許都), its text keeping the book's own place names. Every chapter room must have a cell one can stand on (tested; walls,
+  woods and water rooms are not), and 帶我去下一回 walks to such a cell (`PlaceLayout.findOpenRoom`).
   The newcomer's road leads on into them (owner: 「大劇情起點要與新手任務接上」): once the 引導 chain is done, `guideTarget` is the
   storyteller while no book is followed, then the next chapter of a followed book (帶路→《水滸傳》第 n 回), and 指引 says so.
 

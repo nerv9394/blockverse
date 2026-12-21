@@ -1839,7 +1839,7 @@ function sagaNextLine(id: string): HTMLElement[] {
 function sagaGo(id: string): void {
   const nx = sagaNext(id);
   if (!nx) return;
-  const at = game.world.places.findRoom(nx.room)!;
+  const at = game.world.places.findOpenRoom(nx.room, (x, y) => canStep(me(), game.world.get(x, y)))!;
   $("sagaSheet").hidden = true;
   walkTo(at.x, at.y, true);
 }

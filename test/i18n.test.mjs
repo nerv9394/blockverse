@@ -120,3 +120,16 @@ test("話本: follow a book at the storyteller, read a chapter by standing where
   g.visited(p);
   assert.equal(p.martial.sagas.shuihu, 1, "a chapter is read once");
 });
+
+test("話本: every great book has 50 chapters or more, each where someone can stand", async () => {
+  const { C } = await import("../dist/shared/content.js");
+  const g = new Game("saga-rooms");
+  const P = g.world.places;
+  for (const s of C.sagas.list()) {
+    assert.ok(s.chapters.length >= 50, `${s.name} has ${s.chapters.length} chapters`);
+    for (const c of s.chapters) {
+      const at = P.findOpenRoom(c.room, (x, y) => !!C.tiles.get(g.world.get(x, y))?.walkable);
+      assert.ok(at && P.at(at.x, at.y)?.room === c.room && C.tiles.get(g.world.get(at.x, at.y))?.walkable, `${s.name}「${c.title}」at ${c.room}`);
+    }
+  }
+});

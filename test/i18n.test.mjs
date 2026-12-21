@@ -97,3 +97,26 @@ test("a note in the box keeps its kind if it is one of the kinds", () => {
   assert.equal(g.board[0].text, "地圖卡住，按什麼都沒反應。");
   assert.equal(g.board[1].kind, undefined);
 });
+
+test("話本: follow a book at the storyteller, read a chapter by standing where it happened, nothing else changes", async () => {
+  const { C } = await import("../dist/shared/content.js");
+  const g = new Game("saga", 46);
+  g.addPlayer("p", "x");
+  assert.ok(g.apply({ type: "create", player: "p", name: "讀者", race: "human", gender: "male", roll: 3, total: true }).ok);
+  const p = g.players.get("p");
+  assert.equal(g.apply({ type: "saga", player: "p", op: "follow", id: "shuihu" }).ok, false, "only at the storyteller");
+  const teller = [...g.npcs.values()].find((n) => C.npcs.get(n.id)?.sagas);
+  p.x = teller.x; p.y = teller.y;
+  assert.ok(g.apply({ type: "saga", player: "p", op: "follow", id: "shuihu" }).ok);
+  assert.equal(p.martial.sagas.shuihu, 0);
+  const exp = p.martial.exp;
+  const first = C.sagas.get("shuihu").chapters[0].room;
+  const at = g.world.places.findRoom(first);
+  assert.ok(at, "the first chapter's room is in a gen-46 world");
+  p.x = at.x; p.y = at.y;
+  g.visited(p);
+  assert.equal(p.martial.sagas.shuihu, 1);
+  assert.equal(p.martial.exp, exp);
+  g.visited(p);
+  assert.equal(p.martial.sagas.shuihu, 1, "a chapter is read once");
+});

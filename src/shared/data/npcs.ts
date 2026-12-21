@@ -89,7 +89,7 @@ export const NPCS: NpcDef[] = [
     teachesAnyone: true,
   },
   {
-    id: "shuoshu", name: "說書先生", ids: ["shuoshu", "storyteller"], gender: "male", tags: ["鎮民"],
+    id: "shuoshu", name: "說書先生", ids: ["shuoshu", "storyteller"], gender: "male", tags: ["鎮民"], sagas: true,
     desc: "一位穿長衫的老先生，手執摺扇和醒木，說到興起便整個人站了起來。",
     home: { tile: "teahouse" },
     greet: "說書先生摺扇一揮：「新來的客官請坐！今天說三俠五義，下回說唐朝傳奇。想聽別的？問我『書目』便是。」",

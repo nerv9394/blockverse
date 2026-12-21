@@ -90,6 +90,7 @@ export const VERBS: VerbDef[] = [
   { id: "unhire", words: ["unhire", "散夥", "解僱", "分道揚鑣", "分手"] },
   { id: "buythrone", words: ["buythrone", "收買人心", "買皇位", "買龍椅"] },
   { id: "tax", words: ["tax", "稅率", "加稅", "減稅", "收稅"] },
+  { id: "saga", words: ["saga", "話本", "追讀", "書目話本"] },
   { id: "abdicate", words: ["abdicate", "退位", "禪位", "下詔退位"] },
   { id: "gamble", words: ["gamble", "押", "賭", "擲骰", "賭大小", "下注"] },
   { id: "cricket", words: ["cricket", "鬥蟲", "鬥蟋蟀", "鬥促織", "鬥蛐蛐", "鬥蟀"] },

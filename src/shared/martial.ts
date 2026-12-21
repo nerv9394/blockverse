@@ -43,6 +43,8 @@ export interface Martial {
   tribulation?: { left: number; to: number };
   /** 車馬行 stood at (NPC ids): where a 轎 or a horse can take you. */
   stations?: string[];
+  /** 話本 followed: book id -> chapters read (rules/saga.ts). */
+  sagas?: Record<string, number>;
   /** A companion NPC at your side (rules/ally.ts): its id and heartbeats left. */
   ally?: { npc: string; left: number; paid?: number };
   /** On the throne (rules/throne.ts): how it was won (禪讓, 謀反, 收買), days reigned, the tax rate, the people's unrest and

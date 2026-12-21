@@ -24,6 +24,7 @@ import { fishingRules } from "./rules/fishing.js";
 import { journeyTick, noteStation, travelRules } from "./rules/travel.js";
 import { allyRules, allyTick, part } from "./rules/ally.js";
 import { loseThrone, takeThrone, throneDay, throneRules } from "./rules/throne.js";
+import { sagaRules, sagaStep } from "./rules/saga.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, guardOf, partyRules } from "./rules/party.js";
 import { bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, mealOf, mealTick, stagger, startMeal } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
@@ -130,6 +131,7 @@ export type Action =
   | { type: "heal"; player: string; target?: string }
   /** Living among others: notice board, clans, nickname, keeping things, forgetting a skill, praise. */
   | { type: "post"; player: string; title: string; text: string; kind?: string }
+  | { type: "saga"; player: string; op: "follow" | "drop"; id: string }
   | { type: "clan"; player: string; op: "create" | "invite" | "join" | "leave" | "say"; name?: string }
   | { type: "nick"; player: string; nick: string }
   | { type: "breakthrough"; player: string }
@@ -219,6 +221,8 @@ export interface GameEvent {
   /** A blow seen by one of the fighters: "me" when it is that player's own blow, "foe" when it falls on them, so the
    *  screen can set the two apart (owner 2026-12-17: 「敵我的形容文字打時應該不同」). Never changes game state. */
   side?: "me" | "foe";
+  /** A chapter of a 話本 reached (`ch`, or -1 for the book's opening at the storyteller): the screen opens it to read. */
+  saga?: { id: string; ch: number };
 }
 
 export function seesEvent(e: GameEvent, p: Player): boolean {
@@ -1220,7 +1224,7 @@ export class Game {
         return { ok: true, message: `+${r.output.count} ${C.items.get(r.output.item)?.name}${notes.length ? `\n${notes.join("\n")}` : ""}` };
       }
     }
-    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? throneRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
+    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? throneRules(this, p, a) ?? sagaRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */
@@ -1489,6 +1493,7 @@ export class Game {
   visited(p: Player): void {
     this.secretCheck(p);
     noteStation(this, p);
+    sagaStep(this, p);
     for (const act of actives(p.martial?.quests)) {
       const q = C.quests.get(act.id);
       if (!q || !("visit" in q.goal) || act.progress) continue;

@@ -41,6 +41,7 @@ export const TEXT_PATHS: Record<string, string[]> = {
     "goal.secret.alt.[].text", "goal.secret.alt.[].words.[]", "goal.siege.hint", "goal.siege.name", "goal.siege.text", "goal.visit.name"],
   reactions: ["lines.[]", "words.[]"],
   realms: ["name"],
+  sagas: ["name", "intro", "chapters.[].title", "chapters.[].text", "chapters.[].way"],
   roomtexts: ["names.[]", "descs.[]", "seen"],
   shichen: ["name", "news", "sky"],
   skills: ["name", "moves.[].text", "dodge.[]", "parry.[]", "performs.[].name", "performs.[].text"],

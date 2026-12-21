@@ -9,6 +9,7 @@ import { DESTINIES, type DestinyDef } from "./data/destinies.js";
 import { WEATHERS, type WeatherDef } from "./data/weathers.js";
 import { REALMS, type RealmDef } from "./data/realms.js";
 import { DEGREES, type DegreeDef } from "./data/degrees.js";
+import { SAGAS, type SagaDef } from "./data/sagas.js";
 import type { LocaleDef } from "./i18n.js";
 import type { GenderDef, RaceDef } from "./character.js";
 import type { SkillDef } from "./skills.js";
@@ -157,6 +158,8 @@ export const C = {
   realms: new Registry<RealmDef>("realms", REALMS),
   /** 功名 (科舉 degrees), by track. */
   degrees: new Registry<DegreeDef>("degrees", DEGREES),
+  /** 話本: the main books as chapters read where they happened. */
+  sagas: new Registry<SagaDef>("sagas", SAGAS),
 };
 
 /** Every reference between records that points at nothing (empty when the content is sound). */
@@ -167,6 +170,9 @@ export function checkContent(): string[] {
   for (const reg of Object.values(C) as Registry<{ id: string }>[]) for (const d of reg.dupes ?? []) bad.push(`${reg.kind}: id ${d} given twice`);
   for (const t of C.tiles.list()) if (t.drop) need(C.items.has(t.drop), `tile ${t.id}: drop ${t.drop}`);
   for (const i of C.items.list()) if (i.places) need(C.tiles.has(i.places), `item ${i.id}: places ${i.places}`);
+  const allRooms = new Set(C.places.list().flatMap((p) => Object.keys(p.rooms ?? {})));
+  for (const s of C.sagas.list()) for (const c of s.chapters) need(allRooms.has(c.room), `saga ${s.id}: room ${c.room}`);
+  need(C.npcs.list().some((n) => n.sagas), "sagas: nobody tells them");
   for (const n of C.npcs.list()) if (n.ally?.way === "power") need(!!n.ally.degree && C.degrees.has(n.ally.degree), `npc ${n.id}: ally degree ${n.ally.degree}`);
   for (const i of C.items.list()) if (i.weapon) need(!!C.skills.find((s) => !s.basic && s.weapon === i.weapon!.kind), `item ${i.id}: no skill for weapon ${i.weapon.kind}`);
   for (const t of C.roomtexts.list()) need(C.tiles.has(t.id) && t.names.length > 0 && t.descs.length > 0, `roomtext ${t.id}`);

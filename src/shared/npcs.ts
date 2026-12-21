@@ -53,6 +53,8 @@ export interface NpcDef {
   ferry?: { to: string; price?: number; text: string; label?: string };
   /** A 車馬行 (owner 2026-12-15): hires out sedan chairs and horses to any other station one has stood at (rules/travel.ts). */
   travel?: boolean;
+  /** Tells the 話本: a player may begin following a book here (rules/saga.ts). */
+  sagas?: boolean;
   /** Sells the throne to one with a post and silver enough (`buythrone`, rules/throne.ts). */
   sellsThrone?: boolean;
   /** Sent, ever stronger, against one on the throne when the realm rises (rules/throne.ts). */

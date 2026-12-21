@@ -240,6 +240,16 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   朱仝, 雷橫, 解珍解寶, 孫二娘 and 張青 (十字坡), 顧大嫂, 樊瑞, 凌振, 徐寧 (鉤鐮槍), 史進, 朱武…, each with a story where the
   book gives one.
 - Next: more opposed pairs wherever a story has two sides.
+- 話本 (owner 2026-12-21: 「玩家可以當睇小說咁追蹤整個主劇情發生，去到一個劇情點會有另一個 hints 或座標去下一個劇情點，要簡單容易，
+  直到看完整個故事；劇情解謎不影響發展，任務不接不做沒影響」; he chose one line per book, read on arrival, kept to reread):
+  `C.sagas` (data/sagas.ts: book `name`, `intro`, `chapters` {room, title, text, way}, told in our own words after the
+  originals) for 水滸傳, 三國演義, 西遊記, 封神演義 and 三俠五義. `saga` action (rules/saga.ts) follow / drop: begun only where
+  an NPC with `NpcDef.sagas` stands (說書先生); `Martial.sagas` (book -> chapters read). `Game.visited` → `sagaStep`: standing
+  in the next chapter's room reads it (an event with `saga` {id, ch}); a chapter whose room the world lacks is passed over
+  (`nextChapter`); nothing else changes (no exp, money or quests). Client: `#sagaSheet` (`openSagas`: the books with progress,
+  a book's opening and chapters read to reread; `readSaga`: a chapter, then 下一回在<place>・<room>（bearing）, the
+  chapter's `way` for islands, and 帶我去下一回 = `walkTo`); not at the storyteller, the book shows where he is and 帶我去說書先生.
+  Ways in: 任務 → 話本…, the storyteller's menu 話本…, typed 話本 / saga. checkContent: every chapter room exists, someone tells them.
 
 ## Direction (decided)
 - Rewrite in TypeScript ("route A"). Do NOT copy code or text from 侠客行 / XKX libs or any MUD without

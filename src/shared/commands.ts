@@ -20,6 +20,7 @@ export type Parsed =
   | { kind: "reply"; text: string }
   | { kind: "identify"; item: string }
   | { kind: "board"; id?: number }
+  | { kind: "sagas"; id?: string }
   | { kind: "finger"; target: string }
   | { kind: "clan" }
   | { kind: "gain" }
@@ -512,6 +513,16 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     case "tax": {
       const n = parseNumber(rest) ?? takeCount(rest).n;
       return n !== undefined && n !== null ? { kind: "action", action: { type: "tax", player, rate: n } } : { kind: "error", message: tr("用法：稅率 <0-60>，例如 稅率 15") };
+    }
+    case "saga": {
+      // 話本: the books (a view), or follow / drop one by id or name
+      const [op, ...more] = args;
+      const find = (w: string) => C.sagas.get(w)?.id ?? C.sagas.find((x) => x.name === w || x.name.includes(w) || tr(x.name) === w)?.id;
+      if (op === "follow" || op === "drop" || op === "追讀" || op === "放下") {
+        const id = find(more.join(" "));
+        return id ? { kind: "action", action: { type: "saga", player, op: op === "drop" || op === "放下" ? "drop" : "follow", id } } : { kind: "error", message: tr("沒有這部書。") };
+      }
+      return { kind: "sagas", ...(op ? { id: find(args.join(" ")) } : {}) };
     }
     case "abdicate":
       return { kind: "action", action: { type: "abdicate", player } };

@@ -255,7 +255,7 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   by them, 問<giver>「<first askTopic word>」 / 向<giver>接任務; done ones ✓, ones in hand 在辦, failed ones gone; people with 去見 /
   見 (their menu). checkContent checks the ids.
   Length (owner 2026-12-21: 「大作最少每部 50 回，否則連劇情都看不出來；其他會散亂形式在四處出現，與任務相關」): each great book gets
-  at least 50 chapters, a book at a time (水滸傳 done: 52, from 洪太尉誤走妖魔 to 蓼兒洼; 三國, 西遊, 封神, 三俠五義 still short);
+  at least 50 chapters, a book at a time (水滸傳 52, from 洪太尉誤走妖魔 to 蓼兒洼; 三國演義 53, from 桃園三結義 to 三分歸晉; 西遊, 封神, 三俠五義 still short);
   the lesser stories stay scattered as places and quests. Several chapters may share a room: arriving reads every chapter
   that comes next there (`sagaStep` runs on; one event from the first), and the sheet pages through what was read (‹ 上一回 /
   下一回 ›). Chapters are edited in data/sagas.ts (English added to en.tsv by hand, then merge.mjs).

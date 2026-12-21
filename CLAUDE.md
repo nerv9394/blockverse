@@ -560,7 +560,12 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   麥城, 白帝城, 南中, 街亭, 五丈原); 長安 also serves 三國's 連環計, 汜水關 the 五關. Most are small 7×5 scenes made by helpers
   (`small` / `town` in the batch scripts: spots along the top, open ground, a road in from the south). With ~120 places a
   road's `route` marks every place's box once per road instead of asking each place for every cell (the same roads, a
-  world built in ~0.3 s instead of ~3 s); gen 38 adds no place but spreads them out (owner 2026-12-14, the map was too crowded: `SPREAD_GEN`, scattered places keep `PLACE_GAP` 20 cells apart and move further out when crowded, so the farthest stand ~160 cells from 青石鎮). Balance rule: race bonuses sum to the same
+  world built in ~0.3 s instead of ~3 s); then people for them (owner 2026-12-21: 「加」; no new generation, homes in those rooms): 南天門天將,
+  太白金星, 唐太宗, 金池長老, 明月, 陳澄 and the night 靈感大王, 盤絲嶺土地 and the 蜘蛛精, 如來; 比干 and the night 軒轅墳老狐, 周武王,
+  封神臺守者; 金老 and 鄭屠, 白勝, 武大郎, 孫二娘, 施恩 and 蔣門神, 江州酒保, 晁蓋, 盧俊義, 曾長官; 樓桑村酒保, 呂伯奢, 黃忠 and 夏侯淵,
+  姜維, 麥城守卒, 孟獲; errands (askTopic): 拳打鎮關西 (kill 鄭屠, 正 15), 通天河除妖, 盤絲嶺除蛛 (three), 西天取經路 (唐太宗: walk
+  to 靈山大雷音寺, minExp 50000), 軒轅墳老狐, 定軍山 (kill 夏侯淵, mortal), 七星燈 (silent night watch in the 中軍帳), 夜守果園
+  (silent night watch in the 人參果園); each linked from its 話本 chapter (links may now be keyed by chapter title); gen 38 adds no place but spreads them out (owner 2026-12-14, the map was too crowded: `SPREAD_GEN`, scattered places keep `PLACE_GAP` 20 cells apart and move further out when crowded, so the farthest stand ~160 cells from 青石鎮). Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.

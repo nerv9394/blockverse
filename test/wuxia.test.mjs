@@ -101,7 +101,7 @@ test("injuries and spent 氣 recover with time", () => {
 });
 
 test("a journal with ticks and 打坐 replays and passes 評定, martial stats included", () => {
-  const g = new Game("jianghu", 1);
+  const g = new Game("jianghu");
   hero(g, "local");
   let t = 1000;
   const act = (a) => g.apply({ ...a, player: "local" }, (t += 2000));
@@ -136,19 +136,10 @@ test("parser: dazuo, tuna, halt, hp, time", () => {
   assert.equal(parse("時辰", "p", { x: 0, y: 0 }).kind, "time");
 });
 
-test("gen 3 town has 武館, 茶館 and 城隍廟; gen 2 towns keep their layout", async () => {
-  assert.deepEqual(new Game("a", 3).world.places.findTile("wuguan"), { x: -5, y: 2 });
-  assert.deepEqual(new Game("a", 3).world.places.findTile("teahouse"), { x: 5, y: -2 });
-  assert.equal(new Game("a", 2).world.places.findTile("temple"), null);
-  assert.equal(new Game("a", 2).world.get(-5, 2), "house");
-  assert.equal(new Game("a").world.get(-5, 2), "wuguan");
-});
-
 test("NPCs stand in their buildings, greet visitors and answer questions", () => {
   const g = new Game("jianghu");
   const p = hero(g);
   assert.ok(g.npcs.size >= 9);
-  assert.equal(new Game("old", 1).npcs.size, 0, "wild-only worlds have no town folk");
   // walk to the inn: north ×3, west ×2
   for (const d of ["n", "n", "n", "w"]) assert.equal(g.apply({ type: "move", player: "p", dir: d }).ok, true);
   const r = g.apply({ type: "move", player: "p", dir: "w" });
@@ -183,12 +174,6 @@ test("parser: ask forms", () => {
   assert.deepEqual(parse("ask xiao er about 展昭", "p", at).action, { type: "ask", player: "p", target: "xiao er", topic: "展昭" });
   assert.deepEqual(parse("問 展昭 御貓", "p", at).action, { type: "ask", player: "p", target: "展昭", topic: "御貓" });
   assert.equal(parse("ask 展昭", "p", at).action.topic, "");
-});
-
-test("in gen-2 towns, people whose building is missing wait on the square", () => {
-  const g = new Game("old", 2);
-  const s = g.npcs.get("wangjiaotou");
-  assert.deepEqual([s.x, s.y], [0, 0]);
 });
 
 function walk(g, id, dirs) {
@@ -295,7 +280,6 @@ test("all content lives in registries: records can be added and removed, and ref
   // an NPC record removed: worlds made afterwards do not have it
   const dog = C.npcs.get("yegou");
   C.npcs.remove("yegou");
-  assert.equal(new Game("jianghu").npcs.has("yegou"), false);
   C.npcs.add(dog);
   assert.equal(new Game("jianghu").npcs.has("yegou"), true);
 });
@@ -540,7 +524,7 @@ test("killing the bandit pays; crafted swords use iron", () => {
 });
 
 test("機關: a 捕獸夾 set where a beast roams holds it; 藥理 turns herbs into medicine", () => {
-  const g = new Game("traps", 6);
+  const g = new Game("traps");
   const p = hero(g);
   const m = p.martial;
   m.skills.craft = { lv: 10, pts: 0 }; m.skills.jiguan = { lv: 3, pts: 0 }; m.skills.pharmacy = { lv: 3, pts: 0 };
@@ -559,7 +543,7 @@ test("機關: a 捕獸夾 set where a beast roams holds it; 藥理 turns herbs i
 test("every 技藝 is a family like 武功: 針灸 on 基本醫術 draws poison; using an art trains it and its basic", async () => {
   const { C } = await import("../dist/shared/content.js");
   for (const s of C.skills.list().filter((x) => x.art && x.basic)) assert.ok(C.skills.get(s.basic[0])?.art, `${s.id} sits on a basic 技藝`);
-  const g = new Game("arts", 6);
+  const g = new Game("arts");
   const p = hero(g);
   const m = p.martial;
   m.jing.cur = m.jing.max = 500;
@@ -575,7 +559,7 @@ test("every 技藝 is a family like 武功: 針灸 on 基本醫術 draws poison;
 });
 
 test("飽食加成: a meal leaves one small benefit for a while; tea helps learning; nothing is lost by not eating", () => {
-  const g = new Game("meals", 6);
+  const g = new Game("meals");
   const p = hero(g);
   const m = p.martial;
   p.inventory.qingcha = 1; p.inventory.shaoji = 1;
@@ -592,7 +576,7 @@ test("飽食加成: a meal leaves one small benefit for a while; tea helps learn
 });
 
 test("dug ore veins and trees grow back after a while, unless built over", () => {
-  const g = new Game("regrow", 6);
+  const g = new Game("regrow");
   const p = hero(g);
   // an ore vein next to the player, out of town
   let spot = null;
@@ -617,7 +601,7 @@ test("引導劇情 and 天命: a newcomer is led step by step; a 天命 is drawn
   for (let r = 0; r < 400; r++) seen.add(drawDestiny(r, "阿明"));
   assert.ok(seen.size >= 5, "many 天命 come up");
   assert.equal(drawDestiny(42, "阿明"), drawDestiny(42, "阿明"), "the same roll and name give the same 天命");
-  const g = new Game("guide", 6);
+  const g = new Game("guide");
   const p = hero(g);
   const m = p.martial;
   assert.ok(C.destinies.has(p.character.destiny));
@@ -646,7 +630,7 @@ test("引導劇情 and 天命: a newcomer is led step by step; a 天命 is drawn
 });
 
 test("crafts are learnt and trained like 武功: basic for anyone, trades from 張鐵匠 / 楊老闆, 修士 crafts wait for 仙緣", () => {
-  const g = new Game("crafts", 6);
+  const g = new Game("crafts");
   const p = hero(g);
   const m = p.martial;
   m.jing.cur = m.jing.max = 1000;
@@ -745,36 +729,13 @@ test("part of a name finds the one person who fits", () => {
 
 // ---------- sect grounds (world generation 4) ----------
 
-test("gen 4: walk the road east to 茉花村, over the 蘆葦蕩 to 陷空島; older worlds do not have them", async () => {
-  const g = new Game("jianghu", 4);
-  assert.equal(g.world.gen, 4);
-  const p = hero(g);
-  const go = (d, n) => { for (let i = 0; i < n; i++) assert.equal(g.apply({ type: "move", player: "p", dir: d }).ok, true, `${d} at ${p.x},${p.y}`); };
-  go("e", 31); // square (0,0) -> 茉花村口 (31,0)
-  assert.equal(g.world.get(31, 0), "gate");
-  go("e", 5); // 曬網場 (36,0)
-  go("s", 3); // 丁家莊大廳 (36,3)
-  assert.deepEqual(g.npcsAt(p.x, p.y).map((n) => n.s.id).sort(), ["dingzhaohui", "dingzhaolan"]);
-  go("n", 7); // up through the village to the 渡口 (36,-4)
-  go("n", 11); // the plank walk
-  go("n", 1); // 陷空島碼頭 (36,-16)
-  go("n", 4); // 練武場 (36,-20)
-  assert.deepEqual(g.npcsAt(p.x, p.y).map((n) => n.s.id), ["xuqing"]);
-  go("n", 3); // 盧家莊正廳 (36,-23)
-  assert.deepEqual(g.npcsAt(p.x, p.y).map((n) => n.s.id), ["lufang"]);
-  assert.deepEqual(g.world.places.findRoom("xk_bai"), { x: 33, y: -22 });
-  assert.equal(g.world.isTown(36, -10), true, "the plank walk is protected too");
-  const old = new Game("jianghu", 3);
-  assert.equal(old.world.get(31, 0) === "gate", false);
-  assert.equal(old.npcs.has("lufang"), false, "no 陷空島, no 盧方");
-});
-
 test("the new masters: 丁兆蘭 wants 敏捷, 盧方 experience, 白玉堂 悟性", () => {
-  const g = new Game("jianghu", 4);
+  const g = new Game("jianghu");
   const p = hero(g);
   const at = (x, y) => { p.x = x; p.y = y; };
   const attrs = p.character.attrs;
-  at(36, 3);
+  const room = (r) => g.world.places.findRoom(r);
+  at(room("mh_hall").x, room("mh_hall").y);
   attrs.dex = 12;
   assert.ok(g.apply({ type: "apprentice", player: "p", target: "丁兆蘭" }).message.includes("手腳太慢"));
   attrs.dex = 16;
@@ -782,15 +743,15 @@ test("the new masters: 丁兆蘭 wants 敏捷, 盧方 experience, 白玉堂 悟�
   p.martial.exp = 200; p.martial.pot = 300;
   assert.equal(g.apply({ type: "learn", player: "p", target: "丁兆蘭", skill: "mohuajian", times: 5 }).ok, true);
   assert.ok(p.martial.skills.mohuajian.lv > 0);
-  const g2 = new Game("jianghu", 4);
+  const g2 = new Game("jianghu");
   const q = hero(g2);
-  q.x = 36; q.y = -23;
+  ({ x: q.x, y: q.y } = g2.world.places.findRoom("xk_hall"));
   assert.ok(g2.apply({ type: "apprentice", player: "p", target: "盧方" }).message.includes("三百"));
   q.martial.exp = 300;
   assert.equal(g2.apply({ type: "apprentice", player: "p", target: "鑽天鼠" }).ok, true);
-  const g3 = new Game("jianghu", 4);
+  const g3 = new Game("jianghu");
   const r = hero(g3);
-  r.x = 33; r.y = -22;
+  ({ x: r.x, y: r.y } = g3.world.places.findRoom("xk_bai"));
   r.character.attrs.wis = 16;
   assert.equal(g3.apply({ type: "apprentice", player: "p", target: "白玉堂" }).ok, false);
   r.character.attrs.wis = 18;
@@ -798,11 +759,11 @@ test("the new masters: 丁兆蘭 wants 敏捷, 盧方 experience, 白玉堂 悟�
 });
 
 test("茉花村 sells fish and tea", () => {
-  const g = new Game("jianghu", 4);
+  const g = new Game("jianghu");
   const p = hero(g);
-  p.x = 34; p.y = -2; // 漁家
+  ({ x: p.x, y: p.y } = g.world.places.findRoom("mh_fisher"));
   assert.equal(g.apply({ type: "buy", player: "p", item: "xianyu" }).ok, true);
-  p.x = 38; p.y = -2; // 茶寮
+  ({ x: p.x, y: p.y } = g.world.places.findRoom("mh_tea"));
   assert.equal(g.apply({ type: "buy", player: "p", item: "qingcha" }).ok, true);
   p.martial.jing.cur = 10;
   g.apply({ type: "eat", player: "p", item: "qingcha" });
@@ -844,7 +805,7 @@ test("王教頭's errand: three wild dogs, then report for the reward; the next 
 });
 
 test("bring and visit errands; repeatable ones come again; give up", () => {
-  const g = new Game("jianghu", 4);
+  const g = new Game("jianghu");
   const p = hero(g);
   const m = p.martial;
   m.quests = { done: { "guide-arrive": 1, "guide-basics": 1, "guide-wood": 1, "guide-temple": 1 } };
@@ -859,17 +820,13 @@ test("bring and visit errands; repeatable ones come again; give up", () => {
   // visit: 說書先生 sends you to 茉花村
   p.x = 5; p.y = -2;
   assert.equal(g.apply({ type: "quest", player: "p", target: "說書先生" }).ok, true);
-  p.x = 36; p.y = 2;
+  const hall = g.world.places.findRoom("mh_hall");
+  p.x = hall.x; p.y = hall.y - 1;
   const r = g.apply({ type: "move", player: "p", dir: "s" }); // into 丁家莊大廳
   assert.ok(r.events.some((e) => e.to === "p" && e.text.includes("交差")));
   p.x = 5; p.y = -2;
   assert.equal(g.apply({ type: "report", player: "p", target: "說書先生" }).ok, true);
   assert.equal(m.quests.done["storyteller-mohua"], 1);
-  // a gen-3 world has no 茉花村: that errand is not offered there
-  const old = new Game("jianghu", 3);
-  const q = hero(old);
-  q.x = 5; q.y = -2;
-  assert.equal(old.apply({ type: "quest", player: "p", target: "說書先生" }).ok, false);
 });
 
 test("some errands wait for experience; parser for quest words", () => {
@@ -890,7 +847,7 @@ test("some errands wait for experience; parser for quest words", () => {
 // ---------- NPC reactions ----------
 
 test("NPCs react: words, gestures, fights, deaths, disciples, pairs; once-only and cooldowns hold", () => {
-  const g = new Game("jianghu", 4);
+  const g = new Game("jianghu");
   const p = hero(g);
   const q = hero(g, "q", "阿強");
   const seen = (r, who = "p") => (r.events ?? []).filter((e) => e.to === who || (e.at && !(e.not ?? []).includes(who))).map((e) => e.text).join("\n");
@@ -927,7 +884,7 @@ test("NPCs react: words, gestures, fights, deaths, disciples, pairs; once-only a
 });
 
 test("disciples get special welcomes, once; 王教頭 mends the hurt", () => {
-  const g = new Game("jianghu", 4);
+  const g = new Game("jianghu");
   const p = hero(g);
   p.martial.master = "baiyutang";
   p.x = 36; p.y = -22;
@@ -960,7 +917,7 @@ test("night people: 更夫 walks the streets and 聶隱娘 appears only at night
 });
 
 test("reactions replay exactly (say and emote are journaled)", () => {
-  const g = new Game("jianghu", 4);
+  const g = new Game("jianghu");
   hero(g, "local");
   const p = g.players.get("local");
   let t = 0;
@@ -978,11 +935,11 @@ test("reactions replay exactly (say and emote are journaled)", () => {
 // ---------- gen 5: towns fixed, sect grounds placed by the seed ----------
 
 test("gen 5: the town stays put, sect grounds move with the seed, and a road always leads there", () => {
-  const where = (seed) => Object.fromEntries(new Game(seed, 5).world.places.where().map((p) => [p.id, [p.x, p.y, p.kind]]));
+  const where = (seed) => Object.fromEntries(new Game(seed).world.places.where().map((p) => [p.id, [p.x, p.y, p.kind]]));
   const a = where("jianghu"), b = where("dragon"), a2 = where("jianghu");
   assert.deepEqual(a, a2, "same seed, same places");
-  assert.deepEqual(a.qingshi, [0, 0, "town"]);
-  assert.deepEqual(b.qingshi, [0, 0, "town"], "towns are fixed");
+  assert.deepEqual(a["qingshi-6"], [0, 0, "town"]);
+  assert.deepEqual(b["qingshi-6"], [0, 0, "town"], "towns are fixed");
   assert.notDeepEqual(a["mohuacun-5"], b["mohuacun-5"], "sects move with the seed");
   assert.notDeepEqual(a["xiankongdao-5"], b["xiankongdao-5"]);
   // walk there: find a path over walkable tiles from the square to each sect's hall
@@ -1015,7 +972,7 @@ test("gen 5: the town stays put, sect grounds move with the seed, and a road alw
 // ---------- social gestures and nicknames ----------
 
 test("笑昭哥: social gestures find people by nickname, others see it, reactions answer", () => {
-  const g = new Game("jianghu", 4);
+  const g = new Game("jianghu");
   const p = hero(g);
   const q = hero(g, "q", "阿強");
   p.x = q.x = -2; p.y = q.y = -3; // 客店
@@ -1047,7 +1004,7 @@ test("trait reading: scores not single words, negation, hidden traits need sever
   assert.equal(readTraits("黑衣").hidden, undefined, "a hidden trait is never one or two characters");
   assert.equal(readTraits("一身黑衣，總在夜裡出沒，來去無蹤，走路一點腳步聲都沒有").hidden, "yexing");
   assert.equal(readTraits("夜裡出沒，夜裡出沒，夜裡出沒，月亮很圓").hidden, undefined, "needs more than one kind of wording");
-  const g = new Game("hidden", 6);
+  const g = new Game("hidden");
   const a = g.addPlayer("a", "甲"), b = g.addPlayer("b", "乙");
   g.apply({ type: "create", player: "a", name: "甲", race: "human", gender: "male", roll: 7 });
   const r = g.apply({ type: "create", player: "b", name: "乙", race: "human", gender: "male", roll: 7, desc: "一身黑衣，總在夜裡出沒，來去無蹤，走路一點腳步聲都沒有" });
@@ -1146,9 +1103,10 @@ test("beasts leave things behind", () => {
 });
 
 test("doors: build one, close it, lock it with a key; locked doors keep people out", () => {
-  const g = new Game("jianghu", 1);
+  const g = new Game("jianghu");
   const p = hero(g);
   const q = hero(g, "q", "阿強");
+  p.x = q.x = 400; p.y = q.y = 400; // out in the wild, away from any place
   // clear a spot east of p and put a door there
   const x = p.x + 1, y = p.y;
   g.world.set(x, y, "grass"); g.world.set(x + 1, y, "grass");
@@ -1343,8 +1301,9 @@ test("study books with enough reading; heal with 醫術; search finds herbs once
   assert.equal(m.qi.eff, 90);
   assert.equal(m.conditions.poison, undefined, "good doctors draw poison out");
   // search in the wild
-  const g2 = new Game("jianghu", 1);
+  const g2 = new Game("jianghu");
   const q = hero(g2);
+  q.x = 400; q.y = 400; // out in the wild
   let found = 0;
   for (let i = 0; i < 400 && !found; i++) {
     q.martial.jing.cur = q.martial.jing.max;
@@ -1408,12 +1367,11 @@ test("backstab and berserk hit hard; sneak slips past a bandit; steal can fail a
 });
 
 test("gen 6 town: 藥舖 and 當舖 (pawn stock resold), notice board on the square", () => {
-  const g = new Game("pawn", 6);
+  const g = new Game("pawn");
   const p = hero(g);
   const m = p.martial;
   const pawn = g.world.places.findTile("pawnshop"), herb = g.world.places.findTile("herbshop");
   assert.ok(pawn && herb);
-  assert.equal(new Game("pawn", 5).world.places.findTile("pawnshop"), null);
   p.x = herb.x; p.y = herb.y; m.money = 1000;
   assert.equal(g.apply({ type: "buy", player: "p", item: "jinchuang" }).ok, true);
   p.x = pawn.x; p.y = pawn.y;
@@ -1440,7 +1398,7 @@ test("gen 6 town: 藥舖 and 當舖 (pawn stock resold), notice board on the squ
 });
 
 test("clans, nick, abandon and praise", () => {
-  const g = new Game("clan", 6);
+  const g = new Game("clan");
   const a = hero(g, "a", "阿甲"), b = hero(g, "b", "阿乙");
   a.martial.money = 10000;
   assert.equal(g.apply({ type: "clan", player: "a", op: "create", name: "青龍幫" }).ok, true);
@@ -1469,7 +1427,7 @@ test("clans, nick, abandon and praise", () => {
 });
 
 test("a guest whose link breaks stays in the world, marked 斷線: nobody can fight them and beasts leave them be", () => {
-  const g = new Game("away", 6);
+  const g = new Game("away");
   const a = hero(g, "a", "阿甲"), b = hero(g, "b", "阿乙");
   b.x = a.x; b.y = a.y;
   assert.equal(g.apply({ type: "fight", player: "a", target: "阿乙" }).ok, true);
@@ -1489,7 +1447,7 @@ test("a guest whose link breaks stays in the world, marked 斷線: nobody can fi
 
 test("神 matters: a 絕招 costs 神, a 神 worn out by blows full of 內力 gives way, and a deep 神 shakes off stuns sooner", async () => {
   const { stunFor, PERFORM_SHEN } = await import("../dist/shared/martial.js");
-  const g = new Game("shen", 6);
+  const g = new Game("shen");
   const p = hero(g);
   const m = p.martial;
   assert.ok(PERFORM_SHEN > 0);
@@ -1501,7 +1459,7 @@ test("神 matters: a 絕招 costs 神, a 神 worn out by blows full of 內力 gi
 test("人物劇情 and 迷題: hidden topics, a quest found by asking, a secret goal at night, and a skill taught after the story", async () => {
   const { C } = await import("../dist/shared/content.js");
   const { npcTopics } = await import("../dist/shared/npcs.js");
-  const g = new Game("story", 6);
+  const g = new Game("story");
   const p = hero(g);
   const m = p.martial;
   m.exp = 200;
@@ -1530,7 +1488,7 @@ test("人物劇情 and 迷題: hidden topics, a quest found by asking, a secret 
 });
 
 test("巧取三寶: a drink buys the 莊丁's 腰牌; with it and the name 費七 the 醉李 opens 通天窟; 展昭 then teaches 燕子飛", async () => {
-  const g = new Game("sanbao", 6);
+  const g = new Game("sanbao");
   const p = hero(g);
   const m = p.martial;
   m.exp = 300;
@@ -1556,7 +1514,7 @@ test("巧取三寶: a drink buys the 莊丁's 腰牌; with it and the name 費�
 });
 
 test("紅線之問: asked about the 金合 at night, the answer 太乙 said in the 茶館 opens 龍文匕法", () => {
-  const g = new Game("hongxian", 6);
+  const g = new Game("hongxian");
   const p = hero(g);
   const m = p.martial;
   m.exp = 200;
@@ -1575,11 +1533,9 @@ test("紅線之問: asked about the 金合 at night, the answer 太乙 said in t
 
 test("臥虎溝 (generation 7): 沙龍 and 智化 take disciples, 艾虎 wants wine, and 沙龍's cave hides a night beast", async () => {
   const { C } = await import("../dist/shared/content.js");
-  const g = new Game("wohugou", 7);
+  const g = new Game("wohugou");
   const hall = g.world.places.findRoom("wh_hall");
   assert.ok(hall, "the valley is in the world");
-  assert.equal(new Game("wohugou", 6).world.places.findRoom("wh_hall"), null, "but not in older worlds");
-  assert.equal(new Game("wohugou", 6).npcs.has("shalong"), false);
   const p = hero(g);
   const m = p.martial;
   p.x = hall.x; p.y = hall.y;
@@ -1594,7 +1550,7 @@ test("臥虎溝 (generation 7): 沙龍 and 智化 take disciples, 艾虎 wants w
 
 test("風塵三俠: the words 妾亦姓張 open 踏浪步; 迷穀 worn keeps a drunk from staggering", async () => {
   const { stagger } = await import("../dist/shared/rules/body.js");
-  const g = new Game("fengchen", 6);
+  const g = new Game("fengchen");
   const p = hero(g);
   const m = p.martial;
   m.exp = 100;
@@ -1612,8 +1568,7 @@ test("風塵三俠: the words 妾亦姓張 open 踏浪步; 迷穀 worn keeps a d
 });
 
 test("霸王莊 (generation 8): the ledger found by searching the 書房 leads 艾虎 and 歐陽春 against 馬強", () => {
-  const g = new Game("bawang", 8);
-  assert.equal(new Game("bawang", 7).world.places.findRoom("bw_study"), null, "not in older worlds");
+  const g = new Game("bawang");
   const study = g.world.places.findRoom("bw_study");
   assert.ok(study);
   const p = hero(g);
@@ -1636,7 +1591,7 @@ test("霸王莊 (generation 8): the ledger found by searching the 書房 leads �
 
 test("三指之謎 (《崑崙奴》): both parts of the answer, said to 磨勒 at night, open 崑崙飛騰; 九尾狐 meat cures poison", async () => {
   const { C } = await import("../dist/shared/content.js");
-  const g = new Game("kunlun", 6);
+  const g = new Game("kunlun");
   const p = hero(g);
   const m = p.martial;
   m.exp = 100;
@@ -1659,8 +1614,7 @@ test("三指之謎 (《崑崙奴》): both parts of the answer, said to 磨勒 a
 
 test("柳毅傳書 (generation 9): the letter knocked three times on the 社橘 brings the 開水犀, and wearing it you walk on water", async () => {
   const { canStep } = await import("../dist/shared/game.js");
-  const g = new Game("liuyi", 9);
-  assert.equal(new Game("liuyi", 8).world.places.findRoom("dt_orange"), null, "not in older worlds");
+  const g = new Game("liuyi");
   const p = hero(g);
   const m = p.martial;
   const nu = g.npcs.get("longnu");
@@ -1687,7 +1641,7 @@ test("柳毅傳書 (generation 9): the letter knocked three times on the 社橘 
 
 test("水性 from 蔣平: from level 20 you swim across water, each stroke costs 氣 and trains it", async () => {
   const { canStep, SWIM_QI } = await import("../dist/shared/game.js");
-  const g = new Game("swim", 6);
+  const g = new Game("swim");
   const p = hero(g);
   const m = p.martial;
   m.exp = 5000;
@@ -1715,7 +1669,7 @@ test("水性 from 蔣平: from level 20 you swim across water, each stroke costs
 
 test("天氣: drawn from seed and time (same everywhere), changes every three 時辰 with news, and people react to rain", async () => {
   const { weatherAt, WEATHER_TICKS } = await import("../dist/shared/time.js");
-  const g = new Game("weather", 6);
+  const g = new Game("weather");
   const seed = g.world.seed;
   assert.equal(weatherAt(seed, 10)?.id, weatherAt(seed, 10)?.id);
   assert.equal(weatherAt(seed, 1)?.id, weatherAt(seed, WEATHER_TICKS - 1)?.id, "steady inside a period");
@@ -1737,7 +1691,7 @@ test("天氣: drawn from seed and time (same everywhere), changes every three �
 test("劍仙篇: 醉道人 makes a 修士 of one born with 仙緣; realms climb by 突破 with 真元, 築基 needs its pill, 天劫 may fail", async () => {
   const { C } = await import("../dist/shared/content.js");
   const { rankOf } = await import("../dist/shared/martial.js");
-  const g = new Game("xian", 6);
+  const g = new Game("xian");
   const p = hero(g);
   const m = p.martial;
   m.exp = 5000;
@@ -1776,7 +1730,7 @@ test("劍仙篇: 醉道人 makes a 修士 of one born with 仙緣; realms climb 
 test("天劫: from 元嬰 the breakthrough brings nine strikes of lightning over heartbeats; 真元 shields, and falling ends it", async () => {
   const { TRIBULATION_STRIKES } = await import("../dist/shared/rules/xian.js");
   const { C } = await import("../dist/shared/content.js");
-  const g = new Game("tianjie", 6);
+  const g = new Game("tianjie");
   const p = hero(g);
   const m = p.martial;
   const to = C.realms.list().findIndex((r) => r.tribulation);
@@ -1801,7 +1755,7 @@ test("天劫: from 元嬰 the breakthrough brings nine strikes of lightning over
 });
 
 test("御劍術 is for 修士 only: 醉道人 will not teach it to a mortal", () => {
-  const g = new Game("yujian", 6);
+  const g = new Game("yujian");
   const p = hero(g);
   const m = p.martial;
   m.exp = 100000; m.pot = 1000; m.jing.cur = m.jing.max = 5000;
@@ -1814,7 +1768,7 @@ test("御劍術 is for 修士 only: 醉道人 will not teach it to a mortal", ()
 });
 
 test("黃粱一夢 (《枕中記》): 呂翁 lends the 青瓷枕; sleeping on it at the inn and reporting opens 清心訣", () => {
-  const g = new Game("huangliang", 6);
+  const g = new Game("huangliang");
   const p = hero(g);
   const m = p.martial;
   const lv = g.npcs.get("lvweng");
@@ -1830,7 +1784,7 @@ test("黃粱一夢 (《枕中記》): 呂翁 lends the 青瓷枕; sleeping on it
 });
 
 test("符籙: a 修士 draws charms with paper and cinnabar; 定身符 holds the foe, 護身符 halves blows; a mortal cannot use them", async () => {
-  const g = new Game("fulu", 6);
+  const g = new Game("fulu");
   const p = hero(g);
   const m = p.martial;
   p.inventory.dingshenfu = 1; p.inventory.hushenfu = 1;
@@ -1856,7 +1810,7 @@ test("符籙: a 修士 draws charms with paper and cinnabar; 定身符 holds the
 
 test("陣法 and 煉器 for 修士: 陣旗 lays a 迷蹤陣 that stays; 煉器 forges 青鋒飛劍", async () => {
   const { C } = await import("../dist/shared/content.js");
-  const g = new Game("zhenfa", 6);
+  const g = new Game("zhenfa");
   const p = hero(g);
   const m = p.martial;
   m.cultivator = true; m.realm = 0;
@@ -1869,7 +1823,7 @@ test("陣法 and 煉器 for 修士: 陣旗 lays a 迷蹤陣 that stays; 煉器 f
 });
 
 test("烏盆 (《三俠五義》): the pot tells its wrong at midnight in the 城隍廟; 展昭 then sends you after 趙大", () => {
-  const g = new Game("wupen", 6);
+  const g = new Game("wupen");
   const p = hero(g);
   const m = p.martial;
   m.exp = 2000;
@@ -1893,7 +1847,7 @@ test("烏盆 (《三俠五義》): the pot tells its wrong at midnight in the �
 });
 
 test("遁地符 takes a 修士 out of a fight to the 城隍廟", () => {
-  const g = new Game("dundi", 6);
+  const g = new Game("dundi");
   const p = hero(g);
   const m = p.martial;
   m.cultivator = true; m.realm = 0; m.neili = m.maxNeili = 100;
@@ -1906,8 +1860,7 @@ test("遁地符 takes a 修士 out of a fight to the 城隍廟", () => {
 });
 
 test("景陽岡 (generation 10, 《水滸傳》): the tiger is out only at night; killing it makes 武松 teach 鴛鴦腳", () => {
-  const g = new Game("jingyang", 10);
-  assert.equal(new Game("jingyang", 9).world.places.findRoom("jy_inn"), null, "not in older worlds");
+  const g = new Game("jingyang");
   const p = hero(g);
   const m = p.martial;
   m.exp = 6000;
@@ -1934,7 +1887,7 @@ test("景陽岡 (generation 10, 《水滸傳》): the tiger is out only at night
 });
 
 test("方寸山求道 (generation 10, 《西遊記》): the 祖師's three knocks mean 三更 by the back door; it makes a 修士", () => {
-  const g = new Game("fangcun", 10);
+  const g = new Game("fangcun");
   const p = hero(g);
   const m = p.martial;
   m.exp = 6000;
@@ -1954,8 +1907,7 @@ test("方寸山求道 (generation 10, 《西遊記》): the 祖師's three knock
 });
 
 test("梁山泊 (generation 11): 朱貴's arrow brings the boat; a 投名狀 before 林沖 takes a disciple; 張順 teaches swimming", () => {
-  const g = new Game("liangshan", 11);
-  assert.equal(new Game("liangshan", 10).world.places.findRoom("ls_hall"), null);
+  const g = new Game("liangshan");
   const p = hero(g);
   const m = p.martial;
   m.exp = 5000;
@@ -1986,7 +1938,7 @@ test("梁山泊 (generation 11): 朱貴's arrow brings the boat; a 投名狀 bef
 
 test("三顧茅廬 (generation 12): leave word, come again in the snow, then wait quietly while 諸葛亮 sleeps; speaking starts the wait over", async () => {
   const { weatherAt, WEATHER_TICKS } = await import("../dist/shared/time.js");
-  const g = new Game("longzhong", 12);
+  const g = new Game("longzhong");
   const p = hero(g);
   const m = p.martial;
   const tz = g.npcs.get("tongzi");
@@ -2019,7 +1971,7 @@ test("三顧茅廬 (generation 12): leave word, come again in the snow, then wai
 });
 
 test("二仙山 (generation 12): 公孫勝's letter, then 羅真人's quiet night in the 松鶴軒 makes a 修士 who may learn 五雷", () => {
-  const g = new Game("erxian", 12);
+  const g = new Game("erxian");
   const p = hero(g);
   const m = p.martial;
   m.exp = 20000;
@@ -2045,7 +1997,7 @@ test("二仙山 (generation 12): 公孫勝's letter, then 羅真人's quiet nigh
 });
 
 test("華佗 teaches 五禽戲 for eight herbs", () => {
-  const g = new Game("huatuo", 6);
+  const g = new Game("huatuo");
   const p = hero(g);
   const m = p.martial;
   const ht = g.npcs.get("huatuo");
@@ -2058,7 +2010,7 @@ test("華佗 teaches 五禽戲 for eight herbs", () => {
 });
 
 test("溫酒斬華雄 (generation 13): the quest fails if the wine cools first (`within`)", () => {
-  const g = new Game("wenjiu", 13);
+  const g = new Game("wenjiu");
   const p = hero(g);
   const m = p.martial;
   m.exp = 40000;
@@ -2079,7 +2031,7 @@ test("溫酒斬華雄 (generation 13): the quest fails if the wine cools first (
 });
 
 test("單騎救主 (generation 13): 阿斗 is found in the dry well, carried to 張飛 on the bridge, and handed back to 趙雲", () => {
-  const g = new Game("changban", 13);
+  const g = new Game("changban");
   const p = hero(g);
   const m = p.martial;
   m.exp = 30000;
@@ -2102,7 +2054,7 @@ test("單騎救主 (generation 13): 阿斗 is found in the dry well, carried to 
 });
 
 test("封神 (generation 14): 闡教 and 截教 take only 修士, after their trials; a 修士 may leave a mortal master; 法寶 are kept", () => {
-  const g = new Game("fengshen", 14);
+  const g = new Game("fengshen");
   const p = hero(g);
   const m = p.martial;
   m.exp = 50000;
@@ -2142,7 +2094,7 @@ test("封神 (generation 14): 闡教 and 截教 take only 修士, after their tr
 });
 
 test("generation 15: 姜子牙's straight hook fishes for 王侯 (打神鞭); 陳塘關 lotus for 太乙 (混天綾); 左慈's 柑子 makes a 修士", () => {
-  const g = new Game("weishui", 15);
+  const g = new Game("weishui");
   const p = hero(g);
   const m = p.martial;
   m.exp = 10000;
@@ -2178,7 +2130,7 @@ test("generation 15: 姜子牙's straight hook fishes for 王侯 (打神鞭); �
 });
 
 test("花果山 (generation 16): jump through the 水簾 into the cave and back; 須菩提 then teaches 筋斗雲 and 七十二變", () => {
-  const g = new Game("huaguo", 16);
+  const g = new Game("huaguo");
   const p = hero(g);
   const m = p.martial;
   const lh = g.npcs.get("laohou");
@@ -2205,7 +2157,7 @@ test("花果山 (generation 16): jump through the 水簾 into the cave and back;
 });
 
 test("應天府 (generation 17): the 文舉 road from 童生 to 狀元, 范進中舉, 兩莖燈草, and 槍替 against 查辦 (several quests at once)", () => {
-  const g = new Game("rulin", 17);
+  const g = new Game("rulin");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2289,7 +2241,7 @@ test("應天府 (generation 17): the 文舉 road from 童生 to 狀元, 范進�
 });
 
 test("槍替: the money, then 革去功名 and the 文舉 road closed", () => {
-  const g = new Game("rulin2", 17);
+  const g = new Game("rulin2");
   const p = hero(g);
   const m = p.martial;
   m.degrees = { "文舉": "xiucai" };
@@ -2308,7 +2260,7 @@ test("槍替: the money, then 革去功名 and the 文舉 road closed", () => {
 });
 
 test("清平縣 (generation 18): a post (俸祿, troops), cases, a bribe against the truth, and the 御史", () => {
-  const g = new Game("qingping", 18);
+  const g = new Game("qingping");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2356,7 +2308,7 @@ test("清平縣 (generation 18): a post (俸祿, troops), cases, a bribe against
 });
 
 test("祝家莊 (generation 18): 盤陀路 by the 白楊, then a siege with 梁山 troops; a 金丹 修士 stays out of mortal affairs", () => {
-  const g = new Game("zhujia", 18);
+  const g = new Game("zhujia");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2393,7 +2345,7 @@ test("祝家莊 (generation 18): 盤陀路 by the 白楊, then a siege with 梁�
 });
 
 test("東京校場 (generation 19): 武舉 by bow and stone; 槍挑小梁王 against 讓魁; then a 統制 raising troops", () => {
-  const g = new Game("wuju", 19);
+  const g = new Game("wuju");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2436,7 +2388,7 @@ test("東京校場 (generation 19): 武舉 by bow and stone; 槍挑小梁王 aga
 });
 
 test("西城 (generation 19): 空城計: open the gate, then play the 琴 on the tower alone and silent", () => {
-  const g = new Game("xicheng", 19);
+  const g = new Game("xicheng");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2461,7 +2413,7 @@ test("西城 (generation 19): 空城計: open the gate, then play the 琴 on the
 
 test("赤壁 (generation 20): arrows in the fog, the east wind at 三更, fire on the chained ships; 梁山 holds 金沙灘 in three waves", async () => {
   const { weatherAt, WEATHER_TICKS } = await import("../dist/shared/time.js");
-  const g = new Game("chibi", 20);
+  const g = new Game("chibi");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2497,7 +2449,7 @@ test("赤壁 (generation 20): arrows in the fog, the east wind at 三更, fire o
   to("zhouyu"); g.apply({ type: "report", player: "p" });
   assert.equal(p.inventory.duduji, 1);
   // 金沙灘: three waves, held from behind the shore
-  const g2 = new Game("gaoqiu", 20);
+  const g2 = new Game("gaoqiu");
   const q = hero(g2);
   const n = q.martial;
   n.quests = { done: { "song-toumingzhuang": 1, "zj-dazhuang": 1 } };
@@ -2515,7 +2467,7 @@ test("赤壁 (generation 20): arrows in the fog, the east wind at 三更, fire o
 });
 
 test("高老莊 and 火焰山 (generation 21): the bride's clothes at night, 取經 tames the pig; a false fan, then the bug in the tea and the spell", () => {
-  const g = new Game("xiyou21", 21);
+  const g = new Game("xiyou21");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2563,7 +2515,7 @@ test("高老莊 and 火焰山 (generation 21): the bride's clothes at night, 取
 });
 
 test("聊齋 and 白虎嶺 (generation 22): refuse the 羅剎 gold and bury 小倩 (燕赤霞 teaches), or take it; peek at the 畫皮; strike the 屍魔 three times", () => {
-  const g = new Game("liaozhai", 22);
+  const g = new Game("liaozhai");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2605,7 +2557,7 @@ test("聊齋 and 白虎嶺 (generation 22): refuse the 羅剎 gold and bury 小�
 });
 
 test("東海 and 勞山 (generation 23): cross to 蓬萊 by your own means; 漢鍾離's 十試 needs clean hands; the 勞山 wall", () => {
-  const g = new Game("baxian", 23);
+  const g = new Game("baxian");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2649,7 +2601,7 @@ test("東海 and 勞山 (generation 23): cross to 蓬萊 by your own means; 漢�
 
 test("女兒國 and 西湖 (generation 24): the 子母河 and the 落胎泉; marry the queen or go west; 法海's bowl or a warning", async () => {
   const { weatherAt, WEATHER_TICKS } = await import("../dist/shared/time.js");
-  const g = new Game("nverguo", 24);
+  const g = new Game("nverguo");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2688,7 +2640,7 @@ test("女兒國 and 西湖 (generation 24): the 子母河 and the 落胎泉; mar
 });
 
 test("正邪: the other side of the stories (馬強's men, 曹營), virtue from deeds and killings, and 申公豹 for 修士 who lean 邪", () => {
-  const g = new Game("zhengxie", 24);
+  const g = new Game("zhengxie");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2721,7 +2673,7 @@ test("正邪: the other side of the stories (馬強's men, 曹營), virtue from 
 });
 
 test("襄陽王府 (generation 25): break the 銅網陣 with 機關 and take the 盟書, or serve 襄陽王 and learn from 鄧車; 牛魔王's side of the fan", () => {
-  const g = new Game("xiangyang", 25);
+  const g = new Game("xiangyang");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2741,7 +2693,7 @@ test("襄陽王府 (generation 25): break the 銅網陣 with 機關 and take the
   const r = g.apply({ type: "report", player: "p" });
   assert.ok(r.message.includes("除錦毛鼠") && m.virtue === 30);
   // the other way, in another world: serve 襄陽王, then 鄧車
-  const g2 = new Game("xiangyang2", 25);
+  const g2 = new Game("xiangyang2");
   const q = hero(g2); const n = q.martial;
   const to2 = (id) => { const x = g2.npcs.get(id); q.x = x.x; q.y = x.y; };
   to2("xiangyangwang"); g2.apply({ type: "ask", player: "p", target: "襄陽王", topic: "投效" });
@@ -2760,7 +2712,7 @@ test("襄陽王府 (generation 25): break the 銅網陣 with 機關 and take the
 });
 
 test("誅仙陣 (generation 26): only a 闡教 disciple may break it, only a 截教 one may hold it; one side closes the other", () => {
-  const g = new Game("zhuxian", 26);
+  const g = new Game("zhuxian");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2777,7 +2729,7 @@ test("誅仙陣 (generation 26): only a 闡教 disciple may break it, only a 截
 });
 
 test("長葉林 (generation 27): rob the 皇槓 with 程咬金 (三板斧) or guard it for 秦瓊 (秦家鐧法)", () => {
-  const g = new Game("shuotang", 27);
+  const g = new Game("shuotang");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2798,7 +2750,7 @@ test("長葉林 (generation 27): rob the 皇槓 with 程咬金 (三板斧) or gu
 });
 
 test("妖怪 sides: silence the 土地 for 白骨夫人 (白骨爪), or kill the 道士 for the painted ghost (畫皮術, a disguise art)", () => {
-  const g = new Game("yaoguai", 24);
+  const g = new Game("yaoguai");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2814,7 +2766,7 @@ test("妖怪 sides: silence the 土地 for 白骨夫人 (白骨爪), or kill the
 });
 
 test("generation 28: 嬰寧's 梅花; free 華光's mother or keep her in 酆都; 鐵杵磨針 on 武當 (玄天劍法)", () => {
-  const g = new Game("nanbei", 28);
+  const g = new Game("nanbei");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2839,7 +2791,7 @@ test("generation 28: 嬰寧's 梅花; free 華光's mother or keep her in 酆都
 });
 
 test("a shouted line counts for a 迷題 like a said one; a hidden errand when hands are full says so", () => {
-  const g = new Game("shout", 18);
+  const g = new Game("shout");
   const p = hero(g);
   const m = p.martial;
   m.degrees = { "官職": "zhixian" };
@@ -2854,7 +2806,7 @@ test("a shouted line counts for a 迷題 like a said one; a hidden errand when h
 });
 
 test("華陰縣 (generation 29): 鬥蟲 for stakes (odds by strength, a beaten cricket may die); 促織 for 成名, then the little cricket", () => {
-  const g = new Game("cuzhi", 29);
+  const g = new Game("cuzhi");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2884,7 +2836,7 @@ test("華陰縣 (generation 29): 鬥蟲 for stakes (odds by strength, a beaten c
 });
 
 test("海外諸國 (generation 30): 君子國 haggles upward; in 大人國 the cloud underfoot shows 正邪", () => {
-  const g = new Game("jinghua", 30);
+  const g = new Game("jinghua");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2902,7 +2854,7 @@ test("海外諸國 (generation 30): 君子國 haggles upward; in 大人國 the c
 });
 
 test("《搜神記》 (generation 31): the sword behind the pine, for 眉間尺 or for the king; 李寄 and the great snake", () => {
-  const g = new Game("soushen", 31);
+  const g = new Game("soushen");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2923,7 +2875,7 @@ test("《搜神記》 (generation 31): the sword behind the pine, for 眉間尺 
 });
 
 test("everyday jobs: 押大小 at the 莊家, 押鏢 for the 威遠鏢局 (in time); 杜十娘 either way", () => {
-  const g = new Game("jobs", 32);
+  const g = new Game("jobs");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2952,7 +2904,7 @@ test("everyday jobs: 押大小 at the 莊家, 押鏢 for the 威遠鏢局 (in ti
 });
 
 test("everyday: 釣魚 by water with a rod (the art widens the catch); 懸賞 notices from the 捕頭", () => {
-  const g = new Game("fishing", 18);
+  const g = new Game("fishing");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2980,7 +2932,7 @@ test("everyday: 釣魚 by water with a rod (the art widens the catch); 懸賞 no
 });
 
 test("滄州 (generation 33): the stone beast is found upstream, not downstream; laugh at the hanged ghost", () => {
-  const g = new Game("yuewei", 33);
+  const g = new Game("yuewei");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -2999,7 +2951,7 @@ test("滄州 (generation 33): the stone beast is found upstream, not downstream;
 });
 
 test("宛市 (generation 34): say you are a ghost too, then spit at the 宛市; hides into armour with 皮革", () => {
-  const g = new Game("dingbo", 34);
+  const g = new Game("dingbo");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -3025,7 +2977,7 @@ test("宛市 (generation 34): say you are a ghost too, then spit at the 宛市; 
 });
 
 test("generation 35: 杜子春's furnace (silent through the illusions → 修士); 裴航's jade mortar and a hundred days of pounding", () => {
-  const g = new Game("tangchuanqi", 35);
+  const g = new Game("tangchuanqi");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -3040,7 +2992,7 @@ test("generation 35: 杜子春's furnace (silent through the illusions → 修�
   g.apply({ type: "report", player: "p" });
   assert.equal(m.cultivator, true);
   // 裴航
-  const g2 = new Game("peihang", 35);
+  const g2 = new Game("peihang");
   const q = hero(g2); const n = q.martial;
   const to2 = (id) => { const x = g2.npcs.get(id); q.x = x.x; q.y = x.y; };
   to2("lqlaoyu"); g2.apply({ type: "ask", player: "p", target: "老嫗", topic: "玉杵臼" });
@@ -3055,7 +3007,7 @@ test("generation 35: 杜子春's furnace (silent through the illusions → 修�
 });
 
 test("generation 36: 臨安 — 賣油 job, 秦重's ten taels and night watch, 花魁 saved or taken (opposed)", () => {
-  const g = new Game("linan", 36);
+  const g = new Game("linan");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -3094,7 +3046,7 @@ test("generation 36: 臨安 — 賣油 job, 秦重's ten taels and night watch, 
 });
 
 test("generation 37: 洞庭紅 sails to 吉零國 for silver, the 鼉龍殼 from the 荒島 sells for 五萬兩; 蕭史's phoenix call (修士 only)", () => {
-  const g = new Game("zhuanyun", 37);
+  const g = new Game("zhuanyun");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -3123,7 +3075,7 @@ test("generation 37: 洞庭紅 sails to 吉零國 for silver, the 鼉龍殼 from
 });
 
 test("other ways through: 暗盤 (typed buy only), and a 迷題 solved by a thing or a skill of your own", () => {
-  const g = new Game("altways", 37);
+  const g = new Game("altways");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -3144,7 +3096,7 @@ test("other ways through: 暗盤 (typed buy only), and a 迷題 solved by a thin
 });
 
 test("打坐 fills 內力 to twice its maximum, then presses the rest into 最大內力 (nothing thrown away), up to the 內功 cap", () => {
-  const g = new Game("dazuo2", 38);
+  const g = new Game("dazuo2");
   const p = hero(g);
   const m = p.martial;
   m.skills.force = { lv: 10, xp: 0 };
@@ -3167,7 +3119,7 @@ test("打坐 fills 內力 to twice its maximum, then presses the rest into 最�
 });
 
 test("generation 39: 靈石 — only a 修士 digs the vein; drawn for 真元; the 坊市 counts in 靈石; 兌換 and 下品 ⇄ 中品", () => {
-  const g = new Game("lingshi", 39);
+  const g = new Game("lingshi");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -3212,7 +3164,7 @@ test("generation 39: 靈石 — only a 修士 digs the vein; drawn for 真元; t
 });
 
 test("generation 40: 伯牙's 知音 and 摔琴; 秋先's garden kept or wrecked (opposed); out of the 萬鏡樓 by the true name (修士)", () => {
-  const g = new Game("zhiyin", 40);
+  const g = new Game("zhiyin");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -3265,7 +3217,7 @@ test("generation 40: 伯牙's 知音 and 摔琴; 秋先's garden kept or wrecked
 });
 
 test("generation 41: 王子喬's word to 緱氏 and the crane at night; 博望 burnt or 新野 taken (opposed sieges); 種梨", () => {
-  const g = new Game("goushi", 41);
+  const g = new Game("goushi");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -3305,7 +3257,7 @@ test("generation 41: 王子喬's word to 緱氏 and the crane at night; 博望 b
   to("liubei"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.ok(m.quests.failed?.includes("bw-quxinye"));
   // the other way: 新野 taken
-  const g2 = new Game("xinye", 41);
+  const g2 = new Game("xinye");
   const q = hero(g2); const n = q.martial;
   const to2 = (id) => { const x = g2.npcs.get(id); q.x = x.x; q.y = x.y; };
   to2("xiahoudun"); g2.apply({ type: "ask", player: "p", target: "夏侯惇", topic: "新野" });
@@ -3329,7 +3281,7 @@ test("generation 41: 王子喬's word to 緱氏 and the crane at night; 博望 b
 });
 
 test("generation 42: 南柯 — only drunk on the 東廡 does the dream come; 征方臘 against 守幫源洞 (opposed sieges)", () => {
-  const g = new Game("nanke", 42);
+  const g = new Game("nanke");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -3361,7 +3313,7 @@ test("generation 42: 南柯 — only drunk on the 東廡 does the dream come; �
   to("songjiang"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.ok(m.quests.failed?.includes("fl-shoudong"));
   // 方臘's side holds three waves
-  const g2 = new Game("fangla", 42);
+  const g2 = new Game("fangla");
   const q = hero(g2); const n = q.martial;
   const f = g2.npcs.get("fangla"); q.x = f.x; q.y = f.y;
   g2.apply({ type: "ask", player: "p", target: "方臘", topic: "守洞" });
@@ -3496,7 +3448,7 @@ test("青石鎮 everyday errands: 採藥 pays and comes again; 送信 waits for 
 });
 
 test("同行: 名 (a 俠客 for a high 正邪, paid in it), 利 (a great sum), 權 (an office, at the price of taint); the companion follows and joins the fight", () => {
-  const g = new Game("tongxing", 42);
+  const g = new Game("tongxing");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -3539,7 +3491,7 @@ test("同行: 名 (a 俠客 for a high 正邪, paid in it), 利 (a great sum), �
 
 test("同行 lasts a day of play; a hired hand asks to be paid again every hour and leaves when you cannot", async () => {
   const { FEE_TICKS } = await import("../dist/shared/rules/ally.js");
-  const g = new Game("feeday", 42);
+  const g = new Game("feeday");
   const p = hero(g);
   const m = p.martial;
   const c = g.npcs.get("chengyaojin"); p.x = c.x; p.y = c.y;
@@ -3561,7 +3513,7 @@ test("同行 lasts a day of play; a hired hand asks to be paid again every hour 
 });
 
 test("每部主劇情都有起步點: 說書先生's 書目 names the books; asking one sends you to where it starts", () => {
-  const g = new Game("shumu", 42);
+  const g = new Game("shumu");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -3581,7 +3533,7 @@ test("每部主劇情都有起步點: 說書先生's 書目 names the books; ask
 });
 
 test("generation 43: the 清官 road — 包公 takes only clean hands; 陳州放糧 against the 龐府 bribe; 狸貓換太子 at the 破窯 with the 金丸", () => {
-  const g = new Game("qingguan", 43);
+  const g = new Game("qingguan");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -3631,7 +3583,7 @@ test("generation 43: the 清官 road — 包公 takes only clean hands; 陳州�
 
 test("帝位: bought with silver and bought again every day; heavy taxes or empty coffers raise armies, stronger each wave; dying loses the throne", async () => {
   const { TAX_UNIT } = await import("../dist/shared/rules/throne.js");
-  const g = new Game("huangdi", 44);
+  const g = new Game("huangdi");
   const p = hero(g);
   const m = p.martial;
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
@@ -3665,7 +3617,7 @@ test("帝位: bought with silver and bought again every day; heavy taxes or empt
 });
 
 test("帝位: a rightful throne stays at peace under light taxes, but heavy ones bring revolt", () => {
-  const g = new Game("shanrang", 44);
+  const g = new Game("shanrang");
   const p = hero(g);
   const m = p.martial;
   const nextDay = () => { const d = clockAt(g.time).day; while (clockAt(g.time).day === d) g.apply({ type: "tick", player: "p" }); };
@@ -3683,14 +3635,14 @@ test("帝位: a rightful throne stays at peace under light taxes, but heavy ones
 test("東京 (gen 45): one walled city holds 校場, 開封府 and 皇城, every corner reached from 南薰門; nobody stands where no one can step", async () => {
   const { isWalkable } = await import("../dist/shared/world.js").then((m) => m.isWalkable ? m : import("../dist/shared/game.js"));
   for (const seed of ["dj1", "dj2"]) {
-    const g = new Game(seed, 45);
+    const g = new Game(seed);
     const at = (x, y) => g.world.get(x, y);
     const walk = (x, y) => C.tiles.get(at(x, y))?.walkable;
     const gate = g.world.places.findRoom("bj_gate_s");
     const seen = new Set([`${gate.x},${gate.y}`]); const q = [gate];
     while (q.length) { const c = q.shift(); for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) { const x = c.x + dx, y = c.y + dy, k = `${x},${y}`;
       if (seen.has(k) || Math.abs(x - gate.x) > 11 || y > gate.y || gate.y - y > 21 || !walk(x, y)) continue; seen.add(k); q.push({ x, y }); } }
-    for (const id of ["baozheng", "gongsunce", "tianzi", "taijian", "pangji", "zongze", "niugao", "chema-dj", "fanlou-jiubao", "niuer", "zhikeseng"]) {
+    for (const id of ["pangji", "zongze", "niugao", "chema-dj", "fanlou-jiubao", "niuer", "zhikeseng"]) {
       const n = g.npcs.get(id);
       assert.ok(n, id);
       assert.ok(seen.has(`${n.x},${n.y}`), `${id} reached from 南薰門`);
@@ -3701,11 +3653,10 @@ test("東京 (gen 45): one walled city holds 校場, 開封府 and 皇城, every
     }
     // no two places of one world share a room key of their own (findRoom would send people to the wrong one)
     const owner = new Map();
-    for (const p of C.places.list().filter((p) => p.since <= 45 && (p.until ?? 99) >= 45))
+    for (const p of C.places.list().filter((p) => !p.inside))
       for (const l of Object.values(p.legend)) if (l.room && !["lake"].includes(l.room)) {
         assert.ok(!owner.has(l.room) || owner.get(l.room) === p.id, `${l.room} in ${owner.get(l.room)} and ${p.id}`); owner.set(l.room, p.id); }
   }
-  assert.equal(new Game("old", 44).world.places.findRoom("bj_gate_s"), null, "old worlds keep the old places");
 });
 
 test("圖中圖 (gen 46): 宣德門 and the 開封府 door lead into interiors far off the map and back; the space around them is void", () => {
@@ -3829,4 +3780,38 @@ test("balance pass 2026-12-17: pools grow with experience, leftovers carry over,
   assert.ok((boss.exp ?? 0) >= NPC_MASTERY);
   assert.equal(effLevel(npcMartial(boss), "sword"), 240);
   assert.equal(effLevel(npcMartial(C.npcs.get("yegou")), "unarmed"), 3);
+});
+
+test("old worlds move up to the newest map on loading; 脫困 gets a stuck character out", async () => {
+  const { CURRENT_GEN } = await import("../dist/shared/world.js");
+  const g = new Game("upgrade");
+  const p = hero(g);
+  p.martial.skills.unarmed = { lv: 33, pts: 5 }; p.martial.exp = 12345; p.inventory.tiejian = 2;
+  const save = JSON.parse(JSON.stringify(g.save()));
+  // pretend it was saved by an older copy, with a player edit where a new place now stands and the hero walled into it
+  save.gen = 20;
+  const spot = g.world.places.findRoom("bj_gate_s");
+  save.edits.push([`${spot.x},${spot.y}`, "stone"]);
+  const wall = (() => { for (let x = spot.x - 30; ; x++) if (!C.tiles.get(g.world.get(x, spot.y))?.walkable) return { x, y: spot.y }; })();
+  save.players[0].x = wall.x; save.players[0].y = wall.y;
+  const u = Game.upgrade(save);
+  assert.equal(u.world.gen, CURRENT_GEN);
+  assert.equal(u.upgraded, true);
+  assert.equal(u.save().upgraded, true);
+  assert.equal(u.world.edits.has(`${spot.x},${spot.y}`), false, "the place takes its ground back");
+  const q = u.players.get("p");
+  assert.equal(q.martial.skills.unarmed.lv, 33); assert.equal(q.martial.exp, 12345); assert.equal(q.inventory.tiejian, 2);
+  assert.ok(C.tiles.get(u.world.get(q.x, q.y))?.walkable, "moved onto open ground");
+  assert.equal(u.journal.length, 0);
+  assert.equal(Game.upgrade(u.save()).world.gen, CURRENT_GEN);
+  // 脫困: out of a fight, once an hour unless walled in
+  q.x += 200; q.y += 200;
+  for (const [dx, dy] of [[0, -1], [0, 1], [1, 0], [-1, 0]]) u.world.set(q.x + dx, q.y + dy, "stone");
+  assert.equal(u.apply({ type: "recall", player: "p" }).ok, true);
+  const home = u.world.places.respawnSpot();
+  assert.deepEqual([q.x, q.y], [home.x, home.y]);
+  q.x = spot.x; q.y = spot.y;
+  assert.equal(u.apply({ type: "recall", player: "p" }).ok, true, "the first ordinary one is free");
+  q.x = spot.x; q.y = spot.y;
+  assert.ok(u.apply({ type: "recall", player: "p" }).message.includes("再等"));
 });

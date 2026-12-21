@@ -1,7 +1,7 @@
 // All game rules. Every change to the game goes through apply(), as a plain-data Action,
 // so the same code can later run on a host and receive actions over the network.
 import { C, DUG_TILE } from "./content.js";
-import { World, key } from "./world.js";
+import { CURRENT_GEN, World, key } from "./world.js";
 import { NAME_MAX, checkDesc, checkName, readTraits, rollAttributes, traitBonus, traitNames, traitPerk, type Character } from "./character.js";
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
 import { MEDITATE_MIN, baseMax, canRaise, effLevel, aloof, formatMoney, holdsDegree, karmaOf, meditateStep, growPools, neiliCap, newMartial, skillLevel, recover, type Martial } from "./martial.js";
@@ -25,6 +25,7 @@ import { journeyTick, noteStation, travelRules } from "./rules/travel.js";
 import { allyRules, allyTick, part } from "./rules/ally.js";
 import { loseThrone, takeThrone, throneDay, throneRules } from "./rules/throne.js";
 import { sagaRules, sagaStep } from "./rules/saga.js";
+import { recallRules } from "./rules/recall.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, guardOf, partyRules } from "./rules/party.js";
 import { bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, mealOf, mealTick, stagger, startMeal } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
@@ -131,6 +132,7 @@ export type Action =
   | { type: "heal"; player: string; target?: string }
   /** Living among others: notice board, clans, nickname, keeping things, forgetting a skill, praise. */
   | { type: "post"; player: string; title: string; text: string; kind?: string }
+  | { type: "recall"; player: string }
   | { type: "saga"; player: string; op: "follow" | "drop"; id: string }
   | { type: "clan"; player: string; op: "create" | "invite" | "join" | "leave" | "say"; name?: string }
   | { type: "nick"; player: string; nick: string }
@@ -349,6 +351,8 @@ export interface SaveData {
   board?: BoardNote[];
   /** The public world on the room server (owner 2026-12-18): its box under the banyan takes bug reports and ideas. */
   public?: boolean;
+  /** Moved up from an older world generation (Game.upgrade): its journal starts from that moment, so it cannot be brought in. */
+  upgraded?: boolean;
   clans?: Clan[];
 }
 
@@ -388,6 +392,8 @@ export class Game {
   readonly board: BoardNote[] = [];
   /** The public world (owner 2026-12-18): the box under the banyan is the 意見箱; elsewhere it is a 留言箱. */
   public = false;
+  /** See SaveData.upgraded. */
+  upgraded = false;
   /** Clans players made, by name. */
   readonly clans = new Map<string, Clan>();
   /** Searched tiles: tile key -> game time before which nothing more is found there. */
@@ -1224,7 +1230,7 @@ export class Game {
         return { ok: true, message: `+${r.output.count} ${C.items.get(r.output.item)?.name}${notes.length ? `\n${notes.join("\n")}` : ""}` };
       }
     }
-    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? throneRules(this, p, a) ?? sagaRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
+    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? throneRules(this, p, a) ?? sagaRules(this, p, a) ?? recallRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */
@@ -1836,6 +1842,7 @@ export class Game {
       stock: [...this.stock.entries()].map(([k, v]) => [k, { ...v }]),
       board: this.board.map((n) => ({ ...n })),
       ...(this.public ? { public: true } : {}),
+      ...(this.upgraded ? { upgraded: true } : {}),
       clans: [...this.clans.values()].map((c) => structuredClone(c)),
       npcs: [...this.npcs.values()].map((n) => structuredClone(n)),
     };
@@ -1857,6 +1864,7 @@ export class Game {
     for (const [k, v] of data.stock ?? []) g.stock.set(k, { ...v });
     for (const n of data.board ?? []) g.board.push({ ...n });
     g.public = !!data.public;
+    g.upgraded = !!data.upgraded;
     for (const c of data.clans ?? []) g.clans.set(c.name, structuredClone(c));
     for (const n of data.npcs ?? []) {
       const def = C.npcs.get(n.id);
@@ -1864,6 +1872,36 @@ export class Game {
     }
     // characters made before v0.5 get 武者 stats now
     for (const p of g.players.values()) if (p.character && !p.martial) p.martial = newMartial(p.character.attrs);
+    return g;
+  }
+
+  /** Load a save and move it up to the newest world generation (owner 2026-12-21: 「只要唔影響武功，可唔直接更新」): the new
+   *  places come in, characters keep everything (skills, items, money, quests, stories read). What players changed on
+   *  ground that a place or road now covers gives way (places are protected), anyone standing on what is no longer open
+   *  ground is moved to the nearest open cell, and every NPC starts again at home (an ally goes home). The journal starts
+   *  over, since the world it replayed is gone, so such a world is marked `upgraded` and cannot be brought in by replay. */
+  static upgrade(data: SaveData): Game {
+    if ((data.gen ?? 1) >= CURRENT_GEN) return Game.load(data);
+    const g = Game.load({ ...data, gen: CURRENT_GEN, journal: [], npcs: [] });
+    g.upgraded = true;
+    const covered = (k: string) => { const [x, y] = k.split(",").map(Number); return !!g.world.placeAt(x, y); };
+    for (const k of [...g.world.edits.keys()]) if (covered(k)) g.world.edits.delete(k);
+    for (const m of [g.damage, g.regrow, g.scenes, g.ground] as Map<string, unknown>[]) for (const k of [...m.keys()]) if (covered(k)) m.delete(k);
+    for (const k of [...g.locks]) if (covered(k)) g.locks.delete(k);
+    for (const p of g.players.values()) {
+      const m = p.martial;
+      if (m) { delete m.ally; delete m.fight; }
+      if (isWalkable(g.world.get(p.x, p.y))) continue;
+      let spot: { x: number; y: number } | null = null;
+      for (let r = 1; r < 40 && !spot; r++) {
+        for (let ox = -r; ox <= r && !spot; ox++) for (let oy = -r; oy <= r; oy++) {
+          if (Math.max(Math.abs(ox), Math.abs(oy)) !== r) continue;
+          if (isWalkable(g.world.get(p.x + ox, p.y + oy))) { spot = { x: p.x + ox, y: p.y + oy }; break; }
+        }
+      }
+      spot ??= g.world.places.respawnSpot() ?? g.world.findSpawn(isWalkable);
+      p.x = spot.x; p.y = spot.y;
+    }
     return g;
   }
 }

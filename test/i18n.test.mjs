@@ -24,7 +24,7 @@ test("a language translates the code's lines and overlays records, and switching
   assert.equal(t("{0}邊是{1}", t("北"), "grass"), "grass lies north");
   assert.equal(t("沒有翻譯的句子"), "沒有翻譯的句子", "missing lines fall back to the original");
   assert.equal(C.npcs.get("zhanzhao").name, "Zhan Zhao");
-  const g = new Game("i18n", 6);
+  const g = new Game("i18n");
   g.addPlayer("p", "阿明");
   g.apply({ type: "create", player: "p", name: "阿明", race: "human", gender: "male", roll: 42 });
   assert.equal(g.apply({ type: "say", player: "p", text: "" }).message, "What do you want to say?");
@@ -45,7 +45,7 @@ test("English (owner 2026-12-17: 「可以做英文版」): the dictionary cover
     assert.equal(C.npcs.get("zhanzhao").name, "Zhan Zhao");
     assert.equal(C.npcs.get("wangjiaotou").name, "Instructor Wang");
     assert.equal(t("沒有這個方向。"), "There's no such direction.");
-    const g = new Game("en-play", 6);
+    const g = new Game("en-play");
     g.addPlayer("p", "Ada");
     assert.equal(g.apply({ type: "create", player: "p", name: "Ada", race: "human", gender: "male", roll: 42 }).ok, true);
     const p = g.players.get("p");
@@ -60,7 +60,7 @@ test("English (owner 2026-12-17: 「可以做英文版」): the dictionary cover
 });
 
 test("the public world's box is the feedback box, and says so; saves keep the flag", () => {
-  const g = new Game("pub", 6);
+  const g = new Game("pub");
   assert.equal(boxName(g), "留言箱");
   g.public = true;
   assert.equal(boxName(g), "意見箱");
@@ -69,7 +69,7 @@ test("the public world's box is the feedback box, and says so; saves keep the fl
 });
 
 test("in the public world a taken name gets a number; the player keeps it by id when coming back", () => {
-  const g = new Game("pubnames", 6);
+  const g = new Game("pubnames");
   g.public = true;
   g.addPlayer("a", "test"); g.addPlayer("b", "test");
   assert.ok(g.apply({ type: "create", player: "a", name: "test", race: "human", gender: "male", roll: 1, total: true }).ok);
@@ -80,14 +80,14 @@ test("in the public world a taken name gets a number; the player keeps it by id 
   const back = Game.load(JSON.parse(JSON.stringify(g.save())));
   assert.equal(back.players.get("b").character.name, "test2");
   // elsewhere a taken name is still refused
-  const h = new Game("private", 6);
+  const h = new Game("private");
   h.addPlayer("a", "x"); h.addPlayer("b", "x");
   h.apply({ type: "create", player: "a", name: "x", race: "human", gender: "male", roll: 1, total: true });
   assert.equal(h.apply({ type: "create", player: "b", name: "x", race: "human", gender: "male", roll: 2, total: true }).ok, false);
 });
 
 test("a note in the box keeps its kind if it is one of the kinds", () => {
-  const g = new Game("kinds", 6);
+  const g = new Game("kinds");
   g.public = true;
   g.addPlayer("a", "x");
   g.apply({ type: "create", player: "a", name: "甲", race: "human", gender: "male", roll: 1, total: true });

@@ -21,8 +21,9 @@ import { performsOf } from "../shared/rules/body.js";
 import { estimate } from "../shared/rules/party.js";
 import { aiAvailability, aiReady, aiStart, aiStop, aiTranslate } from "./ai.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
-import { key } from "../shared/world.js";
+import { CURRENT_GEN, key } from "../shared/world.js";
 import { TRAVEL, destinations, quote, stationHere, stationName } from "../shared/rules/travel.js";
+import { walledIn } from "../shared/rules/recall.js";
 import { deleteRoom, deleteWorld, listRooms, listWorlds, loadRoom, loadWorld, saveRoom, saveWorld } from "./storage.js";
 
 import { locale, setLocale, t as tr } from "../shared/i18n.js";
@@ -1772,6 +1773,7 @@ function moreChips(): void {
     cmd(tr("氣血"), "hp"),
     { label: tr("建造…"), onTap: buildChips },
     cmd(tr("說明"), "help"),
+    cmd(tr("脫困"), "recall"),
     ...(m.army ? [cmd(tr("兵馬"), "hp")] : []),
     typingOn ? { label: tr("⌨ 收起打字"), cls: "kb", onTap: () => { setTyping(false); moreChips(); } } : { label: tr("⌨ 打字"), cls: "kb", onTap: () => setTyping(true) },
     back,
@@ -2092,6 +2094,7 @@ function mainChips(): Chip[] {
     if (who) now.push({ label: tr("{0}…", who.def.name), cls: "primary", onTap: () => { menuTitle = who.def.name; npcChips(who.def); } });
   }
   if (Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) now.push(cmd(tr("全部撿起"), "get all"));
+  if (!m.fight && !m.journey && walledIn(game, p)) now.push(cmd(tr("脫困"), "recall", "primary"));
   const eat = !m.fight ? quickEat(p, m) : undefined;
   if (eat) now.push(eat);
   // the everyday things, so typing is only for the unusual
@@ -2768,7 +2771,8 @@ function openWorld(seed: string, note?: string): void {
   ME = LOCAL_ID;
   localSeed = seed;
   const data = loadWorld(seed);
-  game = data ? Game.load(data) : new Game(seed);
+  const oldGen = data ? data.gen ?? 1 : CURRENT_GEN;
+  game = data ? Game.upgrade(data) : new Game(seed);
   game.addPlayer(ME, tr("你"));
   session = new LocalSession(game, ME, onEvent, now);
   $("worldLabel").textContent = tr("世界：{0}", seed);
@@ -2779,6 +2783,7 @@ function openWorld(seed: string, note?: string): void {
   { const b = document.createElement("div"); b.className = "banner"; b.setAttribute("aria-hidden", "true"); logEl.append(b); }
   out(tr("══ 方寸江湖 ══　世界「{0}」", seed), "title");
   if (note) out(note, "sys");
+  if (oldGen < CURRENT_GEN) { out(tr("這個世界已經更新到最新的地圖：新的地方出現了，你的武功、物品和任務都還在。"), "sys"); save(); }
   liveEl.replaceChildren();
   if (!me().character) { startWizard(); showView(view); }
   else {
@@ -3066,7 +3071,7 @@ function startJoin(code: string, pass?: string): void {
     stopNet?.(); stopNet = null;
     if (token !== rejoin) return; // stopped meanwhile
     // nobody hosts it now: open it from your own copy
-    if (missing && kept) { out(tr("房 {0} 現在沒有人開，你用自己存的那一份重新開房。", code), "sys"); openHost(code, kept.pass, Game.load(kept.save), kept.me); return; }
+    if (missing && kept) { out(tr("房 {0} 現在沒有人開，你用自己存的那一份重新開房。", code), "sys"); openHost(code, kept.pass, Game.upgrade(kept.save), kept.me); return; }
     // no friend's room by that code: perhaps it is a 線上房
     if (missing && !kept && roomServer() && token === null) { joinOnline(code, word, null); return; }
     out(msg, "err");
@@ -3119,6 +3124,7 @@ function bringCharacter(): void {
   const data = loadWorld(localSeed);
   const claim = data?.players.find((p) => p.id === LOCAL_ID);
   if (!data || !claim?.character) { out(tr("你的單機世界「{0}」還沒有角色。", localSeed), "err"); return; }
+  if (data.upgraded) { out(tr("你的單機世界更新過地圖，更新前的行動紀錄已經清掉，角色不能用重播帶入。可以在這裡建立新角色，或者用自己的世界開房間。"), "err"); return; }
   out(tr("正在驗證「{0}」……（會從頭重播你的 {1} 個動作）", claim.character.name, data.journal?.length ?? 0), "sys");
   session.requestImport({ seed: data.seed, gen: data.gen ?? 1, playerId: LOCAL_ID, journal: data.journal ?? [], claim });
 }

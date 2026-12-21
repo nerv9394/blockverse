@@ -92,9 +92,10 @@ test("no actions before a character exists; names are checked", () => {
 });
 
 test("build a named scene on your own floor, others cannot edit it", () => {
-  const g = new Game("hello", 1);
+  const g = new Game("hello");
   const p = newPlayer(g);
-  newPlayer(g, "q", "阿強");
+  const q = newPlayer(g, "q", "阿強");
+  p.x = q.x = 400; p.y = q.y = 400; // out in the wild
   assert.equal(g.apply({ type: "scene", player: "p", field: "name", text: "小屋" }).ok, false); // not on floor
   p.inventory.floor = 1;
   const spot = { x: p.x + 1, y: p.y };
@@ -103,7 +104,7 @@ test("build a named scene on your own floor, others cannot edit it", () => {
   p.x = spot.x;
   assert.equal(g.apply({ type: "scene", player: "p", field: "name", text: "阿明的木屋" }).ok, true);
   assert.equal(g.apply({ type: "scene", player: "p", field: "detail", key: "匾額", text: "寫住「有朋自遠方來」。" }).ok, true);
-  const q = g.players.get("q"); q.x = p.x; q.y = p.y;
+  q.x = p.x; q.y = p.y;
   assert.equal(g.apply({ type: "scene", player: "q", field: "name", text: "我的屋" }).ok, false);
   const view = describeRoom(g.world, p.x, p.y, g.scenes.get(`${p.x},${p.y}`));
   assert.equal(view.title, "阿明的木屋");

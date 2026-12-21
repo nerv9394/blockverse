@@ -71,25 +71,6 @@ const QINGSHI_ROOMS_6: Record<string, RoomText> = {
 const QINGSHI_GATES: PlaceDef["gates"] = { n: { x: 0, y: -5 }, s: { x: 0, y: 5 }, w: { x: -7, y: 0 }, e: { x: 7, y: 0 } };
 
 export const PLACES: PlaceDef[] = [
-  // 青石鎮 as first built (world generation 2). Never change it: gen-2 saves depend on it.
-  {
-    id: "qingshi-2", name: "青石鎮", kind: "town", since: 2, until: 2, start: true,
-    origin: { x: 0, y: 0 }, spawn: { x: 0, y: 0 },
-    rows: [
-      "#######^#######",
-      "#hhhhh.1.hhhhh#",
-      "#hhhhI.1.Khhhh#",
-      "#hhhhh.1.hhhhh#",
-      "#.....rrr.....#",
-      "<33333rSr44444>",
-      "#.....rrr.....#",
-      "#hhhhh.2.hhhhh#",
-      "#hhhhG.2.Bhhhh#",
-      "#hhhhh.2.hhhhh#",
-      "#######v#######",
-    ],
-    legend: QINGSHI_LEGEND, rooms: QINGSHI_ROOMS, gates: QINGSHI_GATES,
-  },
   // 青石鎮 from world generation 3 (v0.5): 武館 (W), 茶館 (T) and 城隍廟 (M) off the side lanes.
   {
     id: "qingshi", name: "青石鎮", kind: "town", since: 3, until: 5, start: true,
@@ -134,14 +115,6 @@ PLACES.push({
 // ---------- world generation 4: the road east, 茉花村 and 陷空島 (《三俠五義》) ----------
 
 PLACES.push(
-  // 官道 from 青石鎮's east gate (x 7) to 茉花村's gate (x 31)
-  {
-    id: "guandao-east", name: "東邊官道", kind: "scene", since: 4, until: 4,
-    origin: { x: 19, y: 0 }, spawn: { x: 0, y: 0 },
-    rows: ["ddddddddddddddddddddddd"],
-    legend: { d: { tile: "road", room: "guandao" } },
-    rooms: { guandao: { name: "官道", desc: "一條黃泥官道向東延伸，兩旁是田野和疏林，偶爾有馬車轆轆駛過。東邊遠處隱約可見一座臨水的村莊，西邊就是青石鎮。" } },
-  },
   // 茉花村: home of the 雙俠 丁兆蘭 and 丁兆蕙, by the water; the 渡口 at its north leads over the reeds
   {
     id: "mohuacun", name: "茉花村", kind: "sect", since: 4, until: 4,
@@ -174,17 +147,6 @@ PLACES.push(
       mh_tea: { name: "茶寮", desc: "幾張竹桌竹凳，一個大銅壺在爐上燒著水，過路的人都在這裡歇腳喝杯茶。" },
       mh_hall: { name: "丁家莊大廳", desc: "大廳寬敞明亮，正中掛著一幅水墨蘆花圖，兩邊兵器架上插滿刀劍。丁家世代住在松江茉花村，兩位莊主人稱雙俠。" },
       mh_ferry: { name: "渡口", desc: "一條木棧橋伸出湖面，向北穿過一大片蘆葦蕩。聽說橋的盡頭就是陷空島，五鼠的地方。" },
-    },
-  },
-  // 蘆葦蕩: a plank walk over the water between 茉花村 and 陷空島
-  {
-    id: "luweidang", name: "蘆葦蕩", kind: "scene", since: 4, until: 4,
-    origin: { x: 36, y: -10 }, spawn: { x: 0, y: 0 },
-    rows: ["~p~", "~p~", "~p~", "~p~", "~p~", "~p~", "~p~", "~p~", "~p~", "~p~", "~p~"],
-    legend: { "~": { tile: "water", room: "reeds" }, p: { tile: "pier", room: "plank" } },
-    rooms: {
-      reeds: { name: "蘆葦", desc: "密密麻麻的蘆葦。" },
-      plank: { name: "蘆葦蕩", desc: "窄窄的木板橋在一人多高的蘆葦中間穿過，四周只聽到風吹蘆葦的沙沙聲，很容易迷路。" },
     },
   },
   // 陷空島 盧家莊: the 五鼠 (盧方, 韓彰, 徐慶, 蔣平, 白玉堂)
@@ -2418,3 +2380,8 @@ PLACES.push({
     lsn_water: { name: "水寨港灣", desc: "水寨裡的港灣，水深浪靜。" },
   },
 });
+
+// ---------- every world now moves up to the newest generation when loaded (Game.upgrade, owner 2026-12-21: 「我唔想留咁多舊
+// data」), so records that ended at an older generation are dropped here: the ones above serve only as the base the newer
+// copies are made from. Ids of the records kept never change (a place's scatter order follows the list). ----------
+for (let i = PLACES.length - 1; i >= 0; i--) if (PLACES[i].until !== undefined) PLACES.splice(i, 1);

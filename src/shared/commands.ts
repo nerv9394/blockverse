@@ -392,6 +392,8 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "action", action: { type: "unwield", player } };
     case "remove":
       return { kind: "action", action: { type: "remove", player } };
+    case "recall":
+      return { kind: "action", action: { type: "recall", player } };
     case "halt":
       return { kind: "action", action: { type: "halt", player } };
     case "perform": {

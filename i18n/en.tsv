@@ -446,6 +446,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}・{1}	{0} · {1}
 {0}一個筋斗翻上雲頭，眨眼就不見了。	{0} turns a somersault up onto a cloud and is gone in the blink of an eye.
 {0}一聲令下，{1}名兵丁吶喊著殺向{2}！	At {0}'s command, {1} soldiers charge {2} with a roar!
+{0}一轉身，就不見了。	{0} turns and is gone.
 {0}上了{1}的船，船慢慢地划遠了。	{0} boards {1}'s boat, and the boat slowly rows away.
 {0}不在那裡。	{0} isn't there.
 {0}不收徒弟。	{0} doesn't take disciples.
@@ -597,6 +598,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}離線了。	{0} has gone offline.
 {0}離開了隊伍。	{0} leaves the team.
 {0}頻道{1}。	{0} channel {1}.
+{0}風塵僕僕地走了進來。	{0} walks in, dusty from the road.
 {0}（{1}）：直接打字；指令前面加 /	{0} ({1}): just type; commands need a / in front
 {0}（在辦）	{0} (in hand)
 {0}（攻下來了）	{0} (taken)
@@ -1665,6 +1667,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你冷靜了下來。	You calm down.
 你到了{0}，跳下馬來，兩腿發軟。	You arrive at {0} and jump down from the horse, legs shaking.
 你剛使完絕招，氣息還沒調順。	You've just used a special move and haven't got your breath back.
+你剛脫困過，要再等大約 {0} 分鐘。被困住動不了的話，隨時都可以。	You got yourself out not long ago; wait about {0} more minutes. If you are truly walled in, you can do it any time.
 你創立了「{0}」，自任幫主。	You found "{0}" and make yourself its leader.
 你加入了{0}的隊伍，會跟著隊長走。	You join {0}'s team and will follow the leader.
 你加入了「{0}」。	You join "{0}".
@@ -1720,6 +1723,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你坐在公案後面，一件件傳人、問話、看證據，驚堂木一拍，把幾件積案都斷了。	You sit behind the bench and, one case at a time, summon people, question them and look at the evidence; with a crack of the gavel block you settle several old cases.
 你大叫：「{0}」	You shout: "{0}"
 你好	hello
+你定一定神，抄小路繞了出來，回到了城隍廟。	You steady yourself, find a back way out, and come back to the town god's temple.
 你將{0}忘記得一乾二淨。	You forget {0} completely.
 你對商人說：「這價錢太便宜了，我得多給些！」商人大驚：「豈有此理！貨這麼差，怎能多收？」兩人推讓半天，最後各讓一步，你按原價買了下來，旁邊的人都點頭稱讚：「這才是君子！」	You tell the merchant: "This price is far too cheap; I must give you more!" The merchant is aghast: "Absurd! Goods this poor, how can I take more?" You press and yield to each other a long while, and at last each gives a little; you buy at the original price, and the onlookers nod in praise: "That's a true gentleman!"
 你對李甲說：「一千兩銀子，回家也好向老父交代。」李甲沉吟半晌，竟點了點頭。艙裡的杜十娘一聲不響，只是把手放在那隻箱子上。	You tell Li Jia: "A thousand taels, and you'll have something to show your old father." Li Jia ponders a long while, and actually nods. In the cabin Du Shiniang says nothing, only rests her hand on that box.
@@ -1731,6 +1735,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你已是修道之人，凡間的功名利祿、恩怨官司，不便再插手了。	You walk the road of cultivation now; mortal rank, wealth, grudges and lawsuits are no longer for you to meddle in.
 你已經到了盡頭，再沒有可以突破的境界了。	You've reached the end; there are no more realms to break through.
 你已經在追讀《{0}》了。	You are already following "{0}".
+你已經在這裡了。	You are already here.
 你已經坐在龍椅上了。	You're already on the dragon throne.
 你已經拜了{0}為師，做人不可以見異思遷。	You've already taken {0} as your master; one mustn't chase after every new thing.
 你已經是{0}的人了。	You already belong to {0}.
@@ -1828,6 +1833,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你未有幫派。（clan create <名> 開幫，要五十兩）\n	You have no clan. (clan create <name> to found one, fifty taels)\n
 你枕著青瓷枕躺下，只見枕頭的孔越來越大，裡面明亮亮的，你一縱身就走了進去……\n你娶了名門之女，中了進士，做了大官，帶兵打退了外敵，又被人誣陷下獄，差點拔劍自刎；後來沉冤得雪，封了國公，子孫滿堂，活到八十多歲，在病榻上合上了眼睛……\n你打了個呵欠，醒了過來：還是躺在客店裡，灶上的黃粱還沒有蒸熟。	You lie down on the celadon pillow and see the hole in it grow bigger and bigger, bright inside; you spring up and walk in...\nYou marry the daughter of a great house, pass the highest examination, become a high official, lead troops to drive off invaders, are falsely accused and thrown in prison and nearly fall on your sword; later your name is cleared, you are made a duke, your halls fill with children and grandchildren, and at over eighty you close your eyes on your sickbed...\nYou yawn and wake: you are still lying in the inn, and the yellow millet on the stove is not yet cooked.
 你正在{0}，打 halt 可以停止。	You're {0}; type halt to stop.
+你正在路上。	You are on the road.
 你正在路上，打 halt 可以{0}。	You're on the road; type halt to {0}.
 你決定保留{0}，不賣。（unkeep 取消）	You decide to keep {0} and not sell it. (unkeep to undo)
 你決定保護{0}。有人打他，你會擋在前面。	You decide to guard {0}. If anyone attacks them, you'll step in front.
@@ -1872,6 +1878,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你的內功火候不夠，加不了力。	Your inner power isn't deep enough to add force.
 你的命裡沒有寫好的路。拜誰為師、學什麼手藝，都由你自己決定。	No road has been laid out in your fate. Whom you follow as master and what craft you learn are up to you.
 你的單機世界「{0}」還沒有角色。	Your single-player world "{0}" has no character yet.
+你的單機世界更新過地圖，更新前的行動紀錄已經清掉，角色不能用重播帶入。可以在這裡建立新角色，或者用自己的世界開房間。	Your single-player world was updated to a new map and its record from before was cleared, so the character cannot be brought in by replay. Make a new character here, or open a room with your own world.
 你的實戰經驗不夠，再學也學不進去。（跟人比試、打野獸或做任務可以累積經驗）	You haven't enough real fighting experience; you can't take in any more. (Bouts with people, fighting beasts or doing errands build experience)
 你的實戰經驗不夠，再練都沒有進展。（跟人比試、打野獸或做任務可以累積經驗）	You haven't enough real fighting experience; practise all you like, you won't progress. (Bouts with people, fighting beasts or doing errands build experience)
 你的實戰經驗不夠，怎麼讀都讀不懂。	You haven't enough real fighting experience; however much you read, it won't sink in.
@@ -1962,6 +1969,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你還沒學會{0}。	You haven't learnt {0} yet.
 你還沒學過內功，{0}都是白費。先去學基本內功。	You haven't learnt any inner power; {0} is wasted effort. Go and learn Basic Inner Power first.
 你還沒把任何特殊武功用在{0}上，先用 enable。	You haven't put any special art on {0} yet; use enable first.
+你還沒有角色。	You have no character yet.
 你還沒認得什麼地方，先到處走走吧。	You don't know any places yet; walk around first.
 你酒醒了，頭腦清醒過來。	You sober up and your head clears.
 你醉醺醺地倒在竹榻上，迷迷糊糊之間，兩個紫衣使者來請：「槐安國王遣小臣致命奉邀。」你上了一輛青油小車，往古槐穴中駛去……你做了駙馬，出守南柯郡二十年，風化廣被，百姓歌謠；後來檀蘿國來伐，兵敗；公主病逝，國人疑懼，你被送了回來。一睜眼，斜日未隱於西垣，餘樽尚湛於東牖。	You fall drunk on the bamboo couch, and in a haze two envoys in purple come to invite you: "The King of Locust Peace sends his humble servants to bid you come." You step into a little green-curtained carriage and ride into the hollow of the old locust... You become the royal son-in-law and govern the Southern Branch for twenty years, your good rule spreading far and the people singing your praises; then the Kingdom of Tanluo attacks and you are defeated; the princess dies, the people grow fearful and suspicious, and you are sent home. You open your eyes: the slanting sun has not yet sunk behind the west wall, and the wine left in the cup by the east window is still clear.
@@ -2841,6 +2849,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 天下|隆中對	the realm|the Longzhong Plan
 天下民變四起，一路義軍殺奔京城而來！	The people rise all over the realm, and a rebel army marches on the capital!
 天亮了，那鬼再也沒有回來。宛市上有人說：昨夜有個人牽來一頭羊，賣了一千五百錢，臨走前還朝羊身上吐了一口唾沫。	Dawn comes, and the ghost never returns. At Wan market people say that last night a man led in a sheep and sold it for one thousand five hundred cash, and spat on it before he left.
+天劫當頭，哪裡也去不了。	The heavenly tribulation is upon you; you can go nowhere.
 天劫還沒過去！	The heavenly tribulation isn't over yet!
 天命：出生時隨機決定，不會告訴你。有時會有人看出些端倪，給你一些提示或專屬任務；不照著走也沒關係	Destiny: decided at random at birth, and never told to you. Sometimes people spot a hint of it and give you clues or errands of your own; it's fine not to follow them
 天子	Son of Heaven
@@ -3667,6 +3676,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 打鐵|鍛造|石工|工藝|學|手藝	smithing|forging|masonry|crafts|learn|craft
 打開	open
 打開了	opens
+打鬥中走不開。	You cannot get away in the middle of a fight.
 打鬥中離開有一半機會逃掉；死了在城隍廟醒來，失去身上的錢和一點經驗。	Leaving during a fight gives you a half chance to escape; if you die you wake in the City God temple, losing the money you carried and a little experience.
 扣+三	rap+three
 扮成翠蘭，夜裡坐在繡房裡，一聲不響地等那妖怪來	Dressed as Cuilan, sit in the chamber at night and wait for the demon without a sound
@@ -5669,6 +5679,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 胡屠戶道：「豬肉是好豬肉，list 看看價錢。」	Butcher Hu says: "It's good pork; list to see the prices."
 胸口	chest
 脫下	take off
+脫困	Unstuck
+脫困（recall）：卡住走不動時用，回到城隍廟；被困死了隨時可以，否則一個鐘頭一次（更多 → 脫困）	Unstuck (recall): when you are stuck and cannot move, go back to the town god's temple; any time if you are walled in, otherwise once an hour (More → Unstuck)
 腰牌	waist token
 腰間	waist
 腳步踉蹌	staggering
@@ -6433,6 +6445,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 逃命線 {0}%…	Flee at {0}%…
 逃走	Flee
 透瓶香	Through-the-Jar Fragrance
+這個世界已經更新到最新的地圖：新的地方出現了，你的武功、物品和任務都還在。	This world has been updated to the newest map: new places have appeared, and your arts, belongings and errands are all still yours.
 這個名字不能用。	That name can't be used.
 這個名字已經有人用了	That name is already taken
 這個名字已經有人用了。	That name is already taken.

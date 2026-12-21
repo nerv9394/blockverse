@@ -51,6 +51,8 @@ export interface Martial {
    *  how many armies have come against you. */
   throne?: { how: "shan" | "cuan" | "mai"; days: number; tax: number; unrest: number; wave: number };
   /** On the road in a hired 轎 or on a horse: to that station, heartbeats left (rules/travel.ts). */
+  /** Game time before which 脫困 waits again (rules/recall.ts), unless walled in. */
+  recallAt?: number;
   journey?: { to: string; how: "jiao" | "ma"; left: number; cells?: number };
   /** Money carried and in the bank, in 文 (copper coins). */
   money: number;

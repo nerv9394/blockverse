@@ -490,6 +490,16 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 - Same seed must produce the same world on every platform. Do not change `generateTile`, `noise.ts`, a place
   record that old generations use, or the order inside wild room text records without bumping the world-generation version (`CURRENT_GEN` in
   `world.ts`; saves store `gen`, missing = 1). Journals carry `gen` so replay uses the right generator.
+- Every saved world moves up to the newest generation when loaded (`Game.upgrade`, owner 2026-12-21: 「只要唔影響武功，可唔直接
+  更新」, then 「我唔想留咁多舊 data」): client worlds, kept room copies and the room server (public world too, `meta.gen`
+  follows). Characters keep everything; player edits, damage, regrowth, scenes, piles and locks on cells a place or road now
+  covers are dropped; anyone on a closed cell moves to the nearest open one; NPCs restart at home (allies go home); the journal
+  starts over, so the world is marked `upgraded` and cannot be brought in by replay (帶入 says so). Hence place records that
+  ended at an older generation are dropped at the end of data/places.ts (older ones stay only as bases the newer copies are
+  spread from), and tests build current-generation worlds. A new generation still needs `CURRENT_GEN` bumped.
+- 脫困 (`recall`, rules/recall.ts; owner 2026-12-21: 「有無 recall 防止角色卡死後不能動？」): back to the 城隍廟 out of a fight,
+  journey or 天劫; free whenever `walledIn` (no open cell beside you), else once per `RECALL_COOL` 1800 beats (`Martial.recallAt`).
+  Chips: 更多 → 脫困, and first in the deck when walled in.
 - Only tiles players changed are saved (`World.edits`); scenes are saved by tile key.
 - 引導劇情 and 天命 (owner 2026-12-11: guided first steps with basic errands, enough to survive; later stories may hint
   by a character's 天命, never required, drawn at random at birth): quests with `guide: n` form the newcomer's chain

@@ -85,7 +85,9 @@ export class Room {
       await this.state.storage.put("meta", meta);
     }
     const save = await this.state.storage.get("save");
-    this.game = save ? Game.load(save) : new Game(meta.seed, meta.gen);
+    // every room, the public world too, moves up to the newest map on loading (owner 2026-12-21)
+    this.game = save ? Game.upgrade(save) : new Game(meta.seed, CURRENT_GEN);
+    if (meta.gen !== this.game.world.gen) { meta.gen = this.game.world.gen; await this.state.storage.put("meta", meta); }
     this.public = !!meta.public;
     this.game.public = this.public;
     const host = this.game.players.get(HOST) ?? this.game.addPlayer(HOST, "江湖");

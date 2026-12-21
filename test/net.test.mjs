@@ -21,7 +21,7 @@ const tick = () => new Promise((r) => setTimeout(r, 5));
 
 function soloWorld(seed = "hello") {
   let t = 1_000;
-  const g = new Game(seed, 1); // wild world (no town) so there is something to dig near spawn
+  const g = new Game(seed); // wild world (no town) so there is something to dig near spawn
   g.addPlayer("local", "阿明");
   const act = (a) => g.apply({ ...a, player: "local" }, (t += 500));
   assert.equal(act({ type: "create", name: "阿明", race: "hill", gender: "male", roll: 7 }).ok, true);
@@ -31,8 +31,10 @@ function soloWorld(seed = "hello") {
 /** Dig everything diggable within reach of where the player stands. */
 function digSomeWood(g, act) {
   const p = g.players.get("local");
-  for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) {
-    for (let i = 0; i < 4; i++) act({ type: "dig", x: p.x + dx, y: p.y + dy });
+  // out of the town by real moves (the journal must replay them), digging round each step until something comes up
+  for (let step = 0; step < 60 && !Object.keys(p.inventory).length; step++) {
+    if (!act({ type: "move", dir: "s" }).ok) act({ type: "move", dir: step % 2 ? "e" : "w" });
+    for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) for (let i = 0; i < 4; i++) act({ type: "dig", x: p.x + dx, y: p.y + dy });
   }
   assert.ok(Object.keys(p.inventory).length > 0, "test world should give something to dig");
 }
@@ -88,7 +90,7 @@ test("host and guest share one world; guest imports a verified character once", 
   assert.ok(gs.game().players.has("hostid"));
 
   // guest brings a verified single-player character
-  const { g: solo, act } = soloWorld("elsewhere");
+  const { g: solo, act } = soloWorld("elsewhere2");
   digSomeWood(solo, act);
   const s = solo.save();
   const req = { seed: s.seed, gen: s.gen, playerId: "local", journal: s.journal, claim: s.players[0] };
@@ -135,7 +137,7 @@ test("host and guest share one world; guest imports a verified character once", 
 test("shared rooms: a password at the door, the order of who takes over, and a branch played apart is not lost", async () => {
   let t = 0;
   const clock = () => (t += 10);
-  const host = new Game("shared", 39);
+  const host = new Game("shared");
   host.addPlayer("hostid", "主人");
   host.apply({ type: "create", player: "hostid", name: "主人", race: "human", gender: "female", roll: 3 }, clock());
   const hs = new HostSession(host, "hostid", () => {}, clock, "secret");

@@ -106,6 +106,7 @@ export const VERBS: VerbDef[] = [
   { id: "praise", words: ["praise", "讚揚", "稱讚"] },
   { id: "finger", words: ["finger", "查", "打探"] },
   { id: "gain", words: ["gain", "進度", "成長"] },
+  { id: "recall", words: ["recall", "unstuck", "脫困", "回城", "卡住", "卡死"] },
   { id: "halt", words: ["halt", "stop", "停", "停止", "停手", "住手"] },
   { id: "recipes", words: ["recipes", "配方"] },
   { id: "help", words: ["help", "?", "說明", "幫助", "點玩", "怎麼玩"] },

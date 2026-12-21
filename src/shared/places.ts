@@ -31,7 +31,9 @@ export interface PlaceDef extends Rec {
   /** World position of the grid's centre cell (for places with `scatter`, only a fallback). */
   origin: { x: number; y: number };
   /** Where the seed may put it: a distance (in steps) from the starting place's centre. */
-  scatter?: { minDist: number; maxDist: number };
+  /** `angle` (degrees, 0 east, 90 south, 180 west, 270 north) keeps it within a sector, so a journey can run one way
+   *  (owner 2026-12-21: 「唔怕大，可以慢慢去走」; 《西遊記》's road runs west, its stops further out one after another). */
+  scatter?: { minDist: number; maxDist: number; angle?: [number, number] };
   /** The cell (relative to the centre) the road leads to, and which way it opens. */
   entrance?: { x: number; y: number; facing: Side };
   /** Grid rows, all the same length and odd sized; one character per tile. */
@@ -91,7 +93,8 @@ export class PlaceLayout {
       const spread = gen >= SPREAD_GEN;
       const gap = spread ? PLACE_GAP : 6;
       for (let tries = 0; tries < (spread ? 400 : 80) && !at; tries++) {
-        const angle = hash2(seed, i, tries, 9101) * Math.PI * 2;
+        const angle = s.angle ? (s.angle[0] + hash2(seed, i, tries, 9101) * (s.angle[1] - s.angle[0])) * Math.PI / 180
+          : hash2(seed, i, tries, 9101) * Math.PI * 2;
         const dist = s.minDist + hash2(seed, i, tries, 9102) * (s.maxDist - s.minDist) + (spread ? tries * 2 : 0);
         const c = { x: Math.round(centre.x + Math.cos(angle) * dist), y: Math.round(centre.y + Math.sin(angle) * dist) };
         if (!this.placed.some((p) => this.overlaps(p, d, c, gap))) at = c;
@@ -147,6 +150,17 @@ export class PlaceLayout {
       const [dx, dy] = SIDE[side];
       const out = { x: start.origin.x + g.x + dx, y: start.origin.y + g.y + dy };
       if (!best || far(out) < far(best)) best = out;
+    }
+    // a place far along a journey (scatter.angle) takes its road from the nearest place already reached, not from the
+    // starting town: the stops join up into one road, and no road runs hundreds of cells (slow to lay)
+    if (p.def.scatter?.angle) {
+      for (const q of this.placed) {
+        if (q === p) break;
+        if (!q.def.scatter || !q.def.entrance) continue;
+        const qe = q.def.entrance, [qx, qy] = SIDE[qe.facing];
+        const out = { x: q.origin.x + qe.x + qx, y: q.origin.y + qe.y + qy };
+        if (!best || far(out) < far(best)) best = out;
+      }
     }
     if (!best) return;
     for (const c of this.route(best, target)) {

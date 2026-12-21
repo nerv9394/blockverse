@@ -2381,6 +2381,394 @@ PLACES.push({
   },
 });
 
+// ---------- world generation 47: 《西遊記》 places, west of 青石鎮 along the road to the Holy Mountain ----------
+PLACES.push({
+  id: "tiangong", name: "天宮", kind: "scene", since: 47,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 3 },
+  scatter: { minDist: 160, maxDist: 200, angle: [250, 290] }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "~~~~~~~",
+    "~BHHHY~",
+    "~F...P~",
+    "~M...P~",
+    "~~...~~",
+    "~~~G~~~",
+    "^^^:^^^",
+  ],
+  legend: { "~": { tile: "water", room: "tg_cloud" }, "B": { tile: "temple", room: "tg_doushuai" }, "H": { tile: "hall", room: "tg_lingxiao" }, "Y": { tile: "grass", room: "tg_yaochi" }, "F": { tile: "hall", room: "tg_dasheng" }, ".": { tile: "floor", room: "tg_street" }, "P": { tile: "grass", room: "tg_pantao" }, "M": { tile: "hut", room: "tg_yuma" }, "G": { tile: "gate", room: "tg_nantian" }, "^": { tile: "stone", room: "tg_peak" }, ":": { tile: "road", room: "tg_road" } },
+  rooms: {
+    tg_cloud: { name: "雲海", desc: "腳下是無邊無際的雲海，一眼望不到底。" },
+    tg_doushuai: { name: "兜率宮", desc: "太上老君的宮殿，殿中一座八卦爐，爐火終年不熄，葫蘆裡盛著煉好的金丹。" },
+    tg_lingxiao: { name: "凌霄寶殿", desc: "金釘攢玉戶，彩鳳舞朱門。玉皇大帝在殿上坐朝，仙卿列在兩旁。" },
+    tg_yaochi: { name: "瑤池", desc: "王母娘娘開蟠桃會的地方，池邊擺著瓊漿玉液、龍肝鳳髓。" },
+    tg_dasheng: { name: "齊天大聖府", desc: "門上掛著『齊天大聖府』的匾，府裡分安靜、寧神兩司，只是常常空著，主人不知又到哪裡閒逛去了。" },
+    tg_street: { name: "天街", desc: "白玉鋪成的天街，兩旁瓊樓玉宇，仙童仙女來來往往。" },
+    tg_pantao: { name: "蟠桃園", desc: "園中三千六百株蟠桃樹，前面的三千年一熟，中間的六千年一熟，後面的九千年一熟，枝頭掛滿了桃子。" },
+    tg_yuma: { name: "御馬監", desc: "天河邊養天馬的地方，馬廄裡千匹天馬膘肥體壯。" },
+    tg_nantian: { name: "南天門", desc: "碧沉沉琉璃造就，明幌幌寶玉妝成。門前站著持刀執戟的天將。" },
+    tg_peak: { name: "雲端山巔", desc: "雲端裡的山巔，仙氣繚繞。" },
+    tg_road: { name: "登天雲路", desc: "一條雲霧中的路，一級一級通向南天門。" },
+  },
+});
+PLACES.push({
+  id: "wuxingshan", name: "五行山", kind: "scene", since: 47,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 130, maxDist: 150, angle: [165, 195] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^^^^",
+    "^^X^^",
+    "^ggg^",
+    "^^:^^",
+    "^^:^^",
+  ],
+  legend: { "^": { tile: "stone", room: "wx_rock" }, "X": { tile: "cave", room: "wx_box" }, "g": { tile: "grass", room: "wx_foot" }, ":": { tile: "road", room: "wx_path" } },
+  rooms: {
+    wx_rock: { name: "五行山", desc: "五座山峰連在一起，像一隻翻過來的手掌，也叫兩界山。" },
+    wx_box: { name: "山腳石匣", desc: "山腳下一個石匣，只容得下一隻猴子露出頭來，山頂上貼著一張金字壓帖。" },
+    wx_foot: { name: "兩界山下", desc: "大唐和韃靼的交界處，荒草連天，少有人煙。" },
+    wx_path: { name: "兩界山道", desc: "向西的山路，過了這裡就不是大唐的地界了。" },
+  },
+});
+PLACES.push({
+  id: "changan", name: "長安", kind: "scene", since: 47,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 3 },
+  scatter: { minDist: 90, maxDist: 110, angle: [165, 195] }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "#######",
+    "#HHHTT#",
+    "#.....#",
+    "#hh.WW#",
+    "#.....#",
+    "###G###",
+    "ggg:ggg",
+  ],
+  legend: { "#": { tile: "citywall", room: "ca_wall" }, "H": { tile: "hall", room: "ca_hall" }, "T": { tile: "temple", room: "ca_temple" }, ".": { tile: "road", room: "ca_street" }, "h": { tile: "house", room: "ca_house" }, "W": { tile: "hall", room: "ca_wei" }, "G": { tile: "gate", room: "ca_gate" }, "g": { tile: "grass", room: "ca_out" }, ":": { tile: "road", room: "ca_road" } },
+  rooms: {
+    ca_wall: { name: "長安城牆", desc: "高大的城牆。" },
+    ca_hall: { name: "金鑾殿", desc: "大唐天子唐太宗坐朝的地方，文武百官分列兩班。" },
+    ca_temple: { name: "化生寺", desc: "長安城裡的大寺，水陸大會就在這裡舉行，香煙繚繞，經聲不絕。" },
+    ca_street: { name: "長安大街", desc: "大唐的京城，街道整齊，坊市繁華，胡商、僧人、士子擠滿了街頭。" },
+    ca_house: { name: "民居", desc: "坊牆後面的民居。" },
+    ca_wei: { name: "丞相府", desc: "丞相魏徵的府第，聽說他曾在夢裡斬了涇河龍王。" },
+    ca_gate: { name: "明德門", desc: "長安城的正南門，取經人就是從這裡出城西去的。" },
+    ca_out: { name: "長安城外", desc: "城外的大路兩旁，送行的人折柳相贈。" },
+    ca_road: { name: "長安大道", desc: "通往長安的大道。" },
+  },
+});
+PLACES.push({
+  id: "jinshansi", name: "金山寺", kind: "scene", since: 47,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 90, maxDist: 120, angle: [-20, 20] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "~~~~~",
+    "~sss~",
+    "gTTTg",
+    "gg:gg",
+    "gg:gg",
+  ],
+  legend: { "~": { tile: "water", room: "js_river" }, "s": { tile: "sand", room: "js_bank" }, "T": { tile: "temple", room: "js_temple" }, "g": { tile: "grass", room: "js_hill" }, ":": { tile: "road", room: "js_path" } },
+  rooms: {
+    js_river: { name: "大江", desc: "滔滔江水向東流去。" },
+    js_bank: { name: "江邊", desc: "寺後的江邊，當年一塊木板順水漂來，板上綁著一個嬰兒。" },
+    js_temple: { name: "金山寺", desc: "江邊山上的古寺，殿宇依山而建，鐘聲隨江風飄得很遠。" },
+    js_hill: { name: "金山", desc: "江邊的一座小山。" },
+    js_path: { name: "上山石階", desc: "通往寺門的石階。" },
+  },
+});
+PLACES.push({
+  id: "yingchoujian", name: "鷹愁澗", kind: "scene", since: 47,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 160, maxDist: 180, angle: [165, 195] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^~^^",
+    "^g~g^",
+    "^g~g^",
+    "^ggg^",
+    "^^:^^",
+  ],
+  legend: { "^": { tile: "stone", room: "yc_rock" }, "~": { tile: "water", room: "yc_stream" }, "g": { tile: "grass", room: "yc_bank" }, ":": { tile: "road", room: "yc_path" } },
+  rooms: {
+    yc_rock: { name: "蛇盤山", desc: "山勢蜿蜒，像一條盤著的長蛇。" },
+    yc_stream: { name: "鷹愁澗", desc: "澗水清澈見底，連鷹飛過都看見自己的影子，愁得不敢下來，所以叫鷹愁澗。" },
+    yc_bank: { name: "澗邊", desc: "澗邊的草地，水聲潺潺。" },
+    yc_path: { name: "西去山路", desc: "穿過蛇盤山的山路。" },
+  },
+});
+PLACES.push({
+  id: "heifengshan", name: "黑風山", kind: "scene", since: 47,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 190, maxDist: 210, angle: [165, 195] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^^^^^^",
+    "^CgTTH^",
+    "^^ggg^^",
+    "^^^:^^^",
+    "^^^:^^^",
+  ],
+  legend: { "^": { tile: "stone", room: "hf_rock" }, "C": { tile: "cave", room: "hf_cave" }, "g": { tile: "grass", room: "hf_slope" }, "T": { tile: "temple", room: "hf_temple" }, "H": { tile: "hall", room: "hf_abbot" }, ":": { tile: "road", room: "hf_path" } },
+  rooms: {
+    hf_rock: { name: "黑風山", desc: "山勢陡峭，林木陰森。" },
+    hf_cave: { name: "黑風洞", desc: "山中一座石洞，洞裡住著一個黑熊精，據說偷了一件錦襴袈裟。" },
+    hf_slope: { name: "山坡", desc: "山坡上長滿了松柏。" },
+    hf_temple: { name: "觀音禪院", desc: "一座香火很盛的禪院，後院還留著一片燒過的焦黑痕跡。" },
+    hf_abbot: { name: "方丈", desc: "老院主金池長老的禪房，滿屋子都是他收藏的袈裟。" },
+    hf_path: { name: "上山小路", desc: "上黑風山的小路。" },
+  },
+});
+PLACES.push({
+  id: "liushahe", name: "流沙河", kind: "scene", since: 47,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 230, maxDist: 250, angle: [165, 195] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "~~~~~~~",
+    "~~~~~~~",
+    "sssssss",
+    "^^^:^^^",
+    "^^^:^^^",
+  ],
+  legend: { "~": { tile: "water", room: "lsh2_river" }, "s": { tile: "sand", room: "lsh2_bank" }, "^": { tile: "stone", room: "lsh2_rock" }, ":": { tile: "road", room: "lsh2_path" } },
+  rooms: {
+    lsh2_river: { name: "流沙河", desc: "八百流沙界，三千弱水深。鵝毛飄不起，蘆花定底沉。" },
+    lsh2_bank: { name: "流沙河岸", desc: "岸邊立著一塊石碑，上刻『流沙河』三個篆字，背面還有四行小字。" },
+    lsh2_rock: { name: "荒山", desc: "河邊光禿禿的荒山。" },
+    lsh2_path: { name: "河邊小路", desc: "通往流沙河的小路。" },
+  },
+});
+PLACES.push({
+  id: "wuzhuangguan", name: "五莊觀", kind: "scene", since: 47,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 270, maxDist: 290, angle: [165, 195] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^^^^^^",
+    "^PPHPP^",
+    "^.....^",
+    "^^^G^^^",
+    "^^^:^^^",
+  ],
+  legend: { "^": { tile: "stone", room: "wz_rock" }, "P": { tile: "grass", room: "wz_orchard" }, "H": { tile: "hall", room: "wz_hall" }, ".": { tile: "floor", room: "wz_yard" }, "G": { tile: "gate", room: "wz_gate" }, ":": { tile: "road", room: "wz_path" } },
+  rooms: {
+    wz_rock: { name: "萬壽山", desc: "山上松柏長青，雲霧繚繞。" },
+    wz_orchard: { name: "人參果園", desc: "園中一棵大樹，青枝馥郁，綠葉陰森，枝頭結著幾個像嬰兒一樣的果子。" },
+    wz_hall: { name: "五莊觀大殿", desc: "殿上只供著『天地』二字，觀主鎮元子說三清是他朋友，四帝是他故人。" },
+    wz_yard: { name: "觀中庭院", desc: "庭院裡打掃得乾乾淨淨，兩個道童在廊下候著。" },
+    wz_gate: { name: "五莊觀山門", desc: "山門上寫著『萬壽山福地，五莊觀洞天』。" },
+    wz_path: { name: "上山石徑", desc: "上萬壽山的石徑。" },
+  },
+});
+PLACES.push({
+  id: "pingdingshan", name: "平頂山", kind: "scene", since: 47,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 310, maxDist: 330, angle: [165, 195] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^^^^^^",
+    "^^^C^^^",
+    "^ggggg^",
+    "^^^:^^^",
+    "^^^:^^^",
+  ],
+  legend: { "^": { tile: "stone", room: "pd_rock" }, "C": { tile: "cave", room: "pd_cave" }, "g": { tile: "grass", room: "pd_slope" }, ":": { tile: "road", room: "pd_path" } },
+  rooms: {
+    pd_rock: { name: "平頂山", desc: "山頂平平的，山勢卻險峻。" },
+    pd_cave: { name: "蓮花洞", desc: "金角、銀角兩位大王的洞府，洞裡藏著葫蘆、淨瓶、芭蕉扇、七星劍、幌金繩五件寶貝。" },
+    pd_slope: { name: "山坡", desc: "山坡上常有小妖巡山。" },
+    pd_path: { name: "山道", desc: "穿過平頂山的山道。" },
+  },
+});
+PLACES.push({
+  id: "wujiguo", name: "烏雞國", kind: "scene", since: 47,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 3 },
+  scatter: { minDist: 330, maxDist: 350, angle: [165, 195] }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "#######",
+    "#HH.WP#",
+    "#.....#",
+    "#hh.hh#",
+    "###G###",
+    "ggg:ggg",
+    "ggg:ggg",
+  ],
+  legend: { "#": { tile: "citywall", room: "wjg_wall" }, "H": { tile: "hall", room: "wjg_hall" }, ".": { tile: "road", room: "wjg_street" }, "W": { tile: "grass", room: "wjg_well" }, "P": { tile: "grass", room: "wjg_garden" }, "h": { tile: "house", room: "wjg_house" }, "G": { tile: "gate", room: "wjg_gate" }, "g": { tile: "grass", room: "wjg_out" }, ":": { tile: "road", room: "wjg_road" } },
+  rooms: {
+    wjg_wall: { name: "城牆", desc: "烏雞國的城牆。" },
+    wjg_hall: { name: "烏雞國金殿", desc: "國王坐朝的地方。三年來，坐在龍椅上的人總讓老臣覺得哪裡不對。" },
+    wjg_street: { name: "烏雞國街市", desc: "國中街市冷冷清清，三年前一場大旱，一位全真道士求來了雨。" },
+    wjg_well: { name: "八角琉璃井", desc: "御花園深處一口八角形的琉璃井，井口長滿了青苔，井水冰涼。" },
+    wjg_garden: { name: "御花園", desc: "荒廢了的御花園，芭蕉樹下壓著井口。" },
+    wjg_house: { name: "民居", desc: "城裡的民居。" },
+    wjg_gate: { name: "烏雞國城門", desc: "城門口的守軍無精打采。" },
+    wjg_out: { name: "城外", desc: "城外的田野，西去的大路從這裡經過。" },
+    wjg_road: { name: "西去大路", desc: "通往烏雞國的大路。" },
+  },
+});
+PLACES.push({
+  id: "huoyundong", name: "火雲洞", kind: "scene", since: 47,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 350, maxDist: 370, angle: [165, 195] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^^^^^^",
+    "^^^C^^^",
+    "^ggggg^",
+    "^^^:^^^",
+    "^^^:^^^",
+  ],
+  legend: { "^": { tile: "stone", room: "hyd_rock" }, "C": { tile: "cave", room: "hyd_cave" }, "g": { tile: "sand", room: "hyd_jian" }, ":": { tile: "road", room: "hyd_path" } },
+  rooms: {
+    hyd_rock: { name: "號山", desc: "山上寸草不生，石頭都是焦紅色的。" },
+    hyd_cave: { name: "火雲洞", desc: "紅孩兒的洞府，洞口熱氣逼人，裡面據說擺著五輛小車，按金木水火土排列。" },
+    hyd_jian: { name: "枯松澗", desc: "澗邊幾棵枯松，樹下常有個小孩被吊著喊救命。" },
+    hyd_path: { name: "號山山道", desc: "穿過號山的山道。" },
+  },
+});
+PLACES.push({
+  id: "chechiguo", name: "車遲國", kind: "scene", since: 47,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 3 },
+  scatter: { minDist: 370, maxDist: 390, angle: [165, 195] }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "#######",
+    "#SS.HH#",
+    "#.....#",
+    "#hh.hh#",
+    "###G###",
+    "ggg:ggg",
+    "ggg:ggg",
+  ],
+  legend: { "#": { tile: "citywall", room: "ccg_wall" }, "S": { tile: "temple", room: "ccg_sanqing" }, "H": { tile: "hall", room: "ccg_hall" }, ".": { tile: "road", room: "ccg_street" }, "h": { tile: "house", room: "ccg_house" }, "G": { tile: "gate", room: "ccg_gate" }, "g": { tile: "dirt", room: "ccg_out" }, ":": { tile: "road", room: "ccg_road" } },
+  rooms: {
+    ccg_wall: { name: "城牆", desc: "車遲國的城牆。" },
+    ccg_sanqing: { name: "三清觀", desc: "國師虎力、鹿力、羊力三位大仙住的道觀，殿上供著三清的聖像。" },
+    ccg_hall: { name: "車遲國金殿", desc: "國王在這裡看三位國師和取經人鬥法。" },
+    ccg_street: { name: "車遲國街市", desc: "街上看不見一個和尚，聽說都被罰去城外拉車了。" },
+    ccg_house: { name: "民居", desc: "城裡的民居。" },
+    ccg_gate: { name: "車遲國城門", desc: "城門外一片沙灘，五百個和尚在那裡拉車運磚。" },
+    ccg_out: { name: "沙灘", desc: "城外的沙灘，車輪印深深淺淺。" },
+    ccg_road: { name: "城外大路", desc: "通往車遲國的大路。" },
+  },
+});
+PLACES.push({
+  id: "tongtianhe", name: "通天河", kind: "scene", since: 47,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 390, maxDist: 410, angle: [165, 195] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "~~~~~~~",
+    "~~~~~~~",
+    "sssssss",
+    "gHgggTg",
+    "ggg:ggg",
+  ],
+  legend: { "~": { tile: "water", room: "tt_river" }, "s": { tile: "sand", room: "tt_bank" }, "g": { tile: "grass", room: "tt_village" }, "H": { tile: "hut", room: "tt_chen" }, "T": { tile: "temple", room: "tt_miao" }, ":": { tile: "road", room: "tt_path" } },
+  rooms: {
+    tt_river: { name: "通天河", desc: "河面寬八百里，水勢浩蕩，冬天結了冰，人們踩著冰面過河。" },
+    tt_bank: { name: "通天河岸", desc: "岸邊一塊石碑，上寫『徑過八百里，亙古少人行』。" },
+    tt_village: { name: "陳家莊", desc: "河邊的村莊，村民每年要送一對童男童女到廟裡祭河神。" },
+    tt_chen: { name: "陳家莊院", desc: "陳澄、陳清兩兄弟的莊院，今年輪到他家送孩子去祭靈感大王。" },
+    tt_miao: { name: "靈感大王廟", desc: "河神的廟，供桌上擺著豬羊，每年祭的童男童女也送到這裡。" },
+    tt_path: { name: "河邊大路", desc: "通往通天河的大路。" },
+  },
+});
+PLACES.push({
+  id: "jindoushan", name: "金兜山", kind: "scene", since: 47,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 420, maxDist: 440, angle: [165, 195] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^^^^",
+    "^^C^^",
+    "^ggg^",
+    "^^:^^",
+    "^^:^^",
+  ],
+  legend: { "^": { tile: "stone", room: "jd_rock" }, "C": { tile: "cave", room: "jd_cave" }, "g": { tile: "grass", room: "jd_slope" }, ":": { tile: "road", room: "jd_path" } },
+  rooms: {
+    jd_rock: { name: "金兜山", desc: "冬天的山上積著雪。" },
+    jd_cave: { name: "金兜洞", desc: "獨角兕大王的洞府，洞裡藏著一個白森森的圈子，什麼兵器都能套去。" },
+    jd_slope: { name: "山坡", desc: "山坡上一座亭台樓閣，看起來像有人家，其實是妖精變的。" },
+    jd_path: { name: "山道", desc: "穿過金兜山的山道。" },
+  },
+});
+PLACES.push({
+  id: "pansidong", name: "盤絲洞", kind: "scene", since: 47,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 470, maxDist: 490, angle: [165, 195] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "TTTTTTT",
+    "TCgggWT",
+    "TgggggT",
+    "TTT:TTT",
+    "TTT:TTT",
+  ],
+  legend: { "T": { tile: "tree", room: "ps_wood" }, "C": { tile: "cave", room: "ps_cave" }, "g": { tile: "grass", room: "ps_glade" }, "W": { tile: "grass", room: "ps_spring" }, ":": { tile: "road", room: "ps_path" } },
+  rooms: {
+    ps_wood: { name: "盤絲嶺", desc: "樹林裡到處掛著白絲，像雪一樣。" },
+    ps_cave: { name: "盤絲洞", desc: "洞口結滿了蛛絲，七個女子住在裡面，每天到濯垢泉去洗澡。" },
+    ps_glade: { name: "林間空地", desc: "林中一片空地，幾間茅屋，靜悄悄的。" },
+    ps_spring: { name: "濯垢泉", desc: "一眼熱泉，原是七仙姑洗浴的地方，後來被蜘蛛精佔了。" },
+    ps_path: { name: "林中小路", desc: "穿過樹林的小路，路邊的樹枝上掛著絲。" },
+  },
+});
+PLACES.push({
+  id: "shituoling", name: "獅駝嶺", kind: "scene", since: 47,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 490, maxDist: 510, angle: [165, 195] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^^^^^^",
+    "^CgggH^",
+    "^ggggg^",
+    "^^^:^^^",
+    "^^^:^^^",
+  ],
+  legend: { "^": { tile: "stone", room: "st_rock" }, "C": { tile: "cave", room: "st_cave" }, "H": { tile: "hall", room: "st_city" }, "g": { tile: "grass", room: "st_ridge" }, ":": { tile: "road", room: "st_path" } },
+  rooms: {
+    st_rock: { name: "獅駝嶺", desc: "嶺上陰風慘慘，白骨成堆。" },
+    st_cave: { name: "獅駝洞", desc: "青獅、白象兩個魔王的洞府，洞前小妖成群。" },
+    st_city: { name: "獅駝城", desc: "大鵬魔王佔據的城池，城裡已經沒有一個活人。" },
+    st_ridge: { name: "嶺上", desc: "四萬七八千小妖在這裡巡山。" },
+    st_path: { name: "上嶺山道", desc: "通往獅駝嶺的山道。" },
+  },
+});
+PLACES.push({
+  id: "sishengzhuang", name: "林間莊院", kind: "scene", since: 47,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 250, maxDist: 270, angle: [165, 195] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "TTTTT",
+    "THHHT",
+    "TgggT",
+    "TT:TT",
+    "TT:TT",
+  ],
+  legend: { "T": { tile: "tree", room: "ssz_wood" }, "H": { tile: "hall", room: "ssz_hall" }, "g": { tile: "grass", room: "ssz_yard" }, ":": { tile: "road", room: "ssz_path" } },
+  rooms: {
+    ssz_wood: { name: "松林", desc: "茂密的松林。" },
+    ssz_hall: { name: "莊院正廳", desc: "雕樑畫棟，陳設講究，屏風上畫著四季花鳥。有人說這座莊院一夜之間就不見了。" },
+    ssz_yard: { name: "莊院前", desc: "門前的空地，旁邊是一片菜地。" },
+    ssz_path: { name: "林中路", desc: "穿過松林的路。" },
+  },
+});
+PLACES.push({
+  id: "lingshan", name: "靈山", kind: "scene", since: 47,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 3 },
+  scatter: { minDist: 550, maxDist: 580, angle: [170, 190] }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "^^^^^^^",
+    "^^TTT^^",
+    "^^...^^",
+    "~~~B~~~",
+    "gYg:ggg",
+    "ggg:ggg",
+    "ggg:ggg",
+  ],
+  legend: { "^": { tile: "stone", room: "lsh_rock" }, "T": { tile: "temple", room: "lsh_temple" }, ".": { tile: "grass", room: "lsh_peak" }, "~": { tile: "water", room: "lsh_river" }, "B": { tile: "pier", room: "lsh_ferry" }, "g": { tile: "grass", room: "lsh_foot" }, "Y": { tile: "temple", room: "lsh_yuzhen" }, ":": { tile: "road", room: "lsh_path" } },
+  rooms: {
+    lsh_rock: { name: "靈山", desc: "祥光瑞氣，萬丈霞光。" },
+    lsh_temple: { name: "大雷音寺", desc: "如來佛祖講經的地方，三千諸佛、五百羅漢、八大金剛、無邊菩薩都在這裡。" },
+    lsh_peak: { name: "靈鷲峰", desc: "靈山的主峰，寺前青松翠柏，仙鶴飛舞。" },
+    lsh_river: { name: "凌雲渡", desc: "一道大河，波濤洶湧，河上只有一根獨木橋。" },
+    lsh_ferry: { name: "凌雲渡口", desc: "渡口邊有一隻無底的船，接引佛祖撐船渡人。" },
+    lsh_foot: { name: "靈山腳下", desc: "山腳下鳥語花香，沒有一點凡塵氣。" },
+    lsh_yuzhen: { name: "玉真觀", desc: "金頂大仙在這裡迎接取經人，替他們洗去一路風塵。" },
+    lsh_path: { name: "靈山大路", desc: "通往靈山的大路，走過十萬八千里，終於到了。" },
+  },
+});
+
 // ---------- every world now moves up to the newest generation when loaded (Game.upgrade, owner 2026-12-21: 「我唔想留咁多舊
 // data」), so records that ended at an older generation are dropped here: the ones above serve only as the base the newer
 // copies are made from. Ids of the records kept never change (a place's scatter order follows the list). ----------

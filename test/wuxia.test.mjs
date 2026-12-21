@@ -111,7 +111,7 @@ test("a journal with ticks and 打坐 replays and passes 評定, martial stats i
   const save = JSON.parse(JSON.stringify(g.save()));
   const claim = save.players[0];
   assert.equal(verifyImport({ seed: save.seed, gen: save.gen, playerId: "local", journal: save.journal, claim }).ok, true);
-  claim.martial.exp = 99999;
+  claim.martial.maxNeili = 99999;
   assert.equal(verifyImport({ seed: save.seed, gen: save.gen, playerId: "local", journal: save.journal, claim }).ok, false);
 });
 

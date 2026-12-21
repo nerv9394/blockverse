@@ -96,7 +96,7 @@ export class Room {
     for (const p of this.game.players.values()) {
       if (p.id !== HOST && p.character && !p.away) this.game.apply({ type: "presence", player: p.id, online: false }, Date.now());
     }
-    this.hs = new HostSession(this.game, HOST, () => {}, () => Date.now(), meta.pass);
+    this.hs = new HostSession(this.game, HOST, () => {}, () => Date.now(), meta.pass, false);
     return true;
   }
 

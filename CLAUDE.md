@@ -313,7 +313,14 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
    WebRTC via PeerJS's free public broker (`client/net.ts`). Single-player characters may enter a room only
    after replay verification (`journal.ts`: whole-world journal replayed with the shared rules, speed check,
    item caps, one import per journal). Leaving or losing the link returns a guest to their own local world.
-   (v0.3, done; live WebRTC not yet tested from the build sandbox). Phones (iPhone above all) suspend a page in the
+   (v0.3, done; live WebRTC not yet tested from the build sandbox). 評定 changed (owner 2026-12-21: 「要驗證 total 能夠唔過上限就 ok，
+   而且應該有個系數去 check，能力過火 black 好明顯」): `verifyImport` no longer replays the journal (it broke with every update
+   and every map upgrade); `claimChecks` sets each capped quantity against its cap for the character's experience (attribute
+   total and each attribute, every skill level by level³/10 ≤ exp, 潛能 by `potCap`, 最大內力 / 真元 by `neiliCap` of its best
+   內功, 最大精氣神 by base + √exp growth + realm bonuses + 吐納's `shenCap`, 境界 by 最大真元), the worst ratio is the 系數 and over
+   `CLAIM_SLACK` 1.1 it is refused, naming what is over; a 修士 needs a done quest with `reward.cultivator`; bad numbers are
+   refused. `admit` still caps items and money. The same check guards `hello.mine` (a member's copy is their own file), and
+   the room server (`HostSession` `takeCopies` false) takes no copies at all, since it never runs apart. Phones (iPhone above all) suspend a page in the
    background: the host re-registers its room code with the broker when it comes back (`hostRoom` reconnect) and keeps
    the screen awake while hosting (Wake Lock); a guest whose link breaks rejoins the same room by itself (`lostHost`,
    a few tries, waiting until the page is visible; any typed command stops it; the top bar shows 斷線・重連中). The
@@ -494,7 +501,7 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   更新」, then 「我唔想留咁多舊 data」): client worlds, kept room copies and the room server (public world too, `meta.gen`
   follows). Characters keep everything; player edits, damage, regrowth, scenes, piles and locks on cells a place or road now
   covers are dropped; anyone on a closed cell moves to the nearest open one; NPCs restart at home (allies go home); the journal
-  starts over, so the world is marked `upgraded` and cannot be brought in by replay (帶入 says so). Hence place records that
+  starts over and the world is marked `upgraded` (評定 no longer needs the journal, so 帶入 still works). Hence place records that
   ended at an older generation are dropped at the end of data/places.ts (older ones stay only as bases the newer copies are
   spread from), and tests build current-generation worlds. A new generation still needs `CURRENT_GEN` bumped.
 - 脫困 (`recall`, rules/recall.ts; owner 2026-12-21: 「有無 recall 防止角色卡死後不能動？」): back to the 城隍廟 out of a fight,
@@ -590,8 +597,8 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `Game.public` (saved as `public: true`) marks it. A taken name there gets a number (`Game.freeName`: test → test2, on create
   and admit, told in the reply); other worlds still refuse it. Players are known by their browser's `blockverse.uid`, so
   coming back on the same browser finds the same character under its numbered name. It takes new characters only (owner 2026-12-18):
-  `admit` and the host's `import` refuse there, and joining offers only 建立新角色, because a journal replay breaks with
-  almost every update (each heartbeat's dice are drawn in turn, so one new NPC moves every wanderer).
+  `admit` and the host's `import` refuse there, and joining offers only 建立新角色 (chosen when 評定 was a journal replay that
+  broke with almost every update; it stays so against strangers' edited saves).
 - The box on 青石鎮廣場's banyan (`RoomText.board`) is the 意見箱 in the public world, the only place for bug reports and
   ideas (`boxName` / `boxNote` in rules/society.ts; notes up to 300 characters, `PUBLIC_BOARD_MAX` 500 kept); in every other
   world it is a 留言箱 and says to use the public one. The room card shows the line under the description.

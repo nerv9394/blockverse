@@ -2581,6 +2581,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 單刀	single sabre
 單刀赴會	To the Feast with a Single Blade
 單機	Solo
+單項天賦	An attribute
 單騎救主	Riding Alone to Save the Young Lord
 嘆道：「先生與備素不相識……若是見過臥龍先生的人，備方敢相託。」	sighs: "You and I are strangers, sir... only with one who has met Master Sleeping Dragon would I dare trust this."
 噓呵吸嘻吹呼	xu he xi xi chui hu
@@ -2874,6 +2875,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 天蓬|元帥|來歷	Tianpeng|marshal|where you're from
 天蓬元帥	Marshal Tianpeng
 天賦	Attributes
+天賦總和	Attribute total
 天還沒亮，午門外站滿了新科進士，誰也不敢出聲。鐘鼓一響，午門大開，你隨著眾人進了金殿，在御案前寫下一篇對策。	Before dawn the newly passed scholars fill the space outside the Meridian Gate, and nobody dares make a sound. The bells and drums sound, the gate swings open, and you follow the others into the Golden Hall, where you write your policy answer before the imperial desk.
 天邊泛起魚肚白，雞啼聲此起彼落，天快亮了。	A fish-belly white spreads along the horizon and cocks crow one after another. Dawn is near.
 天齊廟破窯	Ruined Kiln Behind the Tianqi Temple
@@ -3690,6 +3692,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 找到阿斗，抱到長坂橋交給張飛	Find A Dou and carry him to Changban Bridge, to Zhang Fei
 找誰募兵？例如 募兵 兵曹 100	Recruit from whom? For example recruit military clerk 100
 技能	Skills
+技能「{0}」	Skill "{0}"
 技能（skills / sk）：你會的武功；skills <師父> 看他教什麼	skills / sk: the arts you know; skills <master> to see what they teach
 技藝	Crafts
 技藝不用激發，用的時候自然用得上。	Crafts don't need enabling; they come into play when you use them.
@@ -3991,7 +3994,12 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 替公子請人	Fetching Her for the Young Master
 替天行道|杏黃旗	carrying out Heaven's justice|apricot-yellow banner
 替自己	yourself
+最大內力	Max inner force
+最大氣	Max vitality
+最大真元	Max true essence
 最大真元增加了 {0}！	Maximum True Qi increased by {0}!
+最大神	Max spirit
+最大精	Max essence
 最少要用 {0} 點，例如 {1} 30。	You must use at least {0}, for example {1} 30.
 最常見的種族，沒有特別優缺點，適合初學者。	The most common folk, with no particular strengths or weaknesses. Good for beginners.
 最近沒有人找過你。	No one has messaged you lately.
@@ -4335,6 +4343,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 正在打鬥，還練什麼！	In the middle of a fight, and you want to practise!
 正在打鬥，還釣什麼魚！	In the middle of a fight, and you want to go fishing!
 正在準備 AI……	Preparing the AI...
+正在評定「{0}」……（看看能力有沒有超出經驗所容許的上限）	Assessing "{0}"... (checking that no ability goes past what its experience allows)
 正在連去房 {0}……	Connecting to room {0}...
 正在連去線上房 {0}……	Connecting to online room {0}...
 正在驗證「{0}」……（會從頭重播你的 {1} 個動作）	Verifying "{0}"... (replaying your {1} actions from the start)
@@ -4680,6 +4689,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 潘三道：「衙門裡的事，我替你說合說合，總不叫你吃虧。」	Pan San says: "Anything with the yamen, I'll smooth it over for you; you won't lose by it."
 潛	dive
 潛水	go under
+潛能	Potential
 潛能|經驗	potential|experience
 潛能：{0}	Potential: {0}
 潛行|偷	stealth|stealing
@@ -5678,6 +5688,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 胡屠戶道：「我家後院倒養著幾隻老母雞，不是賣的……你出得起價錢，也不是不能商量。」	Butcher Hu says: "I keep a few old hens in the back yard; they're not for sale... but if you can pay the price, we might talk."
 胡屠戶道：「豬肉是好豬肉，list 看看價錢。」	Butcher Hu says: "It's good pork; list to see the prices."
 胸口	chest
+能力超出上限（系數 {0}）：{1} {2}，以這個經驗最多 {3}。	Abilities past the limit (ratio {0}): {1} {2}, at most {3} with this experience.
 脫下	take off
 脫困	Unstuck
 脫困（recall）：卡住走不動時用，回到城隍廟；被困死了隨時可以，否則一個鐘頭一次（更多 → 脫困）	Unstuck (recall): when you are stuck and cannot move, go back to the town god's temple; any time if you are walled in, otherwise once an hour (More → Unstuck)
@@ -6086,8 +6097,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 角色不符	Character doesn't match
 角色已經存在	Character already exists
 角色已經建立了	Character already created
+角色是修士，卻沒有做過成為修士的任務。	The character is a cultivator but never did a quest that makes one.
 角色曾經從其他世界帶入，不能再帶出。	This character was brought in from another world and can't be brought out again.
+角色資料不完整。	The character's record is incomplete.
 角色資料和紀錄對不上，資料可能被人改過。	The character data doesn't match the record; the data may have been tampered with.
+角色資料有不合理的數字。	The character's record has impossible numbers.
 解{0}	cures {0}
 解屍化影	Corpse-Shedding Shadow
 解毒丹	antidote pill

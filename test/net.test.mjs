@@ -49,29 +49,28 @@ test("an honest single-player journal passes verification", () => {
   assert.equal(v.ok, true, v.reason);
 });
 
-test("edited inventory or a forged journal fails verification", () => {
+test("評定 reads the character: within its caps it passes, powers past them are refused with their 系數", () => {
   const { g, act } = soloWorld();
-  digSomeWood(g, act);
   const save = g.save();
-  const claim = structuredClone(save.players.find((p) => p.id === "local"));
-  claim.inventory.iron = 999;
-  assert.equal(verifyImport({ seed: save.seed, gen: save.gen, playerId: "local", journal: save.journal, claim }).ok, false);
-
-  const forged = structuredClone(save.journal);
-  forged.push({ a: { type: "craft", player: "local", recipe: "glass" }, t: forged.at(-1).t + 1000 });
-  const claim2 = save.players.find((p) => p.id === "local");
-  assert.equal(verifyImport({ seed: save.seed, gen: save.gen, playerId: "local", journal: forged, claim: claim2 }).ok, false);
-});
-
-test("too-fast journals are refused", () => {
-  const g = new Game("hello");
-  g.addPlayer("local", "x");
-  g.apply({ type: "create", player: "local", name: "快手", race: "human", gender: "male", roll: 1 }, 0);
-  for (let i = 0; i < 40; i++) g.apply({ type: "describe", player: "local", text: "快" + i }, 10 + i * 10);
-  const save = g.save();
-  const v = verifyImport({ seed: save.seed, gen: save.gen, playerId: "local", journal: save.journal, claim: save.players[0] });
-  assert.equal(v.ok, false);
-  assert.match(v.reason, /快/);
+  const claim = () => structuredClone(save.players.find((p) => p.id === "local"));
+  assert.equal(verifyImport({ seed: save.seed, playerId: "local", journal: [], claim: claim() }).ok, true);
+  const big = claim(); big.martial.skills.unarmed = { lv: 200, pts: 0 };
+  const v = verifyImport({ seed: save.seed, playerId: "local", journal: [], claim: big });
+  assert.equal(v.ok, false); assert.match(v.reason, /系數/);
+  const pot = claim(); pot.martial.pot = 99999;
+  assert.equal(verifyImport({ seed: save.seed, playerId: "local", journal: [], claim: pot }).ok, false);
+  const qi = claim(); qi.martial.qi.max = 5000;
+  assert.equal(verifyImport({ seed: save.seed, playerId: "local", journal: [], claim: qi }).ok, false);
+  const attr = claim(); attr.character.attrs.str = 60;
+  assert.equal(verifyImport({ seed: save.seed, playerId: "local", journal: [], claim: attr }).ok, false);
+  const xian = claim(); xian.martial.cultivator = true;
+  assert.equal(verifyImport({ seed: save.seed, playerId: "local", journal: [], claim: xian }).ok, false, "a 修士 needs the story that made one");
+  // experience raises the caps with it: a seasoned fighter with matching skills passes
+  const old = claim(); old.martial.exp = 100000; old.martial.skills.unarmed = { lv: 90, pts: 0 };
+  assert.equal(verifyImport({ seed: save.seed, playerId: "local", journal: [], claim: old }).ok, true);
+  const nan = claim(); nan.martial.money = -5;
+  assert.equal(verifyImport({ seed: save.seed, playerId: "local", journal: [], claim: nan }).ok, false);
+  void act;
 });
 
 test("host and guest share one world; guest imports a verified character once", async () => {
@@ -189,7 +188,15 @@ test("shared rooms: a password at the door, the order of who takes over, and a b
   gs2.close(); await tick();
   const [hl3, gl3] = pair();
   hs.accept(hl3);
-  new GuestSession(gl3, "guest-aaaaaa", "甲", () => {}, "secret", stale);
+  const gs3 = new GuestSession(gl3, "guest-aaaaaa", "甲", () => {}, "secret", stale);
   await tick();
   assert.equal(host.players.get("guest-aaaaaa").martial.money, mine.martial.money);
+  // a copy edited past what its experience allows is not taken (owner 2026-12-21: 「入咗人地世界再改能力值有可能？」)
+  gs3.close(); await tick();
+  const forged = structuredClone(mine); forged.last = mine.last + 999; forged.martial.skills.unarmed = { lv: 300, pts: 0 };
+  const [hl4, gl4] = pair();
+  hs.accept(hl4);
+  new GuestSession(gl4, "guest-aaaaaa", "甲", () => {}, "secret", forged);
+  await tick();
+  assert.notEqual(host.players.get("guest-aaaaaa").martial.skills.unarmed?.lv, 300);
 });

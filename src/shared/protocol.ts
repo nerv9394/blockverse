@@ -72,7 +72,7 @@ export class HostSession implements Session {
   /** The room's password ("" = none, as in older rooms). */
   private pass: string;
 
-  constructor(private g: Game, me: string, private emit: (e: SessionEvent) => void, private clock: () => number, pass = "") {
+  constructor(private g: Game, me: string, private emit: (e: SessionEvent) => void, private clock: () => number, pass = "", private takeCopies = true) {
     this.me = me;
     this.pass = pass;
   }
@@ -107,8 +107,11 @@ export class HostSession implements Session {
         if (p.away) this.hostAction({ type: "presence", player: uid, online: true }, uid); // before the welcome, which carries it
         link.send({ t: "welcome", you: uid, save: this.g.save() });
         // a branch played apart: their own newer copy of their character wins (nobody else's is touched)
+        // (owner 2026-12-21: 「入咗人地世界再改能力值有可能？」): a copy is the guest's own file, so it must pass 評定 like a
+        // character brought in; and the room server, always the host, never had a branch apart, so it takes no copies at all
         const mine = m.mine;
-        if (mine && mine.character && typeof mine.last === "number" && mine.last > (p.last ?? -1)) {
+        if (this.takeCopies && mine && mine.character && typeof mine.last === "number" && mine.last > (p.last ?? -1)
+          && verifyImport({ seed: "", playerId: uid, journal: [], claim: structuredClone(mine) }).ok) {
           this.hostAction({ type: "restore", player: uid, name: mine.character.name, character: mine.character, inventory: mine.inventory ?? {},
             martial: mine.martial, x: mine.x, y: mine.y, last: mine.last });
         }

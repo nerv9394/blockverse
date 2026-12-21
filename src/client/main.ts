@@ -3124,9 +3124,8 @@ function bringCharacter(): void {
   const data = loadWorld(localSeed);
   const claim = data?.players.find((p) => p.id === LOCAL_ID);
   if (!data || !claim?.character) { out(tr("你的單機世界「{0}」還沒有角色。", localSeed), "err"); return; }
-  if (data.upgraded) { out(tr("你的單機世界更新過地圖，更新前的行動紀錄已經清掉，角色不能用重播帶入。可以在這裡建立新角色，或者用自己的世界開房間。"), "err"); return; }
-  out(tr("正在驗證「{0}」……（會從頭重播你的 {1} 個動作）", claim.character.name, data.journal?.length ?? 0), "sys");
-  session.requestImport({ seed: data.seed, gen: data.gen ?? 1, playerId: LOCAL_ID, journal: data.journal ?? [], claim });
+  out(tr("正在評定「{0}」……（看看能力有沒有超出經驗所容許的上限）", claim.character.name), "sys");
+  session.requestImport({ seed: data.seed, gen: data.gen ?? 1, playerId: LOCAL_ID, journal: [], claim });
 }
 
 function who(): void {

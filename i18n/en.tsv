@@ -1682,6 +1682,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 不入流	Unranked
 不再保留	Stop keeping
 不再記住「{0}」。	No longer remembering "{0}".
+不再重連。要回房間，可以在 ☰ 的「多人房間」再進去。	No more reconnecting. To go back to the room, use Rooms in the ☰ menu.
 不取	refuse
 不夠	not enough
 不夠材料	not enough materials
@@ -1692,6 +1693,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 不用	None
 不確定你想對{0}做什麼，選一個吧{1}：	Not sure what you want to do to {0}; pick one{1}:
 不確定你想怎麼處理{0}，選一個吧{1}：	Not sure what you want to do with {0}; pick one{1}:
+不等了，回自己的世界	Stop waiting, back to my world
 不要	I don't want it
 不逃	Never flee
 丑	Chou
@@ -2198,6 +2200,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你閉上眼睛，又一縱身跳出了瀑布，渾身一點也沒有濕。	You shut your eyes and spring out through the waterfall again, and not a hair on you is wet.
 你閉目調息，一呼一吸之間收攝精神……	You close your eyes and steady your breathing, gathering your spirit with each breath in and out...
 你開的房間 {0}	Your room {0}
+你閒置了一陣子，暫時離線	You were idle for a while and have been let go
 你閒置了一陣子，暫時離開線上房 {0}（世界照樣在）。按任何按鈕或打任何指令就會連回去。	You've been idle a while, so you've stepped out of online room {0} for now (the world carries on). Tap any button or type any command to reconnect.
 你雙眼通紅，大喝一聲：拚了！（出手重了，但防守差了）	Your eyes turn red and you shout: all or nothing! (Your blows are heavier, but your guard is weaker)
 你離開了「{0}」。	You leave "{0}".
@@ -4357,6 +4360,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 戴宗解下腿上的甲馬，燒了一陣紙灰。	Dai Zong unties the paper horses from his legs and burns them to ash.
 房 {0}	Room {0}
 房 {0} 現在沒有人開，你用自己存的那一份重新開房。	No one is hosting room {0} right now; you're reopening it from your own copy.
+房 {0} 的世界照樣在。點一下畫面就連回去。	Room {0}'s world goes on. Tap the screen to go back in.
+房 {0}・還會再試 {1} 次	Room {0}, {1} more tries
 房 {0}｜{1}	Room {0} | {1}
 房號 {0} 一直被佔用，暫時開不了。稍後再打 join {0} 試試。	Room code {0} is still taken, so it can't be opened for now. Try join {0} again later.
 房號是 6 個英文字母或數字。	A room code is 6 letters or digits.
@@ -6045,6 +6050,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 界牌關外	Outside Jiepai Pass
 界牌關外的山石。	Rocks outside Jiepai Pass.
 界牌關外的荒野。	The wilds outside Jiepai Pass.
+留在自己的世界	Stay in my own world
 留言	leave a message
 留言箱	Message Box
 略有倦意	a little tired
@@ -7845,6 +7851,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 連環馬|鉤鐮槍	chained horses|hook-sickle spear
 連環馬與鉤鐮槍	Chained Horses and Hooked Spears
 連線中・	Connecting:
+連線中斷，正在重新連線……	Connection lost, reconnecting...
 連線出錯：{0}	Connection error: {0}
 進不了房間：{0}	Couldn't enter the room: {0}
 進了宣德門，眼前一條御道筆直通向金鑾殿，兩旁宮牆夾道，靜得只聽見自己的腳步聲。	Inside the Xuande Gate an imperial road runs straight ahead to the Hall of Golden Bells between palace walls on either side, so quiet you hear only your own footsteps.
@@ -8049,6 +8056,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 重新連回線上房 {0}……	Reconnecting to online room {0}...
 重生於新世界「{0}」……	Reborn in the new world "{0}"...
 重複：東 5次、挖東×3、#4 西（最多 20 次，做不到就停）	Repeat: e 5 times, dig e ×3, #4 w (up to 20 times; stops if it can't)
+重連中…	Reconnecting…
 野狗	Wild Dog
 野狗在地上嗅來嗅去。	The wild dog sniffs here and there on the ground.
 野狗對著你低聲咆哮。	The wild dog growls low at you.

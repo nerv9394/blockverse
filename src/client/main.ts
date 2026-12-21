@@ -340,7 +340,9 @@ function updateStatus(): void {
   const kind = game?.public ? "public" : mode !== "local" || rejoin ? "room" : "solo";
   document.body.dataset.world = kind;
   const tag = $("worldTag");
-  tag.textContent = kind === "public" ? tr("公開世界") : kind === "room" ? tr("房間 {0}", roomCode) : tr("單機");
+  const linking = !!rejoin && mode === "local";
+  tag.textContent = linking ? tr("重連中…") : kind === "public" ? tr("公開世界") : kind === "room" ? tr("房間 {0}", roomCode) : tr("單機");
+  tag.classList.toggle("linking", linking);
   tag.hidden = !game?.players.get(ME)?.character;
   tag.onclick = () => openWorlds();
   $("clock").textContent = rejoin && mode === "local" ? tr("斷線・重連中")
@@ -2768,21 +2770,39 @@ function playerColor(id: string): string {
 // 換世界 (owner 2026-12-21: 「換世界時 full screen」): a full-screen curtain like the loading page covers the change of
 // world, so the old world's card and buttons never show under the new one; it lifts once the new world is drawn.
 let curtainAt = 0, curtainTimer = 0;
-function curtainUp(label: string): void {
+// (owner 2026-12-21: 「連線中包括？現在不明顯」) it also stands while a lost link is being made again, with a way out, and when
+// an idle player has been let go of a 線上房, as a page to tap to go back in; `sub` is a second line, `button` a choice.
+function curtainUp(label: string, opts: { sub?: string; button?: { label: string; run: () => void }; sticky?: boolean; tap?: () => void } = {}): void {
   let c = document.getElementById("curtain");
   if (!c) {
     c = document.createElement("div");
     c.id = "curtain";
     c.setAttribute("role", "status");
-    c.innerHTML = '<div class="cu-in"><div class="cu-seal">方寸</div><div class="cu-label"></div><div class="cu-bar"><i></i></div></div>';
+    c.innerHTML = '<div class="cu-in"><div class="cu-seal">方寸</div><div class="cu-label"></div><div class="cu-sub"></div><div class="cu-bar"><i></i></div><div class="cu-row"></div></div>';
     document.body.append(c);
   }
   c.querySelector(".cu-label")!.textContent = label;
+  const sub = c.querySelector<HTMLElement>(".cu-sub")!;
+  sub.textContent = opts.sub ?? "";
+  sub.hidden = !opts.sub;
+  const row = c.querySelector<HTMLElement>(".cu-row")!;
+  row.replaceChildren();
+  if (opts.button) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = opts.button.label;
+    const run = opts.button.run;
+    b.onclick = (e) => { e.stopPropagation(); run(); };
+    row.append(b);
+  }
+  c.querySelector<HTMLElement>(".cu-bar")!.hidden = !!opts.tap;
+  c.onclick = opts.tap ? () => opts.tap!() : null;
+  c.classList.toggle("tap", !!opts.tap);
   c.classList.remove("done");
   c.hidden = false;
   curtainAt = Date.now();
   clearTimeout(curtainTimer);
-  curtainTimer = window.setTimeout(curtainDown, 15000); // never stuck behind it
+  if (!opts.sticky && !opts.tap) curtainTimer = window.setTimeout(curtainDown, 15000); // never stuck behind it
 }
 function curtainDown(): void {
   const c = document.getElementById("curtain");
@@ -2988,7 +3008,8 @@ function joinOnline(code: string, pass: string, create: { pass: string; seed: st
   if (!roomServer()) { out(tr("線上房的伺服器還沒設定好。"), "err"); return; }
   save();
   out(create ? tr("正在伺服器上開房……") : tr("正在連去線上房 {0}……", code), "sys");
-  curtainUp(code === "public" ? tr("前往公開世界……") : create ? tr("正在開房……") : tr("前往房間 {0}……", code));
+  if (rejoin?.code === code) reconnectCurtain(code);
+  else curtainUp(code === "public" ? tr("前往公開世界……") : create ? tr("正在開房……") : tr("前往房間 {0}……", code));
   const uid = guestUid();
   const name = me().character?.name ?? tr("旅人");
   const token = rejoin;
@@ -3003,10 +3024,13 @@ function joinOnline(code: string, pass: string, create: { pass: string; seed: st
     if (create) out(tr("房間開好了。\n房號：{0}　密碼：{1}\n把房號和密碼給朋友，他們在 ☰ →「多人房間」→「加入房間」填上就能進來。大家都下線了房間也還在，下次在 ☰ 的「多人房間」按那個房間就行。", code, pass), "good");
   }, (msg) => {
     stopNet = null;
-    curtainDown();
-    if (token !== rejoin) return;
+    if (token !== rejoin) { curtainDown(); return; }
     out(msg, "err");
-    if (rejoin?.code === code && rejoin.left-- > 0) { const r = rejoin; setTimeout(() => { if (rejoin === r && mode === "local") joinOnline(code, pass, null); }, 3000); }
+    if (rejoin?.code === code && rejoin.left-- > 0) {
+      const r = rejoin;
+      reconnectCurtain(code, msg);
+      setTimeout(() => { if (rejoin === r && mode === "local") joinOnline(code, pass, null); }, 3000);
+    } else curtainDown();
   });
 }
 
@@ -3187,6 +3211,14 @@ let rejoin: { code: string; left: number } | null = null;
 const REJOIN_TRIES = 20;
 /** The link to the host broke. Whoever is next in the room's order takes over (from their own copy); the others try
  *  to join again a little later, by which time the room is back under the same code. */
+/** The curtain while a lost link is made again: which room, how many more tries, and a way to stop waiting. */
+function reconnectCurtain(code: string, why?: string): void {
+  curtainUp(tr("連線中斷，正在重新連線……"), {
+    sub: (why ? why + "\n" : "") + tr("房 {0}・還會再試 {1} 次", code, Math.max(0, rejoin?.left ?? 0)), sticky: true,
+    button: { label: tr("不等了，回自己的世界"), run: () => { rejoin = null; stopNetwork(); curtainDown(); updateLabel(); updateStatus(); out(tr("不再重連。要回房間，可以在 ☰ 的「多人房間」再進去。"), "sys"); } },
+  });
+}
+
 function lostHost(): void {
   const code = roomCode, pass = roomPass;
   if (mode !== "guest") return;
@@ -3195,6 +3227,7 @@ function lostHost(): void {
     save();
     if (!rejoin || rejoin.code !== code) rejoin = { code, left: REJOIN_TRIES };
     backHome(tr("和伺服器的連線斷了，正在重連線上房 {0}……（打其他指令就停止）", code));
+    reconnectCurtain(code);
     updateLabel(); updateStatus();
     const r = rejoin;
     const go = () => { if (rejoin === r && mode === "local") joinOnline(code, pass, null); };
@@ -3207,6 +3240,7 @@ function lostHost(): void {
   save();
   if (!rejoin || rejoin.code !== code) rejoin = { code, left: REJOIN_TRIES };
   backHome(tr("和房主的連線斷了，房 {0} 正在交給下一位……（打其他指令就停止）", code));
+  reconnectCurtain(code);
   updateLabel(); updateStatus();
   const r = rejoin;
   const go = () => { if (rejoin === r && mode === "local") startJoin(code, pass); };
@@ -3441,6 +3475,12 @@ window.setInterval(() => {
   idleOut = { code: roomCode, pass: roomPass };
   rejoin = null;
   backHome(tr("你閒置了一陣子，暫時離開線上房 {0}（世界照樣在）。按任何按鈕或打任何指令就會連回去。", roomCode));
+  const back = idleOut;
+  curtainUp(tr("你閒置了一陣子，暫時離線"), {
+    sub: tr("房 {0} 的世界照樣在。點一下畫面就連回去。", back.code),
+    tap: () => { if (idleOut !== back) { curtainDown(); return; } idleOut = null; out(tr("重新連回線上房 {0}……", back.code), "sys"); joinOnline(back.code, back.pass, null); },
+    button: { label: tr("留在自己的世界"), run: () => { idleOut = null; curtainDown(); } },
+  });
 }, 30_000);
 
 // the heartbeat: single player and host move time on; a guest follows the host's ticks

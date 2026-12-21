@@ -657,7 +657,10 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 - Changing world (owner 2026-12-21: 「換世界時 full screen」): `changeWorld(label, run)` / `curtainUp` / `curtainDown` in main.ts put
   up `#curtain` (the loading page's look, built on first use, styled at the end of style.css) before ☰'s world rows, a new world,
   rebirth and leaving a room, and while joining a room until `guestReady` (or an error / denial; never longer than 15 s);
-  it stays at least 450 ms and fades.
+  it stays at least 450 ms and fades. Connecting is part of it (owner 2026-12-21: 「連線中包括？現在不明顯」): a lost link keeps the
+  curtain up (`reconnectCurtain`: 連線中斷，正在重新連線……, the room and the tries left, sticky, with 不等了，回自己的世界) across every
+  retry until `guestReady` or the tries run out, instead of showing your own world meanwhile; a guest let go while idle gets a
+  tap-to-return curtain (點一下畫面就連回去, or 留在自己的世界); the top bar's world tag reads 重連中… and pulses while rejoining.
 - A full-screen loading page (`#splash`, put into index.html by scripts/copy-public.mjs with its own inline style, since
   style.css may be what is still loading; owner 2026-12-18: 「長時間離開回來後先出 loading 畫面全 screen，得內容準備好再顯示」)
   covers the page from the first moment: the 方寸 seal, the name, a running bar and 載入中; after 8 s it adds that a slow

@@ -873,3 +873,12 @@ body.fighting[data-world] .top { background: linear-gradient(180deg, rgba(120, 2
 #curtain .cu-bar { width: 160px; height: 3px; margin: 0 auto; background: rgba(240,228,200,.15); overflow: hidden; border-radius: 2px; }
 #curtain .cu-bar i { display: block; width: 40%; height: 100%; background: #d9b46a; animation: cubar 1.1s ease-in-out infinite; }
 @keyframes cubar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+#curtain .cu-sub { font-size: 14px; color: rgba(240,228,200,.75); white-space: pre-line; margin: -6px 24px 14px; line-height: 1.6; }
+#curtain .cu-row { margin-top: 22px; }
+#curtain .cu-row button { min-height: 44px; padding: 0 20px; border-radius: 22px; border: 1px solid rgba(217,180,106,.6);
+  background: transparent; color: #f0e4c8; font-size: 15px; font-family: inherit; }
+#curtain.tap { cursor: pointer; }
+#curtain.tap .cu-label::after { content: ""; display: block; width: 10px; height: 10px; margin: 16px auto 0; border-radius: 50%;
+  background: #d9b46a; animation: cupulse 1.4s ease-in-out infinite; }
+@keyframes cupulse { 0%,100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.2); } }
+#worldTag.linking { animation: cupulse 1.2s ease-in-out infinite; }

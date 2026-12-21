@@ -552,7 +552,9 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   (north), 金山寺 (east), and west along the pilgrimage, each further out (`scatter.angle`, a compass sector): 長安, 五行山, 鷹愁澗,
   黑風山, 流沙河, 林間莊院 (四聖試禪心), 五莊觀, 平頂山, 烏雞國, 火雲洞, 車遲國, 通天河, 金兜山, 盤絲洞, 獅駝嶺, 靈山 (~570 cells
   west); a place with `angle` takes its road from the nearest place already laid, so the stops join into one road and no
-  road is laid hundreds of cells long (world building stays near its old time); gen 38 adds no place but spreads them out (owner 2026-12-14, the map was too crowded: `SPREAD_GEN`, scattered places keep `PLACE_GAP` 20 cells apart and move further out when crowded, so the farthest stand ~160 cells from 青石鎮). Balance rule: race bonuses sum to the same
+  road is laid hundreds of cells long (world building stays near its old time); gen 48 adds 《封神演義》's: 朝歌 (9×9: 九間殿, 壽仙宮, 午門,
+  鹿臺, 摘星樓, 比干府, 市集, 炮烙銅柱, 軒轅墳), 女媧宮, 羑里, 冀州, 孟津, 牧野 (east), 絕龍嶺 (north), 西岐 (金臺, 相府, 陣地) and
+  岐山 (封神臺) to the west; gen 38 adds no place but spreads them out (owner 2026-12-14, the map was too crowded: `SPREAD_GEN`, scattered places keep `PLACE_GAP` 20 cells apart and move further out when crowded, so the farthest stand ~160 cells from 青石鎮). Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.

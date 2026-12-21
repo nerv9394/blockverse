@@ -554,7 +554,13 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   west); a place with `angle` takes its road from the nearest place already laid, so the stops join into one road and no
   road is laid hundreds of cells long (world building stays near its old time); gen 48 adds 《封神演義》's: 朝歌 (9×9: 九間殿, 壽仙宮, 午門,
   鹿臺, 摘星樓, 比干府, 市集, 炮烙銅柱, 軒轅墳), 女媧宮, 羑里, 冀州, 孟津, 牧野 (east), 絕龍嶺 (north), 西岐 (金臺, 相府, 陣地) and
-  岐山 (封神臺) to the west; gen 38 adds no place but spreads them out (owner 2026-12-14, the map was too crowded: `SPREAD_GEN`, scattered places keep `PLACE_GAP` 20 cells apart and move further out when crowded, so the farthest stand ~160 cells from 青石鎮). Balance rule: race bonuses sum to the same
+  岐山 (封神臺) to the west; gen 49 adds 《水滸傳》's (龍虎山, 史家村, 渭州, 五台山, 野豬林, 大名府, 東溪村, 鄆城縣, 黃泥岡,
+  陽穀縣, 十字坡, 孟州, 清風寨, 江州, 沂嶺, 高唐州, 青州三山, 曾頭市, 幽州, 蓼兒洼) and 《三俠五義》's (小包村, 金龍寺, 定遠縣, 南清宮);
+  gen 50 adds 《三國演義》's (涿郡, 安喜縣, 洛陽, 呂伯奢莊, 徐州, 官渡, 古城, 柴桑, 檀溪, 華容道, 陸口, 落鳳坡, 巴郡, 定軍山, 樊城,
+  麥城, 白帝城, 南中, 街亭, 五丈原); 長安 also serves 三國's 連環計, 汜水關 the 五關. Most are small 7×5 scenes made by helpers
+  (`small` / `town` in the batch scripts: spots along the top, open ground, a road in from the south). With ~120 places a
+  road's `route` marks every place's box once per road instead of asking each place for every cell (the same roads, a
+  world built in ~0.3 s instead of ~3 s); gen 38 adds no place but spreads them out (owner 2026-12-14, the map was too crowded: `SPREAD_GEN`, scattered places keep `PLACE_GAP` 20 cells apart and move further out when crowded, so the farthest stand ~160 cells from 青石鎮). Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.

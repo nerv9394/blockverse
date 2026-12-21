@@ -134,10 +134,6 @@ export class PlaceLayout {
     return Math.abs(p.origin.x - c.x) <= p.hw + hw + margin && Math.abs(p.origin.y - c.y) <= p.hh + hh + margin;
   }
 
-  /** Inside any place's box (with a margin), so roads keep round them. */
-  private inBox(x: number, y: number, margin: number): boolean {
-    return this.placed.some((p) => Math.abs(x - p.origin.x) <= p.hw + margin && Math.abs(y - p.origin.y) <= p.hh + margin);
-  }
 
   /** A road from the start place's nearest gate to p's entrance. */
   private layRoad(start: Placed, p: Placed, baseTile: (x: number, y: number) => string): void {
@@ -179,7 +175,15 @@ export class PlaceLayout {
     const dist = new Float64Array(W * H * 4).fill(Infinity);
     const prev = new Int32Array(W * H * 4).fill(-1);
     const dirs: [number, number][] = [[0, -1], [0, 1], [1, 0], [-1, 0]];
-    const blocked = (x: number, y: number) => !(x === to.x && y === to.y) && !(x === from.x && y === from.y) && this.inBox(x, y, 1);
+    // every place's box (margin 1) marked once, the same cells inBox(x, y, 1) would refuse (a lookup per cell was the
+    // slow part once the map held a hundred places)
+    const boxes = new Uint8Array(W * H);
+    for (const p of this.placed) {
+      const ax = Math.max(x0, Math.ceil(p.origin.x - p.hw - 1)), bx = Math.min(x1, Math.floor(p.origin.x + p.hw + 1));
+      const ay = Math.max(y0, Math.ceil(p.origin.y - p.hh - 1)), by = Math.min(y1, Math.floor(p.origin.y + p.hh + 1));
+      for (let yy = ay; yy <= by; yy++) for (let xx = ax; xx <= bx; xx++) boxes[(yy - y0) * W + (xx - x0)] = 1;
+    }
+    const blocked = (x: number, y: number) => !(x === to.x && y === to.y) && !(x === from.x && y === from.y) && boxes[(y - y0) * W + (x - x0)] === 1;
     const buckets: number[][] = [];
     const push = (c: number, s: number) => { (buckets[c] ??= []).push(s); };
     for (let d = 0; d < 4; d++) { dist[idx(from.x, from.y, d)] = 0; push(0, idx(from.x, from.y, d)); }

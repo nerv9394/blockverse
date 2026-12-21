@@ -2967,6 +2967,920 @@ PLACES.push({
   },
 });
 
+// ---------- world generation 49: 《水滸傳》 and 《三俠五義》 places ----------
+PLACES.push({
+  id: "xiaobaocun", name: "小包村", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 100, maxDist: 180, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "TTTTTTT",
+    "TggABgT",
+    "TgggggT",
+    "TTT:TTT",
+    "TTT:TTT",
+  ],
+  legend: { "T": { tile: "tree", room: "xb_fill" }, "g": { tile: "grass", room: "xb_ground" }, ":": { tile: "road", room: "xb_path" }, "A": { tile: "hut", room: "xb_bao" }, "B": { tile: "hut", room: "xb_school" } },
+  rooms: {
+    xb_fill: { name: "村邊樹林", desc: "村子周圍的樹林。" },
+    xb_ground: { name: "村中", desc: "廬州合肥的小村莊，雞犬相聞。" },
+    xb_path: { name: "村口小路", desc: "通往小包村的小路。" },
+    xb_bao: { name: "包家", desc: "包員外的家，院子裡曬著糧食。人說包家三公子生下來又黑又醜，差點被扔到山裡。" },
+    xb_school: { name: "村塾", desc: "村裡的私塾，先生說包家黑子是他教過最聰明的學生。" },
+  },
+});
+PLACES.push({
+  id: "jinlongsi", name: "金龍寺", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 100, maxDist: 180, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "TTTTTTT",
+    "TgABCgT",
+    "TgggggT",
+    "TTT:TTT",
+    "TTT:TTT",
+  ],
+  legend: { "T": { tile: "tree", room: "jls_fill" }, "g": { tile: "grass", room: "jls_ground" }, ":": { tile: "road", room: "jls_path" }, "A": { tile: "temple", room: "jls_hall" }, "B": { tile: "grass", room: "jls_back" }, "C": { tile: "hall", room: "jls_room" } },
+  rooms: {
+    jls_fill: { name: "寺外松林", desc: "寺外的松林。" },
+    jls_ground: { name: "寺前", desc: "寺前的空地。" },
+    jls_path: { name: "上山小路", desc: "通往金龍寺的小路。" },
+    jls_hall: { name: "金龍寺大殿", desc: "殿上香火冷清，寺裡的和尚看人的眼神不大對勁。" },
+    jls_back: { name: "寺後院", desc: "後院一間空屋的門從外面鎖著，牆頭有人翻過的痕跡。" },
+    jls_room: { name: "禪房", desc: "幾間禪房，床底下藏著不少來路不明的財物。" },
+  },
+});
+PLACES.push({
+  id: "dingyuan", name: "定遠縣", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 100, maxDist: 180, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "#######",
+    "#..AB.#",
+    "#.....#",
+    "###G###",
+    "ggg:ggg",
+  ],
+  legend: { "#": { tile: "citywall", room: "dy_wall" }, ".": { tile: "road", room: "dy_street" }, "G": { tile: "gate", room: "dy_gate" }, "g": { tile: "grass", room: "dy_out" }, ":": { tile: "road", room: "dy_road" }, "A": { tile: "hall", room: "dy_yamen" }, "B": { tile: "store", room: "dy_shop" } },
+  rooms: {
+    dy_wall: { name: "定遠縣城牆", desc: "城牆。" },
+    dy_street: { name: "定遠街上", desc: "小縣城的街道，百姓說起包縣令，都說是青天大老爺。" },
+    dy_gate: { name: "定遠縣城門", desc: "城門口人來人往。" },
+    dy_out: { name: "城外", desc: "城外的田野。" },
+    dy_road: { name: "往定遠縣的路", desc: "通往定遠縣的大路。" },
+    dy_yamen: { name: "定遠縣衙", desc: "縣衙大堂，包公做縣令時在這裡審過許多冤案。" },
+    dy_shop: { name: "縣前雜貨", desc: "縣衙前的小店。" },
+  },
+});
+PLACES.push({
+  id: "nanqinggong", name: "南清宮", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 100, maxDist: 180, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "#######",
+    "#..AB.#",
+    "#.....#",
+    "###G###",
+    "ggg:ggg",
+  ],
+  legend: { "#": { tile: "citywall", room: "nq_wall" }, ".": { tile: "road", room: "nq_street" }, "G": { tile: "gate", room: "nq_gate" }, "g": { tile: "grass", room: "nq_out" }, ":": { tile: "road", room: "nq_road" }, "A": { tile: "hall", room: "nq_hall" }, "B": { tile: "grass", room: "nq_garden" } },
+  rooms: {
+    nq_wall: { name: "南清宮城牆", desc: "城牆。" },
+    nq_street: { name: "南清宮前", desc: "東京城裡一片幽靜的街坊，南清宮就在這裡。" },
+    nq_gate: { name: "南清宮城門", desc: "城門口人來人往。" },
+    nq_out: { name: "城外", desc: "城外的田野。" },
+    nq_road: { name: "往南清宮的路", desc: "通往南清宮的大路。" },
+    nq_hall: { name: "八賢王府", desc: "八賢王的府第，仁宗小時候就在這裡長大。" },
+    nq_garden: { name: "王府花園", desc: "府裡的花園，假山後面有一間小屋。" },
+  },
+});
+PLACES.push({
+  id: "longhushan", name: "龍虎山", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 140, maxDist: 260, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^^^^^^",
+    "^ggABg^",
+    "^ggggg^",
+    "^^^:^^^",
+    "^^^:^^^",
+  ],
+  legend: { "^": { tile: "stone", room: "lh_fill" }, "g": { tile: "grass", room: "lh_ground" }, ":": { tile: "road", room: "lh_path" }, "A": { tile: "temple", room: "lh_shangqing" }, "B": { tile: "temple", room: "lh_fumo" } },
+  rooms: {
+    lh_fill: { name: "龍虎山", desc: "江西信州的名山，張天師的道場。" },
+    lh_ground: { name: "山門前", desc: "上清宮前的山坡。" },
+    lh_path: { name: "上山道", desc: "上龍虎山的山道。" },
+    lh_shangqing: { name: "上清宮", desc: "天師的道宮，道眾往來不絕。" },
+    lh_fumo: { name: "伏魔殿", desc: "殿門上貼著一重重封皮，殿中立著一塊石碣，背後鑿著『遇洪而開』四字。" },
+  },
+});
+PLACES.push({
+  id: "shijiacun", name: "史家村", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 140, maxDist: 260, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "TTTTTTT",
+    "TggABgT",
+    "TgggggT",
+    "TTT:TTT",
+    "TTT:TTT",
+  ],
+  legend: { "T": { tile: "tree", room: "sj_fill" }, "g": { tile: "grass", room: "sj_ground" }, ":": { tile: "road", room: "sj_path" }, "A": { tile: "hall", room: "sj_house" }, "B": { tile: "square", room: "sj_chang" } },
+  rooms: {
+    sj_fill: { name: "村外林子", desc: "村外的樹林。" },
+    sj_ground: { name: "史家村", desc: "華陰縣的史家村，三四百戶人家都姓史。" },
+    sj_path: { name: "村道", desc: "通往史家村的路。" },
+    sj_house: { name: "史家莊", desc: "史太公的莊院，莊上的人說少莊主史進身上刺著九條青龍。" },
+    sj_chang: { name: "打麥場", desc: "莊前的打麥場，史進常在這裡使棒。" },
+  },
+});
+PLACES.push({
+  id: "weizhou", name: "渭州", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 140, maxDist: 260, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "#######",
+    "#.ABC.#",
+    "#.....#",
+    "###G###",
+    "ggg:ggg",
+  ],
+  legend: { "#": { tile: "citywall", room: "wzh_wall" }, ".": { tile: "road", room: "wzh_street" }, "G": { tile: "gate", room: "wzh_gate" }, "g": { tile: "grass", room: "wzh_out" }, ":": { tile: "road", room: "wzh_road" }, "A": { tile: "store", room: "wzh_meat" }, "B": { tile: "inn", room: "wzh_inn" }, "C": { tile: "hall", room: "wzh_fu" } },
+  rooms: {
+    wzh_wall: { name: "渭州城牆", desc: "城牆。" },
+    wzh_street: { name: "渭州街上", desc: "西北的州城，人說鎮關西是個屠戶，又是個惡霸。" },
+    wzh_gate: { name: "渭州城門", desc: "城門口人來人往。" },
+    wzh_out: { name: "城外", desc: "城外的田野。" },
+    wzh_road: { name: "往渭州的路", desc: "通往渭州的大路。" },
+    wzh_meat: { name: "狀元橋肉鋪", desc: "鄭屠的肉鋪，案上的肉切得整整齊齊，地上卻有一攤洗不掉的血跡。" },
+    wzh_inn: { name: "潘家酒樓", desc: "魯提轄在這裡聽見金翠蓮父女哭訴。" },
+    wzh_fu: { name: "經略府", desc: "老種經略相公的府衙。" },
+  },
+});
+PLACES.push({
+  id: "wutaishan", name: "五台山", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 140, maxDist: 260, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^^^^^^",
+    "^ggABg^",
+    "^ggggg^",
+    "^^^:^^^",
+    "^^^:^^^",
+  ],
+  legend: { "^": { tile: "stone", room: "wt_fill" }, "g": { tile: "grass", room: "wt_ground" }, ":": { tile: "road", room: "wt_path" }, "A": { tile: "temple", room: "wt_temple" }, "B": { tile: "hut", room: "wt_ting" } },
+  rooms: {
+    wt_fill: { name: "五台山", desc: "代州的五台山，五座山峰圍成一圈。" },
+    wt_ground: { name: "山門前", desc: "寺前的空地。" },
+    wt_path: { name: "上山道", desc: "上五台山的路。" },
+    wt_temple: { name: "文殊院", desc: "智真長老的寺院，山門前一座亭子被人打壞了半邊，兩尊金剛也倒在地上。" },
+    wt_ting: { name: "半山亭", desc: "半山上的亭子，常有挑酒的漢子在這裡歇腳。" },
+  },
+});
+PLACES.push({
+  id: "yezhulin", name: "野豬林", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 140, maxDist: 260, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "TTTTTTT",
+    "TggAggT",
+    "TgggggT",
+    "TTT:TTT",
+    "TTT:TTT",
+  ],
+  legend: { "T": { tile: "tree", room: "yz_fill" }, "g": { tile: "grass", room: "yz_ground" }, ":": { tile: "road", room: "yz_path" }, "A": { tile: "grass", room: "yz_pine" } },
+  rooms: {
+    yz_fill: { name: "野豬林", desc: "好大一片林子，枝葉密得透不進光。" },
+    yz_ground: { name: "林中", desc: "林中陰森，有名的險惡去處。" },
+    yz_path: { name: "林中小路", desc: "穿過野豬林的路。" },
+    yz_pine: { name: "大松樹下", desc: "林中一棵大松樹，樹幹上有繩子磨過的痕跡。" },
+  },
+});
+PLACES.push({
+  id: "damingfu", name: "大名府", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 140, maxDist: 260, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "#######",
+    "#.ABCD#",
+    "#.....#",
+    "###G###",
+    "ggg:ggg",
+  ],
+  legend: { "#": { tile: "citywall", room: "dm_wall" }, ".": { tile: "road", room: "dm_street" }, "G": { tile: "gate", room: "dm_gate" }, "g": { tile: "grass", room: "dm_out" }, ":": { tile: "road", room: "dm_road" }, "A": { tile: "hall", room: "dm_liang" }, "B": { tile: "hall", room: "dm_lu" }, "C": { tile: "inn", room: "dm_cuiyun" }, "D": { tile: "square", room: "dm_jiaochang" } },
+  rooms: {
+    dm_wall: { name: "大名府城牆", desc: "城牆。" },
+    dm_street: { name: "大名府街上", desc: "河北的大名府，人稱北京，城池寬闊。" },
+    dm_gate: { name: "大名府城門", desc: "城門口人來人往。" },
+    dm_out: { name: "城外", desc: "城外的田野。" },
+    dm_road: { name: "往大名府的路", desc: "通往大名府的大路。" },
+    dm_liang: { name: "梁中書府", desc: "大名府留守梁中書的府第，年年要給岳父蔡太師送生辰綱。" },
+    dm_lu: { name: "盧員外家", desc: "河北三絕盧俊義的家，人稱玉麒麟。" },
+    dm_cuiyun: { name: "翠雲樓", desc: "城裡最高的酒樓，元宵節的花燈從這裡看得最清楚。" },
+    dm_jiaochang: { name: "東郭校場", desc: "楊志和索超在這裡比過武。" },
+  },
+});
+PLACES.push({
+  id: "dongxicun", name: "東溪村", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 140, maxDist: 260, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "TTTTTTT",
+    "TggAggT",
+    "TgggggT",
+    "TTT:TTT",
+    "TTT:TTT",
+  ],
+  legend: { "T": { tile: "tree", room: "dx_fill" }, "g": { tile: "grass", room: "dx_ground" }, ":": { tile: "road", room: "dx_path" }, "A": { tile: "hall", room: "dx_chao" } },
+  rooms: {
+    dx_fill: { name: "村邊林子", desc: "村邊的樹林。" },
+    dx_ground: { name: "東溪村", desc: "鄆城縣的東溪村。" },
+    dx_path: { name: "村道", desc: "通往東溪村的路。" },
+    dx_chao: { name: "晁家莊", desc: "保正晁蓋的莊院，晁蓋人稱托塔天王，莊上常有江湖好漢出入。" },
+  },
+});
+PLACES.push({
+  id: "yuncheng", name: "鄆城縣", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 140, maxDist: 260, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "#######",
+    "#..AB.#",
+    "#.....#",
+    "###G###",
+    "ggg:ggg",
+  ],
+  legend: { "#": { tile: "citywall", room: "ycx_wall" }, ".": { tile: "road", room: "ycx_street" }, "G": { tile: "gate", room: "ycx_gate" }, "g": { tile: "grass", room: "ycx_out" }, ":": { tile: "road", room: "ycx_road" }, "A": { tile: "hall", room: "ycx_yamen" }, "B": { tile: "hall", room: "ycx_wulong" } },
+  rooms: {
+    ycx_wall: { name: "鄆城縣城牆", desc: "城牆。" },
+    ycx_street: { name: "鄆城街上", desc: "山東的小縣城，離梁山泊不遠。" },
+    ycx_gate: { name: "鄆城縣城門", desc: "城門口人來人往。" },
+    ycx_out: { name: "城外", desc: "城外的田野。" },
+    ycx_road: { name: "往鄆城縣的路", desc: "通往鄆城縣的大路。" },
+    ycx_yamen: { name: "鄆城縣衙", desc: "縣衙，押司宋江在這裡辦公，人稱及時雨。" },
+    ycx_wulong: { name: "烏龍院", desc: "宋江為閻婆惜置下的小院，樓上一張床、一個招文袋。" },
+  },
+});
+PLACES.push({
+  id: "huangnigang", name: "黃泥岡", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 140, maxDist: 260, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^^^^^^",
+    "^ggAgg^",
+    "^ggggg^",
+    "^^^:^^^",
+    "^^^:^^^",
+  ],
+  legend: { "^": { tile: "stone", room: "hn_fill" }, "g": { tile: "sand", room: "hn_ground" }, ":": { tile: "road", room: "hn_path" }, "A": { tile: "grass", room: "hn_top" } },
+  rooms: {
+    hn_fill: { name: "黃泥岡", desc: "光禿禿的土岡，盛夏烈日底下熱得冒煙。" },
+    hn_ground: { name: "岡上", desc: "岡上熱得厲害。" },
+    hn_path: { name: "上岡的路", desc: "通往黃泥岡的路。" },
+    hn_top: { name: "岡上松林", desc: "岡上一片松林，林子裡停著七輛江州車，一個挑酒的漢子坐在樹蔭下。" },
+  },
+});
+PLACES.push({
+  id: "yanggu", name: "陽穀縣", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 140, maxDist: 260, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "#######",
+    "#.ABC.#",
+    "#.....#",
+    "###G###",
+    "ggg:ggg",
+  ],
+  legend: { "#": { tile: "citywall", room: "yg_wall" }, ".": { tile: "road", room: "yg_street" }, "G": { tile: "gate", room: "yg_gate" }, "g": { tile: "grass", room: "yg_out" }, ":": { tile: "road", room: "yg_road" }, "A": { tile: "hall", room: "yg_wuda" }, "B": { tile: "teahouse", room: "yg_wangpo" }, "C": { tile: "inn", room: "yg_shizi" } },
+  rooms: {
+    yg_wall: { name: "陽穀縣城牆", desc: "城牆。" },
+    yg_street: { name: "陽穀街上", desc: "陽穀縣城，人人說起打虎的武都頭。" },
+    yg_gate: { name: "陽穀縣城門", desc: "城門口人來人往。" },
+    yg_out: { name: "城外", desc: "城外的田野。" },
+    yg_road: { name: "往陽穀縣的路", desc: "通往陽穀縣的大路。" },
+    yg_wuda: { name: "紫石街武家", desc: "賣炊餅的武大郎的家，樓下擺著一張靈桌。" },
+    yg_wangpo: { name: "王婆茶坊", desc: "武家隔壁的茶坊，王婆什麼生意都做。" },
+    yg_shizi: { name: "獅子樓", desc: "城裡的酒樓，武松在樓上鬥殺了西門慶。" },
+  },
+});
+PLACES.push({
+  id: "shiziop", name: "十字坡", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 140, maxDist: 260, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "TTTTTTT",
+    "TggAggT",
+    "TgggggT",
+    "TTT:TTT",
+    "TTT:TTT",
+  ],
+  legend: { "T": { tile: "tree", room: "szp_fill" }, "g": { tile: "grass", room: "szp_ground" }, ":": { tile: "road", room: "szp_path" }, "A": { tile: "inn", room: "szp_inn" } },
+  rooms: {
+    szp_fill: { name: "坡上大樹", desc: "坡上幾棵大樹，樹下就是去孟州的大路。" },
+    szp_ground: { name: "十字坡", desc: "四條路在這裡交會。" },
+    szp_path: { name: "孟州道", desc: "去孟州的大路。" },
+    szp_inn: { name: "十字坡酒店", desc: "孫二娘開的酒店，賣的包子據說是人肉餡的，過往的客人都小心翼翼。" },
+  },
+});
+PLACES.push({
+  id: "mengzhou", name: "孟州", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 140, maxDist: 260, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "#######",
+    "#.ABC.#",
+    "#.....#",
+    "###G###",
+    "ggg:ggg",
+  ],
+  legend: { "#": { tile: "citywall", room: "mz_wall" }, ".": { tile: "road", room: "mz_street" }, "G": { tile: "gate", room: "mz_gate" }, "g": { tile: "grass", room: "mz_out" }, ":": { tile: "road", room: "mz_road" }, "A": { tile: "inn", room: "mz_kuaihuo" }, "B": { tile: "hall", room: "mz_yuanyang" }, "C": { tile: "hall", room: "mz_anping" } },
+  rooms: {
+    mz_wall: { name: "孟州城牆", desc: "城牆。" },
+    mz_street: { name: "孟州街上", desc: "孟州城。" },
+    mz_gate: { name: "孟州城門", desc: "城門口人來人往。" },
+    mz_out: { name: "城外", desc: "城外的田野。" },
+    mz_road: { name: "往孟州的路", desc: "通往孟州的大路。" },
+    mz_kuaihuo: { name: "快活林酒店", desc: "快活林的酒店，原是施恩的，被蔣門神霸佔了去。" },
+    mz_yuanyang: { name: "鴛鴦樓", desc: "張都監府後花園的樓，樓上粉牆寫著『殺人者，打虎武松也』。" },
+    mz_anping: { name: "安平寨", desc: "孟州牢城營。" },
+  },
+});
+PLACES.push({
+  id: "qingfengzhai", name: "清風寨", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 140, maxDist: 260, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^^^^^^",
+    "^ggAgg^",
+    "^ggggg^",
+    "^^^:^^^",
+    "^^^:^^^",
+  ],
+  legend: { "^": { tile: "stone", room: "qf_fill" }, "g": { tile: "grass", room: "qf_ground" }, ":": { tile: "road", room: "qf_path" }, "A": { tile: "hall", room: "qf_zhai" } },
+  rooms: {
+    qf_fill: { name: "清風山", desc: "青州的清風山。" },
+    qf_ground: { name: "寨前", desc: "寨前的空地，元宵節掛滿了花燈。" },
+    qf_path: { name: "山道", desc: "通往清風寨的路。" },
+    qf_zhai: { name: "清風寨", desc: "知寨花榮守著的寨子，正知寨劉高卻和他處處作對。" },
+  },
+});
+PLACES.push({
+  id: "jiangzhou", name: "江州", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 140, maxDist: 260, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "#######",
+    "#.ABC.#",
+    "#.....#",
+    "###G###",
+    "ggg:ggg",
+  ],
+  legend: { "#": { tile: "citywall", room: "jzh_wall" }, ".": { tile: "road", room: "jzh_street" }, "G": { tile: "gate", room: "jzh_gate" }, "g": { tile: "grass", room: "jzh_out" }, ":": { tile: "road", room: "jzh_road" }, "A": { tile: "inn", room: "jzh_xunyang" }, "B": { tile: "square", room: "jzh_fachang" }, "C": { tile: "hall", room: "jzh_ying" } },
+  rooms: {
+    jzh_wall: { name: "江州城牆", desc: "城牆。" },
+    jzh_street: { name: "江州街上", desc: "長江邊的州城，江上帆影點點。" },
+    jzh_gate: { name: "江州城門", desc: "城門口人來人往。" },
+    jzh_out: { name: "城外", desc: "城外的田野。" },
+    jzh_road: { name: "往江州的路", desc: "通往江州的大路。" },
+    jzh_xunyang: { name: "潯陽樓", desc: "江邊的酒樓，粉牆上題著一首反詩，落款鄆城宋江。" },
+    jzh_fachang: { name: "十字路口法場", desc: "城中十字路口的法場，梁山好漢在這裡劫過法場。" },
+    jzh_ying: { name: "牢城營", desc: "江州的牢城營，戴宗是這裡的節級。" },
+  },
+});
+PLACES.push({
+  id: "yiling", name: "沂嶺", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 140, maxDist: 260, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^^^^^^",
+    "^ggABg^",
+    "^ggggg^",
+    "^^^:^^^",
+    "^^^:^^^",
+  ],
+  legend: { "^": { tile: "stone", room: "yil_fill" }, "g": { tile: "grass", room: "yil_ground" }, ":": { tile: "road", room: "yil_path" }, "A": { tile: "cave", room: "yil_den" }, "B": { tile: "temple", room: "yil_temple" } },
+  rooms: {
+    yil_fill: { name: "沂嶺", desc: "沂州的沂嶺，山高林密。" },
+    yil_ground: { name: "嶺上", desc: "嶺上的草叢裡有大蟲踩過的痕跡。" },
+    yil_path: { name: "上嶺的路", desc: "上沂嶺的路。" },
+    yil_den: { name: "虎窩", desc: "嶺上一個石洞，洞口散著骨頭。" },
+    yil_temple: { name: "泗州大聖廟", desc: "嶺上的小廟。" },
+  },
+});
+PLACES.push({
+  id: "gaotangzhou", name: "高唐州", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 140, maxDist: 260, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "#######",
+    "#..AB.#",
+    "#.....#",
+    "###G###",
+    "ggg:ggg",
+  ],
+  legend: { "#": { tile: "citywall", room: "gt_wall" }, ".": { tile: "road", room: "gt_street" }, "G": { tile: "gate", room: "gt_gate" }, "g": { tile: "grass", room: "gt_out" }, ":": { tile: "road", room: "gt_road" }, "A": { tile: "hall", room: "gt_fu" }, "B": { tile: "hall", room: "gt_chai" } },
+  rooms: {
+    gt_wall: { name: "高唐州城牆", desc: "城牆。" },
+    gt_street: { name: "高唐州街上", desc: "高唐州城。" },
+    gt_gate: { name: "高唐州城門", desc: "城門口人來人往。" },
+    gt_out: { name: "城外", desc: "城外的田野。" },
+    gt_road: { name: "往高唐州的路", desc: "通往高唐州的大路。" },
+    gt_fu: { name: "高唐州府", desc: "知府高廉的府衙，他是高太尉的堂弟，會使妖法。" },
+    gt_chai: { name: "柴皇城宅", desc: "柴進叔叔的宅子，花園被殷天錫強佔了去。" },
+  },
+});
+PLACES.push({
+  id: "qingzhousan", name: "青州三山", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 140, maxDist: 260, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^^^^^^",
+    "^gABCg^",
+    "^ggggg^",
+    "^^^:^^^",
+    "^^^:^^^",
+  ],
+  legend: { "^": { tile: "stone", room: "qz_fill" }, "g": { tile: "grass", room: "qz_ground" }, ":": { tile: "road", room: "qz_path" }, "A": { tile: "temple", room: "qz_baozhu" }, "B": { tile: "hut", room: "qz_taohua" }, "C": { tile: "grass", room: "qz_baihu" } },
+  rooms: {
+    qz_fill: { name: "青州群山", desc: "青州境內的群山。" },
+    qz_ground: { name: "山下", desc: "三座山之間的谷地，往東便是青州城。" },
+    qz_path: { name: "山道", desc: "通往三山的路。" },
+    qz_baozhu: { name: "二龍山寶珠寺", desc: "二龍山上的寺，魯智深、楊志在這裡落草。" },
+    qz_taohua: { name: "桃花山", desc: "李忠、周通的山寨。" },
+    qz_baihu: { name: "白虎山", desc: "孔明、孔亮兄弟的山寨。" },
+  },
+});
+PLACES.push({
+  id: "zengtoushi", name: "曾頭市", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 140, maxDist: 260, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "TTTTTTT",
+    "TggABgT",
+    "TgggggT",
+    "TTT:TTT",
+    "TTT:TTT",
+  ],
+  legend: { "T": { tile: "tree", room: "zt_fill" }, "g": { tile: "grass", room: "zt_ground" }, ":": { tile: "road", room: "zt_path" }, "A": { tile: "hall", room: "zt_fu" }, "B": { tile: "temple", room: "zt_fahua" } },
+  rooms: {
+    zt_fill: { name: "市外林子", desc: "市外的樹林。" },
+    zt_ground: { name: "曾頭市", desc: "三千多人家的大鎮，曾家五虎霸著這一方。" },
+    zt_path: { name: "市道", desc: "通往曾頭市的路。" },
+    zt_fu: { name: "曾家府", desc: "曾長官和五個兒子的府第，人稱曾家五虎。" },
+    zt_fahua: { name: "法華寺", desc: "市外的一座寺，寺裡的和尚說能引路去劫曾家的寨。" },
+  },
+});
+PLACES.push({
+  id: "youzhou", name: "幽州", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 140, maxDist: 260, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^^^^^^",
+    "^ggABg^",
+    "^ggggg^",
+    "^^^:^^^",
+    "^^^:^^^",
+  ],
+  legend: { "^": { tile: "stone", room: "yzh_fill" }, "g": { tile: "grass", room: "yzh_ground" }, ":": { tile: "road", room: "yzh_path" }, "A": { tile: "hall", room: "yzh_camp" }, "B": { tile: "grass", room: "yzh_zhen" } },
+  rooms: {
+    yzh_fill: { name: "燕山", desc: "北邊的燕山。" },
+    yzh_ground: { name: "幽州郊外", desc: "宋遼交界的原野。" },
+    yzh_path: { name: "北上大路", desc: "向北的大路。" },
+    yzh_camp: { name: "遼兵大營", desc: "遼國的大營，旌旗都是番字。" },
+    yzh_zhen: { name: "太乙混天象陣", desc: "遼將兀顏光擺陣的平原。" },
+  },
+});
+PLACES.push({
+  id: "liaoerwa", name: "蓼兒洼", kind: "scene", since: 49,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 140, maxDist: 260, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "~~~~~~~",
+    "~ggAgg~",
+    "~ggggg~",
+    "~~~:~~~",
+    "~~~:~~~",
+  ],
+  legend: { "~": { tile: "water", room: "lew_fill" }, "g": { tile: "grass", room: "lew_ground" }, ":": { tile: "road", room: "lew_path" }, "A": { tile: "grass", room: "lew_tomb" } },
+  rooms: {
+    lew_fill: { name: "蓼兒洼", desc: "楚州城外的蓼兒洼，四面水港，中間一座小山，景色和梁山泊一般無二。" },
+    lew_ground: { name: "小山", desc: "水中間的小山，長滿了蓼草。" },
+    lew_path: { name: "湖邊小路", desc: "通往蓼兒洼的小路。" },
+    lew_tomb: { name: "宋江墓", desc: "小山上一座墳，旁邊是李逵的墳，再過去是吳用、花榮自縊的樹。" },
+  },
+});
+
+// ---------- world generation 50: 《三國演義》 places ----------
+PLACES.push({
+  id: "zhuojun", name: "涿郡", kind: "scene", since: 50,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 120, maxDist: 240, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "TTTTTTT",
+    "TgABCgT",
+    "TgggggT",
+    "TTT:TTT",
+    "TTT:TTT",
+  ],
+  legend: { "T": { tile: "tree", room: "zhj_fill" }, "g": { tile: "grass", room: "zhj_ground" }, ":": { tile: "road", room: "zhj_path" }, "A": { tile: "grass", room: "zhj_taoyuan" }, "B": { tile: "hall", room: "zhj_zhang" }, "C": { tile: "inn", room: "zhj_inn" } },
+  rooms: {
+    zhj_fill: { name: "桃林", desc: "一大片桃林，春天開得滿山粉紅。" },
+    zhj_ground: { name: "樓桑村", desc: "涿郡涿縣的樓桑村，村口一棵大桑樹，遠看像車蓋。" },
+    zhj_path: { name: "村道", desc: "通往樓桑村的路。" },
+    zhj_taoyuan: { name: "桃園", desc: "張飛莊後的桃園，桃花正開，園中擺著香案，劉備、關羽、張飛在這裡結為兄弟。" },
+    zhj_zhang: { name: "張飛莊", desc: "張飛的莊子，賣酒屠豬，頗有些莊田。" },
+    zhj_inn: { name: "村中酒店", desc: "劉備和張飛在這裡喝酒，一個推車的紅臉大漢走了進來。" },
+  },
+});
+PLACES.push({
+  id: "anxi", name: "安喜縣", kind: "scene", since: 50,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 120, maxDist: 240, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "#######",
+    "#..A..#",
+    "#.....#",
+    "###G###",
+    "ggg:ggg",
+  ],
+  legend: { "#": { tile: "citywall", room: "ax_wall" }, ".": { tile: "road", room: "ax_street" }, "G": { tile: "gate", room: "ax_gate" }, "g": { tile: "grass", room: "ax_out" }, ":": { tile: "road", room: "ax_road" }, "A": { tile: "hall", room: "ax_yi" } },
+  rooms: {
+    ax_wall: { name: "安喜縣城牆", desc: "城牆。" },
+    ax_street: { name: "安喜街上", desc: "劉備在這裡做過縣尉。" },
+    ax_gate: { name: "安喜縣城門", desc: "城門口人來人往。" },
+    ax_out: { name: "城外", desc: "城外的田野。" },
+    ax_road: { name: "往安喜縣的路", desc: "通往安喜縣的大路。" },
+    ax_yi: { name: "驛館", desc: "督郵住的驛館，館前一根拴馬樁，樹皮都被打掉了。" },
+  },
+});
+PLACES.push({
+  id: "luoyang", name: "洛陽", kind: "scene", since: 50,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 120, maxDist: 240, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "#######",
+    "#.ABC.#",
+    "#.....#",
+    "###G###",
+    "ggg:ggg",
+  ],
+  legend: { "#": { tile: "citywall", room: "ly_wall" }, ".": { tile: "road", room: "ly_street" }, "G": { tile: "gate", room: "ly_gate" }, "g": { tile: "grass", room: "ly_out" }, ":": { tile: "road", room: "ly_road" }, "A": { tile: "hall", room: "ly_jiade" }, "B": { tile: "grass", room: "ly_wenming" }, "C": { tile: "hall", room: "ly_jin" } },
+  rooms: {
+    ly_wall: { name: "洛陽城牆", desc: "城牆。" },
+    ly_street: { name: "洛陽街上", desc: "東漢的都城，宮闕連綿。後來被董卓一把火燒成了焦土。" },
+    ly_gate: { name: "洛陽城門", desc: "城門口人來人往。" },
+    ly_out: { name: "城外", desc: "城外的田野。" },
+    ly_road: { name: "往洛陽的路", desc: "通往洛陽的大路。" },
+    ly_jiade: { name: "嘉德殿", desc: "漢朝的宮殿，十常侍在這裡把持朝政。" },
+    ly_wenming: { name: "溫明園", desc: "董卓在這裡大宴百官，提出廢立天子。" },
+    ly_jin: { name: "晉宮", desc: "後來晉朝的宮殿，天下三分，終歸於晉。" },
+  },
+});
+PLACES.push({
+  id: "lvboshe", name: "呂伯奢莊", kind: "scene", since: 50,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 120, maxDist: 240, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "TTTTTTT",
+    "TggAggT",
+    "TgggggT",
+    "TTT:TTT",
+    "TTT:TTT",
+  ],
+  legend: { "T": { tile: "tree", room: "lbs_fill" }, "g": { tile: "grass", room: "lbs_ground" }, ":": { tile: "road", room: "lbs_path" }, "A": { tile: "hut", room: "lbs_house" } },
+  rooms: {
+    lbs_fill: { name: "林子", desc: "莊外的林子。" },
+    lbs_ground: { name: "莊前", desc: "成皋附近的村莊。" },
+    lbs_path: { name: "村道", desc: "通往呂家莊的路。" },
+    lbs_house: { name: "呂家莊", desc: "呂伯奢的家，後院傳來磨刀的聲音，其實是要殺豬待客。" },
+  },
+});
+PLACES.push({
+  id: "xuzhou", name: "徐州", kind: "scene", since: 50,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 120, maxDist: 240, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "#######",
+    "#.ABC.#",
+    "#.....#",
+    "###G###",
+    "ggg:ggg",
+  ],
+  legend: { "#": { tile: "citywall", room: "xzh_wall" }, ".": { tile: "road", room: "xzh_street" }, "G": { tile: "gate", room: "xzh_gate" }, "g": { tile: "grass", room: "xzh_out" }, ":": { tile: "road", room: "xzh_road" }, "A": { tile: "hall", room: "xzh_fu" }, "B": { tile: "square", room: "xzh_yuanmen" }, "C": { tile: "hall", room: "xzh_baimen" } },
+  rooms: {
+    xzh_wall: { name: "徐州城牆", desc: "城牆。" },
+    xzh_street: { name: "徐州街上", desc: "四戰之地的徐州。" },
+    xzh_gate: { name: "徐州城門", desc: "城門口人來人往。" },
+    xzh_out: { name: "屯土山", desc: "城外的小土山，關羽在這裡和張遼約了三件事。" },
+    xzh_road: { name: "往徐州的路", desc: "通往徐州的大路。" },
+    xzh_fu: { name: "徐州府", desc: "陶謙三讓徐州，劉備在這裡接了州牧的印。" },
+    xzh_yuanmen: { name: "小沛轅門", desc: "轅門外一百五十步插著一枝方天畫戟，呂布說他一箭射中戟上小枝，兩家就罷兵。" },
+    xzh_baimen: { name: "下邳白門樓", desc: "下邳城的城樓，呂布在這裡被縛，曹操一句話就定了他的生死。" },
+  },
+});
+PLACES.push({
+  id: "guandu", name: "官渡", kind: "scene", since: 50,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 120, maxDist: 240, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "~~~~~~~",
+    "~gABCg~",
+    "~ggggg~",
+    "~~~:~~~",
+    "~~~:~~~",
+  ],
+  legend: { "~": { tile: "water", room: "gd_fill" }, "g": { tile: "grass", room: "gd_ground" }, ":": { tile: "road", room: "gd_path" }, "A": { tile: "grass", room: "gd_baima" }, "B": { tile: "hall", room: "gd_cao" }, "C": { tile: "hut", room: "gd_wuchao" } },
+  rooms: {
+    gd_fill: { name: "黃河", desc: "黃河邊的官渡。" },
+    gd_ground: { name: "官渡原野", desc: "曹袁兩家在這裡對峙。" },
+    gd_path: { name: "渡口大路", desc: "通往官渡的路。" },
+    gd_baima: { name: "白馬坡", desc: "關羽在萬軍之中斬了顏良的地方。" },
+    gd_cao: { name: "曹營", desc: "曹操的大營，糧草快吃完了。" },
+    gd_wuchao: { name: "烏巢", desc: "袁紹屯糧的地方，曹操夜襲燒了這裡的糧草。" },
+  },
+});
+PLACES.push({
+  id: "gucheng", name: "古城", kind: "scene", since: 50,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 120, maxDist: 240, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "#######",
+    "#..A..#",
+    "#.....#",
+    "###G###",
+    "ggg:ggg",
+  ],
+  legend: { "#": { tile: "citywall", room: "gc_wall" }, ".": { tile: "road", room: "gc_street" }, "G": { tile: "gate", room: "gc_gate" }, "g": { tile: "grass", room: "gc_out" }, ":": { tile: "road", room: "gc_road" }, "A": { tile: "hall", room: "gc_ya" } },
+  rooms: {
+    gc_wall: { name: "古城城牆", desc: "城牆。" },
+    gc_street: { name: "古城街上", desc: "一座小城。" },
+    gc_gate: { name: "古城城門", desc: "城門口人來人往。" },
+    gc_out: { name: "城外", desc: "城外的田野。" },
+    gc_road: { name: "往古城的路", desc: "通往古城的大路。" },
+    gc_ya: { name: "古城縣衙", desc: "張飛佔了這座小城，關羽千里尋兄，在城下斬了蔡陽才得進城。" },
+  },
+});
+PLACES.push({
+  id: "chaisang", name: "柴桑", kind: "scene", since: 50,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 120, maxDist: 240, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "#######",
+    "#.ABC.#",
+    "#.....#",
+    "###G###",
+    "ggg:ggg",
+  ],
+  legend: { "#": { tile: "citywall", room: "cs_wall" }, ".": { tile: "road", room: "cs_street" }, "G": { tile: "gate", room: "cs_gate" }, "g": { tile: "grass", room: "cs_out" }, ":": { tile: "road", room: "cs_road" }, "A": { tile: "hall", room: "cs_fu" }, "B": { tile: "hall", room: "cs_dudu" }, "C": { tile: "grass", room: "cs_jiang" } },
+  rooms: {
+    cs_wall: { name: "柴桑城牆", desc: "城牆。" },
+    cs_street: { name: "柴桑街上", desc: "江東的重鎮。" },
+    cs_gate: { name: "柴桑城門", desc: "城門口人來人往。" },
+    cs_out: { name: "城外", desc: "城外的田野。" },
+    cs_road: { name: "往柴桑的路", desc: "通往柴桑的大路。" },
+    cs_fu: { name: "吳侯府", desc: "孫氏的府第，諸葛亮在這裡舌戰群儒。" },
+    cs_dudu: { name: "都督府", desc: "周瑜的都督府。" },
+    cs_jiang: { name: "江邊", desc: "孫策在這裡練兵，人稱小霸王。" },
+  },
+});
+PLACES.push({
+  id: "tanxi", name: "檀溪", kind: "scene", since: 50,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 120, maxDist: 240, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "~~~~~~~",
+    "~ggAgg~",
+    "~ggggg~",
+    "~~~:~~~",
+    "~~~:~~~",
+  ],
+  legend: { "~": { tile: "water", room: "tx_fill" }, "g": { tile: "grass", room: "tx_ground" }, ":": { tile: "road", room: "tx_path" }, "A": { tile: "sand", room: "tx_bank" } },
+  rooms: {
+    tx_fill: { name: "檀溪", desc: "數丈寬的溪水，水流湍急。" },
+    tx_ground: { name: "溪邊", desc: "溪邊的草地。" },
+    tx_path: { name: "襄陽西門外", desc: "從襄陽西門出來的路。" },
+    tx_bank: { name: "檀溪岸", desc: "劉備騎的盧馬一躍三丈，跳過了這條溪。" },
+  },
+});
+PLACES.push({
+  id: "huarongdao", name: "華容道", kind: "scene", since: 50,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 120, maxDist: 240, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "TTTTTTT",
+    "TggAggT",
+    "TgggggT",
+    "TTT:TTT",
+    "TTT:TTT",
+  ],
+  legend: { "T": { tile: "tree", room: "hr_fill" }, "g": { tile: "grass", room: "hr_ground" }, ":": { tile: "road", room: "hr_path" }, "A": { tile: "grass", room: "hr_narrow" } },
+  rooms: {
+    hr_fill: { name: "林子", desc: "道旁的樹林。" },
+    hr_ground: { name: "華容道", desc: "赤壁敗走的必經之路。" },
+    hr_path: { name: "大路", desc: "通往華容的大路。" },
+    hr_narrow: { name: "華容小路", desc: "一條泥濘的小路，關羽在這裡放走了曹操。" },
+  },
+});
+PLACES.push({
+  id: "lukou", name: "陸口", kind: "scene", since: 50,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 120, maxDist: 240, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "~~~~~~~",
+    "~ggAgg~",
+    "~ggggg~",
+    "~~~:~~~",
+    "~~~:~~~",
+  ],
+  legend: { "~": { tile: "water", room: "lk_fill" }, "g": { tile: "sand", room: "lk_ground" }, ":": { tile: "road", room: "lk_path" }, "A": { tile: "hall", room: "lk_ting" } },
+  rooms: {
+    lk_fill: { name: "長江", desc: "滔滔長江。" },
+    lk_ground: { name: "江岸", desc: "江邊的灘地。" },
+    lk_path: { name: "江邊路", desc: "通往陸口的路。" },
+    lk_ting: { name: "臨江亭", desc: "魯肅請關羽赴宴的亭子，關羽只帶一口刀、一隻小船就來了。" },
+  },
+});
+PLACES.push({
+  id: "luofengpo", name: "落鳳坡", kind: "scene", since: 50,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 120, maxDist: 240, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^^^^^^",
+    "^ggAgg^",
+    "^ggggg^",
+    "^^^:^^^",
+    "^^^:^^^",
+  ],
+  legend: { "^": { tile: "stone", room: "lf_fill" }, "g": { tile: "grass", room: "lf_ground" }, ":": { tile: "road", room: "lf_path" }, "A": { tile: "grass", room: "lf_slope" } },
+  rooms: {
+    lf_fill: { name: "山", desc: "兩旁山勢逼窄。" },
+    lf_ground: { name: "山谷", desc: "狹窄的山谷。" },
+    lf_path: { name: "入川小路", desc: "入川的小路。" },
+    lf_slope: { name: "落鳳坡", desc: "龐統騎著劉備的白馬經過這裡，坡名『落鳳』，他心裡一驚。" },
+  },
+});
+PLACES.push({
+  id: "bajun", name: "巴郡", kind: "scene", since: 50,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 120, maxDist: 240, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "#######",
+    "#..A..#",
+    "#.....#",
+    "###G###",
+    "ggg:ggg",
+  ],
+  legend: { "#": { tile: "citywall", room: "bjx_wall" }, ".": { tile: "road", room: "bjx_street" }, "G": { tile: "gate", room: "bjx_gate" }, "g": { tile: "grass", room: "bjx_out" }, ":": { tile: "road", room: "bjx_road" }, "A": { tile: "hall", room: "bj2_fu" } },
+  rooms: {
+    bjx_wall: { name: "巴郡城牆", desc: "城牆。" },
+    bjx_street: { name: "巴郡街上", desc: "蜀地的城。" },
+    bjx_gate: { name: "巴郡城門", desc: "城門口人來人往。" },
+    bjx_out: { name: "城外", desc: "城外的田野。" },
+    bjx_road: { name: "往巴郡的路", desc: "通往巴郡的大路。" },
+    bj2_fu: { name: "巴郡府", desc: "老將嚴顏守的城，張飛在這裡義釋嚴顏。" },
+  },
+});
+PLACES.push({
+  id: "dingjunshan", name: "定軍山", kind: "scene", since: 50,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 120, maxDist: 240, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^^^^^^",
+    "^ggABg^",
+    "^ggggg^",
+    "^^^:^^^",
+    "^^^:^^^",
+  ],
+  legend: { "^": { tile: "stone", room: "djs_fill" }, "g": { tile: "grass", room: "djs_ground" }, ":": { tile: "road", room: "djs_path" }, "A": { tile: "grass", room: "djs_top" }, "B": { tile: "hall", room: "djs_camp" } },
+  rooms: {
+    djs_fill: { name: "定軍山", desc: "漢中的定軍山。" },
+    djs_ground: { name: "山下", desc: "山下的平地。" },
+    djs_path: { name: "山道", desc: "上定軍山的路。" },
+    djs_top: { name: "山頂", desc: "黃忠在這裡斬了夏侯淵。" },
+    djs_camp: { name: "夏侯淵營", desc: "魏軍的營寨。" },
+  },
+});
+PLACES.push({
+  id: "fancheng", name: "樊城", kind: "scene", since: 50,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 120, maxDist: 240, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "#######",
+    "#..AB.#",
+    "#.....#",
+    "###G###",
+    "ggg:ggg",
+  ],
+  legend: { "#": { tile: "citywall", room: "fcc_wall" }, ".": { tile: "road", room: "fcc_street" }, "G": { tile: "gate", room: "fcc_gate" }, "g": { tile: "grass", room: "fcc_out" }, ":": { tile: "road", room: "fcc_road" }, "A": { tile: "hall", room: "fcc_tower" }, "B": { tile: "grass", room: "fcc_zeng" } },
+  rooms: {
+    fcc_wall: { name: "樊城城牆", desc: "城牆。" },
+    fcc_street: { name: "樊城街上", desc: "漢水邊的城。" },
+    fcc_gate: { name: "樊城城門", desc: "城門口人來人往。" },
+    fcc_out: { name: "城外", desc: "城外的田野。" },
+    fcc_road: { name: "往樊城的路", desc: "通往樊城的大路。" },
+    fcc_tower: { name: "樊城城樓", desc: "曹仁死守的城樓。" },
+    fcc_zeng: { name: "罾口川", desc: "于禁七軍屯在這低窪地方，關羽決了襄江的水，七軍盡沒。" },
+  },
+});
+PLACES.push({
+  id: "maicheng", name: "麥城", kind: "scene", since: 50,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 120, maxDist: 240, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "#######",
+    "#..A..#",
+    "#.....#",
+    "###G###",
+    "ggg:ggg",
+  ],
+  legend: { "#": { tile: "citywall", room: "mc_wall" }, ".": { tile: "road", room: "mc_street" }, "G": { tile: "gate", room: "mc_gate" }, "g": { tile: "grass", room: "mc_out" }, ":": { tile: "road", room: "mc_road" }, "A": { tile: "hall", room: "mc_ya" } },
+  rooms: {
+    mc_wall: { name: "麥城城牆", desc: "城牆。" },
+    mc_street: { name: "麥城街上", desc: "破敗的小城。" },
+    mc_gate: { name: "麥城城門", desc: "城門口人來人往。" },
+    mc_out: { name: "城外", desc: "城外的田野。" },
+    mc_road: { name: "往麥城的路", desc: "通往麥城的大路。" },
+    mc_ya: { name: "麥城城樓", desc: "關羽敗走到這座小城，城小兵少，四面都是吳兵。" },
+  },
+});
+PLACES.push({
+  id: "baidicheng", name: "白帝城", kind: "scene", since: 50,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 120, maxDist: 240, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "~~~~~~~",
+    "~ggAgg~",
+    "~ggggg~",
+    "~~~:~~~",
+    "~~~:~~~",
+  ],
+  legend: { "~": { tile: "water", room: "bdc_fill" }, "g": { tile: "grass", room: "bdc_ground" }, ":": { tile: "road", room: "bdc_path" }, "A": { tile: "hall", room: "bdc_yongan" } },
+  rooms: {
+    bdc_fill: { name: "長江", desc: "三峽口的江水。" },
+    bdc_ground: { name: "白帝城", desc: "江邊山上的小城。" },
+    bdc_path: { name: "上城石階", desc: "上白帝城的石階。" },
+    bdc_yongan: { name: "永安宮", desc: "劉備病重，在這裡託孤給諸葛亮。" },
+  },
+});
+PLACES.push({
+  id: "nanzhong", name: "南中", kind: "scene", since: 50,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 120, maxDist: 240, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "TTTTTTT",
+    "TggABgT",
+    "TgggggT",
+    "TTT:TTT",
+    "TTT:TTT",
+  ],
+  legend: { "T": { tile: "tree", room: "nz_fill" }, "g": { tile: "grass", room: "nz_ground" }, ":": { tile: "road", room: "nz_path" }, "A": { tile: "cave", room: "nz_cave" }, "B": { tile: "sand", room: "nz_lu" } },
+  rooms: {
+    nz_fill: { name: "密林", desc: "瘴氣瀰漫的密林。" },
+    nz_ground: { name: "林中空地", desc: "林中的空地。" },
+    nz_path: { name: "林中小路", desc: "南去的小路。" },
+    nz_cave: { name: "孟獲洞", desc: "南蠻王孟獲的洞府，七次被擒，七次被放。" },
+    nz_lu: { name: "瀘水", desc: "瀘水邊，五月渡瀘，深入不毛。" },
+  },
+});
+PLACES.push({
+  id: "jieting", name: "街亭", kind: "scene", since: 50,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 120, maxDist: 240, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^^^^^^",
+    "^ggABg^",
+    "^ggggg^",
+    "^^^:^^^",
+    "^^^:^^^",
+  ],
+  legend: { "^": { tile: "stone", room: "jt_fill" }, "g": { tile: "grass", room: "jt_ground" }, ":": { tile: "road", room: "jt_path" }, "A": { tile: "hall", room: "jt_camp" }, "B": { tile: "grass", room: "jt_water" } },
+  rooms: {
+    jt_fill: { name: "山", desc: "街亭四周的山。" },
+    jt_ground: { name: "街亭", desc: "隴西的咽喉要道。" },
+    jt_path: { name: "大路", desc: "通往街亭的大路。" },
+    jt_camp: { name: "山上營寨", desc: "馬謖不聽王平勸，把營紮在山上。" },
+    jt_water: { name: "山下水源", desc: "山下的水源，被魏軍一斷，山上便沒了水。" },
+  },
+});
+PLACES.push({
+  id: "wuzhangyuan", name: "五丈原", kind: "scene", since: 50,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 120, maxDist: 240, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "^^^^^^^",
+    "^ggAgg^",
+    "^ggggg^",
+    "^^^:^^^",
+    "^^^:^^^",
+  ],
+  legend: { "^": { tile: "stone", room: "wzy_fill" }, "g": { tile: "grass", room: "wzy_ground" }, ":": { tile: "road", room: "wzy_path" }, "A": { tile: "hall", room: "wzy_tent" } },
+  rooms: {
+    wzy_fill: { name: "山", desc: "原上的山。" },
+    wzy_ground: { name: "五丈原", desc: "秋風蕭瑟，蜀軍的營寨連綿。" },
+    wzy_path: { name: "原上大路", desc: "通往五丈原的路。" },
+    wzy_tent: { name: "中軍帳", desc: "諸葛亮在帳中點起七星燈祈禳，燈卻被魏延撞滅了。" },
+  },
+});
+
 // ---------- every world now moves up to the newest generation when loaded (Game.upgrade, owner 2026-12-21: 「我唔想留咁多舊
 // data」), so records that ended at an older generation are dropped here: the ones above serve only as the base the newer
 // copies are made from. Ids of the records kept never change (a place's scatter order follows the list). ----------

@@ -2440,7 +2440,21 @@ async function cycleLang(): Promise<void> {
   if (game?.players.get(ME)?.character) { showMain(); showRoom(true); updateStatus(); }
   if (ids.length < 2) out(tr("現在只有繁體中文。之後加入其他語言，就可以在這裡切換。"), "sys");
 }
-{ let lang = ""; try { lang = localStorage.getItem("blockverse.lang") ?? ""; } catch { /* ignore */ }
+/** A first visit's language from the browser's (owner 2026-12-21: 「新用家會可按地區預設 default language」): Chinese of any
+ *  region keeps the written Chinese; another language we have is used as it is; anything else gets English, the one the
+ *  most players share. Not saved, so a language added later is picked up; choosing one in ☰ 語言 is kept. */
+function browserLang(): string {
+  const wants = (navigator.languages?.length ? navigator.languages : [navigator.language ?? ""]).map((l) => l.toLowerCase());
+  const have = Object.keys(LOCALE_MODULES);
+  for (const w of wants) {
+    if (w.startsWith("zh")) return "";
+    const hit = have.find((id) => w === id || w.startsWith(id + "-"));
+    if (hit) return hit;
+  }
+  return have.includes("en") ? "en" : "";
+}
+{ let lang: string | null = null; try { lang = localStorage.getItem("blockverse.lang"); } catch { /* ignore */ }
+  if (lang === null) lang = browserLang();
   if (lang && lang !== locale()) await loadLocale(lang);
   setLocale(lang); }
 

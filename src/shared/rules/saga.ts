@@ -28,10 +28,16 @@ export function sagaStep(g: Game, p: Player): void {
   for (const [id, read] of Object.entries(m.sagas)) {
     const s = C.sagas.get(id);
     if (!s) continue;
-    const i = nextChapter(g, s, read);
-    if (i >= s.chapters.length || s.chapters[i].room !== room) continue;
-    m.sagas[id] = i + 1;
-    g.emit({ to: p.id, text: tr("〔話本〕《{0}》第 {1} 回「{2}」：你來到了故事發生的地方。", s.name, i + 1, s.chapters[i].title), saga: { id, ch: i } });
+    // several chapters may happen in one place: all that come next here are read together
+    const first = nextChapter(g, s, read);
+    let i = first;
+    while (i < s.chapters.length && s.chapters[i].room === room) i = nextChapter(g, s, i + 1);
+    if (i === first) continue;
+    m.sagas[id] = i;
+    const n = s.chapters.slice(first, i).filter((c) => c.room === room).length;
+    g.emit({ to: p.id, text: n > 1
+      ? tr("〔話本〕《{0}》第 {1} 回起的 {2} 回都在這裡發生：「{3}」……", s.name, first + 1, n, s.chapters[first].title)
+      : tr("〔話本〕《{0}》第 {1} 回「{2}」：你來到了故事發生的地方。", s.name, first + 1, s.chapters[first].title), saga: { id, ch: first } });
   }
 }
 

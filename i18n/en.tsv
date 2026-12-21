@@ -15,6 +15,7 @@
 \n激發中：\n{0}	\nEnabled:\n{0}
 \n現在要去：{0}（{1}），按「帶路」自己走過去。	\nNow head for: {0} ({1}); tap "Lead the way" to walk there.
 \n看起來{0}。	\nLooks {0}.
+\n說書先生在{0}，按「帶路」自己走過去。	\nThe storyteller is {0}; tap "Lead the way" to walk there.
 \n（從此再也辦不成：{0}）	\n(It can never be done now: {0})
 \n（要先拜師：apprentice {0}）	\n(Become a disciple first: apprentice {0})
 \n（這個江湖還有 {0} 段奇遇，藏在人們的話裡。）	\n(This jianghu holds {0} more chance encounters, hidden in what people say.)
@@ -800,10 +801,12 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ~龍椅|皇位|收買|人心	~dragon throne|the throne|buying|hearts
 ……不料御史參了你一本，說你貪贓枉法：革去官職，家產罰沒一半	...but a censor impeached you for corruption: stripped of your posts, with half your property fined
 ……你隱約覺得，自己身上還有些說不出的與眾不同。	...you have a vague feeling there's something about you that sets you apart, though you can't say what.
+‹ 上一回	‹ Previous
 ‹ 書目	‹ Books
 ‹ 話本	‹ Stories
 ‹ 返回	‹ Back
 ‹ 返回列表	‹ Back to the list
+‹ 開篇	‹ Opening
 ⌨ 打字	⌨ Type
 ⌨ 收起打字	⌨ Hide typing
 ══ 公開世界 ══	══ Public world ══
@@ -822,6 +825,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 　（加力 {0}）	  (force {0})
 。	.
 《{0}》	{0}
+《{0}》第 {1} 回	{0}, chapter {1}
 「{0}」({1}人)	"{0}" ({1} members)
 「{0}」已經有人用了，你在這裡叫「{1}」。\n	"{0}" is already taken; here you are "{1}".\n
 「{0}」已經有其他意思，或者不可以用。	"{0}" already means something else, or can't be used.
@@ -1055,11 +1059,14 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「黑妖狐智化是我的好兄弟，足智多謀，就是太喜歡捉弄人。」	"The Black Demon Fox Zhi Hua is my good brother, full of wit and plans, only too fond of playing tricks on people."
 【{0}】你：{1}	[{0}] You: {1}
 【指引】下一步：「{0}」\n去{1}找{2}（{3}），按「帶路」自己走過去，到了按{2}→「接任務」。	[Guide] Next: "{0}"\nGo to {1} and find {2} ({3}); tap "Lead the way" to walk there, and when you arrive tap {2} → "Take errand".
+【指引】你在追讀的書：下一站是{0}（{1}），按「帶路」自己走過去；也可以按「任務」→「話本」看全部。	[Guide] In the book you are following, the next stop is {0} ({1}); tap "Lead the way" to walk there, or Quests → Stories to see them all.
 【指引】你手上的任務是「{0}」：{1}\n做完就回{2}找{3}交差（按{3}→「交差」）。	[Guide] Your errand is "{0}": {1}\nWhen it's done, go back to {2} and report to {3} (tap {3} → "Report").
+【指引】基本的生存本事你都會了。江湖上的大故事，水滸、三國、西遊、封神、三俠五義，都從青石鎮的說書先生說起：去清風茶館找他，選一部書開始追讀（話本），他會告訴你故事從哪裡開始，一回一回走下去就是。不想聽故事也沒關係，拜師學武、學手藝、接任務，隨你。	[Guide] You know the basics of getting by now. The great stories of the rivers and lakes (Water Margin, Three Kingdoms, Journey to the West, Investiture of the Gods, Seven Heroes and Five Gallants) all begin with the storyteller of Qingshi Town: find him at the Clear Breeze Teahouse, pick a book to follow (Stories), and he will tell you where it starts; then walk on chapter by chapter. If stories are not for you, that is fine too: find a master, learn a craft, take on errands, as you please.
 【指引】基本的生存本事你都會了：吃東西補氣、受傷敷藥、挖材料、存錢、去哪裡醒來。\n接下來隨你：拜師學武，學手藝，接各人的任務，或者沿官道去茉花村、陷空島看看。手上沒兵器的話，不妨問問張鐵匠有沒有差事；想多賺些銀子，鎮上的零碎活兒不夠，就得出門闖蕩，店小二聽過路客人說過不少。	[Guide] You know the basics of survival now: eating to restore Vitality, salve for wounds, digging materials, saving money, where you wake up.\nWhat next is up to you: find a master and learn martial arts, learn a craft, take people's errands, or follow the high road to Jasmine Village and Hollow Island. If you have no weapon, ask Zhang the blacksmith whether he has any jobs; if you want more silver, the odd jobs in town won't be enough, and you'll have to go out and try your luck; the waiter has heard plenty from passing travellers.
 【江湖】{0}開山立派，創立了「{1}」！	[Jianghu] {0} has founded a new school: "{1}"!
 【第 {0} 號】{1}　（{2}，{3}）\n{4}	[No. {0}] {1}  ({2}, {3})\n{4}
 〔話本〕《{0}》第 {1} 回「{2}」：你來到了故事發生的地方。	[Story] "{0}", chapter {1}, "{2}": you have come to where it happened.
+〔話本〕《{0}》第 {1} 回起的 {2} 回都在這裡發生：「{3}」……	[Story] "{0}": {2} chapters from chapter {1} happened here: "{3}"…
 一	1
 一丈青	the Ten-Foot Green Snake
 一位七十多歲的白髮老翁，坐在溪邊青石上垂釣，神色悠閒。他的釣鉤是直的，離水三尺，鉤上沒有魚餌。	A white-haired old man over seventy, fishing from a green rock by the stream, perfectly at ease. His hook is straight, three feet above the water, with no bait on it.
@@ -1284,6 +1291,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 一座高樓，四壁團團嵌著百萬面鏡子，大的有一丈，小的只有銅錢大，每一面都在發光。	A tall tower whose walls all round are set with a million mirrors, some ten feet across, some as small as a coin, every one shining.
 一戶殷實人家的臥房，床上躺著一個病得奄奄一息的人，桌上點著一盞燈，燈盞裡點著兩莖燈草。	The bedroom of a well-off household; on the bed lies a man so ill he is near his last breath, and on the table burns a lamp with two wicks in its dish.
 一扇柴門，門前站著一個童子。	A wicker gate with a boy standing before it.
+一打祝家莊	The First Attack on the Zhu Manor
 一排排低矮的號舍，每間只容一人，裡面兩塊號板，白天當桌，夜裡當床。號板上滿是前人的墨跡和指甲刻痕。	Row upon row of low examination cells, each big enough for one person, with two boards inside: a desk by day and a bed by night. The boards are covered in the ink stains and fingernail scratches of those who came before.
 一擊不中	One Strike Only
 一朵雲從天上落下，{0}跳了下來。	A cloud drops from the sky, and {0} jumps down.
@@ -1332,6 +1340,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 一片空地上晾滿魚網，幾個村童在網下鑽來鑽去。北邊通往渡口，南邊就是丁家莊。	Fishing nets hang drying all over a stretch of open ground, and a few village children dart about beneath them. North leads to the ferry landing; south is the Ding estate.
 一片開闊的草地，風吹過時草浪一層層地推開。	A wide stretch of grass. When the wind blows, the grass rolls away in waves.
 一片青色的原野，靜得聽不到一點聲音，像在夢裡一樣。	A green plain, so still not a sound can be heard, as if in a dream.
+一百單八將出征，回京的已不到三分之一。宋江做了楚州安撫使，奸臣卻在御酒裡下了慢藥。宋江知道自己活不長了，怕李逵日後造反壞了梁山忠義之名，把他叫來同飲毒酒。兩人死後葬在楚州蓼兒洼，吳用、花榮也在墳前自縊相隨。後來皇帝夢見宋江訴冤，下旨在梁山泊為他們立廟。這部書，到這裡就說完了。	Of the hundred and eight who marched out, fewer than a third came home. Song Jiang was made Pacification Commissioner of Chuzhou, but the wicked ministers sent him imperial wine laced with a slow poison. Knowing he would not live long, and fearing Li Kui would rebel and stain the name of Liangshan, he called him to share the poisoned wine. They were buried at Liao'er Hollow in Chuzhou, and Wu Yong and Hua Rong hanged themselves at their graves to follow them. Later the emperor dreamed of Song Jiang telling of his wrong, and had a temple built for them at the Liangshan marsh. Here the book ends.
 一級級白玉石階，直上雲霄。兩旁仙鶴飛舞，祥雲繚繞。	Step upon step of white jade stair climbs into the clouds, immortal cranes dancing on either side, auspicious clouds swirling.
 一縷青煙	a wisp of blue smoke
 一群猴子在林間嬉戲，有的跳樹攀枝，有的採花覓果，有的拋彈子耍子。	A troop of monkeys plays among the trees, some leaping and climbing branches, some picking flowers and hunting fruit, some tossing pebbles for fun.
@@ -1424,6 +1433,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 七寶刀法	Seven Treasures Blade
 七寶連環	Seven Treasures Chain
 七星壇	Seven Stars Altar
+七星聚義	Seven Stars Gather
 七月七	seventh day of the seventh month
 七進七出	Seven Times In, Seven Times Out
 丈八蛇矛	eighteen-foot snake spear
@@ -1437,6 +1447,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 三寶|古今盆|遊仙枕	three treasures|ancient basin|immortal-roaming pillow
 三寶|通天窟|費七|腰牌	three treasures|Heaven-Reaching Grotto|Fei Qi|waist token
 三寶|開封府	three treasures|Kaifeng
+三山聚義打青州	Three Mountains Join to Take Qingzhou
 三打白骨精	Three Blows on the White Bone Demon
 三打祝家莊	Three Attacks on the Zhu Family Manor
 三指之謎	The Riddle of Three Fingers
@@ -1471,6 +1482,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 上游河灘	Upstream Shoal
 上白虎嶺的山道，曲曲折折。	The path up White Tiger Ridge, twisting and turning.
 上雲臺峰的山道，彩雲遙覆，驚鶴飛翔。	The path up Yuntai Peak, coloured clouds overhead, startled cranes in flight.
+下一回 ›	Next ›
 下一回在{0}（{1}）	The next chapter is at {0} ({1})
 下一步	Next
 下品靈石	low-grade spirit stone
@@ -1528,6 +1540,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 九灣河口	Mouth of the Nine Bends River
 九灣河岸	Bank of the Nine Bends
 九灣河流入東海的地方，水清見底。據說那年有個孩子在這裡洗澡，用一條紅綾在水裡一攪，攪得龍宮都搖動了。	Where the Nine Bends River flows into the Eastern Sea, the water is clear to the bottom. They say a child once bathed here and stirred the water with a red silk sash until the Dragon Palace shook.
+九紋龍史進	Nine-Dragon Shi Jin
 九齒釘鈀	nine-toothed rake
 九齒釘鈀法	Nine-Toothed Rake Method
 也姓張	named Zhang too
@@ -1538,11 +1551,13 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 亂山合沓，空翠爽肌，寂無人行，只有鳥道。	Tangled hills fold one on another, the empty green fresh on your skin; it's silent, no one walks here, there are only bird tracks.
 亂樹林	Tangled Woods
 亂樹林中	In the Tangled Woods
+事情敗露，官府派人到鄆城縣捉拿晁蓋。縣衙押司宋江，人稱及時雨，平生仗義疏財，與晁蓋交好。他穩住來人，騎馬飛報晁蓋。都頭朱仝、雷橫也有心放人，晁蓋等人燒了莊院，連夜投奔梁山泊。	The plot came out, and officers were sent to Yuncheng county to arrest Chao Gai. Song Jiang, the county clerk called Timely Rain, known for his generosity to all, was Chao Gai's friend. He kept the officers waiting and galloped off to warn him; the constables Zhu Tong and Lei Heng meant to let him go too. Chao Gai's band burned the manor and fled by night to the Liangshan marsh.
 二	2
 二仙山	Erxian Mountain
 二仙山下	Foot of Erxian Mountain
 二仙山求師	Seeking the Master on Erxian Mountain
 二堂	Second Hall
+二打祝家莊	The Second Attack
 二更時分，一陣狂風颳進來，一個長嘴大耳的怪物摸到床邊：「姐姐，你怎麼今日不理我？」你掀開蓋頭，現出本相，大喝一聲！那怪吃了一驚，化作一陣狂風，往福陵山去了。	At the second watch a gust of wild wind blows in, and a long-snouted, big-eared creature gropes to the bed: "Sister, why won't you speak to me today?" You throw off the veil, show your true face and give a great shout! The creature starts in fright, turns into a gust of wind and makes off towards Fuling Mountain.
 二流	Second-rate
 二調芭蕉扇	Second Try for the Plantain Fan
@@ -1584,6 +1599,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 人才|效力|投靠	talent|serve|join you
 人皮	human skin
 人類	Human
+仁宗年間瘟疫大行，洪太尉奉旨上山請天師祈禳。他在伏魔殿前不聽道眾勸阻，硬是揭開封皮、掘開石碣，一道黑氣沖天而起，化作百十道金光散往四方。原來殿下鎮著的，正是三十六天罡、七十二地煞，一百單八個魔君。	In Renzong's reign a plague swept the land, and Marshal Hong was sent up the mountain to ask the Celestial Master to pray it away. Before the Hall for Subduing Demons he ignored the Taoists' pleas, tore off the seals and dug up the stone tablet. A black vapour shot into the sky and broke into a hundred golden lights flying off in every direction: beneath the hall had been held the thirty-six stars of heaven and seventy-two stars of earth, one hundred and eight demon lords.
 仁心	Kind heart
 今天 {0}	Today {0}
 仔細看看：	Look closer:
@@ -2010,6 +2026,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 倉官把算盤打得劈啪響。	The granary officer clatters away on his abacus.
 倉官翻開賬簿：「要糧草？一擔六十文。」	The granary officer opens his ledger: "Provisions? Sixty coins a load."
 倉官道：「一擔糧草，夠兩百五十個兵丁吃一頓。打仗的時候斷了糧，可是要譁變的。」	The granary officer says: "One load of provisions feeds two hundred and fifty soldiers one meal. Run out of food in battle, and they'll mutiny."
+倒拔垂楊柳	Uprooting the Weeping Willow
 借	borrow
 借扇	borrow the fan
 借東風	Borrowing the East Wind
@@ -2074,6 +2091,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 兩位客人來了，與師父共酌。天色已暗，師父剪紙如鏡，黏在牆上，俄頃月明輝室，光鑑毫芒。客人拿一壺酒分給眾弟子，大家輪流倒，一壺酒竟然倒之不盡。又有客人把一根筷子擲向月中，只見一個美人從月光裡走出來，翩翩起舞……一會兒，三人移席進了月宮，月光漸暗，眾人點燭，只見師父獨坐，桌上的肴核還在，牆上的月亮，不過是一張圓紙。	Two guests come and drink with the master. It grows dark; the master cuts paper into a mirror and sticks it on the wall, and in a moment a bright moon lights the room, clear enough to show a hair. A guest gives a pot of wine to the disciples, and they pour in turn, yet the pot never runs dry. Another guest throws a chopstick into the moon, and a beauty steps out of the moonlight and dances lightly... After a while the three move their seats into the Moon Palace; the moonlight dims, the disciples light candles, and there is the master sitting alone, the leftovers still on the table, and the moon on the wall only a round of paper.
 兩扇朱漆大門，門口蹲著一對石獅子，門楣上掛著「霸王莊」的金字匾。幾個家丁抱著手站在那裡，眼睛直往路人身上打量。附近的百姓遠遠就繞路走。	Two vermilion gates, a pair of stone lions crouching before them, a gilded board reading "Bawang Manor" over the lintel. A few servants stand with arms folded, eyeing every passer-by. The local folk give it a wide berth.
 兩莖燈草	Two Lamp Wicks
+兩贏童貫	Twice Defeating Tong Guan
 兩軍廝殺：你折了 {0} 人，殺傷敵軍 {1} 人。（你 {2} 人，士氣 {3}；{4}約 {5} 人）	The armies clash: you lose {0} men and cut down {1} of the enemy. (You: {2} men, morale {3}; {4}: about {5})
 兩邊山壁夾著一條窄窄的溝口，好像一頭臥著的老虎張開了口。石壁上刻著「臥虎溝」三個大字，筆力雄渾。	A narrow gully mouth between two cliffs, like a crouching tiger with its jaws open. "Wohu Gully" is carved in great, vigorous characters on the rock face.
 兩邊都是民居的外牆，小巷窄窄的，晾衣竹竿在頭頂伸來伸去。	The outer walls of houses on both sides; the lane is narrow, and washing poles stick out back and forth overhead.
@@ -2084,6 +2102,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 八仙|過海|蓬萊	Eight Immortals|crossing the sea|Penglai
 八仙過海	The Eight Immortals Cross the Sea
 八仙開篇	The Eight Immortals Begins
+八十萬禁軍教頭林沖的娘子被高太尉的義子高衙內看上。高俅設下圈套，叫人賣一口寶刀給林沖，又傳令要看刀，把他引進了軍機重地白虎節堂。林沖被拿下，說他帶刀行刺，脊杖二十，刺配滄州。臨走前，林沖寫了休書，怕耽誤了娘子。	Lin Chong, drill master of eight hundred thousand imperial guards, had a wife whom Gao Qiu's adopted son coveted. Gao Qiu set a trap: a fine sabre was sold to Lin Chong, then an order came to bring it for inspection, and he was led into the White Tiger Hall, where no armed man may go. He was seized for attempted murder, beaten twenty strokes and branded for exile to Cangzhou. Before leaving he wrote his wife a divorce so as not to ruin her life.
 八十萬禁軍教頭林沖被高俅陷害，刺配滄州，草料場又被人放火。他雪夜殺了仇人，無處可去，來到梁山泊邊朱貴的酒店。朱貴向蘆葦裡射出一枝響箭，一條小船從水泊深處搖了出來，接他上山。	Lin Chong, drill master of eight hundred thousand imperial guards, was framed by Gao Qiu, branded and exiled to Cangzhou, and even the fodder yard he kept was set on fire. On a snowy night he killed his enemies and, with nowhere left to go, came to Zhu Gui's tavern on the shore of the Liangshan marsh. Zhu Gui shot a whistling arrow into the reeds, and a small boat rowed out from deep in the marsh to take him up the mountain.
 八卦臺	Bagua Terrace
 八百里水泊	Eight-Hundred-Li Marsh
@@ -2101,6 +2120,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 公孫勝|公孫先生	Gongsun Sheng|Master Gongsun
 公孫勝寫了一封書信交給你：「你帶著這封信去二仙山紫虛觀見家師。家師見了信，自然會見你。」	Gongsun Sheng writes a letter and gives it to you: "Take this letter to my master at the Purple Void Temple on Erxian Mountain. When he has read it, he will surely see you."
 公孫勝的書信	Gongsun Sheng's letter
+公孫勝破高廉	Gongsun Sheng Breaks Gao Lian
 公孫勝神色恭敬：「家師羅真人在薊州二仙山紫虛觀修行，道法高深，凡人難得一見。」	Gongsun Sheng's manner turns reverent: "My master Perfected Luo cultivates at the Purple Void Temple on Erxian Mountain in Jizhou. His Way is profound, and ordinary people rarely get to see him."
 公孫勝稽首：「無量天尊。」	Gongsun Sheng bows with joined hands: "Boundless Heavenly Lord."
 公孫勝閉目打坐，周身隱隱有雲氣繚繞。	Gongsun Sheng sits in meditation with closed eyes, a faint cloud-mist drifting round him.
@@ -2169,6 +2189,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 刪除	Delete
 刪除了快捷指令「{0}」。	Deleted shortcut "{0}".
 到{0}找說書先生，就能開始追讀（{1}）。	Find the storyteller at {0} to start following it ({1}).
+到了孟州牢城，管營之子施恩待武松極好，原來他在快活林開的酒店被惡霸蔣門神強佔了。武松要求一路上每過一家酒店就喝三碗，一共喝了三十多碗，到了快活林，用玉環步、鴛鴦腳，三拳兩腳把蔣門神打倒在地，替施恩奪回了酒店。	In the Mengzhou prison camp the warden's son Shi En treated Wu Song handsomely: his tavern at Happy Grove had been seized by the bully Jiang the Door God. Wu Song asked to drink three bowls at every tavern on the way, downed more than thirty, and at Happy Grove felled Jiang with his jade-ring steps and mandarin-duck kicks, winning back Shi En's tavern.
 到了宛市，你把揹著的鬼往地上一放，緊緊抓住。鬼大叫一聲，咋咋索下，變成一頭羊。你怕牠再變，往牠身上啐了一口唾沫，牽到市上賣了一千五百錢。	At Wan market you set the ghost down from your back and hold it tight. The ghost shrieks, cries out, and turns into a sheep. Afraid it will change again, you spit on it, lead it to the market and sell it for one thousand five hundred cash.
 到了宛市，用鬼最怕的東西對付牠	At Wan market, deal with it using the thing ghosts fear most
 到了金丹，修士就不再過問凡間的事：功名、官司、兵戈，都不會再找上你。	Once at Golden Core, a cultivator no longer concerns himself with mortal affairs: rank, lawsuits and war will no longer come looking for you.
@@ -2220,6 +2241,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 加力 jiali <數>：每招用多少內力加強傷害，打中還會削減對方的神（內功深的人削得少）	jiali <number>: how much Inner Force each blow adds to its damage; a hit also wears down the target's Spirit (less for deep inner power)
 加力 {0}	Force {0}
 加力 {0}…	Force {0}…
+劫法場	Raiding the Execution Ground
 劫皇槓	Robbing the Imperial Tribute
 劫鏢	Robbing the Escort
 劫鏢|發財|買賣	rob the escort|get rich|business
@@ -2261,6 +2283,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 化神大圓滿	Spirit Transformation, perfected
 化神後期	Spirit Transformation, late
 北	north
+北京鬥武	Contest of Arms in the Northern Capital
 北俠	Northern Hero
 北俠|歐陽春|紫髯伯	Northern Hero|Ouyang Chun|Purple-Bearded Elder
 北俠心法	Northern Hero Method
@@ -2280,6 +2303,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 十八路諸侯討伐董卓，被華雄擋在汜水關前，連斬數將。劉備身邊一位紅臉長鬚的馬弓手關羽請戰。曹操斟了一杯熱酒給他，他說『酒且斟下，某去便來』，提刀出帳。不一會兒提著華雄的頭回來，那杯酒還是溫的。	The eighteen lords marching on Dong Zhuo were held at Sishui Pass by Hua Xiong, who cut down general after general. A red-faced, long-bearded archer in Liu Bei's train, Guan Yu, asked to fight. Cao Cao poured him a cup of hot wine; he said, 'Leave it poured, I'll be right back,' and went out with his blade. Soon he returned with Hua Xiong's head, and the wine was still warm.
 十娘|千兩|說合	Shiniang|a thousand taels|broker
 十娘|回家|父親	Shiniang|going home|father
+十字坡	Crossroads Slope
 十試	The Ten Trials
 十試|度化|成仙|修道	ten trials|deliverance|becoming immortal|cultivation
 千兩	a thousand taels
@@ -2340,6 +2364,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 取新野	Taking Xinye
 取經	scriptures
 取經|唐僧|菩薩	scriptures|the Tang monk|Bodhisattva
+受了招安，朝中奸臣仍處處提防。這時遼國入侵，朝廷便派宋江、盧俊義帶兵北征。梁山兵馬連破數城，大破遼國的混天陣，遼主只好求和。宋江等人凱旋回京，卻只得了些空頭官職。	Even after the amnesty the treacherous ministers watched them warily. When the Liao invaded, the court sent Song Jiang and Lu Junyi north. The Liangshan army took city after city and broke the Liao's Chaos-of-Heaven formation, and the Liao ruler sued for peace. Song Jiang and the others returned in triumph, but were rewarded only with empty titles.
+受招安	Accepting the Amnesty
 受賄|銀子|打點|紅包	bribes|silver|grease|red envelope
 口訣|扇子|芭蕉扇	the words|fan|plantain fan
 古劍	ancient sword
@@ -2353,6 +2379,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 只有幫主才能邀請人入幫。	Only the leader can invite people into the clan.
 叮！叮！叮！張鐵匠一鎚一鎚地打著一把刀胚。	Clang! Clang! Clang! Zhang the blacksmith hammers away at a blade blank.
 可以找{0}學（learn {1} {2}），學了再多做。	You can learn it from {0} (learn {1} {2}), then make more.
+史進在渭州遇上提轄魯達。兩人在酒樓聽見金老父女哭訴，被綽號『鎮關西』的屠戶鄭屠強佔欺凌。魯達先送走金家父女，再到鄭屠肉鋪，叫他切了十斤精肉臊子、十斤肥肉臊子、十斤寸金軟骨，然後三拳打在他鼻上、眼上、太陽穴上，竟把他打死了。魯達只好逃亡。	In Weizhou Shi Jin met the officer Lu Da. In a wine house they heard old Jin and his daughter weep over the butcher Zheng, called Lord of the West, who had wronged them. Lu Da first sent the Jins safely away, then went to Zheng's stall and made him mince ten catties of lean, ten of fat and ten of gristle, and then struck him three times, on the nose, the eye and the temple, and killed him. Lu Da had to flee.
 右手	right hand
 右肩	right shoulder
 右腿	right leg
@@ -2408,6 +2435,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 吳八公子眼睛一亮：「你倒是個識趣的。王九媽那老貨幾次推三阻四，說美娘不在家。你今晚替我到她家走一趟，把美娘『請』出來，跟她說一聲：吳八公子有請！事成之後，銀子少不了你的。」	Young Master Wu the Eighth's eyes light up: "You know what's what. That old hag Wang Jiuma keeps putting me off, saying Meiniang's not in. Go to her house for me tonight and 'invite' Meiniang out; tell her: Young Master Wu the Eighth requests her company! When it's done, there'll be silver in it for you."
 吳楚一帶的游俠之士，嗜酒使氣，不拘細行。他家宅南有一株大古槐，他常和豪客在樹下痛飲。如今他眼神恍惚，像剛從一場大夢裡醒來。	A knight-errant of the Wu and Chu country, fond of wine and hot of temper, careless of small proprieties. South of his house stands a great old locust tree, under which he often drinks deep with his bold friends. Now his gaze is dazed, as if he had just woken from a great dream.
 吳用	Wu Yong
+吳用想起公孫勝，派戴宗和李逵到薊州二仙山去請。公孫勝的師父羅真人不肯放人。李逵性急，半夜提著板斧闖進松鶴軒，一斧劈下，只見一道光，羅真人好端端地坐在那裡。羅真人反把他作弄了一番，叫他在雲裡飛了一遭，摔進薊州府的大牢。	Wu Yong thought of Gongsun Sheng and sent Dai Zong and Li Kui to Erxian Mountain in Jizhou to fetch him. His master, Master Luo, would not let him go. Hot-headed Li Kui burst into the Pine and Crane Pavilion at midnight and brought his axe down, but there was only a flash of light and the master sat there unharmed. Master Luo played a trick on him in return, sent him flying through the clouds and dropped him into the Jizhou prison.
 吳用搖著羽扇似的手：「這位兄弟，請坐。」	Wu Yong gestures as though waving a feather fan: "Brother, please sit."
 吳用盯著桌上的地圖，手指在水泊的港汊間比畫。	Wu Yong studies the map on the table, tracing the creeks and inlets of the marsh with his finger.
 吳用笑道：「那年梁中書送十萬貫生辰綱上東京，楊志押著，天熱路遠。我們扮成販棗子的客人，在黃泥岡上賣酒，酒裡下了蒙汗藥……七個人推著七輛車就把十萬貫推走了。這叫『智取』。」	Wu Yong smiles: "That year Liang Zhongshu sent a hundred thousand strings' worth of birthday gifts to the capital, escorted by Yang Zhi, on a long road in the heat. We dressed as date merchants and sold wine on Yellow Mud Ridge, with a drug in the wine... and seven of us pushed seven carts off with the hundred thousand. That's 'taking by wits'."
@@ -2474,6 +2502,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 周靈王的太子晉，好吹笙作鳳凰鳴，遊於伊洛之間，被道士浮丘公接上嵩高山，三十多年不曾下山。手中一支笙，衣上沾著雲氣。	Prince Jin, son of King Ling of Zhou, who loved to play the sheng like a phoenix's cry and roamed between the Yi and the Luo until the Taoist Elder Fuqiu took him up Mount Song; for over thirty years he has not come down. A sheng in his hand, cloud-mist clinging to his clothes.
 呬嘘呵吸嘻吹呼	xi xu he xi xi chui hu
 呼延灼	Huyan Zhuo
+呼延灼兵敗逃到青州，借兵攻打桃花山、二龍山和白虎山。二龍山上的魯智深、楊志、武松，桃花山的李忠、周通，白虎山的孔明、孔亮，三山人馬聯手，又請梁山發兵相助，打破了青州城。三山好漢一齊上了梁山，梁山聲勢大振。	After his defeat Huyan Zhuo had fled to Qingzhou and borrowed troops to attack Peach Blossom, Erlong and White Tiger mountains. Lu Zhishen, Yang Zhi and Wu Song of Erlong, Li Zhong and Zhou Tong of Peach Blossom, and the Kong brothers of White Tiger joined forces and asked Liangshan to help; together they took Qingzhou. The heroes of the three mountains all went up to Liangshan, and its strength grew greatly.
 呼延灼對著一匹黑馬說話：「踢雪烏騅，老夥計。」	Huyan Zhuo talks to a black horse: "Snow-Treading Black, old friend."
 呼延灼按著雙鞭點頭致意。	Huyan Zhuo rests his hands on his twin whips and nods in greeting.
 呼延灼苦笑：「三千匹連環馬，鐵甲連鎖，衝起來無人能擋。誰想到一桿鉤鐮槍，專鉤馬腿……」	Huyan Zhuo smiles wryly: "Three thousand chained horses, iron-armoured and linked together; no one could stand against their charge. Who'd have thought one hook-sickle spear made just for hooking horses' legs..."
@@ -2741,6 +2770,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 大刀	great blade
 大力牛魔拳	Great Bull Demon Fist
 大力王	the Mighty King
+大名府留守梁中書是蔡京的女婿，見楊志一身本事，有意提拔，在校場上叫他和正牌軍索超比試。兩人槍來斧往，鬥了五十餘回合不分勝敗，滿場將士喝采。梁中書大喜，兩人都升了官，楊志從此做了梁中書的心腹。	Liang Shijie, Governor of Daming and son-in-law of Cai Jing, saw Yang Zhi's skill and wished to promote him, so on the drill ground he set him against the officer Suo Chao. Spear met axe for more than fifty rounds without a winner, and the whole field roared. The governor was delighted and raised them both; from then on Yang Zhi was his trusted man.
 大喊 shout <話>：全世界都聽得到	shout <words>: heard by the whole world
 大堂兩旁的長廊，牆上貼著歷年的告示，幾個書吏在廊下抄寫公文。	The long colonnades on either side of the great hall, the walls posted with notices of past years, a few clerks copying documents under the eaves.
 大堂後頭的二堂，包大人在這裡私下問案、與幕僚商議，比前頭安靜得多。	The second hall behind the great hall, where Lord Bao questions cases privately and confers with his advisers; much quieter than the front.
@@ -2767,6 +2797,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 大蟲一聲長嘯，震得樹葉簌簌落下。	The great beast gives a long roar, and leaves rain down from the trees.
 大蟲把尾巴在地上一剪，捲起一陣狂風。	The great beast whips its tail along the ground and stirs up a wild wind.
 大路	high road
+大軍來到烏龍嶺下，關隘險峻，方臘的人馬據險死守。解珍、解寶攀崖偷關，雙雙戰死；石秀、阮小五也相繼陣亡。宋江見兄弟們一個個倒下，痛哭失聲，最後靠著山中老人指點小路，才翻過了烏龍嶺。	The army came to the foot of Black Dragon Ridge, a steep pass that Fang La's men held to the death. Xie Zhen and Xie Bao climbed the cliffs to steal the pass and both died; Shi Xiu and Ruan Xiaowu fell after them. Watching his brothers fall one by one, Song Jiang wept aloud; only when an old man of the hills showed them a hidden path did they cross the ridge.
+大軍駐紮在杭州六和寺。半夜錢塘江潮聲大作，魯智深以為是戰鼓，提著禪杖就要出去廝殺。僧人告訴他這是潮信，他想起師父智真長老的偈言『聽潮而圓，見信而寂』，便沐浴更衣，坐化圓寂。斷了一臂的武松不願回京，就在六和寺出家，活到八十歲。	The army camped at the Liuhe Temple in Hangzhou. At midnight the roar of the Qiantang tide rose, and Lu Zhishen, taking it for war drums, seized his staff to go out and fight. The monks told him it was the tide's signal, and he remembered his master's verse: 'complete when you hear the tide, at rest when you see the sign'. He bathed, changed his robes, sat down and passed away. Wu Song, who had lost an arm, would not return to the capital; he took vows at the Liuhe Temple and lived to eighty.
 大道兩旁奇花異草，各種奇禽異獸往來其間，都是截教門下修成人形的精靈。	Rare flowers and strange plants line the road, and all manner of odd birds and beasts come and go, spirits of the Jie teaching that have taken human form.
 大道通往陳塘關，關上旌旗招展。	The road leads to Chentang Pass, banners flying on the walls.
 大開城門	Throw Open the Gates
@@ -2776,6 +2808,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 大霧漫天，對面不見人。你叫船頭西、船尾東，一字擺開，就船上擂鼓吶喊。曹營裡只聽得鼓聲，不知虛實，一萬多弓弩手望江中亂射，箭如雨發。待到日高霧散，二十條船兩邊草人上，排滿了箭枝。你叫眾軍齊聲喊道：「謝丞相箭！」	The fog fills the sky; you can't see a man in front of you. You set the boats bow west, stern east, in a line, and have drums beaten and shouts raised on board. In Cao's camp they hear only drums and can't tell what's there; over ten thousand archers shoot wildly into the river, arrows falling like rain. When the sun climbs and the fog lifts, the straw men along both sides of all twenty boats are covered with arrows. You have the men shout together: "Thank you for the arrows, Chancellor!"
 大風	gale
 大風呼呼地吹，塵土飛揚，樹枝亂搖。	The wind howls, dust flies, and the branches thrash.
+大鬧五台山	Havoc on Mount Wutai
+大鬧野豬林	Uproar in Wild Boar Forest
 天上的雲漸漸多了起來。	Clouds gather in the sky.
 天上雲層厚厚的，太陽時隱時現。	The clouds are thick, and the sun comes and goes.
 天上飄起了細雨。	A fine rain begins to fall.
@@ -2960,15 +2994,18 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 宋朝末年，奸臣當道，一百單八條好漢各有各的冤屈，一個個被逼上了梁山。這部書從一位打虎的英雄說起。	At the end of the Song, wicked ministers ruled, and one hundred and eight bold men, each with a wrong of his own, were driven one by one up Mount Liang. The book begins with a man who killed a tiger.
 宋江	Song Jiang
 宋江|哥哥	Song Jiang|elder brother
+宋江一心想受朝廷招安。元宵佳節，他帶著柴進、燕青等人偷偷進東京看燈，又託燕青去見名妓李師師，想通過她在皇帝面前說話。不料李逵在李師師家外鬧了起來，放火大鬧東京，眾人匆匆殺出城去，招安的事也沒有成。	Song Jiang's heart was set on an amnesty from the court. At the Lantern Festival he slipped into the capital with Chai Jin, Yan Qing and others to see the lanterns, and sent Yan Qing to the famous courtesan Li Shishi, hoping she would speak for them to the emperor. But Li Kui started a brawl outside her house and set fires across the capital, they had to fight their way out of the city, and the amnesty came to nothing.
 宋江傳令下去，點起一隊梁山人馬交給你。	Song Jiang gives the order, and a company of Liangshan men is mustered and handed to you.
 宋江吩咐嘍囉：「好生款待新來的兄弟。」	Song Jiang tells the lads: "Look after our new brother well."
 宋江嘆了一口氣：「眾兄弟都是好漢，總不能一輩子落草。這件事，以後再說吧。」	Song Jiang sighs: "The brothers are all good men; we can't be outlaws all our lives. But let's talk of that later."
 宋江嘆道：「高俅那廝，恨我們入骨，聽說正在調十節度使的兵馬，要來踏平梁山。到時候金沙灘一定要有人守住。」	Song Jiang sighs: "That Gao Qiu hates us to the bone; they say he's calling up the troops of ten regional commanders to flatten Liangshan. When the time comes, someone must hold Golden Sand Beach."
+宋江在江州結識了神行太保戴宗、黑旋風李逵和浪裡白條張順。一日他獨上潯陽樓飲酒，醉後在壁上題了一首詩，有『他時若遂凌雲志，敢笑黃巢不丈夫』之句。通判黃文炳看見，說是反詩，告到知府那裡，宋江被打入死囚牢，戴宗送信又被識破，兩人都判了斬首。	In Jiangzhou Song Jiang met Dai Zong the Marvellous Traveller, Li Kui the Black Whirlwind and Zhang Shun the White Streak in the Waves. One day, drinking alone in the Xunyang Tower, he wrote a drunken poem on the wall that ended by scorning the rebel Huang Chao for lacking ambition. Huang Wenbing saw it, called it sedition and reported it; Song Jiang was thrown into the death cell, and when Dai Zong's forged letter was detected, both were sentenced to beheading.
 宋江大喜，親自斟酒：「好兄弟！從今天起，你就是梁山泊的好漢了。山上的頭領，你想跟誰學本事，儘管開口。」	Song Jiang is overjoyed and pours the wine himself: "Good brother! From today you are one of the heroes of Liangshan. If there's a chieftain on the mountain you'd like to learn from, just say the word."
 宋江大喜：「三敗高太尉，連高俅都被我們活捉了！兄弟守灘有功！」	Song Jiang is overjoyed: "Three defeats for Marshal Gao, and we've even taken Gao Qiu alive! Brother, holding the beach was your merit!"
 宋江大喜：「原來只看白楊樹轉彎！這回有了路徑，可以點起人馬，三打祝家莊了！」	Song Jiang is delighted: "So you just turn at the white poplars! Now that we know the way, we can muster the men and attack the Zhu Family Manor a third time!"
 宋江征方臘的大營，營中掛著一面「替天行道」的舊旗，旗角已經破了。	Song Jiang's camp in the campaign against Fang La, an old "Carry Out Heaven's Justice" banner hanging in the camp, its corner torn.
 宋江急道：「高俅親領十節度使，水陸並進，殺奔梁山來了！兄弟帶著人馬守住金沙灘，一連三陣，一陣也不能失！」	Song Jiang says urgently: "Gao Qiu is leading the ten regional commanders himself, by water and land, straight for Liangshan! Brother, take your men and hold Golden Sand Beach. Three battles in a row, and we can't lose a single one!"
+宋江想請北京大名府的玉麒麟盧俊義上山。吳用扮作算命先生，帶著扮成啞道童的李逵進城，說盧俊義有百日血光之災，要到東南千里外躲避，又騙他在牆上題了四句藏頭反詩。盧俊義出門避禍，路過梁山被眾人截住，請他入夥。	Song Jiang wished to bring Lu Junyi, the Jade Unicorn of Daming, to the mountain. Wu Yong went into the city as a fortune teller with Li Kui as his mute acolyte, told Lu Junyi he faced a hundred days of bloody disaster unless he travelled a thousand li south-east, and tricked him into writing a verse on his wall whose first characters spelled out rebellion. Lu Junyi set out to escape his fate, and passing Liangshan was stopped and invited to join.
 宋江把令旗交給你：「點起人馬，帶足糧草，到獨龍岡下攻莊！孫立兄弟已經混進莊裡做內應了。」	Song Jiang gives you the command banner: "Muster the men, bring plenty of grain, and attack the manor from the foot of Dulong Ridge! Brother Sun Li has already got inside the manor to work from within."
 宋江拍著你的肩膀：「打破祝家莊，得糧五十萬石，兄弟頭功一件！」他叫人把一車糧草和一包金銀分給你。	Song Jiang claps you on the shoulder: "We've broken the Zhu Family Manor and taken five hundred thousand piculs of grain. Yours is the first merit, brother!" He has a cart of grain and a bundle of gold and silver shared out to you.
 宋江望著杏黃旗出神：「替天行道……」	Song Jiang gazes absently at the apricot-yellow banner: "Carrying out Heaven's justice..."
@@ -2976,6 +3013,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 宋江皺眉道：「獨龍岡祝家莊，揚言要填平水泊、踏破梁山，又扣了我們的兄弟。前番兩回去打，都陷在那盤陀路裡，折了不少人馬。須得有人先探明了路徑才好。」	Song Jiang frowns: "The Zhu Family Manor on Dulong Ridge boasts it will fill in the marsh and trample Liangshan, and it's holding our brothers. Twice we've attacked, and both times we were caught in that coiling path and lost many men. Someone must scout the way first."
 宋江站起來拱手：「好漢遠來辛苦，請坐，請坐。」	Song Jiang rises and clasps his hands: "Good sir, you've come far. Please sit, please sit."
 宋江聽說方臘被擒，卻沒有笑。他把出征時的花名冊攤開，一個個名字劃去：「一百單八人，去時何其多，回時何其少……」他把一箱賞銀交給你，轉身望著南方，久久不語。	Hearing that Fang La has been taken, Song Jiang does not smile. He spreads out the roll of names from the start of the campaign and strikes them out one by one: "A hundred and eight of us; how many went, and how few come back..." He gives you a chest of reward silver, turns to face the south, and is silent a long time.
+宋江親自帶兵攻打祝家莊，莊前的盤陀路岔口無數，處處是陷阱。梁山人馬一進去就迷了路，被伏兵四面殺出，連王英都被扈三娘活捉了去，只好退兵。	Song Jiang led the army against the Zhu manor himself. The winding road before it forked endlessly and was full of traps. Once inside, the Liangshan army lost its way, ambushers fell on it from every side, Wang Ying was taken alive by Hu Sanniang, and they had to retreat.
+宋江逃到清風寨投奔小李廣花榮，正逢元宵看燈，被文知寨劉高的妻子誣陷為賊。花榮去救，兩人又都被捉。清風山的燕順、王英等人劫了囚車，秦明帶兵來剿，反被收服。眾人一同投奔梁山，宋江卻接到家書說父親病故，只好回家奔喪，被官府拿住，發配江州。	Song Jiang fled to Hua Rong, Little Li Guang, at the Clear Wind Stockade. At the Lantern Festival the wife of the civil commander Liu Gao accused him of being a bandit; Hua Rong came to his rescue and both were seized. The outlaws of Clear Wind Mountain freed them from the prison cart, and Qin Ming, sent to crush them, was won over instead. They all set off for Liangshan, but Song Jiang received word that his father had died and went home to mourn, where he was caught and exiled to Jiangzhou.
 宋江道：「兄弟，你先去獨龍岡探一探盤陀路，看怎麼走得進去。」	Song Jiang says: "Brother, first go to Dulong Ridge and scout the coiling path; see how one gets through."
 宋江道：「山上的兄弟要人馬，只管到我這裡點，每人給些安家的盤纏就是。」	Song Jiang says: "If brothers on the mountain need troops, just come to me and muster them; give each man a little money for his family, that's all."
 宋江道：「朝廷招安了我們，命我們去征方臘。兄弟，帶上人馬，打進幫源洞！」	Song Jiang says: "The court has granted us amnesty and ordered us to campaign against Fang La. Brother, take the troops and fight your way into Bangyuan Cave!"
@@ -3002,6 +3041,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 官職	official post
 官船	Official Boat
 官軍|宋江|守洞	government troops|Song Jiang|hold the cave
+官軍追到石碣村，阮氏三雄在蘆葦蕩裡駕著小船，連連得勝，把官兵殺得片甲不留。晁蓋一行過了水泊，在金沙灘上岸，林沖火併王倫之後，眾人推晁蓋為寨主，梁山從此興旺起來。	Government troops pursued them to Stone Tablet village, but the three Ruan brothers, darting through the reed beds in their little boats, beat them again and again until not one came back. Chao Gai's band crossed the marsh and landed on Golden Sand Beach; after Lin Chong turned on Wang Lun they raised Chao Gai as chief, and from then on Liangshan flourished.
 官道	high road
 官道旁的驛館，一個黃臉漢子在這裡歇腳，身邊靠著一對熟銅鐧，門外拴著一匹黃驃馬。	A post house beside the high road where a sallow-faced man is resting, a pair of bronze maces leaning beside him and a yellow horse tied at the door.
 官道盡頭有茉花村和陷空島，那裡的人物都不簡單。	At the end of the highway lie Mohua Village and Xiankong Island; the people there are no ordinary folk.
@@ -3099,6 +3139,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 小屋	hut
 小巷	alley
 小心	be careful
+小旋風柴進的叔叔柴皇城的花園被高唐州知府高廉的小舅子殷天錫強佔，柴皇城氣死。李逵一怒之下打死殷天錫，柴進卻被高廉打入死牢。梁山發兵去救，高廉會妖法，飛沙走石，又放出神兵，宋江連敗幾陣。	The garden of Chai Jin's uncle was seized by Yin Tianxi, brother-in-law of Gao Lian, prefect of Gaotang, and the uncle died of rage. Li Kui beat Yin Tianxi to death in a fury, but Chai Jin was thrown into the death cell by Gao Lian. Liangshan sent an army to save him, but Gao Lian knew sorcery: he sent sand and stones flying and loosed spirit soldiers, and Song Jiang lost battle after battle.
 小李廣	Little Li Guang
 小梁王	Little Prince Liang
 小梁王|柴桂	Little Prince Liang|Chai Gui
@@ -3445,6 +3486,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 往西去的大路，越走越熱，路邊的人家都在門口潑水。	The westward road grows hotter and hotter as you go, and the households along it throw water on their doorsteps.
 往閶門的路	Road to Changmen
 征方臘	Campaign Against Fang La
+征遼	The Campaign against Liao
 後園	Back Garden
 後宮	Rear Palace
 後宮的門緊緊閉著，門前兩個老太監守著，外臣到此止步。	The gates of the rear palace are shut tight, two old eunuchs guarding them; outer officials may go no further.
@@ -3488,6 +3530,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 快走	go quickly
 快逃	run
 忽然颳起了大風。	A sudden gale springs up.
+怒殺閻婆惜	Killing Yan Poxi in Anger
 怕|畏忌|怕什麼	fear|what it dreads|what are you afraid of
 性別	Gender
 悅來客店	Yuelai Inn
@@ -3634,6 +3677,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 押槓官催促兵丁：「快走快走，這林子不太平。」	The escort officer hurries the soldiers: "Move, move, these woods aren't safe."
 押槓官喝道：「站住！皇槓在此，閒人迴避！」	The escort officer shouts: "Halt! Imperial tribute here; stand aside!"
 押槓官道：「這是靠山王楊林老千歲進京的皇槓，誰敢動一動，誅九族！」	The escort officer says: "This is the imperial tribute of His Highness Yang Lin, the Prince Who Leans on the Mountain, bound for the capital. Anyone who lays a finger on it, his whole clan dies!"
+押解林沖的兩個公人收了高俅的錢，一路折磨他，用滾水燙壞了他的腳，到了野豬林，把他綁在樹上就要動手。忽然一條禪杖飛來，打斷了水火棍，原來魯智深一路暗中跟隨。他本要打死兩人，林沖勸住，魯智深便一直護送到滄州附近才回去。	The two guards escorting Lin Chong had taken Gao Qiu's money. They tormented him all the way, scalding his feet with boiling water, and in Wild Boar Forest they tied him to a tree to kill him. Out of nowhere a monk's staff flew in and broke their cudgels: Lu Zhishen had followed in secret all along. He would have killed them; Lin Chong begged him not to, and he escorted them nearly to Cangzhou before turning back.
 押鏢	escorts
 押鏢|走鏢|跑一趟	escort|run an escort|make a trip
 押鏢・應天府	Escort: Yingtian
@@ -3724,6 +3768,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 撿 get <物品|all> [數量]：撿地上的東西；get 饅頭 from 布袋 從袋子拿出來	get <item|all> [amount]: pick up things from the ground; get steamed bun from cloth bag to take it out of a bag
 撿什麼？例如 撿饅頭、get all、get 饅頭 from 布袋	Get what? For example get steamed bun, get all, get steamed bun from cloth bag
 擂鼓	beat the drums
+擒方臘	Capturing Fang La
 擲杯戲曹操	Tossing the Cup to Tease Cao Cao
 收下	take it
 收下茶錢	Taking the Tea Money
@@ -3813,12 +3858,16 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 春秋刀法	Spring and Autumn Blade
 昨天 {0}	Yesterday {0}
 昭慶寺	Zhaoqing Temple
+晁天王曾頭市中箭	The Heavenly King Shot at Zengtou Market
+晁蓋上梁山	Chao Gai Comes to Liangshan
+晁蓋派劉唐送來一百兩黃金和一封書信答謝宋江。宋江只收了一條金子，信卻落在外室閻婆惜手裡。閻婆惜要挾他，要他把金子全交出來，還要寫休書，否則就去告官。兩人爭奪之間，宋江一時激憤殺了她，只好逃亡江湖。	Chao Gai sent Liu Tang with a hundred taels of gold and a letter to thank Song Jiang. Song Jiang took only one bar of the gold, but the letter fell into the hands of his mistress Yan Poxi. She threatened to go to the magistrate unless he handed over all the gold and gave her a written release. In the struggle Song Jiang killed her in a fit of rage, and had to flee into the rivers and lakes.
 時{0}刻	, quarter {0}
 時初	 (early)
 時正	 (mid)
 時辰（time）：現在是什麼時辰	time: what hour it is
 時遷	Shi Qian
 時遷一把搶過燒雞，三兩口啃個精光：「夠意思！下回我教你兩手。」	Shi Qian snatches the roast chicken and gnaws it clean in a few bites: "That's what I call a friend! Next time I'll teach you a trick or two."
+時遷偷雞	Shi Qian Steals a Chicken
 時遷嘿嘿一笑：「當年在祝家店偷了人家一隻報曉雞來吃，惹出好大一場禍，三打祝家莊哩！」	Shi Qian chuckles: "Back then I stole a dawn-crowing rooster from the Zhu inn to eat and stirred up a whole lot of trouble; the three attacks on the Zhu Family Manor, no less!"
 時遷從房梁上探出頭來：「嘿嘿，兄弟，你身上有好東西沒有？」	Shi Qian peeks down from a beam: "Heh heh, brother, got anything good on you?"
 時遷摸摸肚子：「祝家店那隻報曉雞，滋味真好……」	Shi Qian rubs his belly: "That dawn-crowing rooster at the Zhu inn, what a taste..."
@@ -3828,6 +3877,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 景陽岡	Jingyang Ridge
 景陽岡上	Top of Jingyang Ridge
 景陽岡下的酒店	The tavern below Jingyang Ridge
+景陽岡打虎	The Tiger on Jingyang Ridge
 晴	clear
 智化	Zhi Hua
 智化|黑妖狐	Zhi Hua|Black Demon Fox
@@ -3837,6 +3887,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 智化拿起一頂破氈帽戴上，彎腰駝背走了兩步，活脫脫是個老苦力。	Zhi Hua puts on a battered felt hat, stoops and takes a couple of steps, the very image of an old labourer.
 智化搖搖頭，笑道：「我教的東西，一半靠手腳，一半靠腦子。你這腦子嘛……再磨一磨。」	Zhi Hua shakes his head and smiles: "What I teach is half hands and feet, half head. That head of yours... could use some more whetting."
 智化瞇著眼打量你，笑嘻嘻地說：「讓我猜猜，你是來拜師，還是來學乖的？」	Zhi Hua narrows his eyes, looks you over and grins: "Let me guess: here to become a disciple, or here to learn some sense?"
+智取玉麒麟	Winning the Jade Unicorn by Wit
+智取生辰綱	Seizing the Birthday Gifts by Wit
 智多星	the Wisdom Star
 暈過去了	unconscious
 暗盤：有些東西店家不擺出來，問對了話才知道有，要自己打字買（例如 買虎皮）。	Under the counter: some things shopkeepers don't put out; ask the right question to learn they have them, then type the purchase yourself (for example buy tiger skin).
@@ -3876,6 +3928,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 曹操道：「到長坂坡去，把劉備的兒子給孤帶回來。」	Cao Cao says: "Go to Changban Slope and bring me Liu Bei's son."
 曹營水寨	Cao's River Camp
 曹軍的大營，旌旗如林，一面大旗上寫著斗大一個「夏」字。	The great camp of Cao's army, banners like a forest, one great flag bearing a huge character "Xia".
+曾頭市的曾家五虎搶了梁山的千里馬照夜玉獅子，還編歌辱罵梁山。晁蓋親自帶兵征討，夜裡中了埋伏，被史文恭一箭射中面門，箭上刻著史文恭的名字。晁蓋回山後傷重而死，臨終留下遺言：誰能捉得史文恭，便讓誰做梁山之主。	The five Zeng tigers of Zengtou Market seized Liangshan's thousand-li horse, Night-Shining Jade Lion, and made up songs mocking the band. Chao Gai led an army against them himself and fell into an ambush by night; an arrow struck him in the face, carved with the name of Shi Wengong. Back on the mountain Chao Gai died of the wound, leaving word that whoever captured Shi Wengong should lead Liangshan.
 替{0}	{0}
 替公子請人	Fetching Her for the Young Master
 替天行道|杏黃旗	carrying out Heaven's justice|apricot-yellow banner
@@ -3903,6 +3956,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 朝奉用指甲彈了彈一件古玩，聽聽聲音。	The pawnbroker flicks a curio with his fingernail and listens to the ring.
 朝奉眼睛一亮，從櫃底摸出一塊青白色的古玉：「識貨！這是西域于闐來的老玉，可以繫在頸上。八兩銀子，不二價。」	The pawnbroker's eyes light up, and he pulls a greenish-white piece of old jade from under the counter: "You know your stuff! This is old jade from Khotan in the Western Regions; you can hang it round your neck. Eight taels, and not a coin less."
 朝廷撥來賑災的糧倉，倉門卻上了大鎖，門口貼著安樂侯的封條。	The granary the court sent for famine relief, yet its door is locked fast with the Marquis Anle's seal pasted on it.
+朝廷派樞密使童貫統領十萬大軍征剿梁山。吳用擺下九宮八卦陣，梁山將領個個奮勇，兩陣下來，童貫大敗，丟盔棄甲逃回東京。	The court sent Privy Councillor Tong Guan with a hundred thousand men to wipe out Liangshan. Wu Yong drew up the Nine Palaces and Eight Trigrams formation, the Liangshan captains fought like tigers, and after two battles Tong Guan was utterly beaten and fled back to the capital, leaving his helmet and armour behind.
+朝廷派雙鞭呼延灼攻打梁山，他擺出連環馬陣，三十匹一排用鐵環連住，衝得梁山兵馬大敗。湯隆說只有表哥金槍手徐寧的鉤鐮槍能破。吳用派鼓上蚤時遷夜入徐寧家，盜走他心愛的雁翎甲，把他騙上梁山。徐寧教會眾人使鉤鐮槍，大破連環馬，呼延灼也歸順了梁山。	The court sent Huyan Zhuo of the Twin Clubs against Liangshan. His chained cavalry, thirty horses to a row linked by iron rings, swept the Liangshan army away. Tang Long said only the hooked spears of his cousin Xu Ning the Golden Lancer could break them. Wu Yong sent Shi Qian to steal Xu Ning's treasured goose-feather armour by night and so lured him up the mountain. Xu Ning taught the band the hooked spear, the chained horses were broken, and Huyan Zhuo himself came over to Liangshan.
 木地板	wooden floor
 木工	Carpentry
 木工|木匠|學|手藝|工藝	carpentry|carpenter|learn|craft|crafts
@@ -3958,10 +4013,13 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 李逵	Li Kui
 李逵|黑旋風	Li Kui|Black Whirlwind
 李逵住處	Li Kui's Quarters
+李逵吃了苦頭，再三求饒。羅真人見梁山義氣，終於答應放公孫勝下山，傳他五雷天心正法。公孫勝到了高唐州，作法破了高廉的神兵，雷霆大作，高廉大敗被殺。李逵下到枯井裡，背出了奄奄一息的柴進。	Having suffered for it, Li Kui begged forgiveness again and again. Seeing the loyalty of Liangshan, Master Luo at last let Gongsun Sheng go down the mountain and taught him the Five Thunders of the Heart of Heaven. At Gaotang Gongsun Sheng broke Gao Lian's spirit soldiers with his own spells; thunder crashed, Gao Lian was routed and killed, and Li Kui went down a dry well and carried out the half-dead Chai Jin.
+李逵回鄉要接老娘上梁山享福。背著瞎眼的老娘走過沂嶺，老娘口渴，李逵去山澗取水，回來時老娘已被老虎吃了。李逵悲憤交加，一口氣殺了兩隻小虎、一隻母虎和一隻公虎，哭著回了山寨。	Li Kui went home to fetch his old mother up to Liangshan to live in comfort. Carrying the blind old woman over Yi Ridge, he went down to a stream for water when she grew thirsty, and came back to find a tiger had eaten her. In grief and fury he killed two cubs, the tigress and the tiger one after another, and went back to the stronghold in tears.
 李逵把兩把板斧往桌上一拍：「殺上東京，奪了鳥位！」	Li Kui slams his two axes on the table: "Fight our way to the capital and grab the damned throne!"
 李逵把板斧掄得呼呼響：「俺這兩把斧頭，管他三七二十一，排頭砍去就是！」	Li Kui whirls his axes till they roar: "With these two axes of mine, never mind who's who, I just chop my way down the line!"
 李逵抱著酒罈子咕嘟咕嘟灌了一大口。	Li Kui hugs a wine jar and gulps down a great mouthful.
 李逵拍著胸口：「宋江哥哥叫鐵牛往東，鐵牛絕不往西！」	Li Kui pounds his chest: "If Brother Song Jiang tells Iron Ox to go east, Iron Ox will never go west!"
+李逵斧劈羅真人	Li Kui's Axe and Master Luo
 李逵眼圈一紅：「俺背老娘上山，在沂嶺上給她找水喝，回來娘就沒了，被老虎吃了……俺一口氣殺了四隻老虎！」	Li Kui's eyes redden: "I carried my old mother up the mountain on my back, went to find her water on Yi Ridge, and when I came back she was gone, eaten by tigers... I killed four tigers in one go!"
 李逵瞪著眼：「你是誰？是宋江哥哥的朋友，就是鐵牛的朋友！」	Li Kui glares: "Who're you? Brother Song Jiang's friend is Iron Ox's friend!"
 李靖	Li Jing
@@ -4008,6 +4066,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 東京校場	The Bianjing drill ground
 東京校場的大門，門口兵丁盤查應試的舉子。	The gate of the Bianjing drill ground, where soldiers check the candidates coming to be examined.
 東京的大街，寬得能並行四輛大車。兩旁店鋪的招牌一個挨一個，綢緞、香藥、金銀鋪子應有盡有，叫賣聲從早到晚不歇。	A main street of Bianjing, wide enough for four big carts abreast. Shop signs crowd both sides, silks, spices and medicines, goldsmiths and silversmiths, everything you could want, the cries of the hawkers never stopping from morning to night.
+東京看燈	Lanterns in the Capital
 東勝神洲傲來國海外有座花果山，山頂一塊仙石，吸收天地精華，迸出一隻石猴。這部書從他說起，一直說到西天取經。	Beyond the sea from the kingdom of Aolai in the Eastern Continent stands the Mountain of Flowers and Fruit. On its peak a magic stone drew in the essence of heaven and earth and burst open to give birth to a stone monkey. The book begins with him and goes all the way to the scriptures in the West.
 東北	north-east
 東南	south-east
@@ -4051,7 +4110,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 林沖挺槍刺出，槍尖帶著一股風聲。	Lin Chong thrusts his spear, and the point carries a rush of wind.
 林沖搖搖頭：「宋大哥定的規矩，要入夥先納投名狀。你先去見他吧。」	Lin Chong shakes his head: "Brother Song's rule: to join, first bring a proof of loyalty. Go and see him first."
 林沖望著遠處，低聲嘆道：「風雪山神廟那一夜……」	Lin Chong gazes into the distance and sighs softly: "That night of wind and snow at the mountain god's shrine..."
+林沖火併王倫	Lin Chong Turns on Wang Lun
 林沖看了看你：「使槍要手腳靈便，你再練練。」	Lin Chong looks you over: "The spear needs nimble hands and feet; train some more."
+林沖被派去看守草料場。一夜大雪壓塌了草屋，他到附近的山神廟避雪，用石頭頂住廟門。半夜草料場燒了起來，廟外三人說笑：高俅派來的陸謙放了火，要燒死他好回去請功。林沖再也忍不住，推開廟門，一槍一個，殺了三人，冒雪而去。	Lin Chong was put in charge of the army's fodder yard. One night heavy snow brought down his hut, and he sheltered in the Mountain God's temple nearby, propping the door shut with a stone. At midnight the fodder yard went up in flames, and outside the temple three men laughed about it: Lu Qian, sent by Gao Qiu, had set the fire to burn him alive and claim the reward. Lin Chong could bear no more; he threw open the door, killed all three with his spear and went off into the snow.
+林沖走投無路，柴進寫信薦他上梁山。他來到水泊邊朱貴的酒店，一時悲憤，在牆上題了詩。朱貴認出他來，向對岸蘆葦裡射出一枝響箭，一隻快船從水泊深處搖了出來，載他上山入夥。	With nowhere left to go, Lin Chong carried a letter from Chai Jin recommending him to Liangshan. At Zhu Gui's tavern on the shore of the marsh he wrote a bitter poem on the wall. Zhu Gui recognised him, shot a whistling arrow into the reeds across the water, and a fast boat rowed out from deep in the marsh to carry him up to join the band.
+林沖路過滄州橫海郡，拜訪仗義疏財的小旋風柴進。柴進莊上的洪教頭看不起這個囚徒，非要比棒。林沖起初相讓，柴進拿出一錠大銀做彩頭，又叫人開了枷，林沖才一棒掃在洪教頭的脛骨上，打得他滿臉羞慚而去。柴進更敬重林沖，修書照應。	Near Cangzhou Lin Chong called on Chai Jin, the Little Whirlwind, famed for spending freely on good men. Instructor Hong at the manor scorned the convict and insisted on a bout. Lin Chong held back until Chai Jin put up a silver ingot as the prize and had his cangue removed; then one sweep of the staff caught Hong across the shin, and he slunk away in shame. Chai Jin honoured Lin Chong all the more and gave him letters of introduction.
 林邊的小村口。	The entrance of a little village at the forest's edge.
 林間空地	Forest Clearing
 果林	orchard
@@ -4073,6 +4136,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 柳毅傳書	Liu Yi Carries the Letter
 柴房	Woodshed
 柴桂	Chai Gui
+柴進陷高唐州	Chai Jin Trapped in Gaotang
 柴門	Wicker Gate
 校場	Drill Ground
 校場上一陣大亂，張邦昌嚷著要拿人，宗澤拍案而起：「生死狀是他自己立的，比武傷人，與舉子何干！」他力排眾議，奏明朝廷，點你做了武狀元。	The drill ground is in uproar; Zhang Bangchang shouts for your arrest, but Zong Ze springs up and slams the table: "He signed the life-and-death pledge himself! A man hurt in a contest is no fault of the candidate!" He overrules them all, reports to the court, and names you Military Top Scholar.
@@ -4095,8 +4159,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 桓良拉著你的手，說不出話來，只是不住地點頭。從此緱氏山下的人都說：太子晉成仙去了。	Huan Liang holds your hand, unable to speak, only nodding and nodding. From then on the folk below Goushi Mountain say: Prince Jin has become an immortal.
 桓良道：「太子晉好吹笙，後來跟一個道士上了嵩高山，再也沒回來。我們找了他三十多年……夜裡山上有笙聲，說不定就是他。」	Huan Liang says: "Prince Jin loved to play the sheng; then he followed a Taoist up Mount Song and never came back. We've searched for him over thirty years... at night there's the sound of a sheng on the mountain; maybe it's him."
 桓良道：「我們一家都上山頭去等他。你也去吧，夜裡山上靜，莫要出聲驚了太子。」	Huan Liang says: "Our whole family is going up the summit to wait for him. You come too. At night the mountain is quiet; don't make a sound and startle the prince."
+梁中書每年都要給岳父蔡京送十萬貫的生辰綱。赤髮鬼劉唐來到東溪村，把消息告訴了托塔天王晁蓋。晁蓋又請來智多星吳用、入雲龍公孫勝，吳用說動了石碣村打魚的阮小二、阮小五、阮小七，連同白日鼠白勝，眾人應了北斗七星之兆，商議劫取這套不義之財。	Every year Governor Liang sent a birthday gift of a hundred thousand strings of cash to his father-in-law Cai Jing. Liu Tang the Red-Haired Demon brought word of it to Chao Gai, the Pagoda-Bearing King of East Brook village. Chao Gai called in Wu Yong the Wise Star and Gongsun Sheng the Dragon in the Clouds; Wu Yong won over the fishermen brothers Ruan Xiaoer, Xiaowu and Xiaoqi, and with Bai Sheng the Daylight Rat they took the sign of the seven stars of the Dipper and planned to seize that ill-gotten wealth.
 梁山	Liangshan
 梁山|上山|水泊	Liangshan|up the mountain|the marsh
+梁山兵馬攻到方臘的老巢清溪幫源洞。柴進、燕青早已扮作主僕混進方臘朝中做了官，裡應外合，打破幫源洞。方臘逃進深山，卻被一直在山裡等候的魯智深一禪杖打翻，活捉了回來。	The army reached Fang La's lair, Bangyuan Cave at Qingxi. Chai Jin and Yan Qing had long since slipped into Fang La's court disguised as master and servant and taken office there; working from inside and out, they broke the cave. Fang La fled deep into the mountains, where Lu Zhishen, waiting there all along, knocked him down with his staff and brought him back alive.
+梁山寨主白衣秀士王倫心胸狹窄，怕林沖本事大，處處刁難，要他先交投名狀。後來晁蓋等七人劫了生辰綱上山投奔，王倫又設宴要打發他們走。林沖忍無可忍，在聚義廳上當眾數說王倫的不是，一刀殺了他，擁晁蓋做了寨主。	Wang Lun, the White-Robed Scholar who led Liangshan, was a narrow man; afraid of Lin Chong's skill, he put obstacles in his way at every turn and demanded a pledge of blood. Later, when Chao Gai and six others came to join after seizing the birthday treasure, Wang Lun gave a feast meant to send them away. Lin Chong had had enough: before them all in the hall he named Wang Lun's faults, cut him down and raised Chao Gai to lead the camp.
 梁山山寨	Liangshan Stronghold
 梁山山寨在水泊中間的島上：到朱貴酒店找朱貴，坐船過去。	The Liangshan stronghold is on an island in the marsh: go to Zhu Gui's tavern and take his boat across.
 梁山泊	Liangshan Marsh
@@ -4114,12 +4181,15 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 梨|乞梨|討梨	pear|begging a pear|asking for a pear
 梨|價錢	pears|price
 梨車	Pear Cart
+棒打洪教頭	Staff Bout with Instructor Hong
 棧橋	Jetty
 楊家刀法	Yang Family Blade
 楊家將的後人楊志丟了官，盤纏用盡，只好抱著祖傳寶刀到東京州橋上叫賣。潑皮牛二百般刁難，要他當場試刀，又來搶奪。楊志忍無可忍，一刀殺了牛二，自己到官府投案，從此走上了另一條路。	Yang Zhi, a descendant of the famous Yang generals, lost his post and his money and had to carry his family's treasured sabre to the Zhou Bridge in the capital to sell it. The street bully Niu Er mocked him, demanded proof of the blade and tried to seize it. At last Yang Zhi killed him with one stroke and gave himself up to the magistrate. From then on his road ran another way.
+楊家將的後人青面獸楊志押運花石綱，在黃河翻了船，丟了官。他想回東京謀個出身，錢財用盡，只好抱著祖傳寶刀到州橋上叫賣。潑皮牛二百般刁難，要他當場試刀，又來搶奪。楊志忍無可忍，一刀殺了牛二，到官府自首，被刺配北京大名府。	Yang Zhi the Blue-Faced Beast, a descendant of the Yang generals, lost his post when the boat carrying the emperor's rare rocks overturned on the Yellow River. Back in the capital to seek a place, his money ran out, and he carried his family's sabre to the Zhou Bridge to sell it. The bully Niu Er mocked him, demanded a demonstration and tried to seize the blade. Yang Zhi killed him with one stroke, gave himself up, and was branded and sent to Daming in the north.
 楊志	Yang Zhi
 楊志低聲道：「客官，祖傳寶刀，要不要看看？」	Yang Zhi says quietly: "Sir, a treasured family sabre; care to look?"
 楊志恨恨地道：「那個潑皮……不提也罷。」	Yang Zhi says bitterly: "That rogue... better not to speak of him."
+楊志扮作客商，押著生辰綱上路。六月天熱，軍漢們苦不堪言。到了黃泥岡，七個販棗子的客人在松林裡歇涼，白勝挑著一擔酒上岡叫賣。吳用等人先喝一桶，再趁亂在另一桶裡下了蒙汗藥。軍漢們喝了，楊志也喝了半瓢，一個個倒下，眼睜睜看著生辰綱被推走。	Yang Zhi set out with the birthday gifts, his men disguised as merchants. It was the sixth month and the soldiers suffered in the heat. On Yellow Mud Ridge seven date-sellers were resting in the pines, and Bai Sheng came up carrying two buckets of wine to sell. Wu Yong's band drank one bucket, then in the bustle slipped a drug into the other. The soldiers drank, Yang Zhi took half a ladle, and they all went down, watching helplessly as the treasure was wheeled away.
 楊志把刀抽出一截，寒光照人。	Yang Zhi draws the sabre a little way, and its cold gleam lights your face.
 楊志握緊了刀柄：「那牛二又來了，要我拿刀砍他試試『殺人刀上沒血』。我若動手，便吃官司；不動手，這刀一輩子也賣不出去。好漢，你替我想想辦法。」	Yang Zhi grips the hilt: "That Niu Er is back again, wanting me to cut him to prove 'a sabre that kills leaves no blood'. If I strike, I'll be in court; if I don't, I'll never sell this sabre as long as I live. Good sir, help me think of a way."
 楊志望著倒在橋上的牛二，長嘆一聲：「多謝好漢。這京城的潑皮，總算少了一個。」他把刀收回鞘中：「我楊家刀法，三代相傳，你若想學，我教你。」	Yang Zhi looks at Niu Er lying on the bridge and heaves a long sigh: "Thank you, good sir. One less rogue in the capital at last." He sheathes his sabre: "The Yang family sabre art has come down three generations. If you want to learn it, I'll teach you."
@@ -4221,8 +4291,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 武松	Wu Song
 武松哈哈大笑：「便真個有虎，老爺也不怕！只是這大蟲，人人都說得嚇人，怕甚麼鳥！」	Wu Song roars with laughter: "Even if there really is a tiger, I'm not afraid! Everyone makes this beast sound so frightening; what's there to fear!"
 武松回鄉探兄，路過景陽岡下的酒店。店家說這酒三碗就醉，客人從不過岡。武松一連喝了十幾碗，不聽勸阻，提著哨棒上岡，月下撞見一頭吊睛白額大蟲，赤手空拳把牠打死。從此打虎英雄的名聲傳遍了陽穀縣。	Wu Song, on his way home to see his brother, stopped at the tavern below Jingyang Ridge. The keeper warned that three bowls of his wine would fell any man, so no guest crossed the ridge after them. Wu Song drank more than a dozen, laughed off the warning and climbed with his staff. Under the moon he met a great white-browed tiger and beat it to death with his bare fists. His name as the tiger-killer spread through Yanggu county.
+武松在柴進莊上與宋江結拜，辭別回鄉探兄，路過景陽岡下的酒店。店家說這酒叫『透瓶香』，三碗就醉，客人從不過岡。武松一連喝了十八碗，不聽勸阻，也不信岡上有虎，提著哨棒往岡上走去。	Wu Song swore brotherhood with Song Jiang at Chai Jin's manor, then set off home to see his brother and stopped at the tavern below Jingyang Ridge. The keeper said this wine, Through-the-Jar Fragrance, would fell a man in three bowls, so no guest crossed the ridge after it. Wu Song drank eighteen, would not listen, did not believe there was a tiger, and climbed the ridge with his staff.
+武松在陽穀縣遇見哥哥武大郎。嫂嫂潘金蓮與西門慶私通，在王婆唆使下毒死了武大。武松出差回來，發現哥哥死得蹊蹺，告官不准，便請來四鄰作證，殺了潘金蓮，又到獅子樓上找到西門慶，把他從樓上摔下殺死，然後到官府自首，被刺配孟州。	In Yanggu Wu Song found his elder brother Wu Dalang. His sister-in-law Pan Jinlian was carrying on with Ximen Qing, and at old Mother Wang's urging they poisoned Wu Dalang. Returning from an errand, Wu Song saw his brother's death was strange; the magistrate would not hear the case, so he called the neighbours as witnesses, killed Pan Jinlian, found Ximen Qing at the Lion Tower and threw him down from it to his death. Then he gave himself up and was exiled to Mengzhou.
 武松把碗一放：「你也是要過岡的？」	Wu Song sets down his bowl: "You're crossing the ridge too?"
 武松摸摸哨棒，望著岡上冷笑一聲。	Wu Song strokes his cudgel and gives a cold laugh, looking up at the ridge.
+武松發配孟州，路過十字坡一家酒店。老闆娘母夜叉孫二娘專賣人肉包子，在酒裡下蒙汗藥麻翻過路客商。武松早看出破綻，假裝醉倒，等孫二娘來搬他時一把抱住。孫二娘的丈夫菜園子張青趕回來求情，三人不打不相識，結為好友。	On the road to exile Wu Song stopped at a tavern at Crossroads Slope. Its mistress, Sun Erniang the Female Yaksha, sold buns of human flesh and drugged her guests' wine. Wu Song saw through it, pretended to fall drunk, and seized her when she came to carry him off. Her husband Zhang Qing the Gardener hurried home to beg for her, and after their fight the three became fast friends.
 武松連喝了幾碗酒，面不改色：「這酒好生有氣力！」	Wu Song downs several bowls without his face changing: "This wine has some strength to it!"
 武狀元	Military Zhuangyuan
 武當山	Wudang Mountain
@@ -4292,6 +4365,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 汗巾	sweat towel
 汜水關	Sishui Pass
 汜水關下	Below Sishui Pass
+江南方臘起兵造反，佔了八州二十五縣。朝廷派宋江南征。梁山兵馬渡過長江，攻打潤州、杭州，一路攻城破關，可是兄弟們一個接一個戰死在江南，張順死在湧金門，阮小二投水自盡。	Fang La rose in revolt in the south and took eight prefectures and twenty-five counties. The court sent Song Jiang against him. The Liangshan army crossed the Yangtze and stormed Runzhou and Hangzhou, taking city after city, but brother after brother died in the south: Zhang Shun fell at the Golden Surge Gate, Ruan Xiaoer drowned himself rather than be taken.
 江口小路	River Mouth Path
 江岸	Riverbank
 江岸大道	Riverside Road
@@ -4315,6 +4389,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 汴河上一座石橋，橋欄上雕著獅子。	A stone bridge over the Bian, lions carved on its railings.
 汴河上的州橋，又叫天漢橋，橋面平坦，橋下能過大船。橋頭有人插著草標在賣東西，也有潑皮在那裡閒晃。	Zhou Bridge over the Bian, also called the Tianhan Bridge, its deck flat, high enough for big ships to pass under. At the bridgehead someone is selling something with a straw tag stuck in it, and rogues loiter about.
 汴河從城中穿過，河上漕船一艘接著一艘，把江南的糧米運進京城。	The Bian River runs through the city, grain barges one after another on it, carrying rice from the south into the capital.
+沂嶺殺四虎	Four Tigers on Yi Ridge
 沈仲元	Shen Zhongyuan
 沈仲元低聲道：「別出聲。我在王府，身在曹營心在漢。」	Shen Zhongyuan says quietly: "Not a sound. I'm in the palace, but my heart is elsewhere."
 沈仲元望著樓下的銅網陣，嘆了口氣：「白五爺……」	Shen Zhongyuan looks down at the Copper Net Array and sighs: "Fifth Master Bai..."
@@ -4403,6 +4478,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 洞庭紅	Dongting Reds
 洞庭紅|橘子	Dongting reds|oranges
 洞裡一座瑤臺，臺上坐著一位老祖，兩邊侍立著三十多個小仙。四下香煙裊裊，靜得只聽見祖師講經的聲音。	In the cave is a jade dais where an old patriarch sits, with over thirty young immortals standing in attendance on either side. Incense curls all round, and it's so quiet you hear only the Patriarch's voice expounding the scriptures.
+洪太尉誤走妖魔	Marshal Hong Lets the Demons Loose
 洪教頭|柴進	Instructor Hong|Chai Jin
 活閻羅	the Living King of Hell
 流|流字門	schools|the Gate of Schools
@@ -4465,6 +4541,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 清茶	clear tea
 清除	Clear
 清除：記錄、聊天分頁各有自己的「清除」（打 cls 清記錄）	Clearing: the Log and Chat tabs each have their own "Clear" (cls clears the log)
+清風寨	Clear Wind Stockade
 清風茶館	Clear Breeze Teahouse
 渡劫中期	Tribulation Crossing, middle
 渡劫初期	Tribulation Crossing, early
@@ -4546,6 +4623,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 潛蹤術	Art of Stealth
 潮|錢塘	tide|Qiantang
 潮信|魯智深|花和尚	the tide's faith|Lu Zhishen|the Flowery Monk
+潯陽樓題反詩	A Rebel Poem at Xunyang Tower
 澗水源頭	Head of the Stream
 激發 enable <基本> <特殊>：例如 enable sword 南俠劍法；只打特殊武功的名字（激發 南俠劍法）就把它能當的基本武功全部激發，例如劍法和招架；只打 enable 看現在用什麼	enable <basic> <special>: for example enable sword Southern Hero Sword; give only the special art's name (enable Southern Hero Sword) to enable it on every basic it can serve, such as sword and parry; just enable to see what you're using
 激發…	Enable…
@@ -4585,6 +4663,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 烏雲仙大笑：「闡教少了廣成子，看他們還怎麼破陣！」截教營裡萬仙齊聲吶喊。	The Immortal Wuyun laughs aloud: "Without Guangchengzi, let's see how Chan breaks the array!" In the Jie camp ten thousand immortals roar as one.
 烏雲仙按著寶劍：「闡教欺我截教太甚！」	The Immortal Wuyun grips his sword: "Chan bullies Jie beyond bearing!"
 烏雲仙道：「去蘆篷，把廣成子打下來！他的番天印，就歸你了。」	The Immortal Wuyun says: "Go to the reed shelter and strike down Guangchengzi! His Heaven-Overturning Seal will be yours."
+烏龍嶺	Black Dragon Ridge
 無拘無束，四海為家。	Free and unbound, at home anywhere under heaven.
 無法開啟 Chrome AI，可能裝置效能不足或模型還沒下載好，請稍後再試。	Couldn't turn on Chrome AI; the device may not be powerful enough or the model hasn't finished downloading. Please try again later.
 煉丹	Alchemy
@@ -4618,9 +4697,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 燕赤霞自言自語：「此人信義剛腸，可以為劍仙……」	Yan Chixia murmurs to himself: "This man is faithful and steel-hearted; he could become a sword immortal..."
 燕赤霞道：「箱子裡是我的劍。昨夜有個夜叉來窺探，被它削了一下，逃了。」	Yan Chixia says: "In the case is my sword. Last night a yaksha came prying, got a slash from it, and ran."
 燕青	Yan Qing
+燕青再上東京，通過李師師見到了宋徽宗，說明梁山眾人一心報國。皇帝派宿太尉帶著詔書來到梁山，宋江率眾跪接，受了招安。梁山好漢拆了山寨，進京朝見，從此成了朝廷的兵馬。	Yan Qing went to the capital again and, through Li Shishi, met Emperor Huizong himself, telling him the Liangshan men wished only to serve the realm. The emperor sent Marshal Su with an edict to Liangshan, and Song Jiang and all his band knelt to receive it and accepted the amnesty. They tore down the stronghold, went to the capital to pay homage, and became soldiers of the court.
 燕青房	Yan Qing's Room
 燕青拿起洞簫吹了一曲，聲音清亮。	Yan Qing picks up his flute and plays a tune, clear and bright.
 燕青撲	Yan Qing's Wrestling
+燕青救主	Yan Qing Saves His Master
 燕青笑嘻嘻地拱手：「兄弟，有空切磋一下相撲？」	Yan Qing smiles and clasps his hands: "Brother, fancy a bout of wrestling sometime?"
 營中一條大道直通關下，馬蹄聲、號角聲此起彼落。	A broad road through the camp runs straight to the foot of the pass, the sound of hooves and horns rising one after another.
 營中大道	Camp Road
@@ -4785,6 +4866,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 王生摸著胸口：「那個道士說我身上有邪氣，真是胡說八道。」	Scholar Wang touches his chest: "That Taoist says there's evil air about me; what nonsense."
 王生的書齋，門戶緊閉。屋裡似乎還藏著一個人。	Scholar Wang's study, its doors shut tight. Someone else seems to be hidden inside.
 王生笑嘻嘻地說：「近來交了好運，路上遇見一位絕色佳人，被大婦虐待逃出來的，我把她藏在書齋裡了……噓，別聲張。」	Scholar Wang grins: "I've had some luck lately; I met a peerless beauty on the road, run away from a cruel first wife, and I've hidden her in my study... shh, don't tell."
+王進母子路過史家村借宿，見莊主的兒子史進身上刺著九條青龍，正在練棒，便點撥了幾句。史進不服，一交手就被打翻，從此拜王進為師，學成十八般武藝。後來史進與少華山的朱武、陳達、楊春結交，惹了官司，燒了莊子出走江湖。	On the road Wang Jin and his mother lodged at the Shi village and found the squire's son Shi Jin, nine green dragons tattooed on his body, practising the staff. Wang Jin offered a word of advice; Shi Jin took offence, was thrown at the first exchange, and became his pupil, learning all eighteen weapons. Later he befriended the outlaws of Mount Shaohua, fell foul of the law, burned his own manor and took to the rivers and lakes.
+王進私走延安府	Wang Jin Slips Away to Yan'an
 玻璃	glass
 珍珠冠|盜冠|九龍冠	pearl crown|stealing the crown|Nine Dragon Crown
 現在只有繁體中文。之後加入其他語言，就可以在這裡切換。	Only Traditional Chinese for now. When other languages are added, you can switch here.
@@ -4875,6 +4958,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 當舖朝奉抬起眼皮：「客官眼光精明，是做買賣的人。好東西拿來，我給好價錢。」	The pawnbroker raises his eyelids: "You have a shrewd eye, sir, a trader's eye. Bring me good things, and I'll give you good prices."
 當舖朝奉翻了翻帳簿：「前些日子有人當了一枝迷穀，說是招搖山上的，佩著不會迷路。死當了，你要就買去。」	The pawnbroker leafs through his ledger: "A while back someone pawned a sprig of mige; said it was from Mount Zhaoyao, and wearing it you never lose your way. It wasn't redeemed; if you want it, buy it."
 病尉遲	the Sickly General
+病尉遲孫立是登州的提轄，與祝家莊的教師欒廷玉是同門師兄弟。他假意帶兵來助祝家，住進莊裡做了內應。到了約定的日子，梁山大軍四面攻打，孫立在莊裡放火，打開莊門，裡應外合，終於打破了祝家莊。	Sun Li the Sick Yuchi, an officer of Dengzhou, had studied under the same master as Luan Tingyu, the Zhu manor's instructor. He pretended to bring troops to help the Zhus, moved into the manor and waited. On the appointed day the Liangshan army attacked from all sides while Sun Li set fires within and threw open the gates, and so at last the Zhu manor fell.
+病關索楊雄、拚命三郎石秀和鼓上蚤時遷投奔梁山，路過祝家店歇宿。時遷手癢，偷了店裡報曉的公雞來吃，被店家發現。三人放火燒了店，時遷卻被祝家莊的人捉了去。楊雄、石秀上山求救，引出了梁山與祝家莊的一場大戰。	Yang Xiong the Sick Guan Suo, Shi Xiu the Daredevil and Shi Qian the Flea on a Drum were on their way to join Liangshan when they put up at the Zhu family inn. Shi Qian could not keep his hands still and stole the inn's crowing rooster to eat. Caught out, they set the inn on fire, but Shi Qian was captured by the Zhu manor's men. Yang Xiong and Shi Xiu went up the mountain for help, and so began the great war between Liangshan and the Zhu manor.
 登基為帝	ascending the throne as emperor
 登天石階	Heaven-Climbing Stair
 發財|賺錢|搵錢|差事|銀子	get rich|make money|earn money|work|silver
@@ -4937,6 +5022,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 監牢	Jail
 盤陀路	Coiling Path
 盧俊義|主人	Lu Junyi|master
+盧俊義不肯落草，回到大名府，卻發現管家李固早與他的妻子私通，把他告成梁山同黨。盧俊義被打入死牢，又被押往沙門島，路上公人要害他，被家僕浪子燕青一箭一個射死救下。後來梁山大軍打破大名府，救出盧俊義，捉了李固和那婦人。	Lu Junyi refused to turn outlaw and went home to Daming, only to find his steward Li Gu had been carrying on with his wife and had denounced him as one of the Liangshan band. He was thrown into the death cell, then sent off to exile; on the road the guards tried to kill him, and his servant Yan Qing the Prodigy shot them both with his crossbow and saved him. Later the Liangshan army broke into Daming, freed Lu Junyi and seized Li Gu and the woman.
+盧俊義捉了史文恭，卻把寨主之位讓給宋江。好漢越聚越多，聚義廳改名忠義堂。一天夜裡做法事，天上降下一塊石碣，上面刻著一百單八人的名號，三十六天罡、七十二地煞，各依天命排定了座次。宋江坐了第一把交椅，盧俊義第二，眾人歃血為盟，同生共死。	Lu Junyi captured Shi Wengong but yielded the chief's seat to Song Jiang. As more and more heroes gathered, the Hall of Brotherhood was renamed the Hall of Loyalty. One night, during a great rite, a stone tablet fell from the sky carved with all one hundred and eight names, thirty-six stars of heaven and seventy-two of earth, and each took his seat as heaven had ordered. Song Jiang sat in the first chair, Lu Junyi in the second, and they swore in blood to live and die together.
 盧家莊正廳	Main Hall of the Lu Manor
 盧家莊的高牆。	The high walls of the Lu manor.
 盧方	Lu Fang
@@ -5015,6 +5102,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 石秀	Shi Xiu
 石秀低聲道：「兄弟也摸進來了？好本事。」	Shi Xiu says quietly: "You got in too, brother? Good work."
 石秀在前面領路，見了白楊樹就轉彎，一路走回盤陀路口。	Shi Xiu leads the way, turning wherever there's a white poplar, all the way back to the mouth of the coiling path.
+石秀扮作賣柴的混進莊去打探，遇見鍾離老人，得知了竅門：『只看有白楊樹便轉彎』。可是祝家莊早已拔去白楊樹，又在夜裡用燈號指引伏兵，梁山第二次進攻又折了人馬。後來吳用看破燈號，射落指揮的燈籠，梁山才穩住陣腳。	Shi Xiu slipped into the manor disguised as a firewood seller and learned the secret from old Zhongli: 'turn wherever you see a white poplar'. But the manor had already pulled up the poplars and by night guided its ambushers with lanterns, and the second attack also cost Liangshan dearly. Only when Wu Yong saw through the signals and shot down the guiding lantern did they hold their ground.
 石秀望著莊門：「吊橋拉起來了，不帶人馬打不進去。」	Shi Xiu looks at the manor gate: "The drawbridge is up; without troops there's no getting in."
 石秀道：「莊門有吊橋，門樓上全是弓弩，憑一兩個人打不進去，得帶兵來攻。哥哥那裡可以點兵。」	Shi Xiu says: "The manor gate has a drawbridge and the gate tower is full of bows and crossbows; one or two men can't break in. You need to bring troops. Brother Song can muster them for you."
 石頭	stone
@@ -5098,6 +5186,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 禪讓	Abdication
 禪讓|天下|社稷|江山	abdication|the realm|the state|rivers and mountains
 秀才	Licentiate
+私放晁天王	Secretly Warning the Heavenly King
 私訊 tell <玩家> <話>；回覆 reply <話>；耳語 whisper <玩家> <話>	tell <player> <words>; reply <words>; whisper <player> <words>
 私訊 {0}：直接打字；指令前面加 /	Message {0}: just type; commands need a / in front
 私訊…	Message…
@@ -5723,9 +5812,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 蓮花	lotus flower
 蓮花|蓮藕|化身	lotus|lotus root|incarnation
 蓮花化身	Lotus Incarnation
+蓼兒洼	Liao'er Hollow
 蔣平	Jiang Ping
 蔣平擘大雙眼打量你：「咦，又有生面人上島？」	Jiang Ping opens his eyes wide and looks you over: "Eh, another stranger on the island?"
 蔣平跳進湖裡，過了很久才在遠處冒出頭來。	Jiang Ping jumps into the lake, and only after a long while does his head pop up far away.
+蔣門神勾結張都監，設計誣陷武松做賊，又買通公人要在飛雲浦害他性命。武松打死押送的公人，回到孟州城，夜入張都監府，在鴛鴦樓上殺了蔣門神、張都監等人，在牆上寫下『殺人者，打虎武松也』。他投奔十字坡，扮作頭陀，去了二龍山。	Jiang allied with Commander Zhang, framed Wu Song as a thief and bribed his guards to kill him at Flying Cloud Bank. Wu Song killed the guards, went back into Mengzhou, broke into the commander's house by night and killed Jiang, Zhang and the rest in the Mandarin Duck Tower, writing on the wall: 'The killer is Wu Song, who killed the tiger.' He went to Crossroads Slope, disguised himself as a wandering monk and went up Mount Erlong.
 蕭史	Xiao Shi
 蕭史|夫君	Xiao Shi|husband
 蕭史|弄玉|鳳臺	Xiao Shi|Nongyu|Phoenix Terrace
@@ -5816,7 +5907,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 蠱雕在半空盤旋，發出嬰兒般的啼聲。	The gudiao circles in the air, crying like a baby.
 蠱雕收起雙翼，停在石上，角尖對著你。	The gudiao folds its wings and perches on a rock, its horn pointed at you.
 蠻牛衝陣	Wild Bull Charges the Line
+血濺鴛鴦樓	Blood in the Mandarin Duck Tower
 行俠仗義	Gallant
+行刑那天，法場四周忽然湧出一群打扮各異的人：賣藝的、挑擔的、推車的，原來是晁蓋帶著梁山好漢喬裝而來。李逵光著膀子，揮著兩把板斧從酒樓上跳下，殺開一條血路。眾人救出宋江、戴宗，在白龍廟聚義，又殺了黃文炳，一起上了梁山。	On execution day a crowd of strangers closed in around the ground: street performers, porters, men pushing barrows. They were Chao Gai and the Liangshan heroes in disguise. Li Kui, bare-chested, leapt from a wine house roof with two axes and cut a bloody path. They freed Song Jiang and Dai Zong, gathered at the White Dragon Temple, killed Huang Wenbing and all went up to Liangshan together.
 行樂圖	Pleasure Scroll
 行禮	pay respects
 行者	the Pilgrim
@@ -5956,6 +6049,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 誅仙陣的陣門，門上掛著一口寶劍，寒光逼人。	The gate of the Immortal-Slaying Array, a treasured sword hanging over it, its cold light piercing.
 認輸	I yield
 語言	Language
+誤入白虎堂	Misled into the White Tiger Hall
 說 say <話>（或 '話）：同一個地方的人聽得到	say <words> (or 'words): heard by everyone in the same place
 說出來：「{0}」	Say it: "{0}"
 說出姜子牙直鉤釣的是什麼	Say what Jiang Ziya fishes for with his straight hook
@@ -6157,6 +6251,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 赤髮鬼	the Red-Haired Devil
 走了過來。	walks up.
 走出萬鏡樓	Out of the Tower of Ten Thousand Mirrors
+走到岡上，酒力發作，武松在一塊大青石上躺下。一陣狂風過後，跳出一隻吊睛白額大蟲。老虎一撲、一掀、一剪，武松都閃了開去；哨棒打在枯樹上斷成兩截，他索性丟了棒，揪住虎頭按在地上，一連打了五七十拳，把老虎打死了。從此打虎英雄的名聲傳遍陽穀縣，知縣請他做了都頭。	On the ridge the wine took hold and Wu Song lay down on a great bluestone. A wild gust blew, and out leapt a tiger with slanting eyes and a white brow. It pounced, it swung, it lashed its tail, and each time he dodged; his staff broke in two against a dead tree, so he threw it away, seized the tiger's head, pressed it to the ground and rained fifty or seventy blows on it until it died. The tiger-killer's fame filled Yanggu county, and the magistrate made him a constable.
 走路	Walk
 走路：北 南 東 西（n s e w）；按地圖上一格就自動走過去；按住搖桿拖動就一直走。	Walking: north south east west (n s e w); tap a square on the map to walk there; hold and drag the joystick to keep walking.
 走進鏡中	walk into the mirror
@@ -6324,6 +6419,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 連不上房間，可能房號錯了或房主已經離線。	Couldn't reach the room; the code may be wrong or the host has gone offline.
 連接各國的木棧橋。	Wooden jetties linking the different lands.
 連環馬|鉤鐮槍	chained horses|hook-sickle spear
+連環馬與鉤鐮槍	Chained Horses and Hooked Spears
 連線中・	Connecting:
 連線出錯：{0}	Connection error: {0}
 進不了房間：{0}	Couldn't enter the room: {0}
@@ -6463,6 +6559,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 酒袋	wineskin
 酒足飯飽	Fed and wined
 醉打	Drunken Strike
+醉打蔣門神	Drunk, Beating Jiang the Door God
 醉打金樽	Drunken Golden Goblet
 醉李	Drunken Li
 醉李哼著小曲，越唱越走調。	Drunken Li hums his ditty, going more off-key with every line.
@@ -6891,6 +6988,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 願者上鉤	Those Who Are Willing Take the Hook
 風塵三俠	The Three Heroes of the Wind and Dust
 風火輪	Wind-Fire Wheels
+風雪山神廟	Snowstorm at the Mountain God's Temple
 飛劍	flying sword
 飛劍取首	Flying Sword Takes the Head
 飛劍斬黃龍	Flying Sword Slays the Yellow Dragon
@@ -6973,6 +7071,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 高人|師父	masters|master
 高俅|東京	Gao Qiu|Bianjing
 高俅|高太尉|官軍	Gao Qiu|Marshal Gao|government troops
+高俅原是東京一個踢球的浮浪子弟，靠著一腳好球得了端王歡心，端王做了皇帝，便把他一路升作殿帥府太尉。他上任頭一件事，就是報復當年打過他的王教頭之子王進。王進只好連夜帶著老母逃出東京，投奔延安府。	Gao Qiu had been an idler of the capital who played football; one fine kick won the favour of Prince Duan, and when the prince became emperor Gao rose to be Grand Marshal. His first act in office was revenge on Wang Jin, son of the drill master who had once beaten him. Wang Jin fled the capital by night with his old mother, heading for Yan'an.
+高俅親自帶兵，調來十節度使，又造了大批戰船來攻水泊。阮氏三雄和張順在水裡大顯身手，張順帶人潛到船底鑿穿船板，戰船紛紛沉沒，高俅落水被活捉。宋江卻以禮相待，放他回京，只盼他在皇帝面前替梁山說好話。	Gao Qiu came himself with the forces of ten military governors and a great fleet built to attack the marsh. The Ruan brothers and Zhang Shun showed their skill in the water: Zhang Shun's men swam under the ships and bored through their hulls, ship after ship went down, and Gao Qiu fell into the water and was captured. Song Jiang treated him courteously and let him go back to the capital, hoping he would speak well of them to the emperor.
 高唐州的高廉會妖法，梁山兵馬屢戰屢敗。吳用想起公孫勝，派戴宗和李逵到二仙山去請。羅真人起初不肯放人，李逵性急，夜裡竟要去砍真人，反被戲弄一番。最後羅真人傳了五雷天心正法，公孫勝下山破了高廉的妖術。	Gao Lian of Gaotang knew sorcery, and Liangshan lost battle after battle. Wu Yong thought of Gongsun Sheng and sent Dai Zong and Li Kui to Erxian Mountain to fetch him. Master Luo would not let him go at first; hot-headed Li Kui crept out at night to cut the master down and was made a fool of instead. In the end Master Luo taught the Five Thunders, and Gongsun Sheng went down the mountain and broke Gao Lian's spells.
 高大的關牆。	The towering wall of the pass.
 高大的青磚城牆。	A tall bluestone town wall.
@@ -6998,6 +7098,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 高老莊降妖	Subduing the Demon at Gao Village
 高聳的山崖。	A towering crag.
 高高的櫃檯後面坐著朝奉，檯面上有個小窗口。身後的架子上擺滿別人當下的衣褲兵器、古玩雜物。	The pawnbroker sits behind a high counter with a little window in it. On the shelves behind him are the clothes, weapons, curios and odds and ends others have pawned.
+鬥殺西門慶	Killing Ximen Qing
 鬥蟲	cricket fighting
 鬥蟲 cricket <人> <賭注>：用你身上最強的一隻蟋蟀，跟養蟲的人賭一場。蟲越強，越容易贏；輸了的蟲，可能會死	cricket <person> <stake>: pit your strongest cricket against a cricket keeper's for a bet. The stronger the cricket, the likelier it wins; a losing cricket may die
 鬥蟲 {0}	Cricket fight {0}
@@ -7017,6 +7118,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 魯智深	Lu Zhishen
 魯智深一巴掌拍在你背上：「好！是條漢子！灑家的拳頭，你學去！」	Lu Zhishen slaps you on the back: "Good! A real man! Learn this monk's fists!"
 魯智深一手提起禪杖，舞得呼呼作響。	Lu Zhishen picks up his monk's staff in one hand and whirls it till it roars.
+魯智深到了大相國寺，被派去看守菜園。附近的潑皮想把他推進糞坑，反被他一個個踢了下去，從此服服貼貼。菜園邊一棵垂楊柳上老鴉聒噪，魯智深脫了直裰，雙手抱住樹身，連根拔了起來。牆外經過的林沖看得喝采，兩人結為兄弟。	At the Great Xiangguo Temple Lu Zhishen was set to guard the vegetable garden. The local layabouts tried to tip him into the cesspit and were kicked in one by one themselves, and after that they served him. When crows cawed in a weeping willow by the garden, he stripped off his robe, wrapped his arms round the trunk and pulled it up by the roots. Lin Chong, passing by the wall, cheered, and the two became sworn brothers.
+魯智深坐化	Lu Zhishen Passes Away
 魯智深大笑：「哈哈！來來來，陪灑家吃碗酒！」	Lu Zhishen laughs aloud: "Ha ha! Come, come, have a bowl with this monk!"
 魯智深拍拍你：「你這身板，灑家一拳下去就散了。先去多吃幾斤牛肉！」	Lu Zhishen pats you: "That frame of yours would fall apart at one punch from this monk. Go and eat a few more catties of beef first!"
 魯智深摸著光頭：「灑家許久不曾打得痛快了。」	Lu Zhishen rubs his bald head: "This monk hasn't had a good fight in a long while."
@@ -7029,6 +7132,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 魯肅送你上了一條紮滿草人的快船，二十條船用長索相連，徑往北岸駛去。	Lu Su sees you aboard a fast boat lined with straw men; twenty boats, joined by long ropes, head straight for the north bank.
 魯肅道：「三更天，到南屏山七星壇上，披髮仗劍，焚香祭風。上了壇，千萬不可出聲。」	Lu Su says: "At the third watch, go up to the Seven Stars Altar on Nanping Mountain, hair loose and sword in hand, and burn incense to pray for wind. Once on the altar, you must not make a sound."
 魯肅道：「二十條快船，每船三十個軍士，船上都用青布為幔，各束草千餘個，分佈兩邊。可是這些草人，能變出箭來嗎？」	Lu Su says: "Twenty fast boats, thirty soldiers to a boat, each hung with blue cloth curtains and lined on both sides with a thousand-odd bundles of straw. But can straw men turn into arrows?"
+魯達逃到代州，得金老的恩人趙員外相助，上五台山出家，法名智深。他戒不了酒肉，兩次喝得大醉，打壞了山門的金剛，鬧得滿寺不安。智真長老只好修書一封，送他到東京大相國寺去，臨行贈他四句偈言。	Lu Da fled to Daizhou, where a patron of old Jin's helped him take vows on Mount Wutai under the name Zhishen. He could not give up meat and wine; twice he came back roaring drunk, smashed the guardian statues at the gate and turned the monastery upside down. Abbot Zhizhen wrote him a letter to the Great Xiangguo Temple in the capital and sent him off with a four-line verse.
 鮮魚	fresh fish
 鯉魚	carp
 鯖魚|夢	mackerel|dream

@@ -254,6 +254,13 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   `quests` and `people` show under it (`sagaLinks`, 想親身走一遭？): each quest with its giver, 去找<giver> (a walk) or, standing
   by them, 問<giver>「<first askTopic word>」 / 向<giver>接任務; done ones ✓, ones in hand 在辦, failed ones gone; people with 去見 /
   見 (their menu). checkContent checks the ids.
+  Length (owner 2026-12-21: 「大作最少每部 50 回，否則連劇情都看不出來；其他會散亂形式在四處出現，與任務相關」): each great book gets
+  at least 50 chapters, a book at a time (水滸傳 done: 52, from 洪太尉誤走妖魔 to 蓼兒洼; 三國, 西遊, 封神, 三俠五義 still short);
+  the lesser stories stay scattered as places and quests. Several chapters may share a room: arriving reads every chapter
+  that comes next there (`sagaStep` runs on; one event from the first), and the sheet pages through what was read (‹ 上一回 /
+  下一回 ›). Chapters are edited in data/sagas.ts (English added to en.tsv by hand, then merge.mjs).
+  The newcomer's road leads on into them (owner: 「大劇情起點要與新手任務接上」): once the 引導 chain is done, `guideTarget` is the
+  storyteller while no book is followed, then the next chapter of a followed book (帶路→《水滸傳》第 n 回), and 指引 says so.
 
 ## Direction (decided)
 - Rewrite in TypeScript ("route A"). Do NOT copy code or text from 侠客行 / XKX libs or any MUD without

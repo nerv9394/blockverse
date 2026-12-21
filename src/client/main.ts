@@ -829,7 +829,17 @@ function guideTarget(): { x: number; y: number; name: string } | undefined {
     return npcSpot(q.giver);
   }
   const next = nextGuide();
-  return next ? npcSpot(next.giver) : undefined;
+  if (next) return npcSpot(next.giver);
+  // the newcomer's steps done, the main stories carry on (owner 2026-12-21: 「大劇情起點要與新手任務接上」): to the
+  // storyteller while no book is followed, then to the next chapter of the first book that has one
+  const followed = Object.keys(m.sagas ?? {}).filter((id) => C.sagas.has(id));
+  if (!followed.length) { const t = C.npcs.list().find((n) => n.sagas); return t ? npcSpot(t.id) : undefined; }
+  for (const id of followed) {
+    const nx = sagaNext(id);
+    const at = nx && game.world.places.findRoom(nx.room);
+    if (nx && at) return { ...at, name: tr("《{0}》第 {1} 回", tr(C.sagas.get(id)!.name), nx.i + 1) };
+  }
+  return undefined;
 }
 /** Which way and how far, in words: 「東北邊約 12 步」. */
 function bearing(x: number, y: number): string {
@@ -927,6 +937,15 @@ function guideView(): void {
   }
   const d = p.character?.destiny ? C.destinies.get(p.character.destiny) : undefined;
   const hint = d?.hints.length ? d.hints[Math.floor(game.time / 30) % d.hints.length] : "";
+  // then the main stories (話本), joined to the newcomer's road
+  const followed = Object.keys(m.sagas ?? {}).filter((id) => C.sagas.has(id));
+  const t = guideTarget();
+  if (!followed.length) {
+    out(tr("【指引】基本的生存本事你都會了。江湖上的大故事，水滸、三國、西遊、封神、三俠五義，都從青石鎮的說書先生說起：去清風茶館找他，選一部書開始追讀（話本），他會告訴你故事從哪裡開始，一回一回走下去就是。不想聽故事也沒關係，拜師學武、學手藝、接任務，隨你。")
+      + (t ? tr("\n說書先生在{0}，按「帶路」自己走過去。", bearing(t.x, t.y)) : ""), "box");
+    return;
+  }
+  if (t) out(tr("【指引】你在追讀的書：下一站是{0}（{1}），按「帶路」自己走過去；也可以按「任務」→「話本」看全部。", t.name, bearing(t.x, t.y)), "box");
   out(tr("【指引】基本的生存本事你都會了：吃東西補氣、受傷敷藥、挖材料、存錢、去哪裡醒來。\n接下來隨你：拜師學武，學手藝，接各人的任務，或者沿官道去茉花村、陷空島看看。手上沒兵器的話，不妨問問張鐵匠有沒有差事；想多賺些銀子，鎮上的零碎活兒不夠，就得出門闖蕩，店小二聽過路客人說過不少。")
     + (d && hint ? tr("\n冥冥之中，你隱約覺得：{0}（不照做也沒關係）", tr(hint)) : ""), "box");
 }
@@ -1876,10 +1895,15 @@ function readSaga(id: string, ch: number): void {
     sagaEl("div", "note-title", c ? tr("第 {0} 回・{1}", ch + 1, tr(c.title)) : tr("開篇")),
     sagaEl("div", "note-text saga-text", tr(c ? c.text : s.intro)),
     ...(c ? sagaLinks(c) : []),
-    ...(following ? sagaNextLine(id) : []),
+    ...(following && !(ch + 1 < (me().martial?.sagas?.[id] ?? 0)) ? sagaNextLine(id) : []),
   ];
+  // page like a book through the chapters read (a chapter's room may hold several in a row)
+  const read = me().martial?.sagas?.[id] ?? 0;
+  const prev = ch - 1, next = ch + 1;
   const buttons = [sagaButton(tr("‹ 話本"), "", () => openSagas(id))];
-  if (following && sagaNext(id)) buttons.push(sagaButton(tr("帶我去下一回"), "primary", () => sagaGo(id)));
+  if (ch >= 0 && prev >= -1) buttons.push(sagaButton(prev < 0 ? tr("‹ 開篇") : tr("‹ 上一回"), "", () => readSaga(id, prev)));
+  if (next < read && next < s.chapters.length) buttons.push(sagaButton(tr("下一回 ›"), "primary", () => readSaga(id, next)));
+  else if (following && sagaNext(id)) buttons.push(sagaButton(tr("帶我去下一回"), "primary", () => sagaGo(id)));
   showSagaSheet(tr("《{0}》", tr(s.name)), body, buttons);
 }
 /** The books: those followed with their chapters read, the rest to begin at the storyteller. One book opened: `id`. */

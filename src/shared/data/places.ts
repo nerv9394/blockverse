@@ -2834,12 +2834,12 @@ PLACES.push({
     "gg:gg",
     "gg:gg",
   ],
-  legend: { "h": { tile: "house", room: "yl_house" }, "J": { tile: "hall", room: "yl_prison" }, "g": { tile: "grass", room: "yl_town" }, ":": { tile: "road", room: "yl_path" } },
+  legend: { "h": { tile: "house", room: "ylc_house" }, "J": { tile: "hall", room: "ylc_prison" }, "g": { tile: "grass", room: "ylc_town" }, ":": { tile: "road", room: "ylc_path" } },
   rooms: {
-    yl_house: { name: "民居", desc: "小城裡的民居。" },
-    yl_prison: { name: "羑里監", desc: "囚禁西伯侯姬昌的地方，牆上刻滿了卦象，據說他在這裡把八卦演成了六十四卦。" },
-    yl_town: { name: "羑里城", desc: "一座小城，百姓說起西伯侯，都說他是個好人。" },
-    yl_path: { name: "城外小路", desc: "通往羑里的小路。" },
+    ylc_house: { name: "民居", desc: "小城裡的民居。" },
+    ylc_prison: { name: "羑里監", desc: "囚禁西伯侯姬昌的地方，牆上刻滿了卦象，據說他在這裡把八卦演成了六十四卦。" },
+    ylc_town: { name: "羑里城", desc: "一座小城，百姓說起西伯侯，都說他是個好人。" },
+    ylc_path: { name: "城外小路", desc: "通往羑里的小路。" },
   },
 });
 PLACES.push({

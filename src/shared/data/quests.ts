@@ -248,7 +248,7 @@ export const QUESTS: QuestDef[] = [
     done: "童子笑著說：「先生說了，客官的誠心，他都知道了。」",
     goal: { secret: { room: "lz_yard", waits: 24, hint: "先生在草堂上睡著，在階下等他醒來，不要出聲",
       text: "你在階下拱立，等了許久。先生翻身起來，口吟詩曰：「大夢誰先覺？平生我自知。草堂春睡足，窗外日遲遲。」\n先生整衣出迎，與你促膝長談，指點天下大勢，你只覺得茅塞頓開。臨別時，先生說：「我有一套步法，是從八陣裡化出來的，你若想學，儘管來找我。」" } },
-    reward: { exp: 1500, pot: 800 },
+    reward: { exp: 1500, pot: 800, item: { id: "renshenguo", count: 1 } },
   },
   // 《封神演義》 闡教 and 截教 (修士 only)
   {
@@ -1595,9 +1595,9 @@ export const QUESTS: QuestDef[] = [
   {
     id: "djs-xiahou", name: "定軍山", giver: "huangzhong", askTopic: "夏侯淵|定軍山", minExp: 150000, mortal: true,
     intro: "黃忠大笑：「好！你打頭陣，老夫隨後就到！」",
-    done: "黃忠提刀趕到，見夏侯淵已倒，撫掌大笑：「好漢子！這頭功算你的！」",
+    done: "黃忠提刀趕到，見夏侯淵已倒，撫掌大笑：「好漢子！這頭功算你的！這口刀跟了老夫三十年，送你了。」",
     goal: { kill: { npc: "xiahouyuan", count: 1 } },
-    reward: { exp: 15000, pot: 4000, virtue: 10 },
+    reward: { exp: 15000, pot: 4000, virtue: 10, item: { id: "huangzhongdao", count: 1 } },
   },
   {
     id: "wzy-qixing", name: "七星燈", giver: "jiangwei", askTopic: "七星燈|丞相|祈禳", minExp: 20000,
@@ -1609,8 +1609,30 @@ export const QUESTS: QuestDef[] = [
   {
     id: "wz-shouyuan", name: "夜守果園", giver: "mingyue", askTopic: "人參果|果子|果樹", minExp: 10000,
     intro: "明月低聲：「夜裡果園裡不許出聲，你可別說話，也別走開。」",
-    done: "明月笑道：「果子一個不少！師父回來，定要誇我。」他從袖裡摸出一把丹砂似的東西塞給你：「這是觀裡的一點心意。」",
+    done: "明月笑道：「果子一個不少！師父回來，定要誇我。」他從果樹上輕輕敲下一個人參果，用絲帕包好塞給你：「師父吩咐過，守夜的人可得一個。千萬別讓八戒那樣的人知道。」",
     goal: { secret: { room: "wz_orchard", night: true, waits: 24, hint: "夜裡在人參果園裡一聲不響地守著", text: "月光照著果樹，枝頭的果子像嬰兒一樣蜷著，你好像聽見它們在輕輕呼吸。你一聲不響，直到東方發白。" } },
     reward: { exp: 1500, pot: 800 },
+  },
+  // ---------- errands of the places added in world generations 47-50 ----------
+  {
+    id: "pd-yinjiao", name: "平頂山除妖", giver: "pingding-shanshen", askTopic: "大王|銀角|葫蘆", minExp: 40000,
+    intro: "山神千恩萬謝：「千萬記住，他叫你的名字，你可別答應！」",
+    done: "山神喜得直搓手：「好漢除了銀角，小神這差事總算不用當了！這是山裡長的一點東西，不成敬意。」",
+    goal: { kill: { npc: "yinjiao", count: 1 } },
+    reward: { exp: 5000, pot: 1500, virtue: 15, item: { id: "lingzhi", count: 3 } },
+  },
+  {
+    id: "ccg-huli", name: "車遲國鬥法", giver: "chechi-seng", askTopic: "大仙|國師|虎力", minExp: 35000,
+    intro: "苦役僧跪下磕頭：「那大仙會些妖法，施主小心！」",
+    done: "五百個和尚扔下車子，歡呼起來。苦役僧捧著一包銀子：「這是大家湊的，施主收下吧。」",
+    goal: { kill: { npc: "huli", count: 1 } },
+    reward: { exp: 4500, pot: 1300, money: 15000, virtue: 15 },
+  },
+  {
+    id: "szp-renshen", name: "長生包子", giver: "sunerniang", askTopic: "人參果|長生|五莊觀", minExp: 10000,
+    intro: "孫二娘眼睛一亮：「聽說西邊五莊觀有種果子，聞一聞活三百六十歲。老娘要拿來包包子，賣給那些怕死的財主！你若弄得一個來，我重重有賞。」",
+    done: "孫二娘捧著人參果左看右看，忽然嘆了口氣：「這東西，包進包子裡太可惜了。」她把果子收進懷裡，又塞給你一大包銀子：「張青那死鬼要是吃了，說不定能多陪我幾年。」",
+    goal: { bring: { item: "renshenguo", count: 1 } },
+    reward: { exp: 2000, pot: 600, money: 30000 },
   },
 ];

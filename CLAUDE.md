@@ -17,7 +17,8 @@ Reply to the owner in Cantonese (Traditional Chinese).
   many: 唐傳奇, 宋元話本, 三言二拍, 《聊齋志異》, 《閱微草堂筆記》, 《搜神記》, 《太平廣記》, 《儒林外史》, 《鏡花緣》, 《說岳》, 《說唐》…
 - How they mix (Claude's design, 2026-12-13): one timeless 江湖, no forced chronology. Each source arrives as scattered
   places (`scene` / `sect`, new world generations) whose own text keeps its era and words; heroes of different books meet
-  only as passers-by and in hints. Stories follow the originals (a famous episode becomes a puzzle: 三碗不過岡 and the
+  only as passers-by and in hints, except that side errands may cross over (owner 2026-12-21: 「有分支劇情可以考慮 cross over」;
+  first one: 水滸's 孫二娘 ~人參果 長生包子 wants 西遊's 人參果 from 五莊觀's 夜守果園). Stories follow the originals (a famous episode becomes a puzzle: 三碗不過岡 and the
   tiger at night, 三顧茅廬, 祖師's 打三下 riddle). Bridges from 凡人 to 修仙 are the books' own Taoists: 水滸 公孫勝 and
   羅真人 (二仙山), 三國 左慈, 于吉, 南華老仙 (天書), 華佗 (青囊書); 西遊 求道 at 方寸山 makes a 修士 (done). 封神's 闡教
   (玉虛宮, 元始天尊) and 截教 (碧遊宮, 通天教主) are the 修士 sects, with 法寶 as items; 西遊 gives 七十二變 / 筋斗雲.
@@ -565,7 +566,11 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   封神臺守者; 金老 and 鄭屠, 白勝, 武大郎, 孫二娘, 施恩 and 蔣門神, 江州酒保, 晁蓋, 盧俊義, 曾長官; 樓桑村酒保, 呂伯奢, 黃忠 and 夏侯淵,
   姜維, 麥城守卒, 孟獲; errands (askTopic): 拳打鎮關西 (kill 鄭屠, 正 15), 通天河除妖, 盤絲嶺除蛛 (three), 西天取經路 (唐太宗: walk
   to 靈山大雷音寺, minExp 50000), 軒轅墳老狐, 定軍山 (kill 夏侯淵, mortal), 七星燈 (silent night watch in the 中軍帳), 夜守果園
-  (silent night watch in the 人參果園); each linked from its 話本 chapter (links may now be keyed by chapter title); gen 38 adds no place but spreads them out (owner 2026-12-14, the map was too crowded: `SPREAD_GEN`, scattered places keep `PLACE_GAP` 20 cells apart and move further out when crowded, so the farthest stand ~160 cells from 青石鎮). Balance rule: race bonuses sum to the same
+  (silent night watch in the 人參果園, gives a 人參果, a strong food); 定軍山 gives 黃忠的大刀 (blade 42); a second batch gives
+  every one of those places someone (山神 and 土地, 法明長老, 漁翁, 銀角大王 (平頂山除妖 from the 山神: kill, three 靈芝), 烏雞國太子,
+  苦役僧 and 虎力大仙 (車遲國鬥法), 小鑽風, 莊院主母, 女媧宮廟祝, 羑里獄卒, 蘇護, 孟津艄公, 牧野老兵, 包大嫂, 金龍寺惡僧, 陳琳, 史進,
+  智真長老, 公人董超, 李鬼, 高廉, 遼兵, 督郵, 陳宮, 許攸, 嚴顏, 馬謖 and more); each linked from its 話本 chapter (links may now be
+  keyed by chapter title); gen 38 adds no place but spreads them out (owner 2026-12-14, the map was too crowded: `SPREAD_GEN`, scattered places keep `PLACE_GAP` 20 cells apart and move further out when crowded, so the farthest stand ~160 cells from 青石鎮). Balance rule: race bonuses sum to the same
   total; anything a player can author must be checked by the shared rules.
 - Traits from the description (owner 2026-12-10, reworked 2026-12-11: not a rigid keyword list; special wording may hide
   a trait, never one or two characters): `C.traits` (data/traits.ts), each with weighted regex `cues` and a `need`.
@@ -649,6 +654,10 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   `loadAllLocales` runs when it hosts or joins a room, so names typed or replayed in English (a guest's commands, a journal
   brought in with 帶入) are understood by a Chinese host and the other way (owner 2026-12-18: 帶入 failed). A failed
   replay says which step and why (`verifyImport`).
+- Changing world (owner 2026-12-21: 「換世界時 full screen」): `changeWorld(label, run)` / `curtainUp` / `curtainDown` in main.ts put
+  up `#curtain` (the loading page's look, built on first use, styled at the end of style.css) before ☰'s world rows, a new world,
+  rebirth and leaving a room, and while joining a room until `guestReady` (or an error / denial; never longer than 15 s);
+  it stays at least 450 ms and fades.
 - A full-screen loading page (`#splash`, put into index.html by scripts/copy-public.mjs with its own inline style, since
   style.css may be what is still loading; owner 2026-12-18: 「長時間離開回來後先出 loading 畫面全 screen，得內容準備好再顯示」)
   covers the page from the first moment: the 方寸 seal, the name, a running bar and 載入中; after 8 s it adds that a slow

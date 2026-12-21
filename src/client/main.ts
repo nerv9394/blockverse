@@ -1154,7 +1154,7 @@ function onEvent(e: SessionEvent): void {
     }
     case "notice": out(e.text, "sys"); break;
     case "verdict": out(e.ok ? tr("評定通過！") : tr("評定不通過：{0}", e.reason ?? ""), e.ok ? "good" : "err"); if (!e.ok) guestReady(); break;
-    case "denied": rejoin = null; out(tr("進不了房間：{0}", e.reason), "err"); backHome(tr("回到你自己的世界。")); break;
+    case "denied": rejoin = null; curtainDown(); out(tr("進不了房間：{0}", e.reason), "err"); backHome(tr("回到你自己的世界。")); break;
     case "closed": lostHost(); break;
   }
 }
@@ -2765,6 +2765,38 @@ function playerColor(id: string): string {
 
 // ---------- worlds ----------
 
+// 換世界 (owner 2026-12-21: 「換世界時 full screen」): a full-screen curtain like the loading page covers the change of
+// world, so the old world's card and buttons never show under the new one; it lifts once the new world is drawn.
+let curtainAt = 0, curtainTimer = 0;
+function curtainUp(label: string): void {
+  let c = document.getElementById("curtain");
+  if (!c) {
+    c = document.createElement("div");
+    c.id = "curtain";
+    c.setAttribute("role", "status");
+    c.innerHTML = '<div class="cu-in"><div class="cu-seal">方寸</div><div class="cu-label"></div><div class="cu-bar"><i></i></div></div>';
+    document.body.append(c);
+  }
+  c.querySelector(".cu-label")!.textContent = label;
+  c.classList.remove("done");
+  c.hidden = false;
+  curtainAt = Date.now();
+  clearTimeout(curtainTimer);
+  curtainTimer = window.setTimeout(curtainDown, 15000); // never stuck behind it
+}
+function curtainDown(): void {
+  const c = document.getElementById("curtain");
+  if (!c || c.hidden) return;
+  clearTimeout(curtainTimer);
+  const wait = Math.max(0, 450 - (Date.now() - curtainAt));
+  curtainTimer = window.setTimeout(() => { c.classList.add("done"); curtainTimer = window.setTimeout(() => { c.hidden = true; }, 350); }, wait);
+}
+/** Cover the screen, let it paint, change world, then lift the curtain. */
+function changeWorld(label: string, run: () => void): void {
+  curtainUp(label);
+  requestAnimationFrame(() => requestAnimationFrame(() => { try { run(); } finally { if (mode === "local") curtainDown(); } }));
+}
+
 function openWorld(seed: string, note?: string): void {
   stopNetwork();
   mode = "local";
@@ -2815,7 +2847,7 @@ function openWorlds(): void {
     const who = here ? game?.players.get(ME)?.character?.name : undefined;
     sub.textContent = here ? (who ? tr("目前・{0}", who) : tr("目前")) : whenText(w.updated);
     open.append(name, sub);
-    open.onclick = () => { closeSheet(); if (!here) openWorld(w.seed); };
+    open.onclick = () => { closeSheet(); if (!here) changeWorld(tr("前往世界「{0}」……", w.seed), () => openWorld(w.seed)); };
     const del = document.createElement("button");
     del.className = "del"; del.textContent = tr("刪除");
     del.onclick = () => {
@@ -2900,7 +2932,7 @@ function removeWorld(seed: string): void {
   stopNetwork();
   const fresh = randomSeed();
   closeSheet();
-  openWorld(fresh, tr("世界「{0}」已經刪除，你的角色也隨之消逝。你在新世界「{1}」重新出生。", seed, fresh));
+  changeWorld(tr("重生於新世界「{0}」……", fresh), () => openWorld(fresh, tr("世界「{0}」已經刪除，你的角色也隨之消逝。你在新世界「{1}」重新出生。", seed, fresh)));
 }
 
 function closeSheet(): void { $("worldSheet").hidden = true; }
@@ -2956,6 +2988,7 @@ function joinOnline(code: string, pass: string, create: { pass: string; seed: st
   if (!roomServer()) { out(tr("線上房的伺服器還沒設定好。"), "err"); return; }
   save();
   out(create ? tr("正在伺服器上開房……") : tr("正在連去線上房 {0}……", code), "sys");
+  curtainUp(code === "public" ? tr("前往公開世界……") : create ? tr("正在開房……") : tr("前往房間 {0}……", code));
   const uid = guestUid();
   const name = me().character?.name ?? tr("旅人");
   const token = rejoin;
@@ -2970,6 +3003,7 @@ function joinOnline(code: string, pass: string, create: { pass: string; seed: st
     if (create) out(tr("房間開好了。\n房號：{0}　密碼：{1}\n把房號和密碼給朋友，他們在 ☰ →「多人房間」→「加入房間」填上就能進來。大家都下線了房間也還在，下次在 ☰ 的「多人房間」按那個房間就行。", code, pass), "good");
   }, (msg) => {
     stopNet = null;
+    curtainDown();
     if (token !== rejoin) return;
     out(msg, "err");
     if (rejoin?.code === code && rejoin.left-- > 0) { const r = rejoin; setTimeout(() => { if (rejoin === r && mode === "local") joinOnline(code, pass, null); }, 3000); }
@@ -3080,6 +3114,7 @@ function startJoin(code: string, pass?: string): void {
 }
 
 function guestReady(): void {
+  curtainDown();
   game = session.game();
   takeTries = 0;
   save();
@@ -3140,7 +3175,7 @@ function leaveRoom(): void {
     save(); // your copy of the room stays, so it can be opened again
     stopNetwork();
     mode = "local";
-    openWorld(localSeed, tr("你離開了房間，回到自己的世界。房間交給還在的朋友；之後可以在 ☰ 的「多人房間」再進去。"));
+    changeWorld(tr("回到自己的世界……"), () => openWorld(localSeed, tr("你離開了房間，回到自己的世界。房間交給還在的朋友；之後可以在 ☰ 的「多人房間」再進去。")));
     return;
   }
   backHome(tr("已經離開房間。"));
@@ -3393,7 +3428,7 @@ $<HTMLFormElement>("newWorld").addEventListener("submit", (e) => {
   e.preventDefault();
   const seed = $<HTMLInputElement>("seedInput").value.trim() || randomSeed();
   closeSheet();
-  openWorld(seed);
+  changeWorld(tr("開闢新世界「{0}」……", seed), () => openWorld(seed));
 });
 document.addEventListener("visibilitychange", () => { if (document.hidden) save(); });
 window.addEventListener("pagehide", save);

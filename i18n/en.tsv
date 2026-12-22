@@ -56,8 +56,11 @@
   經驗：{0}　　潛能：{1}\n  身上：{2}　　錢莊：{3}	  Experience: {0}    Potential: {1}\n  Carried: {2}    Bank: {3}
   護甲（{0}）：受傷減 {1}	  Armour ({0}): damage taken −{1}
   護甲：受傷減 {0}	  Armour: reduces wounds by {0}
+  銅人陣：第 {0} 尊\n	  Bronze Array: bronze man {0}\n
+  門派大比：奪魁 {0} 次\n	  Tournament: champion ×{0}\n
   靈石：修士握在手裡運功，可吸收 {0} 點真元；修士之間也拿它當錢用	  Spirit stone: a cultivator holding it while working qi absorbs {0} True Qi; cultivators also use it as money
   食用：{0}	  Eating: {0}
+  高手榜：第 {0} 位\n	  List of Masters: no. {0}\n
   （沒有）	  (none)
   （還沒去過）	  (none yet)
  {0}（斷線）　	 {0} (disconnected)  
@@ -851,6 +854,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}帶著{1}名兵丁守住了{2}！	{0} holds {2} with {1} soldiers!
 {0}帶著另一段經歷回來了。	{0} returns with another stretch of history.
 {0}帶著行裝，踏入這個世界。	{0} shoulders their pack and steps into this world.
+{0}弟子	Disciple of {0}
 {0}往{1}裡投了一張字條。	{0} drops a note into the {1}.
 {0}往{1}邊走了過去。	{0} walks off to the {1}.
 {0}往{1}邊離開了。	{0} leaves to the {1}.
@@ -860,6 +864,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}想和你組隊。（按「答應組隊」就行）	{0} would like to team up with you. (Tap Team up: yes)
 {0}慢慢醒了過來。	{0} slowly comes to.
 {0}打量了你一眼：「江湖上沒聽過閣下的名號。等你做了些俠義之事再說吧。」	{0} looks you over: "I've never heard your name in the jianghu. Come back when you've done some gallant deeds."
+{0}打量你一眼：「各派弟子都是練過的，你先把功夫練好（經驗 5000）再來。」	{0} looks you over. "The schools send trained people. Build up your skills first (experience 5000)."
 {0}把一些{1}賣給了{2}。	{0} sells some {1} to {2}.
 {0}把劍往空中一拋，縱身踏上，化作一道劍光破空而去。	{0} tosses a sword into the air, leaps onto it, and streaks off through the sky as a ray of sword light.
 {0}把錢揣進懷裡：「有錢好辦事。要打誰，你說一聲。」	{0} pockets the money: "Money makes things easy. Tell me whom to hit."
@@ -908,9 +913,12 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}站到{1}身邊，擺明要保護他。	{0} takes a stand beside {1}, plainly guarding them.
 {0}站在這裡。	{0} is standing here.
 {0}站在這裡，一動也不動。（斷線中）	{0} stands here, perfectly still. (disconnected)
+{0}笑道：「閣下排第 {1}，這是各方送來的賀禮。」你得到{2}、{3}。	{0} smiles. "You stand at no. {1}. This is what people have sent you." You get {2} and {3}.
 {0}給了{1}{2}。	{0} gives {1} {2}.
 {0}給了你{1}。	{0} gives you {1}.
+{0}翻翻冊子：「榜上還沒有閣下的名字。去和榜上的人光明正大比試一場，贏了，我就把你寫在他上面。」	{0} leafs through his book. "Your name is not here yet. Have a fair bout with someone who is on the list, win it, and I will write you in above them."
 {0}翻身上馬，一抖韁繩，絕塵而去。	{0} swings up into the saddle, shakes the reins, and gallops off in a cloud of dust.
+{0}胸口的銅片叮噹落地，再也不動了。你闖過了第 {1} 尊！得到{2}。	The bronze plate drops ringing from the chest of {0}, and it moves no more. You have passed bronze man no. {1}! You get {2}.
 {0}脫下龍袍，走下了龍椅。	{0} takes off the dragon robe and steps down from the throne.
 {0}腳下一軟，倒在地上，暈了過去。	{0}'s legs give way; {0} falls to the ground, unconscious.
 {0}裝不下這麼多（還有 {1} 個空位）。	{0} can't hold that many ({1} spaces left).
@@ -932,12 +940,14 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}說：「船錢要 {1} 文。」	{0} says: "The fare is {1} coins."
 {0}讚你是條好漢！	{0} praises you as a true hero!
 {0}賣：	{0} sells:
+{0}走上前去，向{1}拱一拱手。	{0} steps forward and salutes {1}.
 {0}走了過來。	{0} walks up.
 {0}身上已經沒有這麼多了。	{0} no longer has that many.
 {0}身上沒有{1}。	{0} has no {1}.
 {0}身上沒有東西偷。	{0} has nothing to steal.
 {0}躬身道：「謹遵差遣！」	{0} bows: "At your command!"
 {0}迷迷糊糊地醒了過來。	{0} groggily comes to.
+{0}退回牆邊，一動也不動，像從來沒有動過。你還差一點，練練再來。	{0} slides back to the wall and stands as if it had never moved. You are not quite there. Train and come again.
 {0}連線了進來。	{0} has connected.
 {0}運轉真元，衝擊關隘……天上忽然烏雲翻滾，雷聲隆隆，天劫來了！	{0} drives their True Qi against the barrier... suddenly dark clouds roll across the sky and thunder rumbles: the heavenly tribulation has come!
 {0}道：「{1}？小號沒去過那裡的車馬行，不認得路。」	{0} says: "{1}? You haven't been to the carriage house there; we don't know the way."
@@ -971,6 +981,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ~三國|三國演義|劉備|劉皇叔	~Three Kingdoms|Romance of the Three Kingdoms|Liu Bei|Imperial Uncle Liu
 ~三寶|古今盆|遊仙枕	~three treasures|Gujin basin|Wandering Immortal Pillow
 ~三寶|通天窟|費七|腰牌	~three treasures|Heaven-Reaching Grotto|Fei Qi|waist token
+~上一屆|魁首	last champion|champion
 ~下山|徒弟|一句話	Down the mountain|My pupil|One word
 ~丞相|求情|故人	Prime Minister|Mercy|Old friend
 ~中舉|中了|舉人	~passing the exam|passed|Provincial Graduate
@@ -1318,6 +1329,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 　〔{0} {1} 級，你有 {2}〕	  [{0} level {1}, you have {2}]
 　受了傷（要敷藥或運氣）	  Wounded (use medicine or circulate)
 　（加力 {0}）	  (force {0})
+、心得 {0}	, insight {0}
 。	.
 《{0}》	{0}
 《{0}》第 {1} 回	{0}, chapter {1}
@@ -1649,6 +1661,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 【指引】基本的生存本事你都會了：吃東西補氣、受傷敷藥、挖材料、存錢、去哪裡醒來。\n接下來隨你：拜師學武，學手藝，接各人的任務，或者沿官道去茉花村、陷空島看看。手上沒兵器的話，不妨問問張鐵匠有沒有差事；想多賺些銀子，鎮上的零碎活兒不夠，就得出門闖蕩，店小二聽過路客人說過不少。	[Guide] You know the basics of survival now: eating to restore Vitality, salve for wounds, digging materials, saving money, where you wake up.\nWhat next is up to you: find a master and learn martial arts, learn a craft, take people's errands, or follow the high road to Jasmine Village and Hollow Island. If you have no weapon, ask Zhang the blacksmith whether he has any jobs; if you want more silver, the odd jobs in town won't be enough, and you'll have to go out and try your luck; the waiter has heard plenty from passing travellers.
 【江湖】{0}開山立派，創立了「{1}」！	[Jianghu] {0} has founded a new school: "{1}"!
 【第 {0} 號】{1}　（{2}，{3}）\n{4}	[No. {0}] {1}  ({2}, {3})\n{4}
+【門派大比】{0}連勝五場，奪了這一屆的魁首！	[Tournament of the Schools] {0} wins five bouts in a row and is this time's champion!
+【高手榜】	[List of Masters]
 〔話本〕《{0}》第 {1} 回「{2}」：你來到了故事發生的地方。	[Story] "{0}", chapter {1}, "{2}": you have come to where it happened.
 〔話本〕《{0}》第 {1} 回起的 {2} 回都在這裡發生：「{3}」……	[Story] "{0}": {2} chapters from chapter {1} happened here: "{3}"…
 ・	 · 
@@ -1897,6 +1911,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 一個秀才模樣的人，戴一頂桶子樣抹眉梁頭巾，穿一領皂沿邊麻布寬衫，手裡常拿著一條銅鏈。梁山上大大小小的計策，多半出自他手。	A man who looks like a scholar, in a tube-shaped kerchief down to his brows and a wide hemp robe edged in black, usually with a copper chain in his hand. Most of Liangshan's schemes, large and small, are his.
 一個穿短衣的海外商人，腰間鼓鼓的，掛著一串串刻著龍鳳紋的銀錢。他盯著你帶來的貨看。	An overseas merchant in a short coat, his waist bulging with strings of silver coins stamped with dragons and phoenixes. He eyes the goods you've brought.
 一個穿素衣的女子，坐在橋欄上，月光把她的影子和簫的影子疊在一起。	A woman in white on the rail of the bridge. The moon lays her shadow and the flute's one upon the other.
+一個穿著戰袍的老軍官，手邊放著一面銅鑼、一本名冊。	An old officer in a war robe, with a brass gong and a roll of names at his elbow.
 一個穿著虎皮衣裳的獵戶，手裡拿著一把五股叉，滿面愁容。	A hunter in tiger-skin clothes with a five-pronged fork in his hand and a worried face.
 一個穿著蟒袍的年輕王爺，手提一桿金槍，騎在高頭大馬上，神氣十足，看誰都不順眼。	A young prince in a python robe with a golden spear, mounted on a tall horse, full of swagger and scornful of everyone.
 一個穿金戴銀的中年婦人，懷裡抱著一個四五歲的孩子，那孩子卻一直哭著要娘。	A middle-aged woman dripping with gold and silver, holding a child of four or five, but the child keeps crying for his mother.
@@ -2246,6 +2261,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 一雙巧手，天生是做手藝的料。	A pair of clever hands, born for a craft.
 一雙男孩的，一雙女孩的，一年一雙，排了九排。最後一排是空的，不知道是誰，在那裡放了兩根豬鬃和一撮猴毛。	A boy's pair, a girl's pair, a year at a time, in nine rows. The last place is empty. Someone has left two pig's bristles there and a tuft of monkey hair.
 一雙眼睛，又一雙眼睛。最小的那隻一腳高一腳低走過來，聞了聞你的鞋，打了個噴嚏。你數了數，十三隻。洞裡，老的還在打鼾。	A pair of eyes, and another. The smallest comes out unsteadily, sniffs your shoe, and sneezes. You count thirteen. In the den the old ones are still snoring.
+一雙鐵拳	a pair of iron fists
 一面接一面的鏡子，照得四下裡都是你自己。	Mirror after mirror, reflecting you everywhere you look.
 一頂樸素的營帳，帳中擺著一部《春秋》，帳門邊倚著一口青龍偃月刀，刀光冷冷的。	A plain tent with a copy of the Spring and Autumn Annals laid out inside and a Green Dragon Crescent Blade leaning by the door, its gleam cold.
 一頂轎子停了下來，{0}掀開簾子走了出來。	A sedan chair stops, and {0} lifts the curtain and steps out.
@@ -2421,6 +2437,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 上元縣的大堂，兩邊擺著刑具，差人們一見有錢的進來就站直了。	The court of Shangyuan county, instruments of punishment on both sides. The runners stand up straight when money walks in.
 上元縣衙	Shangyuan County Yamen
 上勞山的石徑，越走越陡。	The stone path up Laoshan, steeper with every step.
+上台	Step up
+上台・第 {0} 場	Step up: bout {0}
 上品丈八蛇矛	Superior eighteen-foot snake spear
 上品九齒釘鈀	Superior nine-toothed rake
 上品仿湛盧劍	Superior Sword after Zhanlu
@@ -2892,6 +2910,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你倒下的時候，龍椅上已經坐了別人。你的帝位，沒了。	By the time you fall, someone else is already on the dragon throne. Your throne is gone.
 你停止{0}，還沒化完的都散了。	You stop {0}; what wasn't yet refined disperses.
 你先悄悄在鐘上塗滿了墨，再大聲說：「這鐘最靈，沒偷東西的人摸它，不響；賊一摸，就響！」三個人一個一個進去，又一個一個出來。鐘，一聲也沒有響。	You quietly smear the bell all over with ink, and then say aloud: 'This bell never errs. An honest man may touch it and it is still. A thief touches it, and it rings!' One by one the three go in, and one by one they come out. The bell has not made a sound.
+你光明正大勝了{0}，高手榜上你升到了第 {1} 位！	You beat {0} fair and square, and rise to no. {1} on the List of Masters!
 你公開稱讚{0}。	You publicly praise {0}.
 你冷靜了下來。	You calm down.
 你到了{0}，跳下馬來，兩腿發軟。	You arrive at {0} and jump down from the horse, legs shaking.
@@ -2907,6 +2926,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你加入了「{0}」。	You join "{0}".
 你勒住馬跳了下來，牽回車馬行。租金是不退的。	You rein in and jump down, and lead the horse back to the carriage house. The hire isn't refunded.
 你動了手。老人拍掌大笑：「禽獸負恩如此，還不忍殺，先生是仁人，可也太笨了！」東郭先生也跟著笑了笑，笑得很難看。	You do it. The old man claps and laughs: 'It paid you like that, and still you couldn't bring yourself to! You are a kind man, sir, and a very foolish one!' Master Dongguo laughs too. It is not a good laugh.
+你勝了第 {0} 場！監場的讓你坐下喝口水，氣順了些。歇一會就上台，別走遠。	You win bout {0}! The officer lets you sit and drink some water, and your breath comes easier. Go up again soon, and do not wander off.
 你去遲了一步，晁家莊已經被官兵圍住了。	You come too late. Soldiers have already ringed Chao Manor.
 你又不是皇帝，收什麼稅？	You're not the emperor; what taxes would you collect?
 你又不會駕雲，跳了半天還在原地。	You don't know how to ride the clouds; you jump about and stay where you are.
@@ -3073,6 +3093,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你捧著越來越大的肚子，直哼哼。	You groan, holding a belly that grows bigger and bigger.
 你捻著柄上第七縷紅絲，念一聲口訣，那扇子霎時長成一丈二尺。你對著火焰山一連扇了四十九扇：一扇息火，二扇生風，三扇下雨，那大雨淙淙，火焰山的火，從此斷了根。	You twist the seventh red thread on the handle and say the words, and at once the fan grows twelve feet long. You fan the Flaming Mountains forty-nine times: the first fan puts out the fire, the second raises a wind, the third brings rain, the rain pours down, and the fire of the Flaming Mountains is rooted out for good.
 你掐個劍訣，劍身一沉托住雙足，人隨劍走，化作一道長虹，轉眼就到了。	You form the sword seal; the blade dips to bear your feet, and you ride with it as a long rainbow, there in an instant.
+你排第 {0}。	You stand at no. {0}.
 你探身往枯井裡一看，井底有個小小的襁褓，裡面裹著一個嬰兒，正哇哇大哭。你小心翼翼地把他抱了上來：這就是劉皇叔的公子阿斗！	You lean over and look into the dry well: at the bottom is a little swaddled bundle with a baby inside, bawling. You carefully lift him out: this is Imperial Uncle Liu's son, A Dou!
 你接任了「{0}」幫主。	You take over as leader of "{0}".
 你掰開他的嘴。從外到裡，乾乾淨淨。	You open his mouth. From lips to throat it is quite clean.
@@ -3107,11 +3128,14 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你未教過我任何字。例如：alias 揍 打，或者 alias kk 殺野狗	You haven't taught me any words. For example: alias punch fight, or alias kk kill wild dog
 你未有幫派。（clan create <名> 開幫，要五十兩）\n	You have no clan. (clan create <name> to found one, fifty taels)\n
 你枕著青瓷枕躺下，只見枕頭的孔越來越大，裡面明亮亮的，你一縱身就走了進去……\n你娶了名門之女，中了進士，做了大官，帶兵打退了外敵，又被人誣陷下獄，差點拔劍自刎；後來沉冤得雪，封了國公，子孫滿堂，活到八十多歲，在病榻上合上了眼睛……\n你打了個呵欠，醒了過來：還是躺在客店裡，灶上的黃粱還沒有蒸熟。	You lie down on the celadon pillow and see the hole in it grow bigger and bigger, bright inside; you spring up and walk in...\nYou marry the daughter of a great house, pass the highest examination, become a high official, lead troops to drive off invaders, are falsely accused and thrown in prison and nearly fall on your sword; later your name is cleared, you are made a duke, your halls fill with children and grandchildren, and at over eighty you close your eyes on your sickbed...\nYou yawn and wake: you are still lying in the inn, and the yellow millet on the stove is not yet cooked.
+你歇得太久，監場的已經當你認輸了。下一屆再來。	You rested too long, and the officer has put you down as beaten. Come back next time.
 你正在{0}，打 halt 可以停止。	You're {0}; type halt to stop.
+你正在打鬥。	You are in a fight.
 你正在路上。	You are on the road.
 你正在路上，打 halt 可以{0}。	You're on the road; type halt to {0}.
 你比了個掛印的手勢。兵卒點點頭：「金子一兩沒動，封得好好的。美人一個沒帶。就牽走了一匹馬，說有了牠，一日就能見到哥哥。」	You make as if to hang it up. The soldier nods: 'Not a tael of the gold touched, all sealed. Not one of the beauties. He only took a horse, and said with it he could reach his brother in a day.'
 你氣沉丹田，一聲喝出，六十萬人齊刷刷跪下，甲葉相碰，像一場大雨落在瓦上。八十歲的老人接過黃鉞，手很穩。	You draw breath from the belly and shout, and sixty thousand men go down as one, their armour ringing like heavy rain on tiles. The old man of eighty takes the yellow axe, and his hands are steady.
+你氣血不足，先養一養再來。	You are not well enough. Rest a while and come back.
 你決定保留{0}，不賣。（unkeep 取消）	You decide to keep {0} and not sell it. (unkeep to undo)
 你決定保護{0}。有人打他，你會擋在前面。	You decide to guard {0}. If anyone attacks them, you'll step in front.
 你決定每招加 {0} 點內力。	You decide to add {0} Inner Force to each blow.
@@ -3290,6 +3314,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你還沒學過內功，{0}都是白費。先去學基本內功。	You haven't learnt any inner power; {0} is wasted effort. Go and learn Basic Inner Power first.
 你還沒學過武功。基本功可以向武館的王教頭學。	You know no martial arts yet. Instructor Wang at the training hall teaches the basics.
 你還沒把任何特殊武功用在{0}上，先用 enable。	You haven't put any special art on {0} yet; use enable first.
+你還沒有上榜。	You are not on the list yet.
 你還沒有創建角色。	You have not made a character yet.
 你還沒有角色。	You have no character yet.
 你還沒認得什麼地方，先到處走走吧。	You don't know any places yet; walk around first.
@@ -3613,6 +3638,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 六	6
 六六雁行	The Riddle of the Geese
 六十四	sixty-four
+六十尊銅人你都打倒了，陣裡再也沒有對手。	You have brought down all sixty bronze men. The array has no one left for you.
 六合縣的種園老叟，鬚眉皆白，衣裳補了又補，手裡的鋤頭卻不沾一點泥。	An old gardener from Liuhe, white-browed, his coat patched on patches. There is never any soil on his hoe.
 六和寺	Liuhe Temple
 六和寺的一個老和尚，耳朵有點背，說話卻清清楚楚。	An old monk of Liuhe Temple, a little hard of hearing, yet clear in his speech.
@@ -4013,6 +4039,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 北俠歐陽春	The Northern Hero
 北俠歐陽春與黑妖狐智化、小俠艾虎投奔臥虎溝的沙龍。眾人在這裡聚義，又打破了惡霸馬強的霸王莊，查得襄陽王趙爵暗中招兵買馬，結黨謀反。	Ouyang Chun the Northern Hero, Zhi Hua the Black Fox and young Ai Hu went to Sha Long at Crouching Tiger Gully. They gathered there as sworn brothers, broke the bully Ma Qiang's Overlord Manor, and learned that the Prince of Xiangyang, Zhao Jue, was secretly raising troops and plotting rebellion.
 北俠歐陽春，紫髯碧眼，人稱『紫髯伯』，使一口七寶刀，武藝出神入化，卻生性淡泊，不愛名利。他常常在廟裡落腳，遇見不平事，往往一出手便了結。	The Northern Hero, Ouyang Chun, had a purple beard and green eyes and was called Uncle Purple Beard. He carried a seven-jewelled sword and his arts were beyond compare, yet he cared nothing for fame or gain. He often stayed in temples, and when he met a wrong he usually ended it with one stroke.
+北俠門下	School of the Northern Hero
 北俠除霸	The Northern Hero Rids the Land of a Tyrant
 北大街	North Street
 北宋仁宗年間，包公在開封府斷案如神，身邊有一班俠客相助：南俠展昭、北俠歐陽春、雙俠丁氏兄弟，還有陷空島的五鼠。這部書從展昭說起。	In the reign of Renzong of the Northern Song, Judge Bao tried cases like a god in Kaifeng, helped by a band of knights: Zhan Zhao the Southern Hero, Ouyang Chun the Northern Hero, the twin Ding brothers, and the Five Rats of Xiankong Island. The book begins with Zhan Zhao.
@@ -4085,6 +4112,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 南俠展昭	The Southern Hero
 南俠展昭在耀武樓前獻藝，被皇帝封為『御貓』。他到茉花村拜訪丁兆蘭、丁兆蕙兄弟，與丁家小姐比劍，不分高下，兩家交換寶劍，定下了親事。	Zhan Zhao the Southern Hero showed his skill before the emperor at the Yaowu Tower and was named the 'Imperial Cat'. He went to Jasmine Village to call on the brothers Ding Zhaolan and Ding Zhaohui, crossed swords with their sister to a draw, and the two families exchanged swords and betrothed them.
 南俠心法	The Southern Hero's Breath
+南俠門下	School of the Southern Hero
 南去的小路。	The path south.
 南大街	South Street
 南天門	Southern Gate of Heaven
@@ -4226,6 +4254,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 吃的	Food
 吃飯	have a meal
 吃點	eat something
+各派掌門紛紛站起來拱手。這是你第 {0} 次奪魁。得到{1}。	The heads of the schools rise one after another and salute you. You have been champion {0} time(s). You get {1}.
 合	tie the
 合十	palms
 合成	crafting
@@ -4432,6 +4461,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 和尚道：「這院子前些日失了火。」	He says: 'There was a fire here the other day.'
 和尚道：「那兩個來投晁天王的，說是本寺僧人，可我從來沒見過。林教頭勸他莫信，他說：『我不去，誰肯向前？』」	The monk says: 'The two who went to Chao Gai said they were of this temple, but I had never seen them. Instructor Lin warned him. He said: if I will not go, who will?'
 和房主的連線斷了，房 {0} 正在交給下一位……（打其他指令就停止）	Lost the link to the host; room {0} is passing to the next player... (type any other command to stop)
+和榜上的人「比試」贏了，就排在他上面；榜上有名的人，每七天可以找說書先生領一次賀禮。	Win a friendly bout ("Spar") with anyone listed and you stand above them. Those on the list may collect a gift from the storyteller every seven days.
 咔嗒一聲，船不晃了，穩得像平地。旁邊的水手試著跳了跳，臉上的笑忽然僵住：「要是起了火……」你們同時抬頭，看了看旗子往哪邊飄。	Click, and the boats stop rocking, steady as dry land. A sailor jumps to try it, and his grin goes stiff: 'But if there were a fire...' You both look up, to see which way the flag is blowing.
 咚——咚！更夫敲著梆子：「天乾物燥，小心火燭！」	Tock, tock! The watchman strikes his clapper: "The weather's dry; mind your fires and candles!"
 咚。盆底有一道劍痕，從這邊到那邊，直得很。家將說：「總兵那一劍，手是抖的。你看這一道，中間歪了一點點。他說，他聽見裡面有人笑。」	Thud. A sword-cut runs across the bottom, very straight. 'The commander's hand shook,' says the guard. 'See, it goes a little crooked in the middle. He says he heard someone laugh inside.'
@@ -4914,6 +4944,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 報仇|父親	revenge|father
 報曉雞|時遷	The cock|Shi Qian
 報錄的人一路敲鑼打進來：「捷報貴府老爺高中鄉試第七名亞元！」周學道撚鬚笑道：「恭喜，恭喜，從此是舉人老爺了。」	The heralds come in beating gongs all the way: "Glad tidings! Your honour has passed the provincial examination in seventh place!" Commissioner Zhou twists his beard and smiles: "Congratulations, congratulations. From now on you are a Provincial Graduate."
+場上正有人比著，等一等。	A bout is going on. Wait a little.
 場子盡頭掛著一排核桃，風一吹就晃。	A row of walnuts hangs at the far end, swinging in the wind.
 堵土地的嘴	Shutting the Earth God's Mouth
 填上朋友給你的房號和密碼。	Enter the room code and password your friend gave you.
@@ -5126,6 +5157,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 大松樹下	Under the Great Pine
 大桿刀	long-hafted blade
 大殿|火	Great hall|Fire
+大比|規矩	tournament|rules
 大江	Great River
 大江中心，一條小船隨著浪頭起伏。北岸曹營的水寨就在眼前，燈火連綿數十里。	In the middle of the great river a little boat rises and falls on the waves. Cao's river camp on the north bank is right before you, its lights stretching for dozens of li.
 大江東去，浪濤滾滾。	The great river flows east, its waves rolling.
@@ -6705,6 +6737,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 徐慶看得手癢，一手抄起石鎖跟著你耍：「好！再來！」	Xu Qing's hands itch at the sight; he grabs a stone lock and swings it along with you: "Good! Again!"
 徐慶道：「你嘴巴比咱強，先到大堂上，替咱兄弟求個情！要砍頭，砍咱老徐的，咱脖子粗！」	Xu Qing says: 'You've a better tongue than me. Go to the great hall first and plead for us! If a head must come off, take mine. I've got a thick neck!'
 徒弟	pupil
+得到{0}。	 You get {0}.
 從上次 gain 到現在：\n  {0}	Since your last gain:\n  {0}
 從前是三輔捕盜的頭兒，一手連珠箭，號稱二十年張弓追討，未曾落空。如今開店賣酒。	Once chief thief-taker of the capital, whose arrows followed one another like beads on a string. He used to say that in twenty years he had never missed. Now he keeps a wine shop.
 從和寧門直通北邊的御街，鋪著一塊塊大石板。兩旁金銀鋪、綵帛鋪、香藥鋪一間緊挨一間，早市剛散，夜市又起。	The Imperial Street runs north from Hening Gate, paved with great slabs. Goldsmiths, silk shops and spice shops stand shoulder to shoulder; the morning market has hardly closed when the night market opens.
@@ -6793,6 +6826,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 惡奴把短棍在手心敲得啪啪響。	The vicious servant slaps his club into his palm with a smack, smack.
 惡狗	savage dog
 惡霸	the bully
+想往上走，下一個要勝的是{0}（{1}）。	 To go higher, the next to beat is {0} ({1}).
 想親身走一遭？（不必，只是故事裡的人和事）	Want to live it yourself? (Not needed: these are the story's people and deeds)
 意見箱	Feedback Box
 慶功	to the tiger
@@ -7360,6 +7394,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 放棄哪門功夫？	Abandon which art?
 放水	let the water
 放火	set the fire
+放眼江湖，再也沒有人在你上面。	 In all the world there is no one above you.
 放箭	let fly
 放行	let them pass
 放走倪太守	Letting the Prefect Go
@@ -8286,6 +8321,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 楚王	King of Chu
 楚王使者	King of Chu's envoy
 榜	roll
+榜上的賀禮由說書先生轉交，要到茶館找他。	The gifts for those on the list come through the storyteller. Find him at the teahouse.
 榻是空的，被褥疊得整整齊齊。宮人在你身後輕聲說：「丞相當日磕頭，磕得額上都是血。後來他病了，還說一句話：恐託付不效。」	The couch is empty, the quilts folded square. A palace maid says softly behind you: 'The Chancellor knocked his head on the floor that day till it bled. When he was ill himself he still said: I fear to fail the trust.'
 槍|槍法|教頭	spear|spear art|instructor
 槍手|替考|門路|關節	proxy|sitting for someone|connections|fix
@@ -8359,6 +8395,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 樹枝	branches
 樹皮磨掉了一圈，旁邊有一道又深又直的裂口，是給什麼極重的東西掃過的。樹還活著，傷口裡流出一點松脂，香的。	The bark is worn away in a ring. Beside it is a deep straight gash where something very heavy went by. The tree is alive. A little resin runs from the wound, and smells sweet.
 橘子|洞庭紅|買賣	oranges|Dongting reds|trade
+機括一響，{0}從牆邊滑了出來，手裡是{1}。	A click of the works, and {0} slides out from the wall, bearing {1}.
 機關	Mechanisms
 機關|陷阱|陣|奇門	mechanisms|traps|arrays|occult arts
 檀溪	Tan Stream
@@ -8480,6 +8517,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 武進士	Military Metropolitan Graduate
 武館	martial hall
 武館前院是一片黃泥練武場，木人樁、石鎖、兵器架排得整整齊齊，幾個年輕人赤著膊在那裡紮馬步，喊聲震天。	The front yard of the martial hall is a yellow-earth training ground, wooden dummies, stone lock-weights and weapon racks in neat rows, a few bare-chested youths holding horse stances, their shouts shaking the sky.
+武館後牆一字排開的銅人，一尊比一尊高大，身上滿是刀痕掌印。地上有機括相連，踩上去，就有一尊滑出來和人過招。	Bronze men stand in a row along the back wall of the hall, each bigger than the last, scarred by blades and dented by palms. Step on the plate in the floor and one of them slides out to trade blows.
 武館的教頭，五十出頭，一身短打，雙目有神，雙手滿佈老繭。	The martial hall's instructor, just past fifty, in short fighting clothes, eyes bright, both hands heavy with calluses.
 歷下大街	Lixia Street
 歸+大娘	award+Madam Ma
@@ -9149,6 +9187,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 潛	dive
 潛水	go under
 潛能	Potential
+潛能 {0}	potential {0}
 潛能|經驗	potential|experience
 潛能：{0}	Potential: {0}
 潛行|偷	stealth|stealing
@@ -9405,7 +9444,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 牆塌下去，揚起一陣黃土。土落定以後，那裡只是一堆土，誰也看不出什麼來。你聽見懷裡有個很小的呼吸聲，睡得正熟。	It goes down in yellow dust. When that settles there is only a heap of earth, and no one could tell. Against your chest you hear a very small breath, fast asleep.
 牆外	beyond the wall
 牆縫裡飄出一絲雲，你順著它把手伸進去。石頭冰涼的，在你掌心裡，好像輕輕縮了一下。床上的人沒有喊，也沒有罵，只是看著你的手。	A thread of cloud comes from a crack in the wall. You follow it with your hand. The stone is cold, and in your palm it seems to shrink a little. The man on the bed does not cry out and does not curse. He only looks at your hand.
+牆裡的機括「咯」的響了一聲，又靜了。	Something in the wall gives a single click, and is quiet.
 牆裡靜了很久，才有鐵鍊輕輕響了一下。一個沙啞的聲音說：「外面，是燕小乙嗎？」你說不是。「哦。」那聲音說，「那你見了他，叫他別再在樹林裡過夜了，天涼。」	It is quiet a long time within, and then a chain stirs. A hoarse voice says: 'Is that Yan Qing out there?' You say no. 'Ah,' says the voice. 'If you see him, tell him not to sleep in the woods any more. It's turning cold.'
+牆邊的銅人一動不動，眼珠裡映著燈火。	The bronze men by the wall do not stir. Lamplight shines in their eyes.
 牆頭上冒出幾個黑影，拿著鋤頭。花忽然一動，滿樹的花瓣像雪一樣飄起來，在月光裡轉了一圈，又一片一片落回枝上。黑影們看呆了，鋤頭掉在地上，沒有一個敢下來。	Dark heads come up over the wall, with hoes. All at once the tree stirs. Its petals rise like snow, turn once in the moonlight, and settle back one by one upon the branch. The men gape. Their hoes fall from their hands, and not one of them dares climb down.
 牛	ox
 牛二	Niu Er
@@ -10036,6 +10077,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 盟書	sworn pact
 盟書|沖霄樓	pact|Tower That Pierces the Clouds
 盟書藏在沖霄樓上，樓下布著銅網陣，到處是消息機關。白玉堂恃才傲物，不等眾人到齊，獨自夜探沖霄樓，誤觸機關，銅網落下，萬箭齊發，死在陣中。展昭和兄弟們悲痛萬分。	The covenant was kept in the Tower Soaring to the Clouds, with the Bronze Net Formation laid beneath it, full of hidden triggers. Proud of his skill, Bai Yutang would not wait for the others and went alone by night; he touched a trigger, the bronze net fell, ten thousand arrows flew, and he died in it. Zhan Zhao and his brothers grieved beyond words.
+監場官	Officer of the lists
+監場官把銅鑼擦了又擦：「上一屆的魁首，三年沒人贏過他。後來他自己不來了。」	The officer polishes his gong. 'The last champion went three years unbeaten. Then one year he just stopped coming.'
+監場官搖頭：「他說，在台上贏了一輩子，沒有一個對手肯跟他說真話。」	The officer shakes his head. 'He said he had won on that stage all his life, and not one opponent ever told him the truth.'
+監場官翻著名冊：「哪一派的？報上名來。」	The officer leafs through his roll. 'Which school? Give your name.'
+監場官道：「各派每七日在這裡比一次。連上五場，一場比一場難，輸一場就下去。場與場之間許你坐一坐，走遠了可不等人。五場全勝，就是這一屆的魁首。」	The officer says: 'The schools meet here every seven days. Five bouts, each harder than the last, and one loss sends you down. You may sit a while between bouts, but we wait for nobody who wanders off. Win all five and you are champion.'
 監寺半信半疑：「施主若肯走一趟，就去井邊看看吧。那瘋子說，見了什麼都別慌，該停的時候說一聲就是。」	The prior half believes it: 'If you will take the trouble, go and look at the well. The madman said: whatever you see, don't be alarmed, and say the word when it's time to stop.'
 監寺合十：「施主，本院大殿被火燒了，正在化緣重修。」	The prior joins his palms: 'Patron, our great hall has burned down. We are begging alms to rebuild it.'
 監寺嘆氣：「那瘋和尚誇口說三天之內把木頭化來，如今人在哪間酒店裡都不知道！」	The prior sighs: 'That mad monk boasted he would beg the timber in three days, and now who knows which tavern he's in!'
@@ -10593,9 +10639,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 符籙	Talismans
 符籙：用黃紙（說書先生有賣）和硃砂（胡大夫有賣）畫符；用 use <符> 以真元催動：回春、護身、定身、火焰、遁地，打鬥時會出現按鈕。	Talismans: draw them with yellow paper (sold by the storyteller) and cinnabar (sold by Dr Hu); use <talisman> drives one with True Qi: healing, warding, binding, fire, earth escape; buttons for them appear in a fight.
 第 {0} 回・{1}	Chapter {0} · {1}
+第 {0} 場，共 {1} 場。監場的一聲鑼響，{2}跳上台來，手裡是{3}。	Bout {0} of {1}. The officer strikes his gong, and {2} leaps onto the stage, bearing {3}.
 第 {0} 號・{1}	No. {0} · {1}
 第 {0} 路討伐大軍殺到！{1}橫刀立馬，大喝：「逆賊，拿命來！」	Punitive army number {0} arrives! {1} reins in, blade levelled, and roars: "Traitor, your life is mine!"
 第 {0} 道天雷劈了下來！{1}你被劈得渾身焦黑（氣 -{2}）。	Heavenly thunderbolt number {0} strikes! {1}You're blasted black all over (Vitality -{2}).
+第{0}尊銅人	Bronze man no. {0}
 第{0}日 {1}{2}	Day {0}, hour of {1}{2}
 第{0}日 {1}時{2}	Day {0}, hour of {1}{2}
 第一滴落在掌心，是熱的。第二滴，溫的。第三滴，涼的。旁邊一個老人仰著臉，張著嘴，六十年來頭一回，嚐到了雨的味道。	The first drop is hot in your palm. The second is warm. The third is cool. Beside you an old man holds up his face with his mouth open, and for the first time in sixty years tastes rain.
@@ -10899,6 +10947,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 綁	bind
 經略府	The Commissioner's Office
 經聲像潮水。人群裡有個長瘡的和尚推了推你：「你說，念這些，死了的人真的聽得見嗎？」你回頭，他腳下有一朵沒有沾泥的蓮花。	The chanting comes like a tide. In the crowd a scabby monk nudges you: 'Do you think the dead can really hear it?' You look round. Under his foot is a lotus with no mud on it.
+經驗 {0}	experience {0}
 經驗不夠時，武功練到某個地步就上不去（等級³ ≤ 經驗 × 10）。	Without enough experience, an art goes only so far (level³ ≤ experience × 10).
 經驗不足	not enough experience
 經驗：{0}	Experience: {0}
@@ -11594,6 +11643,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 茅舍短牆	Low Wall of the Hut
 茉花劍法	Jasmine Swordplay
 茉花村	Jasmine Village
+茉花村丁家	the Dings of Jasmine Village
 茉花村丁家莊大廳	main hall of the Ding manor, Mohua Village
 茉花村丁家莊的大莊主，三十出頭，面容斯文，腰間佩劍，舉手投足都有世家風範。	The elder master of the Ding estate at Jasmine Village, just over thirty, refined of face, a sword at his waist, every gesture that of an old family.
 茉花村口	Jasmine Village Entrance
@@ -11948,6 +11998,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 虬髯客瞄了你手上的兵器一眼，哈哈一笑：「收起來吧，在我面前不用擺架子。」	The Curly-Bearded Stranger glances at the weapon in your hand and laughs: "Put it away. No need to put on airs in front of me."
 虬髯客長嘆一聲：「本來我都有心爭一爭，但見過太原李公子之後，就知道這個天下不是我的。」	Curly Beard heaves a long sigh: "I had a mind to contend for it myself, but once I'd met young Master Li of Taiyuan, I knew this realm wasn't mine."
 虬髯拳	Curly-Beard Fist
+虬髯門下	School of the Curly-Bearded Guest
 蛇盤山	Coiling Snake Mountain
 蛇穴	Serpent's Den
 蛛絲	web
@@ -12146,6 +12197,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 西門慶把一錠銀子往桌上一拍：「團頭何九那裡，再打發些！」	Ximen Qing slaps silver on the table: 'Send some more to Ho the undertaker!'
 西門慶搖著金扇子，眼睛往樓下瞟：「好雪，好酒，好景致。」	Ximen Qing waves a gilt fan and looks down from the window: 'Good snow, good wine, a good view.'
 西門慶笑道：「在這陽穀縣，沒有我西門大官人的銀子辦不成的事。」	Ximen Qing laughs: 'In Yanggu there is nothing my silver cannot do.'
+要一個人上，先請同伴散了吧。	You must go up alone. Part with your companion first.
 要先 join 朋友的房間，才能帶入角色。	You need to join a friend's room before you can bring in a character.
 要先把{0}練到 {1} 級，才學得了{2}。	You must train {0} to level {1} before you can learn {2}.
 要先把書讀通（讀書識字），再找主持考試的人。考場有考場的規矩。	First master your books (Reading and Writing), then find whoever runs the examinations. The examination hall has its own rules.
@@ -12772,6 +12824,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 逃走	Flee
 透心	Through the Heart
 透瓶香	Through-the-Jar Fragrance
+這一屆你勝了 {0} 場。	You won {0} bout(s) this time.
+這一屆你已經比過了，過幾天再來。	You have had your turn this time. Come back in a few days.
+這七天的賀禮已經給過你了，過幾天再來。	You have had this week's gift already. Come back in a few days.
 這個世界已經更新到最新的地圖：新的地方出現了，你的武功、物品和任務都還在。	This world has been updated to the newest map: new places have appeared, and your arts, belongings and errands are all still yours.
 這個名字不能用。	That name can't be used.
 這個名字已經有人用了	That name is already taken
@@ -12792,6 +12847,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這裡不是你的地方。	This isn't your place.
 這裡做不到。	That can't be done here.
 這裡是公開世界，主要給大家聊天交朋友（同時最多 {0} 人）。按上面的「聊天」就能跟大家說話。\n青石鎮廣場中間的老榕樹上掛著意見箱：只有那個箱子是收 bug、修正和改善意見的，開發者會定期來看、在字條下面回覆。其他世界的同一個箱子只是留言箱。	This is the public world, mainly for chatting and making friends (up to {0} people at once). Tap "Chat" at the top to talk to everyone.\nOn the old banyan in the middle of Qingshi Town's square hangs the Feedback Box: it is the only box for bug reports, fixes and ideas for improvement, and the developer comes by regularly to read them and reply under each note. The same box in any other world is just a message box.
+這裡有這裡的規矩，按「{0}」上場。	There are rules here. Tap "{0}" to begin.
 這裡沒有「{0}」這個人。	There's no one called "{0}" here.
 這裡沒有人做買賣。	No one trades here.
 這裡沒有人坐莊。	No one here is keeping a bank.
@@ -12809,6 +12865,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這裡沒有車馬行，僱不到{0}。	There's no carriage house here; you can't hire a {0}.
 這裡沒有這個人。	There's no such person here.
 這裡沒有這個人。（只能跟隨其他玩家）	There's no such person here. (You can only follow other players)
+這裡沒有陣可以闖，也沒有台可以上。銅人陣在青石武館，門派大比在東京校場。	There is no array to enter here and no stage to step on. The bronze men are in Qingshi's martial hall, the tournament on the drill ground of the Eastern Capital.
 這要{0} {1} 級才做得來。	That takes {0} at level {1}.
 這道門已經鎖上了。	The door is already locked.
 這道門已經開了。	The door is already open.
@@ -12961,6 +13018,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 過了清明，店家託人送上山一個布包，裡面是一串小孩戴的銀鈴，舊得發黑。扈三娘把它掛在刀柄上。從那以後，教場上的人聽見鈴聲，就知道是她來了。她還是很少說話。	After Qingming the innkeeper sent up a little bundle. In it was a string of silver bells, such as children wear, gone black with age. Hu Sanniang hung them on the hilt of her sword. Since then, when they hear bells on the drill ground, they know that she is coming. She still says very little.
 過了這裡，影子就比人先走。	Past this point your shadow walks ahead of you.
 過五關斬六將	Six Generals Slain at Five Passes
+過幾天還有下一屆。	 There will be another in a few days.
 過界撒網	Casting Over the Line
 過目不忘	Never forgets
 道|修道	the Way|cultivation
@@ -13402,6 +13460,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 銀角大王	The Silver Horn King
 銀角大王拍拍葫蘆：「我這寶貝，裝得下千人。」	He pats the gourd: 'This treasure holds a thousand.'
 銀角大王笑道：「我叫你一聲，你敢答應嗎？」	The Silver Horn King laughs: 'If I call your name, will you dare to answer?'
+銅人胸口刻著幾行字：「一人入陣。一尊倒，一尊起，後來者勝於前。每尊兵器不同，過一尊，有一尊的好處。」	Words are cut into a bronze chest: 'One enters alone. One falls, the next rises, and the later are the stronger. Each bears a different weapon, and each that falls leaves something behind.'
+銅人陣：青石武館後牆的陣中銅人，一次一尊，一尊比一尊強，兵器輪著換，沒有盡頭；每闖過一尊有潛能、心得、鑌鐵，闖得深還有好護甲、好兵器	Bronze Array: the bronze men along the back wall of Qingshi's martial hall, one at a time, each stronger than the last and with weapons in turn, almost without end. Each one passed gives potential, insight and fine steel, and going deep brings good armour and weapons
 銅柱|火|娘娘的賞	Pillar|Fire|Her Ladyship's reward
 銅瓜錘	bronze melon hammer
 銅皮鐵骨	Bronze skin, iron bones
@@ -13431,6 +13491,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 錦毛劍法	Brocade Fur Sword
 錦毛小築	Brocade Lodge
 錦毛鼠	Brocade Rat
+錦毛鼠門下	School of the Brocade Rat
 錯刻的圖章	The Wrong Seal
 鍘	lever-knife
 鍘|鍘刀|三口鍘	guillotine|guillotine blade|three guillotines
@@ -13584,6 +13645,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 門樓	gatehouse
 門樓上插著兩面白旗，寫著填平水泊、踏破梁山。旗後面站著一個人，朝這邊看了一眼，慢慢把手放在了門閂上。	Two white banners hang there: Fill up the Marsh, Trample Liangshan. Behind them stands a man who glances this way, and slowly lays his hand on the bar of the gate.
 門檻	threshold
+門派大比：每七天一屆，在東京校場找監場官上台，連比五場，場與場之間只能歇一會；勝得越多賞得越多，五場全勝就是魁首	Tournament of the Schools: every seven days, on the drill ground of the Eastern Capital, see the officer of the lists. Five bouts in a row with only a short rest between; the more you win the greater the prize, and all five make you champion
 門神	The Door God
 門裡沒有燈。過了一會兒，有人自言自語似地唸：「難，難，難，道最玄。」聲音很低，剛剛好讓門外的人聽見。	There is no light within. After a while someone murmurs as if to himself: 'Hard, hard, hard: the Way is deep.' Very low, and just loud enough for one outside the door.
 門開了一條縫，童子歪著頭問：「哪一位？」你報了一長串名號，他說：「我記不得許多。」你想了想，說：「就說，有個人來過。」	It opens a crack and the boy puts his head on one side: 'Who?' You give a long list of titles. 'I can't remember all that.' You think. 'Say somebody came.'
@@ -13661,6 +13723,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 閶門海邊	Changmen Seashore
 閻王|生死|長生	King of Hell|life and death|long life
 闊劍	broad sword
+闖陣	Enter the array
+闖陣・第 {0} 尊	Array: bronze man {0}
 關	Off
 關上了	closes
 關上忽然安靜了。一匹紅馬噴了噴鼻子。過了好一會兒，老卒才吐出一口氣：「上回喊這句的那位，嗓門比你還大，鬍子都豎起來了。」	The pass goes quiet. A red horse snorts. It is some time before the old soldier lets out his breath: 'The last one to shout that was louder than you, and his whiskers stood on end.'
@@ -13737,7 +13801,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 院子很大，牆角拴著幾條惡犬，一見生人就狂吠。	The courtyard is large, and a few vicious dogs are chained in the corner, barking wildly at strangers.
 院牆	courtyard wall
 院試	The Prefectural Examination
+陣|規矩	array|rules
 陣中殺氣	Killing Air in the Array
+陣中銅人	Bronze Man of the array
 陣中黑沙翻滾，一個道人正對著草人下拜。最後一盞燈的火苗，只剩豆子那麼大。你一把抱起草人就跑，黑沙打在背上，像刀割一樣。跑出陣門，懷裡的草人，竟輕輕打了一聲鼾。	Black sand rolls in the array, and a Taoist is bowing to the straw man. The flame of the last lamp is the size of a bean. You seize the figure and run, the sand cutting your back like knives. Outside the gate, the straw man in your arms gives a little snore.
 陣前小兵	Soldier before the Formations
 陣地	The Formations Ground
@@ -14078,6 +14144,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 順澗爬山，直到源流之處，只見一股瀑布飛泉，從山崖上直瀉下來，像一道白虹，好似一幅水簾。猴子們都圍在這裡，嘰嘰喳喳地說：「哪一個有本事的，鑽進去尋個源頭出來不傷身體者，我等即拜他為王！」	Climbing up along the stream to its source, you see a waterfall plunging straight down the cliff like a white rainbow, like a curtain of water. The monkeys all crowd round here, chattering: "Whoever has the skill to go in, find the source and come out unhurt, we'll all bow to him as king!"
 須菩提祖師	Patriarch Subhuti
 領教	match
+領賀禮	Collect gift
 領頭的掂了掂，看看那孩子，又丟回來一小串：「給他買個餅。」	The leader weighs it in his hand, looks at the boy, and tosses back a small string: 'Buy him a cake.'
 頭	head
 頭|飛頭	head|flying head
@@ -14295,6 +14362,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 高廉	Gao Lian
 高廉冷笑：「梁山草寇，也敢來我高唐州？」	He sneers: 'Liangshan bandits, in my Gaotang?'
 高廉把劍一指，天上烏雲翻滾。	He points his sword and black clouds roll overhead.
+高手榜	List of Masters
+高手榜 rank：江湖上最強的一百人。和榜上的人比試贏了，就排在他上面；每七天可以找說書先生領一次賀禮，排得越高越厚	List of Masters rank: the hundred strongest in the world. Win a friendly bout with anyone listed and you stand above them. Every seven days you may collect a gift from the storyteller, and the higher you stand the richer it is
 高牆	high wall
 高老莊	Gao Village
 高老莊|豬八戒|八戒	Gao Village|Zhu Bajie|Bajie|Pigsy

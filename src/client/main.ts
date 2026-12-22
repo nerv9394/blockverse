@@ -5,6 +5,7 @@ import { FEEDBACK_REPLIES } from "../shared/data/feedback.js";
 import { ATTRS, TRAIT_MAX, traitNames, checkDesc, checkName, describeCharacter, rollAttributes, type GenderId } from "../shared/character.js";
 import { gearOf, isWorn, slotOf, smithHere, temperOf } from "../shared/rules/gear.js";
 import { ORE } from "../shared/data/gear.js";
+import { nextRung, rankIn, ranking, weekOf } from "../shared/rules/arena.js";
 import type { Gives, ItemDef } from "../shared/content.js";
 import { helpTopic, parse, parseNumber, teachWord, verbOf, type Guess } from "../shared/commands.js";
 import { HELP_TOPICS } from "../shared/data/help.js";
@@ -783,7 +784,7 @@ function fingerView(name: string): void {
   if (!o?.character || !o.martial) { out(tr("沒有這個玩家。"), "err"); return; }
   const m = o.martial;
   const master = m.master ? C.npcs.get(m.master) : undefined;
-  out(tr("{0}{1}　【{2}】{3}", o.nick ? `「${o.nick}」` : "", o.name, rankOf(m.exp, m), master ? tr("　{0}（師父：{1}）", master.master?.family ?? "", master.name) : "")
+  out(tr("{0}{1}　【{2}】{3}", o.nick ? `「${o.nick}」` : "", o.name, rankOf(m.exp, m), master ? tr("　{0}（師父：{1}）", tr(master.master?.family ?? ""), master.name) : "")
     + tr("\n  名聲：{0}", virtueName(m.virtue))
     + (degreeNames(m) ? tr("\n  功名：{0}", degreeNames(m)) : "")
     + tr("{0}", o.clan ? tr("\n  幫派：{0}{1}", o.clan, game.clans.get(o.clan)?.leader === o.id ? tr("（幫主）") : "") : "")
@@ -1052,12 +1053,31 @@ function score(): void {
     rows.push(`  ${tr(a[1])}：${String(c.attrs[a[0]]).padStart(2)}    ${tr(b[1])}：${String(c.attrs[b[0]]).padStart(2)}`);
   }
   const master = m.master ? C.npcs.get(m.master) : undefined;
-  out(tr("【{0}】{1}　{2}　{3}{4}\n{5}\n", rankOf(m.exp, m), c.name, race, gender, master ? tr("　{0}（師父：{1}）", master.master?.family ?? "", master.name) : "", rows.join("\n"))
+  out(tr("【{0}】{1}　{2}　{3}{4}\n{5}\n", rankOf(m.exp, m), c.name, race, gender, master ? tr("　{0}（師父：{1}）", tr(master.master?.family ?? ""), master.name) : "", rows.join("\n"))
     + tr("  正邪：{0}（{1}）\n", virtueName(m.virtue), m.virtue ?? 0)
     + (degreeNames(m) ? tr("  功名：{0}\n", degreeNames(m)) : "")
     + (c.traits?.length ? tr("  特質：{0}\n", traitNames(c.traits)) : c.traits ? "" : tr("  特質：未決定（第一次 describe 時決定）\n"))
+    + (rankIn(game, ME) ? tr("  高手榜：第 {0} 位\n", rankIn(game, ME)) : "") + (m.tower ? tr("  銅人陣：第 {0} 尊\n", m.tower) : "") + (m.dabi?.won ? tr("  門派大比：奪魁 {0} 次\n", m.dabi.won) : "")
     + (m.insight ? tr("  心得：{0}（打鬥時慢慢化成經驗）\n", m.insight) : "")
     + tr("  經驗：{0}　　潛能：{1}\n  身上：{2}　　錢莊：{3}", m.exp, m.pot, formatMoney(m.money), formatMoney(m.bank)), "box");
+}
+
+/** 高手榜: the first ten, those about you, and whom to look for next. */
+function rankView(): void {
+  const list = ranking(game), at = list.findIndex((r) => r.player === ME);
+  const next = at < 0 ? [...list].reverse().find((r) => r.npc) : list.slice(0, at).reverse().find((r) => r.npc);
+  const show = new Set([...list.keys()].filter((i) => i < 10 || Math.abs(i - (at < 0 ? list.length - 1 : at)) <= 2));
+  const lines: string[] = [];
+  let gap = false;
+  list.forEach((r, i) => {
+    if (!show.has(i)) { if (!gap) lines.push("  ……"); gap = true; return; }
+    gap = false;
+    lines.push(`${i === at ? "▶" : "　"}${String(i + 1).padStart(2)}　${r.name}`);
+  });
+  const foe = next?.npc ? game.npcs.get(next.npc) : undefined;
+  out(tr("【高手榜】") + "\n" + (at < 0 ? tr("你還沒有上榜。") : tr("你排第 {0}。", at + 1))
+    + (next && foe ? tr("想往上走，下一個要勝的是{0}（{1}）。", next.name, coordText(foe.x, foe.y)) : tr("放眼江湖，再也沒有人在你上面。"))
+    + "\n" + lines.join("\n") + "\n" + tr("和榜上的人「比試」贏了，就排在他上面；榜上有名的人，每七天可以找說書先生領一次賀禮。"), "box");
 }
 
 function skillsView(target?: string): void {
@@ -1648,6 +1668,7 @@ function run(input: string, fromAi = false, again = false): void {
     case "finger": fingerView(c.target); break;
     case "clan": clanView(); break;
     case "gain": gainView(); break;
+    case "rank": rankView(); break;
     case "identify": identify(c.item); break;
     case "tune": tune(c.channel); break;
     case "ignore": ignore(c.target); break;
@@ -1857,7 +1878,7 @@ function openTab(tab: string): void {
 function moreChips(): void {
   const m = me().martial!;
   setChips([
-    ...sec(tr("我"), [cmd(tr("狀態"), "score"), cmd(tr("近來長進"), "gain"), cmd(tr("看四周"), "look"), ...(m.army ? [cmd(tr("兵馬"), "hp")] : [])]),
+    ...sec(tr("我"), [cmd(tr("狀態"), "score"), cmd(tr("近來長進"), "gain"), cmd(tr("高手榜"), "rank"), cmd(tr("看四周"), "look"), ...(m.army ? [cmd(tr("兵馬"), "hp")] : [])]),
     ...sec(tr("幫忙"), [cmd(tr("說明"), "help"), cmd(tr("指引"), "guide"), cmd(tr("脫困"), "recall")]),
     ...sec(tr("遊戲"), [cmd(tr("誰在"), "who"), { label: tr("世界…"), onTap: () => { showMain(); openWorlds(); } },
       typingOn ? { label: tr("⌨ 收起打字"), cls: "kb", onTap: () => { setTyping(false); moreChips(); } } : { label: tr("⌨ 打字"), cls: "kb", onTap: () => setTyping(true) }]),
@@ -2255,7 +2276,7 @@ function footChips(p: Player): Chip[] {
 /** May a recent command be offered again here: not what only shows something, nor what needs someone who is not here. */
 function canAgain(line: string): boolean {
   const verb = line.split(" ")[0];
-  if (/^(perform|use|exert|halt|score|skills|hp|help|guide|recall|retreat|siege|report|team|follow|guard|estimate|choose|block|evade|rush|giveup|quest|saga|post|read|inventory|recipes|gain|who)$/.test(verb)) return false;
+  if (/^(perform|use|exert|halt|score|skills|hp|help|guide|recall|retreat|siege|report|team|follow|guard|estimate|choose|block|evade|rush|giveup|quest|saga|post|read|inventory|recipes|gain|who|rank|gift)$/.test(verb)) return false;
   const p = me();
   const here = game.npcsAt(p.x, p.y);
   if (/^(ask|learn|fight|kill|apprentice|hire|gamble|cricket|recruit|ferry|give)$/.test(verb)) return here.some((n) => line.includes(n.def.name));
@@ -2557,7 +2578,7 @@ function npcChips(n: NpcDef, group?: string): void {
   const blow: Chip = !far || dared === n.id ? { ...cmd(far ? tr("殺・真的動手") : tr("殺"), `kill ${n.name}`, isPrey(n) ? "primary" : "fight") }
     : { label: tr("殺"), cls: "fight", onTap: () => { dared = n.id; out(estimate(game.fighter(ME)!, sizeOf!) + tr("真的要動手的話，再按一次。"), "good"); npcChips(n, group); } };
   dared = "";
-  const fightChips: Chip[] = n.beast ? [blow] : [cmd(tr("比試"), `fight ${n.name}`), blow];
+  const fightChips: Chip[] = n.arena ? [] : n.beast ? [blow] : [cmd(tr("比試"), `fight ${n.name}`), blow];
   const quests: Chip[] = [];
   const heldHere = actives(m.quests).filter((x) => C.quests.get(x.id)?.giver === n.id);
   // taking an errand or reporting closes the menu (playtest 2026-12-17: it stayed open over the 帶路 that the errand brings)
@@ -2590,6 +2611,8 @@ function npcChips(n: NpcDef, group?: string): void {
     ...quests,
     ...(n.ferry ? [{ label: tr(n.ferry.label ?? "坐船"), cls: "primary", onTap: () => { run(`ferry ${n.name}`); showMain(); } }] : []),
     ...(n.travel ? [{ label: tr("坐轎…"), onTap: () => rideChips(n, "jiao") }, { label: tr("騎馬…"), onTap: () => rideChips(n, "ma") }] : []),
+    ...(n.arena ? [{ ...cmd(n.arena === "tower" ? tr("闖陣・第 {0} 尊", nextRung(m)) : m.dabi?.week === weekOf(game.time) && m.dabi.round > 0 ? tr("上台・第 {0} 場", m.dabi.round + 1) : tr("上台"), "trial"), cls: "primary" }] : []),
+    ...(n.ranks ? [cmd(tr("高手榜"), "rank"), ...(rankIn(game, ME) ? [{ label: tr("領賀禮"), cls: m.gifted === weekOf(game.time) ? "back" : "primary", onTap: keep("gift") }] : [])] : []),
     ...(n.sagas ? [{ label: tr("話本…"), cls: "primary", onTap: () => openSagas() }] : []),
     ...(n.ally && !m.ally ? [{ label: n.ally.way === "fame" ? tr("邀同行") : n.ally.way === "money" ? tr("僱用 {0}", formatMoney(n.ally.price ?? 10_000)) : tr("調派"), onTap: keep(`hire ${n.name}`) }] : []),
     ...(n.dice ? [{ label: tr("押大 {0}", formatMoney(n.dice.min)), onTap: keep(`gamble ${n.name} 大 ${n.dice.min}`) }, { label: tr("押小 {0}", formatMoney(n.dice.min)), onTap: keep(`gamble ${n.name} 小 ${n.dice.min}`) },

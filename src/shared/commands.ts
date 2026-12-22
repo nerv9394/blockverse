@@ -24,6 +24,7 @@ export type Parsed =
   | { kind: "finger"; target: string }
   | { kind: "clan" }
   | { kind: "gain" }
+  | { kind: "rank" }
   | { kind: "tune"; channel?: string }
   | { kind: "ignore"; target?: string }
   | { kind: "time" }
@@ -392,6 +393,8 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "action", action: { type: "unwield", player } };
     case "remove":
       return { kind: "action", action: { type: "remove", player, ...(findItem(rest) ? { item: findItem(rest)! } : {}) } };
+    case "trial": case "gift":
+      return { kind: "action", action: { type: verb, player } };
     case "temper": {
       const item = findItem(rest);
       return item ? { kind: "action", action: { type: "temper", player, item } } : { kind: "error", message: tr("淬煉什麼？例如：淬煉 鋼刀") };
@@ -577,6 +580,8 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return rest ? { kind: "action", action: { type: "praise", player, target: rest } } : { kind: "error", message: tr("稱讚誰？") };
     case "finger":
       return rest ? { kind: "finger", target: rest } : { kind: "error", message: tr("查誰？") };
+    case "rank":
+      return { kind: "rank" };
     case "gain":
       return { kind: "gain" };
     case "get": {

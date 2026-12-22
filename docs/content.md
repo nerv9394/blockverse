@@ -504,3 +504,12 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   A new weapon or armour needs its three graded names in i18n/en.tsv (Fine / Superior / Peerless).
 - Balance (same fighter against himself): plain 鐵甲 set 54–62 %, 行者裝束 61–81 %, the best there is 70–94 % (the high end only at 3000 經驗).
 - Found on the way: 翠蘭的繡衣 could not be put on (armour 0 read as none), so 高老莊降妖 could not be finished. Fixed and tested.
+
+## For the seasoned (owner 2026-12-22: 「you can do all」)
+- rules/arena.ts. An `arena` person takes many shapes: `NpcState.as` / `arms` and a fresh `m` for each bout; `trial` starts one, `arenaTick` sees how it ended.
+- 銅人陣 (陣中銅人, 青石武館): sixty rungs, `towerExp` = 1000 × 1.4^n 經驗, the same for all; weapon kinds in turn. One starts near a quarter of one's own
+  經驗. Each new rung pays 潛能, 經驗 / 心得 and 鑌鐵; `TOWER_GIFTS` on the way. At 300000 經驗 one gets to about 19, at 2000000 about 24.
+- 門派大比 (監場官, 東京校場): once in seven game days, five bouts of 0.5 to 1.5 times one's own 經驗, 30 heartbeats of rest between. In simulation (all arts at
+  the cap; most players hold less) champions: 8 in 12 at 6000, 1 to 7 in 12 at 300000 by gear.
+- 高手榜 (`rank`; 說書先生 `ranks`): the hundred strongest mortals by 經驗 (`unranked`: gods and buddhas). A player stands just above the strongest he has beaten in
+  a 比試 begun alone with the other whole (`Martial.beaten`). A gift once in seven days (`gift`).

@@ -92,7 +92,7 @@ export const NPCS: NpcDef[] = [
     teachesAnyone: true,
   },
   {
-    id: "shuoshu", name: "說書先生", ids: ["shuoshu", "storyteller"], gender: "male", tags: ["鎮民"], sagas: true,
+    id: "shuoshu", name: "說書先生", ids: ["shuoshu", "storyteller"], gender: "male", tags: ["鎮民"], sagas: true, ranks: true,
     desc: "一位穿長衫的老先生，手執摺扇和醒木，說到興起便整個人站了起來。",
     home: { tile: "teahouse" },
     greet: "說書先生摺扇一揮：「新來的客官請坐！今天說三俠五義，下回說唐朝傳奇。想聽別的？問我『書目』便是。」",
@@ -1044,7 +1044,7 @@ export const NPCS: NpcDef[] = [
     teachAfter: { quest: "fs-naohai", skills: ["archery", "qiankunquan"] },
   },
   {
-    id: "lijing", name: "李靖", title: "陳塘關總兵", ids: ["li jing", "lijing"], gender: "male", tags: ["俠客"],
+    id: "lijing", name: "李靖", unranked: true, title: "陳塘關總兵", ids: ["li jing", "lijing"], gender: "male", tags: ["俠客"],
     desc: "陳塘關總兵李靖，一員威武的大將，眉間卻帶著愁色，不時嘆氣。",
     home: { room: "ct_fu" },
     greet: "李靖嘆了一口氣：「又是來告狀的？那孩子又闖了什麼禍？」",
@@ -2080,7 +2080,7 @@ export const NPCS: NpcDef[] = [
   },
   // ---------- 東海之濱 (world generation 23; 《東遊記》) ----------
   {
-    id: "lvdongbin", name: "呂洞賓", title: "純陽子", ids: ["lv dongbin", "lvdongbin", "chunyang"], gender: "male", tags: ["俠客"],
+    id: "lvdongbin", name: "呂洞賓", unranked: true, title: "純陽子", ids: ["lv dongbin", "lvdongbin", "chunyang"], gender: "male", tags: ["俠客"],
     desc: "一位頭戴華陽巾、身穿黃袍的道人，背負一口寶劍，舉止瀟灑，正倚著闌干飲酒。",
     home: { room: "dh_ge" },
     greet: "呂洞賓舉杯笑道：「三醉岳陽人不識，朗吟飛過洞庭湖。來，喝一杯！」",
@@ -2093,7 +2093,7 @@ export const NPCS: NpcDef[] = [
     teachAfter: { quest: "dh-guohai", skills: ["chunyangjian"] },
   },
   {
-    id: "zhongliquan", name: "漢鍾離", title: "正陽祖師", ids: ["zhongli quan", "hanzhongli", "zhongliquan"], gender: "male", tags: ["俠客"],
+    id: "zhongliquan", name: "漢鍾離", unranked: true, title: "正陽祖師", ids: ["zhongli quan", "hanzhongli", "zhongliquan"], gender: "male", tags: ["俠客"],
     desc: "一位袒胸露腹的胖道人，頭挽雙髻，手搖一把芭蕉扇，滿面紅光，笑口常開。",
     home: { room: "dh_ge" },
     greet: "漢鍾離搖著扇子，上下打量你：「嗯……可惜，可惜。」",
@@ -2106,7 +2106,7 @@ export const NPCS: NpcDef[] = [
     teachAfter: { quest: "dh-guohai", skills: ["bajiaozhang"] },
   },
   {
-    id: "tieguaili", name: "鐵拐李", ids: ["tieguai li", "tieguaili", "李鐵拐"], gender: "male", tags: ["俠客"],
+    id: "tieguaili", name: "鐵拐李", unranked: true, ids: ["tieguai li", "tieguaili", "李鐵拐"], gender: "male", tags: ["俠客"],
     desc: "一個蓬頭垢面、坦腹跛足的乞丐模樣的仙人，拄著一根鐵拐，背上一個大葫蘆。據說他神遊時肉身被徒弟燒了，只好借了個餓殍的屍身還魂。",
     home: { room: "dh_ge" },
     greet: "鐵拐李把葫蘆一晃：「要不要來一粒仙丹？」",
@@ -2119,7 +2119,7 @@ export const NPCS: NpcDef[] = [
     teachAfter: { quest: "dh-guohai", skills: ["staff", "tieguaizhang"] },
   },
   {
-    id: "zhangguolao", name: "張果老", ids: ["zhang guolao", "zhangguolao"], gender: "male", tags: ["俠客"],
+    id: "zhangguolao", name: "張果老", unranked: true, ids: ["zhang guolao", "zhangguolao"], gender: "male", tags: ["俠客"],
     desc: "一個白鬍子老頭兒，倒騎著一匹白紙驢，手敲魚鼓簡板，在仙島上悠哉悠哉。",
     home: { room: "dh_penglai" },
     greet: "張果老倒騎著驢，回頭笑道：「好哇！凡人之中，也有渡得過海的！」",
@@ -2130,7 +2130,7 @@ export const NPCS: NpcDef[] = [
   },
   // ---------- 勞山 (world generation 23; 《聊齋志異·勞山道士》) ----------
   {
-    id: "laoshandaoshi", name: "勞山道士", ids: ["laoshan daoshi", "老道士", "daoshi"], gender: "male", tags: ["俠客"],
+    id: "laoshandaoshi", name: "勞山道士", unranked: true, ids: ["laoshan daoshi", "老道士", "daoshi"], gender: "male", tags: ["俠客"],
     desc: "一位素髮垂領、神觀爽邁的老道士，坐在蒲團上，看你的眼神似笑非笑。",
     home: { room: "ls2_guan" },
     greet: "老道士道：「又是一個來學道的？恐嬌惰不能作苦。」",
@@ -2231,7 +2231,7 @@ export const NPCS: NpcDef[] = [
     skills: { sword: 120, dodge: 150 }, exp: 200_000,
   },
   {
-    id: "fahai", name: "法海", ids: ["fahai", "法海禪師"], gender: "male", tags: ["俠客"],
+    id: "fahai", name: "法海", unranked: true, ids: ["fahai", "法海禪師"], gender: "male", tags: ["俠客"],
     desc: "一位眉清目秀、圓頂方袍的老和尚，手持禪杖，目光如炬，一直望著保安堂。",
     home: { room: "xh_temple" },
     greet: "法海合十道：「施主身上倒沒有妖氣。」",
@@ -3382,7 +3382,7 @@ export const NPCS: NpcDef[] = [
     skills: { force: 80, sword: 60, dodge: 60 }, exp: 150_000,
   },
   {
-    id: "taofa", name: "討伐大將", ids: ["tao fa", "大將", "將軍"], gender: "male", tags: ["俠客"], punisher: true,
+    id: "taofa", name: "討伐大將", unranked: true, ids: ["tao fa", "大將", "將軍"], gender: "male", tags: ["俠客"], punisher: true,
     desc: "奉天下之命前來討伐的大將，金盔金甲，手提一口大刀，身後旌旗如林。",
     home: { room: "jl_camp" },
     greet: "討伐大將按刀而立，一言不發。",
@@ -3654,7 +3654,7 @@ export const NPCS: NpcDef[] = [
   },
   // ---------- people of the places added in world generations 47-50 (owner 2026-12-21: 「加」 people and stories) ----------
   {
-    id: "tiangong-tianjiang", name: "南天門天將", ids: ["tian jiang", "天將"], gender: "male", tags: ["俠客"],
+    id: "tiangong-tianjiang", name: "南天門天將", unranked: true, ids: ["tian jiang", "天將"], gender: "male", tags: ["俠客"],
     desc: "一位金甲天將，手持降魔杵，站在南天門前，目不斜視。",
     home: { room: "tg_nantian" },
     greet: "天將喝道：「什麼人，敢闖南天門！」",
@@ -3735,7 +3735,7 @@ export const NPCS: NpcDef[] = [
     aggressive: true, respawn: 120, skills: { unarmed: 60, dodge: 70, parry: 40 }, exp: 25_000, qi: 700,
   },
   {
-    id: "rulai", name: "如來佛祖", ids: ["ru lai", "佛祖", "如來"], gender: "male", tags: ["師父"],
+    id: "rulai", name: "如來佛祖", unranked: true, ids: ["ru lai", "佛祖", "如來"], gender: "male", tags: ["師父"],
     desc: "寶相莊嚴，端坐蓮台，周身佛光。",
     home: { room: "lsh_temple" },
     greet: "如來微微一笑：「善哉。千山萬水，你終於來了。」",
@@ -5684,7 +5684,7 @@ export const NPCS: NpcDef[] = [
     skills: { blade: 90, parry: 90, dodge: 90, unarmed: 110 }, exp: 180_000,
   },
   {
-    id: "jigong", name: "濟公", ids: ["ji gong", "道濟", "濟顛"], gender: "male", tags: ["鎮民", "俠客"],
+    id: "jigong", name: "濟公", unranked: true, ids: ["ji gong", "道濟", "濟顛"], gender: "male", tags: ["鎮民", "俠客"],
     desc: "一個瘋瘋癲癲的和尚，僧帽破了個洞，手裡搖著一把爛蒲扇，嘴角還沾著狗肉的油。",
     home: { room: "la_jiu" },
     greet: "濟公醉眼一斜：「你來啦？我等你半天了。帶酒沒有？」",
@@ -7031,5 +7031,24 @@ export const NPCS_MORE: NpcDef[] = [
     greet: "東郭先生拱手道：「墨者之道，兼愛為本。小友，你說是不是？」",
     chat: ["東郭先生把袋子裡的書拿出來，又放回去：「這袋子，說不定哪天能救人一命。」"],
     ask: { "狼|布袋|兼愛": "東郭先生望望四周：「聽說趙簡子在這一帶打獵，滿山的野獸都沒處躲。唉，萬物有靈，可憐可憐。」" },
+  },
+  // ---------- batch b_arena.py ----------
+  {
+    id: "tongren", name: "陣中銅人", ids: ["tongren", "bronze man"], gender: "male", tags: ["銅人"],
+    desc: "武館後牆一字排開的銅人，一尊比一尊高大，身上滿是刀痕掌印。地上有機括相連，踩上去，就有一尊滑出來和人過招。",
+    home: { room: "wuguan" },
+    greet: "牆邊的銅人一動不動，眼珠裡映著燈火。",
+    chat: ["牆裡的機括「咯」的響了一聲，又靜了。"],
+    ask: { "陣|規矩": "銅人胸口刻著幾行字：「一人入陣。一尊倒，一尊起，後來者勝於前。每尊兵器不同，過一尊，有一尊的好處。」" },
+    skills: { unarmed: 30, parry: 30, dodge: 30, force: 30 }, exp: 20_000, arena: "tower",
+  },
+  {
+    id: "jianchang", name: "監場官", ids: ["jianchang", "officer"], gender: "male", tags: ["武師"],
+    desc: "一個穿著戰袍的老軍官，手邊放著一面銅鑼、一本名冊。",
+    home: { room: "dj_field" },
+    greet: "監場官翻著名冊：「哪一派的？報上名來。」",
+    chat: ["監場官把銅鑼擦了又擦：「上一屆的魁首，三年沒人贏過他。後來他自己不來了。」"],
+    ask: { "大比|規矩": "監場官道：「各派每七日在這裡比一次。連上五場，一場比一場難，輸一場就下去。場與場之間許你坐一坐，走遠了可不等人。五場全勝，就是這一屆的魁首。」", "~上一屆|魁首": "監場官搖頭：「他說，在台上贏了一輩子，沒有一個對手肯跟他說真話。」" },
+    skills: { sword: 60, parry: 60, dodge: 60, force: 60 }, exp: 60_000, arena: "dabi",
   },
 ];

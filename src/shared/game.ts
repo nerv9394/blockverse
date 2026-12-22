@@ -15,6 +15,7 @@ import type { ReactionDef, ReactionTrigger } from "./reactions.js";
 import { bareName } from "./socials.js";
 import { addGround, itemRules } from "./rules/items.js";
 import { dropped, forged, gearOf, gearRules, isWorn, plain, putOn, takeOff, wornIds } from "./rules/gear.js";
+import { arenaRules, arenaTick } from "./rules/arena.js";
 import { ORE, ORE_CHANCE, ORE_EXP } from "./data/gear.js";
 import { talkRules } from "./rules/talk.js";
 import { rogueRules } from "./rules/rogue.js";
@@ -92,6 +93,8 @@ export type Action =
   | { type: "wear"; player: string; item: string }
   | { type: "unwield"; player: string }
   | { type: "remove"; player: string; item?: string }
+  | { type: "trial"; player: string }
+  | { type: "gift"; player: string }
   | { type: "temper"; player: string; item: string }
   | { type: "eat"; player: string; item: string }
   /** Ask someone for an errand; report back to them; give up the errand in hand. */
@@ -260,6 +263,9 @@ export interface NpcState {
   cool?: Record<string, number>;
   /** Reaction id -> players who already saw a once-only reaction. */
   once?: Record<string, string[]>;
+  /** On a stage: who it is this time and what it holds (rules/arena.ts). */
+  as?: string;
+  arms?: NpcDef["weapon"];
   /** The player it walks and fights beside (rules/ally.ts). */
   ally?: string;
 }
@@ -498,7 +504,7 @@ export class Game {
     const def = s && C.npcs.get(s.id);
     if (!s || !def || s.dead || !this.about(def, s)) return undefined;
     s.m ??= npcMartial(def);
-    return { id, name: def.name, x: s.x, y: s.y, m: s.m, attrs: npcAttrs(def), armor: 0, weapon: def.weapon, moves: def.moves, defend: def.defend, player: false };
+    return { id, name: s.as ?? def.name, x: s.x, y: s.y, m: s.m, attrs: npcAttrs(def), armor: 0, weapon: s.as ? s.arms : def.weapon, moves: def.moves, defend: def.defend, player: false };
   }
 
   /** Someone to fight on p's tile: an NPC by name, or another player by name. */
@@ -608,6 +614,8 @@ export class Game {
       if (m.busy) return { ok: false, message: tr("你正在{0}，打 halt 可以停止。", m.busy.kind === "dazuo" ? tr("打坐") : tr("吐納")) };
       if (m.journey) return { ok: false, message: tr("你正在路上，打 halt 可以{0}。", m.journey.how === "jiao" ? tr("下轎") : tr("下馬")) };
     }
+    const arena = arenaRules(this, p, a);
+    if (arena) return arena;
     switch (a.type) {
       case "restore": {
         // the newer copy of a member's own character wins; nobody else's state is touched
@@ -1311,6 +1319,7 @@ export class Game {
       conditionTick(this, f);
     }
     this.combatRound();
+    for (const pl of this.players.values()) arenaTick(this, pl);
     this.wimpyRun();
     for (const n of this.npcs.values()) {
       const def = C.npcs.get(n.id);

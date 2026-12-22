@@ -101,6 +101,13 @@ export interface Martial {
   taint?: number;
   /** 心得: experience from riddles and journeys not yet taken in; fighting turns it into 經驗, blow by blow (`earnExp`). */
   insight?: number;
+  /** A bout that counts (rules/arena.ts), the 銅人 passed, the 門派大比 of this week (`round` −1: over), the strongest master
+   *  beaten fairly, and the week the 高手榜's gift was last taken. */
+  trial?: { kind: "tower" | "dabi" | "spar"; npc: string; n: number };
+  tower?: number;
+  dabi?: { week: number; round: number; won: number; until?: number };
+  beaten?: string;
+  gifted?: number;
   /** 兵馬 led (rules/army.ts) and the siege quest being fought. */
   army?: { men: number; morale: number };
   battle?: string;

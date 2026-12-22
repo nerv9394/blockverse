@@ -83,6 +83,7 @@ export const ITEMS: ItemDef[] = [
   { id: "jiugulou", name: "溫熱的骷髏", places: null, price: 0, charm: { neili: 60, ward: 12, keep: true } },
   { id: "huojianqiang", name: "火尖槍", places: null, price: 0, weapon: { kind: "spear", damage: 46 } },
   { id: "zhuanghe", name: "舊妝盒", places: null, price: 0 },
+  { id: "hanjieyao", name: "韓彰的解藥", places: null, price: 0 },
   { id: "fangzhanlu", name: "仿湛盧劍", places: null, price: 0, weapon: { kind: "sword", damage: 42 } },
   // 《封神演義》, played (owner 2026-12-22)
   { id: "longjin", name: "龍筋", places: null, price: 0, charm: { neili: 60, stun: 3, keep: true } },

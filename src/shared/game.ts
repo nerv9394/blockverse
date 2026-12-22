@@ -34,7 +34,7 @@ import { hash2, seedFromText } from "./noise.js";
 import { phrase, potCap, strike, type Fighter } from "./combat.js";
 import { type Attributes } from "./character.js";
 
-import { t as tr, localize } from "./i18n.js";
+import { t as tr, localize, said } from "./i18n.js";
 export type Dir = "n" | "s" | "e" | "w";
 
 export type Action =
@@ -1491,7 +1491,7 @@ export class Game {
       if (c.clean && m.taint) return false;
       if (c.condition && !m.conditions?.[c.condition]) return false;
       // a word "A+B" needs every part said (in one line)
-      if (c.words && !(words && c.words.some((w) => w.split("+").every((part) => words.includes(part))))) return false;
+      if (c.words && !(words && c.words.some((w) => said(words, w)))) return false;
       return true;
     };
     // another way through (a thing, a skill, a trick): done at once, no waiting
@@ -1610,7 +1610,7 @@ export class Game {
     for (const r of C.reactions.list()) {
       if (r.on !== on) continue;
       if (r.npc ? r.npc !== def.id : !r.tags?.some((t) => def.tags?.includes(t))) continue;
-      if (r.words && !r.words.some((w) => extra.text?.includes(w))) continue;
+      if (r.words && !r.words.some((w) => !!extra.text && said(extra.text, w))) continue;
       if (r.night !== undefined && r.night !== night) continue;
       if (r.weather && !r.weather.includes(weatherAt(this.world.seed, this.time)?.id ?? "")) continue;
       if (r.with && !this.npcsAt(s.x, s.y).some((o) => o.s.id === r.with)) continue;
@@ -1933,7 +1933,7 @@ export class Game {
  *  of different languages in one room match the same things. Talk on channels, names of players and written text
  *  (describe, post, scenes) are left as typed. */
 const LOCAL_SKIP = new Set(["create", "admit", "restore", "channel", "tell", "shout", "whisper", "nick", "clan", "post", "describe", "scene", "presence", "tick", "team"]);
-const LOCAL_FIELDS = ["target", "text", "topic", "item", "skill", "name", "to", "into", "from", "liquid", "words", "special"];
+const LOCAL_FIELDS = ["target", "topic", "item", "skill", "name", "to", "into", "from", "liquid", "words", "special"];
 /** A value that already names a record by id (sell iron, learn smithing) is left alone: ids are never words. */
 function isRecordId(v: string): boolean {
   if (!/^[a-z0-9_-]+$/.test(v)) return false;

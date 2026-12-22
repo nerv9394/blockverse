@@ -293,6 +293,12 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   莫回頭 against 道友請留步, 賣麵 (in wind), 諫鹿臺, 文王拉車 (八百), 無心之菜 (比干 lives), 開關 against 閉關, 送藥, 魔家四將 (混元傘), 變 (`guise`),
   冰凍岐山, 搶草人, 破黃河陣 (混元金斗) against 為兄守陣 (縛龍索), 絕龍嶺 (雌雄雙鞭) against 太師遺言, 指地成鋼, 哼哈, 犁鋤之誓, 金臺拜將 (兵法 30), 萬仙陣後,
   白魚, 梅山七怪 (照妖鏡), 散鹿臺之財 (after 牧野), 斬妲己 (do not speak) against 一念之仁, 封神臺點名. New: 敖丙, 石磯, 魔禮青, 雲霄, 聞仲, 袁洪.
+  Then 《三俠五義》 (36 more `sx-`, all 54 of its chapters; 162 of the 267 in all): eight opposed pairs: 擊鼓鳴冤 against 攔住告狀人, 燈下的刺客 against
+  行刺包公, 陰曹審郭槐 against 給郭槐遞話, 破魘魔法 against 替法臺守燈, 蘆花蕩的界 against 過界撒網, 聽見石子響 against 投石問路, 放走倪太守 against
+  替馬強看牢, 喚住白五爺 (he lives) against 張網待鼠; riddles: 六指血印 (木匠), 御札三道 (鍘), 金相公是誰 (錦毛鼠), 八賢王的世子 (第三); 捉花蝴蝶
+  (kill 花沖, night, 東京 瓦子). New: 雨墨 (樊樓), 項福 (陳州), 花沖.
+  Riddle answers in English: every `secret.words` entry needs a line in en.tsv (test/answers.test.mjs); `said(text, word)` (i18n.ts)
+  matches a spoken line in any language and case, and what others hear stays as spoken (`text` is no longer localized).
   A giver with nothing else to talk of shows the word (no `~`), or only a reader of the 話本 would ever ask. Next: the chapters still
   without one in the other four books (list them by `quests` empty).
   座標 and people (owner 2026-12-22: 「說書劇情到的位置沒人物，而且覺得給坐標比帶路好」): every chapter room has someone (116 witnesses,

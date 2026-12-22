@@ -174,3 +174,12 @@ export function localize(text: string): string {
   for (const [re, to] of phrases) if (re.test(out)) { re.lastIndex = 0; out = out.replace(re, to); }
   return out;
 }
+
+/** Did a line say `word` (a riddle's answer, a word a reaction waits for; "A+B" wants every part)? Matched in any language
+ *  and any case, on the line as spoken, so what others hear is never rewritten. */
+export function said(text: string, word: string): boolean {
+  const lines = [text.toLowerCase(), localize(text).toLowerCase()];
+  const forms = [word, ...C.locales.list().map((l) => l.dict?.[word]).filter((x): x is string => !!x)];
+  const has = (part: string) => /^[a-z]/.test(part) ? lines.some((l) => ` ${l.replace(/[^a-z0-9'-]+/g, " ")}`.includes(` ${part}`)) : lines.some((l) => l.includes(part));
+  return forms.some((f) => f.toLowerCase().split("+").every(has));
+}

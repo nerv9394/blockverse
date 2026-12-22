@@ -437,6 +437,10 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - One who attacks on sight cannot give an errand: a small one of his side stands nearby and gives it (精細鬼, 小道士, 老卒, 小狐狸).
 - `against` works both ways, so it is written on the newer errand only.
 
+## Well-known people who had nothing to ask (2026-12-22, twelve errands, no new places)
+- 林沖 草料場外的信 (東京小巷), 魯智深 聽潮 (錢塘江), 燕青 六六雁行 (樊樓; 36 + 72), 李逵 一口水 (沂嶺), 阮小七 御酒, 武松 遲出早歸, 張飛 二十騎 (長坂坡樹林),
+  寧采臣 窗上的劍囊, 白娘子 盜仙草 (崑崙), 王冕 兩幅荷花, 莘瑤琴 油店裡的老夫妻, 嬰寧 不笑的時候 (after 拈花一笑). Those from a 話本 book are linked to its chapter.
+
 ## Open (checked 2026-12-22; none of it blocks anything)
 - More opposed pairs where a story has two sides. 《運天月影》 only when the owner says so.
 - Not tried on a real phone by Claude: the buttons and menus of 2026-12-22, 親手試一試.

@@ -5,6 +5,7 @@ import { C, DUG_TILE } from "./content.js";
 import { CURRENT_GEN, World, key } from "./world.js";
 import { NAME_MAX, checkDesc, checkName, readTraits, rollAttributes, traitBonus, traitNames, traitPerk, type Character } from "./character.js";
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
+import { grown } from "./quests.js";
 import { MEDITATE_MIN, baseMax, canRaise, earnExp, earnQuiet, effLevel, aloof, formatMoney, holdsDegree, karmaOf, meditateStep, growPools, neiliCap, newMartial, skillLevel, recover, type Martial } from "./martial.js";
 import { WEATHER_TICKS, clockAt, shichenNews, weatherAt } from "./time.js";
 import { npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./npcs.js";
@@ -499,6 +500,7 @@ export class Game {
 
   /** Is this NPC about at this hour (night-only people sleep by day, unless caught in a fight)? */
   private about(def: NpcDef, s: NpcState): boolean {
+    if (def.tale) return !!s.m?.fight || [...this.players.values()].some((p) => p.martial?.trial?.npc === s.id);
     return def.night === undefined || def.night === clockAt(this.time).night || !!s.m?.fight;
   }
 
@@ -1049,7 +1051,7 @@ export class Game {
           takeAny(p, g.bring.item, g.bring.count);
         }
         const mm = m!;
-        const r = q.reward;
+        const r = { ...q.reward, ...(q.repeat ? {} : grown(q.reward, mm.exp)) };
         const got: string[] = [];
         if (r.exp && ("kill" in g || "siege" in g)) got.push(tr("{0} 點經驗", earnExp(mm, r.exp)));
         else if (r.exp) {
@@ -1234,7 +1236,9 @@ export class Game {
         const hidden = this.topicQuest(p, n.def, topic);
         if (hidden) return hidden;
         if (!topic) return { ok: true, message: tr("{0}\n（可以問：{1}）", say(n.def, tr("「你想問些什麼？」")), npcTopics(n.def).join("、")) };
-        const reply = say(n.def, npcAnswer(n.def, topic) ?? tr("「這件事……我不是很清楚。」"));
+        // an errand lies behind the word, but it is beyond him yet: say so, and by how much
+        const beyond = C.quests.filter((x) => x.giver === n.def.id && !!x.askTopic && names(topic, x.askTopic) && m!.exp < (x.minExp ?? 0) && this.questOpen(p, x)).sort((x, y) => x.minExp! - y.minExp!)[0];
+        const reply = say(n.def, npcAnswer(n.def, topic) ?? tr("「這件事……我不是很清楚。」")) + (beyond ? tr("\n（{0}打量你一眼，沒有再說下去。這件事你還扛不起，經驗到 {1} 再來。）", n.def.name, beyond.minExp) : "");
         this.room(p, tr("{0}向{1}打聽「{2}」。\n{3}", p.name, n.def.name, topic, reply));
         return { ok: true, message: tr("你向{0}打聽「{1}」。\n{2}", n.def.name, topic, reply) };
       }

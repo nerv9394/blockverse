@@ -1,0 +1,32 @@
+// 江湖傳聞 (2026-12-23, owner: 「先改善任務」): of the stories one has not lived yet, a few that suit one's strength and could be
+// taken up now. It says who and where, and only a word that person offers of himself; a word one must find out stays unsaid.
+import { C } from "../content.js";
+import type { Game, Player } from "../game.js";
+import { hash2 } from "../noise.js";
+import { actives, type QuestDef } from "../quests.js";
+import { clockAt } from "../time.js";
+
+export interface Rumour { quest: QuestDef; npc: string; x: number; y: number; topic?: string }
+
+export function rumours(g: Game, p: Player, count = 3): Rumour[] {
+  const m = p.martial;
+  if (!m) return [];
+  const held = new Set(actives(m.quests).map((x) => x.id)), day = clockAt(g.time).day;
+  const fit = C.quests.list().map((q, i) => ({ q, i })).filter(({ q }) => !q.repeat && q.guide === undefined && !held.has(q.id) && !m.quests?.done?.[q.id]
+    && m.exp >= (q.minExp ?? 0) && g.npcs.has(q.giver) && g.questOpen(p, q));
+  // those asked of one's own strength come first, then those with choices; among equals a new handful every day
+  const grade = (q: QuestDef) => (q.minExp ?? 0) >= m.exp / 8 && (q.minExp ?? 0) >= 2_000 ? 0 : "tale" in q.goal ? 1 : 2;
+  const sorted = fit.map((x) => ({ ...x, a: grade(x.q), b: hash2(day, x.i, 5) })).sort((x, y) => x.a - y.a || x.b - y.b);
+  const out: Rumour[] = [], who = new Set<string>();
+  // not all of one sort: at most two of the first
+  const pick = [...sorted.filter((x) => x.a === 0).slice(0, 2), ...sorted.filter((x) => x.a === 1).slice(0, 1), ...sorted];
+  for (const { q } of pick) {
+    if (out.length >= count) break;
+    if (who.has(q.giver)) continue;
+    const s = g.npcs.get(q.giver)!, at = g.world.places.outside(s.x, s.y);
+    who.add(q.giver);
+    const word = q.askTopic && Object.keys(C.npcs.get(q.giver)?.ask ?? {}).find((k) => !k.startsWith("~") && k.split("|").some((w) => q.askTopic!.split("|").includes(w)));
+    out.push({ quest: q, npc: q.giver, x: at.x, y: at.y, ...(word ? { topic: word.split("|")[0] } : {}) });
+  }
+  return out;
+}

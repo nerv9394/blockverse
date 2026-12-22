@@ -526,3 +526,15 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - Two at one stage: the second waits; whoever walks off or drops out frees it. A dropped line in the 門派大比 is no defeat.
 - A drop could come graded, and 精良虎皮 served neither the hunter's errand nor 虎皮甲: `raw` things have no grades (checked for every recipe's inputs), old
   ones turn plain on loading, and a graded thing counts for `bring` / `carry` / `wield`.
+
+## Better errands (owner 2026-12-23: 「先改善任務」「一流到宗師也要同時增加」)
+- A count of all 425: 264 were 迷題 done by one word or by waiting, and only 7 had clues and choices, all for beginners. Rewritten as tales: 十試, 七星燈, 夜守果園,
+  真假美猴王 (same ids, so chapters and saves hold). New, for 一流 to 宗師: 還金合 (60000, after 紅線之問), 五十甲士 (100000, after 三指之謎), 單刀赴會 (120000), 十八兄
+  (150000, after 別誇口). `node tools/playtales.mjs` plays all fifteen.
+- `TaleChoice.fight`: a bout with an NPC marked `tale` (no one sees him otherwise); won, `text` and `to`; lost, `lost`, and one may try again. `night` on a stage;
+  `clean` on a choice. By day the deck shows 等天黑.
+- `grown` (quests.ts): a story pays at least 1 % of one's own 經驗 (4000 at most) and half that in 潛能, so an old story is worth hearing late. Repeating jobs do not.
+- 江湖傳聞 (任務 → 江湖傳聞, rules/rumour.ts): three untold stories that suit one, who and where; a hidden word is never told. Asking for what is beyond one says how
+  much 經驗 it takes.
+- Foes: 響馬 40000 (w), 獨行大盜 110000 (e), 黑衣刺客 210000 (n, by night); bounties for these and for 朱厭 蜚 窮奇 蠱雕 諸懷 猙 馬腹. By fighting alone: 一流 7 h, 宗師 20 h
+  (before 8 and 23), bounties and stories not counted.

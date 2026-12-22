@@ -9,6 +9,7 @@ import type { NpcDef } from "../npcs.js";
 import type { SkillDef } from "../skills.js";
 import { potCap } from "../combat.js";
 import { clockAt } from "../time.js";
+import { taleBout } from "./tale.js";
 import { t as tr } from "../i18n.js";
 
 export const TOWER_MAX = 60;
@@ -27,8 +28,6 @@ export const RANK_SIZE = 100;
 const BEYOND = ["修士", "妖怪", "鬼", "小妖", "土地", "山神", "神仙", "仙人", "官府"];
 /** Weakest that is put on the list. */
 const RANK_EXP = 50_000;
-
-export interface Trial { kind: "tower" | "dabi" | "spar"; npc: string; n: number }
 
 const capLv = (exp: number): number => { let l = 0; while (canRaise(l + 1, exp)) l++; return l; };
 /** Arts one may meet on a stage: with moves and a 絕招, by the plain skill they stand on. */
@@ -59,7 +58,7 @@ export const nextRung = (m: Martial): number => {
 
 /** The masters of the world, the strongest first (those of flesh and blood: no beasts, no 修士). */
 export function masters(): NpcDef[] {
-  return C.npcs.filter((n) => (n.exp ?? 0) >= RANK_EXP && !n.beast && !n.arena && !n.unranked && !n.countsAs && Object.keys(n.skills ?? {}).some((id) => !!C.skills.get(id)?.moves)
+  return C.npcs.filter((n) => (n.exp ?? 0) >= RANK_EXP && !n.beast && !n.arena && !n.tale && !n.unranked && !n.countsAs && Object.keys(n.skills ?? {}).some((id) => !!C.skills.get(id)?.moves)
     && !(n.tags ?? []).some((t) => BEYOND.includes(t))).sort((a, b) => b.exp! - a.exp! || (a.id < b.id ? -1 : 1)).slice(0, RANK_SIZE);
 }
 export interface Ranked { name: string; npc?: string; player?: string }
@@ -81,7 +80,7 @@ const pots = (m: Martial, n: number): string => { m.pot = Math.min(potCap(m), m.
 const learnt = (m: Martial, n: number): string => { const { now, later } = earnQuiet(m, n); return tr("經驗 {0}", now) + (later ? tr("、心得 {0}", later) : ""); };
 
 /** Before a fair bout: whole enough, alone, and not in one already. */
-const unfit = (m: Martial): string | undefined => m.fight ? tr("你正在打鬥。") : m.ally ? tr("要一個人上，先請同伴散了吧。") : m.qi.cur < m.qi.max * 0.6 ? tr("你氣血不足，先養一養再來。") : undefined;
+export const unfit = (m: Martial): string | undefined => m.fight ? tr("你正在打鬥。") : m.ally ? tr("要一個人上，先請同伴散了吧。") : m.qi.cur < m.qi.max * 0.6 ? tr("你氣血不足，先養一養再來。") : undefined;
 
 export function arenaRules(g: Game, p: Player, a: Action): Result | undefined {
   const m = p.martial;
@@ -150,6 +149,7 @@ export function arenaTick(g: Game, p: Player): void {
   delete m.trial;
   const won = !!foe && !m.faint && p.x === foe.x && p.y === foe.y && (!!foe.m.faint || foe.m.qi.cur < foe.m.qi.max / 2);
   const tell = (text: string) => g.emit({ to: p.id, text });
+  if (t.kind === "tale") { taleBout(g, p, t.quest!, t.n, won); if (s) { s.m = undefined; const h = g.homeOf(C.npcs.get(t.npc)!); if (h) { s.x = h.x; s.y = h.y; } } return; }
   if (t.kind === "spar") {
     if (!won) return;
     const list = masters(), at = list.findIndex((x) => x.id === t.npc), was = list.findIndex((x) => x.id === m.beaten);

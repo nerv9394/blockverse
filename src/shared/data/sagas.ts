@@ -315,7 +315,7 @@ export const SAGAS: SagaDef[] = [
       { room: "cs_dudu", people: ["dudufu-qinbing"], title: "三氣周瑜",
         text: "赤壁之後，周瑜攻打南郡，諸葛亮卻趁機奪了荊州。周瑜又設美人計，要騙劉備過江招親扣為人質，諸葛亮給趙雲三個錦囊，劉備不但娶了孫權的妹妹，還安然回了荊州，周瑜『賠了夫人又折兵』。周瑜再定計假道伐虢，又被識破。他氣得箭瘡迸裂，長嘆『既生瑜，何生亮』而死。",
         act: { do: "打開一隻錦囊", words: ["錦囊"], text: "裡面只有一張紙，寫著八個字：周郎妙計安天下。你翻到背面，還有一句，墨跡很淡，像是後來添的：知我者，公瑾也。" } },
-      { room: "lk_ting", quests: [], people: ["lukou-tingzu", "lukou-zhouzi"], title: "單刀赴會",
+      { room: "lk_ting", quests: ["cl-dandao"], people: ["lukou-tingzu", "lukou-zhouzi"], title: "單刀赴會",
         text: "東吳屢次討還荊州。魯肅在陸口設宴，埋伏刀斧手，請關羽赴會，想逼他交出荊州。關羽只帶周倉和幾個隨從，提著青龍偃月刀過江赴宴。席間魯肅提起荊州，關羽假裝喝醉，一手提刀，一手挽住魯肅，一直走到江邊上船，東吳伏兵不敢動手。",
         act: { do: "提著刀，挽住身邊人的手", words: ["挽", "提刀", "拉住"], text: "亭卒的手心全是汗。你們就這樣走到江邊，蘆葦裡有很多眼睛，沒有一根弓弦響。上船時你鬆開手，他一屁股坐在地上：「當日魯大夫，也坐在這裡。」" } },
       { room: "lf_slope", quests: [], people: ["luofeng-shanmin", "luofeng-lingguan"], title: "落鳳坡",

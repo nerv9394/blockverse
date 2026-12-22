@@ -21,7 +21,7 @@ def E(id, name, en, giver, topic, topic_en, ask, intro, done, goal, reward, extr
     if ask: ASK.append((giver, topic, topic_en, ask[0], ask[1]))
     r = "reward: { " + reward + " }," + (f'\n    against: ["{against}"],' if against else "")
     Q.append(dict(id=id, name=name, en=en, giver=giver, askTopic=topic, intro=intro, done=done, goal="goal: { " + goal + " },", reward=r, extra=extra, hint=hint, text=text))
-    LINK.append((link, id))
+    if link: LINK.append((link, id))
 def S(room, hint, text, more=""): return f'secret: {{ room: "{room}", {more}hint: "{hint}", text: "{text}" }}'
 def K(n, c=1): return f'kill: {{ npc: "{n}", count: {c} }}'
 W = lambda *w: "words: [" + ", ".join('"' + x + '"' for x in w) + "], "

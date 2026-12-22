@@ -89,6 +89,8 @@ export interface NpcDef {
   /** Things it may leave on the ground when killed. */
   /** Fights in many shapes (rules/arena.ts): the 銅人 of the ladder, or whoever steps up at the 門派大比. */
   arena?: "tower" | "dabi";
+  /** Only steps forward for a fight in a tale (`TaleChoice.fight`); no one sees them otherwise. */
+  tale?: boolean;
   /** Not of the 高手榜 (a god, a buddha, a general sent by the throne). */
   unranked?: boolean;
   /** Keeps the 高手榜. */

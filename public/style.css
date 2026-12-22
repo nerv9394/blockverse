@@ -903,6 +903,8 @@ body[data-sky="dawn"] .scenebox .band .sky, body[data-sky="dusk"] .scenebox .ban
 .deck .chips.row.play .chip.foot.fight { background: linear-gradient(180deg, #6b2f22, #451d15); border-color: #a04a35; color: #ffd0c2; }
 .deck .chips.row.play .chip.foot.dim { opacity: .45; }
 .deck .chips.row.play .chip.again { background: transparent; border-style: dashed; border-color: rgba(226, 182, 92, .28); color: #cdbd98; font-size: 13.5px; }
+/* a long English label keeps inside its button: two small lines and no more */
+html:lang(en) .deck .chips.row.play .chip.again { font-size: 11px; line-height: 1.2; overflow: hidden; overflow-wrap: anywhere; }
 .chips .sec { grid-column: 1 / -1; color: var(--gold); font-size: 13px; line-height: 18px; letter-spacing: .08em; align-self: end; padding: 0 2px 1px; display: flex; align-items: center; gap: 8px; }
 .chips .sec::after { content: ""; flex: 1; height: 1px; background: rgba(226, 182, 92, .2); }
 .chips.grid { grid-auto-rows: auto; }

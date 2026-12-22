@@ -23,7 +23,8 @@ import { GuestSession, HostSession, LocalSession, type Session, type SessionEven
 import { hostRoom, joinRoom, joinServerRoom, newRoomCode, peerAvailable, roomServer } from "./net.js";
 import { actKey } from "../shared/rules/saga.js";
 import { performsOf } from "../shared/rules/body.js";
-import { taleChoices } from "../shared/rules/tale.js";
+import { rumours } from "../shared/rules/rumour.js";
+import { taleChoices, untilNight } from "../shared/rules/tale.js";
 import { estimate, gapOf } from "../shared/rules/party.js";
 import { aiAvailability, aiReady, aiStart, aiStop, aiTranslate } from "./ai.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
@@ -958,7 +959,16 @@ function questChips(): void {
   setChips([...sec(tr("在辦"), held.map((x): Chip => {
     const q = C.quests.get(x.id)!;
     return { label: `${game.questReady(p, x) ? "✓ " : ""}${q.name}…`, onTap: () => questOne(x.id) };
-  })), ...sec(tr("查看"), [cmd(tr("全部進度"), "quest"), { label: tr("話本…"), onTap: () => openSagas() }]), back]);
+  })), ...sec(tr("查看"), [{ label: tr("江湖傳聞"), cls: held.length ? "" : "primary", onTap: () => { menuTitle = tr("江湖傳聞"); rumourChips(); } }, cmd(tr("全部進度"), "quest"), { label: tr("話本…"), onTap: () => openSagas() }]), back]);
+}
+/** 江湖傳聞: a few untold stories that suit you, who to see and where. */
+function rumourChips(): void {
+  const list = rumours(game, me());
+  popNote = list.length ? tr("聽說這幾個人近來有心事：") + list.map((r) => {
+    const n = C.npcs.get(r.npc)!, place = game.world.placeAt(game.npcs.get(r.npc)!.x, game.npcs.get(r.npc)!.y)?.text?.name ?? "";
+    return "\n・" + tr("{0}，在{1}（{2}）。", n.name, place, coordText(r.x, r.y)) + (r.topic ? tr("跟他提一提「{0}」。", r.topic) : r.quest.askTopic ? tr("去跟他聊聊。") : tr("問問他「任務」。")) + ((n.night ?? undefined) === true ? tr("他夜裡才出來。") : "");
+  }).join("") + "\n" + tr("（每天換一批）") : tr("近來江湖上很安靜，沒有什麼你還沒聽過的事。");
+  setChips([subBack(questChips)]);
 }
 function questOne(id: string): void {
   const p = me();
@@ -967,7 +977,8 @@ function questOne(id: string): void {
   if (!x || !q) { questChips(); return; }
   const giver = C.npcs.get(q.giver);
   // a place it names openly has its 座標 too (a 迷題 keeps its secret)
-  const to = "visit" in q.goal && !x.progress ? game.world.places.findRoom(q.goal.visit.room) : undefined;
+  const to = x.progress ? undefined : "visit" in q.goal ? game.world.places.findRoom(q.goal.visit.room)
+    : "tale" in q.goal && q.goal.tale.stages[x.stage ?? 0]?.room ? game.world.places.findRoom(q.goal.tale.stages[x.stage ?? 0].room!) : undefined;
   popNote = tr("{0}：{1}", q.name, game.goalOf(q, x.progress, p.martial!)) + (to ? tr("\n在 {0}", coordText(to.x, to.y)) : "") + (game.questReady(p, x) && giver ? tr("\n做完了，回去找{0}交差。", giver.name) : "");
   setChips([
     { label: tr("放棄"), cls: "fight", onTap: () => { run(`giveup ${q.name}`); questChips(); } },
@@ -1718,7 +1729,7 @@ let mainKey = "";
 function stateKey(): string {
   const p = game?.players.get(ME);
   const m = p?.martial;
-  return p && m ? `${actives(m.quests).map((x) => x.id + (game.questReady(p, x) ? "!" : x.progress)).join(",")}|${Object.keys(m.quests?.done ?? {}).length}|${[...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y).map((o) => o.id + (o.teamAsk === ME ? "t" : "") + (o.offer?.to === ME ? "o" + o.offer.price : "")).join(",")}|${!!m.fight}|${taleChoices(game, p).map((x) => x.quest + x.n).join(",")}|${m.fight ? !!game.fighter(m.fight.target)?.m.windup : ""}|${m.answer ?? ""}|${!!m.busy}|${!!m.journey}|${m.ally?.npc ?? ""}|${m.neili >= 20}|${quickEat(p, m)?.label ?? ""}|${m.jiali}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}|${Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length}|${history.map((h) => h.line).join("\u0001")}` : "";
+  return p && m ? `${actives(m.quests).map((x) => x.id + (game.questReady(p, x) ? "!" : x.progress)).join(",")}|${Object.keys(m.quests?.done ?? {}).length}|${[...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y).map((o) => o.id + (o.teamAsk === ME ? "t" : "") + (o.offer?.to === ME ? "o" + o.offer.price : "")).join(",")}|${!!m.fight}|${untilNight(game, p) !== undefined}|${taleChoices(game, p).map((x) => x.quest + x.n).join(",")}|${m.fight ? !!game.fighter(m.fight.target)?.m.windup : ""}|${m.answer ?? ""}|${!!m.busy}|${!!m.journey}|${m.ally?.npc ?? ""}|${m.neili >= 20}|${quickEat(p, m)?.label ?? ""}|${m.jiali}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}|${Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length}|${history.map((h) => h.line).join("\u0001")}` : "";
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>("#dock button")) b.onclick = () => openTab(b.dataset.tab ?? "here");
 
@@ -2217,6 +2228,8 @@ function mainChips(): Chip[] {
     menuTitle = q.name; popNote = [st?.text, game.goalOf(q, 0, m)].filter(Boolean).join("\n");
     setChips([...can.map((x) => ({ label: x.c.do + (x.c.money ? tr("（{0}）", formatMoney(x.c.money)) : ""), cls: "primary line", onTap: pick(x) })), back]);
   } });
+  const dusk = m.fight ? undefined : untilNight(game, p);
+  if (dusk !== undefined) now.push({ label: tr("等天黑"), cls: "back", onTap: () => out(tr("這件事要入夜才行，大約還要等 {0} 分鐘。你可以在這裡歇著，或者先去辦別的事。", Math.max(1, Math.round(dusk * TICK_MS / 60_000))), "sys") });
   if (Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) now.push(cmd(tr("全部撿起"), "get all"));
   if (!m.fight && !m.journey && walledIn(game, p)) now.push(cmd(tr("脫困"), "recall", "primary"));
   const eat = !m.fight ? quickEat(p, m) : undefined;
@@ -2578,7 +2591,7 @@ function npcChips(n: NpcDef, group?: string): void {
   const blow: Chip = !far || dared === n.id ? { ...cmd(far ? tr("殺・真的動手") : tr("殺"), `kill ${n.name}`, isPrey(n) ? "primary" : "fight") }
     : { label: tr("殺"), cls: "fight", onTap: () => { dared = n.id; out(estimate(game.fighter(ME)!, sizeOf!) + tr("真的要動手的話，再按一次。"), "good"); npcChips(n, group); } };
   dared = "";
-  const fightChips: Chip[] = n.arena ? [] : n.beast ? [blow] : [cmd(tr("比試"), `fight ${n.name}`), blow];
+  const fightChips: Chip[] = n.arena || n.tale ? [] : n.beast ? [blow] : [cmd(tr("比試"), `fight ${n.name}`), blow];
   const quests: Chip[] = [];
   const heldHere = actives(m.quests).filter((x) => C.quests.get(x.id)?.giver === n.id);
   // taking an errand or reporting closes the menu (playtest 2026-12-17: it stayed open over the 帶路 that the errand brings)

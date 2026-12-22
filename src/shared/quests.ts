@@ -146,3 +146,12 @@ export function goalText(q: QuestDef, progress: number, itemName: (id: string) =
   if ("tale" in g) return g.tale.stages[0].hint;
   return tr("去{0}{1}", g.visit.name, progress ? tr("（去過了）") : "");
 }
+
+/** Share of one's own 經驗 (and of it again, for 潛能) that a story is worth at the least, and the most that can come to. Survey of
+ *  2026-12-23 (owner: 「先改善任務」): 305 of 425 errands are open from the start and paid a master what they pay a beginner. */
+export const STORY_SHARE = 0.01, STORY_MOST = 4_000;
+/** What a story pays someone of this much 經驗: never less than its record says. (Jobs that repeat pay what they pay.) */
+export function grown(r: { exp?: number; pot?: number }, exp: number): { exp?: number; pot?: number } {
+  const least = Math.min(STORY_MOST, Math.floor(exp * STORY_SHARE));
+  return { ...(r.exp && r.exp < least ? { exp: least } : {}), ...(r.pot && r.pot < least / 2 ? { pot: Math.floor(least / 2) } : {}) };
+}

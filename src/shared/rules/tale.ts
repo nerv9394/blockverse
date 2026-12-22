@@ -4,6 +4,9 @@ import type { Game, Player, Result } from "../game.js";
 import { C } from "../content.js";
 import { actives, dropActive, type ActiveQuest, type QuestDef } from "../quests.js";
 import { artLevel } from "../skills.js";
+import { npcMartial } from "../game.js";
+import { unfit } from "./arena.js";
+import { clockAt } from "../time.js";
 import { t as tr } from "../i18n.js";
 
 export interface TaleChoice {
@@ -25,6 +28,12 @@ export interface TaleChoice {
   virtue?: number;
   /** Hurts, in percent of the whole 氣. */
   hurt?: number;
+  /** Only with clean hands (no 貪名). */
+  clean?: boolean;
+  /** It comes to blows with this one (an NPC with `tale`): a bout, not to the death. Won: `text` is told and `to` follows. Lost: `lost`
+   *  is told and one may try again. */
+  fight?: string;
+  lost?: string;
 }
 export interface TaleStage {
   /** What the errand page says now. */
@@ -32,6 +41,8 @@ export interface TaleStage {
   room?: string;
   /** On the road: it happens after this many steps from the last stage. */
   walk?: number;
+  /** Only by night. */
+  night?: boolean;
   /** Told when one gets there. */
   text?: string;
   /** Must be over within this many heartbeats, else stage / ending `late`. */
@@ -55,6 +66,7 @@ export function taleChoices(g: Game, p: Player): { quest: string; n: number; c: 
     if (!st || act.progress) continue;
     const road = st.walk !== undefined;
     if (road && (act.walked ?? 0) < st.walk!) continue;
+    if (st.night && !clockAt(g.time).night) continue;
     st.choices.forEach((c, n) => {
       const at = c.room ?? st.room;
       if (at ? at !== room : !road) return;
@@ -65,6 +77,16 @@ export function taleChoices(g: Game, p: Player): { quest: string; n: number; c: 
     });
   }
   return out;
+}
+
+/** Heartbeats until night, when one stands by day where a tale goes on only after dark; undefined otherwise. */
+export function untilNight(g: Game, p: Player): number | undefined {
+  if (clockAt(g.time).night) return undefined;
+  const room = g.world.placeAt(p.x, p.y)?.room;
+  if (!actives(p.martial?.quests).some((act) => { const st = taleOf(C.quests.get(act.id))?.[act.stage ?? 0]; return !!st?.night && !act.progress && st.room === room; })) return undefined;
+  let n = 1;
+  while (n < 300 && !clockAt(g.time + n).night) n++;
+  return n;
 }
 
 /** How a tale stands, for the errand page: what to do now, and the clues noted. */
@@ -99,7 +121,7 @@ export function taleArrive(g: Game, p: Player, step: boolean): void {
     if (!st || act.progress) continue;
     if (st.walk !== undefined && step && (act.walked ?? 0) < st.walk) act.walked = (act.walked ?? 0) + 1;
     const there = st.walk !== undefined ? (act.walked ?? 0) >= st.walk : !!st.room && g.world.placeAt(p.x, p.y)?.room === st.room;
-    if (!there || act.told) continue;
+    if (!there || act.told || (st.night && !clockAt(g.time).night)) continue;
     act.told = true;
     if (st.text) g.emit({ to: p.id, text: st.text, scene: true });
   }
@@ -109,6 +131,7 @@ export function taleArrive(g: Game, p: Player, step: boolean): void {
 export function taleTick(g: Game, p: Player): void {
   for (const act of [...actives(p.martial?.quests)]) {
     const st = taleOf(C.quests.get(act.id))?.[act.stage ?? 0];
+    if (st?.night && !act.told && !act.progress) taleArrive(g, p, false); // night falls while one waits there
     if (!st?.within || act.progress || act.since === undefined || g.time - act.since < st.within) continue;
     const after = goTo(g, p, act, st.late ?? "!");
     g.emit({ to: p.id, text: [st.lateText, after].filter(Boolean).join("\n"), scene: true });
@@ -123,6 +146,17 @@ export function choose(g: Game, p: Player, quest: string, n: number): Result {
   if (m.fight) return { ok: false, message: tr("先顧眼前這一架吧！") };
   if (c.skill && artOrLevel(m, c.skill.id) < c.skill.level) return { ok: false, message: tr("這要{0} {1} 級才做得來。", C.skills.get(c.skill.id)?.name ?? "", c.skill.level) };
   if (c.money && m.money < c.money) return { ok: false, message: tr("你身上的錢不夠。") };
+  if (c.clean && m.taint) return { ok: false, message: tr("你伸出手，又縮了回來。這雙手收過不該收的錢，做不了這件事。") };
+  if (c.fight) {
+    const s = g.npcs.get(c.fight), def = C.npcs.get(c.fight)!, no = unfit(m);
+    if (!s || s.m?.fight) return { ok: false, message: tr("{0}正和別人動手，等一等。", def.name) };
+    if (no) return { ok: false, message: no };
+    s.x = p.x; s.y = p.y; s.m = npcMartial(def); delete s.dead;
+    m.trial = { kind: "tale", npc: s.id, n, quest };
+    m.fight = { target: s.id, kill: false };
+    s.m.fight = { target: p.id, kill: false };
+    return { ok: true, message: tr("{0}擺開架勢，向你逼了過來！", def.name) };
+  }
   if (c.money) m.money -= c.money;
   if (c.virtue) m.virtue = (m.virtue ?? 0) + c.virtue;
   if (c.hurt) m.qi.cur = Math.max(1, m.qi.cur - Math.floor(m.qi.max * c.hurt / 100));
@@ -136,6 +170,14 @@ export function choose(g: Game, p: Player, quest: string, n: number): Result {
 const artOrLevel = (m: NonNullable<Player["martial"]>, id: string) => C.skills.get(id)?.art ? artLevel(m, id) : m.skills[id]?.lv ?? 0;
 
 /** The errand as it ended: an ending has its own farewell and reward. */
+/** A bout of a tale is over (rules/arena.ts sees it). */
+export function taleBout(g: Game, p: Player, quest: string, n: number, won: boolean): void {
+  const act = actives(p.martial?.quests).find((x) => x.id === quest), c = taleOf(C.quests.get(quest))?.[act?.stage ?? 0]?.choices[n];
+  if (!act || !c) return;
+  if (!won) { g.emit({ to: p.id, text: c.lost ?? tr("你敗下陣來。養好了傷，還可以再來。"), scene: true }); return; }
+  const after = c.to !== undefined ? goTo(g, p, act, c.to) : "";
+  g.emit({ to: p.id, text: [c.text, after].filter(Boolean).join("\n"), scene: true });
+}
 export function asEnded(q: QuestDef, act?: ActiveQuest): QuestDef {
   const e = act?.ending ? q.endings?.[act.ending] : undefined;
   return e ? { ...q, done: e.done, reward: e.reward ?? q.reward } : q;
@@ -163,6 +205,8 @@ export function checkTale(q: QuestDef, room: (r: string) => boolean): string[] {
       if (!c.room && !st.room && st.walk === undefined) bad.push(`stage ${i}: "${c.do}" has no place`);
       if ((c.clues ?? 0) > clues) bad.push(`stage ${i}: too many clues asked`);
       if (c.skill && !C.skills.has(c.skill.id)) bad.push(`skill ${c.skill.id}`);
+      if (c.fight && !C.npcs.get(c.fight)?.tale) bad.push(`fight ${c.fight}`);
+      if (c.fight && c.to === undefined) bad.push(`stage ${i}: a fight for nothing`);
       go(c.to);
     }
     if (st.within) go(st.late ?? "!");

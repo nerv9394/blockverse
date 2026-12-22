@@ -2,7 +2,7 @@
 // Each tale is taken from its giver and every choice tried from every stage, until each ending has been reported.
 const R = new URL("../dist/shared/", import.meta.url).href;
 const { C } = await import(R + "content.js"); const { Game } = await import(R + "game.js"); const { CURRENT_GEN } = await import(R + "world.js");
-const { taleChoices } = await import(R + "rules/tale.js");
+const { clockAt } = await import(R + "time.js"); const { taleChoices } = await import(R + "rules/tale.js");
 const want = process.argv[2] ?? "";
 let bad = 0;
 for (const q of C.quests.list().filter((x) => "tale" in x.goal && x.id.startsWith(want))) {
@@ -10,13 +10,17 @@ for (const q of C.quests.list().filter((x) => "tale" in x.goal && x.id.startsWit
   const run = (path) => { // replays a list of choices; returns what is on offer after it
     const g = new Game("play", CURRENT_GEN); g.addPlayer("p", "p");
     g.apply({ type: "create", player: "p", name: "阿測", race: "human", gender: "male", roll: 5, total: true }, 0);
-    const p = g.players.get("p"), m = p.martial; m.exp = 3_000_000; m.money = 100_000; for (const s of ["dodge", "unarmed"]) m.skills[s] = { lv: 80, pts: 0 };
+    const p = g.players.get("p"), m = p.martial; m.exp = 3_000_000; m.money = 100_000; for (const x of [m.qi, m.jing, m.shen]) x.max = x.eff = x.cur = 90_000; for (const s of ["dodge", "unarmed", "parry", "force"]) m.skills[s] = { lv: 200, pts: 0 };
     const at = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
+    if (q.needs) m.quests = { list: [], done: { [q.needs]: 1 } };
+    const dark = () => { while (!clockAt(g.time).night) g.time++; };
+    if (C.npcs.get(q.giver).night) dark();
     at(q.giver);
     const r = g.apply({ type: "ask", player: "p", target: C.npcs.get(q.giver).name, topic: q.askTopic.split("|")[0] }, 0);
     const act = () => m.quests?.list?.find((x) => x.id === q.id);
     if (!act()) throw new Error(`${q.id} not offered: ${r.message}`);
     const go = (i) => { // stand where choice i of this stage can be made
+      if (all[act().stage ?? 0].night) dark();
       const st = all[act().stage ?? 0], room = st.choices[i].room ?? st.room;
       if (st.walk !== undefined) { for (let k = 0; k <= st.walk; k++) g.visited(p, true); return; }
       const f = g.world.places.findOpenRoom(room, (x, y) => C.tiles.get(g.world.get(x, y))?.walkable) ?? g.world.places.findRoom(room); p.x = f.x; p.y = f.y; g.visited(p, true);
@@ -25,7 +29,8 @@ for (const q of C.quests.list().filter((x) => "tale" in x.goal && x.id.startsWit
       go(i); const ok = taleChoices(g, p).some((x) => x.n === i && x.quest === q.id);
       if (!ok) return { dead: true };
       const res = g.apply({ type: "choose", player: "p", id: q.id, n: i }, 0); if (!res.ok) throw new Error(`${q.id} ${path}: ${res.message}`);
-      if (act()?.progress) { const e = act().ending ?? ""; at(q.giver); const rep = g.apply({ type: "report", player: "p", target: C.npcs.get(q.giver).name }, 0); if (!rep.ok) throw new Error(rep.message); ends.add(e); return { done: true }; }
+      if (m.trial) { for (let k = 0; k < 200 && m.trial; k++) { const f = g.npcs.get(m.trial.npc).m; f.qi.cur = Math.min(f.qi.cur, Math.floor(f.qi.max * 0.51)); m.qi.cur = m.qi.eff = m.qi.max; g.apply({ type: "tick", player: "p" }, 0); } if (m.trial) throw new Error(`${q.id} ${path}: the fight has no end`); }
+      if (act()?.progress) { const e = act().ending ?? ""; if (C.npcs.get(q.giver).night) dark(); at(q.giver); const rep = g.apply({ type: "report", player: "p", target: C.npcs.get(q.giver).name }, 0); if (!rep.ok) throw new Error(rep.message); ends.add(e); return { done: true }; }
       if (!act()) return { done: true };
     }
     const a = act(); return { key: `${a.stage ?? 0}|${[...(a.clues ?? [])].sort()}`, stage: a.stage ?? 0, n: all[a.stage ?? 0].choices.length };

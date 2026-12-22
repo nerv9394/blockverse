@@ -41,7 +41,7 @@ export const TEXT_PATHS: Record<string, string[]> = {
   quests: ["name", "intro", "done", "late", "askTopic", "goal.secret.hint", "goal.secret.text", "goal.secret.words.[]",
     "goal.secret.alt.[].text", "goal.secret.alt.[].words.[]", "goal.siege.hint", "goal.siege.name", "goal.siege.text", "goal.visit.name",
     "goal.tale.stages.[].hint", "goal.tale.stages.[].text", "goal.tale.stages.[].lateText", "goal.tale.stages.[].choices.[].do", "goal.tale.stages.[].choices.[].text",
-    "goal.tale.stages.[].choices.[].clue", "endings.*.done"],
+    "goal.tale.stages.[].choices.[].clue", "goal.tale.stages.[].choices.[].lost", "endings.*.done"],
   reactions: ["lines.[]", "words.[]"],
   realms: ["name"],
   sagas: ["name", "intro", "chapters.[].title", "chapters.[].text", "chapters.[].way", "chapters.[].act.do", "chapters.[].act.text", "chapters.[].act.words.[]"],

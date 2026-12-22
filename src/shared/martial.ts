@@ -103,7 +103,7 @@ export interface Martial {
   insight?: number;
   /** A bout that counts (rules/arena.ts), the 銅人 passed, the 門派大比 of this week (`round` −1: over), the strongest master
    *  beaten fairly, and the week the 高手榜's gift was last taken. */
-  trial?: { kind: "tower" | "dabi" | "spar"; npc: string; n: number };
+  trial?: { kind: "tower" | "dabi" | "spar" | "tale"; npc: string; n: number; quest?: string };
   tower?: number;
   dabi?: { week: number; round: number; won: number; until?: number };
   beaten?: string;

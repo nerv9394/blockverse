@@ -2576,10 +2576,12 @@ test("東海 and 勞山 (generation 23): cross to 蓬萊 by your own means; 漢�
   // 十試: a single bribe on record and the 蓬萊閣 sits in vain
   m.exp = 50_000; m.taint = 1;
   to("zhongliquan"); g.apply({ type: "ask", player: "p", target: "漢鍾離", topic: "十試" });
-  for (let i = 0; i < 50; i++) g.apply({ type: "tick", player: "p" });
-  assert.equal(cur(m).progress, 0, "greed shows");
+  const pick = (n) => g.apply({ type: "choose", player: "p", id: "dh-shishi", n }).ok;
+  assert.equal(pick(0), false, "greed shows");
   m.taint = 0;
-  for (let i = 0; i < 50; i++) g.apply({ type: "tick", player: "p" });
+  assert.ok(pick(0)); assert.ok(pick(1)); assert.equal(cur(m), undefined, "one quarrels over the price, and has to start over");
+  g.apply({ type: "ask", player: "p", target: "漢鍾離", topic: "十試" });
+  for (const n of [0, 0, 0, 0, 0, 0, 0, 1]) assert.ok(pick(n));
   g.apply({ type: "report", player: "p" });
   assert.equal(m.cultivator, true, "a 修士 now");
   // 勞山

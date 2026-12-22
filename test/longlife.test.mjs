@@ -1,0 +1,56 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { C } from "../dist/shared/content.js";
+import { Game } from "../dist/shared/game.js";
+import { RANK_LINES, REALM_LINES } from "../dist/shared/data/longlife.js";
+import { RANKS } from "../dist/shared/martial.js";
+import { taleChoices } from "../dist/shared/rules/tale.js";
+
+function hero(exp) {
+  const g = new Game("longlife", 53); g.addPlayer("p", "p");
+  g.apply({ type: "create", player: "p", name: "阿試", race: "human", gender: "male", roll: 5, total: true }, 0);
+  const p = g.players.get("p"), m = p.martial; m.exp = exp;
+  return { g, p, m, act: (a) => g.apply({ player: "p", ...a }, 0) };
+}
+const LINE = ["cs-yikouqi", "cs-zaisannian", "cs-mojing", "cs-shijie", "cs-guifan", "cs-zhangcheng"];
+/** Lives through one chapter; `last` chooses among the ways to end it. */
+function live(h, id, last) {
+  const { g, p, m, act } = h, q = C.quests.get(id), giver = g.npcs.get(q.giver);
+  p.x = giver.x; p.y = giver.y;
+  const r = act({ type: "ask", target: C.npcs.get(q.giver).name, topic: q.askTopic.split("|")[0] }); assert.match(r.message, /接了任務/, `${id}: ${r.message}`);
+  const on = () => m.quests.list.find((x) => x.id === id);
+  for (let i = 0; i < 40 && !on().progress; i++) {
+    const st = q.goal.tale.stages[on().stage ?? 0], s = g.world.places.findOpenRoom(st.room, (x, y) => C.tiles.get(g.world.get(x, y))?.walkable); p.x = s.x; p.y = s.y;
+    const can = taleChoices(g, p).filter((x) => x.quest === id), pick = can.find((x) => x.c.clue) ?? can.find((x) => typeof x.c.to === "string" && last(x.c)) ?? can.find((x) => typeof x.c.to === "number") ?? can[0];
+    assert.ok(act({ type: "choose", id, n: pick.n }).ok);
+  }
+  p.x = giver.x; p.y = giver.y; const e = act({ type: "report", target: C.npcs.get(q.giver).name }); assert.ok(e.ok, e.message);
+  return e;
+}
+test("《長生問》: six chapters in a row, each opened by the one before, and the last remembers the first answer", () => {
+  for (const [end, word] of [["qiang", "欺負"], ["hu", "護著"], ["wan", "喜歡"]]) {
+    const h = hero(600_000);
+    LINE.forEach((id, i) => {
+      if (i) assert.equal(C.quests.get(id).needs, LINE[i - 1]);
+      if (id === "cs-zhangcheng") {
+        const seen = [];
+        live(h, id, (c) => { if (c.ended) seen.push(c.do); return c.to === "=chu"; });
+        assert.deepEqual(seen.map((x) => x.includes(word)), [true], "only the answer once given");
+      } else live(h, id, (c) => (i ? true : c.to === "=" + end));
+    });
+    assert.equal(h.m.quests.ends["cs-yikouqi"], end); assert.equal(h.p.inventory.hongsheng, 1);
+    assert.ok(Game.load(JSON.parse(JSON.stringify(h.g.save()))).players.get("p").martial.quests.ends["cs-zhangcheng"]);
+  }
+});
+test("《長生錄》: every story named exists, and living through one leaves its line, once", () => {
+  const all = C.longlife.list().flatMap((v) => v.notes.map((n) => n.quest)); assert.equal(new Set(all).size, all.length);
+  for (const id of LINE) assert.ok(all.includes(id), id);
+  const h = hero(100), e = live(h, "cs-yikouqi", () => true);
+  assert.ok(e.events.some((x) => x.to === "p" && x.text.includes("《長生錄》")));
+});
+test("on rising a rank one is told what one notices, once; nothing is told to those who had risen before", () => {
+  assert.equal(RANK_LINES.length, RANKS.length); for (const id of Object.keys(REALM_LINES)) assert.ok(C.realms.has(id), id);
+  const { m, act } = hero(100), tick = () => (act({ type: "tick" }).events ?? []).filter((e) => e.scene).map((e) => e.text).join("");
+  tick(); m.exp = RANKS[1][0]; assert.ok(tick().includes("水缸")); assert.equal(tick(), ""); m.exp = 0; tick(); m.exp = RANKS[1][0]; assert.equal(tick(), "");
+  const old = hero(400_000); assert.ok(!(old.act({ type: "tick" }).events ?? []).some((e) => e.text.includes("膝蓋")));
+});

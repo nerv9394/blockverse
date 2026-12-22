@@ -538,3 +538,17 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   much 經驗 it takes.
 - Foes: 響馬 40000 (w), 獨行大盜 110000 (e), 黑衣刺客 210000 (n, by night); bounties for these and for 朱厭 蜚 窮奇 蠱雕 諸懷 猙 馬腹. By fighting alone: 一流 7 h, 宗師 20 h
   (before 8 and 23), bounties and stories not counted.
+
+## The theme: from training to growing up (owner 2026-12-23)
+- His words: 「我想把人從習武、求長壽、返老還童，至修仙求道、求長成，作為背後主題，貫串所有劇情」, 「而運天月影的世界設定會穿插其中」. Asked what of the novel may go into this
+  public repo he chose: all of the four kinds offered (the stone steps, the rule of 武者 and age, 月影 and the five countries, 大道至簡), 「但要零碎」; its people 「只做傳聞」.
+- 《長生問》, the main line: 一口氣 (0), 再三年 (8000), 磨鏡 (50000), 石階 (200000, 崑崙), 歸凡 (300000, 武當), 長成 (500000), ids `cs-*`, each needing the one before.
+  Six people, one man: eighty, sixty, forty, seventeen, seven, and a baby. The text never says so; the red thread on the left wrist and half a tune do. He asks 「你練功，
+  是為了什麼？」, and the answer given at the start comes back at the end (`QuestLog.ends`, `TaleChoice.ended`). It gives no power that one needs: only 舊紅繩.
+- 長生 (to live for ever) and 長成 (to grow up) differ by one word; that is where it all leads.
+- 《長生錄》 (任務 → 長生錄): five volumes, a line for each of 43 stories, noted when it is first reported. Blank pages are counted, never named.
+- `RANK_LINES` / `REALM_LINES`: what one notices on rising. A 武者 ages (first white hair at 一流, sore knees at 宗師); a 修士 does not, and those he knew do.
+- Scraps of the novel's world: idle lines of 南贍部洲商人 (five countries), 張鐵匠, 坊主 (spirit roots), 醉道人 and the two children (the stone steps), 胡大夫 (武者 and age), 更夫
+  (月影), 須菩提 and 羅真人 (one source), 呂洞賓 (five star seas), 華佗 (body cultivation), 公孫勝 (wards and arrays), 礦頭 (spirit stones), 楊老闆 (rings), 茶婆 (speaking jade), 湯隆
+  (grades by colour), 南極仙翁 (spirit veins). Do not gather them in one place. Setting, not story: he said 「多世設，文章內容不要扯太多」, so lines about its people were
+  taken out again; only 說書先生 names the book.

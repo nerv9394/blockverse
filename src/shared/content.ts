@@ -34,6 +34,7 @@ import type { ConditionDef, LiquidDef } from "./rules/body.js";
 import type { TraitDef } from "./character.js";
 import type { VerbDef } from "./commands.js";
 import { TILES } from "./data/tiles.js";
+import { LONGLIFE, type LongVolume } from "./data/longlife.js";
 import { GEAR, SETS, withGrades } from "./data/gear.js";
 import { ITEMS } from "./data/items.js";
 import { RECIPES } from "./data/recipes.js";
@@ -142,6 +143,7 @@ export const C = {
   tiles: new Registry<TileDef>("tiles", TILES),
   items: new Registry<ItemDef>("items", withGrades([...ITEMS, ...GEAR])),
   sets: new Registry<SetDef>("sets", SETS),
+  longlife: new Registry<LongVolume>("longlife", LONGLIFE),
   recipes: new Registry<Recipe>("recipes", RECIPES),
   races: new Registry<RaceDef>("races", RACES),
   genders: new Registry<GenderDef>("genders", GENDERS),
@@ -195,6 +197,7 @@ export function checkContent(): string[] {
     if (i.leaves) need(C.conditions.has(i.leaves.id), `item ${i.id}: leaves ${i.leaves.id}`);
   }
   for (const s of C.sets.list()) need(C.items.filter((i) => i.set === s.id && !i.base).length >= Math.max(...s.steps.map((x) => x.n)), `set ${s.id}: too few pieces`);
+  for (const v of C.longlife.list()) for (const n of v.notes) need(C.quests.has(n.quest), `longlife ${v.id}: ${n.quest}`);
   for (const r of C.recipes.list()) for (const id of Object.keys(r.inputs)) need(!C.items.has(`${id}~1`), `recipe ${r.id}: ${id} must be raw`);
   const allRooms = new Set(C.places.list().flatMap((p) => Object.keys(p.rooms ?? {})));
   for (const s of C.sagas.list()) for (const c of s.chapters) {

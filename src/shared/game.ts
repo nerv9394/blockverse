@@ -6,6 +6,7 @@ import { CURRENT_GEN, World, key } from "./world.js";
 import { NAME_MAX, checkDesc, checkName, readTraits, rollAttributes, traitBonus, traitNames, traitPerk, type Character } from "./character.js";
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
 import { grown } from "./quests.js";
+import { noteOf, rankTick } from "./rules/longlife.js";
 import { MEDITATE_MIN, baseMax, canRaise, earnExp, earnQuiet, effLevel, aloof, formatMoney, holdsDegree, karmaOf, meditateStep, growPools, neiliCap, newMartial, skillLevel, recover, type Martial } from "./martial.js";
 import { WEATHER_TICKS, clockAt, shichenNews, weatherAt } from "./time.js";
 import { npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./npcs.js";
@@ -1079,6 +1080,10 @@ export class Game {
           got.push(tr("……不料御史參了你一本，說你貪贓枉法：革去官職，家產罰沒一半"));
         }
         if (r.cultivator && !mm.cultivator) { mm.cultivator = true; mm.realm = 0; got.push(tr("仙緣（從此踏上修道之路，境界：{0}）", tr(C.realms.list()[0]?.name ?? ""))); }
+        const ended = actives(log).find((x) => x.id === q.id)?.ending;
+        if (ended) (log.ends ??= {})[q.id] = ended;
+        const note = log.done[q.id] ? undefined : noteOf(q.id);
+        if (note) this.emit({ to: p.id, text: tr("（《長生錄》{0}：{1}）", note.volume, note.line) });
         log.done[q.id] = (log.done[q.id] ?? 0) + 1;
         dropActive(log, q.id);
         if (q.takes && p.inventory[q.takes]) take(p, q.takes, p.inventory[q.takes]);
@@ -1342,6 +1347,7 @@ export class Game {
     }
     this.combatRound();
     for (const pl of this.players.values()) arenaTick(this, pl);
+    for (const pl of this.players.values()) rankTick(this, pl);
     this.wimpyRun();
     for (const n of this.npcs.values()) {
       const def = C.npcs.get(n.id);

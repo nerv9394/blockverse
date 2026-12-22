@@ -110,6 +110,8 @@ export interface QuestLog {
   active?: ActiveQuest;
   list?: ActiveQuest[];
   done: Record<string, number>;
+  /** How each tale ended, for the ones after it (`TaleChoice.ended`). */
+  ends?: Record<string, string>;
   /** Quests closed for good: an opposed one (`against`) was done first. */
   failed?: string[];
 }

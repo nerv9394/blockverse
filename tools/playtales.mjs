@@ -12,7 +12,7 @@ for (const q of C.quests.list().filter((x) => "tale" in x.goal && x.id.startsWit
     g.apply({ type: "create", player: "p", name: "阿測", race: "human", gender: "male", roll: 5, total: true }, 0);
     const p = g.players.get("p"), m = p.martial; m.exp = 3_000_000; m.money = 100_000; for (const x of [m.qi, m.jing, m.shen]) x.max = x.eff = x.cur = 90_000; for (const s of ["dodge", "unarmed", "parry", "force"]) m.skills[s] = { lv: 200, pts: 0 };
     const at = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
-    if (q.needs) m.quests = { list: [], done: { [q.needs]: 1 } };
+    if (q.needs) m.quests = { list: [], done: { [q.needs]: 1 }, ends: Object.fromEntries(all.flatMap((st) => st.choices).filter((c) => c.ended).map((c) => [c.ended.quest, c.ended.end])) };
     const dark = () => { while (!clockAt(g.time).night) g.time++; };
     if (C.npcs.get(q.giver).night) dark();
     at(q.giver);

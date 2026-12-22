@@ -31,6 +31,8 @@ export const GEAR: ItemDef[] = [
   { id: "tuloujiao", name: "土螻角", places: null, price: 300 },
   { id: "xipi", name: "犀皮", places: null, price: 400 },
   { id: "xipijia", name: "犀皮甲", places: null, price: 1_600, armor: 8, gives: { dodge: 2 } },
+  // from hand to hand (《長生問》, data/longlife.ts)
+  { id: "hongsheng", name: "舊紅繩", places: null, price: 0, armor: 1, slot: "charm", gives: { attack: 3, dodge: 3, parry: 3 } },
   // 鐵甲: a set any smith can make
   { id: "tiekui", name: "鐵盔", places: null, price: 700, armor: 3, slot: "head", set: "tiejia" },
   { id: "tiejia", name: "鐵甲", places: null, price: 1_800, armor: 7, set: "tiejia" },

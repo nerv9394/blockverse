@@ -33,6 +33,8 @@ export interface TaleChoice {
   /** It comes to blows with this one (an NPC with `tale`): a bout, not to the death. Won: `text` is told and `to` follows. Lost: `lost`
    *  is told and one may try again. */
   fight?: string;
+  /** Only for one who ended an earlier tale this way. */
+  ended?: { quest: string; end: string };
   lost?: string;
 }
 export interface TaleStage {
@@ -73,6 +75,7 @@ export function taleChoices(g: Game, p: Player): { quest: string; n: number; c: 
       if (c.clue && found(act).includes(n)) return;
       if (c.clues && found(act).length < c.clues) return;
       if (c.item && !p.inventory[c.item]) return;
+      if (c.ended && p.martial?.quests?.ends?.[c.ended.quest] !== c.ended.end) return;
       out.push({ quest: act.id, n, c });
     });
   }
@@ -206,6 +209,7 @@ export function checkTale(q: QuestDef, room: (r: string) => boolean): string[] {
       if ((c.clues ?? 0) > clues) bad.push(`stage ${i}: too many clues asked`);
       if (c.skill && !C.skills.has(c.skill.id)) bad.push(`skill ${c.skill.id}`);
       if (c.fight && !C.npcs.get(c.fight)?.tale) bad.push(`fight ${c.fight}`);
+      if (c.ended && !C.quests.get(c.ended.quest)?.endings?.[c.ended.end]) bad.push(`ended ${c.ended.quest}`);
       if (c.fight && c.to === undefined) bad.push(`stage ${i}: a fight for nothing`);
       go(c.to);
     }

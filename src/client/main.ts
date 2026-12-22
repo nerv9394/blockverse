@@ -959,7 +959,21 @@ function questChips(): void {
   setChips([...sec(tr("在辦"), held.map((x): Chip => {
     const q = C.quests.get(x.id)!;
     return { label: `${game.questReady(p, x) ? "✓ " : ""}${q.name}…`, onTap: () => questOne(x.id) };
-  })), ...sec(tr("查看"), [{ label: tr("江湖傳聞"), cls: held.length ? "" : "primary", onTap: () => { menuTitle = tr("江湖傳聞"); rumourChips(); } }, cmd(tr("全部進度"), "quest"), { label: tr("話本…"), onTap: () => openSagas() }]), back]);
+  })), ...sec(tr("查看"), [{ label: tr("江湖傳聞"), cls: held.length ? "" : "primary", onTap: () => { menuTitle = tr("江湖傳聞"); rumourChips(); } }, cmd(tr("全部進度"), "quest"), { label: tr("話本…"), onTap: () => openSagas() }, { label: tr("長生錄"), onTap: () => longChips() }]), back]);
+}
+/** 《長生錄》: the lines that stories left, volume by volume; what is still to come is only counted. */
+function longChips(open?: string): void {
+  const done = me().martial?.quests?.done ?? {}, vols = C.longlife.list();
+  const v = vols.find((x) => x.id === open);
+  menuTitle = v ? tr("長生錄・{0}", v.name) : tr("長生錄");
+  if (!v) {
+    popNote = tr("你走過的事，有些留下了一句話。");
+    setChips([...vols.map((x) => ({ label: tr("{0}　{1}/{2}", x.name, x.notes.filter((n) => done[n.quest]).length, x.notes.length), cls: "line", onTap: () => longChips(x.id) })), subBack(questChips)]);
+    return;
+  }
+  const got = v.notes.filter((n) => done[n.quest]), left = v.notes.length - got.length;
+  popNote = `「${v.about}」` + got.map((n) => `\n\n${n.line}\n　　——${C.quests.get(n.quest)!.name}`).join("") + (left ? "\n\n" + tr("（還有 {0} 頁是空的）", left) : "");
+  setChips([subBack(() => longChips())]);
 }
 /** 江湖傳聞: a few untold stories that suit you, who to see and where. */
 function rumourChips(): void {

@@ -3,6 +3,7 @@ import { C } from "../content.js";
 import { artLevel, useArt } from "../skills.js";
 import type { Action, Game, Player, Result } from "../game.js";
 import { t as tr } from "../i18n.js";
+import { REALM_LINES } from "../data/longlife.js";
 import { effLevel, neiliCap, pressInto, skillLevel } from "../martial.js";
 
 /** 最大真元 kept after a failed 天劫, in percent. */
@@ -18,6 +19,9 @@ export const TRANSFORM_NEILI = 30;
 export const TRANSFORM_TICKS = 40;
 /** What you may turn into (just words: the beasts no longer see a person). */
 const SHAPES = ["一隻麻雀", "一隻蜜蜂", "一棵松樹", "一塊石頭", "一隻小狐狸", "一個樵夫", "一隻蝴蝶", "一縷青煙"];
+
+/** What one notices on entering a great realm. */
+const realmLine = (id: string): string => (REALM_LINES[id] ? `\n${tr(REALM_LINES[id])}` : "");
 
 export function xianRules(g: Game, p: Player, a: Action): Result | undefined {
   const m = p.martial!;
@@ -78,7 +82,7 @@ export function xianRules(g: Game, p: Player, a: Action): Result | undefined {
   }
   m.neili = 0;
   rise(g, p, now + 1);
-  return { ok: true, message: tr("你運轉真元，衝開關隘，一舉突破到{0}！精、氣、神都長了 {1}。", tr(next.name), next.bonus) };
+  return { ok: true, message: tr("你運轉真元，衝開關隘，一舉突破到{0}！精、氣、神都長了 {1}。", tr(next.name), next.bonus) + realmLine(next.id) };
 }
 
 /** 坐船: an NPC with a boat takes you to its room. */
@@ -193,5 +197,5 @@ export function tribulationTick(g: Game, p: Player): void {
   delete m.tribulation;
   m.neili = 0;
   rise(g, p, t.to);
-  g.emit({ to: p.id, text: tr("雷聲漸漸遠去，烏雲散開，一道金光照在你身上：你渡過了天劫，突破到{0}！", tr(next.name)) });
+  g.emit({ to: p.id, text: tr("雷聲漸漸遠去，烏雲散開，一道金光照在你身上：你渡過了天劫，突破到{0}！", tr(next.name)) + realmLine(next.id) });
 }

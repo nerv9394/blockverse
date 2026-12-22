@@ -282,13 +282,19 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   missing from the world, a chapter is told in a stand-in room of a near place (天宮 on 崑崙, 朝歌's palace in 大內, 西岐 in
   許都), its text keeping the book's own place names. Every chapter room must have a cell one can stand on (tested; walls,
   woods and water rooms are not).
-  Playable episodes (owner 2026-12-22: 「繼續開發劇情」; 60 of the 267 chapters could be played, now ~90): 37 errands in rooms and with
+  Playable episodes (owner 2026-12-22: 「繼續開發劇情」; 60 of the 267 chapters could be played, now 123): 37 errands in rooms and with
   people already there, each behind a hidden word of its giver and linked under its chapter (`quests`), ids by book: `sh-` 野豬林,
   風雪山神廟 against 火燒草料場, 智取 against 押送生辰綱, 私放晁天王 (`within`), 鬥殺西門慶, 醉打蔣門神 (`condition` drunk), 劫法場 (巳午), 智取玉麒麟
   → 火燒翠雲樓; `sg-` 沽酒未歸 against 寧教我負天下人, 轅門射戟, 火燒烏巢 (siege), 舌戰群儒, 蔣幹盜書, 義釋曹操 against 軍令狀, 七擒孟獲 (seven
   times: 藤甲), 水淹七軍 (in rain); `xy-` 流沙河, 四聖試禪心 against 撞天婚, 井底君王 (水性 20), 號山聖嬰 (火尖槍), 真假美猴王 (六耳), 尋回袈裟
   against 謀財放火; `fs-` 雲中子進劍 against 焚燒木劍, 羑里演易 (六十四), 牧野之戰 (siege; 周武王 recruits); `sx-` 茉花村比劍 (仿湛盧劍), 忠烈祠題詩
-  against 御貓守夜, 祭寇珠. New foes: 西門慶, 紅孩兒, 黑熊精; 丁月華. Next: the chapters still without one (list them by `quests` empty).
+  against 御貓守夜, 祭寇珠. New foes: 西門慶, 紅孩兒, 黑熊精; 丁月華. Then 《封神演義》 (41 more `fs-`, 45 of its 51 chapters): 洗去題詩, 冀州城下
+  (hold), 炮烙諫臣 against 添炭, 送走兩位殿下, 伯邑考撫琴, 歸途三兔, 肉球, 鬧海 against 水淹陳塘, 一枝震天箭 against 問箭 (石磯 lives), 翠屏山行宮,
+  莫回頭 against 道友請留步, 賣麵 (in wind), 諫鹿臺, 文王拉車 (八百), 無心之菜 (比干 lives), 開關 against 閉關, 送藥, 魔家四將 (混元傘), 變 (`guise`),
+  冰凍岐山, 搶草人, 破黃河陣 (混元金斗) against 為兄守陣 (縛龍索), 絕龍嶺 (雌雄雙鞭) against 太師遺言, 指地成鋼, 哼哈, 犁鋤之誓, 金臺拜將 (兵法 30), 萬仙陣後,
+  白魚, 梅山七怪 (照妖鏡), 散鹿臺之財 (after 牧野), 斬妲己 (do not speak) against 一念之仁, 封神臺點名. New: 敖丙, 石磯, 魔禮青, 雲霄, 聞仲, 袁洪.
+  A giver with nothing else to talk of shows the word (no `~`), or only a reader of the 話本 would ever ask. Next: the chapters still
+  without one in the other four books (list them by `quests` empty).
   座標 and people (owner 2026-12-22: 「說書劇情到的位置沒人物，而且覺得給坐標比帶路好」): every chapter room has someone (116 witnesses,
   `people` on the chapter, each telling the episode in a chat line); chapters are found by coordinates (`coordText` in main.ts: from
   青石鎮廣場 (`spawnSpot`), interiors at their door, 「東 12・北 5」), shown in the sheet, its links and 指引, with your own in the map's
@@ -710,6 +716,8 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 - `node tools/playquests.mjs [id prefix…]`: plays errands through the real rules (ask, meet the conditions, do it, report), one fresh world
   each; run it on every new batch. With no argument, all that hide behind a word (~2 min; the four it lists need a family, a destiny
   or a fifth asking, which it does not set up). Sieges are only offered, not fought.
+- `node tools/bosses.mjs [id prefix…]`: win rates against the foe of each kill errand by experience, beside its `minExp`; open an errand
+  where the odds are about a third to a half.
 - English 你: `asYou` (english.ts) puts You / you / your in a line written about $N, with its verbs agreeing (You leap back).
 
 ## Commands

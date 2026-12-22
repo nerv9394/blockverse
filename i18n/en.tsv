@@ -785,6 +785,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}{1}是一位{2}{3}，外表看起來{4}。	{0}{1} is a {2}{3}, who looks {4}.
 {0}{1}走了。	{0} {1} leaves.
 {0}×{1}（有{2}）	{0}×{1} (have {2})
+{0}×{1}，開價多少？（店裡賣 {2}）	{0}×{1}: how much? (the shops ask {2})
 {0}・{1}	{0} · {1}
 {0}一個筋斗翻上雲頭，眨眼就不見了。	{0} turns a somersault up onto a cloud and is gone in the blink of an eye.
 {0}一聲令下，{1}名兵丁吶喊著殺向{2}！	At {0}'s command, {1} soldiers charge {2} with a roar!
@@ -830,6 +831,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}在{1}那裡點起了一隊人馬。	{0} musters a company of men from {1}.
 {0}在你耳邊小聲說：「{1}」	{0} whispers in your ear: "{1}"
 {0}在告示板上貼了一張告示。	{0} pins a notice to the board.
+{0}在等你…	{0} is waiting…
 {0}在那裡練習{1}。	{0} is practising {1}.
 {0}坐上一頂轎子，轎夫吆喝一聲，抬著走了。	{0} gets into a sedan chair; the bearers give a shout and carry it off.
 {0}大叫：「{1}」	{0} shouts: "{1}"
@@ -849,6 +851,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}往地上一鑽，就不見了！	{0} dives into the ground and is gone!
 {0}從地上撿起{1}。	{0} picks up {1}.
 {0}想和你組隊。同意就打：team with {1}	{0} wants to team up with you. To agree, type: team with {1}
+{0}想和你組隊。（按「答應組隊」就行）	{0} would like to team up with you. (Tap Team up: yes)
 {0}慢慢醒了過來。	{0} slowly comes to.
 {0}打量了你一眼：「江湖上沒聽過閣下的名號。等你做了些俠義之事再說吧。」	{0} looks you over: "I've never heard your name in the jianghu. Come back when you've done some gallant deeds."
 {0}把一些{1}賣給了{2}。	{0} sells some {1} to {2}.
@@ -857,6 +860,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}抱拳道：「久仰大名！這一路，我陪你走。」	{0} clasps fists: "I've long heard of you! I'll go with you on this road."
 {0}拋出一張{1}，符紙在半空中燒了起來！	{0} flings out a {1}, and the paper bursts into flame in mid-air!
 {0}拱手道：「送君千里，終須一別。我該走了。」	{0} clasps hands: "However far one sees a friend off, there must be a parting. It's time I went."
+{0}拿出{1}件{2}，開價 {3}，問你要不要。	{0} holds out {1} {2} and asks {3} for it. Will you have it?
 {0}拿出一把{1}握在手中。	{0} takes out a {1} and grips it.
 {0}拿起{1}喝了一口{2}。	{0} takes a drink of {2} from {1}.
 {0}挖不動	{0} can't be dug
@@ -921,6 +925,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}讚你是條好漢！	{0} praises you as a true hero!
 {0}賣：	{0} sells:
 {0}走了過來。	{0} walks up.
+{0}身上已經沒有這麼多了。	{0} no longer has that many.
 {0}身上沒有{1}。	{0} has no {1}.
 {0}身上沒有東西偷。	{0} has nothing to steal.
 {0}躬身道：「謹遵差遣！」	{0} bows: "At your command!"
@@ -945,9 +950,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}（{1}）：直接打字；指令前面加 /	{0} ({1}): just type; commands need a / in front
 {0}（在辦）	{0} (in hand)
 {0}（攻下來了）	{0} (taken)
+{0}（斷線中）	{0} (offline)
 {0}（有效 {1}）	{0} (effective {1})
 {0}（辦成了）	{0} (done)
 {0}，你出身哪一族？	{0}, what people do you come from?
+{0}，幾件？	{0}: how many?
 {0}：	{0}: 
 {0}：\n{1}\n（read <號碼> 看內容）	{0}:\n{1}\n(read <number> to read one)
 ~一百單八|天罡|地煞	A hundred and eight|Heavenly stars|Earthly stars
@@ -2150,6 +2157,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 一艘小船靠了岸，{0}跳了上來。	A little boat comes in to shore, and {0} jumps out.
 一艘販貨的海船，船頭一個商人在清點貨物，一位老舵工在看海圖。	A trading ship, a merchant at the bow checking his goods, an old helmsman studying the sea chart.
 一調芭蕉扇	First Try for the Plantain Fan
+一起走	Together
 一輛七香車停在殿中，擦得發亮。	A carriage of seven perfumes stands in the hall, polished till it shines.
 一道光從雲縫裡落下來，照在你前面三步的地方，像是有誰在上面替你點了一盞燈。過了一會兒，又收回去了。	A shaft of light drops through the cloud three paces before you, as if someone up there had lit you a lamp. After a while it is taken in again.
 一道劍光從天而降，{0}收劍落地。	A ray of sword light falls from the sky, and {0} sheathes the sword and lands.
@@ -2485,6 +2493,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 不見血	bloodless
 不言	Not a Word
 不許喝	no drinking
+不跟了	Stop following
 不逃	Never flee
 不降曹	not to cao
 丑	Chou
@@ -2656,6 +2665,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 交差	Report
 交差 report：做完回去找給任務的人	report: when it's done, go back to whoever gave it
 交差・還沒辦成	Report · not done yet
+交易	Trade
 亥	Hai
 亦何足畏	What Is There to Fear
 亦姓張	also named Zhang
@@ -2851,6 +2861,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你向後一跳，跳出戰圈。	You leap back out of the fight.
 你告訴{0}：「{1}」	You tell {0}: "{1}"
 你和{0}各把蟋蟀放進盆裡。你的{1}振翅長鳴，{2}的{3}也鼓起翅膀。	You and {0} each put a cricket in the bowl. Your {1} spreads its wings and chirps long, and {2}'s {3} puffs up its wings too.
+你和{0}聯手打倒了{1}，得到 {2} 點經驗和潛能。	You and {0} brought down {1} together, and you gain {2} experience and potential.
 你和小梁王才交手三五合，就虛晃一槍，跳出圈子，抱拳道：「王爺神勇，在下認輸！」看臺上一片噓聲。	You and Little Prince Liang have barely crossed spears three or five times when you feint, jump clear of the ring and clasp your fists: "Your Highness is mighty; I yield!" Jeers ring out from the stands.
 你哼得荒腔走板，林子裡的鳥倒都不叫了，歪著頭聽。樵夫哈哈笑：「上回跟著我唱的，是一隻猴子，唱得比你還難聽，可是聽得比誰都認真。」	You are badly out of tune, yet the birds in the wood stop and tilt their heads. The woodcutter laughs: 'The last to sing with me was a monkey. He sang worse than you, but no one ever listened harder.'
 你唸得很慢。洞裡那位聽著，小聲問：「平仄……還對嗎？」你說對。他高興得搓了搓手，忽然想起自己是妖怪，趕緊把臉板了起來。	You read it slowly. The one inside listens, and asks in a small voice: 'The tones... are they right?' You say they are. He rubs his paws with pleasure, then remembers he is a monster and puts on a stern face.
@@ -2955,6 +2966,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你把包袱放下，叫孩子閉上眼睛數到一百。他數到六十三，就聽見你說：「好了，走吧。」	You put down the bundle and tell the boy to shut his eyes and count to a hundred. He has got to sixty-three when he hears you say: 'All right. Off we go.'
 你把子期的事說了。俞伯牙放聲大哭，到了江邊墳前，焚香再拜，撫琴彈了一曲。彈罷，他取出解手刀割斷琴弦，雙手舉琴，向祭石臺上用力一摔，摔得玉軫拋殘，金徽零亂：「摔碎瑤琴鳳尾寒，子期不在對誰彈！春風滿面皆朋友，欲覓知音難上難。」他把一根斷弦交給你：「子期死了，我終身不復鼓琴。這根弦，你留著吧。」	You tell him about Ziqi. Yu Boya bursts into loud weeping, goes to the grave by the river, burns incense and bows again, then plays a piece on his zither. When it is done, he takes out his knife and cuts the strings, lifts the zither in both hands and dashes it on the offering stone, the jade pegs flying and the gold studs scattered: "I smash the zither, its phoenix tail grows cold; with Ziqi gone, for whom should I play? Spring faces everywhere are friends, but one who truly knows is hard, so hard to find." He hands you a broken string: "Ziqi is dead; I will never play again as long as I live. Keep this string."
 你把手伸進石縫，在水草底下摸到一件冰涼的東西，抽出來一看：一口短劍，劍身上的紋路彎彎曲曲，就像魚腸一樣！	You reach into the crack and under the weed touch something ice cold. You draw it out: a short sword, the pattern on its blade coiling like the gut of a fish!
+你把東西收了回去。	You put it away again.
 你把每一個字都寫了下來，連她手臂上那些舊傷，一條一條，也數清楚寫了下來。供狀送上去，刑部改了斬為流，又過三年，遇赦還鄉。	You write down every word, and the old scars on her arms as well, counted one by one. When it went up, the Ministry changed death to exile, and three years later there was an amnesty, and she came home.
 你把油送到昭慶寺，知客僧一勺一勺量過，足秤不差，笑著說：「下回還找你。」	You deliver the oil to Zhaoqing Temple; the guest monk measures it ladle by ladle, full weight to the last drop, and smiles: "We'll come to you next time."
 你把火摺子往草堆裡一扔，風助火勢，半邊天都紅了。你轉身就跑，身後那扇廟門「呀」的一聲開了，你沒敢回頭。	You toss your tinder into the hay. The wind takes it and half the sky turns red. You turn and run. Behind you the temple door creaks open. You do not dare look back.
@@ -2981,6 +2993,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你拔出兵器。狼嘆了口氣：「剛才誰說兼愛來著？」牠撲了上來。你受了傷，牠也受了傷，拖著腿，慢慢走進了林子。走到林邊，牠回頭看了一眼。	You draw. The wolf sighs: 'Who was it that spoke of loving all alike?' And it springs. You are hurt, and so is it. Dragging a leg, it goes slowly into the wood. At the edge of the trees it looks back once.
 你拜下去，恍惚看見四面都有人跪著，一模一樣的四個，誰也躲不開。石頭上那個人把臉轉過去，袖子卻濕了一塊。	You bow, and seem to see them kneeling on all four sides, four just alike, so there is no turning away from them. The one on the stone averts his face. But there is a wet place on his sleeve.
 你拱手道別，{0}點點頭，轉身走了。	You clasp hands in farewell; {0} nods, turns and leaves.
+你拿出{0}件{1}，向{2}開價 {3}。	You hold out {0} {1} and ask {2} for {3}.
 你拿出{0}握在手中。	You take out {0} and grip it.
 你拿著{0}比畫了半天，它一點反應也沒有：凡人催動不了符籙。	You wave {0} about for a long while, and nothing happens: mortals can't drive talismans.
 你拿起{0}喝了一口{1}。{2}{3}	You take a drink of {1} from {0}.{2}{3}
@@ -3039,6 +3052,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你決定跟著{0}。	You decide to follow {0}.
 你沉腰坐馬，封住門戶。	You sink into your stance and shut every door.
 你沒有力氣衝鋒。	You haven't the strength to charge.
+你沒有可以拿出來的東西。	You have nothing to bring out.
 你沒有可以放下的方塊。先挖些東西，或者合成木板。	You have no blocks to place. Dig something first, or craft some planks.
 你沒有在打仗。	You're not at war.
 你沒有在追讀《{0}》。	You are not following "{0}".
@@ -3179,6 +3193,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你踩著樑木，摸到樓頂那個錦匣，打開一看：一卷盟書，上面密密麻麻寫著與襄陽王同謀的人名！	Treading on the beams, you feel your way to the brocade casket at the top of the tower and open it: a scroll of the pact, densely written with the names of those plotting with the Prince of Xiangyang!
 你蹲下身，看準了地上的消息：哪塊磚是活的，哪根樑上連著絲繩，一一記在心裡。你踩著死磚，一步一步走過陣去，頭頂的銅網始終沒有落下。到了樓前，你縱身一躍，上了沖霄樓。	You crouch and study the triggers on the ground: which bricks are live, which beams are strung with wires, you fix each in your mind. Treading only on dead bricks, you cross the array step by step, and the copper net overhead never falls. Before the tower you spring up and land on the Tower That Pierces the Clouds.
 你身上帶著：\n{0}	You are carrying:\n{0}
+你身上有 {0}。	You have {0} on you.
 你身上沒有{0}。	You don't have any {0}.
 你身上沒有兵器或護甲。沒錢買的話，鐵匠鋪的張鐵匠常常缺人跑腿，說不定肯拿兵器當工錢。	You have no weapon or armour. If you can't afford one, Zhang the blacksmith at the smithy is often short of an errand boy; he might pay in weapons.
 你身上沒有可以裝東西的容器。	You have nothing to put things in.
@@ -3277,6 +3292,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 保留 keep / unkeep <物品>：保留著不會賣出、不會 drop all	keep / unkeep <item>: kept items won't be sold or dropped with drop all
 保留什麼？	Keep what?
 保護 guard <人>：有人打他時你有機會擋在前面；guard none 停止	guard <person>: when someone attacks them, you may step in front; guard none to stop
+保護他	Guard
 俞伯牙	Yu Boya
 俞伯牙彈到一半，忽然「崩」的一聲斷了一根弦，他皺眉道：「莫非附近有人偷聽？」換了弦又彈起來。	Halfway through, a string suddenly snaps with a twang. Yu Boya frowns: "Could someone nearby be listening?" He restrings and plays on.
 俞伯牙拱了拱手：「江上相逢，也是緣分。」	Yu Boya clasps his hands: "To meet on the river is fate too."
@@ -3429,6 +3445,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 全部存入	Deposit all
 全部撿起	Pick up all
 全部進度	All progress
+全部（{0}）	All ({0})
 兩丸解藥	Two Pills
 兩位客人來了，與師父共酌。天色已暗，師父剪紙如鏡，黏在牆上，俄頃月明輝室，光鑑毫芒。客人拿一壺酒分給眾弟子，大家輪流倒，一壺酒竟然倒之不盡。又有客人把一根筷子擲向月中，只見一個美人從月光裡走出來，翩翩起舞……一會兒，三人移席進了月宮，月光漸暗，眾人點燭，只見師父獨坐，桌上的肴核還在，牆上的月亮，不過是一張圓紙。	Two guests come and drink with the master. It grows dark; the master cuts paper into a mirror and sticks it on the wall, and in a moment a bright moon lights the room, clear enough to show a hair. A guest gives a pot of wine to the disciples, and they pour in turn, yet the pot never runs dry. Another guest throws a chopstick into the moon, and a beauty steps out of the moonlight and dances lightly... After a while the three move their seats into the Moon Palace; the moonlight dims, the disciples light candles, and there is the master sitting alone, the leftovers still on the table, and the moon on the wall only a round of paper.
 兩個三丈高的大漢背著兩個孩子衝出來，像兩座會走的山。小的那個趴在肩上哭，大的那個不哭，回頭死死望著宮牆，像是要把每一塊磚都記在心裡。	Two men thirty feet tall burst out with a child on each back, like two walking hills. The small one weeps on a shoulder. The elder does not weep. He stares back at the palace wall as if to learn every brick of it by heart.
@@ -6724,6 +6741,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 懸賞：衙門的捕頭貼著海捕文書，山賊、野獸都有賞金	Bounties: the constable at the yamen posts wanted notices, with rewards for bandits and beasts
 懼留孫的徒弟土行孫被申公豹哄下山，偷了師父的綑仙繩投奔商營，能遁地而行，一夜千里。他看上了鄧九公的女兒鄧嬋玉，姜子牙設計替他成親，從此夫妻倆都歸順了西岐。	Tu Xingsun, a disciple of Juliusun, was talked down from the mountain by Shen Gongbao, stole his master's immortal-binding rope and went over to the Shang camp; he could travel through the earth a thousand li in a night. He fell for Deng Chanyu, daughter of the general Deng Jiugong, and Jiang Ziya arranged their marriage, after which both husband and wife served the west.
 戌	Xu
+成交！{0}付了 {1}，拿走了{2}件{3}。	Done! {0} pays {1} and takes {2} {3}.
+成交！你付了 {0}，得到{1}件{2}。	Done! You pay {0} and have {1} {2}.
 成名	Cheng Ming
 成名嘆道：「宮中尚促織之戲，歲徵民間。縣令要我交一隻好蟲，限期又到了。我家裡的薄產都賠光了……聽說村東的駝背巫能神卜，我妻子去問過，得了一張畫，畫的是一座殿閣，後面有古陵，草間蹲著一隻蛤蟆……你若有力氣，替我去找一找吧。」	Cheng Ming sighs: "The palace loves cricket fighting and levies them from the people every year. The magistrate wants a good one from me, and the deadline's come again. I've lost what little property we had... They say the hunchbacked witch east of the village can divine, and my wife went to ask and came back with a picture: a pavilion with an old tomb behind it, and a toad crouching in the grass... If you've the strength, go and look for me."
 成名家徒四壁，連鍋都揭不開了。牆角放著幾個空蟲罐。	Cheng Ming's house has nothing but four bare walls; there isn't even food for the pot. A few empty cricket jars stand in the corner.
@@ -7229,6 +7248,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 收下茶錢	Taking the Tea Money
 收下黃金	Taking the Gold
 收下龐府的銀票，對陳州的事睜一隻眼閉一隻眼	Take the Pang banknote and turn a blind eye to Chenzhou
+收回開價	Withdraw the offer
 收悟空	The Monkey Set Free
 收拾得乾乾淨淨的客房，壁上掛著一件藍布斗篷，說是南俠上次留下的。	Neat guest rooms. A blue cloak hangs on the wall. The Southern Hero left it last time, they say.
 收柴	Firewood
@@ -9617,6 +9637,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 王靈官道：「我跟在薩真人後面十二年，拿著鞭子，等他犯錯。他走路，我看著；他吃飯，我看著；夜裡沒有人的時候，我更要看著。第十二年，他在河邊洗手，回頭說：你也洗一洗吧，跟了這麼久。」	Marshal Wang says: 'Twelve years I walked behind Master Sa with my whip, waiting for him to do wrong. When he walked I watched, and when he ate I watched, and at night when there was no one about I watched harder. In the twelfth year he was washing his hands in a river, and turned round and said: you wash too. You've come a long way.'
 王靈官道：「那天我低頭看水，才知道這隻眼睛，原來該看誰。你到滴水巖去，石碗裡有一碗水，看一看，把你看見的那個人，說出來。」	Marshal Wang says: 'I looked down into the water that day, and learned whom this eye is for. Go to Dripping Rock. There's a bowl in the stone, with water in it. Look in, and say who it is you see.'
 王靈官點點頭，把金鞭換到左手，右手給你讓出一條路來。「往後走夜路，」他說，「別人看不看見，都一樣走。」他的第三隻眼，好像對你笑了一笑，很難說，那隻眼睛不常笑。	Marshal Wang nods, shifts the golden whip to his left hand, and with his right makes way for you. 'When you walk at night after this,' he says, 'walk the same, whether anyone sees you or not.' His third eye seems to smile at you. It is hard to tell. That eye does not often smile.
+玩家：	Players:
 玻璃	glass
 珍珠冠|盜冠|九龍冠	pearl crown|stealing the crown|Nine Dragon Crown
 珠子	pearl
@@ -10508,12 +10529,14 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 筆管槍	brush-handle spear
 等	wait
 等了很久，才有一點聲音從八九十丈深的地方浮上來，輕得像一片葉子：「……是哪一位兄弟？」	It is long before a sound floats up from nine hundred feet below, light as a leaf: '...Which of my brothers is it?'
+等他答應…	Waiting for an answer…
 筋斗雲	Somersault Cloud
 筋斗雲|七十二變|變化	Cloud Somersault|Seventy-Two Transformations|transformation
 筋骨痠麻	numbed bones
 筏	raft
 答應	agree
 答應女王的婚事，留在女國為王	Accept the Queen's hand and stay in the Women's Kingdom as king
+答應組隊	Team up: yes
 筵宴|哥哥|宋太公	Feasts|My brother|Father
 筷	chopsticks
 算了	think better
@@ -10659,11 +10682,14 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 絕龍嶺的山神，面色陰沉。	The god of Dragon-Ending Ridge, gloomy of face.
 給 give <物品> to <人>：例如 給小二兩個饅頭、送展昭100文	give <item> to <person>: for example give 2 steamed buns to waiter, give 100 coins to Zhan Zhao
 給{0}	Give to {0}
+給{0}什麼？	What will you give {0}?
 給…	Give…
 給他們買雙鞋，僱段車	Buy them shoes, and hire a cart for a stretch
 給你	gives you
+給東西…	Give…
 給過路人住的屋子，桌上永遠有一壺熱茶。	A house for travellers, with a pot of hot tea always on the table.
 給郭槐遞話	A Word to Guo Huai
+給錢…	Give money…
 統制	Commander
 絲帶|鋸	Silk belt|Saw
 絲線軟軟的，黏在手上，另一頭輕輕扯了扯，像在問：誰？你把它放了回去。泉水那邊，笑聲停了一停，又響了起來。	It is soft, and clings, and something at the other end gives a gentle tug, as if to ask: who? You put it back. Over by the spring the laughter stops a moment, and goes on.
@@ -12281,6 +12307,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 買	buy
 買 buy <物品> [數量]：例如 買兩個饅頭	buy <item> [amount]: for example buy 2 steamed buns
 買{0}	Buy {0}
+買{0}×{1}・{2}	Buy {0}×{1} · {2}
 買兩個饅頭	buy 2 steamed buns
 買囑節級	Buying the Warder
 買賣	Buying and Selling
@@ -12296,8 +12323,10 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 賣	sell
 賣 sell <物品> [數量]：雜貨鋪和鐵匠鋪用半價收；當舖用六成收，還會轉賣	sell <item> [amount]: the general store and the smithy buy at half price; the pawnshop at sixty per cent, and resells it
 賣{0}	Sell {0}
+賣什麼給{0}？	What will you sell {0}?
 賣個破綻，掃一棒	leave an opening, then sweep low
 賣弄被逐	Sent Away for Showing Off
+賣東西給他…	Sell to them…
 賣梨的	Pear Seller
 賣梨的對一個討梨的道士罵道：「走開走開！要吃自個兒買去！」	The pear seller curses a Taoist begging a pear: "Get away, get away! Wanna eat, buy your own!"
 賣梨的拍著車，一口山東腔：「好梨！俺這梨好！一文也不能少！」	The pear seller slaps his cart in a broad Shandong accent: "Good pears! Mine's good pears! Not a coin off!"
@@ -12407,6 +12436,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 跟我走	come with me
 跟牠打	Fight it
 跟艾虎猜拳	play fingers with Ai Hu
+跟著他走	Follow
 跟著哼兩句山歌	hum along with the woodcutter's song
 跟衙役一起站一會兒班	stand in line with the runners for a while
 跟誰打？例如 打王教頭	Fight whom? For example fight Instructor Wang
@@ -12547,6 +12577,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這樣東西	that
 這樣東西不賣。	That's not for sale.
 這樣東西放不了	That can't be placed
+這筆買賣已經不算數了，再看一看吧。	That bargain is off. Have another look.
 這裡	Here
 這裡不是你的地方。	This isn't your place.
 這裡做不到。	That can't be done here.
@@ -12808,6 +12839,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 遼國的大營，旌旗都是番字。	The Liao camp, its banners lettered in the foreign script.
 遼將兀顏光擺陣的平原。	The plain where the Liao general Wuyan Guang laid his great formation.
 邀	invite
+邀他組隊	Ask to team up
 邀同行	Invite along
 還	give back
 還命	my life
@@ -13647,6 +13679,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 雞鳴寺	Jiming Temple
 離開	Leave
 離開房間	Leave room
+離開隊伍	Leave the team
 雨傘	umbrella
 雨墨	Yumo
 雨墨張大了嘴：「怪不得！」他趕緊把帳本翻過來，在「活鯉魚」三個字上畫了一個圈，又美滋滋地合上：「這頓飯，將來我可以跟孫子講！」	Yumo's mouth falls open: 'So that's it!' He turns back through the account book, draws a ring round 'live carp', and shuts it with great contentment: 'I'll be telling my grandchildren about that dinner!'

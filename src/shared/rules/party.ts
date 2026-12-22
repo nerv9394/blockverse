@@ -46,7 +46,7 @@ export function partyRules(g: Game, p: Player, a: Action): Result | undefined {
         return { ok: true, message: tr("你加入了{0}的隊伍，會跟著隊長走。", o.name) };
       }
       p.teamAsk = o.id;
-      g.emit({ to: o.id, text: tr("{0}想和你組隊。同意就打：team with {1}", p.name, p.name) });
+      g.emit({ to: o.id, text: tr("{0}想和你組隊。（按「答應組隊」就行）", p.name) });
       return { ok: true, message: tr("你邀請{0}組隊，等他答應。", o.name) };
     }
     case "guard": {

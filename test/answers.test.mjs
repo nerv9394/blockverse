@@ -76,3 +76,14 @@ test("an errand done without a fight pays part of its experience at once and the
   assert.equal(earnExp(m, 10), 10);
   m.exp = 20000; assert.deepEqual(earnQuiet(m, 3000), { now: 3000, later: 0 });
 });
+
+test("a room speaks Chinese and one who plays in English still reads it: names stay, the words round you agree", async () => {
+  const { hear, setLocale } = await import("../dist/shared/i18n.js");
+  C.locales.add(LOCALE_EN); setLocale("en");
+  try {
+    assert.equal(hear("你邀請阿強組隊，等他答應。"), "You invite 阿強 to team up and wait for an answer.");
+    assert.match(hear("你雙拳齊出，搥向野狗的左肩。\n結果重重擊中，野狗悶哼一聲，嘴角滲出血來！"), /^You punch .*Wild Dog.*\n.*Wild Dog/);
+    assert.equal(hear("我自己打的一句話"), "我自己打的一句話");
+    assert.equal(hear("plain English"), "plain English");
+  } finally { setLocale("zh-Hant"); }
+});

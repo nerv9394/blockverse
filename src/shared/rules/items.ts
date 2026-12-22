@@ -1,5 +1,6 @@
 // Things in the world (ES2 get / drop / give / put): items on the ground, bags, giving to people and NPCs,
 // and doors players build (open / close / lock / unlock with a key).
+import { formatMoney } from "../martial.js";
 import { C } from "../content.js";
 import type { Action, Game, Player, Result } from "../game.js";
 import { take } from "../game.js";
@@ -108,6 +109,29 @@ export function itemRules(g: Game, p: Player, a: Action): Result | undefined {
       const inside = (bags[a.into] ??= {});
       inside[a.item] = (inside[a.item] ?? 0) + n;
       return { ok: true, message: tr("你把{0}件{1}放進{2}。", n, itemName(a.item), bag.name) };
+    }
+    case "offer": {
+      if (!a.item) { delete p.offer; return { ok: true, message: tr("你把東西收了回去。") }; }
+      const o = [...g.players.values()].find((x) => x.id !== p.id && x.character && !x.gone && x.x === p.x && x.y === p.y && x.name === (a.target ?? "").trim());
+      if (!o) return { ok: false, message: tr("這裡沒有這個人。") };
+      const have = p.inventory[a.item] ?? 0, n = Math.max(1, Math.min(have, Math.floor(a.count ?? 1))), price = Math.max(0, Math.min(1e9, Math.floor(a.price ?? 0)));
+      if (!have || !C.items.has(a.item)) return { ok: false, message: tr("你身上沒有這樣東西。") };
+      p.offer = { to: o.id, item: a.item, count: n, price };
+      g.emit({ to: o.id, text: tr("{0}拿出{1}件{2}，開價 {3}，問你要不要。", p.name, n, itemName(a.item), formatMoney(price)) });
+      return { ok: true, message: tr("你拿出{0}件{1}，向{2}開價 {3}。", n, itemName(a.item), o.name, formatMoney(price)) };
+    }
+    case "deal": {
+      const o = [...g.players.values()].find((x) => x.id !== p.id && x.character && !x.gone && x.x === p.x && x.y === p.y && x.name === a.target.trim());
+      const f = o?.offer;
+      // the goods and the price must be those that were on the button: what is held out may have been changed since
+      if (!o || !f || f.to !== p.id || f.item !== a.item || f.count !== a.count || f.price !== a.price) return { ok: false, message: tr("這筆買賣已經不算數了，再看一看吧。") };
+      if ((o.inventory[f.item] ?? 0) < f.count) { delete o.offer; return { ok: false, message: tr("{0}身上已經沒有這麼多了。", o.name) }; }
+      if (p.martial!.money < f.price) return { ok: false, message: tr("你身上的錢不夠。") };
+      p.martial!.money -= f.price; o.martial!.money += f.price;
+      take(o, f.item, f.count); p.inventory[f.item] = (p.inventory[f.item] ?? 0) + f.count;
+      delete o.offer;
+      g.emit({ to: o.id, text: tr("成交！{0}付了 {1}，拿走了{2}件{3}。", p.name, formatMoney(f.price), f.count, itemName(f.item)) });
+      return { ok: true, message: tr("成交！你付了 {0}，得到{1}件{2}。", formatMoney(f.price), f.count, itemName(f.item)) };
     }
     case "give": {
       const m = p.martial!;

@@ -71,3 +71,23 @@ test("a tale: clues are noted once, a gate opens only with enough of them, and t
   assert.ok(r.ok); assert.match(r.message, /兩個人的冤/);
   assert.equal(g.apply({ type: "choose", player: "p", id: "case-shaozhu", n: "__proto__" }, 0).ok, false);
 });
+
+test("two players: a sale holds only at the price that was shown, and a kill is shared by the team that is there", () => {
+  const g = new Game("two", 53); const P = {};
+  for (const [id, name] of [["a", "阿甲"], ["b", "阿乙"]]) { g.addPlayer(id, id); g.apply({ type: "create", player: id, name, race: "human", gender: "male", roll: 5, total: true }, 0); P[id] = g.players.get(id); P[id].martial.money = 100; }
+  P.a.inventory.mantou = 5;
+  const offer = (price, count = 2) => g.apply({ type: "offer", player: "a", target: "阿乙", item: "mantou", count, price }, 0);
+  const deal = (price, count = 2) => g.apply({ type: "deal", player: "b", target: "阿甲", item: "mantou", count, price }, 0);
+  assert.ok(offer(30).ok); assert.ok(offer(90).ok);
+  assert.equal(deal(30).ok, false, "the price was changed since"); assert.ok(deal(90).ok);
+  assert.equal(P.a.martial.money, 190); assert.equal(P.b.martial.money, 10); assert.equal(P.b.inventory.mantou, 2); assert.equal(P.a.inventory.mantou, 3);
+  assert.equal(deal(90).ok, false, "once only"); assert.ok(offer(50).ok); assert.equal(deal(50).ok, false, "not enough money");
+  assert.equal(g.apply({ type: "offer", player: "a", target: "阿乙", item: "mantou", count: 1, price: -5 }, 0).ok, true); assert.equal(P.a.offer.price, 0, "never a negative price");
+  g.apply({ type: "team", player: "a", target: "阿乙" }, 0); g.apply({ type: "team", player: "b", target: "阿甲" }, 0);
+  assert.equal(P.a.team, P.b.team);
+  for (const id of ["a", "b"]) { const m = P[id].martial; m.quests = { list: [{ id: "wang-dogs", progress: 0 }], done: {} }; m.exp = 50; }
+  const n = g.npcs.get("yegou"); for (const id of ["a", "b"]) { P[id].x = n.x; P[id].y = n.y; }
+  g.die(g.fighter("yegou"), g.fighter("a"));
+  assert.equal(P.a.martial.quests.list[0].progress, 1); assert.equal(P.b.martial.quests.list[0].progress, 1);
+  assert.equal(P.a.martial.exp, 60); assert.equal(P.b.martial.exp, 56);
+});

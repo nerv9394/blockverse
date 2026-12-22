@@ -7,6 +7,7 @@
 // show a different language and still replay the same.
 import { C } from "./content.js";
 import type { Rec } from "./registry.js";
+import { asYou } from "./english.js";
 
 export interface LocaleDef {
   id: string;
@@ -213,4 +214,62 @@ export function said(text: string, word: string): boolean {
   const forms = [word, ...C.locales.list().map((l) => l.dict?.[word]).filter((x): x is string => !!x)];
   const has = (part: string) => /^[a-z]/.test(part) ? lines.some((l) => plain(l).includes(plain(part))) : lines.some((l) => l.includes(part));
   return forms.some((f) => !EVERYDAY.test(f) && f.toLowerCase().split("+").every(has));
+}
+
+// ---------- a line made elsewhere, in another language ----------
+// A room on the server speaks Chinese; one who plays in English reads what it says through the same dictionary: the line
+// whole, else the pattern it was filled from ("{0}給了你{1}。", "$N$w一抖…"), else its parts (two players tried it, 2026-12-22).
+
+type Pattern = { re: RegExp; key: string; marks: string[]; to: string };
+let patterns: Pattern[] | null = null, patternsOf: LocaleDef | undefined;
+const MARK = /(\{\d+\}|\$[NnlwPT])/;
+function buildPatterns(): Pattern[] {
+  if (patterns && patternsOf === current) return patterns;
+  patternsOf = current; patterns = [];
+  for (const [k, v] of Object.entries({ ...current?.dict, ...current?.strings })) {
+    if (!CJK.test(k) || !MARK.test(k)) continue;
+    const parts = k.split(MARK), fixed = parts.filter((_, i) => i % 2 === 0);
+    const key = fixed.reduce((a, b) => (b.length > a.length ? b : a), "");
+    if ((key.match(/[\u3400-\u9fff]/g) ?? []).length < 2) continue; // nearly nothing but slots: would match anything
+    patterns.push({ key, to: v, marks: parts.filter((_, i) => i % 2 === 1), re: new RegExp("^" + parts.map((x, i) => (i % 2 ? "([^\\n]*?)" : x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))).join("") + "$") });
+  }
+  return patterns.sort((a, b) => b.key.length - a.key.length);
+}
+const heard = new Map<string, string>();
+/** `text`, made in Chinese by another copy of the game, in the language here. What the dictionary does not know (names, talk) stays. */
+export function hear(text: string): string {
+  if (!current?.dict || !CJK.test(text)) return text;
+  const known = heard.get(text);
+  if (known !== undefined && patternsOf === current) return known;
+  if (heard.size > 2000 || patternsOf !== current) heard.clear();
+  const out = hearPart(text, 0) ?? text.split("\n").map((l) => hearPart(l, 0) ?? l).join("\n");
+  heard.set(text, out);
+  return out;
+}
+function hearPart(s: string, depth: number): string | undefined {
+  if (!CJK.test(s)) return s;
+  const whole = current?.strings?.[s] ?? look(current?.dict, s);
+  if (whole) return whole;
+  if (depth > 3) return undefined;
+  for (const p of buildPatterns()) {
+    if (!s.includes(p.key)) continue;
+    const m = p.re.exec(s);
+    if (!m) continue;
+    const got = new Map<string, string>();
+    p.marks.forEach((k, i) => { if (!got.has(k)) got.set(k, m[i + 1] === "你" ? (k.startsWith("$") ? "你" : "you") : hearPart(m[i + 1], depth + 1) ?? m[i + 1]); });
+    // the one the line is about is you: the words round it agree (english.ts)
+    let to = p.to;
+    for (const [k, v] of got) if (v === "你") to = asYou(to, k);
+    const line = to.replace(new RegExp(MARK.source, "g"), (k) => got.get(k) ?? "");
+    return line.replace(/^you\b/, "You").replace(/([.!?]["”']? )you\b/g, "$1You");
+  }
+  // two lines set side by side: a sentence and a note in brackets, or several sentences
+  for (const cut of [s.indexOf("（", 1), s.indexOf("\n")]) {
+    if (cut <= 0) continue;
+    const a = hearPart(s.slice(0, cut), depth + 1), b = hearPart(s.slice(cut).replace(/^\n/, ""), depth + 1);
+    if (a || b) return `${a ?? s.slice(0, cut)}${s[cut] === "\n" ? "\n" : " "}${(b ?? s.slice(cut)).trimStart()}`;
+  }
+  const said = /^(.{1,12}?)(說|道|笑道|說道)：(「.*」)$/.exec(s);
+  if (said) { const q = hearPart(said[3], depth + 1); if (q) return `${hearPart(said[1], depth + 1) ?? said[1]}: ${q}`; }
+  return undefined;
 }

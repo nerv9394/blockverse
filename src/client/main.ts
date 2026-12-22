@@ -28,7 +28,7 @@ import { TRAVEL, destinations, quote, stationHere, stationName } from "../shared
 import { walledIn } from "../shared/rules/recall.js";
 import { deleteRoom, deleteWorld, listRooms, listWorlds, loadRoom, loadWorld, saveRoom, saveWorld } from "./storage.js";
 
-import { locale, setLocale, t as tr } from "../shared/i18n.js";
+import { DEFAULT_LOCALE, hear, locale, setLocale, t as tr } from "../shared/i18n.js";
 const LOCAL_ID = "local";
 let ME = LOCAL_ID;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -77,6 +77,7 @@ let sceneFold = (() => { try { return localStorage.getItem("blockverse.fold") ==
 /** While a room is being shown, its lines go into one scene card (owner 2026-12-17: scenes apart from everything else). */
 let sink: HTMLElement | null = null;
 function out(text: string, cls = ""): HTMLParagraphElement {
+  if (hearsOther) text = hear(text);
   const p = document.createElement("p");
   // someone speaking (「…」 near the start of a plain line) reads as speech, set apart from narration
   if (!cls && !sink && /^[^「\n]{1,16}「/.test(text)) cls = "speech";
@@ -92,6 +93,8 @@ function out(text: string, cls = ""): HTMLParagraphElement {
   return p;
 }
 let sheetResult = "", sheetAt = 0;
+/** Lines being shown now were made by the room's own copy, which speaks Chinese (i18n `hear`). */
+let hearsOther = false;
 function showSheetResult(): void {
   const note = $("popNote");
   if (!document.body.classList.contains("fighting")) for (const l of [...liveEl.children]) if (l.textContent === sheetResult) l.remove(); // told once, on the sheet
@@ -301,6 +304,7 @@ function clearLog(): void {
  *  state the one struck is left in (看起來…) and the big moments (心神失守, 反震, 噴血) stand out. */
 const HEALTH_LEVEL: Record<string, number> = {};
 function outBlow(text: string, side: "me" | "foe"): void {
+  if (hearsOther) text = hear(text);
   if (!Object.keys(HEALTH_LEVEL).length) ["精神飽滿", "略有倦意", "氣喘吁吁", "腳步踉蹌", "搖搖欲墜", "奄奄一息"].forEach((w, i) => { HEALTH_LEVEL[tr(w)] = i; });
   const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
   const hard = /見骨|慘叫|飛了出去|鮮血狂噴|噴出一口鮮血|心神失守|呆住|反震|震了回來|昏|倒在地/;
@@ -586,9 +590,9 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
     all.onclick = () => { all.hidden = true; row.hidden = false; sceneMore(); };
     tickerTimer = window.setInterval(() => { if (!name.isConnected) { clearInterval(tickerTimer); return; } i++; show(); }, 2200);
   }
-  for (const other of game.players.values()) {
-    if (other.id !== ME && other.x === p.x && other.y === p.y && other.character && !other.gone) out(other.away ? tr("{0}站在這裡，一動也不動。（斷線中）", other.character.name) : tr("{0}站在這裡。", other.character.name), "say");
-  }
+  // other players: a pill each, like the rest (two players tried it, 2026-12-22: they were a line of text, and teaming up had to be typed)
+  const mates = [...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y && o.character && !o.gone);
+  if (mates.length) tapRow(tr("玩家："), mates.map((o) => ({ text: o.away ? tr("{0}（斷線中）", o.character!.name) : o.character!.name, onTap: () => playerChips(o.id) })), "pill folk mates");
   // the ways out, each a tap that walks that way, named by where it leads (owner 2026-12-17: use the text more)
   if (!v.exits.length) { out(tr("這裡沒有明顯的出口。"), "exits"); return; }
   tapRow(tr("出口："), v.exits.map((d) => {
@@ -1159,6 +1163,10 @@ function act(a: Action): void {
 
 let hitBefore = false, spotBefore = "";
 function onEvent(e: SessionEvent): void {
+  hearsOther = mode === "guest" && locale() !== DEFAULT_LOCALE;
+  try { onEventIn(e); } finally { hearsOther = false; }
+}
+function onEventIn(e: SessionEvent): void {
   switch (e.kind) {
     case "ready": guestReady(); break;
     case "applied": {
@@ -1194,6 +1202,8 @@ function onEvent(e: SessionEvent): void {
         drawMap();
         refreshHere();
       }
+      // in a room the answer comes a moment after the tap: the buttons follow it (two players tried it, 2026-12-22)
+      if (onMain && !wizard && stateKey() !== mainKey) showMain();
       break;
     }
     case "fail":
@@ -1672,7 +1682,7 @@ let mainKey = "";
 function stateKey(): string {
   const p = game?.players.get(ME);
   const m = p?.martial;
-  return p && m ? `${!!m.fight}|${taleChoices(game, p).map((x) => x.quest + x.n).join(",")}|${m.fight ? !!game.fighter(m.fight.target)?.m.windup : ""}|${m.answer ?? ""}|${!!m.busy}|${!!m.journey}|${m.ally?.npc ?? ""}|${m.neili >= 20}|${quickEat(p, m)?.label ?? ""}|${m.jiali}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}|${Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length}|${history.map((h) => h.line).join("\u0001")}` : "";
+  return p && m ? `${actives(m.quests).map((x) => x.id + (game.questReady(p, x) ? "!" : x.progress)).join(",")}|${Object.keys(m.quests?.done ?? {}).length}|${[...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y).map((o) => o.id + (o.teamAsk === ME ? "t" : "") + (o.offer?.to === ME ? "o" + o.offer.price : "")).join(",")}|${!!m.fight}|${taleChoices(game, p).map((x) => x.quest + x.n).join(",")}|${m.fight ? !!game.fighter(m.fight.target)?.m.windup : ""}|${m.answer ?? ""}|${!!m.busy}|${!!m.journey}|${m.ally?.npc ?? ""}|${m.neili >= 20}|${quickEat(p, m)?.label ?? ""}|${m.jiali}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}|${Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length}|${history.map((h) => h.line).join("\u0001")}` : "";
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>("#dock button")) b.onclick = () => openTab(b.dataset.tab ?? "here");
 
@@ -2156,6 +2166,11 @@ function mainChips(): Chip[] {
     if (who && isPrey(who.def)) now.push(cmd(tr("殺{0}", who.def.name), `kill ${who.def.name}`, "primary"));
     else if (who) now.push({ label: tr("{0}…", who.def.name), cls: "primary", onTap: () => { menuTitle = who.def.name; npcChips(who.def); } });
   }
+  // someone here waits for an answer: to team up, or to buy
+  if (!m.fight) for (const o of game.players.values()) {
+    if (o.id === ME || !o.character || o.gone || o.x !== p.x || o.y !== p.y || (o.teamAsk !== ME && o.offer?.to !== ME)) continue;
+    now.unshift({ label: tr("{0}在等你…", o.character.name), cls: "primary", onTap: () => playerChips(o.id) });
+  }
   // a tale in hand: what can be done here (rules/tale.ts)
   // one short thing is a button of its own; several are laid out in full, a line each, with the story over them
   const can = m.fight ? [] : taleChoices(game, p), pick = (x: (typeof can)[number]) => () => { run(`choose ${x.quest} ${x.n}`); showMain(); };
@@ -2225,7 +2240,7 @@ function footChips(p: Player): Chip[] {
 /** May a recent command be offered again here: not what only shows something, nor what needs someone who is not here. */
 function canAgain(line: string): boolean {
   const verb = line.split(" ")[0];
-  if (/^(perform|use|exert|halt|score|skills|hp|help|guide|recall|retreat|siege|report|choose|block|evade|rush|giveup|quest|saga|post|read|inventory|recipes|gain|who)$/.test(verb)) return false;
+  if (/^(perform|use|exert|halt|score|skills|hp|help|guide|recall|retreat|siege|report|team|follow|guard|estimate|choose|block|evade|rush|giveup|quest|saga|post|read|inventory|recipes|gain|who)$/.test(verb)) return false;
   const p = me();
   const here = game.npcsAt(p.x, p.y);
   if (/^(ask|learn|fight|kill|apprentice|hire|gamble|cricket|recruit|ferry|give)$/.test(verb)) return here.some((n) => line.includes(n.def.name));
@@ -2436,6 +2451,49 @@ function mastersNote(): void {
 /** Is this one what an errand in hand asks you to fight, with some still to go? */
 function isPrey(n: NpcDef): boolean {
   return actives(me().martial!.quests).some((x) => { const g = C.quests.get(x.id)?.goal; return !!g && "kill" in g && (g.kill.npc === n.id || g.kill.npc === n.countsAs) && x.progress < g.kill.count; });
+}
+/** What one player can do with another standing here. */
+function playerChips(id: string): void {
+  const p = me(), o = game.players.get(id);
+  if (!o?.character || o.gone || o.x !== p.x || o.y !== p.y) { showMain(); return; }
+  const n = o.character.name, keep = (f: () => void) => () => { f(); playerChips(id); };
+  menuTitle = n;
+  const same = !!p.team && p.team === o.team;
+  const go: Chip[] = [], give: Chip[] = [];
+  if (o.teamAsk === ME) go.push({ label: tr("答應組隊"), cls: "primary", onTap: keep(() => run(`team with ${n}`)) });
+  else if (!same) go.push({ label: p.teamAsk === id ? tr("等他答應…") : tr("邀他組隊"), cls: p.teamAsk === id ? "back" : "", onTap: keep(() => run(`team with ${n}`)) });
+  if (same) go.push({ label: tr("離開隊伍"), onTap: keep(() => run("team leave")) });
+  go.push(p.follow === id ? { label: tr("不跟了"), onTap: keep(() => act({ type: "follow", player: ME })) } : { label: tr("跟著他走"), onTap: keep(() => run(`follow ${n}`)) });
+  go.push({ label: tr("保護他"), onTap: keep(() => run(`guard ${n}`)) });
+  const f = o.offer?.to === ME ? o.offer : undefined;
+  if (f) give.push({ label: tr("買{0}×{1}・{2}", C.items.get(f.item)?.name ?? f.item, f.count, formatMoney(f.price)), cls: "primary wide", onTap: keep(() => act({ type: "deal", player: ME, target: n, item: f.item, count: f.count, price: f.price })) });
+  give.push({ label: tr("給東西…"), onTap: () => goodsChips(id, false) }, { label: tr("賣東西給他…"), onTap: () => goodsChips(id, true) }, { label: tr("給錢…"), onTap: () => {
+    const m = me().martial!; popNote = tr("你身上有 {0}。", formatMoney(m.money));
+    setChips([...[10, 100, 1000, 10000, 100000].filter((x) => x <= m.money).map((x) => ({ label: formatMoney(x), onTap: keep(() => act({ type: "give", player: ME, target: n, item: "money", count: x })) })), subBack(() => playerChips(id))]);
+  } });
+  if (p.offer?.to === id) give.push({ label: tr("收回開價"), onTap: keep(() => act({ type: "offer", player: ME })) });
+  setChips([...sec(tr("一起走"), go), ...sec(tr("交易"), give),
+    ...sec(tr("其他"), [{ label: tr("看"), onTap: keep(() => { look(n); }) }, { label: tr("估量"), onTap: keep(() => run(`estimate ${n}`)) }, { label: tr("拱手"), onTap: keep(() => run(`bow ${n}`)) }, cmd(tr("比試"), `fight ${n}`)]), back]);
+}
+/** What one carries, to give to or sell to another player; to sell, then how much for. */
+function goodsChips(id: string, sell: boolean): void {
+  const p = me(), n = game.players.get(id)?.character?.name;
+  if (!n) { showMain(); return; }
+  const items = Object.keys(p.inventory).filter((x) => p.inventory[x] > 0 && !p.keep?.includes(x) && p.martial?.wield !== x && p.martial?.wear !== x);
+  popNote = items.length ? (sell ? tr("賣什麼給{0}？", n) : tr("給{0}什麼？", n)) : tr("你沒有可以拿出來的東西。");
+  setChips([...items.map((x) => { const name = C.items.get(x)?.name ?? x, have = p.inventory[x];
+    return { label: `${name}×${have}`, onTap: () => {
+      const counts = [...new Set([1, 5, have].filter((k) => k <= have))];
+      const price = (k: number) => {
+        const base = Math.max(1, C.items.get(x)?.price ?? 0) * k;
+        popNote = tr("{0}×{1}，開價多少？（店裡賣 {2}）", name, k, formatMoney(base));
+        setChips([...[0.5, 0.8, 1, 1.5, 2, 5].map((r) => Math.max(1, Math.round(base * r))).filter((v, i, a) => a.indexOf(v) === i).map((v) => ({ label: formatMoney(v), onTap: () => { act({ type: "offer", player: ME, target: n, item: x, count: k, price: v }); playerChips(id); } })), subBack(() => goodsChips(id, true))]);
+      };
+      const done = (k: number) => sell ? price(k) : (act({ type: "give", player: ME, target: n, item: x, count: k }), playerChips(id));
+      if (counts.length === 1) { done(counts[0]); return; }
+      popNote = tr("{0}，幾件？", name);
+      setChips([...counts.map((k) => ({ label: k === have ? tr("全部（{0}）", k) : String(k), onTap: () => done(k) })), subBack(() => goodsChips(id, sell))]);
+    } }; }), subBack(() => playerChips(id))]);
 }
 let dared = "";
 function npcChips(n: NpcDef, group?: string): void {

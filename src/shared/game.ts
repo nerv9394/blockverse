@@ -105,6 +105,9 @@ export type Action =
   | { type: "drop"; player: string; item: string; count?: number }
   | { type: "put"; player: string; item: string; count?: number; into: string }
   /** Give an item (or "money", in 文) to someone here. */
+  /** 交易: hold out something for sale to a player here (no item: put it away), and take up what one holds out to you. */
+  | { type: "offer"; player: string; target?: string; item?: string; count?: number; price?: number }
+  | { type: "deal"; player: string; target: string; item: string; count: number; price: number }
   | { type: "give"; player: string; target: string; item: string; count?: number }
   /** Doors players built. */
   | { type: "door"; player: string; dir: Dir; op: "open" | "close" | "lock" | "unlock" }
@@ -205,6 +208,8 @@ export interface Player {
   /** Team id (its leader's player id), and a pending ask to team up with someone. */
   team?: string;
   teamAsk?: string;
+  /** Held out for sale to another player here: `count` of an item for `price` 文 in all. */
+  offer?: { to: string; item: string; count: number; price: number };
   /** What is in the flasks carried: flask item id -> drink and sips left. */
   liquids?: Record<string, { kind: string; sips: number }>;
   /** What is inside the bags carried: bag item id -> contents. */
@@ -296,7 +301,7 @@ export function oneLine(t: unknown, max: number): string {
 /** A key from an action looked up in a fixed table: only the table's own keys, never Object's (constructor, __proto__…). */
 /** Is every part of an action of the kind it should be? A guest's hand-made one (found by tools/fuzz.mjs, 2026-12-22: a count of
  *  "x" left NaN things in the bag and NaN money) is refused here, before any rule reads it. */
-const NUMBERS = ["amount", "count", "times", "stake", "percent", "rate", "x", "y", "n", "roll", "ch"];
+const NUMBERS = ["amount", "count", "times", "stake", "percent", "rate", "price", "x", "y", "n", "roll", "ch"];
 const WORDS = ["target", "item", "skill", "topic", "room", "to", "recipe", "liquid", "from", "into", "basic", "special", "how", "id", "social", "op", "channel", "key", "field",
   "race", "gender", "name", "nick", "text", "title", "desc", "kind", "confirm"];
 const FREE = new Set(["name", "nick", "text", "title", "desc", "kind", "confirm"]); // what a player writes may be any words
@@ -1836,6 +1841,17 @@ export class Game {
     this.emit({ at: [f.x, f.y], text: tr("{0}腳下一軟，倒在地上，暈了過去。", f.name) });
   }
 
+  /** A kill counts for the errands in hand that ask for it. */
+  private creditKill(who: string, m: Martial, d: Fighter): void {
+    for (const act of actives(m.quests)) {
+      const q = C.quests.get(act.id);
+      if (!q || !("kill" in q.goal) || act.progress >= q.goal.kill.count) continue;
+      if (q.goal.kill.npc !== d.id && q.goal.kill.npc !== C.npcs.get(d.id)?.countsAs) continue;
+      act.progress += 1;
+      this.emit({ to: who, text: tr("（任務「{0}」：{1}{2}）", q.name, this.goalOf(q, act.progress), act.progress >= q.goal.kill.count ? tr("，可以回去交差了") : "") });
+    }
+  }
+
   /** d is killed by a. */
   /** (also used by rules/*) */
   die(d: Fighter, a: Fighter): void {
@@ -1857,12 +1873,17 @@ export class Game {
       if (r?.money) { a.m.money += r.money; this.emit({ to: a.id, text: tr("你在{0}身上找到一些錢。", def.name) }); }
       const k = karmaOf(def);
       if (k) a.m.virtue = (a.m.virtue ?? 0) + k;
-      for (const act of actives(a.m.quests)) {
-        const q = C.quests.get(act.id);
-        if (q && "kill" in q.goal && (q.goal.kill.npc === d.id || q.goal.kill.npc === C.npcs.get(d.id)?.countsAs) && act.progress < q.goal.kill.count) {
-          act.progress += 1;
-          this.emit({ to: a.id, text: tr("（任務「{0}」：{1}{2}）", q.name, this.goalOf(q, act.progress), act.progress >= q.goal.kill.count ? tr("，可以回去交差了") : "") });
+      this.creditKill(a.id, a.m, d);
+      // those of one's team who are here have their share (two players tried it, 2026-12-22: only the last blow counted)
+      const lead = this.players.get(a.id)!;
+      if (lead.team) for (const o of this.players.values()) {
+        if (o.id === a.id || o.team !== lead.team || !o.martial || o.martial.faint || o.gone || o.x !== d.x || o.y !== d.y) continue;
+        if (r && o.martial.exp <= d.m.exp * 5 + 100) {
+          const share = Math.max(1, Math.floor(r.exp * TEAM_SHARE)), all = earnExp(o.martial, share);
+          o.martial.pot = Math.min(potCap(o.martial), o.martial.pot + share);
+          this.emit({ to: o.id, text: tr("你和{0}聯手打倒了{1}，得到 {2} 點經驗和潛能。", lead.name, d.name, all) });
         }
+        this.creditKill(o.id, o.martial, d);
       }
       if (a.m.master === d.id) { delete a.m.master; this.emit({ to: a.id, text: tr("你親手殺了自己的師父，從此被逐出師門！") }); }
     }
@@ -1872,13 +1893,7 @@ export class Game {
       const bm = boss.martial;
       const k = karmaOf(C.npcs.get(d.id)!);
       if (k) bm.virtue = (bm.virtue ?? 0) + k;
-      for (const act of actives(bm.quests)) {
-        const q = C.quests.get(act.id);
-        if (q && "kill" in q.goal && (q.goal.kill.npc === d.id || q.goal.kill.npc === C.npcs.get(d.id)?.countsAs) && act.progress < q.goal.kill.count) {
-          act.progress += 1;
-          this.emit({ to: boss.id, text: tr("（任務「{0}」：{1}{2}）", q.name, this.goalOf(q, act.progress), act.progress >= q.goal.kill.count ? tr("，可以回去交差了") : "") });
-        }
-      }
+      this.creditKill(boss.id, bm, d);
     }
     // a companion who falls is gone from your side
     const fallen = !d.player ? this.npcs.get(d.id)?.ally : undefined;
@@ -2013,6 +2028,8 @@ function localizeAction(a: Action): Action {
   return (out as unknown as Action) ?? a;
 }
 
+/** What a team-mate who is there gets of the 經驗 for a kill (the one who struck last has it whole). */
+export const TEAM_SHARE = 0.6;
 /** NPCs from this 經驗 on use the 絕招 they know: how often a round begins one, and how many rounds they rest after. */
 export const NPC_PERFORM_EXP = 20_000;
 export const NPC_PERFORM_CHANCE = 0.25;

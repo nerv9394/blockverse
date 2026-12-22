@@ -481,6 +481,13 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - `node tools/playtales.mjs` takes every way through every tale; `checkContent` finds stages and endings no choice leads to.
 - The compiler: data/locale_en.ts must stay one entry a line (on one line its source map took over a minute). New people and errands go in NPCS_MORE / QUESTS_MORE.
 
+## Two players (2026-12-22, two browsers through the room server, one in Chinese and one in English)
+- Another player is a pill in the room card; tapping opens 一起走 (邀他組隊, 答應組隊, 跟著他走, 保護他), 交易 (給東西, 賣東西給他, 給錢), 其他. One waiting for an answer is a red button.
+  Whoever asks first leads the team, and the other follows.
+- 交易: `offer` holds out goods at a price, `deal` takes them up; the deal names the goods and the price that were on the button, so a changed offer is refused.
+- A kill counts for the errands of every team-mate there, and gives them 60 % of its 經驗 (`TEAM_SHARE`); before, only the last blow counted.
+- A room speaks Chinese; one who plays in English hears it through the dictionary (`hear` in i18n.ts: whole lines, then the patterns they were filled from).
+
 ## Open (checked 2026-12-22; none of it blocks anything)
 - More opposed pairs where a story has two sides. 《運天月影》 only when the owner says so.
 - Not tried on a real phone by Claude: the buttons and menus of 2026-12-22, 親手試一試.

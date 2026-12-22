@@ -100,13 +100,18 @@ export function exitsFrom(g: Game, x: number, y: number, walkable: (t: string) =
   return (Object.keys(DIRS) as DirId[]).filter((d) => walkable(g.world.get(x + DIRS[d].dx, y + DIRS[d].dy)));
 }
 
-/** How strong `them` looks to `me`, in words (ES2 estimate). */
-export function estimate(me: Fighter, them: Fighter): string {
+/** How many times stronger `them` is than `me` (hands and feet, not life). */
+export function gapOf(me: Fighter, them: Fighter): number {
   const mine = power(effLevel(me.m, attackBasic(me)?.id ?? "unarmed"), me.m.exp, me.attrs.str)
     + power(effLevel(me.m, "dodge"), me.m.exp, me.attrs.dex);
   const theirs = power(effLevel(them.m, attackBasic(them)?.id ?? "unarmed"), them.m.exp, them.attrs.str)
     + power(effLevel(them.m, "dodge"), them.m.exp, them.attrs.dex);
-  const r = theirs / Math.max(1, mine);
+  return theirs / Math.max(1, mine);
+}
+
+/** How strong `them` looks to `me`, in words (ES2 estimate). */
+export function estimate(me: Fighter, them: Fighter): string {
+  const r = gapOf(me, them);
   const life = them.m.qi.max / Math.max(1, me.m.qi.max);
   const strength = r > 20 ? tr("深不可測，你在他面前就像個小孩") : r > 4 ? tr("武功遠勝於你") : r > 1.5 ? tr("比你高明") : r > 0.67 ? tr("和你差不多")
     : r > 0.25 ? tr("比你遜色") : tr("完全不是你的對手");

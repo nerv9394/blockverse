@@ -190,3 +190,7 @@ characters) are understood without any AI. No keys, no servers; the game never d
 - Someone an errand asks you to fight has a red 殺; the newcomer's 帶路 also leads to the nearest tree to dig, then offers 挖東・樹.
 - 南門 has three dogs, not one (`NpcDef.countsAs`: one of a pack counts for the errand). The newcomer's part takes about two minutes.
 - The newcomer's lines name buttons, not typed commands. An errand to a named place gives its 座標 in 任務.
+- After the newcomer's part (same day): a defeat's text stays until tapped and, under 1000 經驗, says what to do about it. A person's menu has 估量; 殺 on one
+  more than four times as strong (`gapOf`) tells you so first and strikes on the second tap. A menu open when you are set upon, or when you wake
+  elsewhere beaten, closes, so 逃走 is there. NPCs' lessons name buttons too. Checked and left alone: 歐陽春 takes anyone from 100 經驗, and one
+  or two jobs in town (收柴 120, 採藥 250, 清剿野狗 300) buy the first weapon (300).

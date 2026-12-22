@@ -1844,7 +1844,9 @@ export class Game {
     for (const pool of [m.jing, m.qi, m.shen]) { pool.eff = pool.max; pool.cur = Math.ceil(pool.max / 2); }
     const spot = this.world.places.respawnSpot() ?? this.world.findSpawn(isWalkable);
     p.x = spot.x; p.y = spot.y;
-    this.emit({ to: p.id, text: tr("你眼前一黑，什麼都不知道了……\n不知過了多久，你醒了過來，發覺自己躺在一堆稻草上。身上的錢全不見了，功力也好像退步了一點。") });
+    this.emit({ to: p.id, text: tr("你眼前一黑，什麼都不知道了……\n不知過了多久，你醒了過來，發覺自己躺在一堆稻草上。身上的錢全不見了，功力也好像退步了一點。")
+      // the first defeats teach something (newcomer playtest 2026-12-22)
+      + (m.exp < 1000 ? tr("\n（動手之前，先按對方→「估量」看看他有多強。氣快見底了就按「逃走」。錢存進錢莊就不會丟。先按「休養」把傷養好，再練幾級功夫去找他算帳。）") : ""), scene: true });
     this.emit({ at: [p.x, p.y], not: [p.id], text: tr("{0}迷迷糊糊地醒了過來。", p.name) });
   }
 

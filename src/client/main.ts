@@ -19,7 +19,7 @@ import { GuestSession, HostSession, LocalSession, type Session, type SessionEven
 import { hostRoom, joinRoom, joinServerRoom, newRoomCode, peerAvailable, roomServer } from "./net.js";
 import { actKey } from "../shared/rules/saga.js";
 import { performsOf } from "../shared/rules/body.js";
-import { estimate } from "../shared/rules/party.js";
+import { estimate, gapOf } from "../shared/rules/party.js";
 import { aiAvailability, aiReady, aiStart, aiStop, aiTranslate } from "./ai.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
 import { CURRENT_GEN, key } from "../shared/world.js";
@@ -120,7 +120,7 @@ function fightMode(): void {
   fightPanel = on;
   clearTimeout(fightEndTimer);
   if (on) { document.body.classList.add("fighting"); liveEl.querySelectorAll("p").forEach((x) => x.classList.remove("gone")); return; }
-  fightEndTimer = window.setTimeout(() => { document.body.classList.remove("fighting"); liveEl.replaceChildren(); }, FIGHT_LINGER);
+  fightEndTimer = window.setTimeout(() => { document.body.classList.remove("fighting"); for (const c of [...liveEl.children]) if (!c.classList.contains("tale")) c.remove(); }, FIGHT_LINGER);
 }
 function mirror(p: HTMLElement): void {
   const c = p.cloneNode(true) as HTMLElement;
@@ -128,6 +128,8 @@ function mirror(p: HTMLElement): void {
   c.classList.add("fresh");
   mirrors.set(p, c);
   liveEl.append(c);
+  // a story stays until tapped, in a fight too (how one was beaten: newcomer playtest 2026-12-22)
+  if (c.classList.contains("tale")) { c.classList.add("stay"); c.onclick = p.onclick ?? (() => { c.classList.add("gone"); window.setTimeout(() => c.remove(), 400); }); }
   fightMode();
   if (fightPanel || document.body.classList.contains("fighting")) {
     while (liveEl.childElementCount > FIGHT_LINES) liveEl.firstElementChild!.remove();
@@ -1153,6 +1155,7 @@ function act(a: Action): void {
 
 // ---------- session events (local, host and guest all arrive here) ----------
 
+let hitBefore = false, spotBefore = "";
 function onEvent(e: SessionEvent): void {
   switch (e.kind) {
     case "ready": guestReady(); break;
@@ -1163,7 +1166,12 @@ function onEvent(e: SessionEvent): void {
         updateStatus();
         if (mapSig() !== lastMapSig) drawMap(); // people and beasts move about between your own steps
         refreshHere();
-        if (onMain && stateKey() !== mainKey) showMain();
+        // set upon, or carried off beaten, with a menu open: it goes, so 逃走 is there and nobody left behind is still offered
+        // (newcomer playtest 2026-12-22)
+        const hit = fighting(), spot = `${me().x},${me().y}`;
+        if (!onMain && !wizard && ((hit && !hitBefore) || (hitBefore && !hit && spot !== spotBefore))) showMain();
+        else if (onMain && stateKey() !== mainKey) showMain();
+        hitBefore = hit; spotBefore = spot;
         if (game.time % 15 === 0) scheduleSave();
         return;
       }
@@ -1627,7 +1635,7 @@ function run(input: string, fromAi = false, again = false): void {
       const them = t ? game.fighter(t.s.id) : [...game.players.values()].find((o) => o.id !== ME && o.name === c.target && o.x === me().x && o.y === me().y);
       const f = them && "m" in them ? them : them ? game.fighter((them as { id: string }).id) : undefined;
       if (!f) { out(tr("這裡沒有這個人。"), "err"); break; }
-      out(estimate(game.fighter(ME)!, f), "sys");
+      out(estimate(game.fighter(ME)!, f), "good");
       break;
     }
     case "time": out(tr("現在是{0}。{1}{2}", formatClock(game.time), skyLine(game.time), weatherLine(game.world.seed, game.time)), "sys"); break;
@@ -2415,6 +2423,7 @@ function mastersNote(): void {
 function isPrey(n: NpcDef): boolean {
   return actives(me().martial!.quests).some((x) => { const g = C.quests.get(x.id)?.goal; return !!g && "kill" in g && (g.kill.npc === n.id || g.kill.npc === n.countsAs) && x.progress < g.kill.count; });
 }
+let dared = "";
 function npcChips(n: NpcDef, group?: string): void {
   const m = me().martial!;
   const keep = (line: string) => () => { run(line); npcChips(n, group); };
@@ -2440,7 +2449,12 @@ function npcChips(n: NpcDef, group?: string): void {
     }
   }
   if (n.bank) trade.push({ label: tr("全部存入"), onTap: keep("deposit all") }, { label: tr("全部取出"), onTap: keep("withdraw all") });
-  const blow = cmd(tr("殺"), `kill ${n.name}`, isPrey(n) ? "primary" : "fight");
+  // one far stronger is not fallen upon by a slip of the thumb: the first tap says how strong, the second strikes
+  const foe = game.npcsAt(me().x, me().y).find((x) => x.def.id === n.id), sizeOf = foe ? game.fighter(foe.s.id) : undefined;
+  const far = !!sizeOf && !m.fight && gapOf(game.fighter(ME)!, sizeOf) > 4;
+  const blow: Chip = !far || dared === n.id ? { ...cmd(far ? tr("殺・真的動手") : tr("殺"), `kill ${n.name}`, isPrey(n) ? "primary" : "fight") }
+    : { label: tr("殺"), cls: "fight", onTap: () => { dared = n.id; out(estimate(game.fighter(ME)!, sizeOf!) + tr("真的要動手的話，再按一次。"), "good"); npcChips(n, group); } };
+  dared = "";
   const fightChips: Chip[] = n.beast ? [blow] : [cmd(tr("比試"), `fight ${n.name}`), blow];
   const quests: Chip[] = [];
   const heldHere = actives(m.quests).filter((x) => C.quests.get(x.id)?.giver === n.id);
@@ -2485,7 +2499,7 @@ function npcChips(n: NpcDef, group?: string): void {
     ...sec(tr("問話"), part("ask")),
     ...sec(tr("學藝"), part("teach")),
     ...sec(tr("買賣"), part("trade")),
-    ...sec(tr("其他"), [cmd(tr("看"), `look ${n.name}`), ...fightChips]),
+    ...sec(tr("其他"), [cmd(tr("看"), `look ${n.name}`), { label: tr("估量"), onTap: keep(`estimate ${n.name}`) }, ...fightChips]),
     back,
   ]);
 }
@@ -2968,7 +2982,7 @@ function openWorld(seed: string, note?: string): void {
   else {
     wizard = null;
     showView(view);
-    out(tr("歡迎回來，{0}。", me().character!.name), "good");
+    out(tr("歡迎回來，{0}。", me().character!.name), "sys");
     showRoom();
     showMain();
   }
@@ -3282,7 +3296,7 @@ function guestReady(): void {
   drawMap();
   const p = game.players.get(ME)!;
   if (p.character) {
-    out(tr("歡迎回來，{0}。", p.character.name), "good");
+    out(tr("歡迎回來，{0}。", p.character.name), "sys");
     showRoom();
     showMain();
     return;

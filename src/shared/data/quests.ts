@@ -383,7 +383,7 @@ export const QUESTS: QuestDef[] = [
   },
   {
     id: "destiny-herbs", name: "學認藥", giver: "hudafu", destiny: ["yizhe"],
-    intro: "「你和醫藥有緣，我看得出來。城外草叢裡有草藥，你去找三份回來（search 搜索），我教你認藥。」",
+    intro: "「你和醫藥有緣，我看得出來。城外草叢裡有草藥，你去找三份回來（在野外按「動手」→「搜索」），我教你認藥。」",
     done: "「這是當歸，這是川芎……你記性真好。這顆解毒丹拿著，行走江湖用得著。」",
     goal: { bring: { item: "caoyao", count: 3 } },
     reward: { exp: 30, pot: 40, item: { id: "jiedu", count: 1 } },
@@ -1405,7 +1405,7 @@ export const QUESTS: QuestDef[] = [
   // ---------- 青石鎮 everyday errands (owner 2026-12-16: more work for newcomers, so nobody is stuck for money) ----------
   {
     id: "hu-caiyao", name: "採藥", giver: "hudafu", repeat: true,
-    intro: "胡大夫道：「藥舖裡的草藥又不夠了。城外山野裡搜一搜（search），常能找到草藥，採三份來，我照價收。」",
+    intro: "胡大夫道：「藥舖裡的草藥又不夠了。城外山野裡搜一搜（按「動手」→「搜索」），常能找到草藥，採三份來，我照價收。」",
     done: "胡大夫把草藥攤開聞了聞：「成色不錯。」數了錢給你。",
     goal: { bring: { item: "caoyao", count: 3 } },
     reward: { exp: 15, money: 250 },

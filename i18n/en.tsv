@@ -18,6 +18,7 @@
 \n看起來{0}。	\nLooks {0}.
 \n說書先生在{0}，按「帶路」自己走過去。	\nThe storyteller is {0}; tap "Lead the way" to walk there.
 \n身上沒有吃的，也沒有藥。站著不動，氣和精也會慢慢回復。	\nYou have no food and no medicine. Stand still and vigour and essence come back slowly.
+\n（動手之前，先按對方→「估量」看看他有多強。氣快見底了就按「逃走」。錢存進錢莊就不會丟。先按「休養」把傷養好，再練幾級功夫去找他算帳。）	\n(Before a fight, tap the other one, then Size up, to see how strong they are. When your Vitality runs low, tap Flee. Money in the bank is not lost. Tap Rest to mend, train a few levels, and then go back and settle the score.)
 \n（從此再也辦不成：{0}）	\n(It can never be done now: {0})
 \n（要先拜師：apprentice {0}）	\n(Become a disciple first: apprentice {0})
 \n（這個江湖還有 {0} 段奇遇，藏在人們的話裡。）	\n(This jianghu holds {0} more chance encounters, hidden in what people say.)
@@ -1026,8 +1027,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「今早剛打上來的魚，新鮮得很！」	"Fish caught just this morning, fresh as can be!"
 「他們在閻浮世界之中，古洞仙山之內。聽說西牛賀洲有座靈臺方寸山，山中有位神仙，你去尋訪尋訪。」	"They live in this mortal world, in ancient caves on immortal mountains. They say on the Western Continent there's a Mount Lingtai Fangcun, and an immortal lives on it. Go and seek him out."
 「他叫御貓，我們叫五鼠，貓捉老鼠？我偏要看看誰捉誰！」	"He's the Imperial Cat and we're the Five Rats; the cat catches the rat? I'll show them who catches whom!"
-「你和醫藥有緣，我看得出來。城外草叢裡有草藥，你去找三份回來（search 搜索），我教你認藥。」	"You have an affinity for medicine, I can tell. There are herbs in the grass outside town. Find me three (search), and I'll teach you to know them."
-「你在城外挖到的材料，小店都收，sell 就行。鐵礦挖光了別急，過兩天山裡又會露出新的礦脈。」	"Whatever you dig up outside town, I'll buy; just sell. Don't worry when the iron runs out; in a couple of days new veins show in the hills."
+「你和醫藥有緣，我看得出來。城外草叢裡有草藥，你去找三份回來（在野外按「動手」→「搜索」），我教你認藥。」	"You have an affinity for medicine, I can tell. There are herbs in the grass outside town. Find me three (in the wild, tap Do, then Search), and I'll teach you to know them."
+「你在城外挖到的材料，小店都收，按「賣」就行。鐵礦挖光了別急，過兩天山裡又會露出新的礦脈。」	"Whatever you dig up outside town, I'll buy; just tap Sell. Don't worry when the iron runs out; in a couple of days new veins show in the hills."
 「你想問些什麼？」	"What would you like to ask?"
 「你這雙手，是打鐵的料！我年紀大了，想找個傳人。給我帶五塊鐵來，我把壓箱底的手藝教給你。」	"Those hands of yours were made for smithing! I'm getting old and want someone to carry it on. Bring me five lumps of iron, and I'll teach you the tricks I've kept back."
 「你還不夠火候，再練一陣子再來找我。」	"You're not ready yet; train a while longer and come back."
@@ -1118,7 +1119,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「快活林如今是俺的！誰不服，來試試俺的拳頭。」	'Happy Grove is mine now! Anyone who disagrees can try my fists.'
 「快活林是我的酒店，被張團練請來的蔣門神強佔了去，還把我打成這樣。那蔣門神身長九尺，人稱門神。只有武二郎這樣的好漢，才打得過他。」	'Happy Grove was my tavern until Jiang the Door God, brought in by Commander Zhang, seized it and beat me like this. He's nine feet tall; only a hero like Wu Song could beat him.'
 「想在江湖立足，先打好根基。跟我學基本拳腳（按「學基本拳腳」），練到三級再來找我。」	"If you want to make your way in the jianghu, lay a solid foundation first. Learn Basic Fist from me (tap Learn Basic Fist) and come back when it reaches level three."
-「想學怎樣走路沒聲音、手腳快？我可以教你：learn 磨勒 潛蹤術、learn 磨勒 妙手。拿去做壞事就別來找我。」	"Want to learn to walk without a sound and work quick hands? I can teach you: learn Mole Stealth, learn Mole Deft Hands. Use it for wickedness and don't come back to me."
+「想學怎樣走路沒聲音、手腳快？我可以教你，按「學潛蹤術」、「學妙手」。拿去做壞事就別來找我。」	"Want to learn to walk without a sound and work quick hands? I can teach you: tap Learn Stealth or Learn Deft Hands. Use it for wickedness and don't come back to me."
 「想學我的劍？我不收蠢人。」	"Want to learn my sword? I don't take fools."
 「想學我的拳？手無縛雞之力就不用想了。」	"Want to learn my fist? Not with arms too weak to tie up a chicken."
 「想跟我學？先到江湖上走走，見過些世面再來找我。」	"Want to learn from me? First go out and see something of the jianghu, then come to me."
@@ -1136,7 +1137,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「我家三個大王，大大王青獅，二大王白象，三大王大鵬金翅雕，一翅九萬里。三大王最厲害，城裡的人都給他吃光了。」	'Our three kings: the blue lion, the white elephant, and the great golden-winged roc, ninety thousand li a wingbeat. The third is the worst; he ate everyone in the city.'
 「我家裡還有老母，不能丟下她去修行。」	"I've an old mother at home; I can't leave her to go off cultivating."
 「我師父什麼都會，就是不准我多喝酒！」	"My master can do anything, only he won't let me drink much!"
-「我年輕時做過木匠！基本工藝和木工我都可以教你：learn 楊老闆 木工。木板、木地板、木門，做多了自然熟手。」	"I was a carpenter when I was young! I can teach you basic crafts and carpentry: learn Boss Yang Carpentry. Planks, wooden floors, wooden doors; make enough of them and you'll get the knack."
+「我年輕時做過木匠！基本工藝和木工我都可以教你，按「學木工」就是。木板、木地板、木門，做多了自然熟手。」	"I was a carpenter when I was young! I can teach you basic crafts and carpentry: tap Learn Carpentry. Planks, wooden floors, wooden doors; make enough of them and you'll get the knack."
 「我收東西給的價比別家高（六成），你當了的東西我會擺出來賣，人人都能買。」	"I pay more than anyone else (sixty per cent), and what you pawn I put out for sale, and anyone can buy it."
 「我的鐵用完了。你到山上挖三塊鐵礦拿來，我送你一把鐵劍。」	"I'm out of iron. Dig three lumps of iron ore in the hills and bring them here, and I'll give you an iron sword."
 「我看你一身俠骨，將來必有作為。南門外的山賊又出來害人了，你敢不敢去教訓他？」	"I can see you have gallant bones; you'll make something of yourself. The bandit outside the south gate is out preying on folk again. Do you dare go and teach him a lesson?"
@@ -1146,12 +1147,12 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「我要些沙來做玻璃，河邊沙灘就有，幫我找十份回來吧。」	"I need some sand for glass. There's plenty on the river beach. Find me ten loads."
 「我說了這麼多年雙俠，卻從沒去過茉花村！你去一趟丁家莊大廳，回來說給我聽是什麼樣子。」	"All these years I've told tales of the Twin Heroes and never once been to Mohua Village! Go to the main hall of the Ding manor and come back to tell me what it's like."
 「我起初以為自己天下無敵，被王師父一棒就打翻了。他教了我半年，十八般武藝，樣樣精熟。後來他投延安府去了，不知如今怎樣。」	'I thought I was the best in the world until Master Wang laid me out with one blow. He taught me half a year, all eighteen weapons. Then he went to Yan'an; I wonder how he is.'
-「我這裡教基本功夫，不用拜師，有潛能就學得：learn 王教頭 基本拳腳。真正的上乘武功，就要找高人拜師了。」	"I teach the basics here; no need to become my disciple, so long as you have potential you can learn: learn Instructor Wang Basic Fist. For the truly high arts, you'll have to find a master and become their disciple."
+「我這裡教基本功夫，不用拜師，有潛能就學得，按「學基本拳腳」就是。真正的上乘武功，就要找高人拜師了。」	"I teach the basics here; no need to become my disciple, so long as you have potential you can learn: tap Learn Basic Fist. For the truly high arts, you'll have to find a master and become their disciple."
 「我這黑虎跟了我上千年。最近牠的鞍子破了，想找張好虎皮重做一副。」	"This black tiger has been with me over a thousand years. His saddle's worn through lately, and I want a good tiger skin to make a new one."
 「我那哥哥在陽穀縣賣炊餅，許久沒見了，這回正要去尋他。」	"My elder brother sells steamed cakes in Yanggu County. I haven't seen him in a long time, and I'm on my way to find him."
 「我那師弟申公豹，一心想拉我入截教。我不聽，他便處處與我作對。」	"My junior brother Shen Gongbao has always wanted to draw me into the Jie teaching. I wouldn't listen, so he works against me at every turn."
 「我？一個窮道士，賒了店家三天的酒錢。」	"Me? A poor Taoist who owes the inn three days' drinking."
-「手藝和武功一樣，先打好根基。基本工藝人人都能學，鍛造、石工我也肯教：learn 張鐵匠 鍛造。學了還要多做，做得越多越熟手。」	"Crafts are like martial arts: lay the foundation first. Anyone can learn basic crafts, and I'll teach forging and masonry too: learn Zhang the blacksmith Forging. Then you've got to keep making things; the more you make, the better you get."
+「手藝和武功一樣，先打好根基。基本工藝人人都能學，鍛造、石工我也肯教，按「學鍛造」、「學石工」就是。學了還要多做，做得越多越熟手。」	"Crafts are like martial arts: lay the foundation first. Anyone can learn basic crafts, and I'll teach forging and masonry too: tap Learn Forging or Learn Masonry. Then you've got to keep making things; the more you make, the better you get."
 「找到王教頭了？那就好。這兩個饅頭送你，肚子餓了就吃（按「背包」→「饅頭」→「吃」），吃飽了力氣恢復得快。」	"Found Instructor Wang? Good. Have these two steamed buns. Eat when you're hungry (tap Bag, Steamed Bun, Eat); a full belly brings your strength back faster."
 「把兩個甲馬拴在腿上，作起神行法來，一日能行五百里；拴四個，一日能行八百里。這法是公孫先生的師父羅真人那一路的道術，凡人學不來。」	"Tie two paper horses to your legs and work the travelling spell, and you can cover five hundred li a day; tie on four, and it's eight hundred. It's a Taoist art from the line of Master Gongsun's teacher, Perfected Luo; ordinary folk can't learn it."
 「挖地道要看泥色、聽水聲，急不來。」	"Digging tunnels means reading the colour of the earth and listening for water; you can't rush it."
@@ -1199,7 +1200,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「白玉堂少年英俊，心高氣傲，不服『御貓』這個名號，夜入開封府盜走三寶，留下字條要展昭親自到陷空島取回。」	"Bai Yutang, young, handsome and proud, wouldn't stand for the name 'Imperial Cat'; he slipped into Kaifeng by night, stole the three treasures and left a note telling Zhan Zhao to come to Hollow Island in person to fetch them."
 「盧員外是我的主人，從小把我養大。我這條命，是他的。」	"Squire Lu is my master; he raised me from a boy. My life is his."
 「盧員外被管家李固陷害，眼看要砍頭，一個瘦高個從樓上跳下來，一手一個把他救走了。後來聽說，那人叫石秀。」	'Squire Lu was framed by his steward Li Gu and about to be beheaded when a tall lean man leapt down from a building and carried him off. They say his name was Shi Xiu.'
-「盧家莊周圍的機關，一半是我佈的。想學就跟我說：learn 韓彰 機關。先學做捕獸夾，佈在野獸出沒的地方。聽說神仙佈的陣法能困住千軍萬馬，根子也是這門學問。」	"Half the mechanisms round the Lu manor I laid myself. If you want to learn, tell me: learn Han Zhang Mechanisms. First learn to make an animal trap and set it where beasts come and go. They say the formations immortals lay can trap ten thousand men, and they grow from the same root."
+「盧家莊周圍的機關，一半是我佈的。想學就按「學機關」。先學做捕獸夾，佈在野獸出沒的地方。聽說神仙佈的陣法能困住千軍萬馬，根子也是這門學問。」	"Half the mechanisms round the Lu manor I laid myself. If you want to learn, tap Learn Mechanisms. First learn to make an animal trap and set it where beasts come and go. They say the formations immortals lay can trap ten thousand men, and they grow from the same root."
 「相父在渭水邊釣魚的時候，先王親自拉車把他請回來的。」	'When my second father was fishing by the Wei, the late king pulled his carriage himself to bring him back.'
 「真的有個窟窿？哈哈，這段故事有得說了！」說書先生塞了一包銀兩給你。	"There really is a cave? Ha, now that's a tale worth telling!" The storyteller presses a pouch of silver on you.
 「窗邊那位展爺？他住了好幾天了，每天都坐在那裡擦他那把劍，出手又闊綽，是個好人。」	"Master Zhan by the window? He's been here several days, sits there every day polishing that sword of his. Free with his money, too; a good man."
@@ -1288,10 +1289,10 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「酒是好東西！可惜山溝裡打不到酒，要出山去買。」	"Wine's a fine thing! Pity you can't get any in this gully; you have to go out of the hills to buy it."
 「酒是好東西，能忘憂，也能看人。一個人喝醉了是什麼樣子，就是什麼樣的人。」	"Wine's a fine thing: it makes you forget your cares, and it shows you people. What a man's like drunk is what kind of man he is."
 「酒！好東西！島上管得嚴，五員外不准我們多喝。」	"Wine! Good stuff! They're strict on the island; the Fifth Master won't let us drink much."
-「醫是治人，藥是配方。藥理我也肯教：learn 胡大夫 藥理。草藥配得好，就做得出醒酒湯、金創藥、解毒丹。聽說修道的人還會煉丹，那是藥理練到極處的事。」	"Medicine treats people; pharmacy is the prescriptions. I'll teach pharmacy too: learn Dr Hu Pharmacy. Mix herbs well and you can make sobering soup, wound salve and antidote pills. They say those who cultivate the Way refine elixirs too; that's pharmacy taken to its limit."
-「醫者父母心。先學基本醫術：learn 胡大夫 醫術，heal 就能替人治傷；再學針灸（learn 胡大夫 針灸），就能用針把毒逼出來。」	"A physician has a parent's heart. First learn basic medicine: learn Dr Hu Medicine, and heal lets you treat wounds; then learn acupuncture (learn Dr Hu Acupuncture), and you can draw poison out with the needle."
+「醫是治人，藥是配方。藥理我也肯教，按「學藥理」。草藥配得好，就做得出醒酒湯、金創藥、解毒丹。聽說修道的人還會煉丹，那是藥理練到極處的事。」	"Medicine treats people; pharmacy is the prescriptions. I'll teach pharmacy too: tap Learn Pharmacy. Mix herbs well and you can make sobering soup, wound salve and antidote pills. They say those who cultivate the Way refine elixirs too; that's pharmacy taken to its limit."
+「醫者父母心。先學基本醫術（按「學醫術」），就能替人治傷；再學針灸（按「學針灸」），就能用針把毒逼出來。」	"A physician has a parent's heart. First learn basic medicine (tap Learn Medicine), and you can treat wounds; then learn acupuncture (tap Learn Acupuncture), and you can draw poison out with the needle."
 「金鰲島上有碧遊宮，是我們通天教主講道的地方。截教有教無類，人也好，獸也好，誰都能來。」	"On Golden Turtle Isle is the Green Wanderer Palace, where our Master of Heavenly Teaching preaches. The Jie teaching turns no one away; man or beast, anyone may come."
-「銀兩放在身上，萬一被人打劫或有什麼三長兩短就全沒了；存在小號就穩當得多。deposit 存，withdraw 取。」	"Carry your silver on you, and if you're robbed or anything happens it's all gone; keep it with us and it's much safer. deposit to put in, withdraw to take out."
+「銀兩放在身上，萬一被人打劫或有什麼三長兩短就全沒了；存在小號就穩當得多。來了按「全部存入」、「全部取出」就行。」	"Carry your silver on you, and if you're robbed or anything happens it's all gone; keep it with us and it's much safer. Tap Deposit all or Withdraw all when you come."
 「開封府包大人鐵面無私，有公孫先生出謀劃策，王朝、馬漢、張龍、趙虎四位校尉聽差，還有南俠展昭護衛。」	"Lord Bao of Kaifeng is iron-faced and impartial, with Master Gongsun to plan for him, the four guards Wang Chao, Ma Han, Zhang Long and Zhao Hu at his call, and the Southern Hero Zhan Zhao as his guard."
 「陛下拉著丞相的手說：『君才十倍曹丕，必能安國。若嗣子可輔，則輔之；如其不才，君可自為成都之主。』丞相跪在地上，哭得說不出話。」	'His Majesty took the chancellor's hand and said: "You have ten times Cao Pi's talent. If my son can be helped, help him; if he is worthless, take Chengdu for yourself." The chancellor knelt and wept and could not speak.'
 「陷空島就在北面蘆葦蕩的另一邊，與我們隔水相望。盧大哥為人忠厚，五弟白玉堂嘛……唉，性子太傲。」	"Hollow Island lies beyond the reed marsh to the north, facing us across the water. Big Brother Lu is a loyal, honest man; as for Fifth Brother Bai Yutang... ah, too proud."
@@ -2382,6 +2383,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 伯邑考|瑤琴|進貢	Bo Yikao|Zither|Tribute
 伯邑考撫琴	Bo Yikao Plays
 伯邑考進貢	Bo Yikao Brings Tribute
+估量	Size up
 估量 estimate <人>：看對方有多厲害	estimate <person>: see how dangerous someone is
 估量誰？例如 估山賊	Estimate whom? For example estimate bandit
 伸出手指數到七	count to seven on your fingers
@@ -7834,6 +7836,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 殺 kill <人或野獸>：拚命，打到一方昏倒或死亡；和野獸打一定是拚命	kill <person or beast>: a fight to the death, until one side faints or dies; a fight with a beast is always to the death
 殺{0}	Kill {0}
 殺{0}（{1}/{2}）	Kill {0} ({1}/{2})
+殺・真的動手	Kill · I mean it
 殺到後來，莊裡忽然火起，孫立在莊內舉起號旗，放下吊橋，裡應外合！梁山人馬一擁而入，祝家莊就此打破。	Late in the fighting, fire suddenly breaks out in the manor; Sun Li raises the signal flag inside and lowers the drawbridge, inside and outside working together! The Liangshan men pour in, and the Zhu Family Manor falls.
 殺誰？例如 殺野狗	Kill whom? For example kill wild dog
 殺豬	pig
@@ -9442,6 +9445,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 真武當太子的時候讀書的地方，院子裡一口缸，接著四十年的雨水。	Where Zhenwu studied when he was a prince. In the yard a vat has been catching rain for forty years.
 真武道：「我當年在此修道，也曾心灰意冷，想要下山。走到半路，見一個老婆婆磨鐵杵，才知道功到自然成。」	Zhenwu says: "When I cultivated here long ago, I too lost heart and wanted to go down the mountain. Halfway down I saw an old woman grinding an iron pestle, and learnt that with enough effort, anything comes to be."
 真武閉目不語，龜蛇在他腳下一動不動。	Zhenwu closes his eyes and says nothing; the turtle and snake under his feet don't stir.
+真的要動手的話，再按一次。	 Tap again if you really mean to fight.
 真經|取經|經	Scriptures
 眠	doze
 眼前	Here
@@ -10509,7 +10513,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 胡大夫替你把了一下脈，微微一笑：「心性溫和，是學醫的好材料。有空來幫我採藥吧（quest 胡大夫）。」	Dr Hu takes your pulse and smiles: "A gentle nature, good stuff for a healer. Come and help me gather herbs when you're free (quest Dr Hu)."
 胡大夫看了你一會兒：「你身上有股藥香，心又軟，學醫事半功倍。」	Dr Hu looks at you a while: "You carry a scent of herbs, and you have a soft heart. You'd learn medicine twice as fast."
 胡大夫道：「草藥嘛，城外山上自己去採，不花錢；懶得跑的，向我買也行，我櫃裡有。」	Dr Hu says: "Herbs? Go and gather them yourself in the hills outside town; it costs nothing. If you can't be bothered to go, you can buy from me; I keep some in the cabinet."
-胡大夫道：「藥舖裡的草藥又不夠了。城外山野裡搜一搜（search），常能找到草藥，採三份來，我照價收。」	Dr Hu says: "The pharmacy's short of herbs again. Search the hills and fields outside town (search) and you'll often find herbs. Gather three and I'll pay the going rate."
+胡大夫道：「藥舖裡的草藥又不夠了。城外山野裡搜一搜（按「動手」→「搜索」），常能找到草藥，採三份來，我照價收。」	Dr Hu says: "The pharmacy's short of herbs again. Search the hills and fields outside town (tap Do, then Search) and you'll often find herbs. Gather three and I'll pay the going rate."
 胡屠戶	Butcher Hu
 胡屠戶一見你，連忙把刀擱下，滿臉堆笑地迎上來：「老爺！我早說老爺是天上的文曲星，品貌又好，這城裡頭那張府、周府這些老爺，也沒有老爺這樣一個體面的相貌！」他割了兩斤上好的豬肉，硬塞到你手裡。	Butcher Hu sees you, hastily puts down his knife and hurries over all smiles: "Your honour! I always said your honour was the Star of Literature come down from heaven, and so handsome too; not one of the gentlemen in the Zhang or Zhou mansions in this city has a face as fine as yours!" He cuts two catties of the best pork and forces them into your hands.
 胡屠戶在案上剁肉，剁得砰砰響。	Butcher Hu chops meat on the block, bang, bang.

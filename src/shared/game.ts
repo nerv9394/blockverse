@@ -14,6 +14,8 @@ import { QUEST_WORDS } from "./data/quests.js";
 import type { ReactionDef, ReactionTrigger } from "./reactions.js";
 import { bareName } from "./socials.js";
 import { addGround, itemRules } from "./rules/items.js";
+import { dropped, forged, gearOf, gearRules, isWorn, plain, putOn, takeOff, wornIds } from "./rules/gear.js";
+import { ORE, ORE_CHANCE, ORE_EXP } from "./data/gear.js";
 import { talkRules } from "./rules/talk.js";
 import { rogueRules } from "./rules/rogue.js";
 import { societyRules } from "./rules/society.js";
@@ -89,7 +91,8 @@ export type Action =
   | { type: "wield"; player: string; item: string }
   | { type: "wear"; player: string; item: string }
   | { type: "unwield"; player: string }
-  | { type: "remove"; player: string }
+  | { type: "remove"; player: string; item?: string }
+  | { type: "temper"; player: string; item: string }
   | { type: "eat"; player: string; item: string }
   /** Ask someone for an errand; report back to them; give up the errand in hand. */
   | { type: "quest"; player: string; target: string }
@@ -348,7 +351,7 @@ export const isWalkable = (tile: string) => C.tiles.get(tile)?.walkable ?? false
 export const canStep = (p: { martial?: Martial }, tile: string) =>
   isWalkable(tile) || (!!C.tiles.get(tile)?.wade && (wades(p.martial) || !!swimSkill(p.martial)));
 /** Wearing something that parts the water (開水犀). */
-const wades = (m?: Martial) => !!m?.wear && !!C.items.get(m.wear)?.wading;
+const wades = (m?: Martial) => wornIds(m).some((id) => !!C.items.get(id)?.wading);
 /** The swimming art this character knows well enough to swim with, if any (and has the 氣 for a stroke). */
 const swimSkill = (m?: Martial) => m ? C.skills.find((s) => !!s.swim && artLevel(m, s.id) >= s.swim! && m.qi.cur > SWIM_QI)?.id : undefined;
 /** 氣 spent on each step through water when swimming. */
@@ -485,9 +488,9 @@ export class Game {
     if (p) {
       if (!p.character || !p.martial) return undefined;
       const w = p.martial.wield && p.inventory[p.martial.wield] ? C.items.get(p.martial.wield) : undefined;
-      const armor = p.martial.wear && p.inventory[p.martial.wear] ? C.items.get(p.martial.wear)?.armor ?? 0 : 0;
+      const gear = gearOf(p);
       return {
-        id, name: p.name, x: p.x, y: p.y, m: p.martial, attrs: p.character.attrs, armor, player: true,
+        id, name: p.name, x: p.x, y: p.y, m: p.martial, attrs: p.character.attrs, armor: gear.armor, gives: gear.gives, leaves: w?.leaves, player: true,
         weapon: w?.weapon ? { name: w.name, kind: w.weapon.kind, damage: w.weapon.damage } : undefined,
       };
     }
@@ -961,17 +964,17 @@ export class Game {
           this.room(p, tr("{0}拿出一把{1}握在手中。", p.name, item.name));
           return { ok: true, message: tr("你拿出{0}握在手中。", item.name) };
         }
-        if (!item.armor) return { ok: false, message: tr("{0}不能穿。", item.name) };
-        mm.wear = item.id;
+        if (item.armor === undefined) return { ok: false, message: tr("{0}不能穿。", item.name) };
+        putOn(mm, item);
         this.room(p, tr("{0}穿上{1}。", p.name, item.name));
         return { ok: true, message: tr("你穿上{0}。", item.name) };
       }
       case "unwield": case "remove": {
         const mm = m!;
-        const slot = a.type === "unwield" ? "wield" : "wear";
-        const id = mm[slot];
+        const on = wornIds(mm);
+        const id = a.type === "unwield" ? mm.wield : a.item ? on.find((x) => x === a.item) : on[0];
         if (!id) return { ok: false, message: a.type === "unwield" ? tr("你手上沒有拿著兵器。") : tr("你沒有穿著護甲。") };
-        delete mm[slot];
+        if (a.type === "unwield") delete mm.wield; else takeOff(mm, id);
         return { ok: true, message: tr("你{0}{1}。", a.type === "unwield" ? tr("收起") : tr("脫下"), C.items.get(id)?.name ?? id) };
       }
       case "eat": {
@@ -1030,6 +1033,7 @@ export class Game {
         }
         if (r.pot) { mm.pot = Math.min(potCap(mm), mm.pot + r.pot); got.push(tr("{0} 點潛能", r.pot)); }
         if (r.money) { mm.money += r.money; got.push(formatMoney(r.money)); }
+        for (const it of r.items ?? []) if (C.items.has(it.id)) { p.inventory[it.id] = (p.inventory[it.id] ?? 0) + it.count; got.push(tr("{0} × {1}", C.items.get(it.id)!.name, it.count)); }
         if (r.item && C.items.has(r.item.id)) { p.inventory[r.item.id] = (p.inventory[r.item.id] ?? 0) + r.item.count; got.push(tr("{0}件{1}", r.item.count, C.items.get(r.item.id)!.name)); }
         if (r.degree) {
           const d = C.degrees.get(r.degree);
@@ -1264,14 +1268,15 @@ export class Game {
         }
         if (m?.fight) return { ok: false, message: tr("正在打鬥，做不了東西。") };
         for (const [item, n] of Object.entries(r.inputs)) take(p, item, n);
-        p.inventory[r.output.item] = (p.inventory[r.output.item] ?? 0) + r.output.count;
+        const made = m && skill && r.output.count === 1 ? forged(r.output.item, artLevel(m, skill) - need, this.rand()) : r.output.item;
+        p.inventory[made] = (p.inventory[made] ?? 0) + r.output.count;
         // making things trains the craft, as practice trains 武功 (useArt: the trade cannot pass its basic)
         const notes = m && skill ? useArt(m, skill, 2 + Math.floor(need / 3), p.character) : [];
         if (m && need >= CRAFT_EXP_LEVEL) m.exp += 1;
-        return { ok: true, message: `+${r.output.count} ${C.items.get(r.output.item)?.name}${notes.length ? `\n${notes.join("\n")}` : ""}` };
+        return { ok: true, message: `+${r.output.count} ${C.items.get(made)?.name}${notes.length ? `\n${notes.join("\n")}` : ""}` };
       }
     }
-    return itemRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? throneRules(this, p, a) ?? sagaRules(this, p, a) ?? recallRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
+    return itemRules(this, p, a) ?? gearRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? throneRules(this, p, a) ?? sagaRules(this, p, a) ?? recallRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */
@@ -1504,8 +1509,8 @@ export class Game {
       if (c.weather && !c.weather.includes(weatherAt(this.world.seed, this.time)?.id ?? "")) return false;
       if (c.night !== undefined && clockAt(this.time).night !== c.night) return false;
       if (c.shichen && !c.shichen.includes(clockAt(this.time).shichen)) return false;
-      if (c.wear && m.wear !== c.wear) return false;
-      if (c.wield && m.wield !== c.wield) return false;
+      if (c.wear && !wornIds(m).some((x) => plain(x) === c.wear)) return false;
+      if (c.wield && plain(m.wield) !== c.wield) return false;
       if (c.carry && !p.inventory[c.carry]) return false;
       if (c.minSkill && (m.skills[c.minSkill.id]?.lv ?? 0) < c.minSkill.level) return false;
       if (c.noArmy && m.army?.men) return false;
@@ -1899,7 +1904,8 @@ export class Game {
     const fallen = !d.player ? this.npcs.get(d.id)?.ally : undefined;
     if (fallen) { const emp = this.players.get(fallen); if (emp?.martial?.ally?.npc === d.id) delete emp.martial.ally; delete this.npcs.get(d.id)!.ally; }
     if (!d.player) {
-      for (const dr of C.npcs.get(d.id)?.drops ?? []) if (this.rand() < dr.chance) addGround(this, d.x, d.y, dr.item, dr.count ?? 1);
+      for (const dr of C.npcs.get(d.id)?.drops ?? []) if (this.rand() < dr.chance) addGround(this, d.x, d.y, dropped(dr.item, this.rand()), dr.count ?? 1);
+      if (d.weapon && d.m.exp >= ORE_EXP && this.rand() < ORE_CHANCE) addGround(this, d.x, d.y, ORE, 1);
       const s = this.npcs.get(d.id)!;
       s.dead = C.npcs.get(d.id)?.respawn ?? RESPAWN_TICKS;
       delete s.m;
@@ -2090,5 +2096,5 @@ export function take(p: Player, item: string, n: number): void {
   delete p.inventory[item];
   // the last one is gone: it cannot stay in hand or on the body
   if (p.martial?.wield === item) delete p.martial.wield;
-  if (p.martial?.wear === item) delete p.martial.wear;
+  if (isWorn(p.martial, item)) takeOff(p.martial!, item);
 }

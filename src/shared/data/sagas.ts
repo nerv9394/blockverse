@@ -99,7 +99,7 @@ export const SAGAS: SagaDef[] = [
       { room: "yg_shizi", quests: ["sh-ximenqing", "sh-shiyi"], people: ["shizilou-jiubao", "wudalang"], title: "鬥殺西門慶",
         text: "武松在陽穀縣遇見哥哥武大郎。嫂嫂潘金蓮與西門慶私通，在王婆唆使下毒死了武大。武松出差回來，發現哥哥死得蹊蹺，告官不准，便請來四鄰作證，殺了潘金蓮，又到獅子樓上找到西門慶，把他從樓上摔下殺死，然後到官府自首，被刺配孟州。",
         act: { do: "從窗口往樓下看", words: ["窗"], text: "樓下是賣炊餅的擔子，一個矮小的人影正抬頭往上望，好像在等他弟弟。你眨了眨眼，街上只有一個空擔子。" } },
-      { room: "szp_inn", quests: ["szp-renshen"], people: ["sunerniang"], title: "十字坡",
+      { room: "szp_inn", quests: ["szp-renshen", "szp-xingzhe"], people: ["sunerniang"], title: "十字坡",
         text: "武松發配孟州，路過十字坡一家酒店。老闆娘母夜叉孫二娘專賣人肉包子，在酒裡下蒙汗藥麻翻過路客商。武松早看出破綻，假裝醉倒，等孫二娘來搬他時一把抱住。孫二娘的丈夫菜園子張青趕回來求情，三人不打不相識，結為好友。",
         act: { do: "掰開包子看一看", words: ["包子"], text: "餡裡有一根毛。老闆娘笑瞇瞇道：「客官，牛毛。」你們對看了很久，兩個人都沒有笑出聲來。" } },
       { room: "mz_kuaihuo", quests: ["sh-kuaihuolin", "sh-chanshui"], people: ["shien", "jiangmenshen"], title: "醉打蔣門神",

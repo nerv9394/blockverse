@@ -492,3 +492,15 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - More opposed pairs where a story has two sides. 《運天月影》 only when the owner says so.
 - Not tried on a real phone by Claude: the buttons and menus of 2026-12-22, 親手試一試.
 - Every siege is winnable with the men its own lord lends (`node tools/sieges.mjs`); 許攸 and 蘇護 now lend some too.
+
+## 裝備 (owner 2026-12-22: 「you can do all」)
+- data/gear.ts holds it all; rules/gear.ts works it. Four places on the body: 身 (`Martial.wear`, as before), 頭 腳 佩 (`Martial.worn`); `ItemDef.slot`.
+  What is worn at the belt (迷穀, 羽扇, 開水犀, 護心鏡…) no longer takes the armour's place.
+- `ItemDef.gives` (命中 / 閃避 / 招架 in percent, capped at 40 in all), `leaves` (a weapon's own mark, in place of its kind's), `set` → `C.sets`: 鐵甲軍 (smith's
+  work), 行者裝束 (孫二娘's errand 行者打扮, 《水滸傳》 第三十一回), 大力王披掛 (left by 牛魔王, 《西遊記》 第六十回), 干將莫邪 (`carry`: one in hand, one on you).
+- Grades: every weapon and every armour of 2 or more has three better-made records, `gangdao~1` 精良 … `~3` 絕品 (`withGrades`): plain ids, so trading, saving and
+  selling need nothing new. They come from the anvil (skill beyond the recipe), from the fallen (`dropped`) and from 淬煉 (`temper`): 鑌鐵 and a smith
+  (`NpcDef.forge`) or one's own 鍛造. A failure costs the ore only. 鑌鐵: a quarter of armed foes past 100000 經驗, or ten 鐵 at 鍛造 40.
+  A new weapon or armour needs its three graded names in i18n/en.tsv (Fine / Superior / Peerless).
+- Balance (same fighter against himself): plain 鐵甲 set 54–62 %, 行者裝束 61–81 %, the best there is 70–94 % (the high end only at 3000 經驗).
+- Found on the way: 翠蘭的繡衣 could not be put on (armour 0 read as none), so 高老莊降妖 could not be finished. Fixed and tested.

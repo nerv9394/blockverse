@@ -46,6 +46,7 @@ export const TEXT_PATHS: Record<string, string[]> = {
   realms: ["name"],
   sagas: ["name", "intro", "chapters.[].title", "chapters.[].text", "chapters.[].way", "chapters.[].act.do", "chapters.[].act.text", "chapters.[].act.words.[]"],
   roomtexts: ["names.[]", "descs.[]", "seen"],
+  sets: ["name"],
   shichen: ["name", "news", "sky"],
   skills: ["name", "moves.[].text", "dodge.[]", "parry.[]", "performs.[].name", "performs.[].text"],
   socials: ["alone", "to"],

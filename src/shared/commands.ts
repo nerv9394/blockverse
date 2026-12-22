@@ -70,7 +70,7 @@ export function findItem(word: string): string | null {
   if (C.items.get(w)) return w;
   const exact = C.items.find((i) => i.name === w);
   if (exact) return exact.id;
-  const some = C.items.filter((i) => i.name.includes(w) || (w.length > 1 && w.includes(i.name)));
+  const some = C.items.filter((i) => (!i.grade || w.includes(i.name)) && (i.name.includes(w) || (w.length > 1 && w.includes(i.name))));
   // "鐵劍" also contains "鐵": prefer the longest name inside the words, then a unique partial match
   if (some.length > 1) {
     const inside = some.filter((i) => w.includes(i.name)).sort((a, b) => b.name.length - a.name.length);
@@ -391,7 +391,11 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     case "unwield":
       return { kind: "action", action: { type: "unwield", player } };
     case "remove":
-      return { kind: "action", action: { type: "remove", player } };
+      return { kind: "action", action: { type: "remove", player, ...(findItem(rest) ? { item: findItem(rest)! } : {}) } };
+    case "temper": {
+      const item = findItem(rest);
+      return item ? { kind: "action", action: { type: "temper", player, item } } : { kind: "error", message: tr("淬煉什麼？例如：淬煉 鋼刀") };
+    }
     case "choose": {
       const [quest, n] = rest.split(/\s+/);
       return /^\d+$/.test(n ?? "") ? { kind: "action", action: { type: "choose", player, id: quest, n: Number(n) } } : { kind: "error", message: tr("按眼前的按鈕就行。") };

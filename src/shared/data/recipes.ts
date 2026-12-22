@@ -55,3 +55,12 @@ RECIPES.push(
   { id: "lingshi-he", inputs: { lingshi: 100 }, output: { item: "zhongpinlingshi", count: 1 } },
   { id: "lingshi-fen", inputs: { zhongpinlingshi: 1 }, output: { item: "lingshi", count: 100 } },
 );
+
+// 鐵甲 and the ore for 淬煉 (data/gear.ts)
+RECIPES.push(
+  { id: "tiekui", inputs: { iron: 4, goupi: 1 }, output: { item: "tiekui", count: 1 }, skill: "smithing", level: 20 },
+  { id: "tiejia", inputs: { iron: 10, goupi: 2 }, output: { item: "tiejia", count: 1 }, skill: "smithing", level: 35 },
+  { id: "tiexue", inputs: { iron: 4, goupi: 2 }, output: { item: "tiexue", count: 1 }, skill: "smithing", level: 25 },
+  { id: "pixue", inputs: { goupi: 3 }, output: { item: "pixue", count: 1 }, skill: "pige", level: 8 },
+  { id: "bintie", inputs: { iron: 10 }, output: { item: "bintie", count: 1 }, skill: "smithing", level: 40 },
+);

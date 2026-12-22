@@ -51,7 +51,7 @@ export const ITEMS: ItemDef[] = [
   { id: "hualie",  name: "猾褢硬鬣", places: null, price: 260 },
   { id: "pijia",   name: "皮甲",   places: null, price: 600, armor: 5 },
   // stories
-  { id: "yutianyu", name: "于闐玉", places: null, price: 800, armor: 1 },
+  { id: "yutianyu", name: "于闐玉", places: null, price: 800, armor: 1, slot: "charm" },
   { id: "yaopai",   name: "腰牌",   places: null, price: 10 },
   // 修士 (劍仙篇): pills for 突破, made with 煉丹
   { id: "zhujidan", name: "築基丹", places: null, price: 5000 },
@@ -64,7 +64,7 @@ export const ITEMS: ItemDef[] = [
   // 陣法 and 煉器 (修士 only)
   { id: "zhenqi", name: "陣旗", places: "zhen", price: 400 },
   { id: "qingfeng", name: "青鋒飛劍", places: null, price: 4000, weapon: { kind: "sword", damage: 50 } },
-  { id: "huxinjing", name: "護心鏡", places: null, price: 2500, armor: 8 },
+  { id: "huxinjing", name: "護心鏡", places: null, price: 2500, armor: 8, slot: "charm" },
   { id: "dundifu",    name: "遁地符", places: null, price: 400, charm: { neili: 60, recall: true } },
   { id: "huichunfu",  name: "回春符", places: null, price: 200, charm: { neili: 30, heal: 120 } },
   { id: "ningyuandan", name: "凝元丹", places: null, price: 20000 },
@@ -75,19 +75,19 @@ export const ITEMS: ItemDef[] = [
   { id: "lianhua", name: "蓮花", places: null, price: 0 },
   // rewards of the gen 47-50 errands: 五莊觀's fruit (one smell, three hundred and sixty years) and 黃忠's blade
   { id: "renshenguo", name: "人參果", places: null, price: 0, food: { heal: 400, qi: 400, jing: 200, meal: "lingqi" } },
-  { id: "huangzhongdao", name: "黃忠的大刀", places: null, price: 0, weapon: { kind: "blade", damage: 42 } },
+  { id: "huangzhongdao", name: "黃忠的大刀", places: null, price: 0, weapon: { kind: "blade", damage: 42 }, gives: { attack: 5 } },
   // world generation 51: 登州, 徐寧, 芒碭山, 臨安
   { id: "gangcha", name: "鋼叉", places: null, price: 0, weapon: { kind: "spear", damage: 30 } },
-  { id: "yanlingjia", name: "雁翎鎖子甲", places: null, price: 0, armor: 10 },
+  { id: "yanlingjia", name: "雁翎鎖子甲", places: null, price: 0, armor: 10, gives: { dodge: 5 } },
   { id: "maojiayin", name: "毛家的銀包", places: null, price: 0 },
   { id: "liuxingchui", name: "混世流星銅鎚", places: null, price: 0, charm: { neili: 100, dmg: 140, stun: 1, keep: true } },
   { id: "shentuiwan", name: "伸腿瞪眼丸", places: null, price: 0, food: { heal: 300, qi: 300, cure: "poison" } },
   { id: "nianyuguanyin", name: "碾玉觀音", places: null, price: 20_000 },
   { id: "tanghua", name: "唐寅的美人圖", places: null, price: 15_000 },
-  { id: "guxiu", name: "沈瓊枝的顧繡汗巾", places: null, price: 0, armor: 3 },
-  { id: "yuchangjian", name: "魚腸劍", places: null, price: 0, weapon: { kind: "sword", damage: 40 } },
+  { id: "guxiu", name: "沈瓊枝的顧繡汗巾", places: null, price: 0, armor: 3, slot: "charm" },
+  { id: "yuchangjian", name: "魚腸劍", places: null, price: 0, weapon: { kind: "sword", damage: 40 }, gives: { attack: 6 }, leaves: { id: "bleed", chance: 0.15, ticks: 8 } },
   // the great books' episodes (owner 2026-12-22)
-  { id: "tengjia", name: "藤甲", places: null, price: 0, armor: 11 },
+  { id: "tengjia", name: "藤甲", places: null, price: 0, armor: 11, gives: { parry: 5 } },
   { id: "jiugulou", name: "溫熱的骷髏", places: null, price: 0, charm: { neili: 60, ward: 12, keep: true } },
   { id: "huojianqiang", name: "火尖槍", places: null, price: 0, weapon: { kind: "spear", damage: 46 } },
   { id: "muniu", name: "木牛", places: null, price: 0 },
@@ -97,7 +97,7 @@ export const ITEMS: ItemDef[] = [
   { id: "yanbao", name: "鹽包", places: null, price: 0 },
   { id: "zhuanghe", name: "舊妝盒", places: null, price: 0 },
   { id: "hanjieyao", name: "韓彰的解藥", places: null, price: 0 },
-  { id: "fangzhanlu", name: "仿湛盧劍", places: null, price: 0, weapon: { kind: "sword", damage: 42 } },
+  { id: "fangzhanlu", name: "仿湛盧劍", places: null, price: 0, weapon: { kind: "sword", damage: 42 }, gives: { attack: 4 } },
   // 《封神演義》, played (owner 2026-12-22)
   { id: "longjin", name: "龍筋", places: null, price: 0, charm: { neili: 60, stun: 3, keep: true } },
   { id: "longxupa", name: "八卦龍鬚帕", places: null, price: 0, charm: { neili: 90, stun: 4, keep: true } },
@@ -122,13 +122,13 @@ export const ITEMS: ItemDef[] = [
   { id: "toupingxiang", name: "透瓶香", places: null, price: 30, food: { qi: 30, condition: { id: "drunk", ticks: 30 }, meal: "courage" } },
   { id: "hupi",     name: "虎皮",   places: null, price: 800, armor: 6 },
   // 《柳毅傳》: 洞庭君's gift; worn, the water parts before you
-  { id: "kaishuixi", name: "開水犀", places: null, price: 3000, armor: 2, wading: true },
+  { id: "kaishuixi", name: "開水犀", places: null, price: 3000, armor: 2, slot: "charm", wading: true },
   { id: "zhangbu",  name: "黑賬簿", places: null, price: 0 },
   // 《山海經·南山經》 招搖之山: 祝餘 (eat it and you are not hungry) and 迷穀 (wear it and you never lose your way)
   { id: "hurou",    name: "九尾狐肉", places: null, price: 120, food: { qi: 30, cure: "poison" } },
   { id: "boyipi",   name: "猼訑皮", places: null, price: 400, armor: 4 },
   { id: "zhuyu",    name: "祝餘",   places: null, price: 80, food: { qi: 50, jing: 20 } },
-  { id: "migu",     name: "迷穀",   places: null, price: 200, armor: 1, steady: true },
+  { id: "migu",     name: "迷穀",   places: null, price: 200, armor: 1, slot: "charm", steady: true },
   // 應天府 (world generation 17; 《儒林外史》)
   { id: "laomuji",  name: "老母雞", places: null, price: 200 },
   { id: "fupiao",   name: "浮票",   places: null, price: 0 },
@@ -141,7 +141,7 @@ export const ITEMS: ItemDef[] = [
   // 東京校場 / 西城 (world generation 19)
   { id: "gong", name: "長弓", places: null, price: 300 },
   { id: "qin", name: "瑤琴", places: null, price: 0 },
-  { id: "yushan", name: "羽扇", places: null, price: 800, armor: 2, steady: true },
+  { id: "yushan", name: "羽扇", places: null, price: 800, armor: 2, slot: "charm", steady: true },
   // 赤壁 (world generation 20)
   { id: "duduji", name: "都督佩劍", places: null, price: 3000, weapon: { kind: "sword", damage: 35 } },
   // 高老莊 / 火焰山 (world generation 21; 《西遊記》)
@@ -166,7 +166,7 @@ export const ITEMS: ItemDef[] = [
   // 襄陽王府 (world generation 25)
   { id: "mengshu", name: "盟書", places: null, price: 0 },
   // 誅仙陣 (world generation 26)
-  { id: "zhuxianjian", name: "誅仙劍", places: null, price: 0, weapon: { kind: "sword", damage: 60 } },
+  { id: "zhuxianjian", name: "誅仙劍", places: null, price: 0, weapon: { kind: "sword", damage: 60 }, gives: { attack: 8 } },
   { id: "fantianyin", name: "番天印", places: null, price: 0, charm: { neili: 110, dmg: 150, stun: 2, keep: true } },
   // 長葉林 (world generation 27; 《說唐》)
   { id: "xuanhuafu", name: "宣花斧", places: null, price: 1500, weapon: { kind: "blade", damage: 32 } },
@@ -182,8 +182,8 @@ export const ITEMS: ItemDef[] = [
   { id: "qingxiangjinchi", name: "青項金翅", places: null, price: 0, cricket: 75 },
   { id: "xiaocuzhi", name: "小促織", places: null, price: 0, cricket: 95 },
   // 《搜神記》 (world generation 31)
-  { id: "ganjiangjian", name: "干將劍", places: null, price: 0, weapon: { kind: "sword", damage: 45 } },
-  { id: "mojianjian", name: "莫邪劍", places: null, price: 0, weapon: { kind: "sword", damage: 42 } },
+  { id: "ganjiangjian", name: "干將劍", places: null, price: 0, weapon: { kind: "sword", damage: 45 }, gives: { attack: 4 }, set: "ganjiang" },
+  { id: "mojianjian", name: "莫邪劍", places: null, price: 0, weapon: { kind: "sword", damage: 42 }, gives: { dodge: 4 }, set: "ganjiang" },
   { id: "michao", name: "蜜麨", places: null, price: 20, food: { qi: 15 } },
   // 鏢局 (押鏢, an everyday job)
   { id: "biaohuo", name: "鏢貨", places: null, price: 0 },
@@ -204,7 +204,7 @@ export const ITEMS: ItemDef[] = [
   // 臨安 (world generation 36)
   { id: "youdan", name: "油擔", places: null, price: 0 },
   { id: "shiliang", name: "十兩銀包", places: null, price: 0 },
-  { id: "hanjin", name: "汗巾", places: null, price: 60, armor: 1 },
+  { id: "hanjin", name: "汗巾", places: null, price: 60, armor: 1, slot: "charm" },
   // 洞庭紅 / 鳳臺 (world generation 37)
   { id: "dongtinghong", name: "洞庭紅", places: null, price: 30, food: { qi: 15, jing: 5 } },
   { id: "tuolongke", name: "鼉龍殼", places: null, price: 0 },

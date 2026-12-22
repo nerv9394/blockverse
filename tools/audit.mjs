@@ -15,4 +15,4 @@ for(const [g,l] of Object.entries(by)){const n=C.npcs.get(g);const m={};for(cons
 const names={};for(const q of qs)(names[q.name]??=[]).push(q.id);for(const [k,v] of Object.entries(names))if(v.length>1)console.log('same name',k,v.join(','));
 const nn={};for(const q of C.npcs.list())(nn[q.name]??=[]).push(q.id+'@'+(q.home?.room||''));for(const [k,v] of Object.entries(nn))if(v.length>1)console.log('same npc name',k,v.join(','));
 const usedI=new Set();const blob=JSON.stringify([C.npcs.list(),qs,C.reactions.list(),C.recipes.list(),C.places.list(),C.roomtexts?.list?.(),C.tiles.list()]);
-console.log('items nobody gives',C.items.list().filter(i=>!blob.includes('"'+i.id+'"')&&!i.catch).map(i=>i.id+':'+i.name).join(' '));
+console.log('items nobody gives',C.items.list().filter(i=>!blob.includes('"'+i.id+'"')&&!i.catch&&!i.base).map(i=>i.id+':'+i.name).join(' '));

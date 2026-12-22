@@ -1,4 +1,5 @@
 // The body (ES2 perform, conditions, fill / drink): 絕招, poison and drink, flasks.
+import { wornIds } from "./gear.js";
 import { PERFORM_SHEN, stunFor } from "../martial.js";
 import { C } from "../content.js";
 import type { Action, Game, Player, Result } from "../game.js";
@@ -87,7 +88,7 @@ export function hurtPools(m: Martial): Set<string> {
 
 /** A drunk walker may stagger off another way. */
 export function stagger(g: Game, m: Martial, dir: DirId): DirId {
-  if (m.wear && C.items.get(m.wear)?.steady) return dir;
+  if (wornIds(m).some((id) => C.items.get(id)?.steady)) return dir;
   for (const id of Object.keys(m.conditions ?? {})) {
     const s = C.conditions.get(id)?.stagger ?? 0;
     if (s && g.rand() < s) return (["n", "s", "e", "w"] as DirId[])[Math.floor(g.rand() * 4)];

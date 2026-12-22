@@ -3,6 +3,9 @@
 import { boxName, boxNote } from "../shared/rules/society.js";
 import { FEEDBACK_REPLIES } from "../shared/data/feedback.js";
 import { ATTRS, TRAIT_MAX, traitNames, checkDesc, checkName, describeCharacter, rollAttributes, type GenderId } from "../shared/character.js";
+import { gearOf, isWorn, slotOf, smithHere, temperOf } from "../shared/rules/gear.js";
+import { ORE } from "../shared/data/gear.js";
+import type { Gives, ItemDef } from "../shared/content.js";
 import { helpTopic, parse, parseNumber, teachWord, verbOf, type Guess } from "../shared/commands.js";
 import { HELP_TOPICS } from "../shared/data/help.js";
 import { C } from "../shared/content.js";
@@ -658,7 +661,7 @@ function look(target: string): boolean {
 function inventory(): void {
   const m = me().martial!;
   const inv = Object.entries(me().inventory).filter(([, n]) => n > 0);
-  const mark = (id: string) => (m.wield === id ? tr("（拿著）") : m.wear === id ? tr("（穿著）") : "");
+  const mark = (id: string) => (m.wield === id ? tr("（拿著）") : isWorn(m, id) ? tr("（穿著）") : "");
   const inside = (id: string) => {
     const b = Object.entries(me().bags?.[id] ?? {});
     return b.length ? tr("（裡面：{0}）", b.map(([x, k]) => `${C.items.get(x)?.name ?? x} × ${k}`).join("、")) : "";
@@ -682,13 +685,25 @@ function questView(): void {
     + (here > stories.length ? tr("\n（這個江湖還有 {0} 段奇遇，藏在人們的話裡。）", here - stories.length) : ""), "box");
 }
 
+/** What a thing adds: 「攻擊 +5%、閃避 +3%」. */
+function givesText(g: Gives): string {
+  return [g.attack && tr("命中 +{0}%", g.attack), g.dodge && tr("閃避 +{0}%", g.dodge), g.parry && tr("招架 +{0}%", g.parry)].filter(Boolean).join(tr("、"));
+}
+const slotName = (it: ItemDef) => ({ body: tr("身"), head: tr("頭"), feet: tr("腳"), charm: tr("佩") })[slotOf(it)];
 function identify(id: string): void {
   const it = C.items.get(id);
   if (!it) return;
   if (!me().inventory[id] && !Object.keys(game.ground.get(`${me().x},${me().y}`) ?? {}).includes(id)) { out(tr("你身邊沒有這樣東西。"), "err"); return; }
   const lines = [`【${it.name}】`];
   if (it.weapon) lines.push(tr("  兵器：配合{0}使用，傷害 +{1}", C.skills.find((s) => !s.basic && s.weapon === it.weapon!.kind)?.name ?? it.weapon.kind, it.weapon.damage));
-  if (it.armor) lines.push(tr("  護甲：受傷減 {0}", it.armor));
+  if (it.armor !== undefined) lines.push(tr("  護甲（{0}）：受傷減 {1}", slotName(it), it.armor));
+  if (it.gives) lines.push(`  ${givesText(it.gives)}`);
+  if (it.leaves) lines.push(tr("  打中了，有時會讓對手{0}", C.conditions.get(it.leaves.id)?.name));
+  const set = C.sets.get(it.set ?? "");
+  if (set) lines.push(tr("  套裝「{0}」：{1}", set.name, C.items.filter((x) => x.set === set.id && !x.base).map((x) => x.name).join("、")),
+    ...set.steps.map((x) => tr("    {0} 件：{1}", x.n, givesText(x.gives))));
+  const next = temperOf(id);
+  if (next) lines.push(tr("  可以淬煉成{0}：{1} {2} 塊，{3}，成功 {4}%", next.to.name, C.items.get(ORE)?.name, next.ore, formatMoney(next.money), Math.round(next.chance * 100)));
   const f = it.food;
   if (f) {
     const parts = [f.qi && tr("氣 +{0}", f.qi), f.jing && tr("精 +{0}", f.jing), f.heal && tr("醫傷 {0}", f.heal), f.cure && tr("解{0}", C.conditions.get(f.cure)?.name ?? f.cure),
@@ -2302,9 +2317,9 @@ function martialChips(): void {
   const m = me().martial!;
   const keep = (line: string) => () => { run(line); martialChips(); };
   const set: Chip[] = [], act: Chip[] = [];
-  const gear = Object.keys(me().inventory).filter((id) => me().inventory[id] > 0 && (C.items.get(id)?.weapon || C.items.get(id)?.armor));
+  const gear = Object.keys(me().inventory).filter((id) => me().inventory[id] > 0 && (C.items.get(id)?.weapon || C.items.get(id)?.armor !== undefined));
   if (Object.entries(m.skills).some(([id, s]) => s.lv > 0 && C.skills.get(id)?.basic && !C.skills.get(id)?.art)) set.push({ label: tr("激發…"), onTap: enableChips });
-  if (gear.length || m.wield || m.wear) set.push({ label: tr("裝備…"), onTap: gearChips });
+  if (gear.length || m.wield) set.push({ label: tr("裝備…"), onTap: gearChips });
   if (effLevel(m, "force") >= 1) set.push({ label: tr("加力 {0}…", m.jiali), onTap: jialiChips });
   set.push({ label: tr("逃命線 {0}%…", m.wimpy ?? 0), onTap: wimpyChips });
   const pfs = performsOf(m).filter((pf) => (m.skills[pf.skill]?.lv ?? 0) >= pf.p.minLevel);
@@ -2318,14 +2333,27 @@ function martialChips(): void {
 function gearChips(): void {
   const p = me();
   const m = p.martial!;
-  const chips: Chip[] = [];
+  const on: Chip[] = [], off: Chip[] = [], better: Chip[] = [];
+  const keep = (line: string) => () => { run(line); menuTitle = tr("裝備"); gearChips(); };
   for (const id of Object.keys(p.inventory).filter((x) => p.inventory[x] > 0)) {
     const it = C.items.get(id);
-    if (it?.weapon) chips.push(m.wield === id ? { label: tr("✓ 收起{0}", it.name), onTap: () => { run("unwield"); gearChips(); } } : { label: tr("拿起{0}", it.name), cls: "primary", onTap: () => { run(`wield ${it.name}`); gearChips(); } });
-    if (it?.armor) chips.push(m.wear === id ? { label: tr("✓ 脫下{0}", it.name), onTap: () => { run("remove"); gearChips(); } } : { label: tr("穿上{0}", it.name), cls: "primary", onTap: () => { run(`wear ${it.name}`); gearChips(); } });
+    if (!it || (!it.weapon && it.armor === undefined)) continue;
+    if (it.weapon) (m.wield === id ? on : off).push(m.wield === id ? { label: `✓ ${it.name}`, onTap: keep("unwield") } : { label: it.name, cls: "primary", onTap: keep(`wield ${it.name}`) });
+    if (it.armor !== undefined) (isWorn(m, id) ? on : off).push(isWorn(m, id) ? { label: tr("✓ {0}（{1}）", it.name, slotName(it)), onTap: keep(`remove ${it.name}`) } : { label: tr("{0}（{1}）", it.name, slotName(it)), cls: "primary", onTap: keep(`wear ${it.name}`) });
+    const t = temperChip(id, () => { menuTitle = tr("裝備"); gearChips(); });
+    if (t) better.push({ ...t, label: tr("{0}（{1} 塊，{2}%）", temperOf(id)!.to.name, temperOf(id)!.ore, Math.round(temperOf(id)!.chance * 100)) });
   }
-  if (!chips.length) out(tr("你身上沒有兵器或護甲。沒錢買的話，鐵匠鋪的張鐵匠常常缺人跑腿，說不定肯拿兵器當工錢。"), "sys");
-  setChips([...chips, subBack(martialChips)]);
+  if (!on.length && !off.length) out(tr("你身上沒有兵器或護甲。沒錢買的話，鐵匠鋪的張鐵匠常常缺人跑腿，說不定肯拿兵器當工錢。"), "sys");
+  const g = gearOf(p);
+  popNote = [tr("護甲 {0}", g.armor), givesText(g.gives), ...g.sets.map((x) => tr("套裝「{0}」{1} 件", x.set.name, x.n))].filter(Boolean).join("　");
+  setChips([...sec(tr("用著（按一下收起）"), on), ...sec(tr("帶著（按一下用上）"), off), ...sec(tr("淬煉（{0}塊鑌鐵）", p.inventory[ORE] ?? 0), better), subBack(martialChips)]);
+}
+/** 淬煉 a thing one grade higher: offered beside a smith, or to someone who can do it alone. */
+function temperChip(id: string, then: () => void): Chip | undefined {
+  const p = me(), w = temperOf(id), it = C.items.get(id)!;
+  if (!w || (!smithHere(game, p) && !(p.inventory[ORE] >= w.ore && artLevel(p.martial!, "smithing") >= w.level))) return undefined;
+  const have = p.inventory[ORE] ?? 0;
+  return { label: tr("淬煉（{0} 塊，{1}%）", w.ore, Math.round(w.chance * 100)), cls: have >= w.ore ? "primary" : "back", onTap: () => { run(`temper ${it.name}`); then(); } };
 }
 function subBack(to: () => void): Chip { return { label: tr("返回"), cls: "back", onTap: to }; }
 function practiceChips(): void {
@@ -2399,8 +2427,8 @@ function bagChips(): void {
   const kinds: Record<string, Chip[]> = { gear: [], food: [], stuff: [], other: [] };
   for (const [id, n] of items) {
     const it = C.items.get(id);
-    const mark = m.wield === id ? tr("（拿著）") : m.wear === id ? tr("（穿著）") : "";
-    const kind = it?.weapon || it?.armor ? "gear" : it?.food || it?.liquid || it?.charm ? "food" : it?.places ? "stuff" : "other";
+    const mark = m.wield === id ? tr("（拿著）") : isWorn(m, id) ? tr("（穿著）") : "";
+    const kind = it?.weapon || it?.armor !== undefined ? "gear" : it?.food || it?.liquid || it?.charm ? "food" : it?.places ? "stuff" : "other";
     kinds[kind].push({ label: `${it?.name ?? id}${n > 1 ? `×${n}` : ""}${mark}`, ...(mark ? { cls: "on" } : {}), onTap: () => itemChips(id) });
   }
   setChips([...sec(tr("兵器護甲"), kinds.gear), ...sec(tr("吃喝藥符"), kinds.food), ...sec(tr("材料"), kinds.stuff), ...sec(tr("雜物"), kinds.other), back]);
@@ -2422,7 +2450,9 @@ function itemChips(id: string): void {
     chips.push({ label: tr("裝水／裝酒"), onTap: keep(`fill ${name}`) });
   }
   if (it.weapon) chips.push(m.wield === id ? { label: tr("收起"), onTap: keep("unwield") } : { label: tr("拿在手上"), cls: "primary", onTap: keep(`wield ${name}`) });
-  if (it.armor) chips.push(m.wear === id ? { label: tr("脫下"), onTap: keep("remove") } : { label: tr("穿上"), cls: "primary", onTap: keep(`wear ${name}`) });
+  if (it.armor !== undefined) chips.push(isWorn(m, id) ? { label: tr("脫下"), onTap: keep(`remove ${name}`) } : { label: tr("穿上"), cls: "primary", onTap: keep(`wear ${name}`) });
+  const temper = it.weapon || it.armor !== undefined ? temperChip(id, () => itemChips(id)) : undefined;
+  if (temper) chips.push(temper);
   if (it.book) chips.push({ label: tr("讀×5"), cls: "primary", onTap: keep(`study ${name} 5`) });
   if (it.places) chips.push({ label: tr("放在地上…"), onTap: () => setChips([...dirChips("place", `${name} `), subBack(() => itemChips(id))]) });
   if (it.container) {
@@ -2479,7 +2509,7 @@ function playerChips(id: string): void {
 function goodsChips(id: string, sell: boolean): void {
   const p = me(), n = game.players.get(id)?.character?.name;
   if (!n) { showMain(); return; }
-  const items = Object.keys(p.inventory).filter((x) => p.inventory[x] > 0 && !p.keep?.includes(x) && p.martial?.wield !== x && p.martial?.wear !== x);
+  const items = Object.keys(p.inventory).filter((x) => p.inventory[x] > 0 && !p.keep?.includes(x) && p.martial?.wield !== x && !isWorn(p.martial, x));
   popNote = items.length ? (sell ? tr("賣什麼給{0}？", n) : tr("給{0}什麼？", n)) : tr("你沒有可以拿出來的東西。");
   setChips([...items.map((x) => { const name = C.items.get(x)?.name ?? x, have = p.inventory[x];
     return { label: `${name}×${have}`, onTap: () => {

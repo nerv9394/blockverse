@@ -17,6 +17,9 @@ export interface Fighter {
   attrs: Attributes;
   weapon?: { name: string; kind: string; damage: number };
   armor: number;
+  /** What the gear adds, in percent, and what the weapon itself leaves (rules/gear.ts). */
+  gives?: { attack: number; dodge: number; parry: number };
+  leaves?: { id: string; chance: number; ticks: number };
   /** Own attack texts used when barehanded (beasts). */
   moves?: Move[];
   /** Own dodge / block texts (beasts). */
@@ -97,7 +100,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
   let text = move.text.replace(/\$l/g, limb).replace(/\$w/g, a.weapon?.name ?? tr("雙手"));
 
   const meal = a.m.meal ? C.meals.get(a.m.meal.id) : undefined; // 飽食加成 (酒膽, 酒足飯飽…)
-  const ap = power(attLv, a.m.exp, a.attrs.str) * (100 + (move.hit ?? 0) + (opts.hit ?? 0) + (meal?.hit ?? 0)) / 100
+  const ap = power(attLv, a.m.exp, a.attrs.str) * (100 + (move.hit ?? 0) + (opts.hit ?? 0) + (meal?.hit ?? 0) + (a.gives?.attack ?? 0)) / 100
     * (a.m.conditions?.drunk ? 0.8 : 1) * bodyFactor(a.m, "attack");
   const learn = (f: Fighter, id: string | undefined) => { if (f.player && id) improve(f.m, id, 1); };
   learn(a, basic?.id);
@@ -106,7 +109,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
   // dodge
   const dodgeSp = special(d, "dodge");
   const guardDown = (d.m.berserk ? 0.7 : 1) * bodyFactor(d.m, "guard");
-  const dp = power(effLevel(d.m, "dodge"), d.m.exp, d.attrs.dex) * guardDown;
+  const dp = power(effLevel(d.m, "dodge"), d.m.exp, d.attrs.dex) * guardDown * (1 + (d.gives?.dodge ?? 0) / 100);
   if (rand() * (ap + dp) < dp) {
     const texts = d.defend ?? dodgeSp?.dodge ?? C.skills.get("dodge")?.dodge ?? [tr("$n閃開了。")];
     learn(d, "dodge");
@@ -115,7 +118,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
   }
   // parry (counts half: a parry only turns part of the blows)
   const parrySp = special(d, "parry");
-  const pp = power(effLevel(d.m, "parry"), d.m.exp, d.attrs.str) * guardDown;
+  const pp = power(effLevel(d.m, "parry"), d.m.exp, d.attrs.str) * guardDown * (1 + (d.gives?.parry ?? 0) / 100);
   if (rand() * (ap + pp) < pp / 2) {
     const own = d.weapon ? C.skills.find((s) => !s.basic && !!s.parry && s.weapon === d.weapon!.kind) : C.skills.find((s) => !s.basic && !!s.moves && !s.weapon);
     const texts = d.defend ?? parrySp?.parry ?? own?.parry ?? C.skills.get("parry")?.parry ?? [tr("$n擋開了。")];
@@ -167,7 +170,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
     c[move.condition.id] = Math.max(c[move.condition.id] ?? 0, move.condition.ticks);
     blowCondition = move.condition.id;
   }
-  const leaves = basic?.leaves;
+  const leaves = a.leaves ?? basic?.leaves;
   if (leaves && !blowCondition && !d.m.conditions?.[leaves.id] && !opts.move && rand() < leaves.chance) {
     (d.m.conditions ??= {})[leaves.id] = leaves.ticks;
     blowCondition = leaves.id;

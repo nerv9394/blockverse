@@ -65,6 +65,8 @@ export interface Martial {
   faint?: number;
   wield?: string;
   wear?: string;
+  /** On the head, the feet, at the belt: place -> item (rules/gear.ts; the body is `wear`). */
+  worn?: Record<string, string>;
   /** Conditions (C.conditions id -> ticks left): 中毒, 醉酒… */
   conditions?: Record<string, number>;
   /** Ticks left unable to strike (stunned by a 絕招). */

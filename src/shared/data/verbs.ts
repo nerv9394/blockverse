@@ -35,6 +35,7 @@ export const VERBS: VerbDef[] = [
   { id: "eat", words: ["eat", "drink", "吃", "食", "飲", "服", "喝"] },
   { id: "unwield", words: ["unwield", "收起", "收刀", "收劍"] },
   { id: "remove", words: ["remove", "除", "脫"] },
+  { id: "temper", words: ["temper", "淬煉", "淬火"] },
   { id: "quest", words: ["quest", "job", "任務", "差事", "攞任務", "拿任務", "接任務"] },
   { id: "report", words: ["report", "交差", "交任務", "完成任務", "回報"] },
   { id: "giveup", words: ["giveup", "abandon", "放棄任務", "唔做", "不做"] },

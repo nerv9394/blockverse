@@ -34,6 +34,7 @@ import type { ConditionDef, LiquidDef } from "./rules/body.js";
 import type { TraitDef } from "./character.js";
 import type { VerbDef } from "./commands.js";
 import { TILES } from "./data/tiles.js";
+import { GEAR, SETS, withGrades } from "./data/gear.js";
 import { ITEMS } from "./data/items.js";
 import { RECIPES } from "./data/recipes.js";
 import { GENDERS, RACES } from "./data/races.js";
@@ -73,6 +74,17 @@ export interface ItemDef {
   weapon?: { kind: string; damage: number };
   /** Armour: damage taken is reduced by this much. */
   armor?: number;
+  /** Where armour is worn (missing: the body). */
+  slot?: "head" | "feet" | "charm";
+  /** In hand or worn: better blows, dodging or parrying, in percent. */
+  gives?: Gives;
+  /** A weapon of its own kind of harm: a blow may leave this condition (instead of what its kind leaves). */
+  leaves?: { id: string; chance: number; ticks: number };
+  /** The set it belongs to (C.sets). */
+  set?: string;
+  /** A better-made one (data/gear.ts `withGrades`): the plain thing's id and the grade, 1 to 3. */
+  base?: string;
+  grade?: number;
   /** Worn, it keeps you from losing your way (no staggering when drunk): 《山海經》's 迷穀, 「佩之不迷」. */
   steady?: boolean;
   /** A 符 (修士 only, `use`): spends `neili` 真元; `stun` ticks on the one you fight, `dmg` 氣 off them, `heal` 氣 back to
@@ -105,6 +117,10 @@ export interface ItemDef {
   liquid?: number;
 }
 
+export interface Gives { attack?: number; dodge?: number; parry?: number }
+/** 套裝: `steps` in order, the last one reached counts. */
+export interface SetDef { id: string; name: string; carry?: boolean; steps: { n: number; gives: Gives }[] }
+
 export interface Recipe {
   id: string;
   inputs: Record<string, number>;
@@ -122,7 +138,8 @@ export const DUG_TILE = "dirt";
 
 export const C = {
   tiles: new Registry<TileDef>("tiles", TILES),
-  items: new Registry<ItemDef>("items", ITEMS),
+  items: new Registry<ItemDef>("items", withGrades([...ITEMS, ...GEAR])),
+  sets: new Registry<SetDef>("sets", SETS),
   recipes: new Registry<Recipe>("recipes", RECIPES),
   races: new Registry<RaceDef>("races", RACES),
   genders: new Registry<GenderDef>("genders", GENDERS),
@@ -171,6 +188,11 @@ export function checkContent(): string[] {
   for (const reg of Object.values(C) as Registry<{ id: string }>[]) for (const d of reg.dupes ?? []) bad.push(`${reg.kind}: id ${d} given twice`);
   for (const t of C.tiles.list()) if (t.drop) need(C.items.has(t.drop), `tile ${t.id}: drop ${t.drop}`);
   for (const i of C.items.list()) if (i.places) need(C.tiles.has(i.places), `item ${i.id}: places ${i.places}`);
+  for (const i of C.items.list()) {
+    if (i.set) need(C.sets.has(i.set), `item ${i.id}: set ${i.set}`);
+    if (i.leaves) need(C.conditions.has(i.leaves.id), `item ${i.id}: leaves ${i.leaves.id}`);
+  }
+  for (const s of C.sets.list()) need(C.items.filter((i) => i.set === s.id && !i.base).length >= Math.max(...s.steps.map((x) => x.n)), `set ${s.id}: too few pieces`);
   const allRooms = new Set(C.places.list().flatMap((p) => Object.keys(p.rooms ?? {})));
   for (const s of C.sagas.list()) for (const c of s.chapters) {
     need(allRooms.has(c.room), `saga ${s.id}: room ${c.room}`);
@@ -247,6 +269,7 @@ export function checkContent(): string[] {
     if (q.gives) need(C.items.has(q.gives.id), `quest ${q.id}: gives ${q.gives.id}`);
     if (q.askTopic) need(Object.keys(C.npcs.get(q.giver)?.ask ?? {}).some((k) => k.replace(/^~/, "").split("|").some((w) => q.askTopic!.split("|").includes(w))), `quest ${q.id}: giver has no topic ${q.askTopic}`);
     for (const d of q.destiny ?? []) need(C.destinies.has(d), `quest ${q.id}: destiny ${d}`);
+    for (const it of q.reward.items ?? []) need(C.items.has(it.id), `quest ${q.id}: reward ${it.id}`);
     if (q.reward.item) need(C.items.has(q.reward.item.id), `quest ${q.id}: reward ${q.reward.item.id}`);
     if (q.reward.degree) need(C.degrees.has(q.reward.degree), `quest ${q.id}: degree ${q.reward.degree}`);
     if (q.reward.strip) need(C.degrees.list().some((d) => d.track === q.reward.strip), `quest ${q.id}: strip track ${q.reward.strip}`);

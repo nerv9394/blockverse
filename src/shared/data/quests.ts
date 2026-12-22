@@ -3462,4 +3462,12 @@ export const QUESTS_MORE: QuestDef[] = [
       fang: { done: "那年冬天，東郭先生在雪地裡迷了路，凍倒了。醒來的時候，身邊有一隻剛咬死的野兔，雪地上一行腳印，走過來，又走過去，少一隻腳。「牠沒有吃我，」他逢人就說，「也沒有報答我。牠只是……還沒想明白。」", reward: { exp: 1_200, pot: 1_200, virtue: 20 } },
     },
   },
+  // ---------- batch b_xz.py ----------
+  {
+    id: "szp-xingzhe", name: "行者打扮", giver: "sunerniang", askTopic: "頭陀|行者|戒刀", minExp: 60_000,
+    intro: "孫二娘道：「你膽子大，就在我店裡坐一夜，聽聽那口刀。它要是認你，那身行頭你就拿去，也算替我了一樁心事。」",
+    done: "孫二娘把包袱推過來：鐵界箍、皂布直裰、一串人頂骨數珠，還有那口刀。她端詳你半天，拍手道：「卻不是前生註定！」",
+    goal: { secret: { room: "szp_inn", night: true, waits: 12, hint: "夜裡坐在十字坡的酒店裡，一聲不響地聽", text: "三更過後，灶火也熄了。牆上那口戒刀在鞘裡輕輕地響起來，先像蟲鳴，後來像有人在遠處長嘯。你伸手按住刀鞘，它抖了一抖，靜了。" } },
+    reward: { exp: 1_500, pot: 600, items: [{ id: "jiedao", count: 1 }, { id: "tiejiegu", count: 1 }, { id: "zaobuzhiduo", count: 1 }, { id: "shuzhu", count: 1 }] },
+  },
 ];

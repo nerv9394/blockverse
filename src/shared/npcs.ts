@@ -87,6 +87,8 @@ export interface NpcDef {
   /** Attacks anyone who comes near. */
   aggressive?: boolean;
   /** Things it may leave on the ground when killed. */
+  /** A smith: 淬煉 is done here (rules/gear.ts). */
+  forge?: boolean;
   drops?: { item: string; chance: number; count?: number }[];
   /** Given to whoever kills it: experience and 潛能, and money (文) found on the body. */
   reward?: { exp: number; money?: number };

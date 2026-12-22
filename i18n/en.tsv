@@ -23,6 +23,7 @@
 \n（從此再也辦不成：{0}）	\n(It can never be done now: {0})
 \n（要先拜師：apprentice {0}）	\n(Become a disciple first: apprentice {0})
 \n（這個江湖還有 {0} 段奇遇，藏在人們的話裡。）	\n(This jianghu holds {0} more chance encounters, hidden in what people say.)
+    {0} 件：{1}	    {0} pieces: {1}
   {0} {1} 級　（{2}/{3}）	  {0} level {1}  ({2}/{3})
   {0} → {1}（有效 {2} 級）	  {0} → {1} (effective level {2})
   {0}（最高 {1} 級）	  {0} (up to level {1})
@@ -36,13 +37,16 @@
   功名：{0}\n	  Rank and title: {0}\n
   去過：{0}	  Visited: {0}
   可以放在地上建造（{0}）	  Can be placed on the ground to build ({0})
+  可以淬煉成{0}：{1} {2} 塊，{3}，成功 {4}%	  Can be tempered into {0}: {1} ×{2}, {3}, {4}% chance
   可以裝 {0} 件東西	  Holds {0} things
   可以裝 {0} 口水或者酒	  Holds {0} mouthfuls of water or wine
   可以開鎖和鎖門	  Opens and locks doors
   境界：{0}（下一境界{1}要最大真元 {2}）\n	  Realm: {0} (the next realm, {1}, needs maximum True Qi {2})\n
   天劫：還有 {0} 道天雷！（真元護體；可以吃藥、運氣）\n	  Tribulation: {0} more thunderbolts! (True Qi shields you; you can take medicine and channel qi)\n
+  套裝「{0}」：{1}	  Set "{0}": {1}
   心得：{0}（打鬥時慢慢化成經驗）\n	  Insight: {0} (turns into experience as you fight)\n
   戴在身上，水會向兩邊分開，可以在水上走	  Worn, the water parts before you and you can walk on it
+  打中了，有時會讓對手{0}	  A hit may leave the foe with: {0}
   書：讀了可以把{0}練到 {1} 級（讀書識字要 {2} 級）	  Book: reading it can train {0} to level {1} (needs Reading and Writing {2})
   正邪：{0}（{1}）\n	  Righteous/Heterodox: {0} ({1})\n
   特質：{0}\n	  Traits: {0}\n
@@ -50,6 +54,7 @@
   真元：{0} / {1}{2}\n	  True Qi: {0} / {1}{2}\n
   符：修士用 {0} 真元催動{1}	  Talisman: a cultivator drives it with {0} True Qi{1}
   經驗：{0}　　潛能：{1}\n  身上：{2}　　錢莊：{3}	  Experience: {0}    Potential: {1}\n  Carried: {2}    Bank: {3}
+  護甲（{0}）：受傷減 {1}	  Armour ({0}): damage taken −{1}
   護甲：受傷減 {0}	  Armour: reduces wounds by {0}
   靈石：修士握在手裡運功，可吸收 {0} 點真元；修士之間也拿它當錢用	  Spirit stone: a cultivator holding it while working qi absorbs {0} True Qi; cultivators also use it as money
   食用：{0}	  Eating: {0}
@@ -840,6 +845,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}對{1}沒有興趣。	{0} isn't interested in {1}.
 {0}尖著嗓子笑：「白身也想坐龍椅？先弄個一官半職再來。」	{0} laughs in a reedy voice: "A commoner wants the dragon throne? Get yourself some post first."
 {0}就在這裡。	{0} is right here.
+{0}已經好到不能再好了。	{0} is as good as it can ever be.
 {0}已經暈了。	{0} is already unconscious.
 {0}已經跟著別人了。	{0} is already with someone else.
 {0}帶著{1}名兵丁守住了{2}！	{0} holds {2} with {1} soldiers!
@@ -869,6 +875,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}搖搖頭：「我不跟人同行。」	{0} shakes their head: "I don't travel with anyone."
 {0}搖搖頭：「那邊去不了。」	{0} shakes his head: "Can't go over there."
 {0}搖身一變，竟然不見了，原地多了{1}。	{0} gives a shake and vanishes, and in their place is {1}.
+{0}搖頭：「工錢要{1}。」	{0} shakes their head. "The work costs {1}."
 {0}搖頭：「您帶著兵馬，小號可載不了。」	{0} shakes his head: "You've got troops with you, sir; we can't carry that."
 {0}收當後、現在放售的：	{0} has these pawned goods for sale:
 {0}收貨，{1}。	{0} buys goods, {1}.
@@ -887,6 +894,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}決定歸隱江湖，從此再也沒有人見過他。	{0} decides to retire from the jianghu, and no one ever sees them again.
 {0}決定跟著你走。	{0} decides to follow you.
 {0}沒有船。	{0} has no boat.
+{0}淬煉不了。	{0} cannot be tempered.
 {0}深深吸了一口氣，臉色好了些。	{0} draws a deep breath and looks better.
 {0}現在很提防你，過一陣子再說。	{0} is wary of you now; try again later.
 {0}當然沒有東西要你做。	{0} has nothing for you to do, naturally.
@@ -946,7 +954,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}離開了隊伍。	{0} leaves the team.
 {0}頻道{1}。	{0} channel {1}.
 {0}風塵僕僕地走了進來。	{0} walks in, dusty from the road.
+{0}（{1} 塊，{2}%）	{0} ({1} steel, {2}%)
 {0}（{1} 樣）…	{0} ({1})…
+{0}（{1}）	{0} ({1})
 {0}（{1}）：直接打字；指令前面加 /	{0} ({1}): just type; commands need a / in front
 {0}（在辦）	{0} (in hand)
 {0}（攻下來了）	{0} (taken)
@@ -1266,6 +1276,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ~青瓷枕|枕頭|枕|黃粱	~celadon pillow|pillow|head-rest|yellow millet
 ~青衣|秋香|華府|華學士	Girl in blue|Qiuxiang|Hua mansion|Academician Hua
 ~項福|刺客|行刺	Xiang Fu|Assassin|Killing
+~頭陀|行者|戒刀	friar|pilgrim|knives
 ~顏查散|結義|冤獄	Yan Chasan|Sworn brother|Unjust charge
 ~風口|方位|四十九天	The draught|The eight sides|Forty-nine days
 ~高俅|高太尉|官軍	~Gao Qiu|Marshal Gao|government troops
@@ -1295,6 +1306,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ══ 開房中 {0} ══　世界「{1}」	══ Hosting {0} ══  World "{1}"
 ☰ →「多人房間」：開房間、加入房間、回到以前去過的房間（和你的單機世界放在一起）	☰ → "Multiplayer rooms": open a room, join a room, go back to rooms you've been to (alongside your single-player worlds)
 ☰ 選單：切換世界、搖桿（右邊／左邊／關）、AI 幫手（有 Chrome 內建 AI 時）	☰ menu: switch worlds, joystick (right / left / off), AI helper (when Chrome's built-in AI is available)
+✓ {0}（{1}）	✓ {0} ({1})
 ✓ {0}（辦過了）	✓ {0} (done)
 ✓ 可交差	✓ ready to report
 ✓ 收起{0}	✓ Put away {0}
@@ -2376,6 +2388,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 三更時分，池水上掠過一個白影，落在對面的屋脊上。他看見了你，你也看見了他。月亮底下，那人忽然拱了拱手，一轉身就不見了。欄杆上，留著一條雪白的手帕。	At the third watch a white shadow skims the pond and lands on the ridge across. He sees you, and you see him. Under the moon he suddenly cups his hands in salute, turns and is gone. On the rail lies a snow-white handkerchief.
 三更時分，蘇全忠帶著人馬殺進崇營，火光四起。崇侯虎衣甲不整，敗退二十里。冀州城頭，守軍的歡呼聲一直響到天亮。	At the third watch Su Quanzhong cuts into Chong's camp and fires spring up on every side. Chong Houhu falls back twenty li with his armour half on. The cheering on the walls of Jizhou goes on till dawn.
 三更時到岐山坡上，用真元替姜子牙守住那口氣，別說話	At the third watch go to the slope of Mount Qi and hold the breath for Jiang Ziya with your own force, without a word
+三更過後，灶火也熄了。牆上那口戒刀在鞘裡輕輕地響起來，先像蟲鳴，後來像有人在遠處長嘯。你伸手按住刀鞘，它抖了一抖，靜了。	Past the third watch even the stove is out. On the wall the knife begins to sound softly in its sheath, like an insect at first, then like someone keening far away. You lay your hand on the sheath. It shivers once, and is still.
 三更，窗紙上多了一個影子，影子的手裡有一道亮光。你把一枚銅錢彈在柱子上，錚的一聲。影子僵了一僵，沒有了。包大人翻過一頁紙，頭也不抬：「夜裡涼，添件衣裳。」	At the third watch there is one shadow more on the window paper, with a gleam in its hand. You flick a copper against the pillar: ting. The shadow stiffens, and is gone. Lord Bao turns a page and does not look up: 'The night is cold. Put on something warm.'
 三更，遠處有人吹了一聲口哨，很輕，尾音往上一挑。白馬的耳朵豎了起來，四個蹄子在原地踏著。你把門閂又推緊了一點。口哨再響了一次，就沒有了。	At the third watch someone whistles far off, very softly, with a lift at the end. The white horse's ears go up, and it treads where it stands. You push the bar a little tighter. The whistle comes once more, and not again.
 三月十五女媧娘娘聖誕，紂王到女媧宮進香。一陣風捲起帳幔，露出娘娘的聖像，容貌端麗。紂王一時起了邪念，提筆在牆上題了一首褻瀆的詩。女媧回宮看見，大怒，喚來軒轅墳的三個妖精，叫她們去迷惑紂王，斷送成湯六百年天下。	On the fifteenth of the third month, the birthday of the goddess Nüwa, the tyrant Zhou went to her temple to burn incense. A gust lifted the curtains and showed her image in all its beauty. Seized by lust, the king wrote a lewd poem on the wall. When Nüwa returned and saw it she was furious, and summoned three spirits from the Xuanyuan tombs to bewitch him and bring down the six-hundred-year house of Tang.
@@ -2408,6 +2421,59 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 上元縣的大堂，兩邊擺著刑具，差人們一見有錢的進來就站直了。	The court of Shangyuan county, instruments of punishment on both sides. The runners stand up straight when money walks in.
 上元縣衙	Shangyuan County Yamen
 上勞山的石徑，越走越陡。	The stone path up Laoshan, steeper with every step.
+上品丈八蛇矛	Superior eighteen-foot snake spear
+上品九齒釘鈀	Superior nine-toothed rake
+上品仿湛盧劍	Superior Sword after Zhanlu
+上品太阿劍	Superior Tai'e sword
+上品宣花斧	Superior flower-carved axe
+上品寶雕弓	Superior carved bow
+上品干將劍	Superior Ganjiang sword
+上品捲尖粉底麂皮靴	Superior curled-toe deerskin boots
+上品方天畫戟	Superior halberd
+上品桃木劍	Superior peachwood sword
+上品楊家寶刀	Superior Yang family sabre
+上品水磨八稜鋼鞭	Superior water-polished octagonal steel whips
+上品水磨銀亮熟鐵盔	Superior burnished silver helmet
+上品水磨鋼鞭	Superior polished steel whip
+上品涯角槍	Superior Ends-of-the-Earth Spear
+上品渾鐵棍	Superior solid iron staff
+上品火尖槍	Superior Fire-Tipped Spear
+上品熟銅鐧	Superior bronze mace
+上品狀元袍	Superior Zhuangyuan's robe
+上品狼牙棒	Superior wolf-tooth mace
+上品猼訑皮	Superior hide of a bodi
+上品皂布直裰	Superior black friar's robe
+上品皮甲	Superior leather armour
+上品絨穿錦繡黃金甲	Superior brocaded golden armour
+上品莫邪劍	Superior Moye sword
+上品藤甲	Superior Rattan armour
+上品虎皮	Superior tiger skin
+上品虎皮甲	Superior tiger-skin armour
+上品誅仙劍	Superior Immortal-Slaying Sword
+上品道袍	Superior Taoist robe
+上品都督佩劍	Superior Commander's sword
+上品銅瓜錘	Superior bronze melon hammer
+上品鋼刀	Superior steel blade
+上品鋼叉	Superior Steel fork
+上品鋼鞭	Superior steel whip
+上品鐵劍	Superior iron sword
+上品鐵甲	Superior iron armour
+上品鐵界箍	Superior iron headband
+上品鐵盔	Superior iron helmet
+上品鐵網靴	Superior iron mail boots
+上品鐵錘	Superior iron hammer
+上品鑌鐵棍	Superior iron staff
+上品長槍	Superior long spear
+上品雁翎鎖子甲	Superior Goose-feather mail
+上品雪花鑌鐵戒刀	Superior Snowflake Friar's Knife
+上品青鋒飛劍	Superior Azure Edge flying sword
+上品青龍偃月刀	Superior Green Dragon Crescent Blade
+上品飛石囊	Superior pouch of throwing stones
+上品鬼頭刀	Superior ghost-head sabre
+上品魚腸劍	Superior Fish-Gut Sword
+上品鵲畫弓	Superior magpie-painted bow
+上品黃忠的大刀	Superior Huang Zhong's Great Blade
+上品齊眉棍	Superior eyebrow-high staff
 上城石階	Stone Steps
 上定軍山的路。	The road up Dingjun.
 上山	to the hills
@@ -2692,6 +2758,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 人皮	human skin
 人身	human body
 人身|唐長老	A human body|The Tang monk
+人頂骨數珠	skull-bone beads
 人類	Human
 什麼也不做，站著等	Do nothing. Stand and wait
 什麼也沒有。旁邊有隻毛茸茸的手，也正在摸自己的額頭，摸了又摸。「真的不見了。」他說。然後又小聲說：「……還有點不習慣。」	Nothing there. Beside you a furry hand is feeling its own forehead, over and over. 'It's really gone,' he says. And then, low: '...Takes some getting used to.'
@@ -3223,6 +3290,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你還沒學過內功，{0}都是白費。先去學基本內功。	You haven't learnt any inner power; {0} is wasted effort. Go and learn Basic Inner Power first.
 你還沒學過武功。基本功可以向武館的王教頭學。	You know no martial arts yet. Instructor Wang at the training hall teaches the basics.
 你還沒把任何特殊武功用在{0}上，先用 enable。	You haven't put any special art on {0} yet; use enable first.
+你還沒有創建角色。	You have not made a character yet.
 你還沒有角色。	You have no character yet.
 你還沒認得什麼地方，先到處走走吧。	You don't know any places yet; walk around first.
 你酒醒了，頭腦清醒過來。	You sober up and your head clears.
@@ -3247,6 +3315,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你鳴金收兵，帶著 {0} 名兵丁退了下來。	You sound the gongs and withdraw with {0} soldiers.
 你點頭答應了。女王喜得眉開眼笑，傳旨大排筵宴。	You nod your agreement. The Queen beams with joy and orders a great banquet.
 你鼻子裡「哼」了一聲，嘴裡「哈」了一聲，關牆嗡嗡地響。守關的兵先是一愣，接著全都笑倒了。據說從此以後，廟門口就多了兩尊門神。	You snort 'heng' through your nose and puff 'ha' from your mouth, and the walls of the pass hum. The guards stare, and then fall about laughing. They say that ever after there have been two new gods at the temple gate.
+佩	belt
 佳人	Beauty
 佳人|女子|書齋	the beauty|the woman|study
 佳夢關魔家四將的老大，身長二丈四尺，面如活蟹，鬚如銅線，背上一口青雲劍，手裡撐著一把滿是珍珠的混元傘。	Eldest of the four Mo brothers of Jiameng Pass: twenty-four feet tall, a face like a live crab, whiskers like copper wire, the Blue Cloud Sword on his back and the pearl-studded Umbrella of Chaos in his hand.
@@ -4348,6 +4417,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 呼延灼對著一匹黑馬說話：「踢雪烏騅，老夥計。」	Huyan Zhuo talks to a black horse: "Snow-Treading Black, old friend."
 呼延灼按著雙鞭點頭致意。	Huyan Zhuo rests his hands on his twin whips and nods in greeting.
 呼延灼苦笑：「三千匹連環馬，鐵甲連鎖，衝起來無人能擋。誰想到一桿鉤鐮槍，專鉤馬腿……」	Huyan Zhuo smiles wryly: "Three thousand chained horses, iron-armoured and linked together; no one could stand against their charge. Who'd have thought one hook-sickle spear made just for hooking horses' legs..."
+命中 +{0}%	to hit +{0}%
 命中帶著一點仙緣，只是還沒有人點破。	There is a trace of an immortal's fate in you, though no one has yet pointed it out.
 和伺服器的連線斷了，正在重連線上房 {0}……（打其他指令就停止）	Lost the link to the server; reconnecting to online room {0}... (type any other command to stop)
 和你差不多	about your equal
@@ -4904,6 +4974,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 多少年	how many years
 多給	pay more
 多練	practise more
+多耳麻鞋	hemp sandals
 多雲	cloudy
 夜入東京	By Night in the Capital
 夜半時分，雲開月出，一隻白鶴從嵩高山方向飛來，停在山頭。鶴背上的人正是王子喬。山下的人望著他，卻怎麼也走不近。他舉起手來，向眾人作別，一連幾日，方才乘鶴而去。一根雪白的鶴翎，飄落在你的腳邊。	At midnight the clouds part and the moon comes out, and a white crane flies in from the direction of Mount Song and alights on the summit. The one on its back is Wang Ziqiao. The people below gaze up at him, but however they try they cannot come near. He raises a hand in farewell to them all, and after some days rides off on the crane. A snow-white crane feather drifts down at your feet.
@@ -4981,6 +5052,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 夜裡在觀中靜靜伺候師父和客人飲酒	At night, wait quietly in the temple on the master and his guests as they drink
 夜裡在長葉林官道上守著皇槓，不出一聲，嚇退剪徑的響馬	At night, keep watch over the imperial tribute on the Changye Forest road without a sound, and scare off the highwaymen
 夜裡在開封府書房的暗處守著，別出聲	Keep watch in the dark of the Kaifeng study by night, without a sound
+夜裡坐在十字坡的酒店裡，一聲不響地聽	Sit in the inn at Crossroads Slope at night and listen without a sound
 夜裡坐在村酒店，聽人吹牛，一句也別回	Sit in the village tavern by night, listen to them brag, and do not answer once
 夜裡坐在瓊花觀的花下，別出聲	Sit beneath the jade flower by night, without a sound
 夜裡坐在邢家，誰問都別開口	Sit in the Xing house by night, and whoever asks, do not open your mouth
@@ -5022,6 +5094,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 大刀	great blade
 大力牛魔拳	Great Bull Demon Fist
 大力王	the Mighty King
+大力王披掛	The Bull King's Arms
 大名府	Daming
 大名府城牆	Walls of Daming
 大名府城門	Gate of Daming
@@ -5218,6 +5291,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 奉先	fengxian
 奉天下之命前來討伐的大將，金盔金甲，手提一口大刀，身後旌旗如林。	A general come in the realm's name to punish the usurper, in golden helmet and armour with a great blade in his hand, banners behind him like a forest.
 奉酒	offer wine
+套裝「{0}」{1} 件	Set "{0}" ×{1}
 奠酒	libation
 女兒	daughter
 女兒|鳳仙|秋葵|彈弓	daughters|Fengxian|Qiukui|slingshot
@@ -5425,11 +5499,14 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 孫二娘	Sun Erniang
 孫二娘一邊揉麵一邊嘀咕：「聽說西邊有種果子，吃了長生不老……要是包進包子裡，那還不賣瘋了？」	Sun Erniang mutters as she kneads: 'They say out west there's a fruit that makes you live for ever... put that in a bun and they'd sell like mad!'
 孫二娘哈哈大笑：「人肉包子？客官說笑了。不過啊，那些為富不仁、仗勢欺人的，倒是得小心些。」	Sun Erniang roars with laughter: 'Human-flesh buns? You're joking, sir. Though those who are rich and cruel and push folk around had better watch out.'
+孫二娘嘆了口氣：「說起來是我造孽。頭年有個頭陀打這裡過，身長七八尺，一條大漢，也叫我麻翻了。等我當家的回來，人已經救不得了。他那身行頭我還收著，尤其那口戒刀，想是殺人多了，常常半夜裡……唉，不說了。」	Sun Erniang sighs. 'That one is on my conscience. Last year a wandering friar came by, a giant of a man, and I drugged him too. By the time my husband came home he was past saving. I still have his things. The knife above all: it must have killed a good many, for often in the middle of the night… ah, enough.'
 孫二娘在後面揉麵，揉得砰砰響。	Sun Erniang kneads dough in the back with heavy slaps.
+孫二娘把包袱推過來：鐵界箍、皂布直裰、一串人頂骨數珠，還有那口刀。她端詳你半天，拍手道：「卻不是前生註定！」	Sun Erniang pushes the bundle over: an iron headband, a black robe, a string of beads cut from skulls, and the knife. She looks you up and down and claps her hands. 'Made for you in another life!'
 孫二娘捧著人參果左看右看，忽然嘆了口氣：「這東西，包進包子裡太可惜了。」她把果子收進懷裡，又塞給你一大包銀子：「張青那死鬼要是吃了，說不定能多陪我幾年。」	Sun Erniang turns the fruit over and over, then sighs: 'Too good to put in a bun.' She tucks it away and presses a fat bag of silver on you: 'If my old man Zhang Qing eats it, maybe he'll stay with me a few more years.'
 孫二娘湊過來，壓低聲音：「你也聽說了？那果子……」	Sun Erniang leans in and lowers her voice: 'You've heard too? That fruit...'
 孫二娘眼睛一亮：「聽說西邊五莊觀有種果子，聞一聞活三百六十歲。老娘要拿來包包子，賣給那些怕死的財主！你若弄得一個來，我重重有賞。」	Sun Erniang's eyes light up: 'They say the Abbey of Five Villages out west has a fruit that gives three hundred and sixty years if you just smell it. I want it for my buns, to sell to rich men afraid of dying! Bring me one and I'll pay you well.'
 孫二娘笑盈盈迎出來：「客官，裡面坐！有好酒，有大包子！」	Sun Erniang comes out all smiles: 'Come in, come in! Good wine and big buns!'
+孫二娘道：「你膽子大，就在我店裡坐一夜，聽聽那口刀。它要是認你，那身行頭你就拿去，也算替我了一樁心事。」	Sun Erniang says: 'If you have the nerve, sit up a night in my shop and listen to that knife. If it takes to you, the whole outfit is yours, and a weight off my mind.'
 孫二娘開的酒店，賣的包子據說是人肉餡的，過往的客人都小心翼翼。	Sun Erniang's inn, whose buns, they say, are stuffed with human flesh; travellers take care.
 孫劉聯手抗曹。諸葛亮借草船向曹營『借』了十萬枝箭，又在七星壇上祭風，借來東南風。黃蓋用苦肉計詐降，船上載滿柴草，順風衝進曹軍連環戰船。一時火光沖天，曹操八十三萬大軍大敗，三分天下從此定了下來。	Sun Quan and Liu Bei joined against Cao Cao. Zhuge Liang 'borrowed' a hundred thousand arrows from Cao's camp with boats of straw, then prayed for wind on the Seven Stars Altar and brought a south-east wind. Huang Gai pretended to surrender after a feigned beating, and his boats, loaded with brushwood, ran before the wind into Cao's chained fleet. The fire lit the sky, Cao's great army was routed, and the land settled into three.
 孫堅死後，長子孫策用玉璽向袁術借兵，渡江平定江東，與太史慈大戰神亭嶺，收為部將，人稱小霸王。孫策後來被刺客所傷，臨終把江東交給弟弟孫權，囑咐他『內事不決問張昭，外事不決問周瑜』。孫權坐領江東，招賢納士。	After Sun Jian died, his eldest son Sun Ce pawned the jade seal to Yuan Shu for troops, crossed the Yangtze and conquered Jiangdong; he fought Taishi Ci at Shenting ridge and won him over, and men called him the Little Conqueror. Later wounded by assassins, he left Jiangdong to his brother Sun Quan, saying, 'For affairs within ask Zhang Zhao; for affairs without ask Zhou Yu.' Sun Quan held Jiangdong and gathered able men.
@@ -5753,6 +5830,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 寶座上的美猴王正和眾猴飲酒，聽見那四個字，渾身的毛一根根豎了起來，酒杯落地。他縱身一跳，變成一隻蜜蜂往上便飛，半空中一隻缽盂罩了下來。揭開一看，原來是一隻六隻耳朵的獼猴。	The Monkey King is drinking with his troop on the throne. At that name every hair on his body stands up and the cup falls. He springs, turns into a bee and flies, and an alms bowl comes down out of the air. Lifted, it shows a macaque with six ears.
 寶相莊嚴，端坐蓮台，周身佛光。	Serene and majestic upon the lotus throne, wrapped in the light of the Buddha.
 寶貝|鼉龍|龜殼	treasure|tuolong|turtle shell
+寶雕弓	carved bow
 寺|蘭若寺	temple|Lanruo Temple
 寺前	Before the Temple
 寺前小路	Path Before the Temple
@@ -6304,6 +6382,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 帶著鏢貨，限期送到華陰鬥蟲場	Carry the consignment to the Huayin cricket ring within the time limit
 帶著鏢貨，限期送到長葉林官道	Carry the consignment to the Changye Forest road within the time limit
 帶著陳琳的妝盒，夜裡到御花園，喚一聲那個宮女的名字	Take Chen Lin's dressing box to the imperial garden at night and call the palace maid by her name
+帶著（按一下用上）	Carried (tap to use)
 帶路→{0}	→ {0}
 常山|子龍	Changshan|Zilong
 常山趙子龍	Zhao Zilong of Changshan
@@ -6326,6 +6405,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 干將|莫邪|眉間尺|搜神記	Ganjiang|Moye|Meijianchi|In Search of the Supernatural
 干將劍	Ganjiang sword
 干將舊宅	Ganjiang's Old House
+干將莫邪	Ganjiang and Moye
 平凡	Ordinary
 平安帖	All Well
 平展展的綠野，楊柳一行一行，風裡有花香。	Flat green country, willows row on row, and flowers on the wind.
@@ -6823,6 +6903,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 手臂直往下墜。民工說：「一塊磚，一碗稀粥。我搬了三千塊了。那位監工的老大人看著圖樣，看了一夜，第二天就把圖樣撕了。」	It drags your arms down. 'One brick, one bowl of gruel,' says the labourer. 'I've done three thousand. The old overseer sat looking at the plans a whole night, and next day he tore them up.'
 手藝	handicrafts
 手藝和武功一樣要學：基本工藝人人能學；木工找楊老闆，鍛造、石工找張鐵匠（learn 張鐵匠 鍛造），機關找韓彰	Crafts must be learnt like martial arts: anyone can learn Basic Crafts; for Carpentry see Boss Yang, for Forging and Masonry Zhang the blacksmith (learn Zhang the blacksmith Forging), for Mechanisms Han Zhang
+手藝比配方要求的好，做出來的兵器護甲有時會是精良以上	If your craft is better than the recipe asks, the arms and armour you make are sometimes fine or better
 手裡沒有劍，御不了劍。	No sword in hand; you can't fly on it.
 手裡的東西紋絲不動，還是一丈二尺長。小妖捂著嘴笑：「都只學了變大的口訣！每一個都是扛著回去的！」	The thing in your hands does not stir. It is still twelve feet long. The little demon giggles: 'They only ever learn the words for bigger! Every one of them goes home with it on his shoulder!'
 打	beat
@@ -7009,6 +7090,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 招安|弼馬溫	Win over|Protector of the Horses
 招安|梁山	Amnesty|Liangshan
 招架	Block
+招架 +{0}%	parry +{0}%
 招親|女兒	Marriage|Daughters
 招贅為王	Marrying In as King
 拜	bow
@@ -7095,6 +7177,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 捕頭撕下一張海捕文書交給你：「野狗，5隻（個）。拿下了回來領賞。」	The constable tears down a wanted notice and hands it to you: "Wild dogs, 5 of them. Bring them in, then come back for the reward."
 捕頭道：「山賊、野狗、山裡那些吃人的怪物，官府都有懸賞。拿了人頭、皮毛來，憑文書領賞。一次可以多接幾張。」	The constable says: "Bandits, wild dogs, those man-eating monsters in the hills; the government has a bounty on all of them. Bring back heads or hides and claim the reward with the notice. You can take several at once."
 捕頭驗過之後，把賞銀點給你：「好手段！」	The constable checks it and counts out the reward: "Fine work!"
+捲尖粉底麂皮靴	curled-toe deerskin boots
 捶背	shoulders
 掀	tip
 掃	sweep
@@ -8156,6 +8239,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 椅子上積了一層灰，灰上有一個很淺的印子，像是剛剛有人坐過。你把帖子放下。風從門外進來，把帖子翻了一面，又翻回來，好像有人正在看。	There is dust on the chair, and in the dust a faint print, as if someone had sat there just now. You lay the card down. A breeze from the door turns it over, and turns it back, as if somebody were reading.
 椅子上積了薄薄的灰。簾子後面有個年輕的聲音，很輕地說：「平身。」停了停，又說：「很久沒有人，是對著朕行禮了。」	There is thin dust on it. Behind the curtain a young voice says very softly: 'Rise.' And after a pause: 'It is a long time since anyone bowed to me.'
 楊家刀法	Yang Family Blade
+楊家寶刀	Yang family sabre
 楊家將的後人楊志丟了官，盤纏用盡，只好抱著祖傳寶刀到東京州橋上叫賣。潑皮牛二百般刁難，要他當場試刀，又來搶奪。楊志忍無可忍，一刀殺了牛二，自己到官府投案，從此走上了另一條路。	Yang Zhi, a descendant of the famous Yang generals, lost his post and his money and had to carry his family's treasured sabre to the Zhou Bridge in the capital to sell it. The street bully Niu Er mocked him, demanded proof of the blade and tried to seize it. At last Yang Zhi killed him with one stroke and gave himself up to the magistrate. From then on his road ran another way.
 楊家將的後人青面獸楊志押運花石綱，在黃河翻了船，丟了官。他想回東京謀個出身，錢財用盡，只好抱著祖傳寶刀到州橋上叫賣。潑皮牛二百般刁難，要他當場試刀，又來搶奪。楊志忍無可忍，一刀殺了牛二，到官府自首，被刺配北京大名府。	Yang Zhi the Blue-Faced Beast, a descendant of the Yang generals, lost his post when the boat carrying the emperor's rare rocks overturned on the Yellow River. Back in the capital to seek a place, his money ran out, and he carried his family's sabre to the Zhou Bridge to sell it. The bully Niu Er mocked him, demanded a demonstration and tried to seize the blade. Yang Zhi killed him with one stroke, gave himself up, and was branded and sent to Daming in the north.
 楊志	Yang Zhi
@@ -8494,6 +8578,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 毛家的銀包	Mao family silver
 毛家莊	Mao Manor
 毫毛	hair
+氈笠	felt hat
 民居	house
 民工蹲在地上，把一碗水推給你：「今天歇了半日工。半日，夠我們把老張他們埋了。」他身後，幾百個人朝你跪了下來。	The labourer squats and pushes a bowl of water at you: 'We had half a day's rest today. Half a day was enough to bury Old Zhang and the others.' Behind him several hundred men go down on their knees to you.
 民工道：「姜大夫勸大王別修，娘娘不肯，他就借水遁走了。」	He says: 'Grand Master Jiang begged the King to stop. Her Ladyship refused, so he escaped through the water.'
@@ -8549,6 +8634,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 水火棍	warder's staff
 水火棍法	Constable's Staff
 水磨八稜鋼鞭	water-polished octagonal steel whips
+水磨銀亮熟鐵盔	burnished silver helmet
 水磨鋼鞭	polished steel whip
 水磨雙鞭	Twin Steel Whips
 水簾洞	Water Curtain Cave
@@ -8836,6 +8922,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 涿郡涿縣的樓桑村，村口一棵大桑樹，遠看像車蓋。	Lousang Village in Zhuo, a great mulberry at its gate that looks from afar like a carriage canopy.
 淡淡道：「先替孤立一件功，再來領兵。」	says coolly: "Win me some merit first, then come and lead troops."
 淨慈寺	Jingci Temple
+淬煉 temper <物品>：兵器護甲分平常、精良、上品、絕品。帶著鑌鐵找鐵匠，或者自己鍛造夠好，可以淬高一等；沒淬成，只損鑌鐵，不損東西。鑌鐵是帶兵器的高手留下的，也能用鐵煉	temper <item>: arms and armour are plain, fine, superior or peerless. Take fine steel to a smith, or be good enough at Forging yourself, to raise one a grade; a failure costs the steel, never the thing. Strong armed foes leave fine steel, and it can be made from iron
+淬煉什麼？例如：淬煉 鋼刀	Temper what? For example: temper steel blade
+淬煉成{0}要 {1} 塊{2}，你有 {3} 塊。帶兵器的高手倒下時可能會留下，鍛造好的人也能用鐵煉出來。	To temper it into {0} takes {1} {2}; you have {3}. Strong armed foes may leave some when they fall, and a good smith can make it from iron.
+淬煉（{0} 塊，{1}%）	Temper ({0} steel, {1}%)
+淬煉（{0}塊鑌鐵）	Temper ({0} fine steel)
 淮南節度使府	Office of the Military Governor
 淮南節度使，曾經做過宰相，看人的時候總像在看自家的子弟。	Military Governor of Huainan and once Chancellor. He looks at people as if they were young ones of his own house.
 深不可測，你在他面前就像個小孩	unfathomable; beside them you're like a child
@@ -9302,8 +9393,10 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 爐	furnace
 爐子裡咳嗽了一聲，然後有個沙啞的聲音，貼著爐壁，小聲地說：「好兄弟，別搧這邊。」童子看看你，把扇子，悄悄換到了另一隻手。	There is a cough inside the furnace, and then a hoarse voice says low against the wall: 'There's a good fellow. Don't fan this side.' The boy looks at you, and quietly changes the fan to his other hand.
 爐子還是倒了，兩塊火磚掉下去，聽說在人間燒成了一座火焰山。童子被罰下去看山。他臨走跟你說：「我不怪他。關在裡頭四十九天，換了我，出來也要踢一腳的。」	The furnace went over all the same, and two hot bricks fell out of heaven, and they say that on earth they made a mountain of fire. The boy was sent down to mind it. As he left he said to you: 'I don't blame him. After forty-nine days in there I'd have kicked it too.'
+爐火一跳，火候過了。{0}沒有壞，可是{1}塊{2}都化成了渣。	The fire leaps, a moment too hot. {0} is unharmed, but {1} {2} have gone to slag.
 爐火是青色的，幾個童子輪流打扇，輪流打盹。	The fire is blue. The pages take turns to fan it, and take turns to doze.
 爐火燒得正旺，鐵匠赤著膊揮動鐵鎚，火星四濺，叮噹聲響個不停。牆上掛著幾把新打的鋤頭和斧頭。	The forge fire is roaring; the bare-chested smith swings his hammer, sparks fly, and the clanging never stops. A few newly made hoes and axes hang on the wall.
+爐火通紅，{0}的{1}淬成了{2}！	The forge glows red, and {0}'s {1} becomes {2}!
 爬桅杆	Up the Mast
 父王|井	Father|Well
 牆上	on the wall
@@ -9709,6 +9802,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 用法：稅率 <0-60>，例如 稅率 15	Usage: tax <0-60>, for example tax 15
 用法：練 <基本武功> [次數]，例如 練劍十次、practice sword 10	Usage: practice <basic skill> [times], for example practice sword 10
 用腳尖探一探前面的地	feel ahead with the tip of your foot
+用著（按一下收起）	In use (tap to put away)
 用變化的本事換一個模樣，到西岐街上說一聲變	With the art of changes take another shape, and in the street of Xiqi say: I change
 用那兩頭豬	Use the two pigs
 用鐵環把兩條船扣在一起	chain two boats together
@@ -9904,6 +9998,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 百寶箱	treasure box
 百獸坪	Meadow of Beasts
 百靈幡下陰風颯颯，一個接一個的影子走上臺來：聞太師、黃飛虎、三霄、趙公明、比干、伯邑考……走過你身邊時，有幾個向你點了點頭。	Under the banner a cold wind stirs, and one after another shadows come up on the terrace: Grand Preceptor Wen, Huang Feihu, the Three Fairies, Zhao Gongming, Bi Gan, Bo Yikao... As they pass, several of them nod to you.
+皂布直裰	black friar's robe
 的盧	dilu
 的盧|劉備	Dilu|Liu Bei
 的盧|水鏡先生	Dilu|Master Water Mirror
@@ -9930,6 +10025,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 皮甲	leather armour
 皮箱|劍|劍囊	leather case|sword|sword bag
 皮革	Leatherwork
+皮靴	leather boots
 盆|烏盆|窯	pot|black pot|kiln
 盆景	dwarf tree
 盜三寶	The Three Treasures Stolen
@@ -10600,6 +10696,59 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 精細鬼小聲道：「大王說，這葫蘆能裝一千人！叫他名字，他一答應，就吸進去，貼上符，一時三刻化成膿水。可是大王沒說，那個猴子叫什麼。我只聽說，他本來姓孫，師父在兩界山收了他，另外給他取了個混名。」	The imp whispers: 'The King says it holds a thousand people! You call his name, he answers, and he's sucked in, and with a seal on it he's soup in no time. Only the King didn't say what the monkey's called. All I heard is that his surname's Sun, and when his master took him on at the Two Frontiers he gave him another name, for the road.'
 精細鬼把葫蘆塞給你：「你膽子大，你去！到山坡上，口朝地，底朝天，大聲叫他師父給他取的那個名字！」	The imp pushes the gourd at you: 'You're brave, you go! Up on the slope, mouth to the ground, bottom to the sky, and shout the name his master gave him!'
 精細鬼搖了搖葫蘆，裡面咣噹咣噹響，高興極了。過了一會兒，葫蘆裡有人說：「我的娘啊，下半截都化了！」精細鬼揭開蓋子要看，一隻小蟲嗡地飛了出去。他呆了一會兒，把蓋子蓋好，對你說：「我們……就說裝進去過。」	The imp shakes the gourd, which sloshes, and he is delighted. Presently a voice inside says: 'Mercy, I'm melted to the waist!' The imp lifts the lid to see, and a little fly hums out. He stands there a while, puts the lid back, and says to you: 'We'll... say we did have him in there.'
+精良丈八蛇矛	Fine eighteen-foot snake spear
+精良九齒釘鈀	Fine nine-toothed rake
+精良仿湛盧劍	Fine Sword after Zhanlu
+精良太阿劍	Fine Tai'e sword
+精良宣花斧	Fine flower-carved axe
+精良寶雕弓	Fine carved bow
+精良干將劍	Fine Ganjiang sword
+精良捲尖粉底麂皮靴	Fine curled-toe deerskin boots
+精良方天畫戟	Fine halberd
+精良桃木劍	Fine peachwood sword
+精良楊家寶刀	Fine Yang family sabre
+精良水磨八稜鋼鞭	Fine water-polished octagonal steel whips
+精良水磨銀亮熟鐵盔	Fine burnished silver helmet
+精良水磨鋼鞭	Fine polished steel whip
+精良涯角槍	Fine Ends-of-the-Earth Spear
+精良渾鐵棍	Fine solid iron staff
+精良火尖槍	Fine Fire-Tipped Spear
+精良熟銅鐧	Fine bronze mace
+精良狀元袍	Fine Zhuangyuan's robe
+精良狼牙棒	Fine wolf-tooth mace
+精良猼訑皮	Fine hide of a bodi
+精良皂布直裰	Fine black friar's robe
+精良皮甲	Fine leather armour
+精良絨穿錦繡黃金甲	Fine brocaded golden armour
+精良莫邪劍	Fine Moye sword
+精良藤甲	Fine Rattan armour
+精良虎皮	Fine tiger skin
+精良虎皮甲	Fine tiger-skin armour
+精良誅仙劍	Fine Immortal-Slaying Sword
+精良道袍	Fine Taoist robe
+精良都督佩劍	Fine Commander's sword
+精良銅瓜錘	Fine bronze melon hammer
+精良鋼刀	Fine steel blade
+精良鋼叉	Fine Steel fork
+精良鋼鞭	Fine steel whip
+精良鐵劍	Fine iron sword
+精良鐵甲	Fine iron armour
+精良鐵界箍	Fine iron headband
+精良鐵盔	Fine iron helmet
+精良鐵網靴	Fine iron mail boots
+精良鐵錘	Fine iron hammer
+精良鑌鐵棍	Fine iron staff
+精良長槍	Fine long spear
+精良雁翎鎖子甲	Fine Goose-feather mail
+精良雪花鑌鐵戒刀	Fine Snowflake Friar's Knife
+精良青鋒飛劍	Fine Azure Edge flying sword
+精良青龍偃月刀	Fine Green Dragon Crescent Blade
+精良飛石囊	Fine pouch of throwing stones
+精良鬼頭刀	Fine ghost-head sabre
+精良魚腸劍	Fine Fish-Gut Sword
+精良鵲畫弓	Fine magpie-painted bow
+精良黃忠的大刀	Fine Huang Zhong's Great Blade
+精良齊眉棍	Fine eyebrow-high staff
 精（量表）	E
 糧倉	Granary
 糧草	provisions
@@ -10673,6 +10822,59 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 結果輕輕擦中，$n似乎沒什麼感覺。	It brushes lightly; $n hardly seems to feel it.
 結果這一擊勢大力沉，$n整個人飛了出去！	The blow lands with crushing force, and $n is sent flying!
 結果重重擊中，$n悶哼一聲，嘴角滲出血來！	A heavy blow; $n grunts, blood trickling from the mouth!
+絕品丈八蛇矛	Peerless eighteen-foot snake spear
+絕品九齒釘鈀	Peerless nine-toothed rake
+絕品仿湛盧劍	Peerless Sword after Zhanlu
+絕品太阿劍	Peerless Tai'e sword
+絕品宣花斧	Peerless flower-carved axe
+絕品寶雕弓	Peerless carved bow
+絕品干將劍	Peerless Ganjiang sword
+絕品捲尖粉底麂皮靴	Peerless curled-toe deerskin boots
+絕品方天畫戟	Peerless halberd
+絕品桃木劍	Peerless peachwood sword
+絕品楊家寶刀	Peerless Yang family sabre
+絕品水磨八稜鋼鞭	Peerless water-polished octagonal steel whips
+絕品水磨銀亮熟鐵盔	Peerless burnished silver helmet
+絕品水磨鋼鞭	Peerless polished steel whip
+絕品涯角槍	Peerless Ends-of-the-Earth Spear
+絕品渾鐵棍	Peerless solid iron staff
+絕品火尖槍	Peerless Fire-Tipped Spear
+絕品熟銅鐧	Peerless bronze mace
+絕品狀元袍	Peerless Zhuangyuan's robe
+絕品狼牙棒	Peerless wolf-tooth mace
+絕品猼訑皮	Peerless hide of a bodi
+絕品皂布直裰	Peerless black friar's robe
+絕品皮甲	Peerless leather armour
+絕品絨穿錦繡黃金甲	Peerless brocaded golden armour
+絕品莫邪劍	Peerless Moye sword
+絕品藤甲	Peerless Rattan armour
+絕品虎皮	Peerless tiger skin
+絕品虎皮甲	Peerless tiger-skin armour
+絕品誅仙劍	Peerless Immortal-Slaying Sword
+絕品道袍	Peerless Taoist robe
+絕品都督佩劍	Peerless Commander's sword
+絕品銅瓜錘	Peerless bronze melon hammer
+絕品鋼刀	Peerless steel blade
+絕品鋼叉	Peerless Steel fork
+絕品鋼鞭	Peerless steel whip
+絕品鐵劍	Peerless iron sword
+絕品鐵甲	Peerless iron armour
+絕品鐵界箍	Peerless iron headband
+絕品鐵盔	Peerless iron helmet
+絕品鐵網靴	Peerless iron mail boots
+絕品鐵錘	Peerless iron hammer
+絕品鑌鐵棍	Peerless iron staff
+絕品長槍	Peerless long spear
+絕品雁翎鎖子甲	Peerless Goose-feather mail
+絕品雪花鑌鐵戒刀	Peerless Snowflake Friar's Knife
+絕品青鋒飛劍	Peerless Azure Edge flying sword
+絕品青龍偃月刀	Peerless Green Dragon Crescent Blade
+絕品飛石囊	Peerless pouch of throwing stones
+絕品鬼頭刀	Peerless ghost-head sabre
+絕品魚腸劍	Peerless Fish-Gut Sword
+絕品鵲畫弓	Peerless magpie-painted bow
+絕品黃忠的大刀	Peerless Huang Zhong's Great Blade
+絕品齊眉棍	Peerless eyebrow-high staff
 絕壁	Precipice
 絕招|應招|破綻	Special moves|Answering|Openings
 絕招…	Special moves…
@@ -10690,6 +10892,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 給過路人住的屋子，桌上永遠有一壺熱茶。	A house for travellers, with a pot of hot tea always on the table.
 給郭槐遞話	A Word to Guo Huai
 給錢…	Give money…
+絨穿錦繡黃金甲	brocaded golden armour
 統制	Commander
 絲帶|鋸	Silk belt|Saw
 絲線軟軟的，黏在手上，另一頭輕輕扯了扯，像在問：誰？你把它放了回去。泉水那邊，笑聲停了一停，又響了起來。	It is soft, and clings, and something at the other end gives a gentle tug, as if to ask: who? You put it back. Over by the spring the laughter stops a moment, and goes on.
@@ -11792,6 +11995,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 行樂圖	Pleasure Scroll
 行禮	pay respects
 行者	the Pilgrim
+行者打扮	The Pilgrim's garb
+行者裝束	The Pilgrim's Garb
 行醫	doctor
 行雨	Bringing the Rain
 術|術字門	arts|the Gate of Arts
@@ -11840,6 +12045,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 補好的白衣	The White Coat Mended
 裝什麼？例如 fill 酒袋	Fill what? For example fill wineskin
 裝作買糖，遠遠跟著	Pretend to buy sweets, and follow at a distance
+裝備	Gear
 裝備…	Gear…
 裝水 fill <酒袋>：在水邊裝清水，在客店向小二裝酒	fill <wineskin>: fill with water beside water, or with wine from the waiter at the inn
 裝水／裝酒	Fill with water / wine
@@ -11954,6 +12160,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 要寫一個標題。	Please write a title.
 要寫內容。	Please write something.
 要找{0}交差。	You need to report to {0}.
+要找個鐵匠幫你淬煉（自己動手，鍛造要 {0} 級）。	Find a smith to temper it for you (to do it yourself, Forging must be level {0}).
 要放棄哪一個？{0}	Give up which one? {0}
 要替李妃伸冤，先得叫郭槐親口招認。可郭槐是當朝太后身邊的紅人，又是宮中舊人，嚴刑也逼不出一個字。包公和公孫策商量，想出一條裝神弄鬼的妙計。	To right Consort Li's wrong, Guo Huai himself had to confess. But he was the favourite of the dowager empress, an old hand of the palace, and no torture would get a word out of him. Lord Bao and Gongsun Ce put their heads together and thought of a trick with ghosts.
 要確認的話，請打 retire {0}	To confirm, type retire {0}
@@ -12254,6 +12461,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 護心鏡	heart-guard mirror
 護扇	Guarding the Fan
 護扇|那猴子|孫悟空	guarding the fan|that monkey|Sun Wukong
+護甲 {0}	Armour {0}
 護皇槓	Guarding the Imperial Tribute
 護花	Guarding the Flowers
 護身破了	guard broken
@@ -12468,6 +12676,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 蹲下來，看草叢裡的兔子	squat down and look at the rabbits
 躍	leap
 躍馬檀溪	Leaping the Tan Stream
+身	body
+身上有四處可以穿戴：身、頭、腳、佩（掛在腰間的東西）；湊齊同一套的幾件，會多一份好處（鑑定看得到）	There are four places to wear things: body, head, feet and belt. Several pieces of one set give something extra (identify shows it)
 身上的護身符化成了灰。	The protective charm on you crumbles to ash.
 身世|你是誰	your story|who are you
 身子|借屍還魂	body|returning in another's corpse
@@ -13295,13 +13505,20 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 鐵槍	iron spear
 鐵爐	Forge
 鐵環	ring
+鐵甲	iron armour
+鐵甲軍	Ironclad
+鐵界箍	iron headband
+鐵盔	iron helmet
 鐵礦	iron ore
 鐵笛|曲子	Iron flute|Tune
+鐵網靴	iron mail boots
 鐵錘	iron hammer
+鐵錘落處火星四濺，往水裡一浸，「嗤」的一聲白氣直冒：{0}淬成了{1}！	Sparks fly under the hammer; into the water it goes, and with a hiss the steam shoots up: {0} has become {1}!
 鐵門後面有人在低聲哭，是個老人的聲音。	Someone weeps low behind the iron door, an old man by the voice.
 鐵閂轟然落地。五色神牛馱著一個滿面血淚的大將衝過關來，他在馬上回頭，望了朝歌最後一眼，摘下王冠，丟在塵土裡。	The iron bar crashes down. A five-coloured ox bears through a great general, his face all blood and tears. He turns for one last look toward Zhaoge, takes off his prince's cap and drops it in the dust.
 鐵面金剛	Iron-Faced Vajra
 鐵面金剛|金剛掌	Iron-Faced Vajra|Vajra Palm
+鑌鐵	fine steel
 鑌鐵棍	iron staff
 鑑定	Identify
 鑑定 identify <物品>：看清楚東西有什麼用	identify <item>: see exactly what something does
@@ -13371,6 +13588,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 門裡沒有燈。過了一會兒，有人自言自語似地唸：「難，難，難，道最玄。」聲音很低，剛剛好讓門外的人聽見。	There is no light within. After a while someone murmurs as if to himself: 'Hard, hard, hard: the Way is deep.' Very low, and just loud enough for one outside the door.
 門開了一條縫，童子歪著頭問：「哪一位？」你報了一長串名號，他說：「我記不得許多。」你想了想，說：「就說，有個人來過。」	It opens a crack and the boy puts his head on one side: 'Who?' You give a long list of titles. 'I can't remember all that.' You think. 'Say somebody came.'
 閃避	Dodge
+閃避 +{0}%	dodge +{0}%
 閉上眼睛，數自己的呼吸	shut your eyes and count your breaths
 閉眼	shut your eyes
 閉關	shut the pass
@@ -13694,6 +13912,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 雪壁	Snow Wall
 雪夜上梁山	Up Mount Liang on a Snowy Night
 雪峰	snow peak
+雪花鑌鐵戒刀	Snowflake Friar's Knife
 雪落在松針上，沒有聲音。這裡的雪每天有人掃，每天又積滿。	Snow falls without a sound on the pine needles. Every day someone sweeps it, and every day it is deep again.
 雲	clouds
 雲中子進劍	The Wooden Sword of Yunzhongzi
@@ -13860,6 +14079,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 須菩提祖師	Patriarch Subhuti
 領教	match
 領頭的掂了掂，看看那孩子，又丟回來一小串：「給他買個餅。」	The leader weighs it in his hand, looks at the boy, and tosses back a small string: 'Buy him a cake.'
+頭	head
 頭|飛頭	head|flying head
 頭部	head
 頭髮	pluck

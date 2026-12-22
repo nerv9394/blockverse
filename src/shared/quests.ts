@@ -51,7 +51,7 @@ export interface QuestDef extends Rec {
     | { tale: { stages: TaleStage[] } };
   /** A tale's endings, each with its own farewell and (else the errand's) reward. */
   endings?: Record<string, { done: string; reward?: QuestDef["reward"] }>;
-  reward: { exp?: number; pot?: number; money?: number; item?: { id: string; count: number }; cultivator?: boolean;
+  reward: { exp?: number; pot?: number; money?: number; item?: { id: string; count: number }; items?: { id: string; count: number }[]; cultivator?: boolean;
     /** 功名 granted (C.degrees id; never lowers what is held). */
     degree?: string;
     /** 革去功名: every degree of this track is taken away. */

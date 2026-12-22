@@ -817,7 +817,26 @@ function nextGuide() {
   return C.quests.filter((q) => q.guide !== undefined).sort((a, b) => a.guide! - b.guide!).find((q) => game.questOpen(p, q));
 }
 /** Where 帶路 takes you now: the quest's target while it is unfinished, else who to report to, else the next guide giver. */
-function guideTarget(): { x: number; y: number; name: string } | undefined {
+/** The nearest place in the wild to dig `item` from: a cell to stand on, and which way to dig (newcomer playtest 2026-12-22:
+ *  「出城挖材料」 left one in the shop with nothing red to press). Kept while you stand still. */
+let digSpotFor = "", digSpot: { x: number; y: number; name: string; dig: DirId } | undefined;
+function nearestDig(item: string): typeof digSpot {
+  const p = me(), key = `${p.x},${p.y},${item},${p.inventory[item] ?? 0},${game.world.seed}`;
+  if (key === digSpotFor) return digSpot;
+  digSpotFor = key; digSpot = undefined;
+  let tries = 0;
+  for (let r = 0; r <= 40 && tries < 12; r++) for (let dx = -r; dx <= r && tries < 12; dx++) for (const dy of new Set([r - Math.abs(dx), Math.abs(dx) - r])) {
+    const x = p.x + dx, y = p.y + dy;
+    if (game.world.placeAt(x, y)?.place || game.world.isTown(x, y) || !canStep(p, game.world.get(x, y))) continue;
+    const dig = (Object.keys(DIRS) as DirId[]).find((d) => { const t = C.tiles.get(game.world.get(x + DIRS[d].dx, y + DIRS[d].dy)); return t?.drop === item && diggable(x + DIRS[d].dx, y + DIRS[d].dy); });
+    if (!dig) continue;
+    tries++;
+    if (r && !pathStep(p.x, p.y, x, y, Math.max(WALK_SPAN, r + 8))) continue;
+    return (digSpot = { x, y, name: tr(C.tiles.get(game.world.get(x + DIRS[dig].dx, y + DIRS[dig].dy))!.name), dig });
+  }
+  return undefined;
+}
+function guideTarget(): { x: number; y: number; name: string; dig?: DirId } | undefined {
   const p = me();
   const m = p?.martial;
   if (!m) return undefined;
@@ -825,9 +844,10 @@ function guideTarget(): { x: number; y: number; name: string } | undefined {
     let best: { x: number; y: number; name: string } | undefined;
     let bd = Infinity;
     for (const n of game.npcs.values()) {
-      if ((n.id !== id && !n.id.startsWith(id + "#")) || n.dead) continue;
+      const def = C.npcs.get(n.id);
+      if ((n.id !== id && def?.countsAs !== id) || n.dead) continue;
       const d = Math.abs(n.x - p.x) + Math.abs(n.y - p.y);
-      if (d < bd) { bd = d; best = { x: n.x, y: n.y, name: C.npcs.get(id)?.name ?? id }; }
+      if (d < bd) { bd = d; best = { x: n.x, y: n.y, name: def?.name ?? id }; }
     }
     return best;
   };
@@ -838,6 +858,7 @@ function guideTarget(): { x: number; y: number; name: string } | undefined {
     if (q.guide === undefined) return undefined; // only the newcomer's steps are walked to; later ones are for finding out
     const g = q.goal;
     if ("kill" in g && a.progress < g.kill.count) return npcSpot(g.kill.npc);
+    if ("bring" in g && (p.inventory[g.bring.item] ?? 0) < g.bring.count) { const at = nearestDig(g.bring.item); if (at) return at; }
     if ("visit" in g && !a.progress) { const r = game.world.places.findRoom(g.visit.room); if (r) return { ...r, name: g.visit.name }; }
     return npcSpot(q.giver);
   }
@@ -1146,7 +1167,9 @@ function onEvent(e: SessionEvent): void {
       }
       scheduleSave();
       if (e.mine) {
-        if (e.message) out(e.message, "good");
+        // what is said when an errand is taken or reported is story: it stays until tapped (newcomer playtest 2026-12-22: the
+        // menu closed with it, so nobody ever saw it)
+        if (e.message) out(e.message, a.type === "quest" || a.type === "report" ? "good tale" : "good");
         if (e.message && (TALK_ACTIONS.has(a.type) || (a.type === "clan" && a.op === "say"))) chatOut(e.message, "mine");
         carryOn();
         if (a.type === "create" || a.type === "admit") { finishCreation(); return; }
@@ -2113,9 +2136,11 @@ function mainChips(): Chip[] {
   if (lead && (lead.x !== p.x || lead.y !== p.y)) now.push({ label: tr("帶路→{0}", lead.name), cls: "primary", onTap: leadWay });
   // arrived where 帶路 led (playtest 2026-12-17: the one you came for was hidden in the room card's turning name line): a
   // button of their own, opening what you can do with them
+  else if (lead?.dig) now.push({ label: tr("挖{0}・{1}", tr(DIRS[lead.dig].zh), lead.name), cls: "primary", onTap: () => run(`dig ${lead.dig}`) });
   else if (lead && !m.fight) {
     const who = game.npcsAt(p.x, p.y).find((n) => n.def.name === lead.name);
-    if (who) now.push({ label: tr("{0}…", who.def.name), cls: "primary", onTap: () => { menuTitle = who.def.name; npcChips(who.def); } });
+    if (who && isPrey(who.def)) now.push(cmd(tr("殺{0}", who.def.name), `kill ${who.def.name}`, "primary"));
+    else if (who) now.push({ label: tr("{0}…", who.def.name), cls: "primary", onTap: () => { menuTitle = who.def.name; npcChips(who.def); } });
   }
   if (Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) now.push(cmd(tr("全部撿起"), "get all"));
   if (!m.fight && !m.journey && walledIn(game, p)) now.push(cmd(tr("脫困"), "recall", "primary"));
@@ -2384,6 +2409,10 @@ function itemChips(id: string): void {
 function mastersNote(): void {
   out(tr("基本功可以向武館的王教頭學；進階武功要拜師。鎮上和附近都有高人，各有各的脾氣，收不收你要自己去問。（不知道找誰的話，問問王教頭）"), "sys");
 }
+/** Is this one what an errand in hand asks you to fight, with some still to go? */
+function isPrey(n: NpcDef): boolean {
+  return actives(me().martial!.quests).some((x) => { const g = C.quests.get(x.id)?.goal; return !!g && "kill" in g && (g.kill.npc === n.id || g.kill.npc === n.countsAs) && x.progress < g.kill.count; });
+}
 function npcChips(n: NpcDef, group?: string): void {
   const m = me().martial!;
   const keep = (line: string) => () => { run(line); npcChips(n, group); };
@@ -2409,12 +2438,21 @@ function npcChips(n: NpcDef, group?: string): void {
     }
   }
   if (n.bank) trade.push({ label: tr("全部存入"), onTap: keep("deposit all") }, { label: tr("全部取出"), onTap: keep("withdraw all") });
-  const fightChips: Chip[] = n.beast ? [cmd(tr("殺"), `kill ${n.name}`, "fight")] : [cmd(tr("比試"), `fight ${n.name}`), cmd(tr("殺"), `kill ${n.name}`, "fight")];
+  const blow = cmd(tr("殺"), `kill ${n.name}`, isPrey(n) ? "primary" : "fight");
+  const fightChips: Chip[] = n.beast ? [blow] : [cmd(tr("比試"), `fight ${n.name}`), blow];
   const quests: Chip[] = [];
   const heldHere = actives(m.quests).filter((x) => C.quests.get(x.id)?.giver === n.id);
   // taking an errand or reporting closes the menu (playtest 2026-12-17: it stayed open over the 帶路 that the errand brings)
   const done = (line: string) => () => { run(line); showMain(); };
-  if (heldHere.length) quests.push({ label: tr("交差"), cls: "primary", onTap: done(`report ${n.name}`) });
+  // red only when it is done; until then the red one is what is left to do here (newcomer playtest 2026-12-22: 王教頭's 交差 was
+  // red from the start, and tapping it over and over led nowhere)
+  if (heldHere.some((x) => game.questReady(me(), x))) quests.push({ label: tr("交差"), cls: "primary", onTap: done(`report ${n.name}`) });
+  else if (heldHere.length) {
+    const goal = C.quests.get(heldHere[0].id)!.goal;
+    const lesson = "skill" in goal ? teach.find((c) => c.label.startsWith(tr("學{0} {1}", skillName(goal.skill.id), m.skills[goal.skill.id]?.lv ?? 0))) : undefined;
+    if (lesson) { teach.splice(teach.indexOf(lesson), 1); quests.push({ ...lesson, cls: lesson.cls === "back" ? "back" : "primary" }); }
+    quests.push({ label: tr("交差・還沒辦成"), cls: "back", onTap: keep(`report ${n.name}`) });
+  }
   else if (!n.beast && actives(m.quests).length < QUEST_MAX && C.quests.find((q) => q.giver === n.id && !q.askTopic && game.questOpen(me(), q) && m.exp >= (q.minExp ?? 0))) quests.push({ label: tr("接任務"), cls: "primary", onTap: done(`quest ${n.name}`) });
   const asks: Chip[] = npcTopics(n).map((t) => ({ label: tr("問{0}", t), onTap: keep(`ask ${n.name} about ${t}`) }));
   // anything else you heard of: type it after the name
@@ -2727,7 +2765,7 @@ function layoutNav(): void {
   // a fight needs its buttons: the map steps aside until it is over
   const showMap = panel === "map" && !!p?.character && !p.martial?.fight;
   // the map takes the place of the buttons AND the dock, in exactly their height, so the text above never moves when
-  // they swap; the way back sits under the joystick (owner 2026-12-15: swapping made the text jump; an overlay was hard
+  // they swap; the way back stands on the map's far side from the joystick (owner 2026-12-15: swapping made the text jump; an overlay was hard
   // to use; the bottom row may go too so the map shows more)
   const nav = $("navbar"), deck = document.querySelector<HTMLElement>(".deck")!, dock = $("dock");
   const controls = document.querySelector<HTMLElement>(".controls")!;
@@ -2746,8 +2784,8 @@ function layoutNav(): void {
     nav.hidden = false;
     nav.style.height = `${h}px`;
     mapFit = h;
-    // the joystick and the way back fit the strip
-    const knob = `${Math.max(36, Math.min(112, h - 16 - 42))}px`;
+    // the joystick fits the strip
+    const knob = `${Math.max(36, Math.min(112, h - 16))}px`;
     $("stick").style.width = knob; $("stick").style.height = knob;
   }
   $("hereLabel").textContent = mapShown ? tr("按鈕") : tr("地圖");
@@ -3466,7 +3504,9 @@ function stickMove(e: PointerEvent): void {
   clearInterval(walkTimer);
   if (dir) { stickHeld = true; step(dir); walkTimer = window.setInterval(() => { if (stickDir) step(stickDir); }, 300); }
 }
-stickEl.addEventListener("pointerdown", (e) => {
+// the whole column takes the thumb, so one that comes down a little below the ring still walks south
+stickEl.parentElement!.addEventListener("pointerdown", (e) => {
+  if (stickEl.hidden) return;
   e.preventDefault();
   stopWalk();
   try { stickEl.setPointerCapture(e.pointerId); } catch { /* ignore */ }
@@ -3485,7 +3525,7 @@ function stickEnd(tap: boolean): void {
 }
 stickEl.addEventListener("pointerup", () => stickEnd(true));
 stickEl.addEventListener("pointercancel", () => stickEnd(false));
-stickEl.addEventListener("touchend", (e) => e.preventDefault(), { passive: false });
+stickEl.parentElement!.addEventListener("touchend", (e) => e.preventDefault(), { passive: false });
 mapEl.addEventListener("pointerup", () => endMapTouch(true));
 mapEl.addEventListener("pointercancel", () => endMapTouch(false));
 // iPhone zooms on a quick second tap: the map never zooms (the page has touch-action: manipulation)

@@ -1803,7 +1803,7 @@ export class Game {
       if (k) a.m.virtue = (a.m.virtue ?? 0) + k;
       for (const act of actives(a.m.quests)) {
         const q = C.quests.get(act.id);
-        if (q && "kill" in q.goal && q.goal.kill.npc === d.id && act.progress < q.goal.kill.count) {
+        if (q && "kill" in q.goal && (q.goal.kill.npc === d.id || q.goal.kill.npc === C.npcs.get(d.id)?.countsAs) && act.progress < q.goal.kill.count) {
           act.progress += 1;
           this.emit({ to: a.id, text: tr("（任務「{0}」：{1}{2}）", q.name, this.goalOf(q, act.progress), act.progress >= q.goal.kill.count ? tr("，可以回去交差了") : "") });
         }
@@ -1818,7 +1818,7 @@ export class Game {
       if (k) bm.virtue = (bm.virtue ?? 0) + k;
       for (const act of actives(bm.quests)) {
         const q = C.quests.get(act.id);
-        if (q && "kill" in q.goal && q.goal.kill.npc === d.id && act.progress < q.goal.kill.count) {
+        if (q && "kill" in q.goal && (q.goal.kill.npc === d.id || q.goal.kill.npc === C.npcs.get(d.id)?.countsAs) && act.progress < q.goal.kill.count) {
           act.progress += 1;
           this.emit({ to: boss.id, text: tr("（任務「{0}」：{1}{2}）", q.name, this.goalOf(q, act.progress), act.progress >= q.goal.kill.count ? tr("，可以回去交差了") : "") });
         }

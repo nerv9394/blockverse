@@ -212,9 +212,11 @@ body.typing-off .minimap { grid-auto-rows: 30px; }
 .deck .chips.row { flex-wrap: wrap; align-content: flex-start; overflow-y: auto; overflow-x: hidden; height: 100%; }
 .deck .chips.row.more { -webkit-mask-image: none; mask-image: none; }
 .navbar { position: relative; box-sizing: border-box; overflow: hidden; align-items: flex-start; }
-/* with the map up, the dock goes too; the way back sits under the joystick */
-.stickcol { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; align-self: stretch; }
-.panelback { min-height: 36px; padding: 0 14px; font-size: 14px; }
+/* with the map up, the dock goes too; the way back stands on the map's far side, a tall narrow one, away from the thumb (owner
+   2026-12-22: 「南行易按到按鈕 button」: it used to sit under the joystick). The whole column round the joystick is the joystick. */
+.stickcol { flex: none; display: flex; align-items: center; justify-content: center; align-self: stretch; padding: 0 2px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.navbar { gap: 8px; }
+.chip.panelback { flex: none; align-self: stretch; width: 34px; min-width: 34px; min-height: 0; padding: 0; font-size: 14px; writing-mode: vertical-rl; letter-spacing: 4px; display: grid; place-items: center; }
 
 /* ===== look (owner 2026-12-17: make the UI striking). Same boxes and heights as above, so layoutNav measures the same;
    only paint: a lamplit scroll of rice paper read at night, lacquer and gold leaf for the controls, cinnabar seals. ===== */

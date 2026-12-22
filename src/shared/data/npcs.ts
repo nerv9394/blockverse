@@ -6864,4 +6864,29 @@ export const NPCS: NpcDef[] = [
     ask: { "松香|搬柴|洞裡": "小狐狸道：「老的喝醉了酒，露出尾巴，給相爺看見了，那是老的不好。可是洞裡還有十幾個小的，連人話都不會說。他們要堵住洞口，放火。皮要拿去做袍子，送給宮裡的娘娘。」",  },
     
   },
+  // ---------- the rest of 南門's pack (newcomer playtest 2026-12-22: one dog, eighty seconds to come back, three wanted) ----------
+  {
+    id: "yegou2", name: "黃毛野狗", ids: ["yellow dog", "huang gou"], countsAs: "yegou", gender: "male", tags: ["野獸"], beast: true,
+    desc: "一隻黃毛野狗，少了半隻耳朵，叫得最兇，跑得也最快。",
+    home: { gate: "s", dist: 4 }, wander: { chance: 0.15, radius: 3 },
+    chat: ["黃毛野狗在地上嗅來嗅去。", "黃毛野狗對著你低聲咆哮。"],
+    ask: {},
+    skills: { unarmed: 6, dodge: 6 }, exp: 30, qi: 50, attrs: { str: 8, dex: 12, con: 8 },
+    moves: [{ text: "$N撲上來，張口就咬$n的$l。" }, { text: "$N前爪一揮，抓向$n的$l。" }],
+    defend: ["$n夾著尾巴向旁邊一跳，避開了。", "$n一縮頭，這招落了空。"],
+    drops: [{ item: "goupi", chance: 0.6 }],
+    reward: { exp: 10 }, respawn: 40,
+  },
+  {
+    id: "yegou3", name: "黑背野狗", ids: ["black dog", "hei gou"], countsAs: "yegou", gender: "male", tags: ["野獸"], beast: true,
+    desc: "一隻黑背野狗，肋骨一根一根數得出來，眼睛盯著你手裡有沒有吃的。",
+    home: { gate: "s", dist: 5 }, wander: { chance: 0.15, radius: 3 },
+    chat: ["黑背野狗在地上嗅來嗅去。", "黑背野狗對著你低聲咆哮。"],
+    ask: {},
+    skills: { unarmed: 6, dodge: 6 }, exp: 30, qi: 50, attrs: { str: 8, dex: 12, con: 8 },
+    moves: [{ text: "$N撲上來，張口就咬$n的$l。" }, { text: "$N前爪一揮，抓向$n的$l。" }],
+    defend: ["$n夾著尾巴向旁邊一跳，避開了。", "$n一縮頭，這招落了空。"],
+    drops: [{ item: "goupi", chance: 0.6 }],
+    reward: { exp: 10 }, respawn: 40,
+  },
 ];

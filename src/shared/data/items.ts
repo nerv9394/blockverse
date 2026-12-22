@@ -85,6 +85,8 @@ export const ITEMS: ItemDef[] = [
   { id: "muniu", name: "木牛", places: null, price: 0 },
   { id: "maidan", name: "麥擔", places: null, price: 0 },
   { id: "gongwenxia", name: "公文匣", places: null, price: 0 },
+  { id: "ximao", name: "舊席帽", places: null, price: 0 },
+  { id: "yanbao", name: "鹽包", places: null, price: 0 },
   { id: "zhuanghe", name: "舊妝盒", places: null, price: 0 },
   { id: "hanjieyao", name: "韓彰的解藥", places: null, price: 0 },
   { id: "fangzhanlu", name: "仿湛盧劍", places: null, price: 0, weapon: { kind: "sword", damage: 42 } },

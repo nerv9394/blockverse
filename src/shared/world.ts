@@ -46,7 +46,7 @@ import { ROAD_STYLE } from "./data/places.js";
  * 44: 皇城 (the throne).
  * 45: 東京 (one great city for 東京校場, 開封府 and 皇城), and rooms nobody could step into mended.
  * 46: 圖中圖: 大內 and 開封府衙 as interiors behind their doors in 東京. */
-export const CURRENT_GEN = 52;
+export const CURRENT_GEN = 53;
 
 /** Terrain from the seed alone. Same seed + same (x, y) => same tile, everywhere. */
 export function generateTile(seed: number, x: number, y: number): string {

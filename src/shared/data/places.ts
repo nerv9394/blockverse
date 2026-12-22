@@ -18,7 +18,7 @@ const QINGSHI_ROOMS: Record<string, RoomText> = {
   },
   store: {
     name: "雜貨鋪",
-    desc: "鋪頭貨架上擺滿日用雜物：繩索、火摺子、乾糧、竹籃，總之樣樣都有少少。",
+    desc: "鋪頭貨架上擺滿日用雜物：繩索、火摺子、乾糧、竹籃，總之樣樣都有一點。",
   },
   smithy: {
     name: "鐵匠鋪",
@@ -4115,6 +4115,430 @@ PLACES.push({
     },
   };
 }
+
+// ---------- world generation 53: 揚州 (《太平廣記·張老》《杜牧》), 濟南府 and 冥府, 陵陽, 順天 (《聊齋志異》, 二拍), 獨樹浦 (〈謝小娥傳〉) ----------
+PLACES.push({
+  id: "yangzhou", name: "揚州", kind: "scene", since: 53,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 9 },
+  scatter: { minDist: 60, maxDist: 130 }, entrance: { x: 0, y: 9, facing: "s" },
+  rows: [
+    "^^DD^^ggLLLLLLLLLgggg",
+    "^^DD^^ggLLLLMLLLLgggg",
+    "ggppppppppppMppppppVg",
+    "gggggggggg:gggggggggg",
+    "##########N##########",
+    "#hhFFF.hh.|.hhh.QQQ.#",
+    "#..FFF....|.....QQQ.#",
+    "W=========|=========E",
+    "#.hh.BB.h.|.h.TTT.h.#",
+    "#....BB...|...TTT...#",
+    "#-----z---Z---z-----#",
+    "#.YYY.....|....JJJJ.#",
+    "#.YYY.hh..|.hh.JJJJ.#",
+    "#=========|=========#",
+    "#.hh..hh..|..hh..hh.#",
+    "##########S##########",
+    "gggggggggg:gggggggggg",
+    "KKKKKKKKKK:KKKKKKKKKK",
+    "~~~~~~~~~~:~~~~~~~~~~",
+  ],
+  legend: { "^": { tile: "stone", room: "yzc_gang" }, "D": { tile: "temple", room: "yzc_daming" }, "g": { tile: "grass", room: "yzc_ye" }, "L": { tile: "water", room: "yzc_hu" }, "M": { tile: "pier", room: "yzc_ershisi" }, "p": { tile: "road", room: "yzc_di" }, "V": { tile: "grass", room: "yzc_gua" }, ":": { tile: "road", room: "yzc_guandao" }, "#": { tile: "citywall", room: "yzc_wall" }, "N": { tile: "gate", room: "yzc_beimen" }, "S": { tile: "gate", room: "yzc_nanmen" }, "W": { tile: "gate", room: "yzc_ximen" }, "E": { tile: "gate", room: "yzc_dongmen" }, "h": { tile: "house", room: "yzc_house" }, ".": { tile: "lane", room: "yzc_lane" }, "|": { tile: "road", room: "yzc_dajie" }, "=": { tile: "road", room: "yzc_dongguan" }, "F": { tile: "hall", room: "yzc_jiedu" }, "Q": { tile: "temple", room: "yzc_qionghua" }, "B": { tile: "herbshop", room: "yzc_beidi" }, "T": { tile: "teahouse", room: "yzc_cha" }, "-": { tile: "water", room: "yzc_he" }, "z": { tile: "pier", room: "yzc_xiaoqiao" }, "Z": { tile: "road", room: "yzc_kaiming" }, "Y": { tile: "inn", room: "yzc_lou" }, "J": { tile: "grass", room: "yzc_yuan" }, "K": { tile: "pier", room: "yzc_matou" }, "~": { tile: "water", room: "yzc_yunhe" } },
+  rooms: {
+    yzc_gang: { name: "蜀岡", desc: "城北一道低低的山岡，傳說地脈一直通到蜀中。" },
+    yzc_daming: { name: "大明寺", desc: "蜀岡上的古寺，松風滿院。後殿供著一位閉目微笑的老和尚的像，是當年六次渡海的鑒真大師。" },
+    yzc_ye: { name: "揚州郊外", desc: "平展展的綠野，楊柳一行一行，風裡有花香。" },
+    yzc_hu: { name: "瘦西湖", desc: "一條瘦瘦長長的湖，畫舫慢慢地搖過去，水面上都是歌聲。" },
+    yzc_ershisi: { name: "二十四橋", desc: "湖上一座窄窄的橋。月亮好的晚上，橋下的水裡也有一座橋、一個月亮。有人說能聽見簫聲。" },
+    yzc_di: { name: "湖堤", desc: "種滿楊柳的長堤，柳絮飛起來像下雪。" },
+    yzc_gua: { name: "園叟的瓜園", desc: "籬笆圍著一小片瓜地，藤蔓長得極好。一間茅屋，門前擺著一輛獨輪車，乾淨得像沒有人用過。" },
+    yzc_guandao: { name: "揚州大道", desc: "通往揚州的大道，騎鶴的沒有，騎驢的很多。" },
+    yzc_wall: { name: "揚州城牆", desc: "青磚城牆，垛口上長著幾叢瓦松。" },
+    yzc_beimen: { name: "拱辰門", desc: "揚州的北門，出去就是瘦西湖和蜀岡。" },
+    yzc_nanmen: { name: "安江門", desc: "揚州的南門，門外就是運河碼頭。" },
+    yzc_ximen: { name: "通泗門", desc: "揚州的西門。" },
+    yzc_dongmen: { name: "利津門", desc: "揚州的東門，鹽車從這裡進進出出。" },
+    yzc_house: { name: "揚州人家", desc: "粉牆裡面，有人在梳頭，有人在拍曲。" },
+    yzc_lane: { name: "揚州小巷", desc: "巷子窄得兩個人要側身才過得去，牆頭探出一枝紫藤。" },
+    yzc_dajie: { name: "小秦淮大街", desc: "貫通南北的大街，賣剪紙的，賣漆器的，賣香粉的，一家挨著一家。" },
+    yzc_dongguan: { name: "東關街", desc: "十里長街，入夜以後燈火比星星還密。" },
+    yzc_jiedu: { name: "淮南節度使府", desc: "節度使的府署，廊下站著三十個換了便衣的士兵，正在互相幫忙把帽子戴歪一點。" },
+    yzc_qionghua: { name: "瓊花觀", desc: "觀裡只有一株花，天下也只有這一株。花大如盤，潔白如玉，八朵小花圍著一團花蕊，風一吹就像要飛走。" },
+    yzc_beidi: { name: "北邸藥鋪", desc: "一間老藥鋪，藥櫃的銅環都磨亮了。櫃檯後面有個小姑娘，用紅頭繩紮著辮子，正低著頭縫東西。" },
+    yzc_cha: { name: "茶肆", desc: "早上皮包水，晚上水包皮。茶肆裡熱氣騰騰，一個麻臉的說書人正把醒木舉在半空。" },
+    yzc_he: { name: "汶河", desc: "穿城的小河，胭脂水染得微微發紅。" },
+    yzc_xiaoqiao: { name: "小橋", desc: "河上的一座小橋，橋欄上坐著納涼的人。" },
+    yzc_kaiming: { name: "開明橋", desc: "城中央的大橋，賣花的人都聚在橋頭，春天一早，滿橋都是芍藥。" },
+    yzc_lou: { name: "綠楊樓", desc: "一座臨河的歌樓，捲著珠簾，絲竹聲從早響到晚。牆上題滿了詩。" },
+    yzc_yuan: { name: "鹽商園林", desc: "園裡的假山是從太湖整座搬來的，竹子是用銀子圍起來的。亭子上的匾寫著「風雅」，漆還沒有乾。" },
+    yzc_matou: { name: "運河碼頭", desc: "鹽船、糧船、花船擠在一起，扛鹽包的漢子喊著號子上上下下。" },
+    yzc_yunhe: { name: "運河", desc: "隋煬帝開的大運河，他坐著龍舟來看花，就沒有再回去。" },
+  },
+});
+PLACES.push({
+  id: "jinanfu", name: "濟南府", kind: "scene", since: 53,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 5 },
+  scatter: { minDist: 70, maxDist: 150 }, entrance: { x: 0, y: 5, facing: "s" },
+  rows: [
+    "^^^LLLLLLL^^^",
+    "#############",
+    "#YYY.hh.CCCM#",
+    "#YYY....CCC.#",
+    "#.....|.....#",
+    "#=====|=====#",
+    "#.hh..|..PP.#",
+    "#.hh.X|..PP.#",
+    "######G######",
+    "gggggg:gggggg",
+    "gggggg:gggggg",
+  ],
+  legend: { "^": { tile: "stone", room: "jnf_shan" }, "L": { tile: "water", room: "jnf_hu" }, "#": { tile: "citywall", room: "jnf_wall" }, "Y": { tile: "hall", room: "jnf_fansi" }, "h": { tile: "house", room: "jnf_house" }, ".": { tile: "lane", room: "jnf_lane" }, "C": { tile: "temple", room: "jnf_chenghuang" }, "M": { tile: "cave", room: "jnf_mingmen", to: "mfu_in" }, "|": { tile: "road", room: "jnf_dajie" }, "=": { tile: "road", room: "jnf_furong" }, "P": { tile: "grass", room: "jnf_baotu" }, "X": { tile: "hut", room: "jnf_xi" }, "G": { tile: "gate", room: "jnf_gate" }, "g": { tile: "grass", room: "jnf_ye" }, ":": { tile: "road", room: "jnf_road" } },
+  rooms: {
+    jnf_shan: { name: "千佛山", desc: "山壁上鑿滿了佛像，一個個都在微笑。" },
+    jnf_hu: { name: "大明湖", desc: "一城山色半城湖，荷葉一直鋪到天邊。" },
+    jnf_wall: { name: "濟南城牆", desc: "厚實的城牆，牆根下冒著泉水。" },
+    jnf_fansi: { name: "藩司衙門", desc: "布政使的衙門。今天是立春前一日，各行商家紮了彩樓，吹吹打打地進來演春，堂上坐著四位穿紅袍的官。" },
+    jnf_house: { name: "濟南人家", desc: "家家泉水，戶戶垂楊。" },
+    jnf_lane: { name: "石板巷", desc: "石板縫裡滲著泉水，腳步聲都是濕的。" },
+    jnf_chenghuang: { name: "濟南城隍廟", desc: "城隍廟裡陰風陣陣，判官的簿子翻開著。廟後有個黑黝黝的洞口，廟祝說，那是給有冤的人走的。" },
+    jnf_mingmen: { name: "廟後洞口", desc: "一個黑黝黝的洞口，往下去。" },
+    jnf_dajie: { name: "歷下大街", desc: "濟南府的大街，賣阿膠的，賣泉水豆腐的，都操著一口爽利的山東話。" },
+    jnf_furong: { name: "芙蓉街", desc: "一條滿是小吃的街，油旋剛出爐，香得人走不動。" },
+    jnf_baotu: { name: "趵突泉", desc: "三股泉水從池底湧起來，像三堆雪，咕嘟咕嘟，日夜不停。" },
+    jnf_xi: { name: "席家", desc: "一間貧寒的屋子，床前擺著一雙老人的鞋，鞋頭朝外。" },
+    jnf_gate: { name: "濟南南門", desc: "濟南府的南門。" },
+    jnf_ye: { name: "濟南郊外", desc: "一望無際的麥田。" },
+    jnf_road: { name: "濟南官道", desc: "往濟南府的官道。" },
+  },
+});
+PLACES.push({
+  id: "lingyang", name: "陵陽", kind: "scene", since: 53,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 60, maxDist: 150 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "TTTTTTT",
+    "TgABCgT",
+    "TgggggT",
+    "TTT:TTT",
+    "TTT:TTT",
+  ],
+  legend: { "T": { tile: "tree", room: "lyx_fill" }, "g": { tile: "grass", room: "lyx_ground" }, ":": { tile: "road", room: "lyx_path" }, "A": { tile: "temple", room: "lyx_shiwang" }, "B": { tile: "hut", room: "lyx_wenshe" }, "C": { tile: "temple", room: "lyx_huabi" } },
+  rooms: {
+    lyx_fill: { name: "陵陽樹林", desc: "黑壓壓的老林子，夜裡有貓頭鷹。" },
+    lyx_ground: { name: "陵陽郊外", desc: "一片草坡，通著幾處人家。" },
+    lyx_path: { name: "陵陽小路", desc: "一條安安靜靜的小路。" },
+    lyx_shiwang: { name: "十王殿", desc: "殿裡塑著十殿閻王，個個像活的一樣。東廊下立著一位判官，綠臉紅鬍子，模樣最是猙獰。夜裡，廊下常常傳出拷打的聲音。" },
+    lyx_wenshe: { name: "文社", desc: "秀才們會文飲酒的地方，牆上貼著各人的文章，朱爾旦那一篇貼在最角落。" },
+    lyx_huabi: { name: "畫壁寺", desc: "一座小小的古寺，兩面牆上畫著散花天女，內中一位垂髫的，拈著花微笑，櫻唇欲動，眼波將流。" },
+  },
+});
+PLACES.push({
+  id: "shuntian", name: "順天", kind: "scene", since: 53,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 80, maxDist: 170 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "#######",
+    "#.ABC.#",
+    "#.....#",
+    "###G###",
+    "ggg:ggg",
+  ],
+  legend: { "#": { tile: "citywall", room: "stx_wall" }, ".": { tile: "road", room: "stx_street" }, "G": { tile: "gate", room: "stx_gate" }, "g": { tile: "grass", room: "stx_out" }, ":": { tile: "road", room: "stx_road" }, "A": { tile: "hut", room: "stx_xing" }, "B": { tile: "grass", room: "stx_shuncheng" }, "C": { tile: "inn", room: "stx_dian" } },
+  rooms: {
+    stx_wall: { name: "順天城牆", desc: "城牆。" },
+    stx_street: { name: "順天街上", desc: "天子腳下，連賣豆汁的說話都帶三分官腔。" },
+    stx_gate: { name: "順天城門", desc: "城門口人來人往。" },
+    stx_out: { name: "順天城外", desc: "城外一條河，釣魚的人不少。" },
+    stx_road: { name: "往順天的路", desc: "通往順天的大路。" },
+    stx_xing: { name: "邢家", desc: "一間清靜的書房，几上供著一塊石頭，玲瓏剔透，峰巒疊秀。快下雨的時候，每個竅裡都會生出雲來，像塞了新棉花。" },
+    stx_shuncheng: { name: "順城門", desc: "城門邊的騾馬市，賣馬的、餵騾的、吹牛的，都在這裡。" },
+    stx_dian: { name: "村酒店", desc: "一間小酒店，櫃後的牆上掛著一張落滿灰塵的弓。店主人話很少，見了少年人總是格外客氣。" },
+  },
+});
+PLACES.push({
+  id: "dushupu", name: "獨樹浦", kind: "scene", since: 53,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
+  scatter: { minDist: 70, maxDist: 160 }, entrance: { x: 0, y: 2, facing: "s" },
+  rows: [
+    "~~~~~~~",
+    "~gABCg~",
+    "~ggggg~",
+    "~~~:~~~",
+    "~~~:~~~",
+  ],
+  legend: { "~": { tile: "water", room: "dsp_fill" }, "g": { tile: "sand", room: "dsp_ground" }, ":": { tile: "road", room: "dsp_path" }, "A": { tile: "hut", room: "dsp_shenlan" }, "B": { tile: "temple", room: "dsp_miaoguo" }, "C": { tile: "hut", room: "dsp_dujia" } },
+  rooms: {
+    dsp_fill: { name: "大江", desc: "潯陽以下的大江，風帆來來去去。" },
+    dsp_ground: { name: "獨樹浦", desc: "江邊一片沙地，孤零零立著一棵樹。" },
+    dsp_path: { name: "江邊小路", desc: "沿江的小路，蘆葦比人高。" },
+    dsp_shenlan: { name: "申蘭家", desc: "一座江邊的大宅，錦繡衣物堆得滿屋都是，箱籠上的封條，寫著別人家的姓。" },
+    dsp_miaoguo: { name: "妙果寺", desc: "江邊的尼寺，井邊有個穿男裝的年輕人在舂米，手很巧，話很少。" },
+    dsp_dujia: { name: "渡家", desc: "渡口人家，門前有一棵很大的樹，樹下曬著漁網。" },
+  },
+});
+
+// The sect grounds enlarged: a door in each leads to an interior of its own (owner 2026-12-22: 「門派地方擴大」)
+{
+  const p = PLACES.find((x) => x.id === "mohuacun-5" && x.until === undefined)!, rows = [...p.rows];
+  rows[5] = "#NNn....hh#";
+  Object.assign(p, { rows, legend: { ...p.legend, "N": { tile: "gate", room: "mh_neimen", to: "mhn_in" }, "n": { tile: "lane", room: "mh_men" } }, rooms: { ...p.rooms, mh_neimen: { name: "丁家莊二門", desc: "一道月洞門，裡面就是丁家莊的內院。" },
+    mh_men: { name: "月洞門前", desc: "巷子盡頭一道月洞門，門邊爬滿了薔薇。" } } });
+}
+{
+  const p = PLACES.find((x) => x.id === "xiankongdao-5" && x.until === undefined)!, rows = [...p.rows];
+  rows[3] = "~Nn..:...h~";
+  Object.assign(p, { rows, legend: { ...p.legend, "N": { tile: "gate", room: "xk_neimen", to: "xkn_in" }, "n": { tile: "lane", room: "xk_men" } }, rooms: { ...p.rooms, xk_neimen: { name: "盧家莊二門", desc: "通往內院的門。" },
+    xk_men: { name: "二門前", desc: "門上掛著一塊木牌：「生人止步，熟人小心腳下。」" } } });
+}
+{
+  const p = PLACES.find((x) => x.id === "wohugou" && x.until === undefined)!, rows = [...p.rows];
+  rows[1] = "stthNLhhtts"; rows[2] = "st..n....ts";
+  Object.assign(p, { rows, legend: { ...p.legend, "N": { tile: "gate", room: "wh_neimen", to: "whn_in" }, "n": { tile: "lane", room: "wh_men" } }, rooms: { ...p.rooms, wh_neimen: { name: "沙家莊內寨門", desc: "通往內寨的木門。" },
+    wh_men: { name: "內寨門前", desc: "粗木釘成的寨門，門楣上釘著一對鹿角。" } } });
+}
+{
+  const p = PLACES.find((x) => x.id === "kunlun" && x.until === undefined)!, rows = [...p.rows];
+  rows[2] = "sUn....ss";
+  Object.assign(p, { rows, legend: { ...p.legend, "U": { tile: "gate", room: "kl_houmen", to: "kln_in" }, "n": { tile: "lane", room: "kl_men" } }, rooms: { ...p.rooms, kl_houmen: { name: "往後山", desc: "通往玉虛宮後山的石門。" },
+    kl_men: { name: "石門前", desc: "廣場邊上一道不起眼的石門，門縫裡飄出雪花來。" } } });
+}
+{
+  const p = PLACES.find((x) => x.id === "jinao" && x.until === undefined)!, rows = [...p.rows];
+  rows[1] = "~~~hNBhh~~~"; rows[2] = "~~~Dn..Z~~~";
+  Object.assign(p, { rows, legend: { ...p.legend, "N": { tile: "gate", room: "ja_houmen", to: "jan_in" }, "n": { tile: "lane", room: "ja_men" } }, rooms: { ...p.rooms, ja_houmen: { name: "往後島", desc: "繞過宮牆，就是後島。" },
+    ja_men: { name: "宮牆邊", desc: "宮牆邊一條小路，地上的腳印什麼樣的都有。" } } });
+}
+{
+  const p = PLACES.find((x) => x.id === "wudang" && x.until === undefined)!, rows = [...p.rows];
+  rows[1] = "^MnN^";
+  Object.assign(p, { rows, legend: { ...p.legend, "N": { tile: "gate", room: "wd_shanmen", to: "wdn_in" }, "n": { tile: "road", room: "wd_men" } }, rooms: { ...p.rooms, wd_shanmen: { name: "往金頂的路", desc: "一條更陡的石階，往雲裡去。" },
+    wd_men: { name: "神道轉角", desc: "神道在這裡分成兩條，一條往紫霄宮，一條往雲上。" } } });
+}
+PLACES.push({
+  id: "mingfu", name: "冥府", kind: "scene", since: 53, inside: true,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 3 },
+  rows: [
+    "^^^^^^^^^",
+    "^EEE^LLL^",
+    "^EEE^LLL^",
+    "^...^...^",
+    "^...:...^",
+    "^CC.:.JJ^",
+    "^CC.:.JJ^",
+    "^^^^I^^^^",
+    "^^^^O^^^^",
+  ],
+  legend: { "^": { tile: "stone", room: "mfu_wall" }, "E": { tile: "temple", room: "mfu_erlang" }, "L": { tile: "hall", room: "mfu_wang" }, ".": { tile: "floor", room: "mfu_yard" }, ":": { tile: "road", room: "mfu_road" }, "C": { tile: "hall", room: "mfu_chenghuang" }, "J": { tile: "hut", room: "mfu_yu" }, "I": { tile: "road", room: "mfu_in" }, "O": { tile: "cave", room: "mfu_out", to: "jnf_chenghuang" } },
+  rooms: {
+    mfu_wall: { name: "陰山", desc: "黑沉沉的石壁，摸上去是冷的，還有點濕。" },
+    mfu_erlang: { name: "灌口二郎殿", desc: "殿裡沒有燈，卻很亮。兩廊的甲士一聲不響。" },
+    mfu_wang: { name: "冥王殿", desc: "殿上掛著「公正無私」的匾，匾後面鼓鼓的，塞著東西。階下擺著一張燒紅的鐵床，和兩根立著的木柱。" },
+    mfu_yard: { name: "冥府", desc: "來來往往的都是影子，沒有腳步聲。" },
+    mfu_road: { name: "黃泉路", desc: "一條灰濛濛的路，兩邊開著紅花，沒有葉子。" },
+    mfu_chenghuang: { name: "城隍衙", desc: "城隍的陰司衙門，門上貼著價目，又用紙糊住了。" },
+    mfu_yu: { name: "陰司監獄", desc: "鐵門後面有人在低聲哭，是個老人的聲音。" },
+    mfu_in: { name: "幽冥界口", desc: "過了這裡，影子就比人先走。" },
+    mfu_out: { name: "回陽的洞口", desc: "洞口有一點天光。" },
+  },
+});
+PLACES.push({
+  id: "dingjia-nei", name: "丁家莊內院", kind: "sect", since: 53, inside: true,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 3 },
+  rows: [
+    "#############",
+    "#AAA.BBB.CCC#",
+    "#AAA.BBB.CCC#",
+    "#...........#",
+    "#DD.fffff.EE#",
+    "#DD.fwwwf.EE#",
+    "#...fffff...#",
+    "#GG...:...HH#",
+    "######I######",
+    "######O######",
+    "#############",
+  ],
+  legend: { "#": { tile: "fence", room: "mhn_wall" }, "A": { tile: "hall", room: "mhn_jian" }, "B": { tile: "hall", room: "mhn_neitang" }, "C": { tile: "hut", room: "mhn_xiu" }, "D": { tile: "hut", room: "mhn_chu" }, "E": { tile: "hut", room: "mhn_ke" }, "f": { tile: "grass", room: "mhn_yuan" }, "w": { tile: "water", room: "mhn_chi" }, "G": { tile: "floor", room: "mhn_wu" }, "H": { tile: "pier", room: "mhn_chuan" }, ".": { tile: "lane", room: "mhn_lang" }, ":": { tile: "road", room: "mhn_yong" }, "I": { tile: "road", room: "mhn_in" }, "O": { tile: "gate", room: "mhn_out", to: "mh_men" } },
+  rooms: {
+    mhn_wall: { name: "院牆", desc: "丁家莊的院牆。" },
+    mhn_jian: { name: "藏劍閣", desc: "架上橫著十幾口劍，正中一個空著的劍架，刻著「湛盧」二字。牆上是丁家三代的劍譜。" },
+    mhn_neitang: { name: "內堂", desc: "丁老夫人起居的內堂，佛龕前點著長明燈，地上鋪著厚厚的毯子，走路沒有聲音。" },
+    mhn_xiu: { name: "月華閣", desc: "窗前擺著琴，琴旁擱著劍，劍穗上打著一個還沒有打完的結。" },
+    mhn_chu: { name: "廚房", desc: "灶上燉著鱸魚，蘆芽剛摘回來，還帶著水。" },
+    mhn_ke: { name: "客房", desc: "收拾得乾乾淨淨的客房，壁上掛著一件藍布斗篷，說是南俠上次留下的。" },
+    mhn_yuan: { name: "後花園", desc: "一園子菊花，丁大爺親手種的。" },
+    mhn_chi: { name: "荷花池", desc: "一池清水，幾尾紅鯉。" },
+    mhn_wu: { name: "演武場", desc: "青磚地上磨出一圈一圈的腳印，兩代人都在這裡轉過。" },
+    mhn_chuan: { name: "船塢", desc: "莊裡的船塢，停著十幾條快船，一聲鑼響就能划進蘆花蕩。" },
+    mhn_lang: { name: "迴廊", desc: "曲曲折折的迴廊，掛著一排鳥籠，籠門都是開著的。" },
+    mhn_yong: { name: "甬道", desc: "通往內堂的石板甬道。" },
+    mhn_in: { name: "二門", desc: "丁家莊的二門，外客到這裡都要通報。" },
+    mhn_out: { name: "莊門", desc: "出了門就是茉花村。" },
+  },
+});
+PLACES.push({
+  id: "lujia-nei", name: "盧家莊內院", kind: "sect", since: 53, inside: true,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 3 },
+  rows: [
+    "#############",
+    "#AAA.BBB.CCC#",
+    "#AAA.BBB.CCC#",
+    "#...........#",
+    "#DD..ggg..EE#",
+    "#DD..gMg..EE#",
+    "#....ggg....#",
+    "#GG...:...HH#",
+    "######I######",
+    "######O######",
+    "#############",
+  ],
+  legend: { "#": { tile: "fence", room: "xkn_wall" }, "A": { tile: "hall", room: "xkn_wuyi" }, "B": { tile: "hall", room: "xkn_zheng" }, "C": { tile: "cave", room: "xkn_di" }, "D": { tile: "hut", room: "xkn_yao" }, "E": { tile: "hut", room: "xkn_chu" }, "g": { tile: "grass", room: "xkn_chang" }, "M": { tile: "floor", room: "xkn_wei" }, "G": { tile: "hut", room: "xkn_zhen" }, "H": { tile: "pier", room: "xkn_shui" }, ".": { tile: "lane", room: "xkn_lang" }, ":": { tile: "road", room: "xkn_yong" }, "I": { tile: "road", room: "xkn_in" }, "O": { tile: "gate", room: "xkn_out", to: "xk_men" } },
+  rooms: {
+    xkn_wall: { name: "莊牆", desc: "盧家莊的內牆。" },
+    xkn_wuyi: { name: "五義廳", desc: "五把一樣高的交椅圍成一圈，沒有上座。最小那把的扶手，給劍刻花了。" },
+    xkn_zheng: { name: "正房", desc: "盧方夫妻的正房，桌上擺著一盤沒有下完的棋。" },
+    xkn_di: { name: "地窖", desc: "韓二爺挖的地窖，四通八達，連主人也說不清通到哪裡。" },
+    xkn_yao: { name: "鏢藥房", desc: "一邊架上是毒，一邊架上是解藥，瓶子一模一樣，只有主人分得清。" },
+    xkn_chu: { name: "大灶", desc: "一口能煮半頭牛的大鍋，徐三爺最常來的地方。" },
+    xkn_chang: { name: "桅場", desc: "一片草地，正中豎著一根高聳入雲的桅杆。" },
+    xkn_wei: { name: "桅杆下", desc: "抬頭望不到頂。桅杆頂上，掛著一只小小的鳥籠。" },
+    xkn_zhen: { name: "盧珍書房", desc: "少莊主的書房，書倒扣在桌上，窗子開著，人不在。" },
+    xkn_shui: { name: "水道", desc: "莊裡通外江的水道，水底下有人在練閉氣。" },
+    xkn_lang: { name: "迴廊", desc: "迴廊的柱子上刻著五個人的身高，每年一道。" },
+    xkn_yong: { name: "甬道", desc: "通往正房的甬道，踩到第七塊磚，要記得往左。" },
+    xkn_in: { name: "二門", desc: "盧家莊的二門。" },
+    xkn_out: { name: "莊門", desc: "出了門就是陷空島的莊園。" },
+  },
+});
+PLACES.push({
+  id: "shajia-nei", name: "沙家莊內寨", kind: "sect", since: 53, inside: true,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 3 },
+  rows: [
+    "^^^^^^^^^^^^^",
+    "^AAA.BBB.CC^^",
+    "^AAA.BBB.CC^^",
+    "^..........^^",
+    "^DD.ggggg.EE^",
+    "^DD.ggggg.EE^",
+    "^...ggggg...^",
+    "^GG...:...HH^",
+    "^^^^^^I^^^^^^",
+    "^^^^^^O^^^^^^",
+    "^^^^^^^^^^^^^",
+  ],
+  legend: { "^": { tile: "stone", room: "whn_wall" }, "A": { tile: "hall", room: "whn_ju" }, "B": { tile: "hut", room: "whn_xiang" }, "C": { tile: "cave", room: "whn_bing" }, "D": { tile: "hut", room: "whn_pi" }, "E": { tile: "hut", room: "whn_chu" }, "g": { tile: "grass", room: "whn_ba" }, "G": { tile: "hut", room: "whn_ke" }, "H": { tile: "grass", room: "whn_yao" }, ".": { tile: "lane", room: "whn_lu" }, ":": { tile: "road", room: "whn_yong" }, "I": { tile: "road", room: "whn_in" }, "O": { tile: "gate", room: "whn_out", to: "wh_men" } },
+  rooms: {
+    whn_wall: { name: "山壁", desc: "寨子靠著山壁。" },
+    whn_ju: { name: "聚獵堂", desc: "獵戶們分獵物的大堂，規矩寫在牆上：老人先拿，孤兒加一份。" },
+    whn_xiang: { name: "姊妹廂房", desc: "一邊擺著繡架，一邊擺著石鎖，中間用一根紅繩隔開。" },
+    whn_bing: { name: "兵器洞", desc: "山洞裡整整齊齊排著獵叉、鐵鞭、藤牌，乾燥得很。" },
+    whn_pi: { name: "皮毛房", desc: "滿屋子的皮毛，熊的，狼的，還有一張小得可憐的，標著「誤傷，悔」。" },
+    whn_chu: { name: "山灶", desc: "一鍋野菌燉山雞，香味飄過了半個山谷。" },
+    whn_ba: { name: "彈弓場", desc: "場子盡頭掛著一排核桃，風一吹就晃。" },
+    whn_ke: { name: "客舍", desc: "給過路人住的屋子，桌上永遠有一壺熱茶。" },
+    whn_yao: { name: "藥圃", desc: "沙員外種的跌打草藥。" },
+    whn_lu: { name: "寨中小路", desc: "踩得結結實實的泥路。" },
+    whn_yong: { name: "寨路", desc: "進寨的路。" },
+    whn_in: { name: "寨門內", desc: "兩個小獵戶抱著弓，裝得很威風。" },
+    whn_out: { name: "寨門", desc: "出了寨門就是臥虎溝。" },
+  },
+});
+PLACES.push({
+  id: "yuxu-nei", name: "玉虛宮後山", kind: "sect", since: 53, inside: true,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 3 },
+  rows: [
+    "^^^^^^^^^^^^^",
+    "^AAA^BBB^CCC^",
+    "^AAA^BBB^CCC^",
+    "^.....:.....^",
+    "^DD.sssss.EE^",
+    "^DD.sTsTs.EE^",
+    "^...sssss...^",
+    "^GG...:...HH^",
+    "^^^^^^I^^^^^^",
+    "^^^^^^O^^^^^^",
+    "^^^^^^^^^^^^^",
+  ],
+  legend: { "^": { tile: "stone", room: "kln_wall" }, "A": { tile: "hall", room: "kln_cang" }, "B": { tile: "temple", room: "kln_jiang" }, "C": { tile: "cave", room: "kln_dan" }, "D": { tile: "hut", room: "kln_yuding" }, "E": { tile: "hut", room: "kln_huang" }, "s": { tile: "grass", room: "kln_song" }, "T": { tile: "tree", room: "kln_tree" }, "G": { tile: "floor", room: "kln_he" }, "H": { tile: "floor", room: "kln_yun" }, ".": { tile: "lane", room: "kln_lu" }, ":": { tile: "road", room: "kln_yong" }, "I": { tile: "road", room: "kln_in" }, "O": { tile: "gate", room: "kln_out", to: "kl_men" } },
+  rooms: {
+    kln_wall: { name: "雪壁", desc: "終年不化的雪壁。" },
+    kln_cang: { name: "藏經閣", desc: "玉簡一排一排，抽出一枚，字自己會亮。" },
+    kln_jiang: { name: "講道堂", desc: "十二個蒲團，坐出了十二個深深淺淺的窩。" },
+    kln_dan: { name: "八景丹房", desc: "爐火是青色的，幾個童子輪流打扇，輪流打盹。" },
+    kln_yuding: { name: "玉鼎真人居所", desc: "牆上畫滿了同一個少年，每一張都是不同的樣子，有鳥，有魚，有一座小廟。" },
+    kln_huang: { name: "黃龍真人居所", desc: "屋裡掛著各色跌打膏藥。" },
+    kln_song: { name: "松雪坪", desc: "雪落在松針上，沒有聲音。這裡的雪每天有人掃，每天又積滿。" },
+    kln_tree: { name: "古松", desc: "千年古松。" },
+    kln_he: { name: "鶴坪", desc: "一群白鶴單腳站著打盹。" },
+    kln_yun: { name: "看雲臺", desc: "往下看是雲，雲下面是人間。" },
+    kln_lu: { name: "石徑", desc: "積雪的石徑。" },
+    kln_yong: { name: "玉階", desc: "一級一級的玉階。" },
+    kln_in: { name: "後山門", desc: "玉虛宮的後山門。" },
+    kln_out: { name: "回宮前", desc: "外頭就是宮前廣場。" },
+  },
+});
+PLACES.push({
+  id: "biyou-nei", name: "碧遊宮後島", kind: "sect", since: 53, inside: true,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 3 },
+  rows: [
+    "~~~~~~~~~~~~~",
+    "~AAA.BBB.CCC~",
+    "~AAA.BBB.CCC~",
+    "~...........~",
+    "~DD.ggggg.EE~",
+    "~DD.ggggg.EE~",
+    "~...ggggg...~",
+    "~GG...:...HH~",
+    "~~~~~~I~~~~~~",
+    "~~~~~~O~~~~~~",
+    "~~~~~~~~~~~~~",
+  ],
+  legend: { "~": { tile: "water", room: "jan_sea" }, "A": { tile: "hall", room: "jan_ting" }, "B": { tile: "temple", room: "jan_wanxian" }, "C": { tile: "cave", room: "jan_gui" }, "D": { tile: "hut", room: "jan_jinling" }, "E": { tile: "hut", room: "jan_wudang" }, "g": { tile: "grass", room: "jan_ping" }, "G": { tile: "sand", room: "jan_tan" }, "H": { tile: "floor", room: "jan_lu" }, ".": { tile: "lane", room: "jan_jing" }, ":": { tile: "road", room: "jan_yong" }, "I": { tile: "road", room: "jan_in" }, "O": { tile: "gate", room: "jan_out", to: "ja_men" } },
+  rooms: {
+    jan_sea: { name: "外海", desc: "島外的大海。" },
+    jan_ting: { name: "聽經石室", desc: "沒有座位，隨便坐。石壁上有爪印，有蹄印，也有手印。" },
+    jan_wanxian: { name: "萬仙堂", desc: "牆上寫滿了弟子的名字，沒有先後，有的名字只是一個腳印。" },
+    jan_gui: { name: "龜靈洞", desc: "洞裡濕濕涼涼的，有很慢很慢的呼吸聲。" },
+    jan_jinling: { name: "金靈殿", desc: "一輛七香車停在殿中，擦得發亮。" },
+    jan_wudang: { name: "無當居", desc: "屋子裡很空，只有一個收拾好的小包袱，好像隨時可以走。" },
+    jan_ping: { name: "百獸坪", desc: "老虎在曬太陽，兔子在老虎背上曬太陽。" },
+    jan_tan: { name: "退潮灘", desc: "潮水退了，留下許多小小的、還不會說話的弟子。" },
+    jan_lu: { name: "丹爐", desc: "誰都可以來煉，所以常常炸。" },
+    jan_jing: { name: "小徑", desc: "兩旁的花看見人來，會自己讓開。" },
+    jan_yong: { name: "大道", desc: "通往萬仙堂的大道。" },
+    jan_in: { name: "後門", desc: "碧遊宮的後門，從來不關。" },
+    jan_out: { name: "回宮前", desc: "外頭就是宮前。" },
+  },
+});
+PLACES.push({
+  id: "wudang-nei", name: "武當山上", kind: "sect", since: 53, inside: true,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 4 },
+  rows: [
+    "^^^^^^^^^^^^^",
+    "^^^^AAAAA^^^^",
+    "^^^^AAAAA^^^^",
+    "^^^^..:..^^^^",
+    "^BB...:...CC^",
+    "^BB...:...CC^",
+    "^^^.ggggg.^^^",
+    "^DD.ggggg.EE^",
+    "^DD...:...EE^",
+    "^^^^^^I^^^^^^",
+    "^^^^^^O^^^^^^",
+  ],
+  legend: { "^": { tile: "stone", room: "wdn_wall" }, "A": { tile: "temple", room: "wdn_jinding" }, "B": { tile: "temple", room: "wdn_nanyan" }, "C": { tile: "hut", room: "wdn_taizi" }, "g": { tile: "grass", room: "wdn_ping" }, "D": { tile: "hut", room: "wdn_zhai" }, "E": { tile: "cave", room: "wdn_quan" }, ".": { tile: "lane", room: "wdn_lu" }, ":": { tile: "road", room: "wdn_jie" }, "I": { tile: "road", room: "wdn_in" }, "O": { tile: "gate", room: "wdn_out", to: "wd_men" } },
+  rooms: {
+    wdn_wall: { name: "絕壁", desc: "萬丈絕壁。" },
+    wdn_jinding: { name: "金頂", desc: "銅鑄的金殿立在天柱峰頂，雷雨夜裡，火球繞著殿頂滾，殿裡的燈卻從來不晃。" },
+    wdn_nanyan: { name: "南巖宮", desc: "嵌在懸崖上的石殿，伸出去一根龍頭香，香爐就在龍頭上，底下什麼都沒有。" },
+    wdn_taizi: { name: "太子坡", desc: "真武當太子的時候讀書的地方，院子裡一口缸，接著四十年的雨水。" },
+    wdn_ping: { name: "練氣坪", desc: "一群道士在草坪上慢慢地動，慢得像雲。" },
+    wdn_zhai: { name: "齋堂", desc: "白菜豆腐，豆腐白菜。" },
+    wdn_quan: { name: "滴水巖", desc: "一滴一滴，滴了不知幾千年，把石頭滴出一隻碗。" },
+    wdn_lu: { name: "山徑", desc: "雲在腳邊走。" },
+    wdn_jie: { name: "天梯", desc: "一千多級石階。" },
+    wdn_in: { name: "一天門", desc: "過了一天門，還有二天門、三天門。" },
+    wdn_out: { name: "下山", desc: "往山下的路。" },
+  },
+});
 
 // ---------- every world now moves up to the newest generation when loaded (Game.upgrade, owner 2026-12-21: 「我唔想留咁多舊
 // data」), so records that ended at an older generation are dropped here: the ones above serve only as the base the newer

@@ -211,7 +211,7 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   records end at 44; the old room keys live on inside it so every NPC and quest still finds its room): six gates, 御街 from
   南薰門 to 宣德門 and the palace, 太師府, 禁軍大營, 校場 in its own walls, 開封府, 樊樓 (酒保 sells), 瓦子 (說話人), 馬行街
   (夜市小販), 大相國寺 (知客僧 ~菜園: 魯智深's willow), 汴河 with 州橋 (牛二 the 潑皮 ~寶刀: 楊志賣刀, done) and 巡街禁軍 who
-  wander. 臨安 followed in gen 51, 蘇州 and 應天府 in gen 52; next sect grounds.
+  wander. 臨安 followed in gen 51, 蘇州 and 應天府 in gen 52, 揚州 and the sect grounds in gen 53.
 - Gen 45 also mends (`mend` in data/places.ts: a copy from 45 with tiles or room keys changed, the old record ending at 44) rooms
   nobody could step into (王九媽家 and 花魁繡房 in 臨安, 鳳臺, 江邊新墳, 嵩高山, 緱氏山巔) and room keys two places shared, where
   `findRoom` sent people to the first (赤壁's 艄公 and 魯肅's boat stood in 長坂坡's river; 宛市, 蘇州閶門). A test checks that
@@ -419,8 +419,19 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   - aggressive ones leave a reader be in the place of the next chapter or the one just read (`sagaGuest`).
   - a story's scene (`GameEvent.scene`: a 迷題 come true, an `act`) stays on the screen until tapped; it used to go after five seconds.
 
+## World generation 53 (owner 2026-12-22: 梁山's other 49, bigger sect grounds and 揚州, more 聊齋 and 二拍, 「試試」 everywhere, 「keep add 劇情 and test」)
+- 梁山's 108 are complete. Every one of the 267 chapters has an `act`.
+- 揚州 (21×19, rooms `yzc_*`; 《太平廣記》, 《唐詩紀事》, 《齊東野語》, 《陶庵夢憶》): 張老 / 韋義方 舊席帽 (say the thread's colour in the druggist's), 杜牧 with two
+  opposed errands (牛僧孺 平安帖 / 李御史 風聞奏事), 瓊花 with two more (老道 守花 / 汪鹽商 移花), 二十四橋, 鑒真, 柳敬亭, coach house, 扛鹽包.
+- 聊齋: 濟南府 (`jnf_*`: 偷桃; 席方平 in two steps, opposed by 羊富翁) with 冥府 as an interior behind the 城隍廟 (`mfu_*`); 陵陽 (`lyx_*`: 陸判 in two steps,
+  畫壁); 順天 (`stx_*`: 石清虛, 藏石 opposed to 奪石).
+- 二拍: 劉東山 (順天 村酒店), 謝小娥 (獨樹浦 `dsp_*`: the twelve words, then 申蘭, open from 120000 where the odds are about half), 懶龍 (蘇州, 一枝梅).
+- 說書先生 has a hidden topic for each of these, and names them under 聊齋.
+- Sect grounds have an inner part behind a door (interiors): 丁家莊內院 `mhn_*`, 盧家莊內院 `xkn_*`, 沙家莊內寨 `whn_*`, 玉虛宮後山 `kln_*`, 碧遊宮後島 `jan_*`,
+  武當山上 `wdn_*`, with 13 people and one repeatable duty each (`duty-*`; `family`, so for disciples only; 武當's is open to anyone).
+- A door's letter in a place's legend must be a free one (崑崙's `N` was taken, which hid 南極仙翁's room), and nobody may live in a door's room.
+
 ## Open (checked 2026-12-22; none of it blocks anything)
-- 梁山: 49 of the 108 still to come (李應, 燕順, 王英, 歐鵬, 蔣敬, 裴宣, 皇甫端, 侯健, 孔明孔亮, 單廷珪魏定國, 楊林鄧飛…).
-- Bigger sect grounds; 揚州; more 聊齋 and 二拍; more opposed pairs where a story has two sides. 《運天月影》 only when the owner says so.
+- More opposed pairs where a story has two sides. 《運天月影》 only when the owner says so.
 - Not tried on a real phone by Claude: the buttons and menus of 2026-12-22, 親手試一試.
 - Every siege is winnable with the men its own lord lends (`node tools/sieges.mjs`); 許攸 and 蘇護 now lend some too.

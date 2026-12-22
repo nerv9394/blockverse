@@ -16,7 +16,7 @@ for (const q of list) {
   m.exp = 3_000_000; m.pot = 500; m.cultivator = !q.mortal; m.realm = 0; m.neili = m.maxNeili = 2000; m.virtue = q.virtue?.min ?? q.virtue?.max ?? 0;
   for (const s of ["unarmed", "sword", "shuixing", "literate", "force"]) m.skills[s] = { lv: 90, xp: 0 };
   if (q.degree) { const d = C.degrees.get(q.degree); m.degrees = { [d.track]: q.degree }; }
-  if (q.family) m.family = q.family;
+  if (q.family) { m.master = C.npcs.list().find((n) => n.master?.family === q.family)?.id; if (!m.master) { bad.push(`${q.id} ${q.name}: nobody teaches ${q.family}`); continue; } }
   m.quests = { list: [], done: {} };
   for (let n = q.needs; n; n = C.quests.get(n)?.needs) m.quests.done[n] = 1;
   const at = (id) => { const n = [...g.npcs.values()].find((x) => x.id === id); if (!n) return false; delete n.dead; p.x = n.x; p.y = n.y; return n; };

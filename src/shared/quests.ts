@@ -1,6 +1,7 @@
 // Quests: what one is (C.quests records) and how a character's quest log is kept.
 import type { Rec } from "./registry.js";
 
+import type { TaleStage } from "./rules/tale.js";
 import { t as tr } from "./i18n.js";
 /** Another way through a 迷題: the same fields as a secret goal's conditions. */
 export interface SecretAlt {
@@ -45,7 +46,11 @@ export interface QuestDef extends Rec {
       alt?: SecretAlt[] } }
     /** 攻城: lead troops against `men` defenders (each counted `wall` times) from `room`; `moveTo` when it falls. */
     /** 守城 (`hold`): you defend `room` against `waves` waves of `men` each, and `wall` counts for your side instead. */
-    | { siege: { room: string; name: string; men: number; wall?: number; hint: string; text: string; moveTo?: string; hold?: boolean; waves?: number } };
+    | { siege: { room: string; name: string; men: number; wall?: number; hint: string; text: string; moveTo?: string; hold?: boolean; waves?: number } }
+    /** Told in stages, with clues, a road, a clock and choices (rules/tale.ts). */
+    | { tale: { stages: TaleStage[] } };
+  /** A tale's endings, each with its own farewell and (else the errand's) reward. */
+  endings?: Record<string, { done: string; reward?: QuestDef["reward"] }>;
   reward: { exp?: number; pot?: number; money?: number; item?: { id: string; count: number }; cultivator?: boolean;
     /** 功名 granted (C.degrees id; never lowers what is held). */
     degree?: string;
@@ -95,7 +100,9 @@ export interface QuestDef extends Rec {
 /** One quest in hand, with its progress. */
 export interface ActiveQuest { id: string; progress: number; waited?: number; since?: number;
   /** 攻城: defenders left, and heartbeats since the troops last ate. */
-  foe?: number; fed?: number; wave?: number }
+  foe?: number; fed?: number; wave?: number;
+  /** A tale: the stage, the clues found in it (choice numbers), steps on the road, whether its scene was told, and how it ended. */
+  stage?: number; clues?: number[]; walked?: number; told?: boolean; ending?: string }
 
 /** A character's quests: those in hand (several at once, up to QUEST_MAX), and how many times each was done. */
 export interface QuestLog {
@@ -136,5 +143,6 @@ export function goalText(q: QuestDef, progress: number, itemName: (id: string) =
   if ("bring" in g) return tr("帶{0}件{1}回來", g.bring.count, itemName(g.bring.item));
   if ("secret" in g) return progress ? tr("{0}（辦成了）", g.secret.hint) : g.secret.hint;
   if ("siege" in g) return progress ? tr("{0}（攻下來了）", g.siege.hint) : g.siege.hint;
+  if ("tale" in g) return g.tale.stages[0].hint;
   return tr("去{0}{1}", g.visit.name, progress ? tr("（去過了）") : "");
 }

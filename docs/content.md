@@ -472,6 +472,15 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   (`answerOf`: a string of blows, one great blow, a trick); a right answer cancels it and opens him up. Those with no art use the basic skills'
   `performs`, which no player can have. 王教頭 explains under 絕招. Measured: 呼延灼 at 600000: 55 % without answering, 80 % with. test/fight.test.mjs.
 
+## Errands with choices (2026-12-22): `goal.tale`, rules/tale.ts
+- Two thirds of the errands were 「go and say a word」 or 「sit still」. A tale is told in stages: clues to find (`clue`, `clues` needed), a road (`walk` steps, then
+  something happens), a clock (`within`, `late`), and choices that cost, need or hurt; `to: "=x"` picks one of `endings`, each with its own farewell and
+  reward. What can be done here shows as red buttons (`choose <id> <n>`); the errand page keeps the clues.
+- 摸鐘 (公孫策, 《夢溪筆談》), 兩頭豬 (師爺, 《折獄龜鑑》, three endings), 七十把鐮刀 (華陰縣令, 《洗冤集錄》), 元宵失子 (宣德門, 《二刻拍案驚奇》, against time, two),
+  棄家贖友 (巴郡 → 南中, 《喻世明言》, a road, two), 板橋店 (東京西水門, 《河東記》, four), 中山狼 (太原, 馬中錫, five).
+- `node tools/playtales.mjs` takes every way through every tale; `checkContent` finds stages and endings no choice leads to.
+- The compiler: data/locale_en.ts must stay one entry a line (on one line its source map took over a minute). New people and errands go in NPCS_MORE / QUESTS_MORE.
+
 ## Open (checked 2026-12-22; none of it blocks anything)
 - More opposed pairs where a story has two sides. 《運天月影》 only when the owner says so.
 - Not tried on a real phone by Claude: the buttons and menus of 2026-12-22, 親手試一試.

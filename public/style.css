@@ -910,3 +910,6 @@ body[data-sky="dawn"] .scenebox .band .sky, body[data-sky="dusk"] .scenebox .ban
 .popup .headback.top { pointer-events: none; }
 .popup .headback.top { font-size: 0; }
 .popup .headback.top #headTitle { font-size: 16px; }
+
+/* a tale's choices: one to a line, whole */
+.chips.grid .chip.line, .chips .chip.line { grid-column: 1 / -1; white-space: normal; text-align: left; justify-content: flex-start; padding: 10px 14px; }

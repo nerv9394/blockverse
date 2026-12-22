@@ -7,7 +7,7 @@ const { CURRENT_GEN } = await import(R + "world.js");
 const { clockAt, weatherAt } = await import(R + "time.js");
 const { nightAt } = await import(R + "time.js").then((m) => ({ nightAt: m.isNight ?? ((t) => { const h = m.clockAt(t).shichen; return h >= 10 || h <= 2; }) }));
 const want = process.argv.slice(2);
-const list = C.quests.list().filter((q) => (want.length ? want.some((w) => q.id === w || q.id.startsWith(w)) : !!q.askTopic));
+const list = C.quests.list().filter((q) => (want.length ? want.some((w) => q.id === w || q.id.startsWith(w)) : !!q.askTopic) && !("tale" in q.goal)); // tales have choices: tools/playtales.mjs
 let ok = 0; const bad = [];
 for (const q of list) {
   const g = new Game("play", CURRENT_GEN);

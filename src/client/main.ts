@@ -19,6 +19,7 @@ import { GuestSession, HostSession, LocalSession, type Session, type SessionEven
 import { hostRoom, joinRoom, joinServerRoom, newRoomCode, peerAvailable, roomServer } from "./net.js";
 import { actKey } from "../shared/rules/saga.js";
 import { performsOf } from "../shared/rules/body.js";
+import { taleChoices } from "../shared/rules/tale.js";
 import { estimate, gapOf } from "../shared/rules/party.js";
 import { aiAvailability, aiReady, aiStart, aiStop, aiTranslate } from "./ai.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
@@ -1671,7 +1672,7 @@ let mainKey = "";
 function stateKey(): string {
   const p = game?.players.get(ME);
   const m = p?.martial;
-  return p && m ? `${!!m.fight}|${m.fight ? !!game.fighter(m.fight.target)?.m.windup : ""}|${m.answer ?? ""}|${!!m.busy}|${!!m.journey}|${m.ally?.npc ?? ""}|${m.neili >= 20}|${quickEat(p, m)?.label ?? ""}|${m.jiali}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}|${Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length}|${history.map((h) => h.line).join("\u0001")}` : "";
+  return p && m ? `${!!m.fight}|${taleChoices(game, p).map((x) => x.quest + x.n).join(",")}|${m.fight ? !!game.fighter(m.fight.target)?.m.windup : ""}|${m.answer ?? ""}|${!!m.busy}|${!!m.journey}|${m.ally?.npc ?? ""}|${m.neili >= 20}|${quickEat(p, m)?.label ?? ""}|${m.jiali}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}|${Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length}|${history.map((h) => h.line).join("\u0001")}` : "";
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>("#dock button")) b.onclick = () => openTab(b.dataset.tab ?? "here");
 
@@ -2155,6 +2156,16 @@ function mainChips(): Chip[] {
     if (who && isPrey(who.def)) now.push(cmd(tr("殺{0}", who.def.name), `kill ${who.def.name}`, "primary"));
     else if (who) now.push({ label: tr("{0}…", who.def.name), cls: "primary", onTap: () => { menuTitle = who.def.name; npcChips(who.def); } });
   }
+  // a tale in hand: what can be done here (rules/tale.ts)
+  // one short thing is a button of its own; several are laid out in full, a line each, with the story over them
+  const can = m.fight ? [] : taleChoices(game, p), pick = (x: (typeof can)[number]) => () => { run(`choose ${x.quest} ${x.n}`); showMain(); };
+  if (can.length === 1 && [...can[0].c.do].length <= 9) now.unshift({ label: can[0].c.do, cls: "primary", onTap: pick(can[0]) });
+  else if (can.length) now.unshift({ label: tr("怎麼辦？（{0}）", can.length), cls: "primary", onTap: () => {
+    const q = C.quests.get(can[0].quest)!, act = actives(m.quests).find((x) => x.id === q.id)!;
+    const st = "tale" in q.goal ? q.goal.tale.stages[act.stage ?? 0] : undefined;
+    menuTitle = q.name; popNote = [st?.text, game.goalOf(q, 0, m)].filter(Boolean).join("\n");
+    setChips([...can.map((x) => ({ label: x.c.do + (x.c.money ? tr("（{0}）", formatMoney(x.c.money)) : ""), cls: "primary line", onTap: pick(x) })), back]);
+  } });
   if (Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) now.push(cmd(tr("全部撿起"), "get all"));
   if (!m.fight && !m.journey && walledIn(game, p)) now.push(cmd(tr("脫困"), "recall", "primary"));
   const eat = !m.fight ? quickEat(p, m) : undefined;
@@ -2214,7 +2225,7 @@ function footChips(p: Player): Chip[] {
 /** May a recent command be offered again here: not what only shows something, nor what needs someone who is not here. */
 function canAgain(line: string): boolean {
   const verb = line.split(" ")[0];
-  if (/^(perform|use|exert|halt|score|skills|hp|help|guide|recall|retreat|siege|report|giveup|quest|saga|post|read|inventory|recipes|gain|who)$/.test(verb)) return false;
+  if (/^(perform|use|exert|halt|score|skills|hp|help|guide|recall|retreat|siege|report|choose|block|evade|rush|giveup|quest|saga|post|read|inventory|recipes|gain|who)$/.test(verb)) return false;
   const p = me();
   const here = game.npcsAt(p.x, p.y);
   if (/^(ask|learn|fight|kill|apprentice|hire|gamble|cricket|recruit|ferry|give)$/.test(verb)) return here.some((n) => line.includes(n.def.name));

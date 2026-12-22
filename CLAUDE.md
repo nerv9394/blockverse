@@ -26,7 +26,7 @@ This file holds the rules. The details are in docs/; read the one you need befor
 - Episodes follow the originals. A two-sided one gets two opposed errands (`against`); 正 and 邪 are two ways, neither the bad one.
 - Stories and riddles never gate progress. Hints, not answers: a hint never spells a riddle out. Newcomers are helped, the rest is
   for finding out.
-- Status 2026-12-22: 413 errands, and every one of the 267 話本 chapters has something to do: an errand, or a small thing done on the
+- Status 2026-12-22: 420 errands, and every one of the 267 話本 chapters has something to do: an errand, or a small thing done on the
   spot (`act`). Do not write errands only to fill a count. A chapter's room must be reachable without doing any errand.
 
 ## Rules of the code
@@ -54,7 +54,7 @@ This file holds the rules. The details are in docs/; read the one you need befor
 
 ## After every change
 1. `npm test` (~90 s: tsc into dist/, then `node --test test/*.test.mjs`).
-2. New errands: `node tools/playquests.mjs <prefix>`; kill errands: `node tools/bosses.mjs <prefix>` (open where the odds are a third
+2. New errands: `node tools/playquests.mjs <prefix>` (with choices: `node tools/playtales.mjs`); kill errands: `node tools/bosses.mjs <prefix>` (open where the odds are a third
    to a half); sieges: `node tools/sieges.mjs`, and someone
    in the story must lend enough men (`recruit`).
 3. `node tools/audit.mjs` lists doubled topics and names, chapters with nothing to do, and errands no chapter links.

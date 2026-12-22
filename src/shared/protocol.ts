@@ -60,7 +60,7 @@ const CHAT_MAX = 200;
 const GUEST_ACTIONS = new Set<Action["type"]>(["move", "dig", "place", "craft", "create", "describe", "scene", "retire", "dazuo", "tuna", "halt", "ask", "apprentice", "learn", "practice", "enable", "kill", "fight", "jiali", "exert",
   "buy", "sell", "deposit", "withdraw", "wield", "wear", "unwield", "remove", "eat",
   "quest", "report", "giveup", "say", "emote", "social",
-  "get", "drop", "put", "give", "door", "perform", "answer", "fill",
+  "get", "drop", "put", "give", "door", "perform", "answer", "choose", "fill",
   "follow", "team", "guard", "charge", "wimpy",
   "shout", "channel", "tell", "whisper",
   "backstab", "berserk", "sneak", "steal", "search", "study", "heal",

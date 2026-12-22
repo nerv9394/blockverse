@@ -21,13 +21,14 @@ import { PLACES } from "./data/places.js";
 import { ROOM_TEXTS } from "./data/roomtext.js";
 import { SHICHEN } from "./data/clock.js";
 import { VERBS } from "./data/verbs.js";
-import { QUESTS } from "./data/quests.js";
+import { QUESTS, QUESTS_MORE } from "./data/quests.js";
 import type { QuestDef } from "./quests.js";
 import type { ReactionDef } from "./reactions.js";
 import { REACTIONS } from "./data/reactions.js";
 import type { SocialDef } from "./socials.js";
 import { SOCIALS } from "./data/socials.js";
 import { TRAITS } from "./data/traits.js";
+import { checkTale } from "./rules/tale.js";
 import { CONDITIONS, LIQUIDS } from "./data/conditions.js";
 import type { ConditionDef, LiquidDef } from "./rules/body.js";
 import type { TraitDef } from "./character.js";
@@ -37,7 +38,7 @@ import { ITEMS } from "./data/items.js";
 import { RECIPES } from "./data/recipes.js";
 import { GENDERS, RACES } from "./data/races.js";
 import { SKILLS } from "./data/skills.js";
-import { COMMON_TOPICS, NPCS } from "./data/npcs.js";
+import { COMMON_TOPICS, NPCS, NPCS_MORE } from "./data/npcs.js";
 
 export interface TileDef {
   id: string;
@@ -126,7 +127,7 @@ export const C = {
   races: new Registry<RaceDef>("races", RACES),
   genders: new Registry<GenderDef>("genders", GENDERS),
   skills: new Registry<SkillDef>("skills", SKILLS),
-  npcs: new Registry<NpcDef>("npcs", NPCS),
+  npcs: new Registry<NpcDef>("npcs", [...NPCS, ...NPCS_MORE]),
   topics: new Registry<TopicDef>("topics", Object.entries(COMMON_TOPICS).map(([id, answer]) => ({ id, answer }))),
   /** Hand-made places over the seed world (towns). */
   places: new Registry<PlaceDef>("places", PLACES),
@@ -137,7 +138,7 @@ export const C = {
   /** Command words: each record is a command and every way of saying it. */
   verbs: new Registry<VerbDef>("verbs", VERBS),
   /** Errands people give. */
-  quests: new Registry<QuestDef>("quests", QUESTS),
+  quests: new Registry<QuestDef>("quests", [...QUESTS, ...QUESTS_MORE]),
   /** How NPCs react to what happens around them (by NPC or by tag). */
   reactions: new Registry<ReactionDef>("reactions", REACTIONS),
   /** Social gestures with a target (笑, 拱手, 拍膊頭…). */
@@ -237,6 +238,7 @@ export function checkContent(): string[] {
       if (g.secret.minSkill) need(C.skills.has(g.secret.minSkill.id), `quest ${q.id}: secret skill ${g.secret.minSkill.id}`);
       if (g.secret.condition) need(C.conditions.has(g.secret.condition), `quest ${q.id}: secret condition ${g.secret.condition}`);
     }
+    bad.push(...checkTale(q, (r) => C.places.list().some((p) => !!p.rooms[r])));
     if ("siege" in g) {
       need(C.places.list().some((p) => !!p.rooms[g.siege.room]), `quest ${q.id}: siege room ${g.siege.room}`);
       if (g.siege.moveTo) need(C.places.list().some((p) => !!p.rooms[g.siege.moveTo!]), `quest ${q.id}: siege moveTo ${g.siege.moveTo}`);

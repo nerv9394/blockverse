@@ -28,6 +28,7 @@ import { loseThrone, takeThrone, throneDay, throneRules } from "./rules/throne.j
 import { sagaAct, sagaGuest, sagaRules, sagaStep } from "./rules/saga.js";
 import { recallRules } from "./rules/recall.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, guardOf, partyRules } from "./rules/party.js";
+import { asEnded, choose, taleArrive, taleHint, taleTick } from "./rules/tale.js";
 import { answerOf, bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, mealOf, mealTick, performsOf, stagger, startMeal, unleash } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
@@ -135,6 +136,7 @@ export type Action =
   /** Living among others: notice board, clans, nickname, keeping things, forgetting a skill, praise. */
   | { type: "post"; player: string; title: string; text: string; kind?: string }
   | { type: "recall"; player: string }
+  | { type: "choose"; player: string; id: string; n: number }
   | { type: "saga"; player: string; op: "follow" | "drop" | "act"; id: string; ch?: number }
   | { type: "clan"; player: string; op: "create" | "invite" | "join" | "leave" | "say"; name?: string }
   | { type: "nick"; player: string; nick: string }
@@ -1000,12 +1002,12 @@ export class Game {
         const mine = all.filter((x) => giverOf(x));
         if (!mine.length) return { ok: false, message: tr("要找{0}交差。", [...new Set(all.map((x) => C.npcs.get(C.quests.get(x.id)!.giver)?.name ?? tr("交任務的人")))].join(tr("或"))) };
         const act = mine.find((x) => this.questReady(p, x)) ?? mine[0];
-        const q = C.quests.get(act.id)!;
+        const q = asEnded(C.quests.get(act.id)!, act);
         const giver = giverOf(act)!;
         const g = q.goal;
         if ("kill" in g && act.progress < g.kill.count) return { ok: false, message: say(giver.def, tr("「還沒搞定喔：{0}。」", this.goalOf(q, act.progress, m))) };
         if ("skill" in g && (m!.skills[g.skill.id]?.lv ?? 0) < g.skill.level) return { ok: false, message: say(giver.def, tr("「還沒搞定喔：{0}。」", this.goalOf(q, 0, m))) };
-        if ("secret" in g && act.progress < 1) return { ok: false, message: say(giver.def, tr("「事情還沒辦成。」")) };
+        if (("secret" in g || "tale" in g) && act.progress < 1) return { ok: false, message: say(giver.def, tr("「事情還沒辦成。」")) };
         if ("siege" in g && act.progress < 1) return { ok: false, message: say(giver.def, tr("「{0}還沒攻下來！」", g.siege.name)) };
         if ("visit" in g && act.progress < 1) return { ok: false, message: say(giver.def, tr("「你還沒去過{0}！」", g.visit.name)) };
         if ("bring" in g) {
@@ -1050,6 +1052,7 @@ export class Game {
         return { ok: true, message: tr("{0}\n你完成了任務「{1}」，得到{2}。", say(giver.def, q.done), q.name, got.join("、") || tr("一聲多謝"))
           + (lost.length ? tr("\n（從此再也辦不成：{0}）", lost.join("、")) : "") };
       }
+      case "choose": return choose(this, p, a.id, a.n);
       case "giveup": {
         const log = m!.quests;
         const all = actives(log);
@@ -1168,7 +1171,7 @@ export class Game {
         const door = this.world.placeAt(nx, ny)?.to;
         const through = door ? this.world.places.doorTarget(door) : null;
         if (through) { p.x = through.x; p.y = through.y; }
-        this.visited(p);
+        this.visited(p, true);
         // those following walk along (and those following them)
         const walked = new Set([p.id]);
         const queue = [{ leader: p, x: ox, y: oy }];
@@ -1179,7 +1182,7 @@ export class Game {
             walked.add(f.id);
             f.x = leader.x; f.y = leader.y;
             this.emit({ to: f.id, text: tr("你跟著{0}走。", leader.name) });
-            this.visited(f);
+            this.visited(f, true);
             queue.push({ leader: f, x, y });
           }
         }
@@ -1349,6 +1352,7 @@ export class Game {
 
   /** A quest's goal and progress, in words. */
   goalOf(q: QuestDef, progress: number, m?: Martial): string {
+    if ("tale" in q.goal) return taleHint(q, actives(m?.quests).find((x) => x.id === q.id));
     return goalText(q, progress, (id) => C.items.get(id)?.name ?? id, (id) => C.npcs.get(id)?.name ?? id,
       (id) => ({ name: skillName(id), level: m?.skills[id]?.lv ?? 0 }));
   }
@@ -1372,6 +1376,7 @@ export class Game {
     if ("visit" in g && !this.world.places.findRoom(g.visit.room)) return false;
     if ("secret" in g && !this.world.places.findRoom(g.secret.room)) return false;
     if ("siege" in g && !this.world.places.findRoom(g.siege.room)) return false;
+    if ("tale" in g && !g.tale.stages.every((st) => [st.room, ...st.choices.map((c) => c.room)].every((x) => !x || !!this.world.places.findRoom(x)))) return false;
     return true;
   }
 
@@ -1398,7 +1403,7 @@ export class Game {
   }
 
   private takeQuest(p: Player, q: QuestDef): void {
-    addActive(p.martial!.quests!, { id: q.id, progress: 0, ...(q.within ? { since: this.time } : {}) });
+    addActive(p.martial!.quests!, { id: q.id, progress: 0, ...(q.within || ("tale" in q.goal && q.goal.tale.stages[0].within) ? { since: this.time } : {}) });
     if (q.gives && C.items.has(q.gives.id)) p.inventory[q.gives.id] = (p.inventory[q.gives.id] ?? 0) + q.gives.count;
   }
 
@@ -1417,6 +1422,7 @@ export class Game {
     if (m.exp < (q.minExp ?? 0)) return undefined;
     this.takeQuest(p, q);
     this.secretCheck(p);
+    taleArrive(this, p, false);
     return { ok: true, message: tr("{0}\n（接了任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, 0, m)) };
   }
 
@@ -1462,6 +1468,7 @@ export class Game {
 
   /** A quest with `within` fails when its time is up and its goal is not reached. */
   private questClock(p: Player): void {
+    taleTick(this, p);
     const log = p.martial?.quests;
     for (const act of actives(log)) {
       const q = C.quests.get(act.id);
@@ -1528,8 +1535,9 @@ export class Game {
 
   /** p is standing somewhere: does it finish a visit errand (or a 迷題)? */
   /** (also used by rules/*) */
-  visited(p: Player): void {
+  visited(p: Player, step = false): void {
     this.secretCheck(p);
+    taleArrive(this, p, step);
     noteStation(this, p);
     sagaStep(this, p);
     for (const act of actives(p.martial?.quests)) {

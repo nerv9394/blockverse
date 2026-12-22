@@ -50,3 +50,24 @@ test("a player never has the masters' common 絕招, and salve stops bleeding", 
   g.apply({ type: "eat", player: "p", item: "jinchuang" }, 0);
   assert.equal(m.conditions.bleed, undefined);
 });
+
+test("a tale: clues are noted once, a gate opens only with enough of them, and the ending chosen decides what is said and given", () => {
+  const g = new Game("tale", 53); g.addPlayer("p", "p");
+  g.apply({ type: "create", player: "p", name: "阿試", race: "human", gender: "male", roll: 5, total: true }, 0);
+  const p = g.players.get("p"), m = p.martial;
+  const stand = (room) => { const f = g.world.places.findOpenRoom(room, (x, y) => C.tiles.get(g.world.get(x, y))?.walkable) ?? g.world.places.findRoom(room); p.x = f.x; p.y = f.y; g.visited(p, true); };
+  const pick = (n) => g.apply({ type: "choose", player: "p", id: "case-shaozhu", n }, 0);
+  const at = () => { const n = g.npcs.get("shiye"); p.x = n.x; p.y = n.y; };
+  at(); assert.ok(g.apply({ type: "ask", player: "p", target: "師爺", topic: "火災" }, 0).ok);
+  const act = () => m.quests.list?.find((x) => x.id === "case-shaozhu");
+  assert.ok(act());
+  stand("qp_yard"); assert.equal(pick(3).ok, false, "not before three clues");
+  stand("qp_field"); assert.ok(pick(0).ok); assert.equal(pick(0).ok, false, "a clue is noted once"); assert.ok(pick(1).ok); assert.ok(pick(2).ok);
+  assert.match(g.goalOf(C.quests.get("case-shaozhu"), 0, m), /死者嘴裡沒有一點灰/);
+  stand("qp_yard"); assert.ok(pick(3).ok); stand("qp_court"); assert.ok(pick(1).ok); assert.ok(pick(0).ok);
+  assert.equal(act().ending, "quan");
+  const again = Game.load(JSON.parse(JSON.stringify(g.save()))); assert.equal(again.players.get("p").martial.quests.list[0].ending, "quan");
+  at(); const r = g.apply({ type: "report", player: "p", target: "師爺" }, 0);
+  assert.ok(r.ok); assert.match(r.message, /兩個人的冤/);
+  assert.equal(g.apply({ type: "choose", player: "p", id: "case-shaozhu", n: "__proto__" }, 0).ok, false);
+});

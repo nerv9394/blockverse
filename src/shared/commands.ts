@@ -392,6 +392,10 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "action", action: { type: "unwield", player } };
     case "remove":
       return { kind: "action", action: { type: "remove", player } };
+    case "choose": {
+      const [quest, n] = rest.split(/\s+/);
+      return /^\d+$/.test(n ?? "") ? { kind: "action", action: { type: "choose", player, id: quest, n: Number(n) } } : { kind: "error", message: tr("按眼前的按鈕就行。") };
+    }
     case "recall":
       return { kind: "action", action: { type: "recall", player } };
     case "halt":

@@ -16,6 +16,7 @@
 \n現在要去：{0}（{1}），按「帶路」自己走過去。	\nNow head for: {0} ({1}); tap "Lead the way" to walk there.
 \n看起來{0}。	\nLooks {0}.
 \n說書先生在{0}，按「帶路」自己走過去。	\nThe storyteller is {0}; tap "Lead the way" to walk there.
+\n身上沒有吃的，也沒有藥。站著不動，氣和精也會慢慢回復。	\nYou have no food and no medicine. Stand still and vigour and essence come back slowly.
 \n（從此再也辦不成：{0}）	\n(It can never be done now: {0})
 \n（要先拜師：apprentice {0}）	\n(Become a disciple first: apprentice {0})
 \n（這個江湖還有 {0} 段奇遇，藏在人們的話裡。）	\n(This jianghu holds {0} more chance encounters, hidden in what people say.)
@@ -439,6 +440,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}\n（任務「{1}」：{2}）	{0}\n(Errand "{1}": {2})
 {0}\n（可以問：{1}）	{0}\n(You can ask about: {1})
 {0}\n（接了任務「{1}」：{2}）	{0}\n(Took the errand "{1}": {2})
+{0} {1} 級	{0}, level {1}
 {0} 塊{1}	{0} {1}
 {0} 月 {1} 日	{1}/{0}
 {0} 點正氣	{0} righteousness
@@ -609,6 +611,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}離開了隊伍。	{0} leaves the team.
 {0}頻道{1}。	{0} channel {1}.
 {0}風塵僕僕地走了進來。	{0} walks in, dusty from the road.
+{0}（{1} 樣）…	{0} ({1})…
 {0}（{1}）：直接打字；指令前面加 /	{0} ({1}): just type; commands need a / in front
 {0}（在辦）	{0} (in hand)
 {0}（攻下來了）	{0} (taken)
@@ -846,6 +849,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ✓ 脫下{0}	✓ Take off {0}
 　{0}（師父：{1}）	  {0} (master: {1})
 　〔{0} {1} 級，你有 {2}〕	  [{0} level {1}, you have {2}]
+　受了傷（要敷藥或運氣）	  Wounded (use medicine or circulate)
 　（加力 {0}）	  (force {0})
 。	.
 《{0}》	{0}
@@ -1812,6 +1816,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 世代在山區生活，力大身壯，但較少讀書。	Generations in the mountains have made them strong and sturdy, though few have much schooling.
 世界	Worlds
 世界 world：切換世界	world: switch worlds
+世界…	Worlds…
 世界「{0}」已經刪除，你的角色也隨之消逝。你在新世界「{1}」重新出生。	World "{0}" has been deleted, and your character has passed away with it. You are reborn in a new world, "{1}".
 世界裡有其他玩家，只能帶出純單機角色。	There are other players in that world; only purely single-player characters can be brought out.
 世界選單	World menu
@@ -1919,6 +1924,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 交	hand over
 交代	something to show
 交任務的人	whoever gave the errand
+交出去	Hand over
 交差	Report
 交差 report：做完回去找給任務的人	report: when it's done, go back to whoever gave it
 亥	Hai
@@ -1966,6 +1972,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 伏魔殿|妖魔	Hall|Demons
 伏魔殿道童	Acolyte of the Demon-Quelling Hall
 伐紂|朝歌|紂王	War on the tyrant|Zhaoge|Tyrant
+休養	Rest
 伯牙|知音|高山流水	Boya|true friend|high mountains and flowing water
 伯邑考進貢	Bo Yikao Brings Tribute
 估量 estimate <人>：看對方有多厲害	estimate <person>: see how dangerous someone is
@@ -2224,6 +2231,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你的{0}進步了！（現在 {1} 級）	Your {0} has improved! (now level {1})
 你的傷口又麻又癢，毒性慢慢擴散。	Your wound numbs and itches as the poison slowly spreads.
 你的內力不夠。	You don't have enough Inner Force.
+你的內力不夠運氣。	You have too little inner force to circulate.
 你的內力修為到了瓶頸：以你現在的內功，最大內力只能到 {0}。要先把內功練高（每高一級，上限多 10）。	Your Inner Force has reached a bottleneck: with your present inner power, maximum Inner Force can only reach {0}. Raise your inner power first (each level raises the limit by 10).
 你的內功最多只能加力 {0}。	Your inner power allows at most {0} force.
 你的內功火候不夠，加不了力。	Your inner power isn't deep enough to add force.
@@ -2304,6 +2312,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你身上沒有可以裝東西的容器。	You have nothing to put things in.
 你身上沒有可以裝水的容器。	You have nothing to hold water.
 你身上沒有物品。	You aren't carrying anything.
+你身上沒有藥，也沒有吃的。	You carry neither medicine nor food.
 你身上沒有蟋蟀，拿什麼去鬥？	You have no cricket on you; what would you fight with?
 你身上沒有這本書。	You don't have that book.
 你身上沒有這樣東西。	You don't have that.
@@ -2321,6 +2330,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你還不會任何絕招。（要 enable 有絕招的武功）	You don't know any special moves yet. (enable an art that has them)
 你還沒學會{0}。	You haven't learnt {0} yet.
 你還沒學過內功，{0}都是白費。先去學基本內功。	You haven't learnt any inner power; {0} is wasted effort. Go and learn Basic Inner Power first.
+你還沒學過武功。基本功可以向武館的王教頭學。	You know no martial arts yet. Instructor Wang at the training hall teaches the basics.
 你還沒把任何特殊武功用在{0}上，先用 enable。	You haven't put any special art on {0} yet; use enable first.
 你還沒有角色。	You have no character yet.
 你還沒認得什麼地方，先到處走走吧。	You don't know any places yet; walk around first.
@@ -2464,8 +2474,10 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 內	In
 內力可以存到最大值的兩倍（內力條中間那條線就是最大值）；存滿了再打坐，多出來的會凝成最大內力。最大內力的上限看內功等級，到了瓶頸就要先練內功。	Inner Force can be stored up to twice its maximum (the line in the middle of the bar is the maximum); meditate once it's full, and the overflow condenses into maximum Inner Force. How high maximum Inner Force can go depends on your inner power level; at the bottleneck, train inner power first.
 內力和神會先存到最大值的兩倍（狀態列上的白線是最大值），滿了之後多出來的才會把最大值慢慢加深；精和氣用掉之後自己會回來	Inner Force and Spirit first fill up to twice their maximum (the white line on the status bar is the maximum); once full, only the overflow slowly deepens the maximum. Essence and Vitality come back by themselves after use
+內功	Inner force
 內功心要	Essentials of Inner Power
 內功要靠打坐吐納，不是這樣練。	Inner power is trained by meditating and breathing, not like this.
+內功還淺，加不了力。	Your inner art is still too shallow for that.
 內容不可以空白。	It can't be blank.
 內容：發生了什麼、在哪裡、怎樣才會遇到	What happened, where, and how to make it happen
 內（量表）	F
@@ -2549,6 +2561,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 兵卒道：「關公在萬軍中斬了顏良，又斬了文醜，報了曹公的恩，就封金掛印走了。」	He says: 'Lord Guan cut down Yan Liang among ten thousand men, then Wen Chou, repaid Cao's kindness, sealed up the gold, hung up the seal and left.'
 兵卒道：「關將軍還護著兩位夫人。」	He says: 'General Guan still guards the two ladies.'
 兵器|刀|劍	weapons|sabre|sword
+兵器護甲	Arms and armour
 兵敗如山倒！你的人馬潰散了，只收攏回 {0} 人。{1}還剩約 {2} 名守軍。	The army crumbles like a landslide! Your troops break and scatter; you rally only {0} men. {1} still has about {2} defenders.
 兵敗如山倒！你的人馬潰散了，只收攏回 {0} 人，{1}失守了。	The army crumbles like a landslide! Your troops break and scatter; you rally only {0} men, and {1} is lost.
 兵曹	Military Clerk
@@ -2565,6 +2578,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 兵法|打仗|攻城	strategy|fighting|siege
 兵法越高，兵越能打；輸多贏少士氣就會掉，士氣太低就會潰散。打仗要帶糧草，斷了糧士氣大跌	The higher your strategy, the better your troops fight; lose more than you win and morale falls, and too low and they break. Take provisions to war; when the food runs out, morale plunges
 兵馬	Troops
+其他	Other
 其他…	More…
 冀州	Jizhou
 冀州侯府	The Marquis's Mansion
@@ -2579,6 +2593,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 再 / ↻ 按鈕：再做一次上一個指令	again / ↻ button: repeat the last command
 再來	come again
 再按一次同一格，就一路挖過去。	Tap the same square again to dig your way there.
+再：再做一次上一個指令	again: do the last command once more
 冒著風雪再來拜訪一次	Come and call once more, braving the wind and snow
 冤	injustice
 冤|冤情|孩子|壽郎	wrong|grievance|the child|Shoulang
@@ -2692,9 +2707,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 加入 join <房號> <密碼>：加入房間（朋友開的房或線上房都可以）；房間一定要密碼，沒有公開列表	join <code> <password>: join a room (a friend's or an online one); rooms always need a password, and there's no public list
 加入房間	Join a room
 加入房間…	Join a room…
+加力	Force
 加力 jiali <數>：每招用多少內力加強傷害，打中還會削減對方的神（內功深的人削得少）	jiali <number>: how much Inner Force each blow adds to its damage; a hit also wears down the target's Spirit (less for deep inner power)
 加力 {0}	Force {0}
 加力 {0}…	Force {0}…
+加力…	Force…
 劫法場	Raiding the Execution Ground
 劫皇槓	Robbing the Imperial Tribute
 劫鏢	Robbing the Escort
@@ -2702,6 +2719,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 動|動字門	action|the Gate of Action
 動作 emote <動作>（或 :動作）；表情 socials：看全部表情，例如 笑展昭、dunno、hmm	emote <action> (or :action); socials: see all gestures, for example smile Zhan Zhao, dunno, hmm
 動作快得不合理，疑似外掛。	Actions impossibly fast; suspected cheating.
+動手	Do
 勞山	Laoshan
 勞山|穿牆	Laoshan|walking through walls
 勞山上的一座道觀，觀中一位老道士，素髮垂領，而神觀爽邁，坐在蒲團上。	A Taoist temple on Laoshan, where an old Taoist with white hair down to his collar and a bright, lofty air sits on a cushion.
@@ -2928,10 +2946,13 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 吃 / 喝 eat：吃東西補氣，金創藥治傷，解毒丹解毒，醒酒湯醒酒	eat / drink: food restores Vitality, wound salve heals injuries, antidote pills cure poison, sobering soup sobers you up
 吃{0}	Eat {0}
 吃了些	eats some
+吃喝藥符	Food, drink, medicine, charms
 吃東西	eat
+吃的	Food
 吃飯	have a meal
 合成	crafting
 合成 craft <物品>；配方 recipes：看合成配方和要多少級手藝	craft <item>; recipes: see the recipes and how much craft skill they need
+合成{0}	Make {0}
 合成…	Craft…
 合成什麼？打 recipes 看配方。	Make what? Type recipes to see the recipes.
 合成配方：\n	Recipes:\n
@@ -3136,6 +3157,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 問{0}「{1}」	Ask {0} about "{1}"
 問別的…	Ask about something else…
 問清楚	Need details
+問話	Ask
 問話…	Talk…
 問誰？例如 問展昭御貓、ask 展昭 about 御貓	Ask whom? For example ask Zhan Zhao about Imperial Cat
 啞謎|三指|手語|暗號|鏡子	riddle|three fingers|hand signs|secret sign|mirror
@@ -3177,6 +3199,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 四聖破陣	Four Sages Break the Formation
 四聖試禪心	Four Sages Test the Pilgrims
 四萬七八千小妖在這裡巡山。	Forty-eight thousand imps patrol here.
+四面都沒有路，逃不了！	There is no way out on any side!
 回到你自己的世界。	Back to your own world.
 回到自己的世界……	Back to your own world...
 回到花果山，兩個獨角鬼王獻上赭黃袍，勸他自稱『齊天大聖』。悟空便叫人做了一面大旗，豎在洞外。托塔天王和哪吒奉旨來捉，都被他打敗。太白金星再勸玉帝，只給他一個有官無祿的空名，好歹拘在天上。	Back on the mountain two one-horned demon kings brought him a yellow robe and urged him to call himself Great Sage Equal to Heaven. Wukong had the title painted on a great banner and set it up outside the cave. The Pagoda-Bearing Heavenly King and Nezha came to seize him and were both beaten. Venus advised the emperor again: give him the empty title, rank without pay, and at least keep him in Heaven.
@@ -3247,6 +3270,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 在蓬萊閣上靜坐，心中不能有一絲貪念	Sit still in the Penglai Pavilion, without a trace of greed in your heart
 在號舍裡一言不發，把文章做完	In the examination cell, say not a word until the essay is done
 在說書先生那裡選一部書開始追讀，然後照著指引一回一回走過去，到了就能讀。不用接任務，也不影響別的事。	Pick a book at the storyteller's to start following it, then walk from chapter to chapter as the hints lead; each one opens when you get there. No errands needed, and nothing else is affected.
+在辦	In hand
 在金鑾殿上跪著，靜靜想一想做皇帝是怎麼回事（手上不能沾過髒錢）	Kneel in the Hall of Golden Bells and think quietly what it means to be emperor (your hands must never have touched dirty money)
 在開封府大堂上，當著包大人的面，說出你為誰做官（手上不能沾過髒錢）	In the great hall of Kaifeng, before Lord Bao, say whom you serve as an official (your hands must never have touched dirty money)
 在陰司地牢裡一聲不響地守著，不叫人劫獄	Keep watch in the underworld dungeon without a sound, and let no one break the prison
@@ -3763,10 +3787,13 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 孫策在這裡練兵，人稱小霸王。	Where Sun Ce drilled his troops, the Little Conqueror.
 學	learn
 學 learn <人> <武功> [次數]：例如 學王教頭基本拳腳十次（花精和潛能）	learn <person> <skill> [times]: for example learn Instructor Wang Basic Fist 10 (costs Essence and potential)
+學{0}	Learn {0}
 學{0} {1}	Learn {0} {1}
 學{0} {1}・{2}	Learn {0} {1} · {2}
 學問（說書先生）：讀書識字（讀書 study）→ 書法（貼告示也會練）	Learning (the storyteller): Reading and Writing (study) → Calligraphy (posting notices trains it too)
+學會的武功要先激發才能練（武功 → 激發）。	Enable an art before practising it (Arts → Enable).
 學武|功夫|拜師	learning martial arts|kung fu|becoming a disciple
+學藝	Learn
 學藝…	Learn…
 學識	Learning
 學道|拜師|仙術	learning the Way|becoming a disciple|immortal arts
@@ -4371,6 +4398,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 常山趙子龍	Zhao Zilong of Changshan
 幫{0}	{0}
 幫主未邀請你。	The leader hasn't invited you.
+幫忙	Help
 幫派	Clans
 幫派名要 2 至 8 個字。	A clan name must be 2 to 8 characters.
 幫源洞	Bangyuan Cave
@@ -4773,6 +4801,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 找不到路走過去。	No way to walk there.
 找不到這個房間。	Room not found.
 找不到這個線上房，或者伺服器連不上。	Couldn't find this online room, or couldn't reach the server.
+找他辦事	Business
 找出盤陀路的走法，走到獨龍岡下	Find how the coiling path is walked, and reach the foot of Dulong Ridge
 找出銅網陣的破法，上沖霄樓（要懂得那一行的本事）	Find how to break the Copper Net Array and get up the Tower That Pierces the Clouds (you'll need that trade's skill)
 找到阿斗，抱到長坂橋交給張飛	Find A Dou and carry him to Changban Bridge, to Zhang Fei
@@ -4853,6 +4882,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 指引	Guide
 指引（guide）：不知道做什麼時打這個，會告訴你下一步去哪裡找誰；新來的人有幾步引導任務，學會基本生存	guide: type this when you don't know what to do; it tells you where to go next and whom to find; newcomers get a few guiding errands that teach the basics of survival
 按鈕	Buttons
+按鈕：下面一排四個永遠不變位置：去（走去認得的地方）、動手（撿、搜、挖、釣、合成）、休養（敷藥、吃東西、運氣）、練功（打坐、吐納、練招）；打鬥時換成運氣、療傷、加力、逃走。上面一排是此刻最要緊的事，空位放你剛做過的事（↻，按一下再做一次）。	Buttons: the four in the lower row never move: Go (to places you know), Do (pick up, search, dig, fish, make), Rest (medicine, food, circulating) and Train (meditation and practice). In a fight they become Circulate, Heal, Force and Flee. The upper row holds what matters right now, and the empty places what you just did (↻, tap to do it again).
 按院大人	Your Lordship the Inspector
 挑夫	Porter
 挑夫捶了捶肩膀。	The porter rubs his shoulders.
@@ -4860,6 +4890,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 挑著油擔，趁早送到昭慶寺	Carry the oil baskets to Zhaoqing Temple, the sooner the better
 挖	dig
 挖 dig <方向>：例如 挖東（鎮上不能挖）	dig <direction>: for example dig e (no digging in town)
+挖{0}・{1}	Dig {0} · {1}
 挖…	Dig…
 挖哪個方向？例如 挖東、dig e	Dig which way? For example dig e
 挖這格	Dig this square
@@ -5009,6 +5040,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 方臘拍著龍椅：「宋江那些草寇，受了招安，便來打朕！」	Fang La slaps his dragon throne: "Song Jiang and his bandits take the amnesty and come to attack Us!"
 方臘道：「宋江一連攻打三陣，你守住了，朕的江山就保住了！」	Fang La says: "Song Jiang will attack three times in a row. Hold, and Our realm is saved!"
 方臘道：「宋江帶著梁山的人馬殺到洞口來了！你替朕守住幫源洞，朕封你做大將軍！」	Fang La says: "Song Jiang has brought the Liangshan army to the mouth of the cave! Hold Bangyuan Cave for Us, and We'll make you Great General!"
+施展	Use
 施恩	Shi En
 施恩咬牙：「快活林那間店，早晚要奪回來！」	Shi En grits his teeth: 'I'll take back that Happy Grove tavern one day!'
 施恩拱手：「在下施恩，人稱金眼彪。」	Shi En bows: 'Shi En, they call me Golden-Eyed Tiger Cub.'
@@ -5290,6 +5322,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 李鬼	Li Gui
 李鬼大喝：「俺是黑旋風李逵！留下買路錢！」	He roars: 'I am the Black Whirlwind Li Kui! Pay the toll!'
 李鬼小聲嘀咕：「家裡還有九十歲的老娘……」	He mutters: 'I've a ninety-year-old mother at home...'
+材料	Materials
+材料或手藝還不夠	Not enough material or skill
 村中	In the Village
 村中小路	Village Path
 村中酒店	The Village Tavern
@@ -5436,6 +5470,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 柑子|柑	tangerines|tangerine
 柑子|柑|空殼	tangerine|orange|empty shell
 查 finger <玩家>：看別人的資料	finger <player>: look up another player
+查看	See
 查誰？	Look up whom?
 查辦槍替	Investigating the Proxy Ring
 柳林	willow grove
@@ -5760,6 +5795,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 民工道：「鹿臺要修四丈九尺高，累死了好多人。」	He says: 'The Deer Tower must be forty-nine feet high. Many have died building it.'
 氣	Vitality
 氣 +{0}	Vitality +{0}
+氣 {0}/{1}　精 {2}/{3}	Vigour {0}/{1}  Essence {2}/{3}
+氣 {0}/{1}　精 {2}/{3}　內力 {4}/{5}	Vigour {0}/{1}  Essence {2}/{3}  Force {4}/{5}
 氣低於 {0}% 就逃	Flee below {0}% Vitality
 氣喘吁吁	out of breath
 氣血	Health
@@ -6516,6 +6553,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 王進私走延安府	Wang Jin Slips Away to Yan'an
 玻璃	glass
 珍珠冠|盜冠|九龍冠	pearl crown|stealing the crown|Nine Dragon Crown
+現在做得到	Can make now
 現在只有繁體中文。之後加入其他語言，就可以在這裡切換。	Only Traditional Chinese for now. When other languages are added, you can switch here.
 現在是{0}。{1}{2}	It is now {0}.{1}{2}
 現在是晚上，四周黑沉沉的。	It is night, and all around is dark.
@@ -6614,6 +6652,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 病尉遲孫立是登州的提轄，與祝家莊的教師欒廷玉是同門師兄弟。他假意帶兵來助祝家，住進莊裡做了內應。到了約定的日子，梁山大軍四面攻打，孫立在莊裡放火，打開莊門，裡應外合，終於打破了祝家莊。	Sun Li the Sick Yuchi, an officer of Dengzhou, had studied under the same master as Luan Tingyu, the Zhu manor's instructor. He pretended to bring troops to help the Zhus, moved into the manor and waited. On the appointed day the Liangshan army attacked from all sides while Sun Li set fires within and threw open the gates, and so at last the Zhu manor fell.
 病關索楊雄、拚命三郎石秀和鼓上蚤時遷投奔梁山，路過祝家店歇宿。時遷手癢，偷了店裡報曉的公雞來吃，被店家發現。三人放火燒了店，時遷卻被祝家莊的人捉了去。楊雄、石秀上山求救，引出了梁山與祝家莊的一場大戰。	Yang Xiong the Sick Guan Suo, Shi Xiu the Daredevil and Shi Qian the Flea on a Drum were on their way to join Liangshan when they put up at the Zhu family inn. Shi Qian could not keep his hands still and stole the inn's crowing rooster to eat. Caught out, they set the inn on fire, but Shi Qian was captured by the Zhu manor's men. Yang Xiong and Shi Xiu went up the mountain for help, and so began the great war between Liangshan and the Zhu manor.
 瘴氣瀰漫的密林。	Jungle thick with miasma.
+療傷	Heal
 登基為帝	ascending the throne as emperor
 登天石階	Heaven-Climbing Stair
 登天雲路	The Cloud Road to Heaven
@@ -7237,6 +7276,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 緱氏村的一個老人，年輕時跟過太子晉，如今鬚髮皆白，天天對著草堂上的牌位燒香。	An old man of Goushi village who served Prince Jin in his youth, now white of hair and beard, burning incense every day before the spirit tablet in his thatched hall.
 練	practise
 練 practice <基本武功> [次數]：練激發了的特殊武功，例如 練 sword 10	practice <basic skill> [times]: practise the special art enabled on it, for example practice sword 10
+練 {0} 次	{0} times
 練{0}×{1}	Practise {0}×{1}
 練{0}要手上有合適的兵器。	Practising {0} needs a suitable weapon in hand.
 練功	Practise
@@ -7813,6 +7853,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 藍橋驛	Blue Bridge Post Station
 藍溪	Blue Stream
 藍溪上一座小橋，橋邊是驛站。	A little bridge over the Blue Stream, the post station beside it.
+藥	Medicine
 藥|藥市	Medicine|Drug market
 藥市郎中	Physician of the Drug Market
 藥成了。老嫗吞了靈丹，說：「吾當入洞而告姻戚，為裴郎具帳幃。」後來你才知道，藍橋便是神仙窟，雲英本是玉皇的女仙。你們入了玉峰洞，從此也得了長生之道。	The medicine is done. The old woman swallows the elixir and says: "I will go into the cave and tell the family, and have curtains made ready for Master Pei." Only later do you learn that Blue Bridge is a grotto of immortals, and Yunying was an immortal maid of the Jade Emperor. You go into the Jade Peak Cave and gain the way of long life too.
@@ -7945,6 +7986,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 裝水／裝酒	Fill with water / wine
 裝滿要{0}文，你的錢不夠。	Filling it costs {0} coins, and you haven't enough money.
 裴航|藍橋|雲英	Pei Hang|Blue Bridge|Yunying
+製作	Make
 襄陽城外	Outside Xiangyang
 襄陽城外，遠遠望得見王府裡那座高聳的沖霄樓。	Outside Xiangyang city; far off you can see the soaring Tower That Pierces the Clouds in the palace.
 襄陽王	Prince of Xiangyang
@@ -8462,6 +8504,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 農夫道：「西伯侯仁厚，我們都過得好。」	He says: 'The Lord of the West is kind. We live well.'
 農夫道：「這歌是臥龍先生作的。前些日有位劉將軍來了兩回，先生都不在。」	He says: 'Master Sleeping Dragon wrote this song. A General Liu came twice lately, and the master was out both times.'
 迎陽驛	Yingyang Post Station
+近來長進	Recent gains
 近江的候潮門，聽得見遠處的潮聲。	Houchao Gate near the river, where one can hear the tide far off.
 返回	Back
 迷穀	migu sprig
@@ -8491,6 +8534,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這樣東西	that
 這樣東西不賣。	That's not for sale.
 這樣東西放不了	That can't be placed
+這裡	Here
 這裡不是你的地方。	This isn't your place.
 這裡是公開世界，主要給大家聊天交朋友（同時最多 {0} 人）。按上面的「聊天」就能跟大家說話。\n青石鎮廣場中間的老榕樹上掛著意見箱：只有那個箱子是收 bug、修正和改善意見的，開發者會定期來看、在字條下面回覆。其他世界的同一個箱子只是留言箱。	This is the public world, mainly for chatting and making friends (up to {0} people at once). Tap "Chat" at the top to talk to everyone.\nOn the old banyan in the middle of Qingshi Town's square hangs the Feedback Box: it is the only box for bug reports, fixes and ideas for improvement, and the developer comes by regularly to read them and reply under each note. The same box in any other world is just a message box.
 這裡沒有「{0}」這個人。	There's no one called "{0}" here.
@@ -8501,6 +8545,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這裡沒有人能替你打點宮中。	No one here can grease the palace for you.
 這裡沒有人賣{0}。	No one here sells {0}.
 這裡沒有人跟你鬥蟲。	No one here will fight crickets with you.
+這裡沒有什麼好動手的。	There is nothing to work on here.
 這裡沒有告示板。	There's no notice board here.
 這裡沒有明顯的出口。	There are no obvious exits.
 這裡沒有水，釣不了魚。	There's no water here to fish in.
@@ -8623,9 +8668,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 逼宮	Forcing the Palace
 遁地符	Earth-Escape Talisman
 遁甲術	Art of Hidden Escape
+遊戲	Game
 運木古井	Timber from the Old Well
 運氣	Channel qi
 運氣 exert：用 20 點內力補回氣	exert: spend 20 Inner Force to restore Vitality
+運氣療傷	Circulate to heal
 過五關斬六將	Six Generals Slain at Five Passes
 過目不忘	Never forgets
 道|修道	the Way|cultivation
@@ -8981,6 +9028,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 鎮三山|綽號|清風寨	Three Hills|Nickname|Qingfeng
 鎮上不可以亂挖。	You can't dig in town.
 鎮上不可以亂蓋東西。	You can't build in town.
+鎮上不能挖也不能蓋，出了城門才行。	No digging or building in town. Go out through the gate first.
 鎮中心的廣場鋪滿青石板，中間有棵老榕樹，樹上掛著一個木箱。四條大街由這裡通向東南西北四個城門，來往的行人、挑擔的小販絡繹不絕。	The square at the heart of town is paved with bluestone flags, with an old banyan in the middle and a wooden box hanging from it. Four great streets run from here to the north, south, east and west gates, and there's an endless stream of passers-by and pedlars with carrying poles.
 鎮中心的廣場鋪滿青石板，中間有棵老榕樹，樹下立著一塊告示板。四條大街由這裡通向東南西北四個城門，來往的行人、挑擔的小販絡繹不絕。	The square at the heart of town is paved with bluestone flags, with an old banyan in the middle and a notice board beneath it. Four great streets run from here to the north, south, east and west gates, and there's an endless stream of passers-by and pedlars with carrying poles.
 鎮中心的廣場鋪滿青石板，中間有棵老榕樹，樹下立著一塊告示板。四條大街由這裡通向東南西北四個城門，來往的行人、挑擔的小販絡繹不絕。告示板上貼滿各式各樣的告示（read board 看，post 貼）。	The square at the heart of town is paved with bluestone flags, with an old banyan in the middle and a notice board beneath it. Four great streets run from here to the north, south, east and west gates, and there's an endless stream of passers-by and pedlars with carrying poles. The notice board is covered in notices of every kind (read board to read, post to put one up).
@@ -9301,6 +9349,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 雙槍	twin spears
 雙槍|東平府	Two spears|Dongping
 雙鞭	Twin Whips
+雜物	Sundries
 雜貨鋪	general store
 雜貨鋪老闆，胖胖的，一笑起來兩隻眼睛就瞇成一條線。	The general store's owner, plump, his eyes turning to slits whenever he smiles.
 雞|報曉雞|祝家莊	chicken|dawn-crowing rooster|Zhu Family Manor

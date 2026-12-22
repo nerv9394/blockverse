@@ -92,6 +92,7 @@ function out(text: string, cls = ""): HTMLParagraphElement {
 let sheetResult = "", sheetAt = 0;
 function showSheetResult(): void {
   const note = $("popNote");
+  if (!document.body.classList.contains("fighting")) for (const l of [...liveEl.children]) if (l.textContent === sheetResult) l.remove(); // told once, on the sheet
   note.textContent = sheetResult;
   note.hidden = !sheetResult;
   note.classList.toggle("result", !!sheetResult);
@@ -908,11 +909,10 @@ function questChips(): void {
   const p = me();
   const held = actives(p.martial?.quests).filter((x) => C.quests.has(x.id));
   popNote = held.length ? tr("手上 {0} 件任務{1}", held.length, held.some((x) => game.questReady(p, x)) ? tr("，有做完可交差的（✓）") : "") : tr("手上沒有任務。鎮上的人多半有事要人幫忙，問問他們「任務」。");
-  setChips([...held.map((x): Chip => {
+  setChips([...sec(tr("在辦"), held.map((x): Chip => {
     const q = C.quests.get(x.id)!;
     return { label: `${game.questReady(p, x) ? "✓ " : ""}${q.name}…`, onTap: () => questOne(x.id) };
-  }), cmd(tr("全部進度"), "quest"), ...(nextGuide() || held.length ? [cmd(tr("指引"), "guide")] : []),
-    { label: tr("話本…"), onTap: () => openSagas() }, back]);
+  })), ...sec(tr("查看"), [cmd(tr("全部進度"), "quest"), { label: tr("話本…"), onTap: () => openSagas() }]), back]);
 }
 function questOne(id: string): void {
   const p = me();
@@ -1634,7 +1634,7 @@ let mainKey = "";
 function stateKey(): string {
   const p = game?.players.get(ME);
   const m = p?.martial;
-  return p && m ? `${!!m.fight}|${!!m.busy}|${!!m.journey}|${m.ally?.npc ?? ""}|${m.neili >= 20}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}|${Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length}|${history.map((h) => h.line).join("\u0001")}` : "";
+  return p && m ? `${!!m.fight}|${!!m.busy}|${!!m.journey}|${m.ally?.npc ?? ""}|${m.neili >= 20}|${quickEat(p, m)?.label ?? ""}|${m.jiali}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}|${Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length}|${history.map((h) => h.line).join("\u0001")}` : "";
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>("#dock button")) b.onclick = () => openTab(b.dataset.tab ?? "here");
 
@@ -1643,7 +1643,7 @@ function showMain(): void {
   layoutNav();
   dockTab = "here";
   menuTitle = "";
-  setChips(view === "chat" ? chatChips() : mainChips(), true);
+  setChips(view === "chat" ? chatChips() : deckChips(), true);
   onMain = true;
   mainKey = stateKey();
 }
@@ -1686,17 +1686,23 @@ function setChips(list: Chip[], inline = false): void {
     $("headBack").hidden = !playing;
     $("popClose").hidden = !playing;
     $("headTitle").textContent = menuTitle || (backChip ? tr("返回") : "");
+    // a menu opened straight from the dock or the deck has nowhere to go back to but out (✕)
+    $("headBack").classList.toggle("top", !backChip || backChip === back);
     $("headBack").onclick = () => { tapLabel = ""; tapCls = ""; (backChip ?? back).onTap(); };
     $("popClose").onclick = () => showMain();
   }
   if (!inline) {
     const note = $("popNote");
-    if (popNote || !sheetResult || Date.now() - sheetAt > 4000) { note.textContent = popNote; note.hidden = !popNote; note.classList.remove("result", "flash"); sheetResult = ""; }
-    else showSheetResult(); // the sheet came back after a tap: keep showing what that tap did
+    // what a tap just did is told first, the menu's own line after it
+    if (!sheetResult || Date.now() - sheetAt > 4000) { note.textContent = popNote; note.hidden = !popNote; note.classList.remove("result", "flash"); sheetResult = ""; }
+    else { showSheetResult(); if (popNote) note.textContent += `\n${popNote}`; }
   }
   popNote = "";
   const target = inline ? chipsEl : $("popChips");
+  target.classList.toggle("play", inline && view !== "chat");
   target.replaceChildren(...list.map((c) => {
+    // a part's title, or an empty place in the deck (so the lower row never moves)
+    if (c.cls === "sec" || c.cls === "gap") { const d = document.createElement("div"); d.className = c.cls; d.textContent = c.label; return d; }
     const b = document.createElement("button");
     b.type = "button";
     const wide = !inline && [...c.label].length > 6;
@@ -1749,7 +1755,6 @@ function liftLive(): void {
   const views = document.querySelector<HTMLElement>(".views")!.getBoundingClientRect();
   const over = pop.hidden ? 0 : Math.max(0, views.bottom - pop.getBoundingClientRect().top);
   liveEl.style.bottom = over ? `${Math.round(over + 8)}px` : "";
-  liveEl.style.marginBottom = over ? `${Math.round(over + 6)}px` : "";
   liveEl.style.maxHeight = over ? `${Math.max(80, Math.round(views.height - over - 16))}px` : "";
 }
 
@@ -1773,6 +1778,7 @@ function openTab(tab: string): void {
   // the open tab again closes its menu
   if (tab === dockTab && !$("popup").hidden) { showMain(); return; }
   dockTab = tab;
+  sheetResult = "";
   tapLabel = ""; tapCls = "";
   const names: Record<string, string> = { go: tr("去"), martial: tr("武功"), bag: tr("背包"), quest: tr("任務"), more: tr("更多") };
   menuTitle = names[tab] ?? "";
@@ -1788,13 +1794,10 @@ function openTab(tab: string): void {
 function moreChips(): void {
   const m = me().martial!;
   setChips([
-    cmd(tr("狀態"), "score"),
-    cmd(tr("氣血"), "hp"),
-    { label: tr("建造…"), onTap: buildChips },
-    cmd(tr("說明"), "help"),
-    cmd(tr("脫困"), "recall"),
-    ...(m.army ? [cmd(tr("兵馬"), "hp")] : []),
-    typingOn ? { label: tr("⌨ 收起打字"), cls: "kb", onTap: () => { setTyping(false); moreChips(); } } : { label: tr("⌨ 打字"), cls: "kb", onTap: () => setTyping(true) },
+    ...sec(tr("我"), [cmd(tr("狀態"), "score"), cmd(tr("近來長進"), "gain"), cmd(tr("看四周"), "look"), ...(m.army ? [cmd(tr("兵馬"), "hp")] : [])]),
+    ...sec(tr("幫忙"), [cmd(tr("說明"), "help"), cmd(tr("指引"), "guide"), cmd(tr("脫困"), "recall")]),
+    ...sec(tr("遊戲"), [cmd(tr("誰在"), "who"), { label: tr("世界…"), onTap: () => { showMain(); openWorlds(); } },
+      typingOn ? { label: tr("⌨ 收起打字"), cls: "kb", onTap: () => { setTyping(false); moreChips(); } } : { label: tr("⌨ 打字"), cls: "kb", onTap: () => setTyping(true) }]),
     back,
   ]);
 }
@@ -2067,12 +2070,6 @@ function mainChips(): Chip[] {
   // what is here and now comes first: a fight, then the people in the room
   const now: Chip[] = [];
   if (m.fight) {
-    if (m.fight.kill) {
-      // a fight to the death cannot just be stopped: walk away (half the time it works)
-      const exits = describeRoom(game.world, p.x, p.y, undefined).exits;
-      if (exits.length) now.push({ label: tr("逃走"), cls: "fight", onTap: () => run(exits[0]) });
-    } else now.push({ label: tr("停手"), cls: "fight", onTap: () => run("halt") });
-    if (m.neili >= 20) now.push({ label: tr("運氣"), cls: "fight", onTap: () => run("exert") });
     for (const pf of performsOf(m)) {
       if ((m.skills[pf.skill]?.lv ?? 0) >= pf.p.minLevel) now.push({ label: pf.p.name, cls: "fight", onTap: () => run(`perform ${pf.p.name}`) });
     }
@@ -2090,10 +2087,6 @@ function mainChips(): Chip[] {
     const war = actives(m.quests).map((x) => ({ x, q: C.quests.get(x.id) })).find(({ x, q }) => !!q && "siege" in q.goal && !x.progress && q.goal.siege.room === game.world.placeAt(p.x, p.y)?.room);
     if (war?.q && "siege" in war.q.goal) now.push({ label: war.q.goal.siege.hold ? tr("守城") : tr("攻城"), cls: "fight", onTap: () => run("siege") });
   }
-  // the people are met in the room card, quests under the dock's 任務 (owner 2026-12-17: 「button list 再執」); in a fight the
-  // one you fight stays here
-  if (m.fight) { const foe = game.npcsAt(p.x, p.y).find((n) => n.s.id === m.fight?.target); if (foe) now.push({ label: foe.def.name, cls: "person", onTap: () => npcChips(foe.def) }); }
-  if (!actives(m.quests).length && nextGuide()) now.push(cmd(tr("指引"), "guide"));
   const lead = !m.fight ? guideTarget() : undefined;
   if (lead && (lead.x !== p.x || lead.y !== p.y)) now.push({ label: tr("帶路→{0}", lead.name), cls: "primary", onTap: leadWay });
   // arrived where 帶路 led (playtest 2026-12-17: the one you came for was hidden in the room card's turning name line): a
@@ -2106,40 +2099,104 @@ function mainChips(): Chip[] {
   if (!m.fight && !m.journey && walledIn(game, p)) now.push(cmd(tr("脫困"), "recall", "primary"));
   const eat = !m.fight ? quickEat(p, m) : undefined;
   if (eat) now.push(eat);
-  // the everyday things, so typing is only for the unusual
-  if (!m.fight && !m.busy) {
-    const forceLv = m.skills[m.enabled.force ?? ""]?.lv ?? m.skills.force?.lv ?? 0;
-    if (forceLv > 0 && m.qi.cur > 30) now.push(cmd(tr("打坐"), `dazuo ${Math.floor(m.qi.cur * 0.6)}`));
-    if (forceLv > 0 && m.jing.cur > 30) now.push(cmd(tr("吐納"), `tuna ${Math.floor(m.jing.cur * 0.6)}`));
-    const at = game.world.placeAt(p.x, p.y);
-    if (!game.world.isTown(p.x, p.y) || (at?.place && !at.text?.board && at.place !== homeTown())) now.push(cmd(tr("搜索"), "search"));
-    const mineHere = (Object.values(DIRS)).some((d) => { const t = C.tiles.get(game.world.get(p.x + d.dx, p.y + d.dy)); return !!t?.mine && (!t.cultivator || !!m.cultivator); });
-    if (mineHere || (!game.world.isTown(p.x, p.y) && (Object.values(DIRS)).some((d) => (C.tiles.get(game.world.get(p.x + d.dx, p.y + d.dy))?.hardness ?? 0) > 0))) now.push({ label: tr("挖…"), onTap: digChips });
-    if (Object.keys(p.inventory).some((id) => p.inventory[id] > 0 && C.items.get(id)?.rod) && Object.values(DIRS).some((d) => game.world.get(p.x + d.dx, p.y + d.dy) === "water")) now.push(cmd(tr("釣魚"), "fish"));
-  }
-  // the deck is a tidy grid of DECK_SLOTS buttons (owner 2026-12-17: 「button list 再執，ui ux 還是太差」): what this moment calls for
-  // first, then the everyday ones so it is never half empty; more than fits goes under one 其他… button
-  const fill: Chip[] = [];
-  if (!m.fight) fill.push({ label: tr("去…"), onTap: () => { menuTitle = tr("去"); goChips(); } });
-  // one ↻ chip for the recent commands (owner 2026-12-16: 集中係一個，用 popup 揀舊): it opens them, newest first
-  if (history.length) fill.push({ label: `↻ ${[...history[0].label].slice(0, 4).join("")}…`, onTap: historyChips });
-  if (!m.fight) {
-    if (Object.values(m.enabled).some(Boolean)) fill.push({ label: tr("練功…"), onTap: () => { menuTitle = tr("練功"); practiceChips(); } });
-    fill.push(cmd(tr("狀態"), "score"), cmd(tr("技能"), "skills"), cmd(tr("看"), "look"));
-  }
-  const all = [...now, ...fill.filter((f) => !now.some((c) => c.label === f.label))];
-  if (all.length <= DECK_SLOTS) return all;
-  const rest = all.slice(DECK_SLOTS - 1);
-  return [...all.slice(0, DECK_SLOTS - 1), { label: tr("其他…"), onTap: () => setChips([...rest, back]) }];
+  if (!m.fight && !actives(m.quests).length && nextGuide()) now.push(cmd(tr("指引"), "guide"));
+  // the one you fight, after the 絕招
+  if (m.fight) { const foe = game.npcsAt(p.x, p.y).find((n) => n.s.id === m.fight?.target); if (foe) now.push({ label: tr("{0}…", foe.def.name), cls: "person", onTap: () => npcChips(foe.def) }); }
+  return now;
 }
-const DECK_SLOTS = 8;
-
-
-/** The last commands run, newest first; tapping one runs it again. */
-function historyChips(): void {
-  setChips(history.map((h, i) => ({ label: [...h.label].slice(0, 10).join(""), ...(i === 0 ? { cls: "primary" } : {}),
-    onTap: () => { historyTap = h; try { run(h.line); } finally { historyTap = null; } showMain(); } })));
+/** Buttons in one row of the deck. */
+const DECK_COLS = 4;
+/** A red one takes two places, so its words are never cut (帶路→店小二). */
+const deckSpan = (c: Chip): number => (c.cls?.includes("primary") ? 2 : 1);
+/** The deck (owner 2026-12-22: 「button 還是沒有條理，不好用」): two rows, each with one job. Above, 此刻: only what this moment
+ *  calls for, then what you just did (↻) to do again. Below, four buttons that never change place: 去 動手 休養 練功, or in a
+ *  fight 運氣 療傷 加力 逃走. Nothing here is also in the dock's menus. */
+function deckChips(): Chip[] {
+  const p = game?.players.get(ME);
+  if (!p?.character) return [];
+  const now = mainChips();
+  const top: Chip[] = [];
+  let used = 0;
+  while (now.length && used + deckSpan(now[0]) <= DECK_COLS) { used += deckSpan(now[0]); top.push(now.shift()!); }
+  if (now.length) {
+    while (used > DECK_COLS - 1) { const c = top.pop()!; used -= deckSpan(c); now.unshift(c); }
+    top.push({ label: tr("其他…"), onTap: () => { menuTitle = tr("其他"); setChips([...now, back]); } });
+    used++;
+  }
+  if (!p.martial!.fight) for (const h of history) {
+    if (used >= DECK_COLS) break;
+    if (!canAgain(h.line)) continue;
+    top.push({ label: `↻ ${h.label}`, cls: "again", onTap: () => again(h) });
+    used++;
+  }
+  for (; used < DECK_COLS; used++) top.push({ label: "", cls: "gap", onTap: () => {} });
+  return [...top, ...footChips(p)];
 }
+/** The deck's lower row: always these four, in these places; one that can do nothing now is dimmed and says why. */
+function footChips(p: Player): Chip[] {
+  const m = p.martial!;
+  if (m.fight) {
+    const med = Object.keys(p.inventory).filter((id) => p.inventory[id] > 0).map((id) => C.items.get(id)!).filter((it) => it?.food && (it.food.heal || it.food.qi));
+    const best = med.sort((a, b) => (b.food!.heal ?? 0) + (b.food!.qi ?? 0) - (a.food!.heal ?? 0) - (a.food!.qi ?? 0))[0];
+    const exits = describeRoom(game.world, p.x, p.y, undefined).exits;
+    const no = (label: string, why: string): Chip => ({ label, cls: "foot dim", onTap: () => out(why, "err") });
+    return [
+      m.neili >= 20 ? cmd(tr("運氣"), "exert", "foot") : no(tr("運氣"), tr("你的內力不夠運氣。")),
+      best ? cmd(tr("療傷"), `eat ${best.name}`, "foot") : no(tr("療傷"), tr("你身上沒有藥，也沒有吃的。")),
+      effLevel(m, "force") >= 2 ? { label: tr("加力…"), cls: "foot", onTap: jialiChips } : no(tr("加力"), tr("內功還淺，加不了力。")),
+      // a fight to the death cannot just be stopped: walk away (half the time it works)
+      !m.fight.kill ? cmd(tr("停手"), "halt", "foot fight") : exits.length ? { label: tr("逃走"), cls: "foot fight", onTap: () => run(exits[0]) } : no(tr("逃走"), tr("四面都沒有路，逃不了！")),
+    ];
+  }
+  const open = (label: string, to: () => void): Chip => ({ label: `${label}…`, cls: "foot", onTap: () => { menuTitle = label; sheetResult = ""; to(); } });
+  return [open(tr("去"), goChips), open(tr("動手"), handChips), open(tr("休養"), restChips), open(tr("練功"), practiceChips)];
+}
+/** May a recent command be offered again here: not what only shows something, nor what needs someone who is not here. */
+function canAgain(line: string): boolean {
+  const verb = line.split(" ")[0];
+  if (/^(perform|use|exert|halt|score|skills|hp|help|guide|recall|retreat|siege|report|giveup|quest|saga|post|read|inventory|recipes|gain|who)$/.test(verb)) return false;
+  const p = me();
+  const here = game.npcsAt(p.x, p.y);
+  if (/^(ask|learn|fight|kill|apprentice|hire|gamble|cricket|recruit|ferry|give)$/.test(verb)) return here.some((n) => line.includes(n.def.name));
+  if (/^(buy|sell|deposit|withdraw|list)$/.test(verb)) return here.some((n) => n.def.sells || n.def.buys || n.def.bank);
+  return true;
+}
+function again(h: (typeof history)[number]): void { historyTap = h; try { run(h.line); } finally { historyTap = null; } showMain(); }
+/** A titled part of a menu; nothing at all when it holds nothing. */
+function sec(label: string, chips: Chip[]): Chip[] { return chips.length ? [{ label, cls: "sec", onTap: () => {} }, ...chips] : []; }
+
+/** 動手: what your hands can do where you stand (pick up, search, fish, dig), and what you can make. */
+function handChips(): void {
+  const p = me(), m = p.martial!;
+  const keep = (line: string) => () => { run(line); menuTitle = tr("動手"); handChips(); };
+  const near = Object.values(DIRS).map((d) => C.tiles.get(game.world.get(p.x + d.dx, p.y + d.dy)));
+  const town = game.world.isTown(p.x, p.y);
+  const at = game.world.placeAt(p.x, p.y);
+  const here: Chip[] = [];
+  if (Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) here.push({ label: tr("全部撿起"), onTap: keep("get all") });
+  if (!town || (at?.place && !at.text?.board && at.place !== homeTown())) here.push({ label: tr("搜索"), onTap: keep("search") });
+  if (Object.keys(p.inventory).some((id) => p.inventory[id] > 0 && C.items.get(id)?.rod) && near.some((t) => t?.id === "water")) here.push({ label: tr("釣魚"), onTap: keep("fish") });
+  const dig: Chip[] = [];
+  (Object.keys(DIRS) as DirId[]).forEach((d, i) => {
+    const t = near[i];
+    if (t && ((t.mine && (!t.cultivator || m.cultivator)) || (!town && !at?.place && (t.hardness ?? 0) > 0))) dig.push({ label: tr("挖{0}・{1}", tr(DIRS[d].zh), tr(t.name)), onTap: keep(`dig ${d}`) });
+  });
+  if (!here.length && !dig.length) popNote = town ? tr("鎮上不能挖也不能蓋，出了城門才行。") : tr("這裡沒有什麼好動手的。");
+  setChips([...sec(tr("這裡"), here), ...sec(tr("挖"), dig),
+    ...sec(tr("製作"), [{ label: tr("合成…"), onTap: craftChips }, { label: tr("放…"), onTap: placeChips }, cmd(tr("配方"), "recipes")]), back]);
+}
+/** 休養: everything that mends you, with how you stand on top. */
+function restChips(): void {
+  const p = me(), m = p.martial!;
+  const keep = (line: string) => () => { run(line); menuTitle = tr("休養"); restChips(); };
+  popNote = tr("氣 {0}/{1}　精 {2}/{3}", Math.floor(m.qi.cur), m.qi.max, Math.floor(m.jing.cur), m.jing.max) + (m.qi.eff < m.qi.max ? tr("　受了傷（要敷藥或運氣）") : "");
+  const have = Object.keys(p.inventory).filter((id) => p.inventory[id] > 0).map((id) => C.items.get(id)!).filter((it) => it?.food);
+  const one = (label: (n: string) => string) => (it: (typeof have)[number]): Chip => ({ label: `${label(tr(it.name))}×${p.inventory[it.id]}`, onTap: keep(`eat ${it.name}`) });
+  const med = have.filter((it) => it.food!.heal || it.food!.cure).map(one((n) => tr("敷{0}", n))), food = have.filter((it) => !it.food!.heal && !it.food!.cure).map(one((n) => tr("吃{0}", n)));
+  if (!med.length && !food.length && m.neili < 20) popNote += tr("\n身上沒有吃的，也沒有藥。站著不動，氣和精也會慢慢回復。");
+  setChips([...sec(tr("藥"), med), ...sec(tr("吃的"), food), ...sec(tr("內功"), m.neili >= 20 ? [{ label: tr("運氣療傷"), onTap: keep("exert") }] : []), back]);
+}
+
 
 /** 坐轎 / 騎馬: every other 車馬行 stood at, with its fare. */
 function rideChips(n: NpcDef, how: "jiao" | "ma"): void {
@@ -2153,45 +2210,23 @@ function rideChips(n: NpcDef, how: "jiao" | "ma"): void {
   }), subBack(() => npcChips(n))]);
 }
 
-function digChips(): void {
-  const again = (d: DirId): Chip => ({ label: tr(DIRS[d].zh), cls: "dir", onTap: () => { run(`dig ${d}`); digChips(); } });
-  setChips([...(["n", "s", "e", "w"] as DirId[]).map(again), { label: tr("返回"), cls: "back", onTap: buildChips }]);
-}
-function buildChips(): void {
-  out(tr("建造：在野外挖方塊（樹、石、泥、沙、礦），拿去合成木板、工具、門，再放在地上蓋房子。鎮上不能挖也不能蓋。\n挖：選方向，每按一下挖一次；放：選方塊再選方向；合成：看身上材料和手藝夠做什麼。\n手藝要學：木工找楊老闆，鍛造、石工找張鐵匠。詳情：help 建造"), "sys");
-  setChips([
-    { label: tr("挖…"), onTap: digChips },
-    { label: tr("放…"), onTap: placeChips },
-    { label: tr("合成…"), onTap: craftChips },
-    cmd(tr("配方"), "recipes"),
-    back,
-  ]);
-}
 
 // ---------- 武功: everything about fighting skills by taps ----------
 function martialChips(): void {
   const m = me().martial!;
   const keep = (line: string) => () => { run(line); martialChips(); };
-  const chips: Chip[] = [cmd(tr("技能"), "skills"), cmd(tr("氣血"), "hp")];
+  const set: Chip[] = [], act: Chip[] = [];
   const gear = Object.keys(me().inventory).filter((id) => me().inventory[id] > 0 && (C.items.get(id)?.weapon || C.items.get(id)?.armor));
-  if (gear.length || m.wield || m.wear) chips.push({ label: tr("裝備…"), onTap: gearChips });
-  if (Object.values(m.enabled).some(Boolean)) chips.push({ label: tr("練功…"), onTap: practiceChips });
-  if (m.cultivator && C.skills.find((sk) => !!sk.disguise && artLevel(m, sk.id) >= sk.disguise!)) chips.push({ label: tr("七十二變"), onTap: keep("transform") });
-  if (m.army?.men && !m.battle) chips.push({ label: tr("遣散兵馬"), onTap: keep("dismiss") });
-  if (m.cultivator && C.realms.list()[(m.realm ?? 0) + 1]) chips.push({ label: tr("突破"), cls: m.maxNeili >= C.realms.list()[(m.realm ?? 0) + 1].need ? "primary" : undefined, onTap: keep("breakthrough") });
-  if (Object.entries(m.skills).some(([id, s]) => s.lv > 0 && C.skills.get(id)?.basic && !C.skills.get(id)?.art)) chips.push({ label: tr("激發…"), onTap: enableChips });
-  if (effLevel(m, "force") >= 1) {
-    chips.push({ label: tr("打坐"), onTap: keep(`dazuo ${Math.max(10, Math.floor(m.qi.cur * 0.6))}`) });
-    chips.push({ label: tr("吐納"), onTap: keep(`tuna ${Math.max(10, Math.floor(m.jing.cur * 0.6))}`) });
-    chips.push({ label: tr("加力 {0}…", m.jiali), onTap: jialiChips });
-  }
-  if (m.neili >= 20) chips.push({ label: tr("運氣"), onTap: keep("exert") });
+  if (Object.entries(m.skills).some(([id, s]) => s.lv > 0 && C.skills.get(id)?.basic && !C.skills.get(id)?.art)) set.push({ label: tr("激發…"), onTap: enableChips });
+  if (gear.length || m.wield || m.wear) set.push({ label: tr("裝備…"), onTap: gearChips });
+  if (effLevel(m, "force") >= 1) set.push({ label: tr("加力 {0}…", m.jiali), onTap: jialiChips });
+  set.push({ label: tr("逃命線 {0}%…", m.wimpy ?? 0), onTap: wimpyChips });
   const pfs = performsOf(m).filter((pf) => (m.skills[pf.skill]?.lv ?? 0) >= pf.p.minLevel);
-  if (pfs.length) chips.push({ label: tr("絕招…"), onTap: () => setChips([...pfs.map((pf) => ({ label: pf.p.name, cls: "fight", onTap: () => run(`perform ${pf.p.name}`) })), { label: tr("返回"), cls: "back", onTap: martialChips }]) });
-  chips.push({ label: tr("逃命線 {0}%…", m.wimpy ?? 0), onTap: wimpyChips });
-  if (m.busy || m.fight) chips.push({ label: tr("停"), onTap: keep("halt") });
+  if (pfs.length) act.push({ label: tr("絕招…"), onTap: () => setChips([...pfs.map((pf) => ({ label: pf.p.name, cls: "fight", onTap: () => run(`perform ${pf.p.name}`) })), { label: tr("返回"), cls: "back", onTap: martialChips }]) });
+  if (m.cultivator && C.skills.find((sk) => !!sk.disguise && artLevel(m, sk.id) >= sk.disguise!)) act.push({ label: tr("七十二變"), onTap: keep("transform") });
+  if (m.army?.men && !m.battle) act.push({ label: tr("遣散兵馬"), onTap: keep("dismiss") });
   if (!m.master && !Object.keys(m.skills).some((id) => !isBasic(id) && !C.skills.get(id)?.art)) mastersNote();
-  setChips([...chips, back]);
+  setChips([...sec(tr("看"), [cmd(tr("技能"), "skills"), cmd(tr("氣血"), "hp")]), ...sec(tr("設定"), set), ...sec(tr("施展"), act), back]);
 }
 /** 裝備…: weapons and armour you carry, to take up or put away. */
 function gearChips(): void {
@@ -2209,13 +2244,24 @@ function gearChips(): void {
 function subBack(to: () => void): Chip { return { label: tr("返回"), cls: "back", onTap: to }; }
 function practiceChips(): void {
   const m = me().martial!;
+  const keep = (line: string) => () => { run(line); menuTitle = tr("練功"); practiceChips(); };
+  const inner: Chip[] = [];
+  if (effLevel(m, "force") >= 1) {
+    inner.push({ label: tr("打坐"), onTap: keep(`dazuo ${Math.max(10, Math.floor(m.qi.cur * 0.6))}`) });
+    inner.push({ label: tr("吐納"), onTap: keep(`tuna ${Math.max(10, Math.floor(m.jing.cur * 0.6))}`) });
+  }
+  if (m.cultivator && C.realms.list()[(m.realm ?? 0) + 1]) inner.push({ label: tr("突破"), cls: m.maxNeili >= C.realms.list()[(m.realm ?? 0) + 1].need ? "primary" : undefined, onTap: keep("breakthrough") });
+  if (m.busy) inner.push({ label: tr("停"), cls: "fight", onTap: keep("halt") });
   const chips: Chip[] = [];
   for (const b of basicSkills()) {
     const sp = m.enabled[b];
     if (!sp || b === "force") continue;
-    for (const n of [5, 10, 20]) chips.push({ label: tr("練{0}×{1}", skillName(sp), n), onTap: () => { run(`practice ${b} ${n}`); practiceChips(); } });
+    chips.push(...sec(tr("{0} {1} 級", skillName(sp), m.skills[sp]?.lv ?? 0), [5, 10, 20].map((n) => ({ label: tr("練 {0} 次", n), onTap: () => { tapLabel = tr("練{0}×{1}", skillName(sp), n); keep(`practice ${b} ${n}`)(); } }))));
   }
-  setChips([...chips, subBack(martialChips)]);
+  popNote = inner.length || chips.length
+    ? tr("氣 {0}/{1}　精 {2}/{3}　內力 {4}/{5}", Math.floor(m.qi.cur), m.qi.max, Math.floor(m.jing.cur), m.jing.max, Math.floor(m.neili), m.maxNeili)
+    : Object.keys(m.skills).length ? tr("學會的武功要先激發才能練（武功 → 激發）。") : tr("你還沒學過武功。基本功可以向武館的王教頭學。");
+  setChips([...sec(tr("內功"), inner), ...chips, back]);
 }
 /** 激發: one chip per basic that has something to enable (what it uses now), each opening its own choices (owner 2026-12-16:
  *  "學多左武功會好亂"). */
@@ -2264,12 +2310,14 @@ function bagChips(): void {
   const m = p.martial!;
   const items = Object.entries(p.inventory).filter(([, n]) => n > 0);
   popNote = items.length ? tr("錢：{0}　共 {1} 樣東西", formatMoney(m.money), items.length) : tr("錢：{0}　身上沒有別的東西。", formatMoney(m.money));
-  const chips: Chip[] = items.map(([id, n]) => {
+  const kinds: Record<string, Chip[]> = { gear: [], food: [], stuff: [], other: [] };
+  for (const [id, n] of items) {
     const it = C.items.get(id);
     const mark = m.wield === id ? tr("（拿著）") : m.wear === id ? tr("（穿著）") : "";
-    return { label: `${it?.name ?? id}${n > 1 ? `×${n}` : ""}${mark}`, onTap: () => itemChips(id) };
-  });
-  setChips([...chips, back]);
+    const kind = it?.weapon || it?.armor ? "gear" : it?.food || it?.liquid || it?.charm ? "food" : it?.places ? "stuff" : "other";
+    kinds[kind].push({ label: `${it?.name ?? id}${n > 1 ? `×${n}` : ""}${mark}`, ...(mark ? { cls: "on" } : {}), onTap: () => itemChips(id) });
+  }
+  setChips([...sec(tr("兵器護甲"), kinds.gear), ...sec(tr("吃喝藥符"), kinds.food), ...sec(tr("材料"), kinds.stuff), ...sec(tr("雜物"), kinds.other), back]);
 }
 function itemChips(id: string): void {
   const p = me();
@@ -2278,7 +2326,7 @@ function itemChips(id: string): void {
   const n = p.inventory[id] ?? 0;
   if (!it || n <= 0) { bagChips(); return; }
   const name = it.name;
-  const keep = (line: string) => () => { run(line); itemChips(id); };
+  const keep = (line: string) => () => { tapLabel += tr(name); run(line); itemChips(id); };
   const chips: Chip[] = [];
   if (it.food) chips.push({ label: it.food.heal ? tr("敷") : tr("吃"), cls: "primary", onTap: keep(`eat ${name}`) });
   if (it.charm) chips.push({ label: tr("用"), cls: "primary", onTap: keep(`use ${name}`) });
@@ -2296,16 +2344,18 @@ function itemChips(id: string): void {
   } else {
     for (const bag of Object.keys(p.inventory).filter((b) => p.inventory[b] > 0 && C.items.get(b)?.container)) chips.push({ label: tr("放進{0}", C.items.get(bag)!.name), onTap: keep(`put ${name} in ${C.items.get(bag)!.name}`) });
   }
+  const use = chips.splice(0);
   // give to someone here
   const here = [...game.players.values()].filter((o) => o.id !== ME && o.character && !o.gone && o.x === p.x && o.y === p.y).map((o) => o.character!.name)
     .concat(game.npcsAt(p.x, p.y).filter((x) => !x.def.beast).map((x) => x.def.name));
   if (here.length) chips.push({ label: tr("給…"), onTap: () => setChips([...here.map((who) => ({ label: tr("給{0}", who), onTap: () => { run(`give ${name} to ${who}`); itemChips(id); } })), subBack(() => itemChips(id))]) });
   const buyer = game.npcsAt(p.x, p.y).find((x) => x.def.buys);
   if (buyer && it.price) chips.push({ label: tr("賣給{0}", buyer.def.name), onTap: keep(`sell ${name} ${n}`) });
-  chips.push({ label: tr("放下"), onTap: keep(`drop ${name}`) });
+  const away = chips.splice(0);
+  away.push({ label: tr("放下"), onTap: keep(`drop ${name}`) });
   chips.push(p.keep?.includes(id) ? { label: tr("不再保留"), onTap: keep(`unkeep ${name}`) } : { label: tr("保留"), onTap: keep(`keep ${name}`) });
   chips.push({ label: tr("鑑定"), onTap: () => identify(id) });
-  setChips([...chips, subBack(bagChips)]);
+  setChips([...sec(tr("用"), use), ...sec(tr("交出去"), away), ...sec(tr("其他"), chips), subBack(bagChips)]);
 }
 
 /** A hint about masters, no more: who takes disciples and what they want is for the player to find out. */
@@ -2324,7 +2374,7 @@ function npcChips(n: NpcDef, group?: string): void {
         // how far you are, and why it stops (playtest 2026-12-17: tapping on at the cap just repeated 經驗不夠)
         const lv = m.skills[id]?.lv ?? 0;
         const stop = lv >= (n.skills?.[id] ?? 0) ? tr("師已盡") : !canRaise(lv + 1, m.exp) ? tr("經驗不足") : "";
-        teach.push({ label: stop ? tr("學{0} {1}・{2}", skillName(id), lv, stop) : tr("學{0} {1}", skillName(id), lv), cls: stop ? "back" : "", onTap: keep(`learn ${n.name} ${id} 10`) });
+        teach.push({ label: stop ? tr("學{0} {1}・{2}", skillName(id), lv, stop) : tr("學{0} {1}", skillName(id), lv), cls: stop ? "back" : "", onTap: () => { tapLabel = tr("學{0}", skillName(id)); keep(`learn ${n.name} ${id} 10`)(); } });
       }
     }
   }
@@ -2354,11 +2404,12 @@ function npcChips(n: NpcDef, group?: string): void {
   };
   if (group && groups[group]) { menuTitle = `${n.name}・${groups[group].label.replace("…", "")}`; setChips([...groups[group].list, subBack(() => npcChips(n))]); return; }
   menuTitle = n.name; // a person's menu says whose it is, however it was opened (the room card's names are not chips)
-  // a long menu folds its groups away, so the everyday ones fit without scrolling
-  const fold = 1 + quests.length + trade.length + teach.length + fightChips.length + asks.length > 10;
-  const part = (id: string): Chip[] => !fold || groups[id].list.length <= 2 ? groups[id].list : [{ label: groups[id].label, onTap: () => npcChips(n, id) }];
+  // by what you come for, the everyday first and blows last, apart, so none is hit by mistake (owner 2026-12-22); a long part
+  // folds into one button
+  const part = (id: string): Chip[] => groups[id].list.length <= 9 ? groups[id].list : [{ label: tr("{0}（{1} 樣）…", groups[id].label.replace("…", ""), groups[id].list.length), onTap: () => npcChips(n, id) }];
   setChips([
-    cmd(tr("看"), `look ${n.name}`),
+    ...sec(tr("找他辦事"), [
+    ...quests,
     ...(n.ferry ? [{ label: tr(n.ferry.label ?? "坐船"), cls: "primary", onTap: () => { run(`ferry ${n.name}`); showMain(); } }] : []),
     ...(n.travel ? [{ label: tr("坐轎…"), onTap: () => rideChips(n, "jiao") }, { label: tr("騎馬…"), onTap: () => rideChips(n, "ma") }] : []),
     ...(n.sagas ? [{ label: tr("話本…"), cls: "primary", onTap: () => openSagas() }] : []),
@@ -2367,12 +2418,12 @@ function npcChips(n: NpcDef, group?: string): void {
       { label: tr("押大 {0}", formatMoney(n.dice.max)), onTap: keep(`gamble ${n.name} 大 ${n.dice.max}`) }, { label: tr("押小 {0}", formatMoney(n.dice.max)), onTap: keep(`gamble ${n.name} 小 ${n.dice.max}`) }] : []),
     ...(n.cricket ? [{ label: tr("鬥蟲 {0}", formatMoney(n.cricket.min)), onTap: keep(`cricket ${n.name} ${n.cricket.min}`) }, { label: tr("鬥蟲 {0}", formatMoney(n.cricket.max)), onTap: keep(`cricket ${n.name} ${n.cricket.max}`) }] : []),
     ...(n.recruit ? [{ label: tr("募兵 100"), onTap: keep(`recruit ${n.name} 100`) }, { label: tr("募滿"), onTap: keep(`recruit ${n.name}`) }] : []),
-    ...quests,
-    ...part("trade"),
     ...apprentice,
-    ...part("teach"),
-    ...fightChips,
-    ...part("ask"),
+    ]),
+    ...sec(tr("問話"), part("ask")),
+    ...sec(tr("學藝"), part("teach")),
+    ...sec(tr("買賣"), part("trade")),
+    ...sec(tr("其他"), [cmd(tr("看"), `look ${n.name}`), ...fightChips]),
     back,
   ]);
 }
@@ -2389,10 +2440,13 @@ function placeChips(): void {
 
 function craftChips(): void {
   const inv = me().inventory;
-  setChips([...C.recipes.list().map((r) => {
-    const can = Object.entries(r.inputs).every(([i, n]) => (inv[i] ?? 0) >= n) && (!r.skill || !r.level || artLevel(me().martial!, r.skill) >= r.level);
-    return cmd(tr("{0}{1}", C.items.get(r.output.item)?.name ?? r.output.item, can ? "" : tr("（不夠）")), `craft ${C.items.get(r.output.item)?.name ?? r.output.item}`, can ? "" : "back");
-  }), cmd(tr("配方"), "recipes"), back]);
+  const can: Chip[] = [], not: Chip[] = [];
+  for (const r of C.recipes.list()) {
+    const name = C.items.get(r.output.item)?.name ?? r.output.item;
+    const ok = Object.entries(r.inputs).every(([i, n]) => (inv[i] ?? 0) >= n) && (!r.skill || !r.level || artLevel(me().martial!, r.skill) >= r.level);
+    (ok ? can : not).push({ label: tr(name), cls: ok ? "" : "back", onTap: () => { tapLabel = tr("合成{0}", name); run(`craft ${name}`); craftChips(); } });
+  }
+  setChips([...sec(tr("現在做得到"), can), ...sec(tr("材料或手藝還不夠"), not), subBack(handChips)]);
 }
 
 // ---------- character creation (ES2 style) ----------
@@ -3351,7 +3405,7 @@ mapEl.addEventListener("pointerdown", () => {
 function hereMenu(): void {
   tapLabel = ""; tapCls = "";
   menuTitle = tr("眼前");
-  setChips(mainChips().filter((c) => c.cls !== "kb"));
+  setChips([...mainChips(), ...footChips(me()).map((c) => ({ ...c, cls: c.cls?.replace("foot", "").trim() }))]);
 }
 /** What can be done to one square of the map: walk there, dig it, or look that way. */
 function squareMenu(dx: number, dy: number): void {

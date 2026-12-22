@@ -1,5 +1,6 @@
 // All game rules. Every change to the game goes through apply(), as a plain-data Action,
 // so the same code can later run on a host and receive actions over the network.
+import { asYou } from "./english.js";
 import { C, DUG_TILE } from "./content.js";
 import { CURRENT_GEN, World, key } from "./world.js";
 import { NAME_MAX, checkDesc, checkName, readTraits, rollAttributes, traitBonus, traitNames, traitPerk, type Character } from "./character.js";
@@ -288,6 +289,26 @@ export function oneLine(t: unknown, max: number): string {
   return String(t ?? "").replace(/[\p{Cc}\p{Cf}\u2028\u2029]/gu, " ").replace(/\s+/g, " ").trim().slice(0, max);
 }
 /** A key from an action looked up in a fixed table: only the table's own keys, never Object's (constructor, __proto__…). */
+/** Is every part of an action of the kind it should be? A guest's hand-made one (found by tools/fuzz.mjs, 2026-12-22: a count of
+ *  "x" left NaN things in the bag and NaN money) is refused here, before any rule reads it. */
+const NUMBERS = ["amount", "count", "times", "stake", "percent", "rate", "x", "y", "n", "roll"];
+const WORDS = ["target", "item", "skill", "topic", "room", "to", "recipe", "liquid", "from", "into", "basic", "special", "how", "id", "social", "op", "channel", "key", "field",
+  "race", "gender", "name", "nick", "text", "title", "desc", "kind", "confirm"];
+const FREE = new Set(["name", "nick", "text", "title", "desc", "kind", "confirm"]); // what a player writes may be any words
+function soundAction(a: Action): boolean {
+  const f = a as unknown as Record<string, unknown>;
+  for (const k of NUMBERS) {
+    const v = f[k];
+    if (v === undefined || (k === "amount" && v === "all")) continue;
+    if (typeof v !== "number" || !Number.isFinite(v) || Math.abs(v) > 1e12 || (k !== "roll" && !Number.isInteger(v))) return false;
+  }
+  for (const k of WORDS) {
+    const v = f[k];
+    if (v === undefined || (v === null && k === "special")) continue;
+    if (typeof v !== "string" || (!FREE.has(k) && v in Object.prototype)) return false;
+  }
+  return true;
+}
 export function own<T>(table: Record<string, T>, key: unknown): T | undefined {
   return typeof key === "string" && Object.prototype.hasOwnProperty.call(table, key) ? table[key] : undefined;
 }
@@ -558,6 +579,7 @@ export class Game {
   private rules(a: Action): Result {
     const p = this.players.get(a.player);
     if (!p) return { ok: false, message: tr("未知玩家") };
+    if (!soundAction(a)) return { ok: false, message: tr("做不到。") };
     // a direction must be one of ours (a guest's hand-made action could name constructor, __proto__…)
     if ("dir" in a && a.dir !== undefined && !own(DELTA, a.dir)) return { ok: false, message: tr("沒有這個方向。") };
     if (a.type === "tick") {
@@ -1057,11 +1079,11 @@ export class Game {
           if (!target) return { ok: false, message: tr("這裡沒有「{0}」這個人。", a.target) };
         }
         const line = (who: string, them: string) => (target ? so.to : so.alone).replace(/\$P/g, who).replace(/\$T/g, them);
-        if (target && this.players.has(target.id)) this.emit({ to: target.id, text: line(p.name, tr("你")) });
+        if (target && this.players.has(target.id)) this.emit({ to: target.id, text: asYou(target ? so.to : so.alone, "$T").replace(/\$P/g, p.name) });
         this.emit({ at: [p.x, p.y], not: [p.id, ...(target ? [target.id] : [])], text: line(p.name, target?.name ?? "") });
         // reactions see the gesture's words, so 拱手 to anyone gets a bow back
         this.react("emote", p, { text: `${so.words.join(" ")} ${target?.name ?? ""}` });
-        return { ok: true, message: line(tr("你"), target?.name ?? "") };
+        return { ok: true, message: asYou(target ? so.to : so.alone, "$P").replace(/\$T/g, target?.name ?? "") };
       }
       case "describe": {
         const err = checkDesc(a.text);
@@ -1619,7 +1641,7 @@ export class Game {
     const fill = (who: string) => line.replace(/\$N/g, def.name).replace(/\$P/g, who).replace(/\$V/g, victim?.name ?? "");
     if (line) {
       if (p) {
-        this.emit({ to: p.id, text: fill(tr("你")) });
+        this.emit({ to: p.id, text: asYou(line, "$P").replace(/\$N/g, def.name).replace(/\$V/g, victim?.name ?? "") });
         this.emit({ at: [s.x, s.y], not: [p.id], text: fill(p.name) });
       } else this.emit({ at: [s.x, s.y], text: fill("") });
     }

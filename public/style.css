@@ -892,3 +892,19 @@ body.fighting[data-world] .top { background: linear-gradient(180deg, rgba(120, 2
 .scenebox .scene > .title::after { position: absolute; float: none; right: 0; top: 13px; }
 .scenebox .band .sky, body[data-sky="night"] .scenebox .band .sky { top: 46px; right: 22px; }
 body[data-sky="dawn"] .scenebox .band .sky, body[data-sky="dusk"] .scenebox .band .sky { top: 54px; right: 22px; }
+
+/* ===== buttons with an order to them (owner 2026-12-22: 「button 還是沒有條理，不好用」) =====
+   the deck: 此刻 above (red takes two places), four fixed ones below; menus in titled parts */
+.deck .chips.row.play { row-gap: 8px; }
+.deck .chips.row.play .chip.primary { grid-column: span 2; }
+.deck .chips.row.play .chip.foot { background: linear-gradient(180deg, #54442f, #3c3123); border-color: rgba(226, 182, 92, .5); color: #f8e6bd; font-weight: 600; letter-spacing: .06em; }
+.deck .chips.row.play .chip.foot.fight { background: linear-gradient(180deg, #6b2f22, #451d15); border-color: #a04a35; color: #ffd0c2; }
+.deck .chips.row.play .chip.foot.dim { opacity: .45; }
+.deck .chips.row.play .chip.again { background: transparent; border-style: dashed; border-color: rgba(226, 182, 92, .28); color: #cdbd98; font-size: 13.5px; }
+.chips .sec { grid-column: 1 / -1; color: var(--gold); font-size: 13px; line-height: 18px; letter-spacing: .08em; align-self: end; padding: 0 2px 1px; display: flex; align-items: center; gap: 8px; }
+.chips .sec::after { content: ""; flex: 1; height: 1px; background: rgba(226, 182, 92, .2); }
+.chips.grid { grid-auto-rows: auto; }
+.chips.grid .chip.on { border-color: var(--jade); color: #c9efe0; }
+.popup .headback.top { pointer-events: none; }
+.popup .headback.top { font-size: 0; }
+.popup .headback.top #headTitle { font-size: 16px; }

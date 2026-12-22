@@ -1,5 +1,6 @@
 // One blow of XKX-style combat: attack power against dodge, then parry, then damage.
 // Pure: everything comes from the fighters, the content registries and the `rand` passed in.
+import { asYou } from "./english.js";
 import type { Attributes } from "./character.js";
 import { C } from "./content.js";
 import { effLevel, healthWord, stunFor, type Martial } from "./martial.js";
@@ -175,5 +176,7 @@ export function potCap(m: Martial): number {
 
 /** Write a combat text for one viewer: 你 for whichever side they are. */
 export function phrase(text: string, a: { id: string; name: string }, d: { id: string; name: string }, viewer?: string): string {
-  return text.replace(/\$N/g, viewer === a.id ? tr("你") : a.name).replace(/\$n/g, viewer === d.id ? tr("你") : d.name);
+  if (viewer === a.id) text = asYou(text, "$N");
+  if (viewer === d.id) text = asYou(text, "$n");
+  return text.replace(/\$N/g, a.name).replace(/\$n/g, d.name);
 }

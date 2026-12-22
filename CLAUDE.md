@@ -690,6 +690,13 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   quest names are Title Case in en.tsv; the status bars use short labels (`精（量表）` → E, V, S, F / Q). merge.mjs keeps
   what en.tsv says over the old chunks, so hand fixes in the .tsv stay.
 
+## Review tools
+- `node tools/fuzz.mjs [steps] [seed]`: a monkey at the buttons, two players doing random and nonsensical things anywhere, looking for
+  exceptions, broken numbers, unfilled words. It found (2026-12-22) that a hand-made count of "x" left NaN things and money:
+  `soundAction` (game.ts) now refuses any action whose numbers are not whole and finite or whose words are not strings
+  (or name Object's own). A new numeric or word field of an action must be added to its NUMBERS / WORDS. test/hostile.test.mjs.
+- English 你: `asYou` (english.ts) puts You / you / your in a line written about $N, with its verbs agreeing (You leap back).
+
 ## Commands
 - `npm install` then `npm test` (tsc into `dist/`, then `node --test test/*.test.mjs`).
 - No bundler: imports use `.js` extensions so tsc output runs directly in the browser.
@@ -753,6 +760,17 @@ sheet rising above the dock (`placePopup`: as tall as its choices, at least the 
 a brighter face, a gold top edge and a shadow only), with an optional note line on top (`popNote`, set before `setChips`: money in 背包, the errand's goal in 任務); the notices and the fight panel are lifted above an open sheet (`liftLive`; owner 2026-12-17: 「下面按鍵會擋 promote，click 完唔知發生咩事」). 任務
 lists each errand (✓ when done) opening its goal and 放棄, then 全部進度 and 指引. The typing bar is tucked away unless chosen
 (`blockverse.typing` = "1"), but always shown while making a character, its ▾ hidden there (owner 2026-12-17: in a new world it could be hidden and never come back); in play 更多 → ⌨ 打字 brings it back.
+Buttons with an order to them (owner 2026-12-22: 「button 還是沒有條理，不好用」; this replaces the deck and menus described above). The faults were:
+the same button moved about, the same thing stood in two or three menus, looking / doing / setting were mixed. Now `deckChips`
+is two rows of `DECK_COLS` 4, each with one job: above, 此刻 (`mainChips`: only what this moment calls for, a red one two places
+wide so its words are never cut, overflow under 其他…), its empty places filled with what you just did (↻, `canAgain`: only what
+can be done again here); below, four that never change place (`footChips`): 去, 動手 (`handChips`: pick up, search, fish, dig with
+what lies each way, make), 休養 (`restChips`: medicine, food, 運氣, with how you stand on top), 練功 (`practiceChips`: 打坐, 吐納,
+突破, each art ×5/10/20); in a fight 運氣, 療傷 (the best medicine or food), 加力, 逃走 / 停手; one that can do nothing is dimmed and
+says why. No button stands both here and in a dock menu: 武功 = 看 / 設定 / 施展, 背包 by kind, 任務 = 在辦 / 查看, 更多 = 我 / 幫忙 / 遊戲.
+Every menu is in titled parts (`sec`, a `.sec` row; nothing when empty); a person's: 找他辦事, 問話, 學藝, 買賣, 其他 (blows last and
+apart). A menu opened straight from the dock or deck shows no ‹. When adding a button, put it in the one part it belongs to.
+What a tap in a sheet did stands on its note line above the menu's own line, and its notice is then dropped (told once).
 Making a character is one card in the room panel, a step at a time (owner 2026-12-17: 「new character ui 怪怪，ui ux 唔好」, and a
 screenshot where the last world's buttons lingered under the name question): `wizCard` shows the five steps (名字 種族 性別 天賦
 外觀) as a progress line, a question, a hint, an error line (`wizErr`) and the step's own input (`wizField`, with 下一步 / 略過)

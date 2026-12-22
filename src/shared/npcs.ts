@@ -5,7 +5,7 @@ import type { AttrId, Attributes } from "./character.js";
 import type { Move } from "./skills.js";
 import { C } from "./content.js";
 
-import { t as tr } from "./i18n.js";
+import { names, t as tr } from "./i18n.js";
 /** What a master asks of someone who wants to 拜師. */
 export interface Apprenticeship {
   /** Name of the line, shown in score, e.g. 南俠門下. */
@@ -133,8 +133,7 @@ export function npcMatches(n: NpcDef, word: string): boolean {
 
 /** The answer to `ask <npc> about <topic>`, or null if it knows nothing of it. */
 export function npcAnswer(n: NpcDef, topic: string): string | null {
-  const t = topic.trim().toLowerCase();
-  const hit = (k: string) => k.replace(/^~/, "").split("|").some((w) => w.toLowerCase() === t);
+  const hit = (k: string) => names(topic, k);
   for (const c of C.topics.list()) {
     if (hit(c.id)) return c.answer.replace("{name}", n.name).replace("{titled}", n.title ? tr("，江湖朋友叫我一聲{0}", n.title) : "");
   }

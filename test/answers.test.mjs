@@ -27,3 +27,28 @@ test("what a player says is heard as spoken, not turned into this copy's words",
     assert.match(g.apply({ type: "say", player: "p", text: "my mother and daughter" }, 0).message, /my mother and daughter/);
   } finally { en.dict = was; }
 });
+
+test("every chapter of the 話本 has something to do, and each small thing can be done by a tap and in words, in both languages", () => {
+  const en = C.locales.get("en"), was = en.dict; en.dict = LOCALE_EN.dict;
+  try {
+    const g = new Game("acts", CURRENT_GEN); g.addPlayer("p", "p");
+    g.apply({ type: "create", player: "p", name: "阿試", race: "human", gender: "male", roll: 5, total: true }, 0);
+    const p = g.players.get("p"), bad = [];
+    const heard = (r) => (r.events ?? []).map((e) => e.text).join("\n");
+    for (const s of C.sagas.list()) s.chapters.forEach((c, ch) => {
+      if (!c.act) { if (!c.quests?.length) bad.push(`${c.title}: nothing to do`); return; }
+      const spot = g.world.places.findOpenRoom(c.room, (x, y) => C.tiles.get(g.world.get(x, y))?.walkable);
+      p.x = spot.x; p.y = spot.y; p.martial.acts = []; delete p.martial.fight;
+      if (!heard(g.apply({ type: "saga", player: "p", op: "act", id: s.id, ch }, 0)).includes(c.act.text)) bad.push(`${c.title}: tap`);
+      if (p.martial.acts.length !== 1) bad.push(`${c.title}: not kept`);
+      for (const line of [c.act.do, ...c.act.words, LOCALE_EN.dict[c.act.do], ...c.act.words.map((w) => LOCALE_EN.dict[w])]) {
+        if (!line) { bad.push(`${c.title}: no English`); continue; }
+        if (!heard(g.apply({ type: "emote", player: "p", text: line }, 0)).includes(c.act.text)) bad.push(`${c.title}: "${line}"`);
+      }
+    });
+    assert.deepEqual(bad, []);
+    p.x = 0; p.y = 0;
+    assert.equal(g.apply({ type: "saga", player: "p", op: "act", id: "shuihu", ch: 0 }, 0).ok, false, "only on the spot");
+    assert.equal(g.apply({ type: "saga", player: "p", op: "act", id: "shuihu", ch: 9999 }, 0).ok, false);
+  } finally { en.dict = was; }
+});

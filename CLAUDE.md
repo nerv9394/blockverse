@@ -26,9 +26,8 @@ This file holds the rules. The details are in docs/; read the one you need befor
 - Episodes follow the originals. A two-sided one gets two opposed errands (`against`); 正 and 邪 are two ways, neither the bad one.
 - Stories and riddles never gate progress. Hints, not answers: a hint never spells a riddle out. Newcomers are helped, the rest is
   for finding out.
-- Status 2026-12-22: 329 errands; 話本 chapters with something to do: 三俠五義 54/54, 封神 48/51, 西遊 31/57, 水滸 25/52, 三國 24/53.
-  The owner then asked to tidy first: the rest may be filled in other ways, so do not write errands only to fill the count.
-  Link an errand that already tells the episode, or let the people of the place tell it.
+- Status 2026-12-22: 336 errands, and every one of the 267 話本 chapters has something to do: an errand, or a small thing done on the
+  spot (`act`). Do not write errands only to fill a count. A chapter's room must be reachable without doing any errand.
 
 ## Rules of the code
 - `src/shared/` is pure TypeScript with all the rules: no DOM, storage, network, clock or `Math.random`. `src/client/` is only the UI.
@@ -58,7 +57,9 @@ This file holds the rules. The details are in docs/; read the one you need befor
 2. New errands: `node tools/playquests.mjs <prefix>`; kill errands: `node tools/bosses.mjs <prefix>` (open where the odds are a third
    to a half); sieges are not fought by the tools, so try the numbers in a run.
 3. `node tools/audit.mjs` lists doubled topics and names, chapters with nothing to do, and errands no chapter links.
-4. Now and then `node tools/fuzz.mjs [steps] [seed]`; `node tools/fights.mjs` and `tools/pace.mjs` for balance;
+4. Look from another side too: `node tools/review.mjs [reach|text|pay|copies]` (can one walk there, is the wording clean, is work paid
+   fairly, do two copies agree), and play it as a phone user in a real browser, in Chinese and in English.
+5. Now and then `node tools/fuzz.mjs [steps] [seed]`; `node tools/fights.mjs` and `tools/pace.mjs` for balance;
    `node tools/roomserver.mjs [port]` to try rooms in a browser.
-5. Note what was built in the right file of docs/ (keep this file short), commit, push to `main`.
+6. Note what was built in the right file of docs/ (keep this file short), commit, push to `main`.
 No bundler: imports end in `.js` and tsc's output runs in the browser. `npm run serve` serves it at localhost:8080.

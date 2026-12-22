@@ -4,7 +4,7 @@ import {C} from '../dist/shared/content.js';
 const linked=new Set(C.sagas.list().flatMap(s=>s.chapters.flatMap(c=>c.quests||[])));
 const qs=C.quests.list();
 console.log('quests',qs.length,'linked',linked.size,'npcs',C.npcs.list().length);
-for(const s of C.sagas.list()){console.log('##',s.name);s.chapters.forEach((c,i)=>{if(!(c.quests||[]).length)console.log(i+1,c.title,c.room,(c.people||[]).join(','))})}
+for(const s of C.sagas.list()){console.log('##',s.name);s.chapters.forEach((c,i)=>{if(!(c.quests||[]).length&&!c.act)console.log(i+1,c.title,c.room,(c.people||[]).join(','))})}
 console.log('## unlinked');console.log(qs.filter(q=>!linked.has(q.id)).map(q=>q.id+':'+q.name+'@'+q.giver).join(' | '));
 console.log('## crowded givers');const by={};for(const q of qs)(by[q.giver]??=[]).push(q);
 for(const [g,l] of Object.entries(by)){const n=C.npcs.get(g);const t=Object.keys(n?.ask||{});if(l.length>=4||t.length>=7)console.log(n?.name,g,'quests',l.length,'topics',t.length,'shown',t.filter(x=>!x.startsWith('~')).length)}

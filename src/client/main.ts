@@ -8,7 +8,7 @@ import { HELP_TOPICS } from "../shared/data/help.js";
 import { C } from "../shared/content.js";
 import { Game, NOTE_KINDS, canStep, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
 import { QUEST_MAX, actives } from "../shared/quests.js";
-import type { SagaChapter } from "../shared/data/sagas.js";
+import type { SagaChapter, SagaDef } from "../shared/data/sagas.js";
 import { degreeNames, virtueName, formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
 import { TICK_MS, clockAt, formatClock, skyLine, weatherAt, weatherLine } from "../shared/time.js";
 import { npcLabel, npcTopics, teachesAfter, type NpcDef } from "../shared/npcs.js";
@@ -17,6 +17,7 @@ import { FLY_NEILI } from "../shared/rules/xian.js";
 import { effLevel, canRaise } from "../shared/martial.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
 import { hostRoom, joinRoom, joinServerRoom, newRoomCode, peerAvailable, roomServer } from "./net.js";
+import { actKey } from "../shared/rules/saga.js";
 import { performsOf } from "../shared/rules/body.js";
 import { estimate } from "../shared/rules/party.js";
 import { aiAvailability, aiReady, aiStart, aiStop, aiTranslate } from "./ai.js";
@@ -86,7 +87,7 @@ function out(text: string, cls = ""): HTMLParagraphElement {
   if (!sink && liveMode()) mirror(p);
   // what your own command answered, also on the open sheet's note line, where the eye is (owner 2026-12-17: 「click 了不知道
   // 學了，字看不到」: the notice under a tall sheet went unseen); kept while the sheet re-opens itself after the tap
-  if (!sink && /\b(good|err)\b/.test(cls)) { sheetResult = text; sheetAt = Date.now(); if (!$("popup").hidden) showSheetResult(); }
+  if (!sink && /\b(good|err)\b/.test(cls) && !cls.includes("tale")) { sheetResult = text; sheetAt = Date.now(); if (!$("popup").hidden) showSheetResult(); }
   return p;
 }
 let sheetResult = "", sheetAt = 0;
@@ -134,10 +135,11 @@ function mirror(p: HTMLElement): void {
     return;
   }
   const max = fighting() ? LIVE_MAX_FIGHT : LIVE_MAX;
-  while (liveEl.childElementCount > max) liveEl.firstElementChild!.remove();
+  // a story still being read is the last to make room
+  while (liveEl.childElementCount > max) (liveEl.querySelector(":scope > :not(.tale)") ?? liveEl.firstElementChild!).remove();
   // a table or a long page you asked for (狀態, 說明, 技能…) stays until you tap it or run another command; anything else goes
   // after two seconds, a long line a little later (at most five)
-  if (c.classList.contains("box") || (c.textContent?.length ?? 0) > 120) {
+  if (c.classList.contains("box") || c.classList.contains("tale") || (c.textContent?.length ?? 0) > 120) {
     c.classList.add("stay");
     c.onclick = p.onclick ?? (() => { c.classList.add("gone"); window.setTimeout(() => c.remove(), 400); });
     return;
@@ -1076,6 +1078,7 @@ function showEvents(events: GameEvent[] | undefined): void {
     if (e.from && ignored.has(e.from)) continue;
     if (e.channel === "tell" && e.to === ME && e.from) lastTeller = e.from;
     if (e.side) { outBlow(e.text, e.side); continue; }
+    if (e.scene && e.to === ME) { out(e.text, "good tale"); continue; }
     if (e.saga && e.to === ME) { if (e.text) out(e.text, "good"); readSaga(e.saga.id, e.saga.ch); continue; }
     out(e.text, e.channel ? "chan" : e.to ? "good" : "say");
     if (e.channel && e.from !== undefined || e.channel === "rumor") chatOut(e.text, e.channel === "say" ? "say" : "chan");
@@ -1876,19 +1879,26 @@ function npcWhere(id: string): { x: number; y: number; here: boolean } | undefin
   return { x: n.x, y: n.y, here: (n.x === p.x && n.y === p.y) || (!!room && game.world.placeAt(n.x, n.y)?.room === room) };
 }
 /** On a book's contents page: is there something to do in this chapter, or was it done (owner 2026-12-22: 「先整理」)? */
-function sagaMark(c: SagaChapter): string {
+function sagaMark(s: SagaDef, c: SagaChapter): string {
   const log = me().martial?.quests;
   const qs = (c.quests ?? []).filter((q) => C.quests.has(q) && !log?.failed?.includes(q) && npcWhere(C.quests.get(q)!.giver));
-  if (qs.some((q) => log?.done?.[q])) return tr("✓ 走過");
+  if (qs.some((q) => log?.done?.[q]) || (c.act && me().martial?.acts?.includes(actKey(s, s.chapters.indexOf(c))))) return tr("✓ 走過");
   if (actives(log).some((x) => qs.includes(x.id))) return tr("在辦");
-  return qs.length ? tr("可走一遭") : "";
+  return qs.length || c.act ? tr("可走一遭") : "";
 }
 /** The chapter's own episode, offered and never pressed (owner 2026-12-21: 「可以接到任務，亦應該可以互動，不過不是強制參加」):
  *  each of its quests with whom to see (a walk there, or, standing by them, the word or 接任務 that starts it), and its people. */
-function sagaLinks(c: SagaChapter): HTMLElement[] {
+function sagaLinks(s: SagaDef, c: SagaChapter): HTMLElement[] {
   const m = me().martial!;
   const rows: HTMLElement[] = [];
   const row = (text: string, btn?: HTMLButtonElement) => { const d = document.createElement("div"); d.className = "saga-link"; d.append(sagaEl("span", "", text)); if (btn) d.append(btn); rows.push(d); };
+  if (c.act) {
+    const ch = s.chapters.indexOf(c), p = me(), done = m.acts?.includes(actKey(s, ch));
+    const spot = game.world.places.findRoom(c.room);
+    if (game.world.placeAt(p.x, p.y)?.room === c.room) row(tr(done ? "✓ 親手試過：{0}" : "親手試一試：{0}", tr(c.act.do)), sagaButton(tr(done ? "再試" : "試試"), "", () => { $("sagaSheet").hidden = true; act({ type: "saga", player: me().id, op: "act", id: s.id, ch }); }));
+    else if (done) row(tr("✓ 親手試過：{0}", tr(c.act.do)));
+    else if (spot) row(tr("親手試一試：到了這裡才行（座標 {0}）", coordText(spot.x, spot.y)));
+  }
   for (const qid of c.quests ?? []) {
     const q = C.quests.get(qid);
     if (!q || m.quests?.failed?.includes(qid)) continue;
@@ -1919,7 +1929,7 @@ function readSaga(id: string, ch: number): void {
   const body = [
     sagaEl("div", "note-title", c ? tr("第 {0} 回・{1}", ch + 1, tr(c.title)) : tr("開篇")),
     sagaEl("div", "note-text saga-text", tr(c ? c.text : s.intro)),
-    ...(c ? sagaLinks(c) : []),
+    ...(c ? sagaLinks(s, c) : []),
     ...(following && !(ch + 1 < (me().martial?.sagas?.[id] ?? 0)) ? sagaNextLine(id) : []),
   ];
   // page like a book through the chapters read (a chapter's room may hold several in a row)
@@ -1941,7 +1951,7 @@ function openSagas(id?: string): void {
     if (read !== undefined) {
       const row = (label: string, ch: number) => {
         const b = document.createElement("button"); b.className = "note-row"; b.append(sagaEl("span", "note-head", label));
-        const mark = ch >= 0 ? sagaMark(s.chapters[ch]) : ""; if (mark) b.append(sagaEl("span", "note-status", mark));
+        const mark = ch >= 0 ? sagaMark(s, s.chapters[ch]) : ""; if (mark) b.append(sagaEl("span", "note-status", mark));
         b.onclick = () => readSaga(id, ch); return b;
       };
       body.push(row(tr("開篇"), -1));

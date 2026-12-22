@@ -3,8 +3,9 @@
 // chapters read). Reading changes nothing else: no experience, no money, no quests.
 import { C } from "../content.js";
 import type { Action, Game, Player, Result } from "../game.js";
-import { t as tr } from "../i18n.js";
-import type { SagaDef } from "../data/sagas.js";
+import { asWritten, said, t as tr } from "../i18n.js";
+import { potCap } from "../combat.js";
+import type { SagaChapter, SagaDef } from "../data/sagas.js";
 
 /** The first chapter from `i` on whose room this world has (others are passed over), or the end. */
 export function nextChapter(g: Game, s: SagaDef, i: number): number {
@@ -41,12 +42,54 @@ export function sagaStep(g: Game, p: Player): void {
   }
 }
 
+/** Come for the story: p follows a book whose next chapter, or the one just read, happened in this very place. The aggressive ones
+ *  there leave them be (2026-12-22: a reader at the 侯府 met guards far too strong for them); whoever starts a fight gets one. */
+export function sagaGuest(g: Game, p: Player): boolean {
+  const here = p.martial?.sagas && g.world.placeAt(p.x, p.y)?.place;
+  if (!here) return false;
+  return Object.entries(p.martial!.sagas!).some(([id, read]) => {
+    const s = C.sagas.get(id);
+    return !!s && [s.chapters[read - 1], s.chapters[nextChapter(g, s, read)]].some((c) => {
+      const f = c && g.world.places.findRoom(c.room);
+      return !!f && g.world.placeAt(f.x, f.y)?.place === here;
+    });
+  });
+}
+
+/** The first time a chapter's small thing is done (`SagaChapter.act`) teaches a little. */
+const ACT_POT = 20;
+/** Kept in `Martial.acts` by book and title as written, whatever language this copy speaks. */
+export function actKey(s: SagaDef, i: number): string { return `${s.id}:${asWritten("sagas", s).chapters[i].title}`; }
+
+function doAct(g: Game, p: Player, s: SagaDef, i: number, c: SagaChapter): void {
+  const m = p.martial!, k = actKey(s, i);
+  const first = !m.acts?.includes(k);
+  if (first) { (m.acts ??= []).push(k); m.pot = Math.max(m.pot, Math.min(potCap(m), m.pot + ACT_POT)); }
+  g.emit({ to: p.id, text: c.act!.text + (first ? "\n" + tr("（《{0}》第 {1} 回・{2}：你親手試過了，潛能 +{3}）", s.name, i + 1, c.title, ACT_POT) : ""), scene: true });
+}
+
+/** p said or did something: is it the small thing of a chapter that happened here? */
+export function sagaAct(g: Game, p: Player, text: string): void {
+  const room = g.world.placeAt(p.x, p.y)?.room;
+  if (!room || !p.martial) return;
+  for (const s of C.sagas.list()) for (let i = 0; i < s.chapters.length; i++) {
+    const c = s.chapters[i];
+    if (c.act && c.room === room && [c.act.do, ...c.act.words].some((w) => said(text, w))) return doAct(g, p, s, i, c);
+  }
+}
+
 export function sagaRules(g: Game, p: Player, a: Action): Result | undefined {
   if (a.type !== "saga") return undefined;
   const m = p.martial;
   if (!m) return { ok: false };
   const s = typeof a.id === "string" ? C.sagas.get(a.id) : undefined;
   if (!s) return { ok: false, message: tr("沒有這部書。") };
+  if (a.op === "act") {
+    const c = typeof a.ch === "number" ? s.chapters[a.ch] : undefined;
+    if (!c?.act || g.world.placeAt(p.x, p.y)?.room !== c.room) return { ok: false, message: tr("要到了故事發生的地方才行。") };
+    doAct(g, p, s, a.ch!, c);
+    return { ok: true, message: tr("你試著{0}。", c.act.do) };
+  }
   m.sagas ??= {};
   if (a.op === "drop") {
     if (!(s.id in m.sagas)) return { ok: false, message: tr("你沒有在追讀《{0}》。", s.name) };

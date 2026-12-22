@@ -404,3 +404,19 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   chapter read 可走一遭 / 在辦 / ✓ 走過 (`sagaMark` in main.ts). The other chapters are to be filled in other ways, not by errands for the count.
 - 說書先生's doubled topics (聶隱娘, 紅線, 崑崙奴, 虬髯客) are one each and shown; 師爺 考績 and 胡大夫 草藥 are no longer hidden by another topic.
 - Two people and two errands no longer share a name (燒紙老人, 學認藥).
+
+## The other chapters, the witnesses and everyday work (owner 2026-12-22: 「yes all 3 can consider」)
+- 親手試一試: the 85 chapters without an errand each have `act` {do, words, text} (data/sagas.ts): a small thing done in the chapter's room, by a tap
+  on 試試 in the 話本 sheet (`saga` action, op `act`, `ch`) or in words (say / emote, `sagaAct` in rules/saga.ts; any of `words` or `do`, in either
+  language). First time +20 潛能, kept in `Martial.acts` by book and title as written. Not an errand: nothing in the log, nothing gated.
+  With them every one of the 267 chapters has something to do (tested).
+- 46 witnesses who had only one chat line now have a topic: what came before or after, from the side of someone who stood there.
+- Repeatable work (`job-*`, no askTopic, so 接任務 shows): 梁山守望 (楊雄), 木牛運糧 (西城老軍 → 街亭), 江東修船 (eight 木頭), 放天馬 (御馬監), 挑麥進城
+  (西岐), 開封夜巡 (州橋 at night), 遞送公文 (鍘房衙役 → 定遠縣). Pay is within what other work brings (`node tools/review.mjs pay`). Help page 營生.
+- Reviewed from other sides (owner: 「try diff way to review and test」), which found what the tests had not:
+  - three chapters stood in rooms only an errand opens (一打 / 三打祝家莊, 沖霄樓), so a reader was stuck: moved to 盤陀路 and the 銅網陣. Every chapter
+    must be reachable on foot or by boat (test/reader.test.mjs).
+  - 76 errands could not be begun in English: a topic (`~甲|乙`) and its errand's `askTopic` (`甲|乙`) now share one dictionary line, and a topic is
+    matched against the person asked (`names` in i18n.ts), not through one global list of words.
+  - aggressive ones leave a reader be in the place of the next chapter or the one just read (`sagaGuest`).
+  - a story's scene (`GameEvent.scene`: a 迷題 come true, an `act`) stays on the screen until tapped; it used to go after five seconds.

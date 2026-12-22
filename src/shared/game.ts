@@ -25,7 +25,7 @@ import { fishingRules } from "./rules/fishing.js";
 import { journeyTick, noteStation, travelRules } from "./rules/travel.js";
 import { allyRules, allyTick, part } from "./rules/ally.js";
 import { loseThrone, takeThrone, throneDay, throneRules } from "./rules/throne.js";
-import { sagaRules, sagaStep } from "./rules/saga.js";
+import { sagaAct, sagaGuest, sagaRules, sagaStep } from "./rules/saga.js";
 import { recallRules } from "./rules/recall.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, guardOf, partyRules } from "./rules/party.js";
 import { bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, mealOf, mealTick, stagger, startMeal } from "./rules/body.js";
@@ -34,7 +34,7 @@ import { hash2, seedFromText } from "./noise.js";
 import { phrase, potCap, strike, type Fighter } from "./combat.js";
 import { type Attributes } from "./character.js";
 
-import { t as tr, localize, said } from "./i18n.js";
+import { t as tr, localize, names, said } from "./i18n.js";
 export type Dir = "n" | "s" | "e" | "w";
 
 export type Action =
@@ -134,7 +134,7 @@ export type Action =
   /** Living among others: notice board, clans, nickname, keeping things, forgetting a skill, praise. */
   | { type: "post"; player: string; title: string; text: string; kind?: string }
   | { type: "recall"; player: string }
-  | { type: "saga"; player: string; op: "follow" | "drop"; id: string }
+  | { type: "saga"; player: string; op: "follow" | "drop" | "act"; id: string; ch?: number }
   | { type: "clan"; player: string; op: "create" | "invite" | "join" | "leave" | "say"; name?: string }
   | { type: "nick"; player: string; nick: string }
   | { type: "breakthrough"; player: string }
@@ -226,6 +226,8 @@ export interface GameEvent {
   side?: "me" | "foe";
   /** A chapter of a 話本 reached (`ch`, or -1 for the book's opening at the storyteller): the screen opens it to read. */
   saga?: { id: string; ch: number };
+  /** A scene of a story told to one player (a 迷題 come true, a chapter's small thing): it stays on the screen until tapped. */
+  scene?: true;
 }
 
 export function seesEvent(e: GameEvent, p: Player): boolean {
@@ -291,7 +293,7 @@ export function oneLine(t: unknown, max: number): string {
 /** A key from an action looked up in a fixed table: only the table's own keys, never Object's (constructor, __proto__…). */
 /** Is every part of an action of the kind it should be? A guest's hand-made one (found by tools/fuzz.mjs, 2026-12-22: a count of
  *  "x" left NaN things in the bag and NaN money) is refused here, before any rule reads it. */
-const NUMBERS = ["amount", "count", "times", "stake", "percent", "rate", "x", "y", "n", "roll"];
+const NUMBERS = ["amount", "count", "times", "stake", "percent", "rate", "x", "y", "n", "roll", "ch"];
 const WORDS = ["target", "item", "skill", "topic", "room", "to", "recipe", "liquid", "from", "into", "basic", "special", "how", "id", "social", "op", "channel", "key", "field",
   "race", "gender", "name", "nick", "text", "title", "desc", "kind", "confirm"];
 const FREE = new Set(["name", "nick", "text", "title", "desc", "kind", "confirm"]); // what a player writes may be any words
@@ -1060,11 +1062,13 @@ export class Game {
           this.emit({ text: tr("{0}說：「{1}」", p.name, text), at: [p.x, p.y], not: [p.id], channel: "say", from: p.id });
           this.react("say", p, { text });
           this.secretCheck(p, text);
+        sagaAct(this, p, text);
           return { ok: true, message: tr("你說：「{0}」", text) };
         }
         this.room(p, `${p.name}${text}`);
         this.react("emote", p, { text });
         this.secretCheck(p, text);
+        sagaAct(this, p, text);
         return { ok: true, message: tr("你{0}", text) };
       }
       case "social": {
@@ -1180,8 +1184,8 @@ export class Game {
         const n = this.findNpc(p, a.target);
         if (!n) return { ok: false, message: tr("這裡沒有這個人。") };
         if (n.def.beast) return { ok: false, message: tr("{0}望著你，當然什麼都沒說。", n.def.name) };
-        const topic = a.topic.trim().slice(0, 20);
-        if (QUEST_WORDS.includes(topic.toLowerCase())) return this.offerQuest(p, n.def);
+        const topic = a.topic.trim().slice(0, 60);
+        if ((QUEST_WORDS.includes(topic.toLowerCase()) || QUEST_WORDS.includes(localize(topic)))) return this.offerQuest(p, n.def);
         const hidden = this.topicQuest(p, n.def, topic);
         if (hidden) return hidden;
         if (!topic) return { ok: true, message: tr("{0}\n（可以問：{1}）", say(n.def, tr("「你想問些什麼？」")), npcTopics(n.def).join("、")) };
@@ -1393,17 +1397,16 @@ export class Game {
 
   /** p asked n about a topic that hides a quest: offer it (or undefined when there is none to give now). */
   topicQuest(p: Player, n: NpcDef, topic: string): Result | undefined {
-    const t = topic.trim().toLowerCase();
     const m = p.martial!;
     const log = (m.quests ??= { done: {} });
     const held = actives(log);
     // several quests may hide behind one word (both sides of a choice): the first not yet in hand, else the one in hand
-    const all = C.quests.filter((x) => x.giver === n.id && !!x.askTopic && x.askTopic.split("|").some((w) => w.toLowerCase() === t) && this.questOpen(p, x));
+    const all = C.quests.filter((x) => x.giver === n.id && !!x.askTopic && names(topic, x.askTopic) && this.questOpen(p, x));
     const q = all.find((x) => !held.some((h) => h.id === x.id)) ?? all[0];
     if (!q) return undefined;
     const mine = held.find((x) => x.id === q.id);
     if (mine) return { ok: true, message: tr("{0}\n（任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, mine.progress, m)) };
-    if (held.length >= QUEST_MAX) return { ok: true, message: tr("{0}\n（{1}似乎有事相託，可是你手上的任務太多了，先做完或放棄幾件吧。）", say(n, n.ask?.[Object.keys(n.ask ?? {}).find((k) => k.replace(/^~/, "").split("|").includes(topic.trim())) ?? ""] ?? ""), n.name).trim() };
+    if (held.length >= QUEST_MAX) return { ok: true, message: tr("{0}\n（{1}似乎有事相託，可是你手上的任務太多了，先做完或放棄幾件吧。）", say(n, n.ask?.[Object.keys(n.ask ?? {}).find((k) => names(topic, k)) ?? ""] ?? ""), n.name).trim() };
     if (m.exp < (q.minExp ?? 0)) return undefined;
     this.takeQuest(p, q);
     this.secretCheck(p);
@@ -1501,7 +1504,7 @@ export class Game {
       delete act.waited;
       const to = other.moveTo ?? g.moveTo;
       if (to) { const spot = this.world.places.findRoom(to); if (spot) { p.x = spot.x; p.y = spot.y; } }
-      this.emit({ to: p.id, text: `${other.text ?? g.text}\n${tr("（任務「{0}」：辦成了，可以回去交差了）", q.name)}` });
+      this.emit({ to: p.id, text: `${other.text ?? g.text}\n${tr("（任務「{0}」：辦成了，可以回去交差了）", q.name)}`, scene: true });
       return;
     }
     if (!holds(g)) return;
@@ -1513,7 +1516,7 @@ export class Game {
     }
     act.progress = 1;
     if (g.moveTo) { const to = this.world.places.findRoom(g.moveTo); if (to) { p.x = to.x; p.y = to.y; } }
-    this.emit({ to: p.id, text: `${g.text}\n${tr("（任務「{0}」：辦成了，可以回去交差了）", q.name)}` });
+    this.emit({ to: p.id, text: `${g.text}\n${tr("（任務「{0}」：辦成了，可以回去交差了）", q.name)}`, scene: true });
   }
 
   /** p is standing somewhere: does it finish a visit errand (or a 迷題)? */
@@ -1695,7 +1698,7 @@ export class Game {
       }
       const m = (s.m ??= npcMartial(def));
       recover(m, npcAttrs(def), this.time, hurtPools(m));
-      const preyHere = () => [...this.players.values()].find((p) => p.character && p.martial && !p.martial.faint && !p.martial.hidden && !p.away && p.x === s.x && p.y === s.y);
+      const preyHere = () => [...this.players.values()].find((p) => p.character && p.martial && !p.martial.faint && !p.martial.hidden && !p.away && p.x === s.x && p.y === s.y && !sagaGuest(this, p));
       // a beast with someone to bite stays put; otherwise it may roam
       if (def.wander && !s.ally && !m.fight && !m.faint && !m.stun && this.about(def, s) && !(def.aggressive && preyHere())) this.wander(s, def);
       if (!def.aggressive || m.fight || m.faint || m.stun) continue;
@@ -1933,7 +1936,7 @@ export class Game {
  *  of different languages in one room match the same things. Talk on channels, names of players and written text
  *  (describe, post, scenes) are left as typed. */
 const LOCAL_SKIP = new Set(["create", "admit", "restore", "channel", "tell", "shout", "whisper", "nick", "clan", "post", "describe", "scene", "presence", "tick", "team"]);
-const LOCAL_FIELDS = ["target", "topic", "item", "skill", "name", "to", "into", "from", "liquid", "words", "special"];
+const LOCAL_FIELDS = ["target", "item", "skill", "name", "to", "into", "from", "liquid", "words", "special"];
 /** A value that already names a record by id (sell iron, learn smithing) is left alone: ids are never words. */
 function isRecordId(v: string): boolean {
   if (!/^[a-z0-9_-]+$/.test(v)) return false;

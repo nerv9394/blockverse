@@ -41,7 +41,7 @@ export const TEXT_PATHS: Record<string, string[]> = {
     "goal.secret.alt.[].text", "goal.secret.alt.[].words.[]", "goal.siege.hint", "goal.siege.name", "goal.siege.text", "goal.visit.name"],
   reactions: ["lines.[]", "words.[]"],
   realms: ["name"],
-  sagas: ["name", "intro", "chapters.[].title", "chapters.[].text", "chapters.[].way"],
+  sagas: ["name", "intro", "chapters.[].title", "chapters.[].text", "chapters.[].way", "chapters.[].act.do", "chapters.[].act.text", "chapters.[].act.words.[]"],
   roomtexts: ["names.[]", "descs.[]", "seen"],
   shichen: ["name", "news", "sky"],
   skills: ["name", "moves.[].text", "dodge.[]", "parry.[]", "performs.[].name", "performs.[].text"],
@@ -73,6 +73,14 @@ export function mapText<R>(kind: string, rec: R, f: (s: string, match: boolean) 
   for (const p of TEXT_PATHS[kind] ?? []) out = mapPath(out, p.split("."), f, MATCH_PATHS.has(p));
   return out as R;
 }
+/** The translation of a line. A topic is written with "~" where it is only answered and without it in the errand it starts: one
+ *  line in the dictionary serves both (76 errands could not be begun in English, 2026-12-22). */
+function look(d: Record<string, string> | undefined, s: string): string | undefined {
+  return d?.[s] ?? (s.startsWith("~") ? undefined : d?.["~" + s]?.replace(/^~/, ""));
+}
+const bare = (k: string) => k.replace(/^~/, "");
+/** Names and topics in the current language -> how they were written, so either can be typed. */
+const writtenAs = new Map<string, Set<string>>();
 const CJK = /[\u3400-\u9fff]/;
 
 export const DEFAULT_LOCALE = "zh-Hant";
@@ -80,6 +88,8 @@ let current: LocaleDef | undefined;
 /** Records as written, kept to undo an overlay when the language changes. */
 const originals = new Map<string, Map<string, Rec>>();
 
+/** A record as it was written, before any language was laid over it. */
+export function asWritten<R extends { id: string }>(kind: string, r: R): R { return (originals.get(kind)?.get(r.id) as R | undefined) ?? r; }
 export function locale(): string { return current?.id ?? DEFAULT_LOCALE; }
 
 /** A line in the current language; {0} {1}… are filled with the arguments. */
@@ -95,10 +105,15 @@ export function setLocale(id: string): string {
     for (const r of recs.values()) reg?.add(r);
   }
   originals.clear();
+  writtenAs.clear();
   current = C.locales.get(id) ?? C.locales.get(DEFAULT_LOCALE);
   const dict = current?.dict;
   if (dict) {
-    const tr = (s: string) => (CJK.test(s) ? dict[s] ?? s : s);
+    const tr = (s: string, match: boolean) => {
+      const x = CJK.test(s) ? look(dict, s) ?? s : s;
+      if (match && x !== s) { const k = bare(x); (writtenAs.get(k) ?? writtenAs.set(k, new Set()).get(k)!).add(bare(s)); }
+      return x;
+    };
     for (const kind of Object.keys(TEXT_PATHS)) {
       const reg = (C as unknown as Record<string, { list(): Rec[]; add(r: Rec): unknown }>)[kind];
       if (!reg) continue;
@@ -150,8 +165,11 @@ function buildPhrases(): void {
   const dicts = C.locales.list().map((l) => l.dict).filter((d): d is Record<string, string> => !!d);
   const here = current?.dict;
   const add = (zh: string) => {
-    const now = here?.[zh] ?? zh;
-    for (const form of [zh, ...dicts.map((d) => d[zh]).filter((x): x is string => !!x)]) {
+    const now = look(here, zh) ?? zh;
+    for (const form of [zh, ...dicts.map((d) => look(d, zh)).filter((x): x is string => !!x)]) {
+      // a topic's words answer to one another one by one
+      const a = form.split("|"), b = now.split("|");
+      if (a.length > 1) { if (a.length === b.length) a.forEach((w, i) => { if (w !== b[i] && w.length >= 2 && !pairs.has(w.toLowerCase())) pairs.set(w.toLowerCase(), b[i]); }); continue; }
       if (form !== now && form.length >= 2 && !pairs.has(form.toLowerCase())) pairs.set(form.toLowerCase(), now);
     }
   };
@@ -159,7 +177,7 @@ function buildPhrases(): void {
     const reg = (C as unknown as Record<string, { list(): Rec[] }>)[kind];
     for (const r of reg?.list() ?? []) {
       const orig = originals.get(kind)?.get(r.id) ?? r;
-      mapText(kind, orig, (s, match) => { if (match && CJK.test(s) && [...s].length <= 16) add(s.replace(/^~/, "")); return s; });
+      mapText(kind, orig, (s, match) => { if (match && CJK.test(s) && ([...s].length <= 16 || s.includes("|"))) add(s.replace(/^~/, "")); return s; });
     }
   }
   const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -175,11 +193,20 @@ export function localize(text: string): string {
   return out;
 }
 
+/** Does what was asked name one of a topic's words ("甲|乙|丙"), in any language? Matched against this topic alone: one English word
+ *  may stand for several Chinese ones, and only the person asked knows which is meant. */
+export function names(topic: string, key: string): boolean {
+  const k = bare(key), asked = topic.trim().toLowerCase(), here = localize(topic.trim()).toLowerCase();
+  const zh = [...(writtenAs.get(k) ?? [k])];
+  const forms = [k, ...zh, ...zh.flatMap((z) => C.locales.list().map((l) => look(l.dict, z))).filter((x): x is string => !!x)];
+  return forms.some((f) => f.split("|").some((w) => { const x = w.toLowerCase(); return x === asked || x === here; }));
+}
 /** Did a line say `word` (a riddle's answer, a word a reaction waits for; "A+B" wants every part)? Matched in any language
  *  and any case, on the line as spoken, so what others hear is never rewritten. */
 export function said(text: string, word: string): boolean {
   const lines = [text.toLowerCase(), localize(text).toLowerCase()];
+  const plain = (l: string) => ` ${l.replace(/[^a-z0-9'-]+/g, " ").trim()}`; // words only, so a comma more or less does not matter
   const forms = [word, ...C.locales.list().map((l) => l.dict?.[word]).filter((x): x is string => !!x)];
-  const has = (part: string) => /^[a-z]/.test(part) ? lines.some((l) => ` ${l.replace(/[^a-z0-9'-]+/g, " ")}`.includes(` ${part}`)) : lines.some((l) => l.includes(part));
+  const has = (part: string) => /^[a-z]/.test(part) ? lines.some((l) => plain(l).includes(plain(part))) : lines.some((l) => l.includes(part));
   return forms.some((f) => f.toLowerCase().split("+").every(has));
 }

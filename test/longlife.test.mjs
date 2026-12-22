@@ -54,3 +54,15 @@ test("on rising a rank one is told what one notices, once; nothing is told to th
   tick(); m.exp = RANKS[1][0]; assert.ok(tick().includes("水缸")); assert.equal(tick(), ""); m.exp = 0; tick(); m.exp = RANKS[1][0]; assert.equal(tick(), "");
   const old = hero(400_000); assert.ok(!(old.act({ type: "tick" }).events ?? []).some((e) => e.text.includes("膝蓋")));
 });
+
+test("靜修: a night away heals and deepens 內力 up to what one's 內功 holds, and gives no 經驗 or 潛能", () => {
+  const { m, act } = hero(20_000); m.skills.force = { lv: 40, pts: 0 }; m.maxNeili = 100; m.neili = 0; m.qi.cur = 1; m.insight = 500;
+  const exp = m.exp, pot = m.pot;
+  assert.equal(act({ type: "away", n: 5 }).ok, false, "too short");
+  assert.ok(act({ type: "away", n: 60 }).ok); assert.equal(m.maxNeili, 120); assert.equal(m.neili, 120); assert.equal(m.qi.cur, m.qi.max);
+  act({ type: "away", n: 99_999 }); assert.equal(m.maxNeili, 280, "eight hours at most");
+  for (let i = 0; i < 5; i++) act({ type: "away", n: 480 }); assert.equal(m.maxNeili, 400, "never past the vessel");
+  m.maxNeili = 450; act({ type: "away", n: 480 }); assert.equal(m.maxNeili, 450, "nor is what one has taken away");
+  assert.deepEqual([m.exp, m.pot, m.insight], [exp, pot, 500]);
+  m.fight = { target: "yegou", kill: true }; assert.equal(act({ type: "away", n: 60 }).ok, false);
+});

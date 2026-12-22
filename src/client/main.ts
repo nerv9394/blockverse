@@ -23,6 +23,7 @@ import { GuestSession, HostSession, LocalSession, type Session, type SessionEven
 import { hostRoom, joinRoom, joinServerRoom, newRoomCode, peerAvailable, roomServer } from "./net.js";
 import { actKey } from "../shared/rules/saga.js";
 import { performsOf } from "../shared/rules/body.js";
+import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
 import { rumours } from "../shared/rules/rumour.js";
 import { taleChoices, untilNight } from "../shared/rules/tale.js";
 import { estimate, gapOf } from "../shared/rules/party.js";
@@ -3780,8 +3781,20 @@ window.setInterval(() => {
 
 // the heartbeat: single player and host move time on; a guest follows the host's ticks
 window.setInterval(() => {
+  if (session && mode === "local") backFromAway();
   if (session && mode !== "guest") session.act({ type: "tick", player: ME });
 }, TICK_MS);
+/** 靜修 (rules/away.ts): the page was shut, or the phone lay dark, while one's own world stood still. */
+function backFromAway(): void {
+  const k = `blockverse.beat.${game.world.seedText}`, now = Date.now();
+  let was = NaN;
+  try { was = Number(localStorage.getItem(k) ?? NaN); localStorage.setItem(k, String(now)); } catch { return; }
+  const mins = Math.floor((now - was) / 60_000);
+  if (!(mins >= AWAY_MIN) || !me()?.character) return;
+  const m = me().martial;
+  if (!m || m.fight || m.tribulation || m.journey || m.battle) return;
+  session!.act({ type: "away", player: ME, n: Math.min(mins, AWAY_MAX) });
+}
 
 // ---------- start ----------
 try { mapOn = localStorage.getItem("blockverse.map") !== "0"; } catch { /* ignore */ }

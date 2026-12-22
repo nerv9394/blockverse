@@ -135,3 +135,11 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   records with `cultivator: true` and `requires`; `Martial.cultivator` (仙緣) unlocks them in 修仙篇; 醉道人 teaches them.
 - Later: cast / conjure (法術) beyond 符籙 with 修仙篇; ES2 mail (post office) may come with multiplayer accounts.
 - Not planned: wizard commands (content is records + git), ES2 classes (commoner / fighter; replaced by 師承).
+
+## What players of such games say (survey 2026-12-23, owner: 「可唔可能你自己做 market research 去改善內容」)
+- Praised in a one-man text cultivation game on TapTap: free, no ads, no gacha; prose that reads like a novel; steady updates. Complained of: thousands of taps to
+  advance, a night away that brings nothing or does harm, balance, eye strain from bare text, unclear stats for newcomers, too little to find.
+- Taken from it: 靜修 (rules/away.ts): while one's own world stands still the character heals and his 最大內力 grows, 5 % of what his 內功 holds an hour, eight hours at
+  most (owner: 「靜修 改為升 內力」; no 經驗, no 潛能). Next to look at: the first ten minutes, and whatever is still tapped over and over.
+- Where to show it: itch.io takes browser games without review and wants generative AI disclosed. Many communities forbid AI-made work: read each one's rules, never
+  hide it. Posting is the owner's to do.

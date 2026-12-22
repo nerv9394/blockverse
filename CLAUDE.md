@@ -215,7 +215,7 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   records end at 44; the old room keys live on inside it so every NPC and quest still finds its room): six gates, 御街 from
   南薰門 to 宣德門 and the palace, 太師府, 禁軍大營, 校場 in its own walls, 開封府, 樊樓 (酒保 sells), 瓦子 (說話人), 馬行街
   (夜市小販), 大相國寺 (知客僧 ~菜園: 魯智深's willow), 汴河 with 州橋 (牛二 the 潑皮 ~寶刀: 楊志賣刀, done) and 巡街禁軍 who
-  wander. 臨安 followed in gen 51; next 蘇州, 應天府, then sect grounds.
+  wander. 臨安 followed in gen 51, 蘇州 and 應天府 in gen 52; next sect grounds.
 - Gen 45 also mends (`mend` in data/places.ts: a copy from 45 with tiles or room keys changed, the old record ending at 44) rooms
   nobody could step into (王九媽家 and 花魁繡房 in 臨安, 鳳臺, 江邊新墳, 嵩高山, 緱氏山巔) and room keys two places shared, where
   `findRoom` sent people to the first (赤壁's 艄公 and 魯肅's boat stood in 長坂坡's river; 宛市, 蘇州閶門). A test checks that
@@ -250,7 +250,12 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - The greater 臨安 (gen 51, 21×21, in the small record's place in the list so the scatter order holds; after 《夢粱錄》 and 《武林舊事》):
   西湖 outside the west wall, seven gates, 御街 to 和寧門, 北瓦, 清河坊, 豐樂樓, 貢院, 炭橋藥市, 宋五嫂's soup, all the 賣油郎 rooms.
   濟公 (《濟顛語錄》, 《濟公傳》): 監寺 大殿 → 濟公 ~木頭 (three 燒酒) → 運木古井 (say 夠了 at the well) → 伸腿瞪眼丸. 碾玉觀音 (《警世通言·
-  崔待詔生死冤家》): 璩秀秀 ~郭排軍 守口如瓶 (正 15: 碾玉觀音) against 郭排軍 ~秀秀 帶秀秀回府 (money, 邪 15). Next: 蘇州, 應天府.
+  崔待詔生死冤家》): 璩秀秀 ~郭排軍 守口如瓶 (正 15: 碾玉觀音) against 郭排軍 ~秀秀 帶秀秀回府 (money, 邪 15). 
+- The greater 蘇州 (was 蘇州閶門; the sea and 吉零國 to its north as before) and 應天府 (gen 52, 21×21 each, in their old records' places in the
+  list, every old room kept). 蘇州: 十五貫 (朱㿥《十五貫》): 況鍾 ~婁阿鼠 (read 「鼠」 for him in the 東嶽廟, 正 15) against 婁阿鼠 ~十五貫 遮眼錢
+  (false witness, 邪 25); 唐寅 ~秋香 書僮華安 (《警世通言·唐解元一笑姻緣》: in 布衣 say 華安 at the 華學士府); 虎丘劍池: swim to the 池中石磯
+  and search → 魚腸劍; 書場, 繡坊, 玄妙觀, 滄浪亭, 寒山寺. 應天府 (《儒林外史》): 沈瓊枝 ~鹽商 利涉橋上 (正 15) against 宋家管家 ~沈瓊枝
+  捉拿逃妾 (邪 20); 鳳四老爹 ~萬中書 三副夾棍 (拳腳 60) → 鳳四拳 (絕招 八磚齊碎); 杜少卿, 王太, 荊元. Next: sect grounds (峨眉 aside), 揚州.
 - `node tools/roomserver.mjs [port]` runs the room server on this machine (its own bare WebSocket, nothing to install); set
   `blockverse.server` in the page to try rooms in a browser. The join, reconnect and idle curtains were tried with it 2026-12-22.
 - Next: more opposed pairs wherever a story has two sides.

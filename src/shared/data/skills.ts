@@ -340,6 +340,16 @@ export const SKILLS: SkillDef[] = [
     ],
     parry: ["$n的$w舞得水潑不進，把這招磕了開去。"],
   },
+  {
+    id: "fengsiquan", name: "鳳四拳", basic: ["unarmed", "parry"],
+    performs: [{ name: "八磚齊碎", minLevel: 50, neili: 60, hit: 20, dmg: 60, text: "$N把袖子一捋，五指捏攏，輕輕一拍，正是當日碎八塊方磚的那一下，勁力透過衣衫直入$n的$l！" }],
+    moves: [
+      { text: "$N不閃不避，挺胸硬受半招，一拳搗向$n的$l。", dmg: 20 },
+      { text: "$N長鬚一甩，左掌虛引，右拳沉沉落向$n的$l。", hit: 12, dmg: 12 },
+      { text: "$N沉腰坐馬，抬腿一掃，勁風直逼$n的$l。", hit: 8, dmg: 16 },
+    ],
+    parry: ["$n不躲不讓，運氣一挺，這一招竟像打在石頭上。"],
+  },
   // 徐寧 (《水滸傳》 第五十六、五十七回) and 解珍解寶's hunting fork (world generation 51)
   {
     id: "goulianqiang", name: "鉤鐮槍法", basic: ["spear", "parry"], weapon: "spear",

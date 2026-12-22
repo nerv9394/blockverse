@@ -431,6 +431,12 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   武當山上 `wdn_*`, with 13 people and one repeatable duty each (`duty-*`; `family`, so for disciples only; 武當's is open to anyone).
 - A door's letter in a place's legend must be a free one (崑崙's `N` was taken, which hid 南極仙翁's room), and nobody may live in a door's room.
 
+## The other side (2026-12-22, ten errands opposed to ones that had only one side; no new places)
+- 水滸: 鄭屠 三千貫文書, 西門慶 十兩銀子的酒, 蔣門神 無三不過望 (water the wine), 牛二 第三件好處. 三國: 孟獲 瀘水夜渡, 曹營老卒 十五里鹿角. 西遊: 精細鬼 叫他一聲,
+  車遲國 小道士 隔板猜枚, 濯垢泉村姑 衣架上的衣裳. 封神: 小狐狸 墳裡的小狐. Each is linked to the chapter of the errand it opposes.
+- One who attacks on sight cannot give an errand: a small one of his side stands nearby and gives it (精細鬼, 小道士, 老卒, 小狐狸).
+- `against` works both ways, so it is written on the newer errand only.
+
 ## Open (checked 2026-12-22; none of it blocks anything)
 - More opposed pairs where a story has two sides. 《運天月影》 only when the owner says so.
 - Not tried on a real phone by Claude: the buttons and menus of 2026-12-22, 親手試一試.

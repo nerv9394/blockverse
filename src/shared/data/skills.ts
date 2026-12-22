@@ -488,4 +488,572 @@ export const SKILLS: SkillDef[] = [
     ],
     parry: ["$n$w一擺，使出「白衣勝雪」，輕描淡寫地化解了這招。"],
   },
+  // ---------- more arts (owner 2026-12-22: 「yes 但好像太少」): staff, whip, hammer and marksmanship, and more of the rest ----------
+  {
+    id: "staff", name: "基本棍法", aliases: ["棍", "棍法", "杖"], weapon: "staff", blunt: true,
+    moves: [
+      { text: "$N掄起$w，朝$n的$l橫掃過去。", hit: 5 },
+      { text: "$N雙手握住$w，當頭劈向$n的$l。", dmg: 5 },
+    ],
+    parry: ["$n把$w一豎，架開了這招。"],
+  },
+  {
+    id: "whip", name: "基本鞭法", aliases: ["鞭", "鞭法"], weapon: "whip", blunt: true,
+    moves: [
+      { text: "$N揚起$w，抽向$n的$l。", hit: 5 },
+      { text: "$N把$w斜斜一帶，打向$n的$l。", dmg: 5 },
+    ],
+    parry: ["$n把$w一格，擋下了這招。"],
+  },
+  {
+    id: "hammer", name: "基本錘法", aliases: ["錘", "錘法"], weapon: "hammer", blunt: true,
+    moves: [
+      { text: "$N舉起$w，砸向$n的$l。", dmg: 8 },
+      { text: "$N拖著$w一轉身，順勢掄向$n的$l。", hit: 3, dmg: 3 },
+    ],
+    parry: ["$n用$w一擋，「噹」的一聲，震得兩人都退了一步。"],
+  },
+  {
+    id: "archery", name: "基本射藝", aliases: ["射", "射藝", "暗器"], weapon: "archery",
+    moves: [
+      { text: "$N舉起$w，瞄準$n的$l，手一鬆。", hit: 8 },
+      { text: "$N退後半步，$w對著$n的$l就是一下。", hit: 3, dmg: 3 },
+    ],
+    parry: ["$n用$w一撥，把來招撥到一旁。"],
+  },
+  {
+    id: "panlonggun", name: "盤龍棍法", basic: ["staff", "parry"], weapon: "staff",
+    performs: [{ name: "玉麒麟", minLevel: 40, neili: 60, hit: 25, dmg: 40, text: "$N雙目一睜，$w起處如龍出海，一招「玉麒麟」，河北三絕之首，當胸直搗$n！" }],
+    moves: [
+      { text: "$N把$w舞成一圈，如烏龍繞柱，纏向$n的$l。", hit: 20 },
+      { text: "$N一招「棒打洪濤」，$w帶著風聲壓向$n的$l。", dmg: 20 },
+      { text: "$N腳下一進，$w一點，直取$n的$l。", hit: 12, dmg: 5 },
+    ],
+    parry: ["$n把$w一圈，棍影重重，潑水不入。"],
+  },
+  {
+    id: "fengmozhang", name: "瘋魔杖法", basic: ["staff", "parry"], weapon: "staff",
+    performs: [{ name: "聽潮而圓", minLevel: 40, neili: 60, hits: 2, dmg: 30, text: "$N側耳一聽，忽然哈哈大笑，$w如潮水一般湧來，一招「聽潮而圓」，一浪壓著一浪打向$n！" }],
+    moves: [
+      { text: "$N掄起$w，連人帶風捲向$n的$l。", dmg: 25 },
+      { text: "$N一招「倒拔垂楊」，$w由下往上，挑向$n的$l。", hit: 10, dmg: 10 },
+      { text: "$N醉步踉蹌，$w卻穩穩砸向$n的$l。", hit: 15 },
+    ],
+    parry: ["$n把$w往地上一拄，紋絲不動。"],
+  },
+  {
+    id: "jinjunbang", name: "禁軍棒法", basic: ["staff", "parry"], weapon: "staff",
+    performs: [{ name: "點撥九紋龍", minLevel: 30, neili: 40, hit: 25, dmg: 20, text: "$N把$w一拖，賣個破綻，待$n搶進來，手腕一翻，一招「點撥九紋龍」，$n已經仰面朝天！" }],
+    moves: [
+      { text: "$N使個旗鼓，$w朝$n的$l劈面打來。", dmg: 15 },
+      { text: "$N把$w一掣，虛晃一下，點向$n的$l。", hit: 18 },
+      { text: "$N按著教頭的規矩，一板一眼，$w掃向$n的$l。", hit: 8, dmg: 8 },
+    ],
+    parry: ["$n收棒回身，把這招磕開。"],
+  },
+  {
+    id: "shuihuogun", name: "水火棍法", basic: ["staff", "parry"], weapon: "staff",
+    performs: [{ name: "一百殺威棒", minLevel: 30, neili: 45, hits: 3, dmg: 10, text: "$N喝一聲「打！」$w此起彼落，一招「一百殺威棒」，專往$n皮厚的地方招呼！" }],
+    moves: [
+      { text: "$N把$w往$n腿彎裡一敲。", hit: 15 },
+      { text: "$N舉起$w，不輕不重，打向$n的$l。", hit: 5, dmg: 12 },
+      { text: "$N用$w叉住$n，順手一絆。", hit: 15 },
+    ],
+    parry: ["$n把$w橫在胸前，像站在公堂上一樣。"],
+  },
+  {
+    id: "huabang", name: "花棒", basic: ["staff", "dodge"], weapon: "staff",
+    performs: [{ name: "走江湖", minLevel: 30, neili: 35, hit: 30, stun: 1, text: "$N把$w舞得花團錦簇，四面叫好，$n正看得出神，頭上「咚」地捱了一下，正是「走江湖」！" }],
+    moves: [
+      { text: "$N把$w在背後一轉，忽然從脇下戳向$n的$l。", hit: 20 },
+      { text: "$N拋起$w，接住，順手敲向$n的$l。", hit: 12, dmg: 3 },
+      { text: "$N吆喝一聲「看官讓讓！」$w掃向$n的$l。", hit: 5, dmg: 8 },
+    ],
+    dodge: ["$n拄著$w翻了個筋斗，還沒忘記作個揖。"],
+  },
+  {
+    id: "fumozhang", name: "伏魔禪杖", basic: ["staff", "parry"], weapon: "staff",
+    performs: [{ name: "水漫金山", minLevel: 40, neili: 60, dmg: 60, stun: 1, text: "$N把$w往地上重重一頓，一聲「水漫金山」，腳下的地像波浪一樣湧向$n！" }],
+    moves: [
+      { text: "$N口宣佛號，$w當頭壓向$n的$l。", dmg: 20 },
+      { text: "$N袈裟一拂，$w從底下穿出，搗向$n的$l。", hit: 15, dmg: 5 },
+      { text: "$N寸步不讓，$w橫推$n的$l。", hit: 5, dmg: 12 },
+    ],
+    parry: ["$n把$w一橫，金環嘩啦啦一響，擋住了。"],
+  },
+  {
+    id: "tieguaizhang", name: "鐵拐杖法", basic: ["staff", "parry"], weapon: "staff", cultivator: true,
+    performs: [{ name: "借屍還魂", minLevel: 50, neili: 90, hits: 2, hit: 20, dmg: 35, text: "$N一跤跌倒，竟然不動了！$n剛一低頭，一股青氣從葫蘆裡衝出，$w已經到了背後，正是「借屍還魂」！" }],
+    moves: [
+      { text: "$N一瘸一拐，$w卻點得又準又快，直取$n的$l。", hit: 22 },
+      { text: "$N單腳立定，$w掄了個滿圓，砸向$n的$l。", dmg: 22 },
+      { text: "$N拔開葫蘆喝了一口，$w順勢搗向$n的$l。", hit: 10, dmg: 10 },
+    ],
+    parry: ["$n用$w撐著身子一盪，盪到了一邊。"],
+  },
+  {
+    id: "houquangun", name: "通背棍", basic: ["staff", "parry"], weapon: "staff",
+    performs: [{ name: "如意", minLevel: 30, neili: 45, hits: 2, hit: 15, dmg: 10, text: "$N抓耳撓腮，$w忽長忽短，一招「如意」，連戳$n兩下！" }],
+    moves: [
+      { text: "$N攀著$w一盪，雙腳踹向$n的$l。", hit: 10, dmg: 8 },
+      { text: "$N把$w夾在脇下，猛地捅向$n的$l。", hit: 15 },
+      { text: "$N跳起來，$w劈頭蓋臉打向$n的$l。", dmg: 15 },
+    ],
+    parry: ["$n翻身上了$w頂端，叫人打不著。"],
+  },
+  {
+    id: "shuimobian", name: "水磨雙鞭", basic: ["whip", "parry"], weapon: "whip",
+    performs: [{ name: "連環馬", minLevel: 40, neili: 60, hits: 2, dmg: 35, text: "$N踏地如千馬齊奔，$w一左一右，環環相扣，一招「連環馬」，碾向$n！" }],
+    moves: [
+      { text: "$N左手一壓，右手$w砸向$n的$l。", dmg: 22 },
+      { text: "$N把$w一錯，像剪子一樣絞向$n的$l。", hit: 15, dmg: 5 },
+      { text: "$N催步上前，$w連環打向$n的$l。", hit: 10, dmg: 8 },
+    ],
+    parry: ["$n$w交叉，牢牢鎖住了來招。"],
+  },
+  {
+    id: "yuchibian", name: "尉遲鞭法", basic: ["whip", "parry"], weapon: "whip",
+    performs: [{ name: "門神", minLevel: 30, neili: 45, dmg: 45, text: "$N臉一沉，彷彿年畫上走下來的將軍，一招「門神」，$w挾著虎虎風聲，劈向$n！" }],
+    moves: [
+      { text: "$N使出「單鞭奪槊」，$w搶進$n懷裡，打向$l。", hit: 18 },
+      { text: "$N舉$w過頂，直砸$n的$l。", dmg: 18 },
+      { text: "$N側身一讓，$w反手抽向$n的$l。", hit: 10, dmg: 6 },
+    ],
+    parry: ["$n把$w往門前一立，誰也進不來。"],
+  },
+  {
+    id: "yugongbian", name: "雨工鞭法", basic: ["whip", "dodge"], weapon: "whip",
+    performs: [{ name: "行雨", minLevel: 30, neili: 45, hits: 3, hit: 15, text: "$N鞭梢往天上一指，烏雲四合，一招「行雨」，鞭影如雨點一樣落在$n身上！" }],
+    moves: [
+      { text: "$N輕輕一抖，$w像趕羊一樣繞向$n的$l。", hit: 20 },
+      { text: "$N鞭子一響，如半空一聲悶雷，抽向$n的$l。", dmg: 15 },
+      { text: "$N回眸一笑，$w卻纏上了$n的$l。", hit: 15 },
+    ],
+    dodge: ["$n身子一轉，衣帶飄飄，像風裡的雨絲。"],
+  },
+  {
+    id: "tieliangong", name: "狻猊鏈", basic: ["whip", "parry"], weapon: "whip",
+    performs: [{ name: "火眼", minLevel: 30, neili: 45, hit: 15, stun: 2, text: "$N兩眼通紅，大吼一聲，一招「火眼」，$w當頭罩下，把$n捆了個結實！" }],
+    moves: [
+      { text: "$N把$w掄得嗚嗚響，甩向$n的$l。", dmg: 18 },
+      { text: "$N手腕一收，$w倒捲回來，掃向$n的$l。", hit: 15 },
+      { text: "$N踏住$n的影子，$w直抽$n的$l。", hit: 8, dmg: 8 },
+    ],
+    parry: ["$n把$w繃得筆直，格開了這招。"],
+  },
+  {
+    id: "jinbianfa", name: "豁落靈官鞭", basic: ["whip", "parry"], weapon: "whip", cultivator: true,
+    performs: [{ name: "三眼觀心", minLevel: 50, neili: 90, hit: 35, dmg: 40, stun: 1, text: "$N第三隻眼忽然睜開，$n心裡一虛，一招「三眼觀心」，$w已經落在頭上！" }],
+    moves: [
+      { text: "$N赤面含威，$w直打$n的$l。", dmg: 20 },
+      { text: "$N一步踏出，$w如金蛇一閃，抽向$n的$l。", hit: 20 },
+      { text: "$N不急不徐，等$n一動，$w才到了$l。", hit: 15, dmg: 8 },
+    ],
+    parry: ["$n金鞭一橫，正氣凜然，邪招近不得身。"],
+  },
+  {
+    id: "cixiongbian", name: "雌雄蛟龍鞭", basic: ["whip", "parry"], weapon: "whip", cultivator: true,
+    performs: [{ name: "蛟龍出海", minLevel: 50, neili: 100, hits: 2, dmg: 45, text: "$N騎上墨麒麟一般騰空而起，$w化作雌雄二蛟，一招「蛟龍出海」，絞向$n！" }],
+    moves: [
+      { text: "$N雙手一分，$w一上一下，打向$n的$l。", hit: 10, dmg: 12 },
+      { text: "$N額上那隻眼一亮，$w正中$n的破綻，$l。", hit: 22 },
+      { text: "$N一聲斷喝，$w挾風雷砸向$n的$l。", dmg: 22 },
+    ],
+    parry: ["$n雙鞭一合，如兩條蛟龍守住門戶。"],
+  },
+  {
+    id: "datiechui", name: "打鐵錘法", basic: ["hammer", "parry"], weapon: "hammer",
+    performs: [{ name: "千錘百鍊", minLevel: 30, neili: 45, hits: 3, dmg: 15, text: "$N把$n當成一塊燒紅的鐵，一招「千錘百鍊」，叮叮噹噹連敲三下！" }],
+    moves: [
+      { text: "$N掄圓了$w，砸向$n的$l。", dmg: 20 },
+      { text: "$N左手一鉗，右手$w落向$n的$l。", hit: 15, dmg: 3 },
+      { text: "$N看準了火候，$w輕輕一點$n的$l。", hit: 18 },
+    ],
+    parry: ["$n把$w當砧一墊，火星四濺。"],
+  },
+  {
+    id: "pilibang", name: "霹靂狼牙棒", basic: ["hammer", "parry"], weapon: "hammer",
+    performs: [{ name: "霹靂火", minLevel: 40, neili: 60, dmg: 75, text: "$N鬚髮倒豎，大吼如雷，一招「霹靂火」，$w從半天裡砸下來，直劈$n！" }],
+    moves: [
+      { text: "$N性子一急，$w沒頭沒腦砸向$n的$l。", dmg: 28 },
+      { text: "$N虎吼一聲，$w橫掃$n的$l。", hit: 5, dmg: 12 },
+      { text: "$N搶上一步，$w的狼牙刮向$n的$l。", hit: 15, dmg: 3 },
+    ],
+    parry: ["$n掄起$w一撞，把來招撞得歪了。"],
+  },
+  {
+    id: "chuanshanchui", name: "穿山錘", basic: ["hammer", "parry"], weapon: "hammer",
+    performs: [{ name: "鑿山", minLevel: 30, neili: 50, dmg: 40, stun: 1, text: "$N往手心吐了口唾沫，一招「鑿山」，$w一下就把$n和$n背後的牆，一起打了個窟窿！" }],
+    moves: [
+      { text: "$N低頭猛衝，$w直搗$n的$l。", dmg: 22 },
+      { text: "$N「嘿」地一聲，$w從下往上兜向$n的$l。", hit: 12, dmg: 5 },
+      { text: "$N憨憨一笑，$w照著$n的$l就是一下。", hit: 12, dmg: 3 },
+    ],
+    parry: ["$n用肩膀硬扛，嘿嘿一笑：「不疼！」"],
+  },
+  {
+    id: "tieqiaofa", name: "九尾鐵鍬", basic: ["hammer", "dodge"], weapon: "hammer",
+    performs: [{ name: "掘地三尺", minLevel: 30, neili: 40, hit: 20, dmg: 25, stun: 1, text: "$N蹲下身，$w在$n腳邊飛快一鏟，一招「掘地三尺」，$n半條腿陷進了坑裡！" }],
+    moves: [
+      { text: "$N鏟起一把土，揚向$n，$w跟著拍向$l。", hit: 20 },
+      { text: "$N像築牆一樣，$w一下一下夯向$n的$l。", dmg: 18 },
+      { text: "$N把$w一翻，用刃口鏟向$n的$l。", hit: 10, dmg: 6 },
+    ],
+    dodge: ["$n往剛挖好的坑裡一跳，這招從頭頂過去了。"],
+  },
+  {
+    id: "shisuogong", name: "石鎖功", basic: ["hammer", "parry"], weapon: "hammer",
+    performs: [{ name: "抬一下", minLevel: 30, neili: 45, dmg: 30, stun: 2, text: "$N大喊「幫我抬一下！」把$n連人帶$w舉過頭頂，正是一招「抬一下」，然後，手一鬆！" }],
+    moves: [
+      { text: "$N把$w往上一拋，算準了落向$n的$l。", hit: 12, dmg: 8 },
+      { text: "$N單手拎著$w，一推，頂向$n的$l。", dmg: 18 },
+      { text: "$N轉了個圈，$w甩向$n的$l。", hit: 10, dmg: 5 },
+    ],
+    parry: ["$n氣沉丹田，這招像推在一塊大石頭上。"],
+  },
+  {
+    id: "feishi", name: "沒羽箭", basic: ["archery", "parry"], weapon: "archery",
+    performs: [{ name: "打將十五員", minLevel: 40, neili: 60, hits: 3, hit: 20, text: "$N右手一縮，喝聲「著！」一招「打將十五員」，飛石如流星，連珠打向$n！" }],
+    moves: [
+      { text: "$N虛提韁繩，回身一石，正奔$n的$l。", hit: 22 },
+      { text: "$N手指一彈，石子帶著尖嘯飛向$n的$l。", hit: 12, dmg: 8 },
+      { text: "$N看也不看，一石打向$n的$l。", hit: 15 },
+    ],
+    parry: ["$n一石迎去，兩下在半空撞得粉碎。"],
+  },
+  {
+    id: "feichashu", name: "飛叉", basic: ["archery", "parry"], weapon: "archery",
+    performs: [{ name: "中箭虎", minLevel: 30, neili: 45, dmg: 45, text: "$N帶著傷也不退，一招「中箭虎」，一柄飛叉直釘$n！" }],
+    moves: [
+      { text: "$N抖手一叉，飛向$n的$l。", hit: 15, dmg: 3 },
+      { text: "$N掄起手臂，一叉擲向$n的$l，叉環嗡嗡直響。", dmg: 18 },
+      { text: "$N左右開弓，兩叉齊飛$n的$l。", hit: 10, dmg: 6 },
+    ],
+    parry: ["$n用叉股一夾，把來招夾住了。"],
+  },
+  {
+    id: "feiqiangshu", name: "飛槍", basic: ["archery", "parry"], weapon: "archery",
+    performs: [{ name: "花項虎", minLevel: 30, neili: 45, hit: 20, dmg: 25, text: "$N脖子上的刺青虎像活了一樣，一招「花項虎」，飛槍破空而去，直奔$n！" }],
+    moves: [
+      { text: "$N助跑兩步，一槍擲向$n的$l。", dmg: 18 },
+      { text: "$N反手一送，飛槍貼地射向$n的$l。", hit: 18 },
+      { text: "$N大喝一聲「看槍！」卻朝$n的$l打去。", hit: 12, dmg: 4 },
+    ],
+    parry: ["$n橫槍一撥，叮的一聲，撥開了。"],
+  },
+  {
+    id: "feidaoshu", name: "八臂飛刀", basic: ["archery", "parry"], weapon: "archery",
+    performs: [{ name: "二十四把", minLevel: 40, neili: 60, hits: 3, hit: 10, dmg: 10, text: "$N團牌一舉，彷彿生了八條手臂，一招「二十四把」，刀光如雪片飛向$n！" }],
+    moves: [
+      { text: "$N背後一摸，飛刀直取$n的$l。", hit: 18 },
+      { text: "$N兩指夾刀，手腕一翻，射向$n的$l。", hit: 12, dmg: 6 },
+      { text: "$N連發兩刀，一前一後，追向$n的$l。", hit: 5, dmg: 14 },
+    ],
+    parry: ["$n把團牌一轉，擋了個嚴嚴實實。"],
+  },
+  {
+    id: "biaoqiangshu", name: "飛天標槍", basic: ["archery", "parry"], weapon: "archery",
+    performs: [{ name: "飛天大聖", minLevel: 40, neili: 60, dmg: 65, text: "$N縱身躍起，人在半空，一招「飛天大聖」，標槍從天而降，直插$n！" }],
+    moves: [
+      { text: "$N從牌後探身，一槍標向$n的$l。", hit: 15, dmg: 3 },
+      { text: "$N擰腰送臂，標槍呼嘯著奔向$n的$l。", dmg: 20 },
+      { text: "$N一聲唿哨，標槍已到$n的$l。", hit: 15, dmg: 3 },
+    ],
+    parry: ["$n矮身縮在牌後，只聽「篤」的一聲。"],
+  },
+  {
+    id: "shajiadangong", name: "沙家彈弓", basic: ["archery", "dodge"], weapon: "archery",
+    performs: [{ name: "三十步外的核桃", minLevel: 30, neili: 45, hit: 40, stun: 1, text: "$N頭也不抬，一粒石子彈出去，正是「三十步外的核桃」，$n額頭上「啪」地起了個包！" }],
+    moves: [
+      { text: "$N放下針線，隨手一彈，飛向$n的$l。", hit: 22 },
+      { text: "$N拉滿了弓，彈子帶著哨音射向$n的$l。", hit: 5, dmg: 12 },
+      { text: "$N一粒彈在地上，跳起來打中$n的$l。", hit: 15 },
+    ],
+    dodge: ["$n輕輕一側頭，連髮簪都沒有動。"],
+  },
+  {
+    id: "xiujian", name: "袖箭", basic: ["archery", "parry"], weapon: "archery",
+    performs: [{ name: "一按機括", minLevel: 30, neili: 40, hit: 30, dmg: 20, text: "$N抬手整了整衣袖，「嗤」的一聲，一招「一按機括」，$n還在看$N的劍，箭已經到了！" }],
+    moves: [
+      { text: "$N劍指一引，袖底寒光一閃，射向$n的$l。", hit: 20 },
+      { text: "$N轉身之際，一箭從肘後飛出，直奔$n的$l。", hit: 14, dmg: 5 },
+      { text: "$N沉聲道：「得罪！」箭已到$n的$l。", hit: 8, dmg: 10 },
+    ],
+    parry: ["$n袖子一拂，把來招捲在袖中。"],
+  },
+  {
+    id: "wenlushi", name: "墨玉飛蝗石", basic: ["archery", "parry"], weapon: "archery",
+    performs: [{ name: "投石問路", minLevel: 30, neili: 45, hits: 2, hit: 25, text: "$N嘴角一挑，一粒石子落在$n左邊，$n剛一回頭，第二粒已經打中了右邊，正是「投石問路」！" }],
+    moves: [
+      { text: "$N兩指一捻，石子無聲飛向$n的$l。", hit: 22 },
+      { text: "$N冷笑一聲，三粒石子成一線，打向$n的$l。", hit: 10, dmg: 10 },
+      { text: "$N連眼皮也不抬，一石打滅了燈，又一石打向$n的$l。", hit: 15 },
+    ],
+    parry: ["$n一石飛出，把來招打偏了半寸，剛剛好。"],
+  },
+  {
+    id: "lianzhujian", name: "連珠箭", basic: ["archery", "parry"], weapon: "archery",
+    performs: [{ name: "不言", minLevel: 40, neili: 60, hits: 3, hit: 15, dmg: 5, text: "$N一句話也沒有說。一招「不言」，第一枝箭還沒有到，第三枝已經離了弦！" }],
+    moves: [
+      { text: "$N張弓如滿月，一箭射向$n的$l。", hit: 5, dmg: 15 },
+      { text: "$N手指一勾，兩箭首尾相接，飛向$n的$l。", hit: 15, dmg: 3 },
+      { text: "$N低頭搭箭，抬頭時箭已到$n的$l。", hit: 20 },
+    ],
+    parry: ["$n用弓背一磕，把這招磕落。"],
+  },
+  {
+    id: "chuanyangjian", name: "小李廣神射", basic: ["archery", "parry"], weapon: "archery",
+    performs: [{ name: "第三隻雁", minLevel: 40, neili: 60, hit: 40, dmg: 45, text: "$N望了望天，嘆了一口氣，一招「第三隻雁」，弓弦響處，$n應聲而倒！" }],
+    moves: [
+      { text: "$N拈弓搭箭，不慌不忙，射向$n的$l。", hit: 22 },
+      { text: "$N馬上回身，一箭奔$n的$l。", hit: 14, dmg: 5 },
+      { text: "$N一箭射斷了$n的帽纓，第二箭才到$l。", hit: 10, dmg: 10 },
+    ],
+    parry: ["$n箭尖一挑，把來招輕輕撥開。"],
+  },
+  {
+    id: "qiankunquan", name: "乾坤圈", basic: ["archery", "parry"], weapon: "archery", cultivator: true,
+    performs: [{ name: "鬧海", minLevel: 50, neili: 90, dmg: 55, stun: 2, text: "$N把混天綾往水裡一晃，天搖地動，一招「鬧海」，金圈脫手飛出，正打在$n頂門上！" }],
+    moves: [
+      { text: "$N笑嘻嘻地把圈子一拋，砸向$n的$l。", hit: 12, dmg: 10 },
+      { text: "$N手一招，金圈轉了個彎，又打向$n的$l。", hit: 22 },
+      { text: "$N踩著風火輪掠過，順手一圈敲向$n的$l。", hit: 5, dmg: 14 },
+    ],
+    parry: ["$n把金圈一舉，光華一圈，什麼也打不進來。"],
+  },
+  {
+    id: "riyuedao", name: "日月雙刀", basic: ["blade", "parry"], weapon: "blade",
+    performs: [{ name: "一丈青", minLevel: 40, neili: 60, hits: 2, hit: 20, dmg: 20, text: "$N銀鈴一響，日月交輝，一招「一丈青」，兩道刀光一左一右剪向$n！" }],
+    moves: [
+      { text: "$N左刀如月，輕輕削向$n的$l。", hit: 20 },
+      { text: "$N右刀如日，直劈$n的$l。", dmg: 18 },
+      { text: "$N雙刀一合，罩向$n的$l。", hit: 12, dmg: 6 },
+    ],
+    parry: ["$n雙刀一架，如日月相抱。"],
+  },
+  {
+    id: "xuanfengfu", name: "旋風板斧", basic: ["blade", "parry"], weapon: "blade",
+    performs: [{ name: "排頭砍去", minLevel: 40, neili: 60, hits: 3, dmg: 15, text: "$N脫得赤條條的，大吼一聲，一招「排頭砍去」，也不管是誰，只顧往$n砍！" }],
+    moves: [
+      { text: "$N雙手齊下，$w砍向$n的$l。", dmg: 30 },
+      { text: "$N滾地而來，$w貼著地皮削向$n的$l。", hit: 12, dmg: 3 },
+      { text: "$N「呀」地大叫，$w掄向$n的$l。", hit: 3, dmg: 10 },
+    ],
+    parry: ["$n兩把斧頭一磕，震得$N虎口發麻。"],
+  },
+  {
+    id: "jixianfeng", name: "急先鋒斧", basic: ["blade", "parry"], weapon: "blade",
+    performs: [{ name: "搶頭陣", minLevel: 40, neili: 60, hit: 15, dmg: 60, text: "鼓還沒響，$N已經衝了出去，一招「搶頭陣」，金斧帶起一道長虹，劈向$n！" }],
+    moves: [
+      { text: "$N不等$n站定，$w已劈向$l。", hit: 15, dmg: 5 },
+      { text: "$N連人帶斧撞來，$w砍向$n的$l。", dmg: 22 },
+      { text: "$N一斧落空，反手又是一斧，直奔$n的$l。", hit: 10, dmg: 8 },
+    ],
+    parry: ["$n急急回斧，剛好趕上。"],
+  },
+  {
+    id: "dingjundao", name: "定軍刀法", basic: ["blade", "parry"], weapon: "blade",
+    performs: [{ name: "老當益壯", minLevel: 50, neili: 70, hit: 20, dmg: 60, text: "鼓角齊鳴，$N白鬚倒捲，如天崩地塌，一招「老當益壯」，$w自山頂直劈$n！" }],
+    moves: [
+      { text: "$N以逸待勞，$w等著$n，忽然斬向$l。", hit: 20 },
+      { text: "$N抖擻精神，$w一刀快似一刀，砍向$n的$l。", hit: 8, dmg: 12 },
+      { text: "$N居高臨下，$w劈向$n的$l。", dmg: 22 },
+    ],
+    parry: ["$n把刀背一迎，笑道：「老夫還拉得開兩石弓！」"],
+  },
+  {
+    id: "guitoudao", name: "鬼頭刀法", basic: ["blade", "parry"], weapon: "blade",
+    performs: [{ name: "午時三刻", minLevel: 40, neili: 60, dmg: 80, text: "$N看了看日頭，喝了一口酒，噴在$w上，一招「午時三刻」，只有一刀！" }],
+    moves: [
+      { text: "$N面無表情，$w平平砍向$n的$l。", dmg: 22 },
+      { text: "$N量了量，$w落在$n的$l上，不偏不倚。", hit: 20 },
+      { text: "$N腳步一錯，$w拖向$n的$l。", hit: 10, dmg: 7 },
+    ],
+    parry: ["$n把刀一橫，刀背的鬼頭齜著牙。"],
+  },
+  {
+    id: "yuehuajian", name: "月華劍法", basic: ["sword", "parry"], weapon: "sword",
+    performs: [{ name: "比劍聯姻", minLevel: 40, neili: 55, hit: 35, dmg: 20, stun: 1, text: "$N劍尖一挑，削下$n半幅衣襟，自己的耳環也落了一隻，臉一紅，一招「比劍聯姻」，$n竟忘了還手！" }],
+    moves: [
+      { text: "$N$w一轉，如月光滿地，罩向$n的$l。", hit: 20 },
+      { text: "$N輕叱一聲，$w疾刺$n的$l。", hit: 12, dmg: 7 },
+      { text: "$N凌波微步而來，$w橫削$n的$l。", hit: 10, dmg: 8 },
+    ],
+    parry: ["$n劍鋒一貼，柔柔地把來招送走。"],
+  },
+  {
+    id: "duanqiaojian", name: "斷橋雙劍", basic: ["sword", "dodge"], weapon: "sword",
+    performs: [{ name: "借傘", minLevel: 40, neili: 60, hits: 2, hit: 30, text: "忽然下起了細雨。$N像撐著一把傘緩緩走來，一招「借傘」，傘下兩道白光飛向$n！" }],
+    moves: [
+      { text: "$N身子一折，柔若無骨，$w從意想不到的地方刺向$n的$l。", hit: 24 },
+      { text: "$N幽幽一嘆，$w纏向$n的$l。", hit: 16 },
+      { text: "$N眼中寒光一閃，$w直奔$n的$l。", dmg: 16 },
+    ],
+    dodge: ["$n身子一滑，像水一樣從劍底流了過去。"],
+  },
+  {
+    id: "jiangxinjian", name: "江心劍", basic: ["sword", "parry"], weapon: "sword",
+    performs: [{ name: "十二字", minLevel: 40, neili: 55, dmg: 50, hit: 20, text: "$N輕輕唸了十二個字。唸到最後一個，一招「十二字」，$w已經抵在$n喉頭！" }],
+    moves: [
+      { text: "$N忍了又忍，$w忽然刺向$n的$l。", hit: 20 },
+      { text: "$N咬著牙，$w一下重過一下，砍向$n的$l。", dmg: 20 },
+      { text: "$N低著頭像個傭工，$w卻從袖底遞向$n的$l。", hit: 15, dmg: 3 },
+    ],
+    parry: ["$n不退反進，用劍柄頂開了這招。"],
+  },
+  {
+    id: "bajiaojian", name: "鐵扇雙劍", basic: ["sword", "parry"], weapon: "sword",
+    performs: [{ name: "一扇八萬四千里", minLevel: 50, neili: 75, hit: 20, dmg: 25, stun: 2, text: "$N把劍一收，彷彿取出一把扇子，一招「一扇八萬四千里」，$n像一片落葉一樣，飄飄蕩蕩飛了出去！" }],
+    moves: [
+      { text: "$N柳眉倒豎，$w一上一下，刺向$n的$l。", hit: 15, dmg: 5 },
+      { text: "$N恨恨地一跺腳，$w砍向$n的$l。", dmg: 20 },
+      { text: "$N旋身如風，$w捲向$n的$l。", hit: 18 },
+    ],
+    parry: ["$n雙劍一搧，一陣風把來招吹歪了。"],
+  },
+  {
+    id: "hunshijian", name: "混世劍", basic: ["sword", "parry"], weapon: "sword",
+    performs: [{ name: "飛沙走石", minLevel: 40, neili: 65, hits: 2, hit: 20, stun: 1, text: "$N披髮仗劍，唸唸有詞，一招「飛沙走石」，天昏地暗，$n眼也睜不開！" }],
+    moves: [
+      { text: "$N$w一指，陰風陣陣，掠向$n的$l。", hit: 18 },
+      { text: "$N踏罡步斗，$w斜刺$n的$l。", hit: 12, dmg: 6 },
+      { text: "$N一聲怪嘯，$w劈向$n的$l。", dmg: 18 },
+    ],
+    parry: ["$n劍上黑氣一繞，把來招裹住了。"],
+  },
+  {
+    id: "shuangqiang", name: "風流雙槍", basic: ["spear", "parry"], weapon: "spear",
+    performs: [{ name: "萬戶侯", minLevel: 40, neili: 60, hits: 2, hit: 20, dmg: 20, text: "$N背後小旗一展，寫著「英雄雙槍將，風流萬戶侯」，一招「萬戶侯」，$w左右齊出，直取$n！" }],
+    moves: [
+      { text: "$N左槍虛點，右槍實刺$n的$l。", hit: 20 },
+      { text: "$N雙槍如梨花亂舞，罩向$n的$l。", hit: 12, dmg: 5 },
+      { text: "$N撥開來勢，$w直搠$n的$l。", dmg: 14 },
+    ],
+    parry: ["$n雙槍一絞，把來招絞開。"],
+  },
+  {
+    id: "zhangbamao", name: "丈八蛇矛", basic: ["spear", "parry"], weapon: "spear",
+    performs: [{ name: "喝斷當陽", minLevel: 50, neili: 75, dmg: 50, stun: 2, text: "$N環眼圓睜，厲聲大喝：「燕人在此！誰敢決一死戰？」一招「喝斷當陽」，$n肝膽俱裂！" }],
+    moves: [
+      { text: "$N挺$w直刺，矛尖如蛇信吞吐，奔$n的$l。", hit: 18, dmg: 3 },
+      { text: "$N掄起$w，一矛掃向$n的$l。", dmg: 24 },
+      { text: "$N粗中有細，$w忽然變招，挑向$n的$l。", hit: 16, dmg: 4 },
+    ],
+    parry: ["$n把矛一橫，如當陽橋頭，一夫當關。"],
+  },
+  {
+    id: "wenhouji", name: "溫侯戟法", basic: ["spear", "parry"], weapon: "spear",
+    performs: [{ name: "轅門射戟", minLevel: 30, neili: 45, hit: 30, dmg: 20, text: "$N把$w往地上一插，退後一百五十步，一招「轅門射戟」，$n不敢動，也不知該不該動！" }],
+    moves: [
+      { text: "$N$w的月牙一勾，鎖向$n的$l。", hit: 18 },
+      { text: "$N紅纓一抖，$w刺向$n的$l。", hit: 10, dmg: 7 },
+      { text: "$N掄戟如輪，砍向$n的$l。", dmg: 18 },
+    ],
+    parry: ["$n用戟枝一架，剛好架在月牙裡。"],
+  },
+  {
+    id: "heshe", name: "鶴蛇十三勢", basic: ["unarmed", "parry"],
+    performs: [{ name: "掃到你的影子", minLevel: 40, neili: 60, hit: 35, dmg: 20, stun: 2, text: "$N笑嘻嘻地說了聲「借過」，一招「掃到你的影子」，$n使多大的力，就跌出去多遠！" }],
+    moves: [
+      { text: "$N雙手畫了個圈，慢慢地，按向$n的$l。", hit: 22 },
+      { text: "$N身子一鬆，如白鶴亮翅，拂向$n的$l。", hit: 18 },
+      { text: "$N順著$n的勁一引，回手點向$l。", hit: 10, dmg: 8 },
+    ],
+    parry: ["$n輕輕一轉，這招像打在水上。"],
+  },
+  {
+    id: "taiyuejiao", name: "泰嶽爭跤", basic: ["unarmed", "parry"],
+    performs: [{ name: "三年無對", minLevel: 30, neili: 45, dmg: 45, text: "$N挺起九尺長的身子，一招「三年無對」，像一座山一樣壓向$n！" }],
+    moves: [
+      { text: "$N張開兩隻蒲扇大手，抓向$n的$l。", hit: 15, dmg: 3 },
+      { text: "$N一膀子撞向$n的$l。", dmg: 20 },
+      { text: "$N飛起一腳，踢向$n的$l。", hit: 12, dmg: 3 },
+    ],
+    parry: ["$n挺著肚子，硬接了這招。"],
+  },
+  {
+    id: "tongbeiquan", name: "通背拳", basic: ["unarmed", "parry"],
+    performs: [{ name: "水中撈月", minLevel: 30, neili: 45, hits: 2, hit: 25, text: "$N手臂忽然長了一截，一招「水中撈月」，$n明明已經退開，還是捱了兩下！" }],
+    moves: [
+      { text: "$N左臂一縮，右臂暴長，拍向$n的$l。", hit: 20 },
+      { text: "$N雙臂如鞭，甩向$n的$l。", hit: 5, dmg: 12 },
+      { text: "$N一把抓向$n的$l，又撓了一下。", hit: 14 },
+    ],
+    parry: ["$n長臂一搭，把來招撥到了背後。"],
+  },
+  {
+    id: "fengsengzhang", name: "瘋僧掌", basic: ["unarmed", "dodge"],
+    performs: [{ name: "伸腿瞪眼丸", minLevel: 50, neili: 75, hits: 2, hit: 25, stun: 2, text: "$N從身上搓下一粒黑泥丸，一招「伸腿瞪眼丸」，彈進$n嘴裡，$n兩腿一伸，兩眼一瞪！" }],
+    moves: [
+      { text: "$N破扇子一搧，拍向$n的$l。", hit: 20 },
+      { text: "$N打了個酒嗝，一掌推向$n的$l。", dmg: 18 },
+      { text: "$N腳上的破鞋飛了出去，正中$n的$l。", hit: 16, dmg: 3 },
+    ],
+    dodge: ["$n東倒西歪，偏偏每一招都差了一點。"],
+  },
+  {
+    id: "bajiaozhang", name: "芭蕉仙掌", basic: ["unarmed", "parry"], cultivator: true,
+    performs: [{ name: "十試", minLevel: 50, neili: 90, hits: 3, hit: 15, dmg: 20, text: "$N袒著肚皮，搖著芭蕉扇，一招「十試」，$n眼前十種幻象，躲過這個，躲不過那個！" }],
+    moves: [
+      { text: "$N扇子一合，敲向$n的$l。", hit: 18, dmg: 3 },
+      { text: "$N哈哈一笑，一掌按向$n的$l。", dmg: 22 },
+      { text: "$N扇底生風，掃向$n的$l。", hit: 16, dmg: 5 },
+    ],
+    parry: ["$n扇面一擋，如雲遮月。"],
+  },
+  {
+    id: "shenxingfa", name: "神行法", basic: ["dodge"],
+    dodge: ["$n兩腿一動，人已在三丈之外。", "$n腳上的甲馬一亮，$N打中的只是一陣風。"],
+  },
+  {
+    id: "bihugong", name: "壁虎遊牆", basic: ["dodge"],
+    dodge: ["$n往牆上一貼，竟像畫在上面一樣。", "$n懶洋洋地翻了個身，這招從旁邊過去了。"],
+  },
+  {
+    id: "gushangfei", name: "鼓上飛", basic: ["dodge"],
+    dodge: ["$n在半空裡一折，輕得像一隻跳蚤。", "$n腳尖點過，連灰也沒有揚起來。"],
+  },
+  {
+    id: "hexiangbu", name: "鶴翔步", basic: ["dodge"],
+    dodge: ["$n單足一立，白袖一展，飄了開去。", "$n輕輕一啄，$N連忙縮手，$n已經不在那裡了。"],
+  },
+  {
+    id: "chengfeng", name: "乘鳳步", basic: ["dodge"],
+    dodge: ["簫聲一起，$n的腳就離了地。", "$n回身一笑，彷彿有一隻看不見的鳥馱著。"],
+  },
+  {
+    id: "zhituibu", name: "知退步", basic: ["dodge"], cultivator: true,
+    dodge: ["$n早就看出這一招，早就走了。", "$n往後退了一步，不多不少，剛好一步。"],
+  },
+  {
+    id: "zongdijinguang", name: "縱地金光", basic: ["dodge"], cultivator: true,
+    dodge: ["金光一閃，$n已經在另一邊了。", "$n化作一道金線，貼著地面掠了過去。"],
+  },
+  {
+    id: "nanxiaxinfa", name: "南俠心法", basic: ["force"],
+  },
+  {
+    id: "wohujin", name: "臥虎勁", basic: ["force"],
+  },
+  {
+    id: "xiankongxinfa", name: "陷空心法", basic: ["force"],
+  },
+  {
+    id: "zhanluqi", name: "湛盧養氣法", basic: ["force"],
+  },
+  {
+    id: "baozijin", name: "豹子勁", basic: ["force"],
+  },
+  {
+    id: "wutaichan", name: "五台禪功", basic: ["force"],
+  },
+  {
+    id: "wudangtuna", name: "武當吐納法", basic: ["force"],
+  },
+  {
+    id: "bajiuxuangong", name: "八九玄功", basic: ["force"], cultivator: true,
+  },
+  {
+    id: "guixifa", name: "龜息法", basic: ["force"], cultivator: true,
+  },
 ];

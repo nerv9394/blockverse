@@ -110,7 +110,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
   const parrySp = special(d, "parry");
   const pp = power(effLevel(d.m, "parry"), d.m.exp, d.attrs.str) * guardDown;
   if (rand() * (ap + pp) < pp / 2) {
-    const own = d.weapon ? C.skills.find((s) => !s.basic && s.weapon === d.weapon!.kind) : C.skills.find((s) => !s.basic && !!s.moves && !s.weapon);
+    const own = d.weapon ? C.skills.find((s) => !s.basic && !!s.parry && s.weapon === d.weapon!.kind) : C.skills.find((s) => !s.basic && !!s.moves && !s.weapon);
     const texts = d.defend ?? parrySp?.parry ?? own?.parry ?? C.skills.get("parry")?.parry ?? [tr("$n擋開了。")];
     learn(d, "parry");
     learn(d, parrySp?.id);
@@ -152,7 +152,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
   d.m.qi.cur -= dmg;
   d.m.qi.eff = Math.max(0, d.m.qi.eff - Math.floor(dmg / (a.weapon ? 3 : 5)));
   if (d.m.qi.cur > d.m.qi.eff) d.m.qi.cur = d.m.qi.eff;
-  text += `\n${hitWord(dmg, d.m.qi.max, !!a.weapon)}`;
+  text += `\n${hitWord(dmg, d.m.qi.max, !!a.weapon && !basic?.blunt)}`;
   if (shaken) text += `\n${tr("$n被這一擊震得心神失守，一時呆住了！")}`;
   if (rebound) text += `\n${rebound * 4 >= a.m.qi.max ? tr("$N的內力撞上$n深厚的內功，竟被原路震了回來，$N胸口如遭重擊，「哇」地噴出一口鮮血！") : tr("$N只覺一股反震之力從$n身上湧回，震得手臂發麻，氣血翻湧！")}`;
   if (move.condition && rand() < (move.condition.chance ?? 1)) {

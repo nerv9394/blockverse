@@ -44,6 +44,8 @@ export interface SkillDef {
   aliases?: string[];
   /** Weapon kind needed to attack with it ("sword", "blade"); missing for fists and non-attack skills. */
   weapon?: string;
+  /** Its weapon bruises and breaks, it does not cut (棍, 鞭, 錘): a hit is told as a blow. */
+  blunt?: boolean;
   moves?: Move[];
   /** 絕招 (perform): special moves for those who know this skill well enough. */
   performs?: PerformDef[];

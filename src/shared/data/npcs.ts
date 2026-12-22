@@ -66,7 +66,7 @@ export const NPCS: NpcDef[] = [
       "打鐵|鍛造|石工|工藝|學|手藝": "「手藝和武功一樣，先打好根基。基本工藝人人都能學，鍛造、石工我也肯教，按「學鍛造」、「學石工」就是。學了還要多做，做得越多越熟手。」",
       "煉器|法器|修仙|陣法": "「聽說修道的人能把鐵煉成會飛的法器，還會佈什麼陣法……那是神仙的本事，要有仙緣才行。我這雙手，先把鍛造練好再說。」",
     },
-    sells: ["tiejian", "gangdao", "pijia", "changqiang"],
+    sells: ["tiejian", "gangdao", "qimeigun", "gangbian", "tiechui", "feishinang", "pijia", "changqiang"],
     buys: true,
     skills: { craft: 40, smithing: 50, masonry: 30 },
     teachesAnyone: true,
@@ -80,10 +80,11 @@ export const NPCS: NpcDef[] = [
     chat: ["「腰馬合一！」王教頭大聲喝斥一個紮馬步紮到腿抖的年輕人。", "王教頭隨手一推，木人樁轉了好幾圈。"],
     ask: {
       "學武|功夫|拜師": "「我這裡教基本功夫，不用拜師，有潛能就學得，按「學基本拳腳」就是。真正的上乘武功，就要找高人拜師了。」",
+      "兵器|棍棒|射藝": "「刀劍以外，棍、鞭、錘、射藝，我都能教你起個頭。要往上走，就得找真正使這門兵器的人：棍棒數大名府的盧員外；雙鞭看呼延將軍；力氣大的，找霹靂火秦明；飛石飛刀，梁山上有好幾位。也有些高人不輕易教，先替他辦成一件事，他才肯開口。」",
       "高人|師父": "「客店那位南俠、城隍廟那位北俠，還有茶館角落那個赤鬚大漢，都是一等一的高手。」",
       "潛能|經驗": "「潛能要靠打鬥歷練累積；經驗不夠，武功練到某個地步就再也上不去。」",
     },
-    skills: { unarmed: 30, sword: 30, blade: 30, spear: 30, parry: 30, dodge: 30, force: 30 },
+    skills: { unarmed: 30, sword: 30, blade: 30, spear: 30, staff: 30, whip: 30, hammer: 30, archery: 30, parry: 30, dodge: 30, force: 30 },
     attrs: { str: 18, con: 18 },
     exp: 20_000,
     teachesAnyone: true,
@@ -195,7 +196,7 @@ export const NPCS: NpcDef[] = [
       "~三寶|古今盆|遊仙枕": "展昭嘆了一口氣：「開封府的三件寶，古今盆、遊仙枕這些，給白五弟偷了去，藏在陷空島。他存心要我上島去取。這件事，丁家二爺最清楚。」",
       "拜師|學劍": "「學劍先學膽。你有膽識，展某就收你。」",
     },
-    skills: { sword: 120, nanxiajian: 150, dodge: 120, yanzifei: 160, parry: 120, force: 80, unarmed: 60 },
+    skills: { sword: 120, nanxiajian: 150, dodge: 120, yanzifei: 160, parry: 120, force: 80, unarmed: 60, archery: 140, xiujian: 150, nanxiaxinfa: 150 },
     enabled: { sword: "nanxiajian", parry: "nanxiajian", dodge: "yanzifei" },
     teachAfter: { quest: "zhan-sanbao", skills: ["yanzifei"] },
     weapon: { name: "巨闕劍", kind: "sword", damage: 40 },
@@ -393,7 +394,7 @@ export const NPCS: NpcDef[] = [
       "陷空島|五鼠": "「陷空島就在北面蘆葦蕩的另一邊，與我們隔水相望。盧大哥為人忠厚，五弟白玉堂嘛……唉，性子太傲。」",
       "拜師|學劍": "「我丁家劍法講究身法靈動，沒有一副好身手是學不來的。」",
     },
-    skills: { sword: 110, mohuajian: 130, dodge: 110, luhuabu: 130, parry: 110, force: 70, unarmed: 50 },
+    skills: { sword: 110, mohuajian: 130, dodge: 110, luhuabu: 130, parry: 110, force: 70, unarmed: 50, zhanluqi: 150 },
     enabled: { sword: "mohuajian", parry: "mohuajian", dodge: "luhuabu" },
     weapon: { name: "青鋒劍", kind: "sword", damage: 30 },
     attrs: { dex: 20, wis: 18 },
@@ -485,7 +486,7 @@ export const NPCS: NpcDef[] = [
       "御貓|展昭": "「展南俠是正人君子，御貓這個名不是他自己要的。可惜五弟不肯聽。」",
       "拜師|學藝": "「想跟我學？陷空島可不是那麼容易上來的，你也要有些江湖歷練才行。」",
     },
-    skills: { unarmed: 110, xiankongquan: 130, dodge: 120, zuantianshu: 150, parry: 110, force: 90, sword: 60 },
+    skills: { unarmed: 110, xiankongquan: 130, dodge: 120, zuantianshu: 150, parry: 110, force: 90, sword: 60, xiankongxinfa: 150 },
     enabled: { unarmed: "xiankongquan", parry: "xiankongquan", dodge: "zuantianshu" },
     attrs: { dex: 20, con: 18 },
     exp: 700_000,
@@ -507,7 +508,7 @@ export const NPCS: NpcDef[] = [
       "通天窟": "「那個窟窿困過一隻貓，哈哈哈！」",
       "拜師|學劍": "「想學我的劍？我不收蠢人。」",
     },
-    skills: { sword: 140, jinmaojian: 170, dodge: 130, zuantianshu: 120, parry: 140, force: 100, unarmed: 80 },
+    skills: { sword: 140, jinmaojian: 170, dodge: 130, zuantianshu: 120, parry: 140, force: 100, unarmed: 80, archery: 150, wenlushi: 160 },
     enabled: { sword: "jinmaojian", parry: "jinmaojian", dodge: "zuantianshu" },
     weapon: { name: "古劍", kind: "sword", damage: 38 },
     attrs: { dex: 22, wis: 20, cor: 20 },
@@ -553,9 +554,10 @@ export const NPCS: NpcDef[] = [
     greet: "「喂！你是誰？來和我過兩招啊！」",
     chat: ["徐慶單手舉起一個石鎖，舉完又舉。"],
     ask: { "~請罪|大哥|開封府": "徐慶撓頭：「大哥叫咱們綁了自己，去開封府請罪。咱老徐打架在行，跪下來該說什麼，一個字也不會！」", "穿山鼠": "「人家叫我穿山鼠，因為我會在山裡找路走。」", "比試|過招": "「好啊好啊！來打我吧！」" },
-    skills: { unarmed: 110, dodge: 80, parry: 100, force: 80 },
+    skills: { unarmed: 110, dodge: 80, parry: 100, force: 80, hammer: 140, chuanshanchui: 150 },
     attrs: { str: 24, con: 22 },
     exp: 450_000,
+    teachAfter: { quest: "sx-qingzui", skills: ["hammer", "chuanshanchui"] },
   },
   // ---------- people of the night ----------
   {
@@ -642,7 +644,7 @@ export const NPCS: NpcDef[] = [
       "智化|黑妖狐": "「智賢弟呀？那是天下第一聰明人，什麼事到他手上都有辦法。」",
       "~山洞|腳印|獵物": "沙龍一拍大腿：「說到這個就有氣！溝西那個山洞，夜裡有東西出來偷我掛著的獵物，叫聲像嬰兒哭，我追了兩回都沒追上。」",
     },
-    skills: { unarmed: 150, jingangzhang: 160, parry: 140, dodge: 100, force: 120 },
+    skills: { unarmed: 150, jingangzhang: 160, parry: 140, dodge: 100, force: 120, wohujin: 150 },
     enabled: { unarmed: "jingangzhang", parry: "jingangzhang" },
     attrs: { str: 26, con: 24 },
     exp: 700_000,
@@ -808,7 +810,7 @@ export const NPCS: NpcDef[] = [
       "高俅|東京": "林沖咬著牙：「那高俅陷害我，刺配滄州，又要燒死我在草料場……這仇，我記著。」",
       "洪教頭|柴進": "「當年在柴大官人莊上，洪教頭硬要和我比棒，被我一棒掃倒在地。」",
     },
-    skills: { spear: 200, linjiaqiang: 200, parry: 180, dodge: 150, unarmed: 120, force: 120 },
+    skills: { spear: 200, linjiaqiang: 200, parry: 180, dodge: 150, unarmed: 120, force: 120, baozijin: 180 },
     enabled: { spear: "linjiaqiang", parry: "linjiaqiang" },
     weapon: { name: "丈八蛇矛", kind: "spear", damage: 40 },
     attrs: { str: 26, dex: 22 }, exp: 1_500_000,
@@ -830,7 +832,7 @@ export const NPCS: NpcDef[] = [
       "楊柳|倒拔垂楊柳": "「那幫潑皮說灑家不信，灑家就把那棵柳樹連根拔了起來給他們看！」",
       "林沖|野豬林": "「林教頭被押到野豬林，那兩個公人要害他，是灑家一禪杖救了他。」",
     },
-    skills: { unarmed: 220, luohanquan: 220, parry: 180, dodge: 120, force: 160 },
+    skills: { unarmed: 220, luohanquan: 220, parry: 180, dodge: 120, force: 160, staff: 210, fengmozhang: 220 },
     enabled: { unarmed: "luohanquan", parry: "luohanquan" },
     attrs: { str: 32, con: 28 }, exp: 1_600_000,
     master: {
@@ -839,6 +841,7 @@ export const NPCS: NpcDef[] = [
       needAttr: { attr: "str", min: 18, refuse: "魯智深拍拍你：「你這身板，灑家一拳下去就散了。先去多吃幾斤牛肉！」" },
       accept: "魯智深一巴掌拍在你背上：「好！是條漢子！灑家的拳頭，你學去！」",
     },
+    teachAfter: { quest: "lz-tingchao", skills: ["staff", "fengmozhang"] },
   },
   {
     id: "yanqing", name: "燕青", title: "浪子", ids: ["yan qing", "yanqing"], gender: "male", tags: ["梁山", "俠客"],
@@ -880,9 +883,10 @@ export const NPCS: NpcDef[] = [
       "雞|報曉雞|祝家莊": "時遷嘿嘿一笑：「當年在祝家店偷了人家一隻報曉雞來吃，惹出好大一場禍，三打祝家莊哩！」",
       "偷|妙手": "「偷東西靠的是腳輕手快，膽大心細。」",
     },
-    skills: { knack: 150, stealth: 180, pickpocket: 180, dodge: 160, unarmed: 60 },
+    skills: { knack: 150, stealth: 180, pickpocket: 180, dodge: 160, unarmed: 60, gushangfei: 180 },
     teaches: ["stealth", "pickpocket"], teachesAnyone: true,
     exp: 300_000,
+    teachAfter: { quest: "sh-cuiyunlou", skills: ["gushangfei"] },
   },
   {
     id: "daizong", name: "戴宗", title: "神行太保", ids: ["dai zong", "daizong"], gender: "male", tags: ["梁山"],
@@ -894,7 +898,8 @@ export const NPCS: NpcDef[] = [
       "神行|甲馬|八百里": "「把兩個甲馬拴在腿上，作起神行法來，一日能行五百里；拴四個，一日能行八百里。這法是公孫先生的師父羅真人那一路的道術，凡人學不來。」",
       "公孫勝|公孫先生": "「公孫先生的道術，比我高明得多。他在道院裡。」",
     },
-    skills: { dodge: 200, unarmed: 60, parry: 60 }, exp: 400_000,
+    skills: { dodge: 200, unarmed: 60, parry: 60, shenxingfa: 220 }, exp: 400_000,
+    teaches: ["shenxingfa"],
   },
   {
     id: "gongsunsheng", name: "公孫勝", title: "入雲龍", ids: ["gongsun sheng", "gongsunsheng"], gender: "male", tags: ["梁山", "修士"],
@@ -933,7 +938,8 @@ export const NPCS: NpcDef[] = [
     greet: "白鶴童子拍拍手：「又有人上崑崙來了！」",
     chat: ["白鶴童子在廣場上跳來跳去，衣袖飄飄像翅膀一樣。"],
     ask: { "申公豹": "白鶴童子撇撇嘴：「那申公豹最壞了，騙姜師叔說砍下頭來還能接上。我叼走了他的頭，看他還敢不敢！」" },
-    skills: { dodge: 150, unarmed: 60 }, exp: 200_000,
+    skills: { dodge: 150, unarmed: 60, hexiangbu: 200 }, exp: 200_000,
+    teachAfter: { quest: "xh-xiancao", skills: ["hexiangbu"] },
   },
   {
     id: "jiangziya", name: "姜子牙", ids: ["jiang ziya", "jiangziya", "taigong"], gender: "male", tags: ["修士"],
@@ -1014,7 +1020,8 @@ export const NPCS: NpcDef[] = [
       "閻王|生死|長生": "通背猿猴道：「五蟲之內，惟有三等名色，不伏閻王老子所管：乃是佛與仙與神聖三者，躲過輪迴，不生不滅，與天地山川齊壽。」",
       "~神仙|仙|哪裡": "「他們在閻浮世界之中，古洞仙山之內。聽說西牛賀洲有座靈臺方寸山，山中有位神仙，你去尋訪尋訪。」",
     },
-    skills: { dodge: 120, unarmed: 80, parry: 60 }, exp: 20_000,
+    skills: { dodge: 120, unarmed: 80, parry: 60, staff: 110, houquangun: 120, tongbeiquan: 130 }, exp: 20_000,
+    teaches: ["staff", "houquangun", "tongbeiquan"],
   },
   // ---------- 陳塘關 (world generation 15; 《封神演義》) ----------
   {
@@ -1028,9 +1035,10 @@ export const NPCS: NpcDef[] = [
       "龍王|敖丙|三太子": "哪吒哼了一聲：「那夜叉來罵我，我一圈打死了他；那三太子又來，我就把他也打了，還抽了他的筋要給父親做條束甲絲絛！」",
       "李靖|父親": "哪吒噘著嘴：「父親老是罵我闖禍。」",
     },
-    skills: { spear: 150, huojianqiang: 150, dodge: 160, parry: 140, force: 120 },
+    skills: { spear: 150, huojianqiang: 150, dodge: 160, parry: 140, force: 120, archery: 220, qiankunquan: 230 },
     enabled: { spear: "huojianqiang", parry: "huojianqiang" },
     exp: 500_000,
+    teachAfter: { quest: "fs-naohai", skills: ["archery", "qiankunquan"] },
   },
   {
     id: "lijing", name: "李靖", title: "陳塘關總兵", ids: ["li jing", "lijing"], gender: "male", tags: ["俠客"],
@@ -1208,8 +1216,9 @@ export const NPCS: NpcDef[] = [
       "曹操|曹兵": "「俺在這橋上一站，看哪個敢過來！」",
       "~阿斗|子龍|趙雲": "張飛急道：「子龍還沒回來？大哥急得什麼似的！」",
     },
-    skills: { spear: 280, parry: 220, dodge: 150, unarmed: 200, force: 180 },
+    skills: { spear: 280, parry: 220, dodge: 150, unarmed: 200, force: 180, zhangbamao: 300 },
     attrs: { str: 32, con: 30 }, exp: 7_500_000,
+    teachAfter: { quest: "sg-yangchen", skills: ["zhangbamao"] },
   },
   {
     id: "caobing", name: "曹兵", ids: ["cao bing", "caobing", "soldier"], gender: "male", tags: ["惡霸"], aggressive: true,
@@ -1435,7 +1444,8 @@ export const NPCS: NpcDef[] = [
       "你|身世|夫家|涇川|委屈": "牧羊女忍不住哭了：「我是洞庭龍君的小女兒，父母把我嫁給涇川龍君的次子。夫婿浪蕩，又聽信婢僕，對我一天比一天壞……公婆偏袒兒子，把我趕到這裡牧羊。洞庭離這裡不知多遠，連一封家書都送不回去。」",
       "~洞庭|家書|書信|傳書": "牧羊女的眼睛亮了一下。",
     },
-    skills: { dodge: 60, parry: 40 }, exp: 100_000,
+    skills: { dodge: 60, parry: 40, whip: 120, yugongbian: 130 }, exp: 100_000,
+    teachAfter: { quest: "liuyi-letter", skills: ["whip", "yugongbian"] },
   },
   // ---------- 霸王莊 (world generation 8; 《三俠五義》) ----------
   {
@@ -1937,7 +1947,8 @@ export const NPCS: NpcDef[] = [
       "芭蕉扇|扇子": "羅剎女冷笑道：「我的扇子，你若是牛王來了，我倒給他。你要借，就開口說呀。」",
       "紅孩兒": "羅剎女眼圈一紅：「我那孩兒，被觀音菩薩收去做了什麼善財童子，從此不得相見……」",
     },
-    skills: { sword: 160, parry: 120, dodge: 120, force: 120 }, exp: 300_000,
+    skills: { sword: 160, parry: 120, dodge: 120, force: 120, bajiaojian: 200 }, exp: 300_000,
+    teachAfter: { quest: "hy-erdiao", skills: ["bajiaojian"] },
   },
   {
     id: "niumowang", name: "牛魔王", title: "大力王", ids: ["niu mowang", "niumowang", "大力王"], gender: "male", tags: ["妖怪"],
@@ -2084,7 +2095,8 @@ export const NPCS: NpcDef[] = [
       "~十試|度化|成仙|修道": "漢鍾離收起笑容：「當年我度洞賓，試了他十次：回家見親人都死了，他不悲；賣貨給人反被賴賬，他不爭；路上見著黃金，他掩土埋了不取……你若想入道，先在這閣上陪我坐一坐，看你心裡有沒有一絲貪念。」",
       "扇子|芭蕉扇": "漢鍾離笑道：「我這扇子，扇死人能活，扇海能平，可不是火焰山那把。」",
     },
-    skills: { unarmed: 200, force: 250, dodge: 150, parry: 150 }, exp: 900_000,
+    skills: { unarmed: 200, force: 250, dodge: 150, parry: 150, bajiaozhang: 270 }, exp: 900_000,
+    teachAfter: { quest: "dh-guohai", skills: ["bajiaozhang"] },
   },
   {
     id: "tieguaili", name: "鐵拐李", ids: ["tieguai li", "tieguaili", "李鐵拐"], gender: "male", tags: ["俠客"],
@@ -2096,7 +2108,8 @@ export const NPCS: NpcDef[] = [
       "葫蘆|仙丹": "鐵拐李道：「我這葫蘆，裝的是救人的丹藥。渡得過海的人，我就送他一個。」",
       "身子|借屍還魂": "鐵拐李哈哈大笑：「肉身不過是一副皮囊，這副也挺好！」",
     },
-    skills: { unarmed: 200, force: 200, parry: 150 }, exp: 700_000,
+    skills: { unarmed: 200, force: 200, parry: 150, staff: 240, tieguaizhang: 250 }, exp: 700_000,
+    teachAfter: { quest: "dh-guohai", skills: ["staff", "tieguaizhang"] },
   },
   {
     id: "zhangguolao", name: "張果老", ids: ["zhang guolao", "zhangguolao"], gender: "male", tags: ["俠客"],
@@ -2196,7 +2209,8 @@ export const NPCS: NpcDef[] = [
     greet: "白娘子斂衽道：「官人的朋友？請坐。」",
     chat: ["白娘子望著湖心的雷峰塔，輕輕嘆了口氣。"],
     ask: { "端午|雄黃酒|崑崙": "白娘子低著頭：「端午那天，他勸我喝雄黃酒。我不忍拂他的意，喝了一杯。等我醒過來，他倒在帳子外面，已經沒有氣了。是我嚇的。」她握緊了手，「南極仙翁那裡有仙草，能叫人活過來。」", "許宣|官人": "白娘子柔聲道：「我與官人，是在斷橋邊借傘結識的。我待他一片真心，他卻總是信不過我。」" },
-    skills: { sword: 150, dodge: 180, force: 180 }, exp: 400_000,
+    skills: { sword: 150, dodge: 180, force: 180, duanqiaojian: 190 }, exp: 400_000,
+    teachAfter: { quest: "xh-xiancao", skills: ["duanqiaojian"] },
   },
   {
     id: "qingqing", name: "青青", ids: ["qingqing", "青青"], gender: "female", tags: ["妖怪"],
@@ -2218,7 +2232,8 @@ export const NPCS: NpcDef[] = [
     ask: {
       "~妖|白娘子|許宣|收妖": "法海道：「保安堂裡那白衣婦人，是西湖中修行千年的白蛇，那青衣丫鬟是青魚所化。她們雖說沒害人，可人妖殊途，日子久了，許宣必遭其害。老衲有一隻缽盂，施主若肯相助，悄悄拿去，罩在那婦人頭上，她便現出原形。」",
     },
-    skills: { unarmed: 200, force: 250, parry: 200 }, exp: 800_000,
+    skills: { unarmed: 200, force: 250, parry: 200, staff: 170, fumozhang: 180 }, exp: 800_000,
+    teachAfter: { quest: "xh-boyu", skills: ["staff", "fumozhang"] },
   },
   // 正邪 (2026-12-13): a 鏢師 on the road for those who would rob him (清平縣, world generation 18 on)
   {
@@ -2906,7 +2921,8 @@ export const NPCS: NpcDef[] = [
     ask: {
       "~鳳|鳳鳴|吹簫": "蕭史道：「我教弄玉吹作鳳鳴，十數年，鳳凰便來止其屋。你若有仙骨，拿這支玉簫，夜裡上鳳臺吹一曲，鳳凰或許也肯來。」",
     },
-    skills: { force: 150, dodge: 150 }, exp: 600_000,
+    skills: { force: 150, dodge: 150, chengfeng: 190 }, exp: 600_000,
+    teachAfter: { quest: "ft-fengming", skills: ["chengfeng"] },
   },
   {
     id: "nongyu", name: "弄玉", ids: ["nongyu", "公主"], gender: "female", tags: ["鎮民"],
@@ -3456,9 +3472,10 @@ export const NPCS: NpcDef[] = [
       "老娘|娘|老虎": "李逵眼圈一紅：「俺背老娘上山，在沂嶺上給她找水喝，回來娘就沒了，被老虎吃了……俺一口氣殺了四隻老虎！」",
       "板斧|斧頭": "李逵把板斧掄得呼呼響：「俺這兩把斧頭，管他三七二十一，排頭砍去就是！」",
     },
-    skills: { unarmed: 150, parry: 150, dodge: 120, force: 120, blade: 180 },
+    skills: { unarmed: 150, parry: 150, dodge: 120, force: 120, blade: 180, xuanfengfu: 200 },
     weapon: { name: "板斧", kind: "blade", damage: 40 },
     attrs: { str: 30, con: 26 }, exp: 1_000_000,
+    teachAfter: { quest: "sh-yikoushui", skills: ["xuanfengfu"] },
   },
   {
     id: "huarong", name: "花榮", title: "小李廣", ids: ["hua rong", "huarong"], gender: "male", tags: ["梁山", "俠客"],
@@ -3470,9 +3487,10 @@ export const NPCS: NpcDef[] = [
       "射雁|雁|箭": "花榮笑道：「那年上山，晁天王不信我的箭法。正好天上飛過一行雁，我說：『射第三隻雁的頭。』一箭上去，那雁就掉了下來，箭正穿在頭上。」",
       "宋江": "花榮正色道：「宋公明哥哥待我恩重如山。哥哥在清風寨落難，是我拼了命救出來的。」",
     },
-    skills: { spear: 150, parry: 140, dodge: 150, force: 100, unarmed: 80 },
+    skills: { spear: 150, parry: 140, dodge: 150, force: 100, unarmed: 80, archery: 200, chuanyangjian: 210 },
     weapon: { name: "銀槍", kind: "spear", damage: 35 },
     attrs: { dex: 28 }, exp: 900_000,
+    teachAfter: { quest: "sh-disanzhiyan", skills: ["archery", "chuanyangjian"] },
   },
   {
     id: "ruanxiaowu", name: "阮小五", title: "短命二郎", ids: ["ruan xiaowu", "阮五"], gender: "male", tags: ["梁山"],
@@ -3541,8 +3559,8 @@ export const NPCS: NpcDef[] = [
       "~雁翎甲|盜甲|表哥": "湯隆左右看看，把鐵鎚放下：「這主意有些對不起表哥……可是為了山寨，也顧不得了。」",
       "打鐵|鍛造": "湯隆道：「打鐵先要看火候，你想學，我教你。」",
     },
-    skills: { smithing: 180, craft: 150, unarmed: 100, dodge: 80 },
-    teaches: ["smithing"], sells: ["gangdao", "changqiang", "tiejian"], exp: 150_000,
+    skills: { smithing: 180, craft: 150, unarmed: 100, dodge: 80, hammer: 140, datiechui: 150 },
+    teaches: ["smithing", "hammer", "datiechui"], sells: ["gangdao", "changqiang", "tiejian", "huntiegun", "shuimobian-w", "tongguachui", "quehuagong"], exp: 150_000,
   },
   {
     id: "husanniang", name: "扈三娘", title: "一丈青", ids: ["hu sanniang", "husanniang"], gender: "female", tags: ["梁山", "俠客"],
@@ -3551,9 +3569,10 @@ export const NPCS: NpcDef[] = [
     greet: "扈三娘看了你一眼：「要比劃比劃？」",
     chat: ["扈三娘雙刀一錯，刀光像兩輪明月。"],
     ask: { "扈成|哥哥|家人": "扈三娘看著自己的刀：「那天莊上的人，都沒有了。只有我哥哥扈成，騎馬衝出去，聽說往延安府投了軍。他大概以為，我也死了。」", "祝家莊|扈家莊": "扈三娘沉默了一會兒：「我原是祝彪的未婚妻。三打祝家莊那一回，我被林沖捉了，扈家莊也……罷了，不提了。」" },
-    skills: { blade: 170, parry: 150, dodge: 160, force: 110, unarmed: 100 },
+    skills: { blade: 170, parry: 150, dodge: 160, force: 110, unarmed: 100, riyuedao: 190 },
     weapon: { name: "日月雙刀", kind: "blade", damage: 35 },
     attrs: { dex: 26 }, exp: 800_000,
+    teachAfter: { quest: "sh-hujia", skills: ["riyuedao"] },
   },
   {
     id: "zhangqing", name: "張清", title: "沒羽箭", ids: ["zhang qing", "zhangqing"], gender: "male", tags: ["梁山", "俠客"],
@@ -3562,8 +3581,9 @@ export const NPCS: NpcDef[] = [
     greet: "張清掂著一顆石子：「兄弟，小心頭頂。」",
     chat: ["張清隨手一揚，一顆石子打落了亭外樹梢上的一片葉子。"],
     ask: { "飛石|石子": "張清笑道：「當年在東昌府，我一口氣用石子打倒了梁山十五員大將。後來吳學究用計擒了我，宋公明哥哥親自鬆綁，我就上山了。」" },
-    skills: { unarmed: 160, dodge: 170, parry: 140, spear: 140, force: 110 },
+    skills: { unarmed: 160, dodge: 170, parry: 140, spear: 140, force: 110, archery: 190, feishi: 200 },
     attrs: { dex: 30 }, exp: 900_000,
+    teaches: ["archery", "feishi"],
   },
   {
     id: "qinming", name: "秦明", title: "霹靂火", ids: ["qin ming", "qinming"], gender: "male", tags: ["梁山", "俠客"],
@@ -3572,9 +3592,10 @@ export const NPCS: NpcDef[] = [
     greet: "秦明大聲道：「好漢！」聲音震得人耳朵嗡嗡響。",
     chat: ["秦明掄起狼牙棒，在空地上舞了一圈，風聲大作。"],
     ask: { "青州|上山": "秦明咬牙道：「宋江哥哥叫人假扮我去打青州，慕容知府以為我反了，殺了我一家老小。我還能去哪？只好上山。」" },
-    skills: { unarmed: 150, parry: 160, dodge: 120, force: 130, blade: 160 },
+    skills: { unarmed: 150, parry: 160, dodge: 120, force: 130, blade: 160, hammer: 180, pilibang: 190 },
     weapon: { name: "狼牙棒", kind: "blade", damage: 45 },
     attrs: { str: 28 }, exp: 1_000_000,
+    teaches: ["hammer", "pilibang"],
   },
   {
     id: "huyanzhuo", name: "呼延灼", title: "雙鞭", ids: ["huyan zhuo", "huyanzhuo"], gender: "male", tags: ["梁山", "俠客"],
@@ -3583,9 +3604,10 @@ export const NPCS: NpcDef[] = [
     greet: "呼延灼按著雙鞭點頭致意。",
     chat: ["呼延灼對著一匹黑馬說話：「踢雪烏騅，老夥計。」"],
     ask: { "連環馬|鉤鐮槍": "呼延灼苦笑：「三千匹連環馬，鐵甲連鎖，衝起來無人能擋。誰想到一桿鉤鐮槍，專鉤馬腿……」" },
-    skills: { blade: 170, parry: 170, dodge: 130, force: 140, unarmed: 120 },
+    skills: { blade: 170, parry: 170, dodge: 130, force: 140, unarmed: 120, whip: 190, shuimobian: 200 },
     weapon: { name: "水磨八稜鋼鞭", kind: "blade", damage: 42 },
     attrs: { str: 27 }, exp: 1_100_000,
+    teachAfter: { quest: "ls-lianhuanma", skills: ["whip", "shuimobian"] },
   },
   {
     id: "guansheng", name: "關勝", title: "大刀", ids: ["guan sheng", "guansheng"], gender: "male", tags: ["梁山", "俠客"],
@@ -3805,7 +3827,8 @@ export const NPCS: NpcDef[] = [
     greet: "蔣門神眼皮也不抬：「吃酒的坐，不吃酒的滾。」",
     chat: ["蔣門神一拍桌子，夥計們都嚇了一跳。"],
     ask: { "姓武的|酒望子|三碗": "蔣門神第一次抬起眼：「有個姓武的配軍，要來奪我的店。他放出話來：從城裡到這裡，十二三家酒店，每家門前喝三碗，叫做無三不過望。喝一分酒，長一分力氣。」", "快活林": "「快活林如今是俺的！誰不服，來試試俺的拳頭。」" },
-    skills: { unarmed: 70, dodge: 40, parry: 50 }, exp: 30_000, qi: 900, attrs: { str: 26 },
+    skills: { unarmed: 70, dodge: 40, parry: 50, taiyuejiao: 120 }, exp: 30_000, qi: 900, attrs: { str: 26 },
+    teachAfter: { quest: "sh-chanshui", skills: ["taiyuejiao"] },
   },
   {
     id: "wuyongjz", name: "江州酒保", ids: ["jiu bao", "酒保"], gender: "male", tags: ["商人"],
@@ -3832,7 +3855,8 @@ export const NPCS: NpcDef[] = [
     greet: "盧俊義拱手：「在下盧俊義，河北人氏。」",
     chat: ["盧俊義練了一趟棍，氣不長出，面不改色。"],
     ask: { "燕青|小乙": "「小乙是我從小養大的，吹彈歌舞、相撲射箭，樣樣精通。我這條命，有一半是他救的。」", "梁山|算命": "「那年一個算命先生說我有血光之災，叫我往東南去避。誰知那就是吳用的計，把我賺上了梁山。」" },
-    skills: { spear: 140, unarmed: 110, dodge: 100, parry: 110, force: 110 }, exp: 1_200_000,
+    skills: { spear: 140, unarmed: 110, dodge: 100, parry: 110, force: 110, staff: 190, panlonggun: 200 }, exp: 1_200_000,
+    teachAfter: { quest: "sh-qilin", skills: ["staff", "panlonggun"] },
   },
   {
     id: "zengnong", name: "曾長官", ids: ["zeng chang guan", "曾弄"], gender: "male", tags: ["惡霸"],
@@ -3868,7 +3892,8 @@ export const NPCS: NpcDef[] = [
     greet: "黃忠捋鬚：「休道老夫老了！」",
     chat: ["黃忠拉弓試箭，箭箭正中靶心。"],
     ask: { "夏侯淵|定軍山": "「夏侯淵屯兵在山下，自以為穩如泰山。老夫要趁他不備，從山頂殺下去，一刀斬了他。你若肯先替我去打這頭陣，老夫在後接應。」" },
-    skills: { blade: 120, dodge: 90, parry: 100, force: 90 }, exp: 600_000,
+    skills: { blade: 120, dodge: 90, parry: 100, force: 90, dingjundao: 260 }, exp: 600_000,
+    teachAfter: { quest: "djs-xiahou", skills: ["dingjundao"] },
   },
   {
     id: "xiahouyuan", name: "夏侯淵", ids: ["xia hou yuan", "妙才"], gender: "male", tags: ["官府"],
@@ -4131,7 +4156,8 @@ export const NPCS: NpcDef[] = [
     greet: "史進把棒一橫：「要比劃比劃嗎？」",
     chat: ["史進練了一趟棒，虎虎生風。"],
     ask: { "王進|師父": "「我起初以為自己天下無敵，被王師父一棒就打翻了。他教了我半年，十八般武藝，樣樣精熟。後來他投延安府去了，不知如今怎樣。」" },
-    skills: { spear: 80, unarmed: 70, dodge: 60, parry: 65 }, exp: 100_000,
+    skills: { spear: 80, unarmed: 70, dodge: 60, parry: 65, staff: 100, jinjunbang: 110 }, exp: 100_000,
+    teaches: ["staff", "jinjunbang"],
   },
   {
     id: "wutai-zhizhen", name: "智真長老", ids: ["zhi zhen", "長老"], gender: "male", tags: ["師父"],
@@ -4141,6 +4167,8 @@ export const NPCS: NpcDef[] = [
     chat: ["長老看著山門前倒地的金剛，只是微笑。"],
     ask: { "魯智深|偈語": "「那魯達醉打山門，眾僧都要趕他走，老衲卻說他日後正果非凡。臨別送他四句偈：遇林而起，遇山而富，遇水而興，遇江而止。」" },
     
+    skills: { force: 210, wutaichan: 220 },
+    teachAfter: { quest: "lz-tingchao", skills: ["wutaichan"] },
   },
   {
     id: "yezhu-gongren", name: "公人董超", ids: ["dong chao", "公人"], gender: "male", tags: ["惡霸"],
@@ -5449,7 +5477,8 @@ export const NPCS: NpcDef[] = [
     greet: "孫新拱手：「客官裡面坐。小聲些，我渾家今天火氣大。」",
     chat: ["孫新望著登雲山的方向，若有所思。"],
     ask: { "孫立|哥哥": "孫新道：「我哥哥是本州兵馬提轄。要做大事，少不了他。」" },
-    skills: { spear: 130, parry: 120, dodge: 100, unarmed: 100 }, weapon: { name: "鋼鞭", kind: "spear", damage: 26 }, exp: 300_000,
+    skills: { spear: 130, parry: 120, dodge: 100, unarmed: 100, whip: 130, yuchibian: 140 }, weapon: { name: "鋼鞭", kind: "spear", damage: 26 }, exp: 300_000,
+    teaches: ["whip", "yuchibian"],
   },
   {
     id: "zouyuan", name: "鄒淵", ids: ["zou yuan", "出林龍"], gender: "male", tags: ["梁山", "俠客"],
@@ -5476,7 +5505,8 @@ export const NPCS: NpcDef[] = [
     greet: "樊瑞冷冷道：「闖進我陣裡的，還沒有一個走得出去。」",
     chat: ["樊瑞口中唸唸有詞，山頂上忽然颳起一陣狂風，飛沙走石。"],
     ask: { "法術|風": "樊瑞道：「我這風沙，看著可怕，其實只迷得住心慌的人。」" },
-    skills: { sword: 160, parry: 140, dodge: 140, force: 160, unarmed: 100 }, weapon: { name: "混世魔王寶劍", kind: "sword", damage: 32 }, exp: 600_000,
+    skills: { sword: 160, parry: 140, dodge: 140, force: 160, unarmed: 100, hunshijian: 190 }, weapon: { name: "混世魔王寶劍", kind: "sword", damage: 32 }, exp: 600_000,
+    teachAfter: { quest: "mds-xiangfanrui", skills: ["hunshijian"] },
   },
   {
     id: "xiangchong", name: "項充", ids: ["xiang chong", "八臂哪吒"], gender: "male", tags: ["梁山", "俠客"],
@@ -5485,7 +5515,8 @@ export const NPCS: NpcDef[] = [
     greet: "項充把團牌一橫：「上山的，報上名來！」",
     chat: ["項充手一揚，三把飛刀釘成一個品字。"],
     ask: { "飛刀|團牌": "項充道：「我使飛刀，李袞使標槍，兩面團牌一滾，千軍萬馬也近不得身。」" },
-    skills: { blade: 140, parry: 140, dodge: 120, unarmed: 100 }, exp: 350_000,
+    skills: { blade: 140, parry: 140, dodge: 120, unarmed: 100, archery: 150, feidaoshu: 160 }, exp: 350_000,
+    teaches: ["archery", "feidaoshu"],
   },
   {
     id: "ligun", name: "李袞", ids: ["li gun", "飛天大聖"], gender: "male", tags: ["梁山", "俠客"],
@@ -5494,7 +5525,8 @@ export const NPCS: NpcDef[] = [
     greet: "李袞道：「我們寨主在山頂作法，你最好別上去。」",
     chat: ["李袞擦著標槍，一根一根數過去。"],
     ask: { "樊瑞|寨主": "李袞道：「寨主揚言要吞併梁山。依我看……唉，我不說了。」" },
-    skills: { sword: 140, parry: 140, dodge: 120, unarmed: 100 }, weapon: { name: "寶劍", kind: "sword", damage: 26 }, exp: 350_000,
+    skills: { sword: 140, parry: 140, dodge: 120, unarmed: 100, archery: 150, biaoqiangshu: 160 }, weapon: { name: "寶劍", kind: "sword", damage: 26 }, exp: 350_000,
+    teaches: ["archery", "biaoqiangshu"],
   },
   {
     id: "xuning", name: "徐寧", ids: ["xu ning", "金槍手"], gender: "male", tags: ["俠客", "官府"],
@@ -5558,7 +5590,8 @@ export const NPCS: NpcDef[] = [
     greet: "楊雄抱拳：「兄弟請了。」",
     chat: ["楊雄道：「石秀兄弟心細，那件事若不是他，我還蒙在鼓裡。」"],
     ask: { "石秀|翠屏山|薊州": "楊雄沉默半晌：「翠屏山的事，不提了。我和石秀、時遷三個投梁山，路上時遷偷了隻雞，倒惹出祝家莊那場大禍。」" },
-    skills: { blade: 160, parry: 150, dodge: 120, unarmed: 140 }, weapon: { name: "鬼頭刀", kind: "blade", damage: 32 }, exp: 600_000,
+    skills: { blade: 160, parry: 150, dodge: 120, unarmed: 140, guitoudao: 170 }, weapon: { name: "鬼頭刀", kind: "blade", damage: 32 }, exp: 600_000,
+    teachAfter: { quest: "job-xunshan", skills: ["guitoudao"] },
   },
   {
     id: "suochao", name: "索超", ids: ["suo chao", "急先鋒"], gender: "male", tags: ["梁山", "俠客"],
@@ -5567,7 +5600,8 @@ export const NPCS: NpcDef[] = [
     greet: "索超大步走來：「來來來，先鬥三百回合！」",
     chat: ["索超等得不耐煩，把斧頭在地上頓得咚咚響。"],
     ask: { "楊志|大名府|急": "索超大笑：「當年在大名府教場和楊志鬥了五十多回合，不分勝負，看的人都呆了！打仗嘛，去晚了還有什麼意思！」" },
-    skills: { blade: 180, parry: 160, dodge: 120, unarmed: 130, force: 120 }, weapon: { name: "金蘸斧", kind: "blade", damage: 40 }, exp: 1_000_000,
+    skills: { blade: 180, parry: 160, dodge: 120, unarmed: 130, force: 120, jixianfeng: 190 }, weapon: { name: "金蘸斧", kind: "blade", damage: 40 }, exp: 1_000_000,
+    teaches: ["jixianfeng"],
   },
   {
     id: "dongping", name: "董平", ids: ["dong ping", "雙槍將"], gender: "male", tags: ["梁山", "俠客"],
@@ -5576,7 +5610,8 @@ export const NPCS: NpcDef[] = [
     greet: "董平微微一笑：「聽說閣下也懂音律？」",
     chat: ["董平兩桿槍使得神出鬼沒，左右同時點出兩朵槍花。"],
     ask: { "雙槍|東平府": "董平道：「旁人使一桿槍，總有一隻手閒著，豈不可惜？」" },
-    skills: { spear: 190, parry: 170, dodge: 150, unarmed: 120, force: 120 }, weapon: { name: "雙槍", kind: "spear", damage: 38 }, exp: 1_100_000,
+    skills: { spear: 190, parry: 170, dodge: 150, unarmed: 120, force: 120, shuangqiang: 210 }, weapon: { name: "雙槍", kind: "spear", damage: 38 }, exp: 1_100_000,
+    teaches: ["shuangqiang"],
   },
   {
     id: "zhuwu", name: "朱武", ids: ["zhu wu", "神機軍師"], gender: "male", tags: ["梁山", "俠客"],
@@ -5612,7 +5647,7 @@ export const NPCS: NpcDef[] = [
     greet: "陶宗旺擦擦汗：「這段牆，還要再砌高三尺。」",
     chat: ["陶宗旺拿鐵鍬敲敲石頭，聽了聽聲音，搖搖頭換了一塊。"],
     ask: { "砌牆|石工|鐵鍬": "陶宗旺道：「砌牆跟種地一樣，急不來。底下的石頭放得正，上頭才站得穩。想學，我教你。」" },
-    skills: { unarmed: 100, parry: 80, dodge: 60, craft: 180, masonry: 170 }, teaches: ["masonry"], exp: 200_000,
+    skills: { unarmed: 100, parry: 80, dodge: 60, craft: 180, masonry: 170, hammer: 120, tieqiaofa: 130 }, teaches: ["masonry", "hammer", "tieqiaofa"], exp: 200_000,
   },
   {
     id: "muhong", name: "穆弘", ids: ["mu hong", "沒遮攔"], gender: "male", tags: ["梁山", "俠客"],
@@ -5639,7 +5674,8 @@ export const NPCS: NpcDef[] = [
     greet: "濟公醉眼一斜：「你來啦？我等你半天了。帶酒沒有？」",
     chat: ["濟公搖著破扇子，東倒西歪地唱起山歌來。", "濟公從懷裡搓出一顆黑泥丸，聞了聞，自己也皺起眉頭。"],
     ask: { "酒肉|和尚|瘋": "濟公嘻嘻笑道：「他們說和尚不該吃酒肉。我說啊，嘴裡吃素、心裡吃人的，那才不該！」", "~大殿|木頭|化緣|監寺": "濟公打了個酒嗝：「木頭嘛，有，有！多得很！就是我這肚子裡缺點東西，叫不動它們。」" },
-    skills: { force: 300, unarmed: 250, dodge: 280, parry: 250 }, exp: 5_000_000,
+    skills: { force: 300, unarmed: 250, dodge: 280, parry: 250, fengsengzhang: 280 }, exp: 5_000_000,
+    teachAfter: { quest: "la-jiuqian", skills: ["fengsengzhang"] },
   },
   {
     id: "jianseng", name: "監寺廣亮", ids: ["guang liang", "監寺"], gender: "male", tags: ["鎮民"],
@@ -5903,7 +5939,8 @@ export const NPCS: NpcDef[] = [
     greet: "丁月華抿嘴一笑：「聽說你也使劍？」",
     chat: ["丁月華摸了摸耳邊，少了一隻耳環，臉忽然紅了。"],
     ask: { "湛盧|劍": "丁月華道：「這口湛盧，是先父留下的。大哥說，誰的劍法叫我服氣，就讓他拿去使一使。」" },
-    skills: { sword: 130, parry: 120, dodge: 140, force: 90 }, weapon: { name: "湛盧劍", kind: "sword", damage: 40 }, exp: 400_000,
+    skills: { sword: 130, parry: 120, dodge: 140, force: 90, yuehuajian: 170 }, weapon: { name: "湛盧劍", kind: "sword", damage: 40 }, exp: 400_000,
+    teachAfter: { quest: "duty-ding", skills: ["yuehuajian"] },
   },
   // ---------- people of the places added in world generations 47-50 (owner 2026-12-21: 「加」 people and stories; batch people7) ----------
   {
@@ -5949,7 +5986,8 @@ export const NPCS: NpcDef[] = [
     greet: "聞仲抬頭問道：「此嶺何名？」",
     chat: ["聞仲望著朝歌的方向，喃喃道：「先王託孤於臣……臣，有負先王。」"],
     ask: { "朝歌|先王": "聞仲道：「我曾上十策，請拆鹿臺，廢炮烙，貶妲己。大王聽了七條。只有七條。」", "~回朝歌|託夢|遺言": "聞仲道：「我是回不去了。總要有個人，去跟大王說幾句實話。」" },
-    skills: { spear: 210, parry: 200, dodge: 150, force: 200 }, weapon: { name: "雌雄雙鞭", kind: "spear", damage: 46 }, exp: 2_000_000, respawn: 1800,
+    skills: { spear: 210, parry: 200, dodge: 150, force: 200, whip: 270, cixiongbian: 280 }, weapon: { name: "雌雄雙鞭", kind: "spear", damage: 46 }, exp: 2_000_000, respawn: 1800,
+    teachAfter: { quest: "fs-guilai", skills: ["whip", "cixiongbian"] },
   },
   {
     id: "yuanhong", name: "袁洪", ids: ["yuan hong", "白猿"], gender: "male", tags: ["妖怪"],
@@ -6104,7 +6142,8 @@ export const NPCS: NpcDef[] = [
     greet: "鄧飛瞪著一雙紅眼：「沒睡好，別怕。」",
     chat: ["鄧飛揉著眼睛：「安神醫說，少熬夜，多吃豬肝。」"],
     ask: { "眼睛|飲馬川|裴宣": "鄧飛道：「我和孟康在飲馬川攔住一隊公人，救下的就是裴孔目。我說他年紀大，坐第一把。他坐下頭一件事，就是問我：你們的帳呢？」" },
-    skills: { unarmed: 130, parry: 120, dodge: 100 }, exp: 300000, respawn: 900,
+    skills: { unarmed: 130, parry: 120, dodge: 100, whip: 120, tieliangong: 130 }, exp: 300000, respawn: 900,
+    teaches: ["whip", "tieliangong"],
   },
   {
     id: "yanshun", name: "燕順", ids: ["yan shun", "錦毛虎"], gender: "male", tags: ["梁山", "俠客"],
@@ -6149,7 +6188,8 @@ export const NPCS: NpcDef[] = [
     greet: "呂方把畫戟一橫：「紅的這邊站！」",
     chat: ["呂方道：「今天又是平手。」"],
     ask: { "~畫戟|郭盛|平手": "呂方道：「我跟穿白的那個比了十幾天。今天更糟，兩枝戟上的金錢豹尾絞在一起，扯也扯不開，兩匹馬就這麼轉圈子，轉得我想吐！」", "呂布|對影山": "呂方道：「我愛呂溫侯的武藝。人家說他認了三個爹，我說，我只學戟。」" },
-    skills: { spear: 125, parry: 115, dodge: 95, unarmed: 105 }, weapon: { name: "方天畫戟", kind: "spear", damage: 26 }, exp: 280000, respawn: 900,
+    skills: { spear: 125, parry: 115, dodge: 95, unarmed: 105, wenhouji: 140 }, weapon: { name: "方天畫戟", kind: "spear", damage: 26 }, exp: 280000, respawn: 900,
+    teachAfter: { quest: "sh-duiying", skills: ["wenhouji"] },
   },
   {
     id: "guosheng", name: "郭盛", ids: ["guo sheng", "賽仁貴"], gender: "male", tags: ["梁山", "俠客"],
@@ -6266,7 +6306,8 @@ export const NPCS: NpcDef[] = [
     greet: "龔旺道：「摸一下，三文錢。」",
     chat: ["龔旺伸了個懶腰，身上的老虎也跟著伸了個懶腰。"],
     ask: { "刺青|張清|飛槍": "龔旺道：「飛槍丟出去就沒有了，所以我每回都要想清楚。張將軍的石子，一袋子有幾十顆，他就不用想。」" },
-    skills: { spear: 110, parry: 100, dodge: 80, unarmed: 90 }, weapon: { name: "飛槍", kind: "spear", damage: 22 }, exp: 180000, respawn: 900,
+    skills: { spear: 110, parry: 100, dodge: 80, unarmed: 90, archery: 110, feiqiangshu: 120 }, weapon: { name: "飛槍", kind: "spear", damage: 22 }, exp: 180000, respawn: 900,
+    teaches: ["archery", "feiqiangshu"],
   },
   {
     id: "dingdesun", name: "丁得孫", ids: ["ding desun", "中箭虎"], gender: "male", tags: ["梁山", "俠客"],
@@ -6275,7 +6316,8 @@ export const NPCS: NpcDef[] = [
     greet: "丁得孫咧嘴一笑，疤也跟著笑。",
     chat: ["丁得孫繞開一叢長草：「我不怕箭，怕蛇。」"],
     ask: { "疤|飛叉": "丁得孫道：「頭一箭，是仗著年輕；第二箭，是替別人擋的；第三箭，是忘了低頭。每道疤我都記得是誰射的，就是記不得為了什麼打。」" },
-    skills: { spear: 110, parry: 100, dodge: 80, unarmed: 90 }, weapon: { name: "飛叉", kind: "spear", damage: 22 }, exp: 180000, respawn: 900,
+    skills: { spear: 110, parry: 100, dodge: 80, unarmed: 90, archery: 110, feichashu: 120 }, weapon: { name: "飛叉", kind: "spear", damage: 22 }, exp: 180000, respawn: 900,
+    teaches: ["archery", "feichashu"],
   },
   {
     id: "muchun", name: "穆春", ids: ["mu chun", "小遮攔"], gender: "male", tags: ["梁山", "俠客"],
@@ -6329,7 +6371,8 @@ export const NPCS: NpcDef[] = [
     greet: "李忠道：「喝酒？……你請？」",
     chat: ["李忠把一塊碎銀子翻來覆去看了三遍，又放回懷裡。"],
     ask: { "魯智深|史進|小氣": "李忠紅著臉：「魯提轄叫大家湊錢救金老，史大郎拿出十兩，我摸了半天，摸出二兩。他把那二兩丟還給我……我到現在還記得那個響聲。」" },
-    skills: { spear: 105, parry: 95, dodge: 75, unarmed: 85 }, weapon: { name: "桿棒", kind: "spear", damage: 18 }, exp: 160000, respawn: 900,
+    skills: { spear: 105, parry: 95, dodge: 75, unarmed: 85, staff: 80, huabang: 90 }, weapon: { name: "桿棒", kind: "spear", damage: 18 }, exp: 160000, respawn: 900,
+    teaches: ["staff", "huabang"],
   },
   {
     id: "zhoutong", name: "周通", ids: ["zhou tong", "小霸王"], gender: "male", tags: ["梁山", "俠客"],
@@ -6374,7 +6417,8 @@ export const NPCS: NpcDef[] = [
     greet: "蔡慶扶了扶鬢邊的花：「今天是茉莉。」",
     chat: ["蔡慶在牢房窗口放了一個小花盆。"],
     ask: { "花|哥哥": "蔡慶道：「牢裡什麼顏色都沒有。我戴朵花進去，他們就知道外面是幾月了。」" },
-    skills: { blade: 100, parry: 90, dodge: 70, unarmed: 80 }, weapon: { name: "水火棍", kind: "blade", damage: 18 }, exp: 150000, respawn: 900,
+    skills: { blade: 100, parry: 90, dodge: 70, unarmed: 80, staff: 90, shuihuogun: 100 }, weapon: { name: "水火棍", kind: "blade", damage: 18 }, exp: 150000, respawn: 900,
+    teaches: ["staff", "shuihuogun"],
   },
   {
     id: "lili", name: "李立", ids: ["li li", "催命判官"], gender: "male", tags: ["梁山", "俠客"],
@@ -6691,6 +6735,8 @@ export const NPCS: NpcDef[] = [
     chat: ["有個年輕人在店裡吹噓武藝，劉東山默默替他把酒斟滿。"],
     ask: { "連珠箭|少年|十八兄": "劉東山把酒放下：「那年我在順城門賣了騾馬，跟人誇口，二十年沒有失過手。路上遇見個黃衫少年，問我的弓多重，拿過去一拉，像拉一條帶子。他把箭貼著我兩耳射過去，說：東山，留下腰間騾馬錢。」",  },
     
+    skills: { archery: 160, lianzhujian: 170 },
+    teachAfter: { quest: "stx-kuakou", skills: ["archery", "lianzhujian"] },
   },
   {
     id: "xiexiaoe", name: "謝小娥", ids: ["xie xiaoe", "謝保", "小娥"], gender: "female", tags: ["俠客"],
@@ -6700,6 +6746,8 @@ export const NPCS: NpcDef[] = [
     chat: ["謝小娥在地上用樹枝寫了十二個字，看了看，又用腳抹掉。"],
     ask: { "夢|車中猴|禾中走": "謝小娥道：「我夢見爹說：殺我的人，『車中猴，門東草』。又夢見丈夫說：殺我的人，『禾中走，一日夫』。我問了好幾年，沒有一個聰明人解得出來。」",  },
     
+    skills: { sword: 140, jiangxinjian: 150 },
+    teachAfter: { quest: "dsp-fuchou", skills: ["jiangxinjian"] },
   },
   {
     id: "shenlan", name: "申蘭", ids: ["shen lan", "江盜"], gender: "male", tags: ["賊"],
@@ -6718,6 +6766,8 @@ export const NPCS: NpcDef[] = [
     chat: ["懶龍道：「窮人不偷，好人不偷，答應了人的事，不反悔。這三條，比官府的王法好記。」"],
     ask: { "~無錫知縣|贓銀|畫梅": "懶龍道：「有位知縣，刮得地皮都薄了。我進去拿了他一匣金子，畫了梅花。他要捕頭拿我，我就再進去一次，剪了他小夫人一把頭髮，放在他的印箱裡。他就不敢追了。」", "一枝梅|規矩": "懶龍道：「畫一枝梅，是免得連累別人。衙門抓不著我，總要抓個人交差。看見梅花，就知道不用打別人了。」" },
     
+    skills: { bihugong: 170 },
+    teachAfter: { quest: "sz-yizhimei", skills: ["bihugong"] },
   },
   {
     id: "dingmu", name: "丁老夫人", ids: ["ding mu", "老夫人"], gender: "female", tags: ["俠客"],
@@ -6754,6 +6804,8 @@ export const NPCS: NpcDef[] = [
     chat: ["鳳仙頭也不抬，一粒石子飛出窗外，三十步外掉下一顆核桃。"],
     ask: { "彈弓|秋葵": "鳳仙道：「妹妹力氣大，我準頭好。爹說我們兩個加起來，剛好是一個會打架的人。」她抿嘴一笑，「他自己，是兩個。」" },
     
+    skills: { archery: 140, shajiadangong: 150 },
+    teachAfter: { quest: "shalong-paoxiao", skills: ["archery", "shajiadangong"] },
   },
   {
     id: "qiukui", name: "秋葵", ids: ["qiu kui", "沙秋葵"], gender: "female", tags: ["俠客"],
@@ -6763,6 +6815,8 @@ export const NPCS: NpcDef[] = [
     chat: ["秋葵把石鎖往天上一拋，又接住，問：「你說，姑娘家力氣大，是不是不好看？」"],
     ask: { "力氣|姊姊": "秋葵道：「媒人看見我就走。艾虎那小子不走，他說，跟我摔跤摔輸了，回去想了三天，還是想再來。」她臉忽然紅了，紅得更黑了。" },
     
+    skills: { hammer: 130, shisuogong: 140 },
+    teachAfter: { quest: "duty-sha", skills: ["hammer", "shisuogong"] },
   },
   {
     id: "yudingzhenren", name: "玉鼎真人", ids: ["yuding", "玉鼎"], gender: "male", tags: ["俠客"],
@@ -6772,6 +6826,8 @@ export const NPCS: NpcDef[] = [
     chat: ["玉鼎真人道：「教徒弟，教會了就算數。他變得比我好，我比誰都高興。」"],
     ask: { "楊戩|八九玄功": "玉鼎真人道：「七十二般變化不難，難的是變回來。他每次回來，我都先問他：你叫什麼名字？他答得出來，我才放心。」" },
     
+    skills: { zongdijinguang: 290, force: 310, bajiuxuangong: 320 },
+    teachAfter: { quest: "duty-chan", skills: ["zongdijinguang", "bajiuxuangong"] },
   },
   {
     id: "huanglongzhenren", name: "黃龍真人", ids: ["huanglong", "黃龍"], gender: "male", tags: ["俠客"],
@@ -6799,6 +6855,8 @@ export const NPCS: NpcDef[] = [
     chat: ["無當聖母把小包袱解開，數了一數，又包好。"],
     ask: { "名冊|漏了|誰": "無當聖母把包袱解開，裡面是一卷很長的名冊：「萬仙陣前，點了三遍名，三遍都少一個。別人都說齊了。我知道沒有齊。」", "包袱|萬仙陣": "無當聖母道：「裡面是大家的名字。總要有一個人記得，把它帶出去。」" },
     
+    skills: { zhituibu: 280 },
+    teachAfter: { quest: "fs-mingzi", skills: ["zhituibu"] },
   },
   {
     id: "guilingshengmu", name: "龜靈聖母", ids: ["guiling", "龜靈"], gender: "female", tags: ["俠客"],
@@ -6808,6 +6866,8 @@ export const NPCS: NpcDef[] = [
     chat: ["龜靈聖母道：「不……急。」"],
     ask: { "認字|小弟子": "龜靈聖母慢慢道：「今天，教到『人』字。小蝦問我，是什麼意思。我說，兩條腿，互相靠著，才站得住。」" },
     
+    skills: { force: 290, guixifa: 300 },
+    teachAfter: { quest: "duty-jie", skills: ["guixifa"] },
   },
   {
     id: "wanglingguan", name: "王靈官", ids: ["ling guan", "靈官"], gender: "male", tags: ["俠客"],
@@ -6817,6 +6877,8 @@ export const NPCS: NpcDef[] = [
     chat: ["王靈官道：「我跟了薩真人十二年，想抓他一個錯處，抓不到，就拜他做師父了。」"],
     ask: { "十二年|過失|滴水": "王靈官道：「我跟在薩真人後面十二年，拿著鞭子，等他犯錯。他走路，我看著；他吃飯，我看著；夜裡沒有人的時候，我更要看著。第十二年，他在河邊洗手，回頭說：你也洗一洗吧，跟了這麼久。」", "薩真人|三隻眼": "王靈官道：「兩隻眼看別人，一隻眼看自己。原先是反過來的，看錯了很多年。」" },
     
+    skills: { whip: 250, jinbianfa: 260 },
+    teachAfter: { quest: "wd-disanyan", skills: ["whip", "jinbianfa"] },
   },
   {
     id: "saodi-daoren", name: "掃地道人", ids: ["saodi", "道人"], gender: "male", tags: ["俠客"],
@@ -6826,6 +6888,8 @@ export const NPCS: NpcDef[] = [
     chat: ["道人看著喜鵲和蛇打架，看了一下午，掃帚的走法就變了。"],
     ask: { "掃帚|慢": "道人道：「快有快的本事，慢有慢的本事。你急著推我，我就讓一讓。你自己會跌倒的，不關我的事。」" },
     
+    skills: { heshe: 240, force: 230, wudangtuna: 240 },
+    teachAfter: { quest: "duty-wudang", skills: ["heshe", "wudangtuna"] },
   },
   // ---------- batch other.py ----------
   {

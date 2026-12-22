@@ -455,6 +455,15 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - 朱厭 (12000, north) and 蜚 (18000, west) fill the thin stretch between 二流 and 一流.
 - Attack arts of one level are within 44–61 % of one another; every one has a teacher. 燕青撲 now has its 絕招, 智撲擎天柱.
 
+## 武功 past a hundred (owner 2026-12-22: 「武功現在有多少？」, 「yes 但好像太少」)
+- 127 武功 now (59 before), with 27 技藝 beside them. Four new weapon kinds, each a basic skill 王教頭 starts one on: 棍 `staff`, 鞭 `whip`, 錘 `hammer`
+  (`SkillDef.blunt`: a hit is told as a blow, not a cut) and 射藝 `archery` (stones, knives, slingshots, bows). 張鐵匠 sells the plain weapons, 湯隆 the good ones.
+- 64 arts, each with the one who uses it in its book: 棍 盤龍棍法 盧俊義, 瘋魔杖法 魯智深, 禁軍棒法 史進, 水火棍法 蔡慶, 花棒 李忠, 伏魔禪杖 法海, 鐵拐杖法 鐵拐李,
+  通背棍 通背猿猴; 鞭 呼延灼, 孫新, 牧羊女 (雨工), 鄧飛, 王靈官, 聞仲; 錘 湯隆, 秦明, 徐慶, 陶宗旺, 秋葵; 射藝 張清, 丁得孫, 龔旺, 項充, 李袞, 鳳仙, 展昭 袖箭, 白玉堂,
+  劉東山, 花榮, 哪吒; and more 刀, 劍, 槍, 拳腳, 輕功, 內功. Every master now has an 內功 of his own to teach.
+- Learnt three ways: `teaches` (anyone), `teachAfter` (after his errand), or as his disciple. An art in `skills` does not make an NPC stronger: only `enabled` does.
+- Balance (each against three common arts, 20000 and 150000 經驗): all within 41–61 %.
+
 ## Open (checked 2026-12-22; none of it blocks anything)
 - More opposed pairs where a story has two sides. 《運天月影》 only when the owner says so.
 - Not tried on a real phone by Claude: the buttons and menus of 2026-12-22, 親手試一試.

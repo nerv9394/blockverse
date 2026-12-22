@@ -2483,7 +2483,7 @@ function npcChips(n: NpcDef, group?: string): void {
   menuTitle = n.name; // a person's menu says whose it is, however it was opened (the room card's names are not chips)
   // by what you come for, the everyday first and blows last, apart, so none is hit by mistake (owner 2026-12-22); a long part
   // folds into one button
-  const part = (id: string): Chip[] => groups[id].list.length <= 9 ? groups[id].list : [{ label: tr("{0}（{1} 樣）…", groups[id].label.replace("…", ""), groups[id].list.length), onTap: () => npcChips(n, id) }];
+  const part = (id: string): Chip[] => groups[id].list.length <= (id === "teach" ? 14 : 9) ? groups[id].list : [{ label: tr("{0}（{1} 樣）…", groups[id].label.replace("…", ""), groups[id].list.length), onTap: () => npcChips(n, id) }];
   setChips([
     ...sec(tr("找他辦事"), [
     ...quests,

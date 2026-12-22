@@ -30,6 +30,14 @@ export const ITEMS: ItemDef[] = [
   { id: "jiudai",  name: "酒袋",   places: null, price: 40,  liquid: 5 },
   // weapons and armour
   { id: "tiejian", name: "鐵劍",   places: null, price: 300, weapon: { kind: "sword", damage: 10 } },
+  { id: "qimeigun", name: "齊眉棍", places: null, price: 260, weapon: { kind: "staff", damage: 12 } },
+  { id: "gangbian", name: "鋼鞭", places: null, price: 320, weapon: { kind: "whip", damage: 13 } },
+  { id: "tiechui", name: "鐵錘", places: null, price: 330, weapon: { kind: "hammer", damage: 13 } },
+  { id: "feishinang", name: "飛石囊", places: null, price: 280, weapon: { kind: "archery", damage: 11 } },
+  { id: "huntiegun", name: "渾鐵棍", places: null, price: 1500, weapon: { kind: "staff", damage: 28 } },
+  { id: "shuimobian-w", name: "水磨鋼鞭", places: null, price: 1500, weapon: { kind: "whip", damage: 29 } },
+  { id: "tongguachui", name: "銅瓜錘", places: null, price: 1500, weapon: { kind: "hammer", damage: 30 } },
+  { id: "quehuagong", name: "鵲畫弓", places: null, price: 1500, weapon: { kind: "archery", damage: 27 } },
   { id: "gangdao", name: "鋼刀",   places: null, price: 300, weapon: { kind: "blade", damage: 11 } },
   { id: "buyi",    name: "布衣",   places: null, price: 60,  armor: 1 },
   // bags, doors and keys

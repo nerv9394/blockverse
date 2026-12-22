@@ -183,3 +183,10 @@ model must pick one of them (`responseConstraint` enum; small models choose far 
 pick runs as if typed, shown as "AI 理解為"; otherwise the normal guesses appear. Social gestures (`C.socials`:
 笑, 拱手, 拍膊頭… with a target, `social` action) and nicknames (`bareName`: 昭哥, 展爺 → 展昭; unique shared
 characters) are understood without any AI. No keys, no servers; the game never depends on it.
+
+## Newcomer playtest (2026-12-22: a script that only presses the red button, at phone size, in both languages, from 建立角色 to the storyteller)
+- What is said on taking or reporting an errand (`quest`, `report`) is a tale: it stays until tapped. It used to go with the menu, unseen.
+- 交差 is red only when the errand is done; until then it reads 交差・還沒辦成, and the lesson that is wanted (王教頭) is the red one.
+- Someone an errand asks you to fight has a red 殺; the newcomer's 帶路 also leads to the nearest tree to dig, then offers 挖東・樹.
+- 南門 has three dogs, not one (`NpcDef.countsAs`: one of a pack counts for the errand). The newcomer's part takes about two minutes.
+- The newcomer's lines name buttons, not typed commands. An errand to a named place gives its 座標 in 任務.

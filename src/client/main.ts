@@ -943,7 +943,9 @@ function questOne(id: string): void {
   const q = C.quests.get(id);
   if (!x || !q) { questChips(); return; }
   const giver = C.npcs.get(q.giver);
-  popNote = tr("{0}：{1}", q.name, game.goalOf(q, x.progress, p.martial!)) + (game.questReady(p, x) && giver ? tr("\n做完了，回去找{0}交差。", giver.name) : "");
+  // a place it names openly has its 座標 too (a 迷題 keeps its secret)
+  const to = "visit" in q.goal && !x.progress ? game.world.places.findRoom(q.goal.visit.room) : undefined;
+  popNote = tr("{0}：{1}", q.name, game.goalOf(q, x.progress, p.martial!)) + (to ? tr("\n在 {0}", coordText(to.x, to.y)) : "") + (game.questReady(p, x) && giver ? tr("\n做完了，回去找{0}交差。", giver.name) : "");
   setChips([
     { label: tr("放棄"), cls: "fight", onTap: () => { run(`giveup ${q.name}`); questChips(); } },
     { label: tr("返回"), cls: "back", onTap: questChips },

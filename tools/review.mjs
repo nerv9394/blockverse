@@ -37,7 +37,7 @@ if (on("text")) {
     const plain = s.replace(/「[^」]*」/g, ""); if (kind !== "reactions" && canto.test(plain) && !s.startsWith("~") && !/\|/.test(s)) bad.push(`Cantonese in narration, ${kind} ${r.id}: ${plain.slice(0, 40)}`);
     if ((s.match(/「/g)?.length ?? 0) !== (s.match(/」/g)?.length ?? 0)) bad.push(`quotes do not match, ${kind} ${r.id}: ${s.slice(0, 30)}`);
     if (/，，|。。|「」|\s。|[a-z]{4,}/.test(s) && !/（/.test(s)) bad.push(`odd marks, ${kind} ${r.id}: ${s.slice(0, 50)}`);
-    if (/[\u3400-\u9fff]/.test(s)) { const e = LOCALE_EN.dict[s]; if (!e) none.push(`${kind} ${r.id}: ${s.slice(0, 24)}`); else if (/[\u3400-\u9fff]/.test(e) && kind !== "quests") bad.push(`Chinese left in English, ${kind} ${r.id}: ${e.slice(0, 60)}`); }
+    if (/[\u3400-\u9fff]/.test(s)) { const e = LOCALE_EN.dict[s] ?? LOCALE_EN.dict["~" + s]; if (!e) none.push(`${kind} ${r.id}: ${s.slice(0, 24)}`); else if (/[\u3400-\u9fff]/.test(e) && kind !== "quests") bad.push(`Chinese left in English, ${kind} ${r.id}: ${e.slice(0, 60)}`); }
     return s;
   });
   console.log(`text: ${n} looked at; no English: ${none.length}`); for (const x of [...new Set(none)].slice(0, 12)) console.log("   ", x); for (const x of new Set(bad)) console.log("  !!", x);

@@ -441,6 +441,13 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - 林沖 草料場外的信 (東京小巷), 魯智深 聽潮 (錢塘江), 燕青 六六雁行 (樊樓; 36 + 72), 李逵 一口水 (沂嶺), 阮小七 御酒, 武松 遲出早歸, 張飛 二十騎 (長坂坡樹林),
   寧采臣 窗上的劍囊, 白娘子 盜仙草 (崑崙), 王冕 兩幅荷花, 莘瑤琴 油店裡的老夫妻, 嬰寧 不笑的時候 (after 拈花一笑). Those from a 話本 book are linked to its chapter.
 
+## 梁山's clerks and the immortals (2026-12-22, fourteen errands, no new places)
+- 梁山: 金大堅 錯刻的圖章 (潯陽樓), 裴宣 改一個字, 花榮 第三隻雁, 扈三娘 清明的客人 (扈成). 陷空島: 盧夫人 補好的白衣.
+- 天宮: 太白金星 有官無祿 (花果山), 蟠桃園土地 數桃子, 看爐童子 四十九天 (巽), 瑤池仙女 多寫的一張請帖. 老黿's question is taken to 靈山.
+- 崑崙 / 金鰲 / 武當: 黃龍真人 打頭陣的膏藥, 金靈聖母 做不成，就回來 (絕龍嶺), 無當聖母 漏了的名字 (龜靈聖母), 王靈官 第三隻眼 (滴水巖).
+- English everyday words ("Do" for 動手, "It" for 結果) no longer answer a riddle (`EVERYDAY` in i18n.ts); test/answers.test.mjs says two ordinary lines to every
+  riddle and expects silence. Mind it when choosing `words`: 好 was heard in 你好.
+
 ## Open (checked 2026-12-22; none of it blocks anything)
 - More opposed pairs where a story has two sides. 《運天月影》 only when the owner says so.
 - Not tried on a real phone by Claude: the buttons and menus of 2026-12-22, 親手試一試.

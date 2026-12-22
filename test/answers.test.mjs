@@ -12,9 +12,20 @@ test("every riddle's answer can be given in English, in any case, in a Chinese c
     const bad = [];
     for (const q of C.quests.list()) for (const w of q.goal.secret?.words ?? []) {
       const e = LOCALE_EN.dict[w];
+      if (/^(it|do)$/i.test(e ?? "") && q.goal.secret.words.some((x) => (LOCALE_EN.dict[x] ?? "").length > 2)) continue; // too short to count; another word answers
       if (!e || !said(`I say: ${e.split("+").join(", ").toUpperCase()}!`, w)) bad.push(`${q.id} ${w}`);
       if (!said(`我說${w.split("+").join("，")}。`, w)) bad.push(`${q.id} ${w} (zh)`);
     }
+    assert.deepEqual(bad, []);
+  } finally { en.dict = was; }
+});
+
+test("no answer comes true by itself: an ordinary sentence solves no riddle", () => {
+  const en = C.locales.get("en"), was = en.dict; en.dict = LOCALE_EN.dict;
+  try {
+    const plain = ["Hello, how do you do? Is it a nice day in this town? I think so, and the inn is on the way to the old gate.", "你好，今天天氣不錯，這裡的風景真好。"];
+    const bad = [];
+    for (const q of C.quests.list()) for (const w of q.goal.secret?.words ?? []) for (const l of plain) if (said(l, w)) bad.push(`${q.id} ${w}`);
     assert.deepEqual(bad, []);
   } finally { en.dict = was; }
 });

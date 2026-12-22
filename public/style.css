@@ -80,6 +80,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .minimap { position: relative; }
 .minimap .legend { position: absolute; left: 0; right: 0; bottom: 0; font-size: 11px; line-height: 16px; color: #f4e7c5; background: #000b;
   padding: 1px 4px; border-radius: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.minimap .mapcoord { position: absolute; left: 0; top: 0; font-size: 11px; line-height: 16px; color: #f4e7c5; background: #000b;
+  padding: 0 5px; border-radius: 3px; pointer-events: none; white-space: nowrap; }
 .minimap .legend b { display: inline-block; width: 14px; height: 14px; line-height: 14px; text-align: center; border-radius: 50%; color: #1a1a1a; font-size: 11px; }
 .stick {
   flex: none; width: 112px; height: 112px; border-radius: 50%; position: relative; margin: 0 auto;

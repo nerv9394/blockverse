@@ -4335,4 +4335,1049 @@ export const NPCS: NpcDef[] = [
     ask: { "街亭|水源": "馬謖笑道：「置之死地而後生！魏兵若斷我水道，我軍必死戰。」可是山下的水源，早已被魏兵佔了。" },
     skills: { spear: 60, dodge: 50, parry: 50 }, exp: 60_000,
   },
+  // ---------- people of the places added in world generations 47-50 (owner 2026-12-21: 「加」 people and stories; batch people3) ----------
+  {
+    id: "fumo-daotong", name: "伏魔殿道童", ids: ["fumo daotong", "伏魔殿道童"], gender: "male", tags: ["鎮民"],
+    desc: "一個守著伏魔殿的小道童，臉色發白。",
+    home: { room: "lh_fumo" },
+    greet: "道童慌道：「這殿門封了幾百年，可千萬別再開了！」",
+    chat: ["道童指著石碣：「太尉偏要掘開，一道黑氣衝上天去，散作百十道金光，不知落到哪裡去了。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "chaizhuang-zhuangke", name: "柴家莊莊客", ids: ["chaizhuang zhuangke", "柴家莊莊客"], gender: "male", tags: ["鎮民"],
+    desc: "一個柴大官人莊上的莊客，扛著棍棒。",
+    home: { room: "cz_field" },
+    greet: "莊客道：「大官人好客，四方好漢都往這裡投奔。」",
+    chat: ["莊客笑道：「那洪教頭自大，被林教頭一棒掃在小腿上，撲地倒了，滿堂都笑。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "daming-junhan", name: "大名府軍漢", ids: ["daming junhan", "大名府軍漢"], gender: "male", tags: ["鎮民"],
+    desc: "一個在校場邊看熱鬧的軍漢。",
+    home: { room: "dm_jiaochang" },
+    greet: "軍漢道：「梁中書今日要看比武。」",
+    chat: ["軍漢咂嘴：「楊志和索超鬥了五十合不分勝負，梁中書兩個都升了提轄。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "wulong-linju", name: "烏龍院鄰居", ids: ["wulong linju", "烏龍院鄰居"], gender: "female", tags: ["鎮民"],
+    desc: "一個住在烏龍院隔壁的婦人，探頭探腦。",
+    home: { room: "ycx_wulong" },
+    greet: "婦人低聲：「宋押司那外宅，夜裡吵得好兇。」",
+    chat: ["婦人道：「閻婆惜拿了押司的招文袋，硬要那封梁山書信，押司一時性起，就……唉。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "shizilou-jiubao", name: "獅子樓酒保", ids: ["shizilou jiubao", "獅子樓酒保"], gender: "male", tags: ["鎮民"],
+    desc: "獅子樓的酒保，說起那天還在發抖。",
+    home: { room: "yg_shizi" },
+    greet: "酒保道：「客官樓上請……那窗口別靠太近。」",
+    chat: ["酒保打個寒顫：「武都頭提著嫂子的頭上樓，一腳把西門慶踢下窗去，就在這街心了結了他。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "yuanyang-binu", name: "鴛鴦樓婢女", ids: ["yuanyang binu", "鴛鴦樓婢女"], gender: "female", tags: ["鎮民"],
+    desc: "一個在鴛鴦樓打掃的婢女，不敢上樓。",
+    home: { room: "mz_yuanyang" },
+    greet: "婢女縮著肩：「樓上……樓上還沒洗乾淨。」",
+    chat: ["婢女低聲：「張都監害武二郎，那天夜裡他殺上樓來，蘸血在白粉壁上寫了『殺人者，打虎武松也』。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "jiangzhou-kanke", name: "法場看客", ids: ["jiangzhou kanke", "法場看客"], gender: "male", tags: ["鎮民"],
+    desc: "一個擠在法場邊看熱鬧的閒人。",
+    home: { room: "jzh_fachang" },
+    greet: "閒人道：「午時三刻要開刀，快來看！」",
+    chat: ["閒人比手畫腳：「那天刀還沒落，一條黑大漢掄兩把板斧從茶樓上跳下來，梁山的人四面殺來，把宋江、戴宗都劫走了！」"],
+    ask: {  },
+    
+  },
+  {
+    id: "yiling-lieren", name: "沂嶺獵戶", ids: ["yiling lieren", "沂嶺獵戶"], gender: "male", tags: ["鎮民"],
+    desc: "一個沂嶺山下的獵戶，背著弓。",
+    home: { room: "yil_den" },
+    greet: "獵戶道：「這嶺上虎多，天黑莫上去。」",
+    chat: ["獵戶嘆道：「李逵背老娘回家，到嶺上取水的工夫，老娘就給虎吃了。他一口氣殺了四隻虎，哭得像個孩子。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "zhujia-dianjia", name: "祝家店店家", ids: ["zhujia dianjia", "祝家店店家"], gender: "male", tags: ["鎮民"],
+    desc: "獨龍岡下祝家店的店家，一臉晦氣。",
+    home: { room: "zj_road" },
+    greet: "店家道：「客官，報曉的雞沒了，今早沒雞吃。」",
+    chat: ["店家罵道：「三個客人偷了我的報曉雞煮來吃，裡頭一個叫時遷的，還說要燒我的店！」"],
+    ask: {  },
+    
+  },
+  {
+    id: "gaotang-yuzu", name: "高唐州獄卒", ids: ["gaotang yuzu", "高唐州獄卒"], gender: "male", tags: ["鎮民"],
+    desc: "高唐州大牢的獄卒，腰上掛著鑰匙。",
+    home: { room: "gt_chai" },
+    greet: "獄卒道：「這牢裡關的是柴大官人，閒人別近。」",
+    chat: ["獄卒低聲：「知府的小舅子殷天錫要強佔柴家花園，打死了柴皇城，倒把柴大官人關進來。冤哪。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "erxian-daotong", name: "紫虛觀道童", ids: ["erxian daotong", "紫虛觀道童"], gender: "male", tags: ["鎮民"],
+    desc: "二仙山紫虛觀的小道童，正在掃落葉。",
+    home: { room: "ex_gate" },
+    greet: "道童道：「真人在觀裡打坐，不見俗客。」",
+    chat: ["道童吐吐舌頭：「那黑大漢李逵半夜拿斧頭劈了真人，誰知劈的是個葫蘆，第二天真人好好的，倒罰他吃了好些苦頭。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "liangshan-shuibing", name: "梁山水兵", ids: ["liangshan shuibing", "梁山水兵"], gender: "male", tags: ["鎮民"],
+    desc: "一個梁山泊的水兵，正在修船。",
+    home: { room: "ls_shore" },
+    greet: "水兵道：「上山要先過水，好漢自便。」",
+    chat: ["水兵說：「呼延灼的連環馬鐵甲連成一排，衝得我們大敗。後來請來徐寧教鉤鐮槍，專鉤馬腳，才破了它。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "qingzhou-lieren", name: "青州獵戶", ids: ["qingzhou lieren", "青州獵戶"], gender: "male", tags: ["鎮民"],
+    desc: "一個寶珠寺山下的獵戶。",
+    home: { room: "qz_baozhu" },
+    greet: "獵戶道：「這山上住著一夥好漢。」",
+    chat: ["獵戶道：「二龍山、桃花山、白虎山三山人馬合起來打青州，後來都上了梁山。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "fahua-heshang", name: "法華寺和尚", ids: ["fahua heshang", "法華寺和尚"], gender: "male", tags: ["鎮民"],
+    desc: "一個法華寺的和尚，眼神閃爍。",
+    home: { room: "zt_fahua" },
+    greet: "和尚合十：「施主要燒香麼？」",
+    chat: ["和尚低頭：「那夜晁天王跟著兩個和尚來劫曾頭市的寨，半路中了一枝毒箭，箭上刻著史文恭的名字。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "xuande-menli", name: "宣德門門吏", ids: ["xuande menli", "宣德門門吏"], gender: "male", tags: ["鎮民"],
+    desc: "宣德門前的門吏，衣冠整齊。",
+    home: { room: "jl_gate" },
+    greet: "門吏道：「宮門重地，不得喧嘩。」",
+    chat: ["門吏道：「梁山一百單八人受了招安，就在這門前謝恩，個個穿了錦袍，倒也威風。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "youzhou-laobing", name: "幽州老兵", ids: ["youzhou laobing", "幽州老兵"], gender: "male", tags: ["鎮民"],
+    desc: "一個斷了一條胳膊的老兵。",
+    home: { room: "yzh_zhen" },
+    greet: "老兵道：「北邊又起風沙了。」",
+    chat: ["老兵道：「宋先鋒帶著梁山人馬征遼，破了混天陣，遼主就投降了。仗打贏了，賞卻輪不到我們。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "fangla-zhang", name: "宋軍帳前兵", ids: ["fangla zhang", "宋軍帳前兵"], gender: "male", tags: ["鎮民"],
+    desc: "一個守在宋軍營帳前的兵卒，滿臉疲憊。",
+    home: { room: "fl_camp" },
+    greet: "兵卒道：「軍中不許閒人亂走。」",
+    chat: ["兵卒嘆道：「征方臘這一路，兄弟們一個個倒下，張順死在湧金門，阮小二也沒了。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "wulong-shanmin", name: "烏龍嶺山民", ids: ["wulong shanmin", "烏龍嶺山民"], gender: "male", tags: ["鎮民"],
+    desc: "一個烏龍嶺上的山民，背著柴。",
+    home: { room: "fl_field" },
+    greet: "山民道：「這嶺險，大軍過不去。」",
+    chat: ["山民道：「宋軍攻嶺死了好多人，後來我們帶路，從小路繞過去才拿下。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "bangyuan-shoucu", name: "幫源洞洞口守卒", ids: ["bangyuan shoucu", "幫源洞洞口守卒"], gender: "male", tags: ["鎮民"],
+    desc: "一個守洞口的方臘兵，丟盔棄甲。",
+    home: { room: "fl_gate" },
+    greet: "守卒發抖：「別殺我，我是被抓來的！」",
+    chat: ["守卒道：「聖公逃進深山，被一個大和尚一禪杖打倒捉了，那和尚就是魯智深。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "liaoerwa-shoumu", name: "蓼兒洼守墓人", ids: ["liaoerwa shoumu", "蓼兒洼守墓人"], gender: "male", tags: ["鎮民"],
+    desc: "一個在蓼兒洼看墳的老人。",
+    home: { room: "lew_tomb" },
+    greet: "老人道：「這裡葬的都是好漢。」",
+    chat: ["老人嘆道：「宋公明喝了朝廷賜的毒酒，怕李逵造反，也叫他喝了。後來吳用、花榮都來墳前吊死了。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "taoyuan-jiapu", name: "桃園家僕", ids: ["taoyuan jiapu", "桃園家僕"], gender: "male", tags: ["鎮民"],
+    desc: "張家莊上的家僕，正在掃桃花。",
+    home: { room: "zhj_taoyuan" },
+    greet: "家僕道：「我家三爺好酒，客官來喝一杯？」",
+    chat: ["家僕道：「那天三人在這桃園裡殺了黑牛白馬祭天地，說不求同年同月同日生，但願同年同月同日死。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "wenming-shiwei", name: "溫明園侍衛", ids: ["wenming shiwei", "溫明園侍衛"], gender: "male", tags: ["鎮民"],
+    desc: "一個西涼兵模樣的侍衛，盯著每個人。",
+    home: { room: "ly_wenming" },
+    greet: "侍衛喝道：「太師在此議事，退後！」",
+    chat: ["侍衛冷笑：「丁原不服，太師就收買了他的義子呂布，砍了丁原的頭。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "zhuhou-chuanling", name: "諸侯營傳令兵", ids: ["zhuhou chuanling", "諸侯營傳令兵"], gender: "male", tags: ["鎮民"],
+    desc: "一個在諸侯營中跑來跑去的傳令兵。",
+    home: { room: "sg_camp" },
+    greet: "傳令兵氣喘吁吁：「盟主有令！」",
+    chat: ["傳令兵道：「十八路諸侯推袁紹做盟主，可各懷心思，誰也不肯先上。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "hulao-shoujiang", name: "關前老卒", ids: ["hulao shoujiang", "關前老卒"], gender: "male", tags: ["鎮民"],
+    desc: "一個在關前守了半輩子的老卒。",
+    home: { room: "sg_gate" },
+    greet: "老卒道：「這關口，多少英雄打過。」",
+    chat: ["老卒數著指頭：「三英在這裡戰呂布；關公千里尋兄，過五關斬六將；黃飛虎反出五關。這關啊，見得多了。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "luoyang-yimin", name: "洛陽遺民", ids: ["luoyang yimin", "洛陽遺民"], gender: "male", tags: ["鎮民"],
+    desc: "一個在洛陽廢墟裡翻找東西的人。",
+    home: { room: "ly_street" },
+    greet: "那人茫然道：「家沒了……」",
+    chat: ["那人道：「董卓要遷都長安，一把火燒了洛陽，宮殿、百姓的房子全燒光了。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "wangyun-jiaren", name: "王允府家人", ids: ["wangyun jiaren", "王允府家人"], gender: "male", tags: ["鎮民"],
+    desc: "司徒王允府上的家人，提著燈籠。",
+    home: { room: "ca_street" },
+    greet: "家人道：「司徒大人近日愁眉不展。」",
+    chat: ["家人低聲：「大人把貂蟬先許給呂布，又送給董卓，那兩個為了她翻了臉。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "xuzhou-zhubu", name: "徐州主簿", ids: ["xuzhou zhubu", "徐州主簿"], gender: "male", tags: ["鎮民"],
+    desc: "徐州府的主簿，捧著一疊公文。",
+    home: { room: "xzh_fu" },
+    greet: "主簿道：「陶使君病重，府中事都壓著。」",
+    chat: ["主簿道：「陶使君三次要把徐州讓給劉玄德，玄德三次推辭，直到使君臨終才受了。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "yuanmen-bing", name: "轅門兵卒", ids: ["yuanmen bing", "轅門兵卒"], gender: "male", tags: ["鎮民"],
+    desc: "一個守轅門的兵卒，望著遠處的畫戟。",
+    home: { room: "xzh_yuanmen" },
+    greet: "兵卒道：「溫侯說射中那戟就罷兵。」",
+    chat: ["兵卒咋舌：「一百五十步外，溫侯一箭正中畫戟的小枝，紀靈和劉備的兵都只好退了。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "xudu-yuanding", name: "相府園丁", ids: ["xudu yuanding", "相府園丁"], gender: "male", tags: ["鎮民"],
+    desc: "曹府後園的園丁，修剪梅樹。",
+    home: { room: "xd_field" },
+    greet: "園丁道：「青梅熟了，丞相要煮酒。」",
+    chat: ["園丁道：「丞相說天下英雄唯使君與操耳，劉皇叔嚇得筷子都掉了，正好天上打雷，就推說是怕雷。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "tutushan-bing", name: "土山降卒", ids: ["tutushan bing", "土山降卒"], gender: "male", tags: ["鎮民"],
+    desc: "一個跟著關公困在土山上的兵卒。",
+    home: { room: "xzh_out" },
+    greet: "兵卒道：「關將軍還護著兩位夫人。」",
+    chat: ["兵卒道：「張遼來說降，關將軍約了三件事：降漢不降曹，二嫂要奉養，知道皇叔下落就走。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "baima-bing", name: "白馬城兵", ids: ["baima bing", "白馬城兵"], gender: "male", tags: ["鎮民"],
+    desc: "白馬城下的守兵，還記得那天的事。",
+    home: { room: "gd_baima" },
+    greet: "兵卒道：「河北的兵退了。」",
+    chat: ["兵卒道：「關公在萬軍中斬了顏良，又斬了文醜，報了曹公的恩，就封金掛印走了。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "chaisang-yufu", name: "柴桑漁夫", ids: ["chaisang yufu", "柴桑漁夫"], gender: "male", tags: ["鎮民"],
+    desc: "一個在江邊撒網的漁夫。",
+    home: { room: "cs_jiang" },
+    greet: "漁夫道：「江東子弟，個個會水。」",
+    chat: ["漁夫道：「小霸王孫策借了袁術的兵，把傳國玉璽押給他，打下了江東，可惜年紀輕輕就被刺客所傷，死了。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "wuchao-cangguan", name: "烏巢倉官", ids: ["wuchao cangguan", "烏巢倉官"], gender: "male", tags: ["鎮民"],
+    desc: "一個被燒得一身黑的倉官。",
+    home: { room: "gd_wuchao" },
+    greet: "倉官咳嗽：「糧……糧全燒了。」",
+    chat: ["倉官道：「許攸投了曹操，說糧在烏巢。淳于瓊喝醉了酒，曹兵夜裡打著袁軍旗號來，一把火燒光了。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "tanxi-mutong", name: "檀溪牧童", ids: ["tanxi mutong", "檀溪牧童"], gender: "male", tags: ["鎮民"],
+    desc: "一個在溪邊放牛的牧童。",
+    home: { room: "tx_bank" },
+    greet: "牧童道：「這溪好寬，水又急。」",
+    chat: ["牧童睜大眼：「劉皇叔被追到這裡，騎的的盧馬一躍三丈，跳過了檀溪！」"],
+    ask: {  },
+    
+  },
+  {
+    id: "longzhong-nongfu", name: "隆中農夫", ids: ["longzhong nongfu", "隆中農夫"], gender: "male", tags: ["鎮民"],
+    desc: "一個在田裡唱歌的農夫。",
+    home: { room: "lz_path" },
+    greet: "農夫唱道：「蒼天如圓蓋，陸地似棋局……」",
+    chat: ["農夫道：「這歌是臥龍先生作的。前些日有位劉將軍來了兩回，先生都不在。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "longzhong-tongzi2", name: "草廬書童", ids: ["longzhong tongzi2", "草廬書童"], gender: "male", tags: ["鎮民"],
+    desc: "草廬裡另一個小書童，正在煮茶。",
+    home: { room: "lz_yard" },
+    greet: "書童道：「先生午睡未醒。」",
+    chat: ["書童道：「先生醒來吟了一首詩：大夢誰先覺，平生我自知。然後就和劉將軍談了天下三分。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "bowang-qiaofu", name: "博望坡樵夫", ids: ["bowang qiaofu", "博望坡樵夫"], gender: "male", tags: ["鎮民"],
+    desc: "一個在博望坡砍柴的樵夫。",
+    home: { room: "bw_valley" },
+    greet: "樵夫道：「這谷裡蘆葦乾得很，小心火。」",
+    chat: ["樵夫道：「夏侯惇追進谷來，兩邊一起放火，燒得他的兵哭爹喊娘。那是諸葛先生的頭一仗。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "xinye-baixing", name: "新野百姓", ids: ["xinye baixing", "新野百姓"], gender: "male", tags: ["鎮民"],
+    desc: "一個背著包袱的新野百姓。",
+    home: { room: "xn_gate" },
+    greet: "百姓道：「我們跟著皇叔走。」",
+    chat: ["百姓道：「城空了，曹兵進來，城裡藏的火一齊燒起，白河的水一放，又淹了一回。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "changban-funv", name: "長坂坡婦人", ids: ["changban funv", "長坂坡婦人"], gender: "female", tags: ["鎮民"],
+    desc: "一個逃難的婦人，抱著自己的孩子。",
+    home: { room: "cb_well" },
+    greet: "婦人道：「曹兵就在後面，快走吧。」",
+    chat: ["婦人抹淚：「糜夫人把小主人交給趙將軍，自己投了井。趙將軍抱著孩子殺出重圍。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "jiangdong-shuishou", name: "江東水手", ids: ["jiangdong shuishou", "江東水手"], gender: "male", tags: ["鎮民"],
+    desc: "一個江東的水手，正在晾草人。",
+    home: { room: "cb_shore" },
+    greet: "水手道：「這些草人上插滿了箭。」",
+    chat: ["水手笑道：「大霧裡二十條船擂鼓吶喊，曹軍只管放箭，一下就借了十萬多枝。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "qixingtan-bing", name: "七星壇守兵", ids: ["qixingtan bing", "七星壇守兵"], gender: "male", tags: ["鎮民"],
+    desc: "一個守著七星壇的兵卒，旗子飄向西北。",
+    home: { room: "cb_altar" },
+    greet: "守兵道：「先生作法，閒人勿近。」",
+    chat: ["守兵道：「甲子日三更，東南風真的起了。等都督派人來殺先生，他早坐小船走了。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "chibi-bailian", name: "赤壁敗兵", ids: ["chibi bailian", "赤壁敗兵"], gender: "male", tags: ["鎮民"],
+    desc: "一個曹軍敗兵，臉上都是黑灰。",
+    home: { room: "cb_road" },
+    greet: "敗兵道：「別提了，全燒了。」",
+    chat: ["敗兵道：「戰船連在一起，黃蓋的火船一撞上來，東南風一吹，一片江面都是火。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "dudufu-qinbing", name: "都督府親兵", ids: ["dudufu qinbing", "都督府親兵"], gender: "male", tags: ["鎮民"],
+    desc: "周都督的親兵，神情悲戚。",
+    home: { room: "cs_dudu" },
+    greet: "親兵道：「都督病了。」",
+    chat: ["親兵低聲：「都督三次被諸葛亮氣得箭瘡迸裂，臨死嘆道：既生瑜，何生亮。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "lukou-tingzu", name: "臨江亭亭卒", ids: ["lukou tingzu", "臨江亭亭卒"], gender: "male", tags: ["鎮民"],
+    desc: "臨江亭裡打掃的亭卒。",
+    home: { room: "lk_ting" },
+    greet: "亭卒道：「魯大夫今天要在這裡請客。」",
+    chat: ["亭卒道：「關公單刀赴會，一隻手拿著刀，一隻手拉著魯大夫，一路走到船邊，誰也不敢動。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "luofeng-shanmin", name: "落鳳坡山民", ids: ["luofeng shanmin", "落鳳坡山民"], gender: "male", tags: ["鎮民"],
+    desc: "一個住在落鳳坡下的山民。",
+    home: { room: "lf_slope" },
+    greet: "山民道：「這坡叫落鳳坡。」",
+    chat: ["山民道：「那位軍師騎著白馬走在前頭，張任的伏兵以為他是劉備，亂箭齊發。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "xicheng-laojun", name: "西城老軍", ids: ["xicheng laojun", "西城老軍"], gender: "male", tags: ["鎮民"],
+    desc: "一個在城門口掃地的老軍。",
+    home: { room: "xc_tower" },
+    greet: "老軍道：「丞相吩咐，掃地就是。」",
+    chat: ["老軍偷笑：「司馬懿大軍到了城下，丞相坐在城樓上彈琴，我們幾個掃地，他愣是不敢進來。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "luoyang-shiguan", name: "洛陽史官", ids: ["luoyang shiguan", "洛陽史官"], gender: "male", tags: ["鎮民"],
+    desc: "一個捧著竹簡的史官。",
+    home: { room: "ly_jin" },
+    greet: "史官道：「天下大勢，分久必合，合久必分。」",
+    chat: ["史官道：「魏亡於晉，蜀亡於魏，吳亡於晉。三分天下，終歸司馬氏。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "huaguo-xiaoyao", name: "花果山小妖", ids: ["huaguo xiaoyao", "花果山小妖"], gender: "male", tags: ["鎮民"],
+    desc: "一個花果山的小猴妖，手裡拿著桃子。",
+    home: { room: "hg_path" },
+    greet: "小妖蹦跳：「大王的山頭，閒人莫來！」",
+    chat: ["小妖得意：「我們大王是石頭裡蹦出來的，後來天上封他齊天大聖！」"],
+    ask: {  },
+    
+  },
+  {
+    id: "nanbu-shangren", name: "南贍部洲商人", ids: ["nanbu shangren", "南贍部洲商人"], gender: "male", tags: ["鎮民"],
+    desc: "一個走南闖北的商人。",
+    home: { room: "dh_road" },
+    greet: "商人道：「人間處處為名利。」",
+    chat: ["商人笑道：「前些年有隻猴子穿著人的衣服，到處問長生不老的法子，大家都當他是瘋子。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "fangcun-daotong", name: "斜月三星洞道童", ids: ["fangcun daotong", "斜月三星洞道童"], gender: "male", tags: ["鎮民"],
+    desc: "一個斜月三星洞的小道童，打著呵欠。",
+    home: { room: "fc_back" },
+    greet: "道童道：「後門？師父從不走後門。」",
+    chat: ["道童道：「那猴子悟空半夜三更在後門等，師父就傳了他長生的妙道。我們誰也不知道。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "fangcun-shixiong", name: "方寸山師兄", ids: ["fangcun shixiong", "方寸山師兄"], gender: "male", tags: ["鎮民"],
+    desc: "一個方寸山的師兄，有點懊悔。",
+    home: { room: "fc_glade" },
+    greet: "師兄道：「我們只是想看看熱鬧。」",
+    chat: ["師兄嘆道：「我們起鬨叫悟空變棵松樹，師父聽見大怒，把他趕下山了，還叫他不許說是誰的徒弟。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "donghai-xiabing", name: "東海蝦兵", ids: ["donghai xiabing", "東海蝦兵"], gender: "male", tags: ["鎮民"],
+    desc: "一個東海龍宮的蝦兵，頭上兩根長鬚。",
+    home: { room: "dh_shore" },
+    greet: "蝦兵道：「龍王有令，猴子不許進宮！」",
+    chat: ["蝦兵哭喪著臉：「那猴子拿走了鎮海的定海神針，叫什麼如意金箍棒，一萬三千五百斤！」"],
+    ask: {  },
+    
+  },
+  {
+    id: "yumajian-mafu", name: "御馬監馬夫", ids: ["yumajian mafu", "御馬監馬夫"], gender: "male", tags: ["鎮民"],
+    desc: "天宮御馬監的馬夫，正在刷馬。",
+    home: { room: "tg_yuma" },
+    greet: "馬夫道：「這些天馬，可比凡間的馬精神。」",
+    chat: ["馬夫笑道：「那猴子當了弼馬溫，養得天馬肥壯，後來聽說官小，一怒打出南天門去了。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "pantao-tudi", name: "蟠桃園土地", ids: ["pantao tudi", "蟠桃園土地"], gender: "male", tags: ["鎮民"],
+    desc: "看守蟠桃園的土地，急得團團轉。",
+    home: { room: "tg_pantao" },
+    greet: "土地道：「大聖又進園去了！」",
+    chat: ["土地嘆道：「九千年一熟的大桃，給他吃得只剩青的了，七仙女來摘桃，一個大的都沒有。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "yaochi-xiannv", name: "瑤池仙女", ids: ["yaochi xiannv", "瑤池仙女"], gender: "female", tags: ["鎮民"],
+    desc: "一個瑤池的仙女，衣袂飄飄。",
+    home: { room: "tg_yaochi" },
+    greet: "仙女道：「蟠桃會辦不成了。」",
+    chat: ["仙女道：「那猴子把我們定住，偷喝了仙酒，吃了仙餚，又醉醺醺地闖進兜率宮吃了老君的金丹。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "doushuai-tongzi", name: "兜率宮看爐童子", ids: ["doushuai tongzi", "兜率宮看爐童子"], gender: "male", tags: ["鎮民"],
+    desc: "兜率宮看守八卦爐的童子，眉毛被燒焦了。",
+    home: { room: "tg_doushuai" },
+    greet: "童子道：「爐火不能停。」",
+    chat: ["童子道：「老君把猴子放進爐裡煉了七七四十九天，一開爐，他倒煉出一雙火眼金睛，一腳踢翻了爐子。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "wuxing-mutong", name: "兩界山牧童", ids: ["wuxing mutong", "兩界山牧童"], gender: "male", tags: ["鎮民"],
+    desc: "一個在山下放牛的牧童。",
+    home: { room: "wx_box" },
+    greet: "牧童道：「山下那個石匣，爺爺說不能靠近。」",
+    chat: ["牧童道：「爺爺說，王莽篡漢那年，天上掉下這座山，壓住一隻神猴，不怕寒暑，不吃東西。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "weizheng-shutong", name: "魏徵府書童", ids: ["weizheng shutong", "魏徵府書童"], gender: "male", tags: ["鎮民"],
+    desc: "魏丞相府上的書童，揉著眼睛。",
+    home: { room: "ca_wei" },
+    greet: "書童道：「丞相昨天下棋時睡著了。」",
+    chat: ["書童低聲：「丞相醒來滿頭大汗，說他在夢裡斬了涇河龍王。過一會兒，天上真的掉下一顆龍頭。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "huasheng-sengren", name: "化生寺僧人", ids: ["huasheng sengren", "化生寺僧人"], gender: "male", tags: ["鎮民"],
+    desc: "化生寺的僧人，忙著準備法會。",
+    home: { room: "ca_temple" },
+    greet: "僧人道：「陛下要辦水陸大會，超度亡魂。」",
+    chat: ["僧人道：「觀音菩薩化作癩和尚來說，這小乘佛法度不得亡者，要往西天取大乘真經。玄奘法師就領了這差事。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "guanyin-sengren", name: "觀音院僧人", ids: ["guanyin sengren", "觀音院僧人"], gender: "male", tags: ["鎮民"],
+    desc: "觀音禪院的年輕和尚，臉上還有煙灰。",
+    home: { room: "hf_temple" },
+    greet: "和尚道：「這院子前些日失了火。」",
+    chat: ["和尚慚愧：「老院主貪那東土和尚的錦襴袈裟，想放火燒死他們，結果火被借了風，倒燒了自己的禪院。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "heifeng-xiaoyao", name: "黑風洞小妖", ids: ["heifeng xiaoyao", "黑風洞小妖"], gender: "male", tags: ["鎮民"],
+    desc: "一個黑風洞的小妖，抱著一面旗。",
+    home: { room: "hf_cave" },
+    greet: "小妖喝道：「我家大王要開佛衣會！」",
+    chat: ["小妖縮頭：「大王是一隻黑熊精，偷了那袈裟，後來觀音菩薩收了他，去做守山大神。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "gaolao-yahuan", name: "高老莊丫鬟", ids: ["gaolao yahuan", "高老莊丫鬟"], gender: "female", tags: ["鎮民"],
+    desc: "高家的丫鬟，端著飯盆。",
+    home: { room: "gl_room" },
+    greet: "丫鬟道：「姑爺的飯量好大。」",
+    chat: ["丫鬟偷笑：「那天姑爺鑽進房裡，摸黑抱住小姐，誰知是那雷公嘴的和尚變的，嚇得他跳窗逃了。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "wuzhuang-qingfeng", name: "清風", ids: ["wuzhuang qingfeng", "清風"], gender: "male", tags: ["鎮民"],
+    desc: "五莊觀的道童清風，和明月是一對。",
+    home: { room: "wz_hall" },
+    greet: "清風道：「師父出門，囑咐我們好生招待。」",
+    chat: ["清風道：「人參果三千年開花，三千年結果，再三千年才熟。那唐僧見了，說是小孩，死也不吃。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "wuzhuang-guoyuan", name: "果園道人", ids: ["wuzhuang guoyuan", "果園道人"], gender: "male", tags: ["鎮民"],
+    desc: "一個在人參果樹下發愁的道人。",
+    home: { room: "wz_orchard" },
+    greet: "道人道：「這樹倒過一回。」",
+    chat: ["道人道：「那猴子被罵了，一棒推倒果樹。後來是觀音菩薩用淨瓶裡的甘露，把樹救活的。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "baihu-qiaofu", name: "白虎嶺樵夫", ids: ["baihu qiaofu", "白虎嶺樵夫"], gender: "male", tags: ["鎮民"],
+    desc: "一個在白虎嶺砍柴的樵夫，膽子很小。",
+    home: { room: "bh_ridge" },
+    greet: "樵夫道：「這嶺上鬧妖精。」",
+    chat: ["樵夫道：「那猴子打死一個村姑、一個老太、一個老頭，師父不信是妖精，寫了貶書把他趕走了。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "wujiguo-gongnv", name: "烏雞國宮女", ids: ["wujiguo gongnv", "烏雞國宮女"], gender: "female", tags: ["鎮民"],
+    desc: "烏雞國宮裡的宮女，常到御花園打水。",
+    home: { room: "wjg_well" },
+    greet: "宮女道：「這口井，好多年不許人用了。」",
+    chat: ["宮女低聲：「聽說真國王被一個道士推進這井裡，道士變成國王坐了三年龍床。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "jindou-xiaoyao2", name: "金兜洞小妖", ids: ["jindou xiaoyao2", "金兜洞小妖"], gender: "male", tags: ["鎮民"],
+    desc: "金兜洞的小妖，手裡拿著繩子。",
+    home: { room: "jd_cave" },
+    greet: "小妖道：「大王的圈子，什麼都能套走！」",
+    chat: ["小妖道：「大王那個白圈子，金箍棒、天兵的兵器、火、水，全被套走。後來才知道大王是太上老君的青牛。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "huoyan-laoren", name: "火焰山老人", ids: ["huoyan laoren", "火焰山老人"], gender: "male", tags: ["鎮民"],
+    desc: "一個住在火焰山下的老人，臉曬得通紅。",
+    home: { room: "hy_foot" },
+    greet: "老人道：「八百里火焰，寸草不生。」",
+    chat: ["老人道：「要過山，得借鐵扇公主的芭蕉扇，一扇熄火，二扇生風，三扇下雨。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "zhuogou-cungu", name: "濯垢泉村姑", ids: ["zhuogou cungu", "濯垢泉村姑"], gender: "female", tags: ["鎮民"],
+    desc: "一個在泉邊洗衣的村姑。",
+    home: { room: "ps_spring" },
+    greet: "村姑道：「這泉水本是天上七仙女洗澡的地方。」",
+    chat: ["村姑道：「後來被七個蜘蛛精霸佔了，腰眼裡會吐絲。那猴子變成老鷹，把她們的衣裳全叼走了。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "shituo-taonan", name: "獅駝城逃難人", ids: ["shituo taonan", "獅駝城逃難人"], gender: "male", tags: ["鎮民"],
+    desc: "一個從獅駝城逃出來的人，渾身發抖。",
+    home: { room: "st_city" },
+    greet: "那人道：「城裡已經沒有人了。」",
+    chat: ["那人道：「三個魔王，青獅、白象、大鵬，吃光了一城的人。最後要如來佛祖親自來收那大鵬。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "lingyun-duzi", name: "凌雲渡渡子", ids: ["lingyun duzi", "凌雲渡渡子"], gender: "male", tags: ["鎮民"],
+    desc: "一個撐著無底船的渡子。",
+    home: { room: "lsh_ferry" },
+    greet: "渡子道：「上船吧，這船沒有底，卻穩。」",
+    chat: ["渡子道：「那天唐長老上了船，河上漂下一具屍首，正是他自己的凡胎。脫了凡胎，才上得靈山。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "tongtian-laogui", name: "通天河老黿", ids: ["tongtian laogui", "通天河老黿"], gender: "male", tags: ["鎮民"],
+    desc: "一隻大白黿，背上馱得下四個人。",
+    home: { room: "tt_bank" },
+    greet: "老黿道：「我在這河裡住了一千三百年。」",
+    chat: ["老黿嘆道：「我托唐長老問佛祖我幾時得個人身，他忘了問，我一氣把他們翻下河去。這也是八十一難的最後一難。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "nvwa-tongzi", name: "女媧宮童子", ids: ["nvwa tongzi", "女媧宮童子"], gender: "male", tags: ["鎮民"],
+    desc: "女媧宮裡掃地的童子。",
+    home: { room: "nw_gong" },
+    greet: "童子道：「娘娘的聖像，凡人莫褻瀆。」",
+    chat: ["童子氣道：「紂王來進香，看見娘娘的像，竟在牆上題了淫詩。娘娘大怒，召了軒轅墳的三妖去迷惑他。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "shouxian-gongnv", name: "壽仙宮宮女", ids: ["shouxian gongnv", "壽仙宮宮女"], gender: "female", tags: ["鎮民"],
+    desc: "壽仙宮的宮女，不敢抬頭。",
+    home: { room: "cg_shouxian" },
+    greet: "宮女道：「娘娘在裡面。」",
+    chat: ["宮女聲音發抖：「蘇娘娘入宮那夜，有人說看見一陣陰風……從此大王就不上朝了。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "zhaoge-jianzhanguan", name: "午門監斬官", ids: ["zhaoge jianzhanguan", "午門監斬官"], gender: "male", tags: ["鎮民"],
+    desc: "一個午門前的監斬官，手裡捧著令箭。",
+    home: { room: "cg_wumen" },
+    greet: "監斬官道：「奉旨行事。」",
+    chat: ["監斬官道：「雲中子進過一把木劍，說能鎮妖，被娘娘燒了。到後來周兵進城，斬妲己時，劊子手都被她迷得下不了刀。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "paolao-yuzu", name: "炮烙獄卒", ids: ["paolao yuzu", "炮烙獄卒"], gender: "male", tags: ["鎮民"],
+    desc: "一個守著銅柱的獄卒，不敢看那柱子。",
+    home: { room: "cg_paolao" },
+    greet: "獄卒道：「這柱子燒紅了，人一抱上去……」",
+    chat: ["獄卒道：「梅伯大夫直言進諫，就被綁上這炮烙。娘娘看著還笑。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "jiujian-dianqian", name: "九間殿殿前官", ids: ["jiujian dianqian", "九間殿殿前官"], gender: "male", tags: ["鎮民"],
+    desc: "九間殿前的殿前官，低著頭。",
+    home: { room: "cg_hall" },
+    greet: "殿前官道：「上朝的大臣越來越少了。」",
+    chat: ["殿前官嘆道：「姜皇后被誣謀刺，剜目炮手而死。後來商亡，武王卻在這殿上封了諸侯。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "zhaixing-gongren", name: "摘星樓宮人", ids: ["zhaixing gongren", "摘星樓宮人"], gender: "male", tags: ["鎮民"],
+    desc: "一個摘星樓的老宮人。",
+    home: { room: "cg_zhaixing" },
+    greet: "宮人道：「樓太高了，下面的人看著像螞蟻。」",
+    chat: ["宮人顫聲：「伯邑考來進貢贖父，被剁成肉醬送給西伯。最後大王自己抱著寶玉，在這樓上點了火。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "xiqi-nongfu", name: "西岐農夫", ids: ["xiqi nongfu", "西岐農夫"], gender: "male", tags: ["鎮民"],
+    desc: "一個在西岐田裡耕地的農夫。",
+    home: { room: "xq_field" },
+    greet: "農夫道：「西伯侯仁厚，我們都過得好。」",
+    chat: ["農夫低聲：「侯爺回來那天，在路上吐出三隻兔子，說那是大公子的肉。後來還有個會鑽土的矮子土行孫，從地底下來偷營。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "chentang-mutong", name: "陳塘關牧童", ids: ["chentang mutong", "陳塘關牧童"], gender: "male", tags: ["鎮民"],
+    desc: "陳塘關外放羊的牧童。",
+    home: { room: "ct_field" },
+    greet: "牧童道：「李總兵的三公子最能打了。」",
+    chat: ["牧童道：「哪吒在城樓上拉開震天箭，一箭射死了骷髏山石磯娘娘的徒弟。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "chentang-baixing", name: "陳塘關百姓", ids: ["chentang baixing", "陳塘關百姓"], gender: "male", tags: ["鎮民"],
+    desc: "陳塘關的百姓，談起哪吒又怕又敬。",
+    home: { room: "ct_road" },
+    greet: "百姓道：「龍王來討命那天，雨下得好大。」",
+    chat: ["百姓道：「哪吒為了不連累父母，剔骨還父，割肉還母。後來他師父拿蓮花給他做了個身子。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "zhaoge-mianfan", name: "朝歌麵販", ids: ["zhaoge mianfan", "朝歌麵販"], gender: "male", tags: ["鎮民"],
+    desc: "一個在市集賣麵的小販。",
+    home: { room: "cg_market" },
+    greet: "麵販道：「賣麵賣麵，上好的白麵！」",
+    chat: ["麵販笑道：「從前有個姓姜的老頭也在這裡賣麵，一陣風把麵全吹了，人人笑他。誰想到他後來做了周朝的丞相。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "lutai-mingong", name: "鹿臺民工", ids: ["lutai mingong", "鹿臺民工"], gender: "male", tags: ["鎮民"],
+    desc: "一個修鹿臺的民工，滿身泥土。",
+    home: { room: "cg_lutai" },
+    greet: "民工道：「鹿臺要修四丈九尺高，累死了好多人。」",
+    chat: ["民工道：「姜大夫勸大王別修，娘娘不肯，他就借水遁走了。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "weishui-qiaofu", name: "渭水樵夫", ids: ["weishui qiaofu", "渭水樵夫"], gender: "male", tags: ["鎮民"],
+    desc: "一個樵夫，名叫武吉。",
+    home: { room: "ws_path" },
+    greet: "武吉道：「那老頭兒的魚鉤是直的。」",
+    chat: ["武吉道：「我失手打死了人，老頭兒教我躲過了文王的卦。文王親自來請他，他還要文王拉車走了八百步。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "sishui-yishi", name: "汜水驛使", ids: ["sishui yishi", "汜水驛使"], gender: "male", tags: ["鎮民"],
+    desc: "一個在路上奔馳的驛使。",
+    home: { room: "sg_road" },
+    greet: "驛使道：「急報！」",
+    chat: ["驛使道：「黃飛虎反出五關，被擒解往朝歌，他兒子黃天化從青峰山下來，一路殺出救了他。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "xiqi-chengbing", name: "西岐城兵", ids: ["xiqi chengbing", "西岐城兵"], gender: "male", tags: ["鎮民"],
+    desc: "西岐城頭的守兵。",
+    home: { room: "xq_gate" },
+    greet: "守兵道：「城外又來了敵將。」",
+    chat: ["守兵心有餘悸：「魔家四將，一個傘一遮天就黑，一個琵琶一彈就起火，城差點守不住。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "xiqi-xiaohai", name: "西岐小孩", ids: ["xiqi xiaohai", "西岐小孩"], gender: "male", tags: ["鎮民"],
+    desc: "一個在街上玩的孩子。",
+    home: { room: "xq_street" },
+    greet: "小孩道：「我長大要做楊戩！」",
+    chat: ["小孩比劃：「楊戩額頭上有三隻眼，會七十二變，還有一隻哮天犬，咬人好痛！」"],
+    ask: {  },
+    
+  },
+  {
+    id: "qishan-shanmin", name: "岐山山民", ids: ["qishan shanmin", "岐山山民"], gender: "male", tags: ["鎮民"],
+    desc: "岐山下的山民，凍得直搓手。",
+    home: { room: "qs_slope" },
+    greet: "山民道：「七月天怎麼下雪？」",
+    chat: ["山民道：「姜丞相做法，大熱天下了一場大雪，把商兵凍在山上。後來殷家兩位殿下也在這裡背了誓。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "shijue-zhenbing", name: "陣前小兵", ids: ["shijue zhenbing", "陣前小兵"], gender: "male", tags: ["鎮民"],
+    desc: "一個在陣前探頭的小兵。",
+    home: { room: "xq_zhen" },
+    greet: "小兵道：「那陣裡進去就出不來。」",
+    chat: ["小兵道：「十絕陣一個比一個兇，後來三霄娘娘又擺黃河陣，連闡教的金仙都被拿了，還得元始天尊親自來破。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "juelong-shanshen", name: "絕龍嶺山神", ids: ["juelong shanshen", "絕龍嶺山神"], gender: "male", tags: ["鎮民"],
+    desc: "絕龍嶺的山神，面色陰沉。",
+    home: { room: "jlg_top" },
+    greet: "山神道：「此嶺名叫絕龍。」",
+    chat: ["山神道：「太師聞仲兵敗逃到這裡，雲中子用通天神火柱把他困住，一代忠臣就死在這嶺上。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "guannei-laobing", name: "關內老兵", ids: ["guannei laobing", "關內老兵"], gender: "male", tags: ["鎮民"],
+    desc: "一個關內的老兵，耳朵有點聾。",
+    home: { room: "sg_inside" },
+    greet: "老兵大聲：「什麼？說大聲點！」",
+    chat: ["老兵道：「那兩個將軍，一個鼻子哼出白光，一個嘴裡哈出黃氣，人一碰就倒。我耳朵就是那時聾的。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "jintai-liguan", name: "金臺禮官", ids: ["jintai liguan", "金臺禮官"], gender: "male", tags: ["鎮民"],
+    desc: "金臺上的禮官，捧著兵符。",
+    home: { room: "xq_jintai" },
+    greet: "禮官道：「拜將之禮，不可馬虎。」",
+    chat: ["禮官道：「武王親自在這金臺上拜姜子牙為大將，授了黃鉞白旄，從此東征伐紂。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "zhuxian-daotong", name: "誅仙陣外道童", ids: ["zhuxian daotong", "誅仙陣外道童"], gender: "male", tags: ["鎮民"],
+    desc: "一個在陣外發抖的截教道童。",
+    home: { room: "zx_camp" },
+    greet: "道童道：「師尊擺下了誅仙陣。」",
+    chat: ["道童道：「四口寶劍：誅仙、戮仙、陷仙、絕仙，非四聖不能破。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "wanxian-sanxian", name: "萬仙陣散仙", ids: ["wanxian sanxian", "萬仙陣散仙"], gender: "male", tags: ["鎮民"],
+    desc: "一個衣衫破爛的散仙，眼神空洞。",
+    home: { room: "zx_jie" },
+    greet: "散仙道：「一場大劫，萬仙都入了陣。」",
+    chat: ["散仙嘆道：「截教敗了，通天教主被鴻鈞老祖帶走，我們這些人，死的死，上封神榜的上封神榜。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "meishan-lieren", name: "梅山獵戶", ids: ["meishan lieren", "梅山獵戶"], gender: "male", tags: ["鎮民"],
+    desc: "一個從梅山來的獵戶。",
+    home: { room: "mj_camp" },
+    greet: "獵戶道：「梅山上的東西，成了精可不好惹。」",
+    chat: ["獵戶道：「那七個怪是白猿、豬、狗、牛、羊、蜈蚣、蛇修成的，楊戩和哪吒一個一個把牠們收了。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "hougong-taijian", name: "後宮小太監", ids: ["hougong taijian", "後宮小太監"], gender: "male", tags: ["鎮民"],
+    desc: "一個後宮的小太監，說話很小聲。",
+    home: { room: "dn_hougong" },
+    greet: "小太監道：「這裡的事，不能說的。」",
+    chat: ["小太監低聲：「劉妃和郭槐拿一隻剝了皮的狸貓，換了李娘娘剛生的太子。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "yuhuayuan-gongnv", name: "御花園宮女", ids: ["yuhuayuan gongnv", "御花園宮女"], gender: "female", tags: ["鎮民"],
+    desc: "一個在御花園裡澆花的宮女。",
+    home: { room: "dn_garden" },
+    greet: "宮女道：「寇姐姐常在這裡。」",
+    chat: ["宮女含淚：「寇珠奉命把太子丟進金水河，她不忍，把太子交給陳琳藏在妝盒裡送出宮。後來她撞階死了。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "jinlong-xiaosha", name: "金龍寺小沙彌", ids: ["jinlong xiaosha", "金龍寺小沙彌"], gender: "male", tags: ["鎮民"],
+    desc: "金龍寺的小沙彌，膽子很小。",
+    home: { room: "jls_back" },
+    greet: "小沙彌道：「後院不能去，師父們……」",
+    chat: ["小沙彌低聲：「那年有個包秀才來借宿，惡僧要害他，是一個打虎的好漢救了他。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "chenghuang-miaozhu", name: "城隍廟廟祝", ids: ["chenghuang miaozhu", "城隍廟廟祝"], gender: "male", tags: ["鎮民"],
+    desc: "城隍廟的老廟祝，總在擦供桌。",
+    home: { room: "temple" },
+    greet: "廟祝道：「進廟要敬香。」",
+    chat: ["廟祝道：「這廟靈得很。有個烏盆夜裡會說話，還有那位北俠也愛在這裡借宿。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "kaifeng-yayi", name: "開封府衙役", ids: ["kaifeng yayi", "開封府衙役"], gender: "male", tags: ["鎮民"],
+    desc: "開封府的衙役，手裡拿著水火棍。",
+    home: { room: "kf_yard" },
+    greet: "衙役道：「府尊升堂，閒人迴避！」",
+    chat: ["衙役得意：「王朝、馬漢、張龍、趙虎四位校尉，都是包大人收服的。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "kaifeng-gaozhuang", name: "府前告狀人", ids: ["kaifeng gaozhuang", "府前告狀人"], gender: "male", tags: ["鎮民"],
+    desc: "一個跪在府前喊冤的人。",
+    home: { room: "kf_front" },
+    greet: "那人道：「青天大老爺，冤枉啊！」",
+    chat: ["那人道：「聽說包大人斷案從不收錢，連皇親國戚也照斬不誤。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "zhafang-yayi", name: "鍘房衙役", ids: ["zhafang yayi", "鍘房衙役"], gender: "male", tags: ["鎮民"],
+    desc: "看守鍘刀的衙役，膀大腰圓。",
+    home: { room: "kf_zha" },
+    greet: "衙役道：「龍頭、虎頭、狗頭，三口鍘。」",
+    chat: ["衙役道：「龍頭鍘鍘皇親，虎頭鍘鍘官員，狗頭鍘鍘惡民。駙馬陳世美就是龍頭鍘下的。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "chenzhou-jimin", name: "陳州饑民", ids: ["chenzhou jimin", "陳州饑民"], gender: "male", tags: ["鎮民"],
+    desc: "一個瘦得皮包骨的饑民。",
+    home: { room: "cz2_field" },
+    greet: "饑民道：「給口吃的吧……」",
+    chat: ["饑民道：「朝廷撥的賑糧，都被安樂侯龐昱扣了。後來包大人來開倉放糧，我們才活下來。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "erdang-shuli", name: "二堂書吏", ids: ["erdang shuli", "二堂書吏"], gender: "male", tags: ["鎮民"],
+    desc: "一個在二堂抄錄供詞的書吏。",
+    home: { room: "kf_erdang" },
+    greet: "書吏道：「夜審的供詞，不能外傳。」",
+    chat: ["書吏低聲：「郭槐死不招，大人就叫人扮成閻王殿，半夜審他，他以為到了陰間，什麼都說了。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "mohua-zhuangding", name: "茉花村莊丁", ids: ["mohua zhuangding", "茉花村莊丁"], gender: "male", tags: ["鎮民"],
+    desc: "丁家莊的莊丁，正在門前曬網。",
+    home: { room: "mh_gate" },
+    greet: "莊丁道：「兩位員外都在家。」",
+    chat: ["莊丁道：「我家大爺、二爺人稱雙俠，和南俠展爺比過劍，後來還把妹子許給了他。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "xiankong-chuanfu", name: "陷空島船夫", ids: ["xiankong chuanfu", "陷空島船夫"], gender: "male", tags: ["鎮民"],
+    desc: "陷空島碼頭上的船夫。",
+    home: { room: "xk_pier" },
+    greet: "船夫道：「上島要坐船。」",
+    chat: ["船夫道：「島上五位員外，人稱五鼠：鑽天鼠、徹地鼠、穿山鼠、翻江鼠，還有錦毛鼠白五爺。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "zhongliang-gongren", name: "忠烈祠宮人", ids: ["zhongliang gongren", "忠烈祠宮人"], gender: "male", tags: ["鎮民"],
+    desc: "一個在大內掃地的宮人。",
+    home: { room: "dn_ting" },
+    greet: "宮人道：「前幾日宮裡進了賊。」",
+    chat: ["宮人道：「白玉堂夜進皇宮，在忠烈祠題了詩，還殺了郭安，要和御貓展昭比個高低。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "kaifeng-huajiang", name: "開封府花匠", ids: ["kaifeng huajiang", "開封府花匠"], gender: "male", tags: ["鎮民"],
+    desc: "開封府後花園的花匠。",
+    home: { room: "kf_garden" },
+    greet: "花匠道：「這園子夜裡不太平。」",
+    chat: ["花匠道：「白五爺夜裡來盜走了三寶，包大人的古今盆、遊仙枕，還有一樣，鬧得滿府不安。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "xiankong-yufu", name: "蘆葦蕩漁夫", ids: ["xiankong yufu", "蘆葦蕩漁夫"], gender: "male", tags: ["鎮民"],
+    desc: "一個在蘆葦裡划船的漁夫。",
+    home: { room: "xk_path" },
+    greet: "漁夫道：「這蕩子裡路難找。」",
+    chat: ["漁夫道：「展爺一個人上陷空島要回三寶，被白五爺困在通天窟裡，好些日子出不來。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "mohua-yahuan", name: "丁府丫鬟", ids: ["mohua yahuan", "丁府丫鬟"], gender: "female", tags: ["鎮民"],
+    desc: "丁家小姐的丫鬟，嘴快。",
+    home: { room: "mh_lane" },
+    greet: "丫鬟道：「我家二爺最會出主意。」",
+    chat: ["丫鬟笑道：「二爺扮成陷空島的頭目費七，混上島去，才把展爺救出來。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "xiaowei-banding", name: "校尉班房差役", ids: ["xiaowei banding", "校尉班房差役"], gender: "male", tags: ["鎮民"],
+    desc: "校尉班房裡的差役，正在擦刀。",
+    home: { room: "kf_ban" },
+    greet: "差役道：「各位校尉都出去辦案了。」",
+    chat: ["差役道：「展爺、盧大爺他們都封了校尉，連白五爺也在這裡掛了名。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "bawang-zhuangke", name: "霸王莊莊客", ids: ["bawang zhuangke", "霸王莊莊客"], gender: "male", tags: ["鎮民"],
+    desc: "霸王莊門口一個不情願的莊客。",
+    home: { room: "bw_gate" },
+    greet: "莊客道：「莊主脾氣不好，客官快走。」",
+    chat: ["莊客低聲：「馬強仗著他叔叔馬朝賢，強搶民女，佔人田地，沒人敢管。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "bawang-shutong", name: "霸王莊書童", ids: ["bawang shutong", "霸王莊書童"], gender: "male", tags: ["鎮民"],
+    desc: "馬強書房裡伺候的書童。",
+    home: { room: "bw_study" },
+    greet: "書童道：「這書房，老爺不許人進。」",
+    chat: ["書童低聲：「老爺有本黑賬簿，記著所有見不得人的事，藏在書房裡。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "xiangyang-yishi", name: "襄陽義士", ids: ["xiangyang yishi", "襄陽義士"], gender: "male", tags: ["鎮民"],
+    desc: "一個在王府外徘徊的義士。",
+    home: { room: "xy_out" },
+    greet: "義士道：「這王府裡在謀大逆。」",
+    chat: ["義士道：「襄陽王招兵買馬，和人訂了盟書，要謀反。盟書藏在沖霄樓上，樓下是銅網陣。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "tongwang-zhuangding", name: "銅網陣看守", ids: ["tongwang zhuangding", "銅網陣看守"], gender: "male", tags: ["鎮民"],
+    desc: "一個看守銅網陣的家丁，臉色發青。",
+    home: { room: "xy_net" },
+    greet: "看守道：「別踩那塊磚！」",
+    chat: ["看守顫聲：「錦毛鼠白五爺一個人闖進來，被銅網罩住，萬箭穿身……好漢啊。」"],
+    ask: {  },
+    
+  },
+  {
+    id: "xiangyang-jiading", name: "王府家丁", ids: ["xiangyang jiading", "王府家丁"], gender: "male", tags: ["鎮民"],
+    desc: "襄陽王府的家丁，偷偷打量四周。",
+    home: { room: "xy_yard" },
+    greet: "家丁道：「最近府裡進進出出，好多生面孔。」",
+    chat: ["家丁道：「盟書被盜走了，王爺大怒，可那幾位俠客早就走遠了。」"],
+    ask: {  },
+    
+  },
 ];

@@ -836,12 +836,8 @@ function guideTarget(): { x: number; y: number; name: string } | undefined {
   // the newcomer's steps done, the main stories carry on (owner 2026-12-21: 「大劇情起點要與新手任務接上」): to the
   // storyteller while no book is followed, then to the next chapter of the first book that has one
   const followed = Object.keys(m.sagas ?? {}).filter((id) => C.sagas.has(id));
+  // (owner 2026-12-22: 「給坐標比帶路好」) the chapters themselves are found by their 座標, not walked to
   if (!followed.length) { const t = C.npcs.list().find((n) => n.sagas); return t ? npcSpot(t.id) : undefined; }
-  for (const id of followed) {
-    const nx = sagaNext(id);
-    const at = nx && game.world.places.findRoom(nx.room);
-    if (nx && at) return { ...at, name: tr("《{0}》第 {1} 回", tr(C.sagas.get(id)!.name), nx.i + 1) };
-  }
   return undefined;
 }
 /** Which way and how far, in words: 「東北邊約 12 步」. */
@@ -854,6 +850,15 @@ function bearing(x: number, y: number): string {
   const ns = dy < 0 && -dy * 2 >= Math.abs(dx) ? "北" : dy > 0 && dy * 2 >= Math.abs(dx) ? "南" : "";
   const ew = dx > 0 && dx * 2 >= Math.abs(dy) ? "東" : dx < 0 && -dx * 2 >= Math.abs(dy) ? "西" : "";
   return tr("{0}邊約 {1} 步", tr(ew + ns), Math.abs(dx) + Math.abs(dy)); // 西北 as one word, so a language may turn it round
+}
+/** 座標 (owner 2026-12-22: 「給坐標比帶路好」): where a cell is from 青石鎮's square, as 東 12・北 5; an interior counts at its door. */
+let coordBase: { game: unknown; x: number; y: number } | undefined;
+function coordText(x: number, y: number): string {
+  if (coordBase?.game !== game) { const o = game.world.places.spawnSpot() ?? { x: 0, y: 0 }; coordBase = { game, x: o.x, y: o.y }; }
+  const a = game.world.places.outside(x, y);
+  const dx = a.x - coordBase.x, dy = coordBase.y - a.y;
+  const parts = [dx > 0 ? tr("東 {0}", dx) : dx < 0 ? tr("西 {0}", -dx) : "", dy > 0 ? tr("北 {0}", dy) : dy < 0 ? tr("南 {0}", -dy) : ""].filter(Boolean);
+  return parts.length ? parts.join(tr("・")) : tr("原點");
 }
 /** Walk to the guide's target by itself. */
 function leadWay(): void {
@@ -948,7 +953,12 @@ function guideView(): void {
       + (t ? tr("\n說書先生在{0}，按「帶路」自己走過去。", bearing(t.x, t.y)) : ""), "box");
     return;
   }
-  if (t) out(tr("【指引】你在追讀的書：下一站是{0}（{1}），按「帶路」自己走過去；也可以按「任務」→「話本」看全部。", t.name, bearing(t.x, t.y)), "box");
+  for (const id of followed) {
+    const nx = sagaNext(id), at = nx && game.world.places.findRoom(nx.room);
+    if (!nx || !at) continue;
+    out(tr("【指引】你在追讀的書：下一站是《{0}》第 {1} 回，在{2}，座標 {3}（你在 {4}，{5}）；按「任務」→「話本」看全部。", tr(C.sagas.get(id)!.name), nx.i + 1, roomLabel(nx.room), coordText(at.x, at.y), coordText(me().x, me().y), bearing(at.x, at.y)), "box");
+    break;
+  }
   out(tr("【指引】基本的生存本事你都會了：吃東西補氣、受傷敷藥、挖材料、存錢、去哪裡醒來。\n接下來隨你：拜師學武，學手藝，接各人的任務，或者沿官道去茉花村、陷空島看看。手上沒兵器的話，不妨問問張鐵匠有沒有差事；想多賺些銀子，鎮上的零碎活兒不夠，就得出門闖蕩，店小二聽過路客人說過不少。")
     + (d && hint ? tr("\n冥冥之中，你隱約覺得：{0}（不照做也沒關係）", tr(hint)) : ""), "box");
 }
@@ -1836,14 +1846,8 @@ function sagaNextLine(id: string): HTMLElement[] {
   if (!nx) return [sagaEl("div", "note-meta", tr("全書讀完了。"))];
   const at = game.world.places.findRoom(nx.room)!;
   const way = C.sagas.get(id)!.chapters[nx.i].way;
-  return [sagaEl("div", "saga-next", tr("下一回在{0}（{1}）", roomLabel(nx.room), bearing(at.x, at.y)) + (way ? `\n${tr(way)}` : ""))];
-}
-function sagaGo(id: string): void {
-  const nx = sagaNext(id);
-  if (!nx) return;
-  const at = game.world.places.findOpenRoom(nx.room, (x, y) => canStep(me(), game.world.get(x, y)))!;
-  $("sagaSheet").hidden = true;
-  walkTo(at.x, at.y, true);
+  const p = me();
+  return [sagaEl("div", "saga-next", tr("下一回在{0}", roomLabel(nx.room)) + "\n" + tr("座標：{0}（你在 {1}，{2}）", coordText(at.x, at.y), coordText(p.x, p.y), bearing(at.x, at.y)) + (way ? `\n${tr(way)}` : ""))];
 }
 function showSagaSheet(title: string, body: HTMLElement[], buttons: HTMLButtonElement[]): void {
   $("sagaLabel").textContent = title;
@@ -1867,7 +1871,6 @@ function sagaLinks(c: SagaChapter): HTMLElement[] {
   const m = me().martial!;
   const rows: HTMLElement[] = [];
   const row = (text: string, btn?: HTMLButtonElement) => { const d = document.createElement("div"); d.className = "saga-link"; d.append(sagaEl("span", "", text)); if (btn) d.append(btn); rows.push(d); };
-  const go = (at: { x: number; y: number }) => () => { $("sagaSheet").hidden = true; walkTo(at.x, at.y, true); };
   for (const qid of c.quests ?? []) {
     const q = C.quests.get(qid);
     if (!q || m.quests?.failed?.includes(qid)) continue;
@@ -1879,13 +1882,13 @@ function sagaLinks(c: SagaChapter): HTMLElement[] {
     const topic = q.askTopic?.split("|")[0];
     const act = at.here
       ? sagaButton(topic ? tr("問{0}「{1}」", tr(giver.name), tr(topic)) : tr("向{0}接任務", tr(giver.name)), "", () => { $("sagaSheet").hidden = true; run(topic ? `ask ${giver.name} ${topic}` : `quest ${giver.name}`); })
-      : sagaButton(tr("去找{0}", tr(giver.name)), "", go(at));
-    row(tr("「{0}」：{1}", tr(q.name), tr(giver.name)), act);
+      : undefined;
+    row(tr("「{0}」：{1}", tr(q.name), tr(giver.name)) + (at.here ? "" : tr("（座標 {0}）", coordText(at.x, at.y))), act);
   }
   for (const id of c.people ?? []) {
     const n = C.npcs.get(id), at = n && npcWhere(id);
     if (!n || !at) continue;
-    row(tr(n.name), at.here ? sagaButton(tr("見{0}", tr(n.name)), "", () => { $("sagaSheet").hidden = true; npcChips(n); }) : sagaButton(tr("去見{0}", tr(n.name)), "", go(at)));
+    row(tr(n.name) + (at.here ? "" : tr("（座標 {0}）", coordText(at.x, at.y))), at.here ? sagaButton(tr("見{0}", tr(n.name)), "", () => { $("sagaSheet").hidden = true; npcChips(n); }) : undefined);
   }
   return rows.length ? [sagaEl("div", "saga-links-head", tr("想親身走一遭？（不必，只是故事裡的人和事）")), ...rows] : [];
 }
@@ -1907,7 +1910,6 @@ function readSaga(id: string, ch: number): void {
   const buttons = [sagaButton(tr("‹ 話本"), "", () => openSagas(id))];
   if (ch >= 0 && prev >= -1) buttons.push(sagaButton(prev < 0 ? tr("‹ 開篇") : tr("‹ 上一回"), "", () => readSaga(id, prev)));
   if (next < read && next < s.chapters.length) buttons.push(sagaButton(tr("下一回 ›"), "primary", () => readSaga(id, next)));
-  else if (following && sagaNext(id)) buttons.push(sagaButton(tr("帶我去下一回"), "primary", () => sagaGo(id)));
   showSagaSheet(tr("《{0}》", tr(s.name)), body, buttons);
 }
 /** The books: those followed with their chapters read, the rest to begin at the storyteller. One book opened: `id`. */
@@ -1932,11 +1934,9 @@ function openSagas(id?: string): void {
       const here = !!teller && ((teller.x === p.x && teller.y === p.y) || (!!room && game.world.placeAt(teller.x, teller.y)?.room === room));
       if (here) buttons.push(sagaButton(tr("開始追讀"), "primary", () => { run(`saga follow ${id}`); }));
       else if (teller) {
-        body.push(sagaEl("div", "saga-next", tr("到{0}找說書先生，就能開始追讀（{1}）。", roomLabel(game.world.placeAt(teller.x, teller.y)?.room ?? ""), bearing(teller.x, teller.y))));
-        buttons.push(sagaButton(tr("帶我去說書先生"), "primary", () => { $("sagaSheet").hidden = true; walkTo(teller.x, teller.y, true); }));
+        body.push(sagaEl("div", "saga-next", tr("到{0}找說書先生，就能開始追讀（座標 {1}，{2}）。", roomLabel(game.world.placeAt(teller.x, teller.y)?.room ?? ""), coordText(teller.x, teller.y), bearing(teller.x, teller.y))));
       }
     }
-    else if (sagaNext(id)) buttons.push(sagaButton(tr("帶我去下一回"), "primary", () => sagaGo(id)));
     showSagaSheet(tr("《{0}》", tr(s.name)), body, buttons);
     return;
   }
@@ -2754,6 +2754,10 @@ function drawMap(): void {
     }
     cells.push(key as unknown as HTMLSpanElement);
   }
+  const where = document.createElement("div");
+  where.className = "mapcoord";
+  where.textContent = coordText(p.x, p.y);
+  cells.push(where as unknown as HTMLSpanElement);
   mapEl.replaceChildren(...cells);
 }
 

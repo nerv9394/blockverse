@@ -264,6 +264,11 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   missing from the world, a chapter is told in a stand-in room of a near place (天宮 on 崑崙, 朝歌's palace in 大內, 西岐 in
   許都), its text keeping the book's own place names. Every chapter room must have a cell one can stand on (tested; walls,
   woods and water rooms are not), and 帶我去下一回 walks to such a cell (`PlaceLayout.findOpenRoom`).
+  座標 and people (owner 2026-12-22: 「說書劇情到的位置沒人物，而且覺得給坐標比帶路好」): every chapter room has someone (116 witnesses,
+  `people` on the chapter, each telling the episode in a chat line); chapters are found by coordinates (`coordText` in main.ts: from
+  青石鎮廣場 (`spawnSpot`), interiors at their door, 「東 12・北 5」), shown in the sheet, its links and 指引, with your own in the map's
+  top-left corner (`.mapcoord`); 帶我去下一回 / 去找 / 去見 walks are gone and `guideTarget` no longer leads to chapters (帶路 stays for
+  the newcomer's errands and the storyteller).
   The newcomer's road leads on into them (owner: 「大劇情起點要與新手任務接上」): once the 引導 chain is done, `guideTarget` is the
   storyteller while no book is followed, then the next chapter of a followed book (帶路→《水滸傳》第 n 回), and 指引 says so.
 

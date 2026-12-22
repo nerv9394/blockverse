@@ -396,6 +396,8 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "action", action: { type: "recall", player } };
     case "halt":
       return { kind: "action", action: { type: "halt", player } };
+    case "block": case "evade": case "rush":
+      return { kind: "action", action: { type: "answer", player, how: verb === "evade" ? "dodge" : verb } };
     case "perform": {
       // perform <絕招> [人] | 使出御貓三撲 | pf 御貓三撲 野狗
       const [name, who] = rest.split(/\s+/);

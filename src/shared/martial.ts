@@ -83,6 +83,10 @@ export interface Martial {
   wimpy?: number;
   /** Ticks before another 絕招. */
   pfCool?: number;
+  /** An NPC gathering itself for a 絕招 (`performs[i]` of `skill`), `left` rounds from now: the player may answer it. */
+  windup?: { skill: string; i: number; left: number };
+  /** How a player means to meet it (rules/body.ts `answerOf`). */
+  answer?: "block" | "dodge" | "rush";
   /** Errands (v0.5+; missing on older characters). */
   quests?: QuestLog;
   /** Rooms whose hidden thing (`RoomText.finds`) this character has already found. */

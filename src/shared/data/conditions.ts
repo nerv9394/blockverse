@@ -19,6 +19,42 @@ export const CONDITIONS: ConditionDef[] = [
     start: "$N喝了水，不多時肚子就疼起來，一摸，竟然鼓起了一塊！", tick: ["你肚子裡一陣絞痛，像有個血團肉塊在左右亂動。", "你捧著越來越大的肚子，直哼哼。"],
     end: "你肚子裡的東西總算化了，輕鬆了許多。",
   },
+  // what weapons leave (2026-12-22, 「think about improve」: 127 arts and every one felt the same)
+  {
+    id: "bleed", name: "流血", perTick: {}, pct: { qi: -2 }, wound: true,
+    start: "$N身上的傷口裂開，鮮血止不住地往下流！", tick: ["你的傷口還在流血，要敷藥才止得住。"],
+    end: "你的傷口總算不流血了。",
+  },
+  {
+    id: "numb", name: "筋骨痠麻", perTick: {}, attack: -20,
+    start: "$N半邊身子都震麻了，使不上力！", tick: ["你的骨頭還在隱隱作痛，出手慢了一截。"],
+    end: "你活動了一下筋骨，力氣又回來了。",
+  },
+  {
+    id: "tangled", name: "兵器被纏", perTick: {}, attack: -30,
+    start: "$N的手被牢牢纏住，一時掙不開！", tick: ["你還在用力掙脫。"],
+    end: "你一使勁，總算掙脫了。",
+  },
+  {
+    id: "cracked", name: "護身破了", perTick: {}, harm: 25,
+    start: "$N胸前的護身架子被砸得散了！", tick: ["你的架子散了，每一下都結結實實打在身上。"],
+    end: "你重新擺好了架子。",
+  },
+  {
+    id: "lamed", name: "傷了腿腳", perTick: {}, guard: -25,
+    start: "$N腿上中了一下，走路一瘸一拐！", tick: ["你的腿不聽使喚，躲得慢了。"],
+    end: "你跺了跺腳，不疼了。",
+  },
+  {
+    id: "opening", name: "露出破綻", perTick: {}, guard: -30,
+    start: "$N腳步一亂，露出了破綻！", tick: ["你的步法亂了，處處都是破綻。"],
+    end: "你穩住了腳步。",
+  },
+  {
+    id: "winded", name: "岔了氣", perTick: {}, attack: -10, guard: -10, pct: { shen: -3 },
+    start: "$N胸口一悶，岔了氣！", tick: ["你一口氣提不上來。"],
+    end: "你長長吐出一口氣，順過來了。",
+  },
 ];
 
 export const LIQUIDS: LiquidDef[] = [

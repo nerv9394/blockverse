@@ -80,6 +80,7 @@ export const NPCS: NpcDef[] = [
     chat: ["「腰馬合一！」王教頭大聲喝斥一個紮馬步紮到腿抖的年輕人。", "王教頭隨手一推，木人樁轉了好幾圈。"],
     ask: {
       "學武|功夫|拜師": "「我這裡教基本功夫，不用拜師，有潛能就學得，按「學基本拳腳」就是。真正的上乘武功，就要找高人拜師了。」",
+      "絕招|應招|破綻": "「高手要出絕招，事先總有個兆頭。腳步細碎、手越來越快，那是要連著打，你把門戶封住，招架就是；深吸一口氣，全身使力，那是一下重的，別硬接，閃開；眼神飄忽，像在等你上當，那是有詭計，別等他，搶攻！應對了，破綻就在他身上。」",
       "兵器|棍棒|射藝": "「刀劍以外，棍、鞭、錘、射藝，我都能教你起個頭。要往上走，就得找真正使這門兵器的人：棍棒數大名府的盧員外；雙鞭看呼延將軍；力氣大的，找霹靂火秦明；飛石飛刀，梁山上有好幾位。也有些高人不輕易教，先替他辦成一件事，他才肯開口。」",
       "高人|師父": "「客店那位南俠、城隍廟那位北俠，還有茶館角落那個赤鬚大漢，都是一等一的高手。」",
       "潛能|經驗": "「潛能要靠打鬥歷練累積；經驗不夠，武功練到某個地步就再也上不去。」",
@@ -3592,8 +3593,8 @@ export const NPCS: NpcDef[] = [
     greet: "秦明大聲道：「好漢！」聲音震得人耳朵嗡嗡響。",
     chat: ["秦明掄起狼牙棒，在空地上舞了一圈，風聲大作。"],
     ask: { "青州|上山": "秦明咬牙道：「宋江哥哥叫人假扮我去打青州，慕容知府以為我反了，殺了我一家老小。我還能去哪？只好上山。」" },
-    skills: { unarmed: 150, parry: 160, dodge: 120, force: 130, blade: 160, hammer: 180, pilibang: 190 },
-    weapon: { name: "狼牙棒", kind: "blade", damage: 45 },
+    skills: { unarmed: 150, parry: 160, dodge: 120, force: 130, blade: 160, hammer: 160, pilibang: 190 },
+    weapon: { name: "狼牙棒", kind: "hammer", damage: 45 },
     attrs: { str: 28 }, exp: 1_000_000,
     teaches: ["hammer", "pilibang"],
   },
@@ -3604,8 +3605,8 @@ export const NPCS: NpcDef[] = [
     greet: "呼延灼按著雙鞭點頭致意。",
     chat: ["呼延灼對著一匹黑馬說話：「踢雪烏騅，老夥計。」"],
     ask: { "連環馬|鉤鐮槍": "呼延灼苦笑：「三千匹連環馬，鐵甲連鎖，衝起來無人能擋。誰想到一桿鉤鐮槍，專鉤馬腿……」" },
-    skills: { blade: 170, parry: 170, dodge: 130, force: 140, unarmed: 120, whip: 190, shuimobian: 200 },
-    weapon: { name: "水磨八稜鋼鞭", kind: "blade", damage: 42 },
+    skills: { blade: 170, parry: 170, dodge: 130, force: 140, unarmed: 120, whip: 170, shuimobian: 200 },
+    weapon: { name: "水磨八稜鋼鞭", kind: "whip", damage: 42 },
     attrs: { str: 27 }, exp: 1_100_000,
     teachAfter: { quest: "ls-lianhuanma", skills: ["whip", "shuimobian"] },
   },
@@ -5477,7 +5478,7 @@ export const NPCS: NpcDef[] = [
     greet: "孫新拱手：「客官裡面坐。小聲些，我渾家今天火氣大。」",
     chat: ["孫新望著登雲山的方向，若有所思。"],
     ask: { "孫立|哥哥": "孫新道：「我哥哥是本州兵馬提轄。要做大事，少不了他。」" },
-    skills: { spear: 130, parry: 120, dodge: 100, unarmed: 100, whip: 130, yuchibian: 140 }, weapon: { name: "鋼鞭", kind: "spear", damage: 26 }, exp: 300_000,
+    skills: { spear: 130, parry: 120, dodge: 100, unarmed: 100, whip: 130, yuchibian: 140 }, weapon: { name: "鋼鞭", kind: "whip", damage: 26 }, exp: 300_000,
     teaches: ["whip", "yuchibian"],
   },
   {
@@ -5986,7 +5987,7 @@ export const NPCS: NpcDef[] = [
     greet: "聞仲抬頭問道：「此嶺何名？」",
     chat: ["聞仲望著朝歌的方向，喃喃道：「先王託孤於臣……臣，有負先王。」"],
     ask: { "朝歌|先王": "聞仲道：「我曾上十策，請拆鹿臺，廢炮烙，貶妲己。大王聽了七條。只有七條。」", "~回朝歌|託夢|遺言": "聞仲道：「我是回不去了。總要有個人，去跟大王說幾句實話。」" },
-    skills: { spear: 210, parry: 200, dodge: 150, force: 200, whip: 270, cixiongbian: 280 }, weapon: { name: "雌雄雙鞭", kind: "spear", damage: 46 }, exp: 2_000_000, respawn: 1800,
+    skills: { spear: 210, parry: 200, dodge: 150, force: 200, whip: 210, cixiongbian: 280 }, weapon: { name: "雌雄雙鞭", kind: "whip", damage: 46 }, exp: 2_000_000, respawn: 1800,
     teachAfter: { quest: "fs-guilai", skills: ["whip", "cixiongbian"] },
   },
   {
@@ -5996,7 +5997,7 @@ export const NPCS: NpcDef[] = [
     greet: "袁洪把鐵棍一橫：「姜尚的人？來得好！」",
     chat: ["袁洪蹲在帥椅上，剝了一顆桃子，忽然發現有人看著，連忙坐正了。"],
     ask: { "梅山|兄弟": "袁洪道：「我們七兄弟，修了一千年，不過想在人間做一回大將軍。」" },
-    skills: { spear: 200, parry: 190, dodge: 210, force: 190, unarmed: 160 }, weapon: { name: "鑌鐵棍", kind: "spear", damage: 46 }, exp: 1_800_000, respawn: 1800,
+    skills: { staff: 200, houquangun: 200, parry: 190, dodge: 210, force: 190, unarmed: 160 }, weapon: { name: "鑌鐵棍", kind: "staff", damage: 46 }, exp: 1_800_000, respawn: 1800,
   },
   // ---------- people of the places added in world generations 47-50 (owner 2026-12-21: 「加」 people and stories; batch people8) ----------
   {
@@ -6306,7 +6307,7 @@ export const NPCS: NpcDef[] = [
     greet: "龔旺道：「摸一下，三文錢。」",
     chat: ["龔旺伸了個懶腰，身上的老虎也跟著伸了個懶腰。"],
     ask: { "刺青|張清|飛槍": "龔旺道：「飛槍丟出去就沒有了，所以我每回都要想清楚。張將軍的石子，一袋子有幾十顆，他就不用想。」" },
-    skills: { spear: 110, parry: 100, dodge: 80, unarmed: 90, archery: 110, feiqiangshu: 120 }, weapon: { name: "飛槍", kind: "spear", damage: 22 }, exp: 180000, respawn: 900,
+    skills: { spear: 110, parry: 100, dodge: 80, unarmed: 90, archery: 110, feiqiangshu: 120 }, weapon: { name: "飛槍", kind: "archery", damage: 22 }, exp: 180000, respawn: 900,
     teaches: ["archery", "feiqiangshu"],
   },
   {
@@ -6316,7 +6317,7 @@ export const NPCS: NpcDef[] = [
     greet: "丁得孫咧嘴一笑，疤也跟著笑。",
     chat: ["丁得孫繞開一叢長草：「我不怕箭，怕蛇。」"],
     ask: { "疤|飛叉": "丁得孫道：「頭一箭，是仗著年輕；第二箭，是替別人擋的；第三箭，是忘了低頭。每道疤我都記得是誰射的，就是記不得為了什麼打。」" },
-    skills: { spear: 110, parry: 100, dodge: 80, unarmed: 90, archery: 110, feichashu: 120 }, weapon: { name: "飛叉", kind: "spear", damage: 22 }, exp: 180000, respawn: 900,
+    skills: { spear: 110, parry: 100, dodge: 80, unarmed: 90, archery: 110, feichashu: 120 }, weapon: { name: "飛叉", kind: "archery", damage: 22 }, exp: 180000, respawn: 900,
     teaches: ["archery", "feichashu"],
   },
   {
@@ -6371,7 +6372,7 @@ export const NPCS: NpcDef[] = [
     greet: "李忠道：「喝酒？……你請？」",
     chat: ["李忠把一塊碎銀子翻來覆去看了三遍，又放回懷裡。"],
     ask: { "魯智深|史進|小氣": "李忠紅著臉：「魯提轄叫大家湊錢救金老，史大郎拿出十兩，我摸了半天，摸出二兩。他把那二兩丟還給我……我到現在還記得那個響聲。」" },
-    skills: { spear: 105, parry: 95, dodge: 75, unarmed: 85, staff: 80, huabang: 90 }, weapon: { name: "桿棒", kind: "spear", damage: 18 }, exp: 160000, respawn: 900,
+    skills: { spear: 105, parry: 95, dodge: 75, unarmed: 85, staff: 105, huabang: 90 }, weapon: { name: "桿棒", kind: "staff", damage: 18 }, exp: 160000, respawn: 900,
     teaches: ["staff", "huabang"],
   },
   {
@@ -6417,7 +6418,7 @@ export const NPCS: NpcDef[] = [
     greet: "蔡慶扶了扶鬢邊的花：「今天是茉莉。」",
     chat: ["蔡慶在牢房窗口放了一個小花盆。"],
     ask: { "花|哥哥": "蔡慶道：「牢裡什麼顏色都沒有。我戴朵花進去，他們就知道外面是幾月了。」" },
-    skills: { blade: 100, parry: 90, dodge: 70, unarmed: 80, staff: 90, shuihuogun: 100 }, weapon: { name: "水火棍", kind: "blade", damage: 18 }, exp: 150000, respawn: 900,
+    skills: { blade: 100, parry: 90, dodge: 70, unarmed: 80, staff: 100, shuihuogun: 100 }, weapon: { name: "水火棍", kind: "staff", damage: 18 }, exp: 150000, respawn: 900,
     teaches: ["staff", "shuihuogun"],
   },
   {

@@ -464,6 +464,14 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - Learnt three ways: `teaches` (anyone), `teachAfter` (after his errand), or as his disciple. An art in `skills` does not make an NPC stronger: only `enabled` does.
 - Balance (each against three common arts, 20000 and 150000 經驗): all within 41–61 %.
 
+## Fights that differ (2026-12-22, owner: 「think about improve」, 「you can do all」)
+- Every basic attack skill `leaves` its mark now and then (ConditionDef `pct`, `attack`, `guard`, `harm`, `wound`): 拳 winded, 劍 opening, 刀 / 槍 bleed, 棍 numb, 鞭 tangled,
+  錘 cracked, 射藝 lamed. A 絕招 with no stun or condition of its own leaves its weapon's mark half the time.
+- An NPC with an art for the weapon in hand fights with it, at the level of his plain skill (`npcMartial`), so no one grew stronger.
+- From 20000 經驗 NPCs use 絕招 (`npcPerform`): two rounds of gathering, told in words that hint, then it lands. The player answers with 招架 / 閃避 / 搶攻
+  (`answerOf`: a string of blows, one great blow, a trick); a right answer cancels it and opens him up. Those with no art use the basic skills'
+  `performs`, which no player can have. 王教頭 explains under 絕招. Measured: 呼延灼 at 600000: 55 % without answering, 80 % with. test/fight.test.mjs.
+
 ## Open (checked 2026-12-22; none of it blocks anything)
 - More opposed pairs where a story has two sides. 《運天月影》 only when the owner says so.
 - Not tried on a real phone by Claude: the buttons and menus of 2026-12-22, 親手試一試.

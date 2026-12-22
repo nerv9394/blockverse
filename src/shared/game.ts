@@ -28,10 +28,10 @@ import { loseThrone, takeThrone, throneDay, throneRules } from "./rules/throne.j
 import { sagaAct, sagaGuest, sagaRules, sagaStep } from "./rules/saga.js";
 import { recallRules } from "./rules/recall.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, guardOf, partyRules } from "./rules/party.js";
-import { bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, mealOf, mealTick, stagger, startMeal } from "./rules/body.js";
+import { answerOf, bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, mealOf, mealTick, performsOf, stagger, startMeal, unleash } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
-import { phrase, potCap, strike, type Fighter } from "./combat.js";
+import { attackBasic, phrase, potCap, strike, type Fighter } from "./combat.js";
 import { type Attributes } from "./character.js";
 
 import { t as tr, localize, names, said } from "./i18n.js";
@@ -109,6 +109,7 @@ export type Action =
   | { type: "door"; player: string; dir: Dir; op: "open" | "close" | "lock" | "unlock" }
   /** 絕招: by name (empty: the first one known), at the one fought or the one named. */
   | { type: "perform"; player: string; name: string; target?: string }
+  | { type: "answer"; player: string; how: "block" | "dodge" | "rush" }
   /** Fill a flask: water from nearby water, or a drink from someone who sells it. */
   | { type: "fill"; player: string; item: string; liquid?: string }
   /** Follow another player (no target: stop); team up (both ask) or leave the team. */
@@ -976,6 +977,7 @@ export class Game {
         if (f.cure && mm.conditions?.[f.cure]) { delete mm.conditions[f.cure]; this.emit({ to: p.id, text: C.conditions.get(f.cure)?.end ?? "" }); }
         if (f.condition) catchCondition(mm, f.condition.id, (mm.conditions?.[f.condition.id] ?? 0) + f.condition.ticks);
         if (mm.fight && !f.heal && !f.cure) return { ok: false, message: tr("正在打鬥，還有心情吃東西？") };
+        if (f.heal) for (const id of Object.keys(mm.conditions ?? {})) if (C.conditions.get(id)?.wound) { delete mm.conditions![id]; this.emit({ to: p.id, text: C.conditions.get(id)!.end }); }
         if (f.heal) mm.qi.eff = Math.min(mm.qi.max, mm.qi.eff + f.heal);
         if (f.qi) mm.qi.cur = Math.min(mm.qi.eff, mm.qi.cur + f.qi);
         if (f.jing) mm.jing.cur = Math.min(mm.jing.eff, mm.jing.cur + f.jing);
@@ -1736,6 +1738,7 @@ export class Game {
     }
     for (const id of ids) {
       const a = this.fighter(id);
+      if (a?.m.windup && !a.m.fight) delete a.m.windup;
       if (!a?.m.fight || a.m.faint || a.m.stun) continue;
       // knocked out by one's own 內力 thrown back (反震), here or in a 絕招
       if (a.m.qi.cur <= 0) { this.knockOut(a); continue; }
@@ -1756,6 +1759,7 @@ export class Game {
         gd.m.fight ??= { target: a.id, kill };
         dd = gd;
       }
+      if (!a.player && this.npcPerform(a, dd)) continue;
       const blow = strike(a, dd, () => this.rand());
       this.fightText(a, d, blow.text);
       if (blow.rebound && a.m.qi.cur <= 0) { this.knockOut(a); continue; }
@@ -1773,6 +1777,45 @@ export class Game {
         this.fightText(a, d, tr("$n腳下一軟，倒在地上，暈了過去。"));
       }
     }
+  }
+
+  /** An NPC that knows a 絕招 gathers itself (two rounds, told in words that hint at what is coming), then lets go. A player who
+   *  answers it rightly turns it into an opening of their own. True when this round is spent on it. */
+  private npcPerform(a: Fighter, d: Fighter): boolean {
+    const m = a.m, w = m.windup;
+    const own = (sk: string, i: number) => C.skills.get(sk)?.performs?.[i];
+    if (w) {
+      if (--w.left > 0) return true;
+      const p = own(w.skill, w.i);
+      delete m.windup;
+      m.pfCool = NPC_PERFORM_REST;
+      const said = d.player ? d.m.answer : undefined;
+      delete d.m.answer;
+      if (!p) return false;
+      if (said && said === answerOf(p) && !d.m.stun && !d.m.faint) {
+        this.fightText(d, a, tr(said === "block" ? "$N早就封住了門戶，任$n一招接一招，全打在空處！$n招式用老，露出好大一個破綻！" : said === "dodge" ? "$N身子一矮，$n這一擊從頭頂呼嘯而過，收不住腳，露出好大一個破綻！" : "$N搶先一步，一下打斷了$n的把戲！$n手忙腳亂，露出好大一個破綻！"));
+        catchCondition(m, "opening", 4);
+        const back = strike(d, a, () => this.rand(), { hit: 60, dmg: 50 });
+        this.fightText(d, a, back.text);
+        d.m.pot = Math.min(potCap(d.m), d.m.pot + 3);
+        if (m.qi.cur <= 0) this.knockOut(a);
+        return true;
+      }
+      unleash(this, a, d, p);
+      if (d.m.qi.cur <= 0 && !d.m.faint) this.knockOut(d);
+      return true;
+    }
+    if (m.pfCool || m.exp < NPC_PERFORM_EXP || !d.player) return false;
+    const basic = attackBasic(a);
+    const all = performsOf(m).map((x) => ({ ...x, i: C.skills.get(x.skill)!.performs!.indexOf(x.p) }))
+      .filter((x) => !!basic && (x.skill === basic.id || C.skills.get(x.skill)?.basic?.includes(basic.id)) && (m.skills[x.skill]?.lv ?? 0) >= x.p.minLevel);
+    if (!all.length || this.rand() >= NPC_PERFORM_CHANCE) return false;
+    const x = all[Math.floor(this.rand() * all.length)];
+    m.windup = { skill: x.skill, i: x.i, left: 2 };
+    const how = answerOf(x.p);
+    this.fightText(a, d, tr(how === "block" ? "$N腳步細碎，手上越來越快，眼看就要連出幾招！" : how === "dodge" ? "$N深深吸一口氣，全身的力氣都聚到了一處！" : "$N眼神飄忽，肩膀微微一沉，像在等$n上當！")
+      + tr("（招架、閃避、搶攻，快！）"));
+    return true;
   }
 
   /** f falls senseless (反震 took its last 氣): out of the fight, the foe's bout with it ends. */
@@ -1962,6 +2005,10 @@ function localizeAction(a: Action): Action {
   return (out as unknown as Action) ?? a;
 }
 
+/** NPCs from this 經驗 on use the 絕招 they know: how often a round begins one, and how many rounds they rest after. */
+export const NPC_PERFORM_EXP = 20_000;
+export const NPC_PERFORM_CHANCE = 0.25;
+export const NPC_PERFORM_REST = 6;
 /** Experience from which an NPC fights its plain basic skills in full (see npcMartial). */
 export const NPC_MASTERY = 50_000;
 
@@ -1983,6 +2030,15 @@ export function npcMartial(def: NpcDef): Martial {
   // 80, a boss far below its experience): from NPC_MASTERY experience a basic with no art enabled counts as its own art,
   // as a player's special at the same level would; small beasts and bandits keep the half
   if (m.exp >= NPC_MASTERY) for (const id of Object.keys(m.skills)) if (C.skills.get(id) && !C.skills.get(id)!.basic && !C.skills.get(id)!.art && !m.enabled[id]) m.enabled[id] = id;
+  // one with an art of his own for the weapon in hand fights with that art, no stronger than the plain skill it stands on
+  // (2026-12-22: 呼延灼 knew 水磨雙鞭 and never used it); what he can teach stays as his record says
+  const kind = def.weapon?.kind ?? null;
+  const base = C.skills.find((s) => !s.basic && !!s.moves?.length && (s.weapon ?? null) === kind);
+  if (base && m.enabled[base.id] === base.id) {
+    const art = Object.keys(def.skills ?? {}).map((id) => C.skills.get(id)!).filter((s) => s?.basic?.includes(base.id) && !!s.moves?.length && (s.weapon ?? null) === kind)
+      .sort((x, y) => def.skills![y.id] - def.skills![x.id])[0];
+    if (art) { m.skills[art.id] = { lv: m.skills[base.id].lv, pts: 0 }; m.enabled[base.id] = art.id; }
+  }
   const bonus = Math.floor(Math.sqrt(m.exp));
   const set = (p: Martial["qi"], max: number) => { p.max = p.eff = p.cur = max; };
   set(m.qi, def.qi ?? m.qi.max + bonus);

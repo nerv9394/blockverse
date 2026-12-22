@@ -50,6 +50,13 @@ function special(f: Fighter, basic: string): SkillDef | undefined {
   return (sp.weapon ?? null) === (f.weapon?.kind ?? null) || basic === "dodge" ? sp : undefined;
 }
 
+/** What the body's conditions make of one's blows, guard, or the harm one takes. */
+export function bodyFactor(m: Martial, of: "attack" | "guard" | "harm"): number {
+  let f = 1;
+  for (const id of Object.keys(m.conditions ?? {})) f *= 1 + (C.conditions.get(id)?.[of] ?? 0) / 100;
+  return f;
+}
+
 export interface Blow {
   /** Text with $N (attacker) and $n (defender) still in it. */
   text: string;
@@ -91,14 +98,14 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
 
   const meal = a.m.meal ? C.meals.get(a.m.meal.id) : undefined; // 飽食加成 (酒膽, 酒足飯飽…)
   const ap = power(attLv, a.m.exp, a.attrs.str) * (100 + (move.hit ?? 0) + (opts.hit ?? 0) + (meal?.hit ?? 0)) / 100
-    * (a.m.conditions?.drunk ? 0.8 : 1);
+    * (a.m.conditions?.drunk ? 0.8 : 1) * bodyFactor(a.m, "attack");
   const learn = (f: Fighter, id: string | undefined) => { if (f.player && id) improve(f.m, id, 1); };
   learn(a, basic?.id);
   learn(a, sp?.id);
 
   // dodge
   const dodgeSp = special(d, "dodge");
-  const guardDown = d.m.berserk ? 0.7 : 1;
+  const guardDown = (d.m.berserk ? 0.7 : 1) * bodyFactor(d.m, "guard");
   const dp = power(effLevel(d.m, "dodge"), d.m.exp, d.attrs.dex) * guardDown;
   if (rand() * (ap + dp) < dp) {
     const texts = d.defend ?? dodgeSp?.dodge ?? C.skills.get("dodge")?.dodge ?? [tr("$n閃開了。")];
@@ -147,7 +154,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
       }
     }
   }
-  dmg = Math.max(1, dmg - d.armor);
+  dmg = Math.max(1, Math.floor((dmg - d.armor) * bodyFactor(d.m, "harm")));
   if (d.m.ward) dmg = Math.max(1, Math.floor(dmg / 2)); // a 護身符
   d.m.qi.cur -= dmg;
   d.m.qi.eff = Math.max(0, d.m.qi.eff - Math.floor(dmg / (a.weapon ? 3 : 5)));
@@ -159,6 +166,11 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
     const c = (d.m.conditions ??= {});
     c[move.condition.id] = Math.max(c[move.condition.id] ?? 0, move.condition.ticks);
     blowCondition = move.condition.id;
+  }
+  const leaves = basic?.leaves;
+  if (leaves && !blowCondition && !d.m.conditions?.[leaves.id] && !opts.move && rand() < leaves.chance) {
+    (d.m.conditions ??= {})[leaves.id] = leaves.ticks;
+    blowCondition = leaves.id;
   }
   if (d.m.qi.cur > 0) text += tr("（$n看起來{0}）", healthWord(d.m.qi));
   // experience: only for hitting someone not far below you

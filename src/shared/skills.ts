@@ -46,6 +46,8 @@ export interface SkillDef {
   weapon?: string;
   /** Its weapon bruises and breaks, it does not cut (棍, 鞭, 錘): a hit is told as a blow. */
   blunt?: boolean;
+  /** Basic attack skills: what a blow of this weapon now and then leaves (刀 bleeds, 棍 numbs the bones, 鞭 tangles…). */
+  leaves?: { id: string; ticks: number; chance: number };
   moves?: Move[];
   /** 絕招 (perform): special moves for those who know this skill well enough. */
   performs?: PerformDef[];

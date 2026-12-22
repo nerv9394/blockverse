@@ -14,6 +14,14 @@ export interface ConditionDef {
   name: string;
   /** Change to the pools every tick (negative hurts). */
   perTick: { qi?: number; jing?: number; shen?: number };
+  /** Change each tick in percent of the pool's whole (a wound that bleeds is as bad for the strong as for the weak). */
+  pct?: { qi?: number; shen?: number };
+  /** While it lasts, in percent: one's own blows (`attack`), one's dodging and parrying (`guard`), the harm taken (`harm`). */
+  attack?: number;
+  guard?: number;
+  harm?: number;
+  /** A wound: anything that heals (金創藥) closes it. */
+  wound?: boolean;
   /** Chance each tick that walking goes a random way (drunk). */
   stagger?: number;
   /** $N: who caught it. */
@@ -53,6 +61,8 @@ export function conditionTick(g: Game, f: Fighter): void {
     if (!def || left <= 0) { delete cs[id]; continue; }
     for (const k of ["qi", "jing", "shen"] as const) {
       const d = def.perTick[k] ?? 0;
+      const e = d || !def.pct ? 0 : k === "jing" ? 0 : Math.trunc(f.m[k].max * (def.pct[k] ?? 0) / 100);
+      if (e) f.m[k].cur = Math.max(k === "qi" ? 1 : 0, Math.min(f.m[k].eff, f.m[k].cur + e));
       if (d) f.m[k].cur = Math.max(k === "qi" ? 1 : 0, Math.min(f.m[k].eff, f.m[k].cur + d));
     }
     if (f.player && def.tick?.length && g.rand() < 0.2) g.emit({ to: f.id, text: def.tick[Math.floor(g.rand() * def.tick.length)] });
@@ -69,7 +79,8 @@ export function conditionTick(g: Game, f: Fighter): void {
 export function hurtPools(m: Martial): Set<string> {
   const out = new Set<string>();
   for (const id of Object.keys(m.conditions ?? {})) {
-    for (const [k, v] of Object.entries(C.conditions.get(id)?.perTick ?? {})) if ((v ?? 0) < 0) out.add(k);
+    const def = C.conditions.get(id);
+    for (const [k, v] of Object.entries({ ...def?.perTick, ...def?.pct })) if ((v ?? 0) < 0) out.add(k);
   }
   return out;
 }
@@ -84,9 +95,43 @@ export function stagger(g: Game, m: Martial, dir: DirId): DirId {
   return dir;
 }
 
+/** What answers a 絕招 seen coming (newcomers are told by 王教頭): a string of blows is blocked, one great blow dodged, a trick rushed. */
+export type Answer = "block" | "dodge" | "rush";
+export function answerOf(p: PerformDef): Answer {
+  return p.stun || p.condition ? "rush" : (p.hits ?? 1) > 1 ? "block" : "dodge";
+}
+
+/** The blows of a 絕招 land. One with no trick of its own often leaves what its weapon leaves (`SkillDef.leaves`). */
+export function unleash(g: Game, me: Fighter, first: Fighter, p: PerformDef): void {
+  g.fightText(me, first, p.text.replace(/\$w/g, me.weapon?.name ?? tr("雙手")));
+  let foe: Fighter | undefined = first, hits = 0;
+  for (let i = 0; i < (p.hits ?? 1); i++) {
+    const blow = strike(me, foe, () => g.rand(), { hit: p.hit, dmg: p.dmg });
+    g.fightText(me, foe, blow.text);
+    if (blow.hit) hits += 1;
+    if (blow.condition) g.fightText(me, foe, C.conditions.get(blow.condition)?.start.replace(/\$N/g, "$n") ?? "");
+    foe = g.fighter(foe.id);
+    if (!foe || foe.m.qi.cur <= 0) break;
+  }
+  if (!foe || !hits) return;
+  if (p.stun) foe.m.stun = Math.max(foe.m.stun ?? 0, stunFor(foe.m, p.stun));
+  const own = attackBasic(me)?.leaves;
+  const c = p.condition ?? (p.stun || !own ? undefined : { id: own.id, ticks: own.ticks + 2, chance: 0.5 });
+  if (c && !foe.m.conditions?.[c.id] && g.rand() < (c.chance ?? 1)) {
+    catchCondition(foe.m, c.id, c.ticks);
+    g.fightText(me, foe, C.conditions.get(c.id)?.start.replace(/\$N/g, "$n") ?? "");
+  }
+}
+
 export function bodyRules(g: Game, p: Player, a: Action): Result | undefined {
   const m = p.martial!;
   switch (a.type) {
+    case "answer": {
+      const foe = m.fight ? g.fighter(m.fight.target) : undefined;
+      if (!foe?.m.windup) return { ok: false, message: tr("對方沒有在蓄勢，不用急著應招。") };
+      m.answer = a.how;
+      return { ok: true, message: a.how === "block" ? tr("你沉腰坐馬，封住門戶。") : a.how === "dodge" ? tr("你腳跟離地，隨時準備閃開。") : tr("你不退反進，搶步攻上！") };
+    }
     case "perform": {
       const all = performsOf(m);
       if (!all.length) return { ok: false, message: tr("你還不會任何絕招。（要 enable 有絕招的武功）") };
@@ -100,27 +145,14 @@ export function bodyRules(g: Game, p: Player, a: Action): Result | undefined {
       const me = g.fighter(p.id)!;
       const basic = attackBasic(me);
       if (!basic || !C.skills.get(pf.skill)?.basic?.includes(basic.id)) return { ok: false, message: tr("你手上的兵器使不出這招。") };
-      let foe = a.target ? g.findTarget(p, a.target) : m.fight ? g.fighter(m.fight.target) : undefined;
+      const foe = a.target ? g.findTarget(p, a.target) : m.fight ? g.fighter(m.fight.target) : undefined;
       if (!foe || foe.x !== p.x || foe.y !== p.y) return { ok: false, message: tr("你要對誰使？（在打鬥中使，或者 perform <絕招> <人>）") };
       m.neili -= pf.p.neili;
       m.shen.cur -= PERFORM_SHEN;
       m.pfCool = PERFORM_COOLDOWN;
       m.fight ??= { target: foe.id, kill: true };
       foe.m.fight ??= { target: p.id, kill: m.fight.kill };
-      g.fightText(me, foe, pf.p.text.replace(/\$w/g, me.weapon?.name ?? tr("雙手")));
-      let hits = 0;
-      for (let i = 0; i < (pf.p.hits ?? 1); i++) {
-        const blow = strike(me, foe, () => g.rand(), { hit: pf.p.hit, dmg: pf.p.dmg });
-        g.fightText(me, foe, blow.text);
-        if (blow.hit) hits += 1;
-        if (blow.condition) g.fightText(me, foe, C.conditions.get(blow.condition)?.start.replace(/\$N/g, "$n") ?? "");
-        foe = g.fighter(foe.id);
-        if (!foe || foe.m.qi.cur <= 0) break;
-      }
-      if (foe && hits) {
-        if (pf.p.stun) foe.m.stun = Math.max(foe.m.stun ?? 0, stunFor(foe.m, pf.p.stun));
-        if (pf.p.condition && g.rand() < (pf.p.condition.chance ?? 1)) catchCondition(foe.m, pf.p.condition.id, pf.p.condition.ticks);
-      }
+      unleash(g, me, foe, pf.p);
       return { ok: true };
     }
     case "fill": {

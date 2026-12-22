@@ -4,7 +4,13 @@ import type { SkillDef } from "../skills.js";
 
 export const SKILLS: SkillDef[] = [
   {
-    id: "unarmed", name: "基本拳腳", aliases: ["拳", "拳腳"],
+    id: "unarmed", name: "基本拳腳", leaves: { id: "winded", ticks: 4, chance: 0.1 }, aliases: ["拳", "拳腳"],
+    // no player enables a basic skill: these are for masters with no art of their own (npcPerform)
+    performs: [
+      { name: "連撲", minLevel: 40, neili: 0, hits: 2, hit: 10, text: "$N狂吼一聲，不顧一切地向$n連撲過來！" },
+      { name: "猛撞", minLevel: 40, neili: 0, dmg: 45, text: "$N用盡全身力氣，一頭撞向$n！" },
+      { name: "詐敗", minLevel: 40, neili: 0, hit: 15, stun: 1, text: "$N轉身就逃，忽然一個回身，$n已經來不及收腳！" },
+    ],
     moves: [
       { text: "$N揮拳打向$n的$l。" },
       { text: "$N提起右腳，一腳踢向$n的$l。" },
@@ -13,12 +19,24 @@ export const SKILLS: SkillDef[] = [
     parry: ["$n雙手一格，擋開了這招。"],
   },
   {
-    id: "sword", name: "基本劍法", aliases: ["劍", "劍法"], weapon: "sword",
+    id: "sword", name: "基本劍法", leaves: { id: "opening", ticks: 4, chance: 0.1 }, aliases: ["劍", "劍法"], weapon: "sword",
+    // no player enables a basic skill: these are for masters with no art of their own (npcPerform)
+    performs: [
+      { name: "連環三劍", minLevel: 40, neili: 0, hits: 2, hit: 10, text: "$N劍走連環，$w一劍快似一劍，罩向$n！" },
+      { name: "長虹", minLevel: 40, neili: 0, dmg: 45, text: "$N人劍合一，$w化作一道長虹，直貫$n！" },
+      { name: "迷眼", minLevel: 40, neili: 0, hit: 15, stun: 1, text: "$N把$w一偏，日光正射在$n眼上！" },
+    ],
     moves: [{ text: "$N舉起$w，一劍劈向$n的$l。" }, { text: "$N$w一挺，直刺$n的$l。" }],
     parry: ["$n用$w一撥，架開了這招。"],
   },
   {
-    id: "blade", name: "基本刀法", aliases: ["刀", "刀法"], weapon: "blade",
+    id: "blade", name: "基本刀法", leaves: { id: "bleed", ticks: 5, chance: 0.1 }, aliases: ["刀", "刀法"], weapon: "blade",
+    // no player enables a basic skill: these are for masters with no art of their own (npcPerform)
+    performs: [
+      { name: "亂披風", minLevel: 40, neili: 0, hits: 2, hit: 10, text: "$N$w舞成一團，像一件亂飛的披風，捲向$n！" },
+      { name: "力劈", minLevel: 40, neili: 0, dmg: 45, text: "$N雙手舉$w，力劈而下，$n頭頂一涼！" },
+      { name: "拖刀", minLevel: 40, neili: 0, hit: 15, stun: 1, text: "$N拖著$w敗走，$n剛追上兩步，刀光忽然從下面翻了上來！" },
+    ],
     moves: [{ text: "$N揮動$w，斬向$n的$l。" }, { text: "$N$w一翻，橫削$n的$l。" }],
     parry: ["$n用$w一擋，「噹」一聲格開了這招。"],
   },
@@ -323,7 +341,13 @@ export const SKILLS: SkillDef[] = [
   },
   // 梁山泊 (《水滸傳》)
   {
-    id: "spear", name: "基本槍法", aliases: ["槍", "槍法"], weapon: "spear",
+    id: "spear", name: "基本槍法", leaves: { id: "bleed", ticks: 4, chance: 0.1 }, aliases: ["槍", "槍法"], weapon: "spear",
+    // no player enables a basic skill: these are for masters with no art of their own (npcPerform)
+    performs: [
+      { name: "梅花", minLevel: 40, neili: 0, hits: 2, hit: 10, text: "$N$w一抖，槍尖開出幾朵梅花，朵朵都向著$n！" },
+      { name: "透心", minLevel: 40, neili: 0, dmg: 45, text: "$N挺$w疾衝，要把$n一槍透心！" },
+      { name: "回馬", minLevel: 40, neili: 0, hit: 15, stun: 1, text: "$N撥馬便走，$w卻從背後倒刺出來，正對著$n！" },
+    ],
     moves: [
       { text: "$N挺起$w，一槍直搠$n的$l。", hit: 5 },
       { text: "$N把$w一抖，槍尖亂顫，刺向$n的$l。", dmg: 5 },
@@ -490,7 +514,13 @@ export const SKILLS: SkillDef[] = [
   },
   // ---------- more arts (owner 2026-12-22: 「yes 但好像太少」): staff, whip, hammer and marksmanship, and more of the rest ----------
   {
-    id: "staff", name: "基本棍法", aliases: ["棍", "棍法", "杖"], weapon: "staff", blunt: true,
+    id: "staff", name: "基本棍法", leaves: { id: "numb", ticks: 4, chance: 0.1 }, aliases: ["棍", "棍法", "杖"], weapon: "staff", blunt: true,
+    // no player enables a basic skill: these are for masters with no art of their own (npcPerform)
+    performs: [
+      { name: "攪海", minLevel: 40, neili: 0, hits: 2, hit: 10, text: "$N$w攪得風聲大作，一下接一下打向$n！" },
+      { name: "壓頂", minLevel: 40, neili: 0, dmg: 45, text: "$N高高躍起，$w如泰山壓頂，砸向$n！" },
+      { name: "掃堂", minLevel: 40, neili: 0, hit: 15, stun: 1, text: "$N忽然蹲下，$w貼地一掃，$n雙腳離了地！" },
+    ],
     moves: [
       { text: "$N掄起$w，朝$n的$l橫掃過去。", hit: 5 },
       { text: "$N雙手握住$w，當頭劈向$n的$l。", dmg: 5 },
@@ -498,7 +528,13 @@ export const SKILLS: SkillDef[] = [
     parry: ["$n把$w一豎，架開了這招。"],
   },
   {
-    id: "whip", name: "基本鞭法", aliases: ["鞭", "鞭法"], weapon: "whip", blunt: true,
+    id: "whip", name: "基本鞭法", leaves: { id: "tangled", ticks: 3, chance: 0.1 }, aliases: ["鞭", "鞭法"], weapon: "whip", blunt: true,
+    // no player enables a basic skill: these are for masters with no art of their own (npcPerform)
+    performs: [
+      { name: "驟雨", minLevel: 40, neili: 0, hits: 2, hit: 10, text: "$N$w如驟雨一般，劈頭蓋臉落向$n！" },
+      { name: "驚雷", minLevel: 40, neili: 0, dmg: 45, text: "$N$w在頭上一轉，如一聲驚雷，直劈$n！" },
+      { name: "鎖喉", minLevel: 40, neili: 0, hit: 15, stun: 1, text: "$N$w像蛇一樣，悄悄繞到了$n的頸後！" },
+    ],
     moves: [
       { text: "$N揚起$w，抽向$n的$l。", hit: 5 },
       { text: "$N把$w斜斜一帶，打向$n的$l。", dmg: 5 },
@@ -506,7 +542,13 @@ export const SKILLS: SkillDef[] = [
     parry: ["$n把$w一格，擋下了這招。"],
   },
   {
-    id: "hammer", name: "基本錘法", aliases: ["錘", "錘法"], weapon: "hammer", blunt: true,
+    id: "hammer", name: "基本錘法", leaves: { id: "cracked", ticks: 4, chance: 0.1 }, aliases: ["錘", "錘法"], weapon: "hammer", blunt: true,
+    // no player enables a basic skill: these are for masters with no art of their own (npcPerform)
+    performs: [
+      { name: "擂鼓", minLevel: 40, neili: 0, hits: 2, hit: 10, text: "$N把$n當一面大鼓，$w擂個不停！" },
+      { name: "開山", minLevel: 40, neili: 0, dmg: 45, text: "$N大喝「開！」$w像要劈開一座山，砸向$n！" },
+      { name: "震地", minLevel: 40, neili: 0, hit: 15, stun: 1, text: "$N$w砸在地上，震得$n站立不穩！" },
+    ],
     moves: [
       { text: "$N舉起$w，砸向$n的$l。", dmg: 8 },
       { text: "$N拖著$w一轉身，順勢掄向$n的$l。", hit: 3, dmg: 3 },
@@ -514,7 +556,13 @@ export const SKILLS: SkillDef[] = [
     parry: ["$n用$w一擋，「噹」的一聲，震得兩人都退了一步。"],
   },
   {
-    id: "archery", name: "基本射藝", aliases: ["射", "射藝", "暗器"], weapon: "archery",
+    id: "archery", name: "基本射藝", leaves: { id: "lamed", ticks: 4, chance: 0.1 }, aliases: ["射", "射藝", "暗器"], weapon: "archery",
+    // no player enables a basic skill: these are for masters with no art of their own (npcPerform)
+    performs: [
+      { name: "連發", minLevel: 40, neili: 0, hits: 2, hit: 10, text: "$N手不停揮，一下接一下射向$n！" },
+      { name: "穿楊", minLevel: 40, neili: 0, dmg: 45, text: "$N凝神屏息，$w對準$n，只發一下！" },
+      { name: "聲東擊西", minLevel: 40, neili: 0, hit: 15, stun: 1, text: "$N往東邊虛發一下，$n扭頭去看，真的那下卻從西邊來了！" },
+    ],
     moves: [
       { text: "$N舉起$w，瞄準$n的$l，手一鬆。", hit: 8 },
       { text: "$N退後半步，$w對著$n的$l就是一下。", hit: 3, dmg: 3 },

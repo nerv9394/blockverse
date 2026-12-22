@@ -57,6 +57,7 @@
  {0}（斷線）　	 {0} (disconnected)  
 $N$w一抖，一招「一身是膽」，連刺$n的$l。	$N shakes $w in "All Courage", stabbing again and again at $n's $l.
 $N$w一抖，槍尖噴出一團火光，刺向$n的$l。	$N shakes $w, and a ball of fire spurts from the tip, stabbing at $n's $l.
+$N$w一抖，槍尖開出幾朵梅花，朵朵都向著$n！	$N shakes $w, and its point opens in plum blossoms, every one of them facing $n!
 $N$w一指，一道劍氣破空而出，直取$n的$l。	$N points $w, and a sword aura bursts through the air straight at $n's $l.
 $N$w一指，劍光如一匹白練，直射$n的$l。	$N points $w, and the sword light shoots straight at $n's $l like a bolt of white silk.
 $N$w一指，陰風陣陣，掠向$n的$l。	$N points with $w, and a chill wind goes over $n's $l.
@@ -69,8 +70,14 @@ $N$w一翻，一招「鬼剔牙」，斜削$n的$l。	$N turns $w: "Ghost Picks 
 $N$w一翻，橫削$n的$l。	$N turns $w and slices across $n's $l.
 $N$w一轉，一招「掏耳朵」，橫掃$n的$l。	$N turns $w: "Dig Out the Ears"! It sweeps across $n's $l.
 $N$w一轉，如月光滿地，罩向$n的$l。	$N turns $w, and it is moonlight on the ground, all about $n's $l.
+$N$w像蛇一樣，悄悄繞到了$n的頸後！	$N's $w has crept like a snake behind $n's neck!
+$N$w在頭上一轉，如一聲驚雷，直劈$n！	$N turns $w once overhead, and it falls on $n like a thunderclap!
+$N$w如驟雨一般，劈頭蓋臉落向$n！	$N's $w comes down like sudden rain all over $n!
+$N$w攪得風聲大作，一下接一下打向$n！	$N stirs up a gale with $w, and it falls blow upon blow on $n!
 $N$w的月牙一勾，鎖向$n的$l。	The crescent of $w hooks in to lock $n's $l.
+$N$w砸在地上，震得$n站立不穩！	$N smashes $w into the ground, and $n cannot stand for the shaking!
 $N$w緩緩畫圓，一招「磨杵成針」，看似極慢，卻已到了$n的$l。	$N draws a slow circle with $w, "Grinding the Pestle into a Needle": it looks very slow, yet it has already reached $n's $l.
+$N$w舞成一團，像一件亂飛的披風，捲向$n！	$N whirls $w like a flying cloak, and wraps it at $n!
 $N$w輕揮，劍氣如一縷清風，拂向$n的$l。	$N waves $w lightly, the sword aura brushing at $n's $l like a breath of fresh wind.
 $N「呀」地大叫，$w掄向$n的$l。	$N yells and swings $w at $n's $l.
 $N「嘿」地一聲，$w從下往上兜向$n的$l。	$N grunts, and $w comes scooping up at $n's $l.
@@ -111,6 +118,7 @@ $N也跟著你笑了起來。	$N laughs along with you.
 $N五尾齊揚，猛撲向$n的$l！	$N raises all five tails and pounces at $n's $l!
 $N五指如鉤，扣向$n的$l。	$N's five fingers hook like talons, clamping at $n's $l.
 $N五指箕張，指尖泛著慘白的光，抓向$n的$l。	$N spreads five fingers wide, their tips glowing deathly pale, and claws at $n's $l.
+$N人劍合一，$w化作一道長虹，直貫$n！	$N and $w are one, a long rainbow straight through at $n!
 $N人立而起，前蹄踏向$n的$l！	$N rears up like a man and stamps its forehooves down on $n's $l!
 $N以逸待勞，$w等著$n，忽然斬向$l。	$N waits, rested, and lets $n come. Suddenly $w is at the $l.
 $N伏低身子，$w貼地捲出，正是一招「鉤鐮拽馬」，槍鉤直奔$n的腳踝，往回一拽！	$N drops low and sends $w sweeping along the ground in "Hook the Horse": the hook catches at $n's ankle and pulls!
@@ -149,6 +157,7 @@ $N兩眼通紅，大吼一聲，一招「火眼」，$w當頭罩下，把$n捆�
 $N冷笑一聲，三粒石子成一線，打向$n的$l。	$N smiles coldly, and three stones in a line make for $n's $l.
 $N冷笑：「自命正道的偽君子！今日叫你知道厲害！」	$N sneers: "A hypocrite who calls himself upright! Today you'll learn what's what!"
 $N凌波微步而來，$w橫削$n的$l。	$N comes lightly as over water, and $w slices at $n's $l.
+$N凝神屏息，$w對準$n，只發一下！	$N holds the breath and aims $w at $n. There is only one!
 $N刀光一閃，一招「黑狐穿林」，$w忽左忽右，突然砍向$n的$l。	$N's blade flashes in "Black Fox Through the Woods", $w darting left and right and suddenly chopping at $n's $l.
 $N刀柄七寶齊閃，使出絕招「七寶連環」，刀光一浪接一浪捲向$n！	The seven jewels on $N's hilt flash together in "Seven Treasures Chain": wave after wave of blade light rolls over $n!
 $N刀鋒一轉，使出「寶光照夜」，$w挾著一陣風聲劈向$n的$l。	$N turns the edge with "Treasure Light in the Night", $w whistling as it chops at $n's $l.
@@ -161,7 +170,9 @@ $N劍訣一引，$w離手三尺，嗡的一聲刺向$n的$l。	$N guides the swo
 $N劍走偏鋒，$w帶起一片碧光，斬向$n的$l。	$N's sword takes an odd angle, $w raising a sheet of jade light that cuts at $n's $l.
 $N劍走偏鋒，「銅網難羈」，$w由下而上挑向$n的$l！	$N's sword takes an odd angle in "No Bronze Net Can Hold Him", $w flicking upward at $n's $l!
 $N劍走輕靈，$w一挑一刺，專找$n的$l下手。	$N's sword moves light and nimble, $w flicking and stabbing, always seeking $n's $l.
+$N劍走連環，$w一劍快似一劍，罩向$n！	$N's thrusts are linked, $w faster and faster, closing on $n!
 $N助跑兩步，一槍擲向$n的$l。	$N runs two steps and hurls a lance at $n's $l.
+$N半邊身子都震麻了，使不上力！	Half of $N's body goes numb, and there is no strength in it!
 $N反手一拿，扭住$n的$l往外一折。	$N seizes backhand, twisting $n's $l and bending it outward.
 $N反手一送，飛槍貼地射向$n的$l。	$N throws backhand, and the lance skims the ground at $n's $l.
 $N口宣佛號，$w當頭壓向$n的$l。	$N calls on the Buddha, and $w comes down on $n's $l.
@@ -198,6 +209,7 @@ $N大吼一聲，一拳搗向$n的$l。	$N bellows and drives a fist at $n's $l.
 $N大吼一聲，低頭一衝，像一頭發狂的巨牛撞向$n！	$N bellows, lowers $N's head, and charges at $n like a maddened giant bull!
 $N大吼一聲，搶先衝向$n！	$N gives a great roar and charges at $n first!
 $N大喊「幫我抬一下！」把$n連人帶$w舉過頭頂，正是一招「抬一下」，然後，手一鬆！	$N calls "Give me a hand with this!" and has $n up overhead, $w and all: "Give Me a Hand". And then lets go!
+$N大喝「開！」$w像要劈開一座山，砸向$n！	$N shouts "Open!", and $w comes at $n as if to split a mountain!
 $N大喝一聲「看槍！」卻朝$n的$l打去。	$N shouts "High!" and throws at $n's $l.
 $N大喝一聲，$w一抖，一招「槍挑小梁王」，槍尖連挑$n兩處要害！	$N gives a great shout and shakes $w: "Spearing the Little Prince of Liang"! The point flicks at two of $n's vital spots!
 $N大喝一聲，$w一招「過關斬將」，橫掃$n的$l。	$N gives a great shout, $w sweeping across $n's $l in "Through the Passes, Slaying the Generals".
@@ -225,12 +237,14 @@ $N張開兩隻蒲扇大手，抓向$n的$l。	$N spreads two hands like palm-lea
 $N張開大口，向$n的$l狠狠咬落！	$N opens its great jaws and bites down hard on $n's $l!
 $N張開虎齒，一口咬向$n的$l！	$N bares its tiger's fangs and bites at $n's $l!
 $N往手心吐了口唾沫，一招「鑿山」，$w一下就把$n和$n背後的牆，一起打了個窟窿！	$N spits on both palms. "Cutting the Hill", and with one blow there is a hole in the wall behind $n, and very nearly in $n!
+$N往東邊虛發一下，$n扭頭去看，真的那下卻從西邊來了！	$N lets one go to the east for show. $n turns to look, and the real one comes from the west!
 $N後腳一撐，踢向$n的$l。	$N rears on its hind legs and kicks at $n's $l.
 $N從半空俯衝而下，雙爪抓向$n的$l！	$N dives out of the sky, both talons raking at $n's $l!
 $N從牌後探身，一槍標向$n的$l。	$N leans out from the shield and darts a javelin at $n's $l.
 $N從身上搓下一粒黑泥丸，一招「伸腿瞪眼丸」，彈進$n嘴裡，$n兩腿一伸，兩眼一瞪！	$N rolls a black pellet of something off the skin. "The Leg-Stretching Pill": it is flicked into $n's mouth, and out go the legs, and wide go the eyes!
 $N忍了又忍，$w忽然刺向$n的$l。	$N bears it, and bears it, and suddenly $w is at $n's $l.
 $N忽地搶到$n懷裡，右手扭住$n，左手插入胯下，用肩胛頂住胸脯，直托起來，正是一招「智撲擎天柱」，把$n頭重腳輕地摜了下去！	$N is suddenly inside $n's arms, takes hold with the right hand and lifts with the left, a shoulder under the chest, straight up off the ground: "Toppling the Pillar of Heaven"! $n is flung down head first.
+$N忽然蹲下，$w貼地一掃，$n雙腳離了地！	$N drops, $w sweeps the floor, and $n's feet are off it!
 $N性子一急，$w沒頭沒腦砸向$n的$l。	$N loses patience and hammers $w anyhow at $n's $l.
 $N恨恨地一跺腳，$w砍向$n的$l。	$N stamps in hatred, and $w hacks at $n's $l.
 $N悄悄閃到$n身後，突然出手！	$N slips silently behind $n and strikes without warning!
@@ -240,13 +254,16 @@ $N懷抱幼主，挺$w左衝右突，如入無人之境，連挑$n三槍！	With
 $N扇子一合，敲向$n的$l。	$N shuts the fan and raps $n's $l.
 $N扇底生風，掃向$n的$l。	A wind gets up beneath the fan and sweeps at $n's $l.
 $N手一招，金圈轉了個彎，又打向$n的$l。	$N beckons, and the ring turns in its flight and comes again at $n's $l.
+$N手不停揮，一下接一下射向$n！	$N's hand never stops: one after another they fly at $n!
 $N手指一勾，兩箭首尾相接，飛向$n的$l。	$N hooks a finger, and two arrows go nose to tail at $n's $l.
 $N手指一彈，石子帶著尖嘯飛向$n的$l。	$N flicks a finger, and a stone goes whistling at $n's $l.
 $N手腕一收，$w倒捲回來，掃向$n的$l。	$N checks the wrist, and $w rolls back at $n's $l.
 $N手臂忽然長了一截，一招「水中撈月」，$n明明已經退開，還是捱了兩下！	$N's arm is suddenly longer. "Moon in the Water": $n was well out of reach, and is hit twice all the same!
 $N打了個酒嗝，一掌推向$n的$l。	$N hiccups and shoves a palm at $n's $l.
 $N打量了你一陣：「功夫有進步，不過還不夠。」	$N looks you over a while: "You've improved, but not enough yet."
+$N把$n當一面大鼓，$w擂個不停！	$N takes $n for a great drum and beats and beats with $w!
 $N把$n當成一塊燒紅的鐵，一招「千錘百鍊」，叮叮噹噹連敲三下！	$N takes $n for a piece of red-hot iron. "A Thousand Blows", clang, clang, clang!
+$N把$w一偏，日光正射在$n眼上！	$N tilts $w, and the light goes full into $n's eyes!
 $N把$w一抖，叉環嘩啦啦亂響，趁$n一愣，叉向$n的$l。	$N shakes $w till its rings clatter, and as $n starts, thrusts at $n's $l.
 $N把$w一抖，槍尖亂顫，刺向$n的$l。	$N shakes $w, the point trembling as it stabs at $n's $l.
 $N把$w一拖，賣個破綻，待$n搶進來，手腕一翻，一招「點撥九紋龍」，$n已經仰面朝天！	$N trails $w and leaves an opening. $n rushes in, and with a turn of the wrist, "Teaching the Nine Dragons", is flat on the ground!
@@ -285,9 +302,11 @@ $N拋起$w，接住，順手敲向$n的$l。	$N tosses $w, catches it, and in pa
 $N拍手叫好：「好東西！這賊終於有報應了！」	$N claps and cheers: "Serves him right! That thief finally got what was coming!"
 $N拔開葫蘆喝了一口，$w順勢搗向$n的$l。	$N takes a pull at the gourd, and lets $w drive on at $n's $l.
 $N拖著$w一轉身，順勢掄向$n的$l。	$N turns with the weight of $w and lets it swing at $n's $l.
+$N拖著$w敗走，$n剛追上兩步，刀光忽然從下面翻了上來！	$N flees, trailing $w. $n has taken two steps after, when the blade turns up from below!
 $N拱一拱手還禮。	$N returns the salute, fist in palm.
 $N拱手還禮。	$N returns the salute.
 $N按著教頭的規矩，一板一眼，$w掃向$n的$l。	$N goes by the instructor's book, stroke by stroke, sweeping $w at $n's $l.
+$N挺$w疾衝，要把$n一槍透心！	$N charges with $w, to put it through $n's heart!
 $N挺$w直刺，一招「長坂坡前」，槍尖如梨花亂舞，刺向$n的$l。	$N thrusts $w straight out in "Before Changban Slope", the point dancing like scattered pear blossom, stabbing at $n's $l.
 $N挺$w直刺，矛尖如蛇信吞吐，奔$n的$l。	$N thrusts $w, its point flickering like a snake's tongue, at $n's $l.
 $N挺起$w，一槍直搠$n的$l。	$N levels $w and thrusts straight at $n's $l.
@@ -313,13 +332,16 @@ $N揮拳打向$n的$l。	$N swings a fist at $n's $l.
 $N搖搖晃晃，忽然使出絕招「醉打金樽」，一拳正中$n心口，打到$n眼前發黑！	$N reels and sways, then suddenly unleashes "Drunken Golden Goblet": a fist lands square on $n's chest, and everything goes black before $n's eyes!
 $N搭住$n的手腕順勢一帶，肩頭撞向$n的$l。	$N takes $n by the wrist, draws them on and drives a shoulder into the $l.
 $N搶上一步，$w的狼牙刮向$n的$l。	$N rushes in, and the teeth of $w rake at $n's $l.
+$N搶先一步，一下打斷了$n的把戲！$n手忙腳亂，露出好大一個破綻！	$N is a step ahead, and breaks off $n's trick! $n fumbles, and is wide open!
 $N撥開來勢，$w直搠$n的$l。	$N puts the guard aside and thrusts $w at $n's $l.
+$N撥馬便走，$w卻從背後倒刺出來，正對著$n！	$N wheels away, and from behind the back $w stabs out, straight at $n!
 $N撲上來，張口就咬$n的$l。	$N lunges and bites at $n's $l.
 $N撲向$n的$l。	$N lunges at $n's $l.
 $N擰腰送臂，標槍呼嘯著奔向$n的$l。	$N puts waist and arm into it, and the javelin howls toward $n's $l.
 $N攀著$w一盪，雙腳踹向$n的$l。	$N swings on $w and kicks both feet at $n's $l.
 $N放下針線，隨手一彈，飛向$n的$l。	$N lays down her needle, as it were, and flicks one at $n's $l.
 $N旋身如風，$w捲向$n的$l。	$N spins like the wind, and $w is swept at $n's $l.
+$N早就封住了門戶，任$n一招接一招，全打在空處！$n招式用老，露出好大一個破綻！	$N has every door shut, and blow after blow of $n's falls on nothing! $n is overreached, and wide open!
 $N朗吟道：「三醉岳陽人不識，朗吟飛過洞庭湖。」$w隨聲刺向$n的$l。	$N chants: "Thrice drunk at Yueyang, no one knew me; singing, I flew across Lake Dongting." $w stabs at $n's $l with the words.
 $N望了望天，嘆了一口氣，一招「第三隻雁」，弓弦響處，$n應聲而倒！	$N looks up at the sky, and sighs. "The Third Goose": the bowstring sounds, and at the sound $n falls!
 $N朝你咧嘴一笑：「原來是道上的朋友，失敬失敬！」	$N grins at you: "Ah, a friend of the trade! Forgive me for not knowing you!"
@@ -330,20 +352,25 @@ $N沉肩墜肘，$w一招「精忠報國」，堂堂正正地扎向$n的$l。	$N
 $N沉肩墜肘，一招「金剛開山」，右掌直推$n的$l。	$N drops shoulder and elbow in "Vajra Opens the Mountain", the right palm pushing straight at $n's $l.
 $N沉腰坐馬，一招「五鼠鬧東京」，連環五拳打向$n的$l！	$N sinks into a horse stance: "Five Rats Upset the Capital", five punches in a chain at $n's $l!
 $N沉腰坐馬，抬腿一掃，勁風直逼$n的$l。	$N sinks into a horse stance and sweeps a leg, the wind of it pressing at $n's $l.
+$N深深吸一口氣，全身的力氣都聚到了一處！	$N draws a deep breath, and gathers every ounce of strength into one place!
 $N滾地而來，$w貼著地皮削向$n的$l。	$N comes rolling along the ground, $w skimming at $n's $l.
+$N狂吼一聲，不顧一切地向$n連撲過來！	$N roars and comes at $n again and again, reckless of everything!
 $N猛一跺腳，一拳搗向$n的$l。	$N stamps hard and drives a fist at $n's $l.
 $N猛然撲前，一招「靈貓撲鼠」，$w快如閃電，直取$n的$l！	$N pounces suddenly with "Cat Leaps on the Rat", $w fast as lightning, straight for $n's $l!
 $N環眼圓睜，厲聲大喝：「燕人在此！誰敢決一死戰？」一招「喝斷當陽」，$n肝膽俱裂！	$N's round eyes stare, and the voice is thunder: "A man of Yan is here! Who will fight me to the death?" "The Shout at Dangyang", and $n's very liver splits!
 $N環眼圓睜，大喝一聲，$w如出洞毒蛇，正是一招「豹子頭」，直搠$n心窩！	$N's round eyes flare and $N roars; $w darts like a snake from its hole: it is "Panther Head", straight at $n's heart!
 $N用$w叉住$n，順手一絆。	$N pins $n with $w and trips them neatly.
+$N用盡全身力氣，一頭撞向$n！	$N rams into $n with the whole of the body!
 $N白衣一揚，使出絕招「白虹貫日」，$w化作一道白虹，直貫$n！	$N's white robe flares: "White Rainbow Pierces the Sun"! $w becomes a white rainbow, piercing straight through $n!
 $N的內力撞上$n深厚的內功，竟被原路震了回來，$N胸口如遭重擊，「哇」地噴出一口鮮血！	$N's inner force crashes into $n's deep inner power and is flung straight back; struck as if by a hammer in the chest, $N spits out a mouthful of blood!
+$N的手被牢牢纏住，一時掙不開！	$N's hands are caught fast, and will not come free!
 $N的蛇尾巴無聲無息地纏了過來，一口咬向$n的$l！	$N's snake tail comes round without a sound and bites at $n's $l!
 $N看也不看，一石打向$n的$l。	$N does not even look, and a stone is on its way to $n's $l.
 $N看了看日頭，喝了一口酒，噴在$w上，一招「午時三刻」，只有一刀！	$N glances at the sun, takes a mouthful of wine, and blows it over $w. "A Quarter to One". There is only one stroke!
 $N看到你手上的兵器，嚇得縮到一邊。	$N sees the weapon in your hand and shrinks away in fright.
 $N看準了火候，$w輕輕一點$n的$l。	$N judges the heat, and gives $n's $l one light tap with $w.
 $N眼中寒光一閃，$w直奔$n的$l。	Something cold shines in $N's eyes, and $w goes straight for $n's $l.
+$N眼神飄忽，肩膀微微一沉，像在等$n上當！	$N's eyes wander, and one shoulder drops a little, as if waiting for $n to be fooled!
 $N矮身鑽到$n脅下，抱腰一掀，把$n的$l掀得離了地。	$N ducks in under $n's arm and heaves at the waist, and $n's $l leaves the ground.
 $N破扇子一搧，拍向$n的$l。	$N flaps a broken fan at $n's $l.
 $N笑嘻嘻地把圈子一拋，砸向$n的$l。	$N laughs and tosses the ring at $n's $l.
@@ -359,6 +386,8 @@ $N背後$w鏗然出鞘，化作一道青光，一招「飛劍斬黃龍」，盤�
 $N背後一摸，飛刀直取$n的$l。	$N reaches over a shoulder, and a knife goes for $n's $l.
 $N背後小旗一展，寫著「英雄雙槍將，風流萬戶侯」，一招「萬戶侯」，$w左右齊出，直取$n！	The little flag at $N's back shakes out: Two spears, a hero; ten thousand homes, a gallant. "Lord of Ten Thousand Homes", and $w comes from both sides at $n!
 $N胸前寒光一閃，一招「龍文出鞘」，$w直刺$n的$l。	A cold light flashes at $N's breast: "The Dragon Script Leaves Its Sheath"! $w stabs straight at $n's $l.
+$N胸前的護身架子被砸得散了！	$N's guard is smashed apart!
+$N胸口一悶，岔了氣！	The breath goes out of $N!
 $N脖子上的刺青虎像活了一樣，一招「花項虎」，飛槍破空而去，直奔$n！	The tiger tattooed on $N's neck seems to come alive. "The Tattooed Tiger", and a lance tears through the air at $n!
 $N脫得赤條條的，大吼一聲，一招「排頭砍去」，也不管是誰，只顧往$n砍！	$N strips to the waist and roars. "Straight Down the Line", and never mind who, so long as it is $n!
 $N腳上的破鞋飛了出去，正中$n的$l。	$N's broken shoe comes off and takes $n in the $l.
@@ -366,9 +395,12 @@ $N腳下一絆，使出「陷空落井」，趁勢一拳搥向$n的$l。	$N hook
 $N腳下一進，$w一點，直取$n的$l。	$N steps in and jabs $w at $n's $l.
 $N腳下風火二輪呼呼作響，人隨輪轉，$w吐出三尺火焰，連刺$n兩槍！	The wind and fire wheels roar under $N's feet; $N rides them round, $w spits three feet of flame, and stabs $n twice!
 $N腳尖一勾，$n一個踉蹌，$l早挨了一肘。	$N hooks with a toe. $n stumbles and has already taken an elbow in the $l.
+$N腳步一亂，露出了破綻！	$N's footing goes, and there is an opening!
 $N腳步一錯，$w拖向$n的$l。	$N shifts a foot and draws $w at $n's $l.
 $N腳步亂中有序，使出絕招「陷空迷蹤」，繞著$n轉了幾圈，$n一時摸不清方向！	$N's steps are orderly in their disorder: "Xiankong Maze" circles $n several times, and $n loses all sense of direction!
+$N腳步細碎，手上越來越快，眼看就要連出幾招！	$N's steps come quick and small, the hands faster and faster!
 $N腳踏罡步，$w一分為二，一如靈龜鎮守，一如騰蛇纏繞，左右夾擊$n！	$N treads the Dipper steps and $w splits in two, one standing guard like the spirit tortoise, the other coiling like the soaring snake, striking $n from both sides!
+$N腿上中了一下，走路一瘸一拐！	$N is hit in the leg and limps!
 $N臉一沉，彷彿年畫上走下來的將軍，一招「門神」，$w挾著虎虎風聲，劈向$n！	$N's face darkens, like the general stepping down from the New Year print. "The Door God", and $w comes at $n with a roar!
 $N臉色一沉，鐵青如面具，使出絕招「鐵面金剛」，雙掌如兩扇鐵門般拍向$n！	$N's face darkens to an iron-grey mask in "Iron-Faced Vajra": both palms slam at $n like a pair of iron doors!
 $N臉色一青，似乎中了毒！	$N's face turns green; $N seems to be poisoned!
@@ -398,9 +430,11 @@ $N踏地如千馬齊奔，$w一左一右，環環相扣，一招「連環馬」�
 $N踏罡步斗，$w斜刺$n的$l。	$N treads the stars, and $w slants at $n's $l.
 $N踩著風火輪掠過，順手一圈敲向$n的$l。	$N skims by on wheels of wind and fire, and in passing raps $n's $l.
 $N蹲下身，$w在$n腳邊飛快一鏟，一招「掘地三尺」，$n半條腿陷進了坑裡！	$N squats, and $w scoops fast beside $n's feet. "Three Feet Down", and $n is up to the knee in a hole!
+$N身上的傷口裂開，鮮血止不住地往下流！	$N's wound gapes, and the blood will not stop!
 $N身子一側，使出「醉擲金樽」，左掌斜劈$n的$l。	$N turns aside in "Drunkenly Throwing the Golden Goblet", the left palm chopping slantwise at $n's $l.
 $N身子一折，柔若無骨，$w從意想不到的地方刺向$n的$l。	$N bends as if there were no bones, and $w comes from where no one would look, at $n's $l.
 $N身子一晃，到了$n身後，一爪撕向$n的$l。	$N sways and is behind $n, tearing at $n's $l with a claw.
+$N身子一矮，$n這一擊從頭頂呼嘯而過，收不住腳，露出好大一個破綻！	$N ducks, and the great blow howls overhead! $n cannot stop, and is wide open!
 $N身子一鬆，如白鶴亮翅，拂向$n的$l。	$N lets go all through, a white crane opening its wings, and brushes $n's $l.
 $N身形一散，化作三道白影，三隻白骨森森的手爪同時抓向$n！	$N's body scatters into three white shadows, and three bony white claws grab at $n at once!
 $N身形一晃，九條尾巴同時掃向$n的$l！	$N sways, and all nine tails sweep at $n's $l at once!
@@ -421,6 +455,7 @@ $N輕輕一抖，$w像趕羊一樣繞向$n的$l。	$N gives a little shake, and 
 $N輕輕唸了十二個字。唸到最後一個，一招「十二字」，$w已經抵在$n喉頭！	$N says twelve words under the breath. At the last of them, "Twelve Words", $w is at $n's throat!
 $N轉了個圈，$w甩向$n的$l。	$N spins round once and lets $w swing at $n's $l.
 $N轉身之際，一箭從肘後飛出，直奔$n的$l。	As $N turns an arrow flies from behind the elbow at $n's $l.
+$N轉身就逃，忽然一個回身，$n已經來不及收腳！	$N turns and runs, and suddenly whirls about, and $n cannot stop!
 $N退後半步，$w對著$n的$l就是一下。	$N steps half a pace back and lets fly with $w at $n's $l.
 $N連人帶斧撞來，$w砍向$n的$l。	$N comes on man and axe together, and $w hews at $n's $l.
 $N連忙扶起$P：「不用行這麼大的禮。想拜師就打 apprentice 吧。」	$N hurries to raise $P up: "No need for such a deep bow. If you want to be my disciple, just type apprentice."
@@ -441,6 +476,7 @@ $N雙手一分，$w一上一下，打向$n的$l。	$N parts both hands, and $w s
 $N雙手掄起$w，一招「築破雲山」，九個鈀齒帶著呼呼風聲，當頭築向$n！	$N swings $w with both hands in "Rake Through the Cloudy Mountain", nine teeth whistling down on $n's head!
 $N雙手握住$w，當頭劈向$n的$l。	$N grips $w in both hands and brings it down at $n's $l.
 $N雙手畫了個圈，慢慢地，按向$n的$l。	$N draws a circle with both hands, and slowly presses on $n's $l.
+$N雙手舉$w，力劈而下，$n頭頂一涼！	$N lifts $w in both hands and cleaves down, and the top of $n's head goes cold!
 $N雙手齊下，$w砍向$n的$l。	$N brings both hands down, $w at $n's $l.
 $N雙拳連環，一招「扶餘破浪」，一浪接一浪地打向$n的$l。	$N's fists come in a chain, "Fuyu Breaks the Waves", striking $n's $l wave upon wave.
 $N雙拳齊出，勢大力沉，轟向$n的$l。	$N punches with both fists, huge and heavy, booming at $n's $l.
@@ -463,6 +499,7 @@ $N額上那隻眼一亮，$w正中$n的破綻，$l。	The eye in $N's forehead l
 $N飛起一腳，踢向$n的$l。	$N lets fly a foot at $n's $l.
 $N馬上回身，一箭奔$n的$l。	$N turns as if in the saddle and sends one at $n's $l.
 $N騎上墨麒麟一般騰空而起，$w化作雌雄二蛟，一招「蛟龍出海」，絞向$n！	$N rises as if the black unicorn were beneath. $w turns to two dragons, male and female: "Dragons from the Sea", to grind $n between them!
+$N高高躍起，$w如泰山壓頂，砸向$n！	$N leaps high, and $w comes down on $n like a hill!
 $N鬚髮倒豎，大吼如雷，一招「霹靂火」，$w從半天裡砸下來，直劈$n！	$N's hair stands on end. With a voice like thunder, "Thunderbolt", $w comes smashing out of mid-air upon $n!
 $N點點頭：「客官好！」	$N nods: "Good day, sir!"
 $P「咳咳」兩聲，清一清喉嚨。	$P clears $P's throat: "Ahem, ahem."
@@ -1577,6 +1614,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「雲乃常山真定人也。」	"I am of Zhending in Changshan."
 「靜字門中，乃是休糧守穀，清靜無為，參禪打坐，戒語持齋。」你問能不能長生，祖師道：「也似窯頭土坯。」	"In the Gate of Stillness are fasting from grain, quietude and non-action, meditation, vows of silence and keeping the fast." You ask if it brings long life, and the Patriarch says: "Like an unfired brick at the kiln mouth."
 「順天者昌，逆天者亡。修道之人，當明天數。」	"Those who follow Heaven prosper; those who defy Heaven perish. One who cultivates the Way must understand Heaven's design."
+「高手要出絕招，事先總有個兆頭。腳步細碎、手越來越快，那是要連著打，你把門戶封住，招架就是；深吸一口氣，全身使力，那是一下重的，別硬接，閃開；眼神飄忽，像在等你上當，那是有詭計，別等他，搶攻！應對了，破綻就在他身上。」	"Before a master lets go of a special move there's always a sign. Quick little steps and faster and faster hands: that's a string of blows, so shut your door and block. A deep breath and all the strength drawn into one place: that's one great blow, so don't stand and take it, dodge. Eyes that wander, as if waiting for you to be fooled: that's a trick, so don't wait for it, rush in! Answer it rightly and the opening is his."
 「魏帥派精精兒、空空兒來行刺劉公。精精兒被我斬了；空空兒神出鬼沒，我只好請劉公頸上圍著于闐玉，自己化成蠛蠓躲進他腹中，才避了過去。」	"The governor of Wei sent Jingjing'er and Kongkong'er to kill Lord Liu. Jingjing'er I cut down; Kongkong'er comes and goes like a spirit, so I had Lord Liu wear Khotan jade round his neck and turned myself into a gnat hidden in his belly, and so we escaped."
 「魯都督要討荊州，關將軍一手提刀，一手挽著魯都督，一路走到江邊，上了船才放手。這叫單刀赴會。」	'Commander Lu wanted Jingzhou back; General Guan held his blade in one hand and Lu's arm in the other all the way to the river, and let go only when he was on his boat. That's going to a feast with a single blade.'
 「麻沸散以酒服下，人醉無所知覺，然後可施刀圭。關將軍刮骨療毒，談笑自若，真是天神。」	"Mafei powder is taken with wine, and the patient, drunk, feels nothing; then the knife can be used. General Guan had poison scraped from his bone and talked and laughed the whole time; truly a god."
@@ -2506,6 +2544,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 亂七八糟的一間屋子，地上滾著酒罈子，牆角靠著兩把明晃晃的板斧。	A room in a complete mess, wine jars rolling on the floor and two gleaming broad axes leaning in the corner.
 亂山	tangled hills
 亂山合沓，空翠爽肌，寂無人行，只有鳥道。	Tangled hills fold one on another, the empty green fresh on your skin; it's silent, no one walks here, there are only bird tracks.
+亂披風	Flying Cloak
 亂樹林	Tangled Woods
 亂樹林中	In the Tangled Woods
 事情敗露，官府派人到鄆城縣捉拿晁蓋。縣衙押司宋江，人稱及時雨，平生仗義疏財，與晁蓋交好。他穩住來人，騎馬飛報晁蓋。都頭朱仝、雷橫也有心放人，晁蓋等人燒了莊院，連夜投奔梁山泊。	The plot came out, and officers were sent to Yuncheng county to arrest Chao Gai. Song Jiang, the county clerk called Timely Rain, known for his generosity to all, was Chao Gai's friend. He kept the officers waiting and galloped off to warn him; the constables Zhu Tong and Lei Heng meant to let him go too. Chao Gai's band burned the manor and fled by night to the Liangshan marsh.
@@ -2702,6 +2741,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你{0}施針推拿，傷勢好多了{1}。	You give {0} acupuncture and massage, and the wounds are much better{1}.
 你|修道	you|cultivation
 你|身世|夫家|涇川|委屈	you|your story|husband's family|Jingchuan|wronged
+你一使勁，總算掙脫了。	With one wrench you are free at last.
+你一口氣提不上來。	You cannot get your breath.
 你一拍驚堂木：「人證俱在，孩子判歸大娘！」堂下張海棠一聲慘叫，昏了過去。	You crack the gavel block: "The witnesses are all here; the child goes to Madam Ma!" Below the bench Zhang Haitang gives a terrible cry and faints.
 你一聲令下，上流決了堰口。只聽萬馬奔騰一般，平地水深丈餘，七軍亂竄，隨波逐浪，不計其數。于禁和諸將爬上小山，四面望去，只有滔滔的水，和水上一面「關」字大旗。	At your word the dams upstream are broken. With a sound like ten thousand horses the water stands ten feet deep on level ground, and the seven armies are swept off past counting. Yu Jin and his officers climb a knoll and look about them: nothing but rolling water, and on it one great banner with the word Guan.
 你一聲喊，十字路口茶坊樓上，一個虎形黑大漢脫得赤條條的，兩隻手握兩把板斧，大吼一聲，從半空裡跳將下來。弄蛇的掣出尖刀，賣藥的舉起槍棒，挑擔的輪起扁擔，法場上大亂。等官兵回過神來，柱子上只剩下兩截斷繩。	At your shout, from the teahouse at the crossroads a black, tiger-shaped man stripped to the skin, an axe in each hand, roars and leaps out of the air. Snake-charmers draw knives, medicine-sellers lift spears, porters swing their poles, and all is uproar. When the soldiers come to themselves, two cut ropes hang on the posts.
@@ -2724,6 +2765,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你不知道那個地方在哪裡。	You don't know where that place is.
 你不等什麼叩樹的法子，揣好家書，一個猛子扎進洞庭湖。潛到湖底，竟見一座宮闕，夜叉攔住喝問，你把家書一舉，說是牧羊的龍女託你送來。夜叉愣了半晌，引你進了靈虛殿。	Never mind the knocking; you tuck the letter away and dive straight into Lake Dongting. At the bottom you find a palace. A yaksha bars the way and demands who you are; you hold up the letter and say the dragon's daughter who herds sheep sent you. The yaksha stares a long moment, then leads you into the Hall of Spirit Void.
 你不聽這些人說話：{0}	You're ignoring: {0}
+你不退反進，搶步攻上！	You go forward instead of back, and rush in!
 你什麼武功都還沒學過。去武館找王教頭吧。	You haven't learnt any martial arts yet. Go to the martial hall and find Instructor Wang.
 你付了 {0} 文，坐上轎子往{1}去。轎子一顛一顛的，要走好一陣子。（halt 可以下轎）	You pay {0} coins and take a sedan towards {1}. The sedan bobs and sways; it'll be a good while.(halt to get out)
 你付了 {0} 文，騎上一匹快馬往{1}去。馬跑得快，可是顛得你骨頭都要散了。（halt 可以下馬）	You pay {0} coins and ride a fast horse towards {1}. The horse is quick, but it shakes you till your bones nearly fall apart. (halt to dismount)
@@ -2944,6 +2986,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你決定每招加 {0} 點內力。	You decide to add {0} Inner Force to each blow.
 你決定用{0}做{1}。	You decide to use {0} as your {1}.
 你決定跟著{0}。	You decide to follow {0}.
+你沉腰坐馬，封住門戶。	You sink into your stance and shut every door.
 你沒有力氣衝鋒。	You haven't the strength to charge.
 你沒有可以放下的方塊。先挖些東西，或者合成木板。	You have no blocks to place. Dig something first, or craft some planks.
 你沒有在打仗。	You're not at war.
@@ -2956,6 +2999,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你沒有鑰匙。	You don't have a key.
 你沒有魚竿。	You have no fishing rod.
 你沿著上游的河灘一路找去，在一處水深的沙窩裡，竟摸到了一塊石頭——是那對石獸中的一隻！牠在河底，居然逆著水往上游滾了好幾里。	You search along the upstream shoal and in a deep, sandy hollow your hand finds a stone: one of the pair of stone beasts! On the riverbed it has actually rolled several li upstream against the current.
+你活動了一下筋骨，力氣又回來了。	You work your joints, and the strength comes back.
 你湊到白娘子耳邊低聲道：「法海要來收你，快走！」白娘子臉色一變，深深看了許宣一眼，拉著青青從後門出去了。	You lean to Lady White's ear and whisper: "Fahai is coming to take you. Go, quickly!" Lady White's face changes; she gives Xu Xuan one long look, then takes Qingqing out by the back door.
 你照著老人的話，見了白楊樹就轉彎，沒有白楊樹的岔路一概不走。左轉右轉，腳下竟一根竹籤也沒踏著，不多時就到了獨龍岡下，祝家莊的莊門就在眼前。	You do as the old man said: turn wherever there is a white poplar, and never take a fork without one. Left and right you go, and not once do you tread on a bamboo spike; before long you are at the foot of Dulong Ridge, the gate of the Zhu Family Manor right before you.
 你爬了三尺，滑下來兩尺。獵戶笑得直不起腰。樹頂上有人丟下一顆桃核，正中你的帽子，樹葉間，一道白影一晃就過去了。	You go up three feet and slide down two. The hunter is doubled up. From the top somebody drops a peach stone square on your hat, and a white shape swings through the leaves and is gone.
@@ -2977,6 +3021,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你的{0}裡什麼都沒有。	There's nothing in your {0}.
 你的{0}進步了！（現在 {1} 級）	Your {0} has improved! (now level {1})
 你的傷口又麻又癢，毒性慢慢擴散。	Your wound numbs and itches as the poison slowly spreads.
+你的傷口總算不流血了。	Your wound has stopped bleeding at last.
+你的傷口還在流血，要敷藥才止得住。	Your wound is still bleeding. It wants a salve.
 你的內力不夠。	You don't have enough Inner Force.
 你的內力不夠運氣。	You have too little inner force to circulate.
 你的內力修為到了瓶頸：以你現在的內功，最大內力只能到 {0}。要先把內功練高（每高一級，上限多 10）。	Your Inner Force has reached a bottleneck: with your present inner power, maximum Inner Force can only reach {0}. Raise your inner power first (each level raises the limit by 10).
@@ -2992,6 +3038,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你的意識慢慢清醒過來……在踏入這個世界之前，先說說你是誰。最多 8 個字，不能有空格或符號。	Your mind slowly clears... before you step into this world, tell me who you are. At most 8 characters, no spaces or symbols.
 你的描述沒有帶出什麼特別的特質。（特質只在第一次寫描述時決定）	Your description doesn't bring out any special traits. (Traits are decided only by your first description)
 你的描述讓你帶有這些特質：{0}。	Your description gives you these traits: {0}.
+你的架子散了，每一下都結結實實打在身上。	Your guard is gone, and every blow comes home.
+你的步法亂了，處處都是破綻。	Your footwork is all astray, and you are open everywhere.
 你的潛能已經用完，要先去歷練一番才行。	You've used up your potential; go and get some seasoning first.
 你的潛能用完了。	You've used up your potential.
 你的真元不夠，催動不了{0}。	You haven't enough True Qi to drive {0}.
@@ -3003,11 +3051,14 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你的神到了瓶頸，要先把內功練高才行。	Your Spirit has reached a bottleneck; raise your inner power first.
 你的綽號現在是「{0}」。	Your nickname is now "{0}".
 你的聲音在半截高臺上迴盪。鎚聲一下一下停了，扛石頭的、和泥的、拉繩的，都抬起頭來。監工的鞭子舉在半空，竟沒有落下去。	Your voice rings from the half-built height. Blow by blow the hammers stop. Men with stones, men with mud, men on the ropes all look up. The overseer's whip is in the air, and somehow it does not fall.
+你的腿不聽使喚，躲得慢了。	Your leg will not obey you, and you are slow to dodge.
+你的骨頭還在隱隱作痛，出手慢了一截。	Your bones still ache, and your blows come slow.
 你看得眼花，先休息一下吧。	Your eyes are swimming; rest a while first.
 你看看賣菜的，看看掃地的，看看那個咳嗽的老頭。背後有人說：「都不對。」你回頭，是一直替你撐著傘的那個人。	You look at the greengrocer, at the sweeper, at the old man coughing. 'All wrong,' says someone behind you. You turn. It is the man who has been holding your umbrella.
 你眼前一黑，什麼都不知道了……\n不知過了多久，你醒了過來，發覺自己躺在一堆稻草上。身上的錢全不見了，功力也好像退步了一點。	Everything goes black...\nWho knows how long afterwards, you come to, lying on a heap of straw. All the money you carried is gone, and your skill seems to have slipped a little.
 你瞑目蹲身，將身一縱，徑跳入瀑布泉中，睜眼抬頭觀看，那裡邊卻無水無波，明明朗朗的一架橋梁，橋那邊是一座石洞。石碣上寫著：「花果山福地，水簾洞洞天。」	You shut your eyes, crouch, and spring straight into the waterfall. Opening your eyes and looking up, you find no water and no waves inside, but a bright, clear bridge, and beyond the bridge a stone cave. On a stone tablet is written: "Blessed Land of Flower-Fruit Mountain, Cave Heaven of the Water Curtain Cave."
 你磨了很久很久，手掌磨破了，又結了繭。不知道過了多少時辰，你手裡的鐵杵，竟真的細得像一根針了。	You grind for a long, long time; your palms rub raw and then callus over. Who knows how many hours pass, but the pestle in your hand has truly grown as thin as a needle.
+你穩住了腳步。	You have found your feet again.
 你穿上{0}。	You put on {0}.
 你站在一面鏡子裡頭。四面八方又都是鏡子，每面鏡子裡各是一個世界：有的照見古人，有的照見未來，有的照見你自己小時候。看得久了，竟分不清哪一個是真的你。	You're standing inside a mirror. On every side there are mirrors again, a world in each: some show the ancients, some the future, some yourself as a child. Look long enough, and you can't tell which is the real you.
 你等了很久。他不睡。他在看一個寡婦的狀紙，看一會兒，嘆一口氣，又看。你舉起刀來，聽見他說：「窗外的朋友，站了半夜，冷不冷？包興，拿件衣裳給他。」你跳牆出去，跑了三條街，才發現刀不見了。	You wait a long time. He does not sleep. He is reading a widow's petition. He reads, sighs, and reads again. You raise the knife, and hear him say: 'You outside the window, you have stood half the night. Are you cold? Bao Xing, take him a coat.' You are over the wall and three streets off before you find you have lost the knife.
@@ -3033,6 +3084,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你腳下忽然生出一朵五彩祥雲，托著你離地半尺。大人國百姓紛紛拱手：「好一朵彩雲！」	A five-coloured auspicious cloud suddenly forms under your feet and lifts you half a foot off the ground. The people of the Land of Giants salute you: "What a fine cloud!"
 你腳下生出一朵灰濛濛的雲，不黑不白，就像大多數人一樣。	A misty grey cloud forms under your feet, neither black nor white, like most people's.
 你腳步踉蹌，蔣門神見你醉了，哪裡放在心上。你先把拳頭虛晃一晃，轉身便走；他大怒搶來，你左腳早起，踢中他小腹，右腳跟著飛起，正中額角！蔣門神望後便倒，在地上叫道：「饒命！店還他，還他！」	You stagger, and Jiang the Door God, seeing you drunk, thinks nothing of you. You feint with a fist and turn away; he lunges in a rage. Your left foot is already up and takes him in the belly, and the right flies after it to his temple! Down he goes on his back, crying: 'Spare me! He can have it, he can have it!'
+你腳跟離地，隨時準備閃開。	Your heels are off the ground. You are ready to spring aside.
 你舉起扇子，對著火焰山用力一扇——那山上的火光，不但不滅，反而轟的一聲騰起一丈多高！你被燎得眉毛都焦了，抱頭就跑。	You raise the fan and give the Flaming Mountains a mighty sweep; far from going out, the fire on the mountain roars up more than ten feet higher! The flames singe your very eyebrows, and you run with your hands over your head.
 你舉起梅花說了王子服的名字。嬰寧先是笑，笑著笑著，忽然不笑了，低頭拈著衣角：「那枝花……他還留著呀？」她轉身跑進屋裡，屋裡又傳出一陣笑聲。	You hold up the plum blossom and say Wang Zifu's name. Yingning laughs at first, and laughing, suddenly stops, lowers her head and twists the hem of her sleeve: "That flower... he still has it?" She turns and runs into the house, and another peal of laughter comes from inside.
 你花了 {0}，買通了滿朝文武。從今天起你是皇帝了。只是人心是買來的，每天都要再買一次，而且一天比一天貴。（稅率：tax <數>，退位：abdicate）	You spend {0} and buy over the whole court. From today you are emperor. Only, hearts that are bought must be bought again every day, and dearer every day. (Tax rate: tax <number>; abdicate: abdicate)
@@ -3065,6 +3117,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你趴在地上，從床底下拖出一個小木匣，打開一看：是一本黑賬簿，上面密密麻麻記著馬強強搶民田、私設公堂的勾當！	You lie flat and drag a little wooden box from under the bed; inside is a black ledger, packed with records of Ma Qiang seizing the people's land and holding his own private court!
 你跟著{0}走。	You follow {0}.
 你跳了一下，落回原地。殿外忽然起了風，簷下的鈴噹全響了。一個青臉的少年倒掛在屋簷上看你，咧嘴一笑：「要先吃兩個杏子。」	You hop, and land where you were. A wind springs up and all the bells ring under the eaves. A boy with a blue face is hanging upside down from the roof, watching you, and grins: 'You have to eat two apricots first.'
+你跺了跺腳，不疼了。	You stamp your foot. It does not hurt any more.
 你踩著樑木，摸到樓頂那個錦匣，打開一看：一卷盟書，上面密密麻麻寫著與襄陽王同謀的人名！	Treading on the beams, you feel your way to the brocade casket at the top of the tower and open it: a scroll of the pact, densely written with the names of those plotting with the Prince of Xiangyang!
 你蹲下身，看準了地上的消息：哪塊磚是活的，哪根樑上連著絲繩，一一記在心裡。你踩著死磚，一步一步走過陣去，頭頂的銅網始終沒有落下。到了樓前，你縱身一躍，上了沖霄樓。	You crouch and study the triggers on the ground: which bricks are live, which beams are strung with wires, you fix each in your mind. Treading only on dead bricks, you cross the array step by step, and the copper net overhead never falls. Before the tower you spring up and land on the Tower That Pierces the Clouds.
 你身上帶著：\n{0}	You are carrying:\n{0}
@@ -3091,6 +3144,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你邀請{0}組隊，等他答應。	You invite {0} to team up and wait for an answer.
 你邀請了{0}加入「{1}」。	You invite {0} to join "{1}".
 你還不會任何絕招。（要 enable 有絕招的武功）	You don't know any special moves yet. (enable an art that has them)
+你還在用力掙脫。	You are still struggling to get loose.
 你還沒學會{0}。	You haven't learnt {0} yet.
 你還沒學過內功，{0}都是白費。先去學基本內功。	You haven't learnt any inner power; {0} is wasted effort. Go and learn Basic Inner Power first.
 你還沒學過武功。基本功可以向武館的王教頭學。	You know no martial arts yet. Instructor Wang at the training hall teaches the basics.
@@ -3101,7 +3155,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你醉醺醺地倒在竹榻上，迷迷糊糊之間，兩個紫衣使者來請：「槐安國王遣小臣致命奉邀。」你上了一輛青油小車，往古槐穴中駛去……你做了駙馬，出守南柯郡二十年，風化廣被，百姓歌謠；後來檀蘿國來伐，兵敗；公主病逝，國人疑懼，你被送了回來。一睜眼，斜日未隱於西垣，餘樽尚湛於東牖。	You fall drunk on the bamboo couch, and in a haze two envoys in purple come to invite you: "The King of Locust Peace sends his humble servants to bid you come." You step into a little green-curtained carriage and ride into the hollow of the old locust... You become the royal son-in-law and govern the Southern Branch for twenty years, your good rule spreading far and the people singing your praises; then the Kingdom of Tanluo attacks and you are defeated; the princess dies, the people grow fearful and suspicious, and you are sent home. You open your eyes: the slanting sun has not yet sunk behind the west wall, and the wine left in the cup by the east window is still clear.
 你醉醺醺地打了個酒嗝。	You let out a drunken belch.
 你醉醺醺地走錯了路……	You stagger drunkenly the wrong way...
+你重新擺好了架子。	You have your guard up again.
 你重新聽{0}說話。	You listen to {0} again.
+你長長吐出一口氣，順過來了。	You let out a long breath, and it comes easy again.
 你閉上眼睛，又一縱身跳出了瀑布，渾身一點也沒有濕。	You shut your eyes and spring out through the waterfall again, and not a hair on you is wet.
 你閉目調息，一呼一吸之間收攝精神……	You close your eyes and steady your breathing, gathering your spirit with each breath in and out...
 你開的房間 {0}	Your room {0}
@@ -3230,6 +3286,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 傳令兵氣喘吁吁：「盟主有令！」	He pants: 'Orders from the alliance leader!'
 傳令兵道：「十八路諸侯推袁紹做盟主，可各懷心思，誰也不肯先上。」	He says: 'The eighteen lords made Yuan Shao their leader, but each has his own plan and none will go first.'
 傳令兵道：「孫將軍在前頭打仗，催糧的信我送了三回。管糧的說：『他要是先進了洛陽，還了得？』糧，就一直沒有發。」	The runner says: 'General Sun was fighting in front, and three times I carried his call for grain. The quartermaster said: and what if he gets to Luoyang first? The grain was never sent.'
+傷了腿腳	lamed
 傷者	wounded
 僧人合十：「前五次，他一步也沒有靠近過那邊的岸。可是師父說，五次都算數。」	The monk joins his palms: 'In the first five he never came a step nearer to that shore. But Master said that all five counted.'
 僧人合十：「施主也是來聽鐘的？要等到半夜。」	The monk joins his palms: 'Come to hear the bell too, patron? You must wait till midnight.'
@@ -3423,7 +3480,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 兵器	weapons
 兵器|刀|劍	weapons|sabre|sword
 兵器|棍棒|射藝	Weapons|Staff|Marksmanship
+兵器各有脾氣：刀槍會流血（敷金創藥止血），棍叫人筋骨痠麻，鞭纏住兵器，錘砸破護身，射藝傷腿腳，劍挑出破綻，拳腳打得人岔氣	Each weapon has its temper: sabre and spear leave one bleeding (wound salve stops it), the staff numbs the bones, the whip tangles, the hammer smashes a guard, arrows and stones lame, the sword finds openings, and fists knock out the breath
 兵器洞	Armoury Cave
+兵器被纏	tangled
 兵器護甲	Arms and armour
 兵敗如山倒！你的人馬潰散了，只收攏回 {0} 人。{1}還剩約 {2} 名守軍。	The army crumbles like a landslide! Your troops break and scatter; you rally only {0} men. {1} still has about {2} defenders.
 兵敗如山倒！你的人馬潰散了，只收攏回 {0} 人，{1}失守了。	The army crumbles like a landslide! Your troops break and scatter; you rally only {0} men, and {1} is lost.
@@ -3685,6 +3744,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 劍術|學劍|劍仙	swordsmanship|learning the sword|sword immortal
 劍譜	Sword Manual
 劍鋒落處，肉球分成兩半，遍地紅光，跳出一個小孩兒來，滿地亂跑，右手套一只金鐲，肚腹上圍著一塊紅綾，金光射目。他跑到你跟前，仰起臉，咯咯地笑了。	The blade falls, the ball parts in two, red light floods the floor, and out jumps a little boy who runs all over the room, a gold bracelet on his right wrist and a shining red sash round his belly. He runs up to you, lifts his face and chuckles.
+力劈	The Great Cleave
 力氣|姊姊	Strength|Sister
 功名	Rank and Title
 功名|做官|八股|科舉	rank and title|holding office|eight-legged essays|the examinations
@@ -4403,6 +4463,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 回覆什麼？	Reply with what?
 回陽的洞口	The Way Back Up
 回頭	turn back
+回馬	The Backward Thrust
 圈子|大王	Ring|King
 國中街市冷冷清清，三年前一場大旱，一位全真道士求來了雨。	The streets are quiet. Three years ago, in a great drought, a Taoist brought rain.
 國子監	Imperial Academy
@@ -4689,6 +4750,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 墨香散開來。他寫了一行，停筆道：「學生考了三次，都沒有中。」又寫了一行，「如今想想，幸好沒有中。」	The scent spreads. He writes a line, and stops: 'I sat the examinations three times and failed.' He writes another. 'When I think of it now, thank goodness.'
 墳裡的小狐	The Cubs in the Mound
 壁虎遊牆	The Gecko on the Wall
+壓頂	The Hill Falls
 壽仙宮	Palace of Long Life
 壽仙宮宮女	Maid of the Longevity Palace
 壽仙宮的宮女，不敢抬頭。	A maid of the Longevity Palace who dares not raise her head.
@@ -5611,6 +5673,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 尉遲鞭法	General Yuchi's Whip
 尋回袈裟	Winning Back the Cassock
 對影山射戟	The Shot at Twin Shadow Hill
+對方沒有在蓄勢，不用急著應招。	They are not gathering for anything. There is nothing to answer.
 對聯	couplet
 對著井說一句：我聽見了	say to the well: I hear you
 對著大江長嘯一聲	give a long cry to the river
@@ -5886,6 +5949,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 岐山下的山民，凍得直搓手。	A villager below Mount Qi, rubbing his frozen hands.
 岐山坡	Slopes of Mount Qi
 岐山山民	Qi Mountain Villager
+岔了氣	winded
 岡上	On the Ridge
 岡上一片松林，林子裡停著七輛江州車，一個挑酒的漢子坐在樹蔭下。	A pine grove on the ridge, seven Jiangzhou barrows standing in it and a man with a load of wine sitting in the shade.
 岡上松林	Pines on the Ridge
@@ -6516,6 +6580,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 應天府的人家，門口多半掛著一隻鳥籠。	Homes of Yingtian, most with a birdcage at the door.
 應天府的城牆，高大厚實。	The city wall of Yingtian, tall and thick.
 應天府至公堂	The Hall of Utmost Fairness in Yingtian
+應招：高手要出絕招，會先蓄勢一下，這時多了三個按鈕（block 招架、evade 閃避、rush 搶攻）。看他的樣子選一樣，選對了，他露出大破綻；選錯了，就硬吃一招。該怎麼看，問問王教頭「絕招」	Answering: before a master lets go of a special move he gathers himself, and three buttons appear (block, evade, rush). Look at him and choose. Choose rightly and he is wide open; wrongly, and you take it full. How to tell? Ask Instructor Wang about special moves
 應考|考試|科舉|功名	sitting the exams|examinations|the examination system|rank and title
 懶龍	Lazy Dragon
 懶龍打了個呵欠：「你的荷包？在你左邊袖子裡。我剛剛還給你了。」	Lazy Dragon yawns: 'Your purse? In your left sleeve. I've just given it back.'
@@ -6784,10 +6849,12 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 拔	pull up
 拔一枝插在草人上的箭	pull an arrow from a straw man
 拔一根頭髮，嚼碎了噴出去	pluck a hair, chew it and blow
+拖刀	The Trailing Blade
 拚命三郎	the Rash Third
 招安	amnesty
 招安|弼馬溫	Win over|Protector of the Horses
 招安|梁山	Amnesty|Liangshan
+招架	Block
 招親|女兒	Marriage|Daughters
 招贅為王	Marrying In as King
 拜	bow
@@ -6871,6 +6938,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 掃	sweep
 掃到你的影子	Sweeping Your Shadow
 掃地道人	The Sweeping Taoist
+掃堂	The Low Sweep
 掃帚	broom
 掃帚|慢	The broom|Slowness
 掃鏡童子	Mirror-sweeping Boy
@@ -6963,6 +7031,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 搬一塊磚試試重量	lift one of the bricks
 搬石頭頂住廟門	roll the stone against the temple door
 搶	snatch
+搶攻	Rush in
 搶草人	Stealing the Straw Man
 搶頭陣	First into the Field
 摔琴謝知音	Smashing the Zither for a True Friend
@@ -7010,6 +7079,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 攀樹	climb
 攔住告狀人	Stopping the Petitioner
 攪亂蟠桃會	Chaos at the Peach Banquet
+攪海	Stirring the Sea
 收下	take it
 收下茶錢	Taking the Tea Money
 收下黃金	Taking the Gold
@@ -8546,6 +8616,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 流沙河岸	The Sandy Bank
 流沙河收悟淨	Wujing of the Flowing Sands
 流沙河漁翁	Fisherman of the Flowing Sands
+流血	bleeding
 浪子	Wanderer
 浪裡白條	White Streak in the Waves
 浪頭當真矮了一截，然後又嘩地拍上來，濕了你一身。蝦兵從水裡探出頭，沒好氣地說：「沒有了！就那一根，拿走了！」	The waves do drop a little. Then one comes slap up and drenches you. A shrimp soldier puts its head out, very cross: 'There's none left! There was only the one, and he took it!'
@@ -9149,6 +9220,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 狼牙棒	wolf-tooth mace
 猙	Zheng
 猙甩動五條尾巴，發出敲石一樣的叫聲。	The zheng lashes its five tails and gives a cry like stones striking.
+猛撞	Ram
 猛犬|一品	fierce dog|great minister
 猜	guess
 猜一猜智化今天扮的是誰	guess who Zhi Hua is today
@@ -10136,6 +10208,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 穿城而過的運河，米船、鹽船首尾相接。	The canal through the city, rice boats and salt boats bow to stern.
 穿山錘	Through the Mountain
 穿山鼠	Mountain-Tunnelling Rat
+穿楊	Through the Willow Leaf
 穿牆|穿牆術	walking through walls|the wall-passing art
 穿牆術	Walking Through Walls
 穿過平頂山的山道。	A road through Level Top Mountain.
@@ -10251,6 +10324,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 等了很久，才有一點聲音從八九十丈深的地方浮上來，輕得像一片葉子：「……是哪一位兄弟？」	It is long before a sound floats up from nine hundred feet below, light as a leaf: '...Which of my brothers is it?'
 筋斗雲	Somersault Cloud
 筋斗雲|七十二變|變化	Cloud Somersault|Seventy-Two Transformations|transformation
+筋骨痠麻	numbed bones
 筏	raft
 答應	agree
 答應女王的婚事，留在女國為王	Accept the Queen's hand and stay in the Women's Kingdom as king
@@ -10390,6 +10464,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 結果這一擊勢大力沉，$n整個人飛了出去！	The blow lands with crushing force, and $n is sent flying!
 結果重重擊中，$n悶哼一聲，嘴角滲出血來！	A heavy blow; $n grunts, blood trickling from the mouth!
 絕壁	Precipice
+絕招|應招|破綻	Special moves|Answering|Openings
 絕招…	Special moves…
 絕龍嶺	Dragon's End Ridge
 絕龍嶺山神	God of Dragon-Ending Ridge
@@ -10833,6 +10908,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 聯軍|諸侯	allied army|the lords
 聯軍大營	Allied Camp
 聰明伶俐	Quick-witted
+聲東擊西	East and West
 聲音過了江，又從對岸傳回來，年輕了許多。漁夫停下槳：「像，真像。那位將軍過江的時候，也是這樣，好像這條江是他家的。」	It crosses the river and comes back from the far bank much younger. The fisherman rests his oar: 'That's like him. When that general crossed he cried out so, as if the whole river were his.'
 聶小倩	Nie Xiaoqian
 聶隱娘	Nie Yinniang
@@ -11737,6 +11813,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 許都城門	Xudu City Gate
 許都的城牆。	The city wall of Xudu.
 許願	Wish
+詐敗	Sham Flight
 評定不通過：{0}	Verification failed: {0}
 評定通過！	Verification passed!
 試一試把帽子壓低，學莊丁走路	pull down your hat and walk like a servant
@@ -11942,6 +12019,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 護扇|那猴子|孫悟空	guarding the fan|that monkey|Sun Wukong
 護皇槓	Guarding the Imperial Tribute
 護花	Guarding the Flowers
+護身破了	guard broken
 護身符	Warding Talisman
 讀	read
 讀 study <書> [次數]：讀書學武功，要識字	study <book> [times]: learn arts from books; you must be able to read
@@ -12217,6 +12295,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 返回	Back
 迴廊	Gallery
 迴廊的柱子上刻著五個人的身高，每年一道。	Five boys' heights are cut on the pillars, a notch for every year.
+迷眼	In the Eyes
 迷穀	migu sprig
 迷穀|不迷|迷路	mige|not getting lost|losing your way
 迷蹤陣	Maze formation
@@ -12231,6 +12310,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 逃命線 wimpy <百分比>：氣降到這個百分比以下自動逃走	wimpy <percent>: flee automatically when Vitality falls below this percentage
 逃命線 {0}%…	Flee at {0}%…
 逃走	Flee
+透心	Through the Heart
 透瓶香	Through-the-Jar Fragrance
 這個世界已經更新到最新的地圖：新的地方出現了，你的武功、物品和任務都還在。	This world has been updated to the newest map: new places have appeared, and your arts, belongings and errands are all still yours.
 這個名字不能用。	That name can't be used.
@@ -12376,13 +12456,16 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 連不上房間，可能房號錯了或房主已經離線。	Couldn't reach the room; the code may be wrong or the host has gone offline.
 連喝三碗	drink three bowls running
 連接各國的木棧橋。	Wooden jetties linking the different lands.
+連撲	Onrush
 連珠箭	Arrows on a String
 連珠箭|少年|十八兄	Arrows|The youth|Eighteenth Brother
 連環	link
+連環三劍	Three Linked Thrusts
 連環計	The Chain Stratagem
 連環馬	The Linked Horses
 連環馬|呼延灼	Chained horses|Huyan Zhuo
 連環馬與鉤鐮槍	Chained Horses and Hooked Spears
+連發	Rapid Fire
 連線中・	Connecting:
 連線中斷，正在重新連線……	Connection lost, reconnecting...
 連線出錯：{0}	Connection error: {0}
@@ -12894,6 +12977,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 鍾公道：「我們集賢村的人，都上馬安山打柴。」	Old Zhong says: "We folk of Jixian village all go up Ma'an Mountain to cut wood."
 鍾離老人	Old Zhongli
 鎖了	locks
+鎖喉	At the Throat
 鎖簧一跳，開了。暗處站起一個書生，衣裳撕破了，帽子卻戴得端端正正。他先向旁邊的姑娘一揖，再向你一揖，才肯爬窗。爬到一半卡住了，你在他身後推了一把。	The lock gives a click and opens. In the dark a scholar gets up, his gown torn but his cap perfectly straight. He bows first to the girl and then to you, and only then will he climb through the window. Halfway he sticks, and you give him a push from behind.
 鎮三山|綽號|清風寨	Three Hills|Nickname|Qingfeng
 鎮上不可以亂挖。	You can't dig in town.
@@ -12998,6 +13082,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 長葉林外的田野。	Fields outside Changye Forest.
 長葉林官道	The Changye Forest road
 長葉林的密林，枝葉遮天，白天也陰森森的。	The dense forest of Changye, branches and leaves blotting out the sky, gloomy even by day.
+長虹	The Long Rainbow
 門一開，三個人誰也沒有說話。老婦人伸手去摸她的頭髮，摸了又摸，摸到耳朵後面一顆小痣，才哭出聲來。那天美娘把十幾箱的東西都搬了出來，對媽媽說：「我自己的人，我自己贖。」	When the door opened none of the three could say a word. The old woman put out her hand to her hair, and felt and felt, till she found a little mole behind the ear, and then she wept aloud. That day Meiniang had her boxes brought out, more than a dozen of them, and told the mistress of the house: 'I belong to myself. I'll buy myself out.'
 門一頂住，風聲小了。你靠著神案，喝了一口冷酒，聽見外頭畢畢剝剝地響，像是炒豆子，又不像。	With the door stopped the wind is less. You lean on the altar with a mouthful of cold wine, and hear a crackling outside like beans in a pan, and not like it.
 門上掛著『齊天大聖府』的匾，府裡分安靜、寧神兩司，只是常常空著，主人不知又到哪裡閒逛去了。	The board over the gate reads Mansion of the Great Sage Equal to Heaven. Inside are offices of Peace and Calm, often empty, its master off wandering somewhere again.
@@ -13021,6 +13106,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 門神	The Door God
 門裡沒有燈。過了一會兒，有人自言自語似地唸：「難，難，難，道最玄。」聲音很低，剛剛好讓門外的人聽見。	There is no light within. After a while someone murmurs as if to himself: 'Hard, hard, hard: the Way is deep.' Very low, and just loud enough for one outside the door.
 門開了一條縫，童子歪著頭問：「哪一位？」你報了一長串名號，他說：「我記不得許多。」你想了想，說：「就說，有個人來過。」	It opens a crack and the boy puts his head on one side: 'Who?' You give a long list of titles. 'I can't remember all that.' You think. 'Say somebody came.'
+閃避	Dodge
 閉上眼睛，數自己的呼吸	shut your eyes and count your breaths
 閉眼	shut your eyes
 閉關	shut the pass
@@ -13057,6 +13143,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 開封府衙	Kaifeng Prefecture Offices
 開封府衙役	Kaifeng Runner
 開封府門前	Before the Kaifeng Prefecture
+開山	Splitting the Hill
 開山|座次	Opening the mountain|Seats
 開幫 clan create <名>（五十兩）、clan invite <玩家>、clan join <名>、clan leave、clan say <話>	clan create <name> (fifty taels), clan invite <player>, clan join <name>, clan leave, clan say <words>
 開幫要 {0} 文（五十兩白銀）。	Founding a clan costs {0} coins (fifty taels of silver).
@@ -13373,10 +13460,12 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 雷橫道：「那天去勾欄看戲忘了帶錢，被白秀英父女罵得狗血淋頭，後來她又打我老娘。我是個孝順的人，一時性起，掄起枷就打……就這樣上了山。」	Lei Heng says: 'I went to the playhouse without my purse, and Bai Xiuying and her father cursed me up and down. Later she struck my old mother. I am a dutiful son. I lost my temper and swung my cangue... and so I came up the hill.'
 雷聲漸漸遠去，烏雲散開，一道金光照在你身上：你渡過了天劫，突破到{0}！	The thunder slowly fades, the dark clouds part, and a golden light shines on you: you have survived the heavenly tribulation and broken through to {0}!
 雷震子	Leizhenzi
+震地	The Shaken Ground
 震天箭|乾坤弓	Sky-Shaking Arrows|Cosmos Bow
 霍，霍，霍，是磨刀聲。有人小聲說：「捆起來殺，怎麼樣？」你手心出了汗。然後，你聽見一聲哼唧，是豬。	Whet, whet, whet: a knife. Someone says low: 'Tie it up first, then kill it?' Your palms sweat. And then you hear a grunt. It is a pig.
 霧	fog
 霧裡有櫓聲過去，兩長一短，是自己人。你數著，直到最後一條船回來。	Oars go by in the fog, two long and one short: our own. You count till the last boat is home.
+露出破綻	wide open
 霸王莊	Bawang Manor
 霸王莊|馬強	Bawang Manor|Ma Qiang
 霸王莊書童	Tyrant Manor Page
@@ -13655,6 +13744,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 驅山鐸	Mountain-Driving Bell
 驅山鐸|大聖	Mountain-Driving Bell|Great Sage
 驍騎校尉	Commandant of Valiant Cavalry
+驚雷	Thunderclap
 驛丞	Post-station Master
 驛丞拍手笑道：「人種來了！人種來了！」	The post-station keeper claps and laughs: "Here comes seed for the people! Here comes seed for the people!"
 驛丞看著那碗泉水，笑道：「快喝了吧，喝了就好了。」	The post-station master looks at the bowl of spring water and smiles: "Drink it quickly; drink and you'll be well."
@@ -13672,6 +13762,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 驛舍	Post Lodge
 驛路	Post Road
 驛館	Post House
+驟雨	Sudden Rain
 驢|紙驢	donkey|paper donkey
 骷髏山白骨洞的煉氣士，騎一隻青鸞，手裡托著八卦龍鬚帕。她的徒兒碧雲，昨天還在採藥，今天就沒有了。	An adept of White Bone Cave on Skull Mountain, riding a blue phoenix, the Eight-Trigram Dragon-Whisker Kerchief in her palm. Her pupil Biyun was picking herbs yesterday, and today is gone.
 體內的靈氣慢慢散去。	The spirit energy within you slowly disperses.
@@ -14048,6 +14139,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （往{0}去，{1}）	(Heading for {0}, {1})
 （手機直連）	 (phone direct)
 （打點滿朝文武，又花了 {0}。）	(Greasing the court cost another {0}.)
+（招架、閃避、搶攻，快！）	 (Block, Dodge or Rush: quick!)
 （拿著）	 (held)
 （挖到了。）	(Dug through.)
 （新的一天，{0}的俸祿已經存進錢莊。）	(A new day; {0}'s stipend has been paid into the bank.)

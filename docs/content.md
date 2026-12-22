@@ -84,7 +84,6 @@ how to play, like GTA, with day-to-day things to do on every road, not only stor
   都督佩劍; 黃蓋 tells of 苦肉計. 梁山: 宋江 ~高俅, 三敗高太尉 (after 祝家莊): hold 金沙灘 in three waves.
 - Battle maths are Lanchester-like (losses follow the other side's strength): men count squared, so check new sieges
   with a run (≈ strength × men² on each side).
-- Next: more posts and wars (水滸 征方臘, 三國 more battles), 修仙 / 西遊 batches again.
 
 ## 正邪 (owner 2026-12-13: quests leaned 正派, add villains and opposed sides; then "正反只是修行方式，沒有絕對", like
 the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad one)
@@ -296,8 +295,7 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   (kill 花沖, night, 東京 瓦子). New: 雨墨 (樊樓), 項福 (陳州), 花沖.
   Riddle answers in English: every `secret.words` entry needs a line in en.tsv (test/answers.test.mjs); `said(text, word)` (i18n.ts)
   matches a spoken line in any language and case, and what others hear stays as spoken (`text` is no longer localized).
-  A giver with nothing else to talk of shows the word (no `~`), or only a reader of the 話本 would ever ask. Next: the chapters still
-  without one in the other four books (list them by `quests` empty).
+  A giver with nothing else to talk of shows the word (no `~`), or only a reader of the 話本 would ever ask.
   座標 and people (owner 2026-12-22: 「說書劇情到的位置沒人物，而且覺得給坐標比帶路好」): every chapter room has someone (116 witnesses,
   `people` on the chapter, each telling the episode in a chat line); chapters are found by coordinates (`coordText` in main.ts: from
   青石鎮廣場 (`spawnSpot`), interiors at their door, 「東 12・北 5」), shown in the sheet, its links and 指引, with your own in the map's
@@ -420,3 +418,9 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
     matched against the person asked (`names` in i18n.ts), not through one global list of words.
   - aggressive ones leave a reader be in the place of the next chapter or the one just read (`sagaGuest`).
   - a story's scene (`GameEvent.scene`: a 迷題 come true, an `act`) stays on the screen until tapped; it used to go after five seconds.
+
+## Open (checked 2026-12-22; none of it blocks anything)
+- 梁山: 49 of the 108 still to come (李應, 燕順, 王英, 歐鵬, 蔣敬, 裴宣, 皇甫端, 侯健, 孔明孔亮, 單廷珪魏定國, 楊林鄧飛…).
+- Bigger sect grounds; 揚州; more 聊齋 and 二拍; more opposed pairs where a story has two sides. 《運天月影》 only when the owner says so.
+- Not tried on a real phone by Claude: the buttons and menus of 2026-12-22, 親手試一試.
+- Every siege is winnable with the men its own lord lends (`node tools/sieges.mjs`); 許攸 and 蘇護 now lend some too.

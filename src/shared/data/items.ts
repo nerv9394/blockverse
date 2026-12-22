@@ -78,6 +78,12 @@ export const ITEMS: ItemDef[] = [
   { id: "tanghua", name: "唐寅的美人圖", places: null, price: 15_000 },
   { id: "guxiu", name: "沈瓊枝的顧繡汗巾", places: null, price: 0, armor: 3 },
   { id: "yuchangjian", name: "魚腸劍", places: null, price: 0, weapon: { kind: "sword", damage: 40 } },
+  // the great books' episodes (owner 2026-12-22)
+  { id: "tengjia", name: "藤甲", places: null, price: 0, armor: 11 },
+  { id: "jiugulou", name: "溫熱的骷髏", places: null, price: 0, charm: { neili: 60, ward: 12, keep: true } },
+  { id: "huojianqiang", name: "火尖槍", places: null, price: 0, weapon: { kind: "spear", damage: 46 } },
+  { id: "zhuanghe", name: "舊妝盒", places: null, price: 0 },
+  { id: "fangzhanlu", name: "仿湛盧劍", places: null, price: 0, weapon: { kind: "sword", damage: 42 } },
   { id: "yugeng", name: "宋嫂魚羹", places: null, price: 80, food: { qi: 60, jing: 40 } },
   { id: "houerjiu", name: "猴兒酒", places: null, price: 50, food: { qi: 60, jing: 30, meal: "courage" } },
   { id: "ganzi", name: "柑子", places: null, price: 10, food: { qi: 10, jing: 5 } },

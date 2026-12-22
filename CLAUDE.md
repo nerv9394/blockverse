@@ -282,6 +282,13 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   missing from the world, a chapter is told in a stand-in room of a near place (天宮 on 崑崙, 朝歌's palace in 大內, 西岐 in
   許都), its text keeping the book's own place names. Every chapter room must have a cell one can stand on (tested; walls,
   woods and water rooms are not).
+  Playable episodes (owner 2026-12-22: 「繼續開發劇情」; 60 of the 267 chapters could be played, now ~90): 37 errands in rooms and with
+  people already there, each behind a hidden word of its giver and linked under its chapter (`quests`), ids by book: `sh-` 野豬林,
+  風雪山神廟 against 火燒草料場, 智取 against 押送生辰綱, 私放晁天王 (`within`), 鬥殺西門慶, 醉打蔣門神 (`condition` drunk), 劫法場 (巳午), 智取玉麒麟
+  → 火燒翠雲樓; `sg-` 沽酒未歸 against 寧教我負天下人, 轅門射戟, 火燒烏巢 (siege), 舌戰群儒, 蔣幹盜書, 義釋曹操 against 軍令狀, 七擒孟獲 (seven
+  times: 藤甲), 水淹七軍 (in rain); `xy-` 流沙河, 四聖試禪心 against 撞天婚, 井底君王 (水性 20), 號山聖嬰 (火尖槍), 真假美猴王 (六耳), 尋回袈裟
+  against 謀財放火; `fs-` 雲中子進劍 against 焚燒木劍, 羑里演易 (六十四), 牧野之戰 (siege; 周武王 recruits); `sx-` 茉花村比劍 (仿湛盧劍), 忠烈祠題詩
+  against 御貓守夜, 祭寇珠. New foes: 西門慶, 紅孩兒, 黑熊精; 丁月華. Next: the chapters still without one (list them by `quests` empty).
   座標 and people (owner 2026-12-22: 「說書劇情到的位置沒人物，而且覺得給坐標比帶路好」): every chapter room has someone (116 witnesses,
   `people` on the chapter, each telling the episode in a chat line); chapters are found by coordinates (`coordText` in main.ts: from
   青石鎮廣場 (`spawnSpot`), interiors at their door, 「東 12・北 5」), shown in the sheet, its links and 指引, with your own in the map's
@@ -700,6 +707,9 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   exceptions, broken numbers, unfilled words. It found (2026-12-22) that a hand-made count of "x" left NaN things and money:
   `soundAction` (game.ts) now refuses any action whose numbers are not whole and finite or whose words are not strings
   (or name Object's own). A new numeric or word field of an action must be added to its NUMBERS / WORDS. test/hostile.test.mjs.
+- `node tools/playquests.mjs [id prefix…]`: plays errands through the real rules (ask, meet the conditions, do it, report), one fresh world
+  each; run it on every new batch. With no argument, all that hide behind a word (~2 min; the four it lists need a family, a destiny
+  or a fifth asking, which it does not set up). Sieges are only offered, not fought.
 - English 你: `asYou` (english.ts) puts You / you / your in a line written about $N, with its verbs agreeing (You leap back).
 
 ## Commands

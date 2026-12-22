@@ -340,6 +340,27 @@ export const SKILLS: SkillDef[] = [
     ],
     parry: ["$n的$w舞得水潑不進，把這招磕了開去。"],
   },
+  // 徐寧 (《水滸傳》 第五十六、五十七回) and 解珍解寶's hunting fork (world generation 51)
+  {
+    id: "goulianqiang", name: "鉤鐮槍法", basic: ["spear", "parry"], weapon: "spear",
+    performs: [{ name: "鉤鐮拽馬", minLevel: 40, neili: 55, hit: 25, dmg: 30, stun: 2, text: "$N伏低身子，$w貼地捲出，正是一招「鉤鐮拽馬」，槍鉤直奔$n的腳踝，往回一拽！" }],
+    moves: [
+      { text: "$N四撥三鉤，$w通七路，忽然點向$n的$l。", hit: 15, dmg: 5 },
+      { text: "$N九變合神機，$w鉤、撥、搠連成一氣，罩住$n的$l。", hit: 10, dmg: 12 },
+      { text: "$N走步上前，$w一挑一拽，劃向$n的$l。", dmg: 18 },
+    ],
+    parry: ["$n的$w一撥，把這一招鉤到了外門。"],
+  },
+  {
+    id: "jieshichafa", name: "解氏叉法", basic: ["spear", "parry"], weapon: "spear",
+    performs: [{ name: "兩頭蛇", minLevel: 30, neili: 40, hit: 20, dmg: 35, text: "$N大喝一聲，$w兩頭齊動，叉尖才晃過$n的面門，叉尾已經搗向$n的$l！" }],
+    moves: [
+      { text: "$N像伏虎一般蹲著不動，忽然竄起，$w直叉$n的$l。", dmg: 18 },
+      { text: "$N把$w一抖，叉環嘩啦啦亂響，趁$n一愣，叉向$n的$l。", hit: 18 },
+      { text: "$N一招「窩弓藏箭」，$w從脅下穿出，刺向$n的$l。", hit: 8, dmg: 12 },
+    ],
+    parry: ["$n把$w一橫，用叉股架住了這一招。"],
+  },
   {
     id: "luohanquan", name: "羅漢拳", basic: ["unarmed", "parry"],
     performs: [{ name: "拳打鎮關西", minLevel: 30, neili: 40, hits: 3, dmg: 15, text: "$N喝一聲「著！」一拳正打在$n鼻子上，再一拳打在眼眶上，第三拳正中太陽穴——三拳打得$n眼前五顏六色！" }],

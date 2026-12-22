@@ -68,6 +68,14 @@ export const ITEMS: ItemDef[] = [
   // rewards of the gen 47-50 errands: 五莊觀's fruit (one smell, three hundred and sixty years) and 黃忠's blade
   { id: "renshenguo", name: "人參果", places: null, price: 0, food: { heal: 400, qi: 400, jing: 200, meal: "lingqi" } },
   { id: "huangzhongdao", name: "黃忠的大刀", places: null, price: 0, weapon: { kind: "blade", damage: 42 } },
+  // world generation 51: 登州, 徐寧, 芒碭山, 臨安
+  { id: "gangcha", name: "鋼叉", places: null, price: 0, weapon: { kind: "spear", damage: 30 } },
+  { id: "yanlingjia", name: "雁翎鎖子甲", places: null, price: 0, armor: 10 },
+  { id: "maojiayin", name: "毛家的銀包", places: null, price: 0 },
+  { id: "liuxingchui", name: "混世流星銅鎚", places: null, price: 0, charm: { neili: 100, dmg: 140, stun: 1, keep: true } },
+  { id: "shentuiwan", name: "伸腿瞪眼丸", places: null, price: 0, food: { heal: 300, qi: 300, cure: "poison" } },
+  { id: "nianyuguanyin", name: "碾玉觀音", places: null, price: 20_000 },
+  { id: "yugeng", name: "宋嫂魚羹", places: null, price: 80, food: { qi: 60, jing: 40 } },
   { id: "houerjiu", name: "猴兒酒", places: null, price: 50, food: { qi: 60, jing: 30, meal: "courage" } },
   { id: "ganzi", name: "柑子", places: null, price: 10, food: { qi: 10, jing: 5 } },
   { id: "dashenbian", name: "打神鞭", places: null, price: 0, charm: { neili: 120, dmg: 160, keep: true } },

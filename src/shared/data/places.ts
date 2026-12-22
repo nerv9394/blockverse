@@ -2149,7 +2149,68 @@ function mend(id: string, tiles: Record<string, string>, rename: Record<string, 
   for (const [k, r] of Object.entries(old.rooms)) rooms[rename[k] ?? k] = r;
   PLACES.push({ ...old, id: `${id}-45`, since: 45, until: undefined, legend, rooms });
 }
-mend("linan", { la_wang: "hut", la_meiniang: "hut" });
+// world generation 51: the greater 臨安 (owner 2026-12-16: places too small; after 《夢粱錄》 and 《武林舊事》): walls between 西湖 and the
+// river, the 御街 from 和寧門, 北瓦, 清河坊, 豐樂樓, 貢院; the old rooms live on inside it. It takes the small record's place in the list.
+{
+  const small = PLACES.find((p) => p.id === "linan")!, old = small.rooms;
+  small.until = 50;
+  PLACES.push({
+    ...small, id: "linan-45", since: 51, until: undefined, spawn: { x: 0, y: 9 }, entrance: { x: 0, y: 10, facing: "s" }, scatter: { minDist: 60, maxDist: 110 },
+    rows: [
+      "~~~~######N##########",
+      "~~~~#hh...|...hhhhh.#",
+      "~~~S#hh.WW|.h.hhhhh.#",
+      "~~QSt=====|=========e",
+      "~~~S#hh.OO|.YY.hh.hh#",
+      "~~~S#hh.hh|.YY.hh.hh#",
+      "~BSS#.....|.........#",
+      "~~~Sy=====|=========E",
+      "~~~S#MKK.F|.JJJ.RRh.#",
+      "~~~S#hKK.F|.JJJ.RRh.#",
+      "~~US#.....|.........#",
+      "~~~S#-----Z---------#",
+      "~~~S#.....|.........#",
+      "~~~S#hAAAh|.CCCC.hh.#",
+      "~~~S#.AAA.|.CCCC.hh.#",
+      "~~~Sc=====|=========H",
+      "~~DS#hh.LL|..PnPP...#",
+      "~~TS#hh.LL|..PPPP.h.#",
+      "ffff#.....|..PPPP.h.#",
+      "ffff#hhhhh|h.....hhh#",
+      "ffff######X##########",
+    ],
+    legend: { "~": { tile: "water", room: "la_lake" }, "B": { tile: "pier", room: "la_boat" }, "S": { tile: "grass", room: "la_shore" }, "Q": { tile: "hall", room: "la_temple" }, "=": { tile: "road", room: "la_street" }, "|": { tile: "road", room: "la_yujie" }, "#": { tile: "citywall", room: "la_wall" }, "h": { tile: "house", room: "la_house" }, ".": { tile: "lane", room: "la_lane" }, "N": { tile: "gate", room: "la_gate_n" }, "X": { tile: "gate", room: "la_gate_s" }, "t": { tile: "gate", room: "la_gate_qt" }, "y": { tile: "gate", room: "la_gate_yj" }, "c": { tile: "gate", room: "la_gate_qb" }, "e": { tile: "gate", room: "la_gate_gs" }, "E": { tile: "gate", room: "la_gate_e" }, "H": { tile: "gate", room: "la_gate_hc" }, "-": { tile: "water", room: "la_canal" }, "Z": { tile: "pier", room: "la_qiao" }, "W": { tile: "teahouse", room: "la_wazi" }, "O": { tile: "hut", room: "la_oil" }, "Y": { tile: "hut", room: "la_yu" }, "K": { tile: "hut", room: "la_wang" }, "M": { tile: "hut", room: "la_meiniang" }, "F": { tile: "inn", room: "la_fengle" }, "J": { tile: "hall", room: "la_junwang" }, "R": { tile: "hut", room: "la_yao" }, "U": { tile: "hut", room: "la_yugeng" }, "A": { tile: "square", room: "la_qinghe" }, "C": { tile: "hall", room: "la_gongyuan" }, "L": { tile: "inn", room: "la_jiu" }, "P": { tile: "citywall", room: "la_gong" }, "n": { tile: "gate", room: "la_hening" }, "T": { tile: "temple", room: "la_chan" }, "D": { tile: "floor", room: "la_well" }, "f": { tile: "grass", room: "la_field" } },
+    rooms: {
+      la_lake: old.la_lake, la_boat: old.la_boat, la_shore: old.la_shore, la_temple: old.la_temple, la_street: old.la_street, la_wang: old.la_wang, la_house: old.la_house, la_oil: old.la_oil, la_meiniang: old.la_meiniang, la_field: old.la_field,
+      la_wall: { name: "臨安城牆", desc: "臨安的城牆，沿著西湖和錢塘江曲曲折折，人說像一條腰鼓。" },
+      la_yujie: { name: "御街", desc: "從和寧門直通北邊的御街，鋪著一塊塊大石板。兩旁金銀鋪、綵帛鋪、香藥鋪一間緊挨一間，早市剛散，夜市又起。" },
+      la_lane: { name: "臨安小巷", desc: "窄窄的小巷，粉牆黛瓦，牆頭探出一枝杏花。賣花的聲音從巷子那頭傳過來。" },
+      la_gate_n: { name: "餘杭門", desc: "臨安的北門，水陸兩路的糧船貨車都從這裡進城。" },
+      la_gate_s: { name: "嘉會門", desc: "臨安的南門，出門就是錢塘江。八月十八，全城的人都從這裡出去觀潮。" },
+      la_gate_qt: { name: "錢塘門", desc: "城西的錢塘門，門外就是昭慶寺和湖邊，進香的人絡繹不絕。" },
+      la_gate_yj: { name: "湧金門", desc: "正對西湖的湧金門，遊湖的船都在門外靠岸。" },
+      la_gate_qb: { name: "清波門", desc: "城西南的清波門，出門沿湖走，就是南屏山。" },
+      la_gate_gs: { name: "艮山門", desc: "城東北的艮山門，門外機杼聲聲，家家織綢。" },
+      la_gate_e: { name: "崇新門", desc: "城東的崇新門，挑菜的農夫天不亮就在門外等著。" },
+      la_gate_hc: { name: "候潮門", desc: "近江的候潮門，聽得見遠處的潮聲。" },
+      la_canal: { name: "鹽橋河", desc: "穿城而過的運河，米船、鹽船首尾相接。" },
+      la_qiao: { name: "眾安橋", desc: "御街上的一座大橋，橋上擠滿了人，橋下的船夫仰著脖子吆喝。" },
+      la_wazi: { name: "北瓦", desc: "臨安最大的瓦子，十三座勾欄日夜不歇，說話、雜劇、傀儡、影戲，看客擠得水洩不通。" },
+      la_yu: { name: "崔家碾玉鋪", desc: "一間小小的碾玉鋪，砂輪輕輕轉著，架上擺著玉珮和玉獅子。裡屋的簾子總是垂著。" },
+      la_fengle: { name: "豐樂樓", desc: "臨湖的豐樂樓，高聳入雲，憑欄一望，整個西湖都在眼底。樓下笙歌不絕。" },
+      la_junwang: { name: "咸安郡王府", desc: "咸安郡王的府第，廳上掛著兩口寶刀。後花園的角落裡，有一塊土像是新翻過的。" },
+      la_yao: { name: "炭橋藥市", desc: "炭橋一帶的藥市，還沒走近就聞到藥香。" },
+      la_yugeng: { name: "宋五嫂魚羹", desc: "湖邊搭著一個棚子，一口大鍋熱氣騰騰，排隊的人一直站到柳樹下。" },
+      la_qinghe: { name: "清河坊", desc: "臨安最熱鬧的坊市，扇子、剪刀、胭脂、絲線，招牌上都寫著「祖傳」二字。" },
+      la_gongyuan: { name: "貢院", desc: "禮部貢院，一排排號舍望不到頭，牆頭插滿了荊棘。" },
+      la_jiu: { name: "西子酒肆", desc: "一間小酒店，牆上題滿了醉漢的詩。角落的桌子底下，躺著一雙破草鞋。" },
+      la_gong: { name: "臨安宮牆", desc: "鳳凰山下的宮牆，牆裡樹木森森，偶爾傳來幾聲鶴唳。" },
+      la_hening: { name: "和寧門", desc: "大內的北門和寧門，朱漆金釘，屋頂是銅瓦，鏤著龍鳳飛騰的花樣。門外天不亮就擺滿了賣早點的攤子。" },
+      la_chan: { name: "南屏禪院", desc: "南屏山下的一座禪院，大殿燒得只剩幾根焦黑的柱子，只有鐘樓還好好的，傍晚一響，滿湖都聽得見。" },
+      la_well: { name: "香積廚古井", desc: "香積廚後頭的一口古井，井欄磨得光滑，探頭一望，深不見底。" },
+    },
+  });
+}
 mend("fengtai", { ft_tai: "floor" });
 mend("hanyangjiang", { hy_grave: "grass" });
 mend("goushishan", { gs_song: "grass", gs_peak: "sand" });
@@ -2244,7 +2305,8 @@ PLACES.push({
     dn_ting: { name: "御亭", desc: "池邊的一座八角亭，石桌上擺著一副沒下完的棋。" },
     dn_zhengshi: { name: "政事堂", desc: "宰相們議事的地方，滿屋子的公文，幾個小吏抱著卷宗跑進跑出。" },
     dn_shumi: { name: "樞密院", desc: "掌管天下兵馬的樞密院，牆上掛著一幅大地圖，邊關的軍報一封接一封地送進來。" },
-    dn_guard: { name: "殿前司", desc: "殿前司的值房，宿衛大內的禁軍將校在這裡輪班，兵器架上刀槍雪亮。" },
+    dn_guard: { name: "殿前司", desc: "殿前司的值房，宿衛大內的禁軍將校在這裡輪班，兵器架上刀槍雪亮。一根橫梁上，掛著一個紅羊皮匣子。",
+      finds: { item: "yanlingjia", text: "你趁值房裡沒人，攀上橫梁，解下那個紅羊皮匣子。打開一看，一副雁翎砌就的圈金甲，又輕又穩，刀劍箭矢急切不能透——這就是徐寧祖傳的寶貝！" } },
     dn_kitchen: { name: "御膳房", desc: "御膳房裡十幾口灶一齊生火，御廚們忙得團團轉，香味飄滿了半座宮城。" },
     dn_eunuch: { name: "太監值房", desc: "太監們歇腳的值房，桌上擺著茶碗和一副骨牌。" },
     dn_house: { name: "宮人住處", desc: "宮人們住的一排排矮房。" },
@@ -3878,6 +3940,64 @@ PLACES.push({
     wzy_ground: { name: "五丈原", desc: "秋風蕭瑟，蜀軍的營寨連綿。" },
     wzy_path: { name: "原上大路", desc: "通往五丈原的路。" },
     wzy_tent: { name: "中軍帳", desc: "諸葛亮在帳中點起七星燈祈禳，燈卻被魏延撞滅了。" },
+  },
+});
+
+// ---------- world generation 51: 登州 and 芒碭山 (《水滸傳》 第四十九、五十九回) ----------
+PLACES.push({
+  id: "dengzhou", name: "登州", kind: "scene", since: 51,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 4 },
+  scatter: { minDist: 120, maxDist: 260, angle: [20, 70] }, entrance: { x: 0, y: 4, facing: "s" },
+  rows: [
+    "^^^^^^^^^^^",
+    "^Dgg^^gVVg^",
+    "^gggggggggg",
+    "#####G#####",
+    "#LLh...MMM#",
+    "#h.....hMh#",
+    "#####S#####",
+    "gKK..:..ggg",
+    "ggggg:ggggg",
+  ],
+  legend: { "^": { tile: "stone", room: "dzh_hill" }, "D": { tile: "floor", room: "dzh_yun" }, "g": { tile: "grass", room: "dzh_wild" }, "V": { tile: "grass", room: "dzh_shan" }, "#": { tile: "citywall", room: "dzh_wall" }, "G": { tile: "gate", room: "dzh_gate_n" }, "S": { tile: "gate", room: "dzh_gate_s" }, "L": { tile: "hut", room: "dzh_lao" }, "h": { tile: "house", room: "dzh_house" }, ".": { tile: "lane", room: "dzh_street" }, "M": { tile: "hall", room: "dzh_mao" }, "K": { tile: "inn", room: "dzh_shop" }, ":": { tile: "road", room: "dzh_road" } },
+  rooms: {
+    dzh_hill: { name: "登州山", desc: "州城外層層疊疊的山，山裡虎狼出沒。" },
+    dzh_yun: { name: "登雲山寨", desc: "登雲山臺峪裡一個小小的寨子，聚著八九十個嘍囉，門前架著一口大鍋。" },
+    dzh_wild: { name: "登州郊野", desc: "海風吹過來，帶著鹹味，野草一片一片伏倒又立起。" },
+    dzh_shan: { name: "窩弓坡", desc: "獵戶們埋窩弓藥箭的山坡，草上還有一道滾壓過的痕跡，一直通到山下人家的後園。" },
+    dzh_wall: { name: "登州城牆", desc: "靠海的城牆，磚縫裡結著白白的鹽霜。" },
+    dzh_gate_n: { name: "登州北門", desc: "城門外就是山，門邊貼著限期捕虎的告示。" },
+    dzh_gate_s: { name: "登州東門", desc: "出了這座門，再走十里就是十里牌。" },
+    dzh_lao: { name: "登州大牢", desc: "陰森森的大牢，牆角一個獄神龕，點著一盞小燈。牢房裡鎖著兩條大漢。" },
+    dzh_house: { name: "民居", desc: "登州城裡的人家，屋頂上曬著魚乾。" },
+    dzh_street: { name: "登州大街", desc: "一條通向州衙的大街，賣海貨的攤子一個接一個。" },
+    dzh_mao: { name: "毛家莊", desc: "毛太公的莊院，前廳寬敞，後園的門上掛著一把大鎖，鎖上的鏽卻是新抹上去的。" },
+    dzh_shop: { name: "十里牌酒店", desc: "東門外十里牌的酒店，門前掛著牛羊肉，後面還有一間賭場，吆喝聲震天。" },
+    dzh_road: { name: "登州大路", desc: "通往登州的大路，挑著海貨的腳夫一個跟著一個。" },
+  },
+});
+PLACES.push({
+  id: "mangdang", name: "芒碭山", kind: "scene", since: 51,
+  origin: { x: 0, y: 0 }, spawn: { x: 0, y: 3 },
+  scatter: { minDist: 90, maxDist: 200, angle: [300, 350] }, entrance: { x: 0, y: 3, facing: "s" },
+  rows: [
+    "^^^^^^^",
+    "^^ttt^^",
+    "^^tTt^^",
+    "^^^s^^^",
+    "^CgsgC^",
+    "^^^s^^^",
+    "ggg:ggg",
+  ],
+  legend: { "^": { tile: "stone", room: "mds_cliff" }, "t": { tile: "grass", room: "mds_ding" }, "T": { tile: "floor", room: "mds_top" }, "s": { tile: "road", room: "mds_path" }, "C": { tile: "hut", room: "mds_camp" }, "g": { tile: "grass", room: "mds_slope" }, ":": { tile: "road", room: "mds_road" } },
+  rooms: {
+    mds_cliff: { name: "芒碭山崖", desc: "漢高祖斬蛇的芒碭山，山勢險惡。" },
+    mds_ding: { name: "山頂亂石", desc: "山頂上到處是怪石，風一吹，彷彿都會動。" },
+    mds_top: { name: "混世魔王陣", desc: "一座石壇，四面插著黑旗，旗上畫滿了符。壇上陰風慘慘，伸手看不清五指。" },
+    mds_path: { name: "上山小路", desc: "一條陡峭的小路，路旁插著「混世魔王」的旗號。" },
+    mds_camp: { name: "芒碭山寨", desc: "山腰的寨子，三千嘍囉在這裡操演團牌。" },
+    mds_slope: { name: "山腰", desc: "山腰的草坡，草裡插著折斷的標槍。" },
+    mds_road: { name: "芒碭山下", desc: "山下的大路，過往客商都繞著走。" },
   },
 });
 

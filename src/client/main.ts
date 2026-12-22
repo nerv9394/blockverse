@@ -346,7 +346,7 @@ function updateStatus(): void {
   tag.hidden = !game?.players.get(ME)?.character;
   tag.onclick = () => openWorlds();
   $("clock").textContent = rejoin && mode === "local" ? tr("斷線・重連中")
-    : (game ? formatClock(game.time).replace(/^第\d+日 /, "") + (weatherAt(game.world.seed, game.time) ? `・${tr(weatherAt(game.world.seed, game.time)!.name)}` : "") : "");
+    : (game ? formatClock(game.time).replace(/^(第\d+日 |Day \d+, hour of )/, "") + (weatherAt(game.world.seed, game.time) ? `・${tr(weatherAt(game.world.seed, game.time)!.name)}` : "") : "");
   // the picture behind the text follows the hour and the weather (art.css, style.css: body[data-sky], body[data-weather])
   if (game) {
     const sc = clockAt(game.time).shichen;
@@ -502,11 +502,18 @@ function showRoom(quiet = false): void {
   card.append(band);
   sink = card;
   try { sceneLines(p, v); } finally { sink = null; }
+  // your own 座標, always in sight beside the room's name (owner 2026-12-22: 「如何知道現在座標」)
+  const at = document.createElement("div");
+  at.className = "coord";
+  at.textContent = coordText(p.x, p.y);
+  at.title = tr("座標：從青石鎮廣場算起");
+  card.append(at);
   const title = card.querySelector<HTMLElement>(".title");
   if (title) { title.setAttribute("role", "button"); title.onclick = () => { sceneFold = !sceneFold; try { localStorage.setItem("blockverse.fold", sceneFold ? "1" : ""); } catch { /* ignore */ } sceneEl.classList.toggle("fold", sceneFold); sceneMore(); }; }
   sceneEl.replaceChildren(card);
   sceneEl.classList.toggle("fold", sceneFold);
   sceneEl.hidden = view !== "here";
+  if (title) title.style.paddingRight = `${at.offsetWidth + 34}px`; // a long name wraps before the 座標
   if (wasOpen) { const all = card.querySelector<HTMLElement>(".folk.all"), row = card.querySelector<HTMLElement>(".folkline"); if (all && row) { all.hidden = false; row.hidden = true; } }
   sceneEl.scrollTop = keepScroll;
   // the card fades in only on reaching a room of another name, not at every step along the same street or field

@@ -884,3 +884,11 @@ body.fighting[data-world] .top { background: linear-gradient(180deg, rgba(120, 2
   background: #d9b46a; animation: cupulse 1.4s ease-in-out infinite; }
 @keyframes cupulse { 0%,100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.2); } }
 #worldTag.linking { animation: cupulse 1.2s ease-in-out infinite; }
+
+/* your own 座標 on the room card, beside the fold mark (owner 2026-12-22: 「如何知道現在座標」) */
+.scenebox .scene > .coord { position: absolute; z-index: 1; right: 40px; top: 17px; font-size: 13px; line-height: 20px; padding: 0 9px; border-radius: 999px;
+  color: #f4e7c5; background: rgba(0, 0, 0, .42); border: 1px solid rgba(226, 182, 92, .3); white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
+.log .scene.past > .coord { font-size: 12.5px; color: #8c7f66; }
+.scenebox .scene > .title::after { position: absolute; float: none; right: 0; top: 13px; }
+.scenebox .band .sky, body[data-sky="night"] .scenebox .band .sky { top: 46px; right: 22px; }
+body[data-sky="dawn"] .scenebox .band .sky, body[data-sky="dusk"] .scenebox .band .sky { top: 54px; right: 22px; }

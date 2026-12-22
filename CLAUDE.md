@@ -214,8 +214,8 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   at): world generation 45 makes 東京 (`bianjing`, 21×21, scattered) one walled city in place of 東京校場, 開封府 and 皇城 (their
   records end at 44; the old room keys live on inside it so every NPC and quest still finds its room): six gates, 御街 from
   南薰門 to 宣德門 and the palace, 太師府, 禁軍大營, 校場 in its own walls, 開封府, 樊樓 (酒保 sells), 瓦子 (說話人), 馬行街
-  (夜市小販), 大相國寺 (知客僧 ~菜園: 魯智深's willow), 汴河 with 州橋 (牛二 the 潑皮 ~寶刀: 楊志賣刀 to come) and 巡街禁軍 who
-  wander. Next: the same for 臨安, 蘇州, 應天府, then sect grounds.
+  (夜市小販), 大相國寺 (知客僧 ~菜園: 魯智深's willow), 汴河 with 州橋 (牛二 the 潑皮 ~寶刀: 楊志賣刀, done) and 巡街禁軍 who
+  wander. 臨安 followed in gen 51; next 蘇州, 應天府, then sect grounds.
 - Gen 45 also mends (`mend` in data/places.ts: a copy from 45 with tiles or room keys changed, the old record ending at 44) rooms
   nobody could step into (王九媽家 and 花魁繡房 in 臨安, 鳳臺, 江邊新墳, 嵩高山, 緱氏山巔) and room keys two places shared, where
   `findRoom` sent people to the first (赤壁's 艄公 and 魯肅's boat stood in 長坂坡's river; 宛市, 蘇州閶門). A test checks that
@@ -240,6 +240,19 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   → teaches 楊家刀法, 絕招 吹毛斷髮). With the first ten that makes 26. Next batches: 盧俊義, 晁蓋's men (公孫勝 done, 白勝),
   朱仝, 雷橫, 解珍解寶, 孫二娘 and 張青 (十字坡), 顧大嫂, 樊瑞, 凌振, 徐寧 (鉤鐮槍), 史進, 朱武…, each with a story where the
   book gives one.
+- Built (world generation 51, owner 2026-12-22: 「繼續幫我完善，未做的都先做」): 梁山's second batch in rooms already there: 朱仝, 雷橫, 陶宗旺 (石工),
+  柴進, 李俊, 張橫, 楊雄, 黃信, 穆弘, 索超, 董平, 朱武 (基本兵法), 凌振, 張青 (十字坡). 登州 (scene, north-east; 第四十九回): 樂和 ~顧大嫂 獄中傳信 →
+  顧大嫂 ~劫牢 登州劫牢 (kill 包節級) against 毛太公 ~獵戶 買囑節級 (carry his silver to the jail, 邪 20) → 解珍 ~毛太公 後園的老虎 →
+  解氏叉法; 解寶, 孫新, 鄒淵, 鄒潤. 盜甲: 湯隆 ~雁翎甲 → `search` 東京's 殿前司 for the 雁翎鎖子甲 (armour 10: hand it over or keep it) →
+  徐寧 (殿前司) teaches 鉤鐮槍法; then 宋江 ~連環馬 大破連環馬 (hold the shore, three waves of 300: 500 men just do it). 芒碭山 (scene,
+  south-east): 公孫勝 ~樊瑞 降混世魔王 (修士, silent `waits` 24 in his storm) → 混世流星銅鎚 (法寶). That makes 59 of the 108; next:
+  李應, 燕順, 王英, 歐鵬, 蔣敬, 裴宣, 皇甫端, 侯健, 孔明孔亮, 單廷珪魏定國, 楊林鄧飛…
+- The greater 臨安 (gen 51, 21×21, in the small record's place in the list so the scatter order holds; after 《夢粱錄》 and 《武林舊事》):
+  西湖 outside the west wall, seven gates, 御街 to 和寧門, 北瓦, 清河坊, 豐樂樓, 貢院, 炭橋藥市, 宋五嫂's soup, all the 賣油郎 rooms.
+  濟公 (《濟顛語錄》, 《濟公傳》): 監寺 大殿 → 濟公 ~木頭 (three 燒酒) → 運木古井 (say 夠了 at the well) → 伸腿瞪眼丸. 碾玉觀音 (《警世通言·
+  崔待詔生死冤家》): 璩秀秀 ~郭排軍 守口如瓶 (正 15: 碾玉觀音) against 郭排軍 ~秀秀 帶秀秀回府 (money, 邪 15). Next: 蘇州, 應天府.
+- `node tools/roomserver.mjs [port]` runs the room server on this machine (its own bare WebSocket, nothing to install); set
+  `blockverse.server` in the page to try rooms in a browser. The join, reconnect and idle curtains were tried with it 2026-12-22.
 - Next: more opposed pairs wherever a story has two sides.
 - 話本 (owner 2026-12-21: 「玩家可以當睇小說咁追蹤整個主劇情發生，去到一個劇情點會有另一個 hints 或座標去下一個劇情點，要簡單容易，
   直到看完整個故事；劇情解謎不影響發展，任務不接不做沒影響」; he chose one line per book, read on arrival, kept to reread):
@@ -249,11 +262,11 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   in the next chapter's room reads it (an event with `saga` {id, ch}); a chapter whose room the world lacks is passed over
   (`nextChapter`); nothing else changes (no exp, money or quests). Client: `#sagaSheet` (`openSagas`: the books with progress,
   a book's opening and chapters read to reread; `readSaga`: a chapter, then 下一回在<place>・<room>（bearing）, the
-  chapter's `way` for islands, and 帶我去下一回 = `walkTo`); not at the storyteller, the book shows where he is and 帶我去說書先生.
+  chapter's `way` for islands; see 座標 below); not at the storyteller, the book shows where he is.
   Ways in: 任務 → 話本…, the storyteller's menu 話本…, typed 話本 / saga. checkContent: every chapter room exists, someone tells them.
   The episode itself is offered, never pressed (owner 2026-12-21: 「可以接到任務，亦應該可以互動，不過不是強制參加」): a chapter's
-  `quests` and `people` show under it (`sagaLinks`, 想親身走一遭？): each quest with its giver, 去找<giver> (a walk) or, standing
-  by them, 問<giver>「<first askTopic word>」 / 向<giver>接任務; done ones ✓, ones in hand 在辦, failed ones gone; people with 去見 /
+  `quests` and `people` show under it (`sagaLinks`, 想親身走一遭？): each quest with its giver and his 座標 or, standing
+  by them, 問<giver>「<first askTopic word>」 / 向<giver>接任務; done ones ✓, ones in hand 在辦, failed ones gone; people with their 座標 or
   見 (their menu). checkContent checks the ids.
   Length (owner 2026-12-21: 「大作最少每部 50 回，否則連劇情都看不出來；其他會散亂形式在四處出現，與任務相關」): each great book gets
   at least 50 chapters, a book at a time (水滸傳 52, from 洪太尉誤走妖魔 to 蓼兒洼; 三國演義 53, from 桃園三結義 to 三分歸晉; 西遊記 57, from 仙石孕猴 to 五聖成真, with
@@ -263,14 +276,15 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   下一回 ›). Chapters are edited in data/sagas.ts (English added to en.tsv by hand, then merge.mjs). Where a book's place is
   missing from the world, a chapter is told in a stand-in room of a near place (天宮 on 崑崙, 朝歌's palace in 大內, 西岐 in
   許都), its text keeping the book's own place names. Every chapter room must have a cell one can stand on (tested; walls,
-  woods and water rooms are not), and 帶我去下一回 walks to such a cell (`PlaceLayout.findOpenRoom`).
+  woods and water rooms are not).
   座標 and people (owner 2026-12-22: 「說書劇情到的位置沒人物，而且覺得給坐標比帶路好」): every chapter room has someone (116 witnesses,
   `people` on the chapter, each telling the episode in a chat line); chapters are found by coordinates (`coordText` in main.ts: from
   青石鎮廣場 (`spawnSpot`), interiors at their door, 「東 12・北 5」), shown in the sheet, its links and 指引, with your own in the map's
   top-left corner (`.mapcoord`); 帶我去下一回 / 去找 / 去見 walks are gone and `guideTarget` no longer leads to chapters (帶路 stays for
   the newcomer's errands and the storyteller).
   The newcomer's road leads on into them (owner: 「大劇情起點要與新手任務接上」): once the 引導 chain is done, `guideTarget` is the
-  storyteller while no book is followed, then the next chapter of a followed book (帶路→《水滸傳》第 n 回), and 指引 says so.
+  storyteller while no book is followed; after that 指引 gives the next chapter's 座標.
+  Your own 座標 stand on the room card beside its name (`.coord`, set in `showRoom`; owner 2026-12-22: 「如何知道現在座標」).
 
 ## Direction (decided)
 - Rewrite in TypeScript ("route A"). Do NOT copy code or text from 侠客行 / XKX libs or any MUD without

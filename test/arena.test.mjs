@@ -40,3 +40,9 @@ test("高手榜: a fair win puts one just above the beaten, a weaker one later c
   go("shuoshu"); const was = m.money; assert.ok(act({ type: "gift" }).ok); assert.ok(m.money > was && p.inventory.bintie >= 1); assert.equal(act({ type: "gift" }).ok, false);
   const back = Game.load(JSON.parse(JSON.stringify(g.save()))); assert.equal(rankIn(back, "p"), place);
 });
+test("a dropped line in the middle of the 門派大比 is no defeat: the same bout waits", () => {
+  const { g, m, act, tick, win } = hero("jianchang");
+  act({ type: "trial" }); win(); assert.ok(act({ type: "trial" }).ok); act({ type: "presence", online: false }); tick(2);
+  assert.equal(m.dabi.round, 1); assert.ok(!g.npcs.get("jianchang").as, "the stage is free for others");
+  act({ type: "presence", online: true }); m.qi.cur = m.qi.max; assert.ok(act({ type: "trial" }).ok);
+});

@@ -14,7 +14,7 @@ import { QUEST_WORDS } from "./data/quests.js";
 import type { ReactionDef, ReactionTrigger } from "./reactions.js";
 import { bareName } from "./socials.js";
 import { addGround, itemRules } from "./rules/items.js";
-import { dropped, forged, gearOf, gearRules, isWorn, plain, putOn, takeOff, wornIds } from "./rules/gear.js";
+import { amountOf, dropped, forged, plainAgain, takeAny, gearOf, gearRules, isWorn, plain, putOn, takeOff, wornIds } from "./rules/gear.js";
 import { arenaRules, arenaTick } from "./rules/arena.js";
 import { ORE, ORE_CHANCE, ORE_EXP } from "./data/gear.js";
 import { talkRules } from "./rules/talk.js";
@@ -272,6 +272,8 @@ export interface NpcState {
 
 /** 貪名 at which the 御史 impeaches. */
 export const TAINT_IMPEACH = 3;
+/** Cells kept between the home of one that attacks and any other home outside the gates. */
+const WILD_APART = 5;
 /** Longest say / emote text. */
 export const SAY_MAX = 200;
 
@@ -440,6 +442,8 @@ export class Game {
   readonly searched = new Map<string, number>();
   /** Tile key -> game time a dug tree or ore vein grows back (TileDef.regrow). */
   readonly regrow = new Map<string, number>();
+  /** Where those outside the gates live, found once, in the order of the records. */
+  private readonly wildHomes = new Map<string, { x: number; y: number } | null>();
 
   constructor(seedText: string, gen?: number) {
     this.world = new World(seedText, gen);
@@ -462,15 +466,25 @@ export class Game {
     if (!gate) return null;
     const [dx, dy] = DELTA[n.home.gate];
     const cx = gate.x + dx * n.home.dist, cy = gate.y + dy * n.home.dist;
+    const known = this.wildHomes.get(n.id);
+    if (known !== undefined) return known;
+    // not beside one that attacks, nor one that attacks beside others: in some worlds 九尾狐 lived on 鹿蜀's own cell, and whoever
+    // hunted the weaker one was bitten to death by the other (2026-12-22)
+    const near = [...this.wildHomes].flatMap(([id, h]) => (h ? [{ ...h, gap: n.aggressive || C.npcs.get(id)?.aggressive ? WILD_APART : n.beast && !n.countsAs ? 2 : 0 }] : []));
+    const apart = (x: number, y: number) => near.every((h) => Math.max(Math.abs(h.x - x), Math.abs(h.y - y)) >= h.gap);
     // nearest open ground in the untouched world, so the spot never depends on what players did
-    for (let r = 0; r < 12; r++) {
+    let at: { x: number; y: number } | null = null, any: { x: number; y: number } | null = null;
+    search: for (let r = 0; r < 12; r++) {
       for (let ox = -r; ox <= r; ox++) for (let oy = -r; oy <= r; oy++) {
         if (Math.max(Math.abs(ox), Math.abs(oy)) !== r) continue;
         const x = cx + ox, y = cy + oy;
-        if (!this.world.isTown(x, y) && isWalkable(this.world.base(x, y))) return { x, y };
+        if (this.world.isTown(x, y) || !isWalkable(this.world.base(x, y))) continue;
+        any ??= { x, y };
+        if (apart(x, y)) { at = { x, y }; break search; }
       }
     }
-    return null;
+    this.wildHomes.set(n.id, at ?? any);
+    return at ?? any;
   }
 
   /** Living NPCs standing on a tile, with their records. */
@@ -627,7 +641,9 @@ export class Game {
         p.character = structuredClone(a.character);
         p.name = a.character.name;
         p.inventory = {};
-        for (const [id, n] of Object.entries(a.inventory)) if (C.items.get(id) && n > 0) p.inventory[id] = Math.floor(n);
+        const brought = { ...a.inventory };
+        plainAgain(brought);
+        for (const [id, n] of Object.entries(brought)) if (C.items.get(id) && n > 0) p.inventory[id] = Math.floor(n);
         p.martial = a.martial ? structuredClone(a.martial) : newMartial(p.character.attrs);
         delete p.martial.fight; delete p.martial.busy; delete p.martial.battle;
         if (Number.isFinite(a.x) && Number.isFinite(a.y) && canStep(p, this.world.get(a.x, a.y))) { p.x = Math.floor(a.x); p.y = Math.floor(a.y); }
@@ -646,7 +662,9 @@ export class Game {
         p.character.name = given;
         p.name = given;
         p.inventory = {};
-        for (const [id, n] of Object.entries(a.inventory)) {
+        const brought = { ...a.inventory };
+        plainAgain(brought);
+        for (const [id, n] of Object.entries(brought)) {
           if (C.items.get(id) && n > 0) p.inventory[id] = Math.min(IMPORT_CAP, Math.floor(n));
         }
         p.martial = a.martial ? structuredClone(a.martial) : newMartial(p.character.attrs);
@@ -1027,8 +1045,8 @@ export class Game {
         if ("siege" in g && act.progress < 1) return { ok: false, message: say(giver.def, tr("「{0}還沒攻下來！」", g.siege.name)) };
         if ("visit" in g && act.progress < 1) return { ok: false, message: say(giver.def, tr("「你還沒去過{0}！」", g.visit.name)) };
         if ("bring" in g) {
-          if ((p.inventory[g.bring.item] ?? 0) < g.bring.count) return { ok: false, message: say(giver.def, tr("「我要{0}件{1}，你帶夠了沒？」", g.bring.count, C.items.get(g.bring.item)?.name ?? g.bring.item)) };
-          take(p, g.bring.item, g.bring.count);
+          if (amountOf(p.inventory, g.bring.item) < g.bring.count) return { ok: false, message: say(giver.def, tr("「我要{0}件{1}，你帶夠了沒？」", g.bring.count, C.items.get(g.bring.item)?.name ?? g.bring.item)) };
+          takeAny(p, g.bring.item, g.bring.count);
         }
         const mm = m!;
         const r = q.reward;
@@ -1433,7 +1451,13 @@ export class Game {
     const held = actives(log);
     // several quests may hide behind one word (both sides of a choice): the first not yet in hand, else the one in hand
     const all = C.quests.filter((x) => x.giver === n.id && !!x.askTopic && names(topic, x.askTopic) && this.questOpen(p, x));
-    const q = all.find((x) => !held.some((h) => h.id === x.id)) ?? all[0];
+    // of the bounties one may take again and again, the one that suits the asker comes first: the strongest he may hope to beat
+    // (2026-12-22: always from the top of the list, so the later ones were never reached before one's hands were full)
+    const size = (x: QuestDef) => ("kill" in x.goal && x.repeat ? C.npcs.get(x.goal.kill.npc)?.exp ?? 0 : 0);
+    const reach = Math.max(300, m.exp * 1.2);
+    const order = (x: QuestDef) => { const e = size(x); return !e ? 0 : e <= reach ? 1 - e / (reach + 1) : e / reach; };
+    const fit = all.filter((x) => m.exp >= (x.minExp ?? 0)).sort((a, b) => order(a) - order(b));
+    const q = fit.find((x) => !held.some((h) => h.id === x.id)) ?? fit[0] ?? all[0];
     if (!q) return undefined;
     const mine = held.find((x) => x.id === q.id);
     if (mine) return { ok: true, message: tr("{0}\n（任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, mine.progress, m)) };
@@ -1464,7 +1488,7 @@ export class Game {
     const g = q.goal;
     if ("kill" in g) return act.progress >= g.kill.count;
     if ("skill" in g) return (p.martial?.skills[g.skill.id]?.lv ?? 0) >= g.skill.level;
-    if ("bring" in g) return (p.inventory[g.bring.item] ?? 0) >= g.bring.count;
+    if ("bring" in g) return amountOf(p.inventory, g.bring.item) >= g.bring.count;
     return act.progress >= 1;
   }
 
@@ -1520,7 +1544,7 @@ export class Game {
       if (c.shichen && !c.shichen.includes(clockAt(this.time).shichen)) return false;
       if (c.wear && !wornIds(m).some((x) => plain(x) === c.wear)) return false;
       if (c.wield && plain(m.wield) !== c.wield) return false;
-      if (c.carry && !p.inventory[c.carry]) return false;
+      if (c.carry && !amountOf(p.inventory, c.carry)) return false;
       if (c.minSkill && (m.skills[c.minSkill.id]?.lv ?? 0) < c.minSkill.level) return false;
       if (c.noArmy && m.army?.men) return false;
       if (c.guise && !m.guise) return false;
@@ -1618,6 +1642,8 @@ export class Game {
     if (!isWalkable(this.world.get(nx, ny))) return;
     if (w.inPlace && !this.world.isTown(nx, ny)) return;
     if (home && Math.max(Math.abs(nx - home.x), Math.abs(ny - home.y)) > w.radius) return;
+    // a beast keeps out of another's fight, and off another beast's ground
+    if (def.beast && (this.npcsAt(nx, ny).some((o) => o.def.beast) || [...this.players.values()].some((o) => o.x === nx && o.y === ny && !!o.martial?.fight))) return;
     const zh = { n: tr("北"), s: tr("南"), e: tr("東"), w: tr("西") }[dir];
     this.emit({ at: [s.x, s.y], text: tr("{0}往{1}邊走了過去。", def.name, zh) });
     s.x = nx; s.y = ny;
@@ -1965,6 +1991,10 @@ export class Game {
     const g = new Game(data.seed, data.gen ?? 1);
     for (const [k, t] of data.edits) if (C.tiles.get(t)) g.world.edits.set(k, t);
     for (const p of data.players) g.players.set(p.id, structuredClone(p));
+    for (const p of g.players.values()) {
+      plainAgain(p.inventory);
+      if (p.martial?.wear && !C.items.has(p.martial.wear)) p.martial.wear = plain(p.martial.wear.split("~")[0]);
+    }
     for (const [k, sc] of data.scenes ?? []) g.scenes.set(k, structuredClone(sc));
     for (const e of data.journal ?? []) g.journal.push(structuredClone(e));
     for (const [k, n] of data.damage ?? []) g.damage.set(k, n);
@@ -1982,6 +2012,11 @@ export class Game {
     for (const n of data.npcs ?? []) {
       const def = C.npcs.get(n.id);
       if (g.npcs.has(n.id) && def) g.npcs.set(n.id, { ...structuredClone(n), m: n.m ? structuredClone(n.m) : n.dead ? undefined : npcMartial(def) });
+    }
+    // one that lives outside the gates and is farther from home than it ever roams: its home has moved since the save
+    for (const n of g.npcs.values()) {
+      const def = C.npcs.get(n.id)!, home = "gate" in def.home && !n.ally ? g.homeOf(def) : null;
+      if (home && Math.max(Math.abs(n.x - home.x), Math.abs(n.y - home.y)) > (def.wander?.radius ?? 0)) { n.x = home.x; n.y = home.y; }
     }
     // characters made before v0.5 get 武者 stats now
     for (const p of g.players.values()) if (p.character && !p.martial) p.martial = newMartial(p.character.attrs);

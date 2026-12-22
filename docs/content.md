@@ -513,3 +513,16 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   the cap; most players hold less) champions: 8 in 12 at 6000, 1 to 7 in 12 at 300000 by gear.
 - 高手榜 (`rank`; 說書先生 `ranks`): the hundred strongest mortals by 經驗 (`unranked`: gods and buddhas). A player stands just above the strongest he has beaten in
   a 比試 begun alone with the other whole (`Martial.beaten`). A gift once in seven days (`gift`).
+
+## The middle of the road (review 2026-12-22, 「繼續」)
+- A simulated newcomer (real actions, basics only) found the stretch from 1000 to 8000 經驗 thin: 山賊 and 鹿蜀, then nothing one could beat. Added outside the
+  gates, each beatable at about its own 經驗 with a blade and 皮甲: 長右 1000, 舉父 2200, 剪徑強人 2800, 土螻 3600, 犀渠 8000 (needs nearer 15000), with bounties
+  and 犀皮甲 (three 犀皮, 皮革 20).
+- Homes outside the gates: an attacker's is at least 5 cells from any other (`wildHomes`), and a beast never walks onto another beast or into a fight. In some
+  worlds 九尾狐 had lived on 鹿蜀's own cell and killed whoever hunted it.
+- Money: tempering for sale earns little (at most about 1360文 a try on the dearest sword, for ore that is scarce); a 絕品 takes about 25 鑌鐵 on average.
+- 捕頭's 懸賞 come by strength (`topicQuest`): the strongest one may hope to beat first, then the next down. Before, always from the top of the list, so the
+  later ones (花沖 among them) were out of reach.
+- Two at one stage: the second waits; whoever walks off or drops out frees it. A dropped line in the 門派大比 is no defeat.
+- A drop could come graded, and 精良虎皮 served neither the hunter's errand nor 虎皮甲: `raw` things have no grades (checked for every recipe's inputs), old
+  ones turn plain on loading, and a graded thing counts for `bring` / `carry` / `wield`.

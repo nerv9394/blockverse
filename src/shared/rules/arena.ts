@@ -177,6 +177,8 @@ export function arenaTick(g: Game, p: Player): void {
     tell(tr("你勝了第 {0} 場！監場的讓你坐下喝口水，氣順了些。歇一會就上台，別走遠。", t.n + 1));
     return;
   }
+  // the line dropped (a phone put away): that is no defeat, and the same bout waits a while
+  if (!won && p.away) { d.until = g.time + DABI_REST * 20; return; }
   const wins = t.n + (won ? 1 : 0);
   d.round = -1; delete d.until;
   const got: string[] = [];

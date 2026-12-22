@@ -28,6 +28,9 @@ export const GEAR: ItemDef[] = [
   { id: "zhanli", name: "氈笠", places: null, price: 80, armor: 1, slot: "head" },
   { id: "maxie", name: "多耳麻鞋", places: null, price: 60, armor: 0, slot: "feet", gives: { dodge: 2 } },
   { id: "pixue", name: "皮靴", places: null, price: 500, armor: 1, slot: "feet", gives: { dodge: 3 } },
+  { id: "tuloujiao", name: "土螻角", places: null, price: 300 },
+  { id: "xipi", name: "犀皮", places: null, price: 400 },
+  { id: "xipijia", name: "犀皮甲", places: null, price: 1_600, armor: 8, gives: { dodge: 2 } },
   // 鐵甲: a set any smith can make
   { id: "tiekui", name: "鐵盔", places: null, price: 700, armor: 3, slot: "head", set: "tiejia" },
   { id: "tiejia", name: "鐵甲", places: null, price: 1_800, armor: 7, set: "tiejia" },
@@ -78,4 +81,4 @@ export function withGrades(items: ItemDef[]): ItemDef[] {
   return out;
 }
 /** Whether a thing comes in grades: arms, and armour that a smith or a tanner could better. */
-export const gradable = (it: ItemDef): boolean => !!it.weapon || (it.armor ?? 0) >= 2 && it.slot !== "charm";
+export const gradable = (it: ItemDef): boolean => !it.raw && (!!it.weapon || (it.armor ?? 0) >= 2 && it.slot !== "charm");

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { C } from "../dist/shared/content.js";
 import { Game } from "../dist/shared/game.js";
 import { parse } from "../dist/shared/commands.js";
-import { dropped, forged, gearOf, isWorn, temperOf } from "../dist/shared/rules/gear.js";
+import { amountOf, dropped, forged, takeAny, gearOf, isWorn, temperOf } from "../dist/shared/rules/gear.js";
 
 function player(at) {
   const g = new Game("gear", 53); g.addPlayer("p", "p");
@@ -45,4 +45,13 @@ test("grades: names and numbers rise, a plain word still finds the plain thing, 
   const share = (f) => { let n = 0; for (let i = 0; i < 1000; i++) if (f(i / 1000) !== "gangdao") n++; return n / 1000; };
   assert.ok(share((r) => dropped("gangdao", r)) < 0.3); assert.ok(share((r) => forged("gangdao", 0, r)) <= 0.11); assert.ok(share((r) => forged("gangdao", 200, r)) <= 0.82);
   assert.equal(dropped("mantou", 0), "mantou");
+});
+
+test("what comes off a beast has no grades, an old 精良虎皮 is a 虎皮 again, and a tempered thing still serves an errand", () => {
+  assert.ok(!C.items.has("hupi~1")); assert.equal(dropped("hupi", 0), "hupi");
+  const { g, p, m } = player(); p.inventory["hupi~1"] = 2; p.inventory["gangdao~2"] = 1; m.wear = "hupi~1";
+  const q = Game.load(JSON.parse(JSON.stringify(g.save()))).players.get("p");
+  assert.equal(q.inventory.hupi, 2); assert.equal(q.inventory["hupi~1"], undefined); assert.equal(q.inventory["gangdao~2"], 1); assert.equal(q.martial.wear, "hupi");
+  const inv = { "yanlingjia~1": 1 }; assert.equal(amountOf(inv, "yanlingjia"), 1);
+  const w = { inventory: { gangdao: 1, "gangdao~3": 1 }, martial: m }; takeAny(w, "gangdao", 1); assert.deepEqual(w.inventory, { "gangdao~3": 1 });
 });

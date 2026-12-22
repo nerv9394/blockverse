@@ -3,7 +3,7 @@
 import { boxName, boxNote } from "../shared/rules/society.js";
 import { FEEDBACK_REPLIES } from "../shared/data/feedback.js";
 import { ATTRS, TRAIT_MAX, traitNames, checkDesc, checkName, describeCharacter, rollAttributes, type GenderId } from "../shared/character.js";
-import { gearOf, isWorn, slotOf, smithHere, temperOf } from "../shared/rules/gear.js";
+import { amountOf, gearOf, isWorn, slotOf, smithHere, temperOf } from "../shared/rules/gear.js";
 import { ORE } from "../shared/data/gear.js";
 import { nextRung, rankIn, ranking, weekOf } from "../shared/rules/arena.js";
 import type { Gives, ItemDef } from "../shared/content.js";
@@ -881,7 +881,7 @@ function guideTarget(): { x: number; y: number; name: string; dig?: DirId } | un
     if (q.guide === undefined) return undefined; // only the newcomer's steps are walked to; later ones are for finding out
     const g = q.goal;
     if ("kill" in g && a.progress < g.kill.count) return npcSpot(g.kill.npc);
-    if ("bring" in g && (p.inventory[g.bring.item] ?? 0) < g.bring.count) { const at = nearestDig(g.bring.item); if (at) return at; }
+    if ("bring" in g && amountOf(p.inventory, g.bring.item) < g.bring.count) { const at = nearestDig(g.bring.item); if (at) return at; }
     if ("visit" in g && !a.progress) { const r = game.world.places.findRoom(g.visit.room); if (r) return { ...r, name: g.visit.name }; }
     return npcSpot(q.giver);
   }

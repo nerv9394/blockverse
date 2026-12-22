@@ -62,5 +62,6 @@ RECIPES.push(
   { id: "tiejia", inputs: { iron: 10, goupi: 2 }, output: { item: "tiejia", count: 1 }, skill: "smithing", level: 35 },
   { id: "tiexue", inputs: { iron: 4, goupi: 2 }, output: { item: "tiexue", count: 1 }, skill: "smithing", level: 25 },
   { id: "pixue", inputs: { goupi: 3 }, output: { item: "pixue", count: 1 }, skill: "pige", level: 8 },
+  { id: "xipijia", inputs: { xipi: 3 }, output: { item: "xipijia", count: 1 }, skill: "pige", level: 20 },
   { id: "bintie", inputs: { iron: 10 }, output: { item: "bintie", count: 1 }, skill: "smithing", level: 40 },
 );

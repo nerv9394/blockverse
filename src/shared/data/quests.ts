@@ -3470,4 +3470,32 @@ export const QUESTS_MORE: QuestDef[] = [
     goal: { secret: { room: "szp_inn", night: true, waits: 12, hint: "夜裡坐在十字坡的酒店裡，一聲不響地聽", text: "三更過後，灶火也熄了。牆上那口戒刀在鞘裡輕輕地響起來，先像蟲鳴，後來像有人在遠處長嘯。你伸手按住刀鞘，它抖了一抖，靜了。" } },
     reward: { exp: 1_500, pot: 600, items: [{ id: "jiedao", count: 1 }, { id: "tiejiegu", count: 1 }, { id: "zaobuzhiduo", count: 1 }, { id: "shuzhu", count: 1 }] },
   },
+  {
+    id: "bounty-changyou", name: "懸賞・長右", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 400,
+    intro: "捕頭撕下一張海捕文書交給你：「長右，3隻（個）。拿下了回來領賞。」",
+    done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
+    goal: { kill: { npc: "changyou", count: 3 } },
+    reward: { money: 1200, exp: 100 },
+  },
+  {
+    id: "bounty-jianjing", name: "懸賞・剪徑強人", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 1200,
+    intro: "捕頭撕下一張海捕文書交給你：「剪徑強人，3隻（個）。拿下了回來領賞。」",
+    done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
+    goal: { kill: { npc: "jianjing", count: 3 } },
+    reward: { money: 2200, exp: 150 },
+  },
+  {
+    id: "bounty-tulou", name: "懸賞・土螻", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 2000,
+    intro: "捕頭撕下一張海捕文書交給你：「土螻，2隻（個）。拿下了回來領賞。」",
+    done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
+    goal: { kill: { npc: "tulou", count: 2 } },
+    reward: { money: 2000, exp: 150 },
+  },
+  {
+    id: "bounty-xiqu", name: "懸賞・犀渠", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 5000,
+    intro: "捕頭撕下一張海捕文書交給你：「犀渠，2隻（個）。拿下了回來領賞。」",
+    done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
+    goal: { kill: { npc: "xiqu", count: 2 } },
+    reward: { money: 3500, exp: 250 },
+  },
 ];

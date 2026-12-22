@@ -3463,6 +3463,7 @@ test("同行: 名 (a 俠客 for a high 正邪, paid in it), 利 (a great sum), �
   p.x = dog.x; p.y = dog.y;
   g.apply({ type: "tick", player: "p" });
   assert.ok(zz.x === p.x && zz.y === p.y, "follows");
+  dog.x = p.x; dog.y = p.y; // it may have trotted off in that heartbeat
   // and joins the fight
   assert.equal(g.apply({ type: "kill", player: "p", target: "野狗" }).ok, true);
   g.apply({ type: "tick", player: "p" });

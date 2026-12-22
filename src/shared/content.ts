@@ -80,6 +80,8 @@ export interface ItemDef {
   gives?: Gives;
   /** A weapon of its own kind of harm: a blow may leave this condition (instead of what its kind leaves). */
   leaves?: { id: string; chance: number; ticks: number };
+  /** A thing as it comes off the beast: never better or worse made, so it has no grades. */
+  raw?: boolean;
   /** The set it belongs to (C.sets). */
   set?: string;
   /** A better-made one (data/gear.ts `withGrades`): the plain thing's id and the grade, 1 to 3. */
@@ -193,6 +195,7 @@ export function checkContent(): string[] {
     if (i.leaves) need(C.conditions.has(i.leaves.id), `item ${i.id}: leaves ${i.leaves.id}`);
   }
   for (const s of C.sets.list()) need(C.items.filter((i) => i.set === s.id && !i.base).length >= Math.max(...s.steps.map((x) => x.n)), `set ${s.id}: too few pieces`);
+  for (const r of C.recipes.list()) for (const id of Object.keys(r.inputs)) need(!C.items.has(`${id}~1`), `recipe ${r.id}: ${id} must be raw`);
   const allRooms = new Set(C.places.list().flatMap((p) => Object.keys(p.rooms ?? {})));
   for (const s of C.sagas.list()) for (const c of s.chapters) {
     need(allRooms.has(c.room), `saga ${s.id}: room ${c.room}`);

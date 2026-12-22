@@ -14,6 +14,20 @@ export const isWorn = (m: Martial | undefined, id: string): boolean => wornIds(m
 /** The plain thing behind a better-made one. */
 export const plain = (id: string | undefined): string | undefined => (id ? C.items.get(id)?.base ?? id : undefined);
 
+/** How many of a thing someone has, better-made ones counted: what an errand asks for may have been 淬煉. */
+export const amountOf = (inv: Record<string, number>, id: string): number => [id, ...GRADES.map((_, i) => `${id}~${i + 1}`)].reduce((s, x) => s + (inv[x] ?? 0), 0);
+/** Hand over n of them, the plainest first. */
+export function takeAny(p: Player, id: string, n: number): void {
+  for (const x of [id, ...GRADES.map((_, i) => `${id}~${i + 1}`)]) { const k = Math.min(n, p.inventory[x] ?? 0); if (k > 0) { take(p, x, k); n -= k; } }
+}
+/** An inventory from a save: a grade that is no more (精良虎皮, for one day in 2026-12) is the plain thing again. */
+export function plainAgain(inv: Record<string, number>): void {
+  for (const [id, n] of Object.entries(inv)) {
+    const base = id.split("~")[0];
+    if (base !== id && !C.items.has(id) && C.items.has(base)) { delete inv[id]; inv[base] = (inv[base] ?? 0) + n; }
+  }
+}
+
 export function takeOff(m: Martial, id: string): void {
   if (m.wear === id) delete m.wear;
   for (const [s, x] of Object.entries(m.worn ?? {})) if (x === id) delete m.worn![s];

@@ -362,6 +362,16 @@ export const SKILLS: SkillDef[] = [
     parry: ["$n的$w一撥，把這一招鉤到了外門。"],
   },
   {
+    id: "jiaojiaxiangpu", name: "焦家相撲", basic: ["unarmed", "dodge"],
+    performs: [{ name: "三代傳家跤", minLevel: 30, neili: 40, hit: 20, dmg: 25, stun: 2, text: "$N不知怎麼已經貼到$n懷裡，腳下一別，腰上一擰，$n眼前天地倒轉，$l重重摔在地上！" }],
+    moves: [
+      { text: "$N搭住$n的手腕順勢一帶，肩頭撞向$n的$l。", dmg: 16 },
+      { text: "$N矮身鑽到$n脅下，抱腰一掀，把$n的$l掀得離了地。", hit: 10, dmg: 14 },
+      { text: "$N腳尖一勾，$n一個踉蹌，$l早挨了一肘。", hit: 18 },
+    ],
+    dodge: ["$n臉上毫無表情，身子一側，$N撲了個空，回頭竟找不到人。"],
+  },
+  {
     id: "jieshichafa", name: "解氏叉法", basic: ["spear", "parry"], weapon: "spear",
     performs: [{ name: "兩頭蛇", minLevel: 30, neili: 40, hit: 20, dmg: 35, text: "$N大喝一聲，$w兩頭齊動，叉尖才晃過$n的面門，叉尾已經搗向$n的$l！" }],
     moves: [

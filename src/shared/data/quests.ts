@@ -382,7 +382,7 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 50, pot: 50, item: { id: "gangdao", count: 1 } },
   },
   {
-    id: "destiny-herbs", name: "採藥", giver: "hudafu", destiny: ["yizhe"],
+    id: "destiny-herbs", name: "學認藥", giver: "hudafu", destiny: ["yizhe"],
     intro: "「你和醫藥有緣，我看得出來。城外草叢裡有草藥，你去找三份回來（search 搜索），我教你認藥。」",
     done: "「這是當歸，這是川芎……你記性真好。這顆解毒丹拿著，行走江湖用得著。」",
     goal: { bring: { item: "caoyao", count: 3 } },

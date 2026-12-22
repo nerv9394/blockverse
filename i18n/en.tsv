@@ -726,7 +726,6 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ~山洞|腳印|獵物	~cave|footprints|game
 ~山海經|招搖|祝餘|迷穀	~Classic of Mountains and Seas|Zhaoyao|zhuyu|mige
 ~岳飛|小梁王|武狀元|武舉	~Yue Fei|Little Prince Liang|military top scholar|military examinations
-~崑崙奴|磨勒|崔生	~Kunlun Slave|Mole|Master Cui
 ~巡海|夜叉|抽筋|鬧海	Sea patrol|Yaksha|Sinew|Stir the sea
 ~干將|丈夫|雄劍	~Ganjiang|husband|male sword
 ~干將|莫邪|眉間尺|搜神記	~Ganjiang|Moye|Meijianchi|In Search of the Supernatural
@@ -811,14 +810,12 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ~空城計|西城|司馬懿	~empty fort|West City|Sima Yi
 ~穿牆|穿牆術	~walking through walls|the wall-passing art
 ~箱子|文具箱|百寶箱	~box|writing box|treasure box
-~紅線|金合|太乙	~Red Thread|golden box|Taiyi
 ~羅真人|師父|二仙山|引見	~Perfected Luo|master|Erxian Mountain|introduction
 ~群儒|張昭|孔明	Scholars|Zhang Zhao|Kongming
 ~翠雲樓|元宵|放火	Cuiyun Tower|Lantern Festival|Fire
 ~耀武樓|獻藝|封號	Tower of Arms|Feats|Title
 ~老母雞|雞	~old hen|chicken
 ~聊齋|聶小倩|畫皮|蘭若寺	~Strange Tales|Nie Xiaoqian|painted skin|Lanruo Temple
-~聶隱娘|隱娘|空空兒|精精兒	~Nie Yinniang|Yinniang|Kongkong'er|Jingjing'er
 ~肚子|懷胎|肚子痛|落胎	~belly|pregnant|bellyache|abortion
 ~臥龍|孔明|諸葛亮|隆中|三顧茅廬	~Sleeping Dragon|Kongming|Zhuge Liang|Longzhong|three visits
 ~芒碭山|樊瑞|混世魔王	Mangdang Mountain|Fan Rui|Demon King
@@ -830,7 +827,6 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ~范進|周進|儒林|中舉|科舉	~Fan Jin|Zhou Jin|The Scholars|passing the exam|examinations
 ~范進|女婿|打|打醒	~Fan Jin|son-in-law|slap|slap him awake
 ~草料場|林沖|陸謙	Fodder depot|Lin Chong|Lu Qian
-~草藥|藥材	~herbs|medicinal herbs
 ~荒島|龜殼|鼉龍	~deserted island|turtle shell|tuolong
 ~華光|酆都|吉芝陀	~Huaguang|Fengdu|Jizhituo
 ~華容道|曹操|軍令狀	Huarong Road|Cao Cao|Pledge
@@ -842,7 +838,6 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ~蕭史|弄玉|鳳臺	~Xiao Shi|Nongyu|Phoenix Terrace
 ~虎皮|皮子	~tiger skin|hide
 ~號板|號舍|撞	~cell boards|examination cells|dashing his head
-~虬髯客|紅拂|李靖|風塵三俠	~Curly Beard|Red Whisk|Li Jing|Three Heroes of the Dusty Road
 ~袈裟|失火|黑風山	Cassock|Fire|Black Wind Mountain
 ~裴航|藍橋|雲英	~Pei Hang|Blue Bridge|Yunying
 ~西遊|西遊記|美猴王|孫悟空	~Journey to the West|Monkey King|Handsome Monkey King|Sun Wukong
@@ -925,6 +920,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ✓ 收起{0}	✓ Put away {0}
 ✓ 私訊 {0}	✓ Message {0}
 ✓ 脫下{0}	✓ Take off {0}
+✓ 走過	✓ Done
 　{0}（師父：{1}）	  {0} (master: {1})
 　〔{0} {1} 級，你有 {2}〕	  [{0} level {1}, you have {2}]
 　受了傷（要敷藥或運氣）	  Wounded (use medicine or circulate)
@@ -1153,6 +1149,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「舍妹月華武藝不輸男子，連展兄都誇她。」	"My sister Yuehua is every bit as good a fighter as any man; even Brother Zhan praises her."
 「艾虎這孩子很有俠氣，將來一定有出息。」	"That boy Ai Hu has a hero's spirit; he'll make something of himself."
 「花知寨和宋押司是好朋友。那年元宵，宋押司來寨裡看燈，被劉高的老婆誣陷，差點送了命，全靠花知寨搶了回來。」	'Commander Hua and Clerk Song are close friends. At the Lantern Festival, Clerk Song came to see the lanterns and was falsely accused by Liu Gao's wife, nearly losing his life, until Commander Hua snatched him back.'
+「草藥在城外草叢間找得到，靈芝就要在大樹附近碰碰運氣。懶得跑的，草藥向我買也行，我櫃裡有。」	"You'll find herbs in the grass outside town. For lingzhi, try your luck near big trees. If you can't be bothered to go, buy your herbs from me; I keep some in the cabinet."
 「薛公待我恩重。那年魏博要來，他夜夜睡不著，我才替他走了一趟。」	"Lord Xue was very good to me. That year Weibo was coming, and he couldn't sleep night after night, so I made the trip for him."
 「虎力、鹿力、羊力三位大仙求雨有功，國王就把和尚都罰作苦役。那虎力大仙最兇，施主若能除了他，我們就有救了！」	'Tiger, Deer and Ram Strength brought rain, so the king made all monks slaves. Tiger Strength is the cruellest. Rid us of him and we're saved!'
 「虛名而已，不要再提。」	"An empty name, that's all; let's not speak of it."
@@ -3116,7 +3113,6 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 十里牌酒店的老闆娘，綽號母大蟲，眉粗眼大，胖面肥腰，插一頭異樣釵環。據說發起性來，連丈夫也要挨打。	The hostess of the Ten Li Post tavern, called the Tigress: heavy brows, big eyes, a stout face and waist, and a head full of odd hairpins. They say that in a temper she beats even her husband.
 十里秦淮，畫舫的燈影落在水裡，笙簫聲從一頭飄到另一頭。	Ten li of the Qinhuai, the lamps of painted boats in the water, pipes drifting from one end to the other.
 千兩	a thousand taels
-升官|考績|知府	promotion|assessment|Prefect
 午	Wu
 午時到江州法場，等鑼聲一響，喊眾人動手	Be at the Jiangzhou execution ground at noon, and when the gong sounds call them to action
 午門	Meridian Gate
@@ -3228,6 +3224,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 叮！叮！叮！張鐵匠一鎚一鎚地打著一把刀胚。	Clang! Clang! Clang! Zhang the blacksmith hammers away at a blade blank.
 可以找{0}學（learn {1} {2}），學了再多做。	You can learn it from {0} (learn {1} {2}), then make more.
 可活	may live
+可走一遭	Playable
 史太公的莊院，莊上的人說少莊主史進身上刺著九條青龍。	Old Squire Shi's manor; the farmhands say the young master Shi Jin has nine green dragons tattooed on him.
 史官道：「天下大勢，分久必合，合久必分。」	He says: 'The realm, long divided, must unite; long united, must divide.'
 史官道：「魏亡於晉，蜀亡於魏，吳亡於晉。三分天下，終歸司馬氏。」	He says: 'Wei fell to Jin, Shu fell to Wei, Wu fell to Jin. The three kingdoms all went to the Sima clan.'
@@ -4267,6 +4264,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 學武|功夫|拜師	learning martial arts|kung fu|becoming a disciple
 學藝	Learn
 學藝…	Learn…
+學認藥	Learning the Herbs
 學識	Learning
 學道|拜師|仙術	learning the Way|becoming a disciple|immortal arts
 它	it
@@ -7134,6 +7132,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 燒	burn
 燒旺	stoke
 燒毀的莊院	Burnt-Out Farmstead
+燒紙老人	Old Man Burning Paper
 燒賬簿	Burning the Ledger
 燒酒	strong liquor
 燒雞	roast chicken
@@ -8478,6 +8477,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 考武秀才	Military Licentiate Examination
 考武舉人	Military Graduate Examination
 考績	Assessment
+考績|知府	assessment|Prefect
 考試	exams
 考試|貢院	Examination|Hall
 耍	show off
@@ -8741,6 +8741,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 草藥	medicinal herb
 草藥|藥材	herbs|medicinal herbs
 草藥|靈芝	herbs|lingzhi
+草藥|靈芝|藥材	herbs|lingzhi|medicinal herbs
 荊元	Jing Yuan
 荊元和了弦，彈將起來，鏗鏗鏘鏘，聲振林木，那些鳥雀聞之，都棲息枝間竊聽。	Jing Yuan tunes his strings and plays; the notes ring through the trees, and the birds settle on the branches to listen.
 荊元道：「吃了飯，做了工，彈一曲，便是神仙。」	Jing Yuan says: 'Eat, work, play a tune: that's an immortal's life.'
@@ -8990,6 +8991,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 虬髯客	Curly Beard
 虬髯客|紅拂|李靖|風塵三俠	Curly Beard|Red Whisk|Li Jing|Three Heroes of the Dusty Road
 虬髯客|赤鬚大漢	Curly Beard|red-bearded giant
+虬髯客|赤鬚大漢|紅拂|李靖|風塵三俠	Curly Beard|red-bearded man|Red Whisk|Li Jing|Three Heroes of the Dusty Road
 虬髯客一拍桌子，酒碗都跳了起來：「哈哈！就是這句！一妹當年就是這樣說的！」他給你斟了滿滿一碗酒。	The Curly-Bearded Stranger slams the table so hard the wine bowls jump: "Ha! That's the line! That's just what Little Sister said back then!" He pours you a brimming bowl.
 虬髯客仰頭飲盡一碗酒，大笑幾聲。	Curly Beard throws back a bowl of wine and laughs aloud.
 虬髯客大笑：「好！你這人有心。我那套在海上練的步法，教你兩步，到了船上也站得穩。」	The Curly-Bearded Stranger roars with laughter: "Good! You've got heart. I'll teach you a couple of the steps I learned at sea; you'll stand steady even on a ship."

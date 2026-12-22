@@ -1,0 +1,406 @@
+# Stories, places, errands, posts and arts: what is built and how
+
+Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the short rules stay in ../CLAUDE.md.
+
+## Story and world (decided 2026-12-10, revised 2026-12-13 by the owner: 三國 and 水滸 into the mortal part, 封神 and 西遊 as the 修仙 part; how to mix them left to Claude, 外傳 welcome)
+- Main story comes from mature public-domain works, used from the original texts only (never modern films, TV
+  or rewritten editions such as 紫青雙劍錄):
+  1. 凡人篇 / 江湖篇 (武者): 《三俠五義》, Tang 傳奇 (《聶隱娘》《虬髯客傳》《紅線》《崑崙奴》《柳毅傳》《枕中記》…),
+     《水滸傳》 and 《三國演義》. 外傳 welcome: 《水滸後傳》 (陳忱), 《大宋宣和遺事》, 《三國志平話》, 《花關索傳》.
+  2. 修仙篇 (修士): 《西遊記》 and 《封神演義》, with their 外傳: 《西遊補》《續西遊記》《後西遊記》, the 四遊記 (《東遊記》
+     八仙, 《南遊記》 華光, 《北遊記》 真武), 《武王伐紂平話》. Also 《綠野仙蹤》, 《列仙傳》《神仙傳》, Tang 《杜子春》《裴航》.
+  《山海經》 supplies beasts and wild places throughout (seed world spawns).
+  副劇 (side stories; owner 2026-12-13): any other Chinese classical novel or short story may come in, and there may be
+  many: 唐傳奇, 宋元話本, 三言二拍, 《聊齋志異》, 《閱微草堂筆記》, 《搜神記》, 《太平廣記》, 《儒林外史》, 《鏡花緣》, 《說岳》, 《說唐》…
+- How they mix (Claude's design, 2026-12-13): one timeless 江湖, no forced chronology. Each source arrives as scattered
+  places (`scene` / `sect`, new world generations) whose own text keeps its era and words; heroes of different books meet
+  only as passers-by and in hints, except that side errands may cross over (owner 2026-12-21: 「有分支劇情可以考慮 cross over」;
+  first one: 水滸's 孫二娘 ~人參果 長生包子 wants 西遊's 人參果 from 五莊觀's 夜守果園). Stories follow the originals (a famous episode becomes a puzzle: 三碗不過岡 and the
+  tiger at night, 三顧茅廬, 祖師's 打三下 riddle). Bridges from 凡人 to 修仙 are the books' own Taoists: 水滸 公孫勝 and
+  羅真人 (二仙山), 三國 左慈, 于吉, 南華老仙 (天書), 華佗 (青囊書); 西遊 求道 at 方寸山 makes a 修士 (done). 封神's 闡教
+  (玉虛宮, 元始天尊) and 截教 (碧遊宮, 通天教主) are the 修士 sects, with 法寶 as items; 西遊 gives 七十二變 / 筋斗雲.
+- 《蜀山劍俠傳》 (還珠樓主, d. 1961) is public domain in Taiwan and China but probably still under copyright in the US
+  (URAA restored, 95 years from publication: 1932–49 → 2028–45). What exists (醉道人, 御劍術) stays; add no more 蜀山
+  material, take new 修仙 content from 封神 / 西遊 and the classics above.
+- 《運天月影》 (owner's own novel, private repo nerv9394/yuntianyueying; author Terry, who is also "Luco" in its
+  notes, i.e. the owner) is a secondary part, not
+  the main line: add it later as its own region/arc, following its `GLOSSARY.md` when used. Ask the owner before
+  putting its unpublished plot into this public repo.
+- Never use Jin Yong material or 侠客行/XKX code or text. XKX is the model for mechanics and feel only.
+
+## Progression system (decided by Claude 2026-12-10; the owner left it to us, not tied to the novel)
+- Two stages, all names generic genre terms:
+  - 武者 (江湖篇): 不入流 → 三流 → 二流 → 一流 → 宗師. Driven by XKX-style combat experience (經驗) and skill
+    levels; skills are capped by experience (level³ ≤ exp × 10, like XKX).
+  - 修士 (修仙篇 onwards, unlocked by finding a spiritual root / 仙緣 in the story): 煉氣 → 築基 → 金丹 → 元嬰 →
+    化神 → 渡劫 → 飛升. Each realm has 初期 / 中期 / 後期 / 大圓滿; breaking into the next realm needs a
+    breakthrough (閉關, pills, and from 元嬰 up a 天劫 fight).
+- 內力 (wuxia) becomes 真元 once cultivating; 精/氣/神 stay throughout. Martial skills keep working after the
+  switch, so a strong 武者 background still matters.
+- Built (2026-12-13): realms are records (`C.realms`, data/realms.ts: `need` 最大真元, `pill`, `tribulation`, `bonus` to
+  精氣神 max); `Martial.realm` indexes them; `breakthrough` (突破, rules/xian.ts) climbs one step when 真元 is full and
+  deep enough, eating the pill (築基丹 for 築基, 凝元丹 for 金丹; made with 煉丹), and from 元嬰 up a 天劫:
+  `Martial.tribulation`, `TRIBULATION_STRIKES` strikes over heartbeats (`tribulationTick`), each `TRIBULATION_HIT`% of 氣 max
+  growing, lessened by 神 and half-shielded by 真元 (burnt doing it); food and 運氣 between strikes; 氣 to 0 fails it
+  (keeps `TRIBULATION_KEEP`% 最大真元). 御劍術 (`cultivator` 武功, sword, 絕招 飛劍取首) from 醉道人.
+  符籙 charms (`ItemDef.charm`: `neili`, `stun`, `dmg`, `heal`, `ward` = `Martial.ward` ticks of halved blows) are drawn
+  with 黃紙 (說書先生) + 硃砂 (胡大夫) by talisman recipes and burnt with `use` (用, 修士 only; chips in a fight and in the bag).
+  陣法: 陣旗 lays a 迷蹤陣 (`TileDef.trap.keep`: holds NPCs who wander in and is not spent); 煉器: 護心鏡 (armour 8)
+  and 青鋒飛劍 (sword 50). The 修士 arts are taught by 醉道人; recipes need their mortal roots first (`requires`). `rankOf(exp, m)` names the realm for a 修士;
+  each realm widens `neiliCap` by a quarter (so high realms are
+  reachable without absurd 內功); the 內 bar becomes 元, hp shows 真元 and the next realm, 武功… has 突破. A quest reward `cultivator: true` makes a
+  修士: 醉道人 (峨眉, 《蜀山劍俠傳》; at the 客店; teaches 煉丹 符籙 陣法 煉器 to 修士) gives 醉道人的酒 to those born
+  with 仙緣 (3000 exp) and 求道 to anyone (50000 exp), both behind ~仙緣; 說書先生 ~劍仙 points to him.
+
+## 功名 (科舉; owner 2026-12-13: a mortal road of 文武狀元 from the novels, then 官職, troops and sieges; players choose freely
+how to play, like GTA, with day-to-day things to do on every road, not only stories)
+- `C.degrees` (data/degrees.ts): records with a `track` (文舉 now: 童生 秀才 舉人 進士 狀元; 武舉 to come from 《說岳全傳》
+  槍挑小梁王) and `rank`. `Martial.degrees` (track -> id); `holdsDegree` counts higher ranks; quest `reward.degree` grants,
+  `reward.strip` takes a whole track (革去功名); `QuestDef.degree` / `ReactionDef.degree` ask for one. score / finger show 功名.
+- Built (world generation 17, 應天府 from 《儒林外史》): 周進 (學道, 至公堂): 讀書應考 (讀書識字 20) → 院試 (號舍, silent `waits`) →
+  鄉試 (號舍 at night) → 會試 (策問: 蘇軾 was 宋) → 黃門官's 殿試 (午門 at 寅時) → 狀元 and 狀元袍. 范進中舉 (范母; 燒酒 to 胡屠戶
+  with 范進 there: the slap, the 老母雞), 兩莖燈草 (嚴監生, 趙氏 ~手指), 王冕 (湖邊, teaches 書法), 馬二先生 (選文, repeatable for
+  秀才), 潘三 ~槍手 (槍替: 500 兩, then 革去功名) against 周進 ~槍替 (查辦槍替: hand the 浮票 to the 學道).
+- 官職 are degrees too (track 官職: 知縣, 知府; `DegreeDef.pay` 俸祿 into the bank each game day via `Game.payDay`,
+  `troops` = men one may lead). Bribes: quest `reward.taint` adds `Martial.taint`; at `TAINT_IMPEACH` (3) the report ends
+  with the 御史: every paying post struck off, half the money carried fined. 不問凡事 (owner 2026-12-13): `RealmDef.aloof`
+  (金丹 on) closes quests with `QuestDef.mortal` (功名, posts, cases, wars) and `recruit`.
+- 兵馬 (rules/army.ts): `NpcDef.recruit` (price a man, `cap` or the posts' troops, `needQuest`); `Martial.army` {men,
+  morale}; quest goal `siege` {room, name, men, wall, moveTo}: `siege` (攻城 chip there) starts `Martial.battle`, `armyTick`
+  each heartbeat (`BATTLE_RATE`, 兵法 = skills with `SkillDef.command`: 基本兵法 from 兵曹, 孫子兵法 from 諸葛亮 after 三顧;
+  morale falls when losing; `ItemDef.grain` 糧草 eaten every `GRAIN_TICKS`; rout below `ROUT_MORALE`), `retreat`, `dismiss`.
+- Built (world generation 18): 清平縣衙 (師爺: 上任 for a 進士 → 知縣, repeatable 審理積案; 兵曹: recruit, 剿匪, 基本兵法; 倉官
+  sells 糧草; 灰闌記 (張海棠, the chalk circle) against 馬大娘's 收下茶錢 (taint); 梅氏 鬼斷家私 (《喻世明言》 滕大尹: the will in the
+  行樂圖's mount); 考績 after 灰闌 → 知府). 祝家莊 (《水滸傳》): 宋江 ~祝家莊 → 鍾離老人's 白楊樹 rule gets you through the 盤陀路
+  (moveTo 獨龍岡下) → 三打祝家莊 with 宋江's troops (recruit for 梁山 after 投名狀), 孫立 opens the gate (moveTo 莊內), 祝彪.
+- Built (world generation 19): 東京校場 (《說岳全傳》): 宗澤's 武舉 (箭道: carry 長弓 from 牛皋 + 射, secret `minSkill` 拳腳 20 →
+  武秀才; 舉+石 with 拳腳 50 → 武舉人; 槍挑小梁王 = kill 柴桂 → 武狀元) against 張邦昌's 讓魁 (認輸: money, taint, 武進士);
+  岳飛 teaches 岳家槍法 after it; 從軍 → 統制 (track 武職, 1500 troops, 牛皋 recruits). 西城 (《三國演義》 空城計): 王平 ~司馬懿 →
+  open the gate (開+門) → on the 城樓 with the 瑤琴, `noArmy` (secret: no troops led) and `waits` 30 → 羽扇.
+- 守城: a `siege` goal with `hold` (and `waves`): `wall` counts for your side, each wave of `men` comes on when one is
+  beaten (+10 morale); retreating, leaving or breaking starts the waves over. Chip reads 守城.
+- Built (world generation 20): 赤壁 (《三國演義》): 周瑜's 草船借箭 (`within` 1440; on 魯肅's boat at 江心, in `fog`, 擂鼓/吶喊) →
+  魯肅 ~東風 借東風 (七星壇 at 三更, silent `waits`) → 周瑜 recruits (needQuest) → 火燒赤壁 (siege of the 曹營水寨, wall 0.3) →
+  都督佩劍; 黃蓋 tells of 苦肉計. 梁山: 宋江 ~高俅, 三敗高太尉 (after 祝家莊): hold 金沙灘 in three waves.
+- Battle maths are Lanchester-like (losses follow the other side's strength): men count squared, so check new sieges
+  with a run (≈ strength × men² on each side).
+- Next: more posts and wars (水滸 征方臘, 三國 more battles), 修仙 / 西遊 batches again.
+
+## 正邪 (owner 2026-12-13: quests leaned 正派, add villains and opposed sides; then "正反只是修行方式，沒有絕對", like
+the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad one)
+- `Martial.virtue` (data/virtue.ts): neutral names from 正道領袖 to 魔道巨擘 (`virtueName`, shown in score as 正邪 and in
+  finger as 名聲). Moved by quest `reward.virtue` and by killings (`karmaOf`: `NpcDef.karma`, else `TAG_KARMA` by tag:
+  killing 鎮民 / 俠客 / 師父 leans 邪, killing 惡霸 / 賊 / 妖怪 leans 正). Gates: `QuestDef.virtue` {min,max},
+  `Apprenticeship.virtue` {min,max,refuse}, reactions `virtueMin` / `virtueMax` (folk wary of 邪 or hail 正; 俠客 attack
+  a 魔道巨擘, 惡霸 attack a 正道領袖, 惡霸 nod to their own).
+- Built: 馬強 ~投靠 燒賬簿 (against 艾虎's 黑賬簿 and 北俠除霸) → repeatable 劫鏢 (kill the 鏢師 on 清平縣's 衙前街); 曹操 ~阿斗
+  獻阿斗 (against 單騎救主; then 曹操 recruits) → ~赤壁 赤壁守寨 (hold the 曹營水寨 in three waves, against 火燒赤壁);
+  申公豹 at 崑崙's 登天石階: master (family 旁門) for 修士 with virtue ≤ −150: 旁門左道 (force), 飛頭術 (dodge).
+- Built (world generation 25): 襄陽王府 (《三俠五義》): 展昭 ~盟書 → 破銅網陣 (secret `minSkill` 機關 30, say 消息/機關 →
+  moveTo 沖霄樓; 沈仲元 takes you down) → search the 錦匣 → 盜盟書 (正) against 襄陽王 ~投效 除錦毛鼠 (kill 白玉堂, 邪) → 鄧車
+  takes disciples (family 襄陽王府, `virtue.max` −100): 大聖擒拿手 (絕招 神手摘星). 牛魔王 ~護扇: warn 羅剎女 (小心/猴)
+  against 二調芭蕉扇 → 大力牛魔拳.
+- Built (world generation 26): 誅仙陣 (《封神演義》 第七十七、七十八回): `QuestDef.family` (only disciples of that line): 廣成子
+  ~誅仙陣 破誅仙陣 for 闡教 (kill 烏雲仙: 誅仙劍) against 烏雲仙 ~誅仙陣 守誅仙陣 for 截教 (kill 廣成子: 番天印 法寶); no
+  正邪 either way (two teachings of one root).
+- Built (world generation 27): 長葉林 (《說唐》): 程咬金 ~皇槓 劫皇槓 (kill the 押槓官: 宣花斧, 三板斧 絕招 劈腦袋鬼剔牙掏耳朵,
+  邪 15) against 秦瓊 ~皇槓 護皇槓 (silent night watch on the 長葉林官道: 熟銅鐧, 秦家鐧法 絕招 撒手鐧, 正 15).
+- 妖怪 sides: 村姑 (白骨夫人) ~土地 堵土地的嘴 (kill the 土地, against 三打白骨精) → 白骨爪; 佳人 ~道士 除道士 (kill the 太原
+  道士, against 窺窗 / 除畫皮鬼) → 畫皮術 (修士 disguise art, level 15).
+- Built (world generation 28): 西南山村 (〈嬰寧〉: 王子服 ~梅花 lends the flower → say 梅花 / 王子服 in her yard); 酆都 (《南遊記》,
+  修士): 華光 ~救母 三下酆都 (free 吉芝陀 in the 地牢: 金磚, 邪 15) against 判官 ~華光 守陰司地牢 (silent watch: 判官筆, 正 15);
+  武當山 (《北遊記》): 磨針婆婆 ~鐵杵 鐵杵磨針 (`waits` 72) → 繡花針, 真武 teaches 玄天劍法 (修士; 絕招 龜蛇二將).
+- Built (world generation 29): 華陰縣 (〈促織〉): 鬥蟲 (rules/cricket.ts; `ItemDef.cricket` strength, `NpcDef.cricket` {name,
+  power, min, max}; your strongest against theirs, odds by strength, `CRICKET_DEATH`; chips on the person; 蟲販 sells 土狗子 /
+  青麻頭 and bets, 好事少年 (蟹殼青) and the 縣令 take bigger stakes); 成名 ~促織 → search the 古陵 (青項金翅) → ~小促織: carry the
+  little cricket to the 縣衙 and 獻.
+- Built (world generation 30): 海外諸國 (《鏡花緣》): 唐敖 ~君子國 好讓不爭 (say 太便宜 / 多給 in the 君子國 market, 正 10);
+  大人國: reactions on entering show a cloud by 正邪 (五彩 / 黑 / 灰).
+- Built (world generation 31, 《搜神記》): 干將舊宅 (〈三王墓〉): 莫邪 ~雄劍 / 楚王使者 ~千金 both want the 干將劍 (search
+  the 堂後石上 pine: 「出戶望南山，松生石上，劍在其背」): 劍歸眉間尺 (莫邪劍, 正 15) against 獻劍楚王 (千金, 邪 20). 庸嶺
+  (〈李寄〉): 李寄 ~大蛇 lends 蜜麨 → kill the night 大蛇 at the 蛇穴 (正 20).
+- Everyday jobs: 賭坊 (rules/dice.ts, `NpcDef.dice` {min,max}: `gamble` 大/小 with three dice, triples the house's; 莊家 in
+  應天府's 秦淮茶樓, chips 押大 / 押小); 押鏢 (威遠鏢局 總鏢頭 on 清平縣's 衙前街: repeatable askTopic quests per route, each
+  `gives` a 鏢貨 and `within` a time, a carry secret at the destination; asking again gives the next route). Help page 營生.
+- 車馬行 (owner 2026-12-15: a shortcut between towns, paid, at different prices, with a cost; rules/travel.ts): NPCs with
+  `NpcDef.travel` (車馬行掌櫃 in 青石鎮 客店, 應天府, 清平縣, 東京, 許都, 臨安, 蘇州, 滄州, 華陰, 南陽); standing in one's room
+  remembers it (`Martial.stations`, via `visited`); `travel` {how: jiao | ma, to} (坐轎 / 騎馬 <地方>, chips 坐轎… / 騎馬… on the
+  keeper, priced per cell) puts you on the road (`Martial.journey`, heartbeats by speed; nothing else allowed; halt gets off,
+  no refund); 轎 5 文 a cell at 3 cells a beat, 馬 2 文 at 8 but costs 氣 (a third of the cells) and 精 (a sixth) on arrival.
+  御劍術 now has `fly` 30: a 修士 flies with it like 筋斗雲 but only with a sword in hand (🗡 chips in 去…).
+- 青石鎮 everyday errands (owner 2026-12-16: more work so a newcomer is never stuck for money), all repeatable: 胡大夫 採藥
+  (three 草藥, 250 文), 張鐵匠 收鐵 (five 鐵 after 送鐵, 400), 王教頭 清剿野狗 (five 野狗 after the first hunt, 300), 錢掌櫃 送信 (to
+  茉花村's 丁家莊大廳, minExp 300, 400). The 接任務 chip shows only when a quest within the player's experience is open.
+- 主劇情起步點 (owner 2026-12-16: every main story has a starting point, and 青石鎮 leads to each, directly or not, so
+  progress joins up bit by bit): 說書先生's shown topic 書目 names the books; asking a book's name (askTopic) gives a visit
+  errand to its start and, on report, tells who there carries the story on: 水滸 → 景陽岡 酒店, 三國 → 隆中 草廬前, 西遊 →
+  花果山 澗水源頭, 封神 → 渭水 磻溪釣台, 儒林 → 應天府 至公堂, 說岳 → 東京校場, 說唐 → 長葉林官道, 聊齋 → 蘭若寺前, 八仙 →
+  東海邊大路 (`story-*`); 三俠五義 starts in town with 展昭 and 說書先生's 茉花村 errand, 唐傳奇 with the night 黑影. Indirect:
+  店小二 消息 tells of the 景陽岡 tiger, 應天府's examinations and the storyteller.
+- 同行 (owner 2026-12-16: 名、利、權, three ways to bring a strong NPC to fight for you, each dearer than training yourself;
+  rules/ally.ts): `NpcDef.ally` {way, virtue | price | degree, ticks}: 名 (`fame`: 正邪 ≥ virtue and it costs that much: 展昭 150,
+  武松 200, 秦瓊 150, 歐陽春 300; leaves if you turn 邪), 利 (`money`: 時遷 15000, 程咬金 30000, 鄧車 60000 文), 權 (`power`: an
+  office, each call +1 taint: 捕頭 for 知縣, 牛皋 for 統制). `hire` / `unhire` (邀同行 / 僱用 / 調派, 散夥; chips on the person and
+  請X回去 in 眼前); one at a time (`Martial.ally` {npc, left, paid}, `NpcState.ally`; owner 2026-12-16: 名 and 權 keep company for a day of play,
+  ALLY_TICKS 43200, then go; a 利 hand has no end but asks its `fee` (else a third of its price) every FEE_TICKS 1800, an hour of
+  play, and leaves when you cannot pay: 時遷 5000, 程咬金 10000, 鄧車 20000); `allyTick` keeps it at your side
+  (no wandering) and joins your fight; its kills count for your quests and 正邪 (in `die`), never your experience; it goes
+  home when time is up, when you fall, or when it falls.
+- More everyday: 釣魚 (rules/fishing.ts: a rod `ItemDef.rod` beside water, `fish` costs `FISH_JING` 精; catches are items with
+  `ItemDef.catch` {weight, level} drawn by weight under the 釣魚 art (`SkillDef.angling`, taught by 茉花村's 老漁翁, who sells
+  魚竿); a 釣魚 chip shows by water); 懸賞 (清平縣 捕頭 ~懸賞: repeatable kill notices for 山賊, 野狗, 九尾狐, 狍鴞, 猾褢).
+  Registry ids given twice are reported by checkContent (`Registry.dupes`; a second 漁翁 once silently replaced 茉花村's).
+- Built (world generation 32): 瓜洲渡口 (《警世通言·杜十娘怒沉百寶箱》): 孫富 ~十娘 說合 (persuade 李甲 to sell: money, 邪 25;
+  the original ending) against 杜十娘 ~箱子 一片真心 (say 真心 to 李甲: 夜明珠, 正 20; a kinder ending).
+- Built (world generation 33): 滄州 (《閱微草堂筆記》): 河干寺老僧 ~石獸 河中石獸 (the 講學家 says dig in place, the 老河兵
+  ~石獸 says 上流: only a search on the 上游河灘 finds it); 書齋主人 ~鬼 亦何足畏 (at night in the 書齋 say 何足畏 / 不怕 to the
+  縊鬼, 曹竹虛's laugh).
+- Built (world generation 34): 宛市 (宋定伯捉鬼): the night 夜行人 ~誰 → say 我亦鬼 → ~怕 (唯不喜人唾) → ~宛市 → spit (唾) at the
+  宛市 → 1500 文. 皮革 (art `pige` on 基本工藝, taught by 景陽岡's 獵戶, who now buys hides): 狗皮 ×4 → 皮甲, 虎皮 + 狗皮 ×2 → 虎皮甲.
+- Built (world generation 35, two more bridges to 修士): 華山雲臺峰 (李復言〈杜子春〉): 老道士 ~煉丹 守藥爐 (minExp 20000; sit
+  silent 60 heartbeats in the 丹房 while idle reactions throw illusions at you; a word starts over) → 修士. 藍橋驛 (裴鉶〈裴航〉):
+  老嫗 ~玉杵臼 (buy it from the 玉器老翁 for 200 兩) → 藍橋搗藥 (silent `waits` 48 by day, `night: false`) → 修士.
+- Built (world generation 36): 臨安 (《醒世恆言·賣油郎獨佔花魁》): 朱十老 ~賣油 (repeatable: carry the 油擔 to 昭慶寺 `within` 300);
+  秦重 ~花魁 十兩銀子 (carry his savings to 王九媽家) → 一夜守候 (night, silent `waits` 30 in the 花魁繡房, 正 15); 王九媽 ~吳八
+  雪中救花魁 (kill 吳八公子 on the 湖船, 正 15) against 吳八公子 ~花魁 替公子請人 (say 公子有請 at 王九媽家 at night, 邪 20).
+  賣油翁 (歐陽修) ~射箭 但手熟爾 (say 手熟: 潛能).
+- Built (world generation 37): 蘇州閶門 (《初刻拍案驚奇·轉運漢遇巧洞庭紅》): buy 洞庭紅 from the 果販, 張大's ship (ferry) to the
+  吉零國市 (an island), 販洞庭紅 (repeatable: ten for 3000 文, a trade run); `search` the 荒島 next door for the 鼉龍殼 → 瑪寶哈 ~鼉龍
+  pays 五萬兩. 秦宮鳳臺 (《列仙傳·蕭史》): 蕭史 ~吹簫 (修士) lends the 玉簫 → say 吹簫 on the 鳳臺 at night → 鳳翎 (法寶 heal).
+- Other ways through (owner 2026-12-14: simpler routes too, but solved by typing): `NpcDef.hiddenSells` (暗盤: bought only by a
+  typed `buy`, never listed or chipped; a `~` topic hints at it: 獵戶 虎皮, 華佗 靈芝/草藥, 胡大夫 草藥, 胡屠戶 老母雞, 當舖朝奉 迷穀);
+  `secret.alt` (other conditions that also solve a 迷題, at once: 迷穀 worn through the 盤陀路, 水性 40 + 潛 for 柳毅's letter, a
+  ghost's `guise` for 宋定伯). Hints never spell out a riddle's answer.
+- 靈石 (owner 2026-12-14: for cultivating, and usable as money; world generation 39): items 下品靈石 (1000 文) and 中品靈石 (a
+  hundred 下品; recipes lingshi-he / lingshi-fen both ways) with `ItemDef.spirit`: `use` (吸收 / 煉化, 修士 only, not in a fight)
+  pours it into 真元 through `pressInto` (the same pressing as 打坐). `NpcDef.currency`: a shop that asks its prices in that item
+  (坊主 in the 坊市: 築基丹 5, 凝元丹 20 下品靈石). 靈石礦脈 (scene): `lingkuang` tiles with `TileDef.cultivator` (only a 修士 digs
+  them) and `TileDef.mine` (dug even inside a place; grows back); 兌換商 sells 靈石 for silver and buys them back at half; 礦頭
+  tells how. 夜叉, 大蛇 and 烏雲仙 may drop 靈石.
+- Built (world generation 40): 漢陽江口 (《警世通言·俞伯牙摔琴謝知音》): 俞伯牙 ~知音 高山流水 (night on his 官船; his idle tune
+  climbs a cliff, then pours like a river: say both, 山+水) → ~子期 摔琴謝知音 (鍾公 ~子期 tells of the 江邊新墳; find it → 斷弦).
+  長樂村花園 (《醒世恆言·灌園叟晚逢仙女》): 秋先 ~張委 護花 (kill 張委, 正 15: 園中鮮果) against 張委 ~花園 打花 (wreck the garden,
+  邪 20); 花神 at night. 青青世界 (董說《西遊補》, 修士): 虛空主人 ~萬鏡樓 走出萬鏡樓: 掃鏡童子 (ferry) pushes you into the
+  enclosed 鏡中 (鏡中人 lets you out); say the 鯖魚's true name (~鯖魚: take off the fish, put in a heart) → moveTo 萬鏡樓, 驅山鐸 (法寶 stun).
+- Built (world generation 41): 緱氏山 (《列仙傳·王子喬》): 王子喬 (night, 嵩高山) ~家人 山中捎話 (say 七月七… to 桓良 in 緱氏村) →
+  桓良 ~子喬 緱氏山頭 (night, silent `waits` 24 on the 緱氏山巔: 白鶴翎, 法寶 heal). 博望坡 with 新野 (《三國演義》 第三十九回):
+  劉備 ~夏侯惇 火燒博望 (recruit needs 三顧 `lz-sangu`; siege of 夏侯惇軍 in the valley, 1500 men, wall 0.3, 正 10) against
+  夏侯惇 ~新野 探新野 → 取新野 (his troops; siege of the 新野 gate, 500 men, wall 1.5, 邪 10). 鄉市 (《聊齋志異·種梨》): 破衣道士
+  ~梨: buy a dear 香梨 from 賣梨的 and bring it → the tree grows on the spot, six pears back.
+- Built (world generation 42): 淳于棼宅 (李公佐〈南柯太守傳〉): 淳于棼 (sells 燒酒) ~槐安國 南柯一夢: drunk (new secret field
+  `condition`: a C.conditions id) on the 東廡 say/emote 睡 → the dream; the ant nest under the 古槐 told on report. 幫源洞 (《水滸傳》
+  征方臘): 宋江 ~方臘 征方臘 (after 三敗高太尉; 梁山 troops, siege 500 men wall 0.6, moveTo the 金殿) against 方臘 ~守洞 守幫源洞
+  (his own troops, no gate; hold three waves of 250, wall 1.5, 邪 10). 六和寺 老僧 ~潮信 tells of 魯智深's 「聽潮而圓，見信而寂」.
+- Built (world generation 43): the 清官 road (owner 2026-12-16: an honest way up through 官場, but very hard; 《三俠五義》):
+  開封府 (包拯 in the 大堂, 公孫策, the 鍘房) and 陳州 (龐昱's 軟紅堂 behind strong aggressive 侯府護衛, the 龐府管家 on the
+  street, a blind 瞎眼婆婆 in the 天齊廟破窯). 包拯 ~清官 (shown) 投效開封府: 知府, minExp 50000, 正邪 ≥ 200, then say 為民 /
+  百姓 in the 大堂 with clean hands (no taint) → ~陳州 陳州放糧 (正邪 ≥ 250; kill 龐昱, exp 600000 → 巡按御史, rank 3, 俸 2000)
+  against the 管家's ~案子 收下 (100000 文, taint 2: the 御史 strikes you down at the next report) → ~狸貓 狸貓換太子 (巡按,
+  minExp 300000, 正邪 ≥ 400; `search` the 破窯 for the 金丸, then at night, clean, carrying it, say 娘娘 there → 龍圖閣大學士,
+  rank 4, 俸 5000). 師爺 (清平縣) ~清官 / 升官 points to 包公.
+- 帝位 (owner 2026-12-16; world generation 44, 皇城: 金鑾殿 with 天子 and 太監總管, 太師府 龐吉, 禁軍大營 討伐大將, 宣德門;
+  rules/throne.ts; degree 皇帝 in track 帝位; `Martial.throne` {how, days, tax, unrest, wave}): three ways up. 禪讓 (`shan`,
+  quest jl-shanrang from 天子 ~禪讓: after 狸貓換太子, 龍圖閣大學士, minExp 1000000, 正邪 ≥ 800, silent `waits` 48 in the 金鑾殿
+  with clean hands; 包拯 ~天子 points there) against 逼宮 (`cuan`, quest jl-mouni from 龐吉 ~謀反: 正邪 ≤ −200, his troops, siege
+  the 宣德門 3000 men wall 1.2 → moveTo the 金鑾殿; unrest starts at the revolt mark, so armies come every day); 收買 (`mai`,
+  `buythrone` 收買人心 at an NPC with `NpcDef.sellsThrone`: a post and BUY_PRICE 2000000 文; each day BUY_UPKEEP 50000 × (1 +
+  days/4), revolt when it cannot be paid). Quest reward `throne`. Each game day (`throneDay` from `payDay`): tax × TAX_UNIT 2000
+  into the bank (`tax` 稅率 0–60), unrest + (tax − 20) above TAX_SAFE else −5; at UNREST_REVOLT 100 the `NpcDef.punisher`
+  (討伐大將) is sent onto you, skills and pools × (1 + 0.3 × (wave − 1)). Dying loses the throne; `abdicate` 退位.
+- Bigger places (owner 2026-12-16: places were too small, most 5×5 or 7×7; XKX sect areas run to dozens of rooms, a scale to aim
+  at): world generation 45 makes 東京 (`bianjing`, 21×21, scattered) one walled city in place of 東京校場, 開封府 and 皇城 (their
+  records end at 44; the old room keys live on inside it so every NPC and quest still finds its room): six gates, 御街 from
+  南薰門 to 宣德門 and the palace, 太師府, 禁軍大營, 校場 in its own walls, 開封府, 樊樓 (酒保 sells), 瓦子 (說話人), 馬行街
+  (夜市小販), 大相國寺 (知客僧 ~菜園: 魯智深's willow), 汴河 with 州橋 (牛二 the 潑皮 ~寶刀: 楊志賣刀, done) and 巡街禁軍 who
+  wander. 臨安 followed in gen 51, 蘇州 and 應天府 in gen 52; next sect grounds.
+- Gen 45 also mends (`mend` in data/places.ts: a copy from 45 with tiles or room keys changed, the old record ending at 44) rooms
+  nobody could step into (王九媽家 and 花魁繡房 in 臨安, 鳳臺, 江邊新墳, 嵩高山, 緱氏山巔) and room keys two places shared, where
+  `findRoom` sent people to the first (赤壁's 艄公 and 魯肅's boat stood in 長坂坡's river; 宛市, 蘇州閶門). A test checks that
+  no NPC stands on an unwalkable tile and no two places of one world share a room key. NPC homes and secret rooms must be
+  walkable tiles (house, stone and citywall are not).
+- 圖中圖 (owner 2026-12-16: interiors, so a place can be far bigger than its block on the map): `PlaceDef.inside` places are
+  laid in a pocket far south (`POCKET_Y` 100000, `POCKET_STEP` apart along x; `inPocket`), never on the map; the rest of the
+  pocket is the `void` tile (not walkable, not dug: places are protected). A legend cell with `to` (a room key) is a door:
+  a `move` onto it puts you (and those following) on the first cell of that room (`Game` move, `PlaceLayout.doorTarget`).
+  Doors go both ways as two records (outer door `to` the arrival room inside, inner door `to` a room outside); land on a plain
+  cell with a room key of its own (a siege or secret room must not be a door cell, which you never stand on).
+  `PlaceLayout.outside(x, y)` gives the outer cell an interior's door stands at, so the client measures 帶路 / bearings / far
+  walks on the world map; the client path-finder (`pathStep`) steps through doors. checkContent: a door's room exists in
+  some place of overlapping generations, and an interior's edge is walls or doors.
+- Built (world generation 46): 東京's palace block is walls with 宣德門 a door into 大內 (17×13: 金鑾殿, 文德殿, 後宮, 御花園,
+  太液池, 政事堂, 樞密院, 殿前司, 御膳房, 太監值房); 宣德門前 (`jl_gate`, the 逼宮 siege room) stands outside it. 開封府 is a door
+  on the street into 開封府衙 (13×11: 大堂, 二堂, 書房, 鍘房, 府牢, 校尉班房, 後花園). 梁山泊's island is a mountain with
+  金沙灘 and the 第一關 door into 梁山山寨 (19×15: three passes, 聚義廳, 軍師房, 箭樓, 文書房, 藥房, 鐵爐, 斷金亭, 水寨, 後山).
+- 一百單八將 (owner 2026-12-16: 梁山 should have its 108), in batches. First batch (gen 46 rooms; those in old rooms show in
+  older worlds too): 吳用 (teaches 基本兵法), 李逵, 花榮, 阮小五, 阮小七, 劉唐, 安道全 (醫術, 針灸, 藥理), 蕭讓 (讀書識字, 書法),
+  金大堅, 湯隆 (鍛造, sells weapons), 扈三娘, 張清, 秦明, 呼延灼, 關勝; 楊志 on 東京's 州橋 (楊志賣刀: ~牛二 → kill the 潑皮 牛二
+  → teaches 楊家刀法, 絕招 吹毛斷髮). With the first ten that makes 26. Next batches: 盧俊義, 晁蓋's men (公孫勝 done, 白勝),
+  朱仝, 雷橫, 解珍解寶, 孫二娘 and 張青 (十字坡), 顧大嫂, 樊瑞, 凌振, 徐寧 (鉤鐮槍), 史進, 朱武…, each with a story where the
+  book gives one.
+- Built (world generation 51, owner 2026-12-22: 「繼續幫我完善，未做的都先做」): 梁山's second batch in rooms already there: 朱仝, 雷橫, 陶宗旺 (石工),
+  柴進, 李俊, 張橫, 楊雄, 黃信, 穆弘, 索超, 董平, 朱武 (基本兵法), 凌振, 張青 (十字坡). 登州 (scene, north-east; 第四十九回): 樂和 ~顧大嫂 獄中傳信 →
+  顧大嫂 ~劫牢 登州劫牢 (kill 包節級) against 毛太公 ~獵戶 買囑節級 (carry his silver to the jail, 邪 20) → 解珍 ~毛太公 後園的老虎 →
+  解氏叉法; 解寶, 孫新, 鄒淵, 鄒潤. 盜甲: 湯隆 ~雁翎甲 → `search` 東京's 殿前司 for the 雁翎鎖子甲 (armour 10: hand it over or keep it) →
+  徐寧 (殿前司) teaches 鉤鐮槍法; then 宋江 ~連環馬 大破連環馬 (hold the shore, three waves of 300: 500 men just do it). 芒碭山 (scene,
+  south-east): 公孫勝 ~樊瑞 降混世魔王 (修士, silent `waits` 24 in his storm) → 混世流星銅鎚 (法寶). That makes 59 of the 108; next:
+  李應, 燕順, 王英, 歐鵬, 蔣敬, 裴宣, 皇甫端, 侯健, 孔明孔亮, 單廷珪魏定國, 楊林鄧飛…
+- The greater 臨安 (gen 51, 21×21, in the small record's place in the list so the scatter order holds; after 《夢粱錄》 and 《武林舊事》):
+  西湖 outside the west wall, seven gates, 御街 to 和寧門, 北瓦, 清河坊, 豐樂樓, 貢院, 炭橋藥市, 宋五嫂's soup, all the 賣油郎 rooms.
+  濟公 (《濟顛語錄》, 《濟公傳》): 監寺 大殿 → 濟公 ~木頭 (three 燒酒) → 運木古井 (say 夠了 at the well) → 伸腿瞪眼丸. 碾玉觀音 (《警世通言·
+  崔待詔生死冤家》): 璩秀秀 ~郭排軍 守口如瓶 (正 15: 碾玉觀音) against 郭排軍 ~秀秀 帶秀秀回府 (money, 邪 15). 
+- The greater 蘇州 (was 蘇州閶門; the sea and 吉零國 to its north as before) and 應天府 (gen 52, 21×21 each, in their old records' places in the
+  list, every old room kept). 蘇州: 十五貫 (朱㿥《十五貫》): 況鍾 ~婁阿鼠 (read 「鼠」 for him in the 東嶽廟, 正 15) against 婁阿鼠 ~十五貫 遮眼錢
+  (false witness, 邪 25); 唐寅 ~秋香 書僮華安 (《警世通言·唐解元一笑姻緣》: in 布衣 say 華安 at the 華學士府); 虎丘劍池: swim to the 池中石磯
+  and search → 魚腸劍; 書場, 繡坊, 玄妙觀, 滄浪亭, 寒山寺. 應天府 (《儒林外史》): 沈瓊枝 ~鹽商 利涉橋上 (正 15) against 宋家管家 ~沈瓊枝
+  捉拿逃妾 (邪 20); 鳳四老爹 ~萬中書 三副夾棍 (拳腳 60) → 鳳四拳 (絕招 八磚齊碎); 杜少卿, 王太, 荊元. Next: sect grounds (峨眉 aside), 揚州.
+- `node tools/roomserver.mjs [port]` runs the room server on this machine (its own bare WebSocket, nothing to install); set
+  `blockverse.server` in the page to try rooms in a browser. The join, reconnect and idle curtains were tried with it 2026-12-22.
+- Next: more opposed pairs wherever a story has two sides.
+- 話本 (owner 2026-12-21: 「玩家可以當睇小說咁追蹤整個主劇情發生，去到一個劇情點會有另一個 hints 或座標去下一個劇情點，要簡單容易，
+  直到看完整個故事；劇情解謎不影響發展，任務不接不做沒影響」; he chose one line per book, read on arrival, kept to reread):
+  `C.sagas` (data/sagas.ts: book `name`, `intro`, `chapters` {room, title, text, way}, told in our own words after the
+  originals) for 水滸傳, 三國演義, 西遊記, 封神演義 and 三俠五義. `saga` action (rules/saga.ts) follow / drop: begun only where
+  an NPC with `NpcDef.sagas` stands (說書先生); `Martial.sagas` (book -> chapters read). `Game.visited` → `sagaStep`: standing
+  in the next chapter's room reads it (an event with `saga` {id, ch}); a chapter whose room the world lacks is passed over
+  (`nextChapter`); nothing else changes (no exp, money or quests). Client: `#sagaSheet` (`openSagas`: the books with progress,
+  a book's opening and chapters read to reread; `readSaga`: a chapter, then 下一回在<place>・<room>（bearing）, the
+  chapter's `way` for islands; see 座標 below); not at the storyteller, the book shows where he is.
+  Ways in: 任務 → 話本…, the storyteller's menu 話本…, typed 話本 / saga. checkContent: every chapter room exists, someone tells them.
+  The episode itself is offered, never pressed (owner 2026-12-21: 「可以接到任務，亦應該可以互動，不過不是強制參加」): a chapter's
+  `quests` and `people` show under it (`sagaLinks`, 想親身走一遭？): each quest with its giver and his 座標 or, standing
+  by them, 問<giver>「<first askTopic word>」 / 向<giver>接任務; done ones ✓, ones in hand 在辦, failed ones gone; people with their 座標 or
+  見 (their menu). checkContent checks the ids.
+  Length (owner 2026-12-21: 「大作最少每部 50 回，否則連劇情都看不出來；其他會散亂形式在四處出現，與任務相關」): each great book gets
+  at least 50 chapters, a book at a time (水滸傳 52, from 洪太尉誤走妖魔 to 蓼兒洼; 三國演義 53, from 桃園三結義 to 三分歸晉; 西遊記 57, from 仙石孕猴 to 五聖成真, with
+  《西遊補》's 鯖魚夢 told as an aside; 封神演義 51, from 女媧宮題詩 to 武王分封; 三俠五義 54, from 狸貓換太子 to 盜回盟書);
+  the lesser stories stay scattered as places and quests. Several chapters may share a room: arriving reads every chapter
+  that comes next there (`sagaStep` runs on; one event from the first), and the sheet pages through what was read (‹ 上一回 /
+  下一回 ›). Chapters are edited in data/sagas.ts (English added to en.tsv by hand, then merge.mjs). Where a book's place is
+  missing from the world, a chapter is told in a stand-in room of a near place (天宮 on 崑崙, 朝歌's palace in 大內, 西岐 in
+  許都), its text keeping the book's own place names. Every chapter room must have a cell one can stand on (tested; walls,
+  woods and water rooms are not).
+  Playable episodes (owner 2026-12-22: 「繼續開發劇情」; 60 of the 267 chapters could be played, now 123): 37 errands in rooms and with
+  people already there, each behind a hidden word of its giver and linked under its chapter (`quests`), ids by book: `sh-` 野豬林,
+  風雪山神廟 against 火燒草料場, 智取 against 押送生辰綱, 私放晁天王 (`within`), 鬥殺西門慶, 醉打蔣門神 (`condition` drunk), 劫法場 (巳午), 智取玉麒麟
+  → 火燒翠雲樓; `sg-` 沽酒未歸 against 寧教我負天下人, 轅門射戟, 火燒烏巢 (siege), 舌戰群儒, 蔣幹盜書, 義釋曹操 against 軍令狀, 七擒孟獲 (seven
+  times: 藤甲), 水淹七軍 (in rain); `xy-` 流沙河, 四聖試禪心 against 撞天婚, 井底君王 (水性 20), 號山聖嬰 (火尖槍), 真假美猴王 (六耳), 尋回袈裟
+  against 謀財放火; `fs-` 雲中子進劍 against 焚燒木劍, 羑里演易 (六十四), 牧野之戰 (siege; 周武王 recruits); `sx-` 茉花村比劍 (仿湛盧劍), 忠烈祠題詩
+  against 御貓守夜, 祭寇珠. New foes: 西門慶, 紅孩兒, 黑熊精; 丁月華. Then 《封神演義》 (41 more `fs-`, 45 of its 51 chapters): 洗去題詩, 冀州城下
+  (hold), 炮烙諫臣 against 添炭, 送走兩位殿下, 伯邑考撫琴, 歸途三兔, 肉球, 鬧海 against 水淹陳塘, 一枝震天箭 against 問箭 (石磯 lives), 翠屏山行宮,
+  莫回頭 against 道友請留步, 賣麵 (in wind), 諫鹿臺, 文王拉車 (八百), 無心之菜 (比干 lives), 開關 against 閉關, 送藥, 魔家四將 (混元傘), 變 (`guise`),
+  冰凍岐山, 搶草人, 破黃河陣 (混元金斗) against 為兄守陣 (縛龍索), 絕龍嶺 (雌雄雙鞭) against 太師遺言, 指地成鋼, 哼哈, 犁鋤之誓, 金臺拜將 (兵法 30), 萬仙陣後,
+  白魚, 梅山七怪 (照妖鏡), 散鹿臺之財 (after 牧野), 斬妲己 (do not speak) against 一念之仁, 封神臺點名. New: 敖丙, 石磯, 魔禮青, 雲霄, 聞仲, 袁洪.
+  Then 《三俠五義》 (36 more `sx-`, all 54 of its chapters; 162 of the 267 in all): eight opposed pairs: 擊鼓鳴冤 against 攔住告狀人, 燈下的刺客 against
+  行刺包公, 陰曹審郭槐 against 給郭槐遞話, 破魘魔法 against 替法臺守燈, 蘆花蕩的界 against 過界撒網, 聽見石子響 against 投石問路, 放走倪太守 against
+  替馬強看牢, 喚住白五爺 (he lives) against 張網待鼠; riddles: 六指血印 (木匠), 御札三道 (鍘), 金相公是誰 (錦毛鼠), 八賢王的世子 (第三); 捉花蝴蝶
+  (kill 花沖, night, 東京 瓦子). New: 雨墨 (樊樓), 項福 (陳州), 花沖.
+  Riddle answers in English: every `secret.words` entry needs a line in en.tsv (test/answers.test.mjs); `said(text, word)` (i18n.ts)
+  matches a spoken line in any language and case, and what others hear stays as spoken (`text` is no longer localized).
+  A giver with nothing else to talk of shows the word (no `~`), or only a reader of the 話本 would ever ask. Next: the chapters still
+  without one in the other four books (list them by `quests` empty).
+  座標 and people (owner 2026-12-22: 「說書劇情到的位置沒人物，而且覺得給坐標比帶路好」): every chapter room has someone (116 witnesses,
+  `people` on the chapter, each telling the episode in a chat line); chapters are found by coordinates (`coordText` in main.ts: from
+  青石鎮廣場 (`spawnSpot`), interiors at their door, 「東 12・北 5」), shown in the sheet, its links and 指引, with your own in the map's
+  top-left corner (`.mapcoord`); 帶我去下一回 / 去找 / 去見 walks are gone and `guideTarget` no longer leads to chapters (帶路 stays for
+  the newcomer's errands and the storyteller).
+  The newcomer's road leads on into them (owner: 「大劇情起點要與新手任務接上」): once the 引導 chain is done, `guideTarget` is the
+  storyteller while no book is followed; after that 指引 gives the next chapter's 座標.
+  Your own 座標 stand on the room card beside its name (`.coord`, set in `showRoom`; owner 2026-12-22: 「如何知道現在座標」).
+
+## Content growth (owner 2026-12-13: add 武功, character stories, 迷題 and 門派 a little at a time)
+- Tools for stories and puzzles (all records): an ask topic written `"~…"` is answered but never offered (`npcTopics`), so
+  one person's story leads you to ask another; `QuestDef.askTopic` hides a quest until its giver is asked that word (plain
+  任務 never gives it, and no 接任務 chip shows); goal `secret` (`room`, `night`, `shichen`, `weather`, `wear`, `wield`, `carry`, `minSkill`, `noArmy`, `guise`, `clean`, `condition`, `words`, `waits`: heartbeats of silence in
+  the room, a word or leaving starts over (`active.waited`); checked on
+  entering, each heartbeat and on say / emote by `Game.secretCheck`; the quest log shows only `hint`, `text` is the scene
+  when it comes true); `NpcDef.teachAfter` (a 奇遇: skills taught once its story is done, no 拜師); `ReactionDef.item` hands the player
+  something (a token, a clue); `RoomText.finds` hides an item that `search` in that room turns up once per character
+  (`Martial.found`).
+- Done: 聶隱娘「一擊不中」 (from 《聶隱娘》: 空空兒 strikes once; 于闐玉 on the neck): 更夫 黑影 → 說書先生 ~聶隱娘 / ~于闐玉
+  → 當舖朝奉 ~于闐玉 (sells it) → 聶隱娘 ~于闐玉 gives the quest → at night in the 城隍廟 wearing it → she teaches 蠛蠓身法.
+- Done: 展昭「巧取三寶」 (《三俠五義》 ch. 50 / 56: 白玉堂 steals 三寶; 丁二爺 poses as 費七 with a 腰牌): 展昭 ~三寶 gives it →
+  丁兆蕙 ~三寶/費七 tells the trick → 莊丁 (陷空島 莊園) gives his 腰牌 for 燒酒 (reaction `item`) → in 通天窟 carrying it,
+  say 費七 to 醉李 (goal `carry` + `words`) → 展昭 teaches 燕子飛 (`teachAfter`).
+- Done: 紅線「紅線之問」 (袁郊《紅線》: the 金合 from 田承嗣's pillow, 太乙神名 on her brow): 說書先生 ~紅線 tells the tale →
+  紅線 (night, 茶館, plays 阮咸) ~金合 asks what was on her brow → say 太乙 there at night → she teaches 龍文匕法 (絕招 金合探囊).
+- Done (world generation 7): 臥虎溝 (《三俠五義》 沙龍's valley): 沙龍 鐵面金剛 (master, 體格 16; 金剛掌, 絕招 鐵面金剛),
+  智化 黑妖狐 (master, 悟性 16; 黑狐刀 絕招 妖狐回首, 狐蹤步), 艾虎 (repeatable 艾虎的酒); 沙龍 ~山洞 hides 山洞怪聲: the
+  《山海經》 狍鴞 (北山經, night only) in the cave.
+- Done: 虬髯客「風塵三俠」 (杜光庭《虬髯客傳》: 紅拂 「妾亦姓張，合是妹」): 說書先生 ~虬髯客 → 虬髯客 ~姓張 → say the words in the
+  茶館 → he teaches 踏浪步 (`teachAfter`). 《山海經》 招搖之山: 狌狌 may drop 祝餘 (food) and 迷穀 (`ItemDef.steady`: worn, no
+  drunken staggering, 「佩之不迷」); 說書先生 ~山海經 tells of them.
+- Done (world generation 8): 霸王莊 (惡霸 馬強, aggressive 惡奴 in the yard): 艾虎 ~賬簿 → search the 書房 (sneaking past the
+  惡奴 helps) for the 黑賬簿 → back to 艾虎 → 歐陽春 ~馬強 gives 北俠除霸 (kill 馬強) → he teaches 北俠心法.
+- Done: 磨勒「三指之謎」 (裴鉶《崑崙奴》: 紅綃 立三指、反三掌、指胸前小鏡子 = 第三院, 十五夜月圓): 說書先生 ~崑崙奴 → 磨勒
+  (night, 南大街) ~啞謎 → say both 十五 and 第三院 there (a `words` entry "A+B" needs every part) → 崑崙飛騰. 《山海經》:
+  九尾狐 (east, night only, aggressive; 九尾狐肉 cures poison, 「食者不蠱」) and 猼訑 (south; 猼訑皮 armour); 說書先生 ~九尾狐.
+- Done (world generation 9): 洞庭湖畔 (李朝威《柳毅傳》): 說書先生 ~柳毅 → 牧羊女 (the dragon's daughter, herding 雨工)
+  ~家書 gives 柳毅傳書 and hands the letter (`QuestDef.gives`) → at the 社橘, carrying it, emote knocking three times
+  (叩+三) → back to her for the 開水犀 (`ItemDef.wading`: worn, `TileDef.wade` water is walkable; `canStep`, also used by
+  the client's path-finding).
+- Done: 呂翁「黃粱一夢」 (沈既濟《枕中記》): 說書先生 ~呂翁 → 呂翁 (客店) ~黃粱 lends the 青瓷枕 (`gives`; whatever a quest
+  `gives` is taken back on report or giveup) → emote/say 睡 or 枕 in the 客店 carrying it: the whole dream of a life → 清心訣.
+- Done: 張別古「烏盆訴冤」→ 展昭「烏盆案」 (《三俠五義》 ch. 5): 張別古 (square) ~冤魂 hands the 烏盆 → at night in the 城隍廟
+  carrying it, say something with 冤 → the pot tells of 劉世昌 → report → 展昭 ~趙大 → kill the 窯戶 趙大 (south gate).
+  符籙 also has 遁地符 (`charm.recall`: out of a fight to the 城隍廟).
+- Done (world generation 10): 景陽岡 (《水滸傳》 第二十三回): 酒家 (三碗不過岡, 透瓶香), the 榜文 at the 山神廟 (巳午未 only),
+  獵戶's 景陽岡 errand, the 吊睛白額大蟲 (night, 岡頂; 虎皮) → 武松 teaches 玉環步 and 鴛鴦腳 (絕招 醉打). 靈臺方寸山 斜月三星洞
+  (《西遊記》 第一、二回): 樵夫 points the way, 須菩提祖師 answers 術 / 流 / 靜 / 動 with 不能長生 and ~長生 gives 求道方寸山:
+  he strikes thrice, hands behind his back, shuts the 中門 → be at the 後門 at 三更 (`secret.shichen: [0]`) → a 修士.
+- Done (world generation 11): 梁山泊 (《水滸傳》), an island in the 八百里水泊: 朱貴's tavern on the shore shoots a 響箭 and his boat
+  takes you to 金沙灘 (`NpcDef.ferry` + `ferry` action 坐船, chip on the person), 阮小二 rows you back. 宋江 (聚義廳) asks a
+  投名狀 (kill 馬強 of 霸王莊); 林沖 (教場; 基本槍法 / 林家槍法, 絕招 豹子頭; 長槍 from 張鐵匠) and 魯智深 (菜園; 羅漢拳, 絕招
+  拳打鎮關西) take disciples only after it (`Apprenticeship.needQuest`); 燕青 teaches 燕青撲, 張順 水性 and 浪裡白條 (swim 15),
+  時遷 潛蹤 妙手 (and wants 燒雞), 戴宗 tells of 神行 甲馬, 公孫勝 (符籙 陣法 to 修士) ~羅真人 points to 二仙山.
+- Done (world generation 12): 二仙山 紫虛觀 (《水滸傳》 第五十三回): 公孫勝 ~羅真人 gives 上二仙山 with his letter → 羅真人 ~修道
+  gives 靜坐松鶴軒 (`waits` 48: the patience 李逵 lacked) → a 修士; 羅真人 teaches 五雷天心正法 (修士 內功, 絕招 五雷轟頂),
+  符籙, 陣法. 隆中 (《三國演義》 三顧茅廬): 說書先生 ~臥龍 → 童子 ~孔明 three times: leave word (一顧), come back in snow
+  (二顧, `weather: ["snow"]`; 雪 added to C.weathers), wait silent in the yard while he sleeps (三顧, `waits` 24) → 諸葛亮
+  teaches 八陣步. 華佗 (藥舖) teaches 五禽戲 for eight 草藥 (and 針灸, 藥理).
+- Done (world generation 13, 《三國演義》): 汜水關: 關羽 (關公帳, reading 《春秋》) ~華雄 gives 溫酒斬華雄, a timed quest
+  (`QuestDef.within` heartbeats from `active.since`, `late` text; `Game.questClock` fails it) → kill 華雄 on the 關樓 before
+  the wine cools → 春秋刀法. 長坂坡: 趙雲 ~阿斗 gives 單騎救主 → search the 枯井 (finds 阿斗) past wandering 曹兵 → carry him
+  to 張飛 on 長坂橋 (he roars the pursuers back) → back to 趙雲 (`QuestDef.takes` removes 阿斗) → 龍膽槍法. 說書先生 ~關公 /
+  ~長坂坡 tell the tales.
+- Done (world generation 14, 《封神演義》): the 修士 sects. 崑崙山 玉虛宮 (闡教): 南極仙翁 ~拜師 gives 崑崙求見 (three 靈芝; pays
+  a 乾坤圈), then 太乙真人 takes disciples (玉清訣, 火尖槍法 絕招 風火輪); 元始天尊, 姜子牙 (下山, 願者上鉤), 白鶴童子 (申公豹).
+  金鰲島 碧遊宮 (截教, an island: 截教道童 at 望鰲崖 flies you over, 金鰲童子 swims you back): 多寶道人 gives 碧遊宮聽講 (`waits`
+  24 before 通天教主), then takes disciples (上清訣, 上清劍訣 絕招 誅仙劍氣); 趙公明 trades a 定海珠 for a 虎皮. New rules:
+  `Apprenticeship.needCultivator`; a 修士 may leave a mortal master for such a line (never one 仙家 line for another);
+  `QuestDef.cultivator`; 法寶 are charms with `keep` (not used up, 真元 each time): 乾坤圈, 定海珠, 混天綾, 打神鞭.
+- Done (world generation 15): 渭水 磻溪 (《封神演義》; 姜子牙 moved here from 崑崙: in gen-14 worlds he is gone): his straight
+  hook, ~釣什麼 → say 王 and 侯 (「只釣王與侯」) → 打神鞭. 陳塘關: 哪吒 (九灣河, 混天綾), 李靖 (總兵府, 震天箭); the 荷塘 hides
+  蓮花 for 太乙真人's ~蓮花 (蓮花化身, 修士) → 混天綾. 許都 (《三國演義》 第六十八回): 曹操's feast, 左慈 ~柑子 / ~天書, a 挑夫
+  sells 柑子 → peel one (剝) at the feast carrying it: 曹操's are empty → 擲杯戲曹操 makes a 修士 and opens 遁甲術 (修士 dodge).
+- Done (world generation 16): 花果山 (《西遊記》 第一回): the monkeys at the 澗水源頭 promise to crown whoever dares the falls;
+  老猴 ~大王 → say/emote 跳 there (`secret.moveTo`: you land in 水簾洞, 「花果山福地，水簾洞洞天」); 小猴 (`ferry.label`
+  跳出瀑布) takes you back → 猴兒酒. 通背猿猴 tells of 佛、仙、神聖 and points to 方寸山. After 求道 須菩提 teaches 筋斗雲
+  (`SkillDef.fly`: `fly` to any named spot for `FLY_NEILI` 真元; 去… shows ☁ chips) and 七十二變 (`SkillDef.disguise`:
+  `transform` hides you from beasts `TRANSFORM_TICKS`; chip in 武功…).
+- Done (world generation 21, 《西遊記》): 高老莊: 高太公 ~妖怪 lends 翠蘭的繡衣 → wear it in her 繡房 at night, silent →
+  the pig flees → 雲棧洞: say 取經 → 豬剛鬣 kneels (九齒釘鈀) and teaches 九齒釘鈀法 and 天罡三十六變 (修士; a second
+  disguise art). 火焰山: 土地 ~芭蕉扇 → 羅剎女 hands a 假芭蕉扇 to anyone who says 借 (reaction) → 一調: fan the 火焰山下, the fire
+  flares → 二調 (`cultivator`): in a borrowed shape (secret `guise`: `Martial.guise`, set by `transform`) say/emote 茶 in the
+  芭蕉洞 → the real 芭蕉扇 (法寶) → 三調: 牛魔王 ~口訣 lets slip 「呬嘘呵吸嘻吹呼」 → say it at the 火焰山下.
+- Done (world generation 22): 蘭若寺 (《聊齋志異·聶小倩》): at night 小倩 ~黃金 offers both sides (one hidden word may hide
+  several quests: `topicQuest` gives the first not yet in hand): 非義之物 (say 不要) against 收下黃金 (a 羅剎鬼骨) → 歸葬小倩
+  (search under the 白楊, bury: 葬/埋) → 燕赤霞 teaches 燕氏劍訣 (絕招 劍囊白光); night 夜叉. 太原王生宅 (〈畫皮〉): 道士 ~邪氣 →
+  peek through the window at night → kill the 佳人 for the 人皮 → 桃木劍. 白虎嶺 (《西遊記》 第二十七回): 土地 ~白骨 → kill
+  the 村姑 (白骨夫人, respawns fast) three times.
+- Done (world generation 23): 東海之濱 (《東遊記》): 呂洞賓's 八仙過海 = reach the 蓬萊仙島 by any means of your own (swim,
+  開水犀, …; no boat), then 鐵拐李的葫蘆 (法寶 heal), 呂洞賓 teaches 純陽劍法 (修士); 張果老's 紙驢 carries you back. 漢鍾離 ~十試
+  (minExp 30000): sit silent on the 蓬萊閣 with clean hands (secret `clean`: no `Martial.taint`) → a 修士 (another bridge).
+  勞山 (〈勞山道士〉): 砍柴 (ten 木頭) → 剪紙為月 (night, silent) → 穿牆術: say/emote 低頭+衝 in the 道觀 with clean hands
+  (moveTo the walled 後院; 道童 lets you out) → 道袍.
+- Done (world generation 24): 西梁女國 (《西遊記》 第五十三、五十四回): say 渴 to the 艄婆 for 子母河水 (condition 懷胎) → 驛丞
+  ~肚子痛 → kill 如意真仙 (drops 落胎泉水, `food.cure`) → 女王 ~婚事 offers both sides: 招贅為王 (money) against 辭婚西行
+  (通關文牒). 西湖 (《警世通言·白娘子永鎮雷峰塔》): 許宣 ~借傘 → in rain on the 斷橋 carrying a 雨傘 (he sells them); 法海 ~白娘子
+  lends the 缽盂 (罩 her in the 保安堂: 雷峰塔) against 青青 ~救 (warn her: 快走 → two 靈芝).
+- Next, one batch at a time (each: a story, a puzzle, a 武功, or a sect): 封神 (more 法寶), more 聊齋 (嬰寧), 二拍,
+  南遊記 / 北遊記, 說唐.
+
+## Tidying (owner 2026-12-22: 「先整理，剩下可以其他途徑補」)
+- Old errands are linked under the chapter they tell (182 of the 267 chapters now have something to do); a book's contents page marks each
+  chapter read 可走一遭 / 在辦 / ✓ 走過 (`sagaMark` in main.ts). The other chapters are to be filled in other ways, not by errands for the count.
+- 說書先生's doubled topics (聶隱娘, 紅線, 崑崙奴, 虬髯客) are one each and shown; 師爺 考績 and 胡大夫 草藥 are no longer hidden by another topic.
+- Two people and two errands no longer share a name (燒紙老人, 學認藥).

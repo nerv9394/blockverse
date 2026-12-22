@@ -1,0 +1,88 @@
+"""Add a batch of people and errands: python3 tools/batch.py path/to/batch.py   (once only; it appends)
+
+The batch file is Python run with these helpers in hand:
+  npc(id, name, en, [ids], room, "m"/"f", [tags], (desc, en), (greet, en), (chat, en), [(topic, en, answer, en)…], "extra: record, fields,")
+  E(id, name, en, giver, topic, topic_en, (what the giver tells when asked, en) or None if another errand has the same topic,
+    (intro, en), (done, en), goal, "exp: 500, pot: 300, virtue: 10", "minExp: 3_000,", chapter title, hint_en, text_en, against_id)
+  S(room, hint, text, more)   goal: a 迷題; more e.g. "night: true, waits: 24, " or 'carry: "buyi", ' + W("披", "蓋")
+  K(npc, count)               goal: a kill
+  W(word, …)                  the words that answer it (each needs an English line: put it in MORE)
+  LINK.append((chapter title, errand id))     link an errand that exists to a 話本 chapter
+  MORE = [(text, en), …]      other lines to translate (items, weapons, answers)
+A new item, skill or place is still added to its own data file. Then: merge.mjs, build, playquests, bosses (see CLAUDE.md)."""
+import json, os, re, runpy, sys
+B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/"
+D = B + "src/shared/data/"
+js = lambda s: json.dumps(s, ensure_ascii=False)
+N, Q, ASK, LINK = [], [], [], []
+def npc(id, name, en, ids, room, g, tags, desc, greet, chat, asks, extra=""):
+    N.append(dict(id=id, name=name, en=en, ids=ids, room=room, g=g, tags=tags, desc=desc, greet=greet, chat=[chat], ask={k: (ke, a, ae) for k, ke, a, ae in asks}, extra=extra))
+def E(id, name, en, giver, topic, topic_en, ask, intro, done, goal, reward, extra, link, hint=None, text=None, against=None):
+    if ask: ASK.append((giver, topic, topic_en, ask[0], ask[1]))
+    r = "reward: { " + reward + " }," + (f'\n    against: ["{against}"],' if against else "")
+    Q.append(dict(id=id, name=name, en=en, giver=giver, askTopic=topic, intro=intro, done=done, goal="goal: { " + goal + " },", reward=r, extra=extra, hint=hint, text=text))
+    LINK.append((link, id))
+def S(room, hint, text, more=""): return f'secret: {{ room: "{room}", {more}hint: "{hint}", text: "{text}" }}'
+def K(n, c=1): return f'kill: {{ npc: "{n}", count: {c} }}'
+W = lambda *w: "words: [" + ", ".join('"' + x + '"' for x in w) + "], "
+
+def main(path):
+    got = runpy.run_path(path, dict(npc=npc, E=E, S=S, K=K, W=W, N=N, Q=Q, ASK=ASK, LINK=LINK))
+    tsv = list(got.get("MORE", []))
+    npcs, quests, sagas = (open(D + f).read() for f in ("npcs.ts", "quests.ts", "sagas.ts"))
+    for x in N: assert f'id: {js(x["id"])},' not in npcs, "npc there already: " + x["id"]
+    for x in Q: assert f'id: {js(x["id"])},' not in quests, "errand there already: " + x["id"]
+    out = [f"  // ---------- batch {os.path.basename(path)} ----------"]
+    for n in N:
+        chat = ", ".join(js(z) for z, _ in n["chat"]); ask = ", ".join(f"{js(k)}: {js(a)}" for k, (_, a, _e) in n["ask"].items())
+        out.append(f'''  {{
+    id: {js(n["id"])}, name: {js(n["name"])}, ids: {js(n["ids"])}, gender: {js("male" if n["g"] == "m" else "female")}, tags: {js(n["tags"])},
+    desc: {js(n["desc"][0])},
+    home: {{ room: {js(n["room"])} }},
+    greet: {js(n["greet"][0])},
+    chat: [{chat}],
+    ask: {{ {ask} }},
+    {n["extra"]}
+  }},''')
+        tsv += [(n["name"], n["en"]), n["desc"], n["greet"]] + n["chat"]
+        for k, (ke, a, ae) in n["ask"].items(): tsv += [(k, ke), (a, ae)]
+    if N: i = npcs.rindex("];"); npcs = npcs[:i] + "\n".join(out) + "\n" + npcs[i:]
+    out = [f"  // ---------- batch {os.path.basename(path)} ----------"]
+    for q in Q:
+        out.append(f'''  {{
+    id: {js(q["id"])}, name: {js(q["name"])}, giver: {js(q["giver"])}, askTopic: {js(q["askTopic"])}, {q["extra"]}
+    intro: {js(q["intro"][0])},
+    done: {js(q["done"][0])},
+    {q["goal"]}
+    {q["reward"]}
+  }},''')
+        tsv += [(q["name"], q["en"]), q["intro"], q["done"]]
+        if q["hint"]: tsv += [(re.search(r'hint: "([^"]+)"', q["goal"]).group(1), q["hint"]), (re.search(r'text: "([^"]+)"', q["goal"]).group(1), q["text"])]
+    if Q: i = quests.rindex("];"); quests = quests[:i] + "\n".join(out) + "\n" + quests[i:]
+    # topics: someone with nothing else to talk of shows the word, or no one would ever ask
+    bare = {}
+    for g, t, te, z, e in ASK:
+        i = npcs.index(f'id: "{g}",'); j = npcs.index("ask: {", i); assert j - i < 3500, g; k = j + len("ask: {"); d = 0
+        for end in range(k, len(npcs)):
+            if npcs[end] == "{": d += 1
+            elif npcs[end] == "}":
+                if d == 0: break
+                d -= 1
+        if g not in bare: bare[g] = not re.search(r'"[^"~][^"]*": "', npcs[k:end])
+        key = t if bare[g] else "~" + t
+        npcs = npcs[:k] + f" {js(key)}: {js(z)}," + npcs[k:]; tsv += [(key, te), (z, e)]
+    for title, q in LINK:
+        i = sagas.index(f'title: "{title}"'); j = sagas.rindex("{ room", 0, i); seg = sagas[j:i]
+        if js(q) in seg: continue
+        seg = re.sub(r"quests: \[([^\]]*)\]", lambda m: "quests: [" + (m.group(1) + ", " if m.group(1) else "") + js(q) + "]", seg) if "quests: [" in seg \
+            else re.sub(r'(\{ room: "[^"]+", )', lambda m: m.group(1) + f"quests: [{js(q)}], ", seg)
+        sagas = sagas[:j] + seg + sagas[i:]
+    for f, s in (("npcs.ts", npcs), ("quests.ts", quests), ("sagas.ts", sagas)): open(D + f, "w").write(s)
+    T = B + "i18n/en.tsv"; have = {l.split("\t", 1)[0] for l in open(T) if "\t" in l}; k = 0
+    with open(T, "a") as f:
+        for a, b in tsv:
+            a = a.replace("\n", "\\n")
+            if b and a not in have: f.write(a + "\t" + b.replace("\n", "\\n") + "\n"); have.add(a); k += 1
+    print("npcs", len(N), "errands", len(Q), "topics", len(ASK), "English lines", k)
+
+if __name__ == "__main__": main(sys.argv[1])

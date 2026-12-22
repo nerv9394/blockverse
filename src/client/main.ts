@@ -1875,6 +1875,14 @@ function npcWhere(id: string): { x: number; y: number; here: boolean } | undefin
   const p = me(), room = game.world.placeAt(p.x, p.y)?.room;
   return { x: n.x, y: n.y, here: (n.x === p.x && n.y === p.y) || (!!room && game.world.placeAt(n.x, n.y)?.room === room) };
 }
+/** On a book's contents page: is there something to do in this chapter, or was it done (owner 2026-12-22: 「先整理」)? */
+function sagaMark(c: SagaChapter): string {
+  const log = me().martial?.quests;
+  const qs = (c.quests ?? []).filter((q) => C.quests.has(q) && !log?.failed?.includes(q) && npcWhere(C.quests.get(q)!.giver));
+  if (qs.some((q) => log?.done?.[q])) return tr("✓ 走過");
+  if (actives(log).some((x) => qs.includes(x.id))) return tr("在辦");
+  return qs.length ? tr("可走一遭") : "";
+}
 /** The chapter's own episode, offered and never pressed (owner 2026-12-21: 「可以接到任務，亦應該可以互動，不過不是強制參加」):
  *  each of its quests with whom to see (a walk there, or, standing by them, the word or 接任務 that starts it), and its people. */
 function sagaLinks(c: SagaChapter): HTMLElement[] {
@@ -1931,7 +1939,11 @@ function openSagas(id?: string): void {
     const read = sagas[id];
     const body: HTMLElement[] = [sagaEl("div", "note-text", tr(s.intro))];
     if (read !== undefined) {
-      const row = (label: string, ch: number) => { const b = document.createElement("button"); b.className = "note-row"; b.append(sagaEl("span", "note-head", label)); b.onclick = () => readSaga(id, ch); return b; };
+      const row = (label: string, ch: number) => {
+        const b = document.createElement("button"); b.className = "note-row"; b.append(sagaEl("span", "note-head", label));
+        const mark = ch >= 0 ? sagaMark(s.chapters[ch]) : ""; if (mark) b.append(sagaEl("span", "note-status", mark));
+        b.onclick = () => readSaga(id, ch); return b;
+      };
       body.push(row(tr("開篇"), -1));
       s.chapters.forEach((c, i) => { if (i < read) body.push(row(tr("第 {0} 回・{1}", i + 1, tr(c.title)), i)); });
       body.push(...sagaNextLine(id));

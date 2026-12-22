@@ -1,7 +1,0 @@
-5561	Say it: "{0}"
-5566	Errands in hand:\n{0}
-5567	✓ ready to report
-5568	You have no errands. Ask people about "errand", for example: ask Instructor Wang errand.
-5569	\nDone: {0}
-5570	\nChance encounters: {0}
-5571	\n(This jianghu holds {0} more chance encounters, hidden in what people say.)

@@ -40,6 +40,7 @@
   可以開鎖和鎖門	  Opens and locks doors
   境界：{0}（下一境界{1}要最大真元 {2}）\n	  Realm: {0} (the next realm, {1}, needs maximum True Qi {2})\n
   天劫：還有 {0} 道天雷！（真元護體；可以吃藥、運氣）\n	  Tribulation: {0} more thunderbolts! (True Qi shields you; you can take medicine and channel qi)\n
+  心得：{0}（打鬥時慢慢化成經驗）\n	  Insight: {0} (turns into experience as you fight)\n
   戴在身上，水會向兩邊分開，可以在水上走	  Worn, the water parts before you and you can walk on it
   書：讀了可以把{0}練到 {1} 級（讀書識字要 {2} 級）	  Book: reading it can train {0} to level {1} (needs Reading and Writing {2})
   正邪：{0}（{1}）\n	  Righteous/Heterodox: {0} ({1})\n
@@ -92,6 +93,7 @@ $N五指箕張，指尖泛著慘白的光，抓向$n的$l。	$N spreads five fin
 $N人立而起，前蹄踏向$n的$l！	$N rears up like a man and stamps its forehooves down on $n's $l!
 $N伏低身子，$w貼地捲出，正是一招「鉤鐮拽馬」，槍鉤直奔$n的腳踝，往回一拽！	$N drops low and sends $w sweeping along the ground in "Hook the Horse": the hook catches at $n's ankle and pulls!
 $N伸出人一樣的手，一把抓向$n的$l。	$N reaches out a man's hand and grabs at $n's $l.
+$N低下白色的頭，一頭撞向$n的$l！	$N lowers its white head and butts at $n's $l!
 $N低喝一聲：「何物老魅，直爾大膽！」$w照著$n的$l劈下。	$N growls: "What old fiend dares be so bold!" $w chops down at $n's $l.
 $N低頭以額上獨角挑向$n的$l！	$N lowers its head and gores at $n's $l with the horn on its brow!
 $N低頭猛衝，一身硬毛像千百根鋼針撞向$n的$l！	$N lowers its head and charges, its bristles like a thousand steel needles driving into $n's $l!
@@ -135,6 +137,7 @@ $N嚇得縮到牆角：「打架啦！救命呀！」	$N cowers in the corner: "
 $N嚇得臉色發青：「殺人呀！殺人呀！」	$N goes white with fear: "Murder! Murder!"
 $N四撥三鉤，$w通七路，忽然點向$n的$l。	$N parries four ways and hooks three, $w running through seven lines, then stabs at $n's $l.
 $N四腳一伏，猛然撞向$n的$l。	$N drops to all fours and rams $n's $l.
+$N四蹄翻飛，踏向$n的$l！	$N's hooves fly, trampling at $n's $l!
 $N回馬一槍，$w從脇下穿出，直取$n的$l。	$N turns in the saddle: $w shoots out from under the arm, straight for $n's $l.
 $N在旁邊冷眼旁觀。	$N looks on coldly from the side.
 $N在旁邊拍手：「好！打得好！」	$N claps from the side: "Good! Well fought!"
@@ -157,6 +160,7 @@ $N張開大口，向$n的$l狠狠咬落！	$N opens its great jaws and bites dow
 $N張開虎齒，一口咬向$n的$l！	$N bares its tiger's fangs and bites at $n's $l!
 $N後腳一撐，踢向$n的$l。	$N rears on its hind legs and kicks at $n's $l.
 $N從半空俯衝而下，雙爪抓向$n的$l！	$N dives out of the sky, both talons raking at $n's $l!
+$N忽地搶到$n懷裡，右手扭住$n，左手插入胯下，用肩胛頂住胸脯，直托起來，正是一招「智撲擎天柱」，把$n頭重腳輕地摜了下去！	$N is suddenly inside $n's arms, takes hold with the right hand and lifts with the left, a shoulder under the chest, straight up off the ground: "Toppling the Pillar of Heaven"! $n is flung down head first.
 $N悄悄閃到$n身後，突然出手！	$N slips silently behind $n and strikes without warning!
 $N想偷襲$n，點知$n一早察覺，轉身就擋！	$N tries to catch $n unawares, but $n noticed long ago and turns to block!
 $N懷抱幼主，挺$w左衝右突，如入無人之境，連挑$n三槍！	With the young lord in the crook of an arm, $N charges left and right with $w as if through empty ground, flicking at $n three times!
@@ -169,6 +173,7 @@ $N把$w舞成一團銀光，一招「八面威風」，罩住了$n的$l。	$N wh
 $N把腰胯一掀，掀向$n的$l！	$N heaves up its hindquarters and slams them at $n's $l!
 $N把袖子一捋，五指捏攏，輕輕一拍，正是當日碎八塊方磚的那一下，勁力透過衣衫直入$n的$l！	$N pushes up a sleeve, closes the fingers and gives a light tap, the very one that broke eight bricks. The force goes straight through the cloth into $n's $l!
 $N把那鐵棒也似虎尾倒豎起來，一剪，剪向$n的$l！	$N raises its iron-bar tail upright and lashes it down at $n's $l!
+$N抓起一塊石頭，劈面砸向$n的$l！	$N snatches up a rock and smashes it at $n's $l!
 $N披髮仗$w，一招「披髮跣足」，劍尖直指$n的$l。	Hair loose, $N wields $w in "Loose Hair, Bare Feet", the point aimed straight at $n's $l.
 $N抱著手臂看熱鬧。	$N folds $N's arms and watches the fun.
 $N拍手叫好：「好東西！這賊終於有報應了！」	$N claps and cheers: "Serves him right! That thief finally got what was coming!"
@@ -203,10 +208,12 @@ $N猛然撲前，一招「靈貓撲鼠」，$w快如閃電，直取$n的$l！	$N
 $N環眼圓睜，大喝一聲，$w如出洞毒蛇，正是一招「豹子頭」，直搠$n心窩！	$N's round eyes flare and $N roars; $w darts like a snake from its hole: it is "Panther Head", straight at $n's heart!
 $N白衣一揚，使出絕招「白虹貫日」，$w化作一道白虹，直貫$n！	$N's white robe flares: "White Rainbow Pierces the Sun"! $w becomes a white rainbow, piercing straight through $n!
 $N的內力撞上$n深厚的內功，竟被原路震了回來，$N胸口如遭重擊，「哇」地噴出一口鮮血！	$N's inner force crashes into $n's deep inner power and is flung straight back; struck as if by a hammer in the chest, $N spits out a mouthful of blood!
+$N的蛇尾巴無聲無息地纏了過來，一口咬向$n的$l！	$N's snake tail comes round without a sound and bites at $n's $l!
 $N看到你手上的兵器，嚇得縮到一邊。	$N sees the weapon in your hand and shrinks away in fright.
 $N矮身鑽到$n脅下，抱腰一掀，把$n的$l掀得離了地。	$N ducks in under $n's arm and heaves at the waist, and $n's $l leaves the ground.
 $N笑著跟你打招呼：「你好你好！」	$N greets you with a smile: "Hello, hello!"
 $N紫鬚飄動，一招「紫髯拂雪」，$w輕輕一拖，抹向$n的$l。	$N's purple beard floats as $N strikes with "Purple Whiskers Brush the Snow", $w drawn lightly across $n's $l.
+$N縱身躍起，紅色的腳掌踹向$n的$l！	$N leaps, and a red foot kicks at $n's $l!
 $N背後$w鏗然出鞘，化作一道青光，一招「飛劍斬黃龍」，盤旋著斬向$n！	$w rings from its sheath on $N's back and becomes a streak of blue light: "Flying Sword Slays the Yellow Dragon" circles round and cuts at $n!
 $N胸前寒光一閃，一招「龍文出鞘」，$w直刺$n的$l。	A cold light flashes at $N's breast: "The Dragon Script Leaves Its Sheath"! $w stabs straight at $n's $l.
 $N腳下一絆，使出「陷空落井」，趁勢一拳搥向$n的$l。	$N hooks a foot in "Dropping into the Hollow Well" and drives a fist at $n's $l.
@@ -259,6 +266,7 @@ $N雙爪在地上略按一按，和身望上一撲，從半空裡攛將下來，
 $N雙眼一紅，向$n撲過來！	$N's eyes turn red, and it springs at $n!
 $N雙腳一錯，使出「雙俠並肩」，$w左右齊出，攻向$n的$l！	$N crosses $N's feet in "Two Heroes Shoulder to Shoulder", $w striking left and right together at $n's $l!
 $N雙臂一合，箍向$n的$l！	$N swings both arms together to crush $n's $l!
+$N雙臂一掄，一掌拍向$n的$l！	$N swings both arms and slaps at $n's $l!
 $N點點頭：「客官好！」	$N nods: "Good day, sir!"
 $P「咳咳」兩聲，清一清喉嚨。	$P clears $P's throat: "Ahem, ahem."
 $P一下子滿臉通紅。	$P suddenly turns red in the face.
@@ -356,6 +364,7 @@ $n九尾一甩，身形一晃就閃開了。	$n flicks its nine tails, sways, an
 $n五尾一掃，把這一招帶開了。	$n sweeps its five tails and carries the blow aside.
 $n伏低身子，靈活地閃了開去。	$n crouches low and slips nimbly aside.
 $n側身一擺，四角架開了這一招。	$n turns side-on with a swing of its head, and its four horns turn the blow aside.
+$n側身一讓，地上的草又枯了一片。	$n steps aside, and another patch of grass withers.
 $n像狐狸一樣一閃，鑽到了$N身後。	$n darts like a fox and slips behind $N.
 $n像風吹蘆花一樣一飄，已經閃了開去。	$n drifts like reed flowers in the wind and is already out of the way.
 $n口中念念有詞，忽然變成一隻白鳩飛開了。	$n mutters a spell and suddenly turns into a white dove and flies off.
@@ -381,6 +390,7 @@ $n把$w一橫，架住了這招。	$n sets $w crosswise and blocks the blow.
 $n把$w一橫，用叉股架住了這一招。	$n brings $w across and catches the blow between the tines.
 $n把頭往空中一拋，身子一閃，頭顱在半空中打了個轉，又落回頸上。	$n tosses $n's head into the air and dodges; the head spins in mid-air and drops back onto the neck.
 $n擋開了。	$n parries.
+$n攀著樹枝一盪，盪了開去。	$n catches a branch and swings away.
 $n東一晃西一晃，叫人摸不清往哪邊走。	$n sways east and sways west until no one can tell which way $n will go.
 $n用$w一撥，架開了這招。	$n flicks $w and parries the blow.
 $n用$w一擋，「噹」一聲格開了這招。	$n blocks with $w; clang! The blow is turned aside.
@@ -420,6 +430,7 @@ $n赤腳一蹬，人已經在$N頭頂上了。	$n pushes off barefoot and is alr
 $n踉踉蹌蹌，似醉非醉，這招卻落了空。	$n staggers as if half drunk, yet the blow misses.
 $n踏著休、生、傷、杜四步，忽左忽右，叫$N摸不著方向。	$n treads the steps of Rest, Life, Harm and Shut, left and right, until $N has no idea where $n is.
 $n身子一晃，化作一陣青煙，在三步外又現了出來。	$n sways, turns into a puff of blue smoke, and reappears three paces away.
+$n身子一沉，這招像打在一堵牆上。	$n sinks its weight, and the blow might have landed on a wall.
 $n身子一縮，小得像一隻蠛蠓，這招從$n身邊擦了過去。	$n shrinks as small as a gnat, and the blow brushes past.
 $n身子一縮，這招落了空。	$n ducks, and the blow meets empty air.
 $n身子一縱，在半空打個轉，輕輕落在一旁。	$n leaps up, turns in mid-air, and lands lightly to one side.
@@ -427,6 +438,7 @@ $n身子靈活，一鑽就從$N脇下鑽了過去。	$n is nimble and slips righ
 $n身形一晃，化作一道黑氣，在三尺外又凝成人形。	$n sways into a wisp of black vapour, which gathers back into human form three feet away.
 $n身形一閃，快得只見一道紅影。	$n moves in a flash, so fast you see only a streak of red.
 $n輕巧地跳到一旁。	$n hops lightly aside.
+$n長臂一格，擋開了這招。	$n puts up a long arm and turns the blow aside.
 $n閃身擋在{0}前面！	$n steps in front of {0}!
 $n閃開了。	$n dodges.
 $n雙$w一架，把來勢牢牢鎖住。	$n crosses the twin $w and locks the blow fast.
@@ -461,6 +473,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0} {1} 級	{0}, level {1}
 {0} 塊{1}	{0} {1}
 {0} 月 {1} 日	{1}/{0}
+{0} 點心得（日後打鬥時慢慢化成經驗）	{0} insight (it turns into experience little by little as you fight)
 {0} 點正氣	{0} righteousness
 {0} 點潛能	{0} potential
 {0} 點經驗	{0} experience
@@ -1879,6 +1892,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 一隻像羊的怪獸，有九條尾巴、四隻耳朵，眼睛竟然長在背上，正低頭吃草，背上的眼睛卻一直盯著你。	A sheep-like monster with nine tails and four ears and, of all things, eyes on its back; its head is down grazing, but the eyes on its back never leave you.
 一隻吊睛白額的大蟲，身子足有一丈多長，一雙眼睛在黑暗中閃著綠光。牠一聲吼叫，震得山岡都在搖。	A white-browed tiger with slanting eyes, its body a good ten feet long, its eyes glowing green in the dark. When it roars, the whole ridge shakes.
 一隻喜鵲落在樹梢，尾巴一翹一翹。樹下有個穿得破破爛爛的俊俏後生，弩上只剩一枝箭了，他對著喜鵲說：「替我指條路吧。」	A magpie lights on a treetop and flicks its tail. Below is a handsome young man in rags with one bolt left. He says to the bird: 'Show me the way.'
+一隻大猿，白頭紅腳，坐在石頭上，像在等什麼。《西山經》說，牠一出現，天下就要動刀兵。	A great ape with a white head and red feet, sitting on a rock as though it were waiting for something. The Classic of the Western Mountains says that when it is seen there will be war.
 一隻大白黿，背上馱得下四個人。	A great white turtle with a back broad enough for four.
 一隻小狐狸	a little fox
 一隻小蝦爬到你膝蓋上，用觸鬚在你手心裡畫了一個字，歪歪的，等你點頭。	A tiny shrimp climbs on your knee and with its feelers draws a word in your palm, rather crooked, and waits for you to nod.
@@ -1907,6 +1921,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 一頂轎子停了下來，{0}掀開簾子走了出來。	A sedan chair stops, and {0} lifts the curtain and steps out.
 一頓好吃的下肚，渾身是勁！（回氣加快，出手重了一點）	A good meal down, and strength in every limb! (Vitality returns faster, and you hit a little harder.)
 一頭人面虎身的怪物，叫聲像嬰兒啼哭。《中山經》說牠「是食人」。	A monster with a man's face and a tiger's body, its cry like a baby's wail. The Classic of the Central Mountains says "it eats men".
+一頭像牛的怪獸，頭是白的，只有一隻眼睛，尾巴是一條蛇。牠走過的地方，草都枯了，水也乾了。	A beast like an ox, with a white head, one eye, and a snake for a tail. Where it has walked the grass is dead and the water dried up.
 一頭四角的怪獸，形狀像牛，卻生著人的眼睛、豬的耳朵，叫聲像大雁。《北山經》說牠「是食人」。	A four-horned monster shaped like an ox, but with a man's eyes and a pig's ears, crying like a wild goose. The Classic of the Northern Mountains says "it eats men".
 一頭形狀像牛的猛獸，全身長著刺蝟般的硬毛，叫聲像狗嗥。《西山經》說牠「是食人」。	A fierce beast shaped like an ox, its whole body covered in hedgehog-stiff bristles, its cry like a dog's howl. The Classic of the Western Mountains says "it eats men".
 一頭形狀像赤豹的異獸，五條尾巴，額上一隻角，叫聲像敲擊石頭。只在夜裡出沒。	A strange beast like a red leopard, with five tails and one horn on its brow, its cry like the striking of stones. It roams only at night.
@@ -6929,6 +6944,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 智取玉麒麟	Winning the Jade Unicorn by Wit
 智取生辰綱	Seizing the Birthday Gifts by Wit
 智多星	the Wisdom Star
+智撲擎天柱	Toppling the Pillar of Heaven
 智真長老	Abbot Zhizhen
 智真長老合十：「善哉。」	He joins his palms: 'Good.'
 智真長老的寺院，山門前一座亭子被人打壞了半邊，兩尊金剛也倒在地上。	Abbot Zhizhen's monastery. A pavilion before the gate has half fallen to someone's fists and the two guardian kings lie on the ground.
@@ -7147,6 +7163,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 朱十老油坊	Old Zhu's Oil Shop
 朱十老道：「油坊裡有油，你挑一擔去昭慶寺，寺裡和尚等著點燈。趁早送到，回來我跟你算腳錢。」	Old Zhu says: "There's oil in the shop. Carry a load to Zhaoqing Temple; the monks are waiting to light the lamps. Get it there early, and when you're back I'll settle your carrying fee."
 朱十老道：「秦重是我收的養子，原是汴梁人，逃難過來的。如今自己挑擔賣油，人都叫他秦賣油。」	Old Zhu says: "Qin Zhong is my adopted son, from Bianliang originally; he came here fleeing the war. Now he carries oil to sell himself, and people call him Qin the Oil Seller."
+朱厭	Zhuyan
+朱厭望著遠方，忽然仰天長嘯。	Zhuyan looks into the distance, and suddenly throws back its head and howls.
+朱厭用紅色的腳掌拍著地面，一下，一下，像遠處的戰鼓。	Zhuyan slaps the ground with a red foot, once, and again, like war drums a long way off.
 朱富	Zhu Fu
 朱富|徒弟|蓋房子	Zhu Fu|Pupil|Building
 朱富把右邊那罈酒往後挪了挪。	Zhu Fu moves the right-hand jar a little further back.
@@ -11086,6 +11105,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 蜘蛛精	Spider Spirit
 蜘蛛精嬌笑：「又來一個送上門的。」	The spider spirit laughs sweetly: 'Another one walking in on his own.'
 蜘蛛精從肚臍裡吐出一縷白絲，纏在洞口。	The spider spirit spins a thread from her navel and winds it across the mouth of the cave.
+蜚	Fei
+蜚低頭喝水，水窪一下子就見了底。	Fei bends to drink, and all at once you can see the bottom of the pool.
+蜚的蛇尾巴慢慢豎起來，朝你吐了吐信子。	Fei's snake tail slowly rears up and flicks its tongue at you.
 蜜麨	honeyed barley cake
 蝦兵哭喪著臉：「那猴子拿走了鎮海的定海神針，叫什麼如意金箍棒，一萬三千五百斤！」	He wails: 'That monkey took the pillar that steadies the sea. The As-You-Will Gold-Banded Staff, thirteen thousand five hundred catties!'
 蝦兵道：「大禹爺治水剩下的一塊鐵，放在那兒幾千年，沒人動得了。他來的前幾天，它自己就開始發光。龍婆說，東西也會等人。」	The shrimp soldier says: 'A lump of iron left over from Great Yu and the flood. It lay there thousands of years and nobody could shift it. A few days before he came it began to shine. The Dragon Mother says things wait for people too.'
@@ -13639,6 +13661,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （公器私用，難免落人口實。）	(Using public power for private ends is bound to get talked about.)
 （去過了）	 (been there)
 （受傷，上限 {0}）	 (wounded, limit {0})
+（另外領會了 {0} 點心得）	 (and {0} of your insight taken in)
 （喝完了）	 (all gone)
 （帶路：往{0}去，{1}）	(Leading the way: heading for {0}, {1})
 （幫主）	 (leader)

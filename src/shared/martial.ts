@@ -93,6 +93,8 @@ export interface Martial {
   virtue?: number;
   /** 貪名: bribes taken; the 御史 impeaches at TAINT_IMPEACH. */
   taint?: number;
+  /** 心得: experience from riddles and journeys not yet taken in; fighting turns it into 經驗, blow by blow (`earnExp`). */
+  insight?: number;
   /** 兵馬 led (rules/army.ts) and the siege quest being fought. */
   army?: { men: number; morale: number };
   battle?: string;
@@ -140,6 +142,21 @@ export function rankOf(exp: number, m?: { cultivator?: boolean; realm?: number }
 }
 
 /** Highest level any skill may reach with this much experience (XKX: level³ / 10 ≤ exp). */
+/** 經驗 won by fighting; as much again of the 心得 in store is taken in with it. Returns all that was gained. */
+export function earnExp(m: Martial, n: number): number {
+  const more = Math.min(m.insight ?? 0, n);
+  if (more) { m.insight = m.insight! - more; if (!m.insight) delete m.insight; }
+  m.exp += n + more;
+  return n + more;
+}
+/** 經驗 for an errand done without a fight: at once no more than a quarter of what one has (200 at least), the rest as 心得, so
+ *  sitting still three times does not make a master of a newcomer, and nothing is lost by doing a story early. */
+export function earnQuiet(m: Martial, n: number): { now: number; later: number } {
+  const now = Math.min(n, Math.max(200, Math.floor(m.exp / 4))), later = n - now;
+  m.exp += now;
+  if (later) m.insight = (m.insight ?? 0) + later;
+  return { now, later };
+}
 export function canRaise(level: number, exp: number): boolean {
   return Math.floor((level * level * level) / 10) <= exp;
 }

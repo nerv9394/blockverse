@@ -63,3 +63,16 @@ test("every chapter of the 話本 has something to do, and each small thing can 
     assert.equal(g.apply({ type: "saga", player: "p", op: "act", id: "shuihu", ch: 9999 }, 0).ok, false);
   } finally { en.dict = was; }
 });
+
+test("an errand done without a fight pays part of its experience at once and the rest as insight, taken in by fighting, none lost", async () => {
+  const { earnExp, earnQuiet, newMartial } = await import("../dist/shared/martial.js");
+  const m = newMartial({ str: 15, int: 15, wis: 15, dex: 15, con: 15, spi: 15, cor: 15, cps: 15 });
+  m.exp = 190;
+  assert.deepEqual(earnQuiet(m, 3000), { now: 200, later: 2800 });
+  assert.equal(m.exp, 390); assert.equal(m.insight, 2800);
+  assert.equal(earnExp(m, 100), 200); assert.equal(m.insight, 2700);
+  while (m.insight) earnExp(m, 1000);
+  assert.equal(m.insight, undefined);
+  assert.equal(earnExp(m, 10), 10);
+  m.exp = 20000; assert.deepEqual(earnQuiet(m, 3000), { now: 3000, later: 0 });
+});

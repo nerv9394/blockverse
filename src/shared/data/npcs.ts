@@ -6889,4 +6889,27 @@ export const NPCS: NpcDef[] = [
     drops: [{ item: "goupi", chance: 0.6 }],
     reward: { exp: 10 }, respawn: 40,
   },
+  // ---------- between 二流 and 一流 there was little left worth fighting (2026-12-22): two more from 《山海經》 ----------
+  {
+    id: "zhuyan", name: "朱厭", ids: ["zhuyan", "ape"], gender: "male", tags: ["野獸"], beast: true,
+    desc: "一隻大猿，白頭紅腳，坐在石頭上，像在等什麼。《西山經》說，牠一出現，天下就要動刀兵。",
+    home: { gate: "n", dist: 18 }, wander: { chance: 0.12, radius: 4 },
+    chat: ["朱厭用紅色的腳掌拍著地面，一下，一下，像遠處的戰鼓。", "朱厭望著遠方，忽然仰天長嘯。"],
+    ask: {},
+    skills: { unarmed: 58, dodge: 52, parry: 40 }, exp: 12_000, qi: 480, attrs: { str: 24, dex: 20, con: 20 },
+    moves: [{ text: "$N雙臂一掄，一掌拍向$n的$l！", dmg: 20 }, { text: "$N縱身躍起，紅色的腳掌踹向$n的$l！", hit: 15 }, { text: "$N抓起一塊石頭，劈面砸向$n的$l！", dmg: 10, hit: 10 }],
+    defend: ["$n攀著樹枝一盪，盪了開去。", "$n長臂一格，擋開了這招。"],
+    reward: { exp: 340 }, respawn: 200,
+  },
+  {
+    id: "fei", name: "蜚", ids: ["fei", "one-eyed ox"], gender: "male", tags: ["野獸"], beast: true,
+    desc: "一頭像牛的怪獸，頭是白的，只有一隻眼睛，尾巴是一條蛇。牠走過的地方，草都枯了，水也乾了。",
+    home: { gate: "w", dist: 18 }, wander: { chance: 0.1, radius: 3 },
+    chat: ["蜚低頭喝水，水窪一下子就見了底。", "蜚的蛇尾巴慢慢豎起來，朝你吐了吐信子。"],
+    ask: {},
+    skills: { unarmed: 68, dodge: 50, parry: 50 }, exp: 18_000, qi: 620, attrs: { str: 26, dex: 15, con: 25 },
+    moves: [{ text: "$N低下白色的頭，一頭撞向$n的$l！", dmg: 30 }, { text: "$N的蛇尾巴無聲無息地纏了過來，一口咬向$n的$l！", hit: 20 }, { text: "$N四蹄翻飛，踏向$n的$l！", dmg: 10, hit: 5 }],
+    defend: ["$n身子一沉，這招像打在一堵牆上。", "$n側身一讓，地上的草又枯了一片。"],
+    reward: { exp: 420 }, respawn: 240,
+  },
 ];

@@ -3,7 +3,7 @@
 import { asYou } from "./english.js";
 import type { Attributes } from "./character.js";
 import { C } from "./content.js";
-import { effLevel, healthWord, stunFor, type Martial } from "./martial.js";
+import { earnExp, effLevel, healthWord, stunFor, type Martial } from "./martial.js";
 import { improve, type Move, type SkillDef } from "./skills.js";
 
 import { t as tr } from "./i18n.js";
@@ -163,7 +163,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
   if (d.m.qi.cur > 0) text += tr("（$n看起來{0}）", healthWord(d.m.qi));
   // experience: only for hitting someone not far below you
   if (a.player && d.m.exp * 3 + 30 >= a.m.exp) {
-    a.m.exp += 1 + Math.min(4, Math.floor(Math.max(0, d.m.exp - a.m.exp) / 2000));
+    earnExp(a.m, 1 + Math.min(4, Math.floor(Math.max(0, d.m.exp - a.m.exp) / 2000)));
     a.m.pot = Math.min(potCap(a.m), a.m.pot + 1);
   }
   return { text, hit: true, damage: dmg, condition: blowCondition, ...(rebound ? { rebound } : {}) };

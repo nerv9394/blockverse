@@ -5,7 +5,7 @@ import { C, DUG_TILE } from "./content.js";
 import { CURRENT_GEN, World, key } from "./world.js";
 import { NAME_MAX, checkDesc, checkName, readTraits, rollAttributes, traitBonus, traitNames, traitPerk, type Character } from "./character.js";
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
-import { MEDITATE_MIN, baseMax, canRaise, effLevel, aloof, formatMoney, holdsDegree, karmaOf, meditateStep, growPools, neiliCap, newMartial, skillLevel, recover, type Martial } from "./martial.js";
+import { MEDITATE_MIN, baseMax, canRaise, earnExp, earnQuiet, effLevel, aloof, formatMoney, holdsDegree, karmaOf, meditateStep, growPools, neiliCap, newMartial, skillLevel, recover, type Martial } from "./martial.js";
 import { WEATHER_TICKS, clockAt, shichenNews, weatherAt } from "./time.js";
 import { npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./npcs.js";
 
@@ -1013,7 +1013,12 @@ export class Game {
         const mm = m!;
         const r = q.reward;
         const got: string[] = [];
-        if (r.exp) { mm.exp += r.exp; got.push(tr("{0} 點經驗", r.exp)); }
+        if (r.exp && ("kill" in g || "siege" in g)) got.push(tr("{0} 點經驗", earnExp(mm, r.exp)));
+        else if (r.exp) {
+          const { now, later } = earnQuiet(mm, r.exp);
+          got.push(tr("{0} 點經驗", now));
+          if (later) got.push(tr("{0} 點心得（日後打鬥時慢慢化成經驗）", later));
+        }
         if (r.pot) { mm.pot = Math.min(potCap(mm), mm.pot + r.pot); got.push(tr("{0} 點潛能", r.pot)); }
         if (r.money) { mm.money += r.money; got.push(formatMoney(r.money)); }
         if (r.item && C.items.has(r.item.id)) { p.inventory[r.item.id] = (p.inventory[r.item.id] ?? 0) + r.item.count; got.push(tr("{0}件{1}", r.item.count, C.items.get(r.item.id)!.name)); }
@@ -1794,9 +1799,9 @@ export class Game {
       const def = C.npcs.get(d.id)!;
       const r = def.reward;
       if (r && a.m.exp <= d.m.exp * 5 + 100) {
-        a.m.exp += r.exp;
+        const all = earnExp(a.m, r.exp);
         a.m.pot = Math.min(potCap(a.m), a.m.pot + r.exp);
-        this.emit({ to: a.id, text: tr("你得到 {0} 點經驗和潛能。", r.exp) });
+        this.emit({ to: a.id, text: tr("你得到 {0} 點經驗和潛能。", r.exp) + (all > r.exp ? tr("（另外領會了 {0} 點心得）", all - r.exp) : "") });
       }
       if (r?.money) { a.m.money += r.money; this.emit({ to: a.id, text: tr("你在{0}身上找到一些錢。", def.name) }); }
       const k = karmaOf(def);

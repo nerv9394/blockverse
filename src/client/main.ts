@@ -1036,6 +1036,7 @@ function score(): void {
     + tr("  正邪：{0}（{1}）\n", virtueName(m.virtue), m.virtue ?? 0)
     + (degreeNames(m) ? tr("  功名：{0}\n", degreeNames(m)) : "")
     + (c.traits?.length ? tr("  特質：{0}\n", traitNames(c.traits)) : c.traits ? "" : tr("  特質：未決定（第一次 describe 時決定）\n"))
+    + (m.insight ? tr("  心得：{0}（打鬥時慢慢化成經驗）\n", m.insight) : "")
     + tr("  經驗：{0}　　潛能：{1}\n  身上：{2}　　錢莊：{3}", m.exp, m.pot, formatMoney(m.money), formatMoney(m.bank)), "box");
 }
 

@@ -393,6 +393,8 @@ export const SKILLS: SkillDef[] = [
   },
   {
     id: "yanqingpu", name: "燕青撲", basic: ["unarmed", "dodge"],
+    // 《水滸傳》第七十四回, 燕青智撲擎天柱
+    performs: [{ name: "智撲擎天柱", minLevel: 30, neili: 40, hit: 25, dmg: 30, stun: 2, text: "$N忽地搶到$n懷裡，右手扭住$n，左手插入胯下，用肩胛頂住胸脯，直托起來，正是一招「智撲擎天柱」，把$n頭重腳輕地摜了下去！" }],
     moves: [
       { text: "$N一個側身，鑽到$n脇下，使出「鵓鴿旋」，把$n撲向一邊。", hit: 20 },
       { text: "$N右手扭住$n，左手插入$n的$l，借力一掀。", dmg: 15 },

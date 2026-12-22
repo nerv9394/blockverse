@@ -448,6 +448,13 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - English everyday words ("Do" for 動手, "It" for 結果) no longer answer a riddle (`EVERYDAY` in i18n.ts); test/answers.test.mjs says two ordinary lines to every
   riddle and expects silence. Mind it when choosing `words`: 好 was heard in 你好.
 
+## The middle of the road (2026-12-22, checked with pace, fights and a list of what each errand pays)
+- 心得 (`Martial.insight`, `earnQuiet` / `earnExp` in martial.ts): an errand done without a fight pays at once at most a quarter of one's 經驗 (200 at least);
+  the rest is kept as 心得 and taken in while fighting, as much again as the fight brings. Before, three riddles made a newcomer 二流. Nothing is
+  lost by doing a story early. Kill errands and sieges pay in full.
+- 朱厭 (12000, north) and 蜚 (18000, west) fill the thin stretch between 二流 and 一流.
+- Attack arts of one level are within 44–61 % of one another; every one has a teacher. 燕青撲 now has its 絕招, 智撲擎天柱.
+
 ## Open (checked 2026-12-22; none of it blocks anything)
 - More opposed pairs where a story has two sides. 《運天月影》 only when the owner says so.
 - Not tried on a real phone by Claude: the buttons and menus of 2026-12-22, 親手試一試.

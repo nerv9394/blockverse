@@ -19,7 +19,7 @@ for (const q of list) {
   if (q.family) { m.master = C.npcs.list().find((n) => n.master?.family === q.family)?.id; if (!m.master) { bad.push(`${q.id} ${q.name}: nobody teaches ${q.family}`); continue; } }
   m.quests = { list: [], done: {} };
   for (let n = q.needs; n; n = C.quests.get(n)?.needs) m.quests.done[n] = 1;
-  for (const o of C.quests.list()) if (o.guide !== undefined && o.id !== q.id) m.quests.done[o.id] = 1; // the newcomer's steps come first otherwise
+  for (const o of C.quests.list()) if ((o.guide !== undefined || (!q.askTopic && !o.askTopic && !o.repeat && o.giver === q.giver && o.needs !== q.id)) && o.id !== q.id) m.quests.done[o.id] = 1; // the newcomer's steps come first otherwise
   const at = (id) => { const n = [...g.npcs.values()].find((x) => x.id === id); if (!n) return false; delete n.dead; p.x = n.x; p.y = n.y; return n; };
   const held = () => m.quests.list.some((x) => x.id === q.id);
   const who = C.npcs.get(q.giver);

@@ -119,6 +119,7 @@ $N一粒彈在地上，跳起來打中$n的$l。	$N bounces one off the ground, 
 $N一聲唿哨，標槍已到$n的$l。	$N whistles once, and the javelin is already at $n's $l.
 $N一聲怪嘯，$w劈向$n的$l。	$N gives an unearthly shriek, and $w hews at $n's $l.
 $N一聲斷喝，$w挾風雷砸向$n的$l。	With one shout $N brings $w and the thunder with it down on $n's $l.
+$N一聲狗吠，低頭向$n的$l拱過去。	$N gives a bark and roots at $n's $l with lowered head.
 $N一腳踩中捕獸夾，「喀嚓」一聲被夾住了，動彈不得！	$N steps right into a beast trap. Snap! It clamps shut, and $N cannot move!
 $N一膀子撞向$n的$l。	$N shoulders into $n's $l.
 $N一見你，拔出兵刃：「正邪不兩立！今日撞在我手裡，接招吧！」	$N sees you and draws a weapon: "Upright and wicked cannot share the same sky! You've crossed my path today; take this!"
@@ -265,6 +266,7 @@ $N從石頭上撲下來，爪子抓向$n的$l！	$N drops from the rock and claw
 $N從身上搓下一粒黑泥丸，一招「伸腿瞪眼丸」，彈進$n嘴裡，$n兩腿一伸，兩眼一瞪！	$N rolls a black pellet of something off the skin. "The Leg-Stretching Pill": it is flicked into $n's mouth, and out go the legs, and wide go the eyes!
 $N忍了又忍，$w忽然刺向$n的$l。	$N bears it, and bears it, and suddenly $w is at $n's $l.
 $N忽地搶到$n懷裡，右手扭住$n，左手插入胯下，用肩胛頂住胸脯，直托起來，正是一招「智撲擎天柱」，把$n頭重腳輕地摜了下去！	$N is suddenly inside $n's arms, takes hold with the right hand and lifts with the left, a shoulder under the chest, straight up off the ground: "Toppling the Pillar of Heaven"! $n is flung down head first.
+$N忽然從地上彈起來，鳥嘴啄向$n的$l！	$N springs up from the ground and pecks at $n's $l!
 $N忽然蹲下，$w貼地一掃，$n雙腳離了地！	$N drops, $w sweeps the floor, and $n's feet are off it!
 $N性子一急，$w沒頭沒腦砸向$n的$l。	$N loses patience and hammers $w anyhow at $n's $l.
 $N恨恨地一跺腳，$w砍向$n的$l。	$N stamps in hatred, and $w hacks at $n's $l.
@@ -390,6 +392,7 @@ $N白衣一揚，使出絕招「白虹貫日」，$w化作一道白虹，直貫$
 $N的內力撞上$n深厚的內功，竟被原路震了回來，$N胸口如遭重擊，「哇」地噴出一口鮮血！	$N's inner force crashes into $n's deep inner power and is flung straight back; struck as if by a hammer in the chest, $N spits out a mouthful of blood!
 $N的手被牢牢纏住，一時掙不開！	$N's hands are caught fast, and will not come free!
 $N的蛇尾巴無聲無息地纏了過來，一口咬向$n的$l！	$N's snake tail comes round without a sound and bites at $n's $l!
+$N的蛇尾巴貼地一掃，纏向$n的$l。	$N's snake tail sweeps low and winds at $n's $l.
 $N看也不看，一石打向$n的$l。	$N does not even look, and a stone is on its way to $n's $l.
 $N看了看日頭，喝了一口酒，噴在$w上，一招「午時三刻」，只有一刀！	$N glances at the sun, takes a mouthful of wine, and blows it over $w. "A Quarter to One". There is only one stroke!
 $N看到你手上的兵器，嚇得縮到一邊。	$N sees the weapon in your hand and shrinks away in fright.
@@ -482,6 +485,7 @@ $N輕輕唸了十二個字。唸到最後一個，一招「十二字」，$w已�
 $N轉了個圈，$w甩向$n的$l。	$N spins round once and lets $w swing at $n's $l.
 $N轉身之際，一箭從肘後飛出，直奔$n的$l。	As $N turns an arrow flies from behind the elbow at $n's $l.
 $N轉身就逃，忽然一個回身，$n已經來不及收腳！	$N turns and runs, and suddenly whirls about, and $n cannot stop!
+$N轉過身，後腳的距向$n的$l一蹬！	$N turns round and kicks its spurs at $n's $l!
 $N退後半步，$w對著$n的$l就是一下。	$N steps half a pace back and lets fly with $w at $n's $l.
 $N連人帶斧撞來，$w砍向$n的$l。	$N comes on man and axe together, and $w hews at $n's $l.
 $N連忙扶起$P：「不用行這麼大的禮。想拜師就打 apprentice 吧。」	$N hurries to raise $P up: "No need for such a deep bow. If you want to be my disciple, just type apprentice."
@@ -657,12 +661,14 @@ $n夾著尾巴向旁邊一跳，避開了。	$n jumps aside with its tail betwee
 $n尾巴一勾，盪上了樹枝。	$n hooks a branch with its tail and swings away.
 $n左一轉，右一轉，叫$N摸不著。	$n turns left, turns right, and $N cannot get hold.
 $n往剛挖好的坑裡一跳，這招從頭頂過去了。	$n hops into the hole just dug, and the blow goes over.
+$n往地上一倒，你這一招從牠頭上過去了。	$n drops flat, and the blow goes over its head.
 $n往地上一縮，竟從$N腳下鑽了過去。	$n shrinks to the ground and slips right under $N's feet.
 $n往後一縮，又轉了回來。	$n shrinks back, then turns round again.
 $n往後一縱，無聲無息，好像一片落葉。	$n springs back without a sound, like a falling leaf.
 $n往後退了一步，不多不少，剛好一步。	$n goes back one step. Not more, and not less.
 $n往旁邊一跳，蹄子踢起一片土。	$n leaps aside, its hooves kicking up earth.
 $n往牆上一貼，竟像畫在上面一樣。	$n is flat against the wall, as if painted there.
+$n往自己刨的坑裡一縮，避開了。	$n ducks into the hole it has dug.
 $n急急回斧，剛好趕上。	$n snatches back the axe, just in time.
 $n怪叫一聲，向後一縮，避開了。	$n gives a weird cry, shrinks back and dodges.
 $n慘叫一聲，倒在地上，抽搐了幾下就沒了聲息。	$n gives a terrible cry, falls to the ground, twitches a few times and lies still.
@@ -727,6 +733,7 @@ $n皮粗肉厚，這一下竟像打在石頭上。	$n's hide is so thick the blo
 $n皮糙肉厚，這一招滑了開去。	$n's hide is so thick that the blow slides off.
 $n矮身縮在牌後，只聽「篤」的一聲。	$n crouches behind the shield, and there is only a thud.
 $n箭尖一挑，把來招輕輕撥開。	$n lifts an arrow's point and puts the blow gently aside.
+$n縮成一團，骨碌碌滾到一邊。	$n curls into a ball and rolls aside.
 $n翻身上了$w頂端，叫人打不著。	$n is up on the end of $w, out of reach.
 $n背上的眼睛早就看見了，往旁邊一跳。	The eyes on $n's back saw it coming, and it hops aside.
 $n背上硬鬣一豎，這一招打下去就像打中了刺蝟，滑了開去。	$n's bristles stand up, and the blow lands like a hit on a hedgehog and glances off.
@@ -748,6 +755,7 @@ $n袖子一拂，把來招捲在袖中。	$n's sleeve sweeps, and the blow is ro
 $n被這一擊震得心神失守，一時呆住了！	The blow shakes $n's composure, leaving $n stunned for a moment!
 $n見招拆招，擋開了這一擊。	$n meets the move and blocks the blow.
 $n貼著$N的招式滑開，輕得像一片影子。	$n slides along $N's move, light as a shadow.
+$n貼著地一滾，讓了過去。	$n rolls along the ground out of the way.
 $n赤腳一蹬，人已經在$N頭頂上了。	$n pushes off barefoot and is already above $N's head.
 $n踉踉蹌蹌，似醉非醉，這招卻落了空。	$n staggers as if half drunk, yet the blow misses.
 $n踏著休、生、傷、杜四步，忽左忽右，叫$N摸不著方向。	$n treads the steps of Rest, Life, Harm and Shut, left and right, until $N has no idea where $n is.
@@ -1145,6 +1153,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}，你出身哪一族？	{0}, what people do you come from?
 {0}，在{1}（{2}）。	{0}, at {1} ({2}).
 {0}，幾件？	{0}: how many?
+{0}，座標 {1}	{0}, at {1}
 {0}：	{0}: 
 {0}：\n{1}\n（read <號碼> 看內容）	{0}:\n{1}\n(read <number> to read one)
 ~一百單八|天罡|地煞	A hundred and eight|Heavenly stars|Earthly stars
@@ -1770,6 +1779,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「好沙好沙！這裡是工錢。」	"Fine sand, fine sand! Here are your wages."
 「好漢子！這頭功算你的！這口刀跟了老夫三十年，送你了。」	'Well done! The first merit is yours! This blade has served me thirty years; it's yours now.'
 「好身板！山路走出來的腿，比在武館站三年的馬步還穩。書也要讀一點，聽見沒有？」	"A fine frame! Legs made on mountain paths stand firmer than three years of horse stance in my hall. But read a little too, do you hear?"
+「好！菜農說要送我兩擔白菜，我說，該謝的是你。」	"Good! The farmers want to give me two loads of cabbage. I told them it's you they should thank."
 「好，好，」漢鍾離笑著把石頭塞給你。你低頭一看，還是石頭。再抬頭，他已經在看海了。「等你不想學的時候，再來。」	'Good, good.' Zhongli Quan laughs and puts the stone in your hand. You look down, and it is only a stone. You look up, and he is watching the sea again. 'Come back when you no longer want to.'
 「姐姐什麼都好，就是看人的眼光……哼，那個許宣，風一吹就倒。」	"My sister is perfect, but for her taste in men... Hmph, that Xu Xuan would fall over in a breeze."
 「姓岳的鄉巴佬，也敢跟本王搶狀元？」	"That bumpkin Yue dares to contend with a prince for the first place?"
@@ -1965,6 +1975,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「朱兄文章不通，為人卻通得很。這樣的朋友，陰間也難找。」	"Brother Zhu's essays are blocked, but his heart is open. Such a friend is hard to find even in the world below."
 「李郎是我結拜兄弟，他日後必定位極人臣。」	"Master Li is my sworn brother; one day he'll rise as high as a subject can."
 「東南海外有個扶餘國，我打算到那裡闖一番事業。」	"Beyond the sea to the south-east there's the kingdom of Fuyu. I mean to go there and make something of myself."
+「東門外來了隻犰狳，見了人就倒地裝睡。農家怕牠引來蝗蟲。記住：牠躺下的時候，才是要動手的時候。」	"There's a Qiuyu outside the east gate. It falls down and pretends to sleep when it sees a man. The farmers are afraid it will bring locusts. Remember: when it lies down, that is when it means to strike."
 「松江府茉花村丁家兩兄弟，丁兆蘭、丁兆蕙，人稱雙俠，與陷空島五鼠是隔水相望的鄰居。」	"The two Ding brothers of Jasmine Village in Songjiang, Ding Zhaolan and Ding Zhaohui, are called the Twin Heroes; they're neighbours of the Five Rats of Hollow Island across the water."
 「林子裡來的？那你一定聞得出來，我這包當歸是去年的。唉，瞞不過你們。」	"From the forest? Then you can smell that this packet of angelica is last year's. Ah, there is no fooling your people."
 「林教頭是灑家在東京交的兄弟。他太能忍！灑家在野豬林裡，差點沒把那兩個公人打成肉餅！」	"Instructor Lin is a brother I made in the capital. He bears too much! In Wild Boar Forest I very nearly beat those two guards flat!"
@@ -2074,6 +2085,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「表哥的鉤鐮槍，天下第一。我騙他上山，也是為他好……大概吧。」	"My cousin's hooked spear is the best in the world. I tricked him up the mountain for his own good... I think."
 「袁紹的糧草全屯在烏巢，守將淳于瓊是個酒鬼。只要一把火燒了烏巢，袁紹七十萬大軍不戰自潰！」	'Yuan Shao's grain is all at Wuchao, held by Chunyu Qiong, a drunkard. One fire at Wuchao and his seven hundred thousand will collapse without a fight!'
 「西邊山洞有隻猾褢出沒，牠一出現就有大徭役，百姓遭殃。你去除掉牠。」	"A huahuai roams the mountain caves to the west. Whenever it appears, great corvée labour follows and the people suffer. Go and get rid of it."
+「西門外的菜地，一夜之間被翻了個遍。不是賊，是隻狸力，像豬，叫起來卻像狗。去把牠收拾了，輕功先練到十級再去，牠後腳會踢人。」	"The vegetable plots outside the west gate were all turned over in one night. It's no thief, it's a Lili: like a pig, but it barks like a dog. Go and deal with it. Get your Basic Lightness to level 10 first. It kicks."
 「要扮誰，先學他走路、說話、吃飯的樣子，衣服倒在其次。」	"To pass as someone, first learn how they walk, talk and eat; clothes come second."
 「要說{0}，有{1}。」	"Speaking of that ({0}): {1}."
 「解珍——解寶——」回聲在山壁上撞了幾次才散。崖上垂著半截藤索，隨風輕輕地盪。這兩兄弟爬了一輩子的山，就這一次沒有下來。	'Xie Zhen! Xie Bao!' The echo strikes the rock wall again and again before it fades. Half a length of vine hangs from the cliff, swinging a little. The brothers climbed hills all their lives. Only from this one they did not come down.
@@ -2221,6 +2233,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 【指引】你在追讀的書：下一站是{0}（{1}），按「帶路」自己走過去；也可以按「任務」→「話本」看全部。	[Guide] In the book you are following, the next stop is {0} ({1}); tap "Lead the way" to walk there, or Quests → Stories to see them all.
 【指引】你在追讀的書：下一站是《{0}》第 {1} 回，在{2}，座標 {3}（你在 {4}，{5}）；按「任務」→「話本」看全部。	[Guide] The book you are following: next is chapter {1} of {0}, at {2}, coordinates {3} (you are at {4}; {5}). Quests → Stories shows them all.
 【指引】你手上的任務是「{0}」：{1}\n做完就回{2}找{3}交差（按{3}→「交差」）。	[Guide] Your errand is "{0}": {1}\nWhen it's done, go back to {2} and report to {3} (tap {3} → "Report").
+【指引】入門的幾步你走完了，往後隨你走：	[Guide] You have taken the first steps. From here the way is yours:
 【指引】基本的生存本事你都會了。江湖上的大故事，水滸、三國、西遊、封神、三俠五義，都從青石鎮的說書先生說起：去清風茶館找他，選一部書開始追讀（話本），他會告訴你故事從哪裡開始，一回一回走下去就是。不想聽故事也沒關係，拜師學武、學手藝、接任務，隨你。	[Guide] You know the basics of getting by now. The great stories of the rivers and lakes (Water Margin, Three Kingdoms, Journey to the West, Investiture of the Gods, Seven Heroes and Five Gallants) all begin with the storyteller of Qingshi Town: find him at the Clear Breeze Teahouse, pick a book to follow (Stories), and he will tell you where it starts; then walk on chapter by chapter. If stories are not for you, that is fine too: find a master, learn a craft, take on errands, as you please.
 【指引】基本的生存本事你都會了：吃東西補氣、受傷敷藥、挖材料、存錢、去哪裡醒來。\n接下來隨你：拜師學武，學手藝，接各人的任務，或者沿官道去茉花村、陷空島看看。手上沒兵器的話，不妨問問張鐵匠有沒有差事；想多賺些銀子，鎮上的零碎活兒不夠，就得出門闖蕩，店小二聽過路客人說過不少。	[Guide] You know the basics of survival now: eating to restore Vitality, salve for wounds, digging materials, saving money, where you wake up.\nWhat next is up to you: find a master and learn martial arts, learn a craft, take people's errands, or follow the high road to Jasmine Village and Hollow Island. If you have no weapon, ask Zhang the blacksmith whether he has any jobs; if you want more silver, the odd jobs in town won't be enough, and you'll have to go out and try your luck; the waiter has heard plenty from passing travellers.
 【江湖】{0}開山立派，創立了「{1}」！	[Jianghu] {0} has founded a new school: "{1}"!
@@ -2231,6 +2244,12 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 〔話本〕《{0}》第 {1} 回「{2}」：你來到了故事發生的地方。	[Story] "{0}", chapter {1}, "{2}": you have come to where it happened.
 〔話本〕《{0}》第 {1} 回起的 {2} 回都在這裡發生：「{3}」……	[Story] "{0}": {2} chapters from chapter {1} happened here: "{3}"…
 ・	 · 
+・差事：{0}有事找人幫忙。	・Errands: {0} could use some help.
+・拜師：這幾位也許肯收你——{0}。拜了師，才學得到真正的武功；一次只能有一位師父，不急著決定。	・A master: these might take you in: {0}. Only a master teaches the real arts. You can have but one at a time, so there is no hurry to decide.
+・故事：《{0}》下一站在{1}，座標 {2}。	・Stories: the next stop of "{0}" is {1}, at {2}.
+・故事：找說書先生選一部話本追讀（{0}）。	・Stories: pick a book to follow at the storyteller's ({0}).
+・練功：{0}	・Training: {0}
+・頭一站離這裡約 {0} 步	 · begins about {0} steps from here
 一	1
 一丈青	the Ten-Foot Green Snake
 一代一代	One After Another
@@ -2831,6 +2850,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 一隻似人的怪物，背脊長滿豬一樣的硬鬣，平時住在山洞裡。聽說牠一出現，附近就會有大徭役。	A man-like monster with stiff bristles like a boar's along its back, living in mountain caves. They say whenever it appears, there will be heavy corvée labour nearby.
 一隻似猴的怪獸，兩隻耳朵雪白，時而四腳伏地爬行，時而像人一樣站起來走路。據說吃了牠的肉，走路就特別快。	A monkey-like beast with two snow-white ears, now crawling on all fours, now standing up and walking like a man. They say eating its flesh makes you swift of foot.
 一隻似馬的異獸，頭是白色，身上有老虎般的斑紋，尾巴比火還紅。牠叫起來就像有人在唱歌。	A horse-like creature with a white head, tiger stripes on its body and a tail redder than fire. Its call sounds like someone singing.
+一隻像兔子的異獸，鳥嘴，鷂鷹眼，蛇尾巴。《東山經》說牠「見人則眠」，一見有人就倒地裝睡。農家說，牠一來，蝗蟲就跟著來。	A strange beast like a hare, with a bird's beak, an owl's eyes and a snake's tail. The old book says it sleeps when it sees a man: it falls down and pretends. Farmers say that locusts come after it.
+一隻像小豬的異獸，腳上長著雞一樣的距，叫起來像狗吠。牠到哪裡，哪裡的地就被翻一遍。	A strange beast like a small pig, with spurs on its feet like a cock's, and a bark like a dog's. Wherever it goes the ground is turned over.
 一隻像猿的異獸，手臂上有花紋，後面拖著豹子一樣的尾巴。《西山經》說牠最愛扔東西，腳邊堆滿了石頭。	An ape-like beast with patterned arms and a leopard's tail. The Classic of the Western Mountains says it loves to throw things, and there is a heap of stones at its feet.
 一隻像羊的怪獸，有九條尾巴、四隻耳朵，眼睛竟然長在背上，正低頭吃草，背上的眼睛卻一直盯著你。	A sheep-like monster with nine tails and four ears and, of all things, eyes on its back; its head is down grazing, but the eyes on its back never leave you.
 一隻像羊的野獸，頭上長著四隻角，嘴邊卻沾著血。《西山經》說牠是吃人的。	A beast like a sheep, but with four horns and blood about its mouth. The Classic of the Western Mountains says it eats people.
@@ -3521,6 +3542,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 仙鶴飛過你頭頂，慢了一慢，讓出旁邊一個位置，見你不跟上，才又往前去了。	The cranes pass over your head and slow a little, and leave a place open beside them. When they see that you are not coming, they fly on.
 代州的五台山，五座山峰圍成一圈。	Mount Wutai in Daizhou, five peaks in a ring.
 令箭	arrows
+以你現在的樣子，這幾位也許肯收你：	As you are now, these might take you in:
 以你的經驗，功夫最高可以練到 {0} 級：{1}。	Your experience allows skills up to level {0}: {1}. 
 任務	Errands
 任務 quest <人>：向人接任務，或者 問<人>任務；只打 quest 看手上的任務	quest <person>: take an errand from someone, or ask <person> errand; just quest to see the errands you hold
@@ -3964,6 +3986,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你的實戰經驗不夠，再學也學不進去。（跟人比試、打野獸或做任務可以累積經驗）	You haven't enough real fighting experience; you can't take in any more. (Bouts with people, fighting beasts or doing errands build experience)
 你的實戰經驗不夠，再練都沒有進展。（跟人比試、打野獸或做任務可以累積經驗）	You haven't enough real fighting experience; practise all you like, you won't progress. (Bouts with people, fighting beasts or doing errands build experience)
 你的實戰經驗不夠，怎麼讀都讀不懂。	You haven't enough real fighting experience; however much you read, it won't sink in.
+你的師父是{0}。	Your master is {0}. 
 你的幫派：「{0}」　幫主：{1}\n  幫眾：{2}\n	Your clan: "{0}"  Leader: {1}\n  Members: {2}\n
 你的意識慢慢清醒過來……在踏入這個世界之前，先說說你是誰。最多 8 個字（英文字母 16 個），不能有空格或符號。	Your mind slowly clears... before you step into this world, tell me who you are. At most 16 letters, no spaces or symbols.
 你的手剛伸過去，火苗猛地一縮，只剩綠豆大一點。你連氣都不敢出。過了很久很久，它才又長了回來。有些東西，是不能幫忙的。	Your hand has barely moved when the flame shrinks to the size of a bean. You do not dare breathe. It is a long, long time before it grows back. There are things one cannot help with.
@@ -7967,6 +7990,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 惡狗	savage dog
 惡霸	the bully
 想問 AI 什麼？什麼都可以問。	What do you want to ask the AI? Anything will do.
+想問什麼，按「更多」裡的「軍師」。	If you have a question, tap More → Ask the Strategist.
 想問什麼？用平常的話打就行，例如「哪裡買劍」「我打得過山賊嗎」。	What do you want to know? Just type it in plain words, for example "where can I buy a sword" or "can I beat the bandit". 
 想往上走，下一個要勝的是{0}（{1}）。	 To go higher, the next to beat is {0} ({1}).
 想親身走一遭？（不必，只是故事裡的人和事）	Want to live it yourself? (Not needed: these are the story's people and deeds)
@@ -10884,6 +10908,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 犀皮甲	rhino-hide armour
 犁鋤之誓	The Oath of the Plough
 犁頭	ploughshare
+犰狳	Qiuyu
+犰狳的蛇尾巴在草裡動了一動，裝作不是自己的。	The Qiuyu's snake tail stirs in the grass. It pretends that it belongs to someone else.
+犰狳看見你，咚一聲倒在地上，閉起眼睛。過了一會兒，又睜開一隻，看你走了沒有。	The Qiuyu sees you, drops to the ground with a thud and shuts its eyes. After a while it opens one, to see if you have gone.
 狀	petition
 狀元	Zhuangyuan
 狀元|武舉	top scholar|military examinations
@@ -10906,6 +10933,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 狗	dog
 狗皮	dog hide
 狗齜著牙，站起來，聞了聞你的褲腳，又趴下了。莊客小聲說：「牠只咬穿綢緞的。我教的。」	It bares its teeth, gets up, sniffs at your trouser leg, and lies down again. The farmhand says softly: 'It only bites people in silk. I taught it that.'
+狸力	Lili
+狸力汪汪叫了兩聲，又低頭去拱土。	The Lili barks twice and goes back to rooting in the earth.
+狸力用後腳的距在地上刨出一個坑，自己跳了進去。	The Lili digs a hole with the spurs of its hind feet, and jumps into it.
 狸貓|太子|李妃|金丸	civet cat|prince|Consort Li|golden pellet
 狸貓|太子|果盒	Cat|Prince|Fruit box
 狸貓換太子	The Civet Cat for the Prince
@@ -11122,6 +11152,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 王教頭退後兩步才看見你的臉：「好大的個子！力氣我不擔心，我擔心我的木人。」	Instructor Wang has to step back twice to see your face: "What a size! I am not worried about your strength. I am worried about my wooden dummy."
 王教頭道：「城外的野狗又多起來了，咬傷了好幾個挑夫。去打五隻回來，鎮上湊了點錢給你。」	Instructor Wang says: "The wild dogs outside town are multiplying again; they've bitten several porters. Go and kill five. The town's put together a little money for you."
 王教頭隨手一推，木人樁轉了好幾圈。	Instructor Wang gives the wooden dummy a casual push, and it spins round several times.
+王教頭點點頭：「會裝睡的都打贏了，會吆喝的山賊，也就差不多了。先找張鐵匠弄把劍，把基本劍法練起來，再去問問展昭，他那裡正缺人手。」	Instructor Wang nods: "You've beaten one that pretends to sleep. A bandit who shouts can't be so much harder. First get a sword from Smith Zhang and train your Basic Sword, and then ask Zhan Zhao. He is short of hands."
 王朝、馬漢、張龍、趙虎四人原是佔山的好漢，見包公清正廉明，甘願投到他手下做差役。從此開封府大堂上，四人分列兩旁，喊一聲『威武』，堂下罪人膽戰心驚。	Wang Chao, Ma Han, Zhang Long and Zhao Hu had been outlaws on a mountain; seeing how upright and clean Bao was, they gladly became his constables. From then on they stood in two rows in the Kaifeng hall, and when they cried out together the guilty below shook.
 王朝馬漢|堂威|土龍崗	Wang Chao and Ma Han|The shout|Dirt Dragon Ridge
 王母娘娘開蟠桃會的地方，池邊擺著瓊漿玉液、龍肝鳳髓。	Where the Queen Mother holds her Peach Banquet; beside the pool stand jade wine and delicacies of dragon liver and phoenix marrow.
@@ -12685,6 +12716,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 翻	turn over
 翻一翻佛經，看看裡面夾著什麼	leaf through the sutra
 翻一翻生死簿	turn the pages of the Book of Life and Death
+翻地的狸力	The Digger
 翻得又深又直，不像牛犁的。高太公嘆道：「論幹活，十個長工也比不上他。可是，」他把手比到肚子前面，「一頓要吃三五斗米。」	Deep and straight, and never done by an ox. Old Gao sighs: 'For work, ten hands couldn't match him. But,' and he measures a paunch in the air, 'half a hundredweight of rice at a sitting.'
 翻江擒白	Capsizing the White Rat
 翻江鼠	River-Churning Rat
@@ -13685,6 +13717,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 裝水 fill <酒袋>：在水邊裝清水，在客店向小二裝酒	fill <wineskin>: fill with water beside water, or with wine from the waiter at the inn
 裝水／裝酒	Fill with water / wine
 裝滿要{0}文，你的錢不夠。	Filling it costs {0} coins, and you haven't enough money.
+裝睡的犰狳	Pretending to Sleep
 裝醉	as if drunk
 裡間有個碗掉在地上，碎了。一個老婦人扶著門框走出來，手上都是油，不敢碰你的袖子：「你剛才說的那個名字……再說一遍，好不好？」	In the back room a bowl falls and breaks. An old woman comes out, holding on by the door-post. Her hands are covered with oil, and she dares not touch your sleeve: 'The name you said just now... would you say it once more?'
 裡面亮晶晶的，叮叮噹噹。他趕緊把袖口捏住：「看可以，不許碰！」過了一會兒又忍不住，掏出一件給你看：「這個最好看，對不對？」	It glitters in there, and tinkles. He pinches the cuff shut: 'Look, but don't touch!' After a while he can't help himself, and takes one out: 'This is the prettiest, isn't it?'

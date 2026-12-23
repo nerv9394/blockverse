@@ -66,3 +66,20 @@ test("AI helper: the right command is on the short list, near the top, and only 
   }
   assert.equal(parse("i want to eat", "p", h.p).kind === "inventory", false); assert.equal(parse("i", "p", h.p).kind, "inventory");
 });
+
+test("軍師: asked for a master, names only those who would take one in as one is; 指引 knows who near by has work", async () => {
+  const { masters, nearWork } = await import("../dist/shared/advice.js");
+  const g = new Game("guide"); g.addPlayer("p", "p");
+  g.apply({ type: "create", player: "p", name: "阿試", race: "human", gender: "male", roll: 5, total: true }, 0);
+  const p = g.players.get("p"), m = p.martial;
+  for (const exp of [0, 500, 5000]) for (const v of [-500, 0, 500]) {
+    m.exp = exp; m.virtue = v; delete m.master;
+    for (const { n } of masters(g, p)) {
+      const s = g.npcs.get(n.id); p.x = s.x; p.y = s.y;
+      const r = g.apply({ type: "apprentice", player: "p", target: n.name }, 0); assert.ok(r.ok, `${n.name}: ${r.message}`); delete m.master;
+    }
+  }
+  m.virtue = 0; m.exp = 500; assert.ok(masters(g, p).some((x) => x.n.id === "ouyangchun"));
+  p.x = 0; p.y = 0; m.quests = { list: [], done: Object.fromEntries(C.quests.filter((q) => q.guide !== undefined).map((q) => [q.id, 1])) };
+  assert.ok(nearWork(g, p, 9).some((x) => x.n.id === "wangjiaotou")); assert.equal(nearWork(g, p).length, 2);
+});

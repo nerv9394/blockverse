@@ -139,7 +139,7 @@ function neiliTip(g: Game, p: Player, ctx: AdviceCtx, always = false): Tip | und
 }
 /** The four that count in a fight: the weapon in hand (or fists), 輕功, 招架, 內功. */
 const four = (g: Game, p: Player) => [...new Set([attackBase(g, p), "dodge", "parry", "force"])].filter((x) => C.skills.has(x));
-function trainTip(g: Game, p: Player, ctx: AdviceCtx, always = false): Tip | undefined {
+export function trainTip(g: Game, p: Player, ctx: AdviceCtx, always = false): Tip | undefined {
   const m = p.martial!, cap = levelCap(m.exp);
   const low = four(g, p).map((id) => ({ id, lv: m.skills[id]?.lv ?? 0 })).filter((x) => x.lv < cap).sort((a, b) => a.lv - b.lv);
   if (!low.length) return cap > 1 || always ? { text: tr("你的功夫都練到了經驗容許的地步（{0} 級），再學也上不去。要出去辦事、打鬥，長了經驗才行。", cap), acts: [{ label: tr("江湖傳聞"), ask: "任務" }] } : undefined;
@@ -192,6 +192,31 @@ function firstSteps(g: Game, p: Player, ctx: AdviceCtx): Tip | undefined {
   const next = C.quests.filter((q) => q.guide !== undefined).sort((a, b) => a.guide! - b.guide!).find((q) => g.questOpen(p, q));
   const n = next && C.npcs.get(next.giver), w = n && whereIs(g, p, n, ctx);
   return w ? { text: tr("先把入門的幾步走完：下一步是「{0}」。", next!.name) + w.text, acts: walk(w.go) } : undefined;
+}
+/** Those who might take one in as one is now, nearest first. Whoever would refuse is left out, and so is why. */
+export function masters(g: Game, p: Player): { n: NpcDef; d: number }[] {
+  const m = p.martial!, seen = (id: string) => [...g.npcs.values()].find((x) => x.id === id && !x.dead);
+  return C.npcs.filter((n) => {
+    const a = n.master, v = m.virtue ?? 0;
+    return !!a && !!seen(n.id) && !(a.needCultivator && !m.cultivator) && !(a.needAttr && (p.character!.attrs[a.needAttr.attr] ?? 0) < a.needAttr.min) && !(a.needExp && m.exp < a.needExp.min)
+      && !(a.needQuest && !m.quests?.done[a.needQuest.id]) && !(a.virtue && (v < (a.virtue.min ?? -Infinity) || v > (a.virtue.max ?? Infinity)));
+  }).map((n) => { const s = seen(n.id)!; return { n, d: far(p, g, s.x, s.y) }; }).sort((x, y) => x.d - y.d);
+}
+function aboutMasters(g: Game, p: Player, text: string, ctx: AdviceCtx): Advice {
+  const m = p.martial!, own = m.master ? C.npcs.get(m.master) : undefined;
+  if (own) { const w = whereIs(g, p, own, ctx); return { text: tr("你的師父是{0}。", own.name) + (w?.text ?? ""), acts: walk(w?.go) }; }
+  const near = masters(g, p).slice(0, 2).map((x) => whereIs(g, p, x.n, ctx)).filter((w) => !!w);
+  return { text: (near.length ? tr("以你現在的樣子，這幾位也許肯收你：") + near.map((w) => "\n・" + w!.text).join("") + "\n\n" : "") + text, acts: near.flatMap((w) => walk(w!.go)) };
+}
+/** People near by with a plain errand for one of this strength (no word to find, not for the taking again and again). */
+export function nearWork(g: Game, p: Player, count = 2): { n: NpcDef; x: number; y: number }[] {
+  const m = p.martial!, held = new Set(actives(m.quests).map((x) => x.id)), out = new Map<string, { n: NpcDef; x: number; y: number; d: number }>();
+  for (const q of C.quests.list()) {
+    if (q.askTopic || q.repeat || q.guide !== undefined || held.has(q.id) || m.exp < (q.minExp ?? 0) || out.has(q.giver) || !g.questOpen(p, q)) continue;
+    const s = [...g.npcs.values()].find((x) => x.id === q.giver && !x.dead), n = C.npcs.get(q.giver);
+    if (s && n) out.set(q.giver, { n, x: s.x, y: s.y, d: far(p, g, s.x, s.y) });
+  }
+  return [...out.values()].filter((x) => x.d <= 60).sort((a, b) => a.d - b.d).slice(0, count);
 }
 function newWork(g: Game, p: Player, ctx: AdviceCtx): Tip | undefined {
   const first = firstSteps(g, p, ctx);
@@ -289,6 +314,7 @@ function reading(g: Game, p: Player, a: AdviceRec, ctx: AdviceCtx): Advice {
     case "hurt": return join(hurtTips(g, p, ctx, true));
     case "learn": return join([enableTip(p), trainTip(g, p, ctx, true)]);
     case "gear": return join([gearTip(g, p, ctx, true)]);
+    case "master": return aboutMasters(g, p, tr(a.text ?? ""), ctx);
     case "quest": return join([...questTips(g, p, ctx), newWork(g, p, ctx)]);
     default: return { text: tr(a.text ?? ""), acts: (a.acts ?? []).map((x) => ({ ...x, label: tr(x.label) })) };
   }

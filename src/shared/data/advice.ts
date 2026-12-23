@@ -1,6 +1,6 @@
 // What players ask the 軍師 (rules in ../advice.ts): the words that show the question, and either a fixed answer or the reading of
 // one's own state (`about`). Words are matched anywhere in the line; the most and longest win. Nothing here tells a story's secret.
-export interface AdviceRec { id: string; words: string[]; about?: "now" | "strong" | "neili" | "hurt" | "learn" | "gear" | "quest"; text?: string; acts?: { label: string; line: string }[] }
+export interface AdviceRec { id: string; words: string[]; about?: "now" | "strong" | "neili" | "hurt" | "learn" | "gear" | "quest" | "master"; text?: string; acts?: { label: string; line: string }[] }
 
 export const ADVICE: AdviceRec[] = [
   { id: "now", about: "now", words: ["做什麼", "做甚麼", "做乜", "做咩", "做啲咩", "下一步", "跟住", "然後呢", "點算", "怎麼辦", "點好", "唔識玩", "不會玩", "怎麼玩", "怎樣玩", "點玩", "卡住", "無聊", "建議", "目標",
@@ -12,7 +12,7 @@ export const ADVICE: AdviceRec[] = [
   { id: "learn", about: "learn", words: ["學武", "學功夫", "武功", "學唔到", "學不到", "學不了", "練唔到", "練不上去", "升唔到", "上不去", "潛能", "練功", "learn", "teach", "potential", "martial art", "train"] },
   { id: "gear", about: "gear", words: ["裝備", "兵器", "武器", "護甲", "防具", "淬煉", "gear", "weapon", "armor", "armour", "equipment"] },
   { id: "quest", about: "quest", words: ["任務", "交差", "故事", "劇情", "差事", "quest", "errand", "mission", "story", "stories"] },
-  { id: "master", words: ["拜師", "師父", "師傅", "門派", "入門派", "sect", "apprentice", "master", "disciple"],
+  { id: "master", about: "master", words: ["拜師", "師父", "師傅", "門派", "入門派", "sect", "apprentice", "master", "disciple"],
     text: "拜師要先找到肯收徒的人：走到他面前，按他的名字，有「拜師」就能試。各人收徒的條件不同，有的看天賦，有的看經驗，有的看你的為人；被拒絕時，他說的話就是線索。拜師之後，可以學他全部的本事。一次只能有一位師父。" },
   { id: "money", words: ["賺錢", "搵錢", "沒錢", "冇錢", "無錢", "唔夠錢", "錢不夠", "缺錢", "窮", "銀兩", "銀子", "make money", "earn money", "no money", "need money", "get rich", "silver", "poor"],
     text: "來錢的路子有幾條：替鎮上的人辦事；打野獸，把皮賣給收貨的店；到衙門接捕頭的懸賞；替鏢局送鏢；在水邊釣魚。身上的錢死了會掉，記得存進錢莊。", acts: [{ label: "說明・營生", line: "help cricket" }, { label: "說明・買賣", line: "help money" }] },

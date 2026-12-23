@@ -33,7 +33,7 @@ import { bodyOf, type Wonder } from "../shared/rules/minds.js";
 import { candidates, promptFor } from "../shared/suggest.js";
 import { allOf, asWord, circlesOf } from "../shared/rules/ties.js";
 import { priceTo, standIn, deedText, examList, feeling, memoriesOf, teachList } from "../shared/rules/kin.js";
-import { ASKED, advise, isQuestion, type Advice, type AdviceCtx } from "../shared/advice.js";
+import { ASKED, advise, masters, nearWork, trainTip, isQuestion, type Advice, type AdviceCtx } from "../shared/advice.js";
 import { aiAvailability, aiReady, aiStart, aiPick, aiSpeak, aiStop, aiWarm, aiWatch, aiWhy } from "./ai.js";
 import { DIRS, describeRoom, ownSight, type DirId } from "../shared/rooms.js";
 import { CURRENT_GEN, key } from "../shared/world.js";
@@ -911,6 +911,10 @@ function nearestDig(item: string): typeof digSpot {
   }
   return undefined;
 }
+/** Until this much 經驗 the way is still shown. */
+const BEGINNER = 3000;
+/** Masters one has been led to: once is enough. */
+const metMaster = new Map<string, string>();
 function guideTarget(): { x: number; y: number; name: string; dig?: DirId } | undefined {
   const p = me();
   const m = p?.martial;
@@ -939,6 +943,12 @@ function guideTarget(): { x: number; y: number; name: string; dig?: DirId } | un
   }
   const next = nextGuide();
   if (next) return npcSpot(next.giver);
+  // then someone who would take one in, if there is one in the town (walked 2026-12-23: with 500 經驗 nobody said where a master is to be found)
+  const at = `${p.x},${p.y}`;
+  if (!m.master && m.exp < BEGINNER) {
+    const x = masters(game, p)[0], s = x && x.d <= 15 ? npcSpot(x.n.id) : undefined;
+    if (s && (!metMaster.has(x!.n.id) || metMaster.get(x!.n.id) === at)) { if (`${s.x},${s.y}` === at) metMaster.set(x!.n.id, at); return s; }
+  }
   // the newcomer's steps done, the main stories carry on (owner 2026-12-21: 「大劇情起點要與新手任務接上」): to the
   // storyteller while no book is followed, then to the next chapter of the first book that has one
   const followed = Object.keys(m.sagas ?? {}).filter((id) => C.sagas.has(id));
@@ -1094,6 +1104,19 @@ function guideView(): void {
   // then the main stories (話本), joined to the newcomer's road
   const followed = Object.keys(m.sagas ?? {}).filter((id) => C.sagas.has(id));
   const t = guideTarget();
+  if (m.exp < BEGINNER) {
+    // three ways on, each with a name and a place
+    const spot = (x: number, y: number) => tr("{0}，座標 {1}", tr(game.world.placeAt(x, y)?.text?.name ?? "野外"), coordText(x, y));
+    const own = masters(game, p).slice(0, 2), work = nearWork(game, p, 3), train = m.master ? trainTip(game, p, adviceCtx(), true)?.text : undefined, at = (id: string) => { const s = [...game.npcs.values()].find((n) => n.id === id)!; return spot(s.x, s.y); };
+    const id = followed.find((x) => sagaNext(x)), nx = id ? sagaNext(id) : undefined, room = nx && game.world.places.findRoom(nx.room), teller = C.npcs.list().find((n) => n.sagas && game.npcs.has(n.id));
+    out([tr("【指引】入門的幾步你走完了，往後隨你走："),
+      !m.master && own.length ? tr("・拜師：這幾位也許肯收你——{0}。拜了師，才學得到真正的武功；一次只能有一位師父，不急著決定。", own.map((x) => tr("{0}（{1}）", x.n.name, at(x.n.id))).join(tr("、"))) : "",
+      train ? tr("・練功：{0}", train) : "",
+      work.length ? tr("・差事：{0}有事找人幫忙。", work.map((x) => tr("{0}（{1}）", x.n.name, spot(x.x, x.y))).join(tr("、"))) : "",
+      room ? tr("・故事：《{0}》下一站在{1}，座標 {2}。", tr(C.sagas.get(id!)!.name), roomLabel(nx!.room), coordText(room.x, room.y)) : teller && !followed.length ? tr("・故事：找說書先生選一部話本追讀（{0}）。", at(teller.id)) : "",
+      tr("想問什麼，按「更多」裡的「軍師」。")].filter(Boolean).join("\n") + (d && hint ? tr("\n冥冥之中，你隱約覺得：{0}（不照做也沒關係）", tr(hint)) : ""), "box");
+    return;
+  }
   if (!followed.length) {
     out(tr("【指引】基本的生存本事你都會了。江湖上的大故事，水滸、三國、西遊、封神、三俠五義，都從青石鎮的說書先生說起：去清風茶館找他，選一部書開始追讀（話本），他會告訴你故事從哪裡開始，一回一回走下去就是。不想聽故事也沒關係，拜師學武、學手藝、接任務，隨你。")
       + (t ? tr("\n說書先生在{0}，按「帶路」自己走過去。", bearing(t.x, t.y)) : ""), "box");
@@ -2284,6 +2307,13 @@ function readSaga(id: string, ch: number): void {
   showSagaSheet(tr("《{0}》", tr(s.name)), body, buttons);
 }
 /** The books: those followed with their chapters read, the rest to begin at the storyteller. One book opened: `id`. */
+/** How far off a book begins, to choose by. */
+function firstAt(s: { chapters: { room: string }[] }): string {
+  const r = s.chapters.map((c) => game.world.places.findRoom(c.room)).find((x) => !!x);
+  if (!r) return "";
+  const a = game.world.places.outside(me().x, me().y), b = game.world.places.outside(r.x, r.y);
+  return tr("・頭一站離這裡約 {0} 步", Math.abs(a.x - b.x) + Math.abs(a.y - b.y));
+}
 function openSagas(id?: string): void {
   const m = me().martial;
   const sagas = m?.sagas ?? {};
@@ -2323,7 +2353,7 @@ function openSagas(id?: string): void {
     const b = document.createElement("button");
     b.className = "note-row";
     b.append(sagaEl("span", "note-head", tr("《{0}》", tr(s.name))),
-      sagaEl("span", "note-status", read === undefined ? tr("未開始") : done >= total ? tr("讀完") : tr("{0}/{1} 回", done, total)));
+      sagaEl("span", "note-status", read === undefined ? tr("未開始") + firstAt(s) : done >= total ? tr("讀完") : tr("{0}/{1} 回", done, total)));
     b.onclick = () => openSagas(s.id);
     body.push(b);
   }
@@ -2492,7 +2522,7 @@ function mainChips(): Chip[] {
   const eat = !m.fight ? quickEat(p, m) : undefined;
   if (eat) now.push(eat);
   // a beginner always has the way shown, also with an errand in hand that is not walked to
-  if (!m.fight && (actives(m.quests).length ? !lead && m.exp < 3000 : !!nextGuide() || m.exp < 3000)) now.push(cmd(tr("指引"), "guide"));
+  if (!m.fight && (actives(m.quests).length ? !lead && m.exp < BEGINNER : !!nextGuide() || m.exp < BEGINNER)) now.push(cmd(tr("指引"), "guide"));
   // the one you fight, after the 絕招
   if (m.fight) { const foe = game.npcsAt(p.x, p.y).find((n) => n.s.id === m.fight?.target); if (foe) now.push({ label: tr("{0}…", foe.def.name), cls: "person", onTap: () => npcChips(foe.def) }); }
   return now;
@@ -2548,7 +2578,7 @@ function footChips(p: Player): Chip[] {
 /** May a recent command be offered again here: not what only shows something, nor what needs someone who is not here. */
 function canAgain(line: string): boolean {
   const verb = line.split(" ")[0];
-  if (/^(perform|use|exert|halt|score|skills|hp|help|guide|recall|retreat|siege|report|team|follow|guard|estimate|choose|block|evade|rush|giveup|quest|saga|post|read|inventory|recipes|gain|who|rank|gift)$/.test(verb)) return false;
+  if (/^(perform|use|exert|halt|score|skills|hp|help|guide|recall|retreat|siege|report|team|follow|guard|estimate|choose|block|evade|rush|giveup|quest|apprentice|saga|post|read|inventory|recipes|gain|who|rank|gift)$/.test(verb)) return false;
   const p = me();
   const here = game.npcsAt(p.x, p.y);
   if (/^(ask|learn|fight|kill|apprentice|hire|gamble|cricket|recruit|ferry|give)$/.test(verb)) return here.some((n) => line.includes(n.def.name));

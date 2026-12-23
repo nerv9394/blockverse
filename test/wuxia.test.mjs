@@ -834,7 +834,7 @@ test("some errands wait for experience; parser for quest words", () => {
   const p = hero(g);
   p.x = -2; p.y = -3;
   assert.ok(g.apply({ type: "quest", player: "p", target: "展昭" }).message.includes("火候"));
-  p.martial.exp = 200;
+  p.martial.exp = 800;
   assert.equal(g.apply({ type: "quest", player: "p", target: "展昭" }).ok, true);
   const at = { x: 0, y: 0 };
   assert.equal(parse("任務", "p", at).kind, "quest");

@@ -573,3 +573,7 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   About eight minutes of taps to 500 經驗. Before, it ended at three minutes and 110 經驗 with nothing red to press and the potential unspent.
 - Beyond the road the 指引 button stays until 3,000 經驗, and gives the 座標 of a place one was sent to. Out of 精, food that restores it is offered red.
 - A greeting is said again only after 90 ticks (`Game.after`).
+- After the road, up to 3,000 經驗 (walked 2026-12-23): red leads once to the nearest one who would take him in (`masters` in advice.ts: never one who would refuse), then to 說書先生. 指引 lists 拜師 /
+  練功 / 差事 (`nearWork`) / 故事 with names and 座標; the 軍師 names masters too; the book list says how far off each book begins.
+- 狸力 (450, w gate) and 犰狳 (700, e gate) with 王教頭's 翻地的狸力 and 裝睡的犰狳 fill the gap between 狌狌 (200) and 長右 (1000). 南門山賊 is offered from 800 經驗: at 200 it was lost 30 times of 30; at
+  1,000 with a sword and arts at 20 it is won about 8 times of 10.

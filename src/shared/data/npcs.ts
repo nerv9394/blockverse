@@ -7260,4 +7260,27 @@ export const NPCS_MORE: NpcDef[] = [
     chat: ["婆婆把一碗茶放在沒有人坐的那一邊，過了一會兒，又端回來自己喝了。"],
     ask: { "~當家的|長凳": "「他回來了，你知道的。」婆婆笑著笑著，把抹布擰了又擰，「可是他一天比一天年輕。上個月像四十，這個月像二十五。昨天有個客人問我：老太太，這位是您孫子？」", "茶|喝茶": "「一文錢一碗，淡的。濃的，要等人來了才泡。」" },
   },
+  // ---------- between the 狌狌 (200) and the 長右 (1000): 《山海經》 beasts for one's first weeks (2026-12-23) ----------
+  {
+    id: "lili-shou", name: "狸力", ids: ["lili beast"], gender: "male", tags: ["野獸"], beast: true,
+    desc: "一隻像小豬的異獸，腳上長著雞一樣的距，叫起來像狗吠。牠到哪裡，哪裡的地就被翻一遍。",
+    home: { gate: "w", dist: 5 }, wander: { chance: 0.15, radius: 3 },
+    chat: ["狸力汪汪叫了兩聲，又低頭去拱土。", "狸力用後腳的距在地上刨出一個坑，自己跳了進去。"],
+    ask: {},
+    skills: { unarmed: 14, dodge: 9 }, exp: 450, qi: 110, attrs: { str: 14, dex: 12, con: 14 },
+    moves: [{ text: "$N一聲狗吠，低頭向$n的$l拱過去。" }, { text: "$N轉過身，後腳的距向$n的$l一蹬！", dmg: 10 }],
+    defend: ["$n往自己刨的坑裡一縮，避開了。", "$n貼著地一滾，讓了過去。"],
+    reward: { exp: 40 }, respawn: 50,
+  },
+  {
+    id: "qiuyu", name: "犰狳", ids: ["qiuyu"], gender: "male", tags: ["野獸"], beast: true,
+    desc: "一隻像兔子的異獸，鳥嘴，鷂鷹眼，蛇尾巴。《東山經》說牠「見人則眠」，一見有人就倒地裝睡。農家說，牠一來，蝗蟲就跟著來。",
+    home: { gate: "e", dist: 4 }, wander: { chance: 0.12, radius: 3 },
+    chat: ["犰狳看見你，咚一聲倒在地上，閉起眼睛。過了一會兒，又睜開一隻，看你走了沒有。", "犰狳的蛇尾巴在草裡動了一動，裝作不是自己的。"],
+    ask: {},
+    skills: { unarmed: 15, dodge: 13 }, exp: 700, qi: 130, attrs: { str: 13, dex: 15, con: 13 },
+    moves: [{ text: "$N忽然從地上彈起來，鳥嘴啄向$n的$l！", dmg: 10 }, { text: "$N的蛇尾巴貼地一掃，纏向$n的$l。" }],
+    defend: ["$n往地上一倒，你這一招從牠頭上過去了。", "$n縮成一團，骨碌碌滾到一邊。"],
+    reward: { exp: 55 }, respawn: 60,
+  },
 ];

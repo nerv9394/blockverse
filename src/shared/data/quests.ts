@@ -65,6 +65,20 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 80, pot: 80, money: 100 },
   },
   {
+    id: "wang-lili", name: "翻地的狸力", giver: "wangjiaotou", needs: "wang-xingxing",
+    intro: "「西門外的菜地，一夜之間被翻了個遍。不是賊，是隻狸力，像豬，叫起來卻像狗。去把牠收拾了，輕功先練到十級再去，牠後腳會踢人。」",
+    done: "「好！菜農說要送我兩擔白菜，我說，該謝的是你。」",
+    goal: { kill: { npc: "lili-shou", count: 1 } },
+    reward: { exp: 100, pot: 100, money: 150 },
+  },
+  {
+    id: "wang-qiuyu", name: "裝睡的犰狳", giver: "wangjiaotou", needs: "wang-lili",
+    intro: "「東門外來了隻犰狳，見了人就倒地裝睡。農家怕牠引來蝗蟲。記住：牠躺下的時候，才是要動手的時候。」",
+    done: "王教頭點點頭：「會裝睡的都打贏了，會吆喝的山賊，也就差不多了。先找張鐵匠弄把劍，把基本劍法練起來，再去問問展昭，他那裡正缺人手。」",
+    goal: { kill: { npc: "qiuyu", count: 1 } },
+    reward: { exp: 140, pot: 140, money: 200 },
+  },
+  {
     id: "xiaoer-wood", name: "收柴", giver: "xiaoer", repeat: true,
     intro: "「客官，廚房的柴用光了！你能不能幫我找五塊木頭回來？城外的樹就挖得到。」",
     done: "「多謝客官！這些是柴錢，你收好。」",
@@ -86,7 +100,7 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 20, item: { id: "tiejian", count: 1 } },
   },
   {
-    id: "zhan-bandit", name: "南門山賊", giver: "zhanzhao", minExp: 200,
+    id: "zhan-bandit", name: "南門山賊", giver: "zhanzhao", minExp: 800,
     intro: "「南門外有個山賊攔路打劫，展某正要前去，不過你想歷練一番，就交給你吧。記住，量力而為。」",
     done: "展昭點點頭：「好身手！行俠仗義，就是這樣開始的。」",
     goal: { kill: { npc: "shanzei", count: 1 } },

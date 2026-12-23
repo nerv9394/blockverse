@@ -818,6 +818,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}×{1}，開價多少？（店裡賣 {2}）	{0}×{1}: how much? (the shops ask {2})
 {0}　{1}/{2}	{0}  {1}/{2}
 {0}・{1}	{0} · {1}
+{0}・還會再試 {1} 次	{0} · {1} more tries
 {0}一個筋斗翻上雲頭，眨眼就不見了。	{0} turns a somersault up onto a cloud and is gone in the blink of an eye.
 {0}一聲令下，{1}名兵丁吶喊著殺向{2}！	At {0}'s command, {1} soldiers charge {2} with a roar!
 {0}一轉身，就不見了。	{0} turns and is gone.
@@ -936,6 +937,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}沒有船。	{0} has no boat.
 {0}淬煉不了。	{0} cannot be tempered.
 {0}深深吸了一口氣，臉色好了些。	{0} draws a deep breath and looks better.
+{0}照樣在。點一下畫面就連回去。	{0} is still there. Tap the screen to reconnect.
 {0}現在不在，估量不了。	{0} is not about just now, so there is no telling. 
 {0}現在很提防你，過一陣子再說。	{0} is wary of you now; try again later.
 {0}當然沒有東西要你做。	{0} has nothing for you to do, naturally.

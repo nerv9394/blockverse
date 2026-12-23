@@ -2804,7 +2804,7 @@ function wizardInput(line: string): void {
   if (w.step === "name") {
     const err = checkName(line);
     if (err) { wizErr(err); return; }
-    for (const p of game.players.values()) if (p.character?.name === line.trim()) { wizErr(tr("這個名字已經有人用了。")); return; }
+    if (!game.public) for (const p of game.players.values()) if (p.character?.name === line.trim()) { wizErr(tr("這個名字已經有人用了。")); return; }
     w.name = line.trim();
     out(`> ${w.name}`, "echo");
     askRace();
@@ -2935,6 +2935,8 @@ function translatePage(): void {
 const LOCALE_MODULES: Record<string, () => Promise<Record<string, string> | undefined>> = {
   en: () => import("../shared/data/locale_en.js").then((m) => m.LOCALE_EN.dict),
 };
+/** What a room is called: the public world has a name, not a number. */
+const roomName = (code: string): string => (code === "public" ? tr("公開世界") : tr("房 {0}", code));
 async function loadLocale(id: string): Promise<void> {
   const def = C.locales.get(id), get = LOCALE_MODULES[id];
   if (!def || !get || (def.dict && Object.keys(def.dict).length)) return;
@@ -3538,7 +3540,7 @@ function bringCharacter(): void {
 
 function who(): void {
   const names = [...game.players.values()].filter((p) => p.character).map((p) => p.character!.name + (p.id === ME ? tr("（你）") : p.gone ? tr("（離線）") : p.away ? tr("（斷線）") : ""));
-  const where = mode === "local" ? tr("單機") : mode === "host" ? tr("你開的房間 {0}", roomCode) : tr("房 {0}", roomCode);
+  const where = mode === "local" ? tr("單機") : mode === "host" ? tr("你開的房間 {0}", roomCode) : roomName(roomCode);
   out(tr("{0}：{1}", where, names.join("、") || tr("沒有人")), "box");
 }
 
@@ -3563,7 +3565,7 @@ const REJOIN_TRIES = 20;
 /** The curtain while a lost link is made again: which room, how many more tries, and a way to stop waiting. */
 function reconnectCurtain(code: string, why?: string): void {
   curtainUp(tr("連線中斷，正在重新連線……"), {
-    sub: (why ? why + "\n" : "") + tr("房 {0}・還會再試 {1} 次", code, Math.max(0, rejoin?.left ?? 0)), sticky: true,
+    sub: (why ? why + "\n" : "") + tr("{0}・還會再試 {1} 次", roomName(code), Math.max(0, rejoin?.left ?? 0)), sticky: true,
     button: { label: tr("不等了，回自己的世界"), run: () => { rejoin = null; stopNetwork(); curtainDown(); updateLabel(); updateStatus(); out(tr("不再重連。要回房間，可以在 ☰ 的「多人房間」再進去。"), "sys"); } },
   });
 }
@@ -3828,7 +3830,7 @@ window.setInterval(() => {
   backHome(tr("你閒置了一陣子，暫時離開線上房 {0}（世界照樣在）。按任何按鈕或打任何指令就會連回去。", roomCode));
   const back = idleOut;
   curtainUp(tr("你閒置了一陣子，暫時離線"), {
-    sub: tr("房 {0} 的世界照樣在。點一下畫面就連回去。", back.code),
+    sub: tr("{0}照樣在。點一下畫面就連回去。", roomName(back.code)),
     tap: () => { if (idleOut !== back) { curtainDown(); return; } idleOut = null; out(tr("重新連回線上房 {0}……", back.code), "sys"); joinOnline(back.code, back.pass, null); },
     button: { label: tr("留在自己的世界"), run: () => { idleOut = null; curtainDown(); } },
   });

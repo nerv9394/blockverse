@@ -19,6 +19,7 @@ for (const q of list) {
   if (q.family) { m.master = C.npcs.list().find((n) => n.master?.family === q.family)?.id; if (!m.master) { bad.push(`${q.id} ${q.name}: nobody teaches ${q.family}`); continue; } }
   m.quests = { list: [], done: {} };
   for (let n = q.needs; n; n = C.quests.get(n)?.needs) m.quests.done[n] = 1;
+  for (const o of C.quests.list()) if (o.guide !== undefined && o.id !== q.id) m.quests.done[o.id] = 1; // the newcomer's steps come first otherwise
   const at = (id) => { const n = [...g.npcs.values()].find((x) => x.id === id); if (!n) return false; delete n.dead; p.x = n.x; p.y = n.y; return n; };
   const held = () => m.quests.list.some((x) => x.id === q.id);
   const who = C.npcs.get(q.giver);
@@ -47,7 +48,7 @@ for (const q of list) {
     for (let i = 0; i < (S.waits ?? 0) + 3 && !m.quests.list.find((x) => x.id === q.id)?.progress; i++) g.apply({ type: "tick", player: "p" }, 0);
     if (!m.quests.list.find((x) => x.id === q.id)?.progress) { fail("did not come true"); continue; }
   }
-  at(q.giver); r = act({ type: "report", target: who.name });
+  at(q.reportTo ?? q.giver); r = act({ type: "report", target: C.npcs.get(q.reportTo ?? q.giver).name });
   if (m.quests.done[q.id]) ok++; else fail(`report: ${r.message?.slice(0, 60)}`);
 }
 console.log(`${ok}/${list.length} played through`); for (const b of bad) console.log("  !!", b);

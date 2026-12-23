@@ -260,6 +260,7 @@ export function checkContent(): string[] {
   bad.push(...checkPlaces((id) => C.tiles.has(id)));
   for (const q of C.quests.list()) {
     need(C.npcs.has(q.giver), `quest ${q.id}: giver ${q.giver}`);
+    if (q.reportTo) need(C.npcs.has(q.reportTo), `quest ${q.id}: reportTo ${q.reportTo}`);
     if (q.needs) need(C.quests.has(q.needs), `quest ${q.id}: needs ${q.needs}`);
     const g = q.goal;
     if ("kill" in g) need(C.npcs.has(g.kill.npc), `quest ${q.id}: kill ${g.kill.npc}`);

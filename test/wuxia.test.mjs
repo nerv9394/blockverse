@@ -610,11 +610,11 @@ test("引導劇情 and 天命: a newcomer is led step by step; a 天命 is drawn
   p.x = inn.x; p.y = inn.y;
   assert.ok(g.apply({ type: "quest", player: "p", target: "店小二" }).message.includes("初到青石鎮"));
   p.x = wuguan.x; p.y = wuguan.y; g.visited(p);
-  p.x = inn.x; p.y = inn.y;
-  assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
+  // reported on the spot, to the one he was sent to (2026-12-23): not back to the inn first
+  assert.equal(C.quests.get("guide-arrive").reportTo, "wangjiaotou");
+  assert.match(g.apply({ type: "report", player: "p" }).message, /王教頭/);
   assert.equal(p.inventory.mantou, 2);
   // step 2: a skill goal
-  p.x = wuguan.x; p.y = wuguan.y;
   assert.ok(g.apply({ type: "quest", player: "p", target: "王教頭" }).message.includes("打好根基"));
   assert.equal(g.apply({ type: "report", player: "p" }).ok, false, "not yet level 3");
   m.skills.unarmed = { lv: 3, pts: 0 };
@@ -776,7 +776,7 @@ test("王教頭's errand: three wild dogs, then report for the reward; the next 
   const g = new Game("jianghu");
   const p = hero(g);
   const m = p.martial;
-  m.quests = { done: { "guide-arrive": 1, "guide-basics": 1, "guide-wood": 1, "guide-temple": 1 } }; // the newcomer's steps are done
+  m.quests = { done: { "guide-arrive": 1, "guide-basics": 1, "guide-wood": 1, "guide-temple": 1, "guide-dodge": 1 } }; // the newcomer's steps are done
   p.x = -5; p.y = 2; // 武館
   const r = g.apply({ type: "ask", player: "p", target: "王教頭", topic: "任務" });
   assert.equal(r.ok, true);
@@ -3849,9 +3849,9 @@ test("one of the old books' peoples is noticed: another greeting the first time,
   const g = new Game("guide"), p = hero(g);
   const smithy = g.world.places.findRoom("smithy"), smith = C.npcs.get("zhangtiejiang");
   const [dx, dy, dir] = [[1, 0, "e"], [-1, 0, "w"], [0, 1, "s"], [0, -1, "n"]].find(([x, y]) => g.world.placeAt(smithy.x - x, smithy.y - y));
-  const walkIn = () => { p.x = smithy.x - dx; p.y = smithy.y - dy; g.time += 5; const r = g.apply({ type: "move", player: "p", dir }); assert.equal(r.ok, true, r.message); return r.events.map((e) => e.text).join("\n"); };
+  const walkIn = () => { p.x = smithy.x - dx; p.y = smithy.y - dy; g.time += 100; const r = g.apply({ type: "move", player: "p", dir }); assert.equal(r.ok, true, r.message); return (r.events ?? []).map((e) => e.text).join("\n"); };
   p.character.race = "jiuli";
-  const first = walkIn(), second = walkIn();
+  const first = walkIn(), second = walkIn(); // (the usual one is said again after a while)
   assert.ok(first.includes("祖師爺家的人") && !first.includes(smith.greet));
   assert.ok(second.includes(smith.greet) && !second.includes("祖師爺家的人"));
   assert.match(g.apply({ type: "ask", player: "p", target: "張鐵匠", topic: "九黎族" }).message, /祖師爺家的人/);
@@ -3871,4 +3871,23 @@ test("each people sees something of its own in five places, one of them in the t
     for (const s of mine) { const c = at(s.id); assert.equal(ownSight(g.world, c.x, c.y, r.id), s.by[r.id]); assert.equal(ownSight(g.world, c.x, c.y, "human"), undefined); }
   }
   assert.equal(ownSight(g.world, 5000, 5000, "hill"), undefined);
+});
+
+test("the newcomer's road: each step opens the next, all of them in 青石鎮 or just outside", () => {
+  const g = new Game("guide"), p = hero(g), m = p.martial;
+  const road = C.quests.filter((q) => q.guide !== undefined).sort((a, b) => a.guide - b.guide);
+  assert.deepEqual(road.map((q) => q.guide), road.map((_, i) => i + 1));
+  m.quests = { done: {} };
+  for (const q of road) {
+    assert.ok(g.questOpen(p, q), q.id); assert.ok(!q.minExp, q.id);
+    const s = g.npcs.get(q.giver), c = g.npcs.get(q.reportTo ?? q.giver);
+    for (const x of [s, c]) assert.ok(Math.abs(x.x) + Math.abs(x.y) < 12, q.id);
+    if ("skill" in q.goal) assert.ok(C.npcs.get(q.giver).skills[q.goal.skill.id] >= q.goal.skill.level, q.id);
+    m.quests.done[q.id] = 1;
+  }
+});
+test("a greeting is said once in a while, not at every step in", () => {
+  const g = new Game("guide"), p = hero(g), at = g.world.places.findRoom("square"), line = C.npcs.get("quanweng").greet;
+  const walkIn = () => { p.x = at.x; p.y = at.y + 1; return g.apply({ type: "move", player: "p", dir: "n" }).events?.map((e) => e.text).join("\n") ?? ""; };
+  assert.ok(walkIn().includes(line)); assert.ok(!walkIn().includes(line)); g.time += 100; assert.ok(walkIn().includes(line));
 });

@@ -284,7 +284,7 @@ export const NPCS: NpcDef[] = [
     home: { gate: "n", dist: 5 }, wander: { chance: 0.15, radius: 3 },
     chat: ["狌狌站了起來，學人的樣子走了兩步。", "狌狌搔搔白色的耳朵，好奇地望著你。"],
     ask: {},
-    skills: { unarmed: 12, dodge: 18 }, exp: 200, qi: 110, attrs: { str: 12, dex: 18, con: 12 },
+    skills: { unarmed: 12, dodge: 8 }, exp: 200, qi: 80, attrs: { str: 12, dex: 18, con: 12 },
     moves: [{ text: "$N一下跳到$n身邊，伸手抓向$n的$l。" }, { text: "$N四腳一伏，猛然撞向$n的$l。", dmg: 10 }],
     defend: ["$n吱吱一叫，跳上了半空，避開了。", "$n伏低身子，靈活地閃了開去。"],
     drops: [{ item: "xingmao", chance: 0.5 }, { item: "zhuyu", chance: 0.3 }, { item: "migu", chance: 0.1 }],

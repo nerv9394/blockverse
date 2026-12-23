@@ -9,7 +9,7 @@ import type { Game, Player } from "./game.js";
 import { t as tr } from "./i18n.js";
 import { canRaise, effLevel, formatMoney, neiliCap, RANKS, rankOf, skillLevel, type Martial } from "./martial.js";
 import type { NpcDef } from "./npcs.js";
-import { actives } from "./quests.js";
+import { actives, closerOf } from "./quests.js";
 import { estimate, gapOf } from "./rules/party.js";
 import { rumours } from "./rules/rumour.js";
 import { slotOf } from "./rules/gear.js";
@@ -181,7 +181,7 @@ function gearTip(g: Game, p: Player, ctx: AdviceCtx, always = false): Tip | unde
 function questTips(g: Game, p: Player, ctx: AdviceCtx): Tip[] {
   const m = p.martial!, out: Tip[] = [], held = actives(m.quests).filter((x) => C.quests.has(x.id));
   for (const x of held.filter((y) => g.questReady(p, y))) {
-    const q = C.quests.get(x.id)!, giver = C.npcs.get(q.giver), w = giver && whereIs(g, p, giver, ctx);
+    const q = C.quests.get(x.id)!, giver = C.npcs.get(closerOf(q)), w = giver && whereIs(g, p, giver, ctx);
     out.push({ text: tr("「{0}」已經辦成了，回去找{1}交差。", q.name, giver?.name ?? "") + (w?.text ?? ""), acts: walk(w?.go) });
   }
   for (const x of held.filter((y) => !g.questReady(p, y))) { const q = C.quests.get(x.id)!; out.push({ text: tr("你手上有「{0}」：{1}", q.name, g.goalOf(q, x.progress, m)), acts: [] }); }

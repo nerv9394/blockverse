@@ -12,7 +12,7 @@ import { MEDITATE_MIN, baseMax, canRaise, earnExp, earnQuiet, effLevel, aloof, f
 import { WEATHER_TICKS, clockAt, shichenNews, weatherAt } from "./time.js";
 import { npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./npcs.js";
 
-import { QUEST_MAX, actives, addActive, dropActive, goalText, type ActiveQuest, type QuestDef, type SecretAlt } from "./quests.js";
+import { QUEST_MAX, actives, addActive, dropActive, closerOf, goalText, type ActiveQuest, type QuestDef, type SecretAlt } from "./quests.js";
 import { feeling, priceTo, spurned, REMEMBER_WORDS, atEase, catchBreath, comeBack, greetAgain, grownUp, kinRules, lastStand, moveWorth, practiseAll, remember, remembers, standBeat, standIn, takePlace, type Life, type Memory, type Stand } from "./rules/kin.js";
 import { answerAbout, letFall } from "./rules/ties.js";
 import { inTalk, turnsOf, bodyOf, gist, mindRules, wonder, noteTurn, type Aside, type Learned, type Turn, type Wonder } from "./rules/minds.js";
@@ -843,7 +843,7 @@ export class Game {
           if (lv >= teacherLv) { why = tr("你的{0}已經學得和{1}一樣好，他沒辦法再教你了。", sk.name, n.def.name); break; }
           if (!canRaise(lv, mm.exp)) { why = tr("你的實戰經驗不夠，再學也學不進去。（跟人比試、打野獸或做任務可以累積經驗）"); break; }
           if (mm.pot < 1) { why = tr("你的潛能已經用完，要先去歷練一番才行。"); break; }
-          if (mm.jing.cur < cost) { why = tr("你精神不夠，學不下去，先休息一下吧。"); break; }
+          if (mm.jing.cur < cost) { why = tr("你精神不夠，學不下去了。歇一會兒，或者吃隻燒雞，精神回得快。"); break; }
           mm.pot -= 1;
           mm.jing.cur -= cost;
           const r = improve(mm, a.skill, mealGain(mm, lessonGain(p.character!.attrs), p.character, a.skill));
@@ -1091,9 +1091,9 @@ export class Game {
         const all = actives(log).filter((x) => C.quests.has(x.id));
         if (!log || !all.length) { if (log) { delete log.active; delete log.list; } return { ok: false, message: tr("你手上沒有任務。") }; }
         const here = this.npcsAt(p.x, p.y);
-        const giverOf = (x: ActiveQuest) => { const q = C.quests.get(x.id)!; return here.find((n) => n.def.id === q.giver && (!a.target || npcMatches(n.def, a.target) || n.def.name.includes(a.target))); };
+        const giverOf = (x: ActiveQuest) => { const q = C.quests.get(x.id)!; return here.find((n) => n.def.id === closerOf(q) && (!a.target || npcMatches(n.def, a.target) || n.def.name.includes(a.target))); };
         const mine = all.filter((x) => giverOf(x));
-        if (!mine.length) return { ok: false, message: tr("要找{0}交差。", [...new Set(all.map((x) => C.npcs.get(C.quests.get(x.id)!.giver)?.name ?? tr("交任務的人")))].join(tr("或"))) };
+        if (!mine.length) return { ok: false, message: tr("要找{0}交差。", [...new Set(all.map((x) => C.npcs.get(closerOf(C.quests.get(x.id)!))?.name ?? tr("交任務的人")))].join(tr("或"))) };
         const act = mine.find((x) => this.questReady(p, x)) ?? mine[0];
         const q = asEnded(C.quests.get(act.id)!, act);
         const giver = giverOf(act)!;
@@ -1293,10 +1293,11 @@ export class Game {
         for (const n of this.npcsAt(p.x, p.y)) {
           // one of the old books' peoples is noticed the first time, and again after a good while
           const seen = this.firstSight(p, n.def), k = `race:${p.id}`;
-          if (seen && (n.s.cool?.[k] ?? 0) <= this.time) { (n.s.cool ??= {})[k] = this.time + 1800; this.emit({ to: p.id, text: say(n.def, seen) }); }
+          if (seen && this.after(n.s, k, 1800)) { this.emit({ to: p.id, text: say(n.def, seen) }); }
           else {
             const known = Object.entries(n.def.after ?? {}).filter(([q]) => p.martial?.quests?.done[q]).at(-1)?.[1] ?? n.def.greet;
-            if (known) this.emit({ to: p.id, text: say(n.def, known) });
+            // the same words again only after a while (newcomer's walk 2026-12-23: 王教頭 said his line four times in a minute)
+            if (known && this.after(n.s, `hi:${p.id}${known === n.def.greet ? "" : "+"}`, 90)) this.emit({ to: p.id, text: say(n.def, known) });
           }
         }
         greetAgain(this, p, this.react("enter", p));
@@ -1501,6 +1502,14 @@ export class Game {
       (id) => ({ name: skillName(id), level: m?.skills[id]?.lv ?? 0 }));
   }
 
+  /** True once in `ticks` for this key; old marks are swept out, so a busy world does not gather them. */
+  private after(s: NpcState, key: string, ticks: number): boolean {
+    const cool = (s.cool ??= {});
+    if ((cool[key] ?? 0) > this.time) return false;
+    if (Object.keys(cool).length > 60) for (const k of Object.keys(cool)) if (cool[k] <= this.time) delete cool[k];
+    cool[key] = this.time + ticks;
+    return true;
+  }
   /** What he has to say on seeing one of p's people (data/firstsight.ts). */
   firstSight(p: Player, def: NpcDef): string | undefined { return def.greets?.[p.character?.race ?? ""]; }
   private asksOfRace(p: Player, topic: string): boolean {

@@ -93,6 +93,8 @@ export interface QuestDef extends Rec {
   /** 對立: quests on the other side. Doing this one fails any of them in hand and closes them for good (and the
    *  other way round). */
   against?: string[];
+  /** Reported to someone else than the giver (NPC id): no walking back only to be sent on. */
+  reportTo?: string;
   /** Offered only to those born to one of these peoples (C.races ids): 身世. */
   race?: string[];
   /** Offered only to characters born with one of these 天命. */
@@ -140,6 +142,8 @@ export function dropActive(log: QuestLog, id: string): void {
 }
 
 /** How far a quest is, in words. */
+/** Who takes the report. */
+export const closerOf = (q: QuestDef): string => q.reportTo ?? q.giver;
 export function goalText(q: QuestDef, progress: number, itemName: (id: string) => string, npcName: (id: string) => string, skillOf?: (id: string) => { name: string; level: number }): string {
   const g = q.goal;
   if ("skill" in g) { const s = skillOf?.(g.skill.id); return tr("把{0}練到 {1} 級（現在 {2} 級）", s?.name ?? g.skill.id, g.skill.level, s?.level ?? 0); }

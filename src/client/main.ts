@@ -11,7 +11,7 @@ import { SENTENCE, helpTopic, parse, parseNumber, teachWord, verbOf, type Guess 
 import { HELP_TOPICS } from "../shared/data/help.js";
 import { C } from "../shared/content.js";
 import { type SaveData, Game, NOTE_KINDS, canStep, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
-import { QUEST_MAX, actives } from "../shared/quests.js";
+import { QUEST_MAX, actives, closerOf, type QuestDef } from "../shared/quests.js";
 import type { SagaChapter, SagaDef } from "../shared/data/sagas.js";
 import { degreeNames, virtueName, formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
 import { TICK_MS, clockAt, formatClock, skyLine, weatherAt, weatherLine } from "../shared/time.js";
@@ -935,7 +935,7 @@ function guideTarget(): { x: number; y: number; name: string; dig?: DirId } | un
     if ("kill" in g && a.progress < g.kill.count) return npcSpot(g.kill.npc);
     if ("bring" in g && amountOf(p.inventory, g.bring.item) < g.bring.count) { const at = nearestDig(g.bring.item); if (at) return at; }
     if ("visit" in g && !a.progress) { const r = game.world.places.findRoom(g.visit.room); if (r) return { ...r, name: g.visit.name }; }
-    return npcSpot(q.giver);
+    return npcSpot(closerOf(q));
   }
   const next = nextGuide();
   if (next) return npcSpot(next.giver);
@@ -1048,7 +1048,7 @@ function questOne(id: string): void {
   const x = actives(p.martial?.quests).find((a) => a.id === id);
   const q = C.quests.get(id);
   if (!x || !q) { questChips(); return; }
-  const giver = C.npcs.get(q.giver);
+  const giver = C.npcs.get(closerOf(q));
   // a place it names openly has its 座標 too (a 迷題 keeps its secret)
   const to = x.progress ? undefined : "visit" in q.goal ? game.world.places.findRoom(q.goal.visit.room)
     : "tale" in q.goal && q.goal.tale.stages[x.stage ?? 0]?.room ? game.world.places.findRoom(q.goal.tale.stages[x.stage ?? 0].room!) : undefined;
@@ -1059,6 +1059,13 @@ function questOne(id: string): void {
   ]);
 }
 
+/** The word to ask an errand's giver for. */
+const topicOf = (q: QuestDef): string => (Object.keys(C.npcs.get(q.giver)?.ask ?? {}).map((k) => k.replace(/^~/, "")).find((k) => k.split("|").some((w) => q.askTopic?.split("|").includes(w))) ?? q.askTopic ?? "").split("|")[0];
+/** Where a place one is sent to lies, by its 座標: later errands are not walked to (owner 2026-12-22: 「給坐標比帶路好」). */
+function placeOf(q: QuestDef): string {
+  const at = "visit" in q.goal ? game.world.places.findRoom(q.goal.visit.room) : null;
+  return at && "visit" in q.goal ? tr("\n{0}在座標 {1}（{2}）。", q.goal.visit.name, coordText(at.x, at.y), bearing(at.x, at.y)) : "";
+}
 function guideView(): void {
   const p = me();
   const m = p.martial!;
@@ -1069,17 +1076,17 @@ function guideView(): void {
     return n ? game.world.placeAt(n.x, n.y)?.text?.name ?? tr("附近") : tr("某處");
   };
   if (active) {
-    const giver = C.npcs.get(active.giver);
+    const giver = C.npcs.get(closerOf(active));
     const t = guideTarget();
-    out(tr("【指引】你手上的任務是「{0}」：{1}\n做完就回{2}找{3}交差（按{3}→「交差」）。", active.name, game.goalOf(active, act!.progress, m), where(active.giver), giver?.name ?? "")
-      + (t ? tr("\n現在要去：{0}（{1}），按「帶路」自己走過去。", t.name, bearing(t.x, t.y)) : ""), "box");
+    out(tr("【指引】你手上的任務是「{0}」：{1}\n做完就回{2}找{3}交差（按{3}→「交差」）。", active.name, game.goalOf(active, act!.progress, m), where(closerOf(active)), giver?.name ?? "")
+      + (t ? tr("\n現在要去：{0}（{1}），按「帶路」自己走過去。", t.name, bearing(t.x, t.y)) : placeOf(active)), "box");
     return;
   }
   const next = nextGuide();
   if (next) {
     const giver = C.npcs.get(next.giver);
     const t = guideTarget();
-    out(tr("【指引】下一步：「{0}」\n去{1}找{2}（{3}），按「帶路」自己走過去，到了按{2}→「接任務」。", next.name, where(next.giver), giver?.name ?? "", t ? bearing(t.x, t.y) : tr("某處")), "box");
+    out(tr("【指引】下一步：「{0}」\n去{1}找{2}（{3}），按「帶路」自己走過去，到了按{2}→「{4}」。", next.name, where(next.giver), giver?.name ?? "", t ? bearing(t.x, t.y) : tr("某處"), next.askTopic ? tr("問{0}", topicOf(next)) : tr("接任務")), "box");
     return;
   }
   const d = p.character?.destiny ? C.destinies.get(p.character.destiny) : undefined;
@@ -2413,7 +2420,9 @@ function quickEat(p: Player, m: Martial): Chip | undefined {
   const med = hurt ? have.find((it) => it!.food!.heal) : undefined;
   if (med) return cmd(tr("敷{0}", med.name), `eat ${med.name}`);
   const food = m.qi.cur < m.qi.eff * 0.6 ? have.find((it) => it!.food!.qi && !it!.food!.heal) : undefined;
-  return food ? cmd(tr("吃{0}", food.name), `eat ${food.name}`) : undefined;
+  // out of 精 there is no learning (newcomer's walk 2026-12-23): what brings it back, if one has it
+  const wake = food ?? (m.jing.cur < Math.min(30, m.jing.max * 0.3) ? have.find((it) => !!it!.food!.jing && !it!.food!.heal) : undefined);
+  return wake ? cmd(tr("吃{0}", wake.name), `eat ${wake.name}`, "primary") : undefined;
 }
 
 /** Name of the starting town (searching there finds nothing). */
@@ -2447,6 +2456,8 @@ function mainChips(): Chip[] {
     const war = actives(m.quests).map((x) => ({ x, q: C.quests.get(x.id) })).find(({ x, q }) => !!q && "siege" in q.goal && !x.progress && q.goal.siege.room === game.world.placeAt(p.x, p.y)?.room);
     if (war?.q && "siege" in war.q.goal) now.push({ label: war.q.goal.siege.hold ? tr("守城") : tr("攻城"), cls: "fight", onTap: () => run("siege") });
   }
+  // the first fight: nothing need be pressed for the blows to come
+  if (m.fight && !foughtOnce) { foughtOnce = true; if (m.exp < 40) window.setTimeout(() => out(tr("（招式會自己一招一招地打，看著就好。氣快見底了，就按「逃走」。）"), "sys"), 0); }
   if (talkTo && !hereIs(talkTo)) { const n = talkTo; endTalk(); window.setTimeout(() => out(tr("{0}不在你身邊了，話先說到這裡。", n), "sys"), 0); }
   if (talkTo && !m.fight) now.push({ label: tr("不聊了"), cls: "back", onTap: () => { endTalk(); showMain(); } });
   const lead = !m.fight ? guideTarget() : undefined;
@@ -2480,11 +2491,13 @@ function mainChips(): Chip[] {
   if (!m.fight && !m.journey && walledIn(game, p)) now.push(cmd(tr("脫困"), "recall", "primary"));
   const eat = !m.fight ? quickEat(p, m) : undefined;
   if (eat) now.push(eat);
-  if (!m.fight && !actives(m.quests).length && nextGuide()) now.push(cmd(tr("指引"), "guide"));
+  // a beginner always has the way shown, also with an errand in hand that is not walked to
+  if (!m.fight && (actives(m.quests).length ? !lead && m.exp < 3000 : !!nextGuide() || m.exp < 3000)) now.push(cmd(tr("指引"), "guide"));
   // the one you fight, after the 絕招
   if (m.fight) { const foe = game.npcsAt(p.x, p.y).find((n) => n.s.id === m.fight?.target); if (foe) now.push({ label: tr("{0}…", foe.def.name), cls: "person", onTap: () => npcChips(foe.def) }); }
   return now;
 }
+let foughtOnce = false;
 /** Buttons in one row of the deck. */
 const DECK_COLS = 4;
 /** A red one takes two places, so its words are never cut (帶路→店小二). */
@@ -2539,6 +2552,7 @@ function canAgain(line: string): boolean {
   const p = me();
   const here = game.npcsAt(p.x, p.y);
   if (/^(ask|learn|fight|kill|apprentice|hire|gamble|cricket|recruit|ferry|give)$/.test(verb)) return here.some((n) => line.includes(n.def.name));
+  if (verb === "dig") { const d = DIRS[(line.split(" ")[1] ?? "") as DirId]; return !!d && diggable(p.x + d.dx, p.y + d.dy); }
   if (/^(buy|sell|deposit|withdraw|list)$/.test(verb)) return here.some((n) => n.def.sells || n.def.buys || n.def.bank);
   return true;
 }
@@ -2852,12 +2866,12 @@ function npcChips(n: NpcDef, group?: string): void {
     ...(pupil.length ? [{ label: tr("教武功…"), onTap: pick("teach", pupil, tr("教{0}哪一門？每次花 5 點潛能；他學會了，自己會天天練。", n.name)) }] : [])];
   const fightChips: Chip[] = n.arena || n.tale ? [] : n.beast ? [blow] : [cmd(tr("比試"), `fight ${n.name}`), blow];
   const quests: Chip[] = [];
-  const heldHere = actives(m.quests).filter((x) => C.quests.get(x.id)?.giver === n.id);
+  const heldHere = actives(m.quests).filter((x) => { const q = C.quests.get(x.id); return !!q && (closerOf(q) === n.id || (q.giver === n.id && !game.questReady(me(), x))); });
   // taking an errand or reporting closes the menu (playtest 2026-12-17: it stayed open over the 帶路 that the errand brings)
   const done = (line: string) => () => { run(line); showMain(); };
   // red only when it is done; until then the red one is what is left to do here (newcomer playtest 2026-12-22: 王教頭's 交差 was
   // red from the start, and tapping it over and over led nowhere)
-  if (heldHere.some((x) => game.questReady(me(), x))) quests.push({ label: tr("交差"), cls: "primary", onTap: done(`report ${n.name}`) });
+  if (heldHere.some((x) => game.questReady(me(), x) && closerOf(C.quests.get(x.id)!) === n.id)) quests.push({ label: tr("交差"), cls: "primary", onTap: done(`report ${n.name}`) });
   else if (heldHere.length) {
     const goal = C.quests.get(heldHere[0].id)!.goal;
     const lesson = "skill" in goal ? teach.find((c) => c.label.startsWith(tr("學{0} {1}", skillName(goal.skill.id), m.skills[goal.skill.id]?.lv ?? 0))) : undefined;
@@ -2865,6 +2879,9 @@ function npcChips(n: NpcDef, group?: string): void {
     quests.push({ label: tr("交差・還沒辦成"), cls: "back", onTap: keep(`report ${n.name}`) });
   }
   else if (!n.beast && actives(m.quests).length < QUEST_MAX && C.quests.find((q) => q.giver === n.id && !q.askTopic && game.questOpen(me(), q) && m.exp >= (q.minExp ?? 0))) quests.push({ label: tr("接任務"), cls: "primary", onTap: done(`quest ${n.name}`) });
+  // the newcomer's next step may be one that is asked for by a word
+  const step = heldHere.length ? undefined : nextGuide();
+  if (step?.askTopic && step.giver === n.id && !actives(m.quests).length) quests.push({ label: tr("問{0}", topicOf(step)), cls: "primary", onTap: done(`ask ${n.name} about ${topicOf(step)}`) });
   const asks: Chip[] = npcTopics(n).map((t) => ({ label: tr("問{0}", t), onTap: keep(`ask ${n.name} about ${t}`) }));
   // anything else you heard of: type it after the name
   // one way to ask in one's own words: where people think for themselves that is 聊別的, below (the two side by side were taken for each other)

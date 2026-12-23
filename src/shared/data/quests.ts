@@ -9,9 +9,9 @@ export const QUEST_WORDS = ["任務", "quest", "job", "工作", "幫手", "幫�
 export const QUESTS: QuestDef[] = [
   // ---------- 引導劇情: the first steps for a newcomer, enough to get by (`guide` shows the next one) ----------
   {
-    id: "guide-arrive", name: "初到青石鎮", giver: "xiaoer", guide: 1,
+    id: "guide-arrive", name: "初到青石鎮", giver: "xiaoer", reportTo: "wangjiaotou", guide: 1,
     intro: "「客官新來的吧？江湖險惡，先學點防身的本事。武館的王教頭人很好，不用拜師也肯教，你去武館找他吧！」",
-    done: "「找到王教頭了？那就好。這兩個饅頭送你，肚子餓了就吃（按「背包」→「饅頭」→「吃」），吃飽了力氣恢復得快。」",
+    done: "「小二叫你來的？好。先別急著動手，這兩個饅頭拿著，肚子餓了就吃（按「背包」→「饅頭」→「吃」），吃飽了力氣恢復得快。」",
     goal: { visit: { room: "wuguan", name: "武館" } },
     reward: { exp: 5, money: 50, item: { id: "mantou", count: 2 } },
   },
@@ -37,6 +37,20 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 5, money: 100 },
   },
   {
+    id: "guide-dodge", name: "躲得開", giver: "wangjiaotou", guide: 6, needs: "wang-dogs",
+    intro: "「打得到狗，還要牠咬不到你。你打架攢下來的潛能，別留著生鏽：跟我學基本輕功（按「學基本輕功」），練到五級再來找我。」",
+    done: "王教頭往你肩上拍了一掌，拍了個空，哈哈大笑：「好！往後每多一點經驗、一點潛能，都回來學。廣場上那個打拳的老人，你也去陪他打一趟，不吃虧。這兩隻燒雞帶上，精神不夠的時候吃。」",
+    goal: { skill: { id: "dodge", level: 5 } },
+    reward: { exp: 20, pot: 40, item: { id: "shaoji", count: 2 } },
+  },
+  {
+    id: "guide-fists", name: "拳頭硬", giver: "wangjiaotou", guide: 8, needs: "cs-yikouqi",
+    intro: "王教頭捏捏你的胳膊：「你經驗多了，本事卻還是從前的本事。經驗是個大碗，要自己拿潛能去裝滿它。把基本拳腳練到八級，再談別的。累了，就吃隻燒雞接著練。」",
+    done: "「這才像話！」王教頭說，「記住：打一陣，回來學一陣。拳腳、輕功、招架，哪一樣都別落下太多。想使兵器，也照這樣練。」",
+    goal: { skill: { id: "unarmed", level: 8 } },
+    reward: { exp: 30, pot: 100, money: 100 },
+  },
+  {
     id: "wang-dogs", name: "練膽", giver: "wangjiaotou", guide: 4,
     intro: "「學武先要練膽。南門外有幾隻野狗常常嚇壞小孩，你去打死三隻回來告訴我。」",
     done: "王教頭拍拍你的肩膀：「好！膽色有了，以後練功就快些。」",
@@ -44,10 +58,10 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 30, pot: 30, money: 50 },
   },
   {
-    id: "wang-xingxing", name: "北門怪獸", giver: "wangjiaotou", needs: "wang-dogs",
-    intro: "「北門外有隻白耳狌狌，會站起來走路，偷了很多農家的雞。你去收拾牠兩次。」",
+    id: "wang-xingxing", name: "北門怪獸", giver: "wangjiaotou", needs: "wang-dogs", guide: 9,
+    intro: "「北門外有隻白耳狌狌，會站起來走路，偷了很多農家的雞。你去收拾牠。」",
     done: "「做得好！這些山海異獸可不好惹，這回你算是有些本事了。」",
-    goal: { kill: { npc: "xingxing", count: 2 } },
+    goal: { kill: { npc: "xingxing", count: 1 } },
     reward: { exp: 80, pot: 80, money: 100 },
   },
   {
@@ -3843,7 +3857,7 @@ export const QUESTS_MORE: QuestDef[] = [
   },
   // ---------- batch b_long.py ----------
   {
-    id: "cs-yikouqi", name: "一口氣", giver: "quanweng", askTopic: "打拳|陪你|拳", 
+    id: "cs-yikouqi", name: "一口氣", giver: "quanweng", askTopic: "打拳|陪你|拳", guide: 7,
     endings: {
       qiang: { done: "「記住你今天說的話，」老人說，「以後有人還會問你。」第二天你來得太早，廣場上還沒有人。石板上留著兩個腳印，淺淺的，正好是一個架子。", reward: { exp: 200, pot: 250 } },
       hu: { done: "「記住你今天說的話，」老人說，「以後有人還會問你。」第二天你來得太早，廣場上還沒有人。石板上留著兩個腳印，淺淺的，朝著鎮口的方向。", reward: { exp: 200, pot: 250, virtue: 5 } },

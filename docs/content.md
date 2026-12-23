@@ -566,3 +566,10 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   after 1,800 ticks; the same line answers 「種族」 or the name of one's people, and is told to the AI. Everyone starts with a line from 店小二.
 - Own sights (data/ownsights.ts, `C.sights`, 2026-12-23): five places a people, one of them in 青石鎮, where the scene card has a line only that people sees
   (`ownSight` in rooms.ts). Words only: no gain, and no riddle's answer in them.
+
+
+## The newcomer's road (walked as a phone user who only taps what is red, 2026-12-23)
+- `guide: 1..9` in data/quests.ts: 初到青石鎮 (reported to 王教頭 himself, `reportTo`), 打好根基, 出城挖材料, 練膽, 城隍廟, 躲得開 (輕功 5), 一口氣 (first chapter of 《長生問》), 拳頭硬 (拳腳 8), 北門怪獸; then 說書先生.
+  About eight minutes of taps to 500 經驗. Before, it ended at three minutes and 110 經驗 with nothing red to press and the potential unspent.
+- Beyond the road the 指引 button stays until 3,000 經驗, and gives the 座標 of a place one was sent to. Out of 精, food that restores it is offered red.
+- A greeting is said again only after 90 ticks (`Game.after`).

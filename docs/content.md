@@ -583,3 +583,10 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   about 9 of 10, 1.5 to 4 one in ten). 估量, the 軍師 and the question before 殺 go by it, and an errand to kill someone past 1.5 says so when it is given (`tooStrong`).
 - From 8,000 to 50,000 (same way, 2026-12-23): 16 to 28 hours by fighting alone near 青石鎮; errands and stories are what shortens it. 雁翎刀 (24) and 龍泉劍 (23), 1,800 文 at 張鐵匠 and 湯隆 or made at 鍛造 45: sword and
   blade had nothing to buy past the first iron ones. 指引 goes on to 50,000 with 練功 / 裝備 / 傳聞 (`rumours`, which leaves out fights past `gapOf` 4) / 故事.
+
+## Arms and wear with a story (owner 2026-12-23: 「不同強度的武器，同特有武器，如故事特有」, 「裝備也是」)
+- data/storyarms.ts: 39 new ones, each the reward of one story, and a line of its own for the 19 famous ones that were there (`TOLD`). `story: true` puts them in 兵器譜 (背包), kept in `Martial.keeps`.
+- What a shop's never does: `against` (more harm to 妖怪 / 野獸 / 鬼 / 賊 / 惡霸 / 修士), `drinks` (part of the harm comes back as 氣), `shuns` (conditions that never take hold), besides `gives` and `leaves`.
+- Every kind of weapon now has something at 10-16, 17-26, 27-38 and 39 up (tested). The 40s of staff, hammer and bow have errands of their own: 六十二斤 (魯智深), 賣肉的 (說書先生, 朱亥), 第十支箭 (獵戶, 羿).
+- Who did the story before the thing was put in gets it at his next visit to the giver (`Game.oweStory`).
+- A new weapon wants its three better-made names in en.tsv too (精良 / 上品 / 絕品): `node tools/review.mjs text` lists what is missing.

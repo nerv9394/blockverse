@@ -752,6 +752,9 @@ function identify(id: string): void {
   if (it.armor !== undefined) lines.push(tr("  護甲（{0}）：受傷減 {1}", slotName(it), it.armor));
   if (it.gives) lines.push(`  ${givesText(it.gives)}`);
   if (it.leaves) lines.push(tr("  打中了，有時會讓對手{0}", C.conditions.get(it.leaves.id)?.name));
+  for (const [t, n] of Object.entries(it.against ?? {})) lines.push(tr("  對{0}傷害 +{1}%", tr(t), n));
+  if (it.drinks) lines.push(tr("  打中了，傷害的 {0}% 化成自己的氣", it.drinks));
+  if (it.shuns?.length) lines.push(tr("  不怕：{0}", it.shuns.map((x) => C.conditions.get(x)?.name ?? x).join(tr("、"))));
   const set = C.sets.get(it.set ?? "");
   if (set) lines.push(tr("  套裝「{0}」：{1}", set.name, C.items.filter((x) => x.set === set.id && !x.base).map((x) => x.name).join("、")),
     ...set.steps.map((x) => tr("    {0} 件：{1}", x.n, givesText(x.gives))));
@@ -2761,7 +2764,24 @@ function bagChips(): void {
     const kind = it?.weapon || it?.armor !== undefined ? "gear" : it?.food || it?.liquid || it?.charm ? "food" : it?.places ? "stuff" : "other";
     kinds[kind].push({ label: `${it?.name ?? id}${n > 1 ? `×${n}` : ""}${mark}`, ...(mark ? { cls: "on" } : {}), onTap: () => itemChips(id) });
   }
-  setChips([...sec(tr("兵器護甲"), kinds.gear), ...sec(tr("吃喝藥符"), kinds.food), ...sec(tr("材料"), kinds.stuff), ...sec(tr("雜物"), kinds.other), back]);
+  const all = C.items.filter((i) => !!i.story && !i.base);
+  setChips([...sec(tr("兵器護甲"), [...kinds.gear, { label: tr("兵器譜　{0}/{1}", (m.keeps ?? []).length, all.length), cls: "line", onTap: () => armsBook() }]), ...sec(tr("吃喝藥符"), kinds.food), ...sec(tr("材料"), kinds.stuff), ...sec(tr("雜物"), kinds.other), back]);
+}
+/** 兵器譜: the things with a story one has had, kind by kind, each with what is told of it. What is still to be found is only counted. */
+function armsBook(kind?: string): void {
+  const kept = new Set(me().martial?.keeps ?? []), all = C.items.filter((i) => !!i.story && !i.base);
+  const kindOf = (i: ItemDef) => i.weapon?.kind ?? slotOf(i), kinds = [...new Set(all.map(kindOf))];
+  const nameOf = (k: string) => { const s = C.skills.find((x) => !s0(x) && x.weapon === k); return s ? tr(s.name) : tr("穿戴・{0}", ({ body: tr("身"), head: tr("頭"), feet: tr("腳"), charm: tr("佩") } as Record<string, string>)[k] ?? k); };
+  const s0 = (x: { basic?: unknown }) => !!x.basic;
+  menuTitle = kind ? tr("兵器譜・{0}", nameOf(kind)) : tr("兵器譜");
+  if (!kind) {
+    popNote = tr("有故事的兵器和穿戴，得到過的都記在這裡。它們不在店裡，在故事裡。");
+    setChips([...kinds.map((k) => { const of = all.filter((i) => kindOf(i) === k); return { label: tr("{0}　{1}/{2}", nameOf(k), of.filter((i) => kept.has(i.id)).length, of.length), cls: "line", onTap: () => armsBook(k) }; }), subBack(bagChips)]);
+    return;
+  }
+  const of = all.filter((i) => kindOf(i) === kind), got = of.filter((i) => kept.has(i.id)), left = of.length - got.length;
+  popNote = [...got.map((i) => `【${i.name}】${i.weapon ? tr("傷害 +{0}", i.weapon.damage) : tr("護甲 {0}", i.armor ?? 0)}\n${i.desc ?? ""}`), left ? tr("（還有 {0} 樣沒見過）", left) : ""].filter(Boolean).join("\n\n");
+  setChips([subBack(() => armsBook())]);
 }
 function itemChips(id: string): void {
   const p = me();

@@ -107,6 +107,8 @@ export interface Martial {
   rankTold?: number;
   /** Chapters of 《長生問》 one has been reminded of (rules/longlife.ts). */
   threadTold?: string[];
+  /** 兵器譜: things with a story one has had (ids of the plain ones). */
+  keeps?: string[];
   /** A bout that counts (rules/arena.ts), the 銅人 passed, the 門派大比 of this week (`round` −1: over), the strongest master
    *  beaten fairly, and the week the 高手榜's gift was last taken. */
   trial?: { kind: "tower" | "dabi" | "spar" | "tale"; npc: string; n: number; quest?: string };

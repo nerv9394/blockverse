@@ -251,7 +251,7 @@ export const QUESTS: QuestDef[] = [
     done: "羅真人撫鬚而笑：「心已定了。修道之門，從今為你打開。你打坐練的，從此便是真元。」",
     goal: { secret: { room: "ex_ge", waits: 48, hint: "在松鶴軒裡靜坐，一言不發，坐到心靜",
       text: "你在松鶴軒裡靜坐了不知多久，窗外的白鶴叫了幾聲，松風吹過，你心裡的雜念一點一點散了，只覺得一片清明。" } },
-    reward: { exp: 1000, cultivator: true },
+    reward: { item: { id: "zhuwei", count: 1 }, exp: 1000, cultivator: true },
   },
   // 《三國演義》 三顧茅廬: once (leave word), again in the snow, and the third time wait while he sleeps
   {
@@ -343,7 +343,7 @@ export const QUESTS: QuestDef[] = [
     done: "關羽摸摸酒杯，還是溫的，撫髯大笑：「好！其酒尚溫！某的春秋刀法，就傳你幾招。」",
     late: "你回到帳中，案上那杯酒早已涼透了。關羽搖搖頭，把酒倒了。",
     goal: { kill: { npc: "huaxiong", count: 1 } },
-    reward: { exp: 2000, pot: 800 },
+    reward: { item: { id: "huaxiongdao", count: 1 }, exp: 2000, pot: 800 },
   },
   // 《三國演義》 長坂坡: find 阿斗 in the dry well, carry him to 張飛 on the bridge, back to 趙雲
   {
@@ -352,7 +352,7 @@ export const QUESTS: QuestDef[] = [
     done: "趙雲接過阿斗，熱淚盈眶。後來聽說劉皇叔接過孩子，往地下一擲：「為汝這孺子，幾損我一員大將！」趙雲忙抱起阿斗，泣拜道：「雲雖肝腦塗地，不能報也！」他回頭對你說：「這份恩情，雲沒齒難忘。我這套槍法，你學去吧。」",
     goal: { secret: { room: "cb_bridge", carry: "adou", hint: "找到阿斗，抱到長坂橋交給張飛",
       text: "你抱著阿斗衝上長坂橋，張飛一把護住你，橫矛立馬，大喝一聲：「燕人張翼德在此！誰敢與我決一死戰？」聲如巨雷，追兵嚇得連退數十步，有的竟然肝膽碎裂，墜馬而亡！" } },
-    reward: { exp: 2000, pot: 800 },
+    reward: { item: { id: "changbanpao", count: 1 }, exp: 2000, pot: 800 },
   },
   // 《三國演義》 華佗
   {
@@ -368,7 +368,7 @@ export const QUESTS: QuestDef[] = [
     intro: "獵戶抓住你的手：「好漢，你若真有膽量，夜裡上岡去，替我們除了這隻大蟲！縣裡賞三千貫哩！」",
     done: "獵戶們聽說大蟲死了，又驚又喜，抬著虎屍敲鑼打鼓下岡去。消息傳到酒店，武松拍案而起：「好漢子！咱們交個朋友，我這幾手拳腳，你要學，我便教你。」",
     goal: { kill: { npc: "dachong", count: 1 } },
-    reward: { exp: 1000, pot: 400, money: 3000 },
+    reward: { item: { id: "shaobang", count: 1 }, exp: 1000, pot: 400, money: 3000 },
   },
   // 《西遊記》 求道: the 祖師's riddle (打三下, 背著手, 關中門 = 三更時分, 從後門進來)
   {
@@ -601,7 +601,7 @@ export const QUESTS: QuestDef[] = [
     intro: "宗澤低聲道：「最後一場，你和小梁王比武。他是王爺，張邦昌那幾個都收了他的禮，誰敢贏他？可是武狀元憑的是本事。生死狀已經立下了，你自己掂量。」",
     done: "校場上一陣大亂，張邦昌嚷著要拿人，宗澤拍案而起：「生死狀是他自己立的，比武傷人，與舉子何干！」他力排眾議，奏明朝廷，點你做了武狀元。",
     goal: { kill: { npc: "chaigui", count: 1 } },
-    reward: { exp: 3_000, pot: 1_000, degree: "wuzhuangyuan" },
+    reward: { item: { id: "liquan", count: 1 }, exp: 3_000, pot: 1_000, degree: "wuzhuangyuan" },
     against: ["dj-rangkui"],
   },
   {
@@ -714,7 +714,7 @@ export const QUESTS: QuestDef[] = [
     done: "土地向你深深一拜：「這一方的百姓，從此可以種田過日子了！」",
     goal: { secret: { room: "hy_foot", carry: "bajiaoshan", words: ["呬嘘呵吸嘻吹呼", "噓呵吸嘻吹呼"], hint: "知道了芭蕉扇長大的口訣，到火焰山下念訣扇火",
       text: "你捻著柄上第七縷紅絲，念一聲口訣，那扇子霎時長成一丈二尺。你對著火焰山一連扇了四十九扇：一扇息火，二扇生風，三扇下雨，那大雨淙淙，火焰山的火，從此斷了根。" } },
-    reward: { exp: 3_000, pot: 1_200 },
+    reward: { item: { id: "huohuanshan", count: 1 }, exp: 3_000, pot: 1_200 },
   },
   // ---------- 蘭若寺 (world generation 22; 《聊齋志異·聶小倩》) ----------
   {
@@ -766,7 +766,7 @@ export const QUESTS: QuestDef[] = [
     intro: "土地道：「你若有膽子，就上嶺去，把那屍魔連打三次。可千萬別被她的模樣騙了！」",
     done: "土地跑出廟來，看著嶺上那一堆粉骷髏，脊樑上還有一行字，寫著「白骨夫人」，喜得連連作揖：「從此過嶺的人，再不怕了！」",
     goal: { kill: { npc: "baigujing", count: 3 } },
-    reward: { exp: 2_000, pot: 800, money: 2_000 },
+    reward: { item: { id: "baizetu", count: 1 }, exp: 2_000, pot: 800, money: 2_000 },
   },
   // ---------- 東海之濱 (world generation 23; 《東遊記》) ----------
   {
@@ -1108,7 +1108,7 @@ export const QUESTS: QuestDef[] = [
     done: "李寄提著劍，到洞裡看了看那九個女子的骸骨，一一收了出來，嘆道：「汝曹怯弱，為蛇所食，甚可哀愍。」她把劍還給主人，回家去了。後來越王聽說了，聘她為后。",
     gives: { id: "michao", count: 3 },
     goal: { kill: { npc: "dashe", count: 1 } },
-    reward: { exp: 3_000, pot: 1_000, virtue: 20 },
+    reward: { item: { id: "lijijian", count: 1 }, exp: 3_000, pot: 1_000, virtue: 20 },
   },
   // 押鏢: repeatable deliveries from the 威遠鏢局 (a route is offered only in worlds that have its place)
   {
@@ -1262,7 +1262,7 @@ export const QUESTS: QuestDef[] = [
     done: "藥成了。老嫗吞了靈丹，說：「吾當入洞而告姻戚，為裴郎具帳幃。」後來你才知道，藍橋便是神仙窟，雲英本是玉皇的女仙。你們入了玉峰洞，從此也得了長生之道。",
     goal: { secret: { room: "lq_hut", night: false, waits: 48, hint: "在茅舍裡日日搗藥，一心一意，不說閒話",
       text: "你日日搗藥，杵臼聲丁丁不絕。夜裡你歇了，隱隱還聽見搗藥聲，偷偷一看，竟是一隻玉兔持杵而舂，雪光輝室。" } },
-    reward: { exp: 3_000, pot: 1_000, cultivator: true },
+    reward: { item: { id: "yuchuw", count: 1 }, exp: 3_000, pot: 1_000, cultivator: true },
   },
   // ---------- 臨安 (world generation 36): 賣油 everyday, 秦重's ten taels, and 花魁's two sides ----------
   {
@@ -1349,7 +1349,7 @@ export const QUESTS: QuestDef[] = [
     done: "俞伯牙推琴而起，與你施賓主之禮：「連問三聲，願聞足下高名……」他嘆道：「天下之大，竟在這江口遇見一個聽得懂的人。」他命童子取出一封黃金相贈。",
     goal: { secret: { room: "hy_boat", night: true, words: ["高山+流水", "山+水"], hint: "夜裡上伯牙的船聽琴，說出他琴中所想",
       text: "你說出了琴中的意思。琴聲戛然而止，俞伯牙呆了半晌，忽然大笑：「善哉！善哉！子之心與吾心同！」" } },
-    reward: { exp: 1_500, pot: 600, money: 10_000 },
+    reward: { item: { id: "qinhui", count: 1 }, exp: 1_500, pot: 600, money: 10_000 },
   },
   {
     id: "hy-shuaiqin", name: "摔琴謝知音", giver: "boya", askTopic: "子期|鍾子期|明年", needs: "hy-zhiyin",
@@ -1573,7 +1573,7 @@ export const QUESTS: QuestDef[] = [
     intro: "包拯拍案而起：「本府奏明聖上，請了尚方寶劍。你先去陳州，拿下龐昱！侯府的護衛都是高手，你多加小心。龐家的人會拿銀子來堵你的嘴，收了，你就不必回來見我了。」",
     done: "你把龐昱押回開封府。包拯升堂，當著滿朝說情的人，喝一聲：「開龍頭鍘！」……陳州的賑糧倉開了，饑民跪了一地。包拯親自寫了一道本章，保你做了巡按御史：「代天巡狩，替民伸冤。這頂烏紗，比黃金還重。」",
     goal: { kill: { npc: "pangyu", count: 1 } },
-    reward: { exp: 20_000, pot: 5_000, virtue: 30, degree: "xunan" },
+    reward: { item: { id: "xiezhiguan", count: 1 }, exp: 20_000, pot: 5_000, virtue: 30, degree: "xunan" },
     against: ["kf-shouhui"],
   },
   {
@@ -1640,14 +1640,14 @@ export const QUESTS: QuestDef[] = [
     intro: "土地拱手：「那七個妖精死了一個還有一個，好漢多除幾個，她們便不敢再害人了。」",
     done: "土地喜得手舞足蹈：「好漢真本事！濯垢泉的泉水，從此又清了。」",
     goal: { kill: { npc: "zhizhujing", count: 3 } },
-    reward: { exp: 3000, pot: 900, virtue: 15 },
+    reward: { item: { id: "zhusibian", count: 1 }, exp: 3000, pot: 900, virtue: 15 },
   },
   {
     id: "ca-xitian", name: "西天取經路", giver: "tangtaizong", askTopic: "取經|御弟|唐僧", minExp: 50000,
     intro: "唐太宗親手斟了一杯酒，又撮了一撮土放進杯裡：「寧戀本鄉一捻土，莫愛他鄉萬兩金。卿此去，一路保重。」",
     done: "你終於走到了靈山腳下，望見大雷音寺的金頂。十萬八千里路，一步一步都是自己走過來的。",
     goal: { visit: { room: "lsh_temple", name: "靈山大雷音寺" } },
-    reward: { exp: 20000, pot: 5000 },
+    reward: { item: { id: "mangxie", count: 1 }, exp: 20000, pot: 5000 },
   },
   {
     id: "cg-hulie", name: "軒轅墳老狐", giver: "bigan", askTopic: "妲己|狐狸|軒轅墳", minExp: 8000,
@@ -1757,7 +1757,7 @@ export const QUESTS: QuestDef[] = [
     intro: "苦役僧跪下磕頭：「那大仙會些妖法，施主小心！」",
     done: "五百個和尚扔下車子，歡呼起來。苦役僧捧著一包銀子：「這是大家湊的，施主收下吧。」",
     goal: { kill: { npc: "huli", count: 1 } },
-    reward: { exp: 4500, pot: 1300, money: 15000, virtue: 15 },
+    reward: { item: { id: "jiuhuan", count: 1 }, exp: 4500, pot: 1300, money: 15000, virtue: 15 },
   },
   {
     id: "szp-renshen", name: "長生包子", giver: "sunerniang", askTopic: "人參果|長生|五莊觀", minExp: 10000,
@@ -1816,7 +1816,7 @@ export const QUESTS: QuestDef[] = [
     intro: "宋江把令旗遞給你：「官軍又練了一隊連環馬，三十匹一連，鐵環鎖住，正往水泊邊上來。鉤鐮槍手都在蘆葦裡埋伏好了，你帶著人馬守住岸邊，一連三陣，不許放一匹過水！」",
     done: "宋江大喜：「連環馬一破，官軍再不敢小看梁山了！」他吩咐擺酒，又分了一份金銀給你。",
     goal: { siege: { room: "ls_shore", name: "水泊岸邊", men: 300, wall: 1.5, hold: true, waves: 3, hint: "帶兵守住梁山泊的岸邊，擋住連環馬三次衝陣", text: "蘆葦叢裡一聲唿哨，鉤鐮槍一齊伸出來，先鉤倒兩邊的馬腳，中間的甲馬便咆哮起來，自己人撞自己人，滿地亂滾。官軍的連環馬，一匹也沒過得水去。" } },
-    reward: { exp: 4_000, pot: 1_500, money: 18_000 },
+    reward: { item: { id: "goulianqiang", count: 1 }, exp: 4_000, pot: 1_500, money: 18_000 },
   },
   {
     id: "la-jiuqian", name: "三碗下肚", giver: "jigong", askTopic: "大殿|木頭|化緣|監寺", 
@@ -1854,7 +1854,7 @@ export const QUESTS: QuestDef[] = [
     intro: "況鍾道：「拿他來拷問，他只會抵賴。你扮個測字先生，到東嶽廟去會他。他心裡有鬼，自己的名字就是最好的一個字。」",
     done: "況鍾當堂提起朱筆，在「斬」字上重重劃了一道：「熊友蘭、蘇戍娟無罪開釋！」堂下兩人抱頭痛哭。況鍾向你長揖：「若不是你，本府今日便錯殺了兩個好人。」",
     goal: { secret: { room: "sz_dongyue", words: ["鼠"], hint: "扮作測字先生，到東嶽廟會一會婁阿鼠，替他測他名字裡的一個字", text: "你在地上寫下一個「鼠」字，慢條斯理道：「鼠乃十二生肖之首，豈不是造禍之端？老鼠最愛偷油，那家人家，可是姓尤？」婁阿鼠渾身一抖，從板凳上翻了下去：「先生真是神仙！」話還沒說完，廟外差役一擁而入，從他的床底下搜出了十五貫錢的草繩。" } },
-    reward: { exp: 1_200, pot: 500, virtue: 15 },
+    reward: { item: { id: "shuihuogun", count: 1 }, exp: 1_200, pot: 500, virtue: 15 },
     against: ["sz-yanjin"],
   },
   {
@@ -1908,7 +1908,7 @@ export const QUESTS: QuestDef[] = [
     intro: "莊客道：「我不敢去。好漢你夜裡到草料場邊那座山神廟躲著，千萬別作聲，聽聽他們說些什麼！」",
     done: "莊客聽得毛骨悚然：「陸謙那廝，還是林教頭從小的朋友哩！」他把一件舊皮襖和一包銀子塞給你：「柴大官人說，江湖上就缺你這樣的人。」",
     goal: { secret: { room: "cz_temple", night: true, waits: 24, hint: "夜裡躲進草料場邊的山神廟，一聲也別出", text: "外頭必必剝剝地爆響，草料場燒起來了。三個人站在廟簷下看火，一個笑道：「便逃得性命，燒了大軍草料場，也得個死罪！」你按著門後的石頭，大氣也不敢出。廟門猛地拉開，一個人提著花槍大步走了出去：「潑賊，哪裡去！」雪地上，紅了一片。" } },
-    reward: { exp: 900, pot: 400, money: 4_000, virtue: 10 },
+    reward: { item: { id: "hongyingli", count: 1 }, exp: 900, pot: 400, money: 4_000, virtue: 10 },
     against: ["sh-fanghuo"],
   },
   {
@@ -1947,7 +1947,7 @@ export const QUESTS: QuestDef[] = [
     intro: "酒保道：「那西門慶日日在這樓上吃酒，仗著有錢有勢，誰也動他不得。好漢若有本事，就在這裡了結！我把桌椅挪開。」",
     done: "酒保望著窗外：「從這窗口下去的……街上的人都說，是報應。」",
     goal: { kill: { npc: "ximenqing", count: 1 } },
-    reward: { exp: 1_500, pot: 600, virtue: 15 },
+    reward: { item: { id: "jianwan", count: 1 }, exp: 1_500, pot: 600, virtue: 15 },
   },
   {
     id: "sh-kuaihuolin", name: "醉打蔣門神", giver: "shien", askTopic: "奪回|無三不過望|報仇", minExp: 6_000,
@@ -1998,14 +1998,14 @@ export const QUESTS: QuestDef[] = [
     intro: "兵卒遞過一枝箭：「溫侯今日手臂帶傷，拉不得硬弓。你若有長弓，肯替他射這一箭，兩家都得罷兵！一百五十步，射那畫戟上的小枝。」",
     done: "兵卒咋舌道：「紀靈半天說不出話，只說了一句『將軍天威也』。這一箭，救了多少條命！」他把溫侯賞的銀子交給你。",
     goal: { secret: { room: "xzh_yuanmen", carry: "gong", minSkill: { id: "unarmed", level: 30 }, words: ["射", "放箭", "中"], hint: "帶一把長弓到徐州轅門，臂力也要夠，一箭射中畫戟的小枝", text: "弓開如秋月行天，箭去似流星落地。只聽「錚」的一聲，那箭不偏不倚，正中畫戟小枝！帳上帳下，齊聲喝采。兩家的酒，這才喝得下去。" } },
-    reward: { exp: 1_000, pot: 400, money: 6_000, virtue: 10 },
+    reward: { item: { id: "yuanmengong", count: 1 }, exp: 1_000, pot: 400, money: 6_000, virtue: 10 },
   },
   {
     id: "sg-wuchao", name: "火燒烏巢", giver: "guandu-xuyou", askTopic: "夜襲|劫糧|淳于瓊", mortal: true, minExp: 10_000,
     intro: "許攸道：「袁紹的糧草輜重全在烏巢，守將淳于瓊嗜酒無備。你帶一支精兵，打著袁軍的旗號去，把它燒了，不出三日，七十萬大軍自己就亂了！」",
     done: "許攸捋著鬍子：「阿瞞若不是得了我，哪裡打得贏這一仗！」他渾然不覺，旁邊許褚的手已經按在了刀柄上。你領了一箱賞金。",
     goal: { siege: { room: "gd_wuchao", name: "烏巢糧屯", men: 500, wall: 0.7, hint: "帶一支兵馬到烏巢，燒了袁紹的糧草", text: "四更時分，你的人馬圍住糧屯，束草點火，一齊鼓譟而入。淳于瓊醉臥帳中，還沒爬起來就被撓鉤拖翻。烈焰沖天，三十里外的袁紹出帳一看，北方一片通紅。" } },
-    reward: { exp: 4_000, pot: 1_500, money: 20_000 },
+    reward: { item: { id: "lianhuankai", count: 1 }, exp: 4_000, pot: 1_500, money: 20_000 },
   },
   {
     id: "sg-qunru", name: "舌戰群儒", giver: "chaisang-lusu", askTopic: "群儒|張昭|孔明", 
@@ -2049,7 +2049,7 @@ export const QUESTS: QuestDef[] = [
     intro: "關羽道：「你帶人把各處水口堰住，等雨下來，到罾口川高處一聲令下，放水！」",
     done: "關羽撫髯道：「于禁降了，龐德不降，是條漢子，我叫人好生葬了他。」他沉默片刻：「水火無情，不可常用。」",
     goal: { secret: { room: "fcc_zeng", weather: ["drizzle", "storm"], words: ["放水", "決堤", "決堰", "決水"], hint: "下雨的時候，到樊城罾口川，下令放水", text: "你一聲令下，上流決了堰口。只聽萬馬奔騰一般，平地水深丈餘，七軍亂竄，隨波逐浪，不計其數。于禁和諸將爬上小山，四面望去，只有滔滔的水，和水上一面「關」字大旗。" } },
-    reward: { exp: 2_000, pot: 800, money: 8_000 },
+    reward: { item: { id: "jietou", count: 1 }, exp: 2_000, pot: 800, money: 8_000 },
   },
   {
     id: "xy-liushahe", name: "流沙河收悟淨", giver: "liusha-yuweng", askTopic: "取經人|骷髏|過河", minExp: 3_000,
@@ -2124,7 +2124,7 @@ export const QUESTS: QuestDef[] = [
     intro: "僧人道：「那黑大王常來和老院主講經，誰想到他是個妖怪！求施主替我們討回來，好還給東土來的師父。」",
     done: "僧人捧著袈裟，熱淚盈眶。觀音菩薩把禁箍兒丟在那熊羆頭上，收他去落伽山做守山大神了。院裡湊了一份謝儀送你。",
     goal: { kill: { npc: "heixiongjing", count: 1 } },
-    reward: { exp: 3_500, pot: 1_500, money: 10_000, virtue: 15 },
+    reward: { item: { id: "jialan", count: 1 }, exp: 3_500, pot: 1_500, money: 10_000, virtue: 15 },
     against: ["xy-shaosi"],
   },
   {
@@ -2140,7 +2140,7 @@ export const QUESTS: QuestDef[] = [
     intro: "比干道：「我不敢再驚動大王。你若有一口桃木劍，悄悄帶進壽仙宮去，喝破那妖物，看她還坐不坐得住！」",
     done: "比干聽你說她臉色慘白，昏死過去，長嘆道：「大王反說是劍害了她，叫人把劍燒了……成湯六百年社稷，就在這把火裡。」他把自己的玉圭贈給了你。",
     goal: { secret: { room: "cg_shouxian", carry: "taomujian", words: ["妖", "狐狸"], hint: "帶一口桃木劍進壽仙宮，喝破宮裡的妖物", text: "你取出木劍，帳後「啊」的一聲尖叫，方才還笑著的娘娘忽然面如金紙，倒在榻上。珠簾上映出一條長長的影子，一閃就不見了。宮女們手忙腳亂，誰也沒看見，只有你看見了。" } },
-    reward: { exp: 1_200, pot: 600, virtue: 15 },
+    reward: { item: { id: "songmujian", count: 1 }, exp: 1_200, pot: 600, virtue: 15 },
     against: ["fs-shaojian"],
   },
   {
@@ -2163,7 +2163,7 @@ export const QUESTS: QuestDef[] = [
     intro: "武王左杖黃鉞，右秉白旄：「稱爾戈，比爾干，立爾矛！商兵雖有七十萬，多是奴隸囚徒，心不向紂。你帶兵為前鋒！」",
     done: "武王望著朝歌方向的火光，沒有笑：「血流漂杵……願從今以後，刀槍入庫，馬放南山。」他解下佩玉，又賜你金帛。",
     goal: { siege: { room: "my_field", name: "牧野商軍", men: 1_400, wall: 0.3, hint: "帶兵到牧野，做伐紂的前鋒", text: "兩軍剛一接戰，商軍前隊忽然齊聲大喊，掉轉了矛頭，朝自己後隊殺去！七十萬人像雪崩一樣塌了下來。鹿臺的方向，一道火光衝上天際。" } },
-    reward: { exp: 6_000, pot: 2_000, money: 30_000, virtue: 20 },
+    reward: { item: { id: "baimao", count: 1 }, exp: 6_000, pot: 2_000, money: 30_000, virtue: 20 },
   },
   {
     id: "sx-bijian", name: "茉花村比劍", giver: "dingzhaolan", askTopic: "比劍|月華|湛盧", minExp: 25_000,
@@ -2185,7 +2185,7 @@ export const QUESTS: QuestDef[] = [
     intro: "展昭道：「我在前殿，御亭那邊沒有人。你替我守一夜，見了他，也不必動手，叫他知道有人醒著就好。」",
     done: "展昭聽你說完，看著那隻留在欄杆上的雪白手帕，笑了：「是他。這樣也好，免得他闖下大禍。這條命，是你替他留住的，雖然他一定不肯認。」",
     goal: { secret: { room: "dn_ting", night: true, waits: 30, hint: "夜裡在大內御亭守著，別睡，也別作聲", text: "三更時分，池水上掠過一個白影，落在對面的屋脊上。他看見了你，你也看見了他。月亮底下，那人忽然拱了拱手，一轉身就不見了。欄杆上，留著一條雪白的手帕。" } },
-    reward: { exp: 900, pot: 500, virtue: 10 },
+    reward: { item: { id: "xiujian", count: 1 }, exp: 900, pot: 500, virtue: 10 },
     against: ["sx-tishi"],
   },
   {
@@ -2623,7 +2623,7 @@ export const QUESTS: QuestDef[] = [
     intro: "公孫策道：「展護衛探得龐太師的花園裡搭了法臺，有個道士姓邢。你夜裡去看看，若有寫著大人名字的木人，把上面的針拔了！」",
     done: "公孫策又驚又喜：「大人醒了！睜開眼第一句話，是問：陳州的賬，算到哪一頁了？」",
     goal: { secret: { room: "jl_pang", night: true, words: ["拔"], hint: "夜裡到太師府，把桃木人身上的針拔掉", text: "法臺上燭火發綠，一個桃木人貼著黃紙，紙上是包大人的生辰八字，眼睛、心口都釘著針。你拔出第一根，香爐裂了；拔出第二根，那道士「啊」的一聲，捂住了自己的眼睛。" } },
-    reward: { exp: 1_000, pot: 600, virtue: 15 },
+    reward: { item: { id: "taofu", count: 1 }, exp: 1_000, pot: 600, virtue: 15 },
     against: ["sx-hufa"],
   },
   {
@@ -2720,7 +2720,7 @@ export const QUESTS: QuestDef[] = [
     intro: "差役道：「有人看見他夜裡在瓦子裡轉悠。他輕功極好，水性卻稀鬆。你要動手，可別叫他上了房！」",
     done: "差役把那隻絨花蝴蝶扔進火盆裡，看著它燒成一撮灰：「傳話給那幾家，」他說，「就說，夜裡可以開窗了。」",
     goal: { kill: { npc: "huachong", count: 1 } },
-    reward: { exp: 6_000, pot: 2_000, money: 30_000, virtue: 20 },
+    reward: { item: { id: "huasuo", count: 1 }, exp: 6_000, pot: 2_000, money: 30_000, virtue: 20 },
   },
   {
     id: "sx-nitaishou", name: "放走倪太守", giver: "bawang-zhuangke", askTopic: "地牢|倪太守|絳貞", minExp: 3_000,
@@ -2743,7 +2743,7 @@ export const QUESTS: QuestDef[] = [
     intro: "智化道：「我一個人看不過來，你也換上布衣，混進大內的太液池邊去，跟著他們挖泥。記住：腰要彎，話要少，見了誰都叫老爺。」",
     done: "智化從破籮筐底下摸出一團泥，剝開來，珠光照得滿屋發亮。「九龍珍珠冠，」他把泥又糊了回去，「馬朝賢管的庫，馬強家裡搜出的冠。叔侄兩個，誰也賴不掉。」他眨眨眼：「陰損是陰損了點，對付這種人，正好。」",
     goal: { secret: { room: "dn_pond", wear: "buyi", words: ["挖", "挑泥", "挑土", "鏟"], hint: "穿上布衣，混進大內太液池邊，跟著苦力挖泥", text: "太監捂著鼻子從你們身邊走過，連看都沒看一眼。你旁邊那個彎腰駝背的老苦力，咳嗽著，抬起一筐泥，趁轉身的工夫，向你擠了擠眼。他的手比別人的乾淨一點。只有一點。" } },
-    reward: { exp: 1_000, pot: 700, money: 5_000 },
+    reward: { item: { id: "kuaixue", count: 1 }, exp: 1_000, pot: 700, money: 5_000 },
   },
   {
     id: "sx-tanying", name: "數馬蹄", giver: "xiangyang-yishi", askTopic: "兵馬|夜裡運糧|謀反", minExp: 3_000,
@@ -2765,7 +2765,7 @@ export const QUESTS: QuestDef[] = [
     intro: "鄧車道：「你夜裡到銅網陣邊上守著總弦，不許出聲。聽見磚頭一響，就拉！」",
     done: "鄧車看著網裡一片雪白的衣角，很久沒有說話。「好身手。」他最後說，把賞銀丟給你，自己卻沒有領那一份。",
     goal: { secret: { room: "xy_net", night: true, waits: 24, hint: "夜裡守在銅網陣的總弦旁，別出聲", text: "咯的一聲，很輕。你的手比你的心快了一點。銅網落下來的時候，滿地都是月光，碎成一格一格的。有人在裡面笑了一聲，說：「好機關。」然後，就再也沒有聲音了。" } },
-    reward: { exp: 800, money: 30_000, virtue: -30 },
+    reward: { item: { id: "tanzigong", count: 1 }, exp: 800, money: 30_000, virtue: -30 },
     against: ["sx-wuye"],
   },
   // ---------- everyday work in the places of the 話本 (owner 2026-12-22), all repeatable ----------
@@ -2843,7 +2843,7 @@ export const QUESTS: QuestDef[] = [
     intro: "呂方喊道：「那位帶弓的朋友！你手要是穩，站在山下，一箭把那團絨絛射斷了！別射著我的馬！」",
     done: "兩枝畫戟唰地分開，兩百多人齊聲喝采。呂方和郭盛都跳下馬來，對著你納頭便拜，又互相看了一眼。「其實，」呂方小聲說，「他戟法挺好的。」",
     goal: { secret: { room: "qz_ground", carry: "gong", minSkill: { id: "unarmed", level: 30 }, words: ["射", "放箭"], hint: "帶一把長弓到山下，手要穩（拳腳三十級），把絞在一起的絨絛射斷", text: "弓開如滿月，箭去似流星。那枝箭從紅影和白影中間穿過去，不偏不倚，正中絨絛。滿山忽然很靜，只有兩條豹尾慢慢地飄下來。" } },
-    reward: { exp: 1_200, pot: 800, virtue: 5 },
+    reward: { item: { id: "sanchaguan", count: 1 }, exp: 1_200, pot: 800, virtue: 5 },
   },
   {
     id: "sh-yaojiu", name: "藥酒救鐵牛", giver: "zhufu", askTopic: "李逵|救人|師父", minExp: 3_000,
@@ -3038,7 +3038,7 @@ export const QUESTS: QuestDef[] = [
     intro: "邢雲飛道：「他們今夜要來搜。我把它藏在牆裡了，你替我坐在屋裡，誰問都別開口！」",
     done: "邢雲飛抱著石頭，像抱著個失而復得的孩子：「我跟兒子說好了，我死了，拿它陪葬。它要是不願意，它自己會走。」",
     goal: { secret: { room: "stx_xing", night: true, waits: 24, hint: "夜裡坐在邢家，誰問都別開口", text: "火把把屋子照得通亮。有人拍桌子，有人掀床板。你看著牆角。牆縫裡，一絲白雲慢慢飄了出來，你把扇子移過去，輕輕地，擋住了它。" } },
-    reward: { exp: 800, pot: 500, virtue: 15 },
+    reward: { item: { id: "xiegongji", count: 1 }, exp: 800, pot: 500, virtue: 15 },
     against: ["stx-duoshi"],
   },
   {
@@ -3068,7 +3068,7 @@ export const QUESTS: QuestDef[] = [
     intro: "謝小娥道：「今夜他們弟兄聚飲，申春已經醉倒在裡間，我把門鎖了。申蘭，我一個人只怕按不住他。」她頓了頓，「你替我擋他的刀，剩下的，我自己來。」",
     done: "江州太守免了她的死罪。鄉里的大戶爭著來求親，她把頭髮剪了，披上一件粗布衣裳。臨走那天，她在江邊坐到天黑。你聽見她哭了，哭得像個十四歲的孩子。",
     goal: { kill: { npc: "shenlan", count: 1 } },
-    reward: { exp: 5_000, pot: 2_000, money: 15_000, virtue: 20 },
+    reward: { item: { id: "xiaoedao", count: 1 }, exp: 5_000, pot: 2_000, money: 15_000, virtue: 20 },
   },
   {
     id: "sz-yizhimei", name: "一枝梅", giver: "lanlong", askTopic: "無錫知縣|贓銀|畫梅", minExp: 800,
@@ -3158,7 +3158,7 @@ export const QUESTS: QuestDef[] = [
     intro: "孟獲道：「你今夜到瀘水邊去，把竹筏的藤索割了。別傷人。我要跟他面對面，再打一回。」",
     done: "竹筏散了一河。過了三天，對岸送來一擔酒，一封信，只有一行字：「水急，大王保重。」孟獲看了很久，把酒分給各洞的人喝了，自己沒有喝。他說：「這個人，真討厭。」",
     goal: { secret: { room: "nz_lu", night: true, words: ["割", "砍", "斷"], hint: "夜裡到瀘水邊，割斷竹筏的藤索", text: "藤索一根根斷開，竹子滾進黑水裡，一下就不見了。對岸有個哨兵提著燈，看著水面，沒有喊。他是個很年輕的人，大概也不想渡過來。" } },
-    reward: { exp: 2_500, pot: 1_000, money: 10_000 },
+    reward: { item: { id: "guduo", count: 1 }, exp: 2_500, pot: 1_000, money: 10_000 },
     against: ["sg-qiqin"],
   },
   {
@@ -3215,7 +3215,7 @@ export const QUESTS: QuestDef[] = [
     intro: "林沖從懷裡取出一封信，邊角都磨毛了：「寫了三年，沒敢寄。我家在東京，巷子裡，門前有棵老槐樹。你替我去敲一敲門。」",
     done: "林沖聽你說完，把那把桃木梳子握在手裡，握了很久。「三年了，」他說，「我竟沒有接她上山來。」教場上落起雪來。他走到場子中央，把一套槍從頭到尾使了一遍，使得極慢，極好，好像有人在旁邊看著。",
     goal: { secret: { room: "bj_lane", words: ["敲門", "敲", "林沖"], hint: "到東京的小巷，找到老槐樹下的那戶，敲一敲門", text: "開門的是隔壁的老婆婆。她看了看信封上的字，就把手在圍裙上擦了又擦。「林娘子不在了，」她說，「有三年了。太尉家逼她改嫁，她到最後，也只說自己是林家的人。」她從屋裡取出一把桃木梳子，放在你手心裡。" } },
-    reward: { exp: 900, pot: 700, virtue: 10 },
+    reward: { item: { id: "mianpao", count: 1 }, exp: 900, pot: 700, virtue: 10 },
   },
   {
     id: "lz-tingchao", name: "聽潮", giver: "luzhishen", askTopic: "偈言|師父|潮", minExp: 800,
@@ -3264,14 +3264,14 @@ export const QUESTS: QuestDef[] = [
     intro: "寧采臣道：「今夜你陪我們坐一坐。把劍囊掛在窗前，千萬別說話。」",
     done: "寧采臣和小倩一起探頭往囊裡看，裡面只有幾斗清水。小倩笑了，這是你第一次聽見她笑出聲音來。「沒事了，」她說，「我去燒飯。」寧采臣愣愣地看著她走過去，影子落在地上，淡淡的，可是有。",
     goal: { secret: { room: "lr_east", night: true, waits: 24, hint: "夜裡陪寧采臣坐著，劍囊掛在窗前，別說話", text: "有東西像飛鳥一樣落下來，眼睛像閃電，舌頭血紅，走到窗前，又退一步，伸爪去抓那個皮囊。皮囊格的一聲，脹得像兩個竹簍那麼大，裡頭探出半個身子，一把將牠揪了進去。然後，就安靜了，皮囊縮回原來那麼小。" } },
-    reward: { exp: 1_200, pot: 700, virtue: 5 },
+    reward: { item: { id: "jiannangjian", count: 1 }, exp: 1_200, pot: 700, virtue: 5 },
   },
   {
     id: "xh-xiancao", name: "盜仙草", giver: "bainiangzi", askTopic: "端午|雄黃酒|崑崙", minExp: 1_500,
     intro: "白娘子道：「我去過一次。守山的白鶴童子見了我就要啄，蛇是怕鶴的。你替我到玉虛宮前去，不用偷，也不用搶，你只告訴他，要仙草做什麼。」",
     done: "許宣咳了一聲，睜開眼睛，看見她，往後縮了一縮。白娘子手裡的藥碗輕輕晃了一下。她笑著說：「官人做了個惡夢，屋樑上不過是一條白綾。」許宣信了。等他睡著，她才轉過身去，擦了擦眼睛。",
     goal: { secret: { room: "kl_court", words: ["救人", "救"], hint: "到崑崙玉虛宮前，告訴白鶴童子要仙草做什麼", text: "白鶴童子張開翅膀，羽毛一根一根豎起來。聽完了，慢慢又收攏了。「一條蛇，」他說，「為了一個怕她的人？」身後有個老人的聲音笑道：「給她吧。這樣的傻子，山上沒有。」" } },
-    reward: { exp: 1_000, pot: 800, virtue: 5 },
+    reward: { item: { id: "xionghuang", count: 1 }, exp: 1_000, pot: 800, virtue: 5 },
   },
   {
     id: "rl-hehua", name: "兩幅荷花", giver: "wangmian", askTopic: "時知縣|差人|躲避", 
@@ -4274,5 +4274,27 @@ export const QUESTS_MORE: QuestDef[] = [
         ] },
     ] } },
     reward: { exp: 12_000, pot: 6_000 },
+  },
+  // ---------- batch b_arms.py ----------
+  {
+    id: "arm-chanzhang", name: "六十二斤", giver: "luzhishen", askTopic: "禪杖|打鐵的", minExp: 60_000,
+    intro: "「你到山寨的鐵爐去，跟打鐵的說一個斤數，叫他照舊打。」魯智深摸摸光頭，「灑家不識數，你算算。」",
+    done: "魯智深接過新的那條，舞了一趟，風聲呼呼。他把舊的那條敲直了，塞進你手裡：「瘦是瘦了點，將就。灑家用過的，不丟人！」",
+    goal: { secret: { room: "lsn_tielu", words: ["六十二", "62", "六二"], hint: "鐵爐邊的火正旺，打鐵的抬起頭來問你：「多少斤？」", text: "打鐵的鬆了一口氣：「這個數目好。再重，扛的人威風，走路的人遭罪。」他把一塊鐵夾進火裡，一直打到天黑。" } },
+    reward: { exp: 8_000, pot: 3_000, item: { id: "chanzhang", count: 1 } },
+  },
+  {
+    id: "arm-tiezhui", name: "賣肉的", giver: "shuoshu", askTopic: "竊符|信陵君", minExp: 50_000,
+    intro: "「可惜他的名字，如今叫得出來的人不多了。」說書先生在桌上寫了兩個字，又抹掉，「姓嘛，是紅的那個字；名嘛，是豬的那一年。汴河的州橋邊，從前就是賣肉的地方。」",
+    done: "說書先生把醒木輕輕放下：「他做完了那件事，後來怎麼樣，書上一個字也沒有。我猜，是回去賣肉了。」",
+    goal: { secret: { room: "bj_zhouqiao", words: ["朱亥", "猪亥"], hint: "州橋邊人來人往。對著這個賣過肉的地方，叫一聲那個人的名字。", text: "一個賣肉的老漢抬起頭來，看了你一會兒：「好久沒有人叫這個名字了。」他彎下腰，從案子底下拖出一樣東西，用油布包著，沉得兩隻手都發抖。「我太公說，有人叫得出來，就給他。」" } },
+    reward: { exp: 8_000, pot: 3_000, item: { id: "tiezhui", count: 1 } },
+  },
+  {
+    id: "arm-tonggong", name: "第十支箭", giver: "liehu", askTopic: "羿|紅色的弓|十個太陽", minExp: 40_000,
+    intro: "「他的弓還在。射得準的人我見多了，那把弓不認射得準的。」獵戶指指東邊，「你帶上弓，趕在日出的時候，到海邊那座望鰲崖上去。太陽出來了，你自己看著辦。」",
+    done: "獵戶看著那把紅色的弓，數了數上面的刻痕，數到九，就停住了。「我就說嘛，」他很高興，「要是十支都射完了，我們打什麼獵，連天都沒有得亮。」",
+    goal: { secret: { room: "ja_cliff", shichen: [2, 3], words: ["不射", "放下", "放低", "收", "留", "算了"], hint: "日出的時候，站在望鰲崖上，手裡拿著弓。海上只有一個太陽。", text: "你把弓放低了。太陽一點一點地從海裡升起來，照在你臉上，暖的。海風裡，好像有個人笑了一聲，把一樣東西靠在你身後的石頭上。你回過頭，只看見一把弓，紅得像剛剛染過。" } },
+    reward: { exp: 7_000, pot: 2_500, item: { id: "tonggong", count: 1 } },
   },
 ];

@@ -1,7 +1,7 @@
 // Going about together and fighting smart (ES2 team, follow, guard, charge, wimpy, estimate).
 import type { Action, Game, Player, Result } from "../game.js";
 import { effLevel } from "../martial.js";
-import { attackBasic, power, special, strike, type Fighter } from "../combat.js";
+import { attackBasic, power, special, strike, versus, type Fighter } from "../combat.js";
 import type { Move } from "../skills.js";
 import { DIRS, type DirId } from "../rooms.js";
 
@@ -109,7 +109,7 @@ function blowWorth(a: Fighter, d: Fighter): number {
   const mean = (f: (x: Move) => number | undefined) => (moves.length ? moves.reduce((t, x) => t + (f(x) ?? 0), 0) / moves.length : 0);
   const ap = power(lv, a.m.exp, a.attrs.str) * (100 + mean((x) => x.hit) + (a.gives?.attack ?? 0)) / 100, dp = power(effLevel(d.m, "dodge"), d.m.exp, d.attrs.dex), pp = power(effLevel(d.m, "parry"), d.m.exp, d.attrs.str);
   const lands = (ap / (ap + dp)) * (1 - pp / 2 / (ap + pp)), inner = a.m.jiali > 0 && a.m.neili >= a.m.jiali ? a.m.jiali : 0;
-  return lands * Math.max(1, (a.attrs.str + lv + (a.weapon?.damage ?? 0)) * 0.75 * (100 + mean((x) => x.dmg)) / 100 + inner - d.armor);
+  return lands * Math.max(1, (a.attrs.str + lv + (a.weapon?.damage ?? 0)) * 0.75 * (100 + mean((x) => x.dmg)) / 100 + inner - d.armor) * (1 + versus(a, d) / 100);
 }
 /** How many times sooner `them` would wear `me` down than I them: 1 is an even fight (measured over 900 fights, 2026-12-23: tools/odds.mjs).
  *  Before, only skill was compared, not the blade in one's hand or how much a body can take, and a bandit who won nine of ten looked like one's equal. */

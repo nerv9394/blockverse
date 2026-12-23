@@ -20,6 +20,11 @@ export interface Fighter {
   /** What the gear adds, in percent, and what the weapon itself leaves (rules/gear.ts). */
   gives?: { attack: number; dodge: number; parry: number };
   leaves?: { id: string; chance: number; ticks: number };
+  /** From the gear too: more harm to a kind of being, 氣 won back, conditions kept off (ItemDef). `tags`: what kind of being this is. */
+  against?: Record<string, number>;
+  drinks?: number;
+  shuns?: string[];
+  tags?: string[];
   /** Own attack texts used when barehanded (beasts). */
   moves?: Move[];
   /** Own dodge / block texts (beasts). */
@@ -89,6 +94,8 @@ function hitWord(dmg: number, max: number, weapon: boolean): string {
 /** For special moves (絕招): the move to use instead of a random one, and extra hit / damage in percent. */
 export interface StrikeOptions { move?: Move; hit?: number; dmg?: number }
 
+/** How much more a's gear does to such a one as d, in percent. */
+export const versus = (a: Fighter, d: Fighter): number => (a.against ? Math.max(0, ...(d.tags ?? []).map((t) => a.against![t] ?? 0)) : 0);
 export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeOptions = {}): Blow {
   const basic = attackBasic(a);
   const sp = basic ? special(a, basic.id) : undefined;
@@ -157,7 +164,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
       }
     }
   }
-  dmg = Math.max(1, Math.floor((dmg - d.armor) * bodyFactor(d.m, "harm")));
+  dmg = Math.max(1, Math.floor((dmg - d.armor) * bodyFactor(d.m, "harm") * (1 + versus(a, d) / 100)));
   if (d.m.ward) dmg = Math.max(1, Math.floor(dmg / 2)); // a 護身符
   d.m.qi.cur -= dmg;
   d.m.qi.eff = Math.max(0, d.m.qi.eff - Math.floor(dmg / (a.weapon ? 3 : 5)));
@@ -165,13 +172,14 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
   text += `\n${hitWord(dmg, d.m.qi.max, !!a.weapon && !basic?.blunt)}`;
   if (shaken) text += `\n${tr("$n被這一擊震得心神失守，一時呆住了！")}`;
   if (rebound) text += `\n${rebound * 4 >= a.m.qi.max ? tr("$N的內力撞上$n深厚的內功，竟被原路震了回來，$N胸口如遭重擊，「哇」地噴出一口鮮血！") : tr("$N只覺一股反震之力從$n身上湧回，震得手臂發麻，氣血翻湧！")}`;
-  if (move.condition && rand() < (move.condition.chance ?? 1)) {
+  if (a.drinks) a.m.qi.cur = Math.min(a.m.qi.eff, a.m.qi.cur + Math.ceil(dmg * a.drinks / 100));
+  if (move.condition && !d.shuns?.includes(move.condition.id) && rand() < (move.condition.chance ?? 1)) {
     const c = (d.m.conditions ??= {});
     c[move.condition.id] = Math.max(c[move.condition.id] ?? 0, move.condition.ticks);
     blowCondition = move.condition.id;
   }
   const leaves = a.leaves ?? basic?.leaves;
-  if (leaves && !blowCondition && !d.m.conditions?.[leaves.id] && !opts.move && rand() < leaves.chance) {
+  if (leaves && !d.shuns?.includes(leaves.id) && !blowCondition && !d.m.conditions?.[leaves.id] && !opts.move && rand() < leaves.chance) {
     (d.m.conditions ??= {})[leaves.id] = leaves.ticks;
     blowCondition = leaves.id;
   }

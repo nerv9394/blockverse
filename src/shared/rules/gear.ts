@@ -35,13 +35,16 @@ export function takeOff(m: Martial, id: string): void {
 
 /** The most that gear may add to any one side, in percent. */
 export const GEAR_MAX = 40;
-export interface Gear { armor: number; gives: Required<Gives>; sets: { set: SetDef; n: number }[] }
+export interface Gear { armor: number; gives: Required<Gives>; against?: Record<string, number>; drinks?: number; shuns?: string[]; sets: { set: SetDef; n: number }[] }
 export function gearOf(p: Player): Gear {
   const m = p.martial, gives = { attack: 0, dodge: 0, parry: 0 };
   const add = (g?: Gives) => { for (const k of ["attack", "dodge", "parry"] as const) gives[k] += g?.[k] ?? 0; };
   const on = [...wornIds(m), ...(m?.wield ? [m.wield] : [])].filter((id) => p.inventory[id] > 0);
-  let armor = 0;
-  for (const id of on) { const it = C.items.get(id); armor += it?.armor ?? 0; add(it?.gives); }
+  let armor = 0, drinks = 0;
+  const against: Record<string, number> = {}, shuns: string[] = [];
+  for (const id of on) { const it = C.items.get(id); armor += it?.armor ?? 0; add(it?.gives);
+    for (const [t, n] of Object.entries(it?.against ?? {})) against[t] = (against[t] ?? 0) + n;
+    drinks += it?.drinks ?? 0; shuns.push(...(it?.shuns ?? [])); }
   const sets: Gear["sets"] = [];
   const pieces = (ids: string[], set: SetDef) => new Set(ids.filter((id) => C.items.get(id)?.set === set.id).map(plain)).size;
   for (const set of C.sets.list()) {
@@ -54,9 +57,14 @@ export function gearOf(p: Player): Gear {
     add(best);
   }
   for (const k of ["attack", "dodge", "parry"] as const) gives[k] = Math.min(GEAR_MAX, gives[k]);
-  return { armor, gives, sets };
+  return { armor, gives, sets, ...(Object.keys(against).length ? { against } : {}), ...(drinks ? { drinks } : {}), ...(shuns.length ? { shuns } : {}) };
 }
 
+/** 兵器譜: a thing with a story is written down once had. */
+export function keepStory(m: Martial, id: string): void {
+  const base = plain(id)!;
+  if (C.items.get(base)?.story && !m.keeps?.includes(base)) (m.keeps ??= []).push(base);
+}
 const better = (id: string, grade: number): string => (grade && C.items.has(`${id}~${grade}`) ? `${id}~${grade}` : id);
 /** What comes off the anvil: with skill beyond the recipe's need, now and then something better than plain. */
 export function forged(id: string, over: number, roll: number): string {

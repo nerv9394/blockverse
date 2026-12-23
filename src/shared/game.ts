@@ -20,7 +20,7 @@ import { QUEST_WORDS } from "./data/quests.js";
 import type { ReactionDef, ReactionTrigger } from "./reactions.js";
 import { bareName } from "./socials.js";
 import { addGround, itemRules } from "./rules/items.js";
-import { amountOf, dropped, forged, plainAgain, takeAny, gearOf, gearRules, isWorn, plain, putOn, takeOff, wornIds } from "./rules/gear.js";
+import { amountOf, dropped, forged, keepStory, plainAgain, takeAny, gearOf, gearRules, isWorn, plain, putOn, takeOff, wornIds } from "./rules/gear.js";
 import { arenaRules, arenaTick } from "./rules/arena.js";
 import { ORE, ORE_CHANCE, ORE_EXP } from "./data/gear.js";
 import { talkRules } from "./rules/talk.js";
@@ -559,6 +559,7 @@ export class Game {
       const gear = gearOf(p);
       return {
         id, name: p.name, x: p.x, y: p.y, m: p.martial, attrs: p.character.attrs, armor: gear.armor, gives: gear.gives, leaves: w?.leaves, player: true,
+        against: gear.against, drinks: gear.drinks, shuns: gear.shuns, ...(p.martial.cultivator ? { tags: ["修士"] } : {}),
         weapon: w?.weapon ? { name: w.name, kind: w.weapon.kind, damage: w.weapon.damage } : undefined,
       };
     }
@@ -566,7 +567,7 @@ export class Game {
     const def = s && C.npcs.get(s.id);
     if (!s || !def || s.dead || !this.about(def, s)) return undefined;
     s.m ??= this.martialOf(def);
-    return { id, name: s.as ?? def.name, x: s.x, y: s.y, m: s.m, attrs: npcAttrs(def), armor: 0, weapon: s.as ? s.arms : def.weapon, moves: def.moves, defend: def.defend, player: false };
+    return { id, name: s.as ?? def.name, x: s.x, y: s.y, m: s.m, attrs: npcAttrs(def), armor: 0, weapon: s.as ? s.arms : def.weapon, moves: def.moves, defend: def.defend, player: false, tags: def.tags };
   }
 
   /** An NPC's strength: his record, grown by what he learnt here. */
@@ -1159,6 +1160,7 @@ export class Game {
         if (r.cultivator && !mm.cultivator) { mm.cultivator = true; mm.realm = 0; got.push(tr("仙緣（從此踏上修道之路，境界：{0}）", tr(C.realms.list()[0]?.name ?? ""))); }
         const ended = actives(log).find((x) => x.id === q.id)?.ending;
         if (ended) (log.ends ??= {})[q.id] = ended;
+        if (r.item) keepStory(mm, r.item.id);
         const note = log.done[q.id] ? undefined : noteOf(q.id);
         if (note) this.emit({ to: p.id, text: tr("（《長生錄》{0}：{1}）", note.volume, note.line) });
         log.done[q.id] = (log.done[q.id] ?? 0) + 1;
@@ -1321,6 +1323,7 @@ export class Game {
             if (known && this.after(n.s, `hi:${p.id}${known === n.def.greet ? "" : "+"}`, 90)) this.emit({ to: p.id, text: say(n.def, known) });
           }
         }
+        this.oweStory(p);
         greetAgain(this, p, this.react("enter", p));
         return { ok: true };
       }
@@ -1485,6 +1488,7 @@ export class Game {
       const m = p.martial;
       if (!m || !p.character) continue;
       growPools(m);
+      if (this.time % 5 === 0) for (const id of Object.keys(p.inventory)) if (p.inventory[id] > 0) keepStory(m, id);
       recover(m, p.character.attrs, this.time, hurtPools(m));
       const full = mealTick(m);
       if (full) this.emit({ to: p.id, text: full });
@@ -1531,6 +1535,18 @@ export class Game {
     if (Object.keys(cool).length > 60) for (const k of Object.keys(cool)) if (cool[k] <= this.time) delete cool[k];
     cool[key] = this.time + ticks;
     return true;
+  }
+  /** Stories done before their thing was put in (2026-12-23): the giver hands it over at the next visit, once. */
+  private oweStory(p: Player): void {
+    const m = p.martial, log = m?.quests;
+    if (!m || !log) return;
+    for (const n of this.npcsAt(p.x, p.y)) for (const q of C.quests.list()) {
+      const it = q.giver === n.def.id && q.reward.item && log.done[q.id] ? C.items.get(q.reward.item.id) : undefined;
+      if (!it?.story || m.keeps?.includes(it.id)) continue;
+      keepStory(m, it.id);
+      p.inventory[it.id] = (p.inventory[it.id] ?? 0) + 1;
+      this.emit({ to: p.id, text: tr("{0}叫住你：「上回「{1}」那件事，還欠你一樣東西。」（得到{2}）", n.def.name, q.name, it.name), scene: true });
+    }
   }
   /** What he has to say on seeing one of p's people (data/firstsight.ts). */
   firstSight(p: Player, def: NpcDef): string | undefined { return def.greets?.[p.character?.race ?? ""]; }

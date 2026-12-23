@@ -37,6 +37,7 @@ import { TILES } from "./data/tiles.js";
 import { OWN_SIGHTS, type OwnSight } from "./data/ownsights.js";
 import { LONGLIFE, THREAD, type LongVolume } from "./data/longlife.js";
 import { GEAR, SETS, withGrades } from "./data/gear.js";
+import { STORY_ARMS, TOLD } from "./data/storyarms.js";
 import { ITEMS } from "./data/items.js";
 import { RECIPES } from "./data/recipes.js";
 import { GENDERS, RACES } from "./data/races.js";
@@ -85,6 +86,14 @@ export interface ItemDef {
   gives?: Gives;
   /** A weapon of its own kind of harm: a blow may leave this condition (instead of what its kind leaves). */
   leaves?: { id: string; chance: number; ticks: number };
+  /** More harm, in percent, to those with this tag (妖怪, 野獸, 鬼, 賊, 惡霸, 修士). */
+  against?: Record<string, number>;
+  /** This much of the harm done comes back as 氣, in percent. */
+  drinks?: number;
+  /** Conditions that never take hold of whoever wears it. */
+  shuns?: string[];
+  /** Comes from a story, not from a shop (data/storyarms.ts): kept in 兵器譜. */
+  story?: boolean;
   /** A thing as it comes off the beast: never better or worse made, so it has no grades. */
   raw?: boolean;
   /** The set it belongs to (C.sets). */
@@ -145,7 +154,7 @@ export const DUG_TILE = "dirt";
 
 export const C = {
   tiles: new Registry<TileDef>("tiles", TILES),
-  items: new Registry<ItemDef>("items", withGrades([...ITEMS, ...GEAR])),
+  items: new Registry<ItemDef>("items", withGrades([...ITEMS, ...GEAR, ...STORY_ARMS].map((i) => (TOLD[i.id] ? { ...i, desc: TOLD[i.id], story: true } : i)))),
   sets: new Registry<SetDef>("sets", SETS),
   longlife: new Registry<LongVolume>("longlife", LONGLIFE),
   thread: new Registry<{ id: string; sign: string }>("thread", THREAD),
@@ -203,6 +212,8 @@ export function checkContent(): string[] {
   for (const i of C.items.list()) if (i.places) need(C.tiles.has(i.places), `item ${i.id}: places ${i.places}`);
   for (const i of C.items.list()) {
     if (i.set) need(C.sets.has(i.set), `item ${i.id}: set ${i.set}`);
+    for (const x of i.shuns ?? []) need(C.conditions.has(x), `item ${i.id}: shuns ${x}`);
+    for (const x of Object.keys(i.against ?? {})) need(x === "修士" || C.npcs.list().some((n) => n.tags?.includes(x)), `item ${i.id}: against ${x}`);
     if (i.leaves) need(C.conditions.has(i.leaves.id), `item ${i.id}: leaves ${i.leaves.id}`);
   }
   for (const s of C.sets.list()) need(C.items.filter((i) => i.set === s.id && !i.base).length >= Math.max(...s.steps.map((x) => x.n)), `set ${s.id}: too few pieces`);

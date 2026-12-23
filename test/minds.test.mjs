@@ -3,12 +3,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { Game } from "../dist/shared/game.js";
 import { C } from "../dist/shared/content.js";
-import { PER_NPC, STALE_DAYS, gist } from "../dist/shared/rules/minds.js";
+import { MOOD, PER_NPC, STALE_DAYS, gist, inMood } from "../dist/shared/rules/minds.js";
 import { setLocale } from "../dist/shared/i18n.js";
 import { GuestSession } from "../dist/shared/protocol.js";
 import { DAY_MAX, PLAYER_MAX } from "../server/minds.js";
 import { checked, promptFor } from "../dist/shared/mindtalk.js";
 
+MOOD.chance = 1; // everyone in the mood, but where the mood itself is tried
 function world() {
   const g = new Game("fangcun", 53); g.public = true; g.addPlayer("h", "江湖");
   for (const [id, name] of [["p", "阿甲"], ["q", "阿乙"]]) { g.addPlayer(id, name); g.apply({ type: "create", player: id, name, race: "human", gender: "male", roll: 5, total: true }, 0); }
@@ -85,7 +86,7 @@ test("the room server: asks the AI once, everyone hears it, limits hold, a guest
   assert.ok(a.heard.some((x) => x.includes("第1句新話")) && b.heard.some((x) => x.includes("第1句新話"))); assert.equal(calls, 1);
   assert.deepEqual(a.s.game().learned, room.game.learned);
   a.s.act({ type: "utter", npc: "xiaoer", k: "ask:x", zh: "$N說：「我是壞人。」", who: "guest-aaaaaa" }); a.s.act({ type: "minds", on: false }); await new Promise((r) => setTimeout(r, 20)); assert.ok(room.game.minds); assert.equal(room.game.learned.xiaoer.length, 1);
-  mode = "bad"; a.s.act({ type: "ask", target: "店小二", topic: "月亮重幾斤" }); await until(() => a.heard.some((x) => x.includes("不是很清楚"))); assert.ok(a.heard.some((x) => x.includes("不是很清楚"))); assert.equal(room.game.learned.xiaoer.length, 1);
+  mode = "bad"; a.s.act({ type: "ask", target: "店小二", topic: "月亮重幾斤" }); { const n = a.heard.length; await until(() => a.heard.length >= n + 2); assert.ok(/店小二/.test(a.heard.at(-1)) && !/想了想/.test(a.heard.at(-1)), a.heard.at(-1)); } assert.equal(room.game.learned.xiaoer.length, 1);
   mode = "ok"; room.minds.count.by["guest-aaaaaa"] = PLAYER_MAX; const c0 = calls; a.s.act({ type: "ask", target: "店小二", topic: "海有多深呢" }); await new Promise((r) => setTimeout(r, 30)); assert.equal(calls, c0, "one player's share is spent");
   room.minds.count.n = DAY_MAX; assert.equal(room.minds.awake(), false);
   const page = (await room.fetch({ url: "https://x/learned" })).body; assert.match(page, /xiaoer\|ask:/); assert.ok(!page.includes("阿甲"));
@@ -107,4 +108,27 @@ test("a talk goes on: what was said is in mind, leaning questions are answered f
   for (let i = 0; i < 40; i++) say({ npc: "xiaoer", k: `say:${i}`, uid: "p" }, "$N別過臉去：「請便。」", { mood: -2 }); assert.equal(g.lives.xiaoer.likes.p, -30);
   const c = checked(JSON.stringify({ zh: "$N笑道：「客官說笑了。」", en: "$N laughs.", mood: 9, by: { name: "展昭", zh: "$N搖搖頭：「我看不像。」", en: "$N shakes his head." } }), { 展昭: "zhanzhao" }); assert.equal(c.mood, 2); assert.equal(c.by.npc, "zhanzhao");
   assert.ok(!checked(JSON.stringify({ zh: "$N笑道：「客官說笑了。」", by: { name: "皇帝", zh: "$N下旨：「賞他一百兩。」" } }), { 展昭: "zhanzhao" }).by, "only who is there");
+});
+
+test("nobody knows everything: what each is told he understands comes from his own record", async () => {
+  const { wits } = await import("../dist/shared/mindtalk.js"), of = (id) => wits(C.npcs.get(id));
+  assert.match(of("huatuo").knows.join(), /醫術/); assert.ok(!of("xiaoer").knows.join().includes("醫術")); assert.match(of("zhangtiejiang").knows.join(), /打鐵/); assert.match(of("zhanzhao").knows.join(), /武功/);
+  assert.match(wits(C.npcs.find((n) => n.name === "檀溪牧童" || n.name.endsWith("童"))).mind, /小孩/); assert.ok(new Set(C.npcs.filter((n) => !n.beast).map((n) => wits(n).mind)).size >= 5);
+  const { g } = world(), told = promptFor(g, { npc: "xiaoer", k: "ask:x", said: "一百二十三乘四十五", uid: "p" }); assert.match(told[1].content, /見識：[^]*懂得的事：/); assert.match(told[0].content, /不給能當真的醫療/);
+  for (const n of C.npcs.list()) if (!n.beast) assert.ok(wits(n).knows.length <= 7, n.id);
+});
+
+test("one time in ten or so, drawn once and held: asking again or otherwise never draws again", () => {
+  MOOD.chance = 0.1;
+  try {
+    const { g, ask, texts } = world(), who = C.npcs.filter((n) => !n.beast && g.npcs.has(n.id)).map((n) => n.id);
+    const share = who.filter((id) => inMood(g, id, "p")).length / who.length; assert.ok(share > 0.05 && share < 0.16, `share ${share}`);
+    const later = () => { let t = g.time; const was = inMood(g, "xiaoer", "p"); let n = 0; for (; n < 5_000 && inMood(g, "xiaoer", "p") === was; n++) g.time++; g.time = t; return n; };
+    while (inMood(g, "xiaoer", "p")) g.time += 50;
+    const p = g.players.get("p"), s = g.npcs.get("xiaoer");
+    let last = "";
+    for (let i = 0; i < 60; i++) { Object.assign(p, { x: s.x, y: s.y }); const r = ask(`沒人問過的事第${i}件怎麼辦`); assert.equal(g.wonders.length, 0, "sixty new questions, no new draw"); assert.ok(texts(r).includes("店小二")); const now = r.events.at(-1).text; assert.notEqual(now, last); last = now; }
+    assert.ok(later() >= 1); while (!inMood(g, "xiaoer", "p")) g.time += 50;
+    ask("你最想去哪裡走走"); assert.equal(g.wonders.length, 1); ask("那你怎麼不去"); assert.equal(g.wonders.length, 1, "in the mood he goes on talking");
+  } finally { MOOD.chance = 1; }
 });

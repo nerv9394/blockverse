@@ -185,10 +185,11 @@ pick runs as if typed, shown as "AI 理解為"; otherwise the normal guesses app
 characters) are understood without any AI. No keys, no servers; the game never depends on it.
 
 **Chrome AI again** (2026-12-23, owner: 「用 chrome ai 即可，但之前應該 hints 唔夠，打 cmd 都亂 convert」; 「chrome ai 可以問任何嘢，但 game 優先處理」). The order is
-command → 軍師 → the AI picks a command → the AI answers freely. A line that starts with a command word never reaches it (a wrong usage used to). `shared/suggest.ts` makes
+command → 軍師 → the AI picks a command → someone here is asked. A line that starts with a command word never reaches it (a wrong usage used to). `shared/suggest.ts` makes
 at most 30 candidates, nearest first, each explained in English (the model takes no Chinese officially), with the place, people and bag; the model gives
-`{best, second, sure}` as numbers, with worked examples in client/ai.ts. Only a sure and `safe` pick runs by itself; the rest are buttons. `ai <問題>`, 再問 AI
-and any question nobody else could answer open a talk (`aiTalk`), given what the game knows (`factsFor`); its words never act on the game.
+`{best, second, sure}` as numbers, with worked examples in client/ai.ts. Only a sure and `safe` pick runs by itself; the rest are buttons. There is no free AI chat (owner 2026-12-23:
+「問 AI 額外問題要對 npc 問，再按 npc 性格回應，不是自由 AI chat」): 問問這裡的人 puts it to someone here, who answers in character and only within his
+own wits (`wits` in mindtalk.ts). Under what an AI thought up stands small print (`--fine`): 虛構回應，不可作真實參考.
 
 **軍師** (2026-12-23, owner: 「ai 輔助功能 現在完全無用，please improve」): phones have no built-in model, so the switch above never appeared there, and it
 answered nothing anyway. `shared/advice.ts` (pure; words and fixed answers in data/advice.ts) needs no model and no network: `advise(game, player, line, ctx)`

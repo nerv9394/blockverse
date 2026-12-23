@@ -69,7 +69,6 @@ export async function aiStart(onProgress?: (share: number) => void): Promise<boo
 }
 
 export function aiStop(): void {
-  aiForget();
   try { base?.destroy(); } catch { /* ignore */ }
   base = null;
 }
@@ -96,42 +95,6 @@ export async function aiPick(prompt: string, count: number): Promise<AiPick | nu
     clearTimeout(timer);
     if (s) { try { s.destroy(); } catch { /* ignore */ } }
   }
-}
-
-// ---------- anything else (owner 2026-12-23: 「chrome ai 可以問任何嘢，但 game 優先處理」) ----------
-
-const TALK = `You are a friendly helper inside 方寸江湖, a text game of old China. The player may ask you anything, about the game or about the real world.
-- Answer in the language of the question. If it is Chinese, answer in Traditional Chinese.
-- Be short: at most four sentences, plain text, no lists, no markdown.
-- For a question about the game, use only the GAME FACTS given with it. If they do not say, reply that you do not know and suggest exploring or asking people in the game. Never invent places, people, commands or rewards.
-- For other questions, answer from general knowledge, and say so when you are not sure.
-- You cannot act in the game or see the internet.`;
-let talk: any = null;
-
-/** Drop what was said so far. */
-export function aiForget(): void {
-  try { talk?.destroy(); } catch { /* ignore */ }
-  talk = null;
-}
-/** A free answer, remembering the talk so far; `onText` gets it as it grows. Null if it failed or said nothing. */
-export async function aiTalk(question: string, facts: string, onText: (all: string) => void): Promise<string | null> {
-  if (!base) return null;
-  const stop = new AbortController();
-  let timer = setTimeout(() => stop.abort(), 30_000), all = "";
-  try {
-    talk ??= await api().create({ ...OPTIONS, initialPrompts: [{ role: "system", content: TALK }] });
-    const stream = talk.promptStreaming(`GAME FACTS:\n${facts}\n\nQUESTION: ${question}`, { signal: stop.signal });
-    for await (const part of stream) {
-      clearTimeout(timer); timer = setTimeout(() => stop.abort(), 30_000);
-      all += part;
-      onText(all);
-      if (all.length > 1_500) { stop.abort(); break; }
-    }
-  } catch {
-    // a talk that broke is begun afresh next time; what came through is still worth reading
-    aiForget();
-  } finally { clearTimeout(timer); }
-  return all.trim() || null;
 }
 
 /** A person's own words for something new (rules/minds.ts), thought up by this computer's AI: the raw answer, or "" if none came. */

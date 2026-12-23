@@ -5,6 +5,8 @@
 import { C } from "../content.js";
 import type { Action, Game, NpcState, Player, Result } from "../game.js";
 import { locale, t as tr } from "../i18n.js";
+import { wits } from "../mindtalk.js";
+import { hash2 } from "../noise.js";
 import type { NpcDef } from "../npcs.js";
 import { asPerson, feeling, remembers, warm } from "./kin.js";
 
@@ -20,6 +22,29 @@ export const TALK_BEATS = 150, TURNS = 3;
 /** Something new done to someone, waiting for an answer. */
 export interface Wonder { npc: string; k: string; said: string; uid: string }
 
+/** Whether someone has more to say than usual to this player (owner 2026-12-23: 「按機率觸發，可能 10 次先有一次」; 「禁玩家特意觸發，所以決定咗會維持一段時間」): drawn
+ *  once for each two of them and held for `beats` (half an hour), so asking again, or asking something else, never draws again. Nothing shows it. */
+export const MOOD = { chance: 0.1, beats: 900 };
+const num = (s: string): number => [...s].reduce((a, c) => (Math.imul(a, 31) + c.codePointAt(0)!) | 0, 7);
+export function inMood(g: Game, npc: string, uid: string): boolean {
+  const who = num(`${npc}|${uid}`), part = Math.floor((g.time + (Math.abs(num(npc)) % MOOD.beats)) / MOOD.beats);
+  return hash2(who, part, g.world.seed) < MOOD.chance;
+}
+/** What people say when there is nothing more to be had from them: written lines, by the kind of head they have. */
+const SHRUGS: Record<string, string[]> = {
+  child: ["「不知道耶。」{0}說完，又低頭玩自己的去了。", "{0}眨眨眼睛：「你問我呀？我還想問你呢。」", "{0}想也不想就搖頭：「大人的事，我不懂。」"],
+  learned: ["{0}沉吟片刻：「此事說來話長，改日再談吧。」", "{0}微微一笑，沒有接話。", "{0}搖搖頭：「知之為知之，不知為不知。這個，我不敢亂說。」"],
+  road: ["{0}聳聳肩：「江湖上什麼事都有，這個我可說不準。」", "{0}擺擺手：「問我？我只知道自己那點事。」", "{0}看了你一眼：「你倒是愛打聽。」"],
+  trade: ["{0}陪著笑：「這個嘛，小的真不清楚。您要不要看看別的？」", "{0}手上沒停：「忙著呢，改天再聊。」", "{0}壓低聲音：「客官，話不能亂說，生意還要做的。」"],
+  plain: ["{0}撓撓頭：「這我哪知道。」", "{0}「嗯」了一聲，也不知道聽進去沒有。", "{0}笑笑：「我就是個過日子的人，這種事你問別人去。」"],
+};
+function shrug(g: Game, id: string, def: NpcDef, uid: string): string {
+  // not the same words twice in one talk
+  const list = g.talks[talkKey(id, uid)] ?? [], used = list.map((x) => x.zh), all = SHRUGS[wits(def).kind], left = all.filter((x) => !used.includes(x)), from = left.length ? left : all;
+  const line = from[Math.floor(g.rand() * from.length)], last = list[list.length - 1];
+  if (last && !last.zh) last.zh = line;
+  return tr(line, def.name);
+}
 /** The chance that an old question is thought about afresh, by how many lines it has already. */
 const AFRESH = [1, 0.3, 0.12];
 /** After so many days a line may be thought over (owner: 「一段日子可以再 review」): the new one takes its place. */
@@ -88,8 +113,14 @@ export function wonder(g: Game, p: Player, s: Pick<NpcState, "id" | "x" | "y" | 
   const personal = k.startsWith("own:") || k.startsWith("say:");
   noteTurn(g, s.id, p.id, k.startsWith("social:") ? `（${said}）` : k.startsWith("give:") ? `（送上${said}）` : said, "");
   if (f && !personal) k += `@${f}`;
-  const old = personal ? [] : recall(g, def.id, k), stale = old.some((l) => g.mindDay - (l.d ?? 0) > STALE_DAYS), again = Math.max(AFRESH[old.length] ?? 0, stale ? STALE_CHANCE : 0);
+  const old = personal ? [] : recall(g, def.id, k), stale = old.some((l) => g.mindDay - (l.d ?? 0) > STALE_DAYS), more = inMood(g, s.id, p.id), again = more ? Math.max(AFRESH[old.length] ?? 0, stale ? STALE_CHANCE : 0) : 0;
   if (old.length && g.rand() >= again) { const l = old[Math.floor(g.rand() * old.length)]; utter(g, s, def, l, p.name); felt(g, s.id, p.id, l); return true; }
+  if (!more) {
+    // the usual: a word or two and no more
+    if (k.startsWith("own:")) g.emit({ at: [s.x, s.y], text: remembers(g, def, p) });
+    else if (/^(?:ask|say):/.test(k)) g.emit({ at: [s.x, s.y], text: shrug(g, s.id, def, p.id) });
+    return true;
+  }
   if (k.startsWith("ask:") || personal) g.emit({ at: [s.x, s.y], text: tr("{0}想了想……", def.name) });
   g.wonders.push({ npc: s.id, k: old[0]?.k ?? k, said: said.slice(0, 60), uid: p.id });
   return true;
@@ -105,7 +136,7 @@ export function mindRules(g: Game, a: Action): Result | undefined {
     const old = recall(g, def.id, a.k);
     if (a.k.startsWith("own:") && asker) g.emit({ at: [s.x, s.y], text: remembers(g, def, asker) });
     else if (old.length) utter(g, s, def, old[Math.floor(g.rand() * old.length)], who);
-    else if (/^(?:ask|say):/.test(a.k)) g.emit({ at: [s.x, s.y], text: tr("{0}說：{1}", def.name, tr("「這件事……我不是很清楚。」")) });
+    else if (/^(?:ask|say):/.test(a.k)) g.emit({ at: [s.x, s.y], text: shrug(g, s.id, def, String(a.who)) });
     return { ok: true };
   }
   const l: Learned = { k: a.k, zh: a.zh.slice(0, LINE_MAX), d: g.mindDay, ...(typeof a.en === "string" && a.en ? { en: a.en.slice(0, LINE_EN_MAX) } : {}) };

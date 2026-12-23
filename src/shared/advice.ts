@@ -321,12 +321,6 @@ export function advise(g: Game, p: Player, raw: string, ctx: AdviceCtx): Advice 
   return (art ? fromHelp(s) ?? teachText(g, p, art.r.id, ctx) : aboutPlace(g, s, ctx, p) ?? fromHelp(s)) ?? null;
 }
 
-/** What the game knows about a question, for an AI that answers in its own words: one's state, the 軍師's answer, the nearest help lines. */
-export function factsFor(g: Game, p: Player, q: string, ctx: AdviceCtx): string {
-  const m = p.martial!, a = advise(g, p, q, ctx), h = fromHelp(q.toLowerCase());
-  return [`${p.name}: ${rankOf(m.exp, m)}, ${tr("經驗")} ${m.exp}, ${tr("潛能")} ${m.pot}, ${tr("內力")} ${m.maxNeili}, ${formatMoney(m.money)}`, a?.text, h && h.text !== a?.text ? h.text : ""].filter(Boolean).join("\n").slice(0, 1_200);
-}
-
 /** The questions offered as buttons. */
 export const ASKED: { label: string; ask: string }[] = [
   { label: "怎麼變強？", ask: "變強" }, { label: "內力怎麼練？", ask: "內力" }, { label: "該學什麼？", ask: "潛能" }, { label: "兵器護甲", ask: "裝備" },

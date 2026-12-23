@@ -31,8 +31,6 @@ export type Parsed =
   | { kind: "guide" }
   /** 軍師: a question in one's own words, or none (what to do now). */
   | { kind: "advise"; text: string }
-  /** Anything at all, put to the browser's own AI. */
-  | { kind: "askai"; text: string }
   | { kind: "socials" }
   | { kind: "recipes" }
   | { kind: "help"; topic?: string }
@@ -324,8 +322,6 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "hp" };
     case "time":
       return { kind: "time" };
-    case "askai":
-      return { kind: "askai", text: rest };
     case "advise":
       return { kind: "advise", text: rest };
     case "guide":

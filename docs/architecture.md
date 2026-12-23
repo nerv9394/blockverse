@@ -182,6 +182,9 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
   mindtalk.ts tells the model who he is, from what the game says openly (books, what he knows, what others say of him, his place, a temper for the nameless) and
   checks the answer (`checked`: Traditional Chinese, length, banned names). Kept apart from the story: own store (`learned` in the room's storage,
   `blockverse.learned.<seed>` in the browser), never in a save, never before a written answer, shown with ✧, gives nothing, never fed back as fact.
+  The mood (`MOOD`, owner 2026-12-23: 「按機率觸發，可能 10 次先有一次」, 「禁玩家特意觸發，決定咗會維持一段時間」): whether someone has more to say to a player is
+  drawn once for the two of them, one in ten, and held half an hour whatever is asked; in the mood he goes on talking, otherwise he tells what he learnt
+  before or shrugs (`SHRUGS`, by the kind of head he has). Nothing on the screen or in the help says who is in the mood or how to bring it on.
   Talk (owner 2026-12-23: 「我想要 AI NPC 互動效果，其他無必要」): ⌨ 聊別的 starts a talk (`talkTo`), all that is typed goes to him until one walks off, taps 不聊了
   or gives a plain command. The last three exchanges (`Game.talks`, 5 minutes, never saved) go with the question; one that leans on them (`say:`) is answered for
   that talk alone. The model may let someone standing by put a word in (`by`, only who is there) and says how the words were taken (`mood`): -30 to 15 of

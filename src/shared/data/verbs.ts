@@ -11,7 +11,6 @@ export const VERBS: VerbDef[] = [
   { id: "score", words: ["score", "sc", "狀態", "資料"] },
   { id: "hp", words: ["hp", "氣血", "精氣神"] },
   { id: "time", words: ["time", "時辰", "時間", "幾點"] },
-  { id: "askai", words: ["ai", "問ai", "問AI", "askai"] },
   { id: "advise", words: ["advise", "advice", "軍師", "問軍師", "請教軍師"] },
   { id: "exam", words: ["exam", "考武功"] },
   { id: "teach", words: ["teach", "教武功", "傳授"] },

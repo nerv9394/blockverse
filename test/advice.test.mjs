@@ -65,5 +65,4 @@ test("AI helper: the right command is on the short list, near the top, and only 
     assert.match(promptFor(h.g, h.p, q, l), new RegExp(`PLAYER TYPED: ${q}$`));
   }
   assert.equal(parse("i want to eat", "p", h.p).kind === "inventory", false); assert.equal(parse("i", "p", h.p).kind, "inventory");
-  assert.equal(parse("ai 講個笑話", "p", h.p).kind, "askai"); assert.equal(parse("問AI 法國首都", "p", h.p).kind, "askai");
 });

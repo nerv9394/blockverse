@@ -919,3 +919,4 @@ html:lang(en) .deck .chips.row.play .chip.again { font-size: 11px; line-height: 
 /* words a person learnt from an AI: marked, never to be taken for the written story */
 .learnt::before { content: "✧ "; color: #a9c7e8; }
 .log > .learnt, .live > .learnt { border-left: 2px dotted rgba(169, 199, 232, .6); padding-left: 10px; }
+.learnt.fine::after { content: var(--fine, "遊戲角色的虛構回應，由 AI 產生，不可作真實參考"); display: block; margin-top: 3px; font-size: 11px; line-height: 1.35; color: #b9ad94; letter-spacing: 0; }

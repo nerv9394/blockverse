@@ -184,6 +184,14 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
   `blockverse.learned.<seed>` in the browser), never in a save, never before a written answer, shown with ✧, gives nothing, never fed back as fact.
   Review: https://blockverse.fangcunjianghu.workers.dev/learned lists every line as `npc|key`; put bad ones in data/unsaid.ts. A good one may be written into the
   story by hand, only if the owner says so.
+- One rule for people and players (owner 2026-12-23: 「npc 要同玩家一樣，玩家離線可以成為 npc」; 「每個 npc 會否有一個獨有的 ai memories，小型就可」), rules/kin.ts.
+  `Game.lives` (in the save; C.npcs is never changed): each person's last 8 memories of players, a liking from -100 to 100, up to two arts players taught
+  (`teach`, 20 level and 5 潛能) practised daily within what his experience holds; `exam` tries him. A friend and an enemy get learnt answers of their own
+  (`@+`, `@-`), and 「你記得我嗎」 is answered from memory (`own:` lines, never kept). Meant to be killed, a person takes his strongest arts, more 加力 and his
+  best 絕招 (`lastStand`; 「npc 如有面對殺會組最強招式」): against an equal it costs some 20 to 40 points of the odds, one step stronger still wins.
+  Offline players: after AWAY_FADE a player becomes one of the townsfolk (`Player.stand`): talked to, sparred with, given things, never killed, robbed or teamed
+  up; 7 days, 20 at once; `news` tells him on coming back; `stand off` fades as before. As ids are seen by all, each browser has a secret (`blockverse.key`,
+  `HostSession.keys`, never sent to anyone, stored apart from the save), so nobody can come in as someone offline.
 - Which kind of world (owner 2026-12-18: 「公開、私人、offline 畫面有明顯不同」): `body[data-world]` solo | room | public, set in
   `updateStatus`; a tag in the top bar (`#worldTag`: 單機 gold, 房間 <code> blue, 公開世界 jade; tap = the ☰ sheet) and the top
   bar tinted with a coloured line across the top for a room (blue) or the public world (jade); 連線中 left the clock.

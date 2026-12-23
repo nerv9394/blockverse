@@ -297,6 +297,9 @@ export function parse(input: string, player: string, at: { x: number; y: number 
 
   // "i want to…" is a sentence, not the bag (i)
   if (SENTENCE.test(line)) return unknown(line, ctx);
+  // 考店小二劍法, 教店小二基本拳腳: only when it names someone here and an art (教 also stands in 王教頭's name)
+  const drill = line.match(/^(考考|考|教)(?!武功)(.+)$/);
+  if (drill) { const [who, what] = splitTarget(drill[2], ctx), skill = what ? findSkill(what) : null; if (who && skill) return { kind: "action", action: { type: drill[1] === "教" ? "teach" : "exam", player, target: who, skill } }; }
   const sv = personFirst(line, ctx) ?? splitVerb(line);
   if (!sv) return unknown(line, ctx);
   const { verb } = sv;
@@ -355,6 +358,13 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       if (!who || !skill) return { kind: "error", message: tr("用法：學 <人> <武功> [次數]，例如 學王教頭基本拳腳十次、learn 王教頭 unarmed 10") };
       return { kind: "action", action: { type: "learn", player, target: who, skill, times: c.n } };
     }
+    case "exam": case "teach": {
+      const [who, what] = splitTarget(rest, ctx), skill = what ? findSkill(what) : null;
+      return who && skill ? { kind: "action", action: { type: verb, player, target: who, skill } }
+        : { kind: "error", message: verb === "exam" ? tr("用法：考 <人> <武功>，例如 考店小二劍法") : tr("用法：教 <人> <武功>，例如 教店小二基本拳腳") };
+    }
+    case "stand":
+      return { kind: "action", action: { type: "stand", player, on: !/^(?:off|no|關|不)/i.test(rest) } };
     case "practice": {
       const c = takeCount(rest);
       const skill = c.text ? findSkill(c.text) : null;

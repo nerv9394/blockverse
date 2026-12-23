@@ -5,6 +5,9 @@
 \n  狀況：{0}	\n  Condition: {0}
 \n  錢：{0}	\n  Money: {0}
 \n  飽食：{0}（還有約 {1} 分鐘）	\n  Meal: {0} (about {1} more minutes)
+\n他把你當朋友。	\nHe counts you a friend.
+\n他看你的眼神帶著怨氣。	\nHe looks at you with a grudge.
+\n他記得：{0}。	\nHe remembers: {0}.
 \n你會的技藝：\n{0}	\nYour crafts:\n{0}
 \n你的{0}進步了！（現在 {1} 級）	\nYour {0} has improved! (now level {1})
 \n你覺得真元已到瓶頸，再吸也是白費。	\nYou feel your True Qi has reached its bottleneck; absorbing more is wasted.
@@ -12,6 +15,7 @@
 \n做過：{0}	\nDone: {0}
 \n冥冥之中，你隱約覺得：{0}（不照做也沒關係）	\nSomething deep inside you whispers: {0} (you needn't follow it)
 \n在 {0}	\nAt {0}
+\n有人教過他：{0}。	\nPlayers have taught him: {0}.
 \n江湖奇遇：{0}	\nChance encounters: {0}
 \n激發中：\n{0}	\nEnabled:\n{0}
 \n現在要去：{0}（{1}），按「帶路」自己走過去。	\nNow head for: {0} ({1}); tap "Lead the way" to walk there.
@@ -369,6 +373,7 @@ $N沉肩墜肘，一招「金剛開山」，右掌直推$n的$l。	$N drops shou
 $N沉腰坐馬，一招「五鼠鬧東京」，連環五拳打向$n的$l！	$N sinks into a horse stance: "Five Rats Upset the Capital", five punches in a chain at $n's $l!
 $N沉腰坐馬，抬腿一掃，勁風直逼$n的$l。	$N sinks into a horse stance and sweeps a leg, the wind of it pressing at $n's $l.
 $N深深吸一口氣，全身的力氣都聚到了一處！	$N draws a deep breath, and gathers every ounce of strength into one place!
+$N深深吸了一口氣，臉色好了些。	$N draws a deep breath and looks a little better.
 $N滾地而來，$w貼著地皮削向$n的$l。	$N comes rolling along the ground, $w skimming at $n's $l.
 $N狂吼一聲，不顧一切地向$n連撲過來！	$N roars and comes at $n again and again, reckless of everything!
 $N猛一跺腳，一拳搗向$n的$l。	$N stamps hard and drives a fist at $n's $l.
@@ -419,6 +424,7 @@ $N腳步細碎，手上越來越快，眼看就要連出幾招！	$N's steps com
 $N腳踏罡步，$w一分為二，一如靈龜鎮守，一如騰蛇纏繞，左右夾擊$n！	$N treads the Dipper steps and $w splits in two, one standing guard like the spirit tortoise, the other coiling like the soaring snake, striking $n from both sides!
 $N腿上中了一下，走路一瘸一拐！	$N is hit in the leg and limps!
 $N臉一沉，彷彿年畫上走下來的將軍，一招「門神」，$w挾著虎虎風聲，劈向$n！	$N's face darkens, like the general stepping down from the New Year print. "The Door God", and $w comes at $n with a roar!
+$N臉色一沉，凝神運勁，把看家本領都使了出來！	$N's face darkens. Gathering strength, $N brings out the best of what $N knows!
 $N臉色一沉，鐵青如面具，使出絕招「鐵面金剛」，雙掌如兩扇鐵門般拍向$n！	$N's face darkens to an iron-grey mask in "Iron-Faced Vajra": both palms slam at $n like a pair of iron doors!
 $N臉色一青，似乎中了毒！	$N's face turns green; $N seems to be poisoned!
 $N舉$w過頂，直砸$n的$l。	$N lifts $w overhead and smashes at $n's $l.
@@ -799,6 +805,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}\n（可以問：{1}）	{0}\n(You can ask about: {1})
 {0}\n（接了任務「{1}」：{2}）	{0}\n(Took the errand "{1}": {2})
 {0} {1} 級	{0}, level {1}
+{0} {1} 級（{2}教的）	{0} level {1} (by {2})
 {0} 塊{1}	{0} {1}
 {0} 月 {1} 日	{1}/{0}
 {0} 點心得（日後打鬥時慢慢化成經驗）	{0} insight (it turns into experience little by little as you fight)
@@ -820,7 +827,10 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}・{1}	{0} · {1}
 {0}・還會再試 {1} 次	{0} · {1} more tries
 {0}一個筋斗翻上雲頭，眨眼就不見了。	{0} turns a somersault up onto a cloud and is gone in the blink of an eye.
+{0}一口氣使完，收勢站定，只有額頭見汗。你挑不出大毛病（{1} 級）。	{0} runs through it in one breath and stands steady, only a little sweat on the brow. You find no great fault (level {1}).
+{0}一招一式地教{1}{2}。	{0} teaches {1} {2}, move by move.
 {0}一聲令下，{1}名兵丁吶喊著殺向{2}！	At {0}'s command, {1} soldiers charge {2} with a roar!
+{0}一見{1}，臉色就變了，往後退了兩步：「是你……你還敢來！」	{0} sees {1}, turns pale and steps back: "You... you dare come here!"
 {0}一轉身，就不見了。	{0} turns and is gone.
 {0}上了{1}的船，船慢慢地划遠了。	{0} boards {1}'s boat, and the boat slowly rows away.
 {0}不在那裡。	{0} isn't there.
@@ -838,12 +848,16 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}伸出兩根手指：「滿朝文武，少說也要這個數：{1}。」	{0} holds up two fingers: "The whole court, high and low, will take at least this much: {1}."
 {0}伸出手來，見你掏不出錢，冷笑一聲：「沒錢還想使喚人？告辭！」	{0} holds out a hand, sees you can't pay, and sneers: "No money and you want to give orders? Farewell!"
 {0}伸出手來：「又一個時辰了，該結賬了。」你付了 {1}。	{0} holds out a hand: "Another hour gone; time to settle up." You pay {1}.
+{0}使到一半，腳下一亂，紅著臉停了下來。你指點了他幾處（{1} 級）。	{0} stumbles halfway, stops and turns red. You correct a few points (level {1}).
 {0}停止{1}，站了起來。	{0} stops {1} and stands up.
 {0}全身一僵，動彈不得！	{0} goes rigid and can't move!
 {0}全部激發（{1}）	Enable {0} everywhere ({1})
 {0}兩白銀	{0} taels of silver
 {0}兩黃金	{0} taels of gold
+{0}冷冷地說：「你教的，我可不敢學。」	{0} says coldly: "I would not dare learn from you."
+{0}冷笑：「憑你也來考我？」	{0} sneers: "You, try me?"
 {0}冷笑：「沒有 {1}，休想請得動我。」	{0} sneers: "Without {1}, you'll never get me to move."
+{0}出題，考一考{1}的{2}。	{0} puts {1} to the test in {2}.
 {0}刻	, quarter {0}
 {0}加入了「{1}」。	{0} joins "{1}".
 {0}加入了你的隊伍。	{0} joins your team.
@@ -856,10 +870,14 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}向{1}打聽「{2}」。\n{3}	{0} asks {1} about "{2}".\n{3}
 {0}向{1}請教{2}。	{0} asks {1} for instruction in {2}.
 {0}向{1}買了{2}。	{0} buys {2} from {1}.
+{0}向{1}點點頭：「「{2}」那件事，多虧有你。」	{0} nods to {1}: "That matter, "{2}": I owe you for it."
 {0}向後一跳，跳出戰圈。	{0} leaps back out of the fight.
 {0}告訴你：「{1}」	{0} tells you: "{1}"
 {0}周身一陣光華流轉，氣息大不相同了。	A shimmer of light flows all over {0}, whose aura is utterly changed.
+{0}和{1}比試，贏了	{0} sparred with {1} and won
+{0}和{1}比試，輸了	{0} sparred with {1} and lost
 {0}和{1}結伴同行。	{0} and {1} travel together.
+{0}和{1}說話：「{2}」	{0} talks to {1}: "{2}"
 {0}和{1}鬥了一場蟋蟀，圍觀的人叫好不絕。	{0} and {1} have a cricket fight, and the onlookers cheer without end.
 {0}回過神來，連線恢復了。	{0} comes to; the link is back.
 {0}在{1}。	{0} is {1}. 
@@ -874,6 +892,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}大叫：「{1}」	{0} shouts: "{1}"
 {0}大叫：「抓賊呀！」一把抓住{1}的手！	{0} shouts: "Thief!" and grabs {1}'s hand!
 {0}將{1}裝滿{2}。	{0} fills {1} with {2}.
+{0}對{1}下過毒手	{0} once tried to kill {1}
 {0}對{1}沒有興趣。	{0} isn't interested in {1}.
 {0}尖著嗓子笑：「白身也想坐龍椅？先弄個一官半職再來。」	{0} laughs in a reedy voice: "A commoner wants the dragon throne? Get yourself some post first."
 {0}就在這裡。	{0} is right here.
@@ -890,18 +909,23 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}往{1}邊離開了。	{0} leaves to the {1}.
 {0}往地上一鑽，就不見了！	{0} dives into the ground and is gone!
 {0}從地上撿起{1}。	{0} picks up {1}.
+{0}從頭使了一遍。你沒學過這門功夫，只覺得好看，說不出好在哪裡。	{0} goes through it from start to end. You have never learnt this art; it looks fine, but you cannot say why.
 {0}想了想……	{0} thinks it over...
 {0}想和你組隊。同意就打：team with {1}	{0} wants to team up with you. To agree, type: team with {1}
 {0}想和你組隊。（按「答應組隊」就行）	{0} would like to team up with you. (Tap Team up: yes)
 {0}慢慢醒了過來。	{0} slowly comes to.
 {0}懂這門功夫，不過要拜他為師。	{0} knows this art, but only teaches disciples. 
+{0}打量{1}一眼：「上回那一場，你的根基還差一點。練得怎麼樣了？」	{0} looks {1} over: "Last time your footing was not quite there. How is the practice going?"
 {0}打量了你一眼：「江湖上沒聽過閣下的名號。等你做了些俠義之事再說吧。」	{0} looks you over: "I've never heard your name in the jianghu. Come back when you've done some gallant deeds."
 {0}打量你一眼：「各派弟子都是練過的，你先把功夫練好（經驗 5000）再來。」	{0} looks you over. "The schools send trained people. Build up your skills first (experience 5000)."
+{0}找{1}說過話	{0} talked with {1}
+{0}找了個地方坐下，像鎮上的人一樣過起日子來。（離線）	{0} finds a place to sit and settles in like one of the townsfolk. (offline)
 {0}把一些{1}賣給了{2}。	{0} sells some {1} to {2}.
 {0}把劍往空中一拋，縱身踏上，化作一道劍光破空而去。	{0} tosses a sword into the air, leaps onto it, and streaks off through the sky as a ray of sword light.
 {0}把錢揣進懷裡：「有錢好辦事。要打誰，你說一聲。」	{0} pockets the money: "Money makes things easy. Tell me whom to hit."
 {0}抱拳道：「久仰大名！這一路，我陪你走。」	{0} clasps fists: "I've long heard of you! I'll go with you on this road."
 {0}拋出一張{1}，符紙在半空中燒了起來！	{0} flings out a {1}, and the paper bursts into flame in mid-air!
+{0}拜了{1}為師	{0} became a disciple of {1}
 {0}拱手道：「送君千里，終須一別。我該走了。」	{0} clasps hands: "However far one sees a friend off, there must be a parting. It's time I went."
 {0}拿出{1}件{2}，開價 {3}，問你要不要。	{0} holds out {1} {2} and asks {3} for it. Will you have it?
 {0}拿出一把{1}握在手中。	{0} takes out a {1} and grips it.
@@ -915,52 +939,67 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}搖頭：「工錢要{1}。」	{0} shakes their head. "The work costs {1}."
 {0}搖頭：「您帶著兵馬，小號可載不了。」	{0} shakes his head: "You've got troops with you, sir; we can't carry that."
 {0}擺開架勢，向你逼了過來！	{0} squares up and closes in on you!
+{0}收拾行裝，出遠門去了。	{0} packs up and leaves on a long journey.
 {0}收當後、現在放售的：	{0} has these pawned goods for sale:
 {0}收貨，{1}。	{0} buys goods, {1}.
 {0}放下了{1}。	{0} puts down {1}.
 {0}放在背包裡，沒穿上。	{0} is in your bag, not worn. 
 {0}教得：\n{1}	{0} teaches:\n{1}
+{0}教過{1}{2}	{0} taught {1} {2}
 {0}文銅錢	{0} copper coins
 {0}文錢	{0} coins
 {0}斷線了，神遊太虛，不能和他動手。	{0} is disconnected, their spirit wandering in the void; you can't fight them.
 {0}是修士的本事，凡人學不來。要先有仙緣。	{0} is a cultivator's art; mortals can't learn it. You need an immortal's fate first.
 {0}是空的，要先裝（fill）。	{0} is empty; fill it first (fill).
+{0}替{1}辦成了「{2}」	{0} finished "{2}" for {1}
 {0}替人存錢：deposit / withdraw。你存了{1}。	{0} keeps money for people: deposit / withdraw. You have {1} saved.
 {0}替你施針推拿，你覺得傷勢好多了{1}。	{0} gives you acupuncture and massage, and your wounds feel much better{1}.
 {0}有賣{1}（{2}）。	{0} sells {1} ({2}). 
 {0}有賣{1}（{2}），比你現在用的好，你買得起。	{0} sells {1} ({2}), better than what you use now, and you can afford it. 
 {0}有賣。	{0} sells it. 
 {0}望著你，當然什麼都沒說。	{0} looks at you and, of course, says nothing.
+{0}朝{1}抱了抱拳：「上回輸給你，我心服口服。改天再討教。」	{0} salutes {1}: "I lost to you fair and square last time. Let me ask for another lesson some day."
+{0}朝{1}點點頭，沒有多說。	{0} nods to {1} and says little.
 {0}正和別人動手，等一等。	{0} is fighting someone else. Wait a little.
 {0}正在打鬥，四周都提防著，偷襲不了。	{0} is fighting and on guard all round; you can't catch them unawares.
 {0}正在打鬥，沒空理你。	{0} is fighting and has no time for you.
+{0}比劃了兩下，自己先笑了：「這個我真的不會。你肯教，我就肯學。」	{0} makes a few passes and laughs at himself: "I really cannot do this one. Teach me and I will learn."
 {0}決定歸隱江湖，從此再也沒有人見過他。	{0} decides to retire from the jianghu, and no one ever sees them again.
 {0}決定跟著你走。	{0} decides to follow you.
 {0}沒有船。	{0} has no boat.
+{0}沒有要跟你學的意思。	{0} has no wish to learn from you.
 {0}淬煉不了。	{0} cannot be tempered.
 {0}深深吸了一口氣，臉色好了些。	{0} draws a deep breath and looks better.
 {0}照樣在。點一下畫面就連回去。	{0} is still there. Tap the screen to reconnect.
 {0}現在不在，估量不了。	{0} is not about just now, so there is no telling. 
 {0}現在很提防你，過一陣子再說。	{0} is wary of you now; try again later.
 {0}當然沒有東西要你做。	{0} has nothing for you to do, naturally.
+{0}的{1}已經不用你教。	{0} needs no teaching in {1}.
+{0}的弟子	disciple of {0}
 {0}的身影一動也不動，似乎神遊太虛去了。（斷線）	{0} stands perfectly still, as if their spirit has wandered off into the void. (disconnected)
 {0}的身影慢慢浮現，又回到了這裡。	{0} slowly fades back into view, here once more.
 {0}的身影漸漸淡去，消失不見了。	{0} slowly fades and is gone.
 {0}皺眉道：「道不同，不相為謀。」說完拂袖而去。	{0} frowns: "Those whose ways differ don't make plans together." And sweeps off.
 {0}盤膝坐低，開始{1}。	{0} sits cross-legged and begins to {1}.
+{0}看著{1}：「功夫不要擱下。」	{0} looks at {1}: "Do not let your practice slip."
+{0}看見{1}，不由得站直了些：「又來考我的{2}？」	{0} sees {1} and stands a little straighter: "Come to try my {2} again?"
+{0}看見{1}，眼睛一亮：「你送的{2}，我還記著呢。」	{0} sees {1} and brightens: "I still have the {2} you gave me."
 {0}祭起{1}，半空中霞光萬道！	{0} raises {1}, and ten thousand rays of light blaze in the air!
 {0}穿上{1}。	{0} puts on {1}.
 {0}站到{1}身邊，擺明要保護他。	{0} takes a stand beside {1}, plainly guarding them.
 {0}站在這裡。	{0} is standing here.
 {0}站在這裡，一動也不動。（斷線中）	{0} stands here, perfectly still. (disconnected)
+{0}端詳了{1}半天，搖搖頭：「面生得很，我們見過嗎？」	{0} studies {1} for a long while and shakes his head: "I do not know that face. Have we met?"
 {0}笑道：「閣下排第 {1}，這是各方送來的賀禮。」你得到{2}、{3}。	{0} smiles. "You stand at no. {1}. This is what people have sent you." You get {2} and {3}.
 {0}給了{1}{2}。	{0} gives {1} {2}.
 {0}給了你{1}。	{0} gives you {1}.
 {0}翻翻冊子：「榜上還沒有閣下的名字。去和榜上的人光明正大比試一場，贏了，我就把你寫在他上面。」	{0} leafs through his book. "Your name is not here yet. Have a fair bout with someone who is on the list, win it, and I will write you in above them."
 {0}翻身上馬，一抖韁繩，絕塵而去。	{0} swings up into the saddle, shakes the reins, and gallops off in a cloud of dust.
+{0}考過{1}{2}	{0} tried {1} in {2}
 {0}胸口的銅片叮噹落地，再也不動了。你闖過了第 {1} 尊！得到{2}。	The bronze plate drops ringing from the chest of {0}, and it moves no more. You have passed bronze man no. {1}! You get {2}.
 {0}脫下龍袍，走下了龍椅。	{0} takes off the dragon robe and steps down from the throne.
 {0}腳下一軟，倒在地上，暈了過去。	{0}'s legs give way; {0} falls to the ground, unconscious.
+{0}苦笑：「我這點記性，兩門已經學不過來了。」	{0} smiles wryly: "With my memory, two arts are already too many."
 {0}裝不下這麼多（還有 {1} 個空位）。	{0} can't hold that many ({1} spaces left).
 {0}裡沒有這樣東西。	There's no such thing in {0}.
 {0}裡的東西你已經全都明白了。	You already understand everything in {0}.
@@ -968,6 +1007,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}要取你性命，哪會讓你說停就停！	{0} means to take your life; you can't just call a halt!
 {0}要對著敵人用。	{0} must be used against an enemy.
 {0}要練到 {1} 級才使得出「{2}」。	{0} must reach level {1} before you can use "{2}".
+{0}見了{1}，恭恭敬敬行了一禮：「你教的{2}，我每天都在練。」	{0} bows to {1} with respect: "I practise the {2} you taught me every day."
 {0}見你倒下，嘆了口氣，自己走了。	{0} sees you fall, sighs, and leaves.
 {0}見勢不妙，轉身就走！	{0} sees things going badly and turns to flee!
 {0}說：{1}	{0} says: {1}
@@ -982,12 +1022,15 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}賣：	{0} sells:
 {0}走上前去，向{1}拱一拱手。	{0} steps forward and salutes {1}.
 {0}走了過來。	{0} walks up.
+{0}踱著步子走了過來。	{0} strolls over.
+{0}踱著步子走開了。	{0} strolls off.
 {0}身上已經沒有這麼多了。	{0} no longer has that many.
 {0}身上沒有{1}。	{0} has no {1}.
 {0}身上沒有東西偷。	{0} has nothing to steal.
 {0}躬身道：「謹遵差遣！」	{0} bows: "At your command!"
 {0}迷迷糊糊地醒了過來。	{0} groggily comes to.
 {0}退回牆邊，一動也不動，像從來沒有動過。你還差一點，練練再來。	{0} slides back to the wall and stands as if it had never moved. You are not quite there. Train and come again.
+{0}送了{1}{2}	{0} gave {1} {2}
 {0}連線了進來。	{0} has connected.
 {0}運轉真元，衝擊關隘……天上忽然烏雲翻滾，雷聲隆隆，天劫來了！	{0} drives their True Qi against the barrier... suddenly dark clouds roll across the sky and thunder rumbles: the heavenly tribulation has come!
 {0}道：「{1}？小號沒去過那裡的車馬行，不認得路。」	{0} says: "{1}? You haven't been to the carriage house there; we don't know the way."
@@ -999,8 +1042,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}邊是{1}。	To the {0} is {1}.
 {0}邊約 {1} 步	about {1} steps to the {0}
 {0}釣起了一條{1}。	{0} lands a {1}.
+{0}隨手一使，處處都在你料想之外（{1} 級，在你之上）。與其考他，不如請教他。	{0} moves easily, and every move surprises you (level {1}, above yours). Better to learn from him than to try him.
 {0}雙眼通紅，大喝一聲，像發了狂一樣！	{0}'s eyes turn red, and with a great shout they go wild!
 {0}離線了。	{0} has gone offline.
+{0}離線了，只能說話、比試和送東西。	{0} is offline: you can only talk, spar and give things.
+{0}離線了，角色留在這裡過日子。可以說話、比試、送東西，他回來會知道。	{0} is offline and lives here meanwhile. You can talk, spar or give things; {0} will hear of it on coming back.
 {0}離開了隊伍。	{0} leaves the team.
 {0}頻道{1}。	{0} channel {1}.
 {0}風塵僕僕地走了進來。	{0} walks in, dusty from the road.
@@ -1013,6 +1059,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}（斷線中）	{0} (offline)
 {0}（有效 {1}）	{0} (effective {1})
 {0}（辦成了）	{0} (done)
+{0}（離線）	{0} (staying here)
 {0}，你出身哪一族？	{0}, what people do you come from?
 {0}，在{1}（{2}）。	{0}, at {1} ({2}).
 {0}，幾件？	{0}: how many?
@@ -1846,6 +1893,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 一位老和尚，站在坍了的山門前，望著河水嘆氣。	An old monk standing before the collapsed temple gate, gazing at the river and sighing.
 一位老壽星，額頭高高隆起，白鬚垂胸，手持龍頭拐杖，笑容滿面，身旁一隻白鶴昂首而立。	An old god of long life with a great domed forehead, white beard down his chest and a dragon-headed staff in hand, all smiles, a white crane standing proudly beside him.
 一位老祖端坐在瑤臺之上，身披法衣，相貌莊嚴，周身瑞氣繚繞，講起經來，天花亂墜，地湧金蓮。	An old patriarch sitting upright on a jade dais in a Dharma robe, of solemn countenance, auspicious air swirling about him; when he expounds the scriptures, heavenly flowers rain down and golden lotuses spring from the ground.
+一位行走江湖的人。	Someone who walks the martial world.
 一位袒胸露腹的胖道人，頭挽雙髻，手搖一把芭蕉扇，滿面紅光，笑口常開。	A fat Taoist with bare chest and belly and his hair in two knots, waving a plantain-leaf fan, ruddy-faced and always laughing.
 一位設帳授徒的講學先生，搖頭晃腦，滿口道理。	A scholar who keeps a school and takes pupils, wagging his head, full of principles.
 一位講學先生在這裡設帳教書，滿口道理。	A scholar keeps a school here and teaches, full of principles.
@@ -2953,6 +3001,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 人參果|果子|果樹	Ginseng fruit|Fruit|Tree
 人參果園	The Ginseng Orchard
 人家	Houses
+人情：你送過禮、辦過事、比試過的人會記得你，看他（look）就知道他記得什麼、把你當朋友還是有怨氣；也可以問他「你記得我嗎」	Memory: people remember those who gave them things, ran errands for them or sparred with them. Look at someone (look) to see what he remembers and whether he counts you a friend or bears a grudge; or ask him "do you remember me"
 人才|效力|投靠	talent|serve|join you
 人是先死，後起火	He died first, and burned after
 人皮	human skin
@@ -2988,10 +3037,12 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 他坐著沒有動。過了一會兒，朝門外喊了一聲：「阿平，進來。」孩子進來了，趕緊把背挺直。	He sits without moving. After a while he calls through the door: 'Ping, come in.' The child comes in, and quickly straightens his back.
 他夜裡才出來。	 Only about at night.
 他大笑：「那是老孫！你認對了，回去說吧。」他笑得那麼高興，好像真的盼著有人這樣叫他。	He roars with laughter. 'That's me! You have it right. Go back and tell them.' He laughs so happily that he might really have been longing for someone to call him that.
+他學會了一點（{0} 級）。往後他自己也會練。	He has learnt a little (level {0}), and will practise by himself from now on.
 他學會走路的那一年，你教他紮馬步。他蹲下去，坐在地上，自己覺得很好笑。你也覺得很好笑。	The year he learns to walk, you teach him the horse stance. He squats, and sits down on the ground, and thinks it very funny. So do you.
 他家兄弟很多，最小的最厲害	He has many brothers, and the youngest is the best of them
 他差的那口氣，等了四十年	He has waited forty years for that one breath
 他已經有了防備。寺前有三個戴帽子的人，認出是哪一個	He is on his guard. Before the temple are three men in hats. Which of them is it?
+他已經練到現在能到的地步（{0} 級），要慢慢磨。	He is as good as he can be for now (level {0}); the rest takes time.
 他張了張嘴，低頭在箱子裡找，找出一把小錘子，三根釘子。手抖得厲害，釘子掉了一地。	He opens his mouth, then bends to rummage in his box and comes up with a small hammer and three nails. His hands shake so badly that the nails go all over the ground.
 他很輕，比上來的時候，你身上的任何一樣東西都輕。走著走著，他在你背上睡著了，哼著半首曲子。	He is light, lighter than anything you carried on the way up. After a while he falls asleep on your back, humming half a tune.
 他想了想，把藥掰成了兩半。孩子一半，他一半。「一年半，」他算了算，笑了，「夠把那套拳教完了。」	He thinks about it, and breaks the pill in two, half for the child and half for himself. 'A year and a half.' He works it out, and smiles. 'That's enough to teach him the whole form.'
@@ -3100,6 +3151,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你一喊，魏延以為裡頭出了事，反而跑得更急。他一頭撞進來：「丞相！魏兵到了！」	At your shout Wei Yan thinks something has happened inside, and runs all the faster. He bursts in. 'Chancellor! The Wei army is here!'
 你一場一場說給孩子聽。他聽得眼睛發亮，問：「那些輸的人，後來呢？」你說不知道。他想了想，把一顆石頭放在石階上，算是給他們的。	You tell the child about them, one by one, and his eyes shine. 'And the ones who lost?' he asks. 'What happened to them?' You do not know. He thinks, and puts a stone down on the step, for them.
 你一拍驚堂木：「人證俱在，孩子判歸大娘！」堂下張海棠一聲慘叫，昏了過去。	You crack the gavel block: "The witnesses are all here; the child goes to Madam Ma!" Below the bench Zhang Haitang gives a terrible cry and faints.
+你一招一式地教{0}{1}。	You teach {0} {1}, move by move.
 你一招一招地想過去。原來每一招裡面，都有一個人的臉：教你的，跟你打的，輸給你的。你對他們點了點頭。輕了一點。	You go through it move by move. In every move, it turns out, there is a face: the one who taught you, the one you fought, the one who lost. You nod to each of them. It is a little lighter.
 你一摸，他就看見了，卻把臉轉過去，看路邊的麥子：「今年的麥子長得好。」說完，一夾騾子，走到前面去了。	He sees you do it at once, but he turns his face away and looks at the fields. 'The wheat is good this year.' With that he nudges his mule and rides on ahead.
 你一直不肯想它。它倒也沒有多大，縮在那裡，比你還怕。你在它旁邊坐了一會兒。輕了很多。	You have never let yourself think of it. It is not even very big. It is huddled there, more afraid than you are. You sit beside it for a while. It is a good deal lighter.
@@ -3146,6 +3198,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你光明正大勝了{0}，高手榜上你升到了第 {1} 位！	You beat {0} fair and square, and rise to no. {1} on the List of Masters!
 你公開稱讚{0}。	You publicly praise {0}.
 你冷靜了下來。	You calm down.
+你出題考{0}的{1}。\n	You put {0} to the test in {1}.\n
 你到了{0}，跳下馬來，兩腿發軟。	You arrive at {0} and jump down from the horse, legs shaking.
 你剛使完絕招，氣息還沒調順。	You've just used a special move and haven't got your breath back.
 你剛喊了一聲，一匹驚馬從街那頭衝過來，扁擔繩子纏在馬蹄上，兩籮麵潑了一地。你還沒來得及哭，一陣狂風，把麵吹得乾乾淨淨。你抬起頭，一隻烏鴉飛過，拉了一泡在你臉上。	You have hardly opened your mouth when a runaway horse comes down the street, catches its hoof in your ropes, and tips both baskets on the ground. Before you can weep a gust blows every grain away. You look up. A crow flies over and drops one on your face.
@@ -3185,6 +3238,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你告訴{0}：「{1}」	You tell {0}: "{1}"
 你和{0}各把蟋蟀放進盆裡。你的{1}振翅長鳴，{2}的{3}也鼓起翅膀。	You and {0} each put a cricket in the bowl. Your {1} spreads its wings and chirps long, and {2}'s {3} puffs up its wings too.
 你和{0}聯手打倒了{1}，得到 {2} 點經驗和潛能。	You and {0} brought down {1} together, and you gain {2} experience and potential.
+你和{0}說話：「{1}」	You talk to {0}: "{1}"
 你和周倉同時開了口，說的一模一樣。滿座的人都變了臉色。	You and Zhou Cang speak at the same moment, and say the very same words. Every face at the table changes.
 你和小梁王才交手三五合，就虛晃一槍，跳出圈子，抱拳道：「王爺神勇，在下認輸！」看臺上一片噓聲。	You and Little Prince Liang have barely crossed spears three or five times when you feint, jump clear of the ring and clasp your fists: "Your Highness is mighty; I yield!" Jeers ring out from the stands.
 你哼到那個地方，停住了。孩子看著你，嘴巴動了動，「啊」了一聲，剛好是下一個音。	You hum to that place, and stop. The baby looks at you. His mouth moves. 'Ah,' he says, and it is exactly the next note.
@@ -3449,6 +3503,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你的{0}腿都斷了，不久就死了。	Your {0}'s legs are broken, and before long it dies.
 你的{0}裡什麼都沒有。	There's nothing in your {0}.
 你的{0}進步了！（現在 {1} 級）	Your {0} has improved! (now level {1})
+你的{0}還不到家（要 20 級），教人會誤人子弟。	Your {0} is not good enough yet (level 20 needed); you would teach it wrong.
 你的傷口又麻又癢，毒性慢慢擴散。	Your wound numbs and itches as the poison slowly spreads.
 你的傷口總算不流血了。	Your wound has stopped bleeding at last.
 你的傷口還在流血，要敷藥才止得住。	Your wound is still bleeding. It wants a salve.
@@ -3505,6 +3560,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你答道蘇軾是宋朝人，文章冠絕一代。主考點頭不已——聽說有位學道大人當年連蘇軾是誰都不知道，還說「查不著也罷了」，傳為笑談。	You answer that Su Shi was of the Song, the finest writer of his age. The chief examiner nods and nods. They say an examination commissioner once didn't even know who Su Shi was and said "if we can't look him up, never mind", and it became a standing joke.
 你答道：「我亦鬼。」那鬼信了，與你結伴同行。走了幾里，鬼說：「步行太慢，不如互相揹著走。」鬼揹你，嫌你重：「你不是鬼吧？」你說：「我新死，所以身重。」	You answer: "I am a ghost too." The ghost believes you, and you walk on together. After a few miles the ghost says: "Walking is too slow; let's carry each other in turn." The ghost carries you and complains you're heavy: "You're not a ghost, are you?" You say: "I'm newly dead, so I'm still heavy."
 你精神不夠，下不了針。	You haven't the energy to use the needle.
+你精神不夠，先休息一下吧。	You are too tired. Rest a while first.
 你精神不夠，學不下去，先休息一下吧。	You haven't the energy to learn any more; rest a while first.
 你精神不夠，找不下去。	You haven't the energy to keep searching.
 你精神不濟，手都握不穩竿子了。	You're too drained; you can't even hold the rod steady.
@@ -3528,6 +3584,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你腳下生出一朵灰濛濛的雲，不黑不白，就像大多數人一樣。	A misty grey cloud forms under your feet, neither black nor white, like most people's.
 你腳步踉蹌，蔣門神見你醉了，哪裡放在心上。你先把拳頭虛晃一晃，轉身便走；他大怒搶來，你左腳早起，踢中他小腹，右腳跟著飛起，正中額角！蔣門神望後便倒，在地上叫道：「饒命！店還他，還他！」	You stagger, and Jiang the Door God, seeing you drunk, thinks nothing of you. You feint with a fist and turn away; he lunges in a rage. Your left foot is already up and takes him in the belly, and the right flies after it to his temple! Down he goes on his back, crying: 'Spare me! He can have it, he can have it!'
 你腳跟離地，隨時準備閃開。	Your heels are off the ground. You are ready to spring aside.
+你自己都不會這門功夫。	You do not know this art yourself.
 你舉起扇子，對著火焰山用力一扇——那山上的火光，不但不滅，反而轟的一聲騰起一丈多高！你被燎得眉毛都焦了，抱頭就跑。	You raise the fan and give the Flaming Mountains a mighty sweep; far from going out, the fire on the mountain roars up more than ten feet higher! The flames singe your very eyebrows, and you run with your hands over your head.
 你舉起梅花說了王子服的名字。嬰寧先是笑，笑著笑著，忽然不笑了，低頭拈著衣角：「那枝花……他還留著呀？」她轉身跑進屋裡，屋裡又傳出一陣笑聲。	You hold up the plum blossom and say Wang Zifu's name. Yingning laughs at first, and laughing, suddenly stops, lowers her head and twists the hem of her sleeve: "That flower... he still has it?" She turns and runs into the house, and another peal of laughter comes from inside.
 你花了 {0}，買通了滿朝文武。從今天起你是皇帝了。只是人心是買來的，每天都要再買一次，而且一天比一天貴。（稅率：tax <數>，退位：abdicate）	You spend {0} and buy over the whole court. From today you are emperor. Only, hearts that are bought must be bought again every day, and dearer every day. (Tax rate: tax <number>; abdicate: abdicate)
@@ -3629,6 +3686,10 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你閒置了一陣子，暫時離線	You were idle for a while and have been let go
 你閒置了一陣子，暫時離開線上房 {0}（世界照樣在）。按任何按鈕或打任何指令就會連回去。	You've been idle a while, so you've stepped out of online room {0} for now (the world carries on). Tap any button or type any command to reconnect.
 你雙眼通紅，大喝一聲：拚了！（出手重了，但防守差了）	Your eyes turn red and you shout: all or nothing! (Your blows are heavier, but your guard is weaker)
+你離線以後，角色會消失，等你回來。	When you go offline, your character will vanish until you come back.
+你離線以後，角色會留在鎮上，像其他人一樣過日子。	When you go offline, your character will stay in town and live like everyone else.
+你離線幾分鐘以後，角色會留在鎮上像其他人一樣過日子：別人可以跟他說話、比試、送他東西，但不能殺他或拿走什麼。不想的話，到「更多」改。	A few minutes after you go offline, your character stays in town and lives like everyone else: others can talk, spar and give things, but cannot kill him or take anything. If you would rather not, change it under More.
+你離線的時候：	While you were away:
 你離開了「{0}」。	You leave "{0}".
 你離開了戰場，兵馬也跟著退了下來。	You leave the battlefield, and your troops fall back with you.
 你離開了房間，回到自己的世界。房間交給還在的朋友；之後可以在 ☰ 的「多人房間」再進去。	You left the room and returned to your own world. The room passes to the friends still there; you can go back in later from "Multiplayer rooms" in ☰.
@@ -4925,6 +4986,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 問他年輕的時候	Ask about when he was young
 問他從哪裡來	Ask where he comes from
 問他：「這金子，以後會不會變回去？」	Ask him: 'Will the gold ever turn back?'
+問候	Greet
 問值夜的人	Ask the night watch
 問別的	Ask something else
 問別的…	Ask about something else…
@@ -7979,7 +8041,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 敗兵道：「別提了，全燒了。」	He says: 'Don't ask. It all burned.'
 敗兵道：「戰船連在一起，黃蓋的火船一撞上來，東南風一吹，一片江面都是火。」	He says: 'The warships were chained together. Huang Gai's fire boats rammed in, the south-east wind blew, and the whole river was fire.'
 敗走麥城	Defeat at Maicheng
+教{0}哪一門？每次花 5 點潛能；他學會了，自己會天天練。	Teach {0} which art? Each lesson costs 5 potential; once he has it, he practises every day by himself.
+教人要花心思（5 點潛能），你的潛能不夠。	Teaching takes thought (5 potential), and you have too little.
 教場	Training Ground
+教武功	Teach an art
+教武功…	Teach an art…
 散	hand out
 散仙嘆道：「截教敗了，通天教主被鴻鈞老祖帶走，我們這些人，死的死，上封神榜的上封神榜。」	He sighs: 'The Jie teaching lost. The Lord of Heaven's Reach was taken away by Hongjun, and the rest of us died or went onto the Roll of Gods.'
 散仙坐在地上，懷裡抱著一把斷劍：「來的時候，一萬多人，唱著歌來的。有的只是山裡的一棵樹，一隻鶴，修了幾百年……」	The wanderer sits on the ground with a broken sword in his arms: 'More than ten thousand of us came, and we came singing. Some were only a tree on a hill, or a crane, who had worked at it for hundreds of years...'
@@ -9038,6 +9104,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 正在打鬥，誰肯載你！	Who'd give you a ride in the middle of a fight!
 正在打鬥，這時候說什麼都沒用。	In the middle of a fight, words won't do any good.
 正在打鬥，還學什麼！	You're in a fight; this is no time for lessons!
+正在打鬥，還教什麼！	You are fighting. This is no time to teach!
 正在打鬥，還有心情吃東西？	In the middle of a fight, and you're in the mood to eat?
 正在打鬥，還練什麼！	In the middle of a fight, and you want to practise!
 正在打鬥，還釣什麼魚！	In the middle of a fight, and you want to go fishing!
@@ -10410,6 +10477,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 玻璃	glass
 珍珠冠|盜冠|九龍冠	pearl crown|stealing the crown|Nine Dragon Crown
 珠子	pearl
+現在不是考武功的時候。	This is no time for a trial of arts.
 現在做得到	Can make now
 現在去是送死，練好了再說。	Going now would be suicide. Train first. 
 現在只有繁體中文。之後加入其他語言，就可以在這裡切換。	Only Traditional Chinese for now. When other languages are added, you can switch here.
@@ -10442,6 +10510,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 瓦子勾欄裡的說話人，一塊醒木、一把扇子，說得滿棚看客如癡如醉。	A storyteller in the theatre booths of the pleasure grounds with a wooden block and a fan, holding the whole tent of listeners spellbound.
 瓦罐	jar
 生了銹。兩邊的山靠得很近，只露出一線天。農人說，春天犁地犁到這裡，牛總是不肯走，要說一聲：「殿下，借過。」	It is rusty. The two hills stand so close that there is only a thread of sky. When they plough here in spring, says the farmer, the ox won't go on till you say: 'By your leave, Your Highness.'
+生死相搏：想殺一個會武功的人，他會換上最強的武功、加足內力，拿出最厲害的絕招。比試不會這樣	To the death: someone who knows martial arts, when you mean to kill him, turns to his strongest arts, puts his inner force behind each blow and uses his best special move. He does not do so in a friendly bout
 生死簿	book of life
 生死簿上，每個名字後面都有一個數目。判官寫的時候，從不抬頭。	In the Book of Life and Death there is a number after every name. The Judge never looks up when he writes it.
 生病	sick
@@ -10477,8 +10546,10 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 用法：加力 <數>，例如 加力5；加力0 不加力	Usage: force <number>, for example force 5; force 0 for no force
 用法：學 <人> <武功> [次數]，例如 學王教頭基本拳腳十次、learn 王教頭 unarmed 10	Usage: learn <person> <skill> [times], for example learn Instructor Wang unarmed 10
 用法：放 <物品> <方向>，例如 放木板北、place 木板 n	Usage: place <item> <direction>, for example place plank n
+用法：教 <人> <武功>，例如 教店小二基本拳腳	Usage: teach <person> <art>, for example teach waiter unarmed
 用法：稅率 <0-60>，例如 稅率 15	Usage: tax <0-60>, for example tax 15
 用法：練 <基本武功> [次數]，例如 練劍十次、practice sword 10	Usage: practice <basic skill> [times], for example practice sword 10
+用法：考 <人> <武功>，例如 考店小二劍法	Usage: exam <person> <art>, for example exam waiter sword
 用腳尖探一探前面的地	feel ahead with the tip of your foot
 用著（按一下收起）	In use (tap to put away)
 用變化的本事換一個模樣，到西岐街上說一聲變	With the art of changes take another shape, and in the street of Xiqi say: I change
@@ -12074,7 +12145,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 老黿道：「我修行一千三百年，只想問一句，幾時能脫了這個殼。他在佛祖跟前，想到了經，想到了徒弟，獨獨忘了我。其實忘了，也是常情。」	The old turtle says: 'Thirteen hundred years I have practised, and wished only to ask when I may be rid of this shell. Before the Buddha he thought of the scriptures, and of his disciples, and only me he forgot. Well, to forget is only human.'
 老黿道：「我在這河裡住了一千三百年。」	It says: 'I have lived in this river thirteen hundred years.'
 老鼠	rat
+考 exam <人> <武功>：考一考他的本事。教 teach <人> <武功>：你練到 20 級的武功可以教人，每次 5 點潛能；他最多學兩門，會自己天天練。被當成敵人的、野獸和擂台上的人不能教	Try someone's skill: exam <person> <art>. Pass an art on: teach <person> <art>. An art you have at level 20 can be taught, for 5 potential a lesson; a person learns two at most and practises by himself every day. Enemies, beasts and those on the stage cannot be taught
+考{0}哪一門？他是高是低，一試便知。	Try {0} in which art? You will see how good he is.
 考慮中	Considering
+考武功	Try his arts
+考武功…	Try his arts…
 考武秀才	Military Licentiate Examination
 考武舉人	Military Graduate Examination
 考績	Assessment
@@ -13003,6 +13078,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 角色已經建立了	Character already created
 角色是修士，卻沒有做過成為修士的任務。	The character is a cultivator but never did a quest that makes one.
 角色曾經從其他世界帶入，不能再帶出。	This character was brought in from another world and can't be brought out again.
+角色會消失・改為留下	Character vanishes; let it stay
+角色留在鎮上・改為消失	Character stays in town; let it vanish
 角色資料不完整。	The character's record is incomplete.
 角色資料和紀錄對不上，資料可能被人改過。	The character data doesn't match the record; the data may have been tampered with.
 角色資料有不合理的數字。	The character's record has impossible numbers.
@@ -13598,6 +13675,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 農夫道：「這歌是臥龍先生作的。前些日有位劉將軍來了兩回，先生都不在。」	He says: 'Master Sleeping Dragon wrote this song. A General Liu came twice lately, and the master was out both times.'
 迎親	meet the bridegroom
 迎陽驛	Yingyang Post Station
+近來可好	how have you been
 近來江湖上很安靜，沒有什麼你還沒聽過的事。	The jianghu is quiet of late. There is nothing you have not heard.
 近來長進	Recent gains
 近江的候潮門，聽得見遠處的潮聲。	Houchao Gate near the river, where one can hear the tide far off.
@@ -13638,6 +13716,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這個房號正在使用中，請再試一次。	This room code is in use; please try again.
 這個環境無法使用點對點連線。請改用「開房間」（經伺服器），或在一般瀏覽器開這個遊戲。	Peer-to-peer connections can't be used here. Use "Open a room" (through the server) instead, or open the game in an ordinary browser.
 這個角色已經帶入過這個世界。	This character has already been brought into this world.
+這個身份屬於另一部裝置，不能用它進來。	This identity belongs to another device and cannot be used to come in.
 這台裝置的 Chrome 有內建 AI，可以幫你把自由的說法轉成指令（不用上網、免費）。	This device's Chrome has built-in AI that can turn free phrasing into commands (offline, free).
 這台裝置的 Chrome 有內建 AI，第一次開啟要下載模型（數 GB，請用 Wi-Fi）。	This device's Chrome has built-in AI; turning it on the first time downloads a model (several GB; please use Wi-Fi).
 這是這個世界的留言箱，只有這個世界裡的人看得到。報 bug 和意見請到公開世界的意見箱。	This is this world's message box; only people in this world can read it. Bug reports and ideas go in the public world's Feedback Box.
@@ -13647,6 +13726,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這樣東西不賣。	That's not for sale.
 這樣東西放不了	That can't be placed
 這筆買賣已經不算數了，再看一看吧。	That bargain is off. Have another look.
+這考不了。	That cannot be tried.
 這裡	Here
 這裡不是你的地方。	This isn't your place.
 這裡做不到。	That can't be done here.
@@ -14289,6 +14369,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 銀角大王	The Silver Horn King
 銀角大王拍拍葫蘆：「我這寶貝，裝得下千人。」	He pats the gourd: 'This treasure holds a thousand.'
 銀角大王笑道：「我叫你一聲，你敢答應嗎？」	The Silver Horn King laughs: 'If I call your name, will you dare to answer?'
+銀錢	silver
 銅人胸口刻著幾行字：「一人入陣。一尊倒，一尊起，後來者勝於前。每尊兵器不同，過一尊，有一尊的好處。」	Words are cut into a bronze chest: 'One enters alone. One falls, the next rises, and the later are the stronger. Each bears a different weapon, and each that falls leaves something behind.'
 銅人陣：青石武館後牆的陣中銅人，一次一尊，一尊比一尊強，兵器輪著換，沒有盡頭；每闖過一尊有潛能、心得、鑌鐵，闖得深還有好護甲、好兵器	Bronze Array: the bronze men along the back wall of Qingshi's martial hall, one at a time, each stronger than the last and with weapons in turn, almost without end. Each one passed gives potential, insight and fine steel, and going deep brings good armour and weapons
 銅柱|火|娘娘的賞	Pillar|Fire|Her Ladyship's reward
@@ -14814,6 +14895,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 雞|母雞	chicken|hen
 雞叫	crow
 雞鳴寺	Jiming Temple
+離線以後	When offline
+離線留身（standin on / off）：在多人的世界，你離線幾分鐘後角色會留在鎮上，像其他人一樣過日子，別人可以說話、比試、送東西，不能殺也不能拿；最多留七天，回來時會告訴你發生過什麼	Staying on (standin on / off): in a world with other players, a few minutes after you go offline your character stays in town and lives like everyone else. Others can talk, spar and give things, but not kill or take. He stays seven days at most, and you hear what happened when you come back
 離開	Leave
 離開房間	Leave room
 離開隊伍	Leave the team
@@ -15550,6 +15633,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 龜靈聖母道：「不……急。」	Holy Mother Guiling says: 'No... hurry.'
 （$n看起來{0}）	($n looks {0})
 （AI 正在幫你想……）	(The AI is thinking...)
+（{0} 次）	 ({0} times)
 （{0}）	 ({0})
 （《{0}》第 {1} 回・{2}：你親手試過了，潛能 +{3}）	({0}, chapter {1}, {2}: you have tried it yourself, potential +{3})
 （《長生錄》{0}：{1}）	(Book of Long Life, {0}: {1})
@@ -15592,6 +15676,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （還剩 {0} 口）	 ({0} mouthfuls left)
 （還有 {0} 頁是空的）	({0} pages are still blank)
 （重複 {0} 次：{1}，輸入其他指令就停止）	(Repeating {0} times: {1}; type any other command to stop)
+（離線・留在鎮上）	 (offline, staying in town)
 （離線）	(offline)
 ，	, 
 ，{0} 招內受傷減半	, halving wounds for {0} blows

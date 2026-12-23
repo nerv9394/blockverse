@@ -1,5 +1,6 @@
 // Things in the world (ES2 get / drop / give / put): items on the ground, bags, giving to people and NPCs,
 // and doors players build (open / close / lock / unlock with a key).
+import { remember } from "./kin.js";
 import { wonder } from "./minds.js";
 import { formatMoney } from "../martial.js";
 import { C } from "../content.js";
@@ -148,12 +149,14 @@ export function itemRules(g: Game, p: Player, a: Action): Result | undefined {
       if (money) m.money -= n; else take(p, a.item, n);
       if (other) {
         if (money) other.martial!.money += n; else other.inventory[a.item] = (other.inventory[a.item] ?? 0) + n;
+        remember(g, other.id, p, "gift", money ? "money" : a.item);
         g.emit({ to: other.id, text: tr("{0}給了你{1}。", p.name, what) });
         g.emit({ at: [p.x, p.y], not: [p.id, other.id], text: tr("{0}給了{1}{2}。", p.name, other.name, what) });
         return { ok: true, message: tr("你給了{0}{1}。", other.name, what) };
       }
       const d = npc!.def;
       g.room(p, tr("{0}給了{1}{2}。", p.name, d.name, what));
+      remember(g, npc!.def.id, p, "gift", money ? "money" : a.item);
       const did = g.react("give", p, { text: money ? tr("錢") : itemName(a.item) });
       if (!did.has(npc!.s.id)) wonder(g, p, npc!.s, d, `give:${money ? "money" : a.item.split("~")[0]}`, money ? tr("錢") : itemName(a.item));
       return { ok: true, message: d.beast ? tr("{0}叼起{1}，搖了兩下尾巴。", d.name, what) : tr("你給了{0}{1}。{2}收下了，向你點點頭。", d.name, what, d.name) };

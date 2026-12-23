@@ -61,6 +61,8 @@ export interface Martial {
   bank: number;
   busy?: { kind: BusyKind; left: number; /** told of the 瓶頸 already this sitting */ capped?: boolean };
   fight?: { target: string; kill: boolean };
+  /** An NPC fighting for his life (rules/kin.ts): how he stood before, and whether he has caught his breath once. */
+  ready?: { enabled: Record<string, string>; jiali: number; breath?: boolean };
   /** Ticks left lying unconscious. */
   faint?: number;
   wield?: string;

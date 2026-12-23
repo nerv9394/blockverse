@@ -5,7 +5,8 @@ import { C } from "./content.js";
 import type { Game } from "./game.js";
 import { rankOf } from "./martial.js";
 import type { NpcDef } from "./npcs.js";
-import type { Wonder } from "./rules/minds.js";
+import { deedText, memoriesOf } from "./rules/kin.js";
+import { bodyOf, type Wonder } from "./rules/minds.js";
 import { clockAt } from "./time.js";
 
 export interface Line { role: "system" | "user"; content: string }
@@ -31,7 +32,7 @@ const lore = new Map<string, Lore>();
  *  knows, what others say of him, what he asks people to do. Hidden topics (~), errands opened by a word, and riddles are left out. */
 function loreOf(n: NpcDef): Lore {
   const kept = lore.get(n.id);
-  if (kept) return kept;
+  if (kept && !n.id.startsWith("@")) return kept;
   const name = n.name, known = Object.entries(n.ask).filter(([k]) => !k.startsWith("~")).map(([k, v]) => `${k.split("|").slice(0, 2).join("、")}：${flat(v, 80)}`);
   const books = C.sagas.list().map((b) => ({ b, ch: b.chapters.filter((c) => c.text.includes(name)) })).filter((x) => x.ch.length);
   const tales = books.flatMap(({ b, ch }) => ch.slice(0, 2).map((c) => { const at = Math.max(0, c.text.indexOf(name) - 30); return `《${b.name}》「${c.title}」：${flat(c.text.slice(at), 90)}`; })).slice(0, 3);
@@ -68,10 +69,10 @@ Answer with JSON only: {"zh":"...","en":"..."}
 
 /** What the model is told: who he is, how he talks, what he may speak of, and what just happened. */
 export function promptFor(game: Game, w: Wonder, system = SYSTEM): Line[] {
-  const s = game.npcs.get(w.npc)!, n = C.npcs.get(s.id)!, p = game.players.get(w.uid), m = p?.martial, c = clockAt(game.time);
+  const s = bodyOf(game, w.npc)!, n = s.def, p = game.players.get(w.uid), m = p?.martial, c = clockAt(game.time);
   const at = game.world.placeAt(s.x, s.y), place = `${at?.place && at.text?.name !== at.place ? `${at.place}的` : ""}${at?.text?.name ?? "野外"}${at?.text?.desc ? `（${flat(at.text.desc, 60)}）` : ""}`;
   const said = (game.learned[n.id] ?? []).slice(-3), near = game.npcsAt(s.x, s.y).filter((x) => x.def.id !== n.id && !x.def.beast).slice(0, 4).map((x) => x.def.name);
-  const what = w.k.startsWith("ask:") ? `玩家問他或對他說：〈${w.said}〉` : w.k.startsWith("give:") ? `玩家送了他一件「${w.said}」，他收下了。` : `玩家對他做了這個動作：${w.said}`;
+  const what = w.k.startsWith("ask:") || w.k.startsWith("own:") ? `玩家問他或對他說：〈${w.said}〉` : w.k.startsWith("give:") ? `玩家送了他一件「${w.said}」，他收下了。` : `玩家對他做了這個動作：${w.said}`;
   return [
     { role: "system", content: SYSTEM },
     { role: "user", content: [`人物：${n.title ? `「${n.title}」` : ""}${n.name}（${n.gender === "male" ? "男" : "女"}）`, `樣子：${n.desc.slice(0, 160)}`,
@@ -80,6 +81,9 @@ export function promptFor(game: Game, w: Wonder, system = SYSTEM): Line[] {
       background(n, w.said),
       said.length ? `他以前這樣回過別人（保持一致，不要重複）：\n${said.map((x) => `- ${x.zh}`).join("\n")}` : "",
       `地方：${place}，${c.night ? "夜裡" : "白天"}${near.length ? `，旁邊有${near.join("、")}` : ""}`, m ? `玩家在江湖上的名頭：${rankOf(m.exp, m)}${(m.virtue ?? 0) > 50 ? "，有俠名" : (m.virtue ?? 0) < -50 ? "，名聲不好" : ""}` : "",
+      w.k.endsWith("@+") ? "他把這個玩家當朋友。" : w.k.endsWith("@-") ? "他對這個玩家有怨氣。" : "",
+      w.k.startsWith("own:") ? `他記得這個玩家的事（這一句只對他說，要提到其中一件；沒有就說不認得）：\n${memoriesOf(game, n.id, w.uid).map((x) => `- ${deedText(x)}`).join("\n") || "- 沒有"}` : "",
+      w.npc.startsWith("@") ? "他本人暫時不在，你替他說句得體的場面話，不要替他許諾或透露他的私事。" : "",
       `剛才的事：${what}`].filter(Boolean).join("\n") },
   ];
 }

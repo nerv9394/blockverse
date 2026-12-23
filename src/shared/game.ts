@@ -13,7 +13,8 @@ import { WEATHER_TICKS, clockAt, shichenNews, weatherAt } from "./time.js";
 import { npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./npcs.js";
 
 import { QUEST_MAX, actives, addActive, dropActive, goalText, type ActiveQuest, type QuestDef, type SecretAlt } from "./quests.js";
-import { gist, mindRules, wonder, type Learned, type Wonder } from "./rules/minds.js";
+import { REMEMBER_WORDS, atEase, catchBreath, comeBack, greetAgain, grownUp, kinRules, lastStand, moveWorth, practiseAll, remember, remembers, standBeat, standIn, takePlace, type Life, type Memory, type Stand } from "./rules/kin.js";
+import { bodyOf, gist, mindRules, wonder, type Learned, type Wonder } from "./rules/minds.js";
 import { QUEST_WORDS } from "./data/quests.js";
 import type { ReactionDef, ReactionTrigger } from "./reactions.js";
 import { bareName } from "./socials.js";
@@ -71,6 +72,9 @@ export type Action =
   | { type: "presence"; player: string; online: boolean }
   /** The room server only (rules/minds.ts): people may learn new answers, or not; and a line one of them has just thought of. */
   | { type: "minds"; player: string; on: boolean; day?: number }
+  /** People live by the players' rules (rules/kin.ts): try someone in an art, pass one on; and whether one stays among them when offline. */
+  | { type: "exam" | "teach"; player: string; target: string; skill: string }
+  | { type: "stand"; player: string; on: boolean }
   | { type: "utter"; player: string; npc: string; k: string; zh: string; en?: string; who: string }
   /** ask <npc> about <topic>; an empty topic asks what one may ask about. */
   | { type: "ask"; player: string; target: string; topic: string }
@@ -205,6 +209,10 @@ export interface Player {
   /** Game time the link broke; after AWAY_FADE ticks the character fades from sight (`gone`) until it comes back. */
   awaySince?: number;
   gone?: boolean;
+  /** Offline, living on as one of the people (rules/kin.ts); `noStand`: would rather not; `news`: what happened meanwhile, until told. */
+  stand?: Stand;
+  noStand?: boolean;
+  news?: Memory[];
   /** 武者 stats; made with the character (and for older characters when loaded). */
   martial?: Martial;
   /** Game time of this player's own last action (not heartbeats): which copy of a character is newer after a fork. */
@@ -308,7 +316,7 @@ export interface Result {
 }
 
 /** Actions that may still be done while busy (打坐) or unconscious. */
-const ALWAYS_OK = new Set<Action["type"]>(["tick", "halt", "describe", "retire", "admit", "create", "restore"]);
+const ALWAYS_OK = new Set<Action["type"]>(["tick", "stand", "presence", "halt", "describe", "retire", "admit", "create", "restore"]);
 
 export const REACH = 2;
 const DELTA: Record<Dir, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
@@ -406,6 +414,7 @@ export interface SaveData {
   minds?: boolean;
   mindDay?: number;
   learned?: Record<string, Learned[]>;
+  lives?: Record<string, Life>;
   /** Moved up from an older world generation (Game.upgrade): its journal starts from that moment, so it cannot be brought in. */
   upgraded?: boolean;
   clans?: Clan[];
@@ -450,6 +459,8 @@ export class Game {
   mindDay = 0;
   learned: Record<string, Learned[]> = {};
   wonders: Wonder[] = [];
+  /** What people have been through in this world: memories, likings, arts taught (rules/kin.ts). */
+  lives: Record<string, Life> = {};
   /** The public world (owner 2026-12-18): the box under the banyan is the 意見箱; elsewhere it is a 留言箱. */
   public = false;
   /** See SaveData.upgraded. */
@@ -536,9 +547,12 @@ export class Game {
     const s = this.npcs.get(id);
     const def = s && C.npcs.get(s.id);
     if (!s || !def || s.dead || !this.about(def, s)) return undefined;
-    s.m ??= npcMartial(def);
+    s.m ??= this.martialOf(def);
     return { id, name: s.as ?? def.name, x: s.x, y: s.y, m: s.m, attrs: npcAttrs(def), armor: 0, weapon: s.as ? s.arms : def.weapon, moves: def.moves, defend: def.defend, player: false };
   }
+
+  /** An NPC's strength: his record, grown by what he learnt here. */
+  martialOf(def: NpcDef): Martial { return grownUp(this, def, npcMartial(def)); }
 
   /** Someone to fight on p's tile: an NPC by name, or another player by name. */
   /** (also used by rules/*) */
@@ -650,6 +664,8 @@ export class Game {
       if (m.busy) return { ok: false, message: tr("你正在{0}，打 halt 可以停止。", m.busy.kind === "dazuo" ? tr("打坐") : tr("吐納")) };
       if (m.journey) return { ok: false, message: tr("你正在路上，打 halt 可以{0}。", m.journey.how === "jiao" ? tr("下轎") : tr("下馬")) };
     }
+    const kin = kinRules(this, p, a);
+    if (kin) return kin;
     const arena = arenaRules(this, p, a);
     if (arena) return arena;
     switch (a.type) {
@@ -783,6 +799,7 @@ export class Game {
         if (ap.needQuest && !mm.quests?.done[ap.needQuest.id]) return { ok: false, message: ap.needQuest.refuse };
         if (ap.virtue && ((ap.virtue.min !== undefined && (mm.virtue ?? 0) < ap.virtue.min) || (ap.virtue.max !== undefined && (mm.virtue ?? 0) > ap.virtue.max))) return { ok: false, message: ap.virtue.refuse };
         mm.master = n.def.id;
+        remember(this, n.def.id, p, "pupil");
         this.room(p, tr("{0}向{1}恭恭敬敬地磕了四個響頭，拜他為師。", p.name, n.def.name));
         return { ok: true, message: (leaving ? tr("你辭別了凡間的師門（{0}），從此一心向道。\n", old!.name) : "") + tr("你恭恭敬敬地向{0}磕了四個響頭，叫了一聲：「師父！」\n{1}", n.def.name, ap.accept) };
       }
@@ -884,6 +901,9 @@ export class Game {
         if (a.online) {
           const was = p.gone;
           delete p.away; delete p.awaySince; delete p.gone;
+          // a bout with one who was not there ends when he is
+          if (p.stand) for (const f of this.foesOf(p.id)) delete f.m.fight;
+          comeBack(p);
           this.room(p, was ? tr("{0}的身影慢慢浮現，又回到了這裡。", p.name) : tr("{0}回過神來，連線恢復了。", p.name));
           return { ok: true };
         }
@@ -899,7 +919,7 @@ export class Game {
         const mm = m!;
         const foe = this.findTarget(p, a.target);
         if (!foe) return { ok: false, message: tr("這裡沒有這個人。") };
-        if (foe.player && this.players.get(foe.id)?.away) return { ok: false, message: tr("{0}斷線了，神遊太虛，不能和他動手。", foe.name) };
+        if (foe.player && this.players.get(foe.id)?.away && !this.players.get(foe.id)!.stand) return { ok: false, message: tr("{0}斷線了，神遊太虛，不能和他動手。", foe.name) };
         const def = foe.player ? undefined : C.npcs.get(foe.id);
         if (foe.m.faint && a.type === "fight") return { ok: false, message: tr("{0}已經暈了。", foe.name) };
         // beasts know no friendly bouts: fighting one is a fight to the death
@@ -1104,6 +1124,7 @@ export class Game {
         const note = log.done[q.id] ? undefined : noteOf(q.id);
         if (note) this.emit({ to: p.id, text: tr("（《長生錄》{0}：{1}）", note.volume, note.line) });
         log.done[q.id] = (log.done[q.id] ?? 0) + 1;
+        remember(this, q.giver, p, "errand", q.id);
         dropActive(log, q.id);
         if (q.takes && p.inventory[q.takes]) take(p, q.takes, p.inventory[q.takes]);
         // what was handed over for the errand goes back (the letter delivered, the pillow returned)
@@ -1253,11 +1274,20 @@ export class Game {
           }
         }
         for (const n of this.npcsAt(p.x, p.y)) if (n.def.greet) this.emit({ to: p.id, text: say(n.def, n.def.greet) });
-        this.react("enter", p);
+        greetAgain(this, p, this.react("enter", p));
         return { ok: true };
       }
       case "ask": {
         const n = this.findNpc(p, a.target);
+        const off = n ? undefined : standIn(this, p, a.target);
+        if (off) {
+          const topic = a.topic.trim().slice(0, 60) || tr("近來可好");
+          remember(this, off.id, p, "talk");
+          this.room(p, tr("{0}和{1}說話：「{2}」", p.name, off.name, topic));
+          const body = bodyOf(this, `@${off.id}`)!;
+          if (!wonder(this, p, body, body.def, `ask:${gist(topic)}`, topic)) this.emit({ at: [p.x, p.y], text: tr("{0}朝{1}點點頭，沒有多說。", off.name, p.name) });
+          return { ok: true, message: tr("你和{0}說話：「{1}」", off.name, topic) };
+        }
         if (!n) return { ok: false, message: tr("這裡沒有這個人。") };
         if (n.def.beast) return { ok: false, message: tr("{0}望著你，當然什麼都沒說。", n.def.name) };
         const topic = a.topic.trim().slice(0, 60);
@@ -1268,6 +1298,11 @@ export class Game {
         // an errand lies behind the word, but it is beyond him yet: say so, and by how much
         const beyond = C.quests.filter((x) => x.giver === n.def.id && !!x.askTopic && names(topic, x.askTopic) && m!.exp < (x.minExp ?? 0) && this.questOpen(p, x)).sort((x, y) => x.minExp! - y.minExp!)[0];
         const reply = say(n.def, npcAnswer(n.def, topic) ?? tr("「這件事……我不是很清楚。」")) + (beyond ? tr("\n（{0}打量你一眼，沒有再說下去。這件事你還扛不起，經驗到 {1} 再來。）", n.def.name, beyond.minExp) : "");
+        if (REMEMBER_WORDS.test(topic) && !beyond && npcAnswer(n.def, topic) === null) {
+          this.room(p, tr("{0}向{1}打聽「{2}」。", p.name, n.def.name, topic));
+          if (!wonder(this, p, n.s, n.def, `own:${gist(topic)}`, topic)) this.emit({ at: [p.x, p.y], text: remembers(this, n.def, p) });
+          return { ok: true, message: tr("你向{0}打聽「{1}」。", n.def.name, topic) };
+        }
         if (this.minds && !beyond && npcAnswer(n.def, topic) === null) {
           this.room(p, tr("{0}向{1}打聽「{2}」。", p.name, n.def.name, topic));
           if (wonder(this, p, n.s, n.def, `ask:${gist(topic)}`, topic)) return { ok: true, message: tr("你向{0}打聽「{1}」。", n.def.name, topic) };
@@ -1354,6 +1389,8 @@ export class Game {
       if (w && w.id !== weatherAt(this.world.seed, this.time - 1)?.id) this.emit({ text: w.news });
     }
     this.regrowTiles();
+    standBeat(this);
+    if (this.time % 50 === 0) practiseAll(this);
     this.fadeAway();
     for (const pl of this.players.values()) if (actives(pl.martial?.quests).length) { this.questClock(pl); this.secretCheck(pl, undefined, true); }
     for (const pl of this.players.values()) if (pl.martial?.tribulation) tribulationTick(this, pl);
@@ -1634,7 +1671,7 @@ export class Game {
   /** Players whose link broke a while ago fade from sight (they come back when they rejoin). */
   private fadeAway(): void {
     for (const p of this.players.values()) {
-      if (!p.away || p.gone || p.awaySince === undefined || this.time - p.awaySince < AWAY_FADE) continue;
+      if (!p.away || p.gone || p.stand || p.awaySince === undefined || this.time - p.awaySince < AWAY_FADE || takePlace(this, p)) continue;
       p.gone = true;
       this.emit({ at: [p.x, p.y], not: [p.id], text: tr("{0}的身影漸漸淡去，消失不見了。", p.name) });
     }
@@ -1753,7 +1790,7 @@ export class Game {
     const pm = p.martial;
     if (r.effect === "attack" || r.effect === "spar") {
       const kill = r.effect === "attack";
-      const m = (s.m ??= npcMartial(def));
+      const m = (s.m ??= this.martialOf(def));
       m.fight = { target: p.id, kill };
       if (pm.busy) delete pm.busy;
       if (!pm.fight || kill) pm.fight = { target: s.id, kill };
@@ -1792,11 +1829,12 @@ export class Game {
         delete s.dead;
         const home = this.homeOf(def);
         if (home) { s.x = home.x; s.y = home.y; }
-        s.m = npcMartial(def);
+        s.m = this.martialOf(def);
         this.emit({ at: [s.x, s.y], text: tr("{0}{1}", def.name, def.beast ? tr("從草叢裡鑽了出來。") : tr("走了過來。")) });
         continue;
       }
-      const m = (s.m ??= npcMartial(def));
+      const m = (s.m ??= this.martialOf(def));
+      atEase(m);
       recover(m, npcAttrs(def), this.time, hurtPools(m));
       const preyHere = () => [...this.players.values()].find((p) => p.character && p.martial && !p.martial.faint && !p.martial.hidden && !p.away && p.x === s.x && p.y === s.y && !sagaGuest(this, p));
       // a beast with someone to bite stays put; otherwise it may roam
@@ -1838,6 +1876,7 @@ export class Game {
       const d = this.fighter(a.m.fight.target);
       if (!d || d.x !== a.x || d.y !== a.y) { delete a.m.fight; continue; }
       const kill = a.m.fight.kill;
+      if (!a.player && kill) { lastStand(this, a, d); catchBreath(this, a, d); }
       if (d.m.faint) {
         if (kill) this.die(d, a);
         else { delete a.m.fight; if (d.m.fight?.target === a.id) delete d.m.fight; }
@@ -1862,6 +1901,7 @@ export class Game {
         delete a.m.fight;
         if (d.m.fight?.target === a.id) delete d.m.fight;
         this.fightText(a, d, tr("$n向後一跳，拱手說：「佩服佩服，是我輸了。」"));
+        { const pa = this.players.get(a.id), pd = this.players.get(d.id); if (pa) remember(this, d.id, pa, "won"); if (pd) remember(this, a.id, pd, "lost"); }
       } else if (d.m.qi.eff <= 0) this.die(d, a);
       else if (d.m.qi.cur <= 0) {
         d.m.qi.cur = 0;
@@ -1902,8 +1942,9 @@ export class Game {
     const basic = attackBasic(a);
     const all = performsOf(m).map((x) => ({ ...x, i: C.skills.get(x.skill)!.performs!.indexOf(x.p) }))
       .filter((x) => !!basic && (x.skill === basic.id || C.skills.get(x.skill)?.basic?.includes(basic.id)) && (m.skills[x.skill]?.lv ?? 0) >= x.p.minLevel);
-    if (!all.length || this.rand() >= NPC_PERFORM_CHANCE) return false;
-    const x = all[Math.floor(this.rand() * all.length)];
+    if (!all.length || this.rand() >= (m.ready ? NPC_PERFORM_CHANCE * 1.5 : NPC_PERFORM_CHANCE)) return false;
+    // for his life he goes for the strongest he has
+    const x = m.ready ? all.reduce((x, y) => (moveWorth(y.p) > moveWorth(x.p) ? y : x)) : all[Math.floor(this.rand() * all.length)];
     m.windup = { skill: x.skill, i: x.i, left: 2 };
     const how = answerOf(x.p);
     this.fightText(a, d, tr(how === "block" ? "$N腳步細碎，手上越來越快，眼看就要連出幾招！" : how === "dodge" ? "$N深深吸一口氣，全身的力氣都聚到了一處！" : "$N眼神飄忽，肩膀微微一沉，像在等$n上當！")
@@ -1935,6 +1976,7 @@ export class Game {
   /** d is killed by a. */
   /** (also used by rules/*) */
   die(d: Fighter, a: Fighter): void {
+    { const pa = this.players.get(a.id); if (pa && !d.player) remember(this, d.id, pa, "killed"); }
     this.fightText(a, d, tr("$n慘叫一聲，倒在地上，抽搐了幾下就沒了聲息。"));
     const killer = a.player ? this.players.get(a.id) : undefined;
     if (killer && !d.player) this.react("death", killer, { skip: d.id, victim: C.npcs.get(d.id) });
@@ -2021,6 +2063,7 @@ export class Game {
       regrow: [...this.regrow.entries()],
       stock: [...this.stock.entries()].map(([k, v]) => [k, { ...v }]),
       board: this.board.map((n) => ({ ...n })),
+      ...(Object.keys(this.lives).length ? { lives: structuredClone(this.lives) } : {}),
       ...(this.public ? { public: true } : {}),
       ...(wire ? { minds: this.minds, mindDay: this.mindDay, learned: structuredClone(this.learned) } : {}),
       ...(this.upgraded ? { upgraded: true } : {}),
@@ -2051,12 +2094,13 @@ export class Game {
     g.public = !!data.public;
     g.minds = !!data.minds;
     g.mindDay = data.mindDay ?? 0;
-    for (const [id, l] of Object.entries(data.learned ?? {})) if (C.npcs.has(id)) g.learned[id] = l.map((x) => ({ ...x }));
+    for (const [id, l] of Object.entries(data.learned ?? {})) if (C.npcs.has(id) || g.players.has(id.slice(1))) g.learned[id] = l.map((x) => ({ ...x }));
     g.upgraded = !!data.upgraded;
     for (const c of data.clans ?? []) g.clans.set(c.name, structuredClone(c));
+    for (const [id, l] of Object.entries(data.lives ?? {})) if (C.npcs.has(id)) g.lives[id] = structuredClone(l);
     for (const n of data.npcs ?? []) {
       const def = C.npcs.get(n.id);
-      if (g.npcs.has(n.id) && def) g.npcs.set(n.id, { ...structuredClone(n), m: n.m ? structuredClone(n.m) : n.dead ? undefined : npcMartial(def) });
+      if (g.npcs.has(n.id) && def) g.npcs.set(n.id, { ...structuredClone(n), m: n.m ? structuredClone(n.m) : n.dead ? undefined : g.martialOf(def) });
     }
     // one that lives outside the gates and is farther from home than it ever roams: its home has moved since the save
     for (const n of g.npcs.values()) {

@@ -6,6 +6,7 @@ import { C } from "../content.js";
 import type { Action, Game, NpcState, Player, Result } from "../game.js";
 import { locale, t as tr } from "../i18n.js";
 import type { NpcDef } from "../npcs.js";
+import { asPerson, feeling, remembers } from "./kin.js";
 
 /** A line someone has learnt. `k`: what it answers ("ask:<words>", "social:<id>", "give:<item>"). $N the NPC, $P the player; `d` the day (since 1970) it was
  *  thought of, so that old ones come up for thinking over again. */
@@ -31,26 +32,36 @@ function alike(a: string, b: string): number {
   for (const w of x) { const i = left.indexOf(w); if (i >= 0) { left.splice(i, 1); n++; } }
   return (2 * n) / Math.max(1, x.length + y.length);
 }
+/** Whoever may speak: an NPC, or ("@" and the id) a player who is offline and lives among the people. */
+export interface Body { id: string; x: number; y: number; m?: NpcState["m"]; def: NpcDef }
+export function bodyOf(g: Game, id: string): Body | undefined {
+  if (id.startsWith("@")) { const p = g.players.get(id.slice(1)); return p?.stand && !p.gone && p.character ? { id, x: p.x, y: p.y, m: p.martial, def: asPerson(p) } : undefined; }
+  const s = g.npcs.get(id), def = s && C.npcs.get(s.id);
+  return s && def ? { id, x: s.x, y: s.y, m: s.m, def } : undefined;
+}
 /** What this person already has to say to that: the same key, or for a question one much like it. */
 function recall(g: Game, npc: string, k: string): Learned[] {
   const all = g.learned[npc] ?? [];
-  const same = all.filter((l) => l.k === k);
+  const same = all.filter((l) => l.k === k), mood = (x: string) => /@[+-]$/.exec(x)?.[0] ?? "";
   if (same.length || !k.startsWith("ask:")) return same;
   let best = 0, at = "";
-  for (const l of all) if (l.k.startsWith("ask:")) { const s = alike(l.k.slice(4), k.slice(4)); if (s > best) { best = s; at = l.k; } }
+  for (const l of all) if (l.k.startsWith("ask:") && mood(l.k) === mood(k)) { const s = alike(l.k.slice(4), k.slice(4)); if (s > best) { best = s; at = l.k; } }
   return best >= 0.65 ? all.filter((l) => l.k === at) : [];
 }
-function utter(g: Game, s: NpcState, def: NpcDef, l: Learned, who: string): void {
+function utter(g: Game, s: { x: number; y: number }, def: NpcDef, l: Learned, who: string): void {
   const line = locale() === "en" && l.en ? l.en : l.zh;
   g.emit({ learnt: true, at: [s.x, s.y], text: line.replace(/\$N/g, () => def.name).replace(/\$P/g, () => who) });
 }
 
 /** Something without a written answer was said or done to `def`. True if it is taken care of here. */
-export function wonder(g: Game, p: Player, s: NpcState, def: NpcDef, k: string, said: string): boolean {
+export function wonder(g: Game, p: Player, s: Pick<NpcState, "id" | "x" | "y" | "m">, def: NpcDef, k: string, said: string): boolean {
   if (!g.minds || def.beast || s.m?.fight || s.m?.faint) return false;
-  const old = recall(g, def.id, k), stale = old.some((l) => g.mindDay - (l.d ?? 0) > STALE_DAYS), again = Math.max(AFRESH[old.length] ?? 0, stale ? STALE_CHANCE : 0);
+  // a friend and one he bears a grudge get answers of their own
+  const f = def.id.startsWith("@") ? "" : feeling(g, def.id, p.id), personal = k.startsWith("own:");
+  if (f && !personal) k += `@${f}`;
+  const old = personal ? [] : recall(g, def.id, k), stale = old.some((l) => g.mindDay - (l.d ?? 0) > STALE_DAYS), again = Math.max(AFRESH[old.length] ?? 0, stale ? STALE_CHANCE : 0);
   if (old.length && g.rand() >= again) { utter(g, s, def, old[Math.floor(g.rand() * old.length)], p.name); return true; }
-  if (k.startsWith("ask:")) g.emit({ at: [s.x, s.y], text: tr("{0}想了想……", def.name) });
+  if (k.startsWith("ask:") || personal) g.emit({ at: [s.x, s.y], text: tr("{0}想了想……", def.name) });
   g.wonders.push({ npc: s.id, k: old[0]?.k ?? k, said: said.slice(0, 60), uid: p.id });
   return true;
 }
@@ -58,19 +69,22 @@ export function wonder(g: Game, p: Player, s: NpcState, def: NpcDef, k: string, 
 export function mindRules(g: Game, a: Action): Result | undefined {
   if (a.type === "minds") { g.minds = a.on === true; if (Number.isInteger(a.day)) g.mindDay = a.day!; return { ok: true }; }
   if (a.type !== "utter") return undefined;
-  const s = g.npcs.get(String(a.npc)), def = s && C.npcs.get(s.id), who = g.players.get(String(a.who))?.name ?? tr("有人");
+  const s = bodyOf(g, String(a.npc)), def = s?.def, asker = g.players.get(String(a.who)), who = asker?.name ?? tr("有人");
   if (!g.minds || !s || !def || typeof a.k !== "string" || a.k.length > 40 || typeof a.zh !== "string") return { ok: false };
   const list = Object.prototype.hasOwnProperty.call(g.learned, def.id) ? g.learned[def.id] : [];
   if (!a.zh) { // nothing came: what he has said before, else that he does not know
     const old = recall(g, def.id, a.k);
-    if (old.length) utter(g, s, def, old[Math.floor(g.rand() * old.length)], who);
+    if (a.k.startsWith("own:") && asker) g.emit({ at: [s.x, s.y], text: remembers(g, def, asker) });
+    else if (old.length) utter(g, s, def, old[Math.floor(g.rand() * old.length)], who);
     else if (a.k.startsWith("ask:")) g.emit({ at: [s.x, s.y], text: tr("{0}說：{1}", def.name, tr("「這件事……我不是很清楚。」")) });
     return { ok: true };
   }
   const l: Learned = { k: a.k, zh: a.zh.slice(0, LINE_MAX), d: g.mindDay, ...(typeof a.en === "string" && a.en ? { en: a.en.slice(0, LINE_EN_MAX) } : {}) };
+  // what he says of one person is for that person, now: it is not kept
+  if (a.k.startsWith("own:")) { utter(g, s, def, l, who); return { ok: true }; }
   // a stale line on the same matter gives way to it
   const stale = list.findIndex((x) => x.k === a.k && g.mindDay - (x.d ?? 0) > STALE_DAYS);
-  g.learned[def.id] = [...list.filter((_, i) => i !== stale), l].slice(-PER_NPC);
+  g.learned[def.id] = [...list.filter((_, i) => i !== stale), l].slice(def.id.startsWith("@") ? -10 : -PER_NPC);
   // the world remembers so much and no more: whoever knows most forgets the oldest
   for (let n = Object.values(g.learned).reduce((x, y) => x + y.length, 0); n > LEARNED_MAX; n--) Object.values(g.learned).reduce((x, y) => (y.length > x.length ? y : x)).shift();
   utter(g, s, def, l, who);

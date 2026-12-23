@@ -1436,6 +1436,7 @@ test("a guest whose link breaks stays in the world, marked 斷線: nobody can fi
   assert.equal(b.away, true);
   assert.equal(a.martial.fight, undefined, "the bout ends");
   assert.equal(g.apply({ type: "fight", player: "a", target: "阿乙" }).ok, false);
+  b.noStand = true; // (who stays instead: kin.test.mjs)
   g.apply({ type: "tick", player: "a", n: 160 });
   assert.equal(b.gone, true, "fades from sight after a while");
   assert.equal(g.findTarget(a, "阿乙"), undefined);

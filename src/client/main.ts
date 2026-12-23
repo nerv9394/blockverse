@@ -30,6 +30,7 @@ import { estimate, gapOf } from "../shared/rules/party.js";
 import { checked, promptFor as personFor, SYSTEM_SMALL } from "../shared/mindtalk.js";
 import type { Wonder } from "../shared/rules/minds.js";
 import { candidates, promptFor } from "../shared/suggest.js";
+import { deedText, examList, feeling, memoriesOf, teachList } from "../shared/rules/kin.js";
 import { ASKED, advise, factsFor, isQuestion, type Advice, type AdviceCtx } from "../shared/advice.js";
 import { aiAvailability, aiReady, aiStart, aiForget, aiPick, aiSpeak, aiStop, aiTalk } from "./ai.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
@@ -68,6 +69,14 @@ let takeTries = 0;
 let saveTimer = 0;
 const now = () => Date.now();
 
+/** This browser's own secret beside its public id: rooms keep it at the first visit, so nobody else can come in as you (net/protocol `keys`). */
+function uidKey(): string {
+  try {
+    let k = localStorage.getItem("blockverse.key");
+    if (!k) { k = [...crypto.getRandomValues(new Uint8Array(20))].map((b) => b.toString(16).padStart(2, "0")).join(""); localStorage.setItem("blockverse.key", k); }
+    return k;
+  } catch { return ""; }
+}
 function guestUid(): string {
   try {
     let id = localStorage.getItem("blockverse.uid");
@@ -477,7 +486,7 @@ function hereSig(): string {
   const p = game?.players.get(ME);
   if (!p) return "";
   const folk = game.npcsAt(p.x, p.y).map((n) => n.def.id).sort().join(",");
-  const others = [...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y && o.character && !o.gone).map((o) => `${o.id}${o.away ? "~" : ""}`).sort().join(",");
+  const others = [...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y && o.character && !o.gone).map((o) => `${o.id}${o.stand ? "=" : o.away ? "~" : ""}`).sort().join(",");
   const pile = JSON.stringify(game.ground.get(`${p.x},${p.y}`) ?? {});
   return `${p.x},${p.y}|${folk}|${others}|${pile}`;
 }
@@ -602,7 +611,7 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   }
   // other players: a pill each, like the rest (two players tried it, 2026-12-22: they were a line of text, and teaming up had to be typed)
   const mates = [...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y && o.character && !o.gone);
-  if (mates.length) tapRow(tr("玩家："), mates.map((o) => ({ text: o.away ? tr("{0}（斷線中）", o.character!.name) : o.character!.name, onTap: () => playerChips(o.id) })), "pill folk mates");
+  if (mates.length) tapRow(tr("玩家："), mates.map((o) => ({ text: o.stand ? tr("{0}（離線）", o.character!.name) : o.away ? tr("{0}（斷線中）", o.character!.name) : o.character!.name, onTap: () => playerChips(o.id) })), "pill folk mates");
   // the ways out, each a tap that walks that way, named by where it leads (owner 2026-12-17: use the text more)
   if (!v.exits.length) { out(tr("這裡沒有明顯的出口。"), "exits"); return; }
   tapRow(tr("出口："), v.exits.map((d) => {
@@ -640,6 +649,12 @@ function offerSayDo(input: string): boolean {
   return true;
 }
 
+/** What this person makes of you, and what players taught him (rules/kin.ts). */
+function knowsYou(n: NpcDef): string {
+  const mem = memoriesOf(game, n.id, ME), f = feeling(game, n.id, ME), arts = game.lives[n.id]?.arts ?? [];
+  return (mem.length ? tr("\n他記得：{0}。", mem.slice(-3).map((x) => deedText(x)).join(tr("；"))) : "") + (f === "+" ? tr("\n他把你當朋友。") : f === "-" ? tr("\n他看你的眼神帶著怨氣。") : "")
+    + (arts.length ? tr("\n有人教過他：{0}。", arts.map((x) => tr("{0} {1} 級（{2}教的）", skillName(x.skill), x.lv, x.by)).join(tr("、"))) : "");
+}
 /** Looks at something; false when there is nothing of that name here. */
 function look(target: string): boolean {
   const p = me();
@@ -651,7 +666,7 @@ function look(target: string): boolean {
   const npc = game.findNpc(p, t);
   if (npc) {
     const f = game.fighter(npc.s.id);
-    out(tr("{0}\n{1}{2}", npcLabel(npc.def), npc.def.desc, f ? tr("\n看起來{0}。", f.m.faint ? tr("暈過去了") : healthWord(f.m.qi)) : ""));
+    out(tr("{0}\n{1}{2}", npcLabel(npc.def), npc.def.desc, (f ? tr("\n看起來{0}。", f.m.faint ? tr("暈過去了") : healthWord(f.m.qi)) : "") + knowsYou(npc.def)));
     return true;
   }
   const scene = game.scenes.get(key(p.x, p.y));
@@ -1975,6 +1990,7 @@ function moreChips(): void {
   const m = me().martial!;
   setChips([
     ...sec(tr("我"), [cmd(tr("狀態"), "score"), cmd(tr("近來長進"), "gain"), cmd(tr("高手榜"), "rank"), cmd(tr("看四周"), "look"), ...(m.army ? [cmd(tr("兵馬"), "hp")] : [])]),
+    ...(mode === "guest" ? sec(tr("離線以後"), [cmd(me().noStand ? tr("角色會消失・改為留下") : tr("角色留在鎮上・改為消失"), me().noStand ? "standin on" : "standin off")]) : []),
     ...sec(tr("幫忙"), [cmd(tr("問軍師"), "advise", "primary"), cmd(tr("說明"), "help"), cmd(tr("指引"), "guide"), cmd(tr("脫困"), "recall")]),
     ...sec(tr("遊戲"), [cmd(tr("誰在"), "who"), { label: tr("世界…"), onTap: () => { showMain(); openWorlds(); } },
       typingOn ? { label: tr("⌨ 收起打字"), cls: "kb", onTap: () => { setTyping(false); moreChips(); } } : { label: tr("⌨ 打字"), cls: "kb", onTap: () => setTyping(true) }]),
@@ -2607,6 +2623,13 @@ function playerChips(id: string): void {
   if (!o?.character || o.gone || o.x !== p.x || o.y !== p.y) { showMain(); return; }
   const n = o.character.name, keep = (f: () => void) => () => { f(); playerChips(id); };
   menuTitle = n;
+  if (o.stand) {
+    // offline, and living among the people (rules/kin.ts)
+    popNote = tr("{0}離線了，角色留在這裡過日子。可以說話、比試、送東西，他回來會知道。", n);
+    setChips([...sec(tr("問話"), [cmd(tr("問候"), `ask ${n} about ${tr("近來可好")}`), { label: tr("⌨ 聊別的"), cls: "kb", onTap: () => { showMain(); setTyping(true); cmdEl.value = `ask ${n} `; cmdEl.focus(); } }]),
+      ...sec(tr("其他"), [{ label: tr("看"), onTap: keep(() => { look(n); }) }, { label: tr("估量"), onTap: keep(() => run(`estimate ${n}`)) }, cmd(tr("比試"), `fight ${n}`, "fight"), { label: tr("給東西…"), onTap: () => goodsChips(id, false) }]), back]);
+    return;
+  }
   const same = !!p.team && p.team === o.team;
   const go: Chip[] = [], give: Chip[] = [];
   if (o.teamAsk === ME) go.push({ label: tr("答應組隊"), cls: "primary", onTap: keep(() => run(`team with ${n}`)) });
@@ -2676,6 +2699,11 @@ function npcChips(n: NpcDef, group?: string): void {
   const blow: Chip = !far || dared === n.id ? { ...cmd(far ? tr("殺・真的動手") : tr("殺"), `kill ${n.name}`, isPrey(n) ? "primary" : "fight") }
     : { label: tr("殺"), cls: "fight", onTap: () => { dared = n.id; out(estimate(game.fighter(ME)!, sizeOf!) + tr("真的要動手的話，再按一次。"), "good"); npcChips(n, group); } };
   dared = "";
+  // the players' own rules (rules/kin.ts): try him in an art, pass one on
+  const pick = (verb: "exam" | "teach", ids: string[], note: string) => () => { menuTitle = verb === "exam" ? tr("考武功") : tr("教武功"); popNote = note; setChips([...ids.map((x) => ({ label: verb === "teach" ? `${skillName(x)} ${m.skills[x].lv}` : skillName(x), onTap: () => { act({ type: verb, player: ME, target: n.name, skill: x }); npcChips(n, group); } })), subBack(() => npcChips(n, group))]); };
+  const tries = examList(game, n).filter((x) => m.skills[x]), pupil = teachList(game, me(), n);
+  const kin: Chip[] = [...(tries.length ? [{ label: tr("考武功…"), onTap: pick("exam", tries, tr("考{0}哪一門？他是高是低，一試便知。", n.name)) }] : []),
+    ...(pupil.length ? [{ label: tr("教武功…"), onTap: pick("teach", pupil, tr("教{0}哪一門？每次花 5 點潛能；他學會了，自己會天天練。", n.name)) }] : [])];
   const fightChips: Chip[] = n.arena || n.tale ? [] : n.beast ? [blow] : [cmd(tr("比試"), `fight ${n.name}`), blow];
   const quests: Chip[] = [];
   const heldHere = actives(m.quests).filter((x) => C.quests.get(x.id)?.giver === n.id);
@@ -2720,7 +2748,7 @@ function npcChips(n: NpcDef, group?: string): void {
     ...apprentice,
     ]),
     ...sec(tr("問話"), game.minds && !n.beast ? [...part("ask"), { label: tr("⌨ 聊別的"), cls: "kb", onTap: () => { showMain(); setTyping(true); cmdEl.value = `ask ${n.name} `; cmdEl.focus(); } }] : part("ask")),
-    ...sec(tr("學藝"), part("teach")),
+    ...sec(tr("學藝"), [...part("teach"), ...kin]),
     ...sec(tr("買賣"), part("trade")),
     ...sec(tr("其他"), [cmd(tr("看"), `look ${n.name}`), { label: tr("估量"), onTap: keep(`estimate ${n.name}`) }, ...fightChips]),
     back,
@@ -3386,7 +3414,7 @@ function joinOnline(code: string, pass: string, create: { pass: string; seed: st
     roomPass = pass;
     ME = uid;
     keepOnlineRoom(code, pass);
-    session = new GuestSession(link, uid, name, onEvent, pass);
+    session = new GuestSession(link, uid, name, onEvent, pass, undefined, uidKey());
     if (create) out(tr("房間開好了。\n房號：{0}　密碼：{1}\n把房號和密碼給朋友，他們在 ☰ →「多人房間」→「加入房間」填上就能進來。大家都下線了房間也還在，下次在 ☰ 的「多人房間」按那個房間就行。", code, pass), "good");
   }, (msg) => {
     stopNet = null;
@@ -3490,7 +3518,7 @@ function startJoin(code: string, pass?: string): void {
     roomCode = code;
     roomPass = word;
     ME = uid;
-    session = new GuestSession(link, uid, name, onEvent, word, mine?.character ? mine : undefined);
+    session = new GuestSession(link, uid, name, onEvent, word, mine?.character ? mine : undefined, uidKey());
   }, (msg, missing) => {
     stopNet?.(); stopNet = null;
     if (token !== rejoin) return; // stopped meanwhile
@@ -3516,12 +3544,14 @@ function guestReady(): void {
   out(game.public ? tr("══ 公開世界 ══") : tr("══ 已加入房 {0} ══　世界「{1}」", roomCode, game.world.seedText), "title");
   // the public world is for talking (owner 2026-12-18): say what it is, and where bug reports and ideas go
   if (game.public) out(tr("這裡是公開世界，主要給大家聊天交朋友（同時最多 {0} 人）。按上面的「聊天」就能跟大家說話。\n青石鎮廣場中間的老榕樹上掛著意見箱：只有那個箱子是收 bug、修正和改善意見的，開發者會定期來看、在字條下面回覆。其他世界的同一個箱子只是留言箱。", 50), "sys");
+  if (game.public) out(tr("你離線幾分鐘以後，角色會留在鎮上像其他人一樣過日子：別人可以跟他說話、比試、送他東西，但不能殺他或拿走什麼。不想的話，到「更多」改。"), "sys");
   if (game.public && game.minds) out(tr("這裡的人會學說話：問他們沒人問過的事、做個動作、送樣東西，他們會自己想出反應（由 Cloudflare 的 AI 代想），並且記住；這種話前面有「✧」，不是原本的劇情。你對他們說的話會送去 Cloudflare 處理，也可能留在這個世界，請不要寫個人資料。"), "sys");
   // the top bar and map are the room's now, not your own world's (owner 2026-12-15: the old character showed while making a new one)
   updateStatus();
   drawMap();
   const p = game.players.get(ME)!;
   if (p.character) {
+    if (p.news?.length) out(tr("你離線的時候：") + p.news.map((x) => `\n・${deedText(x, true)}`).join(""), "good tale");
     out(tr("歡迎回來，{0}。", p.character.name), "sys");
     showRoom();
     showMain();
@@ -3555,7 +3585,7 @@ function bringCharacter(): void {
 }
 
 function who(): void {
-  const names = [...game.players.values()].filter((p) => p.character).map((p) => p.character!.name + (p.id === ME ? tr("（你）") : p.gone ? tr("（離線）") : p.away ? tr("（斷線）") : ""));
+  const names = [...game.players.values()].filter((p) => p.character).map((p) => p.character!.name + (p.id === ME ? tr("（你）") : p.gone ? tr("（離線）") : p.stand ? tr("（離線・留在鎮上）") : p.away ? tr("（斷線）") : ""));
   const where = mode === "local" ? tr("單機") : mode === "host" ? tr("你開的房間 {0}", roomCode) : roomName(roomCode);
   out(tr("{0}：{1}", where, names.join("、") || tr("沒有人")), "box");
 }

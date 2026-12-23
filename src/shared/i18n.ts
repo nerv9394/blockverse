@@ -253,10 +253,11 @@ function hearPart(s: string, depth: number): string | undefined {
   const whole = current?.strings?.[s] ?? look(current?.dict, s);
   if (whole) return whole;
   if (depth > 3) return undefined;
-  for (const p of buildPatterns()) {
+  // a line about you has words of its own (「你和{0}說話」): one made for others with 你 in the place of a name is only the last resort ("You talks")
+  for (const last of s.startsWith("你") ? [false, true] : [true]) for (const p of buildPatterns()) {
     if (!s.includes(p.key)) continue;
     const m = p.re.exec(s);
-    if (!m) continue;
+    if (!m || (!last && m[1] === "你" && !p.marks[0].startsWith("$") && s.startsWith("你"))) continue;
     const got = new Map<string, string>();
     p.marks.forEach((k, i) => { if (!got.has(k)) got.set(k, m[i + 1] === "你" ? (k.startsWith("$") ? "你" : "you") : hearPart(m[i + 1], depth + 1) ?? m[i + 1]); });
     // the one the line is about is you: the words round it agree (english.ts)

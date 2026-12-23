@@ -118,6 +118,7 @@ export class Room {
       this.game.minds = true;
       this.game.mindDay = today();
     }
+    for (const [k, v] of (await this.state.storage.get("keys")) ?? []) hs.keys.set(k, v);
     this.hs = hs;
     return true;
   }
@@ -154,7 +155,7 @@ export class Room {
 
   /** Every learnt line, by person: `npc|key`, the Chinese, the English. No names of players. */
   learnt() {
-    const rows = Object.entries(this.game.learned).flatMap(([id, l]) => l.map((x) => `${id}|${x.k}\t${x.zh}\t${x.en ?? ""}`));
+    const rows = Object.entries(this.game.learned).flatMap(([id, l]) => l.map((x) => `${id.startsWith("@") ? "（離線玩家）" : id}|${x.k}\t${x.zh}\t${x.en ?? ""}`));
     return new Response([`學會的話：${rows.length} 句　AI：${this.minds?.awake() ? "開" : "停"}　今天想了 ${this.minds?.count.n ?? 0} 次`, ...rows].join("\n") + "\n", {
       headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
     });
@@ -186,6 +187,7 @@ export class Room {
     const data = this.game.save();
     data.journal = [];
     await this.state.storage.put("save", data);
+    if (this.hs) await this.state.storage.put("keys", [...this.hs.keys]);
     if (this.public) await this.state.storage.put("learned", this.game.learned);
   }
 }

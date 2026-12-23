@@ -19,7 +19,7 @@ export type Msg =
   // guest -> host
   /** `pass`: the room's password. `mine`: the guest's own copy of its character from its saved copy of this room's world
    *  (shared rooms), with when it last acted there, so a branch played apart is not lost. */
-  | { t: "hello"; uid: string; name: string; pass?: string; mine?: Player }
+  | { t: "hello"; uid: string; name: string; pass?: string; mine?: Player; key?: string }
   | { t: "action"; action: Action }
   | { t: "import"; req: ImportRequest }
   | { t: "chat"; kind: ChatKind; text: string }
@@ -64,11 +64,15 @@ const GUEST_ACTIONS = new Set<Action["type"]>(["move", "dig", "place", "craft", 
   "follow", "team", "guard", "charge", "wimpy",
   "shout", "channel", "tell", "whisper",
   "backstab", "berserk", "sneak", "steal", "search", "study", "heal",
+  "exam", "teach", "stand",
   "post", "clan", "nick", "keep", "abandon", "praise"]);
 
 export class HostSession implements Session {
   readonly me: string;
   private links = new Map<string, Link>();
+  /** Each guest's own secret, set on his first visit and never sent to anyone: a player's id is seen by all, so without it anyone could come in
+   *  as someone who is offline. */
+  readonly keys = new Map<string, string>();
   /** The room's password ("" = none, as in older rooms). */
   private pass: string;
 
@@ -99,6 +103,9 @@ export class HostSession implements Session {
       if (!uid) {
         if (m.t !== "hello" || !/^[a-z0-9-]{6,40}$/i.test(m.uid) || this.links.has(m.uid) || m.uid === this.me) { link.close(); return; }
         if (this.pass && m.pass !== this.pass) { link.send({ t: "denied", reason: tr("密碼不對。") }); setTimeout(() => link.close(), 300); return; } // let the word arrive first
+        const kept = this.keys.get(m.uid), key = typeof m.key === "string" && /^[a-z0-9]{16,64}$/.test(m.key) ? m.key : "";
+        if (kept && kept !== key) { link.send({ t: "denied", reason: tr("這個身份屬於另一部裝置，不能用它進來。") }); setTimeout(() => link.close(), 300); return; }
+        if (key) this.keys.set(m.uid, key);
         uid = m.uid;
         this.links.set(uid, link);
         const fresh = !this.g.players.has(uid);
@@ -210,11 +217,11 @@ export class GuestSession implements Session {
   order: string[] = [];
   private denied = false;
 
-  constructor(private link: Link, uid: string, name: string, private emit: (e: SessionEvent) => void, pass?: string, mine?: Player) {
+  constructor(private link: Link, uid: string, name: string, private emit: (e: SessionEvent) => void, pass?: string, mine?: Player, key?: string) {
     this.me = uid;
     link.onMessage((m) => this.onMessage(m));
     link.onClose(() => { if (!this.denied) emit({ kind: "closed" }); });
-    link.send({ t: "hello", uid, name, pass, mine });
+    link.send({ t: "hello", uid, name, pass, mine, key });
   }
 
   game(): Game {

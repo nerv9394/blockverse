@@ -509,8 +509,8 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - rules/arena.ts. An `arena` person takes many shapes: `NpcState.as` / `arms` and a fresh `m` for each bout; `trial` starts one, `arenaTick` sees how it ended.
 - 銅人陣 (陣中銅人, 青石武館): sixty rungs, `towerExp` = 1000 × 1.4^n 經驗, the same for all; weapon kinds in turn. One starts near a quarter of one's own
   經驗. Each new rung pays 潛能, 經驗 / 心得 and 鑌鐵; `TOWER_GIFTS` on the way. At 300000 經驗 one gets to about 19, at 2000000 about 24.
-- 門派大比 (監場官, 東京校場): once in seven game days, five bouts of 0.5 to 1.5 times one's own 經驗, 30 heartbeats of rest between. In simulation (all arts at
-  the cap; most players hold less) champions: 8 in 12 at 6000, 1 to 7 in 12 at 300000 by gear.
+- 門派大比 (監場官, 東京校場): once in seven game days, five bouts of 0.4 to 1.25 times one's own 經驗 (0.5 to 1.5 till 2026-12-23: at 60000 with arts at six tenths of the cap most lost by the third), 30 heartbeats of rest between. In simulation (all arts at
+  the cap; most players hold less) champions: 20 in 24 at 6000, 12 at 60000, 8 at 300000; with arts at eight tenths 11, 5 and 2.
 - 高手榜 (`rank`; 說書先生 `ranks`): the hundred strongest mortals by 經驗 (`unranked`: gods and buddhas). A player stands just above the strongest he has beaten in
   a 比試 begun alone with the other whole (`Martial.beaten`). A gift once in seven days (`gift`).
 

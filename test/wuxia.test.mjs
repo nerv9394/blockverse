@@ -2896,7 +2896,7 @@ test("everyday jobs: 押大小 at the 莊家, 押鏢 for the 威遠鏢局 (in ti
   to("zongbiaotou");
   const before = m.money;
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
-  assert.equal(m.money - before, 800);
+  assert.equal(m.money - before, 1000);
   // 杜十娘: both sides in hand; 一片真心 closes 說合
   to("sunfu"); g.apply({ type: "ask", player: "p", target: "孫富", topic: "十娘" });
   to("dushiniang"); g.apply({ type: "ask", player: "p", target: "杜十娘", topic: "箱子" });

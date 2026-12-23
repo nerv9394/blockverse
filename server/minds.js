@@ -7,7 +7,7 @@ import { bodyOf } from "../dist/shared/rules/minds.js";
 export const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 /** Some 17 neurons a line (measured 2026-12-23): 500 a day stay inside the 10,000 that are free. */
 export const DAY_MAX = 500;
-export const PLAYER_MAX = 80;
+export const PLAYER_MAX = 30;
 export const WAIT_MS = 12_000;
 const ASK = { max_completion_tokens: 360, temperature: 0.9, chat_template_kwargs: { enable_thinking: false } };
 

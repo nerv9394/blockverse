@@ -13,7 +13,7 @@ import { WEATHER_TICKS, clockAt, shichenNews, weatherAt } from "./time.js";
 import { npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./npcs.js";
 
 import { QUEST_MAX, actives, addActive, dropActive, goalText, type ActiveQuest, type QuestDef, type SecretAlt } from "./quests.js";
-import { REMEMBER_WORDS, atEase, catchBreath, comeBack, greetAgain, grownUp, kinRules, lastStand, moveWorth, practiseAll, remember, remembers, standBeat, standIn, takePlace, type Life, type Memory, type Stand } from "./rules/kin.js";
+import { feeling, priceTo, spurned, REMEMBER_WORDS, atEase, catchBreath, comeBack, greetAgain, grownUp, kinRules, lastStand, moveWorth, practiseAll, remember, remembers, standBeat, standIn, takePlace, type Life, type Memory, type Stand } from "./rules/kin.js";
 import { answerAbout, letFall } from "./rules/ties.js";
 import { inTalk, turnsOf, bodyOf, gist, mindRules, wonder, noteTurn, type Aside, type Learned, type Turn, type Wonder } from "./rules/minds.js";
 import { QUEST_WORDS } from "./data/quests.js";
@@ -833,7 +833,9 @@ export class Game {
         const blocked = cannotLearn(mm, a.skill);
         if (blocked) return { ok: false, message: blocked };
         const times = Math.max(1, Math.min(REPEAT_MAX, Math.floor(a.times ?? 1)));
-        const cost = lessonCost(p.character!.attrs);
+        if (spurned(this, n.def.id, p.id)) return { ok: false, message: tr("{0}轉過身去：「你做過什麼，自己清楚。要我教你？先拿點誠意來賠不是。」（送他幾樣東西，或替他辦事）", n.def.name) };
+        // a friend's teaching goes down easier
+        const cost = Math.max(1, Math.ceil(lessonCost(p.character!.attrs) * (feeling(this, n.def.id, p.id) === "+" ? 0.8 : 1)));
         let done = 0, up = false;
         let why = "";
         for (let i = 0; i < times; i++) {
@@ -977,7 +979,7 @@ export class Game {
         const fromStock = !shop.def.sells?.includes(item.id) && !shop.def.hiddenSells?.includes(item.id);
         if (shop.s.m?.fight) return { ok: false, message: tr("{0}正在打鬥，沒空理你。", shop.def.name) };
         const n = Math.max(1, Math.min(fromStock ? this.stock.get(shop.s.id)![item.id] : IMPORT_CAP, Math.floor(a.count ?? 1)));
-        const cost = (item.price ?? 0) * n;
+        const cost = shop.def.currency && !fromStock ? (item.price ?? 0) * n : priceTo(this, shop.def.id, p.id, item.price ?? 0) * n;
         if (!(cost > 0)) return { ok: false, message: tr("這樣東西不賣。") };
         const cur = shop.def.currency ? C.items.get(shop.def.currency) : undefined;
         if (cur && !fromStock) {
@@ -2244,7 +2246,7 @@ export function npcMartial(def: NpcDef): Martial {
 const calls = (text: string, n: NpcDef): boolean => text.includes(n.name) || ([...n.name].length > 2 && text.includes([...n.name].slice(-2).join("")));
 const calledOff = (text: string, n: NpcDef): string => text.replace(n.name, "").replace([...n.name].slice(-2).join(""), "");
 function say(n: NpcDef, line: string): string {
-  return line.startsWith("「") ? tr("{0}說：{1}", n.name, line) : line;
+  return /^[「"]/.test(line) ? tr("{0}說：{1}", n.name, line) : line; // (in English a quotation starts with ")
 }
 
 function inReach(p: Player, x: number, y: number): boolean {

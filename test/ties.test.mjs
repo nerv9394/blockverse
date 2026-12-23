@@ -51,3 +51,12 @@ test("word gets round: a kindness and a killing reach those bound to him, his en
   for (let i = 0; i < 9; i++) remember(g, n("劉備").id, p, "killed"); assert.equal(like("關羽"), -60); assert.ok(hearers(n("劉備").id).length <= 10);
   const back = Game.load(JSON.parse(JSON.stringify(g.save()))); assert.equal(likes(back, n("關羽").id, "p"), -60);
 });
+test("liking counts: a friend's price, a grudge's price, and no lessons for one who struck him down until amends are made", async () => {
+  const { likes, priceTo, spurned } = await import("../dist/shared/rules/kin.js"), g = new Game("ties", 53); g.addPlayer("p", "x"); g.apply({ type: "create", player: "p", name: "阿甲", race: "human", gender: "male", roll: 5, total: true });
+  const p = g.players.get("p"), shop = C.npcs.find((x) => x.sells?.length && !x.currency && g.npcs.has(x.id) && !x.arena), it = shop.sells.map((i) => C.items.get(i)).find((i) => i.price >= 10), s = g.npcs.get(shop.id);
+  const buy = () => { Object.assign(p, { x: s.x, y: s.y }); p.martial.money = 100_000; const r = g.apply({ type: "buy", player: "p", item: it.id }); assert.ok(r.ok, r.message); return 100_000 - p.martial.money; };
+  assert.equal(buy(), it.price); g.lives[shop.id] = { mem: [], likes: { p: 20 } }; assert.equal(buy(), Math.ceil(it.price * 0.9)); g.lives[shop.id].likes.p = -20; assert.equal(buy(), Math.ceil(it.price * 1.2)); assert.equal(priceTo(g, "nobody", "p", 7), 7);
+  const w = g.npcs.get("wangjiaotou") ?? g.npcs.get(C.npcs.find((x) => x.name === "王教頭").id), learn = () => { Object.assign(p, { x: w.x, y: w.y }); p.martial.pot = 100; p.martial.jing.cur = p.martial.jing.max; return g.apply({ type: "learn", player: "p", target: "王教頭", skill: "unarmed" }); };
+  assert.ok(learn().ok); g.lives[w.id] = { mem: [], likes: { p: -40 } }; assert.ok(spurned(g, w.id, "p")); assert.match(learn().message, /賠不是/);
+  p.inventory.mantou = 3; g.apply({ type: "give", player: "p", target: "王教頭", item: "mantou", count: 1 }); assert.ok(likes(g, w.id, "p") > -40); assert.ok(learn().ok);
+});

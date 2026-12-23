@@ -31,7 +31,7 @@ import { glimpse, plainSaid, promptSmall, type Said } from "../shared/mindtalk.j
 import { bodyOf, type Wonder } from "../shared/rules/minds.js";
 import { candidates, promptFor } from "../shared/suggest.js";
 import { allOf, asWord, circlesOf } from "../shared/rules/ties.js";
-import { standIn, deedText, examList, feeling, memoriesOf, teachList } from "../shared/rules/kin.js";
+import { priceTo, standIn, deedText, examList, feeling, memoriesOf, teachList } from "../shared/rules/kin.js";
 import { ASKED, advise, isQuestion, type Advice, type AdviceCtx } from "../shared/advice.js";
 import { aiAvailability, aiReady, aiStart, aiPick, aiSpeak, aiStop, aiWarm, aiWatch, aiWhy } from "./ai.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
@@ -563,6 +563,7 @@ function showRoom(quiet = false): void {
   sceneEl.scrollTop = keepScroll;
   // the card fades in only on reaching a room of another name, not at every step along the same street or field
   if (!sameRoom && !quiet) { sceneEl.classList.remove("fresh"); void sceneEl.offsetWidth; sceneEl.classList.add("fresh"); }
+  else sceneEl.classList.remove("fresh"); // left on, every redrawing of the same room would fade in again
   sceneMore();
   if (quiet) { drawMap(); return; }
   // the history keeps every room too, whole and still (owner 2026-12-17: 「記錄可以所有都包入去，連場景」): a copy with nothing to tap
@@ -1080,17 +1081,18 @@ function shopList(): void {
   const lines: string[] = [];
   for (const n of here) {
     if (n.def.sells?.length) {
-      lines.push(tr("{0}賣：", n.def.name));
+      const f = feeling(game, n.def.id, ME);
+      lines.push(tr("{0}賣：", n.def.name) + (n.def.currency ? "" : f === "+" ? tr("（朋友價，九折）") : f === "-" ? tr("（他記恨你，貴兩成）") : ""));
       const cur = n.def.currency ? C.items.get(n.def.currency) : undefined;
       for (const id of n.def.sells) {
         const it = C.items.get(id);
-        if (it) lines.push(`  ${it.name.padEnd(4, "　")} ${cur ? tr("{0} 塊{1}", Math.ceil((it.price ?? 0) / (cur.price ?? 1)), cur.name) : formatMoney(it.price ?? 0)}`);
+        if (it) lines.push(`  ${it.name.padEnd(4, "　")} ${cur ? tr("{0} 塊{1}", Math.ceil((it.price ?? 0) / (cur.price ?? 1)), cur.name) : formatMoney(priceTo(game, n.def.id, ME, it.price ?? 0))}`);
       }
     }
     const stock = Object.entries(game.stock.get(n.s.id) ?? {});
     if (stock.length) {
       lines.push(tr("{0}收當後、現在放售的：", n.def.name));
-      for (const [id, k] of stock) { const it = C.items.get(id); if (it) lines.push(`  ${it.name.padEnd(4, "　")} ${formatMoney(it.price ?? 0)}　× ${k}`); }
+      for (const [id, k] of stock) { const it = C.items.get(id); if (it) lines.push(`  ${it.name.padEnd(4, "　")} ${formatMoney(priceTo(game, n.def.id, ME, it.price ?? 0))}　× ${k}`); }
     }
     if (n.def.buys) lines.push(tr("{0}收貨，{1}。", n.def.name, n.def.pawn ? tr("用六成價") : tr("用半價")));
     if (n.def.bank) lines.push(tr("{0}替人存錢：deposit / withdraw。你存了{1}。", n.def.name, formatMoney(me().martial!.bank)));

@@ -18,7 +18,7 @@ export const towerExp = (n: number): number => Math.round(1000 * 1.4 ** n);
 /** Given for the first time past these. */
 export const TOWER_GIFTS: Record<number, string> = { 5: "tiexue~1", 10: "tiekui~2", 15: "tiejia~2", 20: "bintiegun~1", 25: "tiejia~3", 30: "yajiaoqiang~2", 35: "yanyuedao~3" };
 /** 門派大比: each foe's 經驗 against one's own. */
-export const DABI = [0.5, 0.7, 0.9, 1.15, 1.5];
+export const DABI = [0.4, 0.6, 0.8, 1, 1.25];
 /** Heartbeats one may take breath between two bouts of it. */
 export const DABI_REST = 30;
 export const WEEK_DAYS = 7;

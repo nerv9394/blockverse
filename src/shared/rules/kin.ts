@@ -84,6 +84,13 @@ export function warm(g: Game, id: string, uid: string, mood: number): void {
 export const likes = (g: Game, id: string, uid: string): number => own(own(g.lives, id)?.likes ?? {}, uid) ?? 0;
 /** How he feels about this player: "+" a friend, "-" a grudge, "" neither. */
 export const feeling = (g: Game, id: string, uid: string): "+" | "-" | "" => { const n = likes(g, id, uid); return n >= 20 ? "+" : n <= -20 ? "-" : ""; };
+/** What a thing costs you from him: a friend takes a tenth off, one with a grudge asks a fifth more. */
+export function priceTo(g: Game, id: string, uid: string, price: number): number {
+  const f = feeling(g, id, uid);
+  return f === "+" ? Math.max(1, Math.ceil(price * 0.9)) : f === "-" ? Math.ceil(price * 1.2) : price;
+}
+/** He bears you such a grudge that he will not teach you, till you have made it up to him. */
+export const spurned = (g: Game, id: string, uid: string): boolean => likes(g, id, uid) <= -40;
 /** One memory in words (for the AI, and for the news a player hears). */
 export function deedText(x: Memory, me = false): string {
   const thing = x.deed === "errand" ? C.quests.get(x.what ?? "")?.name : x.deed === "taught" || x.deed === "exam" ? skillName(x.what ?? "") : x.what === "money" ? tr("錢") : C.items.get((x.what ?? "").split("~")[0])?.name;

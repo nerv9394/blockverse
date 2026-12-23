@@ -1091,7 +1091,7 @@ export const QUESTS: QuestDef[] = [
     within: 1200,
     gives: { id: "biaohuo", count: 1 },
     goal: { secret: { room: "yt_market", carry: "biaohuo", hint: "帶著鏢貨，限期送到應天府菜市", text: "你把鏢貨送到了應天府菜市，收貨的人點驗無誤，在鏢票上蓋了印。" } },
-    reward: { money: 800, exp: 60 },
+    reward: { money: 1000, exp: 60 },
   },
   {
     id: "biao-dj", name: "押鏢・東京", giver: "zongbiaotou", askTopic: "押鏢|走鏢|跑一趟", repeat: true,
@@ -1101,7 +1101,7 @@ export const QUESTS: QuestDef[] = [
     within: 1500,
     gives: { id: "biaohuo", count: 1 },
     goal: { secret: { room: "dj_gate", carry: "biaohuo", hint: "帶著鏢貨，限期送到東京校場大門", text: "你把鏢貨送到了東京校場大門，收貨的人點驗無誤，在鏢票上蓋了印。" } },
-    reward: { money: 1200, exp: 60 },
+    reward: { money: 1600, exp: 60 },
   },
   {
     id: "biao-hy2", name: "押鏢・華陰", giver: "zongbiaotou", askTopic: "押鏢|走鏢|跑一趟", repeat: true,
@@ -1111,7 +1111,7 @@ export const QUESTS: QuestDef[] = [
     within: 1500,
     gives: { id: "biaohuo", count: 1 },
     goal: { secret: { room: "hy2_arena", carry: "biaohuo", hint: "帶著鏢貨，限期送到華陰鬥蟲場", text: "你把鏢貨送到了華陰鬥蟲場，收貨的人點驗無誤，在鏢票上蓋了印。" } },
-    reward: { money: 1200, exp: 60 },
+    reward: { money: 800, exp: 60 },
   },
   {
     id: "biao-cy", name: "押鏢・長葉林", giver: "zongbiaotou", askTopic: "押鏢|走鏢|跑一趟", repeat: true,

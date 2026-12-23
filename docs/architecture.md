@@ -179,7 +179,7 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
   Something said, done or given to a person that has no written answer is noted (`Game.wonders`, rules/minds.ts); an AI is asked once and its line comes back as an
   `utter` action that every copy applies and keeps in `Game.learned`. The same or a like question then gets it at once; up to three ways of saying it are
   gathered, and after 30 days a line may be thought over. Public world: the room server asks Workers AI (server/minds.js, binding `AI` in wrangler.toml,
-  `DAY_MAX` 500 a day inside the free 10,000 neurons, `PLAYER_MAX` 80 each; used up or failing, people say what they always said). A world of one's own:
+  `DAY_MAX` 500 a day inside the free 10,000 neurons, `PLAYER_MAX` 30 each; used up or failing, people say what they always said). A world of one's own:
   the player's Chrome AI, when on. In the public world, when the server's AI has nothing, the asker's own Chrome AI
   answers on his screen alone (`answerMe`); the world never learns it, since it could be made to say anything.
   mindtalk.ts tells the model who he is, from what the game says openly (books, what he knows, what others say of him, his place, a temper for the nameless) and
@@ -201,7 +201,8 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
   `mentioned` finds the person in a sentence, `answerAbout` answers (a tie; else from hearsay, by book and kind of head), `letFall` lets one in five idle lines be of a friend, `tiesFor` tells
   the AI. A person's menu has 問起別人…. Bonds have a kind (`Rel`: sworn, kin, love, master, lord, friend, foe, odd) and may join many (`CIRCLES`: 五鼠, 蜀漢,
   截教, all of 梁山 by tag; `AT_WAR`); `relation(a, b)` takes a tie first, then the closest circle. Word gets round (`spread` in rules/kin.ts): a deed worth 4 or more reaches up to ten bound to him,
-  one step, by `SHARE`, an enemy the other way about; hearsay alone stops at 30 and -60, is remembered as `heard`, and the player is told who heard. A new story person: add his ties there (test/ties.test.mjs checks them).
+  one step, by `SHARE`, an enemy the other way about; hearsay alone stops at 30 and -60, is remembered as `heard`, and the player is told who heard.
+  What liking does: a friend (20 up) sells a tenth cheaper and his lessons cost a fifth less 精; a grudge (-20) a fifth dearer; at -40 he will not teach till one makes amends (`priceTo`, `spurned`). A new story person: add his ties there (test/ties.test.mjs checks them).
   Talk (owner 2026-12-23: 「我想要 AI NPC 互動效果，其他無必要」): ⌨ 聊別的 starts a talk (`talkTo`), all that is typed goes to him until one walks off, taps 不聊了
   or gives a plain command. The last three exchanges (`Game.talks`, 5 minutes, never saved) go with the question; one that leans on them (`say:`) is answered for
   that talk alone. The model may let someone standing by put a word in (`by`, only who is there) and says how the words were taken (`mood`): -30 to 15 of

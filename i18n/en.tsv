@@ -1103,6 +1103,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}身上沒有{1}。	{0} has no {1}.
 {0}身上沒有東西偷。	{0} has nothing to steal.
 {0}躬身道：「謹遵差遣！」	{0} bows: "At your command!"
+{0}轉過身去：「你做過什麼，自己清楚。要我教你？先拿點誠意來賠不是。」（送他幾樣東西，或替他辦事）	{0} turns away: "You know what you did. You want me to teach you? Make amends first." (Give a few presents, or do an errand here.)
 {0}迷迷糊糊地醒了過來。	{0} groggily comes to.
 {0}退回牆邊，一動也不動，像從來沒有動過。你還差一點，練練再來。	{0} slides back to the wall and stands as if it had never moved. You are not quite there. Train and come again.
 {0}送了{1}{2}	{0} gave {1} {2}
@@ -13208,7 +13209,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 蟠桃園	Garden of Immortal Peaches
 蟠桃園土地	Earth God of the Peach Garden
 蟠桃園裡少了幾顆桃子，多了一個在樹上睡覺的。	The peach orchard was a few peaches short, and had gained someone asleep in a tree.
-蟠桃會|請帖	Peach Feast|Invitations
+蟠桃會	Peach Feast
 蟲販	Cricket Seller
 蟲販把一隻蟋蟀放進盆裡，用草撩撥：「看這牙口！」	The cricket seller puts a cricket in a bowl and teases it with a grass stalk: "Look at those jaws!"
 蟲販笑道：「客官買蟲？我這裡的蟲，個個能鬥！」	The cricket seller smiles: "Buying a cricket, sir? Every one of mine can fight!"
@@ -13325,7 +13326,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 襄陽西門外	Outside Xiangyang's West Gate
 西	west
 西 {0}	W {0}
-西伯侯|姬昌|八卦	Marquis|Ji Chang|Trigrams
+西伯侯|姬昌	Marquis|Ji Chang
 西伯侯姬昌夜夢一隻生雙翼的飛熊撲進帳中，散宜生解夢說，必得棟樑之臣。武吉誤殺了人，子牙教他躲過一劫，姬昌一問，才知道渭水邊有這麼一位高人。姬昌齋戒三日，親自到磻溪拜請，讓子牙坐上自己的車輦，自己拉車走了八百步。	Ji Chang dreamed of a winged bear that flew into his tent, and his minister San Yisheng said it meant a great servant of the state. When Wu Ji killed a man by accident and Ziya showed him how to escape his fate, Ji Chang asked who had taught him and so learned of the sage by the Wei. He fasted for three days, went to Panxi in person, set Ziya in his own carriage and pulled it himself for eight hundred paces.
 西北	north-west
 西北的州城，人說鎮關西是個屠戶，又是個惡霸。	A prefecture of the north-west, where they say the Lord of the West is a butcher and a bully.
@@ -16008,6 +16009,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （《長生錄》{0}：{1}）	(Book of Long Life, {0}: {1})
 （一路挖過去……按其他指令就停）	(digging the whole way... any other command stops it)
 （不夠）	 (not enough)
+（他記恨你，貴兩成）	 (a grudge: one fifth dearer)
 （任務「{0}」沒有辦成。可以回去重新再接。）	(The errand "{0}" has come to nothing. You may go back and take it again.)
 （任務「{0}」：{1}{2}）	(Errand "{0}": {1}{2})
 （任務「{0}」：你已經去到{1}，可以回去交差了）	(Errand "{0}": you've reached {1}; you can go back and report)
@@ -16033,6 +16035,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （挖到了。）	(Dug through.)
 （新的一天，{0}的俸祿已經存進錢莊。）	(A new day; {0}'s stipend has been paid into the bank.)
 （斷線）	(disconnected)
+（朋友價，九折）	 (a friend's price: one tenth off)
 （正在攻打）	 (attacking)
 （每天換一批）	(A new handful every day)
 （登基第 {0} 天。歲入 {1} 存進了錢莊。）	(Day {0} of your reign. Revenue of {1} deposited at the bank.)

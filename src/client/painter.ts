@@ -3,11 +3,13 @@
 // Nothing is downloaded and nothing is copied: the brush is this file, the hand is the place's own name, so a place always looks the same and no two do.
 // The foot of the picture melts into mist (留白), and the words stand in the mist.
 
+import { landmark, shop, type Landmark, type Trade } from "./landmarks.js";
+
 export type Sky = "dawn" | "day" | "dusk" | "night";
 /** What a place is made of. `main` is the subject; the rest season it. */
-export interface Scenery { main: Subject; snow?: boolean; pines?: boolean; bamboo?: boolean; willow?: boolean; pagoda?: boolean; boat?: boolean; blossom?: boolean; red?: boolean }
+export interface Scenery { main: Subject; snow?: boolean; pines?: boolean; bamboo?: boolean; willow?: boolean; pagoda?: boolean; boat?: boolean; blossom?: boolean; red?: boolean; trade?: Trade }
 export type Subject = "peak" | "hills" | "sea" | "river" | "lake" | "gate" | "street" | "square" | "hall" | "palace" | "temple" | "forest" | "cave" | "room" | "tavern"
-  | "camp" | "village" | "desert" | "bridge" | "garden" | "fire" | "graves" | "road" | "cloud" | "underwater" | "terrace" | "bare";
+  | "camp" | "village" | "desert" | "bridge" | "garden" | "fire" | "graves" | "road" | "cloud" | "underwater" | "terrace" | "bare" | Landmark;
 
 interface Tone { sky: string[]; paper: string; far: string; mid: string; near: string; foot: string; line: string; gold: string; water: string; roof: string; wall: string; glow: string; leaf: string; trunk: string; dark: boolean }
 export const TONES: Record<Sky, Tone> = {
@@ -32,14 +34,14 @@ function wave(seed: number): (x: number) => number {
   return (x) => one(x) * 0.6 + one(x * 2.3 + 17) * 0.28 + one(x * 5.1 + 5) * 0.12;
 }
 const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
-const ink = (c: string, a: number) => { const [r, g, b] = rgb(c); return `rgba(${r},${g},${b},${a})`; };
-const mix = (a: string, b: string, t: number) => { const x = rgb(a), y = rgb(b); return `#${x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("")}`; };
+export const ink = (c: string, a: number) => { const [r, g, b] = rgb(c); return `rgba(${r},${g},${b},${a})`; };
+export const mix = (a: string, b: string, t: number) => { const x = rgb(a), y = rgb(b); return `#${x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("")}`; };
 
 /** Ground = where the earth meets the mist; the subject stands on it. */
-interface Ctx { c: CanvasRenderingContext2D; w: number; h: number; g: number; t: Tone; k: Hand; n: number; sky: Sky; u: number }
+export interface Ctx { c: CanvasRenderingContext2D; w: number; h: number; g: number; t: Tone; k: Hand; n: number; sky: Sky; u: number; top?: number }
 
 /** A stroke of the brush: thick in the belly, thin at the ends. */
-function stroke(x: Ctx, pts: [number, number][], wide: number, colour: string, tail = 0.15): void {
+export function stroke(x: Ctx, pts: [number, number][], wide: number, colour: string, tail = 0.15): void {
   const { c } = x, n = pts.length; if (n < 2) return;
   const L: [number, number][] = [], R: [number, number][] = [];
   for (let i = 0; i < n; i++) {
@@ -49,20 +51,20 @@ function stroke(x: Ctx, pts: [number, number][], wide: number, colour: string, t
   }
   c.beginPath(); L.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); R.reverse().forEach((p) => c.lineTo(...p)); c.closePath(); c.fillStyle = colour; c.fill();
 }
-const curve = (a: [number, number], b: [number, number], bend: number, n = 10): [number, number][] => Array.from({ length: n + 1 }, (_, i) => {
+export const curve = (a: [number, number], b: [number, number], bend: number, n = 10): [number, number][] => Array.from({ length: n + 1 }, (_, i) => {
   const p = i / n, dx = b[0] - a[0], dy = b[1] - a[1], s = Math.sin(Math.PI * p) * bend; return [a[0] + dx * p - dy * s, a[1] + dy * p + dx * s]; });
-function shape(x: Ctx, pts: [number, number][], fill: string | CanvasGradient, line?: string, lw = 0.8): void {
+export function shape(x: Ctx, pts: [number, number][], fill: string | CanvasGradient, line?: string, lw = 0.8): void {
   const { c } = x; c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); c.closePath(); c.fillStyle = fill; c.fill();
   if (line) { c.strokeStyle = line; c.lineWidth = lw; c.lineJoin = "round"; c.stroke(); }
 }
-function mist(x: Ctx, y: number, h: number, a = 0.8): void {
+export function mist(x: Ctx, y: number, h: number, a = 0.8): void {
   const { c, w, t } = x, col = mix(t.paper, t.sky[2], 0.3), G = c.createLinearGradient(0, y - h, 0, y + h);
   G.addColorStop(0, ink(col, 0)); G.addColorStop(0.5, ink(col, a)); G.addColorStop(1, ink(col, 0)); c.fillStyle = G; c.fillRect(0, y - h, w, h * 2);
 }
 
 // ---------- hills ----------
 /** One mountain: its outline, folds inside it turning left and right, colour thinning into ochre and then mist. */
-function mountain(x: Ctx, cx: number, foot: number, high: number, half: number, top: string, low: string, a: number, steep: number, snow = false): void {
+export function mountain(x: Ctx, cx: number, foot: number, high: number, half: number, top: string, low: string, a: number, steep: number, snow = false): void {
   const { c, k, t } = x, nz = wave(Math.floor(k.r() * 1e9)), lean = k.in(-0.22, 0.22);
   const ridge = (s: number, sh: number, hi: number): [number, number][] => {
     const out: [number, number][] = [], n = 44;
@@ -91,14 +93,14 @@ function mountain(x: Ctx, cx: number, foot: number, high: number, half: number, 
   c.beginPath(); out.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); c.strokeStyle = ink(t.line, a * 0.45); c.lineWidth = 0.9; c.stroke();
   c.beginPath(); out.slice(6, 38).forEach((p, i) => (i ? c.lineTo(p[0], p[1] + 1.1) : c.moveTo(p[0], p[1] + 1.1))); c.strokeStyle = ink(t.gold, a * (t.dark ? 0.35 : 0.6)); c.lineWidth = 0.7; c.stroke();
 }
-function range(x: Ctx, foot: number, high: number, n: number, layer: 0 | 1 | 2, steep = 1.1, snow = false): void {
+export function range(x: Ctx, foot: number, high: number, n: number, layer: 0 | 1 | 2, steep = 1.1, snow = false): void {
   const { w, k, t } = x, top = [mix(t.far, t.sky[2], 0.34), t.mid, t.near][layer], low = layer ? t.foot : mix(t.far, t.sky[2], 0.5), a = [0.9, 0.94, 0.97][layer];
   const at = Array.from({ length: n }, (_, i) => ({ x: ((i + k.in(0.1, 0.9)) / n) * w * 1.16 - w * 0.08, h: high * k.in(0.5, 1) })).sort((p, q) => q.h - p.h);
   for (const m of at) mountain(x, m.x, foot, m.h, (w / n) * k.in(0.62, 1.05), layer === 1 && k.r() < 0.4 ? mix(t.mid, t.near, 0.7) : top, low, a, steep, snow);
 }
 
 // ---------- trees ----------
-function pine(x: Ctx, bx: number, by: number, s: number, a = 1): void {
+export function pine(x: Ctx, bx: number, by: number, s: number, a = 1): void {
   const { k, t } = x, lean = k.in(-0.2, 0.2), pts = curve([bx, by], [bx + lean * s, by - s], k.in(-0.12, 0.12), 8); stroke(x, pts, s * 0.075, ink(t.trunk, a), 0.5);
   for (let i = 3; i <= 8; i++) { const p = pts[i], side = i % 2 ? 1 : -1, l = s * (0.46 - i * 0.032) * k.in(0.8, 1.15); if (i < 8) stroke(x, curve(p, [p[0] + side * l, p[1] - s * 0.03], side * 0.12, 5), s * 0.025, ink(t.trunk, a));
     for (const q of i === 8 ? [0] : [0.55, 1]) pad(x, p[0] + side * l * q, p[1] - s * 0.05, l * (i === 8 ? 0.8 : 0.52), a); }
@@ -108,14 +110,14 @@ function pad(x: Ctx, cx: number, cy: number, r: number, a: number): void {
   const { c, t, k } = x; c.save(); c.translate(cx, cy); c.scale(1, 0.38); const G = c.createRadialGradient(0, -r * 0.4, 0, 0, 0, r); G.addColorStop(0, ink(mix(t.leaf, t.mid, 0.35), a)); G.addColorStop(1, ink(t.leaf, a * 0.92)); c.fillStyle = G; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.restore();
   c.strokeStyle = ink(t.line, a * 0.35); c.lineWidth = 0.5; c.beginPath(); for (let i = 0; i < r * 1.1; i++) { const d = k.in(-0.9, 0.9) * r; c.moveTo(cx + d, cy + r * 0.12); c.lineTo(cx + d * 1.12, cy - r * 0.34); } c.stroke();
 }
-function broad(x: Ctx, bx: number, by: number, s: number, col: string, a = 1): void {
+export function broad(x: Ctx, bx: number, by: number, s: number, col: string, a = 1): void {
   const { c, k, t } = x, top = curve([bx, by], [bx + k.in(-0.12, 0.12) * s, by - s * 0.62], 0.05, 6); stroke(x, top, s * 0.08, ink(t.trunk, a), 0.6);
   const e = top[6]; for (const d of [-0.3, 0.28, 0.05]) stroke(x, curve(top[4], [e[0] + d * s, e[1] - s * 0.1], d * 0.4, 5), s * 0.03, ink(t.trunk, a));
   const puffs = [[0, -0.2, 0.2], [-0.27, -0.06, 0.17], [0.27, -0.08, 0.17], [-0.12, 0.03, 0.15], [0.14, 0.02, 0.15]];
   for (const [dx, dy, r] of puffs) { const px = e[0] + (dx + k.in(-0.05, 0.05)) * s, py = e[1] + (dy + k.in(-0.04, 0.04)) * s, R = r * s * k.in(0.85, 1.15);
     for (let i = 0; i < 46; i++) { const an = k.in(0, 6.28), d = Math.sqrt(k.r()) * R, X = px + Math.cos(an) * d * 1.2, Y = py + Math.sin(an) * d * 0.8, lit = (py - Y) / R; c.fillStyle = ink(mix(col, lit > 0.1 ? mix(t.mid, t.gold, 0.35) : t.line, Math.abs(lit) * 0.45), a * k.in(0.55, 0.95)); const z = Math.max(1.1, s * k.in(0.018, 0.034)); c.beginPath(); c.ellipse(X, Y, z * 1.5, z * 0.8, k.in(-0.7, 0.7), 0, 7); c.fill(); } }
 }
-function willow(x: Ctx, bx: number, by: number, s: number): void {
+export function willow(x: Ctx, bx: number, by: number, s: number): void {
   const { c, k, t } = x, d = k.r() < 0.5 ? -1 : 1, tr = curve([bx, by], [bx + d * s * 0.16, by - s * 0.7], -d * 0.12, 8); stroke(x, tr, s * 0.09, t.trunk, 0.5); const e = tr[8];
   for (let i = 0; i < 34; i++) { const sx = e[0] + k.in(-0.42, 0.42) * s, sy = e[1] - (1 - Math.pow((sx - e[0]) / (s * 0.45), 2)) * s * 0.2, l = k.in(0.3, 0.72) * s; c.strokeStyle = ink(mix(t.leaf, t.foot, k.in(0, 0.45)), k.in(0.4, 0.85)); c.lineWidth = k.in(0.6, 1.3); c.beginPath(); c.moveTo(e[0] + (sx - e[0]) * 0.3, e[1] + s * 0.02); c.quadraticCurveTo(sx, sy, sx + d * 3, sy + l); c.stroke(); }
 }
@@ -125,7 +127,7 @@ function bamboo(x: Ctx, bx: number, by: number, s: number, a = 1): void {
   for (let i = 0; i < 13; i++) { const p = pts[Math.floor(k.in(5, 13))] ?? e, d = k.r() < 0.5 ? -1 : 1, q: [number, number] = [p[0] + d * k.in(4, s * 0.13), p[1] - k.in(-2, s * 0.05)]; stroke(x, curve(p, q, d * 0.1, 4), 0.8, ink(col, a), 0.6);
     for (let j = 0; j < 4; j++) { const an = 1.57 - d * (0.25 + j * 0.36), l = s * k.in(0.045, 0.085); stroke(x, curve(q, [q[0] + Math.cos(an) * l, q[1] + Math.sin(an) * l], d * 0.08, 4), Math.max(1.2, s * 0.012), ink(j % 2 ? t.leaf : col, a * 0.92), 0.05); } }
 }
-function blossom(x: Ctx, bx: number, by: number, s: number): void {
+export function blossom(x: Ctx, bx: number, by: number, s: number): void {
   const { c, k, t } = x, go = (p: [number, number], an: number, l: number, w: number, d: number): void => {
     const q: [number, number] = [p[0] + Math.cos(an) * l, p[1] + Math.sin(an) * l]; stroke(x, curve(p, q, k.in(-0.15, 0.15), 5), w, t.trunk, 0.55);
     if (d) { for (let i = 0; i < 2 + (d > 1 ? 1 : 0); i++) go(q, an + k.in(-0.8, 0.8), l * k.in(0.55, 0.8), w * 0.62, d - 1); }
@@ -135,90 +137,90 @@ function blossom(x: Ctx, bx: number, by: number, s: number): void {
 
 // ---------- buildings ----------
 /** A hip roof with its corners turned up. */
-function roof(x: Ctx, cx: number, y: number, half: number, high: number, col = x.t.roof): void {
+export function roof(x: Ctx, cx: number, y: number, half: number, high: number, col = x.t.roof): void {
   const { c, t } = x, up = high * 0.34; c.beginPath(); c.moveTo(cx - half, y - up); c.quadraticCurveTo(cx - half * 0.72, y - high * 0.12, cx - half * 0.5, y - high); c.lineTo(cx + half * 0.5, y - high); c.quadraticCurveTo(cx + half * 0.72, y - high * 0.12, cx + half, y - up); c.quadraticCurveTo(cx + half * 0.82, y + 0.8, cx + half * 0.6, y); c.lineTo(cx - half * 0.6, y); c.quadraticCurveTo(cx - half * 0.82, y + 0.8, cx - half, y - up); c.closePath();
   const G = c.createLinearGradient(0, y - high, 0, y); G.addColorStop(0, mix(col, t.line, 0.3)); G.addColorStop(1, mix(col, t.mid, 0.28)); c.fillStyle = G; c.fill();
   c.strokeStyle = ink(t.line, 0.35); c.lineWidth = 0.5; c.beginPath(); for (let i = -0.46; i <= 0.461; i += Math.max(0.06, 3 / half)) { c.moveTo(cx + half * i, y - high); c.lineTo(cx + half * i * 1.5, y - 0.6); } c.stroke();
   c.strokeStyle = ink(t.gold, t.dark ? 0.5 : 0.75); c.lineWidth = 0.9; c.beginPath(); c.moveTo(cx - half * 0.53, y - high - 1.6); c.lineTo(cx - half * 0.5, y - high); c.lineTo(cx + half * 0.5, y - high); c.lineTo(cx + half * 0.53, y - high - 1.6); c.stroke();
 }
 /** A house under it: columns, doors, a lit window after dark. */
-function house(x: Ctx, cx: number, y: number, half: number, body: number, bays = 3, red = false): void {
+export function house(x: Ctx, cx: number, y: number, half: number, body: number, bays = 3, red = false): void {
   const { c, t, k } = x, w = half * 0.68; c.fillStyle = t.wall; c.fillRect(cx - w, y - body, w * 2, body);
   const G = c.createLinearGradient(0, y - body, 0, y); G.addColorStop(0, ink(t.line, 0.45)); G.addColorStop(0.35, ink(t.line, 0.08)); G.addColorStop(1, ink(t.line, 0.12)); c.fillStyle = G; c.fillRect(cx - w, y - body, w * 2, body);
-  const bw = (w * 2) / bays; for (let i = 0; i < bays; i++) { const l = cx - w + i * bw, lit = t.dark && k.r() < 0.7; c.fillStyle = lit ? ink(t.glow, 0.85) : ink(t.line, 0.5); if (lit) { c.shadowColor = t.glow; c.shadowBlur = 8 * x.u; } c.fillRect(l + bw * 0.2, y - body * 0.72, bw * 0.6, body * 0.72 - (i === bays >> 1 ? 0 : body * 0.22)); c.shadowBlur = 0;
+  const bw = (w * 2) / bays; for (let i = 0; i < bays; i++) { const l = cx - w + i * bw, lit = k.r() < 0.7 && t.dark; c.fillStyle = lit ? ink(t.glow, 0.85) : ink(t.line, 0.5); if (lit) { c.shadowColor = t.glow; c.shadowBlur = 8 * x.u; } c.fillRect(l + bw * 0.2, y - body * 0.72, bw * 0.6, body * 0.72 - (i === bays >> 1 ? 0 : body * 0.22)); c.shadowBlur = 0;
     c.strokeStyle = ink(t.dark ? t.line : t.wall, 0.55); c.lineWidth = 0.5; c.beginPath(); for (let q = 1; q < 4; q++) { c.moveTo(l + bw * (0.2 + q * 0.15), y - body * 0.72); c.lineTo(l + bw * (0.2 + q * 0.15), y - body * 0.22); } c.stroke(); }
   c.fillStyle = red ? (t.dark ? "#5d2a24" : "#a8402c") : t.trunk; for (let i = 0; i <= bays; i++) c.fillRect(cx - w + i * bw - half * 0.018 - 0.4, y - body, half * 0.036 + 0.8, body);
 }
-function hall(x: Ctx, cx: number, y: number, half: number, tiers: number, red: boolean): void {
+export function hall(x: Ctx, cx: number, y: number, half: number, tiers: number, red: boolean): void {
   const { c, t } = x, steps = half * 0.1; for (let i = 0; i < 3; i++) { c.fillStyle = mix(t.wall, t.line, 0.12 + i * 0.1); c.fillRect(cx - half * (0.86 + i * 0.07), y - steps * (3 - i) / 3, half * 2 * (0.86 + i * 0.07), steps / 3 + 0.5); }
   let b = y - steps, hw = half; for (let i = 0; i < tiers; i++) { const bd = hw * (i ? 0.16 : 0.34); house(x, cx, b, hw, bd, i ? 5 : 5, red); roof(x, cx, b - bd, hw, hw * (i === tiers - 1 ? 0.36 : 0.17)); b -= bd + hw * 0.16; hw *= 0.78; }
 }
-function pagoda(x: Ctx, cx: number, y: number, high: number, n = 7): void {
+export function pagoda(x: Ctx, cx: number, y: number, high: number, n = 7): void {
   const { c, t } = x; let b = y, hw = high * 0.13; const bd = high / (n * 1.75); for (let i = 0; i < n; i++) { c.fillStyle = mix(t.wall, t.line, 0.18); c.fillRect(cx - hw * 0.6, b - bd, hw * 1.2, bd); c.fillStyle = t.dark ? ink(t.glow, 0.8) : ink(t.line, 0.55); c.fillRect(cx - hw * 0.14, b - bd * 0.75, hw * 0.28, bd * 0.6); roof(x, cx, b - bd * 0.82, hw, bd * 0.8); b -= bd * 1.52; hw *= 0.9; }
   stroke(x, [[cx, b + bd * 0.5], [cx, b - high * 0.1]], 1.6, t.gold, 0.3);
 }
-function gate(x: Ctx, y: number, high: number, at: number): void {
+export function gate(x: Ctx, y: number, high: number, at: number): void {
   const { c, w, t } = x, W = high * 0.62; c.fillStyle = mix(t.foot, t.roof, 0.42); const G = c.createLinearGradient(0, y - W, 0, y); G.addColorStop(0, mix(t.foot, t.roof, 0.5)); G.addColorStop(1, mix(t.foot, t.paper, 0.3)); c.fillStyle = G; c.fillRect(0, y - W, w, W);
   for (let i = -2; i < w; i += 9) c.fillRect(i, y - W - 4.4, 5.4, 5); c.strokeStyle = ink(t.line, 0.16); c.lineWidth = 0.5; c.beginPath(); for (let r = 0; r * 5 < W; r++) for (let i = (r % 2) * 7; i < w; i += 14) { c.moveTo(i, y - W + r * 5); c.lineTo(i + 14, y - W + r * 5); c.moveTo(i, y - W + r * 5); c.lineTo(i, y - W + r * 5 + 5); } c.stroke();
   const B = high * 0.62; shape(x, [[at - B * 1.02, y], [at - B * 0.94, y - W * 1.14], [at + B * 0.94, y - W * 1.14], [at + B * 1.02, y]], mix(t.foot, t.roof, 0.6), ink(t.line, 0.4));
   c.fillStyle = t.dark ? "#05080c" : ink(t.line, 0.85); c.beginPath(); c.moveTo(at - W * 0.26, y); c.lineTo(at - W * 0.26, y - W * 0.45); c.arc(at, y - W * 0.45, W * 0.26, Math.PI, 0); c.lineTo(at + W * 0.26, y); c.fill(); if (t.dark) { const L = c.createRadialGradient(at, y, 0, at, y, W * 0.6); L.addColorStop(0, ink(t.glow, 0.7)); L.addColorStop(1, ink(t.glow, 0)); c.fillStyle = L; c.fillRect(at - W, y - W, W * 2, W); }
   let b = y - W * 1.14, hw = B * 1.02; for (let i = 0; i < 2; i++) { const bd = hw * 0.24; house(x, at, b, hw, bd, 5, true); roof(x, at, b - bd, hw * 1.08, hw * (i ? 0.36 : 0.16)); b -= bd + hw * 0.14; hw *= 0.82; }
 }
-function lantern(x: Ctx, cx: number, y: number, r: number): void {
+export function lantern(x: Ctx, cx: number, y: number, r: number): void {
   const { c, t } = x; if (t.dark) { const L = c.createRadialGradient(cx, y, 0, cx, y, r * 5); L.addColorStop(0, ink(t.glow, 0.55)); L.addColorStop(1, ink(t.glow, 0)); c.fillStyle = L; c.fillRect(cx - r * 5, y - r * 5, r * 10, r * 10); }
   c.strokeStyle = ink(t.line, 0.7); c.lineWidth = 0.7; c.beginPath(); c.moveTo(cx, y - r * 2.2); c.lineTo(cx, y - r); c.moveTo(cx, y + r); c.lineTo(cx, y + r * 2); c.stroke(); c.fillStyle = t.dark ? "#ff9a4d" : "#c2412c"; c.beginPath(); c.ellipse(cx, y, r, r * 0.86, 0, 0, 7); c.fill();
   c.strokeStyle = ink(t.gold, 0.7); c.lineWidth = 0.5; c.beginPath(); c.ellipse(cx, y, r * 0.45, r * 0.86, 0, 0, 7); c.stroke(); c.fillStyle = t.gold; c.fillRect(cx - r * 0.4, y - r * 0.95, r * 0.8, r * 0.18); c.fillRect(cx - r * 0.4, y + r * 0.78, r * 0.8, r * 0.18);
 }
 /** Somebody far off, two strokes and a dot. */
-function person(x: Ctx, px: number, y: number, s: number, hat = false): void {
+export function person(x: Ctx, px: number, y: number, s: number, hat = false): void {
   const { c, t, k } = x, col = k.pick([t.roof, t.near, mix(t.glow, t.line, 0.45), t.trunk]); shape(x, [[px - s * 0.2, y], [px - s * 0.12, y - s * 0.72], [px + s * 0.12, y - s * 0.72], [px + s * 0.22, y]], col); c.fillStyle = mix(t.wall, "#d9b08c", 0.6); c.beginPath(); c.arc(px, y - s * 0.84, s * 0.13, 0, 7); c.fill();
   if (hat) shape(x, [[px - s * 0.3, y - s * 0.86], [px, y - s * 1.12], [px + s * 0.3, y - s * 0.86]], t.foot, ink(t.line, 0.5), 0.5); else { c.fillStyle = t.line; c.beginPath(); c.arc(px, y - s * 0.93, s * 0.1, 0, 7); c.fill(); }
 }
 
 // ---------- water ----------
-function water(x: Ctx, y: number, h: number, sea = false): void {
+export function water(x: Ctx, y: number, h: number, sea = false): void {
   const { c, w, t, k } = x, G = c.createLinearGradient(0, y, 0, y + h); G.addColorStop(0, ink(mix(t.water, t.sky[2], 0.35), 0.95)); G.addColorStop(0.45, ink(t.water, 0.9)); G.addColorStop(1, ink(t.water, 0)); c.fillStyle = G; c.fillRect(0, y, w, h);
   for (let i = 0; i < (sea ? 60 : 34); i++) { const p = Math.pow(k.r(), 1.4), yy = y + 3 + p * h * 0.8, l = (sea ? 16 : 26) * (0.4 + p) * k.in(0.6, 1.5), sx = k.in(-10, w); stroke(x, sea ? Array.from({ length: 9 }, (_, j): [number, number] => [sx + (l * j) / 8, yy - Math.abs(Math.sin((j / 8) * Math.PI * 2)) * (1 + p * 3)]) : curve([sx, yy], [sx + l, yy], k.in(-0.03, 0.03), 4), 0.6 + p * 0.7, ink(i % 3 ? t.line : (t.dark ? t.gold : "#ffffff"), (i % 3 ? 0.24 : 0.5) * (1 - p * 0.6)), 0.05); }
 }
-function boat(x: Ctx, cx: number, y: number, s: number, sail: boolean): void {
+export function boat(x: Ctx, cx: number, y: number, s: number, sail: boolean): void {
   const { c, t } = x; c.beginPath(); c.moveTo(cx - s, y - s * 0.16); c.quadraticCurveTo(cx, y + s * 0.26, cx + s, y - s * 0.2); c.quadraticCurveTo(cx, y + s * 0.02, cx - s, y - s * 0.16); c.fillStyle = t.trunk; c.fill();
   if (sail) { shape(x, [[cx - s * 0.05, y - s * 0.05], [cx + s * 0.02, y - s * 1.5], [cx + s * 0.62, y - s * 1.28], [cx + s * 0.55, y - s * 0.14]], mix(t.wall, t.foot, 0.4), ink(t.line, 0.5), 0.6); c.strokeStyle = ink(t.line, 0.3); c.lineWidth = 0.5; c.beginPath(); for (let i = 1; i < 6; i++) { c.moveTo(cx, y - s * 1.5 * i / 6); c.lineTo(cx + s * 0.58, y - s * 1.3 * i / 6 - 1); } c.stroke(); }
   else { c.beginPath(); c.moveTo(cx - s * 0.42, y - s * 0.06); c.quadraticCurveTo(cx - s * 0.05, y - s * 0.62, cx + s * 0.32, y - s * 0.06); c.fillStyle = mix(t.foot, t.trunk, 0.4); c.fill(); person(x, cx + s * 0.6, y - s * 0.08, s * 0.62, true); stroke(x, [[cx + s * 0.66, y - s * 0.4], [cx + s * 1.15, y + s * 0.3]], 1, t.trunk, 0.5); if (t.dark) lantern(x, cx - s * 0.55, y - s * 0.4, s * 0.1); }
 }
-function reeds(x: Ctx, bx: number, y: number, s: number, n = 12): void { for (let i = 0; i < n; i++) { const p = bx + x.k.in(-0.6, 0.6) * s, l = s * x.k.in(0.5, 1), d = x.k.in(-0.25, 0.4) * s; stroke(x, curve([p, y], [p + d, y - l], 0.12, 6), 1.2, ink(x.t.leaf, 0.75), 0.2); if (i % 3 === 0) stroke(x, [[p + d, y - l], [p + d * 1.3, y - l * 1.16]], 2.4, ink(x.t.foot, 0.9), 0.3); } }
-function arch(x: Ctx, cx: number, y: number, half: number): void {
+export function reeds(x: Ctx, bx: number, y: number, s: number, n = 12): void { for (let i = 0; i < n; i++) { const p = bx + x.k.in(-0.6, 0.6) * s, l = s * x.k.in(0.5, 1), d = x.k.in(-0.25, 0.4) * s; stroke(x, curve([p, y], [p + d, y - l], 0.12, 6), 1.2, ink(x.t.leaf, 0.75), 0.2); if (i % 3 === 0) stroke(x, [[p + d, y - l], [p + d * 1.3, y - l * 1.16]], 2.4, ink(x.t.foot, 0.9), 0.3); } }
+export function arch(x: Ctx, cx: number, y: number, half: number): void {
   const { c, t } = x, hi = half * 0.4; c.beginPath(); c.moveTo(cx - half, y); c.quadraticCurveTo(cx, y - hi * 2, cx + half, y); c.lineTo(cx + half * 0.72, y); c.arc(cx, y + half * 0.12, half * 0.44, -0.25, Math.PI + 0.25, true); c.lineTo(cx - half, y); c.fillStyle = mix(t.wall, t.roof, 0.34); c.fill(); c.strokeStyle = ink(t.line, 0.5); c.lineWidth = 0.8; c.stroke();
   c.strokeStyle = ink(t.wall, 0.95); c.lineWidth = 1.4; c.beginPath(); c.moveTo(cx - half, y - 4); c.quadraticCurveTo(cx, y - hi * 2 - 5, cx + half, y - 4); c.stroke(); for (let i = -4; i <= 4; i++) { const p = (i / 4.6 + 1) / 2, yy = y - hi * 4 * p * (1 - p); c.beginPath(); c.moveTo(cx + (p * 2 - 1) * half, yy); c.lineTo(cx + (p * 2 - 1) * half, yy - 6); c.stroke(); } person(x, cx + half * 0.12, y - hi * 0.98, 12, true);
 }
 
 // ---------- ground ----------
-function ground(x: Ctx, y: number, col: string, rough = 3): void {
+export function ground(x: Ctx, y: number, col: string, rough = 3): void {
   const { c, w, h, t } = x, nz = wave(Math.floor(x.k.r() * 1e9)); c.beginPath(); c.moveTo(0, h); for (let i = 0; i <= w; i += 6) c.lineTo(i, y + nz(i / 60) * rough); c.lineTo(w, h); c.closePath(); const G = c.createLinearGradient(0, y - 3, 0, y + 46); G.addColorStop(0, ink(col, 0.95)); G.addColorStop(1, ink(mix(col, t.paper, 0.8), 0)); c.fillStyle = G; c.fill();
 }
-function rock(x: Ctx, cx: number, y: number, s: number): void { const { k, t } = x, n = 9, p: [number, number][] = []; for (let i = 0; i <= n; i++) { const a = Math.PI + (i / n) * Math.PI; p.push([cx + Math.cos(a) * s * k.in(0.8, 1.1), y + Math.sin(a) * s * k.in(0.55, 0.95)]); } const G = x.c.createLinearGradient(0, y - s, 0, y); G.addColorStop(0, mix(t.mid, t.near, 0.3)); G.addColorStop(1, mix(t.foot, t.roof, 0.3)); shape(x, p, G, ink(t.line, 0.5)); for (let i = 0; i < 6; i++) { const q = p[Math.floor(k.in(2, n - 1))]; stroke(x, curve(q, [q[0] + k.in(-4, 4), q[1] + s * k.in(0.2, 0.5)], 0.1, 4), 1, ink(t.line, 0.3)); } }
+export function rock(x: Ctx, cx: number, y: number, s: number): void { const { k, t } = x, n = 9, p: [number, number][] = []; for (let i = 0; i <= n; i++) { const a = Math.PI + (i / n) * Math.PI; p.push([cx + Math.cos(a) * s * k.in(0.8, 1.1), y + Math.sin(a) * s * k.in(0.55, 0.95)]); } const G = x.c.createLinearGradient(0, y - s, 0, y); G.addColorStop(0, mix(t.mid, t.near, 0.3)); G.addColorStop(1, mix(t.foot, t.roof, 0.3)); shape(x, p, G, ink(t.line, 0.5)); for (let i = 0; i < 6; i++) { const q = p[Math.floor(k.in(2, n - 1))]; stroke(x, curve(q, [q[0] + k.in(-4, 4), q[1] + s * k.in(0.2, 0.5)], 0.1, 4), 1, ink(t.line, 0.3)); } }
 function path(x: Ctx, from: number, y: number, to: number, y2: number, wide: number): void { const L: [number, number][] = [], R: [number, number][] = []; for (let i = 0; i <= 20; i++) { const p = i / 20, cx = from + (to - from) * p + Math.sin(p * 5) * 26 * (1 - p * 0.5) * (1 - p), w = wide * Math.pow(1 - p, 1.7) + 1; L.push([cx - w, y + (y2 - y) * p]); R.unshift([cx + w, y + (y2 - y) * p]); } shape(x, [...L, ...R], ink(mix(x.t.wall, x.t.paper, 0.3), x.t.dark ? 0.35 : 0.8)); }
 
 // ---------- the sky ----------
 function heaven(x: Ctx, dull: boolean): void {
   const { c, w, g, t, k, sky } = x, G = c.createLinearGradient(0, 0, 0, g); t.sky.forEach((s, i) => G.addColorStop(i / 2, dull ? mix(s, t.dark ? t.far : t.paper, t.dark ? 0.16 : 0.45) : s)); c.fillStyle = G; c.fillRect(0, 0, w, g + 2);
-  const cx = w * (sky === "dawn" ? 0.7 : sky === "dusk" ? 0.24 : 0.76), cy = g * (sky === "day" ? 0.26 : sky === "night" ? 0.27 : 0.5), r = sky === "night" ? 15 : 13;
+  const cx = w * (sky === "dawn" ? 0.7 : sky === "dusk" ? (x.top ? 0.62 : 0.24) : 0.8), T = x.top ?? 0, cy = T + (g - T) * (sky === "dawn" || sky === "dusk" ? (T ? 0.36 : 0.5) : T ? 0.2 : 0.27), r = sky === "night" ? 15 : 13;
   if (sky === "night" && !dull) for (let i = 0; i < 60; i++) { c.fillStyle = ink("#ffffff", k.in(0.12, 0.75)); c.beginPath(); c.arc(k.r() * w, k.r() * g * 0.75, k.in(0.3, 0.95), 0, 7); c.fill(); }
   const H = c.createRadialGradient(cx, cy, r * 0.8, cx, cy, r * 6), hc = sky === "night" ? "#dfe9e4" : sky === "day" ? "#fff6dc" : "#ffcf9a"; H.addColorStop(0, ink(hc, dull ? 0.2 : 0.5)); H.addColorStop(1, ink(hc, 0)); c.fillStyle = H; c.fillRect(0, 0, w, g);
   c.fillStyle = sky === "night" ? ink("#f1f0dd", dull ? 0.4 : 1) : sky === "day" ? ink("#cf4b32", dull ? 0.25 : 0.88) : ink("#e2553a", dull ? 0.3 : 0.95); c.beginPath(); c.arc(cx, cy, r, 0, 7); c.fill();
   if (sky === "night") { c.fillStyle = ink("#b9bda9", 0.35); for (const [a, b, q] of [[-4, -3, 4], [5, 3, 3], [-1, 6, 2.4]]) { c.beginPath(); c.arc(cx + a, cy + b, q, 0, 7); c.fill(); } }
 }
 /** The curled clouds of old scrolls, in long flat bands. */
-function cloud(x: Ctx, cx: number, y: number, s: number, a: number): void {
+export function cloud(x: Ctx, cx: number, y: number, s: number, a: number): void {
   const { c, t } = x, col = t.dark ? mix(t.sky[2], "#ffffff", 0.16) : "#fbf8ea"; c.fillStyle = ink(col, a); c.beginPath(); for (const [dx, dy, rx, ry] of [[-1, 0, 0.9, 0.09], [0.4, -0.05, 1.1, 0.1], [-0.2, -0.14, 0.6, 0.1], [0.7, 0.07, 1.2, 0.07]]) { c.moveTo(cx + (dx + rx) * s, y + dy * s); c.ellipse(cx + dx * s, y + dy * s, rx * s, ry * s, 0, 0, 7); } c.fill();
   c.strokeStyle = ink(t.dark ? t.gold : t.mid, a * 0.35); c.lineWidth = 0.7; for (const [dx, dy, r] of [[-0.35, -0.12, 0.09], [0.35, -0.1, 0.07]]) { c.beginPath(); c.arc(cx + dx * s, y + dy * s, r * s, 2.6, 7.4); c.arc(cx + dx * s - r * s * 0.2, y + dy * s, r * s * 0.5, 1.2, 5.6); c.stroke(); }
 }
-function birds(x: Ctx, cx: number, y: number, n: number): void { const { c, k, t } = x; c.strokeStyle = ink(t.dark ? t.gold : t.line, 0.6); c.lineWidth = 0.9; for (let i = 0; i < n; i++) { const a = cx + i * 9 + k.in(-3, 3), b = y + Math.abs(i - n / 2) * 3.5 + k.in(-1.5, 1.5), s = k.in(2.4, 3.8); c.beginPath(); c.moveTo(a - s, b - s * 0.5); c.quadraticCurveTo(a - s * 0.3, b - s * 0.6, a, b); c.quadraticCurveTo(a + s * 0.3, b - s * 0.6, a + s, b - s * 0.5); c.stroke(); } }
+export function birds(x: Ctx, cx: number, y: number, n: number): void { const { c, k, t } = x; c.strokeStyle = ink(t.dark ? t.gold : t.line, 0.6); c.lineWidth = 0.9; for (let i = 0; i < n; i++) { const a = cx + i * 9 + k.in(-3, 3), b = y + Math.abs(i - n / 2) * 3.5 + k.in(-1.5, 1.5), s = k.in(2.4, 3.8); c.beginPath(); c.moveTo(a - s, b - s * 0.5); c.quadraticCurveTo(a - s * 0.3, b - s * 0.6, a, b); c.quadraticCurveTo(a + s * 0.3, b - s * 0.6, a + s, b - s * 0.5); c.stroke(); } }
 
 // ---------- inside ----------
 function room(x: Ctx, tavern: boolean): void {
   const { c, w, h, g, t, k } = x, wall = t.dark ? "#2a2321" : "#d3c19c", wood = t.dark ? "#120e0d" : "#4a3626", G = c.createLinearGradient(0, -90, 0, g + 40); G.addColorStop(0, mix(wall, t.dark ? "#000000" : "#fff6dc", t.dark ? 0.35 : 0.3)); G.addColorStop(0.6, wall); G.addColorStop(1, ink(wall, 0)); c.fillStyle = G; c.fillRect(0, -200, w, h + 200);
   // the round window, and the world in it
-  const cx = w * 0.655, r = Math.min(g * 0.46, w * 0.25), cy = g * 0.5; c.save(); c.beginPath(); c.arc(cx, cy, r, 0, 7); c.clip(); c.translate(cx - r, cy - r); const v: Ctx = { ...x, w: r * 2, g: r * 1.75, h: r * 2 }; heaven(v, false); range(v, r * 1.9, r * 1.25, 3, 0); range(v, r * 2.1, r * 0.8, 3, 1); mist(v, r * 1.8, r * 0.3, 0.7); c.restore();
+  const cx = w * 0.655, r = Math.min(g * 0.46, w * 0.25), cy = g * 0.5; c.save(); c.beginPath(); c.arc(cx, cy, r, 0, 7); c.clip(); c.translate(cx - r, cy - r); const v: Ctx = { ...x, w: r * 2, g: r * 1.75, h: r * 2 }; heaven({ ...v, k: new Hand(7) }, false); range(v, r * 1.9, r * 1.25, 3, 0); range(v, r * 2.1, r * 0.8, 3, 1); mist(v, r * 1.8, r * 0.3, 0.7); c.restore();
   c.save(); c.beginPath(); c.arc(cx, cy, r, 0, 7); c.clip(); if (tavern) { bamboo(x, cx + r * 0.62, cy + r, r * 1.8); bamboo(x, cx + r * 0.82, cy + r, r * 1.4); } else k.r() < 0.5 ? blossom(x, cx + r * 0.6, cy + r, r * 1.6) : pine(x, cx + r * 0.6, cy + r, r * 1.6); c.restore();
   c.strokeStyle = wood; c.lineWidth = 6; c.beginPath(); c.arc(cx, cy, r + 2, 0, 7); c.stroke(); c.strokeStyle = ink(t.gold, 0.6); c.lineWidth = 0.8; c.beginPath(); c.arc(cx, cy, r - 1.6, 0, 7); c.stroke();
   // lamplight, a wainscot, a post
@@ -247,14 +249,16 @@ function deep(x: Ctx): void {
  *  bars of the page: only sky (or a plain wall) goes there. */
 export function paint(canvas: HTMLCanvasElement, name: string, s: Scenery, sky: Sky, weather: string, w: number, h: number, g: number, top = 0, name0 = 0): void {
   const u = Math.min(2, globalThis.devicePixelRatio || 1); canvas.width = Math.round(w * u); canvas.height = Math.round(h * u);
-  const c = canvas.getContext("2d")!; c.scale(u, u); const t = TONES[sky], k = new Hand(hash(name)), x: Ctx = { c, w, h, g, t, k, n: 0, sky, u }, dull = ["cloudy", "drizzle", "storm", "fog", "snow"].includes(weather), snow = !!s.snow || weather === "snow";
+  const c = canvas.getContext("2d")!; c.scale(u, u); const t = TONES[sky], k = new Hand(hash(name)), x: Ctx = { c, w, h, g, t, k, n: 0, sky, u, top }, dull = ["cloudy", "drizzle", "storm", "fog", "snow"].includes(weather), snow = !!s.snow || weather === "snow";
   c.fillStyle = t.paper; c.fillRect(0, 0, w, h);
-  const inside = s.main === "room" || s.main === "tavern" || s.main === "underwater"; if (!inside) { heaven(x, dull); for (let i = 0; i < (dull ? 5 : 2); i++) cloud(x, k.in(0, w), top + (g - top) * k.in(0.02, 0.36), k.in(26, 62), dull ? 0.55 : 0.4); }
+  const inside = s.main === "room" || s.main === "tavern" || s.main === "underwater"; if (!inside) { const z = new Hand(hash("sky" + name)); heaven({ ...x, k: z }, dull); /* a hand of its own: stars and clouds must not move the hills */ for (let i = 0; i < (dull ? 5 : 2); i++) cloud(x, z.in(0, w), top + (g - top) * z.in(0.02, 0.36), z.in(26, 62), dull ? 0.55 : 0.4); }
   c.translate(0, top); x.g = g -= top; h -= top;
   const earth = snow ? (t.dark ? "#8fa9b5" : "#f4f6f3") : mix(t.foot, t.near, 0.28), line = (n: number, f: (i: number) => void) => { for (let i = 0; i < n; i++) f(i); };
   const trees = (n: number, y: number, z: number) => line(n, () => { const X = k.in(-0.02, 1.02) * w, S = z * k.in(0.7, 1.2); s.bamboo ? bamboo(x, X, y, S * 1.3) : s.pines || snow ? pine(x, X, y, S) : s.willow && k.r() < 0.6 ? willow(x, X, y, S) : s.blossom && k.r() < 0.5 ? blossom(x, X, y, S) : broad(x, X, y, S, s.red ? "#a8492f" : t.leaf); });
   const backdrop = (hi: number, st = 1.1) => { range(x, g * 0.98, g * hi, 4, 0, st, snow); mist(x, g * 0.9, g * 0.16, 0.7); range(x, g * 1.04, g * hi * 0.6, 4, 1, st, snow); mist(x, g * 1.0, g * 0.12, 0.75); };
-  switch (s.main) {
+  // half of the places are seen from the other side
+  c.save(); if (!inside && s.main !== "bare" && k.r() < 0.5) { c.translate(w, 0); c.scale(-1, 1); }
+  if (!landmark(x, s, earth, backdrop, snow)) switch (s.main) {
     case "peak": range(x, g * 0.95, g * 0.74, 5, 0, 1.9, snow); mist(x, g * 0.78, g * 0.2, 0.75); range(x, g * 1.02, g * 0.86, 3, 1, 1.8, snow); mist(x, g * 0.92, g * 0.15, 0.85); range(x, g * 1.12, g * 0.4, 3, 2, 1.3, snow); s.pines = true; trees(4, g * 1.02, g * 0.24); if (s.pagoda) pagoda(x, w * k.in(0.2, 0.36), g * 0.8, g * 0.3); birds(x, w * 0.42, g * 0.28, 5); break;
     case "sea": { water(x, g * 0.66, g * 0.7, true); const sd = k.r() < 0.5; mountain(x, sd ? w * 0.1 : w * 0.92, g * 0.72, g * 0.32, w * 0.24, t.mid, t.foot, 0.8, 1.2, snow); boat(x, w * k.in(0.42, 0.58), g * 0.8, 17, true); boat(x, w * k.in(0.66, 0.76), g * 0.7, 8, true); birds(x, w * 0.3, g * 0.38, 6); line(3, () => rock(x, (sd ? k.in(0.75, 1) : k.in(0, 0.25)) * w, g * 1.04, k.in(9, 20))); break; }
     case "river": case "lake": backdrop(0.58); water(x, g * 0.84, g * 0.5); if (s.main === "river") { ground(x, g * 1.06, earth, 5); } s.willow ? willow(x, w * k.in(0.08, 0.2), g * 1.08, g * 0.62) : trees(2, g * 1.08, g * 0.34); boat(x, w * k.in(0.5, 0.72), g * 0.95, 19, false); reeds(x, w * 0.9, g * 1.1, 30); reeds(x, w * 0.06, g * 1.12, 24); birds(x, w * 0.5, g * 0.3, 4); break;
@@ -268,7 +272,7 @@ export function paint(canvas: HTMLCanvasElement, name: string, s: Scenery, sky: 
     case "forest": range(x, g * 0.9, g * 0.5, 4, 0); mist(x, g * 0.75, g * 0.25, 0.8); c.globalAlpha = 0.35; trees(12, g * 0.9, g * 0.46); c.globalAlpha = 0.65; mist(x, g * 0.9, g * 0.16, 0.7); trees(9, g * 0.98, g * 0.6); c.globalAlpha = 1; mist(x, g * 1.0, g * 0.1, 0.6); ground(x, g * 1.02, earth); trees(6, g * 1.08, g * 0.8); break;
     case "bare": break;
     case "cave": cave(x); break;
-    case "room": room(x, false); break;
+    case "room": s.trade ? shop(x, s.trade) : room(x, false); break;
     case "tavern": room(x, true); break;
     case "underwater": deep(x); break;
     case "camp": backdrop(0.5); ground(x, g * 0.94, earth); line(6, (i) => { const X = ((i + k.in(0.2, 0.8)) / 6) * w, z = k.in(18, 30), Y = g * k.in(0.96, 1.04); shape(x, [[X - z, Y], [X - z * 0.8, Y - z * 0.4], [X, Y - z], [X + z * 0.8, Y - z * 0.4], [X + z, Y]], mix(t.wall, t.foot, k.in(0.1, 0.5)), ink(t.line, 0.5)); shape(x, [[X - z * 0.16, Y], [X, Y - z * 0.55], [X + z * 0.16, Y]], t.dark ? t.glow : ink(t.line, 0.7)); }); line(6, (i) => { const X = ((i + 0.5) / 6) * w + k.in(-9, 9), Y = g * k.in(0.9, 1), H = k.in(36, 56); stroke(x, [[X, Y], [X, Y - H]], 1.6, t.trunk, 0.8); shape(x, [[X, Y - H], [X + 16, Y - H + 3], [X + 13, Y - H + 8], [X + 18, Y - H + 14], [X, Y - H + 13]], i % 2 ? "#b33f2a" : mix(t.mid, t.line, 0.2)); }); break;
@@ -282,26 +286,30 @@ export function paint(canvas: HTMLCanvasElement, name: string, s: Scenery, sky: 
     case "road": backdrop(0.56); ground(x, g * 0.95, earth, 4); path(x, w * 0.42, g * 1.35, w * k.in(0.55, 0.7), g * 0.95, 30); trees(5, g * 1.03, g * 0.4); line(3, (i) => person(x, w * (0.5 + i * 0.05), g * (1.05 - i * 0.02), 12, i !== 1)); birds(x, w * 0.35, g * 0.3, 4); break;
     default: backdrop(0.62); ground(x, g * 0.98, earth, 4); trees(6, g * 1.04, g * 0.36); line(3, () => rock(x, k.in(0, 1) * w, g * 1.05, k.in(6, 13))); birds(x, w * 0.35, g * 0.3, 5);
   }
+  c.restore();
   // a breath of mist behind the place's name
   if (name0) { const N = c.createRadialGradient(0, 0, 0, 0, 0, 1); N.addColorStop(0, ink(mix(t.paper, t.sky[1], 0.5), 0.72)); N.addColorStop(0.55, ink(mix(t.paper, t.sky[1], 0.5), 0.45)); N.addColorStop(1, ink(mix(t.paper, t.sky[1], 0.5), 0)); c.save(); c.translate(w * 0.2, name0 - top); c.scale(w * 0.42, 58); c.fillStyle = N; c.beginPath(); c.arc(0, 0, 1, 0, 7); c.fill(); c.restore(); }
+  // the weave of the silk
+  const q = 64, silk = document.createElement("canvas"); silk.width = silk.height = q; const d = silk.getContext("2d")!, im = d.createImageData(q, q); for (let i = 0; i < q * q; i++) { const v = k.r() * 26 + ((i % q) % 2) * 6 + (Math.floor(i / q) % 2) * 6; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = t.dark ? 255 : 60; im.data[i * 4 + 3] = v * (t.dark ? 0.35 : 0.55); } d.putImageData(im, 0, 0); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = c.createPattern(silk, "repeat")!; c.fillRect(0, 0, canvas.width, canvas.height); c.restore();
   // the mist the words stand in
   const M = c.createLinearGradient(0, g * 0.96, 0, Math.min(h, g * 1.3)); M.addColorStop(0, ink(t.paper, 0)); M.addColorStop(0.55, ink(t.paper, 0.86)); M.addColorStop(1, t.paper); c.fillStyle = M; c.fillRect(0, g * 0.96, w, h);
   if (weather === "fog") { mist(x, g * 0.6, g * 0.3, 0.75); mist(x, g * 0.85, g * 0.25, 0.8); }
-  // the weave of the silk
-  const q = 64, silk = document.createElement("canvas"); silk.width = silk.height = q; const d = silk.getContext("2d")!, im = d.createImageData(q, q); for (let i = 0; i < q * q; i++) { const v = k.r() * 26 + ((i % q) % 2) * 6 + (Math.floor(i / q) % 2) * 6; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = t.dark ? 255 : 60; im.data[i * 4 + 3] = v * (t.dark ? 0.35 : 0.55); } d.putImageData(im, 0, 0); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = c.createPattern(silk, "repeat")!; c.fillRect(0, 0, canvas.width, canvas.height);
 }
 
 /** What a place is made of, read off its own (Chinese) name and words and the ground it stands on. */
 export function sceneryOf(name: string, desc: string, place: string, kind: string): Scenery {
   const all = name + desc, n = (r: RegExp) => r.test(name), a = (r: RegExp) => r.test(all), s: Scenery = { main: "hills" };
   if (a(/雪|冰/)) s.snow = true; if (a(/松|柏/)) s.pines = true; if (a(/竹/)) s.bamboo = true; if (a(/柳|堤/)) s.willow = true; if (a(/塔/)) s.pagoda = true; if (a(/桃花|梅花|杏花|梨花|花樹|海棠/)) s.blossom = true; if (a(/楓|紅葉/)) s.red = true;
+  if (n(/鐵匠|兵器|鑄劍|冶|鍘/)) s.trade = "forge"; else if (n(/藥|丹房|丹舖|醫/)) s.trade = "herbs"; else if (n(/錢莊|當舖|當鋪|兌換|舖|鋪|商店/)) s.trade = "counter"; else if (n(/書|藏經|齋|號舍/)) s.trade = "books"; else if (n(/牢|獄/)) s.trade = "bars"; else if (n(/廚|膳/)) s.trade = "kitchen"; else if (n(/繡房|臥|閨|寢|廂|河房|值房/)) s.trade = "bed";
   const m = ((): Subject => {
+    if (n(/南天門|一天門|二天門|三天門/)) return "heavengate"; if (n(/凌雲渡/)) return "bottomless"; if (n(/五行山/)) return "fingers"; if (n(/鬼門關|奈何/)) return "ghostgate"; if (n(/瀑布|水簾/)) return "falls"; if (n(/釣台|釣臺/)) return "angler"; if (n(/雷音寺/)) return "radiance"; if (n(/楓橋/)) return "maple";
+    if (n(/蟠桃園|桃園|桃林|瑤池/)) return "peach"; if (n(/封神臺|鹿臺|七星壇|鳳臺|金臺|八卦臺/)) return "altar"; if (n(/草地|草坡/)) return "hills"; if (n(/藏經/)) return "room"; if (n(/牢/)) return "room";
     if (n(/龍宮|水府|水晶宮|海底|水底/)) return "underwater"; if (n(/火焰|火雲|熔|炎/)) return "fire"; if (n(/洞庭/)) return /村|莊|鎮/.test(name) ? "village" : "lake"; if (n(/月洞門/)) return "garden"; if (n(/台山|臺山/)) return "peak"; if (n(/洞|窟|穴|地宮|墓道|密室|地牢/) || kind === "cave") return "cave";
     if (n(/天宮|南天門|靈霄|雲|仙界|瑤池|天界/) && !n(/莊|鎮|村|棧|樓|寺|觀|山|峰/)) return "cloud";
-    if (n(/酒|茶|客店|客棧|飯|食|肆|棧/)) return "tavern"; if (n(/房|室|鋪|舖|店|油坊|繡坊|錢莊|書齋|齋|內院|後堂|廚|帳中|閨|廂|屋裡|牢|艙|窯/)) return "room";
+    if (n(/酒|茶|客店|客棧|飯|食|肆|棧$/)) return "tavern"; if (n(/房|室|鋪|舖|店|油坊|繡坊|錢莊|書齋|齋|內院|後堂|廚|帳中|閨|廂|屋裡|牢|艙|窯/)) return "room";
     if (n(/墳|墓|塚|古陵|皇陵|義莊|亂葬/)) return "graves"; if (n(/寺|廟|觀|庵|祠|殿|禪|道場|神壇|壇|佛/)) return n(/殿/) && a(/皇|帝|王|朝|宮/) ? "palace" : "temple"; if (n(/宮|皇|朝堂|金鑾|御/)) return "palace";
-    if (n(/橋/)) return "bridge"; if (n(/營|寨|帳|陣|校場|戰場|轅門/)) return "camp"; if (n(/城門|城牆|城樓|關|門$|東門|西門|南門|北門/) || kind === "gate") return "gate";
-    if (n(/街|市|巷|集|坊|瓦|石板路/)) return "street"; if (n(/廣場/)) return "square"; if (n(/花園|園|亭|池|圃|苑/)) return n(/亭/) ? "terrace" : "garden"; if (n(/臺|台|樓|閣|頂|崖/) && !n(/村|鎮/)) return "terrace";
+    if (n(/橋/)) return "bridge"; if (n(/營|寨|帳|陣|校場|戰場|轅門/)) return "camp"; if (n(/城門|城牆|城樓|關|門$|東門|西門|南門|北門/) || kind === "gate") return "gate"; if (n(/渡口|碼頭|渡$|津$|跳板|棧橋|的船|船$/)) return "ferry";
+    if (n(/街|市|巷|集|坊|瓦|石板路/)) return "street"; if (n(/廣場/)) return "square"; if (n(/花園|園|亭|池|圃|苑/)) return n(/亭/) ? "terrace" : "garden"; if (n(/臺|台|樓|閣|頂|崖/) && !n(/村|鎮/)) return n(/樓|閣/) ? "tower" : "terrace";
     if (n(/海|島|洋|礁/)) return "sea"; if (n(/湖|澤|泊|潭|蕩|塘/)) return "lake"; if (n(/河|江|溪|水|渡|灘|岸|津|浦|磯|港|碼頭|船|舟/)) return "river";
     if (n(/沙漠|大漠|戈壁|熱沙|沙丘/)) return "desert"; if (n(/竹|林|森/)) return "forest"; if (n(/峰|嶺|山|崗|岡|坡|谷|石壁|峽|岩|亂石/)) return "peak"; if (n(/堂|廳|府|衙|宅|莊院|正廳|大廳|武館|館/)) return "hall"; if (n(/村|莊|家|寨|田|場|戶|集|鎮/)) return "village"; if (n(/道|路|徑|驛/)) return "road"; if (n(/城外|城郊|郊|野|草/)) return "hills";
     const by: Record<string, Subject> = { mountain: "peak", water: "river", town: "street", hall: "hall", temple: "temple", shop: "room", forest: "forest", square: "square", street: "street", lane: "street", road: "road", outskirts: "road", pass: "peak", woodpath: "forest", riverroad: "river", bridge: "bridge", field: "hills" };

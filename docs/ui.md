@@ -237,3 +237,6 @@ Plain pages for searchers and search engines: `public/about.html`, `public/about
 - `public/fonts/`: Noto Serif CJK TC Medium (SIL OFL) cut down by `tools/font/make.py` to the characters the game uses, 42 pieces fetched as needed. **Run it after a big batch of writing.**
 - A phone on its side has the desk on the right. art.css keeps only the banner and the dock's icons (476 KB to 32 KB).
 - og.jpg is painted by the same painter.
+- Second look (2026-12-24, 「再 review」): `client/landmarks.ts` holds the famous places (南天門, 凌雲渡, 五行山, 鬼門關, 瀑布, 蟠桃園, 雷音寺, 楓橋 and others) and rooms by their trade
+  (forge, herbs, counter, books, bars, kitchen, bed). Half of the places are seen mirrored. Beasts are drawn by kind (`species`), the best known people by the old books' words (`LOOKS`).
+  No rain indoors; sun and moon stand clear of the bars; text contrast is measured on the pixels behind it (aim 4.5).

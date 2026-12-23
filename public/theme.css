@@ -15,9 +15,9 @@ body { font-family: var(--serif); font-weight: 400; -webkit-font-smoothing: anti
 button, input, textarea { font-family: inherit; }
 
 /* ---------- the page: light by day, dark by night ---------- */
-.top, .status, .tabs, .views { --ink: #1c2729; --muted: #4c5c5c; --gold: #7d5a1c; --gold-hi: #1c2729; --jade: #1f6656; --hot: #a03521; --paper: #e4e4d6; --paper-0: rgba(228, 228, 214, 0); --veil: rgba(255, 255, 250, .5); --rule: rgba(28, 39, 41, .16); --halo: rgba(236, 238, 226, .85); color: var(--ink); }
+.top, .status, .tabs, .views { --ink: #1c2729; --muted: #415050; --gold: #74521a; --gold-hi: #1c2729; --jade: #185848; --hot: #932d1a; --paper: #e4e4d6; --paper-0: rgba(228, 228, 214, 0); --veil: rgba(255, 255, 250, .5); --rule: rgba(28, 39, 41, .16); --halo: rgba(236, 238, 226, .85); color: var(--ink); }
 body[data-sky="dawn"] :is(.top, .status, .tabs, .views) { --paper: #ebe2d6; --paper-0: rgba(235, 226, 214, 0); --halo: rgba(246, 226, 208, .8); }
-body:is([data-sky="dusk"], [data-sky="night"]) :is(.top, .status, .tabs, .views) { --ink: #ece8da; --muted: #a8b3b3; --gold: #e2bd78; --gold-hi: #f6ecd2; --jade: #93d3b8; --hot: #ff9a80; --paper: #121b23; --paper-0: rgba(18, 27, 35, 0); --veil: rgba(30, 44, 54, .62); --rule: rgba(236, 232, 218, .16); --halo: rgba(8, 14, 20, .8); }
+body:is([data-sky="dusk"], [data-sky="night"]) :is(.top, .status, .tabs, .views) { --ink: #ece8da; --muted: #b4bfbf; --gold: #e2bd78; --gold-hi: #f6ecd2; --jade: #93d3b8; --hot: #ff9a80; --paper: #121b23; --paper-0: rgba(18, 27, 35, 0); --veil: rgba(30, 44, 54, .62); --rule: rgba(236, 232, 218, .16); --halo: rgba(8, 14, 20, .8); }
 body[data-sky="dusk"] :is(.top, .status, .tabs, .views) { --paper: #1d2129; --paper-0: rgba(29, 33, 41, 0); }
 #app { position: relative; isolation: isolate; background: var(--desk); }
 .paint { position: absolute; left: 0; right: 0; top: 0; z-index: -1; overflow: hidden; pointer-events: none; }
@@ -47,7 +47,7 @@ body:is([data-sky="dusk"], [data-sky="night"]) .stat i { background: rgba(236, 2
 .stat i::after { line-height: 15px; font: 500 11px/15px var(--serif); letter-spacing: 0; text-shadow: 0 0 2px rgba(0, 0, 0, .75), 0 0 2px rgba(0, 0, 0, .5); }
 .stat.neili i::before, .stat.deep i::before { background: rgba(255, 255, 255, .3); }
 .tabs { padding: 0 6px; gap: 2px; }
-.tab { font-size: 15px; letter-spacing: .06em; min-height: 34px; padding: 0 12px; color: var(--muted); }
+.tab { font-size: 15px; letter-spacing: .06em; min-height: 40px; padding: 0 12px; color: var(--muted); }
 .tab[aria-selected="true"] { color: var(--ink); font-weight: 700; }
 .tab[aria-selected="true"]::after, body.fighting .tab[aria-selected="true"]::after { left: 12px; right: 12px; bottom: 3px; height: 2px; border-radius: 0; background: var(--ink); }
 .tabs .tabclear { border: 0; color: var(--muted); font-size: 14px; }
@@ -79,8 +79,8 @@ html[lang="en"] .scenebox .scene > .desc { font-size: 16.5px; line-height: 1.6; 
 .scenebox .folkline .open { color: var(--muted); font-weight: 400; font-size: 14.5px; flex: none; }
 .face { flex: none; width: 38px; height: 38px; border-radius: 50%; background: center / cover no-repeat; box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 2.5px var(--rule); }
 /* ways out: the direction small and square, then where it leads */
-.scenebox .scene > .exits { order: 2; border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0 18px; align-items: center; color: transparent; font-size: 0; border-bottom: 1px solid var(--rule); }
-.scenebox .scene > .exits { text-indent: -999px; } .scenebox .scene > .exits > * { text-indent: 0; } .scenebox .scene > .exits > :first-child { margin-left: -18px; }
+.scenebox .scene > .exits { order: 2; border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0 11px; align-items: center; color: transparent; font-size: 0; border-bottom: 1px solid var(--rule); }
+.scenebox .scene > .exits { text-indent: -999px; } .scenebox .scene > .exits > * { text-indent: 0; } .scenebox .scene > .exits > :first-child { margin-left: -11px; }
 .scenebox .scene > .exits.boxrow { font-size: 15px; color: var(--muted); text-indent: 0; } .scenebox .scene > .exits.boxrow > :first-child { margin-left: 0; }
 .scenebox .scene > .exits .tapword { color: var(--jade); font-size: 16px; min-height: 42px; gap: 7px; }
 .dir { flex: none; display: inline-grid; place-items: center; min-width: 21px; height: 21px; padding: 0 4px; font-size: 13px; font-weight: 600; line-height: 1; color: var(--paper); background: var(--jade); border-radius: 2px; }
@@ -175,7 +175,7 @@ body[data-weather="storm"] .paint::before { animation-duration: .32s; background
 @keyframes wet { to { background-position: -33px 170px; } }
 body[data-weather="snow"] .paint::before { opacity: .95; background-image: radial-gradient(circle at 20% 30%, #fff 1.4px, transparent 2px), radial-gradient(circle at 70% 60%, #fff 1.1px, transparent 1.7px), radial-gradient(circle at 45% 85%, rgba(255, 255, 255, .8) 1.7px, transparent 2.4px); background-size: 83px 97px, 61px 71px, 127px 139px; animation: flakes 11s linear infinite; }
 @keyframes flakes { to { background-position: 83px 291px, -61px 213px, 0 417px; } }
-body:has(#sceneHead[hidden]) .paint::before { opacity: 0; }
+body:has(#sceneHead[hidden]) .paint::before, body[data-weather] .paint.indoors::before { opacity: 0; }
 /* the 世界 sheet and its like: parts told apart by space and a heading, not by boxes */
 .sect { background: none !important; border: 0 !important; border-top: 1px solid var(--desk-line) !important; border-radius: 0 !important; padding: 14px 0 18px !important; margin: 0 !important; box-shadow: none !important; }
 .sheet-head + .sect { border-top: 0 !important; } .sheet-head { border-bottom: 0; }
@@ -201,3 +201,11 @@ body:has(#sceneHead[hidden]) .paint::before { opacity: 0; }
   #app > :is(.navbar, .controls) { grid-column: 2; align-self: end; } #app > .navbar { grid-row: 1 / 5; } #app > .controls { grid-row: 1 / 6; } #app > .navbar:not([hidden]):not(.empty) ~ .controls { grid-row: 5; }
   .scenehead { flex: 0 0 34%; }
 }
+.tab { text-shadow: 0 0 6px var(--halo); } .stat em { text-shadow: 0 0 5px var(--halo), 0 0 2px var(--halo); }
+.top .chip.icon { min-width: 44px; width: 44px; min-height: 40px; margin-left: -12px; margin-right: -4px; }
+/* two faces and how many more, always on one line; a long name gives way (the old pill's round corners cut into the first face) */
+.scenebox .scene > .pill.folkline { border-radius: 0; flex-wrap: nowrap; padding: 3px 0 3px 3px; margin-left: -3px; } .scenebox .scene > .pill.folkline[hidden] { display: none; }
+.scenebox .scene > .folkline .tapword:not(.open) { min-width: 0; flex: 0 1 auto; padding: 3px; margin: -3px; line-height: 1.15; overflow-wrap: normal; word-break: normal; }
+html[lang="en"] .scenebox .scene > .folkline { gap: 4px 10px; } html[lang="en"] .scenebox .scene > .folkline .tapword { font-size: 15px; gap: 6px; }
+.scenebox .scene > .exits .tapword.bare { min-width: 34px; margin-right: -9px; }
+.scenebox .scene > .exits .dir { min-width: 24px; height: 24px; }

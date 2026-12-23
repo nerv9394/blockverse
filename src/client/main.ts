@@ -408,7 +408,7 @@ function updateStatus(): void {
   // the picture behind the text follows the hour and the weather (art.css, style.css: body[data-sky], body[data-weather])
   if (game) {
     const sc = clockAt(game.time).shichen;
-    document.body.dataset.sky = sc === 2 || sc === 3 ? "dawn" : sc >= 4 && sc <= 8 ? "day" : sc === 9 ? "dusk" : "night";
+    document.body.dataset.sky = sc === 3 ? "dawn" : sc >= 4 && sc <= 8 ? "day" : sc === 9 ? "dusk" : "night";
     document.body.dataset.weather = weatherAt(game.world.seed, game.time)?.id ?? "clear";
     repaint();
   }
@@ -651,20 +651,24 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   if (mates.length) tapRow(tr("玩家："), mates.map((o) => ({ text: o.stand ? tr("{0}（離線）", o.character!.name) : o.away ? tr("{0}（斷線中）", o.character!.name) : o.character!.name, onTap: () => playerChips(o.id) })), "pill folk mates");
   // the ways out, each a tap that walks that way, named by where it leads (owner 2026-12-17: use the text more)
   if (!v.exits.length) { out(tr("這裡沒有明顯的出口。"), "exits"); return; }
-  tapRow(tr("出口："), v.exits.map((d) => {
+  // ways that lead to the same place stand together before its name, one tap each
+  const ways = v.exits.map((d) => {
     const to = describeRoom(game.world, p.x + DIRS[d].dx, p.y + DIRS[d].dy, game.scenes.get(key(p.x + DIRS[d].dx, p.y + DIRS[d].dy)));
-    return { text: to.title, dir: tr(DIRS[d].zh), onTap: () => run(d) };
-  }), "exits");
+    return { text: to.title, dir: tr(DIRS[d].zh), say: "", onTap: () => run(d) };
+  });
+  const names = [...new Set(ways.map((q) => q.text))];
+  tapRow(tr("出口："), names.flatMap((t) => { const l = ways.filter((q) => q.text === t); return l.map((q, i) => ({ ...q, text: i < l.length - 1 ? "" : t, say: `${q.dir} ${t}` })); }), "exits");
 }
 /** A line of text whose parts can be tapped. */
-function tapRow(label: string, parts: { text: string; dir?: string; pic?: string; onTap: () => void }[], cls: string): HTMLParagraphElement {
+function tapRow(label: string, parts: { text: string; dir?: string; say?: string; pic?: string; onTap: () => void }[], cls: string): HTMLParagraphElement {
   const p = out(label, cls);
   for (const it of parts) {
     const b = document.createElement("span");
     b.className = "tapword";
     if (it.pic) { const f = document.createElement("i"); f.className = "face"; f.style.backgroundImage = `url("${it.pic}")`; b.append(f); }
     if (it.dir) { const d = document.createElement("b"); d.className = "dir"; d.textContent = locale() === "en" ? it.dir[0].toUpperCase() : it.dir; b.append(d); }
-    b.append(it.text);
+    if (it.text) b.append(it.text); else b.classList.add("bare");
+    if (it.say) b.setAttribute("aria-label", it.say);
     b.setAttribute("role", "button");
     b.tabIndex = 0;
     b.onclick = (e) => { e.stopPropagation(); it.onTap(); };

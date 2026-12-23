@@ -847,6 +847,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}不是兵器。	{0} isn't a weapon.
 {0}不是能這樣用的東西。	{0} isn't something you can use like that.
 {0}不會教你{1}。	{0} won't teach you {1}.
+{0}不知怎的說起{1}來：{2}	{0} falls to speaking of {1}: {2}
 {0}不能吃。	{0} can't be eaten.
 {0}不能當{1}用。	{0} can't be used as {1}.
 {0}不能穿。	{0} can't be worn.
@@ -1005,6 +1006,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}有賣。	{0} sells it. 
 {0}望了望天：「看雲識天氣，古人說的，十次倒有六七次準。」	{0} looks at the sky: "Read the clouds, the old books say. They are right six or seven times in ten."
 {0}望著你，當然什麼都沒說。	{0} looks at you and, of course, says nothing.
+{0}朝{1}努努嘴，對你說：{2}	{0} nods towards {1} and says to you: {2}
 {0}朝{1}抱了抱拳：「上回輸給你，我心服口服。改天再討教。」	{0} salutes {1}: "I lost to you fair and square last time. Let me ask for another lesson some day."
 {0}朝{1}點點頭，沒有多說。	{0} nods to {1} and says little.
 {0}欠了欠身：「閣下安好。」	{0} bows slightly: "I hope I find you well."
@@ -1517,7 +1519,13 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「{0}」已經辦成了，回去找{1}交差。	"{0}" is done. Go back to {1} to report. 
 「{0}」要 {1} 點內力。	"{0}" needs {1} Inner Force.
 「{0}」：{1}	"{0}": {1}
+「{0}是不是很厲害？你見過嗎？」	"Is {0} very strong? Have you met?"
+「{0}的大名我聽過，人倒是沒見過。」	"I have heard the name of {0}. We have never met."
 「{0}還沒攻下來！」	"{0} hasn't been taken yet!"
+「{0}？說書先生常講起，我哪裡認得。」	"{0}? The storyteller often speaks of that one. How should I know such people?"
+「{0}？都在一條道上走，見過面，沒有深交。」	"{0}? We walk the same road. We have met, no more than that."
+「……他矮是矮，總算不欺負人。公明哥哥做的媒，我還能說什麼。」	"...Short he is, but he does not bully me. Brother Gongming made the match. What was I to say?"
+「……我們是比劍定的親。她的劍法，展某不敢大意。」	"...We were betrothed over crossed swords. I do not take her blade lightly."
 「《山海經》說，南方招搖之山有一種草，樣子像韭菜，開青花，叫祝餘，吃了不餓；有一種樹，樣子像穀樹，木紋是黑的，花光照四方，叫迷穀，佩在身上就不會迷路。山裡還有狌狌——北門外那種白耳朵的猴子，就是從那裡來的。」	"The Classic of Mountains and Seas says that on Mount Zhaoyao in the south there's a plant like chives with blue flowers called zhuyu; eat it and you won't go hungry. There's a tree like the paper mulberry with black grain whose flowers shine all around, called mige; wear it and you'll never lose your way. There are xingxing in those hills too; those white-eared monkeys outside the north gate come from there."
 「《山海經》說：青丘之山有獸，樣子像狐狸，有九條尾巴，叫聲像嬰兒，會吃人，可是吃了牠的肉，就不怕毒蠱。基山有獸，樣子像羊，九條尾巴四隻耳朵，眼睛長在背上，叫做猼訑，把牠的皮佩在身上，就什麼都不怕。據說鎮外東邊和南邊的荒野，都有人見過。」	"The Classic of Mountains and Seas says: on the mountain of Qingqiu there is a beast like a fox with nine tails that cries like a baby and eats men; but eat its flesh and you need not fear poison. On Mount Ji there is a beast like a sheep with nine tails and four ears and eyes on its back, called the bodi; wear its hide and you will fear nothing. They say both have been seen in the wilds east and south of town."
 「《春秋》寓褒貶，別善惡。為將者不讀《春秋》，不知何為忠義。」	"The Spring and Autumn Annals carry praise and blame and tell good from evil. A general who doesn't read them doesn't know what loyalty and righteousness are."
@@ -1527,29 +1535,45 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「一妹慧眼識英雄，夜奔李郎，是女中豪傑。」	"Little sister had the eye to know a hero and fled by night to Master Li; a heroine among women."
 「一年半，」他重複了一遍，算給自己聽，「七招拳，一年半，教得完。」他笑了，眼睛卻是紅的，「早知道可以掰開，我從前……」他沒有說下去。	'A year and a half,' he repeats, working it out for himself. 'Seven moves in a year and a half. It can be done.' He is smiling, but his eyes are red. 'If I had known you could break it in two, back then…' He does not finish.
 「一清是貧道的弟子，塵緣未了，貧道放他下山去了。」	"Yiqing is this poor Taoist's disciple. His worldly ties are not yet cut, so this poor Taoist let him go down the mountain."
+「一清這孩子道緣是有的，只是放不下那班兄弟。由他去，時候到了自然回來。」	"Yiqing has the makings of it. He cannot let go of those brothers of his. Let him be; he will come back when it is time."
 「一眨眼就不見了，好像是個女人。我老人家眼花，你就當我沒說過。」	"Gone in the blink of an eye; seemed like a woman. My old eyes aren't what they were; forget I said it."
 「一開始，就是喜歡。」	'At first, I just liked it.'
 「一開始，是不想再被人欺負。」	'At first, so that no one could push me around.'
 「一開始，是有人要我護著。」	'At first, because there were people I had to look after.'
 「七年了，侯爺把伏羲八卦演成了六十四卦。他是個好人，從不為難我們這些當差的。」	'Seven years, and his lordship has worked the eight trigrams into sixty-four. He's a good man; never makes trouble for us who serve.'
+「七擒七縱，為的不是抓他，是要南邊的人心裡服。」	"I caught him seven times and let him go seven times. Not to take the man, but to win the hearts of the south."
 「三俠就是南俠展昭、北俠歐陽春，以及茉花村丁兆蘭、丁兆蕙兩兄弟的雙俠；五義就是陷空島五鼠。你想聽哪一段？」	"The Heroes are the Southern Hero Zhan Zhao, the Northern Hero Ouyang Chun, and the Twin Heroes, the brothers Ding Zhaolan and Ding Zhaohui of Jasmine Village; the Gallants are the Five Rats of Hollow Island. Which part would you like to hear?"
 「三年前那個道士來了之後，父王就變了。母后說，父王夜裡從不近她身邊，說話也不像從前……我夢見父王渾身濕淋淋地站在井邊。」	'Since that Taoist came three years ago, Father has changed. Mother says he never comes near her at night and doesn't talk as he used to... I dreamed of Father standing by the well, dripping wet.'
+「三弟性急，卻是一團熱火。古城下他要跟某拚命，某不怪他，他是怕某忘了誓言。」	"My third brother is quick to anger, but he is all fire within. Before the old city he came at me to kill, and I do not blame him: he feared I had forgotten our oath."
+「三弟愛喝酒，喝了愛打人，備說過他多少回了。可他一片赤誠，天下少有。」	"My third brother drinks, and when he drinks he beats people. I have told him so many times. But there are few hearts so true."
 「三藏真經：法一藏，談天；論一藏，說地；經一藏，度鬼。東土之人，多貪多殺，須得此經，方能勸化。」	'Three baskets of true scripture: the Law, which speaks of heaven; the Treatises, which speak of earth; the Sutras, which save the dead. The people of the East are greedy and given to killing; they need these scriptures to be turned to good.'
 「上山的人，叫這裡問道台。下山的人，叫它回首台。」孩子拍拍屁股底下的石頭，「是同一塊啦。」	'People going up call this the Terrace of Asking. People going down call it the Terrace of Looking Back.' The child pats the stone he is sitting on. 'It's the same stone, silly.'
 「下來，跟他們說清楚！」	'Come down and have it out with them!'
 「不想再被人欺負。」	'So that no one can push me around again.'
 「不想死啊，」少年抱著膝蓋，「我從前也是。後來有一陣子，我一天比一天年輕，高興得不得了。」他看著自己的手，手很小，「現在，我有一點擔心了。」	'Not wanting to die,' says the youth, hugging his knees. 'I was like that. Then for a time I grew younger every day, and I was so happy about it.' He looks at his hands. They are small hands. 'Now I'm a little worried.'
 「不知道耶。」{0}說完，又低頭玩自己的去了。	"Dunno." {0} goes back to playing.
+「丞相千叮萬囑，叫我靠山近水下寨。我讀了一輩子兵書，偏偏那天不聽。」	"The Chancellor told me again and again: camp by the road, close to water. A lifetime with the books of war, and that one day I would not listen."
 「丞相在帳中點起七盞大燈，外布四十九盞小燈，若七日之內主燈不滅，便可延壽一紀。夜裡要有人一聲不響地守著，不許驚動。你若願意，今夜替我守一守。」	'The chancellor has lit seven great lamps in his tent with forty-nine small ones round them; if the master lamp does not go out in seven days, his life will be lengthened by twelve years. Someone must keep watch at night without a sound. If you're willing, watch tonight in my place.'
+「丞相天威！俺輸了七次，頭六次不服，第七次，俺哭了。」	"The Chancellor has Heaven's own might! I lost seven times. Six times I would not own it. The seventh, I wept."
+「丞相把一生所學都傳給了我。他沒走完的路，維接著走。」	"The Chancellor passed on to me all he knew. The road he did not finish, I will go on walking."
+「丞相請我看過頭疼。我說要開刀，他便疑心我要害他。治病不難，難在病人不信。」	"The Chancellor had me look at his headaches. I spoke of the knife, and he thought I meant to kill him. Healing is easy; being trusted is not."
 「中了毒別亂走，吃顆解毒丹；醫術夠深的，還能用針把毒逼出來。」	"If you're poisoned, don't wander about; take an antidote pill. With deep enough medicine you can draw the poison out with the needle."
+「主人把我從雪地裡養大。他不聽我勸，我也不能不跟著他。」	"My master raised me from an orphan. He would not listen to me, and still I could not leave him."
+「主公三顧草廬，亮這條命就許給他了。鞠躬盡瘁，也不敢說報答得完。」	"My lord came to my thatched hut three times, and I gave him my life for it. Spent to the last breath, it would still not be enough."
+「主公叫我往東，我絕不往西。只剩一隻眼，也看得清誰是主公！」	"If my lord says east, I never go west. With one eye left I can still see who my lord is!"
+「主公當日把孩子往地上一放，說：「為了你，幾乎折了我一員大將。」雲萬死難報。」	"That day my lord put the child down on the ground and said, 'For you I nearly lost a general.' I could die ten thousand times and not repay it."
 「乾坤圈、混天綾，都是乾元山的鎮洞之寶，給了哪吒。法寶要用真元催動，用得越熟，威力越大。」	"The Cosmos Ring and the Sky-Stirring Sash are the guardian treasures of Mount Qianyuan, and I gave them to Nezha. A magic treasure is driven by True Qi; the better you know it, the greater its power."
 「事情還沒辦成。」	"The job's not done yet."
 「二十歲，血氣方剛，覺得誰都打得過。四十歲，門派裡的事都要問我。六十歲，沒有人敢跟我動手了。」他喘了口氣，「八十歲，上個臺階，要想一想。」	'At twenty I was all hot blood, and thought I could beat anyone. At forty they asked me about everything in the school. At sixty no one dared raise a hand to me.' He gets his breath. 'At eighty, when I come to a step, I have to think about it.'
+「二弟的一口刀、一顆心，都交給了備。備這輩子，最對得起也最怕對不起的就是他。」	"My second brother gave me his blade and his heart. He is the one man I most fear to fail."
 「于禁降了，龐德不肯降，被關將軍斬了。龐德出征前還抬著口棺材，說不是他死，就是關羽死。」	'Yu Jin surrendered; Pang De refused and was beheaded. Before the campaign Pang De had a coffin carried with him, saying either he or Guan Yu would die.'
 「于闐玉擋得了一擊，擋不了第二擊。記住這句話就夠了。」	"Khotan jade can stop one blow, not a second. Remember that and it's enough."
 「于闐美玉，西域來的好東西。鎮上通濟當舖的朝奉眼光最毒，好玉都落在他手上。」	"Khotan jade, a fine thing from the Western Regions. The pawnbroker at the Tongji pawnshop in town has the sharpest eye; the good jade all ends up in his hands."
 「五十個甲士，今晚就到。」磨勒試了試刀鋒，「我不要緊，牆再高，也是牆。你要是得閒，就去長安大街看看，別讓他們傷了那兩個。」	'Fifty mailed men, tonight.' Mole tries the edge. 'Never mind me. A wall may be high, but it is only a wall. If you have the time, go to the main street of Chang'an and see that no harm comes to those two.'
 「五員外的命令，我們做家人的，哪敢不聽？」	"The Fifth Master's orders? We servants, how could we dare not obey?"
+「五弟心高氣傲，一個「御貓」的名號就氣了他大半年。其實他嘴上不饒人，心裡比誰都熱。」	"Fifth Brother is proud. One title, the 'Imperial Cat', kept him angry for half a year. His tongue spares no one, but no heart is warmer."
+「五弟是我看著長大的，心疼他，也怕他。那脾氣，早晚要吃虧。」	"I watched him grow up. I love him, and I fear for him. That temper will cost him one day."
+「五弟最怕水，也最怕丟臉。我讓他兩樣一起嘗了，他反倒服了。」	"Fifth Brother fears nothing so much as water, except losing face. I gave him both together, and after that he listened."
 「五禽者，一曰虎，二曰鹿，三曰熊，四曰猿，五曰鳥。人體欲得勞動，但不當使極爾。你替我採些草藥來，我便教你。」	"The five animals are: first the tiger, second the deer, third the bear, fourth the ape, fifth the bird. The body wants exercise, but not to exhaustion. Gather some herbs for me and I'll teach you."
 「五雷天心正法，非修道之人不能學。」	"The True Way of the Five Thunders and the Heart of Heaven cannot be learnt by one who does not cultivate the Way."
 「人人都想建功立業、出將入相，以為那樣才算活得痛快。可是痛快之後呢？」	"Everyone wants to achieve great deeds, serve as general and minister, and thinks that's what it is to live to the full. But after living to the full, what then?"
@@ -1561,11 +1585,25 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「人家都說那匹的盧馬妨主，騎了會倒楣。可那天要不是牠一躍三丈，那將軍早被蔡瑁的人追上了。」	'Everyone said that Dilu horse brought its master bad luck. But if it hadn't leapt thirty feet that day, the general would have been caught by Cai Mao's men.'
 「今早剛打上來的魚，新鮮得很！」	"Fish caught just this morning, fresh as can be!"
 「他們在閻浮世界之中，古洞仙山之內。聽說西牛賀洲有座靈臺方寸山，山中有位神仙，你去尋訪尋訪。」	"They live in this mortal world, in ancient caves on immortal mountains. They say on the Western Continent there's a Mount Lingtai Fangcun, and an immortal lives on it. Go and seek him out."
+「他冒俺的名字剪徑，還騙俺說家有老娘！俺最聽不得這個……結果是假的！」	"He robbed people under my name, and told me he had an old mother at home! That is the one thing I cannot hear... and it was a lie!"
+「他凍倒在我門前，是我救活的。後來奪我家產、送我進牢的，也是他。」	"He was freezing at my gate and I saved him. He was also the one who took my house and sent me to prison."
 「他叫御貓，我們叫五鼠，貓捉老鼠？我偏要看看誰捉誰！」	"He's the Imperial Cat and we're the Five Rats; the cat catches the rat? I'll show them who catches whom!"
 「他吃了？」「吃了。」「三年後呢？」他問的是自己。窗外有人在咳嗽，咳得很小聲。他站起來，抓了三帖藥，往客店去了。你從沒看過六十歲的人走得這麼快。	'He took it?' 'He did.' 'And in three years?' It is himself he is asking. Outside someone is coughing, very quietly. He gets up, puts together three packets of medicine, and goes off to the inn. You have never seen a man of sixty walk so fast.
+「他拿酒拿肉哄我入夥，說是賣珠寶，原來是賣我的膀子！」	"He got me in with wine and meat, saying it was the jewel trade. It was my arms he was dealing in!"
+「他是子期的父親。那天我在墳前彈了一曲，他沒有聽懂，卻一直在流淚。」	"He is Ziqi's father. I played one piece at the grave. He did not understand it, but his tears did not stop."
+「他是我的酒友！十王殿那個綠臉的。別怕，他酒品好得很。」	"My drinking friend! The green-faced one from the Hall of Ten Kings. Do not be afraid, he holds his wine very well."
+「他欠我四百錢的柴火，還了我一隻盆。你猜怎麼著？……唉，不說了，夜裡睡不著。」	"He owed me four hundred cash for firewood and paid me with a pot. And do you know what? ...Ah, never mind. I should not sleep."
+「他看見金子扔出窗外，看見我也請我出去。那樣的人，我只見過一個。」	"He threw the gold out of the window, and asked me out of the door. I have met only one such man."
+「他第一次吹簫，我在宮裡就聽見了。那聲音像有人在喊我的名字。」	"The first time he played I heard it from the palace. It was as if someone were calling my name."
 「他給了你半張餅？」劉東山站了起來，把你的手翻過來看，好像那半張餅還在。「我只看見過他的背影。」他說。那天晚上，他把牆上那張弓取了下來，擦了一夜。	'He gave you half a flat-cake?' Liu Dongshan gets to his feet, and turns your hand over as if it might still be there. 'I never saw more of him than his back,' he says. That night he takes the bow down from the wall, and he is all night cleaning it.
+「他老實，老實得教人生氣。我不推他，他一輩子都不會開口。」	"He is honest, honest enough to make you angry. If I did not push, he would not have spoken in his whole life."
+「他讓了我一劍，當我看不出來嗎？哼。……那耳墜的事，不許你問。」	"He let one stroke pass, and thought I would not see. Hmph. ...And you are not to ask about the earring."
 「他走的時候，很安靜。」姜維說。原上起了風，滿地都是黃葉。「士兵們說，那夜有一顆星，落得很慢，好像捨不得似的，彈起來了三次。」	'He went very quietly,' says Jiang Wei. The wind is up on the plain, and yellow leaves are everywhere. 'The soldiers say a star fell that night, very slowly, as if it did not want to. Three times it rose again.'
 「他進了十重牆，只帶走一個人。您的頭，他碰也沒碰。」	'He came through ten walls and took away one girl. He never touched your head.'
+「他那連環馬，一排三十匹，衝過來像一堵牆。不過馬有腿，我有鉤。」	"His chained horses came thirty in a row like a wall. But horses have legs, and I have a hook."
+「他霸了人家的快活林，我喝了三十幾碗酒，拿玉環步、鴛鴦腳請他搬家。」	"He had taken another man's Happy Forest. I drank some thirty bowls and helped him move out with my feet."
+「他青梅煮酒，說天下英雄只有他和我。備嚇得筷子都掉了，幸好那時打雷。」	"Over green plums and warm wine he told me the only heroes on earth were he and I. I dropped my chopsticks in fright. Lucky it thundered."
+「伯約是涼州上士，亮一生所學，總算找到人可以託付。」	"He is the best man in Liangzhou. At last I have someone to leave my learning to."
 「你什麼也沒說？」紅線停下手，看了你一眼，第一次笑了。「那一夜，」她說，「我站在他床前，也是什麼都沒說。他睡得很熟，枕頭上繡著犀角，像個孩子。」	'You said nothing at all?' Hongxian's hands stop. She looks at you, and for the first time she smiles. 'That night,' she says, 'I stood by his bed, and I said nothing either. He was fast asleep, on a pillow sewn with rhinoceros horn, like a child.'
 「你來了。」他說，好像在等你。	'There you are,' he says, as if he had been waiting.
 「你和醫藥有緣，我看得出來。城外草叢裡有草藥，你去找三份回來（在野外按「動手」→「搜索」），我教你認藥。」	"You have an affinity for medicine, I can tell. There are herbs in the grass outside town. Find me three (in the wild, tap Do, then Search), and I'll teach you to know them."
@@ -1590,39 +1628,71 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「你陪我下山好不好？」孩子把石頭一顆一顆裝進口袋，「我想回去，可是我忘記要回哪裡了。」	'Will you walk down with me?' The child puts the stones into his pocket one by one. 'I want to go back. Only I've forgotten where.'
 「來了來了！」店小二一邊應聲，一邊捧著托盤走過。	"Coming, coming!" the waiter calls, hurrying past with a tray.
 「修道之人，先是煉氣，真元充足了才能築基。築基這一關，凡人的身子撐不住，非得服一顆築基丹不可。丹嘛，學了煉丹，用靈芝和草藥自己煉。」	"One who cultivates the Way first refines qi, and only when True Qi is full can he build his foundation. A mortal body can't bear the Foundation Building threshold without a Foundation Building Pill. The pill? Learn alchemy and refine it yourself from lingzhi and herbs."
+「俺一斧把他劈成兩半，誰知只是個葫蘆！還叫俺從天上掉下來，俺再也不敢了！」	"I split him in two with my axe, and it was only a gourd! Then he dropped me out of the sky. Never again!"
+「俺二哥！那把鬍子，那口刀！誰說他半句不是，先問問俺的蛇矛！」	"My second brother! That beard! That blade! Say one word against him and you answer to my spear!"
 「俺在這橋上一站，看哪個敢過來！」	"With me standing on this bridge, let's see who dares cross!"
 「俺家的酒雖是村酒，卻比老酒的滋味。但凡客人來俺店中吃了三碗的，便醉了，過不得前面的山岡去，因此叫做『三碗不過岡』。」	"Our wine's only village wine, but it has the taste of old wine. Any guest who drinks three bowls here gets drunk and can't cross the ridge ahead, so we call it 'Three bowls and you won't cross the ridge'."
 「俺弟兄三個，原在石碣村打魚過活，如今都上了山。」	"We three brothers used to make our living fishing at Shijie village; now we've all come up the mountain."
+「俺那夫人，扇子厲害，嘴巴更厲害。俺……俺過兩天就回去。」	"That wife of mine! Her fan is fierce and her tongue is fiercer. I... I shall go home in a day or two."
 「做得好！這些山海異獸可不好惹，這回你算是有些本事了。」	"Well done! These strange beasts of mountain and sea are no joke. You've got some real skill now."
 「偷東西靠的是腳輕手快，膽大心細。」	"Stealing is all light feet and quick hands, a bold heart and a careful one."
+「備去了三次才見著先生。得了孔明，就像魚得了水。」	"I went three times before I met him. Having Kongming, I am a fish that has found water."
 「傳聞陷空島有個通天窟，困過南俠展昭。你敢不敢去看看是不是真有其事？」	"They say Xiankong Island has a Heaven-Reaching Cave where the Southern Hero Zhan Zhao was once trapped. Dare you go and see if it's true?"
 「像打仗的鼓？」魯智深大笑，笑著笑著，忽然停下來，側著耳朵，好像這裡也聽得見。「殺人放火的時候，灑家聽見的都是鼓，」他慢慢地說，「原來那是潮。」他給你倒了一碗酒，自己那一碗，忘了喝。	'Like war drums?' Lu Zhishen roars with laughter, and in the midst of it he stops and turns his ear, as if one could hear it from here. 'All the time I was killing and burning, it was drums I heard,' he says slowly. 'So that was the tide.' He pours you a bowl of wine, and forgets to drink his own.
+「元讓箭射中眼，拔出來連眼珠一口吞了，說父精母血不可棄。這樣的將，孤有幾個？」	"An arrow took his eye. He pulled it out and swallowed it, eye and all: a gift of father and mother is not thrown away. How many such generals do I have?"
+「兄長待我恩若兄弟，他在哪裡，某便往哪裡去，千里也不算遠。」	"He is my elder brother. Where he is, I go. A thousand li is not far."
+「兄長性子剛，我勸過他閉門靜坐，莫管紅塵的事。他不聽。」	"My brother is all iron. I begged him to shut his door and sit in quiet, and leave the world alone. He would not."
+「先生為我兒摔了琴。我跟他說，琴沒有了，人還要活。」	"He broke his lute for my son. I told him: the lute is gone, but one must go on living."
+「先祖漢壽亭侯，關某每日焚香，不敢有一日辱沒了他。」	"He is my ancestor. I burn incense to him every day, and dare not shame him for a single one."
+「兩個窮獵戶，也敢到我莊上來討老虎？」	"Two poor hunters, and they dare come to my estate asking for a tiger?"
 「八百諸侯，不約而同都到了孟津。那陣勢，我撐了一輩子船也沒見過第二回。」	'Eight hundred lords came to Mengjin without arranging it. I've poled boats my whole life and never seen the like again.'
 「八陣者，休、生、傷、杜、景、死、驚、開八門。走對了門，千軍萬馬也困你不住。」	"The Eight Formations are eight gates: Rest, Life, Harm, Block, View, Death, Fright and Open. Take the right gate, and ten thousand men cannot hold you."
 「公公嫌他醜，叫人扔到山裡去。我偷偷抱回來，和我自己的孩子一起奶大的。如今做了開封府的大官，還常寄信回來喊我嫂娘。」	'His father thought him ugly and had him left in the mountains. I brought him back secretly and nursed him with my own. Now he's a great official in Kaifeng and still writes home calling me sister-mother.'
 「公孫先生的道術，比我高明得多。他在道院裡。」	"Master Gongsun's Taoist arts are far beyond mine. He's in the Taoist hall."
+「公孫先生落第是朝廷的損失，卻是開封府的福氣。」	"That Master Gongsun failed his examinations was the court's loss, and the good fortune of Kaifeng."
+「公明哥哥是第一個不嫌我脾氣壞的人。他送我的十兩銀子，我捨不得花。」	"Brother Gongming was the first who did not mind my temper. He gave me ten taels of silver, and I could not bear to spend them."
+「公明哥哥有一樣本事我學不來：天下好漢見了他，都肯低頭就拜。」	"Brother Gongming has one gift I cannot learn: every bold man under Heaven, seeing him, is willing to bow."
+「公瑾心高氣傲，待朋友卻是真心。我勸他別跟孔明鬥氣，他就是不聽。」	"Gongjin is proud, but true to his friends. I told him not to quarrel with Kongming. He would not hear it."
+「公瑾是當世奇才，就是容不得人。他走了，江東再也沒有人聽得懂亮的琴了。」	"Gongjin has rare gifts and no room for a rival. Without him there is no one east of the river who understands my playing."
+「公臺救過孤，又離了孤。他要死的時候，孤真的掉了眼淚。」	"Gongtai once saved me, and then he left me. When he went to his death, my tears were real."
+「公覆這頓打，是我親口下的令，打在他身上，疼在我心裡。沒有他，那把火燒不起來。」	"I gave the order for that beating myself. It fell on his back and hurt my heart. Without him that fire would never have been lit."
 「出了城門就是荒野，樹、石頭、沙子都挖得到（走到旁邊，按「動手」→「挖」）。幫我挖三塊木頭回來，教你認識一下城外。」	"Beyond the city gates lies the wild. You can dig trees, stone and sand there (stand beside it, tap Do, then Dig). Dig me three pieces of wood and get to know the land outside."
 「刀劍以外，棍、鞭、錘、射藝，我都能教你起個頭。要往上走，就得找真正使這門兵器的人：棍棒數大名府的盧員外；雙鞭看呼延將軍；力氣大的，找霹靂火秦明；飛石飛刀，梁山上有好幾位。也有些高人不輕易教，先替他辦成一件事，他才肯開口。」	"Beyond sword and sabre there's the staff, the whip, the hammer and marksmanship, and I can start you on them all. To go further you must find those who really use them: for the staff, Squire Lu of Daming; for twin whips, General Huyan; if you've the strength, Qin Ming the Thunderbolt; for stones and throwing knives there are several on Liangshan. And some of the best don't teach lightly. Do one thing for them first, and then they'll speak."
+「別……別提那黑臉的！我一聽到柳樹響，屁股就疼。」	"Do not... do not speak of the black-faced one! I hear a willow rustle and my backside aches."
+「別提武松！那天他醉得東倒西歪，我還笑他呢……後來我就躺在地上了。」	"Do not name Wu Song! He was reeling drunk that day and I laughed at him... and then I was lying on the ground."
 「到了華容道，丞相又笑，果然關雲長橫刀立馬攔在路口。丞相提起當年的恩情，關將軍沉吟半晌，竟把馬頭一轉，讓我們過去了。」	'At Huarong the chancellor laughed again, and there was Guan Yunchang barring the road. The chancellor reminded him of old kindnesses; the general thought a long while, then turned his horse aside and let us pass.'
 「前幾天有隻像猴子一樣的白耳怪獸在北門外出沒，會站起來走路，你出城要小心。」	"A few days ago a white-eared beast like a monkey was seen outside the north gate; it can stand up and walk. Be careful going out of town."
+「劉玄德？天下英雄，只有他和孤。可惜，孤當日放他走了。」	"Liu Xuande? There are two heroes in this world, he and I. A pity I let him go that day."
 「功夫嘛，要先有膽量。敢不敢夜裡上岡，那才見得真本事。」	"Kung fu? First you need nerve. Whether you dare go up the ridge at night, that's where real skill shows."
 「動字門中，乃是有為有作，採陰補陽，攀弓踏弩，摩臍過氣，用方炮製。」你問能不能長生，祖師道：「此欲長生，亦如水中撈月。」	"In the Gate of Action are effort and works, gathering yin to nourish yang, drawing bows and treading crossbows, rubbing the navel to pass breath, preparing prescriptions." You ask if it brings long life, and the Patriarch says: "Seeking long life thus is like fishing for the moon in water."
+「包大人待展某以國士，展某這口巨闕，便只為公道出鞘。」	"Lord Bao treats me as a man of worth, and so this sword of mine leaves its sheath only for justice."
 「包大人為民請命，展某甘願追隨左右。」	"Lord Bao pleads the people's cause, and I am glad to follow him."
+「包大人！人家當我瘋了，只有他肯聽一隻盆子說話。」	"Lord Bao! Everyone thought me mad, and he alone was willing to listen to a pot."
 「包袱留下，人可以走。我這人講道理。」	'Leave the bundle, and off you go. I am a reasonable man.'
+「包黑子！他鍘了我的兒子！這筆帳，老夫一天也沒忘。」	"Black Bao! He put my son under the blade! I have not forgotten it for one day."
+「北俠哥哥有慧眼，有寶刀，偏偏什麼都不爭。我猴精一輩子，最服的就是他。」	"He has the eyes and the blade, and strives for nothing. All my life I have been clever as a monkey, and he is the one I admire."
 「北俠歐陽春，一把紫色長鬚，人稱紫髯伯，手上七寶刀削鐵如泥，最肯扶弱鋤強。」	"The Northern Hero Ouyang Chun has a long purple beard and is called the Purple-Bearded Elder; his Seven-Jewel Sabre cuts iron like mud, and he's always first to help the weak and put down the strong."
 「北門外有隻白耳狌狌，會站起來走路，偷了很多農家的雞。你去收拾牠兩次。」	"Outside the north gate there's a white-eared xingxing that walks upright and has stolen a lot of chickens from the farms. Go and deal with it twice."
 「北面那片蘆葦蕩大得看不到邊，跟著木橋走就不會迷路。」	"That reed marsh to the north goes on past where you can see, but follow the plank walk and you won't get lost."
 「十八路諸侯伐董卓，華雄在汜水關連斬數將。關公出帳請戰，曹操斟了一杯熱酒給他，關公說酒且斟下，某去便來。出帳提刀，飛身上馬，鼓聲未絕，已提了華雄之頭回來——其酒尚溫！」	"The eighteen lords marched against Dong Zhuo, and at Sishui Pass Hua Xiong cut down general after general. Lord Guan stepped out of the tent to ask for the fight; Cao Cao poured him a cup of hot wine, and Lord Guan said, pour it and leave it, I'll be back. Out he went with his blade, leapt on his horse, and before the drums had stopped he was back with Hua Xiong's head, and the wine was still warm!"
+「十娘待我情深義重。只是……家父那裡，我實在不知怎麼開口。」	"Shiniang loves me dearly. Only... I truly do not know how to tell my father."
+「十字坡的黑店，差點把我做成饅頭餡！打過一場，倒成了一家人。」	"That black inn at Cross Slope! She nearly made bun filling of me. We fought it out, and came out of it family."
 「十常侍殺了何進，袁紹又殺盡宮中宦官，董卓趁亂進京，廢了少帝，立了陳留王。後來諸侯討伐，他就一把火燒了洛陽，挾天子遷都長安。」	'The Ten Eunuchs killed He Jin, Yuan Shao killed every eunuch in the palace, Dong Zhuo came into the capital in the chaos, deposed the young emperor and set up the Prince of Chenliu. When the lords rose against him he burned Luoyang and took the emperor to Chang'an.'
 「南俠展昭在耀武樓獻藝，皇上見他身手輕快似貓，就封他為『御貓』。陷空島五鼠一聽就不服氣：貓捉老鼠，那還得了？」	"When the Southern Hero Zhan Zhao showed his skills at the Yaowu Tower, the Emperor saw he moved as lightly as a cat and named him the 'Imperial Cat'. The Five Rats of Hollow Island wouldn't stand for it: a cat catching rats, whatever next?"
 「南俠展熊飛，好人物，好身手。」	"The Southern Hero Zhan Xiongfei: a fine man, fine skills."
 「南方進貢來的柑子，剝開來卻都是空殼，真是怪事。」	"Tangerines sent as tribute from the south, and when they're peeled they're all empty shells. Strange business."
 「南門外有個山賊攔路打劫，展某正要前去，不過你想歷練一番，就交給你吧。記住，量力而為。」	"There's a bandit robbing travellers outside the south gate. I was about to go myself, but if you want the experience, I'll leave him to you. Remember: know your limits."
+「史大郎是灑家的好兄弟，一身花繡九條龍，手頭又大方。」	"Young Shi is a fine brother, nine dragons on his skin and an open hand."
 「君侯水淹七軍，威震華夏，誰知後方荊州被呂蒙白衣渡江偷了去。君侯不肯降，帶著少數人從北門小路突圍去了。」	'His lordship drowned seven armies and shook the realm, and then Lü Meng crossed the river in white robes and stole Jingzhou behind him. He would not surrender and broke out by the north gate's back road with a handful of men.'
+「周學道把我的卷子看了三遍，才看出好來。沒有他，我現在還在挨餓。」	"Examiner Zhou read my paper three times before he saw the good in it. But for him I would be starving still."
 「周都督才高，偏偏遇上諸葛亮，三番兩次被他氣得吐血。臨死前仰天長嘆：『既生瑜，何生亮！』」	'Commander Zhou was brilliant, but he met Zhuge Liang, who enraged him till he coughed blood three times. Dying, he cried to heaven: "Since you made Yu, why make Liang too!"'
 「哈哈，人家見我的鬍鬚帶點紫色，就這麼叫我了。」	"Ha ha, people saw my beard has a touch of purple and called me that."
+「哈哈，那個人！撿了我的花，還說要一直留著。花早就乾了呀，哈哈！」	"Haha, him! He picked up my flower and says he will keep it for ever. It dried up long ago! Haha!"
 「哎喲！」地底下有人叫。一顆圓圓的腦袋從土裡冒出來，揉著頭：「踩輕點行不行？我在趕路，一千里呢！」	'Ow!' cries someone below. A round head comes up out of the soil, rubbing itself: 'Mind where you tread! I'm on a journey here. A thousand li!'
 「哞——」洞裡忽然有什麼笨重的東西應了一聲，又趕緊捂住了嘴。小妖警覺地看著你：「你、你怎麼知道的？」	'Moooo!' Something heavy inside the cave answers, and quickly claps its mouth shut. The little demon eyes you warily: 'H-how did you know?'
+「員外？哼，他上了梁山，這份家業總得有人管吧。」	"The Squire? Hmph. He has gone up Mount Liang. Someone had to look after the estate."
+「哥哥就是俺的天！哥哥要打皇帝老子，俺也第一個上！」	"Big brother is my whole sky! If he wanted to fight the Emperor himself, I would be the first in!"
+「哥哥有難，花榮的弓就是他的。生同走，死也同路。」	"When my brother is in trouble, my bow is his. We lived on one road and shall die on it."
 「哪吒鬧海，打死了龍王三太子，又剔骨還父，割肉還母。貧道用蓮花蓮藕替他做了個身子，才救回他一命。」	"Nezha stirred up the sea and killed the Dragon King's third son, then gave his bones back to his father and his flesh back to his mother. This poor Taoist made him a body of lotus flowers and roots, and so saved his life."
 「哪裡不舒服？伸手出來，我替你把把脈。」	"Where does it hurt? Give me your hand and I'll take your pulse."
 「唐朝魏博大將聶鋒有個女兒叫隱娘，十歲被一個尼姑偷走，學劍五年，回來已經會飛簷走壁，用一把羊角匕首取人首級。」	"In the Tang, the Weibo general Nie Feng had a daughter called Yinniang who was stolen by a nun at ten, studied the sword for five years, and came back able to run along eaves and walls and take a man's head with a goat-horn dagger."
@@ -1633,53 +1703,96 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「嘿嘿，那圈子是大王的命根子。不過聽說大王原來是哪位神仙的坐騎，偷了主人的寶貝跑下來的。」	'Heh, that ring is the king's life. Though they say the king was some immortal's mount who stole his master's treasure and ran away.'
 「噹——」賣藝的、挑擔的、推車的，一齊抬起頭來，手都伸到了懷裡。你趕緊說：「鬧著玩的。」他們又把手慢慢放了下來。	'Bong!' The jugglers, the porters, the carters all look up at once, each with a hand inside his coat. 'Only joking,' you say quickly. Slowly the hands come down.
 「在下{name}{titled}。」	"I am {name}{titled}."
+「在柴大官人莊上初見他，正害著瘧疾，在廊下烤火。那樣的好漢，誰捨得不結交？」	"I met him first on Master Chai's estate, sick with ague, warming himself in the passage. Who could meet such a man and not make him a friend?"
 「在此！」有人在你背後應道。你猛地回頭，什麼人也沒有，只有柱子上一道很深的戟痕。	'Here!' someone answers behind you. You spin round. No one is there, only the deep mark of a halberd in the pillar.
 「在水裡，就得像魚一樣，順著水勢走。我教你游水，練好了，這八百里水泊來去自如。」	"In the water you've got to be like a fish and go with the flow. I'll teach you to swim; learn it well and you can come and go as you please on all eight hundred li of the marsh."
 「城外草叢間偶爾找得到草藥；靈芝就要在大樹附近碰碰運氣。」	"You'll find herbs in the grass outside town now and then; lingzhi you'll have to try your luck for near big trees."
 「夏侯淵屯兵在山下，自以為穩如泰山。老夫要趁他不備，從山頂殺下去，一刀斬了他。你若肯先替我去打這頭陣，老夫在後接應。」	'Xiahou Yuan camps below the mountain thinking himself as safe as Mount Tai. I'll catch him off guard and come down from the summit to cut him down. If you'll lead the first charge for me, I'll follow behind.'
 「多謝客官！這些是柴錢，你收好。」	"Thank you, sir! Here's the money for the wood."
+「大人叫我扮郎中去查案，回來賞我一碗麵。可是跟著他，心裡痛快。」	"My lord had me play a doctor to look into a case, and rewarded me with a bowl of noodles. But it does one good to serve him."
+「大哥就是心太軟！不過沒有大哥，俺現在還在涿縣殺豬呢。」	"Big brother is too soft! But without him I would still be slaughtering pigs in Zhuo county."
+「大哥待我最好，我闖了禍，他每次都紅著眼睛來找我。」	"My eldest brother is the kindest to me. Each time I made trouble, he came looking for me with red eyes."
 「天地萬物，皆可修道。何必分什麼人與獸、根行深淺？」	"All things in heaven and earth may cultivate the Way. Why divide man from beast, or deep roots from shallow?"
 「天魁星，呼保義宋江。」你一唸，後面一百零七個名字，像有人在堂上一個接一個地應：有。有。有。最後一聲應得很輕，是個偷馬的。	'Star of the Leader, Song Jiang the Timely Rain.' At that, a hundred and seven more seem to answer in the hall one after another: Here. Here. Here. The last is very soft. He was a horse thief.
+「她一笑，滿園的花都像剛剛開。我只撿了她一枝梅花，就病了一個月。」	"When she laughs, the whole garden seems just to have bloomed. I picked up one sprig of plum she dropped, and was ill for a month."
+「她喝醉了，我用自己的衣袖接著她吐的。她醒了，問我為什麼對她這樣好。」	"She was drunk and ill, and I caught it in my own sleeve. When she woke, she asked why I was so good to her."
+「她拉著我就跑，我連工具都沒帶。她的手……有點涼。」	"She took me by the hand and ran. I had not even my tools with me. Her hand... was a little cold."
+「她本來是來害我的，卻先告訴了我怎麼活命。你說她是鬼，我說她是人。」	"She was sent to harm me, and instead she told me how to live. You call her a ghost. I call her a person."
 「她的凳子壞了，等著你去修。」	'Her bench is broken. She is waiting for you to mend it.'
 「她說你手藝還是這麼好。」	'She says you always did do good work.'
+「她那天在船上一笑，我就把自己賣了。值，太值了。」	"She smiled on the boat that day, and I sold myself for it. Worth it. More than worth it."
 「好兵器要好鐵。你帶鐵來，我打得出鐵劍鋼刀；想要七寶刀那樣的神兵，就要看緣分了。」	"Good weapons need good iron. Bring me iron and I can make iron swords and steel sabres; but a divine weapon like the Seven-Jewel Sabre, that's down to fate."
 「好啊好啊！來打我吧！」	"Great, great! Come on, hit me!"
 「好木頭！這瓶金創藥送你，受了傷就敷上（按「背包」→「金創藥」→「敷」）。在野外小心野獸。」	"Good wood! Have this wound salve. If you're hurt, put it on (tap Bag, Wound Salve, Apply). Beware of wild beasts out there."
 「好沙好沙！這裡是工錢。」	"Fine sand, fine sand! Here are your wages."
 「好漢子！這頭功算你的！這口刀跟了老夫三十年，送你了。」	'Well done! The first merit is yours! This blade has served me thirty years; it's yours now.'
 「好，好，」漢鍾離笑著把石頭塞給你。你低頭一看，還是石頭。再抬頭，他已經在看海了。「等你不想學的時候，再來。」	'Good, good.' Zhongli Quan laughs and puts the stone in your hand. You look down, and it is only a stone. You look up, and he is watching the sea again. 'Come back when you no longer want to.'
+「姐姐什麼都好，就是看人的眼光……哼，那個許宣，風一吹就倒。」	"My sister is perfect, but for her taste in men... Hmph, that Xu Xuan would fall over in a breeze."
+「姓岳的鄉巴佬，也敢跟本王搶狀元？」	"That bumpkin Yue dares to contend with a prince for the first place?"
+「姜尚有本事。可惜他保的是周，老夫保的是商。老夫不怕輸，只怕先王問我。」	"Jiang Shang is able. But he guards Zhou, and I guard Shang. I do not fear to lose. I fear what the late king will ask me."
+「姜尚？論道行他不如我，論運氣我不如他。師父偏心！」	"Jiang Shang? In the arts he is behind me; in luck I am behind him. Our master plays favourites!"
 「威——武——」水火棍齊齊點地，梁上的灰都震了下來。大堂上靜得聽得見燭花爆開的聲音。黑臉的包大人抬起頭，目光所到之處，沒有一個人敢動。	'Wei—wu—!' The staves strike the floor as one and dust falls from the beams. It is so still that you can hear the candle spit. Dark-faced Lord Bao raises his head, and wherever his eyes fall no one dares to move.
+「娘不肯說，我自己問出來的。她的手一直在抖。」	"Mother would not say. I got it out of her. Her hands never stopped shaking."
+「娘子……她待我是真好。可是他們說的那些話，我夜裡想起來就睡不著。」	"My wife... she is truly good to me. But the things they say. I think of them at night and cannot sleep."
+「娘的扇子一扇，八萬多里！小時候我不聽話，她就作勢要扇我。」	"One wave of Mother's fan and you fly eighty thousand li! When I was naughty she used to lift it at me."
+「子敬是老實人，借船借箭，都虧他替亮瞞著。」	"Zijing is an honest man. Boats, arrows, he kept the secret for me every time."
 「子牙在崑崙修道四十年，仙道難成，師尊命他下山去，享人間富貴，助周伐紂，封神歸位。」	"Ziya cultivated on Kunlun for forty years without reaching immortality, so our master sent him down the mountain to enjoy the riches of the world, help Zhou overthrow Zhou Xin, and invest the gods in their places."
+「子牙生來命薄，封神這件苦差，卻非他不可。」	"Ziya was born to a thin fate, yet the weary work of naming the gods could be done by no one else."
+「子遠光著腳來投孤，孤光著腳去迎他。官渡那一仗，全靠他一句話。」	"Ziyuan came to me barefoot, and barefoot I ran to meet him. The battle at Guandu turned on one word of his."
+「子龍一身都是膽！長坂坡上，他懷裡抱著阿斗，在百萬軍中殺了個來回。」	"Zilong is courage from head to foot! At Changban he rode through a host with my child in his arms."
+「孔明先生草船借箭那天，我就坐在船上，嚇得腿都軟了，他還在喝酒！」	"The day he borrowed the arrows I was on the boat with him, my knees like water, and he went on drinking!"
+「孔明！他借東風、借荊州，連我的氣也要借去！既生瑜，何生亮！」	"Kongming! He borrowed the east wind, he borrowed Jingzhou, he would borrow my very breath! If Heaven made me, why make him?"
 「孟德是我拜把兄弟的兒子。前些日子他逃難路過，我叫家人殺豬款待，自己去西村打酒……」老人說著，聲音低了下去。	'Mengde is the son of my sworn brother. He passed this way fleeing not long ago, and I had the family kill a pig for him and went to the west village for wine...' His voice trails off.
 「學劍先學膽。你有膽識，展某就收你。」	"To learn the sword, first learn courage. If you have nerve, I'll take you."
 「學武先要練膽。南門外有幾隻野狗常常嚇壞小孩，你去打死三隻回來告訴我。」	"Before martial arts comes nerve. A few wild dogs outside the south gate keep scaring the children. Kill three of them and come back to tell me."
 「宋公明受了招安，征遼、征方臘，兄弟死了大半。最後朝廷賜下毒酒，他怕李逵造反，也叫李逵一起喝了。吳軍師和花知寨來祭墳，就在這樹上一起吊死了。」	'Song Gongming accepted the amnesty and fought the Liao and Fang La, and half his brothers died. In the end the court sent him poisoned wine, and fearing Li Kui would rebel, he had Li Kui drink it too. Strategist Wu and Commander Hua came to mourn and hanged themselves together on this tree.'
+「宋江哥哥背上生瘡，是我冒著風雪過江請他來的。他還捨不得相好的，真急死人。」	"When Brother Song had the sore on his back, I crossed the river in a snowstorm to fetch him. And he could not bear to leave his sweetheart! I was beside myself."
+「宋江？本是一樣的人，他受了招安，倒來打我！」	"Song Jiang? He was no different from me. Then he took the pardon and came to fight me!"
+「官人借我的那把傘，我一直收著。他膽子小，可是那天雨大，他把傘給了我。」	"I have kept the umbrella he lent me. He is a timid man. But it rained hard that day, and he gave it to me."
+「定軍山上，老夫一刀定了輸贏。誰說老了不中用？」	"On Mount Dingjun one stroke of mine settled it. Who says the old are of no use?"
 「客官新來的吧？江湖險惡，先學點防身的本事。武館的王教頭人很好，不用拜師也肯教，你去武館找他吧！」	"New here, sir? The jianghu is dangerous; learn a little self-defence first. Instructor Wang at the martial hall is a good man and will teach you without making you his disciple. Go and find him at the martial hall!"
 「客官是存錢還是取錢？通寶錢莊童叟無欺。」	"Depositing or withdrawing, sir? Tongbao Bank cheats neither child nor elder."
 「客官，在江湖上行走，難免有失手的時候。要是被人打昏、打死，醒來就在城隍廟，身上的錢也會丟。你先去城隍廟認認路吧。」	"Out in the jianghu, sir, everyone slips up sometimes. If you're knocked out or killed, you wake up in the City God temple, and the money on you is lost. Go and learn the way to the temple first."
 「客官，廚房的柴用光了！你能不能幫我找五塊木頭回來？城外的樹就挖得到。」	"Sir, the kitchen's out of firewood! Could you find me five pieces of wood? You can dig trees outside town."
 「客官，裡邊請！住店還是吃飯呀？」	"Come in, come in, sir! Staying the night, or something to eat?"
 「客店那位南俠、城隍廟那位北俠，還有茶館角落那個赤鬚大漢，都是一等一的高手。」	"The Southern Hero at the inn, the Northern Hero at the City God temple, and that red-bearded giant in the corner of the teahouse are all masters of the first rank."
+「家兄什麼都好，就是交了個猴子朋友，害得我侄兒沒了下落。」	"My brother is well enough, only he made friends with a monkey, and it cost me my nephew."
+「家師在紫虛觀，一眼就看透人心。我塵緣未了，常常覺得愧對他。」	"My master at the Purple Void sees through a heart at a glance. My ties with the world are not yet cut, and I often feel unworthy of him."
 「家裡兄弟多，」他說，「我只算是跑腿的。」你問他排行第幾，他笑而不答，只說：「最小的那個，才厲害。」	'I have a lot of brothers,' he says. 'I only run the errands.' You ask where he comes among them. He smiles and does not say, only: 'It is the youngest you should see.'
+「寧兄弟一介書生，心正得像一把尺。他在，我這劍都少出幾回。」	"Brother Ning is only a scholar, but his heart is straight as a rule. With him about, my sword comes out less often."
 「將軍，妾身冤枉。」「將軍，你也覺得我可憐，是不是？」「你看著我呀。」聲音又輕又軟，像一根羽毛，在你心上來回地掃。你盯著地上的一塊磚，數上面的裂紋，數到第一百條的時候，白光一閃。	'General, I am wronged.' 'General, you pity me too, don't you?' 'Look at me.' The voice is light and soft, a feather drawn to and fro across your heart. You stare at a brick and count the cracks in it, and at the hundredth there is a flash of white.
 「小乙是我從小養大的，吹彈歌舞、相撲射箭，樣樣精通。我這條命，有一半是他救的。」	'Little Yi I raised from a child; he can play, sing, dance, wrestle and shoot. Half my life I owe to him.'
+「小乙的話，我該早聽的。滿府的人，只有他一個肯替我討飯送飯。」	"I ought to have listened to him sooner. Of my whole household he alone went begging to bring me food."
 「小店的饅頭和燒雞最出名！打 list 看看價錢吧。」	"Our steamed buns and roast chicken are famous! Type list to see the prices."
+「小時候一塊兒長大的兄弟！他劫了皇杠，還報自己的名字，天下有這樣的響馬嗎？」	"We grew up together! He robbed the imperial silver and shouted out his own name. Was there ever such a highwayman?"
 「就在張飛莊後的桃園裡，三人焚香再拜，說不求同年同月同日生，但願同年同月同日死。」	'In the peach garden behind Zhang Fei's farm the three burned incense and swore: not born on the same day, but may we die on the same day.'
 「就是這樣，」老兵說，「不知道是誰先轉的。我只看見旁邊那個人轉了，我就也轉了。轉過來以後，才發現，手，不抖了。」	'Just so,' says the veteran. 'I don't know who was the first. I saw the man beside me turn his, and I turned mine. And when I'd done it, I found my hands had stopped shaking.'
 「展兄是我丁家的好朋友，日後還會是一家人。」丁兆蘭笑而不語。	"Brother Zhan is a good friend of the Ding family, and one day he'll be family." Ding Zhaolan smiles and says no more.
 「展南俠是正人君子，御貓這個名不是他自己要的。可惜五弟不肯聽。」	"Southern Hero Zhan is an upright gentleman; the name Imperial Cat wasn't of his asking. Pity Fifth Brother won't listen."
 「展昭字熊飛，常州人氏，一把巨闕劍，行俠仗義，後來做了開封府的護衛。」	"Zhan Zhao, courtesy name Xiongfei, of Changzhou, with his Juque sword, a gallant who stood up for the right, later became a guard of the Kaifeng prefecture."
+「展護衛數次救本府性命。有他在，本府夜裡批卷，心裡踏實。」	"Guardsman Zhan has saved my life more than once. With him near, I read cases at night with an easy mind."
+「岳大哥說什麼都對！就是老不許俺喝酒。」	"Whatever Brother Yue says is right! Only he never lets me drink."
+「岳父……我中舉那天，是他一巴掌把我打醒的。手勁，真大。」	"My father-in-law... The day I passed, it was his slap that brought me to my senses. A strong hand, that."
 「島上的五位爺都是好人，不過別亂走亂闖，到處都是機關。」	"The five masters on the island are good men, but don't go wandering about; there are mechanisms everywhere."
 「崑崙奴在哪裡？」	'Where is the Kunlun slave?'
 「崔生有個老奴叫磨勒，人稱崑崙奴。他打死了一品官府上的猛犬，背著崔生和紅綃姑娘飛越十幾重高牆。」	"Master Cui had an old servant called Mole, known as the Kunlun Slave. He killed the fierce dog of a great minister's house and carried Master Cui and the girl in red silk over a dozen high walls."
 「崔郎和紅綃姑娘情投意合，我老奴揹他們越過了十幾重牆，總算成全了一對。當初紅綃姑娘打了個啞謎，崔郎回家想得飯都吃不下，還是老奴看出來的。」	"Master Cui and Miss Red Silk loved each other, and this old servant carried them over a dozen walls and saw the pair united at last. Back then Miss Red Silk set a riddle in signs, and Master Cui went home and couldn't eat for thinking of it; it was this old servant who saw what it meant."
+「師兄罵起人來，一個時辰不重樣。我只管在旁邊點頭。」	"When my senior brother scolds, he can go on for hours and never repeat himself. I just stand there and nod."
+「師尊說我仙道難成，只好享人間之福。七十二歲下山，老朽那天走得很慢。」	"My master said I was not made for the immortal way and must take my share of the world's. I was seventy-two when I went down the mountain, and I walked very slowly."
 「師尊說我仙道難成，命我下山助周伐紂，代天封神。我在這渭水邊等了好些年，等的是一個人。」	"Our master said I would not reach immortality and sent me down the mountain to help Zhou overthrow Zhou Xin and invest the gods on Heaven's behalf. I've waited here by the Wei for many years, and what I wait for is a man."
+「師父教我，本事要大，嘴巴要小。我做到一半，另一半在酒裡。」	"My master taught me: great skill, small mouth. I have managed half of it. The other half is in the wine."
+「師父煮一鍋黃粱，我就睡過了一輩子。醒來飯還沒熟，我便跟他走了。」	"My master set a pot of millet to cook, and I slept through a whole lifetime. When I woke it was not yet done, and I went with him."
+「師父用荷葉荷花給了我這個身子。這世上，他是第一個問我疼不疼的人。」	"My master made me this body of lotus leaf and flower. He was the first in the world to ask me whether it hurt."
 「年輕人，喝杯茶歇歇腳吧。」	"Young one, have a cup of tea and rest your feet."
 「年輕人，想學功夫就要肯捱！」	"Young one, if you want to learn kung fu you've got to be willing to suffer!"
+「幼常談兵法，頭頭是道。先帝早說過他言過其實，是亮沒有聽進去。」	"He could talk of war like a book. The late lord warned me that his words outran his deeds, and I did not listen."
 「府後的荷塘，是夫人種的。」	"The lotus pond behind the residence was planted by my wife."
 「弄明白了嗎？」「好像明白過一下。」少年笑了：「一下就好。聽說有人弄明白了，走回來的時候，反而什麼都說不出來，只會幫人家掃地。」	'And did you understand?' 'For a moment, I think.' The youth smiles. 'A moment is good. They say there was one who understood it all, and when he came back he couldn't say a word about it. He just helped people sweep.'
 「弄明白什麼？」有個聲音問，也許是你自己的。你想了一夜。天快亮的時候，你發現山、雪、掃帚、你，好像說來說去，是同一樣東西。太陽出來，你又不太確定了。	'Understand what?' asks a voice, perhaps your own. You think about it all night. Towards dawn it seems to you that the mountain, the snow, the broom and yourself are all, when it comes down to it, one thing. Then the sun comes up, and you are not so sure.
+「征他那一趟，去時一百單八人，回來十停去了七停。你別再問了。」	"When we marched on him we were a hundred and eight. Seven in ten did not come back. Ask me no more."
+「後世有子孫，也使青龍刀？好。刀不要緊，要緊的是那個「義」字。」	"A descendant who also carries the Green Dragon blade? Good. But the blade matters little. What matters is honour."
 「後來曹將蔡陽追來，三爺說，你三通鼓內斬了他，我就信你。結果一通鼓還沒打完，蔡陽的頭就落地了。」	'Then Cao's general Cai Yang came after him, and Third Master said: kill him within three rolls of the drum and I'll believe you. The first roll wasn't done before Cai Yang's head hit the ground.'
+「徐教頭那副甲，我在樑上蹲了一夜才到手。學老鼠叫，學得我嗓子都啞了。」	"I crouched on the beam a whole night for that armour. I squeaked like a mouse until I was hoarse."
 「快活林如今是俺的！誰不服，來試試俺的拳頭。」	'Happy Grove is mine now! Anyone who disagrees can try my fists.'
 「快活林是我的酒店，被張團練請來的蔣門神強佔了去，還把我打成這樣。那蔣門神身長九尺，人稱門神。只有武二郎這樣的好漢，才打得過他。」	'Happy Grove was my tavern until Jiang the Door God, brought in by Commander Zhang, seized it and beat me like this. He's nine feet tall; only a hero like Wu Song could beat him.'
 「悅來客店裡，住著一個老拳師，七十九歲，只差一口氣，就能結成那顆丹。」數藥的人終於把藥放在桌上，「我去不了。我看見他，就像看見從前的自己。」	'There is an old boxing master at the Yuelai Inn. He is seventy-nine, and one breath short of forming the inner pill.' At last the man sets the pill on the table. 'I cannot go. When I look at him I see the man I used to be.'
@@ -1692,27 +1805,54 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「想跟我學？陷空島可不是那麼容易上來的，你也要有些江湖歷練才行。」	"Want to learn from me? Hollow Island isn't so easy to get onto; you'll need some seasoning in the jianghu too."
 「想！」洞裡答得飛快。停了停，又說：「可是菩薩叫我吃素，吃了三年了。」又停了停：「……素的，有多少？」	'Yes!' comes the answer at once. A pause. 'But the Bodhisattva said no meat. Three years I've kept to it.' Another pause. '...How much is there, without meat?'
 「我丁家劍法講究身法靈動，沒有一副好身手是學不來的。」	"The Ding family sword art depends on nimble footwork; without good agility you can't learn it."
+「我丈人！我替他種了三年地，他就嫌我吃得多。」	"My father-in-law! Three years I worked his fields, and all he minded was how much I ate."
+「我三個妹子，就數雲霄最懂事。我來借金蛟剪，她勸了我半天。」	"Of my three sisters Yunxiao is the wisest. When I came to borrow the scissors she argued with me half the day."
+「我三千連環馬，就毀在他一根鉤鐮槍上。唉。」	"Three thousand chained horses, undone by one man's hooked spear. Ah."
 「我不想死。」	'I don't want to die.'
+「我不想殺他。生死文書是他自己要立的。」	"I did not want to kill him. It was he who asked for the bond of life and death."
+「我不曾害過一個人。他說人妖殊途，可曾問過我走的是哪一條路？」	"I never harmed a soul. He says man and spirit walk different roads. Did he ever ask which road I was on?"
 「我也喜歡！」他說。你忽然想起，有個老人聽見這句話，笑得咳了起來。你也笑得咳了起來。	'So do I!' he says. You suddenly remember an old man who laughed at those words until he coughed. You laugh until you cough.
 「我也還在想。」	'I'm still thinking about it.'
 「我們五兄弟結義：我排第一，叫鑽天鼠；二弟韓彰會挖地道，三弟徐慶力大無窮，四弟蔣平水性最好，五弟白玉堂就是錦毛鼠。」	"We five are sworn brothers: I'm the eldest, the Sky-Boring Rat; second brother Han Zhang can dig tunnels, third brother Xu Qing has boundless strength, fourth brother Jiang Ping is best in the water, and fifth brother Bai Yutang is the Brocade Rat."
 「我們兄弟倆住在松江茉花村，承蒙江湖朋友抬舉，稱我們為雙俠。」	"We two brothers live at Jasmine Village in Songjiang, and friends in the jianghu are kind enough to call us the Twin Heroes."
+「我兄弟是打虎的都頭！我個子小，可是說起他，我站得比誰都直。」	"My brother is the captain who killed the tiger! I am a small man, but when I speak of him I stand straighter than anyone."
 「我兄弟武松，景陽岡上空手打死了大蟲，縣太爺賞他做了都頭！他臨出差前說，叫我每日遲出早歸，關好門戶。我都照辦了。」	'My brother Wu Song killed the tiger on Jingyang Ridge with his bare hands, and the magistrate made him a constable! Before he went off on duty he told me to go out late and come home early and bolt the door. I do just as he said.'
+「我兒子練成了三昧真火，連那猴子都燒得跳河。像我！」	"My son has mastered the True Fire. He burned even that monkey until he jumped in the river. He takes after me!"
 「我兩個女兒，鳳仙穩重，秋葵性急，彈弓都打得百發百中，比好些男人還強。」	"My two daughters: Fengxian is steady, Qiukui hot-tempered, and both hit with the slingshot every time, better than plenty of men."
 「我十歲那年，師父把我帶進深山，教我白日刺人，人不能見。其他的……我不想說。」	"When I was ten, my master took me deep into the mountains and taught me to kill in broad daylight unseen. The rest... I'd rather not say."
 「我原是商兵，被抓來打仗的奴隸。陣前一看，周兵那邊都是人，我們這邊都是被逼的，大家一聲喊，就調轉了槍頭。」	'I was a Shang soldier, a slave made to fight. At the front we saw the Zhou side were men like us and our side all forced; we gave a shout and turned our spears round.'
+「我去問一句話，就回不了龍宮。他七歲，我也沒比他大多少。」	"I went to ask one question and never went home. He was seven. I was not much older."
+「我去還火靈聖母的金霞冠，一天進了碧遊宮三次，回回都像走刀口。」	"I went to return a crown, and entered his palace three times in one day. Every time was like walking on a blade."
 「我叔叔是宮裡的總管馬朝賢！哼哼，識相的就少管閒事。」	"My uncle is Ma Chaoxian, chief steward of the palace! Hmph, if you know what's good for you, mind your own business."
+「我只是試了試那張弓，誰知一箭飛那麼遠。她的徒弟，我不認得。」	"I only tried that bow. How could I know the arrow would fly so far? I never knew her pupil."
 「我吃了十八碗，也不見醉。」	"I've had eighteen bowls and I'm not drunk."
+「我吹簫，她吹笙，鳳凰就落在臺上。人生有一個聽得懂的人，便夠了。」	"I play the flute, she plays the pipes, and the phoenix comes down on the terrace. One listener who understands is enough for a life."
+「我哥哥一輩子老老實實，挑著炊餅把我養大。誰欺負他，就是要我的命。」	"My brother is honest to the bone. He brought me up on what he earned selling buns. Whoever wrongs him wants my life."
+「我哥在船上問人要吃「板刀麵」還是「餛飩」，嚇跑了多少客人！」	"My brother used to ask his passengers whether they wanted 'knife noodles' or 'dumplings'. The customers he scared away!"
+「我哥說往東，我就往東。打獵、坐牢、上山，我們都沒分開過。」	"If my brother says east, I go east. Hunting, prison, the mountain: we have never been apart."
 「我在下面等你。」	'I'll go first, and wait for you.'
+「我大哥是登州提轄，本事比我大，膽子嘛……得我娘子去推他一把。」	"My elder brother is an officer at Dengzhou. He is better than I am. As for nerve... my wife had to give him a push."
+「我娘子發起火來，三二十個男人近不了身。我？我當然站在她後面。」	"When my wife loses her temper, thirty men cannot come near her. Me? I stand behind her, of course."
 「我家三個大王，大大王青獅，二大王白象，三大王大鵬金翅雕，一翅九萬里。三大王最厲害，城裡的人都給他吃光了。」	'Our three kings: the blue lion, the white elephant, and the great golden-winged roc, ninety thousand li a wingbeat. The third is the worst; he ate everyone in the city.'
+「我家娘子！一對日月雙刀，全山寨誰打得過？嘿嘿，我也打不過。」	"My wife! With her two sabres, who on the mountain can beat her? Heh. I cannot either."
 「我家裡還有老母，不能丟下她去修行。」	"I've an old mother at home; I can't leave her to go off cultivating."
+「我家那口子拳腳還行，就是怕我。怕我好，怕我才不闖禍。」	"My man is fair with his fists, only he is afraid of me. Good. Afraid of me, he keeps out of trouble."
 「我師父什麼都會，就是不准我多喝酒！」	"My master can do anything, only he won't let me drink much!"
 「我年輕時做過木匠！基本工藝和木工我都可以教你，按「學木工」就是。木板、木地板、木門，做多了自然熟手。」	"I was a carpenter when I was young! I can teach you basic crafts and carpentry: tap Learn Carpentry. Planks, wooden floors, wooden doors; make enough of them and you'll get the knack."
+「我弟弟和弟媳要劫牢，把我也拉下水。罵歸罵，一家人能不去嗎？」	"My brother and his wife wanted to storm the jail, and dragged me in too. I swore at them. But family is family."
+「我弟弟從小水性就比我好。以前我們在江上做買賣，他扮客人，我扮強盜。」	"My little brother always swam better than I did. We used to work the river together: he played the passenger and I played the robber."
+「我弟弟脾氣比我還躁，兩隻腿上刺著兩個飛天夜叉，誰見誰怕。」	"My little brother's temper is worse than mine. Two flying yakshas are tattooed on his legs, and everyone who sees them is afraid."
+「我徒兒在洞口採花，一箭穿喉。我去討個公道，反倒成了我的不是。」	"My pupil was picking flowers at the mouth of the cave, and an arrow went through her throat. I went to ask for justice, and it was I who was in the wrong."
 「我想弄明白。」	'I want to understand.'
 「我想看看，上面有沒有人。」	'I want to see if there is anyone up there.'
 「我想起來了，」孩子說，「有雞。」他笑得露出缺了一顆的門牙，把紅繩又繞了一圈，「你先回去。我走得慢，我長得更慢。你要等我喔。」	'I remember,' says the child. 'There were chickens.' He grins, with a gap where a front tooth should be, and winds the red thread round once more. 'You go on ahead. I'm slow, and I grow even slower. You have to wait for me.'
 「我收東西給的價比別家高（六成），你當了的東西我會擺出來賣，人人都能買。」	"I pay more than anyone else (sixty per cent), and what you pawn I put out for sale, and anyone can buy it."
+「我教了他六十四路斧法，他睡一覺只記得三路半。可就這三路半，誰也擋不住！」	"I taught him sixty-four strokes of the axe, and after a night's sleep he had three and a half. But those three and a half, no one can stop!"
+「我替關將軍刮骨去毒，刀在骨上悉悉作響，他一手下棋，連眉頭也沒皺。行醫一輩子，只見過這一個。」	"I scraped the poison from General Guan's arm. The knife rasped on the bone, and he went on with his chess and never frowned. In a lifetime of healing I have met only one such."
+「我棄了官跟他走，只當他是英雄。呂家那一夜以後，我就知道看錯了人。」	"I threw up my office to go with him, taking him for a hero. After that night at the Lü house I knew I had misjudged him."
 「我求到了，」他說，「四十年的皺紋，一夜就沒了。我照著鏡子，高興了整整一夜。天亮才想起來，她沒有吃。」他揹起箱子，朝城門走去。走得很慢，像一個八十歲的人。	'I got it,' he says. 'Forty years of wrinkles, gone in a night. I looked in the mirror and was happy all night long. It was only at daybreak that I remembered she had not had any.' He shoulders his box and walks towards the gate, slowly, like a man of eighty.
+「我的兒……人家說他如今有了正果，我倒寧願他還在火雲洞裡胡鬧。」	"My boy... They tell me he has come to a blessed end. I would rather he were still running wild in his cave."
+「我的孩子，眉間那麼寬，跟他爹一個樣。我寧可他一輩子不知道。」	"My child, with that wide brow, just like his father. I would rather he had never known."
 「我的鐵用完了。你到山上挖三塊鐵礦拿來，我送你一把鐵劍。」	"I'm out of iron. Dig three lumps of iron ore in the hills and bring them here, and I'll give you an iron sword."
 「我看你一身俠骨，將來必有作為。南門外的山賊又出來害人了，你敢不敢去教訓他？」	"I can see you have gallant bones; you'll make something of yourself. The bandit outside the south gate is out preying on folk again. Do you dare go and teach him a lesson?"
 「我等聚義在此，只為替天行道，除暴安良，不害良民。」	"We gather here only to carry out Heaven's justice, put down the cruel and protect the good, and we harm no honest folk."
@@ -1721,10 +1861,17 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「我要些沙來做玻璃，河邊沙灘就有，幫我找十份回來吧。」	"I need some sand for glass. There's plenty on the river beach. Find me ten loads."
 「我說了這麼多年雙俠，卻從沒去過茉花村！你去一趟丁家莊大廳，回來說給我聽是什麼樣子。」	"All these years I've told tales of the Twin Heroes and never once been to Mohua Village! Go to the main hall of the Ding manor and come back to tell me what it's like."
 「我起初以為自己天下無敵，被王師父一棒就打翻了。他教了我半年，十八般武藝，樣樣精熟。後來他投延安府去了，不知如今怎樣。」	'I thought I was the best in the world until Master Wang laid me out with one blow. He taught me half a year, all eighteen weapons. Then he went to Yan'an; I wonder how he is.'
+「我這徒弟膽大心細，小小年紀就敢上開封府出首。就是別讓他看見酒罈子。」	"My pupil is bold and careful. As a mere boy he dared go and testify at Kaifeng. Only keep him away from wine jars."
 「我這裡教基本功夫，不用拜師，有潛能就學得，按「學基本拳腳」就是。真正的上乘武功，就要找高人拜師了。」	"I teach the basics here; no need to become my disciple, so long as you have potential you can learn: tap Learn Basic Fist. For the truly high arts, you'll have to find a master and become their disciple."
 「我這黑虎跟了我上千年。最近牠的鞍子破了，想找張好虎皮重做一副。」	"This black tiger has been with me over a thousand years. His saddle's worn through lately, and I want a good tiger skin to make a new one."
+「我那兄弟守著一口井收禮，倒比我會過日子。」	"My brother sits by a well and takes presents for the water. He knows better than I do how to live."
 「我那哥哥在陽穀縣賣炊餅，許久沒見了，這回正要去尋他。」	"My elder brother sells steamed cakes in Yanggu County. I haven't seen him in a long time, and I'm on my way to find him."
 「我那師弟申公豹，一心想拉我入截教。我不聽，他便處處與我作對。」	"My junior brother Shen Gongbao has always wanted to draw me into the Jie teaching. I wouldn't listen, so he works against me at every turn."
+「我那師弟，嘴甜心熱，可惜熱錯了地方。他一句「道友請留步」，留住了多少人的命！」	"My junior has a sweet tongue and a warm heart, warm in the wrong place. 'Friend, wait a moment,' he says, and how many lives have waited there for ever!"
+「我那徒兒惹的禍，夠別人惹三輩子。可他還爹娘的，也比誰都乾淨。」	"My pupil has made trouble enough for three lifetimes. But no one ever paid back his parents so clean."
+「我那義子，什麼都好，就是貪杯。你若見他喝酒，替我瞪他一眼。」	"My godson is good in all things but one: he drinks. If you see him at it, glare at him for me."
+「我那表弟！說是替我追賊，一路把我哄上了梁山。」	"That cousin of mine! He said he would help me chase the thief, and coaxed me all the way up Mount Liang."
+「我那賢婿老爺，是天上的文曲星！我打了他一下，手到現在還彎不過來。」	"My worthy son-in-law is a star of letters come down from Heaven! I slapped him once, and my hand will not bend to this day."
 「我？一個窮道士，賒了店家三天的酒錢。」	"Me? A poor Taoist who owes the inn three days' drinking."
 「手燙不燙？」他問。你搖頭。他笑了：「燙的。」那點火又亮了一盞茶的工夫。他就那麼蹲著，陪你看著它。	'Does it burn?' he asks. You shake your head. He smiles. 'It does.' The little fire lives as long as it takes to drink a cup of tea, and all that while he crouches there and watches it with you.
 「手藝和武功一樣，先打好根基。基本工藝人人都能學，鍛造、石工我也肯教，按「學鍛造」、「學石工」就是。學了還要多做，做得越多越熟手。」	"Crafts are like martial arts: lay the foundation first. Anyone can learn basic crafts, and I'll teach forging and masonry too: tap Learn Forging or Learn Masonry. Then you've got to keep making things; the more you make, the better you get."
@@ -1735,11 +1882,17 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「撿來的。」婦人低頭看著他，「就在廣場上，天剛亮，雞圍了一圈，誰也不叫。」	'I found him.' The woman looks down at him. 'Right here on the square, at daybreak, with the chickens all round him, and not one of them making a sound.'
 「放下。」他頭也不抬。杯子薄得透光，杯底有一道細細的裂痕，用金線補過了。你放下來。他等了一會兒，又把它往你這邊推了推：「……要喝就喝。」	'Put it down.' He does not look up. It is thin enough to see through, with a fine crack in the bottom mended in gold. You put it down. After a while he pushes it an inch toward you: '...Drink, if you're going to.'
 「教他打拳。」	'I'll teach him to box.'
+「明月比我小一百多歲，膽子也小。果子少了，他先哭。」	"Bright Moon is over a hundred years younger than I am, and more timid too. When the fruit was missing he cried first."
 「明鏡高懸」。你在匾裡看見自己的臉，有點模糊。包大人的聲音從案後傳來：「看久了，會不敢看。本府，每天看一次。」	It says: a bright mirror hung on high. You can see your own face in it, a little blurred. From behind the desk Lord Bao says: 'Look long and you grow afraid to. I look once a day.'
+「是他先拿槍刺我的！……我那時才七歲，抽他的筋，只想給爹做條腰帶。」	"He thrust at me first! ...I was only seven. I drew out his sinew to make my father a belt."
 「是老夫勸玉帝招安那猴子的。給他個弼馬溫做，哪知他嫌官小，打出南天門去了。唉，又是老夫去勸的第二回。」	'I was the one who advised the emperor to win that monkey over. We made him Protector of the Horses, and he thought the post too small and fought his way out of the gate. So I had to go and talk him round a second time.'
 「是要進貢給魏王的。客官要的話，賣你幾個也不妨。」	"They're tribute for the King of Wei. If you want some, sir, I don't mind selling you a few."
+「晁天王是我心腹兄弟。那天我飛馬去東溪村報信，心跳得比馬蹄還快。」	"Chao Gai is a brother of my heart. The day I rode to Dongxi village with the warning, my heart beat faster than the hooves."
 「晚上走得多，什麼都見過。前幾晚我見到一條黑影在屋頂飛過，快得像一陣風……」	"Walk enough at night and you see everything. A few nights ago I saw a shadow fly across the rooftops, quick as a gust of wind..."
 「智賢弟呀？那是天下第一聰明人，什麼事到他手上都有辦法。」	"Brother Zhi? The cleverest man under heaven; anything in his hands, he finds a way."
+「智賢弟的心眼，比我鬍子還多。跟他一道辦事，我只管出力氣就好。」	"Brother Zhi has more schemes than I have hairs in my beard. When we work together I need only bring my strength."
+「曹公什麼都有，就是放不下。貧道請他跟我上山，他倒要砍我的頭。」	"Lord Cao has everything, and cannot let go of any of it. I asked him to come up the mountain with me, and he wanted my head."
+「曹公待某甚厚，某在他那裡立了功才走。恩已報了，道卻不同。」	"Lord Cao was generous to me, and I left only after I had repaid him in the field. The debt is settled; our roads are not the same."
 「替我送一百兩銀子到河間，」劉東山說，「其實也不是真的要送。我就是想知道，要是換了一個人，會怎麼樣。」	'Take a hundred taels to Hejian for me,' says Liu Dongshan. 'To tell the truth, it is not that they need taking. I only want to know how it would go, if it were someone else.'
 「最近鎮上多了很多江湖人物，連北俠都在城隍廟借宿，你說奇不奇？過路的客人還說，有座景陽岡上出了吊睛白額大蟲，好些人折在那裡；又聽說應天府要開科取士，讀書人都往那邊趕。茶館的說書先生知道的更多，他什麼書都說得出來。」	"Lots of jianghu types in town lately; even the Northern Hero is lodging at the City God temple, would you believe it? Travellers say there's a white-browed tiger with slanting eyes up on some Jingyang Ridge, and plenty have met their end there; and I hear Yingtian is holding the examinations, and scholars are all heading that way. The storyteller at the teahouse knows more; he can tell any tale there is."
 「有一座山，下山要把學會的都還回去。頭一段叫忘道，最後一千級叫歸凡。」孩子把一顆石頭往下丟，聽它滾了很久，「聽說很多人停在最後那一段。不是走不動，是不知道走下去，要回哪裡。」	'There is a mountain where, going down, you give back everything you learned. The first stretch is called Forgetting. The last thousand steps are called Homeward.' The child drops a stone and listens to it roll for a long time. 'They say a lot of people stop on that last stretch. It isn't that they can't walk. They don't know where they are going back to.'
@@ -1750,21 +1903,30 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「朕曾魂遊地府，見過那些冤魂。回來之後便發願修建水陸大會，超度亡靈。」	'My soul once toured the underworld and saw the wronged dead. When I came back I vowed to hold the Great Mass for them.'
 「朕的御弟玄奘，往西天大雷音寺求取真經去了。路途十萬八千里，妖魔遍地。卿若有心，不妨也往西走一遭，看看他到了沒有。」	'My sworn brother Xuanzang has gone to the Thunderclap Monastery in the West for the true scriptures. A hundred and eight thousand li, and demons everywhere. If you have the heart, go west yourself and see whether he has arrived.'
 「本王是柴世宗的嫡派子孫，這武狀元不給本王，給誰？」	"This prince is a direct descendant of Emperor Shizong of the Chai; if the military top place doesn't go to this prince, who should it go to?"
+「朱仝哥哥！他放了我，自己臉上刺了金印。我欠他一輩子。」	"Brother Zhu Tong! He let me go and had the convict's brand put on his own face. I owe him for life."
+「朱兄文章不通，為人卻通得很。這樣的朋友，陰間也難找。」	"Brother Zhu's essays are blocked, but his heart is open. Such a friend is hard to find even in the world below."
 「李郎是我結拜兄弟，他日後必定位極人臣。」	"Master Li is my sworn brother; one day he'll rise as high as a subject can."
 「東南海外有個扶餘國，我打算到那裡闖一番事業。」	"Beyond the sea to the south-east there's the kingdom of Fuyu. I mean to go there and make something of myself."
 「松江府茉花村丁家兩兄弟，丁兆蘭、丁兆蕙，人稱雙俠，與陷空島五鼠是隔水相望的鄰居。」	"The two Ding brothers of Jasmine Village in Songjiang, Ding Zhaolan and Ding Zhaohui, are called the Twin Heroes; they're neighbours of the Five Rats of Hollow Island across the water."
+「林教頭是灑家在東京交的兄弟。他太能忍！灑家在野豬林裡，差點沒把那兩個公人打成肉餅！」	"Instructor Lin is a brother I made in the capital. He bears too much! In Wild Boar Forest I very nearly beat those two guards flat!"
 「林教頭被押到野豬林，那兩個公人要害他，是灑家一禪杖救了他。」	"When Instructor Lin was taken to Wild Boar Forest, those two guards meant to murder him, and it was this monk's staff that saved him."
 「某與兄長、三弟桃園結義，雖不同生，但願同死。」	"My elder brother, my younger brother and I swore brotherhood in the Peach Garden: though not born on the same day, we would die on the same day."
+「楊制使是條好漢，那天對不住他了。天氣熱，酒又香，怪不得他。」	"Yang Zhi is a good man, and we did him wrong that day. It was hot and the wine smelled sweet. He was not to blame."
+「楊雄哥哥待我如親兄弟。有些事他看不見，我得替他看見。」	"Brother Yang treats me as his own blood. There are things he does not see, and I must see them for him."
 「槍是百兵之王，一寸長一寸強。學槍先學紮馬，再學攔拿紮。」	"The spear is king of a hundred weapons; an inch longer, an inch stronger. To learn the spear, first learn your stance, then block, seize and thrust."
 「此乃天罡數七十二般變化、觔斗雲一縱十萬八千里，須是修道之人，又得了我的真傳，方能學得。」	"These are the Seventy-Two Transformations of the Heavenly Stars and the Cloud Somersault that carries a hundred and eight thousand li in one leap; only one who cultivates the Way and has received my true teaching may learn them."
 「此乃崑崙山玉虛宮，元始天尊在此講道。闡教門下，順天應人，講的是根行深厚。」	"This is the Jade Void Palace on Mount Kunlun, where the Primordial Heavenly Lord teaches the Way. The Chan teaching follows Heaven and accords with men, and prizes deep roots and conduct."
 「此四劍布成誅仙陣，非四聖不能破。」	"These four swords form the Immortal-Slaying Array, which none but four sages can break."
 「此山是我開，此樹是我栽！留下買路錢！」	"I opened this mountain, I planted these trees! Pay your toll if you want to pass!"
+「武二叔的酒量，蒙汗藥都放不倒！老娘開店這些年，就栽在他手裡。」	"Not even my sleeping drug could put him down! All my years of keeping an inn, and he was the one I lost to."
+「武二哥一雙拳頭，替我把快活林打了回來。施恩一輩子叫他哥哥。」	"With his two fists he won back the Happy Forest for me. I shall call him brother all my life."
 「武二郎？那年他發配孟州，在我這店裡裝醉，反把我按在地上。後來倒成了一家人。」	'Wu Song? When he was sent to Mengzhou he played drunk in my inn and pinned me to the floor instead. We became family after that.'
+「武王仁厚，渡河那天還怕傷了百姓。老臣八十歲了，還願意替他趕車。」	"King Wu is kind. On the day of the crossing he still feared to harm the people. I am past eighty, and would still drive his carriage."
 「殿下鎮著三十六天罡、七十二地煞，一百單八個魔君。石碣背後寫著『遇洪而開』，他偏偏姓洪。天數，天數啊。」	'Under that hall were held the thirty-six heavenly and seventy-two earthly stars, a hundred and eight demon lords. The tablet said "to be opened when Hong comes", and his name was Hong. Fate, fate.'
 「江湖朋友叫我鐵面金剛，因為我這張臉天生鐵青。金剛掌是我自己在山裡和野獸搏出來的。」	"Jianghu friends call me the Iron-Faced Vajra, because this face of mine was born iron-grey. The Vajra Palm I worked out for myself wrestling beasts in these hills."
 「江湖朋友抬舉，叫我一聲南俠。」	"Friends in the jianghu are kind enough to call me the Southern Hero."
 「沒有。他看起來才四十。」	'No. He looks forty.'
+「沒有宋押司那一趟，我們七個早就人頭落地。這份恩，山寨上下都記得。」	"Without that ride of Clerk Song's, seven heads would have rolled. No one on the mountain forgets it."
 「法寶要用真元祭煉，越用越靈。我這裡的寶貝，你將來有本事再來討。」	"A magic treasure must be refined with True Qi, and grows more potent the more it's used. The treasures I have here, come and ask for when you've the skill."
 「泰安州那個擎天柱任原，號稱相撲天下無對，還是叫我一個鵓鴿旋撲下了擂台。相撲靠的不是蠻力，是靈巧。我可以教你。」	"That Sky-Propping Pillar Ren Yuan at Tai'an called himself the unbeatable wrestler of the land, and still I threw him off the stage with a pigeon spin. Wrestling isn't brute strength; it's nimbleness. I can teach you."
 「洞裡的金角、銀角大王，原是老君爐前看火的童子。那銀角最是刁鑽，手裡一個紫金紅葫蘆，叫你名字你一答應，就被裝進去化了。好漢若能除了那銀角，小神這差事也就不用當了。」	'The Gold and Silver Horn Kings were boys who tended Laozi's furnace. Silver Horn is the worst: he has a purple-gold gourd, and if he calls your name and you answer, in you go to melt. Rid us of Silver Horn and we gods can stop serving.'
@@ -1772,23 +1934,32 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「潛能要靠打鬥歷練累積；經驗不夠，武功練到某個地步就再也上不去。」	"Potential comes from fighting and hard knocks; without enough experience, your arts will go only so far and no further."
 「潞州節度使薛嵩有個婢女叫紅線，一夜之間往返七百里，在魏博節度使田承嗣床頭偷走一個金盒，嚇得田承嗣不敢再打潞州的主意。」	"Xue Song, military governor of Luzhou, had a maid called Red Thread who went seven hundred li and back in one night and stole a golden box from beside the bed of Tian Chengsi, governor of Weibo, frightening him out of ever moving against Luzhou again."
 「為了等你長成。」	'To be here when you had grown up.'
+「燕兄看著粗，其實最細心。那只皮袋他送了我，說能鎮邪。」	"Brother Yan looks rough and is the most careful of men. He gave me that leather bag and said it keeps evil off."
+「父王一年到頭在外頭喝酒，說來看我，一次也沒來。」	"Father drinks away from home all year round. He says he will come and see me, and never once has."
+「牛兄弟是莽撞，可是打仗從不後退一步。我說他，他就嘿嘿笑。」	"Brother Niu is reckless, but he has never taken one step back in battle. When I scold him, he grins."
+「王孫公子見得多了，知冷知熱的，只有那個賣油的。」	"I have met lords and princes enough. The only one who knew when I was cold was the man who sold oil."
 「現在沒有東西要麻煩你。」	"Nothing to trouble you with just now."
 「田承嗣養了三千外宅男，說要移鎮潞州。我只是讓他知道，枕邊的東西，也有人拿得走。」	"Tian Chengsi kept three thousand guards and talked of moving his garrison to Luzhou. I only let him know that someone could take even what lay by his pillow."
 「留下包袱，放你過去！」	'Leave your bundle and you may pass!'
 「當年在柴大官人莊上，洪教頭硬要和我比棒，被我一棒掃倒在地。」	"Back at Lord Chai's estate, Instructor Hong insisted on a bout of staves with me, and I swept him to the ground with one stroke."
 「當年我在午門題了反詩，終究還是把女兒送進了宮。後來聽說，她在恩州驛一夜之間就變了。宮裡那個，不是我的妲己。」	'I wrote my defiance on the Meridian Gate, and still I sent my daughter to the palace. Later I heard she changed overnight at the Enzhou post-house. The one in the palace is not my Daji.'
 「當年我棄官跟著曹操逃走，親眼看他殺了呂伯奢全家，還說『寧教我負天下人，休教天下人負我』。我就知道，這人不能跟。」	'Once I gave up my post to flee with Cao Cao and saw him kill Lü Boshe's whole family, and say: "Better I betray the world than the world betray me." I knew then I could not follow such a man.'
+「當年我缺糧，子敬有兩囷米，隨手指了一囷送我。這種朋友，一輩子有一個就夠。」	"Once I was short of grain. Zijing had two barns and simply pointed to one and gave it to me. One such friend is enough for a lifetime."
 「當東西？擺上來看看。」	"Pawning something? Put it up here and let's see."
 「當陽長坂坡，劉皇叔被曹兵追得妻離子散。常山趙子龍在亂軍中七進七出，找到糜夫人時，夫人身受重傷，抱著小公子阿斗，坐在一口枯井旁邊……」說書先生一拍醒木，「後來的事，聽說長坂坡上的趙將軍，現在還在找哩。」	"At Changban Slope in Dangyang, Imperial Uncle Liu was chased by Cao's troops until his wife and son were lost. Zhao Zilong of Changshan charged seven times in and seven times out through the routed armies. When he found Lady Mi, she was badly wounded, holding the little lord A Dou, sitting beside a dry well..." The storyteller slaps his block. "What came after? They say General Zhao on Changban Slope is still searching to this day."
+「病夫鬼！在水裡我鬥不過他，被他拎著喝了一肚子水。四哥就四哥，我認了。」	"That sickly devil! In the water I am no match for him. He held me under until I had drunk my fill. Very well, he is my fourth brother, I own it."
 「白五弟呀？聰明絕頂，就是不服人。他和展兄那段『貓鼠之爭』，全江湖都知道。」	"Fifth Brother Bai? Clever as they come, only he won't bow to anyone. That 'war of the cat and the rat' between him and Brother Zhan, the whole jianghu knows about it."
 「白五爺武藝高強，只是性子傲了些。開封府三寶給他拿走了，我遲早要去陷空島一趟。」	"Fifth Master Bai is a fine fighter, only a bit proud. He's taken Kaifeng's three treasures, and sooner or later I'll have to go to Hollow Island."
 「白玉堂少年英俊，心高氣傲，不服『御貓』這個名號，夜入開封府盜走三寶，留下字條要展昭親自到陷空島取回。」	"Bai Yutang, young, handsome and proud, wouldn't stand for the name 'Imperial Cat'; he slipped into Kaifeng by night, stole the three treasures and left a note telling Zhan Zhao to come to Hollow Island in person to fetch them."
 「盧員外是我的主人，從小把我養大。我這條命，是他的。」	"Squire Lu is my master; he raised me from a boy. My life is his."
 「盧員外被管家李固陷害，眼看要砍頭，一個瘦高個從樓上跳下來，一手一個把他救走了。後來聽說，那人叫石秀。」	'Squire Lu was framed by his steward Li Gu and about to be beheaded when a tall lean man leapt down from a building and carried him off. They say his name was Shi Xiu.'
 「盧家莊周圍的機關，一半是我佈的。想學就按「學機關」。先學做捕獸夾，佈在野獸出沒的地方。聽說神仙佈的陣法能困住千軍萬馬，根子也是這門學問。」	"Half the mechanisms round the Lu manor I laid myself. If you want to learn, tap Learn Mechanisms. First learn to make an animal trap and set it where beasts come and go. They say the formations immortals lay can trap ten thousand men, and they grow from the same root."
+「相父一根直鉤，釣來了周家八百年。沒有他，孤不敢過孟津。」	"With a straight hook my old counsellor fished up eight hundred years for our house. Without him I would not have dared cross at Mengjin."
 「相父在渭水邊釣魚的時候，先王親自拉車把他請回來的。」	'When my second father was fishing by the Wei, the late king pulled his carriage himself to bring him back.'
 「真的有個窟窿？哈哈，這段故事有得說了！」說書先生塞了一包銀兩給你。	"There really is a cave? Ha, now that's a tale worth telling!" The storyteller presses a pouch of silver on you.
+「石秀兄弟那雙眼睛，什麼都瞞不過。我錯怪過他一回，至今慚愧。」	"Nothing gets past those eyes of Shi Xiu's. I wronged him once, and I am ashamed of it still."
 「磨鏡子嗎？」他抬起頭，看見你，手停了一停，「……是你啊。」	'Mirrors polished?' He looks up, sees you, and his hand stops. '…Oh. It's you.'
+「秦二哥為我染面涂鬚，兩肋插刀！俺老程這條命，一半是他的。」	"Second Brother Qin would take knives in both ribs for me! Half of old Cheng's life is his."
 「窗邊那位展爺？他住了好幾天了，每天都坐在那裡擦他那把劍，出手又闊綽，是個好人。」	"Master Zhan by the window? He's been here several days, sits there every day polishing that sword of his. Free with his money, too; a good man."
 「站住！」	'Halt!'
 「站住！侯府重地，閒人免進！」	"Halt! The marquis's residence is restricted; no idlers!"
@@ -1797,12 +1968,21 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「紂王無道，天下諸侯皆有怨言。相父姜子牙說時候未到。可這天命，終究是在民心。」	'The tyrant has lost the Way and the lords all complain. My second father Jiang Ziya says the time is not yet ripe. But Heaven's mandate lies in the people's hearts in the end.'
 「紅孩兒是牛魔王的兒子，在火焰山修了三百年，煉成三昧真火，水都澆不滅。後來被觀音菩薩收去，做了善財童子。」	'Red Boy is the Bull Demon King's son; he trained three hundred years on the Flaming Mountain and mastered the true fire, which no water can put out. Guanyin took him at last as her Boy of Wealth.'
 「紅繩她還繫著。」	'She is still wearing the red thread.'
+「純陽這徒弟，試了他十回，回回都不動心。就是愛管閒事。」	"I tried this pupil of mine ten times, and ten times his heart did not move. His one fault is meddling."
 「縣裡限我們捉這大蟲，捉了好幾個月，反倒折了好幾個兄弟。那畜生只在夜裡出來，就在岡頂那塊大青石旁邊。」	"The county's ordered us to catch that beast, and we've been at it for months and lost several brothers instead. The brute only comes out at night, right by that big blue rock at the top of the ridge."
+「義父那口七寶刀，我摸都不敢摸。他不罵人，光摸著鬍子看我，我就酒醒了。」	"I dare not even touch my godfather's treasure sabre. He never scolds. He only strokes his beard and looks at me, and I am sober."
 「老了，跟您一樣。」	'Yes. He is as old as you.'
 「老五聰明過頭，遲早吃虧。他什麼都好，就是不識水性，哪天在水上栽了跟頭，可別怪四哥沒提醒。」	"Fifth Brother is too clever by half and will come a cropper sooner or later. He's good at everything except water; if he comes to grief on the water one day, don't say Fourth Brother didn't warn him."
+「老元帥在校場上保我一命，臨終只喊了三聲「過河」。岳飛一日也不敢忘。」	"The old Marshal saved my life on the drill ground. Dying, he cried only 'Cross the river!' three times. I dare not forget it for a day."
 「老兄，借件東西使使。」	'Brother, lend me something, would you?'
+「老夫本來等著他砍頭，誰知那莽漢竟替我鬆綁。這一拜，老夫沒話說了。」	"I was waiting for the axe, and that wild man untied me. After such a bow I had nothing left to say."
+「老夫閱人無數，那個年輕人，將來是要扛起這半壁江山的。」	"I have looked over a great many men. That young one will some day carry half this realm on his back."
 「老子一拳打死過牛！」「那算什麼，老子打死過虎！」有人拍你的肩：「喂，你會什麼？」你笑一笑，喝酒。牆上那張弓的弦，嗡地，自己響了一聲。	'I've killed an ox with one punch!' 'That's nothing. I've killed a tiger!' Someone claps you on the shoulder: 'Hey, what can you do?' You smile, and drink. On the wall the string of the old bow hums once by itself.
+「老將軍好膽色！說有斷頭將軍，沒有投降將軍。俺當場給他解了綁，磕了個頭。」	"What a heart in that old man! 'There are generals who lose their heads,' he said, 'and none who surrender.' I untied him then and there and bowed to the ground."
+「老衲不恨她。情字太重，壓得住塔，壓不住水。」	"I do not hate her. Love is a heavy word. It can hold down a pagoda, but not the water."
 「老衲收了七八百件袈裟，件件都是寶貝。只可惜……沒有一件比得上那年那位東土和尚的錦襴袈裟。」	'I have seven or eight hundred cassocks, every one a treasure. Only none of them compares with the brocade cassock of that monk from the East.'
+「老院主跟我是老朋友，常來洞裡談道。他愛袈裟，我也愛，這就叫臭味相投。」	"The old abbot was a friend of mine and came to my cave to talk of the Way. He loved a fine robe, and so did I. Birds of a feather."
+「聞太師是忠臣，忠得教人難過。各為其主，老朽對他只有一個敬字。」	"The Grand Tutor is loyal, so loyal it hurts to see. We serve different lords, and I have only respect for him."
 「聞太師額上有第三隻眼，能辨忠奸。他死的時候還面朝著朝歌。封神的時候，封了雷部正神，打雷的時候，就是他在天上。」	'Grand Tutor Wen had a third eye on his brow that saw the loyal and the false. He died facing the capital. At the enthroning he was made chief of Thunder; when it thunders, that's him up there.'
 「聶隱娘。記住了，就當你沒見過我。」	"Nie Yinniang. Remember it, and act as if you never saw me."
 「聽見鈴聲還不走，膽子不小！」	'You heard the bells and you are still here? You have nerve!'
@@ -1817,12 +1997,16 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「舍妹月華武藝不輸男子，連展兄都誇她。」	"My sister Yuehua is every bit as good a fighter as any man; even Brother Zhan praises her."
 「艾虎這孩子很有俠氣，將來一定有出息。」	"That boy Ai Hu has a hero's spirit; he'll make something of himself."
 「花知寨和宋押司是好朋友。那年元宵，宋押司來寨裡看燈，被劉高的老婆誣陷，差點送了命，全靠花知寨搶了回來。」	'Commander Hua and Clerk Song are close friends. At the Lantern Festival, Clerk Song came to see the lanterns and was falsely accused by Liu Gao's wife, nearly losing his life, until Commander Hua snatched him back.'
+「花知寨射雁，說射第三隻的頭，就是第三隻的頭。為了我，他連官都不要了。」	"When Hua Rong shoots at geese and says the third one's head, it is the third one's head. For my sake he gave up his post."
 「草藥在城外草叢間找得到，靈芝就要在大樹附近碰碰運氣。懶得跑的，草藥向我買也行，我櫃裡有。」	"You'll find herbs in the grass outside town. For lingzhi, try your luck near big trees. If you can't be bothered to go, buy your herbs from me; I keep some in the cabinet."
+「華佗？他要拿斧頭劈開孤的腦袋，還說是治病！這種話，你敢信嗎？」	"Hua Tuo? He wanted to open my skull with an axe and called it a cure! Would you have believed him?"
+「華先生是當世神醫。某這條右臂，全仗他一把尖刀救回來。他一文錢也不肯收。」	"Master Hua is the finest physician alive. I owe this right arm to his knife, and he would not take a single coin."
 「薛公待我恩重。那年魏博要來，他夜夜睡不著，我才替他走了一趟。」	"Lord Xue was very good to me. That year Weibo was coming, and he couldn't sleep night after night, so I made the trip for him."
 「虎力、鹿力、羊力三位大仙求雨有功，國王就把和尚都罰作苦役。那虎力大仙最兇，施主若能除了他，我們就有救了！」	'Tiger, Deer and Ram Strength brought rain, so the king made all monks slaves. Tiger Strength is the cruellest. Rid us of him and we're saved!'
 「虛名而已，不要再提。」	"An empty name, that's all; let's not speak of it."
 「蟠桃園在殿東，王母娘娘的蟠桃會，請的都是各路神仙。凡人？凡人是吃不著的。」	'The peach garden is east of the hall. The Queen Mother's banquet is for immortals; mortals don't get a bite.'
 「術字門中，乃是些請仙扶鸞、問卜揲蓍，能知趨吉避凶之理。」你問能不能長生，祖師道：「不能，不能！」	"In the Gate of Arts are summoning immortals and spirit writing, divination and yarrow stalks, to know how to seek fortune and avoid harm." You ask if it brings long life, and the Patriarch says: "No, no!"
+「表哥的鉤鐮槍，天下第一。我騙他上山，也是為他好……大概吧。」	"My cousin's hooked spear is the best in the world. I tricked him up the mountain for his own good... I think."
 「袁紹的糧草全屯在烏巢，守將淳于瓊是個酒鬼。只要一把火燒了烏巢，袁紹七十萬大軍不戰自潰！」	'Yuan Shao's grain is all at Wuchao, held by Chunyu Qiong, a drunkard. One fire at Wuchao and his seven hundred thousand will collapse without a fight!'
 「西邊山洞有隻猾褢出沒，牠一出現就有大徭役，百姓遭殃。你去除掉牠。」	"A huahuai roams the mountain caves to the west. Whenever it appears, great corvée labour follows and the people suffer. Go and get rid of it."
 「要扮誰，先學他走路、說話、吃飯的樣子，衣服倒在其次。」	"To pass as someone, first learn how they walk, talk and eat; clothes come second."
@@ -1838,9 +2022,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「貧道左慈，字元放，道號烏角先生，廬江人也。」	"This poor Taoist is Zuo Ci, courtesy name Yuanfang, Taoist name Master Black Horn, of Lujiang."
 「貧道會些呼風喚雨、駕霧騰雲的小術，都是師父羅真人教的。」	"This poor Taoist knows a few small arts, calling wind and rain, riding mist and clouds, all taught by my master Perfected Luo."
 「賞銀又漲了？拿給我看看。」	'Has the reward gone up again? Let me see.'
+「賣刀的青臉漢子？三千貫？嘿，老爺一文錢不給，也要他那把刀！」	"The blue-faced fellow with the sword? Three thousand strings? Hah, I will have that sword and not pay a copper!"
 「走吧！」	'Go!'
 「趙大在南門外燒窯，前幾年窮得叮噹響，忽然就發了財，蓋起大房子來了。哼，誰知道他的錢是哪裡來的。」	"Zhao Da works a kiln outside the south gate. A few years ago he was dirt poor, then suddenly he was rich and built a big house. Hmph, who knows where his money came from."
 「趙大那窯戶欠我幾百文草鞋錢，拿這個破盆子抵了債。可是每到夜裡，我就聽見盆子裡有人在哭……嚇得我整夜睡不著。你說，盆子怎麼會哭？」	"That kiln man Zhao Da owed me a few hundred coins for straw sandals and gave me this broken pot to settle it. But every night I hear someone weeping inside it... I can't sleep a wink for fright. Tell me, how can a pot weep?"
+「軍師一把羽扇，抵得上十萬兵。宋江遇事，先問的就是他。」	"His feather fan is worth a hundred thousand men. When trouble comes, he is the first I ask."
 「這件事……我不是很清楚。」	"That... I don't really know."
 「這口刀刀柄鑲了七顆寶石，所以叫七寶刀，削鐵如泥。刀是好刀，最要緊的是用來做對的事。」	"The hilt of this sabre is set with seven jewels, so it's called the Seven-Jewel Sabre, and it cuts iron like mud. It's a good sabre, but what matters most is using it to do right."
 「這孩子懷了三年零六個月才生下來，一出世就是個肉球，我一劍劈開，跳出來一個孩子。從小就惹事生非，叫我如何是好！」	"That boy was three years and six months in the womb, and when he was born he was a ball of flesh; I split it with my sword and out jumped a child. He's been nothing but trouble since he was small. What am I to do!"
@@ -1864,14 +2050,26 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「遠來是客，請坐請坐！」	"You've come far; you're our guest. Sit, please sit!"
 「還沒搞定喔：{0}。」	"Not done yet: {0}."
 「那些鼠輩，我已斬了好幾員大將，誰還敢出來？」	"Those rats! I've already cut down several of their great generals; who else dares come out?"
+「那個傻書僮？我早看出來了，哪有書僮的字寫得那麼好的。」	"That silly page? I saw through him at once. What page ever wrote such a hand?"
+「那個女婿，幹活是一把好手，就是……嘴巴越長越長，耳朵越長越大。」	"That son-in-law was a fine worker. Only... his snout grew longer and longer, and his ears bigger and bigger."
+「那個害民賊！俺把他綁在馬樁上，柳條打斷了十幾根！」	"That robber of the people! I tied him to the hitching post and broke a dozen willow switches on him!"
+「那個提轄，叫我切了十斤瘦的又切十斤肥的，分明是來找碴！」	"That officer had me mince ten jin of lean and then ten of fat. He came looking for trouble, plain as day!"
 「那個樵夫武吉，笑我直鉤釣魚，我說他今日要打死人。後來果然應驗了，是我教他躲過了這一劫。」	"That woodcutter Wu Ji laughed at me fishing with a straight hook, and I told him he'd kill a man that day. It came true, and it was I who taught him how to escape the consequence."
+「那個沒良心的！住在外頭不回來，還有臉叫我夫人？」	"That heartless wretch! He lives elsewhere and never comes home, and he has the face to call me wife?"
+「那個潑皮，纏著要我殺人試刀。我也是一時性起……刀是好刀，人是廢人。」	"That loafer kept at me to kill a man and prove the blade. My temper went. The blade was good; the man was not."
+「那個穿麻布直裰的老童生……我看見他，就像看見從前的自己。」	"That old candidate in the hempen gown... Looking at him, I saw myself as I used to be."
 「那個窟窿困過一隻貓，哈哈哈！」	"That hole once held a cat, ha ha ha!"
+「那個紅臉的馬弓手？哼，叫他來！俺華雄怕過誰？」	"That red-faced bowman? Hah, let him come! When was Hua Xiong ever afraid?"
+「那個老頭……他、他拿走的只是個舊盆子，跟我可不相干！」	"That old man... what he, what he took was only an old pot. It is nothing to do with me!"
+「那個賊！我祖傳的雁翎甲，鎖在樑上，他也偷得走。你看看你的錢袋還在不在。」	"That thief! My family's goose-feather armour was locked up on the roof beam, and he still took it. See if your purse is there."
+「那個跛腳道士！孤的柑子剝開都是空的，殺了他一個，滿街都是他。」	"That lame old Taoist! He made my oranges empty in their skins. I killed one of him, and the whole street was full of him."
 「那天一個黑矮的客人喝醉了，在牆上題了一首詩，說什麼『他時若遂凌雲志，敢笑黃巢不丈夫』。後來聽說是鄆城的宋押司，被抓去要砍頭哩。」	'One day a short dark guest got drunk and wrote a poem on the wall, something about daring to laugh that Huang Chao was no man, if he ever had his way. They say it was Clerk Song of Yuncheng, and he's been taken to be beheaded.'
 「那天公文下來要捉東溪村的晁保正，宋押司聽了，騎馬飛奔去報信。後來晁保正上了梁山，宋押司還差點因為一封信吃了官司。」	'When the warrant came for Headman Chao of East Stream Village, Clerk Song rode hard to warn him. Chao went up to Liangshan, and Clerk Song nearly ended up in court over a letter.'
 「那天子見娘娘聖像美貌，竟寫了『但得妖嬈能舉動，取回長樂侍君王』這等話。娘娘回宮看見，大怒，喚了軒轅墳三妖去惑亂商朝。」	'Struck by the goddess's beauty, the king wrote a lewd verse wishing she would come alive to serve him. When she returned and saw it she was furious and called the three spirits of the Xuanyuan tombs to bring down the Shang.'
 「那天是跟老兄鬧著玩的，」他說，「十倍還你。」你收下了。屋子裡安靜了一會兒，對面桌上，那張餅翻了個面。	'It was only a game, that day,' he says. 'Ten times over.' You take it. The room is quiet for a moment. At the table across the way the flat-cake is turned over.
 「那天鹿臺夜宴，來的『神仙』身後拖著尾巴。我跟到城外軒轅墳，墳下石洞裡全是狐狸。如今還剩一隻老狐狸夜裡出沒，你若能替老夫除了牠，也算為朝歌除一害。」	'At the night feast on the Deer Tower the "immortals" had tails behind them. I followed them to the Xuanyuan tombs outside the city; the cave beneath was full of foxes. One old fox still prowls by night. Rid me of it and you'll rid Zhaoge of a curse.'
 「那妖怪原是天上的捲簾大將，打碎了玻璃盞被貶下來，吃了九個取經人，把頭骨串起來掛著。聽說後來也拜了唐僧做師父。」	'He was the Curtain-Raising General of Heaven, sent down for breaking a crystal cup. He ate nine pilgrims and strung their skulls round his neck. They say he became the monk Tang's disciple in the end.'
+「那孩子……我手裡這座塔，是防他的，也是防我自己後悔的。」	"That boy... This pagoda in my hand is to guard me from him, and from my own regret."
 「那小子膽大心細，就是貪杯。哪天他喝醉了說溜了嘴，你可別信他一半。」	"That boy is bold and careful, only too fond of his cup. If he gets drunk one day and lets things slip, don't believe half of it."
 「那幫潑皮說灑家不信，灑家就把那棵柳樹連根拔了起來給他們看！」	"Those rogues said they didn't believe this monk, so this monk pulled that willow up by the roots to show them!"
 「那年一個算命先生說我有血光之災，叫我往東南去避。誰知那就是吳用的計，把我賺上了梁山。」	'A fortune-teller once said I faced a bloody disaster and should flee south-east. That was Wu Yong's trick to lure me up to Liangshan.'
@@ -1881,23 +2079,42 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「那是家裡唯一一隻生蛋的老母雞，他抱到集上去賣，換幾升米回來煮粥。」	"It's the only laying hen in the house; he took it to market to sell for a few pints of rice to make gruel."
 「那是西海龍王的三太子，縱火燒了殿上的明珠，犯了死罪，觀音菩薩救了他，叫他在這裡等取經人。」	'The third son of the Dragon King of the Western Sea, who burned the pearl in his father's hall and was condemned to die. Guanyin saved him and told him to wait here for the pilgrim.'
 「那晁蓋自以為了不起，帶兵來打我曾頭市。我兒史文恭一箭，正中他的面門！」	'Chao Gai thought much of himself and brought his men against us. My Shi Wengong put an arrow right in his face!'
+「那條白魚！三更半夜把我騙出建康，弄得我回不了家，只好上山。」	"That white fish! He got me out of Jiankang in the dead of night and saw to it that I could not go home. So up the mountain I went."
 「那狀元橋賣肉的鄭大官人，自稱鎮關西，強媒硬保，要了我女兒做妾，寫了三千貫的假文書。不到三個月就把她趕出來，反倒追討那三千貫！我們父女被他逼得在這裡賣唱還債。客官，這天底下還有王法嗎？」	'Master Zheng the butcher of Zhuangyuan Bridge, who calls himself Lord of the West, forced my daughter to be his concubine with a false contract for three thousand strings. Three months later he threw her out and now demands the three thousand back! We sing here to pay him. Is there no law under heaven, sir?'
 「那猴頭翻不出我的手掌心。如今也成了佛，可見人人都有回頭的一天。」	'That monkey could not leap out of my palm. Now he too is a Buddha: everyone has a day to turn back.'
 「那現在呢？」他問。你想了想，欺負過你的那些人，你真的，已經不記得了。你笑了出來。他不知道你在笑什麼，也跟著笑。	'And now?' he asks. You think about it. The ones who pushed you around: you have, truly, forgotten them. You burst out laughing. He does not know what is funny, and laughs too.
+「那白條子！在岸上俺打得他滿地爬，到了水裡，他灌了俺一肚子江水！」	"That white fish! On land I had him crawling. In the water he filled my belly with river!"
 「那盤絲洞裡住著七個女妖精，原是蜘蛛成精，佔了七仙姑的濯垢泉，常把過路人吊在洞裡。你若有本事，替小老兒除了她們，我把這嶺上的好處都告訴你。」	'Seven demon women live in that cave, spiders turned spirit, who took the fairies' Washing Spring and hang travellers up inside. If you have the skill, rid me of them and I'll tell you all the ridge's secrets.'
+「那老漢提著一隻烏盆來告狀，滿堂的人都笑。本府聽完，笑不出來。」	"That old man came to lay a charge with a black pot in his hand, and the whole hall laughed. When I had heard him out, I could not laugh."
+「那老賊賴了我們兄弟的大蟲，還把我們送進死牢！」	"That old thief stole the tiger we had shot and had us thrown into the death cell!"
 「那鄭屠欺負賣唱的金翠蓮父女，灑家三拳打死了他。誰知他那麼不經打！」	"That Butcher Zheng was bullying the singer Jin Cuilian and her father, so this monk killed him with three punches. Who knew he'd be so feeble!"
+「那隻貓！聖上封他御貓，我們五鼠往哪裡擺？……不過，論人品，我服他。」	"That cat! The Emperor names him Imperial Cat, and where does that leave us Five Rats? ...As for the man himself, I grant him that."
 「那靈感大王每年要吃一對童男童女，不給便不下雨，還要發水淹莊。今年輪到我家的一秤金和陳關保了。好漢，你若能除了那妖精，我陳家世世代代感你的恩！」	'Every year the Great King of Miracles must eat a boy and a girl, or there'll be no rain, and floods besides. This year it's our own Yichengjin and Chen Guanbao. Good sir, rid us of that demon and the Chens will be in your debt for ever!'
 「那魯達醉打山門，眾僧都要趕他走，老衲卻說他日後正果非凡。臨別送他四句偈：遇林而起，遇山而富，遇水而興，遇江而止。」	'When Lu Da drunkenly smashed the gate, the monks wanted him gone, but I said he would reach a rare enlightenment one day. I gave him four lines at parting: rise at the forest, prosper at the mountain, flourish at the water, stop at the river.'
+「那黑大漢劈了貧道兩個葫蘆。殺心雖重，倒是一根直腸子。」	"That dark fellow split two of my gourds. A heavy hand for killing, but no crookedness in him."
 「那齊天大聖？如今做了鬥戰勝佛了。當年他偷桃盜丹，大鬧天宮，十萬天兵都拿他不住。」	'The Great Sage? He's the Victorious Fighting Buddha now. Back then he stole the peaches and the pills and turned Heaven upside down, and a hundred thousand soldiers couldn't hold him.'
+「郎君說要帶我回家。我把這些年的指望，都放在這艘船上了。」	"He says he will take me home. All my hope of these years is aboard this boat."
+「都督打得好！不打得皮開肉綻，曹賊怎麼會信我？」	"The Commander did right! Without my back cut open, would that thief Cao have believed me?"
 「都督有令！」	'By the commander's order!'
+「鄰船那位小娘子，真是國色！李兄不識貨，小弟卻是出得起價的。」	"The young lady on the next boat is a beauty of beauties! Brother Li does not know what he has. I can pay for it."
+「鄰船那個人，昨夜一直在唱歌。我不喜歡他的眼睛。」	"The man on the next boat was singing all last night. I do not like his eyes."
 「酒是好東西！可惜山溝裡打不到酒，要出山去買。」	"Wine's a fine thing! Pity you can't get any in this gully; you have to go out of the hills to buy it."
 「酒是好東西，能忘憂，也能看人。一個人喝醉了是什麼樣子，就是什麼樣的人。」	"Wine's a fine thing: it makes you forget your cares, and it shows you people. What a man's like drunk is what kind of man he is."
+「酒還溫著，某就回來了。他也算一員猛將，只是命短。」	"The wine was still warm when I came back. He was a fierce general. Only short-lived."
 「酒！好東西！島上管得嚴，五員外不准我們多喝。」	"Wine! Good stuff! They're strict on the island; the Fifth Master won't let us drink much."
 「醫是治人，藥是配方。藥理我也肯教，按「學藥理」。草藥配得好，就做得出醒酒湯、金創藥、解毒丹。聽說修道的人還會煉丹，那是藥理練到極處的事。」	"Medicine treats people; pharmacy is the prescriptions. I'll teach pharmacy too: tap Learn Pharmacy. Mix herbs well and you can make sobering soup, wound salve and antidote pills. They say those who cultivate the Way refine elixirs too; that's pharmacy taken to its limit."
 「醫者父母心。先學基本醫術（按「學醫術」），就能替人治傷；再學針灸（按「學針灸」），就能用針把毒逼出來。」	"A physician has a parent's heart. First learn basic medicine (tap Learn Medicine), and you can treat wounds; then learn acupuncture (tap Learn Acupuncture), and you can draw poison out with the needle."
+「野豬林裡，水火棍已經舉起來了，是師兄一禪杖打飛的。這條命是他給的。」	"In Wild Boar Forest the staff was already raised over my head, and he knocked it flying. He gave me this life."
+「金眼彪待我一片心，天天好酒好肉，我替他出頭，是應該的。」	"He treated me with all his heart, good wine and meat every day. To stand up for him was only right."
 「金鰲島上有碧遊宮，是我們通天教主講道的地方。截教有教無類，人也好，獸也好，誰都能來。」	"On Golden Turtle Isle is the Green Wanderer Palace, where our Master of Heavenly Teaching preaches. The Jie teaching turns no one away; man or beast, anyone may come."
 「銀兩放在身上，萬一被人打劫或有什麼三長兩短就全沒了；存在小號就穩當得多。來了按「全部存入」、「全部取出」就行。」	"Carry your silver on you, and if you're robbed or anything happens it's all gone; keep it with us and it's much safer. Tap Deposit all or Withdraw all when you come."
+「鎮關西？灑家只打了三拳，誰知他這麼不經打！」	"The Lord of the West? I hit him three times. How was I to know he would not stand it?"
+「鐵牛是我帶在身邊的兄弟，心直口快，斧頭更快。我常要替他賠不是。」	"Iron Ox is always at my side. His tongue is quick and his axes are quicker. I am forever begging pardon for him."
+「長沙城下，他馬失前蹄，某不殺他；第二天他一箭只射某的盔纓。是個老英雄。」	"Before Changsha his horse went down and I spared him. Next day his arrow took only the tassel off my helmet. A true old hero."
 「開封府包大人鐵面無私，有公孫先生出謀劃策，王朝、馬漢、張龍、趙虎四位校尉聽差，還有南俠展昭護衛。」	"Lord Bao of Kaifeng is iron-faced and impartial, with Master Gongsun to plan for him, the four guards Wang Chao, Ma Han, Zhang Long and Zhao Hu at his call, and the Southern Hero Zhan Zhao as his guard."
+「關將軍？老夫欠他一條命，還他一箭。論義氣，老夫服他。」	"General Guan? I owed him a life and paid him with an arrow. For honour, this old man bows to him."
+「闡教那個廣成子！三番兩次上我的門，我門下弟子哪裡忍得住？」	"That Guangchengzi of theirs! Again and again to my door. How were my disciples to bear it?"
+「阿瞞啊？沒有我，他得不了冀州！這話我當著他的面也敢說。」	"Little Cao? Without me he would never have had Jizhou! I would say so to his face."
 「陛下拉著丞相的手說：『君才十倍曹丕，必能安國。若嗣子可輔，則輔之；如其不才，君可自為成都之主。』丞相跪在地上，哭得說不出話。」	'His Majesty took the chancellor's hand and said: "You have ten times Cao Pi's talent. If my son can be helped, help him; if he is worthless, take Chengdu for yourself." The chancellor knelt and wept and could not speak.'
 「陪我打一趟？」老人把袖子挽起來，「不用怕打壞我。我這把骨頭，壞得差不多了。」	'Will you do a round with me?' The old man rolls up his sleeves. 'No need to worry about breaking me. These bones are about as broken as they get.'
 「陷空島就在北面蘆葦蕩的另一邊，與我們隔水相望。盧大哥為人忠厚，五弟白玉堂嘛……唉，性子太傲。」	"Hollow Island lies beyond the reed marsh to the north, facing us across the water. Big Brother Lu is a loyal, honest man; as for Fifth Brother Bai Yutang... ah, too proud."
@@ -1905,16 +2122,27 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「隋朝末年，李靖和紅拂在靈石旅舍遇到一個赤鬚大漢，就是虬髯客。他本來有心爭天下，見過太原李公子之後，知道真命天子已出，便把全副家財送給了李靖，自己遠赴海外。」說書先生說完，偷偷望了角落一眼。	"At the end of the Sui, Li Jing and Red Whisk met a red-bearded giant at the Lingshi inn; that was Curly Beard. He had meant to contend for the realm himself, but after meeting young Master Li of Taiyuan he knew the true Son of Heaven had appeared, so he gave all his wealth to Li Jing and went off overseas." When he finishes, the storyteller steals a glance at the corner.
 「隨便看看，隨便看看！」	"Have a look, have a look!"
 「雲乃常山真定人也。」	"I am of Zhending in Changshan."
+「雲長啊……孤上馬金，下馬銀，也留他不住。天下的義士，孤最捨不得這一個。」	"Yunchang... I gave him gold when he mounted and silver when he got down, and still could not keep him. Of all the loyal men on earth he is the one I regret."
+「雷都頭性子急，愛計較，可我們是多年的搭檔。他有難，我放他走，刺配就刺配。」	"Captain Lei is hasty and a little mean, but we were partners for years. When he was in trouble I let him go, and took the exile for it."
 「青石鎮的廣場上，有個打拳的老人。」	'On the square in Qingshi there is an old man who boxes.'
+「青青跟著我，吃了不少苦。她嘴硬，心裡什麼都替我想。」	"Qingqing has suffered much with me. She talks tough and thinks of everything for me."
 「靜字門中，乃是休糧守穀，清靜無為，參禪打坐，戒語持齋。」你問能不能長生，祖師道：「也似窯頭土坯。」	"In the Gate of Stillness are fasting from grain, quietude and non-action, meditation, vows of silence and keeping the fast." You ask if it brings long life, and the Patriarch says: "Like an unfired brick at the kiln mouth."
 「順天者昌，逆天者亡。修道之人，當明天數。」	"Those who follow Heaven prosper; those who defy Heaven perish. One who cultivates the Way must understand Heaven's design."
 「頭一千級叫仙途，走完了，有一塊平臺，叫問道台。再上去，就叫聞道了。」少年把掃帚靠在肩上，「聽說走不走得上去，跟武功高低一點關係也沒有。心裡越是乾淨，腳越輕。」	'The first thousand steps are called the Road of Immortals. At the end of them is a terrace, the Terrace of Asking. Above that it is called Hearing the Way.' The youth leans the broom on his shoulder. 'They say it has nothing at all to do with how well you fight. The cleaner your heart, the lighter your feet.'
+「骨頭我還給他了，肉也還了。你別問我叫他什麼。」	"I gave him back his bones and I gave him back his flesh. Do not ask me what I call him."
 「高手要出絕招，事先總有個兆頭。腳步細碎、手越來越快，那是要連著打，你把門戶封住，招架就是；深吸一口氣，全身使力，那是一下重的，別硬接，閃開；眼神飄忽，像在等你上當，那是有詭計，別等他，搶攻！應對了，破綻就在他身上。」	"Before a master lets go of a special move there's always a sign. Quick little steps and faster and faster hands: that's a string of blows, so shut your door and block. A deep breath and all the strength drawn into one place: that's one great blow, so don't stand and take it, dodge. Eyes that wander, as if waiting for you to be fooled: that's a trick, so don't wait for it, rush in! Answer it rightly and the opening is his."
 「魏帥派精精兒、空空兒來行刺劉公。精精兒被我斬了；空空兒神出鬼沒，我只好請劉公頸上圍著于闐玉，自己化成蠛蠓躲進他腹中，才避了過去。」	"The governor of Wei sent Jingjing'er and Kongkong'er to kill Lord Liu. Jingjing'er I cut down; Kongkong'er comes and goes like a spirit, so I had Lord Liu wear Khotan jade round his neck and turned myself into a gnat hidden in his belly, and so we escaped."
+「魯提轄拉著我就去喝酒，見了不平的事，桌子一拍就走。這才叫痛快！」	"Major Lu pulled me straight in to drink, and when he heard of a wrong, he slapped the table and was off. That is how to live!"
 「魯都督要討荊州，關將軍一手提刀，一手挽著魯都督，一路走到江邊，上了船才放手。這叫單刀赴會。」	'Commander Lu wanted Jingzhou back; General Guan held his blade in one hand and Lu's arm in the other all the way to the river, and let go only when he was on his boat. That's going to a feast with a single blade.'
 「麻沸散以酒服下，人醉無所知覺，然後可施刀圭。關將軍刮骨療毒，談笑自若，真是天神。」	"Mafei powder is taken with wine, and the patient, drunk, feels nothing; then the knife can be used. General Guan had poison scraped from his bone and talked and laughed the whole time; truly a god."
+「黃忠？一個快七十的老頭，也配跟我交手？」	"Huang Zhong? A man near seventy, and he thinks himself fit to cross blades with me?"
+「黃泥岡上那七個販棗子的！灑家一世英名，全倒在那一瓢酒裡。」	"Those seven date sellers on Yellow Mud Ridge! My whole good name went down with one dipper of wine."
 「黃飛虎是東嶽大帝，聞太師是雷部正神，趙公明管財，三霄娘娘管生育。紂王封了天喜星，連妲己也……唉，天數如此。」	'Huang Feihu is the Emperor of the Eastern Peak, Grand Tutor Wen chief of Thunder, Zhao Gongming the god of wealth, the three fairies goddesses of childbirth. The tyrant was made the Star of Heavenly Joy, and even Daji... well, so Heaven reckoned it.'
+「黑大王是個雅人，懂茶，懂香，也懂衣裳。」	"The Black King is a man of taste. He knows tea, he knows incense, and he knows cloth."
 「黑妖狐智化是我的好兄弟，足智多謀，就是太喜歡捉弄人。」	"The Black Demon Fox Zhi Hua is my good brother, full of wit and plans, only too fond of playing tricks on people."
+「黑廝在岸上兇，到水裡就是秤砣。打過以後，倒成了兄弟。」	"On land the black brute is a terror. In water he is an iron weight. After the fight we were brothers."
+「黑旋風爺爺？小的……小的只借他的名字用用，用用而已！」	"Grandfather Whirlwind? I... I only borrowed his name. Only borrowed it!"
+「龐太師權傾朝野，本府只認得王法兩個字。」	"The Grand Preceptor's power fills the court. I know only two words: the law."
 【{0}】你：{1}	[{0}] You: {1}
 【指引】下一步：「{0}」\n去{1}找{2}（{3}），按「帶路」自己走過去，到了按{2}→「接任務」。	[Guide] Next: "{0}"\nGo to {1} and find {2} ({3}); tap "Lead the way" to walk there, and when you arrive tap {2} → "Take errand".
 【指引】你在追讀的書：下一站是{0}（{1}），按「帶路」自己走過去；也可以按「任務」→「話本」看全部。	[Guide] In the book you are following, the next stop is {0} ({1}); tap "Lead the way" to walk there, or Quests → Stories to see them all.
@@ -3150,6 +3378,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 他站在路中間，弓已經拉滿了，還是笑嘻嘻的：「久聞老兄大名。借一百兩銀子使使。」	He is standing in the middle of the road with his bow drawn full, still smiling. 'I have heard so much about you, brother. Lend me a hundred taels.'
 他聽完，很久沒有出聲。「我從前，」他說，「也有一個師父，跟我說他嫌苦。」他把手腕上的紅繩緊了緊，「你練功是為了什麼，還記得吧？記住了，後面還有人問。」	He hears you out, and for a long time he makes no sound. 'I had a master once,' he says, 'who told me he didn't like bitter things.' He tightens the red thread on his wrist. 'You remember what you are training for? Keep it in mind. You will be asked again.'
 他聽完，沒有說話，拿起硃筆。你看見三個人被押上來：城隍，郡司，還有一個披枷帶鎖的王。二郎神道：「金光蓋地，因使閻摩殿上盡是陰霾。」他把筆一放，殿外，雲散了。	He hears it out and says nothing, and takes up the red brush. You see three brought in: the City God, the prefect, and a king in chains. Erlang says: 'You let gold cover the ground, and so there was only darkness in the halls of Yama.' He lays down the brush. Outside, the clouds have parted.
+他認得這些人：	People known here:
 他說自己就是那隻石猴	He says he is the stone monkey
 他變成一隻蜜蜂往上飛，一隻缽盂從天上罩了下來。真的那個舉起了鐵棒	He turns into a bee and flies up, and an alms bowl comes down over him out of the sky. The real one raises his iron staff
 他趴在你背上，沒多久就睡著了，口水流了你一肩膀。張氏看著，想說什麼，又沒有說。	He is asleep on your back before long, dribbling on your shoulder. Mistress Zhang looks, and is about to say something, and does not.
@@ -5057,6 +5286,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 問 ask <人> about <事>：向人打聽，例如 問說書先生五鼠；不說什麼事就會告訴你可以問什麼	ask <person> about <thing>: ask someone, for example ask storyteller about Five Rats; say no thing and they'll tell you what you can ask
 問{0}	Ask about {0}
 問{0}「{1}」	Ask {0} about "{1}"
+問{0}・別人	{0} · others
 問{0}有沒有任務	Ask {0} for an errand
 問一聲：奉先何在？	ask: where is Fengxian?
 問一聲：想不想吃頓飽飯？	ask: would you like a square meal?
@@ -5083,6 +5313,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 問話	Ask
 問話…	Talk…
 問誰？例如 問展昭御貓、ask 展昭 about 御貓	Ask whom? For example ask Zhan Zhao about Imperial Cat
+問起別人…	Ask of others…
 問軍師	Ask the Strategist
 問軍師：{0}	Ask the Strategist: {0}
 問道	Asking the Way

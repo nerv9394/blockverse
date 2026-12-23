@@ -7,6 +7,7 @@ import { rankOf } from "./martial.js";
 import type { NpcDef } from "./npcs.js";
 import { deedText, memoriesOf } from "./rules/kin.js";
 import { bodyOf, turnsOf, type Aside, type Wonder } from "./rules/minds.js";
+import { tiesFor } from "./rules/ties.js";
 import { clockAt } from "./time.js";
 
 export interface Line { role: "system" | "user"; content: string }
@@ -91,6 +92,7 @@ ${en ? 'Write in English, at most 25 words, only the line itself. Begin with $N 
 export function promptSmall(game: Game, w: Wonder, en: boolean): Line[] {
   const s = bodyOf(game, w.npc)!, n = s.def, k = wits(n), turns = turnsOf(game, s.id, w.uid).filter((x) => x.zh).slice(-2);
   return [{ role: "system", content: systemSmall(en) }, { role: "user", content: [`他是${n.name}（${n.gender === "male" ? "男" : "女"}）：${n.desc.slice(0, 70)}`, `懂得的事：${k.knows.slice(0, 6).join("、")}`,
+    ((l) => (l.books.length ? `出自《${l.books[0]}》，照原著的為人。${l.tales[0] ? `往事：${l.tales[0].slice(0, 90)}` : ""}` : ""))(loreOf(n)), tiesFor(n, w.said, 2),
     ...[n.greet, ...(n.chat ?? [])].filter(Boolean).slice(0, 2).map((x) => `他平日的口氣：${x!.slice(0, 60)}`), w.k.endsWith("@+") ? "他把玩家當朋友。" : w.k.endsWith("@-") ? "他對玩家有怨氣。" : "",
     w.k.startsWith("own:") ? `他記得玩家：${memoriesOf(game, n.id, w.uid).slice(-3).map((x) => deedText(x)).join("；") || "不認得"}` : "",
     ...turns.map((x) => `剛才玩家說：${x.said.slice(0, 40)}；他答：${flat(x.zh.replace(/\{0\}/g, "$N"), 50)}`),
@@ -109,7 +111,7 @@ export function promptFor(game: Game, w: Wonder, system = SYSTEM): Line[] {
       n.tags?.length ? `身份：${n.tags.join("、")}` : "", n.sells?.length ? "他在這裡做買賣。" : "",
       ...((w) => [`見識：${w.mind}`, `懂得的事：${w.knows.join("、")}（其他的他都不懂）`])(wits(n)),
       `平日說的話：\n${[n.greet, ...(n.chat ?? [])].filter(Boolean).slice(0, 4).map((x) => `- ${x!.slice(0, 90)}`).join("\n")}`,
-      background(n, w.said),
+      background(n, w.said), tiesFor(n, w.said),
       said.length ? `他以前這樣回過別人（保持一致，不要重複）：\n${said.map((x) => `- ${x.zh}`).join("\n")}` : "",
       `地方：${place}，${c.night ? "夜裡" : "白天"}`,
       near.length ? `旁邊的人：\n${near.map((x) => `- ${x.def.name}：${flat(x.def.desc, 40)}`).join("\n")}` : "旁邊沒有別人（by 寫 null）。", m ? `玩家在江湖上的名頭：${rankOf(m.exp, m)}${(m.virtue ?? 0) > 50 ? "，有俠名" : (m.virtue ?? 0) < -50 ? "，名聲不好" : ""}` : "",

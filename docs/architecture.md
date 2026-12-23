@@ -196,6 +196,9 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
   (`promptSmall`), one language, plain words not JSON (`plainSaid`), and shown as it is written (`glimpse` holds back what may not be said). After a reload `wakeAi` tries
   until it answers (every few seconds and at each tap); the switch is the player's wish and only his tap turns it off (a failed start used to be written down as off). Chrome's model is not made for Chinese (en, ja, es, de, fr), so `checked(…, small)` is easier on it, it is asked a second time if the first was quick (`ownThought`), and ☰ → 設定 tells how many answers came
   and why the last one did not (owner: 「好像沒觸發到 chrome ai」); a person's menu offers ✧ 開 Chrome AI while the browser has it and it is off.
+  Who knows whom (owner 2026-12-23: 「華佗、關羽好像不認識，有方法連繫人身嗎」): data/ties.ts, 111 pairs by hand, a line each way with its English; `AKA` holds other names. rules/ties.ts:
+  `mentioned` finds the person in a sentence, `answerAbout` answers (a tie; else from hearsay, by book and kind of head), `letFall` lets one in five idle lines be of a friend, `tiesFor` tells
+  the AI. A person's menu has 問起別人…. A new story person: add his ties there (test/ties.test.mjs checks them).
   Talk (owner 2026-12-23: 「我想要 AI NPC 互動效果，其他無必要」): ⌨ 聊別的 starts a talk (`talkTo`), all that is typed goes to him until one walks off, taps 不聊了
   or gives a plain command. The last three exchanges (`Game.talks`, 5 minutes, never saved) go with the question; one that leans on them (`say:`) is answered for
   that talk alone. The model may let someone standing by put a word in (`by`, only who is there) and says how the words were taken (`mood`): -30 to 15 of

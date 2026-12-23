@@ -9,6 +9,7 @@ import { wits } from "../mindtalk.js";
 import { hash2 } from "../noise.js";
 import { NO_IDEA, SMALLTALK, TURN_TO } from "../data/smalltalk.js";
 import { npcTopics, type NpcDef } from "../npcs.js";
+import { answerAbout } from "./ties.js";
 import { asPerson, feeling, remembers, warm } from "./kin.js";
 
 /** A line someone has learnt. `k`: what it answers ("ask:<words>", "social:<id>", "give:<item>"). $N the NPC, $P the player; `d` the day (since 1970) it was
@@ -52,6 +53,7 @@ function smallTalk(def: NpcDef, said: string): string | null {
   const s = said.toLowerCase().replace(/[\s，。！？!?,.~～呀啊嗎呢啦]+$/, ""), t = SMALLTALK.find((x) => x.words.some((w) => (/^[\x00-\x7f]+$/.test(w) ? new RegExp(`\\b${w}\\b`).test(s) : w.endsWith("$") ? s.endsWith(w.slice(0, -1)) : s.includes(w))));
   return t ? tr(t.says[wits(def).kind], def.name) : null;
 }
+const aboutLine = (def: NpcDef, line: string): string | null => { const a = def.id.startsWith("@") ? null : answerAbout(def, line); return a && (a.startsWith("「") || a.startsWith('"') ? tr("{0}說：{1}", def.name, a) : a); };
 function shrug(g: Game, id: string, def: NpcDef, uid: string): string {
   // not the same words twice in one talk
   const list = g.talks[talkKey(id, uid)] ?? [], used = list.map((x) => x.zh), kind = wits(def).kind;
@@ -141,7 +143,7 @@ export function wonder(g: Game, p: Player, s: Pick<NpcState, "id" | "x" | "y" | 
     // the usual: a word or two and no more
     if (/^(?:own|ask|say):/.test(k)) g.shrugged.push({ npc: s.id, k, said: said.slice(0, 60), uid: p.id });
     if (k.startsWith("own:")) g.emit({ idle: true, at: [s.x, s.y], text: remembers(g, def, p) });
-    else if (/^(?:ask|say):/.test(k)) g.emit({ idle: true, at: [s.x, s.y], text: smallTalk(def, said) ?? shrug(g, s.id, def, p.id) });
+    else if (/^(?:ask|say):/.test(k)) g.emit({ idle: true, at: [s.x, s.y], text: aboutLine(def, said) ?? smallTalk(def, said) ?? shrug(g, s.id, def, p.id) });
     return true;
   }
   if (k.startsWith("ask:") || personal) g.emit({ at: [s.x, s.y], text: tr("{0}想了想……", def.name) });

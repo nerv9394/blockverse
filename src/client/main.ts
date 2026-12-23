@@ -30,6 +30,7 @@ import { estimate, gapOf } from "../shared/rules/party.js";
 import { glimpse, plainSaid, promptSmall, type Said } from "../shared/mindtalk.js";
 import { bodyOf, type Wonder } from "../shared/rules/minds.js";
 import { candidates, promptFor } from "../shared/suggest.js";
+import { bondsOf } from "../shared/rules/ties.js";
 import { standIn, deedText, examList, feeling, memoriesOf, teachList } from "../shared/rules/kin.js";
 import { ASKED, advise, isQuestion, type Advice, type AdviceCtx } from "../shared/advice.js";
 import { aiAvailability, aiReady, aiStart, aiPick, aiSpeak, aiStop, aiWatch, aiWhy } from "./ai.js";
@@ -2816,6 +2817,9 @@ function npcChips(n: NpcDef, group?: string): void {
   // anything else you heard of: type it after the name
   // one way to ask in one's own words: where people think for themselves that is 聊別的, below (the two side by side were taken for each other)
   if (!n.beast && !game.minds) asks.push({ label: tr("問別的…"), onTap: () => { if (!typingOn) setTyping(true); cmdEl.value = tr("問{0}", n.name); cmdEl.focus(); } });
+  // the others he can be asked about (data/ties.ts)
+  const friends = bondsOf(n.id);
+  if (friends.length) asks.push({ label: tr("問起別人…"), onTap: () => { menuTitle = tr("問{0}・別人", n.name); popNote = tr("他認得這些人："); setChips([...friends.map((b) => ({ label: tr(b.who.name), onTap: () => act({ type: "ask", player: ME, target: n.name, topic: b.who.name }) })), subBack(() => npcChips(n))]); } });
   const apprentice = teach.filter((c) => c.cls === "primary");
   const lessons = teach.filter((c) => c.cls !== "primary");
   const groups: Record<string, { label: string; list: Chip[] }> = {

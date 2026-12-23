@@ -14,7 +14,8 @@ import { npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./n
 
 import { QUEST_MAX, actives, addActive, dropActive, goalText, type ActiveQuest, type QuestDef, type SecretAlt } from "./quests.js";
 import { REMEMBER_WORDS, atEase, catchBreath, comeBack, greetAgain, grownUp, kinRules, lastStand, moveWorth, practiseAll, remember, remembers, standBeat, standIn, takePlace, type Life, type Memory, type Stand } from "./rules/kin.js";
-import { inTalk, bodyOf, gist, mindRules, wonder, noteTurn, type Aside, type Learned, type Turn, type Wonder } from "./rules/minds.js";
+import { answerAbout, letFall } from "./rules/ties.js";
+import { inTalk, turnsOf, bodyOf, gist, mindRules, wonder, noteTurn, type Aside, type Learned, type Turn, type Wonder } from "./rules/minds.js";
 import { QUEST_WORDS } from "./data/quests.js";
 import type { ReactionDef, ReactionTrigger } from "./reactions.js";
 import { bareName } from "./socials.js";
@@ -1309,15 +1310,17 @@ export class Game {
         if (!topic) return { ok: true, message: tr("{0}\n（可以問：{1}）", say(n.def, tr("「你想問些什麼？」")), npcTopics(n.def).join("、")) };
         // an errand lies behind the word, but it is beyond him yet: say so, and by how much
         const beyond = C.quests.filter((x) => x.giver === n.def.id && !!x.askTopic && names(topic, x.askTopic) && m!.exp < (x.minExp ?? 0) && this.questOpen(p, x)).sort((x, y) => x.minExp! - y.minExp!)[0];
-        const known = npcAnswer(n.def, topic);
+        // asked about someone he knows (rules/ties.ts); told once in a talk, after that it is a matter to talk on
+        const about = npcAnswer(n.def, topic) === null ? answerAbout(n.def, topic, this.minds) : null;
+        const known = npcAnswer(n.def, topic) ?? (about && turnsOf(this, n.s.id, p.id).some((x) => x.zh === about) ? null : about);
         if (known !== null) noteTurn(this, n.s.id, p.id, topic, known);
-        const reply = say(n.def, npcAnswer(n.def, topic) ?? tr("「這件事……我不是很清楚。」")) + (beyond ? tr("\n（{0}打量你一眼，沒有再說下去。這件事你還扛不起，經驗到 {1} 再來。）", n.def.name, beyond.minExp) : "");
-        if (REMEMBER_WORDS.test(topic) && !beyond && npcAnswer(n.def, topic) === null) {
+        const reply = say(n.def, known ?? tr("「這件事……我不是很清楚。」")) + (beyond ? tr("\n（{0}打量你一眼，沒有再說下去。這件事你還扛不起，經驗到 {1} 再來。）", n.def.name, beyond.minExp) : "");
+        if (REMEMBER_WORDS.test(topic) && !beyond && known === null) {
           this.room(p, tr("{0}向{1}打聽「{2}」。", p.name, n.def.name, topic));
           if (!wonder(this, p, n.s, n.def, `own:${gist(topic)}`, topic)) this.emit({ at: [p.x, p.y], text: remembers(this, n.def, p) });
           return { ok: true, message: tr("你向{0}打聽「{1}」。", n.def.name, topic) };
         }
-        if (this.minds && !beyond && npcAnswer(n.def, topic) === null) {
+        if (this.minds && !beyond && known === null) {
           this.room(p, tr("{0}向{1}打聽「{2}」。", p.name, n.def.name, topic));
           if (wonder(this, p, n.s, n.def, `ask:${gist(topic)}`, topic)) return { ok: true, message: tr("你向{0}打聽「{1}」。", n.def.name, topic) };
         }
@@ -1439,6 +1442,9 @@ export class Game {
       const def = C.npcs.get(n.id);
       if (n.dead || !def?.chat?.length || !this.about(def, n) || n.m?.fight || n.m?.faint || hash2(this.world.seed, this.time, i, 31) * NPC_CHAT_EVERY >= 1) continue;
       if (![...this.players.values()].some((p) => p.character && p.x === n.x && p.y === n.y)) continue;
+      // one time in five it is of someone he knows
+      const other = hash2(this.world.seed, this.time, i, 33) < 0.2 ? letFall(def, hash2(this.world.seed, this.time, i, 34), this.npcsAt(n.x, n.y).map((x) => x.s.id)) : null;
+      if (other) { this.emit({ at: [n.x, n.y], text: other }); continue; }
       this.emit({ at: [n.x, n.y], text: def.chat[Math.floor(hash2(this.world.seed, this.time, i, 32) * def.chat.length)] });
     }
     for (const p of this.players.values()) {

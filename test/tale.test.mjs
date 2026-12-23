@@ -32,9 +32,9 @@ test("a fight in a tale: the foe is not seen before, a loss lets one try again, 
   assert.equal(one().stage, 2); assert.ok(!g.npcs.get("jiashi").m?.fight);
 });
 test("a story pays a master more than its record says, a job that repeats does not, and never less than written", () => {
-  assert.deepEqual(grown({ exp: 100, pot: 50 }, 200_000), { exp: 2000, pot: 1000 });
-  assert.deepEqual(grown({ exp: 100, pot: 50 }, 1_000), {}); assert.deepEqual(grown({ exp: 9000, pot: 9000 }, 1e9), {}); assert.deepEqual(grown({ money: 5 }, 1e6), {});
-  assert.equal(grown({ exp: 1 }, 1e9).exp, 4000);
+  assert.deepEqual(grown({ exp: 100, pot: 50 }, 200_000), { exp: 3000, pot: 1500 });
+  assert.deepEqual(grown({ exp: 100, pot: 50 }, 1_000), {}); assert.deepEqual(grown({ exp: 9001, pot: 9001 }, 1e9), {}); assert.deepEqual(grown({ money: 5 }, 1e6), {});
+  assert.equal(grown({ exp: 1 }, 1e9).exp, 9000);
 });
 test("江湖傳聞 names people one can go to now, with stories that suit one, and never lets a hidden word out", () => {
   for (const exp of [100, 5_000, 60_000, 160_000, 1_000_000]) {
@@ -46,4 +46,22 @@ test("江湖傳聞 names people one can go to now, with stories that suit one, a
 test("asking for what is beyond one says so", () => {
   const { act, to } = hero(500); to("lukou-zhouzi");
   assert.match(act({ type: "ask", target: "陸口舟子", topic: "捧刀" }).message, /120000/);
+});
+
+import { ROAD_LEAST, ROAD_MOST, nextRoads, roadWorth, roadsOf } from "../dist/shared/rules/roads.js";
+import { LATE, advise } from "../dist/shared/advice.js";
+test("遊歷: a new place is worth something once, the far ones more; the road book counts them all", () => {
+  assert.equal(roadWorth(0, 50), ROAD_LEAST); assert.equal(roadWorth(1e9, 500), ROAD_MOST); assert.ok(roadWorth(100_000, 300) > roadWorth(100_000, 20));
+  const { g, p } = hero(100_000), all = roadsOf(g, p), far = all.at(-1), before = p.martial.exp + (p.martial.insight ?? 0);
+  assert.ok(all.length > 100 && far.d > 300); assert.equal(new Set(all.map((r) => r.place)).size, all.length);
+  assert.ok(all.reduce((n, r) => n + r.stories, 0) > 300);
+  p.x = far.x; p.y = far.y; g.visited(p); const once = p.martial.exp; assert.ok(once > 100_000);
+  g.visited(p); assert.equal(p.martial.exp, once, "only the first time"); assert.ok(roadsOf(g, p).find((r) => r.place === far.place).been);
+  assert.ok(!nextRoads(g, p, 200).some((r) => r.place === far.place));
+});
+test("空白處: six chapters in order, and a master is told of the world before the training hall", () => {
+  const line = C.quests.list().filter((q) => q.giver === "huitu"); assert.equal(line.length, 6);
+  line.forEach((q, i) => { assert.ok("tale" in q.goal); assert.equal(q.needs, i ? line[i - 1].id : undefined); assert.ok((q.minExp ?? 0) >= LATE); });
+  const { g, p } = hero(LATE), ctx = { seen: () => true, where: (x, y) => `(${x}, ${y})`, bearing: () => "" };
+  assert.match(advise(g, p, "", ctx).text, /遊歷錄裡又還沒有的地方/);
 });

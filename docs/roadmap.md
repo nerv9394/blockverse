@@ -8,6 +8,8 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
   Re-implement mechanics in our own code; write all world content (sects, skills, places, NPCs) as original wuxia.
 - ES2 (github.com/taedlar/es2_mudlib) is MIT: its design can be followed and credited in README.
 - Licence of this repo: PolyForm Noncommercial 1.0.0 (see LICENSE.md). Keep it.
+- **Late game: explore first, train second** (owner 2026-12-24: 「後期 希望玩家去探索遊戲 練功其次。 所以劇情好重要」). From about 50,000 經驗 the walking, the people and the
+  stories should carry one on; killing and drilling are the side road. New late content = places to go and stories without a fight, before new foes. See 遊歷 and 《空白處》 in content.md.
 
 ## Roadmap
 1. v0.1 Sandbox: seed worlds, dig, place, craft, local saves. (done)

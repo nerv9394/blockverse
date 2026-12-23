@@ -27,6 +27,7 @@ import { performsOf } from "../shared/rules/body.js";
 import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
 import { rumours } from "../shared/rules/rumour.js";
 import { threadNext } from "../shared/rules/longlife.js";
+import { nextRoads, roadsOf } from "../shared/rules/roads.js";
 import { taleChoices, untilNight } from "../shared/rules/tale.js";
 import { estimate, gapOf } from "../shared/rules/party.js";
 import { glimpse, plainSaid, promptSmall, type Said } from "../shared/mindtalk.js";
@@ -1024,7 +1025,7 @@ function questChips(): void {
   setChips([...sec(tr("在辦"), held.map((x): Chip => {
     const q = C.quests.get(x.id)!;
     return { label: `${game.questReady(p, x) ? "✓ " : ""}${q.name}…`, onTap: () => questOne(x.id) };
-  })), ...sec(tr("查看"), [{ label: tr("江湖傳聞"), cls: held.length ? "" : "primary", onTap: () => { menuTitle = tr("江湖傳聞"); rumourChips(); } }, cmd(tr("全部進度"), "quest"), { label: tr("話本…"), onTap: () => openSagas() }, { label: tr("長生錄"), onTap: () => longChips() }]), back]);
+  })), ...sec(tr("查看"), [{ label: tr("江湖傳聞"), cls: held.length ? "" : "primary", onTap: () => { menuTitle = tr("江湖傳聞"); rumourChips(); } }, cmd(tr("全部進度"), "quest"), { label: tr("話本…"), onTap: () => openSagas() }, { label: tr("遊歷錄"), onTap: () => roadChips() }, { label: tr("長生錄"), onTap: () => longChips() }]), back]);
 }
 /** 《長生錄》: the lines that stories left, volume by volume; what is still to come is only counted. */
 function longChips(open?: string): void {
@@ -1047,6 +1048,23 @@ function threadChips(): void {
   popNote = [tr("「你練功，是為了什麼？」"), C.thread.filter((x) => !!done[x.id]).map((x) => `・${C.quests.get(x.id)!.name}`).join("\n"),
     ...next.map((x) => x.sign + (x.ready ? "" : "\n" + tr("（還不是時候。經驗到 {0} 再去。）", x.minExp))), next.length ? "" : tr("曲子哼完了。")].filter(Boolean).join("\n\n");
   setChips([subBack(() => longChips())]);
+}
+/** 遊歷錄: where one has been and what is left to hear there; of the rest only which way and how far, for finding out. */
+function roadChips(page?: "been" | "left"): void {
+  const all = roadsOf(game, me()), been = all.filter((r) => r.been), here = coordText(me().x, me().y);
+  menuTitle = tr("遊歷錄");
+  if (page === "been" || page === "left") {
+    const list = page === "left" ? been.filter((r) => r.stories > r.done) : been;
+    menuTitle = page === "left" ? tr("遊歷錄・故事未完") : tr("遊歷錄・走過的地方");
+    popNote = list.length ? list.map((r) => tr("・{0}（{1}）", tr(r.place), coordText(r.x, r.y)) + (r.stories ? tr("　故事 {0}/{1}", r.done, r.stories) : "")).join("\n") : tr("還沒有。");
+    setChips([subBack(() => roadChips())]);
+    return;
+  }
+  // three to look for: the nearest to where one stands, by way and distance only
+  const next = nextRoads(game, me(), 3, all), left = been.reduce((n, r) => n + r.stories - r.done, 0);
+  popNote = tr("遊歷錄裡記了 {0} 處地方，天下一共 {1} 處。每記一處新地方都長見識，越遠越多。", been.length, all.length)
+    + (next.length ? "\n\n" + tr("聽趕路的人說，還有這些地方你沒記過（你在 {0}）：", here) + next.map((r) => "\n" + tr("・{0}，座標 {1}", bearing(r.x, r.y), coordText(r.x, r.y))).join("") : "\n\n" + tr("天下的路，你都走過了。"));
+  setChips([{ label: tr("走過的地方　{0}", been.length), cls: "line", onTap: () => roadChips("been") }, { label: tr("故事未完的地方　{0}", left), cls: "line", onTap: () => roadChips("left") }, subBack(questChips)]);
 }
 /** 江湖傳聞: a few untold stories that suit you, who to see and where. */
 function rumourChips(): void {
@@ -1078,7 +1096,10 @@ const topicOf = (q: QuestDef): string => (Object.keys(C.npcs.get(q.giver)?.ask ?
 /** Where a place one is sent to lies, by its 座標: later errands are not walked to (owner 2026-12-22: 「給坐標比帶路好」). */
 function placeOf(q: QuestDef): string {
   const at = "visit" in q.goal ? game.world.places.findRoom(q.goal.visit.room) : null;
-  return at && "visit" in q.goal ? tr("\n{0}在座標 {1}（{2}）。", q.goal.visit.name, coordText(at.x, at.y), bearing(at.x, at.y)) : "";
+  if (at && "visit" in q.goal) return tr("\n{0}在座標 {1}（{2}）。", q.goal.visit.name, coordText(at.x, at.y), bearing(at.x, at.y));
+  // a tale: where its next part happens
+  const x = actives(me().martial?.quests).find((a) => a.id === q.id), room = "tale" in q.goal && !x?.progress ? q.goal.tale.stages[x?.stage ?? 0]?.room : undefined, to = room ? game.world.places.findRoom(room) : null;
+  return to ? tr("\n在 {0}", `${coordText(to.x, to.y)}（${bearing(to.x, to.y)}）`) : "";
 }
 function guideView(): void {
   const p = me();

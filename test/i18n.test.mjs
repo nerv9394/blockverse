@@ -114,6 +114,7 @@ test("話本: follow a book at the storyteller, read a chapter by standing where
   const at = g.world.places.findRoom(first);
   assert.ok(at, "the first chapter's room is in the world");
   p.x = at.x; p.y = at.y;
+  p.martial.roads = [g.world.placeAt(at.x, at.y).place]; // been here before: 遊歷 is another matter
   g.visited(p);
   assert.equal(p.martial.sagas.shuihu, 1);
   assert.equal(p.martial.exp, exp);

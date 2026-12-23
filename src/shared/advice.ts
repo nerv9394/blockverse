@@ -3,6 +3,7 @@
 // looks at the character's own numbers and the world as it stands, and answers with something to press.
 // It is a counsellor, not an oracle: errands are told only as the quest log tells them; people of places one has not been to are
 // placed by town only; hidden goods, secret arts and riddle words are never mentioned.
+import { nextRoads } from "./rules/roads.js";
 import { C } from "./content.js";
 import { potCap, type Fighter } from "./combat.js";
 import type { Game, Player } from "./game.js";
@@ -226,6 +227,13 @@ function newWork(g: Game, p: Player, ctx: AdviceCtx): Tip | undefined {
   return { text: tr("聽說這幾個人近來有心事：") + list.map((r) => "\n・" + (whereIs(g, p, C.npcs.get(r.npc)!, ctx)?.text ?? "") + (r.topic ? tr("跟他提一提「{0}」。", r.topic) : r.quest.askTopic ? tr("去跟他聊聊。") : tr("問問他「任務」。"))).join(""), acts: [] };
 }
 
+/** From here on the world comes before the training hall (owner 2026-12-24: 「後期希望玩家去探索遊戲，練功其次，所以劇情好重要」). */
+export const LATE = 50_000;
+function roadTip(g: Game, p: Player, ctx: AdviceCtx): Tip | undefined {
+  const [r] = nextRoads(g, p, 1);
+  return r && { text: tr("離這裡最近、遊歷錄裡又還沒有的地方，在{0}。走走看，記一處新地方就長一分見識。", ctx.where(r.x, r.y)), acts: [] };
+}
+
 /** What to do now, the most pressing first; three things at most. */
 export function counsel(g: Game, p: Player, ctx: AdviceCtx): Advice {
   const m = p.martial!;
@@ -237,8 +245,9 @@ export function counsel(g: Game, p: Player, ctx: AdviceCtx): Advice {
     }
   }
   const quests = questTips(g, p, ctx), ready = quests.length ? quests.filter((_, i) => i < actives(m.quests).filter((x) => C.quests.has(x.id) && g.questReady(p, x)).length) : [];
-  const first = quests.length ? undefined : firstSteps(g, p, ctx);
-  const tips = [...hurtTips(g, p, ctx), ...ready, first, enableTip(p), trainTip(g, p, ctx), neiliTip(g, p, ctx), gearTip(g, p, ctx), ...quests.slice(ready.length), quests.length || first ? undefined : newWork(g, p, ctx),
+  const late = m.exp >= LATE, first = quests.length || late ? undefined : firstSteps(g, p, ctx);
+  const roads = late ? [ready.length ? undefined : quests[0] ?? newWork(g, p, ctx), roadTip(g, p, ctx)] : [];
+  const tips = [...hurtTips(g, p, ctx), ...ready, first, ...roads, enableTip(p), trainTip(g, p, ctx), neiliTip(g, p, ctx), gearTip(g, p, ctx), ...(late ? [] : [...quests.slice(ready.length), quests.length || first ? undefined : newWork(g, p, ctx)]),
     m.money >= 2_000 && m.money > m.bank ? { text: tr("你身上帶著{0}，死了會掉，先存進錢莊吧。", formatMoney(m.money)), acts: [] } : undefined].filter((x): x is Tip => !!x);
   const top = tips.slice(0, 3);
   if (!top.length) { const w = newWork(g, p, ctx); if (w) top.push(w); }

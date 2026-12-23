@@ -72,6 +72,7 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "wd-disanyan", line: "第三隻眼，是用來看自己的。" },
     { quest: "cs-guifan", line: "上山的時候叫問道，下山的時候叫回首。是同一塊石頭。" },
     { quest: "cs-shitou", line: "練了一輩子快的。跟著小石頭走，要慢。" },
+    { quest: "dt-6", line: "他量過天下的路，只有回家那一段，忘了畫。" },
     { quest: "cs-zhangcheng", line: "求了一輩子長生，原來是要長成。" },
   ] },
 ];

@@ -36,6 +36,7 @@ import { fishingRules } from "./rules/fishing.js";
 import { journeyTick, noteStation, travelRules } from "./rules/travel.js";
 import { allyRules, allyTick, part } from "./rules/ally.js";
 import { loseThrone, takeThrone, throneDay, throneRules } from "./rules/throne.js";
+import { newRoad } from "./rules/roads.js";
 import { sagaAct, sagaGuest, sagaRules, sagaStep } from "./rules/saga.js";
 import { recallRules } from "./rules/recall.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, gapOf, guardOf, partyRules } from "./rules/party.js";
@@ -1755,6 +1756,7 @@ export class Game {
     this.secretCheck(p);
     taleArrive(this, p, step);
     noteStation(this, p);
+    newRoad(this, p);
     sagaStep(this, p);
     for (const act of actives(p.martial?.quests)) {
       const q = C.quests.get(act.id);

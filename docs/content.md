@@ -605,3 +605,13 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   practice alike), each for 1 + level/25 潛能. Skills keep up with 經驗 again, four fifths of the time no longer goes on sleeping.
 - `node tools/ready.mjs [from] [to]`: at what 經驗 each errand to kill can be won 2 times in 5 through the real rules. `minExp` was set to about 0.55 to 0.7 of it for 28 of them; not where it would shut someone in (落胎泉 for one with child, the 武舉) nor for a two-sided one that opened at 0 (one would see only the easy side, and close the other unawares) (some opened at 0 and wanted 90,000 to a million, some opened too late).
 - 鄧車 takes a pupil after 除錦毛鼠 or 張網待鼠 (`needQuest.or`): the first alone wanted 400,000 經驗.
+
+## 遊歷 and 《空白處》: the late game (2026-12-24)
+- Owner: 「後期 希望玩家去探索遊戲 練功其次。 所以劇情好重要」.
+- 遊歷 (rules/roads.ts): the first time in each of the 150 places gives 經驗 (1 % of one's own at the middle distance, 40 to 3,000) and half as much 潛能; nothing within 12 steps of the
+  town; `Martial.roads` keeps the names. 任務 → 遊歷錄: how many of all, the three nearest not seen (way and 座標 only, no name), where one has been, where stories are left.
+- A story pays at least 1.5 % of one's own 經驗, at most 9,000 (was 1 %, 4,000).
+- 指引 from 50,000 (`LATE`, advice.ts): a story and the nearest unseen place come before training; hurts and errands ready to report still come first.
+- 《空白處》 (`dt-1..6`, 50k 80k 120k 170k 230k 300k): 畫地圖的老人 (`huitu`, 清風茶館) has five blanks on his map: 登州, 通天河, 幽州, 南中, 靈山. His wife went to see them for him
+  and left a drawn lamp in each. The sixth is by 洞庭湖, near the town: home. Where places lie differs from world to world, so the texts name no direction but
+  east for 登州 and west for 通天河 and 靈山 (true of every seed), and no distance. No fight in it; what one tells him decides what he draws. Gives the charm 沒畫完的地圖 (`bantu`).

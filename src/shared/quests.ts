@@ -157,7 +157,7 @@ export function goalText(q: QuestDef, progress: number, itemName: (id: string) =
 
 /** Share of one's own 經驗 (and of it again, for 潛能) that a story is worth at the least, and the most that can come to. Survey of
  *  2026-12-23 (owner: 「先改善任務」): 305 of 425 errands are open from the start and paid a master what they pay a beginner. */
-export const STORY_SHARE = 0.01, STORY_MOST = 4_000;
+export const STORY_SHARE = 0.015, STORY_MOST = 9_000; // (owner 2026-12-24: late on, stories and roads before training)
 /** What a story pays someone of this much 經驗: never less than its record says. (Jobs that repeat pay what they pay.) */
 export function grown(r: { exp?: number; pot?: number }, exp: number): { exp?: number; pot?: number } {
   const least = Math.min(STORY_MOST, Math.floor(exp * STORY_SHARE));

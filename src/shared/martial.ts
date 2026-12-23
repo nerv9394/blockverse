@@ -44,6 +44,8 @@ export interface Martial {
   tribulation?: { left: number; to: number };
   /** 車馬行 stood at (NPC ids): where a 轎 or a horse can take you. */
   stations?: string[];
+  /** 遊歷: places one has been to, by name (rules/roads.ts). */
+  roads?: string[];
   /** 話本 followed: book id -> chapters read (rules/saga.ts). */
   sagas?: Record<string, number>;
   /** Small things of the 話本 chapters done (`SagaChapter.act`): "book:title". */

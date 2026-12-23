@@ -32,7 +32,7 @@ export default {
     // the public world's 意見箱, read-only, for the developer to check (bug reports and ideas)
     if (url.pathname === "/feedback") return env.ROOMS.get(env.ROOMS.idFromName(PUBLIC)).fetch(req);
     // what the people of the public world have learnt to say, for the developer to look over
-    if (url.pathname === "/learned") return env.ROOMS.get(env.ROOMS.idFromName(PUBLIC)).fetch(req);
+    if (url.pathname === "/learned" || url.pathname === "/learned/try") return env.ROOMS.get(env.ROOMS.idFromName(PUBLIC)).fetch(req);
     const m = url.pathname.match(/^\/room\/([a-z0-9]+)$/);
     if (!m) return new Response("Blockverse room server", { headers: { "content-type": "text/plain; charset=utf-8" } });
     if (!CODE.test(m[1])) return new Response("bad room code", { status: 400 });
@@ -80,7 +80,7 @@ export class Room {
   async open(url) {
     if (this.hs) return true;
     let meta = await this.state.storage.get("meta");
-    const isPublic = ["/feedback", "/learned", `/room/${PUBLIC}`].includes(url.pathname);
+    const isPublic = ["/feedback", "/learned", "/learned/try", `/room/${PUBLIC}`].includes(url.pathname);
     if (!meta && isPublic) {
       meta = { pass: "", seed: PUBLIC_SEED, gen: CURRENT_GEN, created: Date.now(), public: true };
       await this.state.storage.put("meta", meta);
@@ -128,6 +128,7 @@ export class Room {
     if (!(await this.open(url))) return new Response("no such room", { status: 404 });
     if (url.pathname === "/feedback") return this.feedback();
     if (url.pathname === "/learned") return this.learnt();
+    if (url.pathname === "/learned/try") return new Response(await this.minds.tryOut(this.game, Number(url.searchParams.get("n") ?? 0)), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
     if (req.headers && req.headers.get("Upgrade") !== "websocket") return new Response("websocket only", { status: 426 });
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);

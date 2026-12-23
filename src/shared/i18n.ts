@@ -30,7 +30,7 @@ export const TEXT_PATHS: Record<string, string[]> = {
   degrees: ["name", "call"],
   destinies: ["name", "desc", "hints.[]"],
   genders: ["name"],
-  races: ["name", "hint"],
+  races: ["name", "hint", "look"],
   items: ["name", "desc"],
   liquids: ["name"],
   meals: ["name", "text", "end"],

@@ -3005,12 +3005,15 @@ function askRace(): void {
   list.className = "wizopts";
   list.append(...C.races.list().map((r) => {
     const b = wizButton("", () => { wizard!.race = r.id; out(`> ${r.name}`, "echo"); askGender(); }, "opt");
-    b.innerHTML = `<b></b><small></small>`;
+    b.innerHTML = `<b></b><small></small><small class="gain"></small>`;
     b.querySelector("b")!.textContent = r.name;
     b.querySelector("small")!.textContent = r.hint;
+    // what it comes to, plainly: the gifts, and what is learnt a little faster
+    const gifts = ATTRS.filter(([a]) => r.bonus[a]).sort(([x], [y]) => r.bonus[y]! - r.bonus[x]!).map(([a, name]) => `${tr(name)}${r.bonus[a]! > 0 ? "+" : "−"}${Math.abs(r.bonus[a]!)}`).join(" ");
+    b.querySelector(".gain")!.textContent = [gifts, r.perk ? tr("學{0}快一點", r.perk.skills.map((x) => tr(C.skills.get(x)?.name ?? x).replace(/^(?:基本|Basic )/, "")).join(tr("、"))) : ""].filter(Boolean).join("・");
     return b;
   }));
-  wizCard(1, tr("{0}，你出身哪一族？", wizard!.name ?? ""), tr("種族會稍稍改變你的天賦。"), [list]);
+  wizCard(1, tr("{0}，你出身哪一族？", wizard!.name ?? ""), tr("種族會稍稍改變你的天賦，也有各自學得快的功夫。差別不大，喜歡哪一族就選哪一族。"), [list]);
 }
 
 function askGender(): void {

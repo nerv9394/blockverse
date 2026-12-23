@@ -927,3 +927,5 @@ body:not(.fighting) .views > .live > p.box { background: #1b1610; }
 @keyframes pondering { 50% { opacity: .55; } }
 /* English in a book face: on an iPhone it fell to Times (owner's screenshot from itch.io, 2026-12-23) */
 html[lang="en"] { --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Noto Serif TC", "Songti TC", "STSong", serif; }
+/* the peoples one may be born to: what it comes to, under the words */
+.wiz .wizbtn.opt small.gain { color: #9fd8c4; font-size: 12.5px; }

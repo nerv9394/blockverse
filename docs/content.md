@@ -552,3 +552,7 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   (月影), 須菩提 and 羅真人 (one source), 呂洞賓 (five star seas), 華佗 (body cultivation), 公孫勝 (wards and arrays), 礦頭 (spirit stones), 楊老闆 (rings), 茶婆 (speaking jade), 湯隆
   (grades by colour), 南極仙翁 (spirit veins). Do not gather them in one place. Setting, not story: he said 「多世設，文章內容不要扯太多」, so lines about its people were
   taken out again; only 說書先生 names the book.
+
+## Peoples (種族; owner 2026-12-23: 「if we can add more race?」)
+- Ten in data/races.ts: 人類, 山民, 林族, and from the old books 羽民 (《山海經》), 鮫人 (《博物志》), 龍伯族 (《列子》), 君子國人 (《鏡花緣》), 青丘狐裔, 九黎族, 不死民裔 (《山海經》). Gifts sum to
+  nothing, at most 3 either way; `perk` is 8 % more from lessons, practice and books in one or two skill families, a point at least; `look` is seen with 看 and told to the AI.

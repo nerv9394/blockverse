@@ -64,3 +64,13 @@ test("a name is eight characters or sixteen letters", async () => {
   const { checkName, nameCut } = await import("../dist/shared/character.js");
   for (const ok of ["Alexander", "Maximilianus", "歐陽春風得意時也", "阿Alex"]) assert.equal(checkName(ok), null, ok); for (const no of ["歐陽春風得意時也哉", "Abcdefghijklmnopq"]) assert.match(checkName(no), /16/); assert.equal(nameCut("歐陽春風得意時也", 15), "歐陽春風得意時");
 });
+test("every people: gifts that come to nothing in sum, a turn for something real, words in both languages", async () => {
+  const { traitPerk, describeCharacter } = await import("../dist/shared/character.js"), learn = (race, skill) => traitPerk({ race }, skill, (id) => C.skills.get(id)?.basic?.[0], (id) => !!C.skills.get(id)?.art);
+  assert.ok(C.races.size >= 10);
+  for (const r of C.races.list()) {
+    assert.equal(Object.values(r.bonus).reduce((a, b) => a + b, 0), 0, r.id); assert.ok(Object.values(r.bonus).every((v) => Math.abs(v) <= 3)); assert.ok(r.perk && r.perk.pct <= 8, r.id); for (const k of r.perk.skills ?? []) assert.ok(C.skills.has(k), k);
+    for (const x of [r.name, r.hint, r.look].filter(Boolean)) assert.ok(LOCALE_EN.dict[x], x);
+    const g = new Game("race", 53); g.addPlayer("p", "x"); assert.ok(g.apply({ type: "create", player: "p", name: "阿甲", race: r.id, gender: "male", roll: 5, total: true }).ok); if (r.look) assert.ok(describeCharacter(g.players.get("p").character).includes(r.look));
+  }
+  assert.equal(learn("yumin", "dodge"), 8); assert.equal(learn("yumin", "yanzifei"), 8, "the arts that stand on it too"); assert.equal(learn("yumin", "sword"), 0); assert.equal(learn("human", "parry"), 8); assert.equal(learn("human", "sword"), 0);
+});

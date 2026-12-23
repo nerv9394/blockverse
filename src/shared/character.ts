@@ -17,9 +17,10 @@ export interface RaceDef {
   hint: string;
   /** Added to rolled attributes; every race's bonuses sum to the same total, to keep balance. */
   bonus: Partial<Attributes>;
+  /** A turn for some skill families. (Not for all 武功: a perk is worth a point at least, a tenth of a lesson, however small.) */
+  perk?: { skills: string[]; pct: number };
+  look?: string;
 }
-
-
 
 export interface GenderDef { id: string; name: string }
 
@@ -90,13 +91,10 @@ export function findTraits(desc: string): string[] {
   return readTraits(desc).traits;
 }
 
-/** % more from lessons, practice and books in this skill, from a hidden trait. */
+/** % more from lessons, practice and books in this skill, from a hidden trait and from one's race. */
 export function traitPerk(c: Character | undefined, skill: string, basicOf: (id: string) => string | undefined, isArt: (id: string) => boolean): number {
-  const perk = c?.hidden ? C.traits.get(c.hidden)?.perk : undefined;
-  if (!perk) return 0;
-  if (perk.martial && !isArt(skill)) return perk.pct;
-  const fam = basicOf(skill) ?? skill;
-  return perk.skills?.includes(fam) || perk.skills?.includes(skill) ? perk.pct : 0;
+  const fam = basicOf(skill) ?? skill, of = (perk?: { skills?: string[]; martial?: boolean; pct: number }): number => (!perk ? 0 : (perk.martial && !isArt(skill)) || perk.skills?.includes(fam) || perk.skills?.includes(skill) ? perk.pct : 0);
+  return of(c?.hidden ? C.traits.get(c.hidden)?.perk : undefined) + of(c ? C.races.get(c.race)?.perk : undefined);
 }
 
 /** What some traits add, all together. */
@@ -191,5 +189,6 @@ export function describeCharacter(c: Character): string {
   const gender = C.genders.get(c.gender)?.name ?? "";
   const body = c.attrs.con >= 17 ? tr("身形壯健") : c.attrs.dex >= 17 ? tr("身手輕盈") : c.attrs.int >= 17 ? tr("一臉書卷氣") : tr("樣貌平平");
   const self = c.desc ? c.desc.trim() + "\n" : "";
-  return tr("{0}{1}是一位{2}{3}，外表看起來{4}。", self, c.name, race, gender, body);
+  const look = C.races.get(c.race)?.look;
+  return tr("{0}{1}是一位{2}{3}，外表看起來{4}。", self, c.name, race, gender, body) + (look ? tr(look) : "");
 }

@@ -120,6 +120,24 @@
     <p class="hint" id="joinHint">填上朋友給你的房號和密碼。</p>
   </div>
 </div>
+<div id="saveSheet" class="sheet" hidden>
+  <div class="sheet-card">
+    <div class="sheet-head"><strong>進度備份</strong><button class="chip" id="saveClose" aria-label="關閉">✕</button></div>
+    <section class="sect">
+      <h3 class="sheet-sub">備份</h3>
+      <p class="hint" id="saveWhat"></p>
+      <div class="row two"><button class="chip primary" id="saveFile" type="button">存成檔案</button><button class="chip" id="saveCopy" type="button">複製進度碼</button></div>
+      <p class="hint">進度碼等於你的角色，公開世界的那一個也在裡面。自己收好，不要給別人。</p>
+    </section>
+    <section class="sect">
+      <h3 class="sheet-sub">讀回</h3>
+      <div class="join"><textarea id="saveText" rows="3" placeholder="把進度碼貼在這裡，或者選檔案" autocomplete="off" spellcheck="false"></textarea></div>
+      <div class="row two"><button class="chip" id="savePick" type="button">選檔案…</button><button class="chip primary" id="saveLoad" type="button">讀回</button></div>
+      <input id="savePicker" type="file" accept=".txt,text/plain" hidden>
+      <p class="hint" id="saveNote" role="status"></p>
+    </section>
+  </div>
+</div>
 <div id="boxSheet" class="sheet" hidden>
   <div class="sheet-card">
     <div class="sheet-head"><strong id="boxLabel">投一張字條</strong><button class="chip" id="boxClose">✕</button></div>
@@ -173,6 +191,10 @@
       <div id="learntRow" class="ai-row" hidden>
         <div class="grow"><strong>學來的話</strong><br><span id="learntNote" class="hint"></span></div>
         <button id="learntBtn" type="button" class="chip">清除</button>
+      </div>
+      <div class="ai-row">
+        <div class="grow"><strong>進度備份</strong><br><span class="hint">單機進度只存在這個瀏覽器裡。備份一份，不怕被清掉，也可以搬到別的手機或電腦。</span></div>
+        <button id="backupBtn" type="button" class="chip">備份</button>
       </div>
       <div class="ai-row">
         <div class="grow"><strong>搖桿</strong><br><span class="hint">在地圖旁邊放一個搖桿，按住拖動就一直走</span></div>

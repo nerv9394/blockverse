@@ -155,6 +155,11 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
   quest names are Title Case in en.tsv; the status bars use short labels (`精（量表）` → E, V, S, F / Q). merge.mjs keeps
   what en.tsv says over the old chunks, so hand fixes in the .tsv stay.
 
+## Backup (2026-12-23)
+- A save lives in one browser, and an iPhone may clear it (after a week away; sooner for a game inside itch.io's page). ☰ → 設定 → 備份 (`#saveSheet`, client/backup.ts): one line `FCJH1:` + base64 of the
+  gzipped save, the places seen and the public world's uid and key, as a file, a phone's share sheet or the clipboard; read back from the same page, asked twice before it covers a world that is there.
+  Told once (`remindBackup`), at 40 經驗. A browser that will not store says so (`saveFailed`). Whoever has the code is that player: the page says to give it to no one.
+
 ## 公開世界 and the 意見箱 (owner 2026-12-18)
 - One public world on the room server, code `public`, no password (`PUBLIC_*` in server/worker.js): made by itself on the
   first visit, seed `fangcun`, its `gen` fixed when made (the map is never updated), at most `PUBLIC_CAP` 50 people (the

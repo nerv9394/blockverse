@@ -10,7 +10,7 @@ import type { Gives, ItemDef } from "../shared/content.js";
 import { SENTENCE, helpTopic, parse, parseNumber, teachWord, verbOf, type Guess } from "../shared/commands.js";
 import { HELP_TOPICS } from "../shared/data/help.js";
 import { C } from "../shared/content.js";
-import { Game, NOTE_KINDS, canStep, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
+import { type SaveData, Game, NOTE_KINDS, canStep, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
 import { QUEST_MAX, actives } from "../shared/quests.js";
 import type { SagaChapter, SagaDef } from "../shared/data/sagas.js";
 import { degreeNames, virtueName, formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
@@ -38,6 +38,7 @@ import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
 import { CURRENT_GEN, key } from "../shared/world.js";
 import { TRAVEL, destinations, quote, stationHere, stationName } from "../shared/rules/travel.js";
 import { walledIn } from "../shared/rules/recall.js";
+import { pack, unpack, type Backup } from "./backup.js";
 import { deleteRoom, deleteWorld, listRooms, listWorlds, loadRoom, loadWorld, saveRoom, loadLearned, saveLearned, saveWorld } from "./storage.js";
 
 import { DEFAULT_LOCALE, hear, locale, setLocale, t as tr } from "../shared/i18n.js";
@@ -428,9 +429,15 @@ const me = () => game.players.get(ME)!;
 const pos = () => ({ x: me().x, y: me().y });
 
 // a room's world is kept by every member (host and guests alike), so anyone can open the room again later
+let saveFailed = false;
 function save(): void {
   if (!game) return;
-  if (mode === "local") saveWorld(game.save());
+  if (mode === "local") {
+    const ok = saveWorld(game.save());
+    // it used to fail in silence (storage full, or forbidden in this page)
+    if (!ok && !saveFailed && me()?.character) out(tr("這個瀏覽器存不了進度，關掉頁面就會不見。可以在 ☰ 的設定裡「備份」，自己收一份。"), "err");
+    saveFailed = !ok;
+  }
   else if (roomCode && !online && session && (mode === "host" || (session instanceof GuestSession && session.ready()))) saveRoom({ code: roomCode, pass: roomPass, me: ME, save: game.save() });
 }
 function scheduleSave(): void { clearTimeout(saveTimer); saveTimer = window.setTimeout(save, 600); }
@@ -1329,6 +1336,7 @@ function onEventIn(e: SessionEvent): void {
         if (e.message) out(e.message, a.type === "quest" || a.type === "report" ? "good tale" : "good");
         if (e.message && (TALK_ACTIONS.has(a.type) || (a.type === "clan" && a.op === "say"))) chatOut(e.message, "mine");
         carryOn();
+        if (a.type === "report") window.setTimeout(remindBackup, 4000);
         if (a.type === "create" || a.type === "admit") { finishCreation(); return; }
         if (a.type === "retire") { save(); startWizard(); return; }
         if (a.type === "move" || a.type === "scene") showRoom(); else { drawMap(); refreshHere(); }
@@ -2026,7 +2034,7 @@ function placeSheet(el: HTMLElement): void {
   if (!$("popup").hidden && !wizard && me()?.character) showMain();
   clearNotices();
 }
-const SHEETS = ["worldSheet", "joinSheet", "boxSheet", "noteSheet", "sagaSheet"];
+const SHEETS = ["saveSheet", "worldSheet", "joinSheet", "boxSheet", "noteSheet", "sagaSheet"];
 // a tap on the page beside an open menu puts it away (a name or a road there does what it always does)
 $("scene").addEventListener("click", (e) => { if (!$("popup").hidden && !wizard && !(e.target as HTMLElement).closest(".tapword, button, a")) showMain(); });
 
@@ -3384,6 +3392,7 @@ function openWorld(seed: string, note?: string): void {
     out(tr("歡迎回來，{0}。", me().character!.name), "sys");
     showRoom();
     showMain();
+    remindBackup();
   }
 }
 
@@ -3987,6 +3996,83 @@ $<HTMLFormElement>("cmdForm").addEventListener("submit", (e) => {
 $("menuBtn").onclick = openWorlds;
 
 $("stickBtn").onclick = cycleStick;
+// ---------- 進度備份 (client/backup.ts) ----------
+/** What would be backed up: this world of one's own, or from inside a room the one last played. */
+const ownWorld = (): SaveData | null => (mode === "local" ? (me()?.character ? game.save() : null) : loadWorld(localSeed));
+const heroOf = (s: SaveData): string => { const p = s.players.find((x) => x.character); return p?.character ? tr("{0}（{1}）・經驗 {2}", p.character.name, s.seed, p.martial?.exp ?? 0) : tr("還沒有角色（{0}）", s.seed); };
+let codeReady: Promise<string> | null = null;
+function openBackup(): void {
+  const s = ownWorld();
+  let mine: Backup["me"], been: string[] | undefined;
+  try { const uid = localStorage.getItem("blockverse.uid"), key = localStorage.getItem("blockverse.key"); if (uid && key) mine = { uid, key }; been = JSON.parse(localStorage.getItem(`blockverse.seen.${s?.seed}`) ?? "[]"); } catch { /* ignore */ }
+  // made ready before the tap: a phone lets a page copy or share only straight after one
+  $("saveWhat").textContent = [s ? heroOf(s) : "", mine ? tr("公開世界的身分") : ""].filter(Boolean).join(tr("、")) || tr("現在沒有進度可以備份。");
+  for (const id of ["saveFile", "saveCopy"]) $<HTMLButtonElement>(id).disabled = !s && !mine;
+  codeReady = s || mine ? pack({ v: 1, at: Date.now(), ...(s ? { save: s } : {}), ...(been?.length ? { seen: been } : {}), ...(mine ? { me: mine } : {}) }) : null;
+  $<HTMLTextAreaElement>("saveText").value = "";
+  $("saveNote").textContent = "";
+  delete $("saveLoad").dataset.sure;
+  $("saveSheet").hidden = false;
+  placeSheet($("saveSheet"));
+}
+const saveNote = (t: string): void => { $("saveNote").textContent = t; $("saveNote").scrollIntoView({ block: "nearest" }); };
+$("backupBtn").onclick = openBackup;
+$("saveClose").onclick = () => { $("saveSheet").hidden = true; };
+$("saveCopy").onclick = async () => {
+  const code = await codeReady;
+  if (!code) return;
+  try { await navigator.clipboard.writeText(code); saveNote(tr("複製好了（{0} KB）。貼到備忘錄或電郵裡收著。", Math.ceil(code.length / 1024))); }
+  catch { const t = $<HTMLTextAreaElement>("saveText"); t.value = code; t.focus(); t.select(); saveNote(tr("這裡不讓自動複製。進度碼已經放在框裡並選好，長按就能複製。")); }
+};
+$("saveFile").onclick = async () => {
+  const code = await codeReady;
+  if (!code) return;
+  const name = `fangcun-${new Date().toISOString().slice(0, 10)}.txt`, file = new File([code], name, { type: "text/plain" });
+  // a phone's own share sheet can put it into 檔案 or a mail; elsewhere, or where the page may not, a plain download
+  if (navigator.maxTouchPoints > 0 && navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); saveNote(tr("收好「{0}」，要用時在這裡選它讀回。", name)); return; } catch (e) { if ((e as DOMException)?.name === "AbortError") return; }
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(file); a.download = name; a.click();
+  window.setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
+  saveNote(tr("收好「{0}」，要用時在這裡選它讀回。", name) + tr("沒有下載的話，請改用「複製進度碼」。"));
+};
+$("savePick").onclick = () => $("savePicker").click();
+$<HTMLInputElement>("savePicker").onchange = async (e) => {
+  const f = (e.target as HTMLInputElement).files?.[0];
+  if (f && f.size < 8_000_000) { $<HTMLTextAreaElement>("saveText").value = await f.text(); void restore(); }
+  (e.target as HTMLInputElement).value = "";
+};
+$("saveText").addEventListener("input", () => { delete $("saveLoad").dataset.sure; });
+$("saveLoad").onclick = () => void restore();
+/** Read one back. Asked again first where it would take the place of a world that is here. */
+async function restore(): Promise<void> {
+  const b = await unpack($<HTMLTextAreaElement>("saveText").value), go = $("saveLoad");
+  if (!b) { saveNote(tr("這不是完整的進度碼。請整段貼上，從 FCJH 開頭到最後一個字。")); return; }
+  const w = b.save, takeMe = (): void => { if (b.me) try { localStorage.setItem("blockverse.uid", b.me.uid); localStorage.setItem("blockverse.key", b.me.key); } catch { /* the world itself is in */ } };
+  if (!w) { takeMe(); saveNote(tr("公開世界的身分讀回來了。再進公開世界，就是你原來的角色。")); return; }
+  const old = mode === "local" && game.world.seedText === w.seed ? ownWorld() : loadWorld(w.seed);
+  if (old?.players.some((p) => p.character) && go.dataset.sure !== w.seed) {
+    go.dataset.sure = w.seed;
+    saveNote(tr("備份：{0}\n這裡現有的：{1}\n讀回會蓋掉現有的。確定的話，再按一次「讀回」。", heroOf(w), heroOf(old)));
+    return;
+  }
+  try { Game.upgrade(structuredClone(w)); } catch { saveNote(tr("這份備份讀不出來，沒有改動任何東西。")); return; }
+  clearTimeout(saveTimer);
+  if (!saveWorld(w)) { saveNote(tr("這個瀏覽器存不了進度，沒有改動任何東西。")); return; }
+  try { if (b.seen) localStorage.setItem(`blockverse.seen.${w.seed}`, JSON.stringify(b.seen)); } catch { /* ignore */ }
+  takeMe();
+  $("saveSheet").hidden = true;
+  // written once more at the very moment: a heartbeat of the old world of that name may have saved over it
+  changeWorld(tr("讀回進度……"), () => { saveWorld(w); openWorld(w.seed, tr("進度讀回來了。")); });
+}
+/** Told once, when there is something to lose: a browser may clear what a page has stored (an iPhone after a week away). */
+function remindBackup(): void {
+  if (mode !== "local" || (me()?.martial?.exp ?? 0) < 40) return;
+  try { if (localStorage.getItem("blockverse.toldBackup")) return; localStorage.setItem("blockverse.toldBackup", "1"); } catch { return; }
+  void navigator.storage?.persist?.().catch(() => false);
+  out(tr("進度存在這個瀏覽器裡，太久沒來有可能被手機清掉。☰ → 設定 →「備份」可以自己收一份，也能搬到別的裝置。"), "sys box");
+}
 $("kbHide").onclick = () => setTyping(false);
 $("langBtn").onclick = cycleLang;
 // 清屏 left the top bar (owner 2026-12-17: 「清屏還有必要？history 同聊天分開清？」): the 記錄 and 聊天 pages each have a 清除 of

@@ -742,7 +742,7 @@ body:has(.scene.wiz) .controls { display: none; }
    so they move at different speeds, the far one drifting a little sideways (owner 2026-12-17: 「雪太密、太一致」) */
 @keyframes snowfall { from { background-position: 0 0, 0 0; } to { background-position: 0 440px, 140px 140px; } }
 /* the 世界 / join sheets fill the screen (owner 2026-12-17) */
-#worldSheet .sheet-card, #joinSheet .sheet-card, #boxSheet .sheet-card, #noteSheet .sheet-card, #sagaSheet .sheet-card { border-radius: 0; height: 100%; max-height: none; padding-top: calc(14px + env(safe-area-inset-top)); }
+#worldSheet .sheet-card, #joinSheet .sheet-card, #boxSheet .sheet-card, #saveSheet .sheet-card, #noteSheet .sheet-card, #sagaSheet .sheet-card { border-radius: 0; height: 100%; max-height: none; padding-top: calc(14px + env(safe-area-inset-top)); }
 /* the 世界 sheet tidied (owner 2026-12-17: 「ui 要執一下」): three cards (worlds, rooms, settings) with a gold-ruled heading;
    each world a row with its seed and, under it, who lives there or when it was last played, the one you are in lit jade; the
    new-world field inside the worlds card; the two everyday room buttons side by side, the rarer ones small under them; delete
@@ -929,3 +929,9 @@ body:not(.fighting) .views > .live > p.box { background: #1b1610; }
 html[lang="en"] { --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Noto Serif TC", "Songti TC", "STSong", serif; }
 /* the peoples one may be born to: what it comes to, under the words */
 .wiz .wizbtn.opt small.gain { color: #9fd8c4; font-size: 12.5px; }
+/* 進度備份 */
+#saveSheet textarea { font: 13px/1.5 ui-monospace, monospace; color: inherit; background: #1b1b1b; border: 1px solid #555; border-radius: 8px; padding: 10px; width: 100%; resize: vertical; word-break: break-all; font-size: 16px; }
+#saveSheet .row.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+#saveSheet .row.two .chip { min-height: 46px; justify-content: center; }
+#saveSheet .chip:disabled { opacity: .45; }
+#saveNote { white-space: pre-line; color: #e8dcc1; }

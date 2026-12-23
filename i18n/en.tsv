@@ -1133,6 +1133,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}（{1} 塊，{2}%）	{0} ({1} steel, {2}%)
 {0}（{1} 樣）…	{0} ({1})…
 {0}（{1}）	{0} ({1})
+{0}（{1}）・經驗 {2}	{0} ({1}) · {2} experience
 {0}（{1}）：直接打字；指令前面加 /	{0} ({1}): just type; commands need a / in front
 {0}（在辦）	{0} (in hand)
 {0}（攻下來了）	{0} (taken)
@@ -4147,6 +4148,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 偷襲誰？	Backstab whom?
 偷誰的什麼？例如 偷小二錢、steal 解毒丹 from 楊老闆	Steal what from whom? For example steal money from waiter, steal antidote pill from Boss Yang
 傘	umbrella
+備份	Back up
+備份：{0}\n這裡現有的：{1}\n讀回會蓋掉現有的。確定的話，再按一次「讀回」。	Backup: {0}\nHere now: {1}\nRestoring takes the place of what is here. If you are sure, tap Restore once more.
 催他們快走	Tell them to hurry
 傳令兵氣喘吁吁：「盟主有令！」	He pants: 'Orders from the alliance leader!'
 傳令兵道：「十八路諸侯推袁紹做盟主，可各懷心思，誰也不肯先上。」	He says: 'The eighteen lords made Yuan Shao their leader, but each has his own plan and none will go first.'
@@ -4335,6 +4338,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 公開世界	Public world
 公開世界只能建立新角色。	The public world takes new characters only.
 公開世界只能建立新角色（單機角色不能帶進來）。	The public world takes new characters only (single-player characters cannot be brought in).
+公開世界的身分	you in the public world
+公開世界的身分讀回來了。再進公開世界，就是你原來的角色。	You are yourself again in the public world: go in, and your old character is there.
 公開世界（聊天・意見箱）	Public world (chat · feedback box)
 六	6
 六六雁行	The Riddle of the Geese
@@ -5378,6 +5383,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 單廷珪道：「我使水，老魏使火，兩個人在凌州做了十年同僚，沒有一天不吵架。可是要招降他，我敢一個人進城去說。」	Shan Tinggui says: 'I use water and old Wei uses fire. Ten years we served together in Lingzhou and never a day without a quarrel. But when it came to talking him over, I went into that city alone.'
 單廷珪道：「水往低處流，人別往低處站。」	Shan Tinggui says: 'Water runs to low ground. Don't stand on any.'
 單機	Solo
+單機進度只存在這個瀏覽器裡。備份一份，不怕被清掉，也可以搬到別的手機或電腦。	Single-player progress is kept in this browser only. Keep a copy in case it is cleared, or to move to another phone or computer.
 單項天賦	An attribute
 單騎救主	Riding Alone to Save the Young Lord
 嗤的一聲，連個印子也沒有留下。土地公擦著汗說：「五百年前，天上掉下兩塊磚，帶著火。是哪個爐子的磚，我可不敢說。」	A hiss, and not even a mark. The local god mops his brow: 'Five hundred years ago two bricks fell out of the sky, still alight. As to whose furnace they came from, I daren't say.'
@@ -6353,6 +6359,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 字已經給水洗過，只剩淡淡的褐色。你唸到一半就停了。樓下馬槽旁，有人把一枝蠟燭放在地上，不知是給哪一個死去的人點的。	It has been washed, and only a faint brown is left. You stop halfway through. Below by the manger someone has set a candle on the ground. For which of the dead, there is no telling.
 存	deposit
 存 deposit <文|all>：在錢莊存錢；死了身上的錢會不見，存起來就不會	deposit <coins|all>: put money in the bank; when you die the money you carry is lost, but banked money isn't
+存成檔案	Save as a file
 孟州	Mengzhou
 孟州城。	The city of Mengzhou.
 孟州城牆	Walls of Mengzhou
@@ -7983,6 +7990,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 把西城的城門大大打開	Throw the gate of West City wide open
 把路邊的紅綾撿起來，掛在樹上	hang the red ribbon from the road on a tree
 把身上的錢換成絹，給他添上	Change your money for silk, and add it to his
+把進度碼貼在這裡，或者選檔案	Paste the code here, or choose the file
 把金印掛在樑上	hang the gold seal on the beam
 把銀子放在地上，退開	Put the silver on the ground and step back
 把錢給他們	Give them the money
@@ -8340,6 +8348,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 收下黃金	Taking the Gold
 收下龐府的銀票，對陳州的事睜一隻眼閉一隻眼	Take the Pang banknote and turn a blind eye to Chenzhou
 收回開價	Withdraw the offer
+收好「{0}」，要用時在這裡選它讀回。	Keep "{0}"; choose it here when you need it.
 收悟空	The Monkey Set Free
 收拾得乾乾淨淨的客房，壁上掛著一件藍布斗篷，說是南俠上次留下的。	Neat guest rooms. A blue cloak hangs on the wall. The Southern Hero left it last time, they say.
 收柴	Firewood
@@ -9806,6 +9815,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 沒有	none
 沒有「{0}」這一頁。說明有：{1}	There's no page "{0}". Help has: {1}
 沒有「{0}」這個指令。你是不是想打 {1}？	There's no command "{0}". Did you mean {1}?
+沒有下載的話，請改用「複製進度碼」。	 If nothing was downloaded, use Copy code instead.
 沒有人	nobody
 沒有人跟著你。	No one is following you.
 沒有座位，隨便坐。石壁上有爪印，有蹄印，也有手印。	There are no seats; sit where you like. On the wall are the marks of claws, of hooves, and of hands.
@@ -10842,6 +10852,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 現在是{0}。{1}{2}	It is now {0}.{1}{2}
 現在是晚上，四周黑沉沉的。	It is night, and all around is dark.
 現在沒有要去的地方。	There's nowhere you need to go right now.
+現在沒有進度可以備份。	There is no progress to back up now.
 琴弦	string
 瑤池	The Jade Pool
 瑤池仙女	Fairy of the Jasper Pool
@@ -13326,6 +13337,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 裴宣道：「賞罰簿在此，姓名？」	Pei Xuan says: 'This is the book of rewards and punishments. Name?'
 裴航|藍橋|雲英	Pei Hang|Blue Bridge|Yunying
 製作	Make
+複製好了（{0} KB）。貼到備忘錄或電郵裡收著。	Copied ({0} KB). Paste it into a note or a mail to keep.
+複製進度碼	Copy code
 襄陽城外	Outside Xiangyang
 襄陽城外，遠遠望得見王府裡那座高聳的沖霄樓。	Outside Xiangyang city; far off you can see the soaring Tower That Pierces the Clouds in the palace.
 襄陽王	Prince of Xiangyang
@@ -13754,6 +13767,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 讀×5	Read ×5
 讀來練{0}，最多到 {1} 級	be read to train {0}, up to level {1}
 讀哪本書？例如 讀拳經十次	Read which book? For example study Fist Manual 10
+讀回	Restore
+讀回進度……	Restoring...
 讀完	Finished
 讀書應考	Studying for the Examinations
 讀書識字	Reading and Writing
@@ -14087,7 +14102,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這一屆你勝了 {0} 場。	You won {0} bout(s) this time.
 這一屆你已經比過了，過幾天再來。	You have had your turn this time. Come back in a few days.
 這七天的賀禮已經給過你了，過幾天再來。	You have had this week's gift already. Come back in a few days.
+這不是完整的進度碼。請整段貼上，從 FCJH 開頭到最後一個字。	That is not a whole code. Paste all of it, from FCJH to the last letter.
 這件事要入夜才行，大約還要等 {0} 分鐘。你可以在這裡歇著，或者先去辦別的事。	This has to wait for night, about {0} minutes from now. Rest here, or see to something else first.
+這份備份讀不出來，沒有改動任何東西。	That backup cannot be read. Nothing was changed.
 這個世界已經更新到最新的地圖：新的地方出現了，你的武功、物品和任務都還在。	This world has been updated to the newest map: new places have appeared, and your arts, belongings and errands are all still yours.
 這個世界的人向 AI 學了 {0} 句話。這些話和原本的劇情分開存放，清除後不影響存檔。	People in this world have learnt {0} lines from the AI. They are kept apart from the written story; clearing them does not touch your save.
 這個名字不能用。	That name can't be used.
@@ -14095,6 +14112,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這個名字已經有人用了。	That name is already taken.
 這個我答不上來。換個說法，或者看看下面的。	I have no answer to that. Try other words, or see the questions below. 
 這個房號正在使用中，請再試一次。	This room code is in use; please try again.
+這個瀏覽器存不了進度，沒有改動任何東西。	This browser will not store it. Nothing was changed.
+這個瀏覽器存不了進度，關掉頁面就會不見。可以在 ☰ 的設定裡「備份」，自己收一份。	This browser will not keep your progress: it is gone when the page closes. Under ☰, Settings, Back up lets you keep a copy yourself.
 這個環境無法使用點對點連線。請改用「開房間」（經伺服器），或在一般瀏覽器開這個遊戲。	Peer-to-peer connections can't be used here. Use "Open a room" (through the server) instead, or open the game in an ordinary browser.
 這個角色已經帶入過這個世界。	This character has already been brought into this world.
 這個身份屬於另一部裝置，不能用它進來。	This identity belongs to another device and cannot be used to come in.
@@ -14111,6 +14130,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這考不了。	That cannot be tried.
 這裡	Here
 這裡不是你的地方。	This isn't your place.
+這裡不讓自動複製。進度碼已經放在框裡並選好，長按就能複製。	Copying is not allowed here. The code is in the box, selected: press and hold to copy it.
 這裡做不到。	That can't be done here.
 這裡是公開世界，主要給大家聊天交朋友（同時最多 {0} 人）。按上面的「聊天」就能跟大家說話。\n青石鎮廣場中間的老榕樹上掛著意見箱：只有那個箱子是收 bug、修正和改善意見的，開發者會定期來看、在字條下面回覆。其他世界的同一個箱子只是留言箱。	This is the public world, mainly for chatting and making friends (up to {0} people at once). Tap "Chat" at the top to talk to everyone.\nOn the old banyan in the middle of Qingshi Town's square hangs the Feedback Box: it is the only box for bug reports, fixes and ideas for improvement, and the developer comes by regularly to read them and reply under each note. The same box in any other world is just a message box.
 這裡有這裡的規矩，按「{0}」上場。	There are rules here. Tap "{0}" to begin.
@@ -14268,7 +14288,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 進到樊瑞在芒碭山頂的陣裡，任他風沙滿天，記住公孫勝的四個字	Enter Fan Rui's formation on the summit of Mangdang Mountain, and while the sand flies remember Gongsun Sheng's four words
 進士	Metropolitan Graduate
 進寨的路。	The way into the stockade.
+進度備份	Backup of your progress
+進度存在這個瀏覽器裡，太久沒來有可能被手機清掉。☰ → 設定 →「備份」可以自己收一份，也能搬到別的裝置。	Your progress is kept in this browser, and a phone may clear it after a long time away. ☰ → Settings → Back up lets you keep a copy, or move to another device.
 進度會自動存在這個瀏覽器裡，不用自己存。清除瀏覽器的資料，或者換一台手機，就看不到了。	Your progress is saved in this browser by itself. If you clear the browser's data or change phones, it will not be there. 
+進度碼等於你的角色，公開世界的那一個也在裡面。自己收好，不要給別人。	The code is your character, the one in the public world too. Keep it to yourself and give it to no one.
+進度讀回來了。	Your progress is back.
 進度（gain）：上次 gain 之後得到多少經驗和技能	gain: how much experience and skill you've gained since the last gain
 進莊的路曲曲折折，左一條右一條，看著都像活路，地上卻到處埋著竹籤、鐵蒺藜。走錯一步，就再也轉不出來。路旁有一位老人在挑柴。	The road into the manor twists and turns, one branch to the left, one to the right, every one looking like the way through, yet bamboo spikes and iron caltrops are buried everywhere. One wrong step and you'll never find your way out. An old man carrying firewood stands by the road.
 進酆都地牢，打開吉芝陀聖母的鎖	Go into the Fengdu dungeon and break the locks on Holy Mother Jizhituo
@@ -14376,6 +14400,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 選單	menu
 選文	Selecting Essays
 選文|時文|書坊|文章	selecting essays|model essays|bookshop|writing
+選檔案…	Choose file…
 遼兵	Liao Soldier
 遼兵吹著胡笳。	He plays a reed pipe.
 遼兵大營	The Liao Camp
@@ -14399,6 +14424,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 還有 {0} 人 ▾	{0} more ▾
 還沒有可以再做的指令。	There's no command to repeat yet.
 還沒有已儲存的世界。	No saved worlds yet.
+還沒有角色（{0}）	no character yet ({0})
 還童	Younger Years
 還那句「我不想死」	Give back 'I don't want to die'
 還那座你上不去的山	Give back the mountain you could not climb

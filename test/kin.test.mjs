@@ -8,7 +8,7 @@ import { MOOD } from "../dist/shared/rules/minds.js";
 import { promptFor } from "../dist/shared/mindtalk.js";
 import { HostSession } from "../dist/shared/protocol.js";
 
-MOOD.chance = 1;
+MOOD.once = false; MOOD.chance = 1;
 function world(minds = false) {
   const g = new Game("fangcun", 53); g.addPlayer("h", "江湖"); g.public = true;
   for (const [id, name] of [["p", "阿甲"], ["q", "阿乙"]]) { g.addPlayer(id, name); g.apply({ type: "create", player: id, name, race: "human", gender: "male", roll: 5, total: true }, 0); }

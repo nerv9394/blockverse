@@ -9,7 +9,7 @@ import { GuestSession } from "../dist/shared/protocol.js";
 import { DAY_MAX, PLAYER_MAX } from "../server/minds.js";
 import { checked, promptFor } from "../dist/shared/mindtalk.js";
 
-MOOD.chance = 1; // everyone in the mood, but where the mood itself is tried
+MOOD.once = false; MOOD.chance = 1; // everyone in the mood, but where the mood itself is tried
 function world() {
   const g = new Game("fangcun", 53); g.public = true; g.addPlayer("h", "江湖");
   for (const [id, name] of [["p", "阿甲"], ["q", "阿乙"]]) { g.addPlayer(id, name); g.apply({ type: "create", player: id, name, race: "human", gender: "male", roll: 5, total: true }, 0); }
@@ -128,7 +128,7 @@ test("the other nine times: small talk by kind of head, each line with its Engli
   } finally { MOOD.chance = 1; }
 });
 test("one time in ten or so, drawn once and held: asking again or otherwise never draws again", () => {
-  MOOD.chance = 0.1;
+  MOOD.chance = 0.1; MOOD.once = true;
   try {
     const { g, ask, texts } = world(), who = C.npcs.filter((n) => !n.beast && g.npcs.has(n.id)).map((n) => n.id);
     const share = who.filter((id) => inMood(g, id, "p")).length / who.length; assert.ok(share > 0.05 && share < 0.16, `share ${share}`);
@@ -138,8 +138,11 @@ test("one time in ten or so, drawn once and held: asking again or otherwise neve
     let last = "";
     for (let i = 0; i < 60; i++) { Object.assign(p, { x: s.x, y: s.y }); const r = ask(`沒人問過的事第${i}件怎麼辦`); assert.equal(g.wonders.length, 0, "sixty new questions, no new draw"); assert.ok(texts(r).includes("店小二")); const now = r.events.at(-1).text; assert.notEqual(now, last); last = now; }
     assert.ok(later() >= 1); while (!inMood(g, "xiaoer", "p")) g.time += 50;
-    ask("你最想去哪裡走走"); assert.equal(g.wonders.length, 1); ask("那你怎麼不去"); assert.equal(g.wonders.length, 1, "in the mood he goes on talking");
-  } finally { MOOD.chance = 1; }
+    ask("你最想去哪裡走走"); assert.equal(g.wonders.length, 1); assert.ok(!inMood(g, "xiaoer", "p"));
+    for (let i = 0; i < 20; i++) { ask(`另一件沒人問過的事第${i}`); assert.equal(g.wonders.length, 0, "one answer to a draw and no more"); }
+    const back = Game.load(JSON.parse(JSON.stringify(g.save()))); assert.ok(!inMood(back, "xiaoer", "p"), "nor by loading again");
+    let n = 0; while (!inMood(g, "xiaoer", "p") && n++ < 2_000) g.time += 50; assert.ok(n < 2_000, "another day he has more to say");
+  } finally { MOOD.chance = 1; MOOD.once = false; }
 });
 
 test("small slips are put right: his own name for $N, no name at all, a stray simplified character", () => {

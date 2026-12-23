@@ -183,7 +183,7 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
   checks the answer (`checked`: Traditional Chinese, length, banned names). Kept apart from the story: own store (`learned` in the room's storage,
   `blockverse.learned.<seed>` in the browser), never in a save, never before a written answer, shown with ✧, gives nothing, never fed back as fact.
   The mood (`MOOD`, owner 2026-12-23: 「按機率觸發，可能 10 次先有一次」, 「禁玩家特意觸發，決定咗會維持一段時間」): whether someone has more to say to a player is
-  drawn once for the two of them, one in ten, and held half an hour whatever is asked; in the mood he goes on talking, otherwise he tells what he learnt
+  drawn once for the two of them, one in ten, and held half an hour whatever is asked, and good for one answer only (`Game.spent`, saved; 「抽中咗就只有嗰一下，否則會被洗」); otherwise he tells what he learnt
   before, passes the time of day (data/smalltalk.ts: eight everyday matters, a written answer for each of the five kinds of heads), turns to a topic of his own,
   or shrugs (`SHRUGS`, `NO_IDEA`). Nine times in ten this is what a player hears, so it is worth writing well. Nothing on the screen or in the help says who is in the mood or how to bring it on.
   Talk (owner 2026-12-23: 「我想要 AI NPC 互動效果，其他無必要」): ⌨ 聊別的 starts a talk (`talkTo`), all that is typed goes to him until one walks off, taps 不聊了

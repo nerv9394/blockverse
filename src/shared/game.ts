@@ -415,6 +415,8 @@ export interface SaveData {
   mindDay?: number;
   learned?: Record<string, Learned[]>;
   talks?: Record<string, Turn[]>;
+  /** Draws already used (rules/minds.ts `MOOD`): in the save too, so that loading again gives no second answer. */
+  spent?: Record<string, number>;
   lives?: Record<string, Life>;
   /** Moved up from an older world generation (Game.upgrade): its journal starts from that moment, so it cannot be brought in. */
   upgraded?: boolean;
@@ -461,6 +463,7 @@ export class Game {
   learned: Record<string, Learned[]> = {};
   wonders: Wonder[] = [];
   talks: Record<string, Turn[]> = {};
+  spent: Record<string, number> = {};
   /** What people have been through in this world: memories, likings, arts taught (rules/kin.ts). */
   lives: Record<string, Life> = {};
   /** The public world (owner 2026-12-18): the box under the banyan is the 意見箱; elsewhere it is a 留言箱. */
@@ -2069,6 +2072,7 @@ export class Game {
       board: this.board.map((n) => ({ ...n })),
       ...(Object.keys(this.lives).length ? { lives: structuredClone(this.lives) } : {}),
       ...(this.public ? { public: true } : {}),
+      ...(Object.keys(this.spent).length ? { spent: { ...this.spent } } : {}),
       ...(wire ? { minds: this.minds, mindDay: this.mindDay, learned: structuredClone(this.learned), talks: structuredClone(this.talks) } : {}),
       ...(this.upgraded ? { upgraded: true } : {}),
       clans: [...this.clans.values()].map((c) => structuredClone(c)),
@@ -2099,6 +2103,7 @@ export class Game {
     g.minds = !!data.minds;
     g.mindDay = data.mindDay ?? 0;
     g.talks = structuredClone(data.talks ?? {});
+    g.spent = { ...(data.spent ?? {}) };
     for (const [id, l] of Object.entries(data.learned ?? {})) if (C.npcs.has(id) || g.players.has(id.slice(1))) g.learned[id] = l.map((x) => ({ ...x }));
     g.upgraded = !!data.upgraded;
     for (const c of data.clans ?? []) g.clans.set(c.name, structuredClone(c));

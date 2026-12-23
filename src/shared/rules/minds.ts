@@ -24,12 +24,19 @@ export const TALK_BEATS = 150, TURNS = 3;
 export interface Wonder { npc: string; k: string; said: string; uid: string }
 
 /** Whether someone has more to say than usual to this player (owner 2026-12-23: 「按機率觸發，可能 10 次先有一次」; 「禁玩家特意觸發，所以決定咗會維持一段時間」): drawn
- *  once for each two of them and held for `beats` (half an hour), so asking again, or asking something else, never draws again. Nothing shows it. */
-export const MOOD = { chance: 0.1, beats: 900 };
+ *  once for each two of them and held for `beats` (half an hour), so asking again, or asking something else, never draws again. Nothing shows it. And it is
+ *  good for one answer only (`once`; owner 2026-12-23: 「抽中咗就只有嗰一下，否則會被洗」): then he is as usual till the next draw. */
+export const MOOD = { chance: 0.1, beats: 900, once: true };
 const num = (s: string): number => [...s].reduce((a, c) => (Math.imul(a, 31) + c.codePointAt(0)!) | 0, 7);
 export function inMood(g: Game, npc: string, uid: string): boolean {
-  const who = num(`${npc}|${uid}`), part = Math.floor((g.time + (Math.abs(num(npc)) % MOOD.beats)) / MOOD.beats);
-  return hash2(who, part, g.world.seed) < MOOD.chance;
+  const who = num(`${npc}|${uid}`), part = partOf(g, npc);
+  return hash2(who, part, g.world.seed) < MOOD.chance && !(MOOD.once && g.spent[`${npc}|${uid}`] === part);
+}
+const partOf = (g: Game, npc: string): number => Math.floor((g.time + (Math.abs(num(npc)) % MOOD.beats)) / MOOD.beats);
+/** The one answer of this draw is used up, whatever comes of it. */
+function spend(g: Game, npc: string, uid: string): void {
+  for (const [k, part] of Object.entries(g.spent)) if (part < partOf(g, k.slice(0, k.lastIndexOf("|")))) delete g.spent[k];
+  g.spent[`${npc}|${uid}`] = partOf(g, npc);
 }
 /** What people say when there is nothing more to be had from them: written lines, by the kind of head they have. */
 const SHRUGS: Record<string, string[]> = {
@@ -131,6 +138,7 @@ export function wonder(g: Game, p: Player, s: Pick<NpcState, "id" | "x" | "y" | 
     return true;
   }
   if (k.startsWith("ask:") || personal) g.emit({ at: [s.x, s.y], text: tr("{0}想了想……", def.name) });
+  spend(g, s.id, p.id);
   g.wonders.push({ npc: s.id, k: old[0]?.k ?? k, said: said.slice(0, 60), uid: p.id });
   return true;
 }

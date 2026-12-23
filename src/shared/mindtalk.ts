@@ -131,8 +131,8 @@ const tidy = (x: unknown): string => (typeof x === "string" ? x.replace(/[\p{Cc}
 const goodZh = (zh: string, most: number): boolean => [...zh].length >= 6 && [...zh].length <= most && zh.includes("$N") && !BANNED.test(zh) && /[\u4e00-\u9fff]/.test(zh)
   && !PHYSIC.test(zh) && !/[<>{}\\]/.test(zh) && !/\$(?![NP])/.test(zh);
 /** The speaker is $N, though the model likes to write his name, or nothing at all. */
-function speaker(zh: string, name: string): string {
-  let t = [...zh].filter((c) => FIX.has(c)).length > 6 ? "" : [...zh].map((c) => FIX.get(c) ?? c).join("");
+function speaker(zh: string, name: string, small = false): string {
+  let t = !small && [...zh].filter((c) => FIX.has(c)).length > 6 ? "" : [...zh].map((c) => FIX.get(c) ?? c).join("");
   if (name) t = t.split(name).join("$N");
   t = t.replace(/\$N(?:\s*\$N)+/g, "$N").replace(/(\$N)\s+(?=[\u4e00-\u9fff：「])/g, "$1");
   if (t.startsWith("「")) t = `$N道：${t}`;
@@ -145,14 +145,15 @@ function speakerEn(en: string): string {
   return q ? `$N says: ${q[0]}` : "";
 }
 const goodEn = (en: string): string => (en.length < 6 || en.length > 260 || !en.includes("$N") || BANNED.test(en) || /[\u4e00-\u9fff]/.test(en) || /[<>{}\\]/.test(en) || /\$(?![NP])/.test(en) ? "" : en);
-/** The model's answer as a line that may be said, or null. `near`: who stands by, name -> id: only they may put a word in. */
-export function checked(raw: unknown, near: Record<string, string> = {}, name = ""): Said | null {
+/** `small`: Chrome's own model, for whom Chinese is not a language it is made for: simplified text is put right however much there is, and it may run on longer.
+ *  The model's answer as a line that may be said, or null. `near`: who stands by, name -> id: only they may put a word in. */
+export function checked(raw: unknown, near: Record<string, string> = {}, name = "", small = false): Said | null {
   const text = String(raw ?? "").replace(/<think>[\s\S]*?<\/think>/g, ""), at = text.indexOf("{"), end = text.lastIndexOf("}");
   if (at < 0 || end < at) return null;
   let o: { zh?: unknown; en?: unknown; mood?: unknown; by?: { name?: unknown; zh?: unknown; en?: unknown } | null };
   try { o = JSON.parse(text.slice(at, end + 1)); } catch { return null; }
-  const who = tidy(o?.by?.name), zh = speaker(tidy(o?.zh), name), bz = o?.by ? speaker(tidy(o.by.zh), who) : "";
-  if (!goodZh(zh, 90)) return null;
+  const who = tidy(o?.by?.name), zh = speaker(tidy(o?.zh), name, small), bz = o?.by ? speaker(tidy(o.by.zh), who) : "";
+  if (!goodZh(zh, small ? 120 : 90)) return null;
   const mood = Number.isInteger(o.mood) ? Math.max(-2, Math.min(2, o.mood as number)) : 0, id = Object.prototype.hasOwnProperty.call(near, who) ? near[who] : "";
   const be = goodEn(speakerEn(tidy(o?.by?.en)));
   return { zh, en: goodEn(speakerEn(tidy(o?.en))), ...(mood ? { mood } : {}), ...(id && goodZh(bz, 70) ? { by: { npc: id, zh: bz, ...(be ? { en: be } : {}) } } : {}) };

@@ -4,7 +4,7 @@ import type { Head } from "../mindtalk.js";
 
 export interface SmallTalk { id: string; words: string[]; says: Record<Head, string> }
 export const SMALLTALK: SmallTalk[] = [
-  { id: "hi", words: ["你好$", "早安", "早晨", "午安", "晚安", "近來可好", "hello", "hi there", "how are you", "good morning", "good evening", "how have you been"], says: {
+  { id: "hi", words: ["你好$", "hi$", "嗨$", "早安", "早晨", "午安", "晚安", "近來可好", "hello", "hi there", "how are you", "good morning", "good evening", "how have you been"], says: {
     child: "{0}仰起頭：「你好呀！你是從很遠的地方來的嗎？」",
     learned: "{0}欠了欠身：「閣下安好。」",
     road: "{0}抱拳：「好說，好說。有酒喝，有路走，就算好。」",

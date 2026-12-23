@@ -145,6 +145,20 @@ test("one time in ten or so, drawn once and held: asking again or otherwise neve
   } finally { MOOD.chance = 1; MOOD.once = false; }
 });
 
+test("a player's own AI has no draw, and the world tells what only got a shrug", () => {
+  MOOD.chance = 0; MOOD.once = true; try {
+    const { g, ask } = world(); const r = ask("沒人問過的事怎麼辦"); assert.equal(g.wonders.length, 0); assert.equal(g.shrugged.length, 1); assert.equal(r.events.filter((e) => e.idle).length, 1);
+    g.apply({ type: "minds", player: "h", on: true, free: true });
+    for (let i = 0; i < 5; i++) { ask(`又一件沒人問過的事${i}怎麼辦`); assert.equal(g.wonders.length, 1); assert.equal(g.shrugged.length, 0); }
+    g.apply({ type: "minds", player: "h", on: true }); ask("再來一件新鮮事好不好"); assert.equal(g.wonders.length, 0);
+  } finally { MOOD.chance = 1; MOOD.once = false; }
+});
+
+test("Chrome's own model may write simplified text through and through", () => {
+  const raw = '{"zh":"「这个嘛，说来话长，你还是问问张铁匠，他见过的东西多，听说过。」","en":"He says, \\"Ask the smith.\\""}';
+  assert.equal(checked(raw, {}, "店小二"), null); assert.equal(checked(raw, {}, "店小二", true).zh, "$N道：「這個嘛，說來話長，你還是問問張鐵匠，他見過的東西多，聽說過。」");
+});
+
 test("small slips are put right: his own name for $N, no name at all, a stray simplified character", () => {
   assert.equal(checked('{"zh":"展昭搖搖頭：「法國？展某沒聽過。」","en":"Zhan Zhao shakes his head: \\"France? Never heard of it.\\""}', {}, "展昭").zh, "$N搖搖頭：「法國？展某沒聽過。」");
   assert.equal(checked('{"zh":"$N胡屠戶皺眉道：「算不清。」","en":"x"}', {}, "胡屠戶").zh, "$N皺眉道：「算不清。」");

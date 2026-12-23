@@ -29,6 +29,7 @@ export interface Wonder { npc: string; k: string; said: string; uid: string }
 export const MOOD = { chance: 0.1, beats: 900, once: true };
 const num = (s: string): number => [...s].reduce((a, c) => (Math.imul(a, 31) + c.codePointAt(0)!) | 0, 7);
 export function inMood(g: Game, npc: string, uid: string): boolean {
+  if (g.mindFree) return true;
   const who = num(`${npc}|${uid}`), part = partOf(g, npc);
   return hash2(who, part, g.world.seed) < MOOD.chance && !(MOOD.once && g.spent[`${npc}|${uid}`] === part);
 }
@@ -133,8 +134,9 @@ export function wonder(g: Game, p: Player, s: Pick<NpcState, "id" | "x" | "y" | 
   if (old.length && g.rand() >= again) { const l = old[Math.floor(g.rand() * old.length)]; utter(g, s, def, l, p.name); felt(g, s.id, p.id, l); return true; }
   if (!more) {
     // the usual: a word or two and no more
-    if (k.startsWith("own:")) g.emit({ at: [s.x, s.y], text: remembers(g, def, p) });
-    else if (/^(?:ask|say):/.test(k)) g.emit({ at: [s.x, s.y], text: smallTalk(def, said) ?? shrug(g, s.id, def, p.id) });
+    if (/^(?:own|ask|say):/.test(k)) g.shrugged.push({ npc: s.id, k, said: said.slice(0, 60), uid: p.id });
+    if (k.startsWith("own:")) g.emit({ idle: true, at: [s.x, s.y], text: remembers(g, def, p) });
+    else if (/^(?:ask|say):/.test(k)) g.emit({ idle: true, at: [s.x, s.y], text: smallTalk(def, said) ?? shrug(g, s.id, def, p.id) });
     return true;
   }
   if (k.startsWith("ask:") || personal) g.emit({ at: [s.x, s.y], text: tr("{0}想了想……", def.name) });
@@ -144,7 +146,7 @@ export function wonder(g: Game, p: Player, s: Pick<NpcState, "id" | "x" | "y" | 
 }
 
 export function mindRules(g: Game, a: Action): Result | undefined {
-  if (a.type === "minds") { g.minds = a.on === true; if (Number.isInteger(a.day)) g.mindDay = a.day!; return { ok: true }; }
+  if (a.type === "minds") { g.minds = a.on === true; g.mindFree = a.on === true && a.free === true; if (Number.isInteger(a.day)) g.mindDay = a.day!; return { ok: true }; }
   if (a.type !== "utter") return undefined;
   const s = bodyOf(g, String(a.npc)), def = s?.def, asker = g.players.get(String(a.who)), who = asker?.name ?? tr("有人");
   if (!g.minds || !s || !def || typeof a.k !== "string" || a.k.length > 40 || typeof a.zh !== "string") return { ok: false };

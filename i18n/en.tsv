@@ -5,6 +5,7 @@
 \n  狀況：{0}	\n  Condition: {0}
 \n  錢：{0}	\n  Money: {0}
 \n  飽食：{0}（還有約 {1} 分鐘）	\n  Meal: {0} (about {1} more minutes)
+\n上次沒答成：{0}	\nLast time nothing came: {0}
 \n他把你當朋友。	\nHe counts you a friend.
 \n他看你的眼神帶著怨氣。	\nHe looks at you with a grudge.
 \n他記得：{0}。	\nHe remembers: {0}.
@@ -23,6 +24,7 @@
 \n記下的線索：	\nClues noted:
 \n說書先生在{0}，按「帶路」自己走過去。	\nThe storyteller is {0}; tap "Lead the way" to walk there.
 \n身上沒有吃的，也沒有藥。站著不動，氣和精也會慢慢回復。	\nYou have no food and no medicine. Stand still and vigour and essence come back slowly.
+\n這次開頁之後：答了 {0} 句，{1} 次沒答成。	\nSince this page was opened: {0} answers, {1} times nothing came.
 \n（{0}打量你一眼，沒有再說下去。這件事你還扛不起，經驗到 {1} 再來。）	\n({0} looks you over and says no more. This is beyond you yet. Come back when your experience is {1}.)
 \n（動手之前，先按對方→「估量」看看他有多強。氣快見底了就按「逃走」。錢存進錢莊就不會丟。先按「休養」把傷養好，再練幾級功夫去找他算帳。）	\n(Before a fight, tap the other one, then Size up, to see how strong they are. When your Vitality runs low, tap Flee. Money in the bank is not lost. Tap Rest to mend, train a few levels, and then go back and settle the score.)
 \n（從此再也辦不成：{0}）	\n(It can never be done now: {0})
@@ -794,6 +796,7 @@ AI 理解為：{0}	AI understood: {0}
 AI 這次沒有回答，再問一次看看。	The AI gave no answer this time. Try asking again.
 AI 還沒開。它要用電腦上的 Chrome，在 ☰ 選單的「AI 幫手」打開。遊戲裡的事，問軍師就行。	The AI is off. It needs Chrome on a computer; turn it on under AI helper in the ☰ menu. For the game itself, the Strategist will do.
 AI：	AI: 
+Chrome AI 開好了。沒有現成答案的話，會由它來回答，前面有「✧ AI」。	Chrome AI is on. Where no answer was written, it answers, marked "✧ AI".
 name|名字|你係邊個|你是誰	name|your name|who are you|who is it
 score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}\n你募了 {1} 名兵丁（花了{2}），現在帶著 {3} 人。	{0}\nYou recruit {1} soldiers (costing {2}), and now lead {3} men.
@@ -1495,6 +1498,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ✓ 脫下{0}	✓ Take off {0}
 ✓ 親手試過：{0}	✓ Tried: {0}
 ✓ 走過	✓ Done
+✧ 開 Chrome AI	✧ Turn on Chrome AI
 ✧：在公開世界，或者單機開了「AI 幫手」時，人們偶爾會說出沒有寫在劇情裡的話，前面有「✧」。那是由 AI 按他的性情和見識想出來的，只是遊戲裡的虛構回應，不可作真實參考，也不會影響任務	✧: in the public world, or in your own with the AI helper on, people now and then say something that is not in the written story, marked ✧. An AI thinks it up from their temper and wits; it is fiction within the game, not real information, and never affects errands
 　{0}（師父：{1}）	  {0} (master: {1})
 　〔{0} {1} 級，你有 {2}〕	  [{0} level {1}, you have {2}]
@@ -6905,6 +6909,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 已開啟	on
 已開啟：我看不懂你打的內容時，會用這台裝置裡的 Chrome AI 自動轉成指令。	On: when I can't understand what you type, this device's Chrome AI will turn it into a command automatically.
 已開啟：指令照常執行，不經過 AI。只有完全看不懂的句子，才請這台電腦的 Chrome AI 猜你的意思，會動手或花錢的事先問過你。也可以問它任何事：打「ai 你的問題」。	On: commands run as usual and never go through the AI. Only a line the game cannot read at all is given to this computer's Chrome AI to guess, and it asks you first before anything that fights or spends. You can also ask it anything: type "ai your question".
+已開啟：指令照常執行，不經過 AI。只有完全看不懂的句子，才請這台電腦的 Chrome AI 猜你的意思，會動手或花錢的事先問過你。你問人的話沒有現成答案時，也由它來回答，前面有「✧ AI」。	On: commands run as usual, without the AI. Only a line nobody can read is given to this computer's Chrome AI to guess, and anything that fights or spends asks you first. When you ask someone a thing no answer was written for, it answers too, marked "✧ AI".
 已開啟：指令照常執行，不經過 AI。只有完全看不懂的句子，才請這台電腦的 Chrome AI 猜你的意思，會動手或花錢的事先問過你。單機世界的人也會用它來想出自己的回應。	On: commands run as usual and never go through the AI. Only a line the game cannot read at all is given to this computer's Chrome AI to guess, and it asks you first before anything that fights or spends. People in your own world also use it to think up their own answers.
 已關閉	off
 巳	Si
@@ -7525,6 +7530,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 我替他	in his place
 我的世界（單機）	My worlds (single-player)
 我看見	I saw
+我自己	You
 我要	I want it
 或	or
 截教|有教無類	Jie teaching|turning no one away
@@ -9182,6 +9188,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 正在打鬥，還練什麼！	In the middle of a fight, and you want to practise!
 正在打鬥，還釣什麼魚！	In the middle of a fight, and you want to go fishing!
 正在準備 AI……	Preparing the AI...
+正在準備 Chrome AI……第一次要下載模型，可能要好一會兒。	Getting Chrome AI ready... The first time it downloads the model, which can take a good while.
 正在評定「{0}」……（看看能力有沒有超出經驗所容許的上限）	Assessing "{0}"... (checking that no ability goes past what its experience allows)
 正在連去房 {0}……	Connecting to room {0}...
 正在連去線上房 {0}……	Connecting to online room {0}...
@@ -11523,6 +11530,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 答應	agree
 答應女王的婚事，留在女國為王	Accept the Queen's hand and stay in the Women's Kingdom as king
 答應組隊	Team up: yes
+答案不合用：{0}	an answer that would not do: {0}
 筵宴|哥哥|宋太公	Feasts|My brother|Father
 筷	chopsticks
 算了	think better
@@ -13790,6 +13798,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這個環境無法使用點對點連線。請改用「開房間」（經伺服器），或在一般瀏覽器開這個遊戲。	Peer-to-peer connections can't be used here. Use "Open a room" (through the server) instead, or open the game in an ordinary browser.
 這個角色已經帶入過這個世界。	This character has already been brought into this world.
 這個身份屬於另一部裝置，不能用它進來。	This identity belongs to another device and cannot be used to come in.
+這台裝置用不到 Chrome AI（要電腦版 Chrome，而且電腦夠快）。公開世界的人照樣會用伺服器的 AI，大約十次有一次。	Chrome AI is not available on this device (it needs Chrome on a fairly fast computer). People in the public world still use the server's AI, about one time in ten.
 這台裝置的 Chrome 有內建 AI，可以幫你把自由的說法轉成指令（不用上網、免費）。	This device's Chrome has built-in AI that can turn free phrasing into commands (offline, free).
 這台裝置的 Chrome 有內建 AI，第一次開啟要下載模型（數 GB，請用 Wi-Fi）。	This device's Chrome has built-in AI; turning it on the first time downloads a model (several GB; please use Wi-Fi).
 這是這個世界的留言箱，只有這個世界裡的人看得到。報 bug 和意見請到公開世界的意見箱。	This is this world's message box; only people in this world can read it. Bug reports and ideas go in the public world's Feedback Box.
@@ -13827,7 +13836,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這裡的人只會答他們本來知道的事。要他們自己想出回應，可以到公開世界，或者在電腦的 Chrome 打開「AI 幫手」。	People here only answer what they already know. To have them think up answers, go to the public world, or turn on the AI helper in Chrome on a computer.
 這裡的人會學說話：問他們沒人問過的事、做個動作、送樣東西，他們會自己想出反應（由 Cloudflare 的 AI 代想），並且記住。你對他們說的話會送去 Cloudflare 處理，也可能留在這個世界，請不要寫個人資料。	People here learn to talk. Ask them what no one has asked, make a gesture, or give them something, and they will think of an answer (Cloudflare's AI thinks for them) and remember it. What you say to them is sent to Cloudflare and may stay in this world, so please leave out anything personal.
 這裡的人會學說話：問他們沒人問過的事、做個動作、送樣東西，他們會自己想出反應（由 Cloudflare 的 AI 代想），並且記住；這種話前面有「✧」，不是原本的劇情。你對他們說的話會送去 Cloudflare 處理，也可能留在這個世界，請不要寫個人資料。	People here learn to talk. Ask them what no one has asked, make a gesture, or give them something, and they will think of an answer (Cloudflare's AI thinks for them) and remember it. Such lines are marked ✧ and are not part of the written story. What you say to them is sent to Cloudflare and may stay in this world, so please leave out anything personal.
-這裡的人有時會說出沒有寫在劇情裡的話，前面有「✧」：那是由 Cloudflare 的 AI 按他的性情想出來的虛構回應，不可作真實參考。你對他們說的話可能會送去 Cloudflare 處理，也可能留在這個世界，請不要寫個人資料。	People here sometimes say things that are not in the written story, marked ✧: fictional replies that Cloudflare's AI thinks up from their temper, not real information. What you say to them may be sent to Cloudflare and may stay in this world, so please leave out anything personal.
+這裡的人有時會說出沒有寫在劇情裡的話，前面有「✧ AI」：那是由 Cloudflare 的 AI 按他的性情想出來的虛構回應，不可作真實參考。你對他們說的話可能會送去 Cloudflare 處理，也可能留在這個世界，請不要寫個人資料。	People here sometimes say things that are not in the written story, marked ✧: fictional replies that Cloudflare's AI thinks up from their temper, not real information. What you say to them may be sent to Cloudflare and may stay in this world, so please leave out anything personal.
 這裡的土比鐵還硬，拿刀也劃不出印子。只有一塊地方，軟軟的，像剛剛合上的嘴。	The earth here is harder than iron: a knife leaves no mark. Only one spot is soft, like a mouth that has just closed.
 這要{0} {1} 級才做得來。	That takes {0} at level {1}.
 這道門已經鎖上了。	The door is already locked.
@@ -14087,6 +14096,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 還我命來	give me back my life
 還是你想	Or did you mean to
 還是溫的。帳外鼓聲震天，帳裡沒有人說話，十八個人都看著那一縷熱氣，看它能不能撐到有人掀開帳門。	Still warm. The drums shake heaven outside, and in here no one speaks. Eighteen men watch one thread of steam, to see if it will last till someone lifts the flap.
+還有 {0} 人 ▾	{0} more ▾
 還沒有可以再做的指令。	There's no command to repeat yet.
 還沒有已儲存的世界。	No saved worlds yet.
 還童	Younger Years
@@ -14473,8 +14483,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 錢莊	money shop
 錢莊|存錢|取錢	bank|deposit|withdraw
 錢莊門面不大，但櫃檯用厚厚的鐵木造成，後面的夥計一邊點銀兩一邊打量著你。	The bank's front is small, but the counter is made of thick ironwood, and the clerk behind it counts silver while sizing you up.
-錢：{0}　共 {1} 樣東西	Money: {0}  {1} kinds of things
-錢：{0}　身上沒有別的東西。	Money: {0}  Nothing else on you.
+錢：{0}　共 {1} 樣東西	Money: {0}. {1} kinds of things
+錢：{0}　身上沒有別的東西。	Money: {0}. Nothing else on you.
 錦囊	brocade bag
 錦毛劍法	Brocade Fur Sword
 錦毛小築	Brocade Lodge

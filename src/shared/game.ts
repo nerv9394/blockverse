@@ -71,7 +71,7 @@ export type Action =
   /** Sent by the host when a guest's link breaks or comes back (never by guests). */
   | { type: "presence"; player: string; online: boolean }
   /** The room server only (rules/minds.ts): people may learn new answers, or not; and a line one of them has just thought of. */
-  | { type: "minds"; player: string; on: boolean; day?: number }
+  | { type: "minds"; player: string; on: boolean; day?: number; free?: boolean }
   /** People live by the players' rules (rules/kin.ts): try someone in an art, pass one on; and whether one stays among them when offline. */
   | { type: "exam" | "teach"; player: string; target: string; skill: string }
   | { type: "stand"; player: string; on: boolean }
@@ -260,6 +260,8 @@ export interface GameEvent {
   scene?: true;
   /** Words a person learnt from an AI (rules/minds.ts), no part of the written story: shown with a mark. */
   learnt?: true;
+  /** Only small talk or a shrug (rules/minds.ts): what `Game.shrugged` stands for. */
+  idle?: true;
 }
 
 export function seesEvent(e: GameEvent, p: Player): boolean {
@@ -413,6 +415,7 @@ export interface SaveData {
   public?: boolean;
   minds?: boolean;
   mindDay?: number;
+  mindFree?: boolean;
   learned?: Record<string, Learned[]>;
   talks?: Record<string, Turn[]>;
   /** Draws already used (rules/minds.ts `MOOD`): in the save too, so that loading again gives no second answer. */
@@ -460,8 +463,12 @@ export class Game {
   /** Public world (rules/minds.ts): may people think of new answers now, what each has learnt, and what the last action left them wondering at. */
   minds = false;
   mindDay = 0;
+  /** No draw (`MOOD`): the thinking is done on the player's own computer. */
+  mindFree = false;
   learned: Record<string, Learned[]> = {};
   wonders: Wonder[] = [];
+  /** What this action asked that only got small talk or a shrug (never saved): a player's own AI may do better, on his screen. */
+  shrugged: Wonder[] = [];
   talks: Record<string, Turn[]> = {};
   spent: Record<string, number> = {};
   /** What people have been through in this world: memories, likings, arts taught (rules/kin.ts). */
@@ -622,7 +629,7 @@ export class Game {
   /** Apply an action; successful ones are added to the journal with time `t`. */
   apply(a: Action, t = 0): Result {
     this.events = [];
-    this.wonders = [];
+    this.wonders = []; this.shrugged = [];
     this.rolls = 0;
     a = localizeAction(a);
     const r = this.rules(a);
@@ -2073,7 +2080,7 @@ export class Game {
       ...(Object.keys(this.lives).length ? { lives: structuredClone(this.lives) } : {}),
       ...(this.public ? { public: true } : {}),
       ...(Object.keys(this.spent).length ? { spent: { ...this.spent } } : {}),
-      ...(wire ? { minds: this.minds, mindDay: this.mindDay, learned: structuredClone(this.learned), talks: structuredClone(this.talks) } : {}),
+      ...(wire ? { minds: this.minds, mindDay: this.mindDay, ...(this.mindFree ? { mindFree: true } : {}), learned: structuredClone(this.learned), talks: structuredClone(this.talks) } : {}),
       ...(this.upgraded ? { upgraded: true } : {}),
       clans: [...this.clans.values()].map((c) => structuredClone(c)),
       npcs: [...this.npcs.values()].map((n) => structuredClone(n)),
@@ -2102,6 +2109,7 @@ export class Game {
     g.public = !!data.public;
     g.minds = !!data.minds;
     g.mindDay = data.mindDay ?? 0;
+    g.mindFree = data.mindFree === true;
     g.talks = structuredClone(data.talks ?? {});
     g.spent = { ...(data.spent ?? {}) };
     for (const [id, l] of Object.entries(data.learned ?? {})) if (C.npcs.has(id) || g.players.has(id.slice(1))) g.learned[id] = l.map((x) => ({ ...x }));

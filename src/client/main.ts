@@ -32,7 +32,7 @@ import { bodyOf, type Wonder } from "../shared/rules/minds.js";
 import { candidates, promptFor } from "../shared/suggest.js";
 import { standIn, deedText, examList, feeling, memoriesOf, teachList } from "../shared/rules/kin.js";
 import { ASKED, advise, isQuestion, type Advice, type AdviceCtx } from "../shared/advice.js";
-import { aiAvailability, aiReady, aiStart, aiPick, aiSpeak, aiStop } from "./ai.js";
+import { aiAvailability, aiReady, aiStart, aiPick, aiSpeak, aiStop, aiWhy } from "./ai.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
 import { CURRENT_GEN, key } from "../shared/world.js";
 import { TRAVEL, destinations, quote, stationHere, stationName } from "../shared/rules/travel.js";
@@ -88,7 +88,6 @@ function guestUid(): string {
 // ---------- output ----------
 
 const sceneEl = $("scene");
-let tickerTimer = 0;
 /** The panel fades at its foot while more of the room lies below (scroll it to read on). */
 function sceneMore(): void { requestAnimationFrame(() => sceneEl.classList.toggle("more", sceneEl.scrollHeight - sceneEl.scrollTop - sceneEl.clientHeight > 4)); }
 sceneEl.addEventListener("scroll", sceneMore, { passive: true });
@@ -145,6 +144,7 @@ function fightMode(): void {
   if (on) { document.body.classList.add("fighting"); liveEl.querySelectorAll("p").forEach((x) => x.classList.remove("gone")); return; }
   fightEndTimer = window.setTimeout(() => { document.body.classList.remove("fighting"); for (const c of [...liveEl.children]) if (!c.classList.contains("tale")) c.remove(); }, FIGHT_LINGER);
 }
+const isSpeech = (el: HTMLElement): boolean => el.classList.contains("learnt") || /[：，]「|: ?["“']/.test(el.textContent ?? "");
 function mirror(p: HTMLElement): void {
   const c = p.cloneNode(true) as HTMLElement;
   c.onclick = p.onclick;
@@ -160,16 +160,24 @@ function mirror(p: HTMLElement): void {
     return;
   }
   const max = fighting() ? LIVE_MAX_FIGHT : LIVE_MAX;
-  // a story still being read is the last to make room
-  while (liveEl.childElementCount > max) (liveEl.querySelector(":scope > :not(.tale)") ?? liveEl.firstElementChild!).remove();
+  // a story still being read is the last to make room, and what someone said goes after what only happened
+  while (liveEl.childElementCount > max) (([...liveEl.children] as HTMLElement[]).slice(0, -1).find((x) => !x.classList.contains("tale") && !isSpeech(x)) ?? liveEl.querySelector(":scope > :not(.tale)") ?? liveEl.firstElementChild!).remove();
+  wholeLive();
   // a table or a long page you asked for (狀態, 說明, 技能…) stays until you tap it or run another command; anything else goes
   // after two seconds, a long line a little later (at most five)
-  if (c.classList.contains("box") || c.classList.contains("tale") || (c.textContent?.length ?? 0) > 120) {
+  // (an English line has some two and a half times the letters of the same line in Chinese)
+  const long = (c.textContent?.length ?? 0) / (locale() === "en" ? 2.5 : 1);
+  if (c.classList.contains("box") || c.classList.contains("tale") || long > 120) {
     c.classList.add("stay");
     c.onclick = p.onclick ?? (() => { c.classList.add("gone"); window.setTimeout(() => c.remove(), 400); });
+    wholeLive();
     return;
   }
-  const ms = Math.min(5000, LIVE_MS + Math.max(0, (c.textContent?.length ?? 0) - 20) * 40) * (fighting() ? 1.5 : 1);
+  // what someone says is to be read (owner 2026-12-23: 「回答跳走太快」): in a talk it waits for your next words, else it has six to twenty seconds by its length
+  const words = isSpeech(c);
+  if (words) c.onclick = p.onclick ?? (() => { c.classList.add("gone"); window.setTimeout(() => c.remove(), 400); });
+  if (words && talkTo) return;
+  const ms = words ? Math.max(6000, Math.min(20000, 3000 + long * 180)) : Math.min(5000, LIVE_MS + Math.max(0, long - 20) * 40) * (fighting() ? 1.5 : 1);
   window.setTimeout(() => { c.classList.add("gone"); window.setTimeout(() => c.remove(), 400); }, ms);
 }
 /** A history line rewritten in place (the way walked) is rewritten in the live strip too. */
@@ -376,6 +384,10 @@ function updateStatus(): void {
   tag.onclick = () => openWorlds();
   $("clock").textContent = rejoin && mode === "local" ? tr("斷線・重連中")
     : (game ? formatClock(game.time).replace(/^(第\d+日 |Day \d+, hour of )/, "") + (weatherAt(game.world.seed, game.time) ? `・${tr(weatherAt(game.world.seed, game.time)!.name)}` : "") : "");
+  // your own name comes before the weather (the sky shows that) and the rank (狀態 tells it) where all do not fit
+  const who = $("who"), tight = () => who.scrollWidth > who.clientWidth + 1;
+  if (tight() && !linking) $("clock").textContent = $("clock").textContent!.split("・")[0].split(" • ")[0];
+  if (tight()) who.querySelector("small")?.remove();
   // the picture behind the text follows the hour and the weather (art.css, style.css: body[data-sky], body[data-weather])
   if (game) {
     const sc = clockAt(game.time).shichen;
@@ -584,30 +596,24 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
     const name = C.items.get(id)?.name ?? id;
     return { text: `${name}${n > 1 ? ` × ${n}` : ""}`, onTap: () => run(`get ${name}`) };
   }), "sys ground");
-  // people: two at most as pills; more, one line at the card's foot that turns through their names (tap a name to meet them,
-  // tap ▾ to open them all) (owner 2026-12-17: 「人物一多就不好看，壓下面像 promote 一行跳，要睇再打開」)
-  const folk = game.npcsAt(p.x, p.y);
-  clearInterval(tickerTimer);
-  if (folk.length && folk.length <= 2) tapRow("", folk.map((n) => ({ text: npcLabel(n.def), onTap: () => npcChips(n.def) })), "npc pill folk");
+  // people: three at most as pills; more, one line with the first two and ▾ for all of them (owner 2026-12-17: 「人物一多就不好看，壓下面像 promote 一行跳，
+  // 要睇再打開」). The names stay where they are: they used to take turns in one place, and a tap at the turn met the wrong one (owner 2026-12-23:
+  // 「為什麼按華佗但是問的是胡大夫」)
+  const folk = game.npcsAt(p.x, p.y), letters = (l: typeof folk): number => l.reduce((n, x) => n + npcLabel(x.def).length + (locale() === "en" ? 5 : 3), 0);
+  const few = folk.length <= 2 || (folk.length === 3 && letters(folk) <= (locale() === "en" ? 40 : 22));
+  if (folk.length && few) tapRow("", folk.map((n) => ({ text: npcLabel(n.def), onTap: () => npcChips(n.def) })), "npc pill folk");
   else if (folk.length) {
-    const row = out(tr("此處 {0} 人：", folk.length), "folkline");
-    const name = document.createElement("span");
-    name.className = "tapword ticker";
-    name.setAttribute("role", "button");
-    let i = 0;
-    const show = () => { name.textContent = npcLabel(folk[i % folk.length].def); name.classList.remove("turn"); void name.offsetWidth; name.classList.add("turn"); };
-    show();
-    name.onclick = (e) => { e.stopPropagation(); npcChips(folk[i % folk.length].def); };
+    const first = folk.slice(0, letters(folk.slice(0, 2)) <= (locale() === "en" ? 32 : 18) ? 2 : 1);
+    const row = tapRow("", first.map((n) => ({ text: npcLabel(n.def), onTap: () => npcChips(n.def) })), "npc pill folkline");
     const more = document.createElement("span");
     more.className = "tapword open";
-    more.textContent = "▾";
+    more.textContent = tr("還有 {0} 人 ▾", folk.length - first.length);
     more.setAttribute("role", "button");
-    row.append(name, more);
+    row.append(more);
     const all = tapRow("", folk.map((n) => ({ text: npcLabel(n.def), onTap: () => npcChips(n.def) })), "npc pill folk all");
     all.hidden = true;
     more.onclick = (e) => { e.stopPropagation(); all.hidden = !all.hidden; row.hidden = !all.hidden; sceneMore(); };
     all.onclick = () => { all.hidden = true; row.hidden = false; sceneMore(); };
-    tickerTimer = window.setInterval(() => { if (!name.isConnected) { clearInterval(tickerTimer); return; } i++; show(); }, 2200);
   }
   // other players: a pill each, like the rest (two players tried it, 2026-12-22: they were a line of text, and teaming up had to be typed)
   const mates = [...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y && o.character && !o.gone);
@@ -1260,6 +1266,13 @@ function onEventIn(e: SessionEvent): void {
       const a = e.action;
       if (mode === "local" && game.wonders.length) for (const w of game.wonders.splice(0)) void thinkFor(w);
       if (game.public && mode === "guest" && a.player === ME) for (const w of game.wonders) mineToAnswer.set(`${w.npc}|${w.k}`, w);
+      // your own Chrome AI has no draw of one in ten (owner 2026-12-23: 「如果係 chrome ai，無 10 次才 1 次的限制」): in the public world it takes over whenever
+      // the person would only have passed the time of day
+      if (game.public && mode === "guest" && a.player === ME && game.shrugged.length && !thinking && aiOn && aiReady()) {
+        const w = game.shrugged[0], usual = e.events?.filter((x) => x.idle);
+        e = { ...e, events: e.events?.filter((x) => !x.idle) };
+        window.setTimeout(() => { learntOut(tr("{0}想了想……", bodyOf(game, w.npc)?.def.name ?? "")); void answerMe(w, usual); }, 0);
+      }
       if (a.type === "minds") return;
       if (a.type === "utter" && game.public && a.who === ME) {
         const w = mineToAnswer.get(`${a.npc}|${a.k}`);
@@ -1452,7 +1465,12 @@ function startTalk(name: string): void {
   talkTo = name; cmdEl.value = ""; cmdEl.placeholder = tr("對{0}說……", name); cmdEl.focus();
   showMain();
 }
-function endTalk(): void { if (!talkTo) return; talkTo = ""; cmdEl.placeholder = tr("輸入指令，例如 look、dig e、help"); }
+function endTalk(): void {
+  if (!talkTo) return;
+  talkTo = "";
+  // what was said last is left a while to finish reading
+  for (const c of [...liveEl.children]) if (isSpeech(c as HTMLElement) && !c.classList.contains("stay")) window.setTimeout(() => c.remove(), 6000);
+  cmdEl.placeholder = tr("輸入指令，例如 look、dig e、help"); }
 const hereIs = (name: string): boolean => !!game.findNpc(me(), name) || !!standIn(game, me(), name);
 function talkOn(input: string): boolean {
   const t = input.trim();
@@ -1461,7 +1479,10 @@ function talkOn(input: string): boolean {
   if (!t || /^['":/／]/.test(t)) return false;
   // a plain command still is one: 買饅頭, 笑, 北
   const c = parse(t, ME, pos(), { people: peopleHere() }), aim = c.kind === "action" && "target" in c.action ? c.action.target : undefined;
-  if (!isQuestion(t) && [...t].length <= 12 && (!!verbOf(t) || (c.kind === "action" && c.action.type !== "say" && (typeof aim !== "string" || !!game.findTarget(me(), aim))))) return false;
+  // a gesture made in a talk is made to him (owner 2026-12-23: 「聊別的出華佗，但 hi 是向大家？」); hi, thanks and goodbye are words said to him, and answered
+  if (c.kind === "action" && c.action.type === "social" && !c.action.target && !["hi", "thank", "bye"].includes(c.action.social)) { act({ ...c.action, target: talkTo }); showMain(); return true; }
+  const word = c.kind === "action" && c.action.type === "social" && !c.action.target;
+  if (!word && !isQuestion(t) && [...t].length <= 12 && (!!verbOf(t) || (c.kind === "action" && c.action.type !== "say" && (typeof aim !== "string" || !!game.findTarget(me(), aim))))) return false;
   act({ type: "ask", player: ME, target: talkTo, topic: t });
   showMain();
   return true;
@@ -1480,18 +1501,26 @@ const AI_KEY = "blockverse.ai";
 let aiOn = false;
 try { aiOn = localStorage.getItem(AI_KEY) === "1"; } catch { /* ignore */ }
 
+/** How often your own Chrome AI answered for someone since the page was opened, and how often nothing usable came. */
+const aiTold = { ok: 0, none: 0, why: "" };
+let aiState: Awaited<ReturnType<typeof aiAvailability>> = "none";
+void aiAvailability().then((x) => { aiState = x; });
+/** Offered where one talks to people, while this browser has an AI that is not on. */
+const aiChip = (): Chip[] => (aiOn || aiState === "none" || aiState === "unavailable" ? [] : [{ label: tr("✧ 開 Chrome AI"), cls: "kb", onTap: () => { showMain(); out(tr("正在準備 Chrome AI……第一次要下載模型，可能要好一會兒。"), "sys"); void toggleAi().then(() => { if (aiOn) out(tr("Chrome AI 開好了。沒有現成答案的話，會由它來回答，前面有「✧ AI」。"), "good"); }); } }]);
 async function refreshAiRow(): Promise<void> {
   const n = mode === "local" && game ? Object.values(loadLearned(game.world.seedText)).reduce((a, b) => a + b.length, 0) : 0;
   $("learntRow").hidden = !n;
   $("learntNote").textContent = tr("這個世界的人向 AI 學了 {0} 句話。這些話和原本的劇情分開存放，清除後不影響存檔。", n);
   const state = await aiAvailability();
   const row = $("aiRow");
-  row.hidden = state === "none" || state === "unavailable";
-  if (row.hidden) return;
   const btn = $("aiBtn");
+  row.hidden = false;
+  btn.hidden = state === "none" || state === "unavailable";
+  // said plainly, not hidden (owner 2026-12-23: 「我不確定有沒有觸發 ai」)
+  if (btn.hidden) { $("aiStatus").textContent = tr("這台裝置用不到 Chrome AI（要電腦版 Chrome，而且電腦夠快）。公開世界的人照樣會用伺服器的 AI，大約十次有一次。"); return; }
   btn.setAttribute("aria-pressed", String(aiOn));
   btn.textContent = aiOn ? tr("開") : tr("關");
-  $("aiStatus").textContent = aiOn && aiReady() ? tr("已開啟：指令照常執行，不經過 AI。只有完全看不懂的句子，才請這台電腦的 Chrome AI 猜你的意思，會動手或花錢的事先問過你。單機世界的人也會用它來想出自己的回應。")
+  $("aiStatus").textContent = aiOn && aiReady() ? tr("已開啟：指令照常執行，不經過 AI。只有完全看不懂的句子，才請這台電腦的 Chrome AI 猜你的意思，會動手或花錢的事先問過你。你問人的話沒有現成答案時，也由它來回答，前面有「✧ AI」。") + tr("\n這次開頁之後：答了 {0} 句，{1} 次沒答成。", aiTold.ok, aiTold.none) + (aiTold.why ? tr("\n上次沒答成：{0}", aiTold.why) : "")
     : state === "available" ? tr("這台裝置的 Chrome 有內建 AI，可以幫你把自由的說法轉成指令（不用上網、免費）。")
       : tr("這台裝置的 Chrome 有內建 AI，第一次開啟要下載模型（數 GB，請用 Wi-Fi）。");
 }
@@ -1686,6 +1715,9 @@ function carryOn(): void {
   } else repeat = null;
 }
 
+/** The line comes from the typing bar. Only what is typed is said to the one you are talking with: a button's command is a command (owner 2026-12-23: a tap on
+ *  胡大夫's 問草藥 came out as 「你向華佗打聽『ask 胡大夫 about 草藥』」). */
+let typedNow = false;
 function run(input: string, fromAi = false, again = false): void {
   lastInput = Date.now();
   // let go of a 線上房 while idle: this first command takes you back in
@@ -1726,7 +1758,7 @@ function run(input: string, fromAi = false, again = false): void {
     const was = asking;
     asking = false;
     if (was && !/^['":/／]/.test(line.trim())) { if (!askAdvice(line.trim())) adviceView({ text: tr("這個我答不上來。換個說法，或者看看下面的。"), acts: [] }, line.trim()); stayChips = false; return; }
-    if (talkOn(line)) { stayChips = false; return; }
+    if (typedNow && talkOn(line)) { stayChips = false; return; }
     if (questionTyped(line)) { stayChips = false; return; }
   }
   const c = parse(line, ME, pos(), { people: peopleHere() });
@@ -1855,6 +1887,27 @@ let dockTab = "here";
 let tapCls = "";
 
 /** Shows chips: the 眼前 row (`inline`), or a menu popping up over the map. */
+/** How many of a menu's six columns each chip takes: a third for a short label, a half for a longer one, the whole row for a very long one; each row is
+ *  filled to its end and no chip is left alone under three (owner 2026-12-23: improve the menus). 0: its own style says. */
+function fillRows(list: Chip[]): number[] {
+  const out = list.map(() => 0);
+  const room = (s: string): number => [...s].reduce((n, ch) => n + (ch.codePointAt(0)! > 0x2e7f ? 15 : 7.4), s.endsWith("…") ? 4 : 0);
+  let part: number[] = [];
+  const lay = (): void => {
+    const rows: { at: number; need: number }[][] = [];
+    for (const at of part) {
+      const w = room(list[at].label), need = w <= 98 ? 2 : w <= (locale() === "en" ? 250 : 152) ? 3 : 6, row = rows[rows.length - 1];
+      if (row && row.reduce((n, x) => n + x.need, need) <= 6) row.push({ at, need }); else rows.push([{ at, need }]);
+    }
+    const last = rows[rows.length - 1], before = rows[rows.length - 2];
+    if (before?.length === 3 && last.length === 1 && last[0].need < 6) last.unshift(before.pop()!);
+    for (const row of rows) for (const x of row) out[x.at] = row.length === 1 ? (x.need === 6 ? 6 : 3) : 6 / row.length;
+    part = [];
+  };
+  list.forEach((c, at) => { if (c.cls === "sec") lay(); else if (c.cls !== "gap" && !(c.cls ?? "").split(" ").includes("line")) part.push(at); });
+  lay();
+  return out;
+}
 function setChips(list: Chip[], inline = false): void {
   onMain = false;
   // a chip that opens a menu names it
@@ -1897,15 +1950,16 @@ function setChips(list: Chip[], inline = false): void {
   popNote = "";
   const target = inline ? chipsEl : $("popChips");
   target.classList.toggle("play", inline && view !== "chat");
-  target.replaceChildren(...list.map((c) => {
+  const spans = inline ? [] : fillRows(list);
+  target.replaceChildren(...list.map((c, at) => {
     // a part's title, or an empty place in the deck (so the lower row never moves)
     if (c.cls === "sec" || c.cls === "gap") { const d = document.createElement("div"); d.className = c.cls; d.textContent = c.label; return d; }
     const b = document.createElement("button");
     b.type = "button";
-    const wide = !inline && [...c.label].length > 6;
     const sub = c.label.endsWith("…");
-    b.className = "chip" + (c.cls ? " " + c.cls : "") + (wide ? " wide" : "") + (sub ? " sub" : "");
+    b.className = "chip" + (c.cls ? " " + c.cls : "") + (sub ? " sub" : "");
     b.textContent = sub ? c.label.slice(0, -1) : c.label;
+    if (spans[at]) b.style.gridColumn = `span ${spans[at]}`;
     b.onclick = () => { tapLabel = c.label; tapCls = c.cls ?? ""; try { c.onTap(); } finally { tapLabel = ""; tapCls = ""; } };
     return b;
   }));
@@ -1952,7 +2006,20 @@ function liftLive(): void {
   const views = document.querySelector<HTMLElement>(".views")!.getBoundingClientRect();
   const over = pop.hidden ? 0 : Math.max(0, views.bottom - pop.getBoundingClientRect().top);
   liveEl.style.bottom = over ? `${Math.round(over + 8)}px` : "";
-  liveEl.style.maxHeight = over ? `${Math.max(80, Math.round(views.height - over - 16))}px` : "";
+  const tabs = document.querySelector<HTMLElement>(".tabs")!.getBoundingClientRect(); // the tabs stay clear
+  liveEl.style.maxHeight = over ? `${Math.max(80, Math.round(views.bottom - tabs.bottom - over - 10))}px` : "";
+  wholeLive();
+}
+/** Only notices that fit whole are shown, the newest first; an older one would be a cut strip at the top (owner 2026-12-23: improve the screen). */
+function wholeLive(): void {
+  const all = [...liveEl.children] as HTMLElement[];
+  for (const p of all) { p.classList.remove("cut"); p.style.maxHeight = ""; }
+  if (document.body.classList.contains("fighting") || !all.length) return;
+  const style = getComputedStyle(liveEl), max = parseFloat(style.maxHeight), limit = (style.maxHeight.endsWith("%") ? (liveEl.parentElement!.clientHeight * max) / 100 : max) - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+  // one too long by itself is read by scrolling, from its first line
+  if (all[all.length - 1].classList.contains("stay")) all[all.length - 1].style.maxHeight = `${Math.max(60, Math.floor(limit - 6))}px`;
+  let used = 0;
+  for (const p of all.reverse()) { used += p.offsetHeight + 6; if (used > limit && p !== all[0]) p.classList.add("cut"); }
 }
 
 /** The dock: 眼前 / 去 / 武功 / 背包 / 更多, the current one lit. */
@@ -1991,7 +2058,7 @@ function openTab(tab: string): void {
 function moreChips(): void {
   const m = me().martial!;
   setChips([
-    ...sec(tr("我"), [cmd(tr("狀態"), "score"), cmd(tr("近來長進"), "gain"), cmd(tr("高手榜"), "rank"), cmd(tr("看四周"), "look"), ...(m.army ? [cmd(tr("兵馬"), "hp")] : [])]),
+    ...sec(tr("我自己"), [cmd(tr("狀態"), "score"), cmd(tr("近來長進"), "gain"), cmd(tr("高手榜"), "rank"), cmd(tr("看四周"), "look"), ...(m.army ? [cmd(tr("兵馬"), "hp")] : [])]),
     ...(mode === "guest" ? sec(tr("離線以後"), [cmd(me().noStand ? tr("角色會消失・改為留下") : tr("角色留在鎮上・改為消失"), me().noStand ? "standin on" : "standin off")]) : []),
     ...sec(tr("幫忙"), [cmd(tr("問軍師"), "advise", "primary"), cmd(tr("說明"), "help"), cmd(tr("指引"), "guide"), cmd(tr("脫困"), "recall")]),
     ...sec(tr("遊戲"), [cmd(tr("誰在"), "who"), { label: tr("世界…"), onTap: () => { showMain(); openWorlds(); } },
@@ -2403,7 +2470,7 @@ function canAgain(line: string): boolean {
 }
 function again(h: (typeof history)[number]): void { historyTap = h; try { run(h.line); } finally { historyTap = null; } showMain(); }
 /** A titled part of a menu; nothing at all when it holds nothing. */
-function sec(label: string, chips: Chip[]): Chip[] { return chips.length ? [{ label, cls: "sec", onTap: () => {} }, ...chips] : []; }
+function sec(label: string, chips: Chip[]): Chip[] { return chips.length ? [{ label: label.charAt(0).toUpperCase() + label.slice(1), cls: "sec", onTap: () => {} }, ...chips] : []; }
 
 /** 動手: what your hands can do where you stand (pick up, search, fish, dig), and what you can make. */
 function handChips(): void {
@@ -2673,6 +2740,7 @@ function goodsChips(id: string, sell: boolean): void {
 }
 let dared = "";
 function npcChips(n: NpcDef, group?: string): void {
+  if (talkTo && talkTo !== n.name) endTalk(); // turning to someone else
   const m = me().martial!;
   const keep = (line: string) => () => { run(line); npcChips(n, group); };
   const teach: Chip[] = [];
@@ -2752,7 +2820,7 @@ function npcChips(n: NpcDef, group?: string): void {
     ...(n.recruit ? [{ label: tr("募兵 100"), onTap: keep(`recruit ${n.name} 100`) }, { label: tr("募滿"), onTap: keep(`recruit ${n.name}`) }] : []),
     ...apprentice,
     ]),
-    ...sec(tr("問話"), game.minds && !n.beast ? [...part("ask"), { label: tr("⌨ 聊別的"), cls: "kb", onTap: () => startTalk(n.name) }] : part("ask")),
+    ...sec(tr("問話"), game.minds && !n.beast ? [...part("ask"), { label: tr("⌨ 聊別的"), cls: "kb", onTap: () => startTalk(n.name) }, ...aiChip()] : [...part("ask"), ...(n.beast ? [] : aiChip())]),
     ...sec(tr("學藝"), [...part("teach"), ...kin]),
     ...sec(tr("買賣"), part("trade")),
     ...sec(tr("其他"), [cmd(tr("看"), `look ${n.name}`), { label: tr("估量"), onTap: keep(`estimate ${n.name}`) }, ...fightChips]),
@@ -3177,12 +3245,13 @@ function curtainUp(label: string, opts: { sub?: string; button?: { label: string
   if (!c) {
     c = document.createElement("div");
     c.id = "curtain";
+    c.className = "veil"; // scripts/splash/veil.css
     c.setAttribute("role", "status");
-    c.innerHTML = '<div class="cu-in"><div class="cu-seal">方寸</div><div class="cu-label"></div><div class="cu-sub"></div><div class="cu-bar"><i></i></div><div class="cu-row"></div></div>';
+    c.innerHTML = '<div class="veil-moon"></div><div class="veil-hills"></div><div class="veil-in"><div class="veil-label"></div><p class="msg"></p><div class="veil-bar run"><i></i></div><div class="cu-row"></div></div>';
     document.body.append(c);
   }
-  c.querySelector(".cu-label")!.textContent = label;
-  const sub = c.querySelector<HTMLElement>(".cu-sub")!;
+  c.querySelector(".veil-label")!.textContent = label;
+  const sub = c.querySelector<HTMLElement>(".msg")!;
   sub.textContent = opts.sub ?? "";
   sub.hidden = !opts.sub;
   const row = c.querySelector<HTMLElement>(".cu-row")!;
@@ -3195,7 +3264,7 @@ function curtainUp(label: string, opts: { sub?: string; button?: { label: string
     b.onclick = (e) => { e.stopPropagation(); run(); };
     row.append(b);
   }
-  c.querySelector<HTMLElement>(".cu-bar")!.hidden = !!opts.tap;
+  c.querySelector<HTMLElement>(".veil-bar")!.hidden = !!opts.tap;
   c.onclick = opts.tap ? () => opts.tap!() : null;
   c.classList.toggle("tap", !!opts.tap);
   c.classList.remove("done");
@@ -3551,7 +3620,7 @@ function guestReady(): void {
   // the public world is for talking (owner 2026-12-18): say what it is, and where bug reports and ideas go
   if (game.public) out(tr("這裡是公開世界，主要給大家聊天交朋友（同時最多 {0} 人）。按上面的「聊天」就能跟大家說話。\n青石鎮廣場中間的老榕樹上掛著意見箱：只有那個箱子是收 bug、修正和改善意見的，開發者會定期來看、在字條下面回覆。其他世界的同一個箱子只是留言箱。", 50), "sys");
   if (game.public) out(tr("你離線幾分鐘以後，角色會留在鎮上像其他人一樣過日子：別人可以跟他說話、比試、送他東西，但不能殺他或拿走什麼。不想的話，到「更多」改。"), "sys");
-  if (game.public && game.minds) out(tr("這裡的人有時會說出沒有寫在劇情裡的話，前面有「✧」：那是由 Cloudflare 的 AI 按他的性情想出來的虛構回應，不可作真實參考。你對他們說的話可能會送去 Cloudflare 處理，也可能留在這個世界，請不要寫個人資料。"), "sys");
+  if (game.public && game.minds) out(tr("這裡的人有時會說出沒有寫在劇情裡的話，前面有「✧ AI」：那是由 Cloudflare 的 AI 按他的性情想出來的虛構回應，不可作真實參考。你對他們說的話可能會送去 Cloudflare 處理，也可能留在這個世界，請不要寫個人資料。"), "sys");
   // the top bar and map are the room's now, not your own world's (owner 2026-12-15: the old character showed while making a new one)
   updateStatus();
   drawMap();
@@ -3841,7 +3910,8 @@ $<HTMLFormElement>("cmdForm").addEventListener("submit", (e) => {
   const line = cmdEl.value;
   cmdEl.value = "";
   if (!line.trim() && wizard) return;
-  run(line);
+  typedNow = true;
+  try { run(line); } finally { typedNow = false; }
 });
 $("menuBtn").onclick = openWorlds;
 
@@ -3900,26 +3970,36 @@ function openMinds(): void {
   const on = aiOn && aiReady();
   if (game.minds === on || !me()?.character) return;
   if (on) game.learned = loadLearned(game.world.seedText);
-  session!.act({ type: "minds", player: ME, on, day: Math.floor(Date.now() / 86_400_000) });
+  session!.act({ type: "minds", player: ME, on, free: true, day: Math.floor(Date.now() / 86_400_000) });
 }
 let thinking = false;
 /** In the public world (owner 2026-12-23: 「公開都可以用 chrome ai」) the server's AI is asked first; when it has nothing (allowance used up, a failure), the
  *  asker's own Chrome AI answers, on his screen alone. The world does not learn it: words made on a player's computer could be anything. */
 const mineToAnswer = new Map<string, Wonder>();
+/** What this player's own Chrome AI makes of it, or null: asked twice at most, and why nothing came is kept for ☰ → 設定. */
+async function ownThought(g: Game, w: Wonder): Promise<ReturnType<typeof checked>> {
+  if (thinking) return null;
+  thinking = true;
+  try {
+    for (let n = 0; n < 2 && game === g && bodyOf(g, w.npc); n++) {
+      const raw = await aiSpeak(personFor(g, w, SYSTEM_SMALL)), l = checked(raw, bystanders(g, w.npc), bodyOf(g, w.npc)?.def.name, true);
+      if (l) { aiTold.ok++; aiTold.why = ""; return l; }
+      aiTold.why = raw ? tr("答案不合用：{0}", raw.slice(0, 80)) : aiWhy;
+      if (aiWhy) break;
+    }
+    aiTold.none++;
+    return null;
+  } finally { thinking = false; }
+}
 async function answerMe(w: Wonder, otherwise: GameEvent[] | undefined): Promise<void> {
-  const g = game, l = thinking ? null : await (async () => { thinking = true; try { return checked(await aiSpeak(personFor(g, w, SYSTEM_SMALL)), bystanders(g, w.npc), bodyOf(g, w.npc)?.def.name); } finally { thinking = false; } })();
+  const g = game, l = await ownThought(g, w);
   if (game !== g) return;
   if (!l) { showEvents(otherwise); return; }
   const line = locale() === "en" && l.en ? l.en : l.zh;
-  learntOut(line.replace(/\$N/g, () => C.npcs.get(g.npcs.get(w.npc)!.id)!.name).replace(/\$P/g, () => me().name) + tr("（只有你聽到）"));
+  learntOut(line.replace(/\$N/g, () => bodyOf(g, w.npc)?.def.name ?? "").replace(/\$P/g, () => me().name) + tr("（只有你聽到）"));
 }
 async function thinkFor(w: Wonder): Promise<void> {
-  const g = game;
-  let l: ReturnType<typeof checked> = null;
-  if (!thinking) {
-    thinking = true;
-    try { l = checked(await aiSpeak(personFor(g, w, SYSTEM_SMALL)), bystanders(g, w.npc), bodyOf(g, w.npc)?.def.name); } finally { thinking = false; }
-  }
+  const g = game, l = await ownThought(g, w);
   // the world may have been left meanwhile
   if (game === g && mode === "local") session?.act({ type: "utter", player: ME, npc: w.npc, k: w.k, who: w.uid, zh: l?.zh ?? "", ...(l?.en ? { en: l.en } : {}), ...(l?.by ? { by: l.by } : {}), ...(l?.mood ? { mood: l.mood } : {}) });
 }

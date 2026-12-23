@@ -125,7 +125,7 @@ solid, scrolling inside); `showRoom` rebuilds it each time (`sink` makes `out` w
 tappable. The painted `.band` is carried from the old card into the new one, and only the words fade in, only on reaching a room of
 another name (owner 2026-12-17: 「每行一步場景會閃一下」). Inside (CSS `order`): exits named by where they lead and things on the ground first; then the description
 clamped to two lines (tap to open; sky and surroundings show only when opened); people right under the room's name (moved from the foot, owner: 「人物放上面比較好，不易被擋」, so notices never cover
-them): one or two as pills, more as one line (`.folkline`, 「此處 5 人：」) turning through their names every 2.2s (`tickerTimer`; tap the name to meet
+them): one or two as pills, more as one line (`.folkline`, 「此處 5 人：」) with the first two names and 還有 N 人 ▾, standing still since 2026-12-23 (they took turns, and a tap at the turn met the wrong one: 「按華佗但是問的是胡大夫」; tap the name to meet
 them, ▾ opens all as pills, tapping those folds back) (owner: 「人物一多就不好看，壓下面像 promote 一行跳，要睇再打開」). Nothing is
 painted behind text one reads without a veil: the landscape, sun / moon and weather live in the card's `.band`, now the whole
 card's background (owner: 「看不到時間變化圖」, then 「全背景好 d」): sky coloured by the hour (day blue, dawn and dusk orange to
@@ -208,3 +208,11 @@ the log tells them. New question words: add to data/advice.ts, and a line to tes
   more than four times as strong (`gapOf`) tells you so first and strikes on the second tap. A menu open when you are set upon, or when you wake
   elsewhere beaten, closes, so 逃走 is there. NPCs' lessons name buttons too. Checked and left alone: 歐陽春 takes anyone from 100 經驗, and one
   or two jobs in town (收柴 120, 採藥 250, 清剿野狗 300) buy the first weapon (300).
+
+## A second look (owner 2026-12-23: 「please review again also improve ui, the loading page」)
+- Menus: six columns; `fillRows` gives each chip a third, a half or the whole row by the width of its words and fills every row, so no chip stands alone under three.
+- Notices (`wholeLive`): one is shown whole or not at all; the newest too long for the room above a menu scrolls inside; the tabs stay clear; pages (`.box`) are solid.
+  English lines count as shorter by two and a half when deciding whether a notice stays, so the first hints fade there as in Chinese.
+- Top bar: when all does not fit, the weather goes first, then the rank, never the player's name.
+- What people say stays to be read (owner: 「回答跳走太快」): in a talk (`talkTo`) till your next words, else 6 to 20 s by its length; what only happened makes room first.
+- Only a line from the typing bar is part of a talk (`typedNow`); a button's command is a command, and opening someone else's menu ends the talk.

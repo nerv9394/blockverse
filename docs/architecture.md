@@ -142,11 +142,14 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
   curtain up (`reconnectCurtain`: 連線中斷，正在重新連線……, the room and the tries left, sticky, with 不等了，回自己的世界) across every
   retry until `guestReady` or the tries run out, instead of showing your own world meanwhile; a guest let go while idle gets a
   tap-to-return curtain (點一下畫面就連回去, or 留在自己的世界); the top bar's world tag reads 重連中… and pulses while rejoining.
-- A full-screen loading page (`#splash`, put into index.html by scripts/copy-public.mjs with its own inline style, since
-  style.css may be what is still loading; owner 2026-12-18: 「長時間離開回來後先出 loading 畫面全 screen，得內容準備好再顯示」)
-  covers the page from the first moment: the 方寸 seal, the name, a running bar and 載入中; after 8 s it adds that a slow
-  line takes longer, on an error or after ~40 s it says the game did not load with a 重新載入 button (a phone back after a
-  long break has no cache and a slow line); once main.ts sets `__booted` (its last line) it fades out and is removed.
+- A full-screen loading page (`#splash`, put into index.html by scripts/copy-public.mjs from scripts/splash/: `veil.css`, `hills.svg`, `boot.js`; owner
+  2026-12-18: 「長時間離開回來後先出 loading 畫面全 screen，得內容準備好再顯示」; made anew 2026-12-23) covers the page from the first moment: night hills and a
+  moon that climbs with `--p`, the name, a bar and a percentage measured by the files that are in (gzipped sizes written in at the build), one of six tips, all in
+  the player's language (the same rule as `browserLang`). The stylesheets stand after it in the body, so it shows as soon as the HTML is there. All modules the
+  client imports are asked for at once (`modulepreload`, followed from client/main.js; the English words too for an English player). After 8 s it says the line is
+  slow; 30 s without a new file, that it seems to have stopped, with 重新載入 (it still goes on if more comes); on an error, what it was, with the button. Once
+  main.ts sets `__booted` (its last line) it fades out. `#curtain` has the same look (class `veil`). Build folders `b-*` never change, so `_headers` lets
+  phones keep them for good.
 - English UI (owner 2026-12-18): CSS under `html[lang="en"]` lets labels wrap, drops the wide letter-spacing and
   capitalises the first letter of labels and lines (not help boxes, where commands are shown as typed); NPC, place and
   quest names are Title Case in en.tsv; the status bars use short labels (`精（量表）` → E, V, S, F / Q). merge.mjs keeps
@@ -181,11 +184,15 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
   answers on his screen alone (`answerMe`); the world never learns it, since it could be made to say anything.
   mindtalk.ts tells the model who he is, from what the game says openly (books, what he knows, what others say of him, his place, a temper for the nameless) and
   checks the answer (`checked`: Traditional Chinese, length, banned names). Kept apart from the story: own store (`learned` in the room's storage,
-  `blockverse.learned.<seed>` in the browser), never in a save, never before a written answer, shown with ✧, gives nothing, never fed back as fact.
+  `blockverse.learned.<seed>` in the browser), never in a save, never before a written answer, shown with a ✧ AI badge, gives nothing, never fed back as fact.
   The mood (`MOOD`, owner 2026-12-23: 「按機率觸發，可能 10 次先有一次」, 「禁玩家特意觸發，決定咗會維持一段時間」): whether someone has more to say to a player is
   drawn once for the two of them, one in ten, and held half an hour whatever is asked, and good for one answer only (`Game.spent`, saved; 「抽中咗就只有嗰一下，否則會被洗」); otherwise he tells what he learnt
   before, passes the time of day (data/smalltalk.ts: eight everyday matters, a written answer for each of the five kinds of heads), turns to a topic of his own,
   or shrugs (`SHRUGS`, `NO_IDEA`). Nine times in ten this is what a player hears, so it is worth writing well. Nothing on the screen or in the help says who is in the mood or how to bring it on.
+  No draw for a player's own Chrome AI (owner 2026-12-23: 「如果係 chrome ai，無 10 次才 1 次的限制」): his own world opens with `free` (`Game.mindFree`), and in the
+  public world it answers, on his screen alone, whatever only got small talk or a shrug (`Game.shrugged`, events marked `idle`).
+  Chrome's model is not made for Chinese (en, ja, es, de, fr), so `checked(…, small)` is easier on it, it is asked twice (`ownThought`), and ☰ → 設定 tells how many answers came
+  and why the last one did not (owner: 「好像沒觸發到 chrome ai」); a person's menu offers ✧ 開 Chrome AI while the browser has it and it is off.
   Talk (owner 2026-12-23: 「我想要 AI NPC 互動效果，其他無必要」): ⌨ 聊別的 starts a talk (`talkTo`), all that is typed goes to him until one walks off, taps 不聊了
   or gives a plain command. The last three exchanges (`Game.talks`, 5 minutes, never saved) go with the question; one that leans on them (`say:`) is answered for
   that talk alone. The model may let someone standing by put a word in (`by`, only who is there) and says how the words were taken (`mood`): -30 to 15 of

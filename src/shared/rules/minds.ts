@@ -1,0 +1,78 @@
+// NPCs who learn (owner 2026-12-23: 「像按與玩家有新互動，作出新的反應，但下次同一個就不一定再經 AI」; public world only, free, in character).
+// When a player asks or does something no one wrote an answer for, the game notes that the person is lost for words (`Game.wonders`). The room
+// server (server/minds.js) puts it to an AI, once, and hands the line back as an `utter` action; every copy of the world keeps it, and the next
+// one who does the same gets it at once. In a world of one's own the player's Chrome AI does the thinking (client/main.ts). A line is only words: it gives nothing, changes nothing, and never stands before a written answer.
+import { C } from "../content.js";
+import type { Action, Game, NpcState, Player, Result } from "../game.js";
+import { locale, t as tr } from "../i18n.js";
+import type { NpcDef } from "../npcs.js";
+
+/** A line someone has learnt. `k`: what it answers ("ask:<words>", "social:<id>", "give:<item>"). $N the NPC, $P the player; `d` the day (since 1970) it was
+ *  thought of, so that old ones come up for thinking over again. */
+export interface Learned { k: string; zh: string; en?: string; d?: number }
+/** Something new done to someone, waiting for an answer. */
+export interface Wonder { npc: string; k: string; said: string; uid: string }
+
+/** The chance that an old question is thought about afresh, by how many lines it has already. */
+const AFRESH = [1, 0.3, 0.12];
+/** After so many days a line may be thought over (owner: 「一段日子可以再 review」): the new one takes its place. */
+export const STALE_DAYS = 30;
+const STALE_CHANCE = 0.5;
+export const PER_NPC = 60, LEARNED_MAX = 1_000, LINE_MAX = 120, LINE_EN_MAX = 300;
+
+const FILLER = /[\s，。、！？!?,.;:：；「」『』"'~～…]|呀|啊|呢|嗎|吧|啦|喇|喎|嘅|的|了|咗|請問|你|妳/g;
+/** What is left of a question when the small words are gone. */
+export const gist = (text: string): string => text.toLowerCase().replace(FILLER, "").slice(0, 24) || text.trim().slice(0, 24);
+function alike(a: string, b: string): number {
+  if (a === b) return 1;
+  const cut = (s: string) => { const c = [...s]; return c.length < 2 ? c : c.slice(1).map((x, i) => c[i] + x); };
+  const x = cut(a), y = cut(b), left = [...y];
+  let n = 0;
+  for (const w of x) { const i = left.indexOf(w); if (i >= 0) { left.splice(i, 1); n++; } }
+  return (2 * n) / Math.max(1, x.length + y.length);
+}
+/** What this person already has to say to that: the same key, or for a question one much like it. */
+function recall(g: Game, npc: string, k: string): Learned[] {
+  const all = g.learned[npc] ?? [];
+  const same = all.filter((l) => l.k === k);
+  if (same.length || !k.startsWith("ask:")) return same;
+  let best = 0, at = "";
+  for (const l of all) if (l.k.startsWith("ask:")) { const s = alike(l.k.slice(4), k.slice(4)); if (s > best) { best = s; at = l.k; } }
+  return best >= 0.65 ? all.filter((l) => l.k === at) : [];
+}
+function utter(g: Game, s: NpcState, def: NpcDef, l: Learned, who: string): void {
+  const line = locale() === "en" && l.en ? l.en : l.zh;
+  g.emit({ learnt: true, at: [s.x, s.y], text: line.replace(/\$N/g, () => def.name).replace(/\$P/g, () => who) });
+}
+
+/** Something without a written answer was said or done to `def`. True if it is taken care of here. */
+export function wonder(g: Game, p: Player, s: NpcState, def: NpcDef, k: string, said: string): boolean {
+  if (!g.minds || def.beast || s.m?.fight || s.m?.faint) return false;
+  const old = recall(g, def.id, k), stale = old.some((l) => g.mindDay - (l.d ?? 0) > STALE_DAYS), again = Math.max(AFRESH[old.length] ?? 0, stale ? STALE_CHANCE : 0);
+  if (old.length && g.rand() >= again) { utter(g, s, def, old[Math.floor(g.rand() * old.length)], p.name); return true; }
+  if (k.startsWith("ask:")) g.emit({ at: [s.x, s.y], text: tr("{0}想了想……", def.name) });
+  g.wonders.push({ npc: s.id, k: old[0]?.k ?? k, said: said.slice(0, 60), uid: p.id });
+  return true;
+}
+
+export function mindRules(g: Game, a: Action): Result | undefined {
+  if (a.type === "minds") { g.minds = a.on === true; if (Number.isInteger(a.day)) g.mindDay = a.day!; return { ok: true }; }
+  if (a.type !== "utter") return undefined;
+  const s = g.npcs.get(String(a.npc)), def = s && C.npcs.get(s.id), who = g.players.get(String(a.who))?.name ?? tr("有人");
+  if (!g.minds || !s || !def || typeof a.k !== "string" || a.k.length > 40 || typeof a.zh !== "string") return { ok: false };
+  const list = Object.prototype.hasOwnProperty.call(g.learned, def.id) ? g.learned[def.id] : [];
+  if (!a.zh) { // nothing came: what he has said before, else that he does not know
+    const old = recall(g, def.id, a.k);
+    if (old.length) utter(g, s, def, old[Math.floor(g.rand() * old.length)], who);
+    else if (a.k.startsWith("ask:")) g.emit({ at: [s.x, s.y], text: tr("{0}說：{1}", def.name, tr("「這件事……我不是很清楚。」")) });
+    return { ok: true };
+  }
+  const l: Learned = { k: a.k, zh: a.zh.slice(0, LINE_MAX), d: g.mindDay, ...(typeof a.en === "string" && a.en ? { en: a.en.slice(0, LINE_EN_MAX) } : {}) };
+  // a stale line on the same matter gives way to it
+  const stale = list.findIndex((x) => x.k === a.k && g.mindDay - (x.d ?? 0) > STALE_DAYS);
+  g.learned[def.id] = [...list.filter((_, i) => i !== stale), l].slice(-PER_NPC);
+  // the world remembers so much and no more: whoever knows most forgets the oldest
+  for (let n = Object.values(g.learned).reduce((x, y) => x + y.length, 0); n > LEARNED_MAX; n--) Object.values(g.learned).reduce((x, y) => (y.length > x.length ? y : x)).shift();
+  utter(g, s, def, l, who);
+  return { ok: true };
+}

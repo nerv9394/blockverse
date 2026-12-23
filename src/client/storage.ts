@@ -1,4 +1,5 @@
 // Local saves, one per world (seed). Storage can be missing or throw, so every call is guarded.
+import type { Learned } from "../shared/rules/minds.js";
 import { SAVE_VERSION, type SaveData } from "../shared/game.js";
 
 const INDEX = "blockverse.worlds";
@@ -44,10 +45,20 @@ export function saveWorld(data: SaveData): boolean {
 export function deleteWorld(seed: string): void {
   try {
     localStorage.removeItem(worldKey(seed));
+    localStorage.removeItem(learnedKey(seed));
     localStorage.setItem(INDEX, JSON.stringify(listWorlds().filter((w) => w.seed !== seed)));
   } catch {
     /* nothing to do */
   }
+}
+
+/** What people of a world of one's own have learnt to say through the player's AI (rules/minds.ts): never in the world's save. */
+const learnedKey = (seed: string) => `blockverse.learned.${seed}`;
+export function loadLearned(seed: string): Record<string, Learned[]> {
+  try { const o = JSON.parse(localStorage.getItem(learnedKey(seed)) ?? "{}"); return o && typeof o === "object" && Object.values(o).every(Array.isArray) ? o : {}; } catch { return {}; }
+}
+export function saveLearned(seed: string, l: Record<string, Learned[]> | null): void {
+  try { if (l) localStorage.setItem(learnedKey(seed), JSON.stringify(l)); else localStorage.removeItem(learnedKey(seed)); } catch { /* full or forbidden */ }
 }
 
 // ---------- shared rooms: every member keeps a copy of the room's world, so anyone can open it again ----------

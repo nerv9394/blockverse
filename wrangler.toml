@@ -16,3 +16,7 @@ class_name = "Room"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Room"]
+
+# The people of the public world learn new answers (server/minds.js): Workers AI, within its free daily allowance (DAY_MAX there). No key is needed.
+[ai]
+binding = "AI"

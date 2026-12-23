@@ -15,9 +15,13 @@ globalThis.WebSocketPair = class { constructor() { this[0] = new End(); this[1] 
 globalThis.Response = class { constructor(body, init = {}) { this.body = body; this.status = init.status ?? 200; this.webSocket = init.webSocket; } };
 const { Room } = await import("../server/worker.js");
 
+// FAKE_AI=1: a stand-in for Workers AI, to try learnt answers (rules/minds.ts) in a browser
+let asked = 0;
+const fakeAi = { run: async () => { await new Promise((r) => setTimeout(r, 400)); return { choices: [{ message: { content: JSON.stringify({ zh: `$N想了好一會兒：「這話問得新鮮，是第${++asked}回。」`, en: `$N thinks for a while: "A fresh question, number ${asked}."` }) } }] }; } };
+
 const rooms = new Map();
 const room = (code) => {
-  if (!rooms.has(code)) { const m = new Map(); rooms.set(code, new Room({ storage: { get: async (k) => structuredClone(m.get(k)), put: async (k, v) => { m.set(k, structuredClone(v)); } } })); }
+  if (!rooms.has(code)) { const m = new Map(); rooms.set(code, new Room({ storage: { get: async (k) => structuredClone(m.get(k)), put: async (k, v) => { m.set(k, structuredClone(v)); } } }, process.env.FAKE_AI ? { AI: fakeAi } : {})); }
   return rooms.get(code);
 };
 function frame(text) {

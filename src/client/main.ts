@@ -27,14 +27,16 @@ import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
 import { rumours } from "../shared/rules/rumour.js";
 import { taleChoices, untilNight } from "../shared/rules/tale.js";
 import { estimate, gapOf } from "../shared/rules/party.js";
+import { checked, promptFor as personFor, SYSTEM_SMALL } from "../shared/mindtalk.js";
+import type { Wonder } from "../shared/rules/minds.js";
 import { candidates, promptFor } from "../shared/suggest.js";
 import { ASKED, advise, factsFor, isQuestion, type Advice, type AdviceCtx } from "../shared/advice.js";
-import { aiAvailability, aiReady, aiStart, aiForget, aiPick, aiStop, aiTalk } from "./ai.js";
+import { aiAvailability, aiReady, aiStart, aiForget, aiPick, aiSpeak, aiStop, aiTalk } from "./ai.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
 import { CURRENT_GEN, key } from "../shared/world.js";
 import { TRAVEL, destinations, quote, stationHere, stationName } from "../shared/rules/travel.js";
 import { walledIn } from "../shared/rules/recall.js";
-import { deleteRoom, deleteWorld, listRooms, listWorlds, loadRoom, loadWorld, saveRoom, saveWorld } from "./storage.js";
+import { deleteRoom, deleteWorld, listRooms, listWorlds, loadRoom, loadWorld, saveRoom, loadLearned, saveLearned, saveWorld } from "./storage.js";
 
 import { DEFAULT_LOCALE, hear, locale, setLocale, t as tr } from "../shared/i18n.js";
 const LOCAL_ID = "local";
@@ -1175,7 +1177,7 @@ function showEvents(events: GameEvent[] | undefined): void {
     if (e.side) { outBlow(e.text, e.side); continue; }
     if (e.scene && e.to === ME) { out(e.text, "good tale"); continue; }
     if (e.saga && e.to === ME) { if (e.text) out(e.text, "good"); readSaga(e.saga.id, e.saga.ch); continue; }
-    out(e.text, e.channel ? "chan" : e.to ? "good" : "say");
+    out(e.text, e.learnt ? "say learnt" : e.channel ? "chan" : e.to ? "good" : "say");
     if (e.channel && e.from !== undefined || e.channel === "rumor") chatOut(e.text, e.channel === "say" ? "say" : "chan");
   }
 }
@@ -1235,6 +1237,16 @@ function onEventIn(e: SessionEvent): void {
     case "ready": guestReady(); break;
     case "applied": {
       const a = e.action;
+      if (mode === "local" && game.wonders.length) for (const w of game.wonders.splice(0)) void thinkFor(w);
+      if (game.public && mode === "guest" && a.player === ME) for (const w of game.wonders) mineToAnswer.set(`${w.npc}|${w.k}`, w);
+      if (a.type === "minds") return;
+      if (a.type === "utter" && game.public && a.who === ME) {
+        const w = mineToAnswer.get(`${a.npc}|${a.k}`);
+        mineToAnswer.delete(`${a.npc}|${a.k}`);
+        // the world's AI had nothing: yours may, for your ears only
+        if (!a.zh && w && aiOn && aiReady()) { void answerMe(w, e.events); return; }
+      }
+      if (a.type === "utter") { showEvents(e.events); if (mode === "local") saveLearned(game.world.seedText, game.learned); return; }
       if (a.type === "tick") {
         showEvents(e.events);
         updateStatus();
@@ -1426,6 +1438,9 @@ let aiOn = false;
 try { aiOn = localStorage.getItem(AI_KEY) === "1"; } catch { /* ignore */ }
 
 async function refreshAiRow(): Promise<void> {
+  const n = mode === "local" && game ? Object.values(loadLearned(game.world.seedText)).reduce((a, b) => a + b.length, 0) : 0;
+  $("learntRow").hidden = !n;
+  $("learntNote").textContent = tr("這個世界的人向 AI 學了 {0} 句話。這些話和原本的劇情分開存放，清除後不影響存檔。", n);
   const state = await aiAvailability();
   const row = $("aiRow");
   row.hidden = state === "none" || state === "unavailable";
@@ -2704,7 +2719,7 @@ function npcChips(n: NpcDef, group?: string): void {
     ...(n.recruit ? [{ label: tr("募兵 100"), onTap: keep(`recruit ${n.name} 100`) }, { label: tr("募滿"), onTap: keep(`recruit ${n.name}`) }] : []),
     ...apprentice,
     ]),
-    ...sec(tr("問話"), part("ask")),
+    ...sec(tr("問話"), game.minds && !n.beast ? [...part("ask"), { label: tr("⌨ 聊別的"), cls: "kb", onTap: () => { showMain(); setTyping(true); cmdEl.value = `ask ${n.name} `; cmdEl.focus(); } }] : part("ask")),
     ...sec(tr("學藝"), part("teach")),
     ...sec(tr("買賣"), part("trade")),
     ...sec(tr("其他"), [cmd(tr("看"), `look ${n.name}`), { label: tr("估量"), onTap: keep(`estimate ${n.name}`) }, ...fightChips]),
@@ -3501,6 +3516,7 @@ function guestReady(): void {
   out(game.public ? tr("══ 公開世界 ══") : tr("══ 已加入房 {0} ══　世界「{1}」", roomCode, game.world.seedText), "title");
   // the public world is for talking (owner 2026-12-18): say what it is, and where bug reports and ideas go
   if (game.public) out(tr("這裡是公開世界，主要給大家聊天交朋友（同時最多 {0} 人）。按上面的「聊天」就能跟大家說話。\n青石鎮廣場中間的老榕樹上掛著意見箱：只有那個箱子是收 bug、修正和改善意見的，開發者會定期來看、在字條下面回覆。其他世界的同一個箱子只是留言箱。", 50), "sys");
+  if (game.public && game.minds) out(tr("這裡的人會學說話：問他們沒人問過的事、做個動作、送樣東西，他們會自己想出反應（由 Cloudflare 的 AI 代想），並且記住；這種話前面有「✧」，不是原本的劇情。你對他們說的話會送去 Cloudflare 處理，也可能留在這個世界，請不要寫個人資料。"), "sys");
   // the top bar and map are the room's now, not your own world's (owner 2026-12-15: the old character showed while making a new one)
   updateStatus();
   drawMap();
@@ -3806,6 +3822,7 @@ $("tabLog").onclick = () => showView("here");
 $("tabHist").onclick = () => showView("hist");
 $("tabChat").onclick = () => showView("chat");
 $("status").onclick = () => run("hp");
+$("learntBtn").onclick = () => { saveLearned(game.world.seedText, null); if (mode === "local") game.learned = {}; void refreshAiRow(); };
 $("aiBtn").onclick = () => { void toggleAi(); };
 document.querySelectorAll<HTMLElement>("[data-close]").forEach((b) => (b.onclick = closeSheet));
 $("worldSheet").addEventListener("click", (e) => { if (e.target === $("worldSheet")) closeSheet(); });
@@ -3838,9 +3855,39 @@ window.setInterval(() => {
 
 // the heartbeat: single player and host move time on; a guest follows the host's ticks
 window.setInterval(() => {
-  if (session && mode === "local") backFromAway();
+  if (session && mode === "local") { backFromAway(); openMinds(); }
   if (session && mode !== "guest") session.act({ type: "tick", player: ME });
 }, TICK_MS);
+/** People of a world of one's own learn new answers too (owner 2026-12-23: 「玩家的 chrome ai 都可以有同效果」) while the player's Chrome AI is on. What they learn
+ *  is stored beside the world, not in it, and can be cleared (☰ → 設定). */
+function openMinds(): void {
+  const on = aiOn && aiReady();
+  if (game.minds === on || !me()?.character) return;
+  if (on) game.learned = loadLearned(game.world.seedText);
+  session!.act({ type: "minds", player: ME, on, day: Math.floor(Date.now() / 86_400_000) });
+}
+let thinking = false;
+/** In the public world (owner 2026-12-23: 「公開都可以用 chrome ai」) the server's AI is asked first; when it has nothing (allowance used up, a failure), the
+ *  asker's own Chrome AI answers, on his screen alone. The world does not learn it: words made on a player's computer could be anything. */
+const mineToAnswer = new Map<string, Wonder>();
+async function answerMe(w: Wonder, otherwise: GameEvent[] | undefined): Promise<void> {
+  const g = game, l = thinking ? null : await (async () => { thinking = true; try { return checked(await aiSpeak(personFor(g, w, SYSTEM_SMALL))); } finally { thinking = false; } })();
+  if (game !== g) return;
+  if (!l) { showEvents(otherwise); return; }
+  const line = locale() === "en" && l.en ? l.en : l.zh;
+  out(line.replace(/\$N/g, () => C.npcs.get(g.npcs.get(w.npc)!.id)!.name).replace(/\$P/g, () => me().name) + tr("（只有你聽到）"), "say learnt");
+}
+async function thinkFor(w: Wonder): Promise<void> {
+  const g = game;
+  let l: ReturnType<typeof checked> = null;
+  if (!thinking) {
+    thinking = true;
+    try { l = checked(await aiSpeak(personFor(g, w, SYSTEM_SMALL))); } finally { thinking = false; }
+  }
+  // the world may have been left meanwhile
+  if (game === g && mode === "local") session?.act({ type: "utter", player: ME, npc: w.npc, k: w.k, who: w.uid, zh: l?.zh ?? "", ...(l?.en ? { en: l.en } : {}) });
+}
+
 /** 靜修 (rules/away.ts): the page was shut, or the phone lay dark, while one's own world stood still. */
 function backFromAway(): void {
   const k = `blockverse.beat.${game.world.seedText}`, now = Date.now();

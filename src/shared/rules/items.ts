@@ -1,5 +1,6 @@
 // Things in the world (ES2 get / drop / give / put): items on the ground, bags, giving to people and NPCs,
 // and doors players build (open / close / lock / unlock with a key).
+import { wonder } from "./minds.js";
 import { formatMoney } from "../martial.js";
 import { C } from "../content.js";
 import type { Action, Game, Player, Result } from "../game.js";
@@ -153,7 +154,8 @@ export function itemRules(g: Game, p: Player, a: Action): Result | undefined {
       }
       const d = npc!.def;
       g.room(p, tr("{0}給了{1}{2}。", p.name, d.name, what));
-      g.react("give", p, { text: money ? tr("錢") : itemName(a.item) });
+      const did = g.react("give", p, { text: money ? tr("錢") : itemName(a.item) });
+      if (!did.has(npc!.s.id)) wonder(g, p, npc!.s, d, `give:${money ? "money" : a.item.split("~")[0]}`, money ? tr("錢") : itemName(a.item));
       return { ok: true, message: d.beast ? tr("{0}叼起{1}，搖了兩下尾巴。", d.name, what) : tr("你給了{0}{1}。{2}收下了，向你點點頭。", d.name, what, d.name) };
     }
     case "door": {

@@ -915,3 +915,7 @@ html:lang(en) .deck .chips.row.play .chip.again { font-size: 11px; line-height: 
 
 /* a tale's choices: one to a line, whole */
 .chips.grid .chip.line, .chips .chip.line { grid-column: 1 / -1; white-space: normal; text-align: left; justify-content: flex-start; padding: 10px 14px; }
+
+/* words a person learnt from an AI: marked, never to be taken for the written story */
+.learnt::before { content: "✧ "; color: #a9c7e8; }
+.log > .learnt, .live > .learnt { border-left: 2px dotted rgba(169, 199, 232, .6); padding-left: 10px; }

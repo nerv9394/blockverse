@@ -1,0 +1,95 @@
+// People of the public world who learn new answers (rules/minds.ts, server/minds.js), with a stand-in for the AI.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { Game } from "../dist/shared/game.js";
+import { C } from "../dist/shared/content.js";
+import { PER_NPC, STALE_DAYS, gist } from "../dist/shared/rules/minds.js";
+import { setLocale } from "../dist/shared/i18n.js";
+import { GuestSession } from "../dist/shared/protocol.js";
+import { DAY_MAX, PLAYER_MAX } from "../server/minds.js";
+import { background, checked, promptFor } from "../dist/shared/mindtalk.js";
+
+function world() {
+  const g = new Game("fangcun", 53); g.public = true; g.addPlayer("h", "江湖");
+  for (const [id, name] of [["p", "阿甲"], ["q", "阿乙"]]) { g.addPlayer(id, name); g.apply({ type: "create", player: id, name, race: "human", gender: "male", roll: 5, total: true }, 0); }
+  const s = g.npcs.get("xiaoer"); for (const id of ["p", "q"]) Object.assign(g.players.get(id), { x: s.x, y: s.y });
+  g.apply({ type: "minds", player: "h", on: true, day: 100 });
+  return { g, ask: (topic, who = "p") => g.apply({ type: "ask", player: who, target: "店小二", topic }), utter: (k, zh, en) => g.apply({ type: "utter", player: "h", npc: "xiaoer", k, zh, en, who: "p" }), texts: (r) => (r.events ?? []).map((e) => e.text).join("\n") };
+}
+const until = async (f) => { for (let i = 0; i < 200 && !f(); i++) await new Promise((r) => setTimeout(r, 5)); };
+
+test("a new question is wondered at once; the answer is kept and told again without asking", () => {
+  const { g, ask, utter, texts } = world();
+  assert.match(texts(ask("你成親了沒有")), /想了想/); assert.equal(g.wonders.length, 1);
+  const k = g.wonders[0].k;
+  assert.match(texts(utter(k, "$N臉一紅：「$P別取笑小的。」", '$N blushes: "Don\'t tease me, $P."')), /店小二臉一紅：「阿甲別取笑小的。」/);
+  let again = 0, told = 0;
+  for (let i = 0; i < 60; i++) { g.apply({ type: "tick", player: "h" }); const r = ask(i % 2 ? "小哥，你成親了沒有？" : "你成親了沒有呀", "q"); if (g.wonders.length) { again++; assert.equal(g.wonders[0].k, k); } else { told++; assert.match(texts(r), /阿乙別取笑/); } }
+  assert.ok(told > 30 && again > 3, `${told} told, ${again} thought over`);
+  utter(k, "$N擺擺手：「還早，還早。」"); utter(k, "$N笑而不答：「嘿嘿。」");
+  for (let i = 0; i < 40; i++) { g.apply({ type: "tick", player: "h" }); ask("你成親了沒有"); assert.equal(g.wonders.length, 0, "three ways to say it are enough"); }
+  g.apply({ type: "minds", player: "h", on: true, day: 101 + STALE_DAYS }); let fresh = 0;
+  for (let i = 0; i < 40; i++) { g.apply({ type: "tick", player: "h" }); ask("你成親了沒有"); fresh += g.wonders.length; }
+  assert.ok(fresh > 5, "old lines come up again"); const n = g.learned.xiaoer.length; utter(k, "$N嘆氣：「緣分未到。」"); assert.equal(g.learned.xiaoer.length, n, "and are replaced, not added to");
+});
+test("written answers always come first; a gesture and a gift may be wondered at; nothing is ever given", () => {
+  const { g, ask, texts } = world(), p = g.players.get("p");
+  const known = Object.keys(C.npcs.get("xiaoer").ask).find((k) => !k.startsWith("~")).split("|")[0];
+  ask(known); assert.equal(g.wonders.length, 0);
+  ask("任務"); assert.equal(g.wonders.length, 0);
+  p.inventory.stone = 3; g.apply({ type: "give", player: "p", target: "店小二", item: "stone", count: 1 }); assert.equal(g.wonders[0]?.k, "give:stone");
+  g.apply({ type: "say", player: "p", text: "小二，你怕不怕鬼" }); assert.match(g.wonders[0]?.k ?? "", /^ask:/);
+  g.apply({ type: "say", player: "p", text: "今天天氣真好" }); assert.equal(g.wonders.length, 0, "not said to anyone");
+  const before = JSON.stringify(p); g.apply({ type: "utter", player: "h", npc: "xiaoer", k: "give:stone", zh: "$N收下：「多謝。」", who: "p" }); assert.equal(JSON.stringify(p), before);
+  g.apply({ type: "minds", player: "h", on: false }); assert.match(ask("你成親了沒有").message, /不是很清楚/);
+});
+test("every copy of the world says the same, saves keep it, and an English player reads English", () => {
+  const { g, utter, ask, texts } = world(); utter(`ask:${gist("你怕鬼嗎")}`, "$N打個寒噤：「別提！」", '$N shivers: "Don\'t!"');
+  const kept = g.save(); assert.ok(!("learned" in kept) && !kept.journal.some((e) => e.a.type === "utter"), "the stored world holds none of it");
+  const copy = Game.load(JSON.parse(JSON.stringify(g.save(true)))); assert.deepEqual(copy.learned, g.learned); assert.ok(copy.minds);
+  for (let i = 0; i < 20; i++) for (const w of [g, copy]) { w.apply({ type: "tick", player: "h" }); w.apply({ type: "ask", player: "p", target: "店小二", topic: "你怕鬼嗎" }); }
+  assert.deepEqual(copy.save().npcs, g.save().npcs); assert.deepEqual(copy.wonders, g.wonders);
+  setLocale("en"); try { let en = ""; for (let i = 0; i < 9 && !/shivers/.test(en); i++) { g.apply({ type: "tick", player: "h" }); en = texts(ask("你怕鬼嗎")); } assert.match(en, /shivers/); } finally { setLocale("zh-Hant"); }
+  for (let i = 0; i < 90; i++) utter(`ask:x${i}`, `$N說：「第${i}句。」`); assert.equal(g.learned.xiaoer.length, PER_NPC);
+});
+test("what the AI says is checked, and what it is told holds no secrets", () => {
+  const ok = checked('```json\n{"zh":"$N笑道：「客官說笑了。」","en":"$N laughs: \\"You jest, sir.\\""}\n```'); assert.equal(ok.zh, "$N笑道：「客官說笑了。」"); assert.ok(ok.en);
+  for (const bad of ["", "hello", '{"zh":"好"}', '{"zh":"$N说：「客官们这边请。」"}', '{"zh":"$N道：「我是人工智能，不能回答。」"}', '{"zh":"$N道：「看 https://x.y 吧。」"}', '{"zh":"$N道：「我認識郭靖。」"}', `{"zh":"$N道：「${"長".repeat(100)}」"}`, '{"zh":"客官說笑了，這邊請坐。"}']) assert.equal(checked(bad), null, bad);
+  const { g } = world();
+  for (const n of C.npcs.list()) {
+    if (n.beast || !g.npcs.has(n.id)) continue;
+    const said = promptFor(g, { npc: n.id, k: "ask:x", said: "你好", uid: "p" })[1].content; assert.ok(said.length < 2_200, n.id);
+    for (const [k, v] of Object.entries(n.ask)) if (k.startsWith("~") && v.length > 30 && !Object.entries(n.ask).some(([a, b]) => !a.startsWith("~") && b === v)) assert.ok(!said.includes(v.slice(0, 60)), `${n.id} ${k}`);
+    assert.match(background(n, "你好"), /出處|性情/, n.id);
+  }
+});
+
+class End { constructor() { this.l = { message: [], close: [], error: [] }; } addEventListener(k, f) { this.l[k].push(f); } accept() {} send(s) { queueMicrotask(() => this.o.l.message.forEach((f) => f({ data: s }))); } close() { queueMicrotask(() => this.o.l.close.forEach((f) => f())); } }
+test("the room server: asks the AI once, everyone hears it, limits hold, a guest cannot put words in anyone's mouth, failure is quiet", async () => {
+  globalThis.WebSocketPair = class { constructor() { const a = new End(), b = new End(); a.o = b; b.o = a; this[0] = a; this[1] = b; } };
+  globalThis.Response = class { constructor(body, init = {}) { this.body = body; this.status = init.status ?? 200; this.webSocket = init.webSocket; } };
+  const { Room } = await import("../server/worker.js"), m = new Map(); let calls = 0, mode = "ok";
+  const AI = { run: async (_model, q) => { calls++; assert.ok(q.messages[1].content.includes("店小二")); if (mode === "bad") throw new Error("3040: out of capacity"); return { choices: [{ message: { content: `{"zh":"$N想了想：「第${calls}句新話。」","en":"$N thinks: \\"New line ${calls}.\\""}` } }] }; } };
+  const room = new Room({ storage: { get: async (k) => structuredClone(m.get(k)), put: async (k, v) => { m.set(k, structuredClone(v)); } } }, { AI });
+  const join = async (uid, name) => {
+    const ws = (await room.fetch({ url: "https://x/room/public" })).webSocket, heard = [];
+    const s = new GuestSession({ send: (x) => ws.send(JSON.stringify(x)), onMessage: (f) => ws.addEventListener("message", (e) => f(JSON.parse(e.data))), onClose: (f) => ws.addEventListener("close", f), close: () => ws.close() }, uid, name, (e) => { for (const x of e.events ?? []) heard.push(x.text); }, "");
+    await until(() => s.ready()); s.act({ type: "create", name, race: "human", gender: "male", roll: 5, total: true }); await until(() => room.game.players.get(uid)?.character);
+    const at = room.game.npcs.get("xiaoer"); for (const g of [room.game, s.game()]) for (const p of g.players.values()) if (p.character) { p.x = at.x; p.y = at.y; }
+    return { s, heard };
+  };
+  const a = await join("guest-aaaaaa", "阿甲"), b = await join("guest-bbbbbb", "阿乙");
+  for (const p of a.s.game().players.values()) if (p.character) Object.assign(p, { x: room.game.npcs.get("xiaoer").x, y: room.game.npcs.get("xiaoer").y });
+  assert.ok(room.game.minds && a.s.game().minds);
+  a.s.act({ type: "ask", target: "店小二", topic: "你會不會飛" }); await until(() => b.heard.some((x) => x.includes("第1句新話")));
+  assert.ok(a.heard.some((x) => x.includes("第1句新話")) && b.heard.some((x) => x.includes("第1句新話"))); assert.equal(calls, 1);
+  assert.deepEqual(a.s.game().learned, room.game.learned);
+  a.s.act({ type: "utter", npc: "xiaoer", k: "ask:x", zh: "$N說：「我是壞人。」", who: "guest-aaaaaa" }); a.s.act({ type: "minds", on: false }); await new Promise((r) => setTimeout(r, 20)); assert.ok(room.game.minds); assert.equal(room.game.learned.xiaoer.length, 1);
+  mode = "bad"; a.s.act({ type: "ask", target: "店小二", topic: "月亮重幾斤" }); await until(() => a.heard.some((x) => x.includes("不是很清楚"))); assert.ok(a.heard.some((x) => x.includes("不是很清楚"))); assert.equal(room.game.learned.xiaoer.length, 1);
+  mode = "ok"; room.minds.count.by["guest-aaaaaa"] = PLAYER_MAX; const c0 = calls; a.s.act({ type: "ask", target: "店小二", topic: "海有多深呢" }); await new Promise((r) => setTimeout(r, 30)); assert.equal(calls, c0, "one player's share is spent");
+  room.minds.count.n = DAY_MAX; assert.equal(room.minds.awake(), false);
+  const page = (await room.fetch({ url: "https://x/learned" })).body; assert.match(page, /xiaoer\|ask:/); assert.ok(!page.includes("阿甲"));
+  a.s.close(); b.s.close(); await new Promise((r) => setTimeout(r, 20)); room.stopBeats(); await room.save();
+  assert.ok(m.get("learned").xiaoer.length); assert.ok(!("learned" in m.get("save")));
+  const later = new Room({ storage: { get: async (k) => structuredClone(m.get(k)), put: async () => {} } }, { AI }); await later.fetch({ url: "https://x/learned" }); assert.deepEqual(later.game.learned, m.get("learned"));
+});

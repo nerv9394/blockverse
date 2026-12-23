@@ -172,6 +172,18 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
   Kinds (owner 2026-12-18: 「公開意見箱可以揀留言類型：一般、bug、許願」): `NOTE_KINDS` (game.ts), `post.kind` kept on the note when it
   is one of them; the public box's form has three choices (`boxKind`), the list and the note show a coloured tag, and
   /feedback puts it before the title (`[bug] 標題`).
+- People who learn (owner 2026-12-23: 「像按與玩家有新互動，作出新的反應，但下次同一個就不一定再經 AI」; 「一段日子可以再 review」; 「呢啲新資料同劇情原設要分開」).
+  Something said, done or given to a person that has no written answer is noted (`Game.wonders`, rules/minds.ts); an AI is asked once and its line comes back as an
+  `utter` action that every copy applies and keeps in `Game.learned`. The same or a like question then gets it at once; up to three ways of saying it are
+  gathered, and after 30 days a line may be thought over. Public world: the room server asks Workers AI (server/minds.js, binding `AI` in wrangler.toml,
+  `DAY_MAX` 400 a day inside the free 10,000 neurons, `PLAYER_MAX` 40 each; used up or failing, people say what they always said). A world of one's own:
+  the player's Chrome AI, when on. In the public world, when the server's AI has nothing, the asker's own Chrome AI
+  answers on his screen alone (`answerMe`); the world never learns it, since it could be made to say anything.
+  mindtalk.ts tells the model who he is, from what the game says openly (books, what he knows, what others say of him, his place, a temper for the nameless) and
+  checks the answer (`checked`: Traditional Chinese, length, banned names). Kept apart from the story: own store (`learned` in the room's storage,
+  `blockverse.learned.<seed>` in the browser), never in a save, never before a written answer, shown with ✧, gives nothing, never fed back as fact.
+  Review: https://blockverse.fangcunjianghu.workers.dev/learned lists every line as `npc|key`; put bad ones in data/unsaid.ts. A good one may be written into the
+  story by hand, only if the owner says so.
 - Which kind of world (owner 2026-12-18: 「公開、私人、offline 畫面有明顯不同」): `body[data-world]` solo | room | public, set in
   `updateStatus`; a tag in the top bar (`#worldTag`: 單機 gold, 房間 <code> blue, 公開世界 jade; tap = the ☰ sheet) and the top
   bar tinted with a coloured line across the top for a room (blue) or the public world (jade); 連線中 left the clock.

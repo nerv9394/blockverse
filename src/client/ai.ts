@@ -133,3 +133,15 @@ export async function aiTalk(question: string, facts: string, onText: (all: stri
   } finally { clearTimeout(timer); }
   return all.trim() || null;
 }
+
+/** A person's own words for something new (rules/minds.ts), thought up by this computer's AI: the raw answer, or "" if none came. */
+export async function aiSpeak(messages: { role: string; content: string }[]): Promise<string> {
+  if (!base) return "";
+  let s: any = null;
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20_000);
+  try {
+    s = await api().create({ ...OPTIONS, signal: stop.signal, initialPrompts: [messages[0]] });
+    return await s.prompt(messages[1].content, { signal: stop.signal,
+      responseConstraint: { type: "object", properties: { zh: { type: "string" }, en: { type: "string" } }, required: ["zh", "en"], additionalProperties: false } });
+  } catch { return ""; } finally { clearTimeout(timer); try { s?.destroy(); } catch { /* ignore */ } }
+}

@@ -105,7 +105,7 @@ export class HostSession implements Session {
         const p = this.g.addPlayer(uid, String(m.name).slice(0, 8) || tr("旅人"));
         if (fresh) this.broadcast({ t: "join", uid, name: p.name }, uid);
         if (p.away) this.hostAction({ type: "presence", player: uid, online: true }, uid); // before the welcome, which carries it
-        link.send({ t: "welcome", you: uid, save: this.g.save() });
+        link.send({ t: "welcome", you: uid, save: this.g.save(true) });
         // a branch played apart: their own newer copy of their character wins (nobody else's is touched)
         // (owner 2026-12-21: 「入咗人地世界再改能力值有可能？」): a copy is the guest's own file, so it must pass 評定 like a
         // character brought in; and the room server, always the host, never had a branch apart, so it takes no copies at all

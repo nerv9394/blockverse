@@ -6,6 +6,8 @@ import { TICK_MS } from "../dist/shared/time.js";
 import { HostSession } from "../dist/shared/protocol.js";
 import { CURRENT_GEN } from "../dist/shared/world.js";
 import { C } from "../dist/shared/content.js";
+import { Minds } from "./minds.js";
+import { UNSAID } from "../dist/shared/data/unsaid.js";
 import { LOCALE_EN } from "../dist/shared/data/locale_en.js";
 // The server understands every language a player may type or replay a journal in (owner 2026-12-18: a character
 // played in English failed 帶入 once the client began fetching the English dictionary only when chosen).
@@ -29,6 +31,8 @@ export default {
     const url = new URL(req.url);
     // the public world's 意見箱, read-only, for the developer to check (bug reports and ideas)
     if (url.pathname === "/feedback") return env.ROOMS.get(env.ROOMS.idFromName(PUBLIC)).fetch(req);
+    // what the people of the public world have learnt to say, for the developer to look over
+    if (url.pathname === "/learned") return env.ROOMS.get(env.ROOMS.idFromName(PUBLIC)).fetch(req);
     const m = url.pathname.match(/^\/room\/([a-z0-9]+)$/);
     if (!m) return new Response("Blockverse room server", { headers: { "content-type": "text/plain; charset=utf-8" } });
     if (!CODE.test(m[1])) return new Response("bad room code", { status: 400 });
@@ -36,6 +40,8 @@ export default {
     return env.ROOMS.get(env.ROOMS.idFromName(m[1])).fetch(req);
   },
 };
+
+const today = () => Math.floor(Date.now() / 86_400_000);
 
 /** A WebSocket as the protocol's Link (JSON messages). */
 function wsLink(ws) {
@@ -60,8 +66,10 @@ function wsLink(ws) {
 }
 
 export class Room {
-  constructor(state) {
+  constructor(state, env = {}) {
     this.state = state;
+    this.env = env;
+    this.minds = null;
     this.game = null;
     this.hs = null;
     this.timer = null;
@@ -72,7 +80,7 @@ export class Room {
   async open(url) {
     if (this.hs) return true;
     let meta = await this.state.storage.get("meta");
-    const isPublic = url.pathname === "/feedback" || url.pathname === `/room/${PUBLIC}`;
+    const isPublic = ["/feedback", "/learned", `/room/${PUBLIC}`].includes(url.pathname);
     if (!meta && isPublic) {
       meta = { pass: "", seed: PUBLIC_SEED, gen: CURRENT_GEN, created: Date.now(), public: true };
       await this.state.storage.put("meta", meta);
@@ -96,7 +104,21 @@ export class Room {
     for (const p of this.game.players.values()) {
       if (p.id !== HOST && p.character && !p.away) this.game.apply({ type: "presence", player: p.id, online: false }, Date.now());
     }
-    this.hs = new HostSession(this.game, HOST, () => {}, () => Date.now(), meta.pass, false);
+    this.game.minds = false;
+    // what people have learnt lies in a drawer of its own, apart from the world and its story
+    this.game.learned = (this.public && (await this.state.storage.get("learned"))) || {};
+    // lines the developer took back (data/unsaid.ts)
+    for (const [id, l] of Object.entries(this.game.learned)) this.game.learned[id] = l.filter((x) => !UNSAID.includes(`${id}|${x.k}`));
+    const heard = () => { if (this.minds) for (const w of this.game.wonders.splice(0)) void this.minds.think(this.game, w); };
+    const hs = new HostSession(this.game, HOST, heard, () => Date.now(), meta.pass, false);
+    if (this.public) {
+      // with no AI, or its allowance used up, people still wonder: a player's own Chrome AI may then answer him alone (client/main.ts)
+      this.minds = new Minds(this.env?.AI, this.state.storage, (a) => hs.act({ ...a, player: HOST }));
+      await this.minds.open();
+      this.game.minds = true;
+      this.game.mindDay = today();
+    }
+    this.hs = hs;
     return true;
   }
 
@@ -104,6 +126,7 @@ export class Room {
     const url = new URL(req.url);
     if (!(await this.open(url))) return new Response("no such room", { status: 404 });
     if (url.pathname === "/feedback") return this.feedback();
+    if (url.pathname === "/learned") return this.learnt();
     if (req.headers && req.headers.get("Upgrade") !== "websocket") return new Response("websocket only", { status: 426 });
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
@@ -129,15 +152,24 @@ export class Room {
     });
   }
 
+  /** Every learnt line, by person: `npc|key`, the Chinese, the English. No names of players. */
+  learnt() {
+    const rows = Object.entries(this.game.learned).flatMap(([id, l]) => l.map((x) => `${id}|${x.k}\t${x.zh}\t${x.en ?? ""}`));
+    return new Response([`學會的話：${rows.length} 句　AI：${this.minds?.awake() ? "開" : "停"}　今天想了 ${this.minds?.count.n ?? 0} 次`, ...rows].join("\n") + "\n", {
+      headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
+    });
+  }
+
   startBeats() {
     if (this.timer) return;
     this.timer = setInterval(() => {
       if (!this.hs.guests()) { this.stopBeats(); return; }
       this.hs.act({ type: "tick", player: HOST });
+      if (this.minds && this.game.mindDay !== today()) this.hs.act({ type: "minds", player: HOST, on: true, day: today() });
       // what players did is kept within DIRTY_SAVE beats (owner 2026-12-18: a note in the 意見箱 was gone on coming back:
       // a new deploy or an evicted room loses what was not yet written); quiet time still waits for SAVE_EVERY
       ++this.beats;
-      const dirty = this.game.journal.some((e) => e.a.type !== "tick");
+      const dirty = this.game.journal.some((e) => e.a.type !== "tick"); // (someone asked, so a new answer is saved with it)
       if (this.beats % SAVE_EVERY === 0 || (dirty && this.beats % DIRTY_SAVE === 0)) void this.save();
     }, TICK_MS);
   }
@@ -154,5 +186,6 @@ export class Room {
     const data = this.game.save();
     data.journal = [];
     await this.state.storage.put("save", data);
+    if (this.public) await this.state.storage.put("learned", this.game.learned);
   }
 }

@@ -13,6 +13,7 @@ import { WEATHER_TICKS, clockAt, shichenNews, weatherAt } from "./time.js";
 import { npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./npcs.js";
 
 import { QUEST_MAX, actives, addActive, dropActive, goalText, type ActiveQuest, type QuestDef, type SecretAlt } from "./quests.js";
+import { gist, mindRules, wonder, type Learned, type Wonder } from "./rules/minds.js";
 import { QUEST_WORDS } from "./data/quests.js";
 import type { ReactionDef, ReactionTrigger } from "./reactions.js";
 import { bareName } from "./socials.js";
@@ -68,6 +69,9 @@ export type Action =
   | { type: "halt"; player: string }
   /** Sent by the host when a guest's link breaks or comes back (never by guests). */
   | { type: "presence"; player: string; online: boolean }
+  /** The room server only (rules/minds.ts): people may learn new answers, or not; and a line one of them has just thought of. */
+  | { type: "minds"; player: string; on: boolean; day?: number }
+  | { type: "utter"; player: string; npc: string; k: string; zh: string; en?: string; who: string }
   /** ask <npc> about <topic>; an empty topic asks what one may ask about. */
   | { type: "ask"; player: string; target: string; topic: string }
   /** 拜師 */
@@ -246,6 +250,8 @@ export interface GameEvent {
   saga?: { id: string; ch: number };
   /** A scene of a story told to one player (a 迷題 come true, a chapter's small thing): it stays on the screen until tapped. */
   scene?: true;
+  /** Words a person learnt from an AI (rules/minds.ts), no part of the written story: shown with a mark. */
+  learnt?: true;
 }
 
 export function seesEvent(e: GameEvent, p: Player): boolean {
@@ -397,6 +403,9 @@ export interface SaveData {
   board?: BoardNote[];
   /** The public world on the room server (owner 2026-12-18): its box under the banyan takes bug reports and ideas. */
   public?: boolean;
+  minds?: boolean;
+  mindDay?: number;
+  learned?: Record<string, Learned[]>;
   /** Moved up from an older world generation (Game.upgrade): its journal starts from that moment, so it cannot be brought in. */
   upgraded?: boolean;
   clans?: Clan[];
@@ -436,6 +445,11 @@ export class Game {
   readonly stock = new Map<string, Record<string, number>>();
   /** The notice board (newest last). */
   readonly board: BoardNote[] = [];
+  /** Public world (rules/minds.ts): may people think of new answers now, what each has learnt, and what the last action left them wondering at. */
+  minds = false;
+  mindDay = 0;
+  learned: Record<string, Learned[]> = {};
+  wonders: Wonder[] = [];
   /** The public world (owner 2026-12-18): the box under the banyan is the 意見箱; elsewhere it is a 留言箱. */
   public = false;
   /** See SaveData.upgraded. */
@@ -589,6 +603,7 @@ export class Game {
   /** Apply an action; successful ones are added to the journal with time `t`. */
   apply(a: Action, t = 0): Result {
     this.events = [];
+    this.wonders = [];
     this.rolls = 0;
     a = localizeAction(a);
     const r = this.rules(a);
@@ -596,12 +611,12 @@ export class Game {
       const who = this.players.get(a.player);
       if (who) who.last = this.time;
     }
-    if (r.ok) {
+    if (r.ok && this.events.length) r.events = this.events;
+    if (r.ok && a.type !== "utter" && a.type !== "minds") {
       const last = this.journal[this.journal.length - 1];
       // runs of heartbeats are kept as one entry, so idle time does not swell the journal
       if (a.type === "tick" && last?.a.type === "tick" && last.a.player === a.player) last.a.n = (last.a.n ?? 1) + (a.n ?? 1);
       else this.journal.push({ a: structuredClone(a), t });
-      if (this.events.length) r.events = this.events;
     }
     this.events = [];
     return r;
@@ -626,6 +641,8 @@ export class Game {
       for (let i = 0; i < n; i++) this.heartbeat();
       return { ok: true };
     }
+    const mind = mindRules(this, a);
+    if (mind) return mind;
     if (!p.character && a.type !== "create" && a.type !== "admit") return { ok: false, message: tr("請先建立角色") };
     const m = p.martial;
     if (m && !ALWAYS_OK.has(a.type)) {
@@ -1114,7 +1131,10 @@ export class Game {
         if (!text) return { ok: false, message: a.type === "say" ? tr("你想說什麼？") : tr("你想做什麼動作？") };
         if (a.type === "say") {
           this.emit({ text: tr("{0}說：「{1}」", p.name, text), at: [p.x, p.y], not: [p.id], channel: "say", from: p.id });
-          this.react("say", p, { text });
+          const did = this.react("say", p, { text });
+          // said to someone by name, and no one had an answer ready
+          const to = this.minds ? this.npcsAt(p.x, p.y).find((n) => !n.def.beast && calls(text, n.def)) : undefined;
+          if (to && !did.size) wonder(this, p, to.s, to.def, `ask:${gist(calledOff(text, to.def))}`, text);
           this.secretCheck(p, text);
         sagaAct(this, p, text);
           return { ok: true, message: tr("你說：「{0}」", text) };
@@ -1140,7 +1160,9 @@ export class Game {
         if (target && this.players.has(target.id)) this.emit({ to: target.id, text: asYou(target ? so.to : so.alone, "$T").replace(/\$P/g, p.name) });
         this.emit({ at: [p.x, p.y], not: [p.id, ...(target ? [target.id] : [])], text: line(p.name, target?.name ?? "") });
         // reactions see the gesture's words, so 拱手 to anyone gets a bow back
-        this.react("emote", p, { text: `${so.words.join(" ")} ${target?.name ?? ""}` });
+        const did = this.react("emote", p, { text: `${so.words.join(" ")} ${target?.name ?? ""}` });
+        const to = target && this.npcs.get(target.id), toDef = to && C.npcs.get(to.id);
+        if (to && toDef && !did.has(to.id)) wonder(this, p, to, toDef, `social:${so.id}`, so.to.replace(/\$P/g, "玩家").replace(/\$T/g, toDef.name));
         return { ok: true, message: asYou(target ? so.to : so.alone, "$P").replace(/\$T/g, target?.name ?? "") };
       }
       case "describe": {
@@ -1246,6 +1268,10 @@ export class Game {
         // an errand lies behind the word, but it is beyond him yet: say so, and by how much
         const beyond = C.quests.filter((x) => x.giver === n.def.id && !!x.askTopic && names(topic, x.askTopic) && m!.exp < (x.minExp ?? 0) && this.questOpen(p, x)).sort((x, y) => x.minExp! - y.minExp!)[0];
         const reply = say(n.def, npcAnswer(n.def, topic) ?? tr("「這件事……我不是很清楚。」")) + (beyond ? tr("\n（{0}打量你一眼，沒有再說下去。這件事你還扛不起，經驗到 {1} 再來。）", n.def.name, beyond.minExp) : "");
+        if (this.minds && !beyond && npcAnswer(n.def, topic) === null) {
+          this.room(p, tr("{0}向{1}打聽「{2}」。", p.name, n.def.name, topic));
+          if (wonder(this, p, n.s, n.def, `ask:${gist(topic)}`, topic)) return { ok: true, message: tr("你向{0}打聽「{1}」。", n.def.name, topic) };
+        }
         this.room(p, tr("{0}向{1}打聽「{2}」。\n{3}", p.name, n.def.name, topic, reply));
         return { ok: true, message: tr("你向{0}打聽「{1}」。\n{2}", n.def.name, topic, reply) };
       }
@@ -1670,11 +1696,13 @@ export class Game {
 
   /** Reactions of the NPCs on p's tile to something p did or saw. */
   /** (also used by rules/*) */
-  react(on: ReactionTrigger, p: Player, extra: { text?: string; skip?: string; victim?: NpcDef } = {}): void {
+  react(on: ReactionTrigger, p: Player, extra: { text?: string; skip?: string; victim?: NpcDef } = {}): Set<string> {
+    const did = new Set<string>();
     for (const n of this.npcsAt(p.x, p.y)) {
       if (n.s.id === extra.skip || n.s.m?.faint || (n.s.m?.fight && on !== "death")) continue;
-      this.reactOne(n.s, n.def, on, p, extra);
+      if (this.reactOne(n.s, n.def, on, p, extra)) did.add(n.s.id);
     }
+    return did;
   }
 
   /** The first reaction of this NPC that fits; true if one happened. */
@@ -1974,7 +2002,8 @@ export class Game {
     this.emit({ at: [p.x, p.y], not: [p.id], text: tr("{0}迷迷糊糊地醒了過來。", p.name) });
   }
 
-  save(): SaveData {
+  /** `wire`: with what people have learnt to say too, for a copy sent to a player; a stored world never holds it (it has its own store). */
+  save(wire = false): SaveData {
     return {
       version: SAVE_VERSION,
       seed: this.world.seedText,
@@ -1993,6 +2022,7 @@ export class Game {
       stock: [...this.stock.entries()].map(([k, v]) => [k, { ...v }]),
       board: this.board.map((n) => ({ ...n })),
       ...(this.public ? { public: true } : {}),
+      ...(wire ? { minds: this.minds, mindDay: this.mindDay, learned: structuredClone(this.learned) } : {}),
       ...(this.upgraded ? { upgraded: true } : {}),
       clans: [...this.clans.values()].map((c) => structuredClone(c)),
       npcs: [...this.npcs.values()].map((n) => structuredClone(n)),
@@ -2019,6 +2049,9 @@ export class Game {
     for (const [k, v] of data.stock ?? []) g.stock.set(k, { ...v });
     for (const n of data.board ?? []) g.board.push({ ...n });
     g.public = !!data.public;
+    g.minds = !!data.minds;
+    g.mindDay = data.mindDay ?? 0;
+    for (const [id, l] of Object.entries(data.learned ?? {})) if (C.npcs.has(id)) g.learned[id] = l.map((x) => ({ ...x }));
     g.upgraded = !!data.upgraded;
     for (const c of data.clans ?? []) g.clans.set(c.name, structuredClone(c));
     for (const n of data.npcs ?? []) {
@@ -2137,6 +2170,9 @@ export function npcMartial(def: NpcDef): Martial {
 }
 
 /** An NPC line: speech (starting with 「) gets "X話：", an action is shown as is. */
+/** Is this person spoken to by name (or a part of it) in the line? */
+const calls = (text: string, n: NpcDef): boolean => text.includes(n.name) || ([...n.name].length > 2 && text.includes([...n.name].slice(-2).join("")));
+const calledOff = (text: string, n: NpcDef): string => text.replace(n.name, "").replace([...n.name].slice(-2).join(""), "");
 function say(n: NpcDef, line: string): string {
   return line.startsWith("「") ? tr("{0}說：{1}", n.name, line) : line;
 }

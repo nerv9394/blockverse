@@ -2308,7 +2308,7 @@ export const NPCS: NpcDef[] = [
     attrs: { dex: 20, str: 16 }, exp: 1_200_000,
     master: {
       family: "襄陽王府",
-      needQuest: { id: "xy-chumao", refuse: "鄧車冷笑：「你還不是王府的人。」" },
+      needQuest: { id: "xy-chumao", or: "sx-zhangwang", refuse: "鄧車冷笑：「你還不是王府的人。」" },
       virtue: { max: -100, refuse: "鄧車打量你一眼：「你一身俠氣，跟我學什麼？去找開封府那些人吧。」" },
       accept: "鄧車把彈弓往腰間一掛：「好！從今天起，你就是我神手大聖的徒弟。手腳要快，心要狠。」",
     },

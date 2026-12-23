@@ -174,6 +174,16 @@ export function lessonGain(attrs: Attributes): number {
   return Math.floor((attrs.int + attrs.wis) / 3) + 1;
 }
 
+/** About how many lessons a level takes, high up: a lesson then gives more, since a level asks for the square of itself (lived through 2026-12-23: from
+ *  the 100th to the 101st took 900 lessons and 55 nights' sleep, and four fifths of one's days went by in bed). */
+export const lessonsFor = (lv: number): number => 16 + Math.floor(lv / 2);
+/** What an average head gets out of a lesson at first (`lessonGain` at 15 and 15). */
+const PLAIN_GAIN = 11;
+/** Points of one lesson (or, with `share`, of a round of practice worth that part of one) at this level. */
+export const deeper = (lv: number, base: number, share = 1): number => Math.max(base, Math.ceil((pointsFor(lv) / lessonsFor(lv)) * share * (share === 1 ? base / PLAIN_GAIN : 1)));
+/** 潛能 a lesson takes: more, the higher one stands. */
+export const lessonPot = (lv: number): number => 1 + Math.floor(lv / 25);
+
 /** 氣 and 精 spent on one round of practice, and points gained by it. */
 export const PRACTICE_QI = 15;
 export const PRACTICE_JING = 5;

@@ -1574,7 +1574,7 @@ test("霸王莊 (generation 8): the ledger found by searching the 書房 leads �
   assert.ok(study);
   const p = hero(g);
   const m = p.martial;
-  m.exp = 2000;
+  m.exp = 3000;
   const ai = g.npcs.get("aihu");
   p.x = ai.x; p.y = ai.y;
   assert.ok(g.apply({ type: "ask", player: "p", target: "艾虎", topic: "賬簿" }).message.includes("黑賬簿"));
@@ -1864,7 +1864,7 @@ test("景陽岡 (generation 10, 《水滸傳》): the tiger is out only at night
   const g = new Game("jingyang");
   const p = hero(g);
   const m = p.martial;
-  m.exp = 6000;
+  m.exp = 7000;
   const hunter = g.npcs.get("liehu");
   p.x = hunter.x; p.y = hunter.y;
   assert.ok(g.apply({ type: "quest", player: "p", target: "獵戶" }).message.includes("景陽岡"));
@@ -2699,7 +2699,7 @@ test("襄陽王府 (generation 25): break the 銅網陣 with 機關 and take the
   const g2 = new Game("xiangyang2");
   const q = hero(g2); const n = q.martial;
   const to2 = (id) => { const x = g2.npcs.get(id); q.x = x.x; q.y = x.y; };
-  to2("xiangyangwang"); g2.apply({ type: "ask", player: "p", target: "襄陽王", topic: "投效" });
+  n.exp = 250_000; to2("xiangyangwang"); g2.apply({ type: "ask", player: "p", target: "襄陽王", topic: "投效" });
   cur(n).progress = 1; n.virtue = -80;
   g2.apply({ type: "report", player: "p" });
   assert.equal(n.virtue, -110);
@@ -2870,7 +2870,7 @@ test("《搜神記》 (generation 31): the sword behind the pine, for 眉間尺 
   const r = g.apply({ type: "report", player: "p" });
   assert.ok(r.message.includes("獻劍楚王"));
   assert.equal(p.inventory.mojianjian, 1);
-  to("liji"); g.apply({ type: "ask", player: "p", target: "李寄", topic: "大蛇" });
+  to("liji"); g.players.get("p").martial.exp = 30_000; g.apply({ type: "ask", player: "p", target: "李寄", topic: "大蛇" });
   assert.equal(p.inventory.michao, 3);
   cur(m).progress = 1;
   g.apply({ type: "report", player: "p" });
@@ -2929,7 +2929,7 @@ test("everyday: 釣魚 by water with a rod (the art widens the catch); 懸賞 no
   assert.ok((m.skills.diaoyu?.lv ?? 0) >= 0);
   assert.equal(p.inventory.jinli ?? 0, 0, "the golden carp needs a master");
   // 懸賞
-  to("butou");
+  to("butou"); m.exp = 1000;
   for (let i = 0; i < 3; i++) g.apply({ type: "ask", player: "p", target: "捕頭", topic: "懸賞" });
   assert.equal(m.quests.list.length, 3);
 });

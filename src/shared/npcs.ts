@@ -15,7 +15,7 @@ export interface Apprenticeship {
   /** Takes only 修士 (封神's 闡教 / 截教): `refuse` for mortals. A 修士 may leave a mortal master for such a one. */
   needCultivator?: string;
   /** A quest that must be done first (a 投名狀). */
-  needQuest?: { id: string; refuse: string };
+  needQuest?: { id: string; /** Or this one. */ or?: string; refuse: string };
   /** 正邪: takes only those whose virtue is at least `min` / at most `max`. */
   virtue?: { min?: number; max?: number; refuse: string };
   accept: string;

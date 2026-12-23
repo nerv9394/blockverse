@@ -4,7 +4,7 @@ import { C } from "../content.js";
 import { mealGain, type Action, type Game, type Player, type Result } from "../game.js";
 import { canRaise, effLevel, skillLevel } from "../martial.js";
 import { power, strike } from "../combat.js";
-import { artLevel, improve, lessonCost, lessonGain, REPEAT_MAX, useArt } from "../skills.js";
+import { artLevel, deeper, improve, lessonPot, lessonCost, lessonGain, REPEAT_MAX, useArt } from "../skills.js";
 import { DIRS, type DirId } from "../rooms.js";
 
 import { t as tr } from "../i18n.js";
@@ -149,11 +149,11 @@ export function rogueRules(g: Game, p: Player, a: Action): Result | undefined {
         const lv = skillLevel(m, b.skill);
         if (lv >= b.max) { why = tr("{0}裡的東西你已經全都明白了。", book.name); break; }
         if (!canRaise(lv, m.exp)) { why = tr("你的實戰經驗不夠，怎麼讀都讀不懂。"); break; }
-        if (m.pot < 1) { why = tr("你的潛能用完了。"); break; }
+        if (m.pot < lessonPot(lv)) { why = tr("你的潛能用完了。"); break; }
         if (m.jing.cur < cost) { why = tr("你看得眼花，先休息一下吧。"); break; }
-        m.pot -= 1;
+        m.pot -= lessonPot(lv);
         m.jing.cur -= cost;
-        const r = improve(m, b.skill, mealGain(m, Math.max(1, Math.floor(lessonGain(attrs) * 0.8)), p.character, b.skill));
+        const r = improve(m, b.skill, mealGain(m, Math.max(1, Math.floor(deeper(lv, lessonGain(attrs)) * 0.8)), p.character, b.skill));
         done += 1;
         if (r.capped) { why = tr("你的實戰經驗不夠，怎麼讀都讀不懂。"); break; }
       }

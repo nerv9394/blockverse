@@ -199,7 +199,7 @@ export function masters(g: Game, p: Player): { n: NpcDef; d: number }[] {
   return C.npcs.filter((n) => {
     const a = n.master, v = m.virtue ?? 0;
     return !!a && !!seen(n.id) && !(a.needCultivator && !m.cultivator) && !(a.needAttr && (p.character!.attrs[a.needAttr.attr] ?? 0) < a.needAttr.min) && !(a.needExp && m.exp < a.needExp.min)
-      && !(a.needQuest && !m.quests?.done[a.needQuest.id]) && !(a.virtue && (v < (a.virtue.min ?? -Infinity) || v > (a.virtue.max ?? Infinity)));
+      && !(a.needQuest && !m.quests?.done[a.needQuest.id] && !m.quests?.done[a.needQuest.or ?? ""]) && !(a.virtue && (v < (a.virtue.min ?? -Infinity) || v > (a.virtue.max ?? Infinity)));
   }).map((n) => { const s = seen(n.id)!; return { n, d: far(p, g, s.x, s.y) }; }).sort((x, y) => x.d - y.d);
 }
 function aboutMasters(g: Game, p: Player, text: string, ctx: AdviceCtx): Advice {

@@ -184,7 +184,7 @@ export const QUESTS: QuestDef[] = [
     against: ["bw-shaozhang"],
   },
   {
-    id: "ouyang-maqiang", name: "北俠除霸", giver: "ouyangchun", needs: "aihu-ledger", askTopic: "霸王莊|馬強|除霸", minExp: 1500,
+    id: "ouyang-maqiang", name: "北俠除霸", giver: "ouyangchun", needs: "aihu-ledger", askTopic: "霸王莊|馬強|除霸", minExp: 3_000,
     intro: "歐陽春接過你轉述的賬簿內容，緩緩站起：「真憑實據在此，馬強不能再留。你先去霸王莊，把他拿下。我隨後就到。」",
     done: "歐陽春點點頭：「好！地方上的百姓可以過幾天安樂日子了。我這套北俠心法，你拿去練，內力深了，什麼都好說。」",
     goal: { kill: { npc: "maqiang", count: 1 } },
@@ -338,7 +338,7 @@ export const QUESTS: QuestDef[] = [
   },
   // 《三國演義》 溫酒斬華雄: before the wine cools (`within`)
   {
-    id: "sg-wenjiu", name: "溫酒斬華雄", giver: "guanyu", askTopic: "華雄|溫酒|斬華雄", minExp: 30000, within: 24,
+    id: "sg-wenjiu", name: "溫酒斬華雄", giver: "guanyu", askTopic: "華雄|溫酒|斬華雄", minExp: 40_000, within: 24,
     intro: "關羽斟了一杯熱酒放在案上：「你若有膽，就趁這杯酒還溫，去關上斬了華雄回來。酒一涼，就不算數了。」",
     done: "關羽摸摸酒杯，還是溫的，撫髯大笑：「好！其酒尚溫！某的春秋刀法，就傳你幾招。」",
     late: "你回到帳中，案上那杯酒早已涼透了。關羽搖搖頭，把酒倒了。",
@@ -364,7 +364,7 @@ export const QUESTS: QuestDef[] = [
   },
   // 《水滸傳》 景陽岡
   {
-    id: "jy-dachong", name: "景陽岡", giver: "liehu", minExp: 5000,
+    id: "jy-dachong", name: "景陽岡", giver: "liehu", minExp: 7_000,
     intro: "獵戶抓住你的手：「好漢，你若真有膽量，夜裡上岡去，替我們除了這隻大蟲！縣裡賞三千貫哩！」",
     done: "獵戶們聽說大蟲死了，又驚又喜，抬著虎屍敲鑼打鼓下岡去。消息傳到酒店，武松拍案而起：「好漢子！咱們交個朋友，我這幾手拳腳，你要學，我便教你。」",
     goal: { kill: { npc: "dachong", count: 1 } },
@@ -762,7 +762,7 @@ export const QUESTS: QuestDef[] = [
   },
   // ---------- 白虎嶺 (world generation 22; 《西遊記》 第二十七回) ----------
   {
-    id: "bh-sanda", name: "三打白骨精", giver: "bhtudi", askTopic: "妖怪|白骨|屍魔|提飯罐",
+    id: "bh-sanda", name: "三打白骨精", giver: "bhtudi", minExp: 50_000, askTopic: "妖怪|白骨|屍魔|提飯罐",
     intro: "土地道：「你若有膽子，就上嶺去，把那屍魔連打三次。可千萬別被她的模樣騙了！」",
     done: "土地跑出廟來，看著嶺上那一堆粉骷髏，脊樑上還有一行字，寫著「白骨夫人」，喜得連連作揖：「從此過嶺的人，再不怕了！」",
     goal: { kill: { npc: "baigujing", count: 3 } },
@@ -1103,7 +1103,7 @@ export const QUESTS: QuestDef[] = [
   },
   // ---------- 庸嶺 (world generation 31; 《搜神記·李寄》) ----------
   {
-    id: "yl-zhanshe", name: "李寄斬蛇", giver: "liji", askTopic: "大蛇|蛇|祭蛇",
+    id: "yl-zhanshe", name: "李寄斬蛇", giver: "liji", minExp: 30_000, askTopic: "大蛇|蛇|祭蛇",
     intro: "李寄把一包蜜麨交給你：「夜裡帶著它到蛇穴去，等那大蛇出來吃，趁牠埋頭的時候動手！」",
     done: "李寄提著劍，到洞裡看了看那九個女子的骸骨，一一收了出來，嘆道：「汝曹怯弱，為蛇所食，甚可哀愍。」她把劍還給主人，回家去了。後來越王聽說了，聘她為后。",
     gives: { id: "michao", count: 3 },
@@ -1186,21 +1186,21 @@ export const QUESTS: QuestDef[] = [
     reward: { money: 600, exp: 100 },
   },
   {
-    id: "bounty-jiuweihu", name: "懸賞・九尾狐", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true,
+    id: "bounty-jiuweihu", name: "懸賞・九尾狐", giver: "butou", minExp: 600, askTopic: "懸賞|海捕|賞金", repeat: true,
     intro: "捕頭撕下一張海捕文書交給你：「九尾狐，1隻（個）。拿下了回來領賞。」",
     done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
     goal: { kill: { npc: "jiuweihu", count: 1 } },
     reward: { money: 3000, exp: 100 },
   },
   {
-    id: "bounty-paoxiao", name: "懸賞・狍鴞", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true,
+    id: "bounty-paoxiao", name: "懸賞・狍鴞", giver: "butou", minExp: 900, askTopic: "懸賞|海捕|賞金", repeat: true,
     intro: "捕頭撕下一張海捕文書交給你：「狍鴞，1隻（個）。拿下了回來領賞。」",
     done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
     goal: { kill: { npc: "paoxiao", count: 1 } },
     reward: { money: 3000, exp: 100 },
   },
   {
-    id: "bounty-huahuai", name: "懸賞・猾褢", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true,
+    id: "bounty-huahuai", name: "懸賞・猾褢", giver: "butou", minExp: 600, askTopic: "懸賞|海捕|賞金", repeat: true,
     intro: "捕頭撕下一張海捕文書交給你：「猾褢，2隻（個）。拿下了回來領賞。」",
     done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
     goal: { kill: { npc: "huahuai", count: 2 } },
@@ -1622,21 +1622,21 @@ export const QUESTS: QuestDef[] = [
   },
   // ---------- errands of the places added in world generations 47-50 ----------
   {
-    id: "wz-zhengtu", name: "拳打鎮關西", giver: "jinlao", askTopic: "鄭屠|鎮關西|冤屈", minExp: 3000,
+    id: "wz-zhengtu", name: "拳打鎮關西", giver: "jinlao", askTopic: "鄭屠|鎮關西|冤屈", minExp: 1_500,
     intro: "金老撲通跪下：「好漢若肯替小老兒出這口氣，小老兒父女來世做牛做馬也報答你！」",
     done: "金老父女收拾行李，連夜出城去了。臨行前，翠蓮回頭向你深深一拜。",
     goal: { kill: { npc: "zhengtu", count: 1 } },
     reward: { exp: 600, pot: 200, virtue: 15 },
   },
   {
-    id: "tt-linggan", name: "通天河除妖", giver: "chencheng", askTopic: "靈感大王|河神|祭賽", minExp: 30000,
+    id: "tt-linggan", name: "通天河除妖", giver: "chencheng", askTopic: "靈感大王|河神|祭賽", minExp: 50_000,
     intro: "陳澄連連作揖：「那妖精夜裡才來廟裡受祭，好漢千萬小心！」",
     done: "陳家莊上下歡天喜地，把一對兒女抱出來給你磕頭。陳澄捧出一盤銀子：「小小謝禮，不成敬意！」",
     goal: { kill: { npc: "linggandawang", count: 1 } },
     reward: { exp: 4000, pot: 1200, money: 20000, virtue: 20 },
   },
   {
-    id: "ps-zhizhu", name: "盤絲嶺除蛛", giver: "pansitudi", askTopic: "蜘蛛|妖精|盤絲洞", minExp: 15000,
+    id: "ps-zhizhu", name: "盤絲嶺除蛛", giver: "pansitudi", askTopic: "蜘蛛|妖精|盤絲洞", minExp: 6_000,
     intro: "土地拱手：「那七個妖精死了一個還有一個，好漢多除幾個，她們便不敢再害人了。」",
     done: "土地喜得手舞足蹈：「好漢真本事！濯垢泉的泉水，從此又清了。」",
     goal: { kill: { npc: "zhizhujing", count: 3 } },
@@ -1650,7 +1650,7 @@ export const QUESTS: QuestDef[] = [
     reward: { item: { id: "mangxie", count: 1 }, exp: 20000, pot: 5000 },
   },
   {
-    id: "cg-hulie", name: "軒轅墳老狐", giver: "bigan", askTopic: "妲己|狐狸|軒轅墳", minExp: 8000,
+    id: "cg-hulie", name: "軒轅墳老狐", giver: "bigan", askTopic: "妲己|狐狸|軒轅墳", minExp: 4_000,
     intro: "比干正色道：「那老狐只在夜裡出來，狡猾得很。你要小心。」",
     done: "比干拈鬚嘆道：「除了一隻，宮裡那隻……唉，老夫也只能盡人事了。」",
     goal: { kill: { npc: "xuanyuanhu", count: 1 } },
@@ -1746,14 +1746,14 @@ export const QUESTS: QuestDef[] = [
   },
   // ---------- errands of the places added in world generations 47-50 ----------
   {
-    id: "pd-yinjiao", name: "平頂山除妖", giver: "pingding-shanshen", askTopic: "大王|銀角|葫蘆", minExp: 40000,
+    id: "pd-yinjiao", name: "平頂山除妖", giver: "pingding-shanshen", askTopic: "大王|銀角|葫蘆", minExp: 80_000,
     intro: "山神千恩萬謝：「千萬記住，他叫你的名字，你可別答應！」",
     done: "山神喜得直搓手：「好漢除了銀角，小神這差事總算不用當了！這是山裡長的一點東西，不成敬意。」",
     goal: { kill: { npc: "yinjiao", count: 1 } },
     reward: { exp: 5000, pot: 1500, virtue: 15, item: { id: "lingzhi", count: 3 } },
   },
   {
-    id: "ccg-huli", name: "車遲國鬥法", giver: "chechi-seng", askTopic: "大仙|國師|虎力", minExp: 35000,
+    id: "ccg-huli", name: "車遲國鬥法", giver: "chechi-seng", askTopic: "大仙|國師|虎力", minExp: 50_000,
     intro: "苦役僧跪下磕頭：「那大仙會些妖法，施主小心！」",
     done: "五百個和尚扔下車子，歡呼起來。苦役僧捧著一包銀子：「這是大家湊的，施主收下吧。」",
     goal: { kill: { npc: "huli", count: 1 } },
@@ -1775,7 +1775,7 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 400, pot: 150 },
   },
   {
-    id: "dz-jielao", name: "登州劫牢", giver: "gudasao", askTopic: "劫牢|解珍|解寶|大牢", needs: "dz-chuanxin", minExp: 10_000,
+    id: "dz-jielao", name: "登州劫牢", giver: "gudasao", askTopic: "劫牢|解珍|解寶|大牢", needs: "dz-chuanxin", minExp: 5_000,
     intro: "顧大嫂束緊腰帶，藏了兩把尖刀：「等官府文書是等不得了！我扮作送飯的婦人先進去，你從外頭殺進來，先結果了那個包節級！」",
     done: "顧大嫂大笑：「痛快！」她把從牢裡奪來的一把鋼叉塞給你：「我那兄弟還有一口氣沒出，你去問問他。」",
     goal: { kill: { npc: "baojieji", count: 1 } },
@@ -1791,7 +1791,7 @@ export const QUESTS: QuestDef[] = [
     against: ["dz-jielao"],
   },
   {
-    id: "dz-baochou", name: "後園的老虎", giver: "jiezhen", askTopic: "毛太公|報仇", needs: "dz-jielao", minExp: 10_000,
+    id: "dz-baochou", name: "後園的老虎", giver: "jiezhen", askTopic: "毛太公|報仇", needs: "dz-jielao", minExp: 6_000,
     intro: "解珍扯下身上的斷枷：「那隻虎是我兄弟三夜沒闔眼換來的。你替我去毛家莊，找那老賊算帳！」",
     done: "解珍仰天大笑，笑著笑著流下淚來：「這口氣總算出了！兄弟，獵戶人家沒什麼好東西，只有這一路叉法，刺過虎，也刺過熊，你學去吧。」",
     goal: { kill: { npc: "maotaigong", count: 1 } },
@@ -1943,7 +1943,7 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 700, pot: 300, virtue: 5 },
   },
   {
-    id: "sh-ximenqing", name: "鬥殺西門慶", giver: "shizilou-jiubao", askTopic: "西門慶|何九叔|骨殖", minExp: 8_000,
+    id: "sh-ximenqing", name: "鬥殺西門慶", giver: "shizilou-jiubao", askTopic: "西門慶|何九叔|骨殖", minExp: 20_000,
     intro: "酒保道：「那西門慶日日在這樓上吃酒，仗著有錢有勢，誰也動他不得。好漢若有本事，就在這裡了結！我把桌椅挪開。」",
     done: "酒保望著窗外：「從這窗口下去的……街上的人都說，是報應。」",
     goal: { kill: { npc: "ximenqing", count: 1 } },
@@ -2522,7 +2522,7 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 300, pot: 300, virtue: 10 },
   },
   {
-    id: "sx-jinlong", name: "金龍寺除惡", giver: "jinlong-xiaosha", askTopic: "包秀才|惡僧|後院", minExp: 8_000,
+    id: "sx-jinlong", name: "金龍寺除惡", giver: "jinlong-xiaosha", askTopic: "包秀才|惡僧|後院", minExp: 2_000,
     intro: "小沙彌道：「師父磨刀去了！他就在那邊屋裡，你要是打得過他，我就去開後院的鎖！」",
     done: "小沙彌把秀才扶出來。那秀才生得一張黑臉，整了整衣冠，向你深深一揖：「請教恩人尊姓？」你想了想，沒有答。「那麼，」他說，「學生記住這件事就是。」",
     goal: { kill: { npc: "jinlong-esseng", count: 1 } },
@@ -3640,14 +3640,14 @@ export const QUESTS_MORE: QuestDef[] = [
     reward: { money: 2200, exp: 150 },
   },
   {
-    id: "bounty-tulou", name: "懸賞・土螻", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 2000,
+    id: "bounty-tulou", name: "懸賞・土螻", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 1_500,
     intro: "捕頭撕下一張海捕文書交給你：「土螻，2隻（個）。拿下了回來領賞。」",
     done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
     goal: { kill: { npc: "tulou", count: 2 } },
     reward: { money: 2000, exp: 150 },
   },
   {
-    id: "bounty-xiqu", name: "懸賞・犀渠", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 5000,
+    id: "bounty-xiqu", name: "懸賞・犀渠", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 2_500,
     intro: "捕頭撕下一張海捕文書交給你：「犀渠，2隻（個）。拿下了回來領賞。」",
     done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
     goal: { kill: { npc: "xiqu", count: 2 } },
@@ -3800,21 +3800,21 @@ export const QUESTS_MORE: QuestDef[] = [
     reward: { exp: 6_000, pot: 3_000 },
   },
   {
-    id: "bounty-xiangma", name: "懸賞・響馬", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 15000,
+    id: "bounty-xiangma", name: "懸賞・響馬", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 8_000,
     intro: "捕頭撕下一張海捕文書交給你：「響馬，2隻（個）。拿下了回來領賞。」",
     done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
     goal: { kill: { npc: "xiangma", count: 2 } },
     reward: { money: 6000, exp: 900, pot: 450 },
   },
   {
-    id: "bounty-qiongqi", name: "懸賞・窮奇", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 25000,
+    id: "bounty-qiongqi", name: "懸賞・窮奇", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 25_000,
     intro: "捕頭撕下一張海捕文書交給你：「窮奇，1隻（個）。拿下了回來領賞。」",
     done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
     goal: { kill: { npc: "qiongqi", count: 1 } },
     reward: { money: 6000, exp: 900, pot: 450 },
   },
   {
-    id: "bounty-gudiao", name: "懸賞・蠱雕", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 40000,
+    id: "bounty-gudiao", name: "懸賞・蠱雕", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 50_000,
     intro: "捕頭撕下一張海捕文書交給你：「蠱雕，1隻（個）。拿下了回來領賞。」",
     done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
     goal: { kill: { npc: "gudiao", count: 1 } },
@@ -3828,14 +3828,14 @@ export const QUESTS_MORE: QuestDef[] = [
     reward: { money: 12000, exp: 1600, pot: 800 },
   },
   {
-    id: "bounty-zhuhuai", name: "懸賞・諸懷", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 60000,
+    id: "bounty-zhuhuai", name: "懸賞・諸懷", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 80_000,
     intro: "捕頭撕下一張海捕文書交給你：「諸懷，1隻（個）。拿下了回來領賞。」",
     done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
     goal: { kill: { npc: "zhuhuai", count: 1 } },
     reward: { money: 10000, exp: 1700, pot: 850 },
   },
   {
-    id: "bounty-zheng", name: "懸賞・猙", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 90000,
+    id: "bounty-zheng", name: "懸賞・猙", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 150_000,
     intro: "捕頭撕下一張海捕文書交給你：「猙，1隻（個）。拿下了回來領賞。」",
     done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
     goal: { kill: { npc: "zheng", count: 1 } },
@@ -3849,21 +3849,21 @@ export const QUESTS_MORE: QuestDef[] = [
     reward: { money: 18000, exp: 2600, pot: 1300 },
   },
   {
-    id: "bounty-mafu", name: "懸賞・馬腹", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 130000,
+    id: "bounty-mafu", name: "懸賞・馬腹", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 150_000,
     intro: "捕頭撕下一張海捕文書交給你：「馬腹，1隻（個）。拿下了回來領賞。」",
     done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
     goal: { kill: { npc: "mafu", count: 1 } },
     reward: { money: 18000, exp: 3000, pot: 1500 },
   },
   {
-    id: "bounty-zhuyan", name: "懸賞・朱厭", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 6000,
+    id: "bounty-zhuyan", name: "懸賞・朱厭", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 4_000,
     intro: "捕頭撕下一張海捕文書交給你：「朱厭，1隻（個）。拿下了回來領賞。」",
     done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
     goal: { kill: { npc: "zhuyan", count: 1 } },
     reward: { money: 4500, exp: 400, pot: 200 },
   },
   {
-    id: "bounty-fei", name: "懸賞・蜚", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 9000,
+    id: "bounty-fei", name: "懸賞・蜚", giver: "butou", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 6_000,
     intro: "捕頭撕下一張海捕文書交給你：「蜚，1隻（個）。拿下了回來領賞。」",
     done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
     goal: { kill: { npc: "fei", count: 1 } },

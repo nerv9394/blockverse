@@ -128,7 +128,7 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
 ## Loading
 - The English dictionary (~1 MB) is not in the start-up modules: `LOCALE_MODULES` in main.ts imports
   data/locale_en.js only when English is chosen (at boot from `blockverse.lang`, or by ☰ 語言), filling `C.locales`'
-  empty `dict`. The choice is kept per browser. A language switch redraws the room card and the status bar. A first visit
+  empty `dict`. The choice is kept per browser. A language switch redraws the room card, the status bar, the open ☰ sheet and the step of character creation one is at (typed name and roll kept). An open world's `PlaceLayout` holds the records it was laid from, so texts shown are read through `asShown` (places.ts), never from the laid record. A first visit
   with no choice saved follows the browser (`browserLang`; owner 2026-12-21: 「新用家會可按地區預設 default language」): any
   zh-* keeps Chinese, a language we have is used, anything else gets English; not saved until chosen in ☰ 語言.
 - Copies that meet other players load every dictionary: server/worker.js imports locale_en.js at start, and the client's

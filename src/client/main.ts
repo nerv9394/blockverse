@@ -2915,6 +2915,15 @@ function startWizard(): void {
     [wizField(tr("名字"), 8, false, (v) => wizardInput(v))]);
 }
 
+/** The same step again in the language just chosen, with what was typed or rolled so far. */
+function redrawWizard(): void {
+  const w = wizard!, typed = document.querySelector<HTMLInputElement | HTMLTextAreaElement>(".wizform input, .wizform textarea")?.value ?? "";
+  if (w.step === "name") startWizard(); else if (w.step === "race") askRace(); else if (w.step === "gender") askGender();
+  else if (w.step === "roll") askRoll(true); else askDesc();
+  const field = document.querySelector<HTMLInputElement | HTMLTextAreaElement>(".wizform input, .wizform textarea");
+  if (field && typed) field.value = typed;
+}
+
 function wizardInput(line: string): void {
   const w = wizard!;
   if (w.step === "name") {
@@ -2956,10 +2965,10 @@ function askGender(): void {
   wizCard(2, tr("性別"), tr("只影響外觀與稱呼。"), [list]);
 }
 
-function askRoll(): void {
+function askRoll(keep = false): void {
   const w = wizard!;
   w.step = "roll";
-  w.roll = newRoll();
+  if (!keep || w.roll === undefined) w.roll = newRoll();
   const a = rollAttributes(w.roll, w.race!, true);
   const grid = document.createElement("div");
   grid.className = "wizattrs";
@@ -3077,6 +3086,9 @@ async function cycleLang(): Promise<void> {
   layoutNav();
   // what is on screen now follows the new language; the history keeps the words it was written in
   if (game?.players.get(ME)?.character) { showMain(); showRoom(true); updateStatus(); }
+  else if (wizard) redrawWizard();
+  if (game) updateLabel();
+  if (!$("worldSheet").hidden) openWorlds(); // the ☰ sheet, where the language is chosen, is written by code too
   if (ids.length < 2) out(tr("現在只有繁體中文。之後加入其他語言，就可以在這裡切換。"), "sys");
 }
 /** A first visit's language from the browser's (owner 2026-12-21: 「新用家會可按地區預設 default language」): Chinese of any

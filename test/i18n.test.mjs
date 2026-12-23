@@ -133,3 +133,24 @@ test("話本: every great book has 50 chapters or more, each where someone can s
     }
   }
 });
+
+test("a world already open follows a language switch, both ways: rooms, landmarks, roads (2026-12-23: 「轉語言後中英夾雜」)", () => {
+  C.locales.get("en").dict = LOCALE_EN.dict;
+  const cjk = /[\u3400-\u9fff]/;
+  const read = (g) => {
+    const L = g.world.places, spot = L.findRoom("wuguan") ?? L.spawnSpot(), road = [...L.roads.keys()][0].split(",").map(Number);
+    const bridge = [...L.roads].find(([, k]) => k === "bridge")?.[0].split(",").map(Number) ?? road;
+    return [L.at(spot.x, spot.y), L.at(...road), L.at(...bridge)].flatMap((c) => [c.text.name, c.text.desc])
+      .concat(L.landmarks(spot).map((m) => m.place + m.name), L.where().map((w) => w.name));
+  };
+  try {
+    setLocale("en");
+    const g = new Game("i18n-switch"), en = read(g);
+    for (const x of en) assert.ok(!cjk.test(x), x);
+    setLocale("zh-Hant");
+    const zh = read(g);
+    for (const x of zh) assert.ok(cjk.test(x), x);
+    setLocale("en");
+    assert.deepEqual(read(g), en);
+  } finally { setLocale("zh-Hant"); }
+});

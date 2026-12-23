@@ -5,6 +5,7 @@
 //   to its `entrance`.
 // Which places a world has depends on its generation (`since` / `until`); everything else on its seed.
 import { C } from "./content.js";
+import { t as tr } from "./i18n.js";
 import { hash2 } from "./noise.js";
 import type { Rec } from "./registry.js";
 
@@ -72,6 +73,10 @@ export const POCKET_Y = 100_000;
 export const POCKET_STEP = 80;
 export const VOID_TILE = "void";
 export const inPocket = (y: number) => y >= POCKET_Y - POCKET_STEP;
+
+/** A place's record as it stands now. The layout keeps the record it was laid from, and a language switch puts another in its
+ *  place, so anything shown (names, room texts) is read through here; rows and legends never change with the language. */
+const asShown = (d: PlaceDef): PlaceDef => C.places.get(d.id) ?? d;
 
 /** The places of one world (by seed and generation), and the roads to them. */
 export class PlaceLayout {
@@ -221,13 +226,15 @@ export class PlaceLayout {
       const cell = p.def.legend[p.def.rows[gy][gx]];
       if (!cell) continue;
       const room = cell.room ?? cell.tile;
-      return { tile: cell.tile, room, text: p.def.rooms[room] ?? null, place: p.def.name, ...(cell.to ? { to: cell.to } : {}) };
+      const shown = asShown(p.def);
+      return { tile: cell.tile, room, text: shown.rooms[room] ?? null, place: shown.name, ...(cell.to ? { to: cell.to } : {}) };
     }
     if (inPocket(y)) return { tile: VOID_TILE, room: VOID_TILE, text: null };
     const r = this.roads.get(key(x, y));
     if (r && this.style) {
-      return r === "bridge" ? { tile: this.style.bridgeTile, room: "bridge", text: this.style.bridgeRoom }
-        : { tile: this.style.tile, room: "road", text: this.style.room };
+      const said = (x: RoomText): RoomText => ({ ...x, name: tr(x.name), desc: tr(x.desc) }); // no record of its own, so no overlay reaches it
+      return r === "bridge" ? { tile: this.style.bridgeTile, room: "bridge", text: said(this.style.bridgeRoom) }
+        : { tile: this.style.tile, room: "road", text: said(this.style.room) };
     }
     return null;
   }
@@ -237,6 +244,7 @@ export class PlaceLayout {
   landmarks(near: { x: number; y: number }): { place: string; room: string; name: string; x: number; y: number }[] {
     const out: { place: string; room: string; name: string; x: number; y: number; d: number }[] = [];
     for (const p of this.placed) {
+      const shown = asShown(p.def);
       const cells = new Map<string, { x: number; y: number; n: number }>();
       for (let gy = 0; gy < p.def.rows.length; gy++) {
         for (let gx = 0; gx < p.def.rows[gy].length; gx++) {
@@ -249,8 +257,8 @@ export class PlaceLayout {
       }
       const d = Math.abs(p.origin.x - near.x) + Math.abs(p.origin.y - near.y);
       for (const [room, c] of cells) {
-        const text = p.def.rooms[room];
-        if (text && c.n <= 4) out.push({ place: p.def.name, room, name: text.name, x: c.x, y: c.y, d });
+        const text = shown.rooms[room];
+        if (text && c.n <= 4) out.push({ place: shown.name, room, name: text.name, x: c.x, y: c.y, d });
       }
     }
     return out.sort((a, b) => a.d - b.d).map(({ d: _d, ...r }) => r);
@@ -316,7 +324,7 @@ export class PlaceLayout {
 
   /** Where each place stands in this world. */
   where(): { id: string; name: string; kind: PlaceKind; x: number; y: number }[] {
-    return this.placed.map((p) => ({ id: p.def.id, name: p.def.name, kind: p.def.kind, ...p.origin }));
+    return this.placed.map((p) => ({ id: p.def.id, name: asShown(p.def).name, kind: p.def.kind, ...p.origin }));
   }
 }
 

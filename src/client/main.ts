@@ -2967,8 +2967,8 @@ function wizField(placeholder: string, max: number, multi: boolean, onDone: (v: 
 function startWizard(): void {
   wizard = { step: "name" };
   cmdEl.placeholder = tr("輸入名稱");
-  wizCard(0, tr("你叫什麼名字？"), tr("你的意識慢慢清醒過來……在踏入這個世界之前，先說說你是誰。最多 8 個字，不能有空格或符號。"),
-    [wizField(tr("名字"), 8, false, (v) => wizardInput(v))]);
+  wizCard(0, tr("你叫什麼名字？"), tr("你的意識慢慢清醒過來……在踏入這個世界之前，先說說你是誰。最多 8 個字（英文字母 16 個），不能有空格或符號。"),
+    [wizField(tr("名字"), 16, false, (v) => wizardInput(v))]);
 }
 
 /** The same step again in the language just chosen, with what was typed or rolled so far. */

@@ -3,7 +3,7 @@
 import { asYou } from "./english.js";
 import { C, DUG_TILE } from "./content.js";
 import { CURRENT_GEN, World, key } from "./world.js";
-import { NAME_MAX, checkDesc, checkName, readTraits, rollAttributes, traitBonus, traitNames, traitPerk, type Character } from "./character.js";
+import { NAME_MAX, nameCut, checkDesc, checkName, readTraits, rollAttributes, traitBonus, traitNames, traitPerk, type Character } from "./character.js";
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
 import { grown } from "./quests.js";
 import { awayRules } from "./rules/away.js";
@@ -623,7 +623,7 @@ export class Game {
     if (!taken(name)) return name;
     if (!this.public) return undefined;
     for (let i = 2; i < 1000; i++) {
-      const tail = String(i), base = [...name].slice(0, NAME_MAX - tail.length).join("");
+      const tail = String(i), base = nameCut(name, NAME_MAX * 2 - tail.length);
       if (!taken(base + tail)) return base + tail;
     }
     return undefined;

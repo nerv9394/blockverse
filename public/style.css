@@ -925,3 +925,5 @@ body:not(.fighting) .views > .live > p.box { background: #1b1610; }
 /* still thinking: it breathes, so one sees that something is going on */
 .live > .thinking, .log > .thinking { animation: pondering 1.6s ease-in-out infinite; }
 @keyframes pondering { 50% { opacity: .55; } }
+/* English in a book face: on an iPhone it fell to Times (owner's screenshot from itch.io, 2026-12-23) */
+html[lang="en"] { --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Noto Serif TC", "Songti TC", "STSong", serif; }

@@ -60,3 +60,7 @@ test("liking counts: a friend's price, a grudge's price, and no lessons for one 
   assert.ok(learn().ok); g.lives[w.id] = { mem: [], likes: { p: -40 } }; assert.ok(spurned(g, w.id, "p")); assert.match(learn().message, /賠不是/);
   p.inventory.mantou = 3; g.apply({ type: "give", player: "p", target: "王教頭", item: "mantou", count: 1 }); assert.ok(likes(g, w.id, "p") > -40); assert.ok(learn().ok);
 });
+test("a name is eight characters or sixteen letters", async () => {
+  const { checkName, nameCut } = await import("../dist/shared/character.js");
+  for (const ok of ["Alexander", "Maximilianus", "歐陽春風得意時也", "阿Alex"]) assert.equal(checkName(ok), null, ok); for (const no of ["歐陽春風得意時也哉", "Abcdefghijklmnopq"]) assert.match(checkName(no), /16/); assert.equal(nameCut("歐陽春風得意時也", 15), "歐陽春風得意時");
+});

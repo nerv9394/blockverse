@@ -133,6 +133,14 @@ export interface Character {
 export const DESC_MAX_CHARS = 200;
 export const DESC_MAX_LINES = 8;
 export const NAME_MAX = 8;
+/** How wide a name is: a character is two, a letter one, so eight characters or sixteen letters (the itch.io page brings players called Alexander, 2026-12-23). */
+export const nameWidth = (n: string): number => [...n].reduce((w, c) => w + (c.codePointAt(0)! < 0x250 ? 1 : 2), 0);
+/** As much of a name as `width` holds. */
+export function nameCut(n: string, width: number): string {
+  let out = "";
+  for (const c of n) { if (nameWidth(out + c) > width) break; out += c; }
+  return out;
+}
 const BANNED_NAMES = ["你", "妳", "我", "他", "她", "牠", "它"];
 
 /** Roll 13–18 for each attribute, as ES2 humans do, from a roll number the caller picks. */
@@ -163,7 +171,7 @@ export function rollAttributes(roll: number, race: string, total = false): Attri
 export function checkName(name: string): string | null {
   const n = name.trim();
   if (!n) return tr("名字不能空白。");
-  if ([...n].length > NAME_MAX) return tr("名最多 {0} 個字。", NAME_MAX);
+  if (nameWidth(n) > NAME_MAX * 2) return tr("名最多 {0} 個字，或 {1} 個英文字母。", NAME_MAX, NAME_MAX * 2);
   // no brackets or quotes either: a name like 【閒聊】展昭 would pass for a channel line (owner 2026-12-17: hack channel)
   if (/[\s<>&"'`【】「」『』〔〕［］：:\p{Cc}\p{Cf}]/u.test(n)) return tr("名字不能有空格或符號。");
   if (BANNED_NAMES.some((b) => n === b)) return tr("這個名字不能用。");

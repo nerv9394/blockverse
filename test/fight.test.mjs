@@ -111,3 +111,12 @@ test("剛 快 巧: each beats one and loses to one; the edge is felt both ways; 
   assert.equal(g.apply({ type: "stance", player: "p", form: "__proto__" }, 0).ok, false);
   delete m.fight; delete n.m.fight; tick(); assert.equal(n.m.lean, undefined, "of this fight only"); assert.equal(m.stance, "gang", "kept");
 });
+
+test("a 絕招 takes the place of the next ordinary blow, and a string of blows is split among them", async () => {
+  const { weightOf } = await import("../dist/shared/rules/body.js");
+  assert.ok(weightOf({ hits: 3 }) < weightOf({ hits: 2 }) && weightOf({ hits: 2 }) < 0 && weightOf({}) > 0);
+  const { g, p, m, tick } = duel("spent"); p.inventory.gangdao = 1; m.wield = "gangdao"; m.skills.blade = { lv: 150, pts: 0 }; m.skills.qibaodao = { lv: 150, pts: 0 }; m.enabled = { blade: "qibaodao", parry: "qibaodao" }; m.neili = m.maxNeili = 5000;
+  tick(); const mine = (e) => e.filter((x) => x.side === "me" && /刀/.test(x.text) && /「|斬|削/.test(x.text)).length;
+  assert.ok(g.apply({ type: "perform", player: "p", name: "七寶連環" }, 0).ok); assert.equal(m.spent, true);
+  assert.equal(mine(tick()), 0, "no other blow this round"); assert.equal(m.spent, undefined);
+});

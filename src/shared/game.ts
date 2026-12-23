@@ -1968,7 +1968,7 @@ export class Game {
     for (const id of ids) {
       const a = this.fighter(id);
       if (a?.m.windup && !a.m.fight) delete a.m.windup;
-      if (a && !a.m.fight && (a.m.lean || a.m.lastForm || a.m.used)) { delete a.m.lean; delete a.m.lastForm; delete a.m.streak; delete a.m.used; }
+      if (a && !a.m.fight && (a.m.lean || a.m.lastForm || a.m.used || a.m.spent)) { delete a.m.spent; delete a.m.lean; delete a.m.lastForm; delete a.m.streak; delete a.m.used; }
       if (!a?.m.fight || a.m.faint || a.m.stun) continue;
       // knocked out by one's own 內力 thrown back (反震), here or in a 絕招
       if (a.m.qi.cur <= 0) { this.knockOut(a); continue; }
@@ -1991,6 +1991,7 @@ export class Game {
         dd = gd;
       }
       if (!a.player && dd.player) this.leanOn(a, dd);
+      if (a.player && a.m.spent) { delete a.m.spent; continue; }
       if (a.player) a.m.streak = a.m.stance ? (a.m.streak ?? 0) + 1 : 0;
       if (!a.player && this.npcPerform(a, dd)) continue;
       const blow = strike(a, dd, () => this.rand());

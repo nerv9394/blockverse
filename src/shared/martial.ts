@@ -70,6 +70,8 @@ export interface Martial {
   lastForm?: Form;
   streak?: number;
   used?: Record<string, number>;
+  /** A 絕招 takes the place of one's next ordinary blow. */
+  spent?: boolean;
   /** An NPC fighting for his life (rules/kin.ts): how he stood before, and whether he has caught his breath once. */
   ready?: { enabled: Record<string, string>; jiali: number; breath?: boolean };
   /** Ticks left lying unconscious. */

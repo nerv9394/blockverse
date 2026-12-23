@@ -598,3 +598,6 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   in a line with ◇ (never its name). One who thinks (more 經驗, beasts half) turns to what beats a player who has kept to one way for 4 rounds.
 - The same 絕招 again in one fight is worth 12 points less each time, down to 36 (`Martial.used`).
 - Measured (`node tools/forms.mjs`), at an even fight: as it comes 48 to 71 %, any one way 37 to 79 % and which is best changes from foe to foe, reading him 71 to 79 %. 王教頭 teaches it (打法, and at the end of 拳頭硬).
+- 絕招 evened out (2026-12-23, `node tools/arts.mjs [fights] [foes]`: every art at the same even fight): with its 絕招 used at once whenever it could be, an art won 68 to 100 %, a string of three blows always. Now a 絕招 takes the
+  place of the next ordinary blow (`Martial.spent`) and what each blow does is weighed by how many there are (`weightOf`: one +35 %, with a stun +25, two -15, three -50). Averages: single 76 %, two 79 %, three 78 %, stun 73 %,
+  against about 61 % without. A new 絕招 should come out between 65 and 90 there.

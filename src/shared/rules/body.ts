@@ -103,6 +103,12 @@ export function answerOf(p: PerformDef): Answer {
   return p.stun || p.condition ? "rush" : (p.hits ?? 1) > 1 ? "block" : "dodge";
 }
 
+/** What each blow of a 絕招 is worth beside what it says, in percent of harm: a string of blows is split among them, one great blow has all of it
+ *  (measured 2026-12-23, tools/arts.mjs: three blows won every even fight, one great blow two in three). */
+export function weightOf(p: PerformDef): number {
+  const n = p.hits ?? 1;
+  return n >= 3 ? -50 : n === 2 ? -15 : p.stun || p.condition ? 25 : 35;
+}
 /** The blows of a 絕招 land. One with no trick of its own often leaves what its weapon leaves (`SkillDef.leaves`). */
 export function unleash(g: Game, me: Fighter, first: Fighter, p: PerformDef): void {
   g.fightText(me, first, p.text.replace(/\$w/g, me.weapon?.name ?? tr("雙手")));
@@ -112,7 +118,7 @@ export function unleash(g: Game, me: Fighter, first: Fighter, p: PerformDef): vo
   if (me.m.fight) (me.m.used ??= {})[p.name] = (me.m.used[p.name] ?? 0) + 1;
   if (seen) g.fightText(me, first, tr("（這一招$n已經見過，有了防備）"));
   for (let i = 0; i < (p.hits ?? 1); i++) {
-    const blow = strike(me, foe, () => g.rand(), { hit: (p.hit ?? 0) - less, dmg: (p.dmg ?? 0) - less, form: performForm(p) });
+    const blow = strike(me, foe, () => g.rand(), { hit: (p.hit ?? 0) - less, dmg: (p.dmg ?? 0) - less + weightOf(p), form: performForm(p) });
     g.fightText(me, foe, blow.text);
     if (blow.hit) hits += 1;
     if (blow.condition) g.fightText(me, foe, C.conditions.get(blow.condition)?.start.replace(/\$N/g, "$n") ?? "");
@@ -163,6 +169,7 @@ export function bodyRules(g: Game, p: Player, a: Action): Result | undefined {
       m.neili -= pf.p.neili;
       m.shen.cur -= PERFORM_SHEN;
       m.pfCool = PERFORM_COOLDOWN;
+      m.spent = true;
       m.fight ??= { target: foe.id, kill: true };
       foe.m.fight ??= { target: p.id, kill: m.fight.kill };
       unleash(g, me, foe, pf.p);

@@ -28,6 +28,7 @@ export const VERBS: VerbDef[] = [
   { id: "kill", words: ["kill", "k", "殺", "殺死", "宰"] },
   { id: "fight", words: ["fight", "比試", "切磋", "打", "鬥", "挑戰", "過招"] },
   { id: "jiali", words: ["jiali", "加力"] },
+  { id: "stance", words: ["stance", "打法", "招路"] },
   { id: "sleep", words: ["sleep", "睡", "睡覺", "睡一覺", "瞓", "瞓覺", "瞓一覺", "住店", "住一晚", "歇一晚"] },
   { id: "exert", words: ["exert", "yun", "運氣", "運功", "療傷"] },
   { id: "list", words: ["list", "價目", "貨品", "價錢"] },

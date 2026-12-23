@@ -590,3 +590,11 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - Every kind of weapon now has something at 10-16, 17-26, 27-38 and 39 up (tested). The 40s of staff, hammer and bow have errands of their own: 六十二斤 (魯智深), 賣肉的 (說書先生, 朱亥), 第十支箭 (獵戶, 羿).
 - Who did the story before the thing was put in gets it at his next visit to the giver (`Game.oweStory`).
 - A new weapon wants its three better-made names in en.tsv too (精良 / 上品 / 絕品): `node tools/review.mjs text` lists what is missing.
+
+## 剛 快 巧: what beats what (owner 2026-12-23: 「可否招式有相克，不是死板一招最強」)
+- shared/forms.ts. Every move goes one way (`formOf`: more harm 剛, surer 快, neither or with a condition 巧; 絕招 by `performForm`, the same three as `answerOf`). 快打剛，剛破巧，巧制快: the better of it is worth 15 % to hit
+  and 12 % harm, the worse of it as much less, for both sides.
+- A player may keep to one way (`stance`, three buttons in a fight that say what each beats; tapped again: as it comes, which costs nothing). An NPC leans one way for 3 to 5 rounds (`leanOn`) and tells of the change
+  in a line with ◇ (never its name). One who thinks (more 經驗, beasts half) turns to what beats a player who has kept to one way for 4 rounds.
+- The same 絕招 again in one fight is worth 12 points less each time, down to 36 (`Martial.used`).
+- Measured (`node tools/forms.mjs`), at an even fight: as it comes 48 to 71 %, any one way 37 to 79 % and which is best changes from foe to foe, reading him 71 to 79 %. 王教頭 teaches it (打法, and at the end of 拳頭硬).

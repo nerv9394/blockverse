@@ -1,0 +1,32 @@
+// 剛 快 巧 (owner 2026-12-23: 「可否招式有相克，不是死板一招最強」): every move goes one of three ways, and each way beats one and loses to another, so no move is the best.
+// 快打剛: the quick gets in before the heavy blow falls. 剛破巧: weight goes through a feint. 巧制快: a feint draws out the hasty.
+import type { Move, PerformDef } from "./skills.js";
+
+export type Form = "gang" | "kuai" | "qiao";
+export const FORMS: Form[] = ["gang", "kuai", "qiao"];
+/** What each way beats. */
+export const BEATS: Record<Form, Form> = { kuai: "gang", gang: "qiao", qiao: "kuai" };
+export const FORM_NAME: Record<Form, string> = { gang: "剛", kuai: "快", qiao: "巧" };
+export const isForm = (x: unknown): x is Form => x === "gang" || x === "kuai" || x === "qiao";
+/** The one that beats f. */
+export const counterOf = (f: Form): Form => FORMS.find((x) => BEATS[x] === f)!;
+
+/** A move that hits hard is 剛, one that hits surely is 快, one that is neither, or leaves something behind, is 巧. */
+export function formOf(m: Move): Form {
+  if (m.condition) return "qiao";
+  const h = m.hit ?? 0, d = m.dmg ?? 0;
+  return d > h + 5 ? "gang" : h > d + 5 ? "kuai" : "qiao";
+}
+/** 絕招 likewise (the same three as `answerOf`): a trick, a string of blows, one great blow. */
+export const performForm = (p: PerformDef): Form => (p.stun || p.condition ? "qiao" : (p.hits ?? 1) > 1 ? "kuai" : "gang");
+
+/** 1: f has the better of r, -1: the worse, 0: neither. */
+export const clash = (f: Form | undefined, r: Form | undefined): number => (!f || !r ? 0 : BEATS[f] === r ? 1 : BEATS[r] === f ? -1 : 0);
+/** What having the better of it is worth: in the chance to hit and in the harm. */
+export const EDGE_HIT = 0.15;
+export const EDGE_DMG = 0.12;
+/** The same 絕招 again in one fight: he has seen it. Less each time, down to this many times. */
+export const STALE = 12;
+export const STALE_MAX = 3;
+/** Rounds of the same way before a thinking foe turns to what beats it. */
+export const SEEN_THROUGH = 4;

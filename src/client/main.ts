@@ -11,6 +11,7 @@ import { SENTENCE, helpTopic, parse, parseNumber, teachWord, verbOf, type Guess 
 import { HELP_TOPICS } from "../shared/data/help.js";
 import { C } from "../shared/content.js";
 import { type SaveData, Game, NOTE_KINDS, canStep, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
+import { BEATS, FORM_NAME } from "../shared/forms.js";
 import { QUEST_MAX, actives, closerOf, type QuestDef } from "../shared/quests.js";
 import type { SagaChapter, SagaDef } from "../shared/data/sagas.js";
 import { degreeNames, virtueName, formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
@@ -355,7 +356,7 @@ function outBlow(text: string, side: "me" | "foe"): void {
     const kind = i === 0 ? "atk" : hard.test(raw) ? "crit" : raw.startsWith(tr("結果")) ? "hit" : "def";
     return `<span class="bl ${kind}">${h}</span>`;
   });
-  const p = out(text, `blow ${side === "me" ? "mine" : "foe"}`);
+  const p = out(text, `blow ${side === "me" ? "mine" : "foe"}${text.startsWith("◇") ? " cue" : ""}`); // ◇: he changes his way (剛 快 巧)
   p.innerHTML = lines.join("\n");
   const c = mirrors.get(p);
   if (c) c.innerHTML = p.innerHTML;
@@ -2474,8 +2475,12 @@ function mainChips(): Chip[] {
   if (m.fight) {
     // a 絕招 is coming: how to meet it, before anything else
     if (game.fighter(m.fight.target)?.m.windup) for (const [how, label] of [["block", tr("招架")], ["evade", tr("閃避")], ["rush", tr("搶攻")]] as const) now.push({ label, cls: m.answer === (how === "evade" ? "dodge" : how) ? "primary answer" : "fight", onTap: () => run(how) });
-    else for (const pf of performsOf(m)) {
-      if ((m.skills[pf.skill]?.lv ?? 0) >= pf.p.minLevel) now.push({ label: pf.p.name, cls: "fight", onTap: () => run(`perform ${pf.p.name}`) });
+    else {
+      // 剛 快 巧, each with what it beats; tapped again, one fights as it comes
+      for (const f of ["kuai", "gang", "qiao"] as const) now.push({ label: tr("{0}・破{1}", tr(FORM_NAME[f]), tr(FORM_NAME[BEATS[f]])), cls: m.stance === f ? "stance on" : "stance", onTap: () => { act({ type: "stance", player: ME, form: m.stance === f ? null : f }); showMain(); } });
+      const own = performsOf(m).filter((pf) => (m.skills[pf.skill]?.lv ?? 0) >= pf.p.minLevel).map((pf): Chip => ({ label: pf.p.name, cls: pf.p.name.length > 14 ? "fight long" : "fight", onTap: () => { run(`perform ${pf.p.name}`); showMain(); } }));
+      if (own.length === 1) now.push(own[0]);
+      else if (own.length) now.push({ label: tr("絕招…"), cls: "fight", onTap: () => { menuTitle = tr("絕招"); popNote = tr("同一招連著使，對方就有了防備。"); setChips([...own, back]); } });
     }
     // a 修士's charms, one chip each
     if (m.cultivator) for (const id of Object.keys(p.inventory)) {
@@ -2492,7 +2497,7 @@ function mainChips(): Chip[] {
     if (war?.q && "siege" in war.q.goal) now.push({ label: war.q.goal.siege.hold ? tr("守城") : tr("攻城"), cls: "fight", onTap: () => run("siege") });
   }
   // the first fight: nothing need be pressed for the blows to come
-  if (m.fight && !foughtOnce) { foughtOnce = true; if (m.exp < 40) window.setTimeout(() => out(tr("（招式會自己一招一招地打，看著就好。氣快見底了，就按「逃走」。）"), "sys"), 0); }
+  if (m.fight && !foughtOnce) { foughtOnce = true; if (m.exp < 40) window.setTimeout(() => out(tr("（招式會自己一招一招地打。看他怎麼出手，可以換打法：快打剛，剛破巧，巧制快；不管它也行。氣快見底了，就按「逃走」。）"), "sys"), 0); }
   if (talkTo && !hereIs(talkTo)) { const n = talkTo; endTalk(); window.setTimeout(() => out(tr("{0}不在你身邊了，話先說到這裡。", n), "sys"), 0); }
   if (talkTo && !m.fight) now.push({ label: tr("不聊了"), cls: "back", onTap: () => { endTalk(); showMain(); } });
   const lead = !m.fight ? guideTarget() : undefined;
@@ -2531,7 +2536,7 @@ function mainChips(): Chip[] {
   // a beginner always has the way shown, also with an errand in hand that is not walked to
   if (!m.fight && (actives(m.quests).length ? !lead && m.exp < BEGINNER : !!nextGuide() || m.exp < 50_000)) now.push(cmd(tr("指引"), "guide"));
   // the one you fight, after the 絕招
-  if (m.fight) { const foe = game.npcsAt(p.x, p.y).find((n) => n.s.id === m.fight?.target); if (foe) now.push({ label: tr("{0}…", foe.def.name), cls: "person", onTap: () => npcChips(foe.def) }); }
+  if (m.fight && now.length < DECK_COLS) { const foe = game.npcsAt(p.x, p.y).find((n) => n.s.id === m.fight?.target); if (foe) now.push({ label: tr("{0}…", foe.def.name), cls: "person", onTap: () => npcChips(foe.def) }); }
   return now;
 }
 const folkHere = (p: Player) => game.npcsAt(p.x, p.y).map((n) => n.def);

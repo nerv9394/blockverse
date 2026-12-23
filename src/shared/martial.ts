@@ -1,5 +1,6 @@
 // 武者 stats in the style of XKX / ES2: 精 氣 神 pools, 內力, experience and rank.
 // Pure data and functions; Game.apply calls these.
+import type { Form } from "./forms.js";
 import type { Attributes } from "./character.js";
 import type { QuestLog } from "./quests.js";
 
@@ -61,6 +62,14 @@ export interface Martial {
   bank: number;
   busy?: { kind: BusyKind; left: number; /** told of the 瓶頸 already this sitting */ capped?: boolean };
   fight?: { target: string; kill: boolean };
+  /** 剛 快 巧 (forms.ts): the way a player means to fight (missing: as it comes), kept from fight to fight. */
+  stance?: Form;
+  /** Of the fight at hand only: the way an NPC leans now and for how many rounds; the way of one's last blow; rounds a player has kept to one way;
+   *  how often each 絕招 was used. */
+  lean?: { f: Form; left: number };
+  lastForm?: Form;
+  streak?: number;
+  used?: Record<string, number>;
   /** An NPC fighting for his life (rules/kin.ts): how he stood before, and whether he has caught his breath once. */
   ready?: { enabled: Record<string, string>; jiali: number; breath?: boolean };
   /** Ticks left lying unconscious. */

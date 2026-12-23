@@ -846,6 +846,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}　{1}/{2}	{0}  {1}/{2}
 {0}「嗯」了一聲，也不知道聽進去沒有。	{0} says "mm". It is hard to tell if it went in.
 {0}・{1}	{0} · {1}
+{0}・破{1}	{0} › {1}
 {0}・還會再試 {1} 次	{0} · {1} more tries
 {0}一個筋斗翻上雲頭，眨眼就不見了。	{0} turns a somersault up onto a cloud and is gone in the blink of an eye.
 {0}一口氣使完，收勢站定，只有額頭見汗。你挑不出大毛病（{1} 級）。	{0} runs through it in one breath and stands steady, only a little sweat on the brow. You find no great fault (level {1}).
@@ -1530,6 +1531,12 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ══ 已加入房 {0} ══　世界「{1}」	══ Joined room {0} ══  World "{1}"
 ══ 方寸江湖 ══　世界「{0}」	══ Fangcun Jianghu ══  World "{0}"
 ══ 開房中 {0} ══　世界「{1}」	══ Hosting {0} ══  World "{1}"
+◇ $N壓低身子，全身的力氣都撲了上來。	◇ $N crouches low and throws its whole weight at you.
+◇ $N左一撲，右一撲，快得看不清。	◇ $N springs left and right, too fast for the eye.
+◇ $N步子一緊，招式越打越快。	◇ $N's steps quicken, and the blows come faster and faster.
+◇ $N沉腰坐馬，出手又重又慢。	◇ $N sinks into a low stance, and strikes slow and heavy.
+◇ $N繞著$n打轉，忽進忽退。	◇ $N circles round $n, now in, now out.
+◇ $N虛虛實實，招式飄忽起來。	◇ $N strikes now false, now true, and there is no telling which.
 ☰ →「多人房間」：開房間、加入房間、回到以前去過的房間（和你的單機世界放在一起）	☰ → "Multiplayer rooms": open a room, join a room, go back to rooms you've been to (alongside your single-player worlds)
 ☰ 選單：切換世界、搖桿（右邊／左邊／關）、AI 幫手（只有電腦上的 Chrome 有）	☰ menu: change world, joystick (right / left / off), AI helper (only in Chrome on a computer)
 ☰ 選單：切換世界、搖桿（右邊／左邊／關）、AI 幫手（有 Chrome 內建 AI 時）	☰ menu: switch worlds, joystick (right / left / off), AI helper (when Chrome's built-in AI is available)
@@ -1782,6 +1789,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「大人叫我扮郎中去查案，回來賞我一碗麵。可是跟著他，心裡痛快。」	"My lord had me play a doctor to look into a case, and rewarded me with a bowl of noodles. But it does one good to serve him."
 「大哥就是心太軟！不過沒有大哥，俺現在還在涿縣殺豬呢。」	"Big brother is too soft! But without him I would still be slaughtering pigs in Zhuo county."
 「大哥待我最好，我闖了禍，他每次都紅著眼睛來找我。」	"My eldest brother is the kindest to me. Each time I made trouble, he came looking for me with red eyes."
+「天下的招式，說穿了只有三種：重的叫剛，密的叫快，騙人的叫巧。快打剛，他還沒掄起來你已經到了；剛破巧，你一力降十會；巧制快，他急，你就讓他撲空。」王教頭伸出三根手指，又一根一根收回去，「所以沒有哪一招最厲害。看他怎麼打，你再怎麼打。老用同一套，聰明的對手打幾下就看穿你了。」	"All the moves under heaven come down to three. The heavy ones we call hard, the close-set ones quick, and the lying ones feint. Quick beats hard: he hasn't swung yet and you are there. Hard beats feint: strength goes through ten tricks. Feint beats quick: he's in a hurry, so let him rush past you." Instructor Wang holds up three fingers and folds them down again one by one. "So there is no best move. See how he fights, and then choose how you will. Keep to one way, and a clever man sees through you in a few blows."
 「天地萬物，皆可修道。何必分什麼人與獸、根行深淺？」	"All things in heaven and earth may cultivate the Way. Why divide man from beast, or deep roots from shallow?"
 「天魁星，呼保義宋江。」你一唸，後面一百零七個名字，像有人在堂上一個接一個地應：有。有。有。最後一聲應得很輕，是個偷馬的。	'Star of the Leader, Song Jiang the Timely Rain.' At that, a hundred and seven more seem to answer in the hall one after another: Here. Here. Here. The last is very soft. He was a horse thief.
 「她一笑，滿園的花都像剛剛開。我只撿了她一枝梅花，就病了一個月。」	"When she laughs, the whole garden seems just to have bloomed. I picked up one sprig of plum she dropped, and was ill for a month."
@@ -2129,7 +2137,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「這孩子懷了三年零六個月才生下來，一出世就是個肉球，我一劍劈開，跳出來一個孩子。從小就惹事生非，叫我如何是好！」	"That boy was three years and six months in the womb, and when he was born he was a ball of flesh; I split it with my sword and out jumped a child. He's been nothing but trouble since he was small. What am I to do!"
 「這山溝像一頭臥著的老虎，我在這裡打獵幾十年了，山裡的野獸沒有我不認得的。」	"This gully is like a crouching tiger. I've hunted here for decades; there's not a beast in these hills I don't know."
 「這張弓的木料好不好，你聽一聽就知道，是不是？別說出來，別說出來，我還要做生意。」	"Is the wood of this bow any good? You need only listen to it, isn't that so? Don't say it aloud, don't say it. I have a living to make."
-「這才像話！」王教頭說，「記住：打一陣，回來學一陣。拳腳、輕功、招架，哪一樣都別落下太多。想使兵器，也照這樣練。」	"That's more like it!" says Instructor Wang. "Remember: fight a while, then come back and learn a while. Fists, lightness, parrying, let none of them fall too far behind. If you want to use a weapon, train it just the same."
+「這才像話！」王教頭說，「記住：快打剛，剛破巧，巧制快，看他怎麼打，你再怎麼打。打一陣，回來學一陣。拳腳、輕功、招架，哪一樣都別落下太多。想使兵器，也照這樣練。」	"That's more like it!" says Instructor Wang. "Remember: quick beats hard, hard beats feint, feint beats quick. See how he fights, and then choose how you will. Fight a while, then come back and learn a while. Fists, lightness, parrying, let none of them fall too far behind. If you want to use a weapon, train it just the same."
 「這把匕首，殺過的人比你見過的人還多。」	"This dagger has killed more men than you've ever met."
 「這把是巨闕劍，跟了我很多年，從來沒出過差錯。」	"This is the Juque sword. It's been with me many years and never failed me."
 「這方圓幾十里的地，都是我馬家的！不交租的，打斷腿！」	"All the land for miles around belongs to the Ma family! Anyone who doesn't pay rent gets his legs broken!"
@@ -3687,6 +3695,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你下詔退位，脫下龍袍，從此又是江湖中人。	You issue an edict of abdication, take off the dragon robe, and are once again a person of the jianghu.
 你不再保護任何人。	You no longer guard anyone.
 你不再加力。	You no longer add force.
+你不再拘泥，見招拆招。	You keep to no one way, and meet each blow as it comes.
 你不再特別保留{0}。	You no longer keep {0} specially.
 你不再用特殊武功作為{0}。	You no longer use a special art as your {0}.
 你不再用綽號。	You no longer use a nickname.
@@ -3993,6 +4002,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你正在打鬥。	You are in a fight.
 你正在路上。	You are on the road.
 你正在路上，打 halt 可以{0}。	You're on the road; type halt to {0}.
+你正是這樣打著。	That is how you are fighting.
 你比了個掛印的手勢。兵卒點點頭：「金子一兩沒動，封得好好的。美人一個沒帶。就牽走了一匹馬，說有了牠，一日就能見到哥哥。」	You make as if to hang it up. The soldier nods: 'Not a tael of the gold touched, all sealed. Not one of the beauties. He only took a horse, and said with it he could reach his brother in a day.'
 你氣沉丹田，一聲喝出，六十萬人齊刷刷跪下，甲葉相碰，像一場大雨落在瓦上。八十歲的老人接過黃鉞，手很穩。	You draw breath from the belly and shout, and sixty thousand men go down as one, their armour ringing like heavy rain on tiles. The old man of eighty takes the yellow axe, and his hands are steady.
 你氣血不足，先養一養再來。	You are not well enough. Rest a while and come back.
@@ -4001,6 +4011,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你決定每招加 {0} 點內力。	You decide to add {0} Inner Force to each blow.
 你決定用{0}做{1}。	You decide to use {0} as your {1}.
 你決定跟著{0}。	You decide to follow {0}.
+你沉下氣來，一招一招打得又重又實。	You settle your breath, and strike blow by blow, heavy and full.
 你沉腰坐馬，封住門戶。	You sink into your stance and shut every door.
 你沒有力氣衝鋒。	You haven't the strength to charge.
 你沒有可以拿出來的東西。	You have nothing to bring out.
@@ -4124,6 +4135,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你肚子裡一陣絞痛，像有個血團肉塊在左右亂動。	A wrenching pain in your belly, as if a lump of flesh were turning about inside.
 你肚子裡的東西總算化了，輕鬆了許多。	Whatever was in your belly has finally dissolved. You feel much lighter.
 你脫了鞋走進荷塘，採了幾枝最好的蓮花，又從塘泥裡挖出幾節雪白的蓮藕。	You take off your shoes, wade into the pond, pick a few of the finest lotus flowers and dig several snow-white lotus roots out of the mud.
+你腳下一緊，招式越出越快。	Your steps quicken, and your blows come faster and faster.
 你腳下忽然湧起一團黑雲，怎麼也甩不掉。大人國百姓遠遠地繞開了你。	A black cloud suddenly wells up under your feet, and you cannot shake it off. The people of the Land of Giants give you a wide berth.
 你腳下忽然生出一朵五彩祥雲，托著你離地半尺。大人國百姓紛紛拱手：「好一朵彩雲！」	A five-coloured auspicious cloud suddenly forms under your feet and lifts you half a foot off the ground. The people of the Land of Giants salute you: "What a fine cloud!"
 你腳下生出一朵灰濛濛的雲，不黑不白，就像大多數人一樣。	A misty grey cloud forms under your feet, neither black nor white, like most people's.
@@ -4134,6 +4146,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你舉起梅花說了王子服的名字。嬰寧先是笑，笑著笑著，忽然不笑了，低頭拈著衣角：「那枝花……他還留著呀？」她轉身跑進屋裡，屋裡又傳出一陣笑聲。	You hold up the plum blossom and say Wang Zifu's name. Yingning laughs at first, and laughing, suddenly stops, lowers her head and twists the hem of her sleeve: "That flower... he still has it?" She turns and runs into the house, and another peal of laughter comes from inside.
 你花了 {0}，買通了滿朝文武。從今天起你是皇帝了。只是人心是買來的，每天都要再買一次，而且一天比一天貴。（稅率：tax <數>，退位：abdicate）	You spend {0} and buy over the whole court. From today you are emperor. Only, hearts that are bought must be bought again every day, and dearer every day. (Tax rate: tax <number>; abdicate: abdicate)
 你蘸飽了墨，在柱上龍飛鳳舞寫了四句，朗聲一唸，扔下筆就走。身後銅鑼亂響，燈籠火把照得如同白晝，你已經在三重屋簷之外了。	You load the brush and dash four lines down the pillar like dragons and phoenixes, read them out, drop the brush and go. Behind you gongs clang and torches make it bright as day, and you are already three roofs away.
+你虛虛實實，不把招式用老。	Now false, now true, you never carry a move to its end.
 你行功完畢，吸了一口氣，站了起來。	You finish working your qi, draw a breath and stand up.
 你衝擊{0}的關隘，天地為之變色：天劫來了！一共要挨過 {1} 道天雷，撐住！	You storm the barrier of {0}, and heaven and earth change colour: the heavenly tribulation has come! {1} bolts of heavenly thunder to endure in all; hold on!
 你被打斷，唯有停止運功！	You're interrupted and have to stop working your qi!
@@ -4836,6 +4849,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 剔骨尖刀	boning knife
 剔骨還父	Bones to His Father, Flesh to His Mother
 剖	cut
+剛	Hard
 剝	peel
 剩下的松子	The Last Pine Seed
 剪徑強人	highwayman
@@ -5276,6 +5290,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 吉零國市	Jiling Market
 吊睛白額大蟲	White-browed Tiger
 同一個 seed 一定生成同一個世界。每個世界有自己的角色和進度。	The same seed always makes the same world. Each world has its own characters and progress.
+同一招連著使，對方就有了防備。	Use the same one again and he will be ready for it.
 同行：有三種方法請人幫你打。名：俠名夠高，可以邀俠客同行（邀同行），要用掉一份俠名；利：付一大筆錢僱人（僱用）；權：有官職的人可以調派手下（調派），但公器私用會落人口實。同伴跟著你走，你打鬥時他出手，他打倒的對頭算你的任務，經驗卻是他的。散夥 讓他回去。	Allies: three ways to bring someone to fight for you. Fame: with a high enough name for gallantry you can invite a hero along (invite), spending some of that name; Wealth: pay a large sum to hire someone (hire); Power: officials can assign their men (assign), but using public power for private ends gets talked about. Your companion follows you and joins your fights; foes he fells count for your errands, but the experience is his. dismiss sends him home.
 名字	Name
 名字不能有空格或符號。	A name can't have spaces or symbols.
@@ -7492,6 +7507,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 左邊那個小聲說：「腿別抖。」右邊那個小聲說：「想打呵欠就咬舌頭。」前面那個沒有回頭：「我們四個，從前是坐著收錢的。站著，睡得著。」	The one on your left whispers: 'Don't jiggle.' The one on your right: 'If you want to yawn, bite your tongue.' The one in front does not turn: 'We four used to sit and take people's money. Standing, we sleep at night.'
 左邊那個閉著嘴，右邊那個張著嘴。你站在中間，不知道該閉還是該張。左邊那個用鼻子笑了一聲，你差點沒站穩。	The one on the left has his mouth shut, the one on the right has his open. You stand between, and don't know which to do. The one on the left laughs through his nose, and you very nearly go over.
 左邊那隻的鼻子摸得發亮。告狀的人不敢敲鼓的時候，都先來摸一摸牠。老百姓說，牠聽得懂，只是不能作證。	The left one's nose is polished bright. People who don't dare beat the drum come and touch it first. They say it understands everything. It just can't testify.
+巧	Feint
 巧取三寶	Taking the Three Treasures
 巧技（磨勒，晚上）：基本巧技 → 潛蹤術（潛行 sneak、偷襲）、妙手（偷 steal）	Knacks (Mole, at night): Basic Knacks → Stealth (sneak, backstab), Deft Hands (steal)
 巨闕|劍|寶劍	Juque|sword|treasured sword
@@ -8050,6 +8066,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 忠烈祠宮人	Palace Attendant
 忠烈祠題詩	A Poem in the Shrine
 忠義堂排座次	Taking Seats in the Hall of Loyalty
+快	Quick
 快到了。把他們送到南中的山路	Nearly there. See them to the hill road in the south
 快到山下了。孩子站住了，不肯再走：「聽說很多人都停在這裡。因為下面，沒有人在等他們。」	You are almost down. The child stops and will not go on. 'They say a lot of people stopped here. Because there was nobody down there waiting for them.'
 快活林	Happy Grove
@@ -8252,6 +8269,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 打拳的老人	Old man at his boxing
 打拳的老人說：練到頂，也不過是老得比別人慢一點。	The old man at his boxing: get to the very top, and you only grow old a little more slowly than other people.
 打更的想了想：「昨夜進出過這條廊的，就三個人：門子老趙，廚子胖三，還有抄書的小錢。」	The watchman thinks: 'Only three came through here last night: old Zhao the porter, Fat Three the cook, and young Qian the copyist.'
+打法 stance <剛／快／巧>：快打剛，剛破巧，巧制快。對手的打法隔幾招就變一次，看得出來；老用一種，聰明的對手會看穿。不選就是見招拆招	stance <hard / quick / feint>: quick beats hard, hard beats feint, feint beats quick. The other changes his way every few blows, and you can see it; keep to one way and a clever one sees through it. Choose none, and you meet each blow as it comes
+打法|剛快巧|相剋	Ways to fight|Hard, quick, feint|What beats what
+打法有三種：剛、快、巧。快打剛，剛破巧，巧制快。	There are three ways to fight: hard, quick and feint. Quick beats hard, hard beats feint, feint beats quick.
 打獵：野獸身上的皮可以賣，也可以學皮革手藝（景陽岡的獵戶會教），縫成皮甲、虎皮甲	Hunting: beast hides can be sold, or you can learn leatherwork (the hunter at Jingyang Ridge teaches it) and sew them into leather armour or tiger-skin armour
 打神鞭	God-Whipping Rod
 打聽鍾子期的下落	Find out what became of Zhong Ziqi
@@ -12678,9 +12698,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 絕品齊眉棍	Peerless eyebrow-high staff
 絕品龍泉劍	Peerless Longquan Sword
 絕壁	Precipice
+絕招	Specials
 絕招|應招|破綻	Special moves|Answering|Openings
 絕招…	Special moves…
 絕招要武功練到一定級數才會，用的時候要內力和神，用完要等一陣。對手要出絕招之前會先蓄勢，這時你可以招架、閃避或搶攻，要看他的樣子選。	Special moves come once an art reaches a certain level. They cost inner force and Spirit, and need time between uses. An opponent about to use one gathers strength first: you can then block, evade or rush. Watch how he stands and choose. 
+絕招連著使同一招，對方有了防備，一次比一次差	A special move used again in the same fight finds him ready, and is worth less each time
 絕龍嶺	Dragon's End Ridge
 絕龍嶺山神	God of Dragon-Ending Ridge
 絕龍嶺樵夫	Woodcutter of Dragon's End
@@ -16812,6 +16834,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （一路挖過去……按其他指令就停）	(digging the whole way... any other command stops it)
 （不夠）	 (not enough)
 （他記恨你，貴兩成）	 (a grudge: one fifth dearer)
+（以{0}破{1}！）	 ({0} beats {1}!)
 （任務「{0}」沒有辦成。可以回去重新再接。）	(The errand "{0}" has come to nothing. You may go back and take it again.)
 （任務「{0}」：{1}{2}）	(Errand "{0}": {1}{2})
 （任務「{0}」：你已經去到{1}，可以回去交差了）	(Errand "{0}": you've reached {1}; you can go back and report)
@@ -16820,6 +16843,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （任務「{0}」：辦成了，可以回去交差了）	(Errand "{0}": done; you can go back and report)
 （你已是{0}）	(You are now: {0})
 （你忽然想起那半首曲子。{0}）	(All at once you think of that half of a tune. {0})
+（你的{0}被他的{1}剋住了）	 (your {0} is beaten by his {1})
 （你這一族的來歷，茶館的說書先生好像知道一些。問他「身世」。）	(The storyteller at the teahouse seems to know something of where your people come from. Ask him about "Your people".)
 （你）	(you)
 （公器私用，難免落人口實。）	(Using public power for private ends is bound to get talked about.)
@@ -16834,6 +16858,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （往{0}去，{1}）	(Heading for {0}, {1})
 （手機直連）	 (phone direct)
 （打點滿朝文武，又花了 {0}。）	(Greasing the court cost another {0}.)
+（招式會自己一招一招地打。看他怎麼出手，可以換打法：快打剛，剛破巧，巧制快；不管它也行。氣快見底了，就按「逃走」。）	(The blows come by themselves, one after another. See how he strikes, and you may change your way: quick beats hard, hard beats feint, feint beats quick. Or never mind it. When your Vitality is nearly gone, tap Flee.)
 （招式會自己一招一招地打，看著就好。氣快見底了，就按「逃走」。）	(The blows come by themselves, one after another. Just watch. When your Vitality is nearly gone, tap Flee.)
 （招架、閃避、搶攻，快！）	 (Block, Dodge or Rush: quick!)
 （拿著）	 (held)
@@ -16848,6 +16873,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （裡面：{0}）	 (inside: {0})
 （記下線索：{0}）	(Clue noted: {0})
 （走路中）{0}	(walking) {0}
+（這一招$n已經見過，有了防備）	($n has seen this one, and is ready for it)
 （這份人情，記在你的俠名上了。正邪 −{0}）	(This favour is charged to your name for gallantry. Righteousness −{0})
 （選了之後，我會記住「{0}」的意思）	(Once you pick, I'll remember what "{0}" means)
 （還不是時候。經驗到 {0} 再去。）	(It is not time yet. Go when your experience reaches {0}.)

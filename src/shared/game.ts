@@ -1,5 +1,7 @@
 // All game rules. Every change to the game goes through apply(), as a plain-data Action,
 // so the same code can later run on a host and receive actions over the network.
+import type { PerformDef } from "./skills.js";
+import { FORMS, SEEN_THROUGH, STALE, STALE_MAX, counterOf, formOf, type Form } from "./forms.js";
 import { asYou } from "./english.js";
 import { C, DUG_TILE } from "./content.js";
 import { CURRENT_GEN, World, key } from "./world.js";
@@ -135,6 +137,8 @@ export type Action =
   /** 絕招: by name (empty: the first one known), at the one fought or the one named. */
   | { type: "perform"; player: string; name: string; target?: string }
   | { type: "answer"; player: string; how: "block" | "dodge" | "rush" }
+  /** 剛 快 巧: how to fight from now on; null: as it comes. */
+  | { type: "stance"; player: string; form: Form | null }
   /** Fill a flask: water from nearby water, or a drink from someone who sells it. */
   | { type: "fill"; player: string; item: string; liquid?: string }
   /** Follow another player (no target: stop); team up (both ask) or leave the team. */
@@ -1964,6 +1968,7 @@ export class Game {
     for (const id of ids) {
       const a = this.fighter(id);
       if (a?.m.windup && !a.m.fight) delete a.m.windup;
+      if (a && !a.m.fight && (a.m.lean || a.m.lastForm || a.m.used)) { delete a.m.lean; delete a.m.lastForm; delete a.m.streak; delete a.m.used; }
       if (!a?.m.fight || a.m.faint || a.m.stun) continue;
       // knocked out by one's own 內力 thrown back (反震), here or in a 絕招
       if (a.m.qi.cur <= 0) { this.knockOut(a); continue; }
@@ -1985,6 +1990,8 @@ export class Game {
         gd.m.fight ??= { target: a.id, kill };
         dd = gd;
       }
+      if (!a.player && dd.player) this.leanOn(a, dd);
+      if (a.player) a.m.streak = a.m.stance ? (a.m.streak ?? 0) + 1 : 0;
       if (!a.player && this.npcPerform(a, dd)) continue;
       const blow = strike(a, dd, () => this.rand());
       this.fightText(a, d, blow.text);
@@ -2004,6 +2011,25 @@ export class Game {
         this.fightText(a, d, tr("$n腳下一軟，倒在地上，暈了過去。"));
       }
     }
+  }
+
+  /** The way an NPC fights changes every few rounds, and one can see it change. One who thinks turns to what beats a player who keeps to one way. */
+  private leanOn(a: Fighter, d: Fighter): void {
+    const m = a.m;
+    if (m.lean && --m.lean.left > 0) return;
+    const def = C.npcs.get(a.id), was = m.lean?.f;
+    const wits = Math.max(0, Math.min(0.75, (Math.log10(Math.max(100, m.exp)) - 2) * 0.19)) * (def?.beast ? 0.5 : 1);
+    let f: Form;
+    if (d.m.stance && (d.m.streak ?? 0) >= SEEN_THROUGH && this.rand() < wits) f = counterOf(d.m.stance);
+    else {
+      const own = (C.skills.get(m.enabled[attackBasic(a)?.id ?? ""] ?? "")?.moves ?? a.moves ?? []).map(formOf), all = [...own, ...FORMS];
+      f = all[Math.floor(this.rand() * all.length)];
+    }
+    m.lean = { f, left: 3 + Math.floor(this.rand() * 3) };
+    if (f === was) return;
+    const cue = def?.beast ? { gang: "◇ $N壓低身子，全身的力氣都撲了上來。", kuai: "◇ $N左一撲，右一撲，快得看不清。", qiao: "◇ $N繞著$n打轉，忽進忽退。" }
+      : { gang: "◇ $N沉腰坐馬，出手又重又慢。", kuai: "◇ $N步子一緊，招式越打越快。", qiao: "◇ $N虛虛實實，招式飄忽起來。" };
+    this.fightText(a, d, tr(cue[f]));
   }
 
   /** An NPC that knows a 絕招 gathers itself (two rounds, told in words that hint at what is coming), then lets go. A player who
@@ -2037,8 +2063,9 @@ export class Game {
     const all = performsOf(m).map((x) => ({ ...x, i: C.skills.get(x.skill)!.performs!.indexOf(x.p) }))
       .filter((x) => !!basic && (x.skill === basic.id || C.skills.get(x.skill)?.basic?.includes(basic.id)) && (m.skills[x.skill]?.lv ?? 0) >= x.p.minLevel);
     if (!all.length || this.rand() >= (m.ready ? NPC_PERFORM_CHANCE * 1.5 : NPC_PERFORM_CHANCE)) return false;
-    // for his life he goes for the strongest he has
-    const x = m.ready ? all.reduce((x, y) => (moveWorth(y.p) > moveWorth(x.p) ? y : x)) : all[Math.floor(this.rand() * all.length)];
+    // for his life he goes for the strongest he has, the ones already seen counting for less
+    const worth = (x: { p: PerformDef }) => moveWorth(x.p) * (1 - Math.min(STALE_MAX, m.used?.[x.p.name] ?? 0) * STALE / 100);
+    const x = m.ready ? all.reduce((x, y) => (worth(y) > worth(x) ? y : x)) : all[Math.floor(this.rand() * all.length)];
     m.windup = { skill: x.skill, i: x.i, left: 2 };
     const how = answerOf(x.p);
     this.fightText(a, d, tr(how === "block" ? "$N腳步細碎，手上越來越快，眼看就要連出幾招！" : how === "dodge" ? "$N深深吸一口氣，全身的力氣都聚到了一處！" : "$N眼神飄忽，肩膀微微一沉，像在等$n上當！")

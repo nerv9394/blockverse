@@ -937,3 +937,8 @@ html[lang="en"] { --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Bo
 #saveSheet .row.two .chip { min-height: 46px; justify-content: center; }
 #saveSheet .chip:disabled { opacity: .45; }
 #saveNote { white-space: pre-line; color: #e8dcc1; }
+/* 剛 快 巧 in a fight: the one being fought in is lit */
+.deck button.stance, #deck button.stance { border-color: #7d8f86; color: #dfeee6; background: linear-gradient(#24302b, #18211d); }
+.deck button.stance.on, #deck button.stance.on { border-color: #9fe0bf; color: #0f1a15; background: linear-gradient(#a9e6c6, #6fbf98); font-weight: 700; }
+p.blow.cue { background: rgba(120, 200, 165, .16); border-right-color: #8fd8b6; color: #c9f5de; font-weight: 700; }
+.deck button.long { font-size: 11px; line-height: 1.15; }

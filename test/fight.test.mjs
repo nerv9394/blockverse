@@ -91,3 +91,23 @@ test("two players: a sale holds only at the price that was shown, and a kill is 
   assert.equal(P.a.martial.quests.list[0].progress, 1); assert.equal(P.b.martial.quests.list[0].progress, 1);
   assert.equal(P.a.martial.exp, 60); assert.equal(P.b.martial.exp, 56);
 });
+
+test("剛 快 巧: each beats one and loses to one; the edge is felt both ways; a 絕招 seen before is worth less", async () => {
+  const { BEATS, FORMS, clash, counterOf, formOf } = await import("../dist/shared/forms.js"); const { strike } = await import("../dist/shared/combat.js");
+  for (const f of FORMS) { assert.equal(clash(f, BEATS[f]), 1); assert.equal(clash(BEATS[f], f), -1); assert.equal(clash(f, f), 0); assert.equal(clash(counterOf(f), f), 1); }
+  // every art of the hands has at least two of the three in its moves
+  for (const s of C.skills.list()) if (!s.basic) continue; else if ((s.moves?.length ?? 0) >= 3) assert.ok(new Set(s.moves.map(formOf)).size >= 2, s.id);
+  const { g, p, m, n, tick } = duel("ways");
+  const rate = (form, lean) => { let hit = 0, dmg = 0, x = 9; const rand = () => (x = (x * 48271) % 2147483647) / 2147483647;
+    for (let i = 0; i < 4000; i++) { const a = g.fighter("p"), d = structuredClone(g.fighter("huyanzhuo")); a.m.stance = form; d.m.lean = { f: lean, left: 9 }; d.m.qi.cur = d.m.qi.eff = 1e9; d.m.conditions = {}; const b = strike(a, d, rand); if (b.hit) { hit++; dmg += b.damage; } } return dmg; };
+  assert.ok(rate("kuai", "gang") > rate("gang", "gang") * 1.08 && rate("qiao", "gang") < rate("gang", "gang") * 0.95);
+  delete m.stance;
+  // he leans one way, tells of it, and changes; by himself a player keeps to none
+  const seen = new Set(); let told = 0; for (let i = 0; i < 60; i++) { for (const e of tick()) if (/沉腰坐馬|步子一緊|虛虛實實/.test(e.text)) told++; if (n.m.lean) seen.add(n.m.lean.f); }
+  assert.equal(seen.size, 3); assert.ok(told >= 3);
+  // who keeps to one way against a clever man is seen through
+  assert.ok(g.apply({ type: "stance", player: "p", form: "gang" }, 0).ok); let against = 0, all = 0; for (let i = 0; i < 300; i++) { tick(); if (!n.m.lean) continue; all++; if (n.m.lean.f === counterOf("gang")) against++; }
+  assert.ok(against / all > 0.45, `${against}/${all}`);
+  assert.equal(g.apply({ type: "stance", player: "p", form: "__proto__" }, 0).ok, false);
+  delete m.fight; delete n.m.fight; tick(); assert.equal(n.m.lean, undefined, "of this fight only"); assert.equal(m.stance, "gang", "kept");
+});

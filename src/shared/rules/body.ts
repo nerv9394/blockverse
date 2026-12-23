@@ -1,4 +1,5 @@
 // The body (ES2 perform, conditions, fill / drink): 絕招, poison and drink, flasks.
+import { STALE, STALE_MAX, isForm, performForm } from "../forms.js";
 import { wornIds } from "./gear.js";
 import { PERFORM_SHEN, stunFor } from "../martial.js";
 import { C } from "../content.js";
@@ -106,8 +107,12 @@ export function answerOf(p: PerformDef): Answer {
 export function unleash(g: Game, me: Fighter, first: Fighter, p: PerformDef): void {
   g.fightText(me, first, p.text.replace(/\$w/g, me.weapon?.name ?? tr("雙手")));
   let foe: Fighter | undefined = first, hits = 0;
+  // seen before in this fight, it is worth less
+  const seen = Math.min(STALE_MAX, me.m.used?.[p.name] ?? 0), less = seen * STALE;
+  if (me.m.fight) (me.m.used ??= {})[p.name] = (me.m.used[p.name] ?? 0) + 1;
+  if (seen) g.fightText(me, first, tr("（這一招$n已經見過，有了防備）"));
   for (let i = 0; i < (p.hits ?? 1); i++) {
-    const blow = strike(me, foe, () => g.rand(), { hit: p.hit, dmg: p.dmg });
+    const blow = strike(me, foe, () => g.rand(), { hit: (p.hit ?? 0) - less, dmg: (p.dmg ?? 0) - less, form: performForm(p) });
     g.fightText(me, foe, blow.text);
     if (blow.hit) hits += 1;
     if (blow.condition) g.fightText(me, foe, C.conditions.get(blow.condition)?.start.replace(/\$N/g, "$n") ?? "");
@@ -132,6 +137,13 @@ export function bodyRules(g: Game, p: Player, a: Action): Result | undefined {
       if (!foe?.m.windup) return { ok: false, message: tr("對方沒有在蓄勢，不用急著應招。") };
       m.answer = a.how;
       return { ok: true, message: a.how === "block" ? tr("你沉腰坐馬，封住門戶。") : a.how === "dodge" ? tr("你腳跟離地，隨時準備閃開。") : tr("你不退反進，搶步攻上！") };
+    }
+    case "stance": {
+      if (a.form !== null && !isForm(a.form)) return { ok: false, message: tr("打法有三種：剛、快、巧。快打剛，剛破巧，巧制快。") };
+      if (a.form === null) { delete m.stance; m.streak = 0; return { ok: true, message: tr("你不再拘泥，見招拆招。") }; }
+      if (m.stance === a.form) return { ok: true, message: tr("你正是這樣打著。") };
+      m.stance = a.form; m.streak = 0;
+      return { ok: true, message: a.form === "gang" ? tr("你沉下氣來，一招一招打得又重又實。") : a.form === "kuai" ? tr("你腳下一緊，招式越出越快。") : tr("你虛虛實實，不把招式用老。") };
     }
     case "perform": {
       const all = performsOf(m);

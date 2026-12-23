@@ -388,6 +388,11 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       const n = parseNumber(rest) ?? takeCount(rest).n;
       return n !== undefined && n !== null ? { kind: "action", action: { type: "jiali", player, amount: n } } : { kind: "error", message: tr("用法：加力 <數>，例如 加力5；加力0 不加力") };
     }
+    case "stance": {
+      const w = rest.trim().toLowerCase();
+      const form = /剛|刚|gang|hard/.test(w) ? "gang" : /快|kuai|quick|fast/.test(w) ? "kuai" : /巧|qiao|feint|trick/.test(w) ? "qiao" : null;
+      return { kind: "action", action: { type: "stance", player, form } };
+    }
     case "sleep":
       return { kind: "action", action: { type: "sleep", player } };
     case "exert":

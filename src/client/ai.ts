@@ -55,20 +55,29 @@ const SHOTS = [
   ...shot("i wanna hear about the well", ["ask 店小二 about the subject 「古井」", "ask 店小二 whether there is an errand or job to do"], 1, 0, true),
 ];
 
-/** Start it. The first time call from a tap: this starts downloading the model. The voice comes first; the picker is made ready behind it. */
-export function aiStart(en: boolean, onProgress?: (share: number) => void): Promise<boolean> {
-  if (!aiExists()) return Promise.resolve(false);
-  if (voice && voiceEn === en) return Promise.resolve(true);
+/** Start it. The first time call from a tap: this starts downloading the model. The voice comes first; the picker is made ready behind it. A try that gets
+ *  nowhere (Chrome may never answer just after a reload) is given up after 30 s without a sign of a download, so the next one can begin. */
+export async function aiStart(en: boolean, onProgress?: (share: number) => void): Promise<boolean> {
+  if (!aiExists()) return false;
+  if (voice && voiceEn === en) return true;
+  // one that began without a tap may be bound to fail: a tap's own try comes after it
+  if (making) { const ok = await making; if (ok || !onProgress) return ok; }
   return making ??= (async () => {
+    const stop = new AbortController();
+    let timer = setTimeout(() => stop.abort(), 30_000);
     try {
-      const v = await api().create({ ...OPTIONS, initialPrompts: [{ role: "system", content: systemSmall(en) }],
-        monitor(m: any) { m.addEventListener("downloadprogress", (e: any) => onProgress?.(Number(e.loaded) || 0)); } });
+      const made = api().create({ ...OPTIONS, signal: stop.signal, initialPrompts: [{ role: "system", content: systemSmall(en) }],
+        monitor(m: any) { m.addEventListener("downloadprogress", (e: any) => { clearTimeout(timer); timer = setTimeout(() => stop.abort(), 180_000); onProgress?.(Number(e.loaded) || 0); }); } });
+      const v = await Promise.race([made, new Promise((_, no) => stop.signal.addEventListener("abort", () => no(new DOMException("no answer from Chrome", "TimeoutError"))))]);
       try { voice?.destroy(); } catch { /* ignore */ }
       voice = v; voiceEn = en; aiWhy = "";
       return true;
-    } catch (e: any) { aiWhy = `${e?.name ?? "Error"}: ${String(e?.message ?? "").slice(0, 80)}`; return false; } finally { making = null; }
+    } catch (e: any) { aiWhy = `${e?.name ?? "Error"}: ${String(e?.message ?? "").slice(0, 80)}`; return false; } finally { clearTimeout(timer); making = null; onChange(); }
   })();
 }
+/** Told whenever a try to start has ended, well or not. */
+let onChange: () => void = () => {};
+export function aiWatch(f: () => void): void { onChange = f; }
 async function picker(): Promise<any> {
   return base ??= await api().create({ ...OPTIONS, initialPrompts: [{ role: "system", content: SYSTEM }, ...SHOTS] });
 }

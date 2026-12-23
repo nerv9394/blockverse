@@ -796,6 +796,7 @@ AI 理解為：{0}	AI understood: {0}
 AI 這次沒有回答，再問一次看看。	The AI gave no answer this time. Try asking again.
 AI 還沒開。它要用電腦上的 Chrome，在 ☰ 選單的「AI 幫手」打開。遊戲裡的事，問軍師就行。	The AI is off. It needs Chrome on a computer; turn it on under AI helper in the ☰ menu. For the game itself, the Strategist will do.
 AI：	AI: 
+Chrome AI 還沒醒，會自動再試。原因可以在 ☰ 的設定裡看。	Chrome AI is not awake yet; it will be tried again by itself. The reason is under ☰, Settings.
 Chrome AI 開好了。沒有現成答案的話，會由它來回答，前面有「✧ AI」。	Chrome AI is on. Where no answer was written, it answers, marked "✧ AI".
 name|名字|你係邊個|你是誰	name|your name|who are you|who is it
 score 會顯示你的功名和官職。	score shows your rank, title and posts.
@@ -1499,6 +1500,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ✓ 脫下{0}	✓ Take off {0}
 ✓ 親手試過：{0}	✓ Tried: {0}
 ✓ 走過	✓ Done
+✓ 開著	✓ On
 ✧ 開 Chrome AI	✧ Turn on Chrome AI
 ✧：在公開世界，或者單機開了「AI 幫手」時，人們偶爾會說出沒有寫在劇情裡的話，前面有「✧」。那是由 AI 按他的性情和見識想出來的，只是遊戲裡的虛構回應，不可作真實參考，也不會影響任務	✧: in the public world, or in your own with the AI helper on, people now and then say something that is not in the written story, marked ✧. An AI thinks it up from their temper and wits; it is fiction within the game, not real information, and never affects errands
 　{0}（師父：{1}）	  {0} (master: {1})
@@ -4704,6 +4706,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 叫什麼	what is this
 叫他一聲	Call Him by Name
 叫屠戶切十斤精肉臊子	order ten pounds of lean mince
+叫醒中……	Waking...
 叮。半空中兩顆石子撞在一起，都碎了。他沒有回頭：「下回丟快一點。」	Ting. Two stones meet in mid-air and go to powder. He has not turned round: 'Throw faster next time.'
 叮鈴，叮鈴。那逃難的人嚇得鑽進草堆，過了一會兒，又探出頭來：「你不是妖怪？」他鬆了口氣，「上回也有個巡山的，問東問西的，尾巴露在外頭。」	Ting-a-ling. The refugee dives into the straw, and after a while puts his head out: 'You're not a demon?' He breathes again. 'There was another patrolman once, full of questions, with his tail hanging out.'
 叮！叮！叮！張鐵匠一鎚一鎚地打著一把刀胚。	Clang! Clang! Clang! Zhang the blacksmith hammers away at a blade blank.
@@ -9561,6 +9564,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 沒聽說哪裡有得買{0}，要自己在江湖上找。	No shop is known to sell {0}. You will have to find it out in the world. 
 沒聽說過{0}現在在哪裡。	No one knows where {0} is now. 
 沒血	no blood
+沒開・按此開	Off · turn on
 沒面目	The Man with No Face
 沖霄樓	Tower That Pierces the Clouds
 沖霄樓|盟書|襄陽王	Tower That Pierces the Clouds|pact|Prince of Xiangyang

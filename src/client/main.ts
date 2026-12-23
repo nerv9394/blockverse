@@ -32,7 +32,7 @@ import { bodyOf, type Wonder } from "../shared/rules/minds.js";
 import { candidates, promptFor } from "../shared/suggest.js";
 import { standIn, deedText, examList, feeling, memoriesOf, teachList } from "../shared/rules/kin.js";
 import { ASKED, advise, isQuestion, type Advice, type AdviceCtx } from "../shared/advice.js";
-import { aiAvailability, aiReady, aiStart, aiPick, aiSpeak, aiStop, aiWhy } from "./ai.js";
+import { aiAvailability, aiReady, aiStart, aiPick, aiSpeak, aiStop, aiWatch, aiWhy } from "./ai.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
 import { CURRENT_GEN, key } from "../shared/world.js";
 import { TRAVEL, destinations, quote, stationHere, stationName } from "../shared/rules/travel.js";
@@ -1509,7 +1509,7 @@ const aiTold = { ok: 0, none: 0, why: "", sec: 0 };
 let aiState: Awaited<ReturnType<typeof aiAvailability>> = "none";
 void aiAvailability().then((x) => { aiState = x; });
 /** Offered where one talks to people, while this browser has an AI that is not on. */
-const aiChip = (): Chip[] => (aiOn || aiState === "none" || aiState === "unavailable" ? [] : [{ label: tr("✧ 開 Chrome AI"), cls: "kb", onTap: () => { showMain(); out(tr("正在準備 Chrome AI……第一次要下載模型，可能要好一會兒。"), "sys"); void toggleAi().then(() => { if (aiOn) out(tr("Chrome AI 開好了。沒有現成答案的話，會由它來回答，前面有「✧ AI」。"), "good"); }); } }]);
+const aiChip = (): Chip[] => (aiOn || aiState === "none" || aiState === "unavailable" ? [] : [{ label: tr("✧ 開 Chrome AI"), cls: "kb", onTap: () => { showMain(); out(tr("正在準備 Chrome AI……第一次要下載模型，可能要好一會兒。"), "sys"); void toggleAi().then(() => { if (aiOn && aiReady()) out(tr("Chrome AI 開好了。沒有現成答案的話，會由它來回答，前面有「✧ AI」。"), "good"); }); } }]);
 async function refreshAiRow(): Promise<void> {
   const n = mode === "local" && game ? Object.values(loadLearned(game.world.seedText)).reduce((a, b) => a + b.length, 0) : 0;
   $("learntRow").hidden = !n;
@@ -1522,23 +1522,23 @@ async function refreshAiRow(): Promise<void> {
   // said plainly, not hidden (owner 2026-12-23: 「我不確定有沒有觸發 ai」)
   if (btn.hidden) { $("aiStatus").textContent = tr("這台裝置用不到 Chrome AI（要電腦版 Chrome，而且電腦夠快）。公開世界的人照樣會用伺服器的 AI，大約十次有一次。"); return; }
   btn.setAttribute("aria-pressed", String(aiOn));
-  btn.textContent = aiOn ? tr("開") : tr("關");
+  btn.textContent = !aiOn ? tr("沒開・按此開") : aiReady() ? tr("✓ 開著") : tr("叫醒中……");
   $("aiStatus").textContent = aiOn && aiReady() ? tr("已開啟：指令照常執行，不經過 AI。只有完全看不懂的句子，才請這台電腦的 Chrome AI 猜你的意思，會動手或花錢的事先問過你。你問人的話沒有現成答案時，也由它來回答，前面有「✧ AI」。") + tr("\n這次開頁之後：答了 {0} 句，{1} 次沒答成。", aiTold.ok, aiTold.none) + (aiTold.sec ? tr("最近一句用了 {0} 秒。", aiTold.sec) : "") + (aiTold.why ? tr("\n上次沒答成：{0}", aiTold.why) : "")
     : aiOn ? tr("已開啟，正在叫醒 AI……過幾秒就好。") + (aiWhy ? tr("\n上次沒答成：{0}", aiWhy) : "")
     : state === "available" ? tr("這台裝置的 Chrome 有內建 AI，可以幫你把自由的說法轉成指令（不用上網、免費）。")
       : tr("這台裝置的 Chrome 有內建 AI，第一次開啟要下載模型（數 GB，請用 Wi-Fi）。");
 }
 
+/** The switch is the player's wish and only his tap changes it: a start that fails is tried again (wakeAi), never written down as "off" (owner 2026-12-23:
+ *  「after reload, the chrome ai will auto disconnect」). */
 async function toggleAi(): Promise<void> {
-  if (aiOn) {
-    aiOn = false;
-    aiStop();
-  } else {
-    $("aiStatus").textContent = tr("正在準備 AI……");
-    aiOn = await aiStart(locale() === "en", (share) => { $("aiStatus").textContent = tr("正在下載 AI 模型……{0}%", Math.round(share * 100)); });
-    if (!aiOn) out(tr("無法開啟 Chrome AI，可能裝置效能不足或模型還沒下載好，請稍後再試。"), "err");
-  }
+  aiOn = !aiOn;
   try { localStorage.setItem(AI_KEY, aiOn ? "1" : "0"); } catch { /* ignore */ }
+  if (!aiOn) { aiStop(); void refreshAiRow(); return; }
+  $("aiBtn").textContent = tr("叫醒中……");
+  $("aiStatus").textContent = tr("正在準備 AI……");
+  const ok = await aiStart(locale() === "en", (share) => { $("aiStatus").textContent = tr("正在下載 AI 模型……{0}%", Math.round(share * 100)); });
+  if (!ok && aiOn) out(tr("Chrome AI 還沒醒，會自動再試。原因可以在 ☰ 的設定裡看。"), "err");
   void refreshAiRow();
 }
 
@@ -4075,6 +4075,8 @@ function wakeAi(): void {
   wakeAt = Date.now();
   void aiStart(locale() === "en");
 }
+// the switch in ☰ follows as it wakes
+aiWatch(() => { if (!$("worldSheet").hidden) void refreshAiRow(); });
 wakeAi();
 window.setInterval(wakeAi, 2600);
 for (const ev of ["pointerup", "keydown"]) document.addEventListener(ev, wakeAi, { passive: true });

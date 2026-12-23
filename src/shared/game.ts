@@ -263,6 +263,8 @@ export interface GameEvent {
   learnt?: true;
   /** Only small talk or a shrug (rules/minds.ts): what `Game.shrugged` stands for. */
   idle?: true;
+  /** He is thinking it over (rules/minds.ts): stands on the screen till his answer comes. */
+  pending?: true;
 }
 
 export function seesEvent(e: GameEvent, p: Player): boolean {

@@ -922,3 +922,6 @@ body:not(.fighting) .views > .live > p.box { background: #1b1610; }
 /* the first names and 還有 N 人 stand on their own, no frame round the row */
 .scenebox .scene > .pill.folkline { background: none; border: 0; padding: 0; margin: 4px 0 0; }
 #aiStatus { white-space: pre-line; }
+/* still thinking: it breathes, so one sees that something is going on */
+.live > .thinking, .log > .thinking { animation: pondering 1.6s ease-in-out infinite; }
+@keyframes pondering { 50% { opacity: .55; } }

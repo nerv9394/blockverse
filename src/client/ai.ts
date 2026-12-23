@@ -71,8 +71,26 @@ export async function aiStart(en: boolean, onProgress?: (share: number) => void)
       const v = await Promise.race([made, new Promise((_, no) => stop.signal.addEventListener("abort", () => no(new DOMException("no answer from Chrome", "TimeoutError"))))]);
       try { voice?.destroy(); } catch { /* ignore */ }
       voice = v; voiceEn = en; aiWhy = "";
+      usedAt = 0;
+      aiWarm();
       return true;
     } catch (e: any) { aiWhy = `${e?.name ?? "Error"}: ${String(e?.message ?? "").slice(0, 80)}`; return false; } finally { clearTimeout(timer); making = null; onChange(); }
+  })();
+}
+/** The first question after a start, or after a rest, waits for the model to be loaded, ten seconds and more (owner 2026-12-23): a word that nobody hears is asked
+ *  beforehand, and dropped as soon as it answers. */
+let usedAt = 0;
+export function aiWarm(): void {
+  if (!voice || Date.now() - usedAt < 60_000) return;
+  usedAt = Date.now();
+  void (async () => {
+    let s: any = null;
+    const stop = new AbortController();
+    try {
+      s = await voice.clone();
+      if (typeof s.promptStreaming !== "function") return;
+      await s.promptStreaming("好", { signal: stop.signal }).getReader().read();
+    } catch { /* the question itself will tell */ } finally { stop.abort(); try { s?.destroy(); } catch { /* ignore */ } }
   })();
 }
 /** Told whenever a try to start has ended, well or not. */
@@ -120,6 +138,7 @@ export async function aiSpeak(en: boolean, question: string, onText: (sofar: str
   aiWhy = "";
   try {
     if (!(await aiStart(en))) return "";
+    usedAt = Date.now();
     try { s = await voice.clone({ signal: stop.signal }); } catch { voice = null; if (!(await aiStart(en))) return ""; s = await voice.clone({ signal: stop.signal }); }
     if (typeof s.promptStreaming !== "function") return String(await s.prompt(question, { signal: stop.signal }));
     const reader = s.promptStreaming(question, { signal: stop.signal }).getReader();

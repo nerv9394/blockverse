@@ -30,10 +30,10 @@ import { estimate, gapOf } from "../shared/rules/party.js";
 import { glimpse, plainSaid, promptSmall, type Said } from "../shared/mindtalk.js";
 import { bodyOf, type Wonder } from "../shared/rules/minds.js";
 import { candidates, promptFor } from "../shared/suggest.js";
-import { bondsOf } from "../shared/rules/ties.js";
+import { allOf, asWord, circlesOf } from "../shared/rules/ties.js";
 import { standIn, deedText, examList, feeling, memoriesOf, teachList } from "../shared/rules/kin.js";
 import { ASKED, advise, isQuestion, type Advice, type AdviceCtx } from "../shared/advice.js";
-import { aiAvailability, aiReady, aiStart, aiPick, aiSpeak, aiStop, aiWatch, aiWhy } from "./ai.js";
+import { aiAvailability, aiReady, aiStart, aiPick, aiSpeak, aiStop, aiWarm, aiWatch, aiWhy } from "./ai.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
 import { CURRENT_GEN, key } from "../shared/world.js";
 import { TRAVEL, destinations, quote, stationHere, stationName } from "../shared/rules/travel.js";
@@ -164,7 +164,7 @@ function mirror(p: HTMLElement): void {
   }
   const max = fighting() ? LIVE_MAX_FIGHT : LIVE_MAX;
   // a story still being read is the last to make room, and what someone said goes after what only happened
-  while (liveEl.childElementCount > max) (([...liveEl.children] as HTMLElement[]).slice(0, -1).find((x) => !x.classList.contains("tale") && !isSpeech(x)) ?? liveEl.querySelector(":scope > :not(.tale)") ?? liveEl.firstElementChild!).remove();
+  while (liveEl.childElementCount > max) (([...liveEl.children] as HTMLElement[]).slice(0, -1).find((x) => !x.classList.contains("tale") && !x.classList.contains("thinking") && !isSpeech(x)) ?? liveEl.querySelector(":scope > :not(.tale):not(.thinking)") ?? liveEl.firstElementChild!).remove();
   wholeLive();
   // a table or a long page you asked for (狀態, 說明, 技能…) stays until you tap it or run another command; anything else goes
   // after two seconds, a long line a little later (at most five)
@@ -176,6 +176,7 @@ function mirror(p: HTMLElement): void {
     wholeLive();
     return;
   }
+  if (c.classList.contains("thinking")) return; // goes when the answer comes (pendOff)
   // what someone says is to be read (owner 2026-12-23: 「回答跳走太快」): in a talk it waits for your next words, else it has six to twenty seconds by its length
   const words = isSpeech(c);
   if (words) c.onclick = p.onclick ?? (() => { c.classList.add("gone"); window.setTimeout(() => c.remove(), 400); });
@@ -191,7 +192,7 @@ function setLine(p: HTMLElement, text: string): void {
 }
 /** A new command of yours: what was live becomes history only. */
 function freshLive(): void {
-  if (!document.body.classList.contains("fighting")) liveEl.replaceChildren();
+  if (!document.body.classList.contains("fighting")) liveEl.replaceChildren(...[...liveEl.children].filter((x) => x.classList.contains("thinking")));
 }
 
 /** Bring a text box to its last line now and once more after the page has laid itself out (iPhone Safari sometimes drops
@@ -1194,6 +1195,18 @@ const CHANNEL_NAMES: Record<string, string> = { shout: "大叫", chat: "閒聊",
 function learntOut(text: string, last = true): void {
   out(text, `say learnt${last ? " fine" : ""}`);
 }
+/** 「想了想……」 stands there, with the seconds, till the answer comes (owner 2026-12-23: 「想了想 消失，好像沒有下文」); an AI on this computer writes into it as it goes. */
+let pending: { el: HTMLElement; timer: number; told: boolean } | null = null;
+function pendOn(text: string): void {
+  pendOff();
+  const el = out(text, "say thinking"), began = Date.now();
+  pending = { el, told: false, timer: window.setInterval(() => {
+    const s = Math.round((Date.now() - began) / 1000);
+    if (s > 60) pendOff(); else if (s >= 3 && pending && !pending.told) setLine(el, `${text}${tr("（{0} 秒）", s)}`);
+  }, 1000) };
+}
+function pendText(text: string): void { if (!pending) pendOn(text); pending!.told = true; pending!.el.classList.add("learnt"); mirrors.get(pending!.el)?.classList.add("learnt"); setLine(pending!.el, text); wholeLive(); }
+function pendOff(): void { if (!pending) return; clearInterval(pending.timer); mirrors.get(pending.el)?.remove(); pending.el.remove(); pending = null; }
 function showEvents(events: GameEvent[] | undefined): void {
   const p = game.players.get(ME);
   if (!p || !events) return;
@@ -1206,6 +1219,7 @@ function showEvents(events: GameEvent[] | undefined): void {
     if (e.side) { outBlow(e.text, e.side); continue; }
     if (e.scene && e.to === ME) { out(e.text, "good tale"); continue; }
     if (e.saga && e.to === ME) { if (e.text) out(e.text, "good"); readSaga(e.saga.id, e.saga.ch); continue; }
+    if (e.pending) { pendOn(e.text); continue; }
     if (e.learnt) { learntOut(e.text, e === lastLearnt); continue; }
     out(e.text, e.channel ? "chan" : e.to ? "good" : "say");
     if (e.channel && e.from !== undefined || e.channel === "rumor") chatOut(e.text, e.channel === "say" ? "say" : "chan");
@@ -1275,7 +1289,7 @@ function onEventIn(e: SessionEvent): void {
       if (game.public && mode === "guest" && a.player === ME && game.shrugged.length && !thinking && aiOn && aiReady()) {
         const w = game.shrugged[0], usual = e.events?.filter((x) => x.idle);
         e = { ...e, events: e.events?.filter((x) => !x.idle) };
-        window.setTimeout(() => { learntOut(tr("{0}想了想……", bodyOf(game, w.npc)?.def.name ?? "")); void answerMe(w, usual); }, 0);
+        window.setTimeout(() => { pendOn(tr("{0}想了想……", bodyOf(game, w.npc)?.def.name ?? "")); void answerMe(w, usual); }, 0);
       }
       if (a.type === "minds") return;
       if (a.type === "utter" && game.public && a.who === ME) {
@@ -1284,7 +1298,7 @@ function onEventIn(e: SessionEvent): void {
         // the world's AI had nothing: yours may, for your ears only
         if (!a.zh && w && aiOn && aiReady()) { void answerMe(w, e.events); return; }
       }
-      if (a.type === "utter") { showEvents(e.events); if (mode === "local") saveLearned(game.world.seedText, game.learned); return; }
+      if (a.type === "utter") { pendOff(); showEvents(e.events); if (mode === "local") saveLearned(game.world.seedText, game.learned); return; }
       if (a.type === "tick") {
         showEvents(e.events);
         updateStatus();
@@ -1466,6 +1480,7 @@ function askAdvice(q: string, typed = ""): boolean {
 let talkTo = "";
 function startTalk(name: string): void {
   showMain(); setTyping(true);
+  if (aiOn) aiWarm();
   talkTo = name; cmdEl.value = ""; cmdEl.placeholder = tr("對{0}說……", name); cmdEl.focus();
   showMain();
 }
@@ -2818,8 +2833,8 @@ function npcChips(n: NpcDef, group?: string): void {
   // one way to ask in one's own words: where people think for themselves that is 聊別的, below (the two side by side were taken for each other)
   if (!n.beast && !game.minds) asks.push({ label: tr("問別的…"), onTap: () => { if (!typingOn) setTyping(true); cmdEl.value = tr("問{0}", n.name); cmdEl.focus(); } });
   // the others he can be asked about (data/ties.ts)
-  const friends = bondsOf(n.id);
-  if (friends.length) asks.push({ label: tr("問起別人…"), onTap: () => { menuTitle = tr("問{0}・別人", n.name); popNote = tr("他認得這些人："); setChips([...friends.map((b) => ({ label: tr(b.who.name), onTap: () => act({ type: "ask", player: ME, target: n.name, topic: b.who.name }) })), subBack(() => npcChips(n))]); } });
+  const friends = allOf(n.id).slice(0, 18), bands = circlesOf(n.id).map((c) => tr(c.name));
+  if (friends.length) asks.push({ label: tr("問起別人…"), onTap: () => { menuTitle = tr("問{0}・別人", n.name); popNote = (bands.length ? tr("他是{0}的人。", bands.join(tr("、"))) : "") + tr("他認得這些人："); setChips([...friends.map((b) => ({ label: tr("{0}・{1}", tr(b.who.name), asWord(b.as)), onTap: () => act({ type: "ask", player: ME, target: n.name, topic: b.who.name }) })), subBack(() => npcChips(n))]); } });
   const apprentice = teach.filter((c) => c.cls === "primary");
   const lessons = teach.filter((c) => c.cls !== "primary");
   const groups: Record<string, { label: string; list: Chip[] }> = {
@@ -4018,12 +4033,11 @@ async function ownThought(g: Game, w: Wonder): Promise<Said | null> {
   if (thinking) return null;
   thinking = true;
   const en = locale() === "en", name = bodyOf(g, w.npc)?.def.name ?? "", began = Date.now();
-  let shown: HTMLElement | null = null;
   try {
     for (let n = 0; n < 2 && game === g && bodyOf(g, w.npc); n++) {
       const raw = await aiSpeak(en, promptSmall(g, w, en)[1].content, (sofar) => {
         const t = game === g ? glimpse(sofar, name) : "";
-        if (t) { if (shown) setLine(shown, `${t} …`); else { shown = out(`${t} …`, "say learnt"); } wholeLive(); }
+        if (t) pendText(`${t} …`);
       }), l = plainSaid(raw, name, en);
       if (l) { aiTold.ok++; aiTold.why = ""; aiTold.sec = Math.round((Date.now() - began) / 100) / 10; return l; }
       aiTold.why = raw ? tr("答案不合用：{0}", raw.slice(0, 80)) : aiWhy;
@@ -4031,10 +4045,11 @@ async function ownThought(g: Game, w: Wonder): Promise<Said | null> {
     }
     aiTold.none++;
     return null;
-  } finally { thinking = false; if (shown) { mirrors.get(shown)?.remove(); (shown as HTMLElement).remove(); } }
+  } finally { thinking = false; }
 }
 async function answerMe(w: Wonder, otherwise: GameEvent[] | undefined): Promise<void> {
   const g = game, l = await ownThought(g, w);
+  pendOff();
   if (game !== g) return;
   if (!l) { showEvents(otherwise); return; }
   const line = locale() === "en" && l.en ? l.en : l.zh;

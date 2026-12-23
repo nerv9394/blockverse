@@ -11,8 +11,9 @@ import type { Fighter } from "../combat.js";
 import type { NpcDef } from "../npcs.js";
 import { improve, skillName, type PerformDef, type SkillDef } from "../skills.js";
 import { clockAt } from "../time.js";
+import { hearers, relation } from "./ties.js";
 
-export type Deed = "gift" | "won" | "lost" | "killed" | "errand" | "taught" | "exam" | "pupil" | "talk";
+export type Deed = "gift" | "won" | "lost" | "killed" | "errand" | "taught" | "exam" | "pupil" | "talk" | "heard";
 /** Something a player did, as the person remembers it; `n` times. `what`: an item, an errand or a skill id. */
 export interface Memory { who: string; name: string; deed: Deed; what?: string; n: number; t: number }
 /** What a person has been through in this world. `exp`: experience won since; `arts`: what players taught. */
@@ -23,7 +24,7 @@ export interface Stand { since: number; day: number; x: number; y: number; news:
 export const MEM_MAX = 8, LIKES_MAX = 40, ARTS_MAX = 2, NEWS_MAX = 12;
 /** Offline characters stay this many days at most, and no more than so many at once: the square must not fill with sleepers. */
 export const STAND_DAYS = 7, STAND_MAX = 20;
-const WARMTH: Record<Deed, number> = { gift: 4, won: 1, lost: 1, killed: -40, errand: 6, taught: 10, exam: 1, pupil: 15, talk: 0 };
+const WARMTH: Record<Deed, number> = { gift: 4, won: 1, lost: 1, killed: -40, errand: 6, taught: 10, exam: 1, pupil: 15, talk: 0, heard: 0 };
 const own = <T>(o: Record<string, T>, k: string): T | undefined => (Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined);
 const levelCap = (exp: number) => { let lv = 0; while (canRaise(lv + 1, exp)) lv++; return lv; };
 
@@ -41,11 +42,37 @@ export function remember(g: Game, id: string, p: Player, deed: Deed, what?: stri
   if (!def || def.beast || def.arena || def.tale) return;
   const l = (g.lives[id] ??= { mem: [], likes: {} }), was = own(l.likes, p.id) ?? 0;
   // the same kindness over and over warms less
-  const again = l.mem.find((x) => x.who === p.id && x.deed === deed)?.n ?? 0, w = WARMTH[deed];
-  l.likes[p.id] = Math.max(-100, Math.min(100, was + (w > 0 ? Math.max(again > 5 ? 0 : 1, w - again) : w)));
+  const again = l.mem.find((x) => x.who === p.id && x.deed === deed)?.n ?? 0, w = WARMTH[deed], d = w > 0 ? Math.max(again > 5 ? 0 : 1, w - again) : w;
+  like(l, p.id, was + d);
+  note(l.mem, p, deed, what, g.time, MEM_MAX);
+  if (Math.abs(d) >= 4) spread(g, id, p, d);
+}
+function like(l: Life, uid: string, n: number): void {
+  l.likes[uid] = Math.max(-100, Math.min(100, n));
   const ids = Object.keys(l.likes);
   if (ids.length > LIKES_MAX) delete l.likes[ids.reduce((a, b) => (Math.abs(l.likes[b]) < Math.abs(l.likes[a]) ? b : a))];
-  note(l.mem, p, deed, what, g.time, MEM_MAX);
+}
+/** Word gets round (owner 2026-12-23: 「可以一對多，或者某種關係連繫？」): those bound to him take a share of it to heart, his enemies the other way about. One step and no
+ *  further; hearsay alone makes a friend up to 30 and an enemy down to -60. */
+function spread(g: Game, id: string, p: Player, d: number): void {
+  const good: string[] = [], bad: string[] = [];
+  for (const { who, share } of hearers(id)) {
+    const n = Math.trunc(d * share);
+    if (!n || who.arena || who.tale) continue;
+    const l = (g.lives[who.id] ??= { mem: [], likes: {} }), was = own(l.likes, p.id) ?? 0, now = n > 0 ? Math.max(was, Math.min(30, was + n)) : Math.min(was, Math.max(-60, was + n));
+    if (now === was) continue;
+    like(l, p.id, now);
+    // `what`: whom it was done to, and whether it was a kindness
+    if (Math.abs(n) >= 2) { note(l.mem, p, "heard", `${id}${d > 0 ? "+" : "-"}`, g.time, MEM_MAX); (n > 0 ? good : bad).push(tr(who.name)); }
+  }
+  const few = (x: string[]) => x.slice(0, 3).join(tr("、")) + (x.length > 3 ? tr("等人") : "");
+  const line = [good.length ? tr("{0}聽說了，對你添了幾分好感。", few(good)) : "", bad.length ? tr("{0}聽說了，對你添了幾分惡感。", few(bad)) : ""].filter(Boolean).join("");
+  if (line) g.emit({ to: p.id, text: tr("（{0}）", line) });
+}
+/** Whom a "heard" memory is of, how it stands to the one who heard, and whether it was a kindness. */
+function heardOf(id: string, x: Memory): { name: string; foe: boolean; kind: boolean } {
+  const whom = (x.what ?? "").slice(0, -1);
+  return { name: tr(C.npcs.get(whom)?.name ?? "有人"), foe: relation(id, whom)?.as === "foe", kind: (x.what ?? "").endsWith("+") };
 }
 /** A talk went well or badly: words alone make no friend beyond 15, though they can make an enemy. */
 export function warm(g: Game, id: string, uid: string, mood: number): void {
@@ -70,6 +97,7 @@ export function deedText(x: Memory, me = false): string {
     case "taught": return tr("{0}教過{1}{2}", x.name, to, thing ?? "") + n;
     case "exam": return tr("{0}考過{1}{2}", x.name, to, thing ?? "") + n;
     case "pupil": return tr("{0}拜了{1}為師", x.name, to);
+    case "heard": { const h = heardOf("", x); return h.kind ? tr("聽說{0}幫過{1}", x.name, h.name) : tr("聽說{0}對{1}下過毒手", x.name, h.name); }
     default: return tr("{0}找{1}說過話", x.name, to) + n;
   }
 }
@@ -89,6 +117,11 @@ function recollect(g: Game, def: NpcDef, p: Player): string | null {
     case "taught": return tr("{0}見了{1}，恭恭敬敬行了一禮：「你教的{2}，我每天都在練。」", def.name, p.name, thing);
     case "exam": return tr("{0}看見{1}，不由得站直了些：「又來考我的{2}？」", def.name, p.name, thing);
     case "pupil": return tr("{0}看著{1}：「功夫不要擱下。」", def.name, p.name);
+    case "heard": {
+      const h = heardOf(def.id, x);
+      return h.foe ? (h.kind ? tr("{0}瞟了{1}一眼：「聽說你跟{2}走得很近？哼。」", def.name, p.name, h.name) : tr("{0}看見{1}，咧嘴一笑：「聽說你教訓了{2}？痛快！」", def.name, p.name, h.name))
+        : h.kind ? tr("{0}向{1}拱拱手：「你幫過{2}，我都聽說了。{2}的朋友，就是我的朋友。」", def.name, p.name, h.name) : tr("{0}瞪著{1}：「你對{2}下的毒手，這筆帳我記著！」", def.name, p.name, h.name);
+    }
     default: return null;
   }
 }

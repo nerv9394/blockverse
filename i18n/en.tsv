@@ -882,6 +882,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}向{1}恭恭敬敬地磕了四個響頭，拜他為師。	{0} kowtows four times to {1} with great respect and becomes their disciple.
 {0}向{1}打聽「{2}」。	{0} asks {1} about "{2}".
 {0}向{1}打聽「{2}」。\n{3}	{0} asks {1} about "{2}".\n{3}
+{0}向{1}拱拱手：「你幫過{2}，我都聽說了。{2}的朋友，就是我的朋友。」	{0} salutes {1}: "I have heard how you helped {2}. A friend of {2} is a friend of mine."
 {0}向{1}請教{2}。	{0} asks {1} for instruction in {2}.
 {0}向{1}買了{2}。	{0} buys {2} from {1}.
 {0}向{1}點點頭：「「{2}」那件事，多虧有你。」	{0} nods to {1}: "That matter, "{2}": I owe you for it."
@@ -1041,9 +1042,12 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}看看天色：「走慣了路的人，晴雨都一樣，多帶一雙草鞋就是。」	{0} studies the sky: "Rain or shine is all one to a traveller. Pack a spare pair of straw shoes."
 {0}看著{1}：「功夫不要擱下。」	{0} looks at {1}: "Do not let your practice slip."
 {0}看見{1}，不由得站直了些：「又來考我的{2}？」	{0} sees {1} and stands a little straighter: "Come to try my {2} again?"
+{0}看見{1}，咧嘴一笑：「聽說你教訓了{2}？痛快！」	{0} sees {1} and grins: "I hear you taught {2} a lesson? Splendid!"
 {0}看見{1}，眼睛一亮：「你送的{2}，我還記著呢。」	{0} sees {1} and brightens: "I still have the {2} you gave me."
 {0}眨眨眼睛：「你問我呀？我還想問你呢。」	{0} blinks: "You ask me? I was going to ask you."
 {0}眼睛發亮：「我長大了要當大俠！」	{0}'s eyes shine: "When I grow up I am going to be a hero!"
+{0}瞟了{1}一眼：「聽說你跟{2}走得很近？哼。」	{0} glances at {1}: "I hear you and {2} are very close. Hmph."
+{0}瞪著{1}：「你對{2}下的毒手，這筆帳我記著！」	{0} glares at {1}: "What you did to {2}, I shall not forget!"
 {0}祭起{1}，半空中霞光萬道！	{0} raises {1}, and ten thousand rays of light blaze in the air!
 {0}穿上{1}。	{0} puts on {1}.
 {0}站到{1}身邊，擺明要保護他。	{0} takes a stand beside {1}, plainly guarding them.
@@ -1062,6 +1066,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}老實說：「怕生病。一病，一家子就沒著落了。」	{0} says honestly: "Falling ill. Then the whole family has nothing to live on."
 {0}考過{1}{2}	{0} tried {1} in {2}
 {0}聳聳肩：「江湖上什麼事都有，這個我可說不準。」	{0} shrugs: "All sorts of things happen out there. I could not say."
+{0}聽說了，對你添了幾分好感。	{0} heard of it and thinks better of you. 
+{0}聽說了，對你添了幾分惡感。	{0} heard of it and thinks worse of you. 
 {0}胸口的銅片叮噹落地，再也不動了。你闖過了第 {1} 尊！得到{2}。	The bronze plate drops ringing from the chest of {0}, and it moves no more. You have passed bronze man no. {1}! You get {2}.
 {0}脫下龍袍，走下了龍椅。	{0} takes off the dragon robe and steps down from the throne.
 {0}脫口而出：「怕賒帳的！」	{0} answers at once: "People who buy on credit!"
@@ -1520,8 +1526,12 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「{0}」要 {1} 點內力。	"{0}" needs {1} Inner Force.
 「{0}」：{1}	"{0}": {1}
 「{0}是不是很厲害？你見過嗎？」	"Is {0} very strong? Have you met?"
+「{0}是我們{1}的人，自家骨肉。」	"{0} is of {1}, my own flesh and blood."
+「{0}是我們{1}的兄弟，磕過頭的。」	"{0} is one of {1}. We knelt and swore it together."
 「{0}的大名我聽過，人倒是沒見過。」	"I have heard the name of {0}. We have never met."
 「{0}還沒攻下來！」	"{0} hasn't been taken yet!"
+「{0}？各為其主。戰場上見了，只好動手。」	"{0}? We serve different lords. If we meet in the field, it must be blows."
+「{0}？同是{1}的人，自己人。」	"{0}? We are both of {1}. One of us."
 「{0}？說書先生常講起，我哪裡認得。」	"{0}? The storyteller often speaks of that one. How should I know such people?"
 「{0}？都在一條道上走，見過面，沒有深交。」	"{0}? We walk the same road. We have met, no more than that."
 「……他矮是矮，總算不欺負人。公明哥哥做的媒，我還能說什麼。」	"...Short he is, but he does not bully me. Brother Gongming made the match. What was I to say?"
@@ -2010,6 +2020,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「袁紹的糧草全屯在烏巢，守將淳于瓊是個酒鬼。只要一把火燒了烏巢，袁紹七十萬大軍不戰自潰！」	'Yuan Shao's grain is all at Wuchao, held by Chunyu Qiong, a drunkard. One fire at Wuchao and his seven hundred thousand will collapse without a fight!'
 「西邊山洞有隻猾褢出沒，牠一出現就有大徭役，百姓遭殃。你去除掉牠。」	"A huahuai roams the mountain caves to the west. Whenever it appears, great corvée labour follows and the people suffer. Go and get rid of it."
 「要扮誰，先學他走路、說話、吃飯的樣子，衣服倒在其次。」	"To pass as someone, first learn how they walk, talk and eat; clothes come second."
+「要說{0}，有{1}。」	"Speaking of that ({0}): {1}."
 「解珍——解寶——」回聲在山壁上撞了幾次才散。崖上垂著半截藤索，隨風輕輕地盪。這兩兄弟爬了一輩子的山，就這一次沒有下來。	'Xie Zhen! Xie Bao!' The echo strikes the rock wall again and again before it fades. Half a length of vine hangs from the cliff, swinging a little. The brothers climbed hills all their lives. Only from this one they did not come down.
 「記住你今天說的話，」老人說，「以後有人還會問你。」第二天，廣場上沒有人打拳了。石板上留著兩個腳印，淺淺的，有隻雞正站在裡面。	'Remember what you said today,' says the old man. 'You will be asked again.' The next day there is no one boxing on the square. Two shallow footprints are left in the paving, and a chicken is standing in them.
 「記住你今天說的話，」老人說，「以後有人還會問你。」第二天，廣場上沒有人打拳了。石板上留著兩個腳印，淺淺的，朝著鎮口的方向。	'Remember what you said today,' says the old man. 'You will be asked again.' The next day there is no one boxing on the square. Two shallow footprints are left in the paving, and they point towards the gate.
@@ -3147,6 +3158,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 主人聽說那鬼自己走了，又驚又喜：「曹先生說得對：心中無鬼，鬼就沒法子。」	When the owner hears the ghost left on its own, he is astonished and delighted: "Mr Cao was right: with no ghost in your heart, the ghost can do nothing."
 主人苦著臉：「我那書齋，夜裡鬧鬼，誰也不敢住。」	The owner pulls a long face: "My study's haunted at night; nobody dares stay there."
 主人顫聲道：「那書齋夜裡有個披髮吐舌的吊死鬼。我請了好些人去住，都被嚇跑了。聽說從前曹竹虛先生住過一夜，倒是什麼事也沒有……你若有膽子，夜裡去住一宿吧。」	The owner says shakily: "At night in that study there's a hanged ghost with loose hair and its tongue hanging out. I've asked plenty of people to stay there, and every one was scared off. They say Mr Cao Zhuxu once spent a night there and nothing happened at all... If you have the nerve, stay a night."
+主公	lord
 主母|糜夫人|甘夫人	the lady|Lady Mi|Lady Gan
 主母似笑非笑：「家裡有田有屋，只缺個男人當家。」	She half smiles: 'We have fields and houses; all we lack is a man to run them.'
 主母掩嘴一笑：「我那三個女兒，真真、愛愛、憐憐，客官要哪一個？」說著，屏風後一陣輕笑。	She laughs behind her hand: 'My three daughters, Zhenzhen, Aiai and Lianlian: which would you have, sir?' Soft laughter comes from behind the screen.
@@ -3364,6 +3376,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 他抬起頭，看了你很久，像是想從你臉上找出點什麼來。然後他把狀紙慢慢摺好，摺得很小很小，放回懷裡。「我曉得了。」他說。	He lifts his head and looks at you for a long time, as if hoping to find something in your face. Then he folds the paper slowly, very small, and puts it back in his breast. 'I see,' he says.
 他接過弓，想了想，把弓弦解下來送給你：「下次見面，我請你喝酒。十八兄請。」	He takes the bow, thinks a moment, unties the string and gives it to you. 'Next time we meet, the wine is on me. No: on Eighteenth Brother.'
 他接過碗，罵聲停了，低頭吃了起來。吃著吃著，他忽然笑了：「飯是熱的。」	He takes the bowl, and the cursing stops. He bends his head and eats. After a while he laughs. 'The rice is hot.'
+他是{0}的人。	Of {0}. 
 他望著天上的星，過了很久才說：「我弟弟小時候，總是走在我後頭，扯著我的袖子。」又過了很久：「我娘的眼睛，很好看。」天快亮時，他閉上了眼，臉上的殺氣一點一點散了。	He looks at the stars, and after a long time says: 'When my brother was small he always walked behind me, holding my sleeve.' And after another long time: 'My mother had beautiful eyes.' Near dawn he closes his own, and little by little the fury goes out of his face.
 他歪著頭想：「我還沒有長成啊。」「不急，」你說。太陽出來了。有兩個影子，一長一短，把剩下的四招打完了。	He tilts his head and thinks. 'But I haven't yet.' 'There's no hurry,' you say. The sun comes up. Two shadows, one long and one short, go through the last four moves.
 他沒有反抗，自己把手伸了出來。走到縣城門口，你一回頭，繩子還在你手裡，那一頭是空的，打著一個很整齊的結。	He does not resist, and holds out his own hands. At the town gate you look round. The rope is still in your hand. The other end is empty, and tied in a very neat knot.
@@ -4067,6 +4080,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 俞伯牙道：「夜裡上船來，聽我彈一曲。聽出來了，便說出來。」	Yu Boya says: "Come aboard at night and hear me play a piece. If you hear what's in it, say so."
 俞伯牙道：「我彈琴時，心裡想著什麼，琴聲裡便有什麼。若有人聽得出我心中所想，那便是我的知音。今夜月好，你若有心，夜裡上船來聽一曲。」	Yu Boya says: "When I play, whatever is in my heart is in the music. If someone can hear what I'm thinking, he's my true friend. The moon is fine tonight; if you've a mind, come aboard at night and hear me play."
 俠客	hero
+俠義道	the gallants
 俠骨	Gallant bones
 信她	trust her
 修仙	immortality
@@ -4240,6 +4254,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 兩頭蛇	Two-Headed Snake
 兩頭豬	Two Pigs
 八九玄功	The Eight-Nine Art
+八仙	the Eight Immortals
 八仙|東遊記	Eight Immortals|Journey to the East
 八仙|過海|渡海	Eight Immortals|crossing the sea|over the sea
 八仙|過海|蓬萊	Eight Immortals|crossing the sea|Penglai
@@ -6161,6 +6176,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 好	yes
 好事少年	Sporting Youth
 好劍	fine swordsmanship
+好友	friend
 好啊	gladly
 好大一片林子，枝葉密得透不進光。	A great forest, its leaves so thick no light comes through.
 好大一片校場，四面插著五色旗號，各路應武舉的舉子都在這裡比試。場邊放著一排大小不等的石墩。	A vast drill ground with banners of five colours on all sides, where candidates for the military examinations from everywhere compete. A row of stone blocks of different sizes stands at the edge.
@@ -6313,6 +6329,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 孔亮揉著腮幫子：「武松那一掌，現在下雨天還疼。」	Kong Liang rubs his jaw: 'I can still feel that slap of Wu Song's when it rains.'
 孔亮跳起來：「誰？誰罵我哥？」	Kong Liang jumps up: 'Who? Who's insulting my brother?'
 孔亮道：「我帶了一甕好酒、一對熟雞去村店，那頭陀聞見了，說店家有酒不賣給他，打起來把我丟進溪裡。後來才知道是打虎的武二郎。那雞，他還是吃了。」	Kong Liang says: 'I'd brought a jar of good wine and two roast chickens to a village inn. That friar smelled it, said the landlord was keeping it from him, and in the end threw me in the stream. Only later did I learn he was Wu the tiger-killer. He ate the chickens all the same.'
+孔家兄弟	the Kong brothers
 孔明|軍師|諸葛	Kongming|the Strategist|Zhuge
 孔明、孔亮兄弟的山寨。	The hold of the brothers Kong Ming and Kong Liang.
 孔明嘆氣：「又有人拿著地圖來找我問天下大勢。」	Kong Ming sighs: 'Somebody else has come with a map to ask me about the state of the realm.'
@@ -6479,6 +6496,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 宋嫂魚羹	Sister Song's fish soup
 宋定伯|捉鬼|宛市	Song Dingbo|catching a ghost|Wan market
 宋定伯賣鬼	Song Dingbo Sells a Ghost
+宋家兄弟	the Song brothers
 宋家管家	Song's Steward
 宋押司|閻婆	Clerk Song|Mother Yan
 宋朝末年，奸臣當道，一百單八條好漢各有各的冤屈，一個個被逼上了梁山。這部書從一位打虎的英雄說起。	At the end of the Song, wicked ministers ruled, and one hundred and eight bold men, each with a wrong of his own, were driven one by one up Mount Liang. The book begins with a man who killed a tiger.
@@ -6748,6 +6766,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 對著溪水喊一聲的盧	shout to the stream: Dilu!
 對著雲喊一聲疾	cry to the clouds: Swift!
 對面船頭的漢子舉著弓，瞪著你。你站在水邊，一步也不退。蘆花一陣一陣落在兩邊的船上，白茫茫的，分不出哪一片是南，哪一片是北。那漢子把弓放下了。	The man in the bow holds up his bow and glares at you. You stand at the water's edge and do not give a step. Reed-down drifts onto the boats on both sides, white and thick, and no one could say which is south and which is north. The man lowers his bow.
+對頭	enemy
 小	small
 小人	small men
 小促織	Little Cricket
@@ -7649,6 +7668,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 御馬監	Imperial Stables
 御馬監馬夫	Groom of the Imperial Stables
 徹地鼠	Earth-Piercing Rat
+心上人	sweetheart
 心口	heart
 心如止水	Heart like still water
 心懷仁術，與醫藥有緣。	A kind heart, with an affinity for medicine.
@@ -7771,6 +7791,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 我自己	You
 我要	I want it
 或	or
+截教	the Jie school
 截教|有教無類	Jie teaching|turning no one away
 截教|金鰲島	Jie teaching|Golden Turtle Isle
 截教四大弟子之一，話最少，走得最早，也因此活得最久。	One of the four great disciples. She says the least and leaves the earliest, and so has lived the longest.
@@ -8808,6 +8829,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 朱厭	Zhuyan
 朱厭望著遠方，忽然仰天長嘯。	Zhuyan looks into the distance, and suddenly throws back its head and howls.
 朱厭用紅色的腳掌拍著地面，一下，一下，像遠處的戰鼓。	Zhuyan slaps the ground with a red foot, once, and again, like war drums a long way off.
+朱家兄弟	the Zhu brothers
 朱富	Zhu Fu
 朱富|徒弟|蓋房子	Zhu Fu|Pupil|Building
 朱富把右邊那罈酒往後挪了挪。	Zhu Fu moves the right-hand jar a little further back.
@@ -9699,6 +9721,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 江州酒保	Jiangzhou Waiter
 江心	Mid-River
 江心劍	Midriver Sword
+江東	the lands east of the river
 江東修船	Mending Boats
 江東水手	Jiangdong Sailor
 江東水手敲著船板：「浪大，船板天天裂。你扛八根木頭來，我們照數給錢。」	The sailor raps the planking: 'Rough water, and planks crack every day. Bring us eight logs and we'll pay for the lot.'
@@ -10480,6 +10503,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 牛僧孺溫和道：「揚州夜裡涼，多穿一件。」	Niu Sengru says kindly: 'The nights are cool in Yangzhou. Wear something more.'
 牛僧孺道：「今夜少一個人。你到綠楊樓去坐著，別讓他看出來，也別說話。他平安回去了，你寫張條子給我就好。」	Niu Sengru says: 'We are one short tonight. Go and sit in the Green Willow House. Don't let him notice, and don't speak. When he is safely home, write me a slip.'
 牛叫	low like
+牛家	the Bull family
 牛用頭頂了頂你。牠背上空著兩個位置，一個是夫人的，一個是妹妹的。老卒說：「過關那天，牠走幾步，就回頭看一看。」	It butts you gently. There are two empty places on its back, for a wife and a sister. 'The day they broke through,' says the old soldier, 'it kept stopping to look behind.'
 牛皋	Niu Gao
 牛皋扯著嗓門：「弟兄們，跟著這位將軍去殺金兵！」一隊人馬呼啦啦站了出來。	Niu Gao bellows: "Brothers, follow this general and kill the Jin!" A company of men springs to its feet.
@@ -10828,6 +10852,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 瓦子	Pleasure Grounds
 瓦子|勾欄|說書	pleasure grounds|theatre booths|storytelling
 瓦子勾欄裡的說話人，一塊醒木、一把扇子，說得滿棚看客如癡如醉。	A storyteller in the theatre booths of the pleasure grounds with a wooden block and a fan, holding the whole tent of listeners spellbound.
+瓦崗	Wagang
 瓦罐	jar
 生了銹。兩邊的山靠得很近，只露出一線天。農人說，春天犁地犁到這裡，牛總是不肯走，要說一聲：「殿下，借過。」	It is rusty. The two hills stand so close that there is only a thread of sky. When they plough here in spring, says the farmer, the ox won't go on till you say: 'By your leave, Your Highness.'
 生死相搏：想殺一個會武功的人，他會換上最強的武功、加足內力，拿出最厲害的絕招。比試不會這樣	To the death: someone who knows martial arts, when you mean to kill him, turns to his strongest arts, puts his inner force behind each blow and uses his best special move. He does not do so in a friendly bout
@@ -10962,6 +10987,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 登天石階	Heaven-Climbing Stair
 登天雲路	The Cloud Road to Heaven
 登州	Dengzhou
+登州一家	the Dengzhou family
 登州劫牢	The Dengzhou Jailbreak
 登州北門	North Gate of Dengzhou
 登州城牆	Walls of Dengzhou
@@ -11157,6 +11183,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 盧夫人補著一件白衣，袖口全是劍痕：「一個月補三回。」	Lady Lu is mending a white coat, its cuffs all cut about: 'Three times a month.'
 盧夫人道：「五弟最不聽話，也最怕我。那年他病了，誰的藥都不喝，我說，你不喝，大嫂就坐在這裡不走。他閉著眼睛一口喝光了。」	Lady Lu says: 'Fifth is the worst behaved, and the one most afraid of me. When he was ill he'd take no one's medicine. I said, if you don't drink it I shall sit here till you do. He shut his eyes and had it down in one.'
 盧夫人道：「又是哪個打架了？過來，我看看。」	Lady Lu says: 'Which of you has been fighting now? Come here and let me look.'
+盧家	the Lu family
 盧家的都管，當年凍倒在盧家門前，是盧俊義救活他、抬舉他的。如今他穿著主人的衣裳。	Steward of the Lu house. He once lay frozen at its gate, and Lu Junyi brought him back to life and raised him up. Now he is wearing his master's clothes.
 盧家莊二門	Way to the Inner Courts
 盧家莊內院	The Lu Manor, Inner Courts
@@ -11610,6 +11637,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 種滿楊柳的長堤，柳絮飛起來像下雪。	A long causeway of willows. When the catkins fly it is like snow.
 稱讚誰？	Praise whom?
 穀子	grain
+穆家兄弟	the Mu brothers
 穆弘	Mu Hong
 穆弘大步走過，嘍囉們紛紛讓開。	Mu Hong strides past and the men scatter out of his way.
 穆弘瞥了你一眼：「借過。」	Mu Hong gives you a glance: 'Mind out.'
@@ -11706,6 +11734,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 童子道：「老君把猴子放進爐裡煉了七七四十九天，一開爐，他倒煉出一雙火眼金睛，一腳踢翻了爐子。」	He says: 'Laozi put the monkey in the furnace forty-nine days, and when it opened he had fiery golden eyes and kicked the furnace over.'
 童子道：「老君說，那是煙燻出來的老害病眼，見風就流淚。後來人家都說厲害，能辨妖魔。我看，他自己大概寧可不要。」	The boy says: 'Lord Lao says it's only smoke-sickness, and they water in the wind. Now everyone says how wonderful, he can tell a demon by them. I expect he'd rather not have them.'
 童子點點頭：「先生回來，我一定轉告。」	The boy nods: "When my master returns, I'll be sure to tell him."
+童家兄弟	the Tong brothers
 童猛	Tong Meng
 童猛撥開耳朵給你看：「我娘就靠這顆痣認人。有一回打錯了，她又補打了他一頓，說這樣才公道。」	Tong Meng bends his ear forward to show you: 'That's how our mother told us apart. Once she beat the wrong one, and then she beat him as well, to be fair.'
 童猛道：「我是弟弟。」	Tong Meng says: 'I'm the younger.'
@@ -11761,6 +11790,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 筆管槍	brush-handle spear
 等	wait
 等了很久，才有一點聲音從八九十丈深的地方浮上來，輕得像一片葉子：「……是哪一位兄弟？」	It is long before a sound floats up from nine hundred feet below, light as a leaf: '...Which of my brothers is it?'
+等人	 and others
 等他答應…	Waiting for an answer…
 等天黑	Wait for dark
 筋斗雲	Somersault Cloud
@@ -11965,6 +11995,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 結果輕輕擦中，$n似乎沒什麼感覺。	It brushes lightly; $n hardly seems to feel it.
 結果這一擊勢大力沉，$n整個人飛了出去！	The blow lands with crushing force, and $n is sent flying!
 結果重重擊中，$n悶哼一聲，嘴角滲出血來！	A heavy blow; $n grunts, blood trickling from the mouth!
+結義兄弟	sworn brother
 絕品丈八蛇矛	Peerless eighteen-foot snake spear
 絕品九齒釘鈀	Peerless nine-toothed rake
 絕品仿湛盧劍	Peerless Sword after Zhanlu
@@ -12537,6 +12568,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 聽見有人叫你，不要應	when your name is called, say nothing
 聽見石子響	When a Pebble Falls
 聽說{0}在{1}一帶，{2}。那地方你還沒去過，到了再打聽。	Word has it that {0} is somewhere around {1}, {2}. You have not been there yet; ask again when you arrive. 
+聽說{0}對{1}下過毒手	heard that {0} struck down {1}
+聽說{0}幫過{1}	heard that {0} helped {1}
 聽說這幾個人近來有心事：	They say these people have something on their minds:
 聽說長安城外的茶攤，兩條長凳都不搖了。有個四十來歲的人天天來喝茶，喝得很濃，喊她「大嬸」。她每回都答應。喊到第七天，他喊了她的名字。	They say neither bench wobbles now at the tea stall outside Chang'an. A man of forty or so comes every day. He drinks his tea very strong and calls her Auntie, and she always answers. On the seventh day he called her by her name.
 肉瘤|頭	Lump|Head
@@ -12596,6 +12629,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 臥虎勁	The Crouching Tiger's Strength
 臥虎溝	Wohu Gully
 臥虎溝口	Wohu Gully Mouth
+臥虎溝沙家	the Sha family of Crouching Tiger Gully
 臥虎溝沙龍	Sha Long of Crouching Tiger Valley
 臥虎溝添柴	Wood for the Gully
 臥虎溝的沙龍人稱『鐵面金剛』，是個豪爽的莊主，練得一身金剛掌，在溝裡收留了許多江湖好漢。他對襄陽王和馬強這班人素來看不順眼。	Sha Long of Crouching Tiger Valley, called the Iron-Faced Vajra, was a bluff master of his manor, hardened by the Vajra Palm, who sheltered many heroes of the rivers and lakes there. He had never had any use for the Prince of Xiangyang or the likes of Ma Qiang.
@@ -12982,6 +13016,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 蓮花洞的小妖，懷裡揣著一只紫金紅葫蘆，走幾步就摸一摸，生怕丟了。	An imp of Lotus Cave with a purple-gold gourd in his coat. Every few steps he pats it, for fear it has gone.
 蓼兒洼	Liao'er Hollow
 蓼兒洼守墓人	Keeper of the Tombs
+蔡家兄弟	the Cai brothers
 蔡慶	Cai Qing
 蔡慶在牢房窗口放了一個小花盆。	Cai Qing has put a little flowerpot in the window of the jail.
 蔡慶扶了扶鬢邊的花：「今天是茉莉。」	Cai Qing settles the flower at his temple: 'Jasmine today.'
@@ -13153,6 +13188,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 蜀地的城。	A city of Shu.
 蜀岡	Shu Ridge
 蜀岡上的古寺，松風滿院。後殿供著一位閉目微笑的老和尚的像，是當年六次渡海的鑒真大師。	An old temple on the ridge, its courts full of wind in the pines. In the back hall is the figure of an old monk with shut eyes and a smile: Master Jianzhen, who six times set out across the sea.
+蜀漢	Shu Han
 蜘蛛|妖精|盤絲洞	Spiders|Demons|Silken Webs
 蜘蛛精	Spider Spirit
 蜘蛛精嬌笑：「又來一個送上門的。」	The spider spirit laughs sweetly: 'Another one walking in on his own.'
@@ -13376,6 +13412,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 見{0}	Meet {0}
 規矩|過橋	rules|crossing the bridge
 規矩|銀子	Rules|Silver
+親人	family
 親兵低聲：「都督三次被諸葛亮氣得箭瘡迸裂，臨死嘆道：既生瑜，何生亮。」	He whispers: 'Three times Zhuge Liang angered the commander till his wound burst. Dying, he sighed: Heaven made Yu, why make Liang too?'
 親兵道：「都督病了。」	He says: 'The commander is ill.'
 親兵道：「都督的琴彈得好，誰彈錯一個音，他喝醉了也要回頭看一眼。諸葛先生來弔孝那天，在靈前哭得站不起來。我們本來想殺他的，後來誰都下不了手。」	The guardsman says: 'The Commander was a fine musician. Play one wrong note and he'd turn to look, even drunk. The day Master Zhuge came to mourn he wept till he could not stand. We had meant to kill him. In the end none of us could.'
@@ -14426,6 +14463,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 郡王沉聲道：「有事便說，不要囉嗦。」	The prince says gravely: 'If you have business, say it. No chatter.'
 郡王道：「這兩口刀，殺得番人膽寒。如今天下太平，只好掛在牆上了。」	The prince says: 'These two blades froze the enemy's blood. In time of peace they can only hang on a wall.'
 郡馬|郡主	Prince's son-in-law|Princess
+部下	follower
 郭排軍	Guard Guo
 郭排軍壓低聲音：「我跟郡王立了軍令狀，說她還活著，郡王不信，要我把人帶來對質。你替我走一趟，把她請上轎，賞錢分你一半！」	Guard Guo whispers: 'I swore to the prince on my head that she's alive. He doesn't believe it and wants her brought here. Go and get her into the sedan chair for me, and half the reward is yours!'
 郭排軍東張西望，逢人就咬耳朵：「昨日我打一間碾玉鋪子門前過，你猜我看見誰？」	Guard Guo looks about and whispers in every ear he meets: 'I passed a jade carver's shop yesterday. Guess whom I saw?'
@@ -15023,6 +15061,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 關羽道：「你帶人把各處水口堰住，等雨下來，到罾口川高處一聲令下，放水！」	Guan Yu says: 'Have the outlets dammed. When the rain comes, stand on the high ground at Net-Mouth Stream, and give the word to let the water go!'
 關門	shut the gate
 關閉	Close
+闡教	the Chan school
 闡教十二金仙之一，乾元山金光洞的太乙真人，一團和氣，手持拂塵。他的徒弟哪吒，就是用蓮花化身重生的。	Perfected Taiyi of the Golden Light Cave on Mount Qianyuan, one of the Twelve Golden Immortals of the Chan teaching, all good humour, a fly whisk in his hand. His disciple Nezha was reborn in a body made of lotus.
 闡教十二金仙之首的廣成子，就在蘆篷下守著，等候破陣。他是殷郊的師父，番天印就是他的法寶。誅仙陣前，他與截教的烏雲仙交手，說到底兩教本是一家，只是各為其主。	Guangchengzi, first of the twelve golden immortals of the Chan teaching, waited under the reed shelter for the breaking of the formation. He had been Yin Jiao's master, and the Heaven-Turning Seal was his treasure. Before the formation he fought the Jie immortal Wuyunxian, and said that in the end the two teachings were one family, each serving its own lord.
 闡教十二金仙之首，頭挽雙髻，手托一方番天印，站在蘆篷前望著誅仙陣，神色凝重。	Foremost of the Twelve Golden Immortals of the Chan teaching, his hair in two knots, the Heaven-Overturning Seal on his palm, standing before the reed shelter gazing gravely at the Immortal-Slaying Array.
@@ -15045,6 +15084,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 阮小五咧嘴一笑：「水寨的兄弟？上船來喝一碗。」	Ruan Xiaowu grins: "Brother from the water camp? Come aboard and have a bowl."
 阮小五蹲在船頭剝蓮蓬吃。	Ruan Xiaowu squats at the bow, shelling lotus pods to eat.
 阮小五道：「當年我們兄弟在石碣村打魚，官府的苛捐雜稅比魚還多。吳學究來說生辰綱，我們三兄弟二話不說就入夥了。」	Ruan Xiaowu says: "In the old days we brothers fished at Shijie village, and there were more taxes and levies than fish. When Scholar Wu came talking about the birthday convoy, we three joined up without a second word."
+阮氏兄弟	the Ruan brothers
 阿斗	A Dou
 阿斗|子龍|趙雲	A Dou|Zilong|Zhao Yun
 阿難、迦葉向師徒索要人事，師徒拿不出，兩人便傳了無字的空白經卷。半路上白雄尊者奪經撕破，才發現是白紙。回去重求，唐僧把紫金缽盂送了，才換得有字真經五千零四十八卷。觀音查點師徒經過的劫難，只有八十難，還差一難。金剛送他們到通天河邊，老黿馱到河心，問起託付的事，唐僧早忘了，老黿一怒，把師徒連經書都掀落河中。	Ananda and Kasyapa asked for a gift, and when the pilgrims had none to give, handed them scrolls with nothing written on them. On the way a guardian snatched and tore them, and they saw the blank pages. They went back, Tripitaka gave up his purple-gold begging bowl, and received five thousand and forty-eight scrolls of true scripture. Counting their ordeals, Guanyin found only eighty, one short. The guardians set them down by the River of Heaven, the old turtle carried them to midstream and asked about his errand; Tripitaka had forgotten it, and in his anger the turtle tipped them and the scriptures into the river.
@@ -15931,6 +15971,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 龐太師在宮城邊上的府第，門前車馬不斷，來的都是巴結的人。	Grand Preceptor Pang's mansion beside the palace city, carriages at its door without end, all come to curry favour.
 龐太師府上的大管家，滿臉堆笑，袖子裡揣著一疊銀票。	The chief steward of Grand Preceptor Pang's household, all smiles, a wad of banknotes tucked in his sleeve.
 龐太師的兒子，奉旨到陳州放糧，卻剋扣賑米、強搶民女，在軟紅堂裡日日笙歌。身邊的護衛都是重金請來的高手。	Son of Grand Preceptor Pang, sent by imperial order to distribute grain in Chenzhou, who instead skims the relief rice, seizes the people's daughters and holds feasts with music every day in his Hall of Soft Red. The guards around him are masters hired at great cost.
+龐家	the Pang family
 龐家用重金請來的護衛，太陽穴高高鼓起，一看就是內家高手。	A guard hired by the Pang family at great cost, his temples bulging high; plainly a master of the inner school.
 龐府管家	Pang steward
 龐府管家把一疊銀票塞過來：「大人，小侯爺年輕不懂事，太師爺說了，這點心意請大人收下，陳州的事……就當沒看見。往後太師爺在朝中，少不了提拔大人。」	The Pang steward pushes over a wad of banknotes: "Your Honour, the young marquis is young and foolish. The Grand Preceptor says, please accept this small token, and the Chenzhou business... just didn't see it. And in future the Grand Preceptor will remember you at court."
@@ -15961,6 +16002,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （$n看起來{0}）	($n looks {0})
 （AI 正在幫你想……）	(The AI is thinking...)
 （{0} 次）	 ({0} times)
+（{0} 秒）	 ({0} s)
 （{0}）	 ({0})
 （《{0}》第 {1} 回・{2}：你親手試過了，潛能 +{3}）	({0}, chapter {1}, {2}: you have tried it yourself, potential +{3})
 （《長生錄》{0}：{1}）	(Book of Long Life, {0}: {1})

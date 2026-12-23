@@ -146,7 +146,7 @@ export function wonder(g: Game, p: Player, s: Pick<NpcState, "id" | "x" | "y" | 
     else if (/^(?:ask|say):/.test(k)) g.emit({ idle: true, at: [s.x, s.y], text: aboutLine(def, said) ?? smallTalk(def, said) ?? shrug(g, s.id, def, p.id) });
     return true;
   }
-  if (k.startsWith("ask:") || personal) g.emit({ at: [s.x, s.y], text: tr("{0}想了想……", def.name) });
+  if (k.startsWith("ask:") || personal) g.emit({ pending: true, at: [s.x, s.y], text: tr("{0}想了想……", def.name) });
   spend(g, s.id, p.id);
   g.wonders.push({ npc: s.id, k: old[0]?.k ?? k, said: said.slice(0, 60), uid: p.id });
   return true;

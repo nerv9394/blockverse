@@ -48,3 +48,22 @@ test("軍師: every button does something, and every fixed line has its English"
   for (const a of ASKED) { assert.ok(h.ask(a.ask), a.ask); assert.ok(LOCALE_EN.dict[a.label], a.label); }
   for (const x of [...ASKED.flatMap((a) => h.acts(a.ask)), ...h.acts("")]) if (x.line) assert.ok(!["error", "unknown"].includes(parse(x.line, "p", h.p, { people: ["王教頭"] }).kind), x.line);
 });
+
+import { CANDIDATES_MAX, candidates, promptFor } from "../dist/shared/suggest.js";
+test("AI helper: the right command is on the short list, near the top, and only harmless ones may run unasked", () => {
+  const h = hero(); h.p.inventory = { mantou: 2, tiejian: 1 };
+  const at = (id) => { const s = h.g.npcs.get(id); h.p.x = s.x; h.p.y = s.y; };
+  for (const [who, q, want] of [["zhanzhao", "同昭哥過兩招", "fight 展昭"], ["zhanzhao", "個肚好餓呀", "eat 饅頭"], ["zhanzhao", "叫小二拎隻燒雞嚟", "buy 燒雞"], ["zhanzhao", "收我做徒弟啦展大俠", "apprentice 展昭"],
+    ["zhanzhao", "i wanna spar with zhan zhao", "fight 展昭"], ["zhangtiejiang", "有冇嘢可以幫鐵匠手", "quest 張鐵匠"], ["zhanzhao", "佢御貓個名點嚟", "ask 展昭 about 御貓"], ["zhanzhao", "我身上有啲乜", "i"], ["zhanzhao", "悶到發慌", "advise"]]) {
+    at(who); const l = candidates(h.g, h.p, q), i = l.findIndex((c) => c.line === want);
+    assert.ok(i >= 0 && i < 6, `${q}: ${want} at ${i}`); assert.ok(l.length <= CANDIDATES_MAX);
+    for (const c of l) {
+      const k = parse(c.line, "p", h.p, { people: h.g.npcsAt(h.p.x, h.p.y).map((n) => n.def.name) });
+      assert.ok(!["error", "unknown"].includes(k.kind), c.line);
+      if (c.safe) assert.ok(!["kill", "fight", "buy", "sell", "eat", "wield", "wear", "apprentice", "quest"].includes(k.action?.type), c.line);
+    }
+    assert.match(promptFor(h.g, h.p, q, l), new RegExp(`PLAYER TYPED: ${q}$`));
+  }
+  assert.equal(parse("i want to eat", "p", h.p).kind === "inventory", false); assert.equal(parse("i", "p", h.p).kind, "inventory");
+  assert.equal(parse("ai 講個笑話", "p", h.p).kind, "askai"); assert.equal(parse("問AI 法國首都", "p", h.p).kind, "askai");
+});

@@ -7,7 +7,7 @@ import { amountOf, gearOf, isWorn, slotOf, smithHere, temperOf } from "../shared
 import { ORE } from "../shared/data/gear.js";
 import { nextRung, rankIn, ranking, weekOf } from "../shared/rules/arena.js";
 import type { Gives, ItemDef } from "../shared/content.js";
-import { helpTopic, parse, parseNumber, teachWord, verbOf, type Guess } from "../shared/commands.js";
+import { SENTENCE, helpTopic, parse, parseNumber, teachWord, verbOf, type Guess } from "../shared/commands.js";
 import { HELP_TOPICS } from "../shared/data/help.js";
 import { C } from "../shared/content.js";
 import { Game, NOTE_KINDS, canStep, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
@@ -27,8 +27,9 @@ import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
 import { rumours } from "../shared/rules/rumour.js";
 import { taleChoices, untilNight } from "../shared/rules/tale.js";
 import { estimate, gapOf } from "../shared/rules/party.js";
-import { ASKED, advise, isQuestion, type Advice, type AdviceCtx } from "../shared/advice.js";
-import { aiAvailability, aiReady, aiStart, aiStop, aiTranslate } from "./ai.js";
+import { candidates, promptFor } from "../shared/suggest.js";
+import { ASKED, advise, factsFor, isQuestion, type Advice, type AdviceCtx } from "../shared/advice.js";
+import { aiAvailability, aiReady, aiStart, aiForget, aiPick, aiStop, aiTalk } from "./ai.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
 import { CURRENT_GEN, key } from "../shared/world.js";
 import { TRAVEL, destinations, quote, stationHere, stationName } from "../shared/rules/travel.js";
@@ -631,6 +632,7 @@ function offerSayDo(input: string): boolean {
   setChips([
     { label: tr("說出來：「{0}」", [...t].slice(0, 8).join("")), cls: "primary", onTap: () => run(`say ${t}`) },
     { label: tr("做出來：{0}", [...t].slice(0, 8).join("")), onTap: () => run(`emote ${t}`) },
+    ...(aiOn && aiReady() ? [{ label: tr("問 AI"), onTap: () => aiChat(t) }] : []),
     back,
   ]);
   return true;
@@ -1387,7 +1389,7 @@ let asking = false;
 /** Words that say something to somebody: a question in them is not for the 軍師. */
 const TALK_VERBS = new Set(["ask", "say", "tell", "reply", "chat", "rumor", "shout", "team", "clan", "emote", "post", "describe", "nick", "alias", "unalias", "help", "choose"]);
 function adviceView(a: Advice, asked = ""): void {
-  menuTitle = tr("軍師");
+  menuTitle = tr("軍師"); sheetResult = "";
   popNote = a.text;
   setChips([
     ...a.acts.map((x, i): Chip => ({ label: x.label, cls: i ? "" : "primary", onTap: () => {
@@ -1396,6 +1398,7 @@ function adviceView(a: Advice, asked = ""): void {
       else if (x.line) run(x.line);
     } })),
     ...sec(tr("問別的"), [...ASKED.filter((x) => !a.acts.some((y) => y.ask === x.ask)).map((x): Chip => ({ label: tr(x.label), onTap: () => askAdvice(x.ask) })), { label: tr("⌨ 自己問"), cls: "kb", onTap: () => { asking = true; showMain(); setTyping(true); out(tr("想問什麼？用平常的話打就行，例如「哪裡買劍」「我打得過山賊嗎」。"), "sys"); } }]),
+    ...(asked && aiOn && aiReady() ? [{ label: tr("再問 AI"), onTap: () => aiChat(asked) }] : []),
     // a riddle's answer may sound like a question
     ...(asked && !/^[\x00-\x7f]+$/.test(asked) && [...asked].length <= 40 ? sec(tr("還是你想"), [{ label: tr("說出來：「{0}」", [...asked].slice(0, 8).join("")), onTap: () => run(`say ${asked}`) }]) : []),
     back,
@@ -1422,50 +1425,6 @@ const AI_KEY = "blockverse.ai";
 let aiOn = false;
 try { aiOn = localStorage.getItem(AI_KEY) === "1"; } catch { /* ignore */ }
 
-/** What is around, in a few words, for the AI. */
-function aiContext(): string {
-  const p = me();
-  const v = describeRoom(game.world, p.x, p.y, game.scenes.get(key(p.x, p.y)));
-  const people = game.npcsAt(p.x, p.y).map((n) => `${n.def.title ? n.def.title : ""}${n.def.name}`).join("、");
-  const items = Object.keys(p.inventory).map((id) => C.items.get(id)?.name ?? id).join("、");
-  return tr("地點：{0}\n這裡的人：{1}\n身上物品：{2}", v.title, people || tr("沒有"), items || tr("沒有"));
-}
-
-/** Every command that makes sense here and now, as full lines: the AI only picks one of these. */
-function aiChoices(input: string): string[] {
-  const p = me();
-  const m = p.martial!;
-  const out = new Set<string>();
-  for (const d of describeRoom(game.world, p.x, p.y, undefined).exits) out.add(d);
-  for (const n of game.npcsAt(p.x, p.y)) {
-    const who = n.def.name;
-    out.add(`look ${who}`);
-    if (!n.def.beast) {
-      out.add(`ask ${who}`);
-      for (const t of npcTopics(n.def)) out.add(`ask ${who} about ${t}`);
-      for (const so of C.socials.list()) out.add(`${so.id} ${who}`);
-      out.add(`fight ${who}`);
-      if (n.def.master && !m.master) out.add(`apprentice ${who}`);
-      if (C.quests.find((q) => q.giver === n.def.id)) out.add(`quest ${who}`);
-    }
-    out.add(`kill ${who}`);
-    for (const id of n.def.sells ?? []) { const it = C.items.get(id); if (it) out.add(`buy ${it.name}`); }
-    if (n.def.sells?.length || n.def.buys || n.def.bank) out.add("list");
-  }
-  for (const [id, n] of Object.entries(p.inventory)) {
-    const it = C.items.get(id);
-    if (!it || !n) continue;
-    if (it.food) out.add(`eat ${it.name}`);
-    if (it.weapon) out.add(`wield ${it.name}`);
-    if (it.armor) out.add(`wear ${it.name}`);
-  }
-  for (const so of C.socials.list()) out.add(so.id);
-  for (const c of ["look", "i", "score", "hp", "skills", "time", "quest", "report", "help", "exert", "halt"]) out.add(c);
-  if (m.fight) for (const d of describeRoom(game.world, p.x, p.y, undefined).exits) out.add(d);
-  out.add(`say ${input}`);
-  return [...out];
-}
-
 async function refreshAiRow(): Promise<void> {
   const state = await aiAvailability();
   const row = $("aiRow");
@@ -1474,7 +1433,7 @@ async function refreshAiRow(): Promise<void> {
   const btn = $("aiBtn");
   btn.setAttribute("aria-pressed", String(aiOn));
   btn.textContent = aiOn ? tr("開") : tr("關");
-  $("aiStatus").textContent = aiOn && aiReady() ? tr("已開啟：我看不懂你打的內容時，會用這台裝置裡的 Chrome AI 自動轉成指令。")
+  $("aiStatus").textContent = aiOn && aiReady() ? tr("已開啟：指令照常執行，不經過 AI。只有完全看不懂的句子，才請這台電腦的 Chrome AI 猜你的意思，會動手或花錢的事先問過你。也可以問它任何事：打「ai 你的問題」。")
     : state === "available" ? tr("這台裝置的 Chrome 有內建 AI，可以幫你把自由的說法轉成指令（不用上網、免費）。")
       : tr("這台裝置的 Chrome 有內建 AI，第一次開啟要下載模型（數 GB，請用 Wi-Fi）。");
 }
@@ -1492,17 +1451,55 @@ async function toggleAi(): Promise<void> {
   void refreshAiRow();
 }
 
-/** The parser did not understand: ask the AI (if on), else show guesses. */
-function notUnderstood(input: string, message: string, word: string, options: Guess[]): void {
-  if (!(aiOn && aiReady())) { out(message, "err"); guessChips(word, options); return; }
-  out(tr("（AI 正在幫你想……）"), "sys");
-  void aiTranslate(input, aiContext(), aiChoices(input)).then((cmd) => {
-    const c = cmd ? parse(cmd, ME, pos(), { people: peopleHere() }) : null;
-    if (cmd && c && c.kind !== "unknown" && c.kind !== "error") {
-      out(tr("AI 理解為：{0}", cmd), "sys");
-      run(cmd, true);
-    } else { out(message, "err"); guessChips(word, options); }
+/** The next line typed goes on with the talk with the AI, unless it is a command. */
+let talking = false;
+/** Anything at all (owner 2026-12-23: 「chrome ai 可以問任何嘢，但 game 優先處理」): what the game and the 軍師 cannot answer. The answer is only words. */
+function aiChat(q: string): void {
+  const question = q.trim();
+  if (!(aiOn && aiReady())) {
+    adviceView({ text: tr("AI 還沒開。它要用電腦上的 Chrome，在 ☰ 選單的「AI 幫手」打開。遊戲裡的事，問軍師就行。"), acts: [] });
+    stayChips = false; return;
+  }
+  const more: Chip = { label: tr("⌨ 再問"), cls: "kb primary", onTap: () => { talking = true; showMain(); setTyping(true); } };
+  if (!question) { more.onTap(); out(tr("想問 AI 什麼？什麼都可以問。"), "sys"); return; }
+  const turn = ++aiTurn, say = tr("AI：");
+  let open = true;
+  menuTitle = "AI"; sheetResult = "";
+  popNote = tr("（AI 正在幫你想……）");
+  setChips([more, ...(/^[\x00-\x7f]+$/.test(question) ? [] : [{ label: tr("說出來：「{0}」", [...question].slice(0, 8).join("")), onTap: () => run(`say ${question}`) }]),
+    { label: tr("換個話題"), onTap: () => { aiForget(); more.onTap(); } }, back]);
+  const mine = $("popChips").firstElementChild;
+  // the sheet is still this one: nothing else has been opened over it
+  const on = () => (open &&= turn === aiTurn && !$("popup").hidden && $("popChips").firstElementChild === mine);
+  void aiTalk(question, factsFor(game, me(), question, adviceCtx()), (all) => { if (on()) { $("popNote").textContent = all; $("popNote").hidden = false; placePopup(); } }).then((a) => {
+    const text = a ?? tr("AI 這次沒有回答，再問一次看看。");
+    if (on()) { $("popNote").textContent = text; placePopup(); }
+    out(a ? say + a : text, a ? "box" : "sys");
   });
+}
+
+/** The parser did not understand: ask the AI (if on), else show guesses (`plain`). A line that starts with a command word never comes here
+ *  (owner 2026-12-23: 「打 cmd 都亂 convert」): what was wrong with it is told instead. */
+let aiTurn = 0;
+function askAi(input: string, plain: () => void): void {
+  const turn = ++aiTurn, at = lastInput, list = candidates(game, me(), input);
+  out(tr("（AI 正在幫你想……）"), "sys");
+  void aiPick(promptFor(game, me(), input, list), list.length).then((a) => {
+    // something else was typed or tapped meanwhile: too late to speak
+    if (turn !== aiTurn || lastInput !== at || !me()?.character) return;
+    const picks = a ? [a.best, a.second].filter((n) => n > 0).map((n) => list[n - 1]) : [];
+    if (!picks.length) { plain(); return; }
+    if (a!.sure && a!.best && picks[0].safe) { out(tr("AI 理解為：{0}", picks[0].label), "sys"); run(picks[0].line, true); return; }
+    menuTitle = tr("你是想……"); sheetResult = "";
+    popNote = tr("AI 猜你想做的是這個。對的話按一下，不對就不用理會。");
+    setChips([...picks.map((c, i): Chip => ({ label: c.label, cls: i ? "line" : "primary line", onTap: () => run(c.line, true) })),
+      ...(/^[\x00-\x7f]+$/.test(input) ? [] : [{ label: tr("說出來：「{0}」", [...input.trim()].slice(0, 8).join("")), cls: "line", onTap: () => run(`say ${input.trim()}`) }]), back]);
+  });
+}
+const aiFor = (input: string): boolean => aiOn && aiReady() && !/^\s*[/／]/.test(input) && !leadVerb(input) && !/^\s*[a-z]+\s*$/i.test(input);
+function notUnderstood(input: string, message: string, word: string, options: Guess[]): void {
+  const plain = () => { out(message, "err"); guessChips(word, options); };
+  if (aiFor(input)) askAi(input, plain); else plain();
 }
 
 // ---------- doing things again ----------
@@ -1530,6 +1527,7 @@ function stopRepeat(): void { repeat = null; digWalk = null; clearTimeout(againT
 /** Commands that take a count of their own (學…十次, 買兩個, 打坐 30): never split into repeats. */
 const COUNTED = new Set(["learn", "practice", "buy", "sell", "dazuo", "tuna", "study", "deposit", "withdraw", "get", "drop", "give", "put"]);
 function leadVerb(line: string): string | null {
+  if (SENTENCE.test(line.trim())) return null;
   const t = line.trim();
   const en = t.split(/\s+/)[0];
   for (let n = Math.min(5, t.length); n >= 1; n--) { const v = verbOf(t.slice(0, n)); if (v) return v; }
@@ -1691,9 +1689,11 @@ function run(input: string, fromAi = false, again = false): void {
   if (verbWord === "alias") { alias(restWords.join(" ")); return; }
   if (verbWord === "unalias") { unalias(restWords.join(" ")); return; }
   if (!fromAi && !again && !chatView && me().character) {
-    const was = asking;
-    asking = false;
-    if (was && !/^['":/／]/.test(line.trim())) { if (!askAdvice(line.trim())) adviceView({ text: tr("這個我答不上來。換個說法，或者看看下面的。"), acts: [] }); stayChips = false; return; }
+    const was = asking, on = talking;
+    asking = talking = false;
+    // going on with the AI: a real command still comes first
+    if (on && !/^['":/／]/.test(line.trim()) && (isQuestion(line) || ["error", "unknown"].includes(parse(line, ME, pos(), { people: peopleHere() }).kind))) { aiChat(line); return; }
+    if (was && !/^['":/／]/.test(line.trim())) { if (!askAdvice(line.trim())) if (aiOn && aiReady()) aiChat(line); else adviceView({ text: tr("這個我答不上來。換個說法，或者看看下面的。"), acts: [] }); stayChips = false; return; }
     if (questionTyped(line)) { stayChips = false; return; }
   }
   const c = parse(line, ME, pos(), { people: peopleHere() });
@@ -1704,13 +1704,17 @@ function run(input: string, fromAi = false, again = false): void {
     if (!talk) showView(false);
   }
   // a question the 軍師 has no answer to: say so, and offer what can be asked
-  if (!fromAi && (c.kind === "unknown" || c.kind === "error") && isQuestion(input) && !leadVerb(input)) { adviceView({ text: tr("這個我答不上來。換個說法，或者看看下面的。"), acts: [] }, input.trim()); stayChips = false; return; }
+  if (!fromAi && (c.kind === "unknown" || c.kind === "error") && isQuestion(input) && !leadVerb(input)) {
+    const none = () => adviceView({ text: tr("這個我答不上來。換個說法，或者看看下面的。"), acts: [] }, input.trim());
+    if (aiFor(input)) askAi(input, () => aiChat(input)); else none();
+    stayChips = false; return;
+  }
   if (c.kind === "unknown") {
     if (fromAi) { out(c.message, "err"); guessChips(c.word, c.options); return; }
     notUnderstood(input, c.message, c.word, c.options);
     return;
   }
-  if (c.kind === "error" && !fromAi && aiOn && aiReady()) { notUnderstood(input, c.message, "", []); return; }
+  if (c.kind === "error" && !fromAi && aiFor(input)) { askAi(input, () => { out(c.message, "err"); offerSayDo(input); }); return; }
   switch (c.kind) {
     case "action":
       if (!again && !fromAi) {
@@ -1767,6 +1771,7 @@ function run(input: string, fromAi = false, again = false): void {
       out(tr("表情動作（可以加人名，例如 笑展昭、dunno 小二）：\n{0}", C.socials.list().map((so) => `  ${so.words.find((w) => !/^[\x00-\x7f]+$/.test(w)) ?? so.id}（${so.words.filter((w) => /^[\x00-\x7f]+$/.test(w)).join("/") || so.id}）`).join("\n")), "box");
       break;
     case "help": helpView(c.topic); break;
+    case "askai": aiChat(c.text); return;
     case "advise": if (!askAdvice(c.text)) adviceView({ text: tr("這個我答不上來。換個說法，或者看看下面的。"), acts: [] }); break;
     case "guide": guideView(); break;
     case "map": toggleMap(); break;

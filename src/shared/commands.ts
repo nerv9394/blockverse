@@ -31,6 +31,8 @@ export type Parsed =
   | { kind: "guide" }
   /** 軍師: a question in one's own words, or none (what to do now). */
   | { kind: "advise"; text: string }
+  /** Anything at all, put to the browser's own AI. */
+  | { kind: "askai"; text: string }
   | { kind: "socials" }
   | { kind: "recipes" }
   | { kind: "help"; topic?: string }
@@ -243,6 +245,9 @@ export function teachWord(word: string, verb: string): boolean {
   return true;
 }
 
+/** An English sentence that begins with "I": its first word is no command. */
+export const SENTENCE = /^i(?:'m|'d|'ll|\s+[a-z])/i;
+
 /** Commands worth offering for someone or something named in a line. */
 const FOR_PERSON: [string, string][] = [["ask", "問"], ["fight", "打"], ["kill", "殺"], ["apprentice", "拜"], ["look", "看"]];
 const FOR_ITEM: [string, string][] = [["buy", "買"], ["sell", "賣"], ["eat", "吃"], ["wield", "拿"], ["wear", "穿"]];
@@ -290,6 +295,8 @@ export function parse(input: string, player: string, at: { x: number; y: number 
   const dirOnly = parseDir(line.replace(/(行|走|去)$/, ""));
   if (dirOnly) return { kind: "action", action: { type: "move", player, dir: dirOnly } };
 
+  // "i want to…" is a sentence, not the bag (i)
+  if (SENTENCE.test(line)) return unknown(line, ctx);
   const sv = personFirst(line, ctx) ?? splitVerb(line);
   if (!sv) return unknown(line, ctx);
   const { verb } = sv;
@@ -314,6 +321,8 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "hp" };
     case "time":
       return { kind: "time" };
+    case "askai":
+      return { kind: "askai", text: rest };
     case "advise":
       return { kind: "advise", text: rest };
     case "guide":

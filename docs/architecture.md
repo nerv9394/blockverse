@@ -176,7 +176,7 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
   Something said, done or given to a person that has no written answer is noted (`Game.wonders`, rules/minds.ts); an AI is asked once and its line comes back as an
   `utter` action that every copy applies and keeps in `Game.learned`. The same or a like question then gets it at once; up to three ways of saying it are
   gathered, and after 30 days a line may be thought over. Public world: the room server asks Workers AI (server/minds.js, binding `AI` in wrangler.toml,
-  `DAY_MAX` 400 a day inside the free 10,000 neurons, `PLAYER_MAX` 40 each; used up or failing, people say what they always said). A world of one's own:
+  `DAY_MAX` 500 a day inside the free 10,000 neurons, `PLAYER_MAX` 80 each; used up or failing, people say what they always said). A world of one's own:
   the player's Chrome AI, when on. In the public world, when the server's AI has nothing, the asker's own Chrome AI
   answers on his screen alone (`answerMe`); the world never learns it, since it could be made to say anything.
   mindtalk.ts tells the model who he is, from what the game says openly (books, what he knows, what others say of him, his place, a temper for the nameless) and
@@ -188,7 +188,7 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
   Talk (owner 2026-12-23: 「我想要 AI NPC 互動效果，其他無必要」): ⌨ 聊別的 starts a talk (`talkTo`), all that is typed goes to him until one walks off, taps 不聊了
   or gives a plain command. The last three exchanges (`Game.talks`, 5 minutes, never saved) go with the question; one that leans on them (`say:`) is answered for
   that talk alone. The model may let someone standing by put a word in (`by`, only who is there) and says how the words were taken (`mood`): -30 to 15 of
-  liking at most. Hear the real model: /learned/try?n=0 to 11 (fixed questions, each asked once a TRY_VERSION; raise it after changing the prompt).
+  liking at most. Hear the real model: /learned/try?n=0 to 15 (fixed questions, each asked once a TRY_VERSION; raise it after changing the prompt).
   Review: https://blockverse.fangcunjianghu.workers.dev/learned lists every line as `npc|key`; put bad ones in data/unsaid.ts. A good one may be written into the
   story by hand, only if the owner says so.
 - One rule for people and players (owner 2026-12-23: 「npc 要同玩家一樣，玩家離線可以成為 npc」; 「每個 npc 會否有一個獨有的 ai memories，小型就可」), rules/kin.ts.

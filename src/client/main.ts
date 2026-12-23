@@ -28,7 +28,7 @@ import { rumours } from "../shared/rules/rumour.js";
 import { taleChoices, untilNight } from "../shared/rules/tale.js";
 import { estimate, gapOf } from "../shared/rules/party.js";
 import { bystanders, checked, promptFor as personFor, SYSTEM_SMALL } from "../shared/mindtalk.js";
-import type { Wonder } from "../shared/rules/minds.js";
+import { bodyOf, type Wonder } from "../shared/rules/minds.js";
 import { candidates, promptFor } from "../shared/suggest.js";
 import { standIn, deedText, examList, feeling, memoriesOf, teachList } from "../shared/rules/kin.js";
 import { ASKED, advise, isQuestion, type Advice, type AdviceCtx } from "../shared/advice.js";
@@ -3906,7 +3906,7 @@ let thinking = false;
  *  asker's own Chrome AI answers, on his screen alone. The world does not learn it: words made on a player's computer could be anything. */
 const mineToAnswer = new Map<string, Wonder>();
 async function answerMe(w: Wonder, otherwise: GameEvent[] | undefined): Promise<void> {
-  const g = game, l = thinking ? null : await (async () => { thinking = true; try { return checked(await aiSpeak(personFor(g, w, SYSTEM_SMALL))); } finally { thinking = false; } })();
+  const g = game, l = thinking ? null : await (async () => { thinking = true; try { return checked(await aiSpeak(personFor(g, w, SYSTEM_SMALL)), bystanders(g, w.npc), bodyOf(g, w.npc)?.def.name); } finally { thinking = false; } })();
   if (game !== g) return;
   if (!l) { showEvents(otherwise); return; }
   const line = locale() === "en" && l.en ? l.en : l.zh;
@@ -3917,7 +3917,7 @@ async function thinkFor(w: Wonder): Promise<void> {
   let l: ReturnType<typeof checked> = null;
   if (!thinking) {
     thinking = true;
-    try { l = checked(await aiSpeak(personFor(g, w, SYSTEM_SMALL)), bystanders(g, w.npc)); } finally { thinking = false; }
+    try { l = checked(await aiSpeak(personFor(g, w, SYSTEM_SMALL)), bystanders(g, w.npc), bodyOf(g, w.npc)?.def.name); } finally { thinking = false; }
   }
   // the world may have been left meanwhile
   if (game === g && mode === "local") session?.act({ type: "utter", player: ME, npc: w.npc, k: w.k, who: w.uid, zh: l?.zh ?? "", ...(l?.en ? { en: l.en } : {}), ...(l?.by ? { by: l.by } : {}), ...(l?.mood ? { mood: l.mood } : {}) });

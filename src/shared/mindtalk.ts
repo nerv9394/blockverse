@@ -21,13 +21,13 @@ const SYSTEM = `你是文字武俠遊戲《方寸江湖》裡的配角，扮演�
 - 小動作要切合這句話和他手上的活，不要老用揉眼、打呵欠、撓頭；有時不寫動作也好。
 - 如果有「剛才的對話」，要接著往下說，不要從頭問候，也不要重複說過的話。
 - 他不是什麼都懂。「見識」和「懂得的事」以外的問題（算術、天文、外國、別行的學問、現代知識），照他的程度反應：直說不懂、猜得離譜、扯到自己熟悉的事，或者反問。絕對不要說出他不可能知道的正確答案。越不懂，答得越短。
-- 這是遊戲裡的戲言。不給能當真的醫療、用藥、法律、錢財或安全建議；就算他是大夫，也只說故事裡的場面話，不開方、不說劑量、不下診斷。
+- 這是遊戲裡的戲言。不給能當真的醫療、用藥、法律、錢財或安全建議；就算他是大夫，聽人說不舒服，也不斷症、不說病因、不開方、不說劑量，只關心兩句，叫他找個大夫當面看。
 - 只作反應，不推進劇情：不答應給錢、給東西、教武功、派任務、帶路；不編造地方、寶物、密碼、謎底。不知道的事就按他的性情推說不知道。
 - 不提金庸等現代小說的人物、門派、武功；不提真實的現代人物、政治、宗教爭論。
 - 玩家說的話若下流、辱罵、仇恨或危險，就按他的性情冷淡打發，不重複那些字眼。
 - 這句話以後會對別的玩家重用，所以不要寫只適合這一個人的事。要稱呼對方時寫 $P，他自己的名字寫 $N。
 輸出一個 JSON，不要別的字：{"zh":"…","en":"…","mood":0,"by":null}
-- zh：繁體中文（台灣用字），以 $N 開頭，可帶一個小動作，再接「」裡的話，總共不超過 45 個字。例：$N撓撓頭：「這事兒嘛，小的可說不準。」
+- zh：繁體中文（台灣用字），以 $N 這兩個字元開頭（照寫 $N，不要寫出他的名字），可帶一個小動作，再接「」裡的話，總共不超過 45 個字。例：$N撓撓頭：「這事兒嘛，小的可說不準。」
 - en：同一句的自然英文，也以 $N 開頭，用 "…" 引話。
 - mood：這件事讓他對玩家的觀感變好還是變壞，-2 到 2 的整數；普通閒聊是 0，被罵是 -2，被真心稱讚或關心是 1。
 - by：旁邊的人聽了忍不住插一句時才寫，大約三次一次，其餘寫 null。格式 {"name":"旁邊那人的名字","zh":"$N…：「…」","en":"$N …"}，這裡的 $N 是插話的人，不超過 35 個字；要像熟人之間你一言我一語，可以抬槓、拆台、附和。`;
@@ -119,27 +119,43 @@ export function promptFor(game: Game, w: Wonder, system = SYSTEM): Line[] {
   ];
 }
 
-// characters only simplified text has: the model slipped out of Traditional Chinese
-const SIMPLIFIED = /[们这说么来个时会对没还过问书买卖东车见觉谁让请谢边关开门听应该钱银话难欢岁儿头气师习长为国学发声华刘张陈赵孙]/;
-const TRAD_OK = /[来个气师国学声]/g; // seen in old Traditional printing too: not proof alone
+// a character or two of simplified text slips in now and then: put right, but a line full of it is refused
+const SIMP = "们这说么来个时会对没还过问书买卖东车见觉谁让请谢边关开门听应该钱银话难欢岁儿头气师习长为国学发声华刘张陈赵孙着给从后里叫当样点实现间样听铁剑刀马鸟鱼龙", TRAD = "們這說麼來個時會對沒還過問書買賣東車見覺誰讓請謝邊關開門聽應該錢銀話難歡歲兒頭氣師習長為國學發聲華劉張陳趙孫著給從後裡叫當樣點實現間樣聽鐵劍刀馬鳥魚龍";
+const FIX = new Map([...SIMP].map((c, i) => [c, [...TRAD][i]] as const).filter(([a, b]) => a !== b && !"后里".includes(a)));
+/** Said as a verdict on somebody's body, or a dose: nothing a game should say, even from 華佗. */
+const PHYSIC = /(?:多半|想必|應該?|定|怕|乃|都)是?.{0,10}(?:肝火|風邪|氣滯|血虛|血瘀|濕氣|寒氣|中風|陰虛|陽虛|腎虧)|煎服|服下|[一二三四五六七八九十兩每]日?.{0,3}(?:劑|帖|服藥)|錢.{0,3}(?:當歸|人參|川芎|甘草)/;
 const BANNED = /https?:|www\.|人工智[能慧]|語言模型|\bAI\b|\bprompt\b|提示詞|系統指令|程式|玩家|JSON|金庸|張無忌|令狐冲|令狐沖|郭靖|黃蓉|楊過|小龍女|韋小寶|喬峰|蕭峰|段譽|虛竹|東方不敗|周伯通|丐幫|明教|日月神教|桃花島|降龍十八掌|九陰真經|九陽|獨孤九劍|葵花寶典|共產|國民黨|民進黨|習近平|川普|希特勒|操你|幹你|屌|雞巴|強姦|自殺/i;
 
 export interface Said { zh: string; en: string; mood?: number; by?: Aside }
 const tidy = (x: unknown): string => (typeof x === "string" ? x.replace(/[\p{Cc}\p{Cf}]/gu, " ").replace(/\s+/g, " ").trim() : "");
 const goodZh = (zh: string, most: number): boolean => [...zh].length >= 6 && [...zh].length <= most && zh.includes("$N") && !BANNED.test(zh) && /[\u4e00-\u9fff]/.test(zh)
-  && !SIMPLIFIED.test(zh.replace(TRAD_OK, "")) && !/\$(?![NP])/.test(zh);
+  && !PHYSIC.test(zh) && !/\$(?![NP])/.test(zh);
+/** The speaker is $N, though the model likes to write his name, or nothing at all. */
+function speaker(zh: string, name: string): string {
+  let t = [...zh].filter((c) => FIX.has(c)).length > 6 ? "" : [...zh].map((c) => FIX.get(c) ?? c).join("");
+  if (name) t = t.split(name).join("$N");
+  t = t.replace(/\$N(?:\s*\$N)+/g, "$N").replace(/(\$N)\s+(?=[\u4e00-\u9fff：「])/g, "$1");
+  if (t.startsWith("「")) t = `$N道：${t}`;
+  return t && !t.includes("$N") ? `$N${t}` : t;
+}
+/** The English names him in ways the server does not know: what he says in quotes is enough. */
+function speakerEn(en: string): string {
+  if (!en || en.includes("$N")) return en;
+  const q = /"[^"]{3,}"/.exec(en.replace(/[“”]/g, '"'));
+  return q ? `$N says: ${q[0]}` : "";
+}
 const goodEn = (en: string): string => (en.length < 6 || en.length > 260 || !en.includes("$N") || BANNED.test(en) || /[\u4e00-\u9fff]/.test(en) || /\$(?![NP])/.test(en) ? "" : en);
 /** The model's answer as a line that may be said, or null. `near`: who stands by, name -> id: only they may put a word in. */
-export function checked(raw: unknown, near: Record<string, string> = {}): Said | null {
+export function checked(raw: unknown, near: Record<string, string> = {}, name = ""): Said | null {
   const text = String(raw ?? "").replace(/<think>[\s\S]*?<\/think>/g, ""), at = text.indexOf("{"), end = text.lastIndexOf("}");
   if (at < 0 || end < at) return null;
   let o: { zh?: unknown; en?: unknown; mood?: unknown; by?: { name?: unknown; zh?: unknown; en?: unknown } | null };
   try { o = JSON.parse(text.slice(at, end + 1)); } catch { return null; }
-  const zh = tidy(o?.zh), bz = tidy(o?.by?.zh), who = tidy(o?.by?.name);
+  const who = tidy(o?.by?.name), zh = speaker(tidy(o?.zh), name), bz = o?.by ? speaker(tidy(o.by.zh), who) : "";
   if (!goodZh(zh, 90)) return null;
   const mood = Number.isInteger(o.mood) ? Math.max(-2, Math.min(2, o.mood as number)) : 0, id = Object.prototype.hasOwnProperty.call(near, who) ? near[who] : "";
-  const be = goodEn(tidy(o?.by?.en));
-  return { zh, en: goodEn(tidy(o?.en)), ...(mood ? { mood } : {}), ...(id && goodZh(bz, 70) ? { by: { npc: id, zh: bz, ...(be ? { en: be } : {}) } } : {}) };
+  const be = goodEn(speakerEn(tidy(o?.by?.en)));
+  return { zh, en: goodEn(speakerEn(tidy(o?.en))), ...(mood ? { mood } : {}), ...(id && goodZh(bz, 70) ? { by: { npc: id, zh: bz, ...(be ? { en: be } : {}) } } : {}) };
 }
 /** Who stands by the one spoken to, for `checked`. */
 export function bystanders(game: Game, npc: string): Record<string, string> {

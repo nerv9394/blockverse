@@ -55,7 +55,7 @@ test("every copy of the world says the same, saves keep it, and an English playe
 });
 test("what the AI says is checked, and what it is told holds no secrets", () => {
   const ok = checked('```json\n{"zh":"$N笑道：「客官說笑了。」","en":"$N laughs: \\"You jest, sir.\\""}\n```'); assert.equal(ok.zh, "$N笑道：「客官說笑了。」"); assert.ok(ok.en);
-  for (const bad of ["", "hello", '{"zh":"好"}', '{"zh":"$N说：「客官们这边请。」"}', '{"zh":"$N道：「我是人工智能，不能回答。」"}', '{"zh":"$N道：「看 https://x.y 吧。」"}', '{"zh":"$N道：「我認識郭靖。」"}', `{"zh":"$N道：「${"長".repeat(100)}」"}`, '{"zh":"客官說笑了，這邊請坐。"}']) assert.equal(checked(bad), null, bad);
+  for (const bad of ["", "hello", '{"zh":"好"}', '{"zh":"$N说：「客官们这边请，还没开门呢，谁让你来的？」"}', '{"zh":"$N道：「我是人工智能，不能回答。」"}', '{"zh":"$N道：「看 https://x.y 吧。」"}', '{"zh":"$N道：「我認識郭靖。」"}', `{"zh":"$N道：「${"長".repeat(100)}」"}`, '{"zh":"$N道：「頭痛多半是肝火上湧，莫要亂吃藥。」"}', '{"zh":"$N道：「每日三帖，煎服即可。」"}']) assert.equal(checked(bad), null, bad);
   const { g } = world();
   for (const n of C.npcs.list()) {
     if (n.beast || !g.npcs.has(n.id)) continue;
@@ -131,4 +131,11 @@ test("one time in ten or so, drawn once and held: asking again or otherwise neve
     assert.ok(later() >= 1); while (!inMood(g, "xiaoer", "p")) g.time += 50;
     ask("你最想去哪裡走走"); assert.equal(g.wonders.length, 1); ask("那你怎麼不去"); assert.equal(g.wonders.length, 1, "in the mood he goes on talking");
   } finally { MOOD.chance = 1; }
+});
+
+test("small slips are put right: his own name for $N, no name at all, a stray simplified character", () => {
+  assert.equal(checked('{"zh":"展昭搖搖頭：「法國？展某沒聽過。」","en":"Zhan Zhao shakes his head: \\"France? Never heard of it.\\""}', {}, "展昭").zh, "$N搖搖頭：「法國？展某沒聽過。」");
+  assert.equal(checked('{"zh":"$N胡屠戶皺眉道：「算不清。」","en":"x"}', {}, "胡屠戶").zh, "$N皺眉道：「算不清。」");
+  assert.equal(checked('{"zh":"「好刀要好鐵，还要常練。」","en":"He says, \\"Good iron first.\\""}', {}, "張鐵匠").zh, "$N道：「好刀要好鐵，還要常練。」");
+  assert.equal(checked('{"zh":"「好刀要好鐵，還要常練。」","en":"Zhang says, \\"Good iron first.\\""}', {}, "張鐵匠").en, '$N says: "Good iron first."');
 });

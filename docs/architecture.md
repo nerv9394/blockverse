@@ -155,6 +155,11 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
   quest names are Title Case in en.tsv; the status bars use short labels (`精（量表）` → E, V, S, F / Q). merge.mjs keeps
   what en.tsv says over the old chunks, so hand fixes in the .tsv stay.
 
+## Numbers (owner 2026-12-23: yes to counting)
+- https://blockverse.fangcunjianghu.workers.dev/stats: how many browsers came to the public world (site, itch, elsewhere), how far they got, how many came back on a later day, half play longer than how
+  many minutes, and the last 14 days (UTC+8). server/counts.js, public world only: one row a browser under a scrambled mark (no name, no address, nothing said), 5,000 at most; the page gives sums only.
+  The welcome of the public world says so. Look at it with the daily look at the 意見箱.
+
 ## Backup (2026-12-23)
 - A save lives in one browser, and an iPhone may clear it (after a week away; sooner for a game inside itch.io's page). ☰ → 設定 → 備份 (`#saveSheet`, client/backup.ts): one line `FCJH1:` + base64 of the
   gzipped save, the places seen and the public world's uid and key, as a file, a phone's share sheet or the clipboard; read back from the same page, asked twice before it covers a world that is there.

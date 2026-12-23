@@ -35,7 +35,7 @@ function frame(text) {
   return Buffer.concat([h, b]);
 }
 const server = http.createServer(async (req, res) => {
-  const r = req.url === "/feedback" ? await room("public").fetch({ url: `http://x${req.url}` }) : { status: 200, body: "room server" };
+  const r = ["/feedback", "/stats"].includes(req.url) ? await room("public").fetch({ url: `http://x${req.url}` }) : { status: 200, body: "room server" };
   res.writeHead(r.status, { "content-type": "text/plain; charset=utf-8" }); res.end(r.body);
 });
 server.on("upgrade", async (req, sock) => {

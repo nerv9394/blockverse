@@ -86,6 +86,8 @@ export class HostSession implements Session {
 
   game(): Game { return this.g; }
   guests(): number { return this.links.size; }
+  /** Who is in, and by which link. */
+  present(): [string, Link][] { return [...this.links]; }
 
   act(a: Action): void {
     const r = this.g.apply({ ...a, player: this.me } as Action, this.clock());

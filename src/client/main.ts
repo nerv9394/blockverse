@@ -3700,7 +3700,7 @@ function guestReady(): void {
   // the public world is for talking (owner 2026-12-18): say what it is, and where bug reports and ideas go
   if (game.public) out(tr("這裡是公開世界，主要給大家聊天交朋友（同時最多 {0} 人）。按上面的「聊天」就能跟大家說話。\n青石鎮廣場中間的老榕樹上掛著意見箱：只有那個箱子是收 bug、修正和改善意見的，開發者會定期來看、在字條下面回覆。其他世界的同一個箱子只是留言箱。", 50), "sys");
   if (game.public) out(tr("你離線幾分鐘以後，角色會留在鎮上像其他人一樣過日子：別人可以跟他說話、比試、送他東西，但不能殺他或拿走什麼。不想的話，到「更多」改。"), "sys");
-  if (game.public && game.minds) out(tr("這裡的人有時會說出沒有寫在劇情裡的話，前面有「✧ AI」：那是由 Cloudflare 的 AI 按他的性情想出來的虛構回應，不可作真實參考。你對他們說的話可能會送去 Cloudflare 處理，也可能留在這個世界，請不要寫個人資料。"), "sys");
+  if (game.public && game.minds) out(tr("這裡的人有時會說出沒有寫在劇情裡的話，前面有「✧ AI」：那是由 Cloudflare 的 AI 按他的性情想出來的虛構回應，不可作真實參考。你對他們說的話可能會送去 Cloudflare 處理，也可能留在這個世界，請不要寫個人資料。伺服器會數有多少人來、走到哪一步，只計數，不記名。"), "sys");
   // the top bar and map are the room's now, not your own world's (owner 2026-12-15: the old character showed while making a new one)
   updateStatus();
   drawMap();

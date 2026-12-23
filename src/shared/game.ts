@@ -1294,7 +1294,10 @@ export class Game {
           // one of the old books' peoples is noticed the first time, and again after a good while
           const seen = this.firstSight(p, n.def), k = `race:${p.id}`;
           if (seen && (n.s.cool?.[k] ?? 0) <= this.time) { (n.s.cool ??= {})[k] = this.time + 1800; this.emit({ to: p.id, text: say(n.def, seen) }); }
-          else if (n.def.greet) this.emit({ to: p.id, text: say(n.def, n.def.greet) });
+          else {
+            const known = Object.entries(n.def.after ?? {}).filter(([q]) => p.martial?.quests?.done[q]).at(-1)?.[1] ?? n.def.greet;
+            if (known) this.emit({ to: p.id, text: say(n.def, known) });
+          }
         }
         greetAgain(this, p, this.react("enter", p));
         return { ok: true };

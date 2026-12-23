@@ -37,6 +37,8 @@ export interface NpcDef {
   greet?: string;
   /** Said instead, now and then, to one of these peoples (race id; data/firstsight.ts). */
   greets?: Record<string, string>;
+  /** Said instead to one who has done this errand (quest id; the last one done counts). */
+  after?: Record<string, string>;
   /** Idle lines, one now and then when someone is there. */
   chat?: string[];
   /** Topics for `ask <npc> about <topic>`. A key may list several words, split by |. */

@@ -25,6 +25,7 @@ import { actKey } from "../shared/rules/saga.js";
 import { performsOf } from "../shared/rules/body.js";
 import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
 import { rumours } from "../shared/rules/rumour.js";
+import { threadNext } from "../shared/rules/longlife.js";
 import { taleChoices, untilNight } from "../shared/rules/tale.js";
 import { estimate, gapOf } from "../shared/rules/party.js";
 import { glimpse, plainSaid, promptSmall, type Said } from "../shared/mindtalk.js";
@@ -1018,11 +1019,19 @@ function longChips(open?: string): void {
   menuTitle = v ? tr("長生錄・{0}", v.name) : tr("長生錄");
   if (!v) {
     popNote = tr("你走過的事，有些留下了一句話。");
-    setChips([...vols.map((x) => ({ label: tr("{0}　{1}/{2}", x.name, x.notes.filter((n) => done[n.quest]).length, x.notes.length), cls: "line", onTap: () => longChips(x.id) })), subBack(questChips)]);
+    setChips([{ label: tr("長生問　{0}/{1}", C.thread.filter((x) => !!done[x.id]).length, C.thread.size), cls: "line", onTap: threadChips }, ...vols.map((x) => ({ label: tr("{0}　{1}/{2}", x.name, x.notes.filter((n) => done[n.quest]).length, x.notes.length), cls: "line", onTap: () => longChips(x.id) })), subBack(questChips)]);
     return;
   }
   const got = v.notes.filter((n) => done[n.quest]), left = v.notes.length - got.length;
   popNote = `「${v.about}」` + got.map((n) => `\n\n${n.line}\n　　——${C.quests.get(n.quest)!.name}`).join("") + (left ? "\n\n" + tr("（還有 {0} 頁是空的）", left) : "");
+  setChips([subBack(() => longChips())]);
+}
+/** 《長生問》: the chapters lived through, and where the red cord was last seen. */
+function threadChips(): void {
+  const done = me().martial?.quests?.done ?? {}, next = threadNext(me());
+  menuTitle = tr("長生問");
+  popNote = [tr("「你練功，是為了什麼？」"), C.thread.filter((x) => !!done[x.id]).map((x) => `・${C.quests.get(x.id)!.name}`).join("\n"),
+    ...next.map((x) => x.sign + (x.ready ? "" : "\n" + tr("（還不是時候。經驗到 {0} 再去。）", x.minExp))), next.length ? "" : tr("曲子哼完了。")].filter(Boolean).join("\n\n");
   setChips([subBack(() => longChips())]);
 }
 /** 江湖傳聞: a few untold stories that suit you, who to see and where. */

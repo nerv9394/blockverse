@@ -66,3 +66,29 @@ test("靜修: a night away heals and deepens 內力 up to what one's 內功 hold
   assert.deepEqual([m.exp, m.pot, m.insight], [exp, pot, 500]);
   m.fight = { target: "yegou", kill: true }; assert.equal(act({ type: "away", n: 60 }).ok, false);
 });
+
+test("between the chapters: the thread says where next, at the right time and once; the stories between need not be done and remember what one chose", async () => {
+  const { threadNext } = await import("../dist/shared/rules/longlife.js");
+  const h = hero(100);
+  assert.deepEqual(threadNext(h.p).map((x) => x.id), ["cs-yikouqi"]);
+  live(h, "cs-yikouqi", () => true);
+  assert.deepEqual(threadNext(h.p).map((x) => [x.id, x.ready]), [["cs-zaisannian", false]]);
+  const reminded = () => { const out = []; for (let i = 0; i < 6; i++) out.push(...(h.act({ type: "tick", n: 1 }).events ?? []).map((e) => e.text).filter((t) => t.includes("半首曲子。"))); return out; };
+  assert.equal(reminded().length, 0, "too early");
+  h.m.exp = 8_000; assert.equal(reminded().length, 1); assert.equal(reminded().length, 0, "once only");
+  for (const [end, clue] of [["gei", "三年"], ["tu", "第五招"], ["ban", "一年半"]]) {
+    const k = hero(600_000); live(k, "cs-yikouqi", () => true); live(k, "cs-zaisannian", (c) => c.to === "=" + end || typeof c.to === "number");
+    if (k.m.quests.ends["cs-zaisannian"] !== end) k.m.quests.ends["cs-zaisannian"] = end;
+    const giver = k.g.npcs.get("aping"); k.p.x = giver.x; k.p.y = giver.y;
+    k.act({ type: "ask", target: "阿平", topic: "師父" });
+    const own = taleChoices(k.g, k.p).filter((x) => x.quest === "cs-ping" && x.c.ended); assert.equal(own.length, 1); assert.ok(own[0].c.clue.includes(clue));
+  }
+  const all = hero(600_000); for (const x of C.thread.list()) live(all, x.id, () => true);
+  assert.equal(threadNext(all.p).length, 0);
+});
+test("those one has done a story for greet one otherwise from then on", () => {
+  const h = hero(100), old = C.npcs.get("quanweng"), at = h.g.world.places.findRoom("square");
+  const walkIn = () => { h.p.x = at.x; h.p.y = at.y + 1; return h.act({ type: "move", dir: "n" }).events.map((e) => e.text).join("\n"); };
+  assert.ok(walkIn().includes(old.greet)); live(h, "cs-yikouqi", () => true);
+  const t = walkIn(); assert.ok(t.includes(old.after["cs-yikouqi"]) && !t.includes(old.greet));
+});

@@ -545,8 +545,11 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - 《長生問》, the main line: 一口氣 (0), 再三年 (8000), 磨鏡 (50000), 石階 (200000, 崑崙), 歸凡 (300000, 武當), 長成 (500000), ids `cs-*`, each needing the one before.
   Six people, one man: eighty, sixty, forty, seventeen, seven, and a baby. The text never says so; the red thread on the left wrist and half a tune do. He asks 「你練功，
   是為了什麼？」, and the answer given at the start comes back at the end (`QuestLog.ends`, `TaleChoice.ended`). It gives no power that one needs: only 舊紅繩.
+- Between the chapters (2026-12-23): 最後三招 (20000, 阿平 in the 武館, remembers how 再三年 ended), 長凳 (100000, 賣茶的婆婆 outside 長安), 一排石頭 (400000, 掃地道人 on 武當). Not needed for
+  going on. `THREAD` (data/longlife.ts, `C.thread`) lists all nine with a sign of where the red cord is next seen: 任務 → 長生錄 → 長生問, and one is reminded once when one's 經驗 is enough.
+- `NpcDef.after`: another greeting for one who has done that errand. All eight people of the line have one.
 - 長生 (to live for ever) and 長成 (to grow up) differ by one word; that is where it all leads.
-- 《長生錄》 (任務 → 長生錄): five volumes, a line for each of 43 stories, noted when it is first reported. Blank pages are counted, never named.
+- 《長生錄》 (任務 → 長生錄): five volumes, a line for each of 46 stories, noted when it is first reported. Blank pages are counted, never named.
 - `RANK_LINES` / `REALM_LINES`: what one notices on rising. A 武者 ages (first white hair at 一流, sore knees at 宗師); a 修士 does not, and those he knew do.
 - Scraps of the novel's world: idle lines of 南贍部洲商人 (five countries), 張鐵匠, 坊主 (spirit roots), 醉道人 and the two children (the stone steps), 胡大夫 (武者 and age), 更夫
   (月影), 須菩提 and 羅真人 (one source), 呂洞賓 (five star seas), 華佗 (body cultivation), 公孫勝 (wards and arrays), 礦頭 (spirit stones), 楊老闆 (rings), 茶婆 (speaking jade), 湯隆

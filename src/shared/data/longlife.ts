@@ -4,6 +4,19 @@
 
 export interface LongVolume { id: string; name: string; about: string; notes: { quest: string; line: string }[] }
 
+/** 《長生問》, the thread itself: its chapters in order (three of them need not be done to go on), each with where the red cord is next seen. */
+export const THREAD: { id: string; sign: string }[] = [
+  { id: "cs-yikouqi", sign: "天亮的時候，青石鎮的廣場上，有個老人在打拳。" },
+  { id: "cs-zaisannian", sign: "鎮上的藥舖裡，有個人把一粒藥數了又數。他左腕上，也繫著一條紅繩。" },
+  { id: "cs-ping", sign: "武館的角落裡，有個孩子在練一套拳。那套拳，你見過。" },
+  { id: "cs-mojing", sign: "長安大街上，有個磨鏡的人，從來不照鏡子。他哼的曲子，你聽過一半。" },
+  { id: "cs-changdeng", sign: "長安城外的茶攤後頭，有人在劈柴，劈得很急。" },
+  { id: "cs-shijie", sign: "崑崙山的登天石階上，有個少年在掃雪。他腕上的紅繩，顏色很新。" },
+  { id: "cs-guifan", sign: "武當金頂上，有個孩子在數石頭，好像在等誰。" },
+  { id: "cs-shitou", sign: "武當山門前的掃地道人說，有人把石頭一顆一顆，朝東邊擺了過去。" },
+  { id: "cs-zhangcheng", sign: "青石鎮的廣場上，有個婦人抱著孩子。他看見誰都哭，看見你就不哭。" },
+];
+
 export const LONGLIFE: LongVolume[] = [
   { id: "wu", name: "習武", about: "有了力氣，要拿它做什麼？", notes: [
     { quest: "wang-dogs", line: "練武的第一件事，不是打贏，是敢站在那裡。" },
@@ -24,6 +37,7 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "xh-xiancao", line: "為了讓一個怕她的人活過來，她肯去求一隻會啄她的鶴。" },
     { quest: "fd-shouyu", line: "生死簿上，每個名字後面都有一個數目。判官寫的時候，從不抬頭。" },
     { quest: "cs-zaisannian", line: "只有一粒藥。要它的人，最後把手鬆開了。" },
+    { quest: "cs-ping", line: "快的打給別人看，慢的打給自己看。那個孩子，打得很慢。" },
   ] },
   { id: "tong", name: "還童", about: "要是能從頭再來一次。", notes: [
     { quest: "jnf-toutao", line: "天上的桃子吃了不老。那孩子啃了半個，回頭對你做鬼臉。" },
@@ -34,6 +48,7 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "yn-hezang", line: "嬰寧又笑了。有些笑，是哭過以後才會的。" },
     { quest: "taiyi-lianhua", line: "蓮花做的身子，不會老，也不會長高。" },
     { quest: "cs-mojing", line: "鏡子裡的人年輕了。鏡子外面，有人等老了。" },
+    { quest: "cs-changdeng", line: "他一天比一天年輕。她把凳子擦得很亮。" },
   ] },
   { id: "dao", name: "問道", about: "山很高，路只有一個人寬。", notes: [
     { quest: "puti-qiudao", line: "祖師打了你三下。求長生的人，先要聽得懂別人不說的話。" },
@@ -56,6 +71,7 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "xy-tuoke", line: "肯在河邊等人的，早就是人了。" },
     { quest: "wd-disanyan", line: "第三隻眼，是用來看自己的。" },
     { quest: "cs-guifan", line: "上山的時候叫問道，下山的時候叫回首。是同一塊石頭。" },
+    { quest: "cs-shitou", line: "練了一輩子快的。跟著小石頭走，要慢。" },
     { quest: "cs-zhangcheng", line: "求了一輩子長生，原來是要長成。" },
   ] },
 ];

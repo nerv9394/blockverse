@@ -559,3 +559,5 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - 身世 (2026-12-23): each of the nine peoples other than 人類 has two stories of its own, `shen-*` in data/quests.ts, limited by `race: [id]`. The
   first is near and open from the start, the second (1,500 經驗) further out; the storyteller gives them under 「身世」, or someone who would know
   (唐敖, 張果老, 王子喬, 蝦兵, 君子國 merchant, 樵夫). Each ends in a keepsake with a line of its own (`ItemDef.desc`). tools/playquests.mjs plays them as that people.
+- First sight (data/firstsight.ts, 2026-12-23): six people a race greet it with a line of their own (`NpcDef.greets`) instead of `greet`, the first time and again
+  after 1,800 ticks; the same line answers 「種族」 or the name of one's people, and is told to the AI. Everyone starts with a line from 店小二.

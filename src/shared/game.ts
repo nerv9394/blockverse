@@ -1290,7 +1290,12 @@ export class Game {
             queue.push({ leader: f, x, y });
           }
         }
-        for (const n of this.npcsAt(p.x, p.y)) if (n.def.greet) this.emit({ to: p.id, text: say(n.def, n.def.greet) });
+        for (const n of this.npcsAt(p.x, p.y)) {
+          // one of the old books' peoples is noticed the first time, and again after a good while
+          const seen = this.firstSight(p, n.def), k = `race:${p.id}`;
+          if (seen && (n.s.cool?.[k] ?? 0) <= this.time) { (n.s.cool ??= {})[k] = this.time + 1800; this.emit({ to: p.id, text: say(n.def, seen) }); }
+          else if (n.def.greet) this.emit({ to: p.id, text: say(n.def, n.def.greet) });
+        }
         greetAgain(this, p, this.react("enter", p));
         return { ok: true };
       }
@@ -1316,7 +1321,7 @@ export class Game {
         const beyond = C.quests.filter((x) => x.giver === n.def.id && !!x.askTopic && names(topic, x.askTopic) && m!.exp < (x.minExp ?? 0) && this.questOpen(p, x)).sort((x, y) => x.minExp! - y.minExp!)[0];
         // asked about someone he knows (rules/ties.ts); told once in a talk, after that it is a matter to talk on
         const about = npcAnswer(n.def, topic) === null ? answerAbout(n.def, topic, this.minds) : null;
-        const known = npcAnswer(n.def, topic) ?? (about && turnsOf(this, n.s.id, p.id).some((x) => x.zh === about) ? null : about);
+        const known = npcAnswer(n.def, topic) ?? (this.asksOfRace(p, topic) ? this.firstSight(p, n.def) : undefined) ?? (about && turnsOf(this, n.s.id, p.id).some((x) => x.zh === about) ? null : about);
         if (known !== null) noteTurn(this, n.s.id, p.id, topic, known);
         const reply = say(n.def, known ?? tr("「這件事……我不是很清楚。」")) + (beyond ? tr("\n（{0}打量你一眼，沒有再說下去。這件事你還扛不起，經驗到 {1} 再來。）", n.def.name, beyond.minExp) : "");
         if (REMEMBER_WORDS.test(topic) && !beyond && known === null) {
@@ -1493,6 +1498,12 @@ export class Game {
       (id) => ({ name: skillName(id), level: m?.skills[id]?.lv ?? 0 }));
   }
 
+  /** What he has to say on seeing one of p's people (data/firstsight.ts). */
+  firstSight(p: Player, def: NpcDef): string | undefined { return def.greets?.[p.character?.race ?? ""]; }
+  private asksOfRace(p: Player, topic: string): boolean {
+    const r = C.races.get(p.character?.race ?? "");
+    return !!r && (said(topic, r.name) || /種族|身世|來歷|\brace\b|my people|your people/i.test(topic));
+  }
   /** Can this world give this quest to p now? */
   questOpen(p: Player, q: QuestDef): boolean {
     const m = p.martial!;

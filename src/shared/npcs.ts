@@ -35,6 +35,8 @@ export interface NpcDef {
   home: { tile: string } | { room: string } | { gate: "n" | "s" | "e" | "w"; dist: number };
   /** Seen by a player who walks in. Starting with 「 means speech, otherwise an action. */
   greet?: string;
+  /** Said instead, now and then, to one of these peoples (race id; data/firstsight.ts). */
+  greets?: Record<string, string>;
   /** Idle lines, one now and then when someone is there. */
   chat?: string[];
   /** Topics for `ask <npc> about <topic>`. A key may list several words, split by |. */

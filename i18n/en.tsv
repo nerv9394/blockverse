@@ -1706,6 +1706,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「南門外有個山賊攔路打劫，展某正要前去，不過你想歷練一番，就交給你吧。記住，量力而為。」	"There's a bandit robbing travellers outside the south gate. I was about to go myself, but if you want the experience, I'll leave him to you. Remember: know your limits."
 「史大郎是灑家的好兄弟，一身花繡九條龍，手頭又大方。」	"Young Shi is a fine brother, nine dragons on his skin and an open hand."
 「君侯水淹七軍，威震華夏，誰知後方荊州被呂蒙白衣渡江偷了去。君侯不肯降，帶著少數人從北門小路突圍去了。」	'His lordship drowned seven armies and shook the realm, and then Lü Meng crossed the river in white robes and stole Jingzhou behind him. He would not surrender and broke out by the north gate's back road with a handful of men.'
+「君子國的？哎呀，你們最難做生意，我說十文，你偏要給十二文，還怕我吃虧！」	"From the Gentlemen's Land? Oh dear, you are the hardest to trade with. I say ten coins and you will give twelve, and fear that I am losing by it!"
 「周學道把我的卷子看了三遍，才看出好來。沒有他，我現在還在挨餓。」	"Examiner Zhou read my paper three times before he saw the good in it. But for him I would be starving still."
 「周都督才高，偏偏遇上諸葛亮，三番兩次被他氣得吐血。臨死前仰天長嘆：『既生瑜，何生亮！』」	'Commander Zhou was brilliant, but he met Zhuge Liang, who enraged him till he coughed blood three times. Dying, he cried to heaven: "Since you made Yu, why make Liang too!"'
 「哈哈，人家見我的鬍鬚帶點紫色，就這麼叫我了。」	"Ha ha, people saw my beard has a touch of purple and called me that."
@@ -1748,6 +1749,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「好木頭！這瓶金創藥送你，受了傷就敷上（按「背包」→「金創藥」→「敷」）。在野外小心野獸。」	"Good wood! Have this wound salve. If you're hurt, put it on (tap Bag, Wound Salve, Apply). Beware of wild beasts out there."
 「好沙好沙！這裡是工錢。」	"Fine sand, fine sand! Here are your wages."
 「好漢子！這頭功算你的！這口刀跟了老夫三十年，送你了。」	'Well done! The first merit is yours! This blade has served me thirty years; it's yours now.'
+「好身板！山路走出來的腿，比在武館站三年的馬步還穩。書也要讀一點，聽見沒有？」	"A fine frame! Legs made on mountain paths stand firmer than three years of horse stance in my hall. But read a little too, do you hear?"
 「好，好，」漢鍾離笑著把石頭塞給你。你低頭一看，還是石頭。再抬頭，他已經在看海了。「等你不想學的時候，再來。」	'Good, good.' Zhongli Quan laughs and puts the stone in your hand. You look down, and it is only a stone. You look up, and he is watching the sea again. 'Come back when you no longer want to.'
 「姐姐什麼都好，就是看人的眼光……哼，那個許宣，風一吹就倒。」	"My sister is perfect, but for her taste in men... Hmph, that Xu Xuan would fall over in a breeze."
 「姓岳的鄉巴佬，也敢跟本王搶狀元？」	"That bumpkin Yue dares to contend with a prince for the first place?"
@@ -1776,6 +1778,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「客官是存錢還是取錢？通寶錢莊童叟無欺。」	"Depositing or withdrawing, sir? Tongbao Bank cheats neither child nor elder."
 「客官，在江湖上行走，難免有失手的時候。要是被人打昏、打死，醒來就在城隍廟，身上的錢也會丟。你先去城隍廟認認路吧。」	"Out in the jianghu, sir, everyone slips up sometimes. If you're knocked out or killed, you wake up in the City God temple, and the money on you is lost. Go and learn the way to the temple first."
 「客官，廚房的柴用光了！你能不能幫我找五塊木頭回來？城外的樹就挖得到。」	"Sir, the kitchen's out of firewood! Could you find me five pieces of wood? You can dig trees outside town."
+「客官，本店的桌子是新換的……我不是說您，我是說，上一位跟您一樣額上有記號的，酒量也好，脾氣也好，就是拍桌子響了點。」	"Honoured guest, the tables are new... I do not mean you. I mean the last one with a mark on the brow like yours. A good drinker and good company, only when he thumped the table one heard it."
 「客官，裡邊請！住店還是吃飯呀？」	"Come in, come in, sir! Staying the night, or something to eat?"
 「客店那位南俠、城隍廟那位北俠，還有茶館角落那個赤鬚大漢，都是一等一的高手。」	"The Southern Hero at the inn, the Northern Hero at the City God temple, and that red-bearded giant in the corner of the teahouse are all masters of the first rank."
 「家兄什麼都好，就是交了個猴子朋友，害得我侄兒沒了下落。」	"My brother is well enough, only he made friends with a monkey, and it cost me my nephew."
@@ -1793,6 +1796,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「展南俠是正人君子，御貓這個名不是他自己要的。可惜五弟不肯聽。」	"Southern Hero Zhan is an upright gentleman; the name Imperial Cat wasn't of his asking. Pity Fifth Brother won't listen."
 「展昭字熊飛，常州人氏，一把巨闕劍，行俠仗義，後來做了開封府的護衛。」	"Zhan Zhao, courtesy name Xiongfei, of Changzhou, with his Juque sword, a gallant who stood up for the right, later became a guard of the Kaifeng prefecture."
 「展護衛數次救本府性命。有他在，本府夜裡批卷，心裡踏實。」	"Guardsman Zhan has saved my life more than once. With him near, I read cases at night with an easy mind."
+「山裡下來的吧？我給你盛大碗的，不加錢。你們山裡人，小碗端著都不自在。」	"Down from the hills, are you? I'll fill you a big bowl, no extra charge. Hill folk never look at ease with a small one."
+「山裡人？你們那裡的草藥，比我櫃子裡的好。下回下山，記得帶一把來。」	"From the hills? The herbs up there are better than what is in my drawers. Bring me a handful next time you come down."
 「岳大哥說什麼都對！就是老不許俺喝酒。」	"Whatever Brother Yue says is right! Only he never lets me drink."
 「岳父……我中舉那天，是他一巴掌把我打醒的。手勁，真大。」	"My father-in-law... The day I passed, it was his slap that brought me to my senses. A strong hand, that."
 「島上的五位爺都是好人，不過別亂走亂闖，到處都是機關。」	"The five masters on the island are good men, but don't go wandering about; there are mechanisms everywhere."
@@ -1896,6 +1901,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「我那表弟！說是替我追賊，一路把我哄上了梁山。」	"That cousin of mine! He said he would help me chase the thief, and coaxed me all the way up Mount Liang."
 「我那賢婿老爺，是天上的文曲星！我打了他一下，手到現在還彎不過來。」	"My worthy son-in-law is a star of letters come down from Heaven! I slapped him once, and my hand will not bend to this day."
 「我？一個窮道士，賒了店家三天的酒錢。」	"Me? A poor Taoist who owes the inn three days' drinking."
+「手伸出來。嘖，骨頭輕得像蘆葦。摔不得，千萬摔不得！」	"Give me your hand. Tut, bones as light as reeds. You must not fall. Whatever you do, do not fall!"
 「手燙不燙？」他問。你搖頭。他笑了：「燙的。」那點火又亮了一盞茶的工夫。他就那麼蹲著，陪你看著它。	'Does it burn?' he asks. You shake your head. He smiles. 'It does.' The little fire lives as long as it takes to drink a cup of tea, and all that while he crouches there and watches it with you.
 「手藝和武功一樣，先打好根基。基本工藝人人都能學，鍛造、石工我也肯教，按「學鍛造」、「學石工」就是。學了還要多做，做得越多越熟手。」	"Crafts are like martial arts: lay the foundation first. Anyone can learn basic crafts, and I'll teach forging and masonry too: tap Learn Forging or Learn Masonry. Then you've got to keep making things; the more you make, the better you get."
 「找到王教頭了？那就好。這兩個饅頭送你，肚子餓了就吃（按「背包」→「饅頭」→「吃」），吃飽了力氣恢復得快。」	"Found Instructor Wang? Good. Have these two steamed buns. Eat when you're hungry (tap Bag, Steamed Bun, Eat); a full belly brings your strength back faster."
@@ -1931,6 +1937,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「李郎是我結拜兄弟，他日後必定位極人臣。」	"Master Li is my sworn brother; one day he'll rise as high as a subject can."
 「東南海外有個扶餘國，我打算到那裡闖一番事業。」	"Beyond the sea to the south-east there's the kingdom of Fuyu. I mean to go there and make something of myself."
 「松江府茉花村丁家兩兄弟，丁兆蘭、丁兆蕙，人稱雙俠，與陷空島五鼠是隔水相望的鄰居。」	"The two Ding brothers of Jasmine Village in Songjiang, Ding Zhaolan and Ding Zhaohui, are called the Twin Heroes; they're neighbours of the Five Rats of Hollow Island across the water."
+「林子裡來的？那你一定聞得出來，我這包當歸是去年的。唉，瞞不過你們。」	"From the forest? Then you can smell that this packet of angelica is last year's. Ah, there is no fooling your people."
 「林教頭是灑家在東京交的兄弟。他太能忍！灑家在野豬林裡，差點沒把那兩個公人打成肉餅！」	"Instructor Lin is a brother I made in the capital. He bears too much! In Wild Boar Forest I very nearly beat those two guards flat!"
 「林教頭被押到野豬林，那兩個公人要害他，是灑家一禪杖救了他。」	"When Instructor Lin was taken to Wild Boar Forest, those two guards meant to murder him, and it was this monk's staff that saved him."
 「某與兄長、三弟桃園結義，雖不同生，但願同死。」	"My elder brother, my younger brother and I swore brotherhood in the Peach Garden: though not born on the same day, we would die on the same day."
@@ -2014,8 +2021,10 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「聽說有座山，石階有一萬級。頭一千級，寬得走得下一百個人，越往上越窄，到最後，只容得下一個。」他用掃帚柄量了量腳下，「不是這座。這座，也差不多。」	'They say there is a mountain with ten thousand steps. The first are wide enough for a hundred men abreast. They grow narrower as you climb, and by the thousandth there is only room for one.' He measures the stair with his broom handle. 'Not this mountain. This one is much the same.'
 「聽說開封府有三樣寶物失竊，查了整整一個月都還沒有下落。」	"I hear three treasures were stolen from Kaifeng, and after a whole month of searching there's still no trace."
 「聽說陷空島那位白五爺前陣子上了京城，鬧得開封府雞飛狗跳。」	"They say Fifth Master Bai of Hollow Island went up to the capital a while back and turned Kaifeng upside down."
+「脈象一起一伏，像潮水。你住在這鎮上，夜裡睡得好嗎？床頭放一盆水試試。」	"Your pulse rises and falls like the tide. Do you sleep well in this town? Try a basin of water by your bed."
 「腰牌？這是島上的通行憑證，丟了要挨板子的。」他摸摸空葫蘆，「不過嘛……嘴巴乾的時候，什麼都不記得。」	"Waist token? It's the island's pass; lose it and you get the rod." He feels his empty gourd. "Mind you... when a man's mouth is dry, he forgets everything."
 「腰馬合一！」王教頭大聲喝斥一個紮馬步紮到腿抖的年輕人。	"Waist and stance as one!" Instructor Wang barks at a youngster whose legs are shaking in his horse stance.
+「膽子大是好事，坐得住才是本事。先站一炷香的馬步，站得住，我什麼都教你。」	"Boldness is a fine thing. To sit still is the real skill. Horse stance first, for one stick of incense. If you can stand that, I'll teach you anything."
 「舍妹手上有把湛盧劍，和展兄那把巨闕可說是一對。嘻嘻，他們兩個的事，你過些日子就知道了。」	"My sister has a Zhanlu sword that makes a pair with Brother Zhan's Juque. Hee hee, about the two of them, you'll know in a while."
 「舍妹月華武藝不輸男子，連展兄都誇她。」	"My sister Yuehua is every bit as good a fighter as any man; even Brother Zhan praises her."
 「艾虎這孩子很有俠氣，將來一定有出息。」	"That boy Ai Hu has a hero's spirit; he'll make something of himself."
@@ -2051,10 +2060,12 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「趙大在南門外燒窯，前幾年窮得叮噹響，忽然就發了財，蓋起大房子來了。哼，誰知道他的錢是哪裡來的。」	"Zhao Da works a kiln outside the south gate. A few years ago he was dirt poor, then suddenly he was rich and built a big house. Hmph, who knows where his money came from."
 「趙大那窯戶欠我幾百文草鞋錢，拿這個破盆子抵了債。可是每到夜裡，我就聽見盆子裡有人在哭……嚇得我整夜睡不著。你說，盆子怎麼會哭？」	"That kiln man Zhao Da owed me a few hundred coins for straw sandals and gave me this broken pot to settle it. But every night I hear someone weeping inside it... I can't sleep a wink for fright. Tell me, how can a pot weep?"
 「軍師一把羽扇，抵得上十萬兵。宋江遇事，先問的就是他。」	"His feather fan is worth a hundred thousand men. When trouble comes, he is the first I ask."
+「輕功不用我教，你自己就會。不過落地要學，十個摔傷的，九個是落地摔的。」	"I need not teach you lightness, you were born to it. But learn to land. Of ten who are hurt in a fall, nine are hurt by the landing."
 「這件事……我不是很清楚。」	"That... I don't really know."
 「這口刀刀柄鑲了七顆寶石，所以叫七寶刀，削鐵如泥。刀是好刀，最要緊的是用來做對的事。」	"The hilt of this sabre is set with seven jewels, so it's called the Seven-Jewel Sabre, and it cuts iron like mud. It's a good sabre, but what matters most is using it to do right."
 「這孩子懷了三年零六個月才生下來，一出世就是個肉球，我一劍劈開，跳出來一個孩子。從小就惹事生非，叫我如何是好！」	"That boy was three years and six months in the womb, and when he was born he was a ball of flesh; I split it with my sword and out jumped a child. He's been nothing but trouble since he was small. What am I to do!"
 「這山溝像一頭臥著的老虎，我在這裡打獵幾十年了，山裡的野獸沒有我不認得的。」	"This gully is like a crouching tiger. I've hunted here for decades; there's not a beast in these hills I don't know."
+「這張弓的木料好不好，你聽一聽就知道，是不是？別說出來，別說出來，我還要做生意。」	"Is the wood of this bow any good? You need only listen to it, isn't that so? Don't say it aloud, don't say it. I have a living to make."
 「這把匕首，殺過的人比你見過的人還多。」	"This dagger has killed more men than you've ever met."
 「這把是巨闕劍，跟了我很多年，從來沒出過差錯。」	"This is the Juque sword. It's been with me many years and never failed me."
 「這方圓幾十里的地，都是我馬家的！不交租的，打斷腿！」	"All the land for miles around belongs to the Ma family! Anyone who doesn't pay rent gets his legs broken!"
@@ -3602,6 +3613,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你和{0}說話：「{1}」	You talk to {0}: "{1}"
 你和周倉同時開了口，說的一模一樣。滿座的人都變了臉色。	You and Zhou Cang speak at the same moment, and say the very same words. Every face at the table changes.
 你和小梁王才交手三五合，就虛晃一槍，跳出圈子，抱拳道：「王爺神勇，在下認輸！」看臺上一片噓聲。	You and Little Prince Liang have barely crossed spears three or five times when you feint, jump clear of the ring and clasp your fists: "Your Highness is mighty; I yield!" Jeers ring out from the stands.
+你和店小二在門口讓了七八回，誰也沒進去。店小二抹了把汗：「客官，您不進去，後頭的人都進不來啦！」	You and the waiter say "after you" seven or eight times at the door, and neither goes in. He wipes his brow: "If you do not go in, nobody behind you can either!"
 你哼到那個地方，停住了。孩子看著你，嘴巴動了動，「啊」了一聲，剛好是下一個音。	You hum to that place, and stop. The baby looks at you. His mouth moves. 'Ah,' he says, and it is exactly the next note.
 你哼得荒腔走板，林子裡的鳥倒都不叫了，歪著頭聽。樵夫哈哈笑：「上回跟著我唱的，是一隻猴子，唱得比你還難聽，可是聽得比誰都認真。」	You are badly out of tune, yet the birds in the wood stop and tilt their heads. The woodcutter laughs: 'The last to sing with me was a monkey. He sang worse than you, but no one ever listened harder.'
 你唸得很慢。洞裡那位聽著，小聲問：「平仄……還對嗎？」你說對。他高興得搓了搓手，忽然想起自己是妖怪，趕緊把臉板了起來。	You read it slowly. The one inside listens, and asks in a small voice: 'The tones... are they right?' You say they are. He rubs his paws with pleasure, then remembers he is a monster and puts on a stern face.
@@ -5204,6 +5216,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 周學道把一份卷子看了一遍，放下，又拿起來看。	Commissioner Zhou reads a paper through, puts it down, then picks it up and reads it again.
 周學道把你的卷子看了三遍，拍案道：「好文章！取你進學！」從今天起，你就是秀才了，見了知縣也不必下跪。	Commissioner Zhou reads your paper three times and slaps the table: "A fine essay! You are admitted!" From today you are a Licentiate, and need not kneel even before the County Magistrate.
 周學道把題目交給你：「進號舍去，靜下心來做一篇文章。號舍裡說話是要扣卷的，記住了。」	Commissioner Zhou gives you the question: "Go into the examination cell and write an essay with a calm mind. Speaking in the cells forfeits the paper; remember that."
+周學道放下卷子，也站起來還了一揖：「禮失求諸野，果然不錯。」	Examiner Zhou puts down his papers, rises and returns your bow: "When the rites are lost, seek them in far places. It is true, then."
 周學道放下卷子：「你也是來應考的？」	Commissioner Zhou sets down a paper: "Here for the examinations too?"
 周學道沉默了好一會：「那年我六十多歲，還是個老童生，跟著幾個客人進貢院看看。看見那號板，不覺一陣心酸，一頭撞了上去，直僵僵不省人事。醒過來，又一號一號哭過去，哭到口裡吐出鮮血來……後來幾位客人湊了銀子，替我捐了監生入場，我才中了。所以你們進那號舍，莫要怕，靜下心來做文章就是。」	Commissioner Zhou is silent a good while: "That year I was over sixty and still an old candidate, and I went with some merchants to look round the examination compound. When I saw the cell boards, a wave of bitterness came over me; I dashed my head against them and fell senseless. When I came to, I went from cell to cell weeping, until I wept blood... Later those merchants put together the silver to buy me a place, and only then did I pass. So when you go into those cells, don't be afraid; just calm your mind and write your essay."
 周學道看了浮票，拍案大怒：「好大的膽子！」當即發簽拿人，潘三一干人都下了獄。他向你一拱手：「為朝廷除了一害，老夫記你一功。」	Commissioner Zhou reads the slip and slams the table in fury: "The nerve of it!" He issues warrants at once, and Pan San and his gang go to jail. He clasps his hands to you: "You've rid the court of a pest; this old man will remember your service."
@@ -5342,6 +5355,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 唐寅道：「那天在閶門遊船上，隔壁畫舫裡一個青衣小鬟，望著我笑了一笑。我雇船一路追到華學士府前，她進門時，又回頭笑了一笑。」	Tang Yin says: 'I was on a boat by the Changmen Gate, and on the barge beside me a girl in blue looked at me and laughed. I hired a boat and followed her to Academician Hua's gate, and as she went in she turned and laughed again.'
 唐寅醉眼朦朧：「客從何來？可會喝酒？」	Tang Yin peers through his cups: 'Where are you from, guest? Can you drink?'
 唐敖	Tang Ao
+唐敖一看見你的羽翼就笑了：「羽民國的朋友！我不誇你，免得把你的頭誇長了。」	Tang Ao sees your wings and laughs: "A friend from the Winged Land! I shall pay you no compliments, or your head will grow long."
 唐敖嘆道：「功名二字，不過如此。倒不如到這海外走走。」	Tang Ao sighs: "Rank and title, they come to so little. Better to travel these overseas lands."
 唐敖拱手笑道：「兄臺也是來海外遊歷的？這君子國、大人國，真是聞所未聞！」	Tang Ao clasps his hands and smiles: "Are you travelling overseas too, sir? This Land of Gentlemen, this Land of Giants, I've never heard the like!"
 唐敖撫掌大笑：「妙哉！你倒比君子國的人還君子！」	Tang Ao claps and laughs aloud: "Splendid! You're more of a gentleman than the gentlemen!"
@@ -5350,6 +5364,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 唐敖笑道：「君子國的人，買賣是反著來的：賣的人嫌價高，買的人嫌價低。我方才看見一個隸卒買東西，硬要多給，賣的人死也不肯收，兩個人吵了半天！你若不信，去市集上買一樣東西試試——記著，要嫌人家的價錢太便宜。」	Tang Ao laughs: "In the Land of Gentlemen people trade the wrong way round: the seller says the price is too high, the buyer that it's too low. Just now I saw a runner buying something who insisted on paying more, and the seller would sooner die than take it, and the two of them argued for ages! If you don't believe me, go and buy something in the market. Remember: complain that the price is too cheap."
 唐敖笑道：「羽民國我到過！那裡的人頭有五尺長，都是愛戴高帽子戴出來的：今日也戴，明日也戴，滿頭盡是高帽子，頭就慢慢長了。他們飛不遠，倒常常僱人馱著飛呢。」	Tang Ao smiles: "I have been to the Winged Land! Their heads are five feet long, and it comes of loving tall hats, that is, flattery: a tall hat today, a tall hat tomorrow, and the head slowly grows to fit. They cannot fly far, and often hire themselves out to carry people."
 唐敖聽完，朝海上望了很久：「知道往哪裡飛，又不急著走，這才是長大了。這根羽毛是當年那位老人送我的，你帶著。」	Tang Ao hears you out and looks over the sea for a long time: "To know which way to fly, and be in no hurry to go: that is being grown. The old man gave me this feather. You take it."
+唐敖連忙還禮：「君子國的朋友！令親在市集上可好？上回為了一文錢，我們讓到了天黑。」	Tang Ao hurries to return your bow: "A friend from the Gentlemen's Land! How is your family at the market? Last time we said "after you" over one coin until dark."
 唐敖道：「大人國的人腳下有雲，雲的顏色是心生的。光明磊落的，腳下就是五彩雲；心裡有鬼的，就是黑雲，想遮都遮不住。所以那國裡做官的，常用紅綾把腳下遮起來……」	Tang Ao says: "In the Land of Giants people have clouds under their feet, and the colour comes from the heart. The open and honest stand on clouds of five colours; those with a ghost in their hearts on black ones, and there's no hiding them. That's why officials there often cover their feet with red silk..."
 唔該	thanks
 唱	sing
@@ -6371,8 +6386,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 婦人低聲：「宋押司那外宅，夜裡吵得好兇。」	She whispers: 'Clerk Song's mistress, they quarreled fiercely at night.'
 婦人哼著一首曲子哄孩子。是一整首，沒有停。	The woman hums a tune to quiet the baby. It is the whole of it, and she does not stop.
 婦人問：「往後，你打算怎麼教他？」	'And how do you mean to bring him up?' asks the woman
+婦人懷裡的孩子伸手去抓你的耳朵，你的耳朵一動，孩子咯咯地笑了。	The child in the woman's arms reaches for your ear. The ear twitches, and the child crows with laughter.
+婦人懷裡的孩子盯著你背後的羽翼，忘了哭。婦人笑道：「他長大了，也想飛呢。」	The child in the woman's arms stares at the wings on your back and forgets to cry. The woman smiles: "When he is big he will want to fly too."
 婦人把孩子換了一邊抱：「你看，他看見誰都哭，看見你就不哭。」	The woman shifts the baby to her other arm. 'Look at that. He cries at everyone, and he does not cry at you.'
 婦人把孩子放進你懷裡：「小心頭。對，就這樣。你手倒是很穩。」	The woman puts the baby in your arms. 'Mind his head. That's it. You do have steady hands.'
+婦人把孩子舉到你面前，剛好跟你的胸口一樣高。孩子抬頭看著你，像在看一座山。	The woman holds the child up to you, and it comes just to your chest. The child looks up at you as if at a mountain.
 婦人把那條紅繩解了下來，繫在你的左腕上。「他戴不下了。」遠處有個年輕人，剛進鎮，站在廣場邊上看你們打拳，看得很入神。你停下來喘了口氣，對他笑了笑：「早。」	The woman unties the red thread and ties it round your left wrist. 'It doesn't fit him any more.' Some way off a young stranger, new to the town, is standing at the edge of the square and watching you box, quite lost in it. You stop for breath, and smile. 'Morning.'
 婦人把那條紅繩解了下來，繫在你的左腕上。「他戴不下了，」她說，「你看，長得多快。」那個結打得很笨。你試了試，沒有解開，也就不解了。	The woman unties the red thread and ties it round your left wrist. 'It doesn't fit him any more,' she says. 'Look how fast he's growing.' The knot is a clumsy one. You try it, and it does not come undone, and you leave it.
 婦人把那條紅繩解了下來，繫在你的左腕上。「想吧，」她說，「想得久一點，也沒有關係。」那天晚上，你把那首曲子從頭到尾哼了一遍。原來後面那一半，也沒有什麼特別，就是接著前面，好好地，哼下去。	The woman unties the red thread and ties it round your left wrist. 'Think about it,' she says. 'Take as long as you like.' That night you hum the tune from beginning to end. The other half, it turns out, is nothing out of the ordinary. It just takes up where the first half left off, and goes on.
@@ -6380,6 +6398,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 婦人掩口笑道：「小婦人娘女四個，有水田三百餘頃，綾羅綢緞穿不盡，金銀使不完，就少一個當家的男子……」	The lady laughs behind her sleeve: 'I and my three girls have three hundred qing of paddy, more silk than we can wear and more gold than we can spend, and lack only a man to run it...'
 婦人的聲音忽然從雲端傳來。你抬頭一看，哪裡還有什麼莊院，自己坐在松柏林裡。樹上飄下一張簡帖：黎山老母不思凡，南海菩薩請下山，普賢文殊皆是客，化成美女在林間。帖子裡包著一粒溫熱的丹藥。	The lady's voice comes suddenly out of the clouds. You look up: there is no house, and you are sitting among pines. A slip drifts from a tree: the Old Mother of Lishan, Guanyin of the South Sea, Puxian and Wenshu were your hostesses. Folded in it is a warm pill.
 婦人笑著看你們兩個，沒有說話。	The woman smiles at the two of you, and says nothing.
+婦人輕聲說：「聽說你們活得長。等他老了，要是還在這條街上遇見，替我跟他打聲招呼。」	The woman says softly: "They say your people live long. When he is old, if you should meet him in this street, say hello to him for me."
 婦人道：「你也不必答我。只在這廳上坐一夜，想一想，天亮了再說。」燈影裡，三個女兒在屏風後面吃吃地笑。	The lady says: 'You need not answer. Only sit in this hall a while and think about it.' In the lamplight three girls giggle behind the screen.
 婦人道：「曹兵就在後面，快走吧。」	She says: 'Cao's men are close behind. Hurry.'
 婦人道：「當初閻婆沒錢葬老伴，是宋押司給的棺材。她感激他，才把女兒許給他。你說這人情，從哪一步走岔的？」	The woman says: 'Mother Yan had no money to bury her man, and it was Clerk Song who gave the coffin. She was grateful, and so she gave him her girl. Now where did that kindness take the wrong turning?'
@@ -6389,6 +6408,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 嫩芽從枯枝裡鑽出來，沙沙沙，一轉眼滿樹都是葉子。葉子底下，有個小娃娃模樣的果子睜開一隻眼，看了看你，又趕緊閉上了。	Buds push out of the dead wood, rustle, rustle, and in a moment the whole tree is in leaf. Beneath the leaves a fruit shaped like a baby opens one eye, looks at you, and quickly shuts it again.
 嬰寧	Yingning
 嬰寧|王子服	Yingning|Wang Zifu
+嬰寧一見你就笑彎了腰，好半天才說得出話：「你也藏不住！眼睛，眼睛那裡！」	Yingning sees you and doubles up with laughter, and it is a good while before she can speak: "You cannot hide it either! The eyes, it is in the eyes!"
 嬰寧又笑了。有些笑，是哭過以後才會的。	Yingning laughed again. There is a kind of laughter one learns only after crying.
 嬰寧小院	Yingning's Little Yard
 嬰寧忽然不笑了。你這才發現，她不笑的時候，眼睛裡有很多水。「我是狐狸生的，」她說，「生下來就交給鬼母，養了我十幾年。她一個人睡在山裡，沒有人可憐她。我笑，是怕人看出來。」	All at once Yingning is not laughing. You notice for the first time how much water there is in her eyes when she is not. 'I was born of a fox,' she says, 'and given to a ghost to bring up. She was my mother for more than ten years. She lies in the hills all alone, and no one pities her. I laugh so that people shan't see.'
@@ -7008,6 +7028,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 展昭捧著盟書，眼眶一紅：「五弟，你的仇，有人替你報了。」他把盟書收好，向你深深一揖。	Zhan Zhao holds the pact, his eyes reddening: "Fifth Brother, someone has avenged you." He puts the pact away and bows deeply to you.
 展昭搖搖頭：「學劍先學膽，你膽識還不夠，練我的劍法反而害了你。」	Zhan Zhao shakes his head: "To learn the sword, first learn courage. You haven't the nerve yet, and my swordplay would only harm you."
 展昭明知是計，仍然獨自赴約。陷空島上機關重重，處處是陷阱暗道。盧方等幾位哥哥起初不知道五弟做了這事，見展昭找上門來，又急又愧。	Knowing it for a trap, Zhan Zhao went alone all the same. Hollow Island was full of contrivances, pitfalls and hidden passages at every turn. Lu Fang and the elder brothers had not known what their youngest had done and, when Zhan Zhao came to their door, were both anxious and ashamed.
+展昭望了一眼你額上的青痕，目光在你腰間停了一停，才拱一拱手：「鎮上人多，兵刃收好。」	Zhan Zhao glances at the blue mark on your brow, and his eyes rest a moment on your belt before he salutes: "There are many people in this town. Keep your blade put away."
 展昭望著窗外，自言自語：「陷空島……遲早要走一趟。」	Zhan Zhao looks out of the window and murmurs to himself: "Hollow Island... sooner or later I'll have to make the trip."
 展昭用一塊軟布輕輕抹拭手上的寶劍。	Zhan Zhao gently wipes the treasured sword in his hands with a soft cloth.
 展昭皺眉道：「襄陽王暗藏謀反的盟書，就在他府裡的沖霄樓上。五弟白玉堂要去盜，被我攔住了——樓前是銅網陣，機關厲害得很。若有懂機關消息的人，先破了陣，再去取盟書……」	Zhan Zhao frowns: "The Prince of Xiangyang keeps his treasonous pact hidden in the Tower That Pierces the Clouds in his palace. Fifth Brother Bai Yutang wanted to steal it, and I stopped him; before the tower is the Copper Net Array, and its mechanisms are deadly. If someone who understood mechanisms and triggers broke the array first, and then went for the pact..."
@@ -7444,13 +7465,19 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 店家道：「客官，報曉的雞沒了，今早沒雞吃。」	The keeper says: 'Sir, the dawn rooster is gone. No chicken this morning.'
 店家道：「那雞是我從小養大的，天天四更叫我起床。如今我天天睡過頭。你要是見到那賊，叫他賠！」	The innkeeper says: 'I raised that cock from a chick, and he woke me at the fourth watch every day. Now I oversleep every morning. If you see that thief, tell him to pay up!'
 店小二	Waiter
+店小二一見你，先提來一桶清水擱在腳邊：「不是叫您洗手，是怕您乾著。」	The waiter sees you and first of all sets a pail of clean water at your feet: "It is not to wash your hands. I was afraid you might be dry."
+店小二仰著頭：「客官，低頭，低頭！……唉，那道門楣，這個月撞壞第三回了。」	The waiter cranes his neck: "Mind your head, mind your head! ...Ah. That is the third time this month for that lintel."
+店小二壓低了嗓子：「客官的耳朵……我小聲些，我小聲些。裡邊有張靠窗的桌子，清靜。」	The waiter drops his voice: "Those ears of yours... I'll speak softly, I'll speak softly. There is a table by the window, where it is quiet."
 店小二壓低聲音：「客官想發財？鎮上的零碎活兒，小的這裡收柴，木匠楊老闆收沙，賺個飯錢罷了。真要賺大錢，就得出門闖闖：聽過路的客人說，有座縣城的衙門口常貼著懸賞告示，那裡的鏢局也常缺人押鏢；南邊有個賣油的老頭兒，挑一擔油跑一趟腿也給錢；還有人說，海船載一船果子出海，回來就發了大財。哪裡？小的也只是聽說，得您自己去找。」	The waiter lowers his voice: "You want to get rich, sir? Odd jobs in town: I buy firewood here, and Boss Yang the carpenter buys sand; enough for a meal, that's all. For real money you've got to go out and try your luck: travellers say there's a county town whose yamen always has bounty notices posted, and the escort agency there is often short of men; down south there's an old oil seller who pays you just to carry a load of oil on an errand; and someone said a ship took a cargo of fruit to sea and came back rich. Where? I've only heard tell; you'll have to find out yourself."
 店小二大叫：「客官！打壞東西要賠的！」	The waiter shouts: "Sir! You pay for anything you break!"
 店小二拿了條乾布迎上來：「客官快進來躲躲雨！先喝碗熱茶暖暖身子。」	The waiter comes up with a dry cloth: "Come in out of the rain, sir! Have a bowl of hot tea first to warm up."
 店小二捧了壺好酒過去：「展爺，掌櫃說請您喝。」展昭含笑道謝，又倒了一杯給你。	The waiter brings over a pot of good wine: "Master Zhan, the manager says it's on him." Zhan Zhao smiles his thanks and pours you a cup too.
 店小二揉揉眼睛：「客官這麼晚還出來？小心點呀，聽說晚上有黑影在屋頂飛來飛去。」	The waiter rubs his eyes: "Out so late, sir? Be careful. They say a dark shape flies over the rooftops at night."
 店小二用毛巾擦擦桌子，偷偷望了窗邊那位藍衫客人一眼。	The waiter wipes a table with his towel and steals a glance at the guest in blue by the window.
+店小二看了你一眼，又看了一眼，端來的茶斟出了杯子：「客、客官，笑一笑就好，別多笑。」	The waiter looks at you, and looks again, and pours the tea over the rim: "H-honoured guest, one smile is plenty. Please not too many."
 店小二立刻湊過來：「客官餓了？試試我們的饅頭和燒雞，打 list 看價錢！」	The waiter is at your side at once: "Hungry, sir? Try our steamed buns and roast chicken. Type list to see the prices!"
+店小二等你開口點菜，等得靠著門框打了個盹，醒來正好聽見你說第一個字。	The waiter waits for you to order, waits so long that he dozes off against the door post, and wakes just in time for your first word.
+店小二繞到你背後看了一眼，又繞回來：「客官……要不要把樑上那一間收拾出來？」	The waiter walks round to look at your back, and comes round again: "Would you... like me to make up the space on the rafters?"
 店門口拴著幾匹馬，停著兩頂轎子。掌櫃的手裡拿著一本簿子，記著各處的路程。	Several horses are tied at the door and two sedan chairs stand waiting. The keeper holds a register with the distances to every place.
 府前告狀人	Petitioner at the Gate
 府前大街	Prefecture Main Street
@@ -7543,11 +7570,13 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 張旺笑道：「客官過江？夜裡涼，艙裡睡。」	Zhang Wang smiles: 'Across the river, sir? It's cold at night. Sleep in the cabin.'
 張果老	Zhang Guolao
 張果老倒騎著驢，回頭笑道：「好哇！凡人之中，也有渡得過海的！」	Riding backwards, Zhang Guolao looks round and laughs: "Well, well! Even among mortals there's one who can cross the sea!"
+張果老倒騎著驢，看了你很久：「活得長不難，難的是活得有滋味。你學會了沒有？」	Old Zhang Guo, backwards on his donkey, looks at you for a long time: "To live long is not hard. What is hard is to live with relish. Have you learnt that yet?"
 張果老倒騎著驢，瞇眼看你：「龍伯國的？你家祖上釣走了六隻鰲，岱輿、員嶠兩座仙山沒人馱，漂到北極，沉了。仙人搬家的，數也數不清。上帝一怒，把你們一代一代縮小，縮到今天這樣。」	Old Zhang Guo, backwards on his donkey, squints at you: "Of Longbo? Your forefathers fished off six of the turtles. Two of the isles had no one to carry them, drifted to the north and sank, and the immortals who had to move house were past counting. Heaven was angry and made you smaller, age by age, down to what you are."
 張果老嘆口氣：「力氣大不是錯，不知道自己力氣大，才是。金鰲島岸邊伏著一隻老鰲，當年六個兄弟都被釣走了，就剩牠。幾千年了，沒有人跟牠說過一句話。」	Old Zhang Guo sighs: "To be strong is no fault. Not to know how strong you are, that is. On the shore of Golden Turtle Isle lies an old turtle. All six of its brothers were taken, and it was left. In some thousands of years nobody has said one word to it."
 張果老噴了一口水，紙驢變成真驢，馱著你踏浪而行，轉眼就到了岸邊。	Zhang Guolao sprays a mouthful of water, the paper donkey becomes a real one, and it carries you striding over the waves; in a moment you're at the shore.
 張果老把紙驢摺起來，放進了箱子裡。	Zhang Guolao folds up his paper donkey and puts it away in a box.
 張果老拍拍驢屁股：「上帝把你們縮小，不是罰你們，是等你們長大。你今天就長了一寸，我看見了。」	Old Zhang Guo pats the donkey's rump: "Heaven did not make you small to punish you. It was waiting for you to grow. You grew an inch today. I saw it."
+張果老的驢一看見你就往後退。老人拍拍牠：「別怕，今天沒帶釣竿。」	Old Zhang Guo's donkey sees you and backs away. The old man pats it: "Don't be afraid. No fishing rod today."
 張果老道：「我這驢，日行萬里，不騎的時候摺起來放在箱子裡，要騎時噴口水，又變成驢了。要回岸上，我載你一程。」	Zhang Guolao says: "This donkey of mine covers ten thousand li a day. When I'm not riding it, I fold it up and keep it in a box; when I want to ride, I spray it with water and it's a donkey again. If you want to go back to shore, I'll give you a ride."
 張橫	Zhang Heng
 張橫哼著一支江上的老調子，手裡磨著一把板刀。	Zhang Heng hums an old river tune and whets a broad knife.
@@ -7594,6 +7623,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 張鐵匠接過鐵，叮叮噹噹打了一陣：「拿去！這把劍包你用得順手。」	Zhang the blacksmith takes the iron and hammers away, clang clang: "There! This sword will sit sweetly in your hand."
 張鐵匠擦著汗：「聽說有個國，全國的人都打鐵，打出來的東西會冒電光，還會自己長本事。」他打了幾錘，又說：「打鐵的，誰沒有想過呢。」	The smith wipes his face. 'They say there is a country where everyone works iron, and what they make spits lightning, and gets better by itself.' A few strokes later: 'Mind you, what smith hasn't dreamed of it?'
 張鐵匠看了看你的手，停下鎚子：「好一雙巧手！學打鐵吧（learn 張鐵匠 鍛造），將來或許能接我的班。」	Zhang the blacksmith looks at your hands and stops his hammer: "What clever hands! Learn smithing (learn Zhang the blacksmith Smithing), and you might take over from me one day."
+張鐵匠看了看你的手，把自己的手伸出來比了比，咧嘴笑了：「總算有一雙比我還粗的。」	Smith Zhang looks at your hands, holds his own out beside them, and grins: "At last, a pair rougher than mine."
+張鐵匠看見你額上的青痕，把鐵鎚倒過來，雙手遞給你看：「祖師爺家的人。您看，我這柄還使得嗎？」	Smith Zhang sees the blue mark on your brow, turns his hammer round and offers it to you with both hands: "Of our founder's own house. Would you look at it? Will this one do?"
 張鐵匠瞄了你的手一眼：「這雙手是做活的手，學手藝一定比別人快。」	Zhang the blacksmith glances at your hands: "Those are working hands. You'll learn a craft faster than most."
 張鐵匠道：「上回那幾塊鐵不錯。往後再有鐵礦，五塊一批送來，我按批給錢。」	Zhang the blacksmith says: "That iron last time was good. From now on, when you find more ore, bring it five lumps at a time and I'll pay by the batch."
 張開	spread
@@ -9434,7 +9465,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 楊老闆	Boss Yang
 楊老闆壓低聲音：「聽說那邊的修士，手上戴一個戒指，一屋子的東西都收得進去。」他看看自己堆滿貨的舖子，嘆了口氣。	Boss Yang lowers his voice. 'They say the cultivators over there wear a ring on one finger, and a whole houseful of things goes into it.' He looks round his crammed shop, and sighs.
 楊老闆把貨架上的繩索重新捲好。	Boss Yang coils the ropes on the shelf neatly again.
+楊老闆拿著尺，量到你肩膀就夠不著了：「衣裳要另外算布錢。鞋……鞋我想想辦法。」	Boss Yang's ruler gets as far as your shoulder and no further: "For clothes I must charge extra cloth. For shoes... I shall think of something about shoes."
 楊老闆收沙、店小二收柴，都是小本生意的開始。	Boss Yang buys sand and the waiter buys firewood: every small business starts somewhere.
+楊老闆的眼睛亮了：「南海的綃有沒有？有多少，我收多少！……沒有？那算了，珠子也不要，叫人哭出來的東西，我不收。」	Boss Yang's eyes light up: "Have you any gauze from the southern sea? I'll take all there is! ...None? Never mind. And no pearls either. I do not buy what somebody had to weep for."
 楊雄	Yang Xiong
 楊雄|李應|恩人	Yang Xiong|Li Ying|Benefactor
 楊雄抱拳：「兄弟請了。」	Yang Xiong salutes: 'Well met, brother.'
@@ -9504,8 +9537,10 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 樵夫指路	A Woodcutter Shows the Way
 樵夫摘下斗笠。火柱滅了，嶺上只剩下一頂燒焦的九雲冠。「我爹說，他是個好官。」樵夫把它埋在松樹底下，又回頭望了望你：「好官，也會站錯地方嗎？」	The woodcutter takes off his hat. The pillars are out, and only a scorched nine-cloud cap is left. 'My father said he was a good official.' He buries it under a pine and looks round at you: 'Can a good official stand in the wrong place?'
 樵夫擺手：「嶺上去不得，去不得。」	He waves his hand: 'Don't go up, don't go up.'
+樵夫放下斧頭，往旁邊挪出半截樹樁：「聽你走路的聲音，就知道是山裡人。坐。」	The woodcutter lays down his axe and makes room on the stump: "I knew you for hill folk by your step. Sit."
 樵夫放下斧頭：「我是個砍柴的，你莫要叫我神仙。」	The woodcutter sets down his axe: "I'm just a woodcutter; don't go calling me an immortal."
 樵夫看見你的耳朵，把斧頭往身後藏了藏，臉紅了：「林族的？我……我也是要吃飯的。我砍的都是枯了的，活的，我捨不得。」	The woodcutter sees your ears, puts his axe behind his back and goes red: "Of the forest folk? I... I have to eat too. I only fell the dead ones. The living ones I have not the heart to."
+樵夫看見你的耳朵，把斧頭往身後藏了藏：「我只砍枯的……你、你替我跟牠們說一聲。」	The woodcutter sees your ears and puts his axe behind his back: "I only fell the dead ones... Would you, would you tell them so for me?"
 樵夫給的松子，剩了一顆。你還沒想好要種在哪裡。	One is left of the woodcutter's pine seeds. You have not made up your mind where to plant it.
 樵夫蹲在那塊新土旁邊，看了又看：「等它長到能砍的時候，我孫子都老了。」他想了想，又笑了，「那就不砍了吧。」	The woodcutter squats by the fresh earth and looks and looks: "By the time it is fit to fell, my grandson will be old." He thinks about it, and laughs: "Then let it not be felled."
 樵夫道：「他走的時候，囑咐那個挑擔的師弟：『要是有妖精捉住師父，你就說老孫是他大徒弟。』都被趕走了，還說這個。」	The woodcutter says: 'As he went he told the one with the load: if a demon takes Master, say that Old Sun is his eldest disciple. Sent away, and still he said that.'
@@ -10039,6 +10074,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 法海嘆道：「人妖殊途，豈可共處？」	Fahai sighs: "Men and demons walk different paths; how can they live together?"
 法海把一隻缽盂交給你：「到保安堂去，趁她不備，把缽盂往她頭上一罩，用力按住，千萬不可放手。」	Fahai gives you an alms bowl: "Go to the Bao'an Pharmacy, catch her off guard, clap the bowl down over her head and press hard. Whatever you do, don't let go."
 法海接過缽盂，裡面盤著一條七八寸長的白蛇，頭還昂著望許宣。他把缽盂埋在湖邊，壘起一座七層寶塔，名叫雷峰塔：「西湖水乾，江湖不起，雷峰塔倒，白蛇出世。」	Fahai takes the bowl; inside lies a white snake seven or eight inches long, its head still raised towards Xu Xuan. He buries the bowl by the lake and raises a seven-storey pagoda over it, named Leifeng Pagoda: "When West Lake runs dry and the rivers no longer rise, when Leifeng Pagoda falls, the white snake shall come forth."
+法海的念珠停了一停：「施主身上有些狐氣。」他看了看你的眼睛，又把念珠捻了下去，「倒是乾淨的。去吧。」	Fahai's beads stop for a moment: "There is a breath of fox about you." He looks into your eyes, and the beads move on. "But a clean one. Go your way."
 法海道：「保安堂裡那白衣婦人，是西湖中修行千年的白蛇，那青衣丫鬟是青魚所化。她們雖說沒害人，可人妖殊途，日子久了，許宣必遭其害。老衲有一隻缽盂，施主若肯相助，悄悄拿去，罩在那婦人頭上，她便現出原形。」	Fahai says: "The woman in white at the Bao'an Pharmacy is a white snake that has cultivated a thousand years in West Lake, and the maid in green is a green fish transformed. They may not have harmed anyone, but men and demons walk different paths, and in time Xu Xuan will surely come to harm. This old monk has an alms bowl. If you'll help, benefactor, take it quietly and clap it over the woman's head, and she'll show her true form."
 法臺上燭火發綠，一個桃木人貼著黃紙，紙上是包大人的生辰八字，眼睛、心口都釘著針。你拔出第一根，香爐裂了；拔出第二根，那道士「啊」的一聲，捂住了自己的眼睛。	The candles on the altar burn green. A peachwood man wears a yellow paper with the hour of Lord Bao's birth, and there are needles in the eyes and the heart. You draw the first, and the censer cracks. You draw the second, and the priest cries out and claps his hands to his own eyes.
 法華寺	Fahua Temple
@@ -10685,6 +10721,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 牧羊女低下頭，用袖子擦了擦眼角。	The shepherdess lowers her head and wipes her eyes with her sleeve.
 牧羊女含淚拿出一封信交給你：「你肯替我送信？洞庭湖的南岸有一棵大橘樹，鄉人叫它社橘。你到樹下，解下腰帶，換上別的東西綁著，然後在樹上叩三下，自然有人出來接應。這封信，千萬別丟了。」	The shepherdess, in tears, takes out a letter and gives it to you: "You'll carry my letter? On the south shore of Lake Dongting there is a great orange tree the villagers call the Shrine Orange. Go to the tree, take off your belt, tie on something else instead, then knock three times on the trunk, and someone will come out to meet you. Whatever you do, don't lose this letter."
 牧羊女忍不住哭了：「我是洞庭龍君的小女兒，父母把我嫁給涇川龍君的次子。夫婿浪蕩，又聽信婢僕，對我一天比一天壞……公婆偏袒兒子，把我趕到這裡牧羊。洞庭離這裡不知多遠，連一封家書都送不回去。」	The shepherdess can't hold back her tears: "I am the youngest daughter of the Dragon Lord of Dongting. My parents married me to the second son of the Dragon Lord of Jingchuan. My husband is a wastrel and listens to the servants, and treats me worse every day... his parents take their son's side and drove me out here to herd sheep. Dongting is who knows how far, and I can't even send a letter home."
+牧羊女抬起頭，看見你頸側的鱗，眼睛紅了：「你……你身上有海的味道。」	The shepherdess looks up and sees the scales at your neck, and her eyes redden: "You... you smell of the sea."
 牧羊女搖搖頭：「這不是羊，是雨工。」你問雨工是什麼，她說：「是雷霆一類的東西。」	The shepherdess shakes her head: "These aren't sheep; they're rain workers." You ask what rain workers are, and she says: "Things of the thunder kind."
 牧羊女摸了摸身邊的羊，那羊抬頭看了看天。	The shepherdess strokes the sheep beside her, and it looks up at the sky.
 牧羊女望著湖面，輕輕嘆了一口氣。	The shepherdess gazes at the lake and sighs softly.
@@ -10887,6 +10924,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 王子喬吹起笙來，笙聲清亮，像鳳凰在雲裡叫。	Wang Ziqiao plays the sheng, its notes clear like a phoenix calling in the clouds.
 王子喬把笙舉到唇邊，又放下：「我成仙的時候，也有一個名字沒敢帶走。今晚我要叫一叫他。」	Wang Ziqiao lifts the pipes to his lips and puts them down again: "When I became an immortal there was one name I did not dare take with me. Tonight I shall call it."
 王子喬放下笙，對你微微一笑。	Wang Ziqiao lowers his sheng and smiles faintly at you.
+王子喬放下笙，看看你，又看看身邊的白鶴：「牠問我，你是哪一家的。」	Wang Ziqiao lowers his pipes and looks at you, and then at the white crane beside him: "It asks me whose child you are."
 王子喬望著山下的燈火，輕聲道：「三十餘年了……」	Wang Ziqiao gazes at the lights below the mountain and says softly: "Over thirty years now..."
 王子喬輕聲道：「活得長的人，朋友總是先走。日子一久，就不敢再交朋友了。這是長生最難的一關，比飛升還難。江邊有一座新墳，埋著一個很會聽琴的人，他只活了二十幾歲。去叫叫他的名字吧。世上每有一個人記得，他就還沒有走完。」	Wang Ziqiao says softly: "For one who lives long, his friends are always the first to go, and after a while he dares make no more. That is the hardest gate of long life, harder than rising to heaven. By the river is a new grave. A man lies there who knew how to listen to a lute, and he lived some twenty years. Go and call him by his name. As long as one person remembers, he has not gone the whole way."
 王子喬道：「你下山時，替我告訴我家裡人：七月七日，在緱氏山頭等我。」	Wang Ziqiao says: "When you go down the mountain, tell my family for me: on the seventh day of the seventh month, wait for me on the summit of Goushi Mountain."
@@ -10934,6 +10972,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 王教頭吹熄了兩盞燈，叫徒弟們早點睡：「明早雞一叫就起來紮馬步！」	Instructor Wang blows out two lamps and sends his pupils to bed: "Up at cockcrow tomorrow for horse stance!"
 王教頭拍拍你的肩膀：「好！膽色有了，以後練功就快些。」	Instructor Wang pats you on the shoulder: "Good! Now you have nerve, your training will go faster."
 王教頭拍拍你的肩：「好樣的！鎮上的人都記著你。」	Instructor Wang pats your shoulder: "Well done! The townsfolk won't forget you."
+王教頭退後兩步才看見你的臉：「好大的個子！力氣我不擔心，我擔心我的木人。」	Instructor Wang has to step back twice to see your face: "What a size! I am not worried about your strength. I am worried about my wooden dummy."
 王教頭道：「城外的野狗又多起來了，咬傷了好幾個挑夫。去打五隻回來，鎮上湊了點錢給你。」	Instructor Wang says: "The wild dogs outside town are multiplying again; they've bitten several porters. Go and kill five. The town's put together a little money for you."
 王教頭隨手一推，木人樁轉了好幾圈。	Instructor Wang gives the wooden dummy a casual push, and it spins round several times.
 王朝、馬漢、張龍、趙虎四人原是佔山的好漢，見包公清正廉明，甘願投到他手下做差役。從此開封府大堂上，四人分列兩旁，喊一聲『威武』，堂下罪人膽戰心驚。	Wang Chao, Ma Han, Zhang Long and Zhao Hu had been outlaws on a mountain; seeing how upright and clean Bao was, they gladly became his constables. From then on they stood in two rows in the Kaifeng hall, and when they cried out together the guilty below shook.
@@ -11719,6 +11758,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 秋先作了個揖：「張家莊就在隔壁。好漢千萬小心。」	Qiu Xian bows: "The Zhang estate is right next door. Do be careful, good sir."
 秋先嘆道：「那張委是城裡宦家子弟，帶著一班閒漢，要強買我的園子，我不肯，他便說要來把花都打個稀爛。老漢一把年紀，擋也擋不住。若有好漢替我除了這個禍害……」	Qiu Xian sighs: "That Zhang Wei's the son of an official family in town; he came with a pack of idlers wanting to force me to sell my garden, and when I refused he said he'd come and smash every flower to pulp. At my age I can't stop him. If some good man would rid me of this curse..."
 秋先對著一株牡丹作了個揖，口裡念著：「花萬歲，花萬歲。」	Qiu Xian bows to a peony, murmuring: "Long live the flowers, long live the flowers."
+秋先抱著花鋤，看了你好一會兒：「你走過來的時候，我的花都朝你那邊側了一側。」	Qiu Xian hugs his hoe and looks at you for a good while: "When you came over, my flowers all leaned a little your way."
 秋先拿著竹竿把一隻鳥兒趕開，又去澆花。	Qiu Xian shoos a bird away with a bamboo pole and goes back to watering.
 秋先放下水桶，一口吳音：「客官看花就看，只是覅要攀折。」	Qiu Xian sets down his bucket and says in a soft Wu accent: "Look at the flowers all you like, sir, only dinnae pick them."
 秋先笑道：「花開一度，不知費多少工夫。我看花，比看我自己的命還要緊。」	Qiu Xian smiles: "Who knows how much work goes into one blooming. I care more for my flowers than for my own life."
@@ -12506,11 +12546,13 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 老人把袋口紮緊，低聲問：「先生有刀沒有？」東郭先生的手在抖	The old man ties the bag tight, and asks low: 'Have you a knife?' Master Dongguo's hands are shaking
 老人拿石子往池心一丟，半天才聽見一聲悶響。	The old man tosses a pebble into the pool, and a dull sound comes back only after a long while.
 老人搖頭道：「好條獨龍岡，偏生出祝家這三個魔頭。」	The old man shakes his head: "Such a fine ridge as Dulong, and it had to spawn those three demons of the Zhu family."
+老人收了拳，你向他一揖，他還你一揖；你再揖，他擺擺手：「行了行了，我這把腰，經不起。」	The old man ends his boxing. You bow, and he bows back. You bow again, and he waves his hand: "Enough, enough. This back of mine cannot stand it."
 老人收了拳，扶著膝蓋喘了一會兒，才對你笑：「早。」	The old man ends his form, holds his knees and gets his breath, and only then smiles at you. 'Morning.'
 老人放下柴擔：「客人是外鄉來的吧？這裡的路，可不能亂走。」	The old man sets down his load: "You're not from these parts, are you? You can't go wandering about on the roads here."
 老人沒有笑。「我也是，」他說，「我打到第十年，才發現，欺負我的那些人，早就不記得我了。」	The old man does not laugh. 'It was the same with me,' he says. 'It took me ten years to find out that the ones who pushed me around had long forgotten me.'
 老人的臉色變了。他一揮手，甲士衝了進去。牆頭上有個黑影一閃，箭像雨一樣追了過去，都落在空的地方。	The old man's face changes. He waves his hand, and the mailed men rush in. A dark shape flickers on the wall. The arrows chase it like rain, and all fall where no one is.
 老人看了看自己的手：「我年輕的時候，一步就上得了城牆。你別看我現在這樣。」他想了想，「不對，你看看，看看也好。」	The old man looks at his hands. 'When I was young I could be on top of that wall in one step. Never mind how I look now.' He thinks. 'No. Do mind. It is good for you to look.'
+老人看著你捏緊又鬆開的拳頭，笑了笑：「年輕的時候，我也是這樣，手比腦子先到。」	The old man watches your fist close and open again, and smiles: "I was like that when I was young. The hand got there before the head."
 老人看著你，等你回答。雞在旁邊啄米。	The old man looks at you and waits. Beside him the chickens peck.
 老人看著遠處的炊煙，看了一會兒：「那你要比他們活得久一點。」他停了停，「也不要久太多。」	The old man looks for a while at the smoke of the breakfast fires. 'Then you must live a little longer than they do.' He pauses. 'But not too much longer.'
 老人聽完，用拐杖敲敲布袋：「你說牠剛才在這裡面？我不信。這麼大的狼，這麼小的袋子。除非，再裝一次給我看看。」狼想也沒想，就鑽了進去。	The old man hears it all and taps the bag with his stick: 'You say it was in there? I don't believe it. Such a big wolf, and such a small bag. Unless you do it again, and let me see.' And without a thought the wolf creeps in.
@@ -12524,6 +12566,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 老人道：「要過山，得借鐵扇公主的芭蕉扇，一扇熄火，二扇生風，三扇下雨。」	He says: 'To cross you need Princess Iron Fan's palm fan: one wave puts out the fire, two bring wind, three bring rain.'
 老人道：「這村裡的路，喚做盤陀路，容易入得來，只是出不去。地下都埋著竹籤、鐵蒺藜，走差了，踏著飛籤，准定送命。」	The old man says: "The road in this village is called the coiling path; easy to get into, but you can't get out. Bamboo spikes and iron caltrops are buried all over; take a wrong turn, step on a spike, and you're dead for sure."
 老人道：「這裡葬的都是好漢。」	He says: 'Only heroes are buried here.'
+老人陪你站了一會兒，兩個人都沒說話。過了很久，他才說：「這樣的早晨，你還看得到很多個呢。真好。」	The old man stands beside you for a while, and neither of you speaks. After a long time he says: "You have a great many mornings like this one still to see. That is good."
 老人點點頭，慢慢地走回石凳邊坐下。	The old man nods, and walks slowly back to his stone bench.
 老僧	Old Monk
 老僧合十道：「施主，可曾見過兩隻石獸？」	The old monk presses his palms together: "Benefactor, have you seen two stone beasts?"
@@ -12574,6 +12617,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 老婆婆	Old Woman
 老婆婆把另一根鐵杵遞給你：「磨吧。不許說話，不許走開。」	The old woman hands you another iron pestle: "Grind. No talking, no leaving."
 老婆婆把手一攤，掌心裡躺著一根亮晶晶的繡花針：「看，磨成了。」再一眨眼，老婆婆和大石都不見了，只有那根針留在你手裡。紫霄宮那邊，傳來一聲悠長的鐘響。	The old woman opens her hand; in her palm lies a shining embroidery needle: "See, it's done." In the blink of an eye the old woman and the great stone are both gone, and only the needle is left in your hand. From the Purple Cloud Palace comes a long, ringing bell.
+老婆婆抬頭看了看你的手掌，點點頭，又低下頭去磨。	The old woman looks up at your palms, nods, and bends to her grinding again.
 老婆婆磨著鐵杵，嚓、嚓、嚓。	The old woman grinds the iron pestle, scrape, scrape, scrape.
 老婆婆道：「磨針呀。這根鐵杵，磨細了，就是一根繡花針。」她抬頭看你一眼：「你不信？那你坐下來陪我磨一會兒，一句話也別說。」	The old woman says: "Grinding a needle. Grind this iron pestle thin enough, and it's an embroidery needle." She glances up at you: "Don't believe me? Then sit and grind with me a while, and don't say a word."
 老婆婆頭也不抬：「年輕人，又是學道學不下去，要下山的吧？」	The old woman doesn't look up: "Young one, another who can't keep on studying the Way and wants to go down the mountain?"
@@ -12607,6 +12651,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 老河兵磕了磕煙袋：「凡河中失石，當求之於上流。石頭又硬又重，沙子又鬆又輕，水沖不動石頭，反沖石頭底下的沙，在石頭前面沖出個坑。坑大了，石頭就往前一翻，掉進坑裡。這麼一翻再翻，石頭就倒著往上游去了。往下游找，固然顛倒；在原地挖，不更顛倒麼？」	The old river soldier knocks out his pipe: "Whenever stone is lost in a river, look for it upstream. Stone is hard and heavy and sand loose and light; the water can't move the stone, so it scours the sand under it and digs a hole in front of it. When the hole's big enough, the stone tips forward into it. Tip after tip, the stone goes backwards upstream. Searching downstream is upside down, sure; but digging where they fell, isn't that even more so?"
 老漁翁	Old Fisherman
 老漁翁一邊補網一邊哼著漁歌。	The old fisherman hums a fishing song as he mends his net.
+老漁翁把魚簍往身後挪了挪，有點不好意思：「這個……這裡頭，沒有你認識的吧？」	The old fisherman shifts his basket behind him, a little abashed: "There is... nobody in here that you know, is there?"
+老漁翁看看你，又看看自己的漁船，悄悄把纜繩多繞了兩圈。	The old fisherman looks at you, and then at his boat, and quietly gives the rope two more turns.
 老漁翁瞇起眼：「水裡有一種金色的大鯉魚，我釣了一輩子，只見過一回。要釣牠，得是真正的高手。」	The old fisherman narrows his eyes: "There's a big golden carp in these waters. I've fished all my life and seen it only once. To catch it you'd have to be a true master."
 老漁翁道：「釣魚講究一個靜字。手裡有竿，身邊有水，耐著性子就是了。釣得多了，自然知道魚在哪裡。我教你些門道，魚竿也賣給你。」	The old fisherman says: "Fishing is all about stillness. Rod in hand, water beside you, and patience; that's all. Fish enough and you'll know where they are. I'll teach you some of the knack and sell you a rod too."
 老爺	your honour
@@ -12760,9 +12806,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 胡大夫	Dr Hu
 胡大夫一邊秤藥一邊搖頭：「練武的人，八十歲前就差那麼一口氣的，我見過太多了。脈象都好得很，人就是老了。」	Doctor Hu shakes his head over his scales. 'Fighting men who are one breath short at eighty: I've seen so many. The pulse is splendid. It's only that the man is old.'
 胡大夫把草藥攤開聞了聞：「成色不錯。」數了錢給你。	Dr Hu spreads the herbs out and sniffs them: "Good quality." He counts out the money.
+胡大夫按著你的脈，數著數著，自己先屏住了氣：「……跳了。好傢伙，我還以為你沒了。」	Dr Hu takes your pulse, and counts, and finds that he is holding his own breath: "...There it goes. Good heavens, I thought I had lost you."
 胡大夫搗著藥，口中唸唸有詞：「當歸三錢，川芎二錢……」	Dr Hu pounds medicine, muttering: "Three qian of angelica, two of lovage..."
 胡大夫替你把了一下脈，微微一笑：「心性溫和，是學醫的好材料。有空來幫我採藥吧（quest 胡大夫）。」	Dr Hu takes your pulse and smiles: "A gentle nature, good stuff for a healer. Come and help me gather herbs when you're free (quest Dr Hu)."
 胡大夫看了你一會兒：「你身上有股藥香，心又軟，學醫事半功倍。」	Dr Hu looks at you a while: "You carry a scent of herbs, and you have a soft heart. You'd learn medicine twice as fast."
+胡大夫笑瞇瞇地說：「你姓什麼不要緊。我姓胡，這街上的人，也沒少拿我這個姓開玩笑。」	Dr Hu beams: "Your surname does not matter. Mine is Hu, which sounds just like 'fox', and this street has had its fun with me too."
 胡大夫道：「草藥嘛，城外山上自己去採，不花錢；懶得跑的，向我買也行，我櫃裡有。」	Dr Hu says: "Herbs? Go and gather them yourself in the hills outside town; it costs nothing. If you can't be bothered to go, you can buy from me; I keep some in the cabinet."
 胡大夫道：「藥舖裡的草藥又不夠了。城外山野裡搜一搜（按「動手」→「搜索」），常能找到草藥，採三份來，我照價收。」	Dr Hu says: "The pharmacy's short of herbs again. Search the hills and fields outside town (tap Do, then Search) and you'll often find herbs. Gather three and I'll pay the going rate."
 胡屠戶	Butcher Hu
@@ -13093,6 +13141,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 莫邪劍	Moye sword
 莫邪咬著牙道：「楚王叫我丈夫鑄劍，三年才成。他知道楚王怒他遲了，必殺他，就只獻了雌劍，把雄劍藏了起來。臨走時對我說：『出戶望南山，松生石上，劍在其背。』楚王果然殺了他。我兒子赤，眉間廣尺，發誓要為父報仇……可我們找遍了南山，也找不到那口劍。」	Moye grits her teeth: "The King of Chu ordered my husband to forge swords, and it took three years. He knew the king was angry at the delay and would surely kill him, so he presented only the female sword and hid the male one. When he left he told me: 'Go out the door and look to the southern hills; a pine grows on a stone; the sword is at its back.' The king did kill him. My son Chi, a foot between his brows, has sworn to avenge his father... but we've searched every inch of the southern hills and can't find the sword."
 莫邪喃喃道：「出戶望南山，松生石上，劍在其背……」	Moye murmurs: "Go out the door and look to the southern hills; a pine grows on a stone; the sword is at its back..."
+莫邪抬起頭，看見那道牛角似的青痕，手裡的火鉗頓了一頓：「打鐵的人，都是從你們家開始的。」	Moye looks up and sees the mark like an ox's horns, and the tongs in her hand stop: "All who work iron began with your house."
 莫邪抬起頭：「你也是來找劍的？」	Moye looks up: "Are you here looking for the sword too?"
 莫邪道：「你若找到了那口雄劍，交給我兒子赤吧。」	Moye says: "If you find that male sword, give it to my son Chi."
 菜園	Vegetable Garden
@@ -13378,6 +13427,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 蝦兵打量你：「南海來的？你們那裡有個老故事。從前有個鮫人上岸，住在一戶人家裡，天天賣綃。臨走的時候，向主人要了一個盤子，哭了一場，滿盤都是珠子，送給主人。」	The shrimp soldier looks you over: "From the southern sea? They tell an old tale there. A merman once came ashore and lodged with a family, selling gauze day after day. When it was time to leave he asked his host for a dish, and wept, and the dish was full of pearls, and he gave it to them."
 蝦兵把那顆珠子舉到眼前看了又看，還給了你：「這一顆不賣的。賣得掉的，就不是這種珠子了。」	The shrimp soldier holds the pearl up to his eye, looks and looks, and gives it back: "This one is not for sale. If it could be sold, it would not be this kind."
 蝦兵撓撓鬚：「我當兵當了三百年，就沒哭出過一顆珠子。龍王說，鮫人哭的不是傷心，是捨不得。你有沒有捨不得的人？夜裡到海上去，靜靜地想一想。」	The shrimp soldier scratches a feeler: "Three hundred years a soldier and I never wept one pearl. The Dragon King says that merfolk do not weep for sorrow, but because they cannot bear to part. Is there anyone you could not bear to part from? Go out on the sea at night and think of it quietly."
+蝦兵的長槍一下子放了下來：「自己人！南海那邊，潮水還好嗎？」	The shrimp soldier's spear comes down at once: "One of ours! How is the tide, down in the southern sea?"
 蝦兵道：「大禹爺治水剩下的一塊鐵，放在那兒幾千年，沒人動得了。他來的前幾天，它自己就開始發光。龍婆說，東西也會等人。」	The shrimp soldier says: 'A lump of iron left over from Great Yu and the flood. It lay there thousands of years and nobody could shift it. A few days before he came it began to shine. The Dragon Mother says things wait for people too.'
 蝦兵道：「龍王有令，猴子不許進宮！」	He says: 'The Dragon King's orders: no monkeys in the palace!'
 蟋蟀	crickets
@@ -14989,7 +15039,10 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 錢掌櫃	Shopkeeper Qian
 錢掌櫃劈哩啪啦地撥著算盤，口中唸唸有詞。	Shopkeeper Qian clatters away at his abacus, muttering to himself.
 錢掌櫃從櫃檯底下抽出一封信：「茉花村丁家莊有筆賬要對，替我把信送到丁家大廳。路上小心。」	Shopkeeper Qian pulls a letter from under the counter: "There's an account to settle with the Ding estate at Jasmine Village. Take this letter to the Ding family's main hall for me. Careful on the road."
+錢掌櫃把剛收的銀子又咬了一遍：「對不住，客官，對不住。家傳的規矩，見了生得好看的，要多驗一回。」	Manager Qian bites the silver he has just taken a second time: "Forgive me, forgive me. It is a rule in my family: with a handsome guest, test it twice."
 錢掌櫃把錢箱鎖好，又拉了拉鎖頭，打了個大呵欠。	Shopkeeper Qian locks the cash box, tugs at the lock again, and gives a huge yawn.
+錢掌櫃撥了半天算盤，擦了擦額頭：「客官要是存個三五百年……這利錢，小號實在付不起。」	Manager Qian works his abacus for a long time and wipes his forehead: "If you should wish to leave it here for three or five hundred years... this house really could not pay the interest."
+錢掌櫃難得站起身來：「君子國的客官，連帳都不用對。這話我開莊三十年，只對你們說過。」	Manager Qian, for once, gets up from his chair: "For a guest from the Gentlemen's Land I need not even check the count. In thirty years I have said that to none but your people."
 錢掌櫃點點頭，撥了幾下算盤：「辛苦了，這是腳錢。」	Shopkeeper Qian nods and flicks a few beads on his abacus: "Thanks for your trouble; here's your fee."
 錢莊	money shop
 錢莊|存錢|取錢	bank|deposit|withdraw
@@ -15626,6 +15679,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 青青世界|這裡	Green Green World|this place
 青青低聲對白娘子說：「姐姐，那老和尚又在寺門口看我們了。」	Qingqing whispers to Lady White: "Sister, that old monk is watching us from the temple gate again."
 青青原野	Green Green Plain
+青青從頭到腳打量你，哼了一聲，聲音卻軟了：「狐狸啊。算了，總比和尚好。」	Qingqing looks you over from head to foot and snorts, but her voice has softened: "A fox. Oh well. Better than a monk."
 青青急道：「那法海老和尚非要拆散我姐姐和許官人，說我們是妖！我姐姐修行千年，從沒害過一個人。你若肯在他動手之前報個信，叫我們快逃，我們一輩子記著你的恩！」	Qingqing says urgently: "That old monk Fahai is set on parting my sister and Master Xu; he says we're demons! My sister has cultivated a thousand years and never harmed a soul. If you'll warn us before he strikes, so we can flee, we'll remember your kindness all our lives!"
 青青拉著你的袖子：「求你了，趕在那老和尚之前！」	Qingqing tugs at your sleeve: "Please, get there before that old monk!"
 青青瞪了你一眼：「你不會是那個老和尚派來的吧？」	Qingqing glares at you: "You wouldn't have been sent by that old monk, would you?"

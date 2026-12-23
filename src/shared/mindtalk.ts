@@ -94,14 +94,14 @@ export function promptSmall(game: Game, w: Wonder, en: boolean): Line[] {
   return [{ role: "system", content: systemSmall(en) }, { role: "user", content: [`他是${n.name}（${n.gender === "male" ? "男" : "女"}）：${n.desc.slice(0, 70)}`, `懂得的事：${k.knows.slice(0, 6).join("、")}`,
     ((l) => (l.books.length ? `出自《${l.books[0]}》，照原著的為人。${l.tales[0] ? `往事：${l.tales[0].slice(0, 90)}` : ""}` : ""))(loreOf(n)), tiesFor(n, w.said, 2),
     ...[n.greet, ...(n.chat ?? [])].filter(Boolean).slice(0, 2).map((x) => `他平日的口氣：${x!.slice(0, 60)}`), w.k.endsWith("@+") ? "他把玩家當朋友。" : w.k.endsWith("@-") ? "他對玩家有怨氣。" : "",
-    raceOf(game, w.uid),
+    raceOf(game, w.uid, n),
     w.k.startsWith("own:") ? `他記得玩家：${memoriesOf(game, n.id, w.uid).slice(-3).map((x) => deedText(x)).join("；") || "不認得"}` : "",
     ...turns.map((x) => `剛才玩家說：${x.said.slice(0, 40)}；他答：${flat(x.zh.replace(/\{0\}/g, "$N"), 50)}`),
     /^(?:ask|own|say):/.test(w.k) ? `現在玩家對他說：「${w.said}」` : w.k.startsWith("give:") ? `現在玩家送他「${w.said}」，他收下了。` : `現在玩家對他做了這個動作：${w.said}`].filter(Boolean).join("\n") }];
 }
 
 /** What he sees of the player, where it is out of the common. */
-const raceOf = (game: Game, uid: string): string => { const r = C.races.get(game.players.get(uid)?.character?.race ?? ""); return r?.look ? `玩家是${r.name}：${r.look}（不必每次提起）` : ""; };
+const raceOf = (game: Game, uid: string, n: NpcDef): string => { const r = C.races.get(game.players.get(uid)?.character?.race ?? ""); return r?.look ? `玩家是${r.name}：${r.look}（不必每次提起）${n.greets?.[r.id] ? `他見到這一族時說過：${n.greets[r.id]!.slice(0, 60)}` : ""}` : ""; };
 /** What the model is told: who he is, how he talks, what he may speak of, and what just happened. */
 export function promptFor(game: Game, w: Wonder, system = SYSTEM): Line[] {
   const s = bodyOf(game, w.npc)!, n = s.def, p = game.players.get(w.uid), m = p?.martial, c = clockAt(game.time);
@@ -118,7 +118,7 @@ export function promptFor(game: Game, w: Wonder, system = SYSTEM): Line[] {
       said.length ? `他以前這樣回過別人（保持一致，不要重複）：\n${said.map((x) => `- ${x.zh}`).join("\n")}` : "",
       `地方：${place}，${c.night ? "夜裡" : "白天"}`,
       near.length ? `旁邊的人：\n${near.map((x) => `- ${x.def.name}：${flat(x.def.desc, 40)}`).join("\n")}` : "旁邊沒有別人（by 寫 null）。", m ? `玩家在江湖上的名頭：${rankOf(m.exp, m)}${(m.virtue ?? 0) > 50 ? "，有俠名" : (m.virtue ?? 0) < -50 ? "，名聲不好" : ""}` : "",
-      raceOf(game, w.uid),
+      raceOf(game, w.uid, n),
       w.k.endsWith("@+") ? "他把這個玩家當朋友。" : w.k.endsWith("@-") ? "他對這個玩家有怨氣。" : "",
       w.k.startsWith("own:") ? `他記得這個玩家的事（這一句只對他說，要提到其中一件；沒有就說不認得）：\n${memoriesOf(game, n.id, w.uid).map((x) => `- ${deedText(x)}`).join("\n") || "- 沒有"}` : "",
       w.npc.startsWith("@") ? "他本人暫時不在，你替他說句得體的場面話，不要替他許諾或透露他的私事。" : "",

@@ -3838,3 +3838,24 @@ test("every people but the commonest has two stories of its own, one after the o
     assert.ok(C.items.get(b.reward.item.id).desc, `${b.id}: the keepsake has a line`);
   }
 });
+
+test("one of the old books' peoples is noticed: another greeting the first time, the usual one after, and an answer when asked", async () => {
+  const { FIRST_SIGHT } = await import("../dist/shared/data/firstsight.js");
+  for (const [race, lines] of Object.entries(FIRST_SIGHT)) {
+    assert.ok(C.races.has(race), race);
+    for (const [id, line] of Object.entries(lines)) assert.equal(C.npcs.get(id)?.greets?.[race], line, `${race}: ${id}`);
+  }
+  for (const r of C.races.list()) if (r.id !== "human") assert.ok(FIRST_SIGHT[r.id].xiaoer, `${r.id} is noticed at the inn`);
+  const g = new Game("guide"), p = hero(g);
+  const smithy = g.world.places.findRoom("smithy"), smith = C.npcs.get("zhangtiejiang");
+  const [dx, dy, dir] = [[1, 0, "e"], [-1, 0, "w"], [0, 1, "s"], [0, -1, "n"]].find(([x, y]) => g.world.placeAt(smithy.x - x, smithy.y - y));
+  const walkIn = () => { p.x = smithy.x - dx; p.y = smithy.y - dy; g.time += 5; const r = g.apply({ type: "move", player: "p", dir }); assert.equal(r.ok, true, r.message); return r.events.map((e) => e.text).join("\n"); };
+  p.character.race = "jiuli";
+  const first = walkIn(), second = walkIn();
+  assert.ok(first.includes("祖師爺家的人") && !first.includes(smith.greet));
+  assert.ok(second.includes(smith.greet) && !second.includes("祖師爺家的人"));
+  assert.match(g.apply({ type: "ask", player: "p", target: "張鐵匠", topic: "九黎族" }).message, /祖師爺家的人/);
+  p.character.race = "human";
+  assert.ok(walkIn().includes(smith.greet));
+  assert.doesNotMatch(g.apply({ type: "ask", player: "p", target: "張鐵匠", topic: "人類" }).message, /祖師爺/);
+});

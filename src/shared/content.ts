@@ -41,6 +41,7 @@ import { RECIPES } from "./data/recipes.js";
 import { GENDERS, RACES } from "./data/races.js";
 import { SKILLS } from "./data/skills.js";
 import { COMMON_TOPICS, NPCS, NPCS_MORE } from "./data/npcs.js";
+import { FIRST_SIGHT } from "./data/firstsight.js";
 
 export interface TileDef {
   id: string;
@@ -150,7 +151,10 @@ export const C = {
   races: new Registry<RaceDef>("races", RACES),
   genders: new Registry<GenderDef>("genders", GENDERS),
   skills: new Registry<SkillDef>("skills", SKILLS),
-  npcs: new Registry<NpcDef>("npcs", [...NPCS, ...NPCS_MORE]),
+  npcs: new Registry<NpcDef>("npcs", [...NPCS, ...NPCS_MORE].map((n) => {
+    const own = Object.entries(FIRST_SIGHT).filter(([, l]) => l[n.id]).map(([race, l]) => [race, l[n.id]!]);
+    return own.length ? { ...n, greets: Object.fromEntries(own) } : n;
+  })),
   topics: new Registry<TopicDef>("topics", Object.entries(COMMON_TOPICS).map(([id, answer]) => ({ id, answer }))),
   /** Hand-made places over the seed world (towns). */
   places: new Registry<PlaceDef>("places", PLACES),

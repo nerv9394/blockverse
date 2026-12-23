@@ -34,7 +34,7 @@ export const TEXT_PATHS: Record<string, string[]> = {
   items: ["name", "desc"],
   liquids: ["name"],
   meals: ["name", "text", "end"],
-  npcs: ["name", "title", "desc", "greet", "chat.[]", "defend.[]", "moves.[].text", "ask.{key}", "ask.*", "ferry.label", "ferry.text",
+  npcs: ["name", "title", "desc", "greet", "greets.*", "chat.[]", "defend.[]", "moves.[].text", "ask.{key}", "ask.*", "ferry.label", "ferry.text",
     "master.accept", "master.needAttr.refuse", "master.needCultivator", "master.needExp.refuse", "master.needQuest.refuse",
     "master.virtue.refuse", "recruit.refuse", "recruit.text", "weapon.name", "cricket.name"],
   places: ["name", "rooms.*.name", "rooms.*.desc", "rooms.*.finds.text"],

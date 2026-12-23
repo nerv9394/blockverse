@@ -34,7 +34,7 @@ import { allOf, asWord, circlesOf } from "../shared/rules/ties.js";
 import { priceTo, standIn, deedText, examList, feeling, memoriesOf, teachList } from "../shared/rules/kin.js";
 import { ASKED, advise, isQuestion, type Advice, type AdviceCtx } from "../shared/advice.js";
 import { aiAvailability, aiReady, aiStart, aiPick, aiSpeak, aiStop, aiWarm, aiWatch, aiWhy } from "./ai.js";
-import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
+import { DIRS, describeRoom, ownSight, type DirId } from "../shared/rooms.js";
 import { CURRENT_GEN, key } from "../shared/world.js";
 import { TRAVEL, destinations, quote, stationHere, stationName } from "../shared/rules/travel.js";
 import { walledIn } from "../shared/rules/recall.js";
@@ -596,6 +596,9 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   // the words, clamped to a few lines until tapped; the sky shows in the band and the ways round in the exits, so the panel
   // stays short and is never cut mid-line over the history (owner 2026-12-17: 「太多 overlap」)
   if (v.desc) { const d = out(v.desc, "desc"); d.onclick = () => { d.classList.toggle("open"); sceneMore(); }; }
+  // what only one of your people sees here (種族, owner 2026-12-23)
+  const own = ownSight(game.world, p.x, p.y, p.character?.race);
+  if (own) out(tr("〔{0}所見〕{1}", C.races.get(p.character!.race)?.name, own), "own");
   // the box under the banyan says what it is for (owner 2026-12-18): the 意見箱 in the public world, a 留言箱 elsewhere
   if (game.world.placeAt(p.x, p.y)?.text?.board) {
     const b = out(tr(boxNote(game)), "sys boxnote"); b.onclick = () => run("read");

@@ -34,6 +34,7 @@ import type { ConditionDef, LiquidDef } from "./rules/body.js";
 import type { TraitDef } from "./character.js";
 import type { VerbDef } from "./commands.js";
 import { TILES } from "./data/tiles.js";
+import { OWN_SIGHTS, type OwnSight } from "./data/ownsights.js";
 import { LONGLIFE, type LongVolume } from "./data/longlife.js";
 import { GEAR, SETS, withGrades } from "./data/gear.js";
 import { ITEMS } from "./data/items.js";
@@ -160,6 +161,7 @@ export const C = {
   places: new Registry<PlaceDef>("places", PLACES),
   /** Wild room text, by tile id. */
   roomtexts: new Registry<WildText>("roomtexts", ROOM_TEXTS),
+  sights: new Registry<OwnSight>("sights", OWN_SIGHTS),
   /** The twelve 時辰, in order. */
   shichen: new Registry<ShichenDef>("shichen", SHICHEN),
   /** Command words: each record is a command and every way of saying it. */
@@ -210,6 +212,10 @@ export function checkContent(): string[] {
     need(allRooms.has(c.room), `saga ${s.id}: room ${c.room}`);
     for (const q of c.quests ?? []) need(C.quests.has(q), `saga ${s.id}: quest ${q}`);
     for (const n of c.people ?? []) need(C.npcs.has(n), `saga ${s.id}: npc ${n}`);
+  }
+  for (const s of C.sights.list()) {
+    need(allRooms.has(s.id), `sight ${s.id}: no such room`);
+    for (const r of Object.keys(s.by)) need(C.races.has(r), `sight ${s.id}: race ${r}`);
   }
   need(C.npcs.list().some((n) => n.sagas), "sagas: nobody tells them");
   for (const n of C.npcs.list()) if (n.ally?.way === "power") need(!!n.ally.degree && C.degrees.has(n.ally.degree), `npc ${n.id}: ally degree ${n.ally.degree}`);

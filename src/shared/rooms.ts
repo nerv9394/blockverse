@@ -52,6 +52,11 @@ export interface RoomSource {
   isTown(x: number, y: number): boolean;
 }
 
+/** What only one of this people sees here (C.sights), or nothing. */
+export function ownSight(world: RoomSource, x: number, y: number, race: string | undefined): string | undefined {
+  return C.sights.get(world.placeAt(x, y)?.room ?? "")?.by[race ?? ""];
+}
+
 export function describeRoom(world: RoomSource, x: number, y: number, scene: Scene | undefined): RoomView {
   const seed = world.seed;
   const getTile = (x: number, y: number) => world.get(x, y);

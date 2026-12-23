@@ -561,3 +561,5 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   (唐敖, 張果老, 王子喬, 蝦兵, 君子國 merchant, 樵夫). Each ends in a keepsake with a line of its own (`ItemDef.desc`). tools/playquests.mjs plays them as that people.
 - First sight (data/firstsight.ts, 2026-12-23): six people a race greet it with a line of their own (`NpcDef.greets`) instead of `greet`, the first time and again
   after 1,800 ticks; the same line answers 「種族」 or the name of one's people, and is told to the AI. Everyone starts with a line from 店小二.
+- Own sights (data/ownsights.ts, `C.sights`, 2026-12-23): five places a people, one of them in 青石鎮, where the scene card has a line only that people sees
+  (`ownSight` in rooms.ts). Words only: no gain, and no riddle's answer in them.

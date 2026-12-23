@@ -3859,3 +3859,16 @@ test("one of the old books' peoples is noticed: another greeting the first time,
   assert.ok(walkIn().includes(smith.greet));
   assert.doesNotMatch(g.apply({ type: "ask", player: "p", target: "張鐵匠", topic: "人類" }).message, /祖師爺/);
 });
+
+test("each people sees something of its own in five places, one of them in the town, and nobody else sees it", async () => {
+  const { ownSight } = await import("../dist/shared/rooms.js");
+  const g = new Game("guide"), at = (id) => g.world.places.findRoom(id);
+  for (const r of C.races.list()) {
+    const mine = C.sights.list().filter((s) => s.by[r.id]);
+    if (r.id === "human") { assert.equal(mine.length, 0); continue; }
+    assert.equal(mine.length, 5, r.id);
+    assert.ok(mine.some((s) => { const c = at(s.id); return Math.abs(c.x) + Math.abs(c.y) < 12; }), `${r.id}: one in 青石鎮`);
+    for (const s of mine) { const c = at(s.id); assert.equal(ownSight(g.world, c.x, c.y, r.id), s.by[r.id]); assert.equal(ownSight(g.world, c.x, c.y, "human"), undefined); }
+  }
+  assert.equal(ownSight(g.world, 5000, 5000, "hill"), undefined);
+});

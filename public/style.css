@@ -635,6 +635,8 @@ body[data-sky="dusk"] .scenebox .band { background: linear-gradient(180deg, #5a2
 .scenebox .band::after { background: linear-gradient(180deg, rgba(12, 10, 8, .05) 0, rgba(12, 10, 8, .5) 70px, rgba(12, 10, 8, .6) 55%, rgba(12, 10, 8, .35) 85%, rgba(12, 10, 8, .15)); }
 .scenebox .scene > p, .scenebox .scene .tapword, .scenebox .scene .title { text-shadow: 0 1px 2px #000, 0 0 4px #000, 0 0 10px rgba(0, 0, 0, .7); }
 .scenebox .scene > .desc { color: #fffaf0; }
+/* what only your people see */
+.scenebox .scene > .own, .log .scene.past > .own { margin-top: 6px; padding-left: 10px; border-left: 2px solid #8fd0b0; color: #c9f0dc; }
 .scenebox .sys { color: #e6d8b8; }
 .scenebox .scene > .folkline { color: #c4e8d8; }
 .scenebox .exits { color: #9fe0c4; }

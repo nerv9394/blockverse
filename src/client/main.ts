@@ -15,7 +15,7 @@ import { QUEST_MAX, actives, closerOf, type QuestDef } from "../shared/quests.js
 import type { SagaChapter, SagaDef } from "../shared/data/sagas.js";
 import { degreeNames, virtueName, formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
 import { TICK_MS, clockAt, formatClock, skyLine, weatherAt, weatherLine } from "../shared/time.js";
-import { npcLabel, npcTopics, teachesAfter, type NpcDef } from "../shared/npcs.js";
+import { bedPrice, npcLabel, npcTopics, teachesAfter, type NpcDef } from "../shared/npcs.js";
 import { artLevel, basicSkills, isBasic, pointsFor, skillName } from "../shared/skills.js";
 import { FLY_NEILI } from "../shared/rules/xian.js";
 import { effLevel, canRaise } from "../shared/martial.js";
@@ -2520,13 +2520,16 @@ function mainChips(): Chip[] {
   if (Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) now.push(cmd(tr("全部撿起"), "get all"));
   if (!m.fight && !m.journey && walledIn(game, p)) now.push(cmd(tr("脫困"), "recall", "primary"));
   const eat = !m.fight ? quickEat(p, m) : undefined;
-  if (eat) now.push(eat);
+  if (eat) now.push(lead ? { ...eat, cls: "" } : eat); // beside 帶路 a small one, so both are in sight
+  // worn out where there is a bed
+  else if (!m.fight && !m.busy && m.jing.cur < Math.min(30, m.jing.max * 0.3) && folkHere(p).some((n) => n.id === m.master || (bedPrice(n) !== undefined && m.money >= bedPrice(n)!))) now.push(cmd(tr("睡一覺"), "sleep", lead ? "" : "primary"));
   // a beginner always has the way shown, also with an errand in hand that is not walked to
   if (!m.fight && (actives(m.quests).length ? !lead && m.exp < BEGINNER : !!nextGuide() || m.exp < BEGINNER)) now.push(cmd(tr("指引"), "guide"));
   // the one you fight, after the 絕招
   if (m.fight) { const foe = game.npcsAt(p.x, p.y).find((n) => n.s.id === m.fight?.target); if (foe) now.push({ label: tr("{0}…", foe.def.name), cls: "person", onTap: () => npcChips(foe.def) }); }
   return now;
 }
+const folkHere = (p: Player) => game.npcsAt(p.x, p.y).map((n) => n.def);
 let foughtOnce = false;
 /** Buttons in one row of the deck. */
 const DECK_COLS = 4;
@@ -2578,7 +2581,7 @@ function footChips(p: Player): Chip[] {
 /** May a recent command be offered again here: not what only shows something, nor what needs someone who is not here. */
 function canAgain(line: string): boolean {
   const verb = line.split(" ")[0];
-  if (/^(perform|use|exert|halt|score|skills|hp|help|guide|recall|retreat|siege|report|team|follow|guard|estimate|choose|block|evade|rush|giveup|quest|apprentice|saga|post|read|inventory|recipes|gain|who|rank|gift)$/.test(verb)) return false;
+  if (/^(perform|use|exert|halt|score|skills|hp|help|guide|recall|retreat|siege|report|team|follow|guard|estimate|choose|block|evade|rush|giveup|sleep|quest|apprentice|saga|post|read|inventory|recipes|gain|who|rank|gift)$/.test(verb)) return false;
   const p = me();
   const here = game.npcsAt(p.x, p.y);
   if (/^(ask|learn|fight|kill|apprentice|hire|gamble|cricket|recruit|ferry|give)$/.test(verb)) return here.some((n) => line.includes(n.def.name));
@@ -2618,8 +2621,9 @@ function restChips(): void {
   const have = Object.keys(p.inventory).filter((id) => p.inventory[id] > 0).map((id) => C.items.get(id)!).filter((it) => it?.food);
   const one = (label: (n: string) => string) => (it: (typeof have)[number]): Chip => ({ label: `${label(tr(it.name))}×${p.inventory[it.id]}`, onTap: keep(`eat ${it.name}`) });
   const med = have.filter((it) => it.food!.heal || it.food!.cure).map(one((n) => tr("敷{0}", n))), food = have.filter((it) => !it.food!.heal && !it.food!.cure).map(one((n) => tr("吃{0}", n)));
-  if (!med.length && !food.length && m.neili < 20) popNote += tr("\n身上沒有吃的，也沒有藥。站著不動，氣和精也會慢慢回復。");
-  setChips([...sec(tr("藥"), med), ...sec(tr("吃的"), food), ...sec(tr("內功"), m.neili >= 20 ? [{ label: tr("運氣療傷"), onTap: keep("exert") }] : []), back]);
+  if (!med.length && !food.length && m.neili < 20) popNote += tr("\n身上沒有吃的，也沒有藥。站著不動，氣和精也會慢慢回復；到客店、車馬行或者自己師父那裡睡一覺，回得最快。");
+  const bed = folkHere(p).some((n) => n.id === m.master || bedPrice(n) !== undefined) ? [{ label: tr("睡一覺"), onTap: () => { run("sleep"); showMain(); } }] : [];
+  setChips([...sec(tr("歇息"), bed), ...sec(tr("藥"), med), ...sec(tr("吃的"), food), ...sec(tr("內功"), m.neili >= 20 ? [{ label: tr("運氣療傷"), onTap: keep("exert") }] : []), back]);
 }
 
 
@@ -2933,6 +2937,7 @@ function npcChips(n: NpcDef, group?: string): void {
     ...sec(tr("找他辦事"), [
     ...quests,
     ...(n.ferry ? [{ label: tr(n.ferry.label ?? "坐船"), cls: "primary", onTap: () => { run(`ferry ${n.name}`); showMain(); } }] : []),
+    ...((n.id === m.master ? 0 : bedPrice(n)) !== undefined ? [{ label: n.id === m.master ? tr("睡一覺") : tr("睡一覺 {0}", formatMoney(bedPrice(n)!)), onTap: done("sleep") }] : []),
     ...(n.travel ? [{ label: tr("坐轎…"), onTap: () => rideChips(n, "jiao") }, { label: tr("騎馬…"), onTap: () => rideChips(n, "ma") }] : []),
     ...(n.arena ? [{ ...cmd(n.arena === "tower" ? tr("闖陣・第 {0} 尊", nextRung(m)) : m.dabi?.week === weekOf(game.time) && m.dabi.round > 0 ? tr("上台・第 {0} 場", m.dabi.round + 1) : tr("上台"), "trial"), cls: "primary" }] : []),
     ...(n.ranks ? [cmd(tr("高手榜"), "rank"), ...(rankIn(game, ME) ? [{ label: tr("領賀禮"), cls: m.gifted === weekOf(game.time) ? "back" : "primary", onTap: keep("gift") }] : [])] : []),

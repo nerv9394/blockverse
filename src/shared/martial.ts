@@ -11,7 +11,7 @@ export interface Pool { cur: number; eff: number; max: number }
 
 export interface SkillState { lv: number; pts: number }
 
-export type BusyKind = "dazuo" | "tuna";
+export type BusyKind = "dazuo" | "tuna" | "sleep";
 
 export interface Martial {
   /** 經驗: from combat (and later quests). Caps skill levels. */
@@ -263,6 +263,20 @@ export function recover(m: Martial, attrs: Attributes, time: number, blocked?: S
 export const MEDITATE_MIN = 10;
 export const MEDITATE_PER_TICK = 10;
 
+/** Heartbeats a sleep takes; it brings back the whole of 精 氣 神, about four times as fast as standing about. */
+export const SLEEP_TICKS = 8;
+/** One heartbeat asleep; true on waking. */
+export function sleepStep(m: Martial): boolean {
+  const b = m.busy!;
+  b.left -= 1;
+  for (const pool of [m.jing, m.qi, m.shen]) {
+    if (pool.eff < pool.max) pool.eff = Math.min(pool.max, pool.eff + 1);
+    pool.cur = b.left <= 0 ? Math.max(pool.cur, pool.eff) : Math.min(Math.max(pool.cur, pool.eff), pool.cur + Math.ceil(pool.max / SLEEP_TICKS));
+  }
+  if (b.left > 0) return false;
+  delete m.busy;
+  return true;
+}
 export interface BusyStep { done: boolean; grew?: "neili" | "shen"; capped?: boolean }
 
 /** 氣 (or 精) pressed into one more point of 最大內力 (最大神) once the pool is full to twice its maximum: cheap at first,

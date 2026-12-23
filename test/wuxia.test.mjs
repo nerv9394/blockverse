@@ -3891,3 +3891,26 @@ test("a greeting is said once in a while, not at every step in", () => {
   const walkIn = () => { p.x = at.x; p.y = at.y + 1; return g.apply({ type: "move", player: "p", dir: "n" }).events?.map((e) => e.text).join("\n") ?? ""; };
   assert.ok(walkIn().includes(line)); assert.ok(!walkIn().includes(line)); g.time += 100; assert.ok(walkIn().includes(line));
 });
+
+test("a sleep: paid at an inn, free at one's master's, nowhere else; it brings back 精 氣 神, and the pillow's dream still comes", () => {
+  const g = new Game("guide"), p = hero(g), m = p.martial, at = (id) => { const s = g.npcs.get(id); p.x = s.x; p.y = s.y; };
+  const act = (a) => g.apply({ player: "p", ...a }, 0), rest = () => { let n = 0; while (m.busy && n < 100) { act({ type: "tick" }); n++; } return n; };
+  m.jing.cur = 1; m.money = 1000; m.exp = 500;
+  at("quanweng"); assert.equal(act({ type: "sleep" }).ok, false, "not in the street");
+  at("xiaoer"); const r = act({ type: "sleep" }); assert.ok(r.ok, r.message); assert.equal(m.money, 950);
+  assert.equal(act({ type: "move", dir: "e" }).ok, false, "asleep");
+  assert.equal(rest(), 8); assert.equal(m.jing.cur, m.jing.eff);
+  assert.equal(act({ type: "sleep" }).ok, false, "wide awake");
+  at("ouyangchun"); m.jing.cur = 1; assert.equal(act({ type: "sleep" }).ok, false, "not a stranger's");
+  assert.ok(act({ type: "apprentice", target: "歐陽春" }).ok); assert.ok(act({ type: "sleep" }).ok); assert.equal(m.money, 950); act({ type: "halt" }); assert.ok(!m.busy);
+  at("lvweng"); act({ type: "ask", target: "呂翁", topic: "枕" }); assert.ok(p.inventory.qingcizhen);
+  at("xiaoer"); m.jing.cur = 1; const d = act({ type: "sleep" }); assert.ok(d.ok);
+  assert.equal(m.quests.list.find((x) => x.id === "lv-huangliang").progress, 1); assert.equal(m.money, 950, "a dream costs nothing");
+});
+test("an errand to kill someone far too strong says so", () => {
+  const g = new Game("guide"), p = hero(g), m = p.martial; m.quests = { list: [], done: Object.fromEntries(C.quests.filter((q) => q.guide !== undefined).map((q) => [q.id, 1])) };
+  m.exp = 800; const s = g.npcs.get("zhanzhao"); p.x = s.x; p.y = s.y;
+  const r = g.apply({ type: "quest", player: "p", target: "展昭" }, 0); assert.match(r.message, /南門山賊[^]*(勝算不大|送死)/);
+  m.quests.list = []; m.exp = 60_000; for (const k of ["unarmed", "dodge", "parry", "force"]) m.skills[k] = { lv: 80, pts: 0 };
+  assert.doesNotMatch(g.apply({ type: "quest", player: "p", target: "展昭" }, 0).message, /勝算不大|送死/);
+});

@@ -11,6 +11,7 @@ export const COMMON_TOPICS: Record<string, string> = {
 export const NPCS: NpcDef[] = [
   {
     id: "xiaoer", name: "店小二", ids: ["xiao er", "xiaoer", "waiter"], gender: "male", tags: ["鎮民", "商人"],
+    lodge: 50,
     desc: "一個二十來歲的年輕人，肩上搭著條白毛巾，手腳勤快，對誰都笑容滿面。",
     home: { tile: "inn" },
     greet: "「客官，裡邊請！住店還是吃飯呀？」",
@@ -18,7 +19,7 @@ export const NPCS: NpcDef[] = [
     ask: {
       "展昭|南俠|藍衫客": "「窗邊那位展爺？他住了好幾天了，每天都坐在那裡擦他那把劍，出手又闊綽，是個好人。」",
       "消息|rumors|news": "「最近鎮上多了很多江湖人物，連北俠都在城隍廟借宿，你說奇不奇？過路的客人還說，有座景陽岡上出了吊睛白額大蟲，好些人折在那裡；又聽說應天府要開科取士，讀書人都往那邊趕。茶館的說書先生知道的更多，他什麼書都說得出來。」",
-      "住店|食嘢|吃東西|吃飯": "「小店的饅頭和燒雞最出名！打 list 看看價錢吧。」",
+      "住店|食嘢|吃東西|吃飯": "「上房一晚五十文，睡醒了精神百倍（按「睡一覺」）。小店的饅頭和燒雞也出名，打 list 看看價錢吧。」",
       // owner 2026-12-16: a newcomer should hear that money lies further out, never where or how much
       "發財|賺錢|搵錢|差事|銀子": "店小二壓低聲音：「客官想發財？鎮上的零碎活兒，小的這裡收柴，木匠楊老闆收沙，賺個飯錢罷了。真要賺大錢，就得出門闖闖：聽過路的客人說，有座縣城的衙門口常貼著懸賞告示，那裡的鏢局也常缺人押鏢；南邊有個賣油的老頭兒，挑一擔油跑一趟腿也給錢；還有人說，海船載一船果子出海，回來就發了大財。哪裡？小的也只是聽說，得您自己去找。」",
     },
@@ -3394,6 +3395,7 @@ export const NPCS: NpcDef[] = [
   // ---------- 東京 (world generation 45): city folk ----------
   {
     id: "fanlou-jiubao", name: "樊樓酒保", ids: ["jiu bao", "酒保", "跑堂"], gender: "male", tags: ["鎮民", "商人"],
+    lodge: 80,
     desc: "樊樓的酒保，肩上搭著一條白手巾，一口氣報得出幾十樣菜名。",
     home: { room: "bj_fanlou" },
     greet: "樊樓酒保一聲吆喝：「客官樓上請！要酒要菜，只管吩咐！」",
@@ -3846,6 +3848,7 @@ export const NPCS: NpcDef[] = [
   },
   {
     id: "wuyongjz", name: "江州酒保", ids: ["jiu bao", "酒保"], gender: "male", tags: ["商人"],
+    lodge: 80,
     desc: "潯陽樓的酒保，肩上搭著白毛巾。",
     home: { room: "jzh_xunyang" },
     greet: "酒保迎上來：「客官樓上請，江景最好！」",
@@ -3883,6 +3886,7 @@ export const NPCS: NpcDef[] = [
   },
   {
     id: "zhuojun-jiubao", name: "樓桑村酒保", ids: ["jiu bao", "酒保"], gender: "male", tags: ["商人"],
+    lodge: 80,
     desc: "村中酒店的掌櫃，一張圓臉，笑口常開。",
     home: { room: "zhj_inn" },
     greet: "酒保笑道：「客官喝一碗？當年劉關張三位就是在小店相識的哩！」",
@@ -4423,6 +4427,7 @@ export const NPCS: NpcDef[] = [
   },
   {
     id: "shizilou-jiubao", name: "獅子樓酒保", ids: ["shizilou jiubao", "獅子樓酒保"], gender: "male", tags: ["鎮民"],
+    lodge: 80,
     desc: "獅子樓的酒保，說起那天還在發抖。",
     home: { room: "yg_shizi" },
     greet: "酒保道：「客官樓上請……那窗口別靠太近。」",
@@ -4459,6 +4464,7 @@ export const NPCS: NpcDef[] = [
   },
   {
     id: "zhujia-dianjia", name: "祝家店店家", ids: ["zhujia dianjia", "祝家店店家"], gender: "male", tags: ["鎮民"],
+    lodge: 80,
     desc: "獨龍岡下祝家店的店家，一臉晦氣。",
     home: { room: "zj_road" },
     greet: "店家道：「客官，報曉的雞沒了，今早沒雞吃。」",

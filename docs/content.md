@@ -577,3 +577,7 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   練功 / 差事 (`nearWork`) / 故事 with names and 座標; the 軍師 names masters too; the book list says how far off each book begins.
 - 狸力 (450, w gate) and 犰狳 (700, e gate) with 王教頭's 翻地的狸力 and 裝睡的犰狳 fill the gap between 狌狌 (200) and 長右 (1000). 南門山賊 is offered from 800 經驗: at 200 it was lost 30 times of 30; at
   1,000 with a sword and arts at 20 it is won about 8 times of 10.
+- From 1,000 to 8,000 (lived through by a disciple of 歐陽春 under the real rules, 2026-12-23): about 6 hours by fighting and training alone. What held it back was 精, so one can sleep now: `sleep` (睡一覺, 住店) at
+  anyone with `NpcDef.lodge` (店小二 50 文, five 酒保 80), any 車馬行 (60), or free at one's own master's; 8 ticks bring back all of 精 氣 神. Sleeping also answers a riddle that waits for 「睡」 (黃粱一夢).
+- `gapOf` (rules/party.ts) now weighs the whole fight: chance to land, harm with the weapon in hand, armour, and how much each can take. 1 is even: `node tools/odds.mjs` fights 900 fights to check (under 0.67 won
+  about 9 of 10, 1.5 to 4 one in ten). 估量, the 軍師 and the question before 殺 go by it, and an errand to kill someone past 1.5 says so when it is given (`tooStrong`).

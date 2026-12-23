@@ -57,6 +57,8 @@ export interface NpcDef {
   ferry?: { to: string; price?: number; text: string; label?: string };
   /** A 車馬行 (owner 2026-12-15): hires out sedan chairs and horses to any other station one has stood at (rules/travel.ts). */
   travel?: boolean;
+  /** Has a bed to let: 文 for a sleep (`sleep`, 住店). Every 車馬行 has one too (`bedPrice`). */
+  lodge?: number;
   /** Tells the 話本: a player may begin following a book here (rules/saga.ts). */
   sagas?: boolean;
   /** Sells the throne to one with a post and silver enough (`buythrone`, rules/throne.ts). */
@@ -148,6 +150,8 @@ export function npcMatches(n: NpcDef, word: string): boolean {
 }
 
 /** The answer to `ask <npc> about <topic>`, or null if it knows nothing of it. */
+/** What a sleep costs under this one's roof; undefined: no bed here. */
+export const bedPrice = (n: NpcDef): number | undefined => n.lodge ?? (n.travel ? 60 : undefined);
 export function npcAnswer(n: NpcDef, topic: string): string | null {
   const hit = (k: string) => names(topic, k);
   for (const c of C.topics.list()) {

@@ -25,8 +25,11 @@
 \n記下的線索：	\nClues noted:
 \n說書先生在{0}，按「帶路」自己走過去。	\nThe storyteller is {0}; tap "Lead the way" to walk there.
 \n身上沒有吃的，也沒有藥。站著不動，氣和精也會慢慢回復。	\nYou have no food and no medicine. Stand still and vigour and essence come back slowly.
+\n身上沒有吃的，也沒有藥。站著不動，氣和精也會慢慢回復；到客店、車馬行或者自己師父那裡睡一覺，回得最快。	\nYou have no food and no medicine. Standing still, Vitality and Essence come back slowly. A sleep at an inn, a carriage house or your own master's is the quickest.
 \n這次開頁之後：答了 {0} 句，{1} 次沒答成。	\nSince this page was opened: {0} answers, {1} times nothing came.
 \n（{0}打量你一眼，沒有再說下去。這件事你還扛不起，經驗到 {1} 再來。）	\n({0} looks you over and says no more. This is beyond you yet. Come back when your experience is {1}.)
+\n（{0}比你高明，現在去勝算不大。任務會一直留著，不急。）	\n({0} is better than you, and your chances are poor for now. The errand will keep, so there is no hurry.)
+\n（{0}遠比你厲害，現在去是送死。先練好功夫，任務會一直留著。）	\n({0} is far stronger than you, and to go now is to die. Train first. The errand will keep.)
 \n（動手之前，先按對方→「估量」看看他有多強。氣快見底了就按「逃走」。錢存進錢莊就不會丟。先按「休養」把傷養好，再練幾級功夫去找他算帳。）	\n(Before a fight, tap the other one, then Size up, to see how strong they are. When your Vitality runs low, tap Flee. Money in the bank is not lost. Tap Rest to mend, train a few levels, and then go back and settle the score.)
 \n（從此再也辦不成：{0}）	\n(It can never be done now: {0})
 \n（要先拜師：apprentice {0}）	\n(Become a disciple first: apprentice {0})
@@ -963,6 +966,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}打量你一眼：「各派弟子都是練過的，你先把功夫練好（經驗 5000）再來。」	{0} looks you over. "The schools send trained people. Build up your skills first (experience 5000)."
 {0}找{1}說過話	{0} talked with {1}
 {0}找了個地方坐下，像鎮上的人一樣過起日子來。（離線）	{0} finds a place to sit and settles in like one of the townsfolk. (offline)
+{0}找了張床鋪躺下，不一會兒就睡著了。	{0} finds a bed, lies down, and is soon asleep.
 {0}把一些{1}賣給了{2}。	{0} sells some {1} to {2}.
 {0}把劍往空中一拋，縱身踏上，化作一道劍光破空而去。	{0} tosses a sword into the air, leaps onto it, and streaks off through the sky as a ray of sword light.
 {0}把錢揣進懷裡：「有錢好辦事。要打誰，你說一聲。」	{0} pockets the money: "Money makes things easy. Tell me whom to hit."
@@ -1583,6 +1587,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「三弟愛喝酒，喝了愛打人，備說過他多少回了。可他一片赤誠，天下少有。」	"My third brother drinks, and when he drinks he beats people. I have told him so many times. But there are few hearts so true."
 「三藏真經：法一藏，談天；論一藏，說地；經一藏，度鬼。東土之人，多貪多殺，須得此經，方能勸化。」	'Three baskets of true scripture: the Law, which speaks of heaven; the Treatises, which speak of earth; the Sutras, which save the dead. The people of the East are greedy and given to killing; they need these scriptures to be turned to good.'
 「上山的人，叫這裡問道台。下山的人，叫它回首台。」孩子拍拍屁股底下的石頭，「是同一塊啦。」	'People going up call this the Terrace of Asking. People going down call it the Terrace of Looking Back.' The child pats the stone he is sitting on. 'It's the same stone, silly.'
+「上房一晚五十文，睡醒了精神百倍（按「睡一覺」）。小店的饅頭和燒雞也出名，打 list 看看價錢吧。」	"A good room is fifty coins a night, and you'll wake up a new man (tap Sleep). Our buns and roast chicken are famous too. Type list to see the prices."
 「下來，跟他們說清楚！」	'Come down and have it out with them!'
 「不想再被人欺負。」	'So that no one can push me around again.'
 「不想死啊，」少年抱著膝蓋，「我從前也是。後來有一陣子，我一天比一天年輕，高興得不得了。」他看著自己的手，手很小，「現在，我有一點擔心了。」	'Not wanting to die,' says the youth, hugging his knees. 'I was like that. Then for a time I grew younger every day, and I was so happy about it.' He looks at his hands. They are small hands. 'Now I'm a little worried.'
@@ -3578,6 +3583,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 低著頭快步走的那個	The one hurrying with his head down
 低頭+入	head down+in
 低頭+衝	head down+charge
+住一晚要 {0}，你身上的錢不夠。	A night costs {0}, and you haven't that much on you.
 住在深林，身手敏捷、觸覺靈敏，體格較弱。	Dwellers of the deep woods: quick of hand and keen of touch, but of slighter build.
 住店|燒餅|驢子	A bed|Cakes|Donkeys
 住店|食嘢|吃東西|吃飯	staying the night|eat|something to eat|a meal
@@ -3613,6 +3619,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你一腳踢翻了酒桶，酒滲進土裡，幾隻螞蟻爬上去，爬了兩步就不動了。眾軍漢臉色大變，那賣酒的漢子撒腿就跑，松林裡七個販棗子的互相看了一眼，推著空車，慢慢下岡去了。	You kick over the pail. The wine sinks into the dirt; a few ants crawl onto it, take two steps and stop. The soldiers go white, the wine-seller takes to his heels, and in the pines seven date-sellers exchange a look and slowly wheel their empty barrows down the hill.
 你一腳踢開門，搶過孩子就走。裡面還有兩個人從後窗跑了，不過，孩子在你懷裡，好好的。	You kick in the door, catch up the child, and are off. Two more men get out by the back window. But the child is in your arms, and safe.
 你一覺睡到天亮。只是半夜裡，好像聽見有人在耳邊，趕著牛，犁地。	You sleep till morning. Only in the middle of the night you seemed to hear someone, close by your ear, ploughing with an ox.
+你一覺睡醒，伸了個懶腰，渾身是勁。	You wake, stretch yourself, and feel full of strength.
 你一頭扎進水裡。沒有人教過你，可是你一點也不慌：耳後微微一開，水就成了氣。魚群從你身邊繞過去，像鄰居一樣不看你一眼。你在水底坐了很久，才想起自己是要回去的。	You dive in head first. No one ever taught you, and you are not in the least afraid: something opens a little behind your ears, and the water is air. A shoal of fish goes round you without a glance, like neighbours. You sit on the bottom a long time before it comes to you that you meant to go back.
 你下詔退位，脫下龍袍，從此又是江湖中人。	You issue an edict of abdication, take off the dragon robe, and are once again a person of the jianghu.
 你不再保護任何人。	You no longer guard anyone.
@@ -3635,6 +3642,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你什麼武功都還沒學過。去武館找王教頭吧。	You haven't learnt any martial arts yet. Go to the martial hall and find Instructor Wang.
 你付了 {0} 文，坐上轎子往{1}去。轎子一顛一顛的，要走好一陣子。（halt 可以下轎）	You pay {0} coins and take a sedan towards {1}. The sedan bobs and sways; it'll be a good while.(halt to get out)
 你付了 {0} 文，騎上一匹快馬往{1}去。馬跑得快，可是顛得你骨頭都要散了。（halt 可以下馬）	You pay {0} coins and ride a fast horse towards {1}. The horse is quick, but it shakes you till your bones nearly fall apart. (halt to dismount)
+你付了 {0}，要了一間房，倒頭就睡。	You pay {0}, take a room, and are asleep at once.
 你仰起頭，喉嚨裡滾出一個你從來沒有發過的聲音，又細又長。松林靜了一靜。然後，一隻老狐狸從樹後走出來，坐下，也回了你一聲。牠嗅了嗅你的手，轉身走了幾步，又回頭看你一眼，像是說：有空回來。	You raise your head, and out of your throat comes a sound you never made before, thin and long. The pines fall silent. Then an old fox steps out from behind a tree, sits down, and answers. It sniffs your hand, walks off a few steps and looks back once, as if to say: come again when you have time.
 你仰頭喝了一大口，抹著嘴讚道好酒。那些挑夫渴得眼都紅了，老都管也來說情，青臉漢子只好點了頭。一桶酒頃刻見底。那七個販棗子的站在松樹旁邊，指著他們道：「倒也！倒也！」	You take a great swig, wipe your mouth and praise it. The porters' eyes are red with thirst, the old steward pleads for them, and the blue-faced man has to nod. The pail is empty in a moment. By the pines the seven date-sellers point and say: 'Down you go! Down you go!'
 你伸出手，又縮了回來。這雙手收過不該收的錢，做不了這件事。	You reach out, and draw back. These hands have taken money they should not have. They cannot do this.
@@ -3705,6 +3713,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你回到板橋，店早就空了。三娘子的聲音，卻好像還在門後面：「四年，走了那麼多地方。」停了一停，「你待我，倒是不壞。每天都給我添料。」	You come back to Plank Bridge, and the inn is long empty. But the Third Lady's voice seems to be there still, behind the door. 'Four years, and so many places.' It pauses. 'You weren't bad to me, you know. You filled the manger every day.'
 你在{0}耳邊小聲說：「{1}」	You whisper in {0}'s ear: "{1}"
 你在{0}身上找到一些錢。	You find some money on {0}.
+你在{0}這裡找了個角落躺下，一閉眼就睡著了。	You lie down in a corner at {0}'s, shut your eyes, and are asleep.
 你在人堆裡轉了三圈。每一個孩子都回頭看你，沒有一個穿大紅的。	Three times you go round in the crowd. Every child looks back at you, and not one is in scarlet.
 你在公開世界（不用密碼，最多 {0} 人）。	You're in the public world (no password, up to {0} people).
 你在地上寫下一個「鼠」字，慢條斯理道：「鼠乃十二生肖之首，豈不是造禍之端？老鼠最愛偷油，那家人家，可是姓尤？」婁阿鼠渾身一抖，從板凳上翻了下去：「先生真是神仙！」話還沒說完，廟外差役一擁而入，從他的床底下搜出了十五貫錢的草繩。	You write the character for 'rat' on the ground and say at your leisure: 'The rat stands first of the twelve beasts: the beginning of the trouble, then? And rats love to steal oil, 'you'. Would that family's name be You?' Lou the Rat shudders and tumbles off the bench: 'Master, you're an immortal!' Before he can finish the constables rush in, and from under his bed they pull the straw cord of the fifteen strings.
@@ -3872,6 +3881,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你探身往枯井裡一看，井底有個小小的襁褓，裡面裹著一個嬰兒，正哇哇大哭。你小心翼翼地把他抱了上來：這就是劉皇叔的公子阿斗！	You lean over and look into the dry well: at the bottom is a little swaddled bundle with a baby inside, bawling. You carefully lift him out: this is Imperial Uncle Liu's son, A Dou!
 你接任了「{0}」幫主。	You take over as leader of "{0}".
 你掰開他的嘴。從外到裡，乾乾淨淨。	You open his mouth. From lips to throat it is quite clean.
+你揉揉眼睛，起了床。	You rub your eyes and get up.
 你提水上牆，墨跡化開，一道一道流下來，像是有人在哭。最後一句怎麼也洗不乾淨：「取回長樂侍君王」。殿後忽然颳起一陣香風，珠簾輕輕響了一聲。	You carry up water, and the ink runs down in streaks as if someone were weeping. The last line will not come clean. A scented wind springs up behind the hall, and the bead curtain gives one soft chime.
 你握住{0}運轉真元，一股清涼的靈氣順著掌心流進經脈。{1}	You grip {0} and drive your True Qi, and a cool spirit energy flows from your palm into your meridians.{1}
 你揣著浮票，低著頭混進號舍，冒了金躍的名，一聲不吭地把文章做完了。出龍門的時候，手心全是汗。	Admission slip tucked away, you slip into the cells head down, under Jin Yue's name, and write the essay without a sound. Coming out through the Dragon Gate, your palms are soaked with sweat.
@@ -4030,9 +4040,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你答道：「我亦鬼。」那鬼信了，與你結伴同行。走了幾里，鬼說：「步行太慢，不如互相揹著走。」鬼揹你，嫌你重：「你不是鬼吧？」你說：「我新死，所以身重。」	You answer: "I am a ghost too." The ghost believes you, and you walk on together. After a few miles the ghost says: "Walking is too slow; let's carry each other in turn." The ghost carries you and complains you're heavy: "You're not a ghost, are you?" You say: "I'm newly dead, so I'm still heavy."
 你精神不夠，下不了針。	You haven't the energy to use the needle.
 你精神不夠，先休息一下吧。	You are too tired. Rest a while first.
+你精神不夠，學不下去了。吃隻燒雞，或者到客店睡一覺，精神回得快。	You haven't the energy to learn any more. Eat a roast chicken or sleep at an inn, and it soon comes back.
 你精神不夠，學不下去了。歇一會兒，或者吃隻燒雞，精神回得快。	You haven't the energy to learn any more. Rest a while, or eat a roast chicken, and it comes back sooner.
 你精神不夠，找不下去。	You haven't the energy to keep searching.
 你精神不濟，手都握不穩竿子了。	You're too drained; you can't even hold the rod steady.
+你精神正好，躺下也睡不著。	You are wide awake. You wouldn't sleep if you lay down.
 你紮穩馬步，雙手抱住那個三百斤的石墩，大喝一聲，舉過頭頂，繞場走了一圈，才輕輕放下，面不改色。	You sink into a firm horse stance, wrap both arms round the three-hundred-catty stone, give a great shout and heave it overhead, walk a full circle of the ground, then set it down gently, not a hair out of place.
 你終於支撐不住，倒在地上，真元散了大半……天劫沒有渡過。	At last you can hold out no longer and fall to the ground, most of your True Qi scattered... you have not survived the tribulation.
 你終於走到了靈山腳下，望見大雷音寺的金頂。十萬八千里路，一步一步都是自己走過來的。	At last you reach the foot of the Holy Mountain and see the golden roofs of the Thunderclap Monastery. A hundred and eight thousand li, every step walked yourself.
@@ -4123,6 +4135,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你身上的毒終於清了。	The poison in you is finally gone.
 你身上的錢不夠。	You haven't enough money on you.
 你身邊沒有這樣東西。	You don't have that with you.
+你躺了下來，閉上眼睛……	You lie down and shut your eyes...
 你輕輕喚了一聲。風停了，池水上一點漣漪也沒有。假山背後，彷彿有個宮女的影子向你福了一福，抬起頭來，額上有一塊血跡，臉上卻是笑著的。	You call softly. The wind drops and there is not a ripple on the pond. Behind the rockery the shape of a palace maid seems to curtsy to you. She lifts her face. There is blood on her brow, and she is smiling.
 你辭別了凡間的師門（{0}），從此一心向道。\n	You take leave of your mortal school ({0}) and turn your whole heart to the Way.\n
 你退了一步，又退一步，等對面的影子跳起來，才把棒往下一掃。草堆應聲倒了。莊客拍手：「就是這樣！林教頭當日，也是先退的那個。」	You give a step, and another, wait till the shadow in front of you leaps, and only then sweep low. The straw figure goes over. The farmhand claps: 'Just so! That day too, Instructor Lin was the one who stepped back first.'
@@ -9734,6 +9747,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 欠山一棵	One Owed to the Hill
 歇	rest
 歇一會就會自己回來。	Rest a while and it comes back by itself. 
+歇息	Rest
 歐陽春	Ouyang Chun
 歐陽春和智化定下計策，一個在明，一個在暗，連同丁家兄弟和艾虎，一舉攻破霸王莊，擒住了馬強，押到開封府。包公依法定罪，馬強伏法。	Ouyang Chun and Zhi Hua laid their plan, one in the open and one in the dark, and with the Dings and Ai Hu stormed the Overlord's Manor in one stroke, took Ma Qiang and brought him to Kaifeng. Lord Bao judged him by the law, and Ma Qiang paid for his crimes.
 歐陽春微微一笑：「你還沒見過血，先到城外歷練一番，經驗夠一百再來找我。」	Ouyang Chun smiles faintly: "You haven't seen blood yet. Go and get some seasoning outside town, and come back when you have a hundred experience."
@@ -9763,6 +9777,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 正在打鬥，做不了東西。	You can't make things in the middle of a fight.
 正在打鬥，哪有空煉化靈石！	In the middle of a fight, there's no time to refine spirit stones!
 正在打鬥，怎麼{0}！	You're fighting; how can you {0}!
+正在打鬥，怎麼睡！	You can't sleep in the middle of a fight!
 正在打鬥，怎麼突破！	How can you break through in the middle of a fight!
 正在打鬥，換不了武功。	You can't change arts in the middle of a fight.
 正在打鬥，沒辦法偷偷走。	You can't slip away in the middle of a fight.
@@ -11671,6 +11686,10 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 眾俠終於盜出了盟書，交到包公手中，襄陽王謀反的鐵證俱在。朝廷發兵征討，襄陽王兵敗身亡，同黨一一伏法。展昭、歐陽春、五鼠和小五義們的名字，從此傳遍了江湖。	At last the heroes took the covenant and put it into Lord Bao's hands: iron proof of the prince's treason. The court sent troops, the prince was defeated and died, and his fellow plotters were brought to justice one by one. The names of Zhan Zhao, Ouyang Chun, the Five Rats and the young heroes who came after them were known across the rivers and lakes from then on.
 眾安橋	Zhong'an Bridge
 睡	sleep
+睡一覺	Sleep
+睡一覺 {0}	Sleep {0}
+睡覺	sleep
+睡覺 sleep：在客店、車馬行花點錢睡一覺，精氣神全部回復；在自己師父那裡睡不用錢	sleep: pay for a bed at an inn or a carriage house, and Essence, Vitality and Spirit all come back; at your own master's it is free
 督糧官鄭倫鼻子裡一哼，噴出兩道白光，敵將魂魄便被吸走；商將陳奇嘴裡一哈，噴出一道黃氣，也能攝人魂魄。兩人在陣前相遇，一哼一哈，鬥得難分難解。後來兩人都戰死，封神時封為鎮守山門的哼哈二將。	Zheng Lun, keeper of the grain, could snort two beams of white light from his nose that drew out a foe's soul; the Shang general Chen Qi could breathe out a yellow vapour that did the same. When they met before the lines it was snort against breath, neither giving way. Both died in the war, and at the enthroning they became the two generals Heng and Ha who guard the gates of temples.
 督郵	The Inspector
 督郵住的驛館，館前一根拴馬樁，樹皮都被打掉了。	The post-house where the inspector stayed; the hitching post before it has had its bark beaten off.
@@ -14585,6 +14604,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這裡沒有人跟你鬥蟲。	No one here will fight crickets with you.
 這裡沒有什麼好動手的。	There is nothing to work on here.
 這裡沒有告示板。	There's no notice board here.
+這裡沒有地方可以睡。客店、車馬行，還有自己師父那裡，都有床鋪。	There is nowhere to sleep here. Inns, carriage houses and your own master have beds.
 這裡沒有明顯的出口。	There are no obvious exits.
 這裡沒有水，釣不了魚。	There's no water here to fish in.
 這裡沒有留言箱。	There's no box here.

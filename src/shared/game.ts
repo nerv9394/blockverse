@@ -8,9 +8,9 @@ import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js
 import { grown } from "./quests.js";
 import { awayRules } from "./rules/away.js";
 import { noteOf, rankTick } from "./rules/longlife.js";
-import { MEDITATE_MIN, baseMax, canRaise, earnExp, earnQuiet, effLevel, aloof, formatMoney, holdsDegree, karmaOf, meditateStep, growPools, neiliCap, newMartial, skillLevel, recover, type Martial } from "./martial.js";
+import { MEDITATE_MIN, baseMax, canRaise, earnExp, earnQuiet, effLevel, aloof, formatMoney, holdsDegree, karmaOf, meditateStep, sleepStep, SLEEP_TICKS, growPools, neiliCap, newMartial, skillLevel, recover, type BusyKind, type Martial } from "./martial.js";
 import { WEATHER_TICKS, clockAt, shichenNews, weatherAt } from "./time.js";
-import { npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./npcs.js";
+import { bedPrice, npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./npcs.js";
 
 import { QUEST_MAX, actives, addActive, dropActive, closerOf, goalText, type ActiveQuest, type QuestDef, type SecretAlt } from "./quests.js";
 import { feeling, priceTo, spurned, REMEMBER_WORDS, atEase, catchBreath, comeBack, greetAgain, grownUp, kinRules, lastStand, moveWorth, practiseAll, remember, remembers, standBeat, standIn, takePlace, type Life, type Memory, type Stand } from "./rules/kin.js";
@@ -36,7 +36,7 @@ import { allyRules, allyTick, part } from "./rules/ally.js";
 import { loseThrone, takeThrone, throneDay, throneRules } from "./rules/throne.js";
 import { sagaAct, sagaGuest, sagaRules, sagaStep } from "./rules/saga.js";
 import { recallRules } from "./rules/recall.js";
-import { GUARD_CHANCE, exitsFrom, followersOf, guardOf, partyRules } from "./rules/party.js";
+import { GUARD_CHANCE, exitsFrom, followersOf, gapOf, guardOf, partyRules } from "./rules/party.js";
 import { asEnded, choose, taleArrive, taleHint, taleTick } from "./rules/tale.js";
 import { answerOf, bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, mealOf, mealTick, performsOf, stagger, startMeal, unleash } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
@@ -67,6 +67,8 @@ export type Action =
   /** 打坐 (氣 -> 內力) and 吐納 (精 -> 神). */
   | { type: "dazuo"; player: string; amount: number }
   | { type: "tuna"; player: string; amount: number }
+  /** A sleep at an inn (NpcDef.lodge) or under one's master's roof. */
+  | { type: "sleep"; player: string }
   /** Stop 打坐 / 吐納 (and, later, fighting). */
   | { type: "halt"; player: string }
   /** Sent by the host when a guest's link breaks or comes back (never by guests). */
@@ -369,6 +371,7 @@ export function mealGain(m: Martial, pts: number, c?: Character, skill?: string)
   const learn = (mealOf(m)?.learn ?? 0) + (skill ? traitPerk(c, skill, (id) => C.skills.get(id)?.basic?.[0], (id) => !!C.skills.get(id)?.art) : 0);
   return learn ? Math.max(pts + 1, Math.floor(pts * (100 + learn) / 100)) : pts;
 }
+const busyName = (k: BusyKind): string => (k === "dazuo" ? tr("打坐") : k === "tuna" ? tr("吐納") : tr("睡覺"));
 /** Draw a 天命 at birth from the creation roll and the name (C.destinies, by weight). */
 export function drawDestiny(roll: number, name: string): string | undefined {
   const all = C.destinies.list();
@@ -676,7 +679,7 @@ export class Game {
     const m = p.martial;
     if (m && !ALWAYS_OK.has(a.type)) {
       if (m.faint) return { ok: false, message: tr("你昏迷不醒，什麼都做不了。") };
-      if (m.busy) return { ok: false, message: tr("你正在{0}，打 halt 可以停止。", m.busy.kind === "dazuo" ? tr("打坐") : tr("吐納")) };
+      if (m.busy) return { ok: false, message: tr("你正在{0}，打 halt 可以停止。", busyName(m.busy.kind)) };
       if (m.journey) return { ok: false, message: tr("你正在路上，打 halt 可以{0}。", m.journey.how === "jiao" ? tr("下轎") : tr("下馬")) };
     }
     const kin = kinRules(this, p, a);
@@ -774,6 +777,23 @@ export class Game {
           message: a.type === "dazuo" ? tr("你坐了下來，閉目運氣，將體內的氣慢慢化成內力……") : tr("你閉目調息，一呼一吸之間收攝精神……"),
         };
       }
+      case "sleep": {
+        const mm = m!, here = this.npcsAt(p.x, p.y).filter((n) => !n.s.m?.faint);
+        if (mm.fight) return { ok: false, message: tr("正在打鬥，怎麼睡！") };
+        // a story may be waiting for just this (黃粱一夢: a pillow and an inn)
+        const waiting = () => actives(mm.quests).filter((x) => x.progress).length, was = waiting();
+        this.secretCheck(p, tr("睡"));
+        if (waiting() > was) return { ok: true, message: tr("你躺了下來，閉上眼睛……") };
+        const home = here.find((n) => n.def.id === mm.master), inn = home ? undefined : here.find((n) => bedPrice(n.def) !== undefined);
+        if (!home && !inn) return { ok: false, message: tr("這裡沒有地方可以睡。客店、車馬行，還有自己師父那裡，都有床鋪。") };
+        if (mm.jing.cur >= mm.jing.eff && mm.qi.cur >= mm.qi.max && mm.shen.cur >= mm.shen.eff) return { ok: false, message: tr("你精神正好，躺下也睡不著。") };
+        const price = inn ? bedPrice(inn.def)! : 0;
+        if (mm.money < price) return { ok: false, message: tr("住一晚要 {0}，你身上的錢不夠。", formatMoney(price)) };
+        mm.money -= price;
+        mm.busy = { kind: "sleep", left: SLEEP_TICKS };
+        this.room(p, tr("{0}找了張床鋪躺下，不一會兒就睡著了。", p.name));
+        return { ok: true, message: home ? tr("你在{0}這裡找了個角落躺下，一閉眼就睡著了。", home.def.name) : tr("你付了 {0}，要了一間房，倒頭就睡。", formatMoney(price)) };
+      }
       case "halt": {
         const mm = m!;
         if (mm.journey) {
@@ -782,7 +802,8 @@ export class Game {
           return { ok: true, message: how === "jiao" ? tr("你叫轎夫停下，走了出來。轎錢是不退的。") : tr("你勒住馬跳了下來，牽回車馬行。租金是不退的。") };
         }
         if (mm.busy) {
-          const what = mm.busy.kind === "dazuo" ? tr("打坐") : tr("吐納");
+          const what = busyName(mm.busy.kind);
+          if (mm.busy.kind === "sleep") { delete mm.busy; return { ok: true, message: tr("你揉揉眼睛，起了床。") }; }
           delete mm.busy;
           this.room(p, tr("{0}停止{1}，站了起來。", p.name, what));
           return { ok: true, message: tr("你停止{0}，還沒化完的都散了。", what) };
@@ -843,7 +864,7 @@ export class Game {
           if (lv >= teacherLv) { why = tr("你的{0}已經學得和{1}一樣好，他沒辦法再教你了。", sk.name, n.def.name); break; }
           if (!canRaise(lv, mm.exp)) { why = tr("你的實戰經驗不夠，再學也學不進去。（跟人比試、打野獸或做任務可以累積經驗）"); break; }
           if (mm.pot < 1) { why = tr("你的潛能已經用完，要先去歷練一番才行。"); break; }
-          if (mm.jing.cur < cost) { why = tr("你精神不夠，學不下去了。歇一會兒，或者吃隻燒雞，精神回得快。"); break; }
+          if (mm.jing.cur < cost) { why = tr("你精神不夠，學不下去了。吃隻燒雞，或者到客店睡一覺，精神回得快。"); break; }
           mm.pot -= 1;
           mm.jing.cur -= cost;
           const r = improve(mm, a.skill, mealGain(mm, lessonGain(p.character!.attrs), p.character, a.skill));
@@ -1467,7 +1488,8 @@ export class Game {
       recover(m, p.character.attrs, this.time, hurtPools(m));
       const full = mealTick(m);
       if (full) this.emit({ to: p.id, text: full });
-      if (m.busy) {
+      if (m.busy?.kind === "sleep") { if (sleepStep(m)) this.emit({ to: p.id, text: tr("你一覺睡醒，伸了個懶腰，渾身是勁。") }); }
+      else if (m.busy) {
         const kind = m.busy.kind;
         // the vessel follows 內功: with no special 內功 enabled yet, the basic counts in full (a beginner's 打坐 still grows)
         const force = Math.max(effLevel(m, "force"), skillLevel(m, "force"));
@@ -1559,9 +1581,17 @@ export class Game {
     }
     this.takeQuest(p, q);
     this.visited(p);
-    return { ok: true, message: tr("{0}\n（接了任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, 0, m)) };
+    return { ok: true, message: tr("{0}\n（接了任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, 0, m)) + this.tooStrong(p, q) };
   }
 
+  /** Said with an errand to kill, if it is far beyond one for now (measured 2026-12-23: past 1.5 it is won one time in ten). */
+  private tooStrong(p: Player, q: QuestDef): string {
+    if (!("kill" in q.goal)) return "";
+    const id = q.goal.kill.npc, me = this.fighter(p.id), foe = this.fighter(id);
+    if (!me || !foe) return "";
+    const r = gapOf(me, foe);
+    return r <= 1.5 ? "" : r > 4 ? tr("\n（{0}遠比你厲害，現在去是送死。先練好功夫，任務會一直留著。）", foe.name) : tr("\n（{0}比你高明，現在去勝算不大。任務會一直留著，不急。）", foe.name);
+  }
   private takeQuest(p: Player, q: QuestDef): void {
     addActive(p.martial!.quests!, { id: q.id, progress: 0, ...(q.within || ("tale" in q.goal && q.goal.tale.stages[0].within) ? { since: this.time } : {}) });
     if (q.gives && C.items.has(q.gives.id)) p.inventory[q.gives.id] = (p.inventory[q.gives.id] ?? 0) + q.gives.count;
@@ -1589,7 +1619,7 @@ export class Game {
     this.takeQuest(p, q);
     this.secretCheck(p);
     taleArrive(this, p, false);
-    return { ok: true, message: tr("{0}\n（接了任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, 0, m)) };
+    return { ok: true, message: tr("{0}\n（接了任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, 0, m)) + this.tooStrong(p, q) };
   }
 
   /** A new day: 俸祿 for everyone holding a post. */

@@ -1,0 +1,12 @@
+// Is the estimate of a fight true? Fights of many kinds through the real rules, sorted by what `gapOf` (rules/party.ts) said beforehand: how many were won.
+// 1 ought to be an even fight. The words of `estimate`, the adviser's advice and the warning with an errand go by these numbers.
+const {Game}=await import("../dist/shared/game.js"); const {C}=await import("../dist/shared/content.js"); const {gapOf}=await import("../dist/shared/rules/party.js");
+const g=new Game("fangcun",53);g.addPlayer("p","p");g.apply({type:"create",player:"p",name:"阿試",race:"human",gender:"male",roll:5,total:true},0);const p=g.players.get("p"),m=p.martial;const base=structuredClone(m);
+const foes=C.npcs.list().filter(n=>n.reward?.exp&&!n.tale&&g.npcs.get(n.id)&&(n.exp??0)>=150);const cap=e=>{let l=0;while(Math.floor(((l+1)**3)/10)<=e)l++;return l};
+const bins={},rows=[];const R=(()=>{let s=7;return()=>(s=(s*48271)%2147483647)/2147483647})();
+for(let i=0;i<900;i++){const n=foes[Math.floor(R()*foes.length)];const e=Math.max(100,(n.exp??0)*Math.exp((R()-0.5)*4));const f=0.4+R()*0.6,L=Math.max(3,Math.floor(cap(e)*f));
+ const mm=structuredClone(base);for(const k in m)delete m[k];Object.assign(m,mm);m.exp=e;m.grown=0;const b=Math.floor(Math.sqrt(e));for(const k of["qi","jing","shen"]){const x=k==="qi"?b:Math.floor(b/2);m[k].max+=x;m[k].eff=m[k].cur=m[k].max}m.grown=b;
+ const blade=R()<0.6;for(const k of["unarmed","blade","dodge","parry","force"])m.skills[k]={lv:L,pts:0};if(R()<0.7){m.skills.qibaodao={lv:L,pts:0};m.enabled.blade="qibaodao";m.enabled.parry="qibaodao";m.skills.beixiaxinfa={lv:L,pts:0};m.enabled.force="beixiaxinfa"}m.maxNeili=m.neili=L*6;p.inventory={gangdao:1};if(blade)m.wield="gangdao";
+ const s=g.npcs.get(n.id);delete s.dead;delete s.m;p.x=s.x;p.y=s.y;g.apply({type:"tick",player:"p"},0);const me=g.fighter("p"),th=g.fighter(n.id);if(!me||!th)continue;const r=gapOf(me,th);const r2=g.apply({type:"kill",player:"p",target:n.name},0);if(!m.fight)continue;const q=m.qi.max;let t=0;while(t++<500&&!s.dead&&!m.faint&&m.fight)g.apply({type:"tick",player:"p"},0);
+ const win=!!s.dead;rows.push([r,win,m.qi.max/ (th.m?.qi?.max??1)]);const E=[.1,.2,.35,.5,.67,.8,1,1.25,1.5,2,3,5,10,1e9];const k=E.find(x=>r<x);(bins[k]??=[0,0]);bins[k][0]++;if(win)bins[k][1]++;m.faint=0}
+for(const k of Object.keys(bins).sort((a,b)=>a-b))console.log("<"+k,bins[k][0],(bins[k][1]/bins[k][0]*100).toFixed(0)+"%");

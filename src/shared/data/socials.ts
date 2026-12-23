@@ -41,5 +41,5 @@ export const SOCIALS: SocialDef[] = [
   { id: "ok", words: ["同意", "ok", "agree"], to: "$P向$T點頭：「好！」", alone: "$P點頭說好。" },
   { id: "wow", words: ["wow", "哇", "嘩"], to: "$P望著$T，眼睛都瞪圓了：「哇！」", alone: "$P眼睛都瞪圓了：「哇！」" },
   { id: "sweat", words: ["汗", "冒汗", "sweat"], to: "$P望著$T，額頭冒出一滴汗。", alone: "$P額頭冒出一滴汗。" },
-  { id: "sleepy", words: ["sleepy", "好睏", "瞓覺", "睡覺", "好眼瞓"], to: "$P靠著$T，眼皮都快黏在一起了。", alone: "$P眼皮都快黏在一起了。" },
+  { id: "sleepy", words: ["sleepy", "好睏", "好眼瞓"], to: "$P靠著$T，眼皮都快黏在一起了。", alone: "$P眼皮都快黏在一起了。" },
 ];

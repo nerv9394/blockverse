@@ -100,13 +100,17 @@ export function exitsFrom(g: Game, x: number, y: number, walkable: (t: string) =
   return (Object.keys(DIRS) as DirId[]).filter((d) => walkable(g.world.get(x + DIRS[d].dx, y + DIRS[d].dy)));
 }
 
-/** How many times stronger `them` is than `me` (hands and feet, not life). */
+/** What a's blow takes from d on the average: the chance that it lands, times what it does (the same sums as `strike`). */
+function blowWorth(a: Fighter, d: Fighter): number {
+  const basic = attackBasic(a), lv = basic ? effLevel(a.m, basic.id) : 0;
+  const ap = power(lv, a.m.exp, a.attrs.str), dp = power(effLevel(d.m, "dodge"), d.m.exp, d.attrs.dex), pp = power(effLevel(d.m, "parry"), d.m.exp, d.attrs.str);
+  const lands = (ap / (ap + dp)) * (1 - pp / 2 / (ap + pp)), inner = a.m.jiali > 0 && a.m.neili >= a.m.jiali ? a.m.jiali : 0;
+  return lands * Math.max(1, (a.attrs.str + lv + (a.weapon?.damage ?? 0)) * 0.78 + inner - d.armor);
+}
+/** How many times sooner `them` would wear `me` down than I them: 1 is an even fight (measured over 900 fights, 2026-12-23: tools/odds.mjs).
+ *  Before, only skill was compared, not the blade in one's hand or how much a body can take, and a bandit who won nine of ten looked like one's equal. */
 export function gapOf(me: Fighter, them: Fighter): number {
-  const mine = power(effLevel(me.m, attackBasic(me)?.id ?? "unarmed"), me.m.exp, me.attrs.str)
-    + power(effLevel(me.m, "dodge"), me.m.exp, me.attrs.dex);
-  const theirs = power(effLevel(them.m, attackBasic(them)?.id ?? "unarmed"), them.m.exp, them.attrs.str)
-    + power(effLevel(them.m, "dodge"), them.m.exp, them.attrs.dex);
-  return theirs / Math.max(1, mine);
+  return (blowWorth(them, me) / Math.max(1, me.m.qi.max)) / (blowWorth(me, them) / Math.max(1, them.m.qi.max));
 }
 
 /** How strong `them` looks to `me`, in words (ES2 estimate). */

@@ -1,7 +1,8 @@
 // Going about together and fighting smart (ES2 team, follow, guard, charge, wimpy, estimate).
 import type { Action, Game, Player, Result } from "../game.js";
 import { effLevel } from "../martial.js";
-import { attackBasic, power, strike, type Fighter } from "../combat.js";
+import { attackBasic, power, special, strike, type Fighter } from "../combat.js";
+import type { Move } from "../skills.js";
 import { DIRS, type DirId } from "../rooms.js";
 
 import { t as tr } from "../i18n.js";
@@ -103,9 +104,12 @@ export function exitsFrom(g: Game, x: number, y: number, walkable: (t: string) =
 /** What a's blow takes from d on the average: the chance that it lands, times what it does (the same sums as `strike`). */
 function blowWorth(a: Fighter, d: Fighter): number {
   const basic = attackBasic(a), lv = basic ? effLevel(a.m, basic.id) : 0;
-  const ap = power(lv, a.m.exp, a.attrs.str), dp = power(effLevel(d.m, "dodge"), d.m.exp, d.attrs.dex), pp = power(effLevel(d.m, "parry"), d.m.exp, d.attrs.str);
+  const own = basic ? special(a, basic.id) : undefined;
+  const moves = own?.moves?.length ? own.moves : !a.weapon && a.moves?.length ? a.moves : basic?.moves ?? [];
+  const mean = (f: (x: Move) => number | undefined) => (moves.length ? moves.reduce((t, x) => t + (f(x) ?? 0), 0) / moves.length : 0);
+  const ap = power(lv, a.m.exp, a.attrs.str) * (100 + mean((x) => x.hit) + (a.gives?.attack ?? 0)) / 100, dp = power(effLevel(d.m, "dodge"), d.m.exp, d.attrs.dex), pp = power(effLevel(d.m, "parry"), d.m.exp, d.attrs.str);
   const lands = (ap / (ap + dp)) * (1 - pp / 2 / (ap + pp)), inner = a.m.jiali > 0 && a.m.neili >= a.m.jiali ? a.m.jiali : 0;
-  return lands * Math.max(1, (a.attrs.str + lv + (a.weapon?.damage ?? 0)) * 0.78 + inner - d.armor);
+  return lands * Math.max(1, (a.attrs.str + lv + (a.weapon?.damage ?? 0)) * 0.75 * (100 + mean((x) => x.dmg)) / 100 + inner - d.armor);
 }
 /** How many times sooner `them` would wear `me` down than I them: 1 is an even fight (measured over 900 fights, 2026-12-23: tools/odds.mjs).
  *  Before, only skill was compared, not the blade in one's hand or how much a body can take, and a bandit who won nine of ten looked like one's equal. */

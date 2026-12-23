@@ -83,3 +83,11 @@ test("軍師: asked for a master, names only those who would take one in as one 
   p.x = 0; p.y = 0; m.quests = { list: [], done: Object.fromEntries(C.quests.filter((q) => q.guide !== undefined).map((q) => [q.id, 1])) };
   assert.ok(nearWork(g, p, 9).some((x) => x.n.id === "wangjiaotou")); assert.equal(nearWork(g, p).length, 2);
 });
+
+test("the talk of the 江湖 never sends one to a fight one could only die in", async () => {
+  const { rumours } = await import("../dist/shared/rules/rumour.js"); const { gapOf } = await import("../dist/shared/rules/party.js");
+  for (const exp of [3_000, 10_000, 40_000]) {
+    const { g, p, m } = hero(exp); for (const k of ["unarmed", "dodge", "parry", "force"]) m.skills[k] = { lv: 30, pts: 0 };
+    for (let d = 0; d < 12; d++) { g.time += 3_000; for (const r of rumours(g, p)) if ("kill" in r.quest.goal) { const f = g.fighter(r.quest.goal.kill.npc); assert.ok(!f || gapOf(g.fighter("p"), f) <= 4, r.quest.id); } }
+  }
+});

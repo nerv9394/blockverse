@@ -47,7 +47,7 @@ export function attackBasic(f: Fighter): SkillDef | undefined {
 }
 
 /** The special skill enabled on `basic`, if it suits the weapon in hand. */
-function special(f: Fighter, basic: string): SkillDef | undefined {
+export function special(f: Fighter, basic: string): SkillDef | undefined {
   const sp = C.skills.get(f.m.enabled[basic] ?? "");
   if (!sp || !(f.m.skills[sp.id]?.lv > 0)) return undefined;
   return (sp.weapon ?? null) === (f.weapon?.kind ?? null) || basic === "dodge" ? sp : undefined;

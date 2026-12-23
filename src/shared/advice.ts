@@ -159,7 +159,7 @@ function enableTip(p: Player): Tip | undefined {
   const s = C.skills.find((k) => !!k.basic && !k.art && (m.skills[k.id]?.lv ?? 0) > 0 && k.basic.some((b) => m.skills[b] && !m.enabled[b]) && !k.basic.some((b) => m.enabled[b] === k.id));
   return s ? { text: tr("你學了{0}，卻還沒激發，打的時候用不上。", s.name), acts: [{ label: tr("激發{0}", s.name), line: `enable ${s.id}` }] } : undefined;
 }
-function gearTip(g: Game, p: Player, ctx: AdviceCtx, always = false): Tip | undefined {
+export function gearTip(g: Game, p: Player, ctx: AdviceCtx, always = false): Tip | undefined {
   const m = p.martial!, out: string[] = [], acts: AdviceAct[] = [], bag = Object.keys(p.inventory).filter((i) => p.inventory[i] > 0).map((i) => C.items.get(i)!).filter(Boolean);
   const w = m.wield ? C.items.get(m.wield) : undefined;
   // the weapon art one knows best

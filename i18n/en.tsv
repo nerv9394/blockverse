@@ -1148,6 +1148,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}（{1}）	{0} ({1})
 {0}（{1}）・經驗 {2}	{0} ({1}) · {2} experience
 {0}（{1}）：直接打字；指令前面加 /	{0} ({1}): just type; commands need a / in front
+{0}（{1}，跟他提「{2}」）	{0} ({1}; mention "{2}")
 {0}（在辦）	{0} (in hand)
 {0}（攻下來了）	{0} (taken)
 {0}（斷線中）	{0} (offline)
@@ -2241,6 +2242,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 【指引】入門的幾步你走完了，往後隨你走：	[Guide] You have taken the first steps. From here the way is yours:
 【指引】基本的生存本事你都會了。江湖上的大故事，水滸、三國、西遊、封神、三俠五義，都從青石鎮的說書先生說起：去清風茶館找他，選一部書開始追讀（話本），他會告訴你故事從哪裡開始，一回一回走下去就是。不想聽故事也沒關係，拜師學武、學手藝、接任務，隨你。	[Guide] You know the basics of getting by now. The great stories of the rivers and lakes (Water Margin, Three Kingdoms, Journey to the West, Investiture of the Gods, Seven Heroes and Five Gallants) all begin with the storyteller of Qingshi Town: find him at the Clear Breeze Teahouse, pick a book to follow (Stories), and he will tell you where it starts; then walk on chapter by chapter. If stories are not for you, that is fine too: find a master, learn a craft, take on errands, as you please.
 【指引】基本的生存本事你都會了：吃東西補氣、受傷敷藥、挖材料、存錢、去哪裡醒來。\n接下來隨你：拜師學武，學手藝，接各人的任務，或者沿官道去茉花村、陷空島看看。手上沒兵器的話，不妨問問張鐵匠有沒有差事；想多賺些銀子，鎮上的零碎活兒不夠，就得出門闖蕩，店小二聽過路客人說過不少。	[Guide] You know the basics of survival now: eating to restore Vitality, salve for wounds, digging materials, saving money, where you wake up.\nWhat next is up to you: find a master and learn martial arts, learn a craft, take people's errands, or follow the high road to Jasmine Village and Hollow Island. If you have no weapon, ask Zhang the blacksmith whether he has any jobs; if you want more silver, the odd jobs in town won't be enough, and you'll have to go out and try your luck; the waiter has heard plenty from passing travellers.
+【指引】江湖這麼大，隨你走：	[Guide] The jianghu is wide, and the way is yours:
 【江湖】{0}開山立派，創立了「{1}」！	[Jianghu] {0} has founded a new school: "{1}"!
 【第 {0} 號】{1}　（{2}，{3}）\n{4}	[No. {0}] {1}  ({2}, {3})\n{4}
 【門派大比】{0}連勝五場，奪了這一屆的魁首！	[Tournament of the Schools] {0} wins five bouts in a row and is this time's champion!
@@ -2249,11 +2251,13 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 〔話本〕《{0}》第 {1} 回「{2}」：你來到了故事發生的地方。	[Story] "{0}", chapter {1}, "{2}": you have come to where it happened.
 〔話本〕《{0}》第 {1} 回起的 {2} 回都在這裡發生：「{3}」……	[Story] "{0}": {2} chapters from chapter {1} happened here: "{3}"…
 ・	 · 
+・傳聞：這幾位近來有心事——{0}。	・Rumours: these have something on their minds: {0}.
 ・差事：{0}有事找人幫忙。	・Errands: {0} could use some help.
 ・拜師：這幾位也許肯收你——{0}。拜了師，才學得到真正的武功；一次只能有一位師父，不急著決定。	・A master: these might take you in: {0}. Only a master teaches the real arts. You can have but one at a time, so there is no hurry to decide.
 ・故事：《{0}》下一站在{1}，座標 {2}。	・Stories: the next stop of "{0}" is {1}, at {2}.
 ・故事：找說書先生選一部話本追讀（{0}）。	・Stories: pick a book to follow at the storyteller's ({0}).
 ・練功：{0}	・Training: {0}
+・裝備：{0}	・Gear: {0}
 ・頭一站離這裡約 {0} 步	 · begins about {0} steps from here
 一	1
 一丈青	the Ten-Foot Green Snake
@@ -15771,6 +15775,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 隨沈仲元下樓	follow Shen Zhongyuan down the tower
 隨石秀出盤陀路	follow Shi Xiu out of the coiling path
 隴西的咽喉要道。	The gateway to Longxi.
+雁翎刀	Goosequill Sabre
 雁翎鎖子甲	Goose-feather mail
 雄劍|懸賞|千金	male sword|reward|thousand in gold
 雄黃酒|端午	realgar wine|Dragon Boat Festival
@@ -16494,6 +16499,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 龍文匕法	Dragon-Script Dagger
 龍文匕首	dragon-patterned dagger
 龍椅|皇位|收買|人心	dragon throne|the throne|buying|hearts
+龍泉劍	Longquan Sword
 龍爪	dragons
 龍王|敖丙|三太子	Dragon King|Ao Bing|third prince
 龍王來了	dragon king

@@ -33,7 +33,7 @@ import { bodyOf, type Wonder } from "../shared/rules/minds.js";
 import { candidates, promptFor } from "../shared/suggest.js";
 import { allOf, asWord, circlesOf } from "../shared/rules/ties.js";
 import { priceTo, standIn, deedText, examList, feeling, memoriesOf, teachList } from "../shared/rules/kin.js";
-import { ASKED, advise, masters, nearWork, trainTip, isQuestion, type Advice, type AdviceCtx } from "../shared/advice.js";
+import { ASKED, advise, gearTip, masters, nearWork, trainTip, isQuestion, type Advice, type AdviceCtx } from "../shared/advice.js";
 import { aiAvailability, aiReady, aiStart, aiPick, aiSpeak, aiStop, aiWarm, aiWatch, aiWhy } from "./ai.js";
 import { DIRS, describeRoom, ownSight, type DirId } from "../shared/rooms.js";
 import { CURRENT_GEN, key } from "../shared/world.js";
@@ -1104,15 +1104,17 @@ function guideView(): void {
   // then the main stories (話本), joined to the newcomer's road
   const followed = Object.keys(m.sagas ?? {}).filter((id) => C.sagas.has(id));
   const t = guideTarget();
-  if (m.exp < BEGINNER) {
+  if (m.exp < 50_000) {
     // three ways on, each with a name and a place
     const spot = (x: number, y: number) => tr("{0}，座標 {1}", tr(game.world.placeAt(x, y)?.text?.name ?? "野外"), coordText(x, y));
-    const own = masters(game, p).slice(0, 2), work = nearWork(game, p, 3), train = m.master ? trainTip(game, p, adviceCtx(), true)?.text : undefined, at = (id: string) => { const s = [...game.npcs.values()].find((n) => n.id === id)!; return spot(s.x, s.y); };
+    const gear = m.master ? gearTip(game, p, adviceCtx())?.text : undefined;
+    const own = masters(game, p).slice(0, 2), work = m.exp < BEGINNER ? nearWork(game, p, 3) : rumours(game, p).map((r) => ({ n: C.npcs.get(r.npc)!, x: game.npcs.get(r.npc)!.x, y: game.npcs.get(r.npc)!.y, topic: r.topic })), train = m.master ? trainTip(game, p, adviceCtx(), true)?.text : undefined, at = (id: string) => { const s = [...game.npcs.values()].find((n) => n.id === id)!; return spot(s.x, s.y); };
     const id = followed.find((x) => sagaNext(x)), nx = id ? sagaNext(id) : undefined, room = nx && game.world.places.findRoom(nx.room), teller = C.npcs.list().find((n) => n.sagas && game.npcs.has(n.id));
-    out([tr("【指引】入門的幾步你走完了，往後隨你走："),
+    out([m.exp < BEGINNER ? tr("【指引】入門的幾步你走完了，往後隨你走：") : tr("【指引】江湖這麼大，隨你走："),
       !m.master && own.length ? tr("・拜師：這幾位也許肯收你——{0}。拜了師，才學得到真正的武功；一次只能有一位師父，不急著決定。", own.map((x) => tr("{0}（{1}）", x.n.name, at(x.n.id))).join(tr("、"))) : "",
       train ? tr("・練功：{0}", train) : "",
-      work.length ? tr("・差事：{0}有事找人幫忙。", work.map((x) => tr("{0}（{1}）", x.n.name, spot(x.x, x.y))).join(tr("、"))) : "",
+      gear ? tr("・裝備：{0}", gear) : "",
+      work.length ? tr(m.exp < BEGINNER ? "・差事：{0}有事找人幫忙。" : "・傳聞：這幾位近來有心事——{0}。", work.map((x) => "topic" in x && x.topic ? tr("{0}（{1}，跟他提「{2}」）", x.n.name, spot(x.x, x.y), x.topic) : tr("{0}（{1}）", x.n.name, spot(x.x, x.y))).join(tr("、"))) : "",
       room ? tr("・故事：《{0}》下一站在{1}，座標 {2}。", tr(C.sagas.get(id!)!.name), roomLabel(nx!.room), coordText(room.x, room.y)) : teller && !followed.length ? tr("・故事：找說書先生選一部話本追讀（{0}）。", at(teller.id)) : "",
       tr("想問什麼，按「更多」裡的「軍師」。")].filter(Boolean).join("\n") + (d && hint ? tr("\n冥冥之中，你隱約覺得：{0}（不照做也沒關係）", tr(hint)) : ""), "box");
     return;
@@ -2524,7 +2526,7 @@ function mainChips(): Chip[] {
   // worn out where there is a bed
   else if (!m.fight && !m.busy && m.jing.cur < Math.min(30, m.jing.max * 0.3) && folkHere(p).some((n) => n.id === m.master || (bedPrice(n) !== undefined && m.money >= bedPrice(n)!))) now.push(cmd(tr("睡一覺"), "sleep", lead ? "" : "primary"));
   // a beginner always has the way shown, also with an errand in hand that is not walked to
-  if (!m.fight && (actives(m.quests).length ? !lead && m.exp < BEGINNER : !!nextGuide() || m.exp < BEGINNER)) now.push(cmd(tr("指引"), "guide"));
+  if (!m.fight && (actives(m.quests).length ? !lead && m.exp < BEGINNER : !!nextGuide() || m.exp < 50_000)) now.push(cmd(tr("指引"), "guide"));
   // the one you fight, after the 絕招
   if (m.fight) { const foe = game.npcsAt(p.x, p.y).find((n) => n.s.id === m.fight?.target); if (foe) now.push({ label: tr("{0}…", foe.def.name), cls: "person", onTap: () => npcChips(foe.def) }); }
   return now;

@@ -39,6 +39,9 @@ export const ITEMS: ItemDef[] = [
   { id: "tongguachui", name: "銅瓜錘", places: null, price: 1500, weapon: { kind: "hammer", damage: 30 } },
   { id: "quehuagong", name: "鵲畫弓", places: null, price: 1500, weapon: { kind: "archery", damage: 27 } },
   { id: "gangdao", name: "鋼刀",   places: null, price: 300, weapon: { kind: "blade", damage: 11 } },
+  // for those past the first iron ones (2026-12-23): spear, staff, whip and hammer had a middle piece to buy, sword and blade had none
+  { id: "yanlingdao", name: "雁翎刀", places: null, price: 1800, weapon: { kind: "blade", damage: 24 } },
+  { id: "longquanjian", name: "龍泉劍", places: null, price: 1800, weapon: { kind: "sword", damage: 23 } },
   { id: "buyi",    name: "布衣",   places: null, price: 60,  armor: 1 },
   // bags, doors and keys
   { id: "budai",   name: "布袋",   places: null, price: 30,  container: 20 },

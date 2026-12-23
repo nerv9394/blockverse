@@ -68,7 +68,7 @@ export const NPCS: NpcDef[] = [
       "打鐵|鍛造|石工|工藝|學|手藝": "「手藝和武功一樣，先打好根基。基本工藝人人都能學，鍛造、石工我也肯教，按「學鍛造」、「學石工」就是。學了還要多做，做得越多越熟手。」",
       "煉器|法器|修仙|陣法": "「聽說修道的人能把鐵煉成會飛的法器，還會佈什麼陣法……那是神仙的本事，要有仙緣才行。我這雙手，先把鍛造練好再說。」",
     },
-    sells: ["tiejian", "gangdao", "qimeigun", "gangbian", "tiechui", "feishinang", "changqiang", "pijia", "zhanli", "pixue", "tiekui"],
+    sells: ["tiejian", "gangdao", "qimeigun", "gangbian", "tiechui", "feishinang", "changqiang", "longquanjian", "yanlingdao", "pijia", "zhanli", "pixue", "tiekui"],
     buys: true,
     skills: { craft: 40, smithing: 50, masonry: 30 },
     teachesAnyone: true,
@@ -3573,7 +3573,7 @@ export const NPCS: NpcDef[] = [
       "打鐵|鍛造": "湯隆道：「打鐵先要看火候，你想學，我教你。」",
     },
     skills: { smithing: 180, craft: 150, unarmed: 100, dodge: 80, hammer: 140, datiechui: 150 },
-    teaches: ["smithing", "hammer", "datiechui"], sells: ["gangdao", "changqiang", "tiejian", "huntiegun", "shuimobian-w", "tongguachui", "quehuagong", "tiekui", "tiejia", "tiexue"], exp: 150_000,
+    teaches: ["smithing", "hammer", "datiechui"], sells: ["gangdao", "changqiang", "tiejian", "yanlingdao", "longquanjian", "huntiegun", "shuimobian-w", "tongguachui", "quehuagong", "tiekui", "tiejia", "tiexue"], exp: 150_000,
   },
   {
     id: "husanniang", name: "扈三娘", title: "一丈青", ids: ["hu sanniang", "husanniang"], gender: "female", tags: ["梁山", "俠客"],

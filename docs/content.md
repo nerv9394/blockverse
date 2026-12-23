@@ -581,3 +581,5 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   anyone with `NpcDef.lodge` (店小二 50 文, five 酒保 80), any 車馬行 (60), or free at one's own master's; 8 ticks bring back all of 精 氣 神. Sleeping also answers a riddle that waits for 「睡」 (黃粱一夢).
 - `gapOf` (rules/party.ts) now weighs the whole fight: chance to land, harm with the weapon in hand, armour, and how much each can take. 1 is even: `node tools/odds.mjs` fights 900 fights to check (under 0.67 won
   about 9 of 10, 1.5 to 4 one in ten). 估量, the 軍師 and the question before 殺 go by it, and an errand to kill someone past 1.5 says so when it is given (`tooStrong`).
+- From 8,000 to 50,000 (same way, 2026-12-23): 16 to 28 hours by fighting alone near 青石鎮; errands and stories are what shortens it. 雁翎刀 (24) and 龍泉劍 (23), 1,800 文 at 張鐵匠 and 湯隆 or made at 鍛造 45: sword and
+  blade had nothing to buy past the first iron ones. 指引 goes on to 50,000 with 練功 / 裝備 / 傳聞 (`rumours`, which leaves out fights past `gapOf` 4) / 故事.

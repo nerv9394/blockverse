@@ -11,6 +11,8 @@ export const RECIPES: Recipe[] = [
 RECIPES.push(
   { id: "tiejian", inputs: { iron: 3, planks: 1 }, output: { item: "tiejian", count: 1 }, skill: "smithing", level: 10 },
   { id: "gangdao", inputs: { iron: 3, planks: 1 }, output: { item: "gangdao", count: 1 }, skill: "smithing", level: 15 },
+  { id: "yanlingdao", inputs: { iron: 8, planks: 1 }, output: { item: "yanlingdao", count: 1 }, skill: "smithing", level: 45 },
+  { id: "longquanjian", inputs: { iron: 8, planks: 1 }, output: { item: "longquanjian", count: 1 }, skill: "smithing", level: 45 },
   { id: "qimeigun", inputs: { planks: 3 },         output: { item: "qimeigun", count: 1 }, skill: "carpentry", level: 8 },
   { id: "gangbian", inputs: { iron: 4 },           output: { item: "gangbian", count: 1 }, skill: "smithing", level: 15 },
   { id: "tiechui", inputs: { iron: 4, planks: 1 }, output: { item: "tiechui", count: 1 }, skill: "smithing", level: 12 },

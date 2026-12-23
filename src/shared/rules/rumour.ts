@@ -5,15 +5,18 @@ import type { Game, Player } from "../game.js";
 import { hash2 } from "../noise.js";
 import { actives, type QuestDef } from "../quests.js";
 import { clockAt } from "../time.js";
+import { gapOf } from "./party.js";
 
 export interface Rumour { quest: QuestDef; npc: string; x: number; y: number; topic?: string }
 
 export function rumours(g: Game, p: Player, count = 3): Rumour[] {
   const m = p.martial;
   if (!m) return [];
+  // no talk of a fight one could only die in
+  const me = g.fighter(p.id), hopeless = (q: QuestDef) => { const foe = "kill" in q.goal ? g.fighter(q.goal.kill.npc) : undefined; return !!me && !!foe && gapOf(me, foe) > 4; };
   const held = new Set(actives(m.quests).map((x) => x.id)), day = clockAt(g.time).day;
   const fit = C.quests.list().map((q, i) => ({ q, i })).filter(({ q }) => !q.repeat && q.guide === undefined && !held.has(q.id) && !m.quests?.done?.[q.id]
-    && m.exp >= (q.minExp ?? 0) && g.npcs.has(q.giver) && g.questOpen(p, q));
+    && m.exp >= (q.minExp ?? 0) && g.npcs.has(q.giver) && g.questOpen(p, q) && !hopeless(q));
   // those asked of one's own strength come first, then those with choices; among equals a new handful every day
   const grade = (q: QuestDef) => (q.minExp ?? 0) >= m.exp / 8 && (q.minExp ?? 0) >= 2_000 ? 0 : "tale" in q.goal ? 1 : 2;
   const sorted = fit.map((x) => ({ ...x, a: grade(x.q), b: hash2(day, x.i, 5) })).sort((x, y) => x.a - y.a || x.b - y.b);

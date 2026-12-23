@@ -14,7 +14,7 @@ import { npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./n
 
 import { QUEST_MAX, actives, addActive, dropActive, goalText, type ActiveQuest, type QuestDef, type SecretAlt } from "./quests.js";
 import { REMEMBER_WORDS, atEase, catchBreath, comeBack, greetAgain, grownUp, kinRules, lastStand, moveWorth, practiseAll, remember, remembers, standBeat, standIn, takePlace, type Life, type Memory, type Stand } from "./rules/kin.js";
-import { bodyOf, gist, mindRules, wonder, type Learned, type Wonder } from "./rules/minds.js";
+import { bodyOf, gist, mindRules, wonder, noteTurn, type Aside, type Learned, type Turn, type Wonder } from "./rules/minds.js";
 import { QUEST_WORDS } from "./data/quests.js";
 import type { ReactionDef, ReactionTrigger } from "./reactions.js";
 import { bareName } from "./socials.js";
@@ -75,7 +75,7 @@ export type Action =
   /** People live by the players' rules (rules/kin.ts): try someone in an art, pass one on; and whether one stays among them when offline. */
   | { type: "exam" | "teach"; player: string; target: string; skill: string }
   | { type: "stand"; player: string; on: boolean }
-  | { type: "utter"; player: string; npc: string; k: string; zh: string; en?: string; who: string }
+  | { type: "utter"; player: string; npc: string; k: string; zh: string; en?: string; who: string; by?: Aside; mood?: number }
   /** ask <npc> about <topic>; an empty topic asks what one may ask about. */
   | { type: "ask"; player: string; target: string; topic: string }
   /** 拜師 */
@@ -414,6 +414,7 @@ export interface SaveData {
   minds?: boolean;
   mindDay?: number;
   learned?: Record<string, Learned[]>;
+  talks?: Record<string, Turn[]>;
   lives?: Record<string, Life>;
   /** Moved up from an older world generation (Game.upgrade): its journal starts from that moment, so it cannot be brought in. */
   upgraded?: boolean;
@@ -459,6 +460,7 @@ export class Game {
   mindDay = 0;
   learned: Record<string, Learned[]> = {};
   wonders: Wonder[] = [];
+  talks: Record<string, Turn[]> = {};
   /** What people have been through in this world: memories, likings, arts taught (rules/kin.ts). */
   lives: Record<string, Life> = {};
   /** The public world (owner 2026-12-18): the box under the banyan is the 意見箱; elsewhere it is a 留言箱. */
@@ -1297,6 +1299,8 @@ export class Game {
         if (!topic) return { ok: true, message: tr("{0}\n（可以問：{1}）", say(n.def, tr("「你想問些什麼？」")), npcTopics(n.def).join("、")) };
         // an errand lies behind the word, but it is beyond him yet: say so, and by how much
         const beyond = C.quests.filter((x) => x.giver === n.def.id && !!x.askTopic && names(topic, x.askTopic) && m!.exp < (x.minExp ?? 0) && this.questOpen(p, x)).sort((x, y) => x.minExp! - y.minExp!)[0];
+        const known = npcAnswer(n.def, topic);
+        if (known !== null) noteTurn(this, n.s.id, p.id, topic, known);
         const reply = say(n.def, npcAnswer(n.def, topic) ?? tr("「這件事……我不是很清楚。」")) + (beyond ? tr("\n（{0}打量你一眼，沒有再說下去。這件事你還扛不起，經驗到 {1} 再來。）", n.def.name, beyond.minExp) : "");
         if (REMEMBER_WORDS.test(topic) && !beyond && npcAnswer(n.def, topic) === null) {
           this.room(p, tr("{0}向{1}打聽「{2}」。", p.name, n.def.name, topic));
@@ -2065,7 +2069,7 @@ export class Game {
       board: this.board.map((n) => ({ ...n })),
       ...(Object.keys(this.lives).length ? { lives: structuredClone(this.lives) } : {}),
       ...(this.public ? { public: true } : {}),
-      ...(wire ? { minds: this.minds, mindDay: this.mindDay, learned: structuredClone(this.learned) } : {}),
+      ...(wire ? { minds: this.minds, mindDay: this.mindDay, learned: structuredClone(this.learned), talks: structuredClone(this.talks) } : {}),
       ...(this.upgraded ? { upgraded: true } : {}),
       clans: [...this.clans.values()].map((c) => structuredClone(c)),
       npcs: [...this.npcs.values()].map((n) => structuredClone(n)),
@@ -2094,6 +2098,7 @@ export class Game {
     g.public = !!data.public;
     g.minds = !!data.minds;
     g.mindDay = data.mindDay ?? 0;
+    g.talks = structuredClone(data.talks ?? {});
     for (const [id, l] of Object.entries(data.learned ?? {})) if (C.npcs.has(id) || g.players.has(id.slice(1))) g.learned[id] = l.map((x) => ({ ...x }));
     g.upgraded = !!data.upgraded;
     for (const c of data.clans ?? []) g.clans.set(c.name, structuredClone(c));

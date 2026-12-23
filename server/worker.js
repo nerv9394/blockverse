@@ -156,7 +156,7 @@ export class Room {
 
   /** Every learnt line, by person: `npc|key`, the Chinese, the English. No names of players. */
   learnt() {
-    const rows = Object.entries(this.game.learned).flatMap(([id, l]) => l.map((x) => `${id.startsWith("@") ? "（離線玩家）" : id}|${x.k}\t${x.zh}\t${x.en ?? ""}`));
+    const rows = Object.entries(this.game.learned).flatMap(([id, l]) => l.map((x) => `${id.startsWith("@") ? "（離線玩家）" : id}|${x.k}\t${x.zh}\t${x.en ?? ""}${x.by ? `\t${x.by.npc}：${x.by.zh}` : ""}`));
     return new Response([`學會的話：${rows.length} 句　AI：${this.minds?.awake() ? "開" : "停"}　今天想了 ${this.minds?.count.n ?? 0} 次`, ...rows].join("\n") + "\n", {
       headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
     });

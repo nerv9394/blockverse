@@ -17,7 +17,11 @@ const { Room } = await import("../server/worker.js");
 
 // FAKE_AI=1: a stand-in for Workers AI, to try learnt answers (rules/minds.ts) in a browser
 let asked = 0;
-const fakeAi = { run: async () => { await new Promise((r) => setTimeout(r, 400)); return { choices: [{ message: { content: JSON.stringify({ zh: `$N想了好一會兒：「這話問得新鮮，是第${++asked}回。」`, en: `$N thinks for a while: "A fresh question, number ${asked}."` }) } }] }; } };
+const fakeAi = { run: async (_m, q) => {
+  await new Promise((r) => setTimeout(r, 400));
+  const by = q.messages[1].content.match(/旁邊的人：\n- (.+?)：/)?.[1], n = ++asked;
+  return { choices: [{ message: { content: JSON.stringify({ zh: `$N想了好一會兒：「這話問得新鮮，是第${n}回。」`, en: `$N thinks for a while: "A fresh question, number ${n}."`, mood: 0, by: by && n % 2 ? { name: by, zh: `$N在旁邊笑了：「又來了。」`, en: `$N laughs nearby: "There he goes."` } : null }) } }] };
+} };
 
 const rooms = new Map();
 const room = (code) => {

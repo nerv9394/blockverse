@@ -2792,6 +2792,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 不確定你想怎麼處理{0}，選一個吧{1}：	Not sure what you want to do with {0}; pick one{1}:
 不笑的時候	When She Did Not Laugh
 不等了，回自己的世界	Stop waiting, back to my world
+不聊了	End talk
 不要	I don't want it
 不要應	not answer
 不見血	bloodless
@@ -6421,6 +6422,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 將軍	General
 尉遲鞭法	General Yuchi's Whip
 尋回袈裟	Winning Back the Cassock
+對{0}說……	Say to {0}...
 對{0}：{1}	{1} at {0}
 對他們說：賊一摸，鐘就響	Say: it rings when a thief touches it
 對岸有十條快船，等著一面紅旗	Ten fast boats across the river are waiting for a red flag

@@ -6,11 +6,17 @@ import { C } from "../content.js";
 import type { Action, Game, NpcState, Player, Result } from "../game.js";
 import { locale, t as tr } from "../i18n.js";
 import type { NpcDef } from "../npcs.js";
-import { asPerson, feeling, remembers } from "./kin.js";
+import { asPerson, feeling, remembers, warm } from "./kin.js";
 
 /** A line someone has learnt. `k`: what it answers ("ask:<words>", "social:<id>", "give:<item>"). $N the NPC, $P the player; `d` the day (since 1970) it was
  *  thought of, so that old ones come up for thinking over again. */
-export interface Learned { k: string; zh: string; en?: string; d?: number }
+export interface Learned { k: string; zh: string; en?: string; d?: number; by?: Aside; mood?: number }
+/** What someone standing by puts in. */
+export interface Aside { npc: string; zh: string; en?: string }
+/** One exchange of a talk going on: what was said to him, what he answered (rules only; never saved, but sent to who joins). */
+export interface Turn { said: string; zh: string; t: number }
+/** Beats a talk stays in mind. */
+export const TALK_BEATS = 150, TURNS = 3;
 /** Something new done to someone, waiting for an answer. */
 export interface Wonder { npc: string; k: string; said: string; uid: string }
 
@@ -39,6 +45,16 @@ export function bodyOf(g: Game, id: string): Body | undefined {
   const s = g.npcs.get(id), def = s && C.npcs.get(s.id);
   return s && def ? { id, x: s.x, y: s.y, m: s.m, def } : undefined;
 }
+const talkKey = (npc: string, uid: string) => `${npc}|${uid}`;
+/** The last exchanges between these two, while it is still the same talk. */
+export const turnsOf = (g: Game, npc: string, uid: string): Turn[] => (g.talks[talkKey(npc, uid)] ?? []).filter((x) => g.time - x.t < TALK_BEATS);
+export function noteTurn(g: Game, npc: string, uid: string, said: string, zh: string): void {
+  if (!g.minds) return;
+  for (const [k, l] of Object.entries(g.talks)) if (g.time - l[l.length - 1].t >= TALK_BEATS) delete g.talks[k];
+  g.talks[talkKey(npc, uid)] = [...turnsOf(g, npc, uid), { said: said.slice(0, 60), zh: zh.slice(0, 90), t: g.time }].slice(-TURNS);
+}
+/** Words that lean on what was said before (那, 為什麼, 真的嗎…): their answer fits this talk alone. */
+const LEANS = /^那|那個|那件|那人|這樣|為什麼|為何|然後|後來|真的|還有呢|接著|剛才|點解|^咁|佢|跟住|真係|^(?:why|then|really|so|and|but|what about)\b|\b(?:it|that|him|her|them)\b/i;
 /** What this person already has to say to that: the same key, or for a question one much like it. */
 function recall(g: Game, npc: string, k: string): Learned[] {
   const all = g.learned[npc] ?? [];
@@ -51,16 +67,29 @@ function recall(g: Game, npc: string, k: string): Learned[] {
 function utter(g: Game, s: { x: number; y: number }, def: NpcDef, l: Learned, who: string): void {
   const line = locale() === "en" && l.en ? l.en : l.zh;
   g.emit({ learnt: true, at: [s.x, s.y], text: line.replace(/\$N/g, () => def.name).replace(/\$P/g, () => who) });
+  // someone who stood by then speaks up again, if he is here now
+  const o = l.by && g.npcsAt(s.x, s.y).find((n) => n.s.id === l.by!.npc && !n.s.m?.fight && !n.s.m?.faint);
+  if (o) g.emit({ learnt: true, at: [s.x, s.y], text: (locale() === "en" && l.by!.en ? l.by!.en : l.by!.zh).replace(/\$N/g, () => o.def.name).replace(/\$P/g, () => who) });
+}
+/** The line goes into the talk, and leaves its mark on how he likes the player. */
+function felt(g: Game, id: string, uid: string, l: Learned): void {
+  const list = g.talks[talkKey(id, uid)], last = list?.[list.length - 1];
+  if (last && !last.zh) last.zh = l.zh;
+  if (l.mood && !id.startsWith("@")) warm(g, id, uid, l.mood);
 }
 
 /** Something without a written answer was said or done to `def`. True if it is taken care of here. */
 export function wonder(g: Game, p: Player, s: Pick<NpcState, "id" | "x" | "y" | "m">, def: NpcDef, k: string, said: string): boolean {
   if (!g.minds || def.beast || s.m?.fight || s.m?.faint) return false;
   // a friend and one he bears a grudge get answers of their own
-  const f = def.id.startsWith("@") ? "" : feeling(g, def.id, p.id), personal = k.startsWith("own:");
+  const f = def.id.startsWith("@") ? "" : feeling(g, def.id, p.id), talk = turnsOf(g, s.id, p.id);
+  // leaning on what was just said: thought over for this talk, and not kept
+  if (k.startsWith("ask:") && talk.length && (LEANS.test(said) || ([...k].length < 7 && !recall(g, def.id, k).length))) k = `say:${k.slice(4)}`;
+  const personal = k.startsWith("own:") || k.startsWith("say:");
+  noteTurn(g, s.id, p.id, k.startsWith("social:") ? `（${said}）` : k.startsWith("give:") ? `（送上${said}）` : said, "");
   if (f && !personal) k += `@${f}`;
   const old = personal ? [] : recall(g, def.id, k), stale = old.some((l) => g.mindDay - (l.d ?? 0) > STALE_DAYS), again = Math.max(AFRESH[old.length] ?? 0, stale ? STALE_CHANCE : 0);
-  if (old.length && g.rand() >= again) { utter(g, s, def, old[Math.floor(g.rand() * old.length)], p.name); return true; }
+  if (old.length && g.rand() >= again) { const l = old[Math.floor(g.rand() * old.length)]; utter(g, s, def, l, p.name); felt(g, s.id, p.id, l); return true; }
   if (k.startsWith("ask:") || personal) g.emit({ at: [s.x, s.y], text: tr("{0}想了想……", def.name) });
   g.wonders.push({ npc: s.id, k: old[0]?.k ?? k, said: said.slice(0, 60), uid: p.id });
   return true;
@@ -76,12 +105,16 @@ export function mindRules(g: Game, a: Action): Result | undefined {
     const old = recall(g, def.id, a.k);
     if (a.k.startsWith("own:") && asker) g.emit({ at: [s.x, s.y], text: remembers(g, def, asker) });
     else if (old.length) utter(g, s, def, old[Math.floor(g.rand() * old.length)], who);
-    else if (a.k.startsWith("ask:")) g.emit({ at: [s.x, s.y], text: tr("{0}說：{1}", def.name, tr("「這件事……我不是很清楚。」")) });
+    else if (/^(?:ask|say):/.test(a.k)) g.emit({ at: [s.x, s.y], text: tr("{0}說：{1}", def.name, tr("「這件事……我不是很清楚。」")) });
     return { ok: true };
   }
   const l: Learned = { k: a.k, zh: a.zh.slice(0, LINE_MAX), d: g.mindDay, ...(typeof a.en === "string" && a.en ? { en: a.en.slice(0, LINE_EN_MAX) } : {}) };
+  if (Number.isInteger(a.mood) && a.mood) l.mood = Math.max(-2, Math.min(2, a.mood));
+  if (a.by && typeof a.by.zh === "string" && a.by.zh && a.by.npc !== s.id && C.npcs.get(String(a.by.npc)) && !C.npcs.get(a.by.npc)!.beast)
+    l.by = { npc: a.by.npc, zh: a.by.zh.slice(0, LINE_MAX), ...(typeof a.by.en === "string" && a.by.en ? { en: a.by.en.slice(0, LINE_EN_MAX) } : {}) };
+  if (asker) felt(g, s.id, asker.id, l);
   // what he says of one person is for that person, now: it is not kept
-  if (a.k.startsWith("own:")) { utter(g, s, def, l, who); return { ok: true }; }
+  if (/^(?:own|say):/.test(a.k)) { utter(g, s, def, l, who); return { ok: true }; }
   // a stale line on the same matter gives way to it
   const stale = list.findIndex((x) => x.k === a.k && g.mindDay - (x.d ?? 0) > STALE_DAYS);
   g.learned[def.id] = [...list.filter((_, i) => i !== stale), l].slice(def.id.startsWith("@") ? -10 : -PER_NPC);

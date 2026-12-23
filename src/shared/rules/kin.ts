@@ -47,6 +47,13 @@ export function remember(g: Game, id: string, p: Player, deed: Deed, what?: stri
   if (ids.length > LIKES_MAX) delete l.likes[ids.reduce((a, b) => (Math.abs(l.likes[b]) < Math.abs(l.likes[a]) ? b : a))];
   note(l.mem, p, deed, what, g.time, MEM_MAX);
 }
+/** A talk went well or badly: words alone make no friend beyond 15, though they can make an enemy. */
+export function warm(g: Game, id: string, uid: string, mood: number): void {
+  const def = C.npcs.get(id);
+  if (!def || def.beast || def.arena || def.tale) return;
+  const l = (g.lives[id] ??= { mem: [], likes: {} }), was = own(l.likes, uid) ?? 0;
+  if (mood > 0 ? was < 15 : was > -30) l.likes[uid] = mood > 0 ? Math.min(15, was + mood) : Math.max(-30, was + mood * 2);
+}
 export const likes = (g: Game, id: string, uid: string): number => own(own(g.lives, id)?.likes ?? {}, uid) ?? 0;
 /** How he feels about this player: "+" a friend, "-" a grudge, "" neither. */
 export const feeling = (g: Game, id: string, uid: string): "+" | "-" | "" => { const n = likes(g, id, uid); return n >= 20 ? "+" : n <= -20 ? "-" : ""; };

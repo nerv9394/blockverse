@@ -27,10 +27,10 @@ import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
 import { rumours } from "../shared/rules/rumour.js";
 import { taleChoices, untilNight } from "../shared/rules/tale.js";
 import { estimate, gapOf } from "../shared/rules/party.js";
-import { checked, promptFor as personFor, SYSTEM_SMALL } from "../shared/mindtalk.js";
+import { bystanders, checked, promptFor as personFor, SYSTEM_SMALL } from "../shared/mindtalk.js";
 import type { Wonder } from "../shared/rules/minds.js";
 import { candidates, promptFor } from "../shared/suggest.js";
-import { deedText, examList, feeling, memoriesOf, teachList } from "../shared/rules/kin.js";
+import { standIn, deedText, examList, feeling, memoriesOf, teachList } from "../shared/rules/kin.js";
 import { ASKED, advise, factsFor, isQuestion, type Advice, type AdviceCtx } from "../shared/advice.js";
 import { aiAvailability, aiReady, aiStart, aiForget, aiPick, aiSpeak, aiStop, aiTalk } from "./ai.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
@@ -1438,6 +1438,28 @@ function askAdvice(q: string, typed = ""): boolean {
   adviceView(a, typed);
   return true;
 }
+/** In talk with someone here (⌨ 聊別的): what is typed is said to him until you walk off, tap 停, or give a command (owner 2026-12-23: AI people should feel
+ *  like a conversation, not one question at a time). */
+let talkTo = "";
+function startTalk(name: string): void {
+  showMain(); setTyping(true);
+  talkTo = name; cmdEl.value = ""; cmdEl.placeholder = tr("對{0}說……", name); cmdEl.focus();
+  showMain();
+}
+function endTalk(): void { if (!talkTo) return; talkTo = ""; cmdEl.placeholder = tr("輸入指令，例如 look、dig e、help"); }
+const hereIs = (name: string): boolean => !!game.findNpc(me(), name) || !!standIn(game, me(), name);
+function talkOn(input: string): boolean {
+  const t = input.trim();
+  if (!talkTo) return false;
+  if (!hereIs(talkTo) || me().martial?.fight) { endTalk(); return false; }
+  if (!t || /^['":/／]/.test(t)) return false;
+  // a plain command still is one: 買饅頭, 笑, 北
+  const c = parse(t, ME, pos(), { people: peopleHere() }), aim = c.kind === "action" && "target" in c.action ? c.action.target : undefined;
+  if (!isQuestion(t) && [...t].length <= 12 && (!!verbOf(t) || (c.kind === "action" && c.action.type !== "say" && (typeof aim !== "string" || !!game.findTarget(me(), aim))))) return false;
+  act({ type: "ask", player: ME, target: talkTo, topic: t });
+  showMain();
+  return true;
+}
 /** A typed line that is a question: answered before the parser can take it for a command (「拜師要點做」 was 拜「要點做」). */
 function questionTyped(input: string): boolean {
   const t = input.trim();
@@ -1724,6 +1746,7 @@ function run(input: string, fromAi = false, again = false): void {
     // going on with the AI: a real command still comes first
     if (on && !/^['":/／]/.test(line.trim()) && (isQuestion(line) || ["error", "unknown"].includes(parse(line, ME, pos(), { people: peopleHere() }).kind))) { aiChat(line); return; }
     if (was && !/^['":/／]/.test(line.trim())) { if (!askAdvice(line.trim())) if (aiOn && aiReady()) aiChat(line); else adviceView({ text: tr("這個我答不上來。換個說法，或者看看下面的。"), acts: [] }); stayChips = false; return; }
+    if (talkOn(line)) { stayChips = false; return; }
     if (questionTyped(line)) { stayChips = false; return; }
   }
   const c = parse(line, ME, pos(), { people: peopleHere() });
@@ -2304,6 +2327,8 @@ function mainChips(): Chip[] {
     const war = actives(m.quests).map((x) => ({ x, q: C.quests.get(x.id) })).find(({ x, q }) => !!q && "siege" in q.goal && !x.progress && q.goal.siege.room === game.world.placeAt(p.x, p.y)?.room);
     if (war?.q && "siege" in war.q.goal) now.push({ label: war.q.goal.siege.hold ? tr("守城") : tr("攻城"), cls: "fight", onTap: () => run("siege") });
   }
+  if (talkTo && !hereIs(talkTo)) endTalk();
+  if (talkTo && !m.fight) now.push({ label: tr("不聊了"), cls: "back", onTap: () => { endTalk(); showMain(); } });
   const lead = !m.fight ? guideTarget() : undefined;
   if (lead && (lead.x !== p.x || lead.y !== p.y)) now.push({ label: tr("帶路→{0}", lead.name), cls: "primary", onTap: leadWay });
   // arrived where 帶路 led (playtest 2026-12-17: the one you came for was hidden in the room card's turning name line): a
@@ -2626,7 +2651,7 @@ function playerChips(id: string): void {
   if (o.stand) {
     // offline, and living among the people (rules/kin.ts)
     popNote = tr("{0}離線了，角色留在這裡過日子。可以說話、比試、送東西，他回來會知道。", n);
-    setChips([...sec(tr("問話"), [cmd(tr("問候"), `ask ${n} about ${tr("近來可好")}`), { label: tr("⌨ 聊別的"), cls: "kb", onTap: () => { showMain(); setTyping(true); cmdEl.value = `ask ${n} `; cmdEl.focus(); } }]),
+    setChips([...sec(tr("問話"), [cmd(tr("問候"), `ask ${n} about ${tr("近來可好")}`), { label: tr("⌨ 聊別的"), cls: "kb", onTap: () => startTalk(n) }]),
       ...sec(tr("其他"), [{ label: tr("看"), onTap: keep(() => { look(n); }) }, { label: tr("估量"), onTap: keep(() => run(`estimate ${n}`)) }, cmd(tr("比試"), `fight ${n}`, "fight"), { label: tr("給東西…"), onTap: () => goodsChips(id, false) }]), back]);
     return;
   }
@@ -2747,7 +2772,7 @@ function npcChips(n: NpcDef, group?: string): void {
     ...(n.recruit ? [{ label: tr("募兵 100"), onTap: keep(`recruit ${n.name} 100`) }, { label: tr("募滿"), onTap: keep(`recruit ${n.name}`) }] : []),
     ...apprentice,
     ]),
-    ...sec(tr("問話"), game.minds && !n.beast ? [...part("ask"), { label: tr("⌨ 聊別的"), cls: "kb", onTap: () => { showMain(); setTyping(true); cmdEl.value = `ask ${n.name} `; cmdEl.focus(); } }] : part("ask")),
+    ...sec(tr("問話"), game.minds && !n.beast ? [...part("ask"), { label: tr("⌨ 聊別的"), cls: "kb", onTap: () => startTalk(n.name) }] : part("ask")),
     ...sec(tr("學藝"), [...part("teach"), ...kin]),
     ...sec(tr("買賣"), part("trade")),
     ...sec(tr("其他"), [cmd(tr("看"), `look ${n.name}`), { label: tr("估量"), onTap: keep(`estimate ${n.name}`) }, ...fightChips]),
@@ -3912,10 +3937,10 @@ async function thinkFor(w: Wonder): Promise<void> {
   let l: ReturnType<typeof checked> = null;
   if (!thinking) {
     thinking = true;
-    try { l = checked(await aiSpeak(personFor(g, w, SYSTEM_SMALL))); } finally { thinking = false; }
+    try { l = checked(await aiSpeak(personFor(g, w, SYSTEM_SMALL)), bystanders(g, w.npc)); } finally { thinking = false; }
   }
   // the world may have been left meanwhile
-  if (game === g && mode === "local") session?.act({ type: "utter", player: ME, npc: w.npc, k: w.k, who: w.uid, zh: l?.zh ?? "", ...(l?.en ? { en: l.en } : {}) });
+  if (game === g && mode === "local") session?.act({ type: "utter", player: ME, npc: w.npc, k: w.k, who: w.uid, zh: l?.zh ?? "", ...(l?.en ? { en: l.en } : {}), ...(l?.by ? { by: l.by } : {}), ...(l?.mood ? { mood: l.mood } : {}) });
 }
 
 /** 靜修 (rules/away.ts): the page was shut, or the phone lay dark, while one's own world stood still. */

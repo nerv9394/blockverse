@@ -7,7 +7,7 @@ import { PER_NPC, STALE_DAYS, gist } from "../dist/shared/rules/minds.js";
 import { setLocale } from "../dist/shared/i18n.js";
 import { GuestSession } from "../dist/shared/protocol.js";
 import { DAY_MAX, PLAYER_MAX } from "../server/minds.js";
-import { background, checked, promptFor } from "../dist/shared/mindtalk.js";
+import { checked, promptFor } from "../dist/shared/mindtalk.js";
 
 function world() {
   const g = new Game("fangcun", 53); g.public = true; g.addPlayer("h", "江湖");
@@ -60,7 +60,7 @@ test("what the AI says is checked, and what it is told holds no secrets", () => 
     if (n.beast || !g.npcs.has(n.id)) continue;
     const said = promptFor(g, { npc: n.id, k: "ask:x", said: "你好", uid: "p" })[1].content; assert.ok(said.length < 2_200, n.id);
     for (const [k, v] of Object.entries(n.ask)) if (k.startsWith("~") && v.length > 30 && !Object.entries(n.ask).some(([a, b]) => !a.startsWith("~") && b === v)) assert.ok(!said.includes(v.slice(0, 60)), `${n.id} ${k}`);
-    assert.match(background(n, "你好"), /出處|性情/, n.id);
+    assert.match(said, /出處|性情|他知道的事|平日說的話：\n- /, n.id);
   }
 });
 
@@ -92,4 +92,19 @@ test("the room server: asks the AI once, everyone hears it, limits hold, a guest
   a.s.close(); b.s.close(); await new Promise((r) => setTimeout(r, 20)); room.stopBeats(); await room.save();
   assert.ok(m.get("learned").xiaoer.length); assert.ok(!("learned" in m.get("save")));
   const later = new Room({ storage: { get: async (k) => structuredClone(m.get(k)), put: async () => {} } }, { AI }); await later.fetch({ url: "https://x/learned" }); assert.deepEqual(later.game.learned, m.get("learned"));
+});
+
+test("a talk goes on: what was said is in mind, leaning questions are answered for this talk alone, and someone standing by may chime in", () => {
+  const { g, ask, texts } = world(), s = g.npcs.get("xiaoer"), other = g.npcsAt(s.x, s.y).find((n) => n.s.id !== "xiaoer" && !n.def.beast);
+  const say = (w, zh, more = {}) => g.apply({ type: "utter", player: "h", npc: w.npc, k: w.k, who: w.uid, zh, ...more });
+  ask("你最怕什麼人來住店"); let w = g.wonders[0]; assert.match(w.k, /^ask:/);
+  const r = say(w, "$N壓低聲音：「醉了不認帳的。」", { by: { npc: other.s.id, zh: "$N笑了：「他說的是我。」" }, mood: 1 });
+  assert.match(texts(r), new RegExp(`${other.def.name}笑了`)); assert.equal(g.lives.xiaoer.likes.p, 1);
+  ask("為什麼"); w = g.wonders[0]; assert.match(w.k, /^say:/); const told = promptFor(g, w)[1].content; assert.match(told, /剛才的對話/); assert.match(told, /醉了不認帳/); assert.match(told, new RegExp(`旁邊的人[^]*${other.def.name}`));
+  const n = g.learned.xiaoer.length; say(w, "$N攤攤手：「前天那位還欠著呢。」"); assert.equal(g.learned.xiaoer.length, n, "that answer fits this talk alone");
+  g.apply({ type: "tick", player: "h", n: 200 }); const p = g.players.get("p"); Object.assign(p, { x: s.x, y: s.y }); ask("為什麼"); assert.match(g.wonders[0]?.k ?? "", /^ask:/, "the talk is long over");
+  for (let i = 0; i < 40; i++) say({ npc: "xiaoer", k: `say:${i}`, uid: "p" }, "$N笑道：「客官真會說話。」", { mood: 2 }); assert.equal(g.lives.xiaoer.likes.p, 15, "words alone go so far");
+  for (let i = 0; i < 40; i++) say({ npc: "xiaoer", k: `say:${i}`, uid: "p" }, "$N別過臉去：「請便。」", { mood: -2 }); assert.equal(g.lives.xiaoer.likes.p, -30);
+  const c = checked(JSON.stringify({ zh: "$N笑道：「客官說笑了。」", en: "$N laughs.", mood: 9, by: { name: "展昭", zh: "$N搖搖頭：「我看不像。」", en: "$N shakes his head." } }), { 展昭: "zhanzhao" }); assert.equal(c.mood, 2); assert.equal(c.by.npc, "zhanzhao");
+  assert.ok(!checked(JSON.stringify({ zh: "$N笑道：「客官說笑了。」", by: { name: "皇帝", zh: "$N下旨：「賞他一百兩。」" } }), { 展昭: "zhanzhao" }).by, "only who is there");
 });

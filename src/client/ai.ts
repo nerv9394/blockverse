@@ -3,6 +3,8 @@
 // explained list of shared/suggest.ts, and the pick is offered as a button unless it is sure and harmless.
 // The game never needs it.
 
+import { systemSmall } from "../shared/mindtalk.js";
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Availability = "unavailable" | "downloadable" | "downloading" | "available";
 
@@ -18,10 +20,11 @@ export async function aiAvailability(): Promise<Availability | "none"> {
   try { return (await api().availability(OPTIONS)) as Availability; } catch { return "unavailable"; }
 }
 
-let base: any = null;
+/** Two sessions: `base` picks commands, `voice` speaks for people (in `voiceEn`'s language). Both have read their rules beforehand; each question goes to a copy. */
+let base: any = null, voice: any = null, voiceEn = false, making: Promise<boolean> | null = null;
 
 export function aiReady(): boolean {
-  return !!base;
+  return !!voice;
 }
 
 /** English on both sides: the model does not take Chinese officially (en, es, ja, de, fr), so all that explains is in English and only names
@@ -52,25 +55,27 @@ const SHOTS = [
   ...shot("i wanna hear about the well", ["ask 店小二 about the subject 「古井」", "ask 店小二 whether there is an errand or job to do"], 1, 0, true),
 ];
 
-/** Start a session. Call from a tap: the first time, this starts downloading the model. */
-export async function aiStart(onProgress?: (share: number) => void): Promise<boolean> {
-  if (!aiExists()) return false;
-  try {
-    base = await api().create({
-      ...OPTIONS,
-      initialPrompts: [{ role: "system", content: SYSTEM }, ...SHOTS],
-      monitor(m: any) { m.addEventListener("downloadprogress", (e: any) => onProgress?.(Number(e.loaded) || 0)); },
-    });
-    return true;
-  } catch {
-    base = null;
-    return false;
-  }
+/** Start it. The first time call from a tap: this starts downloading the model. The voice comes first; the picker is made ready behind it. */
+export function aiStart(en: boolean, onProgress?: (share: number) => void): Promise<boolean> {
+  if (!aiExists()) return Promise.resolve(false);
+  if (voice && voiceEn === en) return Promise.resolve(true);
+  return making ??= (async () => {
+    try {
+      const v = await api().create({ ...OPTIONS, initialPrompts: [{ role: "system", content: systemSmall(en) }],
+        monitor(m: any) { m.addEventListener("downloadprogress", (e: any) => onProgress?.(Number(e.loaded) || 0)); } });
+      try { voice?.destroy(); } catch { /* ignore */ }
+      voice = v; voiceEn = en; aiWhy = "";
+      return true;
+    } catch (e: any) { aiWhy = `${e?.name ?? "Error"}: ${String(e?.message ?? "").slice(0, 80)}`; return false; } finally { making = null; }
+  })();
+}
+async function picker(): Promise<any> {
+  return base ??= await api().create({ ...OPTIONS, initialPrompts: [{ role: "system", content: SYSTEM }, ...SHOTS] });
 }
 
 export function aiStop(): void {
-  try { base?.destroy(); } catch { /* ignore */ }
-  base = null;
+  for (const x of [base, voice]) try { x?.destroy(); } catch { /* ignore */ }
+  base = voice = null;
 }
 
 export interface AiPick { best: number; second: number; sure: boolean }
@@ -78,12 +83,12 @@ const WAIT_MS = 15_000;
 
 /** Ask the model for numbers from a list of `count` options (0 = none). Null if it failed or took too long. */
 export async function aiPick(prompt: string, count: number): Promise<AiPick | null> {
-  if (!base) return null;
+  if (!voice) return null;
   let s: any = null;
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), WAIT_MS);
   try {
     // a fresh copy each time: one line must not colour the next
-    s = await base.clone({ signal: stop.signal });
+    s = await (await picker()).clone({ signal: stop.signal });
     const n = { type: "integer", minimum: 0, maximum: count };
     const answer: string = await s.prompt(prompt, { signal: stop.signal,
       responseConstraint: { type: "object", properties: { best: n, second: n, sure: { type: "boolean" } }, required: ["best", "second", "sure"], additionalProperties: false } });
@@ -99,15 +104,25 @@ export async function aiPick(prompt: string, count: number): Promise<AiPick | nu
 
 /** Why the last question to it brought nothing ("" when it did): shown in ☰ → 設定. */
 export let aiWhy = "";
-/** A person's own words for something new (rules/minds.ts), thought up by this computer's AI: the raw answer, or "" if none came. */
-export async function aiSpeak(messages: { role: string; content: string }[]): Promise<string> {
-  if (!base) return "";
-  let s: any = null;
+/** A person's own words for something new (rules/minds.ts), thought up by this computer's AI: the raw answer, or "" if none came. `onText` hears it grow. */
+export async function aiSpeak(en: boolean, question: string, onText: (sofar: string) => void): Promise<string> {
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 45_000);
+  let s: any = null, text = "";
   aiWhy = "";
   try {
-    s = await api().create({ ...OPTIONS, signal: stop.signal, initialPrompts: [messages[0]] });
-    return String(await s.prompt(messages[1].content, { signal: stop.signal,
-      responseConstraint: { type: "object", properties: { zh: { type: "string" }, en: { type: "string" } }, required: ["zh", "en"], additionalProperties: false } }));
+    if (!(await aiStart(en))) return "";
+    try { s = await voice.clone({ signal: stop.signal }); } catch { voice = null; if (!(await aiStart(en))) return ""; s = await voice.clone({ signal: stop.signal }); }
+    if (typeof s.promptStreaming !== "function") return String(await s.prompt(question, { signal: stop.signal }));
+    const reader = s.promptStreaming(question, { signal: stop.signal }).getReader();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      // newer Chromes send what is new, older ones all of it so far
+      text = text && String(value).startsWith(text) ? String(value) : text + String(value);
+      onText(text);
+      // one line is all that is wanted
+      if (/\S[^\n]*\n/.test(text) || /「[^」]+」$/.test(text.trim()) || text.length > 320) { void reader.cancel().catch(() => {}); break; }
+    }
+    return text;
   } catch (e: any) { aiWhy = stop.signal.aborted ? "timeout" : `${e?.name ?? "Error"}: ${String(e?.message ?? "").slice(0, 80)}`; return ""; } finally { clearTimeout(timer); try { s?.destroy(); } catch { /* ignore */ } }
 }

@@ -90,6 +90,11 @@ export function bodyOf(g: Game, id: string): Body | undefined {
 const talkKey = (npc: string, uid: string) => `${npc}|${uid}`;
 /** The last exchanges between these two, while it is still the same talk. */
 export const turnsOf = (g: Game, npc: string, uid: string): Turn[] => (g.talks[talkKey(npc, uid)] ?? []).filter((x) => g.time - x.t < TALK_BEATS);
+/** Someone here spoke with him within the last minute: he does not walk off in the middle of it. */
+export function inTalk(g: Game, s: { id: string; x: number; y: number }): boolean {
+  for (const p of g.players.values()) if (!p.gone && !p.stand && p.x === s.x && p.y === s.y) { const l = g.talks[talkKey(s.id, p.id)]; if (l && g.time - l[l.length - 1].t < 30) return true; }
+  return false;
+}
 export function noteTurn(g: Game, npc: string, uid: string, said: string, zh: string): void {
   if (!g.minds) return;
   for (const [k, l] of Object.entries(g.talks)) if (g.time - l[l.length - 1].t >= TALK_BEATS) delete g.talks[k];

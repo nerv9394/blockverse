@@ -189,9 +189,12 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
   drawn once for the two of them, one in ten, and held half an hour whatever is asked, and good for one answer only (`Game.spent`, saved; 「抽中咗就只有嗰一下，否則會被洗」); otherwise he tells what he learnt
   before, passes the time of day (data/smalltalk.ts: eight everyday matters, a written answer for each of the five kinds of heads), turns to a topic of his own,
   or shrugs (`SHRUGS`, `NO_IDEA`). Nine times in ten this is what a player hears, so it is worth writing well. Nothing on the screen or in the help says who is in the mood or how to bring it on.
+  Whoever was spoken to within the last minute does not wander off (`inTalk`).
   No draw for a player's own Chrome AI (owner 2026-12-23: 「如果係 chrome ai，無 10 次才 1 次的限制」): his own world opens with `free` (`Game.mindFree`), and in the
   public world it answers, on his screen alone, whatever only got small talk or a shrug (`Game.shrugged`, events marked `idle`).
-  Chrome's model is not made for Chinese (en, ja, es, de, fr), so `checked(…, small)` is easier on it, it is asked twice (`ownThought`), and ☰ → 設定 tells how many answers came
+  Speed (owner: 「the ai response need long time」): a session that has read its rules waits (`voice` in client/ai.ts) and each question goes to a copy; the question is short
+  (`promptSmall`), one language, plain words not JSON (`plainSaid`), and shown as it is written (`glimpse` holds back what may not be said). After a reload `wakeAi` tries
+  until it answers (every few seconds and at each tap); it used to give up at once and turn itself off. Chrome's model is not made for Chinese (en, ja, es, de, fr), so `checked(…, small)` is easier on it, it is asked a second time if the first was quick (`ownThought`), and ☰ → 設定 tells how many answers came
   and why the last one did not (owner: 「好像沒觸發到 chrome ai」); a person's menu offers ✧ 開 Chrome AI while the browser has it and it is off.
   Talk (owner 2026-12-23: 「我想要 AI NPC 互動效果，其他無必要」): ⌨ 聊別的 starts a talk (`talkTo`), all that is typed goes to him until one walks off, taps 不聊了
   or gives a plain command. The last three exchanges (`Game.talks`, 5 minutes, never saved) go with the question; one that leans on them (`say:`) is answered for

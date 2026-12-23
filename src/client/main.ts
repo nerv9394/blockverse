@@ -27,7 +27,7 @@ import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
 import { rumours } from "../shared/rules/rumour.js";
 import { taleChoices, untilNight } from "../shared/rules/tale.js";
 import { estimate, gapOf } from "../shared/rules/party.js";
-import { bystanders, checked, promptFor as personFor, SYSTEM_SMALL } from "../shared/mindtalk.js";
+import { glimpse, plainSaid, promptSmall, type Said } from "../shared/mindtalk.js";
 import { bodyOf, type Wonder } from "../shared/rules/minds.js";
 import { candidates, promptFor } from "../shared/suggest.js";
 import { standIn, deedText, examList, feeling, memoriesOf, teachList } from "../shared/rules/kin.js";
@@ -107,10 +107,12 @@ function out(text: string, cls = ""): HTMLParagraphElement {
   if (!sink && liveMode()) mirror(p);
   // what your own command answered, also on the open sheet's note line, where the eye is (owner 2026-12-17: 「click 了不知道
   // 學了，字看不到」: the notice under a tall sheet went unseen); kept while the sheet re-opens itself after the tap
-  if (!sink && /\b(good|err)\b/.test(cls) && !cls.includes("tale")) { sheetResult = text; sheetAt = Date.now(); if (!$("popup").hidden) showSheetResult(); }
+  if (!sink && /\b(good|err)\b/.test(cls) && !cls.includes("tale")) { sheetResult = text; sheetAt = Date.now(); if (!$("popup").hidden && !tapping) showSheetResult(); }
   return p;
 }
 let sheetResult = "", sheetAt = 0;
+/** A menu's chip is being tapped, and a menu opened (`menuSeq`) or a command given (`ranAt`: the menus there were by then) since. */
+let tapping = false, menuSeq = 0, ranAt = -1;
 /** Lines being shown now were made by the room's own copy, which speaks Chinese (i18n `hear`). */
 let hearsOther = false;
 function showSheetResult(): void {
@@ -1250,6 +1252,7 @@ function act(a: Action): void {
   // a step on the map or the joystick also brings you back into a 線上房 you were let go of
   if (idleOut && mode === "local") { const r = idleOut; idleOut = null; out(tr("重新連回線上房 {0}……", r.code), "sys"); joinOnline(r.code, r.pass, null); return; }
   session.act(a);
+  if (tapping) ranAt = menuSeq;
 }
 
 // ---------- session events (local, host and guest all arrive here) ----------
@@ -1502,7 +1505,7 @@ let aiOn = false;
 try { aiOn = localStorage.getItem(AI_KEY) === "1"; } catch { /* ignore */ }
 
 /** How often your own Chrome AI answered for someone since the page was opened, and how often nothing usable came. */
-const aiTold = { ok: 0, none: 0, why: "" };
+const aiTold = { ok: 0, none: 0, why: "", sec: 0 };
 let aiState: Awaited<ReturnType<typeof aiAvailability>> = "none";
 void aiAvailability().then((x) => { aiState = x; });
 /** Offered where one talks to people, while this browser has an AI that is not on. */
@@ -1515,12 +1518,13 @@ async function refreshAiRow(): Promise<void> {
   const row = $("aiRow");
   const btn = $("aiBtn");
   row.hidden = false;
-  btn.hidden = state === "none" || state === "unavailable";
+  btn.hidden = state === "none" || (state === "unavailable" && !aiOn);
   // said plainly, not hidden (owner 2026-12-23: 「我不確定有沒有觸發 ai」)
   if (btn.hidden) { $("aiStatus").textContent = tr("這台裝置用不到 Chrome AI（要電腦版 Chrome，而且電腦夠快）。公開世界的人照樣會用伺服器的 AI，大約十次有一次。"); return; }
   btn.setAttribute("aria-pressed", String(aiOn));
   btn.textContent = aiOn ? tr("開") : tr("關");
-  $("aiStatus").textContent = aiOn && aiReady() ? tr("已開啟：指令照常執行，不經過 AI。只有完全看不懂的句子，才請這台電腦的 Chrome AI 猜你的意思，會動手或花錢的事先問過你。你問人的話沒有現成答案時，也由它來回答，前面有「✧ AI」。") + tr("\n這次開頁之後：答了 {0} 句，{1} 次沒答成。", aiTold.ok, aiTold.none) + (aiTold.why ? tr("\n上次沒答成：{0}", aiTold.why) : "")
+  $("aiStatus").textContent = aiOn && aiReady() ? tr("已開啟：指令照常執行，不經過 AI。只有完全看不懂的句子，才請這台電腦的 Chrome AI 猜你的意思，會動手或花錢的事先問過你。你問人的話沒有現成答案時，也由它來回答，前面有「✧ AI」。") + tr("\n這次開頁之後：答了 {0} 句，{1} 次沒答成。", aiTold.ok, aiTold.none) + (aiTold.sec ? tr("最近一句用了 {0} 秒。", aiTold.sec) : "") + (aiTold.why ? tr("\n上次沒答成：{0}", aiTold.why) : "")
+    : aiOn ? tr("已開啟，正在叫醒 AI……過幾秒就好。") + (aiWhy ? tr("\n上次沒答成：{0}", aiWhy) : "")
     : state === "available" ? tr("這台裝置的 Chrome 有內建 AI，可以幫你把自由的說法轉成指令（不用上網、免費）。")
       : tr("這台裝置的 Chrome 有內建 AI，第一次開啟要下載模型（數 GB，請用 Wi-Fi）。");
 }
@@ -1531,7 +1535,7 @@ async function toggleAi(): Promise<void> {
     aiStop();
   } else {
     $("aiStatus").textContent = tr("正在準備 AI……");
-    aiOn = await aiStart((share) => { $("aiStatus").textContent = tr("正在下載 AI 模型……{0}%", Math.round(share * 100)); });
+    aiOn = await aiStart(locale() === "en", (share) => { $("aiStatus").textContent = tr("正在下載 AI 模型……{0}%", Math.round(share * 100)); });
     if (!aiOn) out(tr("無法開啟 Chrome AI，可能裝置效能不足或模型還沒下載好，請稍後再試。"), "err");
   }
   try { localStorage.setItem(AI_KEY, aiOn ? "1" : "0"); } catch { /* ignore */ }
@@ -1719,6 +1723,9 @@ function carryOn(): void {
  *  胡大夫's 問草藥 came out as 「你向華佗打聽『ask 胡大夫 about 草藥』」). */
 let typedNow = false;
 function run(input: string, fromAi = false, again = false): void {
+  try { runLine(input, fromAi, again); } finally { if (tapping) ranAt = menuSeq; }
+}
+function runLine(input: string, fromAi: boolean, again: boolean): void {
   lastInput = Date.now();
   // let go of a 線上房 while idle: this first command takes you back in
   if (idleOut && mode === "local") { const r = idleOut; idleOut = null; out(tr("重新連回線上房 {0}……", r.code), "sys"); joinOnline(r.code, r.pass, null); return; }
@@ -1942,9 +1949,11 @@ function setChips(list: Chip[], inline = false): void {
     $("popClose").onclick = () => showMain();
   }
   if (!inline) {
+    menuSeq++;
     const note = $("popNote");
     // what a tap just did is told first, the menu's own line after it
     if (!sheetResult || Date.now() - sheetAt > 4000) { note.textContent = popNote; note.hidden = !popNote; note.classList.remove("result", "flash"); sheetResult = ""; }
+    else if (tapping) { note.textContent = popNote; note.hidden = !popNote; }
     else { showSheetResult(); if (popNote) note.textContent += `\n${popNote}`; }
   }
   popNote = "";
@@ -1960,7 +1969,19 @@ function setChips(list: Chip[], inline = false): void {
     b.className = "chip" + (c.cls ? " " + c.cls : "") + (sub ? " sub" : "");
     b.textContent = sub ? c.label.slice(0, -1) : c.label;
     if (spans[at]) b.style.gridColumn = `span ${spans[at]}`;
-    b.onclick = () => { tapLabel = c.label; tapCls = c.cls ?? ""; try { c.onTap(); } finally { tapLabel = ""; tapCls = ""; } };
+    b.onclick = () => {
+      tapLabel = c.label; tapCls = c.cls ?? "";
+      const before = menuSeq;
+      if (!inline && playing) { tapping = true; ranAt = -1; }
+      try { c.onTap(); } finally { tapLabel = ""; tapCls = ""; tapping = false; }
+      if (inline || !playing || $("popup").hidden) return;
+      // the typing bar is what was asked for, or the chip led nowhere: nothing left to choose
+      if (ranAt < 0) { if (c.cls === "kb" || menuSeq === before) { if (!asking) showMain(); } return; }
+      // something was done: the menu has served and goes (owner 2026-12-23: 「popup button menu click 左自動收會好 d」), and what came of it is told on the page;
+      // ↻ in the deck does it again. A menu that the command itself opened (a choice to make) stays.
+      if (ranAt > before && menuSeq === ranAt) { if (sheetResult && Date.now() - sheetAt < 4000) { const more = $("popNote").textContent; showSheetResult(); if (more) $("popNote").textContent += `\n${more}`; } }
+      else showMain();
+    };
     return b;
   }));
   target.scrollTop = 0;
@@ -2373,7 +2394,7 @@ function mainChips(): Chip[] {
     const war = actives(m.quests).map((x) => ({ x, q: C.quests.get(x.id) })).find(({ x, q }) => !!q && "siege" in q.goal && !x.progress && q.goal.siege.room === game.world.placeAt(p.x, p.y)?.room);
     if (war?.q && "siege" in war.q.goal) now.push({ label: war.q.goal.siege.hold ? tr("守城") : tr("攻城"), cls: "fight", onTap: () => run("siege") });
   }
-  if (talkTo && !hereIs(talkTo)) endTalk();
+  if (talkTo && !hereIs(talkTo)) { const n = talkTo; endTalk(); window.setTimeout(() => out(tr("{0}不在你身邊了，話先說到這裡。", n), "sys"), 0); }
   if (talkTo && !m.fight) now.push({ label: tr("不聊了"), cls: "back", onTap: () => { endTalk(); showMain(); } });
   const lead = !m.fight ? guideTarget() : undefined;
   if (lead && (lead.x !== p.x || lead.y !== p.y)) now.push({ label: tr("帶路→{0}", lead.name), cls: "primary", onTap: leadWay });
@@ -2692,7 +2713,7 @@ function isPrey(n: NpcDef): boolean {
 function playerChips(id: string): void {
   const p = me(), o = game.players.get(id);
   if (!o?.character || o.gone || o.x !== p.x || o.y !== p.y) { showMain(); return; }
-  const n = o.character.name, keep = (f: () => void) => () => { f(); playerChips(id); };
+  const n = o.character.name, keep = (f: () => void) => () => { f(); if (tapping) ranAt = menuSeq; playerChips(id); };
   menuTitle = n;
   if (o.stand) {
     // offline, and living among the people (rules/kin.ts)
@@ -3988,20 +4009,25 @@ let thinking = false;
 /** In the public world (owner 2026-12-23: 「公開都可以用 chrome ai」) the server's AI is asked first; when it has nothing (allowance used up, a failure), the
  *  asker's own Chrome AI answers, on his screen alone. The world does not learn it: words made on a player's computer could be anything. */
 const mineToAnswer = new Map<string, Wonder>();
-/** What this player's own Chrome AI makes of it, or null: asked twice at most, and why nothing came is kept for ☰ → 設定. */
-async function ownThought(g: Game, w: Wonder): Promise<ReturnType<typeof checked>> {
+/** What this player's own Chrome AI makes of it, or null; shown as it is being written. Why nothing came, and how long it took, is kept for ☰ → 設定. */
+async function ownThought(g: Game, w: Wonder): Promise<Said | null> {
   if (thinking) return null;
   thinking = true;
+  const en = locale() === "en", name = bodyOf(g, w.npc)?.def.name ?? "", began = Date.now();
+  let shown: HTMLElement | null = null;
   try {
     for (let n = 0; n < 2 && game === g && bodyOf(g, w.npc); n++) {
-      const raw = await aiSpeak(personFor(g, w, SYSTEM_SMALL)), l = checked(raw, bystanders(g, w.npc), bodyOf(g, w.npc)?.def.name, true);
-      if (l) { aiTold.ok++; aiTold.why = ""; return l; }
+      const raw = await aiSpeak(en, promptSmall(g, w, en)[1].content, (sofar) => {
+        const t = game === g ? glimpse(sofar, name) : "";
+        if (t) { if (shown) setLine(shown, `${t} …`); else { shown = out(`${t} …`, "say learnt"); } wholeLive(); }
+      }), l = plainSaid(raw, name, en);
+      if (l) { aiTold.ok++; aiTold.why = ""; aiTold.sec = Math.round((Date.now() - began) / 100) / 10; return l; }
       aiTold.why = raw ? tr("答案不合用：{0}", raw.slice(0, 80)) : aiWhy;
-      if (aiWhy) break;
+      if (aiWhy || Date.now() - began > 6000) break; // a second try only when the first was quick
     }
     aiTold.none++;
     return null;
-  } finally { thinking = false; }
+  } finally { thinking = false; if (shown) { mirrors.get(shown)?.remove(); (shown as HTMLElement).remove(); } }
 }
 async function answerMe(w: Wonder, otherwise: GameEvent[] | undefined): Promise<void> {
   const g = game, l = await ownThought(g, w);
@@ -4041,7 +4067,17 @@ try { last = localStorage.getItem("blockverse.last"); } catch { /* ignore */ }
 openWorld(last ?? "hello");
 
 // the AI helper was on last time and the model is already here: start it quietly (downloads need a tap)
-if (aiOn) void aiAvailability().then((st) => { if (st === "available") void aiStart().then((ok) => { aiOn = ok; }); else aiOn = false; });
+// it often is not awake yet just after a reload, and that used to turn it off (owner 2026-12-23: 「after reload, i need to disable and enable the ai once」):
+// tried again every few seconds, and at each tap (a tap is what Chrome may be waiting for)
+let wakeAt = 0;
+function wakeAi(): void {
+  if (!aiOn || aiReady() || Date.now() - wakeAt < 2500) return;
+  wakeAt = Date.now();
+  void aiStart(locale() === "en");
+}
+wakeAi();
+window.setInterval(wakeAi, 2600);
+for (const ev of ["pointerup", "keydown"]) document.addEventListener(ev, wakeAi, { passive: true });
 
 // ---------- new builds ----------
 // Every build serves its scripts from its own folder (scripts/copy-public.mjs). Now and then, and when the page

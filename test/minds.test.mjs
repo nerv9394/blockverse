@@ -7,7 +7,7 @@ import { MOOD, PER_NPC, STALE_DAYS, gist, inMood } from "../dist/shared/rules/mi
 import { setLocale } from "../dist/shared/i18n.js";
 import { GuestSession } from "../dist/shared/protocol.js";
 import { DAY_MAX, PLAYER_MAX } from "../server/minds.js";
-import { checked, promptFor } from "../dist/shared/mindtalk.js";
+import { checked, glimpse, plainSaid, promptFor, promptSmall } from "../dist/shared/mindtalk.js";
 
 MOOD.once = false; MOOD.chance = 1; // everyone in the mood, but where the mood itself is tried
 function world() {
@@ -152,6 +152,22 @@ test("a player's own AI has no draw, and the world tells what only got a shrug",
     for (let i = 0; i < 5; i++) { ask(`又一件沒人問過的事${i}怎麼辦`); assert.equal(g.wonders.length, 1); assert.equal(g.shrugged.length, 0); }
     g.apply({ type: "minds", player: "h", on: true }); ask("再來一件新鮮事好不好"); assert.equal(g.wonders.length, 0);
   } finally { MOOD.chance = 1; MOOD.once = false; }
+});
+
+test("nobody walks off in the middle of a talk", () => {
+  const { g } = world(), def = C.npcs.find((n) => n.wander && !n.beast && !n.aggressive && g.npcs.has(n.id) && n.wander.chance > 0.01), s = g.npcs.get(def.id), p = g.players.get("p"); Object.assign(p, { x: s.x, y: s.y });
+  for (let i = 0; i < 300; i++) { if (i % 20 === 0) g.apply({ type: "ask", player: "p", target: def.name, topic: `閒話第${i}句怎麼說` }); g.apply({ type: "tick", player: "h" }); assert.deepEqual([s.x, s.y], [p.x, p.y], `gone after ${i}`); }
+  let n = 0; while (s.x === p.x && s.y === p.y && n++ < 3000) g.apply({ type: "tick", player: "h" }); assert.ok(n < 3000, "afterwards he goes his way");
+});
+
+test("Chrome's own model answers in plain words, shown as they come", () => {
+  const zh = (x) => plainSaid(x, "店小二", false)?.zh, en = (x) => plainSaid(x, "Waiter", true)?.en;
+  assert.equal(zh("$N撓撓頭：「不好说。」\n好的"), "$N撓撓頭：「不好說。」"); assert.equal(zh("店小二笑道：“客官说笑了。”"), "$N笑道：「客官說笑了。」"); assert.equal(zh("這個小的可不知道"), "$N道：「這個小的可不知道」");
+  assert.equal(zh("$N笑道：「客官慢走"), "$N笑道：「客官慢走」"); assert.equal(zh("I am an AI language model"), undefined); assert.equal(zh(""), undefined); assert.equal(zh("<b>嗨，客官你好</b>"), undefined);
+  assert.equal(en('Waiter grins: "Not my trade."'), '$N grins: "Not my trade."'); assert.equal(en("I could not say."), '$N says: "I could not say."');
+  assert.equal(glimpse("$", "店小二"), ""); assert.equal(glimpse("$N笑", "店小二"), "店小二笑"); assert.equal(glimpse("$N說：「你去問語言模型", "店小二"), "");
+  const { g, ask } = world(); ask("月亮上有什麼"); const small = promptSmall(g, g.wonders[0], false), big = promptFor(g, g.wonders[0]);
+  assert.ok(small[1].content.length < 420 && small[1].content.length < big[1].content.length * 0.7, `${small[1].content.length} of ${big[1].content.length}`);
 });
 
 test("Chrome's own model may write simplified text through and through", () => {

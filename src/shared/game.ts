@@ -14,7 +14,7 @@ import { npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./n
 
 import { QUEST_MAX, actives, addActive, dropActive, goalText, type ActiveQuest, type QuestDef, type SecretAlt } from "./quests.js";
 import { REMEMBER_WORDS, atEase, catchBreath, comeBack, greetAgain, grownUp, kinRules, lastStand, moveWorth, practiseAll, remember, remembers, standBeat, standIn, takePlace, type Life, type Memory, type Stand } from "./rules/kin.js";
-import { bodyOf, gist, mindRules, wonder, noteTurn, type Aside, type Learned, type Turn, type Wonder } from "./rules/minds.js";
+import { inTalk, bodyOf, gist, mindRules, wonder, noteTurn, type Aside, type Learned, type Turn, type Wonder } from "./rules/minds.js";
 import { QUEST_WORDS } from "./data/quests.js";
 import type { ReactionDef, ReactionTrigger } from "./reactions.js";
 import { bareName } from "./socials.js";
@@ -1852,7 +1852,7 @@ export class Game {
       recover(m, npcAttrs(def), this.time, hurtPools(m));
       const preyHere = () => [...this.players.values()].find((p) => p.character && p.martial && !p.martial.faint && !p.martial.hidden && !p.away && p.x === s.x && p.y === s.y && !sagaGuest(this, p));
       // a beast with someone to bite stays put; otherwise it may roam
-      if (def.wander && !s.ally && !m.fight && !m.faint && !m.stun && this.about(def, s) && !(def.aggressive && preyHere())) this.wander(s, def);
+      if (def.wander && !s.ally && !m.fight && !m.faint && !m.stun && this.about(def, s) && !(def.aggressive && preyHere()) && !inTalk(this, s)) this.wander(s, def);
       if (!def.aggressive || m.fight || m.faint || m.stun) continue;
       const prey = preyHere();
       // fog and heavy rain hide you from beasts in the wild

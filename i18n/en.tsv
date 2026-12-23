@@ -839,6 +839,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}一轉身，就不見了。	{0} turns and is gone.
 {0}一邊點貨一邊說：「等我忙完這陣再想想。」	{0} goes on counting stock: "Let me get through this first."
 {0}上了{1}的船，船慢慢地划遠了。	{0} boards {1}'s boat, and the boat slowly rows away.
+{0}不在你身邊了，話先說到這裡。	{0} is no longer beside you; the talk ends here.
 {0}不在那裡。	{0} isn't there.
 {0}不收徒弟。	{0} doesn't take disciples.
 {0}不教人武功。	{0} doesn't teach martial arts.
@@ -6909,6 +6910,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 已經有人跟著你了，先請他回去吧。	Someone is already with you; send them home first.
 已經離開房間。	You've left the room.
 已開啟	on
+已開啟，正在叫醒 AI……過幾秒就好。	On, and waking the AI... it takes a few seconds.
 已開啟：我看不懂你打的內容時，會用這台裝置裡的 Chrome AI 自動轉成指令。	On: when I can't understand what you type, this device's Chrome AI will turn it into a command automatically.
 已開啟：指令照常執行，不經過 AI。只有完全看不懂的句子，才請這台電腦的 Chrome AI 猜你的意思，會動手或花錢的事先問過你。也可以問它任何事：打「ai 你的問題」。	On: commands run as usual and never go through the AI. Only a line the game cannot read at all is given to this computer's Chrome AI to guess, and it asks you first before anything that fights or spends. You can also ask it anything: type "ai your question".
 已開啟：指令照常執行，不經過 AI。只有完全看不懂的句子，才請這台電腦的 Chrome AI 猜你的意思，會動手或花錢的事先問過你。你問人的話沒有現成答案時，也由它來回答，前面有「✧ AI」。	On: commands run as usual, without the AI. Only a line nobody can read is given to this computer's Chrome AI to guess, and anything that fights or spends asks you first. When you ask someone a thing no answer was written for, it answers too, marked "✧ AI".
@@ -8471,6 +8473,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 最少要用 {0} 點，例如 {1} 30。	You must use at least {0}, for example {1} 30.
 最常見的種族，沒有特別優缺點，適合初學者。	The most common folk, with no particular strengths or weaknesses. Good for beginners.
 最該做的：	What to do first:
+最近一句用了 {0} 秒。	 The last one took {0} seconds.
 最近沒有人找過你。	No one has messaged you lately.
 會{0}	causes {0}
 會做	Will do

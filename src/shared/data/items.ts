@@ -222,4 +222,14 @@ export const ITEMS: ItemDef[] = [
   { id: "xiangli", name: "香梨", places: null, price: 200, food: { qi: 40, jing: 20, meal: "full" } },
   // world generation 43
   { id: "jinwan", name: "金丸", places: null, price: 0 },
+  // keepsakes of the 身世 stories (2026-12-23)
+  { id: "jiuyu", name: "一根舊羽", places: null, price: 0, desc: "羽民國的老人留下的一根長羽，舊了，拿在手裡還是會往上飄。" },
+  { id: "jiaozhu", name: "溫的珠子", places: null, price: 0, desc: "一顆小小的珠子，什麼時候摸都是溫的。你知道它是為誰落下來的。" },
+  { id: "aolin", name: "鰲甲片", places: null, price: 0, desc: "巴掌大的一片鰲甲，背面有一圈一圈的紋，數了幾次都數不完。" },
+  { id: "junzipei", name: "缺角的玉佩", places: null, price: 0, desc: "君子國人佩的玉，缺了一角。同鄉說，圓的給人看，缺的留給自己。" },
+  { id: "honghao", name: "一撮紅毛", places: null, price: 0, desc: "火一樣紅的一撮毛，放在桌上，總是自己轉向南方。" },
+  { id: "tongkuai", name: "發亮的銅塊", places: null, price: 0, desc: "一小塊古銅，被人握得發亮。握著它，心裡就靜。" },
+  { id: "ganmu", name: "甘木葉", places: null, price: 0, desc: "不死樹上的一片葉子，乾了，還是綠的。吃了會怎樣，你不想知道。" },
+  { id: "tiexie", name: "一撮鐵屑", places: null, price: 0, desc: "從一根鐵杵上磨下來的鐵屑，包在布裡。很輕，可是你知道它有多重。" },
+  { id: "songzi", name: "剩下的松子", places: null, price: 0, desc: "樵夫給的松子，剩了一顆。你還沒想好要種在哪裡。" },
 ];

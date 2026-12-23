@@ -556,3 +556,6 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 ## Peoples (種族; owner 2026-12-23: 「if we can add more race?」)
 - Ten in data/races.ts: 人類, 山民, 林族, and from the old books 羽民 (《山海經》), 鮫人 (《博物志》), 龍伯族 (《列子》), 君子國人 (《鏡花緣》), 青丘狐裔, 九黎族, 不死民裔 (《山海經》). Gifts sum to
   nothing, at most 3 either way; `perk` is 8 % more from lessons, practice and books in one or two skill families, a point at least; `look` is seen with 看 and told to the AI.
+- 身世 (2026-12-23): each of the nine peoples other than 人類 has two stories of its own, `shen-*` in data/quests.ts, limited by `race: [id]`. The
+  first is near and open from the start, the second (1,500 經驗) further out; the storyteller gives them under 「身世」, or someone who would know
+  (唐敖, 張果老, 王子喬, 蝦兵, 君子國 merchant, 樵夫). Each ends in a keepsake with a line of its own (`ItemDef.desc`). tools/playquests.mjs plays them as that people.

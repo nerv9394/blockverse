@@ -3819,3 +3819,22 @@ test("old worlds move up to the newest map on loading; 脫困 gets a stuck chara
   q.x = spot.x; q.y = spot.y;
   assert.ok(u.apply({ type: "recall", player: "p" }).message.includes("再等"));
 });
+
+test("every people but the commonest has two stories of its own, one after the other, and no one else is offered them", () => {
+  const g = new Game("guide"), p = hero(g);
+  const own = (id) => C.quests.list().filter((q) => q.race?.includes(id));
+  for (const q of C.quests.list()) for (const r of q.race ?? []) assert.ok(C.races.has(r), `${q.id}: ${r}`);
+  for (const r of C.races.list()) {
+    const [a, b, ...rest] = own(r.id);
+    if (r.id === "human") { assert.equal(a, undefined); continue; }
+    assert.ok(a && b && !rest.length, r.id);
+    p.character.race = r.id; p.martial.exp = 0; p.martial.quests = { done: {} };
+    assert.equal(g.questOpen(p, a), true, a.id);
+    assert.equal(g.questOpen(p, b), false, `${b.id} waits for the first`);
+    p.martial.quests.done[a.id] = 1; p.martial.exp = 1500;
+    assert.equal(g.questOpen(p, b), true, b.id);
+    p.character.race = "human";
+    assert.equal(g.questOpen(p, a), false); assert.equal(g.questOpen(p, b), false);
+    assert.ok(C.items.get(b.reward.item.id).desc, `${b.id}: the keepsake has a line`);
+  }
+});

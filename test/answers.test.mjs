@@ -13,6 +13,7 @@ test("every riddle's answer can be given in English, in any case, in a Chinese c
     for (const q of C.quests.list()) for (const w of q.goal.secret?.words ?? []) {
       const e = LOCALE_EN.dict[w];
       if (/^(it|do)$/i.test(e ?? "") && q.goal.secret.words.some((x) => (LOCALE_EN.dict[x] ?? "").length > 2)) continue; // too short to count; another word answers
+      if (w === "不") { if (!said("No!", w) || !said("「不！」", w)) bad.push(`${q.id} ${w} alone`); continue; } // an answer only by itself
       if (!e || !said(`I say: ${e.split("+").join(", ").toUpperCase()}!`, w)) bad.push(`${q.id} ${w}`);
       if (!said(`我說${w.split("+").join("，")}。`, w)) bad.push(`${q.id} ${w} (zh)`);
     }

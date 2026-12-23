@@ -163,7 +163,7 @@ export function checkLocale(l: LocaleDef): string[] {
  *  language's form, longest first: `localize` turns what a player of any language typed into the words this copy of
  *  the game matches against, so a guest playing in English and a host in Chinese agree (English, 2026-12-17). */
 /** Everyday words: as a word's line for another use ("Do", "It") they would be heard in nearly every sentence, so none is an answer by itself. */
-const EVERYDAY = /^(i|a|it|is|in|do|to|me|my|so|go|on|no|we|he)$/i;
+const EVERYDAY = /^(i|a|it|is|in|do|to|me|my|so|go|on|no|we|he|不)$/i;
 let phrases: [RegExp, string][] = [];
 let phrasesBuilt = false;
 function buildPhrases(): void {
@@ -215,7 +215,8 @@ export function said(text: string, word: string): boolean {
   const plain = (l: string) => ` ${l.replace(/[^a-z0-9'-]+/g, " ").trim()}`; // words only, so a comma more or less does not matter
   const forms = [word, ...C.locales.list().map((l) => l.dict?.[word]).filter((x): x is string => !!x)];
   const has = (part: string) => /^[a-z]/.test(part) ? lines.some((l) => plain(l).includes(plain(part))) : lines.some((l) => l.includes(part));
-  return forms.some((f) => !EVERYDAY.test(f) && f.toLowerCase().split("+").every(has));
+  // an everyday word is an answer only when it is all that was said ("No!")
+  return forms.some((f) => (!EVERYDAY.test(f) || lines.some((l) => l.replace(/[^\p{L}]/gu, "") === f.toLowerCase())) && f.toLowerCase().split("+").every(has));
 }
 
 // ---------- a line made elsewhere, in another language ----------

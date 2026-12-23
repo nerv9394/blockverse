@@ -1496,6 +1496,7 @@ export class Game {
   /** Can this world give this quest to p now? */
   questOpen(p: Player, q: QuestDef): boolean {
     const m = p.martial!;
+    if (q.race && !q.race.includes(p.character?.race ?? "")) return false;
     if (q.destiny && !q.destiny.includes(p.character?.destiny ?? "")) return false;
     if (q.cultivator && !m.cultivator) return false;
     if (q.degree && !holdsDegree(m, q.degree)) return false;

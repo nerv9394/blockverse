@@ -71,6 +71,8 @@ export interface ItemDef {
   name: string;
   /** Tile this item becomes when placed; null means it cannot be placed. */
   places: string | null;
+  /** What there is to say of it. */
+  desc?: string;
   /** A weapon: which basic skill it is used with ("sword", "blade") and how much damage it adds. */
   weapon?: { kind: string; damage: number };
   /** Armour: damage taken is reduced by this much. */

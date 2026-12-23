@@ -743,6 +743,7 @@ function identify(id: string): void {
   if (!it) return;
   if (!me().inventory[id] && !Object.keys(game.ground.get(`${me().x},${me().y}`) ?? {}).includes(id)) { out(tr("你身邊沒有這樣東西。"), "err"); return; }
   const lines = [`【${it.name}】`];
+  if (it.desc) lines.push(`  ${it.desc}`);
   if (it.weapon) lines.push(tr("  兵器：配合{0}使用，傷害 +{1}", C.skills.find((s) => !s.basic && s.weapon === it.weapon!.kind)?.name ?? it.weapon.kind, it.weapon.damage));
   if (it.armor !== undefined) lines.push(tr("  護甲（{0}）：受傷減 {1}", slotName(it), it.armor));
   if (it.gives) lines.push(`  ${givesText(it.gives)}`);
@@ -3076,6 +3077,9 @@ function finishCreation(): void {
   save();
   showRoom();
   guideView();
+  // those of the old books have a story of their own (身世)
+  const race = me().character?.race;
+  if (C.quests.list().some((q) => q.race?.includes(race ?? ""))) window.setTimeout(() => out(tr("（你這一族的來歷，茶館的說書先生好像知道一些。問他「身世」。）"), "sys"), 6000);
   showMain();
 }
 

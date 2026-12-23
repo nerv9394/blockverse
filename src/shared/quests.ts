@@ -93,6 +93,8 @@ export interface QuestDef extends Rec {
   /** 對立: quests on the other side. Doing this one fails any of them in hand and closes them for good (and the
    *  other way round). */
   against?: string[];
+  /** Offered only to those born to one of these peoples (C.races ids): 身世. */
+  race?: string[];
   /** Offered only to characters born with one of these 天命. */
   destiny?: string[];
 }

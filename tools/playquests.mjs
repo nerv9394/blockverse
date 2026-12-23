@@ -11,7 +11,7 @@ const list = C.quests.list().filter((q) => (want.length ? want.some((w) => q.id 
 let ok = 0; const bad = [];
 for (const q of list) {
   const g = new Game("play", CURRENT_GEN);
-  g.addPlayer("p", "p"); g.apply({ type: "create", player: "p", name: "阿測", race: "human", gender: "male", roll: 5, total: true }, 0);
+  g.addPlayer("p", "p"); g.apply({ type: "create", player: "p", name: "阿測", race: q.race?.[0] ?? "human", gender: "male", roll: 5, total: true }, 0);
   const p = g.players.get("p"), m = p.martial, act = (a) => g.apply({ player: "p", ...a }, 0);
   m.exp = 3_000_000; m.pot = 500; m.cultivator = !q.mortal; m.realm = 0; m.neili = m.maxNeili = 2000; m.virtue = q.virtue?.min ?? q.virtue?.max ?? 0;
   for (const s of ["unarmed", "sword", "shuixing", "literate", "force"]) m.skills[s] = { lv: 90, xp: 0 };

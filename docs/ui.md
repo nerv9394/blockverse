@@ -184,6 +184,13 @@ pick runs as if typed, shown as "AI 理解為"; otherwise the normal guesses app
 笑, 拱手, 拍膊頭… with a target, `social` action) and nicknames (`bareName`: 昭哥, 展爺 → 展昭; unique shared
 characters) are understood without any AI. No keys, no servers; the game never depends on it.
 
+**軍師** (2026-12-23, owner: 「ai 輔助功能 現在完全無用，please improve」): phones have no built-in model, so the switch above never appeared there, and it
+answered nothing anyway. `shared/advice.ts` (pure; words and fixed answers in data/advice.ts) needs no model and no network: `advise(game, player, line, ctx)`
+reads a question in Mandarin, Cantonese or English, looks at the character and the world, and gives a text and buttons. In 更多 → 問軍師, as `advise`, and by
+itself whenever a typed line `isQuestion` (before the parser, which took 「拜師要點做」 for 拜「要點做」). `counsel` lists what is pressing (wounds, errands done,
+first steps, skills, 內力, gear). It keeps to the hints rule: people of places not yet visited by town only, no `hiddenSells`, no riddle words, errands as
+the log tells them. New question words: add to data/advice.ts, and a line to test/advice.test.mjs.
+
 ## Newcomer playtest (2026-12-22: a script that only presses the red button, at phone size, in both languages, from 建立角色 to the storyteller)
 - What is said on taking or reporting an errand (`quest`, `report`) is a tale: it stays until tapped. It used to go with the menu, unseen.
 - 交差 is red only when the errand is done; until then it reads 交差・還沒辦成, and the lesson that is wanted (王教頭) is the red one.

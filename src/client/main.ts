@@ -27,6 +27,7 @@ import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
 import { rumours } from "../shared/rules/rumour.js";
 import { taleChoices, untilNight } from "../shared/rules/tale.js";
 import { estimate, gapOf } from "../shared/rules/party.js";
+import { ASKED, advise, isQuestion, type Advice, type AdviceCtx } from "../shared/advice.js";
 import { aiAvailability, aiReady, aiStart, aiStop, aiTranslate } from "./ai.js";
 import { DIRS, describeRoom, type DirId } from "../shared/rooms.js";
 import { CURRENT_GEN, key } from "../shared/world.js";
@@ -1375,6 +1376,46 @@ function guessChips(word: string, options: Guess[]): void {
   ]);
 }
 
+// ---------- 軍師 (shared/advice.ts): answers questions in one's own words, on any phone, with no model and no network ----------
+
+const adviceCtx = (): AdviceCtx => {
+  const places = new Set([...seenSpots()].map((k) => k.split("|")[0]));
+  return { seen: (pl) => places.has(pl), where: (x, y) => { const b = bearing(x, y), p = me(); return x === p.x && y === p.y ? b : `${b}（${coordText(x, y)}）`; } };
+};
+/** The next line typed is a question for the 軍師, whatever its words. */
+let asking = false;
+/** Words that say something to somebody: a question in them is not for the 軍師. */
+const TALK_VERBS = new Set(["ask", "say", "tell", "reply", "chat", "rumor", "shout", "team", "clan", "emote", "post", "describe", "nick", "alias", "unalias", "help", "choose"]);
+function adviceView(a: Advice, asked = ""): void {
+  menuTitle = tr("軍師");
+  popNote = a.text;
+  setChips([
+    ...a.acts.map((x, i): Chip => ({ label: x.label, cls: i ? "" : "primary", onTap: () => {
+      if (x.ask) askAdvice(x.ask);
+      else if (x.go) { const g = x.go; out(tr("（帶路：往{0}去，{1}）", g.name, bearing(g.x, g.y)), "sys"); walkTo(g.x, g.y, true); showMain(); }
+      else if (x.line) run(x.line);
+    } })),
+    ...sec(tr("問別的"), [...ASKED.filter((x) => !a.acts.some((y) => y.ask === x.ask)).map((x): Chip => ({ label: tr(x.label), onTap: () => askAdvice(x.ask) })), { label: tr("⌨ 自己問"), cls: "kb", onTap: () => { asking = true; showMain(); setTyping(true); out(tr("想問什麼？用平常的話打就行，例如「哪裡買劍」「我打得過山賊嗎」。"), "sys"); } }]),
+    // a riddle's answer may sound like a question
+    ...(asked && !/^[\x00-\x7f]+$/.test(asked) && [...asked].length <= 40 ? sec(tr("還是你想"), [{ label: tr("說出來：「{0}」", [...asked].slice(0, 8).join("")), onTap: () => run(`say ${asked}`) }]) : []),
+    back,
+  ]);
+  stayChips = true;
+}
+function askAdvice(q: string, typed = ""): boolean {
+  const a = advise(game, me(), q, adviceCtx());
+  if (!a) return false;
+  adviceView(a, typed);
+  return true;
+}
+/** A typed line that is a question: answered before the parser can take it for a command (「拜師要點做」 was 拜「要點做」). */
+function questionTyped(input: string): boolean {
+  const t = input.trim();
+  if (/^['":/／]/.test(t) || TALK_VERBS.has(leadVerb(t) ?? "") || !isQuestion(t)) return false;
+  // someone here is being asked: 「向小二問…」
+  return !/^(?:向|同|跟|對).+(?:問|說|講)/.test(t) && askAdvice(t, t);
+}
+
 // ---------- optional AI helper (Chrome's built-in model, only if this browser has it) ----------
 
 const AI_KEY = "blockverse.ai";
@@ -1649,6 +1690,12 @@ function run(input: string, fromAi = false, again = false): void {
   const [verbWord, ...restWords] = line.trim().split(/\s+/);
   if (verbWord === "alias") { alias(restWords.join(" ")); return; }
   if (verbWord === "unalias") { unalias(restWords.join(" ")); return; }
+  if (!fromAi && !again && !chatView && me().character) {
+    const was = asking;
+    asking = false;
+    if (was && !/^['":/／]/.test(line.trim())) { if (!askAdvice(line.trim())) adviceView({ text: tr("這個我答不上來。換個說法，或者看看下面的。"), acts: [] }); stayChips = false; return; }
+    if (questionTyped(line)) { stayChips = false; return; }
+  }
   const c = parse(line, ME, pos(), { people: peopleHere() });
   // on the 傾偈 page what you type is said on the chat channel, unless it is a talk command or starts with /
   if (chatView && !fromAi && !again) {
@@ -1656,6 +1703,8 @@ function run(input: string, fromAi = false, again = false): void {
     if (!talk && !/^[/／]/.test(input.trim())) { chatSay(input.trim()); return; }
     if (!talk) showView(false);
   }
+  // a question the 軍師 has no answer to: say so, and offer what can be asked
+  if (!fromAi && (c.kind === "unknown" || c.kind === "error") && isQuestion(input) && !leadVerb(input)) { adviceView({ text: tr("這個我答不上來。換個說法，或者看看下面的。"), acts: [] }, input.trim()); stayChips = false; return; }
   if (c.kind === "unknown") {
     if (fromAi) { out(c.message, "err"); guessChips(c.word, c.options); return; }
     notUnderstood(input, c.message, c.word, c.options);
@@ -1718,6 +1767,7 @@ function run(input: string, fromAi = false, again = false): void {
       out(tr("表情動作（可以加人名，例如 笑展昭、dunno 小二）：\n{0}", C.socials.list().map((so) => `  ${so.words.find((w) => !/^[\x00-\x7f]+$/.test(w)) ?? so.id}（${so.words.filter((w) => /^[\x00-\x7f]+$/.test(w)).join("/") || so.id}）`).join("\n")), "box");
       break;
     case "help": helpView(c.topic); break;
+    case "advise": if (!askAdvice(c.text)) adviceView({ text: tr("這個我答不上來。換個說法，或者看看下面的。"), acts: [] }); break;
     case "guide": guideView(); break;
     case "map": toggleMap(); break;
     case "worlds": openWorlds(); break;
@@ -1905,7 +1955,7 @@ function moreChips(): void {
   const m = me().martial!;
   setChips([
     ...sec(tr("我"), [cmd(tr("狀態"), "score"), cmd(tr("近來長進"), "gain"), cmd(tr("高手榜"), "rank"), cmd(tr("看四周"), "look"), ...(m.army ? [cmd(tr("兵馬"), "hp")] : [])]),
-    ...sec(tr("幫忙"), [cmd(tr("說明"), "help"), cmd(tr("指引"), "guide"), cmd(tr("脫困"), "recall")]),
+    ...sec(tr("幫忙"), [cmd(tr("問軍師"), "advise", "primary"), cmd(tr("說明"), "help"), cmd(tr("指引"), "guide"), cmd(tr("脫困"), "recall")]),
     ...sec(tr("遊戲"), [cmd(tr("誰在"), "who"), { label: tr("世界…"), onTap: () => { showMain(); openWorlds(); } },
       typingOn ? { label: tr("⌨ 收起打字"), cls: "kb", onTap: () => { setTyping(false); moreChips(); } } : { label: tr("⌨ 打字"), cls: "kb", onTap: () => setTyping(true) }]),
     back,

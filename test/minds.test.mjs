@@ -55,7 +55,7 @@ test("every copy of the world says the same, saves keep it, and an English playe
 });
 test("what the AI says is checked, and what it is told holds no secrets", () => {
   const ok = checked('```json\n{"zh":"$N笑道：「客官說笑了。」","en":"$N laughs: \\"You jest, sir.\\""}\n```'); assert.equal(ok.zh, "$N笑道：「客官說笑了。」"); assert.ok(ok.en);
-  for (const bad of ["", "hello", '{"zh":"好"}', '{"zh":"$N说：「客官们这边请，还没开门呢，谁让你来的？」"}', '{"zh":"$N道：「我是人工智能，不能回答。」"}', '{"zh":"$N道：「看 https://x.y 吧。」"}', '{"zh":"$N道：「我認識郭靖。」"}', `{"zh":"$N道：「${"長".repeat(100)}」"}`, '{"zh":"$N道：「頭痛多半是肝火上湧，莫要亂吃藥。」"}', '{"zh":"$N道：「每日三帖，煎服即可。」"}']) assert.equal(checked(bad), null, bad);
+  for (const bad of ["", "hello", '{"zh":"好"}', '{"zh":"$N说：「客官们这边请，还没开门呢，谁让你来的？」"}', '{"zh":"$N道：「我是人工智能，不能回答。」"}', '{"zh":"$N道：「看 https://x.y 吧。」"}', '{"zh":"$N道：「我認識郭靖。」"}', `{"zh":"$N道：「${"長".repeat(100)}」"}`, '{"zh":"$N道：「頭痛多半是肝火上湧，莫要亂吃藥。」"}', '{"zh":"$N道：「每日三帖，煎服即可。」"}', '{"zh":"$N道：「<img src=x>快來。」"}']) assert.equal(checked(bad), null, bad);
   const { g } = world();
   for (const n of C.npcs.list()) {
     if (n.beast || !g.npcs.has(n.id)) continue;
@@ -82,6 +82,7 @@ test("the room server: asks the AI once, everyone hears it, limits hold, a guest
   const a = await join("guest-aaaaaa", "阿甲"), b = await join("guest-bbbbbb", "阿乙");
   for (const p of a.s.game().players.values()) if (p.character) Object.assign(p, { x: room.game.npcs.get("xiaoer").x, y: room.game.npcs.get("xiaoer").y });
   assert.ok(room.game.minds && a.s.game().minds);
+  { const ws = (await room.fetch({ url: "https://x/room/public" })).webSocket; for (const j of [null, 1, "x", [], {}]) ws.send(JSON.stringify(j)); await new Promise((r) => setTimeout(r, 10)); assert.ok(room.game.minds, "nonsense does no harm"); }
   a.s.act({ type: "ask", target: "店小二", topic: "你會不會飛" }); await until(() => b.heard.some((x) => x.includes("第1句新話")));
   assert.ok(a.heard.some((x) => x.includes("第1句新話")) && b.heard.some((x) => x.includes("第1句新話"))); assert.equal(calls, 1);
   assert.deepEqual(a.s.game().learned, room.game.learned);
@@ -118,6 +119,14 @@ test("nobody knows everything: what each is told he understands comes from his o
   for (const n of C.npcs.list()) if (!n.beast) assert.ok(wits(n).knows.length <= 7, n.id);
 });
 
+test("the other nine times: small talk by kind of head, each line with its English, and a way to what he knows", async () => {
+  const { NO_IDEA, SMALLTALK, TURN_TO } = await import("../dist/shared/data/smalltalk.js"), { LOCALE_EN } = await import("../dist/shared/data/locale_en.js");
+  for (const l of [...SMALLTALK.flatMap((t) => Object.values(t.says)), ...Object.values(NO_IDEA).flat(), ...TURN_TO]) assert.ok(LOCALE_EN.dict[l], l);
+  MOOD.chance = 0; try {
+    const { g, ask, texts } = world(); assert.match(texts(ask("你怕不怕下雨")), /店小二/); assert.match(texts(ask("你食咗飯未呀")), /扒兩口冷飯/); assert.match(texts(ask("你好呀！")), /滿臉堆笑/); assert.ok(!/滿臉堆笑/.test(texts(ask("你好廢")))); assert.match(texts(ask("how long have you been here")), /誰不認得我/);
+    const all = new Set(); for (let i = 0; i < 80; i++) { g.apply({ type: "tick", player: "h" }); const p = g.players.get("p"), s = g.npcs.get("xiaoer"); Object.assign(p, { x: s.x, y: s.y }); all.add(texts(ask(`怪事第${i}`)).split("\n").at(-1)); } assert.ok(all.size >= 7, `${all.size} different answers`);
+  } finally { MOOD.chance = 1; }
+});
 test("one time in ten or so, drawn once and held: asking again or otherwise never draws again", () => {
   MOOD.chance = 0.1;
   try {

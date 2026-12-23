@@ -100,6 +100,7 @@ export class HostSession implements Session {
   accept(link: Link): void {
     let uid: string | null = null;
     link.onMessage((m) => {
+      if (!m || typeof m !== "object") return; // hand-made nonsense
       if (!uid) {
         if (m.t !== "hello" || !/^[a-z0-9-]{6,40}$/i.test(m.uid) || this.links.has(m.uid) || m.uid === this.me) { link.close(); return; }
         if (this.pass && m.pass !== this.pass) { link.send({ t: "denied", reason: tr("密碼不對。") }); setTimeout(() => link.close(), 300); return; } // let the word arrive first

@@ -7,7 +7,8 @@ import type { Action, Game, NpcState, Player, Result } from "../game.js";
 import { locale, t as tr } from "../i18n.js";
 import { wits } from "../mindtalk.js";
 import { hash2 } from "../noise.js";
-import type { NpcDef } from "../npcs.js";
+import { NO_IDEA, SMALLTALK, TURN_TO } from "../data/smalltalk.js";
+import { npcTopics, type NpcDef } from "../npcs.js";
 import { asPerson, feeling, remembers, warm } from "./kin.js";
 
 /** A line someone has learnt. `k`: what it answers ("ask:<words>", "social:<id>", "give:<item>"). $N the NPC, $P the player; `d` the day (since 1970) it was
@@ -38,12 +39,20 @@ const SHRUGS: Record<string, string[]> = {
   trade: ["{0}陪著笑：「這個嘛，小的真不清楚。您要不要看看別的？」", "{0}手上沒停：「忙著呢，改天再聊。」", "{0}壓低聲音：「客官，話不能亂說，生意還要做的。」"],
   plain: ["{0}撓撓頭：「這我哪知道。」", "{0}「嗯」了一聲，也不知道聽進去沒有。", "{0}笑笑：「我就是個過日子的人，這種事你問別人去。」"],
 };
+/** Passing the time of day: a written answer for his kind of head, or null. */
+function smallTalk(def: NpcDef, said: string): string | null {
+  const s = said.toLowerCase().replace(/[\s，。！？!?,.~～呀啊嗎呢啦]+$/, ""), t = SMALLTALK.find((x) => x.words.some((w) => (/^[\x00-\x7f]+$/.test(w) ? new RegExp(`\\b${w}\\b`).test(s) : w.endsWith("$") ? s.endsWith(w.slice(0, -1)) : s.includes(w))));
+  return t ? tr(t.says[wits(def).kind], def.name) : null;
+}
 function shrug(g: Game, id: string, def: NpcDef, uid: string): string {
   // not the same words twice in one talk
-  const list = g.talks[talkKey(id, uid)] ?? [], used = list.map((x) => x.zh), all = SHRUGS[wits(def).kind], left = all.filter((x) => !used.includes(x)), from = left.length ? left : all;
+  const list = g.talks[talkKey(id, uid)] ?? [], used = list.map((x) => x.zh), kind = wits(def).kind;
+  // now and then he turns to what he does know
+  const known = npcTopics(def), topic = known.length && g.rand() < 0.35 ? known[Math.floor(g.rand() * known.length)] : "";
+  const turn = topic ? TURN_TO.filter((x) => !used.includes(x)) : [], all = [...SHRUGS[kind], ...NO_IDEA[kind]], left = turn.length ? turn : all.filter((x) => !used.includes(x)), from = left.length ? left : all;
   const line = from[Math.floor(g.rand() * from.length)], last = list[list.length - 1];
   if (last && !last.zh) last.zh = line;
-  return tr(line, def.name);
+  return tr(line, def.name, topic);
 }
 /** The chance that an old question is thought about afresh, by how many lines it has already. */
 const AFRESH = [1, 0.3, 0.12];
@@ -118,7 +127,7 @@ export function wonder(g: Game, p: Player, s: Pick<NpcState, "id" | "x" | "y" | 
   if (!more) {
     // the usual: a word or two and no more
     if (k.startsWith("own:")) g.emit({ at: [s.x, s.y], text: remembers(g, def, p) });
-    else if (/^(?:ask|say):/.test(k)) g.emit({ at: [s.x, s.y], text: shrug(g, s.id, def, p.id) });
+    else if (/^(?:ask|say):/.test(k)) g.emit({ at: [s.x, s.y], text: smallTalk(def, said) ?? shrug(g, s.id, def, p.id) });
     return true;
   }
   if (k.startsWith("ask:") || personal) g.emit({ at: [s.x, s.y], text: tr("{0}想了想……", def.name) });

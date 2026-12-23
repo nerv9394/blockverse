@@ -129,7 +129,7 @@ const BANNED = /https?:|www\.|人工智[能慧]|語言模型|\bAI\b|\bprompt\b|�
 export interface Said { zh: string; en: string; mood?: number; by?: Aside }
 const tidy = (x: unknown): string => (typeof x === "string" ? x.replace(/[\p{Cc}\p{Cf}]/gu, " ").replace(/\s+/g, " ").trim() : "");
 const goodZh = (zh: string, most: number): boolean => [...zh].length >= 6 && [...zh].length <= most && zh.includes("$N") && !BANNED.test(zh) && /[\u4e00-\u9fff]/.test(zh)
-  && !PHYSIC.test(zh) && !/\$(?![NP])/.test(zh);
+  && !PHYSIC.test(zh) && !/[<>{}\\]/.test(zh) && !/\$(?![NP])/.test(zh);
 /** The speaker is $N, though the model likes to write his name, or nothing at all. */
 function speaker(zh: string, name: string): string {
   let t = [...zh].filter((c) => FIX.has(c)).length > 6 ? "" : [...zh].map((c) => FIX.get(c) ?? c).join("");
@@ -144,7 +144,7 @@ function speakerEn(en: string): string {
   const q = /"[^"]{3,}"/.exec(en.replace(/[“”]/g, '"'));
   return q ? `$N says: ${q[0]}` : "";
 }
-const goodEn = (en: string): string => (en.length < 6 || en.length > 260 || !en.includes("$N") || BANNED.test(en) || /[\u4e00-\u9fff]/.test(en) || /\$(?![NP])/.test(en) ? "" : en);
+const goodEn = (en: string): string => (en.length < 6 || en.length > 260 || !en.includes("$N") || BANNED.test(en) || /[\u4e00-\u9fff]/.test(en) || /[<>{}\\]/.test(en) || /\$(?![NP])/.test(en) ? "" : en);
 /** The model's answer as a line that may be said, or null. `near`: who stands by, name -> id: only they may put a word in. */
 export function checked(raw: unknown, near: Record<string, string> = {}, name = ""): Said | null {
   const text = String(raw ?? "").replace(/<think>[\s\S]*?<\/think>/g, ""), at = text.indexOf("{"), end = text.lastIndexOf("}");

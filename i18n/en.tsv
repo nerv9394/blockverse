@@ -830,9 +830,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}一個筋斗翻上雲頭，眨眼就不見了。	{0} turns a somersault up onto a cloud and is gone in the blink of an eye.
 {0}一口氣使完，收勢站定，只有額頭見汗。你挑不出大毛病（{1} 級）。	{0} runs through it in one breath and stands steady, only a little sweat on the brow. You find no great fault (level {1}).
 {0}一招一式地教{1}{2}。	{0} teaches {1} {2}, move by move.
+{0}一拱手：「山高水長，路上小心。」	{0} salutes: "The hills are high and the rivers long. Mind the road."
 {0}一聲令下，{1}名兵丁吶喊著殺向{2}！	At {0}'s command, {1} soldiers charge {2} with a roar!
 {0}一見{1}，臉色就變了，往後退了兩步：「是你……你還敢來！」	{0} sees {1}, turns pale and steps back: "You... you dare come here!"
 {0}一轉身，就不見了。	{0} turns and is gone.
+{0}一邊點貨一邊說：「等我忙完這陣再想想。」	{0} goes on counting stock: "Let me get through this first."
 {0}上了{1}的船，船慢慢地划遠了。	{0} boards {1}'s boat, and the boat slowly rows away.
 {0}不在那裡。	{0} isn't there.
 {0}不收徒弟。	{0} doesn't take disciples.
@@ -845,11 +847,15 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}不能穿。	{0} can't be worn.
 {0}什麼？	{0} what?
 {0}什麼？例如 {1}	{0} what? For example {1}
+{0}仰起頭：「你好呀！你是從很遠的地方來的嗎？」	{0} looks up: "Hello! Have you come from far away?"
 {0}件{1}	{0} {1}
 {0}伸出兩根手指：「滿朝文武，少說也要這個數：{1}。」	{0} holds up two fingers: "The whole court, high and low, will take at least this much: {1}."
 {0}伸出手來，見你掏不出錢，冷笑一聲：「沒錢還想使喚人？告辭！」	{0} holds out a hand, sees you can't pay, and sneers: "No money and you want to give orders? Farewell!"
 {0}伸出手來：「又一個時辰了，該結賬了。」你付了 {1}。	{0} holds out a hand: "Another hour gone; time to settle up." You pay {1}.
+{0}伸手接了接：「下雨最好玩了，可以踩水！」	{0} holds out a hand: "Rain is best. You can splash!"
 {0}使到一半，腳下一亂，紅著臉停了下來。你指點了他幾處（{1} 級）。	{0} stumbles halfway, stops and turns red. You correct a few points (level {1}).
+{0}使勁揮手：「明天還來玩呀！」	{0} waves hard: "Come and play tomorrow!"
+{0}倒有點不好意思：「謝什麼呀，又沒做什麼。」	{0} looks a little shy: "What for? I did nothing."
 {0}停止{1}，站了起來。	{0} stops {1} and stands up.
 {0}全身一僵，動彈不得！	{0} goes rigid and can't move!
 {0}全部激發（{1}）	Enable {0} everywhere ({1})
@@ -862,6 +868,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}刻	, quarter {0}
 {0}加入了「{1}」。	{0} joins "{1}".
 {0}加入了你的隊伍。	{0} joins your team.
+{0}反問：「你自己怎麼看？」	{0} asks in return: "What do you think yourself?"
 {0}可以{1}。	{0} can {1}. 
 {0}可以教你。	{0} can teach you. 
 {0}叼起{1}，搖了兩下尾巴。	{0} takes {1} in its mouth and wags its tail twice.
@@ -875,11 +882,15 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}向後一跳，跳出戰圈。	{0} leaps back out of the fight.
 {0}告訴你：「{1}」	{0} tells you: "{1}"
 {0}周身一陣光華流轉，氣息大不相同了。	A shimmer of light flows all over {0}, whose aura is utterly changed.
+{0}咂咂嘴：「說起來，好久沒吃上一頓熱的了。」	{0} smacks his lips: "Come to think of it, I have not had a hot meal in a while."
 {0}和{1}比試，贏了	{0} sparred with {1} and won
 {0}和{1}比試，輸了	{0} sparred with {1} and lost
 {0}和{1}結伴同行。	{0} and {1} travel together.
 {0}和{1}說話：「{2}」	{0} talks to {1}: "{2}"
 {0}和{1}鬥了一場蟋蟀，圍觀的人叫好不絕。	{0} and {1} have a cricket fight, and the onlookers cheer without end.
+{0}咧嘴一笑：「不用謝！」	{0} grins: "You're welcome!"
+{0}哈哈一笑：「客氣什麼！」	{0} laughs: "No need for that!"
+{0}嘆口氣：「天一變，客人就少，愁人。」	{0} sighs: "When the weather turns, customers stay home. It is a worry."
 {0}回過神來，連線恢復了。	{0} comes to; the link is back.
 {0}在{1}。	{0} is {1}. 
 {0}在{1}耳邊說了些悄悄話。	{0} whispers something in {1}'s ear.
@@ -891,8 +902,10 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}在那裡練習{1}。	{0} is practising {1}.
 {0}坐上一頂轎子，轎夫吆喝一聲，抬著走了。	{0} gets into a sedan chair; the bearers give a shout and carry it off.
 {0}壓低聲音：「客官，話不能亂說，生意還要做的。」	{0} lowers his voice: "Careful with talk like that. I have a trade to keep."
+{0}壓低聲音：「攢夠了錢，換個大一點的鋪面。」	{0} lowers his voice: "Save enough, and move to a bigger shop."
 {0}大叫：「{1}」	{0} shouts: "{1}"
 {0}大叫：「抓賊呀！」一把抓住{1}的手！	{0} shouts: "Thief!" and grabs {1}'s hand!
+{0}學著你的口氣把話又說了一遍，自己笑個不停。	{0} says it back in your own voice and cannot stop laughing.
 {0}將{1}裝滿{2}。	{0} fills {1} with {2}.
 {0}對{1}下過毒手	{0} once tried to kill {1}
 {0}對{1}沒有興趣。	{0} isn't interested in {1}.
@@ -909,16 +922,25 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}往{1}裡投了一張字條。	{0} drops a note into the {1}.
 {0}往{1}邊走了過去。	{0} walks off to the {1}.
 {0}往{1}邊離開了。	{0} leaves to the {1}.
+{0}往四周看了看，小聲說：「我怕黑。你不要告訴別人。」	{0} looks round and whispers: "I am afraid of the dark. Do not tell anyone."
 {0}往地上一鑽，就不見了！	{0} dives into the ground and is gone!
+{0}得意起來：「這條街上，誰不認得我？」	{0} looks proud: "Is there anyone on this street who does not know me?"
 {0}從地上撿起{1}。	{0} picks up {1}.
 {0}從頭使了一遍。你沒學過這門功夫，只覺得好看，說不出好在哪裡。	{0} goes through it from start to end. You have never learnt this art; it looks fine, but you cannot say why.
 {0}微微一笑，沒有接話。	{0} smiles a little and says nothing.
+{0}微微頷首：「後會有期。」	{0} inclines his head: "Until we meet again."
 {0}想也不想就搖頭：「大人的事，我不懂。」	{0} shakes his head at once: "Grown-up things. I would not know."
+{0}想也不想：「好朋友，好酒，最好是一起來。」	{0} does not even think: "Good friends and good wine, best of all together."
 {0}想了想……	{0} thinks it over...
+{0}想了想：「記不清了，只記得門前那棵樹，來時還沒有我高。」	{0} thinks: "I forget. The tree by the door was shorter than I was when I came."
 {0}想和你組隊。同意就打：team with {1}	{0} wants to team up with you. To agree, type: team with {1}
 {0}想和你組隊。（按「答應組隊」就行）	{0} would like to team up with you. (Tap Team up: yes)
+{0}愣了一下：「你們讀書人就愛問這些。」	{0} is taken aback: "You people with schooling do ask such things."
 {0}慢慢醒了過來。	{0} slowly comes to.
+{0}憨笑：「家裡人都平平安安，就好。」	{0} smiles simply: "That everyone at home is safe and well. That is all."
 {0}懂這門功夫，不過要拜他為師。	{0} knows this art, but only teaches disciples. 
+{0}應了一聲：「慢走啊。」	{0} answers: "Mind how you go."
+{0}應道：「吃過了，一碗稀飯，兩根鹹菜。你呢？」	{0} answers: "I have. A bowl of thin rice and some pickles. And you?"
 {0}手上沒停：「忙著呢，改天再聊。」	{0} keeps working: "Busy now. Some other day."
 {0}打量{1}一眼：「上回那一場，你的根基還差一點。練得怎麼樣了？」	{0} looks {1} over: "Last time your footing was not quite there. How is the practice going?"
 {0}打量了你一眼：「江湖上沒聽過閣下的名號。等你做了些俠義之事再說吧。」	{0} looks you over: "I've never heard your name in the jianghu. Come back when you've done some gallant deeds."
@@ -929,28 +951,39 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}把劍往空中一拋，縱身踏上，化作一道劍光破空而去。	{0} tosses a sword into the air, leaps onto it, and streaks off through the sky as a ray of sword light.
 {0}把錢揣進懷裡：「有錢好辦事。要打誰，你說一聲。」	{0} pockets the money: "Money makes things easy. Tell me whom to hit."
 {0}抱拳道：「久仰大名！這一路，我陪你走。」	{0} clasps fists: "I've long heard of you! I'll go with you on this road."
+{0}抱拳：「好說，好說。有酒喝，有路走，就算好。」	{0} salutes: "Well enough. A drink and an open road, what more?"
 {0}拋出一張{1}，符紙在半空中燒了起來！	{0} flings out a {1}, and the paper bursts into flame in mid-air!
 {0}拜了{1}為師	{0} became a disciple of {1}
 {0}拱手道：「送君千里，終須一別。我該走了。」	{0} clasps hands: "However far one sees a friend off, there must be a parting. It's time I went."
 {0}拿出{1}件{2}，開價 {3}，問你要不要。	{0} holds out {1} {2} and asks {3} for it. Will you have it?
 {0}拿出一把{1}握在手中。	{0} takes out a {1} and grips it.
 {0}拿起{1}喝了一口{2}。	{0} takes a drink of {2} from {1}.
+{0}指指窗外：「有書，有月，有一壺茶，就很好。」	{0} points to the window: "A book, the moon and a pot of tea. That is plenty."
 {0}挖不動	{0} can't be dug
+{0}捶捶腰：「我這腰一痠，準要變天。」	{0} rubs his back: "When this aches, the weather is about to change."
+{0}掰著手指頭數：「一、二、三……反正很久很久了！」	{0} counts on his fingers: "One, two, three... a very, very long time!"
 {0}握著一塊{1}閉目運功，石上的光芒漸漸黯淡下去。	{0} holds a {1}, closes their eyes and works their qi, and the glow on the stone slowly fades.
+{0}搔搔下巴：「好像在哪聽人說過，記不真了。」	{0} scratches his chin: "I heard someone speak of it somewhere. It has gone."
 {0}搖了搖骰盅，往桌上一扣：「買定離手！」……開！{1} 共 {2} 點，{3}。\n{4}	{0} shakes the dice cup and slaps it down on the table: "Bets placed, hands off!"... Open! {1}, {2} in all, {3}.\n{4}
 {0}搖搖頭：「我不跟人同行。」	{0} shakes their head: "I don't travel with anyone."
 {0}搖搖頭：「知之為知之，不知為不知。這個，我不敢亂說。」	{0} shakes his head: "To know what one does not know is also knowing. On this I would rather not guess."
+{0}搖搖頭：「走到哪裡，就算哪裡人。」	{0} shakes his head: "Wherever I stop, that is where I am from."
+{0}搖搖頭：「這個不懂。『{1}』的話，我倒能說上幾句。」	{0} shakes his head: "That I do not know. About "{1}" I could tell you a thing or two."
 {0}搖搖頭：「那邊去不了。」	{0} shakes his head: "Can't go over there."
 {0}搖身一變，竟然不見了，原地多了{1}。	{0} gives a shake and vanishes, and in their place is {1}.
 {0}搖頭：「工錢要{1}。」	{0} shakes their head. "The work costs {1}."
 {0}搖頭：「您帶著兵馬，小號可載不了。」	{0} shakes his head: "You've got troops with you, sir; we can't carry that."
+{0}摸摸肚子：「我想吃糖葫蘆！」	{0} pats his belly: "I want candied haws!"
 {0}撓撓頭：「這我哪知道。」	{0} scratches his head: "How would I know that?"
+{0}擦擦手：「我只曉得天亮了起來幹活。」	{0} wipes his hands: "All I know is to get up at dawn and work."
+{0}擺手：「舉手之勞，何足掛齒。」	{0} waves it off: "A small thing, not worth a word."
 {0}擺擺手：「問我？我只知道自己那點事。」	{0} waves it off: "Me? I only know my own bit of business."
 {0}擺開架勢，向你逼了過來！	{0} squares up and closes in on you!
 {0}收拾行裝，出遠門去了。	{0} packs up and leaves on a long journey.
 {0}收當後、現在放售的：	{0} has these pawned goods for sale:
 {0}收貨，{1}。	{0} buys goods, {1}.
 {0}放下了{1}。	{0} puts down {1}.
+{0}放下手裡的書：「這一問，我得回去翻翻。」	{0} puts down his book: "I shall have to look that one up."
 {0}放在背包裡，沒穿上。	{0} is in your bag, not worn. 
 {0}教得：\n{1}	{0} teaches:\n{1}
 {0}教過{1}{2}	{0} taught {1} {2}
@@ -965,20 +998,27 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}有賣{1}（{2}）。	{0} sells {1} ({2}). 
 {0}有賣{1}（{2}），比你現在用的好，你買得起。	{0} sells {1} ({2}), better than what you use now, and you can afford it. 
 {0}有賣。	{0} sells it. 
+{0}望了望天：「看雲識天氣，古人說的，十次倒有六七次準。」	{0} looks at the sky: "Read the clouds, the old books say. They are right six or seven times in ten."
 {0}望著你，當然什麼都沒說。	{0} looks at you and, of course, says nothing.
 {0}朝{1}抱了抱拳：「上回輸給你，我心服口服。改天再討教。」	{0} salutes {1}: "I lost to you fair and square last time. Let me ask for another lesson some day."
 {0}朝{1}點點頭，沒有多說。	{0} nods to {1} and says little.
+{0}欠了欠身：「閣下安好。」	{0} bows slightly: "I hope I find you well."
 {0}正和別人動手，等一等。	{0} is fighting someone else. Wait a little.
 {0}正在打鬥，四周都提防著，偷襲不了。	{0} is fighting and on guard all round; you can't catch them unawares.
 {0}正在打鬥，沒空理你。	{0} is fighting and has no time for you.
+{0}歪著頭想了半天，跑開了。	{0} tilts his head, thinks for a long time, and runs off.
 {0}比劃了兩下，自己先笑了：「這個我真的不會。你肯教，我就肯學。」	{0} makes a few passes and laughs at himself: "I really cannot do this one. Teach me and I will learn."
 {0}決定歸隱江湖，從此再也沒有人見過他。	{0} decides to retire from the jianghu, and no one ever sees them again.
 {0}決定跟著你走。	{0} decides to follow you.
 {0}沉吟片刻：「此事說來話長，改日再談吧。」	{0} is silent a moment: "That is a long story. Another day."
+{0}沉默了一會兒：「怕光陰。別的都不要緊。」	{0} is quiet for a while: "Time. Nothing else matters much."
 {0}沒有船。	{0} has no boat.
 {0}沒有要跟你學的意思。	{0} has no wish to learn from you.
+{0}淡淡一笑：「粗茶淡飯，夠了。」	{0} smiles faintly: "Plain tea and plain rice are enough."
 {0}淬煉不了。	{0} cannot be tempered.
 {0}深深吸了一口氣，臉色好了些。	{0} draws a deep breath and looks better.
+{0}滿臉堆笑：「好，好！托您的福，還過得去。」	{0} is all smiles: "Fine, fine! Getting by, thanks to you."
+{0}灌了一口酒，把話岔開了。	{0} takes a pull of wine and changes the subject.
 {0}照樣在。點一下畫面就連回去。	{0} is still there. Tap the screen to reconnect.
 {0}現在不在，估量不了。	{0} is not about just now, so there is no telling. 
 {0}現在很提防你，過一陣子再說。	{0} is wary of you now; try again later.
@@ -991,27 +1031,35 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}皺眉道：「道不同，不相為謀。」說完拂袖而去。	{0} frowns: "Those whose ways differ don't make plans together." And sweeps off.
 {0}盤膝坐低，開始{1}。	{0} sits cross-legged and begins to {1}.
 {0}看了你一眼：「你倒是愛打聽。」	{0} gives you a look: "You do like to ask questions."
+{0}看看天色：「走慣了路的人，晴雨都一樣，多帶一雙草鞋就是。」	{0} studies the sky: "Rain or shine is all one to a traveller. Pack a spare pair of straw shoes."
 {0}看著{1}：「功夫不要擱下。」	{0} looks at {1}: "Do not let your practice slip."
 {0}看見{1}，不由得站直了些：「又來考我的{2}？」	{0} sees {1} and stands a little straighter: "Come to try my {2} again?"
 {0}看見{1}，眼睛一亮：「你送的{2}，我還記著呢。」	{0} sees {1} and brightens: "I still have the {2} you gave me."
 {0}眨眨眼睛：「你問我呀？我還想問你呢。」	{0} blinks: "You ask me? I was going to ask you."
+{0}眼睛發亮：「我長大了要當大俠！」	{0}'s eyes shine: "When I grow up I am going to be a hero!"
 {0}祭起{1}，半空中霞光萬道！	{0} raises {1}, and ten thousand rays of light blaze in the air!
 {0}穿上{1}。	{0} puts on {1}.
 {0}站到{1}身邊，擺明要保護他。	{0} takes a stand beside {1}, plainly guarding them.
 {0}站在這裡。	{0} is standing here.
 {0}站在這裡，一動也不動。（斷線中）	{0} stands here, perfectly still. (disconnected)
 {0}端詳了{1}半天，搖搖頭：「面生得很，我們見過嗎？」	{0} studies {1} for a long while and shakes his head: "I do not know that face. Have we met?"
+{0}笑了一聲：「說不怕是吹牛。怕，也還是得往前走。」	{0} gives a laugh: "Anyone who says he fears nothing is bragging. You are afraid, and you go on."
 {0}笑笑：「我就是個過日子的人，這種事你問別人去。」	{0} smiles: "I just get on with my days. Ask someone else about such things."
+{0}笑道：「這要是能賣錢，我早就弄明白了。」	{0} laughs: "If there were money in it, I would have found out long ago."
 {0}笑道：「閣下排第 {1}，這是各方送來的賀禮。」你得到{2}、{3}。	{0} smiles. "You stand at no. {1}. This is what people have sent you." You get {2} and {3}.
+{0}答不上來，倒提起另一件事：「你怎麼不問問我『{1}』？」	{0} has no answer, but brings up something else: "Why not ask me about "{1}"?"
 {0}給了{1}{2}。	{0} gives {1} {2}.
 {0}給了你{1}。	{0} gives you {1}.
 {0}翻翻冊子：「榜上還沒有閣下的名字。去和榜上的人光明正大比試一場，贏了，我就把你寫在他上面。」	{0} leafs through his book. "Your name is not here yet. Have a fair bout with someone who is on the list, win it, and I will write you in above them."
 {0}翻身上馬，一抖韁繩，絕塵而去。	{0} swings up into the saddle, shakes the reins, and gallops off in a cloud of dust.
+{0}老實說：「怕生病。一病，一家子就沒著落了。」	{0} says honestly: "Falling ill. Then the whole family has nothing to live on."
 {0}考過{1}{2}	{0} tried {1} in {2}
 {0}聳聳肩：「江湖上什麼事都有，這個我可說不準。」	{0} shrugs: "All sorts of things happen out there. I could not say."
 {0}胸口的銅片叮噹落地，再也不動了。你闖過了第 {1} 尊！得到{2}。	The bronze plate drops ringing from the chest of {0}, and it moves no more. You have passed bronze man no. {1}! You get {2}.
 {0}脫下龍袍，走下了龍椅。	{0} takes off the dragon robe and steps down from the throne.
+{0}脫口而出：「怕賒帳的！」	{0} answers at once: "People who buy on credit!"
 {0}腳下一軟，倒在地上，暈了過去。	{0}'s legs give way; {0} falls to the ground, unconscious.
+{0}苦笑：「忙起來哪顧得上，扒兩口冷飯就算一頓。」	{0} smiles wryly: "Who has time? A few mouthfuls of cold rice will do."
 {0}苦笑：「我這點記性，兩門已經學不過來了。」	{0} smiles wryly: "With my memory, two arts are already too many."
 {0}裝不下這麼多（還有 {1} 個空位）。	{0} can't hold that many ({1} spaces left).
 {0}裡沒有這樣東西。	There's no such thing in {0}.
@@ -1030,6 +1078,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}說：「{1}？這種東西一文錢都不值。」	{0} says: "{1}? That's not worth a single coin."
 {0}說：「你又不是我徒弟，我為什麼要教你？」	{0} says: "You're not my disciple; why should I teach you?"
 {0}說：「沒有官職，私自募兵可是要殺頭的！」	{0} says: "Recruiting troops without an official post will cost you your head!"
+{0}說：「生在這裡，長在這裡，也沒去過別處。」	{0} says: "Born here, raised here, never been anywhere else."
 {0}說：「船錢要 {1} 文。」	{0} says: "The fare is {1} coins."
 {0}讚你是條好漢！	{0} praises you as a true hero!
 {0}賣：	{0} sells:
@@ -1044,7 +1093,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}迷迷糊糊地醒了過來。	{0} groggily comes to.
 {0}退回牆邊，一動也不動，像從來沒有動過。你還差一點，練練再來。	{0} slides back to the wall and stands as if it had never moved. You are not quite there. Train and come again.
 {0}送了{1}{2}	{0} gave {1} {2}
+{0}送了兩步：「慢走，慢走！」	{0} sees you off a step or two: "Take care, take care!"
 {0}連線了進來。	{0} has connected.
+{0}連連哈腰：「您客氣，下回再來。」	{0} bows again and again: "Too kind. Do come again."
 {0}運轉真元，衝擊關隘……天上忽然烏雲翻滾，雷聲隆隆，天劫來了！	{0} drives their True Qi against the barrier... suddenly dark clouds roll across the sky and thunder rumbles: the heavenly tribulation has come!
 {0}道：「{1}？小號沒去過那裡的車馬行，不認得路。」	{0} says: "{1}? You haven't been to the carriage house there; we don't know the way."
 {0}道：「別處的車馬行您都還沒去過，小號不認得路。」	{0} says: "You haven't been to any other carriage house yet, sir; we don't know the way."
@@ -1064,6 +1115,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}離開了隊伍。	{0} leaves the team.
 {0}頻道{1}。	{0} channel {1}.
 {0}風塵僕僕地走了進來。	{0} walks in, dusty from the road.
+{0}點點頭：「老樣子，一天過一天。」	{0} nods: "Same as ever, one day and then the next."
 {0}（{1} 塊，{2}%）	{0} ({1} steel, {2}%)
 {0}（{1} 樣）…	{0} ({1})…
 {0}（{1}）	{0} ({1})

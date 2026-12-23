@@ -20,7 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HAS_KEY: ${{ secrets.BUTLER_API_KEY != '' }}
-      ITCH_TARGET: ${{ github.repository_owner }}/fangcun-jianghu:html5
+      # the itch.io account (blockverse since 2026-12-23) and the project
+      ITCH_TARGET: blockverse/fangcun-jianghu:html5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

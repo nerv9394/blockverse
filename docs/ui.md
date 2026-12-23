@@ -218,3 +218,5 @@ the log tells them. New question words: add to data/advice.ts, and a line to tes
 - Only a line from the typing bar is part of a talk (`typedNow`); a button's command is a command, and opening someone else's menu ends the talk.
 - A menu goes once something was done from it (owner: 「popup button menu click 左自動收會好 d」): the chip's `onclick` in `setChips` sees that a command was given (`ranAt`) and
   goes back to the page, where the answer shows; ↻ does it again. Submenus, warnings (殺) and menus a command opened itself stay. This replaces 「sheet re-opens after the tap」 (2026-12-17).
+- One thing at a time (owner: 「when menu or other popup click, should close other popped」): an opening menu or sheet sends away older notices (`clearNotices`), a sheet closes the menu and
+  the other sheets (`placeSheet`), and a tap on the page beside a menu closes it. A fight and a thought under way stay.

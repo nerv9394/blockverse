@@ -152,6 +152,7 @@ function mirror(p: HTMLElement): void {
   const c = p.cloneNode(true) as HTMLElement;
   c.onclick = p.onclick;
   c.classList.add("fresh");
+  c.dataset.at = String(Date.now());
   mirrors.set(p, c);
   liveEl.append(c);
   // a story stays until tapped, in a fight too (how one was beaten: newcomer playtest 2026-12-22)
@@ -189,6 +190,12 @@ function setLine(p: HTMLElement, text: string): void {
   p.textContent = text;
   const c = mirrors.get(p);
   if (c) c.textContent = text;
+}
+/** One thing at a time (owner 2026-12-23: 「when menu or other popup click, should close other popped」): a menu or a sheet that opens sends away the notices that were
+ *  there before it. What the tap itself said, a fight, and a thought still under way stay; all of it is on the 記錄 tab. */
+function clearNotices(): void {
+  if (document.body.classList.contains("fighting")) return;
+  for (const c of [...liveEl.children] as HTMLElement[]) if (!c.classList.contains("thinking") && Date.now() - Number(c.dataset.at ?? 0) > 250) c.remove();
 }
 /** A new command of yours: what was live becomes history only. */
 function freshLive(): void {
@@ -1967,6 +1974,7 @@ function setChips(list: Chip[], inline = false): void {
     $("popClose").onclick = () => showMain();
   }
   if (!inline) {
+    if (playing && !popup.hidden) clearNotices();
     menuSeq++;
     const note = $("popNote");
     // what a tap just did is told first, the menu's own line after it
@@ -2014,7 +2022,13 @@ function placeSheet(el: HTMLElement): void {
   // the 世界 / join sheets take the whole screen (owner 2026-12-17: 「世界 popup 為何不 full screen？」): a list of worlds
   // and rooms is read on its own, nothing behind it needs to show
   el.style.top = "0px";
+  for (const id of SHEETS) if ($(id) !== el) $(id).hidden = true;
+  if (!$("popup").hidden && !wizard && me()?.character) showMain();
+  clearNotices();
 }
+const SHEETS = ["worldSheet", "joinSheet", "boxSheet", "noteSheet", "sagaSheet"];
+// a tap on the page beside an open menu puts it away (a name or a road there does what it always does)
+$("scene").addEventListener("click", (e) => { if (!$("popup").hidden && !wizard && !(e.target as HTMLElement).closest(".tapword, button, a")) showMain(); });
 
 /** A menu opens in the button area and nowhere else (owner 2026-12-15: 按鍵維持在按鍵區，不要擋文字): over the buttons and
  *  the dock, or over the map when the map has their place; it scrolls inside. */
@@ -4081,7 +4095,7 @@ $("cmdForm").hidden = false;
 document.body.classList.toggle("typing-off", !typingOn);
 translatePage();
 layoutNav();
-{ const replace = () => { placePopup(); for (const id of ["worldSheet", "joinSheet", "boxSheet", "noteSheet", "sagaSheet"]) if (!$(id).hidden) placeSheet($(id)); if (pinned.get(logEl)) toEnd(logEl); };
+{ const replace = () => { placePopup(); for (const id of SHEETS) if (!$(id).hidden) placeSheet($(id)); if (pinned.get(logEl)) toEnd(logEl); };
   addEventListener("resize", replace); visualViewport?.addEventListener("resize", replace); }
 let last: string | null = null;
 try { last = localStorage.getItem("blockverse.last"); } catch { /* ignore */ }

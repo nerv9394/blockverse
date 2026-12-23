@@ -95,7 +95,7 @@ export const ROOM_SERVER_DEFAULT = "https://blockverse.fangcunjianghu.workers.de
 function servedByServer(): string | undefined {
   try {
     const h = location.hostname;
-    if (!h || h === "localhost" || /^[\d.]+$/.test(h) || h.endsWith(".github.io") || location.protocol === "file:") return undefined;
+    if (!h || h === "localhost" || /^[\d.]+$/.test(h) || h.endsWith(".github.io") || h.endsWith(".itch.zone") || h.endsWith(".itch.io") || location.protocol === "file:") return undefined;
     return location.origin;
   } catch { return undefined; }
 }

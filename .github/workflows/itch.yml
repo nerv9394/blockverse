@@ -1,0 +1,42 @@
+# Sends the built game to itch.io on every push to main, once the tests pass.
+# Needs the repository secret BUTLER_API_KEY (itch.io → Settings → API keys). Without it the job says so and stops there.
+# Online play from itch.io still uses the room server on Cloudflare (see roomServer() in src/client/net.ts).
+name: itch.io
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: itch
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.BUTLER_API_KEY != '' }}
+      ITCH_TARGET: ${{ github.repository_owner }}/fangcun-jianghu:html5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm test
+      - name: Push to itch.io
+        if: env.HAS_KEY == 'true'
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          curl -fsSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d "$RUNNER_TEMP/butler"
+          chmod +x "$RUNNER_TEMP/butler/butler"
+          "$RUNNER_TEMP/butler/butler" push --ignore '*.map' --userversion "${GITHUB_SHA::7}" dist "$ITCH_TARGET"
+      - name: No key yet
+        if: env.HAS_KEY != 'true'
+        run: echo "BUTLER_API_KEY is not set; the game was built and tested but not sent to itch.io."

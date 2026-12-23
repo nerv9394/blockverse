@@ -698,7 +698,7 @@ export class Game {
         const given = this.freeName(a.character.name, p);
         if (!given) return { ok: false, message: tr("這個名字已經有人用了") };
         p.character = structuredClone(a.character);
-        const renamed = given !== a.character.name ? tr("「{0}」已經有人用了，你在這裡叫「{1}」。\n", a.character.name, given) : "";
+        const renamed = given !== a.character.name ? tr("「{0}」已經有人用了，你在這裡叫「{1}」。", a.character.name, given) + "\n" : "";
         p.character.name = given;
         p.name = given;
         p.inventory = {};
@@ -723,7 +723,7 @@ export class Game {
         if (!gender) return { ok: false, message: tr("沒有這個性別") };
         const named = this.freeName(a.name.trim(), p);
         if (!named) return { ok: false, message: tr("這個名字已經有人用了") };
-        const renamed = named !== a.name.trim() ? tr("「{0}」已經有人用了，你在這裡叫「{1}」。\n", a.name.trim(), named) : "";
+        const renamed = named !== a.name.trim() ? tr("「{0}」已經有人用了，你在這裡叫「{1}」。", a.name.trim(), named) + "\n" : "";
         p.character = {
           name: named, race: a.race, gender: gender.id,
           attrs: rollAttributes(a.roll >>> 0, a.race, !!a.total), desc: a.desc?.trim() ?? "",

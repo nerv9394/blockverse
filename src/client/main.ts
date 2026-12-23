@@ -2725,7 +2725,8 @@ function npcChips(n: NpcDef, group?: string): void {
   else if (!n.beast && actives(m.quests).length < QUEST_MAX && C.quests.find((q) => q.giver === n.id && !q.askTopic && game.questOpen(me(), q) && m.exp >= (q.minExp ?? 0))) quests.push({ label: tr("接任務"), cls: "primary", onTap: done(`quest ${n.name}`) });
   const asks: Chip[] = npcTopics(n).map((t) => ({ label: tr("問{0}", t), onTap: keep(`ask ${n.name} about ${t}`) }));
   // anything else you heard of: type it after the name
-  if (!n.beast) asks.push({ label: tr("問別的…"), onTap: () => { if (!typingOn) setTyping(true); cmdEl.value = tr("問{0}", n.name); cmdEl.focus(); } });
+  // one way to ask in one's own words: where people think for themselves that is 聊別的, below (the two side by side were taken for each other)
+  if (!n.beast && !game.minds) asks.push({ label: tr("問別的…"), onTap: () => { if (!typingOn) setTyping(true); cmdEl.value = tr("問{0}", n.name); cmdEl.focus(); } });
   const apprentice = teach.filter((c) => c.cls === "primary");
   const lessons = teach.filter((c) => c.cls !== "primary");
   const groups: Record<string, { label: string; list: Chip[] }> = {

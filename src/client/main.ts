@@ -1,5 +1,6 @@
 // Browser client: a MUD-style text screen. Typed or tapped commands become Actions;
 // everything shown is read from the shared game state.
+import { portrait, repaint, setOpening, setScene } from "./scene.js";
 import { boxName, boxNote } from "../shared/rules/society.js";
 import { FEEDBACK_REPLIES } from "../shared/data/feedback.js";
 import { ATTRS, TRAIT_MAX, traitNames, checkDesc, checkName, describeCharacter, rollAttributes, type GenderId } from "../shared/character.js";
@@ -44,7 +45,7 @@ import { walledIn } from "../shared/rules/recall.js";
 import { pack, unpack, type Backup } from "./backup.js";
 import { deleteRoom, deleteWorld, listRooms, listWorlds, loadRoom, loadWorld, saveRoom, loadLearned, saveLearned, saveWorld } from "./storage.js";
 
-import { DEFAULT_LOCALE, hear, locale, setLocale, t as tr } from "../shared/i18n.js";
+import { asWritten, DEFAULT_LOCALE, hear, locale, setLocale, t as tr } from "../shared/i18n.js";
 const LOCAL_ID = "local";
 let ME = LOCAL_ID;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -284,11 +285,12 @@ function showView(v: View | boolean): void {
   logEl.hidden = !(v === "hist" || (v === "here" && !live && !wizard));
   liveEl.hidden = !live;
   chatEl.hidden = v !== "chat";
-  sceneEl.hidden = v !== "here" || !sceneEl.childElementCount;
+  sceneEl.hidden = v !== "here" || !sceneEl.childElementCount; $("sceneHead").hidden = sceneEl.hidden; requestAnimationFrame(repaint);
   $("tabLog").setAttribute("aria-selected", String(v === "here"));
   $("tabHist").setAttribute("aria-selected", String(v === "hist"));
   $("tabChat").setAttribute("aria-selected", String(v === "chat"));
   $("tabClear").hidden = v === "here";
+  chatEl.dataset.empty = tr("還沒有人說話。在下面打一句，遇見的人就看得到。");
   if (v === "chat") { unread = 0; showUnread(); chatEl.scrollTop = chatEl.scrollHeight; }
   else { toEnd(logEl); toEnd(liveEl); }
   cmdEl.placeholder = v === "chat" ? chatHint() : tr("輸入指令，例如 look、dig e、help");
@@ -408,6 +410,7 @@ function updateStatus(): void {
     const sc = clockAt(game.time).shichen;
     document.body.dataset.sky = sc === 2 || sc === 3 ? "dawn" : sc >= 4 && sc <= 8 ? "day" : sc === 9 ? "dusk" : "night";
     document.body.dataset.weather = weatherAt(game.world.seed, game.time)?.id ?? "clear";
+    repaint();
   }
   fightMode();
   $("status").hidden = !m;
@@ -539,6 +542,7 @@ function showRoom(quiet = false): void {
     else walkLine = out(tr("（走路中）{0}", v.title), "sys");
     drawMap();
     updateStatus();
+    const l = placeCn(p.x, p.y); setScene(l.name, l.desc, l.place, l.kind); // the land goes by as one walks
     return;
   }
   walkLine = null;
@@ -550,18 +554,7 @@ function showRoom(quiet = false): void {
   const card = document.createElement("div");
   card.className = "scene";
   card.dataset.kind = artKind(p.x, p.y); // which landscape the band shows (art.css, owner 2026-12-17)
-  // the picture of the place (landscape, sun or moon, weather) sits in a band behind the room's name only, never behind words to read
-  // the old card's band is carried over, so the painted picture is not drawn afresh at every step (owner 2026-12-17: 「每行一步
-  // 場景會閃一下」); a new one only when there is none yet
-  let band = sceneEl.querySelector<HTMLElement>(":scope > .scene > .band");
-  if (!band) {
-    band = document.createElement("div");
-    band.className = "band";
-    band.setAttribute("aria-hidden", "true");
-    band.innerHTML = '<i class="sky"></i><i class="wx"></i>';
-  }
-  const sameRoom = sceneEl.querySelector<HTMLElement>(":scope > .scene > .title")?.textContent === `【${v.title}】`;
-  card.append(band);
+  const headEl = $("sceneHead"), sameRoom = headEl.dataset.title === v.title;
   sink = card;
   try { sceneLines(p, v); } finally { sink = null; }
   // your own 座標, always in sight beside the room's name (owner 2026-12-22: 「如何知道現在座標」)
@@ -570,12 +563,19 @@ function showRoom(quiet = false): void {
   at.textContent = coordText(p.x, p.y);
   at.title = tr("座標：從青石鎮廣場算起");
   card.append(at);
-  const title = card.querySelector<HTMLElement>(".title");
-  if (title) { title.setAttribute("role", "button"); title.onclick = () => { sceneFold = !sceneFold; try { localStorage.setItem("blockverse.fold", sceneFold ? "1" : ""); } catch { /* ignore */ } sceneEl.classList.toggle("fold", sceneFold); sceneMore(); }; }
+  // the history keeps every room too, whole and still (owner 2026-12-17: 「記錄可以所有都包入去，連場景」): a copy with nothing to tap
+  const past = quiet ? null : card.cloneNode(true) as HTMLElement;
+  // the name stands on the picture, over the words (owner 2026-12-24); a tap on it puts the words away and shows the picture whole
+  const title = card.querySelector<HTMLElement>(".title")!, land = placeCn(p.x, p.y);
+  title.textContent = v.title; headEl.dataset.title = v.title;
+  at.textContent = [land.place && tr(land.place) !== v.title ? tr(land.place) : "", coordText(p.x, p.y)].filter(Boolean).join("　");
+  title.setAttribute("role", "button");
+  headEl.onclick = () => { sceneFold = !sceneFold; try { localStorage.setItem("blockverse.fold", sceneFold ? "1" : ""); } catch { /* ignore */ } fold(); };
+  headEl.replaceChildren(title, at);
   sceneEl.replaceChildren(card);
-  sceneEl.classList.toggle("fold", sceneFold);
-  sceneEl.hidden = view !== "here";
-  if (title) title.style.paddingRight = `${at.offsetWidth + 34}px`; // a long name wraps before the 座標
+  fold();
+  sceneEl.hidden = view !== "here"; headEl.hidden = sceneEl.hidden;
+  setScene(land.name || v.title, land.desc || v.desc || "", land.place, land.kind);
   if (wasOpen) { const all = card.querySelector<HTMLElement>(".folk.all"), row = card.querySelector<HTMLElement>(".folkline"); if (all && row) { all.hidden = false; row.hidden = true; } }
   sceneEl.scrollTop = keepScroll;
   // the card fades in only on reaching a room of another name, not at every step along the same street or field
@@ -583,16 +583,22 @@ function showRoom(quiet = false): void {
   else sceneEl.classList.remove("fresh"); // left on, every redrawing of the same room would fade in again
   sceneMore();
   if (quiet) { drawMap(); return; }
-  // the history keeps every room too, whole and still (owner 2026-12-17: 「記錄可以所有都包入去，連場景」): a copy with nothing to tap
-  const past = card.cloneNode(true) as HTMLElement;
+  if (!past) return;
   past.classList.add("past");
-  past.querySelector(".band")?.remove();
   past.querySelectorAll("[role=button], [tabindex]").forEach((e) => { e.removeAttribute("role"); e.removeAttribute("tabindex"); });
   logEl.append(past);
   while (logEl.childElementCount > 400) logEl.firstElementChild!.remove();
   toEnd(logEl);
   drawMap();
   updateStatus();
+}
+/** The words put away, and the picture alone. */
+function fold(): void { document.body.classList.toggle("looking", sceneFold); sceneEl.classList.toggle("fold", sceneFold); sceneMore(); repaint(); }
+/** A spot's own Chinese name and words, whatever the language: the picture is read off them. */
+function placeCn(x: number, y: number): { name: string; desc: string; place: string; kind: string } {
+  const c = game.world.placeAt(x, y), wild = c ? "" : `${C.tiles.get(game.world.get(x, y))?.name ?? ""}${x >> 3},${y >> 3}`;
+  const def = c?.place ? C.places.find((q) => q.name === c.place) : undefined, own = def && asWritten("places", def), text = (c && own?.rooms[c.room]) || c?.text;
+  return { name: text?.name ?? wild, desc: text?.desc ?? "", place: c?.place ?? "", kind: artKind(x, y) === "town" && ["grass", "dirt", "sand", "tree"].includes(game.world.get(x, y)) ? "field" : artKind(x, y) };
 }
 function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   out(`【${v.title}】`, "title").dataset.kind = artKind(p.x, p.y);
@@ -611,7 +617,7 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
       { text: tr("看字條"), onTap: () => run("read") },
     ], "sys exits boxrow");
   }
-  const sky = game.world.isTown(p.x, p.y) || !v.scene ? [skyLine(game.time), weatherLine(game.world.seed, game.time)].filter(Boolean).join("") : "";
+  const sky = game.world.isTown(p.x, p.y) || !v.scene ? [skyLine(game.time), weatherLine(game.world.seed, game.time)].filter(Boolean).join(locale() === "en" ? " " : "") : "";
   if (sky) out(sky, "sys sky");
   if (v.around) out(v.around, "sys around");
   const details = v.scene ? Object.keys(v.scene.details) : [];
@@ -626,16 +632,16 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   // 「為什麼按華佗但是問的是胡大夫」)
   const folk = game.npcsAt(p.x, p.y), letters = (l: typeof folk): number => l.reduce((n, x) => n + npcLabel(x.def).length + (locale() === "en" ? 5 : 3), 0);
   const few = folk.length <= 2 || (folk.length === 3 && letters(folk) <= (locale() === "en" ? 40 : 22));
-  if (folk.length && few) tapRow("", folk.map((n) => ({ text: npcLabel(n.def), onTap: () => npcChips(n.def) })), "npc pill folk");
+  if (folk.length && few) tapRow("", folk.map((n) => ({ text: npcLabel(n.def), pic: portrait(n.def), onTap: () => npcChips(n.def) })), "npc pill folk");
   else if (folk.length) {
     const first = folk.slice(0, letters(folk.slice(0, 2)) <= (locale() === "en" ? 32 : 18) ? 2 : 1);
-    const row = tapRow("", first.map((n) => ({ text: npcLabel(n.def), onTap: () => npcChips(n.def) })), "npc pill folkline");
+    const row = tapRow("", first.map((n) => ({ text: npcLabel(n.def), pic: portrait(n.def), onTap: () => npcChips(n.def) })), "npc pill folkline");
     const more = document.createElement("span");
     more.className = "tapword open";
     more.textContent = tr("還有 {0} 人 ▾", folk.length - first.length);
     more.setAttribute("role", "button");
     row.append(more);
-    const all = tapRow("", folk.map((n) => ({ text: npcLabel(n.def), onTap: () => npcChips(n.def) })), "npc pill folk all");
+    const all = tapRow("", folk.map((n) => ({ text: npcLabel(n.def), pic: portrait(n.def), onTap: () => npcChips(n.def) })), "npc pill folk all");
     all.hidden = true;
     more.onclick = (e) => { e.stopPropagation(); all.hidden = !all.hidden; row.hidden = !all.hidden; sceneMore(); };
     all.onclick = () => { all.hidden = true; row.hidden = false; sceneMore(); };
@@ -647,16 +653,18 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   if (!v.exits.length) { out(tr("這裡沒有明顯的出口。"), "exits"); return; }
   tapRow(tr("出口："), v.exits.map((d) => {
     const to = describeRoom(game.world, p.x + DIRS[d].dx, p.y + DIRS[d].dy, game.scenes.get(key(p.x + DIRS[d].dx, p.y + DIRS[d].dy)));
-    return { text: `${tr(DIRS[d].zh)}・${to.title}`, onTap: () => run(d) };
+    return { text: to.title, dir: tr(DIRS[d].zh), onTap: () => run(d) };
   }), "exits");
 }
 /** A line of text whose parts can be tapped. */
-function tapRow(label: string, parts: { text: string; onTap: () => void }[], cls: string): HTMLParagraphElement {
+function tapRow(label: string, parts: { text: string; dir?: string; pic?: string; onTap: () => void }[], cls: string): HTMLParagraphElement {
   const p = out(label, cls);
   for (const it of parts) {
     const b = document.createElement("span");
     b.className = "tapword";
-    b.textContent = it.text;
+    if (it.pic) { const f = document.createElement("i"); f.className = "face"; f.style.backgroundImage = `url("${it.pic}")`; b.append(f); }
+    if (it.dir) { const d = document.createElement("b"); d.className = "dir"; d.textContent = locale() === "en" ? it.dir[0].toUpperCase() : it.dir; b.append(d); }
+    b.append(it.text);
     b.setAttribute("role", "button");
     b.tabIndex = 0;
     b.onclick = (e) => { e.stopPropagation(); it.onTap(); };
@@ -2046,6 +2054,8 @@ function setChips(list: Chip[], inline = false): void {
     $("headBack").hidden = !playing;
     $("popClose").hidden = !playing;
     $("headTitle").textContent = menuTitle || (backChip ? tr("返回") : "");
+    // the menu of someone here wears his face
+    const him = menuTitle ? game.npcsAt(me().x, me().y).find((n) => menuTitle === n.def.name || menuTitle === npcLabel(n.def)) : undefined, face = $("headFace"); face.hidden = !him; if (him) face.style.backgroundImage = `url("${portrait(him.def)}")`;
     // a menu opened straight from the dock or the deck has nowhere to go back to but out (✕)
     $("headBack").classList.toggle("top", !backChip || backChip === back);
     $("headBack").onclick = () => { tapLabel = ""; tapCls = ""; (backChip ?? back).onTap(); };
@@ -3042,11 +3052,12 @@ function wizCard(step: number, title: string, hint: string, body: HTMLElement[])
   card.className = "scene wiz";
   card.dataset.kind = "mountain";
   const dots = WIZ_STEPS.map((n, i) => `<span class="${i < step ? "done" : i === step ? "on" : ""}">${tr(n)}</span>`).join("");
-  card.innerHTML = `<div class="band" aria-hidden="true"><i class="sky"></i><i class="wx"></i></div><p class="wizhead">${tr("建立你的角色")}</p><div class="wizsteps">${dots}</div><h2 class="wiztitle"></h2><p class="wizhint"></p><p class="wizerr" hidden></p>`;
+  card.innerHTML = `<p class="wizhead">${tr("建立你的角色")}</p><div class="wizsteps">${dots}</div><h2 class="wiztitle"></h2><p class="wizhint"></p><p class="wizerr" hidden></p>`;
   card.querySelector(".wiztitle")!.textContent = title;
   card.querySelector(".wizhint")!.textContent = hint;
   card.append(...body);
   sceneEl.replaceChildren(card);
+  $("sceneHead").replaceChildren(); document.body.classList.remove("looking"); setOpening();
   setChips([]);
   showView("here");
   updateStatus();

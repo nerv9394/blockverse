@@ -912,5 +912,8 @@ for k, v in seals.items():
     css.append(f'.title[data-kind="{k}"]::before {{ content: ""; background-image: {uri(v)}; background-size: 100% 100%; background-repeat: no-repeat; background-color: transparent; }}')
 for k, v in dock.items():
     css.append(f'.dock button[data-tab="{k}"] b {{ font-size: 0; }} .dock button[data-tab="{k}"] b::before {{ content: ""; display: block; width: 22px; height: 22px; background: currentColor; -webkit-mask: {uri(v)} center / contain no-repeat; mask: {uri(v)} center / contain no-repeat; }}')
+# since 2026-12-24 the places are painted by client/painter.ts; the old landscapes and seals stay in this script only
+css = [c for c in css if ".band" not in c and not c.startswith(".title[data-kind")]
+css[1] = f":root {{ --art-banner: {uri(banner)}; }}"
 open("public/art.css", "w").write("\n".join(css) + "\n")
 print("public/art.css written")

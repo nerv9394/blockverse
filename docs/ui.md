@@ -224,3 +224,16 @@ the log tells them. New question words: add to data/advice.ts, and a line to tes
 ## Being found (owner 2026-12-23: promotion he need not do himself)
 Plain pages for searchers and search engines: `public/about.html`, `public/about-en.html` (what the game is, both languages, links to play), `robots.txt`,
 `sitemap.xml`, and the title, canonical link and JSON-LD in index.html. Keep their claims true when the game changes.
+
+## Inside the painting (2026-12-24; replaces the look described above, not the order of buttons and menus)
+- Owner: 「please keep review and improve to 10. i would like have a perfect and professional ui and graphic. find your own way」.
+- `client/painter.ts` paints every place on a canvas when one gets there, in the manner of the blue-and-green scrolls (青綠山水): 26 subjects (`Subject`), four hours of the day (`TONES`),
+  weather, snow. The hand is seeded by the place's name, so a place always looks the same. `sceneryOf` reads the subject off the Chinese name and words (`asWritten`), so a new
+  place needs nothing; to see what each room gets, go through `C.places` with it. About 10 ms a picture on a desktop. Its foot melts into mist, and the words stand in the mist.
+- `client/scene.ts`: when to repaint (place, hour, weather, size; soft change; `bare` sky behind 記錄 and 聊天), and `portrait(npc)`: a small ink face read off name, tags and gender.
+- `public/theme.css` is loaded last and holds the whole look: light silk by dawn and day, dark by dusk and night (variables on `body[data-sky]`), the desk below always dark. Cinnabar only
+  for the one thing to do now and for wounds. No frames round words: size, space and a hairline tell things apart. Change colours there, not in style.css.
+- The name of the place stands on the picture (`#sceneHead`) with its town and 座標; a tap on it puts the words away and shows the picture whole (`body.looking`).
+- `public/fonts/`: Noto Serif CJK TC Medium (SIL OFL) cut down by `tools/font/make.py` to the characters the game uses, 42 pieces fetched as needed. **Run it after a big batch of writing.**
+- A phone on its side has the desk on the right. art.css keeps only the banner and the dock's icons (476 KB to 32 KB).
+- og.jpg is painted by the same painter.

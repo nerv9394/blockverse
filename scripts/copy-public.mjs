@@ -14,6 +14,9 @@ const id = `b-${(process.env.GITHUB_SHA ?? Date.now().toString(36)).slice(0, 10)
 for (const d of ["client", "shared"]) cpSync(`dist/${d}`, `dist/${id}/${d}`, { recursive: true });
 cpSync("dist/style.css", `dist/${id}/style.css`);
 cpSync("dist/art.css", `dist/${id}/art.css`);
+cpSync("dist/theme.css", `dist/${id}/theme.css`);
+// the typeface stays in dist/fonts under names that change with their content: a phone keeps it from one build to the next
+writeFileSync(`dist/${id}/fonts.css`, readFileSync("dist/fonts.css", "utf8").replaceAll("url(fonts/", "url(../fonts/"));
 // The loading page (scripts/splash): a missing build folder reloads once, an error at start is told with a button instead of an empty frame (owner
 // 2026-12-17: 「有時 reload page 冇字，只有外殼」), and how far it has come is measured by the files that are in.
 const part = (f) => readFileSync(`scripts/splash/${f}`, "utf8");
@@ -27,17 +30,17 @@ const LOCALE = "shared/data/locale_en.js", mods = new Set();
 })("client/main.js");
 if (mods.size < 40 || mods.has(LOCALE)) throw new Error(`copy-public: ${mods.size} modules followed from client/main.js`);
 const kb = (f) => Math.max(1, Math.round(gzipSync(readFileSync(`dist/${f}`)).length / 1024));
-const sizes = Object.fromEntries([...mods, "style.css", "art.css"].map((f) => [f, kb(f)]));
+const sizes = Object.fromEntries([...mods, "style.css", "art.css", "fonts.css", "theme.css"].map((f) => [f, kb(f)]));
 const boot = part("boot.js").replace(/^\s*\/\/.*\n/gm, "").replace("__BUILD__", id).replace("__SIZES__", JSON.stringify(sizes)).replace("__LOCALE__", LOCALE).replace("__LOCALE_SIZE__", String(kb(LOCALE)));
 const veil = part("veil.css").replace("__HILLS__", `data:image/svg+xml,${encodeURIComponent(part("hills.svg").trim())}`);
 const recover = `<style>${veil}</style>\n<script>${boot}</script>`;
 // asked for only after the loading page itself is there: in the head the stylesheets held back its first picture for seconds on a slow line
-const rest = `<link rel="stylesheet" href="${id}/style.css">\n<link rel="stylesheet" href="${id}/art.css">\n${[...mods].map((f) => `<link rel="modulepreload" href="${id}/${f}">`).join("\n")}`;
+const rest = `<link rel="stylesheet" href="${id}/style.css">\n<link rel="stylesheet" href="${id}/art.css">\n<link rel="stylesheet" href="${id}/fonts.css">\n<link rel="stylesheet" href="${id}/theme.css">\n${[...mods].map((f) => `<link rel="modulepreload" href="${id}/${f}">`).join("\n")}`;
 const splash = `<div id="splash" class="veil" role="status"><div class="veil-moon"></div><div class="veil-hills"></div><div class="veil-in">` +
   `<div class="veil-name">方寸江湖<span class="veil-seal">方寸</span></div><p class="veil-sub"></p><div class="veil-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div>` +
   `<p class="msg"></p><p class="tip" aria-hidden="true"></p><p class="why"></p><button hidden onclick="location.replace(location.pathname+'?r='+Date.now())"></button></div></div><script>__splash()</script>`;
 const html = readFileSync("dist/index.html", "utf8")
-  .replace('<link rel="stylesheet" href="style.css">\n<link rel="stylesheet" href="art.css">\n', "")
+  .replace('<link rel="stylesheet" href="style.css">\n<link rel="stylesheet" href="art.css">\n<link rel="stylesheet" href="fonts.css">\n<link rel="stylesheet" href="theme.css">\n', "")
   .replace('src="client/main.js"', `src="${id}/client/main.js"`)
   .replace("</head>", () => `${recover}\n</head>`)
   .replace("<body>", () => `<body>\n${splash}\n${rest}`);

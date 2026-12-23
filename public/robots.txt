@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /room/
+Disallow: /learned
+
+Sitemap: https://blockverse.fangcunjianghu.workers.dev/sitemap.xml

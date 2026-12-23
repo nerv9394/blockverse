@@ -220,3 +220,7 @@ the log tells them. New question words: add to data/advice.ts, and a line to tes
   goes back to the page, where the answer shows; ↻ does it again. Submenus, warnings (殺) and menus a command opened itself stay. This replaces 「sheet re-opens after the tap」 (2026-12-17).
 - One thing at a time (owner: 「when menu or other popup click, should close other popped」): an opening menu or sheet sends away older notices (`clearNotices`), a sheet closes the menu and
   the other sheets (`placeSheet`), and a tap on the page beside a menu closes it. A fight and a thought under way stay.
+
+## Being found (owner 2026-12-23: promotion he need not do himself)
+Plain pages for searchers and search engines: `public/about.html`, `public/about-en.html` (what the game is, both languages, links to play), `robots.txt`,
+`sitemap.xml`, and the title, canonical link and JSON-LD in index.html. Keep their claims true when the game changes.

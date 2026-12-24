@@ -18,11 +18,10 @@ and the typing bar switch). An empty menu does not pop up. Top (slimmed 2026-12-
 tappable lines; 清屏 / cls clears it) and 聊天 (what players say, shout, tell and channels, with times, kept per world
 in localStorage, unread badge; never cleared by 清屏; typing there talks on chat, a leading / runs a command). Below
 the text one deck, the same height always, with everything in sight at once (owner 2026-12-24: 「地圖同按鍵切換還是很煩，可以同時顯示嗎？方向鍵可以拆開」;
-before that the map and the buttons took turns, and a joystick stood by the map): on the left the small map (`#minimap`, 5×7), beside it what to
-do now, under it the four doors two by two and the arrow keys (`#pad`, laid out as on a keyboard: hold to keep walking, slide from one to another; a shut way is dimmed,
-`markWays`). On a phone a drag that begins anywhere on the page walks too, with a ring under the finger (`#ring`; owner 2026-12-24: 「要方向鍵，有無可能好似有 d app，隨意一個地方拉？」): a tap is still a tap,
+before that the map and the buttons took turns, and a joystick stood by the map): what to do now, under it the four doors, and on the right the arrow keys (`#pad`, laid out as on a keyboard: hold to keep
+walking, slide from one to another; a shut way is dimmed, `markWays`). The small map (`#minimap`, 7×5) stands in the upper right corner beside the tabs and the name (「地圖放右上角可行？」), and a tap on it opens the large one. On a phone a drag that begins anywhere on the page walks too, with a ring under the finger (`#ring`; owner 2026-12-24: 「要方向鍵，有無可能好似有 d app，隨意一個地方拉？」): a tap is still a tap,
 and where the scene is longer than its place a swipe scrolls and a finger held 170 ms first walks. A fight and the chat need no ways and take
-the whole width (`walking()`, `layoutNav`). ☰ 小地圖 puts the map left, right or away (`blockverse.mapside`). The dock's 地圖 (or `map`) opens the large one (`#bigmap`, 13×9, `bigMap`) as a menu. Tapping a
+the whole width (`walking()`, `layoutNav`). ☰ 小地圖 puts it away (`blockverse.mapside`). The dock's 地圖 (or `map`) opens the large one (`#bigmap`, 13×9, `bigMap`) as a menu. Tapping a
 square walks there by itself (client BFS over walkable tiles, a fresh path before each step, each step a normal move;
 any other command stops it; tap yourself = look). Below, at most three rows of chips, then the command input. Chips are the everyday way to play (owner 2026-12-11: typing
 only for the unusual): fight, people (one by name, or one 人物×N… chip opening them all, `peopleChips`, owner 2026-12-16), 任務/指引, 撿, a medicine or food when hurt or tired, 打坐 / 吐納 once 內功 is

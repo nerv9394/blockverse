@@ -59,6 +59,7 @@
       <button id="tabChat" class="tab" role="tab" aria-selected="false" type="button">聊天<span id="unread" class="unread" hidden></span></button>
       <button id="tabClear" class="tabclear" type="button" hidden>清除</button>
     </nav>
+    <button id="minimap" class="minimap" type="button" aria-label="打開大地圖" hidden></button>
     <div id="fx" class="fx" aria-hidden="true"></div>
     <header id="sceneHead" class="scenehead" hidden></header>
     <section id="scene" class="scenebox" aria-live="polite" hidden></section>
@@ -79,9 +80,6 @@
       <div id="popChips" class="chips grid"></div>
     </div>
     <div class="deck">
-      <div class="nav">
-        <div id="minimap" class="minimap" aria-label="地圖：按一格就自動走過去，按中間看四周"></div>
-      </div>
       <div class="menu">
         <div id="chips" class="chips row"></div>
         <div id="pad" class="pad" role="group" aria-label="走路" hidden>
@@ -192,8 +190,8 @@
         <button id="backupBtn" type="button" class="chip">備份</button>
       </div>
       <div class="ai-row">
-        <div class="grow"><strong>小地圖</strong><br><span class="hint">跟按鈕放在一起，放左邊、右邊，或者不放</span></div>
-        <button id="sideBtn" type="button" class="chip">左邊</button>
+        <div class="grow"><strong>小地圖</strong><br><span class="hint">在右上角，按一下打開大地圖</span></div>
+        <button id="sideBtn" type="button" class="chip">開</button>
       </div>
       <div class="ai-row">
         <div class="grow"><strong>語言</strong><br><span class="hint" lang="en">Language・語言</span></div>

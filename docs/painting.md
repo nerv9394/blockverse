@@ -22,6 +22,9 @@ Owner, 2026-12-24: 「這才是水墨風」 (three pictures: a wet ring of ink w
   `pull` is a stroke (points `[x, y, pressure]`, width; `dry` 0 wet to 1 bare, one number or a function; `water`, `side`, `thin` let the ink run pale), `ln` the same in short,
   `wash` a wet patch, `hill` + `ridge` a hill in one sweep, `flung` drops, `tint` a thin pigment, `lift` clears the paper under a thing, `cloud` / `mistfoot` mist.
   Made of strokes: `roof`, `house`, `hut`, `lantern`, `pine`, `bamboo`, `tree`, `willow`, `boulder`, `reeds`, `ripples`, `flag`, `walker`, `fish`, `crane`, `boat`, `moon`, `box`.
+- `tools/ink/mo.py`: **the manner of the places since 2026-12-24** (「像小朋友作畫」 → true perspective; 「直線太搶」 → ink first, lines pale, bowed and broken). Buildings stand in a little world seen through `Cam`: `bh` a hall,
+  `roof3`, `arch`, `stair`, `bridge_m`; rooms: `chamber`, `slab`, `legs`, `person`, `vignette`; trees that fork: `tree` (`arbor`, `grow`, `crown`); water: `water`, `reflect`, `boat_m`; `sky` first, `end` last.
+  People and lanterns small, so that the place is large. Nothing drawn edge by edge that a wash can say.
 - `tools/ink/loose.py`: the free hand, and what the pictures should use: `roof`, `house`, `steps`, `pine`, `tree`, `blots`, `walker`, `flag`, `billow` (cloud), `ledge`, `jar`, `bowl`. They replace those of the
   same name in ink.py.
 - `tools/ink/pictures.py`, `places.py` (46 places), `people.py` (28 people): one function a picture, on a sheet of 1120 × 1200. The name of the place stands at the left of the

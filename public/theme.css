@@ -25,7 +25,8 @@ button, input, textarea { font-family: inherit; }
 .paint { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 #app > .paint { grid-row: auto; }
 .leaf { position: absolute; inset: 0; } .leaf canvas { position: absolute; display: block; }
-.leaf canvas.under { -webkit-mask: linear-gradient(rgba(0, 0, 0, var(--over)) calc(var(--top) - 10px), #000 calc(var(--top) + 26px), #000 calc(var(--clear) - 30px), rgba(0, 0, 0, var(--under)) calc(var(--clear) + 8px)); mask: linear-gradient(rgba(0, 0, 0, var(--over)) calc(var(--top) - 10px), #000 calc(var(--top) + 26px), #000 calc(var(--clear) - 30px), rgba(0, 0, 0, var(--under)) calc(var(--clear) + 8px)); }
+.leaf canvas.under { -webkit-mask: linear-gradient(rgba(0, 0, 0, var(--over)) calc(var(--top) - 22px), rgba(0, 0, 0, var(--open)) calc(var(--top) + 34px), rgba(0, 0, 0, var(--open)) calc(var(--clear) - 40px), rgba(0, 0, 0, var(--under)) calc(var(--clear) + 14px)); mask: linear-gradient(rgba(0, 0, 0, var(--over)) calc(var(--top) - 22px), rgba(0, 0, 0, var(--open)) calc(var(--top) + 34px), rgba(0, 0, 0, var(--open)) calc(var(--clear) - 40px), rgba(0, 0, 0, var(--under)) calc(var(--clear) + 14px)); }
+body { --open: .6; } body:is(.looking, .withhim, .fighting) { --open: 1; } /* a ground, not a show (owner 2026-12-24: 「它是背景，無必要咁顯眼」); whole and strong when one taps the name */
 .leaf.coming { animation: coming .45s ease-out both; } .leaf.going { transition: opacity .4s ease-out; opacity: 0; }
 @keyframes coming { from { opacity: 0; } }
 /* names in the hand of a brush, written down the edge of the picture */
@@ -66,6 +67,7 @@ html[lang="en"] .scenehead .title { font-size: 21px; font-weight: 600; letter-sp
 body.fighting .scenehead { flex: 1 1 0; min-height: 96px; } body.fighting .scenebox { display: none; } body.withhim:not(.fighting) .scenebox .scene { visibility: hidden; }
 .scenehead .title::before, .scenehead .title::after { display: none; }
 .scenehead .coord { font-size: 13px; line-height: 1.5; color: var(--muted); text-shadow: 0 0 6px var(--halo), 0 0 2px var(--halo); font-variant-numeric: tabular-nums; }
+body.looking .views > .live { visibility: hidden; } /* only the picture; what was said is in 記錄 */
 body.looking .scenehead { flex: 1 1 100%; max-height: none; } body.looking .scenebox { display: none; }
 
 /* the words in the mist */

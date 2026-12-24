@@ -228,18 +228,18 @@ Plain pages for searchers and search engines: `public/about.html`, `public/about
 ## Ink on one sheet of paper (2026-12-24; replaces the look described above, not the order of buttons and menus)
 - Owner: 「please keep review and improve to 10 … perfect and professional ui and graphic」; two rounds painted on a canvas went live and were judged 「還是不夠細緻 而且不專業」, then
   「要水墨風」, samples, his three pictures (「這才是水墨風」), 「不錯 可出一版」. How the pictures are made, and how a special place gets one of its own: `docs/painting.md`.
-- **One paper.** Page, buttons and menus share it (`--paper`), told apart by hairlines and space. Pale by day and at dawn, dark at dusk and night, with the game's hours (`body[data-sky]`);
+- **One paper.** Page, buttons and menus share it (`--paper`), told apart by hairlines and space. Pale by day and at dawn, a deep blue at night (mauve at dusk; never black: owner 2026-12-24, 「晚上黑白太鬼異」), with the game's hours (`body[data-sky]`);
   every colour in style.css and theme.css is a variable that follows. A colour written as a number in new CSS will be unreadable at one of the two.
 - **The name** runs down the left edge in a brush face (`--brush`: Yuji Boku, LXGW WenKai TC for what it lacks; `tools/font/make.py`, characters from `tools/font/names.mjs`: run it again
   after new places or people). In English it stands over the picture in the book face.
 - **精氣神內** are thin lines with the numbers over them; ochre when low, cinnabar when very low.
 - **People** have a small ink picture beside the name (`mark`). Opening somebody's menu, or fighting him, puts his picture and name in the place's stead (`setPerson`); his menu then takes at most
   52 % of the height. Nine seconds after his answer the place comes back.
-- The one thing to do now is a full-width button, black by day and pale by night; the four doors under it are words between hairlines.
+- The one thing to do now is a full-width button, black by day and lamplight by night; the four doors under it are words between hairlines.
 - Rain and snow are drawn in ink by day. The loading page is the same paper with a red sun that climbs.
 - Checked at 390 × 740, 320 × 568, sideways and wide, Chinese and English, all four parts of the day: no text under 4.5 : 1.
 - **The picture is the ground of the whole page** (owner, with a photo of his phone: 「圖好像太小了其實可以佔全背景」), and **the people come first** (an hour later: 「地方名佔太多位置，而且人物在下方，一入去就被對白擋晒」):
-  under the tabs the name on one line, the people, the ways out, on the quiet sky of the picture (`--over`); at the foot what there is to see (`--under`); between them the picture is clear (`--top` to `--clear`, set by
+  under the tabs the name on one line, the people, the ways out, and right below them what there is to see (「場景文字為何不靠上？」: never push the words down to show the picture), all on its quiet sky (`--over`); below the last word it is clear (`--top` to `--clear`, set by
   `repaint`; none if there are under 64px for it). What is said (`#live`) may never reach above `headWords()`; the list of everyone folds up before a long word loses a line. A tap on the name shows the picture whole.
   His name in place of the place's only while his menu is open or in a fight. Words on the picture: 4.5 or more. **Look at 393 × 585**: that is what Safari leaves of his iPhone's screen, often with the map open.
   It stays a ground (「它是背景，無必要咁顯眼」): `--open` .6 in the open part, full only when one taps the name. What there is to see is told whole, never folded to make room for the picture. `FOCUS` in sights.ts

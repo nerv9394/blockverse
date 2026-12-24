@@ -7,15 +7,16 @@
   --foe-on-ink: #ff9c84; --grass: "Fangcun Grass", "Fangcun Brush", "Fangcun Serif", serif; --serif: "Fangcun Serif", "Noto Serif TC", "Songti TC", "STSong", serif; --brush: "Fangcun Brush", "Fangcun Serif", "Noto Serif TC", "Kaiti TC", "STKaiti", serif;
 }
 :root, body { --paper: #f4f2ec; --paper-0: rgba(244, 242, 236, 0); --ink: #1b1b1a; --muted: #55534d; --rule: rgba(27, 27, 26, .17); --halo: rgba(244, 242, 236, .92); --veil: rgba(27, 27, 26, .05); --violet: #6a4a8c; --azure: #2f5a96; --wash: rgba(27, 27, 26, .06); --wash-2: rgba(27, 27, 26, .12);
-  --hot: #a5301c; --jade: #1d5a4a; --gold: #74521a; --gold-hi: #1b1b1a; --solid: #1f1f1e; --on-solid: #f4f1e8; --people: var(--people-day, none); --under: .2; --over: .27; --rain: rgba(27, 27, 26, .2); --flake: rgba(27, 27, 26, .22);
+  --hot: #a5301c; --jade: #1d5a4a; --gold: #74521a; --gold-hi: #1b1b1a; --solid: #1f1f1e; --on-solid: #f4f1e8; --people: var(--people-day, none); --under: .18; --over: .22; --rain: rgba(27, 27, 26, .2); --flake: rgba(27, 27, 26, .22);
   --desk: var(--paper); --desk-2: var(--wash); --desk-3: var(--wash-2); --desk-line: var(--rule); --rice: var(--ink); --rice-2: var(--muted); --cinnabar: #b43d28; --cinnabar-2: #c9523b; --malachite: #2f7363; --ochre: #8a6420;
   --bg: var(--paper); --panel: var(--paper); --line: var(--rule); --accent: var(--cinnabar); }
 body[data-sky="dawn"] { --paper: #f3ede4; --paper-0: rgba(243, 237, 228, 0); --halo: rgba(243, 237, 228, .92); }
-body:is([data-sky="dusk"], [data-sky="night"]) { --paper: #12161a; --paper-0: rgba(18, 22, 26, 0); --ink: #ece8dc; --muted: #a9aca6; --rule: rgba(236, 232, 220, .18); --halo: rgba(18, 22, 26, .92); --veil: rgba(236, 232, 220, .07); --violet: #cdb2ef; --azure: #a9c4f0; --wash: rgba(236, 232, 220, .08); --wash-2: rgba(236, 232, 220, .16);
-  --hot: #f0866b; --jade: #93d3b8; --gold: #e2bd78; --gold-hi: #f6ecd2; --solid: #e9e5d8; --on-solid: #14181c; --people: var(--people-night, none); --under: .2; --over: .27; --rain: rgba(236, 232, 220, .2); --flake: rgba(236, 232, 220, .75); --cinnabar: #c9523b; --cinnabar-2: #dc6a52; --malachite: #7fc0a4; --ochre: #d8ac5f; }
-body[data-sky="dusk"] { --paper: #1b1c21; --paper-0: rgba(27, 28, 33, 0); --halo: rgba(27, 28, 33, .92); }
+/* night is blue, not black, and its light is warm: the lamp's, not the page's turned inside out (owner 2026-12-24: 「晚上黑白太鬼異」) */
+body:is([data-sky="dusk"], [data-sky="night"]) { --paper: #242c3a; --paper-0: rgba(36, 44, 58, 0); --ink: #efe6d2; --muted: #b9b8b0; --rule: rgba(239, 230, 210, .17); --halo: rgba(30, 37, 50, .85); --veil: rgba(239, 230, 210, .06); --violet: #cdb2ef; --azure: #a9c4f0; --wash: rgba(239, 230, 210, .07); --wash-2: rgba(239, 230, 210, .14);
+  --hot: #f29a7c; --jade: #9bd6bd; --gold: #e6c384; --gold-hi: #f6ecd2; --solid: #d8c59c; --on-solid: #1d2430; --people: var(--people-day, none); --under: .42; --over: .5; --open: .95; --rain: rgba(214, 224, 240, .16); --flake: rgba(236, 236, 232, .7); --cinnabar: #c9523b; --cinnabar-2: #dc6a52; --malachite: #7fc0a4; --ochre: #d8ac5f; }
+body[data-sky="dusk"] { --paper: #3a3642; --paper-0: rgba(58, 54, 66, 0); --halo: rgba(50, 46, 58, .85); --muted: #c6c0ba; --hot: #ffb096; }
 html[lang="en"] { --serif: "Fangcun Serif", "Iowan Old Style", Palatino, Georgia, serif; --brush: var(--serif); }
-html { background: #f4f2ec; } html:has(body[data-sky="night"]) { background: #12161a; } html:has(body[data-sky="dusk"]) { background: #1b1c21; } body { background: var(--paper); color: var(--ink); }
+html { background: #f4f2ec; } html:has(body[data-sky="night"]) { background: #242c3a; } html:has(body[data-sky="dusk"]) { background: #3a3642; } body { background: var(--paper); color: var(--ink); }
 body { font-family: var(--serif); font-weight: 400; -webkit-font-smoothing: antialiased; }
 button, input, textarea { font-family: inherit; }
 
@@ -24,9 +25,12 @@ button, input, textarea { font-family: inherit; }
 #app { position: relative; isolation: isolate; background: var(--desk); }
 .paint { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 #app > .paint { grid-row: auto; }
+body[data-sky="night"] .paint { background: radial-gradient(circle at 80% 12%, rgba(226, 226, 210, .13), transparent 42%), linear-gradient(180deg, #232b3a, #384459 58%, #2a3343 82%, #242c3a); }
+body[data-sky="dusk"] .paint { background: linear-gradient(180deg, #38344a, #644f50 58%, #453c46 82%, #3a3642); }
+.leaf.moonlit canvas { background: radial-gradient(closest-side at 50% 50%, rgba(233, 226, 207, .92) 46%, rgba(233, 226, 207, .5) 70%, transparent); }
 .leaf { position: absolute; inset: 0; } .leaf canvas { position: absolute; display: block; }
-.leaf canvas.under { -webkit-mask: linear-gradient(rgba(0, 0, 0, var(--over)) calc(var(--top) - 22px), rgba(0, 0, 0, var(--open)) calc(var(--top) + 34px), rgba(0, 0, 0, var(--open)) calc(var(--clear) - 40px), rgba(0, 0, 0, var(--under)) calc(var(--clear) + 14px)); mask: linear-gradient(rgba(0, 0, 0, var(--over)) calc(var(--top) - 22px), rgba(0, 0, 0, var(--open)) calc(var(--top) + 34px), rgba(0, 0, 0, var(--open)) calc(var(--clear) - 40px), rgba(0, 0, 0, var(--under)) calc(var(--clear) + 14px)); }
-body { --open: .6; } body:is(.looking, .withhim, .fighting) { --open: 1; } /* a ground, not a show (owner 2026-12-24: 「它是背景，無必要咁顯眼」); whole and strong when one taps the name */
+.leaf canvas.under { -webkit-mask: linear-gradient(rgba(0, 0, 0, var(--over)) calc(var(--top) - 4px), rgba(0, 0, 0, var(--open)) calc(var(--top) + 46px), rgba(0, 0, 0, var(--open)) calc(var(--clear) - 40px), rgba(0, 0, 0, var(--under)) calc(var(--clear) + 14px)); mask: linear-gradient(rgba(0, 0, 0, var(--over)) calc(var(--top) - 4px), rgba(0, 0, 0, var(--open)) calc(var(--top) + 46px), rgba(0, 0, 0, var(--open)) calc(var(--clear) - 40px), rgba(0, 0, 0, var(--under)) calc(var(--clear) + 14px)); }
+:root { --open: .5; } body:is(.looking, .withhim, .fighting) { --open: 1; } /* a ground, not a show (owner 2026-12-24: 「它是背景，無必要咁顯眼」); whole and strong when one taps the name */
 .leaf.coming { animation: coming .45s ease-out both; } .leaf.going { transition: opacity .4s ease-out; opacity: 0; }
 @keyframes coming { from { opacity: 0; } }
 /* names in the hand of a brush, written down the edge of the picture */
@@ -75,7 +79,7 @@ body.looking .scenehead { flex: 1 1 100%; max-height: none; } body.looking .scen
 .scenebox[hidden] { display: none; }
 .scenebox .scene, body.fighting .scenebox .scene { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0 0 10px; overflow: visible; flex: 1 0 auto; }
 .scenebox .scene > p, .scenebox .scene .tapword { text-shadow: none; }
-.scenebox .scene > .desc { order: 3; color: var(--ink); font-size: 17px; line-height: 1.75; margin: auto 0 2px; padding-top: 12px; letter-spacing: .01em; }
+.scenebox .scene > .desc { order: 3; color: var(--ink); font-size: 17px; line-height: 1.75; margin: 0 0 2px; padding-top: 10px; letter-spacing: .01em; }
 html[lang="en"] .scenebox .scene > .desc { font-size: 16.5px; line-height: 1.6; }
 .scenebox .sys { color: var(--muted); font-size: 15px; line-height: 1.7; }
 .scenebox .scene > .own { color: var(--jade); border-left: 0; padding-left: 0; }
@@ -87,6 +91,7 @@ html[lang="en"] .scenebox .scene > .desc { font-size: 16.5px; line-height: 1.6; 
 .scenebox .folk .tapword, .scenebox .folkline .tapword { font-weight: 600; }
 .scenebox .folkline .open { color: var(--muted); font-weight: 400; font-size: 14.5px; flex: none; }
 .face { flex: none; width: 40px; height: 40px; background: var(--people) no-repeat; background-size: 600% 500%; margin-left: -3px; }
+body:is([data-sky="dusk"], [data-sky="night"]) .face { background: var(--people) no-repeat, radial-gradient(circle, #e6decb 56%, rgba(230, 222, 203, 0) 71%) no-repeat; background-size: 600% 500%, 100% 100%; }
 /* ways out: the direction small and square, then where it leads */
 .scenebox .scene > .exits { order: 2; border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0 11px; align-items: center; color: transparent; font-size: 0; border-bottom: 1px solid var(--rule); }
 .scenebox .scene > .exits { text-indent: -999px; } .scenebox .scene > .exits > * { text-indent: 0; } .scenebox .scene > .exits > :first-child { margin-left: -11px; }
@@ -233,7 +238,6 @@ input, textarea { background-color: var(--wash); }
 .scenebox .chip, .scenebox .wizbtn { text-shadow: none; }
 body.mapon .scenehead .coord { display: none; } /* the map shows where one is */
 .deck .chips.row.play .chip.foot, .dock button { text-shadow: 0 0 5px var(--paper), 0 0 8px var(--paper), 0 0 2px var(--paper); }
-body:is([data-sky="dusk"], [data-sky="night"]) { --foe-on-ink: #a5301c; }
 /* ---------- a 絕招 let go (client/flash.ts): in the middle of the page, its name in one breath of wild grass script (狂草) ---------- */
 .move { position: absolute; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; animation: mvout .35s linear calc(var(--life) - .35s) both; }
 @keyframes mvout { from { opacity: 1; } to { opacity: 0; } }
@@ -255,6 +259,8 @@ body:is([data-sky="dusk"], [data-sky="night"]) { --foe-on-ink: #a5301c; }
 .move:is(.g3, .g4) .mvname { color: var(--paper); text-shadow: 0 0 14px var(--ink), 0 0 5px var(--ink); } .move.his:is(.g3, .g4) .mvname { color: var(--foe-on-ink); }
 .move.g4 { --size: 138px; } .move.g4 .burst { height: 168%; animation-duration: .42s; } .move.g4 .sweep { height: 82%; opacity: .5; animation-duration: .36s; animation-delay: .22s; } .move.g4.qiao .sweep { animation-duration: .6s; }
 .move.g4::before { content: ""; position: absolute; inset: 0; background: var(--ink); animation: mvflash .5s ease-out both; } body:is([data-sky="dusk"], [data-sky="night"]) .move.g4::before { background: var(--muted); } @keyframes mvflash { 0% { opacity: .7; } 100% { opacity: 0; } }
+/* by night the ink is as black as by day; only what is written with light is pale */
+body:is([data-sky="dusk"], [data-sky="night"]) .move:is(.g1, .g2) .sweep { opacity: .85; } body:is([data-sky="dusk"], [data-sky="night"]) .move:is(.g3, .g4) .mvname { color: var(--ink); text-shadow: 0 0 14px #12161e, 0 0 5px #12161e; } body:is([data-sky="dusk"], [data-sky="night"]) .move.his:is(.g3, .g4) .mvname { color: var(--foe-on-ink); }
 .move.g4 .mvseal { font-size: 22px; padding: 7px 5px; }
 .shook { animation: shook .28s linear .05s; } .shook-hard { animation: shook .5s linear .05s; } @keyframes shook { 20% { transform: translate(-4px, 3px); } 40% { transform: translate(5px, -3px); } 60% { transform: translate(-3px, -2px); } 80% { transform: translate(2px, 2px); } }
 .move.still .mvname span { -webkit-mask: none; mask: none; }

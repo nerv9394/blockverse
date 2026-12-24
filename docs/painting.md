@@ -41,3 +41,8 @@ Owner, 2026-12-24: 「這才是水墨風」 (three pictures: a wet ring of ink w
 4. In `sights.ts` put it in `OWN`: `"靈鷲峰": "name"`, or `"地方|房間": "name"` where the room's name is common.
 5. A person: the same in `people.py` (`WHO`), then a line in `WHO` of `sights.ts`. A new one changes the small sheet, so export all.
 Writing in a picture uses Yuji Boku (SIL OFL) from a clone of google/fonts; needs Python with numpy, scipy, OpenCV and Pillow.
+
+## Night
+Ink is dark at any hour. By night (`mount(…, "night")` in scene.ts) the ground turns blue, the ink stays a dark silhouette on it, and whatever is amber in the picture
+throws a soft light round itself, so paint lamps, windows and fires amber, not red. People stand on a round of pale paper. It used to turn the ink white, like a photograph's negative
+(owner 2026-12-24: 「晚上黑白太鬼異」). The strokes of a 絕招 are black at night too; only its name is light. In ordinary places the red is hushed (`HUSH` in export.py: 「一般景用紅色好似太搶」).

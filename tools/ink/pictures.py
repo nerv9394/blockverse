@@ -1,5 +1,6 @@
 """The pictures of the game, each a word in ink with one thing painted finely. `python3 pictures.py name…` writes them."""
 from ink import *
+from loose import *
 import sys,time
 W,H=1120,1200
 def crags(s,x,y,h,w,tone,deep,n=5,cut=.8):
@@ -7,7 +8,7 @@ def crags(s,x,y,h,w,tone,deep,n=5,cut=.8):
     r=s.r
     for j,(k,tn) in enumerate(((1,tone*.62),(.8,tone),(.52,tone*.85))):
         P=[(x+(j-1)*w*.3*(j>0)*r.choice([-1,1]),h*k,w*(.36+.08*j)),(x+w*.2,h*k*.93,w*.2)]+[(x+q_*w*(.42+.2*j)*r.uniform(.85,1.2),h*k*r.uniform(.42,.8),w*r.uniform(.17,.32)) for q_ in np.linspace(-1,1,n)]
-        yy=ridge(s,y+j*16,h*.05,120,1,P);env=np.exp(-np.abs((np.arange(W)-x)/(w*1.05))**5);yy=yy+(1-env)*500;yy=yy+np.interp(np.arange(W),np.arange(0,W,7),r.normal(0,3.2,len(range(0,W,7))));s.D*=1-step(-2,3,s.Y-yy[None,:])*np.exp(-np.clip(s.Y-yy[None,:],0,None)/(deep*1.5))*(.75 if j else 0);s.lay(hill(s,yy.astype(F),tn,deep,1.6,.5,0,cut))
+        yy=ridge(s,y+j*16,h*.05,120,1,P);env=np.exp(-np.abs((np.arange(W)-x)/(w*1.05))**5);yy=yy+(1-env)*500;yy=yy+np.interp(np.arange(W),np.arange(0,W,7),r.normal(0,3.2,len(range(0,W,7))));s.D*=1-step(-2,3,s.Y-yy[None,:])*np.exp(-np.clip(s.Y-yy[None,:],0,None)/(deep*1.5))*(.75 if j else 0);s.lay(hill(s,yy.astype(F),tn,deep,1.6,.5,0,cut)*(1-step(y-150,y-10,s.Y+(s.tex(90,4)-.5)*130)))
 def sun(s,x,y,r): m=disc(s,x,y,r);c=s.fbm(70,5);s.D*=1-m*.9;s.lay(m*(.62+.42*c)*(.86+.14*step(0,.5,blur(1-m,6)*2)),'R')
 def cloud(s,x0,x1,y,h,a=.9):
     m=np.exp(-((s.Y-y-(s.fbm(260,4)-.5)*h*1.6)/h)**2)*step(x0,x0+160,s.X)*(1-step(x1-160,x1,s.X));s.D*=1-np.clip(m*a*(.55+.8*s.fbm(130,4)),0,1)

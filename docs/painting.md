@@ -12,13 +12,18 @@ Owner, 2026-12-24: 「這才是水墨風」 (three pictures: a wet ring of ink w
 5. **One touch of colour, where it tells most**: 石綠 on the main peak, 赭黃 on the gourd, cinnabar on a tassel, a lantern, a seal. Everything else is ink.
 6. **People are a flourish and one thing painted finely**, never a body or a face: a sword in its scabbard with a straw hat (展昭: 「收劍、休閑、俠風」), beads, a gourd,
    an umbrella. A drawn sword is for those one fights.
-7. **Original.** Never copy a painting, a template or a photograph; the three pictures above were for the manner only.
+7. **Nothing ruled, mirrored or counted out** (owner, the same day: 「同 some part 還是太生硬」). A roof is one sweep of a wide dry brush whose hairs leave the tiles, not lines side by side;
+   a house stands a little aslant and shows its gable; a wall has stones only here and there; things on a table lie aslant, and the table is one dry stroke without legs.
+   What is far or low is lost in mist. Vary the gap, the length and the wetness of anything that comes more than twice.
+8. **Original.** Never copy a painting, a template or a photograph; the three pictures above were for the manner only.
 
 ## Where things are
 - `tools/ink/ink.py`: the brush and the water. A `Sheet` holds ink depth `D`, cinnabar `R`, and pigment `K`/`Q`.
   `pull` is a stroke (points `[x, y, pressure]`, width; `dry` 0 wet to 1 bare, one number or a function; `water`, `side`, `thin` let the ink run pale), `ln` the same in short,
   `wash` a wet patch, `hill` + `ridge` a hill in one sweep, `flung` drops, `tint` a thin pigment, `lift` clears the paper under a thing, `cloud` / `mistfoot` mist.
   Made of strokes: `roof`, `house`, `hut`, `lantern`, `pine`, `bamboo`, `tree`, `willow`, `boulder`, `reeds`, `ripples`, `flag`, `walker`, `fish`, `crane`, `boat`, `moon`, `box`.
+- `tools/ink/loose.py`: the free hand, and what the pictures should use: `roof`, `house`, `steps`, `pine`, `tree`, `blots`, `walker`, `flag`, `billow` (cloud), `ledge`, `jar`, `bowl`. They replace those of the
+  same name in ink.py.
 - `tools/ink/pictures.py`, `places.py` (46 places), `people.py` (28 people): one function a picture, on a sheet of 1120 × 1200. The name of the place stands at the left of the
   picture in Chinese, so the weight may lie to the right.
 - `tools/ink/export.py`: all of them → `public/ink/*.webp` and `src/client/ink.ts`. One file holds the colour on its left half and the cover (alpha) on its right, about 30 KB:

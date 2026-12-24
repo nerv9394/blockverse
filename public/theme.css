@@ -7,12 +7,12 @@
   --foe-on-ink: #ff9c84; --grass: "Fangcun Grass", "Fangcun Brush", "Fangcun Serif", serif; --serif: "Fangcun Serif", "Noto Serif TC", "Songti TC", "STSong", serif; --brush: "Fangcun Brush", "Fangcun Serif", "Noto Serif TC", "Kaiti TC", "STKaiti", serif;
 }
 :root, body { --paper: #f4f2ec; --paper-0: rgba(244, 242, 236, 0); --ink: #1b1b1a; --muted: #55534d; --rule: rgba(27, 27, 26, .17); --halo: rgba(244, 242, 236, .92); --veil: rgba(27, 27, 26, .05); --violet: #6a4a8c; --azure: #2f5a96; --wash: rgba(27, 27, 26, .06); --wash-2: rgba(27, 27, 26, .12);
-  --hot: #a5301c; --jade: #1d5a4a; --gold: #74521a; --gold-hi: #1b1b1a; --solid: #1f1f1e; --on-solid: #f4f1e8; --people: var(--people-day, none); --under: .2; --rain: rgba(27, 27, 26, .2); --flake: rgba(27, 27, 26, .22);
+  --hot: #a5301c; --jade: #1d5a4a; --gold: #74521a; --gold-hi: #1b1b1a; --solid: #1f1f1e; --on-solid: #f4f1e8; --people: var(--people-day, none); --under: .2; --over: .27; --rain: rgba(27, 27, 26, .2); --flake: rgba(27, 27, 26, .22);
   --desk: var(--paper); --desk-2: var(--wash); --desk-3: var(--wash-2); --desk-line: var(--rule); --rice: var(--ink); --rice-2: var(--muted); --cinnabar: #b43d28; --cinnabar-2: #c9523b; --malachite: #2f7363; --ochre: #8a6420;
   --bg: var(--paper); --panel: var(--paper); --line: var(--rule); --accent: var(--cinnabar); }
 body[data-sky="dawn"] { --paper: #f3ede4; --paper-0: rgba(243, 237, 228, 0); --halo: rgba(243, 237, 228, .92); }
 body:is([data-sky="dusk"], [data-sky="night"]) { --paper: #12161a; --paper-0: rgba(18, 22, 26, 0); --ink: #ece8dc; --muted: #a9aca6; --rule: rgba(236, 232, 220, .18); --halo: rgba(18, 22, 26, .92); --veil: rgba(236, 232, 220, .07); --violet: #cdb2ef; --azure: #a9c4f0; --wash: rgba(236, 232, 220, .08); --wash-2: rgba(236, 232, 220, .16);
-  --hot: #f0866b; --jade: #93d3b8; --gold: #e2bd78; --gold-hi: #f6ecd2; --solid: #e9e5d8; --on-solid: #14181c; --people: var(--people-night, none); --under: .2; --rain: rgba(236, 232, 220, .2); --flake: rgba(236, 232, 220, .75); --cinnabar: #c9523b; --cinnabar-2: #dc6a52; --malachite: #7fc0a4; --ochre: #d8ac5f; }
+  --hot: #f0866b; --jade: #93d3b8; --gold: #e2bd78; --gold-hi: #f6ecd2; --solid: #e9e5d8; --on-solid: #14181c; --people: var(--people-night, none); --under: .2; --over: .27; --rain: rgba(236, 232, 220, .2); --flake: rgba(236, 232, 220, .75); --cinnabar: #c9523b; --cinnabar-2: #dc6a52; --malachite: #7fc0a4; --ochre: #d8ac5f; }
 body[data-sky="dusk"] { --paper: #1b1c21; --paper-0: rgba(27, 28, 33, 0); --halo: rgba(27, 28, 33, .92); }
 html[lang="en"] { --serif: "Fangcun Serif", "Iowan Old Style", Palatino, Georgia, serif; --brush: var(--serif); }
 html { background: #f4f2ec; } html:has(body[data-sky="night"]) { background: #12161a; } html:has(body[data-sky="dusk"]) { background: #1b1c21; } body { background: var(--paper); color: var(--ink); }
@@ -25,7 +25,7 @@ button, input, textarea { font-family: inherit; }
 .paint { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 #app > .paint { grid-row: auto; }
 .leaf { position: absolute; inset: 0; } .leaf canvas { position: absolute; display: block; }
-.leaf canvas.under { -webkit-mask: linear-gradient(rgba(0, 0, 0, .2) calc(var(--top) - 26px), #000 calc(var(--top) + 16px), #000 calc(var(--clear) - 44px), rgba(0, 0, 0, var(--under)) calc(var(--clear) + 4px)), linear-gradient(90deg, rgba(0, 0, 0, .28) var(--edge), #000 calc(var(--edge) + 46px)); -webkit-mask-composite: source-in; mask: linear-gradient(rgba(0, 0, 0, .2) calc(var(--top) - 26px), #000 calc(var(--top) + 16px), #000 calc(var(--clear) - 44px), rgba(0, 0, 0, var(--under)) calc(var(--clear) + 4px)), linear-gradient(90deg, rgba(0, 0, 0, .28) var(--edge), #000 calc(var(--edge) + 46px)); mask-composite: intersect; }
+.leaf canvas.under { -webkit-mask: linear-gradient(rgba(0, 0, 0, var(--over)) calc(var(--top) - 10px), #000 calc(var(--top) + 26px), #000 calc(var(--clear) - 30px), rgba(0, 0, 0, var(--under)) calc(var(--clear) + 8px)); mask: linear-gradient(rgba(0, 0, 0, var(--over)) calc(var(--top) - 10px), #000 calc(var(--top) + 26px), #000 calc(var(--clear) - 30px), rgba(0, 0, 0, var(--under)) calc(var(--clear) + 8px)); }
 .leaf.coming { animation: coming .45s ease-out both; } .leaf.going { transition: opacity .4s ease-out; opacity: 0; }
 @keyframes coming { from { opacity: 0; } }
 /* names in the hand of a brush, written down the edge of the picture */
@@ -59,22 +59,21 @@ body[data-world="room"]:is([data-sky="dusk"], [data-sky="night"]) .worldtag { co
 html[lang="en"] .tab { letter-spacing: 0; }
 
 /* the name on the picture */
-.scenehead { flex: 0 1 48%; min-height: 96px; max-height: 340px; padding: 8px 16px 0; display: flex; flex-direction: column; align-items: flex-start; cursor: pointer; overflow: hidden; }
+.scenehead { flex: none; padding: 4px 16px 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; cursor: pointer; overflow: hidden; }
 .scenehead[hidden] { display: none; }
-.scenehead .title { margin: 0; font: 400 32px/1.12 var(--brush); letter-spacing: .04em; color: var(--ink); text-shadow: 0 0 10px var(--halo), 0 0 3px var(--halo); }
-html[lang="en"] .scenehead .title { font-size: 23px; font-weight: 600; letter-spacing: 0; }
-html:not([lang="en"]) .scenehead { flex-direction: row-reverse; justify-content: flex-end; align-items: flex-start; padding: 6px 14px 0; gap: 3px; }
-html:not([lang="en"]) .scenehead .title, html:not([lang="en"]) .scenehead .coord { writing-mode: vertical-rl; }
-html:not([lang="en"]) .scenehead .coord { font-size: 12.5px; line-height: 1.25; letter-spacing: .06em; padding-top: 5px; color: var(--muted); max-height: 100%; }
+.scenehead .title { margin: 0; font: 400 25px/1.3 var(--brush); letter-spacing: .06em; color: var(--ink); text-shadow: 0 0 10px var(--halo), 0 0 3px var(--halo); }
+html[lang="en"] .scenehead .title { font-size: 21px; font-weight: 600; letter-spacing: 0; }
+body.fighting .scenehead { flex: 1 1 0; min-height: 96px; } body.fighting .scenebox { display: none; } body.withhim:not(.fighting) .scenebox .scene { visibility: hidden; }
 .scenehead .title::before, .scenehead .title::after { display: none; }
-.scenehead .coord { font-size: 13px; line-height: 1.5; color: var(--ink); text-shadow: 0 0 6px var(--halo), 0 0 2px var(--halo); font-variant-numeric: tabular-nums; }
+.scenehead .coord { font-size: 13px; line-height: 1.5; color: var(--muted); text-shadow: 0 0 6px var(--halo), 0 0 2px var(--halo); font-variant-numeric: tabular-nums; }
 body.looking .scenehead { flex: 1 1 100%; max-height: none; } body.looking .scenebox { display: none; }
 
 /* the words in the mist */
-.scenebox, body:has(#live:not([hidden])) .scenebox { background: none; box-shadow: none; border: 0; padding: 0 16px 6px; margin: 0; flex: 1 1 0; max-height: none; min-height: 0; overflow-y: auto; font-family: var(--serif); }
+.scenebox, body:has(#live:not([hidden])) .scenebox { background: none; box-shadow: none; border: 0; padding: 0 16px 6px; margin: 0; flex: 1 1 0; max-height: none; min-height: 0; overflow-y: auto; font-family: var(--serif); display: flex; flex-direction: column; }
+.scenebox[hidden] { display: none; }
 .scenebox .scene, body.fighting .scenebox .scene { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0 0 10px; overflow: visible; flex: 1 0 auto; }
 .scenebox .scene > p, .scenebox .scene .tapword { text-shadow: none; }
-.scenebox .scene > .desc { order: 3; color: var(--ink); font-size: 17px; line-height: 1.8; margin: 10px 0 4px; letter-spacing: .01em; }
+.scenebox .scene > .desc { order: 3; color: var(--ink); font-size: 17px; line-height: 1.75; margin: auto 0 2px; padding-top: 12px; letter-spacing: .01em; }
 html[lang="en"] .scenebox .scene > .desc { font-size: 16.5px; line-height: 1.6; }
 .scenebox .sys { color: var(--muted); font-size: 15px; line-height: 1.7; }
 .scenebox .scene > .own { color: var(--jade); border-left: 0; padding-left: 0; }
@@ -97,7 +96,7 @@ html[lang="en"] .scenebox .scene > .desc { font-size: 16.5px; line-height: 1.6; 
 .scenebox.fresh .scene > :not(.band) { animation: inkin .4s ease-out both; }
 
 /* what just happened: slips of paper laid over the foot of the page */
-.views > .live:not(:empty) { padding: 30px 16px 10px; background: linear-gradient(180deg, var(--paper-0), var(--paper) 30px); }
+.views > .live:not(:empty) { padding: 18px 16px 6px; background: linear-gradient(180deg, var(--paper-0), var(--paper) 18px); }
 .live > p, body:not(.fighting) .views > .live > p.box { background: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0; box-shadow: none; padding: 8px 0 2px; margin: 4px 0 0; font-size: 16px; line-height: 1.7; color: var(--ink); }
 .live > p:first-child { border-top: 0; }
 .live > .speech, .live > .npc, .live > .learnt { border-left: 0; padding-left: 0; }
@@ -195,10 +194,10 @@ body:has(#sceneHead[hidden]) .paint::before, body[data-weather] .paint.indoors::
 .headback { display: inline-flex; align-items: center; gap: 4px; } .headback .face { width: 44px; height: 44px; margin-right: 8px; box-shadow: 0 0 0 1.5px var(--desk-line); } .headback .face[hidden] { display: none; }
 .popup .headback.top .backmark { display: none; }
 /* short screens (a phone on its side, a keyboard open): the words come first */
-@media (max-height: 620px) { .scenehead { min-height: 118px; flex-basis: 40%; } }
-@media (max-height: 460px) { .scenehead { min-height: 34px; flex-basis: 34px; flex-direction: row; align-items: baseline; gap: 12px; padding-top: 2px; } .scenehead .title { font-size: 18px; } }
+@media (max-height: 620px) { body .scenebox .scene > .around { display: none !important; } .scenebox .scene { padding-bottom: 4px; } } /* a short screen: the ways out say it already */
+@media (max-height: 460px) { .scenehead .title { font-size: 19px; } }
 /* a wide screen: the page keeps a reading width in the middle of the desk */
-@media (min-width: 800px) { #app { box-shadow: 0 0 0 1px var(--desk-line), 0 0 60px rgba(0, 0, 0, .12); } html, body { background: #e6e3da; } html:has(body:is([data-sky="dusk"], [data-sky="night"])), body:is([data-sky="dusk"], [data-sky="night"]) { background: #0b0e11; } .scenehead { flex-basis: 40%; max-height: 380px; } }
+@media (min-width: 800px) { #app { box-shadow: 0 0 0 1px var(--desk-line), 0 0 60px rgba(0, 0, 0, .12); } html, body { background: #e6e3da; } html:has(body:is([data-sky="dusk"], [data-sky="night"])), body:is([data-sky="dusk"], [data-sky="night"]) { background: #0b0e11; } }
 @media (prefers-reduced-motion: reduce) { .paint::before { animation: none !important; } }
 .chip:focus-visible, .tapword:focus-visible, .tab:focus-visible, .dock button:focus-visible { outline: 2px solid var(--ochre); outline-offset: 2px; }
 /* a phone on its side: the picture and the words on the left, the desk on the right */
@@ -207,13 +206,12 @@ body:has(#sceneHead[hidden]) .paint::before, body[data-weather] .paint.indoors::
   #app > .paint { right: auto; width: calc(100% - max(300px, 42%)); }
   #app > :is(.top, .status, .views) { grid-column: 1; } #app > .views { grid-row: 3 / 6; }
   #app > :is(.navbar, .controls) { grid-column: 2; align-self: end; } #app > .navbar { grid-row: 1 / 5; } #app > .controls { grid-row: 1 / 6; } #app > .navbar:not([hidden]):not(.empty) ~ .controls { grid-row: 5; }
-  .scenehead { flex: 0 0 34%; }
 }
 .tab { text-shadow: 0 0 6px var(--halo); } .stat em { text-shadow: 0 0 5px var(--halo), 0 0 2px var(--halo); }
 .top .chip.icon { min-width: 44px; width: 44px; min-height: 40px; margin-left: -12px; margin-right: -4px; }
 /* two faces and how many more, always on one line; a long name gives way (the old pill's round corners cut into the first face) */
 .scenebox .scene > .pill.folkline { border-radius: 0; flex-wrap: nowrap; padding: 3px 0 3px 3px; margin-left: -3px; } .scenebox .scene > .pill.folkline[hidden] { display: none; }
-.scenebox .scene > .folkline .tapword:not(.open) { min-width: 0; flex: 0 1 auto; padding: 3px; margin: -3px; line-height: 1.15; overflow-wrap: normal; word-break: normal; }
+.scenebox .scene > .folkline .tapword:not(.open) { min-width: 0; flex: 0 1 auto; padding: 3px; margin: -3px; line-height: 1.15; overflow-wrap: normal; word-break: keep-all; }
 html[lang="en"] .scenebox .scene > .folkline { gap: 4px 10px; } html[lang="en"] .scenebox .scene > .folkline .tapword { font-size: 15px; gap: 6px; }
 .scenebox .scene > .exits .tapword.bare { min-width: 34px; margin-right: -9px; }
 
@@ -231,7 +229,6 @@ input, textarea { background-color: var(--wash); }
 .scenebox .scene, .top, .status, .tabs, .wiz { text-shadow: 0 0 5px var(--paper), 0 0 5px var(--paper), 0 0 10px var(--paper), 0 0 2px var(--paper); }
 .scenebox .scene > p, .scenebox .scene .tapword, .tab, .stat em, .stat i::after, .who, .who small, .clock, .worldtag { text-shadow: inherit; }
 .scenebox .chip, .scenebox .wizbtn { text-shadow: none; }
-html:not([lang="en"]) .scenehead .coord { white-space: nowrap; overflow: hidden; }
 body.mapon .scenehead .coord { display: none; } /* the map shows where one is */
 .deck .chips.row.play .chip.foot, .dock button { text-shadow: 0 0 5px var(--paper), 0 0 8px var(--paper), 0 0 2px var(--paper); }
 body:is([data-sky="dusk"], [data-sky="night"]) { --foe-on-ink: #a5301c; }

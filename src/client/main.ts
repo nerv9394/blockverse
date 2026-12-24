@@ -1,7 +1,7 @@
 // Browser client: a MUD-style text screen. Typed or tapped commands become Actions;
 // everything shown is read from the shared game state.
 import { readyMoves, showMove } from "./flash.js";
-import { mark, repaint, setOpening, setPerson, setScene } from "./scene.js";
+import { headWords, mark, repaint, setOpening, setPerson, setScene } from "./scene.js";
 import { boxName, boxNote } from "../shared/rules/society.js";
 import { FEEDBACK_REPLIES } from "../shared/data/feedback.js";
 import { ATTRS, TRAIT_MAX, traitNames, checkDesc, checkName, describeCharacter, rollAttributes, type GenderId } from "../shared/character.js";
@@ -584,7 +584,7 @@ function showRoom(quiet = false): void {
   // the card fades in only on reaching a room of another name, not at every step along the same street or field
   if (!sameRoom && !quiet) { sceneEl.classList.remove("fresh"); void sceneEl.offsetWidth; sceneEl.classList.add("fresh"); }
   else sceneEl.classList.remove("fresh"); // left on, every redrawing of the same room would fade in again
-  sceneMore();
+  sceneMore(); wholeLive();
   if (quiet) { drawMap(); return; }
   if (!past) return;
   past.classList.add("past");
@@ -647,8 +647,8 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
     row.append(more);
     const all = tapRow("", folk.map((n) => ({ text: npcLabel(n.def), pic: mark(n.def), foe: !!n.def.beast, onTap: () => npcChips(n.def) })), "npc pill folk all");
     all.hidden = true;
-    more.onclick = (e) => { e.stopPropagation(); all.hidden = !all.hidden; row.hidden = !all.hidden; sceneMore(); };
-    all.onclick = () => { all.hidden = true; row.hidden = false; sceneMore(); };
+    more.onclick = (e) => { e.stopPropagation(); all.hidden = !all.hidden; row.hidden = !all.hidden; sceneMore(); wholeLive(); repaint(); };
+    all.onclick = () => { all.hidden = true; row.hidden = false; sceneMore(); wholeLive(); repaint(); };
   }
   // other players: a pill each, like the rest (two players tried it, 2026-12-22: they were a line of text, and teaming up had to be typed)
   const mates = [...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y && o.character && !o.gone);
@@ -2157,17 +2157,24 @@ function liftLive(): void {
   const over = pop.hidden ? 0 : Math.max(0, views.bottom - pop.getBoundingClientRect().top);
   liveEl.style.bottom = over ? `${Math.round(over + 8)}px` : "";
   const tabs = document.querySelector<HTMLElement>(".tabs")!.getBoundingClientRect(); // the tabs stay clear
-  liveEl.style.maxHeight = over ? `${Math.max(80, Math.round(views.bottom - tabs.bottom - over - 10))}px` : "";
+  if (over) liveEl.style.maxHeight = `${Math.max(80, Math.round(views.bottom - tabs.bottom - over - 10))}px`;
   wholeLive();
 }
 /** Only notices that fit whole are shown, the newest first; an older one would be a cut strip at the top (owner 2026-12-23: improve the screen). */
 function wholeLive(): void {
   const all = [...liveEl.children] as HTMLElement[];
-  for (const p of all) { p.classList.remove("cut"); p.style.maxHeight = ""; }
-  if (document.body.classList.contains("fighting") || !all.length) return;
+  for (const p of all) { p.classList.remove("cut"); p.style.maxHeight = p.style.overflowY = ""; }
+  if (document.body.classList.contains("fighting")) { liveEl.style.maxHeight = ""; return; }
+  // never over the people and the ways out (owner 2026-12-24: 「人物在下方，一入去就被對白擋晒」)
+  if ($("popup").hidden) liveEl.style.maxHeight = sceneEl.hidden || sceneEl.querySelector(".scene.wiz") ? "" : `${Math.max(84, Math.round(document.querySelector(".views")!.getBoundingClientRect().bottom - headWords()))}px`;
+  if (!all.length) return;
   const style = getComputedStyle(liveEl), max = parseFloat(style.maxHeight), limit = (style.maxHeight.endsWith("%") ? (liveEl.parentElement!.clientHeight * max) / 100 : max) - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-  // one too long by itself is read by scrolling, from its first line
-  if (all[all.length - 1].classList.contains("stay")) all[all.length - 1].style.maxHeight = `${Math.max(60, Math.floor(limit - 6))}px`;
+  const newest = all[all.length - 1];
+  if (newest.offsetHeight + 6 > limit && $("popup").hidden) { // the list of everyone here folds up again before a long word loses a line
+    const list = sceneEl.querySelector<HTMLElement>(".folk.all"), row = sceneEl.querySelector<HTMLElement>(".folkline"); if (list && row && !list.hidden) { list.hidden = true; row.hidden = false; sceneMore(); repaint(); wholeLive(); return; }
+  }
+  // one still too long is read by scrolling, from its first line
+  if (newest.classList.contains("stay") || newest.offsetHeight > limit) { newest.style.maxHeight = `${Math.max(60, Math.floor(limit))}px`; newest.style.overflowY = "auto"; }
   let used = 0;
   for (const p of all.reverse()) { used += p.offsetHeight + 6; if (used > limit && p !== all[0]) p.classList.add("cut"); }
 }
@@ -4321,7 +4328,7 @@ $("cmdForm").hidden = false;
 document.body.classList.toggle("typing-off", !typingOn);
 translatePage();
 layoutNav();
-{ const replace = () => { placePopup(); for (const id of SHEETS) if (!$(id).hidden) placeSheet($(id)); if (pinned.get(logEl)) toEnd(logEl); };
+{ const replace = () => { placePopup(); wholeLive(); for (const id of SHEETS) if (!$(id).hidden) placeSheet($(id)); if (pinned.get(logEl)) toEnd(logEl); };
   addEventListener("resize", replace); visualViewport?.addEventListener("resize", replace); }
 let last: string | null = null;
 try { last = localStorage.getItem("blockverse.last"); } catch { /* ignore */ }

@@ -238,9 +238,10 @@ Plain pages for searchers and search engines: `public/about.html`, `public/about
 - The one thing to do now is a full-width button, black by day and pale by night; the four doors under it are words between hairlines.
 - Rain and snow are drawn in ink by day. The loading page is the same paper with a red sun that climbs.
 - Checked at 390 × 740, 320 × 568, sideways and wide, Chinese and English, all four parts of the day: no text under 4.5 : 1.
-- **The picture is the ground of the whole page** (owner, with a photo of his phone: 「圖好像太小了其實可以佔全背景」): `repaint` in scene.ts makes it at least as wide as the page and down to the foot; it is at full strength
-  only between the tabs and the first line of words (`--top`, `--clear`), pale under the words (`--under`) and under the upright name (`--edge`). Measure words on it at 4.5 or more. A person's picture goes when his
-  menu is closed, or when one walks away. **Look at 393 × 585**: that is what Safari leaves of his iPhone's screen.
+- **The picture is the ground of the whole page** (owner, with a photo of his phone: 「圖好像太小了其實可以佔全背景」), and **the people come first** (an hour later: 「地方名佔太多位置，而且人物在下方，一入去就被對白擋晒」):
+  under the tabs the name on one line, the people, the ways out, on the quiet sky of the picture (`--over`); at the foot what there is to see (`--under`); between them the picture is clear (`--top` to `--clear`, set by
+  `repaint`; none if there are under 64px for it). What is said (`#live`) may never reach above `headWords()`; the list of everyone folds up before a long word loses a line. A tap on the name shows the picture whole.
+  His name in place of the place's only while his menu is open or in a fight. Words on the picture: 4.5 or more. **Look at 393 × 585**: that is what Safari leaves of his iPhone's screen, often with the map open.
 - **絕招** (`client/flash.ts`, owner 2026-12-24: 「不同的 performance 有不同程度的 popup 動畫」): a stroke of ink for its way (剛 one sweep, 快 a flight of cuts, 巧 a coil) and its name written down the middle of the page in 狂草 (「可能都畫面中間 字可以是草書 or 狂書」; face "Fangcun Grass", Liu Jian Mao Cao, by `tools/font/make.py`: a new move with a character it lacks needs its simplified form in A and B there), stamped
   character by character, in four grades by the 內力 it takes (`gradeOf`): 1 small, 2 larger with a seal, 3 white on a blot with a shake, 4 the whole page for two and a half seconds. The foe's are red.
   The grade is told by size, by how much ink and by the shake; nothing can be tapped by mistake, and 減少動態效果 shows the name alone. Strokes: `tools/ink/moves.py`.

@@ -3327,7 +3327,7 @@ const SMALL = 2, BIG_X = 6, BIG_Y = 4;
 function drawMap(): void {
   if (!game || !me()) return;
   lastMapSig = mapSig(); markWays();
-  if (!mapEl.hidden) fillMap(mapEl, SMALL, SMALL);
+  if (!mapEl.hidden) fillMap(mapEl, SMALL, SMALL + 1);
   if (!bigEl.hidden) fillMap(bigEl, BIG_X, BIG_Y);
 }
 /** A way one cannot take from here is dimmed on the keys. */
@@ -3911,26 +3911,64 @@ function updateLabel(): void {
     : mode === "host" ? tr("開房中 {0}｜{1}", roomCode, game.world.seedText) : tr("房 {0}｜{1}", roomCode, game.world.seedText);
 }
 
-// ---------- walking: pad (hold to keep walking), map taps, arrow keys ----------
+// ---------- walking: the arrow keys on the page, a drag anywhere, map taps, a keyboard's arrows ----------
 
-let walkTimer = 0;
-function stopWalk(): void { clearInterval(walkTimer); document.querySelectorAll(".pad .held").forEach((b) => b.classList.remove("held")); }
+let walkTimer = 0, heading: DirId | null = null;
+/** Walk that way, and keep walking while it is held. */
+function head(dir: DirId | null): void {
+  if (dir === heading) return;
+  heading = dir; clearInterval(walkTimer);
+  for (const b of document.querySelectorAll<HTMLElement>("#pad [data-dir]")) b.classList.toggle("held", b.dataset.dir === dir);
+  if (dir) { step(dir); walkTimer = window.setInterval(() => { if (heading && !document.querySelector(`#pad .shut[data-dir=${heading}]`)) step(heading); }, 300); } // against a wall once is enough
+}
+function stopWalk(): void { heading = null; clearInterval(walkTimer); document.querySelectorAll("#pad .held").forEach((b) => b.classList.remove("held")); }
 function step(dir: DirId): void {
   if (wizard || !game?.players.get(ME)?.character) return;
   run(dir);
 }
-document.querySelectorAll<HTMLButtonElement>("#pad [data-dir]").forEach((b) => {
-  const dir = b.dataset.dir as DirId;
-  b.addEventListener("pointerdown", (e) => {
-    e.preventDefault();
-    stopWalk();
-    b.classList.add("held");
-    step(dir);
-    walkTimer = window.setInterval(() => step(dir), 320);
-  });
-  for (const ev of ["pointerup", "pointerleave", "pointercancel"]) b.addEventListener(ev, stopWalk);
-  b.addEventListener("click", (e) => e.preventDefault());
-});
+{ // the arrows: a finger may slide from one to another without letting go
+  const pad = $("pad");
+  const at = (e: PointerEvent): void => { const b = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>("#pad [data-dir]"); if (b) head(b.dataset.dir as DirId); };
+  pad.addEventListener("pointerdown", (e) => { e.preventDefault(); stopWalk(); try { pad.setPointerCapture(e.pointerId); } catch { /* ignore */ } at(e); });
+  pad.addEventListener("pointermove", (e) => { if (heading) at(e); });
+  for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) pad.addEventListener(ev, stopWalk);
+  pad.addEventListener("pointerup", (e) => { try { if (e.pointerType !== "touch" || localStorage.getItem("blockverse.dragtold")) return; localStorage.setItem("blockverse.dragtold", "1"); } catch { return; } out(tr("（不用按鍵也行：在畫面任何地方按住一拉，就往那邊走。）"), "sys"); });
+  pad.addEventListener("touchend", (e) => e.preventDefault(), { passive: false });
+  pad.addEventListener("contextmenu", (e) => e.preventDefault());
+}
+/** A drag that begins anywhere on the page walks that way, as phone games have it (owner 2026-12-24: 「有無可能好似有 d app，隨意一個地方拉？」): a ring comes up
+ *  under the finger and trails after it. A tap is still a tap. Where the words are longer than their place a plain swipe scrolls them, and a finger held still a moment first walks. */
+{ const ring = $("ring"), knob = ring.firstElementChild as HTMLElement, START = 14, REACH = 46;
+  let from: { id: number; x: number; y: number; on: boolean; scrolls: boolean; still: number } | null = null, justDragged = 0;
+  const drag = (x: number, y: number): boolean => {
+    if (!from) return false;
+    let dx = x - from.x, dy = y - from.y, far = Math.hypot(dx, dy);
+    if (!from.on) {
+      if (far < START) return false;
+      if (from.scrolls) { from = null; return false; }
+      from.on = true; stopWalk(); document.body.classList.add("dragging"); ring.hidden = false;
+    }
+    if (far > REACH) { const k = 1 - REACH / far; from.x += dx * k; from.y += dy * k; dx = x - from.x; dy = y - from.y; far = REACH; }
+    ring.style.transform = `translate(${from.x}px, ${from.y}px)`; knob.style.transform = `translate(${dx}px, ${dy}px)`;
+    if (far >= START) head(Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? "e" : "w") : dy > 0 ? "s" : "n");
+    return true;
+  };
+  const end = (): void => { if (!from) return; clearTimeout(from.still); if (from.on) { justDragged = Date.now(); stopWalk(); } from = null; ring.hidden = true; document.body.classList.remove("dragging"); };
+  const held = (e: TouchEvent): void => { const t = e.touches[0]; if (from && t && drag(t.clientX, t.clientY) && e.cancelable) e.preventDefault(); };
+  document.addEventListener("pointerdown", (e) => {
+    end(); const t = e.target as HTMLElement;
+    if (e.pointerType === "mouse" || !e.isPrimary || !walking() || view !== "here" || !$("popup").hidden || !t.closest("#app") || t.closest("input, textarea, #pad, .minimap, .popup, #log, #chat, [class*=sheet]")) return;
+    const box = t.closest<HTMLElement>("#scene, #live"), scrolls = !!box && box.scrollHeight > box.clientHeight + 6;
+    const f = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false, scrolls, still: 0 }; from = f;
+    if (scrolls) f.still = window.setTimeout(() => { f.scrolls = false; }, 170);
+    t.addEventListener("touchmove", held, { passive: false }); // the word under the finger may be gone after the first step, and its touches with it
+    t.addEventListener("touchend", end); t.addEventListener("touchcancel", end);
+  }, true);
+  document.addEventListener("pointermove", (e) => { if (from?.id === e.pointerId) drag(e.clientX, e.clientY); }, true);
+  document.addEventListener("pointerup", (e) => { if (from?.id === e.pointerId) end(); }, true);
+  document.addEventListener("pointercancel", (e) => { if (from?.id === e.pointerId) end(); }, true);
+  document.addEventListener("click", (e) => { if (Date.now() - justDragged < 350) { e.preventDefault(); e.stopPropagation(); } }, true);
+}
 
 // the map: tap a square and you walk there by yourself (a path round walls and water, one step at a time, each
 // step a normal move); tap yourself to look. A finger that slides off does nothing. Any other command stops the walk.

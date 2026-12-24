@@ -166,7 +166,7 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
   Told once (`remindBackup`), at 40 經驗. A browser that will not store says so (`saveFailed`). Whoever has the code is that player: the page says to give it to no one.
 
 - Inside itch.io's page Safari (and any browser on an iPhone) keeps what is stored only until it is closed (WebKit: third-party storage is partitioned and ephemeral); it is not the update that
-  clears it. There (`forgets`) the first step of making a character offers the same page in a new tab (still on itch.io's server: its guidelines are against leading players off to another site), and the reminder to back up says so plainly.
+  clears it. There (`forgets`) the first page (`#gate`) is one tap anywhere that opens the same page in a new tab, since a browser opens none without a tap inside the frame (still on itch.io's server: its guidelines are against leading players off to another site), and the reminder to back up says so plainly.
 
 - No cloud saves: a store of players' progress on the server, even locked with a code of their own, was built and not taken (owner 2026-12-25: 「我唔太想 save 咁多 private」). A backup goes only where the
   player puts it; the first step of making a character has 讀回備份 for it. itch.io's fullscreen and its SharedArrayBuffer option do not help: the game stays inside a frame.

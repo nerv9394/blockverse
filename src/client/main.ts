@@ -1987,6 +1987,7 @@ let stayChips = false;
 
 type Chip = { label: string; cls?: string; onTap: () => void };
 
+let staying = false; // plays on inside another site's page (ownPage)
 let onMain = false;
 let mainKey = "";
 /** Key of what the main chips depend on, to redraw them when it changes on a heartbeat. */
@@ -1999,6 +2000,7 @@ for (const b of document.querySelectorAll<HTMLButtonElement>("#dock button")) b.
 
 function showMain(): void {
   updateStatus();
+  if (forgets && game?.players.get(ME)?.character) staying = true; // one who plays here already is not asked again
   layoutNav();
   dockTab = "here";
   menuTitle = "";
@@ -3109,18 +3111,22 @@ function wizField(placeholder: string, max: number, multi: boolean, onDone: (v: 
  *  There a new player is offered this very page in a tab of its own, where it is remembered. It stays the copy on itch.io's own server: itch.io does not want its players
  *  led off to another site (its quality guidelines; owner 2026-12-25: 「itch 可以咁 redirect 走？」). */
 const forgets = ((): boolean => { try { if (window.self === window.top) return false; } catch { /* another site's page */ } const a = navigator.userAgent; return /iP(?:hone|ad|od)/.test(a) || (/Safari\//.test(a) && !/Chrom|Android|Edg/.test(a)); })();
-function ownPage(): HTMLElement {
-  const box = document.createElement("div"), p = document.createElement("p"), a = document.createElement("a"); box.className = "ownpage";
-  p.textContent = tr("嵌在網頁裡玩，這個瀏覽器一關掉就會忘了進度。想慢慢玩，請先在新分頁打開。");
-  a.className = "chip primary"; a.href = location.href.split("#")[0]!; a.target = "_blank"; a.rel = "noopener"; a.textContent = tr("在新分頁打開"); box.append(p, a); return box;
+/** The whole page is the one tap a browser asks for before a page may open another (owner 2026-12-25: 「無得一接 start run 就行新？」); whoever wants to stay may. */
+function ownPage(): void {
+  const gate = document.createElement("div"), a = document.createElement("a"), h = document.createElement("b"), go = document.createElement("span"), p = document.createElement("small"), stay = document.createElement("button"), shut = (): void => { gate.remove(); document.body.classList.remove("gated"); };
+  document.getElementById("gate")?.remove(); gate.id = "gate"; document.body.classList.add("gated");
+  a.href = location.href.split("#")[0]!; a.target = "_blank"; a.rel = "noopener"; h.textContent = tr("方寸江湖"); go.className = "chip primary"; go.textContent = tr("開始遊戲"); p.textContent = tr("會在新分頁打開，那裡才記得住你的進度。玩過的人，也從這裡回去。"); a.append(h, go, p);
+  stay.type = "button"; stay.className = "chip"; stay.textContent = tr("就在這裡玩（關掉就不見）"); stay.onclick = () => { staying = true; shut(); };
+  gate.append(a, stay); document.body.append(gate);
 }
 /** For one who has played before and kept a copy (client/backup.ts). Nothing of a player's own world is kept on a server (owner 2026-12-25: 「我唔太想 save 咁多 private」). */
 function haveBackup(): HTMLElement { const b = document.createElement("button"); b.type = "button"; b.className = "chip havebackup"; b.textContent = tr("讀回備份"); b.onclick = () => { openBackup(); $("saveText").scrollIntoView({ block: "center" }); }; return b; }
 function startWizard(): void {
+  if (forgets && !staying) ownPage();
   wizard = { step: "name" };
   cmdEl.placeholder = tr("輸入名稱");
   wizCard(0, tr("你叫什麼名字？"), tr("你的意識慢慢清醒過來……在踏入這個世界之前，先說說你是誰。最多 8 個字（英文字母 16 個），不能有空格或符號。"),
-    [...(forgets ? [ownPage()] : []), wizField(tr("名字"), 16, false, (v) => wizardInput(v)), ...(mode === "local" ? [haveBackup()] : [])]);
+    [wizField(tr("名字"), 16, false, (v) => wizardInput(v)), ...(mode === "local" ? [haveBackup()] : [])]);
 }
 
 /** The same step again in the language just chosen, with what was typed or rolled so far. */

@@ -296,7 +296,9 @@ html[lang="en"] .deck.walk .chips.row.play .chip.foot { font-size: 11.5px; hyphe
 /* while somebody's menu is open, what bystanders say idly does not cover him (it is in 記錄); answers come when the menu has gone */
 body.withhim:not(.fighting) .live > p.say, body.withhim:not(.fighting) .views > .live:not(:has(> p:not(.say))) { display: none; }
 body.withhim .tabs .tab { background: var(--halo); box-shadow: 0 0 8px 5px var(--halo); border-radius: 6px; }
-/* the way to a page of its own, where a browser would forget the game */
-.ownpage { margin: 0 0 8px; padding: 0 0 10px; border-bottom: 1px solid var(--rule); } .ownpage p { margin: 0 0 8px; color: var(--ink); font-size: 14.5px; line-height: 1.5; } .ownpage a { display: flex; align-items: center; justify-content: center; min-height: 44px; text-decoration: none; }
-body:has(.scene.wiz .ownpage) .scenehead { flex: 0 0 0; min-height: 0; } .scenebox .scene.wiz:has(.ownpage) { padding: 6px 0 8px; }
 .wiz .havebackup { display: block; width: fit-content; min-height: 44px; margin-top: -44px; background: transparent; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; padding: 0 4px; border: 0; box-shadow: none; }
+/* the first page inside another site's page, where a browser would forget the game */
+#gate { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; } body.gated > :is(#app, .controls) { visibility: hidden; } body.gated #app .paint { visibility: visible; }
+#gate a { flex: 1; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 12px 28px; text-decoration: none; color: var(--ink); text-align: center; }
+#gate b { font: 400 44px/1.2 var(--brush); letter-spacing: .08em; } html[lang="en"] #gate b { font-size: 34px; letter-spacing: 0; } #gate .chip.primary { min-width: 210px; min-height: 54px; display: flex; align-items: center; justify-content: center; font-size: 19px; }
+#gate small { max-width: 20em; font-size: 15px; line-height: 1.6; } #gate > .chip { min-height: 44px; margin: 0 0 max(18px, env(safe-area-inset-bottom)); background: transparent; border: 0; box-shadow: none; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; font-size: 14.5px; }

@@ -1412,6 +1412,7 @@ function onEventIn(e: SessionEvent): void {
         const hit = fighting(), spot = `${me().x},${me().y}`;
         if (!onMain && !wizard && ((hit && !hitBefore) || (hitBefore && !hit && spot !== spotBefore))) showMain();
         else if (onMain && stateKey() !== mainKey) showMain();
+        else underMap();
         hitBefore = hit; spotBefore = spot;
         if (game.time % 15 === 0) scheduleSave();
         return;
@@ -1435,7 +1436,7 @@ function onEventIn(e: SessionEvent): void {
         refreshHere();
       }
       // in a room the answer comes a moment after the tap: the buttons follow it (two players tried it, 2026-12-22)
-      if (onMain && !wizard && stateKey() !== mainKey) showMain();
+      if (onMain && !wizard && stateKey() !== mainKey) showMain(); else underMap();
       break;
     }
     case "fail":
@@ -1975,7 +1976,9 @@ function runLine(input: string, fromAi: boolean, again: boolean): void {
       if (!fromAi && !leadVerb(input) && offerSayDo(input)) stayChips = true;
       break;
   }
-  if (stayChips) stayChips = false; else showMain();
+  // a step with the large map open leaves it open
+  const map = !$("popup").hidden && !bigEl.hidden && /^\s*(?:[nsew]|北|南|東|西)\s*$/i.test(input);
+  if (stayChips) stayChips = false; else { showMain(); if (map && walking()) bigMap(); }
 }
 /** Set by a view that put up its own chips (說明's pages), so run() does not put the main chips back. */
 let stayChips = false;
@@ -2035,6 +2038,8 @@ function fillRows(list: Chip[]): number[] {
   lay();
   return out;
 }
+/** The buttons under the open map follow what is here, as they do without it; set upon, the map goes. */
+function underMap(): void { if (bigEl.hidden || $("popup").hidden || wizard || stateKey() === mainKey) return; showMain(); if (walking()) bigMap(); }
 /** The next menu is the large map. */
 let wantBig = false;
 /** 地圖: the land round about, large, above the dock. Tapping a square walks there and puts the map away. */
@@ -2144,11 +2149,13 @@ function placePopup(): void {
   const ctl = document.querySelector<HTMLElement>(".controls")!.getBoundingClientRect();
   const floor = !dock.hidden && dock.getBoundingClientRect().height > 0 ? dock.getBoundingClientRect().top : ctl.bottom;
   const area = deck.getBoundingClientRect();
+  // the large map stands above the buttons, so the arrows go on working while it is open (owner 2026-12-24: 「地圖跳左出黎，都要可以繼續控制方向」)
+  const over = !bigEl.hidden && walking() && area.top > 330, foot = over ? area.top - 6 : floor;
   pop.style.top = "auto";
   pop.style.height = "auto";
-  pop.style.bottom = `${Math.round(innerHeight - floor)}px`;
-  pop.style.minHeight = `${Math.max(0, Math.round(floor - area.top))}px`;
-  pop.style.maxHeight = `${Math.round(Math.min(innerHeight * ($("headFace").hidden ? 0.65 : 0.52), floor - 8))}px`; // one spoken with is to be seen above his menu
+  pop.style.bottom = `${Math.round(innerHeight - foot)}px`;
+  pop.style.minHeight = over ? "0" : `${Math.max(0, Math.round(floor - area.top))}px`;
+  pop.style.maxHeight = `${Math.round(Math.min(innerHeight * (!bigEl.hidden ? 1 : $("headFace").hidden ? 0.65 : 0.52), foot - 8))}px`; // one spoken with is to be seen above his menu
   pop.style.left = `${Math.round(ctl.left)}px`;
   pop.style.width = `${Math.round(ctl.width)}px`;
   liftLive();
@@ -2160,6 +2167,8 @@ function liftLive(): void {
   const pop = $("popup");
   const views = document.querySelector<HTMLElement>(".views")!.getBoundingClientRect();
   const over = pop.hidden ? 0 : Math.max(0, views.bottom - pop.getBoundingClientRect().top);
+  // under the open map there is no room for them: they wait in 記錄, and what a tap did is told in the map's own first line
+  liveEl.classList.toggle("wait", over > 0 && !bigEl.hidden && views.bottom - over - document.querySelector<HTMLElement>(".tabs")!.getBoundingClientRect().bottom < 80);
   liveEl.style.bottom = over ? `${Math.round(over + 8)}px` : "";
   const tabs = document.querySelector<HTMLElement>(".tabs")!.getBoundingClientRect(); // the tabs stay clear
   if (over) liveEl.style.maxHeight = `${Math.max(80, Math.round(views.bottom - tabs.bottom - over - 10))}px`;
@@ -3954,7 +3963,7 @@ function step(dir: DirId): void {
   const held = (e: TouchEvent): void => { const t = e.touches[0]; if (from && t && drag(t.clientX, t.clientY) && e.cancelable) e.preventDefault(); };
   document.addEventListener("pointerdown", (e) => {
     end(); const t = e.target as HTMLElement;
-    if (e.pointerType === "mouse" || !e.isPrimary || !walking() || view !== "here" || !$("popup").hidden || !t.closest("#app") || t.closest("input, textarea, #pad, .popup, #log, #chat, [class*=sheet]")) return;
+    if (e.pointerType === "mouse" || !e.isPrimary || !walking() || view !== "here" || (!$("popup").hidden && bigEl.hidden) || !(t.closest("#bigmap") || (t.closest("#app") && !t.closest(".popup"))) || t.closest("input, textarea, #pad, #log, #chat, [class*=sheet]")) return;
     const box = t.closest<HTMLElement>("#scene, #live"), scrolls = !!box && box.scrollHeight > box.clientHeight + 6;
     const f = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false, scrolls, still: 0 }; from = f;
     if (scrolls) f.still = window.setTimeout(() => { f.scrolls = false; }, 170);

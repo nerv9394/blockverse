@@ -250,3 +250,6 @@ Plain pages for searchers and search engines: `public/about.html`, `public/about
 (public/ink/veil.webp, scripts/splash/name.webp). On the loading page the sun comes up from behind the hills with `--p`; the hills carry the page's paper under them so that it is really hidden.
 
 While somebody's menu is open his picture stands above it (`near`, `spanOf`), and the idle talk of bystanders (`p.say`) is kept off the page: it is in 記錄.
+- The large map and the arrows (owner 2026-12-24: 「地圖跳左出黎，都要可以繼續控制方向」): the map opens above the buttons, not over them. The arrows, and a drag on the map
+  or beside it, walk with the map open and it follows; a tap on a square still walks there and puts it away. Where there is no height for both (a phone on its side) it covers the
+  buttons as before, and the drag still walks. The buttons under it follow what is here (`underMap`); set upon, the map goes.

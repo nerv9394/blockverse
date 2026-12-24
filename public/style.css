@@ -898,3 +898,5 @@ html[lang="en"] { --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Bo
 .deck button.stance.on, #deck button.stance.on { border-color: var(--rule); color: #0f1a15; background: var(--wash); font-weight: 700; }
 p.blow.cue { background: var(--wash); border-right-color: var(--rule); color: var(--jade); font-weight: 700; }
 .deck button.long { font-size: 11px; line-height: 1.15; }
+.live.wait { visibility: hidden; }
+@media (max-height: 430px) { .popup:has(#bigmap:not([hidden])) .popnote { display: none; } }

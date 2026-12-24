@@ -10,7 +10,7 @@ def crags(s,x,y,h,w,tone,deep,n=5,cut=.8):
     for j,(k,tn) in enumerate(((1,tone*.62),(.8,tone),(.52,tone*.85))):
         P=[(x+(j-1)*w*.3*(j>0)*r.choice([-1,1]),h*k,w*(.36+.08*j)),(x+w*.2,h*k*.93,w*.2)]+[(x+q_*w*(.42+.2*j)*r.uniform(.85,1.2),h*k*r.uniform(.42,.8),w*r.uniform(.17,.32)) for q_ in np.linspace(-1,1,n)]
         yy=ridge(s,y+j*16,h*.05,120,1,P);env=np.exp(-np.abs((np.arange(W)-x)/(w*1.05))**5);yy=yy+(1-env)*500;yy=yy+np.interp(np.arange(W),np.arange(0,W,7),r.normal(0,3.2,len(range(0,W,7))));s.D*=1-step(-2,3,s.Y-yy[None,:])*np.exp(-np.clip(s.Y-yy[None,:],0,None)/(deep*1.5))*(.75 if j else 0);s.lay(hill(s,yy.astype(F),tn,deep,1.6,.5,0,cut)*(1-step(y-150,y-10,s.Y+(s.tex(90,4)-.5)*130)))
-def sun(s,x,y,r): m=disc(s,x,y,r);c=s.fbm(70,5);s.D*=1-m*.9;s.lay(m*(.62+.42*c)*(.86+.14*step(0,.5,blur(1-m,6)*2)),'R')
+def sun(s,x,y,r): x,y,seen=behind(s,x,y,r);m=disc(s,x,y,r)*seen;c=s.fbm(70,5);s.D*=1-m*.9;s.lay(m*(.62+.42*c)*(.86+.14*step(0,.5,blur(1-m,6)*2)),'R')
 def cloud(s,x0,x1,y,h,a=.9):
     m=np.exp(-((s.Y-y-(s.fbm(260,4)-.5)*h*1.6)/h)**2)*step(x0,x0+160,s.X)*(1-step(x1-160,x1,s.X));s.D*=1-np.clip(m*a*(.55+.8*s.fbm(130,4)),0,1)
 def shan():
@@ -30,7 +30,7 @@ def jiang():
     for i in range(34):
         X,Y=s.r.uniform(200,1000),s.r.uniform(600,1160);l=(Y-450)*s.r.uniform(.06,.22)
         if all(m[min(H-1,int(Y)),int(np.clip(X+q,0,W-1))]>.9 for q in (0,l/2,l)): s.lay(pull(s,[[X,Y,.2],[X+l*.5,Y+3,1],[X+l,Y,.1]],2.6,lambda t:.35,.4))
-    boat(s,560,905,74);y=(ridge(s,600,46,120)+160*(1-step(780,960,np.arange(W)))).astype(F);s.lay(hill(s,y,.8,34,2)*step(800,900,s.X));pines(s,y,900,1070,9,78,.95);tint(s,m*np.exp(-cv2.distanceTransform((m>.5).astype(np.uint8),cv2.DIST_L2,5)/46)*step(450,700,s.Y),BLUE,.46);birds(s,220,200,7,10);tint(s,ribbon(s,[[525,880,.6],[545,866,1],[570,880,.6]],34),GAMBOGE,.8);return s
+    boat(s,560,905,74);y=(ridge(s,600,46,120)+160*(1-step(780,960,np.arange(W)))).astype(F);s.lay(hill(s,y,.8,34,2)*step(800,900,s.X));pines(s,y,900,1070,9,78,.95);tint(s,m*np.exp(-cv2.distanceTransform((m>.5).astype(np.uint8),cv2.DIST_L2,5)/46)*step(450,700,s.Y),BLUE,.46);birds(s,220,200,7,10);return s
 def mei():
     s=Sheet(W,H,5);r=s.r;tips=[];s.lay(wash(s,poly(s,[[40,260],[420,90],[620,620],[380,1100],[20,1000]]),.15,80,1.,.12))
     def limb(p,wd,d,n,**k):

@@ -22,7 +22,7 @@ for fn,mod,name in SET:
 cols=6;rows=math.ceil(len(small)/cols);S=np.zeros((rows*128,cols*128,4),np.uint8)
 for i,(n,q) in enumerate(small): S[i//cols*128:i//cols*128+128,i%cols*128:i%cols*128+128]=q
 v=S.astype(F);A=v[...,3:]/255;cv2.imwrite(f'{OUT}/people.webp',np.clip(np.hstack([np.where(A>.02,v[...,:3],25),np.repeat(v[...,3:],3,2)]),0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,72])
-h=hashlib.sha256();[h.update(open(f,'rb').read()) for f in sorted(glob.glob(OUT+'/*.webp'))]
+h=hashlib.sha256();[h.update(open(f,'rb').read()) for f in sorted(glob.glob(OUT+'/*.webp')) if 'veil' not in f]
 open(os.path.join(ROOT,'src/client/ink.ts'),'w').write(f'''// Written by tools/ink/export.py: the pictures in public/ink. Do not edit by hand.
 export const INK = "{h.hexdigest()[:8]}";
 export const PLACES = {str([n for _,_,n in SET if not n.startswith(("p-","fx-"))]).replace("'",'"')} as const;

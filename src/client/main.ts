@@ -2572,7 +2572,7 @@ let foughtOnce = false;
 /** Buttons in one row of the deck. */
 const DECK_COLS = 4;
 /** A red one takes two places, so its words are never cut (帶路→店小二). */
-const deckSpan = (c: Chip): number => (c.cls?.includes("primary") || walking() ? 2 : 1); // beside the arrows there is room for two
+const deckSpan = (c: Chip): number => (c.cls?.includes("primary") || (walking() && padOn) ? 2 : 1); // beside the arrows there is room for two
 /** The deck (owner 2026-12-22: 「button 還是沒有條理，不好用」): two rows, each with one job. Above, 此刻: only what this moment
  *  calls for, then what you just did (↻) to do again. Below, four buttons that never change place: 去 動手 休養 練功, or in a
  *  fight 運氣 療傷 加力 逃走. Nothing here is also in the dock's menus. */
@@ -3290,17 +3290,22 @@ function browserLang(): string {
 /** The small map stands in the upper right corner, as phone games have it, and a tap on it opens the large one (owner 2026-12-24: 「地圖同按鍵切換還是很煩，可以同時顯示嗎？」, then 「地圖放右上角可行？」). ☰ puts it away. */
 let mapOn = true;
 try { mapOn = localStorage.getItem("blockverse.mapside") !== "off"; } catch { /* ignore */ }
+/** The arrow keys can be put away, since a drag on the page walks too (owner 2026-12-24: 「圖面可拉方向，下面就可選不用上下左」). */
+let padOn = true;
+try { padOn = localStorage.getItem("blockverse.pad") !== "off"; } catch { /* ignore */ }
 /** The deck while one walks about: what to do now, the four doors under it, and the arrow keys on the right. A fight and the chat need no ways and take the whole width. */
 const walking = (): boolean => { const p = game?.players.get(ME); return !wizard && !!p?.character && !p.martial?.fight && view !== "chat"; };
 function layoutNav(): void {
   const deck = document.querySelector<HTMLElement>(".deck")!, on = walking();
   deck.classList.toggle("walk", on); deck.classList.toggle("fight", !on && !!game?.players.get(ME)?.martial?.fight && view !== "chat");
-  mapEl.hidden = !on || !mapOn || view !== "here"; document.body.classList.toggle("mapon", !mapEl.hidden); $("pad").hidden = !on;
+  mapEl.hidden = !on || !mapOn || view !== "here"; document.body.classList.toggle("mapon", !mapEl.hidden); $("pad").hidden = !on || !padOn; deck.classList.toggle("nopad", !padOn);
+  $("padBtn").textContent = padOn ? tr("開") : tr("關");
   $("sideBtn").textContent = mapOn ? tr("開") : tr("關");
   drawMap();
   placePopup();
 }
 $("sideBtn").onclick = () => { mapOn = !mapOn; try { localStorage.setItem("blockverse.mapside", mapOn ? "on" : "off"); } catch { /* ignore */ } showMain(); };
+$("padBtn").onclick = () => { padOn = !padOn; try { localStorage.setItem("blockverse.pad", padOn ? "on" : "off"); } catch { /* ignore */ } showMain(); };
 mapEl.onclick = () => bigMap();
 
 /** Who stands where around you (and how the tiles are), so the map is redrawn only when that changes. */
@@ -3923,7 +3928,7 @@ function step(dir: DirId): void {
   pad.addEventListener("pointerdown", (e) => { e.preventDefault(); stopWalk(); try { pad.setPointerCapture(e.pointerId); } catch { /* ignore */ } at(e); });
   pad.addEventListener("pointermove", (e) => { if (heading) at(e); });
   for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) pad.addEventListener(ev, stopWalk);
-  pad.addEventListener("pointerup", (e) => { try { if (e.pointerType !== "touch" || localStorage.getItem("blockverse.dragtold")) return; localStorage.setItem("blockverse.dragtold", "1"); } catch { return; } out(tr("（不用按鍵也行：在畫面任何地方按住一拉，就往那邊走。）"), "sys"); });
+  pad.addEventListener("pointerup", (e) => { try { if (e.pointerType !== "touch" || localStorage.getItem("blockverse.dragtold")) return; localStorage.setItem("blockverse.dragtold", "1"); } catch { return; } out(tr("（不用按鍵也行：在畫面任何地方按住一拉，就往那邊走。方向鍵可以在 ☰ 關掉。）"), "sys"); });
   pad.addEventListener("touchend", (e) => e.preventDefault(), { passive: false });
   pad.addEventListener("contextmenu", (e) => e.preventDefault());
 }

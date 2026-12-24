@@ -46,3 +46,7 @@ Writing in a picture uses Yuji Boku (SIL OFL) from a clone of google/fonts; need
 Ink is dark at any hour. By night (`mount(…, "night")` in scene.ts) the ground turns blue, the ink stays a dark silhouette on it, and whatever is amber in the picture
 throws a soft light round itself, so paint lamps, windows and fires amber, not red. People stand on a round of pale paper. It used to turn the ink white, like a photograph's negative
 (owner 2026-12-24: 「晚上黑白太鬼異」). The strokes of a 絕招 are black at night too; only its name is light. In ordinary places the red is hushed (`HUSH` in export.py: 「一般景用紅色好似太搶」).
+
+## Two rules for every picture (owner 2026-12-24)
+- 「太陽一定是山後」: `sun` and `moon` stand behind the hills painted before them (`behind` in ink.py finds the place and hides the rest), so call them after the hills.
+- 「船改純黑白」: boats are ink alone (`boat_m`), no colour on the mat roof.

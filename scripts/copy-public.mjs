@@ -32,12 +32,13 @@ if (mods.size < 40 || mods.has(LOCALE)) throw new Error(`copy-public: ${mods.siz
 const kb = (f) => Math.max(1, Math.round(gzipSync(readFileSync(`dist/${f}`)).length / 1024));
 const sizes = Object.fromEntries([...mods, "style.css", "art.css", "fonts.css", "theme.css"].map((f) => [f, kb(f)]));
 const boot = part("boot.js").replace(/^\s*\/\/.*\n/gm, "").replace("__BUILD__", id).replace("__SIZES__", JSON.stringify(sizes)).replace("__LOCALE__", LOCALE).replace("__LOCALE_SIZE__", String(kb(LOCALE)));
-const veil = part("veil.css").replace("__HILLS__", `data:image/svg+xml,${encodeURIComponent(part("hills.svg").trim())}`);
-const recover = `<style>${veil}</style>\n<script>${boot}</script>`;
+const veilV = String(readFileSync("public/ink/veil.webp").length);
+const veil = part("veil.css").replace("__NAME__", `data:image/webp;base64,${readFileSync("scripts/splash/name.webp").toString("base64")}`).replace("__VEIL__", veilV);
+const recover = `<link rel="preload" as="image" href="ink/veil.webp?v=${veilV}" fetchpriority="high">\n<style>${veil}</style>\n<script>${boot}</script>`;
 // asked for only after the loading page itself is there: in the head the stylesheets held back its first picture for seconds on a slow line
 const rest = `<link rel="stylesheet" href="${id}/style.css">\n<link rel="stylesheet" href="${id}/art.css">\n<link rel="stylesheet" href="${id}/fonts.css">\n<link rel="stylesheet" href="${id}/theme.css">\n${[...mods].map((f) => `<link rel="modulepreload" href="${id}/${f}">`).join("\n")}`;
 const splash = `<div id="splash" class="veil" role="status"><div class="veil-moon"></div><div class="veil-hills"></div><div class="veil-in">` +
-  `<div class="veil-name">方寸江湖<span class="veil-seal">方寸</span></div><p class="veil-sub"></p><div class="veil-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div>` +
+  `<div class="veil-name">方寸江湖</div><span class="veil-seal">武</span><p class="veil-sub"></p><div class="veil-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div>` +
   `<p class="msg"></p><p class="tip" aria-hidden="true"></p><p class="why"></p><button hidden onclick="location.replace(location.pathname+'?r='+Date.now())"></button></div></div><script>__splash()</script>`;
 const html = readFileSync("dist/index.html", "utf8")
   .replace('<link rel="stylesheet" href="style.css">\n<link rel="stylesheet" href="art.css">\n<link rel="stylesheet" href="fonts.css">\n<link rel="stylesheet" href="theme.css">\n', "")

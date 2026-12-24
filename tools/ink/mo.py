@@ -127,7 +127,7 @@ def crown(s,tips,n,z,into,tone,ragged=.5):
 def air(s,a=.5,cell=230): s.D*=1-a*step(.55,.85,s.fbm(cell,4))
 def r_(s,a,b): return s.r.uniform(a,b)
 def boat_m(s,x,y,z,t=.98):
-    ln(s,[(x-z*1.65,y-z*.24,.15),(x-z*.8,y+z*.1,.9),(x+z*.4,y+z*.14,1),(x+z*1.7,y-z*.28,.1)],z*.3,(.0,.4),t);arc=[(x-z*.6+z*1.2*(1-np.cos(a))/2,y-np.sin(a)*z*.5) for a in np.linspace(0,np.pi,16)];m=blur(poly(s,arc),1);s.lift(m);tint(s,m,GAMBOGE,.62);s.lay(m*.5*step(.1,1,(s.X-x)/z+.3)*s.tex(30,3));ln(s,[(*p,.5+.6*np.sin(i/15*3.1)) for i,p in enumerate(arc)],z*.075,(.0,.5),t);walker(s,x+z*1.12,y,z*.72);st(s,(x+z*1.5,y-z*1.45),(x+z*1.02,y+z*.5),z*.045,(.0,.4),t*.9)
+    ln(s,[(x-z*1.65,y-z*.24,.15),(x-z*.8,y+z*.1,.9),(x+z*.4,y+z*.14,1),(x+z*1.7,y-z*.28,.1)],z*.3,(.0,.4),t);arc=[(x-z*.6+z*1.2*(1-np.cos(a))/2,y-np.sin(a)*z*.5) for a in np.linspace(0,np.pi,16)];m=blur(poly(s,arc),1);s.lift(m);s.lay(m*(.05+.5*step(-.2,1.,(s.X-x)/(z*.58))**1.5)*(.55+.7*s.tex(40,4)));[ln(s,[(x+z*.61*t,y-z*.05,.5),(x+z*.58*t,y-z*.275*np.sqrt(1-t*t),1),(x+z*.48*t,y-z*.465*np.sqrt(max(.05,1-t*t)),.4)],max(1.4,z*.035),(.1,.8),.6) for t in (-.5,-.18,.16,.5)];ln(s,[(*p,.5+.6*np.sin(i/15*3.1)) for i,p in enumerate(arc)],z*.075,(.0,.5),t);walker(s,x+z*1.12,y,z*.72);st(s,(x+z*1.5,y-z*1.45),(x+z*1.02,y+z*.5),z*.045,(.0,.4),t*.9)
     for i in range(4): ln(s,[(x-z*r_(s,.6,1.9),y+z*(.28+.12*i),.1),(x,y+z*(.32+.12*i),1),(x+z*r_(s,.6,1.9),y+z*(.27+.12*i),.1)],z*.07,(.3,.95),t*.5,water=.4)
 def slab(s,c,x0,x1,y0,y1,z0,z1,t,top=.12,w=7):
     """A board, a bench, a counter: its face in shade, its top nearly paper, one loaded stroke along the edge."""

@@ -79,6 +79,7 @@ def ridge(s,y0,amp,seed_cell=260,sharp=1.,peaks=()):
     return y.astype(F)
 def hill(s,y,tone,deep,bleed=2.,streak=.5,soft=.0,cut=0.):
     """A hill in one loaded sweep: black along the crest, drowned in water below; `cut` adds the slanting axe-strokes of rock."""
+    s.crest=np.minimum(getattr(s,"crest",np.full(s.w,1e6,F)),y)
     d=s.Y-y[None,:]+(s.fbm(22,4)-.5)*9; top=step(-bleed,bleed+soft,d); wet=s.fbm(230,5); fall=np.exp(-np.clip(d,0,None)/(deep*(.18+1.75*wet**1.4)))
     sl=cv2.GaussianBlur(np.gradient(cv2.GaussianBlur(y.reshape(1,-1),(0,0),14).ravel()).reshape(1,-1).astype(F),(0,0),10); lean=np.clip(-sl*.8,-.5,.5); XX=(s.X+np.clip(d,0,300)*lean).astype(F)
     v=cv2.remap(s.fbm(60,5,ax=.8,ay=1.5),XX,s.Y,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT); pool=s.fbm(120,4); o=top*tone*fall*(1-streak*.8+streak*1.5*v)*(.75+.5*pool)
@@ -279,5 +280,10 @@ def crane(s,x,y,z,d=1):
     for u in (-.02,.12): ln(s,[T(u,.22,.9),T(u+.02,.66,.8),T(u-.03,1.1,.8)],z*.034,.1,.95);ln(s,[T(u-.14,1.12,.3),T(u-.02,1.1,1),T(u+.16,1.12,.2)],z*.035,.1,.95)
 def box(s,x0,y0,x1,y1,w,dry=.1,tone=.95):
     for a,b in (((x0,y0),(x1,y0)),((x1,y0),(x1,y1)),((x0,y1),(x1,y1)),((x0,y0),(x0,y1))): ln(s,[a,b],w,dry,tone)
+def behind(s,x,y,r):
+    """Sun and moon stand behind the hills, always (owner 2026-12-24: 「太陽一定是山後」): where to put one meant for x, y so that enough of it is seen over the crest, and what the hills leave of it."""
+    c=getattr(s,"crest",None)
+    if c is None: return x,y,1.
+    g=cv2.GaussianBlur(c.reshape(1,-1).astype(F),(0,0),r*.4).ravel();best=min(range(int(max(r+20,x-280)),int(min(s.w-r-20,x+280)),10),key=lambda X:abs(X-x)+4*max(0,r+40-min(y,g[X]-r*.3)));y=min(y,float(g[best])-r*.3);return best,y,1-step(-2,3,s.Y-c[None,:])
 def moon(s,x,y,r):
-    m=disc(s,x,y,r);s.lay(np.clip(blur(m,r*.7)-m,0,1)*.34*s.tex(150,4));s.D*=1-m*.95;tint(s,m,(196,226,240),.95)
+    x,y,seen=behind(s,x,y,r);m=disc(s,x,y,r)*seen;s.lay(np.clip(blur(m,r*.7)-m,0,1)*seen*.34*s.tex(150,4));s.D*=1-m*.95;tint(s,m,(196,226,240),.95)

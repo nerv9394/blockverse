@@ -7,12 +7,12 @@
   --serif: "Fangcun Serif", "Noto Serif TC", "Songti TC", "STSong", serif; --brush: "Fangcun Brush", "Fangcun Serif", "Noto Serif TC", "Kaiti TC", "STKaiti", serif;
 }
 :root, body { --paper: #f4f2ec; --paper-0: rgba(244, 242, 236, 0); --ink: #1b1b1a; --muted: #55534d; --rule: rgba(27, 27, 26, .17); --halo: rgba(244, 242, 236, .92); --veil: rgba(27, 27, 26, .05); --violet: #6a4a8c; --azure: #2f5a96; --wash: rgba(27, 27, 26, .06); --wash-2: rgba(27, 27, 26, .12);
-  --hot: #a5301c; --jade: #1d5a4a; --gold: #74521a; --gold-hi: #1b1b1a; --solid: #1f1f1e; --on-solid: #f4f1e8; --people: var(--people-day, none); --rain: rgba(27, 27, 26, .2); --flake: rgba(27, 27, 26, .22);
+  --hot: #a5301c; --jade: #1d5a4a; --gold: #74521a; --gold-hi: #1b1b1a; --solid: #1f1f1e; --on-solid: #f4f1e8; --people: var(--people-day, none); --under: .2; --rain: rgba(27, 27, 26, .2); --flake: rgba(27, 27, 26, .22);
   --desk: var(--paper); --desk-2: var(--wash); --desk-3: var(--wash-2); --desk-line: var(--rule); --rice: var(--ink); --rice-2: var(--muted); --cinnabar: #b43d28; --cinnabar-2: #c9523b; --malachite: #2f7363; --ochre: #8a6420;
   --bg: var(--paper); --panel: var(--paper); --line: var(--rule); --accent: var(--cinnabar); }
 body[data-sky="dawn"] { --paper: #f3ede4; --paper-0: rgba(243, 237, 228, 0); --halo: rgba(243, 237, 228, .92); }
 body:is([data-sky="dusk"], [data-sky="night"]) { --paper: #12161a; --paper-0: rgba(18, 22, 26, 0); --ink: #ece8dc; --muted: #a9aca6; --rule: rgba(236, 232, 220, .18); --halo: rgba(18, 22, 26, .92); --veil: rgba(236, 232, 220, .07); --violet: #cdb2ef; --azure: #a9c4f0; --wash: rgba(236, 232, 220, .08); --wash-2: rgba(236, 232, 220, .16);
-  --hot: #f0866b; --jade: #93d3b8; --gold: #e2bd78; --gold-hi: #f6ecd2; --solid: #e9e5d8; --on-solid: #14181c; --people: var(--people-night, none); --rain: rgba(236, 232, 220, .2); --flake: rgba(236, 232, 220, .75); --cinnabar: #c9523b; --cinnabar-2: #dc6a52; --malachite: #7fc0a4; --ochre: #d8ac5f; }
+  --hot: #f0866b; --jade: #93d3b8; --gold: #e2bd78; --gold-hi: #f6ecd2; --solid: #e9e5d8; --on-solid: #14181c; --people: var(--people-night, none); --under: .2; --rain: rgba(236, 232, 220, .2); --flake: rgba(236, 232, 220, .75); --cinnabar: #c9523b; --cinnabar-2: #dc6a52; --malachite: #7fc0a4; --ochre: #d8ac5f; }
 body[data-sky="dusk"] { --paper: #1b1c21; --paper-0: rgba(27, 28, 33, 0); --halo: rgba(27, 28, 33, .92); }
 html[lang="en"] { --serif: "Fangcun Serif", "Iowan Old Style", Palatino, Georgia, serif; --brush: var(--serif); }
 html { background: #f4f2ec; } html:has(body[data-sky="night"]) { background: #12161a; } html:has(body[data-sky="dusk"]) { background: #1b1c21; } body { background: var(--paper); color: var(--ink); }
@@ -22,9 +22,10 @@ button, input, textarea { font-family: inherit; }
 /* ---------- the page ---------- */
 .top, .status, .tabs, .views { color: var(--ink); }
 #app { position: relative; isolation: isolate; background: var(--desk); }
-.paint { position: absolute; left: 0; right: 0; top: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-#app > .paint { grid-row: 1; }
+.paint { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+#app > .paint { grid-row: auto; }
 .leaf { position: absolute; inset: 0; } .leaf canvas { position: absolute; display: block; }
+.leaf canvas.under { -webkit-mask: linear-gradient(rgba(0, 0, 0, .2) calc(var(--top) - 26px), #000 calc(var(--top) + 16px), #000 calc(var(--clear) - 44px), rgba(0, 0, 0, var(--under)) calc(var(--clear) + 4px)), linear-gradient(90deg, rgba(0, 0, 0, .28) var(--edge), #000 calc(var(--edge) + 46px)); -webkit-mask-composite: source-in; mask: linear-gradient(rgba(0, 0, 0, .2) calc(var(--top) - 26px), #000 calc(var(--top) + 16px), #000 calc(var(--clear) - 44px), rgba(0, 0, 0, var(--under)) calc(var(--clear) + 4px)), linear-gradient(90deg, rgba(0, 0, 0, .28) var(--edge), #000 calc(var(--edge) + 46px)); mask-composite: intersect; }
 .leaf.coming { animation: coming .45s ease-out both; } .leaf.going { transition: opacity .4s ease-out; opacity: 0; }
 @keyframes coming { from { opacity: 0; } }
 /* names in the hand of a brush, written down the edge of the picture */
@@ -194,7 +195,7 @@ body:has(#sceneHead[hidden]) .paint::before, body[data-weather] .paint.indoors::
 .headback { display: inline-flex; align-items: center; gap: 4px; } .headback .face { width: 44px; height: 44px; margin-right: 8px; box-shadow: 0 0 0 1.5px var(--desk-line); } .headback .face[hidden] { display: none; }
 .popup .headback.top .backmark { display: none; }
 /* short screens (a phone on its side, a keyboard open): the words come first */
-@media (max-height: 620px) { .scenehead { min-height: 66px; flex-basis: 24%; } .scenehead .title { font-size: 21px; } }
+@media (max-height: 620px) { .scenehead { min-height: 118px; flex-basis: 40%; } }
 @media (max-height: 460px) { .scenehead { min-height: 34px; flex-basis: 34px; flex-direction: row; align-items: baseline; gap: 12px; padding-top: 2px; } .scenehead .title { font-size: 18px; } }
 /* a wide screen: the page keeps a reading width in the middle of the desk */
 @media (min-width: 800px) { #app { box-shadow: 0 0 0 1px var(--desk-line), 0 0 60px rgba(0, 0, 0, .12); } html, body { background: #e6e3da; } html:has(body:is([data-sky="dusk"], [data-sky="night"])), body:is([data-sky="dusk"], [data-sky="night"]) { background: #0b0e11; } .scenehead { flex-basis: 40%; max-height: 380px; } }
@@ -225,3 +226,11 @@ body:is([data-sky="dusk"], [data-sky="night"]) { --shade: rgba(0, 0, 0, .55); }
 .controls, .navbar { background: none; } .headback .face { box-shadow: none; }
 .deck .chips.row.play .chip.primary:first-child:has(+ .gap + .gap + .foot) { grid-column: 1 / -1; } .deck .chips.row.play .chip.primary:first-child:has(+ .gap + .gap + .foot) ~ .gap { display: none; }
 input, textarea { background-color: var(--wash); }
+
+/* the words stand on the picture: each line carries a little of the paper with it */
+.scenebox .scene, .top, .status, .tabs, .wiz { text-shadow: 0 0 5px var(--paper), 0 0 5px var(--paper), 0 0 10px var(--paper), 0 0 2px var(--paper); }
+.scenebox .scene > p, .scenebox .scene .tapword, .tab, .stat em, .stat i::after, .who, .who small, .clock, .worldtag { text-shadow: inherit; }
+.scenebox .chip, .scenebox .wizbtn { text-shadow: none; }
+html:not([lang="en"]) .scenehead .coord { white-space: nowrap; overflow: hidden; }
+body.mapon .scenehead .coord { display: none; } /* the map shows where one is */
+.deck .chips.row.play .chip.foot, .dock button { text-shadow: 0 0 5px var(--paper), 0 0 8px var(--paper), 0 0 2px var(--paper); }

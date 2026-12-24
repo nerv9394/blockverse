@@ -2062,11 +2062,12 @@ function setChips(list: Chip[], inline = false): void {
     $("popClose").hidden = !playing;
     $("headTitle").textContent = menuTitle || (backChip ? tr("返回") : "");
     // the menu of someone here wears his face
-    const him = menuTitle ? game.npcsAt(me().x, me().y).find((n) => menuTitle === n.def.name || menuTitle === npcLabel(n.def)) : undefined, face = $("headFace"); face.hidden = !him; if (him) { face.style.backgroundPosition = mark(him.def); face.classList.toggle("foe", !!him.def.beast); } if (him || !fighting()) setPerson(him?.def, him?.def.name); clearTimeout(himTimer); if (him && popup.hidden) himTimer = window.setTimeout(() => { if (popup.hidden && !fighting()) setPerson(); }, 9000); // his answer read, the place comes back
+    const him = menuTitle ? game.npcsAt(me().x, me().y).find((n) => menuTitle === n.def.name || menuTitle === npcLabel(n.def)) : undefined, face = $("headFace"); face.hidden = !him; if (him) { face.style.backgroundPosition = mark(him.def); face.classList.toggle("foe", !!him.def.beast); } // seen while his menu is open, and nine seconds more to read what he said; then, or on walking away, the place again
+    if (!popup.hidden) { clearTimeout(himTimer); himTimer = 0; if (him || !fighting()) setPerson(him?.def, him?.def.name); } else if (!himTimer) himTimer = window.setTimeout(() => { himTimer = 0; if (popup.hidden && !fighting()) setPerson(); }, 9000);
     // a menu opened straight from the dock or the deck has nowhere to go back to but out (✕)
     $("headBack").classList.toggle("top", !backChip || backChip === back);
     $("headBack").onclick = () => { tapLabel = ""; tapCls = ""; (backChip ?? back).onTap(); };
-    $("popClose").onclick = () => showMain();
+    $("popClose").onclick = () => { showMain(); if (!fighting()) setPerson(); };
   }
   if (!inline) {
     if (playing && !popup.hidden) clearNotices();
@@ -3327,13 +3328,13 @@ function layoutNav(): void {
   const nav = $("navbar"), deck = document.querySelector<HTMLElement>(".deck")!, dock = $("dock");
   const controls = document.querySelector<HTMLElement>(".controls")!;
   const playing = !wizard && !!p?.character;
-  mapShown = false;
+  mapShown = false; document.body.classList.remove("mapon");
   nav.hidden = true;
   deck.hidden = false;
   dock.hidden = !playing || mapShown;
   const before = controls.getBoundingClientRect().height;
   if (showMap && before > 0) {
-    mapShown = true;
+    mapShown = true; document.body.classList.add("mapon");
     deck.hidden = true;
     dock.hidden = true;
     // the map gets exactly what the controls gave up

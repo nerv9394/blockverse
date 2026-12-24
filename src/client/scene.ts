@@ -5,10 +5,10 @@ import type { NpcDef } from "../shared/npcs.js";
 
 const $ = (id: string) => document.getElementById(id)!;
 interface View { pic: Picture; turned: boolean }
-let place: View = { pic: "shan", turned: false }, him: { pic: Picture; name: string } | undefined, last = "", shownAt = 0, waiting = 0, asked = 0;
+let place: View = { pic: "shan", turned: false }, him: { pic: Picture; name: string } | undefined, last = "", spot = "", shownAt = 0, waiting = 0, asked = 0;
 
 /** The place one is in now: its Chinese name, words, the town or land it belongs to, and the ground (artKind). */
-export function setScene(name: string, desc: string, town: string, kind: string): void { place = pictureOf(name, desc, town, kind); repaint(); }
+export function setScene(name: string, desc: string, town: string, kind: string): void { const at = `${town}|${name}`; if (at !== spot) { spot = at; if (!document.body.classList.contains("fighting")) him = undefined; } place = pictureOf(name, desc, town, kind); repaint(); }
 export function setOpening(): void { place = { pic: "shan", turned: false }; him = undefined; repaint(); }
 /** While one speaks with somebody (or fights him) the picture is his; nobody: the place again. */
 export function setPerson(def?: NpcDef, name = ""): void { const p = def && { pic: `p-${whoOf(def)}` as Picture, name }; if (p?.pic === him?.pic && p?.name === him?.name) return; him = p; requestAnimationFrame(repaint); } // the menu finds its height first
@@ -40,8 +40,14 @@ export function repaint(): void {
   const w = box.clientWidth, h = Math.round(views.getBoundingClientRect().bottom - top); if (w < 50 || h < 50) return;
   const bars = document.querySelector(".tabs")!.getBoundingClientRect().bottom - top, pop = $("popup"), rise = him && !pop.hidden ? pop.getBoundingClientRect().top - top - 24 : 1e9, g = head.hidden ? bars : Math.min(rise, head.getBoundingClientRect().bottom - top);
   const sky = (document.body.dataset.sky ?? "day") as Sky, night = sky === "night" || sky === "dusk", v: View = him ? { pic: him.pic, turned: false } : place, upright = document.documentElement.lang !== "en";
-  const wizard = !!document.querySelector(".scene.wiz"), left = upright && !wizard ? 62 : 0, low = g - bars < 150, up = !upright && !low && !wizard ? -36 : him || low ? 8 : 40, /* an English name stands over the picture, a Chinese one beside it */ high = Math.min(g - bars + up + 22, ((w - left + 14) * H) / W), key = [head.hidden ? "" : v.pic, v.turned, him?.name, night, w, Math.round(high), Math.round(bars)].join("|");
-  box.style.height = `${h}px`; box.style.setProperty("--g", `${g}px`); if (key === last) return;
+  // the picture is the ground of the whole page (owner 2026-12-24, from his phone: 「圖好像太小了，其實可以佔全背景」): as wide as the page or wider, clear beside the name, thinner
+  // under the words. With somebody's menu open it keeps to what the menu leaves.
+  const wizard = !!document.querySelector(".scene.wiz"), whole = document.body.classList.contains("looking"), fit = !!him && rise < 1e8, from = fit ? 46 : Math.round(bars * 0.42), need = h - from;
+  const cw = Math.round(fit ? Math.min(w * 1.04, ((g - from + 12) * W) / H) : Math.min(w * 1.32, Math.max(w * 1.06, (need * W) / H))), high = Math.round((cw * H) / W), clear = fit || whole ? 4000 : wizard ? Math.max(90, g - from) : Math.max(120, g - from);
+  const at = head.querySelector<HTMLElement>(".coord"); if (at && upright && at.scrollHeight > at.clientHeight + 2 && at.textContent!.includes("　")) at.textContent = at.textContent!.split("　")[0]; // no room for the coordinates: the town alone, not half a number
+  const side = fit ? (upright ? 0.62 : 0.5) : 0.54, key = [head.hidden ? "" : v.pic, v.turned, him?.name, night, w, cw, from, clear].join("|");
+  const title = head.querySelector<HTMLElement>(".title"); if (title && !head.hidden) title.style.fontSize = upright ? `${Math.max(20, Math.min(34, (head.clientHeight - 10) / (([...(title.textContent ?? "")].length || 1) * 1.18)))}px` : "";
+  box.style.setProperty("--g", `${g}px`); if (key === last) return;
   const wait = 260 - (performance.now() - shownAt); // walking fast one passes by; the picture is of where one slows down
   if (wait > 0 && last) { clearTimeout(waiting); waiting = window.setTimeout(repaint, wait); return; }
   last = key; shownAt = performance.now(); const turn = ++asked;
@@ -50,9 +56,9 @@ export function repaint(): void {
   document.body.classList.toggle("withhim", !!him && !head.hidden);
   if (head.hidden || high < 50) { swap(); return; }
   picture(v.pic, night).then((src) => {
-    if (turn !== asked) return; const leaf = document.createElement("div"), c = document.createElement("canvas"), k = Math.min(2, window.devicePixelRatio || 1), cw = (high * W) / H; leaf.className = "leaf";
-    c.width = Math.round(cw * k); c.height = Math.round(high * k); c.style.width = `${cw}px`; c.style.height = `${high}px`; c.style.top = `${bars - up}px`; c.style.right = `${low && !wizard ? -2 : Math.max(-6, (w - left - cw) / 2 - 4)}px`; const x = c.getContext("2d")!; x.imageSmoothingQuality = "high"; if (v.turned) { x.translate(c.width, 0); x.scale(-1, 1); } x.drawImage(src, 0, 0, c.width, c.height); leaf.append(c);
-    if (him) { const n = document.createElement("div"); n.className = "himname"; n.textContent = him.name; n.style.top = `${bars + 6}px`; n.style.maxHeight = `${Math.max(80, high)}px`; if (upright) n.style.fontSize = `${Math.max(19, Math.min(32, (high - 12) / (him.name.length * 1.17)))}px`; leaf.append(n); }
+    if (turn !== asked) return; const leaf = document.createElement("div"), c = document.createElement("canvas"), k = Math.min(2, window.devicePixelRatio || 1); leaf.className = "leaf";
+    c.width = Math.round(cw * k); c.height = Math.round(high * k); c.style.width = `${cw}px`; c.style.height = `${high}px`; c.style.top = `${from}px`; c.style.left = `${Math.round((w - cw) * side)}px`; c.style.setProperty("--clear", `${clear}px`); c.style.setProperty("--edge", `${upright && !wizard && !whole && !fit ? Math.round((cw - w) * side) + 44 : -60}px`); c.style.setProperty("--top", `${whole ? -40 : Math.round(bars) - from + (upright || wizard || him ? 0 : 46)}px`); c.classList.add("under"); const x = c.getContext("2d")!; x.imageSmoothingQuality = "high"; if (v.turned) { x.translate(c.width, 0); x.scale(-1, 1); } x.drawImage(src, 0, 0, c.width, c.height); leaf.append(c);
+    if (him) { const n = document.createElement("div"); n.className = "himname"; n.textContent = him.name; n.style.top = `${bars + 6}px`; n.style.maxHeight = `${Math.max(80, g - bars)}px`; if (upright) n.style.fontSize = `${Math.max(19, Math.min(32, (g - bars - 12) / (him.name.length * 1.17)))}px`; leaf.append(n); }
     swap(leaf);
   }, () => { if (turn === asked) { last = ""; swap(); } });
 }

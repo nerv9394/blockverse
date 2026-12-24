@@ -1,6 +1,6 @@
 // What stands round the words: the ink picture of the place, or of the one spoken with, changed softly when one gets somewhere else or night falls.
 import { ACROSS, DOWN, INK, PEOPLE } from "./ink.js";
-import { focusOf, pictureOf, whoOf, type Picture, type Sky } from "./sights.js";
+import { focusOf, spanOf, pictureOf, whoOf, type Picture, type Sky } from "./sights.js";
 import type { NpcDef } from "../shared/npcs.js";
 
 const $ = (id: string) => document.getElementById(id)!;
@@ -69,11 +69,11 @@ export function repaint(): void {
   let foot = headWords(); for (const e of document.querySelectorAll("#scene .scene:not(.wiz) > *")) { const r = e.getBoundingClientRect(); if (r.height) foot = Math.max(foot, r.bottom); }
   const up = foot, words = document.querySelector("#scene .scene:not(.wiz) > .desc")?.getBoundingClientRect(), g = head.hidden ? bars : menu ? rise : wizard || fight || !words?.height ? head.getBoundingClientRect().bottom - top : Math.max(h, up - top);
   const wide = Math.round(w * 1.12), tallest = (wide * H) / W, open = !fit && !shown && !wizard && !whole, clearing = open && words?.height ? h - (up - top) : 0; // is there a part of the page without words?
-  // Somebody's picture is a landscape with him in it: it is brought so near that he himself (from a third to nine tenths of the way down) fills the room above his menu, or above the blows
-  const near = fit ? Math.round(Math.max(150, Math.min(w * 1.12, ((Math.max(96, g - 66) / 0.5) * W) / H))) : 0, tall = (near * H) / W;
-  const from = fit ? Math.round(g - 4 - tall * 0.88) : open ? Math.round(Math.max(-tallest * 0.45, Math.min(bars - 10, (clearing > 64 ? (up - top + h) / 2 : (bars + h) / 2) - tallest * focusOf(v.pic)))) : Math.round(shown || wizard ? bars * 0.42 : bars - 34), need = h - from;
+  // Somebody's picture is a landscape with him in it: it is brought so near that he himself (`spanOf`) fills the room above his menu, or above the blows
+  const [crown, sole] = spanOf(v.pic), near = fit ? Math.round(Math.max(150, Math.min(w * 1.12, ((Math.max(96, g - 72) / (sole - crown)) * W) / H))) : 0, tall = (near * H) / W;
+  const from = fit ? Math.round(g - 4 - tall * sole) : open ? Math.round(Math.max(-tallest * 0.45, Math.min(bars - 10, (clearing > 64 ? (up - top + h) / 2 : (bars + h) / 2) - tallest * focusOf(v.pic)))) : Math.round(shown || wizard ? bars * 0.42 : bars - 34), need = h - from;
   const cw = open ? wide : Math.round(fit ? near : Math.min(w * 1.32, Math.max(w * 1.06, (need * W) / H))), high = Math.round((cw * H) / W), clear = fit ? 4000 : whole ? need : g - from, start = whole ? -40 : wizard || shown ? Math.round(bars) - from : Math.round(up - top) - from;
-  const side = fit ? (upright ? 0.62 : 0.5) : 0.54, key = [head.hidden ? "" : v.pic, v.turned, shown && him?.name, night, w, cw, from, clear, start].join("|");
+  const side = 0.54, key = [head.hidden ? "" : v.pic, v.turned, shown && him?.name, night, w, cw, from, clear, start].join("|");
   box.style.setProperty("--g", `${g}px`); if (key === last) return;
   const wait = 260 - (performance.now() - shownAt); // walking fast one passes by; the picture is of where one slows down
   if (wait > 0 && last) { clearTimeout(waiting); waiting = window.setTimeout(repaint, wait); return; }
@@ -83,7 +83,7 @@ export function repaint(): void {
   if (head.hidden || high < 50) { swap(); return; }
   picture(v.pic, night ? "night" : "day").then((src) => {
     if (turn !== asked) return; const leaf = document.createElement("div"), c = document.createElement("canvas"), k = Math.min(2, window.devicePixelRatio || 1); leaf.className = "leaf";
-    c.width = Math.round(cw * k); c.height = Math.round(high * k); c.style.width = `${cw}px`; c.style.height = `${high}px`; c.style.top = `${from}px`; c.style.left = `${Math.round((w - cw) * side)}px`; c.style.setProperty("--clear", `${clear}px`); if (!fit && !whole && clear - start < 56) { c.style.setProperty("--top", "4000px"); c.style.setProperty("--over", ".18"); } else c.style.setProperty("--top", `${start}px`); /* no room for a clear part: all of it quiet */ if (fit) { const q = `linear-gradient(rgba(0,0,0,.16) ${bars - 52 - from}px, #000 ${bars - 24 - from}px, #000 ${g - from - 22}px, transparent ${g - from + 6}px)`; c.style.setProperty("-webkit-mask-image", q); c.style.setProperty("mask-image", q); if (night) c.classList.add("moonlit"); } else c.classList.add("under"); const x = c.getContext("2d")!; x.imageSmoothingQuality = "high"; if (v.turned) { x.translate(c.width, 0); x.scale(-1, 1); } x.drawImage(src, 0, 0, c.width, c.height); leaf.append(c);
+    c.width = Math.round(cw * k); c.height = Math.round(high * k); c.style.width = `${cw}px`; c.style.height = `${high}px`; c.style.top = `${from}px`; c.style.left = `${Math.round(fit ? w * (upright ? 0.6 : 0.52) - cw / 2 : (w - cw) * side)}px`; c.style.setProperty("--clear", `${clear}px`); if (!fit && !whole && clear - start < 56) { c.style.setProperty("--top", "4000px"); c.style.setProperty("--over", ".18"); } else c.style.setProperty("--top", `${start}px`); /* no room for a clear part: all of it quiet */ if (fit) { const q = `linear-gradient(rgba(0,0,0,.16) ${bars - 52 - from}px, #000 ${bars - 24 - from}px, #000 ${g - from - 22}px, transparent ${g - from + 6}px)`; c.style.setProperty("-webkit-mask-image", q); c.style.setProperty("mask-image", q); if (night) c.classList.add("moonlit"); } else c.classList.add("under"); const x = c.getContext("2d")!; x.imageSmoothingQuality = "high"; if (v.turned) { x.translate(c.width, 0); x.scale(-1, 1); } x.drawImage(src, 0, 0, c.width, c.height); leaf.append(c);
     if (shown && him) { const n = document.createElement("div"); n.className = "himname"; n.textContent = him.name; n.style.top = `${bars + 6}px`; n.style.maxHeight = `${Math.max(80, g - bars)}px`; if (upright) n.style.fontSize = `${Math.max(19, Math.min(32, (g - bars - 12) / (him.name.length * 1.17)))}px`; leaf.append(n); }
     swap(leaf);
   }, () => { if (turn === asked) { last = ""; swap(); } });

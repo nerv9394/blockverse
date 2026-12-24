@@ -293,3 +293,6 @@ html[lang="en"] .deck.walk .chips.row.play .chip.foot { font-size: 11.5px; hyphe
 @media (orientation: landscape) and (max-height: 500px) { #minimap { position: fixed; right: 14px; top: 14px; width: 210px; height: 150px; gap: 2px; } #minimap span { font-size: 14px; } body.mapon:not(.withhim):not(.fighting) .scenehead { padding-right: 0; } }
 .deck.walk.nopad { --pad: -10px; } .deck.walk.nopad .chips.row.play .chip.foot { --w: calc((100% + 8px) / 4); width: calc(var(--w) - 8px); }
 .leaf canvas.moonlit { background: radial-gradient(closest-side at 50% 66%, rgba(170, 184, 206, .62), rgba(150, 166, 192, .34) 52%, transparent); }
+/* while somebody's menu is open, what bystanders say idly does not cover him (it is in 記錄); answers come when the menu has gone */
+body.withhim:not(.fighting) .live > p.say, body.withhim:not(.fighting) .views > .live:not(:has(> p:not(.say))) { display: none; }
+body.withhim .tabs .tab { background: var(--halo); box-shadow: 0 0 8px 5px var(--halo); border-radius: 6px; }

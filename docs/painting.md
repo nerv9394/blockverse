@@ -53,7 +53,7 @@ throws a soft light round itself, so paint lamps, windows and fires amber, not r
 
 ## The people (owner 2026-12-24, to the draft of four: 「yes」)
 `tools/ink/folk.py`: 28 kinds, each a landscape or a room with one small person in it, about two fifths of the picture high. A person is a few pieces of `cloth` (wet ink in a loose silhouette, light on one side, black on the other, a hair of
-bare paper between pieces), `sleeve`, `body`, `head`; he is turned away and has no face. Colour only on what tells who he is. Earlier drafts were large figures with firm outlines and looked like paper dolls: keep them small and in a place.
-`shou` stands for every beast, so one sees only eyes in a thicket and tracks. The feet stand near 0.86 of the height, the head near 0.44: scene.ts (`near`) brings that part to the room above his menu or above the blows.
+bare paper between pieces), `sleeve`, `body`, `head`; he is turned away and has no face. Red only where the thing itself is red (robe of office, banner, plum, lantern, fire, carp, kite, umbrella), never as a habit on sashes, ribbons and suns (owner 2026-12-24: 「其實點解一定有紅色？」). Earlier drafts were large figures with firm outlines and looked like paper dolls: keep them small and in a place.
+`shou` stands for every beast, so one sees only eyes in a thicket and tracks. Where head and feet stand is told by `SPAN` in sights.ts: scene.ts (`near`) brings that part to the room above his menu or above the blows.
 The small marks beside the names are the things alone (`people.py`, painted as `m-…`, only on the sheet people.webp).
 At night only yellow of the gamboge kind glows (lamps, fires, eyes); ochre is wood and thatch and does not.

@@ -87,3 +87,6 @@ const FOCUS: Record<string, number> = { shan: 0.38, jiang: 0.5, mei: 0.42, hills
   pagoda: 0.52, village: 0.62, forest: 0.45, zhulin: 0.5, tao: 0.5, feng: 0.55, road: 0.58, terrace: 0.6, desert: 0.55, graves: 0.66, camp: 0.62, garden: 0.6, fire: 0.55, heaven: 0.5, nantian: 0.45, falls: 0.45, cave: 0.55,
   deep: 0.52, room: 0.44, tavern: 0.44, forge: 0.44, herbs: 0.44, books: 0.45, counter: 0.44, bars: 0.44, altar: 0.55, fingers: 0.48, ghostgate: 0.56, abyss: 0.66, angler: 0.55, yuan_snow: 0.64 };
 export const focusOf = (p: Picture): number => FOCUS[p] ?? (p.startsWith("p-") ? 0.66 : 0.55);
+/** The part of a person's picture that must be seen when one speaks with him or fights him: from the top of his head to the ground he stands on. */
+const SPAN: Record<string, [number, number]> = { "p-qin": [0.24, 0.56], "p-she": [0.24, 0.8], "p-fu": [0.13, 0.7], "p-yu": [0.42, 0.9], "p-zei": [0.32, 0.72], "p-shou": [0.5, 0.94], "p-lao": [0.55, 0.88], "p-yue": [0.55, 0.88], "p-gai": [0.55, 0.88], "p-zhou": [0.52, 0.9], "p-gong": [0.34, 0.9], "p-tong": [0.5, 0.9] };
+export const spanOf = (p: Picture): [number, number] => SPAN[p] ?? [0.41, 0.89];

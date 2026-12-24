@@ -248,3 +248,5 @@ Plain pages for searchers and search engines: `public/about.html`, `public/about
 ## The face of the game (owner 2026-12-24: 「封面 logo loading 都要重畫」)
 `tools/ink/share.py` makes them all: the logo (方寸, an inch square drawn in one stroke, hills and a sun in it: 「logo 用甲」), og.jpg, the shop cover, and the loading page's landscape
 (public/ink/veil.webp, scripts/splash/name.webp). On the loading page the sun comes up from behind the hills with `--p`; the hills carry the page's paper under them so that it is really hidden.
+
+While somebody's menu is open his picture stands above it (`near`, `spanOf`), and the idle talk of bystanders (`p.say`) is kept off the page: it is in 記錄.

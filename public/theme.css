@@ -238,7 +238,7 @@ body:is([data-sky="dusk"], [data-sky="night"]) { --foe-on-ink: #a5301c; }
 /* ---------- a 絕招 let go (client/flash.ts): in the middle of the page, its name in one breath of wild grass script (狂草) ---------- */
 .move { position: absolute; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; animation: mvout var(--life) linear both; }
 @keyframes mvout { 0%, 78% { opacity: 1; } 100% { opacity: 0; } }
-.move::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 62% 46% at 50% 47%, var(--paper) 30%, transparent 100%); opacity: .86; }
+.move::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 62% 46% at 50% 47%, var(--paper) 30%, transparent 100%); opacity: .86; animation: mvveil .3s ease-in both; } @keyframes mvveil { from { opacity: 0; } } .move:is(.g3, .g4)::after { display: none; }
 .move canvas { position: absolute; left: 50%; top: 47%; display: block; }
 .move .sweep { height: 88%; transform: translate(-50%, -50%); -webkit-mask: linear-gradient(222deg, #000 42%, transparent 58%) 0 0 / 300% 300%; mask: linear-gradient(222deg, #000 42%, transparent 58%) 0 0 / 300% 300%; animation: mvsweep .34s cubic-bezier(.3, 0, .2, 1) both; }
 @keyframes mvsweep { from { -webkit-mask-position: 0 100%; mask-position: 0 100%; } to { -webkit-mask-position: 100% 0; mask-position: 100% 0; } }

@@ -71,7 +71,7 @@ def house(s,x,y,w,h,wall,tone=.95,col=None,red=False,bays=3,tiers=1,lit=False,ba
 W0=1120
 def pine(s,x,y,h,lean=0.,tone=.97):
     """A pine: a trunk that turns, boughs of uneven length, needles in wet fans that run into one another."""
-    r=s.r;b=.07*r.choice([-1,1]);P=[(x,y,1.35),(x+(lean*.2-b)*h,y-h*.26,1.05),(x+(lean*.55+b)*h,y-h*.55,.8),(x+(lean*.8-b*.4)*h,y-h*.8,.55),(x+lean*h,y-h*.96,.2)];ln(s,P,h*.085,(.22,.5),tone,side=-.3,water=.04);ln(s,[(a+h*.012,b_,p*.5) for a,b_,p in P[:4]],h*.06,(.5,.85),tone*.9);_roots(s,x,y,h,h*.06,tone);q=path(P,14)
+    r=s.r;b=.07*r.choice([-1,1]);P=[(x+b*h*.2,y,1.12),(x+(lean*.2-b)*h,y-h*.26,1.05),(x+(lean*.55+b)*h,y-h*.55,.8),(x+(lean*.8-b*.4)*h,y-h*.8,.55),(x+lean*h,y-h*.96,.2)];ln(s,P,h*.066,(.22,.6),tone,side=-.3,water=.06);ln(s,[(a+h*.012,b_,p*.5) for a,b_,p in P[:4]],h*.045,(.5,.85),tone*.9);_roots(s,x+b*h*.2,y,h,h*.05,tone);q=path(P,14)
     for i in range(5): a=q[int(r.uniform(.05,.6)*len(q))];ln(s,[(a[0]-h*.02,a[1],.2),(a[0]+h*.008,a[1]+h*.014,1),(a[0]+h*.024,a[1]-h*.01,.1)],h*.013,.1,tone*.8)
     fs=[.36,.5,.57,.7,.78,.9,1.];pads=[];sd=r.choice([-1,1])
     for j,f in enumerate(fs):

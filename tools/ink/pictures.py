@@ -1,6 +1,7 @@
 """The pictures of the game, each a word in ink with one thing painted finely. `python3 pictures.py name…` writes them."""
 from ink import *
 from loose import *
+from mo import *
 import sys,time
 W,H=1120,1200
 def crags(s,x,y,h,w,tone,deep,n=5,cut=.8):
@@ -18,7 +19,7 @@ def shan():
     cloud(s,-200,1300,700,46,.75);mistfoot(s,740,930,190)
     y=ridge(s,1040,110,280);s.lay(hill(s,y,.4,70,2.5));y=ridge(s,1105,120,250);s.lay(hill(s,y,.98,110,1.4,.6));pines(s,y,90,380,13,52);pines(s,y,860,1050,8,44)
     for i in range(6): X=s.r.uniform(420,820);pines(s,y,X,X+6,1,s.r.uniform(18,34))
-    s.lay(flung(s,770,300,34,90,9));birds(s,180,250,6,10);sun(s,930,215,50);return s
+    s.lay(flung(s,770,300,34,90,9));birds(s,180,250,6,10);sun(s,930,215,50);return end(s,.6,1080,.2)
 def jiang():
     s=Sheet(W,H,33);s.lay(hill(s,ridge(s,300,190,330),.22,130,4));y=ridge(s,350,150,240,1,[(930,200,70),(1010,150,60)]);s.lay(hill(s,y,.55,95,2,.5,0,.5));cloud(s,-200,1300,400,34,.85)
     P=[[760,430,.07],[600,475,.15],[520,530,.26],[660,590,.4],[800,660,.58],[700,765,.82],[430,850,1.05],[400,985,1.35],[620,1130,1.9],[900,1330,2.6]];m=ribbon(s,P,235,.03);m=s.warp(m,14,60);inv=cv2.distanceTransform((m<.5).astype(np.uint8),cv2.DIST_L2,5);dep=step(400,1000,s.Y);n=s.fbm(170,5);n2=s.fbm(36,5,ax=2.4,ay=.6)

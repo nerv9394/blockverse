@@ -82,3 +82,8 @@ export function sceneryOf(name: string, desc: string, place: string, kind: strin
     if (/海/.test(desc)) return "sea"; if (/江|河/.test(desc) && kind === "field") return "river"; return by[kind] ?? "hills"; })();
   s.main = m; if (m === "peak" && /寺|塔/.test(all)) s.pagoda = true; if ((m === "street" || m === "square") && /京|州|安|府|城/.test(place)) s.pagoda = true; if (m === "river" && !s.pines) s.willow = true; if (m === "hall") s.red = /府|衙|王/.test(all); return s;
 }
+/** How far down each picture the thing lies that one should see: scene.ts brings it to the open part of the page (owner 2026-12-24: 「太低」). */
+const FOCUS: Record<string, number> = { shan: 0.38, jiang: 0.5, mei: 0.42, hills: 0.56, sea: 0.62, lake: 0.6, bridge: 0.62, ferry: 0.68, gate: 0.5, street: 0.6, square: 0.58, hall: 0.6, palace: 0.55, temple: 0.57, tower: 0.56,
+  pagoda: 0.52, village: 0.62, forest: 0.45, zhulin: 0.5, tao: 0.5, feng: 0.55, road: 0.58, terrace: 0.6, desert: 0.55, graves: 0.66, camp: 0.62, garden: 0.6, fire: 0.55, heaven: 0.5, nantian: 0.45, falls: 0.45, cave: 0.55,
+  deep: 0.52, room: 0.44, tavern: 0.44, forge: 0.44, herbs: 0.44, books: 0.45, counter: 0.44, bars: 0.44, altar: 0.55, fingers: 0.48, ghostgate: 0.56, abyss: 0.66, angler: 0.55, yuan_snow: 0.64 };
+export const focusOf = (p: Picture): number => FOCUS[p] ?? 0.55;

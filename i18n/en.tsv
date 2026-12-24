@@ -289,6 +289,7 @@ $N手指一彈，石子帶著尖嘯飛向$n的$l。	$N flicks a finger, and a st
 $N手腕一收，$w倒捲回來，掃向$n的$l。	$N checks the wrist, and $w rolls back at $n's $l.
 $N手臂忽然長了一截，一招「水中撈月」，$n明明已經退開，還是捱了兩下！	$N's arm is suddenly longer. "Moon in the Water": $n was well out of reach, and is hit twice all the same!
 $N打了個酒嗝，一掌推向$n的$l。	$N hiccups and shoves a palm at $n's $l.
+$N打得順了，不必多想，一招自然而然便到了手上。	$N is in the flow of it: without a thought, a move comes to hand of itself.
 $N打量了你一陣：「功夫有進步，不過還不夠。」	$N looks you over a while: "You've improved, but not enough yet."
 $N把$n當一面大鼓，$w擂個不停！	$N takes $n for a great drum and beats and beats with $w!
 $N把$n當成一塊燒紅的鐵，一招「千錘百鍊」，叮叮噹噹連敲三下！	$N takes $n for a piece of red-hot iron. "A Thousand Blows", clang, clang, clang!
@@ -8094,6 +8095,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 徐慶道：「你嘴巴比咱強，先到大堂上，替咱兄弟求個情！要砍頭，砍咱老徐的，咱脖子粗！」	Xu Qing says: 'You've a better tongue than me. Go to the great hall first and plead for us! If a head must come off, take mine. I've got a thick neck!'
 徒弟	pupil
 得到{0}。	 You get {0}.
+得心應手	In the flow
+得心應手：練熟了的絕招，打著打著會自己使出來，不用內力，也不算你使過；招練得越深，來得越常。選了剛、快、巧，來的多半是那一路	In the flow: a signature move you know well now and then comes of itself in a fight. It takes no Force and does not count as used; the deeper the art, the more often. If you have chosen hard, quick or cunning, it is mostly one of that kind
 從一根鐵杵上磨下來的鐵屑，包在布裡。很輕，可是你知道它有多重。	Filings from an iron pestle, wrapped in cloth. They are light, but you know what they weigh.
 從上次 gain 到現在：\n  {0}	Since your last gain:\n  {0}
 從前是三輔捕盜的頭兒，一手連珠箭，號稱二十年張弓追討，未曾落空。如今開店賣酒。	Once chief thief-taker of the capital, whose arrows followed one another like beads on a string. He used to say that in twenty years he had never missed. Now he keeps a wine shop.
@@ -12721,6 +12724,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 結果這一擊勢大力沉，$n整個人飛了出去！	The blow lands with crushing force, and $n is sent flying!
 結果重重擊中，$n悶哼一聲，嘴角滲出血來！	A heavy blow; $n grunts, blood trickling from the mouth!
 結義兄弟	sworn brother
+絕	Great
 絕品丈八蛇矛	Peerless eighteen-foot snake spear
 絕品三叉束髮冠	Peerless Three-Pronged Coronet
 絕品九環錫杖	Peerless Nine-Ringed Staff

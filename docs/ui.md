@@ -238,3 +238,7 @@ Plain pages for searchers and search engines: `public/about.html`, `public/about
 - The one thing to do now is a full-width button, black by day and pale by night; the four doors under it are words between hairlines.
 - Rain and snow are drawn in ink by day. The loading page is the same paper with a red sun that climbs.
 - Checked at 390 × 740, 320 × 568, sideways and wide, Chinese and English, all four parts of the day: no text under 4.5 : 1.
+- **絕招** (`client/flash.ts`, owner 2026-12-24: 「不同的 performance 有不同程度的 popup 動畫」): a stroke of ink for its way (剛 one sweep, 快 a flight of cuts, 巧 a coil) and its name stamped
+  character by character, in four grades by the 內力 it takes (`gradeOf`): 1 small, 2 larger with a seal, 3 white on a blot with a shake, 4 the whole page for two and a half seconds. The foe's are red.
+  Grades 1 to 3 keep to the picture; nothing can be tapped by mistake, and 減少動態效果 shows the name alone. Strokes: `tools/ink/moves.py`.
+  得心應手 (`easily`, rules/body.ts): now and then one comes of itself (6 to 12 % of rounds), free; measured, it adds 5 to 8 % to the harm done.

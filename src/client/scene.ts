@@ -29,10 +29,13 @@ function mount(img: CanvasImageSource, w: number, h: number, night: boolean): HT
 const load = (f: string): Promise<HTMLImageElement> => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = `ink/${f}.webp?v=${INK}`; });
 /** The last few pictures, for going back and forth. */
 const kept = new Map<string, HTMLCanvasElement>();
-async function picture(pic: Picture, night: boolean): Promise<HTMLCanvasElement> {
+async function picture(pic: Picture | `fx-${string}`, night: boolean): Promise<HTMLCanvasElement> {
   const key = pic + (night ? "*" : ""), had = kept.get(key); if (had) { kept.delete(key); kept.set(key, had); return had; }
-  const c = mount(await load(pic), W, H, night); kept.set(key, c); if (kept.size > 8) kept.delete(kept.keys().next().value!); return c;
+  const c = mount(await load(pic), W, H, night); kept.set(key, c); if (kept.size > 14) kept.delete(kept.keys().next().value!); return c;
 }
+
+/** A stroke for flash.ts, by the hour; `turned`, the other way about, to be seen on a blot. */
+export const ink = (n: `fx-${string}`, turned = false): Promise<HTMLCanvasElement> => { const sky = document.body.dataset.sky; return picture(n, (sky === "night" || sky === "dusk") !== turned); };
 
 /** Shows what one would see if anything of it has changed: the place, the one spoken with, the hour, or the room there is for it. */
 export function repaint(): void {

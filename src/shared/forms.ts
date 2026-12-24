@@ -20,6 +20,11 @@ export function formOf(m: Move): Form {
 /** 絕招 likewise (the same three as `answerOf`): a trick, a string of blows, one great blow. */
 export const performForm = (p: PerformDef): Form => (p.stun || p.condition ? "qiao" : (p.hits ?? 1) > 1 ? "kuai" : "gang");
 
+/** How great a 絕招 is, by the 內力 it takes: 1 what anyone learns with a basic skill, 2, 3, 4 the great ones. The screen shows it accordingly
+ *  (owner 2026-12-24: 「不同的 performance 有不同程度的 popup 動畫」). */
+export type Grade = 1 | 2 | 3 | 4;
+export const gradeOf = (p: PerformDef): Grade => (!p.neili ? 1 : p.neili < 50 ? 2 : p.neili < 75 ? 3 : 4);
+
 /** 1: f has the better of r, -1: the worse, 0: neither. */
 export const clash = (f: Form | undefined, r: Form | undefined): number => (!f || !r ? 0 : BEATS[f] === r ? 1 : BEATS[r] === f ? -1 : 0);
 /** What having the better of it is worth: in the chance to hit and in the harm. */

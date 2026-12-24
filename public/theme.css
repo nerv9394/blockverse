@@ -225,3 +225,32 @@ body:is([data-sky="dusk"], [data-sky="night"]) { --shade: rgba(0, 0, 0, .55); }
 .controls, .navbar { background: none; } .headback .face { box-shadow: none; }
 .deck .chips.row.play .chip.primary:first-child:has(+ .gap + .gap + .foot) { grid-column: 1 / -1; } .deck .chips.row.play .chip.primary:first-child:has(+ .gap + .gap + .foot) ~ .gap { display: none; }
 input, textarea { background-color: var(--wash); }
+
+/* ---------- a 絕招 let go (client/flash.ts) ---------- */
+.move { position: absolute; left: 0; right: 0; z-index: 40; pointer-events: none; overflow: hidden; animation: mvout var(--life) linear both; }
+@keyframes mvout { 0%, 78% { opacity: 1; } 100% { opacity: 0; } }
+.move canvas { position: absolute; left: 50%; top: 50%; display: block; }
+.move .sweep { height: 108%; transform: translate(-50%, -50%); -webkit-mask: linear-gradient(222deg, #000 42%, transparent 58%) 0 0 / 300% 300%; mask: linear-gradient(222deg, #000 42%, transparent 58%) 0 0 / 300% 300%; animation: mvsweep .34s cubic-bezier(.3, 0, .2, 1) both; }
+@keyframes mvsweep { from { -webkit-mask-position: 0 100%; mask-position: 0 100%; } to { -webkit-mask-position: 100% 0; mask-position: 100% 0; } }
+.move.kuai .sweep { animation-duration: .2s; } .move.qiao .sweep { animation-duration: .55s; }
+.move .mvname { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; padding: 0 16px; font: 400 calc(min(var(--size, 40px), (100vw - 90px) / var(--n)))/1.15 var(--brush); color: var(--ink); text-shadow: 0 0 10px var(--paper), 0 0 4px var(--paper), 0 0 2px var(--paper); }
+.move .mvname span { display: inline-block; white-space: pre; animation: mvstamp .24s cubic-bezier(.2, .9, .3, 1.15) both; }
+@keyframes mvstamp { from { opacity: 0; transform: scale(2.3) rotate(-7deg); filter: blur(5px); } }
+.move .mvseal { font: 400 14px/1.15 var(--serif); font-style: normal; margin: 0 0 0 10px; padding: 3px 5px; color: #fbeee0; background: #b43d28; border-radius: 2px; text-shadow: none; animation: mvstamp .2s ease-out both; }
+.move.his .mvname { color: var(--hot); }
+.move.missed .mvname { opacity: .72; } 
+/* 1: what anyone learns, a small mark and gone */
+.move.g1 { --size: 36px; } .move.g1 .sweep { height: 82%; opacity: .55; } .move.g1 .mvseal { font-size: 12.5px; }
+.move.g2 { --size: 42px; } .move.g2 .sweep { opacity: .78; }
+/* 3: the name stands white on a blot */
+.move.g3 { --size: 50px; } .move .burst { animation: mvburst .3s cubic-bezier(.1, .8, .2, 1) both; } .move.g3 .burst { height: 150%; } .move.g3 .sweep { height: 128%; opacity: .5; animation-delay: .16s; }
+@keyframes mvburst { from { opacity: 0; transform: translate(-50%, -50%) scale(.18) rotate(-24deg); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+.move.g3 .burst, .move.g4 .burst { transform: translate(-50%, -50%); }
+.move.g3 .mvname, .move.g4 .mvname { color: var(--paper); text-shadow: 0 0 12px var(--ink), 0 0 5px var(--ink); } .move.his.g3 .mvname, .move.his.g4 .mvname { color: #ff9c84; } body:is([data-sky="dusk"], [data-sky="night"]) .move.his:is(.g3, .g4) .mvname { color: #a5301c; }
+/* 4: the whole page, for a breath */
+.move.g4 { inset: 0; --size: 78px; } .move.g4 .burst { height: 168%; animation-duration: .42s; } .move.g4 .sweep { height: 82%; opacity: .62; animation-duration: .36s; animation-delay: .22s; } .move.g4.qiao .sweep { animation-duration: .6s; }
+.move.g4::before { content: ""; position: absolute; inset: 0; background: var(--ink); animation: mvflash .5s ease-out both; } @keyframes mvflash { 0% { opacity: .85; } 100% { opacity: 0; } }
+.move.g4 .mvname { flex-direction: column; writing-mode: horizontal-tb; font-size: calc(min(var(--size), 64vh / var(--n))); line-height: 1.04; } .move.g4 .mvseal { margin: 12px 0 0; font: 400 26px/1.1 var(--brush); padding: 6px 7px; }
+html[lang="en"] .move.g4 .mvname { flex-direction: row; font-size: calc(min(56px, (100vw - 60px) / var(--n) * 1.5)); }
+.shook { animation: shook .28s linear .05s; } .shook-hard { animation: shook .5s linear .05s; } @keyframes shook { 20% { transform: translate(-4px, 3px); } 40% { transform: translate(5px, -3px); } 60% { transform: translate(-3px, -2px); } 80% { transform: translate(2px, 2px); } }
+.move.still, .move.still * { animation: none !important; } .move.still .sweep { -webkit-mask: none; mask: none; }

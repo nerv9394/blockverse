@@ -120,3 +120,14 @@ test("a 絕招 takes the place of the next ordinary blow, and a string of blows 
   assert.ok(g.apply({ type: "perform", player: "p", name: "七寶連環" }, 0).ok); assert.equal(m.spent, true);
   assert.equal(mine(tick()), 0, "no other blow this round"); assert.equal(m.spent, undefined);
 });
+
+test("絕招 come of themselves now and then, cost nothing, and tell the screen how great they are (owner 2026-12-24: 「絕招有可能被動觸發」)", async () => {
+  const { gradeOf } = await import("../dist/shared/forms.js"), all = C.skills.list().flatMap((s) => s.performs ?? []);
+  assert.deepEqual([...new Set(all.map(gradeOf))].sort(), [1, 2, 3, 4]); for (const p of all) assert.ok(!/\$[^Nnwl]/.test(p.text), p.name);
+  const { g, p, m, tick } = duel("easy"); p.inventory.gangdao = 1; m.wield = "gangdao"; m.skills.blade = { lv: 150, pts: 0 }; m.skills.qibaodao = { lv: 150, pts: 0 }; m.enabled = { blade: "qibaodao", parry: "qibaodao" }; m.neili = m.maxNeili = 5000;
+  // one meant is told of too, and is not called easy
+  const r = g.apply({ type: "perform", player: "p", name: "七寶連環" }, 0), a = r.events.find((x) => x.art)?.art; assert.equal(a.name, "七寶連環"); assert.equal(a.easy, false); assert.equal(a.grade, 3); assert.equal(a.form, "kuai"); m.neili = 5000; delete m.pfCool; delete m.used; delete m.spent;
+  let came = 0, rounds = 0; const names = new Set();
+  for (; rounds < 400 && m.fight; rounds++) { m.qi.cur = m.qi.max; const e = tick().filter((x) => x.art && x.side === "me"); for (const x of e) { came++; names.add(x.art.name); assert.equal(x.art.easy, true); assert.ok(!x.text.includes("$")); } }
+  assert.ok(came / rounds > 0.04 && came / rounds < 0.2, `${came} in ${rounds}`); assert.ok(names.has("七寶連環") && names.size > 1); assert.equal(m.neili, 5000); assert.equal(m.pfCool, undefined); assert.equal(m.used, undefined);
+});

@@ -159,10 +159,10 @@ def pines(s,ys,x0,x1,n,z,tone=.95):
 def seal(s,x,y,z,ch,font):
     m=poly(s,[[x,y],[x+z,y+s.r.normal(0,1)],[x+z,y+z],[x,y+z]]);g=glyph(s,font,ch,int(z*.82),x+z/2,y+z/2);m=m*(1-g)*step(.12,.3,s.fbm(7,3));s.lift(m);s.lay(m*.92,'R')
 
-def alpha(s,f,night=False,size=None):
+def alpha(s,f,night=False,size=None,edge=True):
     """The picture without its paper: for the page to lay on day or night."""
     c,A=compose(s,night);c=c/np.maximum(A,1e-4)[...,None]
-    n=(s.fbm(150,5)-.5); A=A*step(0,.17,s.X/s.w+n*.13)*step(0,.1,1-s.X/s.w+n*.07)*step(.01,.17,1-s.Y/s.h+n*.12)  # the sheet has no edge
+    n=(s.fbm(150,5)-.5); A=A if not edge else A*step(0,.17,s.X/s.w+n*.13)*step(0,.1,1-s.X/s.w+n*.07)*step(.01,.17,1-s.Y/s.h+n*.12)  # the sheet has no edge
     o=np.dstack([c,A*255]);o=np.clip(np.where(A[...,None]<.012,0,o),0,255).astype(np.uint8);o=o if size is None else cv2.resize(o,size,interpolation=cv2.INTER_AREA);cv2.imwrite(f,o)
 
 # ---------- things made of strokes ----------

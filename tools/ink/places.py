@@ -183,27 +183,9 @@ def garden():
     while x<1130: g=s.r.uniform(26,60);s.r.random()<.8 and ln(s,[(x,330+jit(s,4),.9),(x+jit(s,4),352+jit(s,7),.5)],s.r.uniform(12,24),(.0,.7),s.r.uniform(.3,.8),water=.2);x+=g
     ln(s,[(-10,366,.4),(560,372,1),(1130,364,.2)],9,(.1,.8),.7);x,y,R=590,730,290;s.lift(blur(disc(s,x,y,R),3));back_=ridge(s,640,140,200);d=disc(s,x,y,R-8);s.lay(hill(s,back_,.3,90,3)*d);an=np.linspace(-1.2,5.1,12);ln(s,[(x+np.cos(a)*R,y+np.sin(a)*R,[.6,1,1.1,1.1,1,1,.9,.9,.8,.7,.6,.4][i]) for i,a in enumerate(an)],64,(.0,.75),.97,side=.3)
     k=s.D.copy();bamboo(s,760,980,520,-.08,.7,20,16,GREEN);boulder(s,540,960,110,150);ln(s,[(420,820,.5),(520,790,.8),(640,800,.2)],0.1,0);willow(s,120,1050,600,60,.9);boulder(s,980,1080,120,200);ground(s,1010,.4,14,60);[blots(s,880+i*70,1090,46,22,14,14,.8,'R') for i in range(3)];return end(s,.6,1060,.2)
-def fire():
-    s=Sheet(W,H,125);crags(s,560,960,700,230,.98,240,4,.6);crags(s,190,960,430,170,.95,150,3,.6);crags(s,940,960,500,160,.95,170,3,.6);r=s.r;cloud(s,-200,1300,980,40,.4)
-    for k,(y0,am,tn) in enumerate(((1010,380,.42),(1070,300,.7),(1130,230,.98))):
-        X=s.X+(s.fbm(150,4)-.5)*190*np.clip((y0-s.Y)/300,0,1.2)+36*np.sin(s.Y/58+k*2);top=np.zeros(W,F)
-        for _ in range(11): px=r.uniform(0,W);top=np.maximum(top,am*r.uniform(.45,1)*np.exp(-np.abs((np.arange(W)-px)/r.uniform(34,70))**1.2))
-        t=np.interp(X.ravel(),np.arange(W),top).reshape(H,W);d=s.Y-(y0-t);m=step(-4,8+30*s.tex(60,4),d);g=np.exp(-np.clip(d,0,None)/(150*(.4+1.1*s.fbm(120,4))));q=m*(1-step(y0-40,y0+90,s.Y+(s.tex(150,4)-.5)*120))*np.clip(.25+.9*g,0,1)*tn*(.72+.5*s.tex(70,5));s.D*=1-q*.85;s.lay(q,'R')
-    for i in range(60): x=r.uniform(100,1040);y=r.uniform(240,820);s.lay(disc(s,x,y,r.uniform(1.5,5))*r.uniform(.6,1),'R')
-    s.lay(wash(s,poly(s,[(300,420),(520,60),(860,120),(780,420)]),.34,50,1.,.1));return end(s,.6,1060,.2)
-def heaven():
-    s=Sheet(W,H,3126);r=s.r;sun(s,830,230,58);s.lay(wash(s,np.ones((H,W),F)*(1-step(420,760,s.Y)),.1,60,1.2,.05,1.,320));c=Cam(590,800,96,-.4,dist=13,eye=.4)
-    for X,Y,w,t in ((-5.,5,1.3,.3),(4.9,5.2,1.3,.3),(-3.8,1.6,1.2,.5),(4.2,1.8,1.2,.48)): bh(s,c,X,Y,.2,w,.8,1.1,.9,.34,3,t,1,True,None,.18,GAMBOGE)
-    bh(s,c,0,0,0,2.2,1.25,1.3,1.2,.48,5,1.,2,True,None,.26,GAMBOGE)
-    for (x,y,z,t) in ((210,650,60,.4),(900,680,64,.42),(360,820,96,.62),(820,830,104,.7),(560,930,120,.8),(170,1000,110,.7),(980,1030,116,.72),(560,1110,130,.55)): billow(s,x,y,z,t)
-    birds(s,220,300,7,11);crane_(s,320,420);return end(s,.5,1050)
 def crane_(s,x,y):
     """A crane going over: two wings and a neck."""
     ln(s,[(x-70,y-40,.05),(x-34,y-30,1),(x,y,.7)],26,(.05,.8),.6,water=.4);ln(s,[(x+66,y-52,.05),(x+30,y-34,1),(x,y,.7)],24,(.05,.8),.6,water=.4);ln(s,[(x-70,y-40,.8),(x-86,y-32,.05)],18,.1);ln(s,[(x+66,y-52,.8),(x+84,y-46,.05)],16,.1);ln(s,[(x-6,y+4,1),(x+26,y+10,.7),(x+54,y+4,.4)],9,.1,.9);ln(s,[(x+50,y+3,.8),(x+57,y+3,1)],7,0,1,'R');ln(s,[(x-4,y+4,.8),(x-46,y+18,.2)],5,.1)
-def nantian():
-    s=Sheet(W,H,3127);r=s.r;sun(s,830,240,58);s.lay(wash(s,np.ones((H,W),F)*(1-step(420,760,s.Y)),.12,60,1.2,.05,1.,320));c=Cam(570,860,150,-.2,dist=11,eye=.6);cb=Cam(620,700,56,-.4,dist=16,eye=.4);bh(s,cb,0,6,1.2,2.2,1.2,1.2,1.1,.46,5,.32,2,True,None,.24,GAMBOGE);arch(s,c,0,0,2.1,2.9,'天門',1.,True,GAMBOGE,False)
-    for (x,y,z,t) in ((200,720,64,.42),(930,740,70,.45),(370,860,96,.6),(800,880,104,.68),(560,960,116,.78),(180,1040,110,.7),(980,1060,112,.7),(580,1130,124,.55)): billow(s,x,y,z,t)
-    crane_(s,250,400);birds(s,860,420,5,9);return end(s,.5,1050)
 def falls():
     s=Sheet(W,H,128);r=s.r;back(s,330,220,.2);x=580;n=np.arange(W)
     for side,tn in ((-1,.97),(1,.98)):   # two cliffs, and the gap the water found
@@ -346,7 +328,87 @@ def yuan_snow():
     P=[(500,1210,1.2),(640,1080,.8),(560,960,.4)];ln(s,P,80,(.6,.98),.22,water=.5);walker(s,620,1050,78,True,None,True);ln(s,[(606,992,.6),(622,998,1),(640,990,.4)],11,0,1,'R')
     for i in range(190): m=disc(s,r.uniform(0,W),r.uniform(0,H),r.uniform(1.6,5.5));s.D*=1-m*.95
     return end(s,.5,1090,.2)
-ALL='shan jiang mei hills sea lake bridge ferry gate street square hall palace temple tower pagoda village forest zhulin tao feng road terrace desert graves camp garden fire heaven nantian falls cave deep room tavern forge herbs books counter bars altar fingers ghostgate abyss angler yuan_snow'.split()
+# ---------- clouds, fire, and the great scenes that have a picture of their own (owner 2026-12-24: 「之後不同的特別場地會有特有的畫」)
+HEMP=(92,150,198)
+def cloudsea(s,layers,tone=.26):
+    """Clouds as the old painters had them: they are the bare paper, and only the air behind their heads is washed grey (烘雲)."""
+    r=s.r;x=np.arange(W)
+    for y,amp,t in layers:
+        top=np.full(W,float(y),F)
+        for _ in range(9): c,w_=r.uniform(-60,W+60),r.uniform(70,190);top=np.minimum(top,y-amp*r.uniform(.35,1)*np.sqrt(np.clip(1-((x-c)/w_)**2,0,1)))
+        top=cv2.GaussianBlur(top.reshape(1,-1).astype(F),(0,0),13).ravel();d=s.Y-top[None,:]+(s.fbm(60,4)-.5)*46+(s.fbm(16,3)-.5)*9;b=s.fbm(170,4)
+        s.lift(step(-3,16+30*b,d)*.97);s.lay(step(-120,-2,d)*(1-step(-3,5,d))*tone*t*(.25+1.2*b));s.lay(step(50,190,d)*(1-step(200,330,d))*.16*t*step(.4,.65,s.fbm(210,4,ax=1,ay=2.2)))
+def heaven():
+    s=Sheet(W,H,3126);r=s.r;s.lay(wash(s,np.ones((H,W),F)*(1-step(420,760,s.Y)),.1,60,1.2,.05,1.,320));tint(s,(1-step(300,720,s.Y))*(.3+.7*s.fbm(300,4)),(172,122,58),.22);c=Cam(590,800,96,-.4,dist=13,eye=.4);sun(s,850,220,50)
+    for X,Y,w,t in ((-5.,5,1.3,.3),(4.9,5.2,1.3,.3),(-3.8,1.6,1.2,.5),(4.2,1.8,1.2,.48)): bh(s,c,X,Y,.2,w,.8,1.1,.9,.34,3,t,1,True,None,.18,GAMBOGE)
+    cloudsea(s,((690,80,.6),));bh(s,c,0,0,0,2.2,1.25,1.3,1.2,.48,5,1.,2,True,None,.26,GAMBOGE);cloudsea(s,((835,110,.9),(950,120,1.),(1070,110,.8)));birds(s,220,300,7,11);crane_(s,320,420);return end(s,.4,1080)
+def nantian():
+    s=Sheet(W,H,3127);r=s.r;s.lay(wash(s,np.ones((H,W),F)*(1-step(420,760,s.Y)),.1,60,1.2,.05,1.,320));tint(s,(1-step(300,720,s.Y))*(.3+.7*s.fbm(300,4)),(172,122,58),.22);c=Cam(570,860,150,-.2,dist=11,eye=.6);cb=Cam(620,700,56,-.4,dist=16,eye=.4);bh(s,cb,0,6,1.2,2.2,1.2,1.2,1.1,.46,5,.32,2,True,None,.24,GAMBOGE);cloudsea(s,((720,60,.5),));arch(s,c,0,0,2.1,2.9,'天門',1.,True,GAMBOGE,False)
+    cloudsea(s,((880,100,.9),(980,120,1.),(1090,100,.8)));crane_(s,250,400);birds(s,860,420,5,9);return end(s,.4,1080)
+def flames(s,y0,hi,t,cells=9):
+    r=s.r;x=np.arange(W);h=np.full(W,hi*.22,F)
+    for _ in range(cells): c=r.uniform(-20,W+20);h=np.maximum(h,hi*r.uniform(.45,1)*np.exp(-((x-c)/r.uniform(40,95))**2))
+    h=cv2.GaussianBlur(h.reshape(1,-1).astype(F),(0,0),16).ravel();v=np.clip((y0-s.Y),0,None)
+    X=np.clip(s.X+(s.fbm(120,4)-.5)*(50+v*.42)+26*np.sin(s.Y/88+s.X/240),0,W-1);H_=np.interp(X.ravel(),x,h).reshape(s.D.shape);u=(y0-s.Y)/H_
+    n=np.clip(cv2.remap(s.fbm(44,4,ax=.42,ay=1.7),X.astype(F),s.Y,cv2.INTER_LINEAR),0,1);f=step(.0,.42,.95-u+(n-.5)*1.5+.35*step(.45,.0,u))*step(-.35,.12,u+(s.fbm(120,3)-.5)*.3);k=f*t*(.3+.95*np.clip(1-np.abs(u-.45),0,1)*(.55+.9*n));core=f*np.exp(-((u-.12)/.3)**2)*step(.3,.6,n)
+    s.D*=1-f*.7;s.R*=1-core*.65;s.lay(np.clip(k*(1-core*.7),0,.95),'R');tint(s,core,(70,160,226),.85*t)
+def fire():
+    s=Sheet(W,H,125);r=s.r;s.lay(wash(s,poly(s,[(260,500),(420,120),(700,40),(900,160),(860,520)]),.3,60,1.1,.1));crags(s,560,960,700,230,.98,240,4,.6);crags(s,190,960,430,170,.95,150,3,.6);crags(s,940,960,500,160,.95,170,3,.6);tint(s,step(.04,.4,s.D)*step(380,620,s.Y),(62,98,170),.38)
+    flames(s,1010,430,.6,8);s.lay(hill(s,ridge(s,1010,46,190),.75,120,2,.5));flames(s,1130,330,.92,8)
+    for _ in range(46): x=r.uniform(120,1020);y=r.uniform(260,800);z=r.uniform(1.4,4);ln(s,[(x,y,.9),(x+r.normal(3,4),y-z*4,.1)],z*1.6,0,.9,'R')
+    return end(s,.6,1090,.2)
+def chair(s,c,x,y,d,t):
+    """An armchair facing the aisle; d: which way."""
+    a=.38;st(s,c(x+d*a,y-a,0),c(x+d*a,y-a,1.35),12,(.0,.4),t);st(s,c(x+d*a,y+a,0),c(x+d*a,y+a,1.35),10,(.0,.4),t);q=[c(x+d*a,y-a,.72),c(x+d*a,y+a,.72),c(x+d*a,y+a,1.35),c(x+d*a,y-a,1.35)];bare(s,q,1.5);tint(s,poly(s,q),OCHRE,.5);s.lay(poly(s,q)*.62*t);ln(s,[(*c(x+d*a,y-a-.08,1.38),.6),(*c(x+d*a,y,1.44),1),(*c(x+d*a,y+a+.08,1.38),.6)],17,(.0,.3),t)
+    q=[c(x+d*a,y-a,.62),c(x-d*a,y-a,.62),c(x-d*a,y+a,.62),c(x+d*a,y+a,.62)];bare(s,q,1.5);s.lay(poly(s,q)*.5*t);k=c.k*c.d/(c.d+y)*.085
+    st(s,c(x-d*a,y-a,0),c(x-d*a,y-a,.62),k,(.0,.4),t);[ln(s,[(*c(x+d*a,y+g*a,.98),1),(*c(x-d*a*.7,y+g*a,.98),.9),(*c(x-d*a,y+g*a,.62),.7)],k,(.0,.4),t) for g in (1,-1)];st(s,c(x-d*a,y-a,.6),c(x+d*a,y-a,.6),k,(.0,.4),t)
+def juyi():
+    # 梁山泊聚義廳: the apricot banner 替天行道, two rows of armchairs, fire in the braziers
+    s=Sheet(W,H,7001);r=s.r;c=Cam(560,840,205,0,dist=5.2,eye=1.55);chamber(s,c,2.7,5.2,3.1,None,tone=.9,beams=3)
+    for y,t in ((4.4,.6),(2.6,.8),(.8,.97)): [ln(s,[(*c(g*2.25,y,0),1),(*c(g*2.25,y,2.95),.9)],c.k*.24*c.d/(c.d+y),(.05,.6),t,side=.35*g,water=.2) for g in (-1,1)]
+    a,b,e,d_=c(-.62,5,3.0),c(.62,5,3.0),c(.6,5,.95),c(-.6,5,1.0);q=[a,b,(e[0]+5,e[1]-8),((e[0]+d_[0])/2,e[1]+14),(d_[0]-4,d_[1])];p=s.warp(poly(s,q),5,46);s.lift(p);tint(s,p,(64,158,226),.9);s.lay(p*(.05+.3*step(.5,.75,s.fbm(60,4,ax=2,ay=.4))));ln(s,[(a[0]-16,a[1],1),(b[0]+16,b[1],1)],11,(.0,.3),.97)
+    z=(e[1]-a[1])/4.5
+    for i,ch in enumerate('替天行道'): g=glyph(s,FONT,ch,z*.86,(a[0]+b[0])/2,a[1]+z*(.72+i*.98));s.lay(blur(g,.8)*.95);s.words=np.maximum(getattr(s,'words',0),blur(g,.8)*.95)
+    for y,t in ((3.9,.6),(2.6,.78),(1.3,.95)): [chair(s,c,g*1.35,y,g,t) for g in (-1,1)]
+    chair_=c(0,4.3,0)
+    for g in (-1,1):
+        x,y=c(g*.78,3.9,0);k=.8;ln(s,[(x-26*k,y,1),(x,y-52*k,.8),(x+26*k,y,1)],6,(.0,.4),.95);p=[(x-34*k,y-74*k),(x+34*k,y-74*k),(x+20*k,y-50*k),(x-20*k,y-50*k)];s.lay(roll_(s,p)*.96)
+        for i in range(9): u=r.uniform(-24,24)*k;h=r.uniform(26,66)*k;ln(s,[(x+u,y-74*k,1),(x+u*.7+r.normal(0,4),y-74*k-h*.55,.8),(x+u*.3+r.normal(0,6),y-74*k-h,.05)],15*k,(.0,.5),.85,'R' if i%2 else 'D') if i%2 else tint(s,ribbon(s,[(x+u,y-72*k,1),(x+u*.5,y-74*k-h*.7,.2)],18*k),GAMBOGE,.95)
+    mist(s,1010,60,.7);return end(s,.4,1060,.25)
+def roll_(s,p,f=1.5): return np.clip(blur(poly(s,p),f)*1.1,0,1)
+def warship(s,x,y,z,t):
+    p=path([(x-z,y-z*.2,1),(x-z*.7,y+z*.08,1),(x+z*.7,y+z*.08,1),(x+z,y-z*.24,1),(x+z*.6,y-z*.1,1),(x-z*.6,y-z*.1,1),(x-z,y-z*.2,1)],6)[:,:2];s.lay(roll_(s,p,1)*t);q=[(x-z*.42,y-z*.12),(x+z*.42,y-z*.12),(x+z*.36,y-z*.34),(x-z*.36,y-z*.34)];s.lay(roll_(s,q,1)*t*.6);ln(s,[(x-z*.5,y-z*.35,.3),(x,y-z*.42,1),(x+z*.5,y-z*.35,.3)],z*.09,0,t)
+    st(s,(x,y-z*.3),(x,y-z*1.35),max(1.6,z*.045),(.0,.4),t);w_=z*.42;S=[(x+z*.03,y-z*1.3),(x+w_,y-z*1.2),(x+w_*1.1,y-z*.55),(x+z*.03,y-z*.5)];m=s.warp(poly(s,S),2,20);s.lift(m*.8);tint(s,m,HEMP,.35);s.lay(m*t*.22);[ln(s,[(x+z*.03,y-z*(1.3-i*.2),.7),(x+w_*1.05,y-z*(1.2-i*.165),.7)],1.6,(.0,.5),t*.7) for i in range(5)];d=disc(s,x-z*.3,y-z*.42,max(3.,z*.07));s.lift(d);tint(s,d,GAMBOGE,1.)
+def chibi():
+    # 赤壁: Cao's ships chained along the north shore, lamps for miles; one small boat of straw men in midstream, a red cliff on this side
+    s=Sheet(W,H,7002);r=s.r;s.lay(hill(s,ridge(s,360,190,340),.17,170,5));s.lay(hill(s,ridge(s,500,110,260),.32,110,3,.6,0,.45));mist(s,596,40,.95);yy=ridge(s,610,16,150);s.lay(hill(s,yy,.45,40,2,.4))
+    X=np.linspace(70,1050,8)
+    for i,x in enumerate(X): warship(s,x,682+8*np.sin(i*1.7),80+9*np.sin(i*2.3),.72)
+    ln(s,[(x,688+8*np.sin(i*1.7)+(5 if i%2 else 0),.8) for i,x in enumerate(X)],4,(.0,.6),.7)
+    for i in range(26): x=r.uniform(40,1090);y=r.uniform(590,612);d=disc(s,x,y,r.uniform(2,3.6));s.lift(d);tint(s,d,GAMBOGE,1.)
+    for i in range(24): x=X[i%8]+r.normal(0,8);ln(s,[(x-20,716+r.uniform(0,40),.05),(x,718+r.uniform(0,40),1),(x+22,717+r.uniform(0,40),.05)],5,(.3,.9),.3,water=.4)
+    tint(s,step(680,820,s.Y)*(1-step(1090,1190,s.Y))*(.4+.8*s.fbm(220,4)),(172,122,58),.34);water(s,760,1180,n=60,t=.5)
+    for k,(y,a) in enumerate(((860,24),(960,34),(1080,44))): x=np.linspace(-40,1160,16);ln(s,[(q,y+a*np.sin(q/95+k*1.7)*.5,.5+.5*np.sin(q/60+k)**2) for q in x],13+4*k,(.2,.97),.42,side=.3,water=.5)
+    q=[(1180,470),(1060,440),(960,520),(930,640),(880,760),(860,900),(810,1010),(1180,1080)];p=s.warp(blur(poly(s,q),2),20,90);s.lift(p);s.lay(wash(s,p,.8,8,.3,.4,1.,120)*(1-.75*step(900,1040,s.Y)));tint(s,p*(1-step(880,1020,s.Y)),(66,84,176),.6)
+    for i in range(16): x=r.uniform(900,1120);y=r.uniform(560,860);ln(s,[(x,y,.3),(x-r.uniform(4,20),y+r.uniform(50,120),1),(x-r.uniform(10,36),y+r.uniform(130,210),.1)],r.uniform(5,14),(.1,.85),.7,water=.2)
+    pine(s,1010,470,230,-.2);boat_m(s,400,1010,120)
+    for i,x in enumerate((332,366,434,468)): y=1000-abs(x-400)*.16;ln(s,[(x,y,1),(x+2,y-34,1),(x,y-60,.5)],15,(.1,.6),.5);tint(s,ribbon(s,[(x,y,1),(x+2,y-34,1),(x,y-60,.5)],18),HEMP,.8);s.lay(disc(s,x,y-68,8)*.6);tint(s,disc(s,x,y-68,9),HEMP,.8);ln(s,[(x-15,y-40,.5),(x+16,y-43,.5)],5,(.0,.5),.7)
+    birds(s,300,250,6,9);return end(s,.4,1100,.25)
+def lingtai():
+    # 靈臺方寸山，斜月三星洞: the stele on the cliff, the shut door, a slanting moon and three stars
+    s=Sheet(W,H,7003);r=s.r;s.lay(hill(s,ridge(s,340,230,330),.16,170,5));mist(s,640,60,.9);crags(s,210,900,520,170,.4,170,3,.5);mist(s,780,46,.9)
+    q=[(420,1010),(440,820),(500,640),(560,470),(660,360),(800,320),(960,340),(1160,300),(1180,1100),(420,1100)];p=s.warp(blur(poly(s,q),2),24,100);s.lift(p);s.lay(wash(s,p,.62,10,.3,.4,1.,150)*(1-.5*step(880,1060,s.Y)));tint(s,p*step(.45,.7,s.fbm(150,4)),(132,156,92),.45)
+    for i in range(34): x=r.uniform(500,1110);y=r.uniform(420,820);ln(s,[(x,y,.3),(x-r.uniform(2,22),y+r.uniform(50,130),1),(x-r.uniform(6,40),y+r.uniform(140,250),.1)],r.uniform(6,18),(.1,.85),r.uniform(.4,.85),side=-.3,water=.25)
+    d=[(720,960),(722,800),(752,742),(800,722),(848,742),(878,800),(880,960)];s.lay(roll_(s,(d),3)*.98);dd=[(742,960),(744,806),(768,764),(800,750),(832,764),(856,806),(858,960)];m=roll_(s,(dd),1.5);s.lift(m);tint(s,m,OCHRE,.7);s.lay(m*(.32+.3*s.fbm(40,4)));ln(s,[(800,752,.8),(800,958,1)],5,(.0,.3),.95);[ln(s,[(800+g*13+np.cos(t)*8,868+np.sin(t)*9,.9) for t in np.linspace(0,6.3,9)],3.4,0,.95) for g in (-1,1)]
+    q=[(556,966),(566,560),(588,530),(640,526),(662,552),(668,966)];p=s.warp(roll_(s,(q),1.2),3,40);s.lift(p);s.lay(p*(.16+.34*step(560,680,s.X))*(.7+.6*s.fbm(50,4)));ln(s,[(*a,.8) for a in (q)],6,(.0,.6),.9);b=[(540,962),(688,962),(700,1000),(530,1000)];s.lay(roll_(s,b)*.8)
+    for x,w in ((637,'靈臺方寸山'),(594,'斜月三星洞')): 
+        for i,ch in enumerate(w): k=blur(glyph(s,FONT,ch,44,x,592+i*74),.6)*.95;s.lay(k);s.words=np.maximum(getattr(s,'words',0),k)
+    n=step(-60,60,960-s.Y+(s.fbm(160,4)-.5)*70);yy=ridge(s,990,18,170);s.lay(hill(s,yy,.6,120,2,.5));P=[(560,1230,1.5),(700,1110,.9),(780,1030,.5),(800,972,.35)];s.D*=1-blur(s.warp(ribbon(s,P,140),10,60),6)*.8
+    x,y=300,210;o=disc(s,x,y,62)*(1-disc(s,x+30,y-14,60));s.lay(np.clip(blur(disc(s,x,y,64),40)-o,0,1)*.25);s.lift(blur(o,1));tint(s,o,(150,204,232),.95)
+    for a,b_ in ((420,150),(470,232),(392,300)): k=disc(s,a,b_,7);s.lay(np.clip(blur(k,12)*3,0,.2));s.lift(blur(k,.8));tint(s,k,(150,204,232),.95)
+    pine(s,960,360,300,-.22);crane_(s,360,560)
+    return end(s,.4,1100,.25)
+ALL='shan jiang mei hills sea lake bridge ferry gate street square hall palace temple tower pagoda village forest zhulin tao feng road terrace desert graves camp garden fire heaven nantian falls cave deep room tavern forge herbs books counter bars altar fingers ghostgate abyss angler yuan_snow juyi chibi lingtai'.split()
 if __name__=='__main__':
     import os,traceback;out=os.environ.get('INK_OUT','/tmp/nb');os.makedirs(out,exist_ok=True)
     for n in sys.argv[1:] or ALL:

@@ -292,4 +292,5 @@ def soften(s,thin=.45,lost=1.4,cell=130):
     k=step(.3,.52,s.fbm(cell,4));e=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9))
     for n in ('D','R'):
         d=getattr(s,n);body=blur(cv2.morphologyEx(d,cv2.MORPH_OPEN,e),1.2);line=np.clip(d-body,0,None);d=body+line*(1-thin*(1-.55*k));run=s.warp(blur(d,lost),3,12);setattr(s,n,(d*k+run*(1-k)).astype(F)) # it runs along the fibres, it does not go out of focus
+    if hasattr(s,'words'): s.D=np.maximum(s.D,s.words) # what is written stays legible
     return s

@@ -13,7 +13,8 @@ export type Picture = (typeof PLACES)[number] | `p-${Who}`;
 export type Who = (typeof PEOPLE)[number];
 
 /** Places with a picture of their own (owner 2026-12-24: 「之後不同的特別場地會有特有的畫」): the Chinese name of the room, or 「地方|房間」, and the picture. */
-const OWN: Record<string, (typeof PLACES)[number]> = {};
+const OWN: Record<string, (typeof PLACES)[number]> = { 聚義廳: "juyi", "赤壁|長江": "chibi", "赤壁|曹營水寨": "chibi", "赤壁|江心": "chibi", "赤壁|南岸": "chibi", "赤壁|江邊碼頭": "chibi",
+  斜月三星洞: "lingtai", "靈臺方寸山|洞府外": "lingtai", "靈臺方寸山|山崖": "lingtai" };
 
 const PLAIN: Record<Subject, (typeof PLACES)[number][]> = {
   peak: ["shan"], hills: ["hills"], sea: ["sea"], river: ["jiang"], lake: ["lake"], gate: ["gate"], street: ["street"], square: ["square"], hall: ["hall"], palace: ["palace"], temple: ["temple"],
@@ -23,7 +24,7 @@ const PLAIN: Record<Subject, (typeof PLACES)[number][]> = {
 };
 const TRADES: Record<Trade, (typeof PLACES)[number]> = { forge: "forge", herbs: "herbs", counter: "counter", books: "books", bars: "bars", kitchen: "tavern", bed: "room" };
 /** Out of doors, where snow, bamboo or blossom may take over the picture. */
-const OPEN = new Set<Subject>(["peak", "hills", "forest", "road", "village", "garden", "river", "lake", "terrace"]), WRITTEN = new Set<string>(["gate", "square", "hall", "nantian", "ghostgate", "tavern", "herbs", "books", "counter"]);
+const OPEN = new Set<Subject>(["peak", "hills", "forest", "road", "village", "garden", "river", "lake", "terrace"]), WRITTEN = new Set<string>(["gate", "square", "hall", "nantian", "ghostgate", "tavern", "herbs", "books", "counter", "juyi", "lingtai"]);
 
 /** The picture of a place, and whether it hangs the other way round: two villages need not be the same village. */
 export function pictureOf(name: string, desc: string, place: string, kind: string): { pic: Picture; turned: boolean } {
@@ -85,7 +86,7 @@ export function sceneryOf(name: string, desc: string, place: string, kind: strin
 /** How far down each picture the thing lies that one should see: scene.ts brings it to the open part of the page (owner 2026-12-24: 「太低」). */
 const FOCUS: Record<string, number> = { shan: 0.38, jiang: 0.5, mei: 0.42, hills: 0.56, sea: 0.62, lake: 0.6, bridge: 0.62, ferry: 0.68, gate: 0.5, street: 0.6, square: 0.58, hall: 0.6, palace: 0.55, temple: 0.57, tower: 0.56,
   pagoda: 0.52, village: 0.62, forest: 0.45, zhulin: 0.5, tao: 0.5, feng: 0.55, road: 0.58, terrace: 0.6, desert: 0.55, graves: 0.66, camp: 0.62, garden: 0.6, fire: 0.55, heaven: 0.5, nantian: 0.45, falls: 0.45, cave: 0.55,
-  deep: 0.52, room: 0.44, tavern: 0.44, forge: 0.44, herbs: 0.44, books: 0.45, counter: 0.44, bars: 0.44, altar: 0.55, fingers: 0.48, ghostgate: 0.56, abyss: 0.66, angler: 0.55, yuan_snow: 0.64 };
+  deep: 0.52, room: 0.44, tavern: 0.44, forge: 0.44, herbs: 0.44, books: 0.45, counter: 0.44, bars: 0.44, altar: 0.55, fingers: 0.48, ghostgate: 0.56, abyss: 0.66, angler: 0.55, yuan_snow: 0.64, juyi: 0.48, chibi: 0.66, lingtai: 0.6 };
 export const focusOf = (p: Picture): number => FOCUS[p] ?? (p.startsWith("p-") ? 0.66 : 0.55);
 /** The part of a person's picture that must be seen when one speaks with him or fights him: from the top of his head to the ground he stands on. */
 const SPAN: Record<string, [number, number]> = { "p-qin": [0.24, 0.56], "p-she": [0.24, 0.8], "p-fu": [0.13, 0.7], "p-yu": [0.42, 0.9], "p-zei": [0.32, 0.72], "p-shou": [0.5, 0.94], "p-lao": [0.55, 0.88], "p-yue": [0.55, 0.88], "p-gai": [0.55, 0.88], "p-zhou": [0.52, 0.9], "p-gong": [0.34, 0.9], "p-tong": [0.5, 0.9] };

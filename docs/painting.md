@@ -62,3 +62,9 @@ At night only yellow of the gamboge kind glows (lamps, fires, eyes); ochre is wo
 ## The last wash (owner 2026-12-24)
 Every place gets `soften` (ink.py, called by export.py) after it is painted, and so do the snake, the bird and the boatman (`soften_end`): thin hard lines give way more than masses, and an edge is firm in one place and runs along the fibres in
 another. Do not blur more to get it softer: past `lost` 2 or so it looks like a photograph out of focus, not like ink. In 2026-12-24 the red flags of street, ferry and road and the suns of ferry, palace, tower, terrace and abyss were taken out: they said nothing.
+
+## Clouds, fire, and the great scenes (owner 2026-12-24)
+- Clouds (`cloudsea`) are bare paper; only the air behind their heads is washed grey (烘雲托月). Never draw rings.
+- Fire (`flames`) is one wet red that climbs and tears, straw-yellow at its foot.
+- 聚義廳 (`juyi`), 赤壁 (`chibi`), 斜月三星洞 (`lingtai`) have a picture of their own, made after the room's words; `OWN` in sights.ts says which room shows it. To add one: a function in places.py, its name in `ALL`, a line in `OWN`, its height in `FOCUS`.
+- Writing that must stay legible after the last wash goes into `s.words`.

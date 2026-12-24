@@ -34,7 +34,7 @@ body[data-sky="dusk"] .paint { background: linear-gradient(180deg, #38344a, #644
 @keyframes coming { from { opacity: 0; } }
 /* names in the hand of a brush, written down the edge of the picture */
 .himname { position: absolute; left: 14px; font: 400 32px/1.12 var(--brush); letter-spacing: .04em; writing-mode: vertical-rl; color: var(--ink); text-shadow: 0 0 8px var(--halo), 0 0 3px var(--halo); }
-html[lang="en"] .himname { writing-mode: horizontal-tb; font-size: 23px; font-weight: 600; letter-spacing: 0; right: 16px; }
+html[lang="en"] .himname { writing-mode: horizontal-tb; font-size: 21px; line-height: 1.18; font-weight: 600; letter-spacing: 0; width: min(37%, 210px); overflow-wrap: break-word; text-wrap: balance; }
 body.withhim .scenehead > * { visibility: hidden; }
 
 /* the top: name, world, hour; no frames */

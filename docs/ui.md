@@ -253,3 +253,4 @@ While somebody's menu is open his picture stands above it (`near`, `spanOf`), an
 - The large map and the arrows (owner 2026-12-24: 「地圖跳左出黎，都要可以繼續控制方向」): the map opens above the buttons, not over them. The arrows, and a drag on the map
   or beside it, walk with the map open and it follows; a tap on a square still walks there and puts it away. Where there is no height for both (a phone on its side) it covers the
   buttons as before, and the drag still walks. The buttons under it follow what is here (`underMap`); set upon, the map goes.
+- Someone's name beside his picture: written down the left edge in Chinese; in English it is broken into short lines in a column of its own (37%), the picture standing to the right of it, so a long name (The woman with the baby) never lies over him.

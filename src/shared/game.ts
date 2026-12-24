@@ -1,7 +1,7 @@
 // All game rules. Every change to the game goes through apply(), as a plain-data Action,
 // so the same code can later run on a host and receive actions over the network.
 import type { PerformDef } from "./skills.js";
-import { FORMS, SEEN_THROUGH, STALE, STALE_MAX, counterOf, formOf, type Form } from "./forms.js";
+import { FORMS, SEEN_THROUGH, STALE, STALE_MAX, counterOf, formOf, type Form, type Grade } from "./forms.js";
 import { asYou } from "./english.js";
 import { C, DUG_TILE } from "./content.js";
 import { CURRENT_GEN, World, key } from "./world.js";
@@ -41,7 +41,7 @@ import { sagaAct, sagaGuest, sagaRules, sagaStep } from "./rules/saga.js";
 import { recallRules } from "./rules/recall.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, gapOf, guardOf, partyRules } from "./rules/party.js";
 import { asEnded, choose, taleArrive, taleHint, taleTick } from "./rules/tale.js";
-import { answerOf, bodyRules, catchCondition, conditionTick, drinkFrom, hurtPools, mealOf, mealTick, performsOf, stagger, startMeal, unleash } from "./rules/body.js";
+import { answerOf, bodyRules, catchCondition, conditionTick, drinkFrom, easily, hurtPools, mealOf, mealTick, performsOf, stagger, startMeal, unleash } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, deeper, lessonPot, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
 import { attackBasic, phrase, potCap, strike, type Fighter } from "./combat.js";
@@ -262,6 +262,8 @@ export interface GameEvent {
   /** A blow seen by one of the fighters: "me" when it is that player's own blow, "foe" when it falls on them, so the
    *  screen can set the two apart (owner 2026-12-17: 「敵我的形容文字打時應該不同」). Never changes game state. */
   side?: "me" | "foe";
+  /** This line opens a 絕招: which, how great, how many blows landed, and whether it came of itself. For the screen only. */
+  art?: { name: string; form: Form; grade: Grade; hits: number; easy?: boolean };
   /** A chapter of a 話本 reached (`ch`, or -1 for the book's opening at the storyteller): the screen opens it to read. */
   saga?: { id: string; ch: number };
   /** A scene of a story told to one player (a 迷題 come true, a chapter's small thing): it stays on the screen until tapped. */
@@ -1913,9 +1915,9 @@ export class Game {
 
   /** Show a combat line ($N a, $n d) to both sides and to the room. */
   /** (also used by rules/*) */
-  fightText(a: Fighter, d: Fighter, text: string): void {
-    if (a.player) this.emit({ to: a.id, text: phrase(text, a, d, a.id), side: "me" });
-    if (d.player) this.emit({ to: d.id, text: phrase(text, a, d, d.id), side: "foe" });
+  fightText(a: Fighter, d: Fighter, text: string, art?: GameEvent["art"]): void {
+    if (a.player) this.emit({ to: a.id, text: phrase(text, a, d, a.id), side: "me", ...(art ? { art } : {}) });
+    if (d.player) this.emit({ to: d.id, text: phrase(text, a, d, d.id), side: "foe", ...(art ? { art } : {}) });
     this.emit({ at: [d.x, d.y], not: [a.id, d.id], text: phrase(text, a, d) });
   }
 
@@ -1996,11 +1998,14 @@ export class Game {
       if (a.player && a.m.spent) { delete a.m.spent; continue; }
       if (a.player) a.m.streak = a.m.stance ? (a.m.streak ?? 0) + 1 : 0;
       if (!a.player && this.npcPerform(a, dd)) continue;
-      const blow = strike(a, dd, () => this.rand());
-      this.fightText(a, d, blow.text);
-      if (blow.rebound && a.m.qi.cur <= 0) { this.knockOut(a); continue; }
-      if (blow.condition) this.fightText(a, d, C.conditions.get(blow.condition)?.start.replace(/\$N/g, "$n") ?? "");
-      if (!blow.hit) continue;
+      const own = a.player ? easily(this, a, dd) : undefined;
+      if (own === undefined) {
+        const blow = strike(a, dd, () => this.rand());
+        this.fightText(a, d, blow.text);
+        if (blow.rebound && a.m.qi.cur <= 0) { this.knockOut(a); continue; }
+        if (blow.condition) this.fightText(a, d, C.conditions.get(blow.condition)?.start.replace(/\$N/g, "$n") ?? "");
+        if (!blow.hit) continue;
+      } else if (a.m.qi.cur <= 0) { this.knockOut(a); continue; } else if (!own) continue;
       if (!kill && d.m.qi.cur < d.m.qi.max / 2) {
         delete a.m.fight;
         if (d.m.fight?.target === a.id) delete d.m.fight;

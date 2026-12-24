@@ -1,5 +1,6 @@
 // Browser client: a MUD-style text screen. Typed or tapped commands become Actions;
 // everything shown is read from the shared game state.
+import { readyMoves, showMove } from "./flash.js";
 import { mark, repaint, setOpening, setPerson, setScene } from "./scene.js";
 import { boxName, boxNote } from "../shared/rules/society.js";
 import { FEEDBACK_REPLIES } from "../shared/data/feedback.js";
@@ -149,7 +150,7 @@ function fightMode(): void {
   if (on === fightPanel) return;
   fightPanel = on;
   clearTimeout(fightEndTimer);
-  if (on) { const foe = game.npcsAt(me().x, me().y).find((n) => n.s.id === me().martial?.fight?.target); if (foe) setPerson(foe.def, foe.def.name); }
+  if (on) { const foe = game.npcsAt(me().x, me().y).find((n) => n.s.id === me().martial?.fight?.target); if (foe) setPerson(foe.def, foe.def.name); readyMoves(); }
   else setPerson();
   if (on) { document.body.classList.add("fighting"); liveEl.querySelectorAll("p").forEach((x) => x.classList.remove("gone")); return; }
   fightEndTimer = window.setTimeout(() => { document.body.classList.remove("fighting"); for (const c of [...liveEl.children]) if (!c.classList.contains("tale")) c.remove(); }, FIGHT_LINGER);
@@ -1317,7 +1318,7 @@ function showEvents(events: GameEvent[] | undefined): void {
     if (e.channel && tunedOff.has(e.channel)) continue;
     if (e.from && ignored.has(e.from)) continue;
     if (e.channel === "tell" && e.to === ME && e.from) lastTeller = e.from;
-    if (e.side) { outBlow(e.text, e.side); continue; }
+    if (e.side) { outBlow(e.text, e.side); if (e.art && view === "here") showMove(hearsOther ? { ...e.art, name: hear(e.art.name) } : e.art, e.side === "me"); continue; }
     if (e.scene && e.to === ME) { out(e.text, "good tale"); continue; }
     if (e.saga && e.to === ME) { if (e.text) out(e.text, "good"); readSaga(e.saga.id, e.saga.ch); continue; }
     if (e.pending) { pendOn(e.text); continue; }

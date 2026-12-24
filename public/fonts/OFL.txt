@@ -1,3 +1,4 @@
+grass-*.woff2: a subset of Liu Jian Mao Cao, Copyright 2018 The Liu Jian Mao Cao Project Authors (https://www.github.com/googlefonts/liujianmaocao); traditional characters are given its simplified, grass-script forms.
 brush-*.woff2: subsets of Yuji Boku, Copyright 2021 The Yuji Project Authors (https://github.com/Kinutafontfactory/Yuji).
 kai-*.woff2: subsets of LXGW WenKai TC, Copyright 2024 The LXGW WenKai Project Authors (https://github.com/lxgw/LxgwWenkaiTC).
 serif-*.woff2: Copyright 2017-2022 Adobe (http://www.adobe.com/), with Reserved Font Name "Source". Noto is a trademark of Google LLC.

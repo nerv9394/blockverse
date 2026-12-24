@@ -1,5 +1,5 @@
 // The body (ES2 perform, conditions, fill / drink): 絕招, poison and drink, flasks.
-import { STALE, STALE_MAX, isForm, performForm } from "../forms.js";
+import { STALE, STALE_MAX, gradeOf, isForm, performForm, type Form } from "../forms.js";
 import { wornIds } from "./gear.js";
 import { PERFORM_SHEN, stunFor } from "../martial.js";
 import { C } from "../content.js";
@@ -110,22 +110,23 @@ export function weightOf(p: PerformDef): number {
   return n >= 3 ? -50 : n === 2 ? -15 : p.stun || p.condition ? 25 : 35;
 }
 /** The blows of a 絕招 land. One with no trick of its own often leaves what its weapon leaves (`SkillDef.leaves`). */
-export function unleash(g: Game, me: Fighter, first: Fighter, p: PerformDef): void {
-  g.fightText(me, first, p.text.replace(/\$w/g, me.weapon?.name ?? tr("雙手")));
+export function unleash(g: Game, me: Fighter, first: Fighter, p: PerformDef, easy = false): number {
+  const art = { name: p.name, form: performForm(p), grade: gradeOf(p), hits: 0, easy };
+  g.fightText(me, first, p.text.replace(/\$l/g, tr("胸口")).replace(/\$w/g, me.weapon?.name ?? tr("雙手")), art);
   let foe: Fighter | undefined = first, hits = 0;
   // seen before in this fight, it is worth less
-  const seen = Math.min(STALE_MAX, me.m.used?.[p.name] ?? 0), less = seen * STALE;
-  if (me.m.fight) (me.m.used ??= {})[p.name] = (me.m.used[p.name] ?? 0) + 1;
+  const seen = easy ? 0 : Math.min(STALE_MAX, me.m.used?.[p.name] ?? 0), less = seen * STALE + (easy ? EASY_LESS : 0);
+  if (me.m.fight && !easy) (me.m.used ??= {})[p.name] = (me.m.used[p.name] ?? 0) + 1;
   if (seen) g.fightText(me, first, tr("（這一招$n已經見過，有了防備）"));
   for (let i = 0; i < (p.hits ?? 1); i++) {
     const blow = strike(me, foe, () => g.rand(), { hit: (p.hit ?? 0) - less, dmg: (p.dmg ?? 0) - less + weightOf(p), form: performForm(p) });
     g.fightText(me, foe, blow.text);
-    if (blow.hit) hits += 1;
+    if (blow.hit) { hits += 1; art.hits = hits; }
     if (blow.condition) g.fightText(me, foe, C.conditions.get(blow.condition)?.start.replace(/\$N/g, "$n") ?? "");
     foe = g.fighter(foe.id);
     if (!foe || foe.m.qi.cur <= 0) break;
   }
-  if (!foe || !hits) return;
+  if (!foe || !hits) return hits;
   if (p.stun) foe.m.stun = Math.max(foe.m.stun ?? 0, stunFor(foe.m, p.stun));
   const own = attackBasic(me)?.leaves;
   const c = p.condition ?? (p.stun || !own ? undefined : { id: own.id, ticks: own.ticks + 2, chance: 0.5 });
@@ -133,6 +134,23 @@ export function unleash(g: Game, me: Fighter, first: Fighter, p: PerformDef): vo
     catchCondition(foe.m, c.id, c.ticks);
     g.fightText(me, foe, C.conditions.get(c.id)?.start.replace(/\$N/g, "$n") ?? "");
   }
+  return hits;
+}
+
+/** 得心應手 (owner 2026-12-24: 「絕招有可能被動觸發」): one who has a 絕招 at his fingers' ends lets it go now and then without thinking, in place of a plain blow. It takes no
+ *  內力 and leaves the one he keeps in hand as it was, but it is a little less than one meant. The chance in a round, and what more practice adds to it. */
+export const EASY_CHANCE = 0.06, EASY_MORE = 0.06, EASY_LESS = 10;
+/** The blows landed, or undefined when this round is a plain one. */
+export function easily(g: Game, me: Fighter, foe: Fighter): number | undefined {
+  const m = me.m, basic = attackBasic(me); if (!basic) return undefined;
+  // the plain skill has moves of its own, which come to a player only this way
+  const all = [...performsOf(m).filter((x) => x.skill !== basic.id && C.skills.get(x.skill)?.basic?.includes(basic.id)), ...(basic.performs ?? []).map((p) => ({ skill: basic.id, p }))].filter((x) => (m.skills[x.skill]?.lv ?? 0) >= x.p.minLevel);
+  if (!all.length) return undefined;
+  const over = Math.max(...all.map((x) => m.skills[x.skill].lv - x.p.minLevel));
+  if (g.rand() >= EASY_CHANCE + Math.min(EASY_MORE, over / 1000)) return undefined;
+  const way: Form | undefined = m.stance, same = all.filter((x) => performForm(x.p) === way), of = same.length ? same : all;
+  g.fightText(me, foe, tr("$N打得順了，不必多想，一招自然而然便到了手上。"));
+  return unleash(g, me, foe, of[Math.floor(g.rand() * of.length)].p, true);
 }
 
 export function bodyRules(g: Game, p: Player, a: Action): Result | undefined {

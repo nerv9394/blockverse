@@ -54,7 +54,8 @@ export function repaint(): void {
   // The picture is the ground of the whole page (owner 2026-12-24, from his phone: 「圖好像太小了，其實可以佔全背景」). The name, the people and the ways out stand on its sky, what there is to see is told
   // at its foot, and between the two it is clear (the same day: 「地方名佔太多位置，而且人物在下方，一入去就被對白擋晒」). With somebody's menu open it keeps to what the menu leaves.
   const up = headWords(), words = document.querySelector("#scene .scene:not(.wiz) > .desc")?.getBoundingClientRect(), g = head.hidden ? bars : menu ? rise : wizard || fight || !words?.height ? head.getBoundingClientRect().bottom - top : words.top + 10 - top;
-  const from = fit ? 46 : Math.round(shown || wizard ? bars * 0.42 : bars - 34), need = h - from;
+  const room = words?.height && !shown && !wizard && !fit ? words.top - up : 0, lift = Math.round(Math.max(0, Math.min(1, (room - 90) / 110)) * 48); // with room to spare the picture stands higher, its foot above the words (owner 2026-12-24: 「太低」)
+  const from = fit ? 46 : Math.round(shown || wizard ? bars * 0.42 : bars - 34) - lift, need = h - from;
   const cw = Math.round(fit ? Math.min(w * 1.04, ((g - from + 12) * W) / H) : Math.min(w * 1.32, Math.max(w * 1.06, (need * W) / H))), high = Math.round((cw * H) / W), clear = fit ? 4000 : whole ? need : g - from, start = whole ? -40 : wizard || shown ? Math.round(bars) - from : Math.round(up - top) - from;
   const side = fit ? (upright ? 0.62 : 0.5) : 0.54, key = [head.hidden ? "" : v.pic, v.turned, shown && him?.name, night, w, cw, from, clear, start].join("|");
   box.style.setProperty("--g", `${g}px`); if (key === last) return;

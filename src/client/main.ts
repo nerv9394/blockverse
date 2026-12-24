@@ -3105,11 +3105,20 @@ function wizField(placeholder: string, max: number, multi: boolean, onDone: (v: 
   return f;
 }
 
+/** Inside another site's page (itch.io) Safari, and every browser on an iPhone, throws away what a game has stored as soon as it is closed (owner 2026-12-25: 「itch update 過要重建人物？」).
+ *  There a new player is shown the way to a page of its own before he makes anybody. */
+const forgets = ((): boolean => { try { if (window.self === window.top) return false; } catch { /* another site's page */ } const a = navigator.userAgent; return /iP(?:hone|ad|od)/.test(a) || (/Safari\//.test(a) && !/Chrom|Android|Edg/.test(a)); })();
+const HOME_PAGE = "https://blockverse.fangcunjianghu.workers.dev/";
+function ownPage(): HTMLElement {
+  const box = document.createElement("div"), p = document.createElement("p"), a = document.createElement("a"); box.className = "ownpage";
+  p.textContent = tr("在這個瀏覽器裡，嵌在別的網頁中的遊戲存不住進度：關掉就要重來。想慢慢玩，請先在它自己的頁面打開。");
+  a.className = "chip primary"; a.href = HOME_PAGE; a.target = "_blank"; a.rel = "noopener"; a.textContent = tr("在自己的頁面打開"); box.append(p, a); return box;
+}
 function startWizard(): void {
   wizard = { step: "name" };
   cmdEl.placeholder = tr("輸入名稱");
   wizCard(0, tr("你叫什麼名字？"), tr("你的意識慢慢清醒過來……在踏入這個世界之前，先說說你是誰。最多 8 個字（英文字母 16 個），不能有空格或符號。"),
-    [wizField(tr("名字"), 16, false, (v) => wizardInput(v))]);
+    [...(forgets ? [ownPage()] : []), wizField(tr("名字"), 16, false, (v) => wizardInput(v))]);
 }
 
 /** The same step again in the language just chosen, with what was typed or rolled so far. */
@@ -4161,6 +4170,7 @@ function remindBackup(): void {
   if (mode !== "local" || (me()?.martial?.exp ?? 0) < 40) return;
   try { if (localStorage.getItem("blockverse.toldBackup")) return; localStorage.setItem("blockverse.toldBackup", "1"); } catch { return; }
   void navigator.storage?.persist?.().catch(() => false);
+  if (forgets) { out(tr("這個瀏覽器一關掉，進度就會不見。離開前，請到 ☰ → 設定 →「備份」收一份，再到遊戲自己的頁面讀回來：{0}", HOME_PAGE), "sys box"); return; }
   out(tr("進度存在這個瀏覽器裡，太久沒來有可能被手機清掉。☰ → 設定 →「備份」可以自己收一份，也能搬到別的裝置。"), "sys box");
 }
 $("kbHide").onclick = () => setTyping(false);

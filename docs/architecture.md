@@ -165,6 +165,9 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
   gzipped save, the places seen and the public world's uid and key, as a file, a phone's share sheet or the clipboard; read back from the same page, asked twice before it covers a world that is there.
   Told once (`remindBackup`), at 40 經驗. A browser that will not store says so (`saveFailed`). Whoever has the code is that player: the page says to give it to no one.
 
+- Inside itch.io's page Safari (and any browser on an iPhone) keeps what is stored only until it is closed (WebKit: third-party storage is partitioned and ephemeral); it is not the update that
+  clears it. There (`forgets`) the first step of making a character offers the game's own page, and the reminder to back up says so plainly.
+
 ## 公開世界 and the 意見箱 (owner 2026-12-18)
 - One public world on the room server, code `public`, no password (`PUBLIC_*` in server/worker.js): made by itself on the
   first visit, seed `fangcun`, its `gen` fixed when made (the map is never updated), at most `PUBLIC_CAP` 50 people (the

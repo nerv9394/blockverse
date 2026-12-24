@@ -15,7 +15,7 @@ def mark(o,x,y,z):
     return np.clip(np.dstack([p[...,:3]/np.maximum(a,1e-3),255*a[...,0]**.8]),0,255).astype(np.uint8)
 for fn,mod,name in SET:
     f=f'{CACHE}/{name}.png'
-    if fn in only or name in only or not os.path.exists(f): alpha(getattr(mod,fn)(),f,edge=mod is not moves);print('painted',name,flush=True)
+    if fn in only or name in only or not os.path.exists(f): sheet=getattr(mod,fn)();mod is places and soften(sheet);alpha(sheet,f,edge=mod is not moves);print('painted',name,flush=True)
     o=cv2.imread(f,cv2.IMREAD_UNCHANGED)
     if mod is places: o=quiet(o,HUSH.get(name,1.))
     v=o.astype(F);v[...,:3]*=v[...,3:]/255;v=cv2.resize(v,(780,836),interpolation=cv2.INTER_AREA);A=v[...,3:]/255

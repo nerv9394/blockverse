@@ -287,3 +287,9 @@ def behind(s,x,y,r):
     g=cv2.GaussianBlur(c.reshape(1,-1).astype(F),(0,0),r*.4).ravel();best=min(range(int(max(r+20,x-280)),int(min(s.w-r-20,x+280)),10),key=lambda X:abs(X-x)+4*max(0,r+40-min(y,g[X]-r*.3)));y=min(y,float(g[best])-r*.3);return best,y,1-step(-2,3,s.Y-c[None,:])
 def moon(s,x,y,r):
     x,y,seen=behind(s,x,y,r);m=disc(s,x,y,r)*seen;s.lay(np.clip(blur(m,r*.7)-m,0,1)*seen*.34*s.tex(150,4));s.D*=1-m*.95;tint(s,m,(196,226,240),.95)
+def soften(s,thin=.45,lost=1.4,cell=130):
+    """Last of all, water over the whole sheet: a thin hard line gives way more than a mass, and an edge is firm in one place and runs in another (owner 2026-12-24: 「直線太搶」, 「唔駛咁明確線條」)."""
+    k=step(.3,.52,s.fbm(cell,4));e=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9))
+    for n in ('D','R'):
+        d=getattr(s,n);body=blur(cv2.morphologyEx(d,cv2.MORPH_OPEN,e),1.2);line=np.clip(d-body,0,None);d=body+line*(1-thin*(1-.55*k));run=s.warp(blur(d,lost),3,12);setattr(s,n,(d*k+run*(1-k)).astype(F)) # it runs along the fibres, it does not go out of focus
+    return s

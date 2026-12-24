@@ -86,4 +86,4 @@ export function sceneryOf(name: string, desc: string, place: string, kind: strin
 const FOCUS: Record<string, number> = { shan: 0.38, jiang: 0.5, mei: 0.42, hills: 0.56, sea: 0.62, lake: 0.6, bridge: 0.62, ferry: 0.68, gate: 0.5, street: 0.6, square: 0.58, hall: 0.6, palace: 0.55, temple: 0.57, tower: 0.56,
   pagoda: 0.52, village: 0.62, forest: 0.45, zhulin: 0.5, tao: 0.5, feng: 0.55, road: 0.58, terrace: 0.6, desert: 0.55, graves: 0.66, camp: 0.62, garden: 0.6, fire: 0.55, heaven: 0.5, nantian: 0.45, falls: 0.45, cave: 0.55,
   deep: 0.52, room: 0.44, tavern: 0.44, forge: 0.44, herbs: 0.44, books: 0.45, counter: 0.44, bars: 0.44, altar: 0.55, fingers: 0.48, ghostgate: 0.56, abyss: 0.66, angler: 0.55, yuan_snow: 0.64 };
-export const focusOf = (p: Picture): number => FOCUS[p] ?? 0.55;
+export const focusOf = (p: Picture): number => FOCUS[p] ?? (p.startsWith("p-") ? 0.66 : 0.55);

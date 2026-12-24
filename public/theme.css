@@ -27,7 +27,6 @@ button, input, textarea { font-family: inherit; }
 #app > .paint { grid-row: auto; }
 body[data-sky="night"] .paint { background: radial-gradient(circle at 80% 12%, rgba(226, 226, 210, .13), transparent 42%), linear-gradient(180deg, #232b3a, #384459 58%, #2a3343 82%, #242c3a); }
 body[data-sky="dusk"] .paint { background: linear-gradient(180deg, #38344a, #644f50 58%, #453c46 82%, #3a3642); }
-.leaf.moonlit canvas { background: radial-gradient(closest-side at 50% 50%, rgba(233, 226, 207, .92) 46%, rgba(233, 226, 207, .5) 70%, transparent); }
 .leaf { position: absolute; inset: 0; } .leaf canvas { position: absolute; display: block; }
 .leaf canvas.under { -webkit-mask: linear-gradient(rgba(0, 0, 0, var(--over)) calc(var(--top) - 4px), rgba(0, 0, 0, var(--open)) calc(var(--top) + 46px), rgba(0, 0, 0, var(--open)) calc(var(--clear) - 40px), rgba(0, 0, 0, var(--under)) calc(var(--clear) + 14px)); mask: linear-gradient(rgba(0, 0, 0, var(--over)) calc(var(--top) - 4px), rgba(0, 0, 0, var(--open)) calc(var(--top) + 46px), rgba(0, 0, 0, var(--open)) calc(var(--clear) - 40px), rgba(0, 0, 0, var(--under)) calc(var(--clear) + 14px)); }
 :root { --open: .5; } body:is(.looking, .withhim, .fighting) { --open: 1; } /* a ground, not a show (owner 2026-12-24: 「它是背景，無必要咁顯眼」); whole and strong when one taps the name */
@@ -293,3 +292,4 @@ html[lang="en"] .move .mvseal { position: static; writing-mode: horizontal-tb; m
 html[lang="en"] .deck.walk .chips.row.play .chip.foot { font-size: 11.5px; hyphens: none; -webkit-hyphens: none; }
 @media (orientation: landscape) and (max-height: 500px) { #minimap { position: fixed; right: 14px; top: 14px; width: 210px; height: 150px; gap: 2px; } #minimap span { font-size: 14px; } body.mapon:not(.withhim):not(.fighting) .scenehead { padding-right: 0; } }
 .deck.walk.nopad { --pad: -10px; } .deck.walk.nopad .chips.row.play .chip.foot { --w: calc((100% + 8px) / 4); width: calc(var(--w) - 8px); }
+.leaf canvas.moonlit { background: radial-gradient(closest-side at 50% 66%, rgba(170, 184, 206, .62), rgba(150, 166, 192, .34) 52%, transparent); }

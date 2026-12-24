@@ -25,7 +25,7 @@ function mount(img: CanvasImageSource, w: number, h: number, light: Light): HTML
     const cover = m[i + 1]; d[i + 3] = cover < 5 ? 0 : cover; if (light === "day" || cover < 5) continue;
     const r = d[i], g = d[i + 1], b = d[i + 2], hi = Math.max(r, g, b), lo = Math.min(r, g, b), k = Math.max(0, 1 - (hi - lo) / 90) * Math.max(0, 1 - (r + g + b) / 450);
     if (light === "night") {
-      const q = 0.3 * k, sat = hi - lo, amber = r === hi && sat > 40 ? Math.max(0, 1 - Math.abs((g - b) / sat - 0.62) / 0.3) * Math.min(1, sat / 90) : 0; if (amber > 0.3) lamp[i / 4] = (amber * cover) / 255;
+      const q = 0.3 * k, sat = hi - lo, amber = r === hi && sat > 40 ? Math.max(0, 1 - Math.abs((g - b) / sat - 0.67) / 0.16) * Math.min(1, sat / 90) : 0; if (amber > 0.3) lamp[i / 4] = (amber * cover) / 255;
       d[i] = r * (0.88 - q * 2) + 90 * amber; d[i + 1] = g * (0.82 - q * 2) + 50 * amber; d[i + 2] = b * (0.82 - q * 1.4) + 8 * k; continue;
     }
     d[i] = r + 214 * k; d[i + 1] = g + 209 * k; d[i + 2] = b + 200 * k;
@@ -62,15 +62,17 @@ export function repaint(): void {
   const sky = (document.body.dataset.sky ?? "day") as Sky, night = sky === "night" || sky === "dusk", upright = document.documentElement.lang !== "en";
   const bars = document.querySelector(".tabs")!.getBoundingClientRect().bottom - top, pop = $("popup"), menu = !!him && !pop.hidden, fight = !!him && document.body.classList.contains("fighting"), shown = !!him && !head.hidden && (menu || fight);
   document.body.classList.toggle("withhim", shown); // his name in place of the place's; once his menu is gone the page is the place's again, with him still behind it for a while
-  const rise = menu ? pop.getBoundingClientRect().top - top - 24 : 1e9, wizard = !!document.querySelector(".scene.wiz"), whole = document.body.classList.contains("looking"), fit = menu, v: View = him ? { pic: him.pic, turned: false } : place;
+  const beside = menu && pop.getBoundingClientRect().left > box.getBoundingClientRect().right - 40, rise = menu && !beside ? pop.getBoundingClientRect().top - top - 24 : h, wizard = !!document.querySelector(".scene.wiz"), whole = document.body.classList.contains("looking"), fit = shown, v: View = him ? { pic: him.pic, turned: false } : place;
   // The picture is the ground of the whole page (owner 2026-12-24, from his phone: 「圖好像太小了，其實可以佔全背景」). Name, people, ways out
   // and what there is to see stand on its sky, in that order (「地方名佔太多位置，而且人物在下方，一入去就被對白擋晒」). With somebody's menu open it keeps to what the menu leaves.
   // All the words stand together at the top (owner 2026-12-24: 「場景文字為何不靠上？」); what is left below them is where the picture is clear, and where people's talk comes.
   let foot = headWords(); for (const e of document.querySelectorAll("#scene .scene:not(.wiz) > *")) { const r = e.getBoundingClientRect(); if (r.height) foot = Math.max(foot, r.bottom); }
   const up = foot, words = document.querySelector("#scene .scene:not(.wiz) > .desc")?.getBoundingClientRect(), g = head.hidden ? bars : menu ? rise : wizard || fight || !words?.height ? head.getBoundingClientRect().bottom - top : Math.max(h, up - top);
   const wide = Math.round(w * 1.12), tallest = (wide * H) / W, open = !fit && !shown && !wizard && !whole, clearing = open && words?.height ? h - (up - top) : 0; // is there a part of the page without words?
-  const from = fit ? 46 : open ? Math.round(Math.max(-tallest * 0.45, Math.min(bars - 10, (clearing > 64 ? (up - top + h) / 2 : (bars + h) / 2) - tallest * focusOf(v.pic)))) : Math.round(shown || wizard ? bars * 0.42 : bars - 34), need = h - from;
-  const cw = open ? wide : Math.round(fit ? Math.min(w * 1.04, ((g - from + 12) * W) / H) : Math.min(w * 1.32, Math.max(w * 1.06, (need * W) / H))), high = Math.round((cw * H) / W), clear = fit ? 4000 : whole ? need : g - from, start = whole ? -40 : wizard || shown ? Math.round(bars) - from : Math.round(up - top) - from;
+  // Somebody's picture is a landscape with him in it: it is brought so near that he himself (from a third to nine tenths of the way down) fills the room above his menu, or above the blows
+  const near = fit ? Math.round(Math.max(150, Math.min(w * 1.12, ((Math.max(96, g - 66) / 0.5) * W) / H))) : 0, tall = (near * H) / W;
+  const from = fit ? Math.round(g - 4 - tall * 0.88) : open ? Math.round(Math.max(-tallest * 0.45, Math.min(bars - 10, (clearing > 64 ? (up - top + h) / 2 : (bars + h) / 2) - tallest * focusOf(v.pic)))) : Math.round(shown || wizard ? bars * 0.42 : bars - 34), need = h - from;
+  const cw = open ? wide : Math.round(fit ? near : Math.min(w * 1.32, Math.max(w * 1.06, (need * W) / H))), high = Math.round((cw * H) / W), clear = fit ? 4000 : whole ? need : g - from, start = whole ? -40 : wizard || shown ? Math.round(bars) - from : Math.round(up - top) - from;
   const side = fit ? (upright ? 0.62 : 0.5) : 0.54, key = [head.hidden ? "" : v.pic, v.turned, shown && him?.name, night, w, cw, from, clear, start].join("|");
   box.style.setProperty("--g", `${g}px`); if (key === last) return;
   const wait = 260 - (performance.now() - shownAt); // walking fast one passes by; the picture is of where one slows down
@@ -79,9 +81,9 @@ export function repaint(): void {
   const swap = (n?: HTMLElement) => { const old = [...box.children] as HTMLElement[]; old.forEach((o) => o.classList.add("going")); if (n) { if (old.length) n.classList.add("coming"); box.append(n); } window.setTimeout(() => old.forEach((o) => o.remove()), old.length ? 480 : 0); };
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", { day: "#f4f2ec", dawn: "#f3ede4", dusk: "#3a3642", night: "#242c3a" }[sky] ?? "#f4f2ec");
   if (head.hidden || high < 50) { swap(); return; }
-  picture(v.pic, night && !him ? "night" : "day").then((src) => {
-    if (turn !== asked) return; const leaf = document.createElement("div"), c = document.createElement("canvas"), k = Math.min(2, window.devicePixelRatio || 1); leaf.className = night && him ? "leaf moonlit" : "leaf";
-    c.width = Math.round(cw * k); c.height = Math.round(high * k); c.style.width = `${cw}px`; c.style.height = `${high}px`; c.style.top = `${from}px`; c.style.left = `${Math.round((w - cw) * side)}px`; c.style.setProperty("--clear", `${clear}px`); if (!fit && !whole && clear - start < 56) { c.style.setProperty("--top", "4000px"); c.style.setProperty("--over", ".18"); } else c.style.setProperty("--top", `${start}px`); /* no room for a clear part: all of it quiet */ c.classList.add("under"); const x = c.getContext("2d")!; x.imageSmoothingQuality = "high"; if (v.turned) { x.translate(c.width, 0); x.scale(-1, 1); } x.drawImage(src, 0, 0, c.width, c.height); leaf.append(c);
+  picture(v.pic, night ? "night" : "day").then((src) => {
+    if (turn !== asked) return; const leaf = document.createElement("div"), c = document.createElement("canvas"), k = Math.min(2, window.devicePixelRatio || 1); leaf.className = "leaf";
+    c.width = Math.round(cw * k); c.height = Math.round(high * k); c.style.width = `${cw}px`; c.style.height = `${high}px`; c.style.top = `${from}px`; c.style.left = `${Math.round((w - cw) * side)}px`; c.style.setProperty("--clear", `${clear}px`); if (!fit && !whole && clear - start < 56) { c.style.setProperty("--top", "4000px"); c.style.setProperty("--over", ".18"); } else c.style.setProperty("--top", `${start}px`); /* no room for a clear part: all of it quiet */ if (fit) { const q = `linear-gradient(rgba(0,0,0,.16) ${bars - 52 - from}px, #000 ${bars - 24 - from}px, #000 ${g - from - 22}px, transparent ${g - from + 6}px)`; c.style.setProperty("-webkit-mask-image", q); c.style.setProperty("mask-image", q); if (night) c.classList.add("moonlit"); } else c.classList.add("under"); const x = c.getContext("2d")!; x.imageSmoothingQuality = "high"; if (v.turned) { x.translate(c.width, 0); x.scale(-1, 1); } x.drawImage(src, 0, 0, c.width, c.height); leaf.append(c);
     if (shown && him) { const n = document.createElement("div"); n.className = "himname"; n.textContent = him.name; n.style.top = `${bars + 6}px`; n.style.maxHeight = `${Math.max(80, g - bars)}px`; if (upright) n.style.fontSize = `${Math.max(19, Math.min(32, (g - bars - 12) / (him.name.length * 1.17)))}px`; leaf.append(n); }
     swap(leaf);
   }, () => { if (turn === asked) { last = ""; swap(); } });

@@ -50,3 +50,10 @@ throws a soft light round itself, so paint lamps, windows and fires amber, not r
 ## Two rules for every picture (owner 2026-12-24)
 - 「太陽一定是山後」: `sun` and `moon` stand behind the hills painted before them (`behind` in ink.py finds the place and hides the rest), so call them after the hills.
 - 「船改純黑白」: boats are ink alone (`boat_m`), no colour on the mat roof.
+
+## The people (owner 2026-12-24, to the draft of four: 「yes」)
+`tools/ink/folk.py`: 28 kinds, each a landscape or a room with one small person in it, about two fifths of the picture high. A person is a few pieces of `cloth` (wet ink in a loose silhouette, light on one side, black on the other, a hair of
+bare paper between pieces), `sleeve`, `body`, `head`; he is turned away and has no face. Colour only on what tells who he is. Earlier drafts were large figures with firm outlines and looked like paper dolls: keep them small and in a place.
+`shou` stands for every beast, so one sees only eyes in a thicket and tracks. The feet stand near 0.86 of the height, the head near 0.44: scene.ts (`near`) brings that part to the room above his menu or above the blows.
+The small marks beside the names are the things alone (`people.py`, painted as `m-…`, only on the sheet people.webp).
+At night only yellow of the gamboge kind glows (lamps, fires, eyes); ochre is wood and thatch and does not.

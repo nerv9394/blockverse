@@ -1,4 +1,4 @@
-"""The people (owner 2026-12-24, to the draft of four: 「yes」): each stands in a landscape or a room of his own, small in it as in the old paintings, in a few wet pieces of cloth with a hair of bare paper between them, turned away,
+"""The people (owner 2026-12-24, to the draft of four: 「yes」): each stands in a landscape or a room of his own, small in it as in the old paintings, in a few wet pieces of cloth with no outlines (boneless, 沒骨: owner 2026-12-24, 「人物可以唔駛咁明確線條」): an edge is firm here and lost there, turned away,
 no face. Each has a colour of his own, thin, in his clothes (`col`), out of the painter's whole box; red only where the thing itself is red (owner 2026-12-24: 「其實點解一定有紅色？」, 「好多色可以用」).
 Nothing stands about without a reason (「咁多旗，我有d不明所以」). The small marks beside the names are cut from the same pictures (`BOX`)."""
 import sys,pictures
@@ -21,21 +21,21 @@ class Man:
     def head(m,u,v,z=.05,knot=True,grey=False,lean=.0):
         s=m.s;c=m(u,v);z*=m.h;t=.4 if grey else .97
         s.lift(np.clip(blur(poly(s,np.c_[c[0]+np.cos(np.linspace(0,6.28,30))*z*.8,c[1]+np.sin(np.linspace(0,6.28,30))*z*1.05]),2),0,1))
-        ln(s,[(c[0]-m.d*z*.1,c[1]+z*1.15,.45),(c[0]-m.d*z*.42,c[1]+z*.2,1.),(c[0]-m.d*z*.12,c[1]-z*.72,1.05),(c[0]+m.d*z*.55,c[1]-z*.6,.5)],z*1.15,(.0,.25),t,side=.15*m.d)
-        ln(s,[(c[0]+m.d*z*.6,c[1]-z*.45,.4),(c[0]+m.d*z*.78,c[1]+z*.15,.8),(c[0]+m.d*z*.42,c[1]+z*.8,.8),(c[0]+m.d*z*.05,c[1]+z*1.0,.3)],z*.16,(.1,.6),.6)   # the turned-away cheek, one thin line
+        ln(s,[(c[0]-m.d*z*.1,c[1]+z*1.15,.45),(c[0]-m.d*z*.42,c[1]+z*.2,1.),(c[0]-m.d*z*.12,c[1]-z*.72,1.05),(c[0]+m.d*z*.55,c[1]-z*.6,.5)],z*1.15,(.0,.35),t*.92,side=.15*m.d,water=.25)
+        ln(s,[(c[0]+m.d*z*.6,c[1]-z*.45,.4),(c[0]+m.d*z*.78,c[1]+z*.15,.8),(c[0]+m.d*z*.42,c[1]+z*.8,.8),(c[0]+m.d*z*.05,c[1]+z*1.0,.3)],z*.16,(.2,.9),.26,water=.5)   # the turned-away cheek, hardly there
         if knot: ln(s,[(c[0]-m.d*z*.5,c[1]-z*1.15,.6),(c[0]-m.d*z*.15,c[1]-z*1.5,1.1),(c[0]+m.d*z*.15,c[1]-z*1.1,.5)],z*.62,(.0,.2),t)
 def feet(m,a,b,z=.05):
     for u,w in ((a,1),(b,.9)): m.b([(u-.02,.09,.7),(u,.02,1),(u+.075,.0,.4)],z*w,.97,(.0,.3),0)
 def cloth(m,L,lo,hi,dark=1,streak=.55,gap=.009,gam=1.3,hem=None,run=(0,1),cloud=90):
     """One piece of cloth: wet ink kept inside a loose silhouette, light on the side of the sun, black on the other, streaked where the brush ran dry; a hair of bare paper parts it from what lies behind."""
-    s=m.s;p=path([(*m(*q[:2]),1) for q in L]+[(*m(*L[0][:2]),1)],8)[:,:2];h=m.h;q0=poly(s,p);M=s.warp(blur(q0,.9),h*.006,h*.05);s.lift(np.clip(blur(s.warp(poly(s,p),h*.006,h*.05),h*gap)*2.2,0,1)*.97)
+    s=m.s;p=path([(*m(*q[:2]),1) for q in L]+[(*m(*L[0][:2]),1)],8)[:,:2];h=m.h;q0=poly(s,p);v=s.fbm(h*.16,3);A=s.warp(blur(q0,1.),h*.008,h*.2);k=step(.4,.62,v);M=A*k+blur(A,h*.011)*(1-k);s.lift(np.clip(blur(M,h*gap*.8)*1.15,0,1)*.8)
     x0,x1=p[:,0].min(),p[:,0].max();u=(s.X-x0)/(x1-x0);u=u if dark*m.d>0 else 1-u;n=s.fbm(cloud,5);g=np.clip(u*1.12+(n-.5)*.5,0,1)**(gam*.72)
     a=np.arctan2(run[1],run[0]*m.d);U=(-(s.X-x0)*np.sin(a)+(s.Y-p[:,1].min())*np.cos(a));V=((s.X-x0)*np.cos(a)+(s.Y-p[:,1].min())*np.sin(a));r=s.r;tab=blur(r.random((1,512)).astype(F).repeat(3,0),1.6)[1];tab=(tab-tab.min())/(np.ptp(tab));st_=tab[((U+V*.0+n*14)/h*230).astype(int)%512]
     d=(lo+(hi-lo)*g)*1.12*(1-streak*step(.42,.75,st_)*(.35+.65*step(.3,.9,1-g)))*(.95+.1*s.grain)
     if hem is not None: Y0=m(0,hem)[1];d=d*(1-.55*step(Y0-h*.13,Y0,s.Y+(n-.5)*h*.08)*step(.4,.7,st_))
-    edge=np.clip(M-blur(M,2.2),0,1)*.9;dye=m.col;s.lay(np.clip(d*(.8 if dye else 1)*M+edge*M*.5,0,.985));dye and tint(s,M,dye,m.a);return M
+    dye=m.col;lost=.3+.7*step(.05,.5,g+(s.fbm(h*.1,3)-.5)*.5);wet=M*lost;s.lay(np.clip(d*(.8 if dye else 1)*wet,0,.97));dye and tint(s,blur(M,h*.004)*(.35+.65*lost),dye,m.a);return M
 def fold(m,*Q):
-    for L,w,t in Q: m.b(L,w,t,(.05,.8),0,.1)
+    for L,w,t in Q: m.b(L,w*1.5,t*.4,(.1,.85),0,.6)
 def foot(s,x,y,w=300,t=.45): ln(s,[(x-w,y+12,.05),(x-w*.1,y+4,1),(x+w,y+14,.05)],24,(.2,.95),t,water=.4)
 def table(s,x,y,w,h):
     q=[(x-w*.5,y-h),(x+w*.42,y-h),(x+w*.56,y-h*.82),(x-w*.62,y-h*.82)];[ln(s,[(*a,1),(a[0]+(a[0]-x)*.05,b,.8)],h*.09,(.0,.4),.93) for a,b in ((q[0],y-h*.1),(q[1],y-h*.1),(q[2],y+h*.1),(q[3],y+h*.1))];bare(s,q,3);s.lay(poly(s,q)*(.42+.4*s.fbm(60,4)));ln(s,[(*q[3],.8),(*q[2],1)],h*.12,(.0,.4),.97)
@@ -58,7 +58,7 @@ def limb(L,n=10):
 def sleeve(m,L,lo=.12,hi=.8,hand=True,streak=.45,dark=-1):
     """An arm: shoulder, elbow, wrist, the width of the cloth at each. A hand is a touch of bare paper closed by one line."""
     a,b=np.array(L[-2][:2]),np.array(L[-1][:2]);v=(b-a)/(np.hypot(*(b-a))+1e-6)
-    if hand: h=b+v*.018;c=m(*h);z=m.h*.02;m.s.lift(blur(disc(m.s,*c,z*1.15),1.5));an=np.linspace(-2.2,2.2,7)+np.arctan2(-v[1],v[0]*m.d);ln(m.s,[(c[0]+np.cos(t)*z,c[1]+np.sin(t)*z,.8) for t in an],3,(.0,.4),.75)
+    if hand: h=b+v*.018;c=m(*h);z=m.h*.02;m.s.lift(blur(disc(m.s,*c,z*.8),2)*.8);an=np.linspace(-2.2,2.2,7)+np.arctan2(-v[1],v[0]*m.d);ln(m.s,[(c[0]+np.cos(t)*z,c[1]+np.sin(t)*z,.8) for t in an],3,(.1,.8),.28,water=.5)
     return cloth(m,limb(L),lo,hi,dark,streak)
 def red(s,M,k=.8,lo=.2): s.R=np.maximum(s.R,M*np.clip(s.D*1.+lo,0,k));s.D*=1-M*.55 # cloth dyed in cinnabar
 def body(m,lo=.08,hi=.95,lean=0.,w=1.,flare=1.,sash='D',short=False,back=False,streak=.47):
@@ -72,7 +72,7 @@ def body(m,lo=.08,hi=.95,lean=0.,w=1.,flare=1.,sash='D',short=False,back=False,s
         fold(m,([(.0,.5,.4),(.02*f,.3,1),(.045*f,.1,.1)],.015,.88),([(.045*w,.5,.3),(.08*f*w,.3,1),(.11*f*w,.1,.1)],.012,.65))
     T=k([(-.03,.845),(.04,.845),(.085,.79),(.1,.69),(.07,.6),(.07,.52),(-.066,.52),(-.075,.63),(-.092,.73),(-.08,.8)],1);cloth(m,T,lo,hi,-1,streak)
     if not back: a=k([(.04,.84),(.01,.7),(-.02,.55)],1);fold(m,([(*a[0],.3),(*a[1],1),(*a[2],.2)],.013,.9))
-    if sash: m.b([(-.076*w,.535,.6),(0,.52,1),(.082*w,.535,.6)],.025,.97,(.0,.3),0,.05,sash,col=m.sash)
+    if sash: m.b([(-.076*w,.535,.6),(0,.52,1),(.082*w,.535,.6)],.027,.72,(.05,.7),0,.35,sash,col=m.sash)
 def bow(m,u=-.07,v=.525,into='D',z=1.,wind=1.): m.b([(u,v,.6),(u-.06*z*wind,v-.05*z,1),(u-.1*z*wind,v-.17*z,.1)],.018,.9,(.05,.7),0,.05,into,col=m.sash);m.b([(u,v,.6),(u-.02*wind*z,v-.08*z,1),(u-.05*wind*z,v-.2*z,.1)],.015,.9,(.05,.7),0,.05,into,col=m.sash)
 def cap(m,u,v,t=.97):
     h=m(u,v);z=m.h/510;ln(m.s,[(h[0]-24*z,h[1]+8*z,.6),(h[0]-14*z,h[1]-12*z,1),(h[0]+12*z,h[1]-13*z,1),(h[0]+24*z,h[1]+9*z,.7)],22*z,(.0,.2),t)
@@ -196,7 +196,7 @@ def bing():
     for x in np.arange(-3.6,3.6,.62): q=[c(x,1.2,1.2),c(x+.38,1.2,1.2),c(x+.38,1.2,1.52),c(x,1.2,1.52)];p=s.warp(poly(s,q),3,30);s.lift(p);s.lay(p*s.r.uniform(.45,.65)*(.7+.4*s.tex(40,4)))
     for _ in range(34): x,z=s.r.uniform(-3,3),.12*s.r.integers(3,10);st(s,c(x-.12,1.2,z),c(x+.12,1.2,z),3,(.2,.9),s.r.uniform(.3,.7))
     foot(s,560,1050,360,.45);m=Man(s,560,1050,520,-1,DIAN,0.6,OCHRE);feet(m,.07,-.09,.055);body(m,.12,.95,.0,1.18,1,'D',True)
-    [m.b([(-.075+.0*i,v,.8),(.0,v-.012,1),(.09,v,.8)],.009,.9,(.0,.7),0) for i,v in enumerate((.78,.735,.69,.645,.6,.48,.43,.38))];spear(m,(.24,.0),(.25,1.12));sleeve(m,[(.07,.78,.09),(.15,.67,.1),(.225,.7,.08)],.1,.6)
+    [m.b([(-.075+.0*i,v,.8),(.0,v-.012,1),(.09,v,.8)],.009,.5,(.1,.9),0,.4) for i,v in enumerate((.78,.735,.69,.645,.6,.48,.43,.38))];spear(m,(.24,.0),(.25,1.12));sleeve(m,[(.07,.78,.09),(.15,.67,.1),(.225,.7,.08)],.1,.6)
     sleeve(m,[(-.055,.79,.1),(-.09,.67,.11),(-.05,.55,.09)],.2,.95);c_=m(-.12,.5);d=disc(s,*c_,70);s.lift(blur(d,2.5));s.lay(d*(.3+.6*step(-60,70,s.X-c_[0]))*(.85+.2*s.tex(50,4)));an=np.linspace(-1,5.4,14);[ln(s,[(c_[0]+np.cos(a)*r_,c_[1]+np.sin(a)*r_,1) for a in an],w_,(.0,.5),.97) for r_,w_ in ((70,9),(26,4))];s.D*=1-disc(s,*c_,13)*.9;tint(s,disc(s,*c_,13),GAMBOGE,.9)
     m.head(.015,.9,.05,False);cap(m,.012,.945);m.b([(-.05,.93,.8),(-.075,.86,1),(-.07,.8,.5)],.03,.95,(.0,.3),0);t=m(.01,.985);ln(s,[(t[0],t[1]+8,1),(t[0],t[1]-20,.6)],5,0);tassel(s,t[0],t[1]-22,34,12,.8);return end(s,.5,1090,.25)
 def jiang():
@@ -205,7 +205,7 @@ def jiang():
         y=float(yy[x])+14;a=(x-z*.1,y-z*1.05);q=[a,(x+z*.62,y-z*.42),(x+z*.56,y),(x-z*.62,y),(x-z*.66,y-z*.42)];p=s.warp(blur(poly(s,q),1.2),4,40);s.lift(p);tint(s,p,STRAW,.5);s.lay(p*(.1+t*step(-z*.5,z*.6,s.X-x))*(.7+.5*s.fbm(60,4)))
         ln(s,[(q[4][0]-z*.08,q[4][1],.2),(q[4][0]+z*.3,q[4][1]-z*.24,.8),(*a,1),(x+z*.3,y-z*.76,.8),(q[1][0]+z*.08,q[1][1],.2)],z*.06,(.0,.6),.9);[ln(s,[(*a,.6),(x+g*z,y-z*.42*(1 if abs(g)>.4 else .3),.5)],2.6,(.1,.7),.6) for g in (-.3,.3)];ln(s,[(q[4][0],q[4][1],.6),(x,y-z*.36,1),(q[1][0],q[1][1],.6)],z*.03,(.0,.6),.8);d=[(x-z*.02,y-z*.38),(x+z*.17,y),(x-z*.2,y)];s.lay(blur(poly(s,d),1.5)*.9)
     feet(m,.07,-.08,.055);cloth(m,[(-.05,.8),(-.13,.76),(-.2,.55),(-.26,.3),(-.34,.13),(-.2,.1),(-.08,.12),(-.04,.4)],.35,.97,-1,.55,hem=.08);t=roll(s,[m(-.05,.8),m(-.13,.76),m(-.2,.55),m(-.26,.3),m(-.34,.13),m(-.2,.1),m(-.08,.12),m(-.04,.4)],2);tint(s,t,(70,66,142),.95);s.D*=1-t*.35;
-    body(m,.12,.95,.0,1.12,1.0,'D');[m.b([(-.07,v,.8),(.0,v-.012,1),(.088,v,.8)],.009,.92,(.0,.7),0) for v in (.78,.74,.7,.66,.62,.58)];[m.b([(-.08-.1*(.5-v),v,.7),(.0,v-.012,1),(.09+.1*(.5-v),v,.7)],.009,.85,(.0,.8),0) for v in (.47,.42,.37)]
+    body(m,.12,.95,.0,1.12,1.0,'D');[m.b([(-.07,v,.8),(.0,v-.012,1),(.088,v,.8)],.009,.5,(.1,.9),0,.4) for v in (.78,.74,.7,.66,.62,.58)];[m.b([(-.08-.1*(.5-v),v,.7),(.0,v-.012,1),(.09+.1*(.5-v),v,.7)],.009,.42,(.1,.9),0,.4) for v in (.47,.42,.37)]
     a,b=m(.17,.56),m(-.3,.3);ln(s,[(*a,.8),(*b,.9)],12,(.0,.15),.98);sleeve(m,[(.07,.79,.1),(.13,.67,.11),(.12,.57,.09)],.1,.6);sleeve(m,[(-.055,.8,.11),(-.1,.67,.12),(-.0,.56,.09)],.25,.97);m.b([(-.13,.79,.5),(-.07,.83,1.1),(-.01,.81,.5)],.04,.97,(.0,.3),0)
     m.head(.015,.9,.05,False);cap(m,.012,.945);m.b([(-.05,.93,.8),(-.08,.86,1),(-.075,.8,.5)],.032,.95,(.0,.3),0);t=m(.01,.985);ln(s,[(t[0],t[1]+8,1),(t[0],t[1]-26,.5)],6,0);cloth_ink(s,[(t[0],t[1]-24,.6),(t[0]+34,t[1]-54,1),(t[0]+78,t[1]-34,.7),(t[0]+118,t[1]-50,.05)],13);return end(s,.5,1090,.25)
 def guan():

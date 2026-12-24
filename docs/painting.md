@@ -52,8 +52,8 @@ throws a soft light round itself, so paint lamps, windows and fires amber, not r
 - 「船改純黑白」: boats are ink alone (`boat_m`), no colour on the mat roof.
 
 ## The people (owner 2026-12-24, to the draft of four: 「yes」)
-`tools/ink/folk.py`: 28 kinds, each a landscape or a room with one small person in it, about two fifths of the picture high. A person is a few pieces of `cloth` (wet ink in a loose silhouette, light on one side, black on the other, a hair of
-bare paper between pieces), `sleeve`, `body`, `head`; he is turned away and has no face. Each person's clothes are thinly dyed with a colour of his own (`Man(…, col, a, sash)`), out of the painter's whole box: azurite, malachite, indigo, rouge, violet, ochre, straw (owner 2026-12-24: 「好多色可以用」); red only where the thing itself is red (「其實點解一定有紅色？」).
+`tools/ink/folk.py`: 28 kinds, each a landscape or a room with one small person in it, about two fifths of the picture high. A person is a few pieces of `cloth` (wet ink in a loose silhouette, light on one side, dark on the other, no outlines: boneless, 沒骨,
+an edge firm here and lost there; owner 2026-12-24: 「人物可以唔駛咁明確線條」), `sleeve`, `body`, `head`; he is turned away and has no face. Each person's clothes are thinly dyed with a colour of his own (`Man(…, col, a, sash)`), out of the painter's whole box: azurite, malachite, indigo, rouge, violet, ochre, straw (owner 2026-12-24: 「好多色可以用」); red only where the thing itself is red (「其實點解一定有紅色？」).
 Nothing stands in a picture without saying something: the general had three banners and now has the tents of his camp (「咁多旗，我有d不明所以」).
 `shou` stands for every beast, so one sees only eyes in a thicket and tracks. Where head and feet stand is told by `SPAN` in sights.ts: scene.ts (`near`) brings that part to the room above his menu or above the blows.
 The small marks beside the names are the same people, half length, cut from these pictures (`BOX`), on the sheet people.webp; before 2026-12-24 they were the things alone (`people.py`, now only a box of tools).

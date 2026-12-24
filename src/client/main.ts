@@ -3106,19 +3106,21 @@ function wizField(placeholder: string, max: number, multi: boolean, onDone: (v: 
 }
 
 /** Inside another site's page (itch.io) Safari, and every browser on an iPhone, throws away what a game has stored as soon as it is closed (owner 2026-12-25: 「itch update 過要重建人物？」).
- *  There a new player is shown the way to a page of its own before he makes anybody. */
+ *  There a new player is offered this very page in a tab of its own, where it is remembered. It stays the copy on itch.io's own server: itch.io does not want its players
+ *  led off to another site (its quality guidelines; owner 2026-12-25: 「itch 可以咁 redirect 走？」). */
 const forgets = ((): boolean => { try { if (window.self === window.top) return false; } catch { /* another site's page */ } const a = navigator.userAgent; return /iP(?:hone|ad|od)/.test(a) || (/Safari\//.test(a) && !/Chrom|Android|Edg/.test(a)); })();
-const HOME_PAGE = "https://blockverse.fangcunjianghu.workers.dev/";
 function ownPage(): HTMLElement {
   const box = document.createElement("div"), p = document.createElement("p"), a = document.createElement("a"); box.className = "ownpage";
-  p.textContent = tr("在這個瀏覽器裡，嵌在別的網頁中的遊戲存不住進度：關掉就要重來。想慢慢玩，請先在它自己的頁面打開。");
-  a.className = "chip primary"; a.href = HOME_PAGE; a.target = "_blank"; a.rel = "noopener"; a.textContent = tr("在自己的頁面打開"); box.append(p, a); return box;
+  p.textContent = tr("嵌在網頁裡玩，這個瀏覽器一關掉就會忘了進度。想慢慢玩，請先在新分頁打開。");
+  a.className = "chip primary"; a.href = location.href.split("#")[0]!; a.target = "_blank"; a.rel = "noopener"; a.textContent = tr("在新分頁打開"); box.append(p, a); return box;
 }
+/** For one who has played before and kept a copy (client/backup.ts). Nothing of a player's own world is kept on a server (owner 2026-12-25: 「我唔太想 save 咁多 private」). */
+function haveBackup(): HTMLElement { const b = document.createElement("button"); b.type = "button"; b.className = "chip havebackup"; b.textContent = tr("讀回備份"); b.onclick = () => { openBackup(); $("saveText").scrollIntoView({ block: "center" }); }; return b; }
 function startWizard(): void {
   wizard = { step: "name" };
   cmdEl.placeholder = tr("輸入名稱");
   wizCard(0, tr("你叫什麼名字？"), tr("你的意識慢慢清醒過來……在踏入這個世界之前，先說說你是誰。最多 8 個字（英文字母 16 個），不能有空格或符號。"),
-    [...(forgets ? [ownPage()] : []), wizField(tr("名字"), 16, false, (v) => wizardInput(v))]);
+    [...(forgets ? [ownPage()] : []), wizField(tr("名字"), 16, false, (v) => wizardInput(v)), ...(mode === "local" ? [haveBackup()] : [])]);
 }
 
 /** The same step again in the language just chosen, with what was typed or rolled so far. */
@@ -4167,10 +4169,15 @@ async function restore(): Promise<void> {
 }
 /** Told once, when there is something to lose: a browser may clear what a page has stored (an iPhone after a week away). */
 function remindBackup(): void {
-  if (mode !== "local" || (me()?.martial?.exp ?? 0) < 40) return;
+  const open = mode === "guest" && game.public;
+  if ((mode !== "local" && !open) || (me()?.martial?.exp ?? 0) < 40) return;
+  if (open) { // there the character lives on the server, and only the key to him in this browser
+    try { if (localStorage.getItem("blockverse.toldKey")) return; localStorage.setItem("blockverse.toldKey", "1"); } catch { return; }
+    out(tr("你的角色住在公開世界裡，不會不見；可是認得你的鑰匙只在這個瀏覽器。到 ☰ → 設定 →「備份」收一份，瀏覽器忘了你，也能讀回來。"), "sys box"); return;
+  }
   try { if (localStorage.getItem("blockverse.toldBackup")) return; localStorage.setItem("blockverse.toldBackup", "1"); } catch { return; }
   void navigator.storage?.persist?.().catch(() => false);
-  if (forgets) { out(tr("這個瀏覽器一關掉，進度就會不見。離開前，請到 ☰ → 設定 →「備份」收一份，再到遊戲自己的頁面讀回來：{0}", HOME_PAGE), "sys box"); return; }
+  if (forgets) { out(tr("這個瀏覽器一關掉，進度就會不見。離開前，請到 ☰ → 設定 →「備份」收一份；下次建立角色時按「讀回備份」。"), "sys box"); return; }
   out(tr("進度存在這個瀏覽器裡，太久沒來有可能被手機清掉。☰ → 設定 →「備份」可以自己收一份，也能搬到別的裝置。"), "sys box");
 }
 $("kbHide").onclick = () => setTyping(false);

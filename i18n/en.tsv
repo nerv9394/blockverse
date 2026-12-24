@@ -4259,6 +4259,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你的綽號現在是「{0}」。	Your nickname is now "{0}".
 你的聲音在半截高臺上迴盪。鎚聲一下一下停了，扛石頭的、和泥的、拉繩的，都抬起頭來。監工的鞭子舉在半空，竟沒有落下去。	Your voice rings from the half-built height. Blow by blow the hammers stop. Men with stones, men with mud, men on the ropes all look up. The overseer's whip is in the air, and somehow it does not fall.
 你的腿不聽使喚，躲得慢了。	Your leg will not obey you, and you are slow to dodge.
+你的角色住在公開世界裡，不會不見；可是認得你的鑰匙只在這個瀏覽器。到 ☰ → 設定 →「備份」收一份，瀏覽器忘了你，也能讀回來。	Your character lives in the public world and will not vanish, but the key that knows you is only in this browser. Keep a copy in ☰ → Settings → Backup, and you can restore it if the browser forgets you.
 你的骨頭還在隱隱作痛，出手慢了一截。	Your bones still ache, and your blows come slow.
 你看得眼花，先休息一下吧。	Your eyes are swimming; rest a while first.
 你看看賣菜的，看看掃地的，看看那個咳嗽的老頭。背後有人說：「都不對。」你回頭，是一直替你撐著傘的那個人。	You look at the greengrocer, at the sweeper, at the old man coughing. 'All wrong,' says someone behind you. You turn. It is the man who has been holding your umbrella.
@@ -6074,6 +6075,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 在後園焚香拜月	burn incense to the moon in the garden
 在後門外輕輕咳嗽一聲	cough softly outside the back door
 在應天府的秦淮茶樓，替鏢師想想辦法	In the teahouse on the Qinhuai, think what can be done for the guard
+在新分頁打開	Open in a new tab
 在旁邊放一顆你自己的	Put one of your own beside it
 在松林裡搧搧風	fan yourself in the pine wood
 在松鶴軒裡靜坐，一言不發，坐到心靜	Sit still in the Pine and Crane Pavilion, saying nothing, until your heart is quiet
@@ -7716,7 +7718,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 崔生蹲在門檻上，抱著頭：「他問我，我就……我不會說謊。」紅綃站在他後面，手放在他肩上，沒有怪他。	Cui squats on the threshold with his head in his hands. 'He asked me, and I… I am no good at lying.' Hongxiao stands behind him with her hand on his shoulder. She does not blame him.
 崖頭立著一座石碑，約有三丈餘高，上面十個大字：「靈臺方寸山，斜月三星洞」。洞門緊閉，靜悄悄的杳無人跡。	On the clifftop stands a stone tablet over thirty feet high, carved with ten great characters: "Mount Lingtai Fangcun, Cave of the Slanting Moon and Three Stars". The cave door is shut, silent, with no sign of anyone.
 崗前小路	Path Before the Ridge
+嵌在別的網頁裡，這個瀏覽器一關掉就會忘了進度。想慢慢玩，請在遊戲自己的頁面打開。	Inside another site's page this browser forgets your progress once it is closed. To play for longer, open the game on its own page.
 嵌在懸崖上的石殿，伸出去一根龍頭香，香爐就在龍頭上，底下什麼都沒有。	A stone hall let into the cliff. A carved dragon juts from it, with the censer on its head, and nothing whatever beneath.
+嵌在網頁裡玩，這個瀏覽器一關掉就會忘了進度。想慢慢玩，請先在新分頁打開。	Played inside the page, this browser forgets your progress once it is closed. To play for longer, open the game in a new tab first.
 嵩高山	Mount Song
 嵩高山上，雲氣繚繞，松風陣陣。夜深時，隱隱約約有笙聲從雲裡傳來，像鳳凰在叫。	Cloud mist swirls over Mount Song and the wind sighs in the pines. Late at night the faint sound of a sheng drifts down from the clouds, like a phoenix calling.
 嶙峋的山石。	Jagged rocks.
@@ -14893,6 +14897,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 讀來練{0}，最多到 {1} 級	be read to train {0}, up to level {1}
 讀哪本書？例如 讀拳經十次	Read which book? For example study Fist Manual 10
 讀回	Restore
+讀回備份	Restore a backup
 讀回進度……	Restoring...
 讀完	Finished
 讀書應考	Studying for the Examinations
@@ -15268,6 +15273,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這個我答不上來。換個說法，或者看看下面的。	I have no answer to that. Try other words, or see the questions below. 
 這個房號正在使用中，請再試一次。	This room code is in use; please try again.
 這個瀏覽器一關掉，進度就會不見。離開前，請到 ☰ → 設定 →「備份」收一份，再到遊戲自己的頁面讀回來：{0}	Close this browser and your progress is gone. Before you leave, go to ☰ → Settings → Backup and keep a copy, then read it back on the game's own page: {0}
+這個瀏覽器一關掉，進度就會不見。離開前，請到 ☰ → 設定 →「備份」收一份；下次建立角色時按「讀回備份」。	Close this browser and your progress is gone. Before you leave, keep a copy in ☰ → Settings → Backup; next time, tap "Restore a backup" where you make a character.
 這個瀏覽器存不了進度，沒有改動任何東西。	This browser will not store it. Nothing was changed.
 這個瀏覽器存不了進度，關掉頁面就會不見。可以在 ☰ 的設定裡「備份」，自己收一份。	This browser will not keep your progress: it is gone when the page closes. Under ☰, Settings, Back up lets you keep a copy yourself.
 這個環境無法使用點對點連線。請改用「開房間」（經伺服器），或在一般瀏覽器開這個遊戲。	Peer-to-peer connections can't be used here. Use "Open a room" (through the server) instead, or open the game in an ordinary browser.

@@ -299,3 +299,4 @@ body.withhim .tabs .tab { background: var(--halo); box-shadow: 0 0 8px 5px var(-
 /* the way to a page of its own, where a browser would forget the game */
 .ownpage { margin: 0 0 8px; padding: 0 0 10px; border-bottom: 1px solid var(--rule); } .ownpage p { margin: 0 0 8px; color: var(--ink); font-size: 14.5px; line-height: 1.5; } .ownpage a { display: flex; align-items: center; justify-content: center; min-height: 44px; text-decoration: none; }
 body:has(.scene.wiz .ownpage) .scenehead { flex: 0 0 0; min-height: 0; } .scenebox .scene.wiz:has(.ownpage) { padding: 6px 0 8px; }
+.wiz .havebackup { display: block; width: fit-content; min-height: 44px; margin-top: -44px; background: transparent; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; padding: 0 4px; border: 0; box-shadow: none; }

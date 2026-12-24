@@ -55,7 +55,7 @@ const chipsEl = $("chips");
 chipsEl.addEventListener("scroll", () => chipsMore(), { passive: true });
 $("popChips").addEventListener("scroll", () => chipsMore(), { passive: true });
 const cmdEl = $<HTMLInputElement>("cmd");
-const mapEl = $("minimap");
+const mapEl = $("minimap"), bigEl = $("bigmap");
 
 let game: Game;
 let session: Session;
@@ -1366,7 +1366,7 @@ function recipes(): void {
 
 function act(a: Action): void {
   lastInput = Date.now();
-  // a step on the map or the joystick also brings you back into a 線上房 you were let go of
+  // a step on the map or the keys also brings you back into a 線上房 you were let go of
   if (idleOut && mode === "local") { const r = idleOut; idleOut = null; out(tr("重新連回線上房 {0}……", r.code), "sys"); joinOnline(r.code, r.pass, null); return; }
   session.act(a);
   if (tapping) ranAt = menuSeq;
@@ -1964,7 +1964,7 @@ function runLine(input: string, fromAi: boolean, again: boolean): void {
     case "help": helpView(c.topic); break;
     case "advise": if (!askAdvice(c.text)) adviceView({ text: tr("這個我答不上來。換個說法，或者看看下面的。"), acts: [] }); break;
     case "guide": guideView(); break;
-    case "map": toggleMap(); break;
+    case "map": bigMap(); break;
     case "worlds": openWorlds(); break;
     case "say": act({ type: "say", player: ME, text: c.text }); break;
     case "emote": act({ type: "emote", player: ME, text: c.text }); break;
@@ -1991,7 +1991,7 @@ function stateKey(): string {
   const m = p?.martial;
   return p && m ? `${actives(m.quests).map((x) => x.id + (game.questReady(p, x) ? "!" : x.progress)).join(",")}|${Object.keys(m.quests?.done ?? {}).length}|${[...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y).map((o) => o.id + (o.teamAsk === ME ? "t" : "") + (o.offer?.to === ME ? "o" + o.offer.price : "")).join(",")}|${!!m.fight}|${untilNight(game, p) !== undefined}|${taleChoices(game, p).map((x) => x.quest + x.n).join(",")}|${m.fight ? !!game.fighter(m.fight.target)?.m.windup : ""}|${m.answer ?? ""}|${!!m.busy}|${!!m.journey}|${m.ally?.npc ?? ""}|${m.neili >= 20}|${quickEat(p, m)?.label ?? ""}|${m.jiali}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}|${Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length}|${history.map((h) => h.line).join("\u0001")}` : "";
 }
-for (const b of document.querySelectorAll<HTMLButtonElement>("#dock button")) b.onclick = () => openTab(b.dataset.tab ?? "here");
+for (const b of document.querySelectorAll<HTMLButtonElement>("#dock button")) b.onclick = () => openTab(b.dataset.tab ?? "");
 
 function showMain(): void {
   updateStatus();
@@ -2034,6 +2034,10 @@ function fillRows(list: Chip[]): number[] {
   lay();
   return out;
 }
+/** The next menu is the large map. */
+let wantBig = false;
+/** 地圖: the land round about, large, above the dock. Tapping a square walks there and puts the map away. */
+function bigMap(): void { tapLabel = ""; tapCls = ""; dockTab = "map"; menuTitle = tr("地圖"); popNote = tr("按一格就走過去；按住一格，看看能做什麼。"); wantBig = true; setChips([back]); }
 function setChips(list: Chip[], inline = false): void {
   onMain = false;
   // a chip that opens a menu names it
@@ -2055,6 +2059,7 @@ function setChips(list: Chip[], inline = false): void {
   const popup = $("popup");
   // nothing to choose (a name to type, an empty bag): no menu at all
   popup.hidden = inline || (!list.length && !popNote);
+  bigEl.hidden = !wantBig; if (wantBig) drawMap(); wantBig = false;
   if (popup.hidden) liftLive();
   renderDock(playing);
   if (!inline) {
@@ -2137,8 +2142,8 @@ function placePopup(): void {
   const deck = document.querySelector<HTMLElement>(".deck")!;
   const dock = $("dock");
   const ctl = document.querySelector<HTMLElement>(".controls")!.getBoundingClientRect();
-  const floor = !dock.hidden && dock.getBoundingClientRect().height > 0 ? dock.getBoundingClientRect().top : (mapShown ? $("navbar").getBoundingClientRect().bottom : ctl.bottom);
-  const area = (mapShown ? $("navbar") : deck).getBoundingClientRect();
+  const floor = !dock.hidden && dock.getBoundingClientRect().height > 0 ? dock.getBoundingClientRect().top : ctl.bottom;
+  const area = deck.getBoundingClientRect();
   pop.style.top = "auto";
   pop.style.height = "auto";
   pop.style.bottom = `${Math.round(innerHeight - floor)}px`;
@@ -2179,23 +2184,15 @@ function wholeLive(): void {
   for (const p of all.reverse()) { used += p.offsetHeight + 6; if (used > limit && p !== all[0]) p.classList.add("cut"); }
 }
 
-/** The dock: 眼前 / 去 / 武功 / 背包 / 更多, the current one lit. */
+/** The dock: 武功 背包 任務 地圖 更多, the open one lit. */
 function renderDock(playing: boolean): void {
   const dock = $("dock");
-  dock.hidden = !playing || mapShown;
-  // the 地圖 tab is lit while the map shows; the others while their menu is open
+  dock.hidden = !playing;
   const open = !$("popup").hidden;
-  for (const b of dock.querySelectorAll<HTMLButtonElement>("button")) b.classList.toggle("on", b.dataset.tab === "here" ? mapShown : open && b.dataset.tab === dockTab);
+  for (const b of dock.querySelectorAll<HTMLButtonElement>("button")) b.classList.toggle("on", open && b.dataset.tab === dockTab);
 }
 
 function openTab(tab: string): void {
-  // 眼前 swaps the panel: the map, or the row of buttons (or, with a menu open, just closes it to the buttons)
-  if (tab === "here") {
-    if ($("popup").hidden) setPanel(panel === "map" ? "chips" : "map");
-    else setPanel("chips");
-    showMain();
-    return;
-  }
   // the open tab again closes its menu
   if (tab === dockTab && !$("popup").hidden) { showMain(); return; }
   dockTab = tab;
@@ -2208,6 +2205,7 @@ function openTab(tab: string): void {
   else if (tab === "martial") martialChips();
   else if (tab === "bag") bagChips();
   else if (tab === "more") moreChips();
+  else if (tab === "map") bigMap();
   else showMain();
 }
 
@@ -2240,7 +2238,6 @@ function openJoin(kind: "join" | "host" | "online"): void {
   placeSheet($("joinSheet"));
   (join ? $("joinCode") : $("joinPass")).focus();
 }
-$("panelBack").onclick = () => { setPanel("chips"); showMain(); };
 $("joinClose").onclick = () => { $("joinSheet").hidden = true; };
 $("joinSheet").addEventListener("click", (e) => { if (e.target === $("joinSheet")) $("joinSheet").hidden = true; });
 $("joinForm").addEventListener("submit", (e) => {
@@ -2468,21 +2465,6 @@ const dirChips = (verb: string, extra = ""): Chip[] =>
 // ---------- typing bar: hidden by default use of chips; tucking it away gives the map more rows ----------
 let typingOn = true;
 try { typingOn = localStorage.getItem("blockverse.typing") === "1"; } catch { /* ignore */ }
-/** Rows above and below you on the map: more when the typing bar is tucked away. */
-/** Whether the map is showing (in the buttons' place), and the height it has there. */
-let mapShown = false;
-let mapFit = 0;
-/** Rows of the map above and below you: as many as fit in the space the buttons and the dock leave. */
-function mapRows(): number {
-  if (!mapShown || !mapFit) { mapEl.style.gridAutoRows = ""; return typingOn ? 2 : 3; }
-  // as many rows as fit at about 26px a square (owner 2026-12-15: "地圖顯示現在只有3格高": 30px gave three tall rows)
-  const row = 24;
-  let n = Math.max(3, Math.floor((mapFit - 16 + 2) / (row + 2)));
-  if (n % 2 === 0) n--;
-  // the squares grow to fill the height exactly
-  mapEl.style.gridAutoRows = `${Math.floor((mapFit - 16 - (n - 1) * 2) / n)}px`;
-  return (n - 1) / 2;
-}
 function setTyping(on: boolean): void {
   typingOn = on;
   try { localStorage.setItem("blockverse.typing", on ? "1" : "0"); } catch { /* ignore */ }
@@ -2591,7 +2573,7 @@ let foughtOnce = false;
 /** Buttons in one row of the deck. */
 const DECK_COLS = 4;
 /** A red one takes two places, so its words are never cut (帶路→店小二). */
-const deckSpan = (c: Chip): number => (c.cls?.includes("primary") ? 2 : 1);
+const deckSpan = (c: Chip): number => (c.cls?.includes("primary") || (walking() && mapSide !== "off") ? 2 : 1); // beside the map there is room for two
 /** The deck (owner 2026-12-22: 「button 還是沒有條理，不好用」): two rows, each with one job. Above, 此刻: only what this moment
  *  calls for, then what you just did (↻) to do again. Below, four buttons that never change place: 去 動手 休養 練功, or in a
  *  fight 運氣 療傷 加力 逃走. Nothing here is also in the dock's menus. */
@@ -2603,15 +2585,16 @@ function deckChips(): Chip[] {
   let used = 0;
   while (now.length && used + deckSpan(now[0]) <= DECK_COLS) { used += deckSpan(now[0]); top.push(now.shift()!); }
   if (now.length) {
-    while (used > DECK_COLS - 1) { const c = top.pop()!; used -= deckSpan(c); now.unshift(c); }
+    const more = deckSpan({ label: "", onTap: () => {} });
+    while (used > DECK_COLS - more) { const c = top.pop()!; used -= deckSpan(c); now.unshift(c); }
     top.push({ label: tr("其他…"), onTap: () => { menuTitle = tr("其他"); setChips([...now, back]); } });
-    used++;
+    used += more;
   }
   if (!p.martial!.fight) for (const h of history) {
-    if (used >= DECK_COLS) break;
+    const w = deckSpan({ label: "", onTap: () => {} }); if (used + w > DECK_COLS) break;
     if (!canAgain(h.line)) continue;
     top.push({ label: `↻ ${h.label}`, cls: "again", onTap: () => again(h) });
-    used++;
+    used += w;
   }
   for (; used < DECK_COLS; used++) top.push({ label: "", cls: "gap", onTap: () => {} });
   return [...top, ...footChips(p)];
@@ -3225,21 +3208,6 @@ function finishCreation(): void {
 
 // ---------- minimap ----------
 
-let mapOn = true;
-/** One panel below the text, not two (owner 2026-12-15: walking by the map needs no buttons, and the text should keep
- *  its room): the map (with the joystick) or the row of buttons, swapped with one tap. */
-let panel: "map" | "chips" = "chips";
-try { panel = localStorage.getItem("blockverse.panel") === "map" ? "map" : "chips"; } catch { /* ignore */ }
-function setPanel(to: "map" | "chips"): void {
-  panel = to;
-  try { localStorage.setItem("blockverse.panel", to); } catch { /* ignore */ }
-  layoutNav();
-}
-function toggleMap(): void {
-  if (!mapOn) { mapOn = true; try { localStorage.setItem("blockverse.map", "1"); } catch { /* ignore */ } }
-  setPanel(panel === "map" ? "chips" : "map");
-}
-
 // ---------- language: the page's own words, and the game's through tr() and record overlays ----------
 const pageText = new WeakMap<Node, string>();
 const pageAttr = new WeakMap<Element, Record<string, string>>();
@@ -3320,79 +3288,58 @@ function browserLang(): string {
   if (lang && lang !== locale()) await loadLocale(lang);
   setLocale(lang); }
 
-// the joystick beside the map: "right", "left" or "off" (☰ settings)
-type StickSide = "right" | "left" | "off";
-let stickSide: StickSide = "right";
-try { stickSide = (localStorage.getItem("blockverse.stick") as StickSide) || "right"; } catch { /* ignore */ }
-const STICK_LABEL: Record<StickSide, string> = { right: "右邊", left: "左邊", off: "關" };
+/** Where the small map stands: beside the buttons, always in sight (owner 2026-12-24: 「地圖同按鍵切換還是很煩，可以同時顯示嗎？方向鍵可以拆開」).
+ *  In the ☰ sheet: left, right or not at all. */
+type MapSide = "left" | "right" | "off";
+let mapSide: MapSide = "left";
+try { mapSide = (localStorage.getItem("blockverse.mapside") as MapSide) || "left"; } catch { /* ignore */ }
+const SIDE_LABEL: Record<MapSide, string> = { left: "左邊", right: "右邊", off: "關" };
+/** The deck while one walks about: the small map on one side; beside it what to do now, the four ways, and the four doors. A fight and the chat need no ways and take the whole width. */
+const walking = (): boolean => { const p = game?.players.get(ME); return !wizard && !!p?.character && !p.martial?.fight && view !== "chat"; };
 function layoutNav(): void {
-  const stick = stickSide !== "off";
-  const p = game?.players.get(ME);
-  // a fight needs its buttons: the map steps aside until it is over
-  const showMap = panel === "map" && !!p?.character && !p.martial?.fight;
-  // the map takes the place of the buttons AND the dock, in exactly their height, so the text above never moves when
-  // they swap; the way back stands on the map's far side from the joystick (owner 2026-12-15: swapping made the text jump; an overlay was hard
-  // to use; the bottom row may go too so the map shows more)
-  const nav = $("navbar"), deck = document.querySelector<HTMLElement>(".deck")!, dock = $("dock");
-  const controls = document.querySelector<HTMLElement>(".controls")!;
-  const playing = !wizard && !!p?.character;
-  mapShown = false; document.body.classList.remove("mapon");
-  nav.hidden = true;
-  deck.hidden = false;
-  dock.hidden = !playing || mapShown;
-  const before = controls.getBoundingClientRect().height;
-  if (showMap && before > 0) {
-    mapShown = true; document.body.classList.add("mapon");
-    deck.hidden = true;
-    dock.hidden = true;
-    // the map gets exactly what the controls gave up
-    const h = Math.round(before - controls.getBoundingClientRect().height);
-    nav.hidden = false;
-    nav.style.height = `${h}px`;
-    mapFit = h;
-    // the joystick fits the strip
-    const knob = `${Math.max(36, Math.min(112, h - 16))}px`;
-    $("stick").style.width = knob; $("stick").style.height = knob;
-  }
-  $("hereLabel").textContent = mapShown ? tr("按鈕") : tr("地圖");
-  // the 地圖 tab sits just before 更多, on the joystick's side; with the joystick on the left it stays first (owner 2026-12-15)
-  { const dock = $("dock"), tab = $("hereTab"), more = dock.querySelector<HTMLElement>("[data-tab=more]")!;
-    if (stickSide === "left") { if (dock.firstElementChild !== tab) dock.prepend(tab); }
-    else if (tab.nextElementSibling !== more) dock.insertBefore(tab, more); }
-  mapEl.hidden = !mapOn;
-  $("stick").hidden = !stick;
-  $("navbar").classList.toggle("left", stickSide === "left");
-  $("navbar").classList.toggle("empty", !mapOn && !stick);
-  $("pad").hidden = mapOn || stick;
-  $("stickBtn").textContent = tr(STICK_LABEL[stickSide]);
+  const deck = document.querySelector<HTMLElement>(".deck")!, on = walking();
+  deck.classList.toggle("walk", on); deck.classList.toggle("fight", !on && !!game?.players.get(ME)?.martial?.fight && view !== "chat");
+  deck.classList.toggle("right", mapSide === "right"); deck.classList.toggle("nomap", mapSide === "off");
+  mapEl.hidden = !on || mapSide === "off"; $("pad").hidden = !on;
+  $("sideBtn").textContent = tr(SIDE_LABEL[mapSide]);
   drawMap();
   placePopup();
 }
-function cycleStick(): void {
-  stickSide = stickSide === "right" ? "left" : stickSide === "left" ? "off" : "right";
-  try { localStorage.setItem("blockverse.stick", stickSide); } catch { /* ignore */ }
-  layoutNav();
+function cycleSide(): void {
+  mapSide = mapSide === "left" ? "right" : mapSide === "right" ? "off" : "left";
+  try { localStorage.setItem("blockverse.mapside", mapSide); } catch { /* ignore */ }
+  showMain();
 }
+$("sideBtn").onclick = cycleSide;
 
 /** Who stands where around you (and how the tiles are), so the map is redrawn only when that changes. */
 let lastMapSig = "";
 function mapSig(): string {
-  if (!mapOn || !game || !me()) return "";
+  if (!game || !me()) return "";
   const p = me();
-  const near = (x: number, y: number) => Math.abs(x - p.x) <= 6 && Math.abs(y - p.y) <= mapRows();
+  const near = (x: number, y: number) => Math.abs(x - p.x) <= BIG_X && Math.abs(y - p.y) <= BIG_Y;
   const npcs = [...game.npcs.entries()].filter(([, n]) => near(n.x, n.y) && game.npcsAt(n.x, n.y).some((v) => v.s === n)).map(([id, n]) => `${id}@${n.x},${n.y}`);
   const players = [...game.players.values()].filter((o) => near(o.x, o.y)).map((o) => `${o.id}@${o.x},${o.y}${o.away ? "z" : ""}${o.gone ? "g" : ""}`);
   return `${p.x},${p.y}|${npcs.join(";")}|${players.join(";")}|${game.world.edits.size}`;
 }
+/** How far the maps reach from where one stands. */
+const SMALL = 2, BIG_X = 6, BIG_Y = 4;
 function drawMap(): void {
-  if (!mapOn || !game) return;
-  lastMapSig = mapSig();
+  if (!game || !me()) return;
+  lastMapSig = mapSig(); markWays();
+  if (!mapEl.hidden) fillMap(mapEl, SMALL, SMALL);
+  if (!bigEl.hidden) fillMap(bigEl, BIG_X, BIG_Y);
+}
+/** A way one cannot take from here is dimmed on the keys. */
+function markWays(): void {
+  const p = me(); for (const b of document.querySelectorAll<HTMLButtonElement>("#pad [data-dir]")) { const d = DIRS[b.dataset.dir as DirId]; b.classList.toggle("shut", !canStep(p, game.world.get(p.x + d.dx, p.y + d.dy))); }
+}
+function fillMap(mapEl: HTMLElement, rx: number, ry: number): void {
   const p = me();
   const cells: HTMLSpanElement[] = [];
   const seen: { id: string; name: string }[] = [];
-  const rx = stickSide === "off" || !mapOn ? 6 : 4;
   mapEl.style.setProperty("--cols", String(rx * 2 + 1));
-  for (let dy = -mapRows(); dy <= mapRows(); dy++) {
+  for (let dy = -ry; dy <= ry; dy++) {
     for (let dx = -rx; dx <= rx; dx++) {
       const x = p.x + dx, y = p.y + dy;
       const t = C.tiles.get(game.world.get(x, y)) ?? C.tiles.get("grass")!;
@@ -3428,7 +3375,7 @@ function drawMap(): void {
       cells.push(s);
     }
   }
-  if (seen.length) {
+  if (seen.length && rx > SMALL) {
     // who the coloured squares are
     const key = document.createElement("div");
     key.className = "legend";
@@ -3441,10 +3388,7 @@ function drawMap(): void {
     }
     cells.push(key as unknown as HTMLSpanElement);
   }
-  const where = document.createElement("div");
-  where.className = "mapcoord";
-  where.textContent = coordText(p.x, p.y);
-  cells.push(where as unknown as HTMLSpanElement);
+  if (rx > SMALL) { const where = document.createElement("div"); where.className = "mapcoord"; where.textContent = coordText(p.x, p.y); cells.push(where as unknown as HTMLSpanElement); }
   mapEl.replaceChildren(...cells);
 }
 
@@ -3987,13 +3931,12 @@ document.querySelectorAll<HTMLButtonElement>("#pad [data-dir]").forEach((b) => {
   for (const ev of ["pointerup", "pointerleave", "pointercancel"]) b.addEventListener(ev, stopWalk);
   b.addEventListener("click", (e) => e.preventDefault());
 });
-document.querySelector<HTMLButtonElement>("#pad [data-look]")!.onclick = () => run("look");
 
 // the map: tap a square and you walk there by yourself (a path round walls and water, one step at a time, each
 // step a normal move); tap yourself to look. A finger that slides off does nothing. Any other command stops the walk.
 let mapTouch: { dx: number; dy: number; x: number; y: number } | null = null;
 const MAP_SLOP = 12;
-mapEl.addEventListener("pointerdown", (e) => {
+for (const mapEl of [$("minimap"), bigEl]) mapEl.addEventListener("pointerdown", (e) => {
   const t = (e.target as HTMLElement).closest<HTMLElement>("span[data-dx]");
   if (!t) return;
   e.preventDefault();
@@ -4011,23 +3954,23 @@ function endMapTouch(fire: boolean): void {
   const t = mapTouch;
   mapTouch = null;
   clearTimeout(holdTimer);
-  mapEl.querySelectorAll(".touch").forEach((x) => x.classList.remove("touch"));
+  document.querySelectorAll(".minimap .touch").forEach((x) => x.classList.remove("touch"));
   if (!t || !fire) return;
   if (!t.dx && !t.dy) { hereMenu(); return; }
   const p = me();
   const x = p.x + t.dx, y = p.y + t.dy;
   walkTo(x, y);
 }
-mapEl.addEventListener("pointermove", (e) => {
+for (const mapEl of [$("minimap"), bigEl]) mapEl.addEventListener("pointermove", (e) => {
   if (mapTouch && Math.hypot(e.clientX - mapTouch.x, e.clientY - mapTouch.y) > MAP_SLOP) endMapTouch(false);
 });
-mapEl.addEventListener("pointerdown", () => {
+for (const mapEl of [$("minimap"), bigEl]) mapEl.addEventListener("pointerdown", () => {
   clearTimeout(holdTimer);
   holdTimer = window.setTimeout(() => {
     const t = mapTouch;
     if (!t) return;
     mapTouch = null;
-    mapEl.querySelectorAll(".touch").forEach((x) => x.classList.remove("touch"));
+    document.querySelectorAll(".minimap .touch").forEach((x) => x.classList.remove("touch"));
     try { navigator.vibrate?.(15); } catch { /* ignore */ }
     if (!t.dx && !t.dy) hereMenu(); else squareMenu(t.dx, t.dy);
   }, MAP_HOLD);
@@ -4057,51 +4000,13 @@ function squareMenu(dx: number, dy: number): void {
   setChips(list);
 }
 
-// ---------- the joystick: hold and drag towards a way to keep walking; a light tap looks ----------
-const stickEl = $("stick");
-const knobEl = stickEl.querySelector<HTMLElement>(".knob")!;
-let stickDir: DirId | null = null;
-let stickHeld = false;
-const STICK_DEAD = 14, STICK_REACH = 34;
-function stickMove(e: PointerEvent): void {
-  const r = stickEl.getBoundingClientRect();
-  let vx = e.clientX - (r.left + r.width / 2), vy = e.clientY - (r.top + r.height / 2);
-  const len = Math.hypot(vx, vy);
-  if (len > STICK_REACH) { vx = vx / len * STICK_REACH; vy = vy / len * STICK_REACH; }
-  knobEl.style.transform = `translate(${vx}px, ${vy}px)`;
-  const dir: DirId | null = len < STICK_DEAD ? null : Math.abs(vx) >= Math.abs(vy) ? (vx > 0 ? "e" : "w") : vy > 0 ? "s" : "n";
-  if (dir === stickDir) return;
-  stickDir = dir;
-  clearInterval(walkTimer);
-  if (dir) { stickHeld = true; step(dir); walkTimer = window.setInterval(() => { if (stickDir) step(stickDir); }, 300); }
-}
-// the whole column takes the thumb, so one that comes down a little below the ring still walks south
-stickEl.parentElement!.addEventListener("pointerdown", (e) => {
-  if (stickEl.hidden) return;
-  e.preventDefault();
-  stopWalk();
-  try { stickEl.setPointerCapture(e.pointerId); } catch { /* ignore */ }
-  stickEl.classList.add("active");
-  stickDir = null; stickHeld = false;
-  stickMove(e);
-});
-stickEl.addEventListener("pointermove", (e) => { if (stickEl.classList.contains("active")) stickMove(e); });
-function stickEnd(tap: boolean): void {
-  if (!stickEl.classList.contains("active")) return;
-  stickEl.classList.remove("active");
-  knobEl.style.transform = "";
-  clearInterval(walkTimer);
-  if (tap && !stickHeld) run("look");
-  stickDir = null; stickHeld = false;
-}
-stickEl.addEventListener("pointerup", () => stickEnd(true));
-stickEl.addEventListener("pointercancel", () => stickEnd(false));
-stickEl.parentElement!.addEventListener("touchend", (e) => e.preventDefault(), { passive: false });
+for (const mapEl of [$("minimap"), bigEl]) {
 mapEl.addEventListener("pointerup", () => endMapTouch(true));
 mapEl.addEventListener("pointercancel", () => endMapTouch(false));
 // iPhone zooms on a quick second tap: the map never zooms (the page has touch-action: manipulation)
 mapEl.addEventListener("dblclick", (e) => e.preventDefault());
 mapEl.addEventListener("touchend", (e) => e.preventDefault(), { passive: false });
+}
 // a quick second tap anywhere else (the strip around the map, the 按鈕 button, the chips) must not zoom the page either
 // (owner 2026-12-15: "double click 地圖又會放大"): the second touch's default is dropped and a button still gets its tap
 // (a swipe is left alone: it scrolls, and must not press the button it ends on)
@@ -4139,7 +4044,6 @@ $<HTMLFormElement>("cmdForm").addEventListener("submit", (e) => {
 });
 $("menuBtn").onclick = openWorlds;
 
-$("stickBtn").onclick = cycleStick;
 // ---------- 進度備份 (client/backup.ts) ----------
 /** What would be backed up: this world of one's own, or from inside a room the one last played. */
 const ownWorld = (): SaveData | null => (mode === "local" ? (me()?.character ? game.save() : null) : loadWorld(localSeed));
@@ -4323,7 +4227,6 @@ function backFromAway(): void {
 }
 
 // ---------- start ----------
-try { mapOn = localStorage.getItem("blockverse.map") !== "0"; } catch { /* ignore */ }
 $("cmdForm").hidden = false;
 document.body.classList.toggle("typing-off", !typingOn);
 translatePage();

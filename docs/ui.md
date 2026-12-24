@@ -17,17 +17,12 @@ and the typing bar switch). An empty menu does not pop up. Top (slimmed 2026-12-
 時辰, map toggle (清屏 left it, owner 2026-12-17: 「清屏還有必要？history 同聊天分開清？」: the 記錄 and 聊天 pages each have a 清除 on the tab row, `#tabClear`, clearing that page only; `cls` still clears 記錄); a thin 精/氣/神/內力 bar line with the numbers on the bars (tap = hp). Middle: two pages, 江湖 (the text log; people in a room are
 tappable lines; 清屏 / cls clears it) and 聊天 (what players say, shout, tell and channels, with times, kept per world
 in localStorage, unread badge; never cleared by 清屏; typing there talks on chat, a leading / runs a command). Below
-the text one panel (owner 2026-12-15, after trying an overlay: walking by the map needs no buttons, the text must not jump
-or be covered, and the bottom row may go too): the buttons (two wrapping rows, `.deck` 100px) with the dock below, OR the map with its joystick in exactly the height
-they give up (`layoutNav` measures `.controls` before and after; `mapRows` fits as many odd rows as that holds and
-stretches the squares; `mapShown`, `mapFit`; `renderDock` keeps the dock hidden while the map shows; the strip clips (`overflow: hidden`) and
-the players' key floats over the map's bottom edge, taking no row: the map never covers the text nor shrinks); the way back is a
-按鈕 button on the map's far side from the joystick (`#panelBack`, tall and narrow; it stood under the joystick until the owner kept hitting it when walking south, 2026-12-22; the whole `.stickcol` is the joystick); the dock's
-地圖 tab (just before 更多; first when the joystick is on the left) brings the map; a fight shows the buttons until it ends. (owner's wish 2026-12-11: map and text swapped): the map strip (13×5 tiles, 9×5 beside the joystick). Tapping a
+the text one deck, the same height always, with everything in sight at once (owner 2026-12-24: 「地圖同按鍵切換還是很煩，可以同時顯示嗎？方向鍵可以拆開」;
+before that the map and the buttons took turns, and a joystick stood by the map): on the left the small map (`#minimap`, 5×5), beside it three rows: what to
+do now, the four ways 西 北 南 東 (`#pad`: hold to keep walking; a shut way is dimmed, `markWays`) and the four doors. A fight and the chat need no ways and take
+the whole width (`walking()`, `layoutNav`). ☰ 小地圖 puts the map left, right or away (`blockverse.mapside`). The dock's 地圖 (or `map`) opens the large one (`#bigmap`, 13×9, `bigMap`) as a menu. Tapping a
 square walks there by itself (client BFS over walkable tiles, a fresh path before each step, each step a normal move;
-any other command stops it; tap yourself = look). Beside it a joystick (hold and drag = keep walking, light tap = look),
-on the right, left or off from the ☰ sheet (`blockverse.stick`). Bottom: the pad (only when both map and joystick are
-off), at most three rows of chips, then the command input. Chips are the everyday way to play (owner 2026-12-11: typing
+any other command stops it; tap yourself = look). Below, at most three rows of chips, then the command input. Chips are the everyday way to play (owner 2026-12-11: typing
 only for the unusual): fight, people (one by name, or one 人物×N… chip opening them all, `peopleChips`, owner 2026-12-16), 任務/指引, 撿, a medicine or food when hurt or tired, 打坐 / 吐納 once 內功 is
 learnt, 挖… beside something to dig outside town, one ↻ chip (owner 2026-12-16) that opens the last five commands run, newest first (`historyChips`; `history`, `HISTORY_MAX`, kept per
 browser in `blockverse.history`; walking and looking left out), then 看 武功… 背包 狀態 建造… 說明. 武功… holds every martial setting by taps (技能, 氣血, 練功… ×5/10/20, 激發… (one chip per basic showing what it uses, opening its own choices with ✓, 全部激發 and 不用; owner 2026-12-16), 打坐, 吐納,

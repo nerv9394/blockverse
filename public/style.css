@@ -55,10 +55,6 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .chip.primary { background: var(--accent); border-color: var(--accent); color: #fff7ec; font-weight: 600; }
 .chip[aria-pressed="false"] { color: var(--muted); }
 
-/* the map strip, between the text and the chips, with an optional joystick beside it (settings: right, left, off) */
-.navbar { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-top: 1px solid var(--line); }
-.navbar.left { flex-direction: row-reverse; }
-.navbar[hidden], .navbar.empty { display: none; }
 .minimap {
   flex: 1; display: grid; grid-template-columns: repeat(var(--cols, 13), 1fr); grid-auto-rows: 26px; gap: 2px;
   max-width: 420px; margin: 0 auto; touch-action: none; user-select: none; -webkit-user-select: none;
@@ -83,17 +79,6 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .minimap .mapcoord { position: absolute; left: 0; top: 0; font-size: 11px; line-height: 16px; color: #f4e7c5; background: #000b;
   padding: 0 5px; border-radius: 3px; pointer-events: none; white-space: nowrap; }
 .minimap .legend b { display: inline-block; width: 14px; height: 14px; line-height: 14px; text-align: center; border-radius: 50%; color: #1a1a1a; font-size: 11px; }
-.stick {
-  flex: none; width: 112px; height: 112px; border-radius: 50%; position: relative; margin: 0 auto;
-  background: radial-gradient(circle, var(--panel) 55%, var(--line) 56%, var(--panel) 60%); border: 1px solid var(--line);
-  touch-action: none; user-select: none; -webkit-user-select: none;
-}
-.stick[hidden] { display: none; }
-.stick .knob {
-  position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%;
-  background: var(--gold); opacity: .85; box-shadow: 0 2px 6px #0006; transition: transform .08s;
-}
-.stick.active .knob { transition: none; opacity: 1; }
 
 /* the text scroll, with a second page for player talk (清屏 never clears it) */
 .views { display: grid; grid-template-rows: auto 1fr; min-height: 0; }
@@ -123,21 +108,9 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .controls { border-top: 1px solid var(--line); background: var(--panel); padding: 8px 10px 10px; display: grid; gap: 0; }
 .controls .cmd { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .controls .cmd[hidden] { display: none; }
-body.typing-off .minimap { grid-auto-rows: 30px; }
 .chips .chip.kb { color: var(--muted); }
 .deck { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; }
-.deck .nav { padding-right: 16px; border-right: 1px solid var(--line); }
-.deck:has(.pad[hidden]) { grid-template-columns: 1fr; }
-.deck:has(.pad[hidden]) .nav { display: none; }
 .nav[hidden] { display: none; }
-.pad { display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 44px); gap: 4px; }
-.pad button {
-  border-radius: 10px; border: 1px solid var(--line); background: var(--wash); font-size: 18px; font-weight: 600;
-  touch-action: none; user-select: none; -webkit-user-select: none;
-}
-.pad button:active, .pad button.held { background: var(--gold); color: var(--gold); }
-.pad .n { grid-area: 1 / 2; } .pad .w { grid-area: 2 / 1; } .pad .c { grid-area: 2 / 2; font-size: 15px; color: var(--muted); }
-.pad .e { grid-area: 2 / 3; } .pad .s { grid-area: 3 / 2; }
 .pad[hidden] { display: none; }
 .deck:has(.nav[hidden]) { grid-template-columns: 1fr; }
 .minimap span { cursor: pointer; }
@@ -210,13 +183,6 @@ body.typing-off .minimap { grid-auto-rows: 30px; }
 .deck .menu { height: 100%; }
 .deck .chips.row { flex-wrap: wrap; align-content: flex-start; overflow-y: auto; overflow-x: hidden; height: 100%; }
 .deck .chips.row.more { -webkit-mask-image: none; mask-image: none; }
-.navbar { position: relative; box-sizing: border-box; overflow: hidden; align-items: flex-start; }
-/* with the map up, the dock goes too; the way back stands on the map's far side, a tall narrow one, away from the thumb (owner
-   2026-12-22: 「南行易按到按鈕 button」: it used to sit under the joystick). The whole column round the joystick is the joystick. */
-.stickcol { flex: none; display: flex; align-items: center; justify-content: center; align-self: stretch; padding: 0 2px; touch-action: none; user-select: none; -webkit-user-select: none; }
-.navbar { gap: 8px; }
-.chip.panelback { flex: none; align-self: stretch; width: 34px; min-width: 34px; min-height: 0; padding: 0; font-size: 14px; writing-mode: vertical-rl; letter-spacing: 4px; display: grid; place-items: center; }
-
 /* ===== look (owner 2026-12-17: make the UI striking). Same boxes and heights as above, so layoutNav measures the same;
    only paint: a lamplit scroll of rice paper read at night, lacquer and gold leaf for the controls, cinnabar seals. ===== */
 :root {
@@ -298,9 +264,8 @@ html { background: var(--bg); }
 
 /* the controls: a lacquer tray with a gold hairline */
 .controls { border-top: 0; background: var(--wash); box-shadow: none; }
-.controls::before, .navbar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+.controls::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
   background: linear-gradient(90deg, transparent, rgba(226, 182, 92, .6), transparent); }
-.navbar { border-top: 0; background: linear-gradient(180deg, #17120d, #0f0c09); }
 
 /* chips: lacquered tablets; the main one a cinnabar seal; people jade, foes red */
 .chip {
@@ -333,8 +298,6 @@ html { background: var(--bg); }
 .minimap span { border-radius: 4px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35) inset; }
 .minimap .me { box-shadow: 0 0 0 2px #fff3cf inset, 0 0 12px rgba(226, 182, 92, .8); animation: here 2.4s ease-in-out infinite; }
 @keyframes here { 50% { box-shadow: 0 0 0 2px #fff3cf inset, 0 0 4px rgba(226, 182, 92, .5); } }
-.stick { background: radial-gradient(circle, #241c14 52%, #3b3022 53%, #1a1510 58%); border: 1px solid #4a3c2b; box-shadow: 0 0 0 4px rgba(226, 182, 92, .06), 0 6px 14px rgba(0, 0, 0, .5) inset; }
-.stick .knob { background: radial-gradient(circle at 35% 30%, var(--gold-hi), #b8862e 70%); box-shadow: 0 3px 10px rgba(0, 0, 0, .6), 0 0 12px rgba(226, 182, 92, .35); }
 
 /* the typing bar: a recessed slot */
 .cmd input { background: var(--wash); border-color: var(--rule); box-shadow: none; }
@@ -723,7 +686,7 @@ body:has(.scene.wiz) .scenebox { display: flex; flex-direction: column; flex: 1 
 .scenebox .scene.wiz { flex: 1 0 auto; }
 body:has(.scene.wiz) .controls { display: none; }
 /* the page rows stay put when the status line or the controls are hidden (making a character left a dead third of the screen) */
-#app > .top { grid-row: 1; } #app > .status { grid-row: 2; } #app > .views { grid-row: 3; } #app > .navbar { grid-row: 4; } #app > .controls { grid-row: 5; }
+#app > .top { grid-row: 1; } #app > .status { grid-row: 2; } #app > .views { grid-row: 3; } #app > .controls { grid-row: 5; }
 /* no darkening around an open menu (owner 2026-12-17: 「button mode 嘅 popup 暗」): the sheet lifts off with a shadow only, a
    brighter face and a gold edge, the room and notices above stay as bright as before */
 .popup { box-shadow: none; background: var(--wash); border-top: 1px solid var(--rule); }

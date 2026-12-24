@@ -67,14 +67,6 @@
     <section id="chat" class="log chatlog" role="log" aria-live="polite" hidden></section>
   </div>
 
-  <div id="navbar" class="navbar">
-    <button id="panelBack" class="chip panelback" type="button">按鈕</button>
-    <div id="minimap" class="minimap" aria-label="地圖：按一格就自動走過去，按中間看四周"></div>
-    <div class="stickcol">
-      <div id="stick" class="stick" role="group" hidden aria-label="搖桿：按住拖向一個方向就一直走，輕按看四周"><div class="knob"></div></div>
-    </div>
-  </div>
-
   <section class="controls">
     <div id="popup" class="popup" hidden>
       <div class="pophead">
@@ -82,27 +74,25 @@
         <button type="button" id="popClose" class="popclose" aria-label="收起">✕</button>
       </div>
       <p id="popNote" class="popnote" hidden></p>
+      <div id="bigmap" class="minimap big" hidden aria-label="地圖：按一格就自動走過去，按中間看四周"></div>
       <div id="popChips" class="chips grid"></div>
     </div>
     <div class="deck">
       <div class="nav">
-        <div id="pad" class="pad" role="group" aria-label="走路" hidden>
-          <button type="button" data-dir="n" class="n" aria-label="北">北</button>
-          <button type="button" data-dir="w" class="w" aria-label="西">西</button>
-          <button type="button" data-look class="c" aria-label="看四周">看</button>
-          <button type="button" data-dir="e" class="e" aria-label="東">東</button>
-          <button type="button" data-dir="s" class="s" aria-label="南">南</button>
-        </div>
+        <div id="minimap" class="minimap" aria-label="地圖：按一格就自動走過去，按中間看四周"></div>
       </div>
       <div class="menu">
         <div id="chips" class="chips row"></div>
+        <div id="pad" class="pad" role="group" aria-label="走路" hidden>
+          <button type="button" data-dir="w">西</button><button type="button" data-dir="n">北</button><button type="button" data-dir="s">南</button><button type="button" data-dir="e">東</button>
+        </div>
       </div>
     </div>
     <nav id="dock" class="dock" hidden>
-      <button type="button" data-tab="here" id="hereTab"><b>◉</b><span id="hereLabel">眼前</span></button>
-            <button type="button" data-tab="martial"><b>⚔</b>武功</button>
+      <button type="button" data-tab="martial"><b>⚔</b>武功</button>
       <button type="button" data-tab="bag"><b>▣</b>背包</button>
       <button type="button" data-tab="quest"><b>✦</b>任務</button>
+      <button type="button" data-tab="map"><b>◉</b>地圖</button>
       <button type="button" data-tab="more"><b>☰</b>更多</button>
     </nav>
     <form id="cmdForm" class="cmd">
@@ -201,8 +191,8 @@
         <button id="backupBtn" type="button" class="chip">備份</button>
       </div>
       <div class="ai-row">
-        <div class="grow"><strong>搖桿</strong><br><span class="hint">在地圖旁邊放一個搖桿，按住拖動就一直走</span></div>
-        <button id="stickBtn" type="button" class="chip">右邊</button>
+        <div class="grow"><strong>小地圖</strong><br><span class="hint">跟按鈕放在一起，放左邊、右邊，或者不放</span></div>
+        <button id="sideBtn" type="button" class="chip">左邊</button>
       </div>
       <div class="ai-row">
         <div class="grow"><strong>語言</strong><br><span class="hint" lang="en">Language・語言</span></div>

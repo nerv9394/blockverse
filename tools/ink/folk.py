@@ -1,6 +1,6 @@
 """The people (owner 2026-12-24, to the draft of four: 「yes」): each stands in a landscape or a room of his own, small in it as in the old paintings, in a few wet pieces of cloth with a hair of bare paper between them, turned away,
 no face. Each has a colour of his own, thin, in his clothes (`col`), out of the painter's whole box; red only where the thing itself is red (owner 2026-12-24: 「其實點解一定有紅色？」, 「好多色可以用」).
-Nothing stands about without a reason (「咁多旗，我有d不明所以」). The small marks beside the names are still the things alone (people.py)."""
+Nothing stands about without a reason (「咁多旗，我有d不明所以」). The small marks beside the names are cut from the same pictures (`BOX`)."""
 import sys,pictures
 from places import *
 from mo import *
@@ -127,7 +127,7 @@ def dian():
     s=Sheet(W,H,6103);c=Cam(560,860,215,0,dist=5,eye=1.3)
     chamber(s,c,2.6,3.6,2.8,window=(-1.0,1.0,1.0,2.2),tone=.5,beams=2);mist(s,905,60,.7)
     lantern(s,840,330,62,1.6);lantern(s,300,300,48,1.6);table(s,870,1006,300,140);jar(s,900,868,78,False);jar(s,820,872,52,False)
-    foot(s,500,1040,330,.4);m=Man(s,500,1040,510,-1,DIAN,0.55,None)
+    foot(s,500,1040,330,.4);m=Man(s,500,1040,510,-1,LU,0.42,OCHRE)
     feet(m,.09,-.1,.05);cloth(m,[(-.05,.4),(.05,.4),(.1,.2),(.12,.09),(.05,.07),(.0,.24),(-.05,.24),(-.09,.08),(-.14,.1),(-.1,.28)],.2,.8,-1,.4)
     cloth(m,[(-.06,.54),(.07,.54),(.1,.42),(.12,.31),(.03,.28),(-.1,.3),(-.095,.42)],.08,.8,-1,.45)
     cloth(m,[(-.02,.84),(.05,.845),(.095,.79),(.11,.68),(.075,.52),(-.064,.52),(-.08,.65),(-.08,.77)],.08,.9,-1,.45);fold(m,([(.055,.84,.3),(.03,.7,1),(.01,.55,.2)],.013,.9),([(.02,.5,.4),(.04,.4,1),(.05,.3,.1)],.014,.85))
@@ -254,7 +254,7 @@ def zei():
 def nong():
     s=Sheet(W,H,6216);yy=land(s,(350,200,.17),(530,130,.3),660,1000,((0,-10),(540,0),(1119,-10)),.55);hut(s,900,800,66,True,OCHRE,-.45);mist(s,850,26,.7)
     for k in range(5): y=1050+k*34;[ln(s,[(x+jit(s,7),y+jit(s,4),1),(x+jit(s,9),y-s.r.uniform(18,34),.1)],4.4,(.0,.6),.45+.07*k) for x in np.arange(40+18*(k%2),1100,58) for _ in (0,1)];ln(s,[(20,y+5,.1),(560,y+9,1),(1100,y+4,.1)],4,(.3,.95),.5,water=.4)
-    m=Man(s,540,float(yy[540])+14,490,-1,DIAN,0.5,None);feet(m,.12,-.12);body(m,.1,.82,.03,1.12,1,'D',True);a,b=m(.3,.7),m(-.36,.9);ln(s,[(*a,.9),(*b,1)],10,(.0,.4),.97);p=[(b[0]-9,b[1]-14),(b[0]+12,b[1]-10),(b[0]+30,b[1]+78),(b[0]-18,b[1]+80)];bare(s,p,2);s.lay(roll(s,p,1.2)*.95);sleeve(m,[(.07,.78,.085),(.15,.68,.1),(.21,.735,.08)],.08,.55);sleeve(m,[(-.05,.79,.09),(-.08,.66,.1),(-.02,.56,.08)],.18,.9)
+    m=Man(s,540,float(yy[540])+14,490,-1,STRAW,0.45,OCHRE);feet(m,.12,-.12);body(m,.1,.82,.03,1.12,1,'D',True);a,b=m(.3,.7),m(-.36,.9);ln(s,[(*a,.9),(*b,1)],10,(.0,.4),.97);p=[(b[0]-9,b[1]-14),(b[0]+12,b[1]-10),(b[0]+30,b[1]+78),(b[0]-18,b[1]+80)];bare(s,p,2);s.lay(roll(s,p,1.2)*.95);sleeve(m,[(.07,.78,.085),(.15,.68,.1),(.21,.735,.08)],.08,.55);sleeve(m,[(-.05,.79,.09),(-.08,.66,.1),(-.02,.56,.08)],.18,.9)
     m.head(.04,.885,.048,False);hat(m,.04,.915,.17);q=m(-.1,.5);bow(m,-.075,.525,'D');g=(q[0]+12,q[1]+14);d=blur(np.maximum(disc(s,g[0],g[1]+32,17),disc(s,g[0],g[1]+9,10)),1.2);s.lift(np.clip(blur(d,2)*1.1,0,1));tint(s,d,GAMBOGE,.85);cloth_ink(s,[(g[0]-10,g[1]+20,.8),(g[0]+10,g[1]+20,1)],4.5);tint(s,step(1010,1050,s.Y)*step(.1,.4,blur(s.D,5))*.9,LU,.75);birds(s,330,250,5,9);return end(s,.4,1140,.25)
 def xian():
     # over the clouds, sleeves in the wind, a crane beside him
@@ -321,5 +321,7 @@ def fu():
     a=m(.12,.6);u=m(.04,1.2);ln(s,[(*a,.9),(*u,.9)],7,(.0,.3),.95);R=165;P=[(u[0]-R,u[1]+66)]+[(u[0]-R+2*R*t,u[1]+66-np.sin(t*np.pi)**.8*96) for t in np.linspace(.04,.96,20)]+[(u[0]+R,u[1]+66)];Q=P+[(u[0]+R*(1-2*t),u[1]+66+10*abs(np.sin(t*np.pi*5))) for t in np.linspace(.0,1,40)];bare(s,Q,2);p=roll(s,Q,1.2);s.lay(p*(.62+.3*s.fbm(70,4))*(.75+.35*step(-R,R,s.X-u[0])),'R');[ln(s,[(u[0],u[1]-30,.6),(u[0]+k*R*.62,u[1]+4+abs(k)*14,.8),(u[0]+k*R,u[1]+66,.9)],2.6,(.0,.4),.8) for k in (-.98,-.6,-.2,.2,.6,.98)];ln(s,[(u[0],u[1]-28,1),(u[0],u[1]-46,.8)],8,0)
     sleeve(m,[(.06,.78,.07),(.13,.67,.08),(.135,.64,.11)],.05,.4);sleeve(m,[(-.045,.79,.08),(-.02,.66,.1),(.1,.61,.14)],.08,.75);m.head(.012,.895,.047,False);bun(m,.0,.895,True);willow(s,1010,1120,760,52,.8,-1);[ln(s,[(x,y_,.1),(x-16,y_+74,.8)],2,(.2,.8),.32) for x,y_ in ((s.r.uniform(20,1110),s.r.uniform(60,1050)) for _ in range(70))];return end(s,.4,1120,.25)
 WHO='xia dao nv seng yi zhou daoshi shusheng lao tong bing jiang guan shang gong dian yue gai zei nong xian gui shou she qin yu ke fu'.split()
+# the small mark beside a name is he himself, half length, out of his own picture: centre x, centre y, side of the square
+BOX=dict(xia=(585,690,410),dao=(560,610,360),nv=(610,640,330),seng=(580,660,340),yi=(560,650,350),zhou=(700,900,430),daoshi=(610,640,330),shusheng=(490,660,340),lao=(530,820,360),tong=(585,800,300),bing=(570,650,360),jiang=(570,620,360),guan=(500,640,350),shang=(550,680,460),gong=(650,640,440),dian=(480,660,360),yue=(560,830,390),gai=(510,820,390),zei=(610,560,360),nong=(550,650,370),xian=(620,630,380),gui=(500,690,400),shou=(580,800,240),she=(650,670,570),qin=(520,420,620),yu=(640,760,440),ke=(500,640,390),fu=(545,390,400))
 if __name__=='__main__':
     for n in sys.argv[1:]: c,a=compose(globals()[n]());cv2.imwrite(f'/tmp/p2/{n}.png',np.clip(c+np.array((236,242,244),F)*(1-a)[...,None],0,255).astype(np.uint8));print(n,flush=True)

@@ -56,5 +56,5 @@ throws a soft light round itself, so paint lamps, windows and fires amber, not r
 bare paper between pieces), `sleeve`, `body`, `head`; he is turned away and has no face. Each person's clothes are thinly dyed with a colour of his own (`Man(…, col, a, sash)`), out of the painter's whole box: azurite, malachite, indigo, rouge, violet, ochre, straw (owner 2026-12-24: 「好多色可以用」); red only where the thing itself is red (「其實點解一定有紅色？」).
 Nothing stands in a picture without saying something: the general had three banners and now has the tents of his camp (「咁多旗，我有d不明所以」).
 `shou` stands for every beast, so one sees only eyes in a thicket and tracks. Where head and feet stand is told by `SPAN` in sights.ts: scene.ts (`near`) brings that part to the room above his menu or above the blows.
-The small marks beside the names are the things alone (`people.py`, painted as `m-…`, only on the sheet people.webp).
+The small marks beside the names are the same people, half length, cut from these pictures (`BOX`), on the sheet people.webp; before 2026-12-24 they were the things alone (`people.py`, now only a box of tools).
 At night only yellow of the gamboge kind glows (lamps, fires, eyes); ochre is wood and thatch and does not.

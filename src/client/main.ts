@@ -1,6 +1,6 @@
 // Browser client: a MUD-style text screen. Typed or tapped commands become Actions;
 // everything shown is read from the shared game state.
-import { portrait, repaint, setOpening, setScene } from "./scene.js";
+import { mark, repaint, setOpening, setPerson, setScene } from "./scene.js";
 import { boxName, boxNote } from "../shared/rules/society.js";
 import { FEEDBACK_REPLIES } from "../shared/data/feedback.js";
 import { ATTRS, TRAIT_MAX, traitNames, checkDesc, checkName, describeCharacter, rollAttributes, type GenderId } from "../shared/character.js";
@@ -149,6 +149,8 @@ function fightMode(): void {
   if (on === fightPanel) return;
   fightPanel = on;
   clearTimeout(fightEndTimer);
+  if (on) { const foe = game.npcsAt(me().x, me().y).find((n) => n.s.id === me().martial?.fight?.target); if (foe) setPerson(foe.def, foe.def.name); }
+  else setPerson();
   if (on) { document.body.classList.add("fighting"); liveEl.querySelectorAll("p").forEach((x) => x.classList.remove("gone")); return; }
   fightEndTimer = window.setTimeout(() => { document.body.classList.remove("fighting"); for (const c of [...liveEl.children]) if (!c.classList.contains("tale")) c.remove(); }, FIGHT_LINGER);
 }
@@ -592,6 +594,7 @@ function showRoom(quiet = false): void {
   drawMap();
   updateStatus();
 }
+let himTimer = 0;
 /** The words put away, and the picture alone. */
 function fold(): void { document.body.classList.toggle("looking", sceneFold); sceneEl.classList.toggle("fold", sceneFold); sceneMore(); repaint(); }
 /** A spot's own Chinese name and words, whatever the language: the picture is read off them. */
@@ -632,16 +635,16 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   // 「為什麼按華佗但是問的是胡大夫」)
   const folk = game.npcsAt(p.x, p.y), letters = (l: typeof folk): number => l.reduce((n, x) => n + npcLabel(x.def).length + (locale() === "en" ? 5 : 3), 0);
   const few = folk.length <= 2 || (folk.length === 3 && letters(folk) <= (locale() === "en" ? 40 : 22));
-  if (folk.length && few) tapRow("", folk.map((n) => ({ text: npcLabel(n.def), pic: portrait(n.def), onTap: () => npcChips(n.def) })), "npc pill folk");
+  if (folk.length && few) tapRow("", folk.map((n) => ({ text: npcLabel(n.def), pic: mark(n.def), foe: !!n.def.beast, onTap: () => npcChips(n.def) })), "npc pill folk");
   else if (folk.length) {
     const first = folk.slice(0, letters(folk.slice(0, 2)) <= (locale() === "en" ? 32 : 18) ? 2 : 1);
-    const row = tapRow("", first.map((n) => ({ text: npcLabel(n.def), pic: portrait(n.def), onTap: () => npcChips(n.def) })), "npc pill folkline");
+    const row = tapRow("", first.map((n) => ({ text: npcLabel(n.def), pic: mark(n.def), foe: !!n.def.beast, onTap: () => npcChips(n.def) })), "npc pill folkline");
     const more = document.createElement("span");
     more.className = "tapword open";
     more.textContent = tr("還有 {0} 人 ▾", folk.length - first.length);
     more.setAttribute("role", "button");
     row.append(more);
-    const all = tapRow("", folk.map((n) => ({ text: npcLabel(n.def), pic: portrait(n.def), onTap: () => npcChips(n.def) })), "npc pill folk all");
+    const all = tapRow("", folk.map((n) => ({ text: npcLabel(n.def), pic: mark(n.def), foe: !!n.def.beast, onTap: () => npcChips(n.def) })), "npc pill folk all");
     all.hidden = true;
     more.onclick = (e) => { e.stopPropagation(); all.hidden = !all.hidden; row.hidden = !all.hidden; sceneMore(); };
     all.onclick = () => { all.hidden = true; row.hidden = false; sceneMore(); };
@@ -660,12 +663,12 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   tapRow(tr("出口："), names.flatMap((t) => { const l = ways.filter((q) => q.text === t); return l.map((q, i) => ({ ...q, text: i < l.length - 1 ? "" : t, say: `${q.dir} ${t}` })); }), "exits");
 }
 /** A line of text whose parts can be tapped. */
-function tapRow(label: string, parts: { text: string; dir?: string; say?: string; pic?: string; onTap: () => void }[], cls: string): HTMLParagraphElement {
+function tapRow(label: string, parts: { text: string; dir?: string; say?: string; pic?: string; foe?: boolean; onTap: () => void }[], cls: string): HTMLParagraphElement {
   const p = out(label, cls);
   for (const it of parts) {
     const b = document.createElement("span");
     b.className = "tapword";
-    if (it.pic) { const f = document.createElement("i"); f.className = "face"; f.style.backgroundImage = `url("${it.pic}")`; b.append(f); }
+    if (it.pic) { const f = document.createElement("i"); f.className = it.foe ? "face foe" : "face"; f.setAttribute("aria-hidden", "true"); f.style.backgroundPosition = it.pic; b.append(f); }
     if (it.dir) { const d = document.createElement("b"); d.className = "dir"; d.textContent = locale() === "en" ? it.dir[0].toUpperCase() : it.dir; b.append(d); }
     if (it.text) b.append(it.text); else b.classList.add("bare");
     if (it.say) b.setAttribute("aria-label", it.say);
@@ -2059,7 +2062,7 @@ function setChips(list: Chip[], inline = false): void {
     $("popClose").hidden = !playing;
     $("headTitle").textContent = menuTitle || (backChip ? tr("返回") : "");
     // the menu of someone here wears his face
-    const him = menuTitle ? game.npcsAt(me().x, me().y).find((n) => menuTitle === n.def.name || menuTitle === npcLabel(n.def)) : undefined, face = $("headFace"); face.hidden = !him; if (him) face.style.backgroundImage = `url("${portrait(him.def)}")`;
+    const him = menuTitle ? game.npcsAt(me().x, me().y).find((n) => menuTitle === n.def.name || menuTitle === npcLabel(n.def)) : undefined, face = $("headFace"); face.hidden = !him; if (him) { face.style.backgroundPosition = mark(him.def); face.classList.toggle("foe", !!him.def.beast); } if (him || !fighting()) setPerson(him?.def, him?.def.name); clearTimeout(himTimer); if (him && popup.hidden) himTimer = window.setTimeout(() => { if (popup.hidden && !fighting()) setPerson(); }, 9000); // his answer read, the place comes back
     // a menu opened straight from the dock or the deck has nowhere to go back to but out (✕)
     $("headBack").classList.toggle("top", !backChip || backChip === back);
     $("headBack").onclick = () => { tapLabel = ""; tapCls = ""; (backChip ?? back).onTap(); };
@@ -2138,7 +2141,7 @@ function placePopup(): void {
   pop.style.height = "auto";
   pop.style.bottom = `${Math.round(innerHeight - floor)}px`;
   pop.style.minHeight = `${Math.max(0, Math.round(floor - area.top))}px`;
-  pop.style.maxHeight = `${Math.round(Math.min(innerHeight * 0.65, floor - 8))}px`;
+  pop.style.maxHeight = `${Math.round(Math.min(innerHeight * ($("headFace").hidden ? 0.65 : 0.52), floor - 8))}px`; // one spoken with is to be seen above his menu
   pop.style.left = `${Math.round(ctl.left)}px`;
   pop.style.width = `${Math.round(ctl.width)}px`;
   liftLive();

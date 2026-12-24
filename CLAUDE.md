@@ -8,6 +8,7 @@ https://blockverse.fangcunjianghu.workers.dev (Cloudflare builds it from every p
 This file holds the rules. The details are in docs/; read the one you need before working on that part:
 - `docs/content.md`: every story, place, errand, sect, post and art built so far, and the tools for making them
 - `docs/ui.md`: the screen, with the owner's words behind each choice
+- `docs/painting.md`: the ink pictures (水墨): what makes one right, the tools, how a special place gets its own
 - `docs/architecture.md`: engine, worlds and generations, languages, loading, the public world and its 意見箱
 - `docs/roadmap.md`: direction, multiplayer and the room server, ES2 parity
 
@@ -43,7 +44,7 @@ This file holds the rules. The details are in docs/; read the one you need befor
 - Old saves must keep loading, and unknown ids must not crash them.
 - Text: 台灣書面語 in narration, menus and help; an NPC's quoted words may be in dialect. Lines shown go through `tr("…{0}", x)`, never
   at module load. Command words keep both Mandarin and Cantonese.
-- UI: phone first. Every button belongs to one place only (此刻 / 去・動手・休養・練功 / dock: 武功 背包 任務 地圖 更多); menus come in
+- UI: phone first. Colours are variables that follow day and night (theme.css), never numbers. Every button belongs to one place only (此刻 / 去・動手・休養・練功 / dock: 武功 背包 任務 地圖 更多); menus come in
   titled parts (`sec`). 44px targets, nothing covers the text one is reading.
 
 ## Making content

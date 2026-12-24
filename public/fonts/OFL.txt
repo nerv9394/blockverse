@@ -1,4 +1,6 @@
-Copyright 2017-2022 Adobe (http://www.adobe.com/), with Reserved Font Name "Source". Noto is a trademark of Google LLC.
+brush-*.woff2: subsets of Yuji Boku, Copyright 2021 The Yuji Project Authors (https://github.com/Kinutafontfactory/Yuji).
+kai-*.woff2: subsets of LXGW WenKai TC, Copyright 2024 The LXGW WenKai Project Authors (https://github.com/lxgw/LxgwWenkaiTC).
+serif-*.woff2: Copyright 2017-2022 Adobe (http://www.adobe.com/), with Reserved Font Name "Source". Noto is a trademark of Google LLC.
 The files here are subsets of Noto Serif CJK TC Medium (https://github.com/notofonts/noto-cjk), made by tools/font/make.py.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

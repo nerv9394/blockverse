@@ -1,0 +1,35 @@
+# The ink pictures (水墨)
+
+Owner, 2026-12-24: 「這才是水墨風」 (three pictures: a wet ring of ink with an erhu, a red plum on a scraped trunk, a word in flung ink), 「字是結構 畫是細節」,
+「最代表性的地方用少量色彩」, 「無必要畫表情」, 「還是要有日夜交換」, 「之後不同的特別場地會有特有的畫」.
+
+## What makes a picture right
+1. **Ink, not lines.** Big wet masses, bristles running dry (飛白), rims that pool, drops, mist. An outline drawing with hatching was refused twice.
+2. **Five tones (墨分五色).** One stroke goes from black to water. A page of one even black looks like a road.
+3. **White paper does half the work.** Keep the edges empty; the page feathers them.
+4. **The word is the bones.** Each picture stands on the stroke of its word or on one big flourish: three peaks for 山, a bend for 江, a ring for a monk.
+   It need not be readable (「不要清晰的字」).
+5. **One touch of colour, where it tells most**: 石綠 on the main peak, 赭黃 on the gourd, cinnabar on a tassel, a lantern, a seal. Everything else is ink.
+6. **People are a flourish and one thing painted finely**, never a body or a face: a sword in its scabbard with a straw hat (展昭: 「收劍、休閑、俠風」), beads, a gourd,
+   an umbrella. A drawn sword is for those one fights.
+7. **Original.** Never copy a painting, a template or a photograph; the three pictures above were for the manner only.
+
+## Where things are
+- `tools/ink/ink.py`: the brush and the water. A `Sheet` holds ink depth `D`, cinnabar `R`, and pigment `K`/`Q`.
+  `pull` is a stroke (points `[x, y, pressure]`, width; `dry` 0 wet to 1 bare, one number or a function; `water`, `side`, `thin` let the ink run pale), `ln` the same in short,
+  `wash` a wet patch, `hill` + `ridge` a hill in one sweep, `flung` drops, `tint` a thin pigment, `lift` clears the paper under a thing, `cloud` / `mistfoot` mist.
+  Made of strokes: `roof`, `house`, `hut`, `lantern`, `pine`, `bamboo`, `tree`, `willow`, `boulder`, `reeds`, `ripples`, `flag`, `walker`, `fish`, `crane`, `boat`, `moon`, `box`.
+- `tools/ink/pictures.py`, `places.py` (46 places), `people.py` (28 people): one function a picture, on a sheet of 1120 × 1200. The name of the place stands at the left of the
+  picture in Chinese, so the weight may lie to the right.
+- `tools/ink/export.py`: all of them → `public/ink/*.webp` and `src/client/ink.ts`. One file holds the colour on its left half and the cover (alpha) on its right, about 30 KB:
+  a WebP's own transparency trebled the size. `people.webp` is one sheet of the small ones beside the names.
+- `src/client/sights.ts`: which picture a place (`pictureOf`) and a person (`whoOf`) gets, read off the Chinese record. `src/client/scene.ts` puts the halves together, turns
+  the ink pale from dusk to dawn (colours stay), and changes pictures softly. Half the places hang theirs the other way round; those with writing never.
+
+## A new picture for a special place
+1. Write `def name():` in `places.py` (start from the nearest one), add the name to `ALL`.
+2. Look: `cd tools/ink && INK_OUT=/tmp/ink python3 places.py name`, open `/tmp/ink/k-name.png`. At phone size too: it is shown about 250 px high.
+3. `python3 export.py name` (the others are kept from `/tmp/ink-pictures`, or painted again, about five minutes).
+4. In `sights.ts` put it in `OWN`: `"靈鷲峰": "name"`, or `"地方|房間": "name"` where the room's name is common.
+5. A person: the same in `people.py` (`WHO`), then a line in `WHO` of `sights.ts`. A new one changes the small sheet, so export all.
+Writing in a picture uses Yuji Boku (SIL OFL) from a clone of google/fonts; needs Python with numpy, scipy, OpenCV and Pillow.

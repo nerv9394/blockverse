@@ -2570,7 +2570,7 @@ function mainChips(): Chip[] {
   const eat = !m.fight ? quickEat(p, m) : undefined;
   if (eat) now.push(lead ? { ...eat, cls: "" } : eat); // beside 帶路 a small one, so both are in sight
   // worn out where there is a bed
-  else if (!m.fight && !m.busy && m.jing.cur < Math.min(30, m.jing.max * 0.3) && folkHere(p).some((n) => n.id === m.master || (bedPrice(n) !== undefined && m.money >= bedPrice(n)!))) now.push(cmd(tr("睡一覺"), "sleep", lead ? "" : "primary"));
+  else if (!m.fight && !m.busy && m.jing.cur < Math.min(30, m.jing.max * 0.3) && folkHere(p).some((n) => n.id === m.master || (bedPrice(n) !== undefined && m.money >= bedPrice(n)!))) now.push(cmd(folkHere(p).some((n) => n.id === m.master) ? tr("在師父家歇宿") : tr("睡一覺"), "sleep", lead ? "" : "primary"));
   // a beginner always has the way shown, also with an errand in hand that is not walked to
   if (!m.fight && (actives(m.quests).length ? !lead && m.exp < BEGINNER : !!nextGuide() || m.exp < 50_000)) now.push(cmd(tr("指引"), "guide"));
   // the one you fight, after the 絕招
@@ -2670,7 +2670,7 @@ function restChips(): void {
   const one = (label: (n: string) => string) => (it: (typeof have)[number]): Chip => ({ label: `${label(tr(it.name))}×${p.inventory[it.id]}`, onTap: keep(`eat ${it.name}`) });
   const med = have.filter((it) => it.food!.heal || it.food!.cure).map(one((n) => tr("敷{0}", n))), food = have.filter((it) => !it.food!.heal && !it.food!.cure).map(one((n) => tr("吃{0}", n)));
   if (!med.length && !food.length && m.neili < 20) popNote += tr("\n身上沒有吃的，也沒有藥。站著不動，氣和精也會慢慢回復；到客店、車馬行或者自己師父那裡睡一覺，回得最快。");
-  const bed = folkHere(p).some((n) => n.id === m.master || bedPrice(n) !== undefined) ? [{ label: tr("睡一覺"), onTap: () => { run("sleep"); showMain(); } }] : [];
+  const bed = folkHere(p).some((n) => n.id === m.master || bedPrice(n) !== undefined) ? [{ label: folkHere(p).some((n) => n.id === m.master) ? tr("在師父家歇宿") : tr("睡一覺"), onTap: () => { run("sleep"); showMain(); } }] : [];
   setChips([...sec(tr("歇息"), bed), ...sec(tr("藥"), med), ...sec(tr("吃的"), food), ...sec(tr("內功"), m.neili >= 20 ? [{ label: tr("運氣療傷"), onTap: keep("exert") }] : []), back]);
 }
 
@@ -3002,7 +3002,7 @@ function npcChips(n: NpcDef, group?: string): void {
     ...sec(tr("找他辦事"), [
     ...quests,
     ...(n.ferry ? [{ label: tr(n.ferry.label ?? "坐船"), cls: "primary", onTap: () => { run(`ferry ${n.name}`); showMain(); } }] : []),
-    ...((n.id === m.master ? 0 : bedPrice(n)) !== undefined ? [{ label: n.id === m.master ? tr("睡一覺") : tr("睡一覺 {0}", formatMoney(bedPrice(n)!)), onTap: done("sleep") }] : []),
+    ...(n.id !== m.master && bedPrice(n) !== undefined ? [{ label: tr("睡一覺 {0}", formatMoney(bedPrice(n)!)), onTap: done("sleep") }] : []),
     ...(n.travel ? [{ label: tr("坐轎…"), onTap: () => rideChips(n, "jiao") }, { label: tr("騎馬…"), onTap: () => rideChips(n, "ma") }] : []),
     ...(n.arena ? [{ ...cmd(n.arena === "tower" ? tr("闖陣・第 {0} 尊", nextRung(m)) : m.dabi?.week === weekOf(game.time) && m.dabi.round > 0 ? tr("上台・第 {0} 場", m.dabi.round + 1) : tr("上台"), "trial"), cls: "primary" }] : []),
     ...(n.ranks ? [cmd(tr("高手榜"), "rank"), ...(rankIn(game, ME) ? [{ label: tr("領賀禮"), cls: m.gifted === weekOf(game.time) ? "back" : "primary", onTap: keep("gift") }] : [])] : []),
@@ -3017,7 +3017,8 @@ function npcChips(n: NpcDef, group?: string): void {
     ...sec(tr("問話"), game.minds && !n.beast ? [...part("ask"), { label: tr("⌨ 聊別的"), cls: "kb", onTap: () => startTalk(n.name) }, ...aiChip()] : [...part("ask"), ...(n.beast ? [] : aiChip())]),
     ...sec(tr("學藝"), [...part("teach"), ...kin]),
     ...sec(tr("買賣"), part("trade")),
-    ...sec(tr("其他"), [cmd(tr("看"), `look ${n.name}`), { label: tr("估量"), onTap: keep(`estimate ${n.name}`) }, ...fightChips]),
+    // a disciple may rest at his master's: said in so many words, and only when tired (owner 2026-12-24: 「為什麼展昭有睡一覺的選擇？」)
+    ...sec(tr("其他"), [cmd(tr("看"), `look ${n.name}`), { label: tr("估量"), onTap: keep(`estimate ${n.name}`) }, ...(n.id === m.master && (m.jing.cur < m.jing.eff || m.qi.cur < m.qi.max || m.shen.cur < m.shen.eff) ? [{ label: tr("在師父家歇宿"), onTap: done("sleep") }] : []), ...fightChips]),
     back,
   ]);
 }

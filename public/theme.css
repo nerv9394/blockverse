@@ -233,15 +233,15 @@ body.mapon .scenehead .coord { display: none; } /* the map shows where one is */
 .deck .chips.row.play .chip.foot, .dock button { text-shadow: 0 0 5px var(--paper), 0 0 8px var(--paper), 0 0 2px var(--paper); }
 body:is([data-sky="dusk"], [data-sky="night"]) { --foe-on-ink: #a5301c; }
 /* ---------- a 絕招 let go (client/flash.ts): in the middle of the page, its name in one breath of wild grass script (狂草) ---------- */
-.move { position: absolute; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; animation: mvout var(--life) linear both; }
-@keyframes mvout { 0%, 78% { opacity: 1; } 100% { opacity: 0; } }
+.move { position: absolute; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; animation: mvout .35s linear calc(var(--life) - .35s) both; }
+@keyframes mvout { from { opacity: 1; } to { opacity: 0; } }
 .move::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 62% 46% at 50% 47%, var(--paper) 30%, transparent 100%); opacity: .86; animation: mvveil .3s ease-in both; } @keyframes mvveil { from { opacity: 0; } } .move:is(.g3, .g4)::after { display: none; }
 .move canvas { position: absolute; left: 50%; top: 47%; display: block; }
 .move .sweep { height: 88%; transform: translate(-50%, -50%); -webkit-mask: linear-gradient(222deg, #000 42%, transparent 58%) 0 0 / 300% 300%; mask: linear-gradient(222deg, #000 42%, transparent 58%) 0 0 / 300% 300%; animation: mvsweep .34s cubic-bezier(.3, 0, .2, 1) both; }
 @keyframes mvsweep { from { -webkit-mask-position: 0 100%; mask-position: 0 100%; } to { -webkit-mask-position: 100% 0; mask-position: 100% 0; } }
 .move.kuai .sweep { animation-duration: .2s; } .move.qiao .sweep { animation-duration: .55s; }
 .move .mvname { position: absolute; left: 0; right: 0; top: 47%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; --fs: min(var(--size), 66vh / var(--n)); font: 400 calc(var(--fs))/1 var(--grass); color: var(--ink); text-shadow: 0 0 14px var(--paper), 0 0 5px var(--paper), 0 0 2px var(--paper); }
-.move .mvname span { display: block; white-space: pre; line-height: 1; margin: -.09em 0; padding: .12em .3em; -webkit-mask: linear-gradient(168deg, #000 44%, transparent 56%) 0 0 / 100% 260%; mask: linear-gradient(168deg, #000 44%, transparent 56%) 0 0 / 100% 260%; animation: mvwrite .2s linear both; }
+.move .mvname span { display: block; white-space: pre; line-height: 1; margin: -.09em 0; padding: .12em .3em; -webkit-mask: linear-gradient(168deg, #000 44%, transparent 56%) 0 0 / 100% 260%; mask: linear-gradient(168deg, #000 44%, transparent 56%) 0 0 / 100% 260%; animation: mvwrite .16s linear both; }
 @keyframes mvwrite { from { -webkit-mask-position: 0 100%; mask-position: 0 100%; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
 .move .mvseal { font: 400 15px/1.15 var(--serif); font-style: normal; position: absolute; left: calc(50% + var(--fs) * .62); bottom: 0; writing-mode: vertical-rl; padding: 5px 3px; color: var(--on-solid); background: var(--hot); border-radius: 2px; text-shadow: none; animation: mvstamp .2s ease-out both; }
 @keyframes mvstamp { from { opacity: 0; transform: scale(2.1) rotate(-5deg); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }

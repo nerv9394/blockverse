@@ -68,3 +68,11 @@ another. Do not blur more to get it softer: past `lost` 2 or so it looks like a 
 - Fire (`flames`) is one wet red that climbs and tears, straw-yellow at its foot.
 - 聚義廳 (`juyi`), 赤壁 (`chibi`), 斜月三星洞 (`lingtai`) have a picture of their own, made after the room's words; `OWN` in sights.ts says which room shows it. To add one: a function in places.py, its name in `ALL`, a line in `OWN`, its height in `FOCUS`.
 - Writing that must stay legible after the last wash goes into `s.words`.
+
+## Living faces, and the eight of 2026-12-24
+- Owner, to a photo of 抱孩子的婦人: 「有點鬼異」. She had no child (the picture was the general woman with the umbrella in the rain) and a face left as bare white paper. Now:
+  no features still, but the cheek, neck and ear are skin (`Man.head`, the monk's own head too), hair is one soft mass round them. Never leave a face white.
+- A person whose name says what he does or holds must be seen doing it: `mu` (抱孩子的婦人) in the shade of a tree, the child asleep in her arms.
+- `hl1`–`hl7`: the one man of 《後來的人》, seventeen to past eighty. What ties them is the blue bundle (`bundle(s,x,y,z,n)`, n patches, one more each chapter; in the last it is
+  the blanket on his knees, and far off a young man stands as he once stood).
+- The sheet of small pictures grows by rows; its size on the page comes from `ACROSS`/`DOWN` (`--sheet`), never a number in the CSS. Names → pictures: `WHO` in sights.ts.

@@ -89,8 +89,8 @@ html[lang="en"] .scenebox .scene > .desc { font-size: 16.5px; line-height: 1.6; 
 .scenebox .scene .tapword, .scenebox .folkline .tapword, .scenebox .folk .tapword { background: none; border: 0; padding: 0; margin: 0; border-radius: 0; color: var(--ink); font-size: 16px; line-height: 1.3; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
 .scenebox .folk .tapword, .scenebox .folkline .tapword { font-weight: 600; }
 .scenebox .folkline .open { color: var(--muted); font-weight: 400; font-size: 14.5px; flex: none; }
-.face { flex: none; width: 40px; height: 40px; background: var(--people) no-repeat; background-size: 600% 500%; margin-left: -3px; }
-body:is([data-sky="dusk"], [data-sky="night"]) .face { background: var(--people) no-repeat, radial-gradient(circle, #e6decb 56%, rgba(230, 222, 203, 0) 71%) no-repeat; background-size: 600% 500%, 100% 100%; }
+.face { flex: none; width: 40px; height: 40px; background: var(--people) no-repeat; background-size: var(--sheet, 600% 600%); margin-left: -3px; }
+body:is([data-sky="dusk"], [data-sky="night"]) .face { background: var(--people) no-repeat, radial-gradient(circle, #e6decb 56%, rgba(230, 222, 203, 0) 71%) no-repeat; background-size: var(--sheet, 600% 600%), 100% 100%; }
 /* ways out: the direction small and square, then where it leads */
 .scenebox .scene > .exits { order: 2; border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0 11px; align-items: center; color: transparent; font-size: 0; border-bottom: 1px solid var(--rule); }
 .scenebox .scene > .exits { text-indent: -999px; } .scenebox .scene > .exits > * { text-indent: 0; } .scenebox .scene > .exits > :first-child { margin-left: -11px; }

@@ -36,6 +36,7 @@ export function pictureOf(name: string, desc: string, place: string, kind: strin
 
 /** Who is told by what: read off his Chinese name, tags and looks. The first that fits. No faces are painted; each has the thing he goes with. */
 const WHO: [RegExp, Who][] = [
+  [/^抱孩子的婦人$/, "mu"], [/^剛進鎮的年輕人$/, "hl1"], [/^守橋的青年$/, "hl2"], [/^藥市裡的漢子$/, "hl3"], [/^黑頭髮的鏢師$/, "hl4"], [/^門檻外的老人$/, "hl5"], [/^種樹的老人$/, "hl6"], [/^石凳上的老人$/, "hl7"],
   [/^(展昭|白玉堂|歐陽春|丁兆蘭|丁兆蕙|丁月華|盧方|韓彰|徐慶|智化|艾虎|沈仲元|沙龍|虬髯客|紅線|聶隱娘|磨勒|燕赤霞|武松|燕青|秦瓊|荊軻|俠|劍客)|俠$/, "xia"],
   [/^(馬強|鄧車|龐昱|華雄|祝彪|周進|牛二|蔣門神|李鬼|西門慶|毛太公|柴桂|趙大|牛魔王|孟獲|方臘|襄陽王)|董超|薛霸|夜叉/, "dao"],
   [/^(林沖|李靖|岳飛|牛皋|王平|夏侯|程咬金|尤俊達|周瑜|魯肅|孫立|張清|晁蓋|姜維|劉備|黃蓋|嚴顏|宗澤|馬謖|周武王|聞仲|郝思文|宋江|盧俊義|關羽|張飛|趙雲|馬超|黃忠|呂布|秦明|呼延|張順|戴宗|蔣平|哪吒)|[將帥]$|元帥|都督$|統領|大王$/, "jiang"],
@@ -89,5 +90,5 @@ const FOCUS: Record<string, number> = { shan: 0.38, jiang: 0.5, mei: 0.42, hills
   deep: 0.52, room: 0.44, tavern: 0.44, forge: 0.44, herbs: 0.44, books: 0.45, counter: 0.44, bars: 0.44, altar: 0.55, fingers: 0.48, ghostgate: 0.56, abyss: 0.66, angler: 0.55, yuan_snow: 0.64, juyi: 0.48, chibi: 0.66, lingtai: 0.6 };
 export const focusOf = (p: Picture): number => FOCUS[p] ?? (p.startsWith("p-") ? 0.66 : 0.55);
 /** The part of a person's picture that must be seen when one speaks with him or fights him: from the top of his head to the ground he stands on. */
-const SPAN: Record<string, [number, number]> = { "p-qin": [0.24, 0.56], "p-she": [0.24, 0.8], "p-fu": [0.13, 0.7], "p-yu": [0.42, 0.9], "p-zei": [0.32, 0.72], "p-shou": [0.5, 0.94], "p-lao": [0.55, 0.88], "p-yue": [0.55, 0.88], "p-gai": [0.55, 0.88], "p-zhou": [0.52, 0.9], "p-gong": [0.34, 0.9], "p-tong": [0.5, 0.9] };
+const SPAN: Record<string, [number, number]> = { "p-mu": [0.42, 0.88], "p-hl1": [0.45, 0.87], "p-hl2": [0.3, 0.76], "p-hl5": [0.53, 0.94], "p-hl7": [0.5, 0.9], "p-qin": [0.24, 0.56], "p-she": [0.24, 0.8], "p-fu": [0.13, 0.7], "p-yu": [0.42, 0.9], "p-zei": [0.32, 0.72], "p-shou": [0.5, 0.94], "p-lao": [0.55, 0.88], "p-yue": [0.55, 0.88], "p-gai": [0.55, 0.88], "p-zhou": [0.52, 0.9], "p-gong": [0.34, 0.9], "p-tong": [0.5, 0.9] };
 export const spanOf = (p: Picture): [number, number] => SPAN[p] ?? [0.41, 0.89];

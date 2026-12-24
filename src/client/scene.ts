@@ -91,6 +91,7 @@ export function repaint(): void {
 new ResizeObserver(() => { clearTimeout(waiting); waiting = window.setTimeout(repaint, 60); }).observe($("sceneHead").parentElement!);
 
 /** The small pictures beside the names, all on one sheet: put together once and handed to the stylesheet. */
+document.documentElement.style.setProperty("--sheet", `${ACROSS * 100}% ${DOWN * 100}%`); // as many rows as there are
 load("people").then((img) => mount(img, ACROSS * 128, DOWN * 128, "day").toBlob((b) => { if (b) document.documentElement.style.setProperty("--people-day", `url(${URL.createObjectURL(b)})`); }), () => { /* names alone will do */ });
 /** Where on that sheet a person stands. */
 export function mark(def: NpcDef): string { const i = PEOPLE.indexOf(whoOf(def)); return `${((i % ACROSS) / (ACROSS - 1)) * 100}% ${(Math.floor(i / ACROSS) / (DOWN - 1)) * 100}%`; }

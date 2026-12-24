@@ -157,7 +157,7 @@ export const C = {
   items: new Registry<ItemDef>("items", withGrades([...ITEMS, ...GEAR, ...STORY_ARMS].map((i) => (TOLD[i.id] ? { ...i, desc: TOLD[i.id], story: true } : i)))),
   sets: new Registry<SetDef>("sets", SETS),
   longlife: new Registry<LongVolume>("longlife", LONGLIFE),
-  thread: new Registry<{ id: string; sign: string }>("thread", THREAD),
+  thread: new Registry<{ id: string; sign: string; hou?: true }>("thread", THREAD),
   recipes: new Registry<Recipe>("recipes", RECIPES),
   races: new Registry<RaceDef>("races", RACES),
   genders: new Registry<GenderDef>("genders", GENDERS),

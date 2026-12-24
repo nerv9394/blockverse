@@ -1050,19 +1050,20 @@ function longChips(open?: string): void {
   menuTitle = v ? tr("長生錄・{0}", v.name) : tr("長生錄");
   if (!v) {
     popNote = tr("你走過的事，有些留下了一句話。");
-    setChips([{ label: tr("長生問　{0}/{1}", C.thread.filter((x) => !!done[x.id]).length, C.thread.size), cls: "line", onTap: threadChips }, ...vols.map((x) => ({ label: tr("{0}　{1}/{2}", x.name, x.notes.filter((n) => done[n.quest]).length, x.notes.length), cls: "line", onTap: () => longChips(x.id) })), subBack(questChips)]);
+    const count = (hou: boolean) => { const all = C.thread.filter((x) => !!x.hou === hou); return [all.filter((x) => !!done[x.id]).length, all.length] as const; };
+    setChips([{ label: tr("長生問　{0}/{1}", ...count(false)), cls: "line", onTap: () => threadChips(false) }, ...(done["cs-zhangcheng"] ? [{ label: tr("後來的人　{0}/{1}", ...count(true)), cls: "line", onTap: () => threadChips(true) }] : []), ...vols.map((x) => ({ label: tr("{0}　{1}/{2}", x.name, x.notes.filter((n) => done[n.quest]).length, x.notes.length), cls: "line", onTap: () => longChips(x.id) })), subBack(questChips)]);
     return;
   }
   const got = v.notes.filter((n) => done[n.quest]), left = v.notes.length - got.length;
   popNote = `「${v.about}」` + got.map((n) => `\n\n${n.line}\n　　——${C.quests.get(n.quest)!.name}`).join("") + (left ? "\n\n" + tr("（還有 {0} 頁是空的）", left) : "");
   setChips([subBack(() => longChips())]);
 }
-/** 《長生問》: the chapters lived through, and where the red cord was last seen. */
-function threadChips(): void {
-  const done = me().martial?.quests?.done ?? {}, next = threadNext(me());
-  menuTitle = tr("長生問");
-  popNote = [tr("「你練功，是為了什麼？」"), C.thread.filter((x) => !!done[x.id]).map((x) => `・${C.quests.get(x.id)!.name}`).join("\n"),
-    ...next.map((x) => x.sign + (x.ready ? "" : "\n" + tr("（還不是時候。經驗到 {0} 再去。）", x.minExp))), next.length ? "" : tr("曲子哼完了。")].filter(Boolean).join("\n\n");
+/** 《長生問》 (or, `hou`, 《後來的人》): the chapters lived through, and where the next is to be found. */
+function threadChips(hou: boolean): void {
+  const done = me().martial?.quests?.done ?? {}, next = threadNext(me()).filter((x) => !!x.hou === hou);
+  menuTitle = hou ? tr("後來的人") : tr("長生問");
+  popNote = [hou ? tr("「這樣對不對？」") : tr("「你練功，是為了什麼？」"), C.thread.filter((x) => !!x.hou === hou && !!done[x.id]).map((x) => `・${C.quests.get(x.id)!.name}`).join("\n"),
+    ...next.map((x) => x.sign + (x.ready ? "" : "\n" + tr("（還不是時候。經驗到 {0} 再去。）", x.minExp))), next.length ? "" : hou ? tr("太陽照到石凳上了。") : tr("曲子哼完了。")].filter(Boolean).join("\n\n");
   setChips([subBack(() => longChips())]);
 }
 /** 遊歷錄: where one has been and what is left to hear there; of the rest only which way and how far, for finding out. */

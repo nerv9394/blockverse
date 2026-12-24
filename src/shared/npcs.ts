@@ -126,6 +126,8 @@ export interface NpcDef {
   bank?: boolean;
   /** Groups it belongs to, for reactions shared by many NPCs (鎮民, 商人, 俠客, 師父, 五鼠, 野獸…). */
   tags?: string[];
+  /** He comes only once somebody in the world has lived through this errand: before that nobody sees him. */
+  comes?: string;
   /** Only about at night (true) or by day (false); missing: always. */
   night?: boolean;
   /** Walks about: each tick this chance of a step, staying within `radius` of home (and inside places if `inPlace`). */

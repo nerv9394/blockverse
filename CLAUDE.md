@@ -24,13 +24,13 @@ This file holds the rules. The details are in docs/; read the one you need befor
 
 ## Story in short
 - The theme behind it all (owner 2026-12-23): 習武 → 求長壽 → 返老還童 → 修仙求道 → 長成. New stories should touch it where they naturally can;
-  the main line is 《長生問》 (six chapters), and 《長生錄》 (data/longlife.ts) gathers a line from each story that speaks to it.
+  the main line is 《長生問》 (six chapters), after it 《後來的人》 (seven, without a fight), and 《長生錄》 (data/longlife.ts) gathers a line from each story that speaks to it.
 - 凡人篇: 《三俠五義》, 唐傳奇, 《水滸傳》, 《三國演義》; 修仙篇: 《西遊記》, 《封神演義》; beasts from 《山海經》; side stories from any
   classical novel, and side errands may cross over. One timeless 江湖, no forced chronology.
 - Episodes follow the originals. A two-sided one gets two opposed errands (`against`); 正 and 邪 are two ways, neither the bad one.
 - Stories and riddles never gate progress. Hints, not answers: a hint never spells a riddle out. Newcomers are helped, the rest is
   for finding out.
-- Status 2026-12-23: 445 errands, and every one of the 267 話本 chapters has something to do: an errand, or a small thing done on the
+- Status 2026-12-24: 486 errands, and every one of the 267 話本 chapters has something to do: an errand, or a small thing done on the
   spot (`act`). Do not write errands only to fill a count. A chapter's room must be reachable without doing any errand.
 
 ## Rules of the code

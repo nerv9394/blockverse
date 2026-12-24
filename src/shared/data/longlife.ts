@@ -5,7 +5,7 @@
 export interface LongVolume { id: string; name: string; about: string; notes: { quest: string; line: string }[] }
 
 /** 《長生問》, the thread itself: its chapters in order (three of them need not be done to go on), each with where the red cord is next seen. */
-export const THREAD: { id: string; sign: string }[] = [
+export const THREAD: { id: string; sign: string; hou?: true }[] = [
   { id: "cs-yikouqi", sign: "天亮的時候，青石鎮的廣場上，有個老人在打拳。" },
   { id: "cs-zaisannian", sign: "鎮上的藥舖裡，有個人把一粒藥數了又數。他左腕上，也繫著一條紅繩。" },
   { id: "cs-ping", sign: "武館的角落裡，有個孩子在練一套拳。那套拳，你見過。" },
@@ -15,6 +15,14 @@ export const THREAD: { id: string; sign: string }[] = [
   { id: "cs-guifan", sign: "武當金頂上，有個孩子在數石頭，好像在等誰。" },
   { id: "cs-shitou", sign: "武當山門前的掃地道人說，有人把石頭一顆一顆，朝東邊擺了過去。" },
   { id: "cs-zhangcheng", sign: "青石鎮的廣場上，有個婦人抱著孩子。他看見誰都哭，看見你就不哭。" },
+  // 《後來的人》, its mirror (2026-12-24): the old man of 長生問 grew younger from chapter to chapter; this one grows older, and it is oneself who is asked
+  { id: "hl-zao", sign: "青石鎮的廣場上，來了一個年輕人，背著藍布包袱，鞋子走得開了口。", hou: true },
+  { id: "hl-qiao", sign: "藍橋斷過半座。有個青年站在橋上，四個月沒有走。", hou: true },
+  { id: "hl-hai", sign: "臨安的藥市裡，有個漢子一家一家地問，可以多買幾年。", hou: true },
+  { id: "hl-fa", sign: "應天府的秦淮茶樓上，有個鏢師，頭髮黑得太齊。", hou: true },
+  { id: "hl-men", sign: "勞山的道觀前，有個老人坐在門檻外面，坐了七天。", hou: true },
+  { id: "hl-liu", sign: "滄州下游的河灘上，有人在種柳樹。他說，來不及了，所以要趕快。", hou: true },
+  { id: "hl-wu", sign: "青石鎮的廣場上，有個老人坐在石凳上，腿上蓋著一塊藍布。", hou: true },
 ];
 
 export const LONGLIFE: LongVolume[] = [
@@ -74,6 +82,15 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "cs-shitou", line: "練了一輩子快的。跟著小石頭走，要慢。" },
     { quest: "dt-6", line: "他量過天下的路，只有回家那一段，忘了畫。" },
     { quest: "cs-zhangcheng", line: "求了一輩子長生，原來是要長成。" },
+  ] },
+  { id: "hou", name: "後來", about: "有人跟在你後頭，走過來了。", notes: [
+    { quest: "hl-zao", line: "他問你對不對。你替他把左腳，往後挪了半步。" },
+    { quest: "hl-qiao", line: "一座橋牢不牢，要看兩邊的人低不低頭。" },
+    { quest: "hl-hai", line: "四十七兩銀子，買不到一年。買得到一輛車，和一個天氣不太好的下午。" },
+    { quest: "hl-fa", line: "跑在前面的人停下來，綁一條綁好的鞋帶。" },
+    { quest: "hl-men", line: "進得去的門不難找。難的是想起來，灶上還燒著水。" },
+    { quest: "hl-liu", line: "來不及，所以要趕快種。" },
+    { quest: "hl-wu", line: "一、二、三、四，五。" },
   ] },
 ];
 

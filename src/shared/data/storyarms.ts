@@ -82,6 +82,8 @@ export const STORY_ARMS: ItemDef[] = [
     desc: "從包大人床底下挖出那個木人以後，公孫策削了一塊給你。上面什麼也沒寫。" },
   { id: "xionghuang", name: "雄黃香囊", places: null, price: 0, armor: 1, slot: "charm", shuns: ["poison"], story: true,
     desc: "端午的香囊。白娘子遞給你的時候，把臉轉了過去，遞得遠遠的。" },
+  { id: "lanbao", name: "藍布包袱", places: null, price: 0, armor: 1, slot: "charm", gives: { parry: 6 }, steady: true, story: true,
+    desc: "打了七個補丁。裡面是空的，拿起來，卻總覺得有人替你留了一半。" },
   { id: "bantu", name: "沒畫完的地圖", places: null, price: 0, armor: 1, slot: "charm", gives: { dodge: 6 }, steady: true, story: true,
     desc: "天下的路都在上面。最後畫的那一處，畫得最歪，墨也最新。" },
 ];

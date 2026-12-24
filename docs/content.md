@@ -549,7 +549,15 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   going on. `THREAD` (data/longlife.ts, `C.thread`) lists all nine with a sign of where the red cord is next seen: 任務 → 長生錄 → 長生問, and one is reminded once when one's 經驗 is enough.
 - `NpcDef.after`: another greeting for one who has done that errand. All eight people of the line have one.
 - 長生 (to live for ever) and 長成 (to grow up) differ by one word; that is where it all leads.
-- 《長生錄》 (任務 → 長生錄): five volumes, a line for each of 46 stories, noted when it is first reported. Blank pages are counted, never named.
+- 《後來的人》 (2026-12-24, owner chose it over more pictures: a late story without a fight, 「修仙求道 → 長成」), the mirror of 《長生問》: there an
+  old man grew younger from chapter to chapter, here one man grows older, from seventeen to past eighty, and it is oneself, unchanged, whom he
+  asks 「這樣對不對？」. Seven tales `hl-*`, each `needs` the one before, the first 長成: 半步 (500,000, 青石鎮), 第五塊板子 (600,000, 藍橋), 比田還大 (720,000,
+  臨安 and the sea), 黑頭髮 (860,000, 應天府), 門檻外 (1,000,000, 勞山), 來不及的樹 (1,200,000, 滄州), 天亮的時候 (1,500,000, the square). 16 endings; the last
+  remembers the first answer (`ended`). Never said outright that the seven are one man; what tells it: the blue bundle with one patch more each
+  time, and that he counts 一、二、三、四、六 (why, his mother says in the third). Keepsake 藍布包袱 (`lanbao`).
+  In `THREAD` marked `hou`, with a button and a reminder of its own. `NpcDef.comes: <errand>`: nobody sees him before somebody in the world has
+  lived through that errand, so newcomers do not meet seven strangers with nothing for them.
+- 《長生錄》 (任務 → 長生錄): six volumes, a line for each of 54 stories, noted when it is first reported. Blank pages are counted, never named.
 - `RANK_LINES` / `REALM_LINES`: what one notices on rising. A 武者 ages (first white hair at 一流, sore knees at 宗師); a 修士 does not, and those he knew do.
 - Scraps of the novel's world: idle lines of 南贍部洲商人 (five countries), 張鐵匠, 坊主 (spirit roots), 醉道人 and the two children (the stone steps), 胡大夫 (武者 and age), 更夫
   (月影), 須菩提 and 羅真人 (one source), 呂洞賓 (five star seas), 華佗 (body cultivation), 公孫勝 (wards and arrays), 礦頭 (spirit stones), 楊老闆 (rings), 茶婆 (speaking jade), 湯隆

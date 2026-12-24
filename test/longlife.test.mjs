@@ -83,7 +83,7 @@ test("between the chapters: the thread says where next, at the right time and on
     k.act({ type: "ask", target: "阿平", topic: "師父" });
     const own = taleChoices(k.g, k.p).filter((x) => x.quest === "cs-ping" && x.c.ended); assert.equal(own.length, 1); assert.ok(own[0].c.clue.includes(clue));
   }
-  const all = hero(600_000); for (const x of C.thread.list()) live(all, x.id, () => true);
+  const all = hero(2_000_000); for (const x of C.thread.list()) live(all, x.id, () => true);
   assert.equal(threadNext(all.p).length, 0);
 });
 test("those one has done a story for greet one otherwise from then on", () => {
@@ -91,4 +91,24 @@ test("those one has done a story for greet one otherwise from then on", () => {
   const walkIn = () => { h.p.x = at.x; h.p.y = at.y + 1; return h.act({ type: "move", dir: "n" }).events.map((e) => e.text).join("\n"); };
   assert.ok(walkIn().includes(old.greet)); live(h, "cs-yikouqi", () => true);
   const t = walkIn(); assert.ok(t.includes(old.after["cs-yikouqi"]) && !t.includes(old.greet));
+});
+
+test("《後來的人》: he comes only after 《長生問》, each time older, and at the end remembers how one answered him", async () => {
+  const { threadNext } = await import("../dist/shared/rules/longlife.js");
+  const h = hero(2_000_000), seen = (id) => { const s = h.g.npcs.get(id); return h.g.npcsAt(s.x, s.y).some((n) => n.def.id === id); };
+  for (const x of C.thread.list().filter((x) => !x.hou)) { assert.ok(!threadNext(h.p).some((y) => y.hou)); assert.ok(!seen("hl-nian")); live(h, x.id, () => true); }
+  const line = C.thread.list().filter((x) => x.hou);
+  assert.equal(line.length, 7);
+  for (const x of line) {
+    const giver = C.quests.get(x.id).giver;
+    assert.ok(seen(giver), giver); assert.deepEqual(threadNext(h.p).map((y) => y.id), [x.id]);
+    assert.ok(!C.quests.get(x.id).goal.kill, "no fight in it");
+    live(h, x.id, () => true);
+  }
+  assert.ok(h.p.inventory.lanbao || h.m.worn && Object.values(h.m.worn).includes("lanbao"));
+  for (const end of ["zhan", "kan", "ban"]) {
+    const k = hero(2_000_000); for (const x of C.thread.list().filter((x) => x.id !== "hl-wu")) live(k, x.id, () => true);
+    k.m.quests.ends["hl-zao"] = end; const own = new Set();
+    live(k, "hl-wu", (c) => { if (c.ended) own.add(c.ended.end); return true; }); assert.deepEqual([...own], [end]);
+  }
 });

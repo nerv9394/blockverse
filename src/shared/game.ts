@@ -554,6 +554,7 @@ export class Game {
   /** Is this NPC about at this hour (night-only people sleep by day, unless caught in a fight)? */
   private about(def: NpcDef, s: NpcState): boolean {
     if (def.tale) return !!s.m?.fight || [...this.players.values()].some((p) => p.martial?.trial?.npc === s.id);
+    if (def.comes && ![...this.players.values()].some((p) => p.martial?.quests?.done[def.comes!])) return false;
     return def.night === undefined || def.night === clockAt(this.time).night || !!s.m?.fight;
   }
 

@@ -7643,6 +7643,7 @@ export const LOCALE_EN: LocaleDef = { id: "en", name: "English", dict: {
 "射雁|雁|箭": "shooting the goose|wild goose|arrows",
 "將樂縣李誕的家。家裡有六個女兒，最小的叫李寄。": "The house of Li Dan of Jiangle county. He has six daughters, and the youngest is called Li Ji.",
 "將軍": "General",
+"專心學{0}": "Study {0}",
 "專門看爐子的僕人，知道很多事，只說酒的事。": "A servant who minds the stove. He knows a great deal, and speaks only of wine.",
 "尉遲鞭法": "General Yuchi's Whip",
 "尋回袈裟": "Winning Back the Cassock",

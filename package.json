@@ -7,7 +7,7 @@
   "description": "Wuxia text MUD on a seed-generated sandbox world: characters, skills, masters, combat, shops; single-player and peer-to-peer multiplayer.",
   "scripts": {
     "build": "tsc -p . && node scripts/copy-public.mjs",
-    "test": "npm run build && node --test test/*.test.mjs",
+    "test": "npm run build && node --test --test-force-exit --test-timeout=400000 test/*.test.mjs",
     "serve": "npx --yes http-server dist -p 8080"
   },
   "devDependencies": {

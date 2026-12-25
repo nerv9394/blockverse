@@ -166,9 +166,12 @@ export function improve(m: Martial, id: string, pts: number): Improved {
   return { levelled, capped: false };
 }
 
-/** 精 spent on one lesson, and points gained by it. */
-export function lessonCost(attrs: Attributes): number {
-  return Math.max(8, 30 - attrs.wis);
+/** 精 spent on one lesson, and points gained by it. A beginner tires less over it (owner 2026-12-25, "ok": at 1,049 經驗 1,084 潛能 lay unspent, since eight lessons took all of one's 精):
+ *  three tenths up to 1,000 經驗, the whole from 8,000. */
+export const LESSON_EASY = 0.3, EASY_TILL = 1000, FULL_FROM = 8000;
+export function lessonCost(attrs: Attributes, exp: number): number {
+  const share = LESSON_EASY + (1 - LESSON_EASY) * Math.max(0, Math.min(1, (exp - EASY_TILL) / (FULL_FROM - EASY_TILL)));
+  return Math.max(2, Math.ceil(Math.max(8, 30 - attrs.wis) * share));
 }
 export function lessonGain(attrs: Attributes): number {
   return Math.floor((attrs.int + attrs.wis) / 3) + 1;

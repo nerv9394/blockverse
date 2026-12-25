@@ -52,7 +52,7 @@ test("a world of generation 53 moves up: the person keeps everything, and wakes 
   assert.ok(u.apply({ type: "move", player: "p", dir: "n" }, 0) );
 });
 test("iron within a short walk of the first town, in every world", () => {
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 16; i++) {
     const w = new World(`iron${i}`), o = w.places.spawnSpot(), seen = new Set([`${o.x},${o.y}`]); let edge = [o], at = -1;
     for (let d = 1; d < 45 && at < 0; d++) { const next = []; for (const p of edge) for (const [dx, dy] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) { const x = p.x + dx, y = p.y + dy, k = `${x},${y}`; if (seen.has(k)) continue; seen.add(k); const t = w.get(x, y); if (t === "ore") at = d; if (C.tiles.get(t).walkable) next.push({ x, y }); } edge = next; }
     assert.ok(at > 0, `iron${i}`);

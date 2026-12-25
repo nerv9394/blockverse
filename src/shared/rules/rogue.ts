@@ -144,7 +144,7 @@ export function rogueRules(g: Game, p: Player, a: Action): Result | undefined {
       if (skillLevel(m, "literate") < b.literate) return { ok: false, message: tr("你識字不夠多（讀書識字要 {0} 級），看不懂{1}。", b.literate, book.name) };
       if (m.fight) return { ok: false, message: tr("正在打鬥還讀書？") };
       const times = Math.max(1, Math.min(REPEAT_MAX, Math.floor(a.times ?? 1)));
-      const cost = lessonCost(attrs);
+      const cost = lessonCost(attrs, m.exp);
       let done = 0, why = "";
       for (let i = 0; i < times; i++) {
         const lv = skillLevel(m, b.skill);

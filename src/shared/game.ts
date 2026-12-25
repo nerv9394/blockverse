@@ -882,7 +882,7 @@ export class Game {
         const times = Math.max(1, Math.min(REPEAT_MAX, Math.floor(a.times ?? 1)));
         if (spurned(this, n.def.id, p.id)) return { ok: false, message: tr("{0}轉過身去：「你做過什麼，自己清楚。要我教你？先拿點誠意來賠不是。」（送他幾樣東西，或替他辦事）", n.def.name) };
         // a friend's teaching goes down easier
-        const cost = Math.max(1, Math.ceil(lessonCost(p.character!.attrs) * (feeling(this, n.def.id, p.id) === "+" ? 0.8 : 1)));
+        const cost = Math.max(1, Math.ceil(lessonCost(p.character!.attrs, mm.exp) * (feeling(this, n.def.id, p.id) === "+" ? 0.8 : 1)));
         let done = 0, up = false;
         let why = "";
         for (let i = 0; i < times; i++) {

@@ -646,3 +646,7 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - `data/countryfolk.ts`: 22 townsfolk who only talk (each with two idle lines and one topic of their own; no errands: 「not written to fill a count」), four coach houses, and ten beasts at home in one region
   (`home: { near: [x, y] }`): 野駱駝 and 黃沙狼 in 西域, 雪狼, 大羆 and 駮 in 北地, 貘 and 白猿 in 巴蜀, 兕 and 豬婆龍 in 荊楚, 老玳瑁 on the coast. 駮 and 兕 are from 《山海經》.
 - `node tools/review.mjs reach`: all 267 chapters can be walked to in three seeds. Not reached by design: 祝家莊's three (after the siege), 沖霄樓, 蓬萊, and two rooms behind doors.
+
+## Lessons for beginners (owner 2026-12-25: "ok" to lighter ones)
+- A lesson took 8 to 27 精 whatever one's rank, so at 1,049 經驗 1,084 潛能 lay unspent. `lessonCost(attrs, exp)`: three tenths up to 1,000 經驗, the whole from 8,000, a straight line between; books too.
+- The red button says 專心學… and goes on until the 精 is gone (about 24 lessons), up to 3,000 經驗, then offers sleep at one's master's. It stops where one's arts are three quarters of what one's 經驗 allows.

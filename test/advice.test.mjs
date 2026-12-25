@@ -104,3 +104,9 @@ test("潛能: a thing done once gives all of it, over the cap and kept there; wh
   m.pot = potCap(m) - 5; assert.equal(gainPot(m, 30), 5);
   const pot = () => claimChecks(p).find((x) => x.label === "潛能"); m.pot = held; assert.ok(pot().have <= pot().cap); m.quests.done = {}; assert.ok(pot().have > pot().cap * 1.1, "but not without having done it");
 });
+
+test("lessons tire a beginner less, and no less from 8,000 經驗 on", async () => {
+  const { lessonCost } = await import("../dist/shared/skills.js"), a = { wis: 15, int: 15 };
+  assert.equal(lessonCost(a, 0), 5); assert.equal(lessonCost(a, 1000), 5); assert.equal(lessonCost(a, 8000), 15); assert.equal(lessonCost(a, 9e6), 15);
+  let was = 0; for (let e = 0; e < 12_000; e += 500) { const c = lessonCost(a, e); assert.ok(c >= was); was = c; }
+});

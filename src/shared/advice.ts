@@ -152,7 +152,7 @@ export function trainTip(g: Game, p: Player, ctx: AdviceCtx, always = false): Ti
     if (!t) continue;
     const here = t.w.go && t.w.go.x === p.x && t.w.go.y === p.y;
     return { text: tr("你有 {0} 點潛能沒用。你的{1}只有 {2} 級，以你的經驗可以練到 {3} 級，{4}可以教你。", m.pot, skillName(x.id), x.lv, cap, t.n.name) + (here ? "" : t.w.text) + (m.pot >= potCap(m) * 0.9 ? tr("潛能快滿了，再不用就浪費了。") : ""),
-      acts: here ? [{ label: tr("學{0}十次", skillName(x.id)), line: `learn ${t.n.name} ${x.id} 10` }] : walk(t.w.go) };
+      acts: here ? [{ label: tr("專心學{0}", skillName(x.id)), line: `learn ${t.n.name} ${x.id} 50` }] : walk(t.w.go) };
   }
   return { text: tr("你有 {0} 點潛能，不過你去過的地方，沒有人能再教你{1}了。該找一位師父，或者走遠一點看看。", m.pot, low.slice(0, 2).map((x) => skillName(x.id)).join(tr("、"))), acts: [{ label: tr("怎麼拜師？"), ask: "拜師" }] };
 }

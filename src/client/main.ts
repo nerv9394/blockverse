@@ -962,10 +962,10 @@ const HOME_EXP = 1000, HOME_SPAN = 25;
 /** Lessons: led to a teacher while there is 潛能 to spend and 精 to learn with; at his side until one of them runs out. */
 function lessonTarget(): { x: number; y: number; name: string; learn?: string } | undefined {
   const p = me(), m = p.martial!;
-  if (m.pot < 100 || m.jing.cur < m.jing.max * 0.6) return undefined;
+  if (m.pot < 60 || m.jing.cur < m.jing.max * 0.3) return undefined;
   const t = trainTip(game, p, adviceCtx()), a = t?.acts[0];
   if (a?.line) return { x: p.x, y: p.y, name: a.label, learn: a.line };
-  return a?.go && stepsTo(a.go) <= HOME_SPAN ? a.go : undefined;
+  return a?.go && m.jing.cur >= m.jing.max * 0.6 && stepsTo(a.go) <= HOME_SPAN ? a.go : undefined;
 }
 const stepsTo = (t: { x: number; y: number }): number => { const p = me(), a = game.world.places.outside(p.x, p.y), b = game.world.places.outside(t.x, t.y); return Math.abs(a.x - b.x) + Math.abs(a.y - b.y); };
 /** Those whose work was looked at and not taken: not led to twice. */
@@ -1011,8 +1011,9 @@ function guideTarget(): { x: number; y: number; name: string; dig?: DirId; learn
     }
     // a sword just earned, or a coat, still in the bag
     const wear = gearTip(game, p, adviceCtx())?.acts.find((x) => x.line); if (wear) return { x: p.x, y: p.y, name: wear.label, learn: wear.line };
-    const l = lessonTarget(); if (l) return l;
   }
+  // lessons go on after that, as long as one's 潛能 lies unspent and a teacher is near
+  if (m.exp < BEGINNER) { const l = lessonTarget(); if (l) return l; }
   // then someone who would take one in, if there is one in the town (walked 2026-12-23: with 500 經驗 nobody said where a master is to be found)
   if (!m.master && m.exp < BEGINNER) {
     const x = masters(game, p)[0], s = x && x.d <= 15 ? npcSpot(x.n.id) : undefined;
@@ -3133,7 +3134,7 @@ function npcChips(n: NpcDef, group?: string): void {
     const goal = C.quests.get(heldHere[0].id)!.goal;
     const lesson = "skill" in goal ? teach.find((c) => c.label.startsWith(tr("學{0} {1}", skillName(goal.skill.id), m.skills[goal.skill.id]?.lv ?? 0))) : undefined;
     // too worn out for more than one lesson at a time: what brings 精 back comes first, if it is in the bag (newcomer's walk 2026-12-25: a dozen taps, a lesson each)
-    const bite = lesson && lesson.cls !== "back" && m.jing.cur < lessonCost(me().character!.attrs) * 2 ? Object.keys(me().inventory).map((id) => C.items.get(id)).find((it) => it && me().inventory[it.id] > 0 && !!it.food?.jing && !it.food.heal) : undefined;
+    const bite = lesson && lesson.cls !== "back" && m.jing.cur < lessonCost(me().character!.attrs, m.exp) * 2 ? Object.keys(me().inventory).map((id) => C.items.get(id)).find((it) => it && me().inventory[it.id] > 0 && !!it.food?.jing && !it.food.heal) : undefined;
     if (bite) quests.push({ label: tr("吃{0}", bite.name), cls: "primary", onTap: keep(`eat ${bite.name}`) });
     if (lesson) { teach.splice(teach.indexOf(lesson), 1); quests.push({ ...lesson, cls: lesson.cls === "back" ? "back" : bite ? "" : "primary" }); }
     for (const x of heldHere) { const q = C.quests.get(x.id); if (dareable(q) && !game.questReady(me(), x)) quests.push({ label: heldHere.length > 1 ? tr("難度・{0}…", q.name) : tr("難度：{0}…", dareName(x.dare)), onTap: () => dareChips(q.id, () => npcChips(n)) }); }

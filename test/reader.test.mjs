@@ -73,6 +73,6 @@ test("episodes written later: a reader in the middle of a book keeps his place",
     const old = s.chapters.filter((c) => !c.since), titles = new Set(s.chapters.map((c) => c.title));
     assert.equal(titles.size, s.chapters.length, `${s.name}: a title twice`);
     assert.equal(movedOn(s, 0, 57), 0);
-    for (const n of [1, 10, old.length]) assert.equal(s.chapters[movedOn(s, n, 57) - 1], old[n - 1], `${s.name} ${n}`);
+    for (const n of [1, 5, old.length]) assert.equal(s.chapters[movedOn(s, n, 57) - 1], old[n - 1], `${s.name} ${n}`);
   }
 });

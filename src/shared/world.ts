@@ -54,8 +54,9 @@ import { ROAD_STYLE } from "./data/places.js";
  * 55: a seam of iron within a short walk of the first town (LODE).
  * 56: 北海, 莫賀延磧, 桃花溪 and 桃花源 behind it (data/letters.ts); no road leads to them (`PlaceDef.alone`).
  * 57: 柳堤村 by the lake south-west of the first town, where nothing that attacks has its home (data/flood.ts).
- * 58: the 47 places of the later episodes (data/episodes.ts). */
-export const CURRENT_GEN = 58;
+ * 58: the 47 places of the later episodes (data/episodes.ts).
+ * 59: eight places for the other books (data/books.ts). */
+export const CURRENT_GEN = 59;
 
 /** Terrain from the seed alone (land.ts). Same seed + same (x, y) => same tile, everywhere. */
 export const generateTile = (seed: number, x: number, y: number): string => landTile(seed, x, y);

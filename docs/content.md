@@ -651,6 +651,11 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - A lesson took 8 to 27 精 whatever one's rank, so at 1,049 經驗 1,084 潛能 lay unspent. `lessonCost(attrs, exp)`: three tenths up to 1,000 經驗, the whole from 8,000, a straight line between; books too.
 - The red button says 專心學… and goes on until the 精 is gone (about 24 lessons), up to 3,000 經驗, then offers sleep at one's master's. It stops where one's arts are three quarters of what one's 經驗 allows.
 
+## Ten more books (2026-12-25)
+- 109 chapters in data/books.ts: 唐人傳奇 15, 聊齋誌異 17, 三言二拍 15, 儒林外史 11, 說岳全傳 12, 隋唐演義 8, 白蛇傳 6, 濟公傳 8, 東遊記 8, 鏡花緣 9. Their errands and people had long been in the world, each by itself;
+  the chapters gather them in order and link them, and tell what had been missing. 說岳 and 隋唐 had almost nothing beyond the examination ground and the robbery: 湯陰, 黃天蕩, 牛頭山, 朱仙鎮, 風波亭, 二賢莊, 瓦崗寨 are new, and 宋城 for 月下老人.
+- What is still thin: most of the new episodes have only their small `act`. Which of them deserve an errand with choices is the next question (not one for each: see Never in CLAUDE.md on filling counts).
+
 ## The episodes the five books lacked (2026-12-25; owner: 「please keep continuing add story until 所有書的劇情都寫入」)
 - 110 chapters more, 377 in all: 水滸傳 74, 三國演義 100, 西遊記 80, 封神演義 62, 三俠五義 61. All in data/episodes.ts as `[book, the chapter it follows, the chapter]`; sagas.ts puts them in.
 - Each has its room, a small thing to do (`act`), and in the 47 new places somebody who was there: not the hero as a rule, but the barber, the cook, the stationmaster, who saw it and has an opinion.

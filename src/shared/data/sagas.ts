@@ -4,6 +4,7 @@
  * the room each happened in. Begun at the storyteller (`NpcDef.sagas`), told in our own words after the original texts;
  * nothing here touches quests, rewards or riddles. A chapter whose room a world lacks is passed over there.
  */
+import { BOOKS } from "./books.js";
 import { EPISODES } from "./episodes.js";
 
 export interface SagaChapter {
@@ -27,6 +28,8 @@ export interface SagaDef {
   id: string;
   /** The book's name, as players ask for it. */
   name: string;
+  /** A gathering of separate tales, or a short book: listed after the five long ones. */
+  tales?: boolean;
   /** Read at the storyteller when one begins. */
   intro: string;
   chapters: SagaChapter[];
@@ -865,6 +868,8 @@ export const SAGAS: SagaDef[] = [
     ],
   },
 ];
+
+SAGAS.push(...BOOKS);
 
 // the episodes written later, each after the chapter it follows (one may follow another of them)
 for (const [book, after, c] of EPISODES) {

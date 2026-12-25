@@ -2562,7 +2562,9 @@ function openSagas(id?: string): void {
     return;
   }
   const body: HTMLElement[] = [sagaEl("div", "note-meta", tr("在說書先生那裡選一部書開始追讀，然後照著指引一回一回走過去，到了就能讀。不用接任務，也不影響別的事。"))];
-  for (const s of C.sagas.list()) {
+  let tales = false;
+  for (const s of [...C.sagas.list()].sort((a, b) => Number(!!a.tales) - Number(!!b.tales))) {
+    if (!!s.tales !== tales) { tales = true; body.push(sagaEl("div", "note-meta", tr("短一些的書，和一篇一篇的故事"))); }
     const read = sagas[s.id];
     const total = s.chapters.filter((c) => game.world.places.findRoom(c.room)).length;
     const done = s.chapters.slice(0, read ?? 0).filter((c) => game.world.places.findRoom(c.room)).length;

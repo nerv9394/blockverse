@@ -102,7 +102,9 @@ export function locale(): string { return current?.id ?? DEFAULT_LOCALE; }
 /** A line in the current language; {0} {1}… are filled with the arguments. */
 export function t(text: string, ...args: unknown[]): string {
   const s = current?.strings?.[text] ?? current?.dict?.[text] ?? text;
-  return args.length ? s.replace(/\{(\d+)\}/g, (m, i: string) => (Number(i) < args.length ? String(args[Number(i)]) : m)) : s;
+  if (!args.length) return s;
+  const line = s.replace(/\{(\d+)\}/g, (m, i: string) => (Number(i) < args.length ? String(args[Number(i)]) : m));
+  return current?.id === "en" ? line.replace(/(?<![\d,.])1 (tael|time|copper coin|coin|step|minute|hour|day|piece)s\b/g, "1 $1").replace(/、\s*/g, ", ") : line;
 }
 
 /** Switch language: overlays from the old one are undone, the new one's put on. Unknown ids fall back to the default. */

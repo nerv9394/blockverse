@@ -272,6 +272,8 @@ export interface GameEvent {
   learnt?: true;
   /** Only small talk or a shrug (rules/minds.ts): what `Game.shrugged` stands for. */
   idle?: true;
+  /** Only a greeting as one walks in: never told as the answer to a tap. */
+  hi?: true;
   /** He is thinking it over (rules/minds.ts): stands on the screen till his answer comes. */
   pending?: true;
 }
@@ -1146,7 +1148,11 @@ export class Game {
           got.push(tr("{0} 點經驗", now));
           if (later) got.push(tr("{0} 點心得（日後打鬥時慢慢化成經驗）", later));
         }
-        if (r.pot) { mm.pot = Math.min(potCap(mm), mm.pot + r.pot); got.push(tr("{0} 點潛能", r.pot)); }
+        if (r.pot) {
+          // what there was room for, not what was offered (newcomer's walk 2026-12-25: 「得到 250 點潛能」 and 20 of them came)
+          const had = mm.pot; mm.pot = Math.min(potCap(mm), had + r.pot); const more = Math.floor(mm.pot - had);
+          got.push(tr("{0} 點潛能", more) + (more < r.pot ? tr("（潛能滿了，先拿去學武功）") : ""));
+        }
         if (r.money) { mm.money += r.money; got.push(formatMoney(r.money)); }
         for (const it of r.items ?? []) if (C.items.has(it.id)) { p.inventory[it.id] = (p.inventory[it.id] ?? 0) + it.count; got.push(tr("{0} × {1}", C.items.get(it.id)!.name, it.count)); }
         if (r.item && C.items.has(r.item.id)) { p.inventory[r.item.id] = (p.inventory[r.item.id] ?? 0) + r.item.count; got.push(tr("{0}件{1}", r.item.count, C.items.get(r.item.id)!.name)); }
@@ -1324,11 +1330,11 @@ export class Game {
         for (const n of this.npcsAt(p.x, p.y)) {
           // one of the old books' peoples is noticed the first time, and again after a good while
           const seen = this.firstSight(p, n.def), k = `race:${p.id}`;
-          if (seen && this.after(n.s, k, 1800)) { this.emit({ to: p.id, text: say(n.def, seen) }); }
+          if (seen && this.after(n.s, k, 1800)) { this.emit({ to: p.id, text: say(n.def, seen), hi: true }); }
           else {
             const known = Object.entries(n.def.after ?? {}).filter(([q]) => p.martial?.quests?.done[q]).at(-1)?.[1] ?? n.def.greet;
             // the same words again only after a while (newcomer's walk 2026-12-23: 王教頭 said his line four times in a minute)
-            if (known && this.after(n.s, `hi:${p.id}${known === n.def.greet ? "" : "+"}`, 90)) this.emit({ to: p.id, text: say(n.def, known) });
+            if (known && this.after(n.s, `hi:${p.id}${known === n.def.greet ? "" : "+"}`, 90)) this.emit({ to: p.id, text: say(n.def, known), hi: true });
           }
         }
         this.oweStory(p);
@@ -1884,7 +1890,7 @@ export class Game {
     const fill = (who: string) => line.replace(/\$N/g, def.name).replace(/\$P/g, who).replace(/\$V/g, victim?.name ?? "");
     if (line) {
       if (p) {
-        this.emit({ to: p.id, text: asYou(line, "$P").replace(/\$N/g, def.name).replace(/\$V/g, victim?.name ?? "") });
+        this.emit({ to: p.id, text: asYou(line, "$P").replace(/\$N/g, def.name).replace(/\$V/g, victim?.name ?? ""), ...(r.on === "enter" ? { hi: true as const } : {}) });
         this.emit({ at: [s.x, s.y], not: [p.id], text: fill(p.name) });
       } else this.emit({ at: [s.x, s.y], text: fill("") });
     }

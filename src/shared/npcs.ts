@@ -142,7 +142,7 @@ export interface NpcDef {
 
 /** 「南俠」展昭 */
 export function npcLabel(n: NpcDef): string {
-  return n.title ? `「${n.title}」${n.name}` : n.name;
+  return n.title ? tr("「{0}」{1}", n.title, n.name) : n.name;
 }
 
 /** Does `word` name this NPC (name, title + name, id or an English id)? */

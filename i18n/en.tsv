@@ -1086,8 +1086,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}老實說：「怕生病。一病，一家子就沒著落了。」	{0} says honestly: "Falling ill. Then the whole family has nothing to live on."
 {0}考過{1}{2}	{0} tried {1} in {2}
 {0}聳聳肩：「江湖上什麼事都有，這個我可說不準。」	{0} shrugs: "All sorts of things happen out there. I could not say."
-{0}聽說了，對你添了幾分好感。	{0} heard of it and thinks better of you. 
-{0}聽說了，對你添了幾分惡感。	{0} heard of it and thinks worse of you. 
+{0}聽說了，對你添了幾分好感。	Word of it has reached {0}: you stand a little better there.
+{0}聽說了，對你添了幾分惡感。	Word of it has reached {0}: you stand a little worse there.
 {0}胸口的銅片叮噹落地，再也不動了。你闖過了第 {1} 尊！得到{2}。	The bronze plate drops ringing from the chest of {0}, and it moves no more. You have passed bronze man no. {1}! You get {2}.
 {0}脫下龍袍，走下了龍椅。	{0} takes off the dragon robe and steps down from the throne.
 {0}脫口而出：「怕賒帳的！」	{0} answers at once: "People who buy on credit!"
@@ -1574,6 +1574,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 《海內經》：帝俊賜羿彤弓素矰。弓上有九道刻痕，第十道，沒有刻。	The old book says: the god Jun gave Yi a red bow and white arrows. There are nine notches on it. The tenth was never cut.
 《鏡花緣》裡好讓不爭的國度來的，讀書知禮，沉得住氣，就是不愛跟人動手。	From the land where all give way to each other: well read, courteous and calm, and with no love of a fight.
 「{0}」({1}人)	"{0}" ({1} members)
+「{0}」{1}	"{0}" {1}
 「{0}」已經有人用了，你在這裡叫「{1}」。	"{0}" is already taken; here you are "{1}".
 「{0}」已經有其他意思，或者不可以用。	"{0}" already means something else, or can't be used.
 「{0}」已經辦成了，回去找{1}交差。	"{0}" is done. Go back to {1} to report. 
@@ -7316,7 +7317,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 寨門內	Inside the Gate
 審理積案	Hearing the Backlog
 寫	write
-寫一段外觀描述。寫得具體貼切，會帶出你的特質（最多 {0} 項，每項天賦 +1）：例如虎背熊腰、眼神機靈、身手輕盈、斯文讀書、膽大豪氣、帶點仙氣。只在第一次寫時決定；略過也可以，之後第一次 describe 時再決定。	Write a description of how you look. Specific, fitting words bring out your traits (up to {0}, each +1 to an attribute): for example broad-backed and burly, sharp-eyed, light on your feet, bookish and refined, bold and hearty, with a touch of the immortal. Only the first description decides; you can skip it, and it will be decided the first time you describe.
+寫一段外觀描述。寫得具體貼切，會帶出你的特質（最多 {0} 項，每項天賦 +1）：例如虎背熊腰、眼神機靈、身手輕盈、斯文讀書、膽大豪氣、帶點仙氣。只在第一次寫時決定；略過也可以，之後第一次 describe 時再決定。	Say how you look. Fitting words bring out your traits (up to {0}, each +1): broad-backed and burly, sharp-eyed, light on your feet, bookish, bold and hearty, a touch of the immortal. Only the first description counts. You may skip it for now.
 寶刀|刀	treasured sabre|sabre
 寶刀|刀|賣刀	treasured sabre|sabre|selling the sabre
 寶劍	fine sword
@@ -7522,7 +7523,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 展昭|南俠|藍衫客	Zhan Zhao|Southern Hero|man in blue
 展昭嘆了一口氣：「開封府的三件寶，古今盆、遊仙枕這些，給白五弟偷了去，藏在陷空島。他存心要我上島去取。這件事，丁家二爺最清楚。」	Zhan Zhao sighs: "Kaifeng's three treasures, the Gujin basin, the Wandering Immortal Pillow and the rest, Fifth Brother Bai stole and hid on Hollow Island. He means to make me go to the island to get them. Second Master Ding knows all about it."
 展昭字熊飛，常州武進人，一身好武藝，劍術、輕功、袖箭樣樣精通，行俠江湖，專管不平之事。他幾次暗中搭救包公，兩人卻一直沒有正式見面，直到後來在開封府相會。	Zhan Zhao, styled Xiongfei, of Wujin in Changzhou, was a master of the sword, of the light-body art and of sleeve darts, and roamed the rivers and lakes righting wrongs. More than once he saved Lord Bao unseen, yet the two did not truly meet until long afterwards in Kaifeng.
-展昭打量了你一眼，眼中閃過一絲讚許：「這位朋友一身正氣，日後若有不平事，展某願與你同行。」（quest 展昭）	Zhan Zhao looks you over, a flicker of approval in his eyes: "My friend, you carry an upright air. Should you ever meet an injustice, Zhan would gladly go with you." (quest Zhan Zhao)
+展昭打量了你一眼，眼中閃過一絲讚許：「這位朋友一身正氣，日後若有不平事，展某願與你同行。」	Zhan Zhao looks you over, a flicker of approval in his eyes: "My friend, you carry an upright air. Should you ever meet an injustice, Zhan would gladly go with you."
 展昭打開包袱，見三寶完好無缺，大喜：「白五弟知道了，只怕又要氣上半天！這份情，展某記下了。燕子飛的身法，我教你幾手。」	Zhan Zhao opens the bundle, finds the three treasures whole, and is overjoyed: "When Fifth Brother Bai hears of it, he'll be furious for half a day! I won't forget this. Let me teach you a few moves of Swallow Flight."
 展昭扶你起來：「好！從今天起你就是展某的弟子，記住劍是用來護人，不是用來逞強。」	Zhan Zhao raises you up: "Good! From today you are my disciple. Remember, a sword is for protecting people, not for showing off."
 展昭抬頭望了你一眼，向你拱一拱手。	Zhan Zhao looks up at you and clasps his hands in greeting.
@@ -8025,13 +8026,14 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 廟祝嘆道：「張別古抱著盆去告狀，到了堂上盆子一聲不吭，害他挨了十板。出來一問，盆子說：我赤身露體，沒有衣裳，怎麼好見星主？」	The keeper sighs: 'Old Zhang took the pot to court, and there it said not a word, and he got ten strokes. Outside he asked it why. The pot said: I am stark naked. How can I go before a star of heaven?'
 廟祝搖頭：「那年天子在牆上題的詩，唉，惹惱了娘娘。」	He shakes his head: 'That poem the king wrote on the wall, alas, angered the goddess.'
 廟祝道：「你找一件布衣，夜裡拿到廟裡來，給那冤魂披上。他是個體面的綢緞客人，死了也還要臉面。」	The keeper says: 'Get a cloth coat and bring it to the temple at night, and lay it over the poor ghost. He was a respectable silk merchant. Even dead, he has his pride.'
-廟祝道：「這廟靈得很。有個烏盆夜裡會說話，還有那位北俠也愛在這裡借宿。」	He says: 'This temple works wonders. A black pot here once talked at night, and the Northern Hero likes to sleep here.'
-廟祝道：「進廟要敬香。」	He says: 'Burn incense when you enter.'
+廟祝道：「這廟靈得很。有個烏盆夜裡會說話，還有那位北俠也愛在這裡借宿。」	The keeper says: 'This temple works wonders. A black pot here once talked at night, and the Northern Hero likes to sleep here.'
+廟祝道：「進廟要敬香。」	The keeper says: 'Burn incense when you enter.'
 廟祝道：「進香請往裡面走。」	The keeper says: 'For incense, go on in.'
 廟祝點上一炷香：「聽說第二回上堂，那盆子有問必答，連兇手把刀藏在哪裡都說了。」他笑了笑：「可見為人出頭，也要先替人留個體面。」	The keeper lights a stick of incense: 'Next time in court, they say, the pot answered everything, even where the knife was hidden.' He smiles: 'So if you'd speak up for a man, first leave him his dignity.'
 廟裡香火不算旺，城隍爺的泥像漆色都剝落了。供桌前擺著幾個蒲團，牆角堆著些稻草，似乎有人在這裡借宿。	The temple's incense isn't very busy, and the paint on the clay City God has flaked away. A few cushions lie before the offering table, and some straw is piled in the corner, as if someone lodges here.
 廣場	square
 廣場上的石板是濕的。老人已經站在那裡了，左腳往後挪了半步，站得很正。	The flagstones are wet. The old man is standing there already, his left foot half a step back, very straight.
+廣場上靜了下來，好像只剩你們兩個，和幾隻雞。	The square has gone quiet, as if there were only the two of you left on it, and a few chickens.
 廣場邊	Edge of the Square
 廣場邊上一道不起眼的石門，門縫裡飄出雪花來。	A plain stone gate at the edge of the court. Snowflakes drift out through the crack.
 廣場邊緣擺了幾攤小吃，香氣撲鼻。	A few snack stalls are set up at the edge of the square, their smells wafting over.
@@ -8142,7 +8144,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 張鐵匠掂了掂鐵塊：「好！這是工錢。」	Zhang the blacksmith weighs the iron: "Good! Here's your pay."
 張鐵匠接過鐵，叮叮噹噹打了一陣：「拿去！這把劍包你用得順手。」	Zhang the blacksmith takes the iron and hammers away, clang clang: "There! This sword will sit sweetly in your hand."
 張鐵匠擦著汗：「聽說有個國，全國的人都打鐵，打出來的東西會冒電光，還會自己長本事。」他打了幾錘，又說：「打鐵的，誰沒有想過呢。」	The smith wipes his face. 'They say there is a country where everyone works iron, and what they make spits lightning, and gets better by itself.' A few strokes later: 'Mind you, what smith hasn't dreamed of it?'
-張鐵匠看了看你的手，停下鎚子：「好一雙巧手！學打鐵吧（learn 張鐵匠 鍛造），將來或許能接我的班。」	Zhang the blacksmith looks at your hands and stops his hammer: "What clever hands! Learn smithing (learn Zhang the blacksmith Smithing), and you might take over from me one day."
+張鐵匠看了看你的手，停下鎚子：「好一雙巧手！學打鐵吧，將來或許能接我的班。」	Zhang the blacksmith looks at your hands and stops his hammer: "What clever hands! Learn smithing, and you might take over from me one day."
 張鐵匠看了看你的手，把自己的手伸出來比了比，咧嘴笑了：「總算有一雙比我還粗的。」	Smith Zhang looks at your hands, holds his own out beside them, and grins: "At last, a pair rougher than mine."
 張鐵匠看見你額上的青痕，把鐵鎚倒過來，雙手遞給你看：「祖師爺家的人。您看，我這柄還使得嗎？」	Smith Zhang sees the blue mark on your brow, turns his hammer round and offers it to you with both hands: "Of our founder's own house. Would you look at it? Will this one do?"
 張鐵匠瞄了你的手一眼：「這雙手是做活的手，學手藝一定比別人快。」	Zhang the blacksmith glances at your hands: "Those are working hands. You'll learn a craft faster than most."
@@ -8534,7 +8536,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 手癢	Itching Hands
 手臂直往下墜。民工說：「一塊磚，一碗稀粥。我搬了三千塊了。那位監工的老大人看著圖樣，看了一夜，第二天就把圖樣撕了。」	It drags your arms down. 'One brick, one bowl of gruel,' says the labourer. 'I've done three thousand. The old overseer sat looking at the plans a whole night, and next day he tore them up.'
 手藝	handicrafts
-手藝和武功一樣要學：基本工藝人人能學；木工找楊老闆，鍛造、石工找張鐵匠（learn 張鐵匠 鍛造），機關找韓彰	Crafts must be learnt like martial arts: anyone can learn Basic Crafts; for Carpentry see Boss Yang, for Forging and Masonry Zhang the blacksmith (learn Zhang the blacksmith Forging), for Mechanisms Han Zhang
+手藝和武功一樣要學：基本工藝人人能學；木工找楊老闆，鍛造、石工找張鐵匠，機關找韓彰	Crafts must be learnt like martial arts: anyone can learn Basic Crafts; for Carpentry see Boss Yang, for Forging and Masonry Zhang the blacksmith, for Mechanisms Han Zhang
 手藝比配方要求的好，做出來的兵器護甲有時會是精良以上	If your craft is better than the recipe asks, the arms and armour you make are sometimes fine or better
 手裡沒有劍，御不了劍。	No sword in hand; you can't fly on it.
 手裡的東西紋絲不動，還是一丈二尺長。小妖捂著嘴笑：「都只學了變大的口訣！每一個都是扛著回去的！」	The thing in your hands does not stir. It is still twelve feet long. The little demon giggles: 'They only ever learn the words for bigger! Every one of them goes home with it on his shoulder!'
@@ -13688,7 +13690,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 胡大夫把草藥攤開聞了聞：「成色不錯。」數了錢給你。	Dr Hu spreads the herbs out and sniffs them: "Good quality." He counts out the money.
 胡大夫按著你的脈，數著數著，自己先屏住了氣：「……跳了。好傢伙，我還以為你沒了。」	Dr Hu takes your pulse, and counts, and finds that he is holding his own breath: "...There it goes. Good heavens, I thought I had lost you."
 胡大夫搗著藥，口中唸唸有詞：「當歸三錢，川芎二錢……」	Dr Hu pounds medicine, muttering: "Three qian of angelica, two of lovage..."
-胡大夫替你把了一下脈，微微一笑：「心性溫和，是學醫的好材料。有空來幫我採藥吧（quest 胡大夫）。」	Dr Hu takes your pulse and smiles: "A gentle nature, good stuff for a healer. Come and help me gather herbs when you're free (quest Dr Hu)."
+胡大夫替你把了一下脈，微微一笑：「心性溫和，是學醫的好材料。有空來幫我採藥吧。」	Dr Hu takes your pulse and smiles: "A gentle nature, good stuff for a healer. Come and help me gather herbs when you're free."
 胡大夫看了你一會兒：「你身上有股藥香，心又軟，學醫事半功倍。」	Dr Hu looks at you a while: "You carry a scent of herbs, and you have a soft heart. You'd learn medicine twice as fast."
 胡大夫笑瞇瞇地說：「你姓什麼不要緊。我姓胡，這街上的人，也沒少拿我這個姓開玩笑。」	Dr Hu beams: "Your surname does not matter. Mine is Hu, which sounds just like 'fox', and this street has had its fun with me too."
 胡大夫道：「草藥嘛，城外山上自己去採，不花錢；懶得跑的，向我買也行，我櫃裡有。」	Dr Hu says: "Herbs? Go and gather them yourself in the hills outside town; it costs nothing. If you can't be bothered to go, you can buy from me; I keep some in the cabinet."
@@ -17166,7 +17168,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 黃忠提刀趕到，見夏侯淵已倒，撫掌大笑：「好漢子！這頭功算你的！這口刀跟了老夫三十年，送你了。」	Huang Zhong arrives blade in hand, sees Xiahou Yuan fallen and claps: 'Well done! The first merit is yours! This blade has served me thirty years; it's yours now.'
 黃忠的大刀	Huang Zhong's Great Blade
 黃昏時分，曹兵追進了博望坡的窄路，兩邊蘆葦一齊點著，四面八方都是火，又颳起了狂風。人馬自相踐踏，死者不計其數。夏侯惇冒煙突火，只帶著幾騎逃了出去。	At dusk Cao's troops chase into the narrow road of Bowang Slope; the reeds on both sides catch all at once, there is fire on every side, and a wild wind rises. Men and horses trample each other, and the dead are past counting. Xiahou Dun charges through smoke and flame and escapes with only a few riders.
-黃毛野狗	yellow stray
+黃毛野狗	Yellow Stray
 黃毛野狗在地上嗅來嗅去。	The yellow stray sniffs about on the ground.
 黃毛野狗對著你低聲咆哮。	The yellow stray growls at you.
 黃河	The Yellow River
@@ -17223,7 +17225,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 黑狐刀	Black Fox Blade
 黑的，一捏就碎成了灰。守糧的老兵說，那天夜裡三十里外都看得見火光，香得很，像是哪一家在煮好大一鍋飯。	Black, and it goes to ash when you close your hand. You could see the fire thirty li off, says the old guard, and it smelled so good, as if someone were cooking an enormous pot of rice.
 黑纓槍	black-tasselled spear
-黑背野狗	black-backed stray
+黑背野狗	Black-backed Stray
 黑背野狗在地上嗅來嗅去。	The black-backed stray sniffs about on the ground.
 黑背野狗對著你低聲咆哮。	The black-backed stray growls at you.
 黑虎	tiger
@@ -17360,6 +17362,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （幫主）	 (leader)
 （座標 {0}）	 (at {0})
 （往{0}去，{1}）	(Heading for {0}, {1})
+（往後想學本門武功，就回來找{0}，按「學…」；潛能就是用在這裡的。）	(To learn the arts of your school, come back to {0} and tap "Learn". That is what potential is for.)
 （手機直連）	 (phone direct)
 （打點滿朝文武，又花了 {0}。）	(Greasing the court cost another {0}.)
 （招式會自己一招一招地打。看他怎麼出手，可以換打法：快打剛，剛破巧，巧制快；不管它也行。氣快見底了，就按「逃走」。）	(The blows come by themselves, one after another. See how he strikes, and you may change your way: quick beats hard, hard beats feint, feint beats quick. Or never mind it. When your Vitality is nearly gone, tap Flee.)
@@ -17372,6 +17375,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （朋友價，九折）	 (a friend's price: one tenth off)
 （正在攻打）	 (attacking)
 （每天換一批）	(A new handful every day)
+（潛能滿了，先拿去學武功）	 (potential is full: spend it on learning)
 （登基第 {0} 天。歲入 {1} 存進了錢莊。）	(Day {0} of your reign. Revenue of {1} deposited at the bank.)
 （穿著）	 (worn)
 （裡面：{0}）	 (inside: {0})

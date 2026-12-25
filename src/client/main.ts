@@ -19,7 +19,7 @@ import type { SagaChapter, SagaDef } from "../shared/data/sagas.js";
 import { degreeNames, virtueName, formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
 import { TICK_MS, clockAt, formatClock, skyLine, weatherAt, weatherLine } from "../shared/time.js";
 import { bedPrice, npcLabel, npcTopics, teachesAfter, type NpcDef } from "../shared/npcs.js";
-import { artLevel, basicSkills, isBasic, pointsFor, skillName } from "../shared/skills.js";
+import { lessonCost, artLevel, basicSkills, isBasic, pointsFor, skillName } from "../shared/skills.js";
 import { FLY_NEILI } from "../shared/rules/xian.js";
 import { effLevel, canRaise } from "../shared/martial.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
@@ -114,7 +114,7 @@ function out(text: string, cls = ""): HTMLParagraphElement {
   if (!sink && liveMode()) mirror(p);
   // what your own command answered, also on the open sheet's note line, where the eye is (owner 2026-12-17: 「click 了不知道
   // 學了，字看不到」: the notice under a tall sheet went unseen); kept while the sheet re-opens itself after the tap
-  if (!sink && /\b(good|err)\b/.test(cls) && !cls.includes("tale")) { sheetResult = text; sheetAt = Date.now(); if (!$("popup").hidden && !tapping) showSheetResult(); }
+  if (!sink && /\b(good|err)\b/.test(cls) && !/\b(tale|hi)\b/.test(cls)) { sheetResult = text; sheetAt = Date.now(); if (!$("popup").hidden && !tapping) showSheetResult(); }
   return p;
 }
 let sheetResult = "", sheetAt = 0;
@@ -1110,6 +1110,12 @@ function questOne(id: string): void {
 
 /** The word to ask an errand's giver for. */
 const topicOf = (q: QuestDef): string => (Object.keys(C.npcs.get(q.giver)?.ask ?? {}).map((k) => k.replace(/^~/, "")).find((k) => k.split("|").some((w) => q.askTopic?.split("|").includes(w))) ?? q.askTopic ?? "").split("|")[0];
+/** An errand just taken that nobody walks one to: where its place lies, said at once (newcomer's walk 2026-12-25: after the first one from the storyteller no button said where to go). */
+let heldQ: { game: unknown; ids: Set<string> } | undefined;
+function tellPlace(): void {
+  const now = actives(me()?.martial?.quests), old = heldQ?.game === game ? heldQ.ids : undefined; heldQ = { game, ids: new Set(now.map((x) => x.id)) };
+  if (old) for (const x of now) { const q = old.has(x.id) ? undefined : C.quests.get(x.id), at = q && q.guide === undefined ? placeOf(q).trim() : ""; if (at) out(at, "sys tale"); }
+}
 /** Where a place one is sent to lies, by its 座標: later errands are not walked to (owner 2026-12-22: 「給坐標比帶路好」). */
 function placeOf(q: QuestDef): string {
   const at = "visit" in q.goal ? game.world.places.findRoom(q.goal.visit.room) : null;
@@ -1324,7 +1330,7 @@ function showEvents(events: GameEvent[] | undefined): void {
     if (e.saga && e.to === ME) { if (e.text) out(e.text, "good"); readSaga(e.saga.id, e.saga.ch); continue; }
     if (e.pending) { pendOn(e.text); continue; }
     if (e.learnt) { learntOut(e.text, e === lastLearnt); continue; }
-    out(e.text, e.channel ? "chan" : e.to ? "good" : "say");
+    out(e.text, e.channel ? "chan" : e.to ? (e.hi ? "good hi" : "good") : "say");
     if (e.channel && e.from !== undefined || e.channel === "rumor") chatOut(e.text, e.channel === "say" ? "say" : "chan");
   }
 }
@@ -1422,6 +1428,9 @@ function onEventIn(e: SessionEvent): void {
         // what is said when an errand is taken or reported is story: it stays until tapped (newcomer playtest 2026-12-22: the
         // menu closed with it, so nobody ever saw it)
         if (e.message) out(e.message, a.type === "quest" || a.type === "report" ? "good tale" : "good");
+        tellPlace();
+        // the next thing with a new master is to learn from him (newcomer's walk 2026-12-25: the way led straight on to the storyteller)
+        if (a.type === "apprentice" && C.npcs.get(me().martial?.master ?? "")) out(tr("（往後想學本門武功，就回來找{0}，按「學…」；潛能就是用在這裡的。）", C.npcs.get(me().martial!.master!)!.name), "sys tale");
         if (e.message && (TALK_ACTIONS.has(a.type) || (a.type === "clan" && a.op === "say"))) chatOut(e.message, "mine");
         carryOn();
         if (a.type === "report") window.setTimeout(remindBackup, 4000);
@@ -2977,14 +2986,17 @@ function npcChips(n: NpcDef, group?: string): void {
   else if (heldHere.length) {
     const goal = C.quests.get(heldHere[0].id)!.goal;
     const lesson = "skill" in goal ? teach.find((c) => c.label.startsWith(tr("學{0} {1}", skillName(goal.skill.id), m.skills[goal.skill.id]?.lv ?? 0))) : undefined;
-    if (lesson) { teach.splice(teach.indexOf(lesson), 1); quests.push({ ...lesson, cls: lesson.cls === "back" ? "back" : "primary" }); }
+    // too worn out for more than one lesson at a time: what brings 精 back comes first, if it is in the bag (newcomer's walk 2026-12-25: a dozen taps, a lesson each)
+    const bite = lesson && lesson.cls !== "back" && m.jing.cur < lessonCost(me().character!.attrs) * 2 ? Object.keys(me().inventory).map((id) => C.items.get(id)).find((it) => it && me().inventory[it.id] > 0 && !!it.food?.jing && !it.food.heal) : undefined;
+    if (bite) quests.push({ label: tr("吃{0}", bite.name), cls: "primary", onTap: keep(`eat ${bite.name}`) });
+    if (lesson) { teach.splice(teach.indexOf(lesson), 1); quests.push({ ...lesson, cls: lesson.cls === "back" ? "back" : bite ? "" : "primary" }); }
     quests.push({ label: tr("交差・還沒辦成"), cls: "back", onTap: keep(`report ${n.name}`) });
   }
   else if (!n.beast && actives(m.quests).length < QUEST_MAX && C.quests.find((q) => q.giver === n.id && !q.askTopic && game.questOpen(me(), q) && m.exp >= (q.minExp ?? 0))) quests.push({ label: tr("接任務"), cls: "primary", onTap: done(`quest ${n.name}`) });
   // the newcomer's next step may be one that is asked for by a word
   const step = heldHere.length ? undefined : nextGuide();
   if (step?.askTopic && step.giver === n.id && !actives(m.quests).length) quests.push({ label: tr("問{0}", topicOf(step)), cls: "primary", onTap: done(`ask ${n.name} about ${topicOf(step)}`) });
-  const asks: Chip[] = npcTopics(n).map((t) => ({ label: tr("問{0}", t), onTap: keep(`ask ${n.name} about ${t}`) }));
+  const asks: Chip[] = npcTopics(n).filter((t) => !quests.some((c) => c.label === tr("問{0}", t))).map((t) => ({ label: tr("問{0}", t), onTap: keep(`ask ${n.name} about ${t}`) }));
   // anything else you heard of: type it after the name
   // one way to ask in one's own words: where people think for themselves that is 聊別的, below (the two side by side were taken for each other)
   if (!n.beast && !game.minds) asks.push({ label: tr("問別的…"), onTap: () => { if (!typingOn) setTyping(true); cmdEl.value = tr("問{0}", n.name); cmdEl.focus(); } });

@@ -1,6 +1,7 @@
 // Hand-made places laid over the seed world (towns now; sect grounds and other sites later).
 // A place shows in worlds whose generation is between `since` and `until`: changing what a world of some
 // generation contains needs a new generation (CURRENT_GEN in world.ts), so old worlds stay the same.
+import { FLOOD_PLACES } from "./flood.js";
 import { LETTER_PLACES } from "./letters.js";
 import { growTowns } from "./towns.js";
 import type { PlaceDef, RoadStyle, RoomText } from "../places.js";
@@ -4548,5 +4549,5 @@ PLACES.push({
 // data」), so records that ended at an older generation are dropped here: the ones above serve only as the base the newer
 // copies are made from. Ids of the records kept never change (a place's scatter order follows the list). ----------
 for (let i = PLACES.length - 1; i >= 0; i--) if (PLACES[i].until !== undefined) PLACES.splice(i, 1);
-PLACES.push(...LETTER_PLACES);
+PLACES.push(...LETTER_PLACES, ...FLOOD_PLACES);
 growTowns(PLACES);

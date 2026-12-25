@@ -27,6 +27,7 @@ export const THREAD: { id: string; sign: string; hou?: true }[] = [
 
 export const LONGLIFE: LongVolume[] = [
   { id: "wu", name: "習武", about: "有了力氣，要拿它做什麼？", notes: [
+    { quest: "ld-4", line: "「在這裡我不做生意。」他有刀，沒有砍過人。" },
     { quest: "xin-1", line: "信不會錯，是人搬了。她換了個地方等。" },
     { quest: "wang-dogs", line: "練武的第一件事，不是打贏，是敢站在那裡。" },
     { quest: "la-shoushu", line: "無他，手熟而已。可是手熟，要用一輩子去換。" },
@@ -74,6 +75,7 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "cs-shijie", line: "石階走到一半，重的不是腳。" },
   ] },
   { id: "cheng", name: "長成", about: "走得上去，也要走得回來。", notes: [
+    { quest: "ld-6", line: "他一個人記著四十一戶，記了十二年。鐘響了，才輪到四十一戶記得他。" },
     { quest: "xin-6", line: "二十六封白紙，一個字也沒有漏掉。" },
     { quest: "xin-5", line: "海填不滿，牠知道。飯在鍋裡，牠也知道。" },
     { quest: "xin-2", line: "十九年，杖上的毛都掉光了。他問的是，她好不好。" },

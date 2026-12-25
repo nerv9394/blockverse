@@ -276,5 +276,11 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
 ## World generation 55 (2026-12-25)
 - One seam of iron (`LODE` in data/wilds.ts, placed by `World.lode`) 14 to 30 steps from the first town in every world, on ground one can walk to: in the usual world the nearest was 92 steps off. Tested on 40 seeds.
 
+## World generation 57 (2026-12-25)
+- 柳堤村 by the lake south-west of 青石鎮 (data/flood.ts). It is for people of 1,000 經驗, so its spot was chosen in twelve worlds for having no aggressive creature's home within nine steps (tested in tale.test.mjs):
+  west of the gate, where it stood at first, 窮奇 (60,000) lived three steps from the ruins.
+- Walking by itself (`pathStep`, main.ts) now passes two steps clear of whatever attacks and has more than half one's 經驗, if there is a way round.
+- Tests: `--test-force-exit` made a child process leave before all its results were read, and up to 38 of 277 tests were silently not counted. Only test/minds.mjs, whose timers never end, runs with it now.
+
 ## World generation 56 (2026-12-25)
 - 北海 (snow), 莫賀延磧 (desert), 桃花溪 with 桃花源 behind a door in its hill: data/letters.ts. `PlaceDef.alone`: no road is laid there. 桃花溪 is not on the old man's map and nothing says so (`blank.hidden`).

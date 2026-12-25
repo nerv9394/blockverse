@@ -1827,10 +1827,18 @@ function diggable(x: number, y: number): boolean {
   const t = game.world.get(x, y);
   return t !== "void" && !game.world.isTown(x, y) && (C.tiles.get(t)?.hardness ?? 0) > 0;
 }
+/** One step of the way there: round whatever attacks and is a match for you, if there is a way round; else the shortest. */
 function pathStep(fx: number, fy: number, tx: number, ty: number, span = WALK_SPAN, dig = false): DirId | null {
+  const exp = me().martial?.exp ?? 0, off = (n: { x: number; y: number }, x: number, y: number) => Math.max(Math.abs(n.x - x), Math.abs(n.y - y));
+  const foes = [...game.npcs.values()].filter((n) => { const d = C.npcs.get(n.id); return !!d?.aggressive && !d.tale && !n.dead && (d.exp ?? 0) * 2 > exp && off(n, tx, ty) > BERTH && off(n, fx, fy) <= span; });
+  return (foes.length ? wayStep(fx, fy, tx, ty, span, dig, (x, y) => foes.some((n) => off(n, x, y) <= BERTH && off(n, x, y) <= off(n, fx, fy))) : null) ?? wayStep(fx, fy, tx, ty, span, dig);
+}
+/** How wide one passes them. */
+const BERTH = 2;
+function wayStep(fx: number, fy: number, tx: number, ty: number, span: number, dig: boolean, shy?: (x: number, y: number) => boolean): DirId | null {
   if (fx === tx && fy === ty) return null;
   const p = me();
-  const open = (x: number, y: number) => (x === tx && y === ty) || canStep(p, game.world.get(x, y)) || (dig && diggable(x, y));
+  const open = (x: number, y: number) => (x === tx && y === ty) || (!shy?.(x, y) && canStep(p, game.world.get(x, y))) || (dig && diggable(x, y));
   if (!canStep(p, game.world.get(tx, ty)) && !(dig && diggable(tx, ty))) return null;
   const k = (x: number, y: number) => `${x},${y}`;
   // a door (圖中圖) puts you somewhere else: the step lands on its far side

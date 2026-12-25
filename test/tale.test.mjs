@@ -65,3 +65,10 @@ test("空白處: six chapters in order, and a master is told of the world before
   const { g, p } = hero(LATE), ctx = { seen: () => true, where: (x, y) => `(${x}, ${y})`, bearing: () => "" };
   assert.match(advise(g, p, "", ctx).text, /遊歷錄裡又還沒有的地方/);
 });
+
+test("柳堤村, for those of 1,000 經驗, lies where nothing that attacks has its home", () => {
+  for (const seed of ["hello", "abc", "s2", "s7", "tales"]) {
+    const g = new Game(seed), o = g.world.places.findRoom("lt_zhong"); assert.ok(o, seed);
+    for (const n of g.npcs.values()) { const d = C.npcs.get(n.id); if (d.aggressive && !("room" in d.home)) assert.ok(Math.max(Math.abs(n.x - o.x), Math.abs(n.y - o.y)) > 9, `${seed}: ${d.name}`); }
+  }
+});

@@ -52,8 +52,9 @@ import { ROAD_STYLE } from "./data/places.js";
  * 46: 圖中圖: 大內 and 開封府衙 as interiors behind their doors in 東京.
  * 54: one country (land.ts): rivers, ranges, desert, snow, the south, the sea; every place where it belongs (data/sites.ts); towns by rank (data/towns.ts); roads joined.
  * 55: a seam of iron within a short walk of the first town (LODE).
- * 56: 北海, 莫賀延磧, 桃花溪 and 桃花源 behind it (data/letters.ts); no road leads to them (`PlaceDef.alone`). */
-export const CURRENT_GEN = 56;
+ * 56: 北海, 莫賀延磧, 桃花溪 and 桃花源 behind it (data/letters.ts); no road leads to them (`PlaceDef.alone`).
+ * 57: 柳堤村 by the lake south-west of the first town, where nothing that attacks has its home (data/flood.ts). */
+export const CURRENT_GEN = 57;
 
 /** Terrain from the seed alone (land.ts). Same seed + same (x, y) => same tile, everywhere. */
 export const generateTile = (seed: number, x: number, y: number): string => landTile(seed, x, y);

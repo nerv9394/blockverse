@@ -38,6 +38,7 @@ import { OWN_SIGHTS, type OwnSight } from "./data/ownsights.js";
 import { LONGLIFE, THREAD, type LongVolume } from "./data/longlife.js";
 import { GEAR, SETS, withGrades } from "./data/gear.js";
 import { STORY_ARMS, TOLD } from "./data/storyarms.js";
+import { FLOOD_FOLK, FLOOD_IRON, FLOOD_QUESTS } from "./data/flood.js";
 import { LETTER_BAG, LETTER_FOLK, LETTER_QUESTS } from "./data/letters.js";
 import { ITEMS } from "./data/items.js";
 import { RECIPES } from "./data/recipes.js";
@@ -159,7 +160,7 @@ export const DUG_TILE = "dirt";
 
 export const C = {
   tiles: new Registry<TileDef>("tiles", TILES),
-  items: new Registry<ItemDef>("items", withGrades([...ITEMS, ...GEAR, ...STORY_ARMS, LETTER_BAG].map((i) => (TOLD[i.id] ? { ...i, desc: TOLD[i.id], story: true } : i)))),
+  items: new Registry<ItemDef>("items", withGrades([...ITEMS, ...GEAR, ...STORY_ARMS, LETTER_BAG, FLOOD_IRON].map((i) => (TOLD[i.id] ? { ...i, desc: TOLD[i.id], story: true } : i)))),
   sets: new Registry<SetDef>("sets", SETS),
   longlife: new Registry<LongVolume>("longlife", LONGLIFE),
   thread: new Registry<{ id: string; sign: string; hou?: true }>("thread", THREAD),
@@ -167,7 +168,7 @@ export const C = {
   races: new Registry<RaceDef>("races", RACES),
   genders: new Registry<GenderDef>("genders", GENDERS),
   skills: new Registry<SkillDef>("skills", SKILLS),
-  npcs: new Registry<NpcDef>("npcs", [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK].map((n) => {
+  npcs: new Registry<NpcDef>("npcs", [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK].map((n) => {
     const own = Object.entries(FIRST_SIGHT).filter(([, l]) => l[n.id]).map(([race, l]) => [race, l[n.id]!]);
     return own.length ? { ...n, greets: Object.fromEntries(own) } : n;
   })),
@@ -182,7 +183,7 @@ export const C = {
   /** Command words: each record is a command and every way of saying it. */
   verbs: new Registry<VerbDef>("verbs", VERBS),
   /** Errands people give. */
-  quests: new Registry<QuestDef>("quests", [...QUESTS, ...QUESTS_MORE, ...LETTER_QUESTS]),
+  quests: new Registry<QuestDef>("quests", [...QUESTS, ...QUESTS_MORE, ...LETTER_QUESTS, ...FLOOD_QUESTS]),
   /** How NPCs react to what happens around them (by NPC or by tag). */
   reactions: new Registry<ReactionDef>("reactions", REACTIONS),
   /** Social gestures with a target (笑, 拱手, 拍膊頭…). */

@@ -651,6 +651,14 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - A lesson took 8 to 27 精 whatever one's rank, so at 1,049 經驗 1,084 潛能 lay unspent. `lessonCost(attrs, exp)`: three tenths up to 1,000 經驗, the whole from 8,000, a straight line between; books too.
 - The red button says 專心學… and goes on until the 精 is gone (about 24 lessons), up to 3,000 經驗, then offers sleep at one's master's. It stops where one's arts are three quarters of what one's 經驗 allows.
 
+## 《大水那年》 (2026-12-25; owner: 「先發展故事」, 「繼續」): six tales round the first town, all in data/flood.ts
+- For 1,000 to 3,000 經驗, where hardly anything was to be done near 青石鎮: `ld-1..6` at 1,100 / 1,400 / 1,800 / 2,200 / 2,600 / 2,900. Giver 柳堤村的里正 at the west gate, who carries the register of 41 households.
+- Everyone thinks the flood was his own fault: 阿土 cut the boat loose with six seats empty; 何嬸 went back for the children's shoes; 鐵柱, nine years old, saw men dig and ran; the 老河工 dug, by order, to save the county
+  town; and the bell that should have warned them had no clapper, because the headman had had it made into nails for the dyke. What each hands over is forged into a new clapper.
+- Three endings each. The last chapter shows who came and how, by the endings of chapters 2 to 5 (`ended`), and 桂花 comes if `xin-1` was done: she is the nineteenth house.
+- One bout, 鐵柱 (1,500 經驗; about even at the right strength), which may also be left out by sitting down. Losing costs nothing. Keepsake 打鐘舌剩下的鐵 (`zhongtie`). Two lines in 《長生錄》.
+- `node tools/playtales.mjs ld-6` takes six minutes: it plays the last day in each of three pasts.
+
 ## 《寄不到的信》 (2026-12-25; owner: 「先發展故事」): six tales, no fight, places, people and words all in data/letters.ts
 - 老驛卒 at 青石鎮's east gate has six letters left that he could not deliver. `xin-1..6`, 900 / 3,000 / 8,000 / 16,000 / 30,000 / 50,000 經驗, so they also bridge the stretch after the newcomer's road
   (red leads to the first). Three endings each. They send one into each part of the new country:

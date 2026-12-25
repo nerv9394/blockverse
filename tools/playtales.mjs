@@ -7,12 +7,15 @@ const want = process.argv[2] ?? "";
 let bad = 0;
 for (const q of C.quests.list().filter((x) => "tale" in x.goal && x.id.startsWith(want))) {
   const ends = new Set(), used = new Set(), all = q.goal.tale.stages;
+  const before = {}; for (const c of all.flatMap((st) => st.choices)) if (c.ended) (before[c.ended.quest] ??= []).push(c.ended.end); // how the earlier tales may have ended: each way once
+  const chain = []; for (let id = q.needs; id; id = C.quests.get(id)?.needs) chain.push(id);
+  let way = 0, situations = 0;
   const run = (path) => { // replays a list of choices; returns what is on offer after it
     const g = new Game("play", CURRENT_GEN); g.addPlayer("p", "p");
     g.apply({ type: "create", player: "p", name: "阿測", race: "human", gender: "male", roll: 5, total: true }, 0);
     const p = g.players.get("p"), m = p.martial; m.exp = 3_000_000; m.money = 100_000; for (const x of [m.qi, m.jing, m.shen]) x.max = x.eff = x.cur = 90_000; for (const s of ["dodge", "unarmed", "parry", "force"]) m.skills[s] = { lv: 200, pts: 0 };
     const at = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
-    if (q.needs) m.quests = { list: [], done: { [q.needs]: 1 }, ends: Object.fromEntries(all.flatMap((st) => st.choices).filter((c) => c.ended).map((c) => [c.ended.quest, c.ended.end])) };
+    if (q.needs) m.quests = { list: [], done: Object.fromEntries(chain.map((id) => [id, 1])), ends: Object.fromEntries(Object.entries(before).map(([id, e]) => [id, e[way % e.length]])) };
     const dark = () => { while (!clockAt(g.time).night) g.time++; };
     if (C.npcs.get(q.giver).night) dark();
     at(q.giver);
@@ -35,16 +38,19 @@ for (const q of C.quests.list().filter((x) => "tale" in x.goal && x.id.startsWit
     }
     const a = act(); return { key: `${a.stage ?? 0}|${[...(a.clues ?? [])].sort()}`, stage: a.stage ?? 0, n: all[a.stage ?? 0].choices.length };
   };
+  for (; way < Math.max(1, ...Object.values(before).map((e) => e.length)); way++) {
   const seen = new Set(), todo = [[]];
   while (todo.length) {
     const path = todo.shift(), r = run(path);
     if (r.dead || r.done) continue;
     if (path.length) used.add(path.at(-1));
     if (seen.has(r.key)) continue; seen.add(r.key);
-    for (let i = 0; i < r.n; i++) todo.push([...path, i]);
+    for (let i = 0; i < r.n; i++) { const e = all[r.stage].choices[i].ended; if (!e || before[e.quest][way % before[e.quest].length] === e.end) todo.push([...path, i]); }
+  }
+  todo.length = 0; situations = seen.size;
   }
   const expect = [...Object.keys(q.endings ?? {})], miss = expect.filter((e) => !ends.has(e));
   if (miss.length || !ends.size) bad++;
-  console.log(`${miss.length || !ends.size ? "!!" : "ok"} ${q.id} ${q.name}: ${ends.size} endings${miss.length ? `, never: ${miss}` : ""}, ${seen.size} situations`);
+  console.log(`${miss.length || !ends.size ? "!!" : "ok"} ${q.id} ${q.name}: ${ends.size} endings${miss.length ? `, never: ${miss}` : ""}, ${situations} situations`);
 }
 process.exit(bad ? 1 : 0);

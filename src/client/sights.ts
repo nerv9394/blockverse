@@ -38,7 +38,7 @@ export function pictureOf(name: string, desc: string, place: string, kind: strin
 
 /** Who is told by what: read off his Chinese name, tags and looks. The first that fits. No faces are painted; each has the thing he goes with. */
 const WHO: [RegExp, Who][] = [
-  [/^(老驛卒|牧羊的漢使)$/, "lao"], [/^精衛$/, "qin"],
+  [/^(老驛卒|牧羊的漢使|柳堤村的里正|堤上的老河工)$/, "lao"], [/^精衛$/, "qin"],
   [/^抱孩子的婦人$/, "mu"], [/^剛進鎮的年輕人$/, "hl1"], [/^守橋的青年$/, "hl2"], [/^藥市裡的漢子$/, "hl3"], [/^黑頭髮的鏢師$/, "hl4"], [/^門檻外的老人$/, "hl5"], [/^種樹的老人$/, "hl6"], [/^石凳上的老人$/, "hl7"],
   [/^(展昭|白玉堂|歐陽春|丁兆蘭|丁兆蕙|丁月華|盧方|韓彰|徐慶|智化|艾虎|沈仲元|沙龍|虬髯客|紅線|聶隱娘|磨勒|燕赤霞|武松|燕青|秦瓊|荊軻|俠|劍客)|俠$/, "xia"],
   [/^(馬強|鄧車|龐昱|華雄|祝彪|周進|牛二|蔣門神|李鬼|西門慶|毛太公|柴桂|趙大|牛魔王|孟獲|方臘|襄陽王)|董超|薛霸|夜叉/, "dao"],

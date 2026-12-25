@@ -273,6 +273,7 @@ export function checkContent(): string[] {
     need(C.npcs.has(q.giver), `quest ${q.id}: giver ${q.giver}`);
     if (q.reportTo) need(C.npcs.has(q.reportTo), `quest ${q.id}: reportTo ${q.reportTo}`);
     if (q.needs) need(C.quests.has(q.needs), `quest ${q.id}: needs ${q.needs}`);
+    if (q.prize) need(C.items.has(q.prize) && "kill" in q.goal, `quest ${q.id}: prize ${q.prize}`);
     const g = q.goal;
     if ("kill" in g) need(C.npcs.has(g.kill.npc), `quest ${q.id}: kill ${g.kill.npc}`);
     if ("bring" in g) need(C.items.has(g.bring.item), `quest ${q.id}: bring ${g.bring.item}`);

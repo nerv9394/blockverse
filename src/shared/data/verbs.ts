@@ -47,6 +47,7 @@ export const VERBS: VerbDef[] = [
   { id: "temper", words: ["temper", "淬煉", "淬火"] },
   { id: "quest", words: ["quest", "job", "任務", "差事", "攞任務", "拿任務", "接任務"] },
   { id: "report", words: ["report", "交差", "交任務", "完成任務", "回報"] },
+  { id: "dare", words: ["dare", "難度", "选难度", "選難度"] },
   { id: "giveup", words: ["giveup", "abandon", "放棄任務", "唔做", "不做"] },
   { id: "get", words: ["get", "take", "撿", "執", "拾", "執起", "拎起", "拿起"] },
   { id: "drop", words: ["drop", "放下", "放低", "掉", "丟", "棄"] },

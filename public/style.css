@@ -858,6 +858,7 @@ html:lang(en) .deck .chips.row.play .chip.again { font-size: 11px; line-height: 
 
 /* a tale's choices: one to a line, whole */
 .chips.grid .chip.line, .chips .chip.line { grid-column: 1 / -1; white-space: normal; text-align: left; justify-content: flex-start; padding: 10px 14px; }
+.chips .chip.line.dare { white-space: pre-line; line-height: 1.45; }
 
 /* words a person learnt from an AI: marked, never to be taken for the written story */
 .learnt::before { content: "✧ AI"; display: inline-block; margin-right: 7px; padding: 0 6px; border-radius: 5px; font: 600 11px/17px system-ui, sans-serif; color: var(--ink); background: var(--wash); vertical-align: 2px; }

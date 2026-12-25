@@ -59,7 +59,7 @@ This file holds the rules. The details are in docs/; read the one you need befor
 ## After every change
 1. `npm test` (~90 s: tsc into dist/, then `node --test test/*.test.mjs`).
 2. New errands: `node tools/playquests.mjs <prefix>` (with choices: `node tools/playtales.mjs`); kill errands: `node tools/bosses.mjs <prefix>` (open where the odds are a third
-   to a half); sieges: `node tools/sieges.mjs`, and someone
+   to a half); 平險絕: `node tools/dares.mjs`; sieges: `node tools/sieges.mjs`, and someone
    in the story must lend enough men (`recruit`).
 3. `node tools/audit.mjs` lists doubled topics and names, chapters with nothing to do, and errands no chapter links.
 4. Look from another side too: `node tools/review.mjs [reach|text|pay|copies]` (can one walk there, is the wording clean, is work paid

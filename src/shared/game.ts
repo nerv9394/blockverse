@@ -39,6 +39,7 @@ import { loseThrone, takeThrone, throneDay, throneRules } from "./rules/throne.j
 import { newRoad } from "./rules/roads.js";
 import { sagaAct, sagaGuest, sagaRules, sagaStep } from "./rules/saga.js";
 import { recallRules } from "./rules/recall.js";
+import { DARE_PAY, barred, dareClock, dareRules, dareStart, dareTick, dareWon, dareable, darePrize } from "./rules/dare.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, gapOf, guardOf, partyRules } from "./rules/party.js";
 import { asEnded, choose, taleArrive, taleHint, taleTick } from "./rules/tale.js";
 import { answerOf, bodyRules, catchCondition, conditionTick, drinkFrom, easily, hurtPools, mealOf, mealTick, performsOf, stagger, startMeal, unleash } from "./rules/body.js";
@@ -119,6 +120,8 @@ export type Action =
   | { type: "quest"; player: string; target: string }
   | { type: "report"; player: string; target?: string }
   | { type: "giveup"; player: string; target?: string }
+  /** How hard to make an errand in hand: 平 0, 險 1, 絕 2. */
+  | { type: "dare"; player: string; id: string; n: number }
   /** Speech and gestures in the room (actions, so NPCs can react the same way on every copy). */
   | { type: "say"; player: string; text: string }
   | { type: "emote"; player: string; text: string }
@@ -302,6 +305,8 @@ export interface NpcState {
   arms?: NpcDef["weapon"];
   /** The player it walks and fights beside (rules/ally.ts). */
   ally?: string;
+  /** Met on harder terms by this player (rules/dare.ts); `on` once blows have been struck, `void` if others joined in. */
+  dare?: { by: string; quest: string; n: 1 | 2; on?: boolean; void?: boolean };
 }
 
 /** 貪名 at which the 御史 impeaches. */
@@ -557,7 +562,7 @@ export class Game {
   private about(def: NpcDef, s: NpcState): boolean {
     if (def.tale) return !!s.m?.fight || [...this.players.values()].some((p) => p.martial?.trial?.npc === s.id);
     if (def.comes && ![...this.players.values()].some((p) => p.martial?.quests?.done[def.comes!])) return false;
-    return def.night === undefined || def.night === clockAt(this.time).night || !!s.m?.fight;
+    return def.night === undefined || def.night === clockAt(this.time).night || !!s.m?.fight || !!s.m?.faint; // (one of the night, struck down after dawn, was gone before the last blow)
   }
 
   /** A player or a living NPC, as a fighter. */
@@ -697,6 +702,8 @@ export class Game {
     if (kin) return kin;
     const arena = arenaRules(this, p, a);
     if (arena) return arena;
+    const dare = dareRules(this, p, a);
+    if (dare) return dare;
     switch (a.type) {
       case "restore": {
         // the newer copy of a member's own character wins; nobody else's state is touched
@@ -1140,7 +1147,9 @@ export class Game {
           takeAny(p, g.bring.item, g.bring.count);
         }
         const mm = m!;
-        const r = { ...q.reward, ...(q.repeat ? {} : grown(q.reward, mm.exp)) };
+        const r = { ...q.reward, ...(q.repeat ? {} : grown(q.reward, mm.exp)) }, hard = act.dare ? DARE_PAY[act.dare] : 1;
+        if (r.exp) r.exp *= hard;
+        if (r.pot) r.pot *= hard;
         const got: string[] = [];
         if (r.exp && ("kill" in g || "siege" in g)) got.push(tr("{0} 點經驗", earnExp(mm, r.exp)));
         else if (r.exp) {
@@ -1172,6 +1181,7 @@ export class Game {
           got.push(tr("……不料御史參了你一本，說你貪贓枉法：革去官職，家產罰沒一半"));
         }
         if (r.cultivator && !mm.cultivator) { mm.cultivator = true; mm.realm = 0; got.push(tr("仙緣（從此踏上修道之路，境界：{0}）", tr(C.realms.list()[0]?.name ?? ""))); }
+        got.push(...darePrize(this, p, q, act.dare));
         const ended = actives(log).find((x) => x.id === q.id)?.ending;
         if (ended) (log.ends ??= {})[q.id] = ended;
         if (r.item) keepStory(mm, r.item.id);
@@ -1478,7 +1488,9 @@ export class Game {
       if (f.m.guise && --f.m.guise <= 0) delete f.m.guise;
       conditionTick(this, f);
     }
+    dareStart(this);
     this.combatRound();
+    dareTick(this);
     for (const pl of this.players.values()) arenaTick(this, pl);
     for (const pl of this.players.values()) rankTick(this, pl);
     this.wimpyRun();
@@ -1619,8 +1631,8 @@ export class Game {
     if (!("kill" in q.goal)) return "";
     const id = q.goal.kill.npc, me = this.fighter(p.id), foe = this.fighter(id);
     if (!me || !foe) return "";
-    const r = gapOf(me, foe);
-    return r <= 1.5 ? "" : r > 4 ? tr("\n（{0}遠比你厲害，現在去是送死。先練好功夫，任務會一直留著。）", foe.name) : tr("\n（{0}比你高明，現在去勝算不大。任務會一直留著，不急。）", foe.name);
+    const r = gapOf(me, foe), pick = dareable(q) ? tr("\n（這件事可以挑難的辦，難的報酬多：按「選難度…」看看。）") : "";
+    return (r <= 1.5 ? pick : r > 4 ? tr("\n（{0}遠比你厲害，現在去是送死。先練好功夫，任務會一直留著。）", foe.name) : tr("\n（{0}比你高明，現在去勝算不大。任務會一直留著，不急。）", foe.name));
   }
   private takeQuest(p: Player, q: QuestDef): void {
     addActive(p.martial!.quests!, { id: q.id, progress: 0, ...(q.within || ("tale" in q.goal && q.goal.tale.stages[0].within) ? { since: this.time } : {}) });
@@ -1695,6 +1707,7 @@ export class Game {
   /** A quest with `within` fails when its time is up and its goal is not reached. */
   private questClock(p: Player): void {
     taleTick(this, p);
+    dareClock(this, p);
     const log = p.martial?.quests;
     for (const act of actives(log)) {
       const q = C.quests.get(act.id);
@@ -2005,7 +2018,7 @@ export class Game {
       if (a.player && a.m.spent) { delete a.m.spent; continue; }
       if (a.player) a.m.streak = a.m.stance ? (a.m.streak ?? 0) + 1 : 0;
       if (!a.player && this.npcPerform(a, dd)) continue;
-      const own = a.player ? easily(this, a, dd) : undefined;
+      const own = a.player && !barred(this, this.players.get(a.id), "art") ? easily(this, a, dd) : undefined;
       if (own === undefined) {
         const blow = strike(a, dd, () => this.rand());
         this.fightText(a, d, blow.text);
@@ -2073,7 +2086,7 @@ export class Game {
       if (d.m.qi.cur <= 0 && !d.m.faint) this.knockOut(d);
       return true;
     }
-    if (m.pfCool || m.exp < NPC_PERFORM_EXP || !d.player) return false;
+    if (m.pfCool || (m.exp < NPC_PERFORM_EXP && this.npcs.get(a.id)?.dare?.n !== 2) || !d.player) return false;
     const basic = attackBasic(a);
     const all = performsOf(m).map((x) => ({ ...x, i: C.skills.get(x.skill)!.performs!.indexOf(x.p) }))
       .filter((x) => !!basic && (x.skill === basic.id || C.skills.get(x.skill)?.basic?.includes(basic.id)) && (m.skills[x.skill]?.lv ?? 0) >= x.p.minLevel);
@@ -2104,6 +2117,7 @@ export class Game {
       const q = C.quests.get(act.id);
       if (!q || !("kill" in q.goal) || act.progress >= q.goal.kill.count) continue;
       if (q.goal.kill.npc !== d.id && q.goal.kill.npc !== C.npcs.get(d.id)?.countsAs) continue;
+      if (!dareWon(this, who, act, q, d.id)) continue;
       act.progress += 1;
       this.emit({ to: who, text: tr("（任務「{0}」：{1}{2}）", q.name, this.goalOf(q, act.progress), act.progress >= q.goal.kill.count ? tr("，可以回去交差了") : "") });
     }
@@ -2113,7 +2127,7 @@ export class Game {
   /** (also used by rules/*) */
   die(d: Fighter, a: Fighter): void {
     { const pa = this.players.get(a.id); if (pa && !d.player) remember(this, d.id, pa, "killed"); }
-    this.fightText(a, d, tr("$n慘叫一聲，倒在地上，抽搐了幾下就沒了聲息。"));
+    if (!d.player || this.npcs.get(a.id)?.dare?.by !== d.id) this.fightText(a, d, tr("$n慘叫一聲，倒在地上，抽搐了幾下就沒了聲息。"));
     const killer = a.player ? this.players.get(a.id) : undefined;
     if (killer && !d.player) this.react("death", killer, { skip: d.id, victim: C.npcs.get(d.id) });
     for (const id of [...this.players.keys(), ...this.npcs.keys()]) {
@@ -2161,20 +2175,21 @@ export class Game {
       if (d.weapon && d.m.exp >= ORE_EXP && this.rand() < ORE_CHANCE) addGround(this, d.x, d.y, ORE, 1);
       const s = this.npcs.get(d.id)!;
       s.dead = C.npcs.get(d.id)?.respawn ?? RESPAWN_TICKS;
-      delete s.m;
+      delete s.m; delete s.dare;
       return;
     }
     const p = this.players.get(d.id)!;
     const m = p.martial!;
+    // beaten in a bout taken up on harder terms: he lets one go (rules/dare.ts)
+    const met = !a.player ? this.npcs.get(a.id)?.dare : undefined, spared = met?.by === p.id && !met.void;
     if (m.ally) part(this, p, "{0}見你倒下，嘆了口氣，自己走了。");
     if (m.throne) { loseThrone(m); this.emit({ to: p.id, text: tr("你倒下的時候，龍椅上已經坐了別人。你的帝位，沒了。") }); }
-    m.exp -= Math.floor(m.exp / 50);
-    m.money = 0;
+    if (!spared) { m.exp -= Math.floor(m.exp / 50); m.money = 0; }
     delete m.fight; delete m.faint; delete m.busy;
     for (const pool of [m.jing, m.qi, m.shen]) { pool.eff = pool.max; pool.cur = Math.ceil(pool.max / 2); }
     const spot = this.world.places.respawnSpot() ?? this.world.findSpawn(isWalkable);
     p.x = spot.x; p.y = spot.y;
-    this.emit({ to: p.id, text: tr("你眼前一黑，什麼都不知道了……\n不知過了多久，你醒了過來，發覺自己躺在一堆稻草上。身上的錢全不見了，功力也好像退步了一點。")
+    this.emit({ to: p.id, text: spared ? tr("你眼前一黑，什麼都不知道了……\n不知過了多久，你醒了過來，發覺自己躺在一堆稻草上。身上的東西一樣沒少，只是渾身都疼。對方贏了，便沒有再動手。") : tr("你眼前一黑，什麼都不知道了……\n不知過了多久，你醒了過來，發覺自己躺在一堆稻草上。身上的錢全不見了，功力也好像退步了一點。")
       // the first defeats teach something (newcomer playtest 2026-12-22)
       + (m.exp < 1000 ? tr("\n（動手之前，先按對方→「估量」看看他有多強。氣快見底了就按「逃走」。錢存進錢莊就不會丟。先按「休養」把傷養好，再練幾級功夫去找他算帳。）") : ""), scene: true });
     this.emit({ at: [p.x, p.y], not: [p.id], text: tr("{0}迷迷糊糊地醒了過來。", p.name) });

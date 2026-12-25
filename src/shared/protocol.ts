@@ -59,7 +59,7 @@ const CHAT_MAX = 200;
 /** What a guest may ask for. Not tick (only the host's clock moves time), not admit (host only). */
 const GUEST_ACTIONS = new Set<Action["type"]>(["move", "dig", "place", "craft", "create", "describe", "scene", "retire", "dazuo", "tuna", "sleep", "stance", "halt", "ask", "apprentice", "learn", "practice", "enable", "kill", "fight", "jiali", "exert",
   "buy", "sell", "deposit", "withdraw", "wield", "wear", "unwield", "remove", "temper", "trial", "gift", "eat",
-  "quest", "report", "giveup", "say", "emote", "social",
+  "quest", "report", "giveup", "dare", "say", "emote", "social",
   "get", "drop", "put", "give", "offer", "deal", "door", "perform", "answer", "choose", "fill",
   "follow", "team", "guard", "charge", "wimpy",
   "shout", "channel", "tell", "whisper",

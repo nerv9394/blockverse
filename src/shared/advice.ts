@@ -12,6 +12,7 @@ import { canRaise, effLevel, formatMoney, neiliCap, RANKS, rankOf, skillLevel, t
 import type { NpcDef } from "./npcs.js";
 import { actives, closerOf } from "./quests.js";
 import { estimate, gapOf } from "./rules/party.js";
+import { sized } from "./rules/dare.js";
 import { rumours } from "./rules/rumour.js";
 import { slotOf } from "./rules/gear.js";
 import { basicSkills, skillName } from "./skills.js";
@@ -297,7 +298,7 @@ function aboutPlace(g: Game, s: string, ctx: AdviceCtx, p: Player): Advice | und
   return { text: tr("{0}在{1}。", name, ctx.where(l.x, l.y)) + (d > 120 ? tr("路很遠，可以到車馬行僱轎或騎馬（只能去到過的地方），也可以沿著官道慢慢走。") : been ? "" : tr("你還沒去過，沿著路走就到。")), acts: been ? walk({ x: l.x, y: l.y, name }) : [] };
 }
 function odds(g: Game, p: Player, n: NpcDef): Advice {
-  const me = g.fighter(p.id), s = [...g.npcs.values()].find((x) => x.id === n.id), foe: Fighter | undefined = s && g.fighter(s.id);
+  const me = g.fighter(p.id), s = [...g.npcs.values()].find((x) => x.id === n.id), raw = s && g.fighter(s.id), foe: Fighter | undefined = raw && sized(g, p, raw);
   if (!me || !foe) return { text: tr("{0}現在不在，估量不了。", n.name), acts: [] };
   const r = gapOf(me, foe);
   return { text: estimate(me, foe) + (r > 4 ? tr("現在去是送死，練好了再說。") : r > 1.5 ? tr("勝算不大，要去就先養足氣、帶好藥，隨時準備逃。") : r > 0.67 ? tr("五五之數，養足了氣再動手。") : tr("你應該贏得了。")), acts: r > 0.67 ? [{ label: tr("怎麼變強？"), ask: "變強" }] : [] };

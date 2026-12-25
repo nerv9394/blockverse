@@ -652,6 +652,10 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return rest ? { kind: "action", action: { type: "quest", player, target: rest.replace(/^(搵|揾|向|問)/, "").trim() } } : { kind: "quest" };
     case "report":
       return { kind: "action", action: { type: "report", player, target: rest || undefined } };
+    case "dare": {
+      const [w, ...of] = rest.split(/\s+/), n = ["平", "險", "絕"].indexOf(w), name = of.join(" "), q = C.quests.get(name) ?? C.quests.find((x) => !!name && (x.name === name || tr(x.name) === name));
+      return n >= 0 && q ? { kind: "action", action: { type: "dare", player, id: q.id, n } } : { kind: "error", message: tr("用法：難度 <平|險|絕> <任務名>") };
+    }
     case "giveup":
       return { kind: "action", action: { type: "giveup", player, target: rest || undefined } };
     case "recipes":

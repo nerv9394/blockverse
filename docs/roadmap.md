@@ -145,3 +145,10 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   most (owner: 「靜修 改為升 內力」; no 經驗, no 潛能). Next to look at: the first ten minutes, and whatever is still tapped over and over.
 - Where to show it: itch.io takes browser games without review and wants generative AI disclosed. Many communities forbid AI-made work: read each one's rules, never
   hide it. Posting is the owner's to do.
+
+## Agreed or asked for on 2026-12-25
+- 難度, step two: riddles without hints and roads against time, after he has tried the fights.
+- The map screens (「剛說地圖 ui 上問題都可以改善」): errands marked on the map, ink in place of flat squares, and a map of the whole 江湖. The whole map is given by an errand; without it one's own steps open it;
+  some mysterious regions stay vague even then (「全地圖要任務得到，否則要自己開地圖。但某神秘地區還是要不詳盡」).
+- The world itself: rivers, ranges, desert, snow and south country in place of even noise, places staying where they are; towns by rank (京城 about 31, 大城 21–25, 縣城 about 13, 村 關 寨 7–11).
+  One new generation for both. Draft first: nothing of it is agreed yet.

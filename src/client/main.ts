@@ -32,6 +32,7 @@ import { threadNext } from "../shared/rules/longlife.js";
 import { nextRoads, roadsOf } from "../shared/rules/roads.js";
 import { taleChoices, untilNight } from "../shared/rules/tale.js";
 import { estimate, gapOf } from "../shared/rules/party.js";
+import { banText, dareName, dareTerms, dareTitle, dareable, sized } from "../shared/rules/dare.js";
 import { glimpse, plainSaid, promptSmall, type Said } from "../shared/mindtalk.js";
 import { bodyOf, type Wonder } from "../shared/rules/minds.js";
 import { candidates, promptFor } from "../shared/suggest.js";
@@ -1040,7 +1041,7 @@ function questChips(): void {
   popNote = held.length ? tr("手上 {0} 件任務{1}", held.length, held.some((x) => game.questReady(p, x)) ? tr("，有做完可交差的（✓）") : "") : tr("手上沒有任務。鎮上的人多半有事要人幫忙，問問他們「任務」。");
   setChips([...sec(tr("在辦"), held.map((x): Chip => {
     const q = C.quests.get(x.id)!;
-    return { label: `${game.questReady(p, x) ? "✓ " : ""}${q.name}…`, onTap: () => questOne(x.id) };
+    return { label: `${game.questReady(p, x) ? "✓ " : ""}${x.dare ? `${dareName(x.dare)}${tr("・")}` : ""}${q.name}…`, onTap: () => questOne(x.id) };
   })), ...sec(tr("查看"), [{ label: tr("江湖傳聞"), cls: held.length ? "" : "primary", onTap: () => { menuTitle = tr("江湖傳聞"); rumourChips(); } }, cmd(tr("全部進度"), "quest"), { label: tr("話本…"), onTap: () => openSagas() }, { label: tr("遊歷錄"), onTap: () => roadChips() }, { label: tr("長生錄"), onTap: () => longChips() }]), back]);
 }
 /** 《長生錄》: the lines that stories left, volume by volume; what is still to come is only counted. */
@@ -1103,11 +1104,33 @@ function questOne(id: string): void {
     : "tale" in q.goal && q.goal.tale.stages[x.stage ?? 0]?.room ? game.world.places.findRoom(q.goal.tale.stages[x.stage ?? 0].room!) : undefined;
   popNote = tr("{0}：{1}", q.name, game.goalOf(q, x.progress, p.martial!)) + (to ? tr("\n在 {0}", coordText(to.x, to.y)) : "") + (game.questReady(p, x) && giver ? tr("\n做完了，回去找{0}交差。", giver.name) : "");
   setChips([
+    ...(dareable(q) && !game.questReady(p, x) ? [{ label: tr("難度：{0}…", dareName(x.dare)), onTap: () => dareChips(q.id, () => questOne(q.id)) }] : []),
     { label: tr("放棄"), cls: "fight", onTap: () => { run(`giveup ${q.name}`); questChips(); } },
     { label: tr("返回"), cls: "back", onTap: questChips },
   ]);
 }
 
+/** 平 險 絕 (owner 2026-12-25): what each way of doing an errand asks and pays, said before it is chosen (rules/dare.ts). */
+const daredSeen = new Set<string>();
+function dareChips(id: string, back0?: () => void): void {
+  const p = me(), q = C.quests.get(id), x = actives(p.martial?.quests).find((a) => a.id === id);
+  if (!x || !dareable(q)) { showMain(); return; }
+  daredSeen.add(id);
+  const now = x.dare ?? 0, near = game.npcsAt(p.x, p.y).some((n) => n.def.id === q.giver), rest = (x.rest ?? 0) - game.time;
+  const may = (n: number) => n <= now || (near && rest <= 0);
+  const line = (n: 0 | 1 | 2): string => {
+    const t = dareTerms(game, p, q, n), chance = t.odds === undefined ? "" : t.odds ? tr("勝算約 {0} 成", t.odds) : tr("勝算不到一成");
+    const pay = n ? tr("經驗潛能 {0} 倍", t.pay) + (t.prize ? tr("，另得「{0}」", C.items.get(t.prize)?.name) : n === 1 ? tr("，也許有{0}", C.items.get(ORE)?.name) : "") : tr("報酬照舊");
+    return tr("{0}：{1}", dareName(n), [chance, pay].filter(Boolean).join(tr("，"))) + (n === now ? " ✓" : "") + (t.bans.length ? "\n" + t.bans.map(banText).join(tr("；")) : "");
+  };
+  // (what he said on giving it has been read: here it would push the choices off a phone's page)
+  sheetResult = "";
+  menuTitle = tr("難度"); tapLabel = "";
+  popNote = (q.goal.kill.count > 1 ? tr("險和絕只算最後一個，要一個人打。") : tr("險和絕都要一個人打。")) + tr("輸了不扣經驗，明天再來。")
+    + (rest > 0 ? "\n" + tr("（今天敗過一次，明天才能再會他，大約還要 {0} 分鐘。）", Math.max(1, Math.round(rest * TICK_MS / 60_000))) : "")
+    + (near ? "" : "\n" + tr("（要改難一點，得當面跟{0}說；改容易，在這裡就行。）", C.npcs.get(q.giver)?.name));
+  setChips([...([0, 1, 2] as const).filter(may).map((n): Chip => ({ label: line(n), cls: n === now ? "line dare primary" : "line dare", onTap: () => { act({ type: "dare", player: ME, id, n }); showMain(); } })), back0 ? subBack(back0) : back]);
+}
 /** The word to ask an errand's giver for. */
 const topicOf = (q: QuestDef): string => (Object.keys(C.npcs.get(q.giver)?.ask ?? {}).map((k) => k.replace(/^~/, "")).find((k) => k.split("|").some((w) => q.askTopic?.split("|").includes(w))) ?? q.askTopic ?? "").split("|")[0];
 /** An errand just taken that nobody walks one to: where its place lies, said at once (newcomer's walk 2026-12-25: after the first one from the storyteller no button said where to go). */
@@ -1223,6 +1246,7 @@ function score(): void {
     + (degreeNames(m) ? tr("  功名：{0}\n", degreeNames(m)) : "")
     + (c.traits?.length ? tr("  特質：{0}\n", traitNames(c.traits)) : c.traits ? "" : tr("  特質：未決定（第一次 describe 時決定）\n"))
     + (rankIn(game, ME) ? tr("  高手榜：第 {0} 位\n", rankIn(game, ME)) : "") + (m.tower ? tr("  銅人陣：第 {0} 尊\n", m.tower) : "") + (m.dabi?.won ? tr("  門派大比：奪魁 {0} 次\n", m.dabi.won) : "")
+    + (dareTitle(m.quests) ? tr("  稱號：{0}（絕境中辦成 {1} 件）\n", dareTitle(m.quests), Object.values(m.quests?.feats ?? {}).filter((x) => x === 2).length) : "")
     + (m.insight ? tr("  心得：{0}（打鬥時慢慢化成經驗）\n", m.insight) : "")
     + tr("  經驗：{0}　　潛能：{1}\n  身上：{2}　　錢莊：{3}", m.exp, m.pot, formatMoney(m.money), formatMoney(m.bank)), "box");
 }
@@ -1964,7 +1988,7 @@ function runLine(input: string, fromAi: boolean, again: boolean): void {
       const them = t ? game.fighter(t.s.id) : [...game.players.values()].find((o) => o.id !== ME && o.name === c.target && o.x === me().x && o.y === me().y);
       const f = them && "m" in them ? them : them ? game.fighter((them as { id: string }).id) : undefined;
       if (!f) { out(tr("這裡沒有這個人。"), "err"); break; }
-      out(estimate(game.fighter(ME)!, f), "good");
+      out(estimate(game.fighter(ME)!, sized(game, me(), f)), "good");
       break;
     }
     case "time": out(tr("現在是{0}。{1}{2}", formatClock(game.time), skyLine(game.time), weatherLine(game.world.seed, game.time)), "sys"); break;
@@ -2574,6 +2598,11 @@ function mainChips(): Chip[] {
     menuTitle = q.name; popNote = [st?.text, game.goalOf(q, 0, m)].filter(Boolean).join("\n");
     setChips([...can.map((x) => ({ label: x.c.do + (x.c.money ? tr("（{0}）", formatMoney(x.c.money)) : ""), cls: "primary line", onTap: pick(x) })), back]);
   } });
+  // just taken, and its giver still here: how hard to make it
+  if (!m.fight) for (const x of actives(m.quests)) {
+    const q = C.quests.get(x.id);
+    if (dareable(q) && !x.dare && !x.progress && !daredSeen.has(q.id) && (dareTerms(game, p, q, 0).odds ?? 0) > 5 && game.npcsAt(p.x, p.y).some((n) => n.def.id === q.giver)) now.unshift({ label: tr("選難度…"), cls: "primary", onTap: () => dareChips(q.id) });
+  }
   const dusk = m.fight ? undefined : untilNight(game, p);
   if (dusk !== undefined) now.push({ label: tr("等天黑"), cls: "back", onTap: () => out(tr("這件事要入夜才行，大約還要等 {0} 分鐘。你可以在這裡歇著，或者先去辦別的事。", Math.max(1, Math.round(dusk * TICK_MS / 60_000))), "sys") });
   if (Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) now.push(cmd(tr("全部撿起"), "get all"));
@@ -2965,7 +2994,7 @@ function npcChips(n: NpcDef, group?: string): void {
   }
   if (n.bank) trade.push({ label: tr("全部存入"), onTap: keep("deposit all") }, { label: tr("全部取出"), onTap: keep("withdraw all") });
   // one far stronger is not fallen upon by a slip of the thumb: the first tap says how strong, the second strikes
-  const foe = game.npcsAt(me().x, me().y).find((x) => x.def.id === n.id), sizeOf = foe ? game.fighter(foe.s.id) : undefined;
+  const foe = game.npcsAt(me().x, me().y).find((x) => x.def.id === n.id), raw = foe ? game.fighter(foe.s.id) : undefined, sizeOf = raw && sized(game, me(), raw);
   const far = !!sizeOf && !m.fight && gapOf(game.fighter(ME)!, sizeOf) > 4;
   const blow: Chip = !far || dared === n.id ? { ...cmd(far ? tr("殺・真的動手") : tr("殺"), `kill ${n.name}`, isPrey(n) ? "primary" : "fight") }
     : { label: tr("殺"), cls: "fight", onTap: () => { dared = n.id; out(estimate(game.fighter(ME)!, sizeOf!) + tr("真的要動手的話，再按一次。"), "good"); npcChips(n, group); } };
@@ -2990,6 +3019,7 @@ function npcChips(n: NpcDef, group?: string): void {
     const bite = lesson && lesson.cls !== "back" && m.jing.cur < lessonCost(me().character!.attrs) * 2 ? Object.keys(me().inventory).map((id) => C.items.get(id)).find((it) => it && me().inventory[it.id] > 0 && !!it.food?.jing && !it.food.heal) : undefined;
     if (bite) quests.push({ label: tr("吃{0}", bite.name), cls: "primary", onTap: keep(`eat ${bite.name}`) });
     if (lesson) { teach.splice(teach.indexOf(lesson), 1); quests.push({ ...lesson, cls: lesson.cls === "back" ? "back" : bite ? "" : "primary" }); }
+    for (const x of heldHere) { const q = C.quests.get(x.id); if (dareable(q) && !game.questReady(me(), x)) quests.push({ label: heldHere.length > 1 ? tr("難度・{0}…", q.name) : tr("難度：{0}…", dareName(x.dare)), onTap: () => dareChips(q.id, () => npcChips(n)) }); }
     quests.push({ label: tr("交差・還沒辦成"), cls: "back", onTap: keep(`report ${n.name}`) });
   }
   else if (!n.beast && actives(m.quests).length < QUEST_MAX && C.quests.find((q) => q.giver === n.id && !q.askTopic && game.questOpen(me(), q) && m.exp >= (q.minExp ?? 0))) quests.push({ label: tr("接任務"), cls: "primary", onTap: done(`quest ${n.name}`) });

@@ -62,6 +62,10 @@ export interface QuestDef extends Rec {
     taint?: number;
     /** The throne (rules/throne.ts): `shan` 禪讓 (rightful) or `cuan` 謀反 (every day the realm sends armies against you). */
     throne?: "shan" | "cuan" };
+  /** No harder terms for this one: its foe is no fighter (rules/dare.ts). */
+  plain?: boolean;
+  /** Given once, for doing it at 絕. */
+  prize?: string;
   /** May be taken again after it is done. */
   repeat?: boolean;
   /** Another quest that must be done first. */
@@ -103,6 +107,8 @@ export interface QuestDef extends Rec {
 
 /** One quest in hand, with its progress. */
 export interface ActiveQuest { id: string; progress: number; waited?: number; since?: number;
+  /** Harder terms (rules/dare.ts): 險 1, 絕 2; the time it must be done by, and the time a lost bout may be tried again. */
+  dare?: 1 | 2; by?: number; rest?: number;
   /** 攻城: defenders left, and heartbeats since the troops last ate. */
   foe?: number; fed?: number; wave?: number;
   /** A tale: the stage, the clues found in it (choice numbers), steps on the road, whether its scene was told, and how it ended. */
@@ -116,6 +122,8 @@ export interface QuestLog {
   done: Record<string, number>;
   /** How each tale ended, for the ones after it (`TaleChoice.ended`). */
   ends?: Record<string, string>;
+  /** The hardest terms each errand was done on (rules/dare.ts). */
+  feats?: Record<string, 1 | 2>;
   /** Quests closed for good: an opposed one (`against`) was done first. */
   failed?: string[];
 }

@@ -61,7 +61,7 @@ test("things with a story: every one has its line, somewhere to come from and a 
   const src = JSON.stringify(C.places.list()) + JSON.stringify(C.reactions.list());
   for (const i of all) {
     assert.ok(i.desc, i.id);
-    assert.ok(C.quests.find((q) => q.reward.item?.id === i.id || Object.values(q.endings ?? {}).some((e) => e.reward?.item?.id === i.id)) || C.npcs.find((n) => n.drops?.some((d) => d.item === i.id)) || src.includes(`"${i.id}"`) || C.recipes.find((r) => r.output.item === i.id) || C.quests.find((q) => JSON.stringify(q).includes(`"${i.id}"`)), `${i.id}: nowhere to be had`);
+    assert.ok(C.quests.find((q) => q.reward.item?.id === i.id || q.prize === i.id || Object.values(q.endings ?? {}).some((e) => e.reward?.item?.id === i.id)) || C.npcs.find((n) => n.drops?.some((d) => d.item === i.id)) || src.includes(`"${i.id}"`) || C.recipes.find((r) => r.output.item === i.id) || C.quests.find((q) => JSON.stringify(q).includes(`"${i.id}"`)), `${i.id}: nowhere to be had`);
     assert.ok(!C.npcs.find((n) => n.sells?.includes(i.id)), `${i.id} is in a shop`);
   }
   // every kind of weapon has something for each strength

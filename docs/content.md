@@ -627,3 +627,14 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 ## 潛能 over the cap (owner 2026-12-25: 「可」)
 - `potCap` (200 + 經驗/10) holds back what can be done again: fighting, repeatable errands, the arena, roads, chapters' small things (`gainPot`: adds what there is room for, never takes away).
   An errand done once gives all of its 潛能, kept over the cap. A room's check of a character allows for it (`storiesPot` in journal.ts: the errands he has done). Skills stay held by 經驗.
+
+## 平 險 絕 (owner 2026-12-25: 「我想有不同難度任務，加強挑戰性，但回報亦好」)
+- Measured first: a kill errand went from hopeless to certain within a short span, and nobody could ask for more. So each of them (not a newcomer's lesson, not `plain`) has three ways, chosen
+  before its giver (`dare`, rules/dare.ts) and made easier anywhere. 平 is what it always was, so no story waits on a hard fight.
+- 險: the foe is brought up to the hero (`gapOf` 1.8), one thing agreed to, 2× 經驗 and 潛能, half the time one 鑌鐵. 絕: 3.2, two things (限時, 不吃藥), 4×, two 鑌鐵 the first time, a title by
+  how many errands were done so (`DARE_TITLES`), and for twelve 懸賞 a thing found nowhere else (`QuestDef.prize`, on repeatable errands only, so that those who did the stories long ago are not shut out).
+- He is never made weaker than his record. He keeps up when a better sword is drawn half-way. With several to beat, only the last one is met so. Alone: a companion or a passer-by makes it not count.
+- Lost: no 經驗, no money gone; again the next day of the game.
+- `node tools/dares.mjs [rounds] [plain|usual|good]`: usual player 險 43–62%, 絕 13–30%; a good one 81–93% and 46–63%; one who only looks on far less. The odds in the menu (`ODDS`) are the usual player's.
+- Still to come (he said ok to both steps): the same for riddles and roads.
+- Mended on the way: a creature of the night knocked down after dawn vanished before the last blow (`about`).

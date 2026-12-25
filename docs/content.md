@@ -658,4 +658,4 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - He knows the letters by the pictures in their corners because he cannot read. The sixth says so; before that one sees him hold a letter upside down. His own letters to his daughter were blank sheets, and she read
   them all. The shepherd and the monk are never named.
 - The first is tied to the wild sight 荒村, whose wall says 「往南去了，桂花別等」.
-- Keepsake 老驛卒的皮袋 (`youdai`). Six lines in 《長生錄》. A picture of their own for 北海, the desert and 桃花源 is still to be drafted.
+- Keepsake 老驛卒的皮袋 (`youdai`). Six lines in 《長生錄》..

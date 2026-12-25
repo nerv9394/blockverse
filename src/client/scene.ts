@@ -5,7 +5,7 @@ import type { NpcDef } from "../shared/npcs.js";
 
 const $ = (id: string) => document.getElementById(id)!;
 interface View { pic: Picture; turned: boolean }
-let place: View = { pic: "shan", turned: false }, him: { pic: Picture; name: string } | undefined, last = "", spot = "", shownAt = 0, waiting = 0, asked = 0;
+let place: View = { pic: "shan", turned: false }, him: { pic: Picture; name: string } | undefined, last = "", spot = "", lastAir = "", turnSky: (() => void) | undefined, shownAt = 0, waiting = 0, asked = 0;
 
 /** The place one is in now: its Chinese name, words, the town or land it belongs to, and the ground (artKind). */
 export function setScene(name: string, desc: string, town: string, kind: string): void { const at = `${town}|${name}`; if (at !== spot) { spot = at; if (!document.body.classList.contains("fighting")) him = undefined; } place = pictureOf(name, desc, town, kind); repaint(); }
@@ -49,6 +49,36 @@ async function picture(pic: Picture | `fx-${string}`, light: Light): Promise<HTM
 /** A stroke for flash.ts: black at any hour; `turned`, pale, to be seen on a blot. */
 export const ink = (n: `fx-${string}`, turned = false): Promise<HTMLCanvasElement> => picture(n, turned ? "pale" : "day");
 
+/** Sun and moon (owner 2026-12-25: 「是不是沒有了黎明、黃昏、日月出落」; they were lost when the pictures became ink). They rise on the right, where the map has the east, pass over the page and go down on the left, always
+ *  behind the hills (「太陽一定是山後」): what the picture covers is taken out of them. `minute` of the day in steps of half an hour, `day` for the phase, `veil` how clear the weather leaves the sky. */
+let hour = { minute: 720, day: 15, veil: 1 };
+const VEIL: Record<string, number> = { clear: 1, wind: 0.95, cloudy: 0.55, fog: 0.4, snow: 0.22, drizzle: 0.12, storm: 0 };
+export function setHour(minute: number, day: number, weather: string): void { hour = { minute: Math.floor(minute / 30) * 30, day, veil: VEIL[weather] ?? 1 }; repaint(); }
+/** Within doors, underground, under water, and where the picture has a sky of its own. */
+const NO_SKY = new Set<string>(["room", "tavern", "forge", "herbs", "books", "counter", "bars", "hall", "cave", "deep", "fire", "ghostgate", "abyss", "juyi", "lingtai", "wuzhang", "haoshe"]);
+const UP = 300, DOWN_AT = 1140; // the sun is seen from 5 to 19 o'clock
+function heavens(src: HTMLCanvasElement, turned: boolean, w: number, h: number, bars: number, left: number, from: number, cw: number, high: number, k: number): HTMLCanvasElement {
+  const c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k); c.style.width = `${w}px`; c.style.height = `${h}px`; c.style.left = "0"; c.style.top = "0"; c.className = "heavens";
+  const x = c.getContext("2d")!; x.scale(k, k); const m = hour.minute, sun = m >= UP && m < DOWN_AT, v = hour.veil;
+  const u = sun ? (m + 15 - UP) / (DOWN_AT - UP) : (((m - DOWN_AT + 1440) % 1440) + 15) / (1440 - DOWN_AT + UP), rise = Math.sin(Math.PI * u) ** 0.8, low = 1 - rise;
+  const line = Math.max(bars + 110, Math.min(h * 0.6, from + high * 0.46)), cx = w * (0.86 - 0.72 * u), cy = line + 6 - (line - bars - 34) * rise, R = sun ? 25 : 19;
+  const glow = (r: number, a: number, rgb: string) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(0.45, `rgba(${rgb},${a * 0.38})`); g.addColorStop(1, `rgba(${rgb},0)`); x.fillStyle = g; x.fillRect(0, 0, w, h); };
+  if (sun) {
+    const dusk = u > 0.5, warm = Math.max(0, low - 0.32) / 0.68; // the light along the hills, morning and evening
+    if (warm > 0) { const g = x.createLinearGradient(0, line - 250, 0, line + 90), a = warm * (0.25 + 0.75 * v), t = dusk ? "232,112,64" : "240,150,112"; g.addColorStop(0, `rgba(${dusk ? "150,96,140" : "236,190,186"},0)`); g.addColorStop(0.45, `rgba(${dusk ? "176,92,112" : "240,186,170"},${0.3 * a})`); g.addColorStop(0.8, `rgba(${t},${0.5 * a})`); g.addColorStop(1, `rgba(${t},0)`); x.fillStyle = g; x.fillRect(0, 0, w, h); }
+    const rgb = [216 + 20 * rise, 78 + 104 * rise, 44 + 62 * rise].map(Math.round).join(","); glow(R * (3 + 3 * low), (0.2 + 0.3 * low) * v, rgb);
+    x.globalAlpha = (0.42 + 0.5 * low) * v; x.fillStyle = `rgb(${rgb})`; x.shadowColor = `rgb(${rgb})`; x.shadowBlur = 5 * k; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.fill();
+  } else {
+    if (v > 0.5) for (let i = 0; i < 34; i++) { const a = Math.sin(i * 127.1 + 3) * 43758.5453, b = Math.sin(i * 311.7 + 9) * 43758.5453, X = (a - Math.floor(a)) * w, Y = bars + (b - Math.floor(b)) * (line - bars); x.globalAlpha = (0.25 + 0.4 * ((i * 37) % 10) / 10) * v; x.fillStyle = "#f2ecd8"; x.beginPath(); x.arc(X, Y, i % 7 ? 0.8 : 1.3, 0, 7); x.fill(); }
+    x.globalAlpha = 1; const p = ((hour.day % 30) + 30) % 30 / 30, lit = (1 - Math.cos(2 * Math.PI * p)) / 2; glow(R * 5.5, (0.1 + 0.26 * lit) * v, "214,222,236"); // new on the first of thirty days, full on the fifteenth
+    const side = p <= 0.5 ? 1 : -1, e = Math.cos(2 * Math.PI * p); x.save(); x.translate(cx, cy); x.rotate(-0.35); x.scale(side, 1); x.globalAlpha = 0.16 * v; x.fillStyle = "#dfe3ea"; x.beginPath(); x.arc(0, 0, R, 0, 7); x.fill();
+    x.globalAlpha = 0.95 * v; x.fillStyle = "#f3ecd4"; x.shadowColor = "#f3ecd4"; x.shadowBlur = 7 * k; x.beginPath(); x.arc(0, 0, R, -Math.PI / 2, Math.PI / 2); x.ellipse(0, 0, Math.abs(e) * R, R, 0, Math.PI / 2, -Math.PI / 2, e > 0); x.fill(); x.restore();
+  }
+  x.globalAlpha = 1; x.shadowBlur = 0; x.shadowColor = "transparent"; x.globalCompositeOperation = "destination-out"; if (turned) { x.translate(left * 2 + cw, 0); x.scale(-1, 1); }
+  for (let i = 0; i < 3; i++) x.drawImage(src, left, from, cw, high); // even a thin wash is a hill
+  return c;
+}
+
 /** How far down the people and the ways out reach, on the screen: what is said must begin below them. */
 export function headWords(): number {
   let y = $("sceneHead").getBoundingClientRect().bottom;
@@ -73,17 +103,22 @@ export function repaint(): void {
   const [crown, sole] = spanOf(v.pic), near = fit ? Math.round(Math.max(150, Math.min(w * 1.12, ((Math.max(96, g - 72) / (sole - crown)) * W) / H))) : 0, tall = (near * H) / W;
   const from = fit ? Math.round(g - 4 - tall * sole) : open ? Math.round(Math.max(-tallest * 0.45, Math.min(bars - 10, (clearing > 64 ? (up - top + h) / 2 : (bars + h) / 2) - tallest * focusOf(v.pic)))) : Math.round(shown || wizard ? bars * 0.42 : bars - 34), need = h - from;
   const cw = open ? wide : Math.round(fit ? near : Math.min(w * 1.32, Math.max(w * 1.06, (need * W) / H))), high = Math.round((cw * H) / W), clear = fit ? 4000 : whole ? need : g - from, start = whole ? -40 : wizard || shown ? Math.round(bars) - from : Math.round(up - top) - from;
-  const side = 0.54, key = [head.hidden ? "" : v.pic, v.turned, shown && him?.name, night, w, cw, from, clear, start].join("|");
-  box.style.setProperty("--g", `${g}px`); if (key === last) return;
+  const side = 0.54, key = [head.hidden ? "" : v.pic, v.turned, shown && him?.name, night, w, cw, from, clear, start].join("|"), air = NO_SKY.has(v.pic) || him ? "" : `${hour.minute},${hour.day},${hour.veil}`;
+  box.style.setProperty("--g", `${g}px`); if (key === last) { if (air !== lastAir) { lastAir = air; if (air) turnSky?.(); } return; } // only the hour has moved on: the sky alone changes, the picture stays
   const wait = 260 - (performance.now() - shownAt); // walking fast one passes by; the picture is of where one slows down
   if (wait > 0 && last) { clearTimeout(waiting); waiting = window.setTimeout(repaint, wait); return; }
-  last = key; shownAt = performance.now(); const turn = ++asked;
+  last = key; lastAir = air; turnSky = undefined; shownAt = performance.now(); const turn = ++asked;
   const swap = (n?: HTMLElement) => { const old = [...box.children] as HTMLElement[]; old.forEach((o) => o.classList.add("going")); if (n) { if (old.length) n.classList.add("coming"); box.append(n); } window.setTimeout(() => old.forEach((o) => o.remove()), old.length ? 480 : 0); };
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", { day: "#f4f2ec", dawn: "#f3ede4", dusk: "#3a3642", night: "#242c3a" }[sky] ?? "#f4f2ec");
   if (head.hidden || high < 50) { swap(); return; }
   picture(v.pic, night ? "night" : "day").then((src) => {
     if (turn !== asked) return; const leaf = document.createElement("div"), c = document.createElement("canvas"), k = Math.min(2, window.devicePixelRatio || 1); leaf.className = "leaf";
-    c.width = Math.round(cw * k); c.height = Math.round(high * k); c.style.width = `${cw}px`; c.style.height = `${high}px`; c.style.top = `${from}px`; c.style.left = `${Math.round(fit ? w * (upright ? 0.6 : 0.67) - cw / 2 : (w - cw) * side)}px`; c.style.setProperty("--clear", `${clear}px`); if (!fit && !whole && clear - start < 56) { c.style.setProperty("--top", "4000px"); c.style.setProperty("--over", ".18"); } else c.style.setProperty("--top", `${start}px`); /* no room for a clear part: all of it quiet */ if (fit) { const q = `linear-gradient(rgba(0,0,0,.16) ${bars - 52 - from}px, #000 ${bars - 24 - from}px, #000 ${g - from - 22}px, transparent ${g - from + 6}px)`; c.style.setProperty("-webkit-mask-image", q); c.style.setProperty("mask-image", q); if (night) c.classList.add("moonlit"); } else c.classList.add("under"); const x = c.getContext("2d")!; x.imageSmoothingQuality = "high"; if (v.turned) { x.translate(c.width, 0); x.scale(-1, 1); } x.drawImage(src, 0, 0, c.width, c.height); leaf.append(c);
+    c.width = Math.round(cw * k); c.height = Math.round(high * k); c.style.width = `${cw}px`; c.style.height = `${high}px`; c.style.top = `${from}px`; c.style.left = `${Math.round(fit ? w * (upright ? 0.6 : 0.67) - cw / 2 : (w - cw) * side)}px`; c.style.setProperty("--clear", `${clear}px`); if (!fit && !whole && clear - start < 56) { c.style.setProperty("--top", "4000px"); c.style.setProperty("--over", "var(--faint)"); } else c.style.setProperty("--top", `${start}px`); /* no room for a clear part: all of it quiet */ if (fit) { const q = `linear-gradient(rgba(0,0,0,.16) ${bars - 52 - from}px, #000 ${bars - 24 - from}px, #000 ${g - from - 22}px, transparent ${g - from + 6}px)`; c.style.setProperty("-webkit-mask-image", q); c.style.setProperty("mask-image", q); if (night) c.classList.add("moonlit"); } else c.classList.add("under"); const x = c.getContext("2d")!; x.imageSmoothingQuality = "high"; if (v.turned) { x.translate(c.width, 0); x.scale(-1, 1); } x.drawImage(src, 0, 0, c.width, c.height);
+    if (!him && !NO_SKY.has(v.pic)) {
+      const drawn = () => heavens(src, v.turned, w, h, bars, Math.round((w - cw) * side), from, cw, high, k); let old = drawn(); leaf.append(old);
+      turnSky = () => { const n = drawn(), gone = old; n.classList.add("coming"); gone.after(n); old = n; gone.classList.add("setting"); window.setTimeout(() => gone.remove(), 1600); };
+    }
+    leaf.append(c);
     if (shown && him) { const n = document.createElement("div"); n.className = "himname"; n.textContent = him.name; n.style.top = `${bars + 6}px`; n.style.maxHeight = `${Math.max(80, g - bars)}px`; if (upright) n.style.fontSize = `${Math.max(19, Math.min(32, (g - bars - 12) / (him.name.length * 1.17)))}px`; else if (him.name.length > 26) n.style.fontSize = "18px"; leaf.append(n); }
     swap(leaf);
   }, () => { if (turn === asked) { last = ""; swap(); } });

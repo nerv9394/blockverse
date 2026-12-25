@@ -1,7 +1,7 @@
 // Browser client: a MUD-style text screen. Typed or tapped commands become Actions;
 // everything shown is read from the shared game state.
 import { readyMoves, showMove } from "./flash.js";
-import { headWords, mark, repaint, setOpening, setPerson, setScene } from "./scene.js";
+import { headWords, mark, repaint, setHour, setOpening, setPerson, setScene } from "./scene.js";
 import { boxName, boxNote } from "../shared/rules/society.js";
 import { FEEDBACK_REPLIES } from "../shared/data/feedback.js";
 import { ATTRS, TRAIT_MAX, traitNames, checkDesc, checkName, describeCharacter, rollAttributes, type GenderId } from "../shared/character.js";
@@ -419,7 +419,7 @@ function updateStatus(): void {
     const sc = clockAt(game.time).shichen;
     document.body.dataset.sky = sc === 3 ? "dawn" : sc >= 4 && sc <= 8 ? "day" : sc === 9 ? "dusk" : "night";
     document.body.dataset.weather = seen?.as ?? "clear";
-    repaint();
+    const now = clockAt(game.time); setHour((now.shichen * 120 + now.ke * 15 + 1380) % 1440, now.day, seen?.as ?? "clear");
   }
   fightMode();
   $("status").hidden = !m;

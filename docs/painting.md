@@ -81,3 +81,14 @@ another. Do not blur more to get it softer: past `lost` 2 or so it looks like a 
 - Chosen by counting: the rooms most errands lead to that still shared a general picture. 蓬萊閣 `penglai` (sun half under the sea's edge), 五莊觀人參果園 `renshen` (fruit like small children, without faces),
   五丈原中軍帳 `wuzhang` (the seven lamps, one just gone out), 隆中草廬前 and 柴門 `caolu`, 崑崙登天石階 `tianjie`, 應天府貢院號舍 `haoshe`. 朝歌炮烙銅柱 is shown as a palace: the torture itself is not painted.
 - A long stair drawn as two strings and rungs is a railway: let it wind up a mountain, broken by cloud, its sides left without a line.
+
+## Sun, moon, dawn and dusk (owner 2026-12-25: 「是不是沒有了黎明、黃昏、日月出落」)
+They were lost when the pictures became ink (24 December). `heavens` in scene.ts paints them on a sheet of their own under the picture, which is cut out of it (「太陽一定是山後」): the sun rises on the right (the map's east)
+at 5, stands pale and high at noon and goes down red on the left at 19, with light along the hills; the moon has its phases (thirty days, full on the fifteenth); stars on clear nights. Weather veils them (`VEIL`);
+rooms, caves and pictures with a sky of their own have none (`NO_SKY`). It moves every half hour of the game; then only the sky changes (`turnSky`), not the picture. So **no place has a sun or moon painted in**: export.py (`unlit`) takes them out again.
+
+## 北海, 莫賀延磧, 桃花源 (2026-12-25, tools/ink/letters.py; drafts shown, 「ok」)
+`beihai` the envoy with his bare staff, facing the ice (the only blue is the thread on it); `moheyan` hoofprints that bend to a spring, the old red horse and the monk; `taoyuan` the valley seen out of the dark gap. A patchwork of fields
+with hard edges looked like a child's: long low banks one behind another instead.
+- `export.py name` touches only that picture. Until this day it wrote all of them from /tmp/ink-pictures, and an old cache brought back old people.
+- Photographs of the page in a test browser need a real second after the clock has been moved on, or the soft change is caught half way and everything looks washed out.

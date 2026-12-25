@@ -148,6 +148,6 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 
 ## Agreed or asked for on 2026-12-25
 - 難度, step two: riddles without hints and roads against time, after he has tried the fights.
-- The large and small maps in ink in place of flat squares: draft first. (The whole map and the marks of errands are done.)
 - The world itself: rivers, ranges, desert, snow and south country in place of even noise, places staying where they are; towns by rank (京城 about 31, 大城 21–25, 縣城 about 13, 村 關 寨 7–11).
-  One new generation for both. Draft first: nothing of it is agreed yet.
+  One new generation for both. A draft was shown on 2026-12-25 (黃河 長江, 西域 desert, 北地 snow,
+  江南 paddy, 東海); asked whether places should also move to where they belong (臨安 south, 幽州 north…): not answered yet.

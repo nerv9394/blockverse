@@ -271,3 +271,8 @@ While somebody's menu is open his picture stands above it (`near`, `spanOf`), an
 - Errands in hand have red flags on it, and on the large and small maps: a red frame on the square, or a tag on the edge with the way and the steps. Only what one has been told or has walked over: a 迷題 is
   never marked, a foe only on ground one knows.
 - The large map's 座標 stands in its title now (it lay over the first squares).
+
+## The squares in ink (owner 2026-12-25 chose 乙, 淡彩, of two drafts)
+- The small and large maps are one painting under the squares (client/squares.ts): water, roads, sand and rock run together; trees, houses, hills, boards and walls are drawn. Over it only what is read:
+  a sign in a frame (客 藥 鐵…, a red dot when somebody is in), a person's first character in a ring (beasts red), oneself a red mark. Squares are pressed and held as before.
+- A tile says how it is painted (`TileDef.paint`); a new one without a sign needs it (tested). Colours: `--map-…` in theme.css, one set for day and one for night.

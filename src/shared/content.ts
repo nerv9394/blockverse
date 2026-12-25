@@ -45,6 +45,8 @@ import { SKILLS } from "./data/skills.js";
 import { COMMON_TOPICS, NPCS, NPCS_MORE } from "./data/npcs.js";
 import { FIRST_SIGHT } from "./data/firstsight.js";
 
+/** How the map paints a square (client/squares.ts); one with a sign of its own (客 藥 鐵…) needs none. */
+export type TilePaint = "none" | "grass" | "sand" | "dirt" | "road" | "water" | "tree" | "rock" | "ore" | "wood" | "wall" | "house" | "fence" | "glass" | "trap" | "ring";
 export interface TileDef {
   id: string;
   name: string;        // shown to players
@@ -64,6 +66,7 @@ export interface TileDef {
   hardness: number;
   /** A natural tile that grows back this many ticks after it was dug out (trees, ore veins). */
   regrow?: number;
+  paint?: TilePaint;
   /** A trap (捕獸夾): an NPC that walks onto it is held this many ticks, and the trap is spent (unless `keep`: a 陣).
    *  $N is the NPC. */
   trap?: { stun: number; text: string; keep?: boolean };

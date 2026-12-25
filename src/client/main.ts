@@ -31,6 +31,7 @@ import { rumours } from "../shared/rules/rumour.js";
 import { threadNext } from "../shared/rules/longlife.js";
 import { nextRoads, roadsOf } from "../shared/rules/roads.js";
 import { atlasOf, goalsOf, type Goal, type Mark } from "../shared/rules/atlas.js";
+import { paintSquares } from "./squares.js";
 import { drawAtlas, type View as Sight } from "./atlas.js";
 import { taleChoices, untilNight } from "../shared/rules/tale.js";
 import { estimate, gapOf } from "../shared/rules/party.js";
@@ -3448,7 +3449,7 @@ function mapSig(): string {
   const near = (x: number, y: number) => Math.abs(x - p.x) <= BIG_X && Math.abs(y - p.y) <= BIG_Y;
   const npcs = [...game.npcs.entries()].filter(([, n]) => near(n.x, n.y) && game.npcsAt(n.x, n.y).some((v) => v.s === n)).map(([id, n]) => `${id}@${n.x},${n.y}`);
   const players = [...game.players.values()].filter((o) => near(o.x, o.y)).map((o) => `${o.id}@${o.x},${o.y}${o.away ? "z" : ""}${o.gone ? "g" : ""}`);
-  return `${p.x},${p.y}|${npcs.join(";")}|${players.join(";")}|${game.world.edits.size}`;
+  return `${document.body.dataset.sky}|${p.x},${p.y}|${npcs.join(";")}|${players.join(";")}|${game.world.edits.size}`;
 }
 /** How far the maps reach from where one stands. */
 const BIG_X = 6, BIG_Y = 4;
@@ -3472,16 +3473,16 @@ function fillMap(mapEl: HTMLElement, rx: number, ry: number): void {
       const x = p.x + dx, y = p.y + dy;
       const t = C.tiles.get(game.world.get(x, y)) ?? C.tiles.get("grass")!;
       const s = document.createElement("span");
-      s.style.background = t.bg;
-      s.style.color = t.color;
-      s.textContent = t.glyph;
-      if (game.scenes.has(key(x, y))) s.textContent = "⌂";
+      // the ground is painted under it (client/squares.ts); only a sign is written
+      const sign = /[\u3400-\u9fff]/.test(t.glyph) && !t.trap;
+      if (sign) { s.textContent = t.glyph; s.className = "sign"; }
+      if (game.scenes.has(key(x, y))) { s.textContent = "⌂"; s.className = "sign"; }
       s.dataset.dx = String(dx);
       s.dataset.dy = String(dy);
-      if (walkGoal && walkGoal.x === x && walkGoal.y === y) s.className = "goal";
+      if (walkGoal && walkGoal.x === x && walkGoal.y === y) s.classList.add("goal");
       const others = [...game.players.values()].filter((o) => o.id !== ME && o.character && !o.gone && o.x === x && o.y === y);
       const npcs = game.npcsAt(x, y);
-      if (dx === 0 && dy === 0) { s.className = "me"; s.textContent = "@"; }
+      if (dx === 0 && dy === 0) { s.className = "me"; s.textContent = ""; }
       else if (others.length) {
         // other players: the first character of their name on their own colour, so each can be told apart
         s.className = others.every((o) => o.away) ? "other away" : "other";
@@ -3494,7 +3495,7 @@ function fillMap(mapEl: HTMLElement, rx: number, ry: number): void {
       } else if (npcs.length) {
         s.title = npcs.map((n) => n.def.name).join("、");
         // a shop or hall keeps its sign (客 鐵 藥…); people in it show as a small dot
-        if (/[\u3400-\u9fff]/.test(t.glyph)) s.className = npcs.some((n) => n.def.beast) ? "hasnpc beast" : "hasnpc";
+        if (sign) s.classList.add("hasnpc", ...(npcs.some((n) => n.def.beast) ? ["beast"] : []));
         else {
           s.className = npcs[0].def.beast ? "npc beast" : "npc";
           s.textContent = [...npcs[0].def.name][0] ?? "?";
@@ -3529,8 +3530,18 @@ function fillMap(mapEl: HTMLElement, rx: number, ry: number): void {
     cells.push(flag as unknown as HTMLSpanElement);
   }
   if (mapEl === bigEl) $("headTitle").textContent = tr("地圖　{0}", coordText(p.x, p.y));
-  mapEl.replaceChildren(...cells);
+  const ground = mapEl.querySelector<HTMLCanvasElement>(":scope > canvas") ?? document.createElement("canvas");
+  mapEl.replaceChildren(ground as unknown as HTMLSpanElement, ...cells);
+  paintGroundOf(mapEl);
 }
+
+/** The painted ground under a map's squares; again whenever the map changes its size (a menu that has just opened has none yet). */
+function paintGroundOf(el: HTMLElement): void {
+  const c = el.querySelector<HTMLCanvasElement>(":scope > canvas");
+  if (c && game && me()) paintSquares(c, game.world, me().x, me().y, el === bigEl ? BIG_X : 3, el === bigEl ? BIG_Y : 2);
+}
+new ResizeObserver((all) => { for (const e of all) paintGroundOf(e.target as HTMLElement); }).observe(mapEl);
+new ResizeObserver(() => paintGroundOf(bigEl)).observe(bigEl);
 
 /** A steady colour for each player, so the same friend always looks the same on the map. */
 const PLAYER_COLORS = ["#7fd6b2", "#8fb8ff", "#f2a5c9", "#f5c96b", "#b9a2f5", "#ff9e7a", "#9be07f", "#7fd3e8"];

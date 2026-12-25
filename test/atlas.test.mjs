@@ -33,3 +33,6 @@ test("描一張圖 gives the map, once and for all", () => {
   const { g, p, m } = world(); m.exp = 1500; m.quests.list = [{ id: "dt-0", progress: 1, ending: "bu" }]; const s = g.npcs.get("huitu"); p.x = s.x; p.y = s.y;
   const r = g.apply({ type: "report", player: "p" }, 0); assert.ok(r.ok, r.message); assert.equal(m.atlas, true);
 });
+test("every square is painted or has a sign of its own", () => {
+  for (const t of C.tiles.list()) assert.ok(t.paint || /[\u3400-\u9fff]/.test(t.glyph), t.id);
+});

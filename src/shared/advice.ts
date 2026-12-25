@@ -211,18 +211,21 @@ function aboutMasters(g: Game, p: Player, text: string, ctx: AdviceCtx): Advice 
   return { text: (near.length ? tr("以你現在的樣子，這幾位也許肯收你：") + near.map((w) => "\n・" + w!.text).join("") + "\n\n" : "") + text, acts: near.flatMap((w) => walk(w!.go)) };
 }
 /** People near by with a plain errand for one of this strength (no word to find, not for the taking again and again). */
-export function nearWork(g: Game, p: Player, count = 2): { n: NpcDef; x: number; y: number }[] {
-  const m = p.martial!, held = new Set(actives(m.quests).map((x) => x.id)), out = new Map<string, { n: NpcDef; x: number; y: number; d: number }>();
+export function nearWork(g: Game, p: Player, count = 2): { n: NpcDef; x: number; y: number; quest: string }[] {
+  const m = p.martial!, held = new Set(actives(m.quests).map((x) => x.id)), out = new Map<string, { n: NpcDef; x: number; y: number; d: number; quest: string }>();
   for (const q of C.quests.list()) {
     if (q.askTopic || q.repeat || q.guide !== undefined || held.has(q.id) || m.exp < (q.minExp ?? 0) || out.has(q.giver) || !g.questOpen(p, q)) continue;
     const s = [...g.npcs.values()].find((x) => x.id === q.giver && !x.dead), n = C.npcs.get(q.giver);
-    if (s && n) out.set(q.giver, { n, x: s.x, y: s.y, d: far(p, g, s.x, s.y) });
+    if (s && n) out.set(q.giver, { n, x: s.x, y: s.y, d: far(p, g, s.x, s.y), quest: q.id });
   }
   return [...out.values()].filter((x) => x.d <= 60).sort((a, b) => a.d - b.d).slice(0, count);
 }
 function newWork(g: Game, p: Player, ctx: AdviceCtx): Tip | undefined {
   const first = firstSteps(g, p, ctx);
   if (first) return first;
+  // for a beginner the plain errands of the neighbours, before the troubles of people a hundred steps away
+  const near = p.martial!.exp < 3000 ? nearWork(g, p, 3).map((x) => whereIs(g, p, x.n, ctx)).filter((w) => !!w) : [];
+  if (near.length) return { text: tr("附近這幾位有事找人幫忙：") + near.map((w) => "\n・" + w!.text).join(""), acts: near.flatMap((w) => walk(w!.go)) };
   const list = rumours(g, p);
   if (!list.length) return undefined;
   return { text: tr("聽說這幾個人近來有心事：") + list.map((r) => "\n・" + (whereIs(g, p, C.npcs.get(r.npc)!, ctx)?.text ?? "") + (r.topic ? tr("跟他提一提「{0}」。", r.topic) : r.quest.askTopic ? tr("去跟他聊聊。") : tr("問問他「任務」。"))).join(""), acts: [] };

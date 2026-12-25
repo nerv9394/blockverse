@@ -39,7 +39,7 @@ This file holds the rules. The details are in docs/; read the one you need befor
   A new number or word field of an action must be added to NUMBERS / WORDS of `soundAction` (game.ts).
 - All content is records in registries (`C`, filled from `src/shared/data/*.ts`). Rules read fields and never name a record id.
   `checkContent()` must return `[]`.
-- Same seed, same world: changing `generateTile`, `noise.ts` or a place record means a new world generation (`CURRENT_GEN`, 54 now; a new place needs its spot in data/sites.ts, a town its grid in data/towns.ts).
+- Same seed, same world: changing `generateTile`, `noise.ts` or a place record means a new world generation (`CURRENT_GEN`, 55 now; a new place needs its spot in data/sites.ts, a town its grid in data/towns.ts).
   Replace a place in its old position in the list. Room keys are unique; NPC homes and secret rooms must be walkable.
 - Old saves must keep loading, and unknown ids must not crash them.
 - Text: 台灣書面語 in narration, menus and help; an NPC's quoted words may be in dialect. Lines shown go through `tr("…{0}", x)`, never

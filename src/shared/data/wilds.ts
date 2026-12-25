@@ -39,3 +39,7 @@ export const WILDS: WildSight[] = [
   { id: "daocao", in: ["zhongyuan", "hebei", "qilu", "jiangnan"], rows: ["fff", "fmf", "fff"], legend: { f: { tile: "field", room: "f" }, m: { tile: "field", room: "m" } },
     rooms: { f: { name: "麥地", desc: "麥子齊腰高，風一過，整塊地都翻了個身。" }, m: { name: "稻草人", desc: "稻草人戴著一頂不錯的帽子。麻雀停在它肩上，像在跟它說別的麻雀的壞話。" } } },
 ];
+
+/** The seam near the first town (generation 55): the smith's first errand asks for iron, and in some worlds the nearest lay ninety steps off (newcomer's walk 2026-12-25). One in every world. */
+export const LODE: WildSight = { id: "lode", in: [], rows: ["soos", "o..o"], legend: { s: S, o: { tile: "ore", room: "o" }, ".": { tile: "dirt", room: "g" } },
+  rooms: { s: { name: "山壁", desc: "山壁。" }, o: { name: "鐵礦脈", desc: "石頭裡透著暗紅色。" }, g: { name: "舊礦坑口", desc: "地上散著敲碎的石頭，紅得像生了鏽。坑口插著一把斷了柄的鎬子，上面刻著「張」字。" } } };

@@ -272,3 +272,6 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
 - No bundler: imports use `.js` extensions so tsc output runs directly in the browser.
 - Pull requests run tests in GitHub Actions; pushes to `main` deploy `dist/` to GitHub Pages
   (https://nerv9394.github.io/blockverse/, for testing; the public link is https://blockverse.fangcunjianghu.workers.dev, owner 2026-12-17: no user name in it).
+
+## World generation 55 (2026-12-25)
+- One seam of iron (`LODE` in data/wilds.ts, placed by `World.lode`) 14 to 30 steps from the first town in every world, on ground one can walk to: in the usual world the nearest was 92 steps off. Tested on 40 seeds.

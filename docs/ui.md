@@ -279,3 +279,13 @@ While somebody's menu is open his picture stands above it (`near`, `spanOf`), an
 - New grounds (generation 54): snow with drifts, desert, paddy, wheat, bamboo, reeds (`--map-snow` and so on). A tree, bamboo or fence takes the ground of the squares beside it (`ROOTED` in squares.ts), so a tree
   in the snow stands on snow.
 - After new place names run `python3 tools/font/make.py` (needs the two brush fonts): 秧 was missing from the brush face.
+- **People stand out** (owner 2026-12-25: 「人物太不明顯」): on the map a person is a full disc in `--map-folk`, a beast in `--map-beast`, colours nothing else on it has, and a sign with people in it has a larger dot; in
+  the room each has a ground of his own with a jade edge, a darker figure and a larger name, clear of the small map.
+
+## From the newcomer's steps to 1,000 經驗 (walked 2026-12-25 on generation 54, pressing only what is red)
+- Found: at 467 the storyteller's first errand (84 steps off) was all that was offered, with 638 潛能 unspent and work a few steps away; 指引 showed two lines, the 座標 not among them; 帶路 weighed its goal anew on
+  the tap and went nowhere for minutes; the herb hunt led into 狸力; iron was 92 steps off.
+- Now, up to `HOME_EXP` 1,000 and within `HOME_SPAN` 25 steps of the first town, red goes on (`guideTarget`): what is done or can be done near by, gear in the bag, a lesson while there is 精, a master, then the neighbours'
+  errands one after another. It leads to no fight past `gapOf` 1.5 or with 氣 under 7 in 10, and to no ground beside a beast that attacks. In a losing fight 逃走 is red (under a quarter of 氣, beginners only).
+  Farther errands still give the 座標 only. With nothing else red, 指引 is.
+- 指引 is a menu (`guideCard`): a few words, then a button each for lessons, masters, errands and books near by, with the steps to them.

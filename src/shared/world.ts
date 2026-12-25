@@ -1,4 +1,5 @@
-import { WILDS } from "./data/wilds.js";
+import { TILES } from "./data/tiles.js";
+import { LODE, WILDS } from "./data/wilds.js";
 import { landTile, regionOf } from "./land.js";
 import { hash2, seedFromText } from "./noise.js";
 import { t as tr } from "./i18n.js";
@@ -49,8 +50,9 @@ import { ROAD_STYLE } from "./data/places.js";
  * 44: 皇城 (the throne).
  * 45: 東京 (one great city for 東京校場, 開封府 and 皇城), and rooms nobody could step into mended.
  * 46: 圖中圖: 大內 and 開封府衙 as interiors behind their doors in 東京.
- * 54: one country (land.ts): rivers, ranges, desert, snow, the south, the sea; every place where it belongs (data/sites.ts); towns by rank (data/towns.ts); roads joined. */
-export const CURRENT_GEN = 54;
+ * 54: one country (land.ts): rivers, ranges, desert, snow, the south, the sea; every place where it belongs (data/sites.ts); towns by rank (data/towns.ts); roads joined.
+ * 55: a seam of iron within a short walk of the first town (LODE). */
+export const CURRENT_GEN = 55;
 
 /** Terrain from the seed alone (land.ts). Same seed + same (x, y) => same tile, everywhere. */
 export const generateTile = (seed: number, x: number, y: number): string => landTile(seed, x, y);
@@ -63,6 +65,8 @@ export interface WildSight { id: string; in: string[]; rows: string[]; legend: R
 export const WILD_BLOCK = 26;
 const WILD_SHARE = 0.5;
 const OPEN_GROUND = new Set(["grass", "field", "paddy", "desert", "snow", "sand", "reed", "tree", "bamboo"]);
+
+const WALKABLE = new Set(TILES.filter((t) => t.walkable).map((t) => t.id));
 
 /** A world = seed + the tiles players have changed. Only changes are ever saved. */
 export class World {
@@ -86,10 +90,35 @@ export class World {
     return this.gen >= 2 ? this.places.at(x, y) : null;
   }
 
+  private seam: { x: number; y: number } | null | undefined;
+  /** Where LODE lies: on open ground 14 to 30 steps from the first town's square, that one can walk to. */
+  private lode(): { x: number; y: number } | null {
+    if (this.seam !== undefined) return this.seam;
+    this.seam = null;
+    const from = this.places.spawnSpot();
+    if (!from || this.gen < 55) return null;
+    const tile = (x: number, y: number) => this.places.at(x, y)?.tile ?? generateTile(this.seed, x, y), id = (x: number, y: number) => (x + 5000) * 10_000 + y + 5000;
+    const steps = new Map([[id(from.x, from.y), 0]]), todo = [from], w = LODE.rows[0].length, t = LODE.rows.length, spots: { x: number; y: number }[] = [];
+    for (let i = 0; i < todo.length; i++) {
+      const { x, y } = todo[i], d = steps.get(id(x, y))!;
+      if (d >= 14 && !this.places.at(x, y)) spots.push({ x, y });
+      if (d < 30) for (const [dx, dy] of [[0, -1], [0, 1], [1, 0], [-1, 0]]) if (!steps.has(id(x + dx, y + dy)) && WALKABLE.has(tile(x + dx, y + dy))) { steps.set(id(x + dx, y + dy), d + 1); todo.push({ x: x + dx, y: y + dy }); }
+    }
+    // (x, y) is the cell before the seam's mouth
+    const fits = spots.filter(({ x, y }) => { for (let j = -t; j <= 0; j++) for (let i = -2; i <= w - 1; i++) if (this.places.at(x + i, y + j) || !OPEN_GROUND.has(generateTile(this.seed, x + i, y + j)) || this.sightAt(x + i, y + j)) return false; return true; });
+    const at = fits[Math.floor(hash2(this.seed, 55, 55, 550) * fits.length)];
+    return (this.seam = at ? { x: at.x - 1, y: at.y - t } : null);
+  }
+
   private sights = new Map<number, { x: number; y: number; def: WildSight } | null>();
   /** The small sight of the open country on this cell, if any: like a place's cell, but nobody's and not protected. */
   wildAt(x: number, y: number): PlaceCell | null {
     if (this.gen < 54 || inPocket(y)) return null;
+    const l = this.gen >= 55 && Math.abs(x) < 60 && Math.abs(y) < 60 ? this.lode() : null, c = l && LODE.legend[LODE.rows[y - l.y]?.[x - l.x] ?? " "];
+    if (c) { const text = LODE.rooms[c.room]; return { tile: c.tile, room: `wild-lode-${c.room}`, text: { name: tr(text.name), desc: tr(text.desc) } }; }
+    return this.sightAt(x, y);
+  }
+  private sightAt(x: number, y: number): PlaceCell | null {
     const bx = Math.floor(x / WILD_BLOCK), by = Math.floor(y / WILD_BLOCK), k = bx * 100_003 + by, h = (n: number) => hash2(this.seed, bx, by, 540 + n);
     let s = this.sights.get(k);
     if (s === undefined) {

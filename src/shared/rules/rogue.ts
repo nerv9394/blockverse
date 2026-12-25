@@ -52,7 +52,7 @@ export function rogueRules(g: Game, p: Player, a: Action): Result | undefined {
         g.fightText(me, foe, blow.text);
         if (blow.hit) foe.m.stun = Math.max(foe.m.stun ?? 0, stunFor(foe.m, 2));
         useArt(m, "stealth", 2, p.character);
-      } else g.fightText(me, foe, tr("$N想偷襲$n，點知$n一早察覺，轉身就擋！"));
+      } else g.fightText(me, foe, tr("$N想偷襲$n，不料$n早已察覺，轉身就擋！"));
       return { ok: true };
     }
     case "berserk": {

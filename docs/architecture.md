@@ -276,6 +276,10 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
 ## World generation 55 (2026-12-25)
 - One seam of iron (`LODE` in data/wilds.ts, placed by `World.lode`) 14 to 30 steps from the first town in every world, on ground one can walk to: in the usual world the nearest was 92 steps off. Tested on 40 seeds.
 
+## World generation 58 (2026-12-25)
+- The 47 places of the later episodes (data/episodes.ts), nine by seven cells each, in three shapes. A chapter written later carries `since`; on moving a save up, `movedOn` (rules/saga.ts) keeps every
+  reader at the chapter he had reached. Whoever had finished a book has finished it still, and can open the new chapters in the list.
+
 ## World generation 57 (2026-12-25)
 - 柳堤村 by the lake south-west of 青石鎮 (data/flood.ts). It is for people of 1,000 經驗, so its spot was chosen in twelve worlds for having no aggressive creature's home within nine steps (tested in tale.test.mjs):
   west of the gate, where it stood at first, 窮奇 (60,000) lived three steps from the ruins.

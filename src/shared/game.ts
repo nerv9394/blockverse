@@ -39,7 +39,7 @@ import { allyRules, allyTick, part } from "./rules/ally.js";
 import { loseThrone, takeThrone, throneDay, throneRules } from "./rules/throne.js";
 import { newRoad } from "./rules/roads.js";
 import { tread } from "./rules/atlas.js";
-import { sagaAct, sagaGuest, sagaRules, sagaStep } from "./rules/saga.js";
+import { sagaAct, sagaGuest, sagaRules, sagaStep, movedOn } from "./rules/saga.js";
 import { recallRules } from "./rules/recall.js";
 import { DARE_PAY, barred, dareClock, dareRules, dareStart, dareTick, dareWon, dareable, darePrize } from "./rules/dare.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, gapOf, guardOf, partyRules } from "./rules/party.js";
@@ -2295,6 +2295,7 @@ export class Game {
     for (const k of [...g.locks]) if (covered(k)) g.locks.delete(k);
     for (const p of g.players.values()) {
       const m = p.martial;
+      if (m?.sagas) for (const [id, n] of Object.entries(m.sagas)) { const s = C.sagas.get(id); if (s) m.sagas[id] = movedOn(s, n, data.gen ?? 1); }
       if (m) { delete m.ally; delete m.fight; if (moved) { delete m.trod; delete m.journey; } }
       // whoever was on the road or in a place that has moved wakes in the first town; those in it, or inside a house, stay
       if (moved && home && !inPocket(p.y) && Math.max(Math.abs(p.x - home.x), Math.abs(p.y - home.y)) > 7) { p.x = home.x; p.y = home.y; }

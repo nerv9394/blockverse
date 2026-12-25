@@ -13,6 +13,14 @@ export function nextChapter(g: Game, s: SagaDef, i: number): number {
   return i;
 }
 
+/** `read` chapters of a book as it was in generation `gen`: how many that is now, with the ones written since put in between. One who had
+ *  read it all has read it all, but for what was added after its end. */
+export function movedOn(s: SagaDef, read: number, gen: number): number {
+  let left = read, i = 0;
+  while (i < s.chapters.length && left > 0) if ((s.chapters[i++].since ?? 0) <= gen) left--;
+  return i;
+}
+
 /** A storyteller in the player's room, if any. */
 function tellerHere(g: Game, p: Player): boolean {
   const room = g.world.placeAt(p.x, p.y)?.room;

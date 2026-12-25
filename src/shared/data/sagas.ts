@@ -4,11 +4,15 @@
  * the room each happened in. Begun at the storyteller (`NpcDef.sagas`), told in our own words after the original texts;
  * nothing here touches quests, rewards or riddles. A chapter whose room a world lacks is passed over there.
  */
+import { EPISODES } from "./episodes.js";
+
 export interface SagaChapter {
   /** The room key it happened in (a place's `rooms` key). */
   room: string;
   title: string;
   text: string;
+  /** The world generation it came in with: whoever was in the middle of the book before that keeps his place (`movedOn`, rules/saga.ts). */
+  since?: number;
   /** How to get there when walking will not do (an island), shown with the way to it. */
   way?: string;
   /** Optional ways into the episode itself (owner 2026-12-21: 「可以接到任務，亦應該可以互動，不過不是強制參加」): its quests (the
@@ -861,3 +865,10 @@ export const SAGAS: SagaDef[] = [
     ],
   },
 ];
+
+// the episodes written later, each after the chapter it follows (one may follow another of them)
+for (const [book, after, c] of EPISODES) {
+  const l = SAGAS.find((s) => s.id === book)!.chapters, i = l.findIndex((x) => x.title === after);
+  if (i < 0) throw new Error(`episode ${c.title}: no chapter ${after}`);
+  l.splice(i + 1, 0, c);
+}

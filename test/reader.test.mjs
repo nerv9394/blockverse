@@ -66,3 +66,13 @@ test("guards leave a reader be at the story's own place, and nobody else", () =>
   p.martial.qi.cur = p.martial.qi.max; delete p.martial.faint;
   assert.equal(stand(undefined), true, "no reader");
 });
+
+test("episodes written later: a reader in the middle of a book keeps his place", async () => {
+  const { movedOn } = await import("../dist/shared/rules/saga.js");
+  for (const s of C.sagas.list()) {
+    const old = s.chapters.filter((c) => !c.since), titles = new Set(s.chapters.map((c) => c.title));
+    assert.equal(titles.size, s.chapters.length, `${s.name}: a title twice`);
+    assert.equal(movedOn(s, 0, 57), 0);
+    for (const n of [1, 10, old.length]) assert.equal(s.chapters[movedOn(s, n, 57) - 1], old[n - 1], `${s.name} ${n}`);
+  }
+});

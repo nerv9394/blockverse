@@ -651,6 +651,12 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - A lesson took 8 to 27 精 whatever one's rank, so at 1,049 經驗 1,084 潛能 lay unspent. `lessonCost(attrs, exp)`: three tenths up to 1,000 經驗, the whole from 8,000, a straight line between; books too.
 - The red button says 專心學… and goes on until the 精 is gone (about 24 lessons), up to 3,000 經驗, then offers sleep at one's master's. It stops where one's arts are three quarters of what one's 經驗 allows.
 
+## The episodes the five books lacked (2026-12-25; owner: 「please keep continuing add story until 所有書的劇情都寫入」)
+- 110 chapters more, 377 in all: 水滸傳 74, 三國演義 100, 西遊記 80, 封神演義 62, 三俠五義 61. All in data/episodes.ts as `[book, the chapter it follows, the chapter]`; sagas.ts puts them in.
+- Each has its room, a small thing to do (`act`), and in the 47 new places somebody who was there: not the hero as a rule, but the barber, the cook, the stationmaster, who saw it and has an opinion.
+- With these every well-known episode of the five is told. Left out on purpose: 田虎 and 王慶 (only in the 120-chapter 水滸, by a later hand).
+- Told in our own words. The act never repeats the chapter: it is what is left of it for one who comes by now.
+
 ## 《大水那年》 (2026-12-25; owner: 「先發展故事」, 「繼續」): six tales round the first town, all in data/flood.ts
 - For 1,000 to 3,000 經驗, where hardly anything was to be done near 青石鎮: `ld-1..6` at 1,100 / 1,400 / 1,800 / 2,200 / 2,600 / 2,900. Giver 柳堤村的里正 at the west gate, who carries the register of 41 households.
 - Everyone thinks the flood was his own fault: 阿土 cut the boat loose with six seats empty; 何嬸 went back for the children's shoes; 鐵柱, nine years old, saw men dig and ran; the 老河工 dug, by order, to save the county

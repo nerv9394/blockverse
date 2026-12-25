@@ -14,7 +14,8 @@ export type Who = (typeof PEOPLE)[number];
 
 /** Places with a picture of their own (owner 2026-12-24: 「之後不同的特別場地會有特有的畫」): the Chinese name of the room, or 「地方|房間」, and the picture. */
 const OWN: Record<string, (typeof PLACES)[number]> = { 聚義廳: "juyi", "赤壁|長江": "chibi", "赤壁|曹營水寨": "chibi", "赤壁|江心": "chibi", "赤壁|南岸": "chibi", "赤壁|江邊碼頭": "chibi",
-  斜月三星洞: "lingtai", "靈臺方寸山|洞府外": "lingtai", "靈臺方寸山|山崖": "lingtai" };
+  斜月三星洞: "lingtai", "靈臺方寸山|洞府外": "lingtai", "靈臺方寸山|山崖": "lingtai",
+  "東海之濱|蓬萊閣": "penglai", "五莊觀|人參果園": "renshen", "五丈原|中軍帳": "wuzhang", "隆中|草廬前": "caolu", "隆中|柴門": "caolu", "崑崙山|登天石階": "tianjie", "應天府|號舍": "haoshe", "朝歌|炮烙銅柱": "palace" };
 
 const PLAIN: Record<Subject, (typeof PLACES)[number][]> = {
   peak: ["shan"], hills: ["hills"], sea: ["sea"], river: ["jiang"], lake: ["lake"], gate: ["gate"], street: ["street"], square: ["square"], hall: ["hall"], palace: ["palace"], temple: ["temple"],

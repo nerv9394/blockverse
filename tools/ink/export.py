@@ -3,11 +3,11 @@ INK_FROM=/dir takes RGBA pictures painted earlier instead of painting again."""
 import sys,os,hashlib,glob,math,importlib
 from ink import *
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.join(HERE,'../..');OUT=os.path.join(ROOT,'public/ink');os.makedirs(OUT,exist_ok=True);CACHE=os.environ.get('INK_FROM','/tmp/ink-pictures');os.makedirs(CACHE,exist_ok=True)
-import places,folk,moves
-SET=[(n,places,n) for n in places.ALL]+[(n,folk,'p-'+n) for n in folk.WHO]+[(n,moves,n.replace('_','-')) for n in moves.ALL];only=set(sys.argv[1:])
+import places,story,folk,moves
+SET=[(n,places,n) for n in places.ALL]+[(n,story,n) for n in story.ALL]+[(n,folk,'p-'+n) for n in folk.WHO]+[(n,moves,n.replace('_','-')) for n in moves.ALL];only=set(sys.argv[1:])
 small=[]
 # In the game a place is only the ground under the words: its cinnabar is turned down (owner 2026-12-24: 「其實一般景用紅色好似太搶，可以平淡d」), less where the red is what the place is
-HUSH={'fire':.25,'tao':.4,'feng':.5,'mei':.4}
+HUSH={'fire':.25,'tao':.4,'feng':.5,'mei':.4,'wuzhang':.2}
 def quiet(o,k):
     v=o.astype(F);b,g,r=v[...,0],v[...,1],v[...,2];q=(np.clip((r-np.maximum(g,b*1.0))/95,0,1)*np.clip((g+18-np.abs(g-b)*0-60)*-1/60+1.2,0,1)*k)[...,None];v[...,:3]=v[...,:3]*(1-q*.82)+np.array((104,112,150),F)*q*.82;v[...,3:]*=1-q*.34;return np.clip(v,0,255).astype(np.uint8)
 def mark(o,x,y,z):
@@ -15,9 +15,9 @@ def mark(o,x,y,z):
     return np.clip(np.dstack([p[...,:3]/np.maximum(a,1e-3),255*a[...,0]**.8]),0,255).astype(np.uint8)
 for fn,mod,name in SET:
     f=f'{CACHE}/{name}.png'
-    if fn in only or name in only or not os.path.exists(f): sheet=getattr(mod,fn)();mod is places and soften(sheet);alpha(sheet,f,edge=mod is not moves);print('painted',name,flush=True)
+    if fn in only or name in only or not os.path.exists(f): sheet=getattr(mod,fn)();mod in (places,story) and soften(sheet);alpha(sheet,f,edge=mod is not moves);print('painted',name,flush=True)
     o=cv2.imread(f,cv2.IMREAD_UNCHANGED)
-    if mod is places: o=quiet(o,HUSH.get(name,1.))
+    if mod in (places,story): o=quiet(o,HUSH.get(name,1.))
     v=o.astype(F);v[...,:3]*=v[...,3:]/255;v=cv2.resize(v,(780,836),interpolation=cv2.INTER_AREA);A=v[...,3:]/255
     if mod is folk: small.append((fn,mark(o,*folk.BOX[fn])))
     # colour on the left, cover on the right: a WebP's own transparency is stored without loss and trebled the size

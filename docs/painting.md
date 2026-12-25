@@ -76,3 +76,8 @@ another. Do not blur more to get it softer: past `lost` 2 or so it looks like a 
 - `hl1`–`hl7`: the one man of 《後來的人》, seventeen to past eighty. What ties them is the blue bundle (`bundle(s,x,y,z,n)`, n patches, one more each chapter; in the last it is
   the blanket on his knees, and far off a young man stands as he once stood).
 - The sheet of small pictures grows by rows; its size on the page comes from `ACROSS`/`DOWN` (`--sheet`), never a number in the CSS. Names → pictures: `WHO` in sights.ts.
+
+## Six more places of their own (2026-12-25, tools/ink/story.py)
+- Chosen by counting: the rooms most errands lead to that still shared a general picture. 蓬萊閣 `penglai` (sun half under the sea's edge), 五莊觀人參果園 `renshen` (fruit like small children, without faces),
+  五丈原中軍帳 `wuzhang` (the seven lamps, one just gone out), 隆中草廬前 and 柴門 `caolu`, 崑崙登天石階 `tianjie`, 應天府貢院號舍 `haoshe`. 朝歌炮烙銅柱 is shown as a palace: the torture itself is not painted.
+- A long stair drawn as two strings and rungs is a railway: let it wind up a mountain, broken by cloud, its sides left without a line.

@@ -50,6 +50,10 @@ export interface PlaceDef extends Rec {
   /** An interior (圖中圖, owner 2026-12-16): not on the world map but in a pocket of its own far away, reached only
    *  through cells whose legend has `to`. Its edges must be walls or doors. */
   inside?: boolean;
+  /** Lies in cloud on every map (rules/atlas.ts). */
+  misty?: boolean;
+  /** Not on the old map-maker's map before this errand is done; `hidden`: and nothing says that it is missing. */
+  blank?: { quest: string; hidden?: boolean };
   /** Exits to the wild, relative to origin; NPCs may live a distance beyond them. */
   gates?: Partial<Record<Side, { x: number; y: number }>>;
 }

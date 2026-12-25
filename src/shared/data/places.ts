@@ -294,7 +294,7 @@ PLACES.push({
 
 // ---------- world generation 9: 洞庭湖畔 (李朝威《柳毅傳》: the 社橘 on the lake shore, the dragon's daughter herding 雨工) ----------
 PLACES.push({
-  id: "dongting", name: "洞庭湖畔", kind: "scene", since: 9,
+  id: "dongting", blank: { quest: "dt-6", hidden: true }, name: "洞庭湖畔", kind: "scene", since: 9,
   origin: { x: 30, y: -40 }, spawn: { x: 0, y: 2 },
   scatter: { minDist: 30, maxDist: 56 }, entrance: { x: 0, y: 3, facing: "s" },
   rows: [
@@ -353,7 +353,7 @@ PLACES.push({
 
 // ---------- world generation 10: 靈臺方寸山 斜月三星洞 (《西遊記》 第一、二回: 美猴王求道) ----------
 PLACES.push({
-  id: "fangcunshan", name: "靈臺方寸山", kind: "scene", since: 10,
+  id: "fangcunshan", misty: true, name: "靈臺方寸山", kind: "scene", since: 10,
   origin: { x: 50, y: -50 }, spawn: { x: 0, y: 3 },
   scatter: { minDist: 40, maxDist: 70 }, entrance: { x: 0, y: 4, facing: "s" },
   rows: [
@@ -432,7 +432,7 @@ PLACES.push({
 
 // ---------- world generation 12: 二仙山 紫虛觀 (《水滸傳》 第五十三回: 羅真人) ----------
 PLACES.push({
-  id: "erxianshan", name: "二仙山", kind: "scene", since: 12,
+  id: "erxianshan", misty: true, name: "二仙山", kind: "scene", since: 12,
   origin: { x: 60, y: 30 }, spawn: { x: 0, y: 2 },
   scatter: { minDist: 36, maxDist: 64 }, entrance: { x: 0, y: 3, facing: "s" },
   rows: [
@@ -556,7 +556,7 @@ PLACES.push({
 
 // ---------- world generation 14: 崑崙山 玉虛宮 (《封神演義》 闡教, 元始天尊) ----------
 PLACES.push({
-  id: "kunlun", name: "崑崙山", kind: "sect", since: 14,
+  id: "kunlun", misty: true, name: "崑崙山", kind: "sect", since: 14,
   origin: { x: 80, y: -20 }, spawn: { x: 0, y: 3 },
   scatter: { minDist: 50, maxDist: 80 }, entrance: { x: 0, y: 4, facing: "s" },
   rows: [
@@ -589,7 +589,7 @@ PLACES.push({
 
 // ---------- world generation 14: 金鰲島 碧遊宮 (《封神演義》 截教, 通天教主) ----------
 PLACES.push({
-  id: "jinao", name: "金鰲島", kind: "sect", since: 14,
+  id: "jinao", misty: true, name: "金鰲島", kind: "sect", since: 14,
   origin: { x: 90, y: 40 }, spawn: { x: 0, y: 4 },
   scatter: { minDist: 50, maxDist: 84 }, entrance: { x: 0, y: 5, facing: "s" },
   rows: [
@@ -1237,7 +1237,7 @@ PLACES.push({
 
 // ---------- world generation 26: 界牌關 誅仙陣 (《封神演義》 第七十七、七十八回): 闡教 and 截教 face each other ----------
 PLACES.push({
-  id: "zhuxianzhen", name: "誅仙陣", kind: "scene", since: 26,
+  id: "zhuxianzhen", misty: true, name: "誅仙陣", kind: "scene", since: 26,
   origin: { x: -60, y: 130 }, spawn: { x: 0, y: 2 },
   scatter: { minDist: 44, maxDist: 84 }, entrance: { x: 0, y: 3, facing: "s" },
   rows: [
@@ -1323,7 +1323,7 @@ PLACES.push({
 });
 
 PLACES.push({
-  id: "fengdu", name: "酆都", kind: "scene", since: 28,
+  id: "fengdu", misty: true, name: "酆都", kind: "scene", since: 28,
   origin: { x: -140, y: -120 }, spawn: { x: 0, y: 1 },
   scatter: { minDist: 40, maxDist: 80 }, entrance: { x: 0, y: 2, facing: "s" },
   rows: [
@@ -1405,7 +1405,7 @@ PLACES.push({
 
 // ---------- world generation 30: 海外諸國 (《鏡花緣》 第十一至十四回: 君子國, 大人國) ----------
 PLACES.push({
-  id: "haiwai", name: "海外諸國", kind: "scene", since: 30,
+  id: "haiwai", misty: true, name: "海外諸國", kind: "scene", since: 30,
   origin: { x: -150, y: 20 }, spawn: { x: 0, y: 2 },
   scatter: { minDist: 40, maxDist: 80 }, entrance: { x: 0, y: 3, facing: "s" },
   rows: [
@@ -1726,7 +1726,7 @@ PLACES.push({
 
 // ---------- world generation 39: 靈石礦脈 and its 坊市 (修士 trade in 靈石) ----------
 PLACES.push({
-  id: "lingkuangmai", name: "靈石礦脈", kind: "scene", since: 39,
+  id: "lingkuangmai", misty: true, name: "靈石礦脈", kind: "scene", since: 39,
   origin: { x: 120, y: -170 }, spawn: { x: 0, y: 1 },
   scatter: { minDist: 36, maxDist: 80 }, entrance: { x: 0, y: 2, facing: "s" },
   rows: [
@@ -1806,7 +1806,7 @@ PLACES.push({
 
 // ---------- world generation 40: 萬鏡樓 (董說《西遊補》: 青青世界, 鯖魚之夢) ----------
 PLACES.push({
-  id: "wanjinglou", name: "青青世界", kind: "scene", since: 40,
+  id: "wanjinglou", misty: true, name: "青青世界", kind: "scene", since: 40,
   origin: { x: -60, y: -160 }, spawn: { x: 0, y: 1 },
   scatter: { minDist: 36, maxDist: 80 }, entrance: { x: 0, y: 2, facing: "s" },
   rows: [
@@ -1912,7 +1912,7 @@ PLACES.push({
 
 // ---------- world generation 42: 淳于棼宅 (李公佐〈南柯太守傳〉) ----------
 PLACES.push({
-  id: "nanke", name: "淳于棼宅", kind: "scene", since: 42,
+  id: "nanke", misty: true, name: "淳于棼宅", kind: "scene", since: 42,
   origin: { x: 170, y: 40 }, spawn: { x: 0, y: 1 },
   scatter: { minDist: 30, maxDist: 78 }, entrance: { x: 0, y: 2, facing: "s" },
   rows: [
@@ -2445,7 +2445,7 @@ PLACES.push({
 
 // ---------- world generation 47: 《西遊記》 places, west of 青石鎮 along the road to the Holy Mountain ----------
 PLACES.push({
-  id: "tiangong", name: "天宮", kind: "scene", since: 47,
+  id: "tiangong", misty: true, name: "天宮", kind: "scene", since: 47,
   origin: { x: 0, y: 0 }, spawn: { x: 0, y: 3 },
   scatter: { minDist: 160, maxDist: 200, angle: [250, 290] }, entrance: { x: 0, y: 3, facing: "s" },
   rows: [
@@ -2707,7 +2707,7 @@ PLACES.push({
   },
 });
 PLACES.push({
-  id: "tongtianhe", name: "通天河", kind: "scene", since: 47,
+  id: "tongtianhe", blank: { quest: "dt-2" }, name: "通天河", kind: "scene", since: 47,
   origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
   scatter: { minDist: 390, maxDist: 410, angle: [165, 195] }, entrance: { x: 0, y: 2, facing: "s" },
   rows: [
@@ -2806,7 +2806,7 @@ PLACES.push({
   },
 });
 PLACES.push({
-  id: "lingshan", name: "靈山", kind: "scene", since: 47,
+  id: "lingshan", blank: { quest: "dt-5" }, name: "靈山", kind: "scene", since: 47,
   origin: { x: 0, y: 0 }, spawn: { x: 0, y: 3 },
   scatter: { minDist: 550, maxDist: 580, angle: [170, 190] }, entrance: { x: 0, y: 3, facing: "s" },
   rows: [
@@ -2867,7 +2867,7 @@ PLACES.push({
   },
 });
 PLACES.push({
-  id: "nvwagong", name: "女媧宮", kind: "scene", since: 48,
+  id: "nvwagong", misty: true, name: "女媧宮", kind: "scene", since: 48,
   origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
   scatter: { minDist: 200, maxDist: 220, angle: [320, 340] }, entrance: { x: 0, y: 2, facing: "s" },
   rows: [
@@ -3492,7 +3492,7 @@ PLACES.push({
   },
 });
 PLACES.push({
-  id: "youzhou", name: "幽州", kind: "scene", since: 49,
+  id: "youzhou", blank: { quest: "dt-3" }, name: "幽州", kind: "scene", since: 49,
   origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
   scatter: { minDist: 140, maxDist: 260, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
   rows: [
@@ -3884,7 +3884,7 @@ PLACES.push({
   },
 });
 PLACES.push({
-  id: "nanzhong", name: "南中", kind: "scene", since: 50,
+  id: "nanzhong", blank: { quest: "dt-4" }, name: "南中", kind: "scene", since: 50,
   origin: { x: 0, y: 0 }, spawn: { x: 0, y: 2 },
   scatter: { minDist: 120, maxDist: 240, angle: [0, 360] }, entrance: { x: 0, y: 2, facing: "s" },
   rows: [
@@ -3945,7 +3945,7 @@ PLACES.push({
 
 // ---------- world generation 51: 登州 and 芒碭山 (《水滸傳》 第四十九、五十九回) ----------
 PLACES.push({
-  id: "dengzhou", name: "登州", kind: "scene", since: 51,
+  id: "dengzhou", blank: { quest: "dt-1" }, name: "登州", kind: "scene", since: 51,
   origin: { x: 0, y: 0 }, spawn: { x: 0, y: 4 },
   scatter: { minDist: 120, maxDist: 260, angle: [20, 70] }, entrance: { x: 0, y: 4, facing: "s" },
   rows: [

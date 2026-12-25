@@ -638,3 +638,6 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - `node tools/dares.mjs [rounds] [plain|usual|good]`: usual player 險 43–62%, 絕 13–30%; a good one 81–93% and 46–63%; one who only looks on far less. The odds in the menu (`ODDS`) are the usual player's.
 - Still to come (he said ok to both steps): the same for riddles and roads.
 - Mended on the way: a creature of the night knocked down after dawn vanished before the last blow (`about`).
+
+## 《描一張圖》 (`dt-0`, 2026-12-25)
+- 畫地圖的老人 ~描圖 / 全圖: count the steps to 景陽岡's wine shop and to 茉花村's ferry, then say how to draw them. Two endings, no fight, 江湖全圖 either way. It comes before 《空白處》 and hints at her.

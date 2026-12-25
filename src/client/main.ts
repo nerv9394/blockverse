@@ -30,6 +30,8 @@ import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
 import { rumours } from "../shared/rules/rumour.js";
 import { threadNext } from "../shared/rules/longlife.js";
 import { nextRoads, roadsOf } from "../shared/rules/roads.js";
+import { atlasOf, goalsOf, type Goal, type Mark } from "../shared/rules/atlas.js";
+import { drawAtlas, type View as Sight } from "./atlas.js";
 import { taleChoices, untilNight } from "../shared/rules/tale.js";
 import { estimate, gapOf } from "../shared/rules/party.js";
 import { banText, dareName, dareTerms, dareTitle, dareable, sized } from "../shared/rules/dare.js";
@@ -2078,7 +2080,68 @@ function underMap(): void { if (bigEl.hidden || $("popup").hidden || wizard || s
 /** The next menu is the large map. */
 let wantBig = false;
 /** 地圖: the land round about, large, above the dock. Tapping a square walks there and puts the map away. */
-function bigMap(): void { tapLabel = ""; tapCls = ""; dockTab = "map"; menuTitle = tr("地圖"); popNote = tr("按一格就走過去；按住一格，看看能做什麼。"); wantBig = true; setChips([back]); }
+function bigMap(): void { tapLabel = ""; tapCls = ""; dockTab = "map"; menuTitle = tr("地圖　{0}", coordText(me().x, me().y)); popNote = tr("按一格就走過去；按住一格，看看能做什麼。"); wantBig = true; setChips([{ label: tr("江湖全圖…"), cls: "line", onTap: () => openAtlas() }, back]); }
+
+/** 江湖全圖 (rules/atlas.ts; painted by client/atlas.ts): dragged, drawn nearer with two fingers or ＋ －; a place tapped says what one knows of it. */
+let sight: Sight = { x: 0, y: 0, k: 1 }, picked: string | undefined, atlasSpots: { m: Mark; x: number; y: number }[] = [], atlasDue = 0;
+const atlasEl = $("atlas") as HTMLCanvasElement;
+function paintAtlas(): void {
+  if (atlasDue) return;
+  atlasDue = requestAnimationFrame(() => {
+    atlasDue = 0;
+    if ($("atlasSheet").hidden || !me()) return;
+    const { l, spots } = drawAtlas(atlasEl, game, me(), sight, atlasOf(game, me()), goalsOf(game, me()), picked, { blank: tr("空白"), cloud: "" });
+    atlasSpots = spots;
+    // never dragged off the paper
+    const x = Math.max(l.x0, Math.min(l.x0 + l.w, sight.x)), y = Math.max(l.y0, Math.min(l.y0 + l.h, sight.y));
+    if (x !== sight.x || y !== sight.y) { sight.x = x; sight.y = y; paintAtlas(); }
+  });
+}
+function openAtlas(): void {
+  const o = game.world.places.outside(me().x, me().y);
+  sight = { x: o.x, y: o.y, k: me().martial?.atlas ? 1.1 : 1.8 }; picked = undefined;
+  $("atlasSheet").hidden = false; placeSheet($("atlasSheet")); sayAtlas(); paintAtlas();
+}
+function sayAtlas(): void {
+  const p = me(), goals = goalsOf(game, p), all = atlasOf(game, p), m = all.find((x) => x.id === picked), row = $("atlasRow"); row.replaceChildren();
+  $("atlasLabel").textContent = p.martial?.atlas ? tr("江湖全圖") : tr("走過的江湖");
+  const chip = (label: string, cls: string, go: () => void) => { const b = document.createElement("button"); b.type = "button"; b.className = `chip ${cls}`; b.textContent = label; b.onclick = go; row.append(b); };
+  let text: string;
+  if (m?.kind === "blank") text = tr("這裡是一片空白。畫圖的老人說，他自己也沒有到過。");
+  else if (m?.kind === "misty") text = m.been ? tr("{0}：你去過，可是雲霧太重，畫不準在哪裡。", m.place) : tr("雲霧遮著，圖上沒有寫名字。");
+  else if (m) {
+    text = tr("{0}　{1}（{2}）", m.place, coordText(m.x, m.y), bearing(m.x, m.y)) + (m.been ? (m.stories ? "\n" + tr("故事 {0}/{1}", m.done, m.stories) : "") : "\n" + tr("還沒有去過。"));
+    if (game.world.places.landmarks(p).some((l) => l.place === m.place && seenSpots().has(`${l.place}|${l.room}`))) chip(tr("去{0}", m.place), "primary", () => { $("atlasSheet").hidden = true; menuTitle = tr("去{0}", m.place); goChips(m.place); });
+  } else text = p.martial?.atlas ? tr("拖動看四周，按地名看詳情。實心的去過，空心的沒有。") : tr("走到哪裡，圖就畫到哪裡。想要一張畫好的，聽說清風茶館有個老人在畫。");
+  if (!m) for (const q of goals.slice(0, 2)) chip(tr("⚑ {0}", q.name), "", () => { sight.x = q.x; sight.y = q.y; paintAtlas(); $("atlasSay").textContent = goalText1(q); });
+  $("atlasSay").textContent = text;
+}
+/** An errand's flag in words. */
+const goalText1 = (q: Goal): string => (q.ready ? tr("「{0}」辦好了，回來找{1}：{2}（{3}）", tr(C.quests.get(q.quest)?.name ?? ""), q.name, coordText(q.x, q.y), bearing(q.x, q.y)) : tr("「{0}」要去的地方：{1}（{2}）", tr(C.quests.get(q.quest)?.name ?? ""), coordText(q.x, q.y), bearing(q.x, q.y)));
+{
+  const ZOOM = [0.45, 6], fingers = new Map<number, { x: number; y: number }>(); let moved = 0, apart = 0;
+  const zoom = (by: number, cx = atlasEl.clientWidth / 2, cy = atlasEl.clientHeight / 2) => { const k = Math.max(ZOOM[0], Math.min(ZOOM[1], sight.k * by)), dx = cx - atlasEl.clientWidth / 2, dy = cy - atlasEl.clientHeight / 2; sight.x += dx / sight.k - dx / k; sight.y += dy / sight.k - dy / k; sight.k = k; paintAtlas(); };
+  $("atlasIn").onclick = () => zoom(1.6); $("atlasOut").onclick = () => zoom(1 / 1.6);
+  $("atlasMe").onclick = () => { const o = game.world.places.outside(me().x, me().y); sight.x = o.x; sight.y = o.y; picked = undefined; sayAtlas(); paintAtlas(); };
+  $("atlasClose").onclick = () => { $("atlasSheet").hidden = true; };
+  atlasEl.addEventListener("pointerdown", (e) => { e.preventDefault(); if (!fingers.size) moved = 0; fingers.set(e.pointerId, { x: e.offsetX, y: e.offsetY }); try { atlasEl.setPointerCapture(e.pointerId); } catch { /* ignore */ } });
+  atlasEl.addEventListener("pointermove", (e) => {
+    const was = fingers.get(e.pointerId); if (!was) return;
+    const now = { x: e.offsetX, y: e.offsetY }; moved += Math.hypot(now.x - was.x, now.y - was.y);
+    fingers.set(e.pointerId, now);
+    if (fingers.size > 1) { const [a, b] = [...fingers.values()], d = Math.hypot(a.x - b.x, a.y - b.y); if (apart) zoom(d / apart, (a.x + b.x) / 2, (a.y + b.y) / 2); apart = d; moved = 99; }
+    else { sight.x -= (now.x - was.x) / sight.k; sight.y -= (now.y - was.y) / sight.k; paintAtlas(); }
+  });
+  const up = (e: PointerEvent, tap: boolean) => {
+    if (!fingers.delete(e.pointerId)) return; apart = 0;
+    if (!tap || moved > 9 || fingers.size) return;
+    const hit = atlasSpots.map((s) => ({ s, d: Math.hypot(s.x - e.offsetX, s.y - e.offsetY) - (s.m.kind === "place" ? 0 : 12) })).sort((a, b) => a.d - b.d)[0];
+    picked = hit && hit.d < 26 ? hit.s.m.id : undefined; sayAtlas(); paintAtlas();
+  };
+  atlasEl.addEventListener("pointerup", (e) => up(e, true)); atlasEl.addEventListener("pointercancel", (e) => up(e, false));
+  atlasEl.addEventListener("wheel", (e) => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.offsetX, e.offsetY); }, { passive: false });
+  new ResizeObserver(paintAtlas).observe(atlasEl);
+}
 function setChips(list: Chip[], inline = false): void {
   onMain = false;
   // a chip that opens a menu names it
@@ -2168,7 +2231,7 @@ function placeSheet(el: HTMLElement): void {
   if (!$("popup").hidden && !wizard && me()?.character) showMain();
   clearNotices();
 }
-const SHEETS = ["saveSheet", "worldSheet", "joinSheet", "boxSheet", "noteSheet", "sagaSheet"];
+const SHEETS = ["saveSheet", "worldSheet", "joinSheet", "boxSheet", "noteSheet", "sagaSheet", "atlasSheet"];
 // a tap on the page beside an open menu puts it away (a name or a road there does what it always does)
 $("scene").addEventListener("click", (e) => { if (!$("popup").hidden && !wizard && !(e.target as HTMLElement).closest(".tapword, button, a")) showMain(); });
 
@@ -3453,7 +3516,19 @@ function fillMap(mapEl: HTMLElement, rx: number, ry: number): void {
     }
     cells.push(key as unknown as HTMLSpanElement);
   }
-  if (mapEl === bigEl) { const where = document.createElement("div"); where.className = "mapcoord"; where.textContent = coordText(p.x, p.y); cells.push(where as unknown as HTMLSpanElement); }
+  // where the errands in hand lead: a flag on the square, or on the edge of the map on the side it lies
+  for (const q of goalsOf(game, p).slice(0, 3)) {
+    const dx = q.x - p.x, dy = q.y - p.y;
+    if (!dx && !dy) continue;
+    if (Math.abs(dx) <= rx && Math.abs(dy) <= ry) { cells[(dy + ry) * (rx * 2 + 1) + dx + rx].classList.add("errand"); continue; }
+    const far = Math.max(Math.abs(dx) / (rx + 0.5), Math.abs(dy) / (ry + 0.5)), flag = document.createElement("button");
+    flag.type = "button"; flag.className = "errandway"; flag.style.left = `${50 + dx / far / (rx * 2 + 1) * 100}%`; flag.style.top = `${50 + dy / far / (ry * 2 + 1) * 100}%`;
+    flag.style.setProperty("--sx", String(-50 - Math.round(dx / far / (rx + 0.5) * 50))); flag.style.setProperty("--sy", String(-50 - Math.round(dy / far / (ry + 0.5) * 50)));
+    const arrow = document.createElement("i"); arrow.style.transform = `rotate(${Math.round(Math.atan2(dy, dx) * 180 / Math.PI)}deg)`;
+    flag.append(arrow); if (mapEl === bigEl) { const n = document.createElement("b"); n.textContent = String(Math.abs(dx) + Math.abs(dy)); flag.append(n); flag.title = goalText1(q); flag.onclick = (e) => { e.stopPropagation(); out(goalText1(q), "sys"); }; } else flag.tabIndex = -1;
+    cells.push(flag as unknown as HTMLSpanElement);
+  }
+  if (mapEl === bigEl) $("headTitle").textContent = tr("地圖　{0}", coordText(p.x, p.y));
   mapEl.replaceChildren(...cells);
 }
 

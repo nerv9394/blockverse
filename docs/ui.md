@@ -260,3 +260,14 @@ While somebody's menu is open his picture stands above it (`near`, `spanOf`), an
   the storyteller says at once in which 座標 its place lies (`tellPlace`); a reward says how much 潛能 there was room for, and that it is full; a new disciple is told to come back to his master
   and learn; one topic is not offered twice in a menu; no typed commands in people's words.
 - English: the small button beside the red one keeps 62px; "1 tael", commas for 、 (`t` in i18n.ts); the step of one's looks fits the page.
+
+## 江湖全圖 (owner 2026-12-25: 「地圖 ui 上問題都可以改善。全地圖要任務得到，否則要自己開地圖。但某神秘地區還是要不詳盡」)
+- 地圖 → 江湖全圖… (`#atlasSheet`, client/atlas.ts; what may be seen: rules/atlas.ts). Painted in ink from the world itself, so it needs no new picture when the world changes: one canvas of the land for a
+  world and a sky (2 px a cell), names and marks written over it at each move. Drag, two fingers or ＋ －, ◎ back to oneself; a place tapped tells its 座標, its stories and 去….
+- Without the map (走過的江湖) only ground one has walked (`Martial.trod`, squares of 10 cells) and places one has been to; the rest is bare paper. 《描一張圖》 (`dt-0`, 畫地圖的老人, from 1,000 經驗, no fight) gives
+  the whole (`Martial.atlas`).
+- On the whole map twelve places lie in cloud (`PlaceDef.misty`): no name until one has been there, and never the true spot (up to 16 cells off). The five blanks of 《空白處》 stay blank until their errand (`blank`);
+  洞庭湖畔 is simply not there and nothing says so.
+- Errands in hand have red flags on it, and on the large and small maps: a red frame on the square, or a tag on the edge with the way and the steps. Only what one has been told or has walked over: a 迷題 is
+  never marked, a foe only on ground one knows.
+- The large map's 座標 stands in its title now (it lay over the first squares).

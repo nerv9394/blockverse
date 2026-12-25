@@ -37,6 +37,7 @@ import { journeyTick, noteStation, travelRules } from "./rules/travel.js";
 import { allyRules, allyTick, part } from "./rules/ally.js";
 import { loseThrone, takeThrone, throneDay, throneRules } from "./rules/throne.js";
 import { newRoad } from "./rules/roads.js";
+import { tread } from "./rules/atlas.js";
 import { sagaAct, sagaGuest, sagaRules, sagaStep } from "./rules/saga.js";
 import { recallRules } from "./rules/recall.js";
 import { DARE_PAY, barred, dareClock, dareRules, dareStart, dareTick, dareWon, dareable, darePrize } from "./rules/dare.js";
@@ -1180,6 +1181,7 @@ export class Game {
           mm.money = Math.floor(mm.money / 2);
           got.push(tr("……不料御史參了你一本，說你貪贓枉法：革去官職，家產罰沒一半"));
         }
+        if (r.atlas && !mm.atlas) { mm.atlas = true; got.push(tr("江湖全圖（按「地圖」→「江湖全圖」攤開來看）")); }
         if (r.cultivator && !mm.cultivator) { mm.cultivator = true; mm.realm = 0; got.push(tr("仙緣（從此踏上修道之路，境界：{0}）", tr(C.realms.list()[0]?.name ?? ""))); }
         got.push(...darePrize(this, p, q, act.dare));
         const ended = actives(log).find((x) => x.id === q.id)?.ending;
@@ -1779,6 +1781,7 @@ export class Game {
     taleArrive(this, p, step);
     noteStation(this, p);
     newRoad(this, p);
+    tread(this, p);
     sagaStep(this, p);
     for (const act of actives(p.martial?.quests)) {
       const q = C.quests.get(act.id);

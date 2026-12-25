@@ -60,7 +60,7 @@ test("遊歷: a new place is worth something once, the far ones more; the road b
   assert.ok(!nextRoads(g, p, 200).some((r) => r.place === far.place));
 });
 test("空白處: six chapters in order, and a master is told of the world before the training hall", () => {
-  const line = C.quests.list().filter((q) => q.giver === "huitu"); assert.equal(line.length, 6);
+  const line = C.quests.list().filter((q) => q.giver === "huitu" && q.id !== "dt-0"); assert.equal(line.length, 6);
   line.forEach((q, i) => { assert.ok("tale" in q.goal); assert.equal(q.needs, i ? line[i - 1].id : undefined); assert.ok((q.minExp ?? 0) >= LATE); });
   const { g, p } = hero(LATE), ctx = { seen: () => true, where: (x, y) => `(${x}, ${y})`, bearing: () => "" };
   assert.match(advise(g, p, "", ctx).text, /遊歷錄裡又還沒有的地方/);

@@ -46,6 +46,9 @@ export interface Martial {
   stations?: string[];
   /** 遊歷: places one has been to, by name (rules/roads.ts). */
   roads?: string[];
+  /** Ground walked, in squares (rules/atlas.ts), and whether one has the map of the whole 江湖. */
+  trod?: number[];
+  atlas?: boolean;
   /** 話本 followed: book id -> chapters read (rules/saga.ts). */
   sagas?: Record<string, number>;
   /** Small things of the 話本 chapters done (`SagaChapter.act`): "book:title". */

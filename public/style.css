@@ -67,6 +67,10 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .minimap .other { font-weight: 700; border-radius: 50%; box-shadow: 0 0 0 2px #0008 inset; position: relative; }
 .minimap .other[data-more]::after { content: attr(data-more); position: absolute; right: -2px; top: -4px; font-size: 9px; background: #000a; color: #fff; border-radius: 6px; padding: 0 3px; }
 .minimap .other.away { opacity: .7; }
+.minimap .errand { outline: 2px solid var(--cinnabar-2); outline-offset: -2px; }
+.minimap .errandway { position: absolute; z-index: 2; transform: translate(calc(var(--sx) * 1%), calc(var(--sy) * 1%)); display: flex; align-items: center; gap: 3px; border: 0; border-radius: 9px; padding: 3px 6px; background: var(--cinnabar); color: #fff6ea; font: 600 12px/1 var(--serif); min-height: 0; }
+.minimap .errandway::before { content: ""; position: absolute; inset: -12px; } .minimap .errandway i { width: 9px; height: 9px; background: currentColor; clip-path: polygon(100% 50%, 0 0, 28% 50%, 0 100%); }
+#minimap .errandway { padding: 2px; border-radius: 50%; pointer-events: none; } #minimap .errandway i { width: 7px; height: 7px; } #minimap .errandway::before { content: none; }
 .minimap .hasnpc { position: relative; }
 .minimap .hasnpc::after { content: ""; position: absolute; right: 2px; top: 2px; width: 6px; height: 6px; border-radius: 50%; background: #f4e7c5; box-shadow: 0 0 0 1px #000a; }
 .minimap .hasnpc.beast::after { background: #ff8a7a; }
@@ -76,8 +80,6 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .minimap { position: relative; }
 .minimap .legend { position: absolute; left: 0; right: 0; bottom: 0; font-size: 11px; line-height: 16px; color: #f4e7c5; background: #000b;
   padding: 1px 4px; border-radius: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
-.minimap .mapcoord { position: absolute; left: 0; top: 0; font-size: 11px; line-height: 16px; color: #f4e7c5; background: #000b;
-  padding: 0 5px; border-radius: 3px; pointer-events: none; white-space: nowrap; }
 .minimap .legend b { display: inline-block; width: 14px; height: 14px; line-height: 14px; text-align: center; border-radius: 50%; color: #1a1a1a; font-size: 11px; }
 
 /* the text scroll, with a second page for player talk (清屏 never clears it) */
@@ -700,7 +702,7 @@ body:has(.scene.wiz) .controls { display: none; }
    so they move at different speeds, the far one drifting a little sideways (owner 2026-12-17: 「雪太密、太一致」) */
 @keyframes snowfall { from { background-position: 0 0, 0 0; } to { background-position: 0 440px, 140px 140px; } }
 /* the 世界 / join sheets fill the screen (owner 2026-12-17) */
-#worldSheet .sheet-card, #joinSheet .sheet-card, #boxSheet .sheet-card, #saveSheet .sheet-card, #noteSheet .sheet-card, #sagaSheet .sheet-card { border-radius: 0; height: 100%; max-height: none; padding-top: calc(14px + env(safe-area-inset-top)); }
+#worldSheet .sheet-card, #joinSheet .sheet-card, #boxSheet .sheet-card, #saveSheet .sheet-card, #noteSheet .sheet-card, #sagaSheet .sheet-card, #atlasSheet .sheet-card { border-radius: 0; height: 100%; max-height: none; padding-top: calc(14px + env(safe-area-inset-top)); }
 /* the 世界 sheet tidied (owner 2026-12-17: 「ui 要執一下」): three cards (worlds, rooms, settings) with a gold-ruled heading;
    each world a row with its seed and, under it, who lives there or when it was last played, the one you are in lit jade; the
    new-world field inside the worlds card; the two everyday room buttons side by side, the rarer ones small under them; delete
@@ -812,6 +814,12 @@ body.fighting[data-world] .top { background: var(--wash); }
 
 /* 話本 (owner 2026-12-21) */
 #sagaSheet .sheet-card { display: flex; flex-direction: column; }
+#atlasSheet .sheet-card { display: flex; flex-direction: column; overflow: hidden; background: var(--paper); }
+.atlasbox { position: relative; flex: 1 1 0; min-height: 0; margin: 0 -14px; border-block: 1px solid var(--rule); overflow: hidden; }
+#atlas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+.atlaskeys { position: absolute; right: 10px; bottom: 10px; display: grid; gap: 6px; } .atlaskeys .chip { width: 44px; height: 44px; min-height: 0; padding: 0; font-size: 19px; background: var(--halo); }
+.atlassay { white-space: pre-line; line-height: 1.5; font-size: 15px; padding: 10px 0 8px; min-height: 46px; }
+#atlasRow { display: flex; gap: 8px; } #atlasRow .chip { flex: 1 1 0; min-height: 44px; } #atlasRow:empty { display: none; }
 #sagaSheet .row { display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap; }
 #sagaSheet .row .chip.primary { margin-left: auto; }
 .saga-text { font-family: var(--serif, serif); font-size: 17px; line-height: 1.9; }

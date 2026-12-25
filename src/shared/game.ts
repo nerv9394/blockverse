@@ -44,7 +44,7 @@ import { asEnded, choose, taleArrive, taleHint, taleTick } from "./rules/tale.js
 import { answerOf, bodyRules, catchCondition, conditionTick, drinkFrom, easily, hurtPools, mealOf, mealTick, performsOf, stagger, startMeal, unleash } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, deeper, lessonPot, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
-import { attackBasic, phrase, potCap, strike, type Fighter } from "./combat.js";
+import { attackBasic, gainPot, phrase, strike, type Fighter } from "./combat.js";
 import { type Attributes } from "./character.js";
 
 import { t as tr, localize, names, said } from "./i18n.js";
@@ -1149,8 +1149,8 @@ export class Game {
           if (later) got.push(tr("{0} 點心得（日後打鬥時慢慢化成經驗）", later));
         }
         if (r.pot) {
-          // what there was room for, not what was offered (newcomer's walk 2026-12-25: 「得到 250 點潛能」 and 20 of them came)
-          const had = mm.pot; mm.pot = Math.min(potCap(mm), had + r.pot); const more = Math.floor(mm.pot - had);
+          // all of it for a thing done once; for what can be done again, what there is room for, and that is what is told
+          const more = Math.floor(q.repeat ? gainPot(mm, r.pot) : (mm.pot += r.pot, r.pot));
           got.push(tr("{0} 點潛能", more) + (more < r.pot ? tr("（潛能滿了，先拿去學武功）") : ""));
         }
         if (r.money) { mm.money += r.money; got.push(formatMoney(r.money)); }
@@ -2065,7 +2065,7 @@ export class Game {
         catchCondition(m, "opening", 4);
         const back = strike(d, a, () => this.rand(), { hit: 60, dmg: 50 });
         this.fightText(d, a, back.text);
-        d.m.pot = Math.min(potCap(d.m), d.m.pot + 3);
+        gainPot(d.m, 3);
         if (m.qi.cur <= 0) this.knockOut(a);
         return true;
       }
@@ -2125,7 +2125,7 @@ export class Game {
       const r = def.reward;
       if (r && a.m.exp <= d.m.exp * 5 + 100) {
         const all = earnExp(a.m, r.exp);
-        a.m.pot = Math.min(potCap(a.m), a.m.pot + r.exp);
+        gainPot(a.m, r.exp);
         this.emit({ to: a.id, text: tr("你得到 {0} 點經驗和潛能。", r.exp) + (all > r.exp ? tr("（另外領會了 {0} 點心得）", all - r.exp) : "") });
       }
       if (r?.money) { a.m.money += r.money; this.emit({ to: a.id, text: tr("你在{0}身上找到一些錢。", def.name) }); }
@@ -2138,7 +2138,7 @@ export class Game {
         if (o.id === a.id || o.team !== lead.team || !o.martial || o.martial.faint || o.gone || o.x !== d.x || o.y !== d.y) continue;
         if (r && o.martial.exp <= d.m.exp * 5 + 100) {
           const share = Math.max(1, Math.floor(r.exp * TEAM_SHARE)), all = earnExp(o.martial, share);
-          o.martial.pot = Math.min(potCap(o.martial), o.martial.pot + share);
+          gainPot(o.martial, share);
           this.emit({ to: o.id, text: tr("你和{0}聯手打倒了{1}，得到 {2} 點經驗和潛能。", lead.name, d.name, all) });
         }
         this.creditKill(o.id, o.martial, d);

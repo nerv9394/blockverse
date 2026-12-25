@@ -8,6 +8,7 @@ import { C } from "./content.js";
 import { ATTR_TOTAL_MAX, checkName } from "./character.js";
 import { baseMax, canRaise, neiliCap, shenCap, type Martial } from "./martial.js";
 import { potCap } from "./combat.js";
+import { grown } from "./quests.js";
 import type { JournalEntry, Player } from "./game.js";
 import { seedFromText } from "./noise.js";
 
@@ -49,6 +50,15 @@ function levelCap(exp: number): number {
 
 export interface ClaimCheck { label: string; have: number; cap: number }
 
+/** The most 潛能 the errands done once can have given: it is kept over the cap, so one may honestly bring it along. */
+function storiesPot(m: Martial): number {
+  let n = 0;
+  for (const id of Object.keys(m.quests?.done ?? {})) {
+    const q = C.quests.get(id); if (!q || q.repeat) continue;
+    n += Math.max(0, ...[q.reward, ...Object.values(q.endings ?? {}).map((e) => e.reward)].map((r) => (r ? grown(r, m.exp).pot ?? r.pot ?? 0 : 0)));
+  }
+  return n;
+}
 /** Every capped quantity of a character against its cap (shown to the host too). */
 export function claimChecks(claim: Player): ClaimCheck[] {
   const c = claim.character!, m: Martial | undefined = claim.martial;
@@ -61,7 +71,7 @@ export function claimChecks(claim: Player): ClaimCheck[] {
   const exp = Math.max(0, m.exp);
   const cap = levelCap(exp);
   for (const [id, s] of Object.entries(m.skills)) out.push({ label: tr("技能「{0}」", C.skills.get(id)?.name ?? id), have: s.lv, cap: Math.max(1, cap) });
-  out.push({ label: tr("潛能"), have: m.pot, cap: potCap(m) });
+  out.push({ label: tr("潛能"), have: m.pot, cap: potCap(m) + storiesPot(m) });
   // 內功 as it counts for the caps: the best art that may be enabled on 內功, plus half the basic (and never less than the basic)
   const forceBasic = m.skills.force?.lv ?? 0;
   const forceArt = Math.max(0, ...Object.entries(m.skills).filter(([id]) => C.skills.get(id)?.basic?.includes("force")).map(([, s]) => s.lv));

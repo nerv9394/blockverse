@@ -4,7 +4,7 @@
 import { C } from "../content.js";
 import type { Action, Game, Player, Result } from "../game.js";
 import { asWritten, said, t as tr } from "../i18n.js";
-import { potCap } from "../combat.js";
+import { gainPot } from "../combat.js";
 import type { SagaChapter, SagaDef } from "../data/sagas.js";
 
 /** The first chapter from `i` on whose room this world has (others are passed over), or the end. */
@@ -64,7 +64,7 @@ export function actKey(s: SagaDef, i: number): string { return `${s.id}:${asWrit
 function doAct(g: Game, p: Player, s: SagaDef, i: number, c: SagaChapter): void {
   const m = p.martial!, k = actKey(s, i);
   const first = !m.acts?.includes(k);
-  if (first) { (m.acts ??= []).push(k); m.pot = Math.max(m.pot, Math.min(potCap(m), m.pot + ACT_POT)); }
+  if (first) { (m.acts ??= []).push(k); gainPot(m, ACT_POT); }
   g.emit({ to: p.id, text: c.act!.text + (first ? "\n" + tr("（《{0}》第 {1} 回・{2}：你親手試過了，潛能 +{3}）", s.name, i + 1, c.title, ACT_POT) : ""), scene: true });
 }
 

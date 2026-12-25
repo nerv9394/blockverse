@@ -3,7 +3,7 @@
 import { C } from "../content.js";
 import type { Game, Player } from "../game.js";
 import { earnQuiet } from "../martial.js";
-import { potCap } from "../combat.js";
+import { gainPot } from "../combat.js";
 import type { QuestDef } from "../quests.js";
 import { t as tr } from "../i18n.js";
 
@@ -21,9 +21,8 @@ export function newRoad(g: Game, p: Player): void {
   (m.roads ??= []).push(place);
   const d = apart(g, p.x, p.y);
   if (d < 12) return; // the town one wakes in
-  const n = roadWorth(m.exp, d), { now, later } = earnQuiet(m, n), pot = Math.min(potCap(m) - m.pot, Math.floor(n / 2));
-  if (pot > 0) m.pot += pot;
-  g.emit({ to: p.id, text: tr("（遊歷：你把{0}記進了遊歷錄。經驗 +{1}，潛能 +{2}）", tr(place), now + later, Math.max(0, pot)), scene: true });
+  const n = roadWorth(m.exp, d), { now, later } = earnQuiet(m, n), pot = Math.floor(gainPot(m, Math.floor(n / 2)));
+  g.emit({ to: p.id, text: tr("（遊歷：你把{0}記進了遊歷錄。經驗 +{1}，潛能 +{2}）", tr(place), now + later, pot), scene: true });
 }
 
 export interface Road { place: string; x: number; y: number; d: number; been: boolean; stories: number; done: number }

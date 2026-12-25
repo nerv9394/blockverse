@@ -193,14 +193,20 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
   // experience: only for hitting someone not far below you
   if (a.player && d.m.exp * 3 + 30 >= a.m.exp) {
     earnExp(a.m, 1 + Math.min(4, Math.floor(Math.max(0, d.m.exp - a.m.exp) / 2000)));
-    a.m.pot = Math.min(potCap(a.m), a.m.pot + 1);
+    gainPot(a.m, 1);
   }
   return { text, hit: true, damage: dmg, condition: blowCondition, ...(rebound ? { rebound } : {}) };
 }
 
-/** Most 潛能 one may hold. */
+/** Most 潛能 one may store up by fighting and by errands that can be done again. What an errand done once gives is kept over it
+ *  (owner 2026-12-25: a story's 250 left a newcomer 20). */
 export function potCap(m: Martial): number {
   return 200 + Math.floor(m.exp / 10);
+}
+/** Adds what there is room for, and never takes away what is already held over the cap. Returns what was added. */
+export function gainPot(m: Martial, n: number): number {
+  const add = Math.max(0, Math.min(potCap(m) - m.pot, n));
+  m.pot += add; return add;
 }
 
 /** Write a combat text for one viewer: 你 for whichever side they are. */

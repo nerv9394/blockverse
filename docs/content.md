@@ -623,3 +623,7 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - 《空白處》 (`dt-1..6`, 50k 80k 120k 170k 230k 300k): 畫地圖的老人 (`huitu`, 清風茶館) has five blanks on his map: 登州, 通天河, 幽州, 南中, 靈山. His wife went to see them for him
   and left a drawn lamp in each. The sixth is by 洞庭湖, near the town: home. Where places lie differs from world to world, so the texts name no direction but
   east for 登州 and west for 通天河 and 靈山 (true of every seed), and no distance. No fight in it; what one tells him decides what he draws. Gives the charm 沒畫完的地圖 (`bantu`).
+
+## 潛能 over the cap (owner 2026-12-25: 「可」)
+- `potCap` (200 + 經驗/10) holds back what can be done again: fighting, repeatable errands, the arena, roads, chapters' small things (`gainPot`: adds what there is room for, never takes away).
+  An errand done once gives all of its 潛能, kept over the cap. A room's check of a character allows for it (`storiesPot` in journal.ts: the errands he has done). Skills stay held by 經驗.

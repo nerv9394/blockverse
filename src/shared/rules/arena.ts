@@ -7,7 +7,7 @@ import { npcMartial, type Action, type Game, type NpcState, type Player, type Re
 import { canRaise, earnQuiet, formatMoney, type Martial } from "../martial.js";
 import type { NpcDef } from "../npcs.js";
 import type { SkillDef } from "../skills.js";
-import { potCap } from "../combat.js";
+import { gainPot } from "../combat.js";
 import { clockAt } from "../time.js";
 import { taleBout } from "./tale.js";
 import { t as tr } from "../i18n.js";
@@ -76,7 +76,7 @@ export const rankIn = (g: Game, id: string): number => ranking(g).findIndex((r) 
 export const rankGift = (rank: number): { money: number; ore: number } => ({ money: (RANK_SIZE + 1 - rank) * 200, ore: 1 + Math.floor((RANK_SIZE - rank) / 20) + (rank === 1 ? 5 : 0) });
 
 const give = (p: Player, id: string, n: number): string => { p.inventory[id] = (p.inventory[id] ?? 0) + n; return tr("{0} × {1}", C.items.get(id)?.name, n); };
-const pots = (m: Martial, n: number): string => { m.pot = Math.min(potCap(m), m.pot + n); return tr("潛能 {0}", n); };
+const pots = (m: Martial, n: number): string => tr("潛能 {0}", Math.floor(gainPot(m, n)));
 const learnt = (m: Martial, n: number): string => { const { now, later } = earnQuiet(m, n); return tr("經驗 {0}", now) + (later ? tr("、心得 {0}", later) : ""); };
 
 /** Before a fair bout: whole enough, alone, and not in one already. */

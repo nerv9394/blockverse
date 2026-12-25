@@ -91,3 +91,16 @@ test("the talk of the 江湖 never sends one to a fight one could only die in", 
     for (let d = 0; d < 12; d++) { g.time += 3_000; for (const r of rumours(g, p)) if ("kill" in r.quest.goal) { const f = g.fighter(r.quest.goal.kill.npc); assert.ok(!f || gapOf(g.fighter("p"), f) <= 4, r.quest.id); } }
   }
 });
+
+test("潛能: a thing done once gives all of it, over the cap and kept there; what can be done again stops at the cap and takes nothing back; and one may bring it into a room", async () => {
+  const { gainPot, potCap } = await import("../dist/shared/combat.js"), { claimChecks } = await import("../dist/shared/journal.js"), { C } = await import("../dist/shared/content.js"), { Game } = await import("../dist/shared/game.js");
+  const g = new Game("潛能", 53); g.addPlayer("p", "x"); g.apply({ type: "create", player: "p", name: "阿甲", race: "human", gender: "male", roll: 5, total: true });
+  const p = g.players.get("p"), m = p.martial, q = C.quests.get("cs-yikouqi"), at = g.npcs.get(q.giver);
+  m.exp = 123; m.pot = 212; p.x = at.x; p.y = at.y;
+  m.quests = { list: [{ id: q.id, progress: 1, end: Object.keys(q.endings)[0] }], done: {}, ends: {} };
+  const r = g.apply({ type: "report", player: "p", target: at.def?.name ?? C.npcs.get(q.giver).name }); assert.ok(r.ok, r.message);
+  const gave = m.pot - 212; assert.ok(gave >= 200, String(gave)); assert.ok(m.pot > potCap(m)); assert.ok(r.message.includes(`${gave} 點潛能`), r.message); assert.doesNotMatch(r.message, /滿了/);
+  const held = m.pot; assert.equal(gainPot(m, 30), 0); assert.equal(m.pot, held);
+  m.pot = potCap(m) - 5; assert.equal(gainPot(m, 30), 5);
+  const pot = () => claimChecks(p).find((x) => x.label === "潛能"); m.pot = held; assert.ok(pot().have <= pot().cap); m.quests.done = {}; assert.ok(pot().have > pot().cap * 1.1, "but not without having done it");
+});

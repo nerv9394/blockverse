@@ -1,6 +1,9 @@
 // Where every place of the country stands (world generation 54): cells east and south of 青石鎮's square. The seed moves each of them a little (SITE_STRAY in places.ts), and one that
 // finds no room goes to the nearest spot that has. A new place needs a line here or a `scatter` of its own. Changing a line means a new world generation.
 export const SITES: Record<string, [x: number, y: number]> = {
+  "beihai": [-52, -248],
+  "moheyanqi": [-372, -66],
+  "taohuaxi": [-104, 176],
   "mohuacun-5": [40, 42],
   "xiankongdao-5": [66, 60],
   "wohugou": [-36, 32],

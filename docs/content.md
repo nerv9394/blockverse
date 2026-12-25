@@ -650,3 +650,12 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 ## Lessons for beginners (owner 2026-12-25: "ok" to lighter ones)
 - A lesson took 8 to 27 精 whatever one's rank, so at 1,049 經驗 1,084 潛能 lay unspent. `lessonCost(attrs, exp)`: three tenths up to 1,000 經驗, the whole from 8,000, a straight line between; books too.
 - The red button says 專心學… and goes on until the 精 is gone (about 24 lessons), up to 3,000 經驗, then offers sleep at one's master's. It stops where one's arts are three quarters of what one's 經驗 allows.
+
+## 《寄不到的信》 (2026-12-25; owner: 「先發展故事」): six tales, no fight, places, people and words all in data/letters.ts
+- 老驛卒 at 青石鎮's east gate has six letters left that he could not deliver. `xin-1..6`, 900 / 3,000 / 8,000 / 16,000 / 30,000 / 50,000 經驗, so they also bridge the stretch after the newcomer's road
+  (red leads to the first). Three endings each. They send one into each part of the new country:
+  桂花 (清平市集; 《古詩十九首》), 雁 (長安, then 北海; 蘇武, 《漢書》), 馬 (莫賀延磧; 玄奘, 《大慈恩寺三藏法師傳》), 桃枝 (桃花源記), 鳥 (東海; 精衛, 《山海經》), 門 (蘇州; our own).
+- He knows the letters by the pictures in their corners because he cannot read. The sixth says so; before that one sees him hold a letter upside down. His own letters to his daughter were blank sheets, and she read
+  them all. The shepherd and the monk are never named.
+- The first is tied to the wild sight 荒村, whose wall says 「往南去了，桂花別等」.
+- Keepsake 老驛卒的皮袋 (`youdai`). Six lines in 《長生錄》. A picture of their own for 北海, the desert and 桃花源 is still to be drafted.

@@ -16,7 +16,7 @@ for (const q of C.quests.list().filter((x) => "tale" in x.goal && x.id.startsWit
     const dark = () => { while (!clockAt(g.time).night) g.time++; };
     if (C.npcs.get(q.giver).night) dark();
     at(q.giver);
-    const r = g.apply({ type: "ask", player: "p", target: C.npcs.get(q.giver).name, topic: q.askTopic.split("|")[0] }, 0);
+    const r = g.apply({ type: "ask", player: "p", target: C.npcs.get(q.giver).name, topic: (q.askTopic ?? "任務").split("|")[0] }, 0);
     const act = () => m.quests?.list?.find((x) => x.id === q.id);
     if (!act()) throw new Error(`${q.id} not offered: ${r.message}`);
     const go = (i) => { // stand where choice i of this stage can be made

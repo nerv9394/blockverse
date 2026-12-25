@@ -51,6 +51,8 @@ export interface PlaceDef extends Rec {
   /** An interior (圖中圖, owner 2026-12-16): not on the world map but in a pocket of its own far away, reached only
    *  through cells whose legend has `to`. Its edges must be walls or doors. */
   inside?: boolean;
+  /** No road leads there: one finds it by its 座標. */
+  alone?: boolean;
   /** Lies in cloud on every map (rules/atlas.ts). */
   misty?: boolean;
   /** Not on the old map-maker's map before this errand is done; `hidden`: and nothing says that it is missing. */
@@ -153,7 +155,7 @@ export class PlaceLayout {
     type End = { x: number; y: number };
     const ends: { at: End[]; ways: [number, number][] }[] = [], far = (a: End, b: End) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
     ends.push({ at: (Object.entries(start.def.gates ?? {}) as [Side, End][]).map(([side, g]) => ({ x: start.origin.x + g.x + SIDE[side][0], y: start.origin.y + g.y + SIDE[side][1] })), ways: [] });
-    const rest = this.placed.filter((p) => p.def.scatter && p.def.entrance).map((p) => { const e = p.def.entrance!, [fx, fy] = SIDE[e.facing]; return { x: p.origin.x + e.x + fx, y: p.origin.y + e.y + fy }; })
+    const rest = this.placed.filter((p) => p.def.scatter && p.def.entrance && !p.def.alone).map((p) => { const e = p.def.entrance!, [fx, fy] = SIDE[e.facing]; return { x: p.origin.x + e.x + fx, y: p.origin.y + e.y + fy }; })
       .sort((a, b) => far(a, start.origin) - far(b, start.origin) || a.x - b.x || a.y - b.y);
     const join = (i: number, j: number) => {
       let best: [End, End] | null = null;

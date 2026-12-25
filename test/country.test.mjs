@@ -13,7 +13,7 @@ test("every place has a site and stands near it, and none is missing", () => {
   const ids = new Set(C.places.list().map((p) => p.id));
   for (const id of Object.keys(SITES)) assert.ok(ids.has(id), id);
   for (const s of SEEDS) {
-    const w = new World(s, 54), at = new Map(w.places.where().map((p) => [p.id, p]));
+    const w = new World(s), at = new Map(w.places.where().map((p) => [p.id, p]));
     let far = 0; for (const [id, [x, y]] of Object.entries(SITES)) { const p = at.get(id); assert.ok(p, `${id} in ${s}`); if (Math.max(Math.abs(p.x - x), Math.abs(p.y - y)) > 30) far++; }
     assert.ok(far <= 6, `${far} places far from their site in ${s}`);
     // 長安 west of 洛陽 west of 東京; 江南 south, the north north
@@ -26,7 +26,7 @@ test("towns by rank: the three capitals are the largest, a county is small", () 
   assert.ok(size("qingping") < 200); assert.ok(size("xudu") > size("qingping") && size("xudu") < size("changan"));
 });
 test("the open country has all its grounds, and small sights that are nobody's", () => {
-  const w = new World("hello", 54), seen = new Set(), sights = new Set();
+  const w = new World("hello"), seen = new Set(), sights = new Set();
   for (let x = -520; x < 320; x += 3) for (let y = -230; y < 330; y += 3) seen.add(w.base(x, y));
   for (const t of ["water", "sand", "tree", "stone", "desert", "snow", "paddy", "field", "bamboo", "reed"]) assert.ok(seen.has(t), t);
   for (let x = -520; x < 320; x++) for (let y = -230; y < 330; y++) { const c = w.wildAt(x, y); if (c) { sights.add(c.room.split("-")[1]); if (sights.size === WILDS.length) x = 999; } if (x === 999) break; }
@@ -35,7 +35,7 @@ test("the open country has all its grounds, and small sights that are nobody's",
 });
 test("蓬萊 is an island: no way on foot", () => {
   for (const s of SEEDS) {
-    const g = new Game(s, 54), w = g.world, at = w.places.findRoom("dh_penglai"), seen = new Set([`${at.x},${at.y}`]), todo = [at];
+    const g = new Game(s), w = g.world, at = w.places.findRoom("dh_penglai"), seen = new Set([`${at.x},${at.y}`]), todo = [at];
     while (todo.length && seen.size < 200) { const p = todo.pop(); for (const [dx, dy] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) { const q = { x: p.x + dx, y: p.y + dy }, k = `${q.x},${q.y}`; if (!seen.has(k) && C.tiles.get(w.get(q.x, q.y)).walkable) { seen.add(k); todo.push(q); } } }
     assert.ok(seen.size < 10, s);
   }

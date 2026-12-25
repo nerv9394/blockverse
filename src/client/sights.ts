@@ -15,7 +15,8 @@ export type Who = (typeof PEOPLE)[number];
 /** Places with a picture of their own (owner 2026-12-24: 「之後不同的特別場地會有特有的畫」): the Chinese name of the room, or 「地方|房間」, and the picture. */
 const OWN: Record<string, (typeof PLACES)[number]> = { 聚義廳: "juyi", "赤壁|長江": "chibi", "赤壁|曹營水寨": "chibi", "赤壁|江心": "chibi", "赤壁|南岸": "chibi", "赤壁|江邊碼頭": "chibi",
   斜月三星洞: "lingtai", "靈臺方寸山|洞府外": "lingtai", "靈臺方寸山|山崖": "lingtai",
-  "東海之濱|蓬萊閣": "penglai", "五莊觀|人參果園": "renshen", "五丈原|中軍帳": "wuzhang", "隆中|草廬前": "caolu", "隆中|柴門": "caolu", "崑崙山|登天石階": "tianjie", "應天府|號舍": "haoshe", "朝歌|炮烙銅柱": "palace" };
+  "東海之濱|蓬萊閣": "penglai", "五莊觀|人參果園": "renshen", "五丈原|中軍帳": "wuzhang", "隆中|草廬前": "caolu", "隆中|柴門": "caolu", "崑崙山|登天石階": "tianjie", "應天府|號舍": "haoshe", "朝歌|炮烙銅柱": "palace",
+  "北海|冰湖": "yuan_snow", "北海|北海邊": "yuan_snow", "北海|雪野": "yuan_snow", "北海|羊圈": "yuan_snow", "北海|氈帳": "yuan_snow", "莫賀延磧|沙河": "desert", "莫賀延磧|野馬泉": "desert", "莫賀延磧|泉水": "desert", "莫賀延磧|第四烽": "desert", "桃花溪|溪水盡頭": "tao", "桃花溪|桃花林": "tao", "桃花溪|桃花溪": "tao", "桃花溪|武陵溪口": "tao", "桃花溪|溪邊草地": "tao", "桃花源|良田": "village", "桃花源|田間小路": "village", "桃花源|池塘": "village", "桃花源|豁然開朗處": "village" };
 
 const PLAIN: Record<Subject, (typeof PLACES)[number][]> = {
   peak: ["shan"], hills: ["hills"], sea: ["sea"], river: ["jiang"], lake: ["lake"], gate: ["gate"], street: ["street"], square: ["square"], hall: ["hall"], palace: ["palace"], temple: ["temple"],
@@ -37,6 +38,7 @@ export function pictureOf(name: string, desc: string, place: string, kind: strin
 
 /** Who is told by what: read off his Chinese name, tags and looks. The first that fits. No faces are painted; each has the thing he goes with. */
 const WHO: [RegExp, Who][] = [
+  [/^(老驛卒|牧羊的漢使)$/, "lao"], [/^精衛$/, "qin"],
   [/^抱孩子的婦人$/, "mu"], [/^剛進鎮的年輕人$/, "hl1"], [/^守橋的青年$/, "hl2"], [/^藥市裡的漢子$/, "hl3"], [/^黑頭髮的鏢師$/, "hl4"], [/^門檻外的老人$/, "hl5"], [/^種樹的老人$/, "hl6"], [/^石凳上的老人$/, "hl7"],
   [/^(展昭|白玉堂|歐陽春|丁兆蘭|丁兆蕙|丁月華|盧方|韓彰|徐慶|智化|艾虎|沈仲元|沙龍|虬髯客|紅線|聶隱娘|磨勒|燕赤霞|武松|燕青|秦瓊|荊軻|俠|劍客)|俠$/, "xia"],
   [/^(馬強|鄧車|龐昱|華雄|祝彪|周進|牛二|蔣門神|李鬼|西門慶|毛太公|柴桂|趙大|牛魔王|孟獲|方臘|襄陽王)|董超|薛霸|夜叉/, "dao"],

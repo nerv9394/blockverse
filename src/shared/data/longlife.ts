@@ -27,6 +27,7 @@ export const THREAD: { id: string; sign: string; hou?: true }[] = [
 
 export const LONGLIFE: LongVolume[] = [
   { id: "wu", name: "習武", about: "有了力氣，要拿它做什麼？", notes: [
+    { quest: "xin-1", line: "信不會錯，是人搬了。她換了個地方等。" },
     { quest: "wang-dogs", line: "練武的第一件事，不是打贏，是敢站在那裡。" },
     { quest: "la-shoushu", line: "無他，手熟而已。可是手熟，要用一輩子去換。" },
     { quest: "wd-mozhen", line: "一根鐵杵磨成一根針。那個老婆婆，磨了多久？" },
@@ -37,6 +38,7 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "cs-yikouqi", line: "打拳的老人說：練到頂，也不過是老得比別人慢一點。" },
   ] },
   { id: "shou", name: "求壽", about: "再給我三年。", notes: [
+    { quest: "xin-4", line: "那裡的人也會老。他們只是沒有數。" },
     { quest: "huatuo-herbs", line: "華佗把老虎、鹿、熊、猿、鳥的樣子教給人。牠們自己，倒沒有一隻想過要長壽。" },
     { quest: "lv-huangliang", line: "一鍋黃粱還沒有煮熟，你已經過完了一輩子。" },
     { quest: "nk-nanke", line: "二十年富貴，挖開來看，是一窩螞蟻。螞蟻們很忙。" },
@@ -59,6 +61,7 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "cs-changdeng", line: "他一天比一天年輕。她把凳子擦得很亮。" },
   ] },
   { id: "dao", name: "問道", about: "山很高，路只有一個人寬。", notes: [
+    { quest: "xin-3", line: "迷了路，就放開韁繩。難的是放開。" },
     { quest: "puti-qiudao", line: "祖師打了你三下。求長生的人，先要聽得懂別人不說的話。" },
     { quest: "luo-jingzuo", line: "坐下來，比站著打三天還難。" },
     { quest: "dh-shishi", line: "你替三千年後的人想了一想。漢鍾離說，這就夠了。" },
@@ -71,6 +74,9 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "cs-shijie", line: "石階走到一半，重的不是腳。" },
   ] },
   { id: "cheng", name: "長成", about: "走得上去，也要走得回來。", notes: [
+    { quest: "xin-6", line: "二十六封白紙，一個字也沒有漏掉。" },
+    { quest: "xin-5", line: "海填不滿，牠知道。飯在鍋裡，牠也知道。" },
+    { quest: "xin-2", line: "十九年，杖上的毛都掉光了。他問的是，她好不好。" },
     { quest: "fs-mohuitou", line: "姜子牙說，當年他只走了三步，就回了頭。" },
     { quest: "fs-fengshen", line: "三百六十五個人成了神。封神的那一個，把自己忘了。" },
     { quest: "fs-mingzi", line: "長生的人，也怕沒有人記得名字。" },

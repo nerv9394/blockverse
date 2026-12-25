@@ -275,3 +275,6 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
 
 ## World generation 55 (2026-12-25)
 - One seam of iron (`LODE` in data/wilds.ts, placed by `World.lode`) 14 to 30 steps from the first town in every world, on ground one can walk to: in the usual world the nearest was 92 steps off. Tested on 40 seeds.
+
+## World generation 56 (2026-12-25)
+- 北海 (snow), 莫賀延磧 (desert), 桃花溪 with 桃花源 behind a door in its hill: data/letters.ts. `PlaceDef.alone`: no road is laid there. 桃花溪 is not on the old man's map and nothing says so (`blank.hidden`).

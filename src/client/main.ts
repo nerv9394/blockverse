@@ -2711,7 +2711,8 @@ function mainChips(): Chip[] {
   else if (can.length) now.unshift({ label: tr("怎麼辦？（{0}）", can.length), cls: "primary", onTap: () => {
     const q = C.quests.get(can[0].quest)!, act = actives(m.quests).find((x) => x.id === q.id)!;
     const st = "tale" in q.goal ? q.goal.tale.stages[act.stage ?? 0] : undefined;
-    menuTitle = q.name; popNote = [st?.text, game.goalOf(q, 0, m)].filter(Boolean).join("\n");
+    menuTitle = q.name; const goal = game.goalOf(q, 0, m);
+    popNote = [st?.text, st?.text ? goal.replace(st.hint, "").trim() : goal].filter(Boolean).join("\n"); // (what sent one here need not be said once one is here)
     setChips([...can.map((x) => ({ label: x.c.do + (x.c.money ? tr("（{0}）", formatMoney(x.c.money)) : ""), cls: "primary line", onTap: pick(x) })), back]);
   } });
   // just taken, and its giver still here: how hard to make it

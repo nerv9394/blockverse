@@ -641,3 +641,8 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 
 ## 《描一張圖》 (`dt-0`, 2026-12-25)
 - 畫地圖的老人 ~描圖 / 全圖: count the steps to 景陽岡's wine shop and to 茉花村's ferry, then say how to draw them. Two endings, no fight, 江湖全圖 either way. It comes before 《空白處》 and hints at her.
+
+## The people and beasts of the new country (world generation 54, 2026-12-25)
+- `data/countryfolk.ts`: 22 townsfolk who only talk (each with two idle lines and one topic of their own; no errands: 「not written to fill a count」), four coach houses, and ten beasts at home in one region
+  (`home: { near: [x, y] }`): 野駱駝 and 黃沙狼 in 西域, 雪狼, 大羆 and 駮 in 北地, 貘 and 白猿 in 巴蜀, 兕 and 豬婆龍 in 荊楚, 老玳瑁 on the coast. 駮 and 兕 are from 《山海經》.
+- `node tools/review.mjs reach`: all 267 chapters can be walked to in three seeds. Not reached by design: 祝家莊's three (after the siege), 沖霄樓, 蓬萊, and two rooms behind doors.

@@ -1,6 +1,7 @@
 // Hand-made places laid over the seed world (towns now; sect grounds and other sites later).
 // A place shows in worlds whose generation is between `since` and `until`: changing what a world of some
 // generation contains needs a new generation (CURRENT_GEN in world.ts), so old worlds stay the same.
+import { growTowns } from "./towns.js";
 import type { PlaceDef, RoadStyle, RoomText } from "../places.js";
 
 const QINGSHI_ROOMS: Record<string, RoomText> = {
@@ -1087,9 +1088,11 @@ PLACES.push({
 // ---------- world generation 23: 東海 蓬萊 (《東遊記》 八仙過海) and 勞山 (《聊齋志異·勞山道士》) ----------
 PLACES.push({
   id: "donghai", name: "東海之濱", kind: "scene", since: 23,
-  origin: { x: 110, y: 40 }, spawn: { x: 0, y: 2 },
-  scatter: { minDist: 40, maxDist: 80 }, entrance: { x: 0, y: 3, facing: "s" },
-  rows: [
+  origin: { x: 110, y: 40 }, spawn: { x: 0, y: 3 },
+  scatter: { minDist: 40, maxDist: 80 }, entrance: { x: 0, y: 4, facing: "s" },
+  rows: [ // (sea on its landward side too, or one could walk to the island)
+    "~~~~~~~~~",
+    "~~~~~~~~~",
     "~~~PPP~~~",
     "~~~~~~~~~",
     "~~~~~~~~~",
@@ -4544,3 +4547,4 @@ PLACES.push({
 // data」), so records that ended at an older generation are dropped here: the ones above serve only as the base the newer
 // copies are made from. Ids of the records kept never change (a place's scatter order follows the list). ----------
 for (let i = PLACES.length - 1; i >= 0; i--) if (PLACES[i].until !== undefined) PLACES.splice(i, 1);
+growTowns(PLACES);

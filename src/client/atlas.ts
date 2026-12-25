@@ -1,12 +1,13 @@
 // 江湖全圖, painted in ink on the spot from the world itself (rules/atlas.ts says what may be seen). The ground is painted once for a world, a sky and what one knows;
 // names and marks are written over it at every move, so they stay the same size however near one looks.
-import { fbm, hash2 } from "../shared/noise.js";
+import { hash2 } from "../shared/noise.js";
+import { generateTile } from "../shared/world.js";
 import { TROD, trodSpot, type Goal, type Mark } from "../shared/rules/atlas.js";
 import type { Game, Player } from "../shared/game.js";
 import { C } from "../shared/content.js";
 
 type Ctx = CanvasRenderingContext2D;
-/** Pixels of the painted ground to a cell, and cells between two soundings of the land. */
+/** Pixels of the painted ground to a cell. */
 const PX = 2, STEP = 4;
 const canvas = (w: number, h: number): [HTMLCanvasElement, Ctx] => { const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return [c, c.getContext("2d")!]; };
 const rgb = (s: string): [number, number, number] => { const [, c] = canvas(1, 1); c.fillStyle = s; c.fillRect(0, 0, 1, 1); const d = c.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2]]; };
@@ -21,40 +22,44 @@ function paintLand(g: Game, ink: number[], paper: number[], dark: boolean, key: 
   const at = g.world.places.where().filter((w) => !C.places.get(w.id)?.inside), pad = 70, seed = g.world.seed;
   const x0 = Math.floor((Math.min(...at.map((p) => p.x)) - pad) / STEP) * STEP, y0 = Math.floor((Math.min(...at.map((p) => p.y)) - pad) / STEP) * STEP;
   const w = Math.ceil((Math.max(...at.map((p) => p.x)) + pad - x0) / STEP) * STEP, h = Math.ceil((Math.max(...at.map((p) => p.y)) + pad - y0) / STEP) * STEP;
-  const nx = w / STEP + 1, ny = h / STEP + 1, high = new Float32Array(nx * ny);
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) high[j * nx + i] = fbm(seed, x0 + i * STEP, y0 + j * STEP, 24, 4, 1);
-  const height = (x: number, y: number): number => { const i = Math.max(0, Math.min(nx - 1, Math.round((x - x0) / STEP))), j = Math.max(0, Math.min(ny - 1, Math.round((y - y0) / STEP))); return high[j * nx + i]; };
-  // washes: water deeper at its edge, the high ground greyer the higher, and all of it running out before the paper does
-  const [wash, wc] = canvas(w, h), px = wc.createImageData(w, h), sea = dark ? [96, 128, 156] : [104, 132, 146], rim = 46;
-  for (let y = 0; y < h; y++) {
-    const j = Math.min(ny - 2, Math.floor(y / STEP)), v1 = y / STEP - j;
-    for (let x = 0; x < w; x++) {
-      const i = Math.min(nx - 2, Math.floor(x / STEP)), u = x / STEP - i, k = j * nx + i, v = (high[k] * (1 - u) + high[k + 1] * u) * (1 - v1) + (high[k + nx] * (1 - u) + high[k + nx + 1] * u) * v1;
-      let c = ink, a = 0;
-      if (v < 0.39) { c = sea; a = v > 0.375 ? (0.39 - v) / 0.015 * 0.6 : 0.36 + Math.max(0, (v - 0.33) / 0.045) * 0.24; } else if (v > 0.6) a = Math.min(0.3, (v - 0.6) * 2.4);
-      if (a) { a *= Math.min(1, x / rim, y / rim, (w - x) / rim, (h - y) / rim); const at4 = (y * w + x) * 4; px.data[at4] = c[0]; px.data[at4 + 1] = c[1]; px.data[at4 + 2] = c[2]; px.data[at4 + 3] = a * 255; }
-    }
+  // what lies on each cell, read once; every wash is soft at its edge because it is painted small and drawn large
+  const kinds: Record<string, [number[], number]> = {
+    water: [dark ? [84, 122, 160] : [104, 136, 152], 0.62], stone: [ink, 0.2], ore: [ink, 0.2], snow: [dark ? [196, 208, 226] : [255, 255, 255], dark ? 0.2 : 0.9], desert: [dark ? [198, 170, 116] : [214, 184, 126], dark ? 0.26 : 0.44],
+    sand: [[206, 180, 128], dark ? 0.24 : 0.36], paddy: [[112, 164, 142], dark ? 0.26 : 0.32], field: [[198, 178, 98], dark ? 0.2 : 0.3], tree: [[86, 124, 92], 0.24], bamboo: [[92, 146, 100], 0.26], grass: [[140, 164, 120], 0.12], reed: [[178, 168, 116], 0.26],
+  };
+  const [wash, wc] = canvas(w, h), px = wc.createImageData(w, h), rim = 40, land1 = new Array<string>(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const t = land1[y * w + x] = generateTile(seed, x0 + x, y0 + y), k = kinds[t]; if (!k) continue;
+    const at4 = (y * w + x) * 4, a = k[1] * Math.min(1, x / rim, y / rim, (w - x) / rim, (h - y) / rim);
+    px.data[at4] = k[0][0]; px.data[at4 + 1] = k[0][1]; px.data[at4 + 2] = k[0][2]; px.data[at4 + 3] = a * 255;
   }
   wc.putImageData(px, 0, 0);
+  const tile = (x: number, y: number): string => land1[(Math.round(y) - y0) * w + Math.round(x) - x0] ?? "";
   const [img, ctx] = canvas(w * PX, h * PX);
-  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(wash, 0, 0, w * PX, h * PX);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+  // laid down three times a little apart, so that single trees and stones melt into one tone
+  for (const [dx, dy, al] of [[0, 0, 0.5], [2, 1, 0.34], [-1, -2, 0.34]]) { ctx.globalAlpha = al; ctx.drawImage(wash, dx, dy, w * PX, h * PX); }
+  ctx.globalAlpha = 1;
   ctx.lineCap = "round"; ctx.lineJoin = "round";
-  const line = `rgb(${ink.join(",")})`, R = (x: number, y: number, n: number) => hash2(seed, x, y, 600 + n);
+  const line = `rgb(${ink.join(",")})`, R = (x: number, y: number, n: number) => hash2(seed, x, y, 600 + n), share = (x: number, y: number, kind: string): number => { let n = 0; for (let j = -4; j <= 4; j += 2) for (let i = -4; i <= 4; i += 2) if (tile(x + i, y + j) === kind) n++; return n / 25; };
   // back to front, so that nearer hills stand before the farther ones
-  for (let y = y0 + 32; y < y0 + h - 24; y += 7) for (let x = x0 + 26; x < x0 + w - 26; x += 7) {
-    const cx = x + (R(x, y, 1) - 0.5) * 6, cy = y + (R(x, y, 2) - 0.5) * 6, v = height(cx, cy), X = (cx - x0) * PX, Y = (cy - y0) * PX;
-    if (v > 0.64 && R(x, y, 3) < 0.5) {
-      const tall = (7 + (v - 0.64) * 70 + R(x, y, 4) * 6) * PX * 0.62, half = tall * (0.62 + R(x, y, 5) * 0.3), top = X + (R(x, y, 6) - 0.5) * half * 0.5;
+  for (let y = y0 + 30; y < y0 + h - 22; y += 7) for (let x = x0 + 24; x < x0 + w - 24; x += 7) {
+    const cx = x + (R(x, y, 1) - 0.5) * 6, cy = y + (R(x, y, 2) - 0.5) * 6, t = tile(cx, cy), X = (cx - x0) * PX, Y = (cy - y0) * PX;
+    if ((t === "stone" || t === "ore") && R(x, y, 3) < 0.62) {
+      const deep = share(cx, cy, "stone"); if (deep < 0.3) continue;
+      const tall = (6 + deep * 13 + R(x, y, 4) * 6) * PX * 0.62, half = tall * (0.62 + R(x, y, 5) * 0.3), top = X + (R(x, y, 6) - 0.5) * half * 0.5;
       // the paper shows through the body; shade falls from the ridge on one side
       ctx.beginPath(); ctx.moveTo(X - half, Y); ctx.quadraticCurveTo(top - half * 0.35, Y - tall * 0.55, top, Y - tall); ctx.quadraticCurveTo(top + half * 0.4, Y - tall * 0.5, X + half, Y); ctx.closePath();
       const body = ctx.createLinearGradient(0, Y - tall, 0, Y); body.addColorStop(0, mix(paper, ink, 0.2)); body.addColorStop(1, `rgba(${paper.join(",")},0)`); ctx.fillStyle = body; ctx.globalAlpha = 0.9; ctx.fill();
       ctx.strokeStyle = line; ctx.globalAlpha = 0.62; ctx.lineWidth = 1.7; ctx.beginPath(); ctx.moveTo(X - half * 0.9, Y - tall * 0.06); ctx.quadraticCurveTo(top - half * 0.35, Y - tall * 0.55, top, Y - tall); ctx.stroke();
       ctx.globalAlpha = 0.34; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(top, Y - tall); ctx.quadraticCurveTo(top + half * 0.4, Y - tall * 0.5, X + half * 0.8, Y - tall * 0.1); ctx.stroke();
-      ctx.globalAlpha = 0.24; for (let n = 1; n < 4; n++) { const t = n / 4; ctx.beginPath(); ctx.moveTo(top + half * 0.12 * n, Y - tall * (1 - t * 0.7)); ctx.lineTo(top + half * (0.1 * n - 0.06), Y - tall * (0.72 - t * 0.6)); ctx.stroke(); }
-    } else if (v > 0.41 && v < 0.63 && fbm(seed, cx, cy, 40, 3, 2) > 0.55 && R(x, y, 7) < 0.55) {
-      for (let n = 0; n < 3; n++) { const a = X + (R(x, y, 8 + n) - 0.5) * 13, b = Y + (R(x, y, 12 + n) - 0.5) * 7; ctx.fillStyle = line; ctx.globalAlpha = 0.17 + R(x, y, 16 + n) * 0.16; ctx.beginPath(); ctx.ellipse(a, b, 2.6 + R(x, y, 20) * 1.4, 1.9, 0, 0, 7); ctx.fill(); }
-    } else if (v < 0.34 && R(x, y, 9) < 0.28) {
-      ctx.strokeStyle = line; ctx.globalAlpha = 0.2; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X - 6, Y); ctx.quadraticCurveTo(X - 3, Y - 2.5, X, Y); ctx.quadraticCurveTo(X + 3, Y + 2.5, X + 7, Y - 0.5); ctx.stroke();
+      ctx.globalAlpha = 0.24; for (let n = 1; n < 4; n++) { const u = n / 4; ctx.beginPath(); ctx.moveTo(top + half * 0.12 * n, Y - tall * (1 - u * 0.7)); ctx.lineTo(top + half * (0.1 * n - 0.06), Y - tall * (0.72 - u * 0.6)); ctx.stroke(); }
+    } else if (t === "water") {
+      if (R(x, y, 9) < 0.22) { ctx.strokeStyle = line; ctx.globalAlpha = 0.2; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X - 6, Y); ctx.quadraticCurveTo(X - 3, Y - 2.5, X, Y); ctx.quadraticCurveTo(X + 3, Y + 2.5, X + 7, Y - 0.5); ctx.stroke(); }
+    } else if (t === "desert") {
+      if (R(x, y, 9) < 0.3) { ctx.strokeStyle = line; ctx.globalAlpha = 0.16; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X - 11, Y); ctx.quadraticCurveTo(X - 2, Y - 7, X + 3, Y - 4); ctx.quadraticCurveTo(X + 8, Y - 1, X + 13, Y); ctx.stroke(); }
+    } else if (share(cx, cy, "tree") + share(cx, cy, "bamboo") > 0.17 && R(x, y, 7) < 0.6) {
+      for (let n = 0; n < 3; n++) { const a = X + (R(x, y, 8 + n) - 0.5) * 13, b = Y + (R(x, y, 12 + n) - 0.5) * 7; ctx.fillStyle = line; ctx.globalAlpha = 0.15 + R(x, y, 16 + n) * 0.14; ctx.beginPath(); ctx.ellipse(a, b, 2.6 + R(x, y, 20) * 1.4, 1.9, 0, 0, 7); ctx.fill(); }
     }
   }
   // the roads, as a brush touches them in: short, with breath between

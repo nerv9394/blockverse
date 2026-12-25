@@ -105,6 +105,20 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
 - The UI talks to a `Session` (`LocalSession`, `HostSession`, `GuestSession` in `protocol.ts`), never to
   `Game.apply` directly, so single-player and multiplayer share one code path.
 
+## The country (world generation 54, owner 2026-12-25: 「地圖詳細度有必要改進嗎」, 「還有城鎮的大小、規畫」, then "yes" to all of it in one update)
+- **Ground**: `src/shared/land.ts` reads `data/land.ts` (rivers as lines, lakes, ranges, hills, and ten regions: 西域 北地 關中 巴蜀 海濱 河北 齊魯 中原 荊楚 江南) and gives a tile for each cell, from a
+  lattice of 4 cells, kept in blocks of 16. The 黃河 and 長江, desert west, snow north, paddies south, sea east. Cells count from 青石鎮's square.
+- **Places**: `data/sites.ts` says where each stands (the seed moves it up to 4 cells, 1 for a large one; `PLACE_GAP` 12). Big ones are laid first, and one that finds no room takes the nearest spot.
+  Roads join all of them as one net (nearest neighbours, then short cuts), and go round water and rock by cost.
+- **Towns**: `data/towns.ts` is laid over data/places.ts by `growTowns`: 京城 31 × 31, 大城 about 19 to 23, 縣城 13 × 11, small places in shapes of their own. A blank in a grid lets the country show.
+  Every room that was there is still there.
+- **Small sights**: `data/wilds.ts`, 18 kinds (a deserted village, a grave, a ferry, camel bones), in half the blocks of 26 cells, by region; `World.wildAt`. Not protected, nobody lives there.
+- **Words** by region: room text ids `tile@region` (data/roomtext.ts). The sky too: `WeatherDef.where` (rain is snow in 北地, and dries up over 西域). Only what is shown: errands ask for the weather itself.
+- **Moving up** from before 54: old holes are dropped, whoever was outside the first town and not in a house wakes there, `trod` (one's own steps on 江湖全圖) starts again; arts, things, errands and the
+  whole map one was given stay. Tested in test/country.test.mjs.
+- Longer roads: a sedan chair goes 9 cells a tick, a horse 24 (rules/travel.ts); four more coach houses (長安, 洛陽, 大名府, 江州).
+- 蓬萊 has sea all round it (tested): in some worlds one could have walked there.
+
 ## Languages (owner 2026-12-11: support multilingual, only one language for now)
 - `src/shared/i18n.ts`: the text as written (zh-Hant, 台灣書面語) is the key. Code lines a player reads go through
   `tr("原文{0}", arg)` (imported as `t as tr`); arguments that are words (directions, channel names, ranks, limbs,

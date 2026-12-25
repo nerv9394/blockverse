@@ -11,6 +11,13 @@ export const TILES: TileDef[] = [
   { id: "ore",    name: "鐵礦", paint: "ore",   glyph: "◆", color: "#e6b07c", bg: "#5f7074", walkable: false, drop: "iron",   hardness: 4, regrow: 576 },
   // a vein of 靈石: only a 修士 senses and digs it (world generation 39, 靈石礦脈)
   { id: "lingkuang", name: "靈石礦", paint: "ore", glyph: "◇", color: "#c3f0f2", bg: "#47697a", walkable: false, drop: "lingshi", hardness: 5, regrow: 576, cultivator: true, mine: true },
+  // the country's own ground (land.ts, since generation 54)
+  { id: "snow",   name: "雪地",   paint: "snow", glyph: "·", color: "#b9c6cf", bg: "#dfe6ea", walkable: true,  drop: null, hardness: 0 },
+  { id: "desert", name: "沙漠",   paint: "desert", glyph: "∴", color: "#b98f4e", bg: "#dcbf86", walkable: true, drop: "sand", hardness: 1 },
+  { id: "paddy",  name: "水田",   paint: "paddy", glyph: "≈", color: "#6f9a76", bg: "#a9c4ae", walkable: true, drop: null, hardness: 0 },
+  { id: "field",  name: "田地",   paint: "field", glyph: "=", color: "#a08a4c", bg: "#c9ba80", walkable: true, drop: null, hardness: 0 },
+  { id: "bamboo", name: "竹林",   paint: "bamboo", glyph: "∥", color: "#6fa07a", bg: "#8fb58e", walkable: false, drop: "wood", hardness: 1, regrow: 144 },
+  { id: "reed",   name: "蘆葦",   paint: "reed", glyph: "ψ", color: "#a59763", bg: "#c4bd92", walkable: true, drop: null, hardness: 0 },
   { id: "dirt",   name: "泥", paint: "dirt",     glyph: "·", color: "#8f7152", bg: "#6a5342", walkable: true,  drop: null,     hardness: 0 },
   { id: "planks", name: "木板", paint: "wood",   glyph: "≡", color: "#5a3f28", bg: "#a98356", walkable: false, drop: "planks", hardness: 2 },
   { id: "brick",  name: "石磚", paint: "wall",   glyph: "▦", color: "#4a5456", bg: "#97a09d", walkable: false, drop: "brick",  hardness: 3 },

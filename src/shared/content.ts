@@ -42,11 +42,12 @@ import { ITEMS } from "./data/items.js";
 import { RECIPES } from "./data/recipes.js";
 import { GENDERS, RACES } from "./data/races.js";
 import { SKILLS } from "./data/skills.js";
+import { COUNTRYFOLK } from "./data/countryfolk.js";
 import { COMMON_TOPICS, NPCS, NPCS_MORE } from "./data/npcs.js";
 import { FIRST_SIGHT } from "./data/firstsight.js";
 
 /** How the map paints a square (client/squares.ts); one with a sign of its own (客 藥 鐵…) needs none. */
-export type TilePaint = "none" | "grass" | "sand" | "dirt" | "road" | "water" | "tree" | "rock" | "ore" | "wood" | "wall" | "house" | "fence" | "glass" | "trap" | "ring";
+export type TilePaint = "none" | "grass" | "sand" | "dirt" | "road" | "water" | "tree" | "rock" | "ore" | "wood" | "wall" | "house" | "fence" | "glass" | "trap" | "ring" | "snow" | "desert" | "paddy" | "field" | "bamboo" | "reed";
 export interface TileDef {
   id: string;
   name: string;        // shown to players
@@ -165,7 +166,7 @@ export const C = {
   races: new Registry<RaceDef>("races", RACES),
   genders: new Registry<GenderDef>("genders", GENDERS),
   skills: new Registry<SkillDef>("skills", SKILLS),
-  npcs: new Registry<NpcDef>("npcs", [...NPCS, ...NPCS_MORE].map((n) => {
+  npcs: new Registry<NpcDef>("npcs", [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK].map((n) => {
     const own = Object.entries(FIRST_SIGHT).filter(([, l]) => l[n.id]).map(([race, l]) => [race, l[n.id]!]);
     return own.length ? { ...n, greets: Object.fromEntries(own) } : n;
   })),
@@ -237,7 +238,7 @@ export function checkContent(): string[] {
   need(C.npcs.list().some((n) => n.sagas), "sagas: nobody tells them");
   for (const n of C.npcs.list()) if (n.ally?.way === "power") need(!!n.ally.degree && C.degrees.has(n.ally.degree), `npc ${n.id}: ally degree ${n.ally.degree}`);
   for (const i of C.items.list()) if (i.weapon) need(!!C.skills.find((s) => !s.basic && s.weapon === i.weapon!.kind), `item ${i.id}: no skill for weapon ${i.weapon.kind}`);
-  for (const t of C.roomtexts.list()) need(C.tiles.has(t.id) && t.names.length > 0 && t.descs.length > 0, `roomtext ${t.id}`);
+  for (const t of C.roomtexts.list()) need(C.tiles.has(t.id.split("@")[0]) && t.names.length > 0 && t.descs.length > 0, `roomtext ${t.id}`);
   need(C.shichen.size === 12, "shichen: need exactly 12");
   const cond = (id: string | undefined, what: string) => { if (id) need(C.conditions.has(id), `${what}: condition ${id}`); };
   for (const i of C.items.list()) { cond(i.food?.condition?.id, `item ${i.id}`); cond(i.food?.cure, `item ${i.id}`); }

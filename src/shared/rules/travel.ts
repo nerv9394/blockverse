@@ -10,10 +10,10 @@ import { t as tr } from "../i18n.js";
 
 export interface TravelMode { name: string; perCell: number; speed: number; qi: number; jing: number }
 /** 文 a cell of road, cells a heartbeat, and the share of the road's cells a ride shakes out of 氣 and 精 (paid on arrival:
- *  so many cells for one point; 0 = none). */
+ *  so many cells for one point; 0 = none). Cheaper and quicker by the cell since the country grew (generation 54). */
 export const TRAVEL: Record<"jiao" | "ma", TravelMode> = {
-  jiao: { name: "坐轎", perCell: 5, speed: 3, qi: 0, jing: 0 },
-  ma: { name: "騎馬", perCell: 2, speed: 8, qi: 3, jing: 6 },
+  jiao: { name: "坐轎", perCell: 2, speed: 9, qi: 0, jing: 0 },
+  ma: { name: "騎馬", perCell: 1, speed: 24, qi: 10, jing: 20 },
 };
 
 /** The 車馬行 in the player's room, if any. */

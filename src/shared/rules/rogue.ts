@@ -27,6 +27,7 @@ export const FINDS: Record<string, [string, number][]> = {
   dirt: [["caoyao", 0.15]],
   sand: [["caoyao", 0.05]],
   tree: [["lingzhi", 0.03], ["caoyao", 0.2]],
+  bamboo: [["lingzhi", 0.03], ["caoyao", 0.2]], field: [["caoyao", 0.12]], paddy: [["caoyao", 0.12]], reed: [["caoyao", 0.12]], snow: [["lingzhi", 0.03]], desert: [["lingzhi", 0.01]],
 };
 
 const key = (x: number, y: number) => `${x},${y}`;

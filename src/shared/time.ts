@@ -10,6 +10,7 @@ const START_MINUTE = 8 * 60;
 
 import { C } from "./content.js";
 import { hash2 } from "./noise.js";
+import { regionOf } from "./land.js";
 
 import { t as tr } from "./i18n.js";
 /** One of the twelve 時辰 (C.shichen, in order from 子). */
@@ -63,8 +64,15 @@ export function weatherAt(seed: number, time: number): { id: string; name: strin
   for (const w of all) { r -= w.weight; if (r < 0) return w; }
   return all[all.length - 1];
 }
-/** The weather's line for a room under the open sky. */
-export function weatherLine(seed: number, time: number): string {
+/** The weather as it looks at this spot: its name, and whose picture it has (WeatherDef.where). */
+export function weatherSeen(seed: number, time: number, x: number, y: number): { name: string; as: string; sky: string } | undefined {
+  const w = weatherAt(seed, time); if (!w) return undefined;
+  const h = (w as { where?: Record<string, { name: string; as: string; sky: string }> }).where?.[regionOf(x, y).id];
+  return h ? { name: tr(h.name), as: h.as, sky: tr(h.sky) } : { name: w.name, as: w.id, sky: clockAt(time).night && w.nightSky ? w.nightSky : w.sky };
+}
+/** The weather's line for a room under the open sky, or for a spot of the country. */
+export function weatherLine(seed: number, time: number, at?: { x: number; y: number }): string {
+  if (at) return weatherSeen(seed, time, at.x, at.y)?.sky ?? "";
   const w = weatherAt(seed, time);
   if (!w) return "";
   return clockAt(time).night && w.nightSky ? w.nightSky : w.sky;

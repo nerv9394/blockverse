@@ -1,5 +1,8 @@
-import { fbm, hash2, seedFromText } from "./noise.js";
-import { PlaceLayout, type PlaceCell } from "./places.js";
+import { WILDS } from "./data/wilds.js";
+import { landTile, regionOf } from "./land.js";
+import { hash2, seedFromText } from "./noise.js";
+import { t as tr } from "./i18n.js";
+import { PlaceLayout, inPocket, type PlaceCell, type RoomText } from "./places.js";
 import { ROAD_STYLE } from "./data/places.js";
 
 /** World generation version. 1: wild only. 2: adds the starting town 青石鎮 at the centre.
@@ -45,24 +48,21 @@ import { ROAD_STYLE } from "./data/places.js";
  * 43: 開封府 and 陳州 (三俠五義: 包公, the 清官 road).
  * 44: 皇城 (the throne).
  * 45: 東京 (one great city for 東京校場, 開封府 and 皇城), and rooms nobody could step into mended.
- * 46: 圖中圖: 大內 and 開封府衙 as interiors behind their doors in 東京. */
-export const CURRENT_GEN = 53;
+ * 46: 圖中圖: 大內 and 開封府衙 as interiors behind their doors in 東京.
+ * 54: one country (land.ts): rivers, ranges, desert, snow, the south, the sea; every place where it belongs (data/sites.ts); towns by rank (data/towns.ts); roads joined. */
+export const CURRENT_GEN = 54;
 
-/** Terrain from the seed alone. Same seed + same (x, y) => same tile, everywhere. */
-export function generateTile(seed: number, x: number, y: number): string {
-  const height = fbm(seed, x, y, 24, 4, 1);
-  const moisture = fbm(seed, x, y, 40, 3, 2);
-  if (height < 0.36) return "water";
-  if (height < 0.40) return "sand";
-  if (height > 0.66) {
-    return hash2(seed, x, y, 7) < 0.06 ? "ore" : "stone";
-  }
-  const treeChance = moisture > 0.55 ? 0.28 : 0.05;
-  if (hash2(seed, x, y, 3) < treeChance) return "tree";
-  return "grass";
-}
+/** Terrain from the seed alone (land.ts). Same seed + same (x, y) => same tile, everywhere. */
+export const generateTile = (seed: number, x: number, y: number): string => landTile(seed, x, y);
 
 export const key = (x: number, y: number) => `${x},${y}`;
+
+/** A small sight of the open country (data/wilds.ts): the regions it may lie in, and its grid like a place's. */
+export interface WildSight { id: string; in: string[]; rows: string[]; legend: Record<string, { tile: string; room: string }>; rooms: Record<string, RoomText> }
+/** Cells a side of the blocks that may hold one, and how many of the blocks do. */
+export const WILD_BLOCK = 26;
+const WILD_SHARE = 0.5;
+const OPEN_GROUND = new Set(["grass", "field", "paddy", "desert", "snow", "sand", "reed", "tree", "bamboo"]);
 
 /** A world = seed + the tiles players have changed. Only changes are ever saved. */
 export class World {
@@ -86,9 +86,37 @@ export class World {
     return this.gen >= 2 ? this.places.at(x, y) : null;
   }
 
+  private sights = new Map<number, { x: number; y: number; def: WildSight } | null>();
+  /** The small sight of the open country on this cell, if any: like a place's cell, but nobody's and not protected. */
+  wildAt(x: number, y: number): PlaceCell | null {
+    if (this.gen < 54 || inPocket(y)) return null;
+    const bx = Math.floor(x / WILD_BLOCK), by = Math.floor(y / WILD_BLOCK), k = bx * 100_003 + by, h = (n: number) => hash2(this.seed, bx, by, 540 + n);
+    let s = this.sights.get(k);
+    if (s === undefined) {
+      s = null;
+      const pick = h(0) < WILD_SHARE ? WILDS.filter((w) => w.in.includes(regionOf((bx + 0.5) * WILD_BLOCK, (by + 0.5) * WILD_BLOCK).id)) : [];
+      const def = pick[Math.floor(h(1) * pick.length)];
+      if (def) {
+        const w = def.rows[0].length, t = def.rows.length;
+        // a few tries for open ground that no place or road takes
+        for (let n = 2; n < 12 && !s; n += 2) {
+          const ox = bx * WILD_BLOCK + 1 + Math.floor(h(n) * (WILD_BLOCK - w - 2)), oy = by * WILD_BLOCK + 1 + Math.floor(h(n + 1) * (WILD_BLOCK - t - 2));
+          let ok = true;
+          for (let j = -1; j <= t && ok; j++) for (let i = -1; i <= w; i++) if (this.places.at(ox + i, oy + j) || !OPEN_GROUND.has(generateTile(this.seed, ox + i, oy + j))) { ok = false; break; }
+          if (ok) s = { x: ox, y: oy, def };
+        }
+      }
+      this.sights.set(k, s);
+    }
+    const c = s?.def.legend[s.def.rows[y - s.y]?.[x - s.x] ?? " "];
+    if (!c) return null;
+    const text = s!.def.rooms[c.room];
+    return { tile: c.tile, room: `wild-${s!.def.id}-${c.room}`, text: { name: tr(text.name), desc: tr(text.desc) } };
+  }
+
   /** The tile before any player changes. */
   base(x: number, y: number): string {
-    return this.placeAt(x, y)?.tile ?? generateTile(this.seed, x, y);
+    return this.placeAt(x, y)?.tile ?? this.wildAt(x, y)?.tile ?? generateTile(this.seed, x, y);
   }
 
   /** Inside a protected hand-made place (a town)? */

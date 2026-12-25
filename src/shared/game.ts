@@ -4,6 +4,7 @@ import type { PerformDef } from "./skills.js";
 import { FORMS, SEEN_THROUGH, STALE, STALE_MAX, counterOf, formOf, type Form, type Grade } from "./forms.js";
 import { asYou } from "./english.js";
 import { C, DUG_TILE } from "./content.js";
+import { inPocket } from "./places.js";
 import { CURRENT_GEN, World, key } from "./world.js";
 import { NAME_MAX, nameCut, checkDesc, checkName, readTraits, rollAttributes, traitBonus, traitNames, traitPerk, type Character } from "./character.js";
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
@@ -524,10 +525,14 @@ export class Game {
       // a building this world's town lacks (gen-2 towns have no 武館 / 茶館 / 城隍廟): wait where people start
       return places.findTile(n.home.tile) ?? places.spawnSpot();
     }
-    const gate = places.gateSpot(n.home.gate);
-    if (!gate) return null;
-    const [dx, dy] = DELTA[n.home.gate];
-    const cx = gate.x + dx * n.home.dist, cy = gate.y + dy * n.home.dist;
+    let cx: number, cy: number;
+    if ("near" in n.home) [cx, cy] = n.home.near;
+    else {
+      const gate = places.gateSpot(n.home.gate);
+      if (!gate) return null;
+      const [dx, dy] = DELTA[n.home.gate];
+      cx = gate.x + dx * n.home.dist; cy = gate.y + dy * n.home.dist;
+    }
     const known = this.wildHomes.get(n.id);
     if (known !== undefined) return known;
     // not beside one that attacks, nor one that attacks beside others: in some worlds 九尾狐 lived on 鹿蜀's own cell, and whoever
@@ -541,6 +546,8 @@ export class Game {
         if (Math.max(Math.abs(ox), Math.abs(oy)) !== r) continue;
         const x = cx + ox, y = cy + oy;
         if (this.world.isTown(x, y) || !isWalkable(this.world.base(x, y))) continue;
+        // (not a clearing nobody can get into)
+        if (Object.values(DELTA).filter(([a, b]) => isWalkable(this.world.base(x + a, y + b))).length < 2) continue;
         any ??= { x, y };
         if (apart(x, y)) { at = { x, y }; break search; }
       }
@@ -2262,7 +2269,7 @@ export class Game {
     }
     // one that lives outside the gates and is farther from home than it ever roams: its home has moved since the save
     for (const n of g.npcs.values()) {
-      const def = C.npcs.get(n.id)!, home = "gate" in def.home && !n.ally ? g.homeOf(def) : null;
+      const def = C.npcs.get(n.id)!, home = ("gate" in def.home || "near" in def.home) && !n.ally ? g.homeOf(def) : null;
       if (home && Math.max(Math.abs(n.x - home.x), Math.abs(n.y - home.y)) > (def.wander?.radius ?? 0)) { n.x = home.x; n.y = home.y; }
     }
     // characters made before v0.5 get 武者 stats now
@@ -2280,12 +2287,17 @@ export class Game {
     const g = Game.load({ ...data, gen: CURRENT_GEN, journal: [], npcs: [] });
     g.upgraded = true;
     const covered = (k: string) => { const [x, y] = k.split(",").map(Number); return !!g.world.placeAt(x, y); };
-    for (const k of [...g.world.edits.keys()]) if (covered(k)) g.world.edits.delete(k);
+    // (from before generation 54 the whole country lies otherwise: holes dug in the old ground mean nothing in the new)
+    const moved = (data.gen ?? 1) < 54, home = g.world.places.spawnSpot();
+    for (const [k, t] of [...g.world.edits]) if (covered(k) || (moved && t === DUG_TILE)) g.world.edits.delete(k);
+    if (moved) { g.damage.clear(); g.regrow.clear(); g.searched.clear(); }
     for (const m of [g.damage, g.regrow, g.scenes, g.ground] as Map<string, unknown>[]) for (const k of [...m.keys()]) if (covered(k)) m.delete(k);
     for (const k of [...g.locks]) if (covered(k)) g.locks.delete(k);
     for (const p of g.players.values()) {
       const m = p.martial;
-      if (m) { delete m.ally; delete m.fight; }
+      if (m) { delete m.ally; delete m.fight; if (moved) { delete m.trod; delete m.journey; } }
+      // whoever was on the road or in a place that has moved wakes in the first town; those in it, or inside a house, stay
+      if (moved && home && !inPocket(p.y) && Math.max(Math.abs(p.x - home.x), Math.abs(p.y - home.y)) > 7) { p.x = home.x; p.y = home.y; }
       if (isWalkable(g.world.get(p.x, p.y))) continue;
       let spot: { x: number; y: number } | null = null;
       for (let r = 1; r < 40 && !spot; r++) {

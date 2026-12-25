@@ -276,3 +276,6 @@ While somebody's menu is open his picture stands above it (`near`, `spanOf`), an
 - The small and large maps are one painting under the squares (client/squares.ts): water, roads, sand and rock run together; trees, houses, hills, boards and walls are drawn. Over it only what is read:
   a sign in a frame (客 藥 鐵…, a red dot when somebody is in), a person's first character in a ring (beasts red), oneself a red mark. Squares are pressed and held as before.
 - A tile says how it is painted (`TileDef.paint`); a new one without a sign needs it (tested). Colours: `--map-…` in theme.css, one set for day and one for night.
+- New grounds (generation 54): snow with drifts, desert, paddy, wheat, bamboo, reeds (`--map-snow` and so on). A tree, bamboo or fence takes the ground of the squares beside it (`ROOTED` in squares.ts), so a tree
+  in the snow stands on snow.
+- After new place names run `python3 tools/font/make.py` (needs the two brush fonts): 秧 was missing from the brush face.

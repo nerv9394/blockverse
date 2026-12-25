@@ -1,6 +1,7 @@
 // Every tile is a MUD "room". Wild rooms get text generated from the seed;
 // rooms players build (on floor tiles) get the name, description and details they write.
 import { C } from "./content.js";
+import { regionOf } from "./land.js";
 import { hash2 } from "./noise.js";
 import type { PlaceCell } from "./places.js";
 
@@ -48,6 +49,7 @@ export interface RoomSource {
   seed: number;
   gen: number;
   placeAt(x: number, y: number): PlaceCell | null;
+  wildAt(x: number, y: number): PlaceCell | null;
   get(x: number, y: number): string;
   isTown(x: number, y: number): boolean;
 }
@@ -61,9 +63,10 @@ export function describeRoom(world: RoomSource, x: number, y: number, scene: Sce
   const seed = world.seed;
   const getTile = (x: number, y: number) => world.get(x, y);
   const tile = getTile(x, y);
-  const town = world.placeAt(x, y)?.text ?? null;
+  // (a sight of the country is there only as long as its ground is as it was)
+  const wild = world.wildAt(x, y), town = world.placeAt(x, y)?.text ?? (wild?.tile === tile ? wild.text : null) ?? null;
   const text = town ? { names: [town.name], descs: [town.desc] }
-    : C.roomtexts.get(tile) ?? { names: [C.tiles.get(tile)?.name ?? tile], descs: [""] };
+    : C.roomtexts.get(`${tile}@${regionOf(x, y).id}`) ?? C.roomtexts.get(tile) ?? { names: [C.tiles.get(tile)?.name ?? tile], descs: [""] };
   const pick = (list: string[], salt: number) => list[Math.floor(hash2(seed, x, y, salt) * list.length)];
   const exits: DirId[] = [];
   const sides: string[] = [];

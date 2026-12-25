@@ -9,7 +9,7 @@ from fontTools import subset
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + "/"
 SRC = sys.argv[1] if len(sys.argv) > 1 else "/usr/share/fonts/opentype/noto/NotoSerifCJK-Medium.ttc"
 n = collections.Counter()
-for f in glob.glob(R + "src/**/*.ts", recursive=True) + glob.glob(R + "scripts/splash/*") + [R + "public/index.html"]:
+for f in glob.glob(R + "src/**/*.ts", recursive=True) + [f for f in glob.glob(R + "scripts/splash/*") if f.endswith((".js", ".css", ".html", ".svg"))] + [R + "public/index.html"]:
     if "locale_en" in f: continue
     n.update(open(f, encoding="utf8").read())
 han = [c for c, _ in n.most_common() if ord(c) > 0x2000]

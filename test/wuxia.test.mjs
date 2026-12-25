@@ -852,7 +852,7 @@ test("NPCs react: words, gestures, fights, deaths, disciples, pairs; once-only a
   const q = hero(g, "q", "阿強");
   const seen = (r, who = "p") => (r.events ?? []).filter((e) => e.to === who || (e.at && !(e.not ?? []).includes(who))).map((e) => e.text).join("\n");
   // 白玉堂 hates cats
-  p.x = q.x = 33; p.y = q.y = -22;
+  p.x = q.x = g.npcs.get("baiyutang").x; p.y = q.y = g.npcs.get("baiyutang").y;
   const cat = g.apply({ type: "say", player: "p", text: "展昭係御貓" });
   assert.ok(cat.message.includes("你說"));
   assert.ok(seen(cat).includes("誰在那裡提那隻貓"));
@@ -887,7 +887,7 @@ test("disciples get special welcomes, once; 王教頭 mends the hurt", () => {
   const g = new Game("jianghu");
   const p = hero(g);
   p.martial.master = "baiyutang";
-  p.x = 36; p.y = -22;
+  const hall = g.npcs.get("baiyutang"); p.x = g.npcs.get("lufang")?.x ?? hall.x; p.y = (g.npcs.get("lufang")?.y ?? hall.y) + 1;
   const money = p.martial.money;
   const r = g.apply({ type: "move", player: "p", dir: "n" }); // into 盧家莊正廳
   assert.ok(r.events.some((e) => e.to === "p" && e.text.includes("五弟肯收徒弟")));
@@ -1303,7 +1303,8 @@ test("study books with enough reading; heal with 醫術; search finds herbs once
   // search in the wild
   const g2 = new Game("jianghu");
   const q = hero(g2);
-  q.x = 400; q.y = 400; // out in the wild
+  q.x = -75; q.y = -10; // out in the wild
+
   let found = 0;
   for (let i = 0; i < 400 && !found; i++) {
     q.martial.jing.cur = q.martial.jing.max;

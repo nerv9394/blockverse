@@ -17,7 +17,7 @@ import { BEATS, FORM_NAME } from "../shared/forms.js";
 import { QUEST_MAX, actives, closerOf, type QuestDef } from "../shared/quests.js";
 import type { SagaChapter, SagaDef } from "../shared/data/sagas.js";
 import { degreeNames, virtueName, formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
-import { TICK_MS, clockAt, formatClock, skyLine, weatherAt, weatherLine } from "../shared/time.js";
+import { TICK_MS, clockAt, formatClock, skyLine, weatherLine, weatherSeen } from "../shared/time.js";
 import { bedPrice, npcLabel, npcTopics, teachesAfter, type NpcDef } from "../shared/npcs.js";
 import { lessonCost, artLevel, basicSkills, isBasic, pointsFor, skillName } from "../shared/skills.js";
 import { FLY_NEILI } from "../shared/rules/xian.js";
@@ -406,8 +406,9 @@ function updateStatus(): void {
   tag.classList.toggle("linking", linking);
   tag.hidden = !game?.players.get(ME)?.character;
   tag.onclick = () => openWorlds();
+  const here = game?.players.get(ME), seen = game && here ? weatherSeen(game.world.seed, game.time, here.x, here.y) : undefined;
   $("clock").textContent = rejoin && mode === "local" ? tr("斷線・重連中")
-    : (game ? formatClock(game.time).replace(/^(第\d+日 |Day \d+, hour of )/, "") + (weatherAt(game.world.seed, game.time) ? `・${tr(weatherAt(game.world.seed, game.time)!.name)}` : "") : "");
+    : (game ? formatClock(game.time).replace(/^(第\d+日 |Day \d+, hour of )/, "") + (seen ? `・${tr(seen.name)}` : "") : "");
   // your own name comes before the weather (the sky shows that) and the rank (狀態 tells it) where all do not fit
   const who = $("who"), tight = () => who.scrollWidth > who.clientWidth + 1;
   if (tight() && !linking) $("clock").textContent = $("clock").textContent!.split("・")[0].split(" • ")[0];
@@ -416,7 +417,7 @@ function updateStatus(): void {
   if (game) {
     const sc = clockAt(game.time).shichen;
     document.body.dataset.sky = sc === 3 ? "dawn" : sc >= 4 && sc <= 8 ? "day" : sc === 9 ? "dusk" : "night";
-    document.body.dataset.weather = weatherAt(game.world.seed, game.time)?.id ?? "clear";
+    document.body.dataset.weather = seen?.as ?? "clear";
     repaint();
   }
   fightMode();
@@ -499,7 +500,7 @@ function artKind(x: number, y: number): string {
   let trees = 0, rocks = 0, wet = 0;
   for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
     const t = w.get(x + dx, y + dy);
-    if (t === "tree") trees++;
+    if (t === "tree" || t === "bamboo") trees++;
     else if (["stone", "ore", "lingkuang"].includes(t)) rocks++;
     else if (t === "water") wet++;
   }
@@ -606,7 +607,7 @@ function fold(): void { document.body.classList.toggle("looking", sceneFold); sc
 function placeCn(x: number, y: number): { name: string; desc: string; place: string; kind: string } {
   const c = game.world.placeAt(x, y), wild = c ? "" : `${C.tiles.get(game.world.get(x, y))?.name ?? ""}${x >> 3},${y >> 3}`;
   const def = c?.place ? C.places.find((q) => q.name === c.place) : undefined, own = def && asWritten("places", def), text = (c && own?.rooms[c.room]) || c?.text;
-  return { name: text?.name ?? wild, desc: text?.desc ?? "", place: c?.place ?? "", kind: artKind(x, y) === "town" && ["grass", "dirt", "sand", "tree"].includes(game.world.get(x, y)) ? "field" : artKind(x, y) };
+  return { name: text?.name ?? wild, desc: text?.desc ?? "", place: c?.place ?? "", kind: artKind(x, y) === "town" && ["grass", "dirt", "sand", "tree", "snow", "desert", "field", "paddy", "reed", "bamboo"].includes(game.world.get(x, y)) ? "field" : artKind(x, y) };
 }
 function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   out(`【${v.title}】`, "title").dataset.kind = artKind(p.x, p.y);
@@ -625,7 +626,7 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
       { text: tr("看字條"), onTap: () => run("read") },
     ], "sys exits boxrow");
   }
-  const sky = game.world.isTown(p.x, p.y) || !v.scene ? [skyLine(game.time), weatherLine(game.world.seed, game.time)].filter(Boolean).join(locale() === "en" ? " " : "") : "";
+  const sky = game.world.isTown(p.x, p.y) || !v.scene ? [skyLine(game.time), weatherLine(game.world.seed, game.time, me())].filter(Boolean).join(locale() === "en" ? " " : "") : "";
   if (sky) out(sky, "sys sky");
   if (v.around) out(v.around, "sys around");
   const details = v.scene ? Object.keys(v.scene.details) : [];
@@ -1994,7 +1995,7 @@ function runLine(input: string, fromAi: boolean, again: boolean): void {
       out(estimate(game.fighter(ME)!, sized(game, me(), f)), "good");
       break;
     }
-    case "time": out(tr("現在是{0}。{1}{2}", formatClock(game.time), skyLine(game.time), weatherLine(game.world.seed, game.time)), "sys"); break;
+    case "time": out(tr("現在是{0}。{1}{2}", formatClock(game.time), skyLine(game.time), weatherLine(game.world.seed, game.time, me())), "sys"); break;
     case "recipes": recipes(); break;
     case "socials":
       out(tr("表情動作（可以加人名，例如 笑展昭、dunno 小二）：\n{0}", C.socials.list().map((so) => `  ${so.words.find((w) => !/^[\x00-\x7f]+$/.test(w)) ?? so.id}（${so.words.filter((w) => /^[\x00-\x7f]+$/.test(w)).join("/") || so.id}）`).join("\n")), "box");
@@ -3622,7 +3623,7 @@ function openWorld(seed: string, note?: string): void {
   { const b = document.createElement("div"); b.className = "banner"; b.setAttribute("aria-hidden", "true"); logEl.append(b); }
   out(tr("══ 方寸江湖 ══　世界「{0}」", seed), "title");
   if (note) out(note, "sys");
-  if (oldGen < CURRENT_GEN) { out(tr("這個世界已經更新到最新的地圖：新的地方出現了，你的武功、物品和任務都還在。"), "sys"); save(); }
+  if (oldGen < CURRENT_GEN) { out(tr("天下重新畫過了：江河、群山、大漠、雪原，各處城鎮也搬回了該在的地方，舊的座標不作準了。你的武功、物品和任務都還在。"), "sys"); save(); }
   liveEl.replaceChildren();
   if (!me().character) { startWizard(); showView(view); }
   else {

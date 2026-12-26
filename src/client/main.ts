@@ -7,6 +7,8 @@ import { FEEDBACK_REPLIES } from "../shared/data/feedback.js";
 import { ATTRS, TRAIT_MAX, traitNames, checkDesc, checkName, describeCharacter, rollAttributes, type GenderId } from "../shared/character.js";
 import { amountOf, gearOf, isWorn, slotOf, smithHere, temperOf } from "../shared/rules/gear.js";
 import { ORE } from "../shared/data/gear.js";
+import { BEASTS, PICTURES, facePre, markPre } from "../shared/data/gallery.js";
+import { everyPiece, gradeName, likesText, givesText as picText, luckOf, oldTales, pictureGives, pictureName, seenOf, spare, talesOf, tiesText } from "../shared/rules/gallery.js";
 import { BOONS } from "../shared/data/nightroad.js";
 import { EYE_MILES, nightEye, nightFarthest, nightLoad, nightMile, nightOdds } from "../shared/rules/nightroad.js";
 import { nextRung, rankIn, ranking, weekOf } from "../shared/rules/arena.js";
@@ -1574,7 +1576,7 @@ function onEventIn(e: SessionEvent): void {
       if (e.mine) {
         // what is said when an errand is taken or reported is story: it stays until tapped (newcomer playtest 2026-12-22: the
         // menu closed with it, so nobody ever saw it)
-        if (e.message) out(e.message, a.type === "quest" || a.type === "report" ? "good tale" : "good");
+        if (e.message) out(e.message, a.type === "quest" || a.type === "report" || (a.type === "picture" && a.op === "again") ? "good tale" : "good");
         tellPlace();
         // the next thing with a new master is to learn from him (newcomer's walk 2026-12-25: the way led straight on to the storyteller)
         if (a.type === "apprentice" && C.npcs.get(me().martial?.master ?? "")) out(tr("（往後想學本門武功，就回來找{0}，按「學…」；潛能就是用在這裡的。）", C.npcs.get(me().martial!.master!)!.name), "sys tale");
@@ -3087,7 +3089,7 @@ function wimpyChips(): void {
 function bagChips(): void {
   const p = me();
   const m = p.martial!;
-  const items = Object.entries(p.inventory).filter(([, n]) => n > 0);
+  const items = Object.entries(p.inventory).filter(([id, n]) => n > 0 && !C.items.get(id)?.piece);
   popNote = items.length ? tr("錢：{0}　共 {1} 樣東西", formatMoney(m.money), items.length) : tr("錢：{0}　身上沒有別的東西。", formatMoney(m.money));
   const kinds: Record<string, Chip[]> = { gear: [], food: [], stuff: [], other: [] };
   for (const [id, n] of items) {
@@ -3097,7 +3099,7 @@ function bagChips(): void {
     kinds[kind].push({ label: `${it?.name ?? id}${n > 1 ? `×${n}` : ""}${mark}`, ...(mark ? { cls: "on" } : {}), onTap: () => itemChips(id) });
   }
   const all = C.items.filter((i) => !!i.story && !i.base);
-  setChips([...sec(tr("兵器護甲"), [...kinds.gear, { label: tr("兵器譜　{0}/{1}", (m.keeps ?? []).length, all.length), cls: "line", onTap: () => armsBook() }]), ...sec(tr("吃喝藥符"), kinds.food), ...sec(tr("材料"), kinds.stuff), ...sec(tr("雜物"), kinds.other), back]);
+  setChips([...sec(tr("兵器護甲"), [...kinds.gear, { label: tr("兵器譜　{0}/{1}", (m.keeps ?? []).length, all.length), cls: "line", onTap: () => armsBook() }, { label: tr("群英圖　{0}/{1}", seenOf(p).size, allPieces().length), cls: "line", onTap: () => gallery() }]), ...sec(tr("吃喝藥符"), kinds.food), ...sec(tr("材料"), kinds.stuff), ...sec(tr("雜物"), kinds.other), back]);
 }
 /** 兵器譜: the things with a story one has had, kind by kind, each with what is told of it. What is still to be found is only counted. */
 function armsBook(kind?: string): void {
@@ -3115,12 +3117,87 @@ function armsBook(kind?: string): void {
   popNote = [...got.map((i) => `【${i.name}】${i.weapon ? tr("傷害 +{0}", i.weapon.damage) : tr("護甲 {0}", i.armor ?? 0)}\n${i.desc ?? ""}`), left ? tr("（還有 {0} 樣沒見過）", left) : ""].filter(Boolean).join("\n\n");
   setChips([subBack(() => armsBook())]);
 }
+/** 群英圖 (rules/gallery.ts): the picture one carries, the pieces, the riddles, and the making of a new one. */
+const allPieces = (): string[] => [1, 2, 3, 4, 5].flatMap((k) => [...everyPiece("man", k), ...everyPiece("beast", k)]);
+const pieceName = (id: string): string => (id.startsWith(markPre) ? tr(BEASTS.find((b) => markPre + b.id === id)?.name ?? "") : C.npcs.get(id.slice(facePre.length))?.name ?? id);
+const paint = (a: { op: "make" | "grind" | "again"; id?: string; text?: string; how?: string; n?: number }): void => { act({ type: "picture", player: ME, ...a }); };
+function gallery(told = false): void {
+  const p = me(), m = p.martial!, seen = seenOf(p), pic = m.picture, held = (pre: string) => Object.keys(p.inventory).filter((id) => p.inventory[id] > 0 && id.startsWith(pre)).length;
+  menuTitle = tr("群英圖");
+  popNote = pic ? tr("帶在身上：{0}", pictureName(pic)) + "\n" + tr("{0}的印子，{1}", tr(BEASTS.find((b) => b.id === pic.beast)!.name), pic.who.map((w) => C.npcs.get(w)!.name).join(tr("、"))) + "\n" + picText(pictureGives(pic, m.exp))
+    : tr("一道獸紋，加兩三個有牽連的人，合成一幅圖帶在身上，打起架來有用。小像和獸紋要碰運氣：打鬥、辦事、走夜路、重走舊事，都可能遇上。");
+  const count = (k: "man" | "beast") => { const all = [1, 2, 3, 4, 5].flatMap((g) => everyPiece(k, g)); return [all.filter((x) => seen.has(x)).length, all.length] as const; };
+  const people = count("man"), beasts = count("beast"), can = held(markPre) > 0 && held(facePre) > 1, luck = luckOf(p);
+  const trades = [5, 4, 3, 2].flatMap((g) => (["man", "beast"] as const).filter((k) => spare(p, k, g).length >= 3)).length;
+  if (told) popNote = ""; // (what came of it was just said)
+  else if (luck) popNote += "\n" + tr("運氣：小像和獸紋多 {0}%", luck);
+  setChips([{ label: can ? tr("合一幅圖…") : tr("合一幅圖・還不夠（要一道獸紋、兩個人）"), cls: can ? "primary line" : "back line", onTap: () => (can ? makeBeast() : gallery()) },
+    { label: tr("人物　{0}/{1}", people[0], people[1]), cls: "line", onTap: () => pieces("man") }, { label: tr("神獸　{0}/{1}", beasts[0], beasts[1]), cls: "line", onTap: () => pieces("beast") },
+    { label: tr("圖譜　{0}/{1}", (m.lore ?? []).filter((x) => x.startsWith("pic/")).length, PICTURES.length), cls: "line", onTap: () => riddles() },
+    ...(trades ? [{ label: tr("三張換一張…"), cls: "line", onTap: () => grindChips() }] : []), subBack(bagChips)]);
+}
+/** The pieces of one kind, rarest first: those in the bag can be tapped, those had once are pale, the rest are counted. */
+function pieces(kind: "man" | "beast"): void {
+  const p = me(), seen = seenOf(p);
+  menuTitle = kind === "man" ? tr("群英圖・人物") : tr("群英圖・神獸"); popNote = kind === "man" ? tr("淺色的見過，現在不在手上。按名字，看他和誰有牽連。") : tr("每種獸都有牠喜歡的關係。牠喜歡的，畫上去更有力。");
+  setChips([...[1, 2, 3, 4, 5].flatMap((g) => { const all = everyPiece(kind, g), got = all.filter((x) => seen.has(x));
+    return got.length ? sec(tr("{0}　{1}/{2}", gradeName(g), got.length, all.length), got.map((id) => ({ label: pieceName(id) + ((p.inventory[id] ?? 0) > 1 ? `×${p.inventory[id]}` : ""), cls: p.inventory[id] > 0 ? "" : "back", onTap: () => onePiece(id) }))) : []; }), subBack(() => gallery())]);
+}
+function onePiece(id: string): void {
+  const p = me(), m = p.martial!, seen = seenOf(p), it = C.items.get(id)!, b = BEASTS.find((x) => markPre + x.id === id), up = () => pieces(b ? "beast" : "man");
+  menuTitle = it.name;
+  if (b) popNote = tr("{0}・手上 {1} 張", gradeName(b.grade), p.inventory[id] ?? 0) + "\n" + tr(b.line) + ((m.lore ?? []).includes("like/" + b.id) ? "\n" + tr("牠喜歡：{0}", likesText(b)) : "");
+  else {
+    const who = id.slice(facePre.length), all = allOf(who).filter((x) => C.items.has(facePre + x.who.id)), met = all.filter((x) => seen.has(facePre + x.who.id)), old = talesOf(p, who).slice(0, 4);
+    popNote = tr("{0}・手上 {1} 張", gradeName(it.piece!), p.inventory[id] ?? 0)
+      + "\n" + (met.length ? tr("和他有牽連的：{0}", met.map((x) => tr("{0}（{1}）", x.who.name, asWord(x.as))).join(tr("、"))) + (all.length > met.length ? tr("，還有 {0} 個沒見過", all.length - met.length) : "") : all.length ? tr("和他有牽連的有 {0} 個，都還沒見過。", all.length) : tr("看不出他和誰有牽連。"))
+      + (old.length ? "\n" + tr("重走這些舊事，可能再遇見他：{0}", old.map((q) => tr("「{0}」（找{1}）", q.name, C.npcs.get(q.giver)!.name)).join(tr("、"))) : "");
+  }
+  setChips([...(p.inventory[id] > 0 ? [{ label: tr("給人、丟掉…"), onTap: () => itemChips(id) }] : []), subBack(up)]);
+}
+function makeBeast(): void {
+  const p = me(), held = BEASTS.filter((b) => p.inventory[markPre + b.id] > 0);
+  menuTitle = tr("合一幅圖"); popNote = tr("先揀一道獸紋。");
+  setChips([...held.map((b) => ({ label: tr("{0}（{1}）", tr(b.name), gradeName(b.grade)), onTap: () => makePeople(b.id, []) })), subBack(() => gallery())]);
+}
+function makePeople(beast: string, who: string[]): void {
+  const p = me(), b = BEASTS.find((x) => x.id === beast)!, m = p.martial!, ties = tiesText(who);
+  menuTitle = tr("合一幅圖・{0}", tr(b.name));
+  popNote = tr(b.line) + ((m.lore ?? []).includes("like/" + beast) ? tr("（牠喜歡：{0}）", likesText(b)) : "") + "\n" + (who.length ? tr("圖上：{0}", who.map((w) => C.npcs.get(w)!.name).join(tr("、"))) + (who.length > 1 ? "\n" + (ties || tr("他們互不相識。")) : "") : tr("再揀兩個或三個人，要彼此有牽連的。"));
+  const on = who.map((w) => ({ label: tr("{0} ✕", C.npcs.get(w)!.name), cls: "on", onTap: () => makePeople(beast, who.filter((x) => x !== w)) }));
+  const make: Chip[] = who.length > 1 ? [{ label: m.picture ? tr("合成（身上那幅就沒了）") : tr("合成這幅圖"), cls: "primary line", onTap: () => { paint({ op: "make", id: beast, text: who.join(",") }); const now = me(); if ([markPre + beast, ...who.map((w) => facePre + w)].every((x) => now.inventory[x] > 0)) makePeople(beast, who); else gallery(true); ranAt = menuSeq; } }] : [];
+  const rest = who.length > 2 ? [] : [1, 2, 3, 4, 5].flatMap((g) => sec(gradeName(g), everyPiece("man", g).filter((id) => p.inventory[id] > 0 && !who.includes(id.slice(facePre.length))).map((id) => ({ label: pieceName(id), onTap: () => makePeople(beast, [...who, id.slice(facePre.length)]) }))));
+  setChips([...make, ...on, ...rest, subBack(makeBeast)]);
+}
+/** The known pictures: what is found by name, the rest as riddles, one for the people and one for the beast. Book by book, or it is too much to read at once. */
+function riddles(book?: string): void {
+  const m = me().martial!, got = new Set((m.lore ?? []).filter((x) => x.startsWith("pic/")).map((x) => x.slice(4))), dark = PICTURES.filter((d) => !d.hint && !got.has(d.id)).length;
+  menuTitle = book ? tr(book) : tr("群英圖・圖譜");
+  const known = (d: (typeof PICTURES)[number]) => tr("《{0}》", tr(d.id)) + "\n" + tr("{0}的印子，{1}", tr(BEASTS.find((b) => b.id === d.beast)!.name), d.who.map((w) => C.npcs.get(w)!.name).join(tr("、"))) + "\n" + picText(pictureGives(d, m.exp));
+  if (book) {
+    popNote = PICTURES.filter((d) => d.book === book).map((d) => got.has(d.id) ? known(d) : tr("〔{0} 個人〕", d.who.length) + tr(d.hint!) + "\n" + tr("獸：{0}", tr(d.sign!))).join("\n\n");
+    setChips([subBack(() => riddles())]); return;
+  }
+  popNote = [tr("有些圖有名字，力量比別的大得多。人和獸都要對。"), ...PICTURES.filter((d) => !d.hint && got.has(d.id)).map(known), ...(dark ? [tr("還有 {0} 幅，沒有人說起過。", dark)] : [])].join("\n\n");
+  const books = [...new Set(PICTURES.flatMap((d) => d.book ? [d.book] : []))];
+  setChips([...books.map((b) => { const of = PICTURES.filter((d) => d.book === b); return { label: tr("{0}　{1}/{2}", tr(b), of.filter((d) => got.has(d.id)).length, of.length), cls: "line", onTap: () => riddles(b) }; }), subBack(() => gallery())]);
+}
+function grindChips(): void {
+  const p = me();
+  menuTitle = tr("三張換一張"); popNote = tr("同一品的三張，換高一品的一張，換到誰看運氣。先用重複得最多的。");
+  setChips([...[5, 4, 3, 2].flatMap((g) => (["man", "beast"] as const).flatMap((k): Chip[] => { const all = spare(p, k, g); return all.length < 3 ? [] : [{ label: (k === "man" ? tr("三張{0}小像，換一張{1}", gradeName(g), gradeName(g - 1)) : tr("三道{0}獸紋，換一道{1}", gradeName(g), gradeName(g - 1))) + tr("（手上 {0}）", all.length), cls: "line", onTap: () => { paint({ op: "grind", n: g, how: k }); grindChips(); ranAt = menuSeq; } }]; })), subBack(() => gallery())]);
+}
+/** 重走舊事: the tales this one once gave, told over again for the people in them. */
+function againChips(n: NpcDef): void {
+  menuTitle = tr("{0}・舊事", n.name); popNote = tr("做完的故事，每天可以再走一遍。不再有經驗和賞錢，只得故事裡的人的小像；走到沒見過的結局，得到的更多更好。");
+  setChips([...oldTales(game, me(), n.id).map((x) => ({ label: tr("{0}　結局 {1}/{2}", x.q.name, x.seen, x.all) + (x.ready ? "" : tr("（明天再來）")), cls: x.ready ? "primary line" : "back line", onTap: () => { paint({ op: "again", id: x.q.id }); showMain(); } })), subBack(() => npcChips(n))]);
+}
 function itemChips(id: string): void {
   const p = me();
   const m = p.martial!;
   const it = C.items.get(id);
   const n = p.inventory[id] ?? 0;
-  if (!it || n <= 0) { bagChips(); return; }
+  if (!it || n <= 0) { if (it?.piece) onePiece(id); else bagChips(); return; }
   const name = it.name;
   const keep = (line: string) => () => { tapLabel += tr(name); run(line); itemChips(id); };
   const chips: Chip[] = [];
@@ -3153,7 +3230,7 @@ function itemChips(id: string): void {
   away.push({ label: tr("放下"), onTap: keep(`drop ${name}`) });
   chips.push(p.keep?.includes(id) ? { label: tr("不再保留"), onTap: keep(`unkeep ${name}`) } : { label: tr("保留"), onTap: keep(`keep ${name}`) });
   chips.push({ label: tr("鑑定"), onTap: () => identify(id) });
-  setChips([...sec(tr("用"), use), ...sec(tr("交出去"), away), ...sec(tr("其他"), chips), subBack(bagChips)]);
+  setChips([...sec(tr("用"), use), ...sec(tr("交出去"), away), ...sec(tr("其他"), chips), subBack(it.piece ? () => onePiece(id) : bagChips)]);
 }
 
 /** A hint about masters, no more: who takes disciples and what they want is for the player to find out. */
@@ -3237,7 +3314,7 @@ function npcChips(n: NpcDef, group?: string): void {
   if (n.buys) {
     for (const id of Object.keys(me().inventory)) {
       const it = C.items.get(id);
-      if (it?.price && it.price >= 2 && me().inventory[id] > 0) trade.push({ label: tr("賣{0}", it.name), onTap: keep(`sell ${it.name} ${me().inventory[id]}`) });
+      if (it?.price && it.price >= 2 && !it.piece && me().inventory[id] > 0) trade.push({ label: tr("賣{0}", it.name), onTap: keep(`sell ${it.name} ${me().inventory[id]}`) });
     }
   }
   if (n.bank) trade.push({ label: tr("全部存入"), onTap: keep("deposit all") }, { label: tr("全部取出"), onTap: keep("withdraw all") });
@@ -3300,6 +3377,7 @@ function npcChips(n: NpcDef, group?: string): void {
     ...(n.travel ? [{ label: tr("坐轎…"), onTap: () => rideChips(n, "jiao") }, { label: tr("騎馬…"), onTap: () => rideChips(n, "ma") }] : []),
     ...(n.arena === "night" ? [{ label: tr("走夜路"), cls: "primary", onTap: () => run2("start") }] : n.arena ? [{ ...cmd(n.arena === "tower" ? tr("闖陣・第 {0} 尊", nextRung(m)) : m.dabi?.week === weekOf(game.time) && m.dabi.round > 0 ? tr("上台・第 {0} 場", m.dabi.round + 1) : tr("上台"), "trial"), cls: "primary" }] : []),
     ...(n.ranks ? [cmd(tr("高手榜"), "rank"), ...(rankIn(game, ME) ? [{ label: tr("領賀禮"), cls: m.gifted === weekOf(game.time) ? "back" : "primary", onTap: keep("gift") }] : [])] : []),
+    ...(oldTales(game, me(), n.id).length ? [{ label: tr("重走舊事…"), onTap: () => againChips(n) }] : []),
     ...(n.sagas ? [{ label: tr("話本…"), cls: "primary", onTap: () => openSagas() }] : []),
     ...(n.ally && !m.ally ? [{ label: n.ally.way === "fame" ? tr("邀同行") : n.ally.way === "money" ? tr("僱用 {0}", formatMoney(n.ally.price ?? 10_000)) : tr("調派"), onTap: keep(`hire ${n.name}`) }] : []),
     ...(n.dice ? [{ label: tr("押大 {0}", formatMoney(n.dice.min)), onTap: keep(`gamble ${n.name} 大 ${n.dice.min}`) }, { label: tr("押小 {0}", formatMoney(n.dice.min)), onTap: keep(`gamble ${n.name} 小 ${n.dice.min}`) },

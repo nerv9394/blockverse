@@ -4,6 +4,7 @@
 // now reads the character itself: each capped quantity is set against its cap, the worst ratio is its 系數, and above
 // CLAIM_SLACK it is refused, naming what is over. A save edited a little within the caps gets through; one with powers
 // beyond what its experience allows does not.
+import { soundGallery } from "./rules/gallery.js";
 import { C } from "./content.js";
 import { ATTR_TOTAL_MAX, checkName } from "./character.js";
 import { baseMax, canRaise, neiliCap, shenCap, type Martial } from "./martial.js";
@@ -117,6 +118,7 @@ export function verifyImport(req: ImportRequest): Verdict {
     // what is carried on the 夜路 is only what a run in that world has won; and nobody has gone so far
     delete m.night;
     if (m.nightBest !== undefined) m.nightBest = Math.max(0, Math.min(40, Math.floor(Number(m.nightBest) || 0)));
+    soundGallery(m);
     for (const id of Object.keys(m.skills)) if (!C.skills.get(id)) delete m.skills[id];
     // 修士 and 境界 come only from a story: someone who was never made one by a quest is not one
     const done = m.quests?.done ?? {};

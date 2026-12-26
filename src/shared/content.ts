@@ -33,6 +33,7 @@ import { CONDITIONS, LIQUIDS } from "./data/conditions.js";
 import type { ConditionDef, LiquidDef } from "./rules/body.js";
 import type { TraitDef } from "./character.js";
 import type { VerbDef } from "./commands.js";
+import { galleryItems } from "./data/gallery.js";
 import { TILES } from "./data/tiles.js";
 import { OWN_SIGHTS, type OwnSight } from "./data/ownsights.js";
 import { LONGLIFE, THREAD, type LongVolume } from "./data/longlife.js";
@@ -111,6 +112,8 @@ export interface ItemDef {
   story?: boolean;
   /** A thing as it comes off the beast: never better or worse made, so it has no grades. */
   raw?: boolean;
+  /** A piece of the 群英圖 (data/gallery.ts), a likeness or the mark of a beast: its grade, 1 the rarest. */
+  piece?: number;
   /** The set it belongs to (C.sets). */
   set?: string;
   /** A better-made one (data/gear.ts `withGrades`): the plain thing's id and the grade, 1 to 3. */
@@ -167,9 +170,11 @@ export interface TopicDef { id: string; answer: string }
 /** The tile left behind after digging something out. */
 export const DUG_TILE = "dirt";
 
+const ALL_FOLK: NpcDef[] = [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...BEAST_NOTE_FOLK];
+
 export const C = {
   tiles: new Registry<TileDef>("tiles", TILES),
-  items: new Registry<ItemDef>("items", withGrades([...ITEMS, ...GEAR, ...STORY_ARMS, LETTER_BAG, FLOOD_IRON, FEAT_FEATHER, BEAST_NOTE_BOOK].map((i) => (TOLD[i.id] ? { ...i, desc: TOLD[i.id], story: true } : i)))),
+  items: new Registry<ItemDef>("items", withGrades([...ITEMS, ...GEAR, ...STORY_ARMS, LETTER_BAG, FLOOD_IRON, FEAT_FEATHER, BEAST_NOTE_BOOK, ...galleryItems((id) => ALL_FOLK.find((n) => n.id === id)?.name)].map((i) => (TOLD[i.id] ? { ...i, desc: TOLD[i.id], story: true } : i)))),
   sets: new Registry<SetDef>("sets", SETS),
   longlife: new Registry<LongVolume>("longlife", LONGLIFE),
   thread: new Registry<{ id: string; sign: string; hou?: true }>("thread", THREAD),
@@ -177,7 +182,7 @@ export const C = {
   races: new Registry<RaceDef>("races", RACES),
   genders: new Registry<GenderDef>("genders", GENDERS),
   skills: new Registry<SkillDef>("skills", SKILLS),
-  npcs: new Registry<NpcDef>("npcs", [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...BEAST_NOTE_FOLK].map((n) => {
+  npcs: new Registry<NpcDef>("npcs", ALL_FOLK.map((n) => {
     const own = Object.entries(FIRST_SIGHT).filter(([, l]) => l[n.id]).map(([race, l]) => [race, l[n.id]!]);
     return own.length ? { ...n, greets: Object.fromEntries(own) } : n;
   })),

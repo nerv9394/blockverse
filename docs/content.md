@@ -724,3 +724,14 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   them all. The shepherd and the monk are never named.
 - The first is tied to the wild sight 荒村, whose wall says 「往南去了，桂花別等」.
 - Keepsake 老驛卒的皮袋 (`youdai`). Six lines in 《長生錄》..
+
+## 群英圖 (2026-12-26)
+The owner asked for something to play for long, by chance and by collecting, out of the novels (「一些機率性的、收集性的」, 「用人物及之間聯繫」, 「或者是神獸，再交錯組合」, 「玩家亦會有動力打分支、刷獎品」).
+- Data: `data/gallery.ts`: 212 people of the old novels in five grades with what each is good at, 25 beasts (grade, gift, the one kind of bond each likes, a line that hints at it), 33 known pictures (28 with a
+  riddle for the people and one for the beast, 5 told of nowhere). Rules: `rules/gallery.ts`. The bonds are those of `data/ties.ts`: a new tie there makes new pictures possible by itself.
+- A picture = one beast + two or three people, nobody standing alone. One is carried at a time (`Martial.picture`); making one uses the pieces up; strangers make none and nothing is lost.
+  sworn / foe: attack; kin: armour; love: dodge; lord: parry; master: both; friend: 氣 back; odd: luck. The people's own gifts count as much as the bond.
+- Found: a worthy kill 10–12% (the one killed and his friends more than others), an errand 40% (repeated 8%), a tale always one, a mile of the 夜路 45% (90% with the coin). Grade by strength: 3,000 / 15,000 / 60,000.
+- 重走舊事: a tale already done, again from its giver once a day: no experience or money, only pieces. An ending not seen before brings three. Everyone has two endings of tales where he is at home (`homesOf`, by
+  a number made of both names, so a new tale moves only a few).
+- `node tools/gallery.mjs [經驗] [pieces]`: how soon each picture comes and what it is worth. At 60,000 with 300 pieces: 賣油郎 and 三笑 three times in four, 桃園結義 or 萬仙陣 one in fifty.

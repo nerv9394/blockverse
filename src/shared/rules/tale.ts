@@ -146,6 +146,7 @@ function enter(g: Game, p: Player, act: ActiveQuest, stage: number): void {
 function goTo(g: Game, p: Player, act: ActiveQuest, to: number | string): string {
   const q = C.quests.get(act.id)!;
   if (typeof to === "number") { enter(g, p, act, to); taleArrive(g, p, false); return ""; }
+  if (to === "!" && act.again) { dropActive(p.martial!.quests!, act.id); delete p.martial!.redo?.[act.id]; return tr("（舊事「{0}」沒有走到底。可以再走一遍。）", q.name); }
   if (to === "!") { dropActive(p.martial!.quests!, act.id); return tr("（任務「{0}」沒有辦成。可以回去重新再接。）", q.name); }
   act.progress = 1;
   if (to.length > 1) act.ending = to.slice(1);
@@ -197,7 +198,7 @@ export function choose(g: Game, p: Player, quest: string, n: number): Result {
     return { ok: true, message: tr("{0}擺開架勢，向你逼了過來！", def.name) };
   }
   if (c.money) m.money -= c.money;
-  if (c.virtue) m.virtue = (m.virtue ?? 0) + c.virtue;
+  if (c.virtue && !act.again) m.virtue = (m.virtue ?? 0) + c.virtue;
   if (c.hurt) m.qi.cur = Math.max(1, m.qi.cur - Math.floor(m.qi.max * c.hurt / 100));
   let more = "";
   if (c.clue) { act.clues = [...found(act), n]; more = tr("（記下線索：{0}）", c.clue); }

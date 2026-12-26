@@ -132,6 +132,13 @@ export interface Martial {
   night?: NightRun;
   nightDay?: number;
   nightBest?: number;
+  /** 群英圖 (rules/gallery.ts): the picture one carries, the pieces one has ever had, what one has found out ("pic/…", "like/…"), the endings of tales seen ("quest/ending"), and the day
+   *  each tale was last gone through again. */
+  picture?: { beast: string; who: string[] };
+  seen?: string[];
+  lore?: string[];
+  endings?: string[];
+  redo?: Record<string, number>;
   trial?: { kind: "tower" | "dabi" | "spar" | "tale" | "night"; npc: string; n: number; quest?: string };
   tower?: number;
   dabi?: { week: number; round: number; won: number; until?: number };

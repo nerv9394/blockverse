@@ -425,6 +425,11 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       const [op, id] = rest.split(/\s+/);
       return { kind: "action", action: { type: "night", player, op: op === "take" || op === "back" ? op : "start", ...(id ? { id } : {}) } };
     }
+    case "picture": { // picture make <beast> <who,who> / picture grind <grade> [beast] / picture again <quest>
+      const [op, id, more] = rest.split(/\s+/);
+      return op === "make" ? { kind: "action", action: { type: "picture", player, op, id: id ?? "", text: more ?? "" } } : op === "again" ? { kind: "action", action: { type: "picture", player, op, id: id ?? "" } }
+        : op === "grind" ? { kind: "action", action: { type: "picture", player, op, n: Math.floor(Number(id)) || 0, ...(more ? { how: more } : {}) } } : { kind: "error", message: tr("背包裡有一頁「群英圖」：把一道獸紋和兩三個有牽連的人合成一幅，帶在身上。") };
+    }
     case "temper": {
       const item = findItem(rest);
       return item ? { kind: "action", action: { type: "temper", player, item } } : { kind: "error", message: tr("淬煉什麼？例如：淬煉 鋼刀") };

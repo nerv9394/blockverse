@@ -11,6 +11,7 @@ import { hash2, seedFromText } from "../noise.js";
 import { clockAt } from "../time.js";
 import { arts, dress, unfit } from "./arena.js";
 import { tenths } from "./dare.js";
+import { bringsHome, findPiece } from "./gallery.js";
 import { gapOf } from "./party.js";
 import { t as tr } from "../i18n.js";
 
@@ -166,11 +167,12 @@ export function nightBout(g: Game, p: Player, won: boolean): void {
   if (!won && p.away) { run.again = true; m.qi.cur = m.qi.eff; return; } // the line dropped: that is no defeat
   if (!won) {
     const miles = run.n - 1;
-    g.emit({ to: p.id, text: tr("燈滅了。你在黑裡摸了很久，摸到一隻手，把你拉了起來。是提燈的人。「走得太遠了。」他說，「帶得動多少，就帶多少。」") + "\n" + home(g, p, 0.5, miles), scene: true });
+    g.emit({ to: p.id, text: tr("燈滅了。你在黑裡摸了很久，摸到一隻手，把你拉了起來。是提燈的人。「走得太遠了。」他說，「帶得動多少，就帶多少。」") + "\n" + home(g, p, bringsHome(m) ? 1 : 0.5, miles), scene: true });
     return;
   }
   const pay = nightPay(m.exp, run.n, run.coin);
   for (const k of ["exp", "pot", "money", "ore"] as const) run.got[k] += pay[k];
+  findPiece(g, p, run.coin ? 0.9 : 0.45, { finer: run.n >= 8 });
   delete run.coin;
   m.qi.cur = m.qi.eff; // one draws breath; only the oil does not come back
   run.offer = boonsFor(g, p, run);

@@ -25,6 +25,7 @@ import { bareName } from "./socials.js";
 import { addGround, itemRules } from "./rules/items.js";
 import { amountOf, dropped, forged, keepStory, plainAgain, takeAny, gearOf, gearRules, isWorn, plain, putOn, takeOff, wornIds } from "./rules/gear.js";
 import { arenaRules, arenaTick } from "./rules/arena.js";
+import { findPiece, galleryGives, galleryRules, nearMan, nearQuest, taleOver, type PictureAction } from "./rules/gallery.js";
 import { NIGHT_END, nightGives, nightRules } from "./rules/nightroad.js";
 import { ORE, ORE_CHANCE, ORE_EXP } from "./data/gear.js";
 import { talkRules } from "./rules/talk.js";
@@ -116,6 +117,7 @@ export type Action =
   | { type: "remove"; player: string; item?: string }
   | { type: "trial"; player: string }
   | { type: "night"; player: string; op: "start" | "take" | "back"; id?: string }
+  | PictureAction
   | { type: "gift"; player: string }
   | { type: "away"; player: string; n: number }
   | { type: "temper"; player: string; item: string }
@@ -375,6 +377,13 @@ function soundAction(a: Action): boolean {
   }
   return true;
 }
+/** Two tables of percents, added up. */
+function joined(a: Record<string, number> | undefined, b: Record<string, number>): Record<string, number> | undefined {
+  if (!Object.keys(b).length) return a;
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) out[k] = (out[k] ?? 0) + v;
+  return out;
+}
 export function own<T>(table: Record<string, T>, key: unknown): T | undefined {
   return typeof key === "string" && Object.prototype.hasOwnProperty.call(table, key) ? table[key] : undefined;
 }
@@ -588,10 +597,11 @@ export class Game {
     if (p) {
       if (!p.character || !p.martial) return undefined;
       const w = p.martial.wield && p.inventory[p.martial.wield] ? C.items.get(p.martial.wield) : undefined;
-      const gear = gearOf(p), road = nightGives(p.martial);
+      const gear = gearOf(p), road = nightGives(p.martial), pic = galleryGives(p.martial);
       return {
-        id, name: p.name, x: p.x, y: p.y, m: p.martial, attrs: p.character.attrs, armor: gear.armor + road.armor, gives: { attack: gear.gives.attack + road.attack, dodge: gear.gives.dodge + road.dodge, parry: gear.gives.parry + road.parry }, leaves: w?.leaves, player: true,
-        against: gear.against, drinks: gear.drinks, shuns: gear.shuns, ...(p.martial.cultivator ? { tags: ["修士"] } : {}),
+        id, name: p.name, x: p.x, y: p.y, m: p.martial, attrs: p.character.attrs, armor: gear.armor + road.armor + pic.armor,
+        gives: { attack: gear.gives.attack + road.attack + pic.attack, dodge: gear.gives.dodge + road.dodge + pic.dodge, parry: gear.gives.parry + road.parry + pic.parry }, leaves: w?.leaves ?? pic.leaves, player: true,
+        against: joined(gear.against, pic.against), drinks: (gear.drinks ?? 0) + pic.drinks, shuns: pic.shuns.length ? [...(gear.shuns ?? []), ...pic.shuns] : gear.shuns, ...(p.martial.cultivator ? { tags: ["修士"] } : {}),
         weapon: w?.weapon ? { name: w.name, kind: w.weapon.kind, damage: w.weapon.damage } : undefined,
       };
     }
@@ -717,6 +727,8 @@ export class Game {
     }
     const kin = kinRules(this, p, a);
     if (kin) return kin;
+    const paint = galleryRules(this, p, a);
+    if (paint) return paint;
     const night = nightRules(this, p, a);
     if (night) return night;
     const arena = arenaRules(this, p, a);
@@ -1166,6 +1178,13 @@ export class Game {
           takeAny(p, g.bring.item, g.bring.count);
         }
         const mm = m!;
+        if (act.again) {
+          const got = taleOver(this, p, q, act.ending ?? "", true);
+          dropActive(log, q.id);
+          for (const id of [q.takes, q.gives?.id]) if (id && p.inventory[id]) take(p, id, id === q.gives?.id ? Math.min(q.gives.count, p.inventory[id]) : p.inventory[id]);
+          this.room(p, tr("{0}向{1}交了差。", p.name, giver.def.name));
+          return { ok: true, message: tr("{0}\n舊事「{1}」又走了一遍，得到{2}。", say(giver.def, q.done), q.name, got.map((id) => C.items.get(id)!.name).join(tr("、"))) };
+        }
         const r = { ...q.reward, ...(q.repeat ? {} : grown(q.reward, mm.exp)) }, hard = act.dare ? DARE_PAY[act.dare] : 1;
         if (r.exp) r.exp *= hard;
         if (r.pot) r.pot *= hard;
@@ -1209,6 +1228,7 @@ export class Game {
         if (note) this.emit({ to: p.id, text: tr("（《長生錄》{0}：{1}）", note.volume, note.line) });
         log.done[q.id] = (log.done[q.id] ?? 0) + 1;
         remember(this, q.giver, p, "errand", q.id);
+        if ("tale" in g) taleOver(this, p, q, act.ending ?? "", false); else findPiece(this, p, q.repeat ? 0.08 : 0.4, { near: nearQuest(q) });
         dropActive(log, q.id);
         if (q.takes && p.inventory[q.takes]) take(p, q.takes, p.inventory[q.takes]);
         // what was handed over for the errand goes back (the letter delivered, the pillow returned)
@@ -2170,6 +2190,7 @@ export class Game {
         this.emit({ to: a.id, text: tr("你得到 {0} 點經驗和潛能。", r.exp) + (all > r.exp ? tr("（另外領會了 {0} 點心得）", all - r.exp) : "") });
       }
       if (r?.money) { a.m.money += r.money; this.emit({ to: a.id, text: tr("你在{0}身上找到一些錢。", def.name) }); }
+      if (r && a.m.exp <= d.m.exp * 5 + 100) findPiece(this, killer!, def.beast ? 0.12 : 0.1, def.beast ? { kind: "beast" } : { near: nearMan(def.id) });
       const k = karmaOf(def);
       if (k) a.m.virtue = (a.m.virtue ?? 0) + k;
       this.creditKill(a.id, a.m, d);

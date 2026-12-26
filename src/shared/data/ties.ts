@@ -8,6 +8,8 @@ export interface Tie { k: Rel; a: string; b: string; ab: string; ba: string }
 const T = (k: Rel | "master<" | "lord<", a: string, b: string, ab: string, ba: string): Tie =>
   (k.endsWith("<") ? { k: k.slice(0, -1) as Rel, a: b, b: a, ab: `「${ba}」`, ba: `「${ab}」` } : { k: k as Rel, a, b, ab: `「${ab}」`, ba: `「${ba}」` });
 export const TIES: Tie[] = [
+  // 岳飛・岳母
+  T("kin", "yuefei", "yuemu", "娘在我背上刺字那天，手沒有抖。刺完了，她到屋後站了很久。", "鵬舉這孩子，小時候坐在缸裡，跟我從大水裡漂出來的。水沒收他，我就知道他不是我一個人的。"),
   // 華佗・關羽
   T("friend", "huatuo", "guanyu", "我替關將軍刮骨去毒，刀在骨上悉悉作響，他一手下棋，連眉頭也沒皺。行醫一輩子，只見過這一個。", "華先生是當世神醫。某這條右臂，全仗他一把尖刀救回來。他一文錢也不肯收。"),
   // 華佗・曹操

@@ -158,7 +158,7 @@ p.blow.cue { background: none; color: var(--jade); }
 .popup { background: var(--desk); border: 0; border-radius: 12px 12px 0 0; padding: 6px 12px 12px; box-shadow: 0 -1px 0 var(--rule), 0 -14px 34px var(--shade, rgba(27, 27, 26, .13)); }
 .popup::before { display: none; } .popup .pophead::before { background: var(--desk-line); } .popup .pophead { border-bottom: 0; margin-bottom: 4px; }
 .popup .headback, .popup .headback.top #headTitle { font-size: 18px; font-weight: 700; color: var(--rice); letter-spacing: .04em; font-family: var(--serif); }
-.popnote { background: none; padding: 0 2px 4px; font-size: 16px; line-height: 1.7; color: var(--rice); }
+.popnote { flex: none; max-height: 40vh; overflow-y: auto; -webkit-overflow-scrolling: touch; background: none; padding: 0 2px 4px; font-size: 16px; line-height: 1.7; color: var(--rice); }
 .popnote.result { color: var(--jade); background: none; border: 0; padding: 0 2px 4px; }
 .chips .sec { color: var(--rice-2); font-size: 14px; letter-spacing: 0; padding-top: 6px; } .chips .sec::after { background: var(--desk-line); }
 .chips.grid { gap: 8px; }
@@ -331,3 +331,6 @@ html[lang="en"] .scenebox .scene > :is(.folk, .folkline) .tapword:not(.open) { f
 .scenehead .left.soon { color: var(--accent); font-weight: 600; }
 .live > p.aside { display: none; }
 .scenebox.sliver .scene > :is(.desc, .own, .sys) { visibility: hidden; }
+
+/* a long note scrolls by itself, and leaves the buttons under it room (圖譜, 2026-12-26: it ran on over the dock) */
+.popup:has(#popChips:empty) #popNote { max-height: 58vh; }

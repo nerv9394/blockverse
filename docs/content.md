@@ -651,6 +651,11 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - A lesson took 8 to 27 精 whatever one's rank, so at 1,049 經驗 1,084 潛能 lay unspent. `lessonCost(attrs, exp)`: three tenths up to 1,000 經驗, the whole from 8,000, a straight line between; books too.
 - The red button says 專心學… and goes on until the 精 is gone (about 24 lessons), up to 3,000 經驗, then offers sleep at one's master's. It stops where one's arts are three quarters of what one's 經驗 allows.
 
+## Four on banks and in streets (2026-12-26; data/banks.ts, `ep-*`)
+- `ep-liu` 明天有人來 (3,000; 聊齋 王六郎: who comes to take the ghost's place), `ep-xian` 鬆了的紅線 (18,000; 唐人傳奇 定婚店; a riddle answered aloud: who has the other end?), `ep-qin` 少聽了一個音 (28,000; 儒林外史 荊元 and his one listener, who has gone
+  deaf; no fight, no riddle), `ep-duan` 最後走的人 (95,000; 說岳 十二道金牌: the last pot out of 朱仙鎮; 追來的千戶 33 in 100, or two ways round him). 許漁夫 is new at 滄州's lower bank.
+- The origin errands of 羽民, 鮫人, 青丘 and 山民 lie some 70 to 90 steps from the square now (緱氏山巔, 茉花村渡口, 嵩高山, 臥虎溝口); their old places still answer (`alt`). 龍伯's stone has no other place, and pays for the walk.
+
 ## Two riddles and two roads (2026-12-26; data/roads.ts, `ep-*`; the second step of the difficulties)
 - `ep-kou` 簾子後頭 (9,000; 聊齋 口技: how many are behind the curtain?), `ep-yun` 紅綾底下 (40,000; 鏡花緣 大人國: who leaves the rice?): the answer is on no button, it is said aloud (`says`, `wrong`). Clues can be had, none of them tells it, and none is needed.
 - `ep-li` 一日色變 (35,000; 荔枝 from 巴郡 to 長安: field or hill, fever or palace; too late is an ending too, 白居易's 一日色變 二日香變 三日味變), `ep-sao` 二十把掃帚 (70,000; 空城計 as the sweepers saw it: eight things to

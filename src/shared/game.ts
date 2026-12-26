@@ -45,6 +45,7 @@ import { sagaAct, sagaGuest, sagaRules, sagaStep, movedOn } from "./rules/saga.j
 import { recallRules } from "./rules/recall.js";
 import { DARE_PAY, barred, dareClock, dareRules, dareStart, dareTick, dareWon, dareable, darePrize } from "./rules/dare.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, gapOf, guardOf, partyRules } from "./rules/party.js";
+import { helpLevel, riddleHere, vain } from "./rules/riddle.js";
 import { asEnded, choose, taleArrive, taleHint, taleSay, taleTick } from "./rules/tale.js";
 import { answerOf, bodyRules, catchCondition, conditionTick, drinkFrom, easily, hurtPools, mealOf, mealTick, performsOf, stagger, startMeal, unleash } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, deeper, lessonPot, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
@@ -1804,7 +1805,15 @@ export class Game {
       this.emit({ to: p.id, text: `${other.text ?? g.text}\n${tr("（任務「{0}」：辦成了，可以回去交差了）", q.name)}`, scene: true });
       return;
     }
-    if (!holds(g)) return;
+    if (!holds(g)) {
+      // said at the right place, and nothing came of it: how near it was, or what is still wanting (owner 2026-12-26: 「很難中」)
+      if (words !== undefined && g.words && here === g.room) {
+        const level = helpLevel(q, m.exp), hit = g.words.some((w) => said(words, w)), lacks = hit ? riddleHere(this, p)?.lacks ?? [] : [];
+        if (!hit) act.tries = (act.tries ?? 0) + 1;
+        this.emit({ to: p.id, text: !hit ? vain(g.words, words) : level < 3 && lacks.length ? tr("（話是對了，可是{0}。）", lacks.join(tr("、"))) : tr("（話是對了，還欠一點什麼。）") });
+      }
+      return;
+    }
     if (g.waits) {
       if (!beat) return;
       act.waited = (act.waited ?? 0) + 1;

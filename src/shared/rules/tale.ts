@@ -103,6 +103,7 @@ export function taleSay(g: Game, p: Player, words: string): void {
   if (!x) return;
   const room = g.world.placeAt(p.x, p.y)?.room;
   const c = x.st.choices.find((c) => c.says?.some((w) => said(words, w)) && (c.room ?? x.st.room) === room);
+  if (!c) x.act.tries = (x.act.tries ?? 0) + 1;
   if (!c) { if (x.st.wrong) g.emit({ to: p.id, text: x.st.wrong, scene: true }); return; }
   const after = c.to !== undefined ? goTo(g, p, x.act, c.to) : "";
   g.emit({ to: p.id, text: [c.text, after].filter(Boolean).join("\n"), scene: true });
@@ -138,7 +139,7 @@ export function taleHint(q: QuestDef, act?: ActiveQuest): string {
 
 function enter(g: Game, p: Player, act: ActiveQuest, stage: number): void {
   act.stage = stage;
-  delete act.clues; delete act.walked; delete act.told;
+  delete act.clues; delete act.walked; delete act.told; delete act.tries;
   const st = taleOf(C.quests.get(act.id))![stage];
   if (st.within) act.since = g.time; else delete act.since;
 }

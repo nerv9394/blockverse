@@ -22,6 +22,7 @@
 \n激發中：\n{0}	\nEnabled:\n{0}
 \n現在要去：{0}（{1}），按「帶路」自己走過去。	\nNow head for: {0} ({1}); tap "Lead the way" to walk there.
 \n看起來{0}。	\nLooks {0}.
+\n要去的地方在座標 {0}（{1}）。	\nThe place to go to is at {0} ({1}).
 \n記下的線索：	\nClues noted:
 \n說書先生在{0}，按「帶路」自己走過去。	\nThe storyteller is {0}; tap "Lead the way" to walk there.
 \n身上沒有吃的，也沒有藥。站著不動，氣和精也會慢慢回復。	\nYou have no food and no medicine. Stand still and vigour and essence come back slowly.
@@ -1157,6 +1158,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}裡還是空的。打 post <標題> <內容> 投一張字條進去。	The {0} is still empty. Type post <title> <text> to drop a note in.
 {0}要取你性命，哪會讓你說停就停！	{0} means to take your life; you can't just call a halt!
 {0}要對著敵人用。	{0} must be used against an enemy.
+{0}要練到 {1} 級	{0} must be at level {1}
 {0}要練到 {1} 級才使得出「{2}」。	{0} must reach level {1} before you can use "{2}".
 {0}見了{1}，恭恭敬敬行了一禮：「你教的{2}，我每天都在練。」	{0} bows to {1} with respect: "I practise the {2} you taught me every day."
 {0}見你倒下，嘆了口氣，自己走了。	{0} sees you fall, sighs, and leaves.
@@ -4135,6 +4137,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 不等了，回自己的世界	Stop waiting, back to my world
 不聊了	End talk
 不肯回家的孩子王	The Boy Captain Who Won't Go Home
+不能帶兵	you must come without soldiers
 不行	no way
 不要	I don't want it
 不要應	not answer
@@ -8521,6 +8524,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 天書|玄女|宋江	book|Dark Lady|Song Jiang
 天書|遁甲|遁甲天書	heavenly book|Dunjia|Heavenly Book of Dunjia
 天梯	Stair to Heaven
+天氣不對，要等：{0}	it is not the weather; wait for {0}
 天氣：起霧或下大雨的時候，野外的猛獸比較不容易發現你。	Weather: in fog or heavy rain, wild beasts are less likely to notice you.
 天水城下	Below Tianshui
 天水城外種藥的老婦。有人託她帶當歸給兒子，兒子回信附了一包遠志。她兩樣都種。	She grows herbs outside Tianshui. Someone once sent her son angelica, whose name means "come home", and he sent back milkwort, whose name means "far ambition". She grows both.
@@ -9667,8 +9671,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 尤婆子|籃子|狸貓	Midwife You|Basket|Cat
 尤家莊	You Estate
 就在這裡	right here
+就在這裡。別走開，也別說話，大約還要 {0} 秒。	It is here. Don't go away and don't speak, for about {0} seconds more.
 就在這裡玩（關掉就不見）	Play here (nothing is kept)
+就在這裡，不用急。	It is here. There is no hurry.
 就在附近	close by
+就是這裡，四周走走看看。	This is the place. Look around.
 就說什麼也沒看見	Say you saw nothing
 就這樣	Keep these
 尾巴一掃，你飛進江裡，嗆了三口水。等你爬上來，牠還在原來的地方，好像從來沒有動過。	One sweep of its tail, and you are in the river, and swallow three mouthfuls. When you have climbed out it lies where it lay, as if it had never stirred.
@@ -10827,6 +10834,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 惡奴把短棍在手心敲得啪啪響。	The vicious servant slaps his club into his palm with a smack, smack.
 惡狗	savage dog
 惡霸	the bully
+想一想…	Think it over…
 想問 AI 什麼？什麼都可以問。	What do you want to ask the AI? Anything will do.
 想問什麼，按「更多」裡的「軍師」。	If you have a question, tap More → Ask the Strategist.
 想問什麼？用平常的話打就行，例如「哪裡買劍」「我打得過山賊嗎」。	What do you want to know? Just type it in plain words, for example "where can I buy a sword" or "can I beat the bandit". 
@@ -10988,6 +10996,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 手上只剩七個指頭，另外三個留在山裡了。他說打贏了，可是說不出高興。	Seven fingers are left on his hands, and the other three are in the mountain. They won, he says, and does not sound glad of it.
 手上可以同時有幾件任務（最多五件），按「任務」可以看全部，也可以逐件放棄	You can hold several errands at once (up to five); tap "Errands" to see them all, and give them up one by one
 手上沒有任務。鎮上的人多半有事要人幫忙，問問他們「任務」。	No errands in hand. Most folk in town need help with something; ask them about "errand".
+手上要乾淨（沒有貪名）	your hands must be clean (no name for taking bribes)
 手印	thumbprint
 手心裡一排水泡，破了又長。「路上練的，」他說，「沒有人教，我就照著樹打。」	A row of blisters across the palm, broken and grown again. "I practised on the way," he says. "Nobody taught me, so I hit trees."
 手指	finger
@@ -11004,6 +11013,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 手裡抓著的東西才會不見	Only what one holds on to is lost
 手裡沒有劍，御不了劍。	No sword in hand; you can't fly on it.
 手裡的東西紋絲不動，還是一丈二尺長。小妖捂著嘴笑：「都只學了變大的口訣！每一個都是扛著回去的！」	The thing in your hands does not stir. It is still twelve feet long. The little demon giggles: 'They only ever learn the words for bigger! Every one of them goes home with it on his shoulder!'
+手裡要拿{0}	you must hold: {0}
 才女開科	The Examination for Women
 才子李益和霍小玉相好，寫下盟約，說粉身碎骨也不相捨。小玉只求他八年，八年之後任他另娶，自己出家。李益一回家就聽母親的話，訂了盧家的親事，躲著不見。小玉典光了衣飾打聽消息，一病不起。一個黃衫客看不過去，把李益騙來。小玉舉杯澆地：我死之後，必為厲鬼。說完就斷了氣。	The poet Li Yi and Huo Xiaoyu were lovers, and he wrote a vow never to leave her though he be ground to dust. She asked only for eight years. After that he might marry, and she would take the veil. But at home he did as his mother told him, was betrothed to a Miss Lu, and hid from her. She pawned all she had for news of him, and fell ill. A stranger in a yellow shirt could not bear it, and brought him by a trick. She poured her wine on the ground. When I am dead, she said, I shall be a vengeful ghost. And she was gone.
 扎進	plunge
@@ -12072,6 +12082,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 時值隆冬，天降大雪，劉備又冒雪前往隆中，張飛滿口怨言。到了草廬，見一少年擁爐讀書，原來是諸葛亮的弟弟諸葛均。先生又出遊未歸，劉備留下一封書信，表達仰慕之意，只好再次回去。	In the depths of winter heavy snow fell, and Liu Bei set out again through it, Zhang Fei grumbling all the way. At the cottage a young man sat reading by the stove: Zhuge Jun, the master's younger brother. The master was away again. Liu Bei left a letter expressing his admiration and went home once more.
 時初	 (early)
 時正	 (mid)
+時辰不對，要等{0}	it is not the hour; wait for {0}
 時辰（time）：現在是什麼時辰	time: what hour it is
 時遷	Shi Qian
 時遷一把搶過燒雞，三兩口啃個精光：「夠意思！下回我教你兩手。」	Shi Qian snatches the roast chicken and gnaws it clean in a few bites: "That's what I call a friend! Next time I'll teach you a trick or two."
@@ -17999,6 +18010,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 自己也在船邊站一會兒	Stand by the boat for a while yourself
 自己定一個密碼，朋友要用它才進得來。	Choose a password; your friends need it to get in.
 自己教字：alias 揍 打（新字）、alias kk 殺野狗（快捷指令）、unalias kk、alias 看全部	Teach your own words: alias punch fight (a new word), alias kk kill wild dog (a shortcut), unalias kk, alias to see them all
+自己說…	In my own words…
 自訂密碼開房…	Open a room with a password…
 至公堂	Hall of Utmost Fairness
 至公堂上答策問：「眉山蘇軾，是哪一朝的人？」	Answer the policy question in the Hall of Utmost Fairness: "Su Shi of Meishan: of which dynasty was he?"
@@ -18951,6 +18963,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 要先 join 朋友的房間，才能帶入角色。	You need to join a friend's room before you can bring in a character.
 要先把{0}練到 {1} 級，才學得了{2}。	You must train {0} to level {1} before you can learn {2}.
 要先把書讀通（讀書識字），再找主持考試的人。考場有考場的規矩。	First master your books (Reading and Writing), then find whoever runs the examinations. The examination hall has its own rules.
+要先變化成別的樣子	you must first change into another shape
 要先關門才能上鎖。	You must close the door before you can lock it.
 要到了故事發生的地方才行。	You have to be where the story happened.
 要到錢莊才行。	You need to be at a bank.
@@ -18970,8 +18983,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 要是能從頭再來一次。	If only one could begin again.
 要替李妃伸冤，先得叫郭槐親口招認。可郭槐是當朝太后身邊的紅人，又是宮中舊人，嚴刑也逼不出一個字。包公和公孫策商量，想出一條裝神弄鬼的妙計。	To right Consort Li's wrong, Guo Huai himself had to confess. But he was the favourite of the dowager empress, an old hand of the palace, and no torture would get a word out of him. Lord Bao and Gongsun Ce put their heads together and thought of a trick with ghosts.
 要確認的話，請打 retire {0}	To confirm, type retire {0}
+要穿戴{0}	you must wear: {0}
 要突破到{0}，非服一顆{1}不可。	To break through to {0}, you must take a {1}.
 要站在自己鋪的木地板上才能建立場景。	You must stand on a wooden floor you laid yourself to build a scene.
+要等天亮	wait until it is light
+要等天黑	wait until it is dark
 要練基本武功，例如 practice sword（練劍）。	Practise a basic skill, for example practice sword.
 要說明是什麼細節。	Say which detail.
 要說明是哪一種基本武功，例如 enable sword 南俠劍法。	Say which basic skill it's for, for example enable sword Southern Hero Sword.
@@ -19099,6 +19115,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 試一試把帽子壓低，學莊丁走路	pull down your hat and walk like a servant
 試著抬一抬地上的坑	Try to lift what made the holes
 試試	Try
+試試：{0}	Try: {0}
 試風	wind
 詩|唐僧	verse|Tripitaka
 話一出口，爐底忽然亮了一下，像一隻眼睛睜開，又安心地閉上了。你把手按在冷了的爐磚上，那股從小就有的手癢，慢慢地退了。不是沒有了，是聽話了。爐灰裡露出一小塊銅，磨得發亮，像是有人握了一輩子。	As the words leave your mouth something lights up at the bottom of the furnace, like an eye that opens and then closes again, at rest. You lay your hand on the cold bricks, and the itch you have had since you were a child slowly goes out of it. It is not gone. It has learnt to obey. In the ashes a small piece of bronze shows, polished bright, as if someone had held it all his life.
@@ -19127,6 +19144,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 語言	Language
 誤入白虎堂	Misled into the White Tiger Hall
 說 say <話>（或 '話）：同一個地方的人聽得到	say <words> (or 'words): heard by everyone in the same place
+說「{0}」	Say "{0}"
 說一句	say a word
 說一句告別的話	say a word of farewell
 說一句：「再忍耐幾天」	Say: "Bear it a few days more"
@@ -19807,6 +19825,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 身	body
 身上有四處可以穿戴：身、頭、腳、佩（掛在腰間的東西）；湊齊同一套的幾件，會多一份好處（鑑定看得到）	There are four places to wear things: body, head, feet and belt. Several pieces of one set give something extra (identify shows it)
 身上的護身符化成了灰。	The protective charm on you crumbles to ash.
+身上要有{0}	you must have with you: {0}
 身世|你是誰	your story|who are you
 身世|種族|來歷|我是誰	Your people|Race|Origins|Who am I
 身子|借屍還魂	body|returning in another's corpse
@@ -20037,6 +20056,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這裡的人腳下都踏著一朵雲。雲的顏色，由心裡來，不能勉強：光明正大，腳下就是彩雲；存了壞心，腳下就是黑雲。有個乞丐踏著彩雲走過，有個官走來，前呼後擁，腳下卻圍著一塊紅綾，不許人看。多九公說：那一定是忽然變了灰雲。這裡人人都看得見別人腳下，所以大家都很小心，不是小心雲，是小心心。	Everybody here walks on a small cloud, and its color comes from the heart and cannot be forced. Whoever is upright walks on a cloud of many colors, and whoever harbors evil on a black one. A beggar went by on a bright cloud. Then came an official with a great following, and round his feet hung a piece of red silk, so that nobody should see. It must have turned grey on him, said Duo Jiugong. Since everybody can see what is under his neighbor's feet they are all very careful: not of the cloud, but of the heart.
 這裡的土比鐵還硬，拿刀也劃不出印子。只有一塊地方，軟軟的，像剛剛合上的嘴。	The earth here is harder than iron: a knife leaves no mark. Only one spot is soft, like a mouth that has just closed.
 這裡的石堆比外頭高，擋住了江，卻擋不住江聲。江聲從四面來。只有一樣東西這裡是騙不了人的：天上的日頭。	The heaps are higher here. They hide the river, but not the sound of it, and that comes from every side. There is only one thing here that cannot be made to lie: the sun in the sky.
+這裡要說一句話。開頭好像是「{0}」。	Something must be said here. It seems to begin with "{0}".
+這裡要說一句話，或者把要做的事說出來。再待一會，或者多試幾次，也許會有頭緒。	Something must be said here, or what you want to do must be said aloud. Stay a while, or try a few times, and it may come to you.
+這裡要說一句話，或者把要做的事說出來。是哪一樣？	Something must be said here, or what you want to do must be said aloud. Which is it?
 這裡走得最遠的：{0}	The farthest here: {0}
 這要{0} {1} 級才做得來。	That takes {0} at level {1}.
 這道門已經鎖上了。	The door is already locked.
@@ -20338,6 +20360,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 邀他組隊	Ask to team up
 邀同行	Invite along
 還	give back
+還不是「{0}」的樣子	you are not yet in this state: {0}
 還了怕死	Gave back the fear of dying
 還了求道的心	Gave back the wish for the heights
 還了輸贏	Gave back winning and losing
@@ -20349,12 +20372,14 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 還在。旁邊的樹林裡有扇子搖了一下。你沒有跑，朝那邊鞠了個躬。	Still there. In the wood beside you a fan moves. You do not run. You make a bow in that direction.
 還在翠屏山的墳地。天快亮了，想想怎麼辦	Still in the graveyard on Mount Cuiping. It will soon be light. Think what to do
 還山	pay back the hill
+還差：{0}。	Still wanting: {0}.
 還我命來	give me back my life
 還是你想	Or did you mean to
 還是溫的。帳外鼓聲震天，帳裡沒有人說話，十八個人都看著那一縷熱氣，看它能不能撐到有人掀開帳門。	Still warm. The drums shake heaven outside, and in here no one speaks. Eighteen men watch one thread of steam, to see if it will last till someone lifts the flap.
 還是石頭。三千年後，也還是石頭。呂洞賓點點頭。	It is still a stone. In three thousand years it will still be a stone. Lü Dongbin nods.
 還有 {0} 人 ▾	{0} more ▾
 還有 {0} 幅，沒有人說起過。	There are {0} more that nobody has ever spoken of.
+還欠一點什麼，再看看上面的話。	Something is still wanting. Read the words above again.
 還沒有。	None yet.
 還沒有人說話。在下面打一句，遇見的人就看得到。	Nobody has spoken yet. Type a line below and the people you meet will see it.
 還沒有去過。	You have not been there yet.
@@ -21773,6 +21798,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 靜坐	sit quietly
 靜坐松鶴軒	Still Sitting in the Pine and Crane Pavilion
 靜靜坐下聽潮	sit down quietly and hear the tide
+靜靜等著…	Waiting, quite still…
 靜靜聽一會兒，聽完再說話	Listen to the end before you speak
 非義	ill-gotten
 非義之物	Ill-Gotten Goods
@@ -22640,12 +22666,14 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （另外領會了 {0} 點心得）	 (and {0} of your insight taken in)
 （只有你聽到）	 (only you hear this)
 （喝完了）	 (all gone)
+（就是這裡了。任務「{0}」：{1}）	(This is the place. Errand "{0}": {1})
 （已有 {0}）	 (you have {0})
 （帶路：往{0}去，{1}）	(Leading the way: heading for {0}, {1})
 （幫主）	 (leader)
 （座標 {0}）	 (at {0})
 （往{0}去，{1}）	(Heading for {0}, {1})
 （往後想學本門武功，就回來找{0}，按「學…」；潛能就是用在這裡的。）	(To learn the arts of your school, come back to {0} and tap "Learn". That is what potential is for.)
+（很接近了，換個說法試試。）	(Very near. Try to put it another way.)
 （手上 {0}）	 (you have {0})
 （手上還有 {0} 件，看「任務」。）	({0} more in hand: see Errands.)
 （手機直連）	 (phone direct)
@@ -22662,6 +22690,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （朋友價，九折）	 (a friend's price: one tenth off)
 （正在攻打）	 (attacking)
 （每天換一批）	(A new handful every day)
+（沒有動靜。不是這句話。）	(Nothing stirs. Those are not the words.)
 （潛能滿了，先拿去學武功）	 (potential is full: spend it on learning)
 （牠喜歡：{0}）	 (It likes: {0})
 （登基第 {0} 天。歲入 {1} 存進了錢莊。）	(Day {0} of your reign. Revenue of {1} deposited at the bank.)
@@ -22670,6 +22699,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （裡面：{0}）	 (inside: {0})
 （要改難一點，得當面跟{0}說；改容易，在這裡就行。）	(To make it harder, tell {0} in person; to make it easier, do it right here.)
 （記下線索：{0}）	(Clue noted: {0})
+（話是對了，可是{0}。）	(The words are right, but: {0}.)
+（話是對了，還欠一點什麼。）	(The words are right, but something is still wanting.)
+（說對了一半，還差一半。）	(Half of it is right. The other half is wanting.)
 （走路中）{0}	(walking) {0}
 （路上有人數著步子走過去：「一、二、三、四、六。」{0}）	(Someone goes by on the road counting his steps: "One, two, three, four, six." {0})
 （這一仗不照「{0}」的規矩，「{1}」不算辦成。）	(That fight did not keep to the {0} terms, so "{1}" is not done.)

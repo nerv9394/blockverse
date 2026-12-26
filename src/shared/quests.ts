@@ -116,7 +116,9 @@ export interface ActiveQuest { id: string; progress: number; waited?: number; si
   /** A tale: the stage, the clues found in it (choice numbers), steps on the road, whether its scene was told, and how it ended. */
   stage?: number; clues?: number[]; walked?: number; told?: boolean; ending?: string;
   /** 重走舊事 (rules/gallery.ts): done before, for the people in it alone. */
-  again?: boolean }
+  again?: boolean;
+  /** Words said in vain where one was wanted (rules/riddle.ts): help comes the sooner. */
+  tries?: number }
 
 /** A character's quests: those in hand (several at once, up to QUEST_MAX), and how many times each was done. */
 export interface QuestLog {

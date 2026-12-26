@@ -37,6 +37,7 @@ import { nextRoads, roadsOf } from "../shared/rules/roads.js";
 import { atlasOf, goalsOf, type Goal, type Mark } from "../shared/rules/atlas.js";
 import { paintSquares } from "./squares.js";
 import { drawAtlas, type View as Sight } from "./atlas.js";
+import { answersHere, helpLevel, riddleHere, spoken, thoughtOut, waysFor, type Riddle } from "../shared/rules/riddle.js";
 import { taleAsks, taleChoices, timeLeft, untilNight } from "../shared/rules/tale.js";
 import { FINDS, SEARCH_JING } from "../shared/rules/rogue.js";
 import { estimate, gapOf } from "../shared/rules/party.js";
@@ -1255,13 +1256,16 @@ const topicOf = (q: QuestDef): string => (Object.keys(C.npcs.get(q.giver)?.ask ?
 let heldQ: { game: unknown; ids: Set<string> } | undefined;
 function tellPlace(): void {
   const now = actives(me()?.martial?.quests), old = heldQ?.game === game ? heldQ.ids : undefined; heldQ = { game, ids: new Set(now.map((x) => x.id)) };
-  if (old) for (const x of now) { const q = old.has(x.id) ? undefined : C.quests.get(x.id), at = q && q.guide === undefined ? placeOf(q).trim() : ""; if (at) out(at, "sys tale"); }
+  if (old) for (const x of now) { const q = old.has(x.id) || x.progress || riddleHere(game, me())?.act.id === x.id ? undefined : C.quests.get(x.id), at = q && q.guide === undefined ? placeOf(q).trim() : ""; if (at) out(at, "sys tale"); }
 }
 /** Where a place one is sent to lies, by its 座標: later errands are not walked to (owner 2026-12-22: 「給坐標比帶路好」). */
 /** A 迷題 that names its place openly gives the way to it, not the spot: from the near side of it one looks for oneself (owner 2026-12-26: 「二仙山在那？」, 「山會回話是要去那？」). So do the errands of one's own people. */
 function openPlace(q: QuestDef): string {
   if (!("secret" in q.goal)) return "";
-  const room = q.goal.secret.room, pl = C.places.list().find((x) => x.rooms?.[room] && game.world.places.findRoom(room));
+  const room = q.goal.secret.room, spot = game.world.places.findRoom(room);
+  // the first ones are told to the square: where to go is no riddle for one who is new (owner 2026-12-26: 「初期要有明確指示，否則很容易卡」)
+  if (spot && helpLevel(q, me().martial!.exp) < 2) return tr("\n要去的地方在座標 {0}（{1}）。", coordText(spot.x, spot.y), bearing(spot.x, spot.y));
+  const pl = C.places.list().find((x) => x.rooms?.[room] && game.world.places.findRoom(room));
   if (!pl || !(asWritten("quests", q).goal as { secret: { hint: string } }).secret.hint.includes(asWritten("places", pl).name) && !q.race) return "";
   let best: { x: number; y: number } | undefined, far = Infinity;
   for (const r of Object.keys(pl.rooms)) { const f = game.world.places.findRoom(r); if (!f || !C.tiles.get(game.world.get(f.x, f.y))?.walkable) continue; const o = game.world.places.outside(f.x, f.y), d = Math.abs(o.x) + Math.abs(o.y); if (d < far) { far = d; best = o; } }
@@ -2060,10 +2064,12 @@ function runLine(input: string, fromAi: boolean, again: boolean): void {
     asking = false;
     if (was && !/^['":/／]/.test(line.trim())) { if (!askAdvice(line.trim())) adviceView({ text: tr("這個我答不上來。換個說法，或者看看下面的。"), acts: [] }, line.trim()); stayChips = false; return; }
     if (typedNow && answering) { // a riddle is answered in one's own words, whatever they are
-      const asked = taleAsks(game, me());
+      const asked = riddleHere(game, me())?.words;
       endAnswer();
       if (asked && line.trim() && !/^['":/／]/.test(line.trim())) { act({ type: "say", player: ME, text: line.trim().replace(/^(?:說|say)\s+/i, "") }); stayChips = false; showMain(); return; }
     }
+    // what a place waits for may be typed as it is, without 說 (owner 2026-12-26: 「結果要拍到命令，很難中」)
+    if (typedNow && answersHere(game, me(), line) && !/^\s*(?:說|say|叫|喊)\s/i.test(line)) { act({ type: "say", player: ME, text: line.trim().replace(/^['":]\s*/, "") }); stayChips = false; return; }
     if (typedNow && talkOn(line)) { stayChips = false; return; }
     if (questionTyped(line)) { stayChips = false; return; }
   }
@@ -2080,6 +2086,7 @@ function runLine(input: string, fromAi: boolean, again: boolean): void {
     if (aiFor(input)) askAi(input, none); else none();
     stayChips = false; return;
   }
+  if (typedNow && !fromAi && !again && !chatView && (c.kind === "unknown" || c.kind === "error") && riddleHere(game, me())?.words) { act({ type: "say", player: ME, text: line.trim() }); return; }
   if (c.kind === "unknown") {
     if (fromAi) { out(c.message, "err"); guessChips(c.word, c.options); return; }
     notUnderstood(input, c.message, c.word, c.options);
@@ -2835,6 +2842,18 @@ function mainChips(): Chip[] {
   };
   const asks = m.fight ? undefined : taleAsks(game, p), say: Chip = { label: tr("開口回答…"), cls: "primary line", onTap: startAnswer };
   if (asks && !can.length) now.unshift({ ...say, cls: "primary" });
+  // an errand that wants something said or done right here: told outright to a newcomer, thought over by the others (rules/riddle.ts)
+  const rid = m.fight ? undefined : riddleHere(game, p);
+  if (rid && stood?.quest !== rid.act.id + (rid.act.stage ?? "")) {
+    stood = { quest: rid.act.id + (rid.act.stage ?? ""), at: game.time };
+    if (rid.level < 2 && !asks) { const line = tr("（就是這裡了。任務「{0}」：{1}）", rid.q.name, game.goalOf(rid.q, 0, m)); window.setTimeout(() => out(line, "sys"), 0); }
+  }
+  if (!rid) stood = undefined;
+  if (rid) {
+    if (rid.level === 0 && rid.words && !rid.lacks.length && !asks) { const w = waysFor(rid)[0], right = rid.words.find((x) => !/^[0-9]+$/.test(x)) ?? w; now.unshift({ label: tr("試試：{0}", spoken(right)), cls: "primary", onTap: () => { act({ type: "say", player: ME, text: spoken(right) }); showMain(); } }); }
+    else if (rid.waits !== undefined && !rid.lacks.length && !rid.words && rid.level < 3) now.unshift({ label: tr("靜靜等著…"), cls: "primary", onTap: riddleChips });
+    else now.unshift({ label: tr("想一想…"), cls: asks || can.length ? "" : "primary", onTap: riddleChips });
+  }
   if (can.length === 1 && !asks && [...can[0].c.do].length <= 9) now.unshift({ label: can[0].c.do, cls: "primary", onTap: pick(can[0]) });
   else if (can.length) now.unshift({ label: tr("怎麼辦？（{0}）", can.length), cls: "primary", onTap: () => {
     const q = C.quests.get(can[0].quest)!, act = actives(me().martial?.quests).find((x) => x.id === q.id);
@@ -2865,6 +2884,23 @@ function mainChips(): Chip[] {
   if (m.fight && now.length < DECK_COLS) { const foe = game.npcsAt(p.x, p.y).find((n) => n.s.id === m.fight?.target); if (foe) now.push({ label: foe.s.as && foe.s.as.length > (locale() === "en" ? 14 : 5) ? tr("對手…") : tr("{0}…", foe.s.as ?? foe.def.name), cls: "person", onTap: () => npcChips(foe.def) }); }
   return now;
 }
+/** Since when one stands where an errand wants something. */
+let stood: { quest: string; at: number } | undefined;
+/** 想一想: what is wanting, and the ways to try, as many as the errand allows (rules/riddle.ts). */
+function riddleChips(): void {
+  const r = riddleHere(game, me());
+  if (!r) { showMain(); return; }
+  const beats = game.time - (stood?.at ?? game.time), open = !!r.words && thoughtOut(r, beats), say = (w: string): Chip => ({ label: tr("說「{0}」", spoken(w)), cls: "line", onTap: () => { act({ type: "say", player: ME, text: spoken(w) }); if (riddleHere(game, me())) { riddleChips(); ranAt = menuSeq; } } });
+  menuTitle = r.q.name;
+  const lines = [game.goalOf(r.q, 0, me().martial!)];
+  if (r.lacks.length) lines.push(r.level < 3 ? tr("還差：{0}。", r.lacks.join(tr("、"))) : tr("還欠一點什麼，再看看上面的話。"));
+  if (r.waits !== undefined && !r.words) lines.push(r.lacks.length ? "" : r.level < 3 ? tr("就在這裡。別走開，也別說話，大約還要 {0} 秒。", Math.ceil(r.waits * TICK_MS / 1000)) : tr("就在這裡，不用急。"));
+  else if (r.words) lines.push(open ? (r.level < 3 ? tr("這裡要說一句話，或者把要做的事說出來。是哪一樣？") : tr("這裡要說一句話。開頭好像是「{0}」。", firstOf(r))) : tr("這裡要說一句話，或者把要做的事說出來。再待一會，或者多試幾次，也許會有頭緒。"));
+  else if (!r.lacks.length) lines.push(tr("就是這裡，四周走走看看。"));
+  popNote = lines.filter(Boolean).join("\n");
+  setChips([...(open && r.level < 3 ? waysFor(r).map(say) : []), ...(r.words ? [{ label: tr("自己說…"), cls: "line kb", onTap: startAnswer }] : []), back]);
+}
+const firstOf = (r: Riddle): string => { const w = tr(r.words![0]); return /^[a-z]/i.test(w) ? w[0] : [...w][0]; };
 /** One of the newcomer's own steps is in hand. */
 const nextGuideHeld = (m: Martial) => actives(m.quests).some((x) => C.quests.get(x.id)?.guide !== undefined);
 const folkHere = (p: Player) => game.npcsAt(p.x, p.y).map((n) => n.def);

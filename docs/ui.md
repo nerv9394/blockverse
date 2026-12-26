@@ -307,3 +307,11 @@ A stage with a time limit may pass on while its list of choices is open. The lis
   (`folkBy`), the others under 還有 N 人 in a menu with titled parts (`folkChips`); more than three players likewise. A sliver of the description under a notice is not shown.
 - Owner: 「二仙山在那？」, 「山會回話是要去那？」. A 迷題 whose hint names its place gives the 座標 of the near side of it (`openPlace`), and so do the errands of one's own people; 《山會回話》 is at 臥虎溝口 now, a walk of 70 steps and not 300 (二仙山 still answers).
 - 2026-12-26: of several notices that wait for a tap the first is shown first (an errand's story was hidden behind the line with its 座標), the next under it if there is room for both, else when the first is tapped away (`leave`). A menu that shuts has the page measured anew.
+
+## 想一想: help with what an errand wants done at a place (2026-12-26)
+Owner: 「任務到這就沒有 hints，結果要打到命令，很難中」, 「任務 hints 越困難越少，但要有足夠彈性觸發」, 「初期要比較明顯，甚至要有明確指示，否則很容易卡」. Rules in `rules/riddle.ts`; level by the errand's `minExp`:
+- 0, a newcomer (under 1,000) or an errand of one's own people: the black button does it (「試試：喂」); the square is told by its 座標.
+- 1, under 3,000: 「想一想…」 offers four ways at once, one of them right; the square is told.
+- 2, under 8,000: the four ways only after 20 heartbeats there or two tries in vain.
+- 3, above: after 90 heartbeats or four tries, only how the answer begins.
+What is still wanting (night, weather, a thing) is said up to level 2. A word said in vain is always answered: half right, near, or nothing. An answer may be typed as it is, without 說.

@@ -29,7 +29,7 @@ for (const q of C.quests.list().filter((x) => "tale" in x.goal && x.id.startsWit
       const f = g.world.places.findOpenRoom(room, (x, y) => C.tiles.get(g.world.get(x, y))?.walkable) ?? g.world.places.findRoom(room); p.x = f.x; p.y = f.y; g.visited(p, true);
     };
     for (const i of path) {
-      if (i < 0) { const st = all[act().stage ?? 0]; g.time += st.within; g.apply({ type: "tick", player: "p" }, 0); if (!act()) return { done: true }; continue; } // the time runs out
+      if (i < 0) { const st = all[act().stage ?? 0]; g.time += st.within; g.apply({ type: "tick", player: "p" }, 0); if (!act()) return { done: true }; if (act().progress) { const e = act().ending ?? ""; at(q.giver); const rep = g.apply({ type: "report", player: "p", target: C.npcs.get(q.giver).name }, 0); if (!rep.ok) throw new Error(rep.message); ends.add(e); return { done: true }; } continue; } // the time runs out
       go(i); const word = all[act().stage ?? 0].choices[i].says?.[0];
       if (word) { const was = act().stage ?? 0; g.apply({ type: "say", player: "p", text: word }, 0); if (act() && !act().progress && (act().stage ?? 0) === was) throw new Error(`${q.id} ${path}: "${word}" is no answer`); if (act()?.progress) throw new Error("a word that ends a tale is not played yet"); continue; }
       const ok = taleChoices(g, p).some((x) => x.n === i && x.quest === q.id);

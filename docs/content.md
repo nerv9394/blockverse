@@ -651,6 +651,11 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - A lesson took 8 to 27 精 whatever one's rank, so at 1,049 經驗 1,084 潛能 lay unspent. `lessonCost(attrs, exp)`: three tenths up to 1,000 經驗, the whole from 8,000, a straight line between; books too.
 - The red button says 專心學… and goes on until the 精 is gone (about 24 lessons), up to 3,000 經驗, then offers sleep at one's master's. It stops where one's arts are three quarters of what one's 經驗 allows.
 
+## Four for the middle years (2026-12-26; data/days.ts, `ep-*`)
+- Between 12,000 and 20,000 經驗 there were four errands in all. `ep-chui` 矮三寸的拳 (7,000; 水滸 武大郎), `ep-zhong` 第一百零九下 (11,000; 寒山寺, after 張繼's poem; a riddle answered aloud), `ep-zhuang` 燒莊那一晚 (13,000; 水滸 史進: one thing
+  out of the fire, against the clock; empty hands are an ending too), `ep-ling` 巡山的鈴 (16,000; 西遊記 小鑽風 gives notice, and may go to 武大郎 or to 寒山寺). Three bouts, each may be left: about 80, 45 and 45 in 100 (the ruffian is hungry).
+- At these levels a tale's foe needs far more skill and a heavier weapon than the tables of the later ones suggest (skill 74 at 13,000): heroes have their 絕招 already and he has none.
+
 ## Four on banks and in streets (2026-12-26; data/banks.ts, `ep-*`)
 - `ep-liu` 明天有人來 (3,000; 聊齋 王六郎: who comes to take the ghost's place), `ep-xian` 鬆了的紅線 (18,000; 唐人傳奇 定婚店; a riddle answered aloud: who has the other end?), `ep-qin` 少聽了一個音 (28,000; 儒林外史 荊元 and his one listener, who has gone
   deaf; no fight, no riddle), `ep-duan` 最後走的人 (95,000; 說岳 十二道金牌: the last pot out of 朱仙鎮; 追來的千戶 33 in 100, or two ways round him). 許漁夫 is new at 滄州's lower bank.

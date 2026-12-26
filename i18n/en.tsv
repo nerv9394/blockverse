@@ -1603,6 +1603,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ══ 已加入房 {0} ══　世界「{1}」	══ Joined room {0} ══  World "{1}"
 ══ 方寸江湖 ══　世界「{0}」	══ Fangcun Jianghu ══  World "{0}"
 ══ 開房中 {0} ══　世界「{1}」	══ Hosting {0} ══  World "{1}"
+▾ 下面還有 {0} 樣	▾ {0} more below
 ◇ $N壓低身子，全身的力氣都撲了上來。	◇ $N crouches low and throws its whole weight at you.
 ◇ $N左一撲，右一撲，快得看不清。	◇ $N springs left and right, too fast for the eye.
 ◇ $N步子一緊，招式越打越快。	◇ $N's steps quicken, and the blows come faster and faster.
@@ -6091,7 +6092,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 兵器譜	Book of Arms
 兵器譜　{0}/{1}	Book of Arms  {0}/{1}
 兵器譜・{0}	Book of Arms: {0}
-兵器護甲	Arms and armour
+兵器護甲	Arms
 兵器鋪	Weapon Shop
 兵打開藥包，聞了聞。「治什麼的？」「想家。」你說。那個兵愣了一下。他是隴西口音。他把藥包原樣包好，還給你，紙的一角露了出來，他替你塞了進去。	The soldier opens the packet and smells it. "What's it for?" "Homesickness," you say. He starts. He has the speech of Longxi, too. He wraps the packet up again as it was and gives it back. A corner of paper sticks out, and he pushes it in for you.
 兵敗如山倒！你的人馬潰散了，只收攏回 {0} 人。{1}還剩約 {2} 名守軍。	The army crumbles like a landslide! Your troops break and scatter; you rally only {0} men. {1} still has about {2} defenders.
@@ -6955,7 +6956,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 吃{0}可以補。	Eating {0} will help. 
 吃了些	eats some
 吃了它	Eat it
-吃喝藥符	Food, drink, medicine, charms
+吃喝藥符	Food
 吃東西	eat
 吃東西可以補氣，好的還會留下一陣子的小好處。客棧、茶館和小販都有得賣；受了傷要用藥，吃飯治不好。	Food restores Vitality, and good food leaves a small benefit for a while. Inns, tea houses and pedlars sell it. Wounds need medicine; food does not mend them. 
 吃的	Food
@@ -10835,6 +10836,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 惡狗	savage dog
 惡霸	the bully
 想一想…	Think it over…
+想不到，給我提示（沒有加成）	I can't think of it: a hint, please (no extra)
 想問 AI 什麼？什麼都可以問。	What do you want to ask the AI? Anything will do.
 想問什麼，按「更多」裡的「軍師」。	If you have a question, tap More → Ask the Strategist.
 想問什麼？用平常的話打就行，例如「哪裡買劍」「我打得過山賊嗎」。	What do you want to know? Just type it in plain words, for example "where can I buy a sword" or "can I beat the bandit". 
@@ -19115,7 +19117,6 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 試一試把帽子壓低，學莊丁走路	pull down your hat and walk like a servant
 試著抬一抬地上的坑	Try to lift what made the holes
 試試	Try
-試試：{0}	Try: {0}
 試風	wind
 詩|唐僧	verse|Tripitaka
 話一出口，爐底忽然亮了一下，像一隻眼睛睜開，又安心地閉上了。你把手按在冷了的爐磚上，那股從小就有的手癢，慢慢地退了。不是沒有了，是聽話了。爐灰裡露出一小塊銅，磨得發亮，像是有人握了一輩子。	As the words leave your mouth something lights up at the bottom of the furnace, like an eye that opens and then closes again, at rest. You lay your hand on the cold bricks, and the itch you have had since you were a child slowly goes out of it. It is not gone. It has learnt to obey. In the ashes a small piece of bronze shows, polished bright, as if someone had held it all his life.
@@ -20037,6 +20038,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這裡沒有人賣{0}。	No one here sells {0}.
 這裡沒有人跟你鬥蟲。	No one here will fight crickets with you.
 這裡沒有什麼好動手的。	There is nothing to work on here.
+這裡沒有什麼要想的。	There is nothing to think over here.
 這裡沒有告示板。	There's no notice board here.
 這裡沒有地方可以睡。客店、車馬行，還有自己師父那裡，都有床鋪。	There is nowhere to sleep here. Inns, carriage houses and your own master have beds.
 這裡沒有明顯的出口。	There are no obvious exits.
@@ -20059,6 +20061,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這裡要說一句話。開頭好像是「{0}」。	Something must be said here. It seems to begin with "{0}".
 這裡要說一句話，或者把要做的事說出來。再待一會，或者多試幾次，也許會有頭緒。	Something must be said here, or what you want to do must be said aloud. Stay a while, or try a few times, and it may come to you.
 這裡要說一句話，或者把要做的事說出來。是哪一樣？	Something must be said here, or what you want to do must be said aloud. Which is it?
+這裡要說一句話，或者把要做的事說出來：在下面打字就行。自己想到的，交差時經驗潛能多 {0}%。	Something must be said here, or what you want to do must be said aloud: just type it. If you find it out by yourself you get {0}% more experience and potential when you report.
 這裡走得最遠的：{0}	The farthest here: {0}
 這要{0} {1} 級才做得來。	That takes {0} at level {1}.
 這道門已經鎖上了。	The door is already locked.
@@ -22686,6 +22689,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （新的一天，{0}的俸祿已經存進錢莊。）	(A new day; {0}'s stipend has been paid into the bank.)
 （斷線）	(disconnected)
 （明天再來）	 (again tomorrow)
+（是你自己想通的：交差時經驗和潛能多 {0}%）	(You found it out by yourself: {0}% more experience and potential when you report.)
 （有人插手，這一仗不算數。先退開，再一個人來。）	(Others joined in, so this fight does not count. Draw back, then come alone.)
 （朋友價，九折）	 (a friend's price: one tenth off)
 （正在攻打）	 (attacking)

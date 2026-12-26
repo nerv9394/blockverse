@@ -311,7 +311,13 @@ A stage with a time limit may pass on while its list of choices is open. The lis
 ## 想一想: help with what an errand wants done at a place (2026-12-26)
 Owner: 「任務到這就沒有 hints，結果要打到命令，很難中」, 「任務 hints 越困難越少，但要有足夠彈性觸發」, 「初期要比較明顯，甚至要有明確指示，否則很容易卡」. Rules in `rules/riddle.ts`; level by the errand's `minExp`:
 - 0, a newcomer (under 1,000) or an errand of one's own people: the black button does it (「試試：喂」); the square is told by its 座標.
-- 1, under 3,000: 「想一想…」 offers four ways at once, one of them right; the square is told.
-- 2, under 8,000: the four ways only after 20 heartbeats there or two tries in vain.
+- 1, under 3,000: 「想一想…」 has 自己說 first; four ways, one of them right, may be asked for after 10 heartbeats or one try; the square is told.
+- 2, under 8,000: the four ways only after 25 heartbeats there or two tries in vain.
 - 3, above: after 90 heartbeats or four tries, only how the answer begins.
 What is still wanting (night, weather, a thing) is said up to level 2. A word said in vain is always answered: half right, near, or nothing. An answer may be typed as it is, without 說.
+The owner at once: 「但小心這樣會把命令功能廢掉」. So words found out of one's own head pay 25% more (`WISE_PAY`), and asking for the hint (`think`) gives that up; the button for a newcomer says what is said (「說「喂」」), so it teaches the command.
+
+## Menus in parts with tabs (2026-12-26)
+Owner: 「可以參考其他遊戲怎樣分功能。現在都集中一起，有時會 missing，或者要試 scroll 先知有無其他」. As in the bags of other phone games: a menu whose parts (`sec`) do not all fit becomes tabs by itself (`fitParts`
+in main.ts), one part at a time, each tab with how many it holds and a red dot where the thing to do now is. The sheet is as tall as its tallest part, so the tabs stay under the thumb; it opens on the part last
+used there, or on the one with the red thing. If all fits, all is shown, without tabs. What is still out of sight is said (「▾ 下面還有 5 樣」), and a tap brings it up. New menus need only `sec`.

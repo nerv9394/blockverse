@@ -2,7 +2,7 @@
 // button. A newcomer is told outright; a little later four ways are offered, one of them right; later still one gets them only after thinking for a while or trying in vain; the hardest
 // errands give no more than a first letter. Pure: it reads the state, the pages show it.
 import { C } from "../content.js";
-import type { Game, Player } from "../game.js";
+import type { Game, Player, Result } from "../game.js";
 import { said, t as tr } from "../i18n.js";
 import { amountOf, plain, wornIds } from "./gear.js";
 import { actives, type ActiveQuest, type QuestDef } from "../quests.js";
@@ -50,6 +50,18 @@ export function riddleHere(g: Game, p: Player): Riddle | undefined {
   if (!ask || !q) return undefined;
   return { act: ask.act, q, level: helpLevel(q, m.exp), words: ask.st.choices.find((c) => c.says && (c.room ?? ask.st.room) === here)!.says!, lacks: [] };
 }
+/** What is found out of one's own head pays so many times the experience and potential (owner 2026-12-26: 「小心這樣會把命令功能廢掉」): the buttons are there for who is stuck, the words
+ *  for who likes to think. */
+export const WISE_PAY = 1.25;
+/** He looks at the ways to try (or lets the button do it): the errand goes on, the extra is gone. */
+export function thinkRules(g: Game, p: Player): Result {
+  const r = riddleHere(g, p);
+  if (!r?.words) return { ok: false, message: tr("這裡沒有什麼要想的。") };
+  r.act.helped = true;
+  return { ok: true };
+}
+/** The word was said: his own, unless he had looked. */
+export function foundOut(act: ActiveQuest): string { if (act.helped) { delete act.wise; return ""; } act.wise = true; return tr("（是你自己想通的：交差時經驗和潛能多 {0}%）", Math.round((WISE_PAY - 1) * 100)); }
 /** A word as one would say it: of the ways to put it the plainest ("A+B" wants both). */
 export const spoken = (w: string): string => w.split("+").join(tr("，"));
 const numeral = (w: string): boolean => /[0-9一二三四五六七八九十百千]|\b(?:two|three|four|five|six|seven|eight|nine|ten|\w+teen|\w+ty|hundred|thousand)\b/i.test(w);
@@ -61,7 +73,7 @@ export function waysFor(r: Riddle): string[] {
   return [right, ...near].map((w, i) => ({ w, r: hash2(seed, i, 7) })).sort((a, b) => a.r - b.r).map((x) => x.w);
 }
 /** After how many heartbeats there, or how many words in vain, the four ways are offered (2) or the beginning of the right one (3). */
-export const THINK = { beats: [0, 0, 20, 90], tries: [0, 0, 2, 4] };
+export const THINK = { beats: [0, 10, 25, 90], tries: [0, 1, 2, 4] };
 export const thoughtOut = (r: Riddle, beats: number): boolean => beats >= THINK.beats[r.level] || (r.act.tries ?? 0) >= THINK.tries[r.level];
 /** Said there in vain: how near it was. A word shared, half of two, or nothing at all. */
 export function nearness(words: string[], line: string): "half" | "near" | "no" {

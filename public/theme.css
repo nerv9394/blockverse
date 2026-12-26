@@ -334,3 +334,15 @@ html[lang="en"] .scenebox .scene > :is(.folk, .folkline) .tapword:not(.open) { f
 
 /* a long note scrolls by itself, and leaves the buttons under it room (圖譜, 2026-12-26: it ran on over the dock) */
 .popup:has(#popChips:empty) #popNote { max-height: 58vh; }
+
+/* a long menu in parts (2026-12-26): a tab for each, with how many it holds; what is still below is said, not only faded */
+.poptabs { flex: none; display: flex; flex-wrap: wrap; gap: 0 2px; margin: 0 0 8px; border-bottom: 1px solid var(--desk-line); }
+.poptabs[hidden] { display: none; }
+.poptabs button { flex: 1 1 auto; min-height: 44px; min-width: 52px; padding: 0 6px; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--rice-2); font: inherit; font-size: 15px; white-space: nowrap; }
+.poptabs button i { font-style: normal; font-size: 12px; margin-left: 3px; opacity: .75; }
+.poptabs button[aria-selected="true"] { color: var(--rice); border-bottom-color: currentColor; }
+.poptabs button.hot::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: var(--hot); vertical-align: middle; }
+.chips .off { display: none; }
+.popmore { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); min-height: 36px; padding: 0 16px; border: 1px solid var(--desk-line); border-radius: 18px; background: var(--desk, var(--panel)); color: var(--rice); font: inherit; font-size: 14px; box-shadow: 0 2px 8px rgba(0, 0, 0, .12); }
+.popmore[hidden] { display: none; }
+.popmore::after { content: ""; position: absolute; inset: -6px -20px; }

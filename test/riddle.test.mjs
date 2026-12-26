@@ -21,7 +21,7 @@ test("想一想: every errand that waits for a word offers four ways, the right 
 test("想一想: the harder the errand the less is said, and staying or trying brings more", () => {
   assert.deepEqual([helpLevel({ minExp: 0 }, 100), helpLevel({ minExp: 0 }, 5000), helpLevel({ minExp: 5000 }, 9000), helpLevel({ minExp: 9000 }, 90000), helpLevel({ race: ["hill"], minExp: 0 }, 90000)], [0, 1, 2, 3, 0]);
   const r = (level, tries) => ({ level, act: { tries } });
-  assert.ok(thoughtOut(r(1), 0)); assert.ok(!thoughtOut(r(2), 0)); assert.ok(thoughtOut(r(2), 20)); assert.ok(thoughtOut(r(2, 2), 0)); assert.ok(!thoughtOut(r(3, 2), 20));
+  assert.ok(!thoughtOut(r(1), 0)); assert.ok(thoughtOut(r(1, 1), 0)); assert.ok(!thoughtOut(r(2), 20)); assert.ok(thoughtOut(r(2), 25)); assert.ok(thoughtOut(r(2, 2), 0)); assert.ok(!thoughtOut(r(3, 2), 20));
 });
 test("a word said in vain is answered, a right one ends the errand, and it may be typed as it is", () => {
   const h = at("sh-kouxin", 5000); assert.ok(riddleHere(h.g, h.p)); assert.ok(answersHere(h.g, h.p, "遲出早歸")); assert.ok(!answersHere(h.g, h.p, "看"));
@@ -31,4 +31,10 @@ test("a word said in vain is answered, a right one ends the errand, and it may b
 test("what is still wanting is said: the night, a thing, stillness", () => {
   const a = at("wupen-cry", 100), r = riddleHere(a.g, a.p); assert.equal(r.level, 0); assert.ok(r.lacks.some((x) => x.includes(C.items.get(a.q.goal.secret.carry).name)));
   const b = at("lz-sangu", 100); assert.ok(riddleHere(b.g, b.p).waits > 0); assert.equal(riddleHere(b.g, b.p).words, undefined);
+});
+test("what one finds out by oneself pays more than what one was told", () => {
+  const pay = (look) => { const h = at("sh-kouxin", 5000), q = h.q, n = h.g.npcs.get(q.closer ?? q.giver); if (look) assert.ok(h.g.apply({ type: "think", player: "p" }, 0).ok);
+    h.say("遲出早歸"); const a = h.p.martial.quests.list[0]; assert.equal(!!a.wise, !look); h.p.x = n.x; h.p.y = n.y; const m = h.p.martial, was = m.pot; const r = h.g.apply({ type: "report", player: "p" }, 0); assert.ok(r.ok, r.message); return [m.exp - 5000 + (m.insight ?? 0), m.pot - was]; };
+  const own = pay(false), told = pay(true); assert.ok(own[0] > told[0] || own[1] > told[1], `${own} ${told}`);
+  const h = at("lz-sangu"); assert.equal(h.g.apply({ type: "think", player: "p" }, 0).ok, false);
 });

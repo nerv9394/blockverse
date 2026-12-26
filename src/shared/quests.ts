@@ -118,7 +118,9 @@ export interface ActiveQuest { id: string; progress: number; waited?: number; si
   /** 重走舊事 (rules/gallery.ts): done before, for the people in it alone. */
   again?: boolean;
   /** Words said in vain where one was wanted (rules/riddle.ts): help comes the sooner. */
-  tries?: number }
+  tries?: number;
+  /** The ways to try were looked at; and: what was wanted was said out of one's own head, which pays better (rules/riddle.ts). */
+  helped?: boolean; wise?: boolean }
 
 /** A character's quests: those in hand (several at once, up to QUEST_MAX), and how many times each was done. */
 export interface QuestLog {

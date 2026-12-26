@@ -37,7 +37,7 @@ import { nextRoads, roadsOf } from "../shared/rules/roads.js";
 import { atlasOf, goalsOf, type Goal, type Mark } from "../shared/rules/atlas.js";
 import { paintSquares } from "./squares.js";
 import { drawAtlas, type View as Sight } from "./atlas.js";
-import { answersHere, helpLevel, riddleHere, spoken, thoughtOut, waysFor, type Riddle } from "../shared/rules/riddle.js";
+import { answersHere, helpLevel, riddleHere, spoken, thoughtOut, waysFor, WISE_PAY, type Riddle } from "../shared/rules/riddle.js";
 import { taleAsks, taleChoices, timeLeft, untilNight } from "../shared/rules/tale.js";
 import { FINDS, SEARCH_JING } from "../shared/rules/rogue.js";
 import { estimate, gapOf } from "../shared/rules/party.js";
@@ -133,6 +133,10 @@ function out(text: string, cls = ""): HTMLParagraphElement {
   return p;
 }
 let sheetResult = "", sheetAt = 0;
+/** The parts of the open menu, and the one on show; what stands before the first title is always there. */
+let parts: { label: string; n: number; hot: boolean }[] = [], partOn = 0;
+/** The part last looked at in each menu, by its title. */
+const partWas = new Map<string, string>();
 /** A menu's chip is being tapped, and a menu opened (`menuSeq`) or a command given (`ranAt`: the menus there were by then) since. */
 let tapping = false, menuSeq = 0, ranAt = -1;
 /** Lines being shown now were made by the room's own copy, which speaks Chinese (i18n `hear`). */
@@ -1566,6 +1570,7 @@ function onEventIn(e: SessionEvent): void {
         updateStatus();
         if (mapSig() !== lastMapSig) drawMap(); // people and beasts move about between your own steps
         refreshHere();
+        riddleTick();
         // set upon, or carried off beaten, with a menu open: it goes, so 逃走 is there and nobody left behind is still offered
         // (newcomer playtest 2026-12-22)
         const hit = fighting(), spot = `${me().x},${me().y}`;
@@ -2313,6 +2318,7 @@ const goalText1 = (q: Goal): string => (q.ready ? tr("「{0}」辦好了，回�
 }
 function setChips(list: Chip[], inline = false): void {
   onMain = false; taleOpen = undefined;
+  const fresh = !!$("popup").hidden;
   // a chip that opens a menu names it
   if (tapLabel && (tapLabel.endsWith("…") || tapCls.includes("person"))) menuTitle = tapLabel.replace(/…$/, "");
   // the way back goes in the header, never among the chips
@@ -2386,8 +2392,37 @@ function setChips(list: Chip[], inline = false): void {
   }));
   target.scrollTop = 0;
   target.scrollLeft = 0;
+  if (!inline) newParts(list, fresh);
   placePopup();
   chipsMore();
+}
+// ---------- a menu too long for the page comes in parts, one at a time, with a tab for each (owner 2026-12-26: 「現在都集中一起，有時會 missing，或者要試 scroll 先知有無其他」) ----------
+const partName = (l: string): string => l.replace(/[（(　].*$/, "").trim();
+function newParts(list: Chip[], fresh: boolean): void {
+  parts = [];
+  for (const c of list) if (c.cls === "sec") parts.push({ label: partName(c.label), n: 0, hot: false }); else if (parts.length && c.cls !== "gap") { const x = parts[parts.length - 1]; x.n++; if (c.cls?.split(" ").includes("primary")) x.hot = true; }
+  const was = parts.findIndex((x) => x.label === partWas.get(menuTitle)), hot = parts.findIndex((x) => x.hot);
+  partOn = was >= 0 && !(fresh && hot >= 0 && !parts[was].hot) ? was : Math.max(0, hot);
+}
+/** All in one page if there is room for it; if not, the tabs. The sheet is as tall as its tallest part, so the tabs stay where they are. */
+function fitParts(): void {
+  const tabs = $("popTabs"), chips = $("popChips"), pop = $("popup"), kids = [...chips.children] as HTMLElement[];
+  tabs.hidden = true; pop.classList.remove("tabbed");
+  for (const k of kids) k.classList.remove("off");
+  if (parts.length < 2 || !bigEl.hidden || wizard || chips.scrollHeight - chips.clientHeight <= 6) return;
+  const show = (at: number): void => { let i = -1; for (const k of kids) { if (k.classList.contains("sec")) i++; k.classList.toggle("off", i >= 0 && (i !== at || k.classList.contains("sec"))); } };
+  tabs.hidden = false; pop.classList.add("tabbed");
+  tabs.replaceChildren(...parts.map((x, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(i === partOn)); b.className = x.hot && i !== partOn ? "hot" : "";
+    b.append(x.label); const n = document.createElement("i"); n.textContent = String(x.n); b.append(n);
+    b.onclick = () => { partOn = i; partWas.set(menuTitle, x.label); chips.scrollTop = 0; fitParts(); chipsMore(); };
+    return b;
+  }));
+  let tall = 0; chips.style.flex = "none";
+  for (let i = 0; i < parts.length; i++) { show(i); tall = Math.max(tall, chips.scrollHeight); }
+  chips.style.flex = ""; show(partOn);
+  const rest = [...pop.children].filter((x) => x !== chips && !(x as HTMLElement).hidden && x.id !== "popMore").reduce((h, x) => { const c = getComputedStyle(x); return h + x.getBoundingClientRect().height + parseFloat(c.marginTop) + parseFloat(c.marginBottom); }, 0), c = getComputedStyle(pop);
+  pop.style.height = `${Math.ceil(Math.min(parseFloat(pop.style.maxHeight) || 1e4, rest + tall + parseFloat(c.paddingTop) + parseFloat(c.paddingBottom)))}px`;
 }
 
 /** A sheet (☰ worlds and settings, the join form) covers the button area and the map, not the text (owner 2026-12-15:
@@ -2425,6 +2460,7 @@ function placePopup(): void {
   pop.style.maxHeight = `${Math.round(Math.min(innerHeight * (!bigEl.hidden ? 1 : $("headFace").hidden ? 0.65 : 0.52), foot - 8))}px`; // one spoken with is to be seen above his menu
   pop.style.left = `${Math.round(ctl.left)}px`;
   pop.style.width = `${Math.round(ctl.width)}px`;
+  fitParts();
   liftLive();
 }
 
@@ -2743,7 +2779,12 @@ $("boxForm").addEventListener("submit", (e) => {
 function chipsMore(): void {
   chipsEl.classList.toggle("more", chipsEl.scrollWidth - chipsEl.scrollLeft - chipsEl.clientWidth > 4);
   const pop = $("popChips");
-  pop.classList.toggle("more", pop.scrollHeight - pop.scrollTop - pop.clientHeight > 4);
+  const under = pop.scrollHeight - pop.scrollTop - pop.clientHeight > 4, foot = pop.getBoundingClientRect().bottom;
+  pop.classList.toggle("more", under);
+  // how many are out of sight below, in so many words; a tap brings them up
+  const left = under ? [...pop.querySelectorAll<HTMLElement>(".chip:not(.off)")].filter((x) => { const r = x.getBoundingClientRect(); return r.height > 0 && r.top + r.height * 0.6 > foot; }).length : 0, more = $("popMore");
+  more.hidden = !left || $("popup").hidden; more.textContent = left ? tr("▾ 下面還有 {0} 樣", left) : "";
+  more.onclick = () => pop.scrollBy({ top: pop.clientHeight - 60, behavior: "smooth" });
 }
 const cmd = (label: string, line: string, cls?: string): Chip => ({ label, cls, onTap: () => run(line) });
 const back: Chip = { get label() { return tr("返回"); }, cls: "back", onTap: () => showMain() };
@@ -2850,7 +2891,7 @@ function mainChips(): Chip[] {
   }
   if (!rid) stood = undefined;
   if (rid) {
-    if (rid.level === 0 && rid.words && !rid.lacks.length && !asks) { const w = waysFor(rid)[0], right = rid.words.find((x) => !/^[0-9]+$/.test(x)) ?? w; now.unshift({ label: tr("試試：{0}", spoken(right)), cls: "primary", onTap: () => { act({ type: "say", player: ME, text: spoken(right) }); showMain(); } }); }
+    if (rid.level === 0 && rid.words && !rid.lacks.length && !asks) { const w = waysFor(rid)[0], right = rid.words.find((x) => !/^[0-9]+$/.test(x)) ?? w; now.unshift({ label: tr("說「{0}」", spoken(right)), cls: "primary", onTap: () => { act({ type: "think", player: ME }); act({ type: "say", player: ME, text: spoken(right) }); showMain(); } }); }
     else if (rid.waits !== undefined && !rid.lacks.length && !rid.words && rid.level < 3) now.unshift({ label: tr("靜靜等著…"), cls: "primary", onTap: riddleChips });
     else now.unshift({ label: tr("想一想…"), cls: asks || can.length ? "" : "primary", onTap: riddleChips });
   }
@@ -2886,19 +2927,25 @@ function mainChips(): Chip[] {
 }
 /** Since when one stands where an errand wants something. */
 let stood: { quest: string; at: number } | undefined;
+/** The open 想一想 page, and what it had to say: it is written anew when time brings something. */
+let thinking0: { seq: number; key: string } | undefined;
+const riddleKey = (r: Riddle | undefined): string => r ? `${r.act.id}|${r.lacks.join()}|${!!r.words && thoughtOut(r, game.time - (stood?.at ?? game.time))}|${Math.ceil((r.waits ?? 0) / 3)}` : "";
+function riddleTick(): void { if (thinking0?.seq === menuSeq && !$("popup").hidden && riddleKey(riddleHere(game, me())) !== thinking0.key) riddleChips(); }
 /** 想一想: what is wanting, and the ways to try, as many as the errand allows (rules/riddle.ts). */
 function riddleChips(): void {
   const r = riddleHere(game, me());
   if (!r) { showMain(); return; }
-  const beats = game.time - (stood?.at ?? game.time), open = !!r.words && thoughtOut(r, beats), say = (w: string): Chip => ({ label: tr("說「{0}」", spoken(w)), cls: "line", onTap: () => { act({ type: "say", player: ME, text: spoken(w) }); if (riddleHere(game, me())) { riddleChips(); ranAt = menuSeq; } } });
+  const beats = game.time - (stood?.at ?? game.time), can = !!r.words && (thoughtOut(r, beats) || !!r.act.helped), open = can && !!r.act.helped, say = (w: string): Chip => ({ label: tr("說「{0}」", spoken(w)), cls: "line", onTap: () => { act({ type: "say", player: ME, text: spoken(w) }); if (riddleHere(game, me())) { riddleChips(); ranAt = menuSeq; } } });
   menuTitle = r.q.name;
   const lines = [game.goalOf(r.q, 0, me().martial!)];
   if (r.lacks.length) lines.push(r.level < 3 ? tr("還差：{0}。", r.lacks.join(tr("、"))) : tr("還欠一點什麼，再看看上面的話。"));
   if (r.waits !== undefined && !r.words) lines.push(r.lacks.length ? "" : r.level < 3 ? tr("就在這裡。別走開，也別說話，大約還要 {0} 秒。", Math.ceil(r.waits * TICK_MS / 1000)) : tr("就在這裡，不用急。"));
-  else if (r.words) lines.push(open ? (r.level < 3 ? tr("這裡要說一句話，或者把要做的事說出來。是哪一樣？") : tr("這裡要說一句話。開頭好像是「{0}」。", firstOf(r))) : tr("這裡要說一句話，或者把要做的事說出來。再待一會，或者多試幾次，也許會有頭緒。"));
+  else if (r.words) lines.push(can && !open ? tr("這裡要說一句話，或者把要做的事說出來：在下面打字就行。自己想到的，交差時經驗潛能多 {0}%。", Math.round((WISE_PAY - 1) * 100)) : open ? (r.level < 3 ? tr("這裡要說一句話，或者把要做的事說出來。是哪一樣？") : tr("這裡要說一句話。開頭好像是「{0}」。", firstOf(r))) : tr("這裡要說一句話，或者把要做的事說出來。再待一會，或者多試幾次，也許會有頭緒。"));
   else if (!r.lacks.length) lines.push(tr("就是這裡，四周走走看看。"));
   popNote = lines.filter(Boolean).join("\n");
-  setChips([...(open && r.level < 3 ? waysFor(r).map(say) : []), ...(r.words ? [{ label: tr("自己說…"), cls: "line kb", onTap: startAnswer }] : []), back]);
+  const own: Chip[] = r.words ? [{ label: tr("自己說…"), cls: open ? "line" : "primary line", onTap: startAnswer }] : [];
+  setChips([...(open && r.level < 3 ? waysFor(r).map(say) : own), ...(open && r.level < 3 ? own : can && !open ? [{ label: tr("想不到，給我提示（沒有加成）"), cls: "line", onTap: () => { act({ type: "think", player: ME }); riddleChips(); ranAt = menuSeq; } }] : []), back]);
+  thinking0 = { seq: menuSeq, key: riddleKey(r) };
 }
 const firstOf = (r: Riddle): string => { const w = tr(r.words![0]); return /^[a-z]/i.test(w) ? w[0] : [...w][0]; };
 /** One of the newcomer's own steps is in hand. */

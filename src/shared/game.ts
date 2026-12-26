@@ -45,7 +45,7 @@ import { sagaAct, sagaGuest, sagaRules, sagaStep, movedOn } from "./rules/saga.j
 import { recallRules } from "./rules/recall.js";
 import { DARE_PAY, barred, dareClock, dareRules, dareStart, dareTick, dareWon, dareable, darePrize } from "./rules/dare.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, gapOf, guardOf, partyRules } from "./rules/party.js";
-import { helpLevel, riddleHere, vain } from "./rules/riddle.js";
+import { foundOut, helpLevel, riddleHere, thinkRules, vain, WISE_PAY } from "./rules/riddle.js";
 import { asEnded, choose, taleArrive, taleHint, taleSay, taleTick } from "./rules/tale.js";
 import { answerOf, bodyRules, catchCondition, conditionTick, drinkFrom, easily, hurtPools, mealOf, mealTick, performsOf, stagger, startMeal, unleash } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, deeper, lessonPot, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
@@ -119,6 +119,7 @@ export type Action =
   | { type: "trial"; player: string }
   | { type: "night"; player: string; op: "start" | "take" | "back"; id?: string }
   | PictureAction
+  | { type: "think"; player: string }
   | { type: "gift"; player: string }
   | { type: "away"; player: string; n: number }
   | { type: "temper"; player: string; item: string }
@@ -728,6 +729,7 @@ export class Game {
     }
     const kin = kinRules(this, p, a);
     if (kin) return kin;
+    if (a.type === "think") return thinkRules(this, p);
     const paint = galleryRules(this, p, a);
     if (paint) return paint;
     const night = nightRules(this, p, a);
@@ -1186,9 +1188,9 @@ export class Game {
           this.room(p, tr("{0}向{1}交了差。", p.name, giver.def.name));
           return { ok: true, message: tr("{0}\n舊事「{1}」又走了一遍，得到{2}。", say(giver.def, q.done), q.name, got.map((id) => C.items.get(id)!.name).join(tr("、"))) };
         }
-        const r = { ...q.reward, ...(q.repeat ? {} : grown(q.reward, mm.exp)) }, hard = act.dare ? DARE_PAY[act.dare] : 1;
-        if (r.exp) r.exp *= hard;
-        if (r.pot) r.pot *= hard;
+        const r = { ...q.reward, ...(q.repeat ? {} : grown(q.reward, mm.exp)) }, hard = (act.dare ? DARE_PAY[act.dare] : 1) * (act.wise && !act.helped ? WISE_PAY : 1);
+        if (r.exp) r.exp = Math.round(r.exp * hard);
+        if (r.pot) r.pot = Math.round(r.pot * hard);
         const got: string[] = [];
         if (r.exp && ("kill" in g || "siege" in g)) got.push(tr("{0} 點經驗", earnExp(mm, r.exp)));
         else if (r.exp) {
@@ -1822,7 +1824,8 @@ export class Game {
     }
     act.progress = 1;
     if (g.moveTo) { const to = this.world.places.findRoom(g.moveTo); if (to) { p.x = to.x; p.y = to.y; } }
-    this.emit({ to: p.id, text: `${g.text}\n${tr("（任務「{0}」：辦成了，可以回去交差了）", q.name)}`, scene: true });
+    const own = g.words ? foundOut(act) : "";
+    this.emit({ to: p.id, text: [g.text, tr("（任務「{0}」：辦成了，可以回去交差了）", q.name), own].filter(Boolean).join("\n"), scene: true });
   }
 
   /** p is standing somewhere: does it finish a visit errand (or a 迷題)? */

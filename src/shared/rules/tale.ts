@@ -6,6 +6,7 @@ import { actives, dropActive, type ActiveQuest, type QuestDef } from "../quests.
 import { artLevel } from "../skills.js";
 import { npcMartial } from "../game.js";
 import { unfit } from "./arena.js";
+import { foundOut } from "./riddle.js";
 import { clockAt } from "../time.js";
 import { said, t as tr } from "../i18n.js";
 
@@ -106,7 +107,7 @@ export function taleSay(g: Game, p: Player, words: string): void {
   if (!c) x.act.tries = (x.act.tries ?? 0) + 1;
   if (!c) { if (x.st.wrong) g.emit({ to: p.id, text: x.st.wrong, scene: true }); return; }
   const after = c.to !== undefined ? goTo(g, p, x.act, c.to) : "";
-  g.emit({ to: p.id, text: [c.text, after].filter(Boolean).join("\n"), scene: true });
+  g.emit({ to: p.id, text: [c.text, after, foundOut(x.act)].filter(Boolean).join("\n"), scene: true });
 }
 /** Heartbeats left to what is in hand and held against the clock (the soonest), a tale's stage or a whole errand; undefined without one. */
 export function timeLeft(g: Game, p: Player): number | undefined {

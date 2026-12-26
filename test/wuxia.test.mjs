@@ -355,7 +355,7 @@ test("aggressive beasts attack; losing to them knocks you out, then kills you: y
   assert.ok(fainted, "knocked out first");
   assert.deepEqual([p.x, p.y], [5, 2], "woke in the 城隍廟");
   assert.ok(p.martial.exp < 1000 && p.martial.exp >= 975, "lost 2% of experience");
-  assert.equal(p.martial.money, 0);
+  assert.equal(p.martial.money, 250, "a beginner keeps half his money");
   assert.equal(p.martial.fight, undefined);
   assert.equal(g.npcs.get("huahuai").m.fight, undefined);
 });
@@ -3899,11 +3899,13 @@ test("a sleep: paid at an inn, free at one's master's, nowhere else; it brings b
   m.jing.cur = 1; m.money = 1000; m.exp = 500;
   at("quanweng"); assert.equal(act({ type: "sleep" }).ok, false, "not in the street");
   at("xiaoer"); const r = act({ type: "sleep" }); assert.ok(r.ok, r.message); assert.equal(m.money, 950);
-  assert.equal(act({ type: "move", dir: "e" }).ok, false, "asleep");
+  assert.equal(act({ type: "craft", recipe: "mutong" }).ok, false, "asleep");
   assert.equal(rest(), 8); assert.equal(m.jing.cur, m.jing.eff);
   assert.equal(act({ type: "sleep" }).ok, false, "wide awake");
   at("ouyangchun"); m.jing.cur = 1; assert.equal(act({ type: "sleep" }).ok, false, "not a stranger's");
   assert.ok(act({ type: "apprentice", target: "歐陽春" }).ok); assert.ok(act({ type: "sleep" }).ok); assert.equal(m.money, 950); act({ type: "halt" }); assert.ok(!m.busy);
+  m.jing.cur = 1; assert.ok(act({ type: "sleep" }).ok); assert.equal(rest(), 4, "half as long at one's own master's");
+  m.jing.cur = 1; act({ type: "sleep" }); act({ type: "learn", target: "歐陽春", skill: "dodge" }); assert.ok(!m.busy, "up again for a lesson");
   at("lvweng"); act({ type: "ask", target: "呂翁", topic: "枕" }); assert.ok(p.inventory.qingcizhen);
   at("xiaoer"); m.jing.cur = 1; const d = act({ type: "sleep" }); assert.ok(d.ok);
   assert.equal(m.quests.list.find((x) => x.id === "lv-huangliang").progress, 1); assert.equal(m.money, 950, "a dream costs nothing");

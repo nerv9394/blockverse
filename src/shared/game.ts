@@ -11,7 +11,7 @@ import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js
 import { grown } from "./quests.js";
 import { awayRules } from "./rules/away.js";
 import { noteOf, rankTick } from "./rules/longlife.js";
-import { MEDITATE_MIN, baseMax, canRaise, earnExp, earnQuiet, effLevel, aloof, formatMoney, holdsDegree, karmaOf, meditateStep, sleepStep, SLEEP_TICKS, growPools, neiliCap, newMartial, skillLevel, recover, type BusyKind, type Martial } from "./martial.js";
+import { MEDITATE_MIN, baseMax, canRaise, earnExp, earnQuiet, effLevel, aloof, formatMoney, holdsDegree, karmaOf, meditateStep, sleepStep, SLEEP_TICKS, HOME_SLEEP_TICKS, growPools, neiliCap, newMartial, skillLevel, recover, type BusyKind, type Martial } from "./martial.js";
 import { WEATHER_TICKS, clockAt, shichenNews, weatherAt } from "./time.js";
 import { bedPrice, npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./npcs.js";
 
@@ -350,6 +350,8 @@ export interface Result {
   events?: GameEvent[];
 }
 
+/** What gets a sleeper out of bed by itself (walked 2026-12-26: 帶路 pressed in bed did nothing). */
+const WAKES = new Set<Action["type"]>(["move", "learn", "practice", "quest", "report", "travel", "fight", "kill"]);
 /** Actions that may still be done while busy (打坐) or unconscious. */
 const ALWAYS_OK = new Set<Action["type"]>(["tick", "stand", "presence", "halt", "describe", "retire", "admit", "create", "restore"]);
 
@@ -728,6 +730,8 @@ export class Game {
     const m = p.martial;
     if (m && !ALWAYS_OK.has(a.type)) {
       if (m.faint) return { ok: false, message: tr("你昏迷不醒，什麼都做不了。") };
+      // whoever sets about something else gets up first; meditating is broken off only by saying so
+      if (m.busy?.kind === "sleep" && WAKES.has(a.type)) { delete m.busy; this.emit({ to: p.id, text: tr("你揉揉眼睛，起了床。") }); }
       if (m.busy) return { ok: false, message: tr("你正在{0}，打 halt 可以停止。", busyName(m.busy.kind)) };
       if (m.journey) return { ok: false, message: tr("你正在路上，打 halt 可以{0}。", m.journey.how === "jiao" ? tr("下轎") : tr("下馬")) };
     }
@@ -848,7 +852,7 @@ export class Game {
         const price = inn ? bedPrice(inn.def)! : 0;
         if (mm.money < price) return { ok: false, message: tr("住一晚要 {0}，你身上的錢不夠。", formatMoney(price)) };
         mm.money -= price;
-        mm.busy = { kind: "sleep", left: SLEEP_TICKS };
+        mm.busy = { kind: "sleep", left: home ? HOME_SLEEP_TICKS : SLEEP_TICKS };
         this.room(p, tr("{0}找了張床鋪躺下，不一會兒就睡著了。", p.name));
         return { ok: true, message: home ? tr("你在{0}這裡找了個角落躺下，一閉眼就睡著了。", home.def.name) : tr("你付了 {0}，要了一間房，倒頭就睡。", formatMoney(price)) };
       }
@@ -2250,12 +2254,14 @@ export class Game {
     const met = !a.player ? this.npcs.get(a.id)?.dare : undefined, spared = met?.by === p.id && !met.void;
     if (m.ally) part(this, p, "{0}見你倒下，嘆了口氣，自己走了。");
     if (m.throne) { loseThrone(m); this.emit({ to: p.id, text: tr("你倒下的時候，龍椅上已經坐了別人。你的帝位，沒了。") }); }
-    if (!spared) { m.exp -= Math.floor(m.exp / 50); m.money = 0; }
+    // a beginner keeps half his money (walked 2026-12-26: 730 文, all he had earned, went with one lost bout)
+    const young = m.exp < 3000 && m.money > 1;
+    if (!spared) { m.exp -= Math.floor(m.exp / 50); m.money = young ? Math.floor(m.money / 2) : 0; }
     delete m.fight; delete m.faint; delete m.busy;
     for (const pool of [m.jing, m.qi, m.shen]) { pool.eff = pool.max; pool.cur = Math.ceil(pool.max / 2); }
     const spot = this.world.places.respawnSpot() ?? this.world.findSpawn(isWalkable);
     p.x = spot.x; p.y = spot.y;
-    this.emit({ to: p.id, text: spared ? tr("你眼前一黑，什麼都不知道了……\n不知過了多久，你醒了過來，發覺自己躺在一堆稻草上。身上的東西一樣沒少，只是渾身都疼。對方贏了，便沒有再動手。") : tr("你眼前一黑，什麼都不知道了……\n不知過了多久，你醒了過來，發覺自己躺在一堆稻草上。身上的錢全不見了，功力也好像退步了一點。")
+    this.emit({ to: p.id, text: spared ? tr("你眼前一黑，什麼都不知道了……\n不知過了多久，你醒了過來，發覺自己躺在一堆稻草上。身上的東西一樣沒少，只是渾身都疼。對方贏了，便沒有再動手。") : young ? tr("你眼前一黑，什麼都不知道了……\n不知過了多久，你醒了過來，發覺自己躺在一堆稻草上。身上的錢少了一半，功力也好像退步了一點。") : tr("你眼前一黑，什麼都不知道了……\n不知過了多久，你醒了過來，發覺自己躺在一堆稻草上。身上的錢全不見了，功力也好像退步了一點。")
       // the first defeats teach something (newcomer playtest 2026-12-22)
       + (m.exp < 1000 ? tr("\n（動手之前，先按對方→「估量」看看他有多強。氣快見底了就按「逃走」。錢存進錢莊就不會丟。先按「休養」把傷養好，再練幾級功夫去找他算帳。）") : ""), scene: true });
     this.emit({ at: [p.x, p.y], not: [p.id], text: tr("{0}迷迷糊糊地醒了過來。", p.name) });

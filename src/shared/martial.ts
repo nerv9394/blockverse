@@ -295,6 +295,8 @@ export const MEDITATE_PER_TICK = 10;
 
 /** Heartbeats a sleep takes; it brings back the whole of 精 氣 神, about four times as fast as standing about. */
 export const SLEEP_TICKS = 8;
+/** At one's own master's half as long: learning there is mostly sleeping (measured 2026-12-26: 2,000 潛能 took 14 minutes, 11 of them in bed). */
+export const HOME_SLEEP_TICKS = 4;
 /** One heartbeat asleep; true on waking. */
 export function sleepStep(m: Martial): boolean {
   const b = m.busy!;

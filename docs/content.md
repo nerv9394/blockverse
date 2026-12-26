@@ -577,6 +577,13 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 
 
 ## The newcomer's road (walked as a phone user who only taps what is red, 2026-12-23)
+- Walked again 2026-12-26 with `tools/walk.py`, up to 1,500 經驗. What was tedious, and what became of it:
+  - Learning at a master's took eighty taps (learn, sleep, learn…). 閉門苦練 (此刻 and 練功) does it by itself until the 潛能 is spent; anything else one does stops it. A sleep at one's own master's takes 4 ticks, not 8.
+  - Eight herbs took 25 taps of 搜索: one tap now searches until something is found.
+  - Red leads to errands first and to 閉門苦練 last; with 200 潛能 unspent and a master, a bout is led to only if it is easy (`gapOf` under 0.67). Errands in hand near by are led to up to 3,000, not 1,000.
+  - 指引 lists all that is in hand (手上的事), with the way to each: only the first had been told of, and red went round in circles at the storyteller's.
+  - One lost bout took all the money: under 3,000 經驗 half is kept. 逃走 turns red at 35% 氣, not 25%.
+  - Walking, learning or taking an errand gets a sleeper out of bed; before, 帶路 pressed in bed did nothing.
 - `guide: 1..9` in data/quests.ts: 初到青石鎮 (reported to 王教頭 himself, `reportTo`), 打好根基, 出城挖材料, 練膽, 城隍廟, 躲得開 (輕功 5), 一口氣 (first chapter of 《長生問》), 拳頭硬 (拳腳 8), 北門怪獸; then 說書先生.
   About eight minutes of taps to 500 經驗. Before, it ended at three minutes and 110 經驗 with nothing red to press and the potential unspent.
 - Beyond the road the 指引 button stays until 3,000 經驗, and gives the 座標 of a place one was sent to. Out of 精, food that restores it is offered red.

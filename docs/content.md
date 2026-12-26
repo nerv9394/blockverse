@@ -740,3 +740,8 @@ The owner asked for something to play for long, by chance and by collecting, out
 - `ep-ershi` 第二十一騎 (14,000; 三國 長坂橋: Zhang Fei has twenty riders in the wood, and there are twenty-one trails of dust), `ep-hulu` 裝過天的葫蘆 (16,000; 西遊記 平頂山: 精細鬼 still believes that it held the sky),
   `ep-men` 後門 (18,000; 西遊記 魏徵夢斬龍: what does the headless one at the back gate want? said aloud), `ep-dao` 門板上的刀痕 (20,000; 水滸傳: thirty-nine cuts in 李逵's door; who, or what is being counted? said aloud).
 - Three endings each, a bout in each (30 to 43 in 100 at the errand's own 經驗) that is never needed. What the novel tells stays as it is: 扈三娘 eats at one table with 李逵 and never speaks of it.
+
+## Four for 25,000 to 38,000 (2026-12-26; data/cups.ts, `ep-*`; owner: 「繼續」)
+- `ep-jiu` 那杯酒 (25,000; 三國 溫酒斬華雄: the orderly warmed it three times), `ep-shige` 第十個 (28,000; 西遊記 流沙河: nine skulls with the same chipped tooth; said aloud), `ep-yaodai` 一條腰帶 (33,000; 封神演義 哪吒鬧海: 敖丙
+  wants his sinew back, 李靖 never told the child that it is well sewn), `ep-jianming` 箭上的名字 (38,000; 水滸傳 曾頭市: why a name on the arrow? a poor man's arrows have to be picked up again; said aloud).
+- Three endings each, a bout in each that is never needed. Clues count only within their stage (`checkTale` says so): what a later stage asks for must be found in it.

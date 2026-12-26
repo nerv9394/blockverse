@@ -1,8 +1,8 @@
 // Browser client: a MUD-style text screen. Typed or tapped commands become Actions;
 // everything shown is read from the shared game state.
 import { readyMoves, showMove } from "./flash.js";
-import { blowSeen, closeArena, drawArena, endArena, foeCard, moreBtn, openArena, type Fighting } from "./arena.js";
-import { whoOf } from "./sights.js";
+import { beat, blowSeen, closeArena, drawArena, endArena, foeCard, moreBtn, openArena } from "./arena.js";
+import { lookOfNpc, lookOfPlayer } from "./looks.js";
 import { headWords, mark, repaint, setHour, setOpening, setPerson, setScene } from "./scene.js";
 import { boxName, boxNote } from "../shared/rules/society.js";
 import { FEEDBACK_REPLIES } from "../shared/data/feedback.js";
@@ -181,10 +181,9 @@ function leaveFight(): void {
   clearTimeout(fightEndTimer); duel = undefined; closeArena(); document.body.classList.remove("fighting"); for (const c of [...liveEl.children]) if (!c.classList.contains("tale")) c.remove(); else c.scrollTop = 0; liveEl.scrollTop = 0; wholeLive(); // (what is told at the end is read from its first line)
 }
 /** The fight on the whole screen (arena.ts): with whom, where, and how the two stood last. */
+let wayShown = "";
 let duel: { id: string; at: string; mine: number; his: number; faint: boolean; over?: true } | undefined;
-const HOLY = new Set(["seng", "daoshi"]);
-/** How a player is painted: after his master, if that is a monk or a Taoist; else a swordsman or a swordswoman. */
-function pictureOfPlayer(p: Player): Fighting["pic"] { const t = p.martial?.master ? C.npcs.get(p.martial.master) : undefined, w = t && whoOf(t); return w && HOLY.has(w) ? `p-${w}` : p.martial?.cultivator ? "p-daoshi" : p.character?.gender === "female" ? "p-nv" : "p-xia"; }
+const teacherOf = (p: Player) => (p.martial?.master ? C.npcs.get(p.martial.master) : undefined);
 function duelTick(): void {
   const p = game?.players.get(ME), m = p?.martial; if (!p || !m || !liveMode()) { if (duel) leaveFight(); return; }
   const at = `${p.x},${p.y}`, foe = m.fight ? game.fighter(m.fight.target) : undefined;
@@ -193,8 +192,8 @@ function duelTick(): void {
     const share = (x: Pool) => (x.max ? x.cur / x.max : 0), who = game.players.get(foe.id), here = game.npcsAt(p.x, p.y), npc = here.find((n) => n.s.id === foe.id), others = here.filter((n) => n.s.id !== foe.id && n.s.m?.fight?.target === ME).length, ally = m.ally && here.find((n) => n.def.id === m.ally!.npc);
     const his = foe.player ? foe.m.stance : foe.m.lean?.f, mine = m.stance;
     duel = { id: foe.id, at, mine: share(m.qi), his: share(foe.m.qi), faint: !!m.faint };
-    drawArena({ name: p.character!.name, pic: pictureOfPlayer(p), share: duel.mine, word: tr("氣 {0}　內 {1}", `${Math.max(0, Math.floor(m.qi.cur))}/${m.qi.max}`, Math.floor(m.neili)), form: mine && tr(FORM_NAME[mine]), beats: !!mine && !!his && BEATS[mine] === his, down: !!m.faint, ...(ally ? { more: tr("{0}助陣", ally.def.name) } : {}) },
-      { name: npc?.s.as ?? npc?.def.name ?? foe.name, pic: who ? pictureOfPlayer(who) : `p-${whoOf(npc?.def ?? C.npcs.get(foe.id)!)}`, share: duel.his, word: healthWord(foe.m.qi), form: his && tr(FORM_NAME[his]), beats: !!mine && !!his && BEATS[his] === mine, windup: !!foe.m.windup, down: !!foe.m.faint, ...(others ? { more: tr("還有 {0} 人", others) } : {}) });
+    drawArena({ name: p.character!.name, look: lookOfPlayer(p, teacherOf(p), game.fighter(ME)?.weapon?.kind, false), share: duel.mine, word: tr("氣 {0}　內 {1}", `${Math.max(0, Math.floor(m.qi.cur))}/${m.qi.max}`, Math.floor(m.neili)), form: mine && tr(FORM_NAME[mine]), beats: !!mine && !!his && BEATS[mine] === his, down: !!m.faint, ...(ally ? { more: tr("{0}助陣", ally.def.name) } : {}) },
+      { name: npc?.s.as ?? npc?.def.name ?? foe.name, look: who ? lookOfPlayer(who, teacherOf(who), foe.weapon?.kind, true) : lookOfNpc(npc?.def ?? C.npcs.get(foe.id)!, C.npcs.get(foe.id)?.name ?? "", foe.weapon?.kind), share: duel.his, word: healthWord(foe.m.qi), form: his && tr(FORM_NAME[his]), beats: !!mine && !!his && BEATS[his] === mine, windup: !!foe.m.windup, down: !!foe.m.faint, ...(others ? { more: tr("還有 {0} 人", others) } : {}) });
     return;
   }
   if (!duel) return;
@@ -426,7 +425,7 @@ function clearLog(): void {
  *  blows gold on the left, blows on you red on the right; inside each, the move's name (「…」), the wound (結果…), the
  *  state the one struck is left in (看起來…) and the big moments (心神失守, 反震, 噴血) stand out. */
 const HEALTH_LEVEL: Record<string, number> = {};
-function outBlow(text: string, side: "me" | "foe"): void {
+function outBlow(text: string, side: "me" | "foe", art?: GameEvent["art"]): void {
   if (hearsOther) text = hear(text);
   if (!Object.keys(HEALTH_LEVEL).length) ["精神飽滿", "略有倦意", "氣喘吁吁", "腳步踉蹌", "搖搖欲墜", "奄奄一息"].forEach((w, i) => { HEALTH_LEVEL[tr(w)] = i; });
   const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
@@ -438,7 +437,7 @@ function outBlow(text: string, side: "me" | "foe"): void {
     const kind = i === 0 ? "atk" : hard.test(raw) ? "crit" : raw.startsWith(tr("結果")) ? "hit" : "def";
     return `<span class="bl ${kind}">${h}</span>`;
   });
-  if (!text.startsWith("◇")) { const l = text.split("\n").slice(1); if (l.length) blowSeen(side, l.some((x) => x.startsWith(tr("結果")))); }
+  if (!text.startsWith("◇")) { const l = text.split("\n").slice(1); if (l.length && duel) { const a = game.fighter(side === "me" ? ME : duel.id)?.m; blowSeen(side, art?.form ?? a?.lastForm ?? "kuai", l.some((x) => x.startsWith(tr("結果"))) || art?.hits ? "hit" : /擋|格|架|封|parr|block|ward|fend|turn(s|ed)? it|knock/i.test(l.join(" ")) ? "block" : "dodge", (art?.grade ?? 0) > 1); } }
   const p = out(text, `blow ${side === "me" ? "mine" : "foe"}${text.startsWith("◇") ? " cue" : ""}`); // ◇: he changes his way (剛 快 巧)
   p.innerHTML = lines.join("\n");
   const c = mirrors.get(p);
@@ -1041,6 +1040,8 @@ function nearestFind(item: string): { x: number; y: number; name: string; find: 
 }
 /** Until this much 經驗 the way is still shown. */
 const BEGINNER = 3000;
+/** Until this much 指引 still walks one to what is in hand and to work near by (walked 2026-12-26: at 3,200 with one errand in hand there was no 指引 at all). */
+const SETTLED = 8000;
 /** Masters one has been led to: once is enough. */
 const metMaster = new Map<string, string>();
 /** After the newcomer's steps, up to this much 經驗, red still leads about the first town (walked 2026-12-25: at 467 the first errand from the storyteller, 84 steps off, was all there was
@@ -1059,11 +1060,10 @@ function lessonTarget(): { x: number; y: number; name: string; learn?: string } 
 const stepsTo = (t: { x: number; y: number }): number => { const p = me(), a = game.world.places.outside(p.x, p.y), b = game.world.places.outside(t.x, t.y); return Math.abs(a.x - b.x) + Math.abs(a.y - b.y); };
 /** Those whose work was looked at and not taken: not led to twice. */
 const metWork = new Map<string, string>();
-function guideTarget(): { x: number; y: number; name: string; dig?: DirId; learn?: string; find?: string } | undefined {
-  const p = me();
-  const m = p?.martial;
-  if (!m) return undefined;
-  const npcSpot = (id: string) => {
+type Way = { x: number; y: number; name: string; dig?: DirId; learn?: string; find?: string };
+/** Where the nearest of them stands. */
+function npcSpot(id: string): { x: number; y: number; name: string } | undefined {
+    const p = me();
     let best: { x: number; y: number; name: string } | undefined;
     let bd = Infinity;
     for (const n of game.npcs.values()) {
@@ -1073,15 +1073,22 @@ function guideTarget(): { x: number; y: number; name: string; dig?: DirId; learn
       if (d < bd) { bd = d; best = { x: n.x, y: n.y, name: def?.name ?? id }; }
     }
     return best;
-  };
-  // the newcomer's step in hand, if any (later quests are for finding out)
-  const spotOf = (a: { id: string; progress: number }, q: QuestDef): ReturnType<typeof guideTarget> => {
+}
+/** Where an errand in hand has one go next. */
+function spotOf(a: { id: string; progress: number; stage?: number }, q: QuestDef): Way | undefined {
+    const p = me();
     const g = q.goal;
     if ("kill" in g && a.progress < g.kill.count) return npcSpot(g.kill.npc);
     if ("bring" in g && amountOf(p.inventory, g.bring.item) < g.bring.count) { const at = nearestDig(g.bring.item) ?? nearestFind(g.bring.item); if (at) return at; }
     if ("visit" in g && !a.progress) { const r = game.world.places.findRoom(g.visit.room); if (r) return { ...r, name: g.visit.name }; }
+    if ("tale" in g && !a.progress) { const k = g.tale.stages[a.stage ?? 0]?.room, r = k ? game.world.places.findRoom(k) : undefined; return r ? { ...r, name: q.name } : undefined; }
+    if (!game.questReady(p, a)) return undefined; // a riddle of where to go stays one
     return npcSpot(closerOf(q));
-  };
+}
+function guideTarget(): Way | undefined {
+  const p = me();
+  const m = p?.martial;
+  if (!m) return undefined;
   const step = actives(m.quests).find((x) => C.quests.get(x.id)?.guide !== undefined);
   if (step) return spotOf(step, C.quests.get(step.id)!);
   const next = nextGuide();
@@ -1096,7 +1103,7 @@ function guideTarget(): { x: number; y: number; name: string; dig?: DirId; learn
       if (him && p.martial!.qi.cur < p.martial!.qi.max * 0.7) continue; // get one's breath back first
       // (with much 潛能 still unspent and a master to go to, only what is easy: walked 2026-12-26, both hard bouts were lost with 900 of it in hand)
       if (him && gapOf(game.fighter(ME)!, sized(game, p, him)) > (m.master && m.pot >= 200 && trainTip(game, p, adviceCtx()) ? 0.67 : 1.5)) continue;
-      const t: ReturnType<typeof guideTarget> = ready ? npcSpot(closerOf(q)) : spotOf(a, q);
+      const t: Way | undefined = ready ? npcSpot(closerOf(q)) : spotOf(a, q);
       if (t && stepsTo(t) <= (t.dig ? 60 : HOME_SPAN) && (ready || foe || t.dig || t.find)) return t;
     }
     // a sword just earned, or a coat, still in the bag
@@ -1322,7 +1329,7 @@ function placeOf(q: QuestDef): string {
 }
 /** 指引 as a menu (walked 2026-12-25: on the page only its first two lines could be seen, the 座標 not among them): a few words, and a button for each way there is. */
 function guideCard(note: string, held?: { t?: { x: number; y: number; name: string } | null }): void {
-  const p = me(), m = p.martial!, young = m.exp < BEGINNER;
+  const p = me(), m = p.martial!, young = m.exp < SETTLED;
   const go = (t: { x: number; y: number; name: string }, label: string, cls = ""): Chip => ({ label, cls, onTap: () => {
     if (t.x === p.x && t.y === p.y) { const n = folkHere(p).find((x) => x.name === t.name); if (n) { menuTitle = n.name; npcChips(n); return; } }
     out(tr("（帶路：往{0}去，{1}）", t.name, bearing(t.x, t.y)), "sys"); walkTo(t.x, t.y, true); showMain();
@@ -1333,10 +1340,9 @@ function guideCard(note: string, held?: { t?: { x: number; y: number; name: stri
   const teller = near(C.npcs.list().filter((n) => n.sagas && spot(n.id)).slice(0, 1).map((n) => ({ n })));
   // what is in hand, each with the way to it (walked 2026-12-26: only the first of three was told of, and red went round in circles at the storyteller's)
   const inHand = young ? actives(m.quests).flatMap((x) => {
-    const q = C.quests.get(x.id); if (!q || q.guide !== undefined) return [];
-    const room = "tale" in q.goal && !x.progress ? q.goal.tale.stages[x.stage ?? 0]?.room : "visit" in q.goal && !x.progress ? q.goal.visit.room : undefined, at = room ? game.world.places.findRoom(room) : game.questReady(p, x) ? spot(closerOf(q)) : undefined;
-    if (!at || (at.x === p.x && at.y === p.y)) return [];
-    return [go({ x: at.x, y: at.y, name: q.name }, `${q.name}${tr("・")}${steps(at)}`)];
+    const q = C.quests.get(x.id), at = q && q.guide === undefined ? spotOf(x, q) : undefined;
+    if (!q || !at || (at.x === p.x && at.y === p.y)) return [];
+    return [go({ x: at.x, y: at.y, name: "kill" in q.goal || game.questReady(p, x) ? at.name : q.name }, `${q.name}${tr("・")}${steps(at)}`)];
   }) : [];
   menuTitle = tr("指引"); sheetResult = ""; popNote = (inHand.length > 1 ? tr("手上有幾件事，按一件就往那裡走。該做什麼，看「任務」。") : note).replace(/^【[^】]*】|^\[[^\]]*\]\s*/, "");
   setChips([
@@ -1527,7 +1533,7 @@ function showEvents(events: GameEvent[] | undefined): void {
     if (e.channel && tunedOff.has(e.channel)) continue;
     if (e.from && ignored.has(e.from)) continue;
     if (e.channel === "tell" && e.to === ME && e.from) lastTeller = e.from;
-    if (e.side) { outBlow(e.text, e.side); if (e.art && view === "here") showMove(hearsOther ? { ...e.art, name: hear(e.art.name) } : e.art, e.side === "me"); continue; }
+    if (e.side) { outBlow(e.text, e.side, e.art); if (e.art && view === "here") showMove(hearsOther ? { ...e.art, name: hear(e.art.name) } : e.art, e.side === "me"); continue; }
     if (e.scene && e.to === ME) { out(e.text, "good tale"); continue; }
     if (e.saga && e.to === ME) { if (e.text) out(e.text, "good"); readSaga(e.saga.id, e.saga.ch); continue; }
     if (e.pending) { pendOn(e.text); continue; }
@@ -1617,6 +1623,7 @@ function onEventIn(e: SessionEvent): void {
         refreshHere();
         riddleTick();
         dreamTick();
+        if (duel && !duel.over) { beat(); const w = `${game.fighter(duel.id)?.m.lean?.f}`; if (w !== wayShown) { wayShown = w; if (onMain) showMain(); } }
         if (drill) drillOn();
         // set upon, or carried off beaten, with a menu open: it goes, so 逃走 is there and nobody left behind is still offered
         // (newcomer playtest 2026-12-22)
@@ -2911,7 +2918,9 @@ function mainChips(): Chip[] {
     if (game.fighter(m.fight.target)?.m.windup) for (const [how, label] of [["block", tr("招架")], ["evade", tr("閃避")], ["rush", tr("搶攻")]] as const) now.push({ label, cls: m.answer === (how === "evade" ? "dodge" : how) ? "primary answer" : "fight", onTap: () => run(how) });
     else {
       // 剛 快 巧, each with what it beats; tapped again, one fights as it comes
-      for (const f of ["kuai", "gang", "qiao"] as const) now.push({ label: tr("{0}・破{1}", tr(FORM_NAME[f]), tr(FORM_NAME[BEATS[f]])), cls: m.stance === f ? "stance on" : "stance", onTap: () => { act({ type: "stance", player: ME, form: m.stance === f ? null : f }); showMain(); } });
+      // (the one that beats what he does now is marked for a beginner)
+      const him = game.fighter(m.fight.target), his = him && (him.player ? him.m.stance : him.m.lean?.f);
+      for (const f of ["kuai", "gang", "qiao"] as const) now.push({ label: tr("{0}・破{1}", tr(FORM_NAME[f]), tr(FORM_NAME[BEATS[f]])), cls: `${m.stance === f ? "stance on" : "stance"}${m.exp < SETTLED && his && BEATS[f] === his ? " best" : ""}`, onTap: () => { act({ type: "stance", player: ME, form: m.stance === f ? null : f }); showMain(); } });
       const own = performsOf(m).filter((pf) => (m.skills[pf.skill]?.lv ?? 0) >= pf.p.minLevel).map((pf): Chip => ({ label: pf.p.name, cls: pf.p.name.length > 14 ? "fight long" : "fight", onTap: () => { run(`perform ${pf.p.name}`); showMain(); } }));
       if (own.length === 1) now.push(own[0]);
       else if (own.length) now.push({ label: tr("絕招…"), cls: "fight", onTap: () => { menuTitle = tr("絕招"); popNote = tr("同一招連著使，對方就有了防備。"); setChips([...own, back]); } });
@@ -2931,7 +2940,7 @@ function mainChips(): Chip[] {
     if (war?.q && "siege" in war.q.goal) now.push({ label: war.q.goal.siege.hold ? tr("守城") : tr("攻城"), cls: "fight", onTap: () => run("siege") });
   }
   // the first fight: nothing need be pressed for the blows to come
-  if (m.fight && !foughtOnce) { foughtOnce = true; if (m.exp < 40) window.setTimeout(() => out(tr("（招式會自己一招一招地打。看他怎麼出手，可以換打法：快打剛，剛破巧，巧制快；不管它也行。氣快見底了，就按「逃走」。）"), "sys"), 0); }
+  if (m.fight && !foughtOnce) { foughtOnce = true; if (m.exp < 40) window.setTimeout(() => out(tr("（兩秒一個回合，雙方各出一招，會自己打。對手名下寫著他現在的打法：快打剛，剛破巧，巧制快。打法隨時可以換，下一個回合就算；不管它也行。氣快見底了，就按「逃走」。）"), "sys"), 0); }
   if (talkTo && !hereIs(talkTo)) { const n = talkTo; endTalk(); window.setTimeout(() => out(tr("{0}不在你身邊了，話先說到這裡。", n), "sys"), 0); }
   if (talkTo && !m.fight) now.push({ label: tr("不聊了"), cls: "back", onTap: () => { endTalk(); showMain(); } });
   const lead = !m.fight ? guideTarget() : undefined;
@@ -2945,6 +2954,10 @@ function mainChips(): Chip[] {
     const who = game.npcsAt(p.x, p.y).find((n) => n.def.name === lead.name);
     if (who && isPrey(who.def)) now.push(cmd(tr("殺{0}", who.def.name), `kill ${who.def.name}`, "primary"));
     else if (who) now.push({ label: tr("{0}…", who.def.name), cls: "primary", onTap: () => { menuTitle = who.def.name; npcChips(who.def); } });
+  }
+  if (!lead && !m.fight) for (const x of actives(m.quests)) { // done, and the one who waits for it is here
+    const q = C.quests.get(x.id), who = q && game.questReady(p, x) ? folkHere(p).find((n) => n.id === closerOf(q)) : undefined;
+    if (who) { now.push({ label: tr("{0}…", who.name), cls: "primary", onTap: () => { menuTitle = who.name; npcChips(who); } }); break; }
   }
   // someone here waits for an answer: to team up, or to buy
   if (!m.fight) for (const o of game.players.values()) {
@@ -2996,7 +3009,7 @@ function mainChips(): Chip[] {
   // worn out where there is a bed
   else if (!m.fight && !m.busy && !drill && m.jing.cur < Math.min(30, m.jing.max * 0.3) && folkHere(p).some((n) => n.id === m.master || (bedPrice(n) !== undefined && m.money >= bedPrice(n)!))) now.push(cmd(folkHere(p).some((n) => n.id === m.master) ? tr("在師父家歇宿") : tr("睡一覺"), "sleep", lead ? "" : "primary"));
   // a beginner always has the way shown, also with an errand in hand that is not walked to
-  if (!m.fight && !drill && (actives(m.quests).length ? !(lead && nextGuideHeld(m)) && m.exp < BEGINNER : !!nextGuide() || m.exp < 50_000)) now.push(cmd(tr("指引"), "guide", m.exp < BEGINNER && !now.some((x) => x.cls?.includes("primary")) ? "primary" : ""));
+  if (!m.fight && !drill && (actives(m.quests).length ? !(lead && nextGuideHeld(m)) && m.exp < 50_000 : !!nextGuide() || m.exp < 50_000)) now.push(cmd(tr("指引"), "guide", m.exp < BEGINNER && !now.some((x) => x.cls?.includes("primary")) ? "primary" : ""));
   return now;
 }
 /** Since when one stands where an errand wants something. */
@@ -3669,7 +3682,8 @@ function startWizard(): void {
   wizard = { step: "name" };
   cmdEl.placeholder = tr("輸入名稱");
   wizCard(0, tr("你叫什麼名字？"), tr("你的意識慢慢清醒過來……在踏入這個世界之前，先說說你是誰。最多 8 個字（英文字母 16 個），不能有空格或符號。"),
-    [wizField(tr("名字"), 16, false, (v) => wizardInput(v)), ...(mode === "local" ? [haveBackup()] : [])]);
+    [langRow(), wizField(tr("名字"), 16, false, (v) => wizardInput(v)), ...(mode === "local" ? [haveBackup()] : [])]);
+  { const r = document.querySelector(".wiz .langrow"); r?.closest(".wiz")?.prepend(r); } // the first thing one sees
 }
 
 /** The same step again in the language just chosen, with what was typed or rolled so far. */
@@ -3837,7 +3851,16 @@ async function loadAllLocales(): Promise<void> {
 }
 async function cycleLang(): Promise<void> {
   const ids = C.locales.ids();
-  const next = ids[(ids.indexOf(locale()) + 1) % ids.length];
+  await chooseLang(ids[(ids.indexOf(locale()) + 1) % ids.length]!);
+  if (ids.length < 2) out(tr("現在只有繁體中文。之後加入其他語言，就可以在這裡切換。"), "sys");
+}
+/** The languages, each by its own name, over the first question (owner 2026-12-26: 「新玩一開始可以先選語言？」). */
+function langRow(): HTMLElement {
+  const row = document.createElement("div"); row.className = "langrow"; row.setAttribute("role", "group"); row.setAttribute("aria-label", "語言 Language");
+  row.append(...C.locales.list().map((l) => { const b = document.createElement("button"), on = l.id === locale(); b.type = "button"; b.className = `chip${on ? " primary" : ""}`; b.textContent = l.name; b.setAttribute("aria-pressed", String(on)); b.onclick = () => { if (l.id !== locale()) void chooseLang(l.id); }; return b; }));
+  return row;
+}
+async function chooseLang(next: string): Promise<void> {
   await loadLocale(next);
   setLocale(next);
   try { localStorage.setItem("blockverse.lang", next); } catch { /* ignore */ }
@@ -3848,7 +3871,6 @@ async function cycleLang(): Promise<void> {
   else if (wizard) redrawWizard();
   if (game) updateLabel();
   if (!$("worldSheet").hidden) openWorlds(); // the ☰ sheet, where the language is chosen, is written by code too
-  if (ids.length < 2) out(tr("現在只有繁體中文。之後加入其他語言，就可以在這裡切換。"), "sys");
 }
 /** A first visit's language from the browser's (owner 2026-12-21: 「新用家會可按地區預設 default language」): Chinese of any
  *  region keeps the written Chinese; another language we have is used as it is; anything else gets English, the one the

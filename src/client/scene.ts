@@ -1,6 +1,6 @@
 // What stands round the words: the ink picture of the place, or of the one spoken with, changed softly when one gets somewhere else or night falls.
 import { ACROSS, DOWN, INK, PEOPLE } from "./ink.js";
-import { acrossOf, focusOf, spanOf, pictureOf, whoOf, type Picture, type Sky } from "./sights.js";
+import { focusOf, spanOf, pictureOf, whoOf, type Picture, type Sky } from "./sights.js";
 import type { NpcDef } from "../shared/npcs.js";
 
 const $ = (id: string) => document.getElementById(id)!;
@@ -48,12 +48,6 @@ async function picture(pic: Picture | `fx-${string}`, light: Light): Promise<HTM
 
 /** A stroke for flash.ts: black at any hour; `turned`, pale, to be seen on a blot. */
 export const ink = (n: `fx-${string}`, turned = false): Promise<HTMLCanvasElement> => picture(n, turned ? "pale" : "day");
-
-/** Somebody by himself, cut out of his picture with a little of the ground round him, for a fight: he is as tall as anyone else. */
-export async function figure(pic: Picture): Promise<HTMLCanvasElement> {
-  const src = await picture(pic, "day"), [crown, sole] = spanOf(pic), c = document.createElement("canvas"); c.width = 460; c.height = 440;
-  const k = 330 / ((sole - crown) * H), w = W * k, h = H * k; c.getContext("2d")!.drawImage(src, 230 - acrossOf(pic) * w, 400 - sole * h, w, h); return c;
-}
 
 /** Sun and moon (owner 2026-12-25: 「是不是沒有了黎明、黃昏、日月出落」; they were lost when the pictures became ink). They rise on the right, where the map has the east, pass over the page and go down on the left, always
  *  behind the hills (「太陽一定是山後」): what the picture covers is taken out of them. `minute` of the day in steps of half an hour, `day` for the phase, `veil` how clear the weather leaves the sky. */

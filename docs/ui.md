@@ -325,8 +325,15 @@ used there, or on the one with the red thing. If all fits, all is shown, without
 ## A fight has the whole screen (owner 2026-12-26: 「打鬥還是要全 screen，分清敵我」)
 - `client/arena.ts` draws it, `duelTick` in main.ts feeds it after every change, `body.duel` puts everything else away (hour, tabs, map, the scene, the four doors). ⋯ in the middle brings the doors back for a moment.
 - You left and jade, he right and red, in everything: seal (我 / 敵), name, 氣, the ground he stands on, the word over the one struck (中 / 避), the blows below (yours from the left on jade, his from the right on red).
-- Both are cut out of their own ink pictures (`figure` in scene.ts, yours turned round); by night each stands in a light. A player looks like his master if that is a monk or a Taoist, else a swordsman or a swordswoman.
+- Two little figures strike and ward off (the same day: 「可否有明顯小人在攻守，小人要分種族」, 「自己要按性別種類」): `client/fighter.ts` draws them from a skeleton with brush strokes (nine acts: 剛 a lunge, 快 two stabs, 巧 a kick; block,
+  dodge, hurt, gather, down), `client/looks.ts` says how each looks: the ten peoples by outline (wings, fox ears and tails, fins, horns, a giant's height…), sex, the weapon in hand, a monk's or a Taoist's pupil in his dress; everybody else by
+  `whoOf`. My sash is always jade and his red. The blows of one round are told together by the rules and shown one after the other (`waiting` in arena.ts). By night each stands in a light.
+- The small line under ⋯ fills in one round (2 seconds, `TICK_MS`): each strikes once. A way (剛 快 巧) may be changed at any moment and counts from the next round; the foe keeps his 3 to 5 rounds, and one who thinks turns to what beats a
+  player who keeps to one way for 4. Under 8,000 經驗 the button that beats his is ringed in jade.
 - The square beside 氣 is the way he fights now (剛 快 巧): filled for the one whose way beats the other's. His is what the ◇ line has told already; his 氣 has no number, only the bar and the word.
 - When a 絕招 gathers he glows and 「他要出絕招了！」 stands over the buttons that answer it. His name tapped opens his menu (it was a button before). Who else is on you: 「還有 N 人」.
 - At the end 勝 or 敗, then the page after four seconds, or at a tap or a step. A siege (`battle`) keeps the older panel.
 
+
+## The language first (owner 2026-12-26: 「新玩一開始可以先選語言？」)
+- Over the first question (你叫什麼名字？) stand the languages, each by its own name (`langRow`). The browser's language is still the one it opens in.

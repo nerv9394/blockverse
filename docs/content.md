@@ -736,6 +736,11 @@ The owner asked for something to play for long, by chance and by collecting, out
   a number made of both names, so a new tale moves only a few).
 - `node tools/gallery.mjs [經驗] [pieces]`: how soon each picture comes and what it is worth. At 60,000 with 300 pieces: 賣油郎 and 三笑 three times in four, 桃園結義 or 萬仙陣 one in fifty.
 
+## Four for 130,000 to 250,000 (2026-12-26; data/sleeves.ts, `ep-*`; owner: 「先繼續」)
+- `ep-xiuzi` 空袖子 (130,000; 水滸 六和寺: 武松 boxes at night and leaves the place of the lost fist empty), `ep-yishang` 大一號的衣裳 (170,000; 西遊記: 羅剎女 sews her son a garment an inch longer each year, and he doesn't
+  grow), `ep-wan` 第一百個碗 (200,000; 封神 雷震子, who won't come down to supper), `ep-disanjian` 沒有壞的弓 (250,000; 三國 黃忠: what is broken is to be said aloud to the bowmaker). Three endings each, one bout each,
+  none of them needed; 30 to 45 in 100 at the errand's own 經驗. All of them are about a body that is not as it was, or never changes. Two lines in 《長生錄》 (長成).
+
 ## Four more for the middle years (2026-12-26; data/doors.ts, `ep-*`; owner: 「繼續故事」)
 - `ep-ershi` 第二十一騎 (14,000; 三國 長坂橋: Zhang Fei has twenty riders in the wood, and there are twenty-one trails of dust), `ep-hulu` 裝過天的葫蘆 (16,000; 西遊記 平頂山: 精細鬼 still believes that it held the sky),
   `ep-men` 後門 (18,000; 西遊記 魏徵夢斬龍: what does the headless one at the back gate want? said aloud), `ep-dao` 門板上的刀痕 (20,000; 水滸傳: thirty-nine cuts in 李逵's door; who, or what is being counted? said aloud).

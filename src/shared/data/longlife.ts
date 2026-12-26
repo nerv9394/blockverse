@@ -81,6 +81,8 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "cs-shijie", line: "石階走到一半，重的不是腳。" },
   ] },
   { id: "cheng", name: "長成", about: "走得上去，也要走得回來。", notes: [
+    { quest: "ep-disanjian", line: "看不見了，就聽。" },
+    { quest: "ep-yishang", line: "他一寸也沒有長。她把最大的那件拆了，一針一針，改小。" },
     { quest: "meng-zai", line: "夢裡是飄上去的。這一回，是走上去的。" },
     { quest: "ep-yaodai", line: "「那算是送到了。」" },
     { quest: "ep-shige", line: "第二次走到這裡，覺得來過。第十次，走到了。" },

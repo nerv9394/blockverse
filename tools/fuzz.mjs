@@ -20,6 +20,8 @@ const item = (p) => { const own = Object.keys(p.inventory); return rnd() < 0.7 &
 const dir = () => (rnd() < 0.05 ? pick(ODD) : pick(["n", "s", "e", "w"]));
 const text = () => pick(["夠了", "郡王有請", "為民", "睡", "hello", "", "「」", "\u202eabc", "a".repeat(2000), "照應"]);
 const make = {
+  picture: () => { const op = pick(["make", "grind", "again"]), L = [...C.items.keys?.() ?? []].filter((x) => /^(wen|xiang)-/.test(x)).map((x) => x.replace(/^\w+?-/, "")); return { op, id: pick([...L, ...C.quests.list().slice(0, 40).map((q) => q.id), ""]), text: pick([`${pick(L)},${pick(L)}`, text()]), n: num() }; },
+  think: () => ({}), dream: () => ({ op: pick(["start", "next", "next", "next", "wake"]) }),
   move: () => ({ dir: dir() }), dig: (p) => ({ x: p.x + pick([-1, 0, 1]), y: p.y + pick([-1, 0, 1]) }), place: (p) => ({ x: p.x + pick([-1, 0, 1]), y: p.y, item: item(p) }),
   craft: () => ({ recipe: pick(C.recipes.list()).id }), tick: () => ({ n: pick([1, 1, 3, 20]) }), dazuo: () => ({ amount: num() }), tuna: () => ({ amount: num() }), halt: () => ({}),
   ask: (p) => { const n = near(p); return { target: n.name, topic: pick([...Object.keys(n.ask ?? {}).flatMap((k) => k.replace("~", "").split("|")), "任務"]) }; },

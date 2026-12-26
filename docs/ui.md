@@ -341,3 +341,11 @@ used there, or on the one with the red thing. If all fits, all is shown, without
 ## The language first (owner 2026-12-26: 「新玩一開始可以先選語言？」)
 - The questions begin right under the tabs, on the picture made paler; the quarter of the page that stood empty over them is gone (owner 2026-12-26: 「開人物中上的空位沒必要」).
 - Over the first question (你叫什麼名字？) stand the languages, each by its own name (`langRow`). The browser's language is still the one it opens in.
+
+## Before one says yes (owner 2026-12-27: 「有一種接不上的感覺，是否看了 npc 對白才接任務，或者要有一些前置，否則一頭霧水，不知是要做什麼」)
+What a person answers about a matter is written in his `ask`, but asking had always put the errand in one's hands at once, with only its `intro` said: the first half of the story was never heard. Now 問… or 接任務 opens a page (`briefing` in main.ts, `Game.wouldTake`, `storySoFar` in rules/whom.ts): 來龍去脈 (the errand before, his answer, the chapter),
+託你 (`intro`), 要做的事 (goal, 座標, whom to ask), 報酬; then 接下, 先讀這一回 or 再想想. The same page is kept under 任務 → the errand → 來龍去脈. An errand one has done before is taken without it. The rules are as they were: `ask` and `quest` still take it, the page stands before them.
+`pointers` says straight whom to ask with which word, where a foe, a seller or a digging place is, and which chapter to look up (「就去問誰，或者上網找」).
+
+## People and sex on one page (owner 2026-12-27: 「同時列出應該都夠吧」)
+The second step shows all ten peoples in ink, five by two (`askRace`, pictures h-*), over them 男 女 不明, below what the chosen one brings.

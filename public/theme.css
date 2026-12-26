@@ -397,3 +397,15 @@ body.duel.war .arena { flex-basis: clamp(300px, 64%, 520px); } body.duel.war .pa
 .struckword.art { font: 600 14px/1 var(--serif); width: 120px; margin-left: -60px; } .struckword.no { white-space: nowrap; width: 150px; margin-left: -75px; font-size: 14px; } .struckword { text-shadow: 0 0 6px var(--paper), 0 0 2px var(--paper), 0 0 2px var(--paper); }
 .arena .card[data-side="x4"] { --his: var(--sixth); } .arena .card[data-side="x5"] { --his: var(--seventh); } .arena .card[data-side="x6"] { --his: var(--eighth); }
 body:has(.scene.wiz) .paint { opacity: .55; } .wiz .wizform textarea { height: 88px; }
+/* people and sex on one page */
+.wiz .wizsexes { display: flex; gap: 8px; margin: 0 0 8px; } .wiz .wizsexes .wizbtn.opt { flex: 1; min-height: 44px; align-items: center; padding: 4px; }
+.wiz .wizfolk { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; } .wiz .wizfolk .wizbtn.opt { padding: 0 0 5px; min-height: 0; align-items: center; justify-content: flex-end; gap: 2px; overflow: hidden; background: var(--veil); } .wiz .wizfolk .wizbtn.opt b { font-size: 13.5px; line-height: 1.25; font-weight: 600; text-align: center; }
+.folkpic { display: block; position: relative; width: 100%; height: clamp(76px, 13.6vh, 124px); overflow: hidden; } .folkpic canvas { position: absolute; height: 108%; left: 50%; bottom: -3%; transform: translateX(-50%); }
+.wiz .wizbtn.opt.on { background: var(--paper); box-shadow: inset 0 0 0 2px var(--jade); } .wiz .wizsexes .wizbtn.opt.on { background: var(--solid); color: var(--on-solid); box-shadow: none; }
+.wiz.origin :is(.wizhead, .wizhint) { display: none; } .wiz.origin .wizsteps { margin-top: 0; } .wiz .wizrow.foot { align-items: flex-end; margin-top: 8px; } .wiz .wizrow.foot .wizbtn { flex: none; } .wiz .wiztold { flex: 1; min-height: 88px; } .wiz .wiztold p { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--ink); } .wiz .wiztold .gain { color: var(--jade); font-size: 13.5px; }
+body:is([data-sky="dusk"], [data-sky="night"]) .folkpic { background: radial-gradient(ellipse 60% 60% at 50% 55%, rgba(232, 224, 204, .85) 40%, rgba(222, 214, 196, .4) 75%, transparent 100%); }
+html[lang="en"] .wiz .wizfolk .wizbtn.opt b { font-size: 11px; letter-spacing: 0; }
+.wiz .wizrow.foot { position: sticky; bottom: 0; padding: 6px 0 8px; background: linear-gradient(180deg, var(--paper-0), var(--paper) 14px); }
+/* a page that tells what an errand is about: room to read it */
+.popup:has(.chip.taking) .popnote { flex: 1 1 auto; min-height: 0; max-height: none; font-size: 15.5px; line-height: 1.5; }
+.popup:has(.chip.taking) { max-height: 90vh; } .popup:has(.chip.taking) > :not(.popnote) { flex: none; }

@@ -1707,11 +1707,14 @@ export class Game {
     if (q.gives && C.items.has(q.gives.id)) p.inventory[q.gives.id] = (p.inventory[q.gives.id] ?? 0) + q.gives.count;
   }
 
-  /** p asked n about a topic that hides a quest: offer it (or undefined when there is none to give now). */
-  topicQuest(p: Player, n: NpcDef, topic: string): Result | undefined {
-    const m = p.martial!;
-    const log = (m.quests ??= { done: {} });
-    const held = actives(log);
+  /** The errand that asking n about `topic` (none: for work) would put in p's hands now: the page tells what it is about before he takes it (owner 2026-12-27: 「有一種接不上的感覺…否則一頭霧水，不知是要做什麼」). */
+  wouldTake(p: Player, n: NpcDef, topic?: string): QuestDef | undefined {
+    const m = p.martial, held = actives(m?.quests); if (!m || held.length >= QUEST_MAX) return undefined;
+    if (topic === undefined) return held.some((x) => C.quests.get(x.id)?.giver === n.id) ? undefined : C.quests.filter((q) => q.giver === n.id && !q.askTopic && this.questOpen(p, q)).find((x) => m.exp >= (x.minExp ?? 0));
+    const q = this.behind(p, n, topic); return q && !held.some((x) => x.id === q.id) && m.exp >= (q.minExp ?? 0) ? q : undefined;
+  }
+  private behind(p: Player, n: NpcDef, topic: string): QuestDef | undefined {
+    const m = p.martial!, held = actives(m.quests);
     // several quests may hide behind one word (both sides of a choice): the first not yet in hand, else the one in hand
     const all = C.quests.filter((x) => x.giver === n.id && !!x.askTopic && names(topic, x.askTopic) && this.questOpen(p, x));
     // of the bounties one may take again and again, the one that suits the asker comes first: the strongest he may hope to beat
@@ -1720,7 +1723,14 @@ export class Game {
     const reach = Math.max(300, m.exp * 1.2);
     const order = (x: QuestDef) => { const e = size(x); return !e ? 0 : e <= reach ? 1 - e / (reach + 1) : e / reach; };
     const fit = all.filter((x) => m.exp >= (x.minExp ?? 0)).sort((a, b) => order(a) - order(b));
-    const q = fit.find((x) => !held.some((h) => h.id === x.id)) ?? fit[0] ?? all[0];
+    return fit.find((x) => !held.some((h) => h.id === x.id)) ?? fit[0] ?? all[0];
+  }
+  /** p asked n about a topic that hides a quest: offer it (or undefined when there is none to give now). */
+  topicQuest(p: Player, n: NpcDef, topic: string): Result | undefined {
+    const m = p.martial!;
+    const log = (m.quests ??= { done: {} });
+    const held = actives(log);
+    const q = this.behind(p, n, topic);
     if (!q) return undefined;
     const mine = held.find((x) => x.id === q.id);
     if (mine) return { ok: true, message: tr("{0}\n（任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, mine.progress, m)) };

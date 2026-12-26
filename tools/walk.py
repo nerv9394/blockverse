@@ -13,7 +13,7 @@ c.add_init_script("try{localStorage.setItem(\"blockverse.dreamt\",\"1\")}catch{}
 g.goto(f"http://localhost:{port}/"); g.wait_for_function("window.__booted"); W(1000)
 g.fill(".wizform input","Alex"); g.click(".wizform button[type=submit]"); W(400)
 for _ in range(2): g.click(".wizbtn.opt >> nth=0"); W(300)
-g.click(".wizbtn.primary"); W(300); g.click(".wizrow button >> nth=0"); W(1500)
+g.click(".wizbtn.primary"); W(300); g.click(".wizbtn.primary"); W(300); g.click(".wizrow button >> nth=0"); W(1500)
 seen=0; last=None; same=0; t=0
 try:
   for i in range(N):

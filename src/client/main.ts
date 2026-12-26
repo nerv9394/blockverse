@@ -4,11 +4,13 @@ import { readyMoves, showMove } from "./flash.js";
 import { beat, blowSeen, closeArena, drawArena, drawArmies, endArena, foeCard, moreBtn, openArena, picked as onFoe, type How, type One, type Side } from "./arena.js";
 import { gearOfNpc, gearOfPlayer } from "./soul.js";
 import { wornIds } from "../shared/rules/gear.js";
+import { chapterOf, storySoFar, wayTo, whomToAsk } from "../shared/rules/whom.js";
+import { QUEST_WORDS } from "../shared/data/quests.js";
 import { inRing, ringAt } from "../shared/rules/melee.js";
 import { ARRAYS, ARRAY_BUTTON, ARRAY_NAME, arrayClash } from "../shared/array.js";
 import { whoOf } from "./sights.js";
 import { attackBasic, paceOf, type Fighter } from "../shared/combat.js";
-import { headWords, mark, repaint, setHour, setOpening, setPerson, setScene } from "./scene.js";
+import { hero, headWords, mark, repaint, setHour, setOpening, setPerson, setScene } from "./scene.js";
 import { boxName, boxNote } from "../shared/rules/society.js";
 import { FEEDBACK_REPLIES } from "../shared/data/feedback.js";
 import { ATTRS, TRAIT_MAX, traitNames, checkDesc, checkName, describeCharacter, rollAttributes, type GenderId } from "../shared/character.js";
@@ -26,7 +28,7 @@ import { HELP_TOPICS } from "../shared/data/help.js";
 import { C } from "../shared/content.js";
 import { type SaveData, Game, NOTE_KINDS, canStep, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
 import { BEATS, FORM_NAME } from "../shared/forms.js";
-import { QUEST_MAX, actives, closerOf, type QuestDef } from "../shared/quests.js";
+import { QUEST_MAX, actives, grown, closerOf, type ActiveQuest, type QuestDef } from "../shared/quests.js";
 import type { SagaChapter, SagaDef } from "../shared/data/sagas.js";
 import { degreeNames, virtueName, formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
 import { TICK_MS, clockAt, formatClock, skyLine, weatherLine, weatherSeen } from "../shared/time.js";
@@ -64,7 +66,7 @@ import { walledIn } from "../shared/rules/recall.js";
 import { pack, unpack, type Backup } from "./backup.js";
 import { deleteRoom, deleteWorld, listRooms, listWorlds, loadRoom, loadWorld, saveRoom, loadLearned, saveLearned, saveWorld } from "./storage.js";
 
-import { asWritten, DEFAULT_LOCALE, hear, locale, setLocale, t as tr } from "../shared/i18n.js";
+import { localize, asWritten, DEFAULT_LOCALE, hear, locale, setLocale, t as tr } from "../shared/i18n.js";
 const LOCAL_ID = "local";
 let ME = LOCAL_ID;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -872,7 +874,7 @@ function questView(): void {
   const stories = Object.keys(log?.done ?? {}).filter(isStory).map((id) => C.quests.get(id)!.name);
   // stories in this world (their teller lives here): how many are left to find, never which
   const here = C.quests.filter((x) => !!x.askTopic && game.npcs.has(x.giver)).length;
-  out((held.length ? tr("手上任務：\n{0}", held.map((x) => { const q = C.quests.get(x.id)!; return tr("  「{0}」（{1}）{2}\n    {3}", q.name, C.npcs.get(q.giver)?.name ?? "", game.questReady(me(), x) ? tr("✓ 可交差") : "", game.goalOf(q, x.progress, me().martial)); }).join("\n"))
+  out((held.length ? tr("手上任務：\n{0}", held.map((x) => { const q = C.quests.get(x.id)!; return tr("  「{0}」（{1}）{2}\n    {3}", q.name, C.npcs.get(q.giver)?.name ?? "", game.questReady(me(), x) ? tr("✓ 可交差") : "", game.goalOf(q, x.progress, me().martial)) + pointers(q, x).replace(/\n/g, "\n    "); }).join("\n"))
     : tr("你手上沒有任務。找人問問「任務」，例如：問王教頭任務。"))
     + (done.length ? tr("\n做過：{0}", done.join("、")) : "")
     + (stories.length ? tr("\n江湖奇遇：{0}", stories.join("、")) : "")
@@ -1291,6 +1293,17 @@ function rumourChips(): void {
   }).join("") + "\n" + tr("（每天換一批）") : tr("近來江湖上很安靜，沒有什麼你還沒聽過的事。");
   setChips([subBack(questChips)]);
 }
+/** Straight out: whom to ask and where he is, and what to look up (rules/whom.ts). */
+function pointers(q: QuestDef, x: ActiveQuest, brief = false): string {
+  const book = x.progress || brief ? undefined : chapterOf(q), way = "bring" in q.goal && !game.questReady(me(), x) ? wayTo(q.goal.bring.item) : {};
+  return whomToAsk(game, me(), q, x).map((w) => { const at = tr("座標 {0}，{1}", coordText(w.x, w.y), bearing(w.x, w.y)), night = w.npc.night === true ? tr("（他夜裡才出來。）") : "";
+    return "\n" + (w.for === "word" ? (w.topic ? tr("➤ 去問{0}（{1}），提「{2}」。", w.npc.name, at, w.topic) : tr("➤ 回去再問問{0}（{1}）。", w.npc.name, at)) : w.for === "drop" ? tr("➤ 打{0}可以得到（{1}）。", w.npc.name, at) : w.for === "foe" ? tr("➤ {0}在{1}。", w.npc.name, at) : w.for === "ware" ? tr("➤ {0}有賣（{1}）。", w.npc.name, at) : tr("➤ 去找{0}交差（{1}）。", w.npc.name, at)) + night; }).join("")
+    + (way.dig ? "\n" + tr("➤ 挖{0}就有。", way.dig) : "") + (way.make ? "\n" + tr("➤ 可以自己做（動手）。") : "") + (book ? "\n" + tr("➤ 想不通就上網找：《{0}》「{1}」。", book.book, book.title) : "");
+}
+/** A search for the chapter, in a page of its own. */
+function lookUp(q: QuestDef, x: ActiveQuest): Chip[] {
+  const c = x.progress ? undefined : chapterOf(q); return c ? [{ label: tr("上網找這一回"), onTap: () => { window.open(`https://www.google.com/search?q=${encodeURIComponent(`${c.book} ${c.title}`)}`, "_blank", "noopener"); } }] : [];
+}
 function questOne(id: string): void {
   const p = me();
   const x = actives(p.martial?.quests).find((a) => a.id === id);
@@ -1300,9 +1313,11 @@ function questOne(id: string): void {
   // a place it names openly has its 座標 too (a 迷題 keeps its secret)
   const to = x.progress ? undefined : "visit" in q.goal ? game.world.places.findRoom(q.goal.visit.room)
     : "tale" in q.goal && q.goal.tale.stages[x.stage ?? 0]?.room ? game.world.places.findRoom(q.goal.tale.stages[x.stage ?? 0].room!) : undefined;
-  popNote = tr("{0}：{1}", q.name, game.goalOf(q, x.progress, p.martial!)) + (to ? tr("\n在 {0}", coordText(to.x, to.y)) : x.progress ? "" : openPlace(q)) + (game.questReady(p, x) && giver ? tr("\n做完了，回去找{0}交差。", giver.name) : "");
+  popNote = tr("{0}：{1}", q.name, game.goalOf(q, x.progress, p.martial!)) + (to ? tr("\n在 {0}", coordText(to.x, to.y)) : x.progress ? "" : openPlace(q)) + (game.questReady(p, x) && giver ? tr("\n做完了，回去找{0}交差。", giver.name) : "") + "\n" + pointers(q, x);
   setChips([
     ...(dareable(q) && !game.questReady(p, x) ? [{ label: tr("難度：{0}…", dareName(x.dare)), onTap: () => dareChips(q.id, () => questOne(q.id)) }] : []),
+    { label: tr("來龍去脈"), onTap: () => { menuTitle = q.name; popNote = briefText(q, x); setChips([...chapterChip(q, () => questOne(id)), { ...subBack(() => questOne(id)), cls: "back taking" }]); } },
+    ...lookUp(q, x),
     { label: tr("放棄"), cls: "fight", onTap: () => { run(`giveup ${q.name}`); questChips(); } },
     { label: tr("返回"), cls: "back", onTap: questChips },
   ]);
@@ -1616,8 +1631,29 @@ function act(a: Action): void {
   lastInput = Date.now();
   // a step on the map or the keys also brings you back into a 線上房 you were let go of
   if (idleOut && mode === "local") { const r = idleOut; idleOut = null; out(tr("重新連回線上房 {0}……", r.code), "sys"); joinOnline(r.code, r.pass, null); return; }
+  if ((a.type === "ask" || a.type === "quest") && !briefed && briefing(a)) return;
   session.act(a);
   if (tapping) ranAt = menuSeq;
+}
+/** What an errand is about, before one takes it (owner 2026-12-27: 「有一種接不上的感覺…要看了 npc 對白才接任務，或者要有一些前置，否則一頭霧水」): how it came to this, what he asks, what is to be done and where, and what it brings; then yes or not yet. */
+let briefed = false, justTaken = "";
+function briefText(q: QuestDef, x?: ActiveQuest): string {
+  const s = storySoFar(q), n = C.npcs.get(q.giver), book = chapterOf(q), held = x ?? { id: q.id, progress: 0 }, r = q.reward, pay = grown(r, me().martial!.exp), part = (h: string, t?: string) => (t ? tr("【{0}】", h) + "\n" + t : "");
+  const got = [pay.exp ? tr("經驗 {0}", pay.exp) : "", pay.pot ? tr("潛能 {0}", pay.pot) : "", r.money ? formatMoney(r.money) : "", ...(r.item ? [r.item] : []).concat(r.items ?? []).map((i) => C.items.get(i.id)?.name ?? "")].filter(Boolean).join(tr("、"));
+  return [part(tr("來龍去脈"), [s.after ? tr("接著「{0}」之後的事。", s.after) : "", s.told ?? "", book ? tr("（這是《{0}》「{1}」那一回。）", book.book, book.title) : ""].filter(Boolean).join("\n")), part(tr("{0}託你", n?.name ?? ""), q.intro), part(tr("要做的事"), game.goalOf(q, held.progress, me().martial!) + placeOf(q) + pointers(q, held, true)), got ? part(tr("報酬"), got) : ""].filter(Boolean).join("\n\n");
+}
+function chapterChip(q: QuestDef, back1: () => void): Chip[] {
+  for (const s of C.sagas.list()) { const i = s.chapters.findIndex((c) => c.quests?.includes(q.id)); if (i >= 0) return [{ label: tr("先讀這一回"), onTap: () => { menuTitle = tr(s.chapters[i]!.title); popNote = tr(s.chapters[i]!.text); setChips([{ ...subBack(back1), cls: "back taking" }]); } }]; }
+  return [];
+}
+function briefing(a: Extract<Action, { type: "ask" | "quest" }>): boolean {
+  const p = me(), n = p.character && !p.martial?.fight && !p.dream ? game.findNpc(p, a.target)?.def : undefined; if (!n || n.beast) return false;
+  const topic = a.type === "ask" ? a.topic.trim().slice(0, 60) : undefined, q = game.wouldTake(p, n, topic === undefined || QUEST_WORDS.includes(topic.toLowerCase()) || QUEST_WORDS.includes(localize(topic)) ? undefined : topic); if (!q || !!q.repeat && !!p.martial?.quests?.done[q.id]) return false;
+  const show = (): void => {
+    menuTitle = q.name; popNote = briefText(q); sheetResult = "";
+    setChips([{ label: tr("接下"), cls: "primary taking", onTap: () => { briefed = true; justTaken = q.id; try { act(a); } finally { briefed = false; } showMain(); } }, ...chapterChip(q, show), { label: tr("再想想"), cls: "back", onTap: () => npcChips(n) }]);
+  };
+  window.setTimeout(show, 0); return true;
 }
 
 // ---------- session events (local, host and guest all arrive here) ----------
@@ -1673,6 +1709,9 @@ function onEventIn(e: SessionEvent): void {
       if (e.mine) {
         // what is said when an errand is taken or reported is story: it stays until tapped (newcomer playtest 2026-12-22: the
         // menu closed with it, so nobody ever saw it)
+        // (he has just read it all on the page before he said yes)
+        if (e.message && justTaken) { const i = e.message.indexOf("\n（"); e = { ...e, message: i >= 0 ? e.message.slice(i + 1) : e.message }; }
+        justTaken = "";
         if (e.message) out(e.message, a.type === "quest" || a.type === "report" || (a.type === "picture" && a.op === "again") || a.type === "dream" ? "good tale" : "good");
         tellPlace();
         // the next thing with a new master is to learn from him (newcomer's walk 2026-12-25: the way led straight on to the storyteller)
@@ -3065,9 +3104,9 @@ function riddleChips(): void {
   if (r.waits !== undefined && !r.words) lines.push(r.lacks.length ? "" : r.level < 3 ? tr("就在這裡。別走開，也別說話，大約還要 {0} 秒。", Math.ceil(r.waits * TICK_MS / 1000)) : tr("就在這裡，不用急。"));
   else if (r.words) lines.push(can && !open ? tr("這裡要說一句話，或者把要做的事說出來：在下面打字就行。自己想到的，交差時經驗潛能多 {0}%。", Math.round((WISE_PAY - 1) * 100)) : open ? (r.level < 3 ? tr("這裡要說一句話，或者把要做的事說出來。是哪一樣？") : tr("這裡要說一句話。開頭好像是「{0}」。", firstOf(r))) : tr("這裡要說一句話，或者把要做的事說出來。再待一會，或者多試幾次，也許會有頭緒。"));
   else if (!r.lacks.length) lines.push(tr("就是這裡，四周走走看看。"));
-  popNote = lines.filter(Boolean).join("\n");
+  popNote = lines.filter(Boolean).join("\n") + pointers(r.q, r.act);
   const own: Chip[] = r.words ? [{ label: tr("自己說…"), cls: open ? "line" : "primary line", onTap: startAnswer }] : [];
-  setChips([...(open && r.level < 3 ? waysFor(r).map(say) : own), ...(open && r.level < 3 ? own : can && !open ? [{ label: tr("想不到，給我提示（沒有加成）"), cls: "line", onTap: () => { act({ type: "think", player: ME }); riddleChips(); ranAt = menuSeq; } }] : []), back]);
+  setChips([...(open && r.level < 3 ? waysFor(r).map(say) : own), ...(open && r.level < 3 ? own : can && !open ? [{ label: tr("想不到，給我提示（沒有加成）"), cls: "line", onTap: () => { act({ type: "think", player: ME }); riddleChips(); ranAt = menuSeq; } }] : []), ...lookUp(r.q, r.act), back]);
   thinking0 = { seq: menuSeq, key: riddleKey(r) };
 }
 const firstOf = (r: Riddle): string => { const w = tr(r.words![0]); return /^[a-z]/i.test(w) ? w[0] : [...w][0]; };
@@ -3642,7 +3681,7 @@ function craftChips(): void {
 
 // ---------- character creation (ES2 style) ----------
 
-let wizard: null | { step: "name" | "race" | "gender" | "roll" | "desc"; name?: string; race?: string; gender?: GenderId; roll?: number } = null;
+let wizard: null | { step: "name" | "race" | "roll" | "desc"; name?: string; race?: string; gender?: GenderId; roll?: number } = null;
 
 function newRoll(): number {
   try { return crypto.getRandomValues(new Uint32Array(1))[0]; } catch { return (Date.now() * 2654435761) >>> 0; }
@@ -3650,7 +3689,7 @@ function newRoll(): number {
 
 // ---------- making a character: one card, a step at a time (owner 2026-12-17: 「new character ui 怪怪，ui ux 唔好」). The card sits
 // where the room will be, with its own input and big choices; the typing bar and the menus stay out of the way. ----------
-const WIZ_STEPS = ["名字", "種族", "性別", "天賦", "外觀"];
+const WIZ_STEPS = ["名字", "出身", "天賦", "外觀"];
 function wizCard(step: number, title: string, hint: string, body: HTMLElement[]): void {
   const card = document.createElement("div");
   card.className = "scene wiz";
@@ -3726,7 +3765,7 @@ function startWizard(): void {
 /** The same step again in the language just chosen, with what was typed or rolled so far. */
 function redrawWizard(): void {
   const w = wizard!, typed = document.querySelector<HTMLInputElement | HTMLTextAreaElement>(".wizform input, .wizform textarea")?.value ?? "";
-  if (w.step === "name") startWizard(); else if (w.step === "race") askRace(); else if (w.step === "gender") askGender();
+  if (w.step === "name") startWizard(); else if (w.step === "race") askRace();
   else if (w.step === "roll") askRoll(true); else askDesc();
   const field = document.querySelector<HTMLInputElement | HTMLTextAreaElement>(".wizform input, .wizform textarea");
   if (field && typed) field.value = typed;
@@ -3751,29 +3790,24 @@ function wizardInput(line: string): void {
   }
 }
 
+/** People and sex on one page, all of them in ink at once (owner 2026-12-27: 「同時列出應該都夠吧」): tap one and see below what it brings; tap 男 or 女 and all change. */
 function askRace(): void {
-  wizard!.step = "race";
-  const list = document.createElement("div");
-  list.className = "wizopts";
-  list.append(...C.races.list().map((r) => {
-    const b = wizButton("", () => { wizard!.race = r.id; out(`> ${r.name}`, "echo"); askGender(); }, "opt");
-    b.innerHTML = `<b></b><small></small><small class="gain"></small>`;
-    b.querySelector("b")!.textContent = r.name;
-    b.querySelector("small")!.textContent = r.hint;
+  const w = wizard!; w.step = "race"; w.race ??= C.races.list()[0]!.id; w.gender ??= C.genders.list()[0]!.id;
+  const sexes = document.createElement("div"), grid = document.createElement("div"), told = document.createElement("div"), row = document.createElement("div"); sexes.className = "wizsexes"; grid.className = "wizfolk"; told.className = "wiztold"; row.className = "wizrow"; told.innerHTML = "<p></p><p class=\"gain\"></p>"; told.setAttribute("aria-live", "polite");
+  const sex = C.genders.list().map((g) => ({ id: g.id, b: wizButton(g.name, () => { w.gender = g.id; show(); }, "opt") }));
+  const folk = C.races.list().map((r) => { const b = wizButton("", () => { w.race = r.id; show(); }, "opt"), pic = document.createElement("span"), n = document.createElement("b"); pic.className = "folkpic"; n.textContent = r.name; b.append(pic, n); return { r, b, pic }; });
+  const show = (): void => {
+    const k = w.gender === "female" ? "f" : "m"; for (const x of sex) { x.b.classList.toggle("on", x.id === w.gender); x.b.setAttribute("aria-pressed", String(x.id === w.gender)); }
+    for (const { r, b, pic } of folk) {
+      b.classList.toggle("on", r.id === w.race); b.setAttribute("aria-pressed", String(r.id === w.race));
+      if (pic.dataset.sex !== k) { pic.dataset.sex = k; void hero(`h-${r.id}-${k}`).then((src) => { if (pic.dataset.sex !== k) return; const c = document.createElement("canvas"); c.width = src.width; c.height = src.height; c.getContext("2d")!.drawImage(src, 0, 0); pic.replaceChildren(c); }, () => undefined); }
+    }
     // what it comes to, plainly: the gifts, and what is learnt a little faster
-    const gifts = ATTRS.filter(([a]) => r.bonus[a]).sort(([x], [y]) => r.bonus[y]! - r.bonus[x]!).map(([a, name]) => `${tr(name)}${r.bonus[a]! > 0 ? "+" : "−"}${Math.abs(r.bonus[a]!)}`).join(" ");
-    b.querySelector(".gain")!.textContent = [gifts, r.perk ? tr("學{0}快一點", r.perk.skills.map((x) => tr(C.skills.get(x)?.name ?? x).replace(/^(?:基本|Basic )/, "")).join(tr("、"))) : ""].filter(Boolean).join("・");
-    return b;
-  }));
-  wizCard(1, tr("{0}，你出身哪一族？", wizard!.name ?? ""), tr("種族會稍稍改變你的天賦，也有各自學得快的功夫。差別不大，喜歡哪一族就選哪一族。"), [list]);
-}
-
-function askGender(): void {
-  wizard!.step = "gender";
-  const list = document.createElement("div");
-  list.className = "wizopts two";
-  list.append(...C.genders.list().map((g) => wizButton(g.name, () => { wizard!.gender = g.id; out(`> ${g.name}`, "echo"); askRoll(); }, "opt")));
-  wizCard(2, tr("性別"), tr("只影響外觀與稱呼。"), [list]);
+    const r = C.races.get(w.race!)!, gifts = ATTRS.filter(([a]) => r.bonus[a]).sort(([x], [y]) => r.bonus[y]! - r.bonus[x]!).map(([a, name]) => `${tr(name)}${r.bonus[a]! > 0 ? "+" : "−"}${Math.abs(r.bonus[a]!)}`).join(" ");
+    told.children[0]!.textContent = r.hint; told.children[1]!.textContent = [gifts, r.perk ? tr("學{0}快一點", r.perk.skills.map((x) => tr(C.skills.get(x)?.name ?? x).replace(/^(?:基本|Basic )/, "")).join(tr("、"))) : ""].filter(Boolean).join("・");
+  };
+  sexes.append(...sex.map((x) => x.b)); grid.append(...folk.map((x) => x.b)); row.className = "wizrow foot"; row.append(told, wizButton(tr("就是他"), () => { out(`> ${C.races.get(w.race!)!.name}・${C.genders.get(w.gender!)!.name}`, "echo"); askRoll(); }, "primary"));
+  wizCard(1, tr("{0}，你出身哪一族？", w.name ?? ""), "", [sexes, grid, row]); sceneEl.querySelector(".wiz")?.classList.add("origin"); show();
 }
 
 function askRoll(keep = false): void {
@@ -3796,13 +3830,13 @@ function askRoll(keep = false): void {
   row.className = "wizrow";
   row.append(wizButton(tr("重擲"), () => askRoll()), wizButton(tr("就這樣"), () => { out(tr("> 接受"), "echo"); askDesc(); }, "primary"));
   const sum = ATTRS.reduce((t, [id]) => t + a[id], 0);
-  wizCard(3, tr("天賦"), tr("天生的資質，總和 {0}。重擲只會重新分配高低，總和大致不變。", sum), [grid, row]);
+  wizCard(2, tr("天賦"), tr("天生的資質，總和 {0}。重擲只會重新分配高低，總和大致不變。", sum), [grid, row]);
 }
 
 function askDesc(): void {
   wizard!.step = "desc";
   cmdEl.placeholder = tr("外觀描述（可略過）");
-  wizCard(4, tr("別人看見你時，看見什麼？"),
+  wizCard(3, tr("別人看見你時，看見什麼？"),
     tr("寫一段外觀描述。寫得具體貼切，會帶出你的特質（最多 {0} 項，每項天賦 +1）：例如虎背熊腰、眼神機靈、身手輕盈、斯文讀書、膽大豪氣、帶點仙氣。只在第一次寫時決定；略過也可以，之後第一次 describe 時再決定。", TRAIT_MAX),
     [wizField(tr("例如：一身粗布短打，眼神機靈，走路輕得沒有聲音。"), 400, true, (v) => wizardInput(v), () => { out(tr("> 略過"), "echo"); finishWizard(""); })]);
 }

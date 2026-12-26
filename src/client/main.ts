@@ -178,7 +178,7 @@ function mirror(p: HTMLElement): void {
   }
   const max = fighting() ? LIVE_MAX_FIGHT : LIVE_MAX;
   // a story still being read is the last to make room, and what someone said goes after what only happened
-  while (liveEl.childElementCount > max) (([...liveEl.children] as HTMLElement[]).slice(0, -1).find((x) => !x.classList.contains("tale") && !x.classList.contains("thinking") && !isSpeech(x)) ?? liveEl.querySelector(":scope > :not(.tale):not(.thinking)") ?? liveEl.firstElementChild!).remove();
+  while (liveEl.childElementCount > max) (([...liveEl.children] as HTMLElement[]).slice(0, -1).find((x) => !x.classList.contains("stay") && !x.classList.contains("tale") && !x.classList.contains("thinking") && !isSpeech(x)) ?? liveEl.querySelector(":scope > :not(.tale):not(.thinking):not(.stay)") ?? liveEl.firstElementChild!).remove();
   wholeLive();
   // a table or a long page you asked for (狀態, 說明, 技能…) stays until you tap it or run another command; anything else goes
   // after two seconds, a long line a little later (at most five)
@@ -2334,23 +2334,34 @@ function liftLive(): void {
   if (over) liveEl.style.maxHeight = `${Math.max(80, Math.round(views.bottom - tabs.bottom - over - 10))}px`;
   wholeLive();
 }
+/** Words that go on below fade out at the foot, until one has scrolled to their end. */
+function moreBelow(p: HTMLElement): void { p.classList.toggle("goeson", p.scrollHeight - p.scrollTop - p.clientHeight > 6); }
 /** Only notices that fit whole are shown, the newest first; an older one would be a cut strip at the top (owner 2026-12-23: improve the screen). */
 function wholeLive(): void {
   const all = [...liveEl.children] as HTMLElement[];
+  const read = new Map(all.map((p) => [p, p.scrollTop])); // how far each has been scrolled: measuring them anew would throw them back to the top
   for (const p of all) { p.classList.remove("cut"); p.style.maxHeight = p.style.overflowY = ""; }
   if (document.body.classList.contains("fighting")) { liveEl.style.maxHeight = ""; return; }
   // never over the people and the ways out (owner 2026-12-24: 「人物在下方，一入去就被對白擋晒」)
   if ($("popup").hidden) liveEl.style.maxHeight = sceneEl.hidden || sceneEl.querySelector(".scene.wiz") ? "" : `${Math.max(84, Math.round(document.querySelector(".views")!.getBoundingClientRect().bottom - headWords()))}px`;
   if (!all.length) return;
   const style = getComputedStyle(liveEl), max = parseFloat(style.maxHeight), limit = (style.maxHeight.endsWith("%") ? (liveEl.parentElement!.clientHeight * max) / 100 : max) - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-  const newest = all[all.length - 1];
+  // one that waits for a tap is being read: what is muttered meanwhile never takes its place
+  const newest = all.filter((x) => x.classList.contains("stay") && !x.classList.contains("gone")).pop() ?? all[all.length - 1];
   if (newest.offsetHeight + 6 > limit && $("popup").hidden) { // the list of everyone here folds up again before a long word loses a line
     const list = sceneEl.querySelector<HTMLElement>(".folk.all"), row = sceneEl.querySelector<HTMLElement>(".folkline"); if (list && row && !list.hidden) { list.hidden = true; row.hidden = false; sceneMore(); repaint(); wholeLive(); return; }
   }
+  // what stays until it is tapped away may lie over the people meanwhile, up to the name of the place, as far as it needs: two lines and a half of an answer are no
+  // answer (owner 2026-12-26: 「王教頭問打法 會有一半被擋左」). They are there again when it goes.
+  let room = limit;
+  if (newest.classList.contains("stay") && newest.scrollHeight + 6 > limit && $("popup").hidden && !sceneEl.hidden) {
+    const most = Math.round(document.querySelector(".views")!.getBoundingClientRect().bottom - sceneEl.getBoundingClientRect().top), pads = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+    newest.style.maxHeight = "none"; room = Math.max(limit, Math.min(most - pads, newest.offsetHeight + 8)); liveEl.style.maxHeight = `${Math.ceil(room + pads)}px`; newest.style.maxHeight = "";
+  }
   // one still too long is read by scrolling, from its first line
-  if (newest.classList.contains("stay") || newest.offsetHeight > limit) { newest.style.maxHeight = `${Math.max(60, Math.floor(limit))}px`; newest.style.overflowY = "auto"; }
-  let used = 0;
-  for (const p of all.reverse()) { used += p.offsetHeight + 6; if (used > limit && p !== all[0]) p.classList.add("cut"); }
+  if (newest.classList.contains("stay") || newest.offsetHeight > room) { newest.style.maxHeight = `${Math.max(60, Math.floor(room))}px`; newest.style.overflowY = "auto"; newest.scrollTop = read.get(newest) ?? 0; moreBelow(newest); newest.onscroll = () => moreBelow(newest); }
+  let used = newest.offsetHeight + 6;
+  for (const p of all.reverse()) if (p !== newest) { used += p.offsetHeight + 6; if (used > room) p.classList.add("cut"); }
 }
 
 /** The dock: 武功 背包 任務 地圖 更多, the open one lit. */
@@ -4182,9 +4193,10 @@ function step(dir: DirId): void {
   document.addEventListener("pointerdown", (e) => {
     end(); const t = e.target as HTMLElement;
     if (e.pointerType === "mouse" || !e.isPrimary || !walking() || view !== "here" || (!$("popup").hidden && bigEl.hidden) || !(t.closest("#bigmap") || (t.closest("#app") && !t.closest(".popup"))) || t.closest("input, textarea, #pad, #log, #chat, [class*=sheet]")) return;
-    const box = t.closest<HTMLElement>("#scene, #live"), scrolls = !!box && box.scrollHeight > box.clientHeight + 6;
+    // (a long word scrolls within itself, not the strip it lies on: a pull at it walked; owner 2026-12-26: 「對話想下拉，又變成走路」)
+    const longer = (b: HTMLElement | null): boolean => !!b && b.scrollHeight > b.clientHeight + 6, said = longer(t.closest<HTMLElement>("#live > *")) || longer(t.closest<HTMLElement>("#live")), scrolls = said || longer(t.closest<HTMLElement>("#scene"));
     const f = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false, scrolls, still: 0 }; from = f;
-    if (scrolls) f.still = window.setTimeout(() => { f.scrolls = false; }, 170);
+    if (scrolls && !said) f.still = window.setTimeout(() => { f.scrolls = false; }, 170);
     t.addEventListener("touchmove", held, { passive: false }); // the word under the finger may be gone after the first step, and its touches with it
     t.addEventListener("touchend", end); t.addEventListener("touchcancel", end);
   }, true);

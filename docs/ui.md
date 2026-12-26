@@ -292,3 +292,9 @@ While somebody's menu is open his picture stands above it (`near`, `spanOf`), an
 
 ## Choices that lie open while the story goes on (2026-12-26)
 A stage with a time limit may pass on while its list of choices is open. The list is shut then (`taleOpen`, `taleGone`, main.ts), and a tap that comes too late says so. Before, the tap chose whatever stood at that number in the new stage.
+
+## Long answers (2026-12-26; owner: 「王教頭問打法 會有一半被擋左」, 「對話想下拉，又變成走路」)
+- What stays until it is tapped away (a word of more than 120 characters, a story, a table) rises as far as it needs, up to the name of the place, over the people and the ways out; they are back when it goes. Shorter
+  lines still keep below the people. What does not fit even so fades at the foot (`goeson`) until scrolled to its end.
+- While it is read, a muttered line of somebody else no longer takes its place, and measuring anew keeps how far it was scrolled.
+- A pull at words that go on only scrolls them, also after holding still first. A pull anywhere else walks as before.

@@ -192,7 +192,7 @@ let duel: { id: string; at: string; mine: number; his: number; faint: boolean; o
 function meleeChips(): Chip[] {
   const r = ringAt(game, me()), go = (op: "join" | "begin" | "leave", n?: number) => () => { act({ type: "melee", player: ME, op, ...(n ? { n } : {}) }); showMain(); };
   if (r?.on) return []; if (r?.seats.includes(ME)) return [{ label: tr("馬上敲鑼"), cls: "primary", onTap: go("begin") }, { label: tr("下台"), onTap: go("leave") }];
-  return r ? [{ label: tr("上台（{0}／{1}）", r.seats.length, r.size), cls: "primary", onTap: go("join") }] : [3, 4, 5].map((n) => ({ label: [tr("三方混戰"), tr("四方混戰"), tr("五方混戰")][n - 3]!, cls: n === 3 ? "primary" : "", onTap: go("join", n) }));
+  return r ? [{ label: tr("上台（{0}／{1}）", r.seats.length, r.size), cls: "primary", onTap: go("join") }] : [3, 5, 8].map((n) => ({ label: n === 3 ? tr("三方混戰") : n === 5 ? tr("五方混戰") : tr("八方混戰"), cls: n === 3 ? "primary" : "", onTap: go("join", n) }));
 }
 const heroPic = (o: Player) => `h-${o.character!.race}-${o.character!.gender === "female" ? "f" : "m"}` as const;
 function duelTick(): void {
@@ -205,13 +205,13 @@ function duelTick(): void {
     const all = [...game.players.values()].filter((o) => o.id !== ME && o.character && !o.gone && o.x === p.x && o.y === p.y && o.martial?.fight).map((o) => o.id).concat(here.filter((n) => n.s.m?.fight).map((n) => n.s.id)), at0 = (id: string) => (id === ME ? m.fight?.target : game.fighter(id)?.m.fight?.target);
     // whose side everyone is on. On the 混戰台 each is his own; elsewhere whoever is at me or at mine is his, whoever is at him or at his is mine, and one at odds with both is a third
     const team = new Map<string, Side>([[ME, "me"], [foe.id, "foe"]]);
-    if (ring.length) game.npcs.get(m.trial!.npc)!.ring!.seats.filter((x) => x !== ME).forEach((x, i) => team.set(x, (["foe", "x1", "x2", "x3"] as const)[i % 4]!));
+    if (ring.length) game.npcs.get(m.trial!.npc)!.ring!.seats.filter((x) => x !== ME).forEach((x, i) => team.set(x, (["foe", "x1", "x2", "x3", "x4", "x5", "x6"] as const)[i % 7]!));
     else for (let i = 0; i < 4; i++) for (const o of all) { if (team.has(o)) continue; const near = [team.get(at0(o) ?? ""), ...[ME, ...all].filter((x) => at0(x) === o).map((x) => team.get(x))], a = near.includes("me"), b = near.includes("foe"); if (a || b) team.set(o, a && b ? "x1" : a ? "foe" : "me"); }
     const one = (id: string): One | undefined => {
       const f = game.fighter(id); if (!f) return undefined; const o = game.players.get(id), n = here.find((x) => x.s.id === id), def = n?.def ?? C.npcs.get(id), way = (f.player ? f.m.stance : f.m.lean?.f) ?? f.m.lastForm, t = f.m.fight?.target ?? "", w = way ? tr(FORM_NAME[way]) : "";
       return { id: id === ME ? "me" : id, name: f.name, side: team.get(id) ?? "foe", share: share(f.m.qi), at: t === ME ? "me" : t, down: !!f.m.faint, windup: !!f.m.windup, gear: o ? gearOfPlayer(o.character!.race, f.weapon, wornIds(o.martial).filter((x) => o.inventory[x] > 0).map((x) => C.items.get(x)!).filter(Boolean)) : gearOfNpc({ ...def!, name: n?.s.as ?? def!.name }, f.weapon), way, wayWord: /^[a-z]/i.test(w) ? w[0]!.toUpperCase() : w, light: !!f.m.enabled.dodge || (f.m.skills.dodge?.lv ?? 0) >= 60 };
     };
-    const list = [...new Set([ME, foe.id, ...(ring.length ? ring : all.filter((x) => team.has(x)))])].slice(0, 10).map(one).filter((x): x is One => !!x), mates = ring.length ? 0 : list.filter((x) => x.side === "me").length - 1, foes = list.length - 2 - mates;
+    const list = [...new Set([ME, foe.id, ...(ring.length ? ring : all.filter((x) => team.has(x)))])].slice(0, 12).map(one).filter((x): x is One => !!x), mates = ring.length ? 0 : list.filter((x) => x.side === "me").length - 1, foes = list.length - 2 - mates;
     duel = { id: foe.id, at, mine: share(m.qi), his: share(foe.m.qi), faint: !!m.faint, ...(ring.length ? { ring: m.melee?.won ?? 0 } : {}) };
     if (foes > 0 && !toldPick) { toldPick = true; window.setTimeout(() => out(tr("（場上不只一個對手：點誰的魂，就打誰。頭上有箭頭的，是你現在的對手。）"), "sys"), 0); }
     // what each fights with: the art he strikes by, and those he blocks and steps aside by

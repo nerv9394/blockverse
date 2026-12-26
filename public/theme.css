@@ -391,6 +391,7 @@ body.war .ring2 { top: 66px; }
 body.duel.war .arena { flex-basis: clamp(300px, 64%, 520px); } body.duel.war .paint { opacity: 0; } body.war .pic { display: none; } body.war .call { left: 0; right: 0; }
 .deck .chip.foot.wide { grid-column: span 2; }
 /* three to five sides: jade, red, and three more, of ink, indigo and ochre; whoever I am at has his own on his card */
-:root, body { --third: #35312e; --fourth: #2b5c9c; --fifth: #94650e; } body:is([data-sky="dusk"], [data-sky="night"]) { --third: #d8d0bd; --fourth: #8fb8f0; --fifth: #e6bd5e; --steel: #cfc8b8; }
+:root, body { --third: #35312e; --fourth: #2b5c9c; --fifth: #94650e; --sixth: #6a3f8e; --seventh: #a8386f; --eighth: #5f4630; } body:is([data-sky="dusk"], [data-sky="night"]) { --third: #d8d0bd; --fourth: #8fb8f0; --fifth: #e6bd5e; --sixth: #c3a2ee; --seventh: #f29ac0; --eighth: #c9a886; --steel: #cfc8b8; }
 .arena .card[data-side="x1"] { --his: var(--third); } .arena .card[data-side="x2"] { --his: var(--fourth); } .arena .card[data-side="x3"] { --his: var(--fifth); }
 .struckword.art { font: 600 14px/1 var(--serif); width: 120px; margin-left: -60px; } .struckword.no { white-space: nowrap; width: 150px; margin-left: -75px; font-size: 14px; } .struckword { text-shadow: 0 0 6px var(--paper), 0 0 2px var(--paper), 0 0 2px var(--paper); }
+.arena .card[data-side="x4"] { --his: var(--sixth); } .arena .card[data-side="x5"] { --his: var(--seventh); } .arena .card[data-side="x6"] { --his: var(--eighth); }

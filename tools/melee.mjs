@@ -4,7 +4,7 @@ const N = Number(process.argv[2] ?? 40), cap = (e) => { let l = 0; while (Math.f
 const g = new Game("melee"); g.addPlayer("p", "p"); g.apply({ type: "create", player: "p", name: "阿試", race: "human", gender: "male", roll: 5, total: true }, 0); const p = g.players.get("p"), base = structuredClone(p.martial), act = (a) => g.apply({ player: "p", ...a }, 0);
 function hero(e) { const m = p.martial; for (const k in m) delete m[k]; Object.assign(m, structuredClone(base)); m.exp = e; const L = Math.floor(cap(e) * 0.95); for (const k of ["blade", "dodge", "parry", "force", "qibaodao", "beixiaxinfa"]) m.skills[k] = { lv: L, pts: 0 }; m.enabled = { blade: "qibaodao", parry: "qibaodao", force: "beixiaxinfa" }; growPools(m); for (const k of ["qi", "jing", "shen"]) m[k].cur = m[k].eff = m[k].max; m.maxNeili = m.neili = neiliCap(effLevel(m, "force")); p.inventory = { gangdao: 1 }; m.wield = "gangdao"; }
 const at = g.npcs.get("luomeng"); p.x = at.x; p.y = at.y;
-for (const e of [2_000, 20_000, 200_000, 2_000_000]) for (const size of [3, 5]) for (const wise of [false, true]) {
+for (const e of [2_000, 20_000, 200_000, 2_000_000]) for (const size of [3, 5, 8]) for (const wise of [false, true]) {
   const places = Array(size).fill(0); let beats = 0;
   for (let i = 0; i < N; i++) { hero(e); const r = act({ type: "melee", op: "join", n: size }); if (!r.ok) { console.log(r.message); break; } let place = 0, t = 0;
     for (; t < 400 && p.martial.trial; t++) {

@@ -1,5 +1,5 @@
 // A fight takes the whole screen (owner 2026-12-26: 「打鬥還是要全 screen，分清敵我」). Left and right the two of it, as ink pictures that stand still; before them one long line, on which souls of wet ink fight it out with their weapons and in their armour (soul.ts), each side one colour
-// (「水墨人在打，不會要太有線條」, 「有時會打出水墨」, 「或者考慮兩個魂球在打」, 「最好還是一條線上，才看到飛與地上的分別，還有同時多敵人」, 「三方互攻」, 「可以再多到五個」): a shadow on the line tells who is in the air. Two armies are seen from above, every few men a drop, drawn up in their 陣形.
+// (「水墨人在打，不會要太有線條」, 「有時會打出水墨」, 「或者考慮兩個魂球在打」, 「最好還是一條線上，才看到飛與地上的分別，還有同時多敵人」, 「三方互攻」, 「可以再多到五個」, 「多人後要可以按人數增加」: past five the line grows beyond the screen, which goes along with me): a shadow on the line tells who is in the air. Two armies are seen from above, every few men a drop, drawn up in their 陣形.
 // Then the blows in words, mine from the left, his from the right; at the foot the buttons. Everything else (the hour, the tabs, the map, the four doors) is away until it is over.
 import { lay } from "./drops.js";
 import { figure, hero, type Hero } from "./scene.js";
@@ -13,12 +13,12 @@ export interface Fighting { name: string; pic?: Picture | Hero; share: number; w
   ap?: number; pace?: number;
   /** The arts he strikes, blocks and steps aside by; whose colour he has. */
   arts?: string; side?: Side }
-/** One on the line: whose side ("me", "foe", and in a fight of more sides x1 to x3), whom he is at, what he carries, the way he fights now, and whether he is light on his feet (輕功). */
+/** One on the line: whose side ("me", "foe", and in a fight of more sides x1 to x6), whom he is at, what he carries, the way he fights now, and whether he is light on his feet (輕功). */
 export interface One { id: string; name: string; side: Side; share: number; at: string; down?: boolean; windup?: boolean; gear: Gear; way?: How; wayWord: string; light: boolean }
 /** An army: how many, how drawn up, and whether it has a wall at its back. */
 export interface Host extends Fighting { men: number; array: Array_; wall: boolean }
 export type How = "gang" | "kuai" | "qiao"; export type End = "hit" | "block" | "dodge";
-export type Side = "me" | "foe" | "x1" | "x2" | "x3";
+export type Side = "me" | "foe" | "x1" | "x2" | "x3" | "x4" | "x5" | "x6";
 /** The two whose cards and pictures stand at the sides; the two hosts. */
 type Pair = "me" | "foe";
 const box = document.getElementById("arena")!, still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -35,7 +35,7 @@ export const moreBtn = el("arenamore", box, "button") as HTMLButtonElement; more
 
 /** The clock of the stage: it all but stands for a moment when a blow lands, so that one feels it. */
 let clock = 0, before = 0, held = 0, W = 390, H = 200, army = false, over: Pair | "" = "";
-let hues: Hues = { me: "#1d6a57", foe: "#b0321c", x1: "#3a3a3a", x2: "#2f5a96", x3: "#8a6420", ink: "#1b1b1a", paper: "#f4f2ec", steel: "#14100e" }, huesAt = "", drawing = 0;
+let hues: Hues = { me: "#1d6a57", foe: "#b0321c", x1: "#3a3a3a", x2: "#2f5a96", x3: "#8a6420", x4: "#6a3f8e", x5: "#a8386f", x6: "#5f4630", ink: "#1b1b1a", paper: "#f4f2ec", steel: "#14100e" }, huesAt = "", drawing = 0;
 const any = (n: number) => Math.random() * n, ease = (t: number): number => { const v = Math.max(0, Math.min(1, t)); return v * v * (3 - 2 * v); }, bump = (t: number, at: number, w: number) => Math.exp(-(((t - at) / w) ** 2)), wide = (s: Side): 1 | -1 => (s === "me" ? -1 : 1);
 function portrait(s: Pair, pic: Fighting["pic"]): void {
   const x = S[s], key = pic ?? ""; if (x.shown === key) return; x.shown = key; x.pic.replaceChildren(); x.pic.classList.toggle("own", key.startsWith("h-")); if (!key) return;
@@ -63,12 +63,14 @@ interface Puff { x: number; y: number; vx: number; vy: number; r: number; grow: 
 /** Ink thrown on the page. */
 interface Stain { kind: "fling" | "sweep" | "wet" | "soft"; x: number; y: number; r: number; turn: number; at: number; life: number; a: number; k: number; hue: Side; pop: number }
 const souls = new Map<string, Soul>(), puffs: Puff[] = [], stains: Stain[] = [];
+/** How long the line is, and how far along it the screen has gone. */
+let L = 390, cam = 0;
 /** Whom I am at; where on the line the two of us range; how large a soul is, and how many there are. */
 let focus = "", mid = 195, tmid = 195, stir = 0, R = 15, crowd = 2;
 const FOOT = 30, floor = () => H - FOOT, sy = (s: Soul) => floor() - R * 1.12 - s.Z - s.oz, sx = (s: Soul) => s.X + s.ox;
 /** Tapped: whom one would rather fight. */
 let onPick: (id: string) => void = () => undefined; export const picked = (f: (id: string) => void): void => { onPick = f; };
-function enter(o: One, i: number): Soul { const left = o.id === "me" || o.id !== focus && (o.side === "me" || i % 2 === 0), s: Soul = { ...o, X: left ? -30 - i * 8 : W + 30 + i * 8, Z: 0, vx: 0, vz: 0, ox: 0, oz: 0, swell: 1, act: "", since: 0, long: 1, to: "", far: false, over: false, busy: 0, shed: 0, seed: Math.floor(any(60)), dir: left ? 1 : -1, w: 40, reach: 0, fist: 0, guard: 0, stamp: clock - 900, run: 0, down: false }; souls.set(o.id, s); return s; }
+function enter(o: One, i: number): Soul { const left = o.id === "me" || o.id !== focus && (o.side === "me" || i % 2 === 0), s: Soul = { ...o, X: left ? -30 - i * 8 : L + 30 + i * 8, Z: 0, vx: 0, vz: 0, ox: 0, oz: 0, swell: 1, act: "", since: 0, long: 1, to: "", far: false, over: false, busy: 0, shed: 0, seed: Math.floor(any(60)), dir: left ? 1 : -1, w: 40, reach: 0, fist: 0, guard: 0, stamp: clock - 900, run: 0, down: false }; souls.set(o.id, s); return s; }
 const stain = (kind: Stain["kind"], x: number, y: number, r: number, turn: number, life: number, a: number, hue: Side, pop = 110): void => { stains.push({ kind, x, y, r, turn, at: clock, life, a, k: Math.floor(any(60)), hue, pop }); if (stains.length > 260) stains.shift(); };
 const puff = (x: number, y: number, vx: number, vy: number, r: number, life: number, a: number, hue: Side, grow = 1.1): void => { if (puffs.length < 520) puffs.push({ x, y, vx, vy, r, grow, at: clock, life, a, k: Math.floor(any(60)), hue }); };
 function fall(s: Soul | undefined, yes: boolean): void {
@@ -85,12 +87,12 @@ interface Seen { from: string; to: string; how: How; end: End; big: boolean; nam
 const waiting: Seen[] = [], lands: (Seen & { at: number; last: boolean })[] = [];
 export function blowSeen(b: Seen): void { if (!document.body.classList.contains("duel") || army) return; waiting.push(b); while (waiting.length > 12) waiting.shift(); }
 function word(cls: string, side: Side, on: string, text: string, x: number, y: number, life = 950): void {
-  const w = document.createElement("span"); w.className = `struckword ${cls}`; w.textContent = text; w.dataset.on = on; w.style.color = hues[side]; w.style.left = `${Math.max(50, Math.min(W - 50, x))}px`; w.style.top = `${Math.max(2, y)}px`; stage.querySelectorAll<HTMLElement>(".struckword").forEach((e) => { if (e.dataset.on === on) e.remove(); }); stage.append(w); window.setTimeout(() => w.remove(), life);
+  const w = document.createElement("span"); w.className = `struckword ${cls}`; w.textContent = text; w.dataset.on = on; w.style.color = hues[side]; w.style.left = `${Math.max(50, Math.min(W - 50, x - cam))}px`; w.style.top = `${Math.max(2, y)}px`; stage.querySelectorAll<HTMLElement>(".struckword").forEach((e) => { if (e.dataset.on === on) e.remove(); }); stage.append(w); window.setTimeout(() => w.remove(), life);
 }
 /** In a crowd only what touches me is put in words. */
 const mine = (b: Seen): boolean => crowd <= 2 || b.from === "me" || b.to === "me";
 function strike(b: Seen, long: number): void {
-  const a = souls.get(b.from), d = souls.get(b.to); if (!a || !d || a.down) return; a.act = b.how; a.since = clock; a.long = long; a.to = b.to; a.far = a.gear.arm === "archery"; a.over = b.how === "qiao" && any(1) < 0.55 && d.X > 70 && d.X < W - 70; a.busy = clock + long; d.busy = Math.max(d.busy, clock + long * 0.8); a.dir = d.X >= a.X ? 1 : -1; if (d.act === "") d.dir = -a.dir;
+  const a = souls.get(b.from), d = souls.get(b.to); if (!a || !d || a.down) return; a.act = b.how; a.since = clock; a.long = long; a.to = b.to; a.far = a.gear.arm === "archery"; a.over = b.how === "qiao" && any(1) < 0.55 && d.X > 70 && d.X < L - 70; a.busy = clock + long; d.busy = Math.max(d.busy, clock + long * 0.8); a.dir = d.X >= a.X ? 1 : -1; if (d.act === "") d.dir = -a.dir;
   if (mine(b) && b.name) word("art", a.side, `${a.id}art`, b.name, a.X, sy(a) - R * 3.6, long + 250);
   if (b.how === "kuai") for (const [i, t] of [0.3, 0.44].entries()) lands.push({ ...b, at: clock + long * t, end: b.end === "hit" && i ? "hit" : "dodge", last: false }); // two quick ones before the one that counts
   lands.push({ ...b, at: clock + long * (b.how === "kuai" ? 0.58 : 0.5), last: true });
@@ -141,18 +143,18 @@ function gesture(s: Soul, dt: number): void {
 }
 /** Where everyone stands on the line. */
 function range(gone: number): void {
-  const me = souls.get("me"), foe = souls.get(focus), all = [...souls.values()].filter((s) => !s.down); if (!me) return; const dt = Math.min(gone, 40), free = clock > me.busy && (!foe || clock > foe.busy); R = crowd > 5 ? 11.5 : crowd > 3 ? 13 : 15;
-  if (free && clock > stir && !still.matches) { stir = clock + 800 + any(1700); tmid = W * (0.32 + any(0.36)); } mid += (tmid - mid) * (1 - Math.exp(-dt / 620)); const want = new Map<Soul, number>(), apart = (crowd > 3 ? 62 : 84) / 2;
+  const me = souls.get("me"), foe = souls.get(focus), all = [...souls.values()].filter((s) => !s.down); if (!me) return; const dt = Math.min(gone, 40), free = clock > me.busy && (!foe || clock > foe.busy), long = W * (crowd > 5 ? 1 + (crowd - 5) * 0.15 : 1); L += (long - L) * (1 - Math.exp(-dt / 700)); R = crowd > 5 ? 12.5 : crowd > 3 ? 13 : 15;
+  if (free && clock > stir && !still.matches) { stir = clock + 800 + any(1700); tmid = L * (0.3 + any(0.4)); } mid += (tmid - mid) * (1 - Math.exp(-dt / 620)); const want = new Map<Soul, number>(), apart = (crowd > 3 ? 62 : 84) / 2;
   if (foe && !foe.down) { const o = me.X <= foe.X ? -1 : 1; want.set(me, mid + o * apart); want.set(foe, mid - o * apart); } else want.set(me, mid);
   for (const s of all) if (!want.has(s)) { const t = souls.get(s.at) ?? me, o = s.X >= t.X ? 1 : -1; want.set(s, t.X + o * apart * 2); }
   // nobody stands in another's place
-  for (let k = 0; k < 3; k++) for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) { const a = all[i]!, b = all[j]!, A = want.get(a), B = want.get(b); if (A === undefined || B === undefined) continue; const need = Math.min(R * 3.3, (W - 44) / all.length), e = need - Math.abs(A - B); if (e <= 0) continue; const o = A === B ? (a.X < b.X ? -1 : 1) : Math.sign(A - B); want.set(a, A + o * e * 0.5); want.set(b, B - o * e * 0.5); }
+  for (let k = 0; k < 3; k++) for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) { const a = all[i]!, b = all[j]!, A = want.get(a), B = want.get(b); if (A === undefined || B === undefined) continue; const need = Math.min(R * 3.6, (L - 44) / all.length), e = need - Math.abs(A - B); if (e <= 0) continue; const o = A === B ? (a.X < b.X ? -1 : 1) : Math.sign(A - B); want.set(a, A + o * e * 0.5); want.set(b, B - o * e * 0.5); }
   for (const s of all) {
-    const x = Math.max(24, Math.min(W - 24, want.get(s) ?? s.X)), was = s.X; if (!(s.act === "gang" || s.act === "kuai" || s.act === "qiao")) { s.vx += ((x - s.X) * 0.00005 - s.vx * 0.0115) * dt; const t = souls.get(s.at); if (t && s.act === "" && Math.abs(t.X - s.X) > 8) s.dir = t.X > s.X ? 1 : -1; } else s.vx *= Math.exp(-dt * 0.02);
-    s.X = Math.max(16, Math.min(W - 16, s.X + s.vx * dt)); if (s.Z > 0 || s.vz > 0) { s.vz -= 0.00115 * dt; s.Z += s.vz * dt; if (s.Z <= 0) { if (s.vz < -0.12) for (let i = 0; i < 8; i++) puff(s.X, floor() - 1, any(0.16) - 0.08, -any(0.03), 6, 480, 0.45, s.side); s.Z = 0; s.vz = 0; } } s.run = Math.abs(s.X - was) > 0.25 ? (s.run + Math.abs(s.X - was) / 26) % 1 + 0.03 : 0;
+    const x = Math.max(24, Math.min(L - 24, want.get(s) ?? s.X)), was = s.X; if (!(s.act === "gang" || s.act === "kuai" || s.act === "qiao")) { s.vx += ((x - s.X) * 0.00005 - s.vx * 0.0115) * dt; const t = souls.get(s.at); if (t && s.act === "" && Math.abs(t.X - s.X) > 8) s.dir = t.X > s.X ? 1 : -1; } else s.vx *= Math.exp(-dt * 0.02);
+    s.X = Math.max(16, Math.min(L - 16, s.X + s.vx * dt)); if (s.Z > 0 || s.vz > 0) { s.vz -= 0.00115 * dt; s.Z += s.vz * dt; if (s.Z <= 0) { if (s.vz < -0.12) for (let i = 0; i < 8; i++) puff(s.X, floor() - 1, any(0.16) - 0.08, -any(0.03), 6, 480, 0.45, s.side); s.Z = 0; s.vz = 0; } } s.run = Math.abs(s.X - was) > 0.25 ? (s.run + Math.abs(s.X - was) / 26) % 1 + 0.03 : 0;
   }
 }
-function drawLine(c: CanvasRenderingContext2D): void { const y = floor(); c.fillStyle = hues.steel; c.globalAlpha = 0.8; c.beginPath(); c.moveTo(5, y); for (let i = 0; i <= 40; i++) c.lineTo(5 + ((W - 10) * i) / 40, y - 0.5 * Math.abs(Math.sin(i * 12.9))); for (let i = 40; i >= 0; i--) c.lineTo(5 + ((W - 10) * i) / 40, y + 0.7 + 1.7 * Math.abs(Math.sin(i * 7.3)) * Math.min(1, i / 3, (40 - i) / 5)); c.closePath(); c.fill(); c.globalAlpha = 1; }
+function drawLine(c: CanvasRenderingContext2D): void { const y = floor(); c.fillStyle = hues.steel; c.globalAlpha = 0.8; c.beginPath(); c.moveTo(5, y); for (let i = 0; i <= 40; i++) c.lineTo(5 + ((L - 10) * i) / 40, y - 0.5 * Math.abs(Math.sin(i * 12.9))); for (let i = 40; i >= 0; i--) c.lineTo(5 + ((L - 10) * i) / 40, y + 0.7 + 1.7 * Math.abs(Math.sin(i * 7.3)) * Math.min(1, i / 3, (40 - i) / 5)); c.closePath(); c.fill(); c.globalAlpha = 1; }
 function drawSoul(c: CanvasRenderingContext2D, s: Soul, gone: number, was: [number, number]): void {
   if (s.down) return; const x = sx(s), y = sy(s), r = R * (0.8 + 0.2 * s.share) * s.swell, hue = hues[s.side], dx = x - was[0], dy = y - was[1], d = Math.hypot(dx, dy), high = Math.max(0, floor() - R * 1.12 - y);
   c.fillStyle = hues.ink; c.globalAlpha = 0.34 / (1 + high * 0.03); c.beginPath(); c.ellipse(x, floor() + 1.5, r * (1.25 - Math.min(0.75, high * 0.009)), 2.6, 0, 0, 7); c.fill(); c.globalAlpha = 1; // the higher, the smaller and fainter his shadow
@@ -163,16 +165,18 @@ function drawSoul(c: CanvasRenderingContext2D, s: Soul, gone: number, was: [numb
   const t = (clock - s.since) / s.long; drawSoulOf(c, s.gear, { x, y, r, dir: s.dir, w: s.w, reach: s.reach, bend: 0.5 + 0.5 * Math.sin(clock / 160 + s.seed), fist: s.fist, t: clock, seed: s.seed, way: s.wayWord, stamp: (clock - s.stamp) / 620, run: s.run, guard: s.guard }, hue, hues);
   if (s.far && s.act && t > 0.36 && t < 0.52) { const o = souls.get(s.to); if (o) { const u = (t - 0.36) / 0.15, ax = x + (sx(o) - x) * u, ay = y + (sy(o) - y) * u - 12 * Math.sin(Math.PI * u), q = Math.sign(sx(o) - x); c.fillStyle = hues.steel; c.fillRect(Math.min(ax, ax - q * 20), ay - 0.9, 20, 1.8); puff(ax, ay, 0, 0, 3, 200, 0.5, s.side); } }
 }
+/** Those beyond the edge of the screen: a drop of each at the side he is on. */
+function drawAway(c: CanvasRenderingContext2D): void { const n = { l: 0, r: 0 }; for (const s of souls.values()) { if (s.down) continue; const x = sx(s) - cam, k = x < -4 ? "l" : x > W + 4 ? "r" : ""; if (!k) continue; const o = k === "l" ? 1 : -1, X = k === "l" ? 9 : W - 9, Y = floor() - 14 - n[k]++ * 17; lay(c, "wet", s.seed, hues[s.side], X, Y, 6.5, s.seed, 0.95); c.fillStyle = hues[s.side]; c.beginPath(); c.moveTo(X - o * 8, Y); c.lineTo(X - o * 3, Y - 4); c.lineTo(X - o * 3, Y + 4); c.fill(); } }
 /** Under the line: who is who, and what 氣 is left him; over the one I am at, a mark. */
 function drawNames(c: CanvasRenderingContext2D): void {
   if (crowd < 3) return; const y = floor(), en = document.documentElement.lang === "en", taken: [number, number][] = [], fam = getComputedStyle(document.body).fontFamily, rank = (s: Soul) => (s.id === "me" ? 2 : s.id === focus ? 1 : 0); c.textAlign = "center"; c.textBaseline = "alphabetic"; c.font = `600 11.5px ${fam}`;
   for (const s of [...souls.values()].filter((x) => !x.down).sort((a, b) => rank(b) - rank(a))) {
-    const x = Math.max(22, Math.min(W - 22, s.X)); c.globalAlpha = 0.2; c.fillStyle = hues.ink; c.fillRect(x - 16, y + 7, 32, 3.4); c.globalAlpha = 1; c.fillStyle = hues[s.side]; c.fillRect(x - 16, y + 7, 32 * Math.max(0, s.share), 3.4);
+    const x = Math.max(22, Math.min(L - 22, s.X)); c.globalAlpha = 0.2; c.fillStyle = hues.ink; c.fillRect(x - 16, y + 7, 32, 3.4); c.globalAlpha = 1; c.fillStyle = hues[s.side]; c.fillRect(x - 16, y + 7, 32 * Math.max(0, s.share), 3.4);
     if (s.id === focus) { const t = sy(s) - R * 2.3 - 2 * Math.sin(clock / 200); c.beginPath(); c.moveTo(sx(s) - 5, t - 6); c.lineTo(sx(s) + 5, t - 6); c.lineTo(sx(s), t); c.fill(); }
     let n = s.id === "me" ? tr("我") : s.name; if (en && n.length > 11) n = n.split(" ").at(-1)!.slice(0, 11); else if (!en && n.length > 5) n = n.slice(-4); const w = c.measureText(n).width / 2 + 2; if (taken.some(([a, b]) => x - w < b && x + w > a)) continue; taken.push([x - w, x + w]); c.fillText(n, x, y + 22);
   }
 }
-field.addEventListener("click", (e) => { if (army || crowd < 3 || over) return; const x = e.clientX - field.getBoundingClientRect().left; let best: Soul | undefined; for (const s of souls.values()) if (s.side !== "me" && !s.down && Math.abs(s.X - x) < 30 && (!best || Math.abs(s.X - x) < Math.abs(best.X - x))) best = s; if (best && best.id !== focus) onPick(best.id); });
+field.addEventListener("click", (e) => { if (army || crowd < 3 || over) return; const at = e.clientX - field.getBoundingClientRect().left, x = at + cam, beyond = at < 24 ? -1 : at > W - 24 ? 1 : 0; let best: Soul | undefined; for (const s of souls.values()) if (s.side !== "me" && !s.down && (Math.abs(s.X - x) < 30 || beyond && (s.X - cam < 0 ? -1 : s.X - cam > W ? 1 : 0) === beyond) && (!best || Math.abs(s.X - x) < Math.abs(best.X - x))) best = s; if (best && best.id !== focus) onPick(best.id); });
 
 // ---------- two armies from above ----------
 interface Man { side: Pair; X: number; Y: number; vx: number; vy: number; hx: number; hy: number; seed: number; flee?: number }
@@ -221,7 +225,7 @@ function drawStains(c: CanvasRenderingContext2D): void { for (let i = stains.len
 function drawPuffs(c: CanvasRenderingContext2D): void { for (let i = puffs.length - 1; i >= 0; i--) { const p = puffs[i]!, t = clock - p.at, u = t / p.life; if (u >= 1) { puffs[i] = puffs[puffs.length - 1]!; puffs.pop(); continue; } const far = (1 - Math.exp(-t * 0.0045)) / 0.0045; lay(c, "soft", p.k, hues[p.hue], p.x + p.vx * far, p.y + p.vy * far, p.r * (1 + p.grow * u), p.k + u, p.a * (1 - u) ** 1.4); } }
 function draw(now: number): void {
   drawing = 0; if (box.hidden) return; const w = stage.clientWidth, h = stage.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1), pw = Math.round(w * dpr), ph = Math.round(h * dpr); if (field.width !== pw || field.height !== ph) { field.width = pw; field.height = ph; if (army) window.setTimeout(() => { drawUp("me"); drawUp("foe"); }, 0); } W = w; H = h;
-  const sky = document.body.dataset.sky ?? ""; if (sky !== huesAt) { huesAt = sky; const v = getComputedStyle(document.body), g = (n: string, d: string) => v.getPropertyValue(n).trim() || d; hues = { me: g("--mine", hues.me), foe: g("--his", hues.foe), x1: g("--third", hues.x1), x2: g("--fourth", hues.x2), x3: g("--fifth", hues.x3), ink: g("--soul", hues.ink), paper: g("--spark", hues.paper), steel: g("--steel", hues.steel) }; }
+  const sky = document.body.dataset.sky ?? ""; if (sky !== huesAt) { huesAt = sky; const v = getComputedStyle(document.body), g = (n: string, d: string) => v.getPropertyValue(n).trim() || d; hues = { me: g("--mine", hues.me), foe: g("--his", hues.foe), x1: g("--third", hues.x1), x2: g("--fourth", hues.x2), x3: g("--fifth", hues.x3), x4: g("--sixth", hues.x4), x5: g("--seventh", hues.x5), x6: g("--eighth", hues.x6), ink: g("--soul", hues.ink), paper: g("--spark", hues.paper), steel: g("--steel", hues.steel) }; }
   const gone = Math.max(0, Math.min(60, now - before)); before = now; if (held > 0) { held -= gone; clock += gone * 0.07; } else clock += gone; const dt = held > 0 ? gone * 0.07 : gone;
   const c = field.getContext("2d")!; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
   if (army) drawField(c, dt);
@@ -229,13 +233,14 @@ function draw(now: number): void {
     for (let i = 0; i < waiting.length; i++) { const b = waiting[i]!, a = souls.get(b.from), d = souls.get(b.to); if (!a || !d) { waiting.splice(i--, 1); continue; } if (clock < a.busy || clock < d.busy - (crowd > 3 ? 420 : b.from === "me" || b.to === "me" ? 0 : 260)) continue; waiting.splice(i--, 1); const left = waiting.filter((x) => [x.from, x.to].some((y) => y === b.from || y === b.to)).length; strike(b, Math.max(500, Math.min(b.how === "gang" ? 1050 : b.how === "kuai" ? 820 : 1040, 1960 / (left + 1)))); }
     const was = new Map([...souls.values()].map((s) => [s.id, [sx(s), sy(s)] as [number, number]])); range(dt); for (const s of souls.values()) { gesture(s, dt); if (s.gone !== undefined && clock > s.gone) souls.delete(s.id); }
     for (let i = lands.length - 1; i >= 0; i--) if (lands[i]!.at <= clock) land(lands.splice(i, 1)[0]!);
-    drawLine(c); drawStains(c); drawPuffs(c); for (const s of [...souls.values()].sort((a, b) => (a.act ? 1 : 0) - (b.act ? 1 : 0))) drawSoul(c, s, dt, was.get(s.id) ?? [sx(s), sy(s)]);
-    drawNames(c);
+    { const m = souls.get("me"), f = souls.get(focus), to = Math.max(0, Math.min(L - W, m ? (f && !f.down ? m.X * 0.6 + f.X * 0.4 : m.X) - W / 2 : 0)); cam += (to - cam) * (1 - Math.exp(-gone / 380)); if (L - W < 1) cam = 0; }
+    c.save(); c.translate(-cam, 0); drawLine(c); drawStains(c); drawPuffs(c); for (const s of [...souls.values()].sort((a, b) => (a.act ? 1 : 0) - (b.act ? 1 : 0))) drawSoul(c, s, dt, was.get(s.id) ?? [sx(s), sy(s)]);
+    drawNames(c); c.restore(); drawAway(c);
   }
   drawing = requestAnimationFrame(draw);
 }
 export function openArena(war = false): void {
-  souls.clear(); puffs.length = stains.length = waiting.length = lands.length = 0; hosts.me.men = []; hosts.foe.men = []; hosts.me.array = hosts.foe.array = ""; army = war; over = ""; mid = tmid = W / 2; focus = ""; front = W / 2; stir = clock + 1500; before = performance.now(); S.me.shown = S.foe.shown = "?"; huesAt = "?"; if (!drawing) drawing = requestAnimationFrame(draw);
+  souls.clear(); puffs.length = stains.length = waiting.length = lands.length = 0; hosts.me.men = []; hosts.foe.men = []; hosts.me.array = hosts.foe.array = ""; army = war; over = ""; L = W; cam = 0; mid = tmid = W / 2; focus = ""; front = W / 2; stir = clock + 1500; before = performance.now(); S.me.shown = S.foe.shown = "?"; huesAt = "?"; if (!drawing) drawing = requestAnimationFrame(draw);
   end.hidden = true; end.textContent = ""; box.hidden = false; document.body.classList.remove("duelover", "dueldock"); document.body.classList.add("duel"); document.body.classList.toggle("war", war);
 }
 /** It is over: how, in one great character, until the page comes back. */

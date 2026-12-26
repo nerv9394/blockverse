@@ -8,7 +8,7 @@ import type { NpcDef } from "../shared/npcs.js";
 export type Head = "band" | "helmet" | "plume" | "straw" | "cap" | "bald" | "crown" | "ears" | "horns" | "leaf";
 /** What is seen of his gear: the weapon and how great it is, armour 0 to 2, what is on the head and the feet, a thing at the belt; feathers and tails of the peoples and the beasts. */
 export interface Gear { arm?: string; great: number; plate: 0 | 1 | 2; head?: Head; boots?: boolean; charm?: boolean; wings?: boolean; tail?: boolean; beast?: boolean }
-export interface Hues { me: string; foe: string; x1: string; x2: string; x3: string; ink: string; paper: string; /** Weapons, armour and the line: ink by day, pale by night. */ steel: string }
+export interface Hues { me: string; foe: string; x1: string; x2: string; x3: string; x4: string; x5: string; x6: string; ink: string; paper: string; /** Weapons, armour and the line: ink by day, pale by night. */ steel: string }
 const PEOPLE: Record<string, Partial<Gear>> = { yumin: { wings: true }, qingqiu: { head: "ears", tail: true }, jiuli: { head: "horns" }, sylvan: { head: "leaf" }, jiaoren: { tail: true } };
 const great = (damage = 0): number => Math.min(1, damage / 90);
 export function gearOfPlayer(race: string, weapon: { kind: string; damage: number } | undefined, worn: ItemDef[]): Gear {

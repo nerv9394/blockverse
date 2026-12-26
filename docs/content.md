@@ -607,7 +607,7 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - A new weapon wants its three better-made names in en.tsv too (精良 / 上品 / 絕品): `node tools/review.mjs text` lists what is missing.
 
 ## 混戰台 (owner 2026-12-26: 「三方互攻」, 「可以再多到五個」, 「不過連線有可能？」)
-rules/melee.ts, data/melee.ts. 老孟 (青石武館) and his son 小孟 (東京校場) keep a stage for three to five, everyone for himself; under a quarter of 氣 one is out, the last standing wins; paid three times a day by how many went before. With other players about it waits ten heartbeats for them (`Ring` on the host's `NpcState`),
+rules/melee.ts, data/melee.ts. 老孟 (青石武館) and his son 小孟 (東京校場) keep a stage for three, five or eight, and up to twelve when more players step up before the gong (owner: 「多人後要可以按人數增加」), everyone for himself; under a quarter of 氣 one is out, the last standing wins; paid three times a day by how many went before. With other players about it waits ten heartbeats for them (`Ring` on the host's `NpcState`),
 then passers-by fill the seats at 0.62 to 0.88 of the players' 經驗. Harm is a quarter (`MELEE_MILD`) so that it lasts 11 to 19 heartbeats. An NPC goes for whoever goes for him, the nearly beaten, and a little the strongest. `node tools/melee.mjs`: one who chooses the weakest wins 4 to 7 in ten of three, 3 to 4 in ten of five.
 
 ## 陣形 (owner 2026-12-26: 「兩軍的話就要俯視，同有陣形」)

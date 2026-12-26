@@ -1,4 +1,4 @@
-// 混戰台 (owner 2026-12-26: 「三方互攻」, 「可以再多到五個」, 「不過連線有可能？」): three to five on one stage, everyone against everyone, until one is left. Other players step up beside you; empty seats go to whoever is passing through.
+// 混戰台 (owner 2026-12-26: 「三方互攻」, 「可以再多到五個」, 「不過連線有可能？」): three to eight on one stage, and as many more as there are players who step up (「其實多人後要可以按人數增加」), everyone against everyone, until one is left. Other players step up beside you; empty seats go to whoever is passing through.
 // The one who beats the gong (`NpcDef.arena` "melee") keeps the stage in `NpcState.ring`; whoever takes an empty seat is one of `melee`'s own people, seen only while he fights (`NpcState.seat`). Nobody dies of it.
 import { C } from "../content.js";
 import { ORE } from "../data/gear.js";
@@ -15,11 +15,11 @@ export const MELEE_WAIT = 10;
 export const MELEE_OUT = 0.25;
 /** Blows are pulled on this stage, so that it lasts long enough to choose and choose again. */
 export const MELEE_MILD = 0.26;
-export const MELEE_EXP = 1_000, MELEE_MIN = 3, MELEE_MAX = 5, MELEE_PAID = 3;
+export const MELEE_EXP = 1_000, MELEE_MIN = 3, MELEE_MAX = 8, /** With players enough, so many. */ MELEE_TOP = 12, /** Whoever steps up holds the gong back this long at least. */ MELEE_MORE = 5, MELEE_PAID = 3;
 /** How strong those who fill the seats are, against the middle of the players. */
 const ODDS = [0.62, 0.78, 0.7, 0.88];
 export interface Ring { size: number; seats: string[]; out: string[]; opens: number; on?: true }
-export const MELEE_NAMES = ["鐵臂周三", "賣藝胡六", "獨眼船夫", "雁門客人", "破笠道人", "青衫刀客", "蒙面婦人", "胖頭陀", "解甲的軍漢", "啞巴樵夫", "西涼武師", "白鬚拳師", "賭坊打手", "瘦竹竿", "過路鏢師", "紅巾女子"];
+export const MELEE_NAMES = ["鐵臂周三", "賣藝胡六", "獨眼船夫", "雁門客人", "破笠道人", "青衫刀客", "蒙面婦人", "胖頭陀", "解甲軍漢", "啞巴樵夫", "西涼武師", "白鬚拳師", "賭坊打手", "瘦竹竿", "過路鏢師", "紅巾女子"];
 
 const hostOf = (g: Game, p: Player): NpcState | undefined => { const t = p.martial?.trial; return t?.kind === "melee" ? g.npcs.get(t.npc) : undefined; };
 /** Those still standing on the stage p is on, himself too. */
@@ -60,7 +60,7 @@ export function meleeRules(g: Game, p: Player, a: Action): Result | undefined {
   if (m.exp < MELEE_EXP) return { ok: false, message: tr("敲鑼的攔住你：「混戰不比單打，四面都是拳頭。練到經驗 {0} 再來。」", MELEE_EXP) };
   const no = unfit(m); if (no) return { ok: false, message: no }; if (m.busy) delete m.busy;
   m.trial = { kind: "melee", npc: host.id, n: r?.size ?? seats };
-  if (r) { r.seats.push(p.id); g.room(p, tr("{0}也跳上了混戰台！（{1}／{2}）", p.name, r.seats.length, r.size)); if (r.seats.length >= r.size) start(g, host); return { ok: true, message: r.on ? "" : tr("你跳上了混戰台。（{0}／{1}，等鑼響）", r.seats.length, r.size) }; }
+  if (r) { if (r.seats.length >= MELEE_TOP) { delete m.trial; return { ok: false, message: tr("台上站滿了，最多 {0} 個人。等下一場吧。", MELEE_TOP) }; } r.seats.push(p.id); r.size = Math.max(r.size, r.seats.length); r.opens = Math.max(r.opens, g.time + MELEE_MORE); g.room(p, tr("{0}也跳上了混戰台！（{1}／{2}）", p.name, r.seats.length, r.size)); return { ok: true, message: tr("你跳上了混戰台。（{0}／{1}，等鑼響）", r.seats.length, r.size) }; }
   const others = [...g.players.values()].some((o) => o.id !== p.id && o.character && !o.away && !o.gone && o.x === p.x && o.y === p.y);
   host.ring = { size: seats, seats: [p.id], out: [], opens: g.time + MELEE_WAIT };
   if (!others) { start(g, host); return { ok: true }; }
@@ -81,7 +81,7 @@ function pay(g: Game, p: Player, place: number, size: number): void {
   m.qi.eff = Math.max(m.qi.eff, Math.ceil(m.qi.max * 0.7)); m.qi.cur = Math.max(m.qi.cur, Math.ceil(m.qi.max * 0.6)); delete m.faint; // a bowl of something hot under the stage
   const head = place === 1 ? tr("台上只剩你一個。敲鑼的扯開嗓子：「{0}！今天這一台，是他的！」", p.name) : tr("你排第 {0}，在你前面下台的有 {1} 個。", place, beaten); if (!beaten) { g.emit({ to: p.id, text: head }); return; }
   if (t.n >= MELEE_PAID) { g.emit({ to: p.id, text: head + tr("（今天的彩頭你已經領了 {0} 回，這一場只算練手。）", MELEE_PAID) }); return; }
-  t.n += 1; const money = beaten * beaten * 200, got = [formatMoney(money), pots(m, beaten * 70), learnt(m, beaten * (120 + Math.floor(m.exp / 500)))]; m.money += money; if (place === 1 && size > 3) got.push(give(p, ORE, size - 3));
+  t.n += 1; const money = beaten <= 4 ? beaten * beaten * 200 : 3_200 + (beaten - 4) * 1_000, got = [formatMoney(money), pots(m, beaten * 70), learnt(m, beaten * (120 + Math.floor(m.exp / 500)))]; m.money += money; if (place === 1 && size > 3) got.push(give(p, ORE, Math.min(6, size - 3)));
   g.emit({ to: p.id, text: head + tr("得到{0}。", got.join(tr("、"))) });
 }
 /** Each heartbeat after the blows. */

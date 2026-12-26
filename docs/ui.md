@@ -289,3 +289,6 @@ While somebody's menu is open his picture stands above it (`near`, `spanOf`), an
   errands one after another. It leads to no fight past `gapOf` 1.5 or with 氣 under 7 in 10, and to no ground beside a beast that attacks. In a losing fight 逃走 is red (under a quarter of 氣, beginners only).
   Farther errands still give the 座標 only. With nothing else red, 指引 is.
 - 指引 is a menu (`guideCard`): a few words, then a button each for lessons, masters, errands and books near by, with the steps to them.
+
+## Choices that lie open while the story goes on (2026-12-26)
+A stage with a time limit may pass on while its list of choices is open. The list is shut then (`taleOpen`, `taleGone`, main.ts), and a tap that comes too late says so. Before, the tap chose whatever stood at that number in the new stage.

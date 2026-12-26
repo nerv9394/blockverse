@@ -651,12 +651,17 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - A lesson took 8 to 27 精 whatever one's rank, so at 1,049 經驗 1,084 潛能 lay unspent. `lessonCost(attrs, exp)`: three tenths up to 1,000 經驗, the whole from 8,000, a straight line between; books too.
 - The red button says 專心學… and goes on until the 精 is gone (about 24 lessons), up to 3,000 經驗, then offers sleep at one's master's. It stops where one's arts are three quarters of what one's 經驗 allows.
 
+## Four more (2026-12-26; data/deeds.ts, `ep-*`)
+- `ep-feng` 想家的山 (6,000; 濟公傳), `ep-zhen` 石陣裡的人 (25,000; 三國 八陣圖: three rings of doors, to be read from what lies before them, a wrong one leads back), `ep-xiong` 第三十七碗 (45,000; 隋唐 單雄信),
+  `ep-shui` 山下的人 (110,000; 白蛇傳 水漫金山: a village to be cleared against the clock, then stop 青青, or 法海, or stand between them). Three endings each; no bout is needed for all of them.
+- The four older bouts (外宅男頭領, 帳後刀斧手, 甲士頭領, 黃衫少年) were over in three or four heartbeats and too easy; they have the long breath of the new ones now, 33 to 48 in 100 at the errand's own 經驗. 鐵柱 of 《大水那年》 stays easy, for beginners.
+
 ## Four with a hard fight (2026-12-26; data/feats.ts, `ep-*`)
 - `ep-che` 第十二輛 (40,000; 高寵挑滑車), `ep-huai` 樹上的槍眼 (60,000; 馬超大戰潼關), `ep-pu` 第三年的花紅 (90,000; 燕青智撲擎天柱), `ep-kong` 五色光裡 (150,000; 孔宣阻金雞嶺). Three endings each; every one can be ended
   without the hard bout (but 鐵塔 must be thrown), and whoever wins it is paid half as much again or more. 孔宣 gives the 五色翎 (`kongqueling`).
 - Two new things a tale can do: `bare` (the bout is fought with neither weapon nor armour, 鐵塔, 貨郎, 孔宣), and a stage held against the clock that begins again when one is too slow (`within`, `late` to itself: the eleven carts).
-- `node tools/bouts.mjs [prefix]` measures all tale bouts. The foes have a long breath (`qi`) and moderate skill, so that a bout lasts seven or eight heartbeats and one can answer; about 25 to 40 in 100 at the errand's own 經驗, 65 to 75 at
-  half as much again. The older tale bouts are over in three or four and easier (58 to 92).
+- `node tools/bouts.mjs [prefix]` measures all tale bouts. The foes have a long breath (`qi`) and moderate skill, so that a bout lasts seven or eight heartbeats and one can answer; about 25 to 45 in 100 at the errand's own 經驗, 65 to 75 at
+  half as much again.
 
 ## Four errands beside the new episodes (2026-12-26; data/asides.ts, `ep-*`)
 - `ep-shan` 那把扇子 (4,000; 三俠五義 顏查散蒙冤), `ep-ju` 兩棵橘子樹 (12,000; 說岳 風波亭), `ep-lu` 第一千一百一十二個 (20,000; 西遊記 比丘國), `ep-gui` 當歸 (30,000; 三國 姜維一計害三賢). Three endings each, no fights.

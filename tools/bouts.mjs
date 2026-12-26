@@ -16,14 +16,14 @@ function hero(e, kit) {
 }
 for (const q of C.quests.filter((x) => "tale" in x.goal && x.id.startsWith(PRE))) q.goal.tale.stages.forEach((st, stage) => st.choices.forEach((c, n) => {
   if (!c.fight) return;
-  const at = g.world.places.findRoom(c.room ?? st.room) ?? g.homeOf(C.npcs.get(c.fight)), out = [];
+  const at = st.walk !== undefined ? { x: 0, y: 14 } : g.world.places.findRoom(c.room ?? st.room) ?? g.homeOf(C.npcs.get(c.fight)), out = [];
   if (!at) { console.log(q.id, "no such room in this world"); return; }
   for (const k of [1, 1.5, 2]) {
     let win = 0, len = 0;
     for (let i = 0; i < N; i++) {
       hero((q.minExp ?? 1000) * k, c.bare || i % 2 ? { b: "unarmed", s: "jingangzhang" } : { w: "tiejian", b: "sword", s: "nanxiajian" });
       const m = p.martial; p.x = at.x; p.y = at.y; while (!!st.night !== !!clockAt(g.time).night && st.night) g.time++;
-      m.quests = { list: [{ id: q.id, progress: 0, stage, clues: st.choices.map((x, j) => (x.clue ? j : -1)).filter((x) => x >= 0) }], done: {} };
+      m.quests = { list: [{ id: q.id, progress: 0, stage, walked: 999, clues: st.choices.map((x, j) => (x.clue ? j : -1)).filter((x) => x >= 0) }], done: {} };
       const r = g.apply({ type: "choose", player: "p", id: q.id, n }, 0); if (!m.trial) { console.log(q.id, r.message); return; }
       const foe = m.trial.npc; let t = 0;
       for (; t < 600 && m.trial; t++) {

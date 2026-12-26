@@ -77,6 +77,7 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "cs-shijie", line: "石階走到一半，重的不是腳。" },
   ] },
   { id: "cheng", name: "長成", about: "走得上去，也要走得回來。", notes: [
+    { quest: "ep-shui", line: "他們打得天翻地覆，中間有個人在找他的鍋。長大，大概就是先看見那個人。" },
     { quest: "ep-gui", line: "遠志是出去，當歸是回來。他一輩子，兩樣放在一個罐子裡。" },
     { quest: "ld-6", line: "他一個人記著四十一戶，記了十二年。鐘響了，才輪到四十一戶記得他。" },
     { quest: "xin-6", line: "二十六封白紙，一個字也沒有漏掉。" },

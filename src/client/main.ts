@@ -1494,7 +1494,7 @@ function onEventIn(e: SessionEvent): void {
         // (newcomer playtest 2026-12-22)
         const hit = fighting(), spot = `${me().x},${me().y}`;
         if (!onMain && !wizard && ((hit && !hitBefore) || (hitBefore && !hit && spot !== spotBefore))) showMain();
-        else if (onMain && stateKey() !== mainKey) showMain();
+        else if ((onMain && stateKey() !== mainKey) || (taleOpen && taleGone())) showMain();
         else underMap();
         hitBefore = hit; spotBefore = spot;
         if (game.time % 15 === 0) scheduleSave();
@@ -1522,7 +1522,7 @@ function onEventIn(e: SessionEvent): void {
         refreshHere();
       }
       // in a room the answer comes a moment after the tap: the buttons follow it (two players tried it, 2026-12-22)
-      if (onMain && !wizard && stateKey() !== mainKey) showMain(); else underMap();
+      if ((onMain && !wizard && stateKey() !== mainKey) || (taleOpen && taleGone())) showMain(); else underMap();
       break;
     }
     case "fail":
@@ -2083,12 +2083,15 @@ type Chip = { label: string; cls?: string; onTap: () => void };
 
 let staying = false; // plays on inside another site's page (ownPage)
 let onMain = false;
+/** The choices of a tale that lie open: which errand, and at which stage. They are shut when the story goes on without one (a stage with a time limit; 2026-12-26: a tap on the old list chose from the new one). */
+let taleOpen: { quest: string; stage: number } | undefined;
+const taleGone = (): boolean => { const x = taleOpen && actives(me().martial?.quests).find((a) => a.id === taleOpen!.quest); return !!taleOpen && (!x || !!x.progress || (x.stage ?? 0) !== taleOpen.stage); };
 let mainKey = "";
 /** Key of what the main chips depend on, to redraw them when it changes on a heartbeat. */
 function stateKey(): string {
   const p = game?.players.get(ME);
   const m = p?.martial;
-  return p && m ? `${actives(m.quests).map((x) => x.id + (game.questReady(p, x) ? "!" : x.progress)).join(",")}|${Object.keys(m.quests?.done ?? {}).length}|${[...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y).map((o) => o.id + (o.teamAsk === ME ? "t" : "") + (o.offer?.to === ME ? "o" + o.offer.price : "")).join(",")}|${!!m.fight}|${untilNight(game, p) !== undefined}|${taleChoices(game, p).map((x) => x.quest + x.n).join(",")}|${m.fight ? !!game.fighter(m.fight.target)?.m.windup : ""}|${m.answer ?? ""}|${!!m.busy}|${!!m.journey}|${m.ally?.npc ?? ""}|${m.neili >= 20}|${quickEat(p, m)?.label ?? ""}|${m.jiali}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}|${Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length}|${history.map((h) => h.line).join("\u0001")}` : "";
+  return p && m ? `${actives(m.quests).map((x) => x.id + (game.questReady(p, x) ? "!" : x.progress) + (x.stage ? "s" + x.stage : "")).join(",")}|${Object.keys(m.quests?.done ?? {}).length}|${[...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y).map((o) => o.id + (o.teamAsk === ME ? "t" : "") + (o.offer?.to === ME ? "o" + o.offer.price : "")).join(",")}|${!!m.fight}|${untilNight(game, p) !== undefined}|${taleChoices(game, p).map((x) => x.quest + x.n).join(",")}|${m.fight ? !!game.fighter(m.fight.target)?.m.windup : ""}|${m.answer ?? ""}|${!!m.busy}|${!!m.journey}|${m.ally?.npc ?? ""}|${m.neili >= 20}|${quickEat(p, m)?.label ?? ""}|${m.jiali}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}|${Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length}|${history.map((h) => h.line).join("\u0001")}` : "";
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>("#dock button")) b.onclick = () => openTab(b.dataset.tab ?? "");
 
@@ -2202,7 +2205,7 @@ const goalText1 = (q: Goal): string => (q.ready ? tr("「{0}」辦好了，回�
   new ResizeObserver(paintAtlas).observe(atlasEl);
 }
 function setChips(list: Chip[], inline = false): void {
-  onMain = false;
+  onMain = false; taleOpen = undefined;
   // a chip that opens a menu names it
   if (tapLabel && (tapLabel.endsWith("…") || tapCls.includes("person"))) menuTitle = tapLabel.replace(/…$/, "");
   // the way back goes in the header, never among the chips
@@ -2716,14 +2719,19 @@ function mainChips(): Chip[] {
   }
   // a tale in hand: what can be done here (rules/tale.ts)
   // one short thing is a button of its own; several are laid out in full, a line each, with the story over them
-  const can = m.fight ? [] : taleChoices(game, p), pick = (x: (typeof can)[number]) => () => { run(`choose ${x.quest} ${x.n}`); showMain(); };
+  const can = m.fight ? [] : taleChoices(game, p), pick = (x: (typeof can)[number]) => () => {
+    if (!taleChoices(game, me()).some((y) => y.quest === x.quest && y.c === x.c)) out(tr("事情已經起了變化，再看一眼。")); else run(`choose ${x.quest} ${x.n}`);
+    showMain();
+  };
   if (can.length === 1 && [...can[0].c.do].length <= 9) now.unshift({ label: can[0].c.do, cls: "primary", onTap: pick(can[0]) });
   else if (can.length) now.unshift({ label: tr("怎麼辦？（{0}）", can.length), cls: "primary", onTap: () => {
-    const q = C.quests.get(can[0].quest)!, act = actives(m.quests).find((x) => x.id === q.id)!;
+    const q = C.quests.get(can[0].quest)!, act = actives(me().martial?.quests).find((x) => x.id === q.id);
+    if (!act || !taleChoices(game, me()).some((y) => y.c === can[0].c)) { showMain(); return; }
     const st = "tale" in q.goal ? q.goal.tale.stages[act.stage ?? 0] : undefined;
     menuTitle = q.name; const goal = game.goalOf(q, 0, m);
     popNote = [st?.text, st?.text ? goal.replace(st.hint, "").trim() : goal].filter(Boolean).join("\n"); // (what sent one here need not be said once one is here)
     setChips([...can.map((x) => ({ label: x.c.do + (x.c.money ? tr("（{0}）", formatMoney(x.c.money)) : ""), cls: "primary line", onTap: pick(x) })), back]);
+    taleOpen = { quest: q.id, stage: act.stage ?? 0 };
   } });
   // just taken, and its giver still here: how hard to make it
   if (!m.fight) for (const x of actives(m.quests)) {

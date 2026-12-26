@@ -3967,7 +3967,8 @@ export const NPCS: NpcDef[] = [
     home: { room: "js_temple" },
     greet: "法明長老合十：「阿彌陀佛。」",
     chat: ["長老望著大江出神。"],
-    ask: { "江流兒|玄奘": "「那年江上漂來一塊木板，板上綁著個嬰兒，懷裡揣著一封血書。老衲撫養他長大，取名江流，後來剃度出家，法名玄奘。如今他西天取經去了。」" },
+    ask: {
+   "屋頂|山下|水": "法明長老道：「站在山上看，水是風景。站在屋頂上看，就不是了。」", "江流兒|玄奘": "「那年江上漂來一塊木板，板上綁著個嬰兒，懷裡揣著一封血書。老衲撫養他長大，取名江流，後來剃度出家，法名玄奘。如今他西天取經去了。」" },
     
   },
   {
@@ -5696,7 +5697,8 @@ export const NPCS: NpcDef[] = [
     home: { room: "la_jiu" },
     greet: "濟公醉眼一斜：「你來啦？我等你半天了。帶酒沒有？」",
     chat: ["濟公搖著破扇子，東倒西歪地唱起山歌來。", "濟公從懷裡搓出一顆黑泥丸，聞了聞，自己也皺起眉頭。"],
-    ask: { "酒肉|和尚|瘋": "濟公嘻嘻笑道：「他們說和尚不該吃酒肉。我說啊，嘴裡吃素、心裡吃人的，那才不該！」", "~大殿|木頭|化緣|監寺": "濟公打了個酒嗝：「木頭嘛，有，有！多得很！就是我這肚子裡缺點東西，叫不動它們。」" },
+    ask: {
+   "會飛的山|山在哭": "「噓，」濟公說，「你講話小聲一點，它臉皮薄。」", "酒肉|和尚|瘋": "濟公嘻嘻笑道：「他們說和尚不該吃酒肉。我說啊，嘴裡吃素、心裡吃人的，那才不該！」", "~大殿|木頭|化緣|監寺": "濟公打了個酒嗝：「木頭嘛，有，有！多得很！就是我這肚子裡缺點東西，叫不動它們。」" },
     skills: { force: 300, unarmed: 250, dodge: 280, parry: 250, fengsengzhang: 280 }, exp: 5_000_000,
     teachAfter: { quest: "la-jiuqian", skills: ["fengsengzhang"] },
   },
@@ -7124,7 +7126,7 @@ export const NPCS_MORE: NpcDef[] = [
     greet: "「站住！」",
     chat: ["頭領把刀往前送了一寸。"],
     ask: {  },
-    skills: { blade: 88, parry: 84, dodge: 80, force: 80 }, exp: 90000, attrs: { str: 22, con: 20 }, tale: true, weapon: { name: "橫刀", kind: "blade", damage: 24 },
+    skills: { blade: 70, parry: 66, dodge: 62, force: 64 }, qi: 1900, exp: 90000, attrs: { str: 22, con: 20 }, tale: true, weapon: { name: "橫刀", kind: "blade", damage: 24 },
   },
   {
     id: "daofushou", name: "帳後刀斧手", ids: ["daofushou"], gender: "male", tags: ["官府"],
@@ -7133,7 +7135,7 @@ export const NPCS_MORE: NpcDef[] = [
     greet: "「都督有令！」",
     chat: ["刀斧手的手心全是汗。"],
     ask: {  },
-    skills: { blade: 104, parry: 98, dodge: 92, force: 95 }, exp: 160000, attrs: { str: 24, con: 22 }, tale: true, weapon: { name: "大斧", kind: "blade", damage: 30 },
+    skills: { blade: 90, parry: 86, dodge: 82, force: 84 }, qi: 2400, exp: 160000, attrs: { str: 24, con: 22 }, tale: true, weapon: { name: "大斧", kind: "blade", damage: 30 },
   },
   {
     id: "jiashi", name: "甲士頭領", ids: ["jiashi"], gender: "male", tags: ["官府"],
@@ -7142,7 +7144,7 @@ export const NPCS_MORE: NpcDef[] = [
     greet: "「崑崙奴在哪裡？」",
     chat: ["甲士頭領抬頭看著牆頭。"],
     ask: {  },
-    skills: { spear: 100, parry: 96, dodge: 88, force: 92 }, exp: 140000, attrs: { str: 23, con: 22 }, tale: true, weapon: { name: "長戟", kind: "spear", damage: 28 },
+    skills: { spear: 84, parry: 80, dodge: 76, force: 78 }, qi: 2250, exp: 140000, attrs: { str: 23, con: 22 }, tale: true, weapon: { name: "長戟", kind: "spear", damage: 28 },
   },
   {
     id: "huangshan", name: "黃衫少年", ids: ["huangshan"], gender: "male", tags: ["俠客"],
@@ -7151,7 +7153,7 @@ export const NPCS_MORE: NpcDef[] = [
     greet: "「老兄，借件東西使使。」",
     chat: ["少年把弓拉滿了，又慢慢放鬆。"],
     ask: {  },
-    skills: { archery: 118, unarmed: 100, parry: 108, dodge: 112, force: 108 }, exp: 230000, attrs: { str: 24, dex: 24, con: 20 }, tale: true, weapon: { name: "硬弓", kind: "archery", damage: 30 },
+    skills: { archery: 96, unarmed: 84, parry: 90, dodge: 90, force: 90 }, qi: 2600, exp: 230000, attrs: { str: 24, dex: 24, con: 20 }, tale: true, weapon: { name: "硬弓", kind: "archery", damage: 30 },
   },
   {
     id: "xiangma", name: "響馬", ids: ["xiangma"], gender: "male", tags: ["賊"], aggressive: true,

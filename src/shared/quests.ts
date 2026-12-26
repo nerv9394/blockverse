@@ -11,6 +11,8 @@ export interface SecretAlt {
 }
 
 export interface QuestDef extends Rec {
+  /** The bout of the dream, fought at last (rules/dream.ts). */
+  dream?: boolean;
   name: string;
   /** NPC id of who gives it and takes the report. */
   giver: string;

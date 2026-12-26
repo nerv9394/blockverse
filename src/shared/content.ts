@@ -35,6 +35,7 @@ import type { TraitDef } from "./character.js";
 import type { VerbDef } from "./commands.js";
 import { galleryItems } from "./data/gallery.js";
 import { DREAM_FOLK } from "./data/dream.js";
+import { DREAM_AGAIN, DREAM_AGAIN_FOLK } from "./data/dreamagain.js";
 import { TILES } from "./data/tiles.js";
 import { OWN_SIGHTS, type OwnSight } from "./data/ownsights.js";
 import { LONGLIFE, THREAD, type LongVolume } from "./data/longlife.js";
@@ -173,7 +174,7 @@ export interface TopicDef { id: string; answer: string }
 /** The tile left behind after digging something out. */
 export const DUG_TILE = "dirt";
 
-const ALL_FOLK: NpcDef[] = [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...DOOR_FOES, ...CUP_FOES, ...BEAST_NOTE_FOLK, ...DREAM_FOLK];
+const ALL_FOLK: NpcDef[] = [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...DOOR_FOES, ...CUP_FOES, ...BEAST_NOTE_FOLK, ...DREAM_FOLK, ...DREAM_AGAIN_FOLK];
 
 export const C = {
   tiles: new Registry<TileDef>("tiles", TILES),
@@ -200,7 +201,7 @@ export const C = {
   /** Command words: each record is a command and every way of saying it. */
   verbs: new Registry<VerbDef>("verbs", VERBS),
   /** Errands people give. */
-  quests: new Registry<QuestDef>("quests", [...QUESTS, ...QUESTS_MORE, ...LETTER_QUESTS, ...FLOOD_QUESTS, ...ASIDES, ...FEATS, ...DEEDS, ...ROADS, ...BANKS, ...DAYS, ...DOORS, ...CUPS, ...BEAST_NOTES]),
+  quests: new Registry<QuestDef>("quests", [...QUESTS, ...QUESTS_MORE, ...LETTER_QUESTS, ...FLOOD_QUESTS, ...ASIDES, ...FEATS, ...DEEDS, ...ROADS, ...BANKS, ...DAYS, ...DOORS, ...CUPS, ...DREAM_AGAIN, ...BEAST_NOTES]),
   /** How NPCs react to what happens around them (by NPC or by tag). */
   reactions: new Registry<ReactionDef>("reactions", REACTIONS),
   /** Social gestures with a target (笑, 拱手, 拍膊頭…). */

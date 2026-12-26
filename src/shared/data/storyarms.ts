@@ -4,6 +4,8 @@
 import type { ItemDef } from "../content.js";
 
 export const STORY_ARMS: ItemDef[] = [
+  { id: "buhuaxue", name: "不化的雪", places: null, price: 0, armor: 1, slot: "charm", gives: { attack: 4, dodge: 4, parry: 4 }, story: true,
+    desc: "六個角，缺了一個。放在手心裡很久了，還是涼的。看著它，你記得自己是走上去的。" },
   { id: "shaobang", name: "半截哨棒", places: null, price: 0, weapon: { kind: "staff", damage: 19 }, against: { 野獸: 30 }, story: true,
     desc: "打虎打斷的那一根，斷口還是新的。武松說，棒子斷了，人還在。" },
   { id: "shuihuogun", name: "水火棍", places: null, price: 0, weapon: { kind: "staff", damage: 24 }, gives: { parry: 5 }, story: true,

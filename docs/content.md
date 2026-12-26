@@ -753,4 +753,6 @@ Owner: 「新建人物會不會有個夢回兩個宗師大戰，然後再開始�
   three sights on the way down (兵, 天宮, 龍椅), each with a line in brackets on what it takes; then the square.
 - What one is and has is laid aside (`Player.dream`) and put back whole on waking. A save holds the waking self; `verifyImport` believes nobody what he dreams. Four may dream at once (`mengren-1..4`); if none is free
   one simply begins.
-- His last words, 「下一回，你得自己走上來」, are a promise: the bout is still to be fought by one who has come that far.
+- His last words are 「下一回，你得自己走上來」, and he keeps them: `meng-zai` 沒有打完的那一場 (data/dreamagain.ts, a 宗師 of 300,000). 白衣老人 sits at the door of the 丹房 on 雲臺峰; whoever comes too early is told when. The bout is
+  37 in 100 at 300,000, and need not be fought. Endings: stand in for him for a night and be the old man of a beginner's dream (paid best), take him down for a bowl of noodles, or ask whose hands those were (one's own,
+  thirty years on). Keepsake 不化的雪 (`buhuaxue`). The line for a new 宗師 names the peak, and so does waking from 「夢回那一戰」 for one who is able to walk up.

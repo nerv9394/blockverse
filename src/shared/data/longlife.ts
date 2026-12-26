@@ -81,6 +81,7 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "cs-shijie", line: "石階走到一半，重的不是腳。" },
   ] },
   { id: "cheng", name: "長成", about: "走得上去，也要走得回來。", notes: [
+    { quest: "meng-zai", line: "夢裡是飄上去的。這一回，是走上去的。" },
     { quest: "ep-yaodai", line: "「那算是送到了。」" },
     { quest: "ep-shige", line: "第二次走到這裡，覺得來過。第十次，走到了。" },
     { quest: "ep-hulu", line: "只要不打開，裡頭就有一片天。" },
@@ -123,7 +124,7 @@ export const RANK_LINES: (string | undefined)[] = [undefined,
   "你跑得比從前快了，一口氣上得了城牆。水缸裡映出來的人，眼睛很亮。",
   "昨天的傷，睡一覺就好了。茶館裡的老人看著你，嘆了口氣：「年輕，真好。」",
   "你拔下了第一根白頭髮。內力一天比一天深，它卻沒有變回黑的。",
-  "你站在江湖的頂上了。這裡風很大，膝蓋有一點疼。武功能走的路，走到這裡為止。前面要是還有路，就不是用腳走的了。",
+  "你站在江湖的頂上了。這裡風很大，膝蓋有一點疼。武功能走的路，走到這裡為止。前面要是還有路，就不是用腳走的了。你忽然想起一場很久以前的夢：雪，雲，一桿槍，華山的雲臺峰。",
 ];
 export const REALM_LINES: Record<string, string> = {
   "zhuji-0": "你在水邊洗臉，忽然停住了：那根白頭髮，變回了黑的。",

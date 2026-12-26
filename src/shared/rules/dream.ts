@@ -9,6 +9,8 @@ import { dress } from "./arena.js";
 import { answerOf } from "./body.js";
 
 export interface Dream { was: Martial; inv: Record<string, number>; x: number; y: number; /** -1 face to face, 0 the bout, then the sights. */ page: number; since: number }
+/** From here on one may walk up by oneself (`QuestDef.dream`). */
+export const DREAM_UP = 300_000;
 export const DREAM_EXP = 3_000_000, DREAM_BEATS = 26;
 /** His 氣: enough that the bout lasts until his third trick, however well one hits. */
 const HIS = 26_000;
@@ -73,7 +75,9 @@ export function laidBack(p: Player): void {
 }
 export function wake(g: Game, p: Player): Result {
   rest(g, p); laidBack(p);
-  return { ok: true, message: tr(DREAM_WAKES) };
+  // he promised to keep the bout for one who walks up: whoever is able to is told where
+  const up = p.martial!.exp >= DREAM_UP && !Object.keys(p.martial!.quests?.done ?? {}).some((id) => C.quests.get(id)?.dream);
+  return { ok: true, message: tr(DREAM_WAKES) + (up ? "\n" + tr("（你已經走得上去了。華山雲臺峰，丹房門口。）") : "") };
 }
 /** Each heartbeat. */
 export function dreamBeat(g: Game, p: Player): void {

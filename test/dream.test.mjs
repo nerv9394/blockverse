@@ -34,3 +34,8 @@ test("夢: several may dream at once, each with an old man of his own; one who d
   all[1].act({ type: "dream", op: "next" }); for (let i = 0; i < 40; i++) all[1].tick(); assert.equal(all[1].p.dream.page, 1); g.time += 400; all[1].tick(); assert.equal(all[1].p.dream, undefined);
   assert.ok(C.npcs.filter((n) => n.id.startsWith("mengren")).every((n) => n.unranked));
 });
+test("夢: whoever can walk up is told where when he wakes, until he has been there", () => {
+  const { p, act } = begin(); act({ type: "dream", op: "start" }); assert.doesNotMatch(act({ type: "dream", op: "wake" }).message, /雲臺峰/);
+  p.martial.exp = 300_000; act({ type: "dream", op: "start" }); assert.match(act({ type: "dream", op: "wake" }).message, /雲臺峰/);
+  const q = C.quests.find((x) => x.dream); assert.ok(q.minExp <= 300_000); p.martial.quests = { done: { [q.id]: 1 } }; act({ type: "dream", op: "start" }); assert.doesNotMatch(act({ type: "dream", op: "wake" }).message, /雲臺峰/);
+});

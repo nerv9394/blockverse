@@ -120,7 +120,7 @@ export function unleash(g: Game, me: Fighter, first: Fighter, p: PerformDef, eas
   if (seen) g.fightText(me, first, tr("（這一招$n已經見過，有了防備）"));
   for (let i = 0; i < (p.hits ?? 1); i++) {
     const blow = strike(me, foe, () => g.rand(), { hit: (p.hit ?? 0) - less, dmg: (p.dmg ?? 0) - less + weightOf(p), form: performForm(p) });
-    g.fightText(me, foe, blow.text);
+    g.fightText(me, foe, blow.text, undefined, { ...blow.told, name: p.name, grade: art.grade });
     if (blow.hit) { hits += 1; art.hits = hits; }
     if (blow.condition) g.fightText(me, foe, C.conditions.get(blow.condition)?.start.replace(/\$N/g, "$n") ?? "");
     foe = g.fighter(foe.id);

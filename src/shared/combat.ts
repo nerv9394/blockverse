@@ -26,6 +26,8 @@ export interface Fighter {
   drinks?: number;
   shuns?: string[];
   tags?: string[];
+  /** On the 混戰台 blows are pulled: this much of the harm is left. */
+  mild?: number;
   /** Own attack texts used when barehanded (beasts). */
   moves?: Move[];
   /** Own dodge / block texts (beasts). */
@@ -66,7 +68,10 @@ export function bodyFactor(m: Martial, of: "attack" | "guard" | "harm"): number 
   return f;
 }
 
+/** How a blow went, for the screen: its way, the move or the art it is of, how it ended, and the art it was met with. */
+export interface Told { form: Form; name: string; end: "hit" | "block" | "dodge"; by: string; grade?: number }
 export interface Blow {
+  told: Told;
   /** Text with $N (attacker) and $n (defender) still in it. */
   text: string;
   hit: boolean;
@@ -132,6 +137,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
   learn(a, basic?.id);
   learn(a, sp?.id);
 
+  const told = (end: Told["end"], by = ""): Told => ({ form, end, by, name: (/「([^」]{1,10})」/.exec(move.text)?.[1]) ?? sp?.name ?? basic?.name ?? "" });
   // dodge
   const dodgeSp = special(d, "dodge");
   const guardDown = (d.m.berserk ? 0.7 : 1) * bodyFactor(d.m, "guard");
@@ -140,7 +146,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
     const texts = d.defend ?? dodgeSp?.dodge ?? C.skills.get("dodge")?.dodge ?? [tr("$n閃開了。")];
     learn(d, "dodge");
     learn(d, dodgeSp?.id);
-    return { text: `${text}\n${pick(texts, rand())}`, hit: false, damage: 0 };
+    return { told: told("dodge", d.defend ? "" : dodgeSp?.name ?? C.skills.get("dodge")?.name), text: `${text}\n${pick(texts, rand())}`, hit: false, damage: 0 };
   }
   // parry (counts half: a parry only turns part of the blows)
   const parrySp = special(d, "parry");
@@ -150,7 +156,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
     const texts = d.defend ?? parrySp?.parry ?? own?.parry ?? C.skills.get("parry")?.parry ?? [tr("$n擋開了。")];
     learn(d, "parry");
     learn(d, parrySp?.id);
-    return { text: tr("{0}\n{1}", text, pick(texts, rand()).replace(/\$w/g, d.weapon?.name ?? tr("雙手"))), hit: false, damage: 0 };
+    return { told: told("block", d.defend ? "" : parrySp?.name ?? C.skills.get("parry")?.name), text: tr("{0}\n{1}", text, pick(texts, rand()).replace(/\$w/g, d.weapon?.name ?? tr("雙手"))), hit: false, damage: 0 };
   }
   // damage
   const base = a.attrs.str + attLv + (a.weapon?.damage ?? 0);
@@ -183,7 +189,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
       }
     }
   }
-  dmg = Math.max(1, Math.floor((dmg - d.armor) * bodyFactor(d.m, "harm") * (1 + versus(a, d) / 100) * (1 + EDGE_DMG * edge) * (opts.move ? 1 : heft(a, form))));
+  dmg = Math.max(1, Math.floor((dmg - d.armor) * bodyFactor(d.m, "harm") * (1 + versus(a, d) / 100) * (1 + EDGE_DMG * edge) * (d.mild ?? 1) * (opts.move ? 1 : heft(a, form))));
   if (d.m.ward) dmg = Math.max(1, Math.floor(dmg / 2)); // a 護身符
   d.m.qi.cur -= dmg;
   d.m.qi.eff = Math.max(0, d.m.qi.eff - Math.floor(dmg / (a.weapon ? 3 : 5)));
@@ -208,7 +214,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
     earnExp(a.m, 1 + Math.min(4, Math.floor(Math.max(0, d.m.exp - a.m.exp) / 2000)));
     gainPot(a.m, 1);
   }
-  return { text, hit: true, damage: dmg, condition: blowCondition, ...(rebound ? { rebound } : {}) };
+  return { told: told("hit"), text, hit: true, damage: dmg, condition: blowCondition, ...(rebound ? { rebound } : {}) };
 }
 
 /** Most 潛能 one may store up by fighting and by errands that can be done again. What an errand done once gives is kept over it

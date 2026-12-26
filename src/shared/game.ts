@@ -25,6 +25,7 @@ import { bareName } from "./socials.js";
 import { addGround, itemRules } from "./rules/items.js";
 import { amountOf, dropped, forged, keepStory, plainAgain, takeAny, gearOf, gearRules, isWorn, plain, putOn, takeOff, wornIds } from "./rules/gear.js";
 import { arenaRules, arenaTick } from "./rules/arena.js";
+import { MELEE_MILD, meleeRules, meleeTick, type Ring } from "./rules/melee.js";
 import { findPiece, galleryGives, galleryRules, nearMan, nearQuest, taleOver, type PictureAction } from "./rules/gallery.js";
 import { dreamBeat, dreamRules, laidBack, type Dream } from "./rules/dream.js";
 import { NIGHT_END, nightGives, nightRules } from "./rules/nightroad.js";
@@ -51,7 +52,7 @@ import { asEnded, choose, taleArrive, taleHint, taleSay, taleTick } from "./rule
 import { answerOf, bodyRules, catchCondition, conditionTick, drinkFrom, easily, hurtPools, mealOf, mealTick, performsOf, stagger, startMeal, unleash } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, deeper, lessonPot, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
-import { AP_FULL, attackBasic, costOf, gainPot, paceOf, phrase, strike, type Fighter } from "./combat.js";
+import { AP_FULL, attackBasic, costOf, gainPot, paceOf, phrase, strike, type Fighter, type Told } from "./combat.js";
 import type { Array_ } from "./array.js";
 import { type Attributes } from "./character.js";
 
@@ -119,6 +120,8 @@ export type Action =
   | { type: "unwield"; player: string }
   | { type: "remove"; player: string; item?: string }
   | { type: "trial"; player: string }
+  /** 混戰台: step up (for a stage of n), have the gong beaten now, or step down. */
+  | { type: "melee"; player: string; op: "join" | "begin" | "leave"; n?: number }
   | { type: "night"; player: string; op: "start" | "take" | "back"; id?: string }
   | PictureAction
   | { type: "think"; player: string }
@@ -282,6 +285,8 @@ export interface GameEvent {
   side?: "me" | "foe";
   /** This line opens a 絕招: which, how great, how many blows landed, and whether it came of itself. For the screen only. */
   art?: { name: string; form: Form; grade: Grade; hits: number; easy?: boolean };
+  /** Who struck whom, by which art, what the other did against it and with what. For the screen only. */
+  blow?: Told & { from: string; at: string };
   /** A chapter of a 話本 reached (`ch`, or -1 for the book's opening at the storyteller): the screen opens it to read. */
   saga?: { id: string; ch: number };
   /** A scene of a story told to one player (a 迷題 come true, a chapter's small thing): it stays on the screen until tapped. */
@@ -321,6 +326,8 @@ export interface NpcState {
   /** The player it walks and fights beside (rules/ally.ts). */
   ally?: string;
   /** Met on harder terms by this player (rules/dare.ts); `on` once blows have been struck, `void` if others joined in. */
+  /** The stage this one keeps, or whose stage he stands on (rules/melee.ts). */
+  ring?: Ring; seat?: string;
   dare?: { by: string; quest: string; n: 1 | 2; on?: boolean; void?: boolean };
 }
 
@@ -597,7 +604,7 @@ export class Game {
 
   /** Is this NPC about at this hour (night-only people sleep by day, unless caught in a fight)? */
   private about(def: NpcDef, s: NpcState): boolean {
-    if (def.tale) return !!s.m?.fight || [...this.players.values()].some((p) => p.martial?.trial?.npc === s.id);
+    if (def.tale) return !!s.m?.fight || !!s.seat || [...this.players.values()].some((p) => p.martial?.trial?.npc === s.id);
     if (def.comes && ![...this.players.values()].some((p) => p.martial?.quests?.done[def.comes!])) return false;
     return def.night === undefined || def.night === clockAt(this.time).night || !!s.m?.fight || !!s.m?.faint; // (one of the night, struck down after dawn, was gone before the last blow)
   }
@@ -612,7 +619,7 @@ export class Game {
       return {
         id, name: p.name, x: p.x, y: p.y, m: p.martial, attrs: p.character.attrs, armor: gear.armor + road.armor + pic.armor,
         gives: { attack: gear.gives.attack + road.attack + pic.attack, dodge: gear.gives.dodge + road.dodge + pic.dodge, parry: gear.gives.parry + road.parry + pic.parry }, leaves: w?.leaves ?? pic.leaves, player: true,
-        against: joined(gear.against, pic.against), drinks: (gear.drinks ?? 0) + pic.drinks, shuns: pic.shuns.length ? [...(gear.shuns ?? []), ...pic.shuns] : gear.shuns, ...(p.martial.cultivator ? { tags: ["修士"] } : {}),
+        against: joined(gear.against, pic.against), drinks: (gear.drinks ?? 0) + pic.drinks, shuns: pic.shuns.length ? [...(gear.shuns ?? []), ...pic.shuns] : gear.shuns, ...(p.martial.cultivator ? { tags: ["修士"] } : {}), ...(p.martial.trial?.kind === "melee" ? { mild: MELEE_MILD } : {}),
         weapon: w?.weapon ? { name: w.name, kind: w.weapon.kind, damage: w.weapon.damage } : undefined,
       };
     }
@@ -620,7 +627,7 @@ export class Game {
     const def = s && C.npcs.get(s.id);
     if (!s || !def || s.dead || !this.about(def, s)) return undefined;
     s.m ??= this.martialOf(def);
-    return { id, name: s.as ?? def.name, x: s.x, y: s.y, m: s.m, attrs: npcAttrs(def), armor: 0, weapon: s.as ? s.arms : def.weapon, moves: def.moves, defend: def.defend, player: false, tags: def.tags };
+    return { id, name: s.as ?? def.name, x: s.x, y: s.y, m: s.m, attrs: npcAttrs(def), armor: 0, weapon: s.as ? s.arms : def.weapon, moves: def.moves, defend: def.defend, player: false, tags: def.tags, ...(s.seat ? { mild: MELEE_MILD } : {}) };
   }
 
   /** An NPC's strength: his record, grown by what he learnt here. */
@@ -747,7 +754,7 @@ export class Game {
     if (paint) return paint;
     const night = nightRules(this, p, a);
     if (night) return night;
-    const arena = arenaRules(this, p, a);
+    const arena = meleeRules(this, p, a) ?? arenaRules(this, p, a);
     if (arena) return arena;
     const dare = dareRules(this, p, a);
     if (dare) return dare;
@@ -1549,6 +1556,7 @@ export class Game {
     this.combatRound();
     dareTick(this);
     for (const pl of this.players.values()) { if (pl.dream) dreamBeat(this, pl); else arenaTick(this, pl); }
+    meleeTick(this);
     for (const pl of this.players.values()) rankTick(this, pl);
     this.wimpyRun();
     for (const n of this.npcs.values()) {
@@ -2007,10 +2015,11 @@ export class Game {
 
   /** Show a combat line ($N a, $n d) to both sides and to the room. */
   /** (also used by rules/*) */
-  fightText(a: Fighter, d: Fighter, text: string, art?: GameEvent["art"]): void {
-    if (a.player) this.emit({ to: a.id, text: phrase(text, a, d, a.id), side: "me", ...(art ? { art } : {}) });
-    if (d.player) this.emit({ to: d.id, text: phrase(text, a, d, d.id), side: "foe", ...(art ? { art } : {}) });
-    this.emit({ at: [d.x, d.y], not: [a.id, d.id], text: phrase(text, a, d) });
+  fightText(a: Fighter, d: Fighter, text: string, art?: GameEvent["art"], told?: Told): void {
+    const blow = told && { ...told, from: a.id, at: d.id };
+    if (a.player) this.emit({ to: a.id, text: phrase(text, a, d, a.id), side: "me", ...(art ? { art } : {}), ...(blow ? { blow } : {}) });
+    if (d.player) this.emit({ to: d.id, text: phrase(text, a, d, d.id), side: "foe", ...(art ? { art } : {}), ...(blow ? { blow } : {}) });
+    this.emit({ at: [d.x, d.y], not: [a.id, d.id], text: phrase(text, a, d), ...(blow ? { blow } : {}) });
   }
 
   /** NPCs: recover, come back after death, and the aggressive ones start fights. */
@@ -2097,12 +2106,12 @@ export class Game {
         if (own === undefined) {
           const blow = strike(a, dd, () => this.rand());
           a.m.ap -= costOf(a, a.m.lastForm ?? "qiao");
-          this.fightText(a, d, blow.text);
+          this.fightText(a, dd, blow.text, undefined, blow.told);
           if (blow.rebound && a.m.qi.cur <= 0) { this.knockOut(a); continue; }
           if (blow.condition) this.fightText(a, d, C.conditions.get(blow.condition)?.start.replace(/\$N/g, "$n") ?? "");
           if (!blow.hit) continue;
         } else { a.m.ap -= AP_FULL; if (a.m.qi.cur <= 0) { this.knockOut(a); continue; } if (!own) continue; }
-        if (!kill && d.m.qi.cur < d.m.qi.max * (a.m.trial?.kind === "night" || d.m.trial?.kind === "night" || a.m.trial?.kind === "dream" || d.m.trial?.kind === "dream" ? NIGHT_END : 0.5)) {
+        if (!kill && d.m.qi.cur < d.m.qi.max * ([a, d].some((f) => ["night", "dream", "melee"].includes(f.m.trial?.kind ?? "") || !!this.npcs.get(f.id)?.seat) ? NIGHT_END : 0.5)) {
           delete a.m.fight;
           if (d.m.fight?.target === a.id) delete d.m.fight;
           this.fightText(a, d, tr("$n向後一跳，拱手說：「佩服佩服，是我輸了。」"));
@@ -2154,7 +2163,7 @@ export class Game {
         this.fightText(d, a, tr(said === "block" ? "$N早就封住了門戶，任$n一招接一招，全打在空處！$n招式用老，露出好大一個破綻！" : said === "dodge" ? "$N身子一矮，$n這一擊從頭頂呼嘯而過，收不住腳，露出好大一個破綻！" : "$N搶先一步，一下打斷了$n的把戲！$n手忙腳亂，露出好大一個破綻！"));
         catchCondition(m, "opening", 4);
         const back = strike(d, a, () => this.rand(), { hit: 60, dmg: 50 });
-        this.fightText(d, a, back.text);
+        this.fightText(d, a, back.text, undefined, back.told);
         gainPot(d.m, 3);
         if (m.qi.cur <= 0) this.knockOut(a);
         return true;

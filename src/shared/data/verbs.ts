@@ -41,6 +41,7 @@ export const VERBS: VerbDef[] = [
   { id: "eat", words: ["eat", "drink", "吃", "食", "飲", "服", "喝"] },
   { id: "unwield", words: ["unwield", "收起", "收刀", "收劍"] },
   { id: "remove", words: ["remove", "除", "脫"] },
+  { id: "melee", words: ["melee", "混戰"] },
   { id: "trial", words: ["trial", "闖陣", "上台"] },
   { id: "night", words: ["night", "夜路", "走夜路"] },
   { id: "picture", words: ["picture", "群英圖", "合圖"] },

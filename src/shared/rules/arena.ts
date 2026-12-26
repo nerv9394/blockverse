@@ -76,9 +76,9 @@ export function ranking(g: Game): Ranked[] {
 export const rankIn = (g: Game, id: string): number => ranking(g).findIndex((r) => r.player === id) + 1;
 export const rankGift = (rank: number): { money: number; ore: number } => ({ money: (RANK_SIZE + 1 - rank) * 200, ore: 1 + Math.floor((RANK_SIZE - rank) / 20) + (rank === 1 ? 5 : 0) });
 
-const give = (p: Player, id: string, n: number): string => { p.inventory[id] = (p.inventory[id] ?? 0) + n; return tr("{0} × {1}", C.items.get(id)?.name, n); };
-const pots = (m: Martial, n: number): string => tr("潛能 {0}", Math.floor(gainPot(m, n)));
-const learnt = (m: Martial, n: number): string => { const { now, later } = earnQuiet(m, n); return tr("經驗 {0}", now) + (later ? tr("、心得 {0}", later) : ""); };
+export const give = (p: Player, id: string, n: number): string => { p.inventory[id] = (p.inventory[id] ?? 0) + n; return tr("{0} × {1}", C.items.get(id)?.name, n); };
+export const pots = (m: Martial, n: number): string => tr("潛能 {0}", Math.floor(gainPot(m, n)));
+export const learnt = (m: Martial, n: number): string => { const { now, later } = earnQuiet(m, n); return tr("經驗 {0}", now) + (later ? tr("、心得 {0}", later) : ""); };
 
 /** Before a fair bout: whole enough, alone, and not in one already. */
 export const unfit = (m: Martial): string | undefined => m.fight ? tr("你正在打鬥。") : m.ally ? tr("要一個人上，先請同伴散了吧。") : m.qi.cur < m.qi.max * 0.6 ? tr("你氣血不足，先養一養再來。") : undefined;
@@ -100,14 +100,14 @@ export function arenaRules(g: Game, p: Player, a: Action): Result | undefined {
   if ((a.type === "kill" || a.type === "fight") && m) {
     const foe = g.findTarget(p, a.target), def = foe && !foe.player ? C.npcs.get(foe.id) : undefined;
     if (def?.arena === "night") return { ok: false, message: tr("他只提燈，不跟人動手。") };
-    if (def?.arena) return { ok: false, message: tr("這裡有這裡的規矩，按「{0}」上場。", def.arena === "tower" ? tr("闖陣") : tr("上台")) };
+    if (def?.arena && def.arena !== "melee") return { ok: false, message: tr("這裡有這裡的規矩，按「{0}」上場。", def.arena === "tower" ? tr("闖陣") : tr("上台")) };
     // a fair bout with a master counts for the list
     if (def && a.type === "fight" && !m.fight && !m.ally && foe!.m && !foe!.m.fight && !foe!.m.faint && foe!.m.qi.cur >= foe!.m.qi.max * 0.9) m.trial = { kind: "spar", npc: foe!.id, n: 0 };
     return undefined;
   }
   if (a.type !== "trial") return undefined;
   if (!m) return { ok: false, message: tr("你還沒有角色。") };
-  const host = g.npcsAt(p.x, p.y).find((n) => n.def.arena && n.def.arena !== "night" && !n.s.dead);
+  const host = g.npcsAt(p.x, p.y).find((n) => n.def.arena && n.def.arena !== "night" && n.def.arena !== "melee" && !n.s.dead);
   if (!host) return { ok: false, message: tr("這裡沒有陣可以闖，也沒有台可以上。銅人陣在青石武館，門派大比在東京校場。") };
   const { s, def } = host;
   if (s.m?.fight) return { ok: false, message: tr("場上正有人比著，等一等。") };
@@ -145,7 +145,7 @@ export function arenaRules(g: Game, p: Player, a: Action): Result | undefined {
 /** Each heartbeat after the blows: has the bout come to an end, and for whom? */
 export function arenaTick(g: Game, p: Player): void {
   const m = p.martial, t = m?.trial;
-  if (!m || !t) return;
+  if (!m || !t || t.kind === "melee") return;
   const foe = g.fighter(t.npc), s = g.npcs.get(t.npc);
   if (m.fight?.target === t.npc && foe) return;
   delete m.trial;

@@ -1,10 +1,13 @@
 // Browser client: a MUD-style text screen. Typed or tapped commands become Actions;
 // everything shown is read from the shared game state.
 import { readyMoves, showMove } from "./flash.js";
-import { beat, blowSeen, closeArena, drawArena, drawArmies, endArena, foeCard, moreBtn, openArena, type Extra } from "./arena.js";
+import { beat, blowSeen, closeArena, drawArena, drawArmies, endArena, foeCard, moreBtn, openArena, picked as onFoe, type How, type One, type Side } from "./arena.js";
+import { gearOfNpc, gearOfPlayer } from "./soul.js";
+import { wornIds } from "../shared/rules/gear.js";
+import { inRing, ringAt } from "../shared/rules/melee.js";
 import { ARRAYS, ARRAY_BUTTON, ARRAY_NAME, arrayClash } from "../shared/array.js";
 import { whoOf } from "./sights.js";
-import { paceOf } from "../shared/combat.js";
+import { attackBasic, paceOf, type Fighter } from "../shared/combat.js";
 import { headWords, mark, repaint, setHour, setOpening, setPerson, setScene } from "./scene.js";
 import { boxName, boxNote } from "../shared/rules/society.js";
 import { FEEDBACK_REPLIES } from "../shared/data/feedback.js";
@@ -184,27 +187,37 @@ function leaveFight(): void {
 }
 /** The fight on the whole screen (arena.ts): with whom, where, and how the two stood last. */
 let wayShown = "";
-let duel: { id: string; at: string; mine: number; his: number; faint: boolean; over?: true; war?: { men: number; foe: number } } | undefined, newBeat = false;
-/** How everybody else here stood last, for the blows between them that are not told to me. */
-const stood2 = new Map<string, number>();
+let duel: { id: string; at: string; mine: number; his: number; faint: boolean; over?: true; war?: { men: number; foe: number }; ring?: number } | undefined, newBeat = false, toldPick = false;
+/** What the one with the gong offers: a new stage, a seat on one that waits, or the gong at once. */
+function meleeChips(): Chip[] {
+  const r = ringAt(game, me()), go = (op: "join" | "begin" | "leave", n?: number) => () => { act({ type: "melee", player: ME, op, ...(n ? { n } : {}) }); showMain(); };
+  if (r?.on) return []; if (r?.seats.includes(ME)) return [{ label: tr("馬上敲鑼"), cls: "primary", onTap: go("begin") }, { label: tr("下台"), onTap: go("leave") }];
+  return r ? [{ label: tr("上台（{0}／{1}）", r.seats.length, r.size), cls: "primary", onTap: go("join") }] : [3, 4, 5].map((n) => ({ label: [tr("三方混戰"), tr("四方混戰"), tr("五方混戰")][n - 3]!, cls: n === 3 ? "primary" : "", onTap: go("join", n) }));
+}
 const heroPic = (o: Player) => `h-${o.character!.race}-${o.character!.gender === "female" ? "f" : "m"}` as const;
 function duelTick(): void {
   const p = game?.players.get(ME), m = p?.martial; if (!p || !m || !liveMode()) { if (duel) leaveFight(); return; }
   const at = `${p.x},${p.y}`, foe = m.fight ? game.fighter(m.fight.target) : undefined, share = (x: Pool) => (x.max ? x.cur / x.max : 0);
+  const ring = inRing(game, p);
   if (foe) {
-    if (!duel || duel.over || duel.war) { if (view !== "here") showView("here"); openArena(); stood2.clear(); }
+    if (!duel || duel.over || duel.war) { if (view !== "here") showView("here"); openArena(); }
     const who = game.players.get(foe.id), here = game.npcsAt(p.x, p.y), npc = here.find((n) => n.s.id === foe.id), his = foe.player ? foe.m.stance : foe.m.lean?.f, mine = m.stance, mate = game.fighter(ME)!;
-    duel = { id: foe.id, at, mine: share(m.qi), his: share(foe.m.qi), faint: !!m.faint };
-    // everybody else in it: whoever is at me or at mine is his, whoever is at my foe or at his is mine
-    const all = [...game.players.values()].filter((o) => o.id !== ME && o.id !== foe.id && o.character && !o.gone && o.x === p.x && o.y === p.y && o.martial?.fight).map((o) => ({ id: o.id, m: o.martial! }))
-      .concat(here.filter((n) => n.s.id !== foe.id && n.s.m?.fight).map((n) => ({ id: n.s.id, m: n.s.m! })));
-    const team = new Map<string, "me" | "foe">([[ME, "me"], [foe.id, "foe"]]); for (let i = 0; i < 4; i++) for (const o of all) { const t = team.get(o.m.fight!.target); if (t && !team.has(o.id)) team.set(o.id, t === "me" ? "foe" : "me"); }
-    const name = (id: string) => (id === ME ? "me" : id === foe.id ? "foe" : id), extra: Extra[] = all.filter((o) => team.has(o.id)).slice(0, 10).map((o) => ({ id: o.id, side: team.get(o.id)!, share: share(o.m.qi), at: name(o.m.fight!.target), down: !!o.m.faint }));
-    for (const o of all) if (team.has(o.id) && o.m.fight!.target !== ME) { const t = o.m.fight!.target, q = game.fighter(t)?.m.qi.cur ?? 0, was = stood2.get(t); if (was !== undefined && newBeat) blowSeen(o.id, name(t), o.m.lastForm ?? "kuai", q < was ? "hit" : (game.time + o.id.length) % 2 ? "block" : "dodge"); }
-    if (newBeat) for (const o of [...all.map((x) => x.id), foe.id]) stood2.set(o, game.fighter(o)?.m.qi.cur ?? 0); newBeat = false;
-    const mates = extra.filter((x) => x.side === "me").length, foes = extra.length - mates;
-    drawArena({ name: p.character!.name, pic: heroPic(p), share: duel.mine, word: tr("氣 {0}　內 {1}", `${Math.max(0, Math.floor(m.qi.cur))}/${m.qi.max}`, Math.floor(m.neili)), form: mine && tr(FORM_NAME[mine]), beats: !!mine && !!his && BEATS[mine] === his, down: !!m.faint, ap: m.ap ?? 40, pace: paceOf(mate), ...(mates ? { more: mates } : {}) },
-      { name: npc?.s.as ?? npc?.def.name ?? foe.name, pic: who?.character ? heroPic(who) : `p-${whoOf(npc?.def ?? C.npcs.get(foe.id)!)}`, share: duel.his, word: healthWord(foe.m.qi), form: his && tr(FORM_NAME[his]), beats: !!mine && !!his && BEATS[his] === mine, windup: !!foe.m.windup, down: !!foe.m.faint, ap: foe.m.ap ?? 40, pace: paceOf(foe), ...(foes ? { more: foes } : {}) }, extra);
+    const all = [...game.players.values()].filter((o) => o.id !== ME && o.character && !o.gone && o.x === p.x && o.y === p.y && o.martial?.fight).map((o) => o.id).concat(here.filter((n) => n.s.m?.fight).map((n) => n.s.id)), at0 = (id: string) => (id === ME ? m.fight?.target : game.fighter(id)?.m.fight?.target);
+    // whose side everyone is on. On the 混戰台 each is his own; elsewhere whoever is at me or at mine is his, whoever is at him or at his is mine, and one at odds with both is a third
+    const team = new Map<string, Side>([[ME, "me"], [foe.id, "foe"]]);
+    if (ring.length) game.npcs.get(m.trial!.npc)!.ring!.seats.filter((x) => x !== ME).forEach((x, i) => team.set(x, (["foe", "x1", "x2", "x3"] as const)[i % 4]!));
+    else for (let i = 0; i < 4; i++) for (const o of all) { if (team.has(o)) continue; const near = [team.get(at0(o) ?? ""), ...[ME, ...all].filter((x) => at0(x) === o).map((x) => team.get(x))], a = near.includes("me"), b = near.includes("foe"); if (a || b) team.set(o, a && b ? "x1" : a ? "foe" : "me"); }
+    const one = (id: string): One | undefined => {
+      const f = game.fighter(id); if (!f) return undefined; const o = game.players.get(id), n = here.find((x) => x.s.id === id), def = n?.def ?? C.npcs.get(id), way = (f.player ? f.m.stance : f.m.lean?.f) ?? f.m.lastForm, t = f.m.fight?.target ?? "", w = way ? tr(FORM_NAME[way]) : "";
+      return { id: id === ME ? "me" : id, name: f.name, side: team.get(id) ?? "foe", share: share(f.m.qi), at: t === ME ? "me" : t, down: !!f.m.faint, windup: !!f.m.windup, gear: o ? gearOfPlayer(o.character!.race, f.weapon, wornIds(o.martial).filter((x) => o.inventory[x] > 0).map((x) => C.items.get(x)!).filter(Boolean)) : gearOfNpc({ ...def!, name: n?.s.as ?? def!.name }, f.weapon), way, wayWord: /^[a-z]/i.test(w) ? w[0]!.toUpperCase() : w, light: !!f.m.enabled.dodge || (f.m.skills.dodge?.lv ?? 0) >= 60 };
+    };
+    const list = [...new Set([ME, foe.id, ...(ring.length ? ring : all.filter((x) => team.has(x)))])].slice(0, 10).map(one).filter((x): x is One => !!x), mates = ring.length ? 0 : list.filter((x) => x.side === "me").length - 1, foes = list.length - 2 - mates;
+    duel = { id: foe.id, at, mine: share(m.qi), his: share(foe.m.qi), faint: !!m.faint, ...(ring.length ? { ring: m.melee?.won ?? 0 } : {}) };
+    if (foes > 0 && !toldPick) { toldPick = true; window.setTimeout(() => out(tr("（場上不只一個對手：點誰的魂，就打誰。頭上有箭頭的，是你現在的對手。）"), "sys"), 0); }
+    // what each fights with: the art he strikes by, and those he blocks and steps aside by
+    const artsOf = (f: Fighter): string => { const b = attackBasic(f), nm = (id: string) => C.skills.get(f.m.enabled[id] ?? "")?.name; return [b ? tr("攻 {0}", nm(b.id) ?? b.name) : "", nm("parry") ? tr("守 {0}", nm("parry")) : "", nm("dodge") ? tr("身 {0}", nm("dodge")) : ""].filter(Boolean).join("　"); };
+    drawArena({ name: p.character!.name, pic: heroPic(p), share: duel.mine, word: tr("氣 {0}　內 {1}", `${Math.max(0, Math.floor(m.qi.cur))}/${m.qi.max}`, Math.floor(m.neili)), form: mine && tr(FORM_NAME[mine]), beats: !!mine && !!his && BEATS[mine] === his, down: !!m.faint, ap: m.ap ?? 40, pace: paceOf(mate), arts: artsOf(mate), ...(mates ? { more: mates } : {}) },
+      { name: npc?.s.as ?? npc?.def.name ?? foe.name, pic: who?.character ? heroPic(who) : `p-${whoOf({ ...(npc?.def ?? C.npcs.get(foe.id)!), ...(npc?.s.as ? { name: npc.s.as } : {}) })}`, share: duel.his, word: healthWord(foe.m.qi), form: his && tr(FORM_NAME[his]), beats: !!mine && !!his && BEATS[his] === mine, windup: !!foe.m.windup, down: !!foe.m.faint, ap: foe.m.ap ?? 40, pace: paceOf(foe), arts: artsOf(foe), side: team.get(foe.id), ...(foes ? { more: foes } : {}) }, list, foe.id); newBeat = false;
     return;
   }
   const act = m.battle && m.army ? actives(m.quests).find((x) => x.id === m.battle) : undefined, q = act && C.quests.get(act.id);
@@ -214,6 +227,7 @@ function duelTick(): void {
   }
   if (duel?.war && !duel.over) { const won = actives(m.quests).some((x) => x.progress && C.quests.get(x.id) && "siege" in C.quests.get(x.id)!.goal); duel = { ...duel, at, over: true }; endArena(won ? "won" : "lost", won); return; }
   if (!duel) return;
+  if (duel.ring !== undefined && !duel.over) { if (ring.length) return; const won = (m.melee?.won ?? 0) > duel.ring; duel = { ...duel, at, over: true }; endArena(won ? "won" : "lost", false); return; }
   if (duel.over) { if (at !== duel.at) leaveFight(); return; }
   if (m.faint) { duel.faint = true; return; }
   const n = game.npcs.get(duel.id), won = !!n?.dead || !!n?.m?.faint || at === duel.at && duel.his < 0.5 && duel.his < duel.mine, lost = duel.faint || at === duel.at && !won && duel.mine < 0.5;
@@ -221,6 +235,7 @@ function duelTick(): void {
   duel = { ...duel, at, over: true }; endArena(won ? "won" : lost ? "lost" : "", !!n?.dead || !!n?.m?.faint || duel.faint);
 }
 $("arena").onclick = (e) => { if (duel?.over) leaveFight(); else if (e.target === moreBtn) document.body.classList.toggle("dueldock"); };
+onFoe((id) => { const m = me().martial!, d = C.npcs.get(id), f = game.fighter(id); if (f) { act({ type: m.fight?.kill || f.m.fight?.kill ? "kill" : "fight", player: ME, target: d ? (d.ids?.[0] ?? d.name) : id }); showMain(); } });
 foeCard.onclick = () => { const n = duel && !duel.over ? game.npcsAt(me().x, me().y).find((x) => x.s.id === duel!.id) : undefined; if (n) { menuTitle = n.def.name; npcChips(n.def); } };
 const isSpeech = (el: HTMLElement): boolean => el.classList.contains("learnt") || /[：，]「|: ?["“']/.test(el.textContent ?? "");
 /** A notice goes, and what waited behind it has its place. */
@@ -454,7 +469,6 @@ function outBlow(text: string, side: "me" | "foe", art?: GameEvent["art"]): void
     const kind = i === 0 ? "atk" : hard.test(raw) ? "crit" : raw.startsWith(tr("結果")) ? "hit" : "def";
     return `<span class="bl ${kind}">${h}</span>`;
   });
-  if (!text.startsWith("◇")) { const l = text.split("\n").slice(1); if (l.length && duel) { const a = game.fighter(side === "me" ? ME : duel.id)?.m; const who = side === "me" ? "me" : duel.id && text.startsWith(tr(C.npcs.get(duel.id)?.name ?? "\u0000")) ? "foe" : game.npcsAt(me().x, me().y).find((n) => n.s.m?.fight?.target === ME && text.startsWith(n.s.as ?? n.def.name))?.s.id ?? "foe"; blowSeen(who === duel.id ? "foe" : who, side === "me" ? "foe" : "me", art?.form ?? a?.lastForm ?? "kuai", l.some((x) => x.startsWith(tr("結果"))) || art?.hits ? "hit" : /擋|格|架|封|parr|block|ward|fend|turn(s|ed)? it|knock/i.test(l.join(" ")) ? "block" : "dodge", (art?.grade ?? 0) > 1); } }
   const p = out(text, `blow ${side === "me" ? "mine" : "foe"}${text.startsWith("◇") ? " cue" : ""}`); // ◇: he changes his way (剛 快 巧)
   p.innerHTML = lines.join("\n");
   const c = mirrors.get(p);
@@ -1550,6 +1564,8 @@ function showEvents(events: GameEvent[] | undefined): void {
     if (e.channel && tunedOff.has(e.channel)) continue;
     if (e.from && ignored.has(e.from)) continue;
     if (e.channel === "tell" && e.to === ME && e.from) lastTeller = e.from;
+    if (e.blow && duel && !duel.over) blowSeen({ from: e.blow.from === ME ? "me" : e.blow.from, to: e.blow.at === ME ? "me" : e.blow.at, how: e.blow.form as How, end: e.blow.end, big: (e.blow.grade ?? 0) > 1, name: hearsOther ? hear(e.blow.name) : e.blow.name, by: hearsOther ? hear(e.blow.by) : e.blow.by });
+    if (e.blow && !e.side && duel && !duel.over) { sink = logEl; try { out(e.text, "say"); } finally { sink = null; } continue; } // two others at each other: seen on the line, told in the log
     if (e.side) { outBlow(e.text, e.side, e.art); if (e.art && view === "here") showMove(hearsOther ? { ...e.art, name: hear(e.art.name) } : e.art, e.side === "me"); continue; }
     if (e.scene && e.to === ME) { out(e.text, "good tale"); continue; }
     if (e.saga && e.to === ME) { if (e.text) out(e.text, "good"); readSaga(e.saga.id, e.saga.ch); continue; }
@@ -2952,6 +2968,7 @@ function mainChips(): Chip[] {
   if (m.busy || drill) now.push({ label: drill ? tr("停止苦練") : tr("停止"), cls: "fight", onTap: () => { if (m.busy) run("halt"); else { stopRepeat(); showMain(); } } });
   if (m.journey) now.push({ label: m.journey.how === "jiao" ? tr("下轎") : tr("下馬"), cls: "fight", onTap: () => run("halt") });
   if (m.ally) { const an = C.npcs.get(m.ally.npc); if (an) now.push({ label: tr("請{0}回去", an.name), onTap: () => run("unhire") }); }
+  if (!m.fight && (m.trial?.kind === "melee" || !m.trial && ringAt(game, p) && !ringAt(game, p)!.on)) now.push(...meleeChips());
   // 陣形, each with what it beats
   if (m.battle) for (const f of ARRAYS) now.push({ label: tr(ARRAY_BUTTON[f]), cls: (m.army?.form ?? "fang") === f ? "stance on" : "stance", onTap: () => { act({ type: "array", player: ME, form: f }); showMain(); } });
   else if (m.army?.men) {
@@ -3116,7 +3133,7 @@ function footChips(p: Player): Chip[] {
       best ? cmd(tr("療傷"), `eat ${best.name}`, "foot") : no(tr("療傷"), tr("你身上沒有藥，也沒有吃的。")),
       effLevel(m, "force") >= 2 ? { label: tr("加力…"), cls: "foot", onTap: jialiChips } : no(tr("加力"), tr("內功還淺，加不了力。")),
       // a fight to the death cannot just be stopped: walk away (half the time it works)
-      !m.fight.kill ? cmd(tr("停手"), "halt", "foot fight") : exits.length ? { label: tr("逃走"), cls: m.fight.kill && m.exp < BEGINNER && m.qi.cur < m.qi.max * 0.35 ? "foot fight primary" : "foot fight", onTap: () => run(exits[0]) } : no(tr("逃走"), tr("四面都沒有路，逃不了！")),
+      !m.fight.kill ? cmd(m.trial?.kind === "melee" ? tr("下台") : tr("停手"), "halt", "foot fight") : exits.length ? { label: tr("逃走"), cls: m.fight.kill && m.exp < BEGINNER && m.qi.cur < m.qi.max * 0.35 ? "foot fight primary" : "foot fight", onTap: () => run(exits[0]) } : no(tr("逃走"), tr("四面都沒有路，逃不了！")),
     ];
   }
   if (m.battle) return [{ label: tr("撤兵"), cls: "foot fight wide", onTap: () => run("retreat") }, { label: tr("陣形怎麼用"), cls: "foot wide", onTap: () => run("help 陣形") }];
@@ -3582,7 +3599,7 @@ function npcChips(n: NpcDef, group?: string): void {
     ...(n.ferry ? [{ label: tr(n.ferry.label ?? "坐船"), cls: "primary", onTap: () => { run(`ferry ${n.name}`); showMain(); } }] : []),
     ...(n.id !== m.master && bedPrice(n) !== undefined ? [{ label: tr("睡一覺 {0}", formatMoney(bedPrice(n)!)), onTap: done("sleep") }] : []),
     ...(n.travel ? [{ label: tr("坐轎…"), onTap: () => rideChips(n, "jiao") }, { label: tr("騎馬…"), onTap: () => rideChips(n, "ma") }] : []),
-    ...(n.arena === "night" ? [{ label: tr("走夜路"), cls: "primary", onTap: () => run2("start") }] : n.arena ? [{ ...cmd(n.arena === "tower" ? tr("闖陣・第 {0} 尊", nextRung(m)) : m.dabi?.week === weekOf(game.time) && m.dabi.round > 0 ? tr("上台・第 {0} 場", m.dabi.round + 1) : tr("上台"), "trial"), cls: "primary" }] : []),
+    ...(n.arena === "night" ? [{ label: tr("走夜路"), cls: "primary", onTap: () => run2("start") }] : n.arena === "melee" ? meleeChips() : n.arena ? [{ ...cmd(n.arena === "tower" ? tr("闖陣・第 {0} 尊", nextRung(m)) : m.dabi?.week === weekOf(game.time) && m.dabi.round > 0 ? tr("上台・第 {0} 場", m.dabi.round + 1) : tr("上台"), "trial"), cls: "primary" }] : []),
     ...(n.ranks ? [cmd(tr("高手榜"), "rank"), ...(rankIn(game, ME) ? [{ label: tr("領賀禮"), cls: m.gifted === weekOf(game.time) ? "back" : "primary", onTap: keep("gift") }] : [])] : []),
     ...(oldTales(game, me(), n.id).length ? [{ label: tr("重走舊事…"), onTap: () => againChips(n) }] : []),
     ...(n.sagas ? [{ label: tr("話本…"), cls: "primary", onTap: () => openSagas() }] : []),

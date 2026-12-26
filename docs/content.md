@@ -606,6 +606,10 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - Who did the story before the thing was put in gets it at his next visit to the giver (`Game.oweStory`).
 - A new weapon wants its three better-made names in en.tsv too (精良 / 上品 / 絕品): `node tools/review.mjs text` lists what is missing.
 
+## 混戰台 (owner 2026-12-26: 「三方互攻」, 「可以再多到五個」, 「不過連線有可能？」)
+rules/melee.ts, data/melee.ts. 老孟 (青石武館) and his son 小孟 (東京校場) keep a stage for three to five, everyone for himself; under a quarter of 氣 one is out, the last standing wins; paid three times a day by how many went before. With other players about it waits ten heartbeats for them (`Ring` on the host's `NpcState`),
+then passers-by fill the seats at 0.62 to 0.88 of the players' 經驗. Harm is a quarter (`MELEE_MILD`) so that it lasts 11 to 19 heartbeats. An NPC goes for whoever goes for him, the nearly beaten, and a little the strongest. `node tools/melee.mjs`: one who chooses the weakest wins 4 to 7 in ten of three, 3 to 4 in ten of five.
+
 ## 陣形 (owner 2026-12-26: 「兩軍的話就要俯視，同有陣形」)
 shared/array.ts, rules/army.ts. 錐形 beats 方陣, 雁行 beats 錐形, 方陣 beats 雁行: 35% more fall of the worse side. 圓陣 beats none: 55% of the killing on both sides, morale +3 a heartbeat. The foe keeps one 5 to 7 heartbeats (`act.arr`), told by a ◇ line; against one who keeps to
 the same way he picks what beats it, nearly half the time. A change in battle costs a heartbeat at 70%, not from 兵法 30 (`DRILLED`), which also shows his next one. One who never changes fares as before (`node tools/sieges.mjs`).

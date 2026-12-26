@@ -419,6 +419,9 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "action", action: { type: "unwield", player } };
     case "remove":
       return { kind: "action", action: { type: "remove", player, ...(findItem(rest) ? { item: findItem(rest)! } : {}) } };
+    case "melee": { // 混戰 5 / 混戰 開始 / 混戰 下台
+      const w = rest.trim(), n = parseNumber(w) ?? undefined; return { kind: "action", action: { type: "melee", player, op: /^(begin|開始|敲鑼)$/.test(w) ? "begin" : /^(leave|下台)$/.test(w) ? "leave" : "join", ...(n ? { n } : {}) } };
+    }
     case "trial": case "gift":
       return { kind: "action", action: { type: verb, player } };
     case "night": { // night / night take <id> / night back

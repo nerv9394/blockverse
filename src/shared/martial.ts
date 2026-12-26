@@ -142,8 +142,10 @@ export interface Martial {
   lore?: string[];
   endings?: string[];
   redo?: Record<string, number>;
-  trial?: { kind: "tower" | "dabi" | "spar" | "tale" | "night" | "dream"; npc: string; n: number; quest?: string };
+  trial?: { kind: "tower" | "dabi" | "spar" | "tale" | "night" | "dream" | "melee"; npc: string; n: number; quest?: string };
   tower?: number;
+  /** 混戰台: how often paid today, and how often the last one standing. */
+  melee?: { day: number; n: number; won: number };
   dabi?: { week: number; round: number; won: number; until?: number };
   beaten?: string;
   gifted?: number;

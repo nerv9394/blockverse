@@ -2,6 +2,7 @@
 // The records start from the data files in ./data/; anything may add, replace or remove records at run time
 // (`C.items.add({...})`, `C.npcs.remove("yegou")`), and `checkContent()` reports broken references.
 // Game rules read records' fields and never name a record in code.
+import { MELEE_FOLK } from "./data/melee.js";
 import { Registry } from "./registry.js";
 import { MEALS, type MealDef } from "./data/meals.js";
 import { LOCALES } from "./data/locales.js";
@@ -176,7 +177,7 @@ export interface TopicDef { id: string; answer: string }
 /** The tile left behind after digging something out. */
 export const DUG_TILE = "dirt";
 
-const ALL_FOLK: NpcDef[] = [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...DOOR_FOES, ...CUP_FOES, ...LEFTOVER_FOES, ...SLEEVE_FOES, ...BEAST_NOTE_FOLK, ...DREAM_FOLK, ...DREAM_AGAIN_FOLK];
+const ALL_FOLK: NpcDef[] = [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...DOOR_FOES, ...CUP_FOES, ...LEFTOVER_FOES, ...SLEEVE_FOES, ...BEAST_NOTE_FOLK, ...DREAM_FOLK, ...DREAM_AGAIN_FOLK, ...MELEE_FOLK];
 
 export const C = {
   tiles: new Registry<TileDef>("tiles", TILES),

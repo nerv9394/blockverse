@@ -93,13 +93,13 @@ test("two players: a sale holds only at the price that was shown, and a kill is 
 });
 
 test("剛 快 巧: each beats one and loses to one; the edge is felt both ways; a 絕招 seen before is worth less", async () => {
-  const { BEATS, FORMS, clash, counterOf, formOf } = await import("../dist/shared/forms.js"); const { strike } = await import("../dist/shared/combat.js");
+  const { BEATS, FORMS, clash, counterOf, formOf } = await import("../dist/shared/forms.js"); const { strike, costOf } = await import("../dist/shared/combat.js");
   for (const f of FORMS) { assert.equal(clash(f, BEATS[f]), 1); assert.equal(clash(BEATS[f], f), -1); assert.equal(clash(f, f), 0); assert.equal(clash(counterOf(f), f), 1); }
   // every art of the hands has at least two of the three in its moves
   for (const s of C.skills.list()) if (!s.basic) continue; else if ((s.moves?.length ?? 0) >= 3) assert.ok(new Set(s.moves.map(formOf)).size >= 2, s.id);
   const { g, p, m, n, tick } = duel("ways");
   const rate = (form, lean) => { let hit = 0, dmg = 0, x = 9; const rand = () => (x = (x * 48271) % 2147483647) / 2147483647;
-    for (let i = 0; i < 4000; i++) { const a = g.fighter("p"), d = structuredClone(g.fighter("huyanzhuo")); a.m.stance = form; d.m.lean = { f: lean, left: 9 }; d.m.qi.cur = d.m.qi.eff = 1e9; d.m.conditions = {}; const b = strike(a, d, rand); if (b.hit) { hit++; dmg += b.damage; } } return dmg; };
+    for (let i = 0; i < 4000; i++) { const a = g.fighter("p"), d = structuredClone(g.fighter("huyanzhuo")); a.m.stance = form; d.m.lean = { f: lean, left: 9 }; d.m.qi.cur = d.m.qi.eff = 1e9; d.m.conditions = {}; const b = strike(a, d, rand); if (b.hit) { hit++; dmg += b.damage; } } return dmg / costOf(g.fighter("p"), form); }; // for the 行動力 it takes
   assert.ok(rate("kuai", "gang") > rate("gang", "gang") * 1.08 && rate("qiao", "gang") < rate("gang", "gang") * 0.95);
   delete m.stance;
   // he leans one way, tells of it, and changes; by himself a player keeps to none
@@ -130,4 +130,12 @@ test("絕招 come of themselves now and then, cost nothing, and tell the screen 
   let came = 0, rounds = 0; const names = new Set();
   for (; rounds < 400 && m.fight; rounds++) { m.qi.cur = m.qi.max; const e = tick().filter((x) => x.art && x.side === "me"); for (const x of e) { came++; names.add(x.art.name); assert.equal(x.art.easy, true); assert.ok(!x.text.includes("$")); } }
   assert.ok(came / rounds > 0.04 && came / rounds < 0.2, `${came} in ${rounds}`); assert.ok(names.has("七寶連環") && names.size > 1); assert.equal(m.neili, 5000); assert.equal(m.pfCool, undefined); assert.equal(m.used, undefined);
+});
+
+test("行動力: one strikes when it is full; a 剛 is seldom and heavy, a 快 often and light, the nimble strike more (owner 2026-12-26)", async () => {
+  const { AP_FULL, costOf, paceOf } = await import("../dist/shared/combat.js"), of = (str, dex) => ({ attrs: { str, dex, con: 15, int: 15 } });
+  assert.equal(paceOf(of(15, 15)), AP_FULL); assert.equal(costOf(of(15, 15), "qiao"), AP_FULL); assert.ok(paceOf(of(15, 30)) > paceOf(of(15, 15)) && paceOf(of(15, 15)) > paceOf(of(15, 5)));
+  for (const s of [10, 20, 40]) assert.ok(costOf(of(s, 15), "gang") > costOf(of(s, 15), "qiao") && costOf(of(s, 15), "qiao") > costOf(of(s, 15), "kuai")); assert.ok(costOf(of(40, 15), "gang") > costOf(of(10, 15), "gang"));
+  const count = (form) => { const { g, p, m, n, tick } = duel("ap" + form); assert.ok(g.apply({ type: "stance", player: "p", form }, 0).ok); let blows = 0, most = 0; for (let i = 0; i < 80; i++) { m.qi.cur = m.qi.eff = m.qi.max = 1e6; n.m.qi.cur = n.m.qi.eff = n.m.qi.max = 1e9; const was = m.streak ?? 0; tick(); const k = (m.streak ?? 0) - was; blows += k; most = Math.max(most, k); assert.ok(m.ap >= -80 && m.ap <= 240, String(m.ap)); } assert.ok(most <= 3); delete m.fight; delete n.m.fight; tick(); assert.equal(m.ap, undefined, "of this fight only"); return blows; };
+  const gang = count("gang"), kuai = count("kuai"); assert.ok(kuai > gang * 1.4, `${gang} ${kuai}`);
 });

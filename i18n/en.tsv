@@ -5807,6 +5807,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 來來往往的都是影子，沒有腳步聲。	Shadows come and go without a footstep.
 來問罪的那個，抽出來的筋，跟牠是一家。	He who came to complain was of its family. So was what was pulled out of him.
 來投奔的人，走得很急。	Those who came to join walked fast.
+來犯的敵軍	Attackers
 來的時候一百零八。你數了一遍，又數了一遍，每數一遍，都少幾個。旁邊寫名冊的人把筆放下，說：「別數了。」	A hundred and eight set out. You count, and count again, and each time there are a few less. The man with the roll puts down his brush: 'Don't count any more.'
 來的時候很急，走的時候很慢。繞樹的那些圈，追的人在外頭，跑的人在裡頭。裡頭沒有腳印。他一個人，把兩個人的路都跑了。	They come in great haste, and go very slowly. In the rings round the tree he who chases runs outside, and he who flees inside. There are no footprints inside. He has run it all alone.
 來訪	visit
@@ -6294,6 +6295,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 六耳	six-eared
 六賊與緊箍兒	Six Robbers and a Golden Band
 六隻鰲	Six Turtles
+兵 {0}	Men {0}
+兵 {0}　士氣 {1}	Men {0}  Morale {1}
 兵卒咋舌道：「紀靈半天說不出話，只說了一句『將軍天威也』。這一箭，救了多少條命！」他把溫侯賞的銀子交給你。	The soldier clicks his tongue: 'Ji Ling couldn't speak for the longest time, and then only: this is the might of Heaven. How many lives that arrow saved!' He gives you the Marquis's silver.
 兵卒咋舌：「一百五十步外，溫侯一箭正中畫戟的小枝，紀靈和劉備的兵都只好退了。」	He clicks his tongue: 'A hundred and fifty paces, and the Marquis's arrow hit the halberd's small blade. Ji Ling and Liu Bei both had to withdraw.'
 兵卒嘆道：「征方臘這一路，兄弟們一個個倒下，張順死在湧金門，阮小二也沒了。」	He sighs: 'On this campaign against Fang La, the brothers fall one by one. Zhang Shun died at Yongjin Gate, Ruan Xiao'er is gone too.'
@@ -11275,6 +11278,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 我來	let me
 我來了	here I am
 我叫	my name is
+我方 {0} 人	{0} on your side
 我是	I am
 我是鬼	I'm a ghost
 我替他	in his place
@@ -11399,6 +11403,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 打水	draw water
 打法 stance <剛／快／巧>：快打剛，剛破巧，巧制快。對手的打法隔幾招就變一次，看得出來；老用一種，聰明的對手會看穿。不選就是見招拆招	stance <hard / quick / feint>: quick beats hard, hard beats feint, feint beats quick. The other changes his way every few blows, and you can see it; keep to one way and a clever one sees through it. Choose none, and you meet each blow as it comes
 打法|剛快巧|相剋	Ways to fight|Hard, quick, feint|What beats what
+打法從哪裡來：激發的武功決定你有哪些招，每一招自己帶著剛、快或巧。選了打法，就只挑那一路的招來出；隨時可以換，下一招就算	Where your way comes from: the art you have enabled decides which moves you have, and each move is hard, quick or a feint by itself. Choose a way and you use only moves of that kind; change whenever you like, and the next blow follows
 打法有三種：剛、快、巧。快打剛，剛破巧，巧制快。	There are three ways to fight: hard, quick and feint. Quick beats hard, hard beats feint, feint beats quick.
 打獵：野獸身上的皮可以賣，也可以學皮革手藝（景陽岡的獵戶會教），縫成皮甲、虎皮甲	Hunting: beast hides can be sold, or you can learn leatherwork (the hunter at Jingyang Ridge teaches it) and sew them into leather armour or tiger-skin armour
 打的時候不吃藥、不吃東西	no medicine or food during the fight
@@ -17159,6 +17164,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 符籙：用黃紙（說書先生有賣）和硃砂（胡大夫有賣）畫符；用 use <符> 以真元催動：回春、護身、定身、火焰、遁地，打鬥時會出現按鈕。	Talismans: draw them with yellow paper (sold by the storyteller) and cinnabar (sold by Dr Hu); use <talisman> drives one with True Qi: healing, warding, binding, fire, earth escape; buttons for them appear in a fight.
 第 {0} 回・{1}	Chapter {0} · {1}
 第 {0} 場，共 {1} 場。監場的一聲鑼響，{2}跳上台來，手裡是{3}。	Bout {0} of {1}. The officer strikes his gong, and {2} leaps onto the stage, bearing {3}.
+第 {0} 波，共 {1} 波	wave {0} of {1}
 第 {0} 號・{1}	No. {0} · {1}
 第 {0} 路討伐大軍殺到！{1}橫刀立馬，大喝：「逆賊，拿命來！」	Punitive army number {0} arrives! {1} reins in, blade levelled, and roars: "Traitor, your life is mine!"
 第 {0} 道天雷劈了下來！{1}你被劈得渾身焦黑（氣 -{2}）。	Heavenly thunderbolt number {0} strikes! {1}You're blasted black all over (Vitality -{2}).
@@ -19332,6 +19338,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 行俠仗義	Gallant
 行刑那天，法場四周忽然湧出一群打扮各異的人：賣藝的、挑擔的、推車的，原來是晁蓋帶著梁山好漢喬裝而來。李逵光著膀子，揮著兩把板斧從酒樓上跳下，殺開一條血路。眾人救出宋江、戴宗，在白龍廟聚義，又殺了黃文炳，一起上了梁山。	On execution day a crowd of strangers closed in around the ground: street performers, porters, men pushing barrows. They were Chao Gai and the Liangshan heroes in disguise. Li Kui, bare-chested, leapt from a wine house roof with two axes and cut a bloody path. They freed Song Jiang and Dai Zong, gathered at the White Dragon Temple, killed Huang Wenbing and all went up to Liangshan together.
 行刺包公	A Knife for Lord Bao
+行動力：氣下面那條細線。滿了就出一招，身法好的滿得快。剛的一招費得多，下手重；快的一招費得少，一轉眼就是兩下	Action: the thin line under your Vitality. When it is full you strike, and it fills faster for the nimble. A hard blow takes much of it and lands heavily; a quick one takes little, and two may come in a wink
 行樂圖	Pleasure Scroll
 行禮	pay respects
 行者	the Pilgrim
@@ -23370,6 +23377,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （斷線）	(disconnected)
 （明天再來）	 (again tomorrow)
 （是你自己想通的：交差時經驗和潛能多 {0}%）	(You found it out by yourself: {0}% more experience and potential when you report.)
+（會自己打：名字底下的細線是行動力，滿了就出一招。對手名下寫著他現在的打法：快打剛，剛破巧，巧制快。打法隨時可以換，下一招就算；不管它也行。氣快見底了，就按「逃走」。）	(It goes by itself: the thin line under a name is his action, and when it is full he strikes. Under his name stands the way he fights now: quick beats hard, hard beats feint, feint beats quick. Change your way whenever you like, and it counts from the next blow. Or never mind it. When your Vitality is nearly gone, tap Flee.)
 （有人插手，這一仗不算數。先退開，再一個人來。）	(Others joined in, so this fight does not count. Draw back, then come alone.)
 （朋友價，九折）	 (a friend's price: one tenth off)
 （正在攻打）	 (attacking)

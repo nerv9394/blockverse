@@ -95,6 +95,19 @@ function hitWord(dmg: number, max: number, weapon: boolean): string {
 /** For special moves (絕招): the move to use instead of a random one, and extra hit / damage in percent. */
 export interface StrikeOptions { move?: Move; hit?: number; dmg?: number; form?: Form }
 
+// 行動力 (owner 2026-12-26: 「行動力滿才出招，所以大力會多很動力，敏會攻擊細」): it fills every heartbeat, the faster the nimbler one is, and at AP_FULL one strikes. What a blow takes of it goes by its way and by the strength
+// behind it, and its harm goes by the same: a 剛 comes seldom and falls hard, a 快 comes often and is light. So no way is worth more than another by itself, only what it beats.
+export const AP_FULL = 100;
+const WEIGHT: Record<Form, number> = { gang: 1.35, kuai: 0.72, qiao: 1 };
+const within = (x: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, x));
+/** 行動力 won in one heartbeat. */
+export const paceOf = (f: { attrs: Attributes }): number => Math.round(AP_FULL * within(1 + (f.attrs.dex - 15) * 0.012, 0.84, 1.36));
+const brawn = (f: { attrs: Attributes }): number => within(1 + (f.attrs.str - 15) * 0.01, 0.88, 1.3);
+/** What a blow that goes this way costs him. */
+export const costOf = (f: { attrs: Attributes }, form: Form): number => Math.round(AP_FULL * WEIGHT[form] * brawn(f));
+/** How heavily it falls: as much as it costs, a little less for one who is quick. */
+const heft = (f: { attrs: Attributes }, form: Form): number => WEIGHT[form] * brawn(f) / within(1 + (f.attrs.dex - 15) * 0.008, 0.9, 1.22);
+
 /** How much more a's gear does to such a one as d, in percent. */
 export const versus = (a: Fighter, d: Fighter): number => (a.against ? Math.max(0, ...(d.tags ?? []).map((t) => a.against![t] ?? 0)) : 0);
 export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeOptions = {}): Blow {
@@ -170,7 +183,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
       }
     }
   }
-  dmg = Math.max(1, Math.floor((dmg - d.armor) * bodyFactor(d.m, "harm") * (1 + versus(a, d) / 100) * (1 + EDGE_DMG * edge)));
+  dmg = Math.max(1, Math.floor((dmg - d.armor) * bodyFactor(d.m, "harm") * (1 + versus(a, d) / 100) * (1 + EDGE_DMG * edge) * (opts.move ? 1 : heft(a, form))));
   if (d.m.ward) dmg = Math.max(1, Math.floor(dmg / 2)); // a 護身符
   d.m.qi.cur -= dmg;
   d.m.qi.eff = Math.max(0, d.m.qi.eff - Math.floor(dmg / (a.weapon ? 3 : 5)));

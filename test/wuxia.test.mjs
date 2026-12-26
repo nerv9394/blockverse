@@ -3626,7 +3626,7 @@ test("帝位: a rightful throne stays at peace under light taxes, but heavy ones
   const p = hero(g);
   const m = p.martial;
   const nextDay = () => { const d = clockAt(g.time).day; while (clockAt(g.time).day === d) g.apply({ type: "tick", player: "p" }); };
-  m.degrees = { 帝位: "huangdi" }; m.throne = { how: "shan", days: 0, tax: 10, unrest: 0, wave: 0 };
+  m.degrees = { 帝位: "huangdi" }; m.throne = { how: "shan", days: 0, tax: 10, unrest: 0, wave: 0 }; m.qi.max = m.qi.eff = m.qi.cur = 5000;
   nextDay(); nextDay();
   assert.equal(m.throne.unrest, 0);
   assert.ok(g.npcs.get("taofa").m?.fight?.target !== "p");

@@ -51,7 +51,7 @@ import { asEnded, choose, taleArrive, taleHint, taleSay, taleTick } from "./rule
 import { answerOf, bodyRules, catchCondition, conditionTick, drinkFrom, easily, hurtPools, mealOf, mealTick, performsOf, stagger, startMeal, unleash } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, deeper, lessonPot, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
-import { attackBasic, gainPot, phrase, strike, type Fighter } from "./combat.js";
+import { AP_FULL, attackBasic, costOf, gainPot, paceOf, phrase, strike, type Fighter } from "./combat.js";
 import { type Attributes } from "./character.js";
 
 import { t as tr, localize, names, said } from "./i18n.js";
@@ -2045,7 +2045,7 @@ export class Game {
     }
   }
 
-  /** One round: everyone in a fight strikes once, in a fixed order (players, then NPCs). */
+  /** One heartbeat: everyone in a fight gathers 行動力, and strikes as often as it allows, in a fixed order (players, then NPCs). */
   private combatRound(): void {
     const ids = [...this.players.keys(), ...this.npcs.keys()];
     for (const id of ids) {
@@ -2061,7 +2061,7 @@ export class Game {
     for (const id of ids) {
       const a = this.fighter(id);
       if (a?.m.windup && !a.m.fight) delete a.m.windup;
-      if (a && !a.m.fight && (a.m.lean || a.m.lastForm || a.m.used || a.m.spent)) { delete a.m.spent; delete a.m.lean; delete a.m.lastForm; delete a.m.streak; delete a.m.used; }
+      if (a && !a.m.fight && (a.m.ap !== undefined || a.m.lean || a.m.lastForm || a.m.used || a.m.spent)) { delete a.m.ap; delete a.m.spent; delete a.m.lean; delete a.m.lastForm; delete a.m.streak; delete a.m.used; }
       if (!a?.m.fight || a.m.faint || a.m.stun) continue;
       // knocked out by one's own 內力 thrown back (反震), here or in a 絕招
       if (a.m.qi.cur <= 0) { this.knockOut(a); continue; }
@@ -2084,28 +2084,33 @@ export class Game {
         dd = gd;
       }
       if (!a.player && dd.player) this.leanOn(a, dd);
-      if (a.player && a.m.spent) { delete a.m.spent; continue; }
-      if (a.player) a.m.streak = a.m.stance ? (a.m.streak ?? 0) + 1 : 0;
+      // what one does with this heartbeat's 行動力: nothing yet, one blow, or two quick ones
+      a.m.ap = Math.min(AP_FULL * 2.4, (a.m.ap ?? 40) + paceOf(a));
+      if (a.player && a.m.spent) { delete a.m.spent; a.m.ap -= AP_FULL; continue; }
       if (!a.player && this.npcPerform(a, dd)) continue;
-      const own = a.player && !barred(this, this.players.get(a.id), "art") ? easily(this, a, dd) : undefined;
-      if (own === undefined) {
-        const blow = strike(a, dd, () => this.rand());
-        this.fightText(a, d, blow.text);
-        if (blow.rebound && a.m.qi.cur <= 0) { this.knockOut(a); continue; }
-        if (blow.condition) this.fightText(a, d, C.conditions.get(blow.condition)?.start.replace(/\$N/g, "$n") ?? "");
-        if (!blow.hit) continue;
-      } else if (a.m.qi.cur <= 0) { this.knockOut(a); continue; } else if (!own) continue;
-      if (!kill && d.m.qi.cur < d.m.qi.max * (a.m.trial?.kind === "night" || d.m.trial?.kind === "night" || a.m.trial?.kind === "dream" || d.m.trial?.kind === "dream" ? NIGHT_END : 0.5)) {
-        delete a.m.fight;
-        if (d.m.fight?.target === a.id) delete d.m.fight;
-        this.fightText(a, d, tr("$n向後一跳，拱手說：「佩服佩服，是我輸了。」"));
-        { const pa = this.players.get(a.id), pd = this.players.get(d.id); if (pa) remember(this, d.id, pa, "won"); if (pd) remember(this, a.id, pd, "lost"); }
-      } else if (d.m.qi.eff <= 0) this.die(d, a);
-      else if (d.m.qi.cur <= 0) {
-        d.m.qi.cur = 0;
-        d.m.faint = FAINT_TICKS;
-        delete d.m.fight;
-        this.fightText(a, d, tr("$n腳下一軟，倒在地上，暈了過去。"));
+      for (let n = 0; n < 3 && a.m.ap >= AP_FULL && a.m.fight?.target === d.id && !a.m.faint && d.m.qi.cur > 0 && !dd.m.faint; n++) {
+        if (a.player) a.m.streak = a.m.stance ? (a.m.streak ?? 0) + 1 : 0;
+        const own = a.player && !barred(this, this.players.get(a.id), "art") ? easily(this, a, dd) : undefined;
+        if (own === undefined) {
+          const blow = strike(a, dd, () => this.rand());
+          a.m.ap -= costOf(a, a.m.lastForm ?? "qiao");
+          this.fightText(a, d, blow.text);
+          if (blow.rebound && a.m.qi.cur <= 0) { this.knockOut(a); continue; }
+          if (blow.condition) this.fightText(a, d, C.conditions.get(blow.condition)?.start.replace(/\$N/g, "$n") ?? "");
+          if (!blow.hit) continue;
+        } else { a.m.ap -= AP_FULL; if (a.m.qi.cur <= 0) { this.knockOut(a); continue; } if (!own) continue; }
+        if (!kill && d.m.qi.cur < d.m.qi.max * (a.m.trial?.kind === "night" || d.m.trial?.kind === "night" || a.m.trial?.kind === "dream" || d.m.trial?.kind === "dream" ? NIGHT_END : 0.5)) {
+          delete a.m.fight;
+          if (d.m.fight?.target === a.id) delete d.m.fight;
+          this.fightText(a, d, tr("$n向後一跳，拱手說：「佩服佩服，是我輸了。」"));
+          { const pa = this.players.get(a.id), pd = this.players.get(d.id); if (pa) remember(this, d.id, pa, "won"); if (pd) remember(this, a.id, pd, "lost"); }
+        } else if (d.m.qi.eff <= 0) this.die(d, a);
+        else if (d.m.qi.cur <= 0) {
+          d.m.qi.cur = 0;
+          d.m.faint = FAINT_TICKS;
+          delete d.m.fight;
+          this.fightText(a, d, tr("$n腳下一軟，倒在地上，暈了過去。"));
+        }
       }
     }
   }

@@ -47,7 +47,7 @@ export function dreamRules(g: Game, p: Player, a: Action): Result | undefined {
   d.skills = Object.fromEntries(["unarmed", "sword", "dodge", "parry", "force", "shangqingjian", "xuantianjian", "wuleifa"].map((id) => [id, { lv, pts: 0 }]));
   d.enabled = { sword: "shangqingjian", parry: "xuantianjian", force: "wuleifa" };
   d.maxNeili = d.neili = 6000; d.jiali = 0;
-  for (const k of ["qi", "jing", "shen"] as const) d[k].max = d[k].eff = d[k].cur = k === "qi" ? 6000 : 2500;
+  for (const k of ["qi", "jing", "shen"] as const) d[k].max = d[k].eff = d[k].cur = k === "qi" ? 9000 : 2500;
   p.inventory = { [SWORD]: 1 }; d.wield = SWORD;
   p.x = at.x; p.y = at.y;
   dress(s, C.npcs.get(s.id)!, DREAM_EXP, C.skills.get("longdanqiang")!, tr(DREAM_AS));

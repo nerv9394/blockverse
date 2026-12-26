@@ -70,6 +70,8 @@ export interface Martial {
   fight?: { target: string; kill: boolean };
   /** 剛 快 巧 (forms.ts): the way a player means to fight (missing: as it comes), kept from fight to fight. */
   stance?: Form;
+  /** 行動力 in this fight: one strikes when it is full (AP_FULL), and the blow uses some up, more for a heavy one (combat.ts). */
+  ap?: number;
   /** Of the fight at hand only: the way an NPC leans now and for how many rounds; the way of one's last blow; rounds a player has kept to one way;
    *  how often each 絕招 was used. */
   lean?: { f: Form; left: number };

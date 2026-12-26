@@ -27,6 +27,7 @@ export const THREAD: { id: string; sign: string; hou?: true }[] = [
 
 export const LONGLIFE: LongVolume[] = [
   { id: "wu", name: "習武", about: "有了力氣，要拿它做什麼？", notes: [
+    { quest: "ep-bangwai", line: "榜上三百六十五個名字。臺下的人，只想報一報自己的。" },
     { quest: "ep-chui", line: "二十年的擔子，早就把站樁教給他了。只是沒有人告訴他。" },
     { quest: "ld-4", line: "「在這裡我不做生意。」他有刀，沒有砍過人。" },
     { quest: "xin-1", line: "信不會錯，是人搬了。她換了個地方等。" },
@@ -81,6 +82,7 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "cs-shijie", line: "石階走到一半，重的不是腳。" },
   ] },
   { id: "cheng", name: "長成", about: "走得上去，也要走得回來。", notes: [
+    { quest: "ep-shen", line: "再下去一點，再下去一點。忘了要上來。" },
     { quest: "ep-disanjian", line: "看不見了，就聽。" },
     { quest: "ep-yishang", line: "他一寸也沒有長。她把最大的那件拆了，一針一針，改小。" },
     { quest: "meng-zai", line: "夢裡是飄上去的。這一回，是走上去的。" },

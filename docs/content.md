@@ -736,6 +736,11 @@ The owner asked for something to play for long, by chance and by collecting, out
   a number made of both names, so a new tale moves only a few).
 - `node tools/gallery.mjs [經驗] [pieces]`: how soon each picture comes and what it is worth. At 60,000 with 300 pieces: 賣油郎 and 三笑 three times in four, 桃園結義 or 萬仙陣 one in fifty.
 
+## Four for 宗師 (2026-12-26; data/leftover.ts, `ep-*`; owner: 「繼續」)
+- What the great days left behind: `ep-yige` 一個對一個 (350,000; 三國 虎牢關: a horse without a rider, and one who only ever lost to three; its name may be called), `ep-xiaomiao` 後面有旗竿的廟 (450,000; 西遊記: a small monkey
+  who was told not to move is still a temple), `ep-bangwai` 榜上沒有的人 (600,000; 封神: the dead who are not among the 365), `ep-shen` 海有多深 (800,000; 西遊記: since the iron is gone nobody can measure the sea; said aloud).
+  Three endings and one bout each, none of them needed; 27 to 43 in 100 at the errand's own 經驗. Two lines in 《長生錄》 (悟, 長成).
+
 ## Four for 130,000 to 250,000 (2026-12-26; data/sleeves.ts, `ep-*`; owner: 「先繼續」)
 - `ep-xiuzi` 空袖子 (130,000; 水滸 六和寺: 武松 boxes at night and leaves the place of the lost fist empty), `ep-yishang` 大一號的衣裳 (170,000; 西遊記: 羅剎女 sews her son a garment an inch longer each year, and he doesn't
   grow), `ep-wan` 第一百個碗 (200,000; 封神 雷震子, who won't come down to supper), `ep-disanjian` 沒有壞的弓 (250,000; 三國 黃忠: what is broken is to be said aloud to the bowmaker). Three endings each, one bout each,

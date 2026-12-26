@@ -139,7 +139,7 @@ export interface Martial {
   lore?: string[];
   endings?: string[];
   redo?: Record<string, number>;
-  trial?: { kind: "tower" | "dabi" | "spar" | "tale" | "night"; npc: string; n: number; quest?: string };
+  trial?: { kind: "tower" | "dabi" | "spar" | "tale" | "night" | "dream"; npc: string; n: number; quest?: string };
   tower?: number;
   dabi?: { week: number; round: number; won: number; until?: number };
   beaten?: string;

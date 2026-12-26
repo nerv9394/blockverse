@@ -4,6 +4,7 @@
 // now reads the character itself: each capped quantity is set against its cap, the worst ratio is its 系數, and above
 // CLAIM_SLACK it is refused, naming what is over. A save edited a little within the caps gets through; one with powers
 // beyond what its experience allows does not.
+import { laidBack } from "./rules/dream.js";
 import { soundGallery } from "./rules/gallery.js";
 import { C } from "./content.js";
 import { ATTR_TOTAL_MAX, checkName } from "./character.js";
@@ -106,6 +107,7 @@ export function claimHash(claim: Player): string {
 
 export function verifyImport(req: ImportRequest): Verdict {
   const claim = req.claim;
+  if (claim?.dream) { if (claim.dream.was && claim.dream.inv) laidBack(claim); else delete claim.dream; } // nobody is believed what he dreams
   const c = claim?.character;
   if (!c) return { ok: false, reason: tr("未建立角色。") };
   const bad = checkName(c.name);

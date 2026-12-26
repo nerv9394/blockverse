@@ -58,7 +58,7 @@ export interface Session {
 const CHAT_MAX = 200;
 /** What a guest may ask for. Not tick (only the host's clock moves time), not admit (host only). */
 const GUEST_ACTIONS = new Set<Action["type"]>(["move", "dig", "place", "craft", "create", "describe", "scene", "retire", "dazuo", "tuna", "sleep", "stance", "halt", "ask", "apprentice", "learn", "practice", "enable", "kill", "fight", "jiali", "exert",
-  "buy", "sell", "deposit", "withdraw", "wield", "wear", "unwield", "remove", "temper", "trial", "night", "picture", "think", "gift", "eat",
+  "buy", "sell", "deposit", "withdraw", "wield", "wear", "unwield", "remove", "temper", "trial", "night", "picture", "think", "dream", "gift", "eat",
   "quest", "report", "giveup", "dare", "say", "emote", "social",
   "get", "drop", "put", "give", "offer", "deal", "door", "perform", "answer", "choose", "fill",
   "follow", "team", "guard", "charge", "wimpy",
@@ -121,7 +121,7 @@ export class HostSession implements Session {
         // character brought in; and the room server, always the host, never had a branch apart, so it takes no copies at all
         const mine = m.mine;
         if (this.takeCopies && mine && mine.character && typeof mine.last === "number" && mine.last > (p.last ?? -1)
-          && verifyImport({ seed: "", playerId: uid, journal: [], claim: structuredClone(mine) }).ok) {
+          && !mine.dream && verifyImport({ seed: "", playerId: uid, journal: [], claim: structuredClone(mine) }).ok) {
           this.hostAction({ type: "restore", player: uid, name: mine.character.name, character: mine.character, inventory: mine.inventory ?? {},
             martial: mine.martial, x: mine.x, y: mine.y, last: mine.last });
         }

@@ -745,3 +745,12 @@ The owner asked for something to play for long, by chance and by collecting, out
 - `ep-jiu` 那杯酒 (25,000; 三國 溫酒斬華雄: the orderly warmed it three times), `ep-shige` 第十個 (28,000; 西遊記 流沙河: nine skulls with the same chipped tooth; said aloud), `ep-yaodai` 一條腰帶 (33,000; 封神演義 哪吒鬧海: 敖丙
   wants his sinew back, 李靖 never told the child that it is well sewn), `ep-jianming` 箭上的名字 (38,000; 水滸傳 曾頭市: why a name on the arrow? a poor man's arrows have to be picked up again; said aloud).
 - Three endings each, a bout in each that is never needed. Clues count only within their stage (`checkTale` says so): what a later stage asks for must be found in it.
+
+## 夢 (2026-12-26; data/dream.ts, rules/dream.ts)
+Owner: 「新建人物會不會有個夢回兩個宗師大戰，然後再開始」, 「可以 demo 後期玩法」.
+- The first character made in a browser begins with it (`blockverse.dreamt`); anybody may have it again from 更多 → 幫忙 「夢回那一戰」. 「醒來」 is always there.
+- Face to face with 白衣老人 on 雲臺峰; a bout of at most 26 heartbeats in a master's body with three 絕招 (one each of a string, a trick, thunder); three times he gathers himself, once for each of the answers; then
+  three sights on the way down (兵, 天宮, 龍椅), each with a line in brackets on what it takes; then the square.
+- What one is and has is laid aside (`Player.dream`) and put back whole on waking. A save holds the waking self; `verifyImport` believes nobody what he dreams. Four may dream at once (`mengren-1..4`); if none is free
+  one simply begins.
+- His last words, 「下一回，你得自己走上來」, are a promise: the bout is still to be fought by one who has come that far.

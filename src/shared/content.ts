@@ -34,6 +34,7 @@ import type { ConditionDef, LiquidDef } from "./rules/body.js";
 import type { TraitDef } from "./character.js";
 import type { VerbDef } from "./commands.js";
 import { galleryItems } from "./data/gallery.js";
+import { DREAM_FOLK } from "./data/dream.js";
 import { TILES } from "./data/tiles.js";
 import { OWN_SIGHTS, type OwnSight } from "./data/ownsights.js";
 import { LONGLIFE, THREAD, type LongVolume } from "./data/longlife.js";
@@ -172,7 +173,7 @@ export interface TopicDef { id: string; answer: string }
 /** The tile left behind after digging something out. */
 export const DUG_TILE = "dirt";
 
-const ALL_FOLK: NpcDef[] = [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...DOOR_FOES, ...CUP_FOES, ...BEAST_NOTE_FOLK];
+const ALL_FOLK: NpcDef[] = [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...DOOR_FOES, ...CUP_FOES, ...BEAST_NOTE_FOLK, ...DREAM_FOLK];
 
 export const C = {
   tiles: new Registry<TileDef>("tiles", TILES),

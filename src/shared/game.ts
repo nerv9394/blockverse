@@ -26,6 +26,7 @@ import { addGround, itemRules } from "./rules/items.js";
 import { amountOf, dropped, forged, keepStory, plainAgain, takeAny, gearOf, gearRules, isWorn, plain, putOn, takeOff, wornIds } from "./rules/gear.js";
 import { arenaRules, arenaTick } from "./rules/arena.js";
 import { findPiece, galleryGives, galleryRules, nearMan, nearQuest, taleOver, type PictureAction } from "./rules/gallery.js";
+import { dreamBeat, dreamRules, laidBack, type Dream } from "./rules/dream.js";
 import { NIGHT_END, nightGives, nightRules } from "./rules/nightroad.js";
 import { ORE, ORE_CHANCE, ORE_EXP } from "./data/gear.js";
 import { talkRules } from "./rules/talk.js";
@@ -120,6 +121,7 @@ export type Action =
   | { type: "night"; player: string; op: "start" | "take" | "back"; id?: string }
   | PictureAction
   | { type: "think"; player: string }
+  | { type: "dream"; player: string; op: "start" | "next" | "wake" }
   | { type: "gift"; player: string }
   | { type: "away"; player: string; n: number }
   | { type: "temper"; player: string; item: string }
@@ -234,6 +236,8 @@ export interface Player {
   news?: Memory[];
   /** 武者 stats; made with the character (and for older characters when loaded). */
   martial?: Martial;
+  /** Dreaming (rules/dream.ts): what one is and has, laid aside until one wakes. */
+  dream?: Dream;
   /** Game time of this player's own last action (not heartbeats): which copy of a character is newer after a fork. */
   last?: number;
   /** Player id this one walks after. */
@@ -624,7 +628,7 @@ export class Game {
     if (n) return this.fighter(n.s.id);
     const w = word.trim();
     for (const o of this.players.values()) {
-      if (o.id !== p.id && o.character && !o.gone && o.x === p.x && o.y === p.y && (o.character.name === w || o.id === w)) return this.fighter(o.id);
+      if (o.id !== p.id && o.character && !o.gone && !o.dream && o.x === p.x && o.y === p.y && (o.character.name === w || o.id === w)) return this.fighter(o.id);
     }
     return undefined;
   }
@@ -729,6 +733,8 @@ export class Game {
     }
     const kin = kinRules(this, p, a);
     if (kin) return kin;
+    const dream = dreamRules(this, p, a);
+    if (dream) return dream;
     if (a.type === "think") return thinkRules(this, p);
     const paint = galleryRules(this, p, a);
     if (paint) return paint;
@@ -1535,7 +1541,7 @@ export class Game {
     dareStart(this);
     this.combatRound();
     dareTick(this);
-    for (const pl of this.players.values()) arenaTick(this, pl);
+    for (const pl of this.players.values()) { if (pl.dream) dreamBeat(this, pl); else arenaTick(this, pl); }
     for (const pl of this.players.values()) rankTick(this, pl);
     this.wimpyRun();
     for (const n of this.npcs.values()) {
@@ -2085,7 +2091,7 @@ export class Game {
         if (blow.condition) this.fightText(a, d, C.conditions.get(blow.condition)?.start.replace(/\$N/g, "$n") ?? "");
         if (!blow.hit) continue;
       } else if (a.m.qi.cur <= 0) { this.knockOut(a); continue; } else if (!own) continue;
-      if (!kill && d.m.qi.cur < d.m.qi.max * (a.m.trial?.kind === "night" || d.m.trial?.kind === "night" ? NIGHT_END : 0.5)) {
+      if (!kill && d.m.qi.cur < d.m.qi.max * (a.m.trial?.kind === "night" || d.m.trial?.kind === "night" || a.m.trial?.kind === "dream" || d.m.trial?.kind === "dream" ? NIGHT_END : 0.5)) {
         delete a.m.fight;
         if (d.m.fight?.target === a.id) delete d.m.fight;
         this.fightText(a, d, tr("$n向後一跳，拱手說：「佩服佩服，是我輸了。」"));
@@ -2262,7 +2268,7 @@ export class Game {
       seed: this.world.seedText,
       gen: this.world.gen,
       edits: [...this.world.edits.entries()],
-      players: [...this.players.values()].map((p) => structuredClone(p)),
+      players: [...this.players.values()].map((p) => { const c = structuredClone(p); if (c.dream && !wire) laidBack(c); return c; }), // (what is put away is the waking self)
       scenes: [...this.scenes.entries()].map(([k, sc]) => [k, structuredClone(sc)]),
       journal: structuredClone(this.journal),
       damage: [...this.damage.entries()],

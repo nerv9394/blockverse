@@ -9,6 +9,7 @@ import { amountOf, gearOf, isWorn, slotOf, smithHere, temperOf } from "../shared
 import { ORE } from "../shared/data/gear.js";
 import { BEASTS, PICTURES, facePre, markPre } from "../shared/data/gallery.js";
 import { everyPiece, gradeName, likesText, givesText as picText, luckOf, oldTales, pictureGives, pictureName, seenOf, spare, talesOf, tiesText } from "../shared/rules/gallery.js";
+import { DREAM_SIGHTS } from "../shared/data/dream.js";
 import { BOONS } from "../shared/data/nightroad.js";
 import { EYE_MILES, nightEye, nightFarthest, nightLoad, nightMile, nightOdds } from "../shared/rules/nightroad.js";
 import { nextRung, rankIn, ranking, weekOf } from "../shared/rules/arena.js";
@@ -1571,6 +1572,7 @@ function onEventIn(e: SessionEvent): void {
         if (mapSig() !== lastMapSig) drawMap(); // people and beasts move about between your own steps
         refreshHere();
         riddleTick();
+        dreamTick();
         // set upon, or carried off beaten, with a menu open: it goes, so 逃走 is there and nobody left behind is still offered
         // (newcomer playtest 2026-12-22)
         const hit = fighting(), spot = `${me().x},${me().y}`;
@@ -1585,7 +1587,7 @@ function onEventIn(e: SessionEvent): void {
       if (e.mine) {
         // what is said when an errand is taken or reported is story: it stays until tapped (newcomer playtest 2026-12-22: the
         // menu closed with it, so nobody ever saw it)
-        if (e.message) out(e.message, a.type === "quest" || a.type === "report" || (a.type === "picture" && a.op === "again") ? "good tale" : "good");
+        if (e.message) out(e.message, a.type === "quest" || a.type === "report" || (a.type === "picture" && a.op === "again") || a.type === "dream" ? "good tale" : "good");
         tellPlace();
         // the next thing with a new master is to learn from him (newcomer's walk 2026-12-25: the way led straight on to the storyteller)
         if (a.type === "apprentice" && C.npcs.get(me().martial?.master ?? "")) out(tr("（往後想學本門武功，就回來找{0}，按「學…」；潛能就是用在這裡的。）", C.npcs.get(me().martial!.master!)!.name), "sys tale");
@@ -1594,6 +1596,7 @@ function onEventIn(e: SessionEvent): void {
         if (a.type === "report") window.setTimeout(remindBackup, 4000);
         if (a.type === "create" || a.type === "admit") { finishCreation(); return; }
         if (a.type === "retire") { save(); startWizard(); return; }
+        if (a.type === "dream") { showRoom(); showMain(); dreamOver(); if (a.op === "start" && !me().dream) dreamOver(); }
         if (a.type === "move" || a.type === "scene") showRoom(); else { drawMap(); refreshHere(); }
         showEvents(e.events);
       } else {
@@ -2537,7 +2540,7 @@ function moreChips(): void {
   setChips([
     ...sec(tr("我自己"), [cmd(tr("狀態"), "score"), cmd(tr("近來長進"), "gain"), cmd(tr("高手榜"), "rank"), cmd(tr("看四周"), "look"), ...(m.army ? [cmd(tr("兵馬"), "hp")] : [])]),
     ...(mode === "guest" ? sec(tr("離線以後"), [cmd(me().noStand ? tr("角色會消失・改為留下") : tr("角色留在鎮上・改為消失"), me().noStand ? "standin on" : "standin off")]) : []),
-    ...sec(tr("幫忙"), [cmd(tr("問軍師"), "advise", "primary"), cmd(tr("說明"), "help"), cmd(tr("指引"), "guide"), cmd(tr("脫困"), "recall")]),
+    ...sec(tr("幫忙"), [cmd(tr("問軍師"), "advise", "primary"), cmd(tr("說明"), "help"), cmd(tr("指引"), "guide"), cmd(tr("脫困"), "recall"), { label: tr("夢回那一戰"), onTap: () => { act({ type: "dream", player: ME, op: "start" }); } }]),
     ...sec(tr("遊戲"), [cmd(tr("誰在"), "who"), { label: tr("世界…"), onTap: () => { showMain(); openWorlds(); } },
       typingOn ? { label: tr("⌨ 收起打字"), cls: "kb", onTap: () => { setTyping(false); moreChips(); } } : { label: tr("⌨ 打字"), cls: "kb", onTap: () => setTyping(true) }]),
     back,
@@ -2830,6 +2833,7 @@ function mainChips(): Chip[] {
   const m = p.martial!;
   // what is here and now comes first: a fight, then the people in the room
   const now: Chip[] = [];
+  if (p.dream) return dreamChips(p, m);
   if (m.fight) {
     // a 絕招 is coming: how to meet it, before anything else
     if (game.fighter(m.fight.target)?.m.windup) for (const [how, label] of [["block", tr("招架")], ["evade", tr("閃避")], ["rush", tr("搶攻")]] as const) now.push({ label, cls: m.answer === (how === "evade" ? "dodge" : how) ? "primary answer" : "fight", onTap: () => run(how) });
@@ -2948,6 +2952,21 @@ function riddleChips(): void {
   thinking0 = { seq: menuSeq, key: riddleKey(r) };
 }
 const firstOf = (r: Riddle): string => { const w = tr(r.words![0]); return /^[a-z]/i.test(w) ? w[0] : [...w][0]; };
+/** In a dream (rules/dream.ts) there is only the dream to be done: his 絕招, an answer when one is wanted, on, or awake. */
+function dreamChips(p: Player, m: Martial): Chip[] {
+  const out0: Chip = { label: tr("醒來"), cls: "back", onTap: () => { act({ type: "dream", player: ME, op: "wake" }); } };
+  if (p.dream!.page) return [{ label: p.dream!.page < 0 ? tr("出劍") : p.dream!.page < DREAM_SIGHTS.length ? tr("往下掉") : tr("睜開眼睛"), cls: "primary", onTap: () => { for (const c of [...liveEl.children]) c.remove(); act({ type: "dream", player: ME, op: "next" }); } }, ...(p.dream!.page < DREAM_SIGHTS.length ? [out0] : [])];
+  if (m.fight && game.fighter(m.fight.target)?.m.windup) return [...(["block", "dodge", "rush"] as const).map((how): Chip => ({ label: how === "block" ? tr("招架") : how === "dodge" ? tr("閃避") : tr("搶攻"), cls: m.answer === how ? "stance on" : "fight", onTap: () => { act({ type: "answer", player: ME, how }); showMain(); } })), out0];
+  return [...performsOf(m).filter((x) => x.skill !== "sword").slice(0, 3).map((x, i): Chip => ({ label: x.p.name.length > 10 ? [tr("劍氣"), tr("龜蛇"), tr("天雷")][i] : x.p.name, cls: "fight", onTap: () => { run(`perform ${x.p.name}`); showMain(); } })), out0];
+}
+let dreamPage = -1;
+/** The dream turns its pages by itself (the bout is over, one has slept too long): the page follows. */
+function dreamTick(): void {
+  const at = me()?.dream ? me().dream!.page : -1;
+  if (at === dreamPage) return;
+  dreamPage = at; showRoom(); showMain();
+  if (at < 0) dreamOver();
+}
 /** One of the newcomer's own steps is in hand. */
 const nextGuideHeld = (m: Martial) => actives(m.quests).some((x) => C.quests.get(x.id)?.guide !== undefined);
 const folkHere = (p: Player) => game.npcsAt(p.x, p.y).map((n) => n.def);
@@ -2984,6 +3003,7 @@ function deckChips(): Chip[] {
 /** The deck's lower row: always these four, in these places; one that can do nothing now is dimmed and says why. */
 function footChips(p: Player): Chip[] {
   const m = p.martial!;
+  if (p.dream) return [];
   if (m.fight) {
     const med = Object.keys(p.inventory).filter((id) => p.inventory[id] > 0).map((id) => C.items.get(id)!).filter((it) => it?.food && (it.food.heal || it.food.qi));
     const best = med.sort((a, b) => (b.food!.heal ?? 0) + (b.food!.qi ?? 0) - (a.food!.heal ?? 0) - (a.food!.qi ?? 0))[0];
@@ -3674,6 +3694,17 @@ function finishCreation(): void {
   wizard = null;
   showView(view);
   cmdEl.placeholder = tr("輸入指令，例如 look、dig e、help");
+  save();
+  // one's first life here begins with a dream (rules/dream.ts); later ones may dream it from 更多
+  let dreamt = false; try { dreamt = !!localStorage.getItem("blockverse.dreamt"); localStorage.setItem("blockverse.dreamt", "1"); } catch { /* ignore */ }
+  if (!dreamt) { afterDream = begin; act({ type: "dream", player: ME, op: "start" }); return; }
+  begin();
+}
+/** What is to come when one wakes. */
+let afterDream: (() => void) | undefined;
+function dreamOver(): void { if (me()?.dream) return; const f = afterDream; afterDream = undefined; f?.(); }
+/** The first page of a life. */
+function begin(): void {
   out(tr("打 help 看指令，或者用下面的按鈕。不知道做什麼的時候，打「指引」（guide）。"), "sys");
   save();
   showRoom();
@@ -3773,7 +3804,7 @@ try { mapOn = localStorage.getItem("blockverse.mapside") !== "off"; } catch { /*
 let padOn = true;
 try { padOn = localStorage.getItem("blockverse.pad") !== "off"; } catch { /* ignore */ }
 /** The deck while one walks about: what to do now, the four doors under it, and the arrow keys on the right. A fight and the chat need no ways and take the whole width. */
-const walking = (): boolean => { const p = game?.players.get(ME); return !wizard && !!p?.character && !p.martial?.fight && view !== "chat"; };
+const walking = (): boolean => { const p = game?.players.get(ME); return !wizard && !!p?.character && !p.dream && !p.martial?.fight && view !== "chat"; };
 function layoutNav(): void {
   const deck = document.querySelector<HTMLElement>(".deck")!, on = walking();
   deck.classList.toggle("walk", on); deck.classList.toggle("fight", !on && !!game?.players.get(ME)?.martial?.fight && view !== "chat");

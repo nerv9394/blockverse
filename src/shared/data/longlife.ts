@@ -40,6 +40,7 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "cs-yikouqi", line: "打拳的老人說：練到頂，也不過是老得比別人慢一點。" },
   ] },
   { id: "shou", name: "求壽", about: "再給我三年。", notes: [
+    { quest: "bz-3", line: "牠見過很多人，記得幾個，不知道。" },
     { quest: "ep-xian", line: "六十八，六十五。「我這本書上，沒有寫來不及的。」" },
     { quest: "ep-li", line: "變了色的荔枝，裡頭還是甜的。牆腳那根芽，每年冬天死一次。" },
     { quest: "ep-lu", line: "「少年人的心做得長生藥嗎？」做不得。數孩子的人，倒是活得很久。" },
@@ -80,6 +81,7 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "cs-shijie", line: "石階走到一半，重的不是腳。" },
   ] },
   { id: "cheng", name: "長成", about: "走得上去，也要走得回來。", notes: [
+    { quest: "bz-5", line: "走了四百里，腿軟七次，到了。這一條，是抄不來的。" },
     { quest: "ep-zhong", line: "江上還有別人的爹。他敲了一整夜。" },
     { quest: "ep-liu", line: "為了他一個，要兩個人的命。他算了一天，算不過來，就不走了。" },
     { quest: "ep-yun", line: "他不怕黑。他怕有一天，自己做什麼事，都先低頭看一看。" },

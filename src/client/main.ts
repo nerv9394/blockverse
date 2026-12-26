@@ -166,6 +166,8 @@ function fightMode(): void {
   fightEndTimer = window.setTimeout(() => { document.body.classList.remove("fighting"); for (const c of [...liveEl.children]) if (!c.classList.contains("tale")) c.remove(); }, FIGHT_LINGER);
 }
 const isSpeech = (el: HTMLElement): boolean => el.classList.contains("learnt") || /[：，]「|: ?["“']/.test(el.textContent ?? "");
+/** A notice goes, and what waited behind it has its place. */
+function leave(c: HTMLElement): void { c.classList.add("gone"); window.setTimeout(() => { c.remove(); wholeLive(); }, 400); }
 function mirror(p: HTMLElement): void {
   const c = p.cloneNode(true) as HTMLElement;
   c.onclick = p.onclick;
@@ -176,7 +178,7 @@ function mirror(p: HTMLElement): void {
   mirrors.set(p, c);
   liveEl.append(c);
   // a story stays until tapped, in a fight too (how one was beaten: newcomer playtest 2026-12-22)
-  if (c.classList.contains("tale")) { c.classList.add("stay"); c.onclick = p.onclick ?? (() => { c.classList.add("gone"); window.setTimeout(() => c.remove(), 400); }); }
+  if (c.classList.contains("tale")) { c.classList.add("stay"); c.onclick = p.onclick ?? (() => { leave(c); }); }
   fightMode();
   if (fightPanel || document.body.classList.contains("fighting")) {
     while (liveEl.childElementCount > FIGHT_LINES) liveEl.firstElementChild!.remove();
@@ -193,18 +195,18 @@ function mirror(p: HTMLElement): void {
   const long = (c.textContent?.length ?? 0) / (locale() === "en" ? 2.5 : 1);
   if (c.classList.contains("box") || c.classList.contains("tale") || long > 120) {
     c.classList.add("stay");
-    c.onclick = p.onclick ?? (() => { c.classList.add("gone"); window.setTimeout(() => c.remove(), 400); });
+    c.onclick = p.onclick ?? (() => { leave(c); });
     wholeLive();
     return;
   }
   if (c.classList.contains("thinking")) return; // goes when the answer comes (pendOff)
   // what someone says is to be read (owner 2026-12-23: 「回答跳走太快」): in a talk it waits for your next words, else it has six to twenty seconds by its length
   const words = isSpeech(c) || !fighting() && ofSomeoneHere(c.textContent ?? "");
-  if (words) c.onclick = p.onclick ?? (() => { c.classList.add("gone"); window.setTimeout(() => c.remove(), 400); });
+  if (words) c.onclick = p.onclick ?? (() => { leave(c); });
   if (words && talkTo) return;
   if (words) { reading.set(c, Math.max(12_000, Math.min(45_000, 6000 + long * 280))); return; }
   const ms = Math.min(5000, LIVE_MS + Math.max(0, long - 20) * 40) * (fighting() ? 1.5 : 1);
-  window.setTimeout(() => { c.classList.add("gone"); window.setTimeout(() => c.remove(), 400); }, ms);
+  window.setTimeout(() => { leave(c); }, ms);
 }
 /** Words of others, and how long each may still be read. The time runs only while the line is in sight: not under a menu, nor behind a newer line, nor with the page in the
  *  background (owner 2026-12-26: 「主動對話還是消失太快」: a short word had six seconds, and a step or a menu took it away at once). */
@@ -214,7 +216,7 @@ window.setInterval(() => {
     if (!c.isConnected) { reading.delete(c); continue; }
     if (document.hidden || c.classList.contains("cut") || c.classList.contains("aside") || talkTo) continue;
     if (left > 500) { reading.set(c, left - 500); continue; }
-    reading.delete(c); c.classList.add("gone"); window.setTimeout(() => { c.remove(); wholeLive(); }, 400);
+    reading.delete(c); leave(c);
   }
 }, 500);
 /** What somebody here does of himself (「老卒數著駱駝…」) is read like a word of his. */
@@ -235,7 +237,7 @@ function clearNotices(): void {
 function noticesBack(): void {
   const all = liveEl.querySelectorAll(".aside");
   for (const c of all) c.classList.remove("aside");
-  if (all.length) wholeLive();
+  wholeLive(); // (under a menu there was less room)
 }
 /** A new command of yours: what was live becomes history only. Only what somebody said of himself is left for twelve seconds; on leaving he and his words stay behind. */
 function freshLive(input = ""): void {
@@ -2425,18 +2427,20 @@ function wholeLive(): void {
   if (!all.length) return;
   const style = getComputedStyle(liveEl), max = parseFloat(style.maxHeight), limit = (style.maxHeight.endsWith("%") ? (liveEl.parentElement!.clientHeight * max) / 100 : max) - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
   // one that waits for a tap is being read: what is muttered meanwhile never takes its place
-  const newest = all.filter((x) => x.classList.contains("stay") && !x.classList.contains("gone")).pop() ?? all[all.length - 1];
+  // Of several, all from one tap, the first is read first: an errand's story lay hidden behind the line with its 座標 (seen 2026-12-26); what follows stands under it if there is room for both, else it comes when the story is tapped away
+  const stays = all.filter((x) => x.classList.contains("stay") && !x.classList.contains("gone")), newest = stays[0] ?? all[all.length - 1];
+  const after = stays.slice(1).reduce((n, x) => n + x.offsetHeight + 6, 0), pads = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+  const most = sceneEl.hidden ? limit : Math.round(document.querySelector(".views")!.getBoundingClientRect().bottom - sceneEl.getBoundingClientRect().top) - pads, tail = after && newest.scrollHeight + after + 14 <= most ? after + 6 : 0;
   // what stays until it is tapped away may lie over the people meanwhile, up to the name of the place, as far as it needs: two lines and a half of an answer are no
   // answer (owner 2026-12-26: 「王教頭問打法 會有一半被擋左」). They are there again when it goes.
   let room = limit;
-  if (newest.classList.contains("stay") && newest.scrollHeight + 6 > limit && $("popup").hidden && !sceneEl.hidden) {
-    const most = Math.round(document.querySelector(".views")!.getBoundingClientRect().bottom - sceneEl.getBoundingClientRect().top), pads = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
-    newest.style.maxHeight = "none"; room = Math.max(limit, Math.min(most - pads, newest.offsetHeight + 8)); liveEl.style.maxHeight = `${Math.ceil(room + pads)}px`; newest.style.maxHeight = "";
+  if (newest.classList.contains("stay") && newest.scrollHeight + 6 + tail > limit && $("popup").hidden && !sceneEl.hidden) {
+    newest.style.maxHeight = "none"; room = Math.max(limit, Math.min(most, newest.offsetHeight + 8 + tail)); liveEl.style.maxHeight = `${Math.ceil(room + pads)}px`; newest.style.maxHeight = "";
   }
   // one still too long is read by scrolling, from its first line
-  if (newest.classList.contains("stay") || newest.offsetHeight > room) { newest.style.maxHeight = `${Math.max(60, Math.floor(room))}px`; newest.style.overflowY = "auto"; newest.scrollTop = read.get(newest) ?? 0; moreBelow(newest); newest.onscroll = () => moreBelow(newest); }
+  if (newest.classList.contains("stay") || newest.offsetHeight > room) { newest.style.maxHeight = `${Math.max(60, Math.floor(room - tail))}px`; newest.style.overflowY = "auto"; newest.scrollTop = read.get(newest) ?? 0; moreBelow(newest); newest.onscroll = () => moreBelow(newest); }
   let used = newest.offsetHeight + 6;
-  for (const p of all.reverse()) if (p !== newest) { used += p.offsetHeight + 6; if (used > room) p.classList.add("cut"); }
+  for (const p of [...stays.slice(1), ...all.filter((x) => !stays.includes(x)).reverse()]) if (p !== newest) { used += p.offsetHeight + 6; if (used > room) p.classList.add("cut"); }
 }
 
 /** The dock: 武功 背包 任務 地圖 更多, the open one lit. */

@@ -651,6 +651,11 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - A lesson took 8 to 27 精 whatever one's rank, so at 1,049 經驗 1,084 潛能 lay unspent. `lessonCost(attrs, exp)`: three tenths up to 1,000 經驗, the whole from 8,000, a straight line between; books too.
 - The red button says 專心學… and goes on until the 精 is gone (about 24 lessons), up to 3,000 經驗, then offers sleep at one's master's. It stops where one's arts are three quarters of what one's 經驗 allows.
 
+## 補註: five hunts (2026-12-26; data/beastnotes.ts, `bz-1..5`)
+- 補註的書生 (陽穀縣 縣前客店) writes notes to the 《山海經》 and has seen none of its beasts. In a row, 12,000 to 20,000 經驗: 食鐵 (貘, 巴郡城外), 鳴如鼓 (豬婆龍, 江州城外), 其皮可為甲 (老兕, 桃花溪), 掩鼻 (白狼, 翠屏山, by night), 最後一條 (駁, 牧野; he comes along).
+  Each beast can be fought (65, 60, 55, 50, 40 in 100 at the errand's own 經驗) or met another way, for which one must have looked first; then one says what the note should be, and that is its ending. The last gives the 補註本 (charm, 招架 6).
+- The beasts are older and stronger ones than those of the same kinds in the wild (data/countryfolk.ts), and have their moves.
+
 ## Four for the middle years (2026-12-26; data/days.ts, `ep-*`)
 - Between 12,000 and 20,000 經驗 there were four errands in all. `ep-chui` 矮三寸的拳 (7,000; 水滸 武大郎), `ep-zhong` 第一百零九下 (11,000; 寒山寺, after 張繼's poem; a riddle answered aloud), `ep-zhuang` 燒莊那一晚 (13,000; 水滸 史進: one thing
   out of the fire, against the clock; empty hands are an ending too), `ep-ling` 巡山的鈴 (16,000; 西遊記 小鑽風 gives notice, and may go to 武大郎 or to 寒山寺). Three bouts, each may be left: about 80, 45 and 45 in 100 (the ruffian is hungry).

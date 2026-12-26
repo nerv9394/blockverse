@@ -28,7 +28,7 @@ This file holds the rules. The details are in docs/; read the one you need befor
 - 凡人篇: 《三俠五義》, 唐傳奇, 《水滸傳》, 《三國演義》; 修仙篇: 《西遊記》, 《封神演義》; beasts from 《山海經》; side stories from any
   classical novel, and side errands may cross over. One timeless 江湖, no forced chronology.
 - Episodes follow the originals. A two-sided one gets two opposed errands (`against`); 正 and 邪 are two ways, neither the bad one.
-- Stories and riddles never gate progress. Hints, not answers: a hint never spells a riddle out. But whom to ask, with which word, and which chapter to look up are told straight (rules/whom.ts, owner 2026-12-27). Newcomers are helped, the rest is
+- Stories and riddles never gate progress. Hints, not answers: a hint never spells a riddle out. But whom to ask, with which word, and which chapter to look up are told straight (rules/whom.ts, owner 2026-12-27). An errand whose people tell little of what went before has its story in data/before.ts (tested). Newcomers are helped, the rest is
   for finding out.
 - Status 2026-12-26: 545 errands, and every one of the 486 chapters of the fifteen 話本 has something to do: an errand, or a small thing done on the
   spot (`act`). Do not write errands only to fill a count. A chapter's room must be reachable without doing any errand.

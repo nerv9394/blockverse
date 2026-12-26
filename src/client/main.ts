@@ -26,7 +26,7 @@ import type { Gives, ItemDef } from "../shared/content.js";
 import { SENTENCE, helpTopic, parse, parseNumber, teachWord, verbOf, type Guess } from "../shared/commands.js";
 import { HELP_TOPICS } from "../shared/data/help.js";
 import { C } from "../shared/content.js";
-import { type SaveData, Game, NOTE_KINDS, canStep, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
+import { localizeAction, type SaveData, Game, NOTE_KINDS, canStep, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
 import { BEATS, FORM_NAME } from "../shared/forms.js";
 import { QUEST_MAX, actives, grown, closerOf, type ActiveQuest, type QuestDef } from "../shared/quests.js";
 import type { SagaChapter, SagaDef } from "../shared/data/sagas.js";
@@ -1640,14 +1640,14 @@ let briefed = false, justTaken = "";
 function briefText(q: QuestDef, x?: ActiveQuest): string {
   const s = storySoFar(q), n = C.npcs.get(q.giver), book = chapterOf(q), held = x ?? { id: q.id, progress: 0 }, r = q.reward, pay = grown(r, me().martial!.exp), part = (h: string, t?: string) => (t ? tr("【{0}】", h) + "\n" + t : "");
   const got = [pay.exp ? tr("經驗 {0}", pay.exp) : "", pay.pot ? tr("潛能 {0}", pay.pot) : "", r.money ? formatMoney(r.money) : "", ...(r.item ? [r.item] : []).concat(r.items ?? []).map((i) => C.items.get(i.id)?.name ?? "")].filter(Boolean).join(tr("、"));
-  return [part(tr("來龍去脈"), [s.after ? tr("接著「{0}」之後的事。", s.after) : "", s.told ?? "", book ? tr("（這是《{0}》「{1}」那一回。）", book.book, book.title) : ""].filter(Boolean).join("\n")), part(tr("{0}託你", n?.name ?? ""), q.intro), part(tr("要做的事"), game.goalOf(q, held.progress, me().martial!) + placeOf(q) + pointers(q, held, true)), got ? part(tr("報酬"), got) : ""].filter(Boolean).join("\n\n");
+  return [part(tr("來龍去脈"), [s.after ? tr("接著「{0}」之後的事。", s.after) : "", s.before ? tr(s.before) : "", s.told ?? "", book ? tr("（這是《{0}》「{1}」那一回。）", book.book, book.title) : ""].filter(Boolean).join("\n")), part(tr("{0}託你", n?.name ?? ""), q.intro), part(tr("要做的事"), game.goalOf(q, held.progress, me().martial!) + placeOf(q) + pointers(q, held, true)), got ? part(tr("報酬"), got) : ""].filter(Boolean).join("\n\n");
 }
 function chapterChip(q: QuestDef, back1: () => void): Chip[] {
   for (const s of C.sagas.list()) { const i = s.chapters.findIndex((c) => c.quests?.includes(q.id)); if (i >= 0) return [{ label: tr("先讀這一回"), onTap: () => { menuTitle = tr(s.chapters[i]!.title); popNote = tr(s.chapters[i]!.text); setChips([{ ...subBack(back1), cls: "back taking" }]); } }]; }
   return [];
 }
-function briefing(a: Extract<Action, { type: "ask" | "quest" }>): boolean {
-  const p = me(), n = p.character && !p.martial?.fight && !p.dream ? game.findNpc(p, a.target)?.def : undefined; if (!n || n.beast) return false;
+function briefing(a0: Extract<Action, { type: "ask" | "quest" }>): boolean {
+  const a = localizeAction(a0) as typeof a0, p = me(), n = p.character && !p.martial?.fight && !p.dream ? game.findNpc(p, a.target)?.def : undefined; if (!n || n.beast) return false;
   const topic = a.type === "ask" ? a.topic.trim().slice(0, 60) : undefined, q = game.wouldTake(p, n, topic === undefined || QUEST_WORDS.includes(topic.toLowerCase()) || QUEST_WORDS.includes(localize(topic)) ? undefined : topic); if (!q || !!q.repeat && !!p.martial?.quests?.done[q.id]) return false;
   const show = (): void => {
     menuTitle = q.name; popNote = briefText(q); sheetResult = "";

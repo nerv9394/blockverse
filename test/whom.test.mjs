@@ -14,3 +14,8 @@ test("what an errand is about is known before it is taken (owner 2026-12-27: 「
   for (const q of C.quests.list()) { const n = C.npcs.get(q.giver), s = storySoFar(q); if (s.told) told++; if (!q.askTopic || !g.npcs.has(n.id) || n.night !== undefined) continue; p.martial.quests = { done: {}, list: [] }; if (!g.questOpen(p, q)) continue; const w = q.askTopic.split("|")[0], would = g.wouldTake(p, n, w); assert.equal(p.martial.quests.list.length, 0, "nothing taken yet"); const at = g.npcs.get(n.id); p.x = at.x; p.y = at.y; if (!g.npcsAt(p.x, p.y).some((x) => x.def.id === n.id)) continue; g.apply({ type: "ask", player: "p", target: n.ids[0], topic: w }, 0); const got = p.martial.quests.list?.[0]?.id; assert.equal(got, would?.id, q.id); if (got) same++; }
   assert.ok(told > 300 && same > 150, `${told} ${same}`);
 });
+test("the short ones have how it came about, in both languages", async () => {
+  const { BEFORE } = await import("../dist/shared/data/before.js"), { LOCALE_EN } = await import("../dist/shared/data/locale_en.js"), { storySoFar } = await import("../dist/shared/rules/whom.js"); assert.ok(Object.keys(BEFORE).length >= 167);
+  for (const [id, t] of Object.entries(BEFORE)) { assert.ok(C.quests.has(id), id); assert.ok(LOCALE_EN.dict[t], id); assert.ok([...t].length <= 130, id); }
+  const len = (s) => [...(s ?? "")].length; for (const q of C.quests.list()) if (!q.repeat && q.guide === undefined) { const s = storySoFar(q); assert.ok(s.before || s.told && len(s.told) + len(q.intro) >= 80, `${q.id}: says too little before it is taken`); }
+});

@@ -2415,7 +2415,7 @@ function isRecordId(v: string): boolean {
   return C.items.has(v) || C.skills.has(v) || C.npcs.has(v) || C.liquids.has(v) || C.quests.has(v) || C.recipes.has(v);
 }
 
-function localizeAction(a: Action): Action {
+export function localizeAction(a: Action): Action {
   if (LOCAL_SKIP.has(a.type)) return a;
   let out: Record<string, unknown> | null = null;
   for (const f of LOCAL_FIELDS) {

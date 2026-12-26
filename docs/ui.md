@@ -343,6 +343,7 @@ used there, or on the one with the red thing. If all fits, all is shown, without
 - Over the first question (你叫什麼名字？) stand the languages, each by its own name (`langRow`). The browser's language is still the one it opens in.
 
 ## Before one says yes (owner 2026-12-27: 「有一種接不上的感覺，是否看了 npc 對白才接任務，或者要有一些前置，否則一頭霧水，不知是要做什麼」)
+An errand whose people say little beforehand has its story in `src/shared/data/before.ts` (167 of them, 2026-12-27), first under 來龍去脈: who they are, what happened, why one is asked; after the original, never the answer. The test in whom.test.mjs asks it of every new errand. What is typed goes through `localizeAction` first, so the page also opens when a name is typed in another language than the screen's.
 What a person answers about a matter is written in his `ask`, but asking had always put the errand in one's hands at once, with only its `intro` said: the first half of the story was never heard. Now 問… or 接任務 opens a page (`briefing` in main.ts, `Game.wouldTake`, `storySoFar` in rules/whom.ts): 來龍去脈 (the errand before, his answer, the chapter),
 託你 (`intro`), 要做的事 (goal, 座標, whom to ask), 報酬; then 接下, 先讀這一回 or 再想想. The same page is kept under 任務 → the errand → 來龍去脈. An errand one has done before is taken without it. The rules are as they were: `ask` and `quest` still take it, the page stands before them.
 `pointers` says straight whom to ask with which word, where a foe, a seller or a digging place is, and which chapter to look up (「就去問誰，或者上網找」).

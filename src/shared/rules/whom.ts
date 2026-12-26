@@ -3,6 +3,7 @@
 import { C } from "../content.js";
 import type { Game, Player } from "../game.js";
 import { closerOf, type ActiveQuest, type QuestDef } from "../quests.js";
+import { BEFORE } from "../data/before.js";
 import type { NpcDef } from "../npcs.js";
 
 export interface Whom { npc: NpcDef; topic?: string; x: number; y: number; for: "word" | "foe" | "ware" | "drop" | "done" }
@@ -37,7 +38,7 @@ export function whomToAsk(g: Game, p: Player, q: QuestDef, act: ActiveQuest): Wh
 /** The book and the chapter it is from. (Those of no book are the game's own, and nowhere to be found.) */
 export function chapterOf(q: QuestDef): { book: string; title: string } | undefined { for (const s of C.sagas.list()) for (const c of s.chapters) if (c.quests?.includes(q.id)) return { book: s.name, title: c.title }; return undefined; }
 /** How it came to this, before one says yes: what the one done before came to, and what he answers when asked about the matter. Nothing that is not already in the records. */
-export function storySoFar(q: QuestDef): { after?: string; told?: string } {
+export function storySoFar(q: QuestDef): { before?: string; after?: string; told?: string } {
   const n = C.npcs.get(q.giver), words = q.askTopic?.split("|") ?? [], told = Object.entries(n?.ask ?? {}).find(([k]) => k.replace(/^~/, "").split("|").some((x) => words.includes(x)))?.[1], was = q.needs ? C.quests.get(q.needs) : undefined;
-  return { ...(was ? { after: was.name } : {}), ...(typeof told === "string" && told !== q.intro ? { told } : {}) };
+  return { ...(BEFORE[q.id] ? { before: BEFORE[q.id] } : {}), ...(was ? { after: was.name } : {}), ...(typeof told === "string" && told !== q.intro ? { told } : {}) };
 }

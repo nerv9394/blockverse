@@ -154,3 +154,21 @@ test("陣形: each of three beats one and loses to one, 圓 calms both sides; fo
   const { parseCommand } = await import("../dist/shared/commands.js"); if (parseCommand) for (const [w, f] of [["變陣 雁行", "yan"], ["array wedge", "zhui"]]) { const c = parseCommand(w, "p"); if (c?.action) assert.equal(c.action.form, f); }
 });
 test("a picture of the player's own for every people and sex", async () => { const { existsSync } = await import("node:fs"); for (const r of C.races.list()) for (const s of ["m", "f"]) assert.ok(existsSync(new URL(`../public/ink/h-${r.id}-${s}.webp`, import.meta.url)), r.id); });
+
+test("同行 can be hurt: he steps out by himself, may be called back and sent in again, and struck down he is carried off, at a cost (owner 2026-12-27: 「代打可能要考慮到會唔會被殺」)", () => {
+  const { g, p, m, n } = duel("mate"); const say = []; const run = (a) => { const r = g.apply({ player: "p", ...a }, 0); say.push(...(r.events ?? []).map((e) => e.text)); return r; };
+  delete m.fight; delete n.m.fight; m.virtue = 500; const z = g.npcs.get("zhanzhao"); p.x = z.x; p.y = z.y; assert.ok(run({ type: "hire", target: "展昭" }).ok);
+  p.x = n.x; p.y = n.y; run({ type: "tick" }); run({ type: "kill", target: "呼延灼" }); run({ type: "tick" }); assert.equal(z.m.fight?.target, "huyanzhuo", "he joins in");
+  assert.ok(run({ type: "allyfight", how: "back" }).ok); assert.ok(!z.m.fight); run({ type: "tick" }); assert.ok(!z.m.fight, "he stays out"); assert.notEqual(n.m.fight?.target, "zhanzhao");
+  assert.ok(run({ type: "allyfight", how: "on" }).ok); run({ type: "tick" }); assert.ok(z.m.fight, "in again");
+  z.m.qi.cur = Math.floor(z.m.qi.max * 0.2); run({ type: "tick" }); assert.ok(!z.m.fight && m.ally.out === "hurt", "hurt, he steps out"); assert.ok(!run({ type: "allyfight", how: "on" }).ok, "not yet");
+  z.m.qi.cur = z.m.qi.eff = z.m.qi.max; run({ type: "tick" }); run({ type: "tick" }); assert.ok(!m.ally.out && z.m.fight, "well enough, he comes back");
+  const v = m.virtue; g.die(g.fighter("zhanzhao"), g.fighter("huyanzhuo")); assert.ok(!m.ally && !z.ally && z.dead > 90); assert.equal(m.virtue, v - 30);
+});
+
+test("the picture is told what goes across by itself: a flying sword, 劍氣, a 法寶; and only one who has the art fights aloft", async () => {
+  const { aloft } = await import("../dist/shared/rules/xian.js"); const { g, p, m, tick } = duel("far"); m.cultivator = true; m.neili = m.maxNeili = 9000; m.skills.sword = { lv: 200, pts: 0 }; p.inventory.tiejian = 1; m.wield = "tiejian";
+  assert.equal(aloft(m, "sword"), undefined, "good with a sword is not enough"); m.skills.yujian = { lv: 200, pts: 0 }; assert.equal(aloft(m, "sword"), "sword"); assert.equal(aloft(m, undefined), undefined, "no sword in hand");
+  m.enabled = { sword: "yujian" }; let far = ""; for (let i = 0; i < 12 && !far; i++) far = tick().find((e) => e.blow?.from === "p")?.blow.far ?? ""; assert.equal(far, "sword");
+  p.inventory.fantianyin = 1; const c = (g.apply({ type: "use", player: "p", item: "fantianyin" }, 0).events ?? []).find((e) => e.cast); assert.ok(c); assert.deepEqual([c.cast.how, c.cast.at, c.cast.hurts], ["strike", "huyanzhuo", true]);
+});

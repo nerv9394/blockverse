@@ -1,7 +1,7 @@
 // Browser client: a MUD-style text screen. Typed or tapped commands become Actions;
 // everything shown is read from the shared game state.
 import { readyMoves, showMove } from "./flash.js";
-import { beat, blowSeen, closeArena, drawArena, drawArmies, endArena, foeCard, moreBtn, openArena, picked as onFoe, type How, type One, type Side } from "./arena.js";
+import { beat, blowSeen, castSeen, closeArena, drawArena, drawArmies, endArena, foeCard, moreBtn, openArena, picked as onFoe, type How, type One, type Side } from "./arena.js";
 import { gearOfNpc, gearOfPlayer } from "./soul.js";
 import { wornIds } from "../shared/rules/gear.js";
 import { chapterOf, storySoFar, wayTo, whomToAsk } from "../shared/rules/whom.js";
@@ -34,11 +34,11 @@ import { degreeNames, virtueName, formatMoney, healthWord, rankOf, type Martial,
 import { TICK_MS, clockAt, formatClock, skyLine, weatherLine, weatherSeen } from "../shared/time.js";
 import { bedPrice, npcLabel, npcTopics, teachesAfter, type NpcDef } from "../shared/npcs.js";
 import { lessonCost, artLevel, basicSkills, isBasic, pointsFor, skillName } from "../shared/skills.js";
-import { FLY_NEILI } from "../shared/rules/xian.js";
+import { FLY_NEILI, aloft } from "../shared/rules/xian.js";
 import { effLevel, canRaise } from "../shared/martial.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
 import { hostRoom, joinRoom, joinServerRoom, newRoomCode, peerAvailable, roomServer } from "./net.js";
-import { actKey } from "../shared/rules/saga.js";
+import { ACT_POT, actKey } from "../shared/rules/saga.js";
 import { performsOf } from "../shared/rules/body.js";
 import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
 import { rumours } from "../shared/rules/rumour.js";
@@ -211,7 +211,7 @@ function duelTick(): void {
     else for (let i = 0; i < 4; i++) for (const o of all) { if (team.has(o)) continue; const near = [team.get(at0(o) ?? ""), ...[ME, ...all].filter((x) => at0(x) === o).map((x) => team.get(x))], a = near.includes("me"), b = near.includes("foe"); if (a || b) team.set(o, a && b ? "x1" : a ? "foe" : "me"); }
     const one = (id: string): One | undefined => {
       const f = game.fighter(id); if (!f) return undefined; const o = game.players.get(id), n = here.find((x) => x.s.id === id), def = n?.def ?? C.npcs.get(id), way = (f.player ? f.m.stance : f.m.lean?.f) ?? f.m.lastForm, t = f.m.fight?.target ?? "", w = way ? tr(FORM_NAME[way]) : "";
-      return { id: id === ME ? "me" : id, name: f.name, side: team.get(id) ?? "foe", share: share(f.m.qi), at: t === ME ? "me" : t, down: !!f.m.faint, windup: !!f.m.windup, gear: o ? gearOfPlayer(o.character!.race, f.weapon, wornIds(o.martial).filter((x) => o.inventory[x] > 0).map((x) => C.items.get(x)!).filter(Boolean)) : gearOfNpc({ ...def!, name: n?.s.as ?? def!.name }, f.weapon), way, wayWord: /^[a-z]/i.test(w) ? w[0]!.toUpperCase() : w, light: !!f.m.enabled.dodge || (f.m.skills.dodge?.lv ?? 0) >= 60 };
+      return { id: id === ME ? "me" : id, name: f.name, side: team.get(id) ?? "foe", share: share(f.m.qi), at: t === ME ? "me" : t, down: !!f.m.faint, windup: !!f.m.windup, gear: o ? gearOfPlayer(o.character!.race, f.weapon, wornIds(o.martial).filter((x) => o.inventory[x] > 0).map((x) => C.items.get(x)!).filter(Boolean)) : gearOfNpc({ ...def!, name: n?.s.as ?? def!.name }, f.weapon), way, wayWord: /^[a-z]/i.test(w) ? w[0]!.toUpperCase() : w, light: !!f.m.enabled.dodge || (f.m.skills.dodge?.lv ?? 0) >= 60, mount: def?.mount, stuck: !!f.m.stun, air: def?.mount ? undefined : aloft(f.m, f.weapon?.kind) ?? (def && !o ? (whoOf(def) === "xian" ? "cloud" : whoOf(def) === "qin" ? "wings" : undefined) : undefined) };
     };
     const list = [...new Set([ME, foe.id, ...(ring.length ? ring : all.filter((x) => team.has(x)))])].slice(0, 12).map(one).filter((x): x is One => !!x), mates = ring.length ? 0 : list.filter((x) => x.side === "me").length - 1, foes = list.length - 2 - mates;
     duel = { id: foe.id, at, mine: share(m.qi), his: share(foe.m.qi), faint: !!m.faint, ...(ring.length ? { ring: m.melee?.won ?? 0 } : {}) };
@@ -219,7 +219,7 @@ function duelTick(): void {
     // what each fights with: the art he strikes by, and those he blocks and steps aside by
     const artsOf = (f: Fighter): string => { const b = attackBasic(f), nm = (id: string) => C.skills.get(f.m.enabled[id] ?? "")?.name; return [b ? tr("攻 {0}", nm(b.id) ?? b.name) : "", nm("parry") ? tr("守 {0}", nm("parry")) : "", nm("dodge") ? tr("身 {0}", nm("dodge")) : ""].filter(Boolean).join("　"); };
     drawArena({ name: p.character!.name, pic: heroPic(p), share: duel.mine, word: tr("氣 {0}　內 {1}", `${Math.max(0, Math.floor(m.qi.cur))}/${m.qi.max}`, Math.floor(m.neili)), form: mine && tr(FORM_NAME[mine]), beats: !!mine && !!his && BEATS[mine] === his, down: !!m.faint, ap: m.ap ?? 40, pace: paceOf(mate), arts: artsOf(mate), ...(mates ? { more: mates } : {}) },
-      { name: npc?.s.as ?? npc?.def.name ?? foe.name, pic: who?.character ? heroPic(who) : `p-${whoOf({ ...(npc?.def ?? C.npcs.get(foe.id)!), ...(npc?.s.as ? { name: npc.s.as } : {}) })}`, share: duel.his, word: healthWord(foe.m.qi), form: his && tr(FORM_NAME[his]), beats: !!mine && !!his && BEATS[his] === mine, windup: !!foe.m.windup, down: !!foe.m.faint, ap: foe.m.ap ?? 40, pace: paceOf(foe), arts: artsOf(foe), side: team.get(foe.id), ...(foes ? { more: foes } : {}) }, list, foe.id); newBeat = false;
+      { name: npc?.s.as ?? npc?.def.name ?? foe.name, pic: who?.character ? heroPic(who) : `p-${whoOf({ ...(npc?.def ?? C.npcs.get(foe.id)!), ...(npc?.s.as ? { name: npc.s.as } : {}) })}`, share: duel.his, word: healthWord(foe.m.qi), form: his && tr(FORM_NAME[his]), beats: !!mine && !!his && BEATS[his] === mine, windup: !!foe.m.windup, down: !!foe.m.faint, ap: foe.m.ap ?? 40, pace: paceOf(foe), arts: artsOf(foe), side: team.get(foe.id), ...(foes ? { more: foes } : {}) }, list, foe.id, (id) => { const f = game.fighter(id); return !!f && !f.m.faint && !game.npcs.get(id)?.dead; }); newBeat = false;
     return;
   }
   const act = m.battle && m.army ? actives(m.quests).find((x) => x.id === m.battle) : undefined, q = act && C.quests.get(act.id);
@@ -1579,7 +1579,9 @@ function showEvents(events: GameEvent[] | undefined): void {
     if (e.channel && tunedOff.has(e.channel)) continue;
     if (e.from && ignored.has(e.from)) continue;
     if (e.channel === "tell" && e.to === ME && e.from) lastTeller = e.from;
-    if (e.blow && duel && !duel.over) blowSeen({ from: e.blow.from === ME ? "me" : e.blow.from, to: e.blow.at === ME ? "me" : e.blow.at, how: e.blow.form as How, end: e.blow.end, big: (e.blow.grade ?? 0) > 1, name: hearsOther ? hear(e.blow.name) : e.blow.name, by: hearsOther ? hear(e.blow.by) : e.blow.by });
+    if (e.blow && duel && !duel.over) blowSeen({ from: e.blow.from === ME ? "me" : e.blow.from, to: e.blow.at === ME ? "me" : e.blow.at, how: e.blow.form as How, end: e.blow.end, big: (e.blow.grade ?? 0) > 1, name: hearsOther ? hear(e.blow.name) : e.blow.name, by: hearsOther ? hear(e.blow.by) : e.blow.by, ...(e.blow.far ? { far: e.blow.far } : {}) });
+    if (e.cast) { const it = C.items.get(e.cast.item), n = it?.name ?? ""; if (duel && !duel.over) castSeen({ from: e.cast.from === ME ? "me" : e.cast.from, ...(e.cast.at ? { to: e.cast.at === ME ? "me" : e.cast.at } : {}), name: n, glyph: /[一-鿿]$/.test(n) ? n.at(-1)! : "✦", how: e.cast.how, hurts: e.cast.hurts }); }
+    if (!e.text) continue;
     if (e.blow && !e.side && duel && !duel.over) { sink = logEl; try { out(e.text, "say"); } finally { sink = null; } continue; } // two others at each other: seen on the line, told in the log
     if (e.side) { outBlow(e.text, e.side, e.art); if (e.art && view === "here") showMove(hearsOther ? { ...e.art, name: hear(e.art.name) } : e.art, e.side === "me"); continue; }
     if (e.scene && e.to === ME) { out(e.text, "good tale"); continue; }
@@ -2788,9 +2790,9 @@ function sagaLinks(s: SagaDef, c: SagaChapter): HTMLElement[] {
   if (c.act) {
     const ch = s.chapters.indexOf(c), p = me(), done = m.acts?.includes(actKey(s, ch));
     const spot = game.world.places.findRoom(c.room);
-    if (game.world.placeAt(p.x, p.y)?.room === c.room) row(tr(done ? "✓ 親手試過：{0}" : "親手試一試：{0}", tr(c.act.do)), sagaButton(tr(done ? "再試" : "試試"), "", () => { $("sagaSheet").hidden = true; act({ type: "saga", player: me().id, op: "act", id: s.id, ch }); }));
-    else if (done) row(tr("✓ 親手試過：{0}", tr(c.act.do)));
-    else if (spot) row(tr("親手試一試：到了這裡才行（座標 {0}）", coordText(spot.x, spot.y)));
+    if (game.world.placeAt(p.x, p.y)?.room === c.room) row(done ? tr("✓ 做過了：{0}", tr(c.act.do)) : tr("你就在故事發生的地方，可以跟著做一件小事：{0}（第一次做，潛能 +{1}）", tr(c.act.do), ACT_POT), sagaButton(tr(done ? "再做一次" : "照著做"), "", () => { $("sagaSheet").hidden = true; act({ type: "saga", player: me().id, op: "act", id: s.id, ch }); }));
+    else if (done) row(tr("✓ 做過了：{0}", tr(c.act.do)));
+    else if (spot) row(tr("走到故事發生的地方（座標 {0}），可以跟著做一件小事：{1}", coordText(spot.x, spot.y), tr(c.act.do)));
   }
   for (const qid of c.quests ?? []) {
     const q = C.quests.get(qid);
@@ -3006,7 +3008,7 @@ function mainChips(): Chip[] {
   }
   if (m.busy || drill) now.push({ label: drill ? tr("停止苦練") : tr("停止"), cls: "fight", onTap: () => { if (m.busy) run("halt"); else { stopRepeat(); showMain(); } } });
   if (m.journey) now.push({ label: m.journey.how === "jiao" ? tr("下轎") : tr("下馬"), cls: "fight", onTap: () => run("halt") });
-  if (m.ally) { const an = C.npcs.get(m.ally.npc); if (an) now.push({ label: tr("請{0}回去", an.name), onTap: () => run("unhire") }); }
+  if (m.ally) { const an = C.npcs.get(m.ally.npc); if (an) now.push(m.fight ? { label: m.ally.out ? tr("{0}再上", an.name) : tr("叫{0}退下", an.name), cls: "fight", onTap: () => { act({ type: "allyfight", player: ME, how: m.ally!.out ? "on" : "back" }); showMain(); } } : { label: tr("請{0}回去", an.name), onTap: () => run("unhire") }); }
   if (!m.fight && (m.trial?.kind === "melee" || !m.trial && ringAt(game, p) && !ringAt(game, p)!.on)) now.push(...meleeChips());
   // 陣形, each with what it beats
   if (m.battle) for (const f of ARRAYS) now.push({ label: tr(ARRAY_BUTTON[f]), cls: (m.army?.form ?? "fang") === f ? "stance on" : "stance", onTap: () => { act({ type: "array", player: ME, form: f }); showMain(); } });

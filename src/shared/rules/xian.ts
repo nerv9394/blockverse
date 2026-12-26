@@ -4,7 +4,7 @@ import { artLevel, useArt } from "../skills.js";
 import type { Action, Game, Player, Result } from "../game.js";
 import { t as tr } from "../i18n.js";
 import { REALM_LINES } from "../data/longlife.js";
-import { effLevel, neiliCap, pressInto, skillLevel } from "../martial.js";
+import { effLevel, neiliCap, pressInto, skillLevel, type Martial } from "../martial.js";
 
 /** 最大真元 kept after a failed 天劫, in percent. */
 export const TRIBULATION_KEEP = 80;
@@ -17,6 +17,10 @@ export const TRIBULATION_HIT = 18;
 export const FLY_NEILI = 60;
 export const TRANSFORM_NEILI = 30;
 export const TRANSFORM_TICKS = 40;
+/** On what he fights aloft: his flying sword in hand, or a cloud. */
+export function aloft(m: Martial, kind?: string): "sword" | "cloud" | undefined {
+  const can = C.skills.filter((s) => !!s.fly && (m.skills[s.id]?.lv ?? 0) > 0 && artLevel(m, s.id) >= s.fly!); return can.some((s) => s.weapon && s.weapon === kind) ? "sword" : can.some((s) => !s.weapon) ? "cloud" : undefined;
+}
 /** What you may turn into (just words: the beasts no longer see a person). */
 const SHAPES = ["一隻麻雀", "一隻蜜蜂", "一棵松樹", "一塊石頭", "一隻小狐狸", "一個樵夫", "一隻蝴蝶", "一縷青煙"];
 
@@ -138,6 +142,7 @@ function useCharm(g: Game, p: Player, id: string): Result {
     p.inventory[id] -= 1;
     if (!p.inventory[id]) delete p.inventory[id];
   }
+  if (m.fight) g.emit({ at: [p.x, p.y], text: "", cast: { from: p.id, ...(foe && (c.stun || c.dmg) ? { at: foe.id } : {}), item: id, how: c.stun || c.dmg ? (!c.keep ? "paper" : c.dmg ? "strike" : "bind") : "self", hurts: !!c.dmg } });
   const said: string[] = [c.keep ? tr("你運起真元，祭起{0}！", it.name) : tr("你捏著{0}唸了幾句咒語，往前一拋，符紙無火自燃！", it.name)];
   if (foe && c.stun) { foe.m.stun = Math.max(foe.m.stun ?? 0, c.stun); said.push(tr("{0}全身一僵，動彈不得！", foe.name)); }
   if (foe && c.dmg) { foe.m.qi.cur -= c.dmg; foe.m.qi.eff = Math.max(0, foe.m.qi.eff - Math.floor(c.dmg / 3)); said.push(tr("一道火光打在{0}身上，燒得他慘叫一聲（氣 -{1}）！", foe.name, c.dmg)); }

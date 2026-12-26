@@ -70,6 +70,8 @@ export interface NpcDef {
   /** Comes along and fights at your side for a while (rules/ally.ts; owner 2026-12-16: 名、利、權 three ways):
    *  `fame`: asked by one whose 正邪 is at least `virtue` (it costs `virtue` of it, a debt of honour);
    *  `money`: hired for `price` 文, then `fee` (else a third of it) every hour of play; `power`: called by one holding `degree` (using the office for one's own fights adds taint). */
+  /** What he rides in a fight, for the picture (client/arena.ts). */
+  mount?: "horse" | "tiger" | "donkey";
   ally?: { way: "fame" | "money" | "power"; virtue?: number; price?: number; fee?: number; degree?: string; ticks?: number };
   /** Raises troops for you (`recruit`, 募兵): `price` 文 a man; `cap` men at most (else your posts' troops); `needQuest`
    *  done first (else `refuse`). */

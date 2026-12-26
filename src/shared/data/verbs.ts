@@ -104,6 +104,8 @@ export const VERBS: VerbDef[] = [
   { id: "sedan", words: ["坐轎", "僱轎", "乘轎", "sedan"] },
   { id: "ride", words: ["騎馬", "租馬", "僱馬", "ride"] },
   { id: "hire", words: ["hire", "邀同行", "邀請", "僱用", "調派", "同行"] },
+  { id: "allyback", words: ["allyback", "退下", "叫他退下"] },
+  { id: "allyon", words: ["allyon", "助陣", "上來幫忙"] },
   { id: "unhire", words: ["unhire", "散夥", "解僱", "分道揚鑣", "分手"] },
   { id: "buythrone", words: ["buythrone", "收買人心", "買皇位", "買龍椅"] },
   { id: "tax", words: ["tax", "稅率", "加稅", "減稅", "收稅"] },

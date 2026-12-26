@@ -69,7 +69,9 @@ export function bodyFactor(m: Martial, of: "attack" | "guard" | "harm"): number 
 }
 
 /** How a blow went, for the screen: its way, the move or the art it is of, how it ended, and the art it was met with. */
-export interface Told { form: Form; name: string; end: "hit" | "block" | "dodge"; by: string; grade?: number }
+export interface Told { form: Form; name: string; end: "hit" | "block" | "dodge"; by: string; grade?: number;
+  /** It goes across by itself: the sword that flies (御劍), 劍氣 off a great art of a weapon, or a spell. For the screen only. */
+  far?: "sword" | "qi" | "spell" }
 export interface Blow {
   told: Told;
   /** Text with $N (attacker) and $n (defender) still in it. */
@@ -137,7 +139,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
   learn(a, basic?.id);
   learn(a, sp?.id);
 
-  const told = (end: Told["end"], by = ""): Told => ({ form, end, by, name: (/「([^」]{1,10})」/.exec(move.text)?.[1]) ?? sp?.name ?? basic?.name ?? "" });
+  const told = (end: Told["end"], by = ""): Told => ({ form, end, by, name: (/「([^」]{1,10})」/.exec(move.text)?.[1]) ?? sp?.name ?? basic?.name ?? "", ...(sp?.fly && a.weapon ? { far: "sword" as const } : {}) });
   // dodge
   const dodgeSp = special(d, "dodge");
   const guardDown = (d.m.berserk ? 0.7 : 1) * bodyFactor(d.m, "guard");

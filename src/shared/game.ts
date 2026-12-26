@@ -39,7 +39,7 @@ import { cricketRules } from "./rules/cricket.js";
 import { diceRules } from "./rules/dice.js";
 import { fishingRules } from "./rules/fishing.js";
 import { journeyTick, noteStation, travelRules } from "./rules/travel.js";
-import { allyRules, allyTick, part } from "./rules/ally.js";
+import { allyRules, allyTick, part, ALLY_HEALS, allyFell } from "./rules/ally.js";
 import { loseThrone, takeThrone, throneDay, throneRules } from "./rules/throne.js";
 import { newRoad } from "./rules/roads.js";
 import { tread } from "./rules/atlas.js";
@@ -204,6 +204,8 @@ export type Action =
   /** 同行: bring a companion NPC along (rules/ally.ts), or send it home. */
   | { type: "hire"; player: string; target: string }
   | { type: "unhire"; player: string }
+  /** 同行: call him out of the fight, or let him fight again (rules/ally.ts). */
+  | { type: "allyfight"; player: string; how: "back" | "on" }
   /** 帝位 (rules/throne.ts): buy the throne, set the tax rate, step down. */
   | { type: "buythrone"; player: string }
   | { type: "tax"; player: string; rate: number }
@@ -287,6 +289,8 @@ export interface GameEvent {
   art?: { name: string; form: Form; grade: Grade; hits: number; easy?: boolean };
   /** Who struck whom, by which art, what the other did against it and with what. For the screen only. */
   blow?: Told & { from: string; at: string };
+  /** A 法寶 or 符 sent up in a fight, and at whom. For the screen only: such a line has no text. */
+  cast?: { from: string; at?: string; item: string; how: "strike" | "bind" | "self" | "paper"; hurts: boolean };
   /** A chapter of a 話本 reached (`ch`, or -1 for the book's opening at the storyteller): the screen opens it to read. */
   saga?: { id: string; ch: number };
   /** A scene of a story told to one player (a 迷題 come true, a chapter's small thing): it stays on the screen until tapped. */
@@ -2223,7 +2227,9 @@ export class Game {
   /** (also used by rules/*) */
   die(d: Fighter, a: Fighter): void {
     { const pa = this.players.get(a.id); if (pa && !d.player) remember(this, d.id, pa, "killed"); }
-    if (!d.player || this.npcs.get(a.id)?.dare?.by !== d.id) this.fightText(a, d, tr("$n慘叫一聲，倒在地上，抽搐了幾下就沒了聲息。"));
+    const mateOf = !d.player ? this.players.get(this.npcs.get(d.id)?.ally ?? "") : undefined;
+    if (mateOf) this.fightText(a, d, tr("$n再也撐不住，一口血噴了出來，直挺挺地倒了下去。"));
+    else if (!d.player || this.npcs.get(a.id)?.dare?.by !== d.id) this.fightText(a, d, tr("$n慘叫一聲，倒在地上，抽搐了幾下就沒了聲息。"));
     const killer = a.player ? this.players.get(a.id) : undefined;
     if (killer && !d.player) this.react("death", killer, { skip: d.id, victim: C.npcs.get(d.id) });
     for (const id of [...this.players.keys(), ...this.npcs.keys()]) {
@@ -2266,12 +2272,12 @@ export class Game {
     }
     // a companion who falls is gone from your side
     const fallen = !d.player ? this.npcs.get(d.id)?.ally : undefined;
-    if (fallen) { const emp = this.players.get(fallen); if (emp?.martial?.ally?.npc === d.id) delete emp.martial.ally; delete this.npcs.get(d.id)!.ally; }
+    if (fallen) allyFell(this, d.id, fallen);
     if (!d.player) {
-      for (const dr of C.npcs.get(d.id)?.drops ?? []) if (this.rand() < dr.chance) addGround(this, d.x, d.y, dropped(dr.item, this.rand()), dr.count ?? 1);
+      for (const dr of fallen ? [] : C.npcs.get(d.id)?.drops ?? []) if (this.rand() < dr.chance) addGround(this, d.x, d.y, dropped(dr.item, this.rand()), dr.count ?? 1);
       if (d.weapon && d.m.exp >= ORE_EXP && this.rand() < ORE_CHANCE) addGround(this, d.x, d.y, ORE, 1);
       const s = this.npcs.get(d.id)!;
-      s.dead = C.npcs.get(d.id)?.respawn ?? RESPAWN_TICKS;
+      s.dead = (C.npcs.get(d.id)?.respawn ?? RESPAWN_TICKS) * (fallen ? ALLY_HEALS : 1);
       delete s.m; delete s.dare;
       return;
     }

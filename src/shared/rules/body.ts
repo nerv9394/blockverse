@@ -118,9 +118,10 @@ export function unleash(g: Game, me: Fighter, first: Fighter, p: PerformDef, eas
   const seen = easy ? 0 : Math.min(STALE_MAX, me.m.used?.[p.name] ?? 0), less = seen * STALE + (easy ? EASY_LESS : 0);
   if (me.m.fight && !easy) (me.m.used ??= {})[p.name] = (me.m.used[p.name] ?? 0) + 1;
   if (seen) g.fightText(me, first, tr("（這一招$n已經見過，有了防備）"));
+  const from = C.skills.get(me.m.enabled[attackBasic(me)?.id ?? ""] ?? ""), far = from?.fly && me.weapon ? "sword" as const : !me.weapon ? from?.cultivator ? "spell" as const : undefined : me.weapon.kind !== "archery" && (art.grade > 1 || from?.cultivator) ? "qi" as const : undefined;
   for (let i = 0; i < (p.hits ?? 1); i++) {
     const blow = strike(me, foe, () => g.rand(), { hit: (p.hit ?? 0) - less, dmg: (p.dmg ?? 0) - less + weightOf(p), form: performForm(p) });
-    g.fightText(me, foe, blow.text, undefined, { ...blow.told, name: p.name, grade: art.grade });
+    g.fightText(me, foe, blow.text, undefined, { ...blow.told, name: p.name, grade: art.grade, ...(far ? { far } : {}) });
     if (blow.hit) { hits += 1; art.hits = hits; }
     if (blow.condition) g.fightText(me, foe, C.conditions.get(blow.condition)?.start.replace(/\$N/g, "$n") ?? "");
     foe = g.fighter(foe.id);

@@ -338,6 +338,15 @@ used there, or on the one with the red thing. If all fits, all is shown, without
 - At the end 勝 or 敗, then the page after four seconds, or at a tap or a step.
 
 
+### How they move (owner 2026-12-27: 「攻擊不要飄來飄去，應該是慢走位、快攻擊，可以攻到別人身後，要回身，敵人攻才大動作迴避，這才有攻防感」)
+- This goes before what is said above of leaping and floating. Between blows they stand on the ground and walk (`range`): slowly, a step nearer, a step back, never drifting; the weapon alone tells the way. A blow is a slow step in, then about a tenth of a second. Where a blow or a dodge ends, there one stays (`settle`): nobody glides back.
+- Not blocked, 快 and 巧 often go through and out behind his back (`over`); the other stands with his back to him for a third of a second and then turns (`turn`, `face`). Blocked, one is stopped before him. Only the picture knows of backs, the rules do not.
+- Only as it comes at him does one leap clear (`evade`): a somersault back, up over one who rushes through, or, without 輕功, flat aside.
+- `GameEvent.blow.far`: the sword of 御劍術 flies by itself, comes round and returns to the hand; a great 絕招 of a weapon sends 劍氣; a great art of an immortal without weapon a ball of ink. `GameEvent.cast`: a 法寶 rises, grows over his head with its last character in it, and falls; a binding one leaves rings round him as long as he is held (`stuck`); one for oneself hangs over one's head; a 符 flies burning.
+- Aloft (`aloft` in rules/xian.ts): on the flying sword for one who has learnt the art, on a cloud for one with 筋斗雲 and for immortals, birds on their wings. Those on the ground leap up to them, and they swoop down.
+- `NpcDef.mount`: generals the originals set on a horse, 趙公明 on his tiger, 張果老 on his donkey. A rider always rides through. For the picture only.
+- 同行 hurt steps out of the fight (he walks off the line; one who is felled bursts), can be called back and sent in again, and struck down is carried off for four times as long, at a cost (rules/ally.ts).
+
 ## The language first (owner 2026-12-26: 「新玩一開始可以先選語言？」)
 - The questions begin right under the tabs, on the picture made paler; the quarter of the page that stood empty over them is gone (owner 2026-12-26: 「開人物中上的空位沒必要」).
 - Over the first question (你叫什麼名字？) stand the languages, each by its own name (`langRow`). The browser's language is still the one it opens in.

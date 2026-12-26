@@ -65,7 +65,7 @@ export function sagaGuest(g: Game, p: Player): boolean {
 }
 
 /** The first time a chapter's small thing is done (`SagaChapter.act`) teaches a little. */
-const ACT_POT = 20;
+export const ACT_POT = 20;
 /** Kept in `Martial.acts` by book and title as written, whatever language this copy speaks. */
 export function actKey(s: SagaDef, i: number): string { return `${s.id}:${asWritten("sagas", s).chapters[i].title}`; }
 
@@ -73,7 +73,7 @@ function doAct(g: Game, p: Player, s: SagaDef, i: number, c: SagaChapter): void 
   const m = p.martial!, k = actKey(s, i);
   const first = !m.acts?.includes(k);
   if (first) { (m.acts ??= []).push(k); gainPot(m, ACT_POT); }
-  g.emit({ to: p.id, text: c.act!.text + (first ? "\n" + tr("（《{0}》第 {1} 回・{2}：你親手試過了，潛能 +{3}）", s.name, i + 1, c.title, ACT_POT) : ""), scene: true });
+  g.emit({ to: p.id, text: c.act!.text + (first ? "\n" + tr("（《{0}》第 {1} 回・{2}：你跟著做了一遍，潛能 +{3}）", s.name, i + 1, c.title, ACT_POT) : ""), scene: true });
 }
 
 /** p said or did something: is it the small thing of a chapter that happened here? */

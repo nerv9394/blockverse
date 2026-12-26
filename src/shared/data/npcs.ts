@@ -1154,7 +1154,7 @@ export const NPCS: NpcDef[] = [
     },
   },
   {
-    id: "zhaogongming", name: "趙公明", ids: ["zhao gongming", "zhaogongming"], gender: "male", tags: ["修士"],
+    id: "zhaogongming", mount: "tiger", name: "趙公明", ids: ["zhao gongming", "zhaogongming"], gender: "male", tags: ["修士"],
     desc: "一位黑面濃鬚的道人，頭戴鐵冠，手執鋼鞭，身旁臥著一隻黑虎。他是峨眉山羅浮洞的截教散仙。",
     home: { room: "ja_zhao" },
     greet: "趙公明拍拍黑虎的頭：「別怕，牠不咬人。」",
@@ -1167,7 +1167,7 @@ export const NPCS: NpcDef[] = [
   },
   // ---------- 汜水關 and 長坂坡 (world generation 13; 《三國演義》) ----------
   {
-    id: "guanyu", name: "關羽", title: "美髯公", ids: ["guan yu", "guanyu", "yunchang"], gender: "male", tags: ["俠客"],
+    id: "guanyu", mount: "horse", name: "關羽", title: "美髯公", ids: ["guan yu", "guanyu", "yunchang"], gender: "male", tags: ["俠客"],
     desc: "一員大將，身長九尺，髯長二尺，面如重棗，唇若塗脂，丹鳳眼，臥蠶眉，相貌堂堂，威風凜凜，正在燈下讀《春秋》。",
     home: { room: "sg_tent" },
     drops: [{ item: "yanyuedao", chance: 0.2 }],
@@ -1198,7 +1198,7 @@ export const NPCS: NpcDef[] = [
     reward: { exp: 600 }, respawn: 600,
   },
   {
-    id: "zhaoyun", name: "趙雲", title: "常山趙子龍", ids: ["zhao yun", "zhaoyun", "zilong"], gender: "male", tags: ["俠客"],
+    id: "zhaoyun", mount: "horse", name: "趙雲", title: "常山趙子龍", ids: ["zhao yun", "zhaoyun", "zilong"], gender: "male", tags: ["俠客"],
     desc: "一員白袍小將，身長八尺，濃眉大眼，闊面重頤，渾身血染，白袍都紅了，卻依然神色鎮定。",
     home: { room: "cb_zhao" },
     drops: [{ item: "yajiaoqiang", chance: 0.2 }],
@@ -1216,7 +1216,7 @@ export const NPCS: NpcDef[] = [
     teachAfter: { quest: "cb-jiuzhu", skills: ["longdanqiang"] },
   },
   {
-    id: "zhangfei", name: "張飛", title: "燕人張翼德", ids: ["zhang fei", "zhangfei"], gender: "male", tags: ["俠客"],
+    id: "zhangfei", mount: "horse", name: "張飛", title: "燕人張翼德", ids: ["zhang fei", "zhangfei"], gender: "male", tags: ["俠客"],
     desc: "一員黑臉大將，豹頭環眼，燕頷虎鬚，聲若巨雷，勢如奔馬，橫著一條丈八蛇矛立在橋上。",
     home: { room: "cb_bridge" },
     greet: "張飛環眼一瞪：「你是哪邊的？」",
@@ -1796,7 +1796,7 @@ export const NPCS: NpcDef[] = [
     skills: {}, exp: 500,
   },
   {
-    id: "chaigui", name: "柴桂", title: "小梁王", ids: ["chai gui", "chaigui", "xiao liangwang"], gender: "male", tags: ["惡霸"],
+    id: "chaigui", mount: "horse", name: "柴桂", title: "小梁王", ids: ["chai gui", "chaigui", "xiao liangwang"], gender: "male", tags: ["惡霸"],
     desc: "一個穿著蟒袍的年輕王爺，手提一桿金槍，騎在高頭大馬上，神氣十足，看誰都不順眼。",
     home: { room: "dj_field" },
     greet: "小梁王用槍尖指著你：「你也想跟本王爭狀元？」",
@@ -2122,7 +2122,7 @@ export const NPCS: NpcDef[] = [
     teachAfter: { quest: "dh-guohai", skills: ["staff", "tieguaizhang"] },
   },
   {
-    id: "zhangguolao", name: "張果老", unranked: true, ids: ["zhang guolao", "zhangguolao"], gender: "male", tags: ["俠客"],
+    id: "zhangguolao", mount: "donkey", name: "張果老", unranked: true, ids: ["zhang guolao", "zhangguolao"], gender: "male", tags: ["俠客"],
     desc: "一個白鬍子老頭兒，倒騎著一匹白紙驢，手敲魚鼓簡板，在仙島上悠哉悠哉。",
     home: { room: "dh_penglai" },
     greet: "張果老倒騎著驢，回頭笑道：「好哇！凡人之中，也有渡得過海的！」",
@@ -2384,7 +2384,7 @@ export const NPCS: NpcDef[] = [
     skills: { spear: 120, dodge: 100, parry: 100 }, exp: 200_000,
   },
   {
-    id: "qinqiong", name: "秦瓊", title: "秦叔寶", ids: ["qin qiong", "qinqiong", "shubao"], gender: "male", tags: ["俠客"],
+    id: "qinqiong", mount: "horse", name: "秦瓊", title: "秦叔寶", ids: ["qin qiong", "qinqiong", "shubao"], gender: "male", tags: ["俠客"],
     ally: { way: "fame", virtue: 150 },
     desc: "一個面如淡金的漢子，身材魁偉，腰懸一對熟銅鐧，人稱「賽專諸，似孟嘗」。他如今是濟南府的捕頭。",
     home: { room: "cy_qin" },
@@ -3113,7 +3113,7 @@ export const NPCS: NpcDef[] = [
     skills: { sword: 80, dodge: 70, parry: 70 }, exp: 200_000,
   },
   {
-    id: "xiahoudun", name: "夏侯惇", title: "盲夏侯", ids: ["xiahou dun", "元讓"], gender: "male", tags: ["俠客"],
+    id: "xiahoudun", mount: "horse", name: "夏侯惇", title: "盲夏侯", ids: ["xiahou dun", "元讓"], gender: "male", tags: ["俠客"],
     desc: "曹操的大將，一隻眼睛上蒙著黑布，那是當年拔矢啖睛留下的。他領著十萬人馬，要踏平新野。",
     home: { room: "bw_camp" },
     drops: [{ item: "tiejia", chance: 0.3 }],
@@ -3601,7 +3601,7 @@ export const NPCS: NpcDef[] = [
     teaches: ["archery", "feishi"],
   },
   {
-    id: "qinming", name: "秦明", title: "霹靂火", ids: ["qin ming", "qinming"], gender: "male", tags: ["梁山", "俠客"],
+    id: "qinming", mount: "horse", name: "秦明", title: "霹靂火", ids: ["qin ming", "qinming"], gender: "male", tags: ["梁山", "俠客"],
     desc: "青州的兵馬總管，性如烈火，聲若雷霆，使一條狼牙棒。",
     home: { room: "ls_yard" },
     drops: [{ item: "langyabang", chance: 0.1 }],
@@ -3614,7 +3614,7 @@ export const NPCS: NpcDef[] = [
     teaches: ["hammer", "pilibang"],
   },
   {
-    id: "huyanzhuo", name: "呼延灼", title: "雙鞭", ids: ["huyan zhuo", "huyanzhuo"], gender: "male", tags: ["梁山", "俠客"],
+    id: "huyanzhuo", mount: "horse", name: "呼延灼", title: "雙鞭", ids: ["huyan zhuo", "huyanzhuo"], gender: "male", tags: ["梁山", "俠客"],
     desc: "開國名將呼延贊的後代，使兩條水磨八稜鋼鞭，當年擺連環馬陣，差點把梁山打下來。",
     home: { room: "ls_jiaochang" },
     drops: [{ item: "balengbian", chance: 0.1 }],
@@ -3627,7 +3627,7 @@ export const NPCS: NpcDef[] = [
     teachAfter: { quest: "ls-lianhuanma", skills: ["whip", "shuimobian"] },
   },
   {
-    id: "guansheng", name: "關勝", title: "大刀", ids: ["guan sheng", "guansheng"], gender: "male", tags: ["梁山", "俠客"],
+    id: "guansheng", mount: "horse", name: "關勝", title: "大刀", ids: ["guan sheng", "guansheng"], gender: "male", tags: ["梁山", "俠客"],
     desc: "漢末關雲長的後代，生得面如重棗，三綹美髯，使一口青龍偃月刀，活脫脫又是一個關公。",
     home: { room: "ls_hall" },
     greet: "關勝撫著長髯，微微點頭。",
@@ -3906,7 +3906,7 @@ export const NPCS: NpcDef[] = [
     
   },
   {
-    id: "huangzhong", name: "黃忠", ids: ["huang zhong", "黃漢升", "老將"], gender: "male", tags: ["俠客", "師父"],
+    id: "huangzhong", mount: "horse", name: "黃忠", ids: ["huang zhong", "黃漢升", "老將"], gender: "male", tags: ["俠客", "師父"],
     desc: "一位白髮蒼蒼的老將，卻能拉開兩石之弓，背著一口大刀。",
     home: { room: "djs_top" },
     greet: "黃忠捋鬚：「休道老夫老了！」",
@@ -3916,7 +3916,7 @@ export const NPCS: NpcDef[] = [
     teachAfter: { quest: "djs-xiahou", skills: ["dingjundao"] },
   },
   {
-    id: "xiahouyuan", name: "夏侯淵", ids: ["xia hou yuan", "妙才"], gender: "male", tags: ["官府"],
+    id: "xiahouyuan", mount: "horse", name: "夏侯淵", ids: ["xia hou yuan", "妙才"], gender: "male", tags: ["官府"],
     desc: "曹營的大將，善於奔襲，人稱『三日五百，六日一千』。",
     home: { room: "djs_camp" },
     drops: [{ item: "tiekui", chance: 0.4 }],
@@ -5619,7 +5619,7 @@ export const NPCS: NpcDef[] = [
     teachAfter: { quest: "job-xunshan", skills: ["guitoudao"] },
   },
   {
-    id: "suochao", name: "索超", ids: ["suo chao", "急先鋒"], gender: "male", tags: ["梁山", "俠客"],
+    id: "suochao", mount: "horse", name: "索超", ids: ["suo chao", "急先鋒"], gender: "male", tags: ["梁山", "俠客"],
     desc: "綽號急先鋒，大名府正牌軍出身，面圓耳大，唇闊口方，腮邊一部落腮鬍鬚，使一柄金蘸斧，凡事爭先。",
     home: { room: "ls_jiaochang" },
     greet: "索超大步走來：「來來來，先鬥三百回合！」",
@@ -5629,7 +5629,7 @@ export const NPCS: NpcDef[] = [
     teaches: ["jixianfeng"],
   },
   {
-    id: "dongping", name: "董平", ids: ["dong ping", "雙槍將"], gender: "male", tags: ["梁山", "俠客"],
+    id: "dongping", mount: "horse", name: "董平", ids: ["dong ping", "雙槍將"], gender: "male", tags: ["梁山", "俠客"],
     desc: "綽號雙槍將，心靈機巧，三教九流無所不通，品竹調弦無有不會，箭壺上插著一面小旗：英雄雙槍將，風流萬戶侯。",
     home: { room: "ls_jiaochang" },
     greet: "董平微微一笑：「聽說閣下也懂音律？」",

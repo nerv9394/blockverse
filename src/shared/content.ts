@@ -46,6 +46,7 @@ import { DEEDS, DEED_FOES } from "./data/deeds.js";
 import { ROADS } from "./data/roads.js";
 import { BANKS, BANK_FOLK } from "./data/banks.js";
 import { DAYS, DAY_FOES } from "./data/days.js";
+import { DOORS, DOOR_FOES } from "./data/doors.js";
 import { BEAST_NOTES, BEAST_NOTE_BOOK, BEAST_NOTE_FOLK } from "./data/beastnotes.js";
 import { FEATS, FEAT_FEATHER, FEAT_FOES } from "./data/feats.js";
 import { FLOOD_FOLK, FLOOD_IRON, FLOOD_QUESTS } from "./data/flood.js";
@@ -170,7 +171,7 @@ export interface TopicDef { id: string; answer: string }
 /** The tile left behind after digging something out. */
 export const DUG_TILE = "dirt";
 
-const ALL_FOLK: NpcDef[] = [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...BEAST_NOTE_FOLK];
+const ALL_FOLK: NpcDef[] = [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...DOOR_FOES, ...BEAST_NOTE_FOLK];
 
 export const C = {
   tiles: new Registry<TileDef>("tiles", TILES),
@@ -197,7 +198,7 @@ export const C = {
   /** Command words: each record is a command and every way of saying it. */
   verbs: new Registry<VerbDef>("verbs", VERBS),
   /** Errands people give. */
-  quests: new Registry<QuestDef>("quests", [...QUESTS, ...QUESTS_MORE, ...LETTER_QUESTS, ...FLOOD_QUESTS, ...ASIDES, ...FEATS, ...DEEDS, ...ROADS, ...BANKS, ...DAYS, ...BEAST_NOTES]),
+  quests: new Registry<QuestDef>("quests", [...QUESTS, ...QUESTS_MORE, ...LETTER_QUESTS, ...FLOOD_QUESTS, ...ASIDES, ...FEATS, ...DEEDS, ...ROADS, ...BANKS, ...DAYS, ...DOORS, ...BEAST_NOTES]),
   /** How NPCs react to what happens around them (by NPC or by tag). */
   reactions: new Registry<ReactionDef>("reactions", REACTIONS),
   /** Social gestures with a target (笑, 拱手, 拍膊頭…). */

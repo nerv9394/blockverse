@@ -2881,7 +2881,7 @@ function mainChips(): Chip[] {
     if (!taleChoices(game, me()).some((y) => y.quest === x.quest && y.c === x.c)) out(tr("事情已經起了變化，再看一眼。")); else run(`choose ${x.quest} ${x.n}`);
     showMain();
   };
-  const asks = m.fight ? undefined : taleAsks(game, p), say: Chip = { label: tr("開口回答…"), cls: "primary line", onTap: startAnswer };
+  const asks = m.fight ? undefined : taleAsks(game, p), say: Chip = { label: tr("開口回答…"), cls: "primary line", onTap: () => riddleChips() }; // (there one may say it, or ask for a hint)
   if (asks && !can.length) now.unshift({ ...say, cls: "primary" });
   // an errand that wants something said or done right here: told outright to a newcomer, thought over by the others (rules/riddle.ts)
   const rid = m.fight ? undefined : riddleHere(game, p);
@@ -2893,7 +2893,7 @@ function mainChips(): Chip[] {
   if (rid) {
     if (rid.level === 0 && rid.words && !rid.lacks.length && !asks) { const w = waysFor(rid)[0], right = rid.words.find((x) => !/^[0-9]+$/.test(x)) ?? w; now.unshift({ label: tr("說「{0}」", spoken(right)), cls: "primary", onTap: () => { act({ type: "think", player: ME }); act({ type: "say", player: ME, text: spoken(right) }); showMain(); } }); }
     else if (rid.waits !== undefined && !rid.lacks.length && !rid.words && rid.level < 3) now.unshift({ label: tr("靜靜等著…"), cls: "primary", onTap: riddleChips });
-    else now.unshift({ label: tr("想一想…"), cls: asks || can.length ? "" : "primary", onTap: riddleChips });
+    else if (!asks) now.unshift({ label: tr("想一想…"), cls: "primary", onTap: riddleChips });
   }
   if (can.length === 1 && !asks && [...can[0].c.do].length <= 9) now.unshift({ label: can[0].c.do, cls: "primary", onTap: pick(can[0]) });
   else if (can.length) now.unshift({ label: tr("怎麼辦？（{0}）", can.length), cls: "primary", onTap: () => {

@@ -81,6 +81,8 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "cs-shijie", line: "石階走到一半，重的不是腳。" },
   ] },
   { id: "cheng", name: "長成", about: "走得上去，也要走得回來。", notes: [
+    { quest: "ep-hulu", line: "只要不打開，裡頭就有一片天。" },
+    { quest: "ep-dao", line: "「他們叫什麼名字？」從來沒有人問。" },
     { quest: "bz-5", line: "走了四百里，腿軟七次，到了。這一條，是抄不來的。" },
     { quest: "ep-zhong", line: "江上還有別人的爹。他敲了一整夜。" },
     { quest: "ep-liu", line: "為了他一個，要兩個人的命。他算了一天，算不過來，就不走了。" },

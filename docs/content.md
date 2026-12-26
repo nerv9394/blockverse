@@ -735,3 +735,8 @@ The owner asked for something to play for long, by chance and by collecting, out
 - 重走舊事: a tale already done, again from its giver once a day: no experience or money, only pieces. An ending not seen before brings three. Everyone has two endings of tales where he is at home (`homesOf`, by
   a number made of both names, so a new tale moves only a few).
 - `node tools/gallery.mjs [經驗] [pieces]`: how soon each picture comes and what it is worth. At 60,000 with 300 pieces: 賣油郎 and 三笑 three times in four, 桃園結義 or 萬仙陣 one in fifty.
+
+## Four more for the middle years (2026-12-26; data/doors.ts, `ep-*`; owner: 「繼續故事」)
+- `ep-ershi` 第二十一騎 (14,000; 三國 長坂橋: Zhang Fei has twenty riders in the wood, and there are twenty-one trails of dust), `ep-hulu` 裝過天的葫蘆 (16,000; 西遊記 平頂山: 精細鬼 still believes that it held the sky),
+  `ep-men` 後門 (18,000; 西遊記 魏徵夢斬龍: what does the headless one at the back gate want? said aloud), `ep-dao` 門板上的刀痕 (20,000; 水滸傳: thirty-nine cuts in 李逵's door; who, or what is being counted? said aloud).
+- Three endings each, a bout in each (30 to 43 in 100 at the errand's own 經驗) that is never needed. What the novel tells stays as it is: 扈三娘 eats at one table with 李逵 and never speaks of it.

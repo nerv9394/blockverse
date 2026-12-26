@@ -651,6 +651,11 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - A lesson took 8 to 27 精 whatever one's rank, so at 1,049 經驗 1,084 潛能 lay unspent. `lessonCost(attrs, exp)`: three tenths up to 1,000 經驗, the whole from 8,000, a straight line between; books too.
 - The red button says 專心學… and goes on until the 精 is gone (about 24 lessons), up to 3,000 經驗, then offers sleep at one's master's. It stops where one's arts are three quarters of what one's 經驗 allows.
 
+## Four errands beside the new episodes (2026-12-26; data/asides.ts, `ep-*`)
+- `ep-shan` 那把扇子 (4,000; 三俠五義 顏查散蒙冤), `ep-ju` 兩棵橘子樹 (12,000; 說岳 風波亭), `ep-lu` 第一千一百一十二個 (20,000; 西遊記 比丘國), `ep-gui` 當歸 (30,000; 三國 姜維一計害三賢). Three endings each, no fights.
+- The rule they follow: what the original tells is not changed. 岳飛 is dead, 姜維's plan fails, the children are saved already. The errand is what is left to do beside it, for somebody small: a warder's son, an old woman with herbs, a fawn who waits for its father.
+- Two lines in 《長生錄》 (壽: `ep-lu`, 長成: `ep-gui`).
+
 ## Ten more books (2026-12-25)
 - 109 chapters in data/books.ts: 唐人傳奇 15, 聊齋誌異 17, 三言二拍 15, 儒林外史 11, 說岳全傳 12, 隋唐演義 8, 白蛇傳 6, 濟公傳 8, 東遊記 8, 鏡花緣 9. Their errands and people had long been in the world, each by itself;
   the chapters gather them in order and link them, and tell what had been missing. 說岳 and 隋唐 had almost nothing beyond the examination ground and the robbery: 湯陰, 黃天蕩, 牛頭山, 朱仙鎮, 風波亭, 二賢莊, 瓦崗寨 are new, and 宋城 for 月下老人.

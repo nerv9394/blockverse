@@ -38,6 +38,7 @@ import { OWN_SIGHTS, type OwnSight } from "./data/ownsights.js";
 import { LONGLIFE, THREAD, type LongVolume } from "./data/longlife.js";
 import { GEAR, SETS, withGrades } from "./data/gear.js";
 import { STORY_ARMS, TOLD } from "./data/storyarms.js";
+import { ASIDES } from "./data/asides.js";
 import { BOOK_FOLK } from "./data/books.js";
 import { EPISODE_FOLK } from "./data/episodes.js";
 import { FLOOD_FOLK, FLOOD_IRON, FLOOD_QUESTS } from "./data/flood.js";
@@ -185,7 +186,7 @@ export const C = {
   /** Command words: each record is a command and every way of saying it. */
   verbs: new Registry<VerbDef>("verbs", VERBS),
   /** Errands people give. */
-  quests: new Registry<QuestDef>("quests", [...QUESTS, ...QUESTS_MORE, ...LETTER_QUESTS, ...FLOOD_QUESTS]),
+  quests: new Registry<QuestDef>("quests", [...QUESTS, ...QUESTS_MORE, ...LETTER_QUESTS, ...FLOOD_QUESTS, ...ASIDES]),
   /** How NPCs react to what happens around them (by NPC or by tag). */
   reactions: new Registry<ReactionDef>("reactions", REACTIONS),
   /** Social gestures with a target (笑, 拱手, 拍膊頭…). */

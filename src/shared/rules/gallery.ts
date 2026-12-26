@@ -68,7 +68,28 @@ export function pictureGives(pic: Picture, exp: number): Sum {
 }
 const NOTHING: Sum = { attack: 0, dodge: 0, parry: 0, armor: 0, drinks: 0, luck: 0, against: {}, shuns: [] };
 /** What the picture one carries does (game.ts `fighter`). */
-export const galleryGives = (m: Martial): Sum => (m.picture ? pictureGives(m.picture, m.exp) : NOTHING);
+export const galleryGives = (m: Martial): Sum => (m.picture ? ofTheWay(pictureGives(m.picture, m.exp), m) : NOTHING);
+/** The way he goes who carries it (owner 2026-12-26: 「收集……要對不同道都有好處，但對邪道一定有 trade off」), and how far along it he is, 1 to 3. The two ways are the 正邪 of data/virtue.ts, neither the bad one: the straight way
+ *  steadies, the crooked one takes more than it is given and pays for it, and who keeps between them is quick and lucky. */
+export type Way = "zheng" | "zhong" | "xie";
+export function wayOf(m: Martial): { way: Way; deep: number } {
+  const v = m.virtue ?? 0, deep = Math.abs(v) >= 500 ? 3 : Math.abs(v) >= 150 ? 2 : 1;
+  return { way: v >= 30 ? "zheng" : v < -30 ? "xie" : "zhong", deep: Math.abs(v) >= 30 ? deep : 1 };
+}
+export function ofTheWay(s: Sum, m: Martial): Sum {
+  const { way, deep: d } = wayOf(m), o: Sum = { ...s, against: { ...s.against }, shuns: [...s.shuns] };
+  if (way === "zheng") { o.parry = Math.round(s.parry * (1 + 0.1 * d)) + 1 + d; o.armor = Math.round(s.armor * (1 + 0.1 * d)); o.drinks += d; }
+  else if (way === "zhong") { o.dodge = Math.round(s.dodge * 1.1) + 3; o.luck = Math.round(s.luck * 1.2) + 10; }
+  else { o.attack = Math.round(s.attack * (1 + 0.2 * d)) + 2 * d; o.drinks += 2 * d; o.parry -= 3 * d + Math.round(s.attack * 0.15); o.armor = Math.round(s.armor * (1 - 0.2 * d)); o.luck -= 10 * d; } // never without its price
+  if (m.cultivator) for (const t of ["妖怪", "鬼"]) o.against[t] = (o.against[t] ?? 0) + 6;
+  return o;
+}
+/** What his way does with a picture, in words. */
+export function wayText(m: Martial): string {
+  const { way } = wayOf(m);
+  return (way === "zheng" ? tr("你走的是正道：圖中人替你守著，招架、護甲、回氣更好。") : way === "xie" ? tr("你走的是邪道：你逼圖中人替你殺，攻擊和吸氣更強；可是他們不肯護你，招架、護甲變差，小像也不愛來找你。走得越深，得的越多，欠的也越多。") : tr("你不正不邪：圖中人當你是朋友，閃避更好，小像和獸紋也來得多。"))
+    + (m.cultivator ? tr("修仙的人帶著圖，妖怪和鬼會多怕幾分。") : "");
+}
 export const bringsHome = (m: Martial): boolean => !!galleryGives(m).home;
 
 // ---------- finding ----------
@@ -200,7 +221,8 @@ export function galleryRules(g: Game, p: Player, a: Action): Result | undefined 
   const pleased = bondsIn(pic.who).some((x) => x.rel === beastOf(pic.beast)!.likes), lines = [tr("你把他們畫在一起，蓋上{0}。", C.items.get(parts[0])!.name)];
   if (pleased) { lines.push(tr("{0}的印子亮了一下：牠喜歡這幾個人。", tr(beastOf(pic.beast)!.name))); note("like/" + pic.beast); }
   if (d) lines.push(note("pic/" + d.id) ? tr("紙上的人動了動，像是認得這一刻。這幅圖有名字，叫《{0}》！", tr(d.id)) : tr("是《{0}》。", tr(d.id)));
-  lines.push(tr("這幅圖帶在身上：{0}。", givesText(pictureGives(pic, m.exp))));
+  lines.push(tr("這幅圖帶在身上：{0}。", givesText(ofTheWay(pictureGives(pic, m.exp), m))));
+  lines.push(wayText(m));
   return { ok: true, message: lines.join("\n") };
 }
 /** What it gives, in words. */
@@ -209,7 +231,7 @@ export function givesText(s: Sum): string {
   return [s.attack ? tr("攻擊 {0}", pc(s.attack)) : "", s.dodge ? tr("閃避 {0}", pc(s.dodge)) : "", s.parry ? tr("招架 {0}", pc(s.parry)) : "", s.armor ? tr("護甲 +{0}", s.armor) : "",
     ...Object.entries(s.against).map(([t, v]) => tr("對{0}傷害 {1}", tr(t), pc(v))), s.drinks ? tr("傷人時回氣 {0}%", s.drinks) : "",
     s.leaves ? tr("{0}% 令人{1}", Math.round(s.leaves.chance * 100), C.conditions.get(s.leaves.id)?.name ?? s.leaves.id) : "", s.shuns.length ? tr("不怕{0}", s.shuns.map((c) => C.conditions.get(c)?.name ?? c).join(tr("、"))) : "",
-    s.home ? tr("夜路上倒下也全部帶回") : "", s.luck ? tr("小像和獸紋多 {0}%", s.luck) : ""].filter(Boolean).join(tr("、")) || tr("沒有什麼特別");
+    s.home ? tr("夜路上倒下也全部帶回") : "", s.luck > 0 ? tr("小像和獸紋多 {0}%", s.luck) : s.luck < 0 ? tr("小像和獸紋少 {0}%", -s.luck) : ""].filter(Boolean).join(tr("、")) || tr("沒有什麼特別");
 }
 /** The ties among those in a picture (or about to be), in words. */
 export const tiesText = (who: string[]): string => bondsIn(who).map((x) => tr("{0}與{1}：{2}", C.npcs.get(x.a)!.name, C.npcs.get(x.b)!.name, x.war ? tr("各為其主") : asWord(x.as))).join("\n");

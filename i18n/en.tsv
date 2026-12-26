@@ -5013,6 +5013,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你不會自動逃走。	You won't flee automatically.
 你不會這門武功。	You don't know that art.
 你不會醫術。（先讀醫書或者找胡大夫學）	You don't know medicine. (Read a medical book first, or learn from Dr Hu)
+你不正不邪：圖中人當你是朋友，閃避更好，小像和獸紋也來得多。	You keep between the ways: those in the picture take you for a friend. You dodge better, and likenesses and beast marks come more often.
 你不知道那個地方在哪裡。	You don't know where that place is.
 你不等什麼叩樹的法子，揣好家書，一個猛子扎進洞庭湖。潛到湖底，竟見一座宮闕，夜叉攔住喝問，你把家書一舉，說是牧羊的龍女託你送來。夜叉愣了半晌，引你進了靈虛殿。	Never mind the knocking; you tuck the letter away and dive straight into Lake Dongting. At the bottom you find a palace. A yaksha bars the way and demands who you are; you hold up the letter and say the dragon's daughter who herds sheep sent you. The yaksha stares a long moment, then leads you into the Hall of Spirit Void.
 你不聽這些人說話：{0}	You're ignoring: {0}
@@ -5671,6 +5672,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你走到桌前，把燈盞裡的兩莖燈草挑掉一莖。嚴監生點一點頭，把手垂下，登時就沒了氣——原來他是嫌點兩莖燈草，費了油。	You go to the table and pick one of the two wicks out of the lamp. Yan Jiansheng nods, lets his hand fall, and at once breathes his last. He had been fretting that two wicks burning wasted oil.
 你走在後頭。東門外，一個婦人提著一籃柿子，越走越慢。老驛卒坐在石墩上，遠遠地看她的鞋，看她走路的樣子。等她走到跟前，他站起來了，兩條腿都站得很直。「你的信，」他說，「我忘了寫地址。」「收到了，」她說，「都收到了。」	You keep behind. Outside the east gate a woman with a basket of persimmons walks more and more slowly. The old courier sits on his stone. From far off he looks at her shoes, and at the way she walks. When she stands before him he gets up, and both his legs are quite straight. "Your letter," he says. "I forgot to write the address." "It came," she says. "They all came."
 你走得很慢。守門的老卒說：「快走快走，這個門，停下來的人都沒有好事。」	You walk very slowly. "Move along, move along," says the old guard. "No good ever came to anybody who stopped in a gate."
+你走的是正道：圖中人替你守著，招架、護甲、回氣更好。	You go the straight way: those in the picture stand guard for you. Parry, armour and Vitality won back are better.
+你走的是邪道：你逼圖中人替你殺，攻擊和吸氣更強；可是他們不肯護你，招架、護甲變差，小像也不愛來找你。走得越深，得的越多，欠的也越多。	You go the crooked way: you make those in the picture kill for you, and strike harder, and draw more Vitality from a wound. But they won't guard you: parry and armour are worse, and likenesses don't like to come to you. The farther you go, the more you get, and the more you owe.
 你走著走著，忘了要去哪裡。漢鍾離搖著扇子坐在前面一塊石頭上：「到了。」	As you walk you forget where you were going. Zhongli Quan sits on a rock ahead and fans himself. "Here you are," he says.
 你走進去，三步，回頭，來路沒有了。你站住不動。過了一會兒，有根拐杖在前面敲了兩下石頭。	Three steps in you look back, and the way you came is gone. You stand still. After a while a staff taps twice on a stone ahead of you.
 你走過一座橋。橋下沒有水，只有很多腳印。	You cross a bridge. There is no water beneath it, only a great many footprints.
@@ -5873,6 +5876,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 信是一張白紙，她看得很慢	The letter is a blank sheet, and she reads it slowly
 信是他自己寄的。他不識字	He sent it himself. He cannot read
 修仙	immortality
+修仙的人帶著圖，妖怪和鬼會多怕幾分。	Demons and ghosts fear a cultivator with a picture a little more.
 修士	cultivators
 修士才學得到煉丹、符籙、陣法、煉器，要先把凡人的根基（藥理、書法、機關、鍛造）練好。	Only cultivators can learn alchemy, talismans, formations and artifact forging, and the mortal roots (pharmacy, calligraphy, mechanisms, forging) must be trained first.
 修士（劍仙篇）的本事都有凡間根底：煉器←鍛造、陣法←機關、煉丹←藥理和醫術、符籙←讀書識字，還要先有仙緣	The cultivators' arts (the immortal part) all have mortal roots: Artifact Forging ← Forging, Formations ← Mechanisms, Alchemy ← Pharmacy and Medicine, Talismans ← Reading and Writing, and an immortal's fate first
@@ -9848,6 +9852,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 小倩道：「妾的朽骨，埋在寺後白楊樹下，樹上有個烏鴉窩的就是。求君掘出來，另找地方好好安葬。」	Xiaoqian says: "My rotting bones are buried beneath the white poplar behind the temple, the one with a crow's nest in it. I beg you, dig them up and bury them properly somewhere else."
 小像	likeness
 小像和獸紋多 {0}%	{0}% more likenesses and marks
+小像和獸紋少 {0}%	{0}% fewer likenesses and beast marks
 小兵急得團團轉：「丞相睡了二十天，叫也叫不醒！聽說那落魂陣裡扎了個草人，寫著丞相的名字，頭上三盞燈，腳下七盞燈，滅一盞，丞相就少一魂！」	The soldier runs in circles: 'The Chancellor has slept twenty days and won't wake! They say in the Soul-Dropping Array there's a straw man with his name on it, three lamps at its head and seven at its feet, and for each that goes out he loses a soul!'
 小兵臉都青了：「玉虛宮十二位上仙，全給那金斗吸進去了！一個個躺在陣裡，跟死人一樣！」	The soldier is green in the face: 'All twelve of the high immortals of Jade Void, sucked into that Golden Dipper! They're lying in the array like dead men!'
 小兵道：「十絕陣一個比一個兇，後來三霄娘娘又擺黃河陣，連闡教的金仙都被拿了，還得元始天尊親自來破。」	He says: 'The Ten Absolute Formations were each worse than the last, then the Three Fairies set the Yellow River Formation and caught even the golden immortals. The Primeval Lord had to come and break it.'

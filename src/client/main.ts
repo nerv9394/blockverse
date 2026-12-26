@@ -10,7 +10,7 @@ import { ATTRS, TRAIT_MAX, traitNames, checkDesc, checkName, describeCharacter, 
 import { amountOf, gearOf, isWorn, slotOf, smithHere, temperOf } from "../shared/rules/gear.js";
 import { ORE } from "../shared/data/gear.js";
 import { BEASTS, PICTURES, facePre, markPre } from "../shared/data/gallery.js";
-import { everyPiece, gradeName, likesText, givesText as picText, luckOf, oldTales, pictureGives, pictureName, seenOf, spare, talesOf, tiesText } from "../shared/rules/gallery.js";
+import { everyPiece, gradeName, likesText, givesText as picText, luckOf, ofTheWay, oldTales, pictureGives, pictureName, seenOf, spare, talesOf, tiesText, wayText } from "../shared/rules/gallery.js";
 import { DREAM_SIGHTS } from "../shared/data/dream.js";
 import { BOONS } from "../shared/data/nightroad.js";
 import { EYE_MILES, nightEye, nightFarthest, nightLoad, nightMile, nightOdds } from "../shared/rules/nightroad.js";
@@ -3311,8 +3311,8 @@ const paint = (a: { op: "make" | "grind" | "again"; id?: string; text?: string; 
 function gallery(told = false): void {
   const p = me(), m = p.martial!, seen = seenOf(p), pic = m.picture, held = (pre: string) => Object.keys(p.inventory).filter((id) => p.inventory[id] > 0 && id.startsWith(pre)).length;
   menuTitle = tr("群英圖");
-  popNote = pic ? tr("帶在身上：{0}", pictureName(pic)) + "\n" + tr("{0}的印子，{1}", tr(BEASTS.find((b) => b.id === pic.beast)!.name), pic.who.map((w) => C.npcs.get(w)!.name).join(tr("、"))) + "\n" + picText(pictureGives(pic, m.exp))
-    : tr("一道獸紋，加兩三個有牽連的人，合成一幅圖帶在身上，打起架來有用。小像和獸紋要碰運氣：打鬥、辦事、走夜路、重走舊事，都可能遇上。");
+  popNote = pic ? tr("帶在身上：{0}", pictureName(pic)) + "\n" + tr("{0}的印子，{1}", tr(BEASTS.find((b) => b.id === pic.beast)!.name), pic.who.map((w) => C.npcs.get(w)!.name).join(tr("、"))) + "\n" + picText(ofTheWay(pictureGives(pic, m.exp), m)) + "\n" + wayText(m)
+    : tr("一道獸紋，加兩三個有牽連的人，合成一幅圖帶在身上，打起架來有用。小像和獸紋要碰運氣：打鬥、辦事、走夜路、重走舊事，都可能遇上。") + "\n" + wayText(m);
   const count = (k: "man" | "beast") => { const all = [1, 2, 3, 4, 5].flatMap((g) => everyPiece(k, g)); return [all.filter((x) => seen.has(x)).length, all.length] as const; };
   const people = count("man"), beasts = count("beast"), can = held(markPre) > 0 && held(facePre) > 1, luck = luckOf(p);
   const trades = [5, 4, 3, 2].flatMap((g) => (["man", "beast"] as const).filter((k) => spare(p, k, g).length >= 3)).length;
@@ -3360,7 +3360,7 @@ function makePeople(beast: string, who: string[]): void {
 function riddles(book?: string): void {
   const m = me().martial!, got = new Set((m.lore ?? []).filter((x) => x.startsWith("pic/")).map((x) => x.slice(4))), dark = PICTURES.filter((d) => !d.hint && !got.has(d.id)).length;
   menuTitle = book ? tr(book) : tr("群英圖・圖譜");
-  const known = (d: (typeof PICTURES)[number]) => tr("《{0}》", tr(d.id)) + "\n" + tr("{0}的印子，{1}", tr(BEASTS.find((b) => b.id === d.beast)!.name), d.who.map((w) => C.npcs.get(w)!.name).join(tr("、"))) + "\n" + picText(pictureGives(d, m.exp));
+  const known = (d: (typeof PICTURES)[number]) => tr("《{0}》", tr(d.id)) + "\n" + tr("{0}的印子，{1}", tr(BEASTS.find((b) => b.id === d.beast)!.name), d.who.map((w) => C.npcs.get(w)!.name).join(tr("、"))) + "\n" + picText(ofTheWay(pictureGives(d, m.exp), me().martial!));
   if (book) {
     popNote = PICTURES.filter((d) => d.book === book).map((d) => got.has(d.id) ? known(d) : tr("〔{0} 個人〕", d.who.length) + tr(d.hint!) + "\n" + tr("獸：{0}", tr(d.sign!))).join("\n\n");
     setChips([subBack(() => riddles())]); return;

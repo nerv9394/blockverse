@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 const { Game } = await import("../dist/shared/game.js");
 const { C } = await import("../dist/shared/content.js");
 const { BEASTS, PICTURES } = await import("../dist/shared/data/gallery.js");
-const { bondsIn, checkGallery, drawPiece, endsOf, everyPiece, findPiece, folkOf, galleryGives, givesText, oldTales, pictureGives, sound, soundGallery, talesOf } = await import("../dist/shared/rules/gallery.js");
+const { bondsIn, checkGallery, drawPiece, endsOf, everyPiece, findPiece, folkOf, galleryGives, givesText, oldTales, ofTheWay, pictureGives, sound, wayOf, wayText, soundGallery, talesOf } = await import("../dist/shared/rules/gallery.js");
 const hero = (seed = "gallery") => {
   const g = new Game(seed); g.addPlayer("p", "p");
   g.apply({ type: "create", player: "p", name: "阿試", race: "human", gender: "male", roll: 5, total: true }, 0);
@@ -58,4 +58,16 @@ test("群英圖: everyone may be met in some old tale, and what comes from elsew
   for (let k = 1; k <= 5; k++) for (const id of everyPiece("man", k)) { const who = id.slice(6), l = talesOf(p, who); assert.ok(l.length, who); assert.ok(l.some((q) => endsOf(q).some((e) => folkOf(q, e).includes(who))), who); }
   const bad = { exp: 1, picture: { beast: "kui", who: ["tangyin", "nobody"] }, seen: ["xiang-tangyin", 5, "mantou"], lore: "x", redo: 3 };
   soundGallery(bad); assert.equal(bad.picture, undefined); assert.deepEqual(bad.seen, ["xiang-tangyin"]); assert.deepEqual(bad.lore, []); assert.equal(bad.redo, undefined);
+});
+
+test("群英圖: every way has its good of a picture, and the crooked one always pays for it, the more the farther it goes", () => {
+  const { g, p, m } = hero(), sum = (x) => x.attack + x.dodge + x.parry + x.armor + x.drinks;
+  for (const d of PICTURES) {
+    const plain = pictureGives(d, 60000), at = (virtue) => ofTheWay(plain, { ...m, virtue });
+    for (const v of [30, 200, 900]) { const s = at(v); assert.equal(wayOf({ virtue: v }).way, "zheng"); assert.ok(s.parry > plain.parry && s.drinks > plain.drinks && s.attack === plain.attack && s.dodge === plain.dodge && s.luck === plain.luck, d.id); }
+    const mid = at(0); assert.ok(mid.dodge > plain.dodge && mid.luck > plain.luck && mid.attack === plain.attack && mid.parry === plain.parry, d.id);
+    let before = plain; for (const v of [-31, -200, -900]) { const s = at(v); assert.ok(s.attack > before.attack && s.drinks > before.drinks, d.id); assert.ok(s.parry < before.parry && s.luck < before.luck && s.armor <= before.armor, d.id + ": no price"); before = s; }
+  }
+  assert.ok(ofTheWay(pictureGives(PICTURES[0], 60000), { ...m, cultivator: true }).against["妖怪"] >= 6);
+  m.picture = { beast: PICTURES[0].beast, who: PICTURES[0].who }; m.virtue = 300; const parry = g.fighter("p").gives.parry; m.virtue = -300; assert.ok(g.fighter("p").gives.parry < parry); assert.ok(wayText(m)); assert.ok(sum(galleryGives(m)));
 });

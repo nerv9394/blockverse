@@ -741,6 +741,8 @@ The owner asked for something to play for long, by chance and by collecting, out
 - Found: a worthy kill 10–12% (the one killed and his friends more than others), an errand 40% (repeated 8%), a tale always one, a mile of the 夜路 45% (90% with the coin). Grade by strength: 3,000 / 15,000 / 60,000.
 - 重走舊事: a tale already done, again from its giver once a day: no experience or money, only pieces. An ending not seen before brings three. Everyone has two endings of tales where he is at home (`homesOf`, by
   a number made of both names, so a new tale moves only a few).
+- What a picture is worth depends on the way of whoever carries it (owner: 「要對不同道都有好處，但對邪道一定有 trade off」; `ofTheWay`, 正邪 by `virtue`, three depths at 30 / 150 / 500): 正 parry, armour, 氣 back; between the two
+  dodge and more pieces; 邪 much more attack and 氣 drawn, always paid with parry, armour and luck, the deeper the more of both. A 修士 besides: 妖怪 and 鬼 +6%. Shown on the 群英圖 page (`wayText`).
 - `node tools/gallery.mjs [經驗] [pieces]`: how soon each picture comes and what it is worth. At 60,000 with 300 pieces: 賣油郎 and 三笑 three times in four, 桃園結義 or 萬仙陣 one in fifty.
 
 ## Four for 宗師 (2026-12-26; data/leftover.ts, `ep-*`; owner: 「繼續」)

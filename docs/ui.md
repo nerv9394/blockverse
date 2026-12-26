@@ -325,9 +325,11 @@ used there, or on the one with the red thing. If all fits, all is shown, without
 ## A fight has the whole screen (owner 2026-12-26: 「打鬥還是要全 screen，分清敵我」)
 - `client/arena.ts` draws it, `duelTick` in main.ts feeds it after every change, `body.duel` puts everything else away (hour, tabs, map, the scene, the four doors). ⋯ in the middle brings the doors back for a moment.
 - You left and jade, he right and red, in everything: seal (我 / 敵), name, 氣, the ground he stands on, the word over the one struck (中 / 避), the blows below (yours from the left on jade, his from the right on red).
-- Two little figures strike and ward off (the same day: 「可否有明顯小人在攻守，小人要分種族」, 「自己要按性別種類」): `client/fighter.ts` draws them from a skeleton with brush strokes (nine acts: 剛 a lunge, 快 two stabs, 巧 a kick; block,
-  dodge, hurt, gather, down), `client/looks.ts` says how each looks: the ten peoples by outline (wings, fox ears and tails, fins, horns, a giant's height…), sex, the weapon in hand, a monk's or a Taoist's pupil in his dress; everybody else by
-  `whoOf`. My sash is always jade and his red. The blows of one round are told together by the rules and shown one after the other (`waiting` in arena.ts). By night each stands in a light.
+- Two men of a few strokes of ink fight on the still picture of the place (owner: 「可否有明顯小人在攻守，小人要分種族」, then 「圖不用動，一個類火柴人的水墨人在打，可以更多變化又流暢」). `client/fighter.ts`: a skeleton of thirteen numbers and
+  the ways of each act as keys on it (`MOVES`: 剛 six, 快 five, 巧 six, block four, dodge five, hurt three, and off his feet after a great blow; some want a weapon, some empty hands), gone through on a curve, from however he stands at that
+  moment, never the same way twice running. Sash, hair, tails, plume and sleeves hang on it (`hang`, a rope of points) and come after; what strikes leaves a sweep of ink; a blow that lands holds the clock for a moment (`held`).
+  `client/looks.ts`: the ten peoples by outline (wings, fox ears and tails, fins, horns, height), sex, the weapon in hand, a monk's or a Taoist's pupil in his dress; everybody else by `whoOf`. Mine is a green black with a jade sash, his a red
+  black with a red one. The two blows of a round are told together by the rules and shown one after the other (`waiting` in arena.ts). By night they fight in lamplight, since black ink wants something to be black on.
 - The small line under ⋯ fills in one round (2 seconds, `TICK_MS`): each strikes once. A way (剛 快 巧) may be changed at any moment and counts from the next round; the foe keeps his 3 to 5 rounds, and one who thinks turns to what beats a
   player who keeps to one way for 4. Under 8,000 經驗 the button that beats his is ringed in jade.
 - The square beside 氣 is the way he fights now (剛 快 巧): filled for the one whose way beats the other's. His is what the ◇ line has told already; his 氣 has no number, only the bar and the word.

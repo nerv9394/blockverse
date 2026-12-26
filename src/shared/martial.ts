@@ -1,6 +1,7 @@
 // 武者 stats in the style of XKX / ES2: 精 氣 神 pools, 內力, experience and rank.
 // Pure data and functions; Game.apply calls these.
 import type { NightRun } from "./rules/nightroad.js";
+import type { Array_ } from "./array.js";
 import type { Form } from "./forms.js";
 import type { Attributes } from "./character.js";
 import type { QuestLog } from "./quests.js";
@@ -147,7 +148,7 @@ export interface Martial {
   beaten?: string;
   gifted?: number;
   /** 兵馬 led (rules/army.ts) and the siege quest being fought. */
-  army?: { men: number; morale: number };
+  army?: { men: number; morale: number; /** 陣形 (array.ts; missing: 方陣), a heartbeat of disorder after a change, and how long he has kept to one. */ form?: Array_; turn?: boolean; kept?: number };
   battle?: string;
 }
 

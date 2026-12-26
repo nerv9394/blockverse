@@ -1,4 +1,5 @@
 // Quests: what one is (C.quests records) and how a character's quest log is kept.
+import type { Array_ } from "./array.js";
 import type { Rec } from "./registry.js";
 
 import type { TaleStage } from "./rules/tale.js";
@@ -115,6 +116,8 @@ export interface ActiveQuest { id: string; progress: number; waited?: number; si
   dare?: 1 | 2; by?: number; rest?: number;
   /** 攻城: defenders left, and heartbeats since the troops last ate. */
   foe?: number; fed?: number; wave?: number;
+  /** The other side's 陣形, for how many heartbeats more, and what comes next. */
+  arr?: { f: Array_; left: number; next: Array_ };
   /** A tale: the stage, the clues found in it (choice numbers), steps on the road, whether its scene was told, and how it ended. */
   stage?: number; clues?: number[]; walked?: number; told?: boolean; ending?: string;
   /** 重走舊事 (rules/gallery.ts): done before, for the people in it alone. */

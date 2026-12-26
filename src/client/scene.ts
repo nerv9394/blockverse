@@ -38,6 +38,9 @@ function mount(img: CanvasImageSource, w: number, h: number, light: Light): HTML
   }
   return o;
 }
+/** The player's own picture for a fight, by people and sex (tools/ink/heroes.py; owner 2026-12-26: 「人物圖太隨便，又沒了水墨風」). */
+export type Hero = `h-${string}-${"m" | "f"}`;
+export const hero = async (pic: Hero): Promise<HTMLCanvasElement> => { const c = kept.get(pic) ?? mount(await load(pic), 504, 540, "day"); kept.set(pic, c); return c; };
 const load = (f: string): Promise<HTMLImageElement> => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = `ink/${f}.webp?v=${INK}`; });
 /** The last few pictures, for going back and forth. */
 const kept = new Map<string, HTMLCanvasElement>();

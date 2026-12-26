@@ -52,6 +52,7 @@ import { answerOf, bodyRules, catchCondition, conditionTick, drinkFrom, easily, 
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, deeper, lessonPot, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
 import { AP_FULL, attackBasic, costOf, gainPot, paceOf, phrase, strike, type Fighter } from "./combat.js";
+import type { Array_ } from "./array.js";
 import { type Attributes } from "./character.js";
 
 import { t as tr, localize, names, said } from "./i18n.js";
@@ -190,6 +191,8 @@ export type Action =
   | { type: "recruit"; player: string; target: string; count?: number }
   | { type: "dismiss"; player: string }
   | { type: "siege"; player: string }
+  /** 變陣, in a battle or before one. */
+  | { type: "array"; player: string; form: Array_ }
   | { type: "retreat"; player: string }
   | { type: "cricket"; player: string; target: string; stake?: number }
   | { type: "fish"; player: string }

@@ -606,6 +606,10 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - Who did the story before the thing was put in gets it at his next visit to the giver (`Game.oweStory`).
 - A new weapon wants its three better-made names in en.tsv too (精良 / 上品 / 絕品): `node tools/review.mjs text` lists what is missing.
 
+## 陣形 (owner 2026-12-26: 「兩軍的話就要俯視，同有陣形」)
+shared/array.ts, rules/army.ts. 錐形 beats 方陣, 雁行 beats 錐形, 方陣 beats 雁行: 35% more fall of the worse side. 圓陣 beats none: 55% of the killing on both sides, morale +3 a heartbeat. The foe keeps one 5 to 7 heartbeats (`act.arr`), told by a ◇ line; against one who keeps to
+the same way he picks what beats it, nearly half the time. A change in battle costs a heartbeat at 70%, not from 兵法 30 (`DRILLED`), which also shows his next one. One who never changes fares as before (`node tools/sieges.mjs`).
+
 ## 剛 快 巧: what beats what (owner 2026-12-23: 「可否招式有相克，不是死板一招最強」)
 - shared/forms.ts. Every move goes one way (`formOf`: more harm 剛, surer 快, neither or with a condition 巧; 絕招 by `performForm`, the same three as `answerOf`). 快打剛，剛破巧，巧制快: the better of it is worth 15 % to hit
   and 12 % harm, the worse of it as much less, for both sides.

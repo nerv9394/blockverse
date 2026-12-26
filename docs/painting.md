@@ -92,3 +92,6 @@ rooms, caves and pictures with a sky of their own have none (`NO_SKY`). It moves
 with hard edges looked like a child's: long low banks one behind another instead.
 - `export.py name` touches only that picture. Until this day it wrote all of them from /tmp/ink-pictures, and an old cache brought back old people.
 - Photographs of the page in a test browser need a real second after the clock has been moved on, or the soft change is caught half way and everything looks washed out.
+
+## The player's own picture (2026-12-26, tools/ink/heroes.py)
+Ten peoples, two sexes, in the manner of folk.py but one great figure without a landscape: a pale sweep of the wide brush behind, a dry one under the feet, cloth in wet patches, what tells the people done with many fine strokes (feathers, fox tails, leaves). `python3 heroes.py human yumin` paints only those and renews the number in ink.ts.

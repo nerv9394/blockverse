@@ -139,3 +139,18 @@ test("行動力: one strikes when it is full; a 剛 is seldom and heavy, a 快 o
   const count = (form) => { const { g, p, m, n, tick } = duel("ap" + form); assert.ok(g.apply({ type: "stance", player: "p", form }, 0).ok); let blows = 0, most = 0; for (let i = 0; i < 80; i++) { m.qi.cur = m.qi.eff = m.qi.max = 1e6; n.m.qi.cur = n.m.qi.eff = n.m.qi.max = 1e9; const was = m.streak ?? 0; tick(); const k = (m.streak ?? 0) - was; blows += k; most = Math.max(most, k); assert.ok(m.ap >= -80 && m.ap <= 240, String(m.ap)); } assert.ok(most <= 3); delete m.fight; delete n.m.fight; tick(); assert.equal(m.ap, undefined, "of this fight only"); return blows; };
   const gang = count("gang"), kuai = count("kuai"); assert.ok(kuai > gang * 1.4, `${gang} ${kuai}`);
 });
+
+test("陣形: each of three beats one and loses to one, 圓 calms both sides; forming anew costs a heartbeat, but not a trained general (owner 2026-12-26)", async () => {
+  const { ARRAYS, ARRAY_BEATS, arrayAgainst, arrayClash } = await import("../dist/shared/array.js");
+  for (const a of ["zhui", "yan", "fang"]) { assert.equal(arrayClash(a, ARRAY_BEATS[a]), 1); assert.equal(arrayClash(ARRAY_BEATS[a], a), -1); assert.equal(arrayClash(arrayAgainst(a), a), 1); assert.equal(arrayClash("yuan", a), 0); }
+  const q = C.quests.list().find((x) => "siege" in x.goal && !x.goal.siege.hold), fight = (own, his, lv = 0) => {
+    const g = new Game("array"); g.addPlayer("p", "p"); g.apply({ type: "create", player: "p", name: "甲", race: "human", gender: "male", roll: 5, total: true }, 0); const p = g.players.get("p"), m = p.martial, r = g.world.places.findRoom(q.goal.siege.room);
+    p.x = r.x; p.y = r.y; m.quests = { done: {}, list: [{ id: q.id, progress: 0, since: 0 }] }; m.army = { men: 5000, morale: 100 }; if (lv) m.skills.bingfa = { lv, pts: 0 }; p.inventory.liangcao = 999;
+    assert.ok(g.apply({ type: "siege", player: "p" }, 0).ok); const act = m.quests.list[0]; let lost = 0, slain = 0; act.foe = 5000; assert.equal(g.apply({ type: "array", player: "p", form: "__proto__" }, 0).ok, false); if (own !== "fang") { assert.ok(g.apply({ type: "array", player: "p", form: own }, 0).ok); assert.equal(!!m.army.turn, lv < 30); }
+    for (let i = 0; i < 12; i++) { act.arr = { f: his, left: 9, next: "fang" }; m.army.men = 5000; act.foe = 5000; g.apply({ type: "tick", player: "p" }, 0); lost += 5000 - m.army.men; slain += 5000 - act.foe; } return { lost, slain, m, g, act }; };
+  const good = fight("zhui", "fang", 30), bad = fight("zhui", "yan", 30), even = fight("zhui", "zhui", 30), ring = fight("yuan", "fang", 30);
+  assert.ok(good.slain > even.slain * 1.2 && bad.lost > even.lost * 1.2 && ring.lost < even.lost * 0.7 && ring.slain < even.slain * 0.7); fight("yan", "fang");
+  const seen = new Set(); for (let i = 0; i < 80; i++) { good.m.army.men = 5000; good.act.foe = 5000; good.m.army.morale = 100; good.g.apply({ type: "tick", player: "p" }, 0); seen.add(good.act.arr.f); } assert.ok(seen.size >= 3, [...seen].join()); // they form anew
+  const { parseCommand } = await import("../dist/shared/commands.js"); if (parseCommand) for (const [w, f] of [["變陣 雁行", "yan"], ["array wedge", "zhui"]]) { const c = parseCommand(w, "p"); if (c?.action) assert.equal(c.action.form, f); }
+});
+test("a picture of the player's own for every people and sex", async () => { const { existsSync } = await import("node:fs"); for (const r of C.races.list()) for (const s of ["m", "f"]) assert.ok(existsSync(new URL(`../public/ink/h-${r.id}-${s}.webp`, import.meta.url)), r.id); });

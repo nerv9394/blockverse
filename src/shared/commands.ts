@@ -592,6 +592,10 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     }
     case "dismiss":
       return { kind: "action", action: { type: "dismiss", player } };
+    case "array": {
+      const w = rest.trim().toLowerCase(), form = /錐|锥|wedge/.test(w) ? "zhui" : /雁|goose|geese|wing/.test(w) ? "yan" : /方|square/.test(w) ? "fang" : /圓|圆|ring|round|circle/.test(w) ? "yuan" : undefined;
+      return form ? { kind: "action", action: { type: "array", player, form } } : { kind: "error", message: tr("陣形有四種：錐形破方陣，雁行破錐形，方陣破雁行，圓陣守得住。例如 變陣 雁行") };
+    }
     case "siege":
       return { kind: "action", action: { type: "siege", player } };
     case "retreat":

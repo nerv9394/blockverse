@@ -10,6 +10,7 @@ import { artLevel, useArt } from "../skills.js";
 import { actives } from "../quests.js";
 import { aloof, formatMoney } from "../martial.js";
 import type { Action, Game, Player, Result } from "../game.js";
+import { ARRAYS, ARRAY_EDGE, ARRAY_NAME, DISORDER, DRILLED, ROUND_CALM, ROUND_HEART, arrayAgainst, arrayClash, arrayTold, isArray_, type Array_ } from "../array.js";
 import { t as tr } from "../i18n.js";
 
 /** Men lost per heartbeat for every hundred points of the other side's strength. */
@@ -71,7 +72,7 @@ export function armyRules(g: Game, p: Player, a: Action): Result | undefined {
     const q = C.quests.get(act.id)!;
     if (!("siege" in q.goal)) return undefined;
     const s = q.goal.siege;
-    act.foe ??= s.men;
+    act.foe ??= s.men; act.arr ??= { f: pickArray(g), left: ARRAY_KEPT, next: pickArray(g) }; m.army.kept = 0;
     m.battle = act.id;
     if (s.hold) {
       g.room(p, tr("{0}帶著{1}名兵丁守住了{2}！", p.name, m.army.men, s.name));
@@ -79,6 +80,13 @@ export function armyRules(g: Game, p: Player, a: Action): Result | undefined {
     }
     g.room(p, tr("{0}一聲令下，{1}名兵丁吶喊著殺向{2}！", p.name, m.army.men, s.name));
     return { ok: true, message: tr("你揮旗下令，攻打{0}！（守軍約 {1} 人；你帶著 {2} 人，士氣 {3}）", s.name, act.foe, m.army.men, m.army.morale) };
+  }
+  if (a.type === "array") {
+    if (!isArray_(a.form)) return { ok: false, message: tr("陣形有四種：錐形破方陣，雁行破錐形，方陣破雁行，圓陣守得住。例如 變陣 雁行") };
+    if (!m.army?.men) return { ok: false, message: tr("你手下沒有兵。") };
+    if ((m.army.form ?? "fang") === a.form) return { ok: false, message: tr("隊伍正是這樣排著。") };
+    const quick = !m.battle || commandLevel(p) >= DRILLED; m.army.form = a.form; m.army.kept = 0; if (quick) delete m.army.turn; else m.army.turn = true;
+    return { ok: true, message: (a.form === "zhui" ? tr("你令旗向前一指，精兵頂在最前，隊伍收成一個尖錐。") : a.form === "yan" ? tr("你令旗左右一分，兩翼往前張開，像一行大雁。") : a.form === "fang" ? tr("你令旗一頓，盾牌靠著盾牌，排成一個方陣。") : tr("你令旗畫了個圈，隊伍首尾相接，矛頭朝外。")) + (quick ? "" : tr("（變陣時陣腳有些亂。兵法到 {0} 級就不亂了）", DRILLED)) };
   }
   if (a.type === "retreat") {
     if (!m.battle) return { ok: false, message: tr("你沒有在打仗。") };
@@ -95,6 +103,10 @@ function giveUpHold(m: NonNullable<Player["martial"]>): void {
   const q = act ? C.quests.get(act.id) : undefined;
   if (act && q && "siege" in q.goal && q.goal.siege.hold) { delete act.foe; delete act.wave; }
 }
+
+/** How many heartbeats at least the other side keeps its 陣形. */
+const ARRAY_KEPT = 5;
+const pickArray = (g: Game, not?: Array_): Array_ => { const all = ARRAYS.filter((x) => x !== "yuan" && x !== not); return all[Math.floor(g.rand() * all.length)]!; };
 
 /** One heartbeat of a battle (and morale coming back when there is none). */
 export function armyTick(g: Game, p: Player): void {
@@ -114,11 +126,14 @@ export function armyTick(g: Game, p: Player): void {
   const lv = commandLevel(p);
   const mine = army.men * army.morale / 100 * (1 + lv / 100) * (s.hold ? s.wall ?? 1 : 1);
   const theirs = (act.foe ?? s.men) * (s.hold ? 1 : s.wall ?? 1);
-  const lose = Math.max(1, Math.round(theirs * BATTLE_RATE / 100 * (0.8 + 0.4 * g.rand())));
-  const kill = Math.max(1, Math.round(mine * BATTLE_RATE / 100 * (0.8 + 0.4 * g.rand())));
+  // 陣形: who has the better of it, and the other side forming up anew (one who keeps to one way against a clever general is met by what beats it)
+  const own = army.form ?? "fang", arr = (act.arr ??= { f: pickArray(g), left: ARRAY_KEPT, next: pickArray(g) }), edge = arrayClash(own, arr.f), calm = own === "yuan" ? ROUND_CALM : 1;
+  const lose = Math.max(1, Math.round(theirs * BATTLE_RATE / 100 * (0.8 + 0.4 * g.rand()) * calm * (edge < 0 ? 1 + ARRAY_EDGE : 1)));
+  const kill = Math.max(1, Math.round(mine * BATTLE_RATE / 100 * (0.8 + 0.4 * g.rand()) * calm * (edge > 0 ? 1 + ARRAY_EDGE : 1) * (army.turn ? DISORDER : 1)));
+  delete army.turn; army.kept = (army.kept ?? 0) + 1;
   army.men = Math.max(0, army.men - lose);
   act.foe = Math.max(0, (act.foe ?? s.men) - kill);
-  if (lose > kill) army.morale = Math.max(0, army.morale - 3);
+  if (own === "yuan") army.morale = Math.min(100, army.morale + ROUND_HEART); else if (lose > kill) army.morale = Math.max(0, army.morale - 3);
   // the troops eat
   act.fed = (act.fed ?? 0) + 1;
   if (act.fed >= GRAIN_TICKS) {
@@ -155,5 +170,8 @@ export function armyTick(g: Game, p: Player): void {
       : tr("兵敗如山倒！你的人馬潰散了，只收攏回 {0} 人。{1}還剩約 {2} 名守軍。", army.men, s.name, act.foe) });
     return;
   }
-  g.emit({ to: p.id, text: tr("兩軍廝殺：你折了 {0} 人，殺傷敵軍 {1} 人。（你 {2} 人，士氣 {3}；{4}約 {5} 人）", lose, kill, army.men, army.morale, s.hold ? tr("敵軍") : tr("守軍"), act.foe) });
+  const how = edge > 0 ? tr("你的{0}剋住了敵軍的{1}！", tr(ARRAY_NAME[own]), tr(ARRAY_NAME[arr.f])) : edge < 0 ? tr("你的{0}被敵軍的{1}剋住了。", tr(ARRAY_NAME[own]), tr(ARRAY_NAME[arr.f])) : "";
+  g.emit({ to: p.id, text: how + tr("兩軍廝殺：你折了 {0} 人，殺傷敵軍 {1} 人。（你 {2} 人，士氣 {3}；{4}約 {5} 人）", lose, kill, army.men, army.morale, s.hold ? tr("敵軍") : tr("守軍"), act.foe) });
+  if (--arr.left <= 0) { arr.f = arr.next; arr.left = ARRAY_KEPT + Math.floor(g.rand() * 3); arr.next = (army.kept ?? 0) >= 4 && g.rand() < 0.45 && arrayAgainst(own) !== arr.f && own !== "yuan" ? arrayAgainst(own) : pickArray(g, arr.f); g.emit({ to: p.id, text: arrayTold(arr.f) }); }
+  else if (arr.left === 1 && lv >= DRILLED) g.emit({ to: p.id, text: tr("◇ 你看見敵陣後隊的旗先動了：下一陣是{0}。", tr(ARRAY_NAME[arr.next])) });
 }

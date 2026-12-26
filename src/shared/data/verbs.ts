@@ -112,6 +112,7 @@ export const VERBS: VerbDef[] = [
   { id: "cricket", words: ["cricket", "鬥蟲", "鬥蟋蟀", "鬥促織", "鬥蛐蛐", "鬥蟀"] },
   { id: "recruit", words: ["recruit", "募兵", "招兵", "徵兵", "點兵"] },
   { id: "dismiss", words: ["dismiss", "散兵", "遣散", "解散兵馬"] },
+  { id: "array", words: ["array", "formation", "變陣", "陣形", "列陣"] },
   { id: "siege", words: ["siege", "攻城", "攻打", "進攻", "攻莊", "守城", "迎戰", "佈防"] },
   { id: "retreat", words: ["retreat", "撤兵", "收兵", "鳴金", "退兵"] },
   { id: "transform", words: ["transform", "變身", "搖身一變", "七十二變", "變化"] },

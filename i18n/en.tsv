@@ -947,6 +947,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}刻	, quarter {0}
 {0}加入了「{1}」。	{0} joins "{1}".
 {0}加入了你的隊伍。	{0} joins your team.
+{0}助陣	{0} beside you
 {0}反問：「你自己怎麼看？」	{0} asks in return: "What do you think yourself?"
 {0}叫住你：「上回「{1}」那件事，還欠你一樣東西。」（得到{2}）	{0} calls to you: "I still owe you something for the matter of '{1}'." (You receive: {2})
 {0}可以{1}。	{0} can {1}. 
@@ -4829,6 +4830,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 他臉紅到了耳朵，只說了一句：「中間那根梁，我一個人抬不動。」兩排人都看著自己的手。過了一會兒，兩邊各走出來四個。	He turned red to the ears and said only this: "The beam in the middle. I cannot lift it alone." Both rows looked at their hands. After a while four came out from each side.
 他自己也嚇了一跳，看看自己的拳頭。「就這樣？」他說。街上的人笑得更大聲了。	He is startled himself, and looks at his fist. "Was that all?" he says. The street laughs louder than ever.
 他要你問姜維，胃口好不好	You are to ask Jiang Wei if he has a good appetite
+他要出絕招了！	A finishing move is coming!
 他要去問幾個看不懂的字	He is going to ask about some words he does not understand
 他要去西邊的山，找一條很長的石階	He will go to a mountain in the west, to a long stone stair
 他記得每個人的口味：秦二爺吃得少，程魔王吃得多，羅成要乾淨的碗，單二爺的，他現在還每天盛一碗。	He knows what each of them liked. Second Master Qin ate little, and King Cheng ate a lot, and Luo Cheng wanted a clean bowl. For Second Master Shan he still fills one every day.
@@ -6781,6 +6783,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 動作 emote <動作>（或 :動作）；表情 socials：看全部表情，例如 笑展昭、dunno、hmm	emote <action> (or :action); socials: see all gestures, for example smile Zhan Zhao, dunno, hmm
 動作快得不合理，疑似外掛。	Actions impossibly fast; suspected cheating.
 動手	Do
+勝	Won
 勝算不到一成	less than 1 chance in 10
 勝算不大，要去就先養足氣、帶好藥，隨時準備逃。	The odds are poor. If you must go, be at full strength, carry medicine, and be ready to flee. 
 勝算約 {0} 成	about {0} chances in 10
@@ -12223,6 +12226,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 敖丙望著關上的人家，把畫戟攥得更緊：「夜叉李艮，是看著我長大的。」	Ao Bing looks at the houses by the pass and grips his halberd tighter: 'The yaksha Li Gen watched me grow up.'
 敖丙道：「四海龍君都到了。你到陳塘關大路上去，喊一聲龍王來了，叫百姓逃上山去。水，明日午時就到。」	Ao Bing says: 'The dragon lords of all four seas have come. Go to the highway at Chentang and cry that the Dragon King is here. Let the people get up the hill. The water comes tomorrow at noon.'
 敖丙道：「我父王行雲布雨，養活這一方百姓，他們就是這樣報答的？」	Ao Bing says: 'My father brings the clouds and rain that feed these people. Is this their thanks?'
+敗	Beaten
 敗兵道：「別提了，全燒了。」	He says: 'Don't ask. It all burned.'
 敗兵道：「戰船連在一起，黃蓋的火船一撞上來，東南風一吹，一片江面都是火。」	He says: 'The warships were chained together. Huang Gai's fire boats rammed in, the south-east wind blew, and the whole river was fire.'
 敗家子杜子春，三次受一個老人的鉅款，前兩次都花光了，第三次才安頓好家人，去雲臺峰報恩。老人叫他守著藥爐，無論看見什麼都不許出聲。猛獸、雷電、妻子受刑、自己下地獄，他都沒有作聲。後來投胎做了啞女，丈夫怒摔他們的孩子，他失聲叫了一個「噫」。爐火沖天，丹毀了。老人嘆：喜怒哀懼惡慾，你都忘了，忘不了的，只有愛。	Three times an old man gave the spendthrift Du Zichun a fortune. Twice he ran through it. The third time he provided for his people, and went to Cloud Terrace Peak to repay the old man. He was to sit by the furnace, and whatever he saw he must not speak. Beasts, thunder, his wife under torture, hell itself, he kept silent. Then he was born again as a dumb woman, and her husband in a rage dashed their child to the ground. "Oh!" he cried. The fire leapt up, and the elixir was lost. Joy, anger, sorrow, fear, hate, desire, sighed the old man, you had forgotten them all. Only love you could not.
@@ -12260,6 +12264,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 敲鼓	strike the drum
 整架書都積了灰，只有一格是乾淨的。書童趕緊擋在前面：「客官，那……那一格，漏雨。」	The whole case is thick with it, but for one clean gap. The page steps hastily in front: 'That... that one leaks, sir.'
 整衣	clothes
+敵	Foe
 敵軍	the enemy
 敷	Apply
 敷{0}	Apply {0}
@@ -14024,6 +14029,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 氣 +{0}	Vitality +{0}
 氣 {0}/{1}　精 {2}/{3}	Vigour {0}/{1}  Essence {2}/{3}
 氣 {0}/{1}　精 {2}/{3}　內力 {4}/{5}	Vigour {0}/{1}  Essence {2}/{3}  Force {4}/{5}
+氣 {0}　內 {1}	V {0}  F {1}
 氣低於 {0}% 就逃	Flee below {0}% Vitality
 氣喘吁吁	out of breath
 氣血	Health
@@ -20967,6 +20973,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 遼兵用生硬的漢話說：「我娘，吹這個，叫羊回家。」他把胡笳在袖子上擦了擦，「現在，叫我。」	The Liao soldier says in broken Chinese: 'My mother, blow this, sheep come home.' He wipes the pipe on his sleeve. 'Now, it call me.'
 遼國的大營，旌旗都是番字。	The Liao camp, its banners lettered in the foreign script.
 遼將兀顏光擺陣的平原。	The plain where the Liao general Wuyan Guang laid his great formation.
+避	Missed
 邀	invite
 邀他組隊	Ask to team up
 邀同行	Invite along
@@ -20988,6 +20995,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 還是你想	Or did you mean to
 還是溫的。帳外鼓聲震天，帳裡沒有人說話，十八個人都看著那一縷熱氣，看它能不能撐到有人掀開帳門。	Still warm. The drums shake heaven outside, and in here no one speaks. Eighteen men watch one thread of steam, to see if it will last till someone lifts the flap.
 還是石頭。三千年後，也還是石頭。呂洞賓點點頭。	It is still a stone. In three thousand years it will still be a stone. Lü Dongbin nods.
+還有 {0} 人	{0} more
 還有 {0} 人 ▾	{0} more ▾
 還有 {0} 幅，沒有人說起過。	There are {0} more that nobody has ever spoken of.
 還欠一點什麼，再看看上面的話。	Something is still wanting. Read the words above again.

@@ -321,3 +321,12 @@ The owner at once: 「但小心這樣會把命令功能廢掉」. So words found
 Owner: 「可以參考其他遊戲怎樣分功能。現在都集中一起，有時會 missing，或者要試 scroll 先知有無其他」. As in the bags of other phone games: a menu whose parts (`sec`) do not all fit becomes tabs by itself (`fitParts`
 in main.ts), one part at a time, each tab with how many it holds and a red dot where the thing to do now is. The sheet is as tall as its tallest part, so the tabs stay under the thumb; it opens on the part last
 used there, or on the one with the red thing. If all fits, all is shown, without tabs. What is still out of sight is said (「▾ 下面還有 5 樣」), and a tap brings it up. New menus need only `sec`.
+
+## A fight has the whole screen (owner 2026-12-26: 「打鬥還是要全 screen，分清敵我」)
+- `client/arena.ts` draws it, `duelTick` in main.ts feeds it after every change, `body.duel` puts everything else away (hour, tabs, map, the scene, the four doors). ⋯ in the middle brings the doors back for a moment.
+- You left and jade, he right and red, in everything: seal (我 / 敵), name, 氣, the ground he stands on, the word over the one struck (中 / 避), the blows below (yours from the left on jade, his from the right on red).
+- Both are cut out of their own ink pictures (`figure` in scene.ts, yours turned round); by night each stands in a light. A player looks like his master if that is a monk or a Taoist, else a swordsman or a swordswoman.
+- The square beside 氣 is the way he fights now (剛 快 巧): filled for the one whose way beats the other's. His is what the ◇ line has told already; his 氣 has no number, only the bar and the word.
+- When a 絕招 gathers he glows and 「他要出絕招了！」 stands over the buttons that answer it. His name tapped opens his menu (it was a button before). Who else is on you: 「還有 N 人」.
+- At the end 勝 or 敗, then the page after four seconds, or at a tap or a step. A siege (`battle`) keeps the older panel.
+

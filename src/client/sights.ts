@@ -94,4 +94,7 @@ const FOCUS: Record<string, number> = { shan: 0.38, jiang: 0.5, mei: 0.42, hills
 export const focusOf = (p: Picture): number => FOCUS[p] ?? (p.startsWith("p-") ? 0.66 : 0.55);
 /** The part of a person's picture that must be seen when one speaks with him or fights him: from the top of his head to the ground he stands on. */
 const SPAN: Record<string, [number, number]> = { "p-mu": [0.42, 0.88], "p-hl1": [0.45, 0.87], "p-hl2": [0.3, 0.76], "p-hl5": [0.53, 0.94], "p-hl7": [0.5, 0.9], "p-qin": [0.24, 0.56], "p-she": [0.24, 0.8], "p-fu": [0.13, 0.7], "p-yu": [0.42, 0.9], "p-zei": [0.32, 0.72], "p-shou": [0.5, 0.94], "p-lao": [0.55, 0.88], "p-yue": [0.55, 0.88], "p-gai": [0.55, 0.88], "p-zhou": [0.52, 0.9], "p-gong": [0.34, 0.9], "p-tong": [0.5, 0.9] };
+/** How far across he stands, where that is not the middle. */
+const ACROSS_AT: Record<string, number> = { "p-daoshi": 0.54, "p-dian": 0.45, "p-gai": 0.45, "p-gong": 0.61, "p-guan": 0.46, "p-gui": 0.42, "p-hl1": 0.45, "p-hl3": 0.45, "p-hl4": 0.54, "p-hl6": 0.61, "p-hl7": 0.35, "p-nv": 0.56, "p-she": 0.55, "p-shusheng": 0.43, "p-xia": 0.55, "p-xian": 0.55, "p-zei": 0.54, "p-zhou": 0.45 };
+export const acrossOf = (p: Picture): number => ACROSS_AT[p] ?? 0.5;
 export const spanOf = (p: Picture): [number, number] => SPAN[p] ?? [0.41, 0.89];

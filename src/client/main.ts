@@ -1,6 +1,8 @@
 // Browser client: a MUD-style text screen. Typed or tapped commands become Actions;
 // everything shown is read from the shared game state.
 import { readyMoves, showMove } from "./flash.js";
+import { blowSeen, closeArena, drawArena, endArena, foeCard, moreBtn, openArena, type Fighting } from "./arena.js";
+import { whoOf } from "./sights.js";
 import { headWords, mark, repaint, setHour, setOpening, setPerson, setScene } from "./scene.js";
 import { boxName, boxNote } from "../shared/rules/society.js";
 import { FEEDBACK_REPLIES } from "../shared/data/feedback.js";
@@ -160,7 +162,7 @@ const liveEl = $("live");
 const LIVE_MAX = 3, LIVE_MAX_FIGHT = 6, LIVE_MS = 2000;
 const mirrors = new WeakMap<HTMLElement, HTMLElement>();
 const liveMode = () => !wizard && !!game?.players.get(ME)?.character;
-const fighting = () => { const m = game?.players.get(ME)?.martial; return !!(m?.fight || m?.battle); };
+const fighting = () => { const m = game?.players.get(ME)?.martial; return !!(m?.fight || m?.battle || m?.faint && document.body.classList.contains("duel")); };
 /** In a fight the notices become one steady panel (owner 2026-12-17: 「戰鬥一個個 promote 好難跟」): the blows run down it in
  *  order and stay; when the fight is over it lingers a moment, then clears. */
 const FIGHT_LINES = 40, FIGHT_LINGER = 4000;
@@ -170,11 +172,40 @@ function fightMode(): void {
   if (on === fightPanel) return;
   fightPanel = on;
   clearTimeout(fightEndTimer);
-  if (on) { const foe = game.npcsAt(me().x, me().y).find((n) => n.s.id === me().martial?.fight?.target); if (foe) setPerson(foe.def, foe.s.as ?? foe.def.name); readyMoves(); }
-  else setPerson();
+  setPerson(); if (on) readyMoves();
   if (on) { document.body.classList.add("fighting"); liveEl.querySelectorAll("p").forEach((x) => x.classList.remove("gone")); return; }
-  fightEndTimer = window.setTimeout(() => { document.body.classList.remove("fighting"); for (const c of [...liveEl.children]) if (!c.classList.contains("tale")) c.remove(); else c.scrollTop = 0; liveEl.scrollTop = 0; wholeLive(); }, FIGHT_LINGER); // (what is told at the end is read from its first line)
+  fightEndTimer = window.setTimeout(leaveFight, FIGHT_LINGER);
 }
+/** The page again, a moment after the fight or as soon as one goes on. */
+function leaveFight(): void {
+  clearTimeout(fightEndTimer); duel = undefined; closeArena(); document.body.classList.remove("fighting"); for (const c of [...liveEl.children]) if (!c.classList.contains("tale")) c.remove(); else c.scrollTop = 0; liveEl.scrollTop = 0; wholeLive(); // (what is told at the end is read from its first line)
+}
+/** The fight on the whole screen (arena.ts): with whom, where, and how the two stood last. */
+let duel: { id: string; at: string; mine: number; his: number; faint: boolean; over?: true } | undefined;
+const HOLY = new Set(["seng", "daoshi"]);
+/** How a player is painted: after his master, if that is a monk or a Taoist; else a swordsman or a swordswoman. */
+function pictureOfPlayer(p: Player): Fighting["pic"] { const t = p.martial?.master ? C.npcs.get(p.martial.master) : undefined, w = t && whoOf(t); return w && HOLY.has(w) ? `p-${w}` : p.martial?.cultivator ? "p-daoshi" : p.character?.gender === "female" ? "p-nv" : "p-xia"; }
+function duelTick(): void {
+  const p = game?.players.get(ME), m = p?.martial; if (!p || !m || !liveMode()) { if (duel) leaveFight(); return; }
+  const at = `${p.x},${p.y}`, foe = m.fight ? game.fighter(m.fight.target) : undefined;
+  if (foe) {
+    if (!duel || duel.over) { if (view !== "here") showView("here"); openArena(); }
+    const share = (x: Pool) => (x.max ? x.cur / x.max : 0), who = game.players.get(foe.id), here = game.npcsAt(p.x, p.y), npc = here.find((n) => n.s.id === foe.id), others = here.filter((n) => n.s.id !== foe.id && n.s.m?.fight?.target === ME).length, ally = m.ally && here.find((n) => n.def.id === m.ally!.npc);
+    const his = foe.player ? foe.m.stance : foe.m.lean?.f, mine = m.stance;
+    duel = { id: foe.id, at, mine: share(m.qi), his: share(foe.m.qi), faint: !!m.faint };
+    drawArena({ name: p.character!.name, pic: pictureOfPlayer(p), share: duel.mine, word: tr("氣 {0}　內 {1}", `${Math.max(0, Math.floor(m.qi.cur))}/${m.qi.max}`, Math.floor(m.neili)), form: mine && tr(FORM_NAME[mine]), beats: !!mine && !!his && BEATS[mine] === his, down: !!m.faint, ...(ally ? { more: tr("{0}助陣", ally.def.name) } : {}) },
+      { name: npc?.s.as ?? npc?.def.name ?? foe.name, pic: who ? pictureOfPlayer(who) : `p-${whoOf(npc?.def ?? C.npcs.get(foe.id)!)}`, share: duel.his, word: healthWord(foe.m.qi), form: his && tr(FORM_NAME[his]), beats: !!mine && !!his && BEATS[his] === mine, windup: !!foe.m.windup, down: !!foe.m.faint, ...(others ? { more: tr("還有 {0} 人", others) } : {}) });
+    return;
+  }
+  if (!duel) return;
+  if (duel.over) { if (at !== duel.at) leaveFight(); return; }
+  if (m.faint) { duel.faint = true; return; }
+  const n = game.npcs.get(duel.id), won = !!n?.dead || !!n?.m?.faint || at === duel.at && duel.his < 0.5 && duel.his < duel.mine, lost = duel.faint || at === duel.at && !won && duel.mine < 0.5;
+  if (!onMain && won) window.setTimeout(showMain, 0); // his menu, were it open, is of no more use
+  duel = { ...duel, at, over: true }; endArena(won ? "won" : lost ? "lost" : "", !!n?.dead || !!n?.m?.faint || duel.faint);
+}
+$("arena").onclick = (e) => { if (duel?.over) leaveFight(); else if (e.target === moreBtn) document.body.classList.toggle("dueldock"); };
+foeCard.onclick = () => { const n = duel && !duel.over ? game.npcsAt(me().x, me().y).find((x) => x.s.id === duel!.id) : undefined; if (n) { menuTitle = n.def.name; npcChips(n.def); } };
 const isSpeech = (el: HTMLElement): boolean => el.classList.contains("learnt") || /[：，]「|: ?["“']/.test(el.textContent ?? "");
 /** A notice goes, and what waited behind it has its place. */
 function leave(c: HTMLElement): void { c.classList.add("gone"); window.setTimeout(() => { c.remove(); wholeLive(); }, 400); }
@@ -407,6 +438,7 @@ function outBlow(text: string, side: "me" | "foe"): void {
     const kind = i === 0 ? "atk" : hard.test(raw) ? "crit" : raw.startsWith(tr("結果")) ? "hit" : "def";
     return `<span class="bl ${kind}">${h}</span>`;
   });
+  if (!text.startsWith("◇")) { const l = text.split("\n").slice(1); if (l.length) blowSeen(side, l.some((x) => x.startsWith(tr("結果")))); }
   const p = out(text, `blow ${side === "me" ? "mine" : "foe"}${text.startsWith("◇") ? " cue" : ""}`); // ◇: he changes his way (剛 快 巧)
   p.innerHTML = lines.join("\n");
   const c = mirrors.get(p);
@@ -461,7 +493,7 @@ function updateStatus(): void {
     document.body.dataset.weather = seen?.as ?? "clear";
     const now = clockAt(game.time); setHour((now.shichen * 120 + now.ke * 15 + 1380) % 1440, now.day, seen?.as ?? "clear");
   }
-  fightMode();
+  fightMode(); duelTick();
   $("status").hidden = !m;
   if (!m) return;
   setBar("barJing", m.jing.cur, m.jing.max);
@@ -2390,7 +2422,7 @@ function setChips(list: Chip[], inline = false): void {
     $("headTitle").textContent = menuTitle || (backChip ? tr("返回") : "");
     // the menu of someone here wears his face
     const him = menuTitle ? game.npcsAt(me().x, me().y).find((n) => menuTitle === n.def.name || menuTitle === npcLabel(n.def)) : undefined, face = $("headFace"); face.hidden = !him; if (him) { face.style.backgroundPosition = mark(him.def); face.classList.toggle("foe", !!him.def.beast); } // seen while his menu is open, and nine seconds more to read what he said; then, or on walking away, the place again
-    if (!popup.hidden) { clearTimeout(himTimer); himTimer = 0; if (him || !fighting()) setPerson(him?.def, him?.def.name); } else if (!himTimer) himTimer = window.setTimeout(() => { himTimer = 0; if (popup.hidden && !fighting()) setPerson(); }, 9000);
+    if (!popup.hidden) { clearTimeout(himTimer); himTimer = 0; if (!duel) setPerson(him?.def, him?.def.name); } else if (!himTimer) himTimer = window.setTimeout(() => { himTimer = 0; if (popup.hidden && !fighting()) setPerson(); }, 9000);
     // a menu opened straight from the dock or the deck has nowhere to go back to but out (✕)
     $("headBack").classList.toggle("top", !backChip || backChip === back);
     $("headBack").onclick = () => { tapLabel = ""; tapCls = ""; (backChip ?? back).onTap(); };
@@ -2957,7 +2989,7 @@ function mainChips(): Chip[] {
   if (m.night && !m.fight) now.unshift(m.night.offer ? { label: tr("夜路・下一里…"), cls: "primary", onTap: nightChips } : { label: tr("接著走夜路"), cls: "primary", onTap: () => run2("take") });
   const dusk = m.fight ? undefined : untilNight(game, p);
   if (dusk !== undefined) now.push({ label: tr("等天黑"), cls: "back", onTap: () => out(tr("這件事要入夜才行，大約還要等 {0} 分鐘。你可以在這裡歇著，或者先去辦別的事。", Math.max(1, Math.round(dusk * TICK_MS / 60_000))), "sys") });
-  if (Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) now.push(cmd(tr("全部撿起"), "get all"));
+  if (!m.fight && Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) now.push(cmd(tr("全部撿起"), "get all"));
   if (!m.fight && !m.journey && walledIn(game, p)) now.push(cmd(tr("脫困"), "recall", "primary"));
   const eat = !m.fight && !drill ? quickEat(p, m) : undefined;
   if (eat) now.push(lead ? { ...eat, cls: "" } : eat); // beside 帶路 a small one, so both are in sight
@@ -2965,8 +2997,6 @@ function mainChips(): Chip[] {
   else if (!m.fight && !m.busy && !drill && m.jing.cur < Math.min(30, m.jing.max * 0.3) && folkHere(p).some((n) => n.id === m.master || (bedPrice(n) !== undefined && m.money >= bedPrice(n)!))) now.push(cmd(folkHere(p).some((n) => n.id === m.master) ? tr("在師父家歇宿") : tr("睡一覺"), "sleep", lead ? "" : "primary"));
   // a beginner always has the way shown, also with an errand in hand that is not walked to
   if (!m.fight && !drill && (actives(m.quests).length ? !(lead && nextGuideHeld(m)) && m.exp < BEGINNER : !!nextGuide() || m.exp < 50_000)) now.push(cmd(tr("指引"), "guide", m.exp < BEGINNER && !now.some((x) => x.cls?.includes("primary")) ? "primary" : ""));
-  // the one you fight, after the 絕招
-  if (m.fight && now.length < DECK_COLS) { const foe = game.npcsAt(p.x, p.y).find((n) => n.s.id === m.fight?.target); if (foe) now.push({ label: foe.s.as && foe.s.as.length > (locale() === "en" ? 14 : 5) ? tr("對手…") : tr("{0}…", foe.s.as ?? foe.def.name), cls: "person", onTap: () => npcChips(foe.def) }); }
   return now;
 }
 /** Since when one stands where an errand wants something. */

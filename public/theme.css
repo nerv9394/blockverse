@@ -409,3 +409,5 @@ html[lang="en"] .wiz .wizfolk .wizbtn.opt b { font-size: 11px; letter-spacing: 0
 /* a page that tells what an errand is about: room to read it */
 .popup:has(.chip.taking) .popnote { flex: 1 1 auto; min-height: 0; max-height: none; font-size: 15.5px; line-height: 1.5; }
 .popup:has(.chip.taking) { max-height: 90vh; } .popup:has(.chip.taking) > :not(.popnote) { flex: none; }
+/* 親歷: what one may do, one under the other */
+.saga-ways { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 6px; } .saga-ways .chip { width: 100%; min-height: 44px; white-space: normal; text-align: left; line-height: 1.4; }

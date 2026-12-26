@@ -69,6 +69,19 @@ export const ACT_POT = 20;
 /** Kept in `Martial.acts` by book and title as written, whatever language this copy speaks. */
 export function actKey(s: SagaDef, i: number): string { return `${s.id}:${asWritten("sagas", s).chapters[i].title}`; }
 
+/** Those of a chapter who are in this world and can tell of it (one who lies dead just now may be waited for no longer than that). */
+export const witnesses = (g: Game, c: SagaChapter): string[] => (c.people ?? []).filter((id) => C.npcs.has(id) && !!g.npcs.get(id) && !g.npcs.get(id)!.dead);
+export const heardOf = (p: Player, s: SagaDef, i: number): boolean => !!p.martial?.heard?.includes(actKey(s, i)) || !!p.martial?.acts?.includes(actKey(s, i));
+/** What one of them has to say of it: the answers that speak of what the chapter tells, or else the first he gives. */
+export function witnessSays(c: SagaChapter, id: string): string {
+  const n = C.npcs.get(id)!, all = Object.entries(n.ask ?? {}), of = all.filter(([k]) => k.replace(/^~/, "").split("|").some((w) => (c.title + c.text).toLowerCase().includes(w.toLowerCase()))), told = (of.length ? of : all.filter(([k]) => !k.startsWith("~"))).slice(0, 2).map(([, a]) => a);
+  return [n.chat?.[0], ...told].filter(Boolean).join("\n\n");
+}
+/** p has talked with someone: the chapters he follows and has come to, and which this one can tell of, he now knows of. */
+export function sagaHeard(p: Player, id: string): void {
+  const m = p.martial; for (const [b, read] of Object.entries(m?.sagas ?? {})) { const s = C.sagas.get(b); s?.chapters.slice(0, read).forEach((c, i) => { if (c.people?.includes(id) && !heardOf(p, s, i)) (m!.heard ??= []).push(actKey(s, i)); }); }
+}
+
 function doAct(g: Game, p: Player, s: SagaDef, i: number, c: SagaChapter): void {
   const m = p.martial!, k = actKey(s, i);
   const first = !m.acts?.includes(k);
@@ -92,9 +105,17 @@ export function sagaRules(g: Game, p: Player, a: Action): Result | undefined {
   if (!m) return { ok: false };
   const s = typeof a.id === "string" ? C.sagas.get(a.id) : undefined;
   if (!s) return { ok: false, message: tr("沒有這部書。") };
+  if (a.op === "hear") {
+    const c = typeof a.ch === "number" ? s.chapters[a.ch] : undefined, id = String(a.target ?? ""), n = g.npcs.get(id), at = n && g.world.placeAt(n.x, n.y)?.room;
+    if (!c || !witnesses(g, c).includes(id) || !n || !((n.x === p.x && n.y === p.y) || (!!at && at === g.world.placeAt(p.x, p.y)?.room))) return { ok: false, message: tr("這裡沒有這個人。") };
+    if (!heardOf(p, s, a.ch!)) (m.heard ??= []).push(actKey(s, a.ch!));
+    return { ok: true };
+  }
   if (a.op === "act") {
     const c = typeof a.ch === "number" ? s.chapters[a.ch] : undefined;
     if (!c?.act || g.world.placeAt(p.x, p.y)?.room !== c.room) return { ok: false, message: tr("要到了故事發生的地方才行。") };
+    // (said in words it comes true all the same: he knows the story)
+    if (witnesses(g, c).length && !heardOf(p, s, a.ch!)) return { ok: false, message: tr("你還不知道這裡發生過什麼。先聽{0}說說。", C.npcs.get(witnesses(g, c)[0]!)!.name) };
     doAct(g, p, s, a.ch!, c);
     return { ok: true, message: tr("你試著{0}。", c.act.do) };
   }

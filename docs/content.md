@@ -783,3 +783,9 @@ Owner: 「新建人物會不會有個夢回兩個宗師大戰，然後再開始�
 - His last words are 「下一回，你得自己走上來」, and he keeps them: `meng-zai` 沒有打完的那一場 (data/dreamagain.ts, a 宗師 of 300,000). 白衣老人 sits at the door of the 丹房 on 雲臺峰; whoever comes too early is told when. The bout is
   37 in 100 at 300,000, and need not be fought. Endings: stand in for him for a night and be the old man of a beginner's dream (paid best), take him down for a bowl of noodles, or ask whose hands those were (one's own,
   thirty years on). Keepsake 不化的雪 (`buhuaxue`). The line for a new 宗師 names the peak, and so does waking from 「夢回那一戰」 for one who is able to walk up.
+
+
+## A chapter lived through (owner 2026-12-27: 「如果是想親歷就要詳細一點，要先拜訪過相關人物，有個背景，才觸發主劇，最好說書先生有簡介，在那發生什麼事，再去」)
+- Three steps on the page of a chapter (`sagaLinks` in main.ts): beforehand the storyteller says what the next is about, where, and whom to see (`sagaNextLine`); there, one listens to someone of `people` (`op: "hear"`, or any ordinary question to him), who tells what touches the chapter (`witnessSays`); then 親歷這一回 (`playPage`), and at its end the small deed `act`. Reading never needs any of it, and the deed said in words is taken as before.
+- `src/shared/data/plays.ts`: who one is, how it came to this, two scenes with two ways each and a third that ends in the deed. Written so far: 三國 1 to 8. A chapter without one is told by its own text. One is somebody who was there (a farm hand, an orderly, 陳宮, 曹操 himself); the ways change what one sees, never the story. After the original, in our own words.
+- `src/shared/data/keepers.ts`: a keeper for each of the 68 inns, teahouses, smithies, druggists and stores that stood empty (owner: 「所有客棧店都應該有 npc」); a table, one row each. Tested: no shop without anybody.

@@ -63,6 +63,7 @@ import { GENDERS, RACES } from "./data/races.js";
 import { SKILLS } from "./data/skills.js";
 import { COUNTRYFOLK } from "./data/countryfolk.js";
 import { COMMON_TOPICS, NPCS, NPCS_MORE } from "./data/npcs.js";
+import { KEEPER_FOLK } from "./data/keepers.js";
 import { FIRST_SIGHT } from "./data/firstsight.js";
 
 /** How the map paints a square (client/squares.ts); one with a sign of its own (客 藥 鐵…) needs none. */
@@ -177,7 +178,7 @@ export interface TopicDef { id: string; answer: string }
 /** The tile left behind after digging something out. */
 export const DUG_TILE = "dirt";
 
-const ALL_FOLK: NpcDef[] = [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...DOOR_FOES, ...CUP_FOES, ...LEFTOVER_FOES, ...SLEEVE_FOES, ...BEAST_NOTE_FOLK, ...DREAM_FOLK, ...DREAM_AGAIN_FOLK, ...MELEE_FOLK];
+const ALL_FOLK: NpcDef[] = [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...KEEPER_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...DOOR_FOES, ...CUP_FOES, ...LEFTOVER_FOES, ...SLEEVE_FOES, ...BEAST_NOTE_FOLK, ...DREAM_FOLK, ...DREAM_AGAIN_FOLK, ...MELEE_FOLK];
 
 export const C = {
   tiles: new Registry<TileDef>("tiles", TILES),

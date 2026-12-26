@@ -1,4 +1,6 @@
 import test from "node:test";
+import { actKey, witnessSays, witnesses } from "../dist/shared/rules/saga.js";
+import { PLAYS } from "../dist/shared/data/plays.js";
 import assert from "node:assert/strict";
 import { C } from "../dist/shared/content.js";
 import { said } from "../dist/shared/i18n.js";
@@ -50,7 +52,7 @@ test("every chapter of the 話本 has something to do, and each small thing can 
     for (const s of C.sagas.list()) s.chapters.forEach((c, ch) => {
       if (!c.act) { if (!c.quests?.length) bad.push(`${c.title}: nothing to do`); return; }
       const spot = g.world.places.findOpenRoom(c.room, (x, y) => C.tiles.get(g.world.get(x, y))?.walkable);
-      p.x = spot.x; p.y = spot.y; p.martial.acts = []; delete p.martial.fight;
+      p.x = spot.x; p.y = spot.y; p.martial.acts = []; p.martial.heard = [actKey(s, ch)]; delete p.martial.fight;
       if (!heard(g.apply({ type: "saga", player: "p", op: "act", id: s.id, ch }, 0)).includes(c.act.text)) bad.push(`${c.title}: tap`);
       if (p.martial.acts.length !== 1) bad.push(`${c.title}: not kept`);
       for (const line of [c.act.do, ...c.act.words, LOCALE_EN.dict[c.act.do], ...c.act.words.map((w) => LOCALE_EN.dict[w])]) {
@@ -87,4 +89,21 @@ test("a room speaks Chinese and one who plays in English still reads it: names s
     assert.equal(hear("我自己打的一句話"), "我自己打的一句話");
     assert.equal(hear("plain English"), "plain English");
   } finally { setLocale("zh-Hant"); }
+});
+
+test("a chapter is lived through after one who was there has told of it, not before (owner 2026-12-27: 「要先拜訪過相關人物，有個背景，才觸發主劇」)", () => {
+  const g = new Game("live", CURRENT_GEN); g.addPlayer("p", "p"); g.apply({ type: "create", player: "p", name: "阿試", race: "human", gender: "male", roll: 5, total: true }, 0);
+  const p = g.players.get("p"), m = p.martial, s = C.sagas.get("sanguo"), go = (r) => { const at = g.world.places.findOpenRoom(r, (x, y) => C.tiles.get(g.world.get(x, y))?.walkable); p.x = at.x; p.y = at.y; }, saga = (o) => g.apply({ type: "saga", player: "p", id: "sanguo", ch: 0, ...o }, 0);
+  go("zhj_taoyuan"); assert.equal(saga({ op: "act" }).ok, false, "he knows nothing yet"); assert.equal(saga({ op: "hear", target: "zhanzhao" }).ok, false, "not one of them"); assert.ok(saga({ op: "hear", target: "taoyuan-jiapu" }).ok); assert.ok(saga({ op: "act" }).ok); assert.equal(m.acts.length, 1);
+  // asked in the ordinary way it counts as well, for a book one follows
+  m.sagas = { sanguo: 2 }; const d = g.npcs.get("anxi-duyou"); p.x = d.x; p.y = d.y; g.apply({ type: "ask", player: "p", target: "督郵", topic: "張飛" }, 0); assert.ok(m.heard.includes(actKey(s, 1)));
+  // whoever stands for a chapter has something to say of it; every play belongs to a chapter and is long enough to be one
+  const keys = new Set(), mute = []; for (const b of C.sagas.list()) b.chapters.forEach((c, i) => { keys.add(actKey(b, i)); for (const id of witnesses(g, c)) if (witnessSays(c, id).length < 12) mute.push(`${c.title}: ${id}`); }); assert.deepEqual(mute, []);
+  for (const [k, x] of Object.entries(PLAYS)) { assert.ok(keys.has(k), k); assert.ok(x.beats.length >= 3 && x.beats.slice(0, -1).every((b) => b.ways.length >= 2) && [...x.open].length > 80, k); for (const line of [x.as, x.open, ...x.beats.flatMap((b) => [b.text, ...b.ways.flat()])]) assert.ok(LOCALE_EN.dict[line], line); }
+});
+
+test("no inn, teahouse, smithy or shop stands without anybody (owner 2026-12-27: 「所有客棧店都應該有 npc」)", () => {
+  const g = new Game("shops", CURRENT_GEN), shop = new Set(["inn", "bank", "store", "smithy", "teahouse", "herbshop", "pawnshop"]), held = new Set([...g.npcs.values()].map((n) => g.world.placeAt(n.x, n.y)?.room)), empty = [];
+  for (const p of C.places.list()) for (const l of Object.values(p.legend)) if (l.room && shop.has(l.tile) && !held.has(l.room) && g.world.places.findRoom(l.room)) empty.push(l.room);
+  assert.deepEqual([...new Set(empty)], []);
 });

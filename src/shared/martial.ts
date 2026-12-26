@@ -55,6 +55,8 @@ export interface Martial {
   sagas?: Record<string, number>;
   /** Small things of the 話本 chapters done (`SagaChapter.act`): "book:title". */
   acts?: string[];
+  /** Chapters whose people one has listened to (rules/saga.ts). */
+  heard?: string[];
   /** A companion NPC at your side (rules/ally.ts): its id and heartbeats left. */
   ally?: { npc: string; left: number; paid?: number; /** Out of the fight: hurt (till he is well enough) or called back. */ out?: "hurt" | "told" };
   /** On the throne (rules/throne.ts): how it was won (禪讓, 謀反, 收買), days reigned, the tax rate, the people's unrest and

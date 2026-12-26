@@ -38,7 +38,8 @@ import { FLY_NEILI, aloft } from "../shared/rules/xian.js";
 import { effLevel, canRaise } from "../shared/martial.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
 import { hostRoom, joinRoom, joinServerRoom, newRoomCode, peerAvailable, roomServer } from "./net.js";
-import { ACT_POT, actKey } from "../shared/rules/saga.js";
+import { ACT_POT, actKey, heardOf, witnessSays, witnesses } from "../shared/rules/saga.js";
+import { PLAYS } from "../shared/data/plays.js";
 import { performsOf } from "../shared/rules/body.js";
 import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
 import { rumours } from "../shared/rules/rumour.js";
@@ -2753,9 +2754,11 @@ function sagaNextLine(id: string): HTMLElement[] {
   const nx = sagaNext(id);
   if (!nx) return [sagaEl("div", "note-meta", tr("全書讀完了。"))];
   const at = game.world.places.findRoom(nx.room)!;
-  const way = C.sagas.get(id)!.chapters[nx.i].way;
+  const c = C.sagas.get(id)!.chapters[nx.i]!, way = c.way, who = witnesses(game, c).map((x) => C.npcs.get(x)!.name), en = document.documentElement.lang === "en";
   const p = me();
-  return [sagaEl("div", "saga-next", tr("下一回在{0}", roomLabel(nx.room)) + "\n" + tr("座標：{0}（你在 {1}，{2}）", coordText(at.x, at.y), coordText(p.x, p.y), bearing(at.x, at.y)) + (way ? `\n${tr(way)}` : ""))];
+  // the storyteller says beforehand what it is about and whom to see (owner 2026-12-27: 「說書先生有簡介，在那發生什麼事，再去」)
+  const parts = tr(c.text).split(en ? /(?<=[.!?]["']?) / : /(?<=[。！？][」』]?)/); let brief = ""; for (const x of parts) { if (brief && (brief + x).length > (en ? 380 : 130)) break; brief += x + (en ? " " : ""); }
+  return [sagaEl("div", "saga-links-head", tr("說書先生道：下一回「{0}」", tr(c.title))), sagaEl("div", "note-text saga-text", brief.trim() + tr("……後來怎麼樣，到了那裡便知。")), sagaEl("div", "saga-next", tr("下一回在{0}", roomLabel(nx.room)) + (who.length ? tr("，到了先找{0}", who.join(tr("、"))) : "") + "\n" + tr("座標：{0}（你在 {1}，{2}）", coordText(at.x, at.y), coordText(p.x, p.y), bearing(at.x, at.y)) + (way ? `\n${tr(way)}` : ""))];
 }
 function showSagaSheet(title: string, body: HTMLElement[], buttons: HTMLButtonElement[]): void {
   $("sagaLabel").textContent = title;
@@ -2787,13 +2790,19 @@ function sagaLinks(s: SagaDef, c: SagaChapter): HTMLElement[] {
   const m = me().martial!;
   const rows: HTMLElement[] = [];
   const row = (text: string, btn?: HTMLButtonElement) => { const d = document.createElement("div"); d.className = "saga-link"; d.append(sagaEl("span", "", text)); if (btn) d.append(btn); rows.push(d); };
-  if (c.act) {
-    const ch = s.chapters.indexOf(c), p = me(), done = m.acts?.includes(actKey(s, ch));
-    const spot = game.world.places.findRoom(c.room);
-    if (game.world.placeAt(p.x, p.y)?.room === c.room) row(done ? tr("✓ 做過了：{0}", tr(c.act.do)) : tr("你就在故事發生的地方，可以跟著做一件小事：{0}（第一次做，潛能 +{1}）", tr(c.act.do), ACT_POT), sagaButton(tr(done ? "再做一次" : "照著做"), "", () => { $("sagaSheet").hidden = true; act({ type: "saga", player: me().id, op: "act", id: s.id, ch }); }));
-    else if (done) row(tr("✓ 做過了：{0}", tr(c.act.do)));
-    else if (spot) row(tr("走到故事發生的地方（座標 {0}），可以跟著做一件小事：{1}", coordText(spot.x, spot.y), tr(c.act.do)));
+  // 親歷: first those who were there, then the thing itself
+  const ch = s.chapters.indexOf(c), p = me(), done = m.acts?.includes(actKey(s, ch)), heard = heardOf(p, s, ch), who = witnesses(game, c), spot = game.world.places.findRoom(c.room), here = game.world.placeAt(p.x, p.y)?.room === c.room;
+  for (const id of who) {
+    const n = C.npcs.get(id)!, at = npcWhere(id); if (!at) continue;
+    row((heard ? "✓ " : "") + tr("先聽聽當事人：{0}", n.name) + (at.here ? "" : tr("（座標 {0}）", coordText(at.x, at.y))), at.here ? sagaButton(tr("聽{0}說", n.name), "", () => { act({ type: "saga", player: ME, op: "hear", id: s.id, ch, target: id }); witnessPage(s, ch, id); }) : undefined);
   }
+  if (c.act) {
+    const knows = heard || !who.length;
+    if (here) row(done ? tr("✓ 親歷過了") : knows ? tr("你就在故事發生的地方。可以回到那一天，親身走一遍（第一次，潛能 +{0}）", ACT_POT) : tr("聽過當事人的話，就能回到那一天，親身走一遍"), knows ? sagaButton(done ? tr("再走一遍") : tr("親歷這一回"), done ? "" : "primary", () => playPage(s, ch, 0)) : undefined);
+    else if (done) row(tr("✓ 親歷過了"));
+    else if (spot) row(tr("再到故事發生的地方（座標 {0}），回到那一天，親身走一遍", coordText(spot.x, spot.y)));
+  }
+  const lived = rows.splice(0);
   for (const qid of c.quests ?? []) {
     const q = C.quests.get(qid);
     if (!q || m.quests?.failed?.includes(qid)) continue;
@@ -2808,12 +2817,24 @@ function sagaLinks(s: SagaDef, c: SagaChapter): HTMLElement[] {
       : undefined;
     row(tr("「{0}」：{1}", tr(q.name), tr(giver.name)) + (at.here ? "" : tr("（座標 {0}）", coordText(at.x, at.y))), act);
   }
-  for (const id of c.people ?? []) {
-    const n = C.npcs.get(id), at = n && npcWhere(id);
-    if (!n || !at) continue;
-    row(tr(n.name) + (at.here ? "" : tr("（座標 {0}）", coordText(at.x, at.y))), at.here ? sagaButton(tr("見{0}", tr(n.name)), "", () => { $("sagaSheet").hidden = true; npcChips(n); }) : undefined);
-  }
-  return rows.length ? [sagaEl("div", "saga-links-head", tr("想親身走一遭？（不必，只是故事裡的人和事）")), ...rows] : [];
+  return [...(lived.length ? [sagaEl("div", "saga-links-head", tr("親歷這一回（不必，讀過就算）")), ...lived] : []), ...(rows.length ? [sagaEl("div", "saga-links-head", tr("這一回的任務")), ...rows] : [])];
+}
+/** What one who was there has to tell of it. */
+function witnessPage(s: SagaDef, ch: number, id: string): void {
+  const c = s.chapters[ch]!, n = C.npcs.get(id)!, p = me(), ready = c.act && game.world.placeAt(p.x, p.y)?.room === c.room;
+  showSagaSheet(tr("《{0}》", tr(s.name)), [sagaEl("div", "note-title", n.name), sagaEl("div", "note-text saga-text", witnessSays(c, id))], [sagaButton(tr("‹ 回到這一回"), "", () => readSaga(s.id, ch)), ...(ready ? [sagaButton(tr("親歷這一回"), "primary", () => playPage(s, ch, 0))] : [])]);
+}
+/** The chapter lived through, a page at a time: who one is, what happens, what one does, and at the last its own small deed. */
+function playPage(s: SagaDef, ch: number, i: number, came = ""): void {
+  const c = s.chapters[ch]!, play = PLAYS[actKey(s, ch)], who = witnesses(game, c)[0], beat = play?.beats[i];
+  const para = (t: string, cls = "note-text saga-text"): HTMLElement => sagaEl("div", cls, t), body: HTMLElement[] = [para(tr("第 {0} 回・{1}", ch + 1, tr(c.title)), "note-title")];
+  if (came) body.push(para(came));
+  if (!i && !came) { if (play) body.push(para(tr("你是{0}。", tr(play.as)), "note-meta"), para(tr(play.open))); else body.push(para(tr("你閉上眼睛，再睜開，已經是那一天了。"), "note-meta"), para(tr(c.text)), ...(who ? [para(tr("（{0}說過的話，你還記得。）", C.npcs.get(who)!.name), "note-meta")] : [])); }
+  const last = !beat || i === play!.beats.length - 1, ways = document.createElement("div"); ways.className = "saga-ways"; if (beat) body.push(para(tr(beat.text)));
+  const way = (label: string, on: () => void): void => { const b = sagaButton(label, "", on); ways.append(b); };
+  if (last) way(tr(c.act!.do), () => { $("sagaSheet").hidden = true; act({ type: "saga", player: ME, op: "act", id: s.id, ch }); });
+  else for (const [say, then] of beat!.ways) way(tr(say), () => playPage(s, ch, i + 1, tr(then)));
+  body.push(ways); showSagaSheet(tr("《{0}》・親歷", tr(s.name)), body, [sagaButton(tr("‹ 回到這一回"), "", () => readSaga(s.id, ch))]);
 }
 /** Read one chapter (-1: the book's opening), with the way on to the next. */
 function readSaga(id: string, ch: number): void {

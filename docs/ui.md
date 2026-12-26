@@ -339,4 +339,5 @@ used there, or on the one with the red thing. If all fits, all is shown, without
 
 
 ## The language first (owner 2026-12-26: 「新玩一開始可以先選語言？」)
+- The questions begin right under the tabs, on the picture made paler; the quarter of the page that stood empty over them is gone (owner 2026-12-26: 「開人物中上的空位沒必要」).
 - Over the first question (你叫什麼名字？) stand the languages, each by its own name (`langRow`). The browser's language is still the one it opens in.

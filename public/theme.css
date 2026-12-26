@@ -163,7 +163,7 @@ body.duel .live > p.blow.mine { background: var(--mine-wash); margin: 0 34px 7px
 .pic { position: absolute; bottom: 6px; top: 0; width: 46%; transition: opacity .5s, filter .5s; -webkit-mask: radial-gradient(ellipse 47% 49% at 50% 51%, #000 38%, transparent 97%); mask: radial-gradient(ellipse 47% 49% at 50% 51%, #000 38%, transparent 97%); } .pic.me { left: -4%; } .pic.foe { right: -4%; } .pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; } .pic.own { width: 49%; bottom: 0; -webkit-mask: none; mask: none; } .pic.foe.own canvas { transform: scaleX(-1); } .pic.me:not(.own) canvas { transform: scaleX(-1); } .pic.down { opacity: .3; filter: grayscale(1); }
 body:is([data-sky="dusk"], [data-sky="night"]) .pic { background: radial-gradient(ellipse 46% 52% at 50% 54%, rgba(232, 224, 204, .8) 30%, rgba(222, 214, 196, .4) 70%, transparent 100%); }
 .deck .chip.stance.best:not(.on) { box-shadow: inset 0 0 0 1.5px var(--mine); color: var(--mine); font-weight: 600; }
-body:has(.scene.wiz .langrow) .scenehead { flex-basis: calc(23vh - 62px); min-height: 40px; } .wiz .langrow { display: flex; gap: 8px; margin: 0 0 14px; } .wiz .langrow .chip { flex: 1; min-height: 44px; }
+.wiz .langrow { display: flex; gap: 8px; margin: 0 0 14px; } .wiz .langrow .chip { flex: 1; min-height: 44px; }
 /* three ways to strike and no 絕招 yet: they share the row */
 .deck.fight .chips.row.play { grid-template-columns: repeat(12, minmax(0, 1fr)); } .deck.fight .chips.row.play > .chip, .deck.fight .chips.row.play > .chip.primary, .deck.fight .chips.row.play > .gap { grid-column: span 3; }
 .deck.fight .chips.row.play:has(> .gap:nth-child(4)):not(:has(> .gap:nth-child(3))) > .gap { display: none; } .deck.fight .chips.row.play:has(> .gap:nth-child(4)):not(:has(> .gap:nth-child(3))) > .chip:not(.foot) { grid-column: span 4; }
@@ -207,7 +207,8 @@ body:has(.scene.wiz .langrow) .scenehead { flex-basis: calc(23vh - 62px); min-he
 .saga-text { font-family: var(--serif); }
 
 /* ---------- making a character: on the same picture ---------- */
-body:has(.scene.wiz) .scenehead { flex: 0 0 23vh; min-height: 60px; padding: 0; cursor: default; }
+/* nothing stands empty over the questions (owner 2026-12-26: 「開人物中上的空位沒必要」) */
+body:has(.scene.wiz) .scenehead { display: none; }
 .scenebox .scene.wiz { padding: 16px 0 16px; background: none; }
 .wiz .wizhead { color: var(--muted); letter-spacing: 0; font-size: 14px; } .wiz .wiztitle { font: 700 25px/1.35 var(--serif); color: var(--ink); } .wiz .wizhint { color: var(--ink); font-size: 16px; } .wiz .wizerr { color: var(--hot); }
 .wiz .wizsteps span { color: var(--muted); border-top: 2px solid var(--rule); font-size: 13px; } .wiz .wizsteps span.done { color: var(--ink); border-top-color: var(--jade); } .wiz .wizsteps span.on { color: var(--ink); font-weight: 700; border-top-color: var(--cinnabar); }
@@ -344,7 +345,7 @@ body.withhim .tabs .tab { background: var(--halo); box-shadow: 0 0 8px 5px var(-
 /* a newcomer's walk in English (2026-12-25): the small button beside the red one was squeezed to two letters; the step of one's looks pushed its field out of sight */
 html[lang="en"] .deck.walk .chips.row.play .chip:not(.foot):not(.primary) { flex: 0 1 auto; min-width: 62px; max-width: 44%; padding: 2px 6px; } html[lang="en"] .deck.walk .chips.row.play .chip.primary { flex: 1 1 0; min-width: 0; font-size: 15px; line-height: 1.15; }
 html[lang="en"] .scenehead .title::first-letter { text-transform: uppercase; }
-body:has(.scene.wiz textarea) .scenehead { flex-basis: 8vh; min-height: 30px; }
+
 /* the squares: the ground is one painting (client/squares.ts), what is written stands on it */
 .minimap, #minimap { gap: 0; padding: 0; border-radius: 6px; overflow: hidden; background: var(--paper); } .minimap > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .minimap span, #minimap span { position: relative; filter: none; border-radius: 4px; background: none; box-shadow: none; color: var(--ink); }
@@ -395,3 +396,4 @@ body.duel.war .arena { flex-basis: clamp(300px, 64%, 520px); } body.duel.war .pa
 .arena .card[data-side="x1"] { --his: var(--third); } .arena .card[data-side="x2"] { --his: var(--fourth); } .arena .card[data-side="x3"] { --his: var(--fifth); }
 .struckword.art { font: 600 14px/1 var(--serif); width: 120px; margin-left: -60px; } .struckword.no { white-space: nowrap; width: 150px; margin-left: -75px; font-size: 14px; } .struckword { text-shadow: 0 0 6px var(--paper), 0 0 2px var(--paper), 0 0 2px var(--paper); }
 .arena .card[data-side="x4"] { --his: var(--sixth); } .arena .card[data-side="x5"] { --his: var(--seventh); } .arena .card[data-side="x6"] { --his: var(--eighth); }
+body:has(.scene.wiz) .paint { opacity: .55; } .wiz .wizform textarea { height: 88px; }

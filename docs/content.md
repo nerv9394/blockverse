@@ -651,6 +651,14 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - A lesson took 8 to 27 精 whatever one's rank, so at 1,049 經驗 1,084 潛能 lay unspent. `lessonCost(attrs, exp)`: three tenths up to 1,000 經驗, the whole from 8,000, a straight line between; books too.
 - The red button says 專心學… and goes on until the 精 is gone (about 24 lessons), up to 3,000 經驗, then offers sleep at one's master's. It stops where one's arts are three quarters of what one's 經驗 allows.
 
+## 夜路 (owner 2026-12-26: 「現在還是欠一種特久的玩法」, then 「不要太複雜，但會幫到玩家，但難度高」)
+- rules/nightroad.ts, data/nightroad.ts. 提燈的人 at 青石鎮's north gate gives one lamp a day (of the game). A bout at every mile; after it one of three things for the rest of the road, or back with all of it. Who falls keeps half.
+- The foe is measured against the hero as he is without the road's gifts (`gapOf` 0.3 × 1.2 a mile), so it is as hard at 2,000 經驗 as at 2,000,000, and the farthest can be compared. 內力 is the oil: it does not come back out there, and one may not eat. Bouts go on
+  to the end (`NIGHT_END`): at half of one's 氣, as in a friendly one, looking on got as far as fighting well.
+- What it gives: 經驗, 潛能, money, 鑌鐵 every third mile; for every two miles of one's record attack, dodge and parry +1% everywhere, up to 10%; and the story of the man with the lamps, a piece every two miles up to sixteen (`LAMP_TALES`).
+- `node tools/nightroad.mjs [walks] [plain|usual|good]`: median 5 to 7 miles for the usual player, 6 to 8 for a good one, best 12.
+- A house or a sect of one's own (開宗立派) was proposed first; he wanted something simpler.
+
 ## 補註: five hunts (2026-12-26; data/beastnotes.ts, `bz-1..5`)
 - 補註的書生 (陽穀縣 縣前客店) writes notes to the 《山海經》 and has seen none of its beasts. In a row, 12,000 to 20,000 經驗: 食鐵 (貘, 巴郡城外), 鳴如鼓 (豬婆龍, 江州城外), 其皮可為甲 (老兕, 桃花溪), 掩鼻 (白狼, 翠屏山, by night), 最後一條 (駁, 牧野; he comes along).
   Each beast can be fought (65, 60, 55, 50, 40 in 100 at the errand's own 經驗) or met another way, for which one must have looked first; then one says what the note should be, and that is its ending. The last gives the 補註本 (charm, 招架 6).

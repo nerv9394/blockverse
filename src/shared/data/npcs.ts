@@ -7367,4 +7367,22 @@ export const NPCS_MORE: NpcDef[] = [
     chat: ["老人看著廣場上的孩子打拳，手指在膝蓋上輕輕點著：「一、二、三、四……」"],
     ask: { "天亮|記得你|等人": "「我記得你。」老人說，「你一點都沒有變。」他看了看你，又搖搖頭，「不對，變了。從前你站在那裡，是在練功。現在你站在那裡，是在等人。」" },
   },
+  // ---------- 夜路 (rules/nightroad.ts): the man with the lamps, and eight who take the shape of whoever one meets out there ----------
+  {
+    id: "tideng", name: "提燈的人", ids: ["tideng", "提燈"], gender: "male", tags: ["鎮民", "老人"],
+    desc: "北門底下一排燈，他一盞一盞地添油。天還亮著，他也添。",
+    home: { room: "gate_n" },
+    greet: "「要走夜路？」他把燈遞過來，又收回去一點，「走多遠都行。記得回頭。」",
+    chat: ["提燈的人對著燈芯吹了一口氣，火苗反而站直了。", "提燈的人往北邊看了一會兒，低頭又去添油。"],
+    ask: { "夜路|規矩|燈": "「一天一盞燈。每走一里，會遇見一個人，要打一場，一里比一里難。贏了，路邊有三樣東西，揀一樣。要是夠了，就回頭，得到的全是你的。倒在路上，只帶得回一半。」他拍拍燈，「燈油就是你的內力，路上不會自己長回來，也不許吃東西。省著用。」" },
+    skills: { force: 60, dodge: 60 }, exp: 900, arena: "night",
+  },
+  { id: "yexing-1", name: "夜行人", ids: ["yexing-1"], gender: "male", tags: ["夜行人"], desc: "燈光照著他的半邊臉。", home: { room: "gate_n" }, greet: "他沒有說話。", ask: {}, skills: { unarmed: 10, dodge: 10, parry: 10, force: 10 }, exp: 1_000, tale: true },
+  { id: "yexing-2", name: "夜行人", ids: ["yexing-2"], gender: "male", tags: ["夜行人"], desc: "燈光照著他的半邊臉。", home: { room: "gate_n" }, greet: "他沒有說話。", ask: {}, skills: { unarmed: 10, dodge: 10, parry: 10, force: 10 }, exp: 1_000, tale: true },
+  { id: "yexing-3", name: "夜行人", ids: ["yexing-3"], gender: "male", tags: ["夜行人"], desc: "燈光照著他的半邊臉。", home: { room: "gate_n" }, greet: "他沒有說話。", ask: {}, skills: { unarmed: 10, dodge: 10, parry: 10, force: 10 }, exp: 1_000, tale: true },
+  { id: "yexing-4", name: "夜行人", ids: ["yexing-4"], gender: "male", tags: ["夜行人"], desc: "燈光照著他的半邊臉。", home: { room: "gate_n" }, greet: "他沒有說話。", ask: {}, skills: { unarmed: 10, dodge: 10, parry: 10, force: 10 }, exp: 1_000, tale: true },
+  { id: "yexing-5", name: "夜行人", ids: ["yexing-5"], gender: "male", tags: ["夜行人"], desc: "燈光照著他的半邊臉。", home: { room: "gate_n" }, greet: "他沒有說話。", ask: {}, skills: { unarmed: 10, dodge: 10, parry: 10, force: 10 }, exp: 1_000, tale: true },
+  { id: "yexing-6", name: "夜行人", ids: ["yexing-6"], gender: "male", tags: ["夜行人"], desc: "燈光照著他的半邊臉。", home: { room: "gate_n" }, greet: "他沒有說話。", ask: {}, skills: { unarmed: 10, dodge: 10, parry: 10, force: 10 }, exp: 1_000, tale: true },
+  { id: "yexing-7", name: "夜行人", ids: ["yexing-7"], gender: "male", tags: ["夜行人"], desc: "燈光照著他的半邊臉。", home: { room: "gate_n" }, greet: "他沒有說話。", ask: {}, skills: { unarmed: 10, dodge: 10, parry: 10, force: 10 }, exp: 1_000, tale: true },
+  { id: "yexing-8", name: "夜行人", ids: ["yexing-8"], gender: "male", tags: ["夜行人"], desc: "燈光照著他的半邊臉。", home: { room: "gate_n" }, greet: "他沒有說話。", ask: {}, skills: { unarmed: 10, dodge: 10, parry: 10, force: 10 }, exp: 1_000, tale: true },
 ];

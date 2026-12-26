@@ -114,6 +114,9 @@ export function verifyImport(req: ImportRequest): Verdict {
   const nums = [...Object.values(c.attrs), ...(m ? [m.exp, m.pot, m.maxNeili, m.neili, m.money, m.bank, m.qi.max, m.jing.max, m.shen.max, ...Object.values(m.skills).map((s) => s.lv)] : [])];
   if (nums.some((n) => typeof n !== "number" || !Number.isFinite(n) || n < 0)) return { ok: false, reason: tr("角色資料有不合理的數字。") };
   if (m) {
+    // what is carried on the 夜路 is only what a run in that world has won; and nobody has gone so far
+    delete m.night;
+    if (m.nightBest !== undefined) m.nightBest = Math.max(0, Math.min(40, Math.floor(Number(m.nightBest) || 0)));
     for (const id of Object.keys(m.skills)) if (!C.skills.get(id)) delete m.skills[id];
     // 修士 and 境界 come only from a story: someone who was never made one by a quest is not one
     const done = m.quests?.done ?? {};

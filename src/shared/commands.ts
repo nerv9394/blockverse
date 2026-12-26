@@ -421,6 +421,10 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "action", action: { type: "remove", player, ...(findItem(rest) ? { item: findItem(rest)! } : {}) } };
     case "trial": case "gift":
       return { kind: "action", action: { type: verb, player } };
+    case "night": { // night / night take <id> / night back
+      const [op, id] = rest.split(/\s+/);
+      return { kind: "action", action: { type: "night", player, op: op === "take" || op === "back" ? op : "start", ...(id ? { id } : {}) } };
+    }
     case "temper": {
       const item = findItem(rest);
       return item ? { kind: "action", action: { type: "temper", player, item } } : { kind: "error", message: tr("淬煉什麼？例如：淬煉 鋼刀") };

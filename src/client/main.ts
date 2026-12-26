@@ -7,6 +7,8 @@ import { FEEDBACK_REPLIES } from "../shared/data/feedback.js";
 import { ATTRS, TRAIT_MAX, traitNames, checkDesc, checkName, describeCharacter, rollAttributes, type GenderId } from "../shared/character.js";
 import { amountOf, gearOf, isWorn, slotOf, smithHere, temperOf } from "../shared/rules/gear.js";
 import { ORE } from "../shared/data/gear.js";
+import { BOONS } from "../shared/data/nightroad.js";
+import { EYE_MILES, nightEye, nightFarthest, nightLoad, nightMile, nightOdds } from "../shared/rules/nightroad.js";
 import { nextRung, rankIn, ranking, weekOf } from "../shared/rules/arena.js";
 import type { Gives, ItemDef } from "../shared/content.js";
 import { SENTENCE, helpTopic, parse, parseNumber, teachWord, verbOf, type Guess } from "../shared/commands.js";
@@ -160,10 +162,10 @@ function fightMode(): void {
   if (on === fightPanel) return;
   fightPanel = on;
   clearTimeout(fightEndTimer);
-  if (on) { const foe = game.npcsAt(me().x, me().y).find((n) => n.s.id === me().martial?.fight?.target); if (foe) setPerson(foe.def, foe.def.name); readyMoves(); }
+  if (on) { const foe = game.npcsAt(me().x, me().y).find((n) => n.s.id === me().martial?.fight?.target); if (foe) setPerson(foe.def, foe.s.as ?? foe.def.name); readyMoves(); }
   else setPerson();
   if (on) { document.body.classList.add("fighting"); liveEl.querySelectorAll("p").forEach((x) => x.classList.remove("gone")); return; }
-  fightEndTimer = window.setTimeout(() => { document.body.classList.remove("fighting"); for (const c of [...liveEl.children]) if (!c.classList.contains("tale")) c.remove(); }, FIGHT_LINGER);
+  fightEndTimer = window.setTimeout(() => { document.body.classList.remove("fighting"); for (const c of [...liveEl.children]) if (!c.classList.contains("tale")) c.remove(); else c.scrollTop = 0; liveEl.scrollTop = 0; wholeLive(); }, FIGHT_LINGER); // (what is told at the end is read from its first line)
 }
 const isSpeech = (el: HTMLElement): boolean => el.classList.contains("learnt") || /[：，]「|: ?["“']/.test(el.textContent ?? "");
 /** A notice goes, and what waited behind it has its place. */
@@ -1366,7 +1368,7 @@ function score(): void {
     + tr("  正邪：{0}（{1}）\n", virtueName(m.virtue), m.virtue ?? 0)
     + (degreeNames(m) ? tr("  功名：{0}\n", degreeNames(m)) : "")
     + (c.traits?.length ? tr("  特質：{0}\n", traitNames(c.traits)) : c.traits ? "" : tr("  特質：未決定（第一次 describe 時決定）\n"))
-    + (rankIn(game, ME) ? tr("  高手榜：第 {0} 位\n", rankIn(game, ME)) : "") + (m.tower ? tr("  銅人陣：第 {0} 尊\n", m.tower) : "") + (m.dabi?.won ? tr("  門派大比：奪魁 {0} 次\n", m.dabi.won) : "")
+    + (rankIn(game, ME) ? tr("  高手榜：第 {0} 位\n", rankIn(game, ME)) : "") + (m.tower ? tr("  銅人陣：第 {0} 尊\n", m.tower) : "") + (m.nightBest ? tr("  夜路：最遠 {0} 里（攻守加 {1}%）\n", m.nightBest, nightEye(m)) : "") + (m.dabi?.won ? tr("  門派大比：奪魁 {0} 次\n", m.dabi.won) : "")
     + (dareTitle(m.quests) ? tr("  稱號：{0}（絕境中辦成 {1} 件）\n", dareTitle(m.quests), Object.values(m.quests?.feats ?? {}).filter((x) => x === 2).length) : "")
     + (m.insight ? tr("  心得：{0}（打鬥時慢慢化成經驗）\n", m.insight) : "")
     + tr("  經驗：{0}　　潛能：{1}\n  身上：{2}　　錢莊：{3}", m.exp, m.pot, formatMoney(m.money), formatMoney(m.bank)), "box");
@@ -2171,11 +2173,27 @@ let mainKey = "";
 function stateKey(): string {
   const p = game?.players.get(ME);
   const m = p?.martial;
-  return p && m ? `${actives(m.quests).map((x) => x.id + (game.questReady(p, x) ? "!" : x.progress) + (x.stage ? "s" + x.stage : "")).join(",")}|${Object.keys(m.quests?.done ?? {}).length}|${[...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y).map((o) => o.id + (o.teamAsk === ME ? "t" : "") + (o.offer?.to === ME ? "o" + o.offer.price : "")).join(",")}|${!!m.fight}|${untilNight(game, p) !== undefined}|${taleChoices(game, p).map((x) => x.quest + x.n).join(",")}|${taleAsks(game, p)?.act.id ?? ""}|${m.fight ? !!game.fighter(m.fight.target)?.m.windup : ""}|${m.answer ?? ""}|${!!m.busy}|${!!m.journey}|${m.ally?.npc ?? ""}|${m.neili >= 20}|${quickEat(p, m)?.label ?? ""}|${m.jiali}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}|${Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length}|${history.map((h) => h.line).join("\u0001")}` : "";
+  return p && m ? `${actives(m.quests).map((x) => x.id + (game.questReady(p, x) ? "!" : x.progress) + (x.stage ? "s" + x.stage : "")).join(",")}|${Object.keys(m.quests?.done ?? {}).length}|${[...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y).map((o) => o.id + (o.teamAsk === ME ? "t" : "") + (o.offer?.to === ME ? "o" + o.offer.price : "")).join(",")}|${!!m.fight}|${untilNight(game, p) !== undefined}|${taleChoices(game, p).map((x) => x.quest + x.n).join(",")}|${taleAsks(game, p)?.act.id ?? ""}|${m.night ? `${m.night.n}${m.night.offer ? "o" : ""}` : ""}|${m.fight ? !!game.fighter(m.fight.target)?.m.windup : ""}|${m.answer ?? ""}|${!!m.busy}|${!!m.journey}|${m.ally?.npc ?? ""}|${m.neili >= 20}|${quickEat(p, m)?.label ?? ""}|${m.jiali}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}|${Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length}|${history.map((h) => h.line).join("\u0001")}` : "";
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>("#dock button")) b.onclick = () => openTab(b.dataset.tab ?? "");
 
+/** 夜路 (rules/nightroad.ts): after each mile the three things by the road, and the way back. It opens by itself once a mile. */
+let nightSeen = "";
+function nightChips(): void {
+  const p = me(), run = p.martial!.night!, odds = nightOdds(game, p), take = (id: string) => () => { run2("take " + id); };
+  nightSeen = `${run.day}/${run.n}`; menuTitle = tr("夜路・走完 {0} 里", run.n); tapLabel = "";
+  popNote = nightMile(game, p, run) + "\n" + tr("帶著：{0}\n再走一里，勝算約 {1} 成。", nightLoad(run), odds);
+  sheetResult = "";
+  setChips([{ label: tr("回頭，全部帶走"), cls: "line", onTap: () => run2("back") }, ...run.offer!.map((id): Chip => { const b = BOONS.find((x) => x.id === id)!, k = run.has[id]; return { label: tr("{0}：{1}", tr(b.name), tr(b.text)) + (k ? tr("（已有 {0}）", k) : ""), cls: "primary line", onTap: take(id) }; })]);
+}
+/** The man with the lamps: the rules in three lines, how far one has got, and off one goes. */
+const nightNote = (m: Martial): string => tr("一里打一場，一里比一里難。贏了揀一樣東西，隨時可以回頭；倒在路上只帶回一半。")
+  + (m.nightBest ? "\n" + tr("你最遠走過 {0} 里。", m.nightBest) + (nightEye(m) ? tr("攻守都加 {0}%。", nightEye(m)) : "") + tr("每多 {0} 里再加 1%，到一成為止。", EYE_MILES) : "\n" + tr("每走遠 {0} 里，往後攻守都加 1%，到一成為止。", EYE_MILES))
+  + (nightFarthest(game).length > 1 ? "\n" + tr("這裡走得最遠的：{0}", nightFarthest(game).map((x) => tr("{0} {1} 里", x.name, x.n)).join(tr("、"))) : "");
+const run2 = (what: string): void => { const [op, id] = what.split(" "); act({ type: "night", player: ME, op: op as "start" | "take" | "back", ...(id ? { id } : {}) }); showMain(); };
 function showMain(): void {
+  const road = game?.players.get(ME)?.martial;
+  if (!wizard && road?.night?.offer && !road.fight && view === "here" && nightSeen !== `${road.night.day}/${road.night.n}`) { updateStatus(); layoutNav(); nightChips(); onMain = false; return; }
   updateStatus();
   if (forgets && game?.players.get(ME)?.character) staying = true; // one who plays here already is not asked again
   layoutNav();
@@ -2830,6 +2848,7 @@ function mainChips(): Chip[] {
     const q = C.quests.get(x.id);
     if (dareable(q) && !x.dare && !x.progress && !daredSeen.has(q.id) && (dareTerms(game, p, q, 0).odds ?? 0) > 5 && game.npcsAt(p.x, p.y).some((n) => n.def.id === q.giver)) now.unshift({ label: tr("選難度…"), cls: "primary", onTap: () => dareChips(q.id) });
   }
+  if (m.night && !m.fight) now.unshift(m.night.offer ? { label: tr("夜路・下一里…"), cls: "primary", onTap: nightChips } : { label: tr("接著走夜路"), cls: "primary", onTap: () => run2("take") });
   const dusk = m.fight ? undefined : untilNight(game, p);
   if (dusk !== undefined) now.push({ label: tr("等天黑"), cls: "back", onTap: () => out(tr("這件事要入夜才行，大約還要等 {0} 分鐘。你可以在這裡歇著，或者先去辦別的事。", Math.max(1, Math.round(dusk * TICK_MS / 60_000))), "sys") });
   if (Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) now.push(cmd(tr("全部撿起"), "get all"));
@@ -2841,7 +2860,7 @@ function mainChips(): Chip[] {
   // a beginner always has the way shown, also with an errand in hand that is not walked to
   if (!m.fight && (actives(m.quests).length ? !(lead && nextGuideHeld(m)) && m.exp < BEGINNER : !!nextGuide() || m.exp < 50_000)) now.push(cmd(tr("指引"), "guide", m.exp < BEGINNER && !now.some((x) => x.cls?.includes("primary")) ? "primary" : ""));
   // the one you fight, after the 絕招
-  if (m.fight && now.length < DECK_COLS) { const foe = game.npcsAt(p.x, p.y).find((n) => n.s.id === m.fight?.target); if (foe) now.push({ label: tr("{0}…", foe.def.name), cls: "person", onTap: () => npcChips(foe.def) }); }
+  if (m.fight && now.length < DECK_COLS) { const foe = game.npcsAt(p.x, p.y).find((n) => n.s.id === m.fight?.target); if (foe) now.push({ label: foe.s.as && foe.s.as.length > (locale() === "en" ? 14 : 5) ? tr("對手…") : tr("{0}…", foe.s.as ?? foe.def.name), cls: "person", onTap: () => npcChips(foe.def) }); }
   return now;
 }
 /** One of the newcomer's own steps is in hand. */
@@ -3272,13 +3291,14 @@ function npcChips(n: NpcDef, group?: string): void {
   // by what you come for, the everyday first and blows last, apart, so none is hit by mistake (owner 2026-12-22); a long part
   // folds into one button
   const part = (id: string): Chip[] => groups[id].list.length <= (id === "teach" ? 14 : 9) ? groups[id].list : [{ label: tr("{0}（{1} 樣）…", groups[id].label.replace("…", ""), groups[id].list.length), onTap: () => npcChips(n, id) }];
+  if (n.arena === "night") popNote = nightNote(m);
   setChips([
     ...sec(tr("找他辦事"), [
     ...quests,
     ...(n.ferry ? [{ label: tr(n.ferry.label ?? "坐船"), cls: "primary", onTap: () => { run(`ferry ${n.name}`); showMain(); } }] : []),
     ...(n.id !== m.master && bedPrice(n) !== undefined ? [{ label: tr("睡一覺 {0}", formatMoney(bedPrice(n)!)), onTap: done("sleep") }] : []),
     ...(n.travel ? [{ label: tr("坐轎…"), onTap: () => rideChips(n, "jiao") }, { label: tr("騎馬…"), onTap: () => rideChips(n, "ma") }] : []),
-    ...(n.arena ? [{ ...cmd(n.arena === "tower" ? tr("闖陣・第 {0} 尊", nextRung(m)) : m.dabi?.week === weekOf(game.time) && m.dabi.round > 0 ? tr("上台・第 {0} 場", m.dabi.round + 1) : tr("上台"), "trial"), cls: "primary" }] : []),
+    ...(n.arena === "night" ? [{ label: tr("走夜路"), cls: "primary", onTap: () => run2("start") }] : n.arena ? [{ ...cmd(n.arena === "tower" ? tr("闖陣・第 {0} 尊", nextRung(m)) : m.dabi?.week === weekOf(game.time) && m.dabi.round > 0 ? tr("上台・第 {0} 場", m.dabi.round + 1) : tr("上台"), "trial"), cls: "primary" }] : []),
     ...(n.ranks ? [cmd(tr("高手榜"), "rank"), ...(rankIn(game, ME) ? [{ label: tr("領賀禮"), cls: m.gifted === weekOf(game.time) ? "back" : "primary", onTap: keep("gift") }] : [])] : []),
     ...(n.sagas ? [{ label: tr("話本…"), cls: "primary", onTap: () => openSagas() }] : []),
     ...(n.ally && !m.ally ? [{ label: n.ally.way === "fame" ? tr("邀同行") : n.ally.way === "money" ? tr("僱用 {0}", formatMoney(n.ally.price ?? 10_000)) : tr("調派"), onTap: keep(`hire ${n.name}`) }] : []),

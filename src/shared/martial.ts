@@ -1,5 +1,6 @@
 // 武者 stats in the style of XKX / ES2: 精 氣 神 pools, 內力, experience and rank.
 // Pure data and functions; Game.apply calls these.
+import type { NightRun } from "./rules/nightroad.js";
 import type { Form } from "./forms.js";
 import type { Attributes } from "./character.js";
 import type { QuestLog } from "./quests.js";
@@ -127,7 +128,11 @@ export interface Martial {
   keeps?: string[];
   /** A bout that counts (rules/arena.ts), the 銅人 passed, the 門派大比 of this week (`round` −1: over), the strongest master
    *  beaten fairly, and the week the 高手榜's gift was last taken. */
-  trial?: { kind: "tower" | "dabi" | "spar" | "tale"; npc: string; n: number; quest?: string };
+  /** 夜路 (rules/nightroad.ts): the walk one is on, the day of the last lamp, and how many miles one has got at most. */
+  night?: NightRun;
+  nightDay?: number;
+  nightBest?: number;
+  trial?: { kind: "tower" | "dabi" | "spar" | "tale" | "night"; npc: string; n: number; quest?: string };
   tower?: number;
   dabi?: { week: number; round: number; won: number; until?: number };
   beaten?: string;

@@ -42,6 +42,7 @@ export const VERBS: VerbDef[] = [
   { id: "unwield", words: ["unwield", "收起", "收刀", "收劍"] },
   { id: "remove", words: ["remove", "除", "脫"] },
   { id: "trial", words: ["trial", "闖陣", "上台"] },
+  { id: "night", words: ["night", "夜路", "走夜路"] },
   { id: "gift", words: ["gift", "領賀禮"] },
   { id: "rank", words: ["rank", "高手榜", "排名"] },
   { id: "temper", words: ["temper", "淬煉", "淬火"] },

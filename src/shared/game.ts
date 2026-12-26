@@ -25,6 +25,7 @@ import { bareName } from "./socials.js";
 import { addGround, itemRules } from "./rules/items.js";
 import { amountOf, dropped, forged, keepStory, plainAgain, takeAny, gearOf, gearRules, isWorn, plain, putOn, takeOff, wornIds } from "./rules/gear.js";
 import { arenaRules, arenaTick } from "./rules/arena.js";
+import { NIGHT_END, nightGives, nightRules } from "./rules/nightroad.js";
 import { ORE, ORE_CHANCE, ORE_EXP } from "./data/gear.js";
 import { talkRules } from "./rules/talk.js";
 import { rogueRules } from "./rules/rogue.js";
@@ -114,6 +115,7 @@ export type Action =
   | { type: "unwield"; player: string }
   | { type: "remove"; player: string; item?: string }
   | { type: "trial"; player: string }
+  | { type: "night"; player: string; op: "start" | "take" | "back"; id?: string }
   | { type: "gift"; player: string }
   | { type: "away"; player: string; n: number }
   | { type: "temper"; player: string; item: string }
@@ -586,9 +588,9 @@ export class Game {
     if (p) {
       if (!p.character || !p.martial) return undefined;
       const w = p.martial.wield && p.inventory[p.martial.wield] ? C.items.get(p.martial.wield) : undefined;
-      const gear = gearOf(p);
+      const gear = gearOf(p), road = nightGives(p.martial);
       return {
-        id, name: p.name, x: p.x, y: p.y, m: p.martial, attrs: p.character.attrs, armor: gear.armor, gives: gear.gives, leaves: w?.leaves, player: true,
+        id, name: p.name, x: p.x, y: p.y, m: p.martial, attrs: p.character.attrs, armor: gear.armor + road.armor, gives: { attack: gear.gives.attack + road.attack, dodge: gear.gives.dodge + road.dodge, parry: gear.gives.parry + road.parry }, leaves: w?.leaves, player: true,
         against: gear.against, drinks: gear.drinks, shuns: gear.shuns, ...(p.martial.cultivator ? { tags: ["修士"] } : {}),
         weapon: w?.weapon ? { name: w.name, kind: w.weapon.kind, damage: w.weapon.damage } : undefined,
       };
@@ -715,6 +717,8 @@ export class Game {
     }
     const kin = kinRules(this, p, a);
     if (kin) return kin;
+    const night = nightRules(this, p, a);
+    if (night) return night;
     const arena = arenaRules(this, p, a);
     if (arena) return arena;
     const dare = dareRules(this, p, a);
@@ -2049,7 +2053,7 @@ export class Game {
         if (blow.condition) this.fightText(a, d, C.conditions.get(blow.condition)?.start.replace(/\$N/g, "$n") ?? "");
         if (!blow.hit) continue;
       } else if (a.m.qi.cur <= 0) { this.knockOut(a); continue; } else if (!own) continue;
-      if (!kill && d.m.qi.cur < d.m.qi.max / 2) {
+      if (!kill && d.m.qi.cur < d.m.qi.max * (a.m.trial?.kind === "night" || d.m.trial?.kind === "night" ? NIGHT_END : 0.5)) {
         delete a.m.fight;
         if (d.m.fight?.target === a.id) delete d.m.fight;
         this.fightText(a, d, tr("$n向後一跳，拱手說：「佩服佩服，是我輸了。」"));

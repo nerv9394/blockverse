@@ -9,6 +9,7 @@ import type { NpcDef } from "../npcs.js";
 import type { SkillDef } from "../skills.js";
 import { gainPot } from "../combat.js";
 import { clockAt } from "../time.js";
+import { NIGHT_END, nightBout } from "./nightroad.js";
 import { taleBout } from "./tale.js";
 import { t as tr } from "../i18n.js";
 
@@ -31,14 +32,14 @@ const RANK_EXP = 50_000;
 
 const capLv = (exp: number): number => { let l = 0; while (canRaise(l + 1, exp)) l++; return l; };
 /** Arts one may meet on a stage: with moves and a 絕招, by the plain skill they stand on. */
-const arts = (): SkillDef[] => C.skills.filter((s) => !s.art && !!s.basic?.length && !!s.moves?.length && !!s.performs?.length && !s.cultivator);
+export const arts = (): SkillDef[] => C.skills.filter((s) => !s.art && !!s.basic?.length && !!s.moves?.length && !!s.performs?.length && !s.cultivator);
 const armsFor = (s: SkillDef, exp: number): NpcDef["weapon"] => {
   if (!s.weapon) return undefined;
   const all = C.items.filter((i) => i.weapon?.kind === s.weapon && !i.base && !!i.price && i.price < 2_000).sort((a, b) => a.weapon!.damage - b.weapon!.damage);
   const it = all[exp < RANK_EXP ? 0 : all.length - 1];
   return it && { name: it.name, kind: s.weapon, damage: it.weapon!.damage };
 };
-function dress(s: NpcState, def: NpcDef, exp: number, art: SkillDef, as: string): void {
+export function dress(s: NpcState, def: NpcDef, exp: number, art: SkillDef, as: string): void {
   const lv = Math.max(5, Math.floor(capLv(exp) * 0.9)), basic = art.basic!.find((b) => (C.skills.get(b)?.weapon ?? null) === (art.weapon ?? null) && !!C.skills.get(b)?.moves) ?? art.basic![0];
   const weapon = armsFor(art, exp);
   s.m = npcMartial({ ...def, exp, weapon, skills: { [basic]: lv, dodge: lv, parry: lv, force: lv, [art.id]: lv }, enabled: { [basic]: art.id } });
@@ -98,6 +99,7 @@ export function arenaRules(g: Game, p: Player, a: Action): Result | undefined {
   }
   if ((a.type === "kill" || a.type === "fight") && m) {
     const foe = g.findTarget(p, a.target), def = foe && !foe.player ? C.npcs.get(foe.id) : undefined;
+    if (def?.arena === "night") return { ok: false, message: tr("他只提燈，不跟人動手。") };
     if (def?.arena) return { ok: false, message: tr("這裡有這裡的規矩，按「{0}」上場。", def.arena === "tower" ? tr("闖陣") : tr("上台")) };
     // a fair bout with a master counts for the list
     if (def && a.type === "fight" && !m.fight && !m.ally && foe!.m && !foe!.m.fight && !foe!.m.faint && foe!.m.qi.cur >= foe!.m.qi.max * 0.9) m.trial = { kind: "spar", npc: foe!.id, n: 0 };
@@ -105,7 +107,7 @@ export function arenaRules(g: Game, p: Player, a: Action): Result | undefined {
   }
   if (a.type !== "trial") return undefined;
   if (!m) return { ok: false, message: tr("你還沒有角色。") };
-  const host = g.npcsAt(p.x, p.y).find((n) => n.def.arena && !n.s.dead);
+  const host = g.npcsAt(p.x, p.y).find((n) => n.def.arena && n.def.arena !== "night" && !n.s.dead);
   if (!host) return { ok: false, message: tr("這裡沒有陣可以闖，也沒有台可以上。銅人陣在青石武館，門派大比在東京校場。") };
   const { s, def } = host;
   if (s.m?.fight) return { ok: false, message: tr("場上正有人比著，等一等。") };
@@ -132,7 +134,7 @@ export function arenaRules(g: Game, p: Player, a: Action): Result | undefined {
     dress(s, def, Math.max(3_000, Math.round(m.exp * DABI[n])), all[Math.floor(g.rand() * all.length)], tr("{0}弟子", tr(h.master!.family)));
     delete m.dabi.until;
   }
-  m.trial = { kind: def.arena!, npc: s.id, n };
+  m.trial = { kind: def.arena as "tower" | "dabi", npc: s.id, n };
   m.fight = { target: s.id, kill: false };
   s.m!.fight = { target: p.id, kill: false };
   g.room(p, tr("{0}走上前去，向{1}拱一拱手。", p.name, s.as));
@@ -147,9 +149,10 @@ export function arenaTick(g: Game, p: Player): void {
   const foe = g.fighter(t.npc), s = g.npcs.get(t.npc);
   if (m.fight?.target === t.npc && foe) return;
   delete m.trial;
-  const won = !!foe && !m.faint && p.x === foe.x && p.y === foe.y && (!!foe.m.faint || foe.m.qi.cur < foe.m.qi.max / 2);
+  const won = !!foe && !m.faint && p.x === foe.x && p.y === foe.y && (!!foe.m.faint || foe.m.qi.cur < foe.m.qi.max * (t.kind === "night" ? NIGHT_END : 0.5));
   const tell = (text: string) => g.emit({ to: p.id, text });
   if (t.kind === "tale") { taleBout(g, p, t.quest!, t.n, won); if (s) { s.m = undefined; const h = g.homeOf(C.npcs.get(t.npc)!); if (h) { s.x = h.x; s.y = h.y; } } return; }
+  if (t.kind === "night") { if (s) { delete s.m; delete s.as; delete s.arms; const h = g.homeOf(C.npcs.get(t.npc)!); if (h) { s.x = h.x; s.y = h.y; } } nightBout(g, p, won); return; }
   if (t.kind === "spar") {
     if (!won) return;
     const list = masters(), at = list.findIndex((x) => x.id === t.npc), was = list.findIndex((x) => x.id === m.beaten);

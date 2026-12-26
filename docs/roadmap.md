@@ -147,5 +147,5 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
   hide it. Posting is the owner's to do.
 
 ## Agreed or asked for on 2026-12-25
-- 難度, step two: riddles without hints and roads against time, after he has tried the fights.
+- 難度, step two (begun 2026-12-26, data/roads.ts): riddles answered in one's own words and roads against time.
 - The world itself, the places where they belong, and towns by rank: done as world generation 54 (docs/architecture.md, The country).

@@ -324,3 +324,10 @@ body:has(.scene.wiz textarea) .scenehead { flex-basis: 8vh; min-height: 30px; }
 .scenebox .scene > :is(.folk, .folkline) .tapword:not(.open) { min-height: 46px; min-width: min-content; padding: 0 10px 0 4px; margin: 0; gap: 5px; font-size: 17px; font-weight: 700; color: var(--ink); background: var(--desk-2); border-radius: 8px; box-shadow: inset 3px 0 0 var(--map-folk); }
 .scenebox .scene > :is(.folk, .folkline) .tapword .face { width: 44px; height: 46px; margin: 0; filter: contrast(1.35) brightness(.88); } body:is([data-sky="dusk"], [data-sky="night"]) .scenebox .scene .tapword .face { filter: contrast(1.2); }
 html[lang="en"] .scenebox .scene > :is(.folk, .folkline) .tapword:not(.open) { font-size: 16px; padding-right: 9px; } html[lang="en"] .scenebox .scene > :is(.folk, .folkline) .tapword .face { width: 42px; height: 46px; }
+
+/* the time left to an errand held against the clock, under the name of the place */
+.scenehead .left { font-size: 14px; line-height: 1.5; color: var(--ink); font-variant-numeric: tabular-nums; text-shadow: 0 0 6px var(--halo), 0 0 2px var(--halo); }
+.scenehead .left[hidden] { display: none; }
+.scenehead .left.soon { color: var(--accent); font-weight: 600; }
+.live > p.aside { display: none; }
+.scenebox.sliver .scene > :is(.desc, .own, .sys) { visibility: hidden; }

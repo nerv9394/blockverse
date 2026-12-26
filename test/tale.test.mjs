@@ -86,3 +86,31 @@ test("a bout with bare hands: not with a weapon in hand, nor in armour", () => {
   m.wield = "tiejian"; const f = g.npcs.get("tieta").m; f.qi.cur = 1; for (let i = 0; i < 5 && m.trial; i++) g.apply({ type: "tick", player: "p" }, 0);
   assert.equal(m.quests.list[0].stage, 1);
 });
+
+test("a riddle of a tale is answered by saying it, and another word gets another answer; the time left is told", async () => {
+  const { taleAsks, taleChoices, timeLeft } = await import("../dist/shared/rules/tale.js");
+  const g = new Game("says"); g.addPlayer("p", "p");
+  g.apply({ type: "create", player: "p", name: "阿試", race: "human", gender: "male", roll: 5, total: true }, 0);
+  const p = g.players.get("p"), m = p.martial, stand = (r) => { const at = g.world.places.findRoom(r); p.x = at.x; p.y = at.y; };
+  stand("hw_daren"); m.exp = 50000; m.quests = { list: [{ id: "ep-yun", progress: 0 }], done: {} };
+  assert.equal(taleAsks(g, p)?.act.id, "ep-yun");
+  assert.ok(!taleChoices(g, p).some((x) => x.c.says), "it stands on no button");
+  g.apply({ type: "say", player: "p", text: "是賣魚的" }, 0); assert.ok(!m.quests.list[0].stage);
+  g.apply({ type: "say", player: "p", text: "我看是那位官老爺" }, 0); assert.equal(m.quests.list[0].stage, 1);
+  assert.equal(timeLeft(g, p), undefined);
+  stand("xc_gate"); m.quests.list = [{ id: "ep-sao", progress: 0, stage: 1, since: g.time }];
+  const n = timeLeft(g, p); assert.ok(n > 50); g.apply({ type: "tick", player: "p" }, 0); assert.equal(timeLeft(g, p), n - 1);
+});
+
+test("one voice at a time where many stand together", () => {
+  const g = new Game("crowd"); g.addPlayer("p", "p");
+  g.apply({ type: "create", player: "p", name: "阿試", race: "human", gender: "male", roll: 5, total: true }, 0);
+  const p = g.players.get("p"), at = g.npcs.get("linchong"); p.x = at.x; p.y = at.y;
+  const names = g.npcsAt(p.x, p.y).map((n) => n.def.name); assert.ok(names.length > 5);
+  let last = -99, said = 0;
+  for (let i = 0; i < 400; i++) {
+    const out = g.apply({ type: "tick", player: "p" }, 0).events ?? [];
+    for (const e of out) if (e.text && names.some((x) => e.text.startsWith(x)) && !e.to) { assert.ok(g.time - last >= 8, `${g.time} after ${last}: ${e.text}`); last = g.time; said++; }
+  }
+  assert.ok(said > 5, `${said} words in 400 beats`);
+});

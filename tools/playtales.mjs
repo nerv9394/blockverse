@@ -29,14 +29,18 @@ for (const q of C.quests.list().filter((x) => "tale" in x.goal && x.id.startsWit
       const f = g.world.places.findOpenRoom(room, (x, y) => C.tiles.get(g.world.get(x, y))?.walkable) ?? g.world.places.findRoom(room); p.x = f.x; p.y = f.y; g.visited(p, true);
     };
     for (const i of path) {
-      go(i); const ok = taleChoices(g, p).some((x) => x.n === i && x.quest === q.id);
+      if (i < 0) { const st = all[act().stage ?? 0]; g.time += st.within; g.apply({ type: "tick", player: "p" }, 0); if (!act()) return { done: true }; continue; } // the time runs out
+      go(i); const word = all[act().stage ?? 0].choices[i].says?.[0];
+      if (word) { const was = act().stage ?? 0; g.apply({ type: "say", player: "p", text: word }, 0); if (act() && !act().progress && (act().stage ?? 0) === was) throw new Error(`${q.id} ${path}: "${word}" is no answer`); if (act()?.progress) throw new Error("a word that ends a tale is not played yet"); continue; }
+      const ok = taleChoices(g, p).some((x) => x.n === i && x.quest === q.id);
       if (!ok) return { dead: true };
       const res = g.apply({ type: "choose", player: "p", id: q.id, n: i }, 0); if (!res.ok) throw new Error(`${q.id} ${path}: ${res.message}`);
       if (m.trial) { for (let k = 0; k < 200 && m.trial; k++) { const f = g.npcs.get(m.trial.npc).m; f.qi.cur = Math.min(f.qi.cur, Math.floor(f.qi.max * 0.51)); m.qi.cur = m.qi.eff = m.qi.max; g.apply({ type: "tick", player: "p" }, 0); } if (m.trial) throw new Error(`${q.id} ${path}: the fight has no end`); }
       if (act()?.progress) { const e = act().ending ?? ""; if (C.npcs.get(q.giver).night) dark(); at(q.giver); const rep = g.apply({ type: "report", player: "p", target: C.npcs.get(q.giver).name }, 0); if (!rep.ok) throw new Error(rep.message); ends.add(e); return { done: true }; }
       if (!act()) return { done: true };
     }
-    const a = act(); return { key: `${a.stage ?? 0}|${[...(a.clues ?? [])].sort()}`, stage: a.stage ?? 0, n: all[a.stage ?? 0].choices.length };
+    const a = act(); const many = all[a.stage ?? 0].choices.filter((c) => c.clue).length > 5; // (then only how many were found is told apart)
+    return { key: `${a.stage ?? 0}|${many ? (a.clues ?? []).length : [...(a.clues ?? [])].sort()}`, stage: a.stage ?? 0, n: all[a.stage ?? 0].choices.length };
   };
   for (; way < Math.max(1, ...Object.values(before).map((e) => e.length)); way++) {
   const seen = new Set(), todo = [[]];
@@ -45,6 +49,7 @@ for (const q of C.quests.list().filter((x) => "tale" in x.goal && x.id.startsWit
     if (r.dead || r.done) continue;
     if (path.length) used.add(path.at(-1));
     if (seen.has(r.key)) continue; seen.add(r.key);
+    if (all[r.stage].within) todo.push([...path, -1]);
     for (let i = 0; i < r.n; i++) { const e = all[r.stage].choices[i].ended; if (!e || before[e.quest][way % before[e.quest].length] === e.end) todo.push([...path, i]); }
   }
   todo.length = 0; situations = seen.size;

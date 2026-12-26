@@ -520,7 +520,7 @@ test("killing the bandit pays; crafted swords use iron", () => {
   assert.ok(no.message.includes("張鐵匠"), "says who teaches it");
   m.skills.craft = { lv: 10, pts: 0 }; m.skills.smithing = { lv: 6, pts: 0 }; // 6 + 10 / 2 = 11
   assert.equal(g.apply({ type: "craft", player: "p", recipe: "tiejian" }).ok, true);
-  assert.equal(p.inventory.tiejian, 1);
+  assert.equal(Object.keys(p.inventory).filter((x) => x.split("~")[0] === "tiejian").length, 1); // (a lucky hand makes a finer one)
 });
 
 test("機關: a 捕獸夾 set where a beast roams holds it; 藥理 turns herbs into medicine", () => {

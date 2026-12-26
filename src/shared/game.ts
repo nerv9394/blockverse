@@ -43,7 +43,7 @@ import { sagaAct, sagaGuest, sagaRules, sagaStep, movedOn } from "./rules/saga.j
 import { recallRules } from "./rules/recall.js";
 import { DARE_PAY, barred, dareClock, dareRules, dareStart, dareTick, dareWon, dareable, darePrize } from "./rules/dare.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, gapOf, guardOf, partyRules } from "./rules/party.js";
-import { asEnded, choose, taleArrive, taleHint, taleTick } from "./rules/tale.js";
+import { asEnded, choose, taleArrive, taleHint, taleSay, taleTick } from "./rules/tale.js";
 import { answerOf, bodyRules, catchCondition, conditionTick, drinkFrom, easily, hurtPools, mealOf, mealTick, performsOf, stagger, startMeal, unleash } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, deeper, lessonPot, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
@@ -329,6 +329,8 @@ export const FLEE_CHANCE = 0.5;
 
 /** About one idle line per NPC every this many ticks, when someone is there to hear it. */
 const NPC_CHAT_EVERY = 25;
+/** One voice at a time (owner 2026-12-26: 「人物多，資訊變多，同場太亂」): after somebody has spoken of himself the others there are silent this many heartbeats, longer after a long word. */
+const HUSH = 8, HUSH_LETTERS = 9;
 
 export interface Result {
   ok: boolean;
@@ -555,6 +557,11 @@ export class Game {
     this.wildHomes.set(n.id, at ?? any);
     return at ?? any;
   }
+
+  /** Where somebody has just spoken, and until when the others there keep still (not saved: it is over in half a minute). */
+  private quietTill = new Map<string, number>();
+  private hush(at: { x: number; y: number }, line: string): void { this.quietTill.set(`${at.x},${at.y}`, this.time + HUSH + Math.ceil(line.length / HUSH_LETTERS)); }
+  private hushed(at: { x: number; y: number }): boolean { const k = `${at.x},${at.y}`, t = this.quietTill.get(k); if (t === undefined) return false; if (this.time < t) return true; this.quietTill.delete(k); return false; }
 
   /** Living NPCs standing on a tile, with their records. */
   npcsAt(x: number, y: number): { s: NpcState; def: NpcDef }[] {
@@ -1230,6 +1237,7 @@ export class Game {
           const to = this.minds ? this.npcsAt(p.x, p.y).find((n) => !n.def.beast && calls(text, n.def)) : undefined;
           if (to && !did.size) wonder(this, p, to.s, to.def, `ask:${gist(calledOff(text, to.def))}`, text);
           this.secretCheck(p, text);
+          taleSay(this, p, text);
         sagaAct(this, p, text);
           return { ok: true, message: tr("你說：「{0}」", text) };
         }
@@ -1507,17 +1515,20 @@ export class Game {
       const def = C.npcs.get(n.id);
       if (!def || n.dead || !this.about(def, n) || n.m?.fight || n.m?.faint) continue;
       if (![...this.players.values()].some((p) => p.character && p.x === n.x && p.y === n.y)) continue;
-      if (this.reactOne(n, def, "idle", undefined, {})) continue;
+      if (this.hushed(n)) continue;
+      if (this.reactOne(n, def, "idle", undefined, {})) { this.hush(n, ""); continue; }
     }
     for (const n of this.npcs.values()) {
       const i = seedFromText(n.id);
       const def = C.npcs.get(n.id);
       if (n.dead || !def?.chat?.length || !this.about(def, n) || n.m?.fight || n.m?.faint || hash2(this.world.seed, this.time, i, 31) * NPC_CHAT_EVERY >= 1) continue;
       if (![...this.players.values()].some((p) => p.character && p.x === n.x && p.y === n.y)) continue;
+      if (this.hushed(n)) continue;
       // one time in five it is of someone he knows
       const other = hash2(this.world.seed, this.time, i, 33) < 0.2 ? letFall(def, hash2(this.world.seed, this.time, i, 34), this.npcsAt(n.x, n.y).map((x) => x.s.id)) : null;
-      if (other) { this.emit({ at: [n.x, n.y], text: other }); continue; }
-      this.emit({ at: [n.x, n.y], text: def.chat[Math.floor(hash2(this.world.seed, this.time, i, 32) * def.chat.length)] });
+      const line = other ?? def.chat[Math.floor(hash2(this.world.seed, this.time, i, 32) * def.chat.length)];
+      this.emit({ at: [n.x, n.y], text: line });
+      this.hush(n, line);
     }
     for (const p of this.players.values()) {
       const m = p.martial;
@@ -1869,18 +1880,20 @@ export class Game {
     const did = new Set<string>();
     for (const n of this.npcsAt(p.x, p.y)) {
       if (n.s.id === extra.skip || n.s.m?.faint || (n.s.m?.fight && on !== "death")) continue;
-      if (this.reactOne(n.s, n.def, on, p, extra)) did.add(n.s.id);
+      // one of them greets who comes in; the others only if there is more to it than a word
+      if (this.reactOne(n.s, n.def, on, p, on === "enter" && did.size ? { ...extra, plain: false } : extra)) did.add(n.s.id);
     }
+    if (did.size && on === "enter") this.hush(p, "");
     return did;
   }
 
   /** The first reaction of this NPC that fits; true if one happened. */
   /** (also used by rules/*) */
-  reactOne(s: NpcState, def: NpcDef, on: ReactionTrigger, p: Player | undefined, extra: { text?: string; victim?: NpcDef }): boolean {
+  reactOne(s: NpcState, def: NpcDef, on: ReactionTrigger, p: Player | undefined, extra: { text?: string; victim?: NpcDef; plain?: false }): boolean {
     const m = p?.martial;
     const night = clockAt(this.time).night;
     for (const r of C.reactions.list()) {
-      if (r.on !== on) continue;
+      if (r.on !== on || (extra.plain === false && !r.item && !r.effect)) continue;
       if (r.npc ? r.npc !== def.id : !r.tags?.some((t) => def.tags?.includes(t))) continue;
       if (r.words && !r.words.some((w) => !!extra.text && said(extra.text, w))) continue;
       if (r.night !== undefined && r.night !== night) continue;

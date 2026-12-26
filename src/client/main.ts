@@ -33,7 +33,7 @@ import { nextRoads, roadsOf } from "../shared/rules/roads.js";
 import { atlasOf, goalsOf, type Goal, type Mark } from "../shared/rules/atlas.js";
 import { paintSquares } from "./squares.js";
 import { drawAtlas, type View as Sight } from "./atlas.js";
-import { taleChoices, untilNight } from "../shared/rules/tale.js";
+import { taleAsks, taleChoices, timeLeft, untilNight } from "../shared/rules/tale.js";
 import { FINDS, SEARCH_JING } from "../shared/rules/rogue.js";
 import { estimate, gapOf } from "../shared/rules/party.js";
 import { banText, dareName, dareTerms, dareTitle, dareable, sized } from "../shared/rules/dare.js";
@@ -101,7 +101,12 @@ function guestUid(): string {
 
 const sceneEl = $("scene");
 /** The panel fades at its foot while more of the room lies below (scroll it to read on). */
-function sceneMore(): void { requestAnimationFrame(() => sceneEl.classList.toggle("more", sceneEl.scrollHeight - sceneEl.scrollTop - sceneEl.clientHeight > 4)); }
+function sceneMore(): void { requestAnimationFrame(() => {
+  sceneEl.classList.toggle("more", sceneEl.scrollHeight - sceneEl.scrollTop - sceneEl.clientHeight > 4);
+  // a sliver of the first line of the description under a notice is only a smudge
+  const d = sceneEl.querySelector<HTMLElement>(".desc"), left = d ? sceneEl.getBoundingClientRect().bottom - d.getBoundingClientRect().top : 99;
+  sceneEl.classList.toggle("sliver", sceneEl.scrollTop === 0 && left < 62);
+}); }
 sceneEl.addEventListener("scroll", sceneMore, { passive: true });
 let sceneFold = (() => { try { return localStorage.getItem("blockverse.fold") === "1"; } catch { return false; } })();
 /** While a room is being shown, its lines go into one scene card (owner 2026-12-17: scenes apart from everything else). */
@@ -166,6 +171,8 @@ function mirror(p: HTMLElement): void {
   c.onclick = p.onclick;
   c.classList.add("fresh");
   c.dataset.at = String(Date.now());
+  const here = session && me(); if (here) c.dataset.place = `${here.x},${here.y}`;
+  if (Date.now() - lastInput < 700) c.dataset.asked = "1"; // it answers a command of yours
   mirrors.set(p, c);
   liveEl.append(c);
   // a story stays until tapped, in a fight too (how one was beaten: newcomer playtest 2026-12-22)
@@ -192,12 +199,26 @@ function mirror(p: HTMLElement): void {
   }
   if (c.classList.contains("thinking")) return; // goes when the answer comes (pendOff)
   // what someone says is to be read (owner 2026-12-23: 「回答跳走太快」): in a talk it waits for your next words, else it has six to twenty seconds by its length
-  const words = isSpeech(c);
+  const words = isSpeech(c) || !fighting() && ofSomeoneHere(c.textContent ?? "");
   if (words) c.onclick = p.onclick ?? (() => { c.classList.add("gone"); window.setTimeout(() => c.remove(), 400); });
   if (words && talkTo) return;
-  const ms = words ? Math.max(6000, Math.min(20000, 3000 + long * 180)) : Math.min(5000, LIVE_MS + Math.max(0, long - 20) * 40) * (fighting() ? 1.5 : 1);
+  if (words) { reading.set(c, Math.max(12_000, Math.min(45_000, 6000 + long * 280))); return; }
+  const ms = Math.min(5000, LIVE_MS + Math.max(0, long - 20) * 40) * (fighting() ? 1.5 : 1);
   window.setTimeout(() => { c.classList.add("gone"); window.setTimeout(() => c.remove(), 400); }, ms);
 }
+/** Words of others, and how long each may still be read. The time runs only while the line is in sight: not under a menu, nor behind a newer line, nor with the page in the
+ *  background (owner 2026-12-26: 「主動對話還是消失太快」: a short word had six seconds, and a step or a menu took it away at once). */
+const reading = new Map<HTMLElement, number>();
+window.setInterval(() => {
+  for (const [c, left] of reading) {
+    if (!c.isConnected) { reading.delete(c); continue; }
+    if (document.hidden || c.classList.contains("cut") || c.classList.contains("aside") || talkTo) continue;
+    if (left > 500) { reading.set(c, left - 500); continue; }
+    reading.delete(c); c.classList.add("gone"); window.setTimeout(() => { c.remove(); wholeLive(); }, 400);
+  }
+}, 500);
+/** What somebody here does of himself (「老卒數著駱駝…」) is read like a word of his. */
+const ofSomeoneHere = (text: string): boolean => { const p = session && me(); return !!p && game.npcsAt(p.x, p.y).some((n) => text.startsWith(n.def.name) || text.startsWith(tr(n.def.name))); };
 /** A history line rewritten in place (the way walked) is rewritten in the live strip too. */
 function setLine(p: HTMLElement, text: string): void {
   p.textContent = text;
@@ -208,11 +229,18 @@ function setLine(p: HTMLElement, text: string): void {
  *  there before it. What the tap itself said, a fight, and a thought still under way stay; all of it is on the 記錄 tab. */
 function clearNotices(): void {
   if (document.body.classList.contains("fighting")) return;
-  for (const c of [...liveEl.children] as HTMLElement[]) if (!c.classList.contains("thinking") && Date.now() - Number(c.dataset.at ?? 0) > 250) c.remove();
+  for (const c of [...liveEl.children] as HTMLElement[]) if (!c.classList.contains("thinking") && Date.now() - Number(c.dataset.at ?? 0) > 250) { if (reading.has(c)) c.classList.add("aside"); else c.remove(); }
 }
-/** A new command of yours: what was live becomes history only. */
-function freshLive(): void {
-  if (!document.body.classList.contains("fighting")) liveEl.replaceChildren(...[...liveEl.children].filter((x) => x.classList.contains("thinking")));
+/** The menu is shut: what somebody was saying is there again. */
+function noticesBack(): void {
+  const all = liveEl.querySelectorAll(".aside");
+  for (const c of all) c.classList.remove("aside");
+  if (all.length) wholeLive();
+}
+/** A new command of yours: what was live becomes history only. Only what somebody said of himself is left for twelve seconds; on leaving he and his words stay behind. */
+function freshLive(input = ""): void {
+  const walks = /^(?:[nsewud]|north|south|east|west|[東西南北]|go .*|walk .*)$/i.test(input.trim());
+  if (!document.body.classList.contains("fighting")) liveEl.replaceChildren(...[...liveEl.children].filter((x) => x.classList.contains("thinking") || !talkTo && reading.has(x as HTMLElement) && !walks && !(x as HTMLElement).dataset.asked && Date.now() - Number((x as HTMLElement).dataset.at ?? 0) < 12_000));
 }
 
 /** Bring a text box to its last line now and once more after the page has laid itself out (iPhone Safari sometimes drops
@@ -557,7 +585,6 @@ function showRoom(quiet = false): void {
   walkLine = null;
   lastHere = hereSig();
   const keepScroll = quiet ? sceneEl.scrollTop : 0;
-  const wasOpen = quiet && !!sceneEl.querySelector(".folk.all:not([hidden])");
   // the room you stand in has a panel of its own above the history (owner 2026-12-17: 「history 分開，場景基本上不會再看」);
   // the history only keeps a slim marker of where you went
   const card = document.createElement("div");
@@ -580,16 +607,16 @@ function showRoom(quiet = false): void {
   at.textContent = [land.place && tr(land.place) !== v.title ? tr(land.place) : "", coordText(p.x, p.y)].filter(Boolean).join("　");
   title.setAttribute("role", "button");
   headEl.onclick = () => { sceneFold = !sceneFold; try { localStorage.setItem("blockverse.fold", sceneFold ? "1" : ""); } catch { /* ignore */ } fold(); };
-  headEl.replaceChildren(title, at);
+  headEl.replaceChildren(title, leftEl, at); showLeft();
   sceneEl.replaceChildren(card);
   fold();
   sceneEl.hidden = view !== "here"; headEl.hidden = sceneEl.hidden;
   setScene(land.name || v.title, land.desc || v.desc || "", land.place, land.kind);
-  if (wasOpen) { const all = card.querySelector<HTMLElement>(".folk.all"), row = card.querySelector<HTMLElement>(".folkline"); if (all && row) { all.hidden = false; row.hidden = true; } }
   sceneEl.scrollTop = keepScroll;
   // the card fades in only on reaching a room of another name, not at every step along the same street or field
   if (!sameRoom && !quiet) { sceneEl.classList.remove("fresh"); void sceneEl.offsetWidth; sceneEl.classList.add("fresh"); }
   else sceneEl.classList.remove("fresh"); // left on, every redrawing of the same room would fade in again
+  if (!quiet) for (const c of reading.keys()) if (c.dataset.place !== `${p.x},${p.y}`) { reading.delete(c); c.remove(); } // who said it is not here any more
   sceneMore(); wholeLive();
   if (quiet) { drawMap(); return; }
   if (!past) return;
@@ -637,28 +664,25 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
     const name = C.items.get(id)?.name ?? id;
     return { text: `${name}${n > 1 ? ` × ${n}` : ""}`, onTap: () => run(`get ${name}`) };
   }), "sys ground");
-  // people: three at most as pills; more, one line with the first two and ▾ for all of them (owner 2026-12-17: 「人物一多就不好看，壓下面像 promote 一行跳，
-  // 要睇再打開」). The names stay where they are: they used to take turns in one place, and a tap at the turn met the wrong one (owner 2026-12-23:
-  // 「為什麼按華佗但是問的是胡大夫」)
-  const folk = game.npcsAt(p.x, p.y), letters = (l: typeof folk): number => l.reduce((n, x) => n + npcLabel(x.def).length + (locale() === "en" ? 5 : 3), 0);
-  const few = folk.length <= 2 || (folk.length === 3 && letters(folk) <= (locale() === "en" ? 40 : 22));
-  if (folk.length && few) tapRow("", folk.map((n) => ({ text: npcLabel(n.def), pic: mark(n.def), foe: !!n.def.beast, onTap: () => npcChips(n.def) })), "npc pill folk");
-  else if (folk.length) {
-    const first = folk.slice(0, letters(folk.slice(0, 2)) <= (locale() === "en" ? 32 : 18) ? 2 : 1);
+  // people: one row, whoever has to do with you first (a thing done to hand in, what an errand seeks, one's master, work to be had), and the rest in a menu of their own. A third
+  // name took a second row, and unfolding all of them pushed the words off the page (owner 2026-12-26: 「人物多，資訊變多，同場太亂，要 review」; 2026-12-17: 「人物一多就不好看」).
+  // The order changes only with one's errands: names that took turns in one place met the wrong tap (owner 2026-12-23: 「為什麼按華佗但是問的是胡大夫」)
+  const folk = folkBy(p), letters = (l: typeof folk): number => l.reduce((n, x) => n + npcLabel(x.def).length + (locale() === "en" ? 5 : 3), 0), wide = locale() === "en" ? 32 : 18;
+  if (folk.length) {
+    const first = letters(folk) <= wide && folk.length <= 3 ? folk : folk.slice(0, letters(folk.slice(0, 2)) <= wide ? 2 : 1);
     const row = tapRow("", first.map((n) => ({ text: npcLabel(n.def), pic: mark(n.def), foe: !!n.def.beast, onTap: () => npcChips(n.def) })), "npc pill folkline");
-    const more = document.createElement("span");
-    more.className = "tapword open";
-    more.textContent = tr("還有 {0} 人 ▾", folk.length - first.length);
-    more.setAttribute("role", "button");
-    row.append(more);
-    const all = tapRow("", folk.map((n) => ({ text: npcLabel(n.def), pic: mark(n.def), foe: !!n.def.beast, onTap: () => npcChips(n.def) })), "npc pill folk all");
-    all.hidden = true;
-    more.onclick = (e) => { e.stopPropagation(); all.hidden = !all.hidden; row.hidden = !all.hidden; sceneMore(); wholeLive(); repaint(); };
-    all.onclick = () => { all.hidden = true; row.hidden = false; sceneMore(); wholeLive(); repaint(); };
+    if (folk.length > first.length) {
+      const more = document.createElement("span");
+      more.className = "tapword open";
+      more.textContent = tr("還有 {0} 人 ▾", folk.length - first.length);
+      more.setAttribute("role", "button");
+      more.onclick = (e) => { e.stopPropagation(); folkChips(); };
+      row.append(more);
+    }
   }
   // other players: a pill each, like the rest (two players tried it, 2026-12-22: they were a line of text, and teaming up had to be typed)
   const mates = [...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y && o.character && !o.gone);
-  if (mates.length) tapRow(tr("玩家："), mates.map((o) => ({ text: o.stand ? tr("{0}（離線）", o.character!.name) : o.away ? tr("{0}（斷線中）", o.character!.name) : o.character!.name, onTap: () => playerChips(o.id) })), "pill folk mates");
+  if (mates.length) tapRow(tr("玩家："), (mates.length > 3 ? mates.slice(0, 2) : mates).map((o) => ({ text: o.stand ? tr("{0}（離線）", o.character!.name) : o.away ? tr("{0}（斷線中）", o.character!.name) : o.character!.name, onTap: () => playerChips(o.id) })).concat(mates.length > 3 ? [{ text: tr("還有 {0} 人 ▾", mates.length - 2), onTap: folkChips }] : []), "pill folk mates");
   // the ways out, each a tap that walks that way, named by where it leads (owner 2026-12-17: use the text more)
   if (!v.exits.length) { out(tr("這裡沒有明顯的出口。"), "exits"); return; }
   // ways that lead to the same place stand together before its name, one tap each
@@ -668,6 +692,26 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   });
   const names = [...new Set(ways.map((q) => q.text))];
   tapRow(tr("出口："), names.flatMap((t) => { const l = ways.filter((q) => q.text === t); return l.map((q, i) => ({ ...q, text: i < l.length - 1 ? "" : t, say: `${q.dir} ${t}` })); }), "exits");
+}
+/** Those here, in the order of what they have to do with you; `tie` is 0 for nothing in particular. */
+function folkBy(p: Player): { s: { id: string }; def: NpcDef; tie: number }[] {
+  const m = p.martial, held = actives(m?.quests);
+  const tie = (n: NpcDef): number => {
+    if (!m) return 0;
+    if (held.some((x) => { const q = C.quests.get(x.id); return !!q && game.questReady(p, x) && closerOf(q) === n.id; })) return 5;
+    if (held.some((x) => { const g = C.quests.get(x.id)?.goal; return !!g && "kill" in g && (g.kill.npc === n.id || n.countsAs === g.kill.npc); })) return 4;
+    if (nextGuide()?.giver === n.id || m.master === n.id) return 3;
+    if (held.some((x) => C.quests.get(x.id)?.giver === n.id)) return 2;
+    return !n.beast && C.quests.find((q) => q.giver === n.id && !q.askTopic && game.questOpen(p, q) && m.exp >= (q.minExp ?? 0)) ? 1 : 0;
+  };
+  return game.npcsAt(p.x, p.y).map((n) => ({ ...n, tie: tie(n.def) })).sort((a, b) => b.tie - a.tie);
+}
+/** Everybody here, as a menu. */
+function folkChips(): void {
+  const p = me(), folk = folkBy(p), chip = (n: (typeof folk)[number]): Chip => ({ label: npcLabel(n.def), cls: "person", onTap: () => { menuTitle = n.def.name; npcChips(n.def); } });
+  menuTitle = tr("這裡的人");
+  setChips([...sec(tr("跟你有關"), folk.filter((n) => n.tie).map(chip)), ...sec(tr("其他人"), folk.filter((n) => !n.tie && !n.def.beast).map(chip)), ...sec(tr("野獸"), folk.filter((n) => !n.tie && n.def.beast).map(chip)),
+    ...sec(tr("玩家"), [...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y && o.character && !o.gone).map((o) => ({ label: o.character!.name, cls: "person", onTap: () => playerChips(o.id) }))), back]);
 }
 /** A line of text whose parts can be tapped. */
 function tapRow(label: string, parts: { text: string; dir?: string; say?: string; pic?: string; foe?: boolean; onTap: () => void }[], cls: string): HTMLParagraphElement {
@@ -1046,6 +1090,18 @@ function bearing(x: number, y: number): string {
   const ew = dx > 0 && dx * 2 >= Math.abs(dy) ? "東" : dx < 0 && -dx * 2 >= Math.abs(dy) ? "西" : "";
   return tr("{0}邊約 {1} 步", tr(ew + ns), Math.abs(dx) + Math.abs(dy)); // 西北 as one word, so a language may turn it round
 }
+/** The time left to an errand held against the clock, beside the 座標. */
+const leftEl = document.createElement("div");
+leftEl.className = "left"; leftEl.hidden = true;
+function showLeft(): void {
+  const n = session && me()?.martial ? timeLeft(game, me()) : undefined;
+  leftEl.hidden = n === undefined;
+  if (n === undefined) return;
+  const sec = Math.round(n * TICK_MS / 1000);
+  leftEl.textContent = tr("限時 {0}", `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`);
+  leftEl.classList.toggle("soon", sec <= 30);
+}
+window.setInterval(showLeft, 1000);
 /** 座標 (owner 2026-12-22: 「給坐標比帶路好」): where a cell is from 青石鎮's square, as 東 12・北 5; an interior counts at its door. */
 let coordBase: { game: unknown; x: number; y: number } | undefined;
 function coordText(x: number, y: number): string {
@@ -1158,7 +1214,7 @@ function questOne(id: string): void {
   // a place it names openly has its 座標 too (a 迷題 keeps its secret)
   const to = x.progress ? undefined : "visit" in q.goal ? game.world.places.findRoom(q.goal.visit.room)
     : "tale" in q.goal && q.goal.tale.stages[x.stage ?? 0]?.room ? game.world.places.findRoom(q.goal.tale.stages[x.stage ?? 0].room!) : undefined;
-  popNote = tr("{0}：{1}", q.name, game.goalOf(q, x.progress, p.martial!)) + (to ? tr("\n在 {0}", coordText(to.x, to.y)) : "") + (game.questReady(p, x) && giver ? tr("\n做完了，回去找{0}交差。", giver.name) : "");
+  popNote = tr("{0}：{1}", q.name, game.goalOf(q, x.progress, p.martial!)) + (to ? tr("\n在 {0}", coordText(to.x, to.y)) : x.progress ? "" : openPlace(q)) + (game.questReady(p, x) && giver ? tr("\n做完了，回去找{0}交差。", giver.name) : "");
   setChips([
     ...(dareable(q) && !game.questReady(p, x) ? [{ label: tr("難度：{0}…", dareName(x.dare)), onTap: () => dareChips(q.id, () => questOne(q.id)) }] : []),
     { label: tr("放棄"), cls: "fight", onTap: () => { run(`giveup ${q.name}`); questChips(); } },
@@ -1196,7 +1252,17 @@ function tellPlace(): void {
   if (old) for (const x of now) { const q = old.has(x.id) ? undefined : C.quests.get(x.id), at = q && q.guide === undefined ? placeOf(q).trim() : ""; if (at) out(at, "sys tale"); }
 }
 /** Where a place one is sent to lies, by its 座標: later errands are not walked to (owner 2026-12-22: 「給坐標比帶路好」). */
+/** A 迷題 that names its place openly gives the way to it, not the spot: from the near side of it one looks for oneself (owner 2026-12-26: 「二仙山在那？」, 「山會回話是要去那？」). So do the errands of one's own people. */
+function openPlace(q: QuestDef): string {
+  if (!("secret" in q.goal)) return "";
+  const room = q.goal.secret.room, pl = C.places.list().find((x) => x.rooms?.[room] && game.world.places.findRoom(room));
+  if (!pl || !(asWritten("quests", q).goal as { secret: { hint: string } }).secret.hint.includes(asWritten("places", pl).name) && !q.race) return "";
+  let best: { x: number; y: number } | undefined, far = Infinity;
+  for (const r of Object.keys(pl.rooms)) { const f = game.world.places.findRoom(r); if (!f || !C.tiles.get(game.world.get(f.x, f.y))?.walkable) continue; const o = game.world.places.outside(f.x, f.y), d = Math.abs(o.x) + Math.abs(o.y); if (d < far) { far = d; best = o; } }
+  return best ? tr("\n{0}在座標 {1}（{2}）。", tr(pl.name), coordText(best.x, best.y), bearing(best.x, best.y)) : "";
+}
 function placeOf(q: QuestDef): string {
+  if ("secret" in q.goal) return openPlace(q);
   const at = "visit" in q.goal ? game.world.places.findRoom(q.goal.visit.room) : null;
   if (at && "visit" in q.goal) return tr("\n{0}在座標 {1}（{2}）。", q.goal.visit.name, coordText(at.x, at.y), bearing(at.x, at.y));
   // a tale: where its next part happens
@@ -1669,6 +1735,13 @@ function askAdvice(q: string, typed = ""): boolean {
 /** In talk with someone here (⌨ 聊別的): what is typed is said to him until you walk off, tap 停, or give a command (owner 2026-12-23: AI people should feel
  *  like a conversation, not one question at a time). */
 let talkTo = "";
+/** 開口回答…: the next line typed is said aloud, to the riddle that waits here. */
+let answering = false;
+function startAnswer(): void {
+  endTalk(); showMain(); setTyping(true);
+  answering = true; cmdEl.value = ""; cmdEl.placeholder = tr("說出你的答案……"); cmdEl.focus();
+}
+function endAnswer(): void { answering = false; cmdEl.placeholder = tr("輸入指令，例如 look、dig e、help"); }
 function startTalk(name: string): void {
   showMain(); setTyping(true);
   if (aiOn) aiWarm();
@@ -1970,7 +2043,7 @@ function runLine(input: string, fromAi: boolean, again: boolean): void {
   let line = input.replace(/^\s*[/／]/, "");
   const first = line.trim().split(/\s+/)[0];
   if (macros[first]) line = `${macros[first]} ${line.trim().slice(first.length)}`.trim();
-  if (!again && liveMode()) freshLive();
+  if (!again && liveMode()) freshLive(input);
   // a plain step is not echoed: the history marks where you went (— 廣場邊 → 北大街 —)
   if (!fromAi && !(again && (walkGoal || digWalk)) && !/^\s*(?:[nsew]|北|南|東|西)\s*$/i.test(input)) out(`> ${input}`, "echo");
   const [verbWord, ...restWords] = line.trim().split(/\s+/);
@@ -1980,6 +2053,11 @@ function runLine(input: string, fromAi: boolean, again: boolean): void {
     const was = asking;
     asking = false;
     if (was && !/^['":/／]/.test(line.trim())) { if (!askAdvice(line.trim())) adviceView({ text: tr("這個我答不上來。換個說法，或者看看下面的。"), acts: [] }, line.trim()); stayChips = false; return; }
+    if (typedNow && answering) { // a riddle is answered in one's own words, whatever they are
+      const asked = taleAsks(game, me());
+      endAnswer();
+      if (asked && line.trim() && !/^['":/／]/.test(line.trim())) { act({ type: "say", player: ME, text: line.trim().replace(/^(?:說|say)\s+/i, "") }); stayChips = false; showMain(); return; }
+    }
     if (typedNow && talkOn(line)) { stayChips = false; return; }
     if (questionTyped(line)) { stayChips = false; return; }
   }
@@ -2091,7 +2169,7 @@ let mainKey = "";
 function stateKey(): string {
   const p = game?.players.get(ME);
   const m = p?.martial;
-  return p && m ? `${actives(m.quests).map((x) => x.id + (game.questReady(p, x) ? "!" : x.progress) + (x.stage ? "s" + x.stage : "")).join(",")}|${Object.keys(m.quests?.done ?? {}).length}|${[...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y).map((o) => o.id + (o.teamAsk === ME ? "t" : "") + (o.offer?.to === ME ? "o" + o.offer.price : "")).join(",")}|${!!m.fight}|${untilNight(game, p) !== undefined}|${taleChoices(game, p).map((x) => x.quest + x.n).join(",")}|${m.fight ? !!game.fighter(m.fight.target)?.m.windup : ""}|${m.answer ?? ""}|${!!m.busy}|${!!m.journey}|${m.ally?.npc ?? ""}|${m.neili >= 20}|${quickEat(p, m)?.label ?? ""}|${m.jiali}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}|${Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length}|${history.map((h) => h.line).join("\u0001")}` : "";
+  return p && m ? `${actives(m.quests).map((x) => x.id + (game.questReady(p, x) ? "!" : x.progress) + (x.stage ? "s" + x.stage : "")).join(",")}|${Object.keys(m.quests?.done ?? {}).length}|${[...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y).map((o) => o.id + (o.teamAsk === ME ? "t" : "") + (o.offer?.to === ME ? "o" + o.offer.price : "")).join(",")}|${!!m.fight}|${untilNight(game, p) !== undefined}|${taleChoices(game, p).map((x) => x.quest + x.n).join(",")}|${taleAsks(game, p)?.act.id ?? ""}|${m.fight ? !!game.fighter(m.fight.target)?.m.windup : ""}|${m.answer ?? ""}|${!!m.busy}|${!!m.journey}|${m.ally?.npc ?? ""}|${m.neili >= 20}|${quickEat(p, m)?.label ?? ""}|${m.jiali}|${game.npcsAt(p.x, p.y).map((n) => n.s.id).join(",")}|${Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length}|${history.map((h) => h.line).join("\u0001")}` : "";
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>("#dock button")) b.onclick = () => openTab(b.dataset.tab ?? "");
 
@@ -2225,7 +2303,7 @@ function setChips(list: Chip[], inline = false): void {
   // nothing to choose (a name to type, an empty bag): no menu at all
   popup.hidden = inline || (!list.length && !popNote);
   bigEl.hidden = !wantBig; if (wantBig) drawMap(); wantBig = false;
-  if (popup.hidden) liftLive();
+  if (popup.hidden) { liftLive(); noticesBack(); }
   renderDock(playing);
   if (!inline) {
     // making a character: no way out of the menu but its own choices
@@ -2338,7 +2416,7 @@ function liftLive(): void {
 function moreBelow(p: HTMLElement): void { p.classList.toggle("goeson", p.scrollHeight - p.scrollTop - p.clientHeight > 6); }
 /** Only notices that fit whole are shown, the newest first; an older one would be a cut strip at the top (owner 2026-12-23: improve the screen). */
 function wholeLive(): void {
-  const all = [...liveEl.children] as HTMLElement[];
+  const all = ([...liveEl.children] as HTMLElement[]).filter((x) => !x.classList.contains("aside"));
   const read = new Map(all.map((p) => [p, p.scrollTop])); // how far each has been scrolled: measuring them anew would throw them back to the top
   for (const p of all) { p.classList.remove("cut"); p.style.maxHeight = p.style.overflowY = ""; }
   if (document.body.classList.contains("fighting")) { liveEl.style.maxHeight = ""; return; }
@@ -2348,9 +2426,6 @@ function wholeLive(): void {
   const style = getComputedStyle(liveEl), max = parseFloat(style.maxHeight), limit = (style.maxHeight.endsWith("%") ? (liveEl.parentElement!.clientHeight * max) / 100 : max) - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
   // one that waits for a tap is being read: what is muttered meanwhile never takes its place
   const newest = all.filter((x) => x.classList.contains("stay") && !x.classList.contains("gone")).pop() ?? all[all.length - 1];
-  if (newest.offsetHeight + 6 > limit && $("popup").hidden) { // the list of everyone here folds up again before a long word loses a line
-    const list = sceneEl.querySelector<HTMLElement>(".folk.all"), row = sceneEl.querySelector<HTMLElement>(".folkline"); if (list && row && !list.hidden) { list.hidden = true; row.hidden = false; sceneMore(); repaint(); wholeLive(); return; }
-  }
   // what stays until it is tapped away may lie over the people meanwhile, up to the name of the place, as far as it needs: two lines and a half of an answer are no
   // answer (owner 2026-12-26: 「王教頭問打法 會有一半被擋左」). They are there again when it goes.
   let room = limit;
@@ -2734,14 +2809,16 @@ function mainChips(): Chip[] {
     if (!taleChoices(game, me()).some((y) => y.quest === x.quest && y.c === x.c)) out(tr("事情已經起了變化，再看一眼。")); else run(`choose ${x.quest} ${x.n}`);
     showMain();
   };
-  if (can.length === 1 && [...can[0].c.do].length <= 9) now.unshift({ label: can[0].c.do, cls: "primary", onTap: pick(can[0]) });
+  const asks = m.fight ? undefined : taleAsks(game, p), say: Chip = { label: tr("開口回答…"), cls: "primary line", onTap: startAnswer };
+  if (asks && !can.length) now.unshift({ ...say, cls: "primary" });
+  if (can.length === 1 && !asks && [...can[0].c.do].length <= 9) now.unshift({ label: can[0].c.do, cls: "primary", onTap: pick(can[0]) });
   else if (can.length) now.unshift({ label: tr("怎麼辦？（{0}）", can.length), cls: "primary", onTap: () => {
     const q = C.quests.get(can[0].quest)!, act = actives(me().martial?.quests).find((x) => x.id === q.id);
     if (!act || !taleChoices(game, me()).some((y) => y.c === can[0].c)) { showMain(); return; }
     const st = "tale" in q.goal ? q.goal.tale.stages[act.stage ?? 0] : undefined;
     menuTitle = q.name; const goal = game.goalOf(q, 0, m);
     popNote = [st?.text, st?.text ? goal.replace(st.hint, "").trim() : goal].filter(Boolean).join("\n"); // (what sent one here need not be said once one is here)
-    setChips([...can.map((x) => ({ label: x.c.do + (x.c.money ? tr("（{0}）", formatMoney(x.c.money)) : ""), cls: "primary line", onTap: pick(x) })), back]);
+    setChips([...(asks?.act.id === q.id ? [say] : []), ...can.map((x) => ({ label: x.c.do + (x.c.money ? tr("（{0}）", formatMoney(x.c.money)) : ""), cls: "primary line", onTap: pick(x) })), back]);
     taleOpen = { quest: q.id, stage: act.stage ?? 0 };
   } });
   // just taken, and its giver still here: how hard to make it
@@ -4180,7 +4257,7 @@ function step(dir: DirId): void {
     let dx = x - from.x, dy = y - from.y, far = Math.hypot(dx, dy);
     if (!from.on) {
       if (far < START) return false;
-      if (from.scrolls) { from = null; return false; }
+      if (from.scrolls) { clearTimeout(from.still); from = null; return false; }
       from.on = true; stopWalk(); document.body.classList.add("dragging"); ring.hidden = false;
     }
     if (far > REACH) { const k = 1 - REACH / far; from.x += dx * k; from.y += dy * k; dx = x - from.x; dy = y - from.y; far = REACH; }
@@ -4188,15 +4265,16 @@ function step(dir: DirId): void {
     if (far >= START) head(Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? "e" : "w") : dy > 0 ? "s" : "n");
     return true;
   };
-  const end = (): void => { if (!from) return; clearTimeout(from.still); if (from.on) { justDragged = Date.now(); stopWalk(); } from = null; ring.hidden = true; document.body.classList.remove("dragging"); };
+  const end = (): void => { if (!from) { ring.hidden = true; return; } clearTimeout(from.still); if (from.on) { justDragged = Date.now(); stopWalk(); } from = null; ring.hidden = true; document.body.classList.remove("dragging"); };
   const held = (e: TouchEvent): void => { const t = e.touches[0]; if (from && t && drag(t.clientX, t.clientY) && e.cancelable) e.preventDefault(); };
   document.addEventListener("pointerdown", (e) => {
     end(); const t = e.target as HTMLElement;
     if (e.pointerType === "mouse" || !e.isPrimary || !walking() || view !== "here" || (!$("popup").hidden && bigEl.hidden) || !(t.closest("#bigmap") || (t.closest("#app") && !t.closest(".popup"))) || t.closest("input, textarea, #pad, #log, #chat, [class*=sheet]")) return;
     // (a long word scrolls within itself, not the strip it lies on: a pull at it walked; owner 2026-12-26: 「對話想下拉，又變成走路」)
-    const longer = (b: HTMLElement | null): boolean => !!b && b.scrollHeight > b.clientHeight + 6, said = longer(t.closest<HTMLElement>("#live > *")) || longer(t.closest<HTMLElement>("#live")), scrolls = said || longer(t.closest<HTMLElement>("#scene"));
+    const longer = (b: HTMLElement | null): boolean => !!b && b.scrollHeight > b.clientHeight + 6, onWords = !!t.closest("#live > *"), scrolls = onWords || longer(t.closest<HTMLElement>("#scene"));
     const f = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false, scrolls, still: 0 }; from = f;
-    if (scrolls && !said) f.still = window.setTimeout(() => { f.scrolls = false; }, 170);
+    // the ring under the finger says that a pull walks now. (170 ms was less than a finger rests before a slow scroll: the place was left, and with it all one was reading; owner 2026-12-26: 「很多地方 scroll 會消失」)
+    if (scrolls && !onWords) f.still = window.setTimeout(() => { f.scrolls = false; ring.hidden = false; ring.style.transform = `translate(${f.x}px, ${f.y}px)`; knob.style.transform = ""; }, 450);
     t.addEventListener("touchmove", held, { passive: false }); // the word under the finger may be gone after the first step, and its touches with it
     t.addEventListener("touchend", end); t.addEventListener("touchcancel", end);
   }, true);

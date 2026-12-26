@@ -651,6 +651,12 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - A lesson took 8 to 27 精 whatever one's rank, so at 1,049 經驗 1,084 潛能 lay unspent. `lessonCost(attrs, exp)`: three tenths up to 1,000 經驗, the whole from 8,000, a straight line between; books too.
 - The red button says 專心學… and goes on until the 精 is gone (about 24 lessons), up to 3,000 經驗, then offers sleep at one's master's. It stops where one's arts are three quarters of what one's 經驗 allows.
 
+## Two riddles and two roads (2026-12-26; data/roads.ts, `ep-*`; the second step of the difficulties)
+- `ep-kou` 簾子後頭 (9,000; 聊齋 口技: how many are behind the curtain?), `ep-yun` 紅綾底下 (40,000; 鏡花緣 大人國: who leaves the rice?): the answer is on no button, it is said aloud (`says`, `wrong`). Clues can be had, none of them tells it, and none is needed.
+- `ep-li` 一日色變 (35,000; 荔枝 from 巴郡 to 長安: field or hill, fever or palace; too late is an ending too, 白居易's 一日色變 二日香變 三日味變), `ep-sao` 二十把掃帚 (70,000; 空城計 as the sweepers saw it: eight things to
+  do about the town and time for some, two of them foolish; late there is another way out, equally paid but for one).
+- 限時 stands beside the 座標 for whatever is held against the clock, older errands too. `playtales.mjs` answers riddles and lets the time run out.
+
 ## Four more (2026-12-26; data/deeds.ts, `ep-*`)
 - `ep-feng` 想家的山 (6,000; 濟公傳), `ep-zhen` 石陣裡的人 (25,000; 三國 八陣圖: three rings of doors, to be read from what lies before them, a wrong one leads back), `ep-xiong` 第三十七碗 (45,000; 隋唐 單雄信),
   `ep-shui` 山下的人 (110,000; 白蛇傳 水漫金山: a village to be cleared against the clock, then stop 青青, or 法海, or stand between them). Three endings each; no bout is needed for all of them.

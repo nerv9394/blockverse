@@ -7,7 +7,7 @@ import { artLevel } from "../skills.js";
 import { npcMartial } from "../game.js";
 import { unfit } from "./arena.js";
 import { clockAt } from "../time.js";
-import { t as tr } from "../i18n.js";
+import { said, t as tr } from "../i18n.js";
 
 export interface TaleChoice {
   /** On the button, and what is told when it is tapped. */
@@ -35,6 +35,8 @@ export interface TaleChoice {
   fight?: string;
   /** The bout is fought with empty hands and without armour, from the first blow to the last (charms and shoes do not count). */
   bare?: boolean;
+  /** No button: it is done by saying one of these words there (a riddle, answered in one's own words; `do` is only its name for the tools). Clues are never asked for. */
+  says?: string[];
   /** Only for one who ended an earlier tale this way. */
   ended?: { quest: string; end: string };
   lost?: string;
@@ -53,6 +55,8 @@ export interface TaleStage {
   within?: number;
   late?: number | string;
   lateText?: string;
+  /** Told when something else is said there than what its `says` wait for. */
+  wrong?: string;
   choices: TaleChoice[];
 }
 type TaleGoal = { tale: { stages: TaleStage[] } };
@@ -73,7 +77,7 @@ export function taleChoices(g: Game, p: Player): { quest: string; n: number; c: 
     if (st.night && !clockAt(g.time).night) continue;
     st.choices.forEach((c, n) => {
       const at = c.room ?? st.room;
-      if (at ? at !== room : !road) return;
+      if (c.says || (at ? at !== room : !road)) return;
       if (c.clue && found(act).includes(n)) return;
       if (c.clues && found(act).length < c.clues) return;
       if (c.item && !p.inventory[c.item]) return;
@@ -82,6 +86,35 @@ export function taleChoices(g: Game, p: Player): { quest: string; n: number; c: 
     });
   }
   return out;
+}
+
+/** The stage in hand that waits here for a word, if there is one. */
+export function taleAsks(g: Game, p: Player): { act: ActiveQuest; st: TaleStage } | undefined {
+  const room = g.world.placeAt(p.x, p.y)?.room;
+  for (const act of actives(p.martial?.quests)) {
+    const st = taleOf(C.quests.get(act.id))?.[act.stage ?? 0];
+    if (st && !act.progress && (!st.night || clockAt(g.time).night) && st.choices.some((c) => c.says && (c.room ?? st.room) === room)) return { act, st };
+  }
+  return undefined;
+}
+/** Something is said aloud: does it answer a tale? */
+export function taleSay(g: Game, p: Player, words: string): void {
+  const x = p.martial?.fight ? undefined : taleAsks(g, p);
+  if (!x) return;
+  const room = g.world.placeAt(p.x, p.y)?.room;
+  const c = x.st.choices.find((c) => c.says?.some((w) => said(words, w)) && (c.room ?? x.st.room) === room);
+  if (!c) { if (x.st.wrong) g.emit({ to: p.id, text: x.st.wrong, scene: true }); return; }
+  const after = c.to !== undefined ? goTo(g, p, x.act, c.to) : "";
+  g.emit({ to: p.id, text: [c.text, after].filter(Boolean).join("\n"), scene: true });
+}
+/** Heartbeats left to what is in hand and held against the clock (the soonest), a tale's stage or a whole errand; undefined without one. */
+export function timeLeft(g: Game, p: Player): number | undefined {
+  let left: number | undefined;
+  for (const act of actives(p.martial?.quests)) {
+    const q = C.quests.get(act.id), n = act.progress && !(q && "kill" in q.goal) || act.since === undefined ? undefined : taleOf(q)?.[act.stage ?? 0]?.within ?? q?.within;
+    if (n !== undefined) left = Math.min(left ?? Infinity, Math.max(0, n - (g.time - act.since!)));
+  }
+  return left;
 }
 
 /** Heartbeats until night, when one stands by day where a tale goes on only after dark; undefined otherwise. */
@@ -217,6 +250,7 @@ export function checkTale(q: QuestDef, room: (r: string) => boolean): string[] {
       if (c.skill && !C.skills.has(c.skill.id)) bad.push(`skill ${c.skill.id}`);
       if (c.fight && !C.npcs.get(c.fight)?.tale) bad.push(`fight ${c.fight}`);
       if (c.ended && !C.quests.get(c.ended.quest)?.endings?.[c.ended.end]) bad.push(`ended ${c.ended.quest}`);
+      if (c.says && !(c.says.length && c.to !== undefined && !c.fight)) bad.push(`stage ${i}: a word for nothing`);
       if (c.bare && !c.fight) bad.push(`stage ${i}: bare without a fight`);
       if (c.fight && c.to === undefined) bad.push(`stage ${i}: a fight for nothing`);
       go(c.to);

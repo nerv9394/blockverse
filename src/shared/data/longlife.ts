@@ -39,6 +39,7 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "cs-yikouqi", line: "打拳的老人說：練到頂，也不過是老得比別人慢一點。" },
   ] },
   { id: "shou", name: "求壽", about: "再給我三年。", notes: [
+    { quest: "ep-li", line: "變了色的荔枝，裡頭還是甜的。牆腳那根芽，每年冬天死一次。" },
     { quest: "ep-lu", line: "「少年人的心做得長生藥嗎？」做不得。數孩子的人，倒是活得很久。" },
     { quest: "xin-4", line: "那裡的人也會老。他們只是沒有數。" },
     { quest: "huatuo-herbs", line: "華佗把老虎、鹿、熊、猿、鳥的樣子教給人。牠們自己，倒沒有一隻想過要長壽。" },
@@ -77,6 +78,7 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "cs-shijie", line: "石階走到一半，重的不是腳。" },
   ] },
   { id: "cheng", name: "長成", about: "走得上去，也要走得回來。", notes: [
+    { quest: "ep-yun", line: "他不怕黑。他怕有一天，自己做什麼事，都先低頭看一看。" },
     { quest: "ep-shui", line: "他們打得天翻地覆，中間有個人在找他的鍋。長大，大概就是先看見那個人。" },
     { quest: "ep-gui", line: "遠志是出去，當歸是回來。他一輩子，兩樣放在一個罐子裡。" },
     { quest: "ld-6", line: "他一個人記著四十一戶，記了十二年。鐘響了，才輪到四十一戶記得他。" },

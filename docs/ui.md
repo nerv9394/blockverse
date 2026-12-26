@@ -298,3 +298,11 @@ A stage with a time limit may pass on while its list of choices is open. The lis
   lines still keep below the people. What does not fit even so fades at the foot (`goeson`) until scrolled to its end.
 - While it is read, a muttered line of somebody else no longer takes its place, and measuring anew keeps how far it was scrolled.
 - A pull at words that go on only scrolls them, also after holding still first. A pull anywhere else walks as before.
+
+## Words that stay, and a crowded room (2026-12-26)
+- Owner: 「主動對話還是消失太快」. What others say or do stays 12 to 45 s by its length, counted only while it is in sight (not under a menu, nor behind a newer line, nor with the page in the background). A menu hides it and gives it back.
+  A command of yours clears what you asked for, not what somebody said of himself in the last 12 s. On leaving, he and his words stay behind.
+- Owner: 「很多地方 scroll 會消失」. A pull that began on a notice walked, and with the place all the words were gone. A pull on a notice never walks now. On a description longer than its room one holds 0.45 s (was 0.17), until the ring shows, to walk.
+- Owner: 「人物多，資訊變多，同場太亂，要 review」. One voice at a time: after somebody has spoken the others are silent for eight heartbeats and more (`HUSH`, game.ts), and one greets, not all. People take one row, never two: who has to do with you first
+  (`folkBy`), the others under 還有 N 人 in a menu with titled parts (`folkChips`); more than three players likewise. A sliver of the description under a notice is not shown.
+- Owner: 「二仙山在那？」, 「山會回話是要去那？」. A 迷題 whose hint names its place gives the 座標 of the near side of it (`openPlace`), and so do the errands of one's own people; 《山會回話》 is at 臥虎溝口 now, a walk of 70 steps and not 300 (二仙山 still answers).

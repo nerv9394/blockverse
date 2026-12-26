@@ -72,3 +72,17 @@ test("柳堤村, for those of 1,000 經驗, lies where nothing that attacks has 
     for (const n of g.npcs.values()) { const d = C.npcs.get(n.id); if (d.aggressive && !("room" in d.home)) assert.ok(Math.max(Math.abs(n.x - o.x), Math.abs(n.y - o.y)) > 9, `${seed}: ${d.name}`); }
   }
 });
+
+test("a bout with bare hands: not with a weapon in hand, nor in armour", () => {
+  const g = new Game("bare"), q = C.quests.get("ep-pu"); g.addPlayer("p", "p");
+  g.apply({ type: "create", player: "p", name: "阿試", race: "human", gender: "male", roll: 5, total: true }, 0);
+  const p = g.players.get("p"), m = p.martial, at = g.world.places.findRoom("dym_tai"); p.x = at.x; p.y = at.y; m.exp = 200000;
+  const n = q.goal.tale.stages[1].choices.findIndex((c) => c.bare);
+  m.quests = { list: [{ id: "ep-pu", progress: 0, stage: 1 }], done: {} }; p.inventory.tiejian = 1; m.wield = "tiejian";
+  assert.equal(g.apply({ type: "choose", player: "p", id: "ep-pu", n }, 0).ok, false);
+  assert.ok(!m.trial);
+  delete m.wield; assert.ok(g.apply({ type: "choose", player: "p", id: "ep-pu", n }, 0).ok); assert.ok(m.trial);
+  // taking the sword up in the middle of it does not help
+  m.wield = "tiejian"; const f = g.npcs.get("tieta").m; f.qi.cur = 1; for (let i = 0; i < 5 && m.trial; i++) g.apply({ type: "tick", player: "p" }, 0);
+  assert.equal(m.quests.list[0].stage, 1);
+});

@@ -909,3 +909,7 @@ p.blow.cue { background: var(--wash); border-right-color: var(--rule); color: va
 .deck button.long { font-size: 11px; line-height: 1.15; }
 .live.wait { visibility: hidden; }
 @media (max-height: 430px) { .popup:has(#bigmap:not([hidden])) .popnote { display: none; } }
+
+/* a choice of two lines is as tall as it needs (2026-12-26: 「把身上的錢全放下…」 was cut through the middle, and long English ones) */
+#popChips { grid-auto-rows: max-content; }
+#popChips .chip.line { height: auto; padding-top: 10px; padding-bottom: 10px; line-height: 1.4; overflow: visible; }

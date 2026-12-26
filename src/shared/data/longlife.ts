@@ -63,6 +63,7 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "cs-changdeng", line: "他一天比一天年輕。她把凳子擦得很亮。" },
   ] },
   { id: "dao", name: "問道", about: "山很高，路只有一個人寬。", notes: [
+    { quest: "ep-kong", line: "「抓在手裡的，才會不見。」" },
     { quest: "xin-3", line: "迷了路，就放開韁繩。難的是放開。" },
     { quest: "puti-qiudao", line: "祖師打了你三下。求長生的人，先要聽得懂別人不說的話。" },
     { quest: "luo-jingzuo", line: "坐下來，比站著打三天還難。" },

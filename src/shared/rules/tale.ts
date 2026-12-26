@@ -33,6 +33,8 @@ export interface TaleChoice {
   /** It comes to blows with this one (an NPC with `tale`): a bout, not to the death. Won: `text` is told and `to` follows. Lost: `lost`
    *  is told and one may try again. */
   fight?: string;
+  /** The bout is fought with empty hands and without armour, from the first blow to the last (charms and shoes do not count). */
+  bare?: boolean;
   /** Only for one who ended an earlier tale this way. */
   ended?: { quest: string; end: string };
   lost?: string;
@@ -154,6 +156,7 @@ export function choose(g: Game, p: Player, quest: string, n: number): Result {
     const s = g.npcs.get(c.fight), def = C.npcs.get(c.fight)!, no = unfit(m);
     if (!s || s.m?.fight) return { ok: false, message: tr("{0}正和別人動手，等一等。", def.name) };
     if (no) return { ok: false, message: no };
+    if (c.bare && clad(m)) return { ok: false, message: tr("這一場要空手來：先把兵器收起來，護甲也脫了。") };
     s.x = p.x; s.y = p.y; s.m = npcMartial(def); delete s.dead;
     m.trial = { kind: "tale", npc: s.id, n, quest };
     m.fight = { target: s.id, kill: false };
@@ -172,11 +175,15 @@ export function choose(g: Game, p: Player, quest: string, n: number): Result {
 }
 const artOrLevel = (m: NonNullable<Player["martial"]>, id: string) => C.skills.get(id)?.art ? artLevel(m, id) : m.skills[id]?.lv ?? 0;
 
+/** Something in the hand or armour on the body. */
+const clad = (m: NonNullable<Player["martial"]>): boolean => !!(m.wield || m.wear);
+
 /** The errand as it ended: an ending has its own farewell and reward. */
 /** A bout of a tale is over (rules/arena.ts sees it). */
 export function taleBout(g: Game, p: Player, quest: string, n: number, won: boolean): void {
   const act = actives(p.martial?.quests).find((x) => x.id === quest), c = taleOf(C.quests.get(quest))?.[act?.stage ?? 0]?.choices[n];
   if (!act || !c) return;
+  if (won && c.bare && clad(p.martial!)) { g.emit({ to: p.id, text: tr("說好了空手，你卻動了兵器甲冑。這一場不算。"), scene: true }); return; }
   if (!won) { g.emit({ to: p.id, text: c.lost ?? tr("你敗下陣來。養好了傷，還可以再來。"), scene: true }); return; }
   const after = c.to !== undefined ? goTo(g, p, act, c.to) : "";
   g.emit({ to: p.id, text: [c.text, after].filter(Boolean).join("\n"), scene: true });
@@ -210,6 +217,7 @@ export function checkTale(q: QuestDef, room: (r: string) => boolean): string[] {
       if (c.skill && !C.skills.has(c.skill.id)) bad.push(`skill ${c.skill.id}`);
       if (c.fight && !C.npcs.get(c.fight)?.tale) bad.push(`fight ${c.fight}`);
       if (c.ended && !C.quests.get(c.ended.quest)?.endings?.[c.ended.end]) bad.push(`ended ${c.ended.quest}`);
+      if (c.bare && !c.fight) bad.push(`stage ${i}: bare without a fight`);
       if (c.fight && c.to === undefined) bad.push(`stage ${i}: a fight for nothing`);
       go(c.to);
     }

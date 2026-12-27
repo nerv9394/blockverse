@@ -39,7 +39,7 @@ test("a story pays a master more than its record says, a job that repeats does n
 test("江湖傳聞 names people one can go to now, with stories that suit one, and never lets a hidden word out", () => {
   for (const exp of [100, 5_000, 60_000, 160_000, 1_000_000]) {
     const { g, p } = hero(exp), list = rumours(g, p); assert.equal(list.length, 3);
-    for (const r of list) { assert.ok((r.quest.minExp ?? 0) <= exp); assert.ok(!r.quest.repeat); if (r.topic) assert.ok(Object.keys(C.npcs.get(r.npc).ask).some((k) => k.split("|")[0] === r.topic)); }
+    for (const r of list) { assert.ok((r.quest.minExp ?? 0) <= exp); assert.ok(!r.quest.repeat); assert.ok(C.npcs.get(r.npc).night !== true || clockAt(g.time).night); if (r.topic) assert.ok(Object.keys(C.npcs.get(r.npc).ask).some((k) => k.split("|")[0] === r.topic)); }
   }
   const { g, p } = hero(160_000); assert.ok(rumours(g, p).some((r) => (r.quest.minExp ?? 0) >= 20_000), "something of one's own strength");
 });
@@ -125,4 +125,14 @@ test("by day, where an errand that says so wants the night, one is told how long
   // the talk of the day is of people one can walk to
   m.quests = { list: [], done: {} }; room("square");
   const o = g.world.places.outside(p.x, p.y); assert.ok(rumours(g, p).slice(0, 2).every((r) => Math.abs(r.x - o.x) + Math.abs(r.y - o.y) < 200));
+});
+
+test("a choice says on its button what one still lacks for it", async () => {
+  const { choiceLacks } = await import("../dist/shared/rules/tale.js"), { m } = hero(6_000), do_ = { do: "", text: "" };
+  assert.equal(choiceLacks(m, do_), undefined);
+  assert.match(choiceLacks(m, { ...do_, skill: { id: "parry", level: 999 } }), /999/);
+  m.money = 5; assert.ok(choiceLacks(m, { ...do_, money: 10 }));
+  const fight = C.quests.list().flatMap((q) => "tale" in q.goal ? q.goal.tale.stages.flatMap((s) => s.choices ?? []) : []).find((c) => c.fight && !c.bare && !c.skill && !c.money);
+  delete m.ally; m.qi.cur = m.qi.max; assert.equal(choiceLacks(m, fight), undefined);
+  m.qi.cur = 1; assert.ok(choiceLacks(m, fight));
 });

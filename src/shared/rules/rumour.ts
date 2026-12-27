@@ -14,9 +14,11 @@ export function rumours(g: Game, p: Player, count = 3): Rumour[] {
   if (!m) return [];
   // no talk of a fight one could only die in
   const me = g.fighter(p.id), hopeless = (q: QuestDef) => { const foe = "kill" in q.goal ? g.fighter(q.goal.kill.npc) : undefined; return !!me && !!foe && gapOf(me, foe) > 4; };
-  const held = new Set(actives(m.quests).map((x) => x.id)), day = clockAt(g.time).day;
+  const held = new Set(actives(m.quests).map((x) => x.id)), { day, night } = clockAt(g.time);
+  // nobody who sleeps at this hour (walked 2026-12-27: led to 紅線 by day, forty taps upon an empty bench)
+  const up = (q: QuestDef) => { const n = C.npcs.get(q.giver)?.night; return n === undefined || n === night; };
   const fit = C.quests.list().map((q, i) => ({ q, i })).filter(({ q }) => !q.repeat && q.guide === undefined && !held.has(q.id) && !m.quests?.done?.[q.id]
-    && m.exp >= (q.minExp ?? 0) && g.npcs.has(q.giver) && g.questOpen(p, q) && !hopeless(q));
+    && m.exp >= (q.minExp ?? 0) && g.npcs.has(q.giver) && up(q) && g.questOpen(p, q) && !hopeless(q));
   // those asked of one's own strength come first, then those with choices; among equals a new handful every day
   const grade = (q: QuestDef) => (q.minExp ?? 0) >= m.exp / 8 && (q.minExp ?? 0) >= 2_000 ? 0 : "tale" in q.goal ? 1 : 2;
   // of those, the dozen nearest before the rest (walked 2026-12-27: the two named were 80 and 243 steps away, with others a street off)

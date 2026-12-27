@@ -6,6 +6,7 @@ import { actives, dropActive, type ActiveQuest, type QuestDef } from "../quests.
 import { artLevel } from "../skills.js";
 import { npcMartial } from "../game.js";
 import { unfit } from "./arena.js";
+import { formatMoney } from "../martial.js";
 import { foundOut } from "./riddle.js";
 import { clockAt } from "../time.js";
 import { said, t as tr } from "../i18n.js";
@@ -183,6 +184,15 @@ export function taleTick(g: Game, p: Player): void {
   }
 }
 
+/** What still stands between one and a choice, in a few words for the button itself (walked 2026-12-27: thirty taps upon a thing that wanted 60 levels of 招架). */
+export function choiceLacks(m: NonNullable<Player["martial"]>, c: TaleChoice): string | undefined {
+  if (c.skill && artOrLevel(m, c.skill.id) < c.skill.level) return tr("要{0} {1} 級", C.skills.get(c.skill.id)?.name ?? "", c.skill.level);
+  if (c.money && m.money < c.money) return tr("錢不夠，要 {0}", formatMoney(c.money));
+  if (c.fight && m.ally) return tr("要一個人上");
+  if (c.fight && !m.fight && unfit(m)) return tr("先養足氣血");
+  if (c.fight && c.bare && clad(m)) return tr("要空手，不穿甲");
+  return undefined;
+}
 export function choose(g: Game, p: Player, quest: string, n: number): Result {
   const here = taleChoices(g, p).find((x) => x.quest === quest && x.n === n);
   const act = actives(p.martial?.quests).find((x) => x.id === quest);

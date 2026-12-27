@@ -8577,6 +8577,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 傳令兵端著一杯酒，走得很穩，一滴也沒有灑。杯子是空的。	The orderly carries a cup of wine, with a very steady step, and doesn't spill a drop. The cup is empty.
 傳令兵道：「十八路諸侯推袁紹做盟主，可各懷心思，誰也不肯先上。」	He says: 'The eighteen lords made Yuan Shao their leader, but each has his own plan and none will go first.'
 傳令兵道：「孫將軍在前頭打仗，催糧的信我送了三回。管糧的說：『他要是先進了洛陽，還了得？』糧，就一直沒有發。」	The runner says: 'General Sun was fighting in front, and three times I carried his call for grain. The quartermaster said: and what if he gets to Luoyang first? The grain was never sent.'
+傳聞	Rumours
 傳說真武大帝年輕時在武當山修行，日子久了，灰了心，收拾包袱下山去。走到一口井邊，他看見一個老婆婆在石頭上磨一根很粗的鐵杵。	They say that when the True Warrior was young and practised on Wudang, he lost heart in the end, packed his bundle and went down. By a well he saw an old woman, grinding a thick iron bar on a stone.
 傷了怎麼辦？	I am hurt. What now?
 傷了腿腳	lamed
@@ -8706,6 +8707,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 先過去的是金兵，好多好多，跑得帽子都掉了，繞著河，走橋那邊。後面只有一個人，一匹馬，穿著白袍，槍上紅紅的，一邊追，一邊喊。那麼多人，給他一個人追著跑。	First come the Jin, a great, great many, who run so that they lose their caps, and go round by the bridge. And behind them is only one man upon one horse, in a white coat, with a red spear, who shouts as he comes. So many of them; and all run from one.
 先陪他喝	Drink with him first
 先顧眼前這一架吧！	See to the fight in front of you first!
+先養足氣血	get your strength back first
 光從你身上掃過去，一道一道，像有人翻你的口袋。然後你站在一個沒有天也沒有地的地方。前頭有個人，慢慢轉過身來。	The lights sweep over you one by one, as if somebody went through your pockets. Then you stand in a place that has neither sky nor ground. Somebody is there before you, and slowly turns round.
 光武廟	Shrine of Emperor Guangwu
 光武廟的廟祝	Keeper of the Guangwu Shrine
@@ -10865,6 +10867,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 問{0}	Ask about {0}
 問{0}「{1}」	Ask {0} about "{1}"
 問{0}・別人	{0} · others
+問{0}有什麼事	Ask {0} what the matter is
 問{0}有沒有任務	Ask {0} for an errand
 問一個過路的人	Ask a passer-by
 問一聲：奉先何在？	ask: where is Fengxian?
@@ -17026,6 +17029,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 收殮|亡魂|萬仙	Burial|Dead souls|Ten thousand
 收沙	Sand
 收起	put away
+收起兵器，脫下護甲	Put up your weapon and take off your armour
 收起打字欄，地圖放大	Hide the typing bar and enlarge the map
 收鐵	Buying Iron
 改一個字	One Word Changed
@@ -24979,6 +24983,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 聽說{0}在{1}一帶，{2}。那地方你還沒去過，到了再打聽。	Word has it that {0} is somewhere around {1}, {2}. You have not been there yet; ask again when you arrive. 
 聽說{0}對{1}下過毒手	heard that {0} struck down {1}
 聽說{0}幫過{1}	heard that {0} helped {1}
+聽說{0}近來有心事：在{1}，{2}（{3}）。	They say that {0} is troubled of late: at {1}, {2} ({3}).
 聽說哥哥不在，他嘆氣：「我怎麼這樣沒有福分，兩次都見不到。」他向你借紙筆，要留一封信。硯臺裡的墨凍成了冰。他呵了很久，才化開一點。	When he hears that your brother is out he sighs. "Twice I have come and twice missed him. How little luck I have." He asks you for paper and brush, to leave a letter. The ink has frozen in the stone. He breathes on it a long time before a little will melt.
 聽說杭州從前有座小廟，供的就是時遷。做那一行的人，夜裡出門以前先去上一炷香。廟裡的香爐，換了好幾次。	They say that there used to be a little temple in Hangzhou to Shi Qian himself. People of a certain trade burned a stick of incense there before they went out at night. The burner had to be replaced several times.
 聽說趙老將軍回去說：「沒想到這裡有這樣的人，他的槍法，跟別人大不一樣。」丞相就問他是誰。打聽清楚了，丞相說：「這個人，是真將才。」他沒有再打天水，卻派兵來圍你們冀城，因為姜家老太太住在這裡。	Old General Zhao went back, they say, and told them: "I never thought there was such a man here. He uses a spear like nobody else." So the Prime Minister asked who it was, and when he had learned all: "That," he said, "is a born general." He attacked Tianshui no more, but sent soldiers round your town of Jicheng; for old Mother Jiang lives here.
@@ -26347,6 +26352,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 西門慶笑道：「在這陽穀縣，沒有我西門大官人的銀子辦不成的事。」	Ximen Qing laughs: 'In Yanggu there is nothing my silver cannot do.'
 西門的風從湖那邊吹過來，有一點水的味道。	The wind at the west gate comes from the lake, and smells a little of water.
 西門關得比別的門早半個時辰，沒有人問為什麼。	The west gate shuts an hour before the others. Nobody asks why.
+要{0} {1} 級	needs {0} {1}
+要一個人上	alone, without a companion
 要一個人上，先請同伴散了吧。	You must go up alone. Part with your companion first.
 要他們賠	Make them pay
 要做的事	What to do
@@ -26374,6 +26381,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 要是能從頭再來一次。	If only one could begin again.
 要替李妃伸冤，先得叫郭槐親口招認。可郭槐是當朝太后身邊的紅人，又是宮中舊人，嚴刑也逼不出一個字。包公和公孫策商量，想出一條裝神弄鬼的妙計。	To right Consort Li's wrong, Guo Huai himself had to confess. But he was the favourite of the dowager empress, an old hand of the palace, and no torture would get a word out of him. Lord Bao and Gongsun Ce put their heads together and thought of a trick with ghosts.
 要確認的話，請打 retire {0}	To confirm, type retire {0}
+要空手，不穿甲	bare hands, no armour
 要穿戴{0}	you must wear: {0}
 要突破到{0}，非服一顆{1}不可。	To break through to {0}, you must take a {1}.
 要站在自己鋪的木地板上才能建立場景。	You must stand on a wooden floor you laid yourself to build a scene.
@@ -27480,6 +27488,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 跑過去把他抱走	Run and carry him away
 跑過去接她的東西	Run to take her things
 跑過去看	Run to see
+跟{0}提「{1}」	Ask {0} about "{1}"
 跟上去看	Go up after them
 跟上去看看	Go after him
 跟了夏侯將軍二十年的老卒，背上揹著一捆剛砍的樹枝，走路有點跛。	He has followed General Xiahou for twenty years. He has a bundle of fresh-cut branches on his back, and a slight limp.
@@ -29139,6 +29148,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 錘聲|睡不著	hammer|sleepless
 錘聲客店老闆	Host across from the Smithy
 錢	money
+錢不夠，要 {0}	not enough money: {0}
 錢塘江邊的六和寺，寺前江面空闊。到了八月十五，潮水從海上湧來，聲如雷震。	Liuhe Temple on the bank of the Qiantang, the river wide and open before it. On the fifteenth of the eighth month the tide surges in from the sea with a roar like thunder.
 錢塘門	Qiantang Gate
 錢少了一半。奇怪，你倒覺得攤子輕了，好收。那人走出很遠，回頭看了你好幾次。	Half the money is missing. Oddly, what you notice is that the stall is lighter to pack up. A long way off, the man looks back at you several times.
@@ -31384,6 +31394,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （還剩 {0} 口）	 ({0} mouthfuls left)
 （還有 {0} 樣沒見過）	({0} still unseen)
 （還有 {0} 頁是空的）	({0} pages are still blank)
+（那裡隔著水。{0}就在這裡，按他，看他肯不肯送你過去。）	(There's water between. {0} is right here: tap the name, and see about being taken across.)
+（那裡隔著水，走不過去。先去找{0}，他有辦法送你過去：座標 {1}。）	(There's water between, and no walking there. First find {0}, who can take you across: at {1}.)
 （重複 {0} 次：{1}，輸入其他指令就停止）	(Repeating {0} times: {1}; type any other command to stop)
 （閉門苦練：學累了就睡，睡醒再學，到潛能用完為止。想做別的事，隨時去做就會停。）	(Shut in to train: you learn until you are tired, sleep, and learn again, until your potential is spent. Do anything else, and it stops.)
 （離線・留在鎮上）	 (offline, staying in town)

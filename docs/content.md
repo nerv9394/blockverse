@@ -534,7 +534,7 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - `TaleChoice.fight`: a bout with an NPC marked `tale` (no one sees him otherwise); won, `text` and `to`; lost, `lost`, and one may try again. `night` on a stage;
   `clean` on a choice. By day the deck shows 等天黑.
 - `grown` (quests.ts): a story pays at least 1 % of one's own 經驗 (4000 at most) and half that in 潛能, so an old story is worth hearing late. Repeating jobs do not.
-- 江湖傳聞 (任務 → 江湖傳聞, rules/rumour.ts): three untold stories that suit one, who and where; a hidden word is never told. Asking for what is beyond one says how
+- 江湖傳聞 (任務 → 江湖傳聞, rules/rumour.ts): three untold stories that suit one, who, where and (since 2026-12-27) by which word. Asking for what is beyond one says how
   much 經驗 it takes.
 - Foes: 響馬 40000 (w), 獨行大盜 110000 (e), 黑衣刺客 210000 (n, by night); bounties for these and for 朱厭 蜚 窮奇 蠱雕 諸懷 猙 馬腹. By fighting alone: 一流 7 h, 宗師 20 h
   (before 8 and 23), bounties and stories not counted.
@@ -597,6 +597,10 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   `mw-bian` 多打的那一鞭 (16,500, 尉遲恭, bare-handed: won 45% at its 經驗, 80% at half as much again). A wolf to be killed is one with a name and a place, not three of a kind: the kind has no fixed home there.
   A foe's strength jumps at 50,000 經驗 (`NPC_MASTERY`): a bout for the middle has its foe well below it, with high skills and much 氣.
 - 閉門苦練 in a world of one's own runs the clock (`hurryDrill`): 810 潛能 in 22 seconds instead of some seven minutes; every rule of learning and sleeping is as before. In shared worlds it takes its time.
+- From 20,000 to 100,000 (walked 2026-12-27, no new errands: there are 40 to 80 open ones of one's own strength at every step; one was only not led to them). 指引 stopped leading at `SETTLED`, now 50,000,
+  and its button stays for good. 傳聞 is a part of 指引 whatever is in hand: each opens the great map with a flag, the 座標, the word to say (`topicOf`; told straight, owner 2026-12-27) and 走過去;
+  before the person the button says the word itself. Nobody who sleeps at this hour is named. 帶路 to an island leads to the one with a boat (`boatman`, from the records' `ferry`). A choice of a tale says on its
+  button what one lacks (`choiceLacks`), and for a bare-handed bout one tap takes everything off (`bareHands`). A siege in hand shows its place. The ring on the winning way of a fight is under 8,000 again (`RINGED`).
 - After the road, up to 3,000 經驗 (walked 2026-12-23): red leads once to the nearest one who would take him in (`masters` in advice.ts: never one who would refuse), then to 說書先生. 指引 lists 拜師 /
   練功 / 差事 (`nearWork`) / 故事 with names and 座標; the 軍師 names masters too; the book list says how far off each book begins.
 - 狸力 (450, w gate) and 犰狳 (700, e gate) with 王教頭's 翻地的狸力 and 裝睡的犰狳 fill the gap between 狌狌 (200) and 長右 (1000). 南門山賊 is offered from 800 經驗: at 200 it was lost 30 times of 30; at

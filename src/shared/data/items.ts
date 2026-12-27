@@ -51,8 +51,9 @@ export const ITEMS: ItemDef[] = [
   { id: "mumen",   name: "木門",   places: "door", price: 20 },
   // what beasts leave behind
   { id: "yinghuo", name: "營火",   places: null, price: 14, campfire: true, desc: "架好的柴，中間塞著乾草。到野外找塊空地，點起來就是一堆火。" },
-  { id: "shuidai", name: "睡袋",   places: null, price: 60, bedroll: true, desc: "兩張狗皮縫成的袋子，毛朝裡。在野外生一堆火，睡在火邊，跟住客店一樣，還不用錢。" },
-  { id: "goupi",   name: "狗皮",   places: null, price: 20 },
+  { id: "shuidai", name: "睡袋",   places: null, price: 60, bedroll: 8, desc: "兩張皮縫成的袋子，毛朝裡。在野外點起營火，睡在火邊，跟住客店一樣，還不用錢。" },
+  { id: "houshuidai", name: "厚皮睡袋", places: null, price: 220, bedroll: 5, desc: "厚皮縫的，風進不去。睡得沉，醒得也早。" },
+  { id: "lingshuidai", name: "靈皮睡袋", places: null, price: 1000, bedroll: 3, desc: "靈皮縫的，自己會暖。躺下去才翻一個身，天就像亮了。" },
   { id: "xingmao", name: "狌狌白毛", places: null, price: 60 },
   { id: "lushuwei", name: "鹿蜀紅尾", places: null, price: 160 },
   { id: "hualie",  name: "猾褢硬鬣", places: null, price: 260 },

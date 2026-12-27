@@ -1,7 +1,10 @@
 // Browser client: a MUD-style text screen. Typed or tapped commands become Actions;
 // everything shown is read from the shared game state.
 import { readyMoves, showMove } from "./flash.js";
-import { beat, blowSeen, castSeen, closeArena, drawArena, drawArmies, endArena, foeCard, moreBtn, openArena, picked as onFoe, type How, type One, type Side } from "./arena.js";
+import { PINS, pinOfItem, pinOfNpc } from "../shared/data/pin.js";
+import { haveFor, takeFor } from "../shared/rules/craft.js";
+import { findWay, nextStep, type Dir4 } from "./path.js";
+import { afterBlows, beat, blowSeen, castSeen, closeArena, drawArena, drawArmies, endArena, foeCard, moreBtn, openArena, picked as onFoe, type How, type One, type Side } from "./arena.js";
 import { gearOfNpc, gearOfPlayer } from "./soul.js";
 import { wornIds } from "../shared/rules/gear.js";
 import { chapterOf, storySoFar, wayTo, whomToAsk } from "../shared/rules/whom.js";
@@ -177,7 +180,7 @@ const liveMode = () => !wizard && !!game?.players.get(ME)?.character;
 const fighting = () => { const m = game?.players.get(ME)?.martial; return !!(m?.fight || m?.battle || m?.faint && document.body.classList.contains("duel")); };
 /** In a fight the notices become one steady panel (owner 2026-12-17: 「戰鬥一個個 promote 好難跟」): the blows run down it in
  *  order and stay; when the fight is over it lingers a moment, then clears. */
-const FIGHT_LINES = 40, FIGHT_LINGER = 4000;
+const FIGHT_LINES = 40, FIGHT_LINGER = 5600;
 let fightPanel = false, fightEndTimer = 0;
 function fightMode(): void {
   const on = liveMode() && fighting();
@@ -743,7 +746,7 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   const pile = Object.entries(game.ground.get(`${p.x},${p.y}`) ?? {});
   if (pile.length) tapRow(tr("地上有："), pile.map(([id, n]) => {
     const name = C.items.get(id)?.name ?? id;
-    return { text: `${name}${n > 1 ? ` × ${n}` : ""}`, onTap: () => run(`get ${name}`) };
+    return { text: `${name}${n > 1 ? ` × ${n}` : ""}`, pin: C.items.has(id) ? pinOfItem(C.items.get(id)!) : 0, onTap: () => run(`get ${name}`) };
   }), "sys ground");
   // people: one row, whoever has to do with you first (a thing done to hand in, what an errand seeks, one's master, work to be had), and the rest in a menu of their own. A third
   // name took a second row, and unfolding all of them pushed the words off the page (owner 2026-12-26: 「人物多，資訊變多，同場太亂，要 review」; 2026-12-17: 「人物一多就不好看」).
@@ -751,7 +754,7 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   const folk = folkBy(p), letters = (l: typeof folk): number => l.reduce((n, x) => n + npcLabel(x.def).length + (locale() === "en" ? 5 : 3), 0), wide = locale() === "en" ? 32 : 18;
   if (folk.length) {
     const first = letters(folk) <= wide && folk.length <= 3 ? folk : folk.slice(0, letters(folk.slice(0, 2)) <= wide ? 2 : 1);
-    const row = tapRow("", first.map((n) => ({ text: npcLabel(n.def), pic: mark(n.def), foe: !!n.def.beast, onTap: () => npcChips(n.def) })), "npc pill folkline");
+    const row = tapRow("", first.map((n) => ({ text: npcLabel(n.def), pin: pinOfNpc(n.def), pic: mark(n.def), foe: !!n.def.beast, onTap: () => npcChips(n.def) })), "npc pill folkline");
     if (folk.length > first.length) {
       const more = document.createElement("span");
       more.className = "tapword open";
@@ -789,17 +792,17 @@ function folkBy(p: Player): { s: { id: string }; def: NpcDef; tie: number }[] {
 }
 /** Everybody here, as a menu. */
 function folkChips(): void {
-  const p = me(), folk = folkBy(p), chip = (n: (typeof folk)[number]): Chip => ({ label: npcLabel(n.def), cls: "person", onTap: () => { menuTitle = n.def.name; npcChips(n.def); } });
+  const p = me(), folk = folkBy(p), chip = (n: (typeof folk)[number]): Chip => ({ label: npcLabel(n.def), cls: "person", pin: pinOfNpc(n.def), onTap: () => { menuTitle = n.def.name; npcChips(n.def); } });
   menuTitle = tr("這裡的人");
   setChips([...sec(tr("跟你有關"), folk.filter((n) => n.tie).map(chip)), ...sec(tr("其他人"), folk.filter((n) => !n.tie && !n.def.beast).map(chip)), ...sec(tr("野獸"), folk.filter((n) => !n.tie && n.def.beast).map(chip)),
     ...sec(tr("玩家"), [...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y && o.character && !o.gone).map((o) => ({ label: o.character!.name, cls: "person", onTap: () => playerChips(o.id) }))), back]);
 }
 /** A line of text whose parts can be tapped. */
-function tapRow(label: string, parts: { text: string; dir?: string; say?: string; pic?: string; foe?: boolean; onTap: () => void }[], cls: string): HTMLParagraphElement {
+function tapRow(label: string, parts: { text: string; pin?: number; dir?: string; say?: string; pic?: string; foe?: boolean; onTap: () => void }[], cls: string): HTMLParagraphElement {
   const p = out(label, cls);
   for (const it of parts) {
     const b = document.createElement("span");
-    b.className = "tapword";
+    b.className = "tapword"; if (it.pin) b.dataset.pin = String(it.pin);
     if (it.pic) { const f = document.createElement("i"); f.className = it.foe ? "face foe" : "face"; f.setAttribute("aria-hidden", "true"); f.style.backgroundPosition = it.pic; b.append(f); }
     if (it.dir) { const d = document.createElement("b"); d.className = "dir"; d.textContent = locale() === "en" ? it.dir[0].toUpperCase() : it.dir; b.append(d); }
     if (it.text) b.append(it.text); else b.classList.add("bare");
@@ -1579,20 +1582,25 @@ function showEvents(events: GameEvent[] | undefined): void {
   const p = game.players.get(ME);
   if (!p || !events) return;
   const lastLearnt = events.filter((e) => e.learnt && seesEvent(e, p)).at(-1);
+  if (duel) events = [...events].sort((x, y) => Number(!x.blow) - Number(!y.blow)); // (what a blow did to him is told before the blow in the rules)
   for (const e of events) {
     if (!seesEvent(e, p)) continue;
     if (e.channel && tunedOff.has(e.channel)) continue;
     if (e.from && ignored.has(e.from)) continue;
     if (e.channel === "tell" && e.to === ME && e.from) lastTeller = e.from;
-    if (e.blow && duel && !duel.over) blowSeen({ from: e.blow.from === ME ? "me" : e.blow.from, to: e.blow.at === ME ? "me" : e.blow.at, how: e.blow.form as How, end: e.blow.end, big: (e.blow.grade ?? 0) > 1, name: hearsOther ? hear(e.blow.name) : e.blow.name, by: hearsOther ? hear(e.blow.by) : e.blow.by, ...(e.blow.far ? { far: e.blow.far } : {}) });
+    if (e.blow && duel) { blowSeen({ from: e.blow.from === ME ? "me" : e.blow.from, to: e.blow.at === ME ? "me" : e.blow.at, how: e.blow.form as How, end: e.blow.end, big: (e.blow.grade ?? 0) > 1, name: hearsOther ? hear(e.blow.name) : e.blow.name, by: hearsOther ? hear(e.blow.by) : e.blow.by, ...(e.blow.far ? { far: e.blow.far } : {}),
+      // the words come with the blow, not before it (owner 2026-12-27: 「攻擊好像死了才攻擊」)
+      ...(e.text && e.side ? { begin: () => { if (e.art && view === "here") showMove(hearsOther ? { ...e.art, name: hear(e.art.name) } : e.art, e.side === "me"); }, tell: () => outBlow(e.text, e.side!, e.art) } : {}) }); if (e.side) continue; }
     if (e.cast) { const it = C.items.get(e.cast.item), n = it?.name ?? ""; if (duel && !duel.over) castSeen({ from: e.cast.from === ME ? "me" : e.cast.from, ...(e.cast.at ? { to: e.cast.at === ME ? "me" : e.cast.at } : {}), name: n, glyph: /[一-鿿]$/.test(n) ? n.at(-1)! : "✦", how: e.cast.how, hurts: e.cast.hurts }); }
     if (!e.text) continue;
     if (e.blow && !e.side && duel && !duel.over) { sink = logEl; try { out(e.text, "say"); } finally { sink = null; } continue; } // two others at each other: seen on the line, told in the log
+    if (e.side && !e.blow && !e.art && duel) { const { text, side } = e; afterBlows(() => outBlow(text, side)); continue; }
     if (e.side) { outBlow(e.text, e.side, e.art); if (e.art && view === "here") showMove(hearsOther ? { ...e.art, name: hear(e.art.name) } : e.art, e.side === "me"); continue; }
     if (e.scene && e.to === ME) { out(e.text, "good tale"); continue; }
     if (e.saga && e.to === ME) { if (e.text) out(e.text, "good"); readSaga(e.saga.id, e.saga.ch); continue; }
     if (e.pending) { pendOn(e.text); continue; }
     if (e.learnt) { learntOut(e.text, e === lastLearnt); continue; }
+    if (duel && !e.channel) { afterBlows(() => out(e.text, e.to ? (e.hi ? "good hi" : "good") : "say")); continue; }
     out(e.text, e.channel ? "chan" : e.to ? (e.hi ? "good hi" : "good") : "say");
     if (e.channel && e.from !== undefined || e.channel === "rumor") chatOut(e.text, e.channel === "say" ? "say" : "chan");
   }
@@ -1626,7 +1634,7 @@ function ignore(name?: string): void {
 function recipes(): void {
   const inv = me().inventory;
   out(tr("合成配方：\n") + C.recipes.list().map((r) => {
-    const need = Object.entries(r.inputs).map(([i, n]) => tr("{0}×{1}（有{2}）", C.items.get(i)?.name, n, inv[i] ?? 0)).join(" + ");
+    const need = Object.entries(r.inputs).map(([i, n]) => tr("{0}×{1}（有{2}）", C.items.get(i)?.name, n, haveFor(inv, i))).join(" + ");
     const skill = r.skill && r.level ? tr("　〔{0} {1} 級，你有 {2}〕", skillName(r.skill), r.level, artLevel(me().martial!, r.skill)) : "";
     return `  ${C.items.get(r.output.item)?.name}×${r.output.count}　←　${need}${skill}`;
   }).join("\n"), "box");
@@ -2076,48 +2084,32 @@ function diggable(x: number, y: number): boolean {
   const t = game.world.get(x, y);
   return t !== "void" && !game.world.isTown(x, y) && (C.tiles.get(t)?.hardness ?? 0) > 0;
 }
+/** How wide one passes those that attack. */
+const BERTH = 2;
+/** The way last found, and to where: followed until something stands in it. */
+let route: { key: string; way: Map<number, Dir4>; shy: boolean } | undefined;
 /** One step of the way there: round whatever attacks and is a match for you, if there is a way round; else the shortest. */
 function pathStep(fx: number, fy: number, tx: number, ty: number, span = WALK_SPAN, dig = false): DirId | null {
   const exp = me().martial?.exp ?? 0, off = (n: { x: number; y: number }, x: number, y: number) => Math.max(Math.abs(n.x - x), Math.abs(n.y - y));
   const foes = [...game.npcs.values()].filter((n) => { const d = C.npcs.get(n.id); return !!d?.aggressive && !d.tale && !n.dead && (d.exp ?? 0) * 2 > exp && off(n, tx, ty) > BERTH && off(n, fx, fy) <= span; });
-  return (foes.length ? wayStep(fx, fy, tx, ty, span, dig, (x, y) => foes.some((n) => off(n, x, y) <= BERTH && off(n, x, y) <= off(n, fx, fy))) : null) ?? wayStep(fx, fy, tx, ty, span, dig);
+  const key = `${tx},${ty},${dig}`, open = (x: number, y: number) => (x === tx && y === ty) || canStep(me(), game.world.get(x, y)) || (dig && diggable(x, y));
+  if (route?.key === key) {
+    const d = nextStep(route.way, fx, fy), nx = d && fx + DIRS[d].dx, ny = d && fy + DIRS[d].dy;
+    if (d && nx !== undefined && ny !== undefined && open(nx, ny) && !(route.shy && foes.some((n) => off(n, nx, ny) <= BERTH && off(n, nx, ny) <= off(n, fx, fy)))) return d;
+  }
+  if (!canStep(me(), game.world.get(tx, ty)) && !(dig && diggable(tx, ty))) return null;
+  const near = foes.length ? wayTo_(fx, fy, tx, ty, span, open, (x, y) => foes.some((n) => off(n, x, y) <= BERTH && off(n, x, y) <= off(n, fx, fy))) : undefined, way = near ?? wayTo_(fx, fy, tx, ty, span, open);
+  route = way && { key, way, shy: !!near }; return (way && nextStep(way, fx, fy)) ?? null;
 }
-/** How wide one passes them. */
-const BERTH = 2;
-function wayStep(fx: number, fy: number, tx: number, ty: number, span: number, dig: boolean, shy?: (x: number, y: number) => boolean): DirId | null {
-  if (fx === tx && fy === ty) return null;
-  const p = me();
-  const open = (x: number, y: number) => (x === tx && y === ty) || (!shy?.(x, y) && canStep(p, game.world.get(x, y))) || (dig && diggable(x, y));
-  if (!canStep(p, game.world.get(tx, ty)) && !(dig && diggable(tx, ty))) return null;
-  const k = (x: number, y: number) => `${x},${y}`;
-  // a door (圖中圖) puts you somewhere else: the step lands on its far side
-  const land = (x: number, y: number): [number, number] => {
-    const to = game.world.placeAt(x, y)?.to;
-    const t = to ? game.world.places.doorTarget(to) : null;
-    return t ? [t.x, t.y] : [x, y];
-  };
-  const near = (x: number, y: number) => (Math.abs(x - fx) <= span && Math.abs(y - fy) <= span) || (Math.abs(x - tx) <= span && Math.abs(y - ty) <= span);
-  const first = new Map<string, DirId>();
-  const queue: [number, number][] = [];
-  for (const [d, v] of Object.entries(DIRS) as [DirId, { dx: number; dy: number }][]) {
-    if (!open(fx + v.dx, fy + v.dy)) continue;
-    const [x, y] = (fx + v.dx === tx && fy + v.dy === ty) ? [tx, ty] : land(fx + v.dx, fy + v.dy);
-    if (x === tx && y === ty) return d;
-    if (first.has(k(x, y))) continue;
-    first.set(k(x, y), d); queue.push([x, y]);
-  }
-  while (queue.length) {
-    const [x, y] = queue.shift()!;
-    const d0 = first.get(k(x, y))!;
-    for (const v of Object.values(DIRS)) {
-      if (!open(x + v.dx, y + v.dy)) continue;
-      const [nx, ny] = (x + v.dx === tx && y + v.dy === ty) ? [tx, ty] : land(x + v.dx, y + v.dy);
-      if (!near(nx, ny) || first.has(k(nx, ny))) continue;
-      if (nx === tx && ny === ty) return d0;
-      first.set(k(nx, ny), d0); queue.push([nx, ny]);
-    }
-  }
-  return null;
+function wayTo_(fx: number, fy: number, tx: number, ty: number, span: number, open: (x: number, y: number) => boolean, shy?: (x: number, y: number) => boolean): Map<number, Dir4> | undefined {
+  const places = game.world.places, a = places.outside(fx, fy), b = places.outside(tx, ty);
+  return findWay(fx, fy, tx, ty, {
+    open: (x, y) => (x === tx && y === ty) || (!shy?.(x, y) && open(x, y)),
+    // a door (圖中圖) puts you somewhere else: the step lands on its far side
+    land: (x, y) => { const to = game.world.placeAt(x, y)?.to, t = to ? places.doorTarget(to) : null; return t ? [t.x, t.y] : [x, y]; },
+    near: (x, y) => (Math.abs(x - fx) <= span && Math.abs(y - fy) <= span) || (Math.abs(x - tx) <= span && Math.abs(y - ty) <= span),
+    plain: a.x === fx && a.y === fy && b.x === tx && b.y === ty,
+  });
 }
 function walkTo(x: number, y: number, far = false): void {
   if (wizard || !game?.players.get(ME)?.character) return;
@@ -2307,7 +2299,7 @@ function runLine(input: string, fromAi: boolean, again: boolean): void {
       const them = t ? game.fighter(t.s.id) : [...game.players.values()].find((o) => o.id !== ME && o.name === c.target && o.x === me().x && o.y === me().y);
       const f = them && "m" in them ? them : them ? game.fighter((them as { id: string }).id) : undefined;
       if (!f) { out(tr("這裡沒有這個人。"), "err"); break; }
-      out(estimate(game.fighter(ME)!, sized(game, me(), f)), "good");
+      out(estimate(game.fighter(ME)!, sized(game, me(), f)) + (t ? tr("（{0}）", tr(PINS[pinOfNpc(t.def)]!)) : ""), "good");
       break;
     }
     case "time": out(tr("現在是{0}。{1}{2}", formatClock(game.time), skyLine(game.time), weatherLine(game.world.seed, game.time, me())), "sys"); break;
@@ -2337,7 +2329,8 @@ let stayChips = false;
 
 // ---------- tap chips ----------
 
-type Chip = { label: string; cls?: string; onTap: () => void };
+/** `pin`: the 品階 its name is coloured by (data/pin.ts). */
+type Chip = { label: string; cls?: string; pin?: number; onTap: () => void };
 
 let staying = false; // plays on inside another site's page (ownPage)
 let onMain = false;
@@ -2535,7 +2528,7 @@ function setChips(list: Chip[], inline = false): void {
     b.type = "button";
     const sub = c.label.endsWith("…");
     b.className = "chip" + (c.cls ? " " + c.cls : "") + (sub ? " sub" : "");
-    b.textContent = sub ? c.label.slice(0, -1) : c.label;
+    b.textContent = sub ? c.label.slice(0, -1) : c.label; if (c.pin) b.dataset.pin = String(c.pin);
     if (spans[at]) b.style.gridColumn = `span ${spans[at]}`;
     b.onclick = () => {
       tapLabel = c.label; tapCls = c.cls ?? "";
@@ -3320,8 +3313,8 @@ function gearChips(): void {
   for (const id of Object.keys(p.inventory).filter((x) => p.inventory[x] > 0)) {
     const it = C.items.get(id);
     if (!it || (!it.weapon && it.armor === undefined)) continue;
-    if (it.weapon) (m.wield === id ? on : off).push(m.wield === id ? { label: `✓ ${it.name}`, onTap: keep("unwield") } : { label: it.name, cls: "primary", onTap: keep(`wield ${it.name}`) });
-    if (it.armor !== undefined) (isWorn(m, id) ? on : off).push(isWorn(m, id) ? { label: tr("✓ {0}（{1}）", it.name, slotName(it)), onTap: keep(`remove ${it.name}`) } : { label: tr("{0}（{1}）", it.name, slotName(it)), cls: "primary", onTap: keep(`wear ${it.name}`) });
+    if (it.weapon) (m.wield === id ? on : off).push(m.wield === id ? { label: `✓ ${it.name}`, pin: pinOfItem(it), onTap: keep("unwield") } : { label: it.name, cls: "primary", pin: pinOfItem(it), onTap: keep(`wield ${it.name}`) });
+    if (it.armor !== undefined) (isWorn(m, id) ? on : off).push(isWorn(m, id) ? { label: tr("✓ {0}（{1}）", it.name, slotName(it)), pin: pinOfItem(it), onTap: keep(`remove ${it.name}`) } : { label: tr("{0}（{1}）", it.name, slotName(it)), cls: "primary", pin: pinOfItem(it), onTap: keep(`wear ${it.name}`) });
     const t = temperChip(id, () => { menuTitle = tr("裝備"); gearChips(); });
     if (t) better.push({ ...t, label: tr("{0}（{1} 塊，{2}%）", temperOf(id)!.to.name, temperOf(id)!.ore, Math.round(temperOf(id)!.chance * 100)) });
   }
@@ -3412,7 +3405,7 @@ function bagChips(): void {
     const it = C.items.get(id);
     const mark = m.wield === id ? tr("（拿著）") : isWorn(m, id) ? tr("（穿著）") : "";
     const kind = it?.weapon || it?.armor !== undefined ? "gear" : it?.food || it?.liquid || it?.charm ? "food" : it?.places ? "stuff" : "other";
-    kinds[kind].push({ label: `${it?.name ?? id}${n > 1 ? `×${n}` : ""}${mark}`, ...(mark ? { cls: "on" } : {}), onTap: () => itemChips(id) });
+    kinds[kind].push({ label: `${it?.name ?? id}${n > 1 ? `×${n}` : ""}${mark}`, ...(mark ? { cls: "on" } : {}), ...(it ? { pin: pinOfItem(it) } : {}), onTap: () => itemChips(id) });
   }
   const all = C.items.filter((i) => !!i.story && !i.base);
   setChips([...sec(tr("兵器護甲"), [...kinds.gear, { label: tr("兵器譜　{0}/{1}", (m.keeps ?? []).length, all.length), cls: "line", onTap: () => armsBook() }, { label: tr("群英圖　{0}/{1}", seenOf(p).size, allPieces().length), cls: "line", onTap: () => gallery() }]), ...sec(tr("吃喝藥符"), kinds.food), ...sec(tr("材料"), kinds.stuff), ...sec(tr("雜物"), kinds.other), back]);
@@ -3536,7 +3529,7 @@ function itemChips(id: string): void {
   } else {
     for (const bag of Object.keys(p.inventory).filter((b) => p.inventory[b] > 0 && C.items.get(b)?.container)) chips.push({ label: tr("放進{0}", C.items.get(bag)!.name), onTap: keep(`put ${name} in ${C.items.get(bag)!.name}`) });
   }
-  const use = chips.splice(0);
+  const use = chips.splice(0); popNote = tr(PINS[pinOfItem(it)]!) + (it.desc ? `　${tr(it.desc)}` : "");
   // give to someone here
   const here = [...game.players.values()].filter((o) => o.id !== ME && o.character && !o.gone && o.x === p.x && o.y === p.y).map((o) => o.character!.name)
     .concat(game.npcsAt(p.x, p.y).filter((x) => !x.def.beast).map((x) => x.def.name));
@@ -3627,7 +3620,7 @@ function npcChips(n: NpcDef, group?: string): void {
     }
   }
   const trade: Chip[] = [];
-  for (const id of n.sells ?? []) { const it = C.items.get(id); if (it) trade.push({ label: tr("買{0}", it.name), onTap: keep(`buy ${it.name}`) }); }
+  for (const id of n.sells ?? []) { const it = C.items.get(id); if (it) trade.push({ label: tr("買{0}", it.name), pin: pinOfItem(it), onTap: keep(`buy ${it.name}`) }); }
   if (n.buys) {
     for (const id of Object.keys(me().inventory)) {
       const it = C.items.get(id);
@@ -3727,8 +3720,8 @@ function craftChips(): void {
   const can: Chip[] = [], not: Chip[] = [];
   for (const r of C.recipes.list()) {
     const name = C.items.get(r.output.item)?.name ?? r.output.item;
-    const ok = Object.entries(r.inputs).every(([i, n]) => (inv[i] ?? 0) >= n) && (!r.skill || !r.level || artLevel(me().martial!, r.skill) >= r.level);
-    (ok ? can : not).push({ label: tr(name), cls: ok ? "" : "back", onTap: () => { tapLabel = tr("合成{0}", name); run(`craft ${name}`); craftChips(); } });
+    const out1 = C.items.get(r.output.item), ok = !!takeFor(inv, r.inputs) && (!r.skill || !r.level || artLevel(me().martial!, r.skill) >= r.level);
+    (ok ? can : not).push({ label: tr(name), cls: ok ? "" : "back", ...(out1 ? { pin: pinOfItem(out1) } : {}), onTap: () => { tapLabel = tr("合成{0}", name); run(`craft ${name}`); craftChips(); } });
   }
   setChips([...sec(tr("現在做得到"), can), ...sec(tr("材料或手藝還不夠"), not), subBack(handChips)]);
 }

@@ -651,7 +651,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     case "drop": {
       const c = takeCount(rest);
       const item = ["all", "全部", "晒", "所有"].includes(c.text.toLowerCase()) ? "all" : findItem(c.text);
-      return item ? { kind: "action", action: { type: "drop", player, item, count: c.n } } : { kind: "error", message: tr("放下什麼？例如 放下狗皮、drop all") };
+      return item ? { kind: "action", action: { type: "drop", player, item, count: c.n } } : { kind: "error", message: tr("放下什麼？例如 放下粗皮、drop all") };
     }
     case "put": {
       const m = rest.match(/^(.+?)\s*(?:in|into|入|入去|落)\s*(.+)$/i);

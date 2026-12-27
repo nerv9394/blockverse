@@ -39,7 +39,9 @@ import { cricketRules } from "./rules/cricket.js";
 import { diceRules } from "./rules/dice.js";
 import { fishingRules } from "./rules/fishing.js";
 import { denHome, densForget, densWake } from "./rules/dens.js";
-import { campRules, fireAt, firesBurn, noCamp } from "./rules/camp.js";
+import { hideLeft } from "./data/pin.js";
+import { takeFor } from "./rules/craft.js";
+import { bedroll, campRules, fireAt, firesBurn, noCamp } from "./rules/camp.js";
 import { beastRules, holdBack, mateLearns, rideGives } from "./rules/beasts.js";
 import { journeyTick, noteStation, travelRules } from "./rules/travel.js";
 import { allyRules, allyTick, part, ALLY_HEALS, allyFell } from "./rules/ally.js";
@@ -884,7 +886,7 @@ export class Game {
         const price = inn ? bedPrice(inn.def)! : 0;
         if (mm.money < price) return { ok: false, message: tr("住一晚要 {0}，你身上的錢不夠。", formatMoney(price)) };
         mm.money -= price;
-        mm.busy = { kind: "sleep", left: home ? HOME_SLEEP_TICKS : SLEEP_TICKS };
+        mm.busy = { kind: "sleep", left: home ? HOME_SLEEP_TICKS : out ? C.items.get(bedroll(p) ?? "")?.bedroll ?? SLEEP_TICKS : SLEEP_TICKS };
         if (out) { this.room(p, tr("{0}在火邊鋪開睡袋，鑽了進去。", p.name)); return { ok: true, message: tr("你在火邊鋪開睡袋，鑽了進去。柴火劈啪響著，四周的聲音越來越遠……") }; }
         this.room(p, tr("{0}找了張床鋪躺下，不一會兒就睡著了。", p.name));
         return { ok: true, message: home ? tr("你在{0}這裡找了個角落躺下，一閉眼就睡著了。", home.def.name) : tr("你付了 {0}，要了一間房，倒頭就睡。", formatMoney(price)) };
@@ -1528,12 +1530,10 @@ export class Game {
             return { ok: false, message: tr("做{0}要{1} {2} 級，你現在只有 {3} 級。{4}", C.items.get(r.output.item)?.name, skillName(skill), need, have, teacher ? tr("可以找{0}學（learn {1} {2}），學了再多做。", teacher.name, teacher.name, skillName(skill)) : "") };
           }
         }
-        for (const [item, n] of Object.entries(r.inputs)) {
-          if ((p.inventory[item] ?? 0) < n) return { ok: false, message: tr("不夠材料") };
-        }
+        const with_ = takeFor(p.inventory, r.inputs); if (!with_) return { ok: false, message: tr("不夠材料") };
         if (m?.fight) return { ok: false, message: tr("正在打鬥，做不了東西。") };
-        for (const [item, n] of Object.entries(r.inputs)) take(p, item, n);
-        const made = m && skill && r.output.count === 1 ? forged(r.output.item, artLevel(m, skill) - need, this.rand()) : r.output.item;
+        for (const [item, n] of Object.entries(with_.take)) take(p, item, n);
+        const made = m && skill && r.output.count === 1 ? forged(r.output.item, artLevel(m, skill) - need + with_.fine * 8, this.rand()) : r.output.item;
         p.inventory[made] = (p.inventory[made] ?? 0) + r.output.count;
         // making things trains the craft, as practice trains 武功 (useArt: the trade cannot pass its basic)
         const notes = m && skill ? useArt(m, skill, 2 + Math.floor(need / 3), p.character) : [];
@@ -2300,7 +2300,7 @@ export class Game {
     const fallen = !d.player ? this.npcs.get(d.id)?.ally : undefined;
     if (fallen) allyFell(this, d.id, fallen);
     if (!d.player) {
-      for (const dr of fallen ? [] : C.npcs.get(d.id)?.drops ?? []) if (this.rand() < dr.chance) addGround(this, d.x, d.y, dropped(dr.item, this.rand()), dr.count ?? 1);
+      for (const dr of fallen ? [] : C.npcs.get(d.id)?.drops ?? []) if (this.rand() < dr.chance) addGround(this, d.x, d.y, hideLeft(dropped(dr.item, this.rand()), C.items.get(dr.item)?.hide === undefined ? 0 : this.rand()), dr.count ?? 1);
       if (d.weapon && d.m.exp >= ORE_EXP && this.rand() < ORE_CHANCE) addGround(this, d.x, d.y, ORE, 1);
       const s = this.npcs.get(d.id)!;
       s.dead = (C.npcs.get(d.id)?.respawn ?? RESPAWN_TICKS) * (fallen ? ALLY_HEALS : 1);

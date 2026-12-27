@@ -804,3 +804,9 @@ An errand that takes an art names its teacher in `QuestDef.seek`; the teacher sh
 
 ## 獸穴: beasts all over the country (owner 2026-12-27: 「狗出現的地方太少？其他也是」)
 `data/dens.ts` (kinds by region, near the first town by distance) and `rules/dens.ts`: blocks of 8 cells, 55 in 100 of them a kind's ground by the seed. Bodies (`den-<kind>-<n>`, `NpcDef.den`) enter `Game.npcs` only near a player and leave after him; one killed or tamed leaves its place empty 240 heartbeats. They never attack first, teach 40% of the one of the book, drop the same, count for errands (`countsAs`) and can be tamed (`kindOf`).
+
+## 品階 and hides (owner 2026-12-27)
+`data/pin.ts`: the nine grades of his novel (灰 白 黃 藍 綠 紫 橙 紅 黑) on one scale for things (`pinOfItem`: damage, armour, else price; story things at least 藍) and people and beasts (`pinOfNpc`, by 經驗). Only names and order are used, never explained. The page colours names by `data-pin` (theme.css). Six hides, 粗皮 to 異皮, are the first six grades: every beast always leaves one (`withHides`), its grade by luck around the beast's own (`HIDE_LUCK`). In a recipe a better hide does for a poorer one (`rules/craft.ts`) and makes a fine piece likelier; thick and spirit hide make better bedrolls.
+
+## The fight picture: the blow first, then what it did (owner 2026-12-27: 「攻擊好像死了才攻擊」)
+In `client/arena.ts` bars, falls, the words of a blow and the end wait until the blow for them has landed (`owed`, `tell`, `afterBlows`, `ending`).

@@ -416,3 +416,12 @@ html[lang="en"] .wiz .wizfolk .wizbtn.opt b { font-size: 11px; letter-spacing: 0
 
 /* a fire in the open (rules/camp.ts) */
 .scenebox .scene > .fire { order: 2; border: 0; color: var(--gold); }
+
+/* 品階 (data/pin.ts, owner 2026-12-27: 「按運天品階上色」): 灰 is plain ink; then 白 黃 藍 綠 紫 橙 紅 黑, each with its own bead before the name */
+:root, body { --pin1: #6d6a62; --pin2: #856400; --pin3: #2a5ca8; --pin4: #1c7046; --pin5: #7a3fa0; --pin6: #b04e0a; --pin7: #b3261e; --pin8: #000; --bead1: #fff; --bead2: #e0b41e; --bead3: #3f78cc; --bead4: #2f9a62; --bead5: #9350bd; --bead6: #ec7f22; --bead7: #d3352a; --bead8: #0b0b0b; }
+body:is([data-sky="dusk"], [data-sky="night"]) { --pin1: #fff; --pin2: #f0d062; --pin3: #a3c8ff; --pin4: #8fdcae; --pin5: #dab2f5; --pin6: #ffb478; --pin7: #ff9c8c; --pin8: #fff; }
+[data-pin="1"] { --pin: var(--pin1); --bead: var(--bead1); } [data-pin="2"] { --pin: var(--pin2); --bead: var(--bead2); } [data-pin="3"] { --pin: var(--pin3); --bead: var(--bead3); } [data-pin="4"] { --pin: var(--pin4); --bead: var(--bead4); }
+[data-pin="5"] { --pin: var(--pin5); --bead: var(--bead5); } [data-pin="6"] { --pin: var(--pin6); --bead: var(--bead6); } [data-pin="7"] { --pin: var(--pin7); --bead: var(--bead7); } [data-pin="8"] { --pin: var(--pin8); --bead: var(--bead8); }
+.chip[data-pin]:not(.primary):not(.on):not(.back):not(.fight), .tapword[data-pin] { color: var(--pin) !important; }
+.chip[data-pin]::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--bead); box-shadow: 0 0 0 1px rgba(0, 0, 0, .38), 0 0 0 2px rgba(255, 255, 255, .4); vertical-align: 1px; flex: none; }
+[data-pin="8"] { font-weight: 700; }

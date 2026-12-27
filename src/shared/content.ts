@@ -63,6 +63,7 @@ import { GENDERS, RACES } from "./data/races.js";
 import { SKILLS } from "./data/skills.js";
 import { COUNTRYFOLK } from "./data/countryfolk.js";
 import { COMMON_TOPICS, NPCS, NPCS_MORE } from "./data/npcs.js";
+import { HIDES, withHides } from "./data/pin.js";
 import { denBodies } from "./data/dens.js";
 import { MATE_FOLK, mateBodies } from "./data/mates.js";
 import { KEEPER_FOLK } from "./data/keepers.js";
@@ -102,8 +103,10 @@ export interface ItemDef {
   places: string | null;
   /** What there is to say of it. */
   desc?: string;
+  /** A hide, and its 品階 (data/pin.ts). */
+  hide?: number;
   /** One can sleep out in it, beside a fire (rules/camp.ts). */
-  bedroll?: boolean;
+  bedroll?: number;
   /** Wood laid ready for a fire (rules/camp.ts). */
   campfire?: boolean;
   /** A weapon: which basic skill it is used with ("sword", "blade") and how much damage it adds. */
@@ -185,11 +188,11 @@ export interface TopicDef { id: string; answer: string }
 export const DUG_TILE = "dirt";
 
 const WITHOUT_MATES: NpcDef[] = [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...KEEPER_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...DOOR_FOES, ...CUP_FOES, ...LEFTOVER_FOES, ...SLEEVE_FOES, ...BEAST_NOTE_FOLK, ...DREAM_FOLK, ...DREAM_AGAIN_FOLK, ...MELEE_FOLK, ...MATE_FOLK];
-const ALL_FOLK: NpcDef[] = [...WITHOUT_MATES, ...mateBodies(WITHOUT_MATES), ...denBodies(WITHOUT_MATES)];
+const BOOK: NpcDef[] = withHides(WITHOUT_MATES), ALL_FOLK: NpcDef[] = [...BOOK, ...mateBodies(BOOK), ...denBodies(BOOK)];
 
 export const C = {
   tiles: new Registry<TileDef>("tiles", TILES),
-  items: new Registry<ItemDef>("items", withGrades([...ITEMS, ...GEAR, ...STORY_ARMS, LETTER_BAG, FLOOD_IRON, FEAT_FEATHER, BEAST_NOTE_BOOK, ...galleryItems((id) => ALL_FOLK.find((n) => n.id === id)?.name)].map((i) => (TOLD[i.id] ? { ...i, desc: TOLD[i.id], story: true } : i)))),
+  items: new Registry<ItemDef>("items", withGrades([...ITEMS, ...HIDES, ...GEAR, ...STORY_ARMS, LETTER_BAG, FLOOD_IRON, FEAT_FEATHER, BEAST_NOTE_BOOK, ...galleryItems((id) => ALL_FOLK.find((n) => n.id === id)?.name)].map((i) => (TOLD[i.id] ? { ...i, desc: TOLD[i.id], story: true } : i)))),
   sets: new Registry<SetDef>("sets", SETS),
   longlife: new Registry<LongVolume>("longlife", LONGLIFE),
   thread: new Registry<{ id: string; sign: string; hou?: true }>("thread", THREAD),

@@ -14,13 +14,13 @@ export const fireAt = (g: Game, x: number, y: number): number => Math.max(0, (g.
 export function fireGround(g: Game, x: number, y: number): boolean {
   const t = C.tiles.get(g.world.get(x, y)); return !!t?.walkable && !t.trap && (SOFT.has(t.paint ?? "") || (!g.world.isTown(x, y) && t.id !== "floor"));
 }
-/** What one sleeps in, if it is in the bag. */
-export const bedroll = (p: Player): string | undefined => Object.keys(p.inventory).find((id) => p.inventory[id] > 0 && C.items.get(id)?.bedroll);
+/** What one sleeps in, if it is in the bag: the best (in fewer heartbeats one is rested). */
+export const bedroll = (p: Player): string | undefined => Object.keys(p.inventory).filter((id) => p.inventory[id] > 0 && C.items.get(id)?.bedroll).sort((a, b) => C.items.get(a)!.bedroll! - C.items.get(b)!.bedroll!)[0];
 /** Why one cannot sleep out here; undefined: one can. */
 export function noCamp(g: Game, p: Player): string | undefined {
   const bag = bedroll(p), lit = fireAt(g, p.x, p.y) > 0; if (bag && lit) return undefined;
   if (!fireGround(g, p.x, p.y)) return tr("這裡沒有地方可以睡。客店、車馬行，還有自己師父那裡，都有床鋪。帶了睡袋，也可以到野外生一堆火，睡在火邊。");
-  return bag ? tr("夜裡冷，野獸也多，要先點起營火才能睡。（合成營火：木頭 {0} 塊）", FIRE_WOOD) : lit ? tr("火有了，還要有個睡袋才睡得著。（合成睡袋：狗皮 2 張，野狗身上有）") : tr("在野外過夜，要有睡袋，還要一堆營火。（合成睡袋：狗皮 2 張，野狗身上有；合成營火：木頭 {0} 塊）", FIRE_WOOD);
+  return bag ? tr("夜裡冷，野獸也多，要先點起營火才能睡。（合成營火：木頭 {0} 塊）", FIRE_WOOD) : lit ? tr("火有了，還要有個睡袋才睡得著。（合成睡袋：皮 2 張，打野獸就有）") : tr("在野外過夜，要有睡袋，還要一堆營火。（合成睡袋：皮 2 張，打野獸就有；合成營火：木頭 {0} 塊）", FIRE_WOOD);
 }
 export function campRules(g: Game, p: Player, a: Action): Result | undefined {
   if (a.type !== "campfire") return undefined;

@@ -46,12 +46,21 @@ function portrait(s: Pair, pic: Fighting["pic"]): void {
   const x = S[s], key = pic ?? ""; if (x.shown === key) return; x.shown = key; x.pic.replaceChildren(); x.pic.classList.toggle("own", key.startsWith("h-")); if (!key) return;
   void (key.startsWith("h-") ? hero(key as Hero) : figure(key as Picture)).then((c) => { if (x.shown !== key) return; const o = document.createElement("canvas"); o.width = c.width; o.height = c.height; o.getContext("2d")!.drawImage(c, 0, 0); x.pic.replaceChildren(o); }, () => undefined);
 }
+/** Blows still to be seen that this one is to take. What they did to him is not shown before them (owner 2026-12-27: 「攻擊好像死了才攻擊」: his bar fell and he burst, and only then came the blow). */
+const owed = (id: string): number => waiting.filter((b) => b.to === id).length + lands.filter((b) => b.to === id && b.last).length;
+interface Bar { share: number; want: number; word: string; down: boolean }
+const bars: Record<Pair, Bar> = { me: { share: 1, want: 1, word: "", down: false }, foe: { share: 1, want: 1, word: "", down: false } };
+/** All of it, or, with other blows yet to come, his part of it. */
+function showBar(k: Pair, left = 0): void {
+  const s = S[k], b = bars[k]; b.share = b.want > b.share || !left ? b.want : b.share + (b.want - b.share) / (left + 1);
+  s.fill.style.width = `${(b.share * 100).toFixed(1)}%`; s.bar.classList.toggle("low", b.share < 0.3); if (!left) { if (s.word.textContent !== b.word) s.word.textContent = b.word; s.pic.classList.toggle("down", b.down); }
+}
 function cards(me: Fighting, foe: Fighting): void {
   S.me.seal.textContent = document.documentElement.lang === "en" ? "You" : "我"; S.foe.seal.textContent = tr("敵");
   for (const [k, f] of [["me", me], ["foe", foe]] as const) {
     const s = S[k], r = Math.max(0, Math.min(1, f.share)); portrait(k, f.pic);
     const name = f.name + (f.more ? tr("等{0}人", f.more + 1) : ""); if (s.name.textContent !== name) { s.name.textContent = name; s.name.classList.toggle("long", f.name.length > (document.documentElement.lang === "en" ? 12 : 5)); }
-    s.fill.style.width = `${(r * 100).toFixed(1)}%`; s.bar.classList.toggle("low", r < 0.3); s.word.textContent = f.word; s.arts.textContent = f.arts ?? ""; s.card.dataset.side = f.side ?? k; s.form.textContent = f.form ?? ""; s.form.classList.toggle("beats", !!f.beats); s.pic.classList.toggle("down", !!f.down);
+    Object.assign(bars[k], { want: r, word: f.word, down: !!f.down }); if (!owed(k === "me" ? "me" : focus)) showBar(k); s.arts.textContent = f.arts ?? ""; s.card.dataset.side = f.side ?? k; s.form.textContent = f.form ?? ""; s.form.classList.toggle("beats", !!f.beats);
     // 行動力 runs up to where it will be when the next heartbeat comes; full, he strikes
     s.ap.hidden = f.ap === undefined; const w = `${f.ap}`; if (f.ap !== undefined && (s.apWas !== w || ticked)) { s.apWas = w; const b = s.apfill, a = Math.max(0, Math.min(1, f.ap / 100)), z = Math.max(0, Math.min(1, (f.ap + (f.pace ?? 100)) / 100)); b.style.transition = "none"; b.style.width = `${a * 100}%`; if (ticked && !still.matches) { void b.offsetWidth; b.style.transition = `width ${f.ap + (f.pace ?? 100) > 100 ? Math.round((2000 * (100 - f.ap)) / (f.pace ?? 100)) : 2000}ms linear`; b.style.width = `${z * 100}%`; } }
   }
@@ -62,7 +71,7 @@ let ticked = false;
 export function beat(): void { ticked = true; }
 
 // ---------- souls ----------
-interface Soul extends One { X: number; Z: number; vx: number; vz: number; ox: number; oz: number; swell: number; act: How | End | "big" | ""; since: number; long: number; to: string; far?: Far; over: boolean; near: number; past: number; aimX: number; aimY: number; stopped: boolean; turn: number; face: number; walk: number; gap: number; gapAt: number; A: number; busy: number; gone?: number; leaves?: boolean; shed: number; seed: number; dir: number; w: number; reach: number; fist: number; guard: number; stamp: number; run: number }
+interface Soul extends One { X: number; Z: number; vx: number; vz: number; ox: number; oz: number; swell: number; act: How | End | "big" | ""; since: number; long: number; to: string; far?: Far; over: boolean; near: number; past: number; aimX: number; aimY: number; stopped: boolean; turn: number; face: number; walk: number; gap: number; gapAt: number; A: number; busy: number; gone?: number; leaves?: boolean; shed: number; seed: number; dir: number; w: number; reach: number; fist: number; guard: number; stamp: number; run: number; want?: number; doom?: "lies" | "gone" }
 /** What a soul leaves behind it: ink going off in water. */
 interface Puff { x: number; y: number; vx: number; vy: number; r: number; grow: number; at: number; life: number; a: number; k: number; hue: Side }
 /** Ink thrown on the page. */
@@ -84,13 +93,23 @@ function fall(s: Soul | undefined, yes: boolean): void {
 }
 export function drawArena(me: Fighting, foe: Fighting, all: One[], at: string, stands: (id: string) => boolean = () => false): void {
   cards(me, foe); if (army) return; focus = at; crowd = all.length;
-  all.forEach((o, i) => { const s = souls.get(o.id) ?? enter(o, i), was = s.wayWord, down = s.down; Object.assign(s, o); s.down = down; if (o.wayWord && o.wayWord !== was) { s.stamp = clock; for (let k = 0; k < 9; k++) { const a = (k / 9) * 6.28; puff(sx(s), sy(s), Math.cos(a) * 0.09, Math.sin(a) * 0.09, 5, 420, 0.5, s.side); } } fall(s, !!o.down); }); // another way of fighting: stamped on him
-  const now = new Set(all.map((x) => x.id)); for (const s of souls.values()) if (!now.has(s.id)) { if (s.gone === undefined && !s.down && stands(s.id)) { s.gone = clock + 1500; s.dir = s.X < L / 2 ? -1 : 1; s.leaves = true; } else if (s.gone === undefined) { fall(s, true); s.gone = clock + 900; } } else if (s.leaves) { s.leaves = false; s.gone = undefined; } // one who steps out of the fight walks off; one who is felled bursts
+  all.forEach((o, i) => { const s = souls.get(o.id) ?? enter(o, i), was = s.wayWord, down = s.down, seen = s.share; Object.assign(s, o); s.down = down; s.want = o.share; if (owed(o.id) && o.share < seen) s.share = seen; if (o.wayWord && o.wayWord !== was) { s.stamp = clock; for (let k = 0; k < 9; k++) { const a = (k / 9) * 6.28; puff(sx(s), sy(s), Math.cos(a) * 0.09, Math.sin(a) * 0.09, 5, 420, 0.5, s.side); } } if (o.down && !s.down && owed(o.id)) s.doom = "lies"; else { s.doom = undefined; fall(s, !!o.down); } }); // another way of fighting: stamped on him
+  const now = new Set(all.map((x) => x.id)); for (const s of souls.values()) if (!now.has(s.id)) { if (s.gone === undefined && !s.down && stands(s.id)) { s.gone = clock + 1500; s.dir = s.X < L / 2 ? -1 : 1; s.leaves = true; } else if (s.gone === undefined) { if (owed(s.id)) s.doom = "gone"; else { fall(s, true); s.gone = clock + 900; } } } else if (s.leaves) { s.leaves = false; s.gone = undefined; } // one who steps out of the fight walks off; one who is felled bursts
 }
 /** Blows come together from the rules; here each waits until the one who strikes and the one who is struck are free, so that one sees who strikes and what the other does. */
-interface Seen { from: string; to: string; how: How; end: End; big: boolean; name: string; by: string; far?: Far }
+interface Seen { from: string; to: string; how: How; end: End; big: boolean; name: string; by: string; far?: Far;
+  /** Called when it begins, and when it lands: the words for it come with it. */
+  begin?: () => void; tell?: () => void }
 const waiting: Seen[] = [], lands: (Seen & { at: number; last: boolean; pre?: boolean })[] = [];
-export function blowSeen(b: Seen): void { if (!document.body.classList.contains("duel") || army) return; waiting.push(b); while (waiting.length > 12) waiting.shift(); }
+const words = (b: Seen | undefined): void => { b?.begin?.(); b?.tell?.(); };
+export function blowSeen(b: Seen): void { if (box.hidden || army || document.hidden || over) { words(b); return; } waiting.push(b); while (waiting.length > 12) words(waiting.shift()); }
+/** What is said after the blows waits for them too, though not for long. */
+const said: { f: () => void; till: number }[] = [];
+export function afterBlows(f: () => void): void { if (box.hidden || army || document.hidden || !said.length && !waiting.length && !lands.some((b) => b.last)) f(); else said.push({ f, till: performance.now() + 2600 }); }
+function sayOn(all = false): void { const now = performance.now(), idle = !waiting.length && !lands.some((b) => b.last); while (said.length && (all || idle || said[0]!.till < now)) said.shift()!.f(); }
+/** The page is left, or a new fight begins: whatever is still to be told is told. */
+function tellAll(): void { for (const b of lands) if (b.last) b.tell?.(); lands.length = 0; for (const b of waiting) words(b); waiting.length = 0; sayOn(true); }
+document.addEventListener("visibilitychange", () => { if (document.hidden) tellAll(); });
 function word(cls: string, side: Side, on: string, text: string, x: number, y: number, life = 950): void {
   const w = document.createElement("span"); w.className = `struckword ${cls}`; w.textContent = text; w.dataset.on = on; w.style.color = hues[side]; w.style.left = `${Math.max(50, Math.min(W - 50, x - cam))}px`; w.style.top = `${Math.max(2, y)}px`; stage.querySelectorAll<HTMLElement>(".struckword").forEach((e) => { if (e.dataset.on === on) e.remove(); }); stage.append(w); window.setTimeout(() => w.remove(), life);
 }
@@ -101,7 +120,7 @@ function settle(s: Soul): void { s.X = Math.max(16, Math.min(L - 16, s.X + s.ox)
 /** How far from him one stops to strike, in souls. */
 const REACH: Record<string, number> = { spear: 3.6, staff: 3.3, whip: 3.8 };
 function strike(b: Seen, long: number): void {
-  const a = souls.get(b.from), d = souls.get(b.to); if (!a || !d || a.down) return; settle(a); const dx = sx(d) - a.X, ux = Math.sign(dx) || a.dir, edge = d.X + ux * R * (a.mount ? 5 : 3.6);
+  const a = souls.get(b.from), d = souls.get(b.to); if (!a || !d || a.down) { words(b); return; } b.begin?.(); settle(a); const dx = sx(d) - a.X, ux = Math.sign(dx) || a.dir, edge = d.X + ux * R * (a.mount ? 5 : 3.6);
   a.act = b.how; a.since = clock; a.long = long; a.to = b.to; a.far = b.far ?? (a.gear.arm === "archery" ? "arrow" : undefined); a.dir = ux; a.turn = clock + long + 90; a.busy = clock + long; d.busy = Math.max(d.busy, clock + long * 0.8); a.aimX = d.X + d.ox; a.aimY = sy(d); a.stopped = b.end === "block";
   // through him and out behind his back, if he does not stop it: often for 快 and 巧, for 剛 only where the other is gone from under it; a rider always
   a.over = !a.far && !a.stopped && edge > 24 && edge < L - 24 && (!!a.mount || any(1) < ((ux > 0 ? a.X < L * 0.24 : a.X > L * 0.76) ? 0.9 : b.how === "gang" ? (b.end === "dodge" ? 0.6 : 0) : 0.55)); a.near = ux * Math.max(0, Math.abs(dx) - R * (a.gear.arm ? REACH[a.gear.arm] ?? 2.7 : 2.2)); a.past = a.over ? edge - a.X : a.near;
@@ -123,7 +142,7 @@ export function castSeen(b: { from: string; to?: string; name: string; glyph: st
   word("art", a.side, `${a.id}art`, b.name, a.X, sy(a) - R * 3.6, long + 250); if (to !== b.from) lands.push({ from: b.from, to, how: "gang", end: b.hurts ? "hit" : "block", big: b.hurts && b.how !== "paper", name: "", by: "", far: "spell", at: clock + long * 0.62, last: true });
 }
 function land(b: (typeof lands)[number]): void {
-  const d = souls.get(b.to), a = souls.get(b.from); if (!d || !a || d.down) return; const x = sx(d), y = sy(d), ux = Math.sign(x - a.X) || a.dir, high = b.how === "qiao" && !b.far && !a.far, way = high ? (ux > 0 ? 0.9 : 2.24) : ux > 0 ? -0.12 : 3.26;
+  const d = souls.get(b.to), a = souls.get(b.from); if (b.last) b.tell?.(); if (!d || !a || d.down) return; if (b.last && b.end === "hit") { const n = owed(b.to); if (d.want !== undefined) d.share += (d.want - d.share) / (n + 1); if (b.to === "me" || b.to === focus) showBar(b.to === "me" ? "me" : "foe", n); } const x = sx(d), y = sy(d), ux = Math.sign(x - a.X) || a.dir, high = b.how === "qiao" && !b.far && !a.far, way = high ? (ux > 0 ? 0.9 : 2.24) : ux > 0 ? -0.12 : 3.26;
   if (b.pre) { evade(d, a); return; }
   if (!b.last) { if (b.end === "hit") for (let i = 0; i < 4; i++) puff(x, y, ux * any(0.12), any(0.08) - 0.05, 6, 420, 0.5, d.side); return; }
   if (mine(b)) word(b.end === "hit" ? `yes${b.big ? " big" : ""}` : "no", b.end === "hit" ? a.side : d.side, d.id, b.end === "hit" ? tr("中") : (b.end === "block" ? tr("擋") : tr("避")) + (b.by ? ` ${b.by}` : ""), x, y - R * 2.7);
@@ -314,9 +333,13 @@ function draw(now: number): void {
   const c = field.getContext("2d")!; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
   if (army) drawField(c, dt);
   else {
-    for (let i = 0; i < waiting.length; i++) { const b = waiting[i]!, a = souls.get(b.from), d = souls.get(b.to); if (!a || !d) { waiting.splice(i--, 1); continue; } if (clock < a.busy || clock < d.busy - (crowd > 3 ? 420 : b.from === "me" || b.to === "me" ? 0 : 260)) continue; waiting.splice(i--, 1); const left = waiting.filter((x) => [x.from, x.to].some((y) => y === b.from || y === b.to)).length; strike(b, Math.max(500, Math.min(b.how === "gang" ? 1050 : b.how === "kuai" ? 820 : 1040, 1960 / (left + 1)))); }
+    for (let i = 0; i < waiting.length; i++) { const b = waiting[i]!, a = souls.get(b.from), d = souls.get(b.to); if (!a || !d) { words(waiting.splice(i--, 1)[0]); continue; } if (clock < a.busy || clock < d.busy - (crowd > 3 ? 420 : b.from === "me" || b.to === "me" ? 0 : 260)) continue; waiting.splice(i--, 1); const left = waiting.filter((x) => [x.from, x.to].some((y) => y === b.from || y === b.to)).length; strike(b, ending ? 560 : Math.max(500, Math.min(b.how === "gang" ? 1050 : b.how === "kuai" ? 820 : 1040, 1960 / (left + 1)))); }
     const was = new Map([...souls.values()].map((s) => [s.id, [sx(s), sy(s)] as [number, number]])); range(dt); for (const s of souls.values()) { gesture(s, dt); if (s.gone !== undefined && clock > s.gone) souls.delete(s.id); }
     for (let i = lands.length - 1; i >= 0; i--) if (lands[i]!.at <= clock) land(lands.splice(i, 1)[0]!);
+    for (const s of souls.values()) if (!owed(s.id)) { if (s.want !== undefined) s.share = s.want; if (s.doom) { const go = s.doom === "gone"; s.doom = undefined; fall(s, true); if (go) s.gone = clock + 900; } }
+    for (const k of ["me", "foe"] as const) if (!over && (bars[k].share !== bars[k].want || S[k].word.textContent !== bars[k].word) && !owed(k === "me" ? "me" : focus)) showBar(k);
+    sayOn();
+    if (ending && now > ending.from && (now > ending.till || !waiting.length && !lands.some((b) => b.last))) finish();
     { const m = souls.get("me"), f = souls.get(focus), to = Math.max(0, Math.min(L - W, m ? (f && !f.down ? m.X * 0.6 + f.X * 0.4 : m.X) - W / 2 : 0)); cam += (to - cam) * (1 - Math.exp(-gone / 380)); if (L - W < 1) cam = 0; }
     c.save(); c.translate(-cam, 0); drawLine(c); drawStains(c); drawPuffs(c); for (const s of [...souls.values()].sort((a, b) => (a.act ? 1 : 0) - (b.act ? 1 : 0))) drawSoul(c, s, dt, was.get(s.id) ?? [sx(s), sy(s)]);
     drawCasts(c); drawNames(c); c.restore(); drawAway(c);
@@ -324,12 +347,21 @@ function draw(now: number): void {
   drawing = requestAnimationFrame(draw);
 }
 export function openArena(war = false): void {
-  souls.clear(); puffs.length = stains.length = waiting.length = lands.length = 0; hosts.me.men = []; hosts.foe.men = []; hosts.me.array = hosts.foe.array = ""; army = war; over = ""; L = W; cam = 0; casts.length = 0; focus = ""; front = W / 2; before = performance.now(); S.me.shown = S.foe.shown = "?"; huesAt = "?"; if (!drawing) drawing = requestAnimationFrame(draw);
+  tellAll(); souls.clear(); puffs.length = stains.length = 0; hosts.me.men = []; hosts.foe.men = []; hosts.me.array = hosts.foe.array = ""; army = war; over = ""; L = W; cam = 0; casts.length = 0; focus = ""; ending = undefined; front = W / 2; before = performance.now(); S.me.shown = S.foe.shown = "?"; huesAt = "?"; if (!drawing) drawing = requestAnimationFrame(draw);
   end.hidden = true; end.textContent = ""; box.hidden = false; document.body.classList.remove("duelover", "dueldock"); document.body.classList.add("duel"); document.body.classList.toggle("war", war);
 }
-/** It is over: how, in one great character, until the page comes back. */
+/** It is over, but the last blows are still to be seen: first they fall, then he does. */
+let ending: { how: "won" | "lost" | ""; felled: boolean; from: number; till: number } | undefined;
+export const ENDING = 2300;
 export function endArena(how: "won" | "lost" | "", felled = true): void {
-  document.body.classList.add("duelover"); call.hidden = true; end.textContent = how === "won" ? tr("勝") : how === "lost" ? tr("敗") : ""; end.className = `end ${how}`; end.hidden = !how; waiting.length = 0; for (const s of souls.values()) s.windup = false; if (!how) return;
-  over = how === "won" ? "foe" : "me"; if (felled) S[over].fill.style.width = "0"; S[over].pic.classList.add("down"); for (const s of souls.values()) if (over === "me" ? s.id === "me" : s.side !== "me") fall(s, true); for (const m of hosts[over].men) { m.flee = clock; m.vy = any(0.08) - 0.04; m.vx = 0; }
+  const now = performance.now(); ending = { how, felled, from: now + 90, till: now + ENDING }; if (army || !how || document.hidden) { finish(); return; }
+  // of those that wait only the last two, and what the loser takes at the end is the very last
+  const loses = (id: string) => (how === "won" ? souls.get(id)?.side !== "me" : id === "me"), last = waiting.map((b) => b.end === "hit" && loses(b.to)).lastIndexOf(true); if (last >= 0) { for (const b of waiting.splice(last + 1)) b.begin = undefined, words(b); for (const b of waiting.splice(0, Math.max(0, waiting.length - 2))) words(b); } else for (const b of waiting.splice(0, Math.max(0, waiting.length - 1))) words(b);
 }
-export function closeArena(): void { box.hidden = true; document.body.classList.remove("duel", "duelover", "dueldock", "war"); stage.querySelectorAll(".struckword").forEach((x) => x.remove()); }
+/** How it went, in one great character, until the page comes back. */
+function finish(): void {
+  if (!ending) return; const { how, felled } = ending; ending = undefined;
+  document.body.classList.add("duelover"); call.hidden = true; end.textContent = how === "won" ? tr("勝") : how === "lost" ? tr("敗") : ""; end.className = `end ${how}`; end.hidden = !how; tellAll(); for (const s of souls.values()) s.windup = false; if (!how) return;
+  over = how === "won" ? "foe" : "me"; showBar("me"); showBar("foe"); if (felled) S[over].fill.style.width = "0"; S[over].pic.classList.add("down"); for (const s of souls.values()) if (over === "me" ? s.id === "me" : s.side !== "me") fall(s, true); for (const m of hosts[over].men) { m.flee = clock; m.vy = any(0.08) - 0.04; m.vx = 0; }
+}
+export function closeArena(): void { ending = undefined; tellAll(); box.hidden = true; document.body.classList.remove("duel", "duelover", "dueldock", "war"); stage.querySelectorAll(".struckword").forEach((x) => x.remove()); }

@@ -9,6 +9,8 @@ export const RECIPES: Recipe[] = [
   // (owner 2026-12-27: a bed for the open country; anyone can sew it)
   { id: "yinghuo", inputs: { wood: 2 },              output: { item: "yinghuo", count: 1 } },
   { id: "shuidai", inputs: { goupi: 2 },            output: { item: "shuidai", count: 1 } },
+  { id: "houshuidai", inputs: { houpi: 2 },         output: { item: "houshuidai", count: 1 }, skill: "pige", level: 5 },
+  { id: "lingshuidai", inputs: { lingpi: 2 },       output: { item: "lingshuidai", count: 1 }, skill: "pige", level: 25 },
 ];
 // the smithy's work, if you bring your own iron
 RECIPES.push(

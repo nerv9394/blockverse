@@ -278,7 +278,7 @@ export const NPCS: NpcDef[] = [
     skills: { unarmed: 6, dodge: 6 }, exp: 30, qi: 50, attrs: { str: 8, dex: 12, con: 8 },
     moves: [{ text: "$N撲上來，張口就咬$n的$l。" }, { text: "$N前爪一揮，抓向$n的$l。" }],
     defend: ["$n夾著尾巴向旁邊一跳，避開了。", "$n一縮頭，這招落了空。"],
-    drops: [{ item: "goupi", chance: 0.6 }],
+    drops: [{ item: "goupi", chance: 1 }],
     reward: { exp: 10 }, respawn: 40,
   },
   {
@@ -1328,7 +1328,7 @@ export const NPCS: NpcDef[] = [
     ask: { "~羿|紅色的弓|十個太陽": "獵戶把弓弦鬆了：「我爺爺的爺爺說，天上從前有十個太陽，羿射下了九個。他帶了十支箭。你猜，最後那一支呢？」",
       "~虎皮|皮子": "獵戶壓低聲音：「虎皮？我屋裡倒還藏著一張，是早年打的。尋常人我不賣，你真要，報上名來，說要買虎皮。」",
       "大蟲|老虎|榜文": "「縣裡限我們捉這大蟲，捉了好幾個月，反倒折了好幾個兄弟。那畜生只在夜裡出來，就在岡頂那塊大青石旁邊。」",
-      "皮|硝皮|皮甲": "獵戶道：「打了野獸，皮子別扔。狗皮、鹿皮硝好了，縫成皮甲，比買的結實。虎皮更好。我教你硝皮的手藝，獸皮我也收。」",
+      "皮|硝皮|皮甲": "獵戶道：「打了野獸，皮子別扔。粗皮、淨皮、厚皮、堅皮、靈皮、異皮，獸越兇，皮越好。硝好了縫成皮甲，比買的結實；用好一等的皮，做出來也好一等。我教你硝皮的手藝，獸皮我也收。」",
     },
     teaches: ["pige"], buys: true,
     skills: { unarmed: 30, dodge: 20, parry: 20, blade: 25, craft: 60, pige: 80 }, exp: 3_000,
@@ -6985,7 +6985,7 @@ export const NPCS_MORE: NpcDef[] = [
     skills: { unarmed: 6, dodge: 6 }, exp: 30, qi: 50, attrs: { str: 8, dex: 12, con: 8 },
     moves: [{ text: "$N撲上來，張口就咬$n的$l。" }, { text: "$N前爪一揮，抓向$n的$l。" }],
     defend: ["$n夾著尾巴向旁邊一跳，避開了。", "$n一縮頭，這招落了空。"],
-    drops: [{ item: "goupi", chance: 0.6 }],
+    drops: [{ item: "goupi", chance: 1 }],
     reward: { exp: 10 }, respawn: 40,
   },
   {
@@ -6997,7 +6997,7 @@ export const NPCS_MORE: NpcDef[] = [
     skills: { unarmed: 6, dodge: 6 }, exp: 30, qi: 50, attrs: { str: 8, dex: 12, con: 8 },
     moves: [{ text: "$N撲上來，張口就咬$n的$l。" }, { text: "$N前爪一揮，抓向$n的$l。" }],
     defend: ["$n夾著尾巴向旁邊一跳，避開了。", "$n一縮頭，這招落了空。"],
-    drops: [{ item: "goupi", chance: 0.6 }],
+    drops: [{ item: "goupi", chance: 1 }],
     reward: { exp: 10 }, respawn: 40,
   },
   // ---------- between 二流 and 一流 there was little left worth fighting (2026-12-22): two more from 《山海經》 ----------

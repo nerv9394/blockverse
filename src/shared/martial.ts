@@ -57,6 +57,8 @@ export interface Martial {
   acts?: string[];
   /** Chapters whose people one has listened to (rules/saga.ts). */
   heard?: string[];
+  /** Chapters of which one has heard what later ages say (rules/lore.ts). */
+  later?: string[];
   /** A companion NPC at your side (rules/ally.ts): its id and heartbeats left. */
   ally?: { npc: string; left: number; paid?: number; /** Out of the fight: hurt (till he is well enough) or called back. */ out?: "hurt" | "told"; /** It is one of his own beasts, of this kind. */ mate?: string };
   /** 御獸 (rules/beasts.ts): the beasts kept, and the one ridden. */

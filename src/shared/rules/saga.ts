@@ -5,6 +5,7 @@ import { WITNESS } from "../data/witness.js";
 import { C } from "../content.js";
 import type { Action, Game, Player, Result } from "../game.js";
 import { asWritten, said, t as tr } from "../i18n.js";
+import { loreOf, loreTeller, tellLore } from "./lore.js";
 import { gainPot } from "../combat.js";
 import type { SagaChapter, SagaDef } from "../data/sagas.js";
 
@@ -122,6 +123,14 @@ export function sagaRules(g: Game, p: Player, a: Action): Result | undefined {
     const c = typeof a.ch === "number" ? s.chapters[a.ch] : undefined, id = String(a.target ?? ""), n = g.npcs.get(id), at = n && g.world.placeAt(n.x, n.y)?.room;
     if (!c || !witnesses(g, c).includes(id) || !n || !((n.x === p.x && n.y === p.y) || (!!at && at === g.world.placeAt(p.x, p.y)?.room))) return { ok: false, message: tr("這裡沒有這個人。") };
     if (!heardOf(p, s, a.ch!)) (m.heard ??= []).push(actKey(s, a.ch!));
+    return { ok: true };
+  }
+  if (a.op === "lore") {
+    const i = typeof a.ch === "number" && s.chapters[a.ch] ? a.ch : -1;
+    if (i < 0 || !loreOf(s, i).length) return { ok: false, message: tr("沒有人說起這一回。") };
+    const who = loreTeller(g, p, s, i);
+    if (!who) return { ok: false, message: tr("要到了故事發生的地方，才聽得見。") };
+    g.emit({ to: p.id, text: tellLore(p, who, s, i) });
     return { ok: true };
   }
   if (a.op === "act") {

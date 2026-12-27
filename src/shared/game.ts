@@ -48,6 +48,7 @@ import { allyRules, allyTick, part, ALLY_HEALS, allyFell } from "./rules/ally.js
 import { loseThrone, takeThrone, throneDay, throneRules } from "./rules/throne.js";
 import { newRoad } from "./rules/roads.js";
 import { tread } from "./rules/atlas.js";
+import { askLore } from "./rules/lore.js";
 import { sagaHeard, sagaAct, sagaGuest, sagaRules, sagaStep, movedOn } from "./rules/saga.js";
 import { recallRules } from "./rules/recall.js";
 import { DARE_PAY, barred, dareClock, dareRules, dareStart, dareTick, dareWon, dareable, darePrize } from "./rules/dare.js";
@@ -190,7 +191,7 @@ export type Action =
   | { type: "post"; player: string; title: string; text: string; kind?: string }
   | { type: "recall"; player: string }
   | { type: "choose"; player: string; id: string; n: number }
-  | { type: "saga"; player: string; op: "follow" | "drop" | "act" | "hear"; id: string; ch?: number; target?: string }
+  | { type: "saga"; player: string; op: "follow" | "drop" | "act" | "hear" | "lore"; id: string; ch?: number; target?: string }
   | { type: "clan"; player: string; op: "create" | "invite" | "join" | "leave" | "say"; name?: string }
   | { type: "nick"; player: string; nick: string }
   | { type: "breakthrough"; player: string }
@@ -1459,6 +1460,7 @@ export class Game {
         if ((QUEST_WORDS.includes(topic.toLowerCase()) || QUEST_WORDS.includes(localize(topic)))) return this.offerQuest(p, n.def);
         const hidden = this.topicQuest(p, n.def, topic);
         if (hidden) return hidden;
+        if (names(topic, tr("這裡的傳說")) || names(topic, "傳說")) { const told = askLore(this, p, n.def); if (told) { this.emit({ to: p.id, text: told, scene: true }); return { ok: true }; } }
         if (!topic) return { ok: true, message: tr("{0}\n（可以問：{1}）", say(n.def, tr("「你想問些什麼？」")), npcTopics(n.def).join("、")) };
         // an errand lies behind the word, but it is beyond him yet: say so, and by how much
         const beyond = C.quests.filter((x) => x.giver === n.def.id && !!x.askTopic && names(topic, x.askTopic) && m!.exp < (x.minExp ?? 0) && this.questOpen(p, x)).sort((x, y) => x.minExp! - y.minExp!)[0];

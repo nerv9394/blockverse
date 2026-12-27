@@ -45,6 +45,7 @@ import { hostRoom, joinRoom, joinServerRoom, newRoomCode, peerAvailable, roomSer
 import { FIRE_WOOD, bedroll, fireAt, fireGround, noCamp } from "../shared/rules/camp.js";
 import { MATE_MAX, MATE_TOP, isHurt, kindOf, mateKind, mateNeed, tameOdds, type Mate } from "../shared/rules/beasts.js";
 import { MATE_FOOD } from "../shared/data/mates.js";
+import { LORE_POT, loreHeard, loreKind, loreOf, loreTeller, tellsLore } from "../shared/rules/lore.js";
 import { ACT_POT, actKey, heardOf, witnessSays, witnesses } from "../shared/rules/saga.js";
 import type { Play } from "../shared/data/plays.js";
 import { performsOf } from "../shared/rules/body.js";
@@ -2809,6 +2810,13 @@ function sagaLinks(s: SagaDef, c: SagaChapter): HTMLElement[] {
     else if (done) row(tr("✓ 親歷過了"));
     else if (spot) row(tr("再到故事發生的地方（座標 {0}），回到那一天，親身走一遍", coordText(spot.x, spot.y)));
   }
+  const tales = loreOf(s, ch);
+  if (tales.length) {
+    const by = loreTeller(game, p, s, ch), told = loreHeard(p, s, ch), open = (): void => { if (by) act({ type: "saga", player: ME, op: "lore", id: s.id, ch }); lorePage(s, ch, by); };
+    if (told) row(tr("✓ 聽過後人怎麼說"), sagaButton(tr("再聽一次"), "", open));
+    else if (by) row(tr("{0}正說起後人怎麼看這件事（第一次，潛能 +{1}）", by, LORE_POT * tales.length), sagaButton(tr("聽聽"), "", open));
+    else if (spot) row(tr("到了那裡（座標 {0}），附近的人會說起後人怎麼看這件事", coordText(spot.x, spot.y)));
+  }
   const lived = rows.splice(0);
   for (const qid of c.quests ?? []) {
     const q = C.quests.get(qid);
@@ -2832,6 +2840,11 @@ function witnessPage(s: SagaDef, ch: number, id: string): void {
   showSagaSheet(tr("《{0}》", tr(s.name)), [sagaEl("div", "note-title", n.name), ...(says.asked ? [sagaEl("div", "note-meta", tr("你問起「{0}」。", says.asked))] : []), sagaEl("div", "note-text saga-text", says.told)], [sagaButton(tr("‹ 回到這一回"), "", () => readSaga(s.id, ch)), ...(ready ? [sagaButton(tr("親歷這一回"), "primary", () => playPage(s, ch, 0))] : [])]);
 }
 /** The plays are long: fetched when a book is first opened, not with the game. */
+/** What later ages made of a chapter: each by its kind, history apart from legend (data/lore.ts). */
+function lorePage(s: SagaDef, ch: number, by = ""): void {
+  showSagaSheet(tr("《{0}》", tr(s.name)), [sagaEl("div", "note-title", tr("後人怎麼說")), sagaEl("div", "note-meta", (by ? by + tr("・") : "") + tr("第 {0} 回・{1}", ch + 1, tr(s.chapters[ch]!.title))),
+    ...loreOf(s, ch).flatMap((l) => [sagaEl("div", "note-meta lore-kind", loreKind(l)), sagaEl("div", "note-text saga-text", tr(l.text))])], [sagaButton(tr("‹ 回到這一回"), "", () => readSaga(s.id, ch))]);
+}
 let plays: Record<string, Play> | undefined;
 const fetchPlays = (): Promise<unknown> => plays ? Promise.resolve() : import("../shared/data/plays.js").then((m) => { plays = m.PLAYS; });
 /** The chapter lived through, a page at a time: who one is, what happens, what one does, and at the last its own small deed. */
@@ -3662,6 +3675,7 @@ function npcChips(n: NpcDef, group?: string): void {
   const step = heldHere.length ? undefined : nextGuide();
   if (step?.askTopic && step.giver === n.id && !actives(m.quests).length) quests.push({ label: tr("問{0}", topicOf(step)), cls: "primary", onTap: done(`ask ${n.name} about ${topicOf(step)}`) });
   const asks: Chip[] = npcTopics(n).filter((t) => !quests.some((c) => c.label === tr("問{0}", t))).map((t) => ({ label: tr("問{0}", t), onTap: keep(`ask ${n.name} about ${t}`) }));
+  if (tellsLore(game, n)) asks.push({ label: tr("問{0}", tr("這裡的傳說")), onTap: keep(`ask ${n.name} about ${tr("這裡的傳說")}`) });
   // anything else you heard of: type it after the name
   // one way to ask in one's own words: where people think for themselves that is 聊別的, below (the two side by side were taken for each other)
   if (!n.beast && !game.minds) asks.push({ label: tr("問別的…"), onTap: () => { if (!typingOn) setTyping(true); cmdEl.value = tr("問{0}", n.name); cmdEl.focus(); } });

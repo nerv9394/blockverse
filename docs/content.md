@@ -810,3 +810,9 @@ An errand that takes an art names its teacher in `QuestDef.seek`; the teacher sh
 
 ## The fight picture: the blow first, then what it did (owner 2026-12-27: 「攻擊好像死了才攻擊」)
 In `client/arena.ts` bars, falls, the words of a blow and the end wait until the blow for them has landed (`owed`, `tell`, `afterBlows`, `ending`).
+
+## 後人怎麼說 (data/lore.ts, rules/lore.ts; owner 2026-12-27)
+What later ages made of a chapter, 1-2 pieces each, always under its own label: 史書記載 (what the histories have), 民間傳說 (what the people of
+the place tell), 後人的話 (what readers and critics say). Told by whoever lives where it happened and is in no book himself (someone passing by where
+nobody lives), from the chapter's page or by asking 「這裡的傳說」; the storyteller tells those of chapters read. First hearing: potential +10 a piece.
+Only what is truly so of the histories may stand under 史; when in doubt, 說. Test: test/lore.test.mjs.

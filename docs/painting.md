@@ -95,3 +95,6 @@ with hard edges looked like a child's: long low banks one behind another instead
 
 ## The player's own picture (2026-12-26, tools/ink/heroes.py)
 Ten peoples, two sexes, in the manner of folk.py but one great figure without a landscape: a pale sweep of the wide brush behind, a dry one under the feet, cloth in wet patches, what tells the people done with many fine strokes (feathers, fox tails, leaves). `python3 heroes.py human yumin` paints only those and renews the number in ink.ts.
+
+## The light of the hour (owner 2026-12-27: 「時間場景要漸變」)
+`client/daylight.ts`: the paper goes through the colours of a day (PAPER, by the minute), half a second at a time while it changes; day, dusk, night and dawn are only where the ink turns pale or black, at the moment when the paper is halfway, and there the picture melts into its night one over seven seconds (`.melting`). The sky with sun and moon changes every quarter of an hour, over five seconds. No CSS transitions on the colours themselves: they restyle the whole page at every frame. Tested: no step of more than 24, and ink and paper always far enough apart to read.

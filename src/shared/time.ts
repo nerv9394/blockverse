@@ -27,6 +27,8 @@ export interface Clock {
   night: boolean;
 }
 
+/** The minute of the day, from midnight. */
+export const minuteOf = (time: number): number => (START_MINUTE + time * MINUTES_PER_TICK) % 1440;
 export function clockAt(time: number): Clock {
   const total = START_MINUTE + time * MINUTES_PER_TICK;
   const minute = total % 1440;

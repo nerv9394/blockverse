@@ -19,3 +19,19 @@ test("the short ones have how it came about, in both languages", async () => {
   for (const [id, t] of Object.entries(BEFORE)) { assert.ok(C.quests.has(id), id); assert.ok(LOCALE_EN.dict[t], id); assert.ok([...t].length <= 130, id); }
   const len = (s) => [...(s ?? "")].length; for (const q of C.quests.list()) if (!q.repeat && q.guide === undefined) { const s = storySoFar(q); assert.ok(s.before || s.told && len(s.told) + len(q.intro) >= 80, `${q.id}: says too little before it is taken`); }
 });
+
+test("over the eastern sea: one is sent to those who teach swimming, and with twenty levels of it one swims to 蓬萊 (owner 2026-12-27: 「八仙過海如何過」)", async () => {
+  const { Game } = await import("../dist/shared/game.js"), { whomToAsk } = await import("../dist/shared/rules/whom.js"), g = new Game("sea", 59); g.addPlayer("p", "p"); g.apply({ type: "create", player: "p", name: "阿試", race: "human", gender: "male", roll: 5, total: true }, 0);
+  const p = g.players.get("p"), m = p.martial, q = C.quests.get("dh-guohai"), act = { id: q.id, progress: 0 }; assert.deepEqual(whomToAsk(g, p, q, act).map((w) => [w.for, w.art?.id]), [["art", "shuixing"]]);
+  const z = g.npcs.get("zhuniang"); p.x = z.x; p.y = z.y; m.pot = 5000; m.exp = 3000; let rests = 0, r;
+  while ((m.skills.shuixing?.lv ?? 0) < 20 && rests++ < 60) { m.jing.cur = m.jing.max; r = g.apply({ type: "learn", player: "p", target: "zhuniang", skill: "shuixing", times: 50 }, 0); assert.ok(r.ok, r.message); }
+  assert.equal(m.skills.shuixing.lv, 20, "she teaches anyone, there on the beach (「那就順便在同一地方學」)"); assert.ok(5000 - m.pot < 1200, `costs ${5000 - m.pot}`); delete m.skills.shuixing;
+  const shore = g.world.places.findRoom("dh_shore"), isle = g.world.places.findRoom("dh_penglai"); p.x = isle.x; p.y = shore.y; const walk = () => { let n = 0; while (p.y > isle.y && n++ < 12) if (!g.apply({ type: "move", player: "p", dir: "n" }, 0).ok) return false; return p.y === isle.y; };
+  assert.ok(!walk(), "not without the art"); m.skills.shuixing = { lv: 20, pts: 0 }; assert.equal(whomToAsk(g, p, q, act).length, 0); p.y = shore.y; assert.ok(walk(), "a few strokes north"); assert.equal(g.world.placeAt(p.x, p.y)?.room, "dh_penglai");
+});
+
+test("the light goes from hour to hour without a jump, and the page turns where the paper is halfway (owner 2026-12-27: 「時間場景要漸變」)", async () => {
+  const { paperAt, skyAt } = await import("../dist/client/daylight.js"), lum = (c) => c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11; let was = paperAt(0);
+  for (let t = 5; t <= 1440; t += 5) { const c = paperAt(t % 1440); assert.ok(Math.max(...c.map((v, i) => Math.abs(v - was[i]))) <= 24, `minute ${t}`); was = c; }
+  for (let t = 0; t < 1440; t += 5) { const dark = ["dusk", "night"].includes(skyAt(t)), l = lum(paperAt(t)); assert.ok(dark ? l < 135 : l > 115, `minute ${t}: ${skyAt(t)} on ${l}`); }
+});

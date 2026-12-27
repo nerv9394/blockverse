@@ -31,7 +31,8 @@ import { BEATS, FORM_NAME } from "../shared/forms.js";
 import { QUEST_MAX, actives, grown, closerOf, type ActiveQuest, type QuestDef } from "../shared/quests.js";
 import type { SagaChapter, SagaDef } from "../shared/data/sagas.js";
 import { degreeNames, virtueName, formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
-import { TICK_MS, clockAt, formatClock, skyLine, weatherLine, weatherSeen } from "../shared/time.js";
+import { minuteOf, TICK_MS, clockAt, formatClock, skyLine, weatherLine, weatherSeen } from "../shared/time.js";
+import { setLight } from "./daylight.js";
 import { bedPrice, npcLabel, npcTopics, teachesAfter, type NpcDef } from "../shared/npcs.js";
 import { lessonCost, artLevel, basicSkills, isBasic, pointsFor, skillName } from "../shared/skills.js";
 import { FLY_NEILI, aloft } from "../shared/rules/xian.js";
@@ -523,10 +524,9 @@ function updateStatus(): void {
   if (tight()) who.querySelector("small")?.remove();
   // the picture behind the text follows the hour and the weather (art.css, style.css: body[data-sky], body[data-weather])
   if (game) {
-    const sc = clockAt(game.time).shichen;
-    document.body.dataset.sky = sc === 3 ? "dawn" : sc >= 4 && sc <= 8 ? "day" : sc === 9 ? "dusk" : "night";
+    setLight(minuteOf(game.time));
     document.body.dataset.weather = seen?.as ?? "clear";
-    const now = clockAt(game.time); setHour((now.shichen * 120 + now.ke * 15 + 1380) % 1440, now.day, seen?.as ?? "clear");
+    const now = clockAt(game.time); setHour(minuteOf(game.time), now.day, seen?.as ?? "clear");
   }
   fightMode(); duelTick();
   $("status").hidden = !m;
@@ -1300,7 +1300,7 @@ function rumourChips(): void {
 function pointers(q: QuestDef, x: ActiveQuest, brief = false): string {
   const book = x.progress || brief ? undefined : chapterOf(q), way = "bring" in q.goal && !game.questReady(me(), x) ? wayTo(q.goal.bring.item) : {};
   return whomToAsk(game, me(), q, x).map((w) => { const at = tr("座標 {0}，{1}", coordText(w.x, w.y), bearing(w.x, w.y)), night = w.npc.night === true ? tr("（他夜裡才出來。）") : "";
-    return "\n" + (w.for === "word" ? (w.topic ? tr("➤ 去問{0}（{1}），提「{2}」。", w.npc.name, at, w.topic) : tr("➤ 回去再問問{0}（{1}）。", w.npc.name, at)) : w.for === "drop" ? tr("➤ 打{0}可以得到（{1}）。", w.npc.name, at) : w.for === "foe" ? tr("➤ {0}在{1}。", w.npc.name, at) : w.for === "ware" ? tr("➤ {0}有賣（{1}）。", w.npc.name, at) : tr("➤ 去找{0}交差（{1}）。", w.npc.name, at)) + night; }).join("")
+    return "\n" + (w.for === "word" ? (w.topic ? tr("➤ 去問{0}（{1}），提「{2}」。", w.npc.name, at, w.topic) : tr("➤ 回去再問問{0}（{1}）。", w.npc.name, at)) : w.for === "art" ? tr("➤ 去跟{0}學「{1}」，練到 {2} 級（{3}）。", w.npc.name, C.skills.get(w.art!.id)!.name, w.art!.lv, at) : w.for === "drop" ? tr("➤ 打{0}可以得到（{1}）。", w.npc.name, at) : w.for === "foe" ? tr("➤ {0}在{1}。", w.npc.name, at) : w.for === "ware" ? tr("➤ {0}有賣（{1}）。", w.npc.name, at) : tr("➤ 去找{0}交差（{1}）。", w.npc.name, at)) + night; }).join("")
     + (way.dig ? "\n" + tr("➤ 挖{0}就有。", way.dig) : "") + (way.make ? "\n" + tr("➤ 可以自己做（動手）。") : "") + (book ? "\n" + tr("➤ 想不通就上網找：《{0}》「{1}」。", book.book, book.title) : "");
 }
 /** A search for the chapter, in a page of its own. */

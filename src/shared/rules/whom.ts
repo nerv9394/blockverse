@@ -6,7 +6,7 @@ import { closerOf, type ActiveQuest, type QuestDef } from "../quests.js";
 import { BEFORE } from "../data/before.js";
 import type { NpcDef } from "../npcs.js";
 
-export interface Whom { npc: NpcDef; topic?: string; x: number; y: number; for: "word" | "foe" | "ware" | "drop" | "done" }
+export interface Whom { npc: NpcDef; topic?: string; x: number; y: number; for: "word" | "foe" | "ware" | "drop" | "done" | "art"; art?: { id: string; lv: number } }
 /** What a thing is dug out of, and whether it can be made. */
 export function wayTo(item: string): { dig?: string; make?: boolean } { const t = C.tiles.list().find((x) => x.drop === item && !!x.hardness); return { ...(t ? { dig: t.name } : {}), ...(C.recipes.list().some((x) => x.output.item === item) ? { make: true } : {}) }; }
 const has = (text: string, word: string): boolean => word.split("+").every((w) => text.toLowerCase().includes(w.toLowerCase()));
@@ -22,6 +22,7 @@ export function wordsOf(q: QuestDef, act?: ActiveQuest): { words: string[]; room
 export function whomToAsk(g: Game, p: Player, q: QuestDef, act: ActiveQuest): Whom[] {
   const at = (n: NpcDef | undefined): { x: number; y: number } | undefined => { const s = n && g.npcs.get(n.id); return s && !n!.tale ? { x: s.x, y: s.y } : undefined; }, far = (o: { x: number; y: number }, b: { x: number; y: number }) => Math.abs(o.x - b.x) + Math.abs(o.y - b.y);
   if (g.questReady(p, act) || act.progress && !("kill" in q.goal)) { const n = C.npcs.get(closerOf(q)), o = at(n); return o ? [{ npc: n!, ...o, for: "done" }] : []; }
+  if (q.seek) { const m = p.martial, out = q.seek.filter((s) => (m?.skills[s.art]?.lv ?? 0) < s.lv && !!at(C.npcs.get(s.npc))).map((s): Whom => ({ npc: C.npcs.get(s.npc)!, ...at(C.npcs.get(s.npc))!, for: "art", art: { id: s.art, lv: s.lv } })).sort((a, b) => far(a, p) - far(b, p)); if (out.length === q.seek.length) return out; }
   if ("kill" in q.goal) { const id = q.goal.kill.npc, near = [...g.npcs.values()].filter((s) => !s.dead && (s.id === id || C.npcs.get(s.id)?.countsAs === id)).sort((a, b) => far(a, p) - far(b, p))[0]; return near ? [{ npc: C.npcs.get(near.id)!, x: near.x, y: near.y, for: "foe" }] : []; }
   if ("bring" in q.goal) { const it = q.goal.bring.item; const of = (f: (n: NpcDef) => boolean, as: "ware" | "drop"): Whom[] => C.npcs.filter((n) => f(n) && !!at(n)).map((n) => ({ npc: n, ...at(n)!, for: as })).sort((a, b) => far(a, p) - far(b, p)).slice(0, 1), sold = of((n) => !!n.sells?.includes(it), "ware"); return sold.length ? sold : of((n) => !!n.drops?.some((d) => d.item === it), "drop"); }
   const w = wordsOf(q, act); if (!w) return [];

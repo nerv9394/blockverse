@@ -50,7 +50,7 @@ function cards(me: Fighting, foe: Fighting): void {
   S.me.seal.textContent = document.documentElement.lang === "en" ? "You" : "我"; S.foe.seal.textContent = tr("敵");
   for (const [k, f] of [["me", me], ["foe", foe]] as const) {
     const s = S[k], r = Math.max(0, Math.min(1, f.share)); portrait(k, f.pic);
-    const name = f.name + (f.more ? ` +${f.more}` : ""); if (s.name.textContent !== name) { s.name.textContent = name; s.name.classList.toggle("long", f.name.length > (document.documentElement.lang === "en" ? 12 : 5)); }
+    const name = f.name + (f.more ? tr("等{0}人", f.more + 1) : ""); if (s.name.textContent !== name) { s.name.textContent = name; s.name.classList.toggle("long", f.name.length > (document.documentElement.lang === "en" ? 12 : 5)); }
     s.fill.style.width = `${(r * 100).toFixed(1)}%`; s.bar.classList.toggle("low", r < 0.3); s.word.textContent = f.word; s.arts.textContent = f.arts ?? ""; s.card.dataset.side = f.side ?? k; s.form.textContent = f.form ?? ""; s.form.classList.toggle("beats", !!f.beats); s.pic.classList.toggle("down", !!f.down);
     // 行動力 runs up to where it will be when the next heartbeat comes; full, he strikes
     s.ap.hidden = f.ap === undefined; const w = `${f.ap}`; if (f.ap !== undefined && (s.apWas !== w || ticked)) { s.apWas = w; const b = s.apfill, a = Math.max(0, Math.min(1, f.ap / 100)), z = Math.max(0, Math.min(1, (f.ap + (f.pace ?? 100)) / 100)); b.style.transition = "none"; b.style.width = `${a * 100}%`; if (ticked && !still.matches) { void b.offsetWidth; b.style.transition = `width ${f.ap + (f.pace ?? 100) > 100 ? Math.round((2000 * (100 - f.ap)) / (f.pace ?? 100)) : 2000}ms linear`; b.style.width = `${z * 100}%`; } }

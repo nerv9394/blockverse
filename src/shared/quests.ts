@@ -15,6 +15,8 @@ export interface QuestDef extends Rec {
   /** The bout of the dream, fought at last (rules/dream.ts). */
   dream?: boolean;
   name: string;
+  /** Whom to go to first for what it takes, where the errand itself does not say (an art to be learnt, and to what level). Told straight (rules/whom.ts). */
+  seek?: { npc: string; art: string; lv: number }[];
   /** NPC id of who gives it and takes the report. */
   giver: string;
   /** What the giver says when handing it out, and when it is done. */

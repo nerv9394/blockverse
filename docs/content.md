@@ -795,3 +795,6 @@ Owner: 「新建人物會不會有個夢回兩個宗師大戰，然後再開始�
 - Called, it takes the place of a 同行 (`Martial.ally.mate`): a hidden body `mate-<kind>-<n>`, four of a kind in one world, seen only while it is with somebody. It grows to level 10 by the foes that fall before the two of them and by feeding, never past 0.6 of its master's experience. Struck down it heals for 900 heartbeats, less when fed; it never dies.
 - Ridden (`Martial.ride`): attack and dodge, drawn under one in the fight, and no hire at a 車馬行. One may ride one and lead another.
 - A new kind: a beast with `moves` and `defend`, a line in MATES, and if it has a seat of a new shape its picture in `drawUnder` (client/arena.ts).
+
+## Learnt where it is needed (owner 2026-12-27: 「八仙過海如何過」「那就順便在同一地方學」)
+An errand that takes an art names its teacher in `QuestDef.seek`; the teacher should live at the spot, not across the world. 八仙過海: 珠娘 on the beach under 蓬萊閣 teaches 水性 to anyone (20 levels cost about 220 potential); then straight north from the sand, 3 氣 a stroke.

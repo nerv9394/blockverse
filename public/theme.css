@@ -25,13 +25,15 @@ button, input, textarea { font-family: inherit; }
 #app { position: relative; isolation: isolate; background: var(--desk); }
 .paint { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 #app > .paint { grid-row: auto; }
-body[data-sky="night"] .paint { background: radial-gradient(circle at 80% 12%, rgba(226, 226, 210, .13), transparent 42%), linear-gradient(180deg, #232b3a, #384459 58%, #2a3343 82%, #242c3a); }
-body[data-sky="dusk"] .paint { background: linear-gradient(180deg, #38344a, #644f50 58%, #453c46 82%, #3a3642); }
+.paint::before, .paint::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: var(--dark, 0); transition: opacity 2s linear; }
+.paint::before { background: radial-gradient(circle at 80% 12%, rgba(226, 226, 210, .13), transparent 42%), linear-gradient(180deg, #232b3a, #384459 58%, #2a3343 82%, #242c3a); }
+.paint::after { opacity: calc(var(--glow, 0) * .62); background: linear-gradient(180deg, rgba(86, 62, 92, .55), rgba(214, 120, 78, .5) 58%, rgba(96, 70, 84, .3) 82%, transparent); }
 .leaf { position: absolute; inset: 0; } .leaf canvas { position: absolute; display: block; }
 .leaf canvas.under { -webkit-mask: linear-gradient(rgba(0, 0, 0, var(--over)) calc(var(--top) - 4px), rgba(0, 0, 0, var(--open)) calc(var(--top) + 46px), rgba(0, 0, 0, var(--open)) calc(var(--clear) - 40px), rgba(0, 0, 0, var(--under)) calc(var(--clear) + 14px)); mask: linear-gradient(rgba(0, 0, 0, var(--over)) calc(var(--top) - 4px), rgba(0, 0, 0, var(--open)) calc(var(--top) + 46px), rgba(0, 0, 0, var(--open)) calc(var(--clear) - 40px), rgba(0, 0, 0, var(--under)) calc(var(--clear) + 14px)); }
 :root { --open: .5; } body:is(.looking, .withhim, .fighting) { --open: 1; } /* a ground, not a show (owner 2026-12-24: 「它是背景，無必要咁顯眼」); whole and strong when one taps the name */
 .leaf.coming { animation: coming .45s ease-out both; } .leaf.going { transition: opacity .4s ease-out; opacity: 0; }
-.leaf .heavens.coming { animation: coming 1.4s ease-in-out both; } .leaf .heavens.setting { transition: opacity 1.4s ease-in-out; opacity: 0; }
+.leaf .heavens.coming { animation: coming 5s linear both; } .leaf .heavens.setting { transition: opacity 5s linear; opacity: 0; }
+.melting > .leaf.coming { animation: coming 6.5s ease-in-out both; } .melting > .leaf.going { transition: opacity 7s ease-in; }
 @keyframes coming { from { opacity: 0; } }
 /* names in the hand of a brush, written down the edge of the picture */
 .himname { position: absolute; left: 14px; font: 400 32px/1.12 var(--brush); letter-spacing: .04em; writing-mode: vertical-rl; color: var(--ink); text-shadow: 0 0 8px var(--halo), 0 0 3px var(--halo); }

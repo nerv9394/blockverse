@@ -62,7 +62,7 @@ export async function figure(pic: Picture): Promise<HTMLCanvasElement> {
  *  behind the hills (「太陽一定是山後」): what the picture covers is taken out of them. `minute` of the day in steps of half an hour, `day` for the phase, `veil` how clear the weather leaves the sky. */
 let hour = { minute: 720, day: 15, veil: 1 };
 const VEIL: Record<string, number> = { clear: 1, wind: 0.95, cloudy: 0.55, fog: 0.4, snow: 0.22, drizzle: 0.12, storm: 0 };
-export function setHour(minute: number, day: number, weather: string): void { hour = { minute: Math.floor(minute / 30) * 30, day, veil: VEIL[weather] ?? 1 }; repaint(); }
+export function setHour(minute: number, day: number, weather: string): void { hour = { minute: Math.floor(minute / 15) * 15, day, veil: VEIL[weather] ?? 1 }; repaint(); }
 /** Within doors, underground, under water, and where the picture has a sky of its own. */
 const NO_SKY = new Set<string>(["room", "tavern", "forge", "herbs", "books", "counter", "bars", "hall", "cave", "deep", "fire", "ghostgate", "abyss", "juyi", "lingtai", "wuzhang", "haoshe"]);
 const UP = 300, DOWN_AT = 1140; // the sun is seen from 5 to 19 o'clock
@@ -112,20 +112,19 @@ export function repaint(): void {
   const [crown, sole] = spanOf(v.pic), near = fit ? Math.round(Math.max(150, Math.min(w * 1.12, ((Math.max(96, g - 72) / (sole - crown)) * W) / H))) : 0, tall = (near * H) / W;
   const from = fit ? Math.round(g - 4 - tall * sole) : open ? Math.round(Math.max(-tallest * 0.45, Math.min(bars - 10, (clearing > 64 ? (up - top + h) / 2 : (bars + h) / 2) - tallest * focusOf(v.pic)))) : Math.round(shown || wizard ? bars * 0.42 : bars - 34), need = h - from;
   const cw = open ? wide : Math.round(fit ? near : Math.min(w * 1.32, Math.max(w * 1.06, (need * W) / H))), high = Math.round((cw * H) / W), clear = fit ? 4000 : whole ? need : g - from, start = whole ? -40 : wizard || shown ? Math.round(bars) - from : Math.round(up - top) - from;
-  const side = 0.54, key = [head.hidden ? "" : v.pic, v.turned, shown && him?.name, night, w, cw, from, clear, start].join("|"), air = NO_SKY.has(v.pic) || him ? "" : `${hour.minute},${hour.day},${hour.veil}`;
+  const side = 0.54, key = [head.hidden ? "" : v.pic, v.turned, shown && him?.name, w, cw, from, clear, start].join("|") + `|${night}`, air = NO_SKY.has(v.pic) || him ? "" : `${hour.minute},${hour.day},${hour.veil}`;
   box.style.setProperty("--g", `${g}px`); if (key === last) { if (air !== lastAir) { lastAir = air; if (air) turnSky?.(); } return; } // only the hour has moved on: the sky alone changes, the picture stays
   const wait = 260 - (performance.now() - shownAt); // walking fast one passes by; the picture is of where one slows down
   if (wait > 0 && last) { clearTimeout(waiting); waiting = window.setTimeout(repaint, wait); return; }
-  last = key; lastAir = air; turnSky = undefined; shownAt = performance.now(); const turn = ++asked;
-  const swap = (n?: HTMLElement) => { const old = [...box.children] as HTMLElement[]; old.forEach((o) => o.classList.add("going")); if (n) { if (old.length) n.classList.add("coming"); box.append(n); } window.setTimeout(() => old.forEach((o) => o.remove()), old.length ? 480 : 0); };
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", { day: "#f4f2ec", dawn: "#f3ede4", dusk: "#3a3642", night: "#242c3a" }[sky] ?? "#f4f2ec");
+  const slow = !!last && last !== key && last.slice(0, last.lastIndexOf("|")) === key.slice(0, key.lastIndexOf("|")); /* the same picture, day or night: it melts over */ last = key; lastAir = air; turnSky = undefined; shownAt = performance.now(); const turn = ++asked;
+  const swap = (n?: HTMLElement) => { const old = [...box.children] as HTMLElement[]; old.forEach((o) => o.classList.add("going")); box.classList.toggle("melting", slow); if (n) { if (old.length) n.classList.add("coming"); box.append(n); } window.setTimeout(() => { old.forEach((o) => o.remove()); n?.classList.remove("coming"); /* on a slow machine it would still be on its way */ }, !old.length ? 0 : slow ? 7100 : 480); };
   if (head.hidden || high < 50) { swap(); return; }
   picture(v.pic, night ? "night" : "day").then((src) => {
     if (turn !== asked) return; const leaf = document.createElement("div"), c = document.createElement("canvas"), k = Math.min(2, window.devicePixelRatio || 1); leaf.className = "leaf";
     c.width = Math.round(cw * k); c.height = Math.round(high * k); c.style.width = `${cw}px`; c.style.height = `${high}px`; c.style.top = `${from}px`; c.style.left = `${Math.round(fit ? w * (upright ? 0.6 : 0.67) - cw / 2 : (w - cw) * side)}px`; c.style.setProperty("--clear", `${clear}px`); if (!fit && !whole && clear - start < 56) { c.style.setProperty("--top", "4000px"); c.style.setProperty("--over", "var(--faint)"); } else c.style.setProperty("--top", `${start}px`); /* no room for a clear part: all of it quiet */ if (fit) { const q = `linear-gradient(rgba(0,0,0,.16) ${bars - 52 - from}px, #000 ${bars - 24 - from}px, #000 ${g - from - 22}px, transparent ${g - from + 6}px)`; c.style.setProperty("-webkit-mask-image", q); c.style.setProperty("mask-image", q); if (night) c.classList.add("moonlit"); } else c.classList.add("under"); const x = c.getContext("2d")!; x.imageSmoothingQuality = "high"; if (v.turned) { x.translate(c.width, 0); x.scale(-1, 1); } x.drawImage(src, 0, 0, c.width, c.height);
     if (!him && !NO_SKY.has(v.pic)) {
       const drawn = () => heavens(src, v.turned, w, h, bars, Math.round((w - cw) * side), from, cw, high, k); let old = drawn(); leaf.append(old);
-      turnSky = () => { const n = drawn(), gone = old; n.classList.add("coming"); gone.after(n); old = n; gone.classList.add("setting"); window.setTimeout(() => gone.remove(), 1600); };
+      turnSky = () => { const n = drawn(), gone = old; n.classList.add("coming"); gone.after(n); old = n; gone.classList.add("setting"); window.setTimeout(() => { gone.remove(); n.classList.remove("coming"); }, 5200); };
     }
     leaf.append(c);
     if (shown && him) { const n = document.createElement("div"); n.className = "himname"; n.textContent = him.name; n.style.top = `${bars + 6}px`; n.style.maxHeight = `${Math.max(80, g - bars)}px`; if (upright) n.style.fontSize = `${Math.max(19, Math.min(32, (g - bars - 12) / (him.name.length * 1.17)))}px`; else if (him.name.length > 26) n.style.fontSize = "18px"; leaf.append(n); }

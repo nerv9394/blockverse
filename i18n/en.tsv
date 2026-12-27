@@ -1675,6 +1675,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ➤ {0}有賣（{1}）。	➤ {0} sells it ({1}).
 ➤ 去問{0}（{1}），提「{2}」。	➤ Ask {0} ({1}) about "{2}".
 ➤ 去找{0}交差（{1}）。	➤ Report to {0} ({1}).
+➤ 去跟{0}學「{1}」，練到 {2} 級（{3}）。	➤ Learn {1} from {0} up to level {2} ({3}).
 ➤ 可以自己做（動手）。	➤ You can make it yourself (Do).
 ➤ 回去再問問{0}（{1}）。	➤ Go back and ask {0} again ({1}).
 ➤ 想不通就上網找：《{0}》「{1}」。	➤ Stuck? Look it up online: {0}, "{1}".
@@ -3261,6 +3262,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 一個唇若塗朱、睛如點漆的俊俏後生，一身雪練也似白肉，刺著遍體花繡。他吹得一口好簫，又使得一手好弩，相撲更是天下無對。	A handsome young man with lips as red as paint and eyes as black as lacquer, his body white as silk and covered all over in tattoos. He plays the flute beautifully, shoots a fine crossbow, and at wrestling has no equal under heaven.
 一個唇若塗朱、面如傅粉的孩子，只穿一條錦繡戰裙，赤著腳，手裡一桿丈八長的火尖槍。他捏著拳頭往自己鼻子上搥了兩下。	A child with lips like cinnabar and a face like powder, barefoot in a brocade war-kilt, a fire-tipped spear eighteen feet long in his hand. He thumps himself twice on the nose with his fist.
 一個四十來歲的婦人，風韻猶存，身邊總不見人，卻像有幾個女兒在屏風後偷看。	A woman in her forties, still handsome; she is always alone, yet you sense daughters peeping from behind the screen.
+一個四十來歲的採珠女，皮膚曬得黝黑，腰上繫著一條長繩，頭髮還滴著水。沙上放著一隻竹籃，裡面是幾個剛撈上來的老蚌。	A pearl diver of forty or so, burnt dark by the sun, a long rope about her waist, her hair still dripping. On the sand stands a bamboo basket with a few old oysters just brought up.
 一個四十多歲的婦人，滿頭珠翠，一張臉笑起來像開了花，眼睛卻像算盤珠子。	A woman in her forties with her hair full of pearls and jade, whose face blooms like a flower when she smiles, though her eyes are like abacus beads.
 一個圓臉的婦人，懷裡抱著個還不會說話的嬰兒。嬰兒的手腕上，鬆鬆地繞著一條紅繩。	A round-faced woman with a baby too young to talk. A red thread is wound loosely round the baby's wrist.
 一個在二堂抄錄供詞的書吏。	A clerk copying confessions in the second hall.
@@ -7929,6 +7931,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 呂洞賓望著海：「天外還有天。東南西北中，五片星海，最中間那一片，住的人最多，偏偏一點靈氣也沒有。」他笑了，「那裡的人，照樣想長生。」	Lü Dongbin gazes at the sea. 'Beyond the sky there is more sky. East, south, west, north and centre: five seas of stars. The one in the middle has the most people in it, and not a breath of spirit in the air.' He smiles. 'And they want to live for ever just the same.'
 呂洞賓笑道：「八仙過海，各顯神通！不許坐船，你自己想辦法渡過東海，到蓬萊仙島上去。」	Lü Dongbin laughs: "When the Eight Immortals cross the sea, each shows his own powers! No boats allowed. Find your own way across the Eastern Sea to the island of Penglai."
 呂洞賓笑道：「我等八人，今日要渡東海，到蓬萊赴會，約好了誰也不許乘雲，各憑自家的寶貝過海：鐵拐李的葫蘆、漢鍾離的扇子、張果老的紙驢……你若也想去，就自己想辦法過去吧！」	Lü Dongbin laughs: "We eight are crossing the Eastern Sea today to a gathering at Penglai, and we've agreed none may ride a cloud; each crosses on his own treasure: Iron-Crutch Li's gourd, Zhongli Quan's fan, Zhang Guolao's paper donkey... If you want to go too, find your own way across!"
+呂洞賓笑道：「我等八人，今日要渡東海，到蓬萊赴會，約好了誰也不許乘雲，各憑自家的寶貝過海：鐵拐李的葫蘆、漢鍾離的扇子、張果老的紙驢……你若也想去，就自己想辦法過去吧！」他看看你的鞋：「凡人最老實的辦法，是學會游水。樓下沙灘上有個採珠的珠娘，你去跟她學。水性練到二十級，從沙灘一直往北走進海裡，游幾步，蓬萊就到了。」	Lü Dongbin laughs: "We eight are crossing the Eastern Sea today, to a gathering on Penglai, and have agreed that nobody rides a cloud: each crosses by a treasure of his own. Iron-Crutch Li has his gourd, Zhongli Quan his fan, Zhang Guolao his paper donkey... If you want to come, find your own way over!" He looks at your shoes. "The honest way for a mortal is to learn to swim. Down on the beach there is a pearl diver, Zhuniang; learn from her. With swimming at level 20, walk straight north from the beach into the sea. A few strokes and you are on Penglai."
 呂洞賓考了幾次不中，在長安酒肆遇見鍾離權，枕著他的枕頭做了一場大夢，醒來便要拜師。鍾離權不肯馬上答應，試了他十次：家人全死了，他不怨；賣東西人家只給一半錢，他不爭；乞丐罵他，他陪笑；半夜來了美女，他不動心。教他點石成金，他問：會不會變回來？三千年後會。那不是害了三千年後的人嗎？我不學。師父大笑，收了他。	Lü Dongbin had failed several times. In a wineshop in Chang'an he met Zhongli Quan, lay down on his pillow, dreamed a great dream, and woke and begged to be taught. He was tried ten times first. His whole family was dead, and he did not murmur. He was paid half the price for his goods, and did not dispute. A beggar abused him, and he smiled. A beauty came at midnight, and he did not stir. Then he was to learn to turn stone to gold. Does it ever turn back? he asked. In three thousand years. Then I should be cheating those who live in three thousand years, he said. I will not learn it. His master laughed aloud, and took him.
 呂洞賓舉杯笑道：「三醉岳陽人不識，朗吟飛過洞庭湖。來，喝一杯！」	Lü Dongbin raises his cup and laughs: "Thrice drunk in Yueyang, no one knew me; chanting aloud I flew across Lake Dongting. Come, have a drink!"
 呂翁	Lü Weng
@@ -12765,6 +12768,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 掛著一把陌刀，比人還高。掌櫃說，買得起的人都拿不動。	A long horse-cutting blade hangs here, taller than a man. The owner says that those who can afford it cannot lift it.
 掛鐘的老柳樹	The Willow with the Bell
 採一把野果，帶回去給人	Pick some berries to take home
+採珠女	pearl diver
 採薇石	Vetch-Picker's Rock
 採藥	Gathering Herbs
 探子回報：曹操斬了蔡瑁、張允，人頭才獻上來，他就省悟過來，說了一聲「吾中計矣」。周瑜大喜：「我所患者此二人，今既剿除，吾無憂矣！」	A spy reports that Cao Cao beheaded Cai Mao and Zhang Yun, and as the heads were brought in saw it all and said: 'I am tricked.' Zhou Yu is delighted: 'Those two were all I feared. Now I have no worries!'
@@ -16783,6 +16787,13 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 玻璃	glass
 珍品	rare
 珍珠冠|盜冠|九龍冠	pearl crown|stealing the crown|Nine Dragon Crown
+珠娘	Zhuniang
+珠娘往北邊一指：「那座島看著遠，其實只隔著三個浪頭，淹死的都是心急的人。我教你水性，練到二十級，就從這沙灘一直往北走進海裡。每游一步要用三點氣，氣養足了再下水。」	Zhuniang points north. "It looks far, that island, but it is only three waves away. The ones who drown are the ones in a hurry. I will teach you swimming. At level 20, walk straight north from this beach into the sea. Each stroke takes 3 vigour, so rest well before you go in."
+珠娘掰開一個老蚌，看了看，又輕輕合上，丟回海裡：「還小呢。」	Zhuniang opens an oyster, looks, closes it gently and throws it back. "Still small."
+珠娘擰著頭髮上的水：「要過海？先別急著脫鞋。會不會水？」	Zhuniang wrings the water from her hair. "Crossing the sea? Keep your shoes on a moment. Can you swim?"
+珠娘深深吸了一口氣，鑽進浪裡，過了好久才在遠處冒出頭來。	Zhuniang takes a deep breath and dives into a wave. It is a long while before her head comes up, far out.
+珠娘笑道：「樓上那幾位，喝醉了就說要踏浪過去。我在這裡潛了三十年的水，也過去了，用的是手和腳。」	Zhuniang laughs. "The gentlemen upstairs talk of walking over the waves whenever they are drunk. I have dived here for thirty years, and I have been over too. With my hands and feet."
+珠娘道：「蚌裡進了一粒沙，又吐不出來，就一層一層把它裹住，裹上幾十年，成了一顆珠子。人家問我長生是什麼樣子，我說我沒見過，我只見過這個。」	"A grain of sand gets into an oyster and it cannot spit it out," Zhuniang says, "so it wraps it, layer on layer, for years and years, and there is a pearl. People ask me what long life looks like. I have never seen it. I have only seen this."
 珠子	pearl
 班頭壓低聲音：「雷都頭那天是真的忘了帶錢，不是賴。人家當著他娘的面罵他，還打他娘。他就一枷……唉，臺上演的，沒有一齣有這樣難看。」	He lowers his voice. "Captain Lei had really forgotten his purse that day. He wasn't cheating. They cursed him before his mother, and then struck her. And he swung the cangue... No play we ever put on was as hard to watch."
 班頭的手一伸出來，就是討賞的樣子。	When he holds out his hand it is always for money.
@@ -18347,6 +18358,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 筆尖上一滴朱砂，沒有掉下來。況鍾看著它說：「落下去，就再也拿不起來了。」	A drop of red hangs from the tip and does not fall. "Once it is down," says Kuang Zhong, looking at it, "one can never take it up again."
 筆管槍	brush-handle spear
 等	wait
+等{0}人	’s party of {0}
 等了很久，才有一點聲音從八九十丈深的地方浮上來，輕得像一片葉子：「……是哪一位兄弟？」	It is long before a sound floats up from nine hundred feet below, light as a leaf: '...Which of my brothers is it?'
 等人	 and others
 等他們坐定，把梯子搬走	When they are seated, take the ladder away

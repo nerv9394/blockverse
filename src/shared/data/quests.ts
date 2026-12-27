@@ -770,7 +770,7 @@ export const QUESTS: QuestDef[] = [
   },
   // ---------- 東海之濱 (world generation 23; 《東遊記》) ----------
   {
-    id: "dh-guohai", name: "八仙過海", giver: "lvdongbin",
+    id: "dh-guohai", name: "八仙過海", giver: "lvdongbin", seek: [{ npc: "zhuniang", art: "shuixing", lv: 20 }],
     intro: "呂洞賓笑道：「八仙過海，各顯神通！不許坐船，你自己想辦法渡過東海，到蓬萊仙島上去。」",
     done: "呂洞賓撫掌大笑：「好！不靠船、不靠人，自己渡了東海，這才叫各顯神通！」鐵拐李把一個小葫蘆拋給你。",
     goal: { visit: { room: "dh_penglai", name: "蓬萊仙島" } },

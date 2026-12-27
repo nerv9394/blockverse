@@ -8,6 +8,7 @@ import { said } from "../dist/shared/i18n.js";
 import { Game } from "../dist/shared/game.js";
 import { CURRENT_GEN } from "../dist/shared/world.js";
 import { LOCALE_EN } from "../dist/shared/data/locale_en.js";
+import { PLAYS_EN } from "../dist/shared/data/locale_en_plays.js";
 
 test("every riddle's answer can be given in English, in any case, in a Chinese copy", () => {
   const en = C.locales.get("en"), was = en.dict; en.dict = LOCALE_EN.dict;
@@ -101,7 +102,7 @@ test("a chapter is lived through after one who was there has told of it, not bef
   // whoever stands for a chapter has something to say of it; every play belongs to a chapter and is long enough to be one
   const keys = new Set(), mute = []; for (const b of C.sagas.list()) b.chapters.forEach((c, i) => { keys.add(actKey(b, i)); for (const id of witnesses(g, c)) if (witnessSays(c, id).told.length < 12) mute.push(`${c.title}: ${id}`); }); for (const k of Object.keys(WITNESS)) { const [ch, id] = k.split("/"); assert.ok(keys.has(ch) && C.npcs.has(id) && LOCALE_EN.dict[WITNESS[k]], k); }
   const monkey = witnessSays(C.sagas.get("xiyou").chapters[0], "huaguo-xiaoyao").told; assert.ok(monkey.includes("石猴") && !monkey.includes("五百年"), "of this chapter, not of what comes later"); assert.deepEqual(mute, []);
-  for (const [k, x] of Object.entries(PLAYS)) { assert.ok(keys.has(k), k); assert.ok(x.beats.length >= 3 && x.beats.slice(0, -1).every((b) => b.ways.length >= 2) && [...x.open].length > 80, k); for (const line of [x.as, x.open, ...x.beats.flatMap((b) => [b.text, ...b.ways.flat()])]) assert.ok(LOCALE_EN.dict[line], line); }
+  for (const [k, x] of Object.entries(PLAYS)) { assert.ok(keys.has(k), k); assert.ok(x.beats.length >= 3 && x.beats.slice(0, -1).every((b) => b.ways.length >= 2) && [...x.open].length > 80, k); for (const line of [x.as, x.open, ...x.beats.flatMap((b) => [b.text, ...b.ways.flat()])]) assert.ok(PLAYS_EN[line] ?? LOCALE_EN.dict[line], line); }
 });
 
 test("no inn, teahouse, smithy or shop stands without anybody (owner 2026-12-27: 「所有客棧店都應該有 npc」)", () => {

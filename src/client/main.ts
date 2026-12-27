@@ -2846,12 +2846,21 @@ function lorePage(s: SagaDef, ch: number, by = ""): void {
     ...loreOf(s, ch).flatMap((l) => [sagaEl("div", "note-meta lore-kind", loreKind(l)), sagaEl("div", "note-text saga-text", tr(l.text))])], [sagaButton(tr("‹ 回到這一回"), "", () => readSaga(s.id, ch))]);
 }
 let plays: Record<string, Play> | undefined;
-const fetchPlays = (): Promise<unknown> => plays ? Promise.resolve() : import("../shared/data/plays.js").then((m) => { plays = m.PLAYS; });
+/** Their words in another language are fetched with them (a third of the whole dictionary), into its dictionary. */
+const PLAY_WORDS: Record<string, () => Promise<Record<string, string>>> = { en: () => import("../shared/data/locale_en_plays.js").then((m) => m.PLAYS_EN) };
+const playWords = new Set<string>();
+const playsReady = (): boolean => !!plays && (!PLAY_WORDS[locale()] || playWords.has(locale()));
+async function fetchPlays(): Promise<void> {
+  const id = locale(), words = PLAY_WORDS[id], def = C.locales.get(id);
+  const [m, w] = await Promise.all([plays === undefined ? import("../shared/data/plays.js") : undefined, words !== undefined && !playWords.has(id) ? words() : undefined, loadLocale(id)]);
+  if (w && def) { def.dict = Object.assign(def.dict ?? {}, w); playWords.add(id); }
+  if (m) plays = m.PLAYS;
+}
 /** The chapter lived through, a page at a time: who one is, what happens, what one does, and at the last its own small deed. */
-function playPage(s: SagaDef, ch: number, i: number, came = ""): void {
+function playPage(s: SagaDef, ch: number, i: number, came = "", plain = false): void {
   // (if they cannot be had, the chapter is told by its own text)
-  if (!plays) { const go = (): void => { plays ??= {}; playPage(s, ch, i, came); }; void fetchPlays().then(go, () => { go(); plays = undefined; }); return; }
-  const c = s.chapters[ch]!, play = plays[actKey(s, ch)], who = witnesses(game, c)[0], beat = play?.beats[i];
+  if (!plain && !playsReady()) { void fetchPlays().then(() => playPage(s, ch, i, came), () => playPage(s, ch, i, came, true)); return; }
+  const c = s.chapters[ch]!, play = plain ? undefined : plays![actKey(s, ch)], who = witnesses(game, c)[0], beat = play?.beats[i];
   const para = (t: string, cls = "note-text saga-text"): HTMLElement => sagaEl("div", cls, t), body: HTMLElement[] = [para(tr("第 {0} 回・{1}", ch + 1, tr(c.title)), "note-title")];
   if (came) body.push(para(came));
   if (!i && !came) { if (play) body.push(para(tr("你是{0}。", tr(play.as)), "note-meta"), para(tr(play.open))); else body.push(para(tr("你閉上眼睛，再睜開，已經是那一天了。"), "note-meta"), para(tr(c.text)), ...(who ? [para(tr("（{0}說過的話，你還記得。）", C.npcs.get(who)!.name), "note-meta")] : [])); }

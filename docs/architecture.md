@@ -140,7 +140,9 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
   (`isRecordId`). Directions joined in code are looked up as one word (西北 → north-west); `html[lang]` lets CSS follow.
 
 ## Loading
-- The English dictionary (~1 MB) is not in the start-up modules: `LOCALE_MODULES` in main.ts imports
+- The English of the plays (親歷, a third of the whole) is a file of its own, data/locale_en_plays.ts, written by the same merge.mjs: the lines only data/plays.ts
+  says. `fetchPlays` in main.ts gets it with the plays when a book is opened, and lays it into the dictionary (owner 2026-12-27; 2.8 → 1.9 MB gzipped at the start).
+- The English dictionary (1.9 MB gzipped) is not in the start-up modules: `LOCALE_MODULES` in main.ts imports
   data/locale_en.js only when English is chosen (at boot from `blockverse.lang`, or by ☰ 語言), filling `C.locales`'
   empty `dict`. The choice is kept per browser. A language switch redraws the room card, the status bar, the open ☰ sheet and the step of character creation one is at (typed name and roll kept). An open world's `PlaceLayout` holds the records it was laid from, so texts shown are read through `asShown` (places.ts), never from the laid record. A first visit
   with no choice saved follows the browser (`browserLang`; owner 2026-12-21: 「新用家會可按地區預設 default language」): any

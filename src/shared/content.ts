@@ -63,6 +63,7 @@ import { GENDERS, RACES } from "./data/races.js";
 import { SKILLS } from "./data/skills.js";
 import { COUNTRYFOLK } from "./data/countryfolk.js";
 import { COMMON_TOPICS, NPCS, NPCS_MORE } from "./data/npcs.js";
+import { MATE_FOLK, mateBodies } from "./data/mates.js";
 import { KEEPER_FOLK } from "./data/keepers.js";
 import { FIRST_SIGHT } from "./data/firstsight.js";
 
@@ -178,7 +179,8 @@ export interface TopicDef { id: string; answer: string }
 /** The tile left behind after digging something out. */
 export const DUG_TILE = "dirt";
 
-const ALL_FOLK: NpcDef[] = [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...KEEPER_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...DOOR_FOES, ...CUP_FOES, ...LEFTOVER_FOES, ...SLEEVE_FOES, ...BEAST_NOTE_FOLK, ...DREAM_FOLK, ...DREAM_AGAIN_FOLK, ...MELEE_FOLK];
+const WITHOUT_MATES: NpcDef[] = [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...KEEPER_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...DOOR_FOES, ...CUP_FOES, ...LEFTOVER_FOES, ...SLEEVE_FOES, ...BEAST_NOTE_FOLK, ...DREAM_FOLK, ...DREAM_AGAIN_FOLK, ...MELEE_FOLK, ...MATE_FOLK];
+const ALL_FOLK: NpcDef[] = [...WITHOUT_MATES, ...mateBodies(WITHOUT_MATES)];
 
 export const C = {
   tiles: new Registry<TileDef>("tiles", TILES),

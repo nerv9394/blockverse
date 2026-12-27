@@ -9,6 +9,7 @@
 // Whatever it kills counts for your errands, but the experience is its own: you learn nothing from a fight it wins.
 import { C } from "../content.js";
 import { formatMoney, holdsDegree } from "../martial.js";
+import { mateFell } from "./beasts.js";
 import type { Action, Game, NpcState, Player, Result } from "../game.js";
 import { t as tr } from "../i18n.js";
 
@@ -18,7 +19,7 @@ export const ALLY_TICKS = 43_200;
 export const FEE_TICKS = 1_800;
 
 /** He steps back at this share of his 氣, and is ready again at the other. */
-const YIELD = { fame: 0.25, money: 0.4, power: 0 }, READY = 0.65;
+const YIELD = { beast: 0.25, fame: 0.25, money: 0.4, power: 0 }, READY = 0.65;
 /** How many times as long he is away as one who was simply beaten. */
 export const ALLY_HEALS = 4;
 /** What it costs the one he fought for. */
@@ -33,14 +34,17 @@ export function allyRules(g: Game, p: Player, a: Action): Result | undefined {
   if (a.type === "unhire") {
     const m = p.martial!;
     if (!m.ally) return { ok: false, message: tr("沒有人跟著你。") };
+    if (m.ally.mate) { const n = C.npcs.get(m.ally.npc)!.name; part(g, p); return { ok: true, message: tr("你拍拍{0}，牠自己找地方歇著去了。", n) }; }
     part(g, p, "你拱手道別，{0}點點頭，轉身走了。");
     return { ok: true };
   }
   if (a.type === "allyfight") {
     const m = p.martial!, s = m.ally && g.npcs.get(m.ally.npc), def = s && C.npcs.get(s.id);
     if (!m.ally || !s || !def) return { ok: false, message: tr("沒有人跟著你。") };
+    if (a.how === "back" && m.ally.mate) { stepOut(g, p, s, "told"); return { ok: true, message: tr("你打個呼哨，{0}一轉身，跑回你腳邊。", def.name) }; }
     if (a.how === "back") { stepOut(g, p, s, "told"); return { ok: true, message: tr("你喝道：「退下，讓我來！」{0}應聲收手，退到你身後。", def.name) }; }
     if (m.ally.out === "hurt" && s.m && s.m.qi.cur < s.m.qi.max * YIELD[def.ally!.way]) return { ok: false, message: tr("{0}按著傷口搖搖頭，現在還動不了手。", def.name) };
+    if (m.ally.mate) { delete m.ally.out; return { ok: true, message: tr("你往前一指，{0}豎起了毛。", def.name) }; }
     delete m.ally.out; return { ok: true, message: tr("{0}點點頭，又握緊了手裡的兵器。", def.name) };
   }
   if (a.type !== "hire") return undefined;
@@ -49,7 +53,7 @@ export function allyRules(g: Game, p: Player, a: Action): Result | undefined {
   const def = s && C.npcs.get(s.id);
   if (!s || !def) return { ok: false, message: tr("這裡沒有這個人。") };
   const al = def.ally;
-  if (!al) return { ok: false, message: tr("{0}搖搖頭：「我不跟人同行。」", def.name) };
+  if (!al || al.way === "beast") return { ok: false, message: tr("{0}搖搖頭：「我不跟人同行。」", def.name) };
   if (m.ally) return { ok: false, message: tr("已經有人跟著你了，先請他回去吧。") };
   if (s.ally) return { ok: false, message: tr("{0}已經跟著別人了。", def.name) };
   if (s.m?.fight || m.fight) return { ok: false, message: tr("正在打鬥，這時候說什麼都沒用。") };
@@ -85,7 +89,7 @@ function stepOut(g: Game, p: Player, s: NpcState, why: "hurt" | "told"): void {
 }
 /** He was struck down at your side: carried off to be healed, and on your account. */
 export function allyFell(g: Game, npc: string, player: string): void {
-  const s = g.npcs.get(npc), p = g.players.get(player), m = p?.martial, def = C.npcs.get(npc); if (s) delete s.ally; if (!p || !m || m.ally?.npc !== npc || !def) return; delete m.ally;
+  const s = g.npcs.get(npc), p = g.players.get(player), m = p?.martial, def = C.npcs.get(npc); if (s) delete s.ally; if (!p || !m || m.ally?.npc !== npc || !def) return; const mate = m.ally.mate; delete m.ally; if (mate) { mateFell(g, p, mate); return; }
   const al = def.ally!; let cost = "";
   if (al.way === "fame") { m.virtue = (m.virtue ?? 0) - DEBT.virtue; cost = tr("江湖上都說，他是替你擋的這一刀。（正邪 −{0}）", DEBT.virtue); }
   else if (al.way === "money") { const pay = Math.min(m.money, Math.ceil((al.fee ?? (al.price ?? 10_000) / 3) * DEBT.share)); m.money -= pay; cost = tr("你給他留下 {0} 的湯藥錢。", formatMoney(pay)); }
@@ -115,7 +119,7 @@ export function allyTick(g: Game, p: Player): void {
   if (!s || !def || s.dead || s.ally !== p.id) { delete m.ally; if (s?.ally === p.id) delete s.ally; return; }
   if (def.ally?.way === "fame" && (m.virtue ?? 0) < 0) { part(g, p, "{0}皺眉道：「道不同，不相為謀。」說完拂袖而去。"); return; }
   // a 俠客 (or an officer's men) keeps company for the day it promised and then goes; a hired hand stays while it is paid
-  if (m.ally!.paid === undefined && --m.ally!.left <= 0) { part(g, p, "{0}拱手道：「送君千里，終須一別。我該走了。」"); return; }
+  if (!m.ally!.mate && m.ally!.paid === undefined && --m.ally!.left <= 0) { part(g, p, "{0}拱手道：「送君千里，終須一別。我該走了。」"); return; }
   // a hired hand wants paying again every hour; no money, no more fighting
   if (m.ally!.paid !== undefined && --m.ally!.paid <= 0) {
     const fee = def.ally?.fee ?? Math.ceil((def.ally?.price ?? 10_000) / 3);
@@ -134,6 +138,6 @@ export function allyTick(g: Game, p: Player): void {
   if (!m.ally!.out && m.fight && !sm.fight && s.x === p.x && s.y === p.y && g.fighter(m.fight.target)) {
     sm.fight = { target: m.fight.target, kill: m.fight.kill };
     const foe = g.fighter(m.fight.target)!;
-    g.fightText(g.fighter(s.id)!, foe, tr("$N喝道：「看招！」搶上前來助陣，向$n攻去！"));
+    g.fightText(g.fighter(s.id)!, foe, m.ally!.mate ? tr("$N低吼一聲，搶到前面，向$n撲去！") : tr("$N喝道：「看招！」搶上前來助陣，向$n攻去！"));
   }
 }

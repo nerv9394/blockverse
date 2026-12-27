@@ -291,3 +291,5 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
 
 ## World generation 56 (2026-12-25)
 - 北海 (snow), 莫賀延磧 (desert), 桃花溪 with 桃花源 behind a door in its hill: data/letters.ts. `PlaceDef.alone`: no road is laid there. 桃花溪 is not on the old man's map and nothing says so (`blank.hidden`).
+
+- `GUEST_ACTIONS` / `HOST_ONLY` (protocol.ts): every action stands in one of the two (tested). Until 2026-12-27 a guest, so everybody in the public world, tapped 話本, 法寶, 僱用, 車馬, 釣魚, 渡船 and the like and nothing came of it.

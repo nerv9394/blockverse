@@ -58,7 +58,9 @@ export interface Martial {
   /** Chapters whose people one has listened to (rules/saga.ts). */
   heard?: string[];
   /** A companion NPC at your side (rules/ally.ts): its id and heartbeats left. */
-  ally?: { npc: string; left: number; paid?: number; /** Out of the fight: hurt (till he is well enough) or called back. */ out?: "hurt" | "told" };
+  ally?: { npc: string; left: number; paid?: number; /** Out of the fight: hurt (till he is well enough) or called back. */ out?: "hurt" | "told"; /** It is one of his own beasts, of this kind. */ mate?: string };
+  /** 御獸 (rules/beasts.ts): the beasts kept, and the one ridden. */
+  beasts?: import("./rules/beasts.js").Mate[]; ride?: string;
   /** On the throne (rules/throne.ts): how it was won (禪讓, 謀反, 收買), days reigned, the tax rate, the people's unrest and
    *  how many armies have come against you. */
   throne?: { how: "shan" | "cuan" | "mai"; days: number; tax: number; unrest: number; wave: number };

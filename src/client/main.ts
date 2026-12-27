@@ -38,6 +38,8 @@ import { FLY_NEILI, aloft } from "../shared/rules/xian.js";
 import { effLevel, canRaise } from "../shared/martial.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
 import { hostRoom, joinRoom, joinServerRoom, newRoomCode, peerAvailable, roomServer } from "./net.js";
+import { MATE_MAX, MATE_TOP, isHurt, mateKind, mateNeed, tameOdds, type Mate } from "../shared/rules/beasts.js";
+import { MATE_FOOD } from "../shared/data/mates.js";
 import { ACT_POT, actKey, heardOf, witnessSays, witnesses } from "../shared/rules/saga.js";
 import { PLAYS } from "../shared/data/plays.js";
 import { performsOf } from "../shared/rules/body.js";
@@ -212,7 +214,7 @@ function duelTick(): void {
     else for (let i = 0; i < 4; i++) for (const o of all) { if (team.has(o)) continue; const near = [team.get(at0(o) ?? ""), ...[ME, ...all].filter((x) => at0(x) === o).map((x) => team.get(x))], a = near.includes("me"), b = near.includes("foe"); if (a || b) team.set(o, a && b ? "x1" : a ? "foe" : "me"); }
     const one = (id: string): One | undefined => {
       const f = game.fighter(id); if (!f) return undefined; const o = game.players.get(id), n = here.find((x) => x.s.id === id), def = n?.def ?? C.npcs.get(id), way = (f.player ? f.m.stance : f.m.lean?.f) ?? f.m.lastForm, t = f.m.fight?.target ?? "", w = way ? tr(FORM_NAME[way]) : "";
-      return { id: id === ME ? "me" : id, name: f.name, side: team.get(id) ?? "foe", share: share(f.m.qi), at: t === ME ? "me" : t, down: !!f.m.faint, windup: !!f.m.windup, gear: o ? gearOfPlayer(o.character!.race, f.weapon, wornIds(o.martial).filter((x) => o.inventory[x] > 0).map((x) => C.items.get(x)!).filter(Boolean)) : gearOfNpc({ ...def!, name: n?.s.as ?? def!.name }, f.weapon), way, wayWord: /^[a-z]/i.test(w) ? w[0]!.toUpperCase() : w, light: !!f.m.enabled.dodge || (f.m.skills.dodge?.lv ?? 0) >= 60, mount: def?.mount, stuck: !!f.m.stun, air: def?.mount ? undefined : aloft(f.m, f.weapon?.kind) ?? (def && !o ? (whoOf(def) === "xian" ? "cloud" : whoOf(def) === "qin" ? "wings" : undefined) : undefined) };
+      return { id: id === ME ? "me" : id, name: f.name, side: team.get(id) ?? "foe", share: share(f.m.qi), at: t === ME ? "me" : t, down: !!f.m.faint, windup: !!f.m.windup, gear: o ? gearOfPlayer(o.character!.race, f.weapon, wornIds(o.martial).filter((x) => o.inventory[x] > 0).map((x) => C.items.get(x)!).filter(Boolean)) : gearOfNpc({ ...def!, name: n?.s.as ?? def!.name }, f.weapon), way, wayWord: /^[a-z]/i.test(w) ? w[0]!.toUpperCase() : w, light: !!f.m.enabled.dodge || (f.m.skills.dodge?.lv ?? 0) >= 60, mount: o ? mateKind(f.m.ride ?? "")?.seat : def?.mount, stuck: !!f.m.stun, air: def?.mount || f.m.ride ? undefined : aloft(f.m, f.weapon?.kind) ?? (def && !o ? (whoOf(def) === "xian" ? "cloud" : whoOf(def) === "qin" ? "wings" : undefined) : undefined) };
     };
     const list = [...new Set([ME, foe.id, ...(ring.length ? ring : all.filter((x) => team.has(x)))])].slice(0, 12).map(one).filter((x): x is One => !!x), mates = ring.length ? 0 : list.filter((x) => x.side === "me").length - 1, foes = list.length - 2 - mates;
     duel = { id: foe.id, at, mine: share(m.qi), his: share(foe.m.qi), faint: !!m.faint, ...(ring.length ? { ring: m.melee?.won ?? 0 } : {}) };
@@ -2693,7 +2695,7 @@ function openTab(tab: string): void {
 function moreChips(): void {
   const m = me().martial!;
   setChips([
-    ...sec(tr("我自己"), [cmd(tr("狀態"), "score"), cmd(tr("近來長進"), "gain"), cmd(tr("高手榜"), "rank"), cmd(tr("看四周"), "look"), ...(m.army ? [cmd(tr("兵馬"), "hp")] : [])]),
+    ...sec(tr("我自己"), [cmd(tr("狀態"), "score"), cmd(tr("近來長進"), "gain"), cmd(tr("高手榜"), "rank"), cmd(tr("看四周"), "look"), ...(m.beasts?.length ? [{ label: tr("異獸…"), onTap: () => beastChips() }] : []), ...(m.army ? [cmd(tr("兵馬"), "hp")] : [])]),
     ...(mode === "guest" ? sec(tr("離線以後"), [cmd(me().noStand ? tr("角色會消失・改為留下") : tr("角色留在鎮上・改為消失"), me().noStand ? "standin on" : "standin off")]) : []),
     ...sec(tr("幫忙"), [cmd(tr("問軍師"), "advise", "primary"), cmd(tr("說明"), "help"), cmd(tr("指引"), "guide"), cmd(tr("脫困"), "recall"), { label: tr("夢回那一戰"), onTap: () => { act({ type: "dream", player: ME, op: "start" }); } }]),
     ...sec(tr("遊戲"), [cmd(tr("誰在"), "who"), { label: tr("世界…"), onTap: () => { showMain(); openWorlds(); } },
@@ -2702,6 +2704,16 @@ function moreChips(): void {
   ]);
 }
 
+/** 異獸 (rules/beasts.ts): those one keeps, and what one may do with each. */
+function beastChips(open?: string): void {
+  const m = me().martial!, b = m.beasts?.find((x) => x.kind === open), food = me().inventory[MATE_FOOD] ?? 0; menuTitle = tr("異獸");
+  const state = (x: Mate): string => isHurt(game, x) ? tr("養傷") : m.ride === x.kind ? tr("騎著") : m.ally?.mate === x.kind ? tr("跟著") : tr("歇著");
+  if (!b) { popNote = tr("你養了 {0} 隻，最多三隻。獸糧 {1} 份。", m.beasts?.length ?? 0, food); setChips([...(m.beasts ?? []).map((x): Chip => ({ label: tr("{0}　{1} 級・{2}", C.npcs.get(x.kind)!.name, x.lv, state(x)), cls: "line", onTap: () => beastChips(x.kind) })), subBack(moreChips)]); return; }
+  const k = mateKind(b.kind)!, n = C.npcs.get(b.kind)!, go = (op: "call" | "rest" | "ride" | "feed" | "free") => () => { act({ type: "beast", player: ME, op, id: b.kind }); if (op === "feed") beastChips(b.kind); else showMain(); }, near = m.ride === b.kind || m.ally?.mate === b.kind;
+  menuTitle = n.name; popNote = tr(k.nature) + "\n" + tr("{0} 級・{1}", b.lv, state(b)) + (b.lv < MATE_TOP ? tr("・長進 {0}/{1}", b.pts, mateNeed(b.lv)) : "") + (isHurt(game, b) ? "\n" + tr("還要養一陣子，餵牠好得快些。") : "");
+  setChips([...(isHurt(game, b) ? [] : [...(m.ally?.mate === b.kind ? [] : [{ label: tr("帶在身邊（替你打）"), cls: "primary", onTap: go("call") }]), ...(k.seat && m.ride !== b.kind ? [{ label: tr("騎上去"), cls: "primary", onTap: go("ride") }] : []), ...(near ? [{ label: tr("讓牠歇著"), onTap: go("rest") }] : [])]),
+    { label: tr("餵獸糧（{0}）", food), onTap: go("feed") }, { label: tr("放牠走…"), onTap: () => { popNote = tr("放走了就不會回來。真的嗎？"); setChips([{ label: tr("放牠走"), cls: "fight", onTap: go("free") }, subBack(() => beastChips(b.kind))]); } }, subBack(() => beastChips())]);
+}
 /** The small form for a room: join (code + password), or open one with your own password (host / online). */
 let joinKind: "join" | "host" | "online" = "join";
 function openJoin(kind: "join" | "host" | "online"): void {
@@ -3027,9 +3039,10 @@ function mainChips(): Chip[] {
       if (it?.charm && p.inventory[id] > 0 && m.neili >= it.charm.neili) now.push({ label: tr("{0}×{1}", it.name, p.inventory[id]), cls: "fight", onTap: () => run(`use ${it.name}`) });
     }
   }
+  { const f = m.fight ? game.fighter(m.fight.target) : game.npcsAt(p.x, p.y).filter((n) => mateKind(n.def.id) && n.s.m?.faint).map((n) => game.fighter(n.s.id))[0]; if (f && mateKind(f.id) && !m.beasts?.some((x) => x.kind === f.id) && (m.beasts?.length ?? 0) < MATE_MAX && p.inventory[MATE_FOOD] && tameOdds(m, f.m)) now.push({ label: tr("馴服（{0} 成）", Math.max(1, Math.round(tameOdds(m, f.m) * 10))), cls: "primary", onTap: () => run(`tame ${f.name}`) }); }
   if (m.busy || drill) now.push({ label: drill ? tr("停止苦練") : tr("停止"), cls: "fight", onTap: () => { if (m.busy) run("halt"); else { stopRepeat(); showMain(); } } });
   if (m.journey) now.push({ label: m.journey.how === "jiao" ? tr("下轎") : tr("下馬"), cls: "fight", onTap: () => run("halt") });
-  if (m.ally) { const an = C.npcs.get(m.ally.npc); if (an) now.push(m.fight ? { label: m.ally.out ? tr("{0}再上", an.name) : tr("叫{0}退下", an.name), cls: "fight", onTap: () => { act({ type: "allyfight", player: ME, how: m.ally!.out ? "on" : "back" }); showMain(); } } : { label: tr("請{0}回去", an.name), onTap: () => run("unhire") }); }
+  if (m.ally) { const an = C.npcs.get(m.ally.npc); if (an) now.push(m.fight ? { label: m.ally.mate ? (m.ally.out ? tr("讓牠再上") : tr("叫牠退下")) : m.ally.out ? tr("{0}再上", an.name) : tr("叫{0}退下", an.name), cls: "fight", onTap: () => { act({ type: "allyfight", player: ME, how: m.ally!.out ? "on" : "back" }); showMain(); } } : { label: m.ally.mate ? tr("讓{0}歇著", an.name) : tr("請{0}回去", an.name), onTap: () => run("unhire") }); }
   if (!m.fight && (m.trial?.kind === "melee" || !m.trial && ringAt(game, p) && !ringAt(game, p)!.on)) now.push(...meleeChips());
   // 陣形, each with what it beats
   if (m.battle) for (const f of ARRAYS) now.push({ label: tr(ARRAY_BUTTON[f]), cls: (m.army?.form ?? "fang") === f ? "stance on" : "stance", onTap: () => { act({ type: "array", player: ME, form: f }); showMain(); } });

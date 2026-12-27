@@ -38,6 +38,7 @@ import { armyRules, armyTick } from "./rules/army.js";
 import { cricketRules } from "./rules/cricket.js";
 import { diceRules } from "./rules/dice.js";
 import { fishingRules } from "./rules/fishing.js";
+import { beastRules, holdBack, mateLearns, rideGives } from "./rules/beasts.js";
 import { journeyTick, noteStation, travelRules } from "./rules/travel.js";
 import { allyRules, allyTick, part, ALLY_HEALS, allyFell } from "./rules/ally.js";
 import { loseThrone, takeThrone, throneDay, throneRules } from "./rules/throne.js";
@@ -204,6 +205,9 @@ export type Action =
   /** 同行: bring a companion NPC along (rules/ally.ts), or send it home. */
   | { type: "hire"; player: string; target: string }
   | { type: "unhire"; player: string }
+  /** 御獸 (rules/beasts.ts): win one over; then call it, send it to rest, ride it, feed it, let it go. */
+  | { type: "tame"; player: string; target: string }
+  | { type: "beast"; player: string; op: "call" | "rest" | "ride" | "feed" | "free"; id: string }
   /** 同行: call him out of the fight, or let him fight again (rules/ally.ts). */
   | { type: "allyfight"; player: string; how: "back" | "on" }
   /** 帝位 (rules/throne.ts): buy the throne, set the tax rate, step down. */
@@ -608,6 +612,7 @@ export class Game {
 
   /** Is this NPC about at this hour (night-only people sleep by day, unless caught in a fight)? */
   private about(def: NpcDef, s: NpcState): boolean {
+    if (def.mateOf) return !!s.ally;
     if (def.tale) return !!s.m?.fight || !!s.seat || [...this.players.values()].some((p) => p.martial?.trial?.npc === s.id);
     if (def.comes && ![...this.players.values()].some((p) => p.martial?.quests?.done[def.comes!])) return false;
     return def.night === undefined || def.night === clockAt(this.time).night || !!s.m?.fight || !!s.m?.faint; // (one of the night, struck down after dawn, was gone before the last blow)
@@ -619,10 +624,10 @@ export class Game {
     if (p) {
       if (!p.character || !p.martial) return undefined;
       const w = p.martial.wield && p.inventory[p.martial.wield] ? C.items.get(p.martial.wield) : undefined;
-      const gear = gearOf(p), road = nightGives(p.martial), pic = galleryGives(p.martial);
+      const gear = gearOf(p), road = nightGives(p.martial), pic = galleryGives(p.martial), seat = rideGives(p.martial);
       return {
         id, name: p.name, x: p.x, y: p.y, m: p.martial, attrs: p.character.attrs, armor: gear.armor + road.armor + pic.armor,
-        gives: { attack: gear.gives.attack + road.attack + pic.attack, dodge: gear.gives.dodge + road.dodge + pic.dodge, parry: gear.gives.parry + road.parry + pic.parry }, leaves: w?.leaves ?? pic.leaves, player: true,
+        gives: { attack: gear.gives.attack + road.attack + pic.attack + seat.attack, dodge: gear.gives.dodge + road.dodge + pic.dodge + seat.dodge, parry: gear.gives.parry + road.parry + pic.parry }, leaves: w?.leaves ?? pic.leaves, player: true,
         against: joined(gear.against, pic.against), drinks: (gear.drinks ?? 0) + pic.drinks, shuns: pic.shuns.length ? [...(gear.shuns ?? []), ...pic.shuns] : gear.shuns, ...(p.martial.cultivator ? { tags: ["修士"] } : {}), ...(p.martial.trial?.kind === "melee" ? { mild: MELEE_MILD } : {}),
         weapon: w?.weapon ? { name: w.name, kind: w.weapon.kind, damage: w.weapon.damage } : undefined,
       };
@@ -1521,7 +1526,7 @@ export class Game {
         return { ok: true, message: `+${r.output.count} ${C.items.get(made)?.name}${notes.length ? `\n${notes.join("\n")}` : ""}` };
       }
     }
-    return awayRules(this, p, a) ?? itemRules(this, p, a) ?? gearRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? throneRules(this, p, a) ?? sagaRules(this, p, a) ?? recallRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
+    return awayRules(this, p, a) ?? itemRules(this, p, a) ?? gearRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? beastRules(this, p, a) ?? throneRules(this, p, a) ?? sagaRules(this, p, a) ?? recallRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */
@@ -2137,6 +2142,7 @@ export class Game {
           d.m.faint = FAINT_TICKS;
           delete d.m.fight;
           this.fightText(a, d, tr("$n腳下一軟，倒在地上，暈了過去。"));
+          holdBack(this, a, d);
         }
       }
     }
@@ -2232,6 +2238,7 @@ export class Game {
     if (mateOf) this.fightText(a, d, tr("$n再也撐不住，一口血噴了出來，直挺挺地倒了下去。"));
     else if (!d.player || this.npcs.get(a.id)?.dare?.by !== d.id) this.fightText(a, d, tr("$n慘叫一聲，倒在地上，抽搐了幾下就沒了聲息。"));
     const killer = a.player ? this.players.get(a.id) : undefined;
+    if (killer && !d.player) mateLearns(this, killer, d.m.exp);
     if (killer && !d.player) this.react("death", killer, { skip: d.id, victim: C.npcs.get(d.id) });
     for (const id of [...this.players.keys(), ...this.npcs.keys()]) {
       const f = this.fighter(id);
@@ -2269,7 +2276,7 @@ export class Game {
       const bm = boss.martial;
       const k = karmaOf(C.npcs.get(d.id)!);
       if (k) bm.virtue = (bm.virtue ?? 0) + k;
-      this.creditKill(boss.id, bm, d);
+      this.creditKill(boss.id, bm, d); mateLearns(this, boss, d.m.exp);
     }
     // a companion who falls is gone from your side
     const fallen = !d.player ? this.npcs.get(d.id)?.ally : undefined;

@@ -1,5 +1,6 @@
 // Turns typed MUD commands into Actions (which change the game) or views (which only read it).
 // English commands follow ES2/LPMud habits; Chinese aliases are accepted too.
+import { MATES } from "./data/mates.js";
 import { HELP_TOPICS, type HelpTopic } from "./data/help.js";
 import { C } from "./content.js";
 import type { Action } from "./game.js";
@@ -557,6 +558,13 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     }
     case "fish":
       return { kind: "action", action: { type: "fish", player } };
+    case "tame":
+      return rest ? { kind: "action", action: { type: "tame", player, target: rest } } : { kind: "error", message: tr("馴服什麼？例如 馴服 鹿蜀") };
+    case "beast": {
+      const [op, ...more] = rest.split(/\s+/), OPS = { call: "call", 叫: "call", rest: "rest", 歇: "rest", ride: "ride", 騎: "ride", feed: "feed", 餵: "feed", free: "free", 放: "free" } as const, w = more.join(" ");
+      const kind = MATES.find((x) => x.id === w || C.npcs.get(x.id)?.name === w)?.id, o = Object.hasOwn(OPS, op ?? "") ? OPS[op as keyof typeof OPS] : undefined;
+      return o && kind ? { kind: "action", action: { type: "beast", player, op: o, id: kind } } : { kind: "error", message: tr("例如：異獸 叫 鹿蜀（叫、歇、騎、餵、放）") };
+    }
     case "hire":
       return rest ? { kind: "action", action: { type: "hire", player, target: rest } } : { kind: "error", message: tr("請誰同行？例如 邀同行 展昭") };
     case "allyback": case "allyon":

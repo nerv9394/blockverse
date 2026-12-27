@@ -103,6 +103,8 @@ export const VERBS: VerbDef[] = [
   { id: "fish", words: ["fish", "釣魚", "垂釣", "下竿", "釣"] },
   { id: "sedan", words: ["坐轎", "僱轎", "乘轎", "sedan"] },
   { id: "ride", words: ["騎馬", "租馬", "僱馬", "ride"] },
+  { id: "tame", words: ["tame", "馴服", "馴獸"] },
+  { id: "beast", words: ["beast", "異獸", "御獸"] },
   { id: "hire", words: ["hire", "邀同行", "邀請", "僱用", "調派", "同行"] },
   { id: "allyback", words: ["allyback", "退下", "叫他退下"] },
   { id: "allyon", words: ["allyon", "助陣", "上來幫忙"] },

@@ -65,13 +65,14 @@ export function travelRules(g: Game, p: Player, a: Action): Result | undefined {
   const to = list.find((n) => stationName(g, n) === want || C.npcs.get(n.id)!.name === want)
     ?? list.find((n) => stationName(g, n).includes(want) || want.includes(stationName(g, n)));
   if (!to) return { ok: false, message: tr("{0}道：「{1}？小號沒去過那裡的車馬行，不認得路。」", host, want) };
-  const q = quote(from, to, a.how);
+  const q = quote(from, to, a.how), own1 = a.how === "ma" && !!m.ride; if (own1) q.price = 0;
   if (m.money < q.price) return { ok: false, message: tr("{0}道：「到{1}，{2}要 {3} 文。」你的錢不夠。", host, stationName(g, to), tr(t.name), q.price) };
   if (t.qi && m.qi.cur <= Math.floor(q.cells / t.qi) + 10) return { ok: false, message: tr("騎這麼遠要很多氣力，你現在撐不住。先歇一歇，或者坐轎吧。") };
   m.money -= q.price;
   m.journey = { to: to.id, how: a.how, left: q.ticks, cells: q.cells };
   delete m.busy;
   g.room(p, a.how === "jiao" ? tr("{0}坐上一頂轎子，轎夫吆喝一聲，抬著走了。", p.name) : tr("{0}翻身上馬，一抖韁繩，絕塵而去。", p.name));
+  if (own1) return { ok: true, message: tr("你騎著自己的{0}往{1}去，{2}看了一眼，沒有收錢。（halt 可以停下）", C.npcs.get(m.ride!)!.name, stationName(g, to), host) };
   return { ok: true, message: a.how === "jiao"
     ? tr("你付了 {0} 文，坐上轎子往{1}去。轎子一顛一顛的，要走好一陣子。（halt 可以下轎）", q.price, stationName(g, to))
     : tr("你付了 {0} 文，騎上一匹快馬往{1}去。馬跑得快，可是顛得你骨頭都要散了。（halt 可以下馬）", q.price, stationName(g, to)) };

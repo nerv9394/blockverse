@@ -100,6 +100,8 @@ export function drawArena(me: Fighting, foe: Fighting, all: One[], at: string, s
 interface Seen { from: string; to: string; how: How; end: End; big: boolean; name: string; by: string; far?: Far;
   /** Called when it begins, and when it lands: the words for it come with it. */
   begin?: () => void; tell?: () => void }
+/** All that one heartbeat (2000 ms) brought is seen well before the next, so that what one sees is what has just happened (owner 2026-12-27: 「攻防與實際有出入？」: it lagged by up to four seconds, and showed 快 when one was at 剛 already). */
+const BEAT_SHOWN = 1250;
 const waiting: Seen[] = [], lands: (Seen & { at: number; last: boolean; pre?: boolean })[] = [];
 const words = (b: Seen | undefined): void => { b?.begin?.(); b?.tell?.(); };
 export function blowSeen(b: Seen): void { if (box.hidden || army || document.hidden || over) { words(b); return; } waiting.push(b); while (waiting.length > 12) words(waiting.shift()); }
@@ -125,7 +127,7 @@ function strike(b: Seen, long: number): void {
   // through him and out behind his back, if he does not stop it: often for 快 and 巧, for 剛 only where the other is gone from under it; a rider always
   a.over = !a.far && !a.stopped && edge > 24 && edge < L - 24 && (!!a.mount || any(1) < ((ux > 0 ? a.X < L * 0.24 : a.X > L * 0.76) ? 0.9 : b.how === "gang" ? (b.end === "dodge" ? 0.6 : 0) : 0.55)); a.near = ux * Math.max(0, Math.abs(dx) - R * (a.gear.arm ? REACH[a.gear.arm] ?? 2.7 : 2.2)); a.past = a.over ? edge - a.X : a.near;
   if (mine(b) && b.name) word("art", a.side, `${a.id}art`, b.name, a.X, sy(a) - R * 3.6, long + 250);
-  const hitAt = b.how === "kuai" && !a.far ? 0.58 : 0.5; if (b.how === "kuai" && !a.far) for (const [i, t] of [0.3, 0.44].entries()) lands.push({ ...b, at: clock + long * t, end: b.end === "hit" && i ? "hit" : "dodge", last: false }); // two quick ones before the one that counts
+  const hitAt = b.how === "kuai" && !a.far ? 0.58 : 0.5; if (b.how === "kuai" && !a.far) for (const t of [0.3, 0.44]) lands.push({ ...b, at: clock + long * t, end: "dodge", last: false }); // two feints before the one that counts: they touch nobody
   if (b.end === "dodge") lands.push({ ...b, at: clock + long * hitAt - 130, last: false, pre: true });
   lands.push({ ...b, at: clock + long * hitAt, last: true });
 }
@@ -157,7 +159,7 @@ function land(b: (typeof lands)[number]): void {
     d.act = "block"; d.long = 460; d.vx += ux * 0.13; if (!far) a.vx -= ux * 0.16; stain("sweep", x - ux * 4, y, 32, way + Math.PI, 520, 0.95, d.side, 40);
     for (let i = 0; i < 9; i++) { const t = way + Math.PI + (any(1) - 0.5) * 2.4, v = 0.06 + any(0.12); puff(x - ux * R * 1.4, y, Math.cos(t) * v, Math.sin(t) * v, 3 + any(4), 380, 0.6, i % 2 ? a.side : d.side); } for (let i = 0; i < 5; i++) puff(x + any(10) - 5, floor(), ux * (0.04 + any(0.06)), -any(0.02), 4, 460, 0.35, d.side);
   } else { for (let i = 0; i < 6; i++) puff(x + any(8) - 4, y + any(8) - 4, 0, -0.004, R * 0.9, 620, 0.22, d.side, 0.7); if (d.light) for (let i = 0; i < 6; i++) puff(x, floor() - 2, any(0.12) - 0.06, -0.01, 5, 420, 0.4, d.side); } // what he struck was only the shade left behind
-  if (!still.matches && b.end !== "dodge" && mine(b)) held = b.big ? 150 : b.end === "hit" ? 60 : 36;
+  if (!still.matches && b.end !== "dodge" && mine(b)) held = b.big ? 130 : waiting.length ? 24 : b.end === "hit" ? 60 : 36;
 }
 /** 0 to 1 between two moments, at a rush. */
 const rush = (t: number, a: number, b: number): number => { const v = Math.max(0, Math.min(1, (t - a) / (b - a))); return 1 - (1 - v) ** 2.2; };
@@ -333,7 +335,7 @@ function draw(now: number): void {
   const c = field.getContext("2d")!; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
   if (army) drawField(c, dt);
   else {
-    for (let i = 0; i < waiting.length; i++) { const b = waiting[i]!, a = souls.get(b.from), d = souls.get(b.to); if (!a || !d) { words(waiting.splice(i--, 1)[0]); continue; } if (clock < a.busy || clock < d.busy - (crowd > 3 ? 420 : b.from === "me" || b.to === "me" ? 0 : 260)) continue; waiting.splice(i--, 1); const left = waiting.filter((x) => [x.from, x.to].some((y) => y === b.from || y === b.to)).length; strike(b, ending ? 560 : Math.max(500, Math.min(b.how === "gang" ? 1050 : b.how === "kuai" ? 820 : 1040, 1960 / (left + 1)))); }
+    for (let i = 0; i < waiting.length; i++) { const b = waiting[i]!, a = souls.get(b.from), d = souls.get(b.to); if (!a || !d) { words(waiting.splice(i--, 1)[0]); continue; } if (clock < a.busy || clock < d.busy - (crowd > 3 ? 420 : b.from === "me" || b.to === "me" ? 0 : 260)) continue; waiting.splice(i--, 1); const left = waiting.filter((x) => [x.from, x.to].some((y) => y === b.from || y === b.to)).length; strike(b, ending ? 560 : Math.max(left > 2 ? 260 : 380, Math.min(b.how === "gang" ? 900 : b.how === "kuai" ? 680 : 860, BEAT_SHOWN / (left + 1)))); }
     const was = new Map([...souls.values()].map((s) => [s.id, [sx(s), sy(s)] as [number, number]])); range(dt); for (const s of souls.values()) { gesture(s, dt); if (s.gone !== undefined && clock > s.gone) souls.delete(s.id); }
     for (let i = lands.length - 1; i >= 0; i--) if (lands[i]!.at <= clock) land(lands.splice(i, 1)[0]!);
     for (const s of souls.values()) if (!owed(s.id)) { if (s.want !== undefined) s.share = s.want; if (s.doom) { const go = s.doom === "gone"; s.doom = undefined; fall(s, true); if (go) s.gone = clock + 900; } }

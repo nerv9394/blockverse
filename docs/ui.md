@@ -359,3 +359,6 @@ What a person answers about a matter is written in his `ask`, but asking had alw
 
 ## People and sex on one page (owner 2026-12-27: 「同時列出應該都夠吧」)
 The second step shows all ten peoples in ink, five by two (`askRace`, pictures h-*), over them 男 女 不明, below what the chosen one brings.
+
+- Fight picture (2026-12-27): all the blows of a heartbeat are seen within `BEAT_SHOWN` (1.25 s), so it never falls behind the rules; the two quick strokes before a 快 are feints and throw no ink. Measure with a script that compares the bar with the true 氣.
+- 休養 always names the bedroll one has and what is wanting (a fire, open country); it is never used up.

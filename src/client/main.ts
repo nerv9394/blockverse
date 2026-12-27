@@ -3276,13 +3276,15 @@ function restChips(): void {
   const one = (label: (n: string) => string) => (it: (typeof have)[number]): Chip => ({ label: `${label(tr(it.name))}×${p.inventory[it.id]}`, onTap: keep(`eat ${it.name}`) });
   const med = have.filter((it) => it.food!.heal || it.food!.cure).map(one((n) => tr("敷{0}", n))), food = have.filter((it) => !it.food!.heal && !it.food!.cure).map(one((n) => tr("吃{0}", n)));
   if (!med.length && !food.length && m.neili < 20) popNote += tr("\n身上沒有吃的，也沒有藥。站著不動，氣和精也會慢慢回復；到客店、車馬行或者自己師父那裡睡一覺，回得最快。");
-  const bed = folkHere(p).some((n) => n.id === m.master || bedPrice(n) !== undefined) ? [{ label: folkHere(p).some((n) => n.id === m.master) ? tr("在師父家歇宿") : tr("睡一覺"), onTap: () => { run("sleep"); showMain(); } }] : [];
+  const bed: Chip[] = folkHere(p).some((n) => n.id === m.master || bedPrice(n) !== undefined) ? [{ label: folkHere(p).some((n) => n.id === m.master) ? tr("在師父家歇宿") : tr("睡一覺"), onTap: () => { run("sleep"); showMain(); } }] : [];
   // out in the open: a fire, and a bedroll beside it
   if (!bed.length && !m.fight && !noCamp(game, p)) bed.push({ label: tr("鋪開睡袋睡一覺"), onTap: () => { run("sleep"); showMain(); } });
+  // (it is always to be seen that one has it, and what is wanting: owner 2026-12-27: 「睡袋不見了？」, when the fire had gone out)
+  else if (!bed.length && !m.fight && bedroll(p)) bed.push({ label: fireGround(game, p.x, p.y) ? tr("{0}・要先生火", tr(C.items.get(bedroll(p)!)!.name)) : tr("{0}・要到野外", tr(C.items.get(bedroll(p)!)!.name)), cls: "back", onTap: keep("sleep") });
   const burn = fireAt(game, p.x, p.y);
   if (!m.fight && fireGround(game, p.x, p.y) && burn < 36 && p.inventory.yinghuo) bed.push({ label: burn ? tr("添柴（營火 ×{0}）", p.inventory.yinghuo) : tr("點起營火（×{0}）", p.inventory.yinghuo), onTap: keep("campfire") });
   else if (!m.fight && fireGround(game, p.x, p.y) && burn < 36 && (p.inventory.wood ?? 0) >= FIRE_WOOD) bed.push({ label: tr("合成營火（木頭 {0}）", FIRE_WOOD), onTap: keep(`craft ${C.items.get("yinghuo")!.name}`) });
-  else if (!bed.length && fireGround(game, p.x, p.y)) popNote += "\n" + noCamp(game, p);
+  else if (!m.fight && fireGround(game, p.x, p.y) && noCamp(game, p)) popNote += "\n" + noCamp(game, p);
   setChips([...sec(tr("歇息"), bed), ...sec(tr("藥"), med), ...sec(tr("吃的"), food), ...sec(tr("內功"), m.neili >= 20 ? [{ label: tr("運氣療傷"), onTap: keep("exert") }] : []), back]);
 }
 
@@ -3523,6 +3525,7 @@ function itemChips(id: string): void {
   const name = it.name;
   const keep = (line: string) => () => { tapLabel += tr(name); run(line); itemChips(id); };
   const chips: Chip[] = [];
+  if (it.bedroll) chips.push({ label: tr("鋪開來睡"), cls: "primary", onTap: () => { const ok = !noCamp(game, p); run("sleep"); if (ok) showMain(); else itemChips(id); } });
   if (it.campfire) chips.push({ label: tr("點起來"), cls: "primary", onTap: keep("campfire") });
   if (it.food) chips.push({ label: it.food.heal ? tr("敷") : tr("吃"), cls: "primary", onTap: keep(`eat ${name}`) });
   if (it.charm) chips.push({ label: tr("用"), cls: "primary", onTap: keep(`use ${name}`) });

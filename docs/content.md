@@ -592,6 +592,11 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   iron are, red says 搜索 / 挖 whatever one's 經驗 (`hereToDo`; before, 指引 sent one to and fro for ever); 閉門苦練 stands on 指引 at one's master's (forty taps → two); 歇到天黑 lets the hours go by in a
   world of one's own, where an errand that speaks of the night is waited for by day (`untilNight`, 122 errands; up to five minutes each); 指引 names work in hand and near by up to 20,000, not 8,000; of the
   rumours at one's own strength the dozen nearest come first.
+- From 8,000 to 20,000 (2026-12-27; data/midway.ts, `mw-*`): there was no errand with a fight between them, so six were written: `mw-yuan` 一百里的叫聲 (9,500, the tracker at 白帝城; 《世說新語》),
+  `mw-wange` 替唱歌的人唱 (10,500, 李娃), `mw-lang` 腳印上的腳印 (12,000, one marked wolf in the western sands), `mw-dou` 第八步 (13,500, 曹植), `mw-xue` 都是公羊 (15,000, one marked snow wolf, 蘇武),
+  `mw-bian` 多打的那一鞭 (16,500, 尉遲恭, bare-handed: won 45% at its 經驗, 80% at half as much again). A wolf to be killed is one with a name and a place, not three of a kind: the kind has no fixed home there.
+  A foe's strength jumps at 50,000 經驗 (`NPC_MASTERY`): a bout for the middle has its foe well below it, with high skills and much 氣.
+- 閉門苦練 in a world of one's own runs the clock (`hurryDrill`): 810 潛能 in 22 seconds instead of some seven minutes; every rule of learning and sleeping is as before. In shared worlds it takes its time.
 - After the road, up to 3,000 經驗 (walked 2026-12-23): red leads once to the nearest one who would take him in (`masters` in advice.ts: never one who would refuse), then to 說書先生. 指引 lists 拜師 /
   練功 / 差事 (`nearWork`) / 故事 with names and 座標; the 軍師 names masters too; the book list says how far off each book begins.
 - 狸力 (450, w gate) and 犰狳 (700, e gate) with 王教頭's 翻地的狸力 and 裝睡的犰狳 fill the gap between 狌狌 (200) and 長右 (1000). 南門山賊 is offered from 800 經驗: at 200 it was lost 30 times of 30; at

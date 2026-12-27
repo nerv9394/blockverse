@@ -2074,7 +2074,7 @@ let drill: { at: string; pot: number; now: number; idle: number; lv: Record<stri
 const drillSkill = (): string | undefined => { const p = me(), m = p.martial!; if (!m.master || !folkHere(p).some((n) => n.id === m.master)) return undefined; return trainTip(game, p, adviceCtx(), true)?.acts.find((x) => x.line?.startsWith("learn "))?.line; };
 function drillOn(): void {
   const p = me(), m = p.martial!;
-  if (!drill) { if (!drillSkill()) return; out(tr("（閉門苦練：學累了就睡，睡醒再學，到潛能用完為止。想做別的事，隨時去做就會停。）"), "sys"); drill = { at: `${p.x},${p.y}`, pot: m.pot, now: m.pot, idle: 0, lv: Object.fromEntries(Object.entries(m.skills).map(([k, s]) => [k, s.lv])) }; }
+  if (!drill) { if (!drillSkill()) return; out(tr("（閉門苦練：學累了就睡，睡醒再學，到潛能用完為止。想做別的事，隨時去做就會停。）"), "sys"); drill = { at: `${p.x},${p.y}`, pot: m.pot, now: m.pot, idle: 0, lv: Object.fromEntries(Object.entries(m.skills).map(([k, s]) => [k, s.lv])) }; hurryDrill(drill); }
   if (m.fight || m.faint || m.journey || drill.at !== `${p.x},${p.y}`) { drill = null; return; }
   if (m.busy) return;
   if (m.pot !== drill.now) { drill.now = m.pot; drill.idle = 0; } else if (++drill.idle > 4) { drill = null; showMain(); return; } // refused, one way or another
@@ -2084,6 +2084,14 @@ function drillOn(): void {
     out(tr("（苦練完了，用了 {0} 點潛能。{1}）", drill.pot - m.pot, up.join(tr("、"))), "good"); drill = null; showMain(); return;
   }
   run(m.jing.cur < m.jing.max * 0.3 ? "sleep" : line, false, true);
+}
+/** In a world of one's own the hours of 閉門苦練 go by quickly (walked 2026-12-27: 1,600 潛能 took ten minutes of looking on); every rule of learning and sleeping is as before, only the clock runs. */
+function hurryDrill(d: typeof drill): void {
+  const go = (): void => {
+    if (!drill || drill !== d || mode !== "local") return;
+    session!.act({ type: "tick", player: ME, n: 1 }); window.setTimeout(go, 100);
+  };
+  window.setTimeout(go, 600);
 }
 function stopRepeat(): void { repeat = null; seek = null; drill = null; restTo = null; digWalk = null; clearTimeout(againTimer); if (walkGoal) { walkGoal = null; drawMap(); } }
 /** Commands that take a count of their own (學…十次, 買兩個, 打坐 30): never split into repeats. */

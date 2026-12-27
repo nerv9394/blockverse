@@ -119,11 +119,15 @@ export function timeLeft(g: Game, p: Player): number | undefined {
   return left;
 }
 
-/** Heartbeats until night, when one stands by day where a tale goes on only after dark; undefined otherwise. */
+/** Heartbeats until night, when one stands by day where a tale goes on only after dark, or where an errand that says so itself wants one by night; undefined otherwise. */
 export function untilNight(g: Game, p: Player): number | undefined {
   if (clockAt(g.time).night) return undefined;
   const room = g.world.placeAt(p.x, p.y)?.room;
-  if (!actives(p.martial?.quests).some((act) => { const st = taleOf(C.quests.get(act.id))?.[act.stage ?? 0]; return !!st?.night && !act.progress && st.room === room; })) return undefined;
+  if (!actives(p.martial?.quests).some((act) => {
+    const q = C.quests.get(act.id), st = taleOf(q)?.[act.stage ?? 0], s = q && "secret" in q.goal ? q.goal.secret : undefined;
+    // (a hint that does not speak of the night keeps it to itself)
+    return !act.progress && ((!!st?.night && st.room === room) || (!!s?.night && s.room === room && /夜|天黑|night|dark/i.test(s.hint)));
+  })) return undefined;
   let n = 1;
   while (n < 300 && !clockAt(g.time + n).night) n++;
   return n;

@@ -588,6 +588,10 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   About eight minutes of taps to 500 經驗. Before, it ended at three minutes and 110 經驗 with nothing red to press and the potential unspent.
 - Beyond the road the 指引 button stays until 3,000 經驗, and gives the 座標 of a place one was sent to. Out of 精, food that restores it is offered red.
 - A greeting is said again only after 90 ticks (`Game.after`).
+- From 3,000 to 8,000 (walked 2026-12-27, tapping only what is red, else 指引): the 里正's six cases carry one from 5,500 to 8,300 in a quarter of an hour. Mended: at the place where an errand's herbs or
+  iron are, red says 搜索 / 挖 whatever one's 經驗 (`hereToDo`; before, 指引 sent one to and fro for ever); 閉門苦練 stands on 指引 at one's master's (forty taps → two); 歇到天黑 lets the hours go by in a
+  world of one's own, where an errand that speaks of the night is waited for by day (`untilNight`, 122 errands; up to five minutes each); 指引 names work in hand and near by up to 20,000, not 8,000; of the
+  rumours at one's own strength the dozen nearest come first.
 - After the road, up to 3,000 經驗 (walked 2026-12-23): red leads once to the nearest one who would take him in (`masters` in advice.ts: never one who would refuse), then to 說書先生. 指引 lists 拜師 /
   練功 / 差事 (`nearWork`) / 故事 with names and 座標; the 軍師 names masters too; the book list says how far off each book begins.
 - 狸力 (450, w gate) and 犰狳 (700, e gate) with 王教頭's 翻地的狸力 and 裝睡的犰狳 fill the gap between 狌狌 (200) and 長右 (1000). 南門山賊 is offered from 800 經驗: at 200 it was lost 30 times of 30; at

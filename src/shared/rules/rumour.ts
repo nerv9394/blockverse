@@ -19,7 +19,10 @@ export function rumours(g: Game, p: Player, count = 3): Rumour[] {
     && m.exp >= (q.minExp ?? 0) && g.npcs.has(q.giver) && g.questOpen(p, q) && !hopeless(q));
   // those asked of one's own strength come first, then those with choices; among equals a new handful every day
   const grade = (q: QuestDef) => (q.minExp ?? 0) >= m.exp / 8 && (q.minExp ?? 0) >= 2_000 ? 0 : "tale" in q.goal ? 1 : 2;
-  const sorted = fit.map((x) => ({ ...x, a: grade(x.q), b: hash2(day, x.i, 5) })).sort((x, y) => x.a - y.a || x.b - y.b);
+  // of those, the dozen nearest before the rest (walked 2026-12-27: the two named were 80 and 243 steps away, with others a street off)
+  const mine = g.world.places.outside(p.x, p.y), far = (q: QuestDef): number => { const s = g.npcs.get(q.giver)!, at = g.world.places.outside(s.x, s.y); return Math.abs(at.x - mine.x) + Math.abs(at.y - mine.y); };
+  const near = new Set(fit.filter((x) => grade(x.q) === 0).map((x) => ({ i: x.i, d: far(x.q) })).sort((x, y) => x.d - y.d || x.i - y.i).slice(0, 12).map((x) => x.i));
+  const sorted = fit.map((x) => ({ ...x, a: grade(x.q), n: near.has(x.i) ? 0 : 1, b: hash2(day, x.i, 5) })).sort((x, y) => x.a - y.a || x.n - y.n || x.b - y.b);
   const out: Rumour[] = [], who = new Set<string>();
   // not all of one sort: at most two of the first
   const pick = [...sorted.filter((x) => x.a === 0).slice(0, 2), ...sorted.filter((x) => x.a === 1).slice(0, 1), ...sorted];

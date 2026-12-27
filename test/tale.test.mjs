@@ -114,3 +114,15 @@ test("one voice at a time where many stand together", () => {
   }
   assert.ok(said > 5, `${said} words in 400 beats`);
 });
+
+test("by day, where an errand that says so wants the night, one is told how long; elsewhere, or where the hint keeps it to itself, not", async () => {
+  const { untilNight } = await import("../dist/shared/rules/tale.js"), { g, p, m, room } = hero(6_000);
+  const hold = (id) => { m.quests = { list: [{ id, progress: 0 }], done: {} }; };
+  while (clockAt(g.time).night) g.time++;
+  hold("sx-dangci"); room("kf_study"); const n = untilNight(g, p); assert.ok(n > 0 && n < 300); assert.ok(clockAt(g.time + n).night);
+  room("square"); assert.equal(untilNight(g, p), undefined);
+  hold("shen-yu2"); room(C.quests.get("shen-yu2").goal.secret.room); assert.equal(untilNight(g, p), undefined);
+  // the talk of the day is of people one can walk to
+  m.quests = { list: [], done: {} }; room("square");
+  const o = g.world.places.outside(p.x, p.y); assert.ok(rumours(g, p).slice(0, 2).every((r) => Math.abs(r.x - o.x) + Math.abs(r.y - o.y) < 200));
+});

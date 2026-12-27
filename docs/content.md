@@ -818,3 +818,7 @@ nobody lives), from the chapter's page or by asking 「這裡的傳說」; the s
 Only what is truly so of the histories may stand under 史; when in doubt, 說. Test: test/lore.test.mjs.
 
 Plays (data/plays.ts): all 486 chapters of the fifteen books (2026-12-27).
+Everyone of the stories (owner 2026-12-27: 「自補完所有故事 npc」, read as: complete them all yourself): each of the 486 chapters has at least one of its own `people`
+(tested in test/plays.test.mjs). 112 had none: 70 people were added at the end of npcs.ts (王進, 高俅, 孫堅, 董承, 禰衡, 于吉, 龐統, 小喬, 張松, 孫夫人, 曹植, 曹皇后, 陸遜, 曹髦, 劉諶, 鍾會, 劉禪, 李娃,
+太上皇, 京娘, 蔣興哥, 王佐, 尉遲恭, 許仕林, 藍采和, 韓湘子, 唐小山 …; where the hero cannot stand there, someone who saw it), and 42 who stood there already tell of it (data/witness.ts). 18 ties join them to
+the others (data/ties.ts).

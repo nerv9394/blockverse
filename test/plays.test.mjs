@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { Game } from "../dist/shared/game.js";
+import { witnesses } from "../dist/shared/rules/saga.js";
 import { PLAYS } from "../dist/shared/data/plays.js";
 import { C } from "../dist/shared/content.js";
 import { LOCALE_EN } from "../dist/shared/data/locale_en.js";
@@ -17,4 +19,12 @@ test("every chapter of every book can be lived through", () => {
 test("the English of the plays comes with the plays, not with the game", () => {
   assert.ok(Object.keys(PLAYS_EN).length > 5000);
   assert.deepEqual(Object.keys(PLAYS_EN).filter((k) => LOCALE_EN.dict[k]), []);
+});
+test("every chapter has somebody of its own to ask, who is there where it happened or can be found, and tells of it", () => {
+  const g = new Game("people"), alone = [], away = [];
+  for (const s of C.sagas.list()) for (const c of s.chapters) {
+    const who = witnesses(g, c); if (!who.length) { alone.push(`${s.id}:${c.title}`); continue; }
+    for (const id of who) { const n = g.npcs.get(id); if (!C.tiles.get(g.world.get(n.x, n.y))?.walkable) away.push(id); }
+  }
+  assert.deepEqual([alone, away], [[], []]);
 });

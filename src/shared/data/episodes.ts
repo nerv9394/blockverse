@@ -52,7 +52,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "收悟空",
   {
    room: "wx_path",
-   title: "六賊與緊箍兒",
+   people: ["maoyi-laomu"], title: "六賊與緊箍兒",
    since: 58,
    text: "悟空剛保唐僧上路，路邊跳出六個賊，叫眼看喜、耳聽怒、鼻嗅愛、舌嘗思、意見慾、身本憂。悟空一棒一個，全打死了。唐僧絮絮叨叨怪他行兇，悟空一氣之下去了東海龍宮喝茶，看見牆上一幅圯橋進履圖，又回來了。這時唐僧手裡，多了一頂嵌金花帽，和一篇緊箍咒。",
    act: {
@@ -280,7 +280,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "盤絲洞",
   {
    room: "ps_path",
-   title: "黃花觀",
+   people: ["pansitudi"], title: "黃花觀",
    since: 58,
    text: "七個蜘蛛精逃到師兄的黃花觀，搬弄了一番是非。道士多目怪請唐僧師徒喝茶，茶裡下了毒，只有悟空眼尖沒有喝。打起來，道士脫開衣服，兩脅下一千隻眼睛齊放金光，困得悟空變作穿山甲從地底逃命。毗藍婆菩薩拿出一根繡花針，說是在她兒子昴日星官眼裡煉成的，往空中一拋，金光就破了，那道士原來是條七尺長的蜈蚣。",
    act: {
@@ -508,7 +508,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "黃天化救父",
   {
    room: "xq_zhen",
-   title: "張桂芳呼名落馬",
+   people: ["shijue-zhenbing"], title: "張桂芳呼名落馬",
    since: 58,
    text: "青龍關張桂芳奉命伐西岐，有一樣幻術：陣前叫一聲對方的姓名，說「還不下馬」，那人便翻身落地。黃飛虎、周紀都吃了虧。偏偏哪吒是蓮花化身，沒有三魂七魄，任他叫了三聲，只罵他一句：我不下馬，要你管？太師又派來九龍島四聖，騎著狴犴、狻猊各種怪獸，西岐的戰馬全嚇得骨軟筋酥。",
    act: {
@@ -526,7 +526,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "趙公明",
   {
    room: "xq_field",
-   title: "陸壓的釘頭七箭書",
+   people: ["xiqi-nongfu"], title: "陸壓的釘頭七箭書",
    since: 58,
    text: "趙公明騎黑虎，祭定海珠，打得闡教眾仙沒有還手之力。西崑崙散人陸壓來了，教姜子牙築一座臺，紮一個草人，寫上趙公明三字，每日三次拜禮，二十一天後，對準草人的雙目和心口連射三箭。趙公明在營裡越來越貪睡，叫也叫不醒，聞太師這才知道，已經晚了。",
    quests: [
@@ -547,7 +547,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "土行孫",
   {
    room: "xqn_nong",
-   title: "呂岳撒瘟",
+   people: ["keeper-xqn-nong"], title: "呂岳撒瘟",
    since: 58,
    text: "九龍島呂岳帶著四個門人，一夜之間把瘟丹撒進西岐的井泉河渠。第二天滿城沒有炊煙，只有哪吒和楊戩沒有倒下。楊戩去火雲洞求神農，神農給了三粒丹，又指著一叢草說：這叫柴胡，拿去傳給人間，治傷寒。聽說這就是柴胡的來歷。",
    act: {
@@ -671,7 +671,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "澠池縣張奎",
   {
    room: "mj_bank",
-   title: "千里眼與順風耳",
+   people: ["xuanyuan-miaozhu"], title: "千里眼與順風耳",
    since: 58,
    text: "大軍渡了黃河，到了孟津，營裡無論商量什麼，第二天敵人都先知道。原來紂王派來高明、高覺兩兄弟，一個看得見千里，一個聽得見順風。姜子牙叫人搖紅旗遮他們的眼，擂大鼓塞他們的耳，再派人去棋盤山，刨出桃樹柳樹的老根，又打碎軒轅廟裡兩個泥鬼。原來一個是桃精，一個是柳鬼。",
    act: {
@@ -710,7 +710,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "龐太師",
   {
    room: "kf_front",
-   title: "真假包三公子",
+   people: ["kaifeng-gaozhuang"], title: "真假包三公子",
    since: 58,
    text: "有個公子坐著大轎，自稱是包大人的三侄包世榮，沿路勒索州縣，還縱容惡奴強搶民女。苦主跪在開封府門前告狀，告的正是包家的人。包公二話不說，把侄兒鎖來，抬出虎頭鍘。真的三公子趕到，兩個人當堂對質，才知道假的那個名叫武吉祥，是有人教他來敗壞包家名聲的。",
    act: {
@@ -776,7 +776,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "黑賬簿",
   {
    room: "bw_guard",
-   title: "倪繼祖私訪霸王莊",
+   people: ["nizhong"], title: "倪繼祖私訪霸王莊",
    since: 58,
    text: "新任杭州太守倪繼祖扮作書生，私訪霸王莊，給馬強的人認出來關進地牢。被搶來的朱絳貞在牢裡遇上他，拿出半朵玉蓮花，他身上也有半朵，兩半正好合成一朵。當年他父親上任途中被水賊殺死，他是一個老僕抱大的，那半朵玉蓮花，是母親留下的記號。絳貞偷來鑰匙，放他走了。",
    quests: [
@@ -860,7 +860,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "晁蓋上梁山",
   {
    room: "qz_baozhu",
-   title: "雙奪寶珠寺",
+   people: ["caozheng"], title: "雙奪寶珠寺",
    since: 58,
    text: "丟了生辰綱的楊志無處可去，在林子裡遇上一個脫得赤條條的胖大和尚，先打了一架，才知道是同鄉魯智深。二龍山寶珠寺的鄧龍不肯收留，關口又險，打不上去。酒店主人曹正出了個主意：把智深用活結綁了，押上山去請賞。到了殿前，繩頭一拉，禪杖到手，一杖就了結了。",
    act: {
@@ -878,7 +878,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "醉打蔣門神",
   {
    room: "mzn_feiyun",
-   title: "大鬧飛雲浦",
+   people: ["feiyun-yuren"], title: "大鬧飛雲浦",
    since: 58,
    text: "張都監把武松當親人看待，中秋夜卻喊起捉賊來，從他箱子裡搜出金銀，刺配恩州。兩個公人得了蔣門神的好處，又有兩個提朴刀的徒弟在半路接應，走到飛雲浦的闊板橋上就要動手。武松戴著枷，說要淨手，一腳一個踢下水去，扭斷了枷，問明主使，轉身就往城裡走。",
    act: {
@@ -938,7 +938,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "霹靂火夜走瓦礫場",
   {
    room: "jzhn_qiao",
-   title: "船火兒的板刀麵",
+   people: ["jieyang-chafu"], title: "船火兒的板刀麵",
    since: 58,
    text: "宋江刺配江州，在揭陽鎮上打賞了一個賣藥的，得罪了鎮上的惡霸，連夜逃到潯陽江邊，跳上一條船。船到江心，艄公放下櫓問：你三個，要吃板刀麵，還是吃餛飩？板刀麵是一刀一個，餛飩是自己脫了衣服跳江。宋江仰天長嘆，三人抱頭正要往下跳，上游搖來一條快船，船頭上站著混江龍李俊。",
    act: {
@@ -957,7 +957,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "船火兒的板刀麵",
   {
    room: "jzhn_pipa",
-   title: "黑旋風鬥浪裡白條",
+   people: ["jzh-pipa"], title: "黑旋風鬥浪裡白條",
    since: 58,
    text: "宋江在江州認識了神行太保戴宗和黑旋風李逵，三人到琵琶亭喝酒。李逵去漁船上討活魚，不懂規矩，把人家的魚全放跑了，和賣魚牙主張順打了起來。岸上張順吃了虧，就引他上船，一翻船，兩個人在江心一個黑一個白，李逵給淹得直翻白眼。戴宗在岸上喊停，兩人不打不相識。",
    act: {
@@ -1017,7 +1017,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "石秀智認後巷木魚",
   {
    room: "cps_mu",
-   title: "翠屏山",
+   people: ["cuiping-shaozhi"], title: "翠屏山",
    since: 58,
    text: "石秀把和尚的衣服拿給楊雄看，楊雄才知道錯怪了兄弟。他推說還願，帶妻子和丫鬟迎兒上了翠屏山。古墓前，三頭對案，丫鬟把實情一五一十說了出來。楊雄在山上殺了兩人，薊州再也住不得。這時墳後頭閃出一個人來：我都看見了。原來是在山上掘古墳的時遷。三人結伴，投奔梁山泊。",
    act: {
@@ -1061,7 +1061,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "三打祝家莊",
   {
    room: "ycxn_goulan",
-   title: "插翅虎枷打白秀英",
+   people: ["keeper-ycxn-goulan"], title: "插翅虎枷打白秀英",
    since: 58,
    text: "都頭雷橫到勾欄裡聽白秀英唱曲，坐了頭一個位子，忘了帶錢。白父當眾奚落他，說他不是個會看戲的，雷橫一怒，打落了老頭的牙。白秀英是新任知縣的舊相好，知縣把雷橫枷在勾欄門口示眾。他母親來送飯，看不過去解了繩子，被白秀英連打幾個耳光。雷橫舉起枷來。",
    act: {
@@ -1079,7 +1079,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "插翅虎枷打白秀英",
   {
    room: "cz_road",
-   title: "美髯公誤失小衙內",
+   people: ["cangzhou-niang"], title: "美髯公誤失小衙內",
    since: 58,
    text: "朱仝私放了雷橫，自己刺配滄州。滄州知府見他一部長鬚，十分喜歡，四歲的小衙內更是只要他抱。七月十五盂蘭盆會，朱仝馱著孩子看河燈，雷橫、吳用來勸他上山，一轉頭，孩子不見了。李逵說，在林子裡睡著了。朱仝跑去一看，孩子已經沒了氣。他後來上了梁山，再也不肯和李逵坐在一起。",
    act: {
@@ -1097,7 +1097,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "三山聚義打青州",
   {
    room: "hy2n_miao",
-   title: "吳用賺金鈴吊掛",
+   people: ["xiyue-miaozhu"], title: "吳用賺金鈴吊掛",
    since: 58,
    text: "魯智深去少華山找史進，才知道他為了救一個被太守強奪女兒的畫匠，去刺殺賀太守，失手被擒。智深一個人闖進華州，也給拿了。吳用等人在渭河截住朝廷來降香的宿太尉，借了他的衣服、旗號和金鈴吊掛，叫人扮成太尉，把賀太守騙到西嶽廟來拜見，就在香案前殺了他，救出兩個人。",
    act: {
@@ -1115,7 +1115,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "吳用賺金鈴吊掛",
   {
    room: "mds_top",
-   title: "公孫勝芒碭山降魔",
+   people: ["fanrui"], title: "公孫勝芒碭山降魔",
    since: 58,
    text: "芒碭山的混世魔王樊瑞能呼風喚雨，手下項充舞二十四把飛刀，李袞使二十四根標槍，揚言要吞併梁山。史進剛上山，想立頭功，敗了回來。公孫勝擺下諸葛亮的石陣八卦，把項充、李袞引進陣裡，跌進陷馬坑捉了，宋江反而替他們解了繩子。兩人回去一說，樊瑞便下山投拜，做了公孫勝的徒弟。",
    quests: [
@@ -1136,7 +1136,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "燕青救主",
   {
    room: "zt_ground",
-   title: "夜打曾頭市",
+   people: ["yubaosi"], title: "夜打曾頭市",
    since: 58,
    text: "晁蓋臨終說：誰捉到射死我的，誰就做梁山之主。梁山兵分五路打曾頭市，曾家求和，又暗中劫寨，都在吳用算中。史文恭騎著照夜玉獅子突圍，天色昏黑，陰風裡彷彿看見晁蓋的影子纏住他，馬不肯走，正撞上埋伏的燕青和盧俊義，一朴刀搠下馬來。盧俊義卻死也不肯坐那把交椅。",
    quests: [
@@ -1220,7 +1220,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "征遼",
   {
    room: "yzh_path",
-   title: "雙林渡燕青射雁",
+   people: ["xuguanzhong"], title: "雙林渡燕青射雁",
    since: 58,
    text: "征遼得勝，班師回京，走到雙林渡，天上一行秋雁。燕青正學射箭，張弓搭箭，一連射下十幾隻。宋江看見，說：雁有五常，失了伴的，到死不再配；牠們幾千里地飛來，隊伍整整齊齊，你射下幾隻，牠們心裡怎樣？又說，天上一群，好比我們兄弟。眾人聽了，都不說話。這一路，是一百單八人最後一次同行。",
    quests: [
@@ -1241,7 +1241,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "征方臘",
   {
    room: "la_gate_yj",
-   title: "湧金門張順歸神",
+   people: ["yongjin-shoumen"], title: "湧金門張順歸神",
    since: 58,
    text: "宋江兵臨杭州，急攻不下。張順說他從西湖水底摸進湧金門水閘，放火為號。李俊勸他別去，他說，把這條命報答先鋒哥哥，也不多了。夜裡他到了水門，窗櫺上都掛著銅鈴，一拉就響，城上磚石弩箭齊下，死在湖裡。那夜宋江夢見一個渾身是血的人來告辭。後來西湖邊有座廟，封他金華將軍。",
    act: {
@@ -1280,7 +1280,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "董卓廢立",
   {
    room: "lyn_nangong",
-   title: "孟德獻刀",
+   people: ["wangyun"], title: "孟德獻刀",
    since: 58,
    text: "司徒王允假託生日，請眾官到家，說起董卓就哭。滿座都哭，只有曹操拍手大笑：哭到明年，能哭死董卓嗎？他借了王允一口七星寶刀，第二天進相府。董卓朝裡躺下，曹操剛拔刀，董卓從衣鏡裡看見他在背後，回頭便問：孟德做什麼？曹操跪下，雙手捧刀：得了口寶刀，獻給恩相。出門上馬，一溜煙去了。",
    act: {
@@ -1298,7 +1298,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "火燒洛陽",
   {
    room: "lyn_gong",
-   title: "孫堅匿玉璽",
+   people: ["sunjian"], title: "孫堅匿玉璽",
    since: 58,
    text: "董卓燒了洛陽西去，長沙太守孫堅先入城，掃除宮殿，救滅餘火。夜裡看見建章殿南一口井中有五色毫光，撈起一具宮女屍首，頸下錦囊裡裹著傳國玉璽，缺了一角，用黃金補上。他稱病要走，袁紹討璽，他指天發誓：我若藏了此寶，不得好死。後來他果然死在峴山亂箭之下。十八路諸侯，就從這一口井散了。",
    act: {
@@ -1316,7 +1316,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "呂布誅董卓",
   {
    room: "can_g_jinguang",
-   title: "李傕郭汜之亂",
+   people: ["ca-laozu"], title: "李傕郭汜之亂",
    since: 58,
    text: "董卓死了，部將李傕、郭汜上表求赦，王允說，天下可以大赦，就是這四個人不赦。謀士賈詡獻計：不如收拾兵馬殺回長安。十幾萬西涼兵打破城門，呂布在青瑣門外招呼王允同走，王允說，國家要緊，我只有一死。他跳下樓去。一句不赦，換來長安十年白骨。",
    act: {
@@ -1334,7 +1334,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "挾天子以令諸侯",
   {
    room: "ws_market",
-   title: "宛城典韋死戰",
+   people: ["hucheer"], title: "宛城典韋死戰",
    since: 58,
    text: "曹操取宛城，張繡降了，曹操卻把人家的嬸嬸接進帳中。張繡忍不下這口氣，先叫人把典韋灌醉，偷走他的雙鐵戟，半夜放起火來。典韋赤著身，雙手提著兩個軍人當兵器，死死守住寨門，身上中了數十槍，死了半晌，還沒有人敢從前門進去。曹操的長子、侄兒也死在這一夜。他祭典韋時說：吾折長子愛侄，都沒有這麼痛。",
    act: {
@@ -1352,7 +1352,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "白門樓",
   {
    room: "xd_field",
-   title: "許田圍獵",
+   people: ["xudu-yuanding"], title: "許田圍獵",
    since: 58,
    text: "曹操請獻帝到許田打獵，十萬人圍了二百里。一隻大鹿奔出來，天子三箭不中，曹操討過天子的寶雕弓、金鈚箭，一箭射倒。群臣看見金鈚箭，以為是天子射中，齊聲高呼萬歲。曹操縱馬擋在天子前頭受賀，連弓也不還了。關羽提刀要上前，劉備向他搖了搖頭。",
    act: {
@@ -1370,7 +1370,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "許田圍獵",
   {
    room: "xd_palace",
-   title: "衣帶詔",
+   people: ["dongcheng"], title: "衣帶詔",
    since: 58,
    text: "獻帝受不了這口氣，咬破指頭寫了一道血詔，縫在玉帶的襯裡，賜給國舅董承。董承看了一夜看不出名堂，伏在桌上睡著，燈花落下來燒破了帶子，才露出血跡。王子服、馬騰、劉備先後簽了名。後來太醫吉平在曹操的藥裡下毒，家奴走漏了風聲，一紙名單上的人，除了走得快的，全沒了。",
    act: {
@@ -1388,7 +1388,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "煮酒論英雄",
   {
    room: "xdn_ting",
-   title: "擊鼓罵曹",
+   people: ["miheng"], title: "擊鼓罵曹",
    since: 58,
    text: "孔融薦禰衡，曹操不讓坐，禰衡便說：天地雖大，怎麼沒有一個人？把曹操帳下文武罵了個遍。曹操叫他在宴席上打鼓，想羞辱他。他穿著舊衣上來，打了一通漁陽三撾，滿座聽得流淚。有人喝他換衣服，他當面脫得精光，慢慢再穿上，說：我露父母清白的身體，好讓你們看看誰是濁的。",
    act: {
@@ -1427,7 +1427,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "太史慈酣鬥小霸王",
   {
    room: "cs_street",
-   title: "孫策怒斬于吉",
+   people: ["yuji"], title: "孫策怒斬于吉",
    since: 58,
    text: "孫策中了許貢門客的毒箭，醫生說百日不可動怒。偏巧道人于吉過市，百姓焚香下拜，連他的將領也下樓去迎。孫策大怒，要斬妖人。眾人求情，叫于吉祈雨，雨果然下了，百姓不顧污泥跪在水裡謝他，孫策更怒，一劍殺了。從此他到處看見于吉，照鏡子也看見，大叫一聲，金瘡迸裂，年二十六。",
    act: {
@@ -1445,7 +1445,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "隆中對",
   {
    room: "xyn_gulou",
-   title: "劉琦上樓抽梯",
+   people: ["liuqi"], title: "劉琦上樓抽梯",
    since: 58,
    text: "劉表的長子劉琦為後母所忌，三次向孔明求教自保之計，孔明都說是家事，不便開口。劉琦請他上小樓看古書，坐定了便哭，孔明要走，樓梯已經撤掉。劉琦說：如今上不著天，下不著地，出君之口，入我之耳，可以說了嗎？孔明嘆口氣：你沒聽過申生在內而亡，重耳在外而安嗎？劉琦便去守了江夏。",
    act: {
@@ -1463,7 +1463,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "舌戰群儒",
   {
    room: "cs_dudu",
-   title: "孔明智激周瑜",
+   people: ["dudufu-qinbing"], title: "孔明智激周瑜",
    since: 58,
    text: "東吳是戰是降，只等周瑜一句話。孔明見了他，偏說不如降了，不用一兵一卒，只要送兩個人過江，曹操必定退兵。哪兩個？大喬小喬。他還背出曹植的《銅雀臺賦》，把「連二橋於東西」念作「攬二喬於東南」。大喬是孫策的夫人，小喬正是周瑜的妻子。周瑜跳起來指著北方大罵：老賊欺人太甚！",
    act: {
@@ -1481,7 +1481,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "苦肉計",
   {
    room: "cb_camp",
-   title: "龐統獻連環計",
+   people: ["pangtong"], title: "龐統獻連環計",
    since: 58,
    text: "北方兵不慣坐船，嘔吐多病。龐統過江來見曹操，先把營寨誇了一通，喝了幾杯，才說：大船小船用鐵環連鎖，鋪上闊板，人馬行走如履平地，還怕什麼風浪？曹操拜謝。龐統下船要走，忽然給一個人扯住：好大膽，你們怕燒不絕嗎？是徐庶。他說我不說破，只求你教我一條脫身的路。",
    act: {
@@ -1499,7 +1499,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "龐統獻連環計",
   {
    room: "cb_road",
-   title: "橫槊賦詩",
+   people: ["chibi-bailian"], title: "橫槊賦詩",
    since: 58,
    text: "建安十二年冬十一月十五，風平浪靜，月明如晝，曹操在大船上宴請諸將，指著南岸說：收了江南，我今年五十四了，也可以享福了。他橫著槊，乘著酒唱起「對酒當歌，人生幾何」。唱到「月明星稀，烏鵲南飛」，刺史劉馥說這話不吉利。曹操大怒，手起一槊，把他刺死。第二天酒醒，哭得很傷心。",
    act: {
@@ -1559,7 +1559,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "三氣周瑜",
   {
    room: "cs_out",
-   title: "臥龍弔喪",
+   people: ["xiaoqiao"], title: "臥龍弔喪",
    since: 58,
    text: "周瑜死了，臨終長嘆：既生瑜，何生亮！孔明只帶趙雲和五百人，過江到柴桑弔喪。東吳眾將都想殺他，他在靈前奠酒，跪著讀祭文，哭得伏在地上起不來。大家反倒說：人人都講他們不和，看他這樣哭，想是公瑾自己量窄。孔明走到江邊，給一個人揪住：氣死周郎又來弔孝，欺東吳沒有人嗎？是龐統。兩人大笑。",
    act: {
@@ -1598,7 +1598,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "馬超大戰潼關",
   {
    room: "xdn_yingxian",
-   title: "張松獻圖",
+   people: ["zhangsong"], title: "張松獻圖",
    since: 58,
    text: "益州別駕張松身長不滿五尺，牙露鼻塌，懷裡藏著西川四十一州地圖，本來要獻給曹操。曹操嫌他醜，又嫌他嘴利，叫人亂棒打出。他過目不忘，把《孟德新書》看了一遍，從頭背到尾，曹操反把自己的書燒了。張松轉道荊州，劉備出郭三十里相迎，一連款待三天，絕口不提西川。張松把地圖拿了出來。",
    act: {
@@ -1616,7 +1616,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "張松獻圖",
   {
    room: "lk_path",
-   title: "趙雲截江奪阿斗",
+   people: ["sunfuren"], title: "趙雲截江奪阿斗",
    since: 58,
    text: "孫權趁劉備入川，派人騙妹妹說母親病重，接她帶阿斗回東吳。趙雲得信，沿江追了十幾里，跳上一條小漁船，頂著亂箭划近，一躍跳上大船。孫夫人喝道：你敢無禮！趙雲說：夫人要去便去，小主人要留下。他抱著孩子站在船頭，兩邊都近不得，張飛的船這時橫在江口。夫人走了，從此沒有再回來。",
    act: {
@@ -1676,7 +1676,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "張遼威震逍遙津",
   {
    room: "xd_palace",
-   title: "左慈擲杯戲曹操",
+   people: ["zuoci"], title: "左慈擲杯戲曹操",
    since: 58,
    text: "曹操進封魏王，大宴群臣。四十擔溫州柑子送到，剝開全是空殼，一個眇目跛足的老道剝，個個有肉。左慈在殿上要什麼變什麼：冬天的牡丹，松江的鱸魚，最後擲杯在空中，化作白鳩。曹操叫人拿他，他走進羊群裡，滿城都是眇一目跛一足的老道，一模一樣。曹操把三四百個都殺了，腔子裡飛出一道青氣，合成一個左慈，騎鶴拍手大笑。",
    quests: [
@@ -1697,7 +1697,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "定軍山",
   {
    room: "djs_camp",
-   title: "趙雲空營退曹兵",
+   people: ["zhangyi"], title: "趙雲空營退曹兵",
    since: 58,
    text: "黃忠去燒曹軍的糧，過了時候沒有回來。趙雲只帶幾十騎去找，在萬軍之中殺進殺出，把黃忠救了回來。曹操大軍追到寨前，張翼要關門，趙雲說不必，叫人偃旗息鼓，把寨門大開，自己單槍匹馬立在門外。曹兵疑心有伏，剛一後退，鼓聲大震，弓弩齊發，自相踐踏掉進漢水。劉備第二天來看，說：子龍一身都是膽也。",
    quests: [
@@ -1760,7 +1760,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "刮骨療毒",
   {
    room: "lk_ground",
-   title: "呂蒙白衣渡江",
+   people: ["lukou-zhouzi"], title: "呂蒙白衣渡江",
    since: 58,
    text: "呂蒙看見荊州沿江烽火臺嚴密，便裝病辭職，薦年輕沒有名聲的陸遜代替。陸遜寫了一封極其卑下的信去，關羽看完大笑，把荊州的兵調去打樊城。呂蒙把精兵藏在船艙裡，搖櫓的都穿商人的白衣，晝夜趕路，騙過烽火臺，一夜之間拿下荊州。他嚴令不許動百姓一草一木，同鄉借了人家一頂斗笠蓋鎧甲，也流著淚斬了。",
    act: {
@@ -1799,7 +1799,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "華佗與青囊書",
   {
    room: "xdn_zhiche",
-   title: "七步成詩",
+   people: ["caozhi"], title: "七步成詩",
    since: 58,
    text: "曹操死了，曹丕繼位，召弟弟曹植來，限他走七步作一首詩，題目是兄弟，卻不許說出「兄弟」兩個字，作不成就要他的命。曹植走了幾步，念出一首煮豆子的詩來：豆在鍋裡哭，豆萁在鍋下燒，原是一條根上長的，何苦這樣急。曹丕聽了，流下眼淚。他們的母親卞氏從殿後走出來：哥哥為什麼把弟弟逼成這樣？",
    act: {
@@ -1817,7 +1817,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "七步成詩",
   {
    room: "xdn_ting",
-   title: "曹丕篡漢",
+   people: ["caohuanghou"], title: "曹丕篡漢",
    since: 58,
    text: "曹丕逼獻帝禪位。華歆帶劍上殿，說歷數已盡，請陛下效法堯舜。獻帝哭道：高祖提三尺劍，傳了四百年，朕雖不才，也沒有過惡。曹洪、曹休來討玉璽，曹皇后罵自己的哥哥，把璽印擲在階下。曹丕三推三讓，築了一座受禪臺，百官山呼。獻帝降為山陽公，走的時候，天忽然刮起大風，沙石像雨一樣。",
    act: {
@@ -1835,7 +1835,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "曹丕篡漢",
   {
    room: "bjx_street",
-   title: "張飛遇害",
+   people: ["langzhong-caifeng"], title: "張飛遇害",
    since: 58,
    text: "關羽死後，張飛在閬中日夜號哭，一醉就鞭打士兵。他限部將范疆、張達三天內造好白旗白甲，全軍掛孝伐吳。兩人說期限太緊，給綁在樹上，各打了五十鞭：明日還沒有，殺你們示眾！那天夜裡，張飛又喝醉了，睡在帳中，睜著眼睛，鬍子豎著，兩人看了半天不敢動手，聽見鼾聲如雷，才走近去。那年張飛五十五歲。",
    act: {
@@ -1853,7 +1853,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "張飛遇害",
   {
    room: "xti_ground",
-   title: "火燒連營",
+   people: ["luxun"], title: "火燒連營",
    since: 58,
    text: "劉備為兩個弟弟報仇，起兵七十五萬伐吳，連勝數陣。孫權起用書生陸遜，眾老將不服。他只守不戰，從春天守到六月，蜀兵熬不過暑氣，把四十多座營寨移進樹林，連綿七百里。陸遜說：是時候了。每人帶一把茅草，順風放火，一夜之間七百里都燒了起來。劉備由趙雲救出，退進白帝城，身邊只剩一百多人。",
    act: {
@@ -1913,7 +1913,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "安居平五路",
   {
    room: "cs_fu",
-   title: "鄧芝油鼎說東吳",
+   people: ["chaisang-lusu"], title: "鄧芝油鼎說東吳",
    since: 58,
    text: "鄧芝到了東吳，孫權在殿前擺一口大鼎，燒滾了油，兩邊站一千武士。鄧芝整衣走進來，長揖不拜，大笑說：都說東吳多賢，誰想怕一個書生！孫權臉上掛不住，叫武士退下，請他坐了。鄧芝說完利害，撩起衣服就往鼎裡跳，孫權連忙攔住。後來兩國重新和好，十幾年沒有再打過仗。",
    act: {
@@ -1973,7 +1973,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "孔明收姜維",
   {
    room: "qss_zhen",
-   title: "武鄉侯罵死王朗",
+   people: ["wanglang"], title: "武鄉侯罵死王朗",
    since: 58,
    text: "魏國司徒王朗七十六歲，自請到陣前，說只要一席話，管教諸葛亮拱手來降。兩陣對圓，他說天命有歸。孔明在四輪車上大笑，說他世受漢恩，卻幫著奪漢家的天下，罪惡深重，天地不容，「皓首匹夫，蒼髯老賊，你即日將歸九泉，有什麼面目見二十四帝！」王朗氣滿胸膛，大叫一聲，撞下馬來死了。",
    act: {
@@ -1991,7 +1991,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "揮淚斬馬謖",
   {
    room: "qss_ground",
-   title: "隴上割麥",
+   people: ["longshang-laonong"], title: "隴上割麥",
    since: 58,
    text: "孔明再出祁山，軍糧不繼，隴上的麥子熟了，司馬懿也守在那裡。孔明叫人做了三輛一模一樣的四輪車，四個一模一樣的孔明，披髮仗劍的軍士在旁推車，今天在這邊出現，明天在那邊出現，追又追不上，慢慢走卻總在前面。魏兵當是神兵，閉門三天不敢出來。三萬蜀兵把麥子全割完，運到鹵城曬去了。",
    quests: [
@@ -2033,7 +2033,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "秋風五丈原",
   {
    room: "wzy_path",
-   title: "死諸葛嚇走生仲達",
+   people: ["yangyi"], title: "死諸葛嚇走生仲達",
    since: 58,
    text: "孔明死在五丈原，遺命不許發喪，照生前刻一個木像，坐在車上。司馬懿夜觀星象，知道他死了，領兵急追。追到山腳，一聲炮響，蜀兵回旗返鼓，樹影裡推出一輛四輪車，車上端坐的正是孔明，綸巾羽扇。司馬懿撥馬就逃，一口氣跑了五十里，摸著頭問：我的頭還在嗎？過了兩天才知道是木頭刻的。他苦笑：我能料他活，不能料他死。",
    act: {
@@ -2051,7 +2051,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "死諸葛嚇走生仲達",
   {
    room: "lyn_duanmen",
-   title: "司馬懿詐病賺曹爽",
+   people: ["lisheng"], title: "司馬懿詐病賺曹爽",
    since: 58,
    text: "曹爽當權，派李勝去看司馬懿病得怎樣。司馬懿披散頭髮坐在床上，兩個丫鬟扶著，把荊州聽成并州，喝粥時流得滿襟都是，指著兩個兒子說：我活不了幾天了，請大將軍多照看。李勝回去一說，曹爽大喜，陪天子出城掃墓去了。人剛走，司馬懿翻身上馬，關了洛陽城門。曹爽想了一夜，說：我不失做個富家翁。三族都沒有留下。",
    act: {
@@ -2069,7 +2069,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "司馬懿詐病賺曹爽",
   {
    room: "lyn_nangong",
-   title: "司馬昭之心",
+   people: ["caomao"], title: "司馬昭之心",
    since: 58,
    text: "曹髦做了七年天子，忍不下去，對三個大臣說：司馬昭之心，路人皆知，我不能坐著等他來廢。大臣一出門，就去報了信。他拔出劍，帶著三百多個宿衛、僮僕，吶喊著往南闕殺去。賈充喝道：司馬公養你們，為的就是今天！成濟一戟刺過去。那年曹髦二十歲。司馬昭哭了一場，把成濟的三族殺了，說是他自己的主意。",
    act: {
@@ -2129,7 +2129,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "鄧艾偷渡陰平",
   {
    room: "cdu_miao",
-   title: "劉諶哭祖廟",
+   people: ["liuchen"], title: "劉諶哭祖廟",
    since: 58,
    text: "鄧艾兵到，諸葛瞻父子戰死綿竹。後主聽了譙周的話，決定投降。五個兒子都沒有說話，只有第五子北地王劉諶厲聲說：姜維還在劍閣，城裡還有幾萬兵，應當父子君臣背城一戰，同死社稷，去見先帝！後主把他推出宮門。那天夜裡，劉諶到昭烈廟哭了一場，眼裡流出血來。第二天，後主把自己綁了，抬著棺材出了北門。",
    act: {
@@ -2147,7 +2147,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "劉諶哭祖廟",
   {
    room: "cdu_path",
-   title: "姜維一計害三賢",
+   people: ["zhonghui"], title: "姜維一計害三賢",
    since: 58,
    text: "後主下詔叫姜維投降，劍閣將士拔刀砍石，哭聲傳到幾十里外。姜維心生一計，假降鍾會，和他結為兄弟，挑撥他告鄧艾謀反，等鄧艾父子下了囚車，再勸他起兵據蜀。他暗中給後主寫信：請陛下忍耐幾天，臣要使日月幽而復明。正月十八，事洩兵變，姜維忽然心疼倒地，拔劍大喊：我計不成，是天命！那年他五十九歲。", quests: ["ep-gui"],
    act: {
@@ -2165,7 +2165,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "姜維一計害三賢",
   {
    room: "lyn_jiulou",
-   title: "樂不思蜀",
+   people: ["liushan"], title: "樂不思蜀",
    since: 58,
    text: "後主到了洛陽，封安樂公。司馬昭設宴，先演魏國的歌舞，蜀國舊臣都很難過；又叫蜀人演蜀地的樂曲，人人掉淚，只有後主嘻嘻笑笑。司馬昭問：很想念蜀地吧？他說：此間樂，不思蜀也。郤正悄悄教他，再問就要流淚說祖墳在蜀，無日不思。再問，他照著說了，沒有眼淚，便閉上眼睛。司馬昭說：怎麼像郤正的話？他睜開眼：正是他教的。",
    act: {
@@ -2183,7 +2183,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "穿雲關瘟㾮陣",
   {
    room: "tgn_ying",
-   title: "潼關痘神",
+   people: ["tongguan-junyi"], title: "潼關痘神",
    since: 58,
    text: "潼關守將余化龍有五個兒子，最小的余德從海外學藝回來，趁夜腳踏五色帕，把五斗毒痘撒進周營。第二天六十萬人全發了熱，滿身都是痘。楊戩再上火雲洞，神農給他三粒丹，又一種草，叫升麻。大家好了，只是臉上留下麻點。後來封神，余化龍做了痘神，專管人間時症。據說從此以後，種過的人，一輩子不再出第二回。",
    act: {

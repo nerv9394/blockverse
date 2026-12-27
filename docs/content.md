@@ -787,7 +787,7 @@ Owner: 「新建人物會不會有個夢回兩個宗師大戰，然後再開始�
 
 ## A chapter lived through (owner 2026-12-27: 「如果是想親歷就要詳細一點，要先拜訪過相關人物，有個背景，才觸發主劇，最好說書先生有簡介，在那發生什麼事，再去」)
 - Three steps on the page of a chapter (`sagaLinks` in main.ts): beforehand the storyteller says what the next is about, where, and whom to see (`sagaNextLine`); there, one listens to someone of `people` (`op: "hear"`, or any ordinary question to him), who tells the one thing nearest to the chapter, after the question put to him (`witnessSays`; where he has nothing on it, data/witness.ts); then 親歷這一回 (`playPage`), and at its end the small deed `act`. Reading never needs any of it, and the deed said in words is taken as before.
-- `src/shared/data/plays.ts`: who one is, how it came to this, two scenes with two ways each and a third that ends in the deed. Written so far: the whole of 三國 (100), 水滸 (74) and 西遊 (80), owner 2026-12-27; the way to add a batch: a Python table of zh and en, see any commit that touches plays.ts. A chapter without one is told by its own text. One is somebody who was there (a farm hand, an orderly, 陳宮, 曹操 himself); the ways change what one sees, never the story. After the original, in our own words.
+- `src/shared/data/plays.ts`: who one is, how it came to this, two scenes with two ways each and a third that ends in the deed. Written so far: the whole of 三國 (100), 水滸 (74), 西遊 (80) and 封神 (62), owner 2026-12-27; the way to add a batch: a Python table of zh and en, see any commit that touches plays.ts. A chapter without one is told by its own text. One is somebody who was there (a farm hand, an orderly, 陳宮, 曹操 himself); the ways change what one sees, never the story. After the original, in our own words.
 - `src/shared/data/keepers.ts`: a keeper for each of the 68 inns, teahouses, smithies, druggists and stores that stood empty (owner: 「所有客棧店都應該有 npc」); a table, one row each. Tested: no shop without anybody.
 
 ## 御獸 (owner 2026-12-27, yes to: catch a strange beast, raise it, ride it, let it fight for one)
@@ -817,4 +817,4 @@ the place tell), 後人的話 (what readers and critics say). Told by whoever li
 nobody lives), from the chapter's page or by asking 「這裡的傳說」; the storyteller tells those of chapters read. First hearing: potential +10 a piece.
 Only what is truly so of the histories may stand under 史; when in doubt, 說. Test: test/lore.test.mjs.
 
-Plays (data/plays.ts) written in full: 三國 100/100, 水滸 74/74, 西遊 80/80 (2026-12-27); the other books are told by the chapter's own text.
+Plays (data/plays.ts) written in full: 三國 100/100, 水滸 74/74, 西遊 80/80, 封神 62/62 (2026-12-27); the other books are told by the chapter's own text.

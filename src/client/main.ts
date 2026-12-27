@@ -2833,8 +2833,8 @@ function sagaLinks(s: SagaDef, c: SagaChapter): HTMLElement[] {
 }
 /** What one who was there has to tell of it. */
 function witnessPage(s: SagaDef, ch: number, id: string): void {
-  const c = s.chapters[ch]!, n = C.npcs.get(id)!, p = me(), ready = c.act && game.world.placeAt(p.x, p.y)?.room === c.room;
-  showSagaSheet(tr("《{0}》", tr(s.name)), [sagaEl("div", "note-title", n.name), sagaEl("div", "note-text saga-text", witnessSays(c, id))], [sagaButton(tr("‹ 回到這一回"), "", () => readSaga(s.id, ch)), ...(ready ? [sagaButton(tr("親歷這一回"), "primary", () => playPage(s, ch, 0))] : [])]);
+  const c = s.chapters[ch]!, n = C.npcs.get(id)!, says = witnessSays(c, id), p = me(), ready = c.act && game.world.placeAt(p.x, p.y)?.room === c.room;
+  showSagaSheet(tr("《{0}》", tr(s.name)), [sagaEl("div", "note-title", n.name), ...(says.asked ? [sagaEl("div", "note-meta", tr("你問起「{0}」。", says.asked))] : []), sagaEl("div", "note-text saga-text", says.told)], [sagaButton(tr("‹ 回到這一回"), "", () => readSaga(s.id, ch)), ...(ready ? [sagaButton(tr("親歷這一回"), "primary", () => playPage(s, ch, 0))] : [])]);
 }
 /** The chapter lived through, a page at a time: who one is, what happens, what one does, and at the last its own small deed. */
 function playPage(s: SagaDef, ch: number, i: number, came = ""): void {

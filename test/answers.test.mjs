@@ -1,6 +1,7 @@
 import test from "node:test";
 import { actKey, witnessSays, witnesses } from "../dist/shared/rules/saga.js";
 import { PLAYS } from "../dist/shared/data/plays.js";
+import { WITNESS } from "../dist/shared/data/witness.js";
 import assert from "node:assert/strict";
 import { C } from "../dist/shared/content.js";
 import { said } from "../dist/shared/i18n.js";
@@ -98,7 +99,8 @@ test("a chapter is lived through after one who was there has told of it, not bef
   // asked in the ordinary way it counts as well, for a book one follows
   m.sagas = { sanguo: 2 }; const d = g.npcs.get("anxi-duyou"); p.x = d.x; p.y = d.y; g.apply({ type: "ask", player: "p", target: "督郵", topic: "張飛" }, 0); assert.ok(m.heard.includes(actKey(s, 1)));
   // whoever stands for a chapter has something to say of it; every play belongs to a chapter and is long enough to be one
-  const keys = new Set(), mute = []; for (const b of C.sagas.list()) b.chapters.forEach((c, i) => { keys.add(actKey(b, i)); for (const id of witnesses(g, c)) if (witnessSays(c, id).length < 12) mute.push(`${c.title}: ${id}`); }); assert.deepEqual(mute, []);
+  const keys = new Set(), mute = []; for (const b of C.sagas.list()) b.chapters.forEach((c, i) => { keys.add(actKey(b, i)); for (const id of witnesses(g, c)) if (witnessSays(c, id).told.length < 12) mute.push(`${c.title}: ${id}`); }); for (const k of Object.keys(WITNESS)) { const [ch, id] = k.split("/"); assert.ok(keys.has(ch) && C.npcs.has(id) && LOCALE_EN.dict[WITNESS[k]], k); }
+  const monkey = witnessSays(C.sagas.get("xiyou").chapters[0], "huaguo-xiaoyao").told; assert.ok(monkey.includes("石猴") && !monkey.includes("五百年"), "of this chapter, not of what comes later"); assert.deepEqual(mute, []);
   for (const [k, x] of Object.entries(PLAYS)) { assert.ok(keys.has(k), k); assert.ok(x.beats.length >= 3 && x.beats.slice(0, -1).every((b) => b.ways.length >= 2) && [...x.open].length > 80, k); for (const line of [x.as, x.open, ...x.beats.flatMap((b) => [b.text, ...b.ways.flat()])]) assert.ok(LOCALE_EN.dict[line], line); }
 });
 

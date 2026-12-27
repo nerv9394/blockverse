@@ -1,6 +1,7 @@
 // 話本 (owner 2026-12-21: 「玩家可以當睇小說咁追蹤整個主劇情發生…劇情解謎不影響發展，任務不接不做沒影響」): follow a book
 // at the storyteller (`NpcDef.sagas`), then walk to the room of each chapter in turn to read it (`Martial.sagas`: book ->
 // chapters read). Reading changes nothing else: no experience, no money, no quests.
+import { WITNESS } from "../data/witness.js";
 import { C } from "../content.js";
 import type { Action, Game, Player, Result } from "../game.js";
 import { asWritten, said, t as tr } from "../i18n.js";
@@ -72,10 +73,22 @@ export function actKey(s: SagaDef, i: number): string { return `${s.id}:${asWrit
 /** Those of a chapter who are in this world and can tell of it (one who lies dead just now may be waited for no longer than that). */
 export const witnesses = (g: Game, c: SagaChapter): string[] => (c.people ?? []).filter((id) => C.npcs.has(id) && !!g.npcs.get(id) && !g.npcs.get(id)!.dead);
 export const heardOf = (p: Player, s: SagaDef, i: number): boolean => !!p.martial?.heard?.includes(actKey(s, i)) || !!p.martial?.acts?.includes(actKey(s, i));
-/** What one of them has to say of it: the answers that speak of what the chapter tells, or else the first he gives. */
-export function witnessSays(c: SagaChapter, id: string): string {
-  const n = C.npcs.get(id)!, all = Object.entries(n.ask ?? {}), of = all.filter(([k]) => k.replace(/^~/, "").split("|").some((w) => (c.title + c.text).toLowerCase().includes(w.toLowerCase()))), told = (of.length ? of : all.filter(([k]) => !k.startsWith("~"))).slice(0, 2).map(([, a]) => a);
-  return [n.chat?.[0], ...told].filter(Boolean).join("\n\n");
+/** What one of them has to say of it, and what one asked him: of all his answers the one nearest to what this chapter tells, by the words the two share. One only: two answers on different matters, one under the other,
+ *  read as two stories run together, and the second told what comes later (owner 2026-12-27: 「是不是兩篇混在一起了？」). */
+export function witnessSays(c: SagaChapter, id: string): { asked: string; told: string; near: number } {
+  const n = C.npcs.get(id)!, all = Object.entries(n.ask ?? {}).filter(([k]) => !k.startsWith("~")), low = (t: string): string => t.toLowerCase(), has = (t: string, w: string): boolean => low(t).includes(low(w));
+  const at = C.sagas.list().find((s) => s.chapters.includes(c)), kept = at && WITNESS[`${actKey(at, at.chapters.indexOf(c))}/${id}`]; if (kept) return { asked: "", told: tr(kept), near: 9 };
+  if (!all.length) return { asked: "", told: n.chat?.[0] ?? n.greet ?? "", near: 0 };
+  const book = C.sagas.list().find((s) => s.chapters.includes(c)), text = c.title + "。" + c.text, others = (book?.chapters ?? []).filter((x) => x !== c).map((x) => bits(x.title + "。" + x.text)), here = bits(text);
+  // a word only this chapter has weighs most, one that half the book has next to nothing
+  const worth = (b: string): number => 1 / (1 + others.filter((o) => o.has(b)).length);
+  const rank = ([k, a]: [string, string]): number => { const own = bits(a); let hit = 0; for (const b of own) if (here.has(b)) hit += worth(b); for (const w of k.split("|")) hit += has(c.title, w) ? 3 : has(c.text, w) ? 2 / (1 + (book?.chapters ?? []).filter((x) => x !== c && has(x.title + x.text, w)).length) : 0; return hit / Math.sqrt(own.size + 6); };
+  const [k, a] = all.reduce((x, y) => rank(y) > rank(x) ? y : x);
+  return { asked: k.split("|").find((w) => has(text, w)) ?? k.split("|")[0]!, told: a, near: rank([k, a]) };
+}
+/** The words of a text: pairs of characters, or in English whole words. */
+function bits(t: string): Set<string> {
+  const o = new Set<string>(); if (!/[\u4e00-\u9fff]/.test(t)) for (const w of t.toLowerCase().match(/[a-z']{4,}/g) ?? []) o.add(w); else for (const run of t.match(/[\u4e00-\u9fff]+/g) ?? []) for (let i = 0; i + 1 < run.length; i++) o.add(run.slice(i, i + 2)); return o;
 }
 /** p has talked with someone: the chapters he follows and has come to, and which this one can tell of, he now knows of. */
 export function sagaHeard(p: Player, id: string): void {

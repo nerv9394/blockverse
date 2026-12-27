@@ -43,7 +43,7 @@ import { FIRE_WOOD, fireAt, fireGround, noCamp } from "../shared/rules/camp.js";
 import { MATE_MAX, MATE_TOP, isHurt, mateKind, mateNeed, tameOdds, type Mate } from "../shared/rules/beasts.js";
 import { MATE_FOOD } from "../shared/data/mates.js";
 import { ACT_POT, actKey, heardOf, witnessSays, witnesses } from "../shared/rules/saga.js";
-import { PLAYS } from "../shared/data/plays.js";
+import type { Play } from "../shared/data/plays.js";
 import { performsOf } from "../shared/rules/body.js";
 import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
 import { rumours } from "../shared/rules/rumour.js";
@@ -2838,9 +2838,14 @@ function witnessPage(s: SagaDef, ch: number, id: string): void {
   const c = s.chapters[ch]!, n = C.npcs.get(id)!, says = witnessSays(c, id), p = me(), ready = c.act && game.world.placeAt(p.x, p.y)?.room === c.room;
   showSagaSheet(tr("《{0}》", tr(s.name)), [sagaEl("div", "note-title", n.name), ...(says.asked ? [sagaEl("div", "note-meta", tr("你問起「{0}」。", says.asked))] : []), sagaEl("div", "note-text saga-text", says.told)], [sagaButton(tr("‹ 回到這一回"), "", () => readSaga(s.id, ch)), ...(ready ? [sagaButton(tr("親歷這一回"), "primary", () => playPage(s, ch, 0))] : [])]);
 }
+/** The plays are long: fetched when a book is first opened, not with the game. */
+let plays: Record<string, Play> | undefined;
+const fetchPlays = (): Promise<unknown> => plays ? Promise.resolve() : import("../shared/data/plays.js").then((m) => { plays = m.PLAYS; });
 /** The chapter lived through, a page at a time: who one is, what happens, what one does, and at the last its own small deed. */
 function playPage(s: SagaDef, ch: number, i: number, came = ""): void {
-  const c = s.chapters[ch]!, play = PLAYS[actKey(s, ch)], who = witnesses(game, c)[0], beat = play?.beats[i];
+  // (if they cannot be had, the chapter is told by its own text)
+  if (!plays) { const go = (): void => { plays ??= {}; playPage(s, ch, i, came); }; void fetchPlays().then(go, () => { go(); plays = undefined; }); return; }
+  const c = s.chapters[ch]!, play = plays[actKey(s, ch)], who = witnesses(game, c)[0], beat = play?.beats[i];
   const para = (t: string, cls = "note-text saga-text"): HTMLElement => sagaEl("div", cls, t), body: HTMLElement[] = [para(tr("第 {0} 回・{1}", ch + 1, tr(c.title)), "note-title")];
   if (came) body.push(para(came));
   if (!i && !came) { if (play) body.push(para(tr("你是{0}。", tr(play.as)), "note-meta"), para(tr(play.open))); else body.push(para(tr("你閉上眼睛，再睜開，已經是那一天了。"), "note-meta"), para(tr(c.text)), ...(who ? [para(tr("（{0}說過的話，你還記得。）", C.npcs.get(who)!.name), "note-meta")] : [])); }
@@ -2854,6 +2859,7 @@ function playPage(s: SagaDef, ch: number, i: number, came = ""): void {
 function readSaga(id: string, ch: number): void {
   const s = C.sagas.get(id);
   if (!s) return;
+  fetchPlays().catch(() => undefined);
   const c = ch >= 0 ? s.chapters[ch] : undefined;
   const following = me().martial?.sagas?.[id] !== undefined;
   const body = [

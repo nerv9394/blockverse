@@ -601,6 +601,11 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   and its button stays for good. 傳聞 is a part of 指引 whatever is in hand: each opens the great map with a flag, the 座標, the word to say (`topicOf`; told straight, owner 2026-12-27) and 走過去;
   before the person the button says the word itself. Nobody who sleeps at this hour is named. 帶路 to an island leads to the one with a boat (`boatman`, from the records' `ferry`). A choice of a tale says on its
   button what one lacks (`choiceLacks`), and for a bare-handed bout one tap takes everything off (`bareHands`). A siege in hand shows its place. The ring on the winning way of a fight is under 8,000 again (`RINGED`).
+- From 50,000 to 300,000 (counted and walked 2026-12-28): the hours are as wanted (宗師 after 16 by fighting alone) and there is enough to wear; what was wrong was where things opened. Moved to where a third is won:
+  懸賞・馬腹 150,000 → 300,000 (and paid better), 猙 → 200,000, 黑衣刺客 and 諸懷 → 120,000, 蠱雕 → 80,000, 靈感大王 and 虎力大仙 → 70,000, 銀角大王 → 100,000. 夏侯淵 fought with his bare hands and lost to anybody: now a great blade,
+  30% at 150,000 and 60% at 200,000. A weapon in an NPC's hand tells far more than twenty levels do.
+  Three tales with a bout one may leave alone (data/late.ts, `lt-*`) where hardly any were: `lt-pi` 石頭上的虎皮 (185,000, 西遊記 黃風嶺), `lt-ming` 城外叫名字的人 (275,000, 封神 張桂芳), `lt-shi` 第十六顆石子 (340,000, 水滸 張清).
+  With five errands in hand 指引 says so, names no new ones, and lists what is in hand at any 經驗. A walk to a person goes on to where he is by then (`follow`), and carries on by itself where the way is long.
 - After the road, up to 3,000 經驗 (walked 2026-12-23): red leads once to the nearest one who would take him in (`masters` in advice.ts: never one who would refuse), then to 說書先生. 指引 lists 拜師 /
   練功 / 差事 (`nearWork`) / 故事 with names and 座標; the 軍師 names masters too; the book list says how far off each book begins.
 - 狸力 (450, w gate) and 犰狳 (700, e gate) with 王教頭's 翻地的狸力 and 裝睡的犰狳 fill the gap between 狌狌 (200) and 長右 (1000). 南門山賊 is offered from 800 經驗: at 200 it was lost 30 times of 30; at

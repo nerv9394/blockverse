@@ -1413,15 +1413,15 @@ function guideCard(note: string, held?: { t?: { x: number; y: number; name: stri
   const tip = trainTip(game, p, adviceCtx()), a = tip?.acts[0], followed = Object.keys(m.sagas ?? {}).some((id) => C.sagas.has(id));
   const teller = near(C.npcs.list().filter((n) => n.sagas && spot(n.id)).slice(0, 1).map((n) => ({ n })));
   // of whom one has heard, whatever is in hand: each is shown on the great map (walked 2026-12-27: with one errand held not a word of them, and only a 座標 to remember without)
-  const hearsay = m.exp >= BEGINNER ? rumours(game, p).filter((r) => !actives(m.quests).some((x) => C.quests.get(x.id)?.giver === r.npc)).slice(0, 3) : [];
+  const full = actives(m.quests).length >= QUEST_MAX, hearsay = m.exp >= BEGINNER && !full ? rumours(game, p).filter((r) => !actives(m.quests).some((x) => C.quests.get(x.id)?.giver === r.npc)).slice(0, 3) : [];
   // what is in hand, each with the way to it (walked 2026-12-26: only the first of three was told of, and red went round in circles at the storyteller's)
-  const inHand = young ? actives(m.quests).flatMap((x) => {
+  const inHand = actives(m.quests).flatMap((x) => {
     const q = C.quests.get(x.id), at = q && q.guide === undefined ? spotOf(x, q) : undefined;
     if (!q || !at) return [];
     if (at.x === p.x && at.y === p.y) return at.find ? [{ label: tr("搜索（{0}）", q.name), cls: "primary", onTap: () => { seekHere(at.find!); showMain(); } }] : at.dig ? [{ label: tr("挖{0}・{1}", tr(DIRS[at.dig].zh), at.name), cls: "primary", onTap: () => { run(`dig ${at.dig}`); showMain(); } }] : [];
     return [go({ x: at.x, y: at.y, name: "kill" in q.goal || game.questReady(p, x) ? at.name : q.name }, `${q.name}${tr("・")}${steps(at)}`)];
-  }) : [];
-  menuTitle = tr("指引"); sheetResult = ""; popNote = (inHand.length > 1 ? tr("手上有幾件事，按一件就往那裡走。該做什麼，看「任務」。") : note).replace(/^【[^】]*】|^\[[^\]]*\]\s*/, "");
+  });
+  menuTitle = tr("指引"); sheetResult = ""; popNote = (inHand.length > 1 ? tr("手上有幾件事，按一件就往那裡走。該做什麼，看「任務」。") : note).replace(/^【[^】]*】|^\[[^\]]*\]\s*/, "") + (full ? "\n" + tr("（手上已經有 {0} 件事，辦完一件，或在「任務」裡放下一件，才接得下新的。）", QUEST_MAX) : "");
   setChips([
     ...(held?.t ? [go(held.t, tr("帶路→{0}", held.t.name), "primary")] : []),
     ...sec(tr("手上的事"), inHand),
@@ -2102,7 +2102,7 @@ function hurryDrill(d: typeof drill): void {
   };
   window.setTimeout(go, 600);
 }
-function stopRepeat(): void { repeat = null; seek = null; drill = null; restTo = null; digWalk = null; clearTimeout(againTimer); if (walkGoal) { walkGoal = null; drawMap(); } }
+function stopRepeat(): void { follow = undefined; repeat = null; seek = null; drill = null; restTo = null; digWalk = null; clearTimeout(againTimer); if (walkGoal) { walkGoal = null; drawMap(); } }
 /** Commands that take a count of their own (學…十次, 買兩個, 打坐 30): never split into repeats. */
 const COUNTED = new Set(["learn", "practice", "buy", "sell", "dazuo", "tuna", "study", "deposit", "withdraw", "get", "drop", "give", "put"]);
 function leadVerb(line: string): string | null {
@@ -2223,12 +2223,20 @@ function digOn(): boolean {
   againTimer = window.setTimeout(() => { if (digWalk === g) run(line, false, true); }, 220);
   return true;
 }
+/** Whom the walk is to, if to a person. */
+let follow: { npc: string; left: number } | undefined;
 function walkOn(): boolean {
   const g = walkGoal;
   if (!g) return false;
   const p = me();
   const d = g.left-- > 0 ? pathStep(p.x, p.y, g.x, g.y, g.span) : null;
-  if (!d) { walkGoal = null; drawMap(); return true; }
+  if (!d) {
+    walkGoal = null; drawMap();
+    // he has gone on a few steps meanwhile, or the way was long (walked 2026-12-28: 磨勒 never was where one had been sent)
+    const f = follow, s = f && game.npcs.get(f.npc);
+    if (f && s && f.left > 0 && (s.x !== p.x || s.y !== p.y)) { walkTo(s.x, s.y, true); if (walkGoal) follow = { npc: f.npc, left: f.left - 1 }; }
+    return true;
+  }
   againTimer = window.setTimeout(() => { if (walkGoal === g) run(d, false, true); }, 200);
   return true;
 }
@@ -2516,7 +2524,7 @@ function sayAtlas(): void {
   } else if (heard && game.npcs.has(heard.npc)) {
     const s = game.npcs.get(heard.npc)!, n = C.npcs.get(heard.npc)!, place = game.world.placeAt(s.x, s.y)?.text?.name ?? "";
     text = tr("聽說{0}近來有心事：在{1}，{2}（{3}）。", n.name, place, coordText(heard.x, heard.y), bearing(heard.x, heard.y)) + "\n" + (heard.quest.askTopic ? tr("跟他提一提「{0}」。", topicOf(heard.quest)) : tr("問問他「任務」。")) + (n.night === true ? tr("他夜裡才出來。") : "");
-    chip(tr("走過去"), "primary", () => { $("atlasSheet").hidden = true; out(tr("（帶路：往{0}去，{1}）", n.name, bearing(s.x, s.y)), "sys"); walkTo(s.x, s.y, true); showMain(); });
+    chip(tr("走過去"), "primary", () => { $("atlasSheet").hidden = true; out(tr("（帶路：往{0}去，{1}）", n.name, bearing(s.x, s.y)), "sys"); walkTo(s.x, s.y, true); if (walkGoal) follow = { npc: heard!.npc, left: 4 }; showMain(); });
   } else text = p.martial?.atlas ? tr("拖動看四周，按地名看詳情。實心的去過，空心的沒有。") : tr("走到哪裡，圖就畫到哪裡。想要一張畫好的，聽說清風茶館有個老人在畫。");
   if (!m) for (const q of goals.slice(0, 2)) chip(tr("⚑ {0}", q.name), "", () => { sight.x = q.x; sight.y = q.y; paintAtlas(); $("atlasSay").textContent = goalText1(q); });
   $("atlasSay").textContent = text;

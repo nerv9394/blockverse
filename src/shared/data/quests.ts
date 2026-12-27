@@ -1629,7 +1629,7 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 600, pot: 200, virtue: 15 },
   },
   {
-    id: "tt-linggan", name: "通天河除妖", giver: "chencheng", askTopic: "靈感大王|河神|祭賽", minExp: 50_000,
+    id: "tt-linggan", name: "通天河除妖", giver: "chencheng", askTopic: "靈感大王|河神|祭賽", minExp: 70_000,
     intro: "陳澄連連作揖：「那妖精夜裡才來廟裡受祭，好漢千萬小心！」",
     done: "陳家莊上下歡天喜地，把一對兒女抱出來給你磕頭。陳澄捧出一盤銀子：「小小謝禮，不成敬意！」",
     goal: { kill: { npc: "linggandawang", count: 1 } },
@@ -1746,14 +1746,14 @@ export const QUESTS: QuestDef[] = [
   },
   // ---------- errands of the places added in world generations 47-50 ----------
   {
-    id: "pd-yinjiao", name: "平頂山除妖", giver: "pingding-shanshen", askTopic: "大王|銀角|葫蘆", minExp: 80_000,
+    id: "pd-yinjiao", name: "平頂山除妖", giver: "pingding-shanshen", askTopic: "大王|銀角|葫蘆", minExp: 100_000,
     intro: "山神千恩萬謝：「千萬記住，他叫你的名字，你可別答應！」",
     done: "山神喜得直搓手：「好漢除了銀角，小神這差事總算不用當了！這是山裡長的一點東西，不成敬意。」",
     goal: { kill: { npc: "yinjiao", count: 1 } },
     reward: { exp: 5000, pot: 1500, virtue: 15, item: { id: "lingzhi", count: 3 } },
   },
   {
-    id: "ccg-huli", name: "車遲國鬥法", giver: "chechi-seng", askTopic: "大仙|國師|虎力", minExp: 50_000,
+    id: "ccg-huli", name: "車遲國鬥法", giver: "chechi-seng", askTopic: "大仙|國師|虎力", minExp: 70_000,
     intro: "苦役僧跪下磕頭：「那大仙會些妖法，施主小心！」",
     done: "五百個和尚扔下車子，歡呼起來。苦役僧捧著一包銀子：「這是大家湊的，施主收下吧。」",
     goal: { kill: { npc: "huli", count: 1 } },
@@ -3814,7 +3814,7 @@ export const QUESTS_MORE: QuestDef[] = [
     reward: { money: 6000, exp: 900, pot: 450 },
   },
   {
-    id: "bounty-gudiao", name: "懸賞・蠱雕", giver: "butou", prize: "diaojiaoqiang", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 50_000,
+    id: "bounty-gudiao", name: "懸賞・蠱雕", giver: "butou", prize: "diaojiaoqiang", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 80_000,
     intro: "捕頭撕下一張海捕文書交給你：「蠱雕，1隻（個）。拿下了回來領賞。」",
     done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
     goal: { kill: { npc: "gudiao", count: 1 } },
@@ -3828,32 +3828,32 @@ export const QUESTS_MORE: QuestDef[] = [
     reward: { money: 12000, exp: 1600, pot: 800 },
   },
   {
-    id: "bounty-zhuhuai", name: "懸賞・諸懷", giver: "butou", prize: "sijiaokui", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 80_000,
+    id: "bounty-zhuhuai", name: "懸賞・諸懷", giver: "butou", prize: "sijiaokui", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 120_000,
     intro: "捕頭撕下一張海捕文書交給你：「諸懷，1隻（個）。拿下了回來領賞。」",
     done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
     goal: { kill: { npc: "zhuhuai", count: 1 } },
     reward: { money: 10000, exp: 1700, pot: 850 },
   },
   {
-    id: "bounty-zheng", name: "懸賞・猙", giver: "butou", prize: "jishichui", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 150_000,
+    id: "bounty-zheng", name: "懸賞・猙", giver: "butou", prize: "jishichui", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 200_000,
     intro: "捕頭撕下一張海捕文書交給你：「猙，1隻（個）。拿下了回來領賞。」",
     done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
     goal: { kill: { npc: "zheng", count: 1 } },
     reward: { money: 14000, exp: 2300, pot: 1150 },
   },
   {
-    id: "bounty-cike", name: "懸賞・黑衣刺客", giver: "butou", prize: "wushengren", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 100000,
+    id: "bounty-cike", name: "懸賞・黑衣刺客", giver: "butou", prize: "wushengren", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 120_000,
     intro: "捕頭撕下一張海捕文書交給你：「黑衣刺客，1隻（個）。拿下了回來領賞。」",
     done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
     goal: { kill: { npc: "cike", count: 1 } },
     reward: { money: 18000, exp: 2600, pot: 1300 },
   },
   {
-    id: "bounty-mafu", name: "懸賞・馬腹", giver: "butou", prize: "mafujia", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 150_000,
+    id: "bounty-mafu", name: "懸賞・馬腹", giver: "butou", prize: "mafujia", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 300_000,
     intro: "捕頭撕下一張海捕文書交給你：「馬腹，1隻（個）。拿下了回來領賞。」",
     done: "捕頭驗過之後，把賞銀點給你：「好手段！」",
     goal: { kill: { npc: "mafu", count: 1 } },
-    reward: { money: 18000, exp: 3000, pot: 1500 },
+    reward: { money: 24000, exp: 4500, pot: 2250 },
   },
   {
     id: "bounty-zhuyan", name: "懸賞・朱厭", giver: "butou", prize: "chizulv", askTopic: "懸賞|海捕|賞金", repeat: true, minExp: 4_000,

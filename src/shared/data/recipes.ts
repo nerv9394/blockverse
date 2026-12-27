@@ -6,6 +6,8 @@ export const RECIPES: Recipe[] = [
   { id: "floor",  inputs: { planks: 2 },            output: { item: "floor",  count: 2 }, skill: "carpentry", level: 1 },
   { id: "brick",  inputs: { stone: 2 },             output: { item: "brick",  count: 1 }, skill: "masonry", level: 1 },
   { id: "glass",  inputs: { sand: 2, iron: 1 },     output: { item: "glass",  count: 2 }, skill: "masonry", level: 5 },
+  // (owner 2026-12-27: a bed for the open country; anyone can sew it)
+  { id: "shuidai", inputs: { goupi: 2 },            output: { item: "shuidai", count: 1 } },
 ];
 // the smithy's work, if you bring your own iron
 RECIPES.push(

@@ -798,3 +798,6 @@ Owner: 「新建人物會不會有個夢回兩個宗師大戰，然後再開始�
 
 ## Learnt where it is needed (owner 2026-12-27: 「八仙過海如何過」「那就順便在同一地方學」)
 An errand that takes an art names its teacher in `QuestDef.seek`; the teacher should live at the spot, not across the world. 八仙過海: 珠娘 on the beach under 蓬萊閣 teaches 水性 to anyone (20 levels cost about 220 potential); then straight north from the sand, 3 氣 a stroke.
+
+## 露宿 (owner 2026-12-27: 「合成可合睡袋，在野外可以睡覺，但要生火」)
+`rules/camp.ts`: 睡袋 (`ItemDef.bedroll`; two 狗皮, no craft needed, not used up) and a fire (`campfire`, 生火: two 木頭 on open ground, burns 72 heartbeats, half in rain, `Game.fires`, saved). With both, `sleep` works as at an inn, for nothing. Beasts do not spring at one beside a fire.

@@ -38,6 +38,7 @@ import { armyRules, armyTick } from "./rules/army.js";
 import { cricketRules } from "./rules/cricket.js";
 import { diceRules } from "./rules/dice.js";
 import { fishingRules } from "./rules/fishing.js";
+import { campRules, fireAt, firesBurn, noCamp } from "./rules/camp.js";
 import { beastRules, holdBack, mateLearns, rideGives } from "./rules/beasts.js";
 import { journeyTick, noteStation, travelRules } from "./rules/travel.js";
 import { allyRules, allyTick, part, ALLY_HEALS, allyFell } from "./rules/ally.js";
@@ -82,6 +83,8 @@ export type Action =
   | { type: "tuna"; player: string; amount: number }
   /** A sleep at an inn (NpcDef.lodge) or under one's master's roof. */
   | { type: "sleep"; player: string }
+  /** Light a fire where one stands, or feed it (rules/camp.ts). */
+  | { type: "campfire"; player: string }
   /** Stop 打坐 / 吐納 (and, later, fighting). */
   | { type: "halt"; player: string }
   /** Sent by the host when a guest's link breaks or comes back (never by guests). */
@@ -466,6 +469,7 @@ export interface SaveData {
   npcs?: NpcState[];
   /** v5: things on the ground, by tile key, and locked doors. */
   ground?: [string, Record<string, number>][];
+  fires?: [string, number][];
   locks?: string[];
   searched?: [string, number][];
   /** Dug natural tiles and the time they grow back. */
@@ -515,6 +519,8 @@ export class Game {
   readonly npcs = new Map<string, NpcState>();
   /** Things lying on the ground, by tile key. */
   readonly ground = new Map<string, Record<string, number>>();
+  /** Fires in the open, by tile key: burning until then (rules/camp.ts). */
+  readonly fires = new Map<string, number>();
   /** Locked doors, by tile key. */
   readonly locks = new Set<string>();
   /** What pawnshops sell again: NPC id -> item -> count. */
@@ -866,12 +872,14 @@ export class Game {
         this.secretCheck(p, tr("睡"));
         if (waiting() > was) return { ok: true, message: tr("你躺了下來，閉上眼睛……") };
         const home = here.find((n) => n.def.id === mm.master), inn = home ? undefined : here.find((n) => bedPrice(n.def) !== undefined);
-        if (!home && !inn) return { ok: false, message: tr("這裡沒有地方可以睡。客店、車馬行，還有自己師父那裡，都有床鋪。") };
+        const out = !home && !inn, cold = out ? noCamp(this, p) : undefined;
+        if (cold) return { ok: false, message: cold };
         if (mm.jing.cur >= mm.jing.eff && mm.qi.cur >= mm.qi.max && mm.shen.cur >= mm.shen.eff) return { ok: false, message: tr("你精神正好，躺下也睡不著。") };
         const price = inn ? bedPrice(inn.def)! : 0;
         if (mm.money < price) return { ok: false, message: tr("住一晚要 {0}，你身上的錢不夠。", formatMoney(price)) };
         mm.money -= price;
         mm.busy = { kind: "sleep", left: home ? HOME_SLEEP_TICKS : SLEEP_TICKS };
+        if (out) { this.room(p, tr("{0}在火邊鋪開睡袋，鑽了進去。", p.name)); return { ok: true, message: tr("你在火邊鋪開睡袋，鑽了進去。柴火劈啪響著，四周的聲音越來越遠……") }; }
         this.room(p, tr("{0}找了張床鋪躺下，不一會兒就睡著了。", p.name));
         return { ok: true, message: home ? tr("你在{0}這裡找了個角落躺下，一閉眼就睡著了。", home.def.name) : tr("你付了 {0}，要了一間房，倒頭就睡。", formatMoney(price)) };
       }
@@ -1526,12 +1534,13 @@ export class Game {
         return { ok: true, message: `+${r.output.count} ${C.items.get(made)?.name}${notes.length ? `\n${notes.join("\n")}` : ""}` };
       }
     }
-    return awayRules(this, p, a) ?? itemRules(this, p, a) ?? gearRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? beastRules(this, p, a) ?? throneRules(this, p, a) ?? sagaRules(this, p, a) ?? recallRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
+    return awayRules(this, p, a) ?? itemRules(this, p, a) ?? gearRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? beastRules(this, p, a) ?? campRules(this, p, a) ?? throneRules(this, p, a) ?? sagaRules(this, p, a) ?? recallRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */
   private heartbeat(): void {
     this.time += 1;
+    if (this.fires.size) firesBurn(this);
     this.rolls = 0; // each heartbeat rolls the same dice whether ticks came one by one or merged
     const c = clockAt(this.time);
     const news = c.shichen !== clockAt(this.time - 1).shichen ? shichenNews(c.shichen) : undefined;
@@ -2059,7 +2068,7 @@ export class Game {
       const m = (s.m ??= this.martialOf(def));
       atEase(m);
       recover(m, npcAttrs(def), this.time, hurtPools(m));
-      const preyHere = () => [...this.players.values()].find((p) => p.character && p.martial && !p.martial.faint && !p.martial.hidden && !p.away && p.x === s.x && p.y === s.y && !sagaGuest(this, p));
+      const preyHere = () => [...this.players.values()].find((p) => p.character && p.martial && !p.martial.faint && !p.martial.hidden && !p.away && p.x === s.x && p.y === s.y && !sagaGuest(this, p) && !(def.beast && fireAt(this, p.x, p.y))); // (beasts fear a fire)
       // a beast with someone to bite stays put; otherwise it may roam
       if (def.wander && !s.ally && !m.fight && !m.faint && !m.stun && this.about(def, s) && !(def.aggressive && preyHere()) && !inTalk(this, s)) this.wander(s, def);
       if (!def.aggressive || m.fight || m.faint || m.stun) continue;
@@ -2322,6 +2331,7 @@ export class Game {
       imports: [...this.imports],
       time: this.time,
       ground: [...this.ground.entries()].map(([k, v]) => [k, { ...v }]),
+      ...(this.fires.size ? { fires: [...this.fires.entries()] } : {}),
       locks: [...this.locks],
       searched: [...this.searched.entries()],
       regrow: [...this.regrow.entries()],
@@ -2351,6 +2361,7 @@ export class Game {
     for (const h of data.imports ?? []) g.imports.add(h);
     g.time = data.time ?? 0;
     for (const [k, pile] of data.ground ?? []) g.ground.set(k, Object.fromEntries(Object.entries(pile).filter(([id]) => C.items.has(id))));
+    for (const [k, t] of data.fires ?? []) g.fires.set(k, t);
     for (const k of data.locks ?? []) g.locks.add(k);
     for (const [k, t] of data.searched ?? []) g.searched.set(k, t);
     for (const [k, t] of data.regrow ?? []) g.regrow.set(k, t);

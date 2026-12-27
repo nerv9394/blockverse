@@ -396,6 +396,8 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     }
     case "sleep":
       return { kind: "action", action: { type: "sleep", player } };
+    case "campfire":
+      return { kind: "action", action: { type: "campfire", player } };
     case "exert":
       return { kind: "action", action: { type: "exert", player } };
     case "list":

@@ -101,6 +101,8 @@ export interface ItemDef {
   places: string | null;
   /** What there is to say of it. */
   desc?: string;
+  /** One can sleep out in it, beside a fire (rules/camp.ts). */
+  bedroll?: boolean;
   /** A weapon: which basic skill it is used with ("sword", "blade") and how much damage it adds. */
   weapon?: { kind: string; damage: number };
   /** Armour: damage taken is reduced by this much. */

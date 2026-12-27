@@ -39,6 +39,7 @@ import { FLY_NEILI, aloft } from "../shared/rules/xian.js";
 import { effLevel, canRaise } from "../shared/martial.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
 import { hostRoom, joinRoom, joinServerRoom, newRoomCode, peerAvailable, roomServer } from "./net.js";
+import { FIRE_WOOD, fireAt, fireGround, noCamp } from "../shared/rules/camp.js";
 import { MATE_MAX, MATE_TOP, isHurt, mateKind, mateNeed, tameOdds, type Mate } from "../shared/rules/beasts.js";
 import { MATE_FOOD } from "../shared/data/mates.js";
 import { ACT_POT, actKey, heardOf, witnessSays, witnesses } from "../shared/rules/saga.js";
@@ -640,7 +641,7 @@ function hereSig(): string {
   const folk = game.npcsAt(p.x, p.y).map((n) => n.def.id).sort().join(",");
   const others = [...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y && o.character && !o.gone).map((o) => `${o.id}${o.stand ? "=" : o.away ? "~" : ""}`).sort().join(",");
   const pile = JSON.stringify(game.ground.get(`${p.x},${p.y}`) ?? {});
-  return `${p.x},${p.y}|${folk}|${others}|${pile}`;
+  return `${p.x},${p.y}|${folk}|${others}|${pile}|${fireAt(game, p.x, p.y) > 0}`;
 }
 function refreshHere(): void {
   if (!me()?.character || wizard || walkGoal) return;
@@ -738,6 +739,7 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   if (v.around) out(v.around, "sys around");
   const details = v.scene ? Object.keys(v.scene.details) : [];
   if (details.length) tapRow(tr("仔細看看："), details.map((d) => ({ text: d, onTap: () => run(`look ${d}`) })), "sys");
+  if (fireAt(game, p.x, p.y)) out(tr("旁邊燒著一堆火。"), "sys fire");
   const pile = Object.entries(game.ground.get(`${p.x},${p.y}`) ?? {});
   if (pile.length) tapRow(tr("地上有："), pile.map(([id, n]) => {
     const name = C.items.get(id)?.name ?? id;
@@ -3119,6 +3121,8 @@ function mainChips(): Chip[] {
   if (eat) now.push(lead ? { ...eat, cls: "" } : eat); // beside 帶路 a small one, so both are in sight
   // worn out where there is a bed
   else if (!m.fight && !m.busy && !drill && m.jing.cur < Math.min(30, m.jing.max * 0.3) && folkHere(p).some((n) => n.id === m.master || (bedPrice(n) !== undefined && m.money >= bedPrice(n)!))) now.push(cmd(folkHere(p).some((n) => n.id === m.master) ? tr("在師父家歇宿") : tr("睡一覺"), "sleep", lead ? "" : "primary"));
+  // by one's own fire, with a bedroll
+  else if (!m.fight && !m.busy && !drill && fireAt(game, p.x, p.y) && m.jing.cur < m.jing.eff * 0.8 && !noCamp(game, p)) now.push(cmd(tr("露宿"), "sleep", lead ? "" : "primary"));
   // a beginner always has the way shown, also with an errand in hand that is not walked to
   if (!m.fight && !m.battle && !drill && (actives(m.quests).length ? !(lead && nextGuideHeld(m)) && m.exp < 50_000 : !!nextGuide() || m.exp < 50_000)) now.push(cmd(tr("指引"), "guide", m.exp < BEGINNER && !now.some((x) => x.cls?.includes("primary")) ? "primary" : ""));
   return now;
@@ -3260,6 +3264,11 @@ function restChips(): void {
   const med = have.filter((it) => it.food!.heal || it.food!.cure).map(one((n) => tr("敷{0}", n))), food = have.filter((it) => !it.food!.heal && !it.food!.cure).map(one((n) => tr("吃{0}", n)));
   if (!med.length && !food.length && m.neili < 20) popNote += tr("\n身上沒有吃的，也沒有藥。站著不動，氣和精也會慢慢回復；到客店、車馬行或者自己師父那裡睡一覺，回得最快。");
   const bed = folkHere(p).some((n) => n.id === m.master || bedPrice(n) !== undefined) ? [{ label: folkHere(p).some((n) => n.id === m.master) ? tr("在師父家歇宿") : tr("睡一覺"), onTap: () => { run("sleep"); showMain(); } }] : [];
+  // out in the open: a fire, and a bedroll beside it
+  if (!bed.length && !m.fight && !noCamp(game, p)) bed.push({ label: tr("鋪開睡袋睡一覺"), onTap: () => { run("sleep"); showMain(); } });
+  const burn = fireAt(game, p.x, p.y);
+  if (!m.fight && fireGround(game, p.x, p.y) && burn < 36 && (p.inventory.wood ?? 0) >= FIRE_WOOD) bed.push({ label: burn ? tr("添柴（木頭 {0}）", FIRE_WOOD) : tr("生火（木頭 {0}）", FIRE_WOOD), onTap: keep("campfire") });
+  else if (!bed.length && fireGround(game, p.x, p.y)) popNote += "\n" + noCamp(game, p);
   setChips([...sec(tr("歇息"), bed), ...sec(tr("藥"), med), ...sec(tr("吃的"), food), ...sec(tr("內功"), m.neili >= 20 ? [{ label: tr("運氣療傷"), onTap: keep("exert") }] : []), back]);
 }
 

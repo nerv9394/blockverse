@@ -15,7 +15,9 @@ export interface Mate { kind: string; lv: number; pts: number; fed?: number; hur
 export const MATE_MAX = 3, MATE_TOP = 10, MATE_HEAL = 900, FED_FOR = 300;
 /** Too strong yet to be won over above this share of its 氣. */
 export const TAME_BELOW = 0.4;
-export const mateKind = (id: string) => MATES.find((x) => x.id === id);
+/** What kind a beast is: one of a 獸穴 is as good as the one of the book. */
+export const kindOf = (id: string): string => C.npcs.get(id)?.den ?? id;
+export const mateKind = (id: string) => MATES.find((x) => x.id === kindOf(id));
 export const mateNeed = (lv: number): number => 4 * lv;
 export const isHurt = (g: Game, b: Mate): boolean => (b.hurt ?? 0) > g.time;
 
@@ -35,8 +37,8 @@ export function tameOdds(m: Martial, foe: Martial): number {
 
 /** One who could keep this beast and has 獸糧 with him does not strike it dead where it lies, unless an errand wants it dead (a strong hand killed it before one could throw anything). */
 export function holdBack(g: Game, a: Fighter, d: Fighter): void {
-  const p = g.players.get(a.id), m = p?.martial, def = C.npcs.get(d.id); if (!p || !m || !def || !mateKind(d.id) || !p.inventory[MATE_FOOD] || m.beasts?.some((b) => b.kind === d.id) || (m.beasts?.length ?? 0) >= MATE_MAX) return;
-  if (actives(m.quests).some((x) => { const q = C.quests.get(x.id)?.goal; return !!q && "kill" in q && q.kill.npc === d.id; })) return;
+  const p = g.players.get(a.id), m = p?.martial, def = C.npcs.get(d.id); if (!p || !m || !def || !mateKind(d.id) || !p.inventory[MATE_FOOD] || m.beasts?.some((b) => b.kind === kindOf(d.id)) || (m.beasts?.length ?? 0) >= MATE_MAX) return;
+  if (actives(m.quests).some((x) => { const q = C.quests.get(x.id)?.goal; return !!q && "kill" in q && q.kill.npc === kindOf(d.id); })) return;
   for (const s of g.npcs.values()) if (s.ally === p.id && s.m?.fight?.target === d.id) delete s.m.fight;
   delete m.fight; d.m.faint = DOWN; g.emit({ to: p.id, text: tr("你收了手。{0}倒在地上喘氣，看著你手裡的獸糧。現在可以馴服牠。", def.name) });
 }
@@ -95,7 +97,7 @@ function tame(g: Game, p: Player, word: string): Result {
   const m = p.martial!, f = g.findTarget(p, word), s = f && g.npcs.get(f.id), def = s && C.npcs.get(s.id);
   if (!f || !s || !def) return { ok: false, message: tr("這裡沒有這隻獸。") };
   if (!mateKind(def.id) || s.dare) return { ok: false, message: def.beast ? tr("{0}看你的眼神，不像肯跟人走的樣子。", def.name) : tr("{0}可不是能養的。", def.name) };
-  if (m.beasts?.some((x) => x.kind === def.id)) return { ok: false, message: tr("你已經養了一隻{0}了。", def.name) };
+  if (m.beasts?.some((x) => x.kind === kindOf(def.id))) return { ok: false, message: tr("你已經養了一隻{0}了。", def.name) };
   if ((m.beasts?.length ?? 0) >= MATE_MAX) return { ok: false, message: tr("你最多養三隻。先放走一隻吧。") };
   if (!p.inventory[MATE_FOOD]) return { ok: false, message: tr("你沒有獸糧。青石鎮東門外養獸的阿木有賣。") };
   if (f.m.fight && f.m.fight.target !== p.id && m.fight?.target !== s.id) return { ok: false, message: tr("牠正跟別人打著呢。") };
@@ -103,7 +105,7 @@ function tame(g: Game, p: Player, word: string): Result {
   if (--p.inventory[MATE_FOOD]! <= 0) delete p.inventory[MATE_FOOD];
   if (g.rand() >= odds) { g.room(p, tr("{0}把一把獸糧丟給{1}，牠吃了，還是齜著牙。", p.name, def.name)); return { ok: true, message: tr("{0}把獸糧吃了，還是朝你齜著牙。牠不服氣。再累牠一點，或者再試一次。", def.name) }; }
   for (const id of [...g.players.keys(), ...g.npcs.keys()]) { const o = g.fighter(id); if (o?.m.fight?.target === s.id) delete o.m.fight; }
-  gone(s, def); (m.beasts ??= []).push({ kind: def.id, lv: 1, pts: 0, fed: g.time }); g.room(p, tr("{0}蹲下來，{1}慢慢走過去，把頭放在他手裡。", p.name, def.name));
+  gone(s, def); (m.beasts ??= []).push({ kind: kindOf(def.id), lv: 1, pts: 0, fed: g.time }); g.room(p, tr("{0}蹲下來，{1}慢慢走過去，把頭放在他手裡。", p.name, def.name));
   return { ok: true, message: tr("{0}慢慢低下頭，把獸糧吃完，聞了聞你的手，跟在你後面不走了。\n（馴服了！在「更多→異獸」裡叫牠出來、餵牠{1}。）", def.name, mateKind(def.id)!.seat ? tr("、騎牠") : "") };
 }
 function gone(s: NpcState, def: NpcDef): void { delete s.m; s.dead = def.respawn ?? 90; }

@@ -6075,6 +6075,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你把手攏在嘴邊，放開嗓子。那聲音撞在對面的崖壁上，一重一重地回來，第一聲是你，第二聲像你爹，第三聲，像一個很老很老的人。你又喊了一次，笑了。山也笑了。	You put your hands to your mouth and let your voice go. It strikes the cliff across the way and comes back, one fold after another: the first is you, the second is like your father, and the third like someone very, very old. You call once more, and laugh. The hill laughs too.
 你把手放開。火苗站了一會兒，像是認得路似的，自己滅了。「好，」丞相說，「不勉強它了。」	You take your hands away. The flame stands for a moment and then goes out by itself, as if it knew the way. 'Good,' says the Chancellor. 'We will not make it stay.'
 你把數目說了，說得很輕。簾子後頭，九姑的笑聲斷在一半，六姑沒有接下去，小孩不哭了，貓也不叫了。	You say the number, very softly. Behind the curtain Ninth Aunt's laugh breaks off in the middle. Sixth Aunt does not take it up. The child has stopped crying, and the cat is silent.
+你把新的柴添了進去，火又旺了起來。	You put the new wood on, and the fire leaps up again.
 你把東西收了回去。	You put it away again.
 你把果肉埋在那塊平的石頭旁邊，把核洗乾淨，包好。走的時候，你在石頭上躺了一下，閉上眼睛。睡著了很好。醒來，更好。	You bury the fruit beside the flat stone, and wash the stones of it, and wrap them up. Before you go you lie down there for a moment and shut your eyes. It is good to sleep. It is better to wake up.
 你把柑子端上去，王上親自剝了一個，空的，只有殼，沒有肉。再剝一個，也是空的。這時候門吏進來說，有個叫左慈的道人求見。他走進來，拿起一個，剝開，肉滿滿的，很甜。	You carry the oranges in. The King peels one himself. It is empty, all rind and no fruit. He peels another, and that is empty too. Then the doorkeeper comes in: a Taoist named Zuo Ci asks to be seen. He walks in, takes one, peels it, and it is full, and very sweet.
@@ -6330,6 +6331,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你用炭在桌子上畫，這裡有藤，這裡有一棵歪松樹，可以踩，再上去，就要看運氣了。解寶看得很仔細，解珍在旁邊吃你的栗子：「跟我們那邊的山，差不多。」	You draw it on the table with charcoal. There's creeper here, and here a leaning pine that will bear a foot. Above that it is luck. Xie Bao studies it with care. Xie Zhen is eating your chestnuts beside him. "It's much like our hills at home," says he.
 你用盡力氣拉。山坡上一聲炮響，有人喊：「騎白馬的就是劉備！射！」原來他們等的，不是他。箭像蝗蟲一樣，都朝著白馬來。	You pull with all your might. A gun sounds from the slope, and somebody shouts: "The one on the white horse is Liu Bei! Shoot!" So it was not he that they were waiting for. The arrows come like locusts, all toward the white horse.
 你用石頭圍了一圈，把柴架好，火舌慢慢舔了上來，四周一下子暖了。	You lay a ring of stones and stack the wood. The flames lick up slowly, and all at once it is warm about you.
+你用石頭圍了一圈，把營火架好，火舌慢慢舔了上來，四周一下子暖了。	You lay a ring of stones and set the campfire in it. The flames lick up slowly, and all at once it is warm about you.
 你甩出魚線，等了半天，浮子一動也不動。	You cast your line and wait a long while, and the float never stirs.
 你畫出來像個饅頭。王冕看了說：「我第一朵，像個包子。」	Yours looks like a bun. "My first one," says Wang Mian, "looked like a dumpling."
 你當著眾人剝開柑子，果肉飽滿，汁水淋漓。曹操取過一個剝開，裡面卻空空如也，只有一層殼！曹操大驚，滿座嘩然。	You peel your tangerine in front of everyone: the flesh is plump and dripping with juice. Cao Cao takes one and peels it, and inside there is nothing at all, only the skin! Cao Cao is aghast, and the whole hall is in uproar.
@@ -6638,6 +6640,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你身上沒有兵器或護甲。沒錢買的話，鐵匠鋪的張鐵匠常常缺人跑腿，說不定肯拿兵器當工錢。	You have no weapon or armour. If you can't afford one, Zhang the blacksmith at the smithy is often short of an errand boy; he might pay in weapons.
 你身上沒有可以裝東西的容器。	You have nothing to put things in.
 你身上沒有可以裝水的容器。	You have nothing to hold water.
+你身上沒有營火。先合成一個：木頭 {0} 塊。（到樹旁邊「挖」就有木頭）	You have no campfire with you. Craft one first: {0} wood. (Dig at a tree for wood)
 你身上沒有物品。	You aren't carrying anything.
 你身上沒有藥，也沒有吃的。	You carry neither medicine nor food.
 你身上沒有蟋蟀，拿什麼去鬥？	You have no cricket on you; what would you fight with?
@@ -8443,6 +8446,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 合成{0}	Make {0}
 合成…	Craft…
 合成什麼？打 recipes 看配方。	Make what? Type recipes to see the recipes.
+合成營火（木頭 {0}）	Craft a campfire ({0} wood)
 合成這幅圖	Make this picture
 合成配方：\n	Recipes:\n
 合成（身上那幅就沒了）	Make it (the old one is lost)
@@ -9487,6 +9491,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 在這裡打了四十年魚，從來沒有下過這口泉。他有一葫蘆燒酒，不賣，只借。	He has fished here for forty years, and has never gone down into this spring. He has a gourd of strong liquor. It is not for sale, but he will lend it.
 在這裡等夜叉將軍上來	Wait here for the general of the patrol to come up
 在那些鞋子裡找一找	Look among the shoes
+在野外過夜，要有睡袋，還要一堆營火。（合成睡袋：狗皮 2 張，野狗身上有；合成營火：木頭 {0} 塊）	To sleep out you need a bedroll and a campfire. (Craft the bedroll: 2 dog skins, from wild dogs; the campfire: {0} wood)
 在野外過夜，要有睡袋，還要生一堆火。（合成睡袋：狗皮 2 張，野狗身上有；生火：木頭 {0} 塊）	To sleep out you need a bedroll and a fire. (Craft the bedroll: 2 dog skins, from wild dogs; the fire: {0} wood)
 在金沙灘上喝酒送行，忽然起了一陣狂風，把天王新做的那面認軍旗，攔腰吹斷了。大家臉色都變了。吳學究說：「這是不祥之兆，兄長改日出軍。」天王說：「天地風雲，何足為怪！趁春暖之時，不去拿他，等到幾時？」	They drink a parting cup on the Golden Sands, when a sudden wild wind snaps the Heavenly King's new banner right across the middle. Everyone has changed colour. "It's a bad omen, brother," says Master Wu. "March another day." "Wind and cloud between heaven and earth, what's strange in that?" says he. "If we don't go after them now that spring is warm, when shall we?"
 在金鑾殿上跪著，靜靜想一想做皇帝是怎麼回事（手上不能沾過髒錢）	Kneel in the Hall of Golden Bells and think quietly what it means to be emperor (your hands must never have touched dirty money)
@@ -9863,6 +9868,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 夜裡住進那間書齋，鬼來嚇你時，讓它知道你的膽量	Spend the night in that study, and when the ghost comes to frighten you, let it see your nerve
 夜裡來的人	The One Who Comes at Night
 夜裡冷，野獸也多，要先生一堆火才能睡。（生火：用 {0} 塊木頭）	The night is cold and full of beasts. Light a fire first. (campfire: {0} wood)
+夜裡冷，野獸也多，要先點起營火才能睡。（合成營火：木頭 {0} 塊）	The night is cold and full of beasts. Light a campfire first. (Craft one: {0} wood)
 夜裡到二十四橋，聽聽是什麼聲音，問她一聲	Go to Twenty-Four Bridge by night, listen for what the sound is, and ask her about it
 夜裡到五丈原中軍帳，守著七星燈	Go to the main tent on Wuzhang Plain by night and watch over the seven-star lamps
 夜裡到五莊觀的人參果園守著	Keep watch in the ginseng-fruit orchard of Wuzhuang Temple by night
@@ -15331,6 +15337,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 架上橫著十幾口劍，正中一個空著的劍架，刻著「湛盧」二字。牆上是丁家三代的劍譜。	A dozen swords lie on their racks. In the middle one is empty, and carved with the name Zhanlu. The sword-manuals of three generations hang on the wall.
 架勢	stance
 架在樹上的小屋，梯子收在上面。裡頭有人咳了一聲，又裝作沒有人。	A little house up in a tree, with the ladder pulled up. Somebody inside coughs, and then pretends that nobody is there.
+架好的柴，中間塞著乾草。到野外找塊空地，點起來就是一堆火。	Wood laid ready with dry grass in the middle. Find open ground, light it, and there is your fire.
 柄上有兩處磨得發亮。一處高，一處低，隔開兩隻手的距離。低的那一處，是舊的，好多年沒有人握過了。他還是照從前的地方拿。	The handle is worn bright in two places, a high one and a low one, as far apart as two hands. The low one is old, and nobody has held it for many years. He still takes it where he always did.
 柏樹	cypress
 柏樹很高。廟裡有一灘跪出來的印子。	The cypresses are tall. In the floor is a place worn by kneeling.
@@ -16698,6 +16705,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 添兩筆	add two strokes
 添柴	on the fire
 添柴（木頭 {0}）	Feed the fire ({0} wood)
+添柴（營火 ×{0}）	Feed the fire (campfire ×{0})
 添柴，豎起耳朵	Feed the fire and prick your ears
 添油	add oil
 添火	feed the fire
@@ -17370,6 +17378,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 營中大道	Camp Road
 營房	Barracks
 營房報到	Report at the Barracks
+營火	campfire
 營生	Livelihoods
 營裡的人圍上來卸米，有個小兵好奇地摸摸木牛的頭，還想餵牠一把草。	They crowd round to unload. One young soldier pats the ox's head, and tries to feed it a handful of grass.
 燭台	candlestick
@@ -25324,6 +25333,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 霧谷	Misty Valley
 露出破綻	wide open
 露宿	Sleep out
+露宿：合成一個睡袋（狗皮 2 張），再合成營火（木頭 2 塊），到野外的草地、沙地或泥地上打「生火」點起來，就可以睡在火邊，不用錢；野獸怕火，不會撲過來	Sleeping out: craft a bedroll (2 dog skins) and a campfire (2 wood), and on grass, sand or bare earth in the open type campfire to light it; then you can sleep beside it for nothing. Beasts fear fire and will not spring at you
 露宿：合成一個睡袋（狗皮 2 張），到野外的草地、沙地或泥地上打「生火」（木頭 2 塊），就可以睡在火邊，不用錢；野獸怕火，不會撲過來	Sleeping out: craft a bedroll (2 dog skins), and on grass, sand or bare earth in the open type campfire (2 wood); then you can sleep beside it for nothing. Beasts fear fire and will not spring at you
 霸王|烏騅|馬	Hegemon-King|Wuzhui|the horse
 霸王在這裡看馬。臺還在，馬蹄印長滿了草。	The Hegemon-King used to watch his horses here. The terrace remains, and grass fills the hoofprints.
@@ -26269,6 +26279,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 點石成金	turn stone to gold
 點菜	order
 點起一枝火把	Light a torch
+點起來	Light it
+點起營火（×{0}）	Light the campfire (×{0})
 點鋼槍	steel-tipped spear
 點香	incense
 點點頭	Nod

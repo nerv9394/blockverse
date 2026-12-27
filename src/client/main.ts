@@ -39,8 +39,8 @@ import { FLY_NEILI, aloft } from "../shared/rules/xian.js";
 import { effLevel, canRaise } from "../shared/martial.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
 import { hostRoom, joinRoom, joinServerRoom, newRoomCode, peerAvailable, roomServer } from "./net.js";
-import { FIRE_WOOD, fireAt, fireGround, noCamp } from "../shared/rules/camp.js";
-import { MATE_MAX, MATE_TOP, isHurt, mateKind, mateNeed, tameOdds, type Mate } from "../shared/rules/beasts.js";
+import { FIRE_WOOD, bedroll, fireAt, fireGround, noCamp } from "../shared/rules/camp.js";
+import { MATE_MAX, MATE_TOP, isHurt, kindOf, mateKind, mateNeed, tameOdds, type Mate } from "../shared/rules/beasts.js";
 import { MATE_FOOD } from "../shared/data/mates.js";
 import { ACT_POT, actKey, heardOf, witnessSays, witnesses } from "../shared/rules/saga.js";
 import type { Play } from "../shared/data/plays.js";
@@ -3047,7 +3047,7 @@ function mainChips(): Chip[] {
       if (it?.charm && p.inventory[id] > 0 && m.neili >= it.charm.neili) now.push({ label: tr("{0}×{1}", it.name, p.inventory[id]), cls: "fight", onTap: () => run(`use ${it.name}`) });
     }
   }
-  { const f = m.fight ? game.fighter(m.fight.target) : game.npcsAt(p.x, p.y).filter((n) => mateKind(n.def.id) && n.s.m?.faint).map((n) => game.fighter(n.s.id))[0]; if (f && mateKind(f.id) && !m.beasts?.some((x) => x.kind === f.id) && (m.beasts?.length ?? 0) < MATE_MAX && p.inventory[MATE_FOOD] && tameOdds(m, f.m)) now.push({ label: tr("馴服（{0} 成）", Math.max(1, Math.round(tameOdds(m, f.m) * 10))), cls: "primary", onTap: () => run(`tame ${f.name}`) }); }
+  { const f = m.fight ? game.fighter(m.fight.target) : game.npcsAt(p.x, p.y).filter((n) => mateKind(n.def.id) && n.s.m?.faint).map((n) => game.fighter(n.s.id))[0]; if (f && mateKind(f.id) && !m.beasts?.some((x) => x.kind === kindOf(f.id)) && (m.beasts?.length ?? 0) < MATE_MAX && p.inventory[MATE_FOOD] && tameOdds(m, f.m)) now.push({ label: tr("馴服（{0} 成）", Math.max(1, Math.round(tameOdds(m, f.m) * 10))), cls: "primary", onTap: () => run(`tame ${f.name}`) }); }
   if (m.busy || drill) now.push({ label: drill ? tr("停止苦練") : tr("停止"), cls: "fight", onTap: () => { if (m.busy) run("halt"); else { stopRepeat(); showMain(); } } });
   if (m.journey) now.push({ label: m.journey.how === "jiao" ? tr("下轎") : tr("下馬"), cls: "fight", onTap: () => run("halt") });
   if (m.ally) { const an = C.npcs.get(m.ally.npc); if (an) now.push(m.fight ? { label: m.ally.mate ? (m.ally.out ? tr("讓牠再上") : tr("叫牠退下")) : m.ally.out ? tr("{0}再上", an.name) : tr("叫{0}退下", an.name), cls: "fight", onTap: () => { act({ type: "allyfight", player: ME, how: m.ally!.out ? "on" : "back" }); showMain(); } } : { label: m.ally.mate ? tr("讓{0}歇著", an.name) : tr("請{0}回去", an.name), onTap: () => run("unhire") }); }
@@ -3129,6 +3129,7 @@ function mainChips(): Chip[] {
   else if (!m.fight && !m.busy && !drill && m.jing.cur < Math.min(30, m.jing.max * 0.3) && folkHere(p).some((n) => n.id === m.master || (bedPrice(n) !== undefined && m.money >= bedPrice(n)!))) now.push(cmd(folkHere(p).some((n) => n.id === m.master) ? tr("在師父家歇宿") : tr("睡一覺"), "sleep", lead ? "" : "primary"));
   // by one's own fire, with a bedroll
   else if (!m.fight && !m.busy && !drill && fireAt(game, p.x, p.y) && m.jing.cur < m.jing.eff * 0.8 && !noCamp(game, p)) now.push(cmd(tr("露宿"), "sleep", lead ? "" : "primary"));
+  else if (!m.fight && !m.busy && !drill && p.inventory.yinghuo && bedroll(p) && !fireAt(game, p.x, p.y) && m.jing.cur < m.jing.eff * 0.8 && fireGround(game, p.x, p.y)) now.push(cmd(tr("點火"), "campfire", lead ? "" : "primary"));
   // a beginner always has the way shown, also with an errand in hand that is not walked to
   if (!m.fight && !m.battle && !drill && (actives(m.quests).length ? !(lead && nextGuideHeld(m)) && m.exp < 50_000 : !!nextGuide() || m.exp < 50_000)) now.push(cmd(tr("指引"), "guide", m.exp < BEGINNER && !now.some((x) => x.cls?.includes("primary")) ? "primary" : ""));
   return now;
@@ -3273,7 +3274,8 @@ function restChips(): void {
   // out in the open: a fire, and a bedroll beside it
   if (!bed.length && !m.fight && !noCamp(game, p)) bed.push({ label: tr("鋪開睡袋睡一覺"), onTap: () => { run("sleep"); showMain(); } });
   const burn = fireAt(game, p.x, p.y);
-  if (!m.fight && fireGround(game, p.x, p.y) && burn < 36 && (p.inventory.wood ?? 0) >= FIRE_WOOD) bed.push({ label: burn ? tr("添柴（木頭 {0}）", FIRE_WOOD) : tr("生火（木頭 {0}）", FIRE_WOOD), onTap: keep("campfire") });
+  if (!m.fight && fireGround(game, p.x, p.y) && burn < 36 && p.inventory.yinghuo) bed.push({ label: burn ? tr("添柴（營火 ×{0}）", p.inventory.yinghuo) : tr("點起營火（×{0}）", p.inventory.yinghuo), onTap: keep("campfire") });
+  else if (!m.fight && fireGround(game, p.x, p.y) && burn < 36 && (p.inventory.wood ?? 0) >= FIRE_WOOD) bed.push({ label: tr("合成營火（木頭 {0}）", FIRE_WOOD), onTap: keep(`craft ${C.items.get("yinghuo")!.name}`) });
   else if (!bed.length && fireGround(game, p.x, p.y)) popNote += "\n" + noCamp(game, p);
   setChips([...sec(tr("歇息"), bed), ...sec(tr("藥"), med), ...sec(tr("吃的"), food), ...sec(tr("內功"), m.neili >= 20 ? [{ label: tr("運氣療傷"), onTap: keep("exert") }] : []), back]);
 }
@@ -3515,6 +3517,7 @@ function itemChips(id: string): void {
   const name = it.name;
   const keep = (line: string) => () => { tapLabel += tr(name); run(line); itemChips(id); };
   const chips: Chip[] = [];
+  if (it.campfire) chips.push({ label: tr("點起來"), cls: "primary", onTap: keep("campfire") });
   if (it.food) chips.push({ label: it.food.heal ? tr("敷") : tr("吃"), cls: "primary", onTap: keep(`eat ${name}`) });
   if (it.charm) chips.push({ label: tr("用"), cls: "primary", onTap: keep(`use ${name}`) });
   if (it.spirit && me().martial?.cultivator) chips.push({ label: tr("吸收"), cls: "primary", onTap: keep(`use ${name}`) });

@@ -800,4 +800,7 @@ Owner: 「新建人物會不會有個夢回兩個宗師大戰，然後再開始�
 An errand that takes an art names its teacher in `QuestDef.seek`; the teacher should live at the spot, not across the world. 八仙過海: 珠娘 on the beach under 蓬萊閣 teaches 水性 to anyone (20 levels cost about 220 potential); then straight north from the sand, 3 氣 a stroke.
 
 ## 露宿 (owner 2026-12-27: 「合成可合睡袋，在野外可以睡覺，但要生火」)
-`rules/camp.ts`: 睡袋 (`ItemDef.bedroll`; two 狗皮, no craft needed, not used up) and a fire (`campfire`, 生火: two 木頭 on open ground, burns 72 heartbeats, half in rain, `Game.fires`, saved). With both, `sleep` works as at an inn, for nothing. Beasts do not spring at one beside a fire.
+`rules/camp.ts`: 睡袋 (`ItemDef.bedroll`; two 狗皮, no craft needed, not used up) and 營火 (`ItemDef.campfire`, two 木頭; 「火要製營火」), lit with `campfire` (生火) on open ground: burns 72 heartbeats, half in rain (`Game.fires`, saved). With both, `sleep` works as at an inn, for nothing. Beasts do not spring at one beside a fire.
+
+## 獸穴: beasts all over the country (owner 2026-12-27: 「狗出現的地方太少？其他也是」)
+`data/dens.ts` (kinds by region, near the first town by distance) and `rules/dens.ts`: blocks of 8 cells, 55 in 100 of them a kind's ground by the seed. Bodies (`den-<kind>-<n>`, `NpcDef.den`) enter `Game.npcs` only near a player and leave after him; one killed or tamed leaves its place empty 240 heartbeats. They never attack first, teach 40% of the one of the book, drop the same, count for errands (`countsAs`) and can be tamed (`kindOf`).

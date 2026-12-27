@@ -116,6 +116,8 @@ export interface NpcDef {
   reward?: { exp: number; money?: number };
   /** One of a pack: killing it counts for errands that want this other one (three 野狗 for 練膽, not one to wait for). */
   countsAs?: string;
+  /** One of the common beasts of the country, of this kind: in the world only while somebody is near (rules/dens.ts). */
+  den?: string;
   /** Ticks until it comes back after being killed (default 90). */
   respawn?: number;
   /** Items it sells (each needs a price). */

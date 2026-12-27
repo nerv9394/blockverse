@@ -38,6 +38,7 @@ import { armyRules, armyTick } from "./rules/army.js";
 import { cricketRules } from "./rules/cricket.js";
 import { diceRules } from "./rules/dice.js";
 import { fishingRules } from "./rules/fishing.js";
+import { denHome, densForget, densWake } from "./rules/dens.js";
 import { campRules, fireAt, firesBurn, noCamp } from "./rules/camp.js";
 import { beastRules, holdBack, mateLearns, rideGives } from "./rules/beasts.js";
 import { journeyTick, noteStation, travelRules } from "./rules/travel.js";
@@ -340,6 +341,8 @@ export interface NpcState {
   /** The stage this one keeps, or whose stage he stands on (rules/melee.ts). */
   ring?: Ring; seat?: string;
   dare?: { by: string; quest: string; n: 1 | 2; on?: boolean; void?: boolean };
+  /** One of the 獸穴: its block and place in it (rules/dens.ts). */
+  den?: string;
 }
 
 /** 貪名 at which the 御史 impeaches. */
@@ -470,6 +473,7 @@ export interface SaveData {
   /** v5: things on the ground, by tile key, and locked doors. */
   ground?: [string, Record<string, number>][];
   fires?: [string, number][];
+  dens?: [string, number][];
   locks?: string[];
   searched?: [string, number][];
   /** Dug natural tiles and the time they grow back. */
@@ -521,6 +525,8 @@ export class Game {
   readonly ground = new Map<string, Record<string, number>>();
   /** Fires in the open, by tile key: burning until then (rules/camp.ts). */
   readonly fires = new Map<string, number>();
+  /** Places in the 獸穴 that stand empty till then (rules/dens.ts). */
+  readonly dens = new Map<string, number>();
   /** Locked doors, by tile key. */
   readonly locks = new Set<string>();
   /** What pawnshops sell again: NPC id -> item -> count. */
@@ -556,7 +562,7 @@ export class Game {
   constructor(seedText: string, gen?: number) {
     this.world = new World(seedText, gen);
     for (const n of C.npcs.list()) {
-      const at = this.homeOf(n);
+      const at = n.den ? null : this.homeOf(n);
       if (at) this.npcs.set(n.id, { id: n.id, x: at.x, y: at.y, m: npcMartial(n) });
     }
   }
@@ -1399,6 +1405,7 @@ export class Game {
         }
         const [ox, oy] = [p.x, p.y];
         p.x = nx; p.y = ny;
+        densWake(this);
         // a door into another place (圖中圖): you come out on its first cell
         const door = this.world.placeAt(nx, ny)?.to;
         const through = door ? this.world.places.doorTarget(door) : null;
@@ -1541,6 +1548,8 @@ export class Game {
   private heartbeat(): void {
     this.time += 1;
     if (this.fires.size) firesBurn(this);
+    if (this.time % 50 === 0) densForget(this);
+    densWake(this);
     this.rolls = 0; // each heartbeat rolls the same dice whether ticks came one by one or merged
     const c = clockAt(this.time);
     const news = c.shichen !== clockAt(this.time - 1).shichen ? shichenNews(c.shichen) : undefined;
@@ -1938,7 +1947,7 @@ export class Game {
   private wander(s: NpcState, def: NpcDef): void {
     const w = def.wander!;
     if (this.rand() >= w.chance) return;
-    const home = this.homeOf(def);
+    const home = s.den ? denHome(this, s) : this.homeOf(def);
     const dirs: Dir[] = ["n", "s", "e", "w"];
     const dir = dirs[Math.floor(this.rand() * 4)];
     const [dx, dy] = DELTA[dir];
@@ -2331,6 +2340,7 @@ export class Game {
       imports: [...this.imports],
       time: this.time,
       ground: [...this.ground.entries()].map(([k, v]) => [k, { ...v }]),
+      ...(this.dens.size ? { dens: [...this.dens.entries()] } : {}),
       ...(this.fires.size ? { fires: [...this.fires.entries()] } : {}),
       locks: [...this.locks],
       searched: [...this.searched.entries()],
@@ -2362,6 +2372,7 @@ export class Game {
     g.time = data.time ?? 0;
     for (const [k, pile] of data.ground ?? []) g.ground.set(k, Object.fromEntries(Object.entries(pile).filter(([id]) => C.items.has(id))));
     for (const [k, t] of data.fires ?? []) g.fires.set(k, t);
+    for (const [k, t] of data.dens ?? []) g.dens.set(k, t);
     for (const k of data.locks ?? []) g.locks.add(k);
     for (const [k, t] of data.searched ?? []) g.searched.set(k, t);
     for (const [k, t] of data.regrow ?? []) g.regrow.set(k, t);
@@ -2379,7 +2390,7 @@ export class Game {
     for (const [id, l] of Object.entries(data.lives ?? {})) if (C.npcs.has(id)) g.lives[id] = structuredClone(l);
     for (const n of data.npcs ?? []) {
       const def = C.npcs.get(n.id);
-      if (g.npcs.has(n.id) && def) g.npcs.set(n.id, { ...structuredClone(n), m: n.m ? structuredClone(n.m) : n.dead ? undefined : g.martialOf(def) });
+      if ((g.npcs.has(n.id) || (def?.den && n.den)) && def) g.npcs.set(n.id, { ...structuredClone(n), m: n.m ? structuredClone(n.m) : n.dead ? undefined : g.martialOf(def) });
     }
     // one that lives outside the gates and is farther from home than it ever roams: its home has moved since the save
     for (const n of g.npcs.values()) {

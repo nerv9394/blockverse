@@ -48,7 +48,7 @@ function named<T>(s: string, list: readonly T[], names: (r: T) => (string | unde
   }
   return best;
 }
-const people = (s: string) => named(s, C.npcs.filter((n) => !n.tale && !n.arena), (n) => [n.name, n.title ? `${n.title}${n.name}` : undefined, n.name.includes(" the ") ? n.name.split(" the ").pop() : undefined, ...n.ids]);
+const people = (s: string) => named(s, C.npcs.filter((n) => !n.tale && !n.arena && !n.den), (n) => [n.name, n.title ? `${n.title}${n.name}` : undefined, n.name.includes(" the ") ? n.name.split(" the ").pop() : undefined, ...n.ids]);
 const things = (s: string) => named(s, C.items.filter((i) => !i.id.includes("~")), (i) => [i.name]);
 const arts = (s: string) => named(s, C.skills.list(), (k) => [k.name, k.id, ...(k.aliases ?? [])]);
 

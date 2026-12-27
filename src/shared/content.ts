@@ -63,6 +63,7 @@ import { GENDERS, RACES } from "./data/races.js";
 import { SKILLS } from "./data/skills.js";
 import { COUNTRYFOLK } from "./data/countryfolk.js";
 import { COMMON_TOPICS, NPCS, NPCS_MORE } from "./data/npcs.js";
+import { denBodies } from "./data/dens.js";
 import { MATE_FOLK, mateBodies } from "./data/mates.js";
 import { KEEPER_FOLK } from "./data/keepers.js";
 import { FIRST_SIGHT } from "./data/firstsight.js";
@@ -103,6 +104,8 @@ export interface ItemDef {
   desc?: string;
   /** One can sleep out in it, beside a fire (rules/camp.ts). */
   bedroll?: boolean;
+  /** Wood laid ready for a fire (rules/camp.ts). */
+  campfire?: boolean;
   /** A weapon: which basic skill it is used with ("sword", "blade") and how much damage it adds. */
   weapon?: { kind: string; damage: number };
   /** Armour: damage taken is reduced by this much. */
@@ -182,7 +185,7 @@ export interface TopicDef { id: string; answer: string }
 export const DUG_TILE = "dirt";
 
 const WITHOUT_MATES: NpcDef[] = [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...KEEPER_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...DOOR_FOES, ...CUP_FOES, ...LEFTOVER_FOES, ...SLEEVE_FOES, ...BEAST_NOTE_FOLK, ...DREAM_FOLK, ...DREAM_AGAIN_FOLK, ...MELEE_FOLK, ...MATE_FOLK];
-const ALL_FOLK: NpcDef[] = [...WITHOUT_MATES, ...mateBodies(WITHOUT_MATES)];
+const ALL_FOLK: NpcDef[] = [...WITHOUT_MATES, ...mateBodies(WITHOUT_MATES), ...denBodies(WITHOUT_MATES)];
 
 export const C = {
   tiles: new Registry<TileDef>("tiles", TILES),

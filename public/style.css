@@ -160,6 +160,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
   border-top: 1px solid var(--line); box-shadow: none;
 }
 .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 18px; }
+.sheet-head > button { flex: none; min-width: 44px; }
 .new { display: flex; gap: 6px; }
 .new input { flex: 1; min-height: 44px; font-size: 16px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); }
 .hint { color: var(--muted); font-size: 13px; margin: 8px 0 12px; }

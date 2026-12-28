@@ -399,3 +399,4 @@ The second step shows all ten peoples in ink, five by two (`askRace`, pictures h
 - 「背包、武功的裝備重複了」 (2026-12-28): 裝備… stands in 背包 only (first line of 兵器護甲); 武功 has arts, settings and 絕招.
 - 「有掉落物，地圖要顯示」 (2026-12-28): a small bag on the square, coloured by the best thing's grade; within 14 squares but off the map it lies pale on the edge. Both maps.
 - 「學技不用分開兩頁，在同頁分類」: lessons are one part (學藝) with small titles in it (`mid`), not a tab for each kind.
+- 「小人可以加一點潑墨感」 (2026-12-28): behind each little one lie broad wet masses and one dry sweep, drawn out as he strikes (soul.ts). Thin flung rays at that size look like a hedgehog.

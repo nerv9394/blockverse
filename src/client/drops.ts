@@ -7,7 +7,8 @@ function plate(n: number, cover: (x: number, y: number) => number): HTMLCanvasEl
   const c = document.createElement("canvas"); c.width = c.height = n; const g = c.getContext("2d")!, d = g.createImageData(n, n);
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) d.data[(j * n + i) * 4 + 3] = 255 * clamp(cover((i / n) * 2 - 1, (j / n) * 2 - 1)); g.putImageData(d, 0, 0); return c;
 }
-export type Kind = "wet" | "soft" | "fling" | "sweep" | "spray" | "tone" | "blot" | "dab" | "bead";
+export type Kind = "wet" | "soft" | "fling" | "sweep" | "spray" | "tone" | "blot" | "splash" | Daub;
+export type Daub = "dab" | "fish" | "fox" | "horn" | "leaf" | "shag" | "old";
 /** wet: a drop that has run, dark at its rim. soft: ink going off in water. fling: thrown to the right, with drops. sweep: a bent stroke of a wide dry brush, its belly to the right. */
 const MAKE: Record<Kind, (seed: number) => HTMLCanvasElement> = {
   wet: (s) => plate(112, (x, y) => { const r = Math.hypot(x, y) / (0.7 + 0.3 * cloudy(x * 1.7 + 4, y * 1.7 + 4, s)), e = ease(clamp((0.98 - r) / 0.16)), rim = Math.exp(-(((r - 0.82) / 0.11) ** 2)); return e * (0.68 + 0.2 * rim + 0.36 * (cloudy(x * 2.4, y * 2.4, s + 9) - 0.4)); }),
@@ -25,8 +26,12 @@ const MAKE: Record<Kind, (seed: number) => HTMLCanvasElement> = {
     g.globalAlpha = 0.95; g.drawImage(MAKE.wet(s + 40), -46, -44, 100, 88); g.globalAlpha = 0.5; g.drawImage(MAKE.soft(s + 50), -70, -66, 170, 132); return c;
   },
   // he himself: the brush set down full, turned, and drawn away behind him to a point in one go (owner 2026-12-28, with a dot of a brush and a bent dry stroke: 「小人可以似呢個，同上面一排最後的混之」; the manner, not the shape; and then 「尾直接一筆過，不用再收筆」: no dry end).
-  // `bead`: the same without the pull, for those who have another tail
-  dab: (s) => daub(s, true), bead: (s) => daub(s, false),
+  // What his people have (ears, a brush, a fish's tail, horns) is pulled out of the same ink in the same go and never set on him (owner: 「不是裝組件咁合上去」), and every pull ends round (「收尾是圓筆」)
+  dab: (s) => daub(s, "dab"), fish: (s) => daub(s, "fish"), fox: (s) => daub(s, "fox"), horn: (s) => daub(s, "horn"), leaf: (s) => daub(s, "leaf"), shag: (s) => daub(s, "shag"), old: (s) => daub(s, "old"),
+  // 羽民: no feathers but ink dashed backwards from his back (「翼可以係向後潑墨」): long throws that fan out, thin and gather again, and what flew off them. Its root is in the middle, on the right
+  splash: (s) => { let k = s * 71; const r = () => rnd(k++, s + 31), L: Pull[] = [], D: [number, number, number, number, number][] = []; for (let i = 0; i < 15; i++) { const u = i / 14, a = 2.02 + u * 1.5 + (r() - 0.5) * 0.16, l = (0.75 + 0.95 * r() ** 0.8) * (0.72 + 0.42 * Math.sin(Math.PI * Math.min(1, u * 0.8 + 0.22))), z = 0.05 + 0.1 * r() ** 1.5, bend = 0.1 + 0.16 * r(), x = 0.75 + Math.cos(a) * l, y = 0.3 - Math.sin(a) * l; L.push(pull([0.8, 0.3], [0.75 + Math.cos(a) * l * 0.55 - bend * 0.4, 0.3 - Math.sin(a) * l * 0.55 - bend], [x, y], (t) => z * (2.1 * (1 - t) ** 1.6 + 0.16 + 0.75 * clamp((t - 0.88) / 0.12) * r()), 0.8));
+      for (let q = 0; q < 5; q++) { const d = 0.05 + 0.5 * r() ** 1.4, b = a + (r() - 0.5) * 0.24; D.push([x + Math.cos(b) * d, y - Math.sin(b) * d, z * (0.12 + 0.5 * r() ** 2.2), b, 1 + 1.4 * r()]); } }
+    return plate(400, (px, py) => { const x = (px - 0.66) * 1.42 + 0.75, y = (py - 0.3) * 1.42 + 0.3; let e = inked(L, x, y, s); e = Math.max(e, 0.94 * ease(clamp((0.36 + 0.09 * noise(x * 9, y * 9, s) - Math.hypot((x - 0.72) * 0.8, y - 0.2)) / 0.05))); for (const [a, b, z, t, f] of D) { const X = x - a, Y = y - b, U = (X * Math.cos(t) - Y * Math.sin(t)) / f, V = X * Math.sin(t) + Y * Math.cos(t); e = Math.max(e, ease(clamp((z - Math.hypot(U, V)) / 0.014 + 0.35))); } return e * (0.72 + 0.4 * cloudy(x * 2.6, y * 2.6, s)); }); },
   // a drop that has struck the paper (owner 2026-12-28, with a sheet of ink blots from a picture library, for the manner only: every one here is grown from its number, none is traced). It lies heaviest at the middle and
   // was going to the right: arms run out of it, thin, and gather to a bead at the end; some beads break off; a dust of small ones round it. Three tempers: one that bursts all round, one flung, one that has run together
   blot: (s) => {
@@ -41,17 +46,37 @@ const MAKE: Record<Kind, (seed: number) => HTMLCanvasElement> = {
   },
   sweep: (s) => plate(256, (x, y) => { const X = x + 0.55, r = Math.hypot(X, y * 1.02), a = Math.atan2(y, X), along = clamp((a + 1.15) / 2.3), belly = Math.sin(Math.PI * along) ** 0.7, in0 = 1.2 - 0.5 * belly, u = (r - in0) / (1.22 - in0 + 0.001); if (Math.abs(a) > 1.15 || u < 0 || u > 1) return 0; const hair = noise(r * 46, a * 1.2, s), dry = 0.18 + 0.75 * along; return ease(clamp((hair - dry * 0.62) / 0.2)) * ease(clamp(u / 0.14)) * ease(clamp((1 - u) / 0.1)) * (0.5 + 0.5 * noise(x * 4, y * 4, s + 1)); }),
 };
-/** The head about (0.1, -0.32), half as wide as the plate; the pull goes round under it to the lower left. */
-function daub(s: number, tail: boolean): HTMLCanvasElement {
-  const v = rnd(s, 7) - 0.5, A = [0.36, -0.16], B = [0.62, 0.36 + 0.06 * v], D = [-0.92, 0.58 + 0.08 * v], N = 120, L = Array.from({ length: N + 1 }, (_, i) => { const t = i / N, k = 1 - t; return [k * k * A[0]! + 2 * k * t * B[0]! + t * t * D[0]!, k * k * A[1]! + 2 * k * t * B[1]! + t * t * D[1]!] as const; });
-  return plate(300, (x, y) => {
-    const X = x - 0.1, Y = y + 0.32, a = Math.atan2(Y, X), tooth = 0.022 * (noise(a * 15 + 40, 3, s) - 0.5) + 0.012 * (noise(x * 34, y * 34, s + 1) - 0.5), lump = 0.03 * Math.sin(a * 2 + s) + 0.022 * Math.sin(a * 3 + s * 2.1), head = ease(clamp((0.485 + lump + tooth - Math.hypot(X, Y * 1.03)) / 0.022)); let pull = 0;
-    if (tail && head < 1 && y > -0.4) { let best = 9, at = 0; for (let i = 0; i <= N; i++) { const q = L[i]!, d = (q[0] - x) ** 2 + (q[1] - y) ** 2; if (d < best) { best = d; at = i; } } const t = at / N, m = L[Math.min(N, at + 1)]!, o = L[Math.max(0, at - 1)]!, tx = m[0] - o[0], ty = m[1] - o[1], l = Math.hypot(tx, ty) || 1, side = ((x - L[at]![0]) * -ty + (y - L[at]![1]) * tx) / l, w = 0.012 + 0.262 * (1 - t ** 1.5) ** 0.95, u = side / w;
-      if (Math.abs(u) < 1.2 && !(at === N && best > 0.0004)) { pull = ease(clamp((1 - Math.abs(u) + tooth * (1 - t) * 3) * w / 0.022)); } }
-    const e = Math.max(head, pull); if (e <= 0) return 0; const wet = cloudy(x * 2.3 + 2, y * 2.3 + 6, s + 2), light = Math.exp(-(((X + 0.12) / 0.17) ** 2) - (((Y + 0.17) / 0.12) ** 2)); return e * clamp(0.99 - 0.26 * clamp((wet - 0.5) / 0.3) - 0.3 * light); // (nearly solid: settled ink, and where the light lies on it still wet)
+/** One pull of the brush: where it went and how wide it was there; `dry`, whether its hairs parted; `pale`, how thin its ink. */
+interface Pull { p: (readonly [number, number, number])[]; dry: number; pale: number; box: [number, number, number, number] }
+type At = readonly [number, number];
+function pull(a: At, b: At, d: At, w: (t: number) => number, dry = 0, pale = 1): Pull {
+  const p = Array.from({ length: 49 }, (_, i) => { const t = i / 48, k = 1 - t; return [k * k * a[0] + 2 * k * t * b[0] + t * t * d[0], k * k * a[1] + 2 * k * t * b[1] + t * t * d[1], w(t)] as const; }), m = Math.max(...p.map((q) => q[2])) + 0.05;
+  return { p, dry, pale, box: [Math.min(...p.map((q) => q[0])) - m, Math.min(...p.map((q) => q[1])) - m, Math.max(...p.map((q) => q[0])) + m, Math.max(...p.map((q) => q[1])) + m] };
+}
+/** How much ink of these pulls lies here. Each point of a pull is a round dot as wide as the brush was, so that every end is round. */
+function inked(L: Pull[], x: number, y: number, s: number): number {
+  let e = 0; for (const [n, l] of L.entries()) { if (x < l.box[0] || y < l.box[1] || x > l.box[2] || y > l.box[3]) continue; let best = -9, at = 0; for (let i = 0; i < 49; i++) { const q = l.p[i]!, d = q[2] - Math.hypot(x - q[0], y - q[1]); if (d > best) { best = d; at = i; } } if (best < -0.03) continue;
+    let v = ease(clamp((best + 0.016 * (noise(x * 26, y * 26, s + n) - 0.5)) / 0.02 + 0.4)); if (l.dry) { const t = at / 48, o = l.p[Math.min(48, at + 1)]!, q = l.p[Math.max(0, at - 1)]!, a = Math.atan2(o[1] - q[1], o[0] - q[0]), side = -(x - q[0]) * Math.sin(a) + (y - q[1]) * Math.cos(a), late = clamp((t - 0.25) / 0.6) * (1 - clamp((t - 0.84) / 0.1)); v *= 1 - 0.85 * l.dry * late * ease(clamp((noise(side * 46 + n * 9, t * 3, s + 4) - 0.42) / 0.2)); } e = Math.max(e, v * l.pale); }
+  return e;
+}
+/** How much wider than the head's own square a daub is, for what is drawn out of it. */
+export const DAUB = 1.6;
+/** The head about (0.1, -0.32), half as wide as his square; the pull goes round under it to the lower left. */
+function daub(s: number, form: Daub): HTMLCanvasElement {
+  const v = rnd(s, 7) - 0.5, L: Pull[] = [], round = (t: number): number => 0.075 + 0.195 * (1 - t ** 1.25) + 0.022 * clamp((t - 0.82) / 0.18);
+  if (form === "fish") L.push(pull([0.36, -0.16], [0.62, 0.62], [-0.72, 0.6], (t) => 0.27 - 0.17 * t), pull([-0.68, 0.6], [-1.06, 0.56], [-1.2, 0.06], (t) => 0.09 + 0.085 * Math.sin(Math.PI * Math.min(1, t * 0.8)) - 0.03 * t), pull([-0.68, 0.6], [-1.04, 0.54], [-1.42, 0.74], (t) => 0.09 + 0.07 * Math.sin(Math.PI * Math.min(1, t * 0.8)) - 0.03 * t));
+  else L.push(pull([0.36, -0.16], [0.62, 0.36 + 0.06 * v], [-0.8, 0.56 + 0.06 * v], round));
+  if (form === "fox") L.push(pull([0.1, 0.36], [-1.5, 0.72], [-1.16, -0.42], (t) => 0.1 + 0.17 * Math.sin(Math.PI * Math.min(1, t * 0.95)) ** 0.8), pull([-0.24, -0.56], [-0.3, -0.8], [-0.34, -1.0], (t) => 0.15 - 0.105 * t), pull([0.36, -0.62], [0.42, -0.84], [0.46, -1.02], (t) => 0.14 - 0.1 * t));
+  if (form === "horn") L.push(pull([-0.2, -0.62], [-0.74, -0.72], [-0.6, -1.2], (t) => 0.1 - 0.06 * t), pull([0.4, -0.64], [0.92, -0.76], [0.78, -1.22], (t) => 0.095 - 0.055 * t));
+  if (form === "leaf") for (const [x, a] of [[0.0, -0.34], [0.1, 0.02], [0.2, 0.4]] as const) L.push(pull([x, -0.72], [x + a * 0.2, -1.0], [x + a, -1.24 + Math.abs(a) * 0.3], (t) => 0.03 + 0.055 * Math.sin(Math.PI * Math.min(1, t * 0.86))));
+  if (form === "shag") for (let i = 0; i < 9; i++) { const a = 2.0 + i * 0.27; L.push(pull([0.1 + Math.cos(a) * 0.38, -0.32 - Math.sin(a) * 0.38], [0.1 + Math.cos(a) * 0.62, -0.32 - Math.sin(a) * 0.6], [0.02 + Math.cos(a) * 0.78, -0.14 - Math.sin(a) * 0.62], (t) => 0.062 - 0.036 * t)); }
+  if (form === "old") for (let i = 0; i < 4; i++) L.push(pull([-0.1, -0.7 + i * 0.12], [-0.8, -0.86 + i * 0.2], [-1.34 + i * 0.1, 0.02 + i * 0.16], (t) => 0.075 - 0.03 * t, 0.7, 0.36));
+  return plate(400, (px, py) => {
+    const x = px * DAUB, y = py * DAUB, X = x - 0.1, Y = y + 0.32, a = Math.atan2(Y, X), far = Math.hypot(X, Y * 1.03), tooth = 0.022 * (noise(a * 15 + 40, 3, s) - 0.5) + 0.012 * (noise(x * 34, y * 34, s + 1) - 0.5), lump = 0.03 * Math.sin(a * 2 + s) + 0.022 * Math.sin(a * 3 + s * 2.1), e = Math.max(ease(clamp((0.485 + lump + tooth - far) / 0.022)), inked(L, x, y, s)); if (e <= 0) return 0;
+    const wet = cloudy(x * 2.3 + 2, y * 2.3 + 6, s + 2), light = Math.exp(-(((X + 0.12) / 0.17) ** 2) - (((Y + 0.17) / 0.12) ** 2)), tip = form === "fox" ? 0.72 * ease(clamp((0.34 - Math.hypot(x + 1.18, y + 0.42)) / 0.24)) : 0; return e * clamp(0.99 - 0.26 * clamp((wet - 0.5) / 0.3) - 0.3 * light - tip); // (nearly solid: settled ink, and where the light lies on it still wet)
   });
 }
-const COUNT: Record<Kind, number> = { wet: 6, soft: 5, fling: 5, sweep: 3, spray: 6, tone: 4, blot: 12, dab: 4, bead: 3 }, plates = new Map<string, HTMLCanvasElement>(), dyed = new Map<string, HTMLCanvasElement>();
+const COUNT: Record<Kind, number> = { wet: 6, soft: 5, fling: 5, sweep: 3, spray: 6, tone: 4, blot: 12, splash: 3, dab: 2, fish: 2, fox: 2, horn: 2, leaf: 2, shag: 2, old: 2 }, plates = new Map<string, HTMLCanvasElement>(), dyed = new Map<string, HTMLCanvasElement>();
 /** One of them in a colour. */
 export function drop(kind: Kind, k: number, hue: string): HTMLCanvasElement {
   const i = Math.abs(Math.floor(k)) % COUNT[kind], key = kind + i, had = dyed.get(key + hue); if (had) return had;

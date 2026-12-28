@@ -53,7 +53,7 @@ import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
 import { rumours, type Rumour } from "../shared/rules/rumour.js";
 import { threadNext } from "../shared/rules/longlife.js";
 import { nextRoads, roadsOf } from "../shared/rules/roads.js";
-import { atlasOf, goalsOf, type Goal, type Mark } from "../shared/rules/atlas.js";
+import { atlasOf, coordsOf, goalsOf, type Goal, type Mark } from "../shared/rules/atlas.js";
 import { paintSquares } from "./squares.js";
 import { drawAtlas, type View as Sight } from "./atlas.js";
 import { answersHere, helpLevel, riddleHere, spoken, thoughtOut, waysFor, WISE_PAY, type Riddle } from "../shared/rules/riddle.js";
@@ -1218,15 +1218,7 @@ function showLeft(): void {
   leftEl.classList.toggle("soon", sec <= 30);
 }
 window.setInterval(showLeft, 1000);
-/** 座標 (owner 2026-12-22: 「給坐標比帶路好」): where a cell is from 青石鎮's square, as 東 12・北 5; an interior counts at its door. */
-let coordBase: { game: unknown; x: number; y: number } | undefined;
-function coordText(x: number, y: number): string {
-  if (coordBase?.game !== game) { const o = game.world.places.spawnSpot() ?? { x: 0, y: 0 }; coordBase = { game, x: o.x, y: o.y }; }
-  const a = game.world.places.outside(x, y);
-  const dx = a.x - coordBase.x, dy = coordBase.y - a.y;
-  const parts = [dx > 0 ? tr("東 {0}", dx) : dx < 0 ? tr("西 {0}", -dx) : "", dy > 0 ? tr("北 {0}", dy) : dy < 0 ? tr("南 {0}", -dy) : ""].filter(Boolean);
-  return parts.length ? parts.join(tr("・")) : tr("原點");
-}
+const coordText = (x: number, y: number): string => coordsOf(game, x, y);
 /** Walk to the guide's target by itself. */
 function leadWay(t = guideTarget()): void {
   if (!t) { out(tr("現在沒有要去的地方。"), "err"); return; }

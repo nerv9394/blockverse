@@ -55,6 +55,7 @@ import { LEFTOVER, LEFTOVER_FOES } from "./data/leftover.js";
 import { CUPS, CUP_FOES } from "./data/cups.js";
 import { BEAST_NOTES, BEAST_NOTE_BOOK, BEAST_NOTE_FOLK } from "./data/beastnotes.js";
 import { FEATS, FEAT_FEATHER, FEAT_FOES } from "./data/feats.js";
+import { WENDAO, WENDAO_FOLK } from "./data/wendao.js";
 import { LATER, LATE_FOES } from "./data/late.js";
 import { MIDWAY, MIDWAY_FOLK } from "./data/midway.js";
 import { FLOOD_FOLK, FLOOD_IRON, FLOOD_QUESTS } from "./data/flood.js";
@@ -189,7 +190,7 @@ export interface TopicDef { id: string; answer: string }
 /** The tile left behind after digging something out. */
 export const DUG_TILE = "dirt";
 
-const WITHOUT_MATES: NpcDef[] = [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...KEEPER_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...LATE_FOES, ...MIDWAY_FOLK, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...DOOR_FOES, ...CUP_FOES, ...LEFTOVER_FOES, ...SLEEVE_FOES, ...BEAST_NOTE_FOLK, ...DREAM_FOLK, ...DREAM_AGAIN_FOLK, ...MELEE_FOLK, ...MATE_FOLK];
+const WITHOUT_MATES: NpcDef[] = [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...KEEPER_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...WENDAO_FOLK, ...LATE_FOES, ...MIDWAY_FOLK, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...DOOR_FOES, ...CUP_FOES, ...LEFTOVER_FOES, ...SLEEVE_FOES, ...BEAST_NOTE_FOLK, ...DREAM_FOLK, ...DREAM_AGAIN_FOLK, ...MELEE_FOLK, ...MATE_FOLK];
 const BOOK: NpcDef[] = withHides(WITHOUT_MATES), ALL_FOLK: NpcDef[] = [...BOOK, ...mateBodies(BOOK), ...denBodies(BOOK)];
 
 export const C = {
@@ -217,7 +218,7 @@ export const C = {
   /** Command words: each record is a command and every way of saying it. */
   verbs: new Registry<VerbDef>("verbs", VERBS),
   /** Errands people give. */
-  quests: new Registry<QuestDef>("quests", [...QUESTS, ...QUESTS_MORE, ...LETTER_QUESTS, ...FLOOD_QUESTS, ...ASIDES, ...FEATS, ...LATER, ...MIDWAY, ...DEEDS, ...ROADS, ...BANKS, ...DAYS, ...DOORS, ...CUPS, ...LEFTOVER, ...SLEEVES, ...DREAM_AGAIN, ...BEAST_NOTES]),
+  quests: new Registry<QuestDef>("quests", [...QUESTS, ...QUESTS_MORE, ...LETTER_QUESTS, ...FLOOD_QUESTS, ...ASIDES, ...FEATS, ...WENDAO, ...LATER, ...MIDWAY, ...DEEDS, ...ROADS, ...BANKS, ...DAYS, ...DOORS, ...CUPS, ...LEFTOVER, ...SLEEVES, ...DREAM_AGAIN, ...BEAST_NOTES]),
   /** How NPCs react to what happens around them (by NPC or by tag). */
   reactions: new Registry<ReactionDef>("reactions", REACTIONS),
   /** Social gestures with a target (笑, 拱手, 拍膊頭…). */
@@ -291,6 +292,7 @@ export function checkContent(): string[] {
     if (r.skill) need(!!C.skills.get(r.skill)?.art, `recipe ${r.id}: 技藝 ${r.skill}`);
   }
   for (const n of C.npcs.list()) for (const id of [...(n.teaches ?? []), ...Object.keys(n.skills ?? {})]) need(C.skills.has(id), `npc ${n.id}: skill ${id}`);
+  for (const q of C.quests.list()) if (q.realm !== undefined) need(q.realm >= 0 && q.realm < C.realms.size, `quest ${q.id}: realm ${q.realm}`);
   for (const r of C.realms.list()) if (r.pill) need(C.items.has(r.pill), `realm ${r.id}: pill ${r.pill}`);
   for (const n of C.npcs.list()) if (n.ferry) need(C.places.list().some((p) => !!p.rooms[n.ferry!.to]), `npc ${n.id}: ferry to ${n.ferry.to}`);
   for (const n of C.npcs.list()) if (n.master?.needQuest) need(C.quests.has(n.master.needQuest.id), `npc ${n.id}: needQuest ${n.master.needQuest.id}`);

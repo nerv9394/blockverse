@@ -1684,6 +1684,7 @@ export class Game {
     if (q.race && !q.race.includes(p.character?.race ?? "")) return false;
     if (q.destiny && !q.destiny.includes(p.character?.destiny ?? "")) return false;
     if (q.cultivator && !m.cultivator) return false;
+    if (q.realm !== undefined && (!m.cultivator || (m.realm ?? 0) < q.realm)) return false;
     if (q.degree && !holdsDegree(m, q.degree)) return false;
     if (q.mortal && aloof(m)) return false;
     if (q.family && (m.master ? C.npcs.get(m.master)?.master?.family : undefined) !== q.family) return false;
@@ -2516,7 +2517,9 @@ export function npcMartial(def: NpcDef): Martial {
 const calls = (text: string, n: NpcDef): boolean => text.includes(n.name) || ([...n.name].length > 2 && text.includes([...n.name].slice(-2).join("")));
 const calledOff = (text: string, n: NpcDef): string => text.replace(n.name, "").replace([...n.name].slice(-2).join(""), "");
 function say(n: NpcDef, line: string): string {
-  return /^[「"]/.test(line) ? tr("{0}說：{1}", n.name, line) : line; // (in English a quotation starts with ")
+  // (in English a quotation starts with "; a line that goes on to say who speaks needs no name before it)
+  const after = /^(?:「[^」]*」|"[^"]*")(.{0,40})/s.exec(line)?.[1] ?? "", own = line.startsWith('"') ? n.name.split(" ").at(-1)! : n.name.slice(-2);
+  return /^[「"]/.test(line) && !after.includes(own) ? tr("{0}說：{1}", n.name, line) : line;
 }
 
 function inReach(p: Player, x: number, y: number): boolean {

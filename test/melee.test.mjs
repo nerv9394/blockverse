@@ -27,5 +27,5 @@ test("混戰台: players of one room step up beside each other; who goes, drops 
 test("混戰台: it grows with those who step up, to twelve (owner: 「多人後要可以按人數增加」)", () => {
   const g = new Game("melee3"), all = Array.from({ length: 14 }, (_, i) => add(g, "q" + i)); assert.ok(g.apply({ type: "melee", player: "q0", op: "join", n: 3 }, 0).ok); const oks = all.slice(1).map((_, i) => g.apply({ type: "melee", player: "q" + (i + 1), op: "join" }, 0).ok);
   assert.equal(oks.filter(Boolean).length, 11); assert.ok(!all[13].martial.trial); for (let i = 0; i < 12 && !inRing(g, all[0]).length; i++) tick(g, "q0"); assert.equal(inRing(g, all[0]).length, 12); assert.ok(!inRing(g, all[0]).some((x) => g.npcs.has(x)), "no seat is empty");
-  let k = 0; while (seated(g) && k++ < 400) tick(g, "q0"); assert.ok(k < 400); assert.ok(all.every((p) => !p.martial.trial && !p.martial.fight && !p.martial.faint)); assert.equal(all.reduce((n, p) => n + (p.martial.melee?.won ?? 0), 0), 1, "one wins");
+  let k = 0; while (seated(g) && k++ < 600) tick(g, "q0"); assert.ok(k < 600, "it ends (357 to 447 heartbeats in six worlds)"); assert.ok(all.every((p) => !p.martial.trial && !p.martial.fight && !p.martial.faint)); assert.equal(all.reduce((n, p) => n + (p.martial.melee?.won ?? 0), 0), 1, "one wins");
 });

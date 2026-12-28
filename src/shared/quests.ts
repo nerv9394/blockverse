@@ -91,6 +91,8 @@ export interface QuestDef extends Rec {
   mortal?: boolean;
   /** Offered only to 修士. */
   cultivator?: boolean;
+  /** Offered from this 境界 on (its place in `C.realms`); whoever reaches it is told who would like to speak to him. */
+  realm?: number;
   /** An item taken from you when you report (a child handed back, a found treasure). */
   takes?: string;
   /** Must be done within this many heartbeats of taking it (溫酒斬華雄: before the wine cools), or it fails. */

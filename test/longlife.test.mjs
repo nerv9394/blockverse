@@ -112,3 +112,16 @@ test("《後來的人》: he comes only after 《長生問》, each time older, 
     live(k, "hl-wu", (c) => { if (c.ended) own.add(c.ended.end); return true; }); assert.deepEqual([...own], [end]);
   }
 });
+
+test("whoever reaches a 境界 is told who has been waiting, and nobody below it is", () => {
+  const g = new Game("wen", 59); g.addPlayer("p", "p");
+  g.apply({ type: "create", player: "p", name: "阿問", race: "human", gender: "male", roll: 5, total: true }, 0);
+  const p = g.players.get("p"), m = p.martial, all = C.realms.list(), mine = C.quests.list().filter((q) => q.realm !== undefined);
+  assert.equal(mine.length, 5); m.exp = 9_000_000;
+  assert.ok(mine.every((q) => !g.questOpen(p, q)), "not for a mortal");
+  m.cultivator = true; m.realm = 20; m.maxNeili = m.neili = all[21].need;
+  assert.deepEqual(mine.filter((q) => g.questOpen(p, q)).map((q) => q.realm), [20]);
+  const r = g.apply({ type: "breakthrough", player: "p" }, 0);
+  assert.equal(r.ok, true); assert.equal(m.realm, 21); assert.ok(r.events.some((e) => e.text?.includes("張果老") && e.text.includes("蓬萊仙島")), "who and where");
+  assert.deepEqual(mine.filter((q) => g.questOpen(p, q)).map((q) => q.realm).sort(), [20, 21]);
+});

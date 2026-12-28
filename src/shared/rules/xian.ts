@@ -1,5 +1,6 @@
 // 修士 (劍仙篇): climbing the realms with 突破 (breakthrough). The realms are records (C.realms, data/realms.ts).
 import { C } from "../content.js";
+import { coordsOf } from "./atlas.js";
 import { artLevel, useArt } from "../skills.js";
 import type { Action, Game, Player, Result } from "../game.js";
 import { t as tr } from "../i18n.js";
@@ -169,6 +170,12 @@ function rise(g: Game, p: Player, to: number): void {
   m.realm = to;
   for (const pool of [m.jing, m.qi, m.shen]) { pool.max += next.bonus; pool.cur = pool.eff = pool.max; }
   g.room(p, tr("{0}周身一陣光華流轉，氣息大不相同了。", p.name));
+  // somebody has been waiting for one who has come this far (`QuestDef.realm`): who, where and by which word
+  for (const q of C.quests.list()) {
+    const s = q.realm === to ? g.npcs.get(q.giver) : undefined;
+    if (!s || !g.questOpen(p, q)) continue;
+    g.emit({ to: p.id, text: tr("一隻白鶴飛過，丟下一張紙條：「{0}有話想跟你說。{1}（{2}）。跟他提一提『{3}』。」", C.npcs.get(q.giver)!.name, g.world.placeAt(s.x, s.y)?.text?.name ?? "", coordsOf(g, s.x, s.y), (q.askTopic ?? "").split("|")[0]) });
+  }
 }
 
 /** One heartbeat of a 天劫: a strike of lightning, softened by 神 and burning 真元; the last one opens the realm,

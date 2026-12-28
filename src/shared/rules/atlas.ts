@@ -7,6 +7,7 @@ import { hash2, seedFromText } from "../noise.js";
 import { inPocket } from "../places.js";
 import { actives, closerOf, type QuestDef } from "../quests.js";
 import { roadsOf } from "./roads.js";
+import { t as tr } from "../i18n.js";
 
 /** Walked ground is kept in squares of so many cells a side. */
 export const TROD = 10;
@@ -65,4 +66,11 @@ export function goalsOf(g: Game, p: Player): Goal[] {
     else if ("kill" in goal) { const n = live(goal.kill.npc); if (n && near(m?.trod, n.x, n.y)) add(q, C.npcs.get(goal.kill.npc)?.name ?? "", n); }
   }
   return out;
+}
+
+/** 座標 (owner 2026-12-22: 「給坐標比帶路好」): where a cell is from 青石鎮's square, as 東 12・北 5; an interior counts at its door. */
+export function coordsOf(g: Game, x: number, y: number): string {
+  const o = g.world.places.spawnSpot() ?? { x: 0, y: 0 }, a = g.world.places.outside(x, y), dx = a.x - o.x, dy = o.y - a.y;
+  const parts = [dx > 0 ? tr("東 {0}", dx) : dx < 0 ? tr("西 {0}", -dx) : "", dy > 0 ? tr("北 {0}", dy) : dy < 0 ? tr("南 {0}", -dy) : ""].filter(Boolean);
+  return parts.length ? parts.join(tr("・")) : tr("原點");
 }

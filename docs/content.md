@@ -606,6 +606,13 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   30% at 150,000 and 60% at 200,000. A weapon in an NPC's hand tells far more than twenty levels do.
   Three tales with a bout one may leave alone (data/late.ts, `lt-*`) where hardly any were: `lt-pi` 石頭上的虎皮 (185,000, 西遊記 黃風嶺), `lt-ming` 城外叫名字的人 (275,000, 封神 張桂芳), `lt-shi` 第十六顆石子 (340,000, 水滸 張清).
   With five errands in hand 指引 says so, names no new ones, and lists what is in hand at any 經驗. A walk to a person goes on to where he is by then (`follow`), and carries on by itself where the way is long.
+- Past 宗師 (measured 2026-12-28; data/wendao.ts): the hunts are won where they should be, but from 1,500,000 on there was only the 夜路 (some 22,000 經驗 a walk at 3,000,000), and 飛升 wants 內功 that 7,700,000 經驗 allow
+  (化神 240,000, 渡劫 1,250,000, then 2,360,000 / 3,860,000 / 5,660,000), by a rough reckoning 70 to 80 hours of play. Added:
+  - Four beasts for 懸賞, told with their 座標: 夔 (500,000), 相柳 (1,000,000), 檮杌 (2,200,000), 九嬰 (4,500,000); 35 to 60% at their own 經驗, 7,500 to 34,000 經驗, again every hour.
+  - 問道, one tale for each step from 渡劫 on (`QuestDef.realm`, the place in `C.realms`; whoever breaks through is told by a crane who is waiting, where, and the word): `wen-shen` 借來的身子 (渡劫初期, 鐵拐李),
+    `wen-lv` 一隻耳朵大的紙驢 (中期, 張果老), `wen-ming` 塗掉的名字 (後期, 判官), `wen-zhen` 磨成以後 (大圓滿, 真武), `wen-xi` 空著的那張椅子 (飛升, 南極仙翁). Three endings each; none is better than the others.
+  - `lt-jian` 射中了的那一箭 (680,000, anybody; 《崑崙奴》), where there was one errand between 650,000 and 800,000.
+  An answer that goes on to say who speaks no longer has the name put before it as well (`say`, game.ts).
 - After the road, up to 3,000 經驗 (walked 2026-12-23): red leads once to the nearest one who would take him in (`masters` in advice.ts: never one who would refuse), then to 說書先生. 指引 lists 拜師 /
   練功 / 差事 (`nearWork`) / 故事 with names and 座標; the 軍師 names masters too; the book list says how far off each book begins.
 - 狸力 (450, w gate) and 犰狳 (700, e gate) with 王教頭's 翻地的狸力 and 裝睡的犰狳 fill the gap between 狌狌 (200) and 長右 (1000). 南門山賊 is offered from 800 經驗: at 200 it was lost 30 times of 30; at

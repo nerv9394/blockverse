@@ -9,7 +9,7 @@ import { LOCALES } from "./data/locales.js";
 import { DESTINIES, type DestinyDef } from "./data/destinies.js";
 import { WEATHERS, type WeatherDef } from "./data/weathers.js";
 import { REALMS, type RealmDef } from "./data/realms.js";
-import { LOOKS, LOOKS_BY_NAME, type Fx } from "./data/looks.js";
+import { LOOKS, LOOKS_BY_NAME, makeOf, type Fx, type Make } from "./data/looks.js";
 import { DEGREES, type DegreeDef } from "./data/degrees.js";
 import { SAGAS, type SagaDef } from "./data/sagas.js";
 import type { LocaleDef } from "./i18n.js";
@@ -142,6 +142,8 @@ export interface ItemDef {
   set?: string;
   /** What is seen of it besides its shape (data/looks.ts); for the picture only. */
   fx?: Fx;
+  /** For the picture only: a weapon's form within its kind (data/looks.ts). */
+  make?: Make;
   /** A better-made one (data/gear.ts `withGrades`): the plain thing's id and the grade, 1 to 3. */
   base?: string;
   grade?: number;
@@ -200,7 +202,7 @@ const WITHOUT_MATES: NpcDef[] = [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTE
 const BOOK: NpcDef[] = withHides(WITHOUT_MATES), ALL_FOLK: NpcDef[] = [...BOOK, ...mateBodies(BOOK), ...denBodies(BOOK)];
 
 /** With what is seen of it (weapons and what is worn). */
-const looked = (i: ItemDef): ItemDef => { const fx = !i.weapon && i.armor === undefined ? undefined : LOOKS[i.id] ?? (i.weapon ? LOOKS_BY_NAME.find(([re]) => re.test(i.name))?.[1] : undefined); return fx ? { ...i, fx } : i; };
+const looked = (i: ItemDef): ItemDef => { const fx = !i.weapon && i.armor === undefined ? undefined : LOOKS[i.id] ?? (i.weapon ? LOOKS_BY_NAME.find(([re]) => re.test(i.name))?.[1] : undefined); const make = i.weapon ? makeOf(i.name) : undefined; return fx || make ? { ...i, ...(fx ? { fx } : {}), ...(make ? { make } : {}) } : i; };
 
 export const C = {
   tiles: new Registry<TileDef>("tiles", TILES),

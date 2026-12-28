@@ -1,10 +1,10 @@
 // 外形 (owner 2026-12-28: 「裝備時可唔可以看外形」, 「可以做一些攻擊動作，與木人對練」): one's own soul with all one has on, at practice with a wooden man, on the 裝備 page; on the page of a
 // single thing, how one is now and how one would be with it. He goes through the ways of the art that weapon is used with, one after another; what the weapon lets loose is seen as in a fight.
-import { FORM_NAME, type Form } from "../shared/forms.js";
-import { t as tr } from "../shared/i18n.js";
+import type { Form } from "../shared/forms.js";
 import { lay } from "./drops.js";
 import { drawFlare } from "./flare.js";
-import { drawSoulOf, huesNow, type Gear, type Hues, type Pose } from "./soul.js";
+import { drawRing, drawWay } from "./ways.js";
+import { STANDS, drawSoulOf, huesNow, mixStand, type Gear, type Hues, type Pose } from "./soul.js";
 
 /** `ways`: what his art can strike, with the name of a move of each; without them he only stands. */
 export interface Look { gear: Gear; label: string; ways?: { way: Form; name: string }[] }
@@ -16,17 +16,19 @@ export function showLook(list: Look[]): void {
 }
 const ease = (t: number): number => { const v = Math.max(0, Math.min(1, t)); return v * v * (3 - 2 * v); }, rush = (t: number, a: number, b: number): number => { const v = Math.max(0, Math.min(1, (t - a) / (b - a))); return 1 - (1 - v) ** 2.2; }, bump = (t: number, at: number, w: number): number => Math.exp(-(((t - at) / w) ** 2));
 /** One blow at the wooden man takes this long, and one breath between two. */
-const BLOW = 1150, REST = 900;
+const BLOW = 1150, REST = 1300;
 const CUTS = new Set(["blade", "hammer", "whip", "staff"]);
 /** How he holds himself in the midst of a blow (t 0 to 1), as in arena.ts but on the spot, and when it lands. */
+const HELD: Record<Form, number> = { gang: 104, kuai: 4, qiao: -34 };
+const heldAt = (kind: string | undefined, way: Form): number => (kind === "archery" ? 0 : CUTS.has(kind ?? "") && way === "kuai" ? 60 : HELD[way]);
 function drill(kind: string | undefined, way: Form, t: number): { w: number; reach: number; fist: number; ox: number; oz: number; hits: number[] } {
   if (kind === "archery") return { w: 0, reach: 0, fist: ease(t / 0.36) * (t < 0.4 ? 1 : 0), ox: -4 * bump(t, 0.42, 0.06), oz: 0, hits: [0.52] };
   const step = rush(t, 0.2, 0.32) * (1 - ease((t - 0.74) / 0.24));
-  if (way === "gang") return { w: t < 0.39 ? 60 + 100 * ease(t / 0.32) : 160 - 200 * rush(t, 0.39, 0.5) + 88 * ease((t - 0.74) / 0.26), reach: 0.5 * bump(t, 0.5, 0.12), fist: 1.25 * bump(t, 0.5, 0.1), ox: step, oz: 0.5 * Math.sin(Math.PI * Math.max(0, Math.min(1, (t - 0.24) / 0.26))), hits: [0.47] };
-  if (way === "qiao") return { w: t < 0.36 ? 48 - 108 * ease(t / 0.28) : t < 0.6 ? -60 + 190 * rush(t, 0.38, 0.52) : 130 - 82 * ease((t - 0.66) / 0.3), reach: 0.45 * bump(t, 0.46, 0.08), fist: -1.1 * bump(t, 0.46, 0.09), ox: step, oz: 0.9 * Math.sin(Math.PI * Math.max(0, Math.min(1, (t - 0.34) / 0.44))), hits: [0.45] };
-  if (CUTS.has(kind ?? "")) return { w: t < 0.25 ? 48 + 68 * ease(t / 0.2) : t < 0.38 ? 116 - 146 * rush(t, 0.26, 0.31) : t < 0.51 ? -30 + 140 * rush(t, 0.39, 0.45) : 110 - 156 * rush(t, 0.53, 0.59) + 94 * ease((t - 0.72) / 0.26), reach: 0.35 * Math.max(bump(t, 0.3, 0.05), bump(t, 0.44, 0.05), bump(t, 0.58, 0.06)), fist: 0, ox: step, oz: 0, hits: [0.3, 0.44, 0.58] };
+  if (way === "gang") return { w: t < 0.39 ? 104 + 56 * ease(t / 0.32) : 160 - 200 * rush(t, 0.39, 0.5) + 144 * ease((t - 0.74) / 0.26), reach: 0.5 * bump(t, 0.5, 0.12), fist: 1.25 * bump(t, 0.5, 0.1), ox: step, oz: 0.5 * Math.sin(Math.PI * Math.max(0, Math.min(1, (t - 0.24) / 0.26))), hits: [0.47] };
+  if (way === "qiao") return { w: t < 0.36 ? -34 - 30 * ease(t / 0.28) : t < 0.6 ? -64 + 194 * rush(t, 0.38, 0.52) : 130 - 164 * ease((t - 0.66) / 0.3), reach: 0.45 * bump(t, 0.46, 0.08), fist: -1.1 * bump(t, 0.46, 0.09), ox: step, oz: 0.9 * Math.sin(Math.PI * Math.max(0, Math.min(1, (t - 0.34) / 0.44))), hits: [0.45] };
+  if (CUTS.has(kind ?? "")) return { w: t < 0.25 ? 60 + 56 * ease(t / 0.2) : t < 0.38 ? 116 - 146 * rush(t, 0.26, 0.31) : t < 0.51 ? -30 + 140 * rush(t, 0.39, 0.45) : 110 - 156 * rush(t, 0.53, 0.59) + 106 * ease((t - 0.72) / 0.26), reach: 0.35 * Math.max(bump(t, 0.3, 0.05), bump(t, 0.44, 0.05), bump(t, 0.58, 0.06)), fist: 0, ox: step, oz: 0, hits: [0.3, 0.44, 0.58] };
   const j = Math.max(bump(t, 0.3, 0.045), bump(t, 0.44, 0.045)), last = rush(t, 0.545, 0.585) * (1 - ease((t - 0.63) / 0.16));
-  return { w: t < 0.2 ? 48 - 44 * ease(t / 0.18) : t < 0.68 ? 3 : 3 + 45 * ease((t - 0.68) / 0.24), reach: 0.55 * j - (t > 0.46 && t < 0.56 ? 0.45 * ease((t - 0.46) / 0.07) * (1 - rush(t, 0.545, 0.58)) : 0) + 0.95 * last, fist: bump(t, 0.3, 0.045) - bump(t, 0.44, 0.045) + bump(t, 0.585, 0.06), ox: step, oz: 0, hits: [0.3, 0.44, 0.58] };
+  return { w: 4, reach: 0.55 * j - (t > 0.46 && t < 0.56 ? 0.45 * ease((t - 0.46) / 0.07) * (1 - rush(t, 0.545, 0.58)) : 0) + 0.95 * last, fist: bump(t, 0.3, 0.045) - bump(t, 0.44, 0.045) + bump(t, 0.585, 0.06), ox: step, oz: 0, hits: [0.3, 0.44, 0.58] };
 }
 /** 木人: a cross of wood, all of ink; it leans away when it is struck, and shivers back. */
 function woodenMan(c: CanvasRenderingContext2D, x: number, floor: number, r: number, lean: number, h: Hues): void {
@@ -53,11 +55,13 @@ function paint(now: number): void {
   begun ||= now; const c = canvas.getContext("2d")!, t = still.matches ? 900 : now, fam = getComputedStyle(document.body).fontFamily, word = getComputedStyle(canvas).color; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
   const tall = h / shown.length, r = Math.min(tall * 0.155, w * 0.086);
   shown.forEach((s, i) => {
-    const floor = tall * (i + 1) - 30, act = !!s.ways?.length && !still.matches, x0 = act ? w * 0.22 : w * 0.45, post = w * 0.72;
+    const floor = tall * (i + 1) - 30, act = !!s.ways?.length && !still.matches, x0 = act ? w * 0.26 : w * 0.45, post = w * 0.72;
     // a wash behind, and the ground: one dry stroke
     lay(c, "soft", 3 + i, hues.steel, w * 0.5, floor - r * 1.6, w * 0.52, 0, 0.12, 0.34); c.fillStyle = hues.steel; c.globalAlpha = 0.75; c.beginPath(); c.moveTo(w * 0.04, floor); for (let k = 0; k <= 40; k++) c.lineTo(w * (0.04 + 0.92 * k / 40), floor - 0.6 * Math.abs(Math.sin(k * 12.9))); for (let k = 40; k >= 0; k--) c.lineTo(w * (0.04 + 0.92 * k / 40), floor + 0.6 + 1.9 * Math.abs(Math.sin(k * 7.3)) * Math.min(1, k / 4, (40 - k) / 7)); c.fill();
     const since = now - begun + 500, turn = Math.floor(since / (BLOW + REST)), u = act ? (since % (BLOW + REST) - REST) / BLOW : -1, move = act ? s.ways![turn % s.ways!.length]! : undefined, wave = Math.sin(t / 420 + i);
-    const d = move && u >= 0 ? drill(s.gear.arm, move.way, u) : { w: 48 + 6 * wave, reach: 0, fist: 0, ox: 0, oz: 0, hits: [] }, room = s.gear.arm === "archery" ? 0 : Math.max(0, post - x0 - r * (s.gear.arm === "spear" || s.gear.arm === "whip" ? 3.7 : s.gear.arm ? 3 : 1.9)), x = x0 + room * d.ox, y = floor - r * 1.16 - d.oz * r;
+    // between two blows he goes over into the stance of the next, and holds it a moment
+    const prev = act ? s.ways![(turn - 1 + s.ways!.length) % s.ways!.length]! : undefined, k = Math.min(1, Math.max(0, ((since % (BLOW + REST)) / REST) / 0.45)), over = ease(k), held = move && prev ? heldAt(s.gear.arm, prev.way) + (heldAt(s.gear.arm, move.way) - heldAt(s.gear.arm, prev.way)) * over : 48;
+    const d = move && u >= 0 ? drill(s.gear.arm, move.way, u) : { w: move ? held + 3 * wave : 48 + 6 * wave, reach: 0, fist: 0, ox: 0, oz: 0, hits: [] }, room = s.gear.arm === "archery" ? 0 : Math.max(0, post - x0 - r * (s.gear.arm === "spear" || s.gear.arm === "whip" ? 3.7 : s.gear.arm ? 3 : 1.9)), x = x0 + room * d.ox, y = floor - r * 1.16 - d.oz * r;
     if (act) { // struck: how long ago the last blow landed
       const ago = d.hits.filter((v) => u >= v).map((v) => (u - v) * BLOW).at(-1), lean = ago === undefined ? 0 : 0.17 * Math.exp(-ago / 210) * Math.cos(ago / 46); woodenMan(c, post, floor, r, lean, hues);
       const main = d.hits.at(-1); if (main !== undefined && u >= main) drawFlare(c, s.gear.fx, s.gear.pin ?? 0, Math.min(1, ((u - main) * BLOW) / 520), x, y, post - r * 0.3, floor - r * 1.9, floor, r * (0.95 + 0.055 * (s.gear.pin ?? 0)), turn * 7 + i, hues);
@@ -65,9 +69,9 @@ function paint(now: number): void {
       if (s.gear.arm === "archery" && u > 0.4 && u < 0.53) { const v = (u - 0.4) / 0.13, ax = x + r * 2 + (post - x - r * 2) * v; lay(c, "wet", 1, hues.steel, ax, y, r * 0.9, 0, 0.95, 0.09); }
     }
     lay(c, "soft", 1, hues.ink, x, floor + 1, r * 1.6, 0, 0.6, 0.2);
-    const pose: Pose = { x, y, r, dir: 1, w: d.w, reach: d.reach, bend: 0.5 + 0.5 * wave, fist: d.fist, t, seed: 3, way: move && u >= 0 ? (document.documentElement.lang === "en" ? tr(FORM_NAME[move.way])[0]! : tr(FORM_NAME[move.way])) : "", stamp: 1, run: 0, guard: 0, lunge: u >= 0 ? d.ox : 0, air: Math.min(1, d.oz) };
+    const pose: Pose = { x, y, r, dir: 1, w: d.w, reach: d.reach, bend: 0.5 + 0.5 * wave, fist: d.fist, t, seed: 3, way: move ? move.way : "", stand: move && prev ? mixStand(STANDS[prev.way], STANDS[move.way], over) : STANDS.free, stamp: 1, run: 0, guard: 0, lunge: u >= 0 ? d.ox : 0, air: Math.min(1, d.oz) };
     drawSoulOf(c, s.gear, pose, hues.me, hues);
-    c.globalAlpha = 1; c.fillStyle = word; c.font = `14px ${fam}`; c.textAlign = "center"; c.textBaseline = "alphabetic"; if (s.label) { c.textAlign = "left"; c.fillText(s.label, w * 0.04, floor + 20); c.textAlign = "center"; } if (move) c.fillText(move.name, w * 0.5, floor + 20);
+    c.globalAlpha = 1; c.fillStyle = word; c.font = `14px ${fam}`; c.textAlign = "center"; c.textBaseline = "alphabetic"; if (s.label) { c.textAlign = "left"; c.fillText(s.label, w * 0.04, floor + 20); c.textAlign = "center"; } if (move) { c.fillText(move.name, w * 0.5 + 10, floor + 20); drawWay(c, move.way, w * 0.5 - c.measureText(move.name).width / 2 - 4, floor + 15, 16, word); if (!i) drawRing(c, shown.length > 1 ? w - 36 : 40, 40, 19, word, u >= 0 ? move.way : undefined, hues.me, `12px ${fam}`); }
   });
   if (!still.matches) on = requestAnimationFrame(paint);
 }

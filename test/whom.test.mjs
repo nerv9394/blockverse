@@ -34,4 +34,6 @@ test("the light goes from hour to hour without a jump, and the page turns where 
   const { paperAt, skyAt } = await import("../dist/client/daylight.js"), lum = (c) => c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11; let was = paperAt(0);
   for (let t = 5; t <= 1440; t += 5) { const c = paperAt(t % 1440); assert.ok(Math.max(...c.map((v, i) => Math.abs(v - was[i]))) <= 24, `minute ${t}`); was = c; }
   for (let t = 0; t < 1440; t += 5) { const dark = ["dusk", "night"].includes(skyAt(t)), l = lum(paperAt(t)); assert.ok(dark ? l < 135 : l > 115, `minute ${t}: ${skyAt(t)} on ${l}`); }
+  // it holds still between, the picture and the ink agreeing with the hour
+  const { heldAt, FADE } = await import("../dist/client/daylight.js"); assert.ok(FADE <= 6000); assert.ok(new Set(Array.from({ length: 288 }, (_, i) => heldAt(i * 5))).size <= 6); for (let t = 0; t < 1440; t += 5) assert.equal(skyAt(heldAt(t) % 1440), skyAt(t), `minute ${t}`);
 });

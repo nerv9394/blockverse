@@ -5,6 +5,8 @@ import { round } from "./flare.js";
 import { whoOf } from "./sights.js";
 import { C as Content, type ItemDef } from "../shared/content.js";
 import type { Fx } from "../shared/data/looks.js";
+import { isForm, type Form } from "../shared/forms.js";
+import { drawWay } from "./ways.js";
 import { pinOfItem } from "../shared/data/pin.js";
 import type { NpcDef } from "../shared/npcs.js";
 
@@ -19,11 +21,11 @@ export type Tint = "fire" | "ice" | "thunder" | "dragon" | "gold" | "blood" | "w
 /** The colours of the grades (品階, data/pin.ts), 白 to 黑. */
 export type PinHue = "p1" | "p2" | "p3" | "p4" | "p5" | "p6" | "p7" | "p8";
 export const pinHue = (n: number | undefined): PinHue | undefined => (n && n > 0 ? `p${Math.min(8, n)}` as PinHue : undefined);
-export interface Hues extends Record<Tint | PinHue, string> { me: string; foe: string; x1: string; x2: string; x3: string; x4: string; x5: string; x6: string; ink: string; paper: string; /** Weapons, armour and the line: ink by day, pale by night. */ steel: string }
+export interface Hues extends Record<Tint | PinHue, string> { me: string; foe: string; x1: string; x2: string; x3: string; x4: string; x5: string; x6: string; x7: string; x8: string; x9: string; x10: string; ink: string; paper: string; /** Weapons, armour and the line: ink by day, pale by night. */ steel: string }
 const PEOPLE: Record<string, Partial<Gear>> = { yumin: { wings: true }, qingqiu: { head: "ears", tail: true }, jiuli: { head: "horns" }, sylvan: { head: "leaf" }, jiaoren: { tail: true } };
 /** The colours, as the hour has them (theme.css). */
-export const HUES: Hues = { me: "#1d6a57", foe: "#b0321c", x1: "#3a3a3a", x2: "#2f5a96", x3: "#8a6420", x4: "#6a3f8e", x5: "#a8386f", x6: "#5f4630", ink: "#1b1b1a", paper: "#f4f2ec", steel: "#14100e", fire: "#c4622a", ice: "#4f8bb0", thunder: "#6f5fb0", dragon: "#2c7d68", gold: "#b08428", blood: "#8f2a22", wind: "#73858a", p1: "#ffffff", p2: "#e0b41e", p3: "#3f78cc", p4: "#2f9a62", p5: "#9350bd", p6: "#ec7f22", p7: "#d3352a", p8: "#0b0b0b" };
-const NAMES: Record<keyof Hues, string> = { me: "--mine", foe: "--his", x1: "--third", x2: "--fourth", x3: "--fifth", x4: "--sixth", x5: "--seventh", x6: "--eighth", ink: "--soul", paper: "--spark", steel: "--steel", fire: "--fx-fire", ice: "--fx-ice", thunder: "--fx-thunder", dragon: "--fx-dragon", gold: "--fx-gold", blood: "--fx-blood", wind: "--fx-wind", p1: "--bead1", p2: "--bead2", p3: "--bead3", p4: "--bead4", p5: "--bead5", p6: "--bead6", p7: "--bead7", p8: "--bead8" };
+export const HUES: Hues = { me: "#1d6a57", foe: "#b0321c", x1: "#3a3a3a", x2: "#2f5a96", x3: "#8a6420", x4: "#6a3f8e", x5: "#a8386f", x6: "#5f4630", x7: "#0f7486", x8: "#6f7a14", x9: "#c0581c", x10: "#3d4296", ink: "#1b1b1a", paper: "#f4f2ec", steel: "#14100e", fire: "#c4622a", ice: "#4f8bb0", thunder: "#6f5fb0", dragon: "#2c7d68", gold: "#b08428", blood: "#8f2a22", wind: "#73858a", p1: "#ffffff", p2: "#e0b41e", p3: "#3f78cc", p4: "#2f9a62", p5: "#9350bd", p6: "#ec7f22", p7: "#d3352a", p8: "#0b0b0b" };
+const NAMES: Record<keyof Hues, string> = { me: "--mine", foe: "--his", x1: "--third", x2: "--fourth", x3: "--fifth", x4: "--sixth", x5: "--seventh", x6: "--eighth", x7: "--ninth", x8: "--tenth", x9: "--eleventh", x10: "--twelfth", ink: "--soul", paper: "--spark", steel: "--steel", fire: "--fx-fire", ice: "--fx-ice", thunder: "--fx-thunder", dragon: "--fx-dragon", gold: "--fx-gold", blood: "--fx-blood", wind: "--fx-wind", p1: "--bead1", p2: "--bead2", p3: "--bead3", p4: "--bead4", p5: "--bead5", p6: "--bead6", p7: "--bead7", p8: "--bead8" };
 export function huesNow(): Hues { const v = getComputedStyle(document.body); return Object.fromEntries(Object.entries(NAMES).map(([k, n]) => [k, v.getPropertyValue(n).trim() || HUES[k as keyof Hues]])) as unknown as Hues; }
 export const TINT: Partial<Record<Fx, Tint>> = { fire: "fire", ice: "ice", thunder: "thunder", dragon: "dragon", snake: "dragon", swords: "gold", gold: "gold", blood: "blood", wind: "wind", quake: "wind", silk: "wind" };
 /** A thing's own look, or what its wounds are like. */
@@ -41,13 +43,36 @@ export function gearOfNpc(def: NpcDef, weapon: { kind: string; damage: number; n
 }
 
 const rad = Math.PI / 180;
-export interface Pose { x: number; y: number; r: number; dir: number; /** The weapon: its angle up from the line at the foe, how far it is thrust, and how bent (a whip). */ w: number; reach: number; bend: number; fist: number; t: number; seed: number; way: string; stamp: number; run: number; guard: number; /** 弓步 as he strikes, 0 to 1, and feet drawn up off the ground. */ lunge?: number; air?: number }
+export interface Pose { x: number; y: number; r: number; dir: number; /** The weapon: its angle up from the line at the foe, how far it is thrust, and how bent (a whip). */ w: number; reach: number; bend: number; fist: number; t: number; seed: number; way: string; stamp: number; run: number; guard: number; /** 弓步 as he strikes, 0 to 1, and feet drawn up off the ground. */ lunge?: number; air?: number;
+  /** 架式: how he stands while he waits (`STANDS`); as he strikes and as he guards it goes over into the stances for that. */ stand?: Stand }
+/** 架式 (owner 2026-12-28: 「小人還是要擺一下架式，如果不明顯，可能要修改一下小人」: a ball on two feet could not take one, so he has short arms and legs now). All in his own sizes from his middle, the foe on the right:
+ *  the feet, how far the front one is lifted, how low he sits, how he leans and stands off, where the hand with the weapon is, and where the other. */
+export interface Stand { front: number; back: number; lift: number; sink: number; lean: number; off: number; hx: number; hy: number; ox: number; oy: number }
+const stand = (front: number, back: number, lift: number, sink: number, lean: number, off: number, hx: number, hy: number, ox: number, oy: number): Stand => ({ front, back, lift, sink, lean, off, hx, hy, ox, oy });
+export const STANDS: Record<Form | "free" | "strike" | "guard", Stand> = {
+  free: stand(0.45, -0.42, 0, 0, 0, 0, 1, -0.2, -0.95, 0.12),
+  gang: stand(1.05, -1.05, 0, 0.34, 0, 0, 0.82, -0.62, 1.32, -0.3), // 馬步: planted wide and low, the weapon at the shoulder, a palm out before him
+  kuai: stand(1.3, -1.25, 0, 0.3, 0.22, 0.14, 1.3, -0.42, -1.45, -0.78), // 弓步: all of him one line at the foe, the other hand drawn out behind
+  qiao: stand(0.62, -0.28, 0.72, -0.1, -0.2, -0.14, 1.02, 0.02, -0.62, -1.95), // 虛步提膝: on one leg, leaning away, the weapon low and a hand over the head
+  strike: stand(1.25, -1.3, 0, 0.26, 0.17, 0.1, 1.12, -0.36, -1.3, -0.5),
+  guard: stand(0.62, -1.05, 0, 0.2, -0.16, -0.12, 0.92, -0.72, 1, -0.3),
+};
+export function mixStand(a: Stand, b: Stand, k: number): Stand { if (k <= 0) return a; const v = Math.min(1, k), o = { ...a }; for (const n of Object.keys(a) as (keyof Stand)[]) o[n] = a[n] + (b[n] - a[n]) * v; return o; }
+/** How he stands at this moment, all told. */
+const standing = (p: Pose): Stand => mixStand(mixStand(p.stand ?? STANDS.free, STANDS.strike, p.lunge ?? 0), STANDS.guard, p.guard);
+/** Where the hand with the weapon is. */
+const handAt = (g: Gear, p: Pose): [number, number] => { if (g.beast) return [p.x + p.dir * p.r * (0.55 + p.reach), p.y + p.r * 0.1]; const s = standing(p); return [p.x + p.dir * p.r * (s.off + s.hx + p.reach), p.y + p.r * (s.hy + s.sink)]; };
+/** An arm or a leg: one short stroke of a full brush, bent at (kx, ky). */
+function limb(c: CanvasRenderingContext2D, x0: number, y0: number, kx: number, ky: number, x1: number, y1: number, w0: number, w1: number, hue: string, seed: number): void {
+  const n = 10, up: [number, number][] = [], down: [number, number][] = []; for (let i = 0; i <= n; i++) { const u = i / n, v = 1 - u, x = v * v * x0 + 2 * v * u * kx + u * u * x1, y = v * v * y0 + 2 * v * u * ky + u * u * y1, tx = 2 * v * (kx - x0) + 2 * u * (x1 - kx), ty = 2 * v * (ky - y0) + 2 * u * (y1 - ky), l = Math.hypot(tx, ty) || 1, w = (w0 + (w1 - w0) * u) * (1 + 0.1 * Math.sin(i * 4.7 + seed)); up.push([x - (ty / l) * w, y + (tx / l) * w]); down.unshift([x + (ty / l) * w, y - (tx / l) * w]); }
+  c.globalAlpha = 0.92; c.fillStyle = hue; c.beginPath(); [...up, ...down].forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fill(); lay(c, "wet", seed, hue, x0, y0, w0 * 1.15, seed, 0.9);
+}
 /** How long each kind is, drawn, and how large it is for a soul of this size. */
 const LONG: Record<string, number> = { sword: 34, blade: 37, spear: 47, staff: 32, hammer: 34, whip: 43, archery: 17 };
 const scaleOf = (g: Gear, r: number): number => r / 15 * (0.92 + 0.34 * g.great);
 /** Where the middle of the blade and its point are, for the light it leaves behind it. */
 export function edge(g: Gear, p: Pose): [number, number, number, number] | undefined {
-  if (!g.arm || g.arm === "archery") return undefined; const k = scaleOf(g, p.r) * LONG[g.arm]!, x = p.x + p.dir * p.r * (0.55 + p.reach), y = p.y + p.r * 0.1, a = p.w * rad, C = Math.cos(a) * p.dir * k, Sn = Math.sin(a) * k;
+  if (!g.arm || g.arm === "archery") return undefined; const k = scaleOf(g, p.r) * LONG[g.arm]!, [x, y] = handAt(g, p), a = p.w * rad, C = Math.cos(a) * p.dir * k, Sn = Math.sin(a) * k;
   return [x + C * 0.45, y - Sn * 0.45, x + C, y - Sn];
 }
 /** The look of a famous weapon, along it: drawn where it lies, point to the right. */
@@ -75,7 +100,7 @@ function dry(c: CanvasRenderingContext2D, from: number, long: number, wide: numb
 }
 /** What he strikes with, in ink; its head has a touch of his side's colour. */
 function arm(c: CanvasRenderingContext2D, g: Gear, p: Pose, hue: string, ink: string, h: Hues): void {
-  const k = scaleOf(g, p.r); c.save(); c.translate(p.x + p.dir * p.r * (0.55 + p.reach), p.y + p.r * 0.1); c.scale(p.dir, 1); c.rotate(-p.w * rad); c.scale(k, k); c.fillStyle = c.strokeStyle = ink; c.lineCap = "round"; c.lineJoin = "round"; c.globalAlpha = 0.92;
+  const k = scaleOf(g, p.r); c.save(); c.translate(...handAt(g, p)); c.scale(p.dir, 1); c.rotate(-p.w * rad); c.scale(k, k); c.fillStyle = c.strokeStyle = ink; c.lineCap = "round"; c.lineJoin = "round"; c.globalAlpha = 0.92;
   const shape = (...q: number[]): void => { c.beginPath(); c.moveTo(q[0]!, q[1]!); for (let i = 2; i < q.length; i += 4) c.quadraticCurveTo(q[i]!, q[i + 1]!, q[i + 2]!, q[i + 3]!); c.closePath(); c.fill(); dry(c, q[0]!, 30, 7, p.seed + q.length); }, bar = (a: number, b: number, w: number): void => { c.lineWidth = w; c.beginPath(); c.moveTo(a, 0); c.lineTo(b, 0); c.stroke(); if (b - a > 14) { const m = c.globalAlpha; for (let i = 0; i < 5; i++) { const v = a + (b - a) * (0.1 + 0.17 * i); c.globalAlpha = 0.5; c.lineWidth = w * (0.6 + 0.5 * Math.abs(Math.sin(i * 5.1))); c.beginPath(); c.moveTo(v, w * 0.32 * Math.sin(i * 3)); c.lineTo(v + (b - a) * 0.13, w * 0.32 * Math.sin(i * 3 + 1)); c.stroke(); } c.globalAlpha = m; } }, tassel = (x: number, n = 5): void => { c.save(); c.fillStyle = hue; c.translate(x, 0); for (let i = 0; i < n; i++) { const s = Math.sin(p.t / 180 + i) * 2; c.beginPath(); c.moveTo(0, -1); c.quadraticCurveTo(-5, 3 + i, -8 + s + i * 1.6, 8 + i * 0.6); c.quadraticCurveTo(-3, 4, 1.4, 1); c.fill(); } c.restore(); };
   switch (g.arm) {
     case "sword": bar(-7, 2, 2.5); shape(3, -4.2, 4.8, 0, 3, 4.2, 1.4, 0, 3, -4.2); shape(4, -2, 21, -2.1, 29, -1.7, 31, -1, 34, 0, 31, 1, 29, 1.7, 21, 2.1, 4, 2); c.save(); c.globalAlpha = 0.5; c.fillStyle = h.paper; c.fillRect(6, -0.35, 22, 0.7); c.restore(); tassel(-7); break;
@@ -93,14 +118,24 @@ function arm(c: CanvasRenderingContext2D, g: Gear, p: Pose, hue: string, ink: st
     if (g.fx) shine(c, g.fx, long, p, h); c.globalAlpha = 1;
   }
   c.restore();
-  if (!g.arm) for (const i of [0, 1]) { // bare hands, or claws: two small drops before him
-    const f = i ? Math.max(0, -p.fist) : Math.max(0, p.fist), up = p.guard * (i ? -0.5 : 0.3), a = (p.w * 0.5 + (i ? 26 : -20)) * rad, d = p.r * (1.18 + p.reach * 0.7 + 1.1 * f), x = p.x + p.dir * Math.cos(a) * d, y = p.y - Math.sin(a) * d * 0.8 + up * p.r + p.r * 0.15, q = p.r * (0.42 + 0.2 * f + 0.1 * p.guard);
-    if (g.beast) { c.save(); c.translate(x, y); c.scale(p.dir, 1); c.fillStyle = ink; c.globalAlpha = 0.9; for (const j of [-1, 0, 1]) { c.beginPath(); c.moveTo(-4, j * 3 - 1.6); c.quadraticCurveTo(4, j * 4 - 2.4, 9 + 4 * f, j * 4.4 + 2.6); c.quadraticCurveTo(3, j * 4, -4, j * 3 + 1.6); c.fill(); } c.restore(); }
-    else { lay(c, "wet", p.seed + i, ink, x, y, q, i, 0.92); lay(c, "soft", p.seed + i, hue, x, y, q * 1.3, i, 0.6); }
+  if (!g.arm && g.beast) for (const i of [0, 1]) { // claws
+    const f = i ? Math.max(0, -p.fist) : Math.max(0, p.fist), up = p.guard * (i ? -0.5 : 0.3), a = (p.w * 0.5 + (i ? 26 : -20)) * rad, d = p.r * (1.18 + p.reach * 0.7 + 1.1 * f), x = p.x + p.dir * Math.cos(a) * d, y = p.y - Math.sin(a) * d * 0.8 + up * p.r + p.r * 0.15;
+    { c.save(); c.translate(x, y); c.scale(p.dir, 1); c.fillStyle = ink; c.globalAlpha = 0.9; for (const j of [-1, 0, 1]) { c.beginPath(); c.moveTo(-4, j * 3 - 1.6); c.quadraticCurveTo(4, j * 4 - 2.4, 9 + 4 * f, j * 4.4 + 2.6); c.quadraticCurveTo(3, j * 4, -4, j * 3 + 1.6); c.fill(); } c.restore(); }
   }
 }
 export function drawSoulOf(c: CanvasRenderingContext2D, g: Gear, p: Pose, hue: string, h: Hues): void {
-  const { x, y, r, dir, t } = p, pulse = 0.5 + 0.5 * Math.sin(t / 300 + p.seed), ink = h.steel;
+  const { dir, t } = p, man = !g.beast, st = standing(p), S = p.r, r = man ? S * 0.84 : S, x = p.x + (man ? dir * S * st.off : 0), y = p.y - (man ? S * (0.52 - st.sink) : 0), pulse = 0.5 + 0.5 * Math.sin(t / 300 + p.seed), ink = h.steel;
+  const L = p.lunge ?? 0, A = p.air ?? 0, go = p.run > 0.02 ? 1 : 0, feet = [0, 1].map((i) => { const o = i ? st.back : st.front, step = 0.3 * Math.sin(p.run * 6.283 + i * 3.1416) * go, up = 0.16 * Math.max(0, Math.cos(p.run * 6.283 + i * 3.1416)) * go; return [p.x + dir * S * ((o * (go ? 0.6 : 1) + step) * (1 - 0.45 * A)), p.y + S * (1.13 - (up + (i ? 0 : st.lift)) * (1 - A) - A * (i ? 0.12 : 0.5))] as const; });
+  /** A point of his body, leaning as he leans. */
+  const lean = st.lean * (dir < 0 ? -1 : 1), on = (px: number, py: number): [number, number] => { const by = y + r * 0.6, dx = px * r * dir, dy = py * r - r * 0.6; return [x + dx * Math.cos(lean) - dy * Math.sin(lean), by + dx * Math.sin(lean) + dy * Math.cos(lean)]; };
+  const hand = handAt(g, p), k0 = scaleOf(g, S), both = g.arm === "spear" || g.arm === "staff" ? 15 : g.arm === "hammer" || g.arm === "blade" && g.great > 0.5 ? 6 : 0, f = Math.max(0, p.fist), f2 = Math.max(0, -p.fist), ang = p.w * rad;
+  const main: [number, number] = g.arm ? hand : [hand[0] + dir * S * 0.95 * f, hand[1] - S * 0.1 * f], other: [number, number] = both ? [hand[0] - Math.cos(ang) * dir * both * k0, hand[1] + Math.sin(ang) * both * k0] : g.arm === "archery" ? [hand[0] + dir * (4 - 9 * p.fist) * k0, hand[1]] : [x + dir * S * (st.ox + (1.6 - st.ox) * f2), y + S * (st.oy + (-0.1 - st.oy) * f2) + S * 0.5];
+  const armTo = (from: [number, number], to: readonly [number, number], sag: number, i: number): void => { limb(c, ...from, (from[0] + to[0]) / 2, (from[1] + to[1]) / 2 + sag * S, to[0], to[1], S * 0.2, S * 0.13, hue, p.seed + i); lay(c, "wet", p.seed + i, ink, to[0], to[1], S * (0.2 + (g.arm ? 0 : 0.07)), i, 0.95); };
+  if (man) { // legs and the far arm first, so that his body lies over them
+    for (const i of [1, 0]) { const [hx, hy] = on(i ? -0.36 : 0.36, 0.7), [fx, fy] = feet[i]!; limb(c, hx, hy, (hx + fx) / 2 + dir * S * (i ? -0.02 : 0.24) + (i ? -1 : 1) * dir * S * 0.3 * st.sink, (hy + fy) / 2 - S * (0.12 + 0.3 * st.sink), fx, fy - S * 0.08, S * 0.25, S * 0.14, ink, p.seed + i); lay(c, "wet", p.seed + i, ink, fx + dir * S * 0.12, fy, S * 0.34, i || !st.lift ? 0 : 0.5 * dir * st.lift, g.boots ? 1 : 0.85, 0.5); if (g.swift && (go || L > 0.3)) lay(c, "sweep", i, h.wind, fx - dir * S * 0.7, fy - S * 0.1, S * 0.6, dir > 0 ? Math.PI : 0, 0.6, 0.4); }
+    if (!both && g.arm !== "archery" && f2 < 0.2) armTo(on(-0.62, -0.18), other, st.oy < -1.2 ? -0.1 : 0.16, 2);
+    c.save(); c.translate(x, y + r * 0.6); c.rotate(lean); c.translate(-x, -(y + r * 0.6));
+  }
   // behind him: wings, a tail
   if (g.wings) for (let i = 0; i < 6; i++) { const a = (118 + i * 13 + Math.sin(t / 170) * 8) * rad, l = r * (2.5 - i * 0.2), bx = x + dir * Math.cos(a) * l, by = y - Math.sin(a) * l; c.globalAlpha = 0.8 - i * 0.07; c.fillStyle = ink; c.beginPath(); c.moveTo(x - dir * r * 0.4, y - r * 0.2); c.quadraticCurveTo((x + bx) / 2 - dir * 3, (y + by) / 2 - 5, bx, by); c.quadraticCurveTo((x + bx) / 2, (y + by) / 2 + 3, x - dir * r * 0.4, y + r * 0.2); c.fill(); }
   if (g.tail) for (let i = 0; i < 5; i++) lay(c, "soft", p.seed + i, hue, x - dir * r * (1 + i * 0.32), y + r * (0.5 - i * 0.2 + 0.18 * Math.sin(t / 240 - i * 0.7)), r * (0.62 - i * 0.06), i, 0.75);
@@ -136,10 +171,11 @@ export function drawSoulOf(c: CanvasRenderingContext2D, g: Gear, p: Pose, hue: s
   if (g.token === "mirror") { lay(c, "wet", p.seed, h.gold, x + dir * r * 0.5, y + r * 0.62, r * 0.24, t / 2000, 1); if (p.guard > 0.3) for (const q of [1.6, 2.1]) lay(c, "sweep", p.seed + q * 10, h.gold, x + dir * r * q * 0.5, y, r * q * 0.95, dir > 0 ? 0 : Math.PI, 0.85 * p.guard); }
   else if (g.token && TINT[g.token]) for (let i = 0; i < 6; i++) { const v = t / 900 + i * 1.047, q = r * (1.5 + 0.12 * Math.sin(t / 400 + i)); c.globalAlpha = 0.85; c.fillStyle = h[TINT[g.token]!]; c.beginPath(); c.arc(x + Math.cos(v) * q, y + Math.sin(v) * q * 0.55, r * 0.11, 0, 7); c.fill(); }
   else if (g.charm) for (let i = 0; i < 6; i++) { const a = (35 + i * 22) * rad; c.globalAlpha = 0.95; c.fillStyle = ink; c.beginPath(); c.arc(x + Math.cos(a) * r * 0.86, y + Math.sin(a) * r * 0.86, r * 0.13, 0, 7); c.fill(); }
-  // the feet: planted apart; a short step as he walks, 弓步 as he strikes, drawn up together in the air. They never kick about (owner 2026-12-28: 「打鬥腳唔好亂踢，唔好睇」)
-  { const L = p.lunge ?? 0, A = p.air ?? 0, go = p.run > 0.02 ? 1 : 0; for (const i of [0, 1]) { const o = i ? -1 : 1, s = Math.sin(p.run * 6.283 + i * 3.1416) * go, up = Math.max(0, Math.cos(p.run * 6.283 + i * 3.1416)) * go; c.globalAlpha = g.boots ? 0.95 : 0.6; lay(c, "wet", p.seed + i, ink, x + dir * r * ((o * (0.44 + 0.3 * L) + 0.16 * s) * (1 - 0.65 * A)), y + r * (1.13 - 0.1 * up * (1 - A) - 0.1 * A), r * 0.34, 0, g.boots ? 0.95 : 0.7, 0.5); if (g.swift && (go || L > 0.3)) { c.strokeStyle = h.wind; c.globalAlpha = 0.6; c.lineWidth = 1.1; c.beginPath(); c.moveTo(x - dir * r * (0.9 + i * 0.3), y + r * (1.02 + i * 0.12)); c.lineTo(x - dir * r * (1.7 + i * 0.4), y + r * (0.98 + i * 0.12)); c.stroke(); } } }
-  arm(c, g, p, hue, ink, h);
+  if (man) c.restore();
+  else for (const [fx, fy] of feet) lay(c, "wet", p.seed, ink, fx, fy, S * 0.34, 0, g.boots ? 0.95 : 0.7, 0.5); // They never kick about (owner 2026-12-28: 「打鬥腳唔好亂踢，唔好睇」)
+  if (man && (both || g.arm === "archery" || f2 >= 0.2)) armTo(on(-0.3, -0.1), other, 0.2, 2);
+  arm(c, g, p, hue, ink, h); if (man) armTo(on(0.55, -0.12), main, 0.14, 3);
   // his way, written in him; as it changes, it is stamped large
-  if (p.way) { const s = p.stamp < 1 ? 1 + 1.5 * (1 - p.stamp) ** 2 : 1; c.globalAlpha = 1; c.fillStyle = h.steel === h.ink ? h.paper : h.ink; c.font = `700 ${Math.round(r * 1.08 * s)}px ${/[a-z]/i.test(p.way) ? "Georgia, serif" : getComputedStyle(document.body).fontFamily}`; c.textAlign = "center"; c.textBaseline = "middle"; if (s > 1.05) { c.strokeStyle = hue; c.lineWidth = 3; c.strokeText(p.way, x, y + r * 0.05); } c.fillText(p.way, x, y + r * 0.05); }
+  if (isForm(p.way)) { const s = p.stamp < 1 ? 1 + 1.5 * (1 - p.stamp) ** 2 : 1, ink2 = h.steel === h.ink ? h.paper : h.ink; if (s > 1.05) { c.globalAlpha = 0.6; drawWay(c, p.way, x, y + r * 0.1, r * 1.42 * s, hue); } c.globalAlpha = 1; drawWay(c, p.way, x, y + r * 0.1, r * 1.18 * s, ink2); }
   c.globalAlpha = 1;
 }

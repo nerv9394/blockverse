@@ -21,7 +21,7 @@ export const DREAM_KITS: DreamKit[] = [
 /** Said while one fights, by the heartbeat. */
 export const DREAM_COACH: Record<number, string> = {
   1: "（這是夢，輸贏都不要緊。下面三個是你的絕招，按一個試試。想跳過，按「醒來」。）",
-  8: "（剛、快、巧，像猜拳：快破剛，剛破巧，巧破快。看他名字旁邊那個字，挑一招剋他。手上這套沒有的，用絕招補。）",
+  8: "（像猜拳：左上角的圓環，箭頭指著誰就剋誰。看他身上的記號，挑一招剋他。手上這套沒有的，用絕招補。）",
   11: "（同一招使第二次，他就有了防備。換一招。）",
 };
 export const DREAM_WINDUP: Record<"block" | "dodge" | "rush", string> = {

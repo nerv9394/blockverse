@@ -11,8 +11,9 @@ import { effLevel, neiliCap, pressInto, skillLevel, type Martial } from "../mart
 export const TRIBULATION_KEEP = 80;
 /** A 天劫 is this many strikes of lightning, one each heartbeat. */
 export const TRIBULATION_STRIKES = 9;
-/** Each strike hurts this share of 氣 max (in percent), lessened by 神 and 真元 (護體). */
-export const TRIBULATION_HIT = 18;
+/** Each strike hurts this share of 氣 max (in percent), lessened by 神 and 真元 (護體); every later 天劫 by so much more. */
+export const TRIBULATION_HIT = 24;
+export const TRIBULATION_MORE = 5;
 
 /** 真元 for one 筋斗雲 and one 變. */
 export const FLY_NEILI = 60;
@@ -83,7 +84,7 @@ export function xianRules(g: Game, p: Player, a: Action): Result | undefined {
     m.tribulation = { left: TRIBULATION_STRIKES, to: now + 1 };
     m.busy = undefined;
     g.room(p, tr("{0}運轉真元，衝擊關隘……天上忽然烏雲翻滾，雷聲隆隆，天劫來了！", p.name));
-    return { ok: true, message: tr("你衝擊{0}的關隘，天地為之變色：天劫來了！一共要挨過 {1} 道天雷，撐住！", tr(next.name), TRIBULATION_STRIKES) };
+    return { ok: true, message: tr("你衝擊{0}的關隘，天地為之變色：天劫來了！一共要挨過 {1} 道天雷，一道比一道重。氣低了就運氣、吃藥，撐住！", tr(next.name), TRIBULATION_STRIKES) };
   }
   m.neili = 0;
   rise(g, p, now + 1);
@@ -178,6 +179,21 @@ function rise(g: Game, p: Player, to: number): void {
   }
 }
 
+/** What strike `n` does: how much 真元 takes, and how much is left for 氣. A 護身符 halves it, 神 steadies, 真元 shields (and is burnt doing it). `luck` 0.8 to 1.2. */
+function strike(m: Martial, n: number, neili: number, luck: number, ward: boolean): { shield: number; hurt: number } {
+  const all = C.realms.list(), to = m.tribulation?.to ?? (m.realm ?? 0) + 1, before = all.filter((r, i) => r.tribulation && i < to).length;
+  let hurt = Math.floor(m.qi.max * (TRIBULATION_HIT + TRIBULATION_MORE * before) / 100 * (1 + n / TRIBULATION_STRIKES) * luck);
+  hurt = Math.floor(hurt * 100 / (100 + Math.floor(m.shen.cur / 20)));
+  if (ward) hurt = Math.floor(hurt / 2);
+  const shield = Math.min(neili, Math.floor(hurt / 2));
+  return { shield, hurt: hurt - shield };
+}
+/** What a 天劫 would cost one's 氣 as one stands now, if one only stood there (in the middle of its luck). */
+export function tribulationToll(m: Martial, ward = false): number {
+  let neili = m.neili, sum = 0;
+  for (let n = 1; n <= TRIBULATION_STRIKES; n++) { const s = strike(m, n, neili, 1, ward); neili -= s.shield; sum += s.hurt; }
+  return sum;
+}
 /** One heartbeat of a 天劫: a strike of lightning, softened by 神 and burning 真元; the last one opens the realm,
  *  and falling to nothing ends it in failure. */
 export function tribulationTick(g: Game, p: Player): void {
@@ -187,15 +203,12 @@ export function tribulationTick(g: Game, p: Player): void {
   const next = C.realms.list()[t.to];
   if (!next) { delete m.tribulation; return; }
   const n = TRIBULATION_STRIKES - t.left + 1;
-  // later strikes are heavier; 神 steadies, 真元 shields (and is burnt doing it)
-  let hurt = Math.floor(m.qi.max * TRIBULATION_HIT / 100 * (1 + n / TRIBULATION_STRIKES) * (0.8 + g.rand() * 0.4));
-  hurt = Math.floor(hurt * 100 / (100 + Math.floor(m.shen.cur / 20)));
-  const shield = Math.min(m.neili, Math.floor(hurt / 2));
+  const { shield, hurt } = strike(m, n, m.neili, 0.8 + g.rand() * 0.4, !!m.ward);
   m.neili -= shield;
-  hurt -= shield;
   m.qi.cur -= hurt;
-  m.qi.eff = Math.min(m.qi.eff, Math.max(m.qi.cur, 1));
-  g.emit({ to: p.id, text: tr("第 {0} 道天雷劈了下來！{1}你被劈得渾身焦黑（氣 -{2}）。", n, shield ? tr("真元護體擋去了一些，") : "", hurt) });
+  // (a third of it goes deep, as in a fight. Until 2026-12-28 all of it did, so that neither 運氣 nor food gave anything back, and hardly anybody can have become 元嬰)
+  m.qi.eff = Math.max(1, m.qi.eff - Math.floor(hurt / 3));
+  g.emit({ to: p.id, text: tr("第 {0} 道天雷劈了下來！{1}你被劈得渾身焦黑（氣 -{2}）。", n, (m.ward ? tr("護身符的金光擋去了一半，") : "") + (shield ? tr("真元護體擋去了一些，") : ""), hurt) });
   g.room(p, tr("一道天雷劈在{0}身上，雷光刺眼！", p.name));
   if (m.qi.cur <= 0) {
     delete m.tribulation;

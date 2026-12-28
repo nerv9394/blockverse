@@ -1743,7 +1743,7 @@ test("天劫: from 元嬰 the breakthrough brings nine strikes of lightning over
   m.qi.max = m.qi.cur = m.qi.eff = 5000; m.shen.max = m.shen.cur = 2000;
   assert.ok(g.apply({ type: "breakthrough", player: "p" }).message.includes("天劫"));
   assert.ok(m.tribulation);
-  for (let i = 0; i < TRIBULATION_STRIKES; i++) g.apply({ type: "tick", player: "p" });
+  for (let i = 0; i < TRIBULATION_STRIKES; i++) { if (m.qi.cur < 2500) g.apply({ type: "eat", player: "p", item: "renshenguo" }); g.apply({ type: "tick", player: "p" }); }
   assert.equal(m.tribulation, undefined);
   assert.equal(m.realm, to, "through the 天劫");
   // a frail one falls
@@ -1754,6 +1754,21 @@ test("天劫: from 元嬰 the breakthrough brings nine strikes of lightning over
   for (let i = 0; i < TRIBULATION_STRIKES && m.tribulation; i++) g.apply({ type: "tick", player: "p" });
   assert.equal(m.realm, to - 1, "the 天劫 was not weathered");
   assert.ok(m.maxNeili < need, "真元 scattered");
+  // what goes deep is a third, so that 運氣 does give something back (until 2026-12-28 it could not), and a 護身符 halves the whole
+  const { tribulationToll } = await import("../dist/shared/rules/xian.js");
+  m.maxNeili = m.neili = need; m.qi.max = m.qi.cur = m.qi.eff = 900; m.shen.max = m.shen.cur = 600; m.skills.force = { lv: 90, pts: 0 };
+  assert.ok(tribulationToll(m) > 900 && tribulationToll(m, true) < 700);
+  g.apply({ type: "breakthrough", player: "p" }); for (let i = 0; i < 4; i++) g.apply({ type: "tick", player: "p" });
+  const low = m.qi.cur; assert.ok(m.qi.eff > low); assert.ok(g.apply({ type: "exert", player: "p" }).ok); assert.ok(m.qi.cur > low); delete m.tribulation;
+});
+test("修行: a 修士 is told the one thing that is still in the way", async () => {
+  const { realmTip } = await import("../dist/shared/advice.js"), { C } = await import("../dist/shared/content.js"), g = new Game("xiuxing", 59), p = hero(g), m = p.martial, ctx = { seen: () => true, where: () => "" }, tip = () => realmTip(g, p, ctx);
+  delete m.cultivator; assert.equal(tip(), undefined);
+  m.cultivator = true; m.realm = 3; m.exp = 60_000; m.skills.force = { lv: 200, pts: 0 }; m.maxNeili = m.neili = 500; assert.match(tip().text, /打坐/);
+  m.skills.force.lv = 40; m.maxNeili = m.neili = 700; assert.match(tip().text, /內功練高/); // (at the limit of the 內功)
+  m.maxNeili = m.neili = 800; delete p.inventory.zhujidan; const t = tip().text; assert.match(t, /坊主有賣/); assert.match(t, /煉丹 10 級/); assert.ok(tip().acts[0].go);
+  p.inventory.zhujidan = 1; assert.ok(tip().ready); m.neili = 10; assert.ok(!tip().ready);
+  m.realm = C.realms.size - 1; assert.deepEqual(tip().acts, []);
 });
 
 test("御劍術 is for 修士 only: 醉道人 will not teach it to a mortal", () => {

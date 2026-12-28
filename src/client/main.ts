@@ -38,7 +38,7 @@ import { minuteOf, TICK_MS, clockAt, formatClock, skyLine, weatherLine, weatherS
 import { setLight } from "./daylight.js";
 import { bedPrice, npcLabel, npcTopics, teachesAfter, type NpcDef } from "../shared/npcs.js";
 import { lessonCost, artLevel, basicSkills, isBasic, pointsFor, skillName } from "../shared/skills.js";
-import { FLY_NEILI, aloft } from "../shared/rules/xian.js";
+import { FLY_NEILI, TRIBULATION_KEEP, TRIBULATION_STRIKES, aloft, tribulationToll } from "../shared/rules/xian.js";
 import { effLevel, canRaise } from "../shared/martial.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
 import { hostRoom, joinRoom, joinServerRoom, newRoomCode, peerAvailable, roomServer } from "./net.js";
@@ -66,7 +66,7 @@ import { bodyOf, type Wonder } from "../shared/rules/minds.js";
 import { candidates, promptFor } from "../shared/suggest.js";
 import { allOf, asWord, circlesOf } from "../shared/rules/ties.js";
 import { priceTo, standIn, deedText, examList, feeling, memoriesOf, teachList } from "../shared/rules/kin.js";
-import { ASKED, advise, gearTip, masters, nearWork, trainTip, isQuestion, type Advice, type AdviceCtx } from "../shared/advice.js";
+import { ASKED, advise, gearTip, masters, nearWork, realmTip, trainTip, isQuestion, type Advice, type AdviceCtx } from "../shared/advice.js";
 import { aiAvailability, aiReady, aiStart, aiPick, aiSpeak, aiStop, aiWarm, aiWatch, aiWhy } from "./ai.js";
 import { DIRS, describeRoom, ownSight, type DirId } from "../shared/rooms.js";
 import { CURRENT_GEN, key } from "../shared/world.js";
@@ -1393,6 +1393,43 @@ function placeOf(q: QuestDef): string {
   const x = actives(me().martial?.quests).find((a) => a.id === q.id), room = "tale" in q.goal && !x?.progress ? q.goal.tale.stages[x?.stage ?? 0]?.room : undefined, to = room ? game.world.places.findRoom(room) : null;
   return to ? tr("\n在 {0}", `${coordText(to.x, to.y)}（${bearing(to.x, to.y)}）`) : "";
 }
+/** 修行: the next 境界 and what is still in the way (advice.ts `realmTip`). */
+function realmCard(): void {
+  const p = me(), t = realmTip(game, p, adviceCtx());
+  if (!t) return;
+  menuTitle = tr("修行"); sheetResult = ""; popNote = t.text;
+  setChips([...t.acts.map((a): Chip => ({ label: a.label, cls: "primary", onTap: () => {
+    if (a.go) { out(tr("（帶路：往{0}去，{1}）", a.go.name, bearing(a.go.x, a.go.y)), "sys"); walkTo(a.go.x, a.go.y, true); showMain(); }
+    else if (a.line === "breakthrough") breakThrough();
+    else { run(a.line!); showMain(); }
+  } })), { label: tr("返回"), cls: "back", onTap: () => run("guide") }]);
+}
+/** Under the lightning: how many are still to come, and all that helps, drawn again after each. Closed by hand it stays closed (「天劫…」 opens it). */
+let storm: number | undefined, stormSeq = -1;
+function stormCard(): void {
+  const p = me(), m = p.martial!, t = m.tribulation, up = menuSeq === stormSeq && !$("popup").hidden;
+  if (!t) { if (storm !== undefined) { storm = undefined; if (up) showMain(); } return; }
+  if (storm !== undefined && storm !== -1 && !up) return;
+  const first = storm === undefined || storm === -1; storm = t.left;
+  menuTitle = tr("天劫"); sheetResult = ""; if (first) tapLabel = "";
+  popNote = tr("還有 {0} 道天雷。\n氣 {1} / {2}　真元 {3}", t.left, m.qi.cur, m.qi.max, m.neili) + (m.ward ? "\n" + tr("護身符正護著你，雷只剩一半重。") : "");
+  const again = (line: string) => () => { run(line); storm = -1; stormCard(); }, low = m.qi.cur < m.qi.max * 0.6;
+  const help = Object.keys(p.inventory).map((id) => C.items.get(id)).filter((x) => x && p.inventory[x.id] > 0 && ((x.food?.qi ?? 0) >= 50 && !x.food?.condition || x.charm?.ward && !m.ward)).sort((a, b) => (b!.charm ? 9999 : b!.food!.qi!) - (a!.charm ? 9999 : a!.food!.qi!)).slice(0, 4);
+  setChips([{ label: tr("運氣"), cls: low && m.neili >= 10 ? "primary" : "", onTap: again("exert") }, ...help.map((i): Chip => ({ label: tr("{0}×{1}", i!.name, p.inventory[i!.id]), cls: i!.charm || low && m.neili < 10 ? "primary" : "", onTap: again(`${i!.charm ? "use" : "eat"} ${i!.name}`) }))]);
+  stormSeq = menuSeq; if (tapping) ranAt = menuSeq; // (a tap in it leaves it open)
+}
+/** 突破; before a 天劫 one is told what is coming (it cost a fifth of one's 真元 to find out). */
+function breakThrough(): void {
+  const m = me().martial!, next = C.realms.list()[(m.realm ?? 0) + 1];
+  if (!next?.tribulation || m.tribulation || m.neili < m.maxNeili || m.maxNeili < next.need) { run("breakthrough"); showMain(); return; }
+  const toll = tribulationToll(m, !!m.ward), wards = Object.keys(me().inventory).filter((i) => C.items.get(i)?.charm?.ward && me().inventory[i] > 0), full = m.qi.cur >= m.qi.max * 0.9;
+  menuTitle = tr("天劫"); sheetResult = "";
+  popNote = [tr("突破到{0}，要挨過 {1} 道天雷，一道比一道重。", tr(next.name), TRIBULATION_STRIKES), tr("站著不動，大約會掉 {0} 氣；你現在有 {1}，滿了是 {2}。", toll, m.qi.cur, m.qi.max),
+    full ? tr("雷落下來的時候，氣低了就按「運氣」，或者吃藥。") : tr("你的氣還沒有養滿，先歇一歇再來。"), m.ward ? tr("護身符正護著你，雷只剩一半重。") : tr("護身符可以擋去一半（畫符：符籙）。"), tr("渡不過，最大真元會散掉 {0}%。", 100 - TRIBULATION_KEEP)].join("\n");
+  setChips([{ label: tr("開始渡劫"), cls: full ? "primary" : "", onTap: () => { run("breakthrough"); storm = -1; stormCard(); } },
+    ...(m.ward ? [] : wards.slice(0, 1).map((i): Chip => ({ label: tr("先用{0}", C.items.get(i)!.name), onTap: () => { run(`use ${C.items.get(i)!.name}`); breakThrough(); } }))),
+    { label: tr("先準備一下"), cls: "back", onTap: () => showMain() }]);
+}
 /** 指引 as a menu (walked 2026-12-25: on the page only its first two lines could be seen, the 座標 not among them): a few words, and a button for each way there is. */
 function guideCard(note: string, held?: { t?: { x: number; y: number; name: string } | null }): void {
   const p = me(), m = p.martial!, young = m.exp < SETTLED;
@@ -1418,6 +1455,7 @@ function guideCard(note: string, held?: { t?: { x: number; y: number; name: stri
     ...(held?.t ? [go(held.t, tr("帶路→{0}", held.t.name), "primary")] : []),
     ...sec(tr("手上的事"), inHand),
     ...sec(tr("練功（潛能 {0}）", m.pot), a?.go && stepsTo(a.go) <= HOME_SPAN ? [go(a.go, `${a.go.name}${tr("・")}${steps(a.go)}`)] : a?.line ? [...(m.pot >= 60 && !m.busy && drillSkill() ? [{ label: tr("閉門苦練"), cls: "primary", onTap: () => { drillOn(); showMain(); } }] : []), { label: a.label, onTap: () => { run(a.line!); showMain(); } }] : []),
+    ...sec(tr("修行"), m.cultivator ? (() => { const t = realmTip(game, p, adviceCtx()); return t ? [{ label: t.ready ? tr("可以突破了") : tr("下一個境界…"), cls: t.ready ? "primary" : "", onTap: realmCard }] : []; })() : []),
     ...sec(tr("拜師"), m.master ? [] : near(masters(game, p).slice(0, 3)).map((x) => go(x.w, `${x.n.name}${tr("・")}${steps(x.w)}`))),
     ...sec(tr("差事"), young ? near(nearWork(game, p, 5)).filter((x) => !x.n.sagas).map((x) => go(x.w, `${x.n.name}${tr("・")}${steps(x.w)}`)) : []),
     ...sec(tr("傳聞"), hearsay.map((r): Chip => { const s = game.npcs.get(r.npc)!, n = C.npcs.get(r.npc)!;
@@ -1728,6 +1766,7 @@ function onEventIn(e: SessionEvent): void {
         dreamTick();
         if (duel && !duel.over) { const w = `${game.fighter(duel.id)?.m.lean?.f}`; if (w !== wayShown) { wayShown = w; if (onMain) showMain(); } }
         if (drill) drillOn();
+        if (me()?.martial?.tribulation || storm !== undefined) stormCard();
         // set upon, or carried off beaten, with a menu open: it goes, so 逃走 is there and nobody left behind is still offered
         // (newcomer playtest 2026-12-22)
         const hit = fighting(), spot = `${me().x},${me().y}`;
@@ -3138,6 +3177,7 @@ function mainChips(): Chip[] {
     }
   }
   { const f = m.fight ? game.fighter(m.fight.target) : game.npcsAt(p.x, p.y).filter((n) => mateKind(n.def.id) && n.s.m?.faint).map((n) => game.fighter(n.s.id))[0]; if (f && mateKind(f.id) && !m.beasts?.some((x) => x.kind === kindOf(f.id)) && (m.beasts?.length ?? 0) < MATE_MAX && p.inventory[MATE_FOOD] && tameOdds(m, f.m)) now.push({ label: tr("馴服（{0} 成）", Math.max(1, Math.round(tameOdds(m, f.m) * 10))), cls: "primary", onTap: () => run(`tame ${f.name}`) }); }
+  if (m.tribulation) now.push({ label: tr("天劫…"), cls: "fight", onTap: () => { storm = -1; stormCard(); } });
   if (m.busy || drill) now.push({ label: drill ? tr("停止苦練") : tr("停止"), cls: "fight", onTap: () => { if (m.busy) run("halt"); else { stopRepeat(); showMain(); } } });
   if (m.journey) now.push({ label: m.journey.how === "jiao" ? tr("下轎") : tr("下馬"), cls: "fight", onTap: () => run("halt") });
   if (m.ally) { const an = C.npcs.get(m.ally.npc); if (an) now.push(m.fight ? { label: m.ally.mate ? (m.ally.out ? tr("讓牠再上") : tr("叫牠退下")) : m.ally.out ? tr("{0}再上", an.name) : tr("叫{0}退下", an.name), cls: "fight", onTap: () => { act({ type: "allyfight", player: ME, how: m.ally!.out ? "on" : "back" }); showMain(); } } : { label: m.ally.mate ? tr("讓{0}歇著", an.name) : tr("請{0}回去", an.name), onTap: () => run("unhire") }); }
@@ -3441,7 +3481,7 @@ function practiceChips(): void {
     inner.push({ label: tr("打坐"), onTap: keep(`dazuo ${Math.max(10, Math.floor(m.qi.cur * 0.6))}`) });
     inner.push({ label: tr("吐納"), onTap: keep(`tuna ${Math.max(10, Math.floor(m.jing.cur * 0.6))}`) });
   }
-  if (m.cultivator && C.realms.list()[(m.realm ?? 0) + 1]) inner.push({ label: tr("突破"), cls: m.maxNeili >= C.realms.list()[(m.realm ?? 0) + 1].need ? "primary" : undefined, onTap: keep("breakthrough") });
+  if (m.cultivator && C.realms.list()[(m.realm ?? 0) + 1]) inner.push({ label: tr("突破"), cls: m.maxNeili >= C.realms.list()[(m.realm ?? 0) + 1].need ? "primary" : undefined, onTap: breakThrough });
   if (m.busy) inner.push({ label: tr("停"), cls: "fight", onTap: keep("halt") });
   if (!m.busy && !m.fight && drillSkill()) inner.unshift({ label: tr("閉門苦練"), onTap: () => { drillOn(); showMain(); } });
   const chips: Chip[] = [];

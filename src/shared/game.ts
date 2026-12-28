@@ -1268,7 +1268,7 @@ export class Game {
           got.push(tr("……不料御史參了你一本，說你貪贓枉法：革去官職，家產罰沒一半"));
         }
         if (r.atlas && !mm.atlas) { mm.atlas = true; got.push(tr("江湖全圖（按「地圖」→「江湖全圖」攤開來看）")); }
-        if (r.cultivator && !mm.cultivator) { mm.cultivator = true; mm.realm = 0; got.push(tr("仙緣（從此踏上修道之路，境界：{0}）", tr(C.realms.list()[0]?.name ?? ""))); }
+        if (r.cultivator && !mm.cultivator) { mm.cultivator = true; mm.realm = 0; got.push(tr("仙緣（從此踏上修道之路，境界：{0}）", tr(C.realms.list()[0]?.name ?? ""))); this.emit({ to: p.id, text: tr("（往後怎麼修，看「指引」裡的「修行」：下一個境界要什麼、去哪裡找，都寫在那裡。）") }); }
         got.push(...darePrize(this, p, q, act.dare));
         const ended = actives(log).find((x) => x.id === q.id)?.ending;
         if (ended) (log.ends ??= {})[q.id] = ended;

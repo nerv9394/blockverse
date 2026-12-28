@@ -40,8 +40,8 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
 - Built (2026-12-13): realms are records (`C.realms`, data/realms.ts: `need` 最大真元, `pill`, `tribulation`, `bonus` to
   精氣神 max); `Martial.realm` indexes them; `breakthrough` (突破, rules/xian.ts) climbs one step when 真元 is full and
   deep enough, eating the pill (築基丹 for 築基, 凝元丹 for 金丹; made with 煉丹), and from 元嬰 up a 天劫:
-  `Martial.tribulation`, `TRIBULATION_STRIKES` strikes over heartbeats (`tribulationTick`), each `TRIBULATION_HIT`% of 氣 max
-  growing, lessened by 神 and half-shielded by 真元 (burnt doing it); food and 運氣 between strikes; 氣 to 0 fails it
+  `Martial.tribulation`, `TRIBULATION_STRIKES` strikes over heartbeats (`tribulationTick`), each `TRIBULATION_HIT`% of 氣 max (`TRIBULATION_MORE` more for each later 天劫; a third of it goes deep)
+  growing, halved by a 護身符, lessened by 神 and half-shielded by 真元 (burnt doing it); food and 運氣 between strikes; 氣 to 0 fails it
   (keeps `TRIBULATION_KEEP`% 最大真元). 御劍術 (`cultivator` 武功, sword, 絕招 飛劍取首) from 醉道人.
   符籙 charms (`ItemDef.charm`: `neili`, `stun`, `dmg`, `heal`, `ward` = `Martial.ward` ticks of halved blows) are drawn
   with 黃紙 (說書先生) + 硃砂 (胡大夫) by talisman recipes and burnt with `use` (用, 修士 only; chips in a fight and in the bag).
@@ -612,6 +612,9 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   - 問道, one tale for each step from 渡劫 on (`QuestDef.realm`, the place in `C.realms`; whoever breaks through is told by a crane who is waiting, where, and the word): `wen-shen` 借來的身子 (渡劫初期, 鐵拐李),
     `wen-lv` 一隻耳朵大的紙驢 (中期, 張果老), `wen-ming` 塗掉的名字 (後期, 判官), `wen-zhen` 磨成以後 (大圓滿, 真武), `wen-xi` 空著的那張椅子 (飛升, 南極仙翁). Three endings each; none is better than the others.
   - `lt-jian` 射中了的那一箭 (680,000, anybody; 《崑崙奴》), where there was one errand between 650,000 and 800,000.
+- The first half of 修仙 (2026-12-28): 指引 has 修行 (`realmTip`, advice.ts): the next 境界 and the one thing still in the way (真元, 內功 at its limit, the pill with who sells it, his 座標 and the recipe, 真元 not full), with its button.
+  天劫 was hardly to be survived: each strike lowered 氣's own limit by all it did, so neither 運氣 nor food gave anything back, and nobody was told. Now one is told before it (`tribulationToll`, `breakThrough` in main.ts), a card
+  stays open under it with 運氣, medicine and charms (`stormCard`), and by measurement: with 氣 full and nothing done 元嬰, 化神 and 渡劫 fail and 飛升 passes once in five; with 運氣, or one 護身符 beforehand, all four pass.
   An answer that goes on to say who speaks no longer has the name put before it as well (`say`, game.ts).
 - After the road, up to 3,000 經驗 (walked 2026-12-23): red leads once to the nearest one who would take him in (`masters` in advice.ts: never one who would refuse), then to 說書先生. 指引 lists 拜師 /
   練功 / 差事 (`nearWork`) / 故事 with names and 座標; the 軍師 names masters too; the book list says how far off each book begins.

@@ -14,6 +14,7 @@ import { actives, closerOf } from "./quests.js";
 import { estimate, gapOf } from "./rules/party.js";
 import { sized } from "./rules/dare.js";
 import { rumours } from "./rules/rumour.js";
+import { coordsOf } from "./rules/atlas.js";
 import { slotOf } from "./rules/gear.js";
 import { basicSkills, skillName } from "./skills.js";
 import { ADVICE, type AdviceRec } from "./data/advice.js";
@@ -139,6 +140,29 @@ function neiliTip(g: Game, p: Player, ctx: AdviceCtx, always = false): Tip | und
   return { text: tr("你的最大{0}是 {1}，以你的內功可以練到 {2}。多打坐：先存滿到最大值的兩倍，多出來的就會把最大值慢慢加深。離開遊戲時的靜修也會長。", what, m.maxNeili, cap),
     acts: m.busy || m.qi.cur < 20 ? [] : [{ label: tr("打坐 {0}", n), line: `dazuo ${n}` }] };
 }
+/** 修行 (walked 2026-12-28: a 修士 was told nowhere what came next, what it wanted, or where that was to be had): the next 境界, the one thing still in the way, and a button for it. */
+export function realmTip(g: Game, p: Player, ctx: AdviceCtx): (Tip & { ready?: boolean }) | undefined {
+  const m = p.martial!, all = C.realms.list(), now = m.cultivator ? all[m.realm ?? 0] : undefined, next = now && all[(m.realm ?? 0) + 1];
+  if (!now) return undefined;
+  if (!next) return { text: tr("你已經{0}，前面沒有境界了。", tr(now.name)), acts: [] };
+  const head = tr("你現在是{0}。下一步是{1}，要最大真元 {2}，你有 {3}。", tr(now.name), tr(next.name), next.need, m.maxNeili), f = forceOf(m), cap = neiliCap(f, m);
+  const sit = m.busy || m.qi.cur < 20 ? [] : [{ label: tr("打坐"), line: `dazuo ${Math.max(10, Math.floor(m.qi.cur * 0.6))}` }];
+  if (m.maxNeili < next.need) {
+    if (m.maxNeili < cap) return { text: head + "\n" + (cap < next.need ? tr("以你的內功，真元最多到 {0}，內功也要跟著練。", cap) : tr("多打坐就會長；吸收靈石更快。離開遊戲的時候，靜修也會長。")), acts: sit };
+    const t = teachText(g, p, "force", ctx);
+    return { text: head + "\n" + tr("你的真元已經到了內功的上限（{0}），再打坐也不會長。要先把內功練高。", cap) + "\n" + t.text, acts: t.acts };
+  }
+  if (next.pill && !p.inventory[next.pill]) {
+    const pill = C.items.get(next.pill)!, by = C.recipes.find((x) => x.output.item === next.pill), who = C.npcs.list().find((n) => n.sells?.includes(next.pill!) && g.npcs.has(n.id)), s = who && g.npcs.get(who.id)!;
+    const coin = who?.currency ? C.items.get(who.currency) : undefined, change = coin && (p.inventory[coin.id] ?? 0) * (coin.price ?? 1) < (pill.price ?? 0) ? C.npcs.list().find((n) => n.sells?.includes(coin.id) && g.npcs.has(n.id)) : undefined;
+    return { text: head + "\n" + tr("真元夠了，還差一顆{0}。", pill.name)
+      + (who && s ? "\n" + tr("{0}有賣（{1}，座標 {2}），要 {3}。", who.name, g.world.placeAt(s.x, s.y)?.text?.name ?? "", coordsOf(g, s.x, s.y), coin ? tr("{0} × {1}", coin.name, Math.ceil((pill.price ?? 0) / (coin.price ?? 1))) : formatMoney(pill.price ?? 0)) + (change ? tr("（{0}要到{1}那裡換，一塊 {2}。）", coin!.name, change.name, formatMoney(coin!.price ?? 0)) : "") : "")
+      + (by?.skill ? "\n" + tr("也可以自己煉：{0} {1} 級，材料是{2}。", skillName(by.skill), by.level ?? 1, Object.entries(by.inputs).map(([i, n]) => tr("{0} × {1}", C.items.get(i)?.name ?? i, n)).join(tr("、"))) : ""),
+      acts: who && s ? [{ label: tr("帶路→{0}", who.name), go: { x: s.x, y: s.y, name: who.name } }] : [] };
+  }
+  if (m.neili < m.maxNeili) return { text: head + "\n" + tr("真元夠深了，先打坐把它補滿，就可以突破。"), acts: sit };
+  return { text: head + "\n" + (next.tribulation ? tr("可以突破了。這一關有天劫，先把氣養滿。") : tr("可以突破了。")), acts: [{ label: tr("突破"), line: "breakthrough" }], ready: true };
+}
 /** The four that count in a fight: the weapon in hand (or fists), 輕功, 招架, 內功. */
 const four = (g: Game, p: Player) => [...new Set([attackBase(g, p), "dodge", "parry", "force"])].filter((x) => C.skills.has(x));
 export function trainTip(g: Game, p: Player, ctx: AdviceCtx, always = false): Tip | undefined {
@@ -251,7 +275,7 @@ export function counsel(g: Game, p: Player, ctx: AdviceCtx): Advice {
   const quests = questTips(g, p, ctx), ready = quests.length ? quests.filter((_, i) => i < actives(m.quests).filter((x) => C.quests.has(x.id) && g.questReady(p, x)).length) : [];
   const late = m.exp >= LATE, first = quests.length || late ? undefined : firstSteps(g, p, ctx);
   const roads = late ? [ready.length ? undefined : quests[0] ?? newWork(g, p, ctx), roadTip(g, p, ctx)] : [];
-  const tips = [...hurtTips(g, p, ctx), ...ready, first, ...roads, enableTip(p), trainTip(g, p, ctx), neiliTip(g, p, ctx), gearTip(g, p, ctx), ...(late ? [] : [...quests.slice(ready.length), quests.length || first ? undefined : newWork(g, p, ctx)]),
+  const tips = [...hurtTips(g, p, ctx), ...ready, first, ...roads, enableTip(p), realmTip(g, p, ctx), trainTip(g, p, ctx), m.cultivator ? undefined : neiliTip(g, p, ctx), gearTip(g, p, ctx), ...(late ? [] : [...quests.slice(ready.length), quests.length || first ? undefined : newWork(g, p, ctx)]),
     m.money >= 2_000 && m.money > m.bank ? { text: tr("你身上帶著{0}，死了會掉，先存進錢莊吧。", formatMoney(m.money)), acts: [] } : undefined].filter((x): x is Tip => !!x);
   const top = tips.slice(0, 3);
   if (!top.length) { const w = newWork(g, p, ctx); if (w) top.push(w); }

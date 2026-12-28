@@ -1124,6 +1124,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}有賣{1}（{2}）。	{0} sells {1} ({2}). 
 {0}有賣{1}（{2}），比你現在用的好，你買得起。	{0} sells {1} ({2}), better than what you use now, and you can afford it. 
 {0}有賣。	{0} sells it. 
+{0}有賣（{1}，座標 {2}），要 {3}。	{0} sells it ({1}, at {2}), for {3}.
 {0}望了望天：「看雲識天氣，古人說的，十次倒有六七次準。」	{0} looks at the sky: "Read the clouds, the old books say. They are right six or seven times in ten."
 {0}望著你，當然什麼都沒說。	{0} looks at you and, of course, says nothing.
 {0}朝{1}努努嘴，對你說：{2}	{0} nods towards {1} and says to you: {2}
@@ -5155,6 +5156,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 上馬	on a horse
 上黑風山的小路。	The path up Black Wind Mountain.
 上龍虎山的山道。	The road up the mountain.
+下一個境界…	The next realm…
 下一回 ›	Next ›
 下一回在{0}	The next chapter is at {0}
 下一回在{0}（{1}）	The next chapter is at {0} ({1})
@@ -5440,6 +5442,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 也伸手去拉他的袖子	Take hold of his sleeve too
 也去找那種草	Look for that grass yourself
 也去收拾鍋子	Go and pack your pots
+也可以自己煉：{0} {1} 級，材料是{2}。	Or make it yourself: {0} {1}, with {2}.
 也可以讀《{0}》自學，{1}有賣。	You can also study it from "{0}", sold by {1}. 
 也大聲複述一遍	Repeat this aloud, too
 也姓張	named Zhang too
@@ -6835,6 +6838,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 代州的五台山，五座山峰圍成一圈。	Mount Wutai in Daizhou, five peaks in a ring.
 令箭	arrows
 以你現在的樣子，這幾位也許肯收你：	As you are now, these might take you in:
+以你的內功，真元最多到 {0}，內功也要跟著練。	Your inner force will carry it to {0} and no further, so train that as well.
 以你的經驗，功夫最高可以練到 {0} 級：{1}。	Your experience allows skills up to level {0}: {1}. 
 以後的詔書，都從這裡發出去，天下人看見了，都說：天子說的。有一天，滿殿的人行完禮，都轉過身去，朝著另外一個人說話。只剩下你，站在御座旁邊。簾子動了動。你忽然想起來，你也很久沒有好好地行過禮了。	From then on the edicts went out from here, and all the world said: the Emperor has spoken. One day, when the whole court had bowed, they all turned round and talked to someone else. Only you were left beside the throne. The curtain stirred. It came to you that it was a long time since you yourself had bowed as one should.
 任務	Errands
@@ -7419,6 +7423,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你屏住呼吸，無聲無息地向{0}邊走了過去。	Holding your breath, you move silently off to the {0}.
 你已是修道之人，不再過問凡間的兵戈之事。	You walk the road of cultivation now and no longer concern yourself with mortal wars.
 你已是修道之人，凡間的功名利祿、恩怨官司，不便再插手了。	You walk the road of cultivation now; mortal rank, wealth, grudges and lawsuits are no longer for you to meddle in.
+你已經{0}，前面沒有境界了。	You have come to {0}, and there is no realm beyond it.
 你已經到了盡頭，再沒有可以突破的境界了。	You've reached the end; there are no more realms to break through.
 你已經在台上了。	You are on the stage already.
 你已經在夜路上了。	You are on the night road already.
@@ -7910,6 +7915,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你現在在別人的房間，請先 leave。	You're in someone else's room now; please leave first.
 你現在在自己的世界。	You're in your own world now.
 你現在拿的是{0}，去過的店裡沒有你買得起的更好的。身、頭、腳、佩四處都可以穿戴；好鐵匠可以替你淬煉，名人倒下時，偶爾也會留下好東西。	You are using: {0}. The shops you know have nothing better that you can afford. You can wear something on body, head, feet and belt; a good smith can temper your gear, and the famous sometimes leave fine things when they fall. 
+你現在是{0}。下一步是{1}，要最大真元 {2}，你有 {3}。	You are at {0}. The next step is {1}, which wants a max True Qi of {2}; you have {3}.
 你現在是{0}，經驗 {1}	You are {0}, experience {1}
 你現在沒什麼傷。氣和精會自己慢慢回來；吃東西、運氣可以快一點；傷了要敷藥，中了毒要吃解藥。	You have no wounds to speak of. Vitality and Essence come back slowly by themselves; food and channelling are quicker. Wounds need medicine and poison needs an antidote. 
 你現在沒有在做什麼。	You're not doing anything right now.
@@ -7984,6 +7990,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你的架子散了，每一下都結結實實打在身上。	Your guard is gone, and every blow comes home.
 你的步法亂了，處處都是破綻。	Your footwork is all astray, and you are open everywhere.
 你的氣只剩 {0}%，先別動手。	Your Vitality is down to {0}%. Do not fight yet. 
+你的氣還沒有養滿，先歇一歇再來。	Your vitality isn't full yet. Rest a little first.
 你的潛能已經用完，要先去歷練一番才行。	You've used up your potential; go and get some seasoning first.
 你的潛能用完了。	You've used up your potential.
 你的眉毛少了半邊。他蹲下來，往你臉上潑了點水。「燙不燙？」他問，有點不好意思，「我只會這個。」	Half your eyebrow is gone. He squats down, and splashes some water on your face. "Does it burn?" he asks, rather embarrassed. "It's the only thing I can do."
@@ -7991,6 +7998,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你的真元不夠，翻不起筋斗雲。	You haven't enough True Qi to ride the Cloud Somersault.
 你的真元不夠，變不了。	You haven't enough True Qi to transform.
 你的真元不夠，飛劍載不動你。	You haven't enough True Qi; the flying sword can't carry you.
+你的真元已經到了內功的上限（{0}），再打坐也不會長。要先把內功練高。	Your True Qi has come to the limit of your inner force ({0}), and meditation adds nothing more. Train your inner force first.
 你的真元已經滿到瓶頸，靈石的靈氣吸不進去。要先把內功練高。	Your True Qi is full to its bottleneck; the spirit stone's energy won't go in. Raise your inner power first.
 你的真元還不夠深厚（{0} / {1}），突破不了{2}。多打坐吧。	Your True Qi isn't deep enough yet ({0} / {1}) to break through to {2}. Meditate more.
 你的神到了瓶頸，要先把內功練高才行。	Your Spirit has reached a bottleneck; raise your inner power first.
@@ -8169,6 +8177,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你蘸飽了墨，在柱上龍飛鳳舞寫了四句，朗聲一唸，扔下筆就走。身後銅鑼亂響，燈籠火把照得如同白晝，你已經在三重屋簷之外了。	You load the brush and dash four lines down the pillar like dragons and phoenixes, read them out, drop the brush and go. Behind you gongs clang and torches make it bright as day, and you are already three roofs away.
 你虛虛實實，不把招式用老。	Now false, now true, you never carry a move to its end.
 你行功完畢，吸了一口氣，站了起來。	You finish working your qi, draw a breath and stand up.
+你衝擊{0}的關隘，天地為之變色：天劫來了！一共要挨過 {1} 道天雷，一道比一道重。氣低了就運氣、吃藥，撐住！	You storm the gate of {0}, and heaven and earth change colour. The tribulation has come! {1} strikes of lightning, each heavier than the last. When your vitality is low, channel qi or take medicine. Hold on!
 你衝擊{0}的關隘，天地為之變色：天劫來了！一共要挨過 {1} 道天雷，撐住！	You storm the barrier of {0}, and heaven and earth change colour: the heavenly tribulation has come! {1} bolts of heavenly thunder to endure in all; hold on!
 你被打斷，唯有停止運功！	You're interrupted and have to stop working your qi!
 你裝作忘了東西，回到店裡，遞給她一個餅：「路上買的，妳嚐嚐。」她沒有看，就咬了一口。	You go back as if you had forgotten something, and hand her a cake: 'I bought it on the road. Try it.' She does not look, and takes a bite.
@@ -8588,6 +8597,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 修橋|兩岸|板子	mending the bridge|two banks|planks
 修竹茂林，風過處沙沙作響。	Tall bamboo and lush woods, rustling when the wind passes.
 修練|吸收	cultivating|absorbing
+修行	Cultivation
 修道	cultivation
 修道|武當	cultivation|Wudang
 修道|道法|求道|長生	cultivation|Taoist arts|seeking the Way|long life
@@ -8813,6 +8823,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 先是舞劍。起先看得見人，看得見劍；後來只看見一團光，樹上的葉子紛紛掉下來，沒有一片落進光裡。你掃了一早上的地，又滿了。	First it is the sword. At the beginning one sees a man, and sees a sword; and then only a ball of light. The leaves come showering from the trees, and not one falls into it. You had swept all morning; and the ground is covered again.
 先是魏國的歌舞，很熱鬧。蜀國來的幾個舊臣，低著頭，吃不下。只有安樂公臉上笑嘻嘻的，還跟著拍手。然後司馬昭說：「叫蜀人奏蜀國的樂吧。」你們就上去了。	First come songs and dances of Wei, very gay. The few old ministers from Shu hang their heads and cannot eat. Only the Duke is all smiles, and claps his hands to it. "Now let the men of Shu play their own," says Sima Zhao, and you go up.
 先替她把衣裳理好	First straighten her clothes
+先準備一下	Prepare first
 先王死了才幾個月，大公子繼了位。弟弟曹植在臨淄，天天喝酒，使者去了也不行禮。王上叫許褚把他綁了來，跟著他喝酒的兩個朋友都殺了。華歆說，人家都說子建出口成章，不如考他一考，考不出來，就殺了他。燈都點亮了，你退到柱子旁邊。	The old King is dead only a few months, and the eldest son has succeeded. His brother Cao Zhi is at Linzi, drinking every day, and did not even salute the envoy. The King had Xu Chu bring him here bound, and the two friends who drank with him were killed. Everyone says that verses come from his mouth ready made, says Hua Xin; why not try him, and if he can't, have his head? The lamps are lit. You step back beside the pillar.
 先生|孔明|臥龍|諸葛	master|Kongming|Sleeping Dragon|Zhuge
 先生一拍醒木：「上回說到哪裡？」底下的小孩一齊喊出來，比他記得還清楚。	The storyteller bangs his clapper. "Now, where were we?" The children all shout it out. They remember better than he does.
@@ -8831,6 +8842,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 先生笑道：「阿拉蘇州閒話，寧可跟蘇州人相罵，勿願跟寧波人講話，倷講好聽勿好聽？」	He smiles: 'They say it's sweeter to be scolded in Suzhou than courted anywhere else. What do you think?'
 先生道：「唐解元，為仔一笑，賣身做仔書僮，倷講戇勿戇？」	He says: 'Tang the First Scholar, all for one smile, sold himself for a page. Now is that daft or isn't it?'
 先生道：「寫了三十年，看出一件事：真冤的人，說到要緊處說不出話來。說得頭頭是道的，十個有八個是來告別人的狀，先下手的。」	"Thirty years of it have taught me one thing," he says. "One who has truly been wronged cannot get the words out when it matters. Of those who tell it smoothly, eight in ten are getting in first."
+先用{0}	Use {0} first
 先看看火盆	See to the brazier first
 先看看那個泥印	Look at the mud first
 先給他們倒熱茶	First pour them hot tea
@@ -10407,6 +10419,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 叮！叮！叮！張鐵匠一鎚一鎚地打著一把刀胚。	Clang! Clang! Clang! Zhang the blacksmith hammers away at a blade blank.
 可以找{0}學（learn {1} {2}），學了再多做。	You can learn it from {0} (learn {1} {2}), then make more.
 可以用內力運氣補回來。	You can channel your inner force to restore it. 
+可以突破了	Ready to break through
+可以突破了。	You can break through.
+可以突破了。這一關有天劫，先把氣養滿。	You can break through. There is a tribulation at this gate, so have your vitality full first.
 可以自己做：{0}	You can make it yourself: {0}
 可以請人陪你打：俠名夠高的可以邀俠客，有錢的可以僱人，有官職的可以調派手下。走到那個人面前，按他的名字看看。	You can have someone fight beside you: heroes may be invited by those of good name, others hired with money, and those with a post can call up their men. Go to the person and tap their name. 
 可是你在這邊，他在那邊，中間隔著兩座城的箭。他一句話也說不出來，抬起頭，眼淚往下流，撥馬往長安那邊走。走不到幾里，樹林裡一聲喊，關興的幾千兵出來了。	But you are here and he is there, with the arrows of two cities between. He cannot say one word. He lifts up his face, and the tears run down, and he turns his horse toward Chang'an. He has not gone two miles when there is a shout from the wood, and Guan Xing comes out with thousands.
@@ -12221,6 +12236,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 多寶道人點點頭：「聽得進去，就是有緣人。」	The Taoist Duobao nods: "If you can take it in, you are one with a bond."
 多少年	how many years
 多打|還一鞭|下雨天	one too many|to pay it back|rainy days
+多打坐就會長；吸收靈石更快。離開遊戲的時候，靜修也會長。	Meditation deepens it; spirit stones do so faster. It grows while you are away, too.
 多打的那一鞭	One Lash Too Many
 多給	pay more
 多給他一個饅頭	Give him an extra bun
@@ -12667,6 +12683,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 天剛亮，廣場上只有你們兩個，和幾隻雞。	It is just light. There is no one on the square but the two of you, and a few chickens.
 天剛亮，廣場上的石板還留著兩個淺淺的腳印。雞在旁邊啄米，誰也不怕誰。	It is just light. The two shallow footprints are still there in the paving. The chickens peck beside them, and no one is afraid of anyone.
 天剛亮，黑牛白馬已經牽進了園子。你把香案擺在最大的那棵桃樹下。姓劉的那位來得最早，一個人站在樹邊，捏著一隻沒編完的草鞋。	At first light a black ox and a white horse are led into the orchard. You set the altar under the largest tree. The one called Liu is there first, alone by the tree, a half-woven sandal in his hand.
+天劫	Tribulation
+天劫…	Tribulation…
 天劫當頭，哪裡也去不了。	The heavenly tribulation is upon you; you can go nowhere.
 天劫還沒過去！	The heavenly tribulation isn't over yet!
 天命：出生時隨機決定，不會告訴你。有時會有人看出些端倪，給你一些提示或專屬任務；不照著走也沒關係	Destiny: decided at random at birth, and never told to you. Sometimes people spot a hint of it and give you clues or errands of your own; it's fine not to follow them
@@ -20449,6 +20467,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 清風道：「人參果三千年開花，三千年結果，再三千年才熟。那唐僧見了，說是小孩，死也不吃。」	He says: 'The manfruit flowers in three thousand years, sets fruit in three thousand, ripens in three thousand more. The monk Tang said it looked like a baby and would not touch it.'
 清風道：「師父出門，囑咐我們好生招待。」	He says: 'The Master is away and told us to treat guests well.'
 清風鎮上紮花燈的	the lantern maker of Clear Wind Town
+渡不過，最大真元會散掉 {0}%。	If you fail, {0}% of your max True Qi is lost.
 渡劫中期	Tribulation Crossing, middle
 渡劫初期	Tribulation Crossing, early
 渡劫大圓滿	Tribulation Crossing, perfected
@@ -22834,6 +22853,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 真假美猴王	The True and False Monkey Kings
 真元	True Qi
 真元充盈了不少。	Your True Qi fills up a good deal.
+真元夠了，還差一顆{0}。	Your True Qi is deep enough. What is wanting is one {0}.
+真元夠深了，先打坐把它補滿，就可以突破。	It is deep enough. Meditate until it is full, and you can break through.
 真元護體擋去了一些，	Your True Qi shields you from some of it;
 真宗年間，劉妃、李妃同時懷孕，真宗說誰先生下太子就立誰為正宮。李妃先生了皇子，劉妃和總管太監郭槐串通，把一隻剝了皮的狸貓換走嬰兒，說李妃生了妖物。真宗大怒，把李妃貶入冷宮。	In Zhenzong's reign the consorts Liu and Li were with child together, and the emperor said whoever bore him a son would be empress. Consort Li gave birth to a prince first; Consort Liu and the chief eunuch Guo Huai took the baby away and put a skinned cat in his place, saying Li had borne a monster. The emperor in his anger sent Consort Li to the cold palace.
 真心	true heart
@@ -23489,6 +23510,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 突破	breakthrough
 突破 breakthrough：真元充盈、最大真元夠深厚就可以試；有的關口要先服丹藥，越往上還有天劫，不一定渡得過。	breakthrough: try it when your True Qi is full and your maximum deep enough; some thresholds need a pill first, and higher up there are heavenly tribulations, which you may not survive.
 突破|境界|築基	breakthrough|realm|Foundation Building
+突破到{0}，要挨過 {1} 道天雷，一道比一道重。	To break through to {0} you must stand {1} strikes of lightning, each heavier than the last.
 突破要真元充盈，先打坐把真元補滿。	A breakthrough needs full True Qi; meditate to fill it first.
 窄得像一把刀。壁上掛著一塊小匾，寫著「氣死貓」。底下有人用劍尖，工工整整地添了兩個字：「不氣。」	It is narrow as a blade. On the wall hangs a little board: Vexation to Cats. Beneath it somebody has added very neatly with the point of a sword: Not vexed.
 窄窄的一條縫，外頭好像有水聲。	A narrow gap. There seems to be a sound of water outside.
@@ -23567,6 +23589,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 站穩	plant your feet
 站穩腳步，等一陣風	plant your feet and wait for the wind
 站著不動	Stand and do not move
+站著不動，大約會掉 {0} 氣；你現在有 {1}，滿了是 {2}。	If you only stood there it would cost you some {0} vitality. You have {1}; full is {2}.
 站著不動，把墨磨完	Stand where you are, and finish the ink
 站著不動，看看夫人	Stand still, and look at your lady
 站著不動，聽	Stand still, and listen
@@ -27384,6 +27407,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 護衛看看四周：「那天夜裡，屋頂上的瓦，輕輕響了一聲，像貓。我抬頭看，月亮底下，什麼也沒有。第二天早上，項福就給人捆著，送到包大人那裡去了。」他摸摸自己的頭髮，「我睡醒，枕頭旁邊放著我自己的刀，還有一撮我的頭髮。我就曉得了，他昨天夜裡，也來看過我。」	The guard looks about. "That night a tile on the roof clicked, quite softly, like a cat. I looked up. Beneath the moon there was nothing. And the next morning Xiang Fu had been tied up, and delivered to Lord Bao." He feels his hair. "When I woke my own sword lay beside my pillow, and a lock of my hair. And so I knew that he had been to see me as well."
 護身破了	guard broken
 護身符	Warding Talisman
+護身符可以擋去一半（畫符：符籙）。	A Warding Talisman takes off half of it (drawn by the art of Talismans).
+護身符正護著你，雷只剩一半重。	A Warding Talisman is upon you: the lightning is half as heavy.
+護身符的金光擋去了一半，	The golden light of your talisman took off half of it; 
 讀	read
 讀 study <書> [次數]：讀書學武功，要識字	study <book> [times]: learn arts from books; you must be able to read
 讀×5	Read ×5
@@ -28816,6 +28842,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 還有 {0} 人	{0} more
 還有 {0} 人 ▾	{0} more ▾
 還有 {0} 幅，沒有人說起過。	There are {0} more that nobody has ever spoken of.
+還有 {0} 道天雷。\n氣 {1} / {2}　真元 {3}	{0} strikes to come.\nVitality {1} / {2}, True Qi {3}
 還有一個更老的說法：一個天竺來的和尚，看見這座山，說，這是我家鄉靈鷲山的小嶺，怎麼飛到這裡來了？人家不信，他對著山洞喊，跑出來一隻白猿，是他從前養的。	There is an older tale. A monk from India saw this hill. "It's a little ridge of the Vulture Peak, at home," he said. "How did it fly here?" They would not believe him. He called into a cave; and out ran a white ape, that he used to keep.
 還有一盆黑水，叫他們洗手。你做完了，他叮嚀你：「不要說出去。神，也會怕人多嘴。」他眨了眨眼。	And there is a basin of black water, for them to wash their hands. "Not a word," he tells you when it is done. "Even a god doesn't like people who talk." He winks.
 還有人怕他，他就還在	As long as somebody is afraid of him, he is still there
@@ -29885,6 +29912,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 開啟	on
 開國名將呼延贊的後代，使兩條水磨八稜鋼鞭，當年擺連環馬陣，差點把梁山打下來。	A descendant of the founding general Huyan Zan, wielding two water-polished octagonal steel whips, whose chained cavalry once nearly took Liangshan.
 開在山腹裡的礦洞，四壁鑿痕累累。洞裡的空氣格外清新，叫人精神一振。	A mine shaft cut into the heart of the mountain, its walls scarred with chisel marks. The air inside is wonderfully fresh and sets your spirits up.
+開始渡劫	Face the lightning
 開始記錄你的進度，過一陣子再打 gain 看看。	Starting to track your progress; type gain again in a while.
 開始追讀	Start following
 開始遊戲	Start the game
@@ -30491,6 +30519,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 雷橫道：「那天去勾欄看戲忘了帶錢，被白秀英父女罵得狗血淋頭，後來她又打我老娘。我是個孝順的人，一時性起，掄起枷就打……就這樣上了山。」	Lei Heng says: 'I went to the playhouse without my purse, and Bai Xiuying and her father cursed me up and down. Later she struck my old mother. I am a dutiful son. I lost my temper and swung my cangue... and so I came up the hill.'
 雷聲滾過去了。你沒有丟東西上去，也就沒有東西掉下來。	The thunder rolls away. You have not thrown anything up, and so nothing comes down.
 雷聲漸漸遠去，烏雲散開，一道金光照在你身上：你渡過了天劫，突破到{0}！	The thunder slowly fades, the dark clouds part, and a golden light shines on you: you have survived the heavenly tribulation and broken through to {0}!
+雷落下來的時候，氣低了就按「運氣」，或者吃藥。	While it falls, tap "Channel qi" when your vitality is low, or take medicine.
 雷震子	Leizhenzi
 震地	The Shaken Ground
 震天箭|乾坤弓	Sky-Shaking Arrows|Cosmos Bow
@@ -31659,6 +31688,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （AI 正在幫你想……）	(The AI is thinking...)
 （{0} 次）	 ({0} times)
 （{0} 秒）	 ({0} s)
+（{0}要到{1}那裡換，一塊 {2}。）	 ({0} can be had from {1}, at {2} each.)
 （{0}說過的話，你還記得。）	(You remember what {0} told you.)
 （{0}）	 ({0})
 （《{0}》第 {1} 回・{2}：你親手試過了，潛能 +{3}）	({0}, chapter {1}, {2}: you have tried it yourself, potential +{3})
@@ -31709,6 +31739,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （幫主）	 (leader)
 （座標 {0}）	 (at {0})
 （往{0}去，{1}）	(Heading for {0}, {1})
+（往後怎麼修，看「指引」裡的「修行」：下一個境界要什麼、去哪裡找，都寫在那裡。）	(For the way from here, look under Cultivation in the Guide: what the next realm wants, and where to find it.)
 （往後想學本門武功，就回來找{0}，按「學…」；潛能就是用在這裡的。）	(To learn the arts of your school, come back to {0} and tap "Learn". That is what potential is for.)
 （很接近了，換個說法試試。）	(Very near. Try to put it another way.)
 （手上 {0}）	 (you have {0})

@@ -1,6 +1,6 @@
 // One soul in a fight: a drop of wet ink with what its owner carries about it, so that one sees who fights with what and how (owner 2026-12-26: 「想睇敵我如何變招，最好顯示到武功同裝備在魂，可知道怎麼攻防」).
 // The way he fights now (剛 快 巧) stands written in it, and the weapon is held accordingly: 剛 over the shoulder, 快 straight at the foe, 巧 low and weaving.
-import { DAUB, blend, type Daub, type Sign, lay, washed } from "./drops.js";
+import { DAUB, blend, type Daub, lay, washed, word } from "./drops.js";
 import { round } from "./flare.js";
 import { whoOf } from "./sights.js";
 import { C as Content, type ItemDef } from "../shared/content.js";
@@ -95,8 +95,8 @@ function aura(c: CanvasRenderingContext2D, g: Gear, p: Pose, h: Hues): void {
   if (!g.arm) return; const k = scaleOf(g, p.r), long = longOf(g), n = g.pin ?? 0, col = pinHue(n), [X, Y] = handAt(g, p), a = p.w * rad, breath = 0.85 + 0.15 * Math.sin(p.t / 260);
   c.save(); c.translate(X, Y); c.scale(p.dir, 1); c.rotate(-a); c.scale(k, k * (1.25 + 0.55 * g.great)); const wash = (hue2: string, w: number, al: number): void => { for (let i = 0; i < 5; i++) lay(c, "soft", p.seed + i, hue2, long * (0.3 + 0.17 * i), Math.sin(p.t / 330 + i * 2) * 1.2, w * (1.05 - 0.09 * i), i + p.t / 1900, al * breath, 0.72); }; // washes in the colour of its grade, wider and deeper the higher (owner 2026-12-28: 「色彩要按品給更強特效色彩」)
   if (col && n > 1) { if (n >= 8) wash(h.gold, 13, 0.65); wash(h[col], 5 + n * 0.8, 0.12 + n * 0.035); } if (col && n >= 5) for (let i = 0; i < n - 3; i++) { const u = (p.t / 1500 + i * 0.618 + p.seed) % 1, x = long * (0.3 + 0.75 * ((i * 0.381966) % 1)), y = (Math.cos(a) >= 0 ? -1 : 1) * (3 + 17 * u); lay(c, "soft", i, n >= 8 ? h.gold : h[col], x + 3 * Math.sin(u * 5 + i), y, 3.2 * (1 - u * 0.4), i, 0.9 * Math.sin(Math.PI * u)); } c.restore();
-  if (!g.fx || g.fx === "swords" || g.make === "flame" || !TINT[g.fx]) return; // what it has in it, as one faint print in a few strokes (drops.ts), upright however it is held; the weapon itself stays clean (owner 2026-12-28: 「畫在武器上，不如武器背後有一淡淡圖案」)
-  const dragon = g.fx === "dragon", size = p.r * (2.1 + 0.5 * g.great) * (dragon ? 1.14 : 1); c.save(); c.translate(X + p.dir * Math.cos(a) * k * long * 0.62 - (dragon ? p.dir * size * 0.3 : 0), Y - Math.sin(a) * k * long * 0.62 + size * (poled(g) ? 0.26 : 0.1)); c.rotate(0.05 * Math.sin(p.t / 900)); c.imageSmoothingEnabled = true; lay(c, "soft", 2, h[TINT[g.fx]!], 0, 0, size * 1.05, 0, 0.16); lay(c, `s-${g.fx}` as Sign, 0, h[TINT[g.fx]!], 0, 0, size, 0, 0.52 + 0.08 * Math.sin(p.t / 520)); if (g.fx === "fire") lay(c, "s-fire", 0, h.gold, size * 0.02, size * 0.3, size * 0.58, 0, 0.6); c.restore(); c.globalAlpha = 1;
+  if (!g.fx || g.fx === "swords" || g.make === "flame" || !TINT[g.fx]) return; // what it has in it, as one word, faint (drops.ts `word`), upright however it is held; the weapon itself stays clean (owner 2026-12-28: 「畫在武器上，不如武器背後有一淡淡圖案」)
+  const size = p.r * (2.9 + 0.5 * g.great); word(c, g.fx, h[TINT[g.fx]!], p.x - p.dir * p.r * 0.75, p.y - p.r * 1.75, size, 0.56 + 0.07 * Math.sin(p.t / 520), 0.03 * Math.sin(p.t / 900)); c.globalAlpha = 1;
 }
 /** 飛白: where the brush ran dry, along the shape just filled. */
 function dry(c: CanvasRenderingContext2D, from: number, long: number, wide: number, seed: number): void {

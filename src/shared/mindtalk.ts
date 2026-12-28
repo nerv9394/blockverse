@@ -56,7 +56,7 @@ function loreOf(n: NpcDef): Lore {
   return r;
 }
 const TRADES: Record<string, string> = { medicine: "醫術", pharmacy: "藥材", zhenjiu: "針灸", literate: "詩書", shufa: "書法", bingfa: "兵法", sunzi: "兵法", smithing: "打鐵", carpentry: "木工", masonry: "石工", jiguan: "機關", craft: "手工活", diaoyu: "釣魚",
-  shuixing: "水性", pige: "皮革", stealth: "潛行", pickpocket: "扒竊的門道", alchemy: "煉丹", talisman: "符籙", formation: "陣法", refining: "煉器" };
+  shuixing: "水性", pige: "皮革", stealth: "潛行", pickpocket: "扒竊的門道", alchemy: "煉丹", talisman: "符籙", fuwen: "符紋", formation: "陣法", refining: "煉器" };
 const CIRCLES: Record<string, string> = { 商人: "買賣行情", 官府: "公門規矩", 修士: "修道", 梁山: "綠林掌故", 五鼠: "陷空島的事", 賊: "黑道門路", 妖怪: "山野異事", 鬼: "陰間的事", 俠客: "江湖掌故" };
 /** What he is able to know (owner 2026-12-23: 「npc 有智力智識範疇，不是什麼都會」), read from his record: how sharp he is, and the few things he understands. */
 export type Head = "child" | "learned" | "road" | "trade" | "plain";

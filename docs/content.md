@@ -870,3 +870,11 @@ the others (data/ties.ts).
 - 講價, once a day with each who trades: 慢慢磨, 攔腰砍, 轉身就走, 亮兵器 (works for the strong, costs his liking and 正邪); what is agreed holds for that day for everything bought from or sold to him (`forHim`). About 6 to 9 % for a plain
   trader, 2 to 5 % for a master. The dice are of the day, the dealer and the word, so that they cannot be thrown again by reloading.
 - Page: a dealer's menu → 行商… (進貨, 出貨, 講價…, 行情簿 with today's prices in the towns one has dealt in).
+
+## 符紋 (2026-12-28; data/sigils.ts, rules/sigil.ts, client/pad.ts)
+Owner: 「可以玩附加屬性，用符，但什麼屬性要自己畫，畫出來可以加成，但怎麼畫要在世界探索，基本只有火、水、風，但不是寫中文」, 「但要學符，同要看等級加成」. This is what the game has and others have not: do not turn it into a menu of buttons.
+- The action carries the drawing (`path`, two digits a coordinate); the shared rule reads it, so host and guest read alike. One stroke = 火 (three tongues) 水 (a wave) 風 (a line that curls up). `LIKE_MIN` 0.66: measured on shaky drawings, 98-100 % read, never as another mark.
+- The art is `fuwen` (符紋, any mortal; 說書先生 teaches to 50, 公孫勝 to 120), apart from `talisman`, which is for 修士. Worth: 8 to 40 % by level, 0.6 to 1 by likeness, and by the weather under the open sky. 30 heartbeats, one 黃紙; a failure costs nothing.
+- Two alike at level 15, two different at 30 (燎原 fire + wind, 寒霜 water + wind, 既濟 fire + water). Which goes with which is hinted at in three places (`clue`), never said.
+- In the 夢 one has nine sheets, level 100 and all three marks (「夢回都加入符」); nothing of it stays.
+- The marks are seen at 鐵匠鋪, 茉花村渡口, 蘆葦蕩 (「細看…」), where one may practise at once without paper. Someone who already knows how it goes may draw it without having been there.

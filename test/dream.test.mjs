@@ -54,3 +54,8 @@ test("夢: 齊天大聖 bursts in, fells the old man and then the dreamer, and g
   const { g, p, act } = begin(); act({ type: "dream", op: "start" }); act({ type: "dream", op: "next" }); const said = [], blows = []; let sage; for (let i = 0; i < 40 && !p.dream.page; i++) { for (const e of act({ type: "tick" }).events ?? []) { said.push(e.text); if (e.blow && e.blow.grade === 4 && e.blow.from.startsWith("mengsheng")) blows.push(e.blow.at); } sage ??= p.dream.sage?.npc; }
   assert.ok(sage); assert.deepEqual([...new Set(blows)].length, 2, blows.join()); assert.ok(said.some((x) => /俺老孫/.test(x))); assert.equal(p.dream.page, 1); assert.equal(g.npcs.get(sage).m, undefined); assert.equal(g.npcs.get(sage).as, undefined);
 });
+
+test("夢: there is yellow paper in the dream, and nothing of it stays", async () => {
+  const { packed } = await import("../dist/shared/rules/sigil.js"), { MARKS } = await import("../dist/shared/data/sigils.js"), { g, p, act } = begin(), had = { ...p.inventory }; act({ type: "dream", op: "start" }); act({ type: "dream", op: "next" });
+  const r = act({ type: "sigil", op: "draw", path: packed([MARKS[0].line.map(([x, y]) => [x * 0.6 + 15, y * 0.6 + 15])]) }); assert.ok(r.ok, r.message); assert.ok(g.fighter(p.id).harm > 20); act({ type: "dream", op: "wake" }); assert.deepEqual(p.inventory, had); assert.equal(p.martial.sigil, undefined); assert.equal(p.martial.skills.fuwen, undefined);
+});

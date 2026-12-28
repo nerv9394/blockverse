@@ -41,6 +41,8 @@ function side(which: "me" | "foe") {
 const S = { me: side("me"), foe: side("foe") }, field = el("field", stage, "canvas") as HTMLCanvasElement, call = el("call", stage), end = el("end", stage);
 export const foeCard = S.foe.card as HTMLButtonElement;
 export const moreBtn = el("arenamore", box, "button") as HTMLButtonElement; moreBtn.type = "button"; moreBtn.textContent = "⋯"; foeCard.type = "button";
+/** 畫符, under the ring: only for one who has learnt it (main.ts). */
+export const paperBtn = el("arenafu", box, "button") as HTMLButtonElement; paperBtn.type = "button"; paperBtn.hidden = true;
 /** 剛快巧相剋, in the corner: tapped, it says it in words. */
 export const ring = wayRing(); stage.append(ring);
 

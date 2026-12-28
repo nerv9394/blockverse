@@ -1,5 +1,6 @@
 // 武者 stats in the style of XKX / ES2: 精 氣 神 pools, 內力, experience and rank.
 // Pure data and functions; Game.apply calls these.
+import type { SigilOn } from "./rules/sigil.js";
 import type { Trade } from "./rules/trade.js";
 import type { NightRun } from "./rules/nightroad.js";
 import type { Array_ } from "./array.js";
@@ -89,6 +90,9 @@ export interface Martial {
   sized?: string[];
   /** 經商 (rules/trade.ts). */
   trade?: Trade;
+  /** 符紋 (rules/sigil.ts): what is on one's weapon now, and the marks and hints one has seen or drawn. */
+  sigil?: SigilOn;
+  marks?: string[];
   used?: Record<string, number>;
   /** A 絕招 takes the place of one's next ordinary blow. */
   spent?: boolean;

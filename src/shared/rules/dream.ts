@@ -7,6 +7,8 @@ import { newMartial, type Martial } from "../martial.js";
 import { t as tr } from "../i18n.js";
 import { dress } from "./arena.js";
 import { answerOf } from "./body.js";
+import { MARKS } from "../data/sigils.js";
+import { SIGIL_ART, SIGIL_PAPER } from "./sigil.js";
 
 export interface Dream { was: Martial; inv: Record<string, number>; x: number; y: number; /** -1 face to face, 0 the bout, then the sights. */ page: number; since: number; /** Since when the third is there who spoils it, and who he is. */ sage?: { npc: string; at: number } }
 /** From here on one may walk up by oneself (`QuestDef.dream`). */
@@ -17,7 +19,7 @@ const HIS = 26_000;
 /** When he gathers himself, and for which of his moves. */
 const WINDUPS: Record<number, [skill: string, i: number]> = { 4: ["longdanqiang", 0], 13: ["spear", 1], 20: ["spear", 2] };
 /** What one may do in a dream; everything else waits until one is awake. */
-const MAY = new Set(["dream", "perform", "answer", "stance", "tick", "presence", "create", "admit", "restore", "stand"]);
+const MAY = new Set(["sigil", "dream", "perform", "answer", "stance", "tick", "presence", "create", "admit", "restore", "stand"]);
 
 export function dreamRules(g: Game, p: Player, a: Action): Result | undefined {
   if (a.type !== "dream") return !p.dream || MAY.has(a.type) ? undefined : a.type === "halt" ? wake(g, p) : { ok: false, message: tr("你在夢裡，手腳不太聽話。（按「醒來」就回去了。）") };
@@ -61,6 +63,8 @@ function take(p: Player, k: DreamKit): void {
   for (const id of [basic, ...k.arts]) d.skills[id] = { lv, pts: 0 };
   d.enabled = { [basic]: k.arts[0]!, parry: k.arts[1]!, force: "wuleifa" };
   p.inventory = Object.fromEntries([k.weapon, k.wear, ...Object.values(k.worn)].map((id) => [id, 1])); d.wield = k.weapon; d.wear = k.wear; d.worn = { ...k.worn };
+  // 符紋 too (owner 2026-12-28: 「夢回都加入符」): deep in the art, paper enough, and every mark known, for as long as the dream lasts
+  p.inventory[SIGIL_PAPER] = 9; d.skills[SIGIL_ART] = { lv: 100, pts: 0 }; d.marks = MARKS.map((x) => x.id);
 }
 /** The next sight. */
 function turn(g: Game, p: Player): void {

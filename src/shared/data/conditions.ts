@@ -25,6 +25,17 @@ export const CONDITIONS: ConditionDef[] = [
     start: "$N身上的傷口裂開，鮮血止不住地往下流！", tick: ["你的傷口還在流血，要敷藥才止得住。"],
     end: "你的傷口總算不流血了。",
   },
+  // left by a 符紋 (data/sigils.ts)
+  {
+    id: "burning", name: "著火", perTick: {}, pct: { qi: -1 },
+    start: "$N身上竄起了火苗！", tick: ["你身上還在冒煙，燙得直跳腳。"],
+    end: "你把身上的火撲滅了。",
+  },
+  {
+    id: "frozen", name: "凍僵", perTick: {}, attack: -15, guard: -15,
+    start: "$N手腳結了一層白霜，動作慢了下來！", tick: ["你凍得牙關打顫，手指都不聽使喚。"],
+    end: "你搓了搓手，暖回來了。",
+  },
   {
     id: "numb", name: "筋骨痠麻", perTick: {}, attack: -20,
     start: "$N半邊身子都震麻了，使不上力！", tick: ["你的骨頭還在隱隱作痛，出手慢了一截。"],

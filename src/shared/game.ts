@@ -20,6 +20,7 @@ import { feeling, priceTo, spurned, REMEMBER_WORDS, atEase, catchBreath, comeBac
 import { answerAbout, letFall } from "./rules/ties.js";
 import { askWay, learnWay } from "./rules/ways.js";
 import { forHim, tradeRules } from "./rules/trade.js";
+import { sigilFade, sigilRules, withSigil } from "./rules/sigil.js";
 import type { Haggle } from "./data/trade.js";
 import { inTalk, turnsOf, bodyOf, gist, mindRules, wonder, noteTurn, type Aside, type Learned, type Turn, type Wonder } from "./rules/minds.js";
 import { QUEST_WORDS } from "./data/quests.js";
@@ -168,6 +169,7 @@ export type Action =
   | { type: "answer"; player: string; how: "block" | "dodge" | "rush" }
   /** 剛 快 巧: how to fight from now on; null: as it comes. */
   | { type: "stance"; player: string; form: Form | null }
+  | { type: "sigil"; player: string; op: "see" | "draw"; path?: string }
   /** 講價 with a dealer, and loads bought from him or sold to him (rules/trade.ts). */
   | { type: "haggle"; player: string; target: string; op: "start" | Haggle }
   | { type: "trade"; player: string; target: string; item: string; count: number; op: "buy" | "sell" }
@@ -402,8 +404,8 @@ export function oneLine(t: unknown, max: number): string {
  *  "x" left NaN things in the bag and NaN money) is refused here, before any rule reads it. */
 const NUMBERS = ["amount", "count", "times", "stake", "percent", "rate", "price", "x", "y", "n", "roll", "ch"];
 const WORDS = ["target", "item", "skill", "topic", "room", "to", "recipe", "liquid", "from", "into", "basic", "special", "how", "id", "social", "op", "channel", "key", "field",
-  "race", "gender", "name", "nick", "text", "title", "desc", "kind", "confirm"];
-const FREE = new Set(["name", "nick", "text", "title", "desc", "kind", "confirm"]); // what a player writes may be any words
+  "race", "gender", "name", "nick", "text", "title", "desc", "kind", "confirm", "path"];
+const FREE = new Set(["path", "name", "nick", "text", "title", "desc", "kind", "confirm"]); // what a player writes may be any words
 function soundAction(a: Action): boolean {
   const f = a as unknown as Record<string, unknown>;
   for (const k of NUMBERS) {
@@ -649,12 +651,12 @@ export class Game {
       if (!p.character || !p.martial) return undefined;
       const w = p.martial.wield && p.inventory[p.martial.wield] ? C.items.get(p.martial.wield) : undefined;
       const gear = gearOf(p), road = nightGives(p.martial), pic = galleryGives(p.martial), seat = rideGives(p.martial);
-      return {
+      return withSigil(this, {
         id, name: p.name, x: p.x, y: p.y, m: p.martial, attrs: p.character.attrs, armor: gear.armor + road.armor + pic.armor,
         gives: { attack: gear.gives.attack + road.attack + pic.attack + seat.attack, dodge: gear.gives.dodge + road.dodge + pic.dodge + seat.dodge, parry: gear.gives.parry + road.parry + pic.parry }, leaves: w?.leaves ?? pic.leaves, player: true,
         against: joined(gear.against, pic.against), drinks: (gear.drinks ?? 0) + pic.drinks, shuns: pic.shuns.length ? [...(gear.shuns ?? []), ...pic.shuns] : gear.shuns, ...(p.martial.cultivator ? { tags: ["修士"] } : {}), ...(p.martial.trial?.kind === "melee" ? { mild: MELEE_MILD } : {}),
         weapon: w?.weapon ? { name: w.name, kind: w.weapon.kind, damage: w.weapon.damage } : undefined,
-      };
+      });
     }
     const s = this.npcs.get(id);
     const def = s && C.npcs.get(s.id);
@@ -1552,7 +1554,7 @@ export class Game {
         return { ok: true, message: `+${r.output.count} ${C.items.get(made)?.name}${notes.length ? `\n${notes.join("\n")}` : ""}` };
       }
     }
-    return awayRules(this, p, a) ?? itemRules(this, p, a) ?? gearRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? tradeRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? beastRules(this, p, a) ?? campRules(this, p, a) ?? throneRules(this, p, a) ?? sagaRules(this, p, a) ?? recallRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
+    return awayRules(this, p, a) ?? itemRules(this, p, a) ?? gearRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? tradeRules(this, p, a) ?? sigilRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? beastRules(this, p, a) ?? campRules(this, p, a) ?? throneRules(this, p, a) ?? sagaRules(this, p, a) ?? recallRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */
@@ -1594,7 +1596,7 @@ export class Game {
     dareStart(this);
     this.combatRound();
     dareTick(this);
-    for (const pl of this.players.values()) { if (pl.dream) dreamBeat(this, pl); else arenaTick(this, pl); }
+    for (const pl of this.players.values()) { if (pl.dream) dreamBeat(this, pl); else arenaTick(this, pl); sigilFade(this, pl); }
     meleeTick(this);
     for (const pl of this.players.values()) rankTick(this, pl);
     this.wimpyRun();

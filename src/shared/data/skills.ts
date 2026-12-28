@@ -57,6 +57,7 @@ export const SKILLS: SkillDef[] = [
   { id: "sunzi", name: "孫子兵法", basic: ["bingfa"], aliases: ["孫子"], art: true, command: true },
   // 學問 (說書先生): reading, and writing
   { id: "literate", name: "讀書識字", aliases: ["讀書", "識字"], art: true },
+  { id: "fuwen", name: "符紋", basic: ["literate"], aliases: ["畫符紋", "紋路"], art: true },
   { id: "shufa", name: "書法", basic: ["literate"], aliases: ["寫字", "練字"], art: true },
   // 醫 (胡大夫): healing; 針灸 draws poison; 藥理 makes medicine
   { id: "medicine", name: "基本醫術", aliases: ["醫術", "醫"], art: true },

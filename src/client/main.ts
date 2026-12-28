@@ -4,7 +4,7 @@ import { readyMoves, showMove } from "./flash.js";
 import { PINS, pinOfItem, pinOfNpc } from "../shared/data/pin.js";
 import { haveFor, takeFor } from "../shared/rules/craft.js";
 import { findWay, nextStep, type Dir4 } from "./path.js";
-import { joinSeen, afterBlows, beat, blowSeen, castSeen, closeArena, drawArena, drawArmies, endArena, foeCard, moreBtn, openArena, picked as onFoe, ring as wayRingBtn, whose, type How, type One, type Side } from "./arena.js";
+import { joinSeen, paperBtn, afterBlows, beat, blowSeen, castSeen, closeArena, drawArena, drawArmies, endArena, foeCard, moreBtn, openArena, picked as onFoe, ring as wayRingBtn, whose, type How, type One, type Side } from "./arena.js";
 import { SAGE, gearOfNpc, gearOfPlayer } from "./soul.js";
 import { showLook } from "./look.js";
 import type { Move, PerformDef } from "../shared/skills.js";
@@ -14,6 +14,10 @@ import { QUEST_WORDS } from "../shared/data/quests.js";
 import { inRing, ringAt } from "../shared/rules/melee.js";
 import { ARRAYS, ARRAY_BUTTON, ARRAY_NAME, arrayClash } from "../shared/array.js";
 import { whoOf } from "./sights.js";
+import { closePad, markOf, openPad, padOpen } from "./pad.js";
+import type { Fx } from "../shared/data/looks.js";
+import { MARKS, SIGILS, SIGIL_FX } from "../shared/data/sigils.js";
+import { SIGIL_ART, SIGIL_PAPER, givesOf, levelWorth, markHere, sigilOn } from "../shared/rules/sigil.js";
 import { JOIN_LINES, JOIN_OWN, type JoinSide, type JoinSort } from "../shared/data/joins.js";
 import { attackBasic, movesOf, paceOf, type Fighter } from "../shared/combat.js";
 import { hero, headWords, mark, repaint, setHour, setOpening, setPerson, setScene } from "./scene.js";
@@ -221,6 +225,30 @@ function comers(list: One[]): void {
     joinSeen({ name: o.name, what, line, side, tone: o.tone }); out(tr("◆ {0}{1}。{2}", o.name, what, line), "sys");
   }
 }
+/** 符紋 on his weapon, for the eye. */
+const sigilFx = (m: Martial): Fx | undefined => { const s = sigilOn(game, m); return s && SIGIL_FX[s.def.id]; };
+/** The marks one has seen. */
+const marksSeen = () => MARKS.filter((x) => me().martial!.marks?.includes(x.id));
+function drawSigil(): void {
+  if (padOpen()) { closePad(); return; } const n = me().inventory[SIGIL_PAPER] ?? 0;
+  openPad({ title: tr("黃紙 {0} 張", n), note: marksSeen().length ? tr("用手指一筆畫成。兩筆可以疊在一起。") : tr("你還沒看過任何紋路。問說書先生「符紋」。"), seen: marksSeen(), send: (path) => act({ type: "sigil", player: ME, op: "draw", path }) });
+}
+paperBtn.onclick = drawSigil;
+/** Looks at what is to be seen here: a mark can be tried at once. */
+function seeMark(): void {
+  const h = markHere(game, me()); if (!h) return; act({ type: "sigil", player: ME, op: "see" }); showMain();
+  if (h.mark) openPad({ mark: h.mark, title: tr(h.mark.name), note: tr(h.look) + "\n" + tr("用手指跟著畫，一筆到底。"), seen: [] });
+}
+/** 符紋…: how deep one is, what each is worth at that, and the marks to practise. */
+function sigilChips(): void {
+  const p = me(), m = p.martial!, lv = artLevel(m, SIGIL_ART), learnt = !!m.skills[SIGIL_ART]?.lv, n = p.inventory[SIGIL_PAPER] ?? 0, on = sigilOn(game, m); menuTitle = tr("符紋");
+  const now = SIGILS.filter((s) => m.marks?.includes(s.id)).map((s) => { const v = givesOf(s, levelWorth(lv)); return tr("{0}：{1}（{2}）", tr(s.name), tr(s.tells), [v.harm ? tr("傷害 +{0}%", v.harm) : "", v.pace ? tr("行動力 +{0}%", v.pace) : "", v.dodge ? tr("閃避 +{0}%", v.dodge) : "", v.parry ? tr("招架 +{0}%", v.parry) : "", v.drinks ? tr("打中回氣 {0}%", v.drinks) : ""].filter(Boolean).join(tr("、"))); });
+  popNote = learnt ? tr("符紋 {0} 級，加成最高 {1}%，畫得越像越多。黃紙 {2} 張。疊兩道同樣的要 15 級，疊兩道不同的要 30 級。", lv, Math.round(levelWorth(lv)), n) + (on ? "\n" + tr("現在兵器上是{0}。", tr(on.def.name)) : "") + (now.length ? "\n" + now.join("\n") : "") : tr("你還沒學過。茶館的說書先生會教，也賣黃紙。");
+  const seen = marksSeen(), left = MARKS.filter((x) => !seen.includes(x));
+  setChips([...sec(tr("用"), learnt && n ? [{ label: tr("畫符"), cls: "primary", onTap: () => { showMain(); drawSigil(); } }] : []), ...sec(tr("練習（不用紙）"), seen.map((x) => ({ label: tr(x.name), onTap: () => { showMain(); openPad({ mark: markOf(x.id)!, title: tr(x.name), note: tr("用手指跟著畫，一筆到底。"), seen: [] }); } }))),
+    ...sec(tr("還沒看過"), left.map((x) => ({ label: tr(x.name), onTap: () => { popNote = tr("{0}要到{1}去看。", tr(x.name), tr(x.where)); sigilNote(); } }))), subBack(martialChips)]);
+}
+function sigilNote(): void { const n = popNote; showMain(); out(n, "sys"); }
 function duelTick(): void {
   const p = game?.players.get(ME), m = p?.martial; if (!p || !m || !liveMode()) { if (duel) leaveFight(); return; }
   const at = `${p.x},${p.y}`, foe = m.fight ? game.fighter(m.fight.target) : undefined, share = (x: Pool) => (x.max ? x.cur / x.max : 0);
@@ -236,16 +264,17 @@ function duelTick(): void {
     const sage = here.find((n) => n.def.tags?.includes("夢裡的猴子") && n.s.id === foe.id); if (sage) for (const n of here) if (n.def.tags?.includes("夢裡的人") && team.has(n.s.id)) team.set(n.s.id, "x1"); // 大聖 is everybody's foe (owner 2026-12-28: 「敵人要突變，改為大聖」)
     const one = (id: string): One | undefined => {
       const f = game.fighter(id); if (!f) return undefined; const o = game.players.get(id), n = here.find((x) => x.s.id === id), def = n?.def ?? C.npcs.get(id), way = (f.player ? f.m.stance : f.m.lean?.f) ?? f.m.lastForm, t = f.m.fight?.target ?? "";
-      return { id: id === ME ? "me" : id, name: f.name, side: team.get(id) ?? "foe", tone: ring.length ? team.get(id) ?? "foe" : n?.def.tags?.includes("夢裡的猴子") ? "x3" : sage && n ? "foe" : toneOf(id, team.get(id) ?? "foe"), share: share(f.m.qi), at: t === ME ? "me" : t, down: !!f.m.faint, windup: !!f.m.windup, gear: o ? gearOfPlayer(o.character!.race, f.weapon, wornIds(o.martial).filter((x) => o.inventory[x] > 0).map((x) => C.items.get(x)!).filter(Boolean), C.items.get(o.martial?.wield ?? "")) : { ...gearOfNpc({ ...def!, name: n?.s.as ?? def!.name }, f.weapon), ...(n?.def.tags?.includes("夢裡的猴子") ? SAGE : {}) }, way, wayWord: way ?? "", light: !!f.m.enabled.dodge || (f.m.skills.dodge?.lv ?? 0) >= 60, mount: o ? mateKind(f.m.ride ?? "")?.seat : def?.mount, stuck: !!f.m.stun, air: def?.mount || f.m.ride ? undefined : aloft(f.m, f.weapon?.kind) ?? (def && !o ? (whoOf(def) === "xian" ? "cloud" : whoOf(def) === "qin" ? "wings" : undefined) : undefined) };
+      return { id: id === ME ? "me" : id, name: f.name, side: team.get(id) ?? "foe", tone: ring.length ? team.get(id) ?? "foe" : n?.def.tags?.includes("夢裡的猴子") ? "x3" : sage && n ? "foe" : toneOf(id, team.get(id) ?? "foe"), share: share(f.m.qi), at: t === ME ? "me" : t, down: !!f.m.faint, windup: !!f.m.windup, gear: o ? gearOfPlayer(o.character!.race, f.weapon, wornIds(o.martial).filter((x) => o.inventory[x] > 0).map((x) => C.items.get(x)!).filter(Boolean), C.items.get(o.martial?.wield ?? ""), sigilFx(o.martial!)) : { ...gearOfNpc({ ...def!, name: n?.s.as ?? def!.name }, f.weapon), ...(n?.def.tags?.includes("夢裡的猴子") ? SAGE : {}) }, way, wayWord: way ?? "", light: !!f.m.enabled.dodge || (f.m.skills.dodge?.lv ?? 0) >= 60, mount: o ? mateKind(f.m.ride ?? "")?.seat : def?.mount, stuck: !!f.m.stun, air: def?.mount || f.m.ride ? undefined : aloft(f.m, f.weapon?.kind) ?? (def && !o ? (whoOf(def) === "xian" ? "cloud" : whoOf(def) === "qin" ? "wings" : undefined) : undefined) };
     };
     const list = [...new Set([ME, foe.id, ...(ring.length ? ring : all.filter((x) => team.has(x)))])].slice(0, 12).map(one).filter((x): x is One => !!x), mates = ring.length ? 0 : list.filter((x) => x.side === "me").length - 1, foes = ring.length ? list.length - 2 : list.filter((x) => x.side === "foe").length - 1;
     duel = { id: foe.id, at, mine: share(m.qi), his: share(foe.m.qi), faint: !!m.faint, ...(ring.length ? { ring: m.melee?.won ?? 0 } : {}) };
     if (present && !ring.length) comers(list.filter((x) => x.id !== "me" && !present!.has(x.id) && !x.down)); present = new Set([...(present ?? []), ...list.map((x) => x.id)]);
     if (foes > 0 && !toldPick) { toldPick = true; window.setTimeout(() => out(tr("（場上不只一個對手：點誰的魂，就打誰。頭上有箭頭的，是你現在的對手。）"), "sys"), 0); }
     // what each fights with: the art he strikes by, and those he blocks and steps aside by
-    const artsOf = (f: Fighter): string => { const b = attackBasic(f), nm = (id: string) => C.skills.get(f.m.enabled[id] ?? "")?.name; return [b ? tr("攻 {0}", nm(b.id) ?? b.name) : "", nm("parry") ? tr("守 {0}", nm("parry")) : "", nm("dodge") ? tr("身 {0}", nm("dodge")) : ""].filter(Boolean).join("　"); };
+    const artsOf = (f: Fighter): string => { const b = attackBasic(f), nm = (id: string) => C.skills.get(f.m.enabled[id] ?? "")?.name; const s = sigilOn(game, f.m); return [s ? tr("符 {0}", tr(s.def.name)) : "", b ? tr("攻 {0}", nm(b.id) ?? b.name) : "", nm("parry") ? tr("守 {0}", nm("parry")) : "", nm("dodge") ? tr("身 {0}", nm("dodge")) : ""].filter(Boolean).join("　"); };
     drawArena({ name: p.character!.name, pic: heroPic(p), share: duel.mine, word: tr("氣 {0}　內 {1}", `${Math.max(0, Math.floor(m.qi.cur))}${m.qi.max < 10_000 ? `/${m.qi.max}` : ""}`, Math.floor(m.neili)), form: mine, beats: !!mine && !!his && BEATS[mine] === his, down: !!m.faint, ap: m.ap ?? 40, pace: paceOf(mate), arts: artsOf(mate), ...(mates ? { more: mates } : {}) },
       { name: npc?.s.as ?? npc?.def.name ?? foe.name, pic: who?.character ? heroPic(who) : sage ? "h-dasheng-m" : `p-${whoOf({ ...(npc?.def ?? C.npcs.get(foe.id)!), ...(npc?.s.as ? { name: npc.s.as } : {}) })}`, share: duel.his, word: healthWord(foe.m.qi), form: his, beats: !!mine && !!his && BEATS[his] === mine, windup: !!foe.m.windup, down: !!foe.m.faint, ap: foe.m.ap ?? 40, pace: paceOf(foe), arts: artsOf(foe), side: team.get(foe.id), ...(foes && !ring.length ? { more: foes } : {}) }, list, foe.id, (id) => { const f = game.fighter(id); return !!f && !f.m.faint && !game.npcs.get(id)?.dead; }); newBeat = false;
+    paperBtn.hidden = !(m.skills[SIGIL_ART]?.lv) || !p.inventory[SIGIL_PAPER] || !!p.dream && p.dream.page !== 0 || !!sage; if (paperBtn.hidden && padOpen()) closePad(); paperBtn.textContent = tr("符"); paperBtn.classList.toggle("on", !!sigilOn(game, m));
     return;
   }
   const act = m.battle && m.army ? actives(m.quests).find((x) => x.id === m.battle) : undefined, q = act && C.quests.get(act.id);
@@ -3230,6 +3259,7 @@ function mainChips(): Chip[] {
   // the first fight: nothing need be pressed for the blows to come
   if (m.fight && !foughtOnce) { foughtOnce = true; if (m.exp < 40) window.setTimeout(() => out(tr("（會自己打：名字底下的細線是行動力，滿了就出一招。小人身上的記號是他現在的打法，左上角的圓環畫著誰剋誰，按一下有說明。挑一招剋得住他的，下一招就算；不管它也行。氣快見底了，就按「逃走」。）"), "sys"), 0); }
   if (talkTo && !hereIs(talkTo)) { const n = talkTo; endTalk(); window.setTimeout(() => out(tr("{0}不在你身邊了，話先說到這裡。", n), "sys"), 0); }
+  { const h = m.fight ? undefined : markHere(game, p); if (h && !m.marks?.includes(h.id)) now.push({ label: tr(h.do), onTap: seeMark }); } // (seen once, it stands in 動手)
   if (talkTo && !m.fight) now.push({ label: tr("不聊了"), cls: "back", onTap: () => { endTalk(); showMain(); } });
   const lead = !m.fight && !m.battle ? pointTo() : undefined;
   if (lead && (lead.x !== p.x || lead.y !== p.y)) now.push({ label: tr("帶路→{0}", lead.name), cls: "primary", onTap: () => leadWay(lead) }); // where the button said, though it be weighed anew by now
@@ -3457,6 +3487,7 @@ function handChips(): void {
   const at = game.world.placeAt(p.x, p.y);
   const here: Chip[] = [];
   if (Object.keys(game.ground.get(`${p.x},${p.y}`) ?? {}).length) here.push({ label: tr("全部撿起"), onTap: keep("get all") });
+  { const h = markHere(game, p); if (h && m.marks?.includes(h.id)) here.push({ label: tr(h.do), onTap: seeMark }); }
   if (!town || (at?.place && !at.text?.board && at.place !== homeTown())) here.push({ label: tr("搜索"), onTap: keep("search") });
   if (Object.keys(p.inventory).some((id) => p.inventory[id] > 0 && C.items.get(id)?.rod) && near.some((t) => t?.id === "water")) here.push({ label: tr("釣魚"), onTap: keep("fish") });
   const dig: Chip[] = [];
@@ -3515,6 +3546,7 @@ function martialChips(): void {
   set.push({ label: tr("逃命線 {0}%…", m.wimpy ?? 0), onTap: wimpyChips });
   const pfs = performsOf(m).filter((pf) => (m.skills[pf.skill]?.lv ?? 0) >= pf.p.minLevel);
   if (pfs.length) act.push({ label: tr("絕招…"), onTap: () => setChips([...pfs.map((pf) => ({ label: pf.p.name, cls: "fight", onTap: () => run(`perform ${pf.p.name}`) })), { label: tr("返回"), cls: "back", onTap: martialChips }]) });
+  if (m.skills[SIGIL_ART]?.lv || m.marks?.length) act.push({ label: tr("符紋…"), onTap: sigilChips });
   if (m.cultivator && C.skills.find((sk) => !!sk.disguise && artLevel(m, sk.id) >= sk.disguise!)) act.push({ label: tr("七十二變"), onTap: keep("transform") });
   if (m.army?.men && !m.battle) act.push({ label: tr("遣散兵馬"), onTap: keep("dismiss") });
   if (!m.master && !Object.keys(m.skills).some((id) => !isBasic(id) && !C.skills.get(id)?.art)) mastersNote();

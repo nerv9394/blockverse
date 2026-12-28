@@ -26,6 +26,10 @@ export function drawFlare(c: CanvasRenderingContext2D, fx: Fx | undefined, pin: 
     case "fire": // washes of it run up, and the tips curl over
       lay(c, "soft", seed + 2, h.gold, x, y + s * 0.1, s * 1.25 * open, 0, 0.75 * fade); for (let i = 0; i < 7; i++) { const k = (i / 6 - 0.5) * 2, tall = s * (1.75 - Math.abs(k) * 0.95) * (0.75 + 0.45 * r(i)) * open, bx = x + k * s * 0.8, w = s * (0.3 + 0.12 * r(i + 9)), base = Math.min(floor, y + s * 0.55); for (let j = 0; j < 4; j++) { const v = j / 3, sway = Math.sin(u * 11 + i * 1.7 + v * 2) * s * 0.2 * v; lay(c, j < 2 ? "soft" : "wet", seed + i + j, j === 1 && i % 2 ? h.gold : h.fire, bx + sway, base - tall * v, w * (1.35 - 0.95 * v), 0, (0.85 - 0.25 * v) * fade, 1.5); } leaf(bx + Math.sin(u * 11 + i * 1.7 + 2) * s * 0.2, base - tall * 1.1, -1.57 + 0.5 * Math.sin(u * 9 + i), s * 0.5, s * 0.07, h.fire, 0.85); }
       break;
+    case "water": // a wave breaks on him: two dry crests one after the other, and drops thrown up
+      lay(c, "soft", seed + 2, h.ice, x, y + s * 0.2, s * 1.5 * open, 0, 0.7 * fade, 0.8); for (const j of [0, 1, 2]) lay(c, "sweep", seed + j, j === 1 ? h.steel : h.ice, x - q * s * (0.9 - 0.8 * open - 0.25 * j), y + s * (0.35 - 0.3 * j), s * (0.85 + 0.2 * j) * open, (q > 0 ? -0.55 : 3.7) + j * 0.25 * q, (j === 1 ? 0.4 : 0.85) * fade);
+      for (let i = 0; i < 9; i++) { const a = -1.57 + (r(i) - 0.5) * 2.2, d = s * (0.5 + 1.5 * r(i + 5)) * open; lay(c, "wet", seed + i, h.ice, x + Math.cos(a) * d, y + Math.sin(a) * d + u * u * s * 1.4, s * (0.07 + 0.09 * r(i + 2)), i, 0.9 * fade); }
+      break;
     case "ice": // a cold wash, and needles standing out of it
       lay(c, "soft", seed + 2, h.ice, x, y, s * 1.35 * open, r(5) * 6, 0.85 * fade); for (let i = 0; i < 13; i++) { const a = (i / 13) * 6.283 + r(i) * 0.5, d = s * (0.3 + 0.5 * open); leaf(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.8, a, s * (0.5 + 0.8 * r(i + 9)) * open, s * (0.05 + 0.06 * r(i + 4)), i % 4 ? h.ice : h.steel, 0.55 + 0.4 * r(i)); }
       break;

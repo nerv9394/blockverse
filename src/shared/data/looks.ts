@@ -2,7 +2,7 @@
 // but wounds in some way of his own (`leaves`) shows that instead (client/soul.ts `fxOf`).
 export type Fx =
   // on a weapon
-  | "fire" | "ice" | "thunder" | "dragon" | "snake" | "swords" | "blood" | "wind" | "quake" | "silk" | "gold"
+  | "fire" | "ice" | "thunder" | "dragon" | "snake" | "swords" | "blood" | "water" | "wind" | "quake" | "silk" | "gold"
   // worn: a cloak, a halo, fur, wickerwork, a mirror that flashes as one blocks
   | "cloak" | "halo" | "fur" | "weave" | "mirror";
 export const LOOKS: Record<string, Fx> = {

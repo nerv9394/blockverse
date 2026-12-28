@@ -24,6 +24,9 @@ export interface Fighter {
   /** From the gear too: more harm to a kind of being, 氣 won back, conditions kept off (ItemDef). `tags`: what kind of being this is. */
   against?: Record<string, number>;
   drinks?: number;
+  /** A 符紋 on what he strikes with (rules/sigil.ts), in percent: more harm, and more 行動力. */
+  harm?: number;
+  quick?: number;
   shuns?: string[];
   tags?: string[];
   /** On the 混戰台 blows are pulled: this much of the harm is left. */
@@ -108,7 +111,7 @@ export const AP_FULL = 100;
 const WEIGHT: Record<Form, number> = { gang: 1.35, kuai: 0.72, qiao: 1 };
 const within = (x: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, x));
 /** 行動力 won in one heartbeat. */
-export const paceOf = (f: { attrs: Attributes }): number => Math.round(AP_FULL * within(1 + (f.attrs.dex - 15) * 0.012, 0.84, 1.36));
+export const paceOf = (f: { attrs: Attributes; quick?: number }): number => Math.round(AP_FULL * within(1 + (f.attrs.dex - 15) * 0.012, 0.84, 1.36) * (1 + (f.quick ?? 0) / 100));
 const brawn = (f: { attrs: Attributes }): number => within(1 + (f.attrs.str - 15) * 0.01, 0.88, 1.3);
 /** What a blow that goes this way costs him. */
 export const costOf = (f: { attrs: Attributes }, form: Form): number => Math.round(AP_FULL * WEIGHT[form] * brawn(f));
@@ -198,7 +201,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
       }
     }
   }
-  dmg = Math.max(1, Math.floor((dmg - d.armor) * bodyFactor(d.m, "harm") * (1 + versus(a, d) / 100) * (1 + EDGE_DMG * worth) * (d.mild ?? 1) * (opts.move ? 1 : heft(a, form))));
+  dmg = Math.max(1, Math.floor((dmg - d.armor) * bodyFactor(d.m, "harm") * (1 + versus(a, d) / 100) * (1 + (a.harm ?? 0) / 100) * (1 + EDGE_DMG * worth) * (d.mild ?? 1) * (opts.move ? 1 : heft(a, form))));
   if (d.m.ward) dmg = Math.max(1, Math.floor(dmg / 2)); // a 護身符
   d.m.qi.cur -= dmg;
   d.m.qi.eff = Math.max(0, d.m.qi.eff - Math.floor(dmg / (a.weapon ? 3 : 5)));

@@ -400,3 +400,5 @@ The second step shows all ten peoples in ink, five by two (`askRace`, pictures h
 - 「有掉落物，地圖要顯示」 (2026-12-28): a small bag on the square, coloured by the best thing's grade; within 14 squares but off the map it lies pale on the edge. Both maps.
 - 「學技不用分開兩頁，在同頁分類」: lessons are one part (學藝) with small titles in it (`mid`), not a tab for each kind.
 - 「小人可以加一點潑墨感」 (2026-12-28): it is in the body itself (`splash` and `pool` in drops.ts): one drop, firm in front, running off behind, dark where the ink settled. Refused: thin flung rays (a hedgehog), blots and a dry sweep behind him (「小人反而更奇怪了」).
+- 「夢回的裝備太差？外觀不好看」 (2026-12-28): what is worn is drawn as things with a shape of their own (soul.ts): mail in rows of scales that follow the drop, a sash, shoulder guards; an iron cap with a gold rim and a red plume; `trident` for 三叉冠;
+  a cloak of bare paper; a dragon with a head; one pendant. No dabs hung about him, no dots or discs flying round him, one dry stroke at most. In the 夢 the great picture wears the kit too (`h-dreamsword/-blade/-spear`, heroes.py).

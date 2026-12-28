@@ -157,6 +157,61 @@ def dasheng(f): # 齊天大聖 (owner 2026-12-28: 「大聖應有大聖特殊裝
             for i in range(6,len(q)-2,2): t=q[i+1]-q[i];t=t/np.hypot(*t);n=np.array([-t[1],t[0]]);l=15*np.sin(np.pi*min(1,i/len(q)+.12))+4;[ln(s,[(*q[i],1),(*(q[i]+n*w*l-t*8),.05)],5,(.0,.6),.8) for w in (-1,1)]
     s=None
     return man(7201,GOLD,(40,44,176),.95,1.08,h=800,back=behind_,look=look,after=lambda m:(mail(m),staff(m)),sword=False,tail=False,ribbon_=False,skirt=.8)
+RED,STEEL,WHITE=(40,44,176),(120,112,104),(214,220,224)
+def scales(m,top,rows,col=None,w=.0195,per=9,t=(.5,.95)): # small scales, row over row, following the chest
+    s=m.s;r=s.r
+    for row in range(rows):
+        v=top-row*.03
+        for i in range(per): u=(i-(per-1)/2+(row%2)*.5)*w*(1.05-.03*row)+.004;c=m(u,v);z=m.h*.012;ln(s,[(c[0]-z,c[1]-z*.5,.5),(c[0],c[1]+z*.9,1),(c[0]+z,c[1]-z*.5,.4)],4.2,(.0,.4),r.uniform(*t))
+def plates(m,col,rows=5,lo=.36): # the skirt of the coat of mail, three panels
+    for u0,u1 in ((-.085,-.03),(-.025,.035),(.04,.09)):
+        for row in range(rows): v=.485-row*(.485-lo)/rows;m.b([(u0*(1+row*.03),v,.5),((u0+u1)/2*(1+row*.03),v-.012,1),(u1*(1+row*.03),v,.3)],.012,.8,(.0,.5),0,.1,col=col)
+def shoulder(m,col,trim): # a guard on the near shoulder, three leaves one over another
+    for i in range(3): m.b([(-.035+i*.004,.83-i*.026,.5),(-.09-i*.006,.8-i*.028,1),(-.118-i*.004,.735-i*.028,.3)],.036,.92,(.0,.35),.2,.1,col=col)
+    m.b([(-.02,.835,.5),(-.09,.82,1),(-.13,.74,.5)],.01,.9,(.0,.3),0,col=trim)
+def cape(m,col,a=.9,L=None,lo=.15,hi=.75):
+    q=cloth(m,L or [(.02,.84),(-.07,.845),(-.2,.75),(-.34,.68),(-.5,.66),(-.46,.55),(-.53,.45),(-.4,.38),(-.42,.24),(-.27,.27),(-.2,.16),(-.12,.32),(-.05,.6)],lo,hi,-1,.5,run=(1,.5));tint(m.s,q,col,a)
+def plume(m,u,v,col,n=3):
+    for i in range(n): m.b([(u,v,.7),(u-.05-.01*i,v+.085-.02*i,1),(u-.17-.02*i,v+.075-.045*i,.8),(u-.29+.03*i,v-.03-.05*i,.05)],.036-.006*i,.92,(.0,.55),.1,.05,col=col)
+def helm(m,rim,col=None): # iron cap and a neck guard; the cheek of living skin under it
+    m.head(.018,.892,.05,False);m.b([(-.04,.885,.8),(-.045,.86,1),(-.03,.835,.5)],.05,.92,(.0,.3),.1,.1,col=col);m.b([(-.04,.915,.9),(-.02,.96,1.25),(.03,.965,1.2),(.062,.92,.8)],.052,.97,(.0,.12),0,.05,col=col);m.b([(-.05,.908,.8),(.01,.927,1),(.07,.908,.7)],.017,.95,(.0,.2),0,col=rim);m.b([(.012,.985,1),(.016,1.02,.4)],.016,.95,(.0,.2),0,col=rim)
+@hero
+def dreamsword(f): # 夢: 三叉束髮冠, 黃金甲, 誅仙劍 (owner 2026-12-28: 「夢回的裝備太差，外觀不好看」)
+    def look(m):
+        m.head(.018,.892,.05,not f)
+        ladyhair(m) if f else strands(m,6,-.03,.92,.34,.18,.018)
+        m.b([(-.034,.932,.8),(.01,.95,1),(.062,.932,.7)],.02,.95,(.0,.2),0,col=GOLD)
+        for a,b,h_ in ((-.026,-.05,1.005),(.012,.014,1.045),(.05,.078,1.0)): m.b([(a,.945,1),((a+b)/2,(.945+h_)/2,.8),(b,h_,.04)],.026,.95,(.0,.3),0,col=GOLD)
+        c=m(.014,.95);q=disc(m.s,*c,5);tint(m.s,blur(q,.8),RED,1.)
+        for i in (0,1): m.b([(-.04,.925,.6),(-.14,.95-i*.03,1),(-.24,.9-i*.03,.8),(-.38,.94-i*.06,.04)],.017,.9,(.0,.6),0,.05,col=RED)
+    def after(m):
+        scales(m,.79,9);plates(m,GOLD);shoulder(m,GOLD,RED);m.b([(-.08,.535,.7),(0,.52,1),(.09,.535,.7)],.03,.9,(.0,.4),0,col=RED);bow(m,-.07,.53,'D',1.4,1.4)
+        s=m.s;a,b=np.array(m(.235,.68)),np.array(m(.44,1.02));v=(b-a)/np.hypot(*(b-a));n=np.array([-v[1],v[0]]) # the sword, drawn and raised, with a light along it
+        for k in range(3): g=blur(ribbon(s,[(*(a+v*30),1),(*(b+v*10),.6)],46+30*k),14+8*k);tint(s,g*.5,GOLD,.5)
+        ln(s,[(*(a+v*18),1),(*((a+b)/2),1),(*(b-v*20),.8),(*b,.05)],17,(.0,.2),.97);ln(s,[(*(a+v*30),.6),(*(b-v*30),.5)],4,(.0,.5),.0);ln(s,[(*(a+v*16-n*22),.7),(*(a+v*16+n*22),.7)],11,(.0,.2),.95);ln(s,[(*(a-v*34),.9),(*(a+v*12),1)],12,(.0,.3),.95);tassel(s,*(a-v*38),64,14,-.4,'R')
+        sleeve(m,[(.05,.79,.08),(.14,.7,.1),(.225,.665,.12)],.06,.5)
+    return man(7301+f,GOLD,RED,.9,1.02 if f else 1.1,h=830,female=f,back=lambda m:cape(m,RED),look=look,after=after,sword=False,tail=False,ribbon_=False,skirt=.86)
+@hero
+def dreamblade(f): # 夢: 銀盔, 雁翎甲, 青龍偃月刀
+    def look(m): helm(m,GOLD);plume(m,.01,1.0,RED);f and strands(m,7,-.03,.88,.44,.18,.02)
+    def after(m):
+        scales(m,.79,9,t=(.35,.8));plates(m,None);shoulder(m,None,GOLD);m.b([(-.08,.535,.7),(0,.52,1),(.09,.535,.7)],.03,.9,(.0,.4),0,col=LU);bow(m,-.07,.53,'D',1.4,1.4)
+        s=m.s;x0,y0=m(.27,.0);x1,y1=m(.27,.93);ln(s,[(x0,y0,1),((x0+x1)/2,(y0+y1)/2,1),(x1,y1,1)],19,(.0,.3),.96)
+        p=[(x1-13,y1+6),(x1+34,y1-34),(x1+66,y1-120),(x1+52,y1-222),(x1+16,y1-268),(x1+24,y1-190),(x1+8,y1-128),(x1-22,y1-104),(x1-6,y1-74)];q=roll(s,p,2);s.lift(q);s.lay(q*(.12+.62*s.fbm(46,4)));ln(s,[(x1+34,y1-34,.4),(x1+68,y1-120,1),(x1+54,y1-222,.8),(x1+16,y1-268,.2)],8,(.0,.4),.95)
+        ln(s,[(x1-8,y1-10,.6),(x1+22,y1-62,1),(x1+12,y1-120,1),(x1+38,y1-170,.8),(x1+30,y1-218,.2)],14,(.0,.5),.35);tint(s,ribbon(s,[(x1-8,y1-10,.6),(x1+22,y1-62,1),(x1+12,y1-120,1),(x1+38,y1-170,.8),(x1+30,y1-218,.2)],20),LU,1.);ln(s,[(x1-20,y1+8,.8),(x1+22,y1+8,.8)],14,(.0,.2),.95);tassel(s,x1,y1+20,76,20,-.6,'R')
+        sleeve(m,[(.05,.79,.08),(.15,.69,.1),(.258,.64,.12)],.06,.55)
+    return man(7311+f,STEEL,LU,.75,1.04 if f else 1.16,h=770,female=f,back=lambda m:cape(m,LU,.85),look=look,after=after,sword=False,tail=False,ribbon_=False,skirt=.86)
+@hero
+def dreamspear(f): # 夢: 四角盔, 長坂白袍, 火尖槍
+    def look(m): helm(m,GOLD);plume(m,.01,1.0,RED);f and strands(m,7,-.03,.88,.44,.18,.02)
+    def after(m):
+        scales(m,.79,7,t=(.25,.55));shoulder(m,None,GOLD);m.b([(-.08,.535,.7),(0,.52,1),(.09,.535,.7)],.03,.9,(.0,.4),0,col=RED);bow(m,-.07,.53,'D',1.6,1.6)
+        s=m.s;a,b=np.array(m(-.3,.36)),np.array(m(.46,.93));v=(b-a)/np.hypot(*(b-a));n=np.array([-v[1],v[0]]);ln(s,[(*a,.9),(*((a+b)/2),1),(*b,1)],17,(.0,.3),.96)
+        for k in range(9): d=30+k*13;r=s.r;P=b+v*(d-40);t_=(P+n*r.uniform(-1,1)*10-v*20+np.array([-24-r.uniform(0,34),-46-r.uniform(0,40)]));ln(s,[(*P,.9),(*((P+t_)/2+n*8),1),(*t_,.04)],19,(.0,.6),.25);tint(s,ribbon(s,[(*P,.9),(*((P+t_)/2+n*8),1),(*t_,.04)],22),(38,96,214) if k%2 else (36,60,190),.95)
+        q=roll(s,[tuple(b-n*13),tuple(b+v*44),tuple(b+v*118),tuple(b+v*44+n*0),tuple(b+n*13)],1.2);w=[tuple(b-n*2),tuple(b+v*40-n*21),tuple(b+v*122),tuple(b+v*40+n*21)];q=roll(s,w,1.4);s.lift(q);s.lay(q*.92);tassel(s,*(b-v*4),72,20,-.7,'R')
+        sleeve(m,[(.05,.79,.08),(.13,.7,.1),(.2,.735,.12)],.06,.4)
+    L=[(.02,.84),(-.07,.85),(-.22,.79),(-.38,.76),(-.55,.79),(-.52,.66),(-.58,.54),(-.45,.47),(-.46,.33),(-.3,.32),(-.2,.2),(-.12,.34),(-.05,.6)]
+    return man(7321+f,WHITE,RED,.5,1.0 if f else 1.08,h=830,female=f,back=lambda m:cape(m,WHITE,.35,L,.05,.42),look=look,after=after,sword=False,tail=False,ribbon_=False,skirt=.95)
 def save(s,n):
     t='/tmp/ink-pictures';os.makedirs(t,exist_ok=True);f=f'{t}/h-{n}.png';alpha(s,f,edge=False);o=cv2.imread(f,cv2.IMREAD_UNCHANGED);v=o.astype(F);v[...,:3]*=v[...,3:]/255;v=cv2.resize(v,(504,540),interpolation=cv2.INTER_AREA);A=v[...,3:]/255;c=np.where(A>.04,v[...,:3]/np.maximum(A,.04),(25,25,24)).astype(F);c=cv2.GaussianBlur(c,(0,0),.7)
     cv2.imwrite(os.path.join(os.path.dirname(os.path.abspath(__file__)),f'../../public/ink/h-{n}.webp'),np.clip(np.hstack([c,np.repeat(A*255,3,2)]),0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,64])

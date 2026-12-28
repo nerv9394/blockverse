@@ -662,7 +662,7 @@ export class Game {
     const def = s && C.npcs.get(s.id);
     if (!s || !def || s.dead || !this.about(def, s)) return undefined;
     s.m ??= this.martialOf(def);
-    return { id, name: s.as ?? def.name, x: s.x, y: s.y, m: s.m, attrs: npcAttrs(def), armor: 0, weapon: s.as ? s.arms : def.weapon, moves: def.moves, defend: def.defend, player: false, tags: def.tags, ...(s.seat ? { mild: MELEE_MILD } : {}) };
+    return withSigil(this, { id, name: s.as ?? def.name, x: s.x, y: s.y, m: s.m, attrs: npcAttrs(def), armor: 0, weapon: s.as ? s.arms : def.weapon, moves: def.moves, defend: def.defend, player: false, tags: def.tags, ...(s.seat ? { mild: MELEE_MILD } : {}) });
   }
 
   /** An NPC's strength: his record, grown by what he learnt here. */

@@ -4,8 +4,8 @@ import assert from "node:assert/strict";
 import { Game } from "../dist/shared/game.js";
 import { CURRENT_GEN } from "../dist/shared/world.js";
 import { C } from "../dist/shared/content.js";
-import { MARKS, SIGILS, SIGIL_FX } from "../dist/shared/data/sigils.js";
-import { SIGIL_TICKS, levelWorth, markHere, packed, readSigil, unpacked } from "../dist/shared/rules/sigil.js";
+import { ANSWERS, MARKS, OVER, SIGILS, SIGIL_FX } from "../dist/shared/data/sigils.js";
+import { answered, SIGIL_TICKS, levelWorth, markHere, packed, readSigil, unpacked } from "../dist/shared/rules/sigil.js";
 import { LOCALE_EN } from "../dist/shared/data/locale_en.js";
 const line = (id, f = (p) => p) => MARKS.find((m) => m.id === id).line.map(([x, y]) => f([x * 0.6 + 15, y * 0.6 + 15]));
 function start() { const g = new Game("sigil", CURRENT_GEN); g.addPlayer("p", "p"); g.apply({ type: "create", player: "p", name: "阿符", race: "human", gender: "male", roll: 5, total: true }, 0); const p = g.players.get("p"); return { g, p, m: p.martial, run: (a) => g.apply({ player: "p", ...a }, 0) }; }
@@ -30,4 +30,18 @@ test("the marks and the hints stand where they are said to be, and who teaches i
   for (const [id, room] of all) { const at = g.world.places.findRoom(room); assert.ok(at, room); p.x = at.x; p.y = at.y; assert.equal(markHere(g, p)?.id, id, room); assert.ok(run({ type: "sigil", op: "see" }).ok); assert.ok(m.marks.includes(id)); }
   const n = C.npcs.get("shuoshu"); assert.ok(n.teaches.includes("fuwen") && n.sells.includes("huangzhi")); const z = g.npcs.get("shuoshu"); p.x = z.x; p.y = z.y; assert.ok(run({ type: "learn", target: n.name, skill: "fuwen" }).ok); assert.ok(m.skills.fuwen);
   for (const x of [...MARKS.flatMap((k) => [k.name, k.do, k.look, k.where]), ...SIGILS.flatMap((s) => [s.name, s.tells, ...(s.clue ? [s.clue.do, s.clue.look] : [])])]) assert.ok(LOCALE_EN.dict[x], x);
+});
+test("places answer the right mark once, and only that; what is wrong with them is told in both languages", () => {
+  const { g, p, m, run } = start(); m.skills.fuwen = { lv: 60, pts: 0 }; m.exp = 90000; p.inventory.huangzhi = 99; const rooms = new Set(); let n = 0;
+  for (const a of ANSWERS) {
+    assert.ok(!rooms.has(a.at)); rooms.add(a.at); const at = g.world.places.findRoom(a.at) ?? (() => { for (let x = -12; x < 13; x++) for (let y = -12; y < 13; y++) if (g.world.placeAt(x, y)?.room === a.at) return { x, y }; })(); assert.ok(at, a.at); p.x = at.x; p.y = at.y;
+    const h = markHere(g, p); assert.equal(h.answer?.id, a.id, a.at); const draw = (s) => { const r = run({ type: "sigil", op: "draw", path: packed(s.of.map((x) => line(x))) }); return { message: [r.message, ...(r.events ?? []).map((e) => e.text)].join("") }; }, right = SIGILS.find((s) => s.id === a.of[0]), wrong = SIGILS.find((s) => !a.of.includes(s.id) && s.of[0] !== right.of[0]);
+    assert.ok(!m.marks?.includes(`done-${a.id}`)); assert.ok(!draw(wrong).message.includes(a.text)); assert.equal(answered(m), n); assert.ok(draw(right).message.includes(a.text), a.id); assert.equal(answered(m), ++n); assert.ok(!draw(right).message.includes(a.text), "once"); for (const x of [a.do, a.look, a.text]) assert.ok(LOCALE_EN.dict[x], x);
+  }
+});
+test("修士 answer a mark with one of their own, water beats fire, fire wind, wind water; to one who draws none nothing is done", () => {
+  const { g, p, m, run } = start(), z = g.npcs.get("shengongbao") ?? [...g.npcs.values()].find((n) => C.npcs.get(n.id).tags?.includes("修士")); for (const k of ["unarmed", "dodge", "parry", "force"]) m.skills[k] = { lv: 100, pts: 0 }; m.exp = 2e6; m.skills.fuwen = { lv: 60, pts: 0 }; p.inventory.huangzhi = 99; p.x = z.x; p.y = z.y; z.m ??= g.martialOf(C.npcs.get(z.id));
+  const keep = () => { m.qi = { cur: 1e6, eff: 1e6, max: 1e6 }; z.m.qi = { cur: 1e6, eff: 1e6, max: 1e6 }; delete m.stun; delete z.m.stun; }; keep(); assert.ok(run({ type: "fight", target: C.npcs.get(z.id).name }).ok);
+  for (let i = 0; i < 25; i++) { keep(); run({ type: "tick" }); } assert.equal(z.m.sigil, undefined);
+  let seen = 0; for (let i = 0; i < 90 && !seen; i++) { keep(); if (!m.sigil) run({ type: "sigil", op: "draw", path: packed([line("fire")]) }); run({ type: "tick" }); if (z.m.sigil) seen++; } assert.ok(seen); assert.ok(g.fighter(z.id).mark); assert.deepEqual([OVER.water, OVER.fire, OVER.wind], ["fire", "wind", "water"]);
 });

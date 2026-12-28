@@ -878,3 +878,6 @@ Owner: 「可以玩附加屬性，用符，但什麼屬性要自己畫，畫出�
 - Two alike at level 15, two different at 30 (燎原 fire + wind, 寒霜 water + wind, 既濟 fire + water). Which goes with which is hinted at in three places (`clue`), never said.
 - In the 夢 one has nine sheets, level 100 and all three marks (「夢回都加入符」); nothing of it stays.
 - The marks are seen at 鐵匠鋪, 茉花村渡口, 蘆葦蕩 (「細看…」), where one may practise at once without paper. Someone who already knows how it goes may draw it without having been there.
+- **Places that answer** (`ANSWERS`, 2026-12-28): ten rooms where something is wrong and the right mark sets it right, once for each player (城隍廟 lamp, 廣場 kite, 濟南 spring, 劍爐, 炮烙銅柱, 誅仙陣 fog, 七星壇, 曹營水寨 = 燎原, 岐山坡 = 寒霜, 八景丹房 = 既濟).
+  What is wrong is told (「看…」), never which mark. No errand hangs on them. A new one: a line in ANSWERS and its English.
+- **Foes draw back**: 修士 and 妖怪 from 10,000 經驗, only against one who has a mark on his weapon, six times in ten the one that beats it. 水剋火, 火剋風, 風剋水: 20 % more, 15 % less. Whoever draws none fights as before (so the odds of errands stand).

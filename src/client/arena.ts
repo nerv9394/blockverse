@@ -51,7 +51,7 @@ let clock = 0, before = 0, held = 0, W = 390, H = 200, army = false, over: Pair 
 let hues: Hues = HUES, huesAt = "", drawing = 0;
 const any = (n: number) => Math.random() * n, ease = (t: number): number => { const v = Math.max(0, Math.min(1, t)); return v * v * (3 - 2 * v); }, bump = (t: number, at: number, w: number) => Math.exp(-(((t - at) / w) ** 2)), wide = (s: Side): 1 | -1 => (s === "me" ? -1 : 1);
 function portrait(s: Pair, pic: Fighting["pic"]): void {
-  const x = S[s], key = pic ?? ""; if (x.shown === key) return; x.shown = key; x.pic.replaceChildren(); x.pic.classList.toggle("own", key.startsWith("h-")); if (!key) return;
+  const x = S[s], key = pic ?? ""; if (x.shown === key) return; x.shown = key; x.pic.replaceChildren(); x.pic.classList.toggle("own", key.startsWith("h-")); x.pic.style.marginLeft = key.startsWith("h-dream") && s === "me" ? "20px" : ""; /* (the cloak reaches far back) */ if (!key) return;
   void (key.startsWith("h-") ? hero(key as Hero) : figure(key as Picture)).then((c) => { if (x.shown !== key) return; const o = document.createElement("canvas"); o.width = c.width; o.height = c.height; o.getContext("2d")!.drawImage(c, 0, 0); x.pic.replaceChildren(o); }, () => undefined);
 }
 /** Blows still to be seen that this one is to take. What they did to him is not shown before them (owner 2026-12-27: 「攻擊好像死了才攻擊」: his bar fell and he burst, and only then came the blow). */

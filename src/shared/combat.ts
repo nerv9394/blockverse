@@ -4,6 +4,7 @@ import { EDGE_DMG, EDGE_HIT, FORM_NAME, TENDER, TENDER_TILL, clash, formOf, type
 import { asYou } from "./english.js";
 import type { Attributes } from "./character.js";
 import { C } from "./content.js";
+import { OVER, type Stroke } from "./data/sigils.js";
 import { earnExp, effLevel, healthWord, stunFor, type Martial } from "./martial.js";
 import { improve, type Move, type SkillDef } from "./skills.js";
 
@@ -27,6 +28,8 @@ export interface Fighter {
   /** A 符紋 on what he strikes with (rules/sigil.ts), in percent: more harm, and more 行動力. */
   harm?: number;
   quick?: number;
+  /** Which of 火 水 風 it is: one beats another. */
+  mark?: Stroke;
   shuns?: string[];
   tags?: string[];
   /** On the 混戰台 blows are pulled: this much of the harm is left. */
@@ -201,7 +204,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
       }
     }
   }
-  dmg = Math.max(1, Math.floor((dmg - d.armor) * bodyFactor(d.m, "harm") * (1 + versus(a, d) / 100) * (1 + (a.harm ?? 0) / 100) * (1 + EDGE_DMG * worth) * (d.mild ?? 1) * (opts.move ? 1 : heft(a, form))));
+  dmg = Math.max(1, Math.floor((dmg - d.armor) * bodyFactor(d.m, "harm") * (1 + versus(a, d) / 100) * (1 + (a.harm ?? 0) / 100) * (a.mark && d.mark ? (OVER[a.mark] === d.mark ? 1.2 : OVER[d.mark] === a.mark ? 0.85 : 1) : 1) * (1 + EDGE_DMG * worth) * (d.mild ?? 1) * (opts.move ? 1 : heft(a, form))));
   if (d.m.ward) dmg = Math.max(1, Math.floor(dmg / 2)); // a 護身符
   d.m.qi.cur -= dmg;
   d.m.qi.eff = Math.max(0, d.m.qi.eff - Math.floor(dmg / (a.weapon ? 3 : 5)));

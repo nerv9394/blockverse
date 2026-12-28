@@ -1,7 +1,8 @@
 // 符紋: a drawing of the finger read as one of the marks (data/sigils.ts), and what it lends one's weapon for a while. The drawing itself is the action, so host and guests read the same and nothing need be believed.
 import { C } from "../content.js";
-import type { Fighter } from "../combat.js";
-import { MARKS, SIGILS, type MarkDef, type SigilDef, type Stroke } from "../data/sigils.js";
+import { gainPot, type Fighter } from "../combat.js";
+import { hash2 } from "../noise.js";
+import { ANSWERS, MARKS, OVER, SIGILS, type AnswerDef, type MarkDef, type SigilDef, type Stroke } from "../data/sigils.js";
 import type { Action, Game, Player, Result } from "../game.js";
 import { t as tr } from "../i18n.js";
 import type { Martial } from "../martial.js";
@@ -59,20 +60,35 @@ export function givesOf(s: SigilDef, worth: number): { harm: number; pace: numbe
 export const sigilOn = (g: Game, m: Martial): { def: SigilDef; on: SigilOn } | undefined => { const on = m.sigil, def = on && on.till > g.time ? SIGILS.find((s) => s.id === on.id) : undefined; return on && def ? { def, on } : undefined; };
 export function withSigil(g: Game, f: Fighter): Fighter {
   const s = sigilOn(g, f.m); if (!s) return f; const v = givesOf(s.def, s.on.worth), was = f.gives ?? { attack: 0, dodge: 0, parry: 0 };
-  return { ...f, gives: { attack: was.attack, dodge: was.dodge + v.dodge, parry: was.parry + v.parry }, harm: v.harm, quick: v.pace, drinks: (f.drinks ?? 0) + v.drinks, ...(s.def.leaves ? { leaves: s.def.leaves } : {}) };
+  return { ...f, gives: { attack: was.attack, dodge: was.dodge + v.dodge, parry: was.parry + v.parry }, mark: s.def.of[0], harm: v.harm, quick: v.pace, drinks: (f.drinks ?? 0) + v.drinks, ...(s.def.leaves ? { leaves: s.def.leaves } : {}) };
 }
 // ---------- the world ----------
 /** What there is to be looked at here: a mark, or a hint of what two make together. */
-export function markHere(g: Game, p: { x: number; y: number }): { id: string; do: string; look: string; mark?: MarkDef } | undefined {
+export function markHere(g: Game, p: { x: number; y: number }): { id: string; do: string; look: string; mark?: MarkDef; answer?: AnswerDef; done?: boolean } | undefined {
   const room = g.world.placeAt(p.x, p.y)?.room; if (!room) return undefined; const m = MARKS.find((x) => x.at === room); if (m) return { id: m.id, do: m.do, look: m.look, mark: m };
-  const s = SIGILS.find((x) => x.clue?.at === room); return s?.clue && { id: s.id, do: s.clue.do, look: s.clue.look };
+  const s = SIGILS.find((x) => x.clue?.at === room);  if (s?.clue) return { id: s.id, do: s.clue.do, look: s.clue.look };
+  const a = ANSWERS.find((x) => x.at === room); return a && { id: `at-${a.id}`, do: a.do, look: a.look, answer: a };
+}
+/** The places that have answered him. */
+export const answered = (m: Martial): number => ANSWERS.filter((a) => m.marks?.includes(`done-${a.id}`)).length;
+/** The right mark, where it is wanted: once. */
+function answers(g: Game, p: Player, s: SigilDef): string {
+  const m = p.martial!, a = m.fight ? undefined : markHere(g, p)?.answer, key = `done-${a?.id}`; if (!a || m.marks?.includes(key)) return ""; if (!a.of.includes(s.id)) return "\n" + tr("紋路亮了一下，這裡沒有什麼動靜。也許該換一道。");
+  m.marks = [...(m.marks ?? []), key]; const got = gainPot(m, a.pot); improve(m, SIGIL_ART, 30); g.emit({ to: p.id, text: tr(a.text) + "\n" + (got ? tr("（你對符紋多懂了一些。潛能 +{0}，有回應的地方 {1}/{2}）", got, answered(m), ANSWERS.length) : tr("（你對符紋多懂了一些。有回應的地方 {0}/{1}）", answered(m), ANSWERS.length)), scene: true }); return ""; // (a page of its own, as the sights of a story have)
+}
+/** 修士 and 妖怪 know marks as well: seeing one on his weapon they lay their own on theirs, oftener than not the one that beats it. Whoever draws none is met with none. */
+function foeAnswers(g: Game, p: Player): void {
+  const m = p.martial!, on = sigilOn(g, m), id = m.fight?.target, n = id ? g.npcs.get(id) : undefined, def = n && C.npcs.get(n.id); if (!on || p.dream || !n?.m || !def?.tags?.some((t) => t === "修士" || t === "妖怪") || n.m.exp < 10_000 || n.m.faint || n.m.windup || n.m.fight?.target !== p.id || sigilOn(g, n.m) || g.time - (on.on.till - SIGIL_TICKS) < 3) return;
+  const roll = (salt: number): number => hash2(g.world.seed, g.time, salt, def.id.length * 31 + def.id.charCodeAt(0)); if (roll(71) > 0.3) return; const mine = on.def.of[0], beats = (Object.keys(OVER) as Stroke[]).find((x) => OVER[x] === mine)!, of = roll(72) < 0.6 ? beats : (["fire", "water", "wind"] as const)[Math.floor(roll(73) * 3)]!;
+  n.m.sigil = { id: of, like: 90, worth: Math.round(Math.min(24, 4 + Math.log10(n.m.exp) * 2.6)), till: g.time + 20 }; const s = SIGILS.find((x) => x.id === of)!, clash = OVER[of] === mine ? tr("（你的{0}給壓住了。換一道剋它的。）", tr(on.def.name)) : OVER[mine] === of ? tr("（正好給你的{0}剋住。）", tr(on.def.name)) : "";
+  g.fightText(g.fighter(n.id)!, g.fighter(p.id)!, def.beast ? tr("$N盯著$n的兵器低吼一聲，爪牙之間也亮起一道{0}！", tr(s.name)) : tr("$N看了看$n的兵器，冷笑一聲，手指凌空一劃，也亮起一道{0}！", tr(s.name))); if (clash) g.emit({ to: p.id, text: clash });
 }
 export function sigilRules(g: Game, p: Player, a: Action): Result | undefined {
   if (a.type !== "sigil") return undefined; const m = p.martial!;
   if (a.op === "see") {
     const h = markHere(g, p); if (!h) return { ok: false, message: tr("這裡沒有什麼特別的痕跡。") };
     if (!m.marks?.includes(h.id)) m.marks = [...(m.marks ?? []), h.id];
-    return { ok: true, message: tr(h.look) };
+    return { ok: true, message: tr(h.look) + (!m.skills[SIGIL_ART]?.lv ? "\n" + tr("（茶館的說書先生會教人把這些紋路畫在兵器上。問他「符紋」。）") : "") };
   }
   const lv = artLevel(m, SIGIL_ART), learnt = (m.skills[SIGIL_ART]?.lv ?? 0) >= 1;
   if (!learnt) return { ok: false, message: tr("你沒學過符紋，畫了也不過是一張花紙。（茶館的說書先生會教）") };
@@ -86,7 +102,7 @@ export function sigilRules(g: Game, p: Player, a: Action): Result | undefined {
   m.sigil = { id: s.id, like: Math.round(r.like * 100), worth, till: g.time + SIGIL_TICKS }; const up = improve(m, SIGIL_ART, 3 + Math.round(r.like * 5)), w = g.fighter(p.id)?.weapon?.name ?? tr("雙手"), v = givesOf(s, worth);
   g.room(p, tr("{0}一筆畫成一道符，往{1}上一拍，紋路亮了起來。", p.name, w));
   const adds = [v.harm ? tr("傷害 +{0}%", v.harm) : "", v.pace ? tr("行動力 +{0}%", v.pace) : "", v.dodge ? tr("閃避 +{0}%", v.dodge) : "", v.parry ? tr("招架 +{0}%", v.parry) : "", v.drinks ? tr("打中回氣 {0}%", v.drinks) : ""].filter(Boolean).join(tr("、"));
-  return { ok: true, message: tr("你一筆畫成{0}，往{1}上一拍，紋路亮了起來！（像 {2}%：{3}）", tr(s.name), w, m.sigil.like, adds) + (sky > 1 ? tr("天時相助。") : sky < 1 ? tr("天時不合，弱了一些。") : "") + (up.levelled ? "\n" + tr("你的{0}進步了！（現在 {1} 級）", C.skills.get(SIGIL_ART)!.name, m.skills[SIGIL_ART]!.lv) : "") };
+  return { ok: true, message: tr("你一筆畫成{0}，往{1}上一拍，紋路亮了起來！（像 {2}%：{3}）", tr(s.name), w, m.sigil.like, adds) + (sky > 1 ? tr("天時相助。") : sky < 1 ? tr("天時不合，弱了一些。") : "") + (up.levelled ? "\n" + tr("你的{0}進步了！（現在 {1} 級）", C.skills.get(SIGIL_ART)!.name, m.skills[SIGIL_ART]!.lv) : "") + answers(g, p, s) };
 }
-/** Each heartbeat: it fades. */
-export function sigilFade(g: Game, p: Player): void { const s = p.martial?.sigil; if (s && s.till <= g.time) { delete p.martial!.sigil; g.emit({ to: p.id, text: tr("{0}的紋路淡了下去。", tr(SIGILS.find((x) => x.id === s.id)?.name ?? "")) }); } }
+/** Each heartbeat: his foe may answer it, and it fades. */
+export function sigilFade(g: Game, p: Player): void { if (p.martial?.fight) foeAnswers(g, p); const s = p.martial?.sigil; if (s && s.till <= g.time) { delete p.martial!.sigil; g.emit({ to: p.id, text: tr("{0}的紋路淡了下去。", tr(SIGILS.find((x) => x.id === s.id)?.name ?? "")) }); } }

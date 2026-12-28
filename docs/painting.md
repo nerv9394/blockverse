@@ -98,3 +98,9 @@ Ten peoples, two sexes, in the manner of folk.py but one great figure without a 
 
 ## The light of the hour (owner 2026-12-27: 「時間場景要漸變」)
 `client/daylight.ts`: the light holds still at dawn, by day, at evening, at dusk and by night (`HOLDS`) and goes from one to the next in four seconds (`FADE`; owner 2026-12-28: 「景色漸變可以快點，數秒內」), through all the colours of PAPER between; the ink turns pale or black at the moment when the paper is halfway, and there the picture melts into its night one in three (`.melting`). The sky with sun and moon changes every quarter of an hour, over two and a half. No CSS transitions on the colours themselves: they restyle the whole page at every frame. Tested: no step of more than 24, and ink and paper always far enough apart to read.
+
+## Dashed ink (owner 2026-12-28, with two pictures: ink dashed on paper, and a wet ring of ink with one thing painted finely: 「裝備可以多啲呢類感覺，人物都係」)
+- The great figures (`heroes.py`): `dashed` flings one black stroke round behind him, torn and dry, with blots where it struck and drops along its way; he himself stays in thin washes. The figure is quiet, the ink is loud.
+- The little one (`soul.ts`, plates in `drops.ts`): he is one turn of a full brush (`enso`), black where the ink settled and grey as water between, and the sign of his way stands on the paper left bare in it. A few drops behind him (`spray`), more as he strikes.
+- What is worn is filled by `washed` (clouds and hairs of the brush, darker towards the rim, **never an outline**: with one it looks like a comic); blades have a light side and a bound grip. Red and gold only on plume, tassel, trim.
+- By night he stays black (`sumi`) with moonlight behind; only lines and blades turn pale.

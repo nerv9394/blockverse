@@ -9,6 +9,17 @@ def sweep(s,seed): # the ground: one wide dry stroke, and what flew off it
     r=np.random.default_rng(seed);y=1096;ln(s,[(110,y+26,.25),(330,y+4,1),(640,y+10,.9),(900,y-6,.7),(1040,y-22,.05)],96,(.3,1.),.62,side=.3,water=.5);ln(s,[(230,y+40,.2),(560,y+34,1),(880,y+22,.1)],40,(.1,.9),.5,water=.6)
     for _ in range(26): x=r.uniform(120,1040);z=r.exponential(3.4)+1.2;s.lay(blur(disc(s,x,y+r.normal(4,30),min(z,11)),.8)*r.uniform(.4,.95))
 def behind(s,L,w=210,t=.3): ln(s,L,w,(.35,1.05),t,side=.4,water=.6) # a pale sweep of the brush behind him, that he may stand out of something
+def dashed(s,seed): # 潑墨 (owner 2026-12-28, with a picture of ink dashed on paper: 「裝備可以多啲呢類感覺，人物都係」): one great stroke flung round behind him, black and torn, blots where it struck, and drops along its way
+    r=np.random.default_rng(seed+77);j=lambda k:r.normal(0,k)
+    ln(s,[(430+j(12),1010,.15),(236+j(16),900,1.05),(150+j(16),700,1.2),(196+j(14),480,1.),(330+j(16),300,.75),(520+j(14),214,.12)],150,(.42,1.02),.96,side=.25,water=.25)
+    ln(s,[(390+j(12),1040,.1),(250+j(14),950,.9),(196+j(12),800,1),(214,640,.7),(270,520,.05)],74,(.1,.95),.98,side=.3,water=.2)
+    for x,y,z in ((250,948,46),(182,836,34),(330,1012,30),(214,560,20)): # where it struck
+        x+=j(14);y+=j(14);a=r.uniform(0,6.28);q=disc(s,x,y,z);
+        for _ in range(9): b=a+r.uniform(-1.5,1.5);d=z*r.uniform(.7,1.7);q=np.maximum(q,disc(s,x+np.cos(b)*d,y+np.sin(b)*d,z*r.uniform(.12,.5)))
+        s.lay(np.clip(s.warp(blur(q,1.),z*.22,z*.9),0,1)*.97)
+    for _ in range(150): # drops: long ones fly the way the brush went
+        u=r.random();a=np.radians(118+150*u+j(9));R_=372+j(46)+70*r.random()**2;x=560+np.cos(a)*R_*1.02;y=640+np.sin(a)*R_*1.05;z=1.6+15*r.random()**4.6;t=a+np.pi/2+j(.35);l=z*r.uniform(1.,2.1) if z>4 else z
+        if 20<x<1100 and 20<y<1180: s.lay(blur(poly(s,[(x+np.cos(t)*np.cos(v)*l*(1.15 if np.cos(v)<0 else .8)*q-np.sin(t)*np.sin(v)*z*.8*q*(.75 if np.cos(v)<0 else 1),y+np.sin(t)*np.cos(v)*l*(1.15 if np.cos(v)<0 else .8)*q+np.cos(t)*np.sin(v)*z*.8*q*(.75 if np.cos(v)<0 else 1)) for v,q in zip(np.linspace(0,6.1,16),r.uniform(.84,1.12,16))]),.8)*.96) if z>3 else s.lay(blur(disc(s,x,y,z),.6)*.92)
 def scabbard(m,a,b,grip=.13):
     s=m.s;a,b=np.array(m(*a)),np.array(m(*b));v=(a-b)/np.hypot(*(a-b));n=np.array([-v[1],v[0]]);z=m.h;ln(s,[(*a,.9),(*((a+b)/2+n*3),1),(*b,.75)],z*.026,(.0,.18),.98);g=a+v*z*.012;ln(s,[(*(g-n*z*.03),.7),(*(g+n*z*.03),.7)],z*.014,0,.98);ln(s,[(*(g+v*z*.01),.9),(*(g+v*z*grip),1)],z*.02,(.0,.3),.95);e=g+v*z*(grip+.012);s.lay(disc(s,*e,z*.014)*.96)
     tassel(s,e[0],e[1]+4,z*.07,18,-.6*m.d,'R');k=(a*.75+b*.25);ln(s,[(*(k-n*z*.018),1),(*(k+n*z*.018),1)],z*.012,0,.3)
@@ -16,7 +27,7 @@ def strands(m,n,u,v,ln_=.34,wind=.2,w=.02,t=.95,grey=False):
     r=m.s.r
     for _ in range(n): a=u+r.normal(0,.012);k=r.uniform(.7,1.1);m.b([(a,v+r.normal(0,.01),.8),(a-wind*.35*k,v-ln_*.3*k,1),(a-wind*.8*k,v-ln_*.55*k+.02,.7),(a-wind*1.25*k,v-ln_*.7*k+r.normal(.02,.03),.04)],w*r.uniform(.5,1.1),t*(.35 if grey else 1),(.0,.75),.1,.1)
 def man(seed,col,sash,a=.5,w=1.,h=900,x=560,female=False,tail=True,coat='D',lo=.07,hi=.97,back=None,look=None,knot=True,grey=False,skirt=1.05,headz=.05,after=None,sword=True,sleeves=True,ribbon_=True):
-    s=Sheet(W,H,seed);r=s.r;behind(s,[(180,300,.1),(420,200,.8),(720,300,1),(900,560,.7),(960,800,.05)]);m=Man(s,x,1098,h,1,col,a,sash);sweep(s,seed)
+    s=Sheet(W,H,seed);r=s.r;behind(s,[(180,300,.1),(420,200,.8),(720,300,1),(900,560,.7),(960,800,.05)]);dashed(s,seed);m=Man(s,x,1098,h,1,col,a,sash);sweep(s,seed)
     back and back(m)
     if not female: feet(m,.05,-.06,.055)
     if tail: # the skirt of the coat thrown back by the wind

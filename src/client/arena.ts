@@ -83,7 +83,7 @@ interface Soul extends One { haste?: number; flock?: number; X: number; Z: numbe
 /** What a soul leaves behind it: ink going off in water. */
 interface Puff { x: number; y: number; vx: number; vy: number; r: number; grow: number; at: number; life: number; a: number; k: number; hue: Side | Tint }
 /** Ink thrown on the page. */
-interface Stain { kind: "fling" | "sweep" | "wet" | "soft"; x: number; y: number; r: number; turn: number; at: number; life: number; a: number; k: number; hue: Side; pop: number }
+interface Stain { kind: "blot" | "fling" | "sweep" | "wet" | "soft"; x: number; y: number; r: number; turn: number; at: number; life: number; a: number; k: number; hue: Side; pop: number }
 const souls = new Map<string, Soul>(), puffs: Puff[] = [], stains: Stain[] = [];
 /** What the weapons of their own kind let loose (flare.ts): on whom, from where. */
 const flares: { fx: Fx | undefined; pin: number; to: Soul; x0: number; y0: number; at: number; life: number; size: number; seed: number }[] = [];
@@ -100,7 +100,7 @@ const stain = (kind: Stain["kind"], x: number, y: number, r: number, turn: numbe
 const puff = (x: number, y: number, vx: number, vy: number, r: number, life: number, a: number, hue: Side | Tint, grow = 1.1): void => { if (puffs.length < 520) puffs.push({ x, y, vx, vy, r, grow, at: clock, life, a, k: Math.floor(any(60)), hue }); };
 function fall(s: Soul | undefined, yes: boolean): void {
   if (!s || !!s.down === yes) return; settle(s); s.down = yes; s.act = ""; if (!yes) return; const x = sx(s), y = sy(s); // he bursts, and lies on the line as a blot
-  for (let i = 0; i < 24; i++) { const a = any(6.28), v = 0.02 + any(0.09); puff(x, y, Math.cos(a) * v, Math.sin(a) * v, R * (0.4 + any(0.6)), 900 + any(900), 0.5, s.tone); } stain("fling", x, y, R * 3.3, -1.57 + any(1) - 0.5, 4200, 0.8, s.tone); stain("wet", x, floor() - 3, R * 1.5, any(6), 7000, 0.75, s.tone, 500);
+  for (let i = 0; i < 24; i++) { const a = any(6.28), v = 0.02 + any(0.09); puff(x, y, Math.cos(a) * v, Math.sin(a) * v, R * (0.4 + any(0.6)), 900 + any(900), 0.5, s.tone); } stain("blot", x, y, R * 4.4, -1.57 + any(1) - 0.5, 4200, 0.85, s.tone); stain("wet", x, floor() - 3, R * 1.5, any(6), 7000, 0.75, s.tone, 500);
 }
 export function drawArena(me: Fighting, foe: Fighting, all: One[], at: string, stands: (id: string) => boolean = () => false): void {
   cards(me, foe); ring.hidden = army; if (army) return; markRing(ring, isForm(me.form) ? me.form : undefined, isForm(foe.form) ? foe.form : undefined); focus = at; crowd = all.length;
@@ -172,7 +172,7 @@ function land(b: (typeof lands)[number]): void {
   if (b.end === "hit") { // ink flies off him, and now and then a great deal of it; a great blow throws him into the air
     d.act = b.big ? "big" : "hit"; d.long = b.big ? 900 : 420; d.vx += ux * 0.3 * heavy * ((ux < 0 ? d.X : L - d.X) < 50 ? 0.25 : 1); if (b.big) d.vz = 0.34; else if (b.how === "gang") d.vz = Math.max(d.vz, 0.1); d.swell = 0.72;
     for (let i = 0; i < 13 * heavy; i++) { const t = way + (any(1) - 0.5) * 1.7, v = 0.03 + any(0.17) * heavy; puff(x, y, Math.cos(t) * v, Math.sin(t) * v - 0.03, 4 + any(R * 0.6), 420 + any(600), 0.62, d.tone); }
-    if (b.big || any(1) < (crowd > 3 ? 0.22 : 0.45)) { stain("fling", x, y, b.big ? 92 : 46 + any(22), way + any(0.5) - 0.25, b.big ? 4200 : 2400, 0.85, d.tone); if (b.big) { stain("sweep", x - ux * 10, y, 84, way, 900, 0.9, a.tone, 60); stain("fling", x, y, 70, way - ux * 0.9, 3600, 0.7, d.tone); } } else stain("fling", x, y, 26 * heavy, way + any(0.6) - 0.3, 900, 0.75, d.tone, 60);
+    if (b.big || any(1) < (crowd > 3 ? 0.22 : 0.45)) { stain("blot", x + ux * 6, y, b.big ? 112 : 58 + any(24), way + any(0.5) - 0.25, b.big ? 4200 : 2400, 0.88, d.tone); if (b.big) { stain("sweep", x - ux * 10, y, 84, way, 900, 0.9, a.tone, 60); stain("fling", x, y, 70, way - ux * 0.9, 3600, 0.7, d.tone); } } else stain("blot", x, y, 36 * heavy, way + any(0.6) - 0.3, 1000, 0.8, d.tone, 60);
     const own = a.gear.fx ? TINT[a.gear.fx] : undefined; if (own) for (let i = 0; i < (b.big ? 22 : 11); i++) { const t = way + (any(1) - 0.5) * 2.2, v = 0.05 + any(0.16); puff(x, y, Math.cos(t) * v, Math.sin(t) * v - (own === "fire" ? 0.05 : 0.01), 2.5 + any(4.5), 360 + any(480), 0.85, own, own === "ice" || own === "thunder" ? 0.2 : 0.7); }
     if (b.how !== "kuai" && !b.big && !far) stain("sweep", x - ux * 8, y, 36 * heavy, way, 420, 0.8, a.tone, 50);
   } else if (b.end === "block") { // his feet plough the line

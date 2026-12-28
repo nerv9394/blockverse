@@ -68,7 +68,7 @@ function paint(now: number): void {
     if (act) { // struck: how long ago the last blow landed
       const ago = d.hits.filter((v) => u >= v).map((v) => (u - v) * BLOW).at(-1), lean = ago === undefined ? 0 : 0.17 * Math.exp(-ago / 210) * Math.cos(ago / 46); woodenMan(c, post, floor, r, lean, hues);
       const main = d.hits.at(-1); if (main !== undefined && u >= main) drawFlare(c, s.gear.fx, s.gear.pin ?? 0, Math.min(1, ((u - main) * BLOW) / 520), x, y, post - r * 0.3, floor - r * 1.9, floor, r * (0.95 + 0.055 * (s.gear.pin ?? 0)), turn * 7 + i, hues);
-      if (ago !== undefined && ago < 420) lay(c, "fling", turn + i, hues.steel, post - r * 0.2, floor - r * 1.9, r * (1 + ago / 300), -0.3, 0.6 * (1 - ago / 420));
+      if (ago !== undefined && ago < 420) lay(c, "blot", turn + i, hues.steel, post, floor - r * 1.9, r * (1.5 + ago / 300), -0.3, 0.6 * (1 - ago / 420));
       if (s.gear.arm === "archery" && u > 0.4 && u < 0.53) { const v = (u - 0.4) / 0.13, ax = x + r * 2 + (post - x - r * 2) * v; lay(c, "wet", 1, hues.steel, ax, y, r * 0.9, 0, 0.95, 0.09); }
     }
     lay(c, "soft", 1, hues.ink, x, floor + 1, r * 1.6, 0, 0.6, 0.2);

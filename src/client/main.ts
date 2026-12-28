@@ -4,7 +4,7 @@ import { readyMoves, showMove } from "./flash.js";
 import { PINS, pinOfItem, pinOfNpc } from "../shared/data/pin.js";
 import { haveFor, takeFor } from "../shared/rules/craft.js";
 import { findWay, nextStep, type Dir4 } from "./path.js";
-import { afterBlows, beat, blowSeen, castSeen, closeArena, drawArena, drawArmies, endArena, foeCard, moreBtn, openArena, picked as onFoe, ring as wayRingBtn, whose, type How, type One, type Side } from "./arena.js";
+import { joinSeen, afterBlows, beat, blowSeen, castSeen, closeArena, drawArena, drawArmies, endArena, foeCard, moreBtn, openArena, picked as onFoe, ring as wayRingBtn, whose, type How, type One, type Side } from "./arena.js";
 import { SAGE, gearOfNpc, gearOfPlayer } from "./soul.js";
 import { showLook } from "./look.js";
 import type { Move, PerformDef } from "../shared/skills.js";
@@ -14,6 +14,7 @@ import { QUEST_WORDS } from "../shared/data/quests.js";
 import { inRing, ringAt } from "../shared/rules/melee.js";
 import { ARRAYS, ARRAY_BUTTON, ARRAY_NAME, arrayClash } from "../shared/array.js";
 import { whoOf } from "./sights.js";
+import { JOIN_LINES, JOIN_OWN, type JoinSide, type JoinSort } from "../shared/data/joins.js";
 import { attackBasic, movesOf, paceOf, type Fighter } from "../shared/combat.js";
 import { hero, headWords, mark, repaint, setHour, setOpening, setPerson, setScene } from "./scene.js";
 import { boxName, boxNote } from "../shared/rules/society.js";
@@ -204,7 +205,7 @@ function leaveFight(): void {
 }
 /** The fight on the whole screen (arena.ts): with whom, where, and how the two stood last. */
 let wayShown = "";
-let duel: { id: string; at: string; mine: number; his: number; faint: boolean; over?: true; war?: { men: number; foe: number }; ring?: number } | undefined, newBeat = false, toldPick = false;
+let duel: { id: string; at: string; mine: number; his: number; faint: boolean; over?: true; war?: { men: number; foe: number }; ring?: number } | undefined, newBeat = false, toldPick = false, present: Set<string> | undefined;
 /** What the one with the gong offers: a new stage, a seat on one that waits, or the gong at once. */
 function meleeChips(): Chip[] {
   const r = ringAt(game, me()), go = (op: "join" | "begin" | "leave", n?: number) => () => { act({ type: "melee", player: ME, op, ...(n ? { n } : {}) }); showMain(); };
@@ -212,12 +213,20 @@ function meleeChips(): Chip[] {
   return r ? [{ label: tr("上台（{0}／{1}）", r.seats.length, r.size), cls: "primary", onTap: go("join") }] : [3, 5, 8].map((n) => ({ label: n === 3 ? tr("三方混戰") : n === 5 ? tr("五方混戰") : tr("八方混戰"), cls: n === 3 ? "primary" : "", onTap: go("join", n) }));
 }
 const heroPic = (o: Player) => `h-${o.character!.race}-${o.character!.gender === "female" ? "f" : "m"}` as const;
+/** Somebody comes into a fight that is going on: who, for whom, and what he calls out (data/joins.ts), on the stage and in the log. */
+function comers(list: One[]): void {
+  for (const o of list) {
+    const s = game.npcs.get(o.id), def = C.npcs.get(o.id), side: JoinSide = o.side === "me" ? "me" : o.side === "foe" ? "foe" : "none", what = side === "me" ? tr("來幫你") : side === "foe" ? tr("幫對手") : tr("闖了進來");
+    let line = ""; if (def) { const w = whoOf({ ...def, ...(s?.as ? { name: s.as } : {}) }), sort: JoinSort = ["shou", "she", "qin", "yu"].includes(w) ? "beast" : w === "seng" ? "monk" : w === "daoshi" || w === "xian" ? "dao" : w === "bing" || w === "jiang" ? "soldier" : w === "dao" || w === "zei" ? "rogue" : "folk", own = def.tags?.map((x) => JOIN_OWN[x]).find(Boolean), of = JOIN_LINES[side][sort]; line = tr(own ?? of[Math.floor(Math.random() * of.length)]!); }
+    joinSeen({ name: o.name, what, line, side, tone: o.tone }); out(tr("◆ {0}{1}。{2}", o.name, what, line), "sys");
+  }
+}
 function duelTick(): void {
   const p = game?.players.get(ME), m = p?.martial; if (!p || !m || !liveMode()) { if (duel) leaveFight(); return; }
   const at = `${p.x},${p.y}`, foe = m.fight ? game.fighter(m.fight.target) : undefined, share = (x: Pool) => (x.max ? x.cur / x.max : 0);
   const ring = inRing(game, p);
   if (foe) {
-    if (!duel || duel.over || duel.war) { if (view !== "here") showView("here"); tones.clear(); openArena(); }
+    if (!duel || duel.over || duel.war) { if (view !== "here") showView("here"); tones.clear(); present = undefined; openArena(); }
     const who = game.players.get(foe.id), here = game.npcsAt(p.x, p.y), npc = here.find((n) => n.s.id === foe.id), his = foe.player ? foe.m.stance : foe.m.lean?.f, mine = m.stance, mate = game.fighter(ME)!;
     const all = [...game.players.values()].filter((o) => o.id !== ME && o.character && !o.gone && o.x === p.x && o.y === p.y && o.martial?.fight).map((o) => o.id).concat(here.filter((n) => n.s.m?.fight).map((n) => n.s.id)), at0 = (id: string) => (id === ME ? m.fight?.target : game.fighter(id)?.m.fight?.target);
     // whose side everyone is on. On the 混戰台 each is his own; elsewhere whoever is at me or at mine is his, whoever is at him or at his is mine, and one at odds with both is a third
@@ -231,6 +240,7 @@ function duelTick(): void {
     };
     const list = [...new Set([ME, foe.id, ...(ring.length ? ring : all.filter((x) => team.has(x)))])].slice(0, 12).map(one).filter((x): x is One => !!x), mates = ring.length ? 0 : list.filter((x) => x.side === "me").length - 1, foes = ring.length ? list.length - 2 : list.filter((x) => x.side === "foe").length - 1;
     duel = { id: foe.id, at, mine: share(m.qi), his: share(foe.m.qi), faint: !!m.faint, ...(ring.length ? { ring: m.melee?.won ?? 0 } : {}) };
+    if (present && !ring.length) comers(list.filter((x) => x.id !== "me" && !present!.has(x.id) && !x.down)); present = new Set([...(present ?? []), ...list.map((x) => x.id)]);
     if (foes > 0 && !toldPick) { toldPick = true; window.setTimeout(() => out(tr("（場上不只一個對手：點誰的魂，就打誰。頭上有箭頭的，是你現在的對手。）"), "sys"), 0); }
     // what each fights with: the art he strikes by, and those he blocks and steps aside by
     const artsOf = (f: Fighter): string => { const b = attackBasic(f), nm = (id: string) => C.skills.get(f.m.enabled[id] ?? "")?.name; return [b ? tr("攻 {0}", nm(b.id) ?? b.name) : "", nm("parry") ? tr("守 {0}", nm("parry")) : "", nm("dodge") ? tr("身 {0}", nm("dodge")) : ""].filter(Boolean).join("　"); };

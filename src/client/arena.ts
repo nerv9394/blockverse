@@ -407,4 +407,13 @@ function finish(): void {
   document.body.classList.add("duelover"); call.hidden = true; end.textContent = how === "won" ? tr("勝") : how === "lost" ? tr("敗") : ""; end.className = `end ${how}`; end.hidden = !how; tellAll(); for (const s of souls.values()) s.windup = false; if (!how) return;
   over = how === "won" ? "foe" : "me"; showBar("me"); showBar("foe"); if (felled) S[over].fill.style.width = "0"; S[over].pic.classList.add("down"); for (const s of souls.values()) if (over === "me" ? s.id === "me" : s.side !== "me") fall(s, true); for (const m of hosts[over].men) { m.flee = clock; m.vy = any(0.08) - 0.04; m.vx = 0; }
 }
-export function closeArena(): void { ending = undefined; tellAll(); box.hidden = true; document.body.classList.remove("duel", "duelover", "dueldock", "war"); stage.querySelectorAll(".struckword").forEach((x) => x.remove()); }
+/** Who has just come in (owner 2026-12-28: 「打鬥插入其他人要有通知，最好有一句對白彈出」): one after another, on the side he takes, in his own colour. */
+interface Comer { name: string; what: string; line: string; side: "me" | "foe" | "none"; tone: Side }
+const comers: Comer[] = []; let greets = 0;
+export function joinSeen(j: Comer): void { if (box.hidden || army) return; comers.push(j); if (comers.length > 4) comers.shift(); if (!greets) nextComer(); }
+function nextComer(): void {
+  greets = 0; box.querySelector(".comer")?.remove(); const j = comers.shift(); if (!j || box.hidden) return;
+  const e = document.createElement("div"), who = document.createElement("b"), what = document.createElement("small"), line = document.createElement("p"); e.className = `comer ${j.side}`; e.style.setProperty("--of", hues[j.tone]); who.textContent = j.name; what.textContent = j.what; line.textContent = j.line; e.append(who, what); if (j.line) e.append(line);
+  box.append(e); greets = window.setTimeout(nextComer, comers.length ? 1900 : 3200);
+}
+export function closeArena(): void { comers.length = 0; window.clearTimeout(greets); greets = 0; box.querySelector(".comer")?.remove(); ending = undefined; tellAll(); box.hidden = true; document.body.classList.remove("duel", "duelover", "dueldock", "war"); stage.querySelectorAll(".struckword").forEach((x) => x.remove()); }

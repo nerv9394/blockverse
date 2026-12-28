@@ -391,3 +391,5 @@ The second step shows all ten peoples in ink, five by two (`askRace`, pictures h
 - 「起始會有簡單版，讓新手試人像效果」: the page 天賦 has him at the wooden man (`trialSheet` in main.ts, `showLook(list, canvas)`): 空手 劍 刀 槍, and 日後 with what a master wears. Only a picture.
 - 「敵人要突變改為大聖，而且大聖應有特殊裝束，一看就知」: once 大聖 is there he is the foe on the plate, with a picture of his own (`h-dasheng-m`, heroes.py) and `SAGE` gear in soul.ts: two plumes, gold mail, red cloak, tail. Dressed by
   the words of 《西遊記》 itself, never by any film, drawing or play.
+- 「打鬥插入其他人要有通知，最好有一句對白彈出」: whoever comes into a fight already going on is told on the stage for 3 seconds (`joinSeen` in arena.ts), on the side he takes and in his colour, with one line by his sort (`data/joins.ts`), and once in the log.
+  Not on the 混戰台, where all are there from the start. No words are put into a player's mouth.

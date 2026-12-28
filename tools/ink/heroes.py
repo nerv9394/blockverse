@@ -125,12 +125,44 @@ def busimin(f):
         if f: m.b([(-.04,.945,.5),(-.012,.985,1.1),(.022,.963,.6)],.05,.4,(.0,.5),0)
         else: [m.b([(.045,.865,.8),(.065+s.r.normal(0,.01),.79,.9),(.045+s.r.normal(0,.02),.66,.04)],.011,.35,(.1,.9),0) for _ in range(14)]
     return man(7191+f,DIAN if f else STRAW,OCHRE,.5,.98,female=f,back=staff,after=hair,look=lambda m:head_(m,knot=not f,grey=True),sword=False)
+GOLD,TAWNY=(30,140,205),(70,124,176)
+@hero
+def dasheng(f): # 齊天大聖 (owner 2026-12-28: 「大聖應有大聖特殊裝束，一看就知」), dressed by the words of the old novel's third chapter: a crown with two long plumes, a coat of gold mail, shoes to walk the clouds in, and the staff
+    def behind_(m):
+        s=m.s # the cloud under him, the red cloak thrown back, the tail
+        for i in range(5): x=300+i*130;ln(s,[(x-120,1112,.1),(x-50,1066-(i%2)*18,1),(x+40,1072,.9),(x+130,1110,.1)],58,(.2,1.),.3,side=.4,water=.7)
+        q=cloth(m,[(.03,.83),(-.07,.84),(-.2,.72),(-.33,.62),(-.47,.6),(-.43,.5),(-.5,.42),(-.38,.36),(-.36,.24),(-.22,.3),(-.12,.4),(-.04,.6)],.2,.8,-1,.5,run=(1,.5));tint(s,q,(40,44,176),.9)
+        m.b([(-.06,.42,.7),(-.2,.3,1),(-.36,.2,1),(-.47,.28,.9),(-.45,.4,.8),(-.37,.4,.5),(-.37,.34,.1)],.032,.9,(.05,.8),.1,.1,col=TAWNY)
+    def mail(m):
+        s=m.s;r=s.r
+        for row in range(9):
+            v=.8-row*.032
+            for i in range(9):
+                u=(i-4+(row%2)*.5)*.0195*(1.05-.03*row)+.004;c=m(u,v);z=m.h*.0125;ln(s,[(c[0]-z,c[1]-z*.5,.5),(c[0],c[1]+z*.9,1),(c[0]+z,c[1]-z*.5,.4)],4.4,(.0,.4),r.uniform(.55,.95))
+        for k,(u0,u1) in enumerate(((-.085,-.03),(-.025,.035),(.04,.1))): # the skirt of the mail
+            for row in range(5): v=.485-row*.036;m.b([(u0*.93*(1+row*.03),v,.5),((u0+u1)/2*(1+row*.03),v-.012,1),(u1*.88*(1+row*.03),v,.3)],.012,.85,(.0,.5),0,.1,col=GOLD)
+        m.b([(-.035,.835,.7),(-.0,.82,1),(.045,.835,.6)],.03,.9,(.0,.4),0,col=(40,44,176))
+        m.b([(-.08,.535,.7),(0,.52,1),(.09,.535,.7)],.03,.9,(.0,.4),0,col=(40,44,176))
+    def staff(m):
+        s=m.s;a,b=m(-.4,.99),m(.42,.6);a,b=np.array(a),np.array(b);ln(s,[(*a,1),(*((a+b)/2),1),(*b,1)],25,(.0,.35),.97);v=(b-a)/np.hypot(*(b-a))
+        for p0,p1 in ((a,a+v*86),(b-v*86,b)): q=ribbon(s,[(*p0,1),(*p1,1)],28);s.lift(q*.95);tint(s,q,GOLD,1.);s.lay(q*.12);[ln(s,[(*(e-np.array([-v[1],v[0]])*16),1),(*(e+np.array([-v[1],v[0]])*16),1)],7,0,.95) for e in (p0,p1)]
+    def look(m):
+        s=m.s;r=s.r;m.head(.018,.892,.05,False)
+        for i in range(80): g=r.uniform(-.6,3.9);u=.018+np.cos(g)*.034;v=.885+np.sin(g)*.034;m.b([(u,v,.9),(u+np.cos(g)*.026-.008,v+np.sin(g)*.026-.004,.04)],.011,r.uniform(.5,.95),(.0,.6),0,col=TAWNY) # fur all round the cheek
+        c=m(.03,.888);q=np.clip(blur(disc(s,*c,19),2.4),0,1);s.lift(q);tint(s,q,(120,160,214),.95);s.lay(q*.05)
+        m.b([(-.034,.925,.8),(.01,.945,1),(.062,.925,.7)],.024,.95,(.0,.2),0,col=GOLD);m.b([(-.005,.945,1),(.004,.985,.9),(.018,1.01,.1)],.036,.9,(.0,.3),0,col=GOLD);[m.b([(k*.03+.012,.94,.9),(k*.062+.01,.975,.5),(k*.066+.01,1.0,.04)],.02,.9,(.0,.3),0,col=GOLD) for k in (-1,1)]
+        for k,(x,y,z) in enumerate(((-.2,1.2,-.5),(-.13,1.17,-.42))): # two long plumes, high over the head and down behind
+            P=[(-.005+k*.03,.96,.9),(-.06+k*.03,1.12,1),(x,y,.95),(z*.72,1.12-k*.05,.8),(z,.93-k*.05,.1)];m.b(P,.017,.95,(.0,.5),0,.05,col=(46,50,170))
+            q=path([(*m(*a[:2]),1) for a in P],16)[:,:2]
+            for i in range(6,len(q)-2,2): t=q[i+1]-q[i];t=t/np.hypot(*t);n=np.array([-t[1],t[0]]);l=15*np.sin(np.pi*min(1,i/len(q)+.12))+4;[ln(s,[(*q[i],1),(*(q[i]+n*w*l-t*8),.05)],5,(.0,.6),.8) for w in (-1,1)]
+    s=None
+    return man(7201,GOLD,(40,44,176),.95,1.08,h=800,back=behind_,look=look,after=lambda m:(mail(m),staff(m)),sword=False,tail=False,ribbon_=False,skirt=.8)
 def save(s,n):
     t='/tmp/ink-pictures';os.makedirs(t,exist_ok=True);f=f'{t}/h-{n}.png';alpha(s,f,edge=False);o=cv2.imread(f,cv2.IMREAD_UNCHANGED);v=o.astype(F);v[...,:3]*=v[...,3:]/255;v=cv2.resize(v,(504,540),interpolation=cv2.INTER_AREA);A=v[...,3:]/255;c=np.where(A>.04,v[...,:3]/np.maximum(A,.04),(25,25,24)).astype(F);c=cv2.GaussianBlur(c,(0,0),.7)
     cv2.imwrite(os.path.join(os.path.dirname(os.path.abspath(__file__)),f'../../public/ink/h-{n}.webp'),np.clip(np.hstack([c,np.repeat(A*255,3,2)]),0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,64])
 if __name__=='__main__':
     for n,f in ALL.items():
-        for g in (0,1):
+        for g in (0,) if n=='dasheng' else (0,1):
             k=f"{n}-{'mf'[g]}"
             if len(sys.argv)<2 or n in sys.argv[1:] or k in sys.argv[1:]: save(f(bool(g)),k);print(k,flush=True)
     import hashlib,glob,re # the pictures' number, as export.py makes it

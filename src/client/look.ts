@@ -8,10 +8,12 @@ import { STANDS, drawSoulOf, huesNow, mixStand, type Gear, type Hues, type Pose 
 
 /** `ways`: what his art can strike, with the name of a move of each; without them he only stands. */
 export interface Look { gear: Gear; label: string; ways?: { way: Form; name: string }[] }
-const canvas = document.getElementById("look") as HTMLCanvasElement, still = matchMedia("(prefers-reduced-motion: reduce)");
-let shown: Look[] = [], on = 0, hues = huesNow(), sky = "", begun = 0;
-export function showLook(list: Look[]): void {
-  shown = list; canvas.hidden = !list.length; cancelAnimationFrame(on); on = 0; sky = ""; begun = 0;
+const page = document.getElementById("look") as HTMLCanvasElement, still = matchMedia("(prefers-reduced-motion: reduce)");
+let canvas = page, shown: Look[] = [], on = 0, hues = huesNow(), sky = "", begun = 0;
+/** `where`: another sheet to draw on, as where a character is made; the menus, which clear their own, leave that one alone. */
+export function showLook(list: Look[], where = page): void {
+  if (where === page && !list.length && canvas !== page && canvas.isConnected) { page.hidden = true; return; }
+  canvas = where; shown = list; canvas.hidden = !list.length; cancelAnimationFrame(on); on = 0; sky = ""; begun = 0;
   if (list.length) on = requestAnimationFrame(paint);
 }
 const ease = (t: number): number => { const v = Math.max(0, Math.min(1, t)); return v * v * (3 - 2 * v); }, rush = (t: number, a: number, b: number): number => { const v = Math.max(0, Math.min(1, (t - a) / (b - a))); return 1 - (1 - v) ** 2.2; }, bump = (t: number, at: number, w: number): number => Math.exp(-(((t - at) / w) ** 2));
@@ -49,13 +51,13 @@ function woodenMan(c: CanvasRenderingContext2D, x: number, floor: number, r: num
 }
 function paint(now: number): void {
   on = 0; if (canvas.hidden || !canvas.isConnected) return;
-  const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) { if (!document.getElementById("popup")!.hidden) on = requestAnimationFrame(paint); return; }
+  const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) { if (canvas !== page || !document.getElementById("popup")!.hidden) on = requestAnimationFrame(paint); return; }
   const dpr = Math.min(2, window.devicePixelRatio || 1); if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
   if ((document.body.dataset.sky ?? "-") !== sky) { sky = document.body.dataset.sky ?? "-"; hues = huesNow(); }
   begun ||= now; const c = canvas.getContext("2d")!, t = still.matches ? 900 : now, fam = getComputedStyle(document.body).fontFamily, word = getComputedStyle(canvas).color; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
-  const tall = h / shown.length, r = Math.min(tall * 0.155, w * 0.086);
+  const tall = h / shown.length, r = Math.min(tall * 0.155, w * 0.108);
   shown.forEach((s, i) => {
-    const floor = tall * (i + 1) - 30, act = !!s.ways?.length && !still.matches, x0 = act ? w * 0.26 : w * 0.45, post = w * 0.72;
+    const floor = tall * i + Math.min(tall - 30, tall * 0.56 + r * 2), act = !!s.ways?.length && !still.matches, x0 = act ? w * 0.26 : w * 0.45, post = w * 0.72;
     // a wash behind, and the ground: one dry stroke
     lay(c, "soft", 3 + i, hues.steel, w * 0.5, floor - r * 1.6, w * 0.52, 0, 0.12, 0.34); c.fillStyle = hues.steel; c.globalAlpha = 0.75; c.beginPath(); c.moveTo(w * 0.04, floor); for (let k = 0; k <= 40; k++) c.lineTo(w * (0.04 + 0.92 * k / 40), floor - 0.6 * Math.abs(Math.sin(k * 12.9))); for (let k = 40; k >= 0; k--) c.lineTo(w * (0.04 + 0.92 * k / 40), floor + 0.6 + 1.9 * Math.abs(Math.sin(k * 7.3)) * Math.min(1, k / 4, (40 - k) / 7)); c.fill();
     const since = now - begun + 500, turn = Math.floor(since / (BLOW + REST)), u = act ? (since % (BLOW + REST) - REST) / BLOW : -1, move = act ? s.ways![turn % s.ways!.length]! : undefined, wave = Math.sin(t / 420 + i);

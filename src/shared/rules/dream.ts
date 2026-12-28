@@ -82,7 +82,7 @@ function spoilt(g: Game, p: Player, old: NonNullable<ReturnType<Game["npcs"]["ge
   }
   const n = g.time - d.sage.at, sage = g.npcs.get(d.sage.npc)!; if (SAGE_SAYS[n]) g.emit({ to: p.id, text: tr(SAGE_SAYS[n]) });
   // both stand till it is their turn, and nobody falls before it
-  delete him.windup; delete him.stun; delete m.stun; him.ap = m.ap = g.npcs.get(d.sage.npc)!.m!.ap = -500; delete m.faint; delete him.faint; m.fight ??= { target: old.id, kill: false }; him.fight ??= { target: p.id, kill: false }; m.qi.cur = Math.max(m.qi.cur, m.qi.max * 0.2); him.qi.cur = Math.max(him.qi.cur, him.qi.max * 0.2);
+  delete him.windup; delete him.stun; delete m.stun; him.ap = m.ap = g.npcs.get(d.sage.npc)!.m!.ap = -500; delete m.faint; delete him.faint; m.fight = { target: d.sage.npc, kill: false }; him.fight = { target: d.sage.npc, kill: false }; m.qi.cur = Math.max(m.qi.cur, m.qi.max * 0.2); him.qi.cur = Math.max(him.qi.cur, him.qi.max * 0.2);
   const a = g.fighter(sage.id)!, hit = (at: string, text: string): void => { const f = g.fighter(at)!; f.m.qi.cur = Math.floor(f.m.qi.max * 0.04); sage.m!.fight = { target: at, kill: false }; g.fightText(a, f, tr(text).replace(/\$w/g, tr(SAGE_STAFF)), { name: tr("一棒兩個"), form: "gang", grade: 4, hits: 1 }, { form: "gang", name: tr(SAGE_STAFF), end: "hit", by: "", grade: 4 }); };
   if (n === 1) hit(old.id, SAGE_BLOWS[0]); if (n === 3) hit(p.id, SAGE_BLOWS[1]);
   return n >= SAGE_BEATS;

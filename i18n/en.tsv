@@ -4608,7 +4608,6 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 一路看看沿途的百姓	Look at the people along the road
 一身白衣，鬍子也是白的。雪落在他身上，不化。	All in white, and his beard is white, too. The snow that falls on him doesn't melt.
 一身白衣，鬍子也是白的，膝蓋上橫著一桿槍。雪落在他身上，不化。	All in white, and his beard is white, too. A spear lies across his knees. The snow that falls on him doesn't melt.
-一身金毛，扛著一根棍子。他也在看你。	Golden fur, and a staff over his shoulder. He is looking at you too.
 一身青衣，腳踩著浪頭，頭髮全濕了，眼睛紅紅的，不知道是江水，還是別的。	All in green, with a wave beneath her feet. Her hair is wet through, and her eyes are red. It may be the river, or something else.
 一身黑衣，只露出一雙眼睛。你看見他的時候，他早就看見你了。	All in black, with only the eyes showing. By the time you see him he has long since seen you.
 一輛七香車停在殿中，擦得發亮。	A carriage of seven perfumes stands in the hall, polished till it shines.
@@ -9445,6 +9444,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 出路	way out
 出身	Origin
 出關的路	Road out of the Pass
+刀	Blade
 刀|番人	Blades|War
 刀下去，割到骨頭，骨頭已經青了。他拿刀刮，悉悉的，有聲音。帳裡的人都掩著臉。你不能掩，你兩隻手捧著盆，血一滴一滴，後來就不是一滴一滴了。	The knife goes down to the bone, and the bone is already blue. He scrapes, and there is a sound, a thin dry sound. Everyone in the tent has covered his face. You cannot. You need both hands for the basin. The blood falls drop by drop, and then it is no longer drops.
 刀下留人	spare him
@@ -9841,6 +9841,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 劉諶用袖子，把廟前的石階擦了又擦。	Liu Chen wipes the stone steps before the temple with his sleeve, again and again.
 劉諶站起來：「城裡還有兵。你聽見了嗎？還有兵。」	Liu Chen rises. "There are still soldiers in the city. Do you hear? There are still soldiers."
 劊子手|蔡慶	Headsman|Cai Qing
+劍	Sword
 劍|飛劍|劍法	sword|flying sword|sword art
 劍仙|蜀山|峨眉|醉道人	sword immortals|Shu Mountains|Emei|Drunken Taoist
 劍停了。每一片葉子，都從當中，分成了兩半，整整齊齊。你撿起兩半，合在一起，剛剛好。	The sword is still. Every leaf has been parted down the middle, very neatly. You pick up two halves and put them together, and they fit exactly.
@@ -17779,6 +17780,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 旗竿彎了，纏住你的手指。「癢。」小廟說。說完，兩扇窗子一起瞪大，門趕快閉上。草頭神停下來，看看廟，又看看你，嘴角抽了幾下，忽然把臉轉過去，肩膀一直抖。「我沒有聽見。」他說，「我什麼也沒有聽見。」	The flagpole bends, and winds itself round your finger. "That tickles," says the temple. Then both windows open wide, and the door shuts quickly. The soldier stops. He looks at the temple, and at you. The corners of his mouth twitch, and suddenly he turns his face away, and his shoulders shake. "I heard nothing," he says. "I heard nothing at all."
 旗竿自己在抖	The flagpole trembles by itself
 日出的時候，站在望鰲崖上，手裡拿著弓。海上只有一個太陽。	Stand on Turtle-Watch Cliff at sunrise, with a bow in your hand. Over the sea there is only one sun.
+日後	Later on
 日月雙刀	sun-and-moon twin sabres
 日頭	sun
 日頭慢慢偏了。先來了一隻蒼蠅，又來了一隻。牠們不理別的鐮刀，全停在第四十一把上，嗡嗡地，越聚越多。人群裡，有個人的臉，一點一點白了。	The sun moves slowly over. First there is one fly, and then another. They pay no heed to the other sickles. They all settle on the forty-first, humming, more and more of them. In the crowd someone's face, little by little, goes white.
@@ -19353,6 +19355,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 榜上沒有的人	Those Who Are Not on the Roll
 榜上的賀禮由說書先生轉交，要到茶館找他。	The gifts for those on the list come through the storyteller. Find him at the teahouse.
 榻是空的，被褥疊得整整齊齊。宮人在你身後輕聲說：「丞相當日磕頭，磕得額上都是血。後來他病了，還說一句話：恐託付不效。」	The couch is empty, the quilts folded square. A palace maid says softly behind you: 'The Chancellor knocked his head on the floor that day till it bled. When he was ill himself he still said: I fear to fail the trust.'
+槍	Spear
 槍|槍法|教頭	spear|spear art|instructor
 槍尖上還是夢裡那一片雪	It is the same flake as in the dream
 槍手|替考|門路|關節	proxy|sitting for someone|connections|fix
@@ -30694,7 +30697,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 雲英	Yunying
 雲英|孫女	Yunying|granddaughter
 雲英小像	Likeness of Yunying
-雲裡忽然翻進來一個人，一身金毛，扛著一根棍子，棍子兩頭金閃閃的。\n「三十年還沒打完？」他撓撓腮，「俺老孫在旁邊看得手都癢了！」	Out of the clouds, all at once, somebody tumbles in: golden fur from head to foot, a staff over his shoulder, gold gleaming at both its ends.\n"Thirty years, and not finished yet?" He scratches his cheek. "Old Sun has been watching till his hands itched!"
+雲裡忽然翻進來一個人：頭上兩根長長的翎子，一身黃金甲，披著紅披風，扛著一根兩頭金箍的棒子。\n「三十年還沒打完？」他撓撓腮，「俺老孫在旁邊看得手都癢了！」	Someone tumbles in out of the clouds: two long plumes on his head, a coat of gold mail, a red cloak, and on his shoulder a staff banded with gold at both ends.\n"Thirty years, and not finished yet?" He scratches his cheek. "Old Sun has been watching till his hands itched!"
 雲遮住了月亮，四周黑沉沉的。	Clouds hide the moon, and all around is dark.
 雲開霧散，天晴了。	The clouds part and the mist lifts. The sky is clear.
 雲霄劍	Yunxiao's sword
@@ -30967,6 +30970,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 頭一輛頂開了。第二輛也頂開了。後來你記不清了，只記得手心很燙，嘴裡是鐵的味道。	You throw off the first, and the second. After that you lose count. You only know that your palms burn, and there is a taste of iron in your mouth.
 頭三下虎虎生風。第四下你忘了。老伙夫鼓掌：「像！真像！」	The first three whistle through the air. The fourth you have forgotten. The old cook claps. "The very image of him!" he says.
 頭上兩根長長的雉尾，手上一桿畫戟。他總要先看看你的左右，有沒有別人。	Two long pheasant plumes, and a painted halberd. He always looks first if there is somebody to your right or left.
+頭戴鳳翅紫金冠，身穿鎖子黃金甲，足登步雲履，扛著一根棍子。他也在看你。	A crown of phoenix wings on his head, gold mail on his back, cloud-walking shoes on his feet, a staff on his shoulder. He is looking at you, too.
 頭還在	head still there
 頭部	head
 頭領把刀往前送了一寸。	The captain moves his sabre an inch forward.

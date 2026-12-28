@@ -384,3 +384,10 @@ The second step shows all ten peoples in ink, five by two (`askRace`, pictures h
 
 - Fight picture (2026-12-27): all the blows of a heartbeat are seen within `BEAT_SHOWN` (1.25 s), so it never falls behind the rules; the two quick strokes before a 快 are feints and throw no ink. Measure with a script that compares the bar with the true 氣.
 - 休養 always names the bedroll one has and what is wanting (a fire, open country); it is never used up.
+
+## Sleeves and feet, a trial for newcomers, the Sage (owner 2026-12-28)
+- 「手腳太長唔好睇，而且姿勢奇怪」: the little one has no limbs. A sleeve or a foot is one `flick` of the brush out of his ink, gone to a point; the body sits low and is most of him. How he fights is told by where the weapon is and how
+  he leans, not by legs set wide. Do not give him hands, knees or joints again. The gear page draws him larger and in the middle.
+- 「起始會有簡單版，讓新手試人像效果」: the page 天賦 has him at the wooden man (`trialSheet` in main.ts, `showLook(list, canvas)`): 空手 劍 刀 槍, and 日後 with what a master wears. Only a picture.
+- 「敵人要突變改為大聖，而且大聖應有特殊裝束，一看就知」: once 大聖 is there he is the foe on the plate, with a picture of his own (`h-dasheng-m`, heroes.py) and `SAGE` gear in soul.ts: two plumes, gold mail, red cloak, tail. Dressed by
+  the words of 《西遊記》 itself, never by any film, drawing or play.

@@ -6,7 +6,7 @@ export const DREAM_OPENS = "你還沒有睜開眼，先聽見風聲。雲在腳�
 /** It is not the old man who ends it (owner 2026-12-28: 「夢回跌下來，是因為大聖突然入來搞局，把兩人都打傷」): 《西遊記》's 齊天大聖 comes by, by the beat from when he bursts in; {0} is the old man. */
 export const DREAM_SAGE = "齊天大聖", SAGE_STAFF = "如意金箍棒";
 export const SAGE_SAYS: Record<number, string> = {
-  0: "雲裡忽然翻進來一個人，一身金毛，扛著一根棍子，棍子兩頭金閃閃的。\n「三十年還沒打完？」他撓撓腮，「俺老孫在旁邊看得手都癢了！」",
+  0: "雲裡忽然翻進來一個人：頭上兩根長長的翎子，一身黃金甲，披著紅披風，扛著一根兩頭金箍的棒子。\n「三十年還沒打完？」他撓撓腮，「俺老孫在旁邊看得手都癢了！」",
   1: "他把棍子迎風一晃，碗口粗細，也不看誰是誰，橫著就掃了過來。白衣老人的槍彎成了一張弓，人飛了出去！",
 };
 export const SAGE_BLOWS: [him: string, me: string] = ["$N一棍橫掃，$n飛了出去！", "$N嘴裡說著「還有一個」，$w已經到了$n胸口。這一下很隨便，也很重！"];
@@ -41,6 +41,6 @@ export const DREAM_FOLK: NpcDef[] = [1, 2, 3, 4].map((n): NpcDef => ({
   id: `mengren-${n}`, name: "夢裡的人", ids: [`mengren-${n}`], gender: "male", tags: ["夢裡的人"], desc: "一身白衣，鬍子也是白的。雪落在他身上，不化。", home: { room: DREAM_ROOM },
   greet: "「三十年了。」他說。", exp: 3_000_000, skills: { unarmed: 10 }, attrs: { str: 25, con: 25, dex: 25 }, ask: {}, tale: true, unranked: true,
 })).concat([1, 2, 3, 4].map((n): NpcDef => ({
-  id: `mengsheng-${n}`, name: "夢裡的猴子", ids: [`mengsheng-${n}`], gender: "male", tags: ["修士", "夢裡的猴子"], desc: "一身金毛，扛著一根棍子。他也在看你。", home: { room: DREAM_ROOM },
+  id: `mengsheng-${n}`, name: "夢裡的猴子", ids: [`mengsheng-${n}`], gender: "male", tags: ["修士", "夢裡的猴子"], desc: "頭戴鳳翅紫金冠，身穿鎖子黃金甲，足登步雲履，扛著一根棍子。他也在看你。", home: { room: DREAM_ROOM },
   greet: "「俺老孫只是路過。」", exp: 9_000_000, skills: { unarmed: 10 }, attrs: { str: 40, con: 40, dex: 40 }, ask: {}, tale: true, unranked: true,
 })));

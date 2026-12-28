@@ -5,7 +5,7 @@ import { PINS, pinOfItem, pinOfNpc } from "../shared/data/pin.js";
 import { haveFor, takeFor } from "../shared/rules/craft.js";
 import { findWay, nextStep, type Dir4 } from "./path.js";
 import { afterBlows, beat, blowSeen, castSeen, closeArena, drawArena, drawArmies, endArena, foeCard, moreBtn, openArena, picked as onFoe, ring as wayRingBtn, whose, type How, type One, type Side } from "./arena.js";
-import { gearOfNpc, gearOfPlayer } from "./soul.js";
+import { SAGE, gearOfNpc, gearOfPlayer } from "./soul.js";
 import { showLook } from "./look.js";
 import type { Move, PerformDef } from "../shared/skills.js";
 import { wornIds } from "../shared/rules/gear.js";
@@ -224,10 +224,10 @@ function duelTick(): void {
     const team = new Map<string, Side>([[ME, "me"], [foe.id, "foe"]]);
     if (ring.length) game.npcs.get(m.trial!.npc)!.ring!.seats.filter((x) => x !== ME).forEach((x, i) => team.set(x, (["foe", "x1", "x2", "x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10"] as const)[i % 11]!));
     else for (let i = 0; i < 4; i++) for (const o of all) { if (team.has(o)) continue; const near = [team.get(at0(o) ?? ""), ...[ME, ...all].filter((x) => at0(x) === o).map((x) => team.get(x))], a = near.includes("me"), b = near.includes("foe"); if (a || b) team.set(o, a && b ? "x1" : a ? "foe" : "me"); }
-    for (const n of here) if (n.def.tags?.includes("夢裡的猴子")) team.set(n.s.id, "x1"); // on nobody's side
+    const sage = here.find((n) => n.def.tags?.includes("夢裡的猴子") && n.s.id === foe.id); if (sage) for (const n of here) if (n.def.tags?.includes("夢裡的人") && team.has(n.s.id)) team.set(n.s.id, "x1"); // 大聖 is everybody's foe (owner 2026-12-28: 「敵人要突變，改為大聖」)
     const one = (id: string): One | undefined => {
       const f = game.fighter(id); if (!f) return undefined; const o = game.players.get(id), n = here.find((x) => x.s.id === id), def = n?.def ?? C.npcs.get(id), way = (f.player ? f.m.stance : f.m.lean?.f) ?? f.m.lastForm, t = f.m.fight?.target ?? "";
-      return { id: id === ME ? "me" : id, name: f.name, side: team.get(id) ?? "foe", tone: ring.length ? team.get(id) ?? "foe" : toneOf(id, team.get(id) ?? "foe"), share: share(f.m.qi), at: t === ME ? "me" : t, down: !!f.m.faint, windup: !!f.m.windup, gear: o ? gearOfPlayer(o.character!.race, f.weapon, wornIds(o.martial).filter((x) => o.inventory[x] > 0).map((x) => C.items.get(x)!).filter(Boolean), C.items.get(o.martial?.wield ?? "")) : gearOfNpc({ ...def!, name: n?.s.as ?? def!.name }, f.weapon), way, wayWord: way ?? "", light: !!f.m.enabled.dodge || (f.m.skills.dodge?.lv ?? 0) >= 60, mount: o ? mateKind(f.m.ride ?? "")?.seat : def?.mount, stuck: !!f.m.stun, air: def?.mount || f.m.ride ? undefined : aloft(f.m, f.weapon?.kind) ?? (def && !o ? (whoOf(def) === "xian" ? "cloud" : whoOf(def) === "qin" ? "wings" : undefined) : undefined) };
+      return { id: id === ME ? "me" : id, name: f.name, side: team.get(id) ?? "foe", tone: ring.length ? team.get(id) ?? "foe" : n?.def.tags?.includes("夢裡的猴子") ? "x3" : sage && n ? "foe" : toneOf(id, team.get(id) ?? "foe"), share: share(f.m.qi), at: t === ME ? "me" : t, down: !!f.m.faint, windup: !!f.m.windup, gear: o ? gearOfPlayer(o.character!.race, f.weapon, wornIds(o.martial).filter((x) => o.inventory[x] > 0).map((x) => C.items.get(x)!).filter(Boolean), C.items.get(o.martial?.wield ?? "")) : { ...gearOfNpc({ ...def!, name: n?.s.as ?? def!.name }, f.weapon), ...(n?.def.tags?.includes("夢裡的猴子") ? SAGE : {}) }, way, wayWord: way ?? "", light: !!f.m.enabled.dodge || (f.m.skills.dodge?.lv ?? 0) >= 60, mount: o ? mateKind(f.m.ride ?? "")?.seat : def?.mount, stuck: !!f.m.stun, air: def?.mount || f.m.ride ? undefined : aloft(f.m, f.weapon?.kind) ?? (def && !o ? (whoOf(def) === "xian" ? "cloud" : whoOf(def) === "qin" ? "wings" : undefined) : undefined) };
     };
     const list = [...new Set([ME, foe.id, ...(ring.length ? ring : all.filter((x) => team.has(x)))])].slice(0, 12).map(one).filter((x): x is One => !!x), mates = ring.length ? 0 : list.filter((x) => x.side === "me").length - 1, foes = ring.length ? list.length - 2 : list.filter((x) => x.side === "foe").length - 1;
     duel = { id: foe.id, at, mine: share(m.qi), his: share(foe.m.qi), faint: !!m.faint, ...(ring.length ? { ring: m.melee?.won ?? 0 } : {}) };
@@ -235,7 +235,7 @@ function duelTick(): void {
     // what each fights with: the art he strikes by, and those he blocks and steps aside by
     const artsOf = (f: Fighter): string => { const b = attackBasic(f), nm = (id: string) => C.skills.get(f.m.enabled[id] ?? "")?.name; return [b ? tr("攻 {0}", nm(b.id) ?? b.name) : "", nm("parry") ? tr("守 {0}", nm("parry")) : "", nm("dodge") ? tr("身 {0}", nm("dodge")) : ""].filter(Boolean).join("　"); };
     drawArena({ name: p.character!.name, pic: heroPic(p), share: duel.mine, word: tr("氣 {0}　內 {1}", `${Math.max(0, Math.floor(m.qi.cur))}${m.qi.max < 10_000 ? `/${m.qi.max}` : ""}`, Math.floor(m.neili)), form: mine, beats: !!mine && !!his && BEATS[mine] === his, down: !!m.faint, ap: m.ap ?? 40, pace: paceOf(mate), arts: artsOf(mate), ...(mates ? { more: mates } : {}) },
-      { name: npc?.s.as ?? npc?.def.name ?? foe.name, pic: who?.character ? heroPic(who) : `p-${whoOf({ ...(npc?.def ?? C.npcs.get(foe.id)!), ...(npc?.s.as ? { name: npc.s.as } : {}) })}`, share: duel.his, word: healthWord(foe.m.qi), form: his, beats: !!mine && !!his && BEATS[his] === mine, windup: !!foe.m.windup, down: !!foe.m.faint, ap: foe.m.ap ?? 40, pace: paceOf(foe), arts: artsOf(foe), side: team.get(foe.id), ...(foes && !ring.length ? { more: foes } : {}) }, list, foe.id, (id) => { const f = game.fighter(id); return !!f && !f.m.faint && !game.npcs.get(id)?.dead; }); newBeat = false;
+      { name: npc?.s.as ?? npc?.def.name ?? foe.name, pic: who?.character ? heroPic(who) : sage ? "h-dasheng-m" : `p-${whoOf({ ...(npc?.def ?? C.npcs.get(foe.id)!), ...(npc?.s.as ? { name: npc.s.as } : {}) })}`, share: duel.his, word: healthWord(foe.m.qi), form: his, beats: !!mine && !!his && BEATS[his] === mine, windup: !!foe.m.windup, down: !!foe.m.faint, ap: foe.m.ap ?? 40, pace: paceOf(foe), arts: artsOf(foe), side: team.get(foe.id), ...(foes && !ring.length ? { more: foes } : {}) }, list, foe.id, (id) => { const f = game.fighter(id); return !!f && !f.m.faint && !game.npcs.get(id)?.dead; }); newBeat = false;
     return;
   }
   const act = m.battle && m.army ? actives(m.quests).find((x) => x.id === m.battle) : undefined, q = act && C.quests.get(act.id);
@@ -4148,8 +4148,23 @@ function askRoll(keep = false): void {
   const row = document.createElement("div");
   row.className = "wizrow";
   row.append(wizButton(tr("重擲"), () => askRoll()), wizButton(tr("就這樣"), () => { out(tr("> 接受"), "echo"); askDesc(); }, "primary"));
-  const sum = ATTRS.reduce((t, [id]) => t + a[id], 0);
-  wizCard(2, tr("天賦"), tr("天生的資質，總和 {0}。重擲只會重新分配高低，總和大致不變。", sum), [grid, row]);
+  const sum = ATTRS.reduce((t, [id]) => t + a[id], 0), trial = trialSheet(w.race!);
+  wizCard(2, tr("天賦"), tr("天生的資質，總和 {0}。重擲只會重新分配高低，總和大致不變。", sum), [grid, ...trial.body, row]); sceneEl.querySelector(".wiz")?.classList.add("gifts"); trial.show();
+}
+/** 試身手 (owner 2026-12-28: 「起始會有簡單版，讓新手試人像效果？」): the little one he will be, at the wooden man, before anything is chosen for good: a plain weapon, and with 日後 the famous one of that kind and all that goes with it.
+ *  Only a picture: nothing of it is given, and nothing depends on it. */
+let trialArm = "sword", trialLater = false;
+function trialSheet(race: string): { body: HTMLElement[]; show: () => void } {
+  const canvas = document.createElement("canvas"), row = document.createElement("div"); canvas.className = "wiztrial"; canvas.setAttribute("aria-hidden", "true"); row.className = "wizarms";
+  const plain = (kind: string): ItemDef | undefined => C.items.list().filter((i) => i.weapon?.kind === kind).sort((x, y) => x.weapon!.damage - y.weapon!.damage)[0];
+  const show = (): void => {
+    const kit = trialLater ? DREAM_KITS.find((k) => k.id === trialArm) ?? DREAM_KITS[0]! : undefined, held = trialArm === "unarmed" ? undefined : kit ? C.items.get(kit.weapon) : plain(trialArm), worn = kit ? [kit.wear, ...Object.values(kit.worn)].map((x) => C.items.get(x)!).filter(Boolean) : [];
+    for (const b of row.children) { const on = (b as HTMLElement).dataset.v === "later" ? trialLater : (b as HTMLElement).dataset.v === trialArm; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }
+    showLook([{ gear: gearOfPlayer(race, held?.weapon, worn, held), label: "", ways: (["kuai", "qiao", "gang"] as Form[]).map((way) => ({ way, name: tr(FORM_NAME[way]) })) }], canvas);
+  };
+  const arms: [string, string][] = [["unarmed", tr("空手")], ["sword", tr("劍")], ["blade", tr("刀")], ["spear", tr("槍")], ["later", tr("日後")]];
+  for (const [v, label] of arms) { const b = wizButton(label, () => { if (v === "later") trialLater = !trialLater; else trialArm = v; show(); }, "opt"); b.dataset.v = v; row.append(b); }
+  return { body: [canvas, row], show };
 }
 
 function askDesc(): void {

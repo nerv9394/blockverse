@@ -1632,7 +1632,7 @@ function familyOf(id: string): Family { const s = C.skills.get(id); if (!s) retu
 /** Under the head of each kind; the small kinds of weapons under one, unless all are weapons. */
 function byFamily<T>(list: T[], id: (x: T) => string): [string, T[]][] { return FAMILIES.map(([f, name]): [string, T[]] => [tr(name), list.filter((x) => familyOf(id(x)) === f)]).filter(([, l]) => l.length); }
 /** The larger kinds, for a teacher's lessons. */
-const COARSE: [string, Family[]][] = [["學兵器", ["hand", "sword", "blade", "spear", "staff", "whip", "hammer", "archery"]], ["學內功輕功", ["force", "dodge", "parry"]], ["學技藝", ["art"]], ["學道法", ["xiu"]]];
+const COARSE: [string, Family[]][] = [["兵器拳腳", ["hand", "sword", "blade", "spear", "staff", "whip", "hammer", "archery"]], ["內功、輕功、招架", ["force", "dodge", "parry"]], ["技藝", ["art"]], ["修道", ["xiu"]]];
 /** 哪裡學…: every art by its kind, and who teaches it where. */
 function whereChips(f?: Family): void {
   if (!f) { menuTitle = tr("哪裡學"); popNote = tr("想學哪一類？"); setChips([...FAMILIES.map(([x, name]): Chip => ({ label: tr(name), onTap: () => whereChips(x) })), subBack(martialChips)]); return; }
@@ -2590,7 +2590,7 @@ function fillRows(list: Chip[]): number[] {
     for (const row of rows) for (const x of row) out[x.at] = row.length === 1 ? (x.need === 6 ? 6 : 3) : 6 / row.length;
     part = [];
   };
-  list.forEach((c, at) => { if (c.cls === "sec") lay(); else if (c.cls !== "gap" && !(c.cls ?? "").split(" ").includes("line")) part.push(at); });
+  list.forEach((c, at) => { if (c.cls === "sec" || c.cls === "mid") lay(); else if (c.cls !== "gap" && !(c.cls ?? "").split(" ").includes("line")) part.push(at); });
   lay();
   return out;
 }
@@ -2721,7 +2721,7 @@ function setChips(list: Chip[], inline = false): void {
   const spans = inline ? [] : fillRows(list);
   target.replaceChildren(...list.map((c, at) => {
     // a part's title, or an empty place in the deck (so the lower row never moves)
-    if (c.cls === "sec" || c.cls === "gap") { const d = document.createElement("div"); d.className = c.cls; d.textContent = c.label; return d; }
+    if (c.cls === "sec" || c.cls === "gap" || c.cls === "mid") { const d = document.createElement("div"); d.className = c.cls; d.textContent = c.label; return d; }
     const b = document.createElement("button");
     b.type = "button";
     const sub = c.label.endsWith("…");
@@ -2754,7 +2754,7 @@ function setChips(list: Chip[], inline = false): void {
 const partName = (l: string): string => l.replace(/[（(　].*$/, "").trim();
 function newParts(list: Chip[], fresh: boolean): void {
   parts = [];
-  for (const c of list) if (c.cls === "sec") parts.push({ label: partName(c.label), n: 0, hot: false }); else if (parts.length && c.cls !== "gap") { const x = parts[parts.length - 1]; x.n++; if (c.cls?.split(" ").includes("primary")) x.hot = true; }
+  for (const c of list) if (c.cls === "sec") parts.push({ label: partName(c.label), n: 0, hot: false }); else if (parts.length && c.cls !== "gap" && c.cls !== "mid") { const x = parts[parts.length - 1]; x.n++; if (c.cls?.split(" ").includes("primary")) x.hot = true; }
   const was = parts.findIndex((x) => x.label === partWas.get(menuTitle)), hot = parts.findIndex((x) => x.hot);
   partOn = was >= 0 && !(fresh && hot >= 0 && !parts[was].hot) ? was : Math.max(0, hot);
 }
@@ -3498,6 +3498,9 @@ function again(h: (typeof history)[number]): void { historyTap = h; try { run(h.
 /** A titled part of a menu; nothing at all when it holds nothing. */
 function sec(label: string, chips: Chip[]): Chip[] { return chips.length ? [{ label: label.charAt(0).toUpperCase() + label.slice(1), cls: "sec", onTap: () => {} }, ...chips] : []; }
 
+/** A smaller title within a part: all on the one page (owner 2026-12-28: 「學技不用分開兩頁，在同頁分類」). */
+function mid(label: string, chips: Chip[]): Chip[] { return chips.length ? [{ label, cls: "mid", onTap: () => {} }, ...chips] : []; }
+
 /** 動手: what your hands can do where you stand (pick up, search, fish, dig), and what you can make. */
 function handChips(): void {
   const p = me(), m = p.martial!;
@@ -4004,11 +4007,11 @@ function npcChips(n: NpcDef, group?: string): void {
   const lessons = teach.filter((c) => c.cls !== "primary");
   // by kind once there are more than a handful, and what cannot be learnt any further at the very end
   const open = lessons.filter((c) => c.cls !== "back"), shut = lessons.filter((c) => c.cls === "back"), kinds = COARSE.map(([name, fs]): [string, Chip[]] => [name, open.filter((c) => fs.includes(familyOf(ofWhat.get(c) ?? "")))]).filter(([, l]) => l.length);
-  const learnParts: [string, Chip[]][] = lessons.length <= 5 ? [["學藝", [...open, ...shut]]] : [...kinds.map(([name, l]): [string, Chip[]] => [name, l]), ["學不了", shut]];
+  const learnParts: [string, Chip[]][] = lessons.length <= 5 ? [["學藝", [...open, ...shut]]] : [...kinds, ["現在學不了", shut]];
   const groups: Record<string, { label: string; list: Chip[] }> = {
     trade: { label: tr("買賣…"), list: trade }, teach: { label: tr("學藝…"), list: lessons }, ask: { label: tr("問話…"), list: asks },
   };
-  if (group && groups[group]) { menuTitle = `${n.name}・${groups[group].label.replace("…", "")}`; setChips([...(group === "teach" ? learnParts.flatMap(([name, l]) => sec(tr(name), l)) : groups[group].list), subBack(() => npcChips(n))]); return; }
+  if (group && groups[group]) { menuTitle = `${n.name}・${groups[group].label.replace("…", "")}`; setChips([...(group === "teach" ? learnParts.flatMap(([name, l]) => mid(tr(name), l)) : groups[group].list), subBack(() => npcChips(n))]); return; }
   menuTitle = n.name; // a person's menu says whose it is, however it was opened (the room card's names are not chips)
   // by what you come for, the everyday first and blows last, apart, so none is hit by mistake (owner 2026-12-22); a long part
   // folds into one button
@@ -4032,7 +4035,7 @@ function npcChips(n: NpcDef, group?: string): void {
     ...apprentice,
     ]),
     ...sec(tr("問話"), game.minds && !n.beast ? [...part("ask"), { label: tr("⌨ 聊別的"), cls: "kb", onTap: () => startTalk(n.name) }, ...aiChip()] : [...part("ask"), ...(n.beast ? [] : aiChip())]),
-    ...(lessons.length <= 14 ? learnParts.flatMap(([name, l]) => sec(tr(name), l)) : sec(tr("學藝"), part("teach"))), ...sec(tr("考教"), kin),
+    ...sec(tr("學藝"), learnParts.length > 1 ? [...learnParts.flatMap(([name, l]) => mid(tr(name), l)), ...mid(tr("考教"), kin)] : [...open, ...shut, ...kin]),
     ...sec(tr("買賣"), part("trade")),
     // a disciple may rest at his master's: said in so many words, and only when tired (owner 2026-12-24: 「為什麼展昭有睡一覺的選擇？」)
     ...sec(tr("其他"), [cmd(tr("看"), `look ${n.name}`), { label: tr("估量"), onTap: keep(`estimate ${n.name}`) }, ...(n.id === m.master && (m.jing.cur < m.jing.eff || m.qi.cur < m.qi.max || m.shen.cur < m.shen.eff) ? [{ label: tr("在師父家歇宿"), onTap: done("sleep") }] : []), ...fightChips]),
@@ -4387,10 +4390,10 @@ function mapSig(): string {
   const near = (x: number, y: number) => Math.abs(x - p.x) <= BIG_X && Math.abs(y - p.y) <= BIG_Y;
   const npcs = [...game.npcs.entries()].filter(([, n]) => near(n.x, n.y) && game.npcsAt(n.x, n.y).some((v) => v.s === n)).map(([id, n]) => `${id}@${n.x},${n.y}`);
   const players = [...game.players.values()].filter((o) => near(o.x, o.y)).map((o) => `${o.id}@${o.x},${o.y}${o.away ? "z" : ""}${o.gone ? "g" : ""}`);
-  return `${document.body.dataset.sky}|${p.x},${p.y}|${npcs.join(";")}|${players.join(";")}|${game.world.edits.size}`;
+  return `${document.body.dataset.sky}|${p.x},${p.y}|${npcs.join(";")}|${players.join(";")}|${game.world.edits.size}|${[...game.ground.keys()].filter((k) => { const [x, y] = k.split(",").map(Number) as [number, number]; return Math.max(Math.abs(x - p.x), Math.abs(y - p.y)) <= LOOT_FAR; }).join(";")}`;
 }
 /** How far the maps reach from where one stands. */
-const BIG_X = 6, BIG_Y = 4;
+const BIG_X = 6, BIG_Y = 4, LOOT_FAR = 14;
 function drawMap(): void {
   if (!game || !me()) return;
   lastMapSig = mapSig(); markWays();
@@ -4455,6 +4458,14 @@ function fillMap(mapEl: HTMLElement, rx: number, ry: number): void {
     }
     cells.push(key as unknown as HTMLSpanElement);
   }
+  // what lies on the ground (owner 2026-12-28: 「有掉落物，地圖要顯示」): a small bag in the corner of the square, in the colour of the best thing in it; just off the map, on the edge towards it
+  let lies = 0; for (const [k, pile] of game.ground) {
+    const [x, y] = k.split(",").map(Number) as [number, number], dx = x - p.x, dy = y - p.y; if (Math.max(Math.abs(dx), Math.abs(dy)) > LOOT_FAR) continue;
+    const things = Object.entries(pile).filter(([, n]) => n > 0).map(([id]) => C.items.get(id)).filter((i): i is ItemDef => !!i); if (!things.length) continue;
+    const cx = Math.max(-rx, Math.min(rx, dx)), cy = Math.max(-ry, Math.min(ry, dy)), cell = cells[(cy + ry) * (rx * 2 + 1) + cx + rx], off = cx !== dx || cy !== dy; if (!cell || cell.querySelector(".loot")) continue;
+    const bag = document.createElement("i"); bag.className = off ? "loot off" : "loot"; bag.dataset.pin = String(Math.max(...things.map(pinOfItem))); cell.append(bag); cell.title = [cell.title, things.map((i) => i.name).join(tr("、"))].filter(Boolean).join("・"); if (!off) lies++;
+  }
+  if (lies && mapEl === bigEl) { const key = document.createElement("div"), bag = document.createElement("i"); key.className = "legend"; bag.className = "loot"; bag.dataset.pin = "0"; key.append(bag, tr(" 地上有東西")); cells.push(key as unknown as HTMLSpanElement); }
   // where the errands in hand lead: a flag on the square, or on the edge of the map on the side it lies
   for (const q of goalsOf(game, p).slice(0, 3)) {
     const dx = q.x - p.x, dy = q.y - p.y;

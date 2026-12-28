@@ -132,6 +132,7 @@ $N一招「棒打洪濤」，$w帶著風聲壓向$n的$l。	$N strikes "Beating 
 $N一招「窩弓藏箭」，$w從脅下穿出，刺向$n的$l。	$N uses "Arrow in the Trap-Bow", $w shooting out from under the arm at $n's $l.
 $N一招「金刀劈山」，$w自上而下砍向$n的$l。	$N strikes with "Golden Blade Splits the Mountain", $w chopping down at $n's $l.
 $N一斧落空，反手又是一斧，直奔$n的$l。	One stroke misses, and back comes another at $n's $l.
+$N一棍橫掃，$n飛了出去！	$N sweeps the staff across, and off flies $n!
 $N一步踏出，$w如金蛇一閃，抽向$n的$l。	$N takes one step, and $w flashes like a golden snake at $n's $l.
 $N一甩頭，泥水和角一起掃向$n的$l。	$N tosses its head, and mud and horn together sweep at $n's $l.
 $N一瘸一拐，$w卻點得又準又快，直取$n的$l。	$N limps along, but $w pokes quick and true at $n's $l.
@@ -243,6 +244,7 @@ $N單手拎著$w，一推，頂向$n的$l。	$N shoves $w one-handed at $n's $l.
 $N單腳一蹬，整個身子向$n的$l壓了下來！	$N kicks off from its one foot, and comes down with its whole weight on $n's $l!
 $N單腳立定，$w掄了個滿圓，砸向$n的$l。	$N stands on one leg and swings $w full circle at $n's $l.
 $N嘴裡哼哼唧唧，$w卻又快又狠，直搗$n的$l。	$N grunts and mutters, yet $w comes fast and hard, jabbing at $n's $l.
+$N嘴裡說著「還有一個」，$w已經到了$n胸口。這一下很隨便，也很重！	"And one more," says $N, and $w is already at $n's chest. A careless blow, and a heavy one!
 $N嘴角一挑，一粒石子落在$n左邊，$n剛一回頭，第二粒已經打中了右邊，正是「投石問路」！	A corner of $N's mouth goes up. One stone falls to $n's left. $n looks round, and the second strikes from the right: "A Stone to Ask the Way"!
 $N噴出一口苦水，濺在$n的$l上！	$N spits its bitter water over $n's $l!
 $N嚇得縮到牆角：「打架啦！救命呀！」	$N cowers in the corner: "A fight! Help!"
@@ -2241,6 +2243,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「俺弟兄三個，原在石碣村打魚過活，如今都上了山。」	"We three brothers used to make our living fishing at Shijie village; now we've all come up the mountain."
 「俺打他三鞭，他一聲沒有吭，臉都黃了，喔，他本來就黃。」尉遲恭說，「輪到他打俺，兩下。俺說不痛！回去趴了七天。過了好幾年，俺才曉得，他那天嚥下去一口血。」他把刷子丟進桶裡，「從那時候起，誰罵他，俺就打誰。皇上睡不著，叫俺們站門口，俺說好。旁邊站的是他，站一夜，算什麼。」	"I gave him three lashes, and he never made a sound, and was quite yellow in the face; oh well, he always is," says Yuchi Gong. "Then it was his turn, two blows. It doesn't hurt! I said; and went home, and lay on my face for seven days. It was years before I found out that he'd swallowed a mouthful of blood that day." He throws his brush in the pail. "Ever since, if anybody abuses him I hit him. The Emperor couldn't sleep, and we were to stand at his door. Good, I said. If it's he who stands beside me, what's one night?"
 「俺打他三鞭，他打俺兩鐧。三減二，俺多打了一下。」尉遲恭把馬刷子握得吱吱響，「俺算了好多年。叫他打回來，他不肯，說，早就忘了。忘了？一下雨，他就把左邊肩膀靠在柱子上，以為俺沒有看見。」他把聲音放低，低得還是整條街都聽得見，「俺每次下雨，都叫人送藥去，沒有寫名字。你替俺去西市藥肆問問，那個藥，到底有沒有用？有用，俺就多送。沒有用，俺另外想辦法還他。」	"I gave him three lashes, and he gave me two. Three less two, and I hit him once too often." Yuchi Gong's horse brush creaks in his grip. "I've been reckoning at it for years. I told him to hit me back, and he won't. He's long forgotten it, he says. Forgotten! As soon as it rains he leans his left shoulder on the pillar, and thinks that I don't see." He lowers his voice, and the whole street can still hear it. "Whenever it rains I have medicine sent to him, and no name on it. Go to the chemist's in the Western Market, and ask if that stuff's any good. If it is I'll send more. If it isn't I must find another way to pay him."
+「俺老孫只是路過。」	"Old Sun is only passing by."
 「俺那夫人，扇子厲害，嘴巴更厲害。俺……俺過兩天就回去。」	"That wife of mine! Her fan is fierce and her tongue is fiercer. I... I shall go home in a day or two."
 「倒了的三塊，有人搬去砌豬圈了。」他終於抬起頭，「所以我每天晚上去豬圈抄。豬很安靜，比同學好。」	"Of the three that fell, some were taken to build a pigsty." He looks up at last. "So at night I go and copy in the pigsty. Pigs are quiet. They are better company than my classmates."
 「倒在關下了？」傳令兵想了想，點點頭。「他也喝不到了。」他說的是華雄。第二天有人看見，汜水關下的石頭縫裡，一小塊地方沒有結霜。那個關西來的老馬夫坐在旁邊，帽子拿在手裡。袁術帳下的人再來問的時候，傳令兵說：「酒？酒沒有了。」	"You poured it out below the pass?" The orderly thinks, and nods. "He can't drink it any more, either," he says. He means Hua Xiong. Next day people saw a small place between the stones below Sishui Pass where there was no frost. The old groom from the west sat beside it with his cap in his hand. When the man from Yuan Shu's staff came again to ask, the orderly said: "The wine? The wine is gone."
@@ -2639,6 +2642,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「客官是存錢還是取錢？通寶錢莊童叟無欺。」	"Depositing or withdrawing, sir? Tongbao Bank cheats neither child nor elder."
 「客官，在江湖上行走，難免有失手的時候。要是被人打昏、打死，醒來就在城隍廟，身上的錢也會丟。你先去城隍廟認認路吧。」	"Out in the jianghu, sir, everyone slips up sometimes. If you're knocked out or killed, you wake up in the City God temple, and the money on you is lost. Go and learn the way to the temple first."
 「客官，客官？」有人在搖你的肩膀。\n天亮了。你躺在老榕樹底下，手裡什麼也沒有。夢裡那套劍法，一招也想不起來，只記得他最後說的那一句：下一回，你得自己走上來。	"Sir? Sir?" Somebody is shaking your shoulder.\nIt is day. You are lying under the old banyan, and there is nothing in your hand. Of all that swordplay in the dream you can't remember a single stroke, but only the last thing he said: the next time you will have to walk up here by yourself.
+「客官，客官？」有人在搖你的肩膀。\n天亮了。你躺在老榕樹底下，手裡什麼也沒有，胸口還有一點疼。夢裡那套功夫，一招也想不起來，只記得老人最後喊的那一句：下一回，你得自己走上來。	"Sir? Sir?" Somebody is shaking your shoulder.\nIt is day. You lie under the old banyan with nothing in your hands, and your chest still aches a little. Of all you did in the dream not one move comes back to you, only the last thing the old man shouted: next time you must walk up here yourself.
 「客官，廚房的柴用光了！你能不能幫我找五塊木頭回來？城外的樹就挖得到。」	"Sir, the kitchen's out of firewood! Could you find me five pieces of wood? You can dig trees outside town."
 「客官，本店的桌子是新換的……我不是說您，我是說，上一位跟您一樣額上有記號的，酒量也好，脾氣也好，就是拍桌子響了點。」	"Honoured guest, the tables are new... I do not mean you. I mean the last one with a mark on the brow like yours. A good drinker and good company, only when he thumped the table one heard it."
 「客官，裡邊請！住店還是吃飯呀？」	"Come in, come in, sir! Staying the night, or something to eat?"
@@ -4518,6 +4522,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 一條黃泥官道，兩旁是田野和疏林，車轍深深，一頭通往青石鎮，另一頭通往遠方。	A yellow-earth high road between fields and scattered woods, deeply rutted by carts; one end leads to Qingshi Town, the other far away.
 一條黑臉大漢，提著一根哨棒，躲在樹後面看著大路。	A big dark-faced man with a cudgel, watching the road from behind a tree.
 一條黑臉大漢，鐵鞭靠在牆邊，正在拿刷子給自己的馬洗澡，洗得比洗臉還仔細。	A big black-faced man. His iron whip leans against the wall, and he is washing his horse with a brush, more carefully than ever he washed his face.
+一棒兩個	Two at One Blow
 一棵一棵看過去	Look at them one by one
 一棵一棵，都是他走過的路	Tree by tree, it is the road he walked
 一棵大樹。	A great tree.
@@ -4603,6 +4608,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 一路看看沿途的百姓	Look at the people along the road
 一身白衣，鬍子也是白的。雪落在他身上，不化。	All in white, and his beard is white, too. The snow that falls on him doesn't melt.
 一身白衣，鬍子也是白的，膝蓋上橫著一桿槍。雪落在他身上，不化。	All in white, and his beard is white, too. A spear lies across his knees. The snow that falls on him doesn't melt.
+一身金毛，扛著一根棍子。他也在看你。	Golden fur, and a staff over his shoulder. He is looking at you too.
 一身青衣，腳踩著浪頭，頭髮全濕了，眼睛紅紅的，不知道是江水，還是別的。	All in green, with a wave beneath her feet. Her hair is wet through, and her eyes are red. It may be the river, or something else.
 一身黑衣，只露出一雙眼睛。你看見他的時候，他早就看見你了。	All in black, with only the eyes showing. By the time you see him he has long since seen you.
 一輛七香車停在殿中，擦得發亮。	A carriage of seven perfumes stands in the hall, polished till it shines.
@@ -6325,6 +6331,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 他把手攤開，要你把那根釘子放在上面。釘子鏽得很輕了。「原來在這裡，」他說，「它擋過水的。擋了兩年。」	He holds out his palm for the nail. The rust has made it very light. "So this is where it went," he says. "It did hold back the water. It held it for two years."
 他把書放下了。「那天的酒，」他說，「出去的時候剛斟，不燙。回來，倒燙了某的舌頭。」他摸摸鬍子，「某等了三天，看有沒有人來說。沒有人來。很好。」	He lays down his book. "That wine the other day," he says, "had just been poured when I went out, and it wasn't hot. When I came back it burned my tongue." He strokes his beard. "I have waited three days for somebody to come and tell me. Nobody came. That is well."
 他把桌子拍得咚咚響：「怎麼不來篩酒？怕我不給你錢？」一塊碎銀子丟在桌上。你開店開了二十年，最怕的客人有兩種，一種沒有錢，一種不聽話。	He thumps the table. "Why don't you pour? Afraid I won't pay?" And a bit of silver lands on it. In twenty years at an inn there are two sorts of guest you have learned to fear: the one who has no money, and the one who does not listen.
+他把棍子迎風一晃，碗口粗細，也不看誰是誰，橫著就掃了過來。白衣老人的槍彎成了一張弓，人飛了出去！	He shakes the staff in the wind till it is as thick as a bowl, never looks who is who, and sweeps it across. The old man's spear bends like a bow, and off he flies!
 他把棗子放進嘴裡，嚼了很久。「怎麼樣？」他問，「那張椅子。」「很舒服，」你說。「是啊，」他說，「很舒服。」你們都沒有再說話。遠處有人喊：「水來了沒有？」	He puts the date in his mouth, and chews it for a long time. "Well?" he asks. "The chair." "Very comfortable," you say. "Yes," he says, "it's very comfortable." Neither of you says any more. Far off somebody calls, "Is the water coming?"
 他把椿樹看了一眼，說：「是我不好。貪那一點小利，把她年輕輕的，丟在家裡。」他手放在門上，好一會兒，才推開。	He gives the cedar one look. "It was my fault," he says. "For the sake of a little money I left her at home, as young as she was." He lays his hand upon the door, and it is a good while before he pushes it open.
 他把槍插進雪裡，鬆開手。那桿槍自己站著。「三十年，我一直以為，打完了會很高興。」他搓搓手，手是紅的，「是很高興。就是忽然不知道，明天早上起來做什麼。」他看看你，「上面總要有個人。底下不時會有人做夢，夢見這裡。沒有人在，那孩子會害怕的。」	He plants the spear in the snow, and lets go. It stands by itself. "For thirty years I thought that I should be glad when it was finished." He rubs his hands, and they are red. "I am. Only, all at once I don't know what to do when I get up tomorrow." He looks at you. "There ought to be somebody up here. Now and then somebody down there has a dream, and dreams of this place. If there is nobody here the child will be frightened."
@@ -7121,6 +7128,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你們侯爺從朝歌回來的時候，臉是黑的。聽跟去的人說，天子要他把女兒送進宮，他當殿頂了回去，天子先說要治罪，又說放他走，他越想越氣，在午門牆上寫了四句：「君壞臣綱，有敗五常。冀州蘇護，永不朝商。」寫完就回來，叫大家修城牆，搬石頭。	When your marquis came home from Zhaoge his face was black. The Son of Heaven had asked for his daughter, say those who were with him, and he had refused it to his face. First he was to be punished, and then he was let go; and the more he thought of it the angrier he grew, and wrote four lines on the Meridian Gate: that the ruler had broken every bond, and Su Hu of Jizhou would never bow to Shang again. Then he came home, and set you all to mending the walls and carrying stones.
 你們保正晁蓋，是東溪村的富戶，不娶妻，只愛打熬筋骨，來投奔他的好漢，都留在莊上住。前天雷都頭在靈官廟的供桌上捉到一個赤條條睡覺的大漢，保正認他做外甥，放了。那人叫劉唐，鬢邊一搭朱砂記，說是有一套富貴，特地送來給他。	Your headman Chao Gai is the rich man of East Brook Village. He never married, and cares only to keep his body hard, and any bold fellow who comes to him may stay. Two days ago Constable Lei took a big man whom he found asleep, stark naked, on the altar of the temple. The headman said it was his nephew, and had him let go. His name is Liu Tang, with a cinnabar mark at his temple, and he has brought him a fortune, he says.
 你們元帥叫孔宣，原來是三山關的總兵，天子派他來擋住姜子牙。他不愛說話，一個人一匹馬，走到陣前，背後五道光，青黃赤白黑，像一把扇子，往前一刷，對面的人，就沒有了。刷完了，他回營，光一抖，掉在地上，叫你綁起來。	Your marshal is Kong Xuan. He was commander at Three Mountain Pass, and the Son of Heaven sent him to stop Jiang Ziya. He does not talk much. He rides out alone before the armies, with five lights behind him, blue, yellow, red, white and black, like a fan; and when he sweeps them forward the man across from him is gone. Then he rides home, and shakes the lights, and whoever it is falls to the ground; and you are to tie him up.
+你們兩個一起飛在半空。「咦，」那人搔搔頭，「打重了。」一個筋斗，不見了。\n白衣老人捂著胸口，隔著風朝你喊：「還是沒有打完！下一回，你得自己走上來！」\n你想答他，低頭一看，腳下的雲給那根棍子捅了個大洞。你往下掉。	The two of you fly through the air together. "Oh," says he, scratching his head, "too hard." One somersault, and he is gone.\nThe old man in white clutches his chest and shouts to you through the wind: "Still not finished! Next time you must walk up here yourself!"\nYou want to answer, and look down: the staff has knocked a great hole in the cloud under your feet. You fall.
 你們兩個不說話，看太陽從這座山走到那座山。有一隻松鼠跑到他禪杖上，他動也不動，讓牠坐著。你想，這個人殺過很多人，可是松鼠不怕他。	The two of you do not speak, and watch the sun go from this hill to that. A squirrel runs up on his staff. He does not stir, but lets it sit. This man has killed very many, you think; and yet the squirrel is not afraid of him.
 你們兩個商量著畫。她說要畫樹，你說柿子要畫熟的。她畫門，畫完了看一看，又添了兩筆。門是開著的。	You draw it together. She wants the tree, and you say that the persimmons ought to be ripe ones. She draws the door, looks at it, and adds two strokes. The door is open.
 你們兩個承局到他家：「林教頭，太尉鈞旨，聽說你買了一口好刀，叫你拿去比看。太尉在府裡專等。」他說：「又是什麼多口的報知了！」一面穿衣服。他很高興，那口刀，他昨天晚上看了一夜。	The two of you go to his house. "Instructor Lin, the marshal's order. He hears that you've bought a good sword, and you're to bring it to compare. He is waiting for you." "Now who's been talking?" says he, putting on his coat. He is very pleased. He sat up half last night looking at that sword.
@@ -12504,6 +12512,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 夢狼	The Dream of Wolves
 夢裡是飄上去的。這一回，是走上去的。	In the dream one came floating up. This time one walked.
 夢裡的人	One in a Dream
+夢裡的猴子	Monkey in a dream
 夥計上茶時，總把窗子順手關小一點。	Each time he brings tea he pulls the window a little closer to.
 夥計低聲道：「船就停在那兒。她一層一層打開給大家看，看一層，丟一層。岸上的人都在喊可惜，沒有一個人喊的是她。」	"The boat lay just there," he says softly. "She opened it tray by tray for all to see, and threw in each as they saw it. Everyone on the bank cried out what a pity. Not one of them meant her."
 夥計把那格空抽屜拉開，看一眼，又關上。	The assistant pulls out the empty drawer, looks into it, and shuts it again.
@@ -13266,6 +13275,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 如意真仙小像	Likeness of True Immortal As-You-Wish
 如意真仙把如意鉤一晃：「不送禮，休想取水！」	The True Immortal As-You-Wish flourishes his hook: "No gifts, no water!"
 如意真仙道：「這泉水，一碗值千金。拿禮來，或是拿命來！」	The True Immortal As-You-Wish says: "A bowl of this spring water is worth a thousand in gold. Bring gifts, or bring your life!"
+如意金箍棒	Golden-Banded Staff
 妖	demon
 妖|白娘子|許宣|收妖	demon|Lady White|Xu Xuan|take the demon
 妖怪	demon
@@ -30684,6 +30694,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 雲英	Yunying
 雲英|孫女	Yunying|granddaughter
 雲英小像	Likeness of Yunying
+雲裡忽然翻進來一個人，一身金毛，扛著一根棍子，棍子兩頭金閃閃的。\n「三十年還沒打完？」他撓撓腮，「俺老孫在旁邊看得手都癢了！」	Out of the clouds, all at once, somebody tumbles in: golden fur from head to foot, a staff over his shoulder, gold gleaming at both its ends.\n"Thirty years, and not finished yet?" He scratches his cheek. "Old Sun has been watching till his hands itched!"
 雲遮住了月亮，四周黑沉沉的。	Clouds hide the moon, and all around is dark.
 雲開霧散，天晴了。	The clouds part and the mist lifts. The sky is clear.
 雲霄劍	Yunxiao's sword
@@ -31787,7 +31798,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 鼠	rat
 鼠輩	rat-like
 齊	Qi
-齊天大聖	Great Sage Equal to Heaven
+齊天大聖	The Great Sage Equal to Heaven
 齊天大聖在天上蓋了府第，每日東遊西蕩，結交星宿。玉帝怕他閒出事來，派他看管蟠桃園。園中蟠桃三千年、六千年、九千年一熟，吃了能長生不老。悟空支開土地力士，脫了冠服爬上樹，把熟透的大桃吃了個飽。	The Great Sage built a mansion in Heaven and spent his days wandering about, making friends among the stars. Fearing idleness would breed trouble, the emperor put him in charge of the Garden of Immortal Peaches, whose fruit ripens once in three, six or nine thousand years and grants unending life. Wukong sent away the gardeners, threw off his cap and robe, climbed the trees and ate the ripest peaches until he was full.
 齊天大聖府	Mansion of the Great Sage
 齊眉棍	eyebrow-high staff

@@ -71,7 +71,7 @@ function paint(now: number): void {
     lay(c, "soft", 1, hues.ink, x, floor + 1, r * 1.6, 0, 0.6, 0.2);
     const pose: Pose = { x, y, r, dir: 1, w: d.w, reach: d.reach, bend: 0.5 + 0.5 * wave, fist: d.fist, t, seed: 3, way: move ? move.way : "", stand: move && prev ? mixStand(STANDS[prev.way], STANDS[move.way], over) : STANDS.free, stamp: 1, run: 0, guard: 0, lunge: u >= 0 ? d.ox : 0, air: Math.min(1, d.oz) };
     drawSoulOf(c, s.gear, pose, hues.me, hues);
-    c.globalAlpha = 1; c.fillStyle = word; c.font = `14px ${fam}`; c.textAlign = "center"; c.textBaseline = "alphabetic"; if (s.label) { c.textAlign = "left"; c.fillText(s.label, w * 0.04, floor + 20); c.textAlign = "center"; } if (move) { c.fillText(move.name, w * 0.5 + 10, floor + 20); drawWay(c, move.way, w * 0.5 - c.measureText(move.name).width / 2 - 4, floor + 15, 16, word); if (!i) drawRing(c, shown.length > 1 ? w - 36 : 40, 40, 19, word, u >= 0 ? move.way : undefined, hues.me, `12px ${fam}`); }
+    c.globalAlpha = 1; c.fillStyle = word; c.font = `14px ${fam}`; c.textAlign = "center"; c.textBaseline = "alphabetic"; if (s.label) { c.textAlign = "left"; c.fillText(s.label, w * 0.04, floor + 20); c.textAlign = "center"; } if (move) { c.fillText(move.name, w * 0.5 + 10, floor + 20); drawWay(c, move.way, w * 0.5 - c.measureText(move.name).width / 2 - 4, floor + 15, 16, hues[`w-${move.way}`]); if (!i) drawRing(c, (v) => hues[`w-${v}`], shown.length > 1 ? w - 36 : 40, 40, 19, word, u >= 0 ? move.way : undefined, hues.me, `12px ${fam}`); }
   });
   if (!still.matches) on = requestAnimationFrame(paint);
 }

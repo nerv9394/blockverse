@@ -1,17 +1,17 @@
 // 夢 (data/dream.ts): the body of a master is lent for one bout. What one is, and has, is laid aside whole and put back on waking, so nothing of the dream stays, however it ends (woken, the
 // line dropped, the page closed). Two of the old man's 絕招 come at set heartbeats, so that everybody meets the answering of them at least twice.
 import { C } from "../content.js";
-import { DREAM_AS, DREAM_COACH, DREAM_ENDS, DREAM_KITS, DREAM_OPENS, DREAM_ROOM, DREAM_SIGHTS, DREAM_WAKES, DREAM_WINDUP, type DreamKit } from "../data/dream.js";
+import { DREAM_AS, DREAM_COACH, DREAM_ENDS, DREAM_KITS, DREAM_OPENS, DREAM_ROOM, DREAM_SAGE, DREAM_SIGHTS, DREAM_WAKES, DREAM_WINDUP, SAGE_BLOWS, SAGE_SAYS, SAGE_STAFF, type DreamKit } from "../data/dream.js";
 import type { Action, Game, Player, Result } from "../game.js";
 import { newMartial, type Martial } from "../martial.js";
 import { t as tr } from "../i18n.js";
 import { dress } from "./arena.js";
 import { answerOf } from "./body.js";
 
-export interface Dream { was: Martial; inv: Record<string, number>; x: number; y: number; /** -1 face to face, 0 the bout, then the sights. */ page: number; since: number }
+export interface Dream { was: Martial; inv: Record<string, number>; x: number; y: number; /** -1 face to face, 0 the bout, then the sights. */ page: number; since: number; /** Since when the third is there who spoils it, and who he is. */ sage?: { npc: string; at: number } }
 /** From here on one may walk up by oneself (`QuestDef.dream`). */
 export const DREAM_UP = 300_000;
-export const DREAM_EXP = 3_000_000, DREAM_BEATS = 26;
+export const DREAM_EXP = 3_000_000, SAGE_BEATS = 5, DREAM_BEATS = 24 + SAGE_BEATS;
 /** His 氣: enough that the bout lasts until his third trick, however well one hits. */
 const HIS = 26_000;
 /** When he gathers himself, and for which of his moves. */
@@ -69,10 +69,23 @@ function turn(g: Game, p: Player): void {
   if (at) { p.x = at.x; p.y = at.y; }
   g.emit({ to: p.id, text: `${tr(view.text)}\n${tr(view.how)}`, scene: true });
 }
-/** The old man goes back to where dreams are kept. */
+/** The old man goes back to where dreams are kept, and the other with him. */
 function rest(g: Game, p: Player): void {
-  const id = p.martial?.trial?.kind === "dream" ? p.martial.trial.npc : undefined, s = id ? g.npcs.get(id) : undefined;
-  if (s) { delete s.m; delete s.as; delete s.arms; const h = g.homeOf(C.npcs.get(s.id)!); if (h) { s.x = h.x; s.y = h.y; } }
+  for (const id of [p.martial?.trial?.kind === "dream" ? p.martial.trial.npc : undefined, p.dream?.sage?.npc]) { const s = id ? g.npcs.get(id) : undefined; if (s) { delete s.m; delete s.as; delete s.arms; const h = g.homeOf(C.npcs.get(s.id)!); if (h) { s.x = h.x; s.y = h.y; } } }
+}
+/** 齊天大聖 bursts in, strikes the one and then the other, and it is over. True when it is. */
+function spoilt(g: Game, p: Player, old: NonNullable<ReturnType<Game["npcs"]["get"]>>): boolean {
+  const d = p.dream!, m = p.martial!, him = old.m!;
+  if (!d.sage) {
+    const s = [...g.npcs.values()].find((x) => x.id.startsWith("mengsheng-") && !x.m?.fight); if (!s) return true;
+    d.sage = { npc: s.id, at: g.time }; dress(s, C.npcs.get(s.id)!, 9_000_000, C.skills.get("houquangun")!, tr(DREAM_SAGE)); s.arms = { ...s.arms!, name: tr(SAGE_STAFF), damage: 90 }; s.x = p.x; s.y = p.y; delete s.dead; s.m!.pfCool = 999; s.m!.fight = { target: old.id, kill: false };
+  }
+  const n = g.time - d.sage.at, sage = g.npcs.get(d.sage.npc)!; if (SAGE_SAYS[n]) g.emit({ to: p.id, text: tr(SAGE_SAYS[n]) });
+  // both stand till it is their turn, and nobody falls before it
+  delete him.windup; delete him.stun; delete m.stun; him.ap = m.ap = g.npcs.get(d.sage.npc)!.m!.ap = -500; delete m.faint; delete him.faint; m.fight ??= { target: old.id, kill: false }; him.fight ??= { target: p.id, kill: false }; m.qi.cur = Math.max(m.qi.cur, m.qi.max * 0.2); him.qi.cur = Math.max(him.qi.cur, him.qi.max * 0.2);
+  const a = g.fighter(sage.id)!, hit = (at: string, text: string): void => { const f = g.fighter(at)!; f.m.qi.cur = Math.floor(f.m.qi.max * 0.04); sage.m!.fight = { target: at, kill: false }; g.fightText(a, f, tr(text).replace(/\$w/g, tr(SAGE_STAFF)), { name: tr("一棒兩個"), form: "gang", grade: 4, hits: 1 }, { form: "gang", name: tr(SAGE_STAFF), end: "hit", by: "", grade: 4 }); };
+  if (n === 1) hit(old.id, SAGE_BLOWS[0]); if (n === 3) hit(p.id, SAGE_BLOWS[1]);
+  return n >= SAGE_BEATS;
 }
 /** Awake: what one was is put back, whole. */
 export function laidBack(p: Player): void {
@@ -93,13 +106,14 @@ export function dreamBeat(g: Game, p: Player): void {
   if (p.away || g.time - d.since > (d.page ? 300 : 120)) { g.emit({ to: p.id, text: wake(g, p).message!, scene: true }); return; }
   if (d.page) return;
   const t = m.trial, foe = t ? g.npcs.get(t.npc) : undefined, n = g.time - d.since;
-  const him = foe?.m, over = !t || !him || m.fight?.target !== t.npc || n >= DREAM_BEATS || m.qi.cur < m.qi.max * 0.15 || him.qi.cur < him.qi.max * 0.15;
-  if (over) {
+  const him = foe?.m, late = !t || !him || !!d.sage || m.fight?.target !== t.npc || n >= DREAM_BEATS - SAGE_BEATS || m.qi.cur < m.qi.max * 0.15 || him.qi.cur < him.qi.max * 0.15;
+  if (late && (!foe?.m || spoilt(g, p, foe))) {
     rest(g, p); delete m.trial; delete m.fight; delete m.faint; delete m.stun; delete m.conditions;
     g.emit({ to: p.id, text: tr(DREAM_ENDS), scene: true });
     turn(g, p);
     return;
   }
+  if (late) return;
   m.neili = Math.max(m.neili, 1500);
   if (DREAM_COACH[n]) g.emit({ to: p.id, text: tr(DREAM_COACH[n]) });
   const w = WINDUPS[n], move = w && C.skills.get(w[0])?.performs?.[w[1]];

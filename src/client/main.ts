@@ -224,11 +224,12 @@ function duelTick(): void {
     const team = new Map<string, Side>([[ME, "me"], [foe.id, "foe"]]);
     if (ring.length) game.npcs.get(m.trial!.npc)!.ring!.seats.filter((x) => x !== ME).forEach((x, i) => team.set(x, (["foe", "x1", "x2", "x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10"] as const)[i % 11]!));
     else for (let i = 0; i < 4; i++) for (const o of all) { if (team.has(o)) continue; const near = [team.get(at0(o) ?? ""), ...[ME, ...all].filter((x) => at0(x) === o).map((x) => team.get(x))], a = near.includes("me"), b = near.includes("foe"); if (a || b) team.set(o, a && b ? "x1" : a ? "foe" : "me"); }
+    for (const n of here) if (n.def.tags?.includes("夢裡的猴子")) team.set(n.s.id, "x1"); // on nobody's side
     const one = (id: string): One | undefined => {
       const f = game.fighter(id); if (!f) return undefined; const o = game.players.get(id), n = here.find((x) => x.s.id === id), def = n?.def ?? C.npcs.get(id), way = (f.player ? f.m.stance : f.m.lean?.f) ?? f.m.lastForm, t = f.m.fight?.target ?? "";
       return { id: id === ME ? "me" : id, name: f.name, side: team.get(id) ?? "foe", tone: ring.length ? team.get(id) ?? "foe" : toneOf(id, team.get(id) ?? "foe"), share: share(f.m.qi), at: t === ME ? "me" : t, down: !!f.m.faint, windup: !!f.m.windup, gear: o ? gearOfPlayer(o.character!.race, f.weapon, wornIds(o.martial).filter((x) => o.inventory[x] > 0).map((x) => C.items.get(x)!).filter(Boolean), C.items.get(o.martial?.wield ?? "")) : gearOfNpc({ ...def!, name: n?.s.as ?? def!.name }, f.weapon), way, wayWord: way ?? "", light: !!f.m.enabled.dodge || (f.m.skills.dodge?.lv ?? 0) >= 60, mount: o ? mateKind(f.m.ride ?? "")?.seat : def?.mount, stuck: !!f.m.stun, air: def?.mount || f.m.ride ? undefined : aloft(f.m, f.weapon?.kind) ?? (def && !o ? (whoOf(def) === "xian" ? "cloud" : whoOf(def) === "qin" ? "wings" : undefined) : undefined) };
     };
-    const list = [...new Set([ME, foe.id, ...(ring.length ? ring : all.filter((x) => team.has(x)))])].slice(0, 12).map(one).filter((x): x is One => !!x), mates = ring.length ? 0 : list.filter((x) => x.side === "me").length - 1, foes = list.length - 2 - mates;
+    const list = [...new Set([ME, foe.id, ...(ring.length ? ring : all.filter((x) => team.has(x)))])].slice(0, 12).map(one).filter((x): x is One => !!x), mates = ring.length ? 0 : list.filter((x) => x.side === "me").length - 1, foes = ring.length ? list.length - 2 : list.filter((x) => x.side === "foe").length - 1;
     duel = { id: foe.id, at, mine: share(m.qi), his: share(foe.m.qi), faint: !!m.faint, ...(ring.length ? { ring: m.melee?.won ?? 0 } : {}) };
     if (foes > 0 && !toldPick) { toldPick = true; window.setTimeout(() => out(tr("（場上不只一個對手：點誰的魂，就打誰。頭上有箭頭的，是你現在的對手。）"), "sys"), 0); }
     // what each fights with: the art he strikes by, and those he blocks and steps aside by
@@ -249,7 +250,7 @@ function duelTick(): void {
   if (m.faint) { duel.faint = true; return; }
   const n = game.npcs.get(duel.id), won = !!n?.dead || !!n?.m?.faint || at === duel.at && duel.his < 0.5 && duel.his < duel.mine, lost = duel.faint || at === duel.at && !won && duel.mine < 0.5;
   if (!onMain && won) window.setTimeout(showMain, 0); // his menu, were it open, is of no more use
-  duel = { ...duel, at, over: true }; endArena(won ? "won" : lost ? "lost" : "", !!n?.dead || !!n?.m?.faint || duel.faint);
+  duel = { ...duel, at, over: true }; endArena(won ? "won" : lost ? "lost" : "", !!n?.dead || !!n?.m?.faint || duel.faint); if (p.dream) window.setTimeout(() => { if (duel?.over) leaveFight(); }, 1500); // out of the clouds he falls at once
 }
 $("arena").onclick = (e) => { if (duel?.over) leaveFight(); else if (e.target === moreBtn) document.body.classList.toggle("dueldock"); };
 onFoe((id) => { const m = me().martial!, d = C.npcs.get(id), f = game.fighter(id); if (f) { act({ type: m.fight?.kill || f.m.fight?.kill ? "kill" : "fight", player: ME, target: d ? (d.ids?.[0] ?? d.name) : id }); showMain(); } });
@@ -477,7 +478,7 @@ const HEALTH_LEVEL: Record<string, number> = {};
 /** Everyone in a fight has a colour of his own, kept while it lasts: those against me out of the warm ones, those with me out of the cool. */
 const tones = new Map<string, Side>(), WARM: Side[] = ["foe", "x4", "x9", "x5", "x3", "x6"], COOL: Side[] = ["x2", "x7", "x10", "x8"];
 function toneOf(id: string, side: Side): Side {
-  if (id === ME) return "me"; const pool = side === "me" ? COOL : WARM, had = tones.get(id); if (had && pool.includes(had)) return had;
+  if (id === ME) return "me"; if (side === "x1") return "x3"; const pool = side === "me" ? COOL : WARM, had = tones.get(id); if (had && pool.includes(had)) return had;
   const used = new Set(tones.values()), t = pool.find((x) => !used.has(x)) ?? pool[tones.size % pool.length]!; tones.set(id, t); return t;
 }
 /** More than the two of us. */

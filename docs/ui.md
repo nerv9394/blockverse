@@ -353,9 +353,9 @@ used there, or on the one with the red thing. If all fits, all is shown, without
 - The feet stay under him; they stride only when he walks or lunges. Thrown high, he slows below the names and never leaves the picture (`rise`).
 - The look follows the gear. `data/looks.ts` gives an item its `fx` (`LOOKS` by id, `LOOKS_BY_NAME` by the weapon's name); `soul.ts` draws it
   (`shine` for weapons; coats, mirror, plume, quick shoes). A graded copy looks as its original does. New special gear: one line in looks.ts.
-- **The ways are signs, not words** (owner 2026-12-28: 「快巧剛用圖示，不用寫快破什麼，一只圓圖在左上角表示相剋即可」): `client/ways.ts`: 剛 a mountain, 快 three strokes, 巧 a coil, the same on buttons (`Chip.ways`), beside the 氣, on the
+- **The ways are signs, not words** (owner 2026-12-28: 「快巧剛用圖示，不用寫快破什麼，一只圓圖在左上角表示相剋即可」): `client/ways.ts`, each in a colour of its own (`--way-*`, 「icon 要上色」): 剛 a mountain, 快 three strokes, 巧 a coil, the same on buttons (`Chip.ways`), beside the 氣, on the
   fighter and by the wooden man. The ring at the top left of the fight has an arrow from each to the one it beats, mine and his in our colours; tapped, it says it in words, and on the 裝備 page the words stand by the signs.
-- **架式** (「小人還是要擺一下架式，如果不明顯，可能要修改一下小人」): people have short arms and legs of one brush stroke each (`limb`; beasts do not), and a stance for each way (`STANDS` in soul.ts): 剛 馬步 with the weapon at the
+- **架式** (「小人還是要擺一下架式，如果不明顯，可能要修改一下小人」): people have arms and legs, points of their own ink pulled out short with the tip of the brush (`limb`; 「手腳太長，用毛筆點拉出一些成手腳」; beasts have none), and a stance for each way (`STANDS` in soul.ts): 剛 馬步 with the weapon at the
   shoulder, 快 弓步 in one line at the foe, 巧 on one leg with the weapon low and a hand overhead. Between two of them he goes over smoothly; as he strikes or guards he goes into the stance for that. The feet never kick about.
 - **Whose blow it is** (「出招不太知道是哪一方」, 「多人混戰有很多敵」): everyone in a fight has a colour of his own (`One.tone`, `toneOf`: warm ones against me, cool ones with me, eleven on the 混戰台). The name of a move stands on a tag of that colour
   pointing down at him, his name above lights up while he strikes, and his words have his colour. The great name of a 絕招 is written along the top of the stage in his colour, behind the fighters (「直接擂台上方吧」; `.move.back`),

@@ -16,14 +16,14 @@ export function drawWay(c: CanvasRenderingContext2D, way: Form, x: number, y: nu
 }
 const art = (way: Form): string => { const s = SIGN[way]; return `<path d="${s.d}" ${s.line ? `fill="none" stroke="currentColor" stroke-width="${s.line}" stroke-linecap="round"` : 'fill="currentColor"'}/>`; };
 /** On the page. */
-export function waySign(way: Form): HTMLElement { const i = document.createElement("i"); i.className = "way"; i.setAttribute("role", "img"); i.setAttribute("aria-label", tr(FORM_NAME[way])); i.innerHTML = `<svg viewBox="0 0 24 24">${art(way)}</svg>`; return i; }
+export function waySign(way: Form): HTMLElement { const i = document.createElement("i"); i.className = `way ${way}`; i.setAttribute("role", "img"); i.setAttribute("aria-label", tr(FORM_NAME[way])); i.innerHTML = `<svg viewBox="0 0 24 24">${art(way)}</svg>`; return i; }
 /** Round the ring, each pointing at the one it beats: 快 → 剛 → 巧 → 快. */
 export const ROUND: Form[] = ["kuai", "gang", "qiao"];
 const at = (i: number): [number, number] => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / 3; return [Math.cos(a), Math.sin(a)]; };
 /** The ring for the page, 100 wide: signs in three corners, and between them arrows. */
 export function wayRing(): HTMLButtonElement {
   const b = document.createElement("button"); b.type = "button"; b.className = "wayring"; b.setAttribute("aria-label", tr("剛快巧相剋"));
-  b.innerHTML = `<svg viewBox="0 0 100 100">${ROUND.map((w, i) => { const [x, y] = at(i); return `<g data-way="${w}" transform="translate(${50 + 33 * x - 14} ${52 + 33 * y - 14}) scale(${28 / 24})">${art(w)}</g>`; }).join("")}${ROUND.map((w, i) => `<g data-from="${w}">${arrow(i)}</g>`).join("")}</svg>`; return b;
+  b.innerHTML = `<svg viewBox="0 0 100 100">${ROUND.map((w, i) => { const [x, y] = at(i); return `<g data-way="${w}" style="color: var(--way-${w})" transform="translate(${50 + 33 * x - 14} ${52 + 33 * y - 14}) scale(${28 / 24})">${art(w)}</g>`; }).join("")}${ROUND.map((w, i) => `<g data-from="${w}">${arrow(i)}</g>`).join("")}</svg>`; return b;
 }
 function arrow(i: number): string {
   const from = -90 + i * 120 + 36, to = -90 + (i + 1) * 120 - 38, p = (deg: number, r: number): string => { const a = (deg * Math.PI) / 180; return `${(50 + r * Math.cos(a)).toFixed(1)} ${(52 + r * Math.sin(a)).toFixed(1)}`; };
@@ -34,8 +34,8 @@ export function markRing(ring: HTMLElement, mine?: Form, his?: Form): void {
   for (const f of FORMS) { const g = ring.querySelector<SVGGElement>(`[data-way="${f}"]`)!, a = ring.querySelector<SVGGElement>(`[data-from="${f}"]`)!, next = ROUND[(ROUND.indexOf(f) + 1) % 3]; g.setAttribute("class", mine === f && his === f ? "both" : mine === f ? "mine" : his === f ? "his" : ""); a.setAttribute("class", mine === f && his === next ? "mine" : his === f && mine === next ? "his" : ""); }
 }
 /** On a canvas, with the words beside the signs: where there is room to learn them. */
-export function drawRing(c: CanvasRenderingContext2D, x: number, y: number, r: number, hue: string, lit: Form | undefined, litHue: string, words: string): void {
-  c.save(); c.textAlign = "center"; c.textBaseline = "middle"; ROUND.forEach((w, i) => { const [u, v] = at(i), on = w === lit; c.globalAlpha = on ? 1 : 0.62; drawWay(c, w, x + u * r, y + v * r, r * 0.62, on ? litHue : hue); c.fillStyle = on ? litHue : hue; c.font = words; c.fillText(tr(FORM_NAME[w]), x + u * r * 1.62, y + v * r * (i ? 1.05 : 1.6) + (i ? r * 0.42 : 0));
+export function drawRing(c: CanvasRenderingContext2D, of: (way: Form) => string, x: number, y: number, r: number, hue: string, lit: Form | undefined, litHue: string, words: string): void {
+  c.save(); c.textAlign = "center"; c.textBaseline = "middle"; ROUND.forEach((w, i) => { const [u, v] = at(i), on = w === lit; c.globalAlpha = on || !lit ? 1 : 0.5; drawWay(c, w, x + u * r, y + v * r, r * 0.66, of(w)); c.fillStyle = on ? litHue : hue; c.font = words; c.fillText(tr(FORM_NAME[w]), x + u * r * 1.62, y + v * r * (i ? 1.05 : 1.6) + (i ? r * 0.42 : 0));
     const a0 = ((-90 + i * 120 + 34) * Math.PI) / 180, a1 = ((-90 + (i + 1) * 120 - 40) * Math.PI) / 180; c.strokeStyle = c.fillStyle; c.lineWidth = Math.max(1.2, r * 0.07); c.beginPath(); c.arc(x, y, r, a0, a1); c.stroke(); const p = (a: number, q: number): [number, number] => [x + Math.cos(a) * q, y + Math.sin(a) * q]; c.beginPath(); c.moveTo(...p(a1 + 0.26, r)); c.lineTo(...p(a1 - 0.08, r * 1.2)); c.lineTo(...p(a1 - 0.08, r * 0.8)); c.fill(); });
   c.restore();
 }

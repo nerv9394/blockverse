@@ -4,7 +4,7 @@ import { lay } from "./drops.js";
 import { round } from "./flare.js";
 import { whoOf } from "./sights.js";
 import { C as Content, type ItemDef } from "../shared/content.js";
-import type { Fx } from "../shared/data/looks.js";
+import { LOOKS_BY_NAME, type Fx } from "../shared/data/looks.js";
 import { isForm, type Form } from "../shared/forms.js";
 import { drawWay } from "./ways.js";
 import { pinOfItem } from "../shared/data/pin.js";
@@ -21,11 +21,11 @@ export type Tint = "fire" | "ice" | "thunder" | "dragon" | "gold" | "blood" | "w
 /** The colours of the grades (品階, data/pin.ts), 白 to 黑. */
 export type PinHue = "p1" | "p2" | "p3" | "p4" | "p5" | "p6" | "p7" | "p8";
 export const pinHue = (n: number | undefined): PinHue | undefined => (n && n > 0 ? `p${Math.min(8, n)}` as PinHue : undefined);
-export interface Hues extends Record<Tint | PinHue, string> { me: string; foe: string; x1: string; x2: string; x3: string; x4: string; x5: string; x6: string; x7: string; x8: string; x9: string; x10: string; ink: string; paper: string; /** Weapons, armour and the line: ink by day, pale by night. */ steel: string }
+export interface Hues extends Record<Tint | PinHue | `w-${Form}`, string> { me: string; foe: string; x1: string; x2: string; x3: string; x4: string; x5: string; x6: string; x7: string; x8: string; x9: string; x10: string; ink: string; paper: string; /** Weapons, armour and the line: ink by day, pale by night. */ steel: string }
 const PEOPLE: Record<string, Partial<Gear>> = { yumin: { wings: true }, qingqiu: { head: "ears", tail: true }, jiuli: { head: "horns" }, sylvan: { head: "leaf" }, jiaoren: { tail: true } };
 /** The colours, as the hour has them (theme.css). */
-export const HUES: Hues = { me: "#1d6a57", foe: "#b0321c", x1: "#3a3a3a", x2: "#2f5a96", x3: "#8a6420", x4: "#6a3f8e", x5: "#a8386f", x6: "#5f4630", x7: "#0f7486", x8: "#6f7a14", x9: "#c0581c", x10: "#3d4296", ink: "#1b1b1a", paper: "#f4f2ec", steel: "#14100e", fire: "#c4622a", ice: "#4f8bb0", thunder: "#6f5fb0", dragon: "#2c7d68", gold: "#b08428", blood: "#8f2a22", wind: "#73858a", p1: "#ffffff", p2: "#e0b41e", p3: "#3f78cc", p4: "#2f9a62", p5: "#9350bd", p6: "#ec7f22", p7: "#d3352a", p8: "#0b0b0b" };
-const NAMES: Record<keyof Hues, string> = { me: "--mine", foe: "--his", x1: "--third", x2: "--fourth", x3: "--fifth", x4: "--sixth", x5: "--seventh", x6: "--eighth", x7: "--ninth", x8: "--tenth", x9: "--eleventh", x10: "--twelfth", ink: "--soul", paper: "--spark", steel: "--steel", fire: "--fx-fire", ice: "--fx-ice", thunder: "--fx-thunder", dragon: "--fx-dragon", gold: "--fx-gold", blood: "--fx-blood", wind: "--fx-wind", p1: "--bead1", p2: "--bead2", p3: "--bead3", p4: "--bead4", p5: "--bead5", p6: "--bead6", p7: "--bead7", p8: "--bead8" };
+export const HUES: Hues = { me: "#1d6a57", foe: "#b0321c", x1: "#3a3a3a", x2: "#2f5a96", x3: "#8a6420", x4: "#6a3f8e", x5: "#a8386f", x6: "#5f4630", x7: "#0f7486", x8: "#6f7a14", x9: "#c0581c", x10: "#3d4296", ink: "#1b1b1a", paper: "#f4f2ec", steel: "#14100e", fire: "#c4622a", ice: "#4f8bb0", thunder: "#6f5fb0", dragon: "#2c7d68", gold: "#b08428", blood: "#8f2a22", wind: "#73858a", p1: "#ffffff", p2: "#e0b41e", p3: "#3f78cc", p4: "#2f9a62", p5: "#9350bd", p6: "#ec7f22", p7: "#d3352a", p8: "#0b0b0b", "w-gang": "#b5541c", "w-kuai": "#1f6fb2", "w-qiao": "#7a3fa0" };
+const NAMES: Record<keyof Hues, string> = { me: "--mine", foe: "--his", x1: "--third", x2: "--fourth", x3: "--fifth", x4: "--sixth", x5: "--seventh", x6: "--eighth", x7: "--ninth", x8: "--tenth", x9: "--eleventh", x10: "--twelfth", ink: "--soul", paper: "--spark", steel: "--steel", fire: "--fx-fire", ice: "--fx-ice", thunder: "--fx-thunder", dragon: "--fx-dragon", gold: "--fx-gold", blood: "--fx-blood", wind: "--fx-wind", p1: "--bead1", p2: "--bead2", p3: "--bead3", p4: "--bead4", p5: "--bead5", p6: "--bead6", p7: "--bead7", p8: "--bead8", "w-gang": "--way-gang", "w-kuai": "--way-kuai", "w-qiao": "--way-qiao" };
 export function huesNow(): Hues { const v = getComputedStyle(document.body); return Object.fromEntries(Object.entries(NAMES).map(([k, n]) => [k, v.getPropertyValue(n).trim() || HUES[k as keyof Hues]])) as unknown as Hues; }
 export const TINT: Partial<Record<Fx, Tint>> = { fire: "fire", ice: "ice", thunder: "thunder", dragon: "dragon", snake: "dragon", swords: "gold", gold: "gold", blood: "blood", wind: "wind", quake: "wind", silk: "wind" };
 /** A thing's own look, or what its wounds are like. */
@@ -37,7 +37,7 @@ export function gearOfPlayer(race: string, weapon: { kind: string; damage: numbe
   return { ...own, arm: weapon?.kind, great: great(weapon?.damage), plate: body >= 8 ? 2 : body > 0 ? 1 : 0, head, boots: !!at("feet"), charm: !!at("charm"), fx: weapon ? fxOf(held) : undefined, pin: weapon && held ? pinOfItem(held) : 0, mail: at("body") ? pinOfItem(at("body")!) : 0, coat: at("body")?.fx, token: at("charm")?.fx, swift: (at("feet")?.gives?.dodge ?? 0) >= 5, splendid: [fxOf(held), at("body")?.fx, at("charm")?.fx, (h?.armor ?? 0) >= 4, (at("feet")?.gives?.dodge ?? 0) >= 8].filter(Boolean).length >= 4 };
 }
 export function gearOfNpc(def: NpcDef, weapon: { kind: string; damage: number; name?: string } | undefined): Gear {
-  const n = weapon?.name ?? ""; if (n && !armsByName.has(n)) { const i = Content.items.find((x) => !!x.weapon && x.name === n); armsByName.set(n, { fx: fxOf(i), pin: i ? pinOfItem(i) : 0 }); }
+  const n = weapon?.name ?? ""; if (n && !armsByName.has(n)) { const i = Content.items.find((x) => !!x.weapon && x.name === n); armsByName.set(n, { fx: fxOf(i) ?? LOOKS_BY_NAME.find(([re]) => re.test(n))?.[1], pin: i ? pinOfItem(i) : pinOfItem({ id: "", name: n, places: null, weapon: weapon as ItemDef["weapon"] }) }); }
   const w = whoOf(def), beast = ["shou", "she", "qin", "yu"].includes(w), head: Record<string, Head> = { bing: "helmet", jiang: "plume", seng: "bald", zhou: "straw", nong: "straw", ke: "straw", guan: "cap", shusheng: "cap", daoshi: "crown", xian: "crown", shou: "ears" };
   return { arm: weapon?.kind, great: great(weapon?.damage), fx: armsByName.get(n)?.fx, pin: armsByName.get(n)?.pin, plate: w === "jiang" ? 2 : w === "bing" ? 1 : 0, head: head[w] ?? (beast ? undefined : "band"), boots: w === "jiang", charm: w === "seng" || w === "xian", ...(beast ? { beast: true, tail: w === "shou", wings: w === "qin" } : {}) };
 }
@@ -50,22 +50,22 @@ export interface Pose { x: number; y: number; r: number; dir: number; /** The we
 export interface Stand { front: number; back: number; lift: number; sink: number; lean: number; off: number; hx: number; hy: number; ox: number; oy: number }
 const stand = (front: number, back: number, lift: number, sink: number, lean: number, off: number, hx: number, hy: number, ox: number, oy: number): Stand => ({ front, back, lift, sink, lean, off, hx, hy, ox, oy });
 export const STANDS: Record<Form | "free" | "strike" | "guard", Stand> = {
-  free: stand(0.45, -0.42, 0, 0, 0, 0, 1, -0.2, -0.95, 0.12),
-  gang: stand(1.05, -1.05, 0, 0.34, 0, 0, 0.82, -0.62, 1.32, -0.3), // 馬步: planted wide and low, the weapon at the shoulder, a palm out before him
-  kuai: stand(1.3, -1.25, 0, 0.3, 0.22, 0.14, 1.3, -0.42, -1.45, -0.78), // 弓步: all of him one line at the foe, the other hand drawn out behind
-  qiao: stand(0.62, -0.28, 0.72, -0.1, -0.2, -0.14, 1.02, 0.02, -0.62, -1.95), // 虛步提膝: on one leg, leaning away, the weapon low and a hand over the head
-  strike: stand(1.25, -1.3, 0, 0.26, 0.17, 0.1, 1.12, -0.36, -1.3, -0.5),
-  guard: stand(0.62, -1.05, 0, 0.2, -0.16, -0.12, 0.92, -0.72, 1, -0.3),
+  free: stand(0.36, -0.34, 0, 0, 0, 0, 0.92, -0.12, -0.92, 0.1),
+  gang: stand(0.78, -0.78, 0, 0.16, 0, 0, 0.78, -0.5, 1.08, -0.2), // 馬步: planted wide and low, the weapon at the shoulder, a palm out before him
+  kuai: stand(0.95, -0.95, 0, 0.14, 0.24, 0.12, 1.06, -0.28, -1.12, -0.5), // 弓步: all of him one line at the foe, the other hand drawn out behind
+  qiao: stand(0.5, -0.2, 0.42, -0.08, -0.22, -0.12, 0.92, 0.04, -0.5, -1.35), // 虛步提膝: on one leg, leaning away, the weapon low and a hand over the head
+  strike: stand(0.92, -0.98, 0, 0.12, 0.19, 0.08, 0.98, -0.24, -1.02, -0.34),
+  guard: stand(0.46, -0.78, 0, 0.1, -0.18, -0.1, 0.84, -0.56, 0.86, -0.2),
 };
 export function mixStand(a: Stand, b: Stand, k: number): Stand { if (k <= 0) return a; const v = Math.min(1, k), o = { ...a }; for (const n of Object.keys(a) as (keyof Stand)[]) o[n] = a[n] + (b[n] - a[n]) * v; return o; }
 /** How he stands at this moment, all told. */
 const standing = (p: Pose): Stand => mixStand(mixStand(p.stand ?? STANDS.free, STANDS.strike, p.lunge ?? 0), STANDS.guard, p.guard);
 /** Where the hand with the weapon is. */
 const handAt = (g: Gear, p: Pose): [number, number] => { if (g.beast) return [p.x + p.dir * p.r * (0.55 + p.reach), p.y + p.r * 0.1]; const s = standing(p); return [p.x + p.dir * p.r * (s.off + s.hx + p.reach), p.y + p.r * (s.hy + s.sink)]; };
-/** An arm or a leg: one short stroke of a full brush, bent at (kx, ky). */
+/** An arm or a leg: a point of his ink pulled out with the tip of the brush (owner 2026-12-28: 「手腳太長，用毛筆點拉出一些成手腳」): broad where it leaves him, thin on the way, a small drop where it stops. */
 function limb(c: CanvasRenderingContext2D, x0: number, y0: number, kx: number, ky: number, x1: number, y1: number, w0: number, w1: number, hue: string, seed: number): void {
-  const n = 10, up: [number, number][] = [], down: [number, number][] = []; for (let i = 0; i <= n; i++) { const u = i / n, v = 1 - u, x = v * v * x0 + 2 * v * u * kx + u * u * x1, y = v * v * y0 + 2 * v * u * ky + u * u * y1, tx = 2 * v * (kx - x0) + 2 * u * (x1 - kx), ty = 2 * v * (ky - y0) + 2 * u * (y1 - ky), l = Math.hypot(tx, ty) || 1, w = (w0 + (w1 - w0) * u) * (1 + 0.1 * Math.sin(i * 4.7 + seed)); up.push([x - (ty / l) * w, y + (tx / l) * w]); down.unshift([x + (ty / l) * w, y - (tx / l) * w]); }
-  c.globalAlpha = 0.92; c.fillStyle = hue; c.beginPath(); [...up, ...down].forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fill(); lay(c, "wet", seed, hue, x0, y0, w0 * 1.15, seed, 0.9);
+  const n = 12, up: [number, number][] = [], down: [number, number][] = []; for (let i = 0; i <= n; i++) { const u = i / n, v = 1 - u, x = v * v * x0 + 2 * v * u * kx + u * u * x1, y = v * v * y0 + 2 * v * u * ky + u * u * y1, tx = 2 * v * (kx - x0) + 2 * u * (x1 - kx), ty = 2 * v * (ky - y0) + 2 * u * (y1 - ky), l = Math.hypot(tx, ty) || 1, w = w0 * (1 - u) ** 1.7 + w1 * (0.45 + 0.55 * u) + w0 * 0.05 * Math.sin(i * 4.7 + seed); up.push([x - (ty / l) * w, y + (tx / l) * w]); down.unshift([x + (ty / l) * w, y - (tx / l) * w]); }
+  c.globalAlpha = 0.95; c.fillStyle = hue; c.beginPath(); [...up, ...down].forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fill(); lay(c, "soft", seed, hue, x0, y0, w0 * 1.7, seed, 0.9); lay(c, "wet", seed + 1, hue, x1, y1, w1 * 1.9, seed, 1);
 }
 /** How long each kind is, drawn, and how large it is for a soul of this size. */
 const LONG: Record<string, number> = { sword: 34, blade: 37, spear: 47, staff: 32, hammer: 34, whip: 43, archery: 17 };
@@ -124,15 +124,15 @@ function arm(c: CanvasRenderingContext2D, g: Gear, p: Pose, hue: string, ink: st
   }
 }
 export function drawSoulOf(c: CanvasRenderingContext2D, g: Gear, p: Pose, hue: string, h: Hues): void {
-  const { dir, t } = p, man = !g.beast, st = standing(p), S = p.r, r = man ? S * 0.84 : S, x = p.x + (man ? dir * S * st.off : 0), y = p.y - (man ? S * (0.52 - st.sink) : 0), pulse = 0.5 + 0.5 * Math.sin(t / 300 + p.seed), ink = h.steel;
+  const { dir, t } = p, man = !g.beast, st = standing(p), S = p.r, r = man ? S * 0.88 : S, x = p.x + (man ? dir * S * st.off : 0), y = p.y - (man ? S * (0.3 - st.sink) : 0), pulse = 0.5 + 0.5 * Math.sin(t / 300 + p.seed), ink = h.steel;
   const L = p.lunge ?? 0, A = p.air ?? 0, go = p.run > 0.02 ? 1 : 0, feet = [0, 1].map((i) => { const o = i ? st.back : st.front, step = 0.3 * Math.sin(p.run * 6.283 + i * 3.1416) * go, up = 0.16 * Math.max(0, Math.cos(p.run * 6.283 + i * 3.1416)) * go; return [p.x + dir * S * ((o * (go ? 0.6 : 1) + step) * (1 - 0.45 * A)), p.y + S * (1.13 - (up + (i ? 0 : st.lift)) * (1 - A) - A * (i ? 0.12 : 0.5))] as const; });
   /** A point of his body, leaning as he leans. */
   const lean = st.lean * (dir < 0 ? -1 : 1), on = (px: number, py: number): [number, number] => { const by = y + r * 0.6, dx = px * r * dir, dy = py * r - r * 0.6; return [x + dx * Math.cos(lean) - dy * Math.sin(lean), by + dx * Math.sin(lean) + dy * Math.cos(lean)]; };
   const hand = handAt(g, p), k0 = scaleOf(g, S), both = g.arm === "spear" || g.arm === "staff" ? 15 : g.arm === "hammer" || g.arm === "blade" && g.great > 0.5 ? 6 : 0, f = Math.max(0, p.fist), f2 = Math.max(0, -p.fist), ang = p.w * rad;
-  const main: [number, number] = g.arm ? hand : [hand[0] + dir * S * 0.95 * f, hand[1] - S * 0.1 * f], other: [number, number] = both ? [hand[0] - Math.cos(ang) * dir * both * k0, hand[1] + Math.sin(ang) * both * k0] : g.arm === "archery" ? [hand[0] + dir * (4 - 9 * p.fist) * k0, hand[1]] : [x + dir * S * (st.ox + (1.6 - st.ox) * f2), y + S * (st.oy + (-0.1 - st.oy) * f2) + S * 0.5];
-  const armTo = (from: [number, number], to: readonly [number, number], sag: number, i: number): void => { limb(c, ...from, (from[0] + to[0]) / 2, (from[1] + to[1]) / 2 + sag * S, to[0], to[1], S * 0.2, S * 0.13, hue, p.seed + i); lay(c, "wet", p.seed + i, ink, to[0], to[1], S * (0.2 + (g.arm ? 0 : 0.07)), i, 0.95); };
+  const main: [number, number] = g.arm ? hand : [hand[0] + dir * S * 0.95 * f, hand[1] - S * 0.1 * f], other: [number, number] = both ? [hand[0] - Math.cos(ang) * dir * both * k0, hand[1] + Math.sin(ang) * both * k0] : g.arm === "archery" ? [hand[0] + dir * (4 - 9 * p.fist) * k0, hand[1]] : [x + dir * S * (st.ox + (1.6 - st.ox) * f2), y + S * (st.oy + (-0.1 - st.oy) * f2) + S * 0.28];
+  const armTo = (from: [number, number], to: readonly [number, number], sag: number, i: number): void => { limb(c, ...from, (from[0] + to[0]) / 2, (from[1] + to[1]) / 2 + sag * S, to[0], to[1], S * 0.24, S * 0.085, hue, p.seed + i); if (!g.arm || i === 2) lay(c, "wet", p.seed + i, hue, to[0], to[1], S * (g.arm ? 0.15 : 0.24), i, 1); };
   if (man) { // legs and the far arm first, so that his body lies over them
-    for (const i of [1, 0]) { const [hx, hy] = on(i ? -0.36 : 0.36, 0.7), [fx, fy] = feet[i]!; limb(c, hx, hy, (hx + fx) / 2 + dir * S * (i ? -0.02 : 0.24) + (i ? -1 : 1) * dir * S * 0.3 * st.sink, (hy + fy) / 2 - S * (0.12 + 0.3 * st.sink), fx, fy - S * 0.08, S * 0.25, S * 0.14, ink, p.seed + i); lay(c, "wet", p.seed + i, ink, fx + dir * S * 0.12, fy, S * 0.34, i || !st.lift ? 0 : 0.5 * dir * st.lift, g.boots ? 1 : 0.85, 0.5); if (g.swift && (go || L > 0.3)) lay(c, "sweep", i, h.wind, fx - dir * S * 0.7, fy - S * 0.1, S * 0.6, dir > 0 ? Math.PI : 0, 0.6, 0.4); }
+    for (const i of [1, 0]) { const [hx, hy] = on(i ? -0.42 : 0.42, 0.72), [fx, fy] = feet[i]!; limb(c, hx, hy, (hx + fx) / 2 + dir * S * (i ? -0.02 : 0.16), (hy + fy) / 2 - S * 0.1, fx, fy - S * 0.05, S * 0.27, S * 0.1, hue, p.seed + i); lay(c, "wet", p.seed + i, g.boots ? ink : hue, fx + dir * S * 0.07, fy, S * (g.boots ? 0.27 : 0.21), i || !st.lift ? 0 : 0.5 * dir * st.lift, 1, 0.55); if (g.swift && (go || L > 0.3)) lay(c, "sweep", i, h.wind, fx - dir * S * 0.7, fy - S * 0.1, S * 0.6, dir > 0 ? Math.PI : 0, 0.6, 0.4); }
     if (!both && g.arm !== "archery" && f2 < 0.2) armTo(on(-0.62, -0.18), other, st.oy < -1.2 ? -0.1 : 0.16, 2);
     c.save(); c.translate(x, y + r * 0.6); c.rotate(lean); c.translate(-x, -(y + r * 0.6));
   }
@@ -176,6 +176,6 @@ export function drawSoulOf(c: CanvasRenderingContext2D, g: Gear, p: Pose, hue: s
   if (man && (both || g.arm === "archery" || f2 >= 0.2)) armTo(on(-0.3, -0.1), other, 0.2, 2);
   arm(c, g, p, hue, ink, h); if (man) armTo(on(0.55, -0.12), main, 0.14, 3);
   // his way, written in him; as it changes, it is stamped large
-  if (isForm(p.way)) { const s = p.stamp < 1 ? 1 + 1.5 * (1 - p.stamp) ** 2 : 1, ink2 = h.steel === h.ink ? h.paper : h.ink; if (s > 1.05) { c.globalAlpha = 0.6; drawWay(c, p.way, x, y + r * 0.1, r * 1.42 * s, hue); } c.globalAlpha = 1; drawWay(c, p.way, x, y + r * 0.1, r * 1.18 * s, ink2); }
+  if (isForm(p.way)) { const s = p.stamp < 1 ? 1 + 1.5 * (1 - p.stamp) ** 2 : 1, col = h[`w-${p.way}`]; lay(c, "wet", p.seed, h.paper, x, y + r * 0.1, r * 0.8 * Math.min(1.4, s), 0, 0.96); c.globalAlpha = 1; drawWay(c, p.way, x, y + r * 0.1, r * 1.02 * s, col); }
   c.globalAlpha = 1;
 }

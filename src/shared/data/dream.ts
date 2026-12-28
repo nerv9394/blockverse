@@ -3,8 +3,15 @@
 import type { NpcDef } from "../npcs.js";
 export const DREAM_ROOM = "yt2_path";
 export const DREAM_OPENS = "你還沒有睜開眼，先聽見風聲。雲在腳底下。\n對面站著一個穿白衣的老人，手裡一桿槍，槍尖上停著一片雪。你低頭，看見一雙不是你的手，老得多，也穩得多，握著一口劍。\n「三十年了。」他說，「今天把它打完。」";
-export const DREAM_ENDS = "兩個人同時停了手。雪落在你們中間，誰也沒有去拍。\n「還是沒有打完。」老人把槍插進雪裡，「你該回去了。下一回，你得自己走上來。」\n他朝你推了一掌，很輕。你往後倒，倒進雲裡。";
-export const DREAM_WAKES = "「客官，客官？」有人在搖你的肩膀。\n天亮了。你躺在老榕樹底下，手裡什麼也沒有。夢裡那套劍法，一招也想不起來，只記得他最後說的那一句：下一回，你得自己走上來。";
+/** It is not the old man who ends it (owner 2026-12-28: 「夢回跌下來，是因為大聖突然入來搞局，把兩人都打傷」): 《西遊記》's 齊天大聖 comes by, by the beat from when he bursts in; {0} is the old man. */
+export const DREAM_SAGE = "齊天大聖", SAGE_STAFF = "如意金箍棒";
+export const SAGE_SAYS: Record<number, string> = {
+  0: "雲裡忽然翻進來一個人，一身金毛，扛著一根棍子，棍子兩頭金閃閃的。\n「三十年還沒打完？」他撓撓腮，「俺老孫在旁邊看得手都癢了！」",
+  1: "他把棍子迎風一晃，碗口粗細，也不看誰是誰，橫著就掃了過來。白衣老人的槍彎成了一張弓，人飛了出去！",
+};
+export const SAGE_BLOWS: [him: string, me: string] = ["$N一棍橫掃，$n飛了出去！", "$N嘴裡說著「還有一個」，$w已經到了$n胸口。這一下很隨便，也很重！"];
+export const DREAM_ENDS = "你們兩個一起飛在半空。「咦，」那人搔搔頭，「打重了。」一個筋斗，不見了。\n白衣老人捂著胸口，隔著風朝你喊：「還是沒有打完！下一回，你得自己走上來！」\n你想答他，低頭一看，腳下的雲給那根棍子捅了個大洞。你往下掉。";
+export const DREAM_WAKES = "「客官，客官？」有人在搖你的肩膀。\n天亮了。你躺在老榕樹底下，手裡什麼也沒有，胸口還有一點疼。夢裡那套功夫，一招也想不起來，只記得老人最後喊的那一句：下一回，你得自己走上來。";
 /** What one falls through on the way back: a place, what one sees there, and in small print what it takes. */
 export const DREAM_SIGHTS: { room: string; text: string; how: string }[] = [
   { room: "cb_dock", text: "雲散了一層。底下是一條大江，江上連著船，船上連著火。鼓聲從兩岸壓過來，有人在你耳邊喊：「將軍，往哪裡打？」", how: "（帶得動兵的人，可以攻城、守關、火燒連營。）" },
@@ -30,7 +37,10 @@ export const DREAM_WINDUP: Record<"block" | "dodge" | "rush", string> = {
   rush: "（他眼神飄忽，像在等你上當，是有詐：不要等，按「搶攻」。）",
 };
 export const DREAM_AS = "白衣老人";
-export const DREAM_FOLK: NpcDef[] = [1, 2, 3, 4].map((n) => ({
+export const DREAM_FOLK: NpcDef[] = [1, 2, 3, 4].map((n): NpcDef => ({
   id: `mengren-${n}`, name: "夢裡的人", ids: [`mengren-${n}`], gender: "male", tags: ["夢裡的人"], desc: "一身白衣，鬍子也是白的。雪落在他身上，不化。", home: { room: DREAM_ROOM },
   greet: "「三十年了。」他說。", exp: 3_000_000, skills: { unarmed: 10 }, attrs: { str: 25, con: 25, dex: 25 }, ask: {}, tale: true, unranked: true,
-}));
+})).concat([1, 2, 3, 4].map((n): NpcDef => ({
+  id: `mengsheng-${n}`, name: "夢裡的猴子", ids: [`mengsheng-${n}`], gender: "male", tags: ["修士", "夢裡的猴子"], desc: "一身金毛，扛著一根棍子。他也在看你。", home: { room: DREAM_ROOM },
+  greet: "「俺老孫只是路過。」", exp: 9_000_000, skills: { unarmed: 10 }, attrs: { str: 40, con: 40, dex: 40 }, ask: {}, tale: true, unranked: true,
+})));

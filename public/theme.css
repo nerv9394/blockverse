@@ -457,3 +457,7 @@ body:is([data-sky="dusk"], [data-sky="night"]) { --fx-fire: #f0955c; --fx-ice: #
 .move.back { -webkit-mask: linear-gradient(transparent, #000 12px); mask: linear-gradient(transparent, #000 12px); } .move.back::before { opacity: 0; animation: none !important; } .move.back .mvwho:not(.named) { display: none; } .move.back .mvseal { background: var(--of, var(--hot)); top: auto; bottom: -2px; left: auto; right: 0; font-size: 13px; padding: 4px 3px; }
 .move.back .mvwho.named { writing-mode: horizontal-tb; font-size: 14px; padding: 3px 7px; top: 88px !important; left: 0 !important; right: 0 !important; margin: 0 auto; width: max-content; }
 html[lang="en"] .struckword.art { font-size: 12px; line-height: 1.15; max-width: 150px; padding: 3px 6px; }
+/* 剛 快 巧, each in a colour of its own (owner 2026-12-28: 「巧剛柔 icon 要上色」), apart from those of the sides */
+:root, body { --way-gang: #b5541c; --way-kuai: #1f6fb2; --way-qiao: #7a3fa0; } body:is([data-sky="dusk"], [data-sky="night"]) { --way-gang: #ff9d62; --way-kuai: #7fbcff; --way-qiao: #cf9cf5; }
+.way.gang { color: var(--way-gang); } .way.kuai { color: var(--way-kuai); } .way.qiao { color: var(--way-qiao); } .chip.primary .way, .chip.stance.on .way, .arena .fm.beats .way { color: inherit; }
+.wayring g[data-way] { opacity: .8; } .wayring g[data-way].mine { opacity: 1; filter: drop-shadow(0 0 5px var(--mine)) drop-shadow(0 0 2px var(--mine)); } .wayring g[data-way].his { opacity: 1; filter: drop-shadow(0 0 5px var(--his)) drop-shadow(0 0 2px var(--his)); }

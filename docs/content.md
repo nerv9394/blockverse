@@ -811,6 +811,8 @@ The owner asked for something to play for long, by chance and by collecting, out
 - Three endings each, a bout in each that is never needed. Clues count only within their stage (`checkTale` says so): what a later stage asks for must be found in it.
 
 ## 夢 (2026-12-26; data/dream.ts, rules/dream.ts)
+- It is 齊天大聖 (《西遊記》) who ends it (owner 2026-12-28: 「夢回跌下來，是因為大聖突然入來搞局，把兩人都打傷」): at the 24th heartbeat, or when one of the two is nearly beaten, he bursts in (`spoilt`, `mengsheng-1` to `4`), fells the old
+  man, then the dreamer, and knocks a hole in the cloud one falls through; the old man still shouts his promise. Meanwhile neither of the two strikes. Whoever adds words here: `SAGE_SAYS`, `SAGE_BLOWS`.
 Owner: 「新建人物會不會有個夢回兩個宗師大戰，然後再開始」, 「可以 demo 後期玩法」.
 - The first character made in a browser begins with it (`blockverse.dreamt`); anybody may have it again from 更多 → 幫忙 「夢回那一戰」. 「醒來」 is always there.
 - Face to face with 白衣老人 on 雲臺峰; a bout of at most 26 heartbeats in a master's body with three 絕招 (one each of a string, a trick, thunder); three times he gathers himself, once for each of the answers; then

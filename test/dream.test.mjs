@@ -49,3 +49,8 @@ test("夢: any of the three weapons may be taken up, each with its own look, and
   }
   assert.equal(looks.size, DREAM_KITS.length); const { act } = begin(); act({ type: "dream", op: "start" }); act({ type: "dream", op: "next", id: "nosuch" }); // must not throw
 });
+
+test("夢: 齊天大聖 bursts in, fells the old man and then the dreamer, and goes back to where dreams are kept", () => {
+  const { g, p, act } = begin(); act({ type: "dream", op: "start" }); act({ type: "dream", op: "next" }); const said = [], blows = []; let sage; for (let i = 0; i < 40 && !p.dream.page; i++) { for (const e of act({ type: "tick" }).events ?? []) { said.push(e.text); if (e.blow && e.blow.grade === 4 && e.blow.from.startsWith("mengsheng")) blows.push(e.blow.at); } sage ??= p.dream.sage?.npc; }
+  assert.ok(sage); assert.deepEqual([...new Set(blows)].length, 2, blows.join()); assert.ok(said.some((x) => /俺老孫/.test(x))); assert.equal(p.dream.page, 1); assert.equal(g.npcs.get(sage).m, undefined); assert.equal(g.npcs.get(sage).as, undefined);
+});

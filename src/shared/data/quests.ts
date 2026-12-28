@@ -3218,7 +3218,7 @@ export const QUESTS: QuestDef[] = [
     reward: { item: { id: "mianpao", count: 1 }, exp: 900, pot: 700, virtue: 10 },
   },
   {
-    id: "lz-tingchao", name: "聽潮", giver: "luzhishen", askTopic: "偈言|師父|潮", minExp: 800,
+    id: "lz-tingchao", name: "聽潮信", giver: "luzhishen", askTopic: "偈言|師父|潮", minExp: 800,
     intro: "魯智深道：「聽說錢塘江有潮，夜裡來，從不失信。你替灑家去聽一夜。別說話，聽仔細了，回來告訴灑家，像什麼。」",
     done: "「像打仗的鼓？」魯智深大笑，笑著笑著，忽然停下來，側著耳朵，好像這裡也聽得見。「殺人放火的時候，灑家聽見的都是鼓，」他慢慢地說，「原來那是潮。」他給你倒了一碗酒，自己那一碗，忘了喝。",
     goal: { secret: { room: "la_shore", night: true, waits: 30, hint: "夜裡到臨安錢塘江邊聽潮，別說話", text: "起先是一條白線，沒有聲音。然後是鼓，一面，十面，一萬面。賣油翁把擔子往後挪了三步，不慌不忙，像等一個天天來的熟人。水退下去的時候，你聽見了自己的呼吸。" } },

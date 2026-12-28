@@ -46,3 +46,5 @@ Keep these the same in every chunk. Slots {0} {1} stay; $N $n $l (fight texts) s
 - 武秀才 Military Licentiate · 武舉人 Military Graduate · 武進士 Military Metropolitan Graduate · 武狀元 Military Top Scholar ·
   統制 Commander · 巡按御史 Touring Censor · 龍圖閣大學士 Grand Academician of the Dragon Diagram Pavilion · 皇帝 Emperor
 - Command hints in NPC lines use English names as shown (learn Boss Yang Carpentry).
+
+One name each (2026-12-29): 二龍山 Double Dragon Mountain, 寶珠寺 Precious Pearl Temple, 曾頭市 Zeng Family Market, 照夜玉獅子 the Jade Lion that Lights the Night, 雙鞭 Twin Whips, 法華寺 Fahua Temple, 翠雲樓 Green Cloud Tower, 替天行道 Doing Right on Heaven's Behalf, 鉤鐮槍 hooked spear, 張都監 Commandant Zhang, 張團練 Commander Zhang, 琵琶亭 Lute Pavilion.

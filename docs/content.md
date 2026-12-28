@@ -888,7 +888,7 @@ Owner: 「可以玩附加屬性，用符，但什麼屬性要自己畫，畫出�
 - **Order** (owner: 「話本玩落還是很亂，劇情好像跳來跳去」): chapters were written over many days and stood where they had been put; `data/sagaorder.ts` now gives 封神 its whole order and a
   passage between every two chapters (`SagaChapter.link`: what happened in between, shown by the storyteller with the next chapter and at the head of the chapter when read again), and moves a few chapters of 水滸, 三國,
   三俠五義 and 說岳 (`AFTER`). `SagaDef.was` keeps where each stood, and `booksNow` (rules/saga.ts) puts an old reader at the first chapter he has not read (`Martial.ordered`). A new chapter of 封神 must be given its
-  place and its link there. The other books have no links yet.
+  place and its link there. The other four long books have their passages in `LINKS`; every chapter of the five must have one (tested). The short books and gatherings of tales have none.
 - **Lived chapters** grow on one page: what was read stays above, then what one did, what came of it, and the next thing (before, each choice replaced the page, and the tale seemed to jump).
 - **Walls** (owner: 「看牆上的字要用 cmd，沒 hints，玩家不打就不知道那詩」「當一種 quest」): no button, no map mark and no line says that a wall can be read; one types 看牆 / 看詩 (or look at the wall, read the poem…, `WALL` in
   commands.ts). The first look at each of the nine gives 60 潛能, the last 600; those found are kept under 任務 → 看過的牆 (`Martial.walls`). Do not add hints.

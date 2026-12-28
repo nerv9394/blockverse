@@ -6,7 +6,7 @@
  */
 import { BOOKS } from "./books.js";
 import { EPISODES } from "./episodes.js";
-import { AFTER, FENGSHEN } from "./sagaorder.js";
+import { AFTER, FENGSHEN, LINKS } from "./sagaorder.js";
 
 export interface SagaChapter {
   /** The room key it happened in (a place's `rooms` key). */
@@ -892,5 +892,6 @@ for (const s of SAGAS) {
     l.sort((a, b) => at.get(a.title)! - at.get(b.title)!);
   }
   for (const [t, after] of AFTER[s.id] ?? []) { const [c] = l.splice(find(t), 1); l.splice(find(after) + 1, 0, c!); }
+  for (const [t, link] of LINKS[s.id] ?? []) l[find(t)]!.link = link;
   if (old.some((c, i) => l[i] !== c)) s.was = old.map((c) => l.indexOf(c));
 }

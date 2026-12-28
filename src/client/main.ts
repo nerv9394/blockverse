@@ -3124,7 +3124,7 @@ function readSaga(id: string, ch: number, fresh = false): void {
   const c = ch >= 0 ? s.chapters[ch] : undefined;
   const following = me().martial?.sagas?.[id] !== undefined;
   // just come to the place: only what the storyteller kept back (he told the first half); read again from the contents, the whole of it
-  const en = document.documentElement.lang === "en", [told, rest] = c && fresh ? halves(tr(c.text), en) : ["", ""], cut = told.length > (en ? 110 : 40) ? "…" + told.slice(en ? -100 : -36) : told;
+  const en = document.documentElement.lang === "en", [told, rest] = c && fresh ? halves(tr(c.text), en) : ["", ""], cut = told.length > (en ? 110 : 40) ? "…" + (en ? told.slice(-100).replace(/^\S* /, "") : told.slice(-36)) : told;
   const between = c?.link && !(fresh && told) ? [sagaEl("div", "note-text saga-between", tr(c.link))] : [];
   const story = c && told ? [sagaEl("div", "note-meta", tr("（說書先生講到：「{0}」）", cut)), sagaEl("div", "note-text saga-text", rest), sagaButton(tr("從頭讀這一回"), "line small", () => readSaga(id, ch))] : [sagaEl("div", "note-text saga-text", tr(c ? c.text : s.intro))];
   const body = [

@@ -26,7 +26,7 @@ test("a wall is read by whoever thinks of looking: in Chinese or English words, 
 });
 test("the books stand in the order of the originals, 封神 is joined chapter to chapter, and whoever was in the middle keeps what he read", () => {
   const f = C.sagas.get("fengshen"), i = (t) => f.chapters.findIndex((c) => c.title === t);
-  for (const b of ["fengshen", "shuihu", "sanguo", "xiyou", "sanxia"]) for (const c of C.sagas.get(b).chapters) assert.ok(c.link && LOCALE_EN.dict[c.link], c.title);
+  for (const b of ["fengshen", "shuihu", "sanguo", "xiyou", "sanxia", "shuoyue", "suitang", "baishe", "jigong", "dongyou", "jinghua"]) for (const c of C.sagas.get(b).chapters) assert.ok(c.link && LOCALE_EN.dict[c.link], c.title);
   const row = ["子牙下山", "伯邑考進貢", "雷震子", "文王吐子", "文王訪賢", "比干剖心", "文王伐崇侯虎", "黃飛虎反五關", "申公豹", "趙公明", "陸壓的釘頭七箭書", "金臺拜將", "封神"]; for (let k = 1; k < row.length; k++) assert.ok(i(row[k - 1]) < i(row[k]), row[k]);
   for (const s of C.sagas.list()) if (s.was) { assert.deepEqual([...s.was].sort((a, b) => a - b), s.chapters.map((_, k) => k)); for (let n = 0; n <= s.was.length; n++) { const r = reordered(s, n), had = new Set(s.was.slice(0, n)); assert.ok(n === s.was.length ? r === n : !had.has(r)); for (let k = 0; k < r; k++) assert.ok(had.has(k)); } }
   const m = { sagas: { fengshen: 24 } }; booksNow(m); const n = m.sagas.fengshen; booksNow(m); assert.equal(m.sagas.fengshen, n); assert.equal(movedOn(f, 5, 59), 5);

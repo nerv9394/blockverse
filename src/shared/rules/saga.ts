@@ -94,6 +94,8 @@ export function halves(text: string, en = false): [string, string] {
 /** Those of a chapter who are in this world and can tell of it (one who lies dead just now may be waited for no longer than that). */
 export const witnesses = (g: Game, c: SagaChapter): string[] => (c.people ?? []).filter((id) => C.npcs.has(id) && !!g.npcs.get(id) && !g.npcs.get(id)!.dead);
 export const heardOf = (p: Player, s: SagaDef, i: number): boolean => !!p.martial?.heard?.includes(actKey(s, i)) || !!p.martial?.acts?.includes(actKey(s, i));
+/** One who lives a few doors off is asked to come over: nobody need go looking for him, and find the page shut when he comes back (all the books walked, 2026-12-28: of 486 chapters 61 had nobody in the very room). */
+export function canCome(g: Game, p: Player, c: SagaChapter, n: { x: number; y: number }): boolean { const a = g.world.placeAt(p.x, p.y); return !!a && a.room === c.room && g.world.placeAt(n.x, n.y)?.place === a.place; }
 /** What one of them has to say of it, and what one asked him: of all his answers the one nearest to what this chapter tells, by the words the two share. One only: two answers on different matters, one under the other,
  *  read as two stories run together, and the second told what comes later (owner 2026-12-27: 「是不是兩篇混在一起了？」). */
 export function witnessSays(c: SagaChapter, id: string): { asked: string; told: string; near: number } {
@@ -155,7 +157,7 @@ export function sagaRules(g: Game, p: Player, a: Action): Result | undefined {
   if (!s) return { ok: false, message: tr("沒有這部書。") };
   if (a.op === "hear") {
     const c = typeof a.ch === "number" ? s.chapters[a.ch] : undefined, id = String(a.target ?? ""), n = g.npcs.get(id), at = n && g.world.placeAt(n.x, n.y)?.room;
-    if (!c || !witnesses(g, c).includes(id) || !n || !((n.x === p.x && n.y === p.y) || (!!at && at === g.world.placeAt(p.x, p.y)?.room))) return { ok: false, message: tr("這裡沒有這個人。") };
+    if (!c || !witnesses(g, c).includes(id) || !n || !((n.x === p.x && n.y === p.y) || (!!at && at === g.world.placeAt(p.x, p.y)?.room) || canCome(g, p, c, n))) return { ok: false, message: tr("這裡沒有這個人。") };
     if (!heardOf(p, s, a.ch!)) (m.heard ??= []).push(actKey(s, a.ch!));
     return { ok: true };
   }

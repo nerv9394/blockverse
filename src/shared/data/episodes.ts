@@ -921,7 +921,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
    since: 58,
    text: "青州統制秦明性如烈火，奉命打清風山，中了花榮的計，連人帶馬跌進溪裡，被捉上山去。他不肯落草，第二天回到青州，城外卻一片瓦礫，死人橫七豎八，知府在城上指著他罵：昨夜殺人放火的不就是你？原來宋江叫人穿了他的盔甲去放火，斷了他的歸路。他妻子的頭，已經挑在槍尖上了。",
    people: [
-    "qinming"
+    "qingzhou-lieren", "qinming"
    ],
    act: {
     do: "在路邊撿起一片瓦",
@@ -1263,7 +1263,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
    since: 58,
    text: "方臘擒了，一百單八人只剩三十六個。燕青私下勸盧俊義：如今大事已畢，不如隱姓埋名，尋個僻靜去處過完一生。盧俊義說，正要衣錦還鄉，你怎麼說這種沒結果的話？燕青笑了：主人差了，我這一去，正有結果，只怕主人此去，沒有結果。他拜了八拜，當夜挑起一擔金珠走了，只留下一張字條。",
    people: [
-    "yanqing"
+    "fangla-zhang", "yanqing"
    ],
    act: {
     do: "在路口站一站，往兩邊看",
@@ -1743,7 +1743,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
    since: 58,
    text: "關羽攻樊城，右臂中了一枝毒箭，青腫不能動。華佗駕小舟來，說要把臂膀套在柱上的鐵環裡，蒙住眼睛，割開皮肉，刮去骨上的毒。關羽笑說用不著柱環，伸出手臂，一邊喝酒一邊和馬良下棋。刀刮在骨頭上，悉悉有聲，帳上帳下的人都掩面失色。血流了一盆，他談笑自若。華佗說：我行醫一生，沒有見過這樣的人。",
    people: [
-    "huatuo"
+    "keeper-fccn-yi", "huatuo"
    ],
    act: {
     do: "伸出手臂，下一步棋",
@@ -1782,7 +1782,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
    since: 58,
    text: "曹操頭風發作，請華佗來看。華佗說病根在腦袋裡，要先飲麻肺湯，用利斧砍開頭顱，取出風涎。曹操大怒：你和關羽情熟，想害我！關進牢裡拷問。獄卒吳押獄天天送酒飯，華佗感激，把一生醫術寫的《青囊書》傳了給他。華佗死後，吳押獄回家，看見妻子正在燒書，搶出來只剩兩頁，是閹雞豬的小法。",
    people: [
-    "huatuo"
+    "keeper-xdn-yao", "huatuo"
    ],
    act: {
     do: "記下一個方子",

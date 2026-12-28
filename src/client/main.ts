@@ -57,7 +57,7 @@ import { FIRE_WOOD, bedroll, fireAt, fireGround, noCamp } from "../shared/rules/
 import { MATE_MAX, MATE_TOP, isHurt, kindOf, mateKind, mateNeed, tameOdds, type Mate } from "../shared/rules/beasts.js";
 import { MATE_FOOD } from "../shared/data/mates.js";
 import { LORE_POT, loreHeard, loreKind, loreOf, loreTeller, tellsLore } from "../shared/rules/lore.js";
-import { ACT_POT, actKey, heardOf, witnessSays, witnesses, halves } from "../shared/rules/saga.js";
+import { ACT_POT, actKey, canCome, heardOf, witnessSays, witnesses, halves } from "../shared/rules/saga.js";
 import type { Play } from "../shared/data/plays.js";
 import { performsOf } from "../shared/rules/body.js";
 import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
@@ -3037,7 +3037,7 @@ function sagaLinks(s: SagaDef, c: SagaChapter): HTMLElement[] {
   const ch = s.chapters.indexOf(c), p = me(), done = m.acts?.includes(actKey(s, ch)), heard = heardOf(p, s, ch), who = witnesses(game, c), spot = game.world.places.findRoom(c.room), here = game.world.placeAt(p.x, p.y)?.room === c.room;
   for (const id of who) {
     const n = C.npcs.get(id)!, at = npcWhere(id); if (!at) continue;
-    row((heard ? "✓ " : "") + tr("先聽聽當事人：{0}", n.name) + (at.here ? "" : tr("（座標 {0}）", coordText(at.x, at.y))), at.here ? sagaButton(tr("聽{0}說", n.name), "", () => { act({ type: "saga", player: ME, op: "hear", id: s.id, ch, target: id }); witnessPage(s, ch, id); }) : undefined);
+    row((heard ? "✓ " : "") + tr("先聽聽當事人：{0}", n.name) + (at.here ? "" : tr("（座標 {0}）", coordText(at.x, at.y))), at.here || canCome(game, p, c, at) ? sagaButton(tr("聽{0}說", n.name), "", () => { act({ type: "saga", player: ME, op: "hear", id: s.id, ch, target: id }); witnessPage(s, ch, id); }) : undefined);
   }
   if (c.act) {
     const knows = heard || !who.length;
@@ -3125,7 +3125,7 @@ function sagaCome(s: SagaDef, ch: number, told: string): void {
   if (told) body.push(sagaEl("div", "note-meta", tr("（說書先生講到：「{0}」）", told))); else if (c.link) body.push(sagaEl("div", "note-text saga-between", tr(c.link)));
   body.push(sagaEl("div", "note-text saga-text", knows ? tr("你就站在故事發生的地方。再往下，是你自己走進去的。") : tr("你到了故事發生的地方。這裡有人記得那一天。")));
   const ways = document.createElement("div"); ways.className = "saga-ways"; if (knows) ways.append(sagaButton(tr("回到那一天"), "primary", () => playPage(s, ch, 0)));
-  for (const w of who) { const n = C.npcs.get(w.x)!.name; if (w.at.here) ways.append(sagaButton(knows ? tr("再聽{0}說說", n) : tr("聽{0}說", n), knows ? "" : "primary", () => { act({ type: "saga", player: ME, op: "hear", id: s.id, ch, target: w.x }); witnessPage(s, ch, w.x); })); else if (!knows) body.push(sagaEl("div", "note-meta", tr("{0}也記得（座標 {1}）。", n, coordText(w.at.x, w.at.y)))); }
+  for (const w of who) { const n = C.npcs.get(w.x)!.name; if (w.at.here || canCome(game, me(), c, w.at)) ways.append(sagaButton(knows ? tr("再聽{0}說說", n) : w.at.here ? tr("聽{0}說", n) : tr("請{0}過來說", n), knows ? "" : "primary", () => { act({ type: "saga", player: ME, op: "hear", id: s.id, ch, target: w.x }); witnessPage(s, ch, w.x); })); else if (!knows) body.push(sagaEl("div", "note-meta", tr("{0}也記得（座標 {1}）。", n, coordText(w.at.x, w.at.y)))); }
   body.push(ways); showSagaSheet(tr("《{0}》", tr(s.name)), body, [sagaButton(tr("‹ 話本"), "", () => openSagas(s.id)), sagaButton(tr("不走了，直接讀完"), "", () => sagaEnd(s, ch, 0))]);
 }
 /** How it ended: after it was lived through (1; 2 the first time), or read only (0). Then what else there is to it, and the next chapter. */

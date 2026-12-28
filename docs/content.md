@@ -899,3 +899,5 @@ Owner: 「可以玩附加屬性，用符，但什麼屬性要自己畫，畫出�
   said → a witness → the day itself → how it ended → the next chapter (`sagaCome`, `sagaEnd` in main.ts); 不走了，直接讀完 for whoever would only read.
 - **Witnesses**: without words of their own (data/witness.ts) the nearest of their usual answers is taken, and it was often about another chapter (監斬官 told of 妲己's death in chapter 4). `node tools/witness.mjs [book]`
   lists the doubtful ones; 48 were given their own words. They tell what led up to it, never the end.
+- **All 486 chapters walked** by the rules (`node tools/walkbooks.mjs [seed] [far]`, a test): a witness who lives elsewhere in the same place is asked over (`canCome`); one in another place cannot be, so each chapter
+  needs somebody of its own place. `far` lists the chapters more than 400 squares from the one before (35).

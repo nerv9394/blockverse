@@ -177,7 +177,7 @@ export const SAGAS: SagaDef[] = [
       { room: "ls_jiaochang", quests: [], people: ["linchong"], way: "梁山山寨在水泊中間的島上：到朱貴酒店找朱貴，坐船過去。", title: "兩贏童貫",
         text: "朝廷派樞密使童貫統領十萬大軍征剿梁山。吳用擺下九宮八卦陣，梁山將領個個奮勇，兩陣下來，童貫大敗，丟盔棄甲逃回東京。",
         act: { do: "按九宮八卦走一圈", words: ["八卦", "九宮", "走一圈"], text: "乾，坎，艮，震，巽，離，坤，兌。你繞了一圈回到原處，卻發現腳印是一朵花的樣子。十萬人進得來，出得去的，只有一個姓童的。" } },
-      { room: "lsn_shuizhai", quests: ["ls-gaoqiu", "sh-zhangwang"], people: ["zhangshun"], way: "梁山山寨在水泊中間的島上：到朱貴酒店找朱貴，坐船過去。", title: "三敗高太尉",
+      { room: "lsn_shuizhai", quests: ["ls-gaoqiu", "sh-zhangwang"], people: ["ruanxiaowu", "zhangshun"], way: "梁山山寨在水泊中間的島上：到朱貴酒店找朱貴，坐船過去。", title: "三敗高太尉",
         text: "高俅親自帶兵，調來十節度使，又造了大批戰船來攻水泊。阮氏三雄和張順在水裡大顯身手，張順帶人潛到船底鑿穿船板，戰船紛紛沉沒，高俅落水被活捉。宋江卻以禮相待，放他回京，只盼他在皇帝面前替梁山說好話。",
         act: { do: "往水裡吐一串泡", words: ["泡"], text: "過了一會兒，不遠處也冒出一串泡，比你的長得多。接著又一串，又一串，圍著那條最大的船，慢慢地轉。" } },
       { room: "jl_gate", quests: ["sh-yujiu"], people: ["xuande-menli"], title: "受招安",

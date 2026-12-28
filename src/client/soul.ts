@@ -54,12 +54,13 @@ export interface Pose { x: number; y: number; r: number; dir: number; /** The we
 export interface Stand { front: number; back: number; lift: number; sink: number; lean: number; off: number; hx: number; hy: number; ox: number; oy: number }
 const stand = (front: number, back: number, lift: number, sink: number, lean: number, off: number, hx: number, hy: number, ox: number, oy: number): Stand => ({ front, back, lift, sink, lean, off, hx, hy, ox, oy });
 export const STANDS: Record<Form | "free" | "strike" | "guard", Stand> = {
-  free: stand(0.46, -0.46, 0, 0, 0, 0, 1.12, 0.12, -1.18, 0.18),
-  gang: stand(0.8, -0.8, 0, 0.1, 0, 0, 0.98, -0.42, 1.22, 0.36), // 馬步: planted wide and low, the weapon at the shoulder, a palm before him
-  kuai: stand(0.9, -0.95, 0, 0.06, 0.2, 0.08, 1.2, 0, -1.4, -0.34), // 弓步: all of him one line at the foe, the other hand drawn out behind
-  qiao: stand(0.6, -0.16, 0.42, -0.1, -0.2, -0.08, 1.08, 0.24, -0.8, -1.22), // 虛步提膝: on one foot, leaning away, the weapon low and a hand over the head
-  strike: stand(0.95, -1, 0, 0.05, 0.18, 0.08, 1.16, -0.04, -1.3, -0.2),
-  guard: stand(0.5, -0.8, 0, 0.05, -0.16, -0.08, 1, -0.42, 1.12, 0.12),
+  // (the four small souls keep close to him: owner 2026-12-28, 「手腳可以再貼身一點」)
+  free: stand(0.36, -0.36, 0, 0, 0, 0, 0.94, 0.16, -0.94, 0.22),
+  gang: stand(0.58, -0.58, 0, 0.06, 0, 0, 0.88, -0.32, 0.92, 0.42), // 馬步: planted wide and low, the weapon at the shoulder, a palm before him
+  kuai: stand(0.64, -0.68, 0, 0.03, 0.2, 0.08, 1, 0.06, -1.02, -0.2), // 弓步: all of him one line at the foe, the other hand drawn out behind
+  qiao: stand(0.46, -0.12, 0.26, -0.06, -0.2, -0.08, 0.92, 0.28, -0.72, -0.86), // 虛步提膝: on one foot, leaning away, the weapon low and a hand up behind his head
+  strike: stand(0.7, -0.74, 0, 0.03, 0.18, 0.08, 0.98, 0, -1, -0.1),
+  guard: stand(0.4, -0.58, 0, 0.03, -0.16, -0.08, 0.88, -0.32, 0.9, 0.2),
 };
 export function mixStand(a: Stand, b: Stand, k: number): Stand { if (k <= 0) return a; const v = Math.min(1, k), o = { ...a }; for (const n of Object.keys(a) as (keyof Stand)[]) o[n] = a[n] + (b[n] - a[n]) * v; return o; }
 /** How he stands at this moment, all told. */
@@ -129,7 +130,7 @@ function arm(c: CanvasRenderingContext2D, g: Gear, p: Pose, hue: string, ink: st
   }
 }
 export function drawSoulOf(c: CanvasRenderingContext2D, g: Gear, p: Pose, hue: string, h: Hues): void {
-  const { dir, t } = p, man = !g.beast, st = standing(p), S = p.r, r = man ? S * 0.92 : S, x = p.x + (man ? dir * S * st.off : 0), y = p.y - (man ? S * (0.2 - st.sink) : 0), pulse = 0.5 + 0.5 * Math.sin(t / 300 + p.seed), ink = h.steel;
+  const { dir, t } = p, man = !g.beast, st = standing(p), S = p.r, r = man ? S * 0.92 : S, x = p.x + (man ? dir * S * st.off : 0), y = p.y - (man ? S * (0.08 - st.sink) : 0), pulse = 0.5 + 0.5 * Math.sin(t / 300 + p.seed), ink = h.steel;
   const L = p.lunge ?? 0, A = p.air ?? 0, go = p.run > 0.02 ? 1 : 0, feet = [0, 1].map((i) => { const o = i ? st.back : st.front, step = 0.3 * Math.sin(p.run * 6.283 + i * 3.1416) * go, up = 0.16 * Math.max(0, Math.cos(p.run * 6.283 + i * 3.1416)) * go; return [p.x + dir * S * ((o * (go ? 0.6 : 1) + step) * (1 - 0.45 * A)), p.y + S * (1.13 - (up + (i ? 0 : st.lift)) * (1 - A) - A * (i ? 0.12 : 0.5))] as const; });
   const lean = st.lean * (dir < 0 ? -1 : 1);
   const hand = handAt(g, p), k0 = scaleOf(g, S), both = g.arm === "spear" || g.arm === "staff" ? 15 : g.arm === "hammer" || g.arm === "blade" && g.great > 0.5 ? 6 : 0, f = Math.max(0, p.fist), f2 = Math.max(0, -p.fist), ang = p.w * rad;

@@ -1,7 +1,7 @@
 import test from "node:test";
 import { actKey, witnessSays, witnesses } from "../dist/shared/rules/saga.js";
 import { PLAYS } from "../dist/shared/data/plays.js";
-import { WITNESS } from "../dist/shared/data/witness.js";
+import { LATER, WITNESS } from "../dist/shared/data/witness.js";
 import assert from "node:assert/strict";
 import { C } from "../dist/shared/content.js";
 import { said } from "../dist/shared/i18n.js";
@@ -95,14 +95,17 @@ test("a room speaks Chinese and one who plays in English still reads it: names s
 
 test("a chapter is lived through after one who was there has told of it, not before (owner 2026-12-27: 「要先拜訪過相關人物，有個背景，才觸發主劇」)", () => {
   const g = new Game("live", CURRENT_GEN); g.addPlayer("p", "p"); g.apply({ type: "create", player: "p", name: "阿試", race: "human", gender: "male", roll: 5, total: true }, 0);
-  const p = g.players.get("p"), m = p.martial, s = C.sagas.get("sanguo"), go = (r) => { const at = g.world.places.findOpenRoom(r, (x, y) => C.tiles.get(g.world.get(x, y))?.walkable); p.x = at.x; p.y = at.y; }, saga = (o) => g.apply({ type: "saga", player: "p", id: "sanguo", ch: 0, ...o }, 0);
-  go("zhj_taoyuan"); assert.equal(saga({ op: "act" }).ok, false, "he knows nothing yet"); assert.equal(saga({ op: "hear", target: "zhanzhao" }).ok, false, "not one of them"); assert.ok(saga({ op: "hear", target: "taoyuan-jiapu" }).ok); assert.ok(saga({ op: "act" }).ok); assert.equal(m.acts.length, 1);
+  let s = C.sagas.get("sanguo");
+  const p = g.players.get("p"), m = p.martial, go = (r) => { const at = g.world.places.findOpenRoom(r, (x, y) => C.tiles.get(g.world.get(x, y))?.walkable); p.x = at.x; p.y = at.y; }, saga = (o) => g.apply({ type: "saga", player: "p", id: "sanguo", ch: 0, ...o }, 0);
+  { s = C.sagas.get("fengshen"); const say = (o) => g.apply({ type: "saga", player: "p", id: "fengshen", ch: 0, ...o }, 0); go("nw_gong"); assert.equal(say({ op: "act" }).ok, false, "he knows nothing yet"); assert.ok(say({ op: "hear", target: "nvwa-tongzi" }).ok); assert.ok(say({ op: "act" }).ok); m.acts = []; s = C.sagas.get("sanguo"); }
+  // (those who look back are heard afterwards, and need not be asked first)
+  go("zhj_taoyuan"); assert.equal(saga({ op: "hear", target: "zhanzhao" }).ok, false, "not one of them"); assert.ok(saga({ op: "hear", target: "taoyuan-jiapu" }).ok); assert.ok(saga({ op: "act" }).ok); assert.equal(m.acts.length, 1);
   // asked in the ordinary way it counts as well, for a book one follows
   m.sagas = { sanguo: 2 }; const d = g.npcs.get("anxi-duyou"); p.x = d.x; p.y = d.y; g.apply({ type: "ask", player: "p", target: "督郵", topic: "張飛" }, 0); assert.ok(m.heard.includes(actKey(s, 1)));
   // whoever stands for a chapter has something to say of it; every play belongs to a chapter and is long enough to be one
-  const keys = new Set(), mute = []; for (const b of C.sagas.list()) b.chapters.forEach((c, i) => { keys.add(actKey(b, i)); for (const id of witnesses(g, c)) if (witnessSays(c, id).told.length < 12) mute.push(`${c.title}: ${id}`); }); for (const k of Object.keys(WITNESS)) { const [ch, id] = k.split("/"); assert.ok(keys.has(ch) && C.npcs.has(id) && LOCALE_EN.dict[WITNESS[k]], k); }
+  const keys = new Set(), mute = []; for (const b of C.sagas.list()) b.chapters.forEach((c, i) => { keys.add(actKey(b, i)); for (const id of witnesses(g, c)) if (witnessSays(c, id).told.length < 12) mute.push(`${c.title}: ${id}`); }); for (const [k, line] of [...Object.entries(WITNESS), ...Object.entries(LATER)]) { const [ch, id] = k.split("/"); assert.ok(keys.has(ch) && C.npcs.has(id) && LOCALE_EN.dict[line], k); }
   const monkey = witnessSays(C.sagas.get("xiyou").chapters[0], "huaguo-xiaoyao").told; assert.ok(monkey.includes("石猴") && !monkey.includes("五百年"), "of this chapter, not of what comes later"); assert.deepEqual(mute, []);
-  for (const [k, x] of Object.entries(PLAYS)) { assert.ok(keys.has(k), k); assert.ok(x.beats.length >= 3 && x.beats.slice(0, -1).every((b) => b.ways.length >= 2) && [...x.open].length > 80, k); for (const line of [x.as, x.open, ...x.beats.flatMap((b) => [b.text, ...b.ways.flat()])]) assert.ok(PLAYS_EN[line] ?? LOCALE_EN.dict[line], line); }
+  for (const [k, x] of Object.entries(PLAYS)) { assert.ok(keys.has(k), k); assert.ok(x.beats.length >= 3 && x.beats.slice(0, -1).every((b) => b.ways.length >= 2) && [...x.open].length > 80, k); for (const line of [x.as, x.open, ...x.beats.flatMap((b) => [b.text, ...(b.since ? [b.since[1]] : []), ...b.ways.flat()])]) assert.ok(PLAYS_EN[line] ?? LOCALE_EN.dict[line], line); }
 });
 
 test("no inn, teahouse, smithy or shop stands without anybody (owner 2026-12-27: 「所有客棧店都應該有 npc」)", () => {

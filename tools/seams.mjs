@@ -8,7 +8,7 @@ for (const [k, p] of Object.entries(PLAYS)) {
   if (book && !k.startsWith(book + ":")) continue;
   let seen = p.as + "。" + p.open;
   p.beats.forEach((b, i) => {
-    seen += "。" + b.text; const next = p.beats[i + 1]?.text; if (!next || b.ways.length < 2) return;
+    seen += "。" + b.text; const nb = p.beats[i + 1], next = nb && !nb.since ? nb.text : undefined; if (!next || b.ways.length < 2) return;
     const had = grams(seen), a = grams(b.ways[0][1] + "。" + b.ways[0][0]), z = grams(b.ways[1][1] + "。" + b.ways[1][0]), n = grams(next);
     for (const [one, other, which] of [[a, z, 0], [z, a, 1]]) { const only = [...n].filter((x) => one.has(x) && !other.has(x) && !had.has(x)), score = only.reduce((s, x) => s + Math.max(0, 1 - (df.get(x) - 1) / 25), 0); if (score >= least) out.push({ k, i, which, score, only }); }
   });

@@ -1,7 +1,7 @@
 // 話本 (owner 2026-12-21: 「玩家可以當睇小說咁追蹤整個主劇情發生…劇情解謎不影響發展，任務不接不做沒影響」): follow a book
 // at the storyteller (`NpcDef.sagas`), then walk to the room of each chapter in turn to read it (`Martial.sagas`: book ->
 // chapters read). Reading changes nothing else: no experience, no money, no quests.
-import { WITNESS } from "../data/witness.js";
+import { LATER, WITNESS } from "../data/witness.js";
 import { C } from "../content.js";
 import type { Action, Game, Player, Result } from "../game.js";
 import { asWritten, said, t as tr } from "../i18n.js";
@@ -89,18 +89,20 @@ export function actKey(s: SagaDef, i: number): string { return `${s.id}:${asWrit
  *  shown in. One that is a single sentence, or as good as one, is not told at all beforehand. */
 export function halves(text: string, en = false): [string, string] {
   const parts = text.split(en ? /(?<=[.!?]["'”’]?) (?=["'“‘A-Z])/ : /(?<=[。！？][」』]?)(?![」』])/).filter(Boolean), join = (l: string[]) => l.join(en ? " " : ""); let i = 0, n = 0; const all = text.length;
-  while (i < parts.length - 1 && (i === 0 || n + parts[i]!.length / 2 <= all / 2)) n += parts[i++]!.length; return parts.length < 2 || n > all * 0.8 ? ["", text] : [join(parts.slice(0, i)), join(parts.slice(i))];
+  while (i < parts.length - 1 && (i === 0 || n + parts[i]!.length <= all * 0.5)) n += parts[i++]!.length; return parts.length < 2 || n > all * 0.8 ? ["", text] : [join(parts.slice(0, i)), join(parts.slice(i))];
 }
 /** Those of a chapter who are in this world and can tell of it (one who lies dead just now may be waited for no longer than that). */
 export const witnesses = (g: Game, c: SagaChapter): string[] => (c.people ?? []).filter((id) => C.npcs.has(id) && !!g.npcs.get(id) && !g.npcs.get(id)!.dead);
 export const heardOf = (p: Player, s: SagaDef, i: number): boolean => !!p.martial?.heard?.includes(actKey(s, i)) || !!p.martial?.acts?.includes(actKey(s, i));
 /** One who lives a few doors off is asked to come over: nobody need go looking for him, and find the page shut when he comes back (all the books walked, 2026-12-28: of 486 chapters 61 had nobody in the very room). */
 export function canCome(g: Game, p: Player, c: SagaChapter, n: { x: number; y: number }): boolean { const a = g.world.placeAt(p.x, p.y); return !!a && a.room === c.room && g.world.placeAt(n.x, n.y)?.place === a.place; }
+/** Those who tell how things stood before it happened (data/witness.ts), to be heard before the day is lived through. All the others look back: they are heard afterwards, or the end would be given away (ten chapters read word by word, 2026-12-28). */
+export const heralds = (g: Game, s: SagaDef, i: number): string[] => witnesses(g, s.chapters[i]!).filter((id) => `${actKey(s, i)}/${id}` in WITNESS);
 /** What one of them has to say of it, and what one asked him: of all his answers the one nearest to what this chapter tells, by the words the two share. One only: two answers on different matters, one under the other,
  *  read as two stories run together, and the second told what comes later (owner 2026-12-27: 「是不是兩篇混在一起了？」). */
 export function witnessSays(c: SagaChapter, id: string): { asked: string; told: string; near: number } {
   const n = C.npcs.get(id)!, all = Object.entries(n.ask ?? {}).filter(([k]) => !k.startsWith("~")), low = (t: string): string => t.toLowerCase(), has = (t: string, w: string): boolean => low(t).includes(low(w));
-  const at = C.sagas.list().find((s) => s.chapters.includes(c)), kept = at && WITNESS[`${actKey(at, at.chapters.indexOf(c))}/${id}`]; if (kept) return { asked: "", told: tr(kept), near: 9 };
+  const at = C.sagas.list().find((s) => s.chapters.includes(c)), key = at && `${actKey(at, at.chapters.indexOf(c))}/${id}`, kept = key && (WITNESS[key] ?? LATER[key]); if (kept) return { asked: "", told: tr(kept), near: 9 };
   if (!all.length) return { asked: "", told: n.chat?.[0] ?? n.greet ?? "", near: 0 };
   const book = C.sagas.list().find((s) => s.chapters.includes(c)), text = c.title + "。" + c.text, others = (book?.chapters ?? []).filter((x) => x !== c).map((x) => bits(x.title + "。" + x.text)), here = bits(text);
   // a word only this chapter has weighs most, one that half the book has next to nothing
@@ -173,7 +175,7 @@ export function sagaRules(g: Game, p: Player, a: Action): Result | undefined {
     const c = typeof a.ch === "number" ? s.chapters[a.ch] : undefined;
     if (!c?.act || g.world.placeAt(p.x, p.y)?.room !== c.room) return { ok: false, message: tr("要到了故事發生的地方才行。") };
     // (said in words it comes true all the same: he knows the story)
-    if (witnesses(g, c).length && !heardOf(p, s, a.ch!)) return { ok: false, message: tr("你還不知道這裡發生過什麼。先聽{0}說說。", C.npcs.get(witnesses(g, c)[0]!)!.name) };
+    { const first = heralds(g, s, a.ch!)[0]; if (first && !heardOf(p, s, a.ch!)) return { ok: false, message: tr("你還不知道這裡發生過什麼。先聽{0}說說。", C.npcs.get(first)!.name) }; }
     doAct(g, p, s, a.ch!, c);
     return { ok: true, message: tr("你試著{0}。", c.act.do) };
   }

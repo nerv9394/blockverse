@@ -1,5 +1,6 @@
 // 武者 stats in the style of XKX / ES2: 精 氣 神 pools, 內力, experience and rank.
 // Pure data and functions; Game.apply calls these.
+import type { Trade } from "./rules/trade.js";
 import type { NightRun } from "./rules/nightroad.js";
 import type { Array_ } from "./array.js";
 import type { Form } from "./forms.js";
@@ -86,6 +87,8 @@ export interface Martial {
   streak?: number;
   /** Whom he has fought long enough to know the way they lean to (forms.ts `habitOf`), the latest last. */
   sized?: string[];
+  /** 經商 (rules/trade.ts). */
+  trade?: Trade;
   used?: Record<string, number>;
   /** A 絕招 takes the place of one's next ordinary blow. */
   spent?: boolean;

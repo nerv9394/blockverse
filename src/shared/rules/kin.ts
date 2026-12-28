@@ -3,6 +3,7 @@
 //  - A player whose link is gone lives on as one of the people: he can be spoken to, sparred with and given things, never killed or robbed, and
 //    hears on coming back what happened meanwhile. Whoever would rather not turns it off (`stand`).
 // All of it is state of this world (`Game.lives`, `Player.stand`); the written records of people (C.npcs) are never changed.
+import { forHim } from "./trade.js";
 import { C } from "../content.js";
 import type { Action, Game, NpcState, Player, Result } from "../game.js";
 import { t as tr } from "../i18n.js";
@@ -47,7 +48,7 @@ export function remember(g: Game, id: string, p: Player, deed: Deed, what?: stri
   note(l.mem, p, deed, what, g.time, MEM_MAX);
   if (Math.abs(d) >= 4) spread(g, id, p, d);
 }
-function like(l: Life, uid: string, n: number): void {
+export function like(l: Life, uid: string, n: number): void {
   l.likes[uid] = Math.max(-100, Math.min(100, n));
   const ids = Object.keys(l.likes);
   if (ids.length > LIKES_MAX) delete l.likes[ids.reduce((a, b) => (Math.abs(l.likes[b]) < Math.abs(l.likes[a]) ? b : a))];
@@ -86,8 +87,8 @@ export const likes = (g: Game, id: string, uid: string): number => own(own(g.liv
 export const feeling = (g: Game, id: string, uid: string): "+" | "-" | "" => { const n = likes(g, id, uid); return n >= 20 ? "+" : n <= -20 ? "-" : ""; };
 /** What a thing costs you from him: a friend takes a tenth off, one with a grudge asks a fifth more. */
 export function priceTo(g: Game, id: string, uid: string, price: number): number {
-  const f = feeling(g, id, uid);
-  return f === "+" ? Math.max(1, Math.ceil(price * 0.9)) : f === "-" ? Math.ceil(price * 1.2) : price;
+  const f = feeling(g, id, uid), p = f === "+" ? price * 0.9 : f === "-" ? price * 1.2 : price, m = g.players.get(uid)?.martial;
+  return p <= 0 ? 0 : m ? forHim(g, m, id, p, true) : Math.max(1, Math.ceil(p)); // and what one who can fight is squeezed by, and what was agreed on today (rules/trade.ts)
 }
 /** He bears you such a grudge that he will not teach you, till you have made it up to him. */
 export const spurned = (g: Game, id: string, uid: string): boolean => likes(g, id, uid) <= -40;

@@ -68,6 +68,7 @@ import { SKILLS } from "./data/skills.js";
 import { COUNTRYFOLK } from "./data/countryfolk.js";
 import { COMMON_TOPICS, NPCS, NPCS_MORE } from "./data/npcs.js";
 import { HIDES, withHides } from "./data/pin.js";
+import { goodItems } from "./data/trade.js";
 import { denBodies } from "./data/dens.js";
 import { MATE_FOLK, mateBodies } from "./data/mates.js";
 import { KEEPER_FOLK } from "./data/keepers.js";
@@ -107,6 +108,8 @@ export interface ItemDef {
   places: string | null;
   /** What there is to say of it. */
   desc?: string;
+  /** A load to be carried from town to town (data/trade.ts). */
+  good?: boolean;
   /** A hide, and its 品階 (data/pin.ts). */
   hide?: number;
   /** One can sleep out in it, beside a fire (rules/camp.ts). */
@@ -201,7 +204,7 @@ const looked = (i: ItemDef): ItemDef => { const fx = !i.weapon && i.armor === un
 
 export const C = {
   tiles: new Registry<TileDef>("tiles", TILES),
-  items: new Registry<ItemDef>("items", withGrades([...ITEMS, ...HIDES, ...GEAR, ...STORY_ARMS, LETTER_BAG, FLOOD_IRON, FEAT_FEATHER, BEAST_NOTE_BOOK, ...galleryItems((id) => ALL_FOLK.find((n) => n.id === id)?.name)].map((i) => (TOLD[i.id] ? { ...i, desc: TOLD[i.id], story: true } : i)).map(looked))),
+  items: new Registry<ItemDef>("items", withGrades([...ITEMS, ...goodItems(), ...HIDES, ...GEAR, ...STORY_ARMS, LETTER_BAG, FLOOD_IRON, FEAT_FEATHER, BEAST_NOTE_BOOK, ...galleryItems((id) => ALL_FOLK.find((n) => n.id === id)?.name)].map((i) => (TOLD[i.id] ? { ...i, desc: TOLD[i.id], story: true } : i)).map(looked))),
   sets: new Registry<SetDef>("sets", SETS),
   longlife: new Registry<LongVolume>("longlife", LONGLIFE),
   thread: new Registry<{ id: string; sign: string; hou?: true }>("thread", THREAD),

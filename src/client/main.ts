@@ -63,6 +63,8 @@ import { answersHere, helpLevel, riddleHere, spoken, thoughtOut, waysFor, WISE_P
 import { choiceLacks, taleAsks, taleChoices, timeLeft, untilNight } from "../shared/rules/tale.js";
 import { FINDS } from "../shared/rules/rogue.js";
 import { canTell, unsized, wayTopic } from "../shared/rules/ways.js";
+import { GOODS, MARKETS, type Good, type Haggle } from "../shared/data/trade.js";
+import { goodName, goodPrice, goodSum, isPlain, loadsMax, loadsOf, marketOf, rateCap, rateWith, sellsGoods, squeeze, talkedWith, tradeLevel, traderName } from "../shared/rules/trade.js";
 import { estimate, gapOf, sizeUp } from "../shared/rules/party.js";
 import { banText, dareName, dareTerms, dareTitle, dareable, sized } from "../shared/rules/dare.js";
 import { glimpse, plainSaid, promptSmall, type Said } from "../shared/mindtalk.js";
@@ -1526,7 +1528,7 @@ function shopList(): void {
   for (const n of here) {
     if (n.def.sells?.length) {
       const f = feeling(game, n.def.id, ME);
-      lines.push(tr("{0}賣：", n.def.name) + (n.def.currency ? "" : f === "+" ? tr("（朋友價，九折）") : f === "-" ? tr("（他記恨你，貴兩成）") : ""));
+      lines.push(tr("{0}賣：", n.def.name) + (n.def.currency ? "" : f === "+" ? tr("（朋友價，九折）") : f === "-" ? tr("（他記恨你，貴兩成）") : "") + (!n.def.currency && squeeze(me().martial!) >= 1 ? tr("（看你一身功夫，貴 {0}%）", Math.round(squeeze(me().martial!))) : "") + (!n.def.currency && rateWith(game, me().martial!, n.def.id) ? tr("（今天談好 {0}%）", rateWith(game, me().martial!, n.def.id)) : ""));
       const cur = n.def.currency ? C.items.get(n.def.currency) : undefined;
       for (const id of n.def.sells) {
         const it = C.items.get(id);
@@ -3808,6 +3810,44 @@ function playerChips(id: string): void {
   setChips([...sec(tr("一起走"), go), ...sec(tr("交易"), give),
     ...sec(tr("其他"), [{ label: tr("看"), onTap: keep(() => { look(n); }) }, { label: tr("估量"), onTap: keep(() => run(`estimate ${n}`)) }, { label: tr("拱手"), onTap: keep(() => run(`bow ${n}`)) }, cmd(tr("比試"), `fight ${n}`)]), back]);
 }
+/** 經商 (rules/trade.ts; owner 2026-12-28: 「加入經商，可以講價」): what one is in the trade, and what this dealer thinks of one's looks. */
+function traderText(n: NpcDef): string {
+  const p = me(), m = p.martial!, sq = Math.round(squeeze(m)), rate = rateWith(game, m, n.id);
+  return tr("行當：{0}（{1} 級）　挑著 {2}/{3} 擔　身上{4}", traderName(m), tradeLevel(m), loadsOf(p), loadsMax(m), formatMoney(m.money)) + (sq > 0 ? "\n" + tr("他看你一身功夫，每筆壓你 {0}%。", sq) : isPlain(m) ? "\n" + tr("你看起來就是個老實做買賣的，他不防你。") : "")
+    + (rate > 0 ? "\n" + tr("今天談好了：給你好 {0}%。", rate) : rate < 0 ? "\n" + tr("今天談壞了：差 {0}%。", -rate) : talkedWith(game, m, n.id) ? "\n" + tr("今天談過了，照老價錢。") : "");
+}
+function tradePage(n: NpcDef): void {
+  const p = me(), m = p.martial!, back0 = subBack(() => npcChips(n)); menuTitle = tr("行商・{0}", n.name); popNote = traderText(n);
+  const one = (g0: Good, buying: boolean): Chip => { const have = p.inventory[g0.id] ?? 0, each = goodSum(game, m, n.id, g0, 1, buying), cost = m.trade?.cost[g0.id], low = buying && tradeLevel(m) < g0.level;
+    return { label: `${goodName(g0.id)}${have ? `×${have}` : ""}　${formatMoney(each)}` + (low ? tr("（要 {0} 級）", g0.level) : !buying && cost ? (each >= cost ? tr("（一擔賺{0}）", formatMoney(each - cost)) : tr("（一擔虧{0}）", formatMoney(cost - each))) : ""), cls: low ? "back line" : "line", onTap: () => loadsPage(n, g0, buying) }; };
+  const mine = GOODS.filter((x) => (p.inventory[x.id] ?? 0) > 0 && x.from !== n.id);
+  setChips([...sec(tr("進貨（這裡出的）"), sellsGoods(n.id).map((x) => one(x, true))), ...sec(tr("出貨（你挑著的）"), mine.map((x) => one(x, false))), ...sec(tr("其他"), [...(talkedWith(game, m, n.id) ? [] : [{ label: tr("講價…"), onTap: () => hagglePage(n) }]), { label: tr("行情簿…"), onTap: () => pricesPage(n) }]), back0]);
+}
+function loadsPage(n: NpcDef, g0: Good, buying: boolean): void {
+  const p = me(), m = p.martial!, have = p.inventory[g0.id] ?? 0, up = subBack(() => tradePage(n)); menuTitle = goodName(g0.id);
+  let most = have; if (buying) { most = 0; const room = loadsMax(m) - loadsOf(p); while (most < room && goodSum(game, m, n.id, g0, most + 1, true) <= m.money) most++; }
+  popNote = tr(g0.desc) + "\n" + (buying && tradeLevel(m) < g0.level ? tr("行當要 {0} 級，他才肯讓你進。", g0.level) : buying ? (most ? tr("進得越多，價錢越往上走。") : tr("錢不夠，或者挑不動了。")) : tr("出得越多，價錢越往下走，隔天才回來。")) ;
+  const counts = buying && tradeLevel(m) < g0.level ? [] : [...new Set([1, 5, 10, 20, most].filter((k) => k > 0 && k <= most))];
+  setChips([...counts.map((k) => ({ label: tr("{0} 擔　{1}", k === most && k > 1 ? tr("全部 {0}", k) : k, formatMoney(goodSum(game, m, n.id, g0, k, buying))), cls: k === most ? "primary line" : "line", onTap: () => { act({ type: "trade", player: ME, target: n.name, item: g0.id, count: k, op: buying ? "buy" : "sell" }); tradePage(n); ranAt = menuSeq; } })), up]);
+}
+/** Prices today in the towns one has dealt in, the best first for each thing. */
+function pricesPage(n: NpcDef): void {
+  const p = me(), m = p.martial!, seen = MARKETS.filter((x) => m.trade?.seen.includes(x.npc)); menuTitle = tr("行情簿");
+  const rows = GOODS.map((x) => { const at = seen.map((k) => ({ k, v: Math.round(goodPrice(game, k.npc, x)) })).sort((a, b) => b.v - a.v), src = MARKETS.find((k) => k.npc === x.from)!, known = seen.includes(src); return { x, known, src, at: at.filter((a) => a.k.npc !== x.from).slice(0, 3) }; }).filter((x) => x.known || (p.inventory[x.x.id] ?? 0) > 0);
+  popNote = tr("只記得你做過買賣的地方（{0}/{1}）。數目是今天的公道價，壓不壓你另說。", seen.length, MARKETS.length) + rows.map((x) => "\n" + tr("・{0}（{1}出，{2}）：", goodName(x.x.id), tr(x.src.town), x.known ? formatMoney(Math.round(goodPrice(game, x.src.npc, x.x))) : tr("不知道多少")) + (x.at.length ? x.at.map((a) => `${tr(a.k.town)} ${formatMoney(a.v)}`).join(tr("、")) : tr("還不知道哪裡要")).toString()).join("")
+    + "\n" + tr("沒去過的：{0}", MARKETS.filter((x) => !seen.includes(x)).map((x) => { const s = game.npcs.get(x.npc); return tr(x.town) + (s ? tr("（{0}）", coordText(s.x, s.y)) : ""); }).join(tr("、")) || tr("都去過了"));
+  setChips([subBack(() => tradePage(n))]);
+}
+/** Talking it over: how far he has come, and how much patience is left him. */
+function hagglePage(n: NpcDef): void {
+  const m = me().martial!; let k = m.trade?.talk, begun = false; const step = (op: "start" | Haggle) => (): void => { act({ type: "haggle", player: ME, target: n.name, op }); const now = me().martial!.trade?.talk; if (now?.npc === n.id) hagglePage(n); else if (marketOf(n.id)) tradePage(n); else npcChips(n); ranAt = menuSeq; };
+  if (k?.npc !== n.id) { if (talkedWith(game, m, n.id)) { menuTitle = tr("講價・{0}", n.name); popNote = traderText(n); setChips([subBack(() => npcChips(n))]); return; } act({ type: "haggle", player: ME, target: n.name, op: "start" }); k = me().martial!.trade?.talk; begun = true; }
+  menuTitle = tr("講價・{0}", n.name); if (k?.npc !== n.id) { popNote = ""; setChips([subBack(() => npcChips(n))]); ranAt = menuSeq; return; }
+  popNote = tr("談到現在：好 {0}%（他最多讓到 {1}%）　他的耐性：{2}", Math.round(k.rate), rateCap(m), "●".repeat(Math.max(0, k.temper)) + "○".repeat(Math.max(0, 3 - k.temper))) + (k.rate || k.temper < 3 ? "" : "\n" + tr("慢慢磨，穩，讓得少。攔腰砍，讓得多，容易惹惱他。轉身就走，賭他喊你回來。") + (m.wield ? tr("亮兵器，他會怕，也會記恨。") : ""));
+  setChips([{ label: tr("慢慢磨"), onTap: step("soft") }, { label: tr("攔腰砍"), onTap: step("hard") }, { label: tr("轉身就走"), onTap: step("walk") },
+    ...(m.wield ? [{ label: tr("亮兵器"), cls: "fight", onTap: step("show") }] : []), { label: k.rate >= 1 ? tr("成交") : tr("不談了，照老價錢"), cls: k.rate >= 1 ? "primary line" : "back line", onTap: step("take") }]);
+  if (begun) ranAt = menuSeq;
+}
 /** What one carries, to give to or sell to another player; to sell, then how much for. */
 function goodsChips(id: string, sell: boolean): void {
   const p = me(), n = game.players.get(id)?.character?.name;
@@ -3851,9 +3891,11 @@ function npcChips(n: NpcDef, group?: string): void {
   if (n.buys) {
     for (const id of Object.keys(me().inventory)) {
       const it = C.items.get(id);
-      if (it?.price && it.price >= 2 && !it.piece && me().inventory[id] > 0) trade.push({ label: tr("賣{0}", it.name), onTap: keep(`sell ${it.name} ${me().inventory[id]}`) });
+      if (it?.price && it.price >= 2 && !it.piece && !it.good && me().inventory[id] > 0) trade.push({ label: tr("賣{0}", it.name), onTap: keep(`sell ${it.name} ${me().inventory[id]}`) });
     }
   }
+  if (marketOf(n.id)) trade.unshift({ label: tr("行商…"), cls: "primary", onTap: () => tradePage(n) });
+  if (!n.currency && (n.sells?.length || n.buys || marketOf(n.id))) trade.push({ label: tr("講價…"), onTap: () => hagglePage(n) });
   if (n.bank) trade.push({ label: tr("全部存入"), onTap: keep("deposit all") }, { label: tr("全部取出"), onTap: keep("withdraw all") });
   // one far stronger is not fallen upon by a slip of the thumb: the first tap says how strong, the second strikes
   const foe = game.npcsAt(me().x, me().y).find((x) => x.def.id === n.id), raw = foe ? game.fighter(foe.s.id) : undefined, sizeOf = raw && sized(game, me(), raw);

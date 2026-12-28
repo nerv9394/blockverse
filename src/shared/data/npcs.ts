@@ -1,5 +1,6 @@
 // NPCs of 青石鎮 and its surroundings (江湖篇). Heroes come from the public-domain originals 《三俠五義》 and
 // Tang 傳奇; every line is written for this game. Town folk are original; beasts follow 《山海經》.
+import { TRADE_TALK } from "./trade.js";
 import type { NpcDef } from "../npcs.js";
 
 /** Topic words every NPC understands (keys split by |). {name} and {title} are filled in. */
@@ -46,6 +47,7 @@ export const NPCS: NpcDef[] = [
     chat: ["楊老闆壓低聲音：「聽說那邊的修士，手上戴一個戒指，一屋子的東西都收得進去。」他看看自己堆滿貨的舖子，嘆了口氣。", "楊老闆把貨架上的繩索重新捲好。"],
     ask: {
       "消息|rumors|news": "「前幾天有隻像猴子一樣的白耳怪獸在北門外出沒，會站起來走路，你出城要小心。」",
+      "行商|經商|講價": TRADE_TALK,
       "木頭|石頭|鐵": "「你在城外挖到的材料，小店都收，按「賣」就行。鐵礦挖光了別急，過兩天山裡又會露出新的礦脈。」",
       "木工|木匠|學|手藝|工藝": "「我年輕時做過木匠！基本工藝和木工我都可以教你，按「學木工」就是。木板、木地板、木門，做多了自然熟手。」",
     },

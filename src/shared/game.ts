@@ -19,6 +19,8 @@ import { QUEST_MAX, actives, addActive, dropActive, closerOf, goalText, type Act
 import { feeling, priceTo, spurned, REMEMBER_WORDS, atEase, catchBreath, comeBack, greetAgain, grownUp, kinRules, lastStand, moveWorth, practiseAll, remember, remembers, standBeat, standIn, takePlace, type Life, type Memory, type Stand } from "./rules/kin.js";
 import { answerAbout, letFall } from "./rules/ties.js";
 import { askWay, learnWay } from "./rules/ways.js";
+import { forHim, tradeRules } from "./rules/trade.js";
+import type { Haggle } from "./data/trade.js";
 import { inTalk, turnsOf, bodyOf, gist, mindRules, wonder, noteTurn, type Aside, type Learned, type Turn, type Wonder } from "./rules/minds.js";
 import { QUEST_WORDS } from "./data/quests.js";
 import type { ReactionDef, ReactionTrigger } from "./reactions.js";
@@ -166,6 +168,9 @@ export type Action =
   | { type: "answer"; player: string; how: "block" | "dodge" | "rush" }
   /** 剛 快 巧: how to fight from now on; null: as it comes. */
   | { type: "stance"; player: string; form: Form | null }
+  /** 講價 with a dealer, and loads bought from him or sold to him (rules/trade.ts). */
+  | { type: "haggle"; player: string; target: string; op: "start" | Haggle }
+  | { type: "trade"; player: string; target: string; item: string; count: number; op: "buy" | "sell" }
   /** Fill a flask: water from nearby water, or a drink from someone who sells it. */
   | { type: "fill"; player: string; item: string; liquid?: string }
   /** Follow another player (no target: stop); team up (both ask) or leave the team. */
@@ -1135,7 +1140,7 @@ export class Game {
         const shop = shops.find((x) => x.def.pawn) ?? shops[0];
         if (!shop) return { ok: false, message: tr("這裡沒有人收貨。") };
         if (p.keep?.includes(item.id)) return { ok: false, message: tr("你決定保留{0}，不賣。（unkeep 取消）", item.name) };
-        const each = Math.floor((item.price ?? 0) * (shop.def.pawn ? PAWN_RATE : 0.5));
+        const each = forHim(this, mm, shop.def.id, (item.price ?? 0) * (shop.def.pawn ? PAWN_RATE : 0.5), false);
         if (!each) return { ok: false, message: tr("{0}說：「{1}？這種東西一文錢都不值。」", shop.def.name, item.name) };
         const n = Math.max(1, Math.min(have, Math.floor(a.count ?? 1)));
         take(p, item.id, n);
@@ -1547,7 +1552,7 @@ export class Game {
         return { ok: true, message: `+${r.output.count} ${C.items.get(made)?.name}${notes.length ? `\n${notes.join("\n")}` : ""}` };
       }
     }
-    return awayRules(this, p, a) ?? itemRules(this, p, a) ?? gearRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? beastRules(this, p, a) ?? campRules(this, p, a) ?? throneRules(this, p, a) ?? sagaRules(this, p, a) ?? recallRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
+    return awayRules(this, p, a) ?? itemRules(this, p, a) ?? gearRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? tradeRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? beastRules(this, p, a) ?? campRules(this, p, a) ?? throneRules(this, p, a) ?? sagaRules(this, p, a) ?? recallRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */

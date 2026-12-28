@@ -859,3 +859,12 @@ Everyone of the stories (owner 2026-12-27: 「自補完所有故事 npc」, read
 (tested in test/plays.test.mjs). 112 had none: 70 people were added at the end of npcs.ts (王進, 高俅, 孫堅, 董承, 禰衡, 于吉, 龐統, 小喬, 張松, 孫夫人, 曹植, 曹皇后, 陸遜, 曹髦, 劉諶, 鍾會, 劉禪, 李娃,
 太上皇, 京娘, 蔣興哥, 王佐, 尉遲恭, 許仕林, 藍采和, 韓湘子, 唐小山 …; where the hero cannot stand there, someone who saw it), and 42 who stood there already tell of it (data/witness.ts). 18 ties join them to
 the others (data/ties.ts).
+
+## 經商 (2026-12-28; owner: 「加入經商，可以講價。凡人無武功越有行，越強越被壓價」)
+- Data `data/trade.ts`: 11 goods, each made in one town, and 13 dealers (people who were there already) with what each town wants. Rules `rules/trade.ts`. A dealer sells only what is made in his town and buys everything else, so nothing
+  can be turned over on the spot. The price: 0.68 where it is made, else 0.86 plus the distance and 0.2 if wanted, up or down 10 % with the day; each load bought or sold moves it till the next day (`Trade.press`).
+- 行當 (0 to 60, `Trade.xp`) grows by the root of what a sale makes, never by 經驗: a trader stays weak, which is the point. It lets one carry more (12 to 84 loads) and buy dearer goods, and names him 小販 … 富甲一方.
+- The stronger, the worse the price, in every shop and both ways (`squeeze`: 5 % at 10,000 經驗, 10 at 100,000, 18 at most, less one for every eight levels of 行當); below 3,000 經驗 (`isPlain`) one haggles better and learns half as fast again.
+- 講價, once a day with each who trades: 慢慢磨, 攔腰砍, 轉身就走, 亮兵器 (works for the strong, costs his liking and 正邪); what is agreed holds for that day for everything bought from or sold to him (`forHim`). About 6 to 9 % for a plain
+  trader, 2 to 5 % for a master. The dice are of the day, the dealer and the word, so that they cannot be thrown again by reloading.
+- Page: a dealer's menu → 行商… (進貨, 出貨, 講價…, 行情簿 with today's prices in the towns one has dealt in).

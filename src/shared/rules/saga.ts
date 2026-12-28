@@ -71,6 +71,12 @@ export const ACT_POT = 20;
 /** Kept in `Martial.acts` by book and title as written, whatever language this copy speaks. */
 export function actKey(s: SagaDef, i: number): string { return `${s.id}:${asWritten("sagas", s).chapters[i].title}`; }
 
+/** What the storyteller gives away beforehand of a chapter, and what is left for the place itself (owner 2026-12-28: 「故事說書說了，去到又重複就沒意義」): he tells the first half, never the end. `text` in the language it is
+ *  shown in. One that is a single sentence, or as good as one, is not told at all beforehand. */
+export function halves(text: string, en = false): [string, string] {
+  const parts = text.split(en ? /(?<=[.!?]["'”’]?) (?=["'“‘A-Z])/ : /(?<=[。！？][」』]?)(?![」』])/).filter(Boolean), join = (l: string[]) => l.join(en ? " " : ""); let i = 0, n = 0; const all = text.length;
+  while (i < parts.length - 1 && (i === 0 || n + parts[i]!.length / 2 <= all / 2)) n += parts[i++]!.length; return parts.length < 2 || n > all * 0.8 ? ["", text] : [join(parts.slice(0, i)), join(parts.slice(i))];
+}
 /** Those of a chapter who are in this world and can tell of it (one who lies dead just now may be waited for no longer than that). */
 export const witnesses = (g: Game, c: SagaChapter): string[] => (c.people ?? []).filter((id) => C.npcs.has(id) && !!g.npcs.get(id) && !g.npcs.get(id)!.dead);
 export const heardOf = (p: Player, s: SagaDef, i: number): boolean => !!p.martial?.heard?.includes(actKey(s, i)) || !!p.martial?.acts?.includes(actKey(s, i));

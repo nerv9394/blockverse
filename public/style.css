@@ -69,7 +69,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .minimap .other.away { opacity: .7; }
 #atlasRow:has(.flagged) { display: flex; flex-wrap: wrap; gap: 8px; } #atlasRow .chip.flagged { flex: 0 1 auto; width: auto; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--errand, var(--cinnabar)); }
 #atlasRow .e1 { --errand: var(--way-kuai); } #atlasRow .e2 { --errand: var(--way-qiao); } #atlasRow .e3 { --errand: var(--mine); } #atlasRow .e4 { --errand: var(--gold); }
-.minimap { --errand: var(--cinnabar); } .minimap .e1 { --errand: var(--way-kuai); } .minimap .e2 { --errand: var(--way-qiao); } .minimap .e3 { --errand: var(--mine); } .minimap .e4 { --errand: var(--gold); }
+.minimap { --errand: var(--cinnabar); } .minimap .e1 { --errand: var(--way-kuai); } .minimap .e2 { --errand: var(--way-qiao); } .minimap .e3 { --errand: var(--mine); } .minimap .e4 { --errand: var(--gold); } .minimap .eb, #atlasRow .eb { --errand: var(--ink); }
 .minimap .errand { outline: 2px solid var(--errand); outline-offset: -2px; }
 .minimap .errandway { position: absolute; z-index: 2; transform: translate(calc(var(--sx) * 1%), calc(var(--sy) * 1%)); display: flex; align-items: center; gap: 3px; border: 0; border-radius: 9px; padding: 3px 6px; background: var(--errand); color: var(--paper); font: 600 12px/1 var(--serif); min-height: 0; white-space: nowrap; }
 .minimap .errandway::before { content: ""; position: absolute; inset: -12px; } .minimap .errandway i { width: 9px; height: 9px; background: currentColor; clip-path: polygon(100% 50%, 0 0, 28% 50%, 0 100%); }
@@ -922,3 +922,7 @@ p.blow.cue { background: var(--wash); border-right-color: var(--rule); color: va
 /* what was said goes on below: it fades at the foot until it has been scrolled to its end; a pull at it scrolls it and nothing else */
 .live > p.goeson { -webkit-mask-image: linear-gradient(#000 calc(100% - 34px), transparent); mask-image: linear-gradient(#000 calc(100% - 34px), transparent); }
 .live > p.stay { touch-action: pan-y; overscroll-behavior: contain; }
+
+/* what stands on a wall (data/verses.ts): columns from the right, in brush, on a piece of the wall */
+.verse { writing-mode: vertical-rl; margin: 10px auto 14px; padding: 18px 16px; flex: none; width: fit-content; max-width: 100%; overflow-x: auto; overflow-y: hidden; background: var(--wash); border-radius: 3px; box-shadow: inset 0 0 22px var(--veil); font: 400 25px/1.62 "Fangcun Brush", "Fangcun Serif", "Kaiti TC", serif; letter-spacing: .1em; color: var(--ink); }
+.verse span { display: block; white-space: nowrap; } .verse span:nth-child(even) { padding-top: .5em; } .verse-in { font-style: italic; text-align: center; margin-bottom: 10px; } .chip.small { min-height: 44px; font-size: 14px; }

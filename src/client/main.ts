@@ -29,6 +29,8 @@ import { amountOf, gearOf, isWorn, slotOf, smithHere, temperOf } from "../shared
 import { ORE } from "../shared/data/gear.js";
 import { BEASTS, PICTURES, facePre, markPre } from "../shared/data/gallery.js";
 import { everyPiece, gradeName, likesText, givesText as picText, luckOf, ofTheWay, oldTales, pictureGives, pictureName, seenOf, spare, talesOf, tiesText, wayText } from "../shared/rules/gallery.js";
+import { inPocket } from "../shared/places.js";
+import { VERSES } from "../shared/data/verses.js";
 import { DREAM_KITS, DREAM_SIGHTS } from "../shared/data/dream.js";
 import { BOONS } from "../shared/data/nightroad.js";
 import { EYE_MILES, nightEye, nightFarthest, nightLoad, nightMile, nightOdds } from "../shared/rules/nightroad.js";
@@ -55,7 +57,7 @@ import { FIRE_WOOD, bedroll, fireAt, fireGround, noCamp } from "../shared/rules/
 import { MATE_MAX, MATE_TOP, isHurt, kindOf, mateKind, mateNeed, tameOdds, type Mate } from "../shared/rules/beasts.js";
 import { MATE_FOOD } from "../shared/data/mates.js";
 import { LORE_POT, loreHeard, loreKind, loreOf, loreTeller, tellsLore } from "../shared/rules/lore.js";
-import { ACT_POT, actKey, heardOf, witnessSays, witnesses } from "../shared/rules/saga.js";
+import { ACT_POT, actKey, heardOf, witnessSays, witnesses, halves } from "../shared/rules/saga.js";
 import type { Play } from "../shared/data/plays.js";
 import { performsOf } from "../shared/rules/body.js";
 import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
@@ -1757,7 +1759,7 @@ function showEvents(events: GameEvent[] | undefined): void {
     if (e.side && !e.blow && !e.art && duel) { const { text, side } = e; afterBlows(() => outBlow(text, side)); continue; }
     if (e.side) { outBlow(e.text, e.side, e.art); shout(e); continue; }
     if (e.scene && e.to === ME) { out(e.text, "good tale"); continue; }
-    if (e.saga && e.to === ME) { if (e.text) out(e.text, "good"); readSaga(e.saga.id, e.saga.ch); continue; }
+    if (e.saga && e.to === ME) { if (e.text) out(e.text, "good"); readSaga(e.saga.id, e.saga.ch, true); continue; }
     if (e.pending) { pendOn(e.text); continue; }
     if (e.learnt) { learntOut(e.text, e === lastLearnt); continue; }
     if (duel && !e.channel) { afterBlows(() => out(e.text, e.to ? (e.hi ? "good hi" : "good") : "say")); continue; }
@@ -2661,17 +2663,21 @@ function sayAtlas(): void {
     text = tr("聽說{0}近來有心事：在{1}，{2}（{3}）。", n.name, place, coordText(heard.x, heard.y), bearing(heard.x, heard.y)) + "\n" + (heard.quest.askTopic ? tr("跟他提一提「{0}」。", topicOf(heard.quest)) : tr("問問他「任務」。")) + (n.night === true ? tr("他夜裡才出來。") : "");
     chip(tr("走過去"), "primary", () => { $("atlasSheet").hidden = true; out(tr("（帶路：往{0}去，{1}）", n.name, bearing(s.x, s.y)), "sys"); walkTo(s.x, s.y, true); if (walkGoal) follow = { npc: heard!.npc, left: 4 }; showMain(); });
   } else text = p.martial?.atlas ? tr("拖動看四周，按地名看詳情。實心的去過，空心的沒有。") : tr("走到哪裡，圖就畫到哪裡。想要一張畫好的，聽說清風茶館有個老人在畫。");
-  if (!m) for (const q of goals) chip(tr("⚑ {0}", tr(C.quests.get(q.quest)?.name ?? q.name)), `flagged e${q.n}`, () => { sight.x = q.x; sight.y = q.y; paintAtlas(); $("atlasSay").textContent = goalText1(q); });
+  if (!m) for (const q of goals) chip(tr("⚑ {0}", leadName(q)), `flagged e${q.n < 0 ? "b" : q.n}`, () => { sight.x = q.x; sight.y = q.y; paintAtlas(); $("atlasSay").textContent = goalText1(q); });
   $("atlasSay").textContent = text;
 }
-/** All that the maps mark: where the errands in hand lead, and, for things to be fetched, the nearest place to dig or search for them. `n`: which of those in hand it is, and so its colour. */
-function leadsOf(): (Goal & { n: number })[] {
+/** `book`: the next chapter of a 話本 one follows, and not an errand. */
+type Lead = Goal & { n: number; book?: string };
+const leadName = (q: Lead): string => q.book ? q.name : tr(C.quests.get(q.quest)?.name ?? q.name);
+/** All that the maps mark: where the errands in hand lead, the next chapter of each book one follows (「包括話本等」; the `near`est of them), and, for things to be fetched, the nearest place to dig or search for them. `n`: which of those in hand it is, and so its colour. */
+function leadsOf(near = 9): Lead[] {
   const p = me(), list = actives(p.martial?.quests), all = goalsOf(game, p);
   for (const a of list) { const q = C.quests.get(a.id); if (!q || !("bring" in q.goal) || all.some((x) => x.quest === q.id) || amountOf(p.inventory, q.goal.bring.item) >= q.goal.bring.count) continue; const at = nearestDig(q.goal.bring.item) ?? nearestFind(q.goal.bring.item); if (at) all.push({ quest: q.id, name: at.name, x: at.x, y: at.y, ready: false }); }
-  return all.map((x) => ({ ...x, n: Math.max(0, list.findIndex((a) => a.id === x.quest)) % 5 }));
+  const books: Lead[] = Object.keys(p.martial?.sagas ?? {}).flatMap((id) => { const nx = sagaNext(id), at = nx && !inPocket(p.y) ? game.world.places.findRoom(nx.room) : undefined; if (!nx || !at) return []; const o = game.world.places.outside(at.x, at.y), s = C.sagas.get(id)!; return [{ quest: id, name: tr("《{0}》", tr(s.name)), book: tr(s.chapters[nx.i]!.title), x: o.x, y: o.y, ready: false, n: -1 }]; });
+  return [...all.map((x) => ({ ...x, n: Math.max(0, list.findIndex((a) => a.id === x.quest)) % 5 })), ...books.sort((a, b) => stepsTo(a) - stepsTo(b)).slice(0, near)];
 }
 /** An errand's flag in words. */
-const goalText1 = (q: Goal): string => (q.ready ? tr("「{0}」辦好了，回來找{1}：{2}（{3}）", tr(C.quests.get(q.quest)?.name ?? ""), q.name, coordText(q.x, q.y), bearing(q.x, q.y)) : tr("「{0}」要去的地方：{1}（{2}）", tr(C.quests.get(q.quest)?.name ?? ""), coordText(q.x, q.y), bearing(q.x, q.y)));
+const goalText1 = (q: Lead): string => (q.book ? tr("{0}下一回「{1}」：{2}（{3}）", q.name, q.book, coordText(q.x, q.y), bearing(q.x, q.y)) : q.ready ? tr("「{0}」辦好了，回來找{1}：{2}（{3}）", tr(C.quests.get(q.quest)?.name ?? ""), q.name, coordText(q.x, q.y), bearing(q.x, q.y)) : tr("「{0}」要去的地方：{1}（{2}）", tr(C.quests.get(q.quest)?.name ?? ""), coordText(q.x, q.y), bearing(q.x, q.y)));
 {
   const ZOOM = [0.45, 6], fingers = new Map<number, { x: number; y: number }>(); let moved = 0, apart = 0;
   const zoom = (by: number, cx = atlasEl.clientWidth / 2, cy = atlasEl.clientHeight / 2) => { const k = Math.max(ZOOM[0], Math.min(ZOOM[1], sight.k * by)), dx = cx - atlasEl.clientWidth / 2, dy = cy - atlasEl.clientHeight / 2; sight.x += dx / sight.k - dx / k; sight.y += dy / sight.k - dy / k; sight.k = k; paintAtlas(); };
@@ -2992,9 +2998,9 @@ function sagaNextLine(id: string): HTMLElement[] {
   const at = game.world.places.findRoom(nx.room)!;
   const c = C.sagas.get(id)!.chapters[nx.i]!, way = c.way, who = witnesses(game, c).map((x) => C.npcs.get(x)!.name), en = document.documentElement.lang === "en";
   const p = me();
-  // the storyteller says beforehand what it is about and whom to see (owner 2026-12-27: 「說書先生有簡介，在那發生什麼事，再去」)
-  const parts = tr(c.text).split(en ? /(?<=[.!?]["']?) / : /(?<=[。！？][」』]?)/); let brief = ""; for (const x of parts) { if (brief && (brief + x).length > (en ? 380 : 130)) break; brief += x + (en ? " " : ""); }
-  return [sagaEl("div", "saga-links-head", tr("說書先生道：下一回「{0}」", tr(c.title))), sagaEl("div", "note-text saga-text", brief.trim() + tr("……後來怎麼樣，到了那裡便知。")), sagaEl("div", "saga-next", tr("下一回在{0}", roomLabel(nx.room)) + (who.length ? tr("，到了先找{0}", who.join(tr("、"))) : "") + "\n" + tr("座標：{0}（你在 {1}，{2}）", coordText(at.x, at.y), coordText(p.x, p.y), bearing(at.x, at.y)) + (way ? `\n${tr(way)}` : ""))];
+  // the storyteller says beforehand what it is about and whom to see (owner 2026-12-27: 「說書先生有簡介，在那發生什麼事，再去」), but only the first half of it (rules/saga.ts `halves`)
+  const brief = halves(tr(c.text), en)[0];
+  return [sagaEl("div", "saga-links-head", tr("說書先生道：下一回「{0}」", tr(c.title))), sagaEl("div", "note-text saga-text", brief + tr("……後來怎麼樣，到了那裡便知。")), sagaEl("div", "saga-next", tr("下一回在{0}", roomLabel(nx.room)) + (who.length ? tr("，到了先找{0}", who.join(tr("、"))) : "") + "\n" + tr("座標：{0}（你在 {1}，{2}）", coordText(at.x, at.y), coordText(p.x, p.y), bearing(at.x, at.y)) + (way ? `\n${tr(way)}` : ""))];
 }
 function showSagaSheet(title: string, body: HTMLElement[], buttons: HTMLButtonElement[]): void {
   $("sagaLabel").textContent = title;
@@ -3060,7 +3066,7 @@ function sagaLinks(s: SagaDef, c: SagaChapter): HTMLElement[] {
       : undefined;
     row(tr("「{0}」：{1}", tr(q.name), tr(giver.name)) + (at.here ? "" : tr("（座標 {0}）", coordText(at.x, at.y))), act);
   }
-  return [...(lived.length ? [sagaEl("div", "saga-links-head", tr("親歷這一回（不必，讀過就算）")), ...lived] : []), ...(rows.length ? [sagaEl("div", "saga-links-head", tr("這一回的任務")), ...rows] : [])];
+  return [...(lived.length ? [sagaEl("div", "saga-links-head", tr("親歷這一回（隨你，親歷過才算走過）")), ...lived] : []), ...(rows.length ? [sagaEl("div", "saga-links-head", tr("這一回的任務")), ...rows] : [])];
 }
 /** What one who was there has to tell of it. */
 function witnessPage(s: SagaDef, ch: number, id: string): void {
@@ -3098,16 +3104,31 @@ function playPage(s: SagaDef, ch: number, i: number, came = "", plain = false): 
   else for (const [say, then] of beat!.ways) way(tr(say), () => playPage(s, ch, i + 1, tr(then)));
   body.push(ways); showSagaSheet(tr("《{0}》・親歷", tr(s.name)), body, [sagaButton(tr("‹ 回到這一回"), "", () => readSaga(s.id, ch))]);
 }
+/** What is written on the wall here (data/verses.ts): always the Chinese, in brush, in columns from the right; under it what it says, and in another language each line put into it. */
+function versePage(room: string, back?: () => void): void {
+  const all = VERSES.filter((v) => v.room === room), body: HTMLElement[] = [];
+  for (const v of all) {
+    const wall = document.createElement("div"); wall.className = "verse"; wall.lang = "zh-Hant"; wall.setAttribute("role", "img"); wall.setAttribute("aria-label", v.lines.join("")); for (const l of v.lines.flatMap((x) => x.split(/(?<=，)/))) wall.append(sagaEl("span", "", l.replace(/[，。？！、]/g, ""))); // (nobody put stops on a wall)
+    body.push(sagaEl("div", "note-title", tr(v.title)), sagaEl("div", "note-meta", tr(v.by)), wall);
+    if (tr(v.lines[0]!) !== v.lines[0]) { const t = document.createElement("div"); t.className = "note-text verse-in"; for (const l of v.lines) t.append(sagaEl("div", "", tr(l))); body.push(t); }
+    body.push(sagaEl("div", "note-text saga-text", tr(v.note)));
+  }
+  showSagaSheet(tr("牆上的字"), body, back ? [sagaButton(tr("‹ 回到這一回"), "", back)] : []);
+}
 /** Read one chapter (-1: the book's opening), with the way on to the next. */
-function readSaga(id: string, ch: number): void {
+function readSaga(id: string, ch: number, fresh = false): void {
   const s = C.sagas.get(id);
   if (!s) return;
   fetchPlays().catch(() => undefined);
   const c = ch >= 0 ? s.chapters[ch] : undefined;
   const following = me().martial?.sagas?.[id] !== undefined;
+  // just come to the place: only what the storyteller kept back (he told the first half); read again from the contents, the whole of it
+  const en = document.documentElement.lang === "en", [told, rest] = c && fresh ? halves(tr(c.text), en) : ["", ""], cut = told.length > (en ? 110 : 40) ? "…" + told.slice(en ? -100 : -36) : told;
+  const story = c && told ? [sagaEl("div", "note-meta", tr("（說書先生講到：「{0}」）", cut)), sagaEl("div", "note-text saga-text", rest), sagaButton(tr("從頭讀這一回"), "line small", () => readSaga(id, ch))] : [sagaEl("div", "note-text saga-text", tr(c ? c.text : s.intro))];
   const body = [
     sagaEl("div", "note-title", c ? tr("第 {0} 回・{1}", ch + 1, tr(c.title)) : tr("開篇")),
-    sagaEl("div", "note-text saga-text", tr(c ? c.text : s.intro)),
+    ...story,
+    ...(c && VERSES.some((v) => v.room === c.room) ? [sagaButton(tr("看牆上的字"), "line", () => versePage(c.room, () => readSaga(id, ch, fresh)))] : []),
     ...(c ? sagaLinks(s, c) : []),
     ...(following && !(ch + 1 < (me().martial?.sagas?.[id] ?? 0)) ? sagaNextLine(id) : []),
   ];
@@ -3119,6 +3140,8 @@ function readSaga(id: string, ch: number): void {
   if (next < read && next < s.chapters.length) buttons.push(sagaButton(tr("下一回 ›"), "primary", () => readSaga(id, next)));
   showSagaSheet(tr("《{0}》", tr(s.name)), body, buttons);
 }
+/** Chapters done and not only read (owner 2026-12-28: 「話本不算跟著做了一遍吧？」: no). */
+const walked = (s: SagaDef, read: number): number => s.chapters.slice(0, read).filter((c) => sagaMark(s, c) === tr("✓ 走過")).length;
 /** The books: those followed with their chapters read, the rest to begin at the storyteller. One book opened: `id`. */
 /** How far off a book begins, to choose by. */
 function firstAt(s: { chapters: { room: string }[] }): string {
@@ -3135,6 +3158,7 @@ function openSagas(id?: string): void {
     const read = sagas[id];
     const body: HTMLElement[] = [sagaEl("div", "note-text", tr(s.intro))];
     if (read !== undefined) {
+      body.push(sagaEl("div", "note-meta", tr("讀過 {0}/{1} 回", s.chapters.slice(0, read).filter((c) => game.world.places.findRoom(c.room)).length, s.chapters.filter((c) => game.world.places.findRoom(c.room)).length) + tr("・走過 {0} 回", walked(s, read)) + "\n" + tr("（讀了只是讀了。親歷那一回，或者把那一回的任務辦好，才算走過。）")));
       const row = (label: string, ch: number) => {
         const b = document.createElement("button"); b.className = "note-row"; b.append(sagaEl("span", "note-head", label));
         const mark = ch >= 0 ? sagaMark(s, s.chapters[ch]) : ""; if (mark) b.append(sagaEl("span", "note-status", mark));
@@ -3168,7 +3192,7 @@ function openSagas(id?: string): void {
     const b = document.createElement("button");
     b.className = "note-row";
     b.append(sagaEl("span", "note-head", tr("《{0}》", tr(s.name))),
-      sagaEl("span", "note-status", read === undefined ? tr("未開始") + firstAt(s) : done >= total ? tr("讀完") : tr("{0}/{1} 回", done, total)));
+      sagaEl("span", "note-status", read === undefined ? tr("未開始") + firstAt(s) : (done >= total ? tr("讀完") : tr("讀過 {0}/{1} 回", done, total)) + tr("・走過 {0} 回", walked(s, read))));
     b.onclick = () => openSagas(s.id);
     body.push(b);
   }
@@ -3310,6 +3334,7 @@ function mainChips(): Chip[] {
   if (m.fight && !foughtOnce) { foughtOnce = true; if (m.exp < 40) window.setTimeout(() => out(tr("（會自己打：名字底下的細線是行動力，滿了就出一招。小人身上的記號是他現在的打法，左上角的圓環畫著誰剋誰，按一下有說明。挑一招剋得住他的，下一招就算；不管它也行。氣快見底了，就按「逃走」。）"), "sys"), 0); }
   if (talkTo && !hereIs(talkTo)) { const n = talkTo; endTalk(); window.setTimeout(() => out(tr("{0}不在你身邊了，話先說到這裡。", n), "sys"), 0); }
   { const h = m.fight ? undefined : markHere(game, p); if (h && !m.marks?.includes(h.answer ? `done-${h.answer.id}` : h.id)) now.push({ label: tr(h.do), onTap: seeMark }); } // (seen once, it stands in 動手)
+  { const room = m.fight || m.battle ? undefined : game.world.placeAt(p.x, p.y)?.room; if (room && VERSES.some((v) => v.room === room)) now.push({ label: tr("看題字"), onTap: () => versePage(room) }); }
   if (talkTo && !m.fight) now.push({ label: tr("不聊了"), cls: "back", onTap: () => { endTalk(); showMain(); } });
   const lead = !m.fight && !m.battle ? pointTo() : undefined;
   if (lead && (lead.x !== p.x || lead.y !== p.y)) now.push({ label: tr("帶路→{0}", lead.name), cls: "primary", onTap: () => leadWay(lead) }); // where the button said, though it be weighed anew by now
@@ -4497,16 +4522,16 @@ function fillMap(mapEl: HTMLElement, rx: number, ry: number): void {
   if (lies && mapEl === bigEl) { const key = document.createElement("div"), bag = document.createElement("i"); key.className = "legend"; bag.className = "loot"; bag.dataset.pin = "0"; key.append(bag, tr(" 地上有東西")); cells.push(key as unknown as HTMLSpanElement); }
   // where the errands in hand lead, every one in a colour of its own: a frame round the square, or, beyond the map, a flag on its edge that points there; on the large map with its name and the steps
   const put: [number, number][] = [], big = mapEl === bigEl, w = rx * 2 + 1, h = ry * 2 + 1, ox = big ? document.documentElement.lang === "en" ? 37 : 25 : 13, oy = big ? 11 : 17;
-  for (const q of leadsOf()) {
-    const dx = q.x - p.x, dy = q.y - p.y, label = tr(C.quests.get(q.quest)?.name ?? "");
+  for (const q of leadsOf(big ? 9 : 3)) {
+    const dx = q.x - p.x, dy = q.y - p.y, label = leadName(q), tint = `e${q.n < 0 ? "b" : q.n}`;
     if (!dx && !dy) continue;
-    if (Math.abs(dx) <= rx && Math.abs(dy) <= ry) { const cell = cells[(dy + ry) * w + dx + rx]!; cell.classList.add("errand", `e${q.n}`); cell.title = [cell.title, label].filter(Boolean).join("・"); continue; }
+    if (Math.abs(dx) <= rx && Math.abs(dy) <= ry) { const cell = cells[(dy + ry) * w + dx + rx]!; cell.classList.add("errand", tint); cell.title = [cell.title, label].filter(Boolean).join("・"); continue; }
     const far = Math.max(Math.abs(dx) / (rx + 0.5), Math.abs(dy) / (ry + 0.5)), flag = document.createElement("button"), side = Math.abs(dx) / (rx + 0.5) >= Math.abs(dy) / (ry + 0.5);
     // several one way: side by side along the edge, never one upon another
     let X = 50 + dx / far / w * 100, Y = 50 + dy / far / h * 100; const X0 = X, Y0 = Y; for (let k = 1; k < 12 && put.some(([a, b]) => Math.abs(a - X) < ox && Math.abs(b - Y) < oy); k++) { const by = Math.ceil(k / 2) * (k % 2 ? 1 : -1); if (side) Y = Math.max(4, Math.min(96, Y0 + by * oy)); else X = Math.max(4, Math.min(96, X0 + by * ox)); } put.push([X, Y]);
-    flag.type = "button"; flag.className = `errandway e${q.n}`; flag.style.left = `${X}%`; flag.style.top = `${Y}%`; flag.style.setProperty("--sx", String(-X)); flag.style.setProperty("--sy", String(-Y));
+    flag.type = "button"; flag.className = `errandway ${tint}`; flag.style.left = `${X}%`; flag.style.top = `${Y}%`; flag.style.setProperty("--sx", String(-X)); flag.style.setProperty("--sy", String(-Y));
     const arrow = document.createElement("i"); arrow.style.transform = `rotate(${Math.round(Math.atan2(dy, dx) * 180 / Math.PI)}deg)`; flag.append(arrow);
-    if (big) { const en = document.documentElement.lang === "en", n = document.createElement("b"); n.textContent = `${label.length > (en ? 12 : 5) ? `${label.slice(0, en ? 11 : 4)}…` : label} ${Math.abs(dx) + Math.abs(dy)}`; flag.append(n); flag.title = goalText1(q); flag.onclick = (e) => { e.stopPropagation(); out(goalText1(q), "sys"); }; } else flag.tabIndex = -1;
+    if (big) { const en = document.documentElement.lang === "en", n = document.createElement("b"); n.textContent = `${label.length > (en ? 12 : 6) ? `${label.slice(0, en ? 11 : 5)}…` : label} ${Math.abs(dx) + Math.abs(dy)}`; flag.append(n); flag.title = goalText1(q); flag.onclick = (e) => { e.stopPropagation(); out(goalText1(q), "sys"); }; } else flag.tabIndex = -1;
     cells.push(flag as unknown as HTMLSpanElement);
   }
   if (mapEl === bigEl) $("headTitle").textContent = tr("地圖　{0}", coordText(p.x, p.y));

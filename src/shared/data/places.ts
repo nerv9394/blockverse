@@ -2887,7 +2887,7 @@ PLACES.push({
   legend: { "T": { tile: "tree", room: "nw_wood" }, "N": { tile: "temple", room: "nw_gong" }, "g": { tile: "grass", room: "nw_yard" }, ":": { tile: "road", room: "nw_path" } },
   rooms: {
     nw_wood: { name: "古柏", desc: "宮外一圈古柏。" },
-    nw_gong: { name: "女媧宮", desc: "供奉女媧娘娘的宮殿，帳幔後是娘娘端麗的聖像。牆上的題詩早已被抹去，只留下淡淡的墨痕。" },
+    nw_gong: { name: "女媧宮", desc: "供奉女媧娘娘的宮殿，帳幔後是娘娘端麗的聖像。旁邊的粉壁上題著一首詩，給人洗過，墨跡淡了，還認得出來。" },
     nw_yard: { name: "宮前", desc: "宮前的香爐裡香火不斷。" },
     nw_path: { name: "進香路", desc: "進香的人走的路。" },
   },

@@ -353,8 +353,13 @@ used there, or on the one with the red thing. If all fits, all is shown, without
 - The feet stay under him; they stride only when he walks or lunges. Thrown high, he slows below the names and never leaves the picture (`rise`).
 - The look follows the gear. `data/looks.ts` gives an item its `fx` (`LOOKS` by id, `LOOKS_BY_NAME` by the weapon's name); `soul.ts` draws it
   (`shine` for weapons; coats, mirror, plume, quick shoes). A graded copy looks as its original does. New special gear: one line in looks.ts.
-- `look.ts` paints the same figure on the 裝備 page, and on an item's page 現在 › 換上. Every 絕招 button says which way it is (・剛 / ・快 / ・巧).
-- In a fight each button is a move of the art in hand with its way and what that beats on a second line (`stanceChips`, class `two`); where the art lacks a way stands 換武功…, else that is inside 絕招….
+- **Effects by grade** (owner 2026-12-28: 「夢回武器沒特效？」「色彩要按品給更強特效色彩」「裝備像4隻輪子，而且整體欠水墨味」): along the blade a wash in the colour of its grade (`Gear.pin`, `--bead1`…`8`), wider and deeper the
+  higher, sparks from 紫 up, gold in 黑; round him the same for what he wears (`Gear.mail`). As a blow lands `flare.ts` lets loose what the weapon is (`fx`: flames, a dragon, falling swords…) and the dry round strokes of its
+  grade; dodged, nothing. All of it with `lay` (wet, soft, fling, sweep) and uneven strokes, never a clean circle, a ruled line or a flat shape; weapons and hats have 飛白 (`dry`, cut out so that it works by night). Armour
+  hangs in panels from the waist, not in scales round him.
+- **The 裝備 page is the whole screen** (「full screen 吧，沒必要用一半」), the dock stays: `look.ts` has him practise with a wooden man (「可以做一些攻擊動作，與木人對練」), going through the ways his art holds with the name of
+  each move; on an item's page 現在 above and 換上 below. Every 絕招 button says which way it is (・剛 / ・快 / ・巧).
+- In a fight each button is a move of the art in hand with its way and what that beats on a second line (`stanceChips`, class `two`); where the art lacks a way stands 換武功…, else that is inside 絕招…. While the foe gathers himself the three answers stand first, and the moves are under 招式… (owner: 「為何有時沒有招式選？」).
 - The dream has two rows of its own: the three ways and 醒來 above, the three arts below; it begins with a choice of 劍, 刀 or 槍 (`DREAM_KITS`).
 
 ## The language first (owner 2026-12-26: 「新玩一開始可以先選語言？」)

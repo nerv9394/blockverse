@@ -4,7 +4,9 @@
 import { lay } from "./drops.js";
 import { figure, hero, type Hero } from "./scene.js";
 import type { Picture } from "./sights.js";
-import { drawSoulOf, type Gear, type Hues, HUES, TINT, edge, huesNow, type Pose, type Tint } from "./soul.js";
+import { drawFlare } from "./flare.js";
+import type { Fx } from "../shared/data/looks.js";
+import { drawSoulOf, type Gear, type Hues, HUES, TINT, edge, huesNow, pinHue, type Pose, type Tint } from "./soul.js";
 import type { Array_ } from "../shared/array.js";
 import { t as tr } from "../shared/i18n.js";
 
@@ -77,6 +79,8 @@ interface Puff { x: number; y: number; vx: number; vy: number; r: number; grow: 
 /** Ink thrown on the page. */
 interface Stain { kind: "fling" | "sweep" | "wet" | "soft"; x: number; y: number; r: number; turn: number; at: number; life: number; a: number; k: number; hue: Side; pop: number }
 const souls = new Map<string, Soul>(), puffs: Puff[] = [], stains: Stain[] = [];
+/** What the weapons of their own kind let loose (flare.ts): on whom, from where. */
+const flares: { fx: Fx | undefined; pin: number; to: Soul; x0: number; y0: number; at: number; life: number; size: number; seed: number }[] = [];
 /** How long the line is, and how far along it the screen has gone. */
 let L = 390, cam = 0;
 /** Whom I am at; where on the line the two of us range; how large a soul is, and how many there are. */
@@ -149,6 +153,7 @@ export function castSeen(b: { from: string; to?: string; name: string; glyph: st
 function land(b: (typeof lands)[number]): void {
   const d = souls.get(b.to), a = souls.get(b.from); if (b.last) b.tell?.(); if (!d || !a || d.down) return; if (b.last && b.end === "hit") { const n = owed(b.to); if (d.want !== undefined) d.share += (d.want - d.share) / (n + 1); if (b.to === "me" || b.to === focus) showBar(b.to === "me" ? "me" : "foe", n); } const x = sx(d), y = sy(d), ux = Math.sign(x - a.X) || a.dir, high = b.how === "qiao" && !b.far && !a.far, way = high ? (ux > 0 ? 0.9 : 2.24) : ux > 0 ? -0.12 : 3.26;
   if (b.pre) { evade(d, a); return; }
+  if ((a.gear.fx || (a.gear.pin ?? 0) > 1) && b.end !== "dodge" && !still.matches && (b.last || b.big)) { flares.push({ fx: a.gear.fx, pin: a.gear.pin ?? 0, to: d, x0: sx(a), y0: sy(a), at: clock, life: b.big ? 780 : 520, size: R * (b.big ? 2.7 : b.end === "block" ? 1.35 : 1.9) * (0.72 + 0.055 * (a.gear.pin ?? 0)), seed: Math.floor(any(999)) }); if (flares.length > 8) flares.shift(); }
   if (!b.last) { if (b.end === "hit") for (let i = 0; i < 4; i++) puff(x, y, ux * any(0.12), any(0.08) - 0.05, 6, 420, 0.5, d.side); return; }
   if (mine(b)) word(b.end === "hit" ? `yes${b.big ? " big" : ""}` : "no", b.end === "hit" ? a.side : d.side, d.id, b.end === "hit" ? tr("中") : (b.end === "block" ? tr("擋") : tr("避")) + (b.by ? ` ${b.by}` : ""), x, y - R * 2.7);
   if (a.over && a.act) d.turn = Math.max(d.turn, clock + 330); // he is behind him now, and must be turned to
@@ -157,7 +162,7 @@ function land(b: (typeof lands)[number]): void {
     d.act = b.big ? "big" : "hit"; d.long = b.big ? 900 : 420; d.vx += ux * 0.3 * heavy * ((ux < 0 ? d.X : L - d.X) < 50 ? 0.25 : 1); if (b.big) d.vz = 0.34; else if (b.how === "gang") d.vz = Math.max(d.vz, 0.1); d.swell = 0.72;
     for (let i = 0; i < 13 * heavy; i++) { const t = way + (any(1) - 0.5) * 1.7, v = 0.03 + any(0.17) * heavy; puff(x, y, Math.cos(t) * v, Math.sin(t) * v - 0.03, 4 + any(R * 0.6), 420 + any(600), 0.62, d.side); }
     if (b.big || any(1) < (crowd > 3 ? 0.22 : 0.45)) { stain("fling", x, y, b.big ? 92 : 46 + any(22), way + any(0.5) - 0.25, b.big ? 4200 : 2400, 0.85, d.side); if (b.big) { stain("sweep", x - ux * 10, y, 84, way, 900, 0.9, a.side, 60); stain("fling", x, y, 70, way - ux * 0.9, 3600, 0.7, d.side); } } else stain("fling", x, y, 26 * heavy, way + any(0.6) - 0.3, 900, 0.75, d.side, 60);
-    const own = a.gear.fx && !far ? TINT[a.gear.fx] : undefined; if (own) for (let i = 0; i < (b.big ? 22 : 11); i++) { const t = way + (any(1) - 0.5) * 2.2, v = 0.05 + any(0.16); puff(x, y, Math.cos(t) * v, Math.sin(t) * v - (own === "fire" ? 0.05 : 0.01), 2.5 + any(4.5), 360 + any(480), 0.85, own, own === "ice" || own === "thunder" ? 0.2 : 0.7); }
+    const own = a.gear.fx ? TINT[a.gear.fx] : undefined; if (own) for (let i = 0; i < (b.big ? 22 : 11); i++) { const t = way + (any(1) - 0.5) * 2.2, v = 0.05 + any(0.16); puff(x, y, Math.cos(t) * v, Math.sin(t) * v - (own === "fire" ? 0.05 : 0.01), 2.5 + any(4.5), 360 + any(480), 0.85, own, own === "ice" || own === "thunder" ? 0.2 : 0.7); }
     if (b.how !== "kuai" && !b.big && !far) stain("sweep", x - ux * 8, y, 36 * heavy, way, 420, 0.8, a.side, 50);
   } else if (b.end === "block") { // his feet plough the line
     if (d.gear.token === "mirror") for (let i = 0; i < 10; i++) { const t = way + Math.PI + (any(1) - 0.5) * 1.8, v = 0.1 + any(0.12); puff(x - ux * R, y, Math.cos(t) * v, Math.sin(t) * v, 2.5, 420, 0.95, "gold", 0.2); }
@@ -289,7 +294,7 @@ function drawSoul(c: CanvasRenderingContext2D, s: Soul, gone: number, was: [numb
   drawUnder(c, s, x, y, r);
   const t = (clock - s.since) / s.long, away = s.far === "sword" && t > 0.22 && t < 0.94, pose: Pose = { x, y, r, dir: Math.abs(s.face) < 0.18 ? 0.18 * (Math.sign(s.face) || 1) : s.face, w: s.w, reach: s.reach, bend: 0.5 + 0.5 * Math.sin(clock / 160 + s.seed), fist: s.fist, t: clock, seed: s.seed, way: s.wayWord, stamp: (clock - s.stamp) / 620, run: s.air || s.mount ? 0 : s.run, guard: s.guard , lunge: s.act && !high ? (s.act === "dodge" ? 0.3 : 1) : 0, air: Math.min(1, high / 14) };
   const on = (s.act === "gang" || s.act === "kuai" || s.act === "qiao") && (!s.far || s.far === "qi"), q = on ? edge(s.gear, pose) : undefined, tr0 = (s.trail ??= []); while (tr0.length && clock - tr0[0]!.at > 150) tr0.shift(); if (q) tr0.push({ q, at: clock });
-  if (tr0.length > 1) { const tint = s.gear.fx && TINT[s.gear.fx] ? hues[TINT[s.gear.fx]!] : hue; for (let i = 1; i < tr0.length; i++) { const a = tr0[i - 1]!, b = tr0[i]!, k = 1 - (clock - b.at) / 150; if (Math.hypot(b.q[2] - a.q[2], b.q[3] - a.q[3]) < 1.2) continue; const arc = sweep(a.q, b.q); for (const [from, col, al] of [[0.12, tint, 0.2], [0.8, hues.steel, 0.3]] as const) { c.fillStyle = col; c.globalAlpha = al * k; c.beginPath(); arc.forEach((q, j) => { if (j) c.lineTo(q[2], q[3]); else c.moveTo(q[2], q[3]); }); for (let j = arc.length - 1; j >= 0; j--) { const q = arc[j]!; c.lineTo(q[0] + (q[2] - q[0]) * from, q[1] + (q[3] - q[1]) * from); } c.fill(); } } c.globalAlpha = 1; } // the light of the blade
+  if (tr0.length > 1) { const grade = (s.gear.pin ?? 0) > 1 ? pinHue(s.gear.pin) : undefined, tint = grade ? hues[grade] : s.gear.fx && TINT[s.gear.fx] ? hues[TINT[s.gear.fx]!] : hue; for (let i = 1; i < tr0.length; i++) { const a = tr0[i - 1]!, b = tr0[i]!, k = 1 - (clock - b.at) / 150; if (Math.hypot(b.q[2] - a.q[2], b.q[3] - a.q[3]) < 1.2) continue; const arc = sweep(a.q, b.q); for (let m = 0; m < 9; m++) { const f = 0.34 + 0.66 * (m / 8), hair = Math.sin(s.seed * 7 + m * 41.7) * 0.5 + 0.5, k2 = k - hair * 0.45; if (k2 <= 0) continue; c.strokeStyle = m > 6 ? hues.steel : tint; c.globalAlpha = Math.min(0.85, k2 * (m > 6 ? 0.5 : 0.3 + 0.045 * (s.gear.pin ?? 0))); c.lineWidth = (0.8 + 2.6 * hair) * (R / 15); c.beginPath(); arc.forEach((q, j) => { const X = q[0]! + (q[2]! - q[0]!) * f, Y = q[1]! + (q[3]! - q[1]!) * f; if (j) c.lineTo(X, Y); else c.moveTo(X, Y); }); c.stroke(); } } c.globalAlpha = 1; } // the light of the blade
   if (s.gear.swift && d > 3 && s.act) for (const k of [1, 2]) lay(c, "soft", s.seed + k, hue, x - dx * k * 1.7, y - dy * k * 1.7, r * 1.15, 0, 0.3 / k); // quick shoes leave him behind twice
   drawSoulOf(c, away ? { ...s.gear, arm: undefined } : s.gear, pose, hue, hues);
   if (s.stuck) { c.strokeStyle = hue; c.lineWidth = 2.2; for (const k of [-0.5, 0.05, 0.6]) { c.globalAlpha = 0.75; c.beginPath(); c.ellipse(x, y + r * k, r * (1.35 - Math.abs(k) * 0.3), r * 0.36, -0.12, 0, 7); c.stroke(); } c.globalAlpha = 1; } // held fast
@@ -352,6 +357,7 @@ function drawField(c: CanvasRenderingContext2D, gone: number): void {
 
 // ---------- drawing ----------
 function drawStains(c: CanvasRenderingContext2D): void { for (let i = stains.length - 1; i >= 0; i--) { const p = stains[i]!, t = clock - p.at; if (t > p.life) { stains.splice(i, 1); continue; } const u = t / p.life, g = 0.45 + 0.55 * ease(t / p.pop) + 0.08 * u; lay(c, p.kind, p.k, hues[p.hue], p.x, p.y, p.r * g, p.turn, p.a * (1 - ease((u - 0.25) / 0.75)) * Math.min(1, t / 40 + 0.3)); } }
+function drawFlares(c: CanvasRenderingContext2D): void { for (let i = flares.length - 1; i >= 0; i--) { const f = flares[i]!, u = (clock - f.at) / f.life; if (u >= 1) { flares.splice(i, 1); continue; } drawFlare(c, f.fx, f.pin, u, f.x0, f.y0, sx(f.to), sy(f.to), floor(), f.size, f.seed, hues); } }
 function drawPuffs(c: CanvasRenderingContext2D): void { for (let i = puffs.length - 1; i >= 0; i--) { const p = puffs[i]!, t = clock - p.at, u = t / p.life; if (u >= 1) { puffs[i] = puffs[puffs.length - 1]!; puffs.pop(); continue; } const far = (1 - Math.exp(-t * 0.0045)) / 0.0045; lay(c, "soft", p.k, hues[p.hue], p.x + p.vx * far, p.y + p.vy * far, p.r * (1 + p.grow * u), p.k + u, p.a * (1 - u) ** 1.4); } }
 function draw(now: number): void {
   drawing = 0; if (box.hidden) return; const w = stage.clientWidth, h = stage.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1), pw = Math.round(w * dpr), ph = Math.round(h * dpr); if (field.width !== pw || field.height !== ph) { field.width = pw; field.height = ph; if (army) window.setTimeout(() => { drawUp("me"); drawUp("foe"); }, 0); } W = w; H = h;
@@ -368,13 +374,13 @@ function draw(now: number): void {
     sayOn();
     if (ending && now > ending.from && (now > ending.till || !waiting.length && !lands.some((b) => b.last))) finish();
     { const m = souls.get("me"), f = souls.get(focus), to = Math.max(0, Math.min(L - W, m ? (f && !f.down ? m.X * 0.6 + f.X * 0.4 : m.X) - W / 2 : 0)); cam += (to - cam) * (1 - Math.exp(-gone / 380)); if (L - W < 1) cam = 0; }
-    c.save(); c.translate(-cam, 0); drawLine(c); drawStains(c); drawPuffs(c); for (const s of [...souls.values()].sort((a, b) => (a.act ? 1 : 0) - (b.act ? 1 : 0))) drawSoul(c, s, dt, was.get(s.id) ?? [sx(s), sy(s)]);
+    c.save(); c.translate(-cam, 0); drawLine(c); drawStains(c); drawPuffs(c); for (const s of [...souls.values()].sort((a, b) => (a.act ? 1 : 0) - (b.act ? 1 : 0))) drawSoul(c, s, dt, was.get(s.id) ?? [sx(s), sy(s)]); drawFlares(c);
     drawCasts(c); drawNames(c); c.restore(); drawAway(c);
   }
   drawing = requestAnimationFrame(draw);
 }
 export function openArena(war = false): void {
-  tellAll(); souls.clear(); puffs.length = stains.length = 0; hosts.me.men = []; hosts.foe.men = []; hosts.me.array = hosts.foe.array = ""; army = war; over = ""; L = W; cam = 0; casts.length = 0; focus = ""; ending = undefined; front = W / 2; before = performance.now(); S.me.shown = S.foe.shown = "?"; huesAt = "?"; if (!drawing) drawing = requestAnimationFrame(draw);
+  tellAll(); souls.clear(); puffs.length = stains.length = flares.length = 0; hosts.me.men = []; hosts.foe.men = []; hosts.me.array = hosts.foe.array = ""; army = war; over = ""; L = W; cam = 0; casts.length = 0; focus = ""; ending = undefined; front = W / 2; before = performance.now(); S.me.shown = S.foe.shown = "?"; huesAt = "?"; if (!drawing) drawing = requestAnimationFrame(draw);
   end.hidden = true; end.textContent = ""; box.hidden = false; document.body.classList.remove("duelover", "dueldock"); document.body.classList.add("duel"); document.body.classList.toggle("war", war);
 }
 /** It is over, but the last blows are still to be seen: first they fall, then he does. */

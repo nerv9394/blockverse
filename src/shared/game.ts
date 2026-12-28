@@ -1,7 +1,7 @@
 // All game rules. Every change to the game goes through apply(), as a plain-data Action,
 // so the same code can later run on a host and receive actions over the network.
 import type { PerformDef } from "./skills.js";
-import { FORMS, HABIT, SEEN_THROUGH, STALE, STALE_MAX, counterOf, habitOf, waysOf, type Form, type Grade } from "./forms.js";
+import { FORMS, HABIT, SET_WAYS, WILY, SEEN_THROUGH, STALE, STALE_MAX, counterOf, habitOf, waysOf, type Form, type Grade } from "./forms.js";
 import { asYou } from "./english.js";
 import { C, DUG_TILE } from "./content.js";
 import { inPocket } from "./places.js";
@@ -18,6 +18,7 @@ import { bedPrice, npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef }
 import { QUEST_MAX, actives, addActive, dropActive, closerOf, goalText, type ActiveQuest, type QuestDef, type SecretAlt } from "./quests.js";
 import { feeling, priceTo, spurned, REMEMBER_WORDS, atEase, catchBreath, comeBack, greetAgain, grownUp, kinRules, lastStand, moveWorth, practiseAll, remember, remembers, standBeat, standIn, takePlace, type Life, type Memory, type Stand } from "./rules/kin.js";
 import { answerAbout, letFall } from "./rules/ties.js";
+import { askWay, learnWay } from "./rules/ways.js";
 import { inTalk, turnsOf, bodyOf, gist, mindRules, wonder, noteTurn, type Aside, type Learned, type Turn, type Wonder } from "./rules/minds.js";
 import { QUEST_WORDS } from "./data/quests.js";
 import type { ReactionDef, ReactionTrigger } from "./reactions.js";
@@ -510,7 +511,6 @@ export const NOTE_KINDS = ["一般", "bug", "許願"] as const;
 export interface Clan { name: string; leader: string; members: string[]; invited: string[] }
 
 /** Another art or weapon in the hand: in a fight it costs the next blow (owner 2026-12-28), and a way it does not have is given up. */
-const SIZED_MAX = 60;
 function changed(g: Game, p: Player): void { const m = p.martial!, f = g.fighter(p.id); m.streak = 0; if (!m.fight) return; m.spent = true; if (f && m.stance && !waysOf(movesOf(f)).includes(m.stance)) delete m.stance; }
 
 export class Game {
@@ -1463,6 +1463,7 @@ export class Game {
         if ((QUEST_WORDS.includes(topic.toLowerCase()) || QUEST_WORDS.includes(localize(topic)))) return this.offerQuest(p, n.def);
         const hidden = this.topicQuest(p, n.def, topic);
         if (hidden) return hidden;
+        const way = askWay(this, p, n.def, topic); if (way) { const told = say(n.def, way); this.room(p, tr("{0}向{1}打聽別人的功夫。", p.name, n.def.name)); return { ok: true, message: told }; }
         if (names(topic, tr("這裡的傳說")) || names(topic, "傳說")) { const told = askLore(this, p, n.def); if (told) { this.emit({ to: p.id, text: told, scene: true }); return { ok: true }; } }
         if (!topic) return { ok: true, message: tr("{0}\n（可以問：{1}）", say(n.def, tr("「你想問些什麼？」")), npcTopics(n.def).join("、")) };
         // an errand lies behind the word, but it is beyond him yet: say so, and by how much
@@ -2181,9 +2182,9 @@ export class Game {
     let f: Form;
     // what he can do is what his art holds; most of the time he does what he is used to
     const own = waysOf(movesOf(a)), ways = own.length > 1 ? own : FORMS, r = this.rand();
-    if (was && d.m.sized?.at(-1) !== (def?.id ?? a.id)) d.m.sized = [...(d.m.sized ?? []).filter((x) => x !== (def?.id ?? a.id)), def?.id ?? a.id].slice(-SIZED_MAX);
-    if (d.m.stance && (d.m.streak ?? 0) >= SEEN_THROUGH && ways.includes(counterOf(d.m.stance)) && r < wits) f = counterOf(d.m.stance);
-    else f = this.rand() < HABIT ? habitOf(def?.id ?? a.id, own) : ways[Math.floor(this.rand() * ways.length)]!;
+    if (was) learnWay(d.m, def?.id ?? a.id);
+    if (d.m.stance && (d.m.streak ?? 0) >= SEEN_THROUGH && ways.includes(counterOf(d.m.stance)) && r < wits * WILY) f = counterOf(d.m.stance);
+    else f = this.rand() < HABIT + wits * SET_WAYS ? habitOf(def?.id ?? a.id, own) : ways[Math.floor(this.rand() * ways.length)]!;
     m.lean = { f, left: 3 + Math.floor(this.rand() * 3) };
     if (f === was) return;
     const cue = def?.beast ? { gang: "◇ $N壓低身子，全身的力氣都撲了上來。", kuai: "◇ $N左一撲，右一撲，快得看不清。", qiao: "◇ $N繞著$n打轉，忽進忽退。" }

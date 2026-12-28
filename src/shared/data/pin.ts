@@ -11,9 +11,9 @@ export const pinOfExp = (exp: number): number => step(exp, PIN_EXP);
 export const pinOfNpc = (n: NpcDef): number => pinOfExp(n.exp ?? 0);
 const DAMAGE = [16, 24, 32, 40, 48, 56, 66, 9999] as const, ARMOR = [2, 4, 7, 11, 16, 22, 30, 9999] as const, PRICE = [40, 200, 900, 3_000, 10_000, 40_000, 200_000, 9e9] as const;
 /** Things that stand above all others of their kind. */
-const TOP = new Set(["誅仙劍", "番天印", "如意金箍棒", "生死簿"]);
+const TOP = new Set(["誅仙劍", "番天印", "如意金箍棒", "生死簿"]), TOP_IDS = new Set(["zhuxianjian", "fantianyin"]); // (by id as well: names are put into the reader's language)
 export function pinOfItem(it: ItemDef): number {
-  if (it.hide !== undefined) return it.hide; if ([...TOP].some((x) => it.name.endsWith(x))) return 8; if (it.piece) return Math.max(1, 8 - it.piece); // (a likeness of the first rank is 紅)
+  if (it.hide !== undefined) return it.hide; if (TOP_IDS.has(it.base ?? it.id) || [...TOP].some((x) => it.name.endsWith(x))) return 8; if (it.piece) return Math.max(1, 8 - it.piece); // (a likeness of the first rank is 紅)
   const base = it.weapon ? step(it.weapon.damage, DAMAGE) : it.armor ? step(it.armor * (it.slot ? 2 : 1), ARMOR) : step(it.price ?? 0, PRICE);
   return Math.min(7, it.story ? Math.max(it.weapon || it.armor ? base + 1 : base, 3) : base);
 }

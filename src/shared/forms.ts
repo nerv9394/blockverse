@@ -40,8 +40,8 @@ export function habitOf(id: string, ways: readonly Form[]): Form {
   const all = ways.length ? ways : FORMS; let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   return all[(h >>> 3) % all.length]!;
 }
-/** How often he does. */
-export const HABIT = 0.55;
+/** How often he does; the greater the master the more he is what he is (owner 2026-12-28), and how much of his wits goes into turning on one who keeps to one way. */
+export const HABIT = 0.5, SET_WAYS = 0.35, WILY = 0.5;
 /** The same 絕招 again in one fight: he has seen it. Less each time, down to this many times. */
 export const STALE = 12;
 export const STALE_MAX = 3;

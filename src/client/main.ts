@@ -61,6 +61,7 @@ import { drawAtlas, type View as Sight } from "./atlas.js";
 import { answersHere, helpLevel, riddleHere, spoken, thoughtOut, waysFor, WISE_PAY, type Riddle } from "../shared/rules/riddle.js";
 import { choiceLacks, taleAsks, taleChoices, timeLeft, untilNight } from "../shared/rules/tale.js";
 import { FINDS } from "../shared/rules/rogue.js";
+import { canTell, unsized, wayTopic } from "../shared/rules/ways.js";
 import { estimate, gapOf, sizeUp } from "../shared/rules/party.js";
 import { banText, dareName, dareTerms, dareTitle, dareable, sized } from "../shared/rules/dare.js";
 import { glimpse, plainSaid, promptSmall, type Said } from "../shared/mindtalk.js";
@@ -1315,11 +1316,13 @@ function rumourChips(): void {
   }).join("") + "\n" + tr("（每天換一批）") : tr("近來江湖上很安靜，沒有什麼你還沒聽過的事。");
   setChips([subBack(questChips)]);
 }
+/** How the foe of an errand fights, if one can tell, else who would know. */
+function foeWay(n: NpcDef): string { const him = game.fighter(n.id), mine = game.fighter(ME); return him && mine ? sizeUp(mine, him, n.id) : ""; }
 /** Straight out: whom to ask and where he is, and what to look up (rules/whom.ts). */
 function pointers(q: QuestDef, x: ActiveQuest, brief = false): string {
   const book = x.progress || brief ? undefined : chapterOf(q), way = "bring" in q.goal && !game.questReady(me(), x) ? wayTo(q.goal.bring.item) : {};
   return whomToAsk(game, me(), q, x).map((w) => { const at = tr("座標 {0}，{1}", coordText(w.x, w.y), bearing(w.x, w.y)), night = w.npc.night === true ? tr("（他夜裡才出來。）") : "";
-    return "\n" + (w.for === "word" ? (w.topic ? tr("➤ 去問{0}（{1}），提「{2}」。", w.npc.name, at, w.topic) : tr("➤ 回去再問問{0}（{1}）。", w.npc.name, at)) : w.for === "art" ? tr("➤ 去跟{0}學「{1}」，練到 {2} 級（{3}）。", w.npc.name, C.skills.get(w.art!.id)!.name, w.art!.lv, at) : w.for === "drop" ? tr("➤ 打{0}可以得到（{1}）。", w.npc.name, at) : w.for === "foe" ? tr("➤ {0}在{1}。", w.npc.name, at) : w.for === "ware" ? tr("➤ {0}有賣（{1}）。", w.npc.name, at) : tr("➤ 去找{0}交差（{1}）。", w.npc.name, at)) + night; }).join("")
+    return "\n" + (w.for === "word" ? (w.topic ? tr("➤ 去問{0}（{1}），提「{2}」。", w.npc.name, at, w.topic) : tr("➤ 回去再問問{0}（{1}）。", w.npc.name, at)) : w.for === "art" ? tr("➤ 去跟{0}學「{1}」，練到 {2} 級（{3}）。", w.npc.name, C.skills.get(w.art!.id)!.name, w.art!.lv, at) : w.for === "drop" ? tr("➤ 打{0}可以得到（{1}）。", w.npc.name, at) : w.for === "foe" ? tr("➤ {0}在{1}。", w.npc.name, at) + foeWay(w.npc) : w.for === "ware" ? tr("➤ {0}有賣（{1}）。", w.npc.name, at) : tr("➤ 去找{0}交差（{1}）。", w.npc.name, at)) + night; }).join("")
     + (way.dig ? "\n" + tr("➤ 挖{0}就有。", way.dig) : "") + (way.make ? "\n" + tr("➤ 可以自己做（動手）。") : "") + (book ? "\n" + tr("➤ 想不通就上網找：《{0}》「{1}」。", book.book, book.title) : "");
 }
 /** A search for the chapter, in a page of its own. */
@@ -3164,6 +3167,7 @@ function mainChips(): Chip[] {
   if (m.fight) {
     // a 絕招 is coming: how to meet it, before anything else
     if (game.fighter(m.fight.target)?.m.windup) for (const [how, label] of [["block", tr("招架")], ["evade", tr("閃避")], ["rush", tr("搶攻")]] as const) now.push({ label, cls: m.answer === (how === "evade" ? "dodge" : how) ? "primary answer" : "fight", onTap: () => run(how) });
+    if (game.fighter(m.fight.target)?.m.windup) now.push({ label: tr("招式…"), cls: "fight", onTap: () => { menuTitle = tr("招式"); setChips([...stanceChips(m, m.exp < RINGED), ...performsOf(m).filter((pf) => (m.skills[pf.skill]?.lv ?? 0) >= pf.p.minLevel).map((pf): Chip => ({ label: ofForm(pf.p.name, pf.p), cls: "fight", onTap: () => { run(`perform ${pf.p.name}`); showMain(); } })), back]); } });
     else {
       // 剛 快 巧, each with what it beats; tapped again, one fights as it comes
       // (the one that beats what he does now is marked for a beginner)
@@ -3329,9 +3333,9 @@ function dreamChips(p: Player, m: Martial): Chip[] {
   const out0: Chip = { label: tr("醒來"), cls: "back", onTap: () => { act({ type: "dream", player: ME, op: "wake" }); } };
   if (p.dream!.page < 0) return [...DREAM_KITS.map((k): Chip => ({ label: tr(k.take), cls: "fight", onTap: () => { for (const c of [...liveEl.children]) c.remove(); act({ type: "dream", player: ME, op: "next", id: k.id }); } })), out0];
   if (p.dream!.page) return [{ label: p.dream!.page < DREAM_SIGHTS.length ? tr("往下掉") : tr("睜開眼睛"), cls: "primary", onTap: () => { for (const c of [...liveEl.children]) c.remove(); act({ type: "dream", player: ME, op: "next" }); } }, ...(p.dream!.page < DREAM_SIGHTS.length ? [out0] : [])];
-  if (m.fight && game.fighter(m.fight.target)?.m.windup) return [...(["block", "dodge", "rush"] as const).map((how): Chip => ({ label: how === "block" ? tr("招架") : how === "dodge" ? tr("閃避") : tr("搶攻"), cls: m.answer === how ? "stance on" : "fight", onTap: () => { act({ type: "answer", player: ME, how }); showMain(); } })), out0];
-  const kit = DREAM_KITS.find((k) => k.weapon === m.wield) ?? DREAM_KITS[0]!;
   const ways = stanceChips(m, true); while (ways.length < 3) ways.push({ label: "", cls: "gap", onTap: () => {} });
+  if (m.fight && game.fighter(m.fight.target)?.m.windup) return [...(["block", "dodge", "rush"] as const).map((how): Chip => ({ label: how === "block" ? tr("招架") : how === "dodge" ? tr("閃避") : tr("搶攻"), cls: m.answer === how ? "stance on" : "fight", onTap: () => { act({ type: "answer", player: ME, how }); showMain(); } })), out0, ...ways, { label: "", cls: "gap", onTap: () => {} }];
+  const kit = DREAM_KITS.find((k) => k.weapon === m.wield) ?? DREAM_KITS[0]!;
   return [...ways, ...performsOf(m).slice(0, 3).map((x, i): Chip => ({ label: ofForm(tr(kit.short[i] ?? x.p.name), x.p), cls: "fight", onTap: () => { run(`perform ${x.p.name}`); showMain(); } })), out0];
 }
 let dreamPage = -1;
@@ -3358,6 +3362,7 @@ function deckChips(): Chip[] {
   if (!p?.character) return [];
   const now = mainChips();
   // (in a dream there is no second row of breath and medicine, so his ways stand above and his arts below)
+  if (p.dream && !p.dream.page && p.martial?.fight && now.length === 8) return now;
   if (p.dream && !p.dream.page && p.martial?.fight && now.length === 7) return [...now.slice(0, 3), now[6]!, ...now.slice(3, 6), { label: "", cls: "gap", onTap: () => {} }];
   const top: Chip[] = [];
   let used = 0;
@@ -3491,6 +3496,11 @@ function lookOf(it?: ItemDef): ReturnType<typeof gearOfPlayer> {
   const worn = wornIds(m).filter((x) => p.inventory[x] > 0).map((x) => C.items.get(x)!).filter((x) => x && !(it && !it.weapon && slotOf(x) === slotOf(it)));
   return gearOfPlayer(p.character!.race, held?.weapon, it && !it.weapon ? [...worn, it] : worn, held);
 }
+/** What he can strike with it, a move for each way, for the wooden man (look.ts). */
+function drillOf(it?: ItemDef): { way: Form; name: string }[] {
+  const f = game.fighter(ME); if (!f) return []; const own = movesOf(it?.weapon ? { ...f, weapon: { ...it.weapon, name: it.name } as Fighter["weapon"] } : f);
+  return waysOf(own).map((way) => ({ way, name: moveLabel(own.filter((x) => formOf(x) === way), way).replace("\n", "　") }));
+}
 /** What the next menu shows of one's looks. */
 let lookNext: Parameters<typeof showLook>[0] = [];
 /** 裝備…: weapons and armour you carry, to take up or put away. */
@@ -3510,7 +3520,7 @@ function gearChips(): void {
   if (!on.length && !off.length) out(tr("你身上沒有兵器或護甲。沒錢買的話，鐵匠鋪的張鐵匠常常缺人跑腿，說不定肯拿兵器當工錢。"), "sys");
   const g = gearOf(p);
   popNote = [tr("護甲 {0}", g.armor), givesText(g.gives), ...g.sets.map((x) => tr("套裝「{0}」{1} 件", x.set.name, x.n))].filter(Boolean).join("　");
-  lookNext = [{ gear: lookOf(), label: "" }];
+  lookNext = [{ gear: lookOf(), label: "", ways: drillOf() }];
   setChips([...sec(tr("用著（按一下收起）"), on), ...sec(tr("帶著（按一下用上）"), off), ...sec(tr("淬煉（{0}塊鑌鐵）", p.inventory[ORE] ?? 0), better), subBack(martialChips)]);
 }
 /** 淬煉 a thing one grade higher: offered beside a smith, or to someone who can do it alone. */
@@ -3731,7 +3741,7 @@ function itemChips(id: string): void {
   away.push({ label: tr("放下"), onTap: keep(`drop ${name}`) });
   chips.push(p.keep?.includes(id) ? { label: tr("不再保留"), onTap: keep(`unkeep ${name}`) } : { label: tr("保留"), onTap: keep(`keep ${name}`) });
   chips.push({ label: tr("鑑定"), onTap: () => identify(id) });
-  if (it.weapon || it.armor !== undefined) lookNext = m.wield === id || isWorn(m, id) ? [{ gear: lookOf(), label: tr("現在") }] : [{ gear: lookOf(), label: tr("現在") }, { gear: lookOf(it), label: tr("換上") }];
+  if (it.weapon || it.armor !== undefined) lookNext = m.wield === id || isWorn(m, id) ? [{ gear: lookOf(), label: "", ways: drillOf() }] : [{ gear: lookOf(), label: tr("現在"), ways: drillOf() }, { gear: lookOf(it), label: tr("換上"), ways: drillOf(it) }];
   setChips([...sec(tr("用"), use), ...sec(tr("交出去"), away), ...sec(tr("其他"), chips), subBack(it.piece ? () => onePiece(id) : bagChips)]);
 }
 
@@ -3853,6 +3863,7 @@ function npcChips(n: NpcDef, group?: string): void {
   // the newcomer's next step may be one that is asked for by a word
   const step = heldHere.length ? undefined : nextGuide();
   if (step?.askTopic && step.giver === n.id && !actives(m.quests).length) quests.push({ label: tr("問{0}", topicOf(step)), cls: "primary", onTap: done(`ask ${n.name} about ${topicOf(step)}`) });
+  for (const x of unsized(game, me())) if (canTell(n, x)) quests.push({ label: tr("問{0}", wayTopic(x.foe)), cls: x.giver === n.id ? "primary" : "", onTap: keep(`ask ${n.name} about ${wayTopic(x.foe)}`) });
   const asks: Chip[] = npcTopics(n).filter((t) => !quests.some((c) => c.label === tr("問{0}", t))).map((t) => ({ label: tr("問{0}", t), onTap: keep(`ask ${n.name} about ${t}`) }));
   if (tellsLore(game, n)) asks.push({ label: tr("問{0}", tr("這裡的傳說")), onTap: keep(`ask ${n.name} about ${tr("這裡的傳說")}`) });
   // anything else you heard of: type it after the name

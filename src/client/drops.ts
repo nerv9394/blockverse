@@ -23,7 +23,7 @@ const COUNT: Record<Kind, number> = { wet: 6, soft: 5, fling: 5, sweep: 3 }, pla
 /** One of them in a colour. */
 export function drop(kind: Kind, k: number, hue: string): HTMLCanvasElement {
   const i = Math.abs(Math.floor(k)) % COUNT[kind], key = kind + i, had = dyed.get(key + hue); if (had) return had;
-  let m = plates.get(key); if (!m) plates.set(key, (m = MAKE[kind](i + 1))); const c = document.createElement("canvas"); c.width = m.width; c.height = m.height; const g = c.getContext("2d")!; g.drawImage(m, 0, 0); g.globalCompositeOperation = "source-in"; g.fillStyle = hue; g.fillRect(0, 0, c.width, c.height); if (dyed.size > 90) dyed.clear(); dyed.set(key + hue, c); return c;
+  let m = plates.get(key); if (!m) plates.set(key, (m = MAKE[kind](i + 1))); const c = document.createElement("canvas"); c.width = m.width; c.height = m.height; const g = c.getContext("2d")!; g.drawImage(m, 0, 0); g.globalCompositeOperation = "source-in"; g.fillStyle = hue; g.fillRect(0, 0, c.width, c.height); if (dyed.size > 240) dyed.clear(); dyed.set(key + hue, c); return c;
 }
 /** Laid on the page, `r` half its width, turned by `a`. */
 export function lay(c: CanvasRenderingContext2D, kind: Kind, k: number, hue: string, x: number, y: number, r: number, a: number, alpha: number, flat = 1): void {

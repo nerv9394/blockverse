@@ -649,8 +649,10 @@ the same way he picks what beats it, nearly half the time. A change in battle co
   in a line with ◇ (never its name). One who thinks (more 經驗, beasts half) turns to what beats a player who has kept to one way for 4 rounds.
 - **猜拳 and 招式 are one** (owner 2026-12-28: 「猜拳與招式合拼會不會比較好，玩家要戰前找相克」): the way belongs to the move, never to the art. A player strikes only the ways that the moves of the art in hand
   hold (`movesOf`, `waysOf`; of 89 arts 34 hold three, 49 two, 6 one); 絕招 have ways of their own and can make up what is missing; 招架 輕功 內功 have none. The plain arts hold all three (`Move.way`, `Move.name`), so no
-  beginner is without an answer. Another art or weapon may be taken up in a fight for the price of the next blow (`changed` in game.ts, 換武功). Everyone has a habit (`habitOf`, 55 % of the time; the same for the same NPC):
+  beginner is without an answer. Another art or weapon may be taken up in a fight for the price of the next blow (`changed` in game.ts, 換武功). Everyone has a habit (`habitOf`; the same for the same NPC):
   估量 tells it of one not above twice your 經驗 or once fought (`Martial.sized`), and whether your art beats it (`sizeUp`).
+  The greater the master the more he keeps to his habit (`HABIT`, `SET_WAYS`: 50 to 76 %) and the less he turns on one who repeats himself (`WILY`). It can be found out by asking (rules/ways.ts, 問{0}的路數): whoever sent
+  one after him, whoever teaches, and his enemies. The arts of the dream (上清劍訣, 春秋刀法, 火尖槍法) hold all three ways.
   The edge is now 30 % to hit and 25 % harm (`EDGE_HIT`, `EDGE_DMG`); below 2,000 經驗 being beaten counts for 0.4 of it. Measured at an even fight: beating him always 80 to 95 %, beaten always 15 to 40 %,
   as it comes 63 to 78 %, with an art that lacks one way 73 to 95 %. The figures of 15 % and 12 % and those in the lines around are from before.
 - The same 絕招 again in one fight is worth 12 points less each time, down to 36 (`Martial.used`).

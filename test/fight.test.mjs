@@ -103,7 +103,7 @@ test("剛 快 巧: each beats one and loses to one; the edge is felt both ways; 
   assert.ok(rate("kuai", "gang") > rate("gang", "gang") * 1.08 && rate("qiao", "gang") < rate("gang", "gang") * 0.95);
   delete m.stance;
   // he leans one way, tells of it, and changes; by himself a player keeps to none
-  const seen = new Set(); let told = 0; for (let i = 0; i < 60; i++) { for (const e of tick()) if (/沉腰坐馬|步子一緊|虛虛實實/.test(e.text)) told++; if (n.m.lean) seen.add(n.m.lean.f); }
+  const seen = new Set(); let told = 0; for (let i = 0; i < 260; i++) { for (const e of tick()) if (/沉腰坐馬|步子一緊|虛虛實實/.test(e.text)) told++; if (n.m.lean) seen.add(n.m.lean.f); }
   assert.equal(seen.size, 3); assert.ok(told >= 3);
   // who keeps to one way against a clever man is seen through
   assert.ok(g.apply({ type: "stance", player: "p", form: "gang" }, 0).ok); let against = 0, all = 0; for (let i = 0; i < 300; i++) { tick(); if (!n.m.lean) continue; all++; if (n.m.lean.f === counterOf("gang")) against++; }
@@ -185,4 +185,14 @@ test("what is not in the art in hand cannot be struck; another art may be taken 
   // his habit is his own, and known of one not far above you or once fought
   const him = g.npcs.get("huyanzhuo"); assert.equal(habitOf("huyanzhuo", FORMS), habitOf("huyanzhuo", FORMS));
   m.exp = 1000; m.sized = []; assert.match(sizeUp(g.fighter("p"), g.fighter(him.id), "huyanzhuo"), /看不出/); m.sized = ["huyanzhuo"]; assert.match(sizeUp(g.fighter("p"), g.fighter(him.id), "huyanzhuo"), /他慣用/);
+});
+
+test("one may ask how a foe fights: whoever teaches or sent one after him can say, and then it is known", async () => {
+  const { unsized, canTell, wayTopic } = await import("../dist/shared/rules/ways.js");
+  const q = C.quests.list().find((x) => "kill" in x.goal && (C.npcs.get(x.goal.kill.npc)?.exp ?? 0) > 200_000 && C.npcs.get(x.giver) && !C.npcs.get(x.giver).tale), foe = C.npcs.get(q.goal.kill.npc);
+  const g = new Game("ask", 53); g.addPlayer("p", "p"); g.apply({ type: "create", player: "p", name: "阿試", race: "human", gender: "male", roll: 5, total: true }, 0);
+  const p = g.players.get("p"), m = p.martial; m.quests = { done: {}, list: [{ id: q.id, progress: 0 }] }; m.exp = 1000;
+  const n = g.npcs.get("wangjiaotou"); p.x = n.x; p.y = n.y; const x = unsized(g, p)[0]; assert.equal(x?.foe.id, foe.id); assert.ok(canTell(C.npcs.get("wangjiaotou"), x)); assert.ok(canTell(C.npcs.get(q.giver), x));
+  const r = g.apply({ type: "ask", player: "p", target: "王教頭", topic: wayTopic(foe) }, 0); assert.ok(r.ok); assert.match(r.message, /慣用/); assert.ok(m.sized.includes(foe.id)); assert.equal(unsized(g, p).length, 0);
+  assert.doesNotMatch(g.apply({ type: "ask", player: "p", target: "王教頭", topic: "天氣的路數" }, 0).message, /慣用/);
 });

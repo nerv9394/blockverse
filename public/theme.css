@@ -429,7 +429,10 @@ body:is([data-sky="dusk"], [data-sky="night"]) { --pin1: #fff; --pin2: #f0d062; 
 /* What is seen of famous gear in a fight and on the 裝備 page (data/looks.ts, client/soul.ts): each a little colour in the ink, paler by night */
 :root, body { --fx-fire: #c4622a; --fx-ice: #4f8bb0; --fx-thunder: #6f5fb0; --fx-dragon: #2c7d68; --fx-gold: #b08428; --fx-blood: #8f2a22; --fx-wind: #73858a; }
 body:is([data-sky="dusk"], [data-sky="night"]) { --fx-fire: #f0955c; --fx-ice: #9fd0ea; --fx-thunder: #b9adf0; --fx-dragon: #7fd0b2; --fx-gold: #e6c070; --fx-blood: #e07a6c; --fx-wind: #b7c6ca; }
-#look { display: block; width: 100%; height: 132px; margin: 2px 0 6px; }
+#look { display: block; width: 100%; flex: 1 1 0; height: 0; min-height: 190px; margin: 2px 0 6px; }
+/* with one's looks on it the menu is the whole screen (owner 2026-12-28: 「full screen 吧，沒必要用一半」): the practice ground above, what one carries below; only the dock stays */
+.popup:has(#look:not([hidden])) { top: 0 !important; height: auto !important; max-height: none !important; border-radius: 0; box-shadow: none; padding-top: calc(8px + env(safe-area-inset-top)); z-index: 45; }
+.popup:has(#look:not([hidden])) .pophead::before { display: none; } .popup:has(#look:not([hidden])) > :not(#look):not(#popChips) { flex: none; } .popup:has(#look:not([hidden])) #popChips { flex: 0 1 auto; max-height: 42%; }
 #look[hidden] { display: none; }
 /* a move and, under it, the way it goes and what that beats (owner 2026-12-28: 猜拳 and 招式 are one) */
 .chips .chip.two { white-space: pre-line !important; line-height: 1.3; font-size: 14px; padding: 3px 2px; text-overflow: clip; } .chips .chip.two::first-line { font-size: 15px; font-weight: 600; } html:lang(en) .chips .chip.two { font-size: 12px; line-height: 1.15; } html:lang(en) .chips .chip.two::first-line { font-size: 12.5px; }

@@ -58,6 +58,8 @@ export interface SkillDef {
   /** Texts for a dodge ($n dodges) or a parry ($n parries, $w the defender's weapon). */
   dodge?: string[];
   parry?: string[];
+  /** Of the arts of the bare hand, which kind, where it is not the fist (for the lists only). */
+  hand?: "palm" | "leg" | "grip" | "throw";
   /** A skill outside fighting (技藝): 工藝, 醫術, 讀書識字, 巧技 and the arts built on them. Every family works the same:
    *  a basic skill and advanced ones on it, learnt from teachers, raised by use; the level that counts is the
    *  advanced one plus half the basic (like 武功); never enabled. */

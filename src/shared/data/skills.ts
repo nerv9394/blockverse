@@ -125,7 +125,7 @@ export const SKILLS: SkillDef[] = [
   { id: "qingxinjue", name: "清心訣", basic: ["force"] },
   // 臥虎溝: 鐵面金剛 沙龍
   {
-    id: "jingangzhang", name: "金剛掌", basic: ["unarmed", "parry"],
+    id: "jingangzhang", hand: "palm", name: "金剛掌", basic: ["unarmed", "parry"],
     performs: [{ name: "鐵面金剛", minLevel: 30, neili: 50, dmg: 35, stun: 1, text: "$N臉色一沉，鐵青如面具，使出絕招「鐵面金剛」，雙掌如兩扇鐵門般拍向$n！" }],
     moves: [
       { text: "$N沉肩墜肘，一招「金剛開山」，右掌直推$n的$l。", dmg: 20 },
@@ -166,7 +166,7 @@ export const SKILLS: SkillDef[] = [
   // 妖怪 sides: the 畫皮 ghost's art of a painted skin (修士), and 白骨夫人's claws
   { id: "huapishu", name: "畫皮術", aliases: ["畫皮"], art: true, cultivator: true, disguise: 15 },
   {
-    id: "baiguzhua", name: "白骨爪", basic: ["unarmed", "parry"],
+    id: "baiguzhua", hand: "grip", name: "白骨爪", basic: ["unarmed", "parry"],
     performs: [{ name: "解屍化影", minLevel: 40, neili: 60, hits: 3, hit: 15, text: "$N身形一散，化作三道白影，三隻白骨森森的手爪同時抓向$n！" }],
     moves: [
       { text: "$N五指箕張，指尖泛著慘白的光，抓向$n的$l。", hit: 20 },
@@ -293,7 +293,7 @@ export const SKILLS: SkillDef[] = [
   },
   // 《三俠五義》 鄧車 神手大聖 (襄陽王府, a 邪派 line)
   {
-    id: "dashengqinna", name: "大聖擒拿手", basic: ["unarmed", "parry"],
+    id: "dashengqinna", hand: "grip", name: "大聖擒拿手", basic: ["unarmed", "parry"],
     performs: [{ name: "神手摘星", minLevel: 40, neili: 60, hits: 2, hit: 25, stun: 2, text: "$N身形一晃，雙手如鉤，一招「神手摘星」，連拿$n兩處要穴！" }],
     moves: [
       { text: "$N五指如鉤，扣向$n的$l。", hit: 20 },
@@ -391,7 +391,7 @@ export const SKILLS: SkillDef[] = [
     parry: ["$n的$w一撥，把這一招鉤到了外門。"],
   },
   {
-    id: "jiaojiaxiangpu", name: "焦家相撲", basic: ["unarmed", "dodge"],
+    id: "jiaojiaxiangpu", hand: "throw", name: "焦家相撲", basic: ["unarmed", "dodge"],
     performs: [{ name: "三代傳家跤", minLevel: 30, neili: 40, hit: 20, dmg: 25, stun: 2, text: "$N不知怎麼已經貼到$n懷裡，腳下一別，腰上一擰，$n眼前天地倒轉，$l重重摔在地上！" }],
     moves: [
       { text: "$N搭住$n的手腕順勢一帶，肩頭撞向$n的$l。", dmg: 16 },
@@ -421,7 +421,7 @@ export const SKILLS: SkillDef[] = [
     parry: ["$n袒著胸膛，硬生生受了這招，竟然紋絲不動。"],
   },
   {
-    id: "yanqingpu", name: "燕青撲", basic: ["unarmed", "dodge"],
+    id: "yanqingpu", hand: "throw", name: "燕青撲", basic: ["unarmed", "dodge"],
     // 《水滸傳》第七十四回, 燕青智撲擎天柱
     performs: [{ name: "智撲擎天柱", minLevel: 30, neili: 40, hit: 25, dmg: 30, stun: 2, text: "$N忽地搶到$n懷裡，右手扭住$n，左手插入胯下，用肩胛頂住胸脯，直托起來，正是一招「智撲擎天柱」，把$n頭重腳輕地摜了下去！" }],
     moves: [
@@ -435,7 +435,7 @@ export const SKILLS: SkillDef[] = [
   { id: "yuhuanbu", name: "玉環步", basic: ["dodge"],
     dodge: ["$n腳下踩著玉環步，身子一轉，輕輕巧巧避了開去。", "$n踉踉蹌蹌，似醉非醉，這招卻落了空。"] },
   {
-    id: "yuanyangjiao", name: "鴛鴦腳", basic: ["unarmed", "parry"],
+    id: "yuanyangjiao", hand: "leg", name: "鴛鴦腳", basic: ["unarmed", "parry"],
     performs: [{ name: "醉打", minLevel: 30, neili: 40, hits: 2, dmg: 20, text: "$N假裝酒醉，身子一晃，忽然左腳一起、右腳跟上，正是一對「鴛鴦腳」，連踢$n兩腳！" }],
     moves: [
       { text: "$N先把拳頭在$n臉上虛影一影，忽地轉身，右腳飛起，踢向$n的$l。", hit: 15 },
@@ -1019,7 +1019,7 @@ export const SKILLS: SkillDef[] = [
     parry: ["$n輕輕一轉，這招像打在水上。"],
   },
   {
-    id: "taiyuejiao", name: "泰嶽爭跤", basic: ["unarmed", "parry"],
+    id: "taiyuejiao", hand: "throw", name: "泰嶽爭跤", basic: ["unarmed", "parry"],
     performs: [{ name: "三年無對", minLevel: 30, neili: 45, dmg: 45, text: "$N挺起九尺長的身子，一招「三年無對」，像一座山一樣壓向$n！" }],
     moves: [
       { text: "$N張開兩隻蒲扇大手，抓向$n的$l。", hit: 15, dmg: 3 },
@@ -1039,7 +1039,7 @@ export const SKILLS: SkillDef[] = [
     parry: ["$n長臂一搭，把來招撥到了背後。"],
   },
   {
-    id: "fengsengzhang", name: "瘋僧掌", basic: ["unarmed", "dodge"],
+    id: "fengsengzhang", hand: "palm", name: "瘋僧掌", basic: ["unarmed", "dodge"],
     performs: [{ name: "伸腿瞪眼丸", minLevel: 50, neili: 75, hits: 2, hit: 25, stun: 2, text: "$N從身上搓下一粒黑泥丸，一招「伸腿瞪眼丸」，彈進$n嘴裡，$n兩腿一伸，兩眼一瞪！" }],
     moves: [
       { text: "$N破扇子一搧，拍向$n的$l。", hit: 20 },
@@ -1049,7 +1049,7 @@ export const SKILLS: SkillDef[] = [
     dodge: ["$n東倒西歪，偏偏每一招都差了一點。"],
   },
   {
-    id: "bajiaozhang", name: "芭蕉仙掌", basic: ["unarmed", "parry"], cultivator: true,
+    id: "bajiaozhang", hand: "palm", name: "芭蕉仙掌", basic: ["unarmed", "parry"], cultivator: true,
     performs: [{ name: "十試", minLevel: 50, neili: 90, hits: 3, hit: 15, dmg: 20, text: "$N袒著肚皮，搖著芭蕉扇，一招「十試」，$n眼前十種幻象，躲過這個，躲不過那個！" }],
     moves: [
       { text: "$N扇子一合，敲向$n的$l。", hit: 18, dmg: 3 },

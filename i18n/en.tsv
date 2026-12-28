@@ -923,6 +923,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0} 月 {1} 日	{1}/{0}
 {0} 步	{0} steps
 {0} 級・{1}	Level {0}, {1}
+{0} 級，再 {1} 點熟練升級。	 Level {0}, {1} points of practice to the next.
 {0} 點心得（日後打鬥時慢慢化成經驗）	{0} insight (it turns into experience little by little as you fight)
 {0} 點正氣	{0} righteousness
 {0} 點潛能	{0} potential
@@ -1242,6 +1243,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}聽說了，對你添了幾分好感。	Word of it has reached {0}: you stand a little better there.
 {0}聽說了，對你添了幾分惡感。	Word of it has reached {0}: you stand a little worse there.
 {0}胸口的銅片叮噹落地，再也不動了。你闖過了第 {1} 尊！得到{2}。	The bronze plate drops ringing from the chest of {0}, and it moves no more. You have passed bronze man no. {1}! You get {2}.
+{0}能教的你都學會了，去找更高明的人。	You have learnt all {0} can teach. Look for someone better.
 {0}脫下龍袍，走下了龍椅。	{0} takes off the dragon robe and steps down from the throne.
 {0}脫口而出：「怕賒帳的！」	{0} answers at once: "People who buy on credit!"
 {0}腳下一軟，倒在地上，暈了過去。	{0}'s legs give way; {0} falls to the ground, unconscious.
@@ -1317,6 +1319,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}點點頭：「老樣子，一天過一天。」	{0} nods: "Same as ever, one day and then the next."
 {0}（{1} 塊，{2}%）	{0} ({1} steel, {2}%)
 {0}（{1} 樣）…	{0} ({1})…
+{0}（{1} 級）	{0} (level {1})
 {0}（{1}）	{0} ({1})
 {0}（{1}）・經驗 {2}	{0} ({1}) · {2} experience
 {0}（{1}）：直接打字；指令前面加 /	{0} ({1}): just type; commands need a / in front
@@ -7143,7 +7146,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你什麼也沒有聽見。等公子在上面朝你招手，你才把梯子搬回去。先生下來的時候，摸了摸你的頭：「做得好。以後別人要是叫你搬梯子，先想一想。」	You hear nothing. Only when your young master beckons do you bring the ladder back. As he comes down the master pats your head. "Well done. But if anybody else asks you to move a ladder, think first."
 你什麼也沒有說。村裡人問：「你們家小少爺怎麼這麼黑？」你說，曬的。他還沒有滿月。	You say nothing to anybody. "Why's your little master so black?" they ask in the village. It's the sun, you say. He is not yet a month old.
 你什麼也沒說，只抬了抬手。東郭先生閉上了眼睛。	You say nothing. You only lift a hand. Master Dongguo has shut his eyes.
-你什麼武功都還沒學過。去武館找王教頭吧。	You haven't learnt any martial arts yet. Go to the martial hall and find Instructor Wang.
+你什麼武功都還沒學過。去武館找王教頭吧。	You have not learnt anything yet. Go to Instructor Wang at the martial hall.
 你什麼都說了。十三年，第一次說出來，說得自己都不認得自己的聲音。他聽完，站起來，對你作了一個揖，那隻空袖子，垂到了地上。「所以，我才來的。」他說。	You told him everything. For the first time in thirteen years you spoke of it, and did not know your own voice. When he had heard it he rose, and bowed to you, and that empty sleeve touched the ground. "That is why I came," he said.
 你今天敗過一次，氣還沒順過來，明天再來會他。（不想等的話，可以在「任務」裡把難度改成「平」）	You lost once today and are still short of breath. Face him again tomorrow. (To go on at once, make it Plain under Errands.)
 你付了 {0} 文，坐上轎子往{1}去。轎子一顛一顛的，要走好一陣子。（halt 可以下轎）	You pay {0} coins and take a sedan towards {1}. The sedan bobs and sways; it'll be a good while.(halt to get out)
@@ -8099,6 +8102,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你的實戰經驗不夠，再學也學不進去。（跟人比試、打野獸或做任務可以累積經驗）	You haven't enough real fighting experience; you can't take in any more. (Bouts with people, fighting beasts or doing errands build experience)
 你的實戰經驗不夠，再練都沒有進展。（跟人比試、打野獸或做任務可以累積經驗）	You haven't enough real fighting experience; practise all you like, you won't progress. (Bouts with people, fighting beasts or doing errands build experience)
 你的實戰經驗不夠，怎麼讀都讀不懂。	You haven't enough real fighting experience; however much you read, it won't sink in.
+你的實戰經驗還不夠，先去歷練。	You have not fought enough yet. Go and gain experience first.
 你的差事是寫名冊。每一仗打完，誰到了，誰沒有到，你拿筆在名字上做記號。征遼的時候，一百零八個將領，一個也沒有劃掉過。這次是去江南打方臘，他占了八州二十五縣。大家坐船過江，有人說：「打完這一仗，就可以回家了。」	Yours is the roll. After every battle you mark who is there and who is not. In the Liao war you never had to strike out one of the hundred and eight captains. This time it is Fang La in the South, who holds eight prefectures and twenty-five counties. "When this is over we can go home," somebody says as you cross the Great River.
 你的差事是擦架子，不是擦劍，劍沒有人敢擦。教主坐在八卦臺上，今天早上他把道袍理了又理。你知道他在等誰。他們三個是一個師父教出來的，他最小，騎牛的那個最大。他說：「大師兄，總會跟我講道理。」	You are to polish the racks; not the swords, for nobody dares to touch them. The Master sits upon the platform of the Eight Trigrams. This morning he has put his robe straight again and again. You know for whom he is waiting. The three of them had one teacher, and he is the youngest, and the one who rides the ox is the eldest. "He will surely listen to reason," he says.
 你的差事是擦錘，一對，八百斤，你搬不動，就圍著它擦。用錘的那個人，比你還瘦，十二歲，臉黃黃的，像生病的猴子，頭髮用一根繩子綁著。他爹怕他打死人，給他請過師父，師父叫他記住兩件事：遇到使金鐧的，姓秦的，是恩人；還有，天，不可以罵。	Your office is to polish hammers. There are two, of eight hundred pounds; and as you cannot lift them you polish round them. He who uses them is thinner than you, and twelve years old, and yellow in the face like a sick monkey, with his hair tied up in a string. His father was afraid that he might kill people, and got him a master; and the master bade him remember two things. He who fights with golden maces, and is called Qin, saved his family. And he must never curse Heaven.
@@ -9059,6 +9063,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 內功、輕功、招架	Inner force, lightness, parry
 內功心要	Essentials of Inner Power
 內功要靠打坐吐納，不是這樣練。	Inner power is trained by meditating and breathing, not like this.
+內功身法	Inner force and movement
 內功還淺，加不了力。	Your inner art is still too shallow for that.
 內堂	Inner Hall
 內容不可以空白。	It can't be blank.
@@ -9362,7 +9367,6 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 兵曹道：「城外山賊越來越猖狂，老爺若是帶人去剿，那是大功一件。」	The military clerk says: "The bandits outside the city are getting bolder. If Your Honour leads men out to clear them, that's great merit."
 兵曹道：「打仗靠的不光是人多。兵法高明，一個能當兩個用；士氣一垮，人再多也是白搭。斷了糧，軍心就散了。我教你些基本的兵法吧。」	The military clerk says: "War isn't won by numbers alone. With good strategy one man counts as two; once morale breaks, numbers are no use at all. Run out of food and the army falls apart. I'll teach you some basic strategy."
 兵曹道：「有官職在身，就能在我這裡募兵，一個兵丁要一錢銀子安家費。帶多少人，看你的官有多大。打仗要帶足糧草，糧倉有賣。」	The military clerk says: "With an official post you can recruit troops here, one qian of silver a man for his family. How many you lead depends on how high your post is. In war, take plenty of provisions; the granary sells them."
-兵法	strategy
 兵法|打仗|攻城	strategy|fighting|siege
 兵法練到火候，登上西岐金臺，喝令三軍下拜	Ripe in the art of war, go up the Golden Terrace of Xiqi and call the three armies to bow
 兵法越高，兵越能打；輸多贏少士氣就會掉，士氣太低就會潰散。打仗要帶糧草，斷了糧士氣大跌	The higher your strategy, the better your troops fight; lose more than you win and morale falls, and too low and they break. Take provisions to war; when the food runs out, morale plunges
@@ -10719,6 +10723,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 合肥的奶娘	Nurse of Hefei
 合肥逍遙津	Xiaoyao Ford at Hefei
 合起來	put together
+合起來 {0} 級。	 {0} in all.
 吉芝陀|華光|地牢	Jizhituo|Huaguang|dungeon
 吉零國商人	Jiling merchant
 吉零國商人伸出十根手指，又指指你的包袱：十個紅果子。	The Jiling merchant holds up ten fingers, then points at your bundle: ten red fruits.
@@ -14926,6 +14931,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 巡街禁軍看了你一眼：「京城重地，不許鬧事。」	The patrolling guardsman gives you a look: "This is the capital; no trouble."
 巡街禁軍看看左右：「元宵那夜，我就在這條街上。有個黑大漢，守在李師師家門口，本來好好的，楊太尉進門，問了他一句，他抓起交椅就打。接著就起火了。我們去追，城外站著五個人，說，梁山泊好漢都在這裡。我當差二十年，頭一次，跑得比賊還快。」	The guard looks about. "I was in this very street that night, at the feast of lanterns. There was a big black fellow, who waited at Li Shishi's door, and was quite well behaved, until Marshal Yang came in, and spoke a word to him; and he picked up a chair, and hit him. And then there was a fire. We went after them. Outside the city stood five men. The heroes of Liangshan are all here, they said. In twenty years of service it was the first time that I ran faster than the robbers."
 巡街禁軍道：「天子腳下，殺人放火的，開封府的狗頭鍘可不認人。」	The patrolling guardsman says: "Beneath the Son of Heaven's feet, Kaifeng's dog-head guillotine doesn't care who you are if you kill or burn."
+工藝	Making
 工藝（張鐵匠、楊老闆、韓彰）：基本工藝（挖東西也會練）→ 木工、鍛造、石工、機關	Crafts (Zhang the blacksmith, Boss Yang, Han Zhang): Basic Crafts (digging trains it too) → Carpentry, Forging, Masonry, Mechanisms
 工錢	wages
 工頭喊道：「閃開閃開！……要活幹？」	The foreman shouts: 'Mind your backs!... After work?'
@@ -14965,6 +14971,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 左邊那隻耳朵，只剩一絲紙連著了。小姑娘看見了，伸出手，又縮回去：「牠痛不痛？」	The left ear hangs by a thread of paper. The little girl sees it, and puts out her hand, and draws it back. "Does it hurt?"
 巧	Feint
 巧取三寶	Taking the Three Treasures
+巧技	Knack
 巧技（磨勒，晚上）：基本巧技 → 潛蹤術（潛行 sneak、偷襲）、妙手（偷 steal）	Knacks (Mole, at night): Basic Knacks → Stealth (sneak, backstab), Deft Hands (steal)
 巨闕|劍|寶劍	Juque|sword|treasured sword
 巨闕劍	Juque sword
@@ -16152,6 +16159,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 想問什麼，按「更多」裡的「軍師」。	If you have a question, tap More → Ask the Strategist.
 想問什麼？用平常的話打就行，例如「哪裡買劍」「我打得過山賊嗎」。	What do you want to know? Just type it in plain words, for example "where can I buy a sword" or "can I beat the bandit". 
 想好自己會困在哪一陣	Decide which of the four would hold you
+想學哪一門？按一下，看誰教、在哪裡。	Which art? Tap one to see who teaches it, and where.
 想學哪一類？	What kind of art?
 想家的山	The Hill That Was Homesick
 想往上走，下一個要勝的是{0}（{1}）。	 To go higher, the next to beat is {0} ({1}).
@@ -16523,6 +16531,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 找那盞燈	Look for the lamp
 找雞	find the hen
 技能	Skills
+技能…	Skills…
 技能「{0}」	Skill "{0}"
 技能（skills / sk）：你會的武功；skills <師父> 看他教什麼	skills / sk: the arts you know; skills <master> to see what they teach
 技藝	Crafts and arts
@@ -16975,6 +16984,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 拜誰為師？例如 拜展昭為師	Become whose disciple? For example apprentice Zhan Zhao
 拱手	salute
 拱辰門	North Gate
+拳	Fist
 拳打鎮關西	Fists for the Lord of Zhenguan West
 拳經	Fist Manual
 拳腳	Fists and feet
@@ -17160,6 +17170,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 掉轉	turn your spear
 掉轉車頭	Turn the carts round
 掉頭的地方有一根枯樁，拴過馬的，磨得很光。沙土上，腳印繞了一圈又一圈，像在找一個從前站在那裡的人。樁上掛著一根長毛，紅的，像炭火。	Where it turns there is a dry post to which horses were tied once. It has been rubbed smooth. The prints go round and round it, as if to look for somebody who used to stand there. A long hair hangs on the post, red as glowing coal.
+掌	Palm
 掌櫃一見客人，先伸手指指隔壁，再搖搖頭。	Seeing a customer he first points next door, and then shakes his head.
 掌櫃低聲道：「這些客人，算盤一下都不打，天天吃八碗飯，夜裡睡覺腳都朝著門。他們都說在等王爺的生意開張。」	"These guests never touch an abacus," he murmurs. "They eat eight bowls a day, and sleep with their feet to the door. They all say they're waiting for the Prince's business to open."
 掌櫃們你看我，我看你，都有點臉紅。最老的那個說：「這個……客官，我們哪裡還用你教？」	The keepers look at one another and go a little red. The oldest says: 'Well... as to that, sir, do you think we need teaching?'
@@ -17371,6 +17382,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 搶頭陣	First into the Field
 摀住嘴	Hold your hand over your mouth
 摔琴謝知音	Smashing the Zither for a True Friend
+摔跤	Throws
 摘一朵給他	Pick one for him
 摘幾顆杏子給他	Pick him a few apricots
 摘星樓	The Star-Plucking Tower
@@ -17466,6 +17478,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 擋得更穩，打中了回氣	a steadier guard, and Vigour back with each hit
 擋風	shield
 擒	capture
+擒拿	Grips
 擒方臘	Capturing Fang La
 據水斷橋	Holding the Bridge
 據說法海給玉皇大帝責怪，躲進了螃蟹殼裡。吃蟹的時候，把那個硬硬的地方翻開來，裡面坐著一個小和尚。小孩子都要找一找。	The Jade Emperor was angry with Fahai, they tell, and he hid in the shell of a crab. When you eat one, turn up the hard part, and there sits a little monk. Every child must look for him.
@@ -20032,7 +20045,6 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 水很涼，有一點甜。你把碗還回去，簾子動了一下。老嫗說：「別看了，許了人了。」	It is cool and a little sweet. You hand back the bowl, and the curtain moves. "Don't look," says the old woman. "She is spoken for."
 水很清。一個老兵坐在石頭上，不下水，看著兩岸的樹。「你看，」他說，「草是乾的，樹是連著的，寨子也是連著的。」他沒有再說下去，把腳伸進水裡。	The water is clear. An old soldier sits on a stone and does not go in, but looks at the trees on both banks. "See," he says, "the grass is dry, and the trees all join, and so do the camps." He says no more, and puts his feet in the water.
 水從井裡先冒，一炷香就到胸口	The wells fill first, and then it is quickly breast-high
-水性	Swimming
 水性|游水|浪裡白條	swimming|swim|White Streak in the Waves
 水性|翻江鼠|游水	swimming|River-Churning Rat|swim
 水性練到有點火候就能游過河湖，只是每游一步都費力氣；有些寶物也能分開水路。	With some skill in swimming you can cross rivers and lakes, though every stroke costs strength; some treasures can part the waters too.
@@ -22187,6 +22199,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 用法：考 <人> <武功>，例如 考店小二劍法	Usage: exam <person> <art>, for example exam waiter sword
 用法：難度 <平|險|絕> <任務名>	Usage: dare <平|險|絕> <errand>
 用腳尖探一探前面的地	feel ahead with the tip of your foot
+用著{0}，合起來 {1} 級。	 With {0}, {1} in all.
 用著（按一下收起）	In use (tap to put away)
 用變化的本事換一個模樣，到西岐街上說一聲變	With the art of changes take another shape, and in the street of Xiqi say: I change
 用身子擋住風	Stand in the wind's way
@@ -23529,6 +23542,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 神行|甲馬|八百里	marvellous travel|paper horses|eight hundred li
 神行太保	the Marvellous Traveller
 神行法	The Marvellous Stride
+神通	Powers
 神道	Spirit Way
 神道在這裡分成兩條，一條往紫霄宮，一條往雲上。	The way divides here, one branch to the palace, and one to above the clouds.
 神道轉角	Bend in the Way
@@ -23994,6 +24008,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 第一仗，折了一萬多人，退了三十里。第二仗，改了個長蛇陣，走到哪裡，哪裡就有一隊人馬等著，十路埋伏，走也走不掉。最後宋江叫大家不要追了，讓童樞密帶著剩下的人跑回東京，只剩幾萬。蔡太師替他遮蓋，跟皇上說，天氣太熱，軍士水土不服，暫且收兵。你沒有回去。你留在山腳下，替他們種菜。有一天你在那塊空地上，照著從前看見的樣子，走了一圈，走完回頭看，自己的腳印，像一朵花。	In the first battle you lost ten thousand and more, and fell back thirty li. In the second you had changed to the Long Snake, and wherever it went there was a troop waiting, ten ambushes, and no getting away. In the end Song Jiang bade his men not pursue, and the commissioner ran home to the capital with what was left, some few tens of thousands. The Grand Tutor covered it up for him. The weather was too hot, he told the Emperor, and the men could not bear the climate, so they had drawn off for a time. You did not go back. You stayed at the foot of the hill, and grow greens for them. One day you walked it on the open ground, as you had seen it then. When you had done and looked round, your footprints were like a flower.
 第一個出來的是金槍手徐寧，打了五個回合，將軍撥馬便走，左手虛提長槍，右手伸進錦袋裡。你叫：「打眉心！」他一轉身，石子飛過去，正中徐寧眉心，翻身落馬。你跳起來了。	The first who comes out is Xu Ning of the Golden Lance. After five rounds the general turns his horse, his left hand trailing his spear, his right going into the brocade bag. "Between the eyes!" you shout. He twists round, the stone flies, and it takes Xu Ning just between the eyes, and he falls from his horse. You jump for joy.
 第一個叫的，是元帥，封在齊國，在東海邊上，都是鹽地，沒有什麼人。你把一包青色的土遞給他。他接過去，聞了聞，笑了。	The first to be called is the marshal. He is to have Qi, by the Eastern Sea; it is all salt, and hardly anybody lives there. You hand him a parcel of blue earth. He takes it, and sniffs at it, and smiles.
+第一個是基本功，後面是上面的武功。亮著的正在用。	The first is the basic skill, then the arts built on it. The bright ones are in use.
 第一個是袁術的驍將俞涉，出去沒有多久，探馬飛報：「俞涉跟華雄戰不到三合，給斬了！」第二個是韓馥的上將潘鳳，提著大斧上馬，去了也不久，又報：「潘鳳也給斬了！」滿帳的人都變了臉色。袁紹嘆道：「可惜我的上將顏良、文醜沒有來！」	The first is Yuan Shu's fierce captain Yu She. He is not gone long when a scout gallops up: "Yu She fought less than three rounds, and is dead!" The second is Han Fu's best man, Pan Feng, with his great axe. Soon after: "Pan Feng is dead too!" Every face in the tent has changed. "If only I had my Yan Liang and Wen Chou here!" sighs Yuan Shao.
 第一個追出去	Be the first to run after him
 第一個陣叫酉水。文將軍進去的時候，還回頭跟大家說：「我從來不喝酒的，怕什麼。」風從陣裡吹出來，好香。你旁邊那個老兵，鼻子動了動，腳就往前走了一步。	The first is called Youshui. "I never drink," General Wen had said, looking back as he went in. "What should I be afraid of?" A wind blows out of it. How good it smells. The old soldier beside you moves his nose; and then his foot is a step nearer.
@@ -24585,6 +24600,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 絕招…	Special moves…
 絕招要武功練到一定級數才會，用的時候要內力和神，用完要等一陣。對手要出絕招之前會先蓄勢，這時你可以招架、閃避或搶攻，要看他的樣子選。	Special moves come once an art reaches a certain level. They cost inner force and Spirit, and need time between uses. An opponent about to use one gathers strength first: you can then block, evade or rush. Watch how he stands and choose. 
 絕招頂替你下一招平常的招式；連著使同一招，對方有了防備，一次比一次差	A special move takes the place of your next ordinary blow. Used again in the same fight it finds him ready, and is worth less each time
+絕招：{0}	Finishing moves: {0}
 絕處逢生	Back from the Brink
 絕龍嶺	Dragon's End Ridge
 絕龍嶺山神	God of Dragon-Ending Ridge
@@ -25782,6 +25798,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 腳步停了。你又敲了三下，意思是，回去。上面，也有人敲了三下，還是很輕，像在說，知道了。然後腳步又往前走了。	The steps stop. You knock three times more. Go back, it means. And from above somebody knocks three times too, very lightly, as if to say: I know. And then the steps go on.
 腳步踉蹌	staggering
 腳踝	ankle
+腿	Leg
 膂力	Strength
 膏藥|賞錢	Plasters|Tips
 膚色深沉，呼吸慢得幾乎聽不見。	Dark of skin, with a breath so slow one can hardly hear it.
@@ -27759,6 +27776,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 讀回備份	Restore a backup
 讀回進度……	Restoring...
 讀完	Finished
+讀書	Letters
 讀書人要做官，得一級一級考上去：先是童生，再考秀才，再考舉人，最後進士。周進自己考到六十歲還是個老童生，在貢院裡哭昏過去，後來才中了，如今主持學政，最見不得別人受一樣的苦。	A scholar who wants office climbs by examinations: pupil, licentiate, provincial graduate, metropolitan graduate. Zhou Jin was still a pupil at sixty and wept himself senseless in the examination hall before he passed at last. Now he is Education Commissioner, and cannot bear to see others go through the same.
 讀書應考	Studying for the Examinations
 讀書的那位嘆氣說：「老天爺，可惜你只在這裡這樣。要是天下的人，腳下都有這麼一朵，那多好。」老頭說：「那要賣多少紅綾子？」你們都笑了。他們走了。過了些日子，那位官，自己來你庵裡坐了一下午，回去的時候，紅綾解下來了，拿在手上。你送他到門口，兩個人一起，往下看了看。	"What a pity, Heaven, that you only do it here," sighed the scholar. "If all the people under heaven had such a cloud at their feet, how good that would be." "And how much red silk they'd sell!" said the old man; and you all laughed. They went. Some days later that officer came to your hut by himself, and sat there a whole afternoon. When he left the red silk was off, and he had it in his hand. You saw him to the door; and the two of you looked down together.
@@ -29640,6 +29658,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 醫書	Book of Medicine
 醫活果樹	The Tree Brought Back to Life
 醫者	Healer
+醫術	Medicine
 醫術|學醫|針灸	medicine|studying medicine|acupuncture
 醫術|治病|針灸	medicine|curing illness|acupuncture
 醫（胡大夫）：基本醫術（醫 heal）→ 針灸（醫人時逼毒）、藥理（草藥配成藥）	Medicine (Dr Hu): Basic Medicine (heal) → Acupuncture (draws poison when healing), Pharmacy (herbs into medicine)
@@ -29839,7 +29858,6 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 針腳很密的棉袍	The Close-Stitched Coat
 針腳有點怪，湊近一看，是牛皮畫的。馬強咳了一聲：「看什麼看！」	The stitching is odd. Close to, it is cowhide, painted. Ma Qiang coughs: 'What are you staring at!'
 釣什麼|釣的是什麼|不是魚	what he fishes for|what is he catching|not fish
-釣魚	Fishing
 釣魚 fish：帶著魚竿站在水邊就能釣，釣得越多越熟練，熟練了才釣得到好魚。魚可以吃，也可以賣	fish: stand by water with a rod and you can fish; the more you fish the better you get, and only with skill will you catch the good fish. Fish can be eaten or sold
 釣魚|直鉤|願者上鉤	fishing|straight hook|those who are willing take the hook
 釣魚|魚竿	fishing|fishing rod

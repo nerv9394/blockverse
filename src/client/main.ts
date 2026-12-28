@@ -1327,7 +1327,7 @@ function questChips(): void {
   setChips([...sec(tr("在辦"), held.map((x): Chip => {
     const q = C.quests.get(x.id)!;
     return { label: `${game.questReady(p, x) ? "✓ " : ""}${x.dare ? `${dareName(x.dare)}${tr("・")}` : ""}${q.name}…`, onTap: () => questOne(x.id) };
-  })), ...sec(tr("查看"), [{ label: tr("江湖傳聞"), cls: held.length ? "" : "primary", onTap: () => { menuTitle = tr("江湖傳聞"); rumourChips(); } }, cmd(tr("全部進度"), "quest"), { label: tr("話本…"), onTap: () => openSagas() }, { label: tr("遊歷錄"), onTap: () => roadChips() }, { label: tr("長生錄"), onTap: () => longChips() }]), back]);
+  })), ...sec(tr("查看"), [{ label: tr("江湖傳聞"), cls: held.length ? "" : "primary", onTap: () => { menuTitle = tr("江湖傳聞"); rumourChips(); } }, cmd(tr("全部進度"), "quest"), { label: tr("話本…"), onTap: () => openSagas() }, ...(me().martial?.walls?.length ? [{ label: tr("看過的牆（{0}）", me().martial!.walls!.length), onTap: () => versePage(me().martial!.walls!, true) }] : []), { label: tr("遊歷錄"), onTap: () => roadChips() }, { label: tr("長生錄"), onTap: () => longChips() }]), back]);
 }
 /** 《長生錄》: the lines that stories left, volume by volume; what is still to come is only counted. */
 function longChips(open?: string): void {
@@ -1754,6 +1754,7 @@ function showEvents(events: GameEvent[] | undefined): void {
       // the words come with the blow, not before it (owner 2026-12-27: 「攻擊好像死了才攻擊」)
       ...(e.text && e.side ? { begin: () => shout(e), tell: () => outBlow(e.text, e.side!, e.art, e.blow!.from) } : {}) }); if (e.side) continue; }
     if (e.cast) { const it = C.items.get(e.cast.item), n = it?.name ?? ""; if (duel && !duel.over) castSeen({ from: e.cast.from === ME ? "me" : e.cast.from, ...(e.cast.at ? { to: e.cast.at === ME ? "me" : e.cast.at } : {}), name: n, glyph: /[一-鿿]$/.test(n) ? n.at(-1)! : "✦", how: e.cast.how, hurts: e.cast.hurts }); }
+    if (e.wall) { versePage([e.wall]); continue; }
     if (!e.text) continue;
     if (e.blow && !e.side && duel && !duel.over) { sink = logEl; try { out(e.text, "say"); } finally { sink = null; } continue; } // two others at each other: seen on the line, told in the log
     if (e.side && !e.blow && !e.art && duel) { const { text, side } = e; afterBlows(() => outBlow(text, side)); continue; }
@@ -3000,7 +3001,7 @@ function sagaNextLine(id: string): HTMLElement[] {
   const p = me();
   // the storyteller says beforehand what it is about and whom to see (owner 2026-12-27: 「說書先生有簡介，在那發生什麼事，再去」), but only the first half of it (rules/saga.ts `halves`)
   const brief = halves(tr(c.text), en)[0];
-  return [sagaEl("div", "saga-links-head", tr("說書先生道：下一回「{0}」", tr(c.title))), sagaEl("div", "note-text saga-text", brief + tr("……後來怎麼樣，到了那裡便知。")), sagaEl("div", "saga-next", tr("下一回在{0}", roomLabel(nx.room)) + (who.length ? tr("，到了先找{0}", who.join(tr("、"))) : "") + "\n" + tr("座標：{0}（你在 {1}，{2}）", coordText(at.x, at.y), coordText(p.x, p.y), bearing(at.x, at.y)) + (way ? `\n${tr(way)}` : ""))];
+  return [sagaEl("div", "saga-links-head", tr("說書先生道：下一回「{0}」", tr(c.title))), ...(c.link ? [sagaEl("div", "note-text saga-between", tr(c.link))] : []), sagaEl("div", "note-text saga-text", brief + tr("……後來怎麼樣，到了那裡便知。")), sagaEl("div", "saga-next", tr("下一回在{0}", roomLabel(nx.room)) + (who.length ? tr("，到了先找{0}", who.join(tr("、"))) : "") + "\n" + tr("座標：{0}（你在 {1}，{2}）", coordText(at.x, at.y), coordText(p.x, p.y), bearing(at.x, at.y)) + (way ? `\n${tr(way)}` : ""))];
 }
 function showSagaSheet(title: string, body: HTMLElement[], buttons: HTMLButtonElement[]): void {
   $("sagaLabel").textContent = title;
@@ -3091,29 +3092,29 @@ async function fetchPlays(): Promise<void> {
   if (m) plays = m.PLAYS;
 }
 /** The chapter lived through, a page at a time: who one is, what happens, what one does, and at the last its own small deed. */
-function playPage(s: SagaDef, ch: number, i: number, came = "", plain = false): void {
+function playPage(s: SagaDef, ch: number, i: number, came = "", plain = false, past: HTMLElement[] = []): void {
   // (if they cannot be had, the chapter is told by its own text)
   if (!plain && !playsReady()) { void fetchPlays().then(() => playPage(s, ch, i, came), () => playPage(s, ch, i, came, true)); return; }
   const c = s.chapters[ch]!, play = plain ? undefined : plays![actKey(s, ch)], who = witnesses(game, c)[0], beat = play?.beats[i];
-  const para = (t: string, cls = "note-text saga-text"): HTMLElement => sagaEl("div", cls, t), body: HTMLElement[] = [para(tr("第 {0} 回・{1}", ch + 1, tr(c.title)), "note-title")];
+  const para = (t: string, cls = "note-text saga-text"): HTMLElement => sagaEl("div", cls, t), body: HTMLElement[] = past.length ? past : [para(tr("第 {0} 回・{1}", ch + 1, tr(c.title)), "note-title")];
   if (came) body.push(para(came));
   if (!i && !came) { if (play) body.push(para(tr("你是{0}。", tr(play.as)), "note-meta"), para(tr(play.open))); else body.push(para(tr("你閉上眼睛，再睜開，已經是那一天了。"), "note-meta"), para(tr(c.text)), ...(who ? [para(tr("（{0}說過的話，你還記得。）", C.npcs.get(who)!.name), "note-meta")] : [])); }
   const last = !beat || i === play!.beats.length - 1, ways = document.createElement("div"); ways.className = "saga-ways"; if (beat) body.push(para(tr(beat.text)));
   const way = (label: string, on: () => void): void => { const b = sagaButton(label, "", on); ways.append(b); };
   if (last) way(tr(c.act!.do), () => { $("sagaSheet").hidden = true; act({ type: "saga", player: ME, op: "act", id: s.id, ch }); });
-  else for (const [say, then] of beat!.ways) way(tr(say), () => playPage(s, ch, i + 1, tr(then)));
+  else for (const [say, then] of beat!.ways) way(tr(say), () => { ways.remove(); const did = para(tr(say), "saga-did"); playPage(s, ch, i + 1, tr(then), false, [...body.filter((x) => x !== ways), did]); requestAnimationFrame(() => { const b = $("sagaBody"); b.scrollTop += did.getBoundingClientRect().top - b.getBoundingClientRect().top - 12; }); });
   body.push(ways); showSagaSheet(tr("《{0}》・親歷", tr(s.name)), body, [sagaButton(tr("‹ 回到這一回"), "", () => readSaga(s.id, ch))]);
 }
 /** What is written on the wall here (data/verses.ts): always the Chinese, in brush, in columns from the right; under it what it says, and in another language each line put into it. */
-function versePage(room: string, back?: () => void): void {
-  const all = VERSES.filter((v) => v.room === room), body: HTMLElement[] = [];
+function versePage(rooms: string[], all_ = false): void {
+  const all = rooms.flatMap((r) => VERSES.filter((v) => v.room === r)), body: HTMLElement[] = all_ ? [sagaEl("div", "note-meta", tr("看過 {0} 面寫著字的牆。故事裡寫過字的，不只這些；走到了，記得看看牆。", rooms.length))] : [];
   for (const v of all) {
     const wall = document.createElement("div"); wall.className = "verse"; wall.lang = "zh-Hant"; wall.setAttribute("role", "img"); wall.setAttribute("aria-label", v.lines.join("")); for (const l of v.lines.flatMap((x) => x.split(/(?<=，)/))) wall.append(sagaEl("span", "", l.replace(/[，。？！、]/g, ""))); // (nobody put stops on a wall)
     body.push(sagaEl("div", "note-title", tr(v.title)), sagaEl("div", "note-meta", tr(v.by)), wall);
     if (tr(v.lines[0]!) !== v.lines[0]) { const t = document.createElement("div"); t.className = "note-text verse-in"; for (const l of v.lines) t.append(sagaEl("div", "", tr(l))); body.push(t); }
     body.push(sagaEl("div", "note-text saga-text", tr(v.note)));
   }
-  showSagaSheet(tr("牆上的字"), body, back ? [sagaButton(tr("‹ 回到這一回"), "", back)] : []);
+  showSagaSheet(tr("牆上的字"), body, []);
 }
 /** Read one chapter (-1: the book's opening), with the way on to the next. */
 function readSaga(id: string, ch: number, fresh = false): void {
@@ -3124,11 +3125,11 @@ function readSaga(id: string, ch: number, fresh = false): void {
   const following = me().martial?.sagas?.[id] !== undefined;
   // just come to the place: only what the storyteller kept back (he told the first half); read again from the contents, the whole of it
   const en = document.documentElement.lang === "en", [told, rest] = c && fresh ? halves(tr(c.text), en) : ["", ""], cut = told.length > (en ? 110 : 40) ? "…" + told.slice(en ? -100 : -36) : told;
+  const between = c?.link && !(fresh && told) ? [sagaEl("div", "note-text saga-between", tr(c.link))] : [];
   const story = c && told ? [sagaEl("div", "note-meta", tr("（說書先生講到：「{0}」）", cut)), sagaEl("div", "note-text saga-text", rest), sagaButton(tr("從頭讀這一回"), "line small", () => readSaga(id, ch))] : [sagaEl("div", "note-text saga-text", tr(c ? c.text : s.intro))];
   const body = [
     sagaEl("div", "note-title", c ? tr("第 {0} 回・{1}", ch + 1, tr(c.title)) : tr("開篇")),
-    ...story,
-    ...(c && VERSES.some((v) => v.room === c.room) ? [sagaButton(tr("看牆上的字"), "line", () => versePage(c.room, () => readSaga(id, ch, fresh)))] : []),
+    ...between, ...story,
     ...(c ? sagaLinks(s, c) : []),
     ...(following && !(ch + 1 < (me().martial?.sagas?.[id] ?? 0)) ? sagaNextLine(id) : []),
   ];
@@ -3334,7 +3335,6 @@ function mainChips(): Chip[] {
   if (m.fight && !foughtOnce) { foughtOnce = true; if (m.exp < 40) window.setTimeout(() => out(tr("（會自己打：名字底下的細線是行動力，滿了就出一招。小人身上的記號是他現在的打法，左上角的圓環畫著誰剋誰，按一下有說明。挑一招剋得住他的，下一招就算；不管它也行。氣快見底了，就按「逃走」。）"), "sys"), 0); }
   if (talkTo && !hereIs(talkTo)) { const n = talkTo; endTalk(); window.setTimeout(() => out(tr("{0}不在你身邊了，話先說到這裡。", n), "sys"), 0); }
   { const h = m.fight ? undefined : markHere(game, p); if (h && !m.marks?.includes(h.answer ? `done-${h.answer.id}` : h.id)) now.push({ label: tr(h.do), onTap: seeMark }); } // (seen once, it stands in 動手)
-  { const room = m.fight || m.battle ? undefined : game.world.placeAt(p.x, p.y)?.room; if (room && VERSES.some((v) => v.room === room)) now.push({ label: tr("看題字"), onTap: () => versePage(room) }); }
   if (talkTo && !m.fight) now.push({ label: tr("不聊了"), cls: "back", onTap: () => { endTalk(); showMain(); } });
   const lead = !m.fight && !m.battle ? pointTo() : undefined;
   if (lead && (lead.x !== p.x || lead.y !== p.y)) now.push({ label: tr("帶路→{0}", lead.name), cls: "primary", onTap: () => leadWay(lead) }); // where the button said, though it be weighed anew by now

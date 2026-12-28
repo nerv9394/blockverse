@@ -53,7 +53,7 @@ import { loseThrone, takeThrone, throneDay, throneRules } from "./rules/throne.j
 import { newRoad } from "./rules/roads.js";
 import { tread } from "./rules/atlas.js";
 import { askLore } from "./rules/lore.js";
-import { sagaHeard, sagaAct, sagaGuest, sagaRules, sagaStep, movedOn } from "./rules/saga.js";
+import { booksNow, sagaHeard, sagaAct, sagaGuest, sagaRules, sagaStep } from "./rules/saga.js";
 import { recallRules } from "./rules/recall.js";
 import { DARE_PAY, barred, dareClock, dareRules, dareStart, dareTick, dareWon, dareable, darePrize } from "./rules/dare.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, gapOf, guardOf, partyRules } from "./rules/party.js";
@@ -199,7 +199,7 @@ export type Action =
   | { type: "post"; player: string; title: string; text: string; kind?: string }
   | { type: "recall"; player: string }
   | { type: "choose"; player: string; id: string; n: number }
-  | { type: "saga"; player: string; op: "follow" | "drop" | "act" | "hear" | "lore"; id: string; ch?: number; target?: string }
+  | { type: "saga"; player: string; op: "follow" | "drop" | "act" | "hear" | "lore" | "wall"; id: string; ch?: number; target?: string }
   | { type: "clan"; player: string; op: "create" | "invite" | "join" | "leave" | "say"; name?: string }
   | { type: "nick"; player: string; nick: string }
   | { type: "breakthrough"; player: string }
@@ -312,6 +312,8 @@ export interface GameEvent {
   cast?: { from: string; at?: string; item: string; how: "strike" | "bind" | "self" | "paper"; hurts: boolean };
   /** A chapter of a 話本 reached (`ch`, or -1 for the book's opening at the storyteller): the screen opens it to read. */
   saga?: { id: string; ch: number };
+  /** A wall read (`看牆`): the room whose writing the screen shows. */
+  wall?: string;
   /** A scene of a story told to one player (a 迷題 come true, a chapter's small thing): it stays on the screen until tapped. */
   scene?: true;
   /** Words a person learnt from an AI (rules/minds.ts), no part of the written story: shown with a mark. */
@@ -807,7 +809,7 @@ export class Game {
         const brought = { ...a.inventory };
         plainAgain(brought);
         for (const [id, n] of Object.entries(brought)) if (C.items.get(id) && n > 0) p.inventory[id] = Math.floor(n);
-        p.martial = a.martial ? structuredClone(a.martial) : newMartial(p.character.attrs);
+        p.martial = a.martial ? structuredClone(a.martial) : newMartial(p.character.attrs); booksNow(p.martial);
         delete p.martial.fight; delete p.martial.busy; delete p.martial.battle;
         if (Number.isFinite(a.x) && Number.isFinite(a.y) && canStep(p, this.world.get(a.x, a.y))) { p.x = Math.floor(a.x); p.y = Math.floor(a.y); }
         p.last = a.last;
@@ -830,7 +832,7 @@ export class Game {
         for (const [id, n] of Object.entries(brought)) {
           if (C.items.get(id) && n > 0) p.inventory[id] = Math.min(IMPORT_CAP, Math.floor(n));
         }
-        p.martial = a.martial ? structuredClone(a.martial) : newMartial(p.character.attrs);
+        p.martial = a.martial ? structuredClone(a.martial) : newMartial(p.character.attrs); booksNow(p.martial);
         const mm = p.martial;
         delete mm.fight; delete mm.busy; delete mm.faint;
         mm.money = Math.min(IMPORT_MONEY_CAP, Math.max(0, Math.floor(mm.money)));
@@ -2376,7 +2378,7 @@ export class Game {
     for (const [k, t] of data.edits) if (C.tiles.get(t)) g.world.edits.set(k, t);
     for (const p of data.players) g.players.set(p.id, structuredClone(p));
     for (const p of g.players.values()) {
-      plainAgain(p.inventory);
+      plainAgain(p.inventory); booksNow(p.martial);
       if (p.martial?.wear && !C.items.has(p.martial.wear)) p.martial.wear = plain(p.martial.wear.split("~")[0]);
     }
     for (const [k, sc] of data.scenes ?? []) g.scenes.set(k, structuredClone(sc));
@@ -2423,7 +2425,7 @@ export class Game {
    *  over, since the world it replayed is gone, so such a world is marked `upgraded` and cannot be brought in by replay. */
   static upgrade(data: SaveData): Game {
     if ((data.gen ?? 1) >= CURRENT_GEN) return Game.load(data);
-    const g = Game.load({ ...data, gen: CURRENT_GEN, journal: [], npcs: [] });
+    const g = Game.load({ ...data, players: data.players.map((p) => { const q = structuredClone(p); booksNow(q.martial, data.gen ?? 1); return q; }), gen: CURRENT_GEN, journal: [], npcs: [] });
     g.upgraded = true;
     const covered = (k: string) => { const [x, y] = k.split(",").map(Number); return !!g.world.placeAt(x, y); };
     // (from before generation 54 the whole country lies otherwise: holes dug in the old ground mean nothing in the new)
@@ -2434,7 +2436,6 @@ export class Game {
     for (const k of [...g.locks]) if (covered(k)) g.locks.delete(k);
     for (const p of g.players.values()) {
       const m = p.martial;
-      if (m?.sagas) for (const [id, n] of Object.entries(m.sagas)) { const s = C.sagas.get(id); if (s) m.sagas[id] = movedOn(s, n, data.gen ?? 1); }
       if (m) { delete m.ally; delete m.fight; if (moved) { delete m.trod; delete m.journey; } }
       // whoever was on the road or in a place that has moved wakes in the first town; those in it, or inside a house, stay
       if (moved && home && !inPocket(p.y) && Math.max(Math.abs(p.x - home.x), Math.abs(p.y - home.y)) > 7) { p.x = home.x; p.y = home.y; }

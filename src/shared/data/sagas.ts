@@ -6,6 +6,7 @@
  */
 import { BOOKS } from "./books.js";
 import { EPISODES } from "./episodes.js";
+import { AFTER, FENGSHEN } from "./sagaorder.js";
 
 export interface SagaChapter {
   /** The room key it happened in (a place's `rooms` key). */
@@ -16,6 +17,8 @@ export interface SagaChapter {
   since?: number;
   /** How to get there when walking will not do (an island), shown with the way to it. */
   way?: string;
+  /** What lies between this chapter and the one before it: read first, so that the tale does not jump (data/sagaorder.ts). */
+  link?: string;
   /** Optional ways into the episode itself (owner 2026-12-21: 「可以接到任務，亦應該可以互動，不過不是強制參加」): its quests (the
    *  reader is shown whom to ask) and people worth meeting there. Reading never needs them. */
   quests?: string[];
@@ -33,6 +36,8 @@ export interface SagaDef {
   /** Read at the storyteller when one begins. */
   intro: string;
   chapters: SagaChapter[];
+  /** Where each chapter stood before the books were put in the order of the originals (2026-12-28): for the readers of then (`reordered`, rules/saga.ts). */
+  was?: number[];
 }
 
 export const SAGAS: SagaDef[] = [
@@ -92,7 +97,7 @@ export const SAGAS: SagaDef[] = [
         text: "事情敗露，官府派人到鄆城縣捉拿晁蓋。縣衙押司宋江，人稱及時雨，平生仗義疏財，與晁蓋交好。他穩住來人，騎馬飛報晁蓋。都頭朱仝、雷橫也有心放人，晁蓋等人燒了莊院，連夜投奔梁山泊。",
         act: { do: "騎上馬加一鞭", words: ["加鞭", "上馬"], text: "出了東門，馬像是知道你急。二十里路，心裡只翻來覆去一句話：他們拿著公文，他們還在茶坊裡等。" } },
       { room: "ls_beach", quests: ["job-xunshan"], way: "梁山山寨在水泊中間的島上：到朱貴酒店找朱貴，坐船過去。", people: ["ruanxiaoer"], title: "晁蓋上梁山",
-        text: "官軍追到石碣村，阮氏三雄在蘆葦蕩裡駕著小船，連連得勝，把官兵殺得片甲不留。晁蓋一行過了水泊，在金沙灘上岸，林沖火併王倫之後，眾人推晁蓋為寨主，梁山從此興旺起來。",
+        text: "官軍追到石碣村，阮氏三雄在蘆葦蕩裡駕著小船，連連得勝，把官兵殺得片甲不留。晁蓋一行過了水泊，在金沙灘上岸。寨主王倫帶著人來迎，擺了酒，笑得很客氣，問起殺退官兵的事，臉色卻一點一點變了。",
         act: { do: "把小船推上沙灘", words: ["推船", "拉船", "小船"], text: "船底擦過沙子，沙沙地響。沙裡有半枝折斷的箭，生了銹，箭桿上還纏著一縷蘆葦。上山的路，從這裡開始，只有一個方向。" } },
       { room: "ycx_wulong", people: ["wulong-linju"], title: "怒殺閻婆惜",
         text: "晁蓋派劉唐送來一百兩黃金和一封書信答謝宋江。宋江只收了一條金子，信卻落在外室閻婆惜手裡。閻婆惜要挾他，要他把金子全交出來，還要寫休書，否則就去告官。兩人爭奪之間，宋江一時激憤殺了她，只好逃亡江湖。",
@@ -263,7 +268,7 @@ export const SAGAS: SagaDef[] = [
         text: "關羽來到古城，張飛正在城中屯兵。張飛以為二哥投降了曹操，挺矛就刺。正巧曹將蔡陽追到，關羽在城下鼓聲未停之際斬了蔡陽，張飛這才相信，跪下認錯。不久劉備也到了，兄弟三人在古城重聚，趙雲也前來投奔。",
         act: { do: "擂一通鼓", words: ["擂鼓", "打鼓", "擊鼓"], text: "咚咚咚——第三下還沒有落，城下已經有什麼東西滾在塵土裡。城門轟地開了，一個黑臉大漢跑出來，鞋都跑掉了一隻，放聲大哭。" } },
       { room: "cs_jiang", people: ["chaisang-yufu"], title: "小霸王孫策",
-        text: "孫堅死後，長子孫策用玉璽向袁術借兵，渡江平定江東，與太史慈大戰神亭嶺，收為部將，人稱小霸王。孫策後來被刺客所傷，臨終把江東交給弟弟孫權，囑咐他『內事不決問張昭，外事不決問周瑜』。孫權坐領江東，招賢納士。",
+        text: "孫堅死後，長子孫策把玉璽押給袁術，借了三千兵、五百匹馬，渡江回江東去。半路上遇見從小一起長大的周瑜，兩個人併作一路。過江以後，沒有人擋得住他：陣上挾死一個敵將，又大吼一聲，嚇得另一個掉下馬來。江東人從此叫他小霸王。",
         act: { do: "對著大江長嘯一聲", words: ["長嘯", "嘯", "喊"], text: "聲音過了江，又從對岸傳回來，年輕了許多。漁夫停下槳：「像，真像。那位將軍過江的時候，也是這樣，好像這條江是他家的。」" } },
       { room: "gd_wuchao", quests: ["sg-wuchao"], people: ["wuchao-cangguan", "guandu-xuyou"], title: "官渡之戰",
         text: "袁紹率七十萬大軍南下，與曹操相持於官渡，曹軍糧盡，十分危急。袁紹的謀士許攸投奔曹操，告訴他袁軍的糧草囤在烏巢。曹操親率五千精兵，打著袁軍旗號夜襲烏巢，一把火燒光了糧草，袁軍大亂，曹操以少勝多，從此稱霸北方。",
@@ -611,7 +616,7 @@ export const SAGAS: SagaDef[] = [
         text: "西伯侯姬昌夜夢一隻生雙翼的飛熊撲進帳中，散宜生解夢說，必得棟樑之臣。武吉誤殺了人，子牙教他躲過一劫，姬昌一問，才知道渭水邊有這麼一位高人。姬昌齋戒三日，親自到磻溪拜請，讓子牙坐上自己的車輦，自己拉車走了八百步。",
         act: { do: "扶著車轅走幾步", words: ["車轅"], text: "繩子勒進肩膀。車上的人閉著眼睛，好像睡著了，嘴唇卻在動，一步，一步，數得很仔細。" } },
       { room: "xq_palace", quests: ["ep-wan"], people: ["wuwang"], title: "雷震子",
-        text: "姬昌早年路過燕山，在雷雨中撿到一個嬰兒，收作第一百個兒子，交給終南山雲中子撫養，取名雷震子。他吃了兩枚仙杏，肋下長出風雷二翅，臉色青藍，手持黃金棍。後來他奉師命下山救父，又回西岐輔佐武王。",
+        text: "七年前，姬昌進京路過燕山，在雷雨裡撿到一個嬰兒，算作第一百個兒子，交給終南山的雲中子撫養，取名雷震子。如今父親有難，師父叫他下山去救。他吃了兩枚仙杏，肋下長出風雷二翅，臉色青藍，手持黃金棍，嚇退了追兵，把姬昌揹在背上，一飛就過了五關。多年以後他再回西岐，輔佐武王。",
         act: { do: "張開雙臂，學一學飛", words: ["飛", "張開", "翅"], text: "你跳了一下，落回原地。殿外忽然起了風，簷下的鈴噹全響了。一個青臉的少年倒掛在屋簷上看你，咧嘴一笑：「要先吃兩個杏子。」" } },
       { room: "cg_bigan", quests: ["fs-kongxincai"], people: ["bigan"], title: "比干剖心",
         text: "妲己裝病，說要一片玲瓏心做藥。紂王叫皇叔比干剖心。比干臨行前打開子牙留下的錦囊，喝了符水，剖心之後仍騎馬出城。路上聽見一個賣無心菜的婦人說『人無心即死』，比干大叫一聲，落馬而死。",
@@ -623,7 +628,7 @@ export const SAGAS: SagaDef[] = [
         text: "黃飛虎在潼關被陳桐的火龍鏢打中，命在旦夕。他的長子黃天化自幼被青峰山清虛道德真君收去學道，這時奉師命下山，用仙丹救活了父親，父子相認，一同殺出關去。",
         act: { do: "跪在路邊，餵傷者喝一口水", words: ["傷者", "喝水"], text: "他睜開眼，看見的是個揹著兩柄錘的少年。「你是……」「孩兒三歲就走丟了，」少年說，「師父說，今天可以回家。」" } },
       { room: "xq_gate", quests: ["fs-mojia"], people: ["xiqi-chengbing"], title: "魔家四將",
-        text: "姬昌死後，次子姬發繼位，就是武王。聞太師命佳夢關的魔家四將來攻西岐，四兄弟各有法寶：青雲劍、混元傘、碧玉琵琶、花狐貂。西岐連吃敗仗，楊戩變作花狐貂，鑽進魔禮壽的豹皮囊，趁機咬傷了他，四將這才敗亡。",
+        text: "聞太師命佳夢關的魔家四將來攻西岐，四兄弟各有法寶：青雲劍、混元傘、碧玉琵琶、花狐貂。西岐連吃敗仗，楊戩變作花狐貂，鑽進魔禮壽的豹皮囊，趁機咬傷了他，四將這才敗亡。",
         act: { do: "撐開一把傘", words: ["撐傘"], text: "天忽然暗了。城上的人全趴下了。你趕緊把傘收起來，天又亮了。原來只是一朵雲。城兵拍拍胸口：「拜託，別在這裡撐傘。」" } },
       { room: "xq_street", quests: ["fs-yangjian"], people: ["xiqi-xiaohai"], title: "楊戩",
         text: "玉泉山金霞洞玉鼎真人的弟子楊戩，練成八九玄功，七十二變，頭上一隻天眼，帶著哮天犬，前來投奔姜子牙。從此西岐每有強敵，多半靠他變化打探，出奇制勝。",
@@ -635,7 +640,7 @@ export const SAGAS: SagaDef[] = [
         text: "聞太師請來金鰲島十位天君，在西岐城外擺下十絕陣：天絕、地烈、風吼、寒冰、金光、化血、烈焰、落魂、紅水、紅沙。闡教的仙人一陣一陣去破，雖然破了，也折了好些弟子。",
         act: { do: "朝陣門裡丟一顆石子", words: ["石子"], text: "石子進去了，沒有落地的聲音。你等了很久，從另一個門裡，它自己滾了出來，上面結了一層霜，霜裡面又燒著一點火。" } },
       { room: "ja_zhao", quests: ["zhao-hupi"], people: ["zhaogongming"], way: "金鰲島在東海上：到岸邊的望鰲崖找截教道童，駕雲過海。", title: "趙公明",
-        text: "峨眉山羅浮洞的趙公明騎著黑虎，帶著定海珠和縛龍索來助聞太師，一連打傷了好幾位闡教仙人。陸壓道人在岐山設下草人，寫上趙公明的名字，每天拜三次，拜到第二十一天，用桑枝弓、桃枝箭射穿草人，趙公明就死在營中。",
+        text: "峨眉山羅浮洞的趙公明騎著黑虎，帶著定海珠和縛龍索來助聞太師。二十四顆定海珠一祭起來，五色毫光，看不清是什麼，已經打在身上，闡教一連傷了好幾位。燃燈道人給他追到山裡，靠兩個下棋的人用落寶金錢收了珠子，才逃得性命。趙公明丟了寶貝，向三個妹妹借來金蛟剪，又殺了回來。",
         act: { do: "拍一拍黑虎的頭", words: ["黑虎"], text: "黑虎打了個呵欠。趙公明笑道：「牠從前是山裡的王，跟了我，倒學會了要人撓下巴。」他頓了頓，「世人將來求我，都是求錢。只有牠，什麼都不求。」" } },
       { room: "xq_zhen", quests: ["fs-pohuanghe", "fs-shouhuanghe"], people: ["shijue-zhenbing"], title: "三霄黃河陣",
         text: "趙公明的三個妹妹雲霄、瓊霄、碧霄，帶著混元金斗和金蛟剪來報仇，擺下九曲黃河陣，把闡教十二金仙都削去頂上三花，困在陣中。最後元始天尊和太上老君親自出馬，才破了黃河陣，三霄都死於陣中。",
@@ -876,4 +881,16 @@ for (const [book, after, c] of EPISODES) {
   const l = SAGAS.find((s) => s.id === book)!.chapters, i = l.findIndex((x) => x.title === after);
   if (i < 0) throw new Error(`episode ${c.title}: no chapter ${after}`);
   l.splice(i + 1, 0, c);
+}
+
+// the order of the old books, whatever order the chapters were written in
+for (const s of SAGAS) {
+  const old = [...s.chapters], l = s.chapters, find = (t: string): number => { const i = l.findIndex((c) => c.title === t); if (i < 0) throw new Error(`${s.id}: no chapter ${t}`); return i; };
+  if (s.id === "fengshen") {
+    for (const [t, link] of FENGSHEN) l[find(t)]!.link = link;
+    const at = new Map(FENGSHEN.map(([t], i) => [t, i])); for (const c of l) if (!at.has(c.title)) throw new Error(`fengshen: ${c.title} has no place`);
+    l.sort((a, b) => at.get(a.title)! - at.get(b.title)!);
+  }
+  for (const [t, after] of AFTER[s.id] ?? []) { const [c] = l.splice(find(t), 1); l.splice(find(after) + 1, 0, c!); }
+  if (old.some((c, i) => l[i] !== c)) s.was = old.map((c) => l.indexOf(c));
 }

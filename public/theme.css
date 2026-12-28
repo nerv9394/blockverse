@@ -488,3 +488,6 @@ html[lang="en"] .padseen i { font-size: 11px; white-space: nowrap; }
 html[lang="en"] .chips .kind > b { width: 62px; font-size: 13px; padding-top: 14px; } html[lang="en"] .chips .kind .chip { font-size: 14px; padding: 6px 8px; }
 .chips .chip.far { opacity: .55; }
 .chips .off { display: none !important; }
+/* what lies between two chapters, before the chapter itself; and in a chapter lived through, what one did */
+.saga-between { font-family: var(--serif); font-size: 16px; line-height: 1.8; color: var(--muted, inherit); border-left: 2px solid currentColor; padding-left: 10px; margin: 6px 0 12px; opacity: .85; }
+.saga-did { font-family: var(--serif); font-size: 16px; line-height: 1.7; opacity: .75; margin: 12px 0 4px; padding-left: 1em; } .saga-did::before { content: "— "; margin-left: -1em; }

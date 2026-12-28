@@ -831,7 +831,8 @@ body.fighting[data-world] .top { background: var(--wash); }
 .saga .note-row { grid-template-columns: 1fr auto; grid-template-areas: "head st"; min-height: 44px; }
 .saga-links-head { margin-top: 10px; font-size: 13px; color: var(--muted, var(--muted)); }
 .lore-kind { margin-top: 12px; }
-.saga-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--rule); font-size: 15px; }
+.saga-link { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--rule); font-size: 15px; }
+.saga-link > span { flex: 1 1 170px; }
 .saga-link .chip { flex: none; min-height: 38px; padding: 4px 12px; font-size: 14px; }
 
 /* 換世界 curtain (owner 2026-12-21: 「換世界時 full screen」): the loading page's look (scripts/splash/veil.css, in index.html), the moon already up */

@@ -283,6 +283,12 @@ function unknown(line: string, ctx: ParseContext): Parsed {
   return { kind: "error", message: tr("看不懂「{0}」。打 help 看說明，或者按下面的按鈕。", line) };
 }
 
+/** 看牆, 看詩, 讀牆上的字… and in English look at the wall, read the poem, what does the wall say: whatever is written here (rules/saga.ts). */
+const WALL = new RegExp("^(?:去|再|細|仔細|抬頭)?(?:看看|看一看|看一下|看下|睇下|睇睇|讀一讀|讀讀|看|睇|讀|读|念|唸|瞧|觀)\\s*(?:那|這|呢|嗰)?(?:一?[面首道堵幅根])?(?:"
+  + "(?:粉|白|石|樓|四)?(?:牆壁|墻壁|墙壁|牆|墻|墙|壁|柱子|柱)(?:上|上面)?(?:的|嘅)?(?:題詩|題字|詩詞|詩|诗|字)?|(?:反|題|题)?(?:詩詞|詩|诗|題字|题字|題壁)|(?:牆|墙|墻|壁|柱)?(?:上|上面)?(?:的|嘅)?字)$"
+  + "|^(?:please |can i |could i |may i |i want to |i'd like to |let me |try to |go )*(?:look|read|see|view|examine|inspect|check|study|show me|translate|l|x|ex)(?: [a-z']+){0,5} (?:walls?|poems?|verses?|poetry|inscriptions?|graffiti|calligraphy|writings?|pillars?)(?: [a-z']+){0,5}$"
+  + "|^(?:read|look at) (?:the )?words$|^what(?:'s| is| does| do)(?: [a-z']+){0,4} (?:walls?|poems?|verses?|writings?|pillars?)(?: [a-z]+){0,2}$", "i");
+
 export function parse(input: string, player: string, at: { x: number; y: number }, ctx: ParseContext = {}): Parsed {
   const offset = (d: DirId) => ({ x: at.x + DIRS[d].dx, y: at.y + DIRS[d].dy });
   const line = normalize(input);
@@ -294,6 +300,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
   const dirOnly = parseDir(line.replace(/(行|走|去)$/, ""));
   if (dirOnly) return { kind: "action", action: { type: "move", player, dir: dirOnly } };
 
+  if (WALL.test(line)) return { kind: "action", action: { type: "saga", player, op: "wall", id: "" } };
   // "i want to…" is a sentence, not the bag (i)
   if (SENTENCE.test(line)) return unknown(line, ctx);
   // 考店小二劍法, 教店小二基本拳腳: only when it names someone here and an art (教 also stands in 王教頭's name)

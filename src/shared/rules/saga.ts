@@ -7,6 +7,8 @@ import type { Action, Game, Player, Result } from "../game.js";
 import { asWritten, said, t as tr } from "../i18n.js";
 import { loreOf, loreTeller, tellLore } from "./lore.js";
 import { gainPot } from "../combat.js";
+import type { Martial } from "../martial.js";
+import { VERSES, WALL_POT } from "../data/verses.js";
 import type { SagaChapter, SagaDef } from "../data/sagas.js";
 
 /** The first chapter from `i` on whose room this world has (others are passed over), or the end. */
@@ -17,10 +19,22 @@ export function nextChapter(g: Game, s: SagaDef, i: number): number {
 
 /** `read` chapters of a book as it was in generation `gen`: how many that is now, with the ones written since put in between. One who had
  *  read it all has read it all, but for what was added after its end. */
-export function movedOn(s: SagaDef, read: number, gen: number): number {
+export function movedOn(s: SagaDef, read: number, gen: number, ordered = true): number {
+  const l = ordered || !s.was ? s.chapters : s.was.map((i) => s.chapters[i]!);
   let left = read, i = 0;
-  while (i < s.chapters.length && left > 0) if ((s.chapters[i++].since ?? 0) <= gen) left--;
+  while (i < l.length && left > 0) if ((l[i++]!.since ?? 0) <= gen) left--;
   return i;
+}
+/** `read` chapters in the order the book once had: his place in it now, the first one he has not read. */
+export function reordered(s: SagaDef, read: number): number {
+  if (!s.was || read >= s.chapters.length) return read;
+  const had = new Set(s.was.slice(0, read)); let i = 0; while (had.has(i)) i++; return i;
+}
+/** The books of a player from an older save, brought up to now (`Game.load`, and `Game.upgrade` with the generation it comes from). */
+export function booksNow(m: Martial | undefined, gen?: number): void {
+  if (!m) return;
+  for (const [id, n] of Object.entries(m.sagas ?? {})) { const s = C.sagas.get(id); if (!s) continue; let r = gen === undefined ? n : movedOn(s, n, gen, !!m.ordered); if (!m.ordered) r = reordered(s, r); m.sagas![id] = r; }
+  m.ordered = true;
 }
 
 /** A storyteller in the player's room, if any. */
@@ -119,10 +133,24 @@ export function sagaAct(g: Game, p: Player, text: string): void {
   }
 }
 
+/** 看牆 (owner 2026-12-28: 「看牆上的字要用 cmd，沒有 hints，玩家不打就不知道那詩」「當一種 quest」): what stands on the walls of the old stories is for him to find who thinks of looking. Nothing on the screen
+ *  says that there is any; the first look at each teaches something, and the errands page keeps those found. */
+function readWall(g: Game, p: Player, m: Martial): Result {
+  const room = g.world.placeAt(p.x, p.y)?.room;
+  if (!room) return { ok: false, message: tr("這裡沒有牆。") };
+  if (!VERSES.some((v) => v.room === room)) return { ok: false, message: tr("你四面看了看，牆上什麼也沒有寫。") };
+  if (m.fight) return { ok: false, message: tr("先把眼前的架打完吧。") };
+  const all = new Set(VERSES.map((v) => v.room)).size, fresh = !m.walls?.includes(room);
+  if (fresh) { (m.walls ??= []).push(room); const pot = m.walls.length === all ? WALL_POT * 10 : WALL_POT; gainPot(m, pot); g.emit({ to: p.id, text: (m.walls.length === all ? tr("故事裡寫過字的牆，你全都看過了。") : tr("你找到了一面寫著字的牆。")) + tr("（潛能 +{0}）", pot) }); }
+  g.emit({ to: p.id, text: "", wall: room });
+  return { ok: true };
+}
+
 export function sagaRules(g: Game, p: Player, a: Action): Result | undefined {
   if (a.type !== "saga") return undefined;
   const m = p.martial;
   if (!m) return { ok: false };
+  if (a.op === "wall") return readWall(g, p, m);
   const s = typeof a.id === "string" ? C.sagas.get(a.id) : undefined;
   if (!s) return { ok: false, message: tr("沒有這部書。") };
   if (a.op === "hear") {
@@ -155,7 +183,7 @@ export function sagaRules(g: Game, p: Player, a: Action): Result | undefined {
   }
   if (s.id in m.sagas) return { ok: false, message: tr("你已經在追讀《{0}》了。", s.name) };
   if (!tellerHere(g, p)) return { ok: false, message: tr("要在說書先生那裡，才能開始追讀一部書。") };
-  m.sagas[s.id] = 0;
+  m.sagas[s.id] = 0; m.ordered = true;
   g.emit({ to: p.id, text: tr("說書先生醒木一拍：「好，今天就從《{0}》說起！」", s.name), saga: { id: s.id, ch: -1 } });
   return { ok: true };
 }

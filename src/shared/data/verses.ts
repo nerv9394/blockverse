@@ -2,6 +2,8 @@
 // (owner 2026-12-28: 「封神第一回，詩是什麼？可以看牆看到嗎？」). Verse does not go over into English: the Chinese is always shown, in brush, and under it, in another language, what it says
 // (「這類英文譯不了，可以寫中文或出圖，然後再加翻譯」). `lines` are never put through the dictionary themselves; their English stands in i18n/en.tsv like any other line.
 export interface Verse { /** The room of the wall. */ room: string; title: string; /** Who wrote it, and where it is told. */ by: string; lines: string[]; /** What it says, or how it stands there, in plain words. */ note: string }
+/** What the first look at a wall teaches; the last of them ten times that. */
+export const WALL_POT = 60;
 export const VERSES: Verse[] = [
   { room: "nw_gong", title: "女媧宮粉壁題詩", by: "紂王・《封神演義》第一回", lines: ["鳳鸞寶帳景非常，盡是泥金巧樣妝。", "曲曲遠山飛翠色，翩翩舞袖映霞裳。", "梨花帶雨爭嬌豔，芍藥籠煙騁媚妝。", "但得妖嬈能舉動，取回長樂侍君王。"],
     note: "前六句誇聖像的帳子、眉毛、衣裳和臉，像在看一個美人。最後兩句說：要是她能動，就帶回長樂宮去服侍我。對著一位上古的正神寫這種話，商朝六百年，就是從這面牆開始完的。" },

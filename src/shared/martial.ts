@@ -55,6 +55,10 @@ export interface Martial {
   atlas?: boolean;
   /** 話本 followed: book id -> chapters read (rules/saga.ts). */
   sagas?: Record<string, number>;
+  /** Those numbers count in the order of the old books (since 2026-12-28; before, in the order the chapters were written). */
+  ordered?: boolean;
+  /** Rooms whose wall one has read (data/verses.ts). */
+  walls?: string[];
   /** Small things of the 話本 chapters done (`SagaChapter.act`): "book:title". */
   acts?: string[];
   /** Chapters whose people one has listened to (rules/saga.ts). */

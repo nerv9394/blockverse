@@ -36,7 +36,8 @@ export function loreTeller(g: Game, p: Player, s: SagaDef, i: number): string | 
   const by = [...g.npcs.values()].filter((n) => !n.dead && ((n.x === p.x && n.y === p.y) || (!!room && g.world.placeAt(n.x, n.y)?.room === room))).map((n) => C.npcs.get(n.id)).filter((n): n is NpcDef => !!n);
   if ((p.martial?.sagas?.[s.id] ?? 0) > i) { const t = by.find((n) => n.sagas); if (t) return t.name; }
   if (!loreAt(g, p.x, p.y).some((c) => c.s === s && c.i === i)) return undefined;
-  return by.find(plain)?.name ?? [tr("路過的讀書人"), tr("路邊歇腳的老人家"), tr("趕路的貨郎")][i % 3];
+  const c = s.chapters[i]!; // (not one who was in it himself: Ximen Qing told what people thought of his own death)
+  return by.find((n) => plain(n) && !c.people?.includes(n.id) && !c.text.includes(n.name))?.name ?? [tr("路過的讀書人"), tr("路邊歇腳的老人家"), tr("趕路的貨郎")][i % 3];
 }
 export const loreKind = (l: Lore): string => l.kind === "史" ? tr("史書記載") : l.kind === "俗" ? tr("民間傳說") : tr("後人的話");
 /** The words of it, and the first time a little potential. */

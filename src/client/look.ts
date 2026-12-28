@@ -28,7 +28,7 @@ function drill(kind: string | undefined, way: Form, t: number): { w: number; rea
   const j = Math.max(bump(t, 0.3, 0.045), bump(t, 0.44, 0.045)), last = rush(t, 0.545, 0.585) * (1 - ease((t - 0.63) / 0.16));
   return { w: t < 0.2 ? 48 - 44 * ease(t / 0.18) : t < 0.68 ? 3 : 3 + 45 * ease((t - 0.68) / 0.24), reach: 0.55 * j - (t > 0.46 && t < 0.56 ? 0.45 * ease((t - 0.46) / 0.07) * (1 - rush(t, 0.545, 0.58)) : 0) + 0.95 * last, fist: bump(t, 0.3, 0.045) - bump(t, 0.44, 0.045) + bump(t, 0.585, 0.06), ox: step, oz: 0, hits: [0.3, 0.44, 0.58] };
 }
-/** 木人樁: a post and three arms, all of wet ink; it leans away when it is struck, and shivers back. */
+/** 木人: a cross of wood, all of ink; it leans away when it is struck, and shivers back. */
 function woodenMan(c: CanvasRenderingContext2D, x: number, floor: number, r: number, lean: number, h: Hues): void {
   c.save(); c.translate(x, floor); c.rotate(lean); const tall = r * 3.5, wob = (v: number, k: number): number => r * 0.05 * Math.sin(v * 9 + k);
   /** One stroke of a full brush, a little uneven, dry where it ends. */
@@ -38,9 +38,11 @@ function woodenMan(c: CanvasRenderingContext2D, x: number, floor: number, r: num
     c.globalAlpha = a; c.fillStyle = h.steel; c.beginPath(); [...up, ...down].forEach(([px, py], i) => (i ? c.lineTo(px, py) : c.moveTo(px, py))); c.closePath(); c.fill();
     c.save(); c.clip(); c.globalCompositeOperation = "destination-out"; for (let i = 0; i < 6; i++) { const e = (i / 5 - 0.5) * 1.7 * Math.max(from, to), b = Math.abs(Math.sin(i * 12.9)); c.globalAlpha = 0.14 + 0.3 * b; c.lineWidth = 0.5 + 0.9 * b; c.beginPath(); for (let k = 0; k <= 6; k++) { const [px, py] = at(0.1 + 0.3 * b + (k / 6) * (0.55 - 0.1 * b)); const X = px + nx * e + wob(k, i), Y = py + ny * e; if (k) c.lineTo(X, Y); else c.moveTo(X, Y); } c.stroke(); } c.restore(); };
   lay(c, "soft", 2, h.steel, r * 0.1, -tall * 0.5, tall * 0.62, 0, 0.3, 0.75);
-  stroke([[-r * 0.1, -tall * 0.74], [-r * 0.9, -tall * 0.8], [-r * 1.5, -tall * 0.79]], r * 0.15, r * 0.09, 0.9); stroke([[-r * 0.1, -tall * 0.6], [-r * 1.45, -tall * 0.57]], r * 0.15, r * 0.09, 0.9); // two arms toward him, a third lower, and a leg
-  stroke([[0, 0], [r * 0.03, -tall * 0.5], [0, -tall]], r * 0.34, r * 0.3, 0.92); stroke([[-r * 0.1, -tall * 0.36], [-r * 1.15, -tall * 0.33]], r * 0.14, r * 0.08, 0.92); stroke([[-r * 0.1, -tall * 0.24], [-r * 0.75, -tall * 0.15], [-r * 0.8, -tall * 0.02]], r * 0.14, r * 0.1, 0.9);
-  for (const v of [0.87, 0.47]) for (let i = 0; i < 3; i++) { c.globalAlpha = 0.8; c.strokeStyle = h.blood; c.lineWidth = r * 0.06; c.beginPath(); c.moveTo(-r * 0.34, -tall * v + i * r * 0.11); c.quadraticCurveTo(0, -tall * v + i * r * 0.11 + r * 0.09, r * 0.34, -tall * v + i * r * 0.11 - r * 0.03); c.stroke(); } // cord wound about it
+  // a post and a bar across it, no more (owner 2026-12-28: 「木人，十字即可」); straw bound on its head and its middle and a foot to stand on, so that it is a thing to practise on and not a crucifix
+  stroke([[-r * 0.85, -r * 0.06], [0, -r * 0.1], [r * 0.85, -r * 0.05]], r * 0.13, r * 0.12, 0.92); stroke([[0, 0], [r * 0.03, -tall * 0.4], [0, -tall * 0.8]], r * 0.2, r * 0.18, 0.92); stroke([[-r * 1.25, -tall * 0.6], [0, -tall * 0.615], [r * 1.25, -tall * 0.6]], r * 0.14, r * 0.13, 0.92);
+  for (const [py, wide, high] of [[-tall * 0.87, 0.56, 0.58], [-tall * 0.5, 0.52, 0.84]] as const) { lay(c, "soft", 1, h.gold, 0, py, r * wide * 1.35, 0, 0.8, high / wide); lay(c, "wet", 3, h.gold, 0, py, r * wide, 0, 0.92, high / wide);
+    for (let i = 0; i < 9; i++) { const k = (i / 8 - 0.5) * 2, e = Math.sin(i * 5.7); c.globalAlpha = 0.35 + 0.25 * Math.abs(e); c.strokeStyle = h.steel; c.lineWidth = 0.6 + 0.7 * Math.abs(e); c.beginPath(); c.moveTo(k * r * wide * 0.62, py - r * high * (0.8 - 0.25 * k * k)); c.quadraticCurveTo(k * r * wide * 0.95, py, k * r * wide * 0.7 + e * r * 0.05, py + r * high * (0.84 - 0.2 * k * k)); c.stroke(); }
+    for (const v of high > 0.7 ? [-0.42, 0.42] : [0.5]) { c.globalAlpha = 0.85; c.strokeStyle = h.steel; c.lineWidth = r * 0.075; c.beginPath(); c.moveTo(-r * wide * 0.82, py + r * high * v); c.quadraticCurveTo(0, py + r * high * v + r * 0.1, r * wide * 0.82, py + r * high * v - r * 0.02); c.stroke(); } }
   c.restore();
 }
 function paint(now: number): void {

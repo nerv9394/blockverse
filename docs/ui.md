@@ -357,7 +357,7 @@ used there, or on the one with the red thing. If all fits, all is shown, without
   higher, sparks from 紫 up, gold in 黑; round him the same for what he wears (`Gear.mail`). As a blow lands `flare.ts` lets loose what the weapon is (`fx`: flames, a dragon, falling swords…) and the dry round strokes of its
   grade; dodged, nothing. All of it with `lay` (wet, soft, fling, sweep) and uneven strokes, never a clean circle, a ruled line or a flat shape; weapons and hats have 飛白 (`dry`, cut out so that it works by night). Armour
   hangs in panels from the waist, not in scales round him.
-- **The 裝備 page is the whole screen** (「full screen 吧，沒必要用一半」), the dock stays: `look.ts` has him practise with a wooden man (「可以做一些攻擊動作，與木人對練」), going through the ways his art holds with the name of
+- **The 裝備 page is the whole screen** (「full screen 吧，沒必要用一半」), the dock stays: `look.ts` has him practise with a wooden man, a plain cross bound with straw (「可以做一些攻擊動作，與木人對練」, 「十字即可」), going through the ways his art holds with the name of
   each move; on an item's page 現在 above and 換上 below. Every 絕招 button says which way it is (・剛 / ・快 / ・巧).
 - In a fight each button is a move of the art in hand with its way and what that beats on a second line (`stanceChips`, class `two`); where the art lacks a way stands 換武功…, else that is inside 絕招…. While the foe gathers himself the three answers stand first, and the moves are under 招式… (owner: 「為何有時沒有招式選？」).
 - The dream has two rows of its own: the three ways and 醒來 above, the three arts below; it begins with a choice of 劍, 刀 or 槍 (`DREAM_KITS`).

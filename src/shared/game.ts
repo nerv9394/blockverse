@@ -1,7 +1,7 @@
 // All game rules. Every change to the game goes through apply(), as a plain-data Action,
 // so the same code can later run on a host and receive actions over the network.
 import type { PerformDef } from "./skills.js";
-import { FORMS, SEEN_THROUGH, STALE, STALE_MAX, counterOf, formOf, type Form, type Grade } from "./forms.js";
+import { FORMS, HABIT, SEEN_THROUGH, STALE, STALE_MAX, counterOf, habitOf, waysOf, type Form, type Grade } from "./forms.js";
 import { asYou } from "./english.js";
 import { C, DUG_TILE } from "./content.js";
 import { inPocket } from "./places.js";
@@ -58,7 +58,7 @@ import { asEnded, choose, taleArrive, taleHint, taleSay, taleTick } from "./rule
 import { answerOf, bodyRules, catchCondition, conditionTick, drinkFrom, easily, hurtPools, mealOf, mealTick, performsOf, stagger, startMeal, unleash } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, deeper, lessonPot, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
-import { AP_FULL, attackBasic, costOf, gainPot, paceOf, phrase, strike, type Fighter, type Told } from "./combat.js";
+import { AP_FULL, attackBasic, costOf, gainPot, movesOf, paceOf, phrase, strike, type Fighter, type Told } from "./combat.js";
 import type { Array_ } from "./array.js";
 import { type Attributes } from "./character.js";
 
@@ -508,6 +508,10 @@ export interface BoardNote { id: number; author: string; title: string; text: st
 /** Kinds of note in the box: 一般 (anything), bug (something broken), 許願 (a wish for the game). */
 export const NOTE_KINDS = ["一般", "bug", "許願"] as const;
 export interface Clan { name: string; leader: string; members: string[]; invited: string[] }
+
+/** Another art or weapon in the hand: in a fight it costs the next blow (owner 2026-12-28), and a way it does not have is given up. */
+const SIZED_MAX = 60;
+function changed(g: Game, p: Player): void { const m = p.martial!, f = g.fighter(p.id); m.streak = 0; if (!m.fight) return; m.spent = true; if (f && m.stance && !waysOf(movesOf(f)).includes(m.stance)) delete m.stance; }
 
 export class Game {
   readonly world: World;
@@ -1014,22 +1018,21 @@ export class Game {
         if (a.basic === undefined && a.special) {
           const sp = C.skills.get(a.special);
           if (!sp?.basic?.length || sp.art) return { ok: false, message: tr("要說明是哪一種基本武功，例如 enable sword 南俠劍法。") };
-          if (mm.fight) return { ok: false, message: tr("正在打鬥，換不了武功。") };
           if (!mm.skills[a.special]?.lv) return { ok: false, message: tr("你還沒學會{0}。", sp.name) };
           for (const b of sp.basic) mm.enabled[b] = a.special;
+          changed(this, p);
           return { ok: true, message: tr("你決定用{0}做{1}。", sp.name, sp.basic.map((b) => skillName(b)).join("、")) };
         }
         if (!a.basic || !isBasic(a.basic)) return { ok: false, message: tr("要說明是哪一種基本武功，例如 enable sword 南俠劍法。") };
-        if (mm.fight) return { ok: false, message: tr("正在打鬥，換不了武功。") };
         if (a.special === null) {
-          delete mm.enabled[a.basic];
+          delete mm.enabled[a.basic]; changed(this, p);
           return { ok: true, message: tr("你不再用特殊武功作為{0}。", skillName(a.basic)) };
         }
         const sp = C.skills.get(a.special);
         if (sp?.art) return { ok: false, message: tr("技藝不用激發，用的時候自然用得上。") };
         if (!sp?.basic?.includes(a.basic)) return { ok: false, message: tr("{0}不能當{1}用。", sp?.name ?? tr("這門武功"), skillName(a.basic)) };
         if (!mm.skills[a.special]?.lv) return { ok: false, message: tr("你還沒學會{0}。", sp.name) };
-        mm.enabled[a.basic] = a.special;
+        mm.enabled[a.basic] = a.special; changed(this, p);
         return { ok: true, message: tr("你決定用{0}做{1}。", sp.name, skillName(a.basic)) };
       }
       case "presence": {
@@ -1164,7 +1167,7 @@ export class Game {
         if (!item || !p.inventory[item.id]) return { ok: false, message: tr("你身上沒有這樣東西。") };
         if (a.type === "wield") {
           if (!item.weapon) return { ok: false, message: tr("{0}不是兵器。", item.name) };
-          mm.wield = item.id;
+          mm.wield = item.id; changed(this, p);
           this.room(p, tr("{0}拿出一把{1}握在手中。", p.name, item.name));
           return { ok: true, message: tr("你拿出{0}握在手中。", item.name) };
         }
@@ -1178,7 +1181,7 @@ export class Game {
         const on = wornIds(mm);
         const id = a.type === "unwield" ? mm.wield : a.item ? on.find((x) => x === a.item) : on[0];
         if (!id) return { ok: false, message: a.type === "unwield" ? tr("你手上沒有拿著兵器。") : tr("你沒有穿著護甲。") };
-        if (a.type === "unwield") delete mm.wield; else takeOff(mm, id);
+        if (a.type === "unwield") { delete mm.wield; changed(this, p); } else takeOff(mm, id);
         return { ok: true, message: tr("你{0}{1}。", a.type === "unwield" ? tr("收起") : tr("脫下"), C.items.get(id)?.name ?? id) };
       }
       case "eat": {
@@ -2176,11 +2179,11 @@ export class Game {
     const def = C.npcs.get(a.id), was = m.lean?.f;
     const wits = Math.max(0, Math.min(0.75, (Math.log10(Math.max(100, m.exp)) - 2) * 0.19)) * (def?.beast ? 0.5 : 1);
     let f: Form;
-    if (d.m.stance && (d.m.streak ?? 0) >= SEEN_THROUGH && this.rand() < wits) f = counterOf(d.m.stance);
-    else {
-      const own = (C.skills.get(m.enabled[attackBasic(a)?.id ?? ""] ?? "")?.moves ?? a.moves ?? []).map(formOf), all = [...own, ...FORMS];
-      f = all[Math.floor(this.rand() * all.length)];
-    }
+    // what he can do is what his art holds; most of the time he does what he is used to
+    const own = waysOf(movesOf(a)), ways = own.length > 1 ? own : FORMS, r = this.rand();
+    if (was && d.m.sized?.at(-1) !== (def?.id ?? a.id)) d.m.sized = [...(d.m.sized ?? []).filter((x) => x !== (def?.id ?? a.id)), def?.id ?? a.id].slice(-SIZED_MAX);
+    if (d.m.stance && (d.m.streak ?? 0) >= SEEN_THROUGH && ways.includes(counterOf(d.m.stance)) && r < wits) f = counterOf(d.m.stance);
+    else f = this.rand() < HABIT ? habitOf(def?.id ?? a.id, own) : ways[Math.floor(this.rand() * ways.length)]!;
     m.lean = { f, left: 3 + Math.floor(this.rand() * 3) };
     if (f === was) return;
     const cue = def?.beast ? { gang: "◇ $N壓低身子，全身的力氣都撲了上來。", kuai: "◇ $N左一撲，右一撲，快得看不清。", qiao: "◇ $N繞著$n打轉，忽進忽退。" }

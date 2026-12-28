@@ -354,6 +354,7 @@ used there, or on the one with the red thing. If all fits, all is shown, without
 - The look follows the gear. `data/looks.ts` gives an item its `fx` (`LOOKS` by id, `LOOKS_BY_NAME` by the weapon's name); `soul.ts` draws it
   (`shine` for weapons; coats, mirror, plume, quick shoes). A graded copy looks as its original does. New special gear: one line in looks.ts.
 - `look.ts` paints the same figure on the 裝備 page, and on an item's page 現在 › 換上. Every 絕招 button says which way it is (・剛 / ・快 / ・巧).
+- In a fight each button is a move of the art in hand with its way and what that beats on a second line (`stanceChips`, class `two`); where the art lacks a way stands 換武功…, else that is inside 絕招….
 - The dream has two rows of its own: the three ways and 醒來 above, the three arts below; it begins with a choice of 劍, 刀 or 槍 (`DREAM_KITS`).
 
 ## The language first (owner 2026-12-26: 「新玩一開始可以先選語言？」)

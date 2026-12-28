@@ -7,14 +7,14 @@ import { findWay, nextStep, type Dir4 } from "./path.js";
 import { afterBlows, beat, blowSeen, castSeen, closeArena, drawArena, drawArmies, endArena, foeCard, moreBtn, openArena, picked as onFoe, type How, type One, type Side } from "./arena.js";
 import { gearOfNpc, gearOfPlayer } from "./soul.js";
 import { showLook } from "./look.js";
-import type { PerformDef } from "../shared/skills.js";
+import type { Move, PerformDef } from "../shared/skills.js";
 import { wornIds } from "../shared/rules/gear.js";
 import { chapterOf, storySoFar, wayTo, whomToAsk } from "../shared/rules/whom.js";
 import { QUEST_WORDS } from "../shared/data/quests.js";
 import { inRing, ringAt } from "../shared/rules/melee.js";
 import { ARRAYS, ARRAY_BUTTON, ARRAY_NAME, arrayClash } from "../shared/array.js";
 import { whoOf } from "./sights.js";
-import { attackBasic, paceOf, type Fighter } from "../shared/combat.js";
+import { attackBasic, movesOf, paceOf, type Fighter } from "../shared/combat.js";
 import { hero, headWords, mark, repaint, setHour, setOpening, setPerson, setScene } from "./scene.js";
 import { boxName, boxNote } from "../shared/rules/society.js";
 import { FEEDBACK_REPLIES } from "../shared/data/feedback.js";
@@ -32,7 +32,7 @@ import { SENTENCE, helpTopic, parse, parseNumber, teachWord, verbOf, type Guess 
 import { HELP_TOPICS } from "../shared/data/help.js";
 import { C } from "../shared/content.js";
 import { localizeAction, type SaveData, Game, NOTE_KINDS, canStep, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
-import { BEATS, FORM_NAME, performForm } from "../shared/forms.js";
+import { BEATS, FORMS, FORM_NAME, formOf, performForm, waysOf, type Form } from "../shared/forms.js";
 import { QUEST_MAX, actives, grown, closerOf, type ActiveQuest, type QuestDef } from "../shared/quests.js";
 import type { SagaChapter, SagaDef } from "../shared/data/sagas.js";
 import { degreeNames, virtueName, formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
@@ -61,7 +61,7 @@ import { drawAtlas, type View as Sight } from "./atlas.js";
 import { answersHere, helpLevel, riddleHere, spoken, thoughtOut, waysFor, WISE_PAY, type Riddle } from "../shared/rules/riddle.js";
 import { choiceLacks, taleAsks, taleChoices, timeLeft, untilNight } from "../shared/rules/tale.js";
 import { FINDS } from "../shared/rules/rogue.js";
-import { estimate, gapOf } from "../shared/rules/party.js";
+import { estimate, gapOf, sizeUp } from "../shared/rules/party.js";
 import { banText, dareName, dareTerms, dareTitle, dareable, sized } from "../shared/rules/dare.js";
 import { glimpse, plainSaid, promptSmall, type Said } from "../shared/mindtalk.js";
 import { bodyOf, type Wonder } from "../shared/rules/minds.js";
@@ -2409,7 +2409,7 @@ function runLine(input: string, fromAi: boolean, again: boolean): void {
       const them = t ? game.fighter(t.s.id) : [...game.players.values()].find((o) => o.id !== ME && o.name === c.target && o.x === me().x && o.y === me().y);
       const f = them && "m" in them ? them : them ? game.fighter((them as { id: string }).id) : undefined;
       if (!f) { out(tr("這裡沒有這個人。"), "err"); break; }
-      out(estimate(game.fighter(ME)!, sized(game, me(), f)) + (t ? tr("（{0}）", tr(PINS[pinOfNpc(t.def)]!)) : ""), "good");
+      out(estimate(game.fighter(ME)!, sized(game, me(), f)) + (t ? sizeUp(game.fighter(ME)!, f, t.def.id) : "") + (t ? tr("（{0}）", tr(PINS[pinOfNpc(t.def)]!)) : ""), "good");
       break;
     }
     case "time": out(tr("現在是{0}。{1}{2}", formatClock(game.time), skyLine(game.time), weatherLine(game.world.seed, game.time, me())), "sys"); break;
@@ -3169,8 +3169,12 @@ function mainChips(): Chip[] {
       // (the one that beats what he does now is marked for a beginner)
       now.push(...stanceChips(m, m.exp < RINGED));
       const own = performsOf(m).filter((pf) => (m.skills[pf.skill]?.lv ?? 0) >= pf.p.minLevel).map((pf): Chip => ({ label: ofForm(pf.p.name, pf.p), cls: pf.p.name.length > 11 ? "fight long" : "fight", onTap: () => { run(`perform ${pf.p.name}`); showMain(); } }));
-      if (own.length === 1) now.push(own[0]);
-      else if (own.length) now.push({ label: tr("絕招…"), cls: "fight", onTap: () => { menuTitle = tr("絕招"); popNote = tr("同一招連著使，對方就有了防備。"); setChips([...own, back]); } });
+      const swap = swapChips(p, m), change = (): void => { menuTitle = tr("換武功"); popNote = tr("換一套要花掉下一招的工夫。"); setChips([...swap, back]); };
+      // a way this art does not hold leaves a place: there one may take up another
+      if (swap.length && now.length < 3) now.push({ label: tr("換武功…"), cls: "fight", onTap: change });
+      const more = swap.length && now.length === 3 && !now.some((c) => c.label === tr("換武功…"));
+      if (own.length === 1 && !more) now.push({ ...own[0]!, label: own[0]!.label.replace(/ ?[・·] ?(?=[^・·]*$)/, "\n"), cls: "fight two" });
+      else if (own.length || more) now.push({ label: own.length ? tr("絕招…") : tr("換武功…"), cls: "fight", onTap: own.length ? () => { menuTitle = tr("絕招"); popNote = tr("同一招連著使，對方就有了防備。"); setChips([...(more ? [...sec(tr("絕招"), own), ...sec(tr("換武功（花掉下一招）"), swap)] : own), back]); } : change });
     }
     // a 修士's charms, one chip each
     if (m.cultivator) for (const id of Object.keys(p.inventory)) {
@@ -3292,10 +3296,31 @@ function riddleChips(): void {
   thinking0 = { seq: menuSeq, key: riddleKey(r) };
 }
 const firstOf = (r: Riddle): string => { const w = tr(r.words![0]); return /^[a-z]/i.test(w) ? w[0] : [...w][0]; };
-/** 剛 快 巧, each with what it beats; `ring`: the one that beats what he does now is marked. */
+/** What one can strike with now: a move of the art in hand for each way it goes (owner 2026-12-28: 「猜拳與招式合拼」); a way it does not hold is not offered.
+ *  `ring`: the one that beats what he does now is marked. Tapped again, one fights as it comes. */
 function stanceChips(m: Martial, ring: boolean): Chip[] {
-  const him = game.fighter(m.fight?.target ?? ""), his = him && (him.player ? him.m.stance : him.m.lean?.f);
-  return (["kuai", "gang", "qiao"] as const).map((f): Chip => ({ label: tr("{0}・破{1}", tr(FORM_NAME[f]), tr(FORM_NAME[BEATS[f]])), cls: `${m.stance === f ? "stance on" : "stance"}${ring && his && BEATS[f] === his ? " best" : ""}`, onTap: () => { act({ type: "stance", player: ME, form: m.stance === f ? null : f }); showMain(); } }));
+  const him = game.fighter(m.fight?.target ?? ""), his = him && (him.player ? him.m.stance : him.m.lean?.f), mine = game.fighter(ME), own = mine ? movesOf(mine) : [];
+  const ways = own.length ? waysOf(own) : FORMS;
+  return (["kuai", "gang", "qiao"] as const).filter((f) => ways.includes(f)).map((f): Chip => ({ label: moveLabel(own.filter((x) => formOf(x) === f), f), cls: `two ${m.stance === f ? "stance on" : "stance"}${ring && his && BEATS[f] === his ? " best" : ""}`, onTap: () => { act({ type: "stance", player: ME, form: m.stance === f ? null : f }); showMain(); } }));
+}
+function moveLabel(of: Move[], f: Form): string {
+  for (const x of of) { const n = x.name ? tr(x.name) : /[「"“]([^」"”]{1,18})[」"”]/.exec(tr(x.text))?.[1]; if (n) return `${(n.charAt(0).toUpperCase() + n.slice(1)).replace(/[,.，]$/, "")}\n${tr("{0}・破{1}", tr(FORM_NAME[f]), tr(FORM_NAME[BEATS[f]]))}`; }
+  return tr("{0}・破{1}", tr(FORM_NAME[f]), tr(FORM_NAME[BEATS[f]]));
+}
+/** The other arts one could take up at once: known, with their weapon at hand (or none wanted). */
+function swapChips(p: Player, m: Martial): Chip[] {
+  const now = attackBasic(game.fighter(ME)!)?.id ?? "", out: Chip[] = [];
+  for (const id of Object.keys(m.skills)) {
+    const s = C.skills.get(id); if (!s?.moves?.length || !s.basic || s.art || !(m.skills[id]!.lv > 0)) continue;
+    const basic = s.basic.find((b) => C.skills.get(b)?.moves?.length); if (!basic || basic === now && m.enabled[basic] === id) continue;
+    const held = m.wield ? C.items.get(m.wield) : undefined;
+    const arm = !s.weapon ? undefined : held?.weapon?.kind === s.weapon ? held : Object.keys(p.inventory).filter((x) => p.inventory[x]! > 0).map((x) => C.items.get(x)).filter((x) => x?.weapon?.kind === s.weapon).sort((a, b) => b!.weapon!.damage - a!.weapon!.damage)[0];
+    if (s.weapon && !arm) continue;
+    out.push({ label: tr("{0}・{1}", s.name, waysOf(s.moves).map((f) => tr(FORM_NAME[f])).join(tr("、"))), cls: "fight long", onTap: () => {
+      if (arm && arm.id !== m.wield) act({ type: "wield", player: ME, item: arm.id }); else if (!s.weapon && m.wield) act({ type: "unwield", player: ME });
+      act({ type: "enable", player: ME, basic, special: id }); showMain(); } });
+  }
+  return out;
 }
 /** A 絕招 with the way it counts for against his (owner 2026-12-28: 「還是要改到招式上」). */
 const ofForm = (name: string, p: PerformDef): string => tr("{0}・{1}", name, tr(FORM_NAME[performForm(p)]));
@@ -3306,7 +3331,8 @@ function dreamChips(p: Player, m: Martial): Chip[] {
   if (p.dream!.page) return [{ label: p.dream!.page < DREAM_SIGHTS.length ? tr("往下掉") : tr("睜開眼睛"), cls: "primary", onTap: () => { for (const c of [...liveEl.children]) c.remove(); act({ type: "dream", player: ME, op: "next" }); } }, ...(p.dream!.page < DREAM_SIGHTS.length ? [out0] : [])];
   if (m.fight && game.fighter(m.fight.target)?.m.windup) return [...(["block", "dodge", "rush"] as const).map((how): Chip => ({ label: how === "block" ? tr("招架") : how === "dodge" ? tr("閃避") : tr("搶攻"), cls: m.answer === how ? "stance on" : "fight", onTap: () => { act({ type: "answer", player: ME, how }); showMain(); } })), out0];
   const kit = DREAM_KITS.find((k) => k.weapon === m.wield) ?? DREAM_KITS[0]!;
-  return [...stanceChips(m, true), ...performsOf(m).slice(0, 3).map((x, i): Chip => ({ label: ofForm(tr(kit.short[i] ?? x.p.name), x.p), cls: "fight", onTap: () => { run(`perform ${x.p.name}`); showMain(); } })), out0];
+  const ways = stanceChips(m, true); while (ways.length < 3) ways.push({ label: "", cls: "gap", onTap: () => {} });
+  return [...ways, ...performsOf(m).slice(0, 3).map((x, i): Chip => ({ label: ofForm(tr(kit.short[i] ?? x.p.name), x.p), cls: "fight", onTap: () => { run(`perform ${x.p.name}`); showMain(); } })), out0];
 }
 let dreamPage = -1;
 /** The dream turns its pages by itself (the bout is over, one has slept too long): the page follows. */
@@ -3538,7 +3564,7 @@ function enableBasicChips(b: string): void {
   const m = me().martial!;
   const chips: Chip[] = [];
   for (const id of enableOptions(b)) {
-    chips.push({ label: `${m.enabled[b] === id ? "✓ " : ""}${skillName(id)}`, ...(m.enabled[b] === id ? { cls: "primary" } : {}), onTap: () => { run(`enable ${b} ${id}`); enableBasicChips(b); } });
+    chips.push({ label: `${m.enabled[b] === id ? "✓ " : ""}${C.skills.get(b)?.moves?.length && C.skills.get(id)?.moves?.length ? tr("{0}・{1}", skillName(id), waysOf(C.skills.get(id)!.moves!).map((f) => tr(FORM_NAME[f])).join(tr("、"))) : skillName(id)}`, ...(m.enabled[b] === id ? { cls: "primary" } : {}), onTap: () => { run(`enable ${b} ${id}`); enableBasicChips(b); } });
     const d = C.skills.get(id)!;
     if ((d.basic?.length ?? 0) > 1 && d.basic!.some((x) => m.enabled[x] !== id)) {
       chips.push({ label: tr("{0}全部激發（{1}）", skillName(id), d.basic!.map((x) => skillName(x)).join("、")), onTap: () => { run(`enable ${d.name}`); enableBasicChips(b); } });
@@ -3798,7 +3824,7 @@ function npcChips(n: NpcDef, group?: string): void {
   const foe = game.npcsAt(me().x, me().y).find((x) => x.def.id === n.id), raw = foe ? game.fighter(foe.s.id) : undefined, sizeOf = raw && sized(game, me(), raw);
   const far = !!sizeOf && !m.fight && gapOf(game.fighter(ME)!, sizeOf) > 4;
   const blow: Chip = !far || dared === n.id ? { ...cmd(far ? tr("殺・真的動手") : tr("殺"), `kill ${n.name}`, isPrey(n) ? "primary" : "fight") }
-    : { label: tr("殺"), cls: "fight", onTap: () => { dared = n.id; out(estimate(game.fighter(ME)!, sizeOf!) + tr("真的要動手的話，再按一次。"), "good"); npcChips(n, group); } };
+    : { label: tr("殺"), cls: "fight", onTap: () => { dared = n.id; out(estimate(game.fighter(ME)!, sizeOf!) + sizeUp(game.fighter(ME)!, sizeOf!, n.id) + tr("真的要動手的話，再按一次。"), "good"); npcChips(n, group); } };
   dared = "";
   // the players' own rules (rules/kin.ts): try him in an art, pass one on
   const pick = (verb: "exam" | "teach", ids: string[], note: string) => () => { menuTitle = verb === "exam" ? tr("考武功") : tr("教武功"); popNote = note; setChips([...ids.map((x) => ({ label: verb === "teach" ? `${skillName(x)} ${m.skills[x].lv}` : skillName(x), onTap: () => { act({ type: verb, player: ME, target: n.name, skill: x }); npcChips(n, group); } })), subBack(() => npcChips(n, group))]); };

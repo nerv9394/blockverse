@@ -84,6 +84,8 @@ export interface Martial {
   lean?: { f: Form; left: number };
   lastForm?: Form;
   streak?: number;
+  /** Whom he has fought long enough to know the way they lean to (forms.ts `habitOf`), the latest last. */
+  sized?: string[];
   used?: Record<string, number>;
   /** A 絕招 takes the place of one's next ordinary blow. */
   spent?: boolean;

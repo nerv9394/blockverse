@@ -1,12 +1,14 @@
 // 剛 快 巧 (shared/forms.ts): does reading the other pay, and does no one way win by itself? The same even fight, fought in different ways, through the real rules.
 import { C } from "../dist/shared/content.js";
 import { Game } from "../dist/shared/game.js";
-import { counterOf } from "../dist/shared/forms.js";
+import { BEATS, counterOf } from "../dist/shared/forms.js";
 import { answerOf, performsOf } from "../dist/shared/rules/body.js";
 import { gapOf } from "../dist/shared/rules/party.js";
 const N = Number(process.argv[2] ?? 60), foes = (process.argv[3] ?? "xiqu,xiangma,huaxiong,caifu").split(",");
 const cap = (e) => { let l = 0; while (Math.floor(((l + 1) ** 3) / 10) <= e) l++; return l; };
-const WAYS = { 隨意: () => null, 只用剛: () => "gang", 只用快: () => "kuai", 只用巧: () => "qiao", 看著打: (n) => (n.m?.lean ? counterOf(n.m.lean.f) : null) };
+const WAYS = { 隨意: () => null, 只用剛: () => "gang", 只用快: () => "kuai", 只用巧: () => "qiao", 看著打: (n) => (n.m?.lean ? counterOf(n.m.lean.f) : null), 被剋: (n) => (n.m?.lean ? BEATS[n.m.lean.f] : null),
+  // an art that lacks 巧: where 巧 is wanted he goes the same way as the other
+  缺巧: (n) => (n.m?.lean ? (counterOf(n.m.lean.f) === "qiao" ? "kuai" : counterOf(n.m.lean.f)) : null) };
 function fight(foe, way, seed, special, answers) {
   const g = new Game("forms", 53); g.addPlayer("p", "p");
   g.apply({ type: "create", player: "p", name: "阿試", race: "human", gender: "male", roll: seed, total: true }, 0);

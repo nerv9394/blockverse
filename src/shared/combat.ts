@@ -1,6 +1,6 @@
 // One blow of XKX-style combat: attack power against dodge, then parry, then damage.
 // Pure: everything comes from the fighters, the content registries and the `rand` passed in.
-import { EDGE_DMG, EDGE_HIT, FORM_NAME, clash, formOf, type Form } from "./forms.js";
+import { EDGE_DMG, EDGE_HIT, FORM_NAME, TENDER, TENDER_TILL, clash, formOf, type Form } from "./forms.js";
 import { asYou } from "./english.js";
 import type { Attributes } from "./character.js";
 import { C } from "./content.js";
@@ -117,15 +117,22 @@ const heft = (f: { attrs: Attributes }, form: Form): number => WEIGHT[form] * br
 
 /** How much more a's gear does to such a one as d, in percent. */
 export const versus = (a: Fighter, d: Fighter): number => (a.against ? Math.max(0, ...(d.tags ?? []).map((t) => a.against![t] ?? 0)) : 0);
+/** The moves he has in hand: of the art he uses with this weapon, his own, or the plain ones. */
+export function movesOf(f: Fighter): Move[] {
+  const basic = attackBasic(f), sp = basic ? special(f, basic.id) : undefined;
+  return sp?.moves?.length ? sp.moves : !f.weapon && f.moves?.length ? f.moves : basic?.moves ?? [];
+}
 export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeOptions = {}): Blow {
   const basic = attackBasic(a);
   const sp = basic ? special(a, basic.id) : undefined;
   const attLv = basic ? effLevel(a.m, basic.id) : 0;
-  const moves = sp?.moves?.length ? sp.moves : !a.weapon && a.moves?.length ? a.moves : basic?.moves ?? [{ text: tr("$N撲向$n的$l。") }];
-  const want = a.m.lean?.f ?? a.m.stance, fit = want ? moves.filter((x) => formOf(x) === want) : moves;
+  const own = movesOf(a), moves = own.length ? own : [{ text: tr("$N撲向$n的$l。") }];
+  // (a player strikes only what is in his art; a beast with one way of its own may still lean another)
+  const mean = a.m.lean?.f ?? a.m.stance, fit = mean ? moves.filter((x) => formOf(x) === mean) : moves, want = fit.length || a.m.lean ? mean : undefined;
   const move = opts.move ?? pick(fit.length ? fit : moves, rand());
   // 剛 快 巧: which way this blow goes, and which way the other is fighting
-  const form = opts.form ?? want ?? formOf(move), rival = d.m.lean?.f ?? d.m.stance ?? d.m.lastForm, edge = clash(form, rival);
+  const form = opts.form ?? want ?? formOf(move), rival = d.m.lean?.f ?? d.m.stance ?? d.m.lastForm, edge = clash(form, rival), him = a.player ? a : d,
+    worth = edge * (him.player && him.m.exp < TENDER_TILL && (a.player ? edge < 0 : edge > 0) ? TENDER : 1);
   a.m.lastForm = form;
   const limb = tr(pick(LIMBS, rand()));
   let blowCondition: string | undefined;
@@ -134,7 +141,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
 
   const meal = a.m.meal ? C.meals.get(a.m.meal.id) : undefined; // 飽食加成 (酒膽, 酒足飯飽…)
   const ap = power(attLv, a.m.exp, a.attrs.str) * (100 + (move.hit ?? 0) + (opts.hit ?? 0) + (meal?.hit ?? 0) + (a.gives?.attack ?? 0)) / 100
-    * (a.m.conditions?.drunk ? 0.8 : 1) * bodyFactor(a.m, "attack") * (1 + EDGE_HIT * edge);
+    * (a.m.conditions?.drunk ? 0.8 : 1) * bodyFactor(a.m, "attack") * (1 + EDGE_HIT * worth);
   const learn = (f: Fighter, id: string | undefined) => { if (f.player && id) improve(f.m, id, 1); };
   learn(a, basic?.id);
   learn(a, sp?.id);
@@ -191,7 +198,7 @@ export function strike(a: Fighter, d: Fighter, rand: () => number, opts: StrikeO
       }
     }
   }
-  dmg = Math.max(1, Math.floor((dmg - d.armor) * bodyFactor(d.m, "harm") * (1 + versus(a, d) / 100) * (1 + EDGE_DMG * edge) * (d.mild ?? 1) * (opts.move ? 1 : heft(a, form))));
+  dmg = Math.max(1, Math.floor((dmg - d.armor) * bodyFactor(d.m, "harm") * (1 + versus(a, d) / 100) * (1 + EDGE_DMG * worth) * (d.mild ?? 1) * (opts.move ? 1 : heft(a, form))));
   if (d.m.ward) dmg = Math.max(1, Math.floor(dmg / 2)); // a 護身符
   d.m.qi.cur -= dmg;
   d.m.qi.eff = Math.max(0, d.m.qi.eff - Math.floor(dmg / (a.weapon ? 3 : 5)));

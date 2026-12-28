@@ -1,5 +1,6 @@
 // Martial skills (XKX style): basic skills, special skills enabled onto them, learning and practice.
 // Special skills belong to the masters in npcs.ts; all names and move texts are written for this game.
+import type { Form } from "./forms.js";
 import { traitPerk, type Character } from "./character.js";
 import type { Attributes } from "./character.js";
 import { canRaise, type Martial } from "./martial.js";
@@ -15,6 +16,9 @@ export interface Move {
   hit?: number;
   /** Extra damage, in percent. */
   dmg?: number;
+  /** Which of 剛 快 巧 it is, where its numbers do not say (forms.ts), and what it is called when its text has no 「name」. */
+  way?: Form;
+  name?: string;
 }
 
 /** A 絕招: a set of blows with more to hit / damage, a stun, or a condition; costs 內力. */

@@ -172,3 +172,17 @@ test("the picture is told what goes across by itself: a flying sword, 劍氣, a 
   m.enabled = { sword: "yujian" }; let far = ""; for (let i = 0; i < 12 && !far; i++) far = tick().find((e) => e.blow?.from === "p")?.blow.far ?? ""; assert.equal(far, "sword");
   p.inventory.fantianyin = 1; const c = (g.apply({ type: "use", player: "p", item: "fantianyin" }, 0).events ?? []).find((e) => e.cast); assert.ok(c); assert.deepEqual([c.cast.how, c.cast.at, c.cast.hurts], ["strike", "huyanzhuo", true]);
 });
+
+test("what is not in the art in hand cannot be struck; another art may be taken up in a fight for the price of a blow", async () => {
+  const { waysOf, habitOf, FORMS } = await import("../dist/shared/forms.js"), { movesOf } = await import("../dist/shared/combat.js"), { sizeUp } = await import("../dist/shared/rules/party.js");
+  // the plain arts hold all three, so that no beginner is without an answer
+  for (const id of ["unarmed", "sword", "blade", "spear", "staff", "whip", "hammer", "archery"]) assert.deepEqual(waysOf(C.skills.get(id).moves), FORMS, id);
+  const { g, p, m, tick } = duel("swap"), act = (a) => g.apply({ player: "p", ...a }, 0);
+  p.inventory.yanlingdao = 1; m.wield = "yanlingdao"; m.skills.blade = { lv: 150, pts: 0 }; m.skills.heihudao = { lv: 100, pts: 0 }; m.skills.qibaodao = { lv: 100, pts: 0 }; m.enabled.blade = "heihudao";
+  assert.deepEqual(waysOf(movesOf(g.fighter("p"))), ["gang", "kuai"]); assert.equal(act({ type: "stance", form: "qiao" }).ok, false); assert.ok(act({ type: "stance", form: "kuai" }).ok);
+  assert.ok(m.fight); assert.ok(act({ type: "enable", basic: "blade", special: "qibaodao" }).ok); assert.equal(m.spent, true); assert.equal(m.stance, "kuai"); assert.ok(act({ type: "stance", form: "qiao" }).ok);
+  assert.ok(act({ type: "enable", basic: "blade", special: "heihudao" }).ok); assert.equal(m.stance, undefined, "a way it does not hold is given up"); tick(); assert.equal(m.spent, undefined);
+  // his habit is his own, and known of one not far above you or once fought
+  const him = g.npcs.get("huyanzhuo"); assert.equal(habitOf("huyanzhuo", FORMS), habitOf("huyanzhuo", FORMS));
+  m.exp = 1000; m.sized = []; assert.match(sizeUp(g.fighter("p"), g.fighter(him.id), "huyanzhuo"), /看不出/); m.sized = ["huyanzhuo"]; assert.match(sizeUp(g.fighter("p"), g.fighter(him.id), "huyanzhuo"), /他慣用/);
+});

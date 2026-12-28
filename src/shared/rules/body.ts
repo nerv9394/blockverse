@@ -1,12 +1,12 @@
 // The body (ES2 perform, conditions, fill / drink): 絕招, poison and drink, flasks.
-import { STALE, STALE_MAX, gradeOf, isForm, performForm, type Form } from "../forms.js";
+import { FORM_NAME, STALE, STALE_MAX, gradeOf, isForm, performForm, waysOf, type Form } from "../forms.js";
 import { wornIds } from "./gear.js";
 import { PERFORM_SHEN, stunFor } from "../martial.js";
 import { C } from "../content.js";
 import type { Action, Game, Player, Result } from "../game.js";
 import type { Martial } from "../martial.js";
 import { effLevel } from "../martial.js";
-import { attackBasic, phrase, strike, type Fighter } from "../combat.js";
+import { attackBasic, movesOf, phrase, strike, type Fighter } from "../combat.js";
 import { DIRS, type DirId } from "../rooms.js";
 import type { PerformDef } from "../skills.js";
 
@@ -166,6 +166,7 @@ export function bodyRules(g: Game, p: Player, a: Action): Result | undefined {
     case "stance": {
       if (a.form !== null && !isForm(a.form)) return { ok: false, message: tr("打法有三種：剛、快、巧。快打剛，剛破巧，巧制快。") };
       if (a.form === null) { delete m.stance; m.streak = 0; return { ok: true, message: tr("你不再拘泥，見招拆招。") }; }
+      { const f = g.fighter(p.id)!, own = movesOf(f), sp = attackBasic(f), name = C.skills.get(m.enabled[sp?.id ?? ""] ?? "")?.name ?? sp?.name ?? ""; if (own.length && !waysOf(own).includes(a.form)) return { ok: false, message: tr("{0}裡沒有「{1}」的招式。換一套武功，或者用絕招。", name, tr(FORM_NAME[a.form])) }; }
       if (m.stance === a.form) return { ok: true, message: tr("你正是這樣打著。") };
       m.stance = a.form; m.streak = 0;
       return { ok: true, message: a.form === "gang" ? tr("你沉下氣來，一招一招打得又重又實。") : a.form === "kuai" ? tr("你腳下一緊，招式越出越快。") : tr("你虛虛實實，不把招式用老。") };

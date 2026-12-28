@@ -1,7 +1,8 @@
 // Going about together and fighting smart (ES2 team, follow, guard, charge, wimpy, estimate).
 import type { Action, Game, Player, Result } from "../game.js";
 import { effLevel } from "../martial.js";
-import { attackBasic, power, special, strike, versus, type Fighter } from "../combat.js";
+import { FORM_NAME, counterOf, habitOf, waysOf } from "../forms.js";
+import { attackBasic, movesOf, power, special, strike, versus, type Fighter } from "../combat.js";
 import type { Move } from "../skills.js";
 import { DIRS, type DirId } from "../rooms.js";
 
@@ -118,6 +119,13 @@ export function gapOf(me: Fighter, them: Fighter): number {
 }
 
 /** How strong `them` looks to `me`, in words (ES2 estimate). */
+/** What a look tells of the way he fights: one not much above you, or one you have fought before, shows what he is used to; and whether your art holds what beats it. */
+export function sizeUp(me: Fighter, them: Fighter, id: string): string {
+  const own = waysOf(movesOf(them)), known = me.m.sized?.includes(id) || me.m.exp * 2 >= them.m.exp; if (!own.length && !them.moves) return "";
+  if (!known) return tr("看不出他慣用什麼路數，交過一次手才知道。");
+  const h = habitOf(id, own), c = counterOf(h), mine = waysOf(movesOf(me)).includes(c);
+  return tr("他慣用「{0}」，怕「{1}」。", tr(FORM_NAME[h]), tr(FORM_NAME[c])) + (mine ? tr("你手上這一套裡有。") : tr("你手上這一套裡沒有，先換一套，或者靠絕招。"));
+}
 export function estimate(me: Fighter, them: Fighter): string {
   const r = gapOf(me, them);
   const life = them.m.qi.max / Math.max(1, me.m.qi.max);

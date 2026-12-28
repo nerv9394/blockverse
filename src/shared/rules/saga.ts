@@ -100,9 +100,10 @@ export function canCome(g: Game, p: Player, c: SagaChapter, n: { x: number; y: n
 export const heralds = (g: Game, s: SagaDef, i: number): string[] => witnesses(g, s.chapters[i]!).filter((id) => `${actKey(s, i)}/${id}` in WITNESS);
 /** What one of them has to say of it, and what one asked him: of all his answers the one nearest to what this chapter tells, by the words the two share. One only: two answers on different matters, one under the other,
  *  read as two stories run together, and the second told what comes later (owner 2026-12-27: 「是不是兩篇混在一起了？」). */
-export function witnessSays(c: SagaChapter, id: string): { asked: string; told: string; near: number } {
+export function witnessSays(c: SagaChapter, id: string, after = false): { asked: string; told: string; near: number } {
   const n = C.npcs.get(id)!, all = Object.entries(n.ask ?? {}).filter(([k]) => !k.startsWith("~")), low = (t: string): string => t.toLowerCase(), has = (t: string, w: string): boolean => low(t).includes(low(w));
-  const at = C.sagas.list().find((s) => s.chapters.includes(c)), key = at && `${actKey(at, at.chapters.indexOf(c))}/${id}`, kept = key && (WITNESS[key] ?? LATER[key]); if (kept) return { asked: "", told: tr(kept), near: 9 };
+  const at = C.sagas.list().find((s) => s.chapters.includes(c)), key = at && `${actKey(at, at.chapters.indexOf(c))}/${id}`, kept = key && (after ? LATER[key] : WITNESS[key] ?? LATER[key]); // (`after`: he told how it stood before; now what he makes of it)
+  if (kept) return { asked: "", told: tr(kept), near: 9 };
   if (!all.length) return { asked: "", told: n.chat?.[0] ?? n.greet ?? "", near: 0 };
   const book = C.sagas.list().find((s) => s.chapters.includes(c)), text = c.title + "。" + c.text, others = (book?.chapters ?? []).filter((x) => x !== c).map((x) => bits(x.title + "。" + x.text)), here = bits(text);
   // a word only this chapter has weighs most, one that half the book has next to nothing

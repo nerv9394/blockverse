@@ -54,25 +54,22 @@ export interface Pose { x: number; y: number; r: number; dir: number; /** The we
 export interface Stand { front: number; back: number; lift: number; sink: number; lean: number; off: number; hx: number; hy: number; ox: number; oy: number }
 const stand = (front: number, back: number, lift: number, sink: number, lean: number, off: number, hx: number, hy: number, ox: number, oy: number): Stand => ({ front, back, lift, sink, lean, off, hx, hy, ox, oy });
 export const STANDS: Record<Form | "free" | "strike" | "guard", Stand> = {
-  free: stand(0.4, -0.38, 0, 0, 0, 0, 0.92, 0.1, -1.3, 0.3),
-  gang: stand(0.56, -0.56, 0, 0.1, 0, 0, 0.8, -0.3, -1.3, 0.55), // 馬步: planted wide and low, the weapon at the shoulder
-  kuai: stand(0.62, -0.7, 0, 0.06, 0.2, 0.08, 0.98, 0.04, -1.45, -0.25), // 弓步: all of him one line at the foe, a sleeve drawn out behind
-  qiao: stand(0.42, -0.14, 0.3, -0.1, -0.2, -0.08, 0.9, 0.2, -1.25, -0.7), // 虛步: weight on the hind foot, leaning away, the weapon low
-  strike: stand(0.68, -0.76, 0, 0.05, 0.18, 0.08, 0.98, 0, -1.45, -0.1),
-  guard: stand(0.4, -0.56, 0, 0.05, -0.16, -0.08, 0.84, -0.3, -1.2, 0.4),
+  free: stand(0.46, -0.46, 0, 0, 0, 0, 1.12, 0.12, -1.18, 0.18),
+  gang: stand(0.8, -0.8, 0, 0.1, 0, 0, 0.98, -0.42, 1.22, 0.36), // 馬步: planted wide and low, the weapon at the shoulder, a palm before him
+  kuai: stand(0.9, -0.95, 0, 0.06, 0.2, 0.08, 1.2, 0, -1.4, -0.34), // 弓步: all of him one line at the foe, the other hand drawn out behind
+  qiao: stand(0.6, -0.16, 0.42, -0.1, -0.2, -0.08, 1.08, 0.24, -0.8, -1.22), // 虛步提膝: on one foot, leaning away, the weapon low and a hand over the head
+  strike: stand(0.95, -1, 0, 0.05, 0.18, 0.08, 1.16, -0.04, -1.3, -0.2),
+  guard: stand(0.5, -0.8, 0, 0.05, -0.16, -0.08, 1, -0.42, 1.12, 0.12),
 };
 export function mixStand(a: Stand, b: Stand, k: number): Stand { if (k <= 0) return a; const v = Math.min(1, k), o = { ...a }; for (const n of Object.keys(a) as (keyof Stand)[]) o[n] = a[n] + (b[n] - a[n]) * v; return o; }
 /** How he stands at this moment, all told. */
 const standing = (p: Pose): Stand => mixStand(mixStand(p.stand ?? STANDS.free, STANDS.strike, p.lunge ?? 0), STANDS.guard, p.guard);
 /** Where the hand with the weapon is. */
 const handAt = (g: Gear, p: Pose): [number, number] => { if (g.beast) return [p.x + p.dir * p.r * (0.55 + p.reach), p.y + p.r * 0.1]; const s = standing(p); return [p.x + p.dir * p.r * (s.off + s.hx + p.reach), p.y + p.r * (s.hy + s.sink)]; };
-/** A sleeve or a foot: one flick of the brush out of his own ink, broad where it leaves him and gone to a point where it ends; no hand, no joint, nothing one could call a limb
- *  (owner 2026-12-28: 「手腳太長，用毛筆點拉出一些成手腳」, and of the first try with hands and feet on them: 「手腳太長唔好睇，而且姿勢奇怪」). */
-function flick(c: CanvasRenderingContext2D, x0: number, y0: number, kx: number, ky: number, x1: number, y1: number, w0: number, hue: string, seed: number): void {
-  // wet ink drawn out, not a shape filled in (owner 2026-12-28: 「人物手腳太實」): washes one over another that grow smaller and paler, a little of it wetter near him, and at the end only a few hairs of the brush
-  const at = (u: number): [number, number, number] => { const v = 1 - u; return [v * v * x0 + 2 * v * u * kx + u * u * x1, v * v * y0 + 2 * v * u * ky + u * u * y1, Math.atan2(2 * v * (ky - y0) + 2 * u * (y1 - ky), 2 * v * (kx - x0) + 2 * u * (x1 - kx))]; }, long = Math.hypot(x1 - x0, y1 - y0), n = Math.max(6, Math.min(14, Math.round(long / Math.max(1, w0 * 0.3))));
-  for (let i = 0; i <= n; i++) { const u = i / n, [x, y, a] = at(u), w = w0 * (1.25 - 0.85 * u) * (0.94 + 0.12 * Math.sin(i * 2.7 + seed)); lay(c, "soft", seed + i, hue, x, y, w * 1.35, a + i, 0.62 * (1 - 0.62 * u)); if (u < 0.6) lay(c, "wet", seed + i, hue, x, y, w * 0.72, a, 0.42 * (1 - u / 0.6), 0.85); }
-  c.save(); c.strokeStyle = hue; c.lineCap = "round"; for (let h = -1; h <= 1; h++) { c.globalAlpha = 0.5 - 0.12 * Math.abs(h); c.lineWidth = Math.max(0.6, w0 * 0.1); c.beginPath(); for (let i = 0; i <= 7; i++) { const u = 0.45 + (0.6 - 0.09 * Math.abs(h)) * (i / 7), [x, y, a] = at(Math.min(1.06, u)), d = h * w0 * 0.42 * (1.15 - u); if (i) c.lineTo(x - Math.sin(a) * d, y + Math.cos(a) * d); else c.moveTo(x - Math.sin(a) * d, y + Math.cos(a) * d); } c.stroke(); } c.restore();
+/** A hand or a foot: a small soul like himself, that goes with him; what would join it to him is not seen (owner 2026-12-28: 「手腳你當四個細魂處理，當魂是手掌、腳掌，肢節當隱形」; limbs drawn as limbs
+ *  were refused four times: too long, too odd, too solid). */
+function mote(c: CanvasRenderingContext2D, x: number, y: number, r: number, hue: string, h: Hues, seed: number, t: number, flat = 1, turn = 0): void {
+  lay(c, "soft", seed, hue, x, y, r * 1.75, turn || t / 2600 + seed, 0.45, flat); lay(c, "wet", seed + 1, hue, x, y, r * 1.12, turn || t / 1900 + seed, 0.95, flat); lay(c, "wet", seed + 2, hue, x, y, r, -turn, 0.7, flat); lay(c, "soft", seed + 3, h.ink, x + r * 0.1, y + r * 0.2, r, turn, 0.45, flat);
 }
 /** How long each kind is, drawn, and how large it is for a soul of this size. */
 const LONG: Record<string, number> = { sword: 34, blade: 37, spear: 47, staff: 32, hammer: 34, whip: 43, archery: 17 };
@@ -132,16 +129,15 @@ function arm(c: CanvasRenderingContext2D, g: Gear, p: Pose, hue: string, ink: st
   }
 }
 export function drawSoulOf(c: CanvasRenderingContext2D, g: Gear, p: Pose, hue: string, h: Hues): void {
-  const { dir, t } = p, man = !g.beast, st = standing(p), S = p.r, r = man ? S * 0.96 : S, x = p.x + (man ? dir * S * st.off : 0), y = p.y - (man ? S * (0.02 - st.sink) : 0), pulse = 0.5 + 0.5 * Math.sin(t / 300 + p.seed), ink = h.steel;
+  const { dir, t } = p, man = !g.beast, st = standing(p), S = p.r, r = man ? S * 0.92 : S, x = p.x + (man ? dir * S * st.off : 0), y = p.y - (man ? S * (0.2 - st.sink) : 0), pulse = 0.5 + 0.5 * Math.sin(t / 300 + p.seed), ink = h.steel;
   const L = p.lunge ?? 0, A = p.air ?? 0, go = p.run > 0.02 ? 1 : 0, feet = [0, 1].map((i) => { const o = i ? st.back : st.front, step = 0.3 * Math.sin(p.run * 6.283 + i * 3.1416) * go, up = 0.16 * Math.max(0, Math.cos(p.run * 6.283 + i * 3.1416)) * go; return [p.x + dir * S * ((o * (go ? 0.6 : 1) + step) * (1 - 0.45 * A)), p.y + S * (1.13 - (up + (i ? 0 : st.lift)) * (1 - A) - A * (i ? 0.12 : 0.5))] as const; });
-  /** A point of his body, leaning as he leans. */
-  const lean = st.lean * (dir < 0 ? -1 : 1), on = (px: number, py: number): [number, number] => { const by = y + r * 0.6, dx = px * r * dir, dy = py * r - r * 0.6; return [x + dx * Math.cos(lean) - dy * Math.sin(lean), by + dx * Math.sin(lean) + dy * Math.cos(lean)]; };
+  const lean = st.lean * (dir < 0 ? -1 : 1);
   const hand = handAt(g, p), k0 = scaleOf(g, S), both = g.arm === "spear" || g.arm === "staff" ? 15 : g.arm === "hammer" || g.arm === "blade" && g.great > 0.5 ? 6 : 0, f = Math.max(0, p.fist), f2 = Math.max(0, -p.fist), ang = p.w * rad;
   const main: [number, number] = g.arm ? hand : [hand[0] + dir * S * 0.95 * f, hand[1] - S * 0.1 * f], other: [number, number] = both ? [hand[0] - Math.cos(ang) * dir * both * k0, hand[1] + Math.sin(ang) * both * k0] : g.arm === "archery" ? [hand[0] + dir * (4 - 9 * p.fist) * k0, hand[1]] : [x + dir * S * (st.ox + (1.6 - st.ox) * f2), y + S * (st.oy + (-0.1 - st.oy) * f2)];
-  const armTo = (from: [number, number], to: readonly [number, number], sag: number, i: number, wide = 0.3): void => flick(c, ...from, (from[0] + to[0]) / 2, (from[1] + to[1]) / 2 + sag * S, to[0], to[1], S * wide, hue, p.seed + i);
-  if (man) { // feet and the far sleeve first, so that his body lies over them
-    for (const i of [1, 0]) { const [hx, hy] = on(i ? -0.4 : 0.4, 0.78), [fx, fy] = feet[i]!, toe = dir * S * 0.26; flick(c, hx, hy, fx - dir * S * 0.1, fy - S * 0.02, fx + toe, fy - (i ? 0 : st.lift * 0.3 * S), S * 0.3, hue, p.seed + i); if (g.boots) flick(c, fx - dir * S * 0.16, fy - S * 0.05, fx, fy, fx + toe * 1.15, fy - (i ? 0 : st.lift * 0.3 * S), S * 0.17, ink, p.seed + i); if (g.swift && (go || L > 0.3)) lay(c, "sweep", i, h.wind, fx - dir * S * 0.7, fy - S * 0.1, S * 0.6, dir > 0 ? Math.PI : 0, 0.6, 0.4); }
-    if (!both && g.arm !== "archery" && f2 < 0.2) armTo(on(-0.62, 0.02), other, 0.14, 2, 0.34);
+  const hold = ([px, py]: readonly [number, number], i: number): void => mote(c, px, py + S * 0.05 * Math.sin(t / 340 + i * 2), S * 0.3, hue, h, p.seed + i, t);
+  if (man) { // feet and the far hand first, so that his body lies over them
+    for (const i of [1, 0]) { const [fx, fy] = feet[i]!, up = i ? 0 : -dir * 0.7 * st.lift; mote(c, fx + dir * S * 0.08, fy - S * 0.11, S * 0.35, hue, h, p.seed + i, t, 0.68, up || 0.001); if (g.boots) lay(c, "wet", p.seed + i, ink, fx + dir * S * 0.08, fy - S * 0.04, S * 0.3, up, 0.85, 0.5); if (g.swift && (go || L > 0.3)) lay(c, "sweep", i, h.wind, fx - dir * S * 0.7, fy - S * 0.1, S * 0.6, dir > 0 ? Math.PI : 0, 0.6, 0.4); }
+    if (!both && g.arm !== "archery" && f2 < 0.2) hold(other, 2);
     c.save(); c.translate(x, y + r * 0.6); c.rotate(lean); c.translate(-x, -(y + r * 0.6));
   }
   // behind him: wings, a tail
@@ -187,8 +183,8 @@ export function drawSoulOf(c: CanvasRenderingContext2D, g: Gear, p: Pose, hue: s
   else if (g.charm) for (let i = 0; i < 6; i++) { const a = (35 + i * 22) * rad; c.globalAlpha = 0.95; c.fillStyle = ink; c.beginPath(); c.arc(x + Math.cos(a) * r * 0.86, y + Math.sin(a) * r * 0.86, r * 0.13, 0, 7); c.fill(); }
   if (man) c.restore();
   else for (const [fx, fy] of feet) lay(c, "wet", p.seed, ink, fx, fy, S * 0.34, 0, g.boots ? 0.95 : 0.7, 0.5); // They never kick about (owner 2026-12-28: 「打鬥腳唔好亂踢，唔好睇」)
-  if (man && (both || g.arm === "archery" || f2 >= 0.2)) armTo(on(0.1, 0.25), other, 0.12, 2, 0.24);
-  arm(c, g, p, hue, ink, h); if (man) armTo(on(0.6, 0.1), main, 0.1, 3);
+  if (man && (both || g.arm === "archery" || f2 >= 0.2)) hold(other, 2);
+  arm(c, g, p, hue, ink, h); if (man) hold(main, 3);
   // his way, written in him; as it changes, it is stamped large
   if (isForm(p.way)) { const s = p.stamp < 1 ? 1 + 1.5 * (1 - p.stamp) ** 2 : 1, col = h[`w-${p.way}`]; lay(c, "wet", p.seed, h.paper, x, y + r * 0.1, r * 0.8 * Math.min(1.4, s), 0, 0.96); c.globalAlpha = 1; drawWay(c, p.way, x, y + r * 0.1, r * 1.02 * s, col); }
   c.globalAlpha = 1;

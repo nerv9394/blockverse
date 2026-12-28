@@ -393,5 +393,7 @@ The second step shows all ten peoples in ink, five by two (`askRace`, pictures h
   the words of 《西遊記》 itself, never by any film, drawing or play.
 - 「打鬥插入其他人要有通知，最好有一句對白彈出」: whoever comes into a fight already going on is told on the stage for 3 seconds (`joinSeen` in arena.ts), on the side he takes and in his colour, with one line by his sort (`data/joins.ts`), and once in the log.
   Not on the 混戰台, where all are there from the start. No words are put into a player's mouth.
-- 「人物手腳太實」 (2026-12-28): a `flick` is washes that grow smaller and paler, never a filled shape.
+- **Hands and feet are four small souls** (`mote`; 「手腳你當四個細魂處理，當魂是手掌、腳掌，肢節當隱形」): nothing joins them to him. This replaces the `flick` above.
+- 「學技可以分類，比較好看，現在好難找」: arts are listed by kind (`familyOf`) at a teacher's (what cannot be learnt now comes last), on the 技能 page, and in 武功 → 哪裡學…, which says who teaches an art and where.
 - 黃紙 (`pad.ts`): the sheet lies over the lower part of the page, the fight goes on above. 「符」 on the stage, only for one who has learnt it and has paper; practice and what each is worth in 武功 → 符紋….
+- 「背包、武功的裝備重複了」 (2026-12-28): 裝備… stands in 背包 only (first line of 兵器護甲); 武功 has arts, settings and 絕招.

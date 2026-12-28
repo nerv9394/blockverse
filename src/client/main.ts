@@ -1625,6 +1625,26 @@ function rankView(): void {
     + "\n" + lines.join("\n") + "\n" + tr("和榜上的人「比試」贏了，就排在他上面；榜上有名的人，每七天可以找說書先生領一次賀禮。"), "box");
 }
 
+/** 分類 (owner 2026-12-28: 「學技可以分類，比較好看，現在好難找」): the same kinds, in the same order, wherever arts are listed. */
+type Family = "hand" | "sword" | "blade" | "spear" | "staff" | "whip" | "hammer" | "archery" | "force" | "dodge" | "parry" | "art" | "xiu";
+const FAMILIES: [Family, string][] = [["hand", "拳腳"], ["sword", "劍"], ["blade", "刀"], ["spear", "槍"], ["staff", "棍"], ["whip", "鞭"], ["hammer", "錘"], ["archery", "射"], ["force", "內功"], ["dodge", "輕功"], ["parry", "招架"], ["art", "技藝"], ["xiu", "修道"]];
+function familyOf(id: string): Family { const s = C.skills.get(id); if (!s) return "art"; if (s.cultivator) return "xiu"; if (s.art) return "art"; if (s.moves?.length) return (s.weapon ?? "hand") as Family; const b = s.basic ?? [s.id]; return b.includes("force") ? "force" : b.includes("dodge") ? "dodge" : "parry"; }
+/** Under the head of each kind; the small kinds of weapons under one, unless all are weapons. */
+function byFamily<T>(list: T[], id: (x: T) => string): [string, T[]][] { return FAMILIES.map(([f, name]): [string, T[]] => [tr(name), list.filter((x) => familyOf(id(x)) === f)]).filter(([, l]) => l.length); }
+/** The larger kinds, for a teacher's lessons. */
+const COARSE: [string, Family[]][] = [["學兵器", ["hand", "sword", "blade", "spear", "staff", "whip", "hammer", "archery"]], ["學內功輕功", ["force", "dodge", "parry"]], ["學技藝", ["art"]], ["學道法", ["xiu"]]];
+/** 哪裡學…: every art by its kind, and who teaches it where. */
+function whereChips(f?: Family): void {
+  if (!f) { menuTitle = tr("哪裡學"); popNote = tr("想學哪一類？"); setChips([...FAMILIES.map(([x, name]): Chip => ({ label: tr(name), onTap: () => whereChips(x) })), subBack(martialChips)]); return; }
+  const m = me().martial!, p = me(), list = C.skills.filter((s) => familyOf(s.id) === f).sort((a, b) => Number(!!a.basic) - Number(!!b.basic)); menuTitle = tr("哪裡學・{0}", tr(FAMILIES.find(([x]) => x === f)![1]));
+  setChips([...list.map((s): Chip => ({ label: m.skills[s.id]?.lv ? `${s.name} ${m.skills[s.id]!.lv}` : s.name, onTap: () => {
+    const who = C.npcs.filter((n) => !!n.skills?.[s.id] && (!!n.master || !!n.teachesAnyone && isBasic(s.id) || !!n.teaches?.includes(s.id) || !!n.teachAfter?.skills.includes(s.id)) && !n.tale && !!game.npcs.get(n.id)).map((n) => ({ n, z: game.npcs.get(n.id)! })).sort((a, b) => Number(!!a.n.master && !a.n.teaches?.includes(s.id)) - Number(!!b.n.master && !b.n.teaches?.includes(s.id)) || Math.abs(a.z.x - p.x) + Math.abs(a.z.y - p.y) - Math.abs(b.z.x - p.x) - Math.abs(b.z.y - p.y)).slice(0, 3);
+    const need = Object.entries(s.requires ?? {}).map(([id, lv]) => tr("{0} {1} 級", skillName(id), lv)).join(tr("、"));
+    popNote = tr("【{0}】", s.name) + "\n" + (who.length ? who.map(({ n, z }) => tr("{0}：{1}，最高教到 {2} 級{3}", n.name, placeWord(z), n.skills![s.id], n.teachAfter?.skills.includes(s.id) ? (m.quests?.done[n.teachAfter.quest] ? "" : tr("（先要替他辦完「{0}」）", C.quests.get(n.teachAfter.quest)?.name)) : n.master && !n.teaches?.includes(s.id) && m.master !== n.id ? tr("（要先拜師）") : "")).join("\n") : tr("沒聽說有誰肯教。也許是哪個故事走到最後，才有人傳。")) + (s.cultivator && !m.cultivator ? "\n" + tr("（修士才學得到）") : "") + (need ? "\n" + tr("（先要{0}）", need) : "");
+    whereChips(f); } })), subBack(() => whereChips())]);
+}
+/** Where a person stands, in words and by the map. */
+function placeWord(z: { x: number; y: number }): string { const at = game.world.placeAt(z.x, z.y), town = at?.place ? C.places.get(at.place)?.name : undefined, room = at?.text?.name; return [...new Set([town, room].filter(Boolean))].join(tr("・")) + tr("（{0}）", coordsOf(game, z.x, z.y)); }
 function skillsView(target?: string): void {
   if (target) {
     const n = game.findNpc(me(), target);
@@ -1639,7 +1659,7 @@ function skillsView(target?: string): void {
   const line = ([id, s]: [string, { lv: number; pts: number }]) => tr("  {0} {1} 級　（{2}/{3}）", skillName(id).padEnd(5, "　"), String(s.lv).padStart(3), s.pts, pointsFor(s.lv));
   const known = Object.entries(m.skills).filter(([, s]) => s.lv > 0 || s.pts > 0)
     .sort(([a], [b]) => Number(isBasic(b)) - Number(isBasic(a)));
-  const rows = known.filter(([id]) => !C.skills.get(id)?.art).map(line);
+  const rows = byFamily(known.filter(([id]) => !C.skills.get(id)?.art), ([id]) => id).flatMap(([name, l]) => [tr("【{0}】", name), ...l.map(line)]);
   // 技藝 by family: the basic, then the advanced ones on it with the level that counts
   const arts = known.filter(([id]) => C.skills.get(id)?.art);
   const families = [...new Set(arts.map(([id]) => C.skills.get(id)?.basic?.[0] ?? id))];
@@ -3539,9 +3559,7 @@ function martialChips(): void {
   const m = me().martial!;
   const keep = (line: string) => () => { run(line); martialChips(); };
   const set: Chip[] = [], act: Chip[] = [];
-  const gear = Object.keys(me().inventory).filter((id) => me().inventory[id] > 0 && (C.items.get(id)?.weapon || C.items.get(id)?.armor !== undefined));
   if (Object.entries(m.skills).some(([id, s]) => s.lv > 0 && C.skills.get(id)?.basic && !C.skills.get(id)?.art)) set.push({ label: tr("激發…"), onTap: enableChips });
-  if (gear.length || m.wield) set.push({ label: tr("裝備…"), onTap: gearChips });
   if (effLevel(m, "force") >= 1) set.push({ label: tr("加力 {0}…", m.jiali), onTap: jialiChips });
   set.push({ label: tr("逃命線 {0}%…", m.wimpy ?? 0), onTap: wimpyChips });
   const pfs = performsOf(m).filter((pf) => (m.skills[pf.skill]?.lv ?? 0) >= pf.p.minLevel);
@@ -3550,7 +3568,7 @@ function martialChips(): void {
   if (m.cultivator && C.skills.find((sk) => !!sk.disguise && artLevel(m, sk.id) >= sk.disguise!)) act.push({ label: tr("七十二變"), onTap: keep("transform") });
   if (m.army?.men && !m.battle) act.push({ label: tr("遣散兵馬"), onTap: keep("dismiss") });
   if (!m.master && !Object.keys(m.skills).some((id) => !isBasic(id) && !C.skills.get(id)?.art)) mastersNote();
-  setChips([...sec(tr("看"), [cmd(tr("技能"), "skills"), cmd(tr("氣血"), "hp")]), ...sec(tr("設定"), set), ...sec(tr("施展"), act), back]);
+  setChips([...sec(tr("看"), [cmd(tr("技能"), "skills"), cmd(tr("氣血"), "hp"), { label: tr("哪裡學…"), onTap: () => whereChips() }]), ...sec(tr("設定"), set), ...sec(tr("施展"), act), back]);
 }
 /** How I look with what I have on; with `it` as well, in its place. */
 function lookOf(it?: ItemDef): ReturnType<typeof gearOfPlayer> {
@@ -3583,7 +3601,7 @@ function gearChips(): void {
   const g = gearOf(p);
   popNote = [tr("護甲 {0}", g.armor), givesText(g.gives), ...g.sets.map((x) => tr("套裝「{0}」{1} 件", x.set.name, x.n))].filter(Boolean).join("　");
   lookNext = [{ gear: lookOf(), label: "", ways: drillOf() }];
-  setChips([...sec(tr("用著（按一下收起）"), on), ...sec(tr("帶著（按一下用上）"), off), ...sec(tr("淬煉（{0}塊鑌鐵）", p.inventory[ORE] ?? 0), better), subBack(martialChips)]);
+  setChips([...sec(tr("用著（按一下收起）"), on), ...sec(tr("帶著（按一下用上）"), off), ...sec(tr("淬煉（{0}塊鑌鐵）", p.inventory[ORE] ?? 0), better), subBack(() => { menuTitle = tr("背包"); bagChips(); })]);
 }
 /** 淬煉 a thing one grade higher: offered beside a smith, or to someone who can do it alone. */
 function temperChip(id: string, then: () => void): Chip | undefined {
@@ -3670,7 +3688,7 @@ function bagChips(): void {
     kinds[kind].push({ label: `${it?.name ?? id}${n > 1 ? `×${n}` : ""}${mark}`, ...(mark ? { cls: "on" } : {}), ...(it ? { pin: pinOfItem(it) } : {}), onTap: () => itemChips(id) });
   }
   const all = C.items.filter((i) => !!i.story && !i.base);
-  setChips([...sec(tr("兵器護甲"), [...kinds.gear, { label: tr("兵器譜　{0}/{1}", (m.keeps ?? []).length, all.length), cls: "line", onTap: () => armsBook() }, { label: tr("群英圖　{0}/{1}", seenOf(p).size, allPieces().length), cls: "line", onTap: () => gallery() }]), ...sec(tr("吃喝藥符"), kinds.food), ...sec(tr("材料"), kinds.stuff), ...sec(tr("雜物"), kinds.other), back]);
+  setChips([...sec(tr("兵器護甲"), [...(kinds.gear.length ? [{ label: tr("換裝・看自己的樣子…"), cls: "line", onTap: () => { menuTitle = tr("裝備"); gearChips(); } }] : []), ...kinds.gear, { label: tr("兵器譜　{0}/{1}", (m.keeps ?? []).length, all.length), cls: "line", onTap: () => armsBook() }, { label: tr("群英圖　{0}/{1}", seenOf(p).size, allPieces().length), cls: "line", onTap: () => gallery() }]), ...sec(tr("吃喝藥符"), kinds.food), ...sec(tr("材料"), kinds.stuff), ...sec(tr("雜物"), kinds.other), back]);
 }
 /** 兵器譜: the things with a story one has had, kind by kind, each with what is told of it. What is still to be found is only counted. */
 function armsBook(kind?: string): void {
@@ -3916,7 +3934,7 @@ function npcChips(n: NpcDef, group?: string): void {
   if (talkTo && talkTo !== n.name) endTalk(); // turning to someone else
   const m = me().martial!;
   const keep = (line: string) => () => { run(line); npcChips(n, group); };
-  const teach: Chip[] = [];
+  const teach: Chip[] = [], ofWhat = new Map<Chip, string>();
   const mine = m.master === n.id;
   if (n.master && !m.master) teach.push({ label: tr("拜師"), cls: "primary", onTap: keep(`apprentice ${n.name}`) });
   if (mine || n.teachesAnyone || n.teaches?.length || n.teachAfter) {
@@ -3925,7 +3943,7 @@ function npcChips(n: NpcDef, group?: string): void {
         // how far you are, and why it stops (playtest 2026-12-17: tapping on at the cap just repeated 經驗不夠)
         const lv = m.skills[id]?.lv ?? 0;
         const stop = lv >= (n.skills?.[id] ?? 0) ? tr("師已盡") : !canRaise(lv + 1, m.exp) ? tr("經驗不足") : "";
-        teach.push({ label: stop ? tr("學{0} {1}・{2}", skillName(id), lv, stop) : tr("學{0} {1}", skillName(id), lv), cls: stop ? "back" : "", onTap: () => { tapLabel = tr("學{0}", skillName(id)); keep(`learn ${n.name} ${id} 10`)(); } });
+        teach.push({ label: stop ? tr("學{0} {1}・{2}", skillName(id), lv, stop) : tr("學{0} {1}", skillName(id), lv), cls: stop ? "back" : "", onTap: () => { tapLabel = tr("學{0}", skillName(id)); keep(`learn ${n.name} ${id} 10`)(); } }); ofWhat.set(teach.at(-1)!, id);
       }
     }
   }
@@ -3984,10 +4002,13 @@ function npcChips(n: NpcDef, group?: string): void {
   if (friends.length) asks.push({ label: tr("問起別人…"), onTap: () => { menuTitle = tr("問{0}・別人", n.name); popNote = (bands.length ? tr("他是{0}的人。", bands.join(tr("、"))) : "") + tr("他認得這些人："); setChips([...friends.map((b) => ({ label: tr("{0}・{1}", tr(b.who.name), asWord(b.as)), onTap: () => act({ type: "ask", player: ME, target: n.name, topic: b.who.name }) })), subBack(() => npcChips(n))]); } });
   const apprentice = teach.filter((c) => c.cls === "primary");
   const lessons = teach.filter((c) => c.cls !== "primary");
+  // by kind once there are more than a handful, and what cannot be learnt any further at the very end
+  const open = lessons.filter((c) => c.cls !== "back"), shut = lessons.filter((c) => c.cls === "back"), kinds = COARSE.map(([name, fs]): [string, Chip[]] => [name, open.filter((c) => fs.includes(familyOf(ofWhat.get(c) ?? "")))]).filter(([, l]) => l.length);
+  const learnParts: [string, Chip[]][] = lessons.length <= 5 ? [["學藝", [...open, ...shut]]] : [...kinds.map(([name, l]): [string, Chip[]] => [name, l]), ["學不了", shut]];
   const groups: Record<string, { label: string; list: Chip[] }> = {
     trade: { label: tr("買賣…"), list: trade }, teach: { label: tr("學藝…"), list: lessons }, ask: { label: tr("問話…"), list: asks },
   };
-  if (group && groups[group]) { menuTitle = `${n.name}・${groups[group].label.replace("…", "")}`; setChips([...groups[group].list, subBack(() => npcChips(n))]); return; }
+  if (group && groups[group]) { menuTitle = `${n.name}・${groups[group].label.replace("…", "")}`; setChips([...(group === "teach" ? learnParts.flatMap(([name, l]) => sec(tr(name), l)) : groups[group].list), subBack(() => npcChips(n))]); return; }
   menuTitle = n.name; // a person's menu says whose it is, however it was opened (the room card's names are not chips)
   // by what you come for, the everyday first and blows last, apart, so none is hit by mistake (owner 2026-12-22); a long part
   // folds into one button
@@ -4011,7 +4032,7 @@ function npcChips(n: NpcDef, group?: string): void {
     ...apprentice,
     ]),
     ...sec(tr("問話"), game.minds && !n.beast ? [...part("ask"), { label: tr("⌨ 聊別的"), cls: "kb", onTap: () => startTalk(n.name) }, ...aiChip()] : [...part("ask"), ...(n.beast ? [] : aiChip())]),
-    ...sec(tr("學藝"), [...part("teach"), ...kin]),
+    ...(lessons.length <= 14 ? learnParts.flatMap(([name, l]) => sec(tr(name), l)) : sec(tr("學藝"), part("teach"))), ...sec(tr("考教"), kin),
     ...sec(tr("買賣"), part("trade")),
     // a disciple may rest at his master's: said in so many words, and only when tired (owner 2026-12-24: 「為什麼展昭有睡一覺的選擇？」)
     ...sec(tr("其他"), [cmd(tr("看"), `look ${n.name}`), { label: tr("估量"), onTap: keep(`estimate ${n.name}`) }, ...(n.id === m.master && (m.jing.cur < m.jing.eff || m.qi.cur < m.qi.max || m.shen.cur < m.shen.eff) ? [{ label: tr("在師父家歇宿"), onTap: done("sleep") }] : []), ...fightChips]),

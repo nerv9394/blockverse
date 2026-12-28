@@ -55,8 +55,9 @@ function paint(now: number): void {
   const dpr = Math.min(2, window.devicePixelRatio || 1); if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
   if ((document.body.dataset.sky ?? "-") !== sky) { sky = document.body.dataset.sky ?? "-"; hues = huesNow(); }
   begun ||= now; const c = canvas.getContext("2d")!, t = still.matches ? 900 : now, fam = getComputedStyle(document.body).fontFamily, word = getComputedStyle(canvas).color; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
-  const tall = h / shown.length, r = Math.min(tall * 0.155, w * 0.108);
+  const tall = h / shown.length, size = Math.min(tall * 0.155, w * 0.108);
   shown.forEach((s, i) => {
+    const r = size * (s.gear.arm === "spear" || s.gear.arm === "staff" ? 1 - 0.36 * s.gear.great : 1 - 0.2 * s.gear.great); // (so that the point of a long weapon stays in the picture)
     const floor = tall * i + Math.min(tall - 30, tall * 0.56 + r * 2), act = !!s.ways?.length && !still.matches, x0 = act ? w * 0.26 : w * 0.45, post = w * 0.72;
     // a wash behind, and the ground: one dry stroke
     lay(c, "soft", 3 + i, hues.steel, w * 0.5, floor - r * 1.6, w * 0.52, 0, 0.12, 0.34); c.fillStyle = hues.steel; c.globalAlpha = 0.75; c.beginPath(); c.moveTo(w * 0.04, floor); for (let k = 0; k <= 40; k++) c.lineTo(w * (0.04 + 0.92 * k / 40), floor - 0.6 * Math.abs(Math.sin(k * 12.9))); for (let k = 40; k >= 0; k--) c.lineTo(w * (0.04 + 0.92 * k / 40), floor + 0.6 + 1.9 * Math.abs(Math.sin(k * 7.3)) * Math.min(1, k / 4, (40 - k) / 7)); c.fill();
@@ -71,9 +72,10 @@ function paint(now: number): void {
       if (s.gear.arm === "archery" && u > 0.4 && u < 0.53) { const v = (u - 0.4) / 0.13, ax = x + r * 2 + (post - x - r * 2) * v; lay(c, "wet", 1, hues.steel, ax, y, r * 0.9, 0, 0.95, 0.09); }
     }
     lay(c, "soft", 1, hues.ink, x, floor + 1, r * 1.6, 0, 0.6, 0.2);
-    const pose: Pose = { x, y, r, dir: 1, w: d.w, reach: d.reach, bend: 0.5 + 0.5 * wave, fist: d.fist, t, seed: 3, way: move ? move.way : "", stand: move && prev ? mixStand(STANDS[prev.way], STANDS[move.way], over) : STANDS.free, stamp: 1, run: 0, guard: 0, lunge: u >= 0 ? d.ox : 0, air: Math.min(1, d.oz) };
+    const near = move && u >= 0.012 && room ? drill(s.gear.arm, move.way, u - 0.012).ox : d.ox, hurry = Math.max(0, Math.min(1, ((d.ox - near) * room) / (r * 0.12)));
+    const pose: Pose = { x, y, r, dir: 1, w: d.w, reach: d.reach, bend: 0.5 + 0.5 * wave, fist: d.fist, t, seed: 3, way: move ? move.way : "", stand: move && prev ? mixStand(STANDS[prev.way], STANDS[move.way], over) : STANDS.free, stamp: 1, run: 0, guard: 0, lunge: u >= 0 ? d.ox : 0, air: Math.min(1, d.oz), haste: hurry };
     drawSoulOf(c, s.gear, pose, hues.me, hues);
-    c.globalAlpha = 1; c.fillStyle = word; c.font = `14px ${fam}`; c.textAlign = "center"; c.textBaseline = "alphabetic"; if (s.label) { c.textAlign = "left"; c.fillText(s.label, w * 0.04, floor + 20); c.textAlign = "center"; } if (move) { c.fillText(move.name, w * 0.5 + 10, floor + 20); drawWay(c, move.way, w * 0.5 - c.measureText(move.name).width / 2 - 4, floor + 15, 16, hues[`w-${move.way}`]); if (!i) drawRing(c, (v) => hues[`w-${v}`], shown.length > 1 ? w - 36 : 40, 40, 19, word, u >= 0 ? move.way : undefined, hues.me, `12px ${fam}`); }
+    c.globalAlpha = 1; c.fillStyle = word; c.font = `14px ${fam}`; c.textAlign = "center"; c.textBaseline = "alphabetic"; if (s.label) { c.textAlign = "left"; c.fillText(s.label, w * 0.04, floor + 20); c.textAlign = "center"; } if (move) { c.fillText(move.name, w * 0.5 + 10, floor + 20); drawWay(c, move.way, w * 0.5 - c.measureText(move.name).width / 2 - 4, floor + 15, 16, hues[`w-${move.way}`]); if (!i) drawRing(c, (v) => hues[`w-${v}`], w - 40, 40, 19, word, u >= 0 ? move.way : undefined, hues.me, `12px ${fam}`); }
   });
   if (!still.matches) on = requestAnimationFrame(paint);
 }

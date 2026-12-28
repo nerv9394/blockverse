@@ -8,7 +8,7 @@ import { drawFlare } from "./flare.js";
 import { isForm } from "../shared/forms.js";
 import { markRing, wayRing, waySign } from "./ways.js";
 import type { Fx } from "../shared/data/looks.js";
-import { STANDS, drawSoulOf, mixStand, type Stand, type Gear, type Hues, HUES, TINT, edge, huesNow, pinHue, type Pose, type Tint } from "./soul.js";
+import { STANDS, crest, drawSoulOf, mixStand, type Stand, type Gear, type Hues, HUES, TINT, edge, huesNow, pinHue, type Pose, type Tint } from "./soul.js";
 import type { Array_ } from "../shared/array.js";
 import { t as tr } from "../shared/i18n.js";
 
@@ -79,7 +79,7 @@ let ticked = false;
 export function beat(): void { ticked = true; }
 
 // ---------- souls ----------
-interface Soul extends One { X: number; Z: number; vx: number; vz: number; ox: number; oz: number; swell: number; act: How | End | "big" | ""; since: number; long: number; to: string; far?: Far; over: boolean; near: number; past: number; aimX: number; aimY: number; stopped: boolean; turn: number; face: number; walk: number; gap: number; gapAt: number; A: number; busy: number; gone?: number; leaves?: boolean; shed: number; seed: number; dir: number; w: number; reach: number; fist: number; guard: number; stamp: number; run: number; want?: number; /** How he stands, on its way to how his way wants it. */ stand?: Stand; /** The light his blade leaves behind it. */ trail?: { q: [number, number, number, number]; at: number }[]; doom?: "lies" | "gone" }
+interface Soul extends One { haste?: number; X: number; Z: number; vx: number; vz: number; ox: number; oz: number; swell: number; act: How | End | "big" | ""; since: number; long: number; to: string; far?: Far; over: boolean; near: number; past: number; aimX: number; aimY: number; stopped: boolean; turn: number; face: number; walk: number; gap: number; gapAt: number; A: number; busy: number; gone?: number; leaves?: boolean; shed: number; seed: number; dir: number; w: number; reach: number; fist: number; guard: number; stamp: number; run: number; want?: number; /** How he stands, on its way to how his way wants it. */ stand?: Stand; /** The light his blade leaves behind it. */ trail?: { q: [number, number, number, number]; at: number }[]; doom?: "lies" | "gone" }
 /** What a soul leaves behind it: ink going off in water. */
 interface Puff { x: number; y: number; vx: number; vy: number; r: number; grow: number; at: number; life: number; a: number; k: number; hue: Side | Tint }
 /** Ink thrown on the page. */
@@ -304,7 +304,8 @@ function drawSoul(c: CanvasRenderingContext2D, s: Soul, gone: number, was: [numb
   if (s.windup) { for (let i = 0; i < 2; i++) { const a = any(6.28), q = r * (3 + any(1.6)); puff(x + Math.cos(a) * q, y + Math.sin(a) * q, -Math.cos(a) * q / 560, -Math.sin(a) * q / 560, 3 + any(5), 540, 0.7, s.tone, 0.1); } lay(c, "sweep", 0, hue, x, y, r * 2.6, clock / 260, 0.55); lay(c, "sweep", 1, hue, x, y, r * 2.2, clock / 260 + 3.14, 0.45); } // it draws the ink of the whole page to it
   drawUnder(c, s, x, y, r);
   s.stand = mixStand(s.stand ?? STANDS.free, STANDS[s.down || !s.wayWord || !isForm(s.wayWord) ? "free" : s.wayWord], 1 - Math.exp(-gone / 120));
-  const t = (clock - s.since) / s.long, away = s.far === "sword" && t > 0.22 && t < 0.94, pose: Pose = { x, y, r, dir: Math.abs(s.face) < 0.18 ? 0.18 * (Math.sign(s.face) || 1) : s.face, w: s.w, reach: s.reach, bend: 0.5 + 0.5 * Math.sin(clock / 160 + s.seed), fist: s.fist, t: clock, seed: s.seed, way: s.wayWord, stand: s.stand, stamp: (clock - s.stamp) / 620, run: s.air || s.mount ? 0 : s.run, guard: s.guard , lunge: s.act && !high ? (s.act === "dodge" ? 0.3 : 1) : 0, air: Math.min(1, high / 14) };
+  { const v = gone > 0 ? dx / gone : 0, to = s.mount || v * s.face < 0 ? 0 : Math.sign(v) * ease((Math.abs(v) - 0.05) / 0.16); s.haste = (s.haste ?? 0) + (to - (s.haste ?? 0)) * (1 - Math.exp(-gone / (Math.abs(to) > Math.abs(s.haste ?? 0) ? 50 : 170))); }
+  const t = (clock - s.since) / s.long, away = s.far === "sword" && t > 0.22 && t < 0.94, pose: Pose = { x, y, r, dir: Math.abs(s.face) < 0.18 ? 0.18 * (Math.sign(s.face) || 1) : s.face, w: s.w, reach: s.reach, bend: 0.5 + 0.5 * Math.sin(clock / 160 + s.seed), fist: s.fist, t: clock, seed: s.seed, way: s.wayWord, stand: s.stand, stamp: (clock - s.stamp) / 620, run: s.air || s.mount ? 0 : s.run, guard: s.guard , lunge: s.act && !high ? (s.act === "dodge" ? 0.3 : 1) : 0, air: Math.min(1, high / 14), haste: s.haste };
   const on = (s.act === "gang" || s.act === "kuai" || s.act === "qiao") && (!s.far || s.far === "qi"), q = on ? edge(s.gear, pose) : undefined, tr0 = (s.trail ??= []); while (tr0.length && clock - tr0[0]!.at > 150) tr0.shift(); if (q) tr0.push({ q, at: clock });
   if (tr0.length > 1) { const grade = (s.gear.pin ?? 0) > 1 ? pinHue(s.gear.pin) : undefined, tint = grade ? hues[grade] : s.gear.fx && TINT[s.gear.fx] ? hues[TINT[s.gear.fx]!] : hue; for (let i = 1; i < tr0.length; i++) { const a = tr0[i - 1]!, b = tr0[i]!, k = 1 - (clock - b.at) / 150; if (Math.hypot(b.q[2] - a.q[2], b.q[3] - a.q[3]) < 1.2) continue; const arc = sweep(a.q, b.q); for (let m = 0; m < 9; m++) { const f = 0.34 + 0.66 * (m / 8), hair = Math.sin(s.seed * 7 + m * 41.7) * 0.5 + 0.5, k2 = k - hair * 0.45; if (k2 <= 0) continue; c.strokeStyle = m > 6 ? hues.steel : tint; c.globalAlpha = Math.min(0.85, k2 * (m > 6 ? 0.5 : 0.3 + 0.045 * (s.gear.pin ?? 0))); c.lineWidth = (0.8 + 2.6 * hair) * (R / 15); c.beginPath(); arc.forEach((q, j) => { const X = q[0]! + (q[2]! - q[0]!) * f, Y = q[1]! + (q[3]! - q[1]!) * f; if (j) c.lineTo(X, Y); else c.moveTo(X, Y); }); c.stroke(); } } c.globalAlpha = 1; } // the light of the blade
   if (s.gear.swift && d > 3 && s.act) for (const k of [1, 2]) lay(c, "soft", s.seed + k, hue, x - dx * k * 1.7, y - dy * k * 1.7, r * 1.15, 0, 0.3 / k); // quick shoes leave him behind twice
@@ -319,7 +320,7 @@ function drawNames(c: CanvasRenderingContext2D): void {
   if (crowd < 3) return; const y = floor(), en = document.documentElement.lang === "en", taken: [number, number][] = [], fam = getComputedStyle(document.body).fontFamily, rank = (s: Soul) => (s.id === "me" ? 2 : s.id === focus ? 1 : 0); c.textAlign = "center"; c.textBaseline = "alphabetic"; c.font = `600 11.5px ${fam}`;
   for (const s of [...souls.values()].filter((x) => !x.down).sort((a, b) => rank(b) - rank(a))) {
     const x = Math.max(22, Math.min(L - 22, s.X)); c.globalAlpha = 0.2; c.fillStyle = hues.ink; c.fillRect(x - 16, y + 7, 32, 3.4); c.globalAlpha = 1; c.fillStyle = hues[s.tone]; c.fillRect(x - 16, y + 7, 32 * Math.max(0, s.share), 3.4);
-    if (s.id === focus) { const t = sy(s) - R * 2.9 - 2 * Math.sin(clock / 200); c.beginPath(); c.moveTo(sx(s) - 5, t - 6); c.lineTo(sx(s) + 5, t - 6); c.lineTo(sx(s), t); c.fill(); }
+    if (s.id === focus) { const t = sy(s) - R * (crest(s.gear) + 0.75) - 2 * Math.sin(clock / 200); c.beginPath(); c.moveTo(sx(s) - 5, t - 6); c.lineTo(sx(s) + 5, t - 6); c.lineTo(sx(s), t); c.fill(); }
     let n = s.id === "me" ? tr("我") : s.name; if (en && n.length > 11) n = n.split(" ").at(-1)!.slice(0, 11); else if (!en && n.length > 5) n = n.slice(-4); const w = c.measureText(n).width / 2 + 2; if (taken.some(([a, b]) => x - w < b && x + w > a)) continue; taken.push([x - w, x + w]); c.fillText(n, x, y + 22);
   }
 }

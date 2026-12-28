@@ -1131,14 +1131,15 @@ function nearestDig(item: string): typeof digSpot {
 }
 /** No beast that attacks lives by here (a newcomer sent to gather herbs walked into 狸力 and died, 2026-12-25). */
 const quiet = (x: number, y: number): boolean => ![...game.npcs.values()].some((n) => !n.dead && Math.abs(n.x - x) + Math.abs(n.y - y) < 5 && C.npcs.get(n.id)?.aggressive);
+let findFor = "", findSpot: { x: number; y: number; name: string; find: string } | undefined;
 /** The nearest open ground where searching may turn up `item` (herbs in the grass), and nobody has found one lately. */
 function nearestFind(item: string): { x: number; y: number; name: string; find: string } | undefined {
-  const p = me(), likely = (x: number, y: number) => FINDS[game.world.get(x, y)]?.some(([id, c]) => id === item && c >= 0.2);
+  const p = me(), key = `${p.x},${p.y},${item},${game.searched.size},${game.world.seed}`; if (key === findFor) return findSpot; findFor = key; findSpot = undefined; const likely = (x: number, y: number) => FINDS[game.world.get(x, y)]?.some(([id, c]) => id === item && c >= 0.2);
   for (let r = 0; r <= 30; r++) for (let dx = -r; dx <= r; dx++) for (const dy of new Set([r - Math.abs(dx), Math.abs(dx) - r])) {
     const x = p.x + dx, y = p.y + dy;
     if (game.world.isTown(x, y) || !canStep(p, game.world.get(x, y)) || !likely(x, y) || (game.searched.get(`${x},${y}`) ?? -Infinity) > game.time || !quiet(x, y)) continue;
     if (r && !pathStep(p.x, p.y, x, y, Math.max(WALK_SPAN, r + 8))) continue;
-    return { x, y, name: tr("野外"), find: item };
+    return (findSpot = { x, y, name: tr("野外"), find: item });
   }
   return undefined;
 }
@@ -2630,7 +2631,7 @@ function paintAtlas(): void {
   atlasDue = requestAnimationFrame(() => {
     atlasDue = 0;
     if ($("atlasSheet").hidden || !me()) return;
-    const { l, spots } = drawAtlas(atlasEl, game, me(), sight, atlasOf(game, me()), [...heardFlags(), ...goalsOf(game, me())], picked, { blank: tr("空白"), cloud: "" });
+    const { l, spots } = drawAtlas(atlasEl, game, me(), sight, atlasOf(game, me()), [...heardFlags(), ...leadsOf()], picked, { blank: tr("空白"), cloud: "" });
     atlasSpots = spots;
     // never dragged off the paper
     const x = Math.max(l.x0, Math.min(l.x0 + l.w, sight.x)), y = Math.max(l.y0, Math.min(l.y0 + l.h, sight.y));
@@ -2646,7 +2647,7 @@ function openAtlas(of?: Rumour): void {
   $("atlasSheet").hidden = false; placeSheet($("atlasSheet")); sayAtlas(); paintAtlas();
 }
 function sayAtlas(): void {
-  const p = me(), goals = goalsOf(game, p), all = atlasOf(game, p), m = all.find((x) => x.id === picked), row = $("atlasRow"); row.replaceChildren();
+  const p = me(), goals = leadsOf(), all = atlasOf(game, p), m = all.find((x) => x.id === picked), row = $("atlasRow"); row.replaceChildren();
   $("atlasLabel").textContent = p.martial?.atlas ? tr("江湖全圖") : tr("走過的江湖");
   const chip = (label: string, cls: string, go: () => void) => { const b = document.createElement("button"); b.type = "button"; b.className = `chip ${cls}`; b.textContent = label; b.onclick = go; row.append(b); };
   let text: string;
@@ -2660,8 +2661,14 @@ function sayAtlas(): void {
     text = tr("聽說{0}近來有心事：在{1}，{2}（{3}）。", n.name, place, coordText(heard.x, heard.y), bearing(heard.x, heard.y)) + "\n" + (heard.quest.askTopic ? tr("跟他提一提「{0}」。", topicOf(heard.quest)) : tr("問問他「任務」。")) + (n.night === true ? tr("他夜裡才出來。") : "");
     chip(tr("走過去"), "primary", () => { $("atlasSheet").hidden = true; out(tr("（帶路：往{0}去，{1}）", n.name, bearing(s.x, s.y)), "sys"); walkTo(s.x, s.y, true); if (walkGoal) follow = { npc: heard!.npc, left: 4 }; showMain(); });
   } else text = p.martial?.atlas ? tr("拖動看四周，按地名看詳情。實心的去過，空心的沒有。") : tr("走到哪裡，圖就畫到哪裡。想要一張畫好的，聽說清風茶館有個老人在畫。");
-  if (!m) for (const q of goals.slice(0, 2)) chip(tr("⚑ {0}", q.name), "", () => { sight.x = q.x; sight.y = q.y; paintAtlas(); $("atlasSay").textContent = goalText1(q); });
+  if (!m) for (const q of goals) chip(tr("⚑ {0}", tr(C.quests.get(q.quest)?.name ?? q.name)), `flagged e${q.n}`, () => { sight.x = q.x; sight.y = q.y; paintAtlas(); $("atlasSay").textContent = goalText1(q); });
   $("atlasSay").textContent = text;
+}
+/** All that the maps mark: where the errands in hand lead, and, for things to be fetched, the nearest place to dig or search for them. `n`: which of those in hand it is, and so its colour. */
+function leadsOf(): (Goal & { n: number })[] {
+  const p = me(), list = actives(p.martial?.quests), all = goalsOf(game, p);
+  for (const a of list) { const q = C.quests.get(a.id); if (!q || !("bring" in q.goal) || all.some((x) => x.quest === q.id) || amountOf(p.inventory, q.goal.bring.item) >= q.goal.bring.count) continue; const at = nearestDig(q.goal.bring.item) ?? nearestFind(q.goal.bring.item); if (at) all.push({ quest: q.id, name: at.name, x: at.x, y: at.y, ready: false }); }
+  return all.map((x) => ({ ...x, n: Math.max(0, list.findIndex((a) => a.id === x.quest)) % 5 }));
 }
 /** An errand's flag in words. */
 const goalText1 = (q: Goal): string => (q.ready ? tr("「{0}」辦好了，回來找{1}：{2}（{3}）", tr(C.quests.get(q.quest)?.name ?? ""), q.name, coordText(q.x, q.y), bearing(q.x, q.y)) : tr("「{0}」要去的地方：{1}（{2}）", tr(C.quests.get(q.quest)?.name ?? ""), coordText(q.x, q.y), bearing(q.x, q.y)));
@@ -4488,16 +4495,18 @@ function fillMap(mapEl: HTMLElement, rx: number, ry: number): void {
     const bag = document.createElement("i"); bag.className = off ? "loot off" : "loot"; bag.dataset.pin = String(Math.max(...things.map(pinOfItem))); cell.append(bag); cell.title = [cell.title, things.map((i) => i.name).join(tr("、"))].filter(Boolean).join("・"); if (!off) lies++;
   }
   if (lies && mapEl === bigEl) { const key = document.createElement("div"), bag = document.createElement("i"); key.className = "legend"; bag.className = "loot"; bag.dataset.pin = "0"; key.append(bag, tr(" 地上有東西")); cells.push(key as unknown as HTMLSpanElement); }
-  // where the errands in hand lead: a flag on the square, or on the edge of the map on the side it lies
-  for (const q of goalsOf(game, p).slice(0, 3)) {
-    const dx = q.x - p.x, dy = q.y - p.y;
+  // where the errands in hand lead, every one in a colour of its own: a frame round the square, or, beyond the map, a flag on its edge that points there; on the large map with its name and the steps
+  const put: [number, number][] = [], big = mapEl === bigEl, w = rx * 2 + 1, h = ry * 2 + 1, ox = big ? document.documentElement.lang === "en" ? 37 : 25 : 13, oy = big ? 11 : 17;
+  for (const q of leadsOf()) {
+    const dx = q.x - p.x, dy = q.y - p.y, label = tr(C.quests.get(q.quest)?.name ?? "");
     if (!dx && !dy) continue;
-    if (Math.abs(dx) <= rx && Math.abs(dy) <= ry) { cells[(dy + ry) * (rx * 2 + 1) + dx + rx].classList.add("errand"); continue; }
-    const far = Math.max(Math.abs(dx) / (rx + 0.5), Math.abs(dy) / (ry + 0.5)), flag = document.createElement("button");
-    flag.type = "button"; flag.className = "errandway"; flag.style.left = `${50 + dx / far / (rx * 2 + 1) * 100}%`; flag.style.top = `${50 + dy / far / (ry * 2 + 1) * 100}%`;
-    flag.style.setProperty("--sx", String(-50 - Math.round(dx / far / (rx + 0.5) * 50))); flag.style.setProperty("--sy", String(-50 - Math.round(dy / far / (ry + 0.5) * 50)));
-    const arrow = document.createElement("i"); arrow.style.transform = `rotate(${Math.round(Math.atan2(dy, dx) * 180 / Math.PI)}deg)`;
-    flag.append(arrow); if (mapEl === bigEl) { const n = document.createElement("b"); n.textContent = String(Math.abs(dx) + Math.abs(dy)); flag.append(n); flag.title = goalText1(q); flag.onclick = (e) => { e.stopPropagation(); out(goalText1(q), "sys"); }; } else flag.tabIndex = -1;
+    if (Math.abs(dx) <= rx && Math.abs(dy) <= ry) { const cell = cells[(dy + ry) * w + dx + rx]!; cell.classList.add("errand", `e${q.n}`); cell.title = [cell.title, label].filter(Boolean).join("・"); continue; }
+    const far = Math.max(Math.abs(dx) / (rx + 0.5), Math.abs(dy) / (ry + 0.5)), flag = document.createElement("button"), side = Math.abs(dx) / (rx + 0.5) >= Math.abs(dy) / (ry + 0.5);
+    // several one way: side by side along the edge, never one upon another
+    let X = 50 + dx / far / w * 100, Y = 50 + dy / far / h * 100; const X0 = X, Y0 = Y; for (let k = 1; k < 12 && put.some(([a, b]) => Math.abs(a - X) < ox && Math.abs(b - Y) < oy); k++) { const by = Math.ceil(k / 2) * (k % 2 ? 1 : -1); if (side) Y = Math.max(4, Math.min(96, Y0 + by * oy)); else X = Math.max(4, Math.min(96, X0 + by * ox)); } put.push([X, Y]);
+    flag.type = "button"; flag.className = `errandway e${q.n}`; flag.style.left = `${X}%`; flag.style.top = `${Y}%`; flag.style.setProperty("--sx", String(-X)); flag.style.setProperty("--sy", String(-Y));
+    const arrow = document.createElement("i"); arrow.style.transform = `rotate(${Math.round(Math.atan2(dy, dx) * 180 / Math.PI)}deg)`; flag.append(arrow);
+    if (big) { const en = document.documentElement.lang === "en", n = document.createElement("b"); n.textContent = `${label.length > (en ? 12 : 5) ? `${label.slice(0, en ? 11 : 4)}…` : label} ${Math.abs(dx) + Math.abs(dy)}`; flag.append(n); flag.title = goalText1(q); flag.onclick = (e) => { e.stopPropagation(); out(goalText1(q), "sys"); }; } else flag.tabIndex = -1;
     cells.push(flag as unknown as HTMLSpanElement);
   }
   if (mapEl === bigEl) $("headTitle").textContent = tr("地圖　{0}", coordText(p.x, p.y));

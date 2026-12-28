@@ -138,7 +138,7 @@ export function drawAtlas(el: HTMLCanvasElement, g: Game, p: Player, view: View,
     write(m.place, x, y, m.size > 200 ? 15 : 13, full, m.been ? 1 : 0.62, m.been ? 600 : 400, m.id === picked);
   }
   // where the errands lead: a small flag
-  for (const q of goals) { const x = X(q.x), y = Y(q.y); if (!seen(x, y)) continue; c.globalAlpha = 1; c.strokeStyle = c.fillStyle = hot; c.lineWidth = 1.6; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 15); c.stroke(); c.beginPath(); c.moveTo(x, y - 15); c.quadraticCurveTo(x + 6, y - 15, x + 10, y - 11); c.quadraticCurveTo(x + 5, y - 9, x, y - 8); c.fill(); }
+  for (const q of goals) { const x = X(q.x), y = Y(q.y); if (!seen(x, y)) continue; c.globalAlpha = 1; c.strokeStyle = c.fillStyle = (q as { n?: number }).n ? getComputedStyle(el).getPropertyValue(["--way-kuai", "--way-qiao", "--mine", "--gold"][(q as { n?: number }).n! - 1]!).trim() || hot : hot; c.lineWidth = 1.6; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 15); c.stroke(); c.beginPath(); c.moveTo(x, y - 15); c.quadraticCurveTo(x + 6, y - 15, x + 10, y - 11); c.quadraticCurveTo(x + 5, y - 9, x, y - 8); c.fill(); }
   // and oneself
   const x = X(o.x), y = Y(o.y); c.globalAlpha = 1; c.lineWidth = 2; c.strokeStyle = hot; c.beginPath(); c.arc(x, y, 7, 0, 7); c.stroke(); c.fillStyle = hot; c.beginPath(); c.arc(x, y, 2.6, 0, 7); c.fill();
   if (picked) { const s = spots.find((v) => v.m.id === picked); if (s) { c.strokeStyle = full; c.lineWidth = 1; c.globalAlpha = 0.7; c.beginPath(); c.arc(s.x, s.y, 12, 0, 7); c.stroke(); } }

@@ -46,7 +46,7 @@ export function atlasOf(g: Game, p: Player): Mark[] {
 }
 
 export interface Goal { quest: string; name: string; x: number; y: number; ready: boolean }
-/** Where the errands in hand lead, as far as p has been told or has seen for himself: a 迷題 keeps its secret, and a foe is only marked on ground one knows. */
+/** Where the errands in hand lead (owner 2026-12-28: 「所有任務，如果知位置，都會在地圖標方向」): every one of them, a foe too, whom 指引 walks one to as well. Only a 迷題 keeps its secret. */
 export function goalsOf(g: Game, p: Player): Goal[] {
   const out: Goal[] = [], m: Martial | undefined = p.martial, inside = inPocket(p.y);
   const add = (q: QuestDef, name: string, at: { x: number; y: number } | null | undefined, ready = false) => {
@@ -63,7 +63,7 @@ export function goalsOf(g: Game, p: Player): Goal[] {
     if ("visit" in goal) add(q, goal.visit.name, g.world.places.findRoom(goal.visit.room));
     else if ("siege" in goal) add(q, goal.siege.name, g.world.places.findRoom(goal.siege.room));
     else if ("tale" in goal) { const st = goal.tale.stages[act.stage ?? 0], at = st?.room ? g.world.places.findRoom(st.room) : null; add(q, q.name, at); }
-    else if ("kill" in goal) { const n = live(goal.kill.npc); if (n && near(m?.trod, n.x, n.y)) add(q, C.npcs.get(goal.kill.npc)?.name ?? "", n); }
+    else if ("kill" in goal) { const n = live(goal.kill.npc); if (n) add(q, C.npcs.get(goal.kill.npc)?.name ?? "", n); }
   }
   return out;
 }

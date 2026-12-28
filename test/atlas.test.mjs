@@ -23,10 +23,10 @@ test("the whole map: clouds have no name and no true spot, the five blanks wait 
   m.quests.done["dt-1"] = 1; assert.equal(atlasOf(g, p).find((x) => x.id === "dengzhou").kind, "place");
   m.roads = [at.get("dongting").name]; assert.equal(atlasOf(g, p).find((x) => x.id === "dongting").kind, "place", "what one has seen oneself is there");
 });
-test("errands: marked where one was told or has been, never a riddle's answer", () => {
+test("errands: all of them marked, never a riddle's answer", () => {
   const { g, p, m } = world(), of = (id, more = {}) => { m.quests.list = [{ id, progress: 0, ...more }]; return goalsOf(g, p); };
   const riddle = C.quests.find((q) => "secret" in q.goal); assert.equal(of(riddle.id).length, 0);
-  assert.equal(of("bounty-dadao").length, 0, "nobody said where he hides"); const s = g.npcs.get("dadao"); m.trod = [trodKey(s.x, s.y)]; assert.equal(of("bounty-dadao")[0].x, s.x);
+  const s = g.npcs.get("dadao"); assert.equal(of("bounty-dadao")[0].x, s.x);
   assert.ok(of("bounty-dadao", { progress: 1 })[0].ready); assert.equal(of("dt-0").length, 1);
 });
 test("描一張圖 gives the map, once and for all", () => {

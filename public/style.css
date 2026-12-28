@@ -67,8 +67,11 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .minimap .other { font-weight: 700; border-radius: 50%; box-shadow: 0 0 0 2px #0008 inset; position: relative; }
 .minimap .other[data-more]::after { content: attr(data-more); position: absolute; right: -2px; top: -4px; font-size: 9px; background: #000a; color: #fff; border-radius: 6px; padding: 0 3px; }
 .minimap .other.away { opacity: .7; }
-.minimap .errand { outline: 2px solid var(--cinnabar-2); outline-offset: -2px; }
-.minimap .errandway { position: absolute; z-index: 2; transform: translate(calc(var(--sx) * 1%), calc(var(--sy) * 1%)); display: flex; align-items: center; gap: 3px; border: 0; border-radius: 9px; padding: 3px 6px; background: var(--cinnabar); color: #fff6ea; font: 600 12px/1 var(--serif); min-height: 0; }
+#atlasRow:has(.flagged) { display: flex; flex-wrap: wrap; gap: 8px; } #atlasRow .chip.flagged { flex: 0 1 auto; width: auto; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--errand, var(--cinnabar)); }
+#atlasRow .e1 { --errand: var(--way-kuai); } #atlasRow .e2 { --errand: var(--way-qiao); } #atlasRow .e3 { --errand: var(--mine); } #atlasRow .e4 { --errand: var(--gold); }
+.minimap { --errand: var(--cinnabar); } .minimap .e1 { --errand: var(--way-kuai); } .minimap .e2 { --errand: var(--way-qiao); } .minimap .e3 { --errand: var(--mine); } .minimap .e4 { --errand: var(--gold); }
+.minimap .errand { outline: 2px solid var(--errand); outline-offset: -2px; }
+.minimap .errandway { position: absolute; z-index: 2; transform: translate(calc(var(--sx) * 1%), calc(var(--sy) * 1%)); display: flex; align-items: center; gap: 3px; border: 0; border-radius: 9px; padding: 3px 6px; background: var(--errand); color: var(--paper); font: 600 12px/1 var(--serif); min-height: 0; white-space: nowrap; }
 .minimap .errandway::before { content: ""; position: absolute; inset: -12px; } .minimap .errandway i { width: 9px; height: 9px; background: currentColor; clip-path: polygon(100% 50%, 0 0, 28% 50%, 0 100%); }
 #minimap .errandway { padding: 2px; border-radius: 50%; pointer-events: none; } #minimap .errandway i { width: 7px; height: 7px; } #minimap .errandway::before { content: none; }
 .minimap .hasnpc { position: relative; }

@@ -397,6 +397,7 @@ The second step shows all ten peoples in ink, five by two (`askRace`, pictures h
 - 「學技可以分類，比較好看，現在好難找」: arts are listed by kind (`familyOf`) at a teacher's (what cannot be learnt now comes last), on the 技能 page, and in 武功 → 哪裡學…, which says who teaches an art and where.
 - 黃紙 (`pad.ts`): the sheet lies over the lower part of the page, the fight goes on above. 「符」 on the stage, only for one who has learnt it and has paper; practice and what each is worth in 武功 → 符紋….
 - 「背包、武功的裝備重複了」 (2026-12-28): 裝備… stands in 背包 only (first line of 兵器護甲); 武功 has arts, settings and 絕招.
+- 「所有任務，如果知位置，都會在地圖標方向」 (2026-12-28): every errand in hand (`leadsOf`: also what is to be dug or searched for, and a foe one has not met), each in a colour of its own (`e0`–`e4`, by its place in the list); on the large map with its name and the steps; several one way stand side by side. A 迷題 keeps its secret.
 - 「有掉落物，地圖要顯示」 (2026-12-28): a small bag on the square, coloured by the best thing's grade; within 14 squares but off the map it lies pale on the edge. Both maps.
 - 「學技不用分開兩頁，在同頁分類」: lessons are one part (學藝) with small titles in it (`mid`), not a tab for each kind.
 - 「小人可以加一點潑墨感」 (2026-12-28): it is in the body itself (`splash` and `pool` in drops.ts): one drop, firm in front, running off behind, dark where the ink settled. Refused: thin flung rays (a hedgehog), blots and a dry sweep behind him (「小人反而更奇怪了」). (Since then he is a ring of ink: docs/painting.md, 'Dashed ink'.)

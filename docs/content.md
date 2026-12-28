@@ -895,3 +895,7 @@ Owner: 「可以玩附加屬性，用符，但什麼屬性要自己畫，畫出�
 - **Lived chapters** grow on one page: what was read stays above, then what one did, what came of it, and the next thing (before, each choice replaced the page, and the tale seemed to jump).
 - **Walls** (owner: 「看牆上的字要用 cmd，沒 hints，玩家不打就不知道那詩」「當一種 quest」): no button, no map mark and no line says that a wall can be read; one types 看牆 / 看詩 (or look at the wall, read the poem…, `WALL` in
   commands.ts). The first look at each of the nine gives 60 潛能, the last 600; those found are kept under 任務 → 看過的牆 (`Martial.walls`). Do not add hints.
+- **One line through a chapter** (walked as a phone reader, 2026-12-28): arriving told the end first, then a witness told it again, then the play began from the start, and after it the page shut. Now: what the storyteller
+  said → a witness → the day itself → how it ended → the next chapter (`sagaCome`, `sagaEnd` in main.ts); 不走了，直接讀完 for whoever would only read.
+- **Witnesses**: without words of their own (data/witness.ts) the nearest of their usual answers is taken, and it was often about another chapter (監斬官 told of 妲己's death in chapter 4). `node tools/witness.mjs [book]`
+  lists the doubtful ones; 48 were given their own words. They tell what led up to it, never the end.

@@ -596,6 +596,7 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   `mw-wange` 替唱歌的人唱 (10,500, 李娃), `mw-lang` 腳印上的腳印 (12,000, one marked wolf in the western sands), `mw-dou` 第八步 (13,500, 曹植), `mw-xue` 都是公羊 (15,000, one marked snow wolf, 蘇武),
   `mw-bian` 多打的那一鞭 (16,500, 尉遲恭, bare-handed: won 45% at its 經驗, 80% at half as much again). A wolf to be killed is one with a name and a place, not three of a kind: the kind has no fixed home there.
   A foe's strength jumps at 50,000 經驗 (`NPC_MASTERY`): a bout for the middle has its foe well below it, with high skills and much 氣.
+- 閉門苦練 goes on, when the 潛能 is spent, with the enabled arts (`practiceLine`, advice.ts; owner 2026-12-28): the one furthest behind its basic first, never 內功, nor one whose weapon is not in the hand.
 - 閉門苦練 in a world of one's own runs the clock (`hurryDrill`): 810 潛能 in 22 seconds instead of some seven minutes; every rule of learning and sleeping is as before. In shared worlds it takes its time.
 - From 20,000 to 100,000 (walked 2026-12-27, no new errands: there are 40 to 80 open ones of one's own strength at every step; one was only not led to them). 指引 stopped leading at `SETTLED`, now 50,000,
   and its button stays for good. 傳聞 is a part of 指引 whatever is in hand: each opens the great map with a flag, the 座標, the word to say (`topicOf`; told straight, owner 2026-12-27) and 走過去;

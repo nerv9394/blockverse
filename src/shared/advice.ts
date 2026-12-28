@@ -180,6 +180,12 @@ export function trainTip(g: Game, p: Player, ctx: AdviceCtx, always = false): Ti
   }
   return { text: tr("你有 {0} 點潛能，不過你去過的地方，沒有人能再教你{1}了。該找一位師父，或者走遠一點看看。", m.pot, low.slice(0, 2).map((x) => skillName(x.id)).join(tr("、"))), acts: [{ label: tr("怎麼拜師？"), ask: "拜師" }] };
 }
+/** What 閉門苦練 goes on with when the 潛能 is spent (owner 2026-12-28: 「苦練包括埋激發的武功？」, yes): the enabled art that lags furthest behind its basic, of those one can practise as one stands.
+ *  內功 is not among them (it wants 打坐), nor an art whose weapon is not in the hand; the same rules as the action `practice`. */
+export function practiceLine(m: Martial): string | undefined {
+  const behind = Object.entries(m.enabled).flatMap(([basic, sp]) => { const s = C.skills.get(basic), top = m.skills[basic]?.lv ?? 0, lv = sp ? m.skills[sp]?.lv ?? 0 : top; return sp && s && basic !== "force" && lv < top && canRaise(lv, m.exp) && (!s.weapon || C.items.get(m.wield ?? "")?.weapon?.kind === s.weapon) ? [{ basic, gap: top - lv }] : []; });
+  return behind.length ? `practice ${behind.sort((a, b) => b.gap - a.gap)[0]!.basic} 50` : undefined;
+}
 function enableTip(p: Player): Tip | undefined {
   const m = p.martial!;
   const s = C.skills.find((k) => !!k.basic && !k.art && (m.skills[k.id]?.lv ?? 0) > 0 && k.basic.some((b) => m.skills[b] && !m.enabled[b]) && !k.basic.some((b) => m.enabled[b] === k.id));

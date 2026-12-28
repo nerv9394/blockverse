@@ -78,7 +78,7 @@ import { bodyOf, type Wonder } from "../shared/rules/minds.js";
 import { candidates, promptFor } from "../shared/suggest.js";
 import { allOf, asWord, circlesOf } from "../shared/rules/ties.js";
 import { priceTo, standIn, deedText, examList, feeling, memoriesOf, teachList } from "../shared/rules/kin.js";
-import { ASKED, advise, gearTip, masters, nearWork, realmTip, trainTip, isQuestion, type Advice, type AdviceCtx } from "../shared/advice.js";
+import { ASKED, advise, gearTip, masters, nearWork, realmTip, practiceLine, trainTip, isQuestion, type Advice, type AdviceCtx } from "../shared/advice.js";
 import { aiAvailability, aiReady, aiStart, aiPick, aiSpeak, aiStop, aiWarm, aiWatch, aiWhy } from "./ai.js";
 import { DIRS, describeRoom, ownSight, type DirId } from "../shared/rooms.js";
 import { CURRENT_GEN, key } from "../shared/world.js";
@@ -2212,21 +2212,21 @@ function restTillDark(): void {
   };
   window.setTimeout(go, 300);
 }
-/** 閉門苦練: at one's own master's, learning and sleeping by turns until the 潛能 is spent (walked 2026-12-26: it took eighty taps, one after another). */
-let drill: { at: string; pot: number; now: number; idle: number; lv: Record<string, number> } | null = null;
-const drillSkill = (): string | undefined => { const p = me(), m = p.martial!; if (!m.master || !folkHere(p).some((n) => n.id === m.master)) return undefined; return trainTip(game, p, adviceCtx(), true)?.acts.find((x) => x.line?.startsWith("learn "))?.line; };
+/** 閉門苦練: at one's own master's, learning and sleeping by turns until the 潛能 is spent, and then practising what is enabled till it is level with its basic (walked 2026-12-26: it took eighty taps, one after another). */
+let drill: { at: string; pot: number; now: string; idle: number; lv: Record<string, number> } | null = null;
+const drillSkill = (): string | undefined => { const p = me(), m = p.martial!; if (!m.master || !folkHere(p).some((n) => n.id === m.master)) return undefined; return trainTip(game, p, adviceCtx(), true)?.acts.find((x) => x.line?.startsWith("learn "))?.line ?? practiceLine(m); };
 function drillOn(): void {
   const p = me(), m = p.martial!;
-  if (!drill) { if (!drillSkill()) return; out(tr("（閉門苦練：學累了就睡，睡醒再學，到潛能用完為止。想做別的事，隨時去做就會停。）"), "sys"); drill = { at: `${p.x},${p.y}`, pot: m.pot, now: m.pot, idle: 0, lv: Object.fromEntries(Object.entries(m.skills).map(([k, s]) => [k, s.lv])) }; hurryDrill(drill); }
+  if (!drill) { if (!drillSkill()) return; out(tr("（閉門苦練：學累了就睡，睡醒再學；潛能用完，再練激發了的武功，追上基本功為止。想做別的事，隨時去做就會停。）"), "sys"); drill = { at: `${p.x},${p.y}`, pot: m.pot, now: "", idle: 0, lv: Object.fromEntries(Object.entries(m.skills).map(([k, s]) => [k, s.lv])) }; hurryDrill(drill); }
   if (m.fight || m.faint || m.journey || drill.at !== `${p.x},${p.y}`) { drill = null; return; }
   if (m.busy) return;
-  if (m.pot !== drill.now) { drill.now = m.pot; drill.idle = 0; } else if (++drill.idle > 4) { drill = null; showMain(); return; } // refused, one way or another
+  const now = `${m.pot}|${Object.values(m.skills).map((s) => `${s.lv}.${s.pts}`).join()}`; if (now !== drill.now) { drill.now = now; drill.idle = 0; } else if (++drill.idle > 4) { drill = null; showMain(); return; } // refused, one way or another
   const line = drillSkill();
   if (!line) {
     const up = Object.entries(m.skills).filter(([k, s]) => s.lv > (drill!.lv[k] ?? 0)).map(([k, s]) => tr("{0} {1} 級", skillName(k), s.lv));
     out(tr("（苦練完了，用了 {0} 點潛能。{1}）", drill.pot - m.pot, up.join(tr("、"))), "good"); drill = null; showMain(); return;
   }
-  run(m.jing.cur < m.jing.max * 0.3 ? "sleep" : line, false, true);
+  run(m.jing.cur < m.jing.max * 0.3 || line.startsWith("practice") && m.qi.cur < m.qi.max * 0.3 ? "sleep" : line, false, true);
 }
 /** In a world of one's own the hours of 閉門苦練 go by quickly (walked 2026-12-27: 1,600 潛能 took ten minutes of looking on); every rule of learning and sleeping is as before, only the clock runs. */
 function hurryDrill(d: typeof drill): void {

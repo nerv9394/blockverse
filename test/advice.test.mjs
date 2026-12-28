@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { C } from "../dist/shared/content.js";
 import { Game } from "../dist/shared/game.js";
-import { ASKED, advise, isQuestion } from "../dist/shared/advice.js";
+import { ASKED, advise, isQuestion, practiceLine } from "../dist/shared/advice.js";
 import { ADVICE } from "../dist/shared/data/advice.js";
 import { LOCALE_EN } from "../dist/shared/data/locale_en.js";
 import { parse } from "../dist/shared/commands.js";
@@ -109,4 +109,13 @@ test("lessons tire a beginner less, and no less from 8,000 經驗 on", async () 
   const { lessonCost } = await import("../dist/shared/skills.js"), a = { wis: 15, int: 15 };
   assert.equal(lessonCost(a, 0), 5); assert.equal(lessonCost(a, 1000), 5); assert.equal(lessonCost(a, 8000), 15); assert.equal(lessonCost(a, 9e6), 15);
   let was = 0; for (let e = 0; e < 12_000; e += 500) { const c = lessonCost(a, e); assert.ok(c >= was); was = c; }
+});
+test("閉門苦練: after the 潛能, the enabled art furthest behind, up to its basic and no further; not 內功, nor without the weapon", () => {
+  const { g, p, m } = hero(100_000), sword = C.skills.list().find((s) => s.basic?.includes("sword") && !s.art), step = C.skills.list().find((s) => s.basic?.includes("dodge") && !s.basic.includes("sword") && !s.art), qi = C.skills.list().find((s) => s.basic?.includes("force") && !s.art);
+  m.skills = { sword: { lv: 12, pts: 0 }, dodge: { lv: 10, pts: 0 }, force: { lv: 20, pts: 0 }, [sword.id]: { lv: 5, pts: 0 }, [step.id]: { lv: 7, pts: 0 }, [qi.id]: { lv: 1, pts: 0 } };
+  m.enabled = { sword: sword.id, dodge: step.id, force: qi.id }; m.wield = undefined;
+  assert.equal(practiceLine(m), "practice dodge 50");
+  p.inventory.tiejian = 1; m.wield = "tiejian"; assert.equal(practiceLine(m), "practice sword 50");
+  let n = 0; for (let line; (line = practiceLine(m)) && n < 3000; n++) { const c = parse(line, "p", p); assert.equal(c.kind, "action"); const r = g.apply(c.action, 0); if (!r.ok) { m.qi.cur = m.qi.max; m.jing.cur = m.jing.max; } }
+  assert.equal(practiceLine(m), undefined); assert.equal(m.skills[sword.id].lv, 12); assert.equal(m.skills[step.id].lv, 10); assert.equal(m.skills[qi.id].lv, 1);
 });

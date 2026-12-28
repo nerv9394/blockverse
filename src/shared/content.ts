@@ -9,6 +9,7 @@ import { LOCALES } from "./data/locales.js";
 import { DESTINIES, type DestinyDef } from "./data/destinies.js";
 import { WEATHERS, type WeatherDef } from "./data/weathers.js";
 import { REALMS, type RealmDef } from "./data/realms.js";
+import { LOOKS, LOOKS_BY_NAME, type Fx } from "./data/looks.js";
 import { DEGREES, type DegreeDef } from "./data/degrees.js";
 import { SAGAS, type SagaDef } from "./data/sagas.js";
 import type { LocaleDef } from "./i18n.js";
@@ -136,6 +137,8 @@ export interface ItemDef {
   piece?: number;
   /** The set it belongs to (C.sets). */
   set?: string;
+  /** What is seen of it besides its shape (data/looks.ts); for the picture only. */
+  fx?: Fx;
   /** A better-made one (data/gear.ts `withGrades`): the plain thing's id and the grade, 1 to 3. */
   base?: string;
   grade?: number;
@@ -193,9 +196,12 @@ export const DUG_TILE = "dirt";
 const WITHOUT_MATES: NpcDef[] = [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...KEEPER_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...WENDAO_FOLK, ...LATE_FOES, ...MIDWAY_FOLK, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...DOOR_FOES, ...CUP_FOES, ...LEFTOVER_FOES, ...SLEEVE_FOES, ...BEAST_NOTE_FOLK, ...DREAM_FOLK, ...DREAM_AGAIN_FOLK, ...MELEE_FOLK, ...MATE_FOLK];
 const BOOK: NpcDef[] = withHides(WITHOUT_MATES), ALL_FOLK: NpcDef[] = [...BOOK, ...mateBodies(BOOK), ...denBodies(BOOK)];
 
+/** With what is seen of it (weapons and what is worn). */
+const looked = (i: ItemDef): ItemDef => { const fx = !i.weapon && i.armor === undefined ? undefined : LOOKS[i.id] ?? (i.weapon ? LOOKS_BY_NAME.find(([re]) => re.test(i.name))?.[1] : undefined); return fx ? { ...i, fx } : i; };
+
 export const C = {
   tiles: new Registry<TileDef>("tiles", TILES),
-  items: new Registry<ItemDef>("items", withGrades([...ITEMS, ...HIDES, ...GEAR, ...STORY_ARMS, LETTER_BAG, FLOOD_IRON, FEAT_FEATHER, BEAST_NOTE_BOOK, ...galleryItems((id) => ALL_FOLK.find((n) => n.id === id)?.name)].map((i) => (TOLD[i.id] ? { ...i, desc: TOLD[i.id], story: true } : i)))),
+  items: new Registry<ItemDef>("items", withGrades([...ITEMS, ...HIDES, ...GEAR, ...STORY_ARMS, LETTER_BAG, FLOOD_IRON, FEAT_FEATHER, BEAST_NOTE_BOOK, ...galleryItems((id) => ALL_FOLK.find((n) => n.id === id)?.name)].map((i) => (TOLD[i.id] ? { ...i, desc: TOLD[i.id], story: true } : i)).map(looked))),
   sets: new Registry<SetDef>("sets", SETS),
   longlife: new Registry<LongVolume>("longlife", LONGLIFE),
   thread: new Registry<{ id: string; sign: string; hou?: true }>("thread", THREAD),

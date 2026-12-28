@@ -347,6 +347,15 @@ used there, or on the one with the red thing. If all fits, all is shown, without
 - `NpcDef.mount`: generals the originals set on a horse, 趙公明 on his tiger, 張果老 on his donkey. A rider always rides through. For the picture only.
 - 同行 hurt steps out of the fight (he walks off the line; one who is felled bursts), can be called back and sent in again, and struck down is carried off for four times as long, at a cost (rules/ally.ts).
 
+### Swords, feet and gear (owner 2026-12-28: 「中式劍是劈、刺，不是長槍沖」「腳唔好亂踢」「裝備時可唔可以看外形」「不同裝備有不同特效」)
+- A sword never runs through the foe: 剛 is a chop (劈), 快 two short points and a thrust from the arm (點、刺), 巧 a cut from below or a wipe
+  (撩、抹). A blade makes wide cuts, a spear alone charges. The edge leaves a pale round light behind it (`sweep` in arena.ts).
+- The feet stay under him; they stride only when he walks or lunges. Thrown high, he slows below the names and never leaves the picture (`rise`).
+- The look follows the gear. `data/looks.ts` gives an item its `fx` (`LOOKS` by id, `LOOKS_BY_NAME` by the weapon's name); `soul.ts` draws it
+  (`shine` for weapons; coats, mirror, plume, quick shoes). A graded copy looks as its original does. New special gear: one line in looks.ts.
+- `look.ts` paints the same figure on the 裝備 page, and on an item's page 現在 › 換上. Every 絕招 button says which way it is (・剛 / ・快 / ・巧).
+- The dream has two rows of its own: the three ways and 醒來 above, the three arts below; it begins with a choice of 劍, 刀 or 槍 (`DREAM_KITS`).
+
 ## The language first (owner 2026-12-26: 「新玩一開始可以先選語言？」)
 - The questions begin right under the tabs, on the picture made paler; the quarter of the page that stood empty over them is gone (owner 2026-12-26: 「開人物中上的空位沒必要」).
 - Over the first question (你叫什麼名字？) stand the languages, each by its own name (`langRow`). The browser's language is still the one it opens in.

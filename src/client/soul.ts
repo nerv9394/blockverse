@@ -2,32 +2,72 @@
 // The way he fights now (剛 快 巧) stands written in it, and the weapon is held accordingly: 剛 over the shoulder, 快 straight at the foe, 巧 low and weaving.
 import { lay } from "./drops.js";
 import { whoOf } from "./sights.js";
-import type { ItemDef } from "../shared/content.js";
+import { C as Content, type ItemDef } from "../shared/content.js";
+import type { Fx } from "../shared/data/looks.js";
 import type { NpcDef } from "../shared/npcs.js";
 
 export type Head = "band" | "helmet" | "plume" | "straw" | "cap" | "bald" | "crown" | "ears" | "horns" | "leaf";
 /** What is seen of his gear: the weapon and how great it is, armour 0 to 2, what is on the head and the feet, a thing at the belt; feathers and tails of the peoples and the beasts. */
-export interface Gear { arm?: string; great: number; plate: 0 | 1 | 2; head?: Head; boots?: boolean; charm?: boolean; wings?: boolean; tail?: boolean; beast?: boolean }
-export interface Hues { me: string; foe: string; x1: string; x2: string; x3: string; x4: string; x5: string; x6: string; ink: string; paper: string; /** Weapons, armour and the line: ink by day, pale by night. */ steel: string }
+export interface Gear { arm?: string; great: number; plate: 0 | 1 | 2; head?: Head; boots?: boolean; charm?: boolean; wings?: boolean; tail?: boolean; beast?: boolean;
+  /** What is seen of each thing besides its shape (data/looks.ts): the weapon's, the coat's, that at the belt; shoes one is quick in; three such things or more. */
+  fx?: Fx; coat?: Fx; token?: Fx; swift?: boolean; splendid?: boolean }
+export type Tint = "fire" | "ice" | "thunder" | "dragon" | "gold" | "blood" | "wind";
+export interface Hues extends Record<Tint, string> { me: string; foe: string; x1: string; x2: string; x3: string; x4: string; x5: string; x6: string; ink: string; paper: string; /** Weapons, armour and the line: ink by day, pale by night. */ steel: string }
 const PEOPLE: Record<string, Partial<Gear>> = { yumin: { wings: true }, qingqiu: { head: "ears", tail: true }, jiuli: { head: "horns" }, sylvan: { head: "leaf" }, jiaoren: { tail: true } };
+/** The colours, as the hour has them (theme.css). */
+export const HUES: Hues = { me: "#1d6a57", foe: "#b0321c", x1: "#3a3a3a", x2: "#2f5a96", x3: "#8a6420", x4: "#6a3f8e", x5: "#a8386f", x6: "#5f4630", ink: "#1b1b1a", paper: "#f4f2ec", steel: "#14100e", fire: "#c4622a", ice: "#4f8bb0", thunder: "#6f5fb0", dragon: "#2c7d68", gold: "#b08428", blood: "#8f2a22", wind: "#73858a" };
+const NAMES: Record<keyof Hues, string> = { me: "--mine", foe: "--his", x1: "--third", x2: "--fourth", x3: "--fifth", x4: "--sixth", x5: "--seventh", x6: "--eighth", ink: "--soul", paper: "--spark", steel: "--steel", fire: "--fx-fire", ice: "--fx-ice", thunder: "--fx-thunder", dragon: "--fx-dragon", gold: "--fx-gold", blood: "--fx-blood", wind: "--fx-wind" };
+export function huesNow(): Hues { const v = getComputedStyle(document.body); return Object.fromEntries(Object.entries(NAMES).map(([k, n]) => [k, v.getPropertyValue(n).trim() || HUES[k as keyof Hues]])) as unknown as Hues; }
+export const TINT: Partial<Record<Fx, Tint>> = { fire: "fire", ice: "ice", thunder: "thunder", dragon: "dragon", snake: "dragon", swords: "gold", gold: "gold", blood: "blood", wind: "wind", quake: "wind", silk: "wind" };
+/** A thing's own look, or what its wounds are like. */
+const fxOf = (i: ItemDef | undefined): Fx | undefined => i?.fx ?? (!i?.leaves ? undefined : i.leaves.id === "bleed" ? "blood" : i.leaves.id === "tangled" ? "silk" : "quake");
+const armsByName = new Map<string, Fx | undefined>();
 const great = (damage = 0): number => Math.min(1, damage / 90);
-export function gearOfPlayer(race: string, weapon: { kind: string; damage: number } | undefined, worn: ItemDef[]): Gear {
+export function gearOfPlayer(race: string, weapon: { kind: string; damage: number } | undefined, worn: ItemDef[], held?: ItemDef): Gear {
   const at = (s: string) => worn.find((x) => (x.slot ?? "body") === s), body = at("body")?.armor ?? 0, h = at("head"), own = PEOPLE[race] ?? {}, head: Head | undefined = own.head ?? (!h ? "band" : /笠|帽|straw|hat/i.test(h.name) ? "straw" : /冠|crown/i.test(h.name) ? "crown" : /箍|巾|band/i.test(h.name) ? "band" : (h.armor ?? 0) >= 5 ? "plume" : "helmet");
-  return { ...own, arm: weapon?.kind, great: great(weapon?.damage), plate: body >= 8 ? 2 : body > 0 ? 1 : 0, head, boots: !!at("feet"), charm: !!at("charm") };
+  return { ...own, arm: weapon?.kind, great: great(weapon?.damage), plate: body >= 8 ? 2 : body > 0 ? 1 : 0, head, boots: !!at("feet"), charm: !!at("charm"), fx: weapon ? fxOf(held) : undefined, coat: at("body")?.fx, token: at("charm")?.fx, swift: (at("feet")?.gives?.dodge ?? 0) >= 5, splendid: [fxOf(held), at("body")?.fx, at("charm")?.fx, (h?.armor ?? 0) >= 4, (at("feet")?.gives?.dodge ?? 0) >= 8].filter(Boolean).length >= 4 };
 }
-export function gearOfNpc(def: NpcDef, weapon: { kind: string; damage: number } | undefined): Gear {
+export function gearOfNpc(def: NpcDef, weapon: { kind: string; damage: number; name?: string } | undefined): Gear {
+  const n = weapon?.name ?? ""; if (n && !armsByName.has(n)) armsByName.set(n, fxOf(Content.items.find((i) => !!i.weapon && i.name === n)));
   const w = whoOf(def), beast = ["shou", "she", "qin", "yu"].includes(w), head: Record<string, Head> = { bing: "helmet", jiang: "plume", seng: "bald", zhou: "straw", nong: "straw", ke: "straw", guan: "cap", shusheng: "cap", daoshi: "crown", xian: "crown", shou: "ears" };
-  return { arm: weapon?.kind, great: great(weapon?.damage), plate: w === "jiang" ? 2 : w === "bing" ? 1 : 0, head: head[w] ?? (beast ? undefined : "band"), boots: w === "jiang", charm: w === "seng" || w === "xian", ...(beast ? { beast: true, tail: w === "shou", wings: w === "qin" } : {}) };
+  return { arm: weapon?.kind, great: great(weapon?.damage), fx: armsByName.get(n), plate: w === "jiang" ? 2 : w === "bing" ? 1 : 0, head: head[w] ?? (beast ? undefined : "band"), boots: w === "jiang", charm: w === "seng" || w === "xian", ...(beast ? { beast: true, tail: w === "shou", wings: w === "qin" } : {}) };
 }
 
 const rad = Math.PI / 180;
-export interface Pose { x: number; y: number; r: number; dir: number; /** The weapon: its angle up from the line at the foe, how far it is thrust, and how bent (a whip). */ w: number; reach: number; bend: number; fist: number; t: number; seed: number; way: string; stamp: number; run: number; guard: number }
+export interface Pose { x: number; y: number; r: number; dir: number; /** The weapon: its angle up from the line at the foe, how far it is thrust, and how bent (a whip). */ w: number; reach: number; bend: number; fist: number; t: number; seed: number; way: string; stamp: number; run: number; guard: number; /** 弓步 as he strikes, 0 to 1, and feet drawn up off the ground. */ lunge?: number; air?: number }
+/** How long each kind is, drawn, and how large it is for a soul of this size. */
+const LONG: Record<string, number> = { sword: 34, blade: 37, spear: 47, staff: 32, hammer: 34, whip: 43, archery: 17 };
+const scaleOf = (g: Gear, r: number): number => r / 15 * (0.92 + 0.34 * g.great);
+/** Where the middle of the blade and its point are, for the light it leaves behind it. */
+export function edge(g: Gear, p: Pose): [number, number, number, number] | undefined {
+  if (!g.arm || g.arm === "archery") return undefined; const k = scaleOf(g, p.r) * LONG[g.arm]!, x = p.x + p.dir * p.r * (0.55 + p.reach), y = p.y + p.r * 0.1, a = p.w * rad, C = Math.cos(a) * p.dir * k, Sn = Math.sin(a) * k;
+  return [x + C * 0.45, y - Sn * 0.45, x + C, y - Sn];
+}
+/** The look of a famous weapon, along it: drawn where it lies, point to the right. */
+function shine(c: CanvasRenderingContext2D, fx: Fx, long: number, p: Pose, h: Hues): void {
+  const t = p.t, of = (i: number, every: number): number => (t / every + i * 0.618 + p.seed) % 1, at = (i: number): number => long * (0.25 + 0.75 * ((i * 0.381966 + 0.1) % 1)), line = (w: number, col: string, a: number, f: (u: number) => number, from = 0.1): void => { c.strokeStyle = col; c.globalAlpha = a; c.lineWidth = w; c.beginPath(); for (let i = 0; i <= 14; i++) { const u = i / 14, x = long * (from + (1.02 - from) * u); if (i) c.lineTo(x, f(u)); else c.moveTo(x, f(u)); } c.stroke(); };
+  const up = Math.cos(p.w * rad) >= 0 ? -1 : 1; // flames go up, drops down, however it is held
+  switch (fx) {
+    case "fire": for (let i = 0; i < 9; i++) { const u = of(i, 620), x = at(i), s = 5.4 * (1 - u), y = up * (1 + 13 * u); c.globalAlpha = 0.75 * (1 - u); c.fillStyle = i % 3 ? h.fire : h.gold; c.beginPath(); c.moveTo(x - s * 0.55, y); c.quadraticCurveTo(x - s * 0.6, y + up * s, x + Math.sin(t / 90 + i) * 2, y + up * s * 2.3); c.quadraticCurveTo(x + s * 0.7, y + up * s, x + s * 0.55, y); c.fill(); } line(1.6, h.fire, 0.6, () => 0); break;
+    case "ice": line(1.5, h.ice, 0.75, () => up * 1.6); for (let i = 0; i < 6; i++) { const u = of(i, 1500), x = at(i), y = Math.sin(i * 5) * 7 - up * 7 * u, s = 2.7 * Math.sin(Math.PI * u); c.globalAlpha = 0.85 * Math.sin(Math.PI * u); c.fillStyle = h.ice; c.beginPath(); c.moveTo(x, y - s * 1.6); c.lineTo(x + s, y); c.lineTo(x, y + s * 1.6); c.lineTo(x - s, y); c.fill(); } break;
+    case "thunder": { const n = Math.floor(t / 85); for (const j of [0, 1]) { const f = (i: number) => (((Math.sin((n + j * 7) * 12.9 + i * 78.2) * 43758.5) % 1) - 0) * 7; c.strokeStyle = j ? h.thunder : h.gold; c.globalAlpha = (n + j) % 3 ? 0.85 : 0.25; c.lineWidth = j ? 1.7 : 1; c.beginPath(); c.moveTo(long * 0.2, 0); for (let i = 1; i <= 6; i++) c.lineTo(long * (0.2 + 0.15 * i), i === 6 ? 0 : f(i)); c.stroke(); } break; }
+    case "dragon": for (const j of [0, 1]) line(j ? 1.2 : 2.4, j ? h.gold : h.dragon, j ? 0.7 : 0.8, (u) => (4.6 - 2 * u) * Math.sin(u * 11 - t / 210 + j * 0.5)); c.globalAlpha = 0.95; c.fillStyle = h.dragon; { const y = 2.6 * Math.sin(11 - t / 210), x = long * 1.04; c.beginPath(); c.arc(x, y, 2.9, 0, 7); c.fill(); c.strokeStyle = h.dragon; c.lineWidth = 1; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(x + 1, y + s); c.quadraticCurveTo(x + 5, y + s * 4, x + 2, y + s * 7); c.stroke(); } } break;
+    case "snake": line(2, h.dragon, 0.8, (u) => 3 * Math.sin(u * 14 - t / 160) * u, 0.4); break;
+    case "swords": for (const [i, a] of [-0.42, -0.21, 0.21, 0.42].entries()) { const q = 0.75 + 0.25 * Math.sin(t / 240 + i); c.save(); c.rotate(a * (0.8 + 0.2 * Math.sin(t / 700))); c.globalAlpha = 0.42 * q; c.fillStyle = i % 2 ? h.gold : h.ice; c.beginPath(); c.moveTo(long * 0.2, -1.5); c.lineTo(long * 0.95, -1); c.lineTo(long * 1.08, 0); c.lineTo(long * 0.95, 1); c.lineTo(long * 0.2, 1.5); c.fill(); c.restore(); } line(1.2, h.gold, 0.7, () => 0); break;
+    case "blood": line(1.3, h.blood, 0.75, () => -up * 1.8, 0.3); for (let i = 0; i < 3; i++) { const u = of(i, 1100); c.globalAlpha = 0.8 * (1 - u); c.fillStyle = h.blood; c.beginPath(); c.arc(at(i + 1), -up * (3 + 12 * u * u), 1.5, 0, 7); c.fill(); } break;
+    case "wind": for (let i = 0; i < 4; i++) { const u = of(i, 780), x = long * (1.1 - 1.1 * u), y = (i % 2 ? 1 : -1) * (4 + 3 * Math.sin(i)); c.globalAlpha = 0.7 * Math.sin(Math.PI * u); c.strokeStyle = h.wind; c.lineWidth = 1.3; c.beginPath(); c.moveTo(x + 7, y * 0.5); c.quadraticCurveTo(x, y * 1.4, x - 9, y); c.stroke(); } break;
+    case "quake": for (let i = 0; i < 3; i++) { const u = of(i, 900); c.globalAlpha = 0.6 * (1 - u); c.strokeStyle = h.wind; c.lineWidth = 1.5; c.beginPath(); c.arc(long * 0.9, 0, 6 + 10 * u, -0.9, 0.9); c.stroke(); } break;
+    case "silk": for (let i = 0; i < 4; i++) line(0.7, h.wind, 0.7, (u) => 7 * u * Math.sin(u * 5 + t / 260 + i * 1.6), 0.3); break;
+    case "gold": line(1.1, h.gold, 0.75, () => 0); for (let i = 0; i < 3; i++) { const u = of(i, 1300), s = 3.4 * Math.sin(Math.PI * u), x = at(i + 2); c.globalAlpha = 0.9; c.strokeStyle = h.gold; c.lineWidth = 1; c.beginPath(); c.moveTo(x - s, -2); c.lineTo(x + s, -2); c.moveTo(x, -2 - s); c.lineTo(x, -2 + s); c.stroke(); } break;
+  }
+  c.globalAlpha = 1;
+}
 /** What he strikes with, in ink; its head has a touch of his side's colour. */
-function arm(c: CanvasRenderingContext2D, g: Gear, p: Pose, hue: string, ink: string): void {
-  const k = p.r / 15 * (0.92 + 0.34 * g.great); c.save(); c.translate(p.x + p.dir * p.r * (0.55 + p.reach), p.y + p.r * 0.1); c.scale(p.dir, 1); c.rotate(-p.w * rad); c.scale(k, k); c.fillStyle = c.strokeStyle = ink; c.lineCap = "round"; c.lineJoin = "round"; c.globalAlpha = 0.92;
+function arm(c: CanvasRenderingContext2D, g: Gear, p: Pose, hue: string, ink: string, h: Hues): void {
+  const k = scaleOf(g, p.r); c.save(); c.translate(p.x + p.dir * p.r * (0.55 + p.reach), p.y + p.r * 0.1); c.scale(p.dir, 1); c.rotate(-p.w * rad); c.scale(k, k); c.fillStyle = c.strokeStyle = ink; c.lineCap = "round"; c.lineJoin = "round"; c.globalAlpha = 0.92;
   const shape = (...q: number[]): void => { c.beginPath(); c.moveTo(q[0]!, q[1]!); for (let i = 2; i < q.length; i += 4) c.quadraticCurveTo(q[i]!, q[i + 1]!, q[i + 2]!, q[i + 3]!); c.closePath(); c.fill(); }, bar = (a: number, b: number, w: number): void => { c.lineWidth = w; c.beginPath(); c.moveTo(a, 0); c.lineTo(b, 0); c.stroke(); }, tassel = (x: number, n = 5): void => { c.save(); c.fillStyle = hue; c.translate(x, 0); for (let i = 0; i < n; i++) { const s = Math.sin(p.t / 180 + i) * 2; c.beginPath(); c.moveTo(0, -1); c.quadraticCurveTo(-5, 3 + i, -8 + s + i * 1.6, 8 + i * 0.6); c.quadraticCurveTo(-3, 4, 1.4, 1); c.fill(); } c.restore(); };
   switch (g.arm) {
-    case "sword": bar(-6, 2, 2.6); shape(3, -4.4, 4.6, 0, 3, 4.4, 1.6, 0, 3, -4.4); shape(4, -2.2, 24, -2.4, 38, 0, 24, 2.4, 4, 2.2); tassel(-6); break;
+    case "sword": bar(-7, 2, 2.5); shape(3, -4.2, 4.8, 0, 3, 4.2, 1.4, 0, 3, -4.2); shape(4, -2, 21, -2.1, 29, -1.7, 31, -1, 34, 0, 31, 1, 29, 1.7, 21, 2.1, 4, 2); c.save(); c.globalAlpha = 0.5; c.fillStyle = h.paper; c.fillRect(6, -0.35, 22, 0.7); c.restore(); tassel(-7); break;
     case "blade": bar(-7, 2, 3); shape(3, -3, 22, -5, 37, -7.6, 28, 3.6, 3, 2.6); c.fillRect(1.6, -4, 2, 8); tassel(-7, 3); break;
     case "spear": bar(-24, 34, 2.3); shape(33, -3.4, 40, -2.4, 47, 0, 40, 2.4, 33, 3.4); tassel(33, 6); break;
     case "staff": bar(-25, 32, 3.6); c.fillStyle = hue; c.fillRect(24, -2.2, 4, 4.4); c.fillRect(-20, -2.2, 4, 4.4); break;
@@ -35,6 +75,7 @@ function arm(c: CanvasRenderingContext2D, g: Gear, p: Pose, hue: string, ink: st
     case "whip": c.lineWidth = 3; c.beginPath(); c.moveTo(-5, 0); c.lineTo(5, 0); c.stroke(); for (const [w, a] of [[2.8, 1], [1.5, 1.02]] as const) { c.lineWidth = w; c.beginPath(); c.moveTo(4, 0); c.bezierCurveTo(16, -13 * p.bend * a, 28, 15 * p.bend * a, 43, -3 * p.bend); c.stroke(); } break;
     case "archery": c.lineWidth = 3; c.beginPath(); c.arc(-3, 0, 17, -1.15, 1.15); c.stroke(); c.lineWidth = 0.8; c.beginPath(); c.moveTo(4, -15.5); c.lineTo(4 - 9 * p.fist, 0); c.lineTo(4, 15.5); c.stroke(); break;
   }
+  if (g.arm && g.fx) shine(c, g.fx, LONG[g.arm] ?? 34, p, h);
   c.restore();
   if (!g.arm) for (const i of [0, 1]) { // bare hands, or claws: two small drops before him
     const f = i ? Math.max(0, -p.fist) : Math.max(0, p.fist), up = p.guard * (i ? -0.5 : 0.3), a = (p.w * 0.5 + (i ? 26 : -20)) * rad, d = p.r * (1.18 + p.reach * 0.7 + 1.1 * f), x = p.x + p.dir * Math.cos(a) * d, y = p.y - Math.sin(a) * d * 0.8 + up * p.r + p.r * 0.15, q = p.r * (0.42 + 0.2 * f + 0.1 * p.guard);
@@ -48,8 +89,14 @@ export function drawSoulOf(c: CanvasRenderingContext2D, g: Gear, p: Pose, hue: s
   if (g.wings) for (let i = 0; i < 6; i++) { const a = (118 + i * 13 + Math.sin(t / 170) * 8) * rad, l = r * (2.5 - i * 0.2), bx = x + dir * Math.cos(a) * l, by = y - Math.sin(a) * l; c.globalAlpha = 0.8 - i * 0.07; c.fillStyle = ink; c.beginPath(); c.moveTo(x - dir * r * 0.4, y - r * 0.2); c.quadraticCurveTo((x + bx) / 2 - dir * 3, (y + by) / 2 - 5, bx, by); c.quadraticCurveTo((x + bx) / 2, (y + by) / 2 + 3, x - dir * r * 0.4, y + r * 0.2); c.fill(); }
   if (g.tail) for (let i = 0; i < 5; i++) lay(c, "soft", p.seed + i, hue, x - dir * r * (1 + i * 0.32), y + r * (0.5 - i * 0.2 + 0.18 * Math.sin(t / 240 - i * 0.7)), r * (0.62 - i * 0.06), i, 0.75);
   lay(c, "soft", p.seed, hue, x, y, r * (1.85 + 0.1 * pulse), t / 2600 + p.seed, 0.46); lay(c, "wet", p.seed + 1, hue, x, y, r * 1.12, t / 1700, 0.95); lay(c, "soft", p.seed + 3, h.ink, x + r * 0.1, y + r * 0.2, r * 1.05, -t / 1100, 0.42);
+  if (g.splendid) { c.strokeStyle = h.gold; c.lineWidth = 1.2; for (let i = 0; i < 3; i++) { const v = t / 1500 + i * 2.094; c.globalAlpha = 0.55; c.beginPath(); c.arc(x, y, r * 1.9, v, v + 1.1); c.stroke(); } }
+  if (g.coat === "halo") { c.strokeStyle = h.gold; c.globalAlpha = 0.75; c.lineWidth = 2; c.beginPath(); c.arc(x, y - r * 0.7, r * (1.2 + 0.03 * pulse), 0, 7); c.stroke(); }
+  if (g.coat === "cloak") { const f = 0.12 * Math.sin(t / 260), f2 = 0.14 * Math.sin(t / 210 + 1); c.fillStyle = h.paper; c.strokeStyle = ink; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x - dir * r * 0.3, y - r * 0.86); c.quadraticCurveTo(x - dir * r * 1.3, y - r * (0.5 + f), x - dir * r * (2.1 + f), y + r * (0.75 + f2)); c.quadraticCurveTo(x - dir * r * 1.5, y + r * (0.7 - f), x - dir * r * 1.1, y + r * (1.15 + f)); c.quadraticCurveTo(x - dir * r * 0.9, y + r * 0.8, x - dir * r * 0.55, y + r * 0.85); c.quadraticCurveTo(x - dir * r * 0.85, y, x - dir * r * 0.3, y - r * 0.86); c.globalAlpha = 0.92; c.fill(); c.globalAlpha = 0.8; c.stroke(); }
+  if (g.coat === "fur") for (let i = 0; i < 13; i++) { const v = (150 + i * 20) * rad, q = r * (1.42 + 0.12 * Math.sin(i * 7 + t / 300)); c.globalAlpha = 0.8; c.fillStyle = ink; c.beginPath(); c.moveTo(x + Math.cos(v - 0.13) * r, y - Math.sin(v - 0.13) * r); c.lineTo(x + Math.cos(v) * q, y - Math.sin(v) * q); c.lineTo(x + Math.cos(v + 0.13) * r, y - Math.sin(v + 0.13) * r); c.fill(); }
+  if (g.coat === "fire") for (let i = 0; i < 8; i++) { const u = (t / 700 + i * 0.618) % 1, X = x + Math.sin(i * 2.4) * r * 1.05, Y = y + r * (0.9 - 1.5 * u), q = r * 0.34 * (1 - u); c.globalAlpha = 0.7 * (1 - u); c.fillStyle = i % 3 ? h.fire : h.gold; c.beginPath(); c.moveTo(X - q * 0.6, Y); c.quadraticCurveTo(X, Y - q * 3.4, X + q * 0.6, Y); c.fill(); }
   // armour: scales round the lower half; heavy, a second row and a shoulder
-  if (g.plate) for (let row = 0; row < g.plate; row++) for (let i = 0; i < 5; i++) { const a = (18 + i * 36) * rad, R = r * (1.14 + row * 0.24); c.save(); c.translate(x + Math.cos(a) * R, y + Math.sin(a) * R); c.rotate(a); c.globalAlpha = 0.9; c.fillStyle = ink; c.beginPath(); c.moveTo(-r * 0.14, -r * 0.3); c.quadraticCurveTo(r * 0.26, -r * 0.2, r * 0.18, 0); c.quadraticCurveTo(r * 0.26, r * 0.2, -r * 0.14, r * 0.3); c.fill(); c.globalAlpha = 0.8; c.fillStyle = h.paper; c.fillRect(r * 0.02, -0.7, r * 0.09, 1.4); c.restore(); }
+  if (g.plate) for (let row = 0; row < g.plate; row++) for (let i = 0; i < 5; i++) { const a = (18 + i * 36) * rad, R = r * (1.14 + row * 0.24); c.save(); c.translate(x + Math.cos(a) * R, y + Math.sin(a) * R); c.rotate(a); c.globalAlpha = 0.9; c.fillStyle = g.coat === "gold" ? h.gold : ink; c.beginPath(); c.moveTo(-r * 0.14, -r * 0.3); c.quadraticCurveTo(r * 0.26, -r * 0.2, r * 0.18, 0); c.quadraticCurveTo(r * 0.26, r * 0.2, -r * 0.14, r * 0.3); c.fill(); c.globalAlpha = 0.8; c.fillStyle = h.paper; c.fillRect(r * 0.02, -0.7, r * 0.09, 1.4); c.restore(); }
+  if (g.coat === "weave") { c.strokeStyle = h.paper; c.lineWidth = 1; c.globalAlpha = 0.8; for (let i = -2; i <= 2; i++) for (const q of [-1, 1]) { c.beginPath(); c.moveTo(x + i * r * 0.36 - q * r * 0.4, y + r * 0.1); c.lineTo(x + i * r * 0.36 + q * r * 0.4, y + r * 0.95); c.stroke(); } }
   // the head
   const top = y - r * 0.92; c.fillStyle = ink; c.globalAlpha = 0.93; const lump = (...q: number[]): void => { c.beginPath(); c.moveTo(x + dir * q[0]! * r, top + q[1]! * r); for (let i = 2; i < q.length; i += 4) c.quadraticCurveTo(x + dir * q[i]! * r, top + q[i + 1]! * r, x + dir * q[i + 2]! * r, top + q[i + 3]! * r); c.fill(); };
   switch (g.head) {
@@ -63,9 +110,12 @@ export function drawSoulOf(c: CanvasRenderingContext2D, g: Gear, p: Pose, hue: s
     case "leaf": c.fillStyle = hue; for (const i of [-1, 0, 1]) lump(i * 0.12, 0.08, i * 0.7 - 0.24, -0.4, i * 0.74, -0.86, i * 0.7 + 0.26, -0.3, i * 0.12 + 0.05, 0.08); break;
     case "bald": break;
   }
-  if (g.charm) for (let i = 0; i < 6; i++) { const a = (35 + i * 22) * rad; c.globalAlpha = 0.95; c.fillStyle = ink; c.beginPath(); c.arc(x + Math.cos(a) * r * 0.86, y + Math.sin(a) * r * 0.86, r * 0.13, 0, 7); c.fill(); }
-  if (g.boots || p.run > 0.02) for (const i of [0, 1]) { const s = Math.sin(p.run * 6.283 + i * 3.1416); c.globalAlpha = g.boots ? 0.95 : 0.5; c.fillStyle = ink; c.beginPath(); c.ellipse(x + dir * r * (0.1 + 0.55 * s), y + r * 1.12 - Math.max(0, Math.cos(p.run * 6.283 + i * 3.1416)) * r * 0.3, r * 0.34, r * 0.17, 0, 0, 7); c.fill(); }
-  arm(c, g, p, hue, ink);
+  if (g.token === "mirror") { c.globalAlpha = 0.95; c.fillStyle = h.gold; c.beginPath(); c.arc(x, y + r * 0.86, r * 0.3, 0, 7); c.fill(); c.fillStyle = h.paper; c.beginPath(); c.arc(x, y + r * 0.86, r * 0.2, 0, 7); c.fill(); if (p.guard > 0.3) { c.strokeStyle = h.gold; c.lineWidth = 2; for (const q of [1.5, 2]) { c.globalAlpha = 0.7 * p.guard; c.beginPath(); c.arc(x + dir * r * 0.3, y, r * q, dir > 0 ? -0.9 : Math.PI - 0.9, dir > 0 ? 0.9 : Math.PI + 0.9); c.stroke(); } } }
+  else if (g.token && TINT[g.token]) for (let i = 0; i < 6; i++) { const v = t / 900 + i * 1.047, q = r * (1.5 + 0.12 * Math.sin(t / 400 + i)); c.globalAlpha = 0.85; c.fillStyle = h[TINT[g.token]!]; c.beginPath(); c.arc(x + Math.cos(v) * q, y + Math.sin(v) * q * 0.55, r * 0.11, 0, 7); c.fill(); }
+  else if (g.charm) for (let i = 0; i < 6; i++) { const a = (35 + i * 22) * rad; c.globalAlpha = 0.95; c.fillStyle = ink; c.beginPath(); c.arc(x + Math.cos(a) * r * 0.86, y + Math.sin(a) * r * 0.86, r * 0.13, 0, 7); c.fill(); }
+  // the feet: planted apart; a short step as he walks, 弓步 as he strikes, drawn up together in the air. They never kick about (owner 2026-12-28: 「打鬥腳唔好亂踢，唔好睇」)
+  { const L = p.lunge ?? 0, A = p.air ?? 0, go = p.run > 0.02 ? 1 : 0; for (const i of [0, 1]) { const o = i ? -1 : 1, s = Math.sin(p.run * 6.283 + i * 3.1416) * go, up = Math.max(0, Math.cos(p.run * 6.283 + i * 3.1416)) * go; c.globalAlpha = g.boots ? 0.95 : 0.6; c.fillStyle = ink; c.beginPath(); c.ellipse(x + dir * r * ((o * (0.44 + 0.3 * L) + 0.16 * s) * (1 - 0.65 * A)), y + r * (1.13 - 0.1 * up * (1 - A) - 0.1 * A), r * 0.33, r * 0.16, 0, 0, 7); c.fill(); if (g.swift && (go || L > 0.3)) { c.strokeStyle = h.wind; c.globalAlpha = 0.6; c.lineWidth = 1.1; c.beginPath(); c.moveTo(x - dir * r * (0.9 + i * 0.3), y + r * (1.02 + i * 0.12)); c.lineTo(x - dir * r * (1.7 + i * 0.4), y + r * (0.98 + i * 0.12)); c.stroke(); } } }
+  arm(c, g, p, hue, ink, h);
   // his way, written in him; as it changes, it is stamped large
   if (p.way) { const s = p.stamp < 1 ? 1 + 1.5 * (1 - p.stamp) ** 2 : 1; c.globalAlpha = 1; c.fillStyle = h.steel === h.ink ? h.paper : h.ink; c.font = `700 ${Math.round(r * 1.08 * s)}px ${/[a-z]/i.test(p.way) ? "Georgia, serif" : getComputedStyle(document.body).fontFamily}`; c.textAlign = "center"; c.textBaseline = "middle"; if (s > 1.05) { c.strokeStyle = hue; c.lineWidth = 3; c.strokeText(p.way, x, y + r * 0.05); } c.fillText(p.way, x, y + r * 0.05); }
   c.globalAlpha = 1;

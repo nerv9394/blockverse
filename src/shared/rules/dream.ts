@@ -1,7 +1,7 @@
 // 夢 (data/dream.ts): the body of a master is lent for one bout. What one is, and has, is laid aside whole and put back on waking, so nothing of the dream stays, however it ends (woken, the
 // line dropped, the page closed). Two of the old man's 絕招 come at set heartbeats, so that everybody meets the answering of them at least twice.
 import { C } from "../content.js";
-import { DREAM_AS, DREAM_COACH, DREAM_ENDS, DREAM_OPENS, DREAM_ROOM, DREAM_SIGHTS, DREAM_WAKES, DREAM_WINDUP } from "../data/dream.js";
+import { DREAM_AS, DREAM_COACH, DREAM_ENDS, DREAM_KITS, DREAM_OPENS, DREAM_ROOM, DREAM_SIGHTS, DREAM_WAKES, DREAM_WINDUP, type DreamKit } from "../data/dream.js";
 import type { Action, Game, Player, Result } from "../game.js";
 import { newMartial, type Martial } from "../martial.js";
 import { t as tr } from "../i18n.js";
@@ -16,7 +16,6 @@ export const DREAM_EXP = 3_000_000, DREAM_BEATS = 26;
 const HIS = 26_000;
 /** When he gathers himself, and for which of his moves. */
 const WINDUPS: Record<number, [skill: string, i: number]> = { 4: ["longdanqiang", 0], 13: ["spear", 1], 20: ["spear", 2] };
-const SWORD = "zhuxianjian";
 /** What one may do in a dream; everything else waits until one is awake. */
 const MAY = new Set(["dream", "perform", "answer", "stance", "tick", "presence", "create", "admit", "restore", "stand"]);
 
@@ -29,9 +28,11 @@ export function dreamRules(g: Game, p: Player, a: Action): Result | undefined {
     if (p.dream?.page === -1) {
       const s = g.npcs.get(m.trial?.npc ?? "");
       if (!s?.m) return wake(g, p);
+      const kit = DREAM_KITS.find((k) => k.id === a.id);
+      if (kit) take(p, kit);
       p.dream.page = 0; p.dream.since = g.time;
       m.fight = { target: s.id, kill: false }; s.m.fight = { target: p.id, kill: false };
-      return { ok: true, message: tr("你往前走了一步。雪停在半空。") };
+      return { ok: true, message: (kit?.looks ? tr(kit.looks) + "\n" : "") + tr("你往前走了一步。雪停在半空。") };
     }
     if (!p.dream || p.dream.page < 1) return { ok: false, message: tr("做不到。") };
     if (p.dream.page >= DREAM_SIGHTS.length) return wake(g, p);
@@ -44,16 +45,22 @@ export function dreamRules(g: Game, p: Player, a: Action): Result | undefined {
   p.dream = { was: m, inv: p.inventory, x: p.x, y: p.y, page: -1, since: g.time };
   const d = p.martial = newMartial(p.character!.attrs), lv = 420;
   d.exp = DREAM_EXP; d.cultivator = true; d.realm = C.realms.size - 2; d.rankTold = 99; d.threadTold = [...(m.threadTold ?? [])]; d.quests = { done: {} };
-  d.skills = Object.fromEntries(["unarmed", "sword", "dodge", "parry", "force", "shangqingjian", "xuantianjian", "wuleifa"].map((id) => [id, { lv, pts: 0 }]));
-  d.enabled = { sword: "shangqingjian", parry: "xuantianjian", force: "wuleifa" };
+  d.skills = Object.fromEntries(["unarmed", "dodge", "parry", "force", "wuleifa"].map((id) => [id, { lv, pts: 0 }]));
   d.maxNeili = d.neili = 6000; d.jiali = 0;
   for (const k of ["qi", "jing", "shen"] as const) d[k].max = d[k].eff = d[k].cur = k === "qi" ? 9000 : 2500;
-  p.inventory = { [SWORD]: 1 }; d.wield = SWORD;
+  take(p, DREAM_KITS[0]!);
   p.x = at.x; p.y = at.y;
   dress(s, C.npcs.get(s.id)!, DREAM_EXP, C.skills.get("longdanqiang")!, tr(DREAM_AS));
   s.x = p.x; s.y = p.y; delete s.dead; s.m!.qi.max = s.m!.qi.eff = s.m!.qi.cur = HIS; s.m!.pfCool = 999;
   d.trial = { kind: "dream", npc: s.id, n: 0 };
   return { ok: true, message: tr(DREAM_OPENS) };
+}
+/** Armed with this, and dressed; the two arts that go with it, and the thunder. */
+function take(p: Player, k: DreamKit): void {
+  const d = p.martial!, basic = C.items.get(k.weapon)!.weapon!.kind, lv = d.skills.force!.lv;
+  for (const id of [basic, ...k.arts]) d.skills[id] = { lv, pts: 0 };
+  d.enabled = { [basic]: k.arts[0]!, parry: k.arts[1]!, force: "wuleifa" };
+  p.inventory = Object.fromEntries([k.weapon, k.wear, ...Object.values(k.worn)].map((id) => [id, 1])); d.wield = k.weapon; d.wear = k.wear; d.worn = { ...k.worn };
 }
 /** The next sight. */
 function turn(g: Game, p: Player): void {

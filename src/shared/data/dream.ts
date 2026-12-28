@@ -11,10 +11,18 @@ export const DREAM_SIGHTS: { room: string; text: string; how: string }[] = [
   { room: "tg_nantian", text: "你沒有往下掉，反而往上。雲裡開著一座門，門前站著四個很高很高的人。最左邊那個低頭看看你：「又一個走上來的。」", how: "（修道的人，上得了天宮，也下得了酆都。）" },
   { room: "jl_hall", text: "最後是一間很大、很靜的殿。一把椅子放在最高的地方，空著。你走上去，手剛碰到扶手，聽見雞叫。", how: "（功名考到頂，連這把椅子都有人坐過。也有人坐了，又站起來走了。）" },
 ];
+/** What lies in one's hand in the dream, and what one wears (owner 2026-12-28: 「夢回一戰要最好裝備，不同裝備有不同特效」): the first is there of itself, for the others one looks down again. */
+export interface DreamKit { id: string; take: string; looks: string; weapon: string; wear: string; worn: Record<string, string>; arts: string[]; short: string[] }
+export const DREAM_KITS: DreamKit[] = [
+  { id: "sword", take: "出劍", looks: "", weapon: "zhuxianjian", wear: "huangjinjia", worn: { head: "sanchaguan", feet: "mangxie", charm: "huxinjing" }, arts: ["shangqingjian", "xuantianjian"], short: ["劍氣", "龜蛇", "天雷"] },
+  { id: "blade", take: "出刀", looks: "你再低頭看，手裡是一把青龍偃月刀，刀背上的龍睜著眼睛。好像從來就是這一把。", weapon: "yanyuedao", wear: "yanlingjia", worn: { head: "shutiekui", feet: "jipixue", charm: "huxinjing" }, arts: ["chunqiudao", "yangjiadao"], short: ["溫酒", "吹毛", "天雷"] },
+  { id: "spear", take: "出槍", looks: "你再低頭看，手裡是一桿火尖槍，槍尖上的火照亮了腳下的雪。好像從來就是這一桿。", weapon: "huojianqiang", wear: "changbanpao", worn: { head: "sijiaokui", feet: "yexingxue", charm: "buhuaxue" }, arts: ["huojianqiang", "yuejiaqiang"], short: ["風火", "挑", "天雷"] },
+];
 /** Said while one fights, by the heartbeat. */
 export const DREAM_COACH: Record<number, string> = {
   1: "（這是夢，輸贏都不要緊。下面三個是你的絕招，按一個試試。想跳過，按「醒來」。）",
-  9: "（同一招使第二次，他就有了防備。換一招。）",
+  8: "（剛、快、巧，像猜拳：快破剛，剛破巧，巧破快。看他名字旁邊那個字，在下面換你的。）",
+  11: "（同一招使第二次，他就有了防備。換一招。）",
 };
 export const DREAM_WINDUP: Record<"block" | "dodge" | "rush", string> = {
   block: "（他要出絕招了！腳步細碎，是要連出幾招：按「招架」。）",

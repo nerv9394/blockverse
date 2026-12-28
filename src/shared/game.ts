@@ -133,7 +133,7 @@ export type Action =
   | { type: "night"; player: string; op: "start" | "take" | "back"; id?: string }
   | PictureAction
   | { type: "think"; player: string }
-  | { type: "dream"; player: string; op: "start" | "next" | "wake" }
+  | { type: "dream"; player: string; op: "start" | "next" | "wake"; /** Which arms (data/dream.ts `DREAM_KITS`), with the first `next`. */ id?: string }
   | { type: "gift"; player: string }
   | { type: "away"; player: string; n: number }
   | { type: "temper"; player: string; item: string }

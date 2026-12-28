@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 const { Game } = await import("../dist/shared/game.js");
 const { C } = await import("../dist/shared/content.js");
-const { DREAM_SIGHTS } = await import("../dist/shared/data/dream.js");
+const { DREAM_SIGHTS, DREAM_KITS } = await import("../dist/shared/data/dream.js");
 const { DREAM_BEATS } = await import("../dist/shared/rules/dream.js");
 const { verifyImport } = await import("../dist/shared/journal.js");
 const begin = (g = new Game("dream"), id = "p") => { g.addPlayer(id, id); g.apply({ type: "create", player: id, name: "阿夢" + id, race: "human", gender: "male", roll: 5, total: true }, 0); const p = g.players.get(id); return { g, p, act: (a) => g.apply({ player: id, ...a }, 0), tick: () => g.apply({ type: "tick", player: id }, 0) }; };
@@ -38,4 +38,14 @@ test("夢: whoever can walk up is told where when he wakes, until he has been th
   const { p, act } = begin(); act({ type: "dream", op: "start" }); assert.doesNotMatch(act({ type: "dream", op: "wake" }).message, /雲臺峰/);
   p.martial.exp = 300_000; act({ type: "dream", op: "start" }); assert.match(act({ type: "dream", op: "wake" }).message, /雲臺峰/);
   const q = C.quests.find((x) => x.dream); assert.ok(q.minExp <= 300_000); p.martial.quests = { done: { [q.id]: 1 } }; act({ type: "dream", op: "start" }); assert.doesNotMatch(act({ type: "dream", op: "wake" }).message, /雲臺峰/);
+});
+
+test("夢: any of the three weapons may be taken up, each with its own look, and his arts answer to it", () => {
+  const looks = new Set();
+  for (const k of DREAM_KITS) {
+    const { g, p, act, tick } = begin(), before = real(p);
+    act({ type: "dream", op: "start" }); assert.ok(act({ type: "dream", op: "next", id: k.id }).ok, k.id); const w = C.items.get(p.martial.wield); assert.ok(w?.weapon && w.fx, k.id); looks.add(w.fx);
+    let n = 0; while (p.dream && !p.dream.page && n++ < 60) tick(); assert.equal(p.dream?.page, 1, k.id); assert.ok(act({ type: "dream", op: "wake" }).ok); assert.equal(real(p), before);
+  }
+  assert.equal(looks.size, DREAM_KITS.length); const { act } = begin(); act({ type: "dream", op: "start" }); act({ type: "dream", op: "next", id: "nosuch" }); // must not throw
 });

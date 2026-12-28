@@ -425,3 +425,9 @@ body:is([data-sky="dusk"], [data-sky="night"]) { --pin1: #fff; --pin2: #f0d062; 
 .chip[data-pin]:not(.primary):not(.on):not(.back):not(.fight), .tapword[data-pin] { color: var(--pin) !important; }
 .chip[data-pin]::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--bead); box-shadow: 0 0 0 1px rgba(0, 0, 0, .38), 0 0 0 2px rgba(255, 255, 255, .4); vertical-align: 1px; flex: none; }
 [data-pin="8"] { font-weight: 700; }
+
+/* What is seen of famous gear in a fight and on the 裝備 page (data/looks.ts, client/soul.ts): each a little colour in the ink, paler by night */
+:root, body { --fx-fire: #c4622a; --fx-ice: #4f8bb0; --fx-thunder: #6f5fb0; --fx-dragon: #2c7d68; --fx-gold: #b08428; --fx-blood: #8f2a22; --fx-wind: #73858a; }
+body:is([data-sky="dusk"], [data-sky="night"]) { --fx-fire: #f0955c; --fx-ice: #9fd0ea; --fx-thunder: #b9adf0; --fx-dragon: #7fd0b2; --fx-gold: #e6c070; --fx-blood: #e07a6c; --fx-wind: #b7c6ca; }
+#look { display: block; width: 100%; height: 132px; margin: 2px 0 6px; }
+#look[hidden] { display: none; }

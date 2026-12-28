@@ -3941,6 +3941,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 一個十六七歲的少年，虎頭虎腦，一雙大眼睛精神十足，腰間掛著個酒葫蘆。	A youth of sixteen or seventeen, sturdy as a tiger cub, big eyes bright with spirit, a wine gourd at his waist.
 一個十幾歲的姑娘，鞋都磨破了，懷裡抱著一疊寫滿字的芭蕉葉。	A girl in her teens, whose shoes are worn through, with a pile of plantain leaves in her arms, all covered with writing.
 一個午門前的監斬官，手裡捧著令箭。	An overseer at the Meridian Gate holding an order tally.
+一個和他有牽連的人的小像	the likeness of someone bound to him
 一個和你長得一模一樣的人，你笑他也笑，你皺眉他也皺眉。	Someone exactly like you; when you smile, he smiles; when you frown, he frowns.
 一個和善的婦人，正在院子裡曬糧食。	A kindly woman drying grain in the yard.
 一個唇若塗朱、睛如點漆的俊俏後生，一身雪練也似白肉，刺著遍體花繡。他吹得一口好簫，又使得一手好弩，相撲更是天下無對。	A handsome young man with lips as red as paint and eyes as black as lacquer, his body white as silk and covered all over in tattoos. He plays the flute beautifully, shoots a fine crossbow, and at wrestling has no equal under heaven.
@@ -4590,6 +4591,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 一道月洞門，裡面就是丁家莊的內院。	A moon gate leading to the inner courts of the Ding manor.
 一道水	a rope of water
 一道火光打在{0}身上，燒得他慘叫一聲（氣 -{1}）！	A bolt of fire strikes {0}, who screams as it burns (Vitality -{1})!
+一道獸紋	a beast mark
 一道獸紋，加兩三個有牽連的人，合成一幅圖帶在身上，打起架來有用。小像和獸紋要碰運氣：打鬥、辦事、走夜路、重走舊事，都可能遇上。	One beast mark and two or three people who have to do with one another make a picture. Carry it, and it helps you in a fight. Likenesses and marks turn up by luck: in fights, on errands, on the Night Road, and in old stories told again.
 一道白光，轉了一轉。地上躺著的，是一隻狐狸，很老了，毛有些地方是白的。大家都鬆了一口氣，好像這樣，就什麼都說得通了。真的蘇家小姐，是什麼時候沒有了的，沒有人問。監斬官要寫公文，寫到她的名字，再下面一個字，手抖得寫不下去，抬頭看你。	There was a flash of white, that turned once. What lay upon the ground was a fox, and very old; its fur was white in places. Everybody breathed again, as if with that it all made sense. When it was that the true daughter of the Sus had ceased to be, nobody asked. The recording officer has to write it down. He has written her name, and at the next word his hand shakes so that he cannot go on. He looks up at you.
 一道矮矮的土牆。	A low earthen wall.
@@ -10888,6 +10890,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 命中帶著一點仙緣，只是還沒有人點破。	There is a trace of an immortal's fate in you, though no one has yet pointed it out.
 和{0}比試	Spar with {0}
 和{0}說話	Talk with {0}
+和他有牽連的	Bound to him
 和他有牽連的有 {0} 個，都還沒見過。	{0} people have to do with this one. You haven't come across any of them.
 和他有牽連的：{0}	Bound to: {0}
 和伺服器的連線斷了，正在重連線上房 {0}……（打其他指令就停止）	Lost the link to the server; reconnecting to online room {0}... (type any other command to stop)
@@ -16812,6 +16815,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 拿一根線，診一診脈	Feel a pulse by a thread
 拿下	seize
 拿了錢趕快走	Take your money and be off
+拿來合一幅圖…	Make a picture with it…
 拿來合成	be used in crafting
 拿出{0}	Take out {0}
 拿出你自己練的功夫，跟他打完	Show him what you have learned by yourself, and finish it
@@ -21960,6 +21964,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 用法：{0} <數量>，例如 {1} 30、{2}三十	Usage: {0} <amount>, for example {1} 30 or {2} 30
 用法：{0} <文數> 或者 全部，100 文 = 1 兩白銀	Usage: {0} <coins> or all; 100 coins = 1 tael of silver
 用法：{0} <玩家> <說話>	Usage: {0} <player> <message>
+用法：一道獸紋，加兩三個有牽連的人，合成一幅圖帶在身上，打架時就有好處。	How to use it: one beast mark and two or three people bound to one another make a picture. Carry it, and it helps you in a fight. 
 用法：加力 <數>，例如 加力5；加力0 不加力	Usage: force <number>, for example force 5; force 0 for no force
 用法：學 <人> <武功> [次數]，例如 學王教頭基本拳腳十次、learn 王教頭 unarmed 10	Usage: learn <person> <skill> [times], for example learn Instructor Wang unarmed 10
 用法：放 <物品> <方向>，例如 放木板北、place 木板 n	Usage: place <item> <direction>, for example place plank n
@@ -28885,6 +28890,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 還在翠屏山的墳地。天快亮了，想想怎麼辦	Still in the graveyard on Mount Cuiping. It will soon be light. Think what to do
 還好有落胎泉的水，一口下去，肚子就平了。臨走的時候，胖的回頭看看那條河，摸摸肚子，好像還有點捨不得。後來你每次看見外地人走到河邊，都先蹲下來，做個樣子給他們看。	It was well that there was water from the other spring; one mouthful, and their bellies were flat. When they left the fat one turned and looked at the river, and felt his belly, almost as if he were a little sorry. Since then, whenever strangers come down to the water, you squat down first and show them how it is done.
 還山	pay back the hill
+還差{0}。	Still wanting: {0}.
+還差兩個人的小像。	You still want the likenesses of two people.
 還差：{0}。	Still wanting: {0}.
 還我命來	give me back my life
 還是一樣，馬站在中間，師父站在馬頸子左邊，沙和尚在右邊，八戒在馬尾巴後面，悟空一隻腳踩著你的脖子。只是，都輕了，輕得像沒有人。	It is just as it was: the horse in the middle, the master at the left of its neck and the Sand Monk at the right, Pigsy behind its tail, and Wukong with one foot on your neck. Only they are light now, as light as if nobody were there.

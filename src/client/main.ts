@@ -3662,12 +3662,20 @@ function onePiece(id: string): void {
       + "\n" + (met.length ? tr("和他有牽連的：{0}", met.map((x) => tr("{0}（{1}）", x.who.name, asWord(x.as))).join(tr("、"))) + (all.length > met.length ? tr("，還有 {0} 個沒見過", all.length - met.length) : "") : all.length ? tr("和他有牽連的有 {0} 個，都還沒見過。", all.length) : tr("看不出他和誰有牽連。"))
       + (old.length ? "\n" + tr("重走這些舊事，可能再遇見他：{0}", old.map((q) => tr("「{0}」（找{1}）", q.name, C.npcs.get(q.giver)!.name)).join(tr("、"))) : "");
   }
-  setChips([...(p.inventory[id] > 0 ? [{ label: tr("給人、丟掉…"), onTap: () => itemChips(id) }] : []), subBack(up)]);
+  // what it is for, and what is still wanting (owner 2026-12-28: 「小像是手上有的？怎樣用？」)
+  const marks = BEASTS.filter((x) => p.inventory[markPre + x.id] > 0).length, mine = p.inventory[id] > 0, near = b ? 0 : friendsInHand(p, [id.slice(facePre.length)]).length;
+  const wants = b ? (Object.keys(p.inventory).filter((x) => x.startsWith(facePre) && p.inventory[x] > 0).length < 2 ? tr("還差兩個人的小像。") : "") : [!marks ? tr("一道獸紋") : "", !near ? tr("一個和他有牽連的人的小像") : ""].filter(Boolean).join(tr("、"));
+  if (mine) popNote += "\n" + tr("用法：一道獸紋，加兩三個有牽連的人，合成一幅圖帶在身上，打架時就有好處。") + (wants ? (b ? wants : tr("還差{0}。", wants)) : "");
+  setChips([...(mine && !wants ? [{ label: tr("拿來合一幅圖…"), cls: "primary line", onTap: () => (b ? makePeople(b.id, []) : makeBeast([id.slice(facePre.length)])) }] : []), ...(mine ? [{ label: tr("給人、丟掉…"), onTap: () => itemChips(id) }] : []), subBack(up)]);
 }
-function makeBeast(): void {
+/** Those in hand who have something to do with one of these. */
+function friendsInHand(p: Player, who: string[]): string[] {
+  return [...new Set(who.flatMap((w) => allOf(w).map((x) => x.who.id)))].filter((w) => !who.includes(w) && p.inventory[facePre + w] > 0);
+}
+function makeBeast(who: string[] = []): void {
   const p = me(), held = BEASTS.filter((b) => p.inventory[markPre + b.id] > 0);
   menuTitle = tr("合一幅圖"); popNote = tr("先揀一道獸紋。");
-  setChips([...held.map((b) => ({ label: tr("{0}（{1}）", tr(b.name), gradeName(b.grade)), onTap: () => makePeople(b.id, []) })), subBack(() => gallery())]);
+  setChips([...held.map((b) => ({ label: tr("{0}（{1}）", tr(b.name), gradeName(b.grade)), onTap: () => makePeople(b.id, who) })), subBack(() => gallery())]);
 }
 function makePeople(beast: string, who: string[]): void {
   const p = me(), b = BEASTS.find((x) => x.id === beast)!, m = p.martial!, ties = tiesText(who);
@@ -3675,8 +3683,8 @@ function makePeople(beast: string, who: string[]): void {
   popNote = tr(b.line) + ((m.lore ?? []).includes("like/" + beast) ? tr("（牠喜歡：{0}）", likesText(b)) : "") + "\n" + (who.length ? tr("圖上：{0}", who.map((w) => C.npcs.get(w)!.name).join(tr("、"))) + (who.length > 1 ? "\n" + (ties || tr("他們互不相識。")) : "") : tr("再揀兩個或三個人，要彼此有牽連的。"));
   const on = who.map((w) => ({ label: tr("{0} ✕", C.npcs.get(w)!.name), cls: "on", onTap: () => makePeople(beast, who.filter((x) => x !== w)) }));
   const make: Chip[] = who.length > 1 ? [{ label: m.picture ? tr("合成（身上那幅就沒了）") : tr("合成這幅圖"), cls: "primary line", onTap: () => { paint({ op: "make", id: beast, text: who.join(",") }); const now = me(); if ([markPre + beast, ...who.map((w) => facePre + w)].every((x) => now.inventory[x] > 0)) makePeople(beast, who); else gallery(true); ranAt = menuSeq; } }] : [];
-  const rest = who.length > 2 ? [] : [1, 2, 3, 4, 5].flatMap((g) => sec(gradeName(g), everyPiece("man", g).filter((id) => p.inventory[id] > 0 && !who.includes(id.slice(facePre.length))).map((id) => ({ label: pieceName(id), onTap: () => makePeople(beast, [...who, id.slice(facePre.length)]) }))));
-  setChips([...make, ...on, ...rest, subBack(makeBeast)]);
+  const kin = who.length > 2 ? [] : friendsInHand(p, who), rest = who.length > 2 ? [] : [1, 2, 3, 4, 5].flatMap((g) => sec(gradeName(g), everyPiece("man", g).filter((id) => p.inventory[id] > 0 && !who.includes(id.slice(facePre.length)) && !kin.includes(id.slice(facePre.length))).map((id) => ({ label: pieceName(id), onTap: () => makePeople(beast, [...who, id.slice(facePre.length)]) }))));
+  setChips([...make, ...on, ...sec(tr("和他有牽連的"), kin.map((w) => ({ label: pieceName(facePre + w), onTap: () => makePeople(beast, [...who, w]) }))), ...rest, subBack(() => makeBeast(who))]);
 }
 /** The known pictures: what is found by name, the rest as riddles, one for the people and one for the beast. Book by book, or it is too much to read at once. */
 function riddles(book?: string): void {

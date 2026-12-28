@@ -780,6 +780,7 @@ the same way he picks what beats it, nearly half the time. A change in battle co
 The owner asked for something to play for long, by chance and by collecting, out of the novels (「一些機率性的、收集性的」, 「用人物及之間聯繫」, 「或者是神獸，再交錯組合」, 「玩家亦會有動力打分支、刷獎品」).
 - Data: `data/gallery.ts`: 212 people of the old novels in five grades with what each is good at, 25 beasts (grade, gift, the one kind of bond each likes, a line that hints at it), 33 known pictures (28 with a
   riddle for the people and one for the beast, 5 told of nowhere). Rules: `rules/gallery.ts`. The bonds are those of `data/ties.ts`: a new tie there makes new pictures possible by itself.
+- A likeness's own page says what it is for, what is still wanting, and starts a picture with it (owner 2026-12-28: 「小像是手上有的？怎樣用？」); those bound to who is on the picture stand first.
 - A picture = one beast + two or three people, nobody standing alone. One is carried at a time (`Martial.picture`); making one uses the pieces up; strangers make none and nothing is lost.
   sworn / foe: attack; kin: armour; love: dodge; lord: parry; master: both; friend: 氣 back; odd: luck. The people's own gifts count as much as the bond.
 - Found: a worthy kill 10–12% (the one killed and his friends more than others), an errand 40% (repeated 8%), a tale always one, a mile of the 夜路 45% (90% with the coin). Grade by strength: 3,000 / 15,000 / 60,000.

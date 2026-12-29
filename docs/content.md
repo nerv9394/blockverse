@@ -914,5 +914,6 @@ Owner: 「可以玩附加屬性，用符，但什麼屬性要自己畫，畫出�
   `tools/batch.py` writes topics to people of npcs.ts and episodes.ts alike, a keeper's or countryman's to data/asked.ts, and links chapters of either file.
 - 三國 parts two and three (`sgc-…` 29, `sgd-…` 22): every one of its 100 chapters has an errand. None shares its idea with another: read them in data/quests.ts before writing one more. 守夜的老兵 (葭萌關) spars by torchlight.
 - 封神 and 水滸 complete in the same way (`fsa-…` 27, `shb-…` 14): 洪教頭 spars on the 滄州 road (the bout ends in three words); 燕青's load of gold may be given or kept (正 / 邪).
+- 西遊 complete (`xya-…` 20, `xyb-…` 18): 坑裡的老山貓 may be fought or fed; 六賊 are called by name, not struck; the ferryman asks what one could do without.
 - **正邪 said beforehand** (owner 2026-12-29: 「任務有影響正邪，先標明」): `sway(q)` (rules/sway.ts) is the least and the most an errand may move it (pay, endings, choices, those one must kill); said under 【正邪】 where an errand is taken, on
   its row in the 話本, and on each choice that moves it; with it, the errand that stands against this one (`facing`).

@@ -54,7 +54,7 @@ if (on("copies")) {
   let h = 7; const rnd = (n) => (h = (h * 1103515245 + 12345) & 0x7fffffff) % n;
   const people = C.npcs.list();
   for (let i = 0; i < 4000; i++) { const k = rnd(10); acts.push(k < 5 ? { type: "move", player: "p", dir: "nsew"[rnd(4)] } : k < 7 ? { type: "tick", player: "p" } : k === 7 ? { type: "saga", player: "p", op: "act", id: s[rnd(s.length)].id, ch: rnd(57) } : k === 8 ? { type: "ask", player: "p", target: people[rnd(people.length)].name, topic: "任務" } : { type: "emote", player: "p", text: "舉杯看燈" }); }
-  let b = fresh("twins"); const put = (g, r) => { const p = g.players.get("p"); p.x = r.x; p.y = r.y; };
+  let b = fresh("twins"); for (const g of [a, b]) g.players.get("p").martial.ordered = true; /* (set on loading an old save; no difference) */ const put = (g, r) => { const p = g.players.get("p"); p.x = r.x; p.y = r.y; };
   const snap = (g) => JSON.stringify(g.save());
   let bad = 0;
   for (let i = 0; i < acts.length; i++) {

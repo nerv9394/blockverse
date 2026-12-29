@@ -167,7 +167,7 @@ export function checkLocale(l: LocaleDef): string[] {
  *  language's form, longest first: `localize` turns what a player of any language typed into the words this copy of
  *  the game matches against, so a guest playing in English and a host in Chinese agree (English, 2026-12-17). */
 /** Everyday words: as a word's line for another use ("Do", "It") they would be heard in nearly every sentence, so none is an answer by itself. */
-const EVERYDAY = /^(i|a|it|is|in|do|to|me|my|so|go|on|no|we|he|不)$/i;
+const EVERYDAY = /^(i|a|it|is|in|do|to|me|my|so|go|on|no|we|he|不|氣)$/i;
 let phrases: [RegExp, string][] = [];
 let phrasesBuilt = false;
 function buildPhrases(): void {

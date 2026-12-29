@@ -80,8 +80,15 @@ def main(path):
         src = src[:k] + f" {js(key)}: {js(z)}," + src[k:]; tsv += [(key, te), (z, e)]
         if own in npcs: npcs = src
         else: epi = src
+    books = open(D + "books.ts").read()
     for title, q in LINK:
-        own = f'title: "{title}"'; src = sagas if own in sagas else epi
+        own = f'title: "{title}"'
+        if own not in sagas and own not in epi: # (a chapter of data/books.ts: the room, the title, the text, then the rest)
+            assert books.count(own) == 1, title; i = books.index(own); n = min(x for x in (books.find("\n   }", i), books.find("\n   {", i)) if x > 0); seg = books[i:n]
+            m = re.search(r"quests: \[([^\]]*)\]", seg)
+            seg = seg[:m.start()] + "quests: [" + (m.group(1).strip().rstrip(",") + ", " if m.group(1).strip() else "") + js(q) + "]" + seg[m.end():] if m else seg.replace(own + ",", own + f",\n    quests: [{js(q)}],", 1)
+            assert js(q) in seg, title; books = books[:i] + seg + books[n:]; continue
+        src = sagas if own in sagas else epi
         i = src.index(own); j = max(m.start() for m in re.finditer(r"\{\s*room: ", src[:i])); seg = src[j:i]
         if js(q) in seg: continue
         seg = re.sub(r"quests: \[([^\]]*)\]", lambda m: "quests: [" + (m.group(1).rstrip(" ,\n") + ", " if m.group(1).strip() else "") + js(q) + "]", seg) if "quests: [" in seg \
@@ -89,7 +96,7 @@ def main(path):
         src = src[:j] + seg + src[i:]
         if own in sagas: sagas = src
         else: epi = src
-    for f, s in (("npcs.ts", npcs), ("quests.ts", quests), ("sagas.ts", sagas), ("episodes.ts", epi), ("asked.ts", asked)): open(D + f, "w").write(s)
+    for f, s in (("npcs.ts", npcs), ("quests.ts", quests), ("sagas.ts", sagas), ("episodes.ts", epi), ("asked.ts", asked), ("books.ts", books)): open(D + f, "w").write(s)
     T = B + "i18n/en.tsv"; have = {l.split("\t", 1)[0] for l in open(T) if "\t" in l}; k = 0
     with open(T, "a") as f:
         for a, b in tsv:

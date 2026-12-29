@@ -18,6 +18,7 @@ test("every riddle's answer can be given in English, in any case, in a Chinese c
       const e = LOCALE_EN.dict[w];
       if (/^(it|do)$/i.test(e ?? "") && q.goal.secret.words.some((x) => (LOCALE_EN.dict[x] ?? "").length > 2)) continue; // too short to count; another word answers
       if (w === "不") { if (!said("No!", w) || !said("「不！」", w)) bad.push(`${q.id} ${w} alone`); continue; } // an answer only by itself
+      if (w === "氣") { if (!said("「氣！」", w) || said("今天天氣真好", w)) bad.push(`${q.id} ${w} alone`); continue; }
       if (!e || !said(`I say: ${e.split("+").join(", ").toUpperCase()}!`, w)) bad.push(`${q.id} ${w}`);
       if (!said(`我說${w.split("+").join("，")}。`, w)) bad.push(`${q.id} ${w} (zh)`);
     }
@@ -137,4 +138,10 @@ test("what an errand does to one's 正邪 is said before it is taken (owner 2026
     const any = [q.reward, ...Object.values(q.endings ?? {}).map((e) => e.reward)].some((r) => r?.virtue) || ("tale" in q.goal && q.goal.tale.stages.some((s) => s.choices.some((c) => c.virtue && c.to !== undefined))); if (any) assert.ok(swayWords(q), q.id);
     if ("tale" in q.goal) for (const s of q.goal.tale.stages) for (const c of s.choices) assert.ok(Number.isFinite(swayOf(q, c)), q.id);
   }
+});
+
+test("every chapter of the 話本 has an errand of its own (owner 2026-12-29: 「每一回都有相關任務」)", () => {
+  const bad = []; let n = 0;
+  for (const s of C.sagas.list()) s.chapters.forEach((c, i) => { n++; if (!(c.quests ?? []).some((q) => C.quests.has(q))) bad.push(`${s.name} ${i + 1} ${c.title}`); });
+  assert.deepEqual(bad, []); assert.ok(n >= 486);
 });

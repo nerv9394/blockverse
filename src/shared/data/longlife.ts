@@ -105,6 +105,7 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "ep-shui", line: "他們打得天翻地覆，中間有個人在找他的鍋。長大，大概就是先看見那個人。" },
     { quest: "ep-gui", line: "遠志是出去，當歸是回來。他一輩子，兩樣放在一個罐子裡。" },
     { quest: "ld-6", line: "他一個人記著四十一戶，記了十二年。鐘響了，才輪到四十一戶記得他。" },
+    { quest: "xz-tou", line: "燒棧道的人，史書上都有名字。補的人，只有釘子。" },
     { quest: "hf-qi", line: "偷來的油，喝一口多活一年。可是多活的每一夜，牠都不敢喘氣。" },
     { quest: "hsa-dansha", line: "挖它的人三十四歲，牙齒都鬆了。吃它的人，手也在抖。" },
     { quest: "xin-6", line: "二十六封白紙，一個字也沒有漏掉。" },

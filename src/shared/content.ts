@@ -112,6 +112,8 @@ export interface ItemDef {
   desc?: string;
   /** Grows or lies about in the open country (data/forage.ts). */
   wild?: boolean;
+  /** Worn, it gives light enough to see by (rules/planks.ts). */
+  glows?: boolean;
   /** Worn, it holds one to the ground in a wind (rules/gust.ts). */
   grounds?: boolean;
   /** Rubbed on a weapon before a fight: more harm, in percent, to those with these tags, for so many heartbeats. */

@@ -950,3 +950,11 @@ Owner: 「可以玩附加屬性，用符，但什麼屬性要自己畫，畫出�
 - While it blows the maps show only the squares one could touch. When it drops two things lie uncovered near the ridge until the next: 風稜石, or (three in ten) 琉璃片.
 - Errands: `hf-deng` 沙裡的琉璃 (three 琉璃片, 15,000) and after it `hf-qi` 那一口氣 (22,000, three endings), both on the chapter 黃風嶺; a line in 《長生錄》.
 - Another such place: a record in `GUSTS`, its two finds in data/forage.ts, and its label in `wildChips` and advice.ts.
+
+## 特別場境: 斜谷棧道 (2026-12-29, data/planks.ts, rules/planks.ts)
+- Two stretches of five by five planks, a ledge between them with a 石龕, 棧閣 at the far end, a 溜索 back down to the valley. Which planks hold changes with the turn of three days (`FIND_TURN`), always with a way through.
+- Every plank next to one shows a mark, in the row where the way is named. The rule, never told outright: what people have used holds (worn, cracked, muddy, hoofprints), what looks fine but unused breaks (new, oiled, mossy,
+  leaves, a spider's web). The old mender hints at it (「去問走過的人」). By night the marks are dark but for a light (`ItemDef.glows`: 夜光佩).
+- A bad one breaks: a leap back by 輕功, else a fall (12 % of 氣) to the sand and a climb back. Gaps and footprints stay for the turn, in `Game.searched` (`kb:`, `kt:`, `kc:`), so in a shared world those behind may follow.
+- Walking by itself stops at the near end and never tries a plank nobody has trodden; a held arrow stops too: each untried plank wants a tap of its own. Crossing pays once a turn (`roadWorth`).
+- Errands of the old mender: `xz-ban` 斷了的板 (2,500), `xz-tou` 棧道的另一頭 (8,000, three endings; a line in 《長生錄》). Stories of their own, on no chapter.

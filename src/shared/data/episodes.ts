@@ -5251,7 +5251,7 @@ export const EPISODE_PLACES: PlaceDef[] = [
   },
   rows: [
    "TTTTTTTTT",
-   "TAAggTTTT",
+   "TAAgNTTTT",
    "TAgggggTT",
    "TTggggggT",
    "TTgg:gggT",
@@ -5271,6 +5271,11 @@ export const EPISODE_PLACES: PlaceDef[] = [
     tile: "road",
     room: "xgu_path"
    },
+   N: {
+    tile: "gate",
+    room: "xgu_zhandao",
+    to: "xzd_in"
+   },
    A: {
     tile: "grass",
     room: "xgu_zhang"
@@ -5288,6 +5293,10 @@ export const EPISODE_PLACES: PlaceDef[] = [
    xgu_path: {
     name: "斜谷道",
     desc: "進不容易，退也不容易。"
+   },
+   xgu_zhandao: {
+    name: "往棧道",
+    desc: "石壁上開了一個口，裡面聽得見水聲。"
    },
    xgu_zhang: {
     name: "行軍伙房",

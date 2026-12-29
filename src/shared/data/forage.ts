@@ -51,7 +51,7 @@ export const WILD_WARES: ItemDef[] = [
   { id: "songzhiyou", name: "松脂火油", places: null, price: 160, oil: { against: { 野獸: 30 }, ticks: 150 }, desc: "揮起來帶一溜火星。野獸最怕這個。" },
   { id: "ruxiangyou", name: "乳香油", places: null, price: 200, oil: { against: { 鬼: 40 }, ticks: 150 }, desc: "廟裡的味道。活人聞了安心，不是活人的聞了，不安心。" },
   { id: "zheshifen", name: "赭石麻藥", places: null, price: 160, oil: { against: { 賊: 20, 惡霸: 20 }, ticks: 150 }, desc: "赭石磨粉，調上花椒，沾到就麻。只對付欺負人的人。" },
-  { id: "yeguangpei", name: "夜光佩", places: null, price: 500, armor: 2, slot: "charm", gives: { dodge: 4 }, desc: "一小瓶會亮的苔。走夜路的時候，先看見石頭的是你。" },
+  { id: "yeguangpei", name: "夜光佩", places: null, price: 500, armor: 2, slot: "charm", glows: true, gives: { dodge: 4 }, desc: "一小瓶會亮的苔。走夜路的時候，先看見石頭的是你。" },
   { id: "yesijia", name: "野絲軟甲", places: null, price: 2200, armor: 9, gives: { dodge: 4 }, desc: "野蠶絲夾著雲母，一層壓一層。拿在手裡沒有重量，刀砍上去卻滑開了。" },
   { id: "fengshizhui", name: "風稜石墜", places: null, price: 480, armor: 2, slot: "charm", gives: { parry: 4 }, grounds: true, desc: "拿在手裡不重，掛在身上，腳就穩了。磨它的風，推不動它。" },
   { id: "shanhepei", name: "山河佩", places: null, price: 4000, armor: 2, slot: "charm", gives: { attack: 4, dodge: 4, parry: 4 }, desc: "中原的錢，關中的石，西域的香，東海的珠，穿在一條江南的絲上。沒有走過這些地方的人，做不出來。" },

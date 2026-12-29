@@ -503,3 +503,8 @@ html[lang="en"] .chips .kind > b { width: 62px; font-size: 13px; padding-top: 14
 body[data-gust] .paint::before { opacity: 1; transition: opacity .8s linear; background-color: color-mix(in srgb, var(--map-desert) 46%, transparent); background-image: repeating-linear-gradient(176deg, transparent 0 12px, color-mix(in srgb, var(--map-ink) 26%, transparent) 12px 13px, transparent 13px 31px); background-size: 260px 124px; animation: sandblow .5s linear infinite; }
 @keyframes sandblow { to { background-position: 260px -18px; } }
 @media (prefers-reduced-motion: reduce) { body[data-gust] .paint::before { animation: none; } }
+
+/* 棧道 (rules/planks.ts): a plank that broke is a hole, one that was trodden keeps the prints */
+.minimap .gap, #minimap .gap { background: radial-gradient(ellipse at center, var(--map-water) 0 52%, transparent 72%); }
+.minimap .trod::after, #minimap .trod::after { content: ""; position: absolute; inset: 22% 26%; pointer-events: none; background: radial-gradient(ellipse 30% 22% at 28% 70%, var(--map-ink) 0 80%, transparent), radial-gradient(ellipse 30% 22% at 72% 30%, var(--map-ink) 0 80%, transparent); opacity: .55; }
+.scenebox .scene > .boards { order: 2; margin: 0; padding: 0 0 0 10px; border: 0; } .scenebox .scene > :not(.boards) + .boards { margin-top: 6px; } .scenebox .scene > .boards + .exits:not(.boards), .scenebox .scene > .boards:not(:has(+ .exits)) { padding-bottom: 6px; border-bottom: 1px dashed var(--rule); }

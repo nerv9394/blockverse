@@ -53,6 +53,7 @@ import { loseThrone, takeThrone, throneDay, throneRules } from "./rules/throne.j
 import { newRoad } from "./rules/roads.js";
 import { guestRules } from "./rules/guests.js";
 import { gustBeat, gustPush } from "./rules/gust.js";
+import { brokenAt, plankStep } from "./rules/planks.js";
 import { sellStuff, soundMarket, takesStuff } from "./rules/stuff.js";
 import { forageRules, oilTick, restAt, stove } from "./rules/forage.js";
 import { tread } from "./rules/atlas.js";
@@ -1414,6 +1415,7 @@ export class Game {
         const nx = p.x + dx, ny = p.y + dy;
         const into = this.world.get(nx, ny);
         if (!canStep(p, into)) return { ok: false };
+        if (brokenAt(this, nx, ny)) return { ok: false, message: tr("這裡的板已經斷了，看得見底下的水。") };
         if (m && !isWalkable(into) && !wades(m)) {
           // swimming: costs 氣 and trains the art
           const sw = swimSkill(m)!;
@@ -1435,7 +1437,7 @@ export class Game {
         // a door into another place (圖中圖): you come out on its first cell
         const door = this.world.placeAt(nx, ny)?.to;
         const through = door ? this.world.places.doorTarget(door) : null;
-        if (through) { p.x = through.x; p.y = through.y; } else gustPush(this, p, [dx, dy]);
+        if (through) { p.x = through.x; p.y = through.y; } else { gustPush(this, p, [dx, dy]); plankStep(this, p, ox, oy); }
         this.visited(p, true);
         // those following walk along (and those following them)
         const walked = new Set([p.id]);

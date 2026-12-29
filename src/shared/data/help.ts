@@ -40,7 +40,8 @@ export const HELP_TOPICS: HelpTopic[] = [
   ] },
   { id: "martial", title: "武功", words: ["武功", "技能", "學", "練", "skills", "martial"], lines: [
     "技能（skills / sk）：你會的武功；skills <師父> 看他教什麼",
-    "拜師 apprentice <人>：拜師，例如 拜展昭為師（只能有一位師父）",
+    "拜師 apprentice <人>：拜師，例如 拜展昭為師。會打的、有手藝的都收徒；段位每升一級，可以多跟一位師父",
+    "辭別 farewell <師父>：不跟他學了，讓出名額（會了的武功還在，扣一成潛能）",
     "學 learn <人> <武功> [次數]：例如 學王教頭基本拳腳十次（花精和潛能）",
     "練 practice <基本武功> [次數]：練激發了的特殊武功，例如 練 sword 10",
     "激發 enable <基本> <特殊>：例如 enable sword 南俠劍法；只打特殊武功的名字（激發 南俠劍法）就把它能當的基本武功全部激發，例如劍法和招架；只打 enable 看現在用什麼",

@@ -51,6 +51,8 @@ export interface NpcDef {
   exp?: number;
   /** Takes disciples, who may learn every skill it has. */
   master?: Apprenticeship;
+  /** Good as he is, takes no disciples (rules/school.ts: all others who are good at something do). */
+  solitary?: boolean;
   /** Teaches its basic skills to anyone, no 拜師 needed (王教頭). */
   teachesAnyone?: boolean;
   /** Other skills it teaches to anyone (crafts: 張鐵匠 鍛造, 楊老闆 木工). */

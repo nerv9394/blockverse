@@ -352,6 +352,8 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       const who = rest.replace(/\s*(為師|做師父|做師傅|做老師)$/, "").trim();
       return who ? { kind: "action", action: { type: "apprentice", player, target: who } } : { kind: "error", message: tr("拜誰為師？例如 拜展昭為師") };
     }
+    case "farewell":
+      return rest ? { kind: "action", action: { type: "farewell", player, target: rest.trim() } } : { kind: "error", message: tr("辭別哪位師父？例如 辭別展昭") };
     case "learn": {
       // learn <npc> <skill> [n] | learn <skill> from <npc> [n] | 學王教頭基本拳腳十次
       const c = takeCount(rest);

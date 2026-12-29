@@ -5,6 +5,7 @@
 // placed by town only; hidden goods, secret arts and riddle words are never mentioned.
 import { nextRoads } from "./rules/roads.js";
 import { growsWhere } from "./rules/forage.js";
+import { isPupil, mainArts, placesFor, placesTaken, refusal, takesPupils, teachersOf } from "./rules/school.js";
 import { LAND } from "./data/land.js";
 import { C } from "./content.js";
 import { potCap, type Fighter } from "./combat.js";
@@ -71,9 +72,9 @@ const walk = (go?: Spot): AdviceAct[] => (go ? [{ label: tr("帶路→{0}", go.n
 /** People one could learn `skill` from beyond one's own level, in places one has been to. */
 function teachers(g: Game, p: Player, skill: string, ctx: AdviceCtx): { n: NpcDef; open: boolean; about: boolean; lv: number; w: NonNullable<ReturnType<typeof whereIs>> }[] {
   const m = p.martial!, mine = m.skills[skill]?.lv ?? 0, basic = !C.skills.get(skill)?.basic;
-  return C.npcs.filter((n) => (n.skills?.[skill] ?? 0) > mine && !n.tale).map((n) => ({ n, lv: n.skills![skill], open: n.id === m.master || (!!n.teachesAnyone && basic) || !!n.teaches?.includes(skill) }))
-    .filter((x) => x.open || x.n.master).flatMap((x) => { const w = whereIs(g, p, x.n, ctx); return w?.known ? [{ ...x, w, about: !!g.fighter(x.n.id) }] : []; })
-    .sort((a, b) => Number(b.about) - Number(a.about) || Number(b.n.id === m.master) - Number(a.n.id === m.master) || Number(b.open) - Number(a.open) || a.w.d - b.w.d);
+  return C.npcs.filter((n) => (n.skills?.[skill] ?? 0) > mine && !n.tale).map((n) => ({ n, lv: n.skills![skill], open: isPupil(m, n.id) || (!!n.teachesAnyone && basic) || !!n.teaches?.includes(skill) }))
+    .filter((x) => x.open || (takesPupils(x.n) && !refusal(g, p, x.n))).flatMap((x) => { const w = whereIs(g, p, x.n, ctx); return w?.known ? [{ ...x, w, about: !!g.fighter(x.n.id) }] : []; })
+    .sort((a, b) => Number(b.about) - Number(a.about) || Number(isPupil(m, b.n.id)) - Number(isPupil(m, a.n.id)) || Number(b.open) - Number(a.open) || a.w.d - b.w.d);
 }
 /** Shops in the open that sell it, the nearest known one first. */
 function sellers(g: Game, p: Player, item: string, ctx: AdviceCtx) {
@@ -229,16 +230,14 @@ function firstSteps(g: Game, p: Player, ctx: AdviceCtx): Tip | undefined {
 }
 /** Those who might take one in as one is now, nearest first. Whoever would refuse is left out, and so is why. */
 export function masters(g: Game, p: Player): { n: NpcDef; d: number }[] {
-  const m = p.martial!, seen = (id: string) => [...g.npcs.values()].find((x) => x.id === id && !x.dead);
-  return C.npcs.filter((n) => {
-    const a = n.master, v = m.virtue ?? 0;
-    return !!a && !!seen(n.id) && !(a.needCultivator && !m.cultivator) && !(a.needAttr && (p.character!.attrs[a.needAttr.attr] ?? 0) < a.needAttr.min) && !(a.needExp && m.exp < a.needExp.min)
-      && !(a.needQuest && !m.quests?.done[a.needQuest.id] && !m.quests?.done[a.needQuest.or ?? ""]) && !(a.virtue && (v < (a.virtue.min ?? -Infinity) || v > (a.virtue.max ?? Infinity)));
-  }).map((n) => { const s = seen(n.id)!; return { n, d: far(p, g, s.x, s.y) }; }).sort((x, y) => x.d - y.d);
+  const at = new Map([...g.npcs.values()].filter((x) => !x.dead).map((x) => [x.id, x]));
+  // (those with an art of their own: what a master is for)
+  return C.npcs.filter((n) => at.has(n.id) && takesPupils(n) && mainArts(n).some((id) => !!C.skills.get(id)?.basic && !C.skills.get(id)?.art) && !refusal(g, p, n))
+    .map((n) => { const s = at.get(n.id)!; return { n, d: far(p, g, s.x, s.y) }; }).sort((x, y) => x.d - y.d);
 }
 function aboutMasters(g: Game, p: Player, text: string, ctx: AdviceCtx): Advice {
   const m = p.martial!, own = m.master ? C.npcs.get(m.master) : undefined;
-  if (own) { const w = whereIs(g, p, own, ctx); return { text: tr("你的師父是{0}。", own.name) + (w?.text ?? ""), acts: walk(w?.go) }; }
+  if (own && placesTaken(m) >= placesFor(m)) { const w = whereIs(g, p, own, ctx); return { text: tr("你的師父是{0}。", teachersOf(m).map((id) => C.npcs.get(id)!.name).join(tr("、"))) + (w?.text ?? ""), acts: walk(w?.go) }; }
   const near = masters(g, p).slice(0, 2).map((x) => whereIs(g, p, x.n, ctx)).filter((w) => !!w);
   return { text: (near.length ? tr("以你現在的樣子，這幾位也許肯收你：") + near.map((w) => "\n・" + w!.text).join("") + "\n\n" : "") + text, acts: near.flatMap((w) => walk(w!.go)) };
 }

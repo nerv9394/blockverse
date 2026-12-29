@@ -52,6 +52,7 @@ import { allyRules, allyTick, part, ALLY_HEALS, allyFell } from "./rules/ally.js
 import { loseThrone, takeThrone, throneDay, throneRules } from "./rules/throne.js";
 import { newRoad } from "./rules/roads.js";
 import { guestRules } from "./rules/guests.js";
+import { disowned, enroll, graduate, isPupil, ofFamily, schoolRules, takesPupils } from "./rules/school.js";
 import { gustBeat, gustPush } from "./rules/gust.js";
 import { brokenAt, plankStep } from "./rules/planks.js";
 import { driftBeat, driftStep } from "./rules/drift.js";
@@ -114,6 +115,7 @@ export type Action =
   | { type: "ask"; player: string; target: string; topic: string }
   /** 拜師 */
   | { type: "apprentice"; player: string; target: string }
+  | { type: "farewell"; player: string; target: string }
   /** learn <skill> from <npc>, up to `times` lessons in one go. */
   | { type: "learn"; player: string; target: string; skill: string; times?: number }
   /** practice the special skill enabled on a basic skill. */
@@ -903,7 +905,7 @@ export class Game {
         const waiting = () => actives(mm.quests).filter((x) => x.progress).length, was = waiting();
         this.secretCheck(p, tr("睡"));
         if (waiting() > was) return { ok: true, message: tr("你躺了下來，閉上眼睛……") };
-        const home = here.find((n) => n.def.id === mm.master), inn = home ? undefined : here.find((n) => bedPrice(n.def) !== undefined);
+        const home = here.find((n) => isPupil(mm, n.def.id)), inn = home ? undefined : here.find((n) => bedPrice(n.def) !== undefined);
         const out = !home && !inn, cold = out ? noCamp(this, p) : undefined;
         if (cold) return { ok: false, message: cold };
         if (mm.jing.cur >= mm.jing.eff && mm.qi.cur >= mm.qi.max && mm.shen.cur >= mm.shen.eff) return { ok: false, message: tr("你精神正好，躺下也睡不著。") };
@@ -942,25 +944,9 @@ export class Game {
         return { ok: false, message: tr("你現在沒有在做什麼。") };
       }
       case "apprentice": {
-        const mm = m!;
         const n = this.findNpc(p, a.target);
         if (!n) return { ok: false, message: tr("這裡沒有這個人。") };
-        const ap = n.def.master;
-        if (!ap) return { ok: false, message: tr("{0}不收徒弟。", n.def.name) };
-        if (mm.master === n.def.id) return { ok: false, message: tr("你已經是{0}的徒弟了。", n.def.name) };
-        if (ap.needCultivator && !mm.cultivator) return { ok: false, message: ap.needCultivator };
-        // a 修士 may leave a mortal master for one of the 仙家 (修士-only) lines; never one 仙家 for another
-        const old = mm.master ? C.npcs.get(mm.master) : undefined;
-        const leaving = !!old && !old.master?.needCultivator && !!ap.needCultivator;
-        if (mm.master && !leaving) return { ok: false, message: tr("你已經拜了{0}為師，做人不可以見異思遷。", old?.name ?? tr("人")) };
-        if (ap.needAttr && p.character!.attrs[ap.needAttr.attr] < ap.needAttr.min) return { ok: false, message: ap.needAttr.refuse };
-        if (ap.needExp && mm.exp < ap.needExp.min) return { ok: false, message: ap.needExp.refuse };
-        if (ap.needQuest && !mm.quests?.done[ap.needQuest.id] && !mm.quests?.done[ap.needQuest.or ?? ""]) return { ok: false, message: ap.needQuest.refuse };
-        if (ap.virtue && ((ap.virtue.min !== undefined && (mm.virtue ?? 0) < ap.virtue.min) || (ap.virtue.max !== undefined && (mm.virtue ?? 0) > ap.virtue.max))) return { ok: false, message: ap.virtue.refuse };
-        mm.master = n.def.id;
-        remember(this, n.def.id, p, "pupil");
-        this.room(p, tr("{0}向{1}恭恭敬敬地磕了四個響頭，拜他為師。", p.name, n.def.name));
-        return { ok: true, message: (leaving ? tr("你辭別了凡間的師門（{0}），從此一心向道。\n", old!.name) : "") + tr("你恭恭敬敬地向{0}磕了四個響頭，叫了一聲：「師父！」\n{1}", n.def.name, ap.accept) };
+        return enroll(this, p, n.def);
       }
       case "learn": {
         const mm = m!;
@@ -969,9 +955,9 @@ export class Game {
         const sk = C.skills.get(a.skill);
         if (!sk) return { ok: false, message: tr("沒有這門功夫。") };
         const teacherLv = n.def.skills?.[a.skill] ?? 0;
-        const disciple = mm.master === n.def.id;
+        const disciple = isPupil(mm, n.def.id);
         if (!teacherLv || !(disciple || (n.def.teachesAnyone && isBasic(a.skill)) || n.def.teaches?.includes(a.skill) || teachesAfter(n.def, mm, a.skill))) {
-          return { ok: false, message: n.def.master && !disciple && teacherLv ? tr("{0}說：「你又不是我徒弟，我為什麼要教你？」", n.def.name) : tr("{0}不會教你{1}。", n.def.name, sk.name) };
+          return { ok: false, message: takesPupils(n.def) && !disciple && teacherLv ? tr("{0}說：「你又不是我徒弟，我為什麼要教你？」", n.def.name) : tr("{0}不會教你{1}。", n.def.name, sk.name) };
         }
         if (mm.fight) return { ok: false, message: tr("正在打鬥，還學什麼！") };
         const blocked = cannotLearn(mm, a.skill);
@@ -1000,7 +986,7 @@ export class Game {
         const lvNow = mm.skills[a.skill].lv;
         return {
           ok: true,
-          message: tr("你向{0}請教了 {1} 次{2}，似乎有些心得。{3}{4}", n.def.name, done, sk.name, up ? tr("\n你的{0}進步了！（現在 {1} 級）", sk.name, lvNow) : "", why ? `\n${why}` : ""),
+          message: tr("你向{0}請教了 {1} 次{2}，似乎有些心得。{3}{4}", n.def.name, done, sk.name, up ? tr("\n你的{0}進步了！（現在 {1} 級）", sk.name, lvNow) : "", why ? `\n${why}` : "") + graduate(mm, n.def),
         };
       }
       case "practice": {
@@ -1571,7 +1557,7 @@ export class Game {
         return { ok: true, message: `+${r.output.count} ${C.items.get(made)?.name}${notes.length ? `\n${notes.join("\n")}` : ""}` };
       }
     }
-    return awayRules(this, p, a) ?? forageRules(this, p, a) ?? guestRules(this, p, a) ?? itemRules(this, p, a) ?? gearRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? tradeRules(this, p, a) ?? sigilRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? beastRules(this, p, a) ?? campRules(this, p, a) ?? throneRules(this, p, a) ?? sagaRules(this, p, a) ?? recallRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
+    return awayRules(this, p, a) ?? forageRules(this, p, a) ?? guestRules(this, p, a) ?? schoolRules(this, p, a) ?? itemRules(this, p, a) ?? gearRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? tradeRules(this, p, a) ?? sigilRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? beastRules(this, p, a) ?? campRules(this, p, a) ?? throneRules(this, p, a) ?? sagaRules(this, p, a) ?? recallRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */
@@ -1718,7 +1704,7 @@ export class Game {
     if (q.realm !== undefined && (!m.cultivator || (m.realm ?? 0) < q.realm)) return false;
     if (q.degree && !holdsDegree(m, q.degree)) return false;
     if (q.mortal && aloof(m)) return false;
-    if (q.family && (m.master ? C.npcs.get(m.master)?.master?.family : undefined) !== q.family) return false;
+    if (q.family && !ofFamily(m, q.family)) return false;
     if (q.virtue && ((q.virtue.min !== undefined && (m.virtue ?? 0) < q.virtue.min) || (q.virtue.max !== undefined && (m.virtue ?? 0) > q.virtue.max))) return false;
     const done = m.quests?.done ?? {};
     if (!q.repeat && done[q.id]) return false;
@@ -2032,7 +2018,7 @@ export class Game {
       if (r.hurt && !(m && m.qi.cur < m.qi.max / 2)) continue;
       if (r.armed && !(p && this.fighter(p.id)?.weapon)) continue;
       if (r.minMoney !== undefined && (m?.money ?? 0) < r.minMoney) continue;
-      if (r.disciple && m?.master !== (r.disciple === "self" ? def.id : r.disciple)) continue;
+      if (r.disciple && !isPupil(m, r.disciple === "self" ? def.id : r.disciple)) continue;
       if (r.victimTags && !r.victimTags.some((t) => extra.victim?.tags?.includes(t))) continue;
       if ((s.cool?.[r.id] ?? 0) > this.time) continue;
       if (r.destiny && p?.character?.destiny !== r.destiny) continue;
@@ -2321,7 +2307,7 @@ export class Game {
         }
         this.creditKill(o.id, o.martial, d);
       }
-      if (a.m.master === d.id) { delete a.m.master; this.emit({ to: a.id, text: tr("你親手殺了自己的師父，從此被逐出師門！") }); }
+      if (disowned(a.m, d.id)) { this.emit({ to: a.id, text: tr("你親手殺了自己的師父，從此被逐出師門！") }); }
     }
     // a companion's kill counts for its employer's errands and name, not for experience (rules/ally.ts)
     const boss = !a.player && !d.player ? this.players.get(this.npcs.get(a.id)?.ally ?? "") : undefined;

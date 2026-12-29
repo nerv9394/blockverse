@@ -1,6 +1,7 @@
 // What a line the parser could not read may have meant: a short list of commands that make sense here and now, each explained in plain
 // English for a small model (client/ai.ts; owner 2026-12-23: 「用 chrome ai 即可，但之前應該 hints 唔夠，打 cmd 都亂 convert」). The model only picks a
 // number from the list. The nearest thirty go in, not every command there is: a small model given two hundred bare lines picks at random.
+import { isPupil, takesPupils } from "./rules/school.js";
 import { C } from "./content.js";
 import type { Game, Player } from "./game.js";
 import { DIRS, type DirId } from "./rooms.js";
@@ -76,7 +77,7 @@ export function candidates(g: Game, p: Player, input: string): Candidate[] {
     add(w("ask", 0.8), `ask ${who}`, `start a conversation with ${who}, see what they can talk about`, tr("和{0}說話", who), true);
     for (const t of npcTopics(n)) { const k = nameIn(s, t); if (k || near) add(near + (k ? k + 1.5 : 0) + cue("ask"), `ask ${who} about ${t}`, `ask ${who} about the subject 「${t}」`, tr("問{0}「{1}」", who, t), true); }
     add(w("fight", 0), `fight ${who}`, `friendly sparring match with ${who}, nobody dies`, tr("和{0}比試", who));
-    if (n.master && !m.master) add(w("apprentice", 0), `apprentice ${who}`, `beg ${who} to take the player as a disciple`, tr("拜{0}為師", who));
+    if (takesPupils(n) && !isPupil(m, n.id)) add(w("apprentice", 0), `apprentice ${who}`, `beg ${who} to take the player as a disciple`, tr("拜{0}為師", who));
     if (C.quests.find((q) => q.giver === n.id)) add(w("quest", 0.3), `quest ${who}`, `ask ${who} whether there is an errand or job to do`, tr("問{0}有沒有任務", who));
     for (const id of n.sells ?? []) { const it = C.items.get(id); if (it) { const k = nameIn(s, it.name), use = it.food && cue("eat"); if (k || use || cue("buy")) add(k + (k ? 1 : 0) + cue("buy") + (use ? 2 : 0), `buy ${it.name}`, `buy one ${it.name}${it.food ? " (food, drink or medicine)" : it.weapon ? " (a weapon)" : ""} from ${who}`, tr("買{0}", it.name)); } }
     if (n.sells?.length || n.buys || n.bank) add(w("list", 0.4), "list", "see what is for sale here and the prices", tr("看價目"), true);

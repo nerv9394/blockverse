@@ -967,3 +967,11 @@ Owner: 「可以玩附加屬性，用符，但什麼屬性要自己畫，畫出�
 - The three places ask three things: 黃風嶺 to stand still, 斜谷 to look, 流沙河 not to stop. A fourth should ask yet another.
 - The tile `ruoshui` is water one may step on. `footing` and `wary` in main.ts serve this and the planks. From the far bank 河源 leads back.
 - Errands of the fisherman: `ls-wang` 下過水的網 (18,000), `ls-jian` 沒有人叫它停 (26,000, three endings; a line in 《長生錄》). On no chapter.
+
+## 拜師學藝 (2026-12-29, data/schools.ts, rules/school.ts; owner: 「各有所長的 npc 都可拜師，會打的都可以拜師學藝」)
+- Some 300 people take disciples (`takesPupils`): anyone with 40 levels in something, but for beasts, those of tales and arenas, those who attack on sight, and the few marked `solitary`. The fourteen with a story keep their own terms
+  (`NpcDef.master`). For the rest: 經驗 of 2 % of his own (at most 50,000), and for some kinds 正邪 within bounds. What they say goes by kind (`MANNERS`), the famous in their own words (`OWN_WORDS`).
+- Several masters at once: as many as one's rank (1 to 5). `Martial.master` is one's own school (one with a story, if any), `tutors` the rest, `grads` those one is 出師 with: his own arts at 80 % of his level (at most 120); he teaches on and
+  takes no place. 辭別 (`farewell`) costs a tenth of the 潛能. One 仙家 never for another. Use `isPupil`, `teachersOf`, `ofFamily`, never `m.master ===`.
+- `teachAfter` stands: an errand done opens his arts without 拜師 and without a place.
+- Screens: 「拜師…」 under 學藝 opens a page first (what he teaches, what he wants); 武功 → 「師父」; 「哪裡學…」 lists those who would have one first.

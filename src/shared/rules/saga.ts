@@ -8,6 +8,7 @@ import { asWritten, said, t as tr } from "../i18n.js";
 import { loreOf, loreTeller, tellLore } from "./lore.js";
 import { gainPot } from "../combat.js";
 import { aloof, type Martial } from "../martial.js";
+import { ofFamily } from "./school.js";
 import { VERSES, WALL_POT } from "../data/verses.js";
 import type { SagaChapter, SagaDef } from "../data/sagas.js";
 
@@ -25,7 +26,7 @@ export function chapterMark(g: Game, p: Player, s: SagaDef, i: number): { full: 
   const mine = (c.quests ?? []).filter((id) => {
     const q = C.quests.get(id); if (!q) return false; if (did(id)) return true;
     if (!g.npcs.has(q.giver) || log?.failed?.includes(id) || (q.race && !q.race.includes(p.character?.race ?? "")) || (q.destiny && !q.destiny.includes(p.character?.destiny ?? "")) || (q.mortal && aloof(m))) return false;
-    if (q.family && (m?.master ? C.npcs.get(m.master)?.master?.family : undefined) !== q.family) return false;
+    if (q.family && !ofFamily(m, q.family)) return false;
     return !C.quests.list().some((x) => did(x.id) && facing(x.id, id));
   });
   const want = mine.filter((id, k) => did(id) || !mine.slice(0, k).some((o) => facing(o, id))), done = want.filter(did).length;

@@ -22,6 +22,7 @@ export const VERBS: VerbDef[] = [
   { id: "ask", words: ["ask", "問", "問吓", "問下", "打聽", "問問"] },
   { id: "skills", words: ["skills", "skill", "sk", "cha", "技能", "武功"] },
   { id: "apprentice", words: ["apprentice", "bai", "拜師", "拜"] },
+  { id: "farewell", words: ["farewell", "辭別", "辭師", "告辭師父"] },
   { id: "learn", words: ["learn", "xue", "學", "學習", "請教"] },
   { id: "practice", words: ["practice", "lian", "練", "練習", "練功"] },
   { id: "enable", words: ["enable", "jifa", "激發"] },

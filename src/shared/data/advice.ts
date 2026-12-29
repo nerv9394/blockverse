@@ -13,7 +13,7 @@ export const ADVICE: AdviceRec[] = [
   { id: "gear", about: "gear", words: ["裝備", "兵器", "武器", "護甲", "防具", "淬煉", "gear", "weapon", "armor", "armour", "equipment"] },
   { id: "quest", about: "quest", words: ["任務", "交差", "故事", "劇情", "差事", "quest", "errand", "mission", "story", "stories"] },
   { id: "master", about: "master", words: ["拜師", "師父", "師傅", "門派", "入門派", "sect", "apprentice", "master", "disciple"],
-    text: "拜師要先找到肯收徒的人：走到他面前，按他的名字，有「拜師」就能試。各人收徒的條件不同，有的看天賦，有的看經驗，有的看你的為人；被拒絕時，他說的話就是線索。拜師之後，可以學他全部的本事。一次只能有一位師父。" },
+    text: "拜師要先找到肯收徒的人：走到他面前，按他的名字，有「拜師」就能試。各人收徒的條件不同，有的看天賦，有的看經驗，有的看你的為人；被拒絕時，他說的話就是線索。拜師之後，可以學他全部的本事。會打的、有手藝的，差不多都收徒。段位越高，可以同時跟的師父越多；學到火候就出師，讓出名額。" },
   { id: "money", words: ["賺錢", "搵錢", "沒錢", "冇錢", "無錢", "唔夠錢", "錢不夠", "缺錢", "窮", "銀兩", "銀子", "make money", "earn money", "no money", "need money", "get rich", "silver", "poor"],
     text: "來錢的路子有幾條：替鎮上的人辦事；打野獸，把皮賣給收貨的店；到衙門接捕頭的懸賞；替鏢局送鏢；在水邊釣魚。身上的錢死了會掉，記得存進錢莊。", acts: [{ label: "說明・營生", line: "help cricket" }, { label: "說明・買賣", line: "help money" }] },
   { id: "bank", words: ["存錢", "錢莊", "銀行", "提款", "bank", "deposit", "withdraw"],

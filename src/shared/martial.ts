@@ -53,6 +53,9 @@ export interface Martial {
   oil?: { id: string; left: number };
   /** 同宿錄: whom one has met at the places to rest (rules/guests.ts). */
   guests?: string[];
+  /** Teachers beside one's own school (`master`), and those one is done with, 出師 (rules/school.ts). */
+  tutors?: string[];
+  grads?: string[];
   /** How one answered them, and when and where: [way, turn, x, y]. */
   met?: Record<string, [way: number, turn: number, x: number, y: number]>;
   /** 遊歷: places one has been to, by name (rules/roads.ts). */

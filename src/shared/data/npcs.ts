@@ -966,7 +966,7 @@ export const NPCS: NpcDef[] = [
     skills: { force: 150, sword: 120, dodge: 120, parry: 120 }, exp: 500_000,
   },
   {
-    id: "yuanshi", name: "元始天尊", ids: ["yuanshi tianzun", "yuanshi"], gender: "male", tags: ["修士", "隱士"],
+    id: "yuanshi", solitary: true, name: "元始天尊", ids: ["yuanshi tianzun", "yuanshi"], gender: "male", tags: ["修士", "隱士"],
     desc: "闡教教主，端坐九龍沉香輦，頂上慶雲三花，周身清光，看一眼就覺得心神俱靜。",
     home: { room: "kl_yuxu" },
     greet: "元始天尊垂目不語。",
@@ -998,7 +998,7 @@ export const NPCS: NpcDef[] = [
   },
   // ---------- 花果山 (world generation 16; 《西遊記》 第一回) ----------
   {
-    id: "laohou", name: "老猴", ids: ["lao hou", "laohou", "monkey"], gender: "male", tags: ["野獸"],
+    id: "laohou", solitary: true, name: "老猴", ids: ["lao hou", "laohou", "monkey"], gender: "male", tags: ["野獸"],
     desc: "一隻白毛老猴，蹲在澗邊石頭上，瞇著眼睛看著那道瀑布。",
     home: { room: "hg_pool" },
     greet: "老猴吱吱叫了兩聲，指了指瀑布。",
@@ -1010,7 +1010,7 @@ export const NPCS: NpcDef[] = [
     skills: { dodge: 80, unarmed: 40 }, exp: 3_000,
   },
   {
-    id: "xiaohou", name: "小猴", ids: ["xiao hou", "xiaohou"], gender: "male", tags: ["野獸"],
+    id: "xiaohou", solitary: true, name: "小猴", ids: ["xiao hou", "xiaohou"], gender: "male", tags: ["野獸"],
     desc: "一隻跟著跳進洞來的小猴子，在石凳上翻跟頭。",
     home: { room: "hg_cave" },
     greet: "小猴吱吱叫著，拉你往洞口去。",
@@ -1127,7 +1127,7 @@ export const NPCS: NpcDef[] = [
     skills: { dodge: 60, parry: 120 }, exp: 60_000,
   },
   {
-    id: "tongtian", name: "通天教主", ids: ["tongtian jiaozhu", "tongtian"], gender: "male", tags: ["修士", "隱士"],
+    id: "tongtian", solitary: true, name: "通天教主", ids: ["tongtian jiaozhu", "tongtian"], gender: "male", tags: ["修士", "隱士"],
     desc: "截教教主，坐在碧遊宮雲床之上，目光如電。宮中懸著誅仙、戮仙、陷仙、絕仙四口寶劍，殺氣森森。",
     home: { room: "ja_biyou" },
     greet: "通天教主微微抬眼：「來聽講的？坐下吧。」",
@@ -2622,7 +2622,7 @@ export const NPCS: NpcDef[] = [
     skills: { sword: 30 }, exp: 300,
   },
   {
-    id: "dashe", name: "大蛇", ids: ["dashe", "大蛇", "蛇"], gender: "male", tags: ["野獸", "妖怪"], night: true,
+    id: "dashe", solitary: true, name: "大蛇", ids: ["dashe", "大蛇", "蛇"], gender: "male", tags: ["野獸", "妖怪"], night: true,
     desc: "一條長七八丈、大十餘圍的大蛇，頭大如囷，目如二尺鏡，正埋頭吃著洞口的米餈。",
     home: { room: "yl_cave" },
     greet: "大蛇聞到蜜麨的香味，從洞裡探出頭來，目光如兩面大鏡。",
@@ -2745,7 +2745,7 @@ export const NPCS: NpcDef[] = [
     skills: {}, exp: 200,
   },
   {
-    id: "yigui", name: "縊鬼", ids: ["yigui", "鬼", "吊死鬼"], gender: "female", tags: ["鬼"], night: true,
+    id: "yigui", solitary: true, name: "縊鬼", ids: ["yigui", "鬼", "吊死鬼"], gender: "female", tags: ["鬼"], night: true,
     desc: "一個披頭散髮、吐著長舌的女鬼，從門縫裡像紙一樣慢慢擠了進來。",
     home: { room: "cz_study" },
     greet: "那鬼披散頭髮，吐出長舌，作吊死的樣子向你撲來！",
@@ -3368,7 +3368,7 @@ export const NPCS: NpcDef[] = [
   },
   // ---------- 皇城 (world generation 44): the throne ----------
   {
-    id: "tianzi", name: "天子", title: "當今聖上", ids: ["tian zi", "皇上", "聖上", "皇帝", "萬歲"], gender: "male", tags: ["鎮民"],
+    id: "tianzi", solitary: true, name: "天子", title: "當今聖上", ids: ["tian zi", "皇上", "聖上", "皇帝", "萬歲"], gender: "male", tags: ["鎮民"],
     desc: "當今天子，年紀已經不輕了，坐在龍椅上，眉目間滿是倦意。他望著殿下的百官，好像在找什麼人。",
     home: { room: "jl_hall" },
     greet: "天子抬了抬手：「平身。」",
@@ -3379,7 +3379,7 @@ export const NPCS: NpcDef[] = [
     skills: { force: 100, dodge: 80 }, exp: 100_000,
   },
   {
-    id: "taijian", name: "太監總管", ids: ["tai jian", "總管", "公公"], gender: "male", tags: ["鎮民"], sellsThrone: true,
+    id: "taijian", solitary: true, name: "太監總管", ids: ["tai jian", "總管", "公公"], gender: "male", tags: ["鎮民"], sellsThrone: true,
     desc: "宮裡的太監總管，白白胖胖，笑起來像尊彌勒佛，一雙眼睛卻精得很。",
     home: { room: "jl_hall" },
     greet: "太監總管尖著嗓子：「喲，這位大人，有什麼要咱家效勞的？」",
@@ -3693,7 +3693,7 @@ export const NPCS: NpcDef[] = [
     skills: { force: 150, dodge: 120, parry: 100 }, exp: 800_000,
   },
   {
-    id: "tangtaizong", name: "唐太宗", ids: ["tang tai zong", "太宗", "皇帝"], gender: "male", tags: ["官府"],
+    id: "tangtaizong", solitary: true, name: "唐太宗", ids: ["tang tai zong", "太宗", "皇帝"], gender: "male", tags: ["官府"],
     desc: "大唐天子，器宇軒昂，龍袍上繡著五爪金龍。",
     home: { room: "ca_hall" },
     greet: "唐太宗微微頷首：「卿從何處來？」",
@@ -3756,7 +3756,7 @@ export const NPCS: NpcDef[] = [
     aggressive: true, respawn: 120, skills: { unarmed: 60, dodge: 70, parry: 40 }, exp: 25_000, qi: 700,
   },
   {
-    id: "rulai", name: "如來佛祖", unranked: true, ids: ["ru lai", "佛祖", "如來"], gender: "male", tags: ["師父"],
+    id: "rulai", solitary: true, name: "如來佛祖", unranked: true, ids: ["ru lai", "佛祖", "如來"], gender: "male", tags: ["師父"],
     desc: "寶相莊嚴，端坐蓮台，周身佛光。",
     home: { room: "lsh_temple" },
     greet: "如來微微一笑：「善哉。千山萬水，你終於來了。」",
@@ -3783,7 +3783,7 @@ export const NPCS: NpcDef[] = [
     beast: true, aggressive: true, night: true, respawn: 1200, skills: { unarmed: 55, dodge: 70, parry: 30 }, exp: 18_000, qi: 600,
   },
   {
-    id: "wuwang", name: "周武王", ids: ["wu wang", "姬發", "武王"], gender: "male", tags: ["官府"],
+    id: "wuwang", solitary: true, name: "周武王", ids: ["wu wang", "姬發", "武王"], gender: "male", tags: ["官府"],
     desc: "周王姬發，面容溫厚，眉宇間卻有一股英氣。",
     home: { room: "xq_palace" },
     greet: "武王起身相迎：「遠道而來，辛苦了。」",

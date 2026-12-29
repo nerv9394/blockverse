@@ -937,3 +937,8 @@ Owner: 「可以玩附加屬性，用符，但什麼屬性要自己畫，畫出�
 - A reader is never attacked on entering a chapter's place: `sagaGuest` holds for reactions with `spar` / `attack` too (展昭's pupils met 白玉堂's sword at 第 30 回).
 - **正邪 said beforehand** (owner 2026-12-29: 「任務有影響正邪，先標明」): `sway(q)` (rules/sway.ts) is the least and the most an errand may move it (pay, endings, choices, those one must kill); said under 【正邪】 where an errand is taken, on
   its row in the 話本, and on each choice that moves it; with it, the errand that stands against this one (`facing`).
+
+## Looked over again (2026-12-29)
+- A cell with a way through (`to`) cannot be stood on: people and stages belong on the cell before it (test/doorways.test.mjs). The teleporting play tools do not notice; `review.mjs reach` does: read its list of people.
+- Those it still lists are behind something on purpose: 祝家莊 (the siege), 蓬萊 (the crossing), 勞山 (the wall), 沖霄樓 (the net).
+- Repeatable work pays about 20,000 to 35,000 文 an hour by `review.mjs pay`; 木牛運糧, 押鏢・東京 and 賣油 were brought down to that, their roads having grown shorter with the new country.

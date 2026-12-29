@@ -2423,9 +2423,10 @@ export class Game {
       const def = C.npcs.get(n.id);
       if ((g.npcs.has(n.id) || (def?.den && n.den)) && def) g.npcs.set(n.id, { ...structuredClone(n), m: n.m ? structuredClone(n.m) : n.dead ? undefined : g.martialOf(def) });
     }
-    // one that lives outside the gates and is farther from home than it ever roams: its home has moved since the save
+    // one that lives outside the gates and is farther from home than it ever roams, or stands in a doorway nobody can stop in:
+    // its home has moved since the save
     for (const n of g.npcs.values()) {
-      const def = C.npcs.get(n.id)!, home = ("gate" in def.home || "near" in def.home) && !n.ally ? g.homeOf(def) : null;
+      const def = C.npcs.get(n.id)!, home = ("gate" in def.home || "near" in def.home || !!g.world.placeAt(n.x, n.y)?.to) && !n.ally ? g.homeOf(def) : null;
       if (home && Math.max(Math.abs(n.x - home.x), Math.abs(n.y - home.y)) > (def.wander?.radius ?? 0)) { n.x = home.x; n.y = home.y; }
     }
     // characters made before v0.5 get 武者 stats now

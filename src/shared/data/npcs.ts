@@ -7030,7 +7030,7 @@ export const NPCS_MORE: NpcDef[] = [
   {
     id: "wangfu-jiaren", name: "王府老家人", ids: ["jia ren", "老家人"], gender: "male", tags: ["鎮民"],
     desc: "一個頭髮花白的老家人，跪在宣德門前，帽子掉了也不知道。",
-    home: { room: "bj_xuande" },
+    home: { room: "jl_gate" },
     greet: "老家人一把拉住你：「你看見沒有？五歲，穿大紅的，頭上戴著一頂珠帽！」",
     chat: ["老家人喃喃道：「我背著他看燈，人一擠，背上一輕……」"],
     ask: { "小衙內|看燈|珠帽": "老家人道：「小衙內排行十三，才五歲，可是機靈得很！他要是知道背他的不是我，一定不哭不叫，會想辦法的。」" },

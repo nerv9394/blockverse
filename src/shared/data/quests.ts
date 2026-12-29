@@ -1129,7 +1129,7 @@ export const QUESTS: QuestDef[] = [
     within: 1500,
     gives: { id: "biaohuo", count: 1 },
     goal: { secret: { room: "dj_gate", carry: "biaohuo", hint: "帶著鏢貨，限期送到東京校場大門", text: "你把鏢貨送到了東京校場大門，收貨的人點驗無誤，在鏢票上蓋了印。" } },
-    reward: { money: 1600, exp: 60 },
+    reward: { money: 600, exp: 60 },
   },
   {
     id: "biao-hy2", name: "押鏢・華陰", giver: "zongbiaotou", askTopic: "押鏢|走鏢|跑一趟", repeat: true,
@@ -1273,7 +1273,7 @@ export const QUESTS: QuestDef[] = [
     within: 300,
     gives: { id: "youdan", count: 1 },
     goal: { secret: { room: "la_temple", carry: "youdan", hint: "挑著油擔，趁早送到昭慶寺", text: "你把油送到昭慶寺，知客僧一勺一勺量過，足秤不差，笑著說：「下回還找你。」" } },
-    reward: { money: 300, exp: 30 },
+    reward: { money: 150, exp: 30 },
   },
   {
     id: "la-shiliang", name: "十兩銀子", giver: "qinzhong", askTopic: "花魁|美娘|十兩",
@@ -2782,7 +2782,7 @@ export const QUESTS: QuestDef[] = [
     done: "老軍拍拍空了的木牛：「一粒都沒少？好，好。這是腳錢。」",
     late: "老軍收回木牛，搖搖頭：「營裡喝了兩天野菜湯。糧草誤了期，仗還怎麼打？」",
     goal: { secret: { room: "jt_camp", carry: "muniu", hint: "推著木牛，限期送到街亭的營寨", text: "營裡的人圍上來卸米，有個小兵好奇地摸摸木牛的頭，還想餵牠一把草。" } },
-    reward: { money: 1_000, exp: 60 },
+    reward: { money: 350, exp: 60 },
   },
   {
     id: "job-xiuchuan", name: "江東修船", giver: "jiangdong-shuishou", repeat: true,
@@ -3484,7 +3484,7 @@ export const QUESTS_MORE: QuestDef[] = [
     intro: "老家人道：「剛走，還沒走遠！你腿快，你先看看地上有沒有什麼，順著追！人多，你千萬別驚動了他，怕他傷了孩子。」",
     done: "老家人抱著孩子，哭得說不出話。孩子拍拍他的背：「不哭。我在他帽子上別了一根針，穿著綵線，一找就找到了。」他想了想，又說：「他的背，比你的硬。」",
     goal: { tale: { stages: [
-      { hint: "在宣德門前看看地上有什麼，快！", room: "bj_xuande", within: 150, late: "!", lateText: "燈一盞一盞滅了。街上空了，地上的絲線，也給掃街的掃走了。",
+      { hint: "在宣德門前看看地上有什麼，快！", room: "jl_gate", within: 150, late: "!", lateText: "燈一盞一盞滅了。街上空了，地上的絲線，也給掃街的掃走了。",
         choices: [
           { do: "看看地上", text: "石板縫裡，有一小截五彩絲線。往前十步，又有一截。孩子手裡，一定抓著什麼。它們往馬行街那邊去了。", to: 1 },
           { do: "大聲喊孩子的名字", text: "你一喊，滿街的人都回過頭來。只有一個人，反而走得更快了。你心裡一沉。", to: 1 },

@@ -149,3 +149,6 @@ Rule modules for these live in `src/shared/rules/*.ts` (called from `Game.rules`
 ## Agreed or asked for on 2026-12-25
 - 難度, step two (begun 2026-12-26, data/roads.ts): riddles answered in one's own words and roads against time.
 - The world itself, the places where they belong, and towns by rank: done as world generation 54 (docs/architecture.md, The country).
+
+## Not for now
+- 路上的突發事 (a broken bridge, fog, robbers met by chance): the owner, 2026-12-29: 「暫時唔駛，呢d係特別場境再加」. Only for special places, one by one (the wind of 黃風嶺, the plank road of 斜谷).

@@ -30,6 +30,7 @@ export type Parsed =
   | { kind: "ignore"; target?: string }
   | { kind: "time" }
   | { kind: "guide" }
+  | { kind: "mainline" }
   /** 軍師: a question in one's own words, or none (what to do now). */
   | { kind: "advise"; text: string }
   | { kind: "socials" }
@@ -332,6 +333,8 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "time" };
     case "advise":
       return { kind: "advise", text: rest };
+    case "mainline":
+      return { kind: "mainline" };
     case "guide":
       return { kind: "guide" };
     case "socials":

@@ -11,6 +11,7 @@ import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js
 import { grown } from "./quests.js";
 import { awayRules } from "./rules/away.js";
 import { noteOf, rankTick } from "./rules/longlife.js";
+import { mainCount } from "./rules/mainline.js";
 import { MEDITATE_MIN, baseMax, canRaise, earnExp, earnQuiet, effLevel, aloof, formatMoney, holdsDegree, karmaOf, meditateStep, sleepStep, SLEEP_TICKS, HOME_SLEEP_TICKS, growPools, neiliCap, newMartial, skillLevel, recover, type BusyKind, type Martial } from "./martial.js";
 import { WEATHER_TICKS, clockAt, shichenNews, weatherAt } from "./time.js";
 import { bedPrice, npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./npcs.js";
@@ -1287,6 +1288,7 @@ export class Game {
         const note = log.done[q.id] ? undefined : noteOf(q.id);
         if (note) this.emit({ to: p.id, text: tr("（《長生錄》{0}：{1}）", note.volume, note.line) });
         log.done[q.id] = (log.done[q.id] ?? 0) + 1;
+        if (note) { const n = mainCount(p, note.id); if (n) this.emit({ to: p.id, text: n }); }
         remember(this, q.giver, p, "errand", q.id);
         if ("tale" in g) taleOver(this, p, q, act.ending ?? "", false); else findPiece(this, p, q.repeat ? 0.08 : 0.4, { near: nearQuest(q) });
         dropActive(log, q.id);

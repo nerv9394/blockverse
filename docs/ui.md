@@ -412,3 +412,7 @@ The second step shows all ten peoples in ink, five by two (`askRace`, pictures h
 - The dream says what to do (choose a weapon; it is a dream; 醒來 skips it); nobody makes small talk to a dreamer; 氣 of five digits fits its bar.
 - A narrow button breaks into two lines instead of 「看…」. English: the guide names the button as it looks (`→ Waiter`), not "Lead the way"; the page for one's looks names no typed command.
 - From birth to a master takes about five minutes and 140 taps, a third of them in fights that go on by themselves.
+
+## 主線 on the screen (2026-12-29)
+- `#mainline`: one line of 44px above the buttons, always there while one walks about (not in a fight, a dream or the chat): the step, and whom to see and which way. A tap opens the page 主線 (`mainPage`): what one is here to do, why this step, where; a second tap closes it.
+- First in 任務 and in 指引; an ochre flag on the maps (`em`); the typed word 主線 / mainline. Within the first town and below 3000 經驗 the black button leads there, after what is in hand; farther off it is a place on the great map, not a ride.

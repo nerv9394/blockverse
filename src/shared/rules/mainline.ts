@@ -1,0 +1,74 @@
+// 主線 at work (data/mainline.ts): which step one is at, what it still wants, and who can carry it on.
+import { gainPot } from "../combat.js";
+import { C } from "../content.js";
+import type { MainPart, MainStep } from "../data/mainline.js";
+import type { Game, Player } from "../game.js";
+import { t as tr } from "../i18n.js";
+import { earnExp } from "../martial.js";
+import { actives, type QuestDef } from "../quests.js";
+import { clockAt } from "../time.js";
+import { gapOf } from "./party.js";
+import { rumours, type Rumour } from "./rumour.js";
+import { teachersOf } from "./school.js";
+
+const linesOf = (p: Player, volume: string): number => { const done = p.martial?.quests?.done ?? {}; return C.longlife.get(volume)?.notes.filter((n) => !!done[n.quest]).length ?? 0; };
+export function mainMet(p: Player, s: MainStep): boolean {
+  const m = p.martial, w = s.want; if (!m) return false;
+  if ("quest" in w) return !!m.quests?.done[w.quest];
+  if ("master" in w) return teachersOf(m).length > 0;
+  if ("saga" in w) return Object.values(m.sagas ?? {}).some((n) => n > 0);
+  return linesOf(p, w.volume) >= w.count;
+}
+export interface MainNow { step: MainStep; part: MainPart; /** The errand it asks for, whether it is in hand, and the 經驗 still wanting. */ quest?: QuestDef; held?: boolean; short?: number; /** So many of so many asked. */ have?: number; of?: number }
+/** The step one is at; none when all is done (or one is not born). It is worked out from what one has done, so an old character finds his place. */
+export function mainNow(p: Player): MainNow | undefined {
+  const m = p.martial, step = m && C.main.list().find((s) => !mainMet(p, s)); if (!m || !step) return undefined;
+  const part = C.parts.get(step.part)!, w = step.want;
+  if ("quest" in w) { const quest = C.quests.get(w.quest); return { step, part, quest, held: actives(m.quests).some((x) => x.id === w.quest), ...(quest && m.exp < (quest.minExp ?? 0) ? { short: quest.minExp } : {}) }; }
+  return "volume" in w ? { step, part, have: linesOf(p, w.volume), of: w.count } : { step, part };
+}
+/** Who can carry it on now, the nearest first: the one of the chapter; or those whose story leaves a line in the volume asked for (in any, while one is not far enough along for the chapter), and, when none of these is within one's strength, those one hears of. */
+export function mainWays(g: Game, p: Player, count = 3): Rumour[] {
+  const m = p.martial, now = mainNow(p); if (!m || !now || "master" in now.step.want || "saga" in now.step.want || now.held) return [];
+  const mine = g.world.places.outside(p.x, p.y), self = g.fighter(p.id), done = m.quests?.done ?? {}, held = new Set(actives(m.quests).map((x) => x.id)), { night } = clockAt(g.time);
+  const way = (q: QuestDef | undefined): Rumour | undefined => {
+    const s = q && g.npcs.get(q.giver); if (!q || !s || s.dead || held.has(q.id) || m.exp < (q.minExp ?? 0) || !g.questOpen(p, q)) return undefined;
+    const foe = "kill" in q.goal ? g.fighter(q.goal.kill.npc) : undefined; if (self && foe && gapOf(self, foe) > 4) return undefined;
+    const at = g.world.places.outside(s.x, s.y); return { quest: q, npc: q.giver, x: at.x, y: at.y };
+  };
+  if (now.quest && !now.short) { const w = way(now.quest); return w ? [w] : []; }
+  const volume = "volume" in now.step.want ? now.step.want.volume : undefined, who = new Set<string>(), far = (r: Rumour) => Math.abs(r.x - mine.x) + Math.abs(r.y - mine.y);
+  const asleep = (r: Rumour) => { const n = C.npcs.get(r.npc)?.night; return n !== undefined && n !== night ? 1 : 0; };
+  const out = C.longlife.list().filter((v) => !volume || v.id === volume).flatMap((v) => v.notes).flatMap((n) => {
+    if (done[n.quest]) return [];
+    // the story that leaves the line may be the last of several: the first of them not yet lived
+    let q = C.quests.get(n.quest); for (let i = 0; q?.needs && !done[q.needs] && i < 12; i++) q = C.quests.get(q.needs);
+    const w = way(q); return w ? [w] : [];
+  }).sort((a, b) => asleep(a) - asleep(b) || far(a) - far(b)).filter((r) => !who.has(r.npc) && !!who.add(r.npc)).slice(0, count);
+  return out.length ? out : rumours(g, p, count);
+}
+/** What is told on coming to a step: why, and, for a chapter, the sign of where it is. */
+export function mainSay(s: MainStep): string {
+  const w = s.want, sign = "quest" in w ? C.thread.get(w.quest)?.sign : undefined;
+  return tr(s.say) + (sign && s.id !== "wake" ? "\n" + tr(sign) : "");
+}
+/** Each heartbeat: one who has come a step further is told what comes next, and paid if the step was no errand. Whoever was here before the main line was finds his place in silence. */
+export function mainTick(g: Game, p: Player): void {
+  const m = p.martial; if (!m || p.dream) return;
+  const all = C.main.list(), now = mainNow(p), id = now?.step.id ?? "end";
+  if (m.mainStep === id) return;
+  if (m.mainStep !== undefined && m.fight) return;
+  const from = m.mainStep === undefined ? -1 : all.findIndex((s) => s.id === m.mainStep), to = now ? all.indexOf(now.step) : all.length;
+  m.mainStep = id;
+  if (from < 0 || to <= from) return;
+  let exp = 0, pot = 0;
+  for (const s of all.slice(from, to)) if (s.reward) { exp += earnExp(m, s.reward.exp); pot += gainPot(m, s.reward.pot); }
+  const paid = exp || pot ? "\n" + tr("（主線往前一步：經驗 {0}，潛能 {1}）", exp, pot) : "";
+  g.emit({ to: p.id, text: now ? tr("〔主線　{0}　{1}〕", tr(now.part.name), tr(now.step.name)) + "\n" + mainSay(now.step) + paid : tr("〔主線〕") + "\n" + tr(C.parts.get("done")?.aim ?? ""), scene: true });
+  // (the chapter's sign has been told with it: no need to be reminded of it again)
+  if (now?.quest && !now.short && !m.threadTold?.includes(now.quest.id)) (m.threadTold ??= []).push(now.quest.id);
+}
+/** Said when a story just lived through was one of those asked for. */
+export function mainCount(p: Player, volume: string): string {
+  const now = mainNow(p); return now?.of && "volume" in now.step.want && now.step.want.volume === volume ? tr("（主線・{0}：{1}/{2}）", tr(now.step.name), now.have, now.of) : "";
+}

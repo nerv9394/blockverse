@@ -63,6 +63,7 @@ import { performsOf } from "../shared/rules/body.js";
 import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
 import { rumours, type Rumour } from "../shared/rules/rumour.js";
 import { threadNext } from "../shared/rules/longlife.js";
+import { mainNow, mainSay, mainWays } from "../shared/rules/mainline.js";
 import { nextRoads, roadsOf } from "../shared/rules/roads.js";
 import { doneAt, familyOf, isPupil, mainArts, placesFor, placesTaken, refusal, takesPupils, teachersOf, trialOf, tried, wantsExp } from "../shared/rules/school.js";
 import { blowsHere, grounded, skySeen } from "../shared/rules/gust.js";
@@ -612,7 +613,7 @@ function updateStatus(): void {
     if (here && blowsHere(game, here.x, here.y)) document.body.dataset.gust = "1"; else delete document.body.dataset.gust;
     const now = clockAt(game.time); setHour(minuteOf(game.time), now.day, seen?.as ?? "clear");
   }
-  fightMode(); duelTick();
+  fightMode(); duelTick(); mainBar();
   $("status").hidden = !m;
   if (!m) return;
   setBar("barJing", m.jing.cur, m.jing.max);
@@ -1270,6 +1271,11 @@ function guideTarget(): Way | undefined {
   }
   // lessons go on after that, as long as one's 潛能 lies unspent and a teacher is near
   if (m.exp < BEGINNER) { const l = lessonTarget(); if (l) return l; }
+  // the 主線 goes on close by: there first
+  if (m.exp < BEGINNER) {
+    const a = mainOf(), s = a?.to?.npc && !("master" in a.now.step.want) ? npcSpot(a.to.npc) : undefined, k = `main:${a?.now.step.id}:${a?.to?.npc}`;
+    if (s && stepsTo(s) <= HOME_SPAN && (!metWork.has(k) || metWork.get(k) === at)) { if (`${s.x},${s.y}` === at) metWork.set(k, at); return s; }
+  }
   // then someone who would take one in, if there is one in the town (walked 2026-12-23: with 500 經驗 nobody said where a master is to be found)
   if (!m.master && m.exp < BEGINNER) {
     const x = masters(game, p)[0], s = x && x.d <= 15 ? npcSpot(x.n.id) : undefined;
@@ -1292,6 +1298,71 @@ function guideTarget(): Way | undefined {
   // (owner 2026-12-22: 「給坐標比帶路好」) the chapters themselves are found by their 座標, not walked to
   if (!followed.length) { const t = C.npcs.list().find((n) => n.sagas); return t ? npcSpot(t.id) : undefined; }
   return undefined;
+}
+/** The 主線 (rules/mainline.ts): where it goes on, for the line above the buttons, the page and the maps. Worked out again only when something of it has changed. */
+let mainFor = "", mainAt: ReturnType<typeof mainLook>;
+function mainLook() {
+  const p = me(), m = p.martial!, now = mainNow(p); if (!now) return undefined;
+  const w = now.step.want, first = nextGuide() ?? actives(m.quests).map((x) => C.quests.get(x.id)).find((q) => q?.guide !== undefined), ways = mainWays(game, p);
+  const spot = (x: number, y: number) => game.world.places.outside(x, y);
+  let to: { x: number; y: number; name: string; npc?: string } | undefined;
+  if (ways[0]) to = { x: ways[0].x, y: ways[0].y, name: C.npcs.get(ways[0].npc)!.name, npc: ways[0].npc };
+  else if ("master" in w) { const n = masters(game, p)[0], s = n && npcSpot(n.n.id); if (s) to = { ...spot(s.x, s.y), name: s.name, npc: n!.n.id }; }
+  else if ("saga" in w) {
+    const id = Object.keys(m.sagas ?? {}).find((x) => C.sagas.has(x) && sagaNext(x)), nx = id ? sagaNext(id) : undefined, r = nx && game.world.places.findRoom(nx.room), t = C.npcs.list().find((n) => n.sagas), s = t && npcSpot(t.id);
+    if (r) to = { ...spot(r.x, r.y), name: roomLabel(nx!.room) }; else if (s) to = { ...spot(s.x, s.y), name: s.name, npc: t!.id };
+  }
+  // the newcomer's own steps are the way there, as long as they last
+  const guide = now.quest && ["wake", "guard"].includes(now.step.id) ? first : undefined;
+  return { now, ways, to: guide ? undefined : to, guide };
+}
+function mainOf(): typeof mainAt {
+  const p = me(), m = p?.martial; if (!m || p.dream) return undefined;
+  const k = `${p.x},${p.y}|${m.exp}|${m.master ?? ""}${m.tutors?.length ?? 0}|${JSON.stringify(m.sagas ?? {})}|${actives(m.quests).map((x) => x.id + x.progress + (x.stage ?? "")).join()}|${Object.keys(m.quests?.done ?? {}).length}|${Math.floor(game.time / 20)}|${game.world.seed}`;
+  if (k !== mainFor) { mainFor = k; mainAt = mainLook(); }
+  return mainAt;
+}
+/** What it asks for now, in a few words. */
+function mainWord(a: NonNullable<typeof mainAt>): string {
+  const { now, to } = a, go = to ? tr("去找{0}，{1}", to.name, bearing(to.x, to.y)) : "";
+  if (a.guide) return a.guide.name;
+  if (now.held) return tr("「{0}」正在辦", now.quest!.name);
+  if (now.short) return tr("經驗 {0}/{1}", me().martial!.exp, now.short) + (go ? tr("，") + go : "");
+  if (now.of) return tr("問過 {0}/{1} 個人", now.have, now.of) + (go ? tr("，") + go : "");
+  if ("saga" in now.step.want && to && !to.npc) return tr("去{0}，{1}", to.name, bearing(to.x, to.y));
+  return go;
+}
+function mainBar(): void {
+  const el = $("mainline"), p = game?.players.get(ME), m = p?.martial, a = !wizard && p?.character && m && !p.dream && !m.fight && !m.battle && !m.night && view !== "chat" ? mainOf() : undefined;
+  el.hidden = !a; if (!a) return;
+  const [b, s] = [el.querySelector("b")!, el.querySelector("span")!], name = tr("主線・{0}", tr(a.now.step.name)), word = mainWord(a);
+  if (b.textContent !== name) b.textContent = name; if (s.textContent !== word) s.textContent = word;
+}
+/** 主線: why one is here, what one is to do, what comes next and where; and the way come so far. */
+function mainPage(): void {
+  const p = me(), m = p.martial!, a = mainOf(); tapLabel = ""; menuTitle = tr("主線"); sheetResult = "";
+  if (!a) { popNote = tr(C.parts.get("done")!.aim); setChips([{ label: tr("走過的路"), onTap: mainPast }, back]); return; }
+  const { now, ways, to, guide } = a, q = now.quest;
+  const next = guide ? tr("➤ 眼前先做「{0}」。", guide.name)
+    : now.held ? tr("➤ 「{0}」：{1}", q!.name, game.goalOf(q!, actives(m.quests).find((x) => x.id === q!.id)!.progress, m)) + placeOf(q!)
+    : now.short ? tr("➤ 還不是時候：經驗到 {0} 再去（現在 {1}）。先去聽聽別人的答案，練練功夫。", now.short, m.exp)
+    : now.of ? tr("➤ 問過 {0}/{1} 個人了。按一個名字，看他在哪裡。", now.have, now.of)
+    : to ? tr("➤ 去找{0}：座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "";
+  popNote = tr("【要做的事】{0}", tr(now.part.aim)) + "\n\n" + tr("〔{0}　{1}〕", tr(now.part.name), tr(now.step.name)) + "\n" + mainSay(now.step) + "\n\n" + next;
+  const chips: Chip[] = [];
+  if (guide) { const t = guideTarget(); chips.push(t && !(t.x === p.x && t.y === p.y) ? { label: tr("帶路→{0}", t.name), cls: "primary", onTap: () => { showMain(); leadWay(t); } } : { label: tr("指引"), cls: "primary", onTap: () => run("guide") }); }
+  else if (now.held) chips.push({ label: `${q!.name}…`, cls: "primary", onTap: () => questOne(q!.id) });
+  else if ("master" in now.step.want) chips.push(...masters(game, p).slice(0, 4).flatMap((x): Chip[] => { const s = npcSpot(x.n.id); return s ? [{ label: `${x.n.name}${tr("・")}${stepsTo(s) ? tr("{0} 步", stepsTo(s)) : tr("這裡")}`, cls: "primary", onTap: () => { showMain(); if (stepsTo(s) || s.x !== p.x || s.y !== p.y) leadWay(s); else { menuTitle = x.n.name; npcChips(x.n); } } }] : []; }));
+  else if ("saga" in now.step.want) chips.push(Object.keys(m.sagas ?? {}).some((id) => C.sagas.has(id)) ? { label: tr("話本…"), cls: "primary", onTap: () => openSagas() } : { label: tr("帶路→{0}", to?.name ?? ""), cls: "primary", onTap: () => { const t = C.npcs.list().find((n) => n.sagas), s = t && npcSpot(t.id); showMain(); if (s) leadWay(s); } });
+  else chips.push(...ways.map((r): Chip => { const n = C.npcs.get(r.npc)!, s = game.npcs.get(r.npc)!; return { label: `${n.name}${tr("・")}${stepsTo(s) ? tr("{0} 步", stepsTo(s)) : tr("這裡")}`, cls: now.short ? "" : "primary", onTap: () => { if (s.x === p.x && s.y === p.y) { menuTitle = n.name; npcChips(n); } else { showMain(); openAtlas(r); } } }; }));
+  setChips([...chips, { label: tr("走過的路"), onTap: mainPast }, back]);
+}
+/** The steps behind one, part by part; of what is ahead only how much. */
+function mainPast(): void {
+  const now = mainNow(me()), all = C.main.list(), at = now ? all.indexOf(now.step) : all.length;
+  menuTitle = tr("主線・走過的路");
+  popNote = C.parts.list().filter((x) => all.some((s) => s.part === x.id)).map((x) => { const own = all.filter((s) => s.part === x.id), been = own.filter((s) => all.indexOf(s) < at); return !been.length && now?.part.id !== x.id ? "" : tr("〔{0}〕{1}/{2}", tr(x.name), been.length, own.length) + been.map((s) => `\n✓ ${tr(s.name)}`).join("") + (now?.part.id === x.id ? `\n➤ ${tr(now.step.name)}` : ""); }).filter(Boolean).join("\n\n");
+  setChips([{ label: tr("聽過的答案"), onTap: () => longChips() }, subBack(mainPage)]);
 }
 /** Which way and how far, in words: 「東北邊約 12 步」. */
 function bearing(x: number, y: number): string {
@@ -1357,7 +1428,7 @@ function questChips(): void {
   const p = me();
   const held = actives(p.martial?.quests).filter((x) => C.quests.has(x.id));
   popNote = held.length ? tr("手上 {0} 件任務{1}", held.length, held.some((x) => game.questReady(p, x)) ? tr("，有做完可交差的（✓）") : "") : tr("手上沒有任務。鎮上的人多半有事要人幫忙，問問他們「任務」。");
-  setChips([...sec(tr("在辦"), held.map((x): Chip => {
+  setChips([...sec(tr("主線"), [{ label: `${mainOf() ? tr(mainOf()!.now.step.name) : tr("走完了")}…`, cls: "primary", onTap: mainPage }]), ...sec(tr("在辦"), held.map((x): Chip => {
     const q = C.quests.get(x.id)!;
     return { label: `${game.questReady(p, x) ? "✓ " : ""}${x.dare ? `${dareName(x.dare)}${tr("・")}` : ""}${q.name}…`, onTap: () => questOne(x.id) };
   })), ...sec(tr("查看"), [{ label: tr("江湖傳聞"), cls: held.length ? "" : "primary", onTap: () => { menuTitle = tr("江湖傳聞"); rumourChips(); } }, cmd(tr("全部進度"), "quest"), { label: tr("話本…"), onTap: () => openSagas() }, ...(me().martial?.walls?.length ? [{ label: tr("看過的牆（{0}）", me().martial!.walls!.length), onTap: () => versePage(me().martial!.walls!, true) }] : []), { label: tr("遊歷錄"), onTap: () => roadChips() }, { label: tr("長生錄"), onTap: () => longChips() }]), back]);
@@ -1576,6 +1647,7 @@ function guideCard(note: string, held?: { t?: { x: number; y: number; name: stri
   menuTitle = tr("指引"); sheetResult = ""; popNote = (inHand.length > 1 ? tr("手上有幾件事，按一件就往那裡走。該做什麼，看「任務」。") : note).replace(/^【[^】]*】|^\[[^\]]*\]\s*/, "") + (full ? "\n" + tr("（手上已經有 {0} 件事，辦完一件，或在「任務」裡放下一件，才接得下新的。）", QUEST_MAX) : "");
   setChips([
     ...(held?.t ? [go(held.t, tr("帶路→{0}", held.t.name), "primary")] : []),
+    ...(mainOf() ? sec(tr("主線"), [{ label: `${tr(mainOf()!.now.step.name)}…`, cls: held?.t ? "" : "primary", onTap: mainPage }]) : []),
     ...sec(tr("手上的事"), inHand),
     ...sec(tr("練功（潛能 {0}）", m.pot), a?.go && stepsTo(a.go) <= HOME_SPAN ? [go(a.go, `${a.go.name}${tr("・")}${steps(a.go)}`)] : a?.line ? [...(m.pot >= 60 && !m.busy && drillSkill() ? [{ label: tr("閉門苦練"), cls: "primary", onTap: () => { drillOn(); showMain(); } }] : []), { label: a.label, onTap: () => { run(a.line!); showMain(); } }] : []),
     ...sec(tr("修行"), m.cultivator ? (() => { const t = realmTip(game, p, adviceCtx()); return t ? [{ label: t.ready ? tr("可以突破了") : tr("下一個境界…"), cls: t.ready ? "primary" : "", onTap: realmCard }] : []; })() : []),
@@ -2614,6 +2686,7 @@ function runLine(input: string, fromAi: boolean, again: boolean): void {
       break;
     case "help": helpView(c.topic); break;
     case "advise": if (!askAdvice(c.text)) adviceView({ text: tr("這個我答不上來。換個說法，或者看看下面的。"), acts: [] }); break;
+    case "mainline": mainPage(); break;
     case "guide": guideView(); break;
     case "map": bigMap(); break;
     case "worlds": openWorlds(); break;
@@ -2754,21 +2827,24 @@ function sayAtlas(): void {
     text = tr("聽說{0}近來有心事：在{1}，{2}（{3}）。", n.name, place, coordText(heard.x, heard.y), bearing(heard.x, heard.y)) + "\n" + (heard.quest.askTopic ? tr("跟他提一提「{0}」。", topicOf(heard.quest)) : tr("問問他「任務」。")) + (n.night === true ? tr("他夜裡才出來。") : "");
     chip(tr("走過去"), "primary", () => { $("atlasSheet").hidden = true; out(tr("（帶路：往{0}去，{1}）", n.name, bearing(s.x, s.y)), "sys"); walkTo(s.x, s.y, true); if (walkGoal) follow = { npc: heard!.npc, left: 4 }; showMain(); });
   } else text = p.martial?.atlas ? tr("拖動看四周，按地名看詳情。實心的去過，空心的沒有。") : tr("走到哪裡，圖就畫到哪裡。想要一張畫好的，聽說清風茶館有個老人在畫。");
-  if (!m) for (const q of goals) chip(tr("⚑ {0}", leadName(q)), `flagged e${q.n < 0 ? "b" : q.n}`, () => { sight.x = q.x; sight.y = q.y; paintAtlas(); $("atlasSay").textContent = goalText1(q); });
+  if (!m) for (const q of goals) chip(tr("⚑ {0}", leadName(q)), `flagged ${leadTint(q)}`, () => { sight.x = q.x; sight.y = q.y; paintAtlas(); $("atlasSay").textContent = goalText1(q); });
   $("atlasSay").textContent = text;
 }
 /** `book`: the next chapter of a 話本 one follows, and not an errand. */
-type Lead = Goal & { n: number; book?: string };
-const leadName = (q: Lead): string => q.book ? q.name : tr(C.quests.get(q.quest)?.name ?? q.name);
+type Lead = Goal & { n: number; book?: string; main?: true };
+const leadTint = (q: Lead): string => (q.main ? "em" : q.n < 0 ? "eb" : `e${q.n}`);
+const leadName = (q: Lead): string => q.main || q.book ? q.name : tr(C.quests.get(q.quest)?.name ?? q.name);
 /** All that the maps mark: where the errands in hand lead, the next chapter of each book one follows (「包括話本等」; the `near`est of them), and, for things to be fetched, the nearest place to dig or search for them. `n`: which of those in hand it is, and so its colour. */
 function leadsOf(near = 9): Lead[] {
   const p = me(), list = actives(p.martial?.quests), all = goalsOf(game, p);
   for (const a of list) { const q = C.quests.get(a.id); if (!q || !("bring" in q.goal) || all.some((x) => x.quest === q.id) || amountOf(p.inventory, q.goal.bring.item) >= q.goal.bring.count) continue; const at = nearestDig(q.goal.bring.item) ?? nearestFind(q.goal.bring.item); if (at) all.push({ quest: q.id, name: at.name, x: at.x, y: at.y, ready: false }); }
   const books: Lead[] = Object.keys(p.martial?.sagas ?? {}).flatMap((id) => { const nx = sagaNext(id), at = nx && !inPocket(p.y) ? game.world.places.findRoom(nx.room) : undefined; if (!nx || !at) return []; const o = game.world.places.outside(at.x, at.y), s = C.sagas.get(id)!; return [{ quest: id, name: tr("《{0}》", tr(s.name)), book: tr(s.chapters[nx.i]!.title), x: o.x, y: o.y, ready: false, n: -1 }]; });
-  return [...all.map((x) => ({ ...x, n: Math.max(0, list.findIndex((a) => a.id === x.quest)) % 5 })), ...books.sort((a, b) => stepsTo(a) - stepsTo(b)).slice(0, near)];
+  // and the 主線, unless it is one of those in hand
+  const a = mainOf(), line: Lead[] = a?.to && (a.to.x !== p.x || a.to.y !== p.y) ? [{ quest: a.now.step.id, name: tr("主線・{0}", a.to.name), main: true, x: a.to.x, y: a.to.y, ready: false, n: -2 }] : [];
+  return [...line, ...all.map((x) => ({ ...x, n: Math.max(0, list.findIndex((a) => a.id === x.quest)) % 5 })), ...books.sort((a, b) => stepsTo(a) - stepsTo(b)).slice(0, near)];
 }
 /** An errand's flag in words. */
-const goalText1 = (q: Lead): string => (q.book ? tr("{0}下一回「{1}」：{2}（{3}）", q.name, q.book, coordText(q.x, q.y), bearing(q.x, q.y)) : q.ready ? tr("「{0}」辦好了，回來找{1}：{2}（{3}）", tr(C.quests.get(q.quest)?.name ?? ""), q.name, coordText(q.x, q.y), bearing(q.x, q.y)) : tr("「{0}」要去的地方：{1}（{2}）", tr(C.quests.get(q.quest)?.name ?? ""), coordText(q.x, q.y), bearing(q.x, q.y)));
+const goalText1 = (q: Lead): string => (q.main ? tr("{0}：{1}（{2}）", q.name, coordText(q.x, q.y), bearing(q.x, q.y)) : q.book ? tr("{0}下一回「{1}」：{2}（{3}）", q.name, q.book, coordText(q.x, q.y), bearing(q.x, q.y)) : q.ready ? tr("「{0}」辦好了，回來找{1}：{2}（{3}）", tr(C.quests.get(q.quest)?.name ?? ""), q.name, coordText(q.x, q.y), bearing(q.x, q.y)) : tr("「{0}」要去的地方：{1}（{2}）", tr(C.quests.get(q.quest)?.name ?? ""), coordText(q.x, q.y), bearing(q.x, q.y)));
 {
   const ZOOM = [0.45, 6], fingers = new Map<number, { x: number; y: number }>(); let moved = 0, apart = 0;
   const zoom = (by: number, cx = atlasEl.clientWidth / 2, cy = atlasEl.clientHeight / 2) => { const k = Math.max(ZOOM[0], Math.min(ZOOM[1], sight.k * by)), dx = cx - atlasEl.clientWidth / 2, dy = cy - atlasEl.clientHeight / 2; sight.x += dx / sight.k - dx / k; sight.y += dy / sight.k - dy / k; sight.k = k; paintAtlas(); };
@@ -3311,7 +3387,9 @@ function openSagas(id?: string): void {
   }
   const body: HTMLElement[] = [sagaEl("div", "note-meta", tr("在說書先生那裡選一部書開始追讀，然後照著指引一回一回走過去，到了就能讀。只看故事，不用接任務；把一回的任務辦好，那一回才標「✓ 完成」。"))];
   let tales = false;
-  for (const s of [...C.sagas.list()].sort((a, b) => Number(!!a.tales) - Number(!!b.tales))) {
+  // (for one who follows none yet, the book that begins nearest stands first: walked 2026-12-29, the first of the list was 331 steps away and the nearest 115)
+  const fresh = !Object.keys(sagas).length, off = (x: { chapters: { room: string }[] }) => { const r = x.chapters.map((c) => game.world.places.findRoom(c.room)).find((r) => !!r); return r ? stepsTo(r) : 9999; };
+  for (const s of [...C.sagas.list()].sort((a, b) => Number(!!a.tales) - Number(!!b.tales) || (fresh ? off(a) - off(b) : 0))) {
     if (!!s.tales !== tales) { tales = true; body.push(sagaEl("div", "note-meta", tr("短一些的書，和一篇一篇的故事"))); }
     const read = sagas[s.id];
     const total = s.chapters.filter((c) => game.world.places.findRoom(c.room)).length;
@@ -4492,6 +4570,7 @@ function begin(): void {
   out(tr("打 help 看指令，或者用下面的按鈕。不知道做什麼的時候，打「指引」（guide）。"), "sys");
   save();
   showRoom();
+  { const a = mainOf(); if (a) out(tr("〔主線〕") + "\n" + mainSay(a.now.step), "box"); }
   guideView(true);
   // those of the old books have a story of their own (身世)
   const race = me().character?.race;
@@ -4606,6 +4685,7 @@ function layoutNav(): void {
   drawMap();
   placePopup();
 }
+$("mainline").onclick = () => { if (!$("popup").hidden && menuTitle === tr("主線")) showMain(); else mainPage(); };
 $("sideBtn").onclick = () => { mapOn = !mapOn; try { localStorage.setItem("blockverse.mapside", mapOn ? "on" : "off"); } catch { /* ignore */ } showMain(); };
 $("padBtn").onclick = () => { padOn = !padOn; try { localStorage.setItem("blockverse.pad", padOn ? "on" : "off"); } catch { /* ignore */ } showMain(); };
 mapEl.onclick = () => bigMap();
@@ -4709,7 +4789,7 @@ function fillMap(mapEl: HTMLElement, rx: number, ry: number): void {
   // where the errands in hand lead, every one in a colour of its own: a frame round the square, or, beyond the map, a flag on its edge that points there; on the large map with its name and the steps
   const put: [number, number][] = [], big = mapEl === bigEl, w = rx * 2 + 1, h = ry * 2 + 1, ox = big ? document.documentElement.lang === "en" ? 37 : 25 : 13, oy = big ? 11 : 17;
   for (const q of leadsOf(big ? 9 : 3)) {
-    const dx = q.x - p.x, dy = q.y - p.y, label = leadName(q), tint = `e${q.n < 0 ? "b" : q.n}`;
+    const dx = q.x - p.x, dy = q.y - p.y, label = leadName(q), tint = leadTint(q);
     if (!dx && !dy) continue;
     if (Math.abs(dx) <= rx && Math.abs(dy) <= ry) { const cell = cells[(dy + ry) * w + dx + rx]!; cell.classList.add("errand", tint); cell.title = [cell.title, label].filter(Boolean).join("・"); continue; }
     const far = Math.max(Math.abs(dx) / (rx + 0.5), Math.abs(dy) / (ry + 0.5)), flag = document.createElement("button"), side = Math.abs(dx) / (rx + 0.5) >= Math.abs(dy) / (ry + 0.5);

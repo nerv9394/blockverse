@@ -49,6 +49,8 @@ export const TEXT_PATHS: Record<string, string[]> = {
   sets: ["name"],
   sights: ["by.*"],
   longlife: ["name", "about", "notes.[].line"],
+  main: ["name", "say"],
+  parts: ["name", "aim"],
   shichen: ["name", "news", "sky"],
   skills: ["name", "moves.[].text", "dodge.[]", "parry.[]", "performs.[].name", "performs.[].text"],
   socials: ["alone", "to"],

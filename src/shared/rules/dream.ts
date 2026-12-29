@@ -46,7 +46,7 @@ export function dreamRules(g: Game, p: Player, a: Action): Result | undefined {
   if (!at || !s) return { ok: false, message: tr("今晚做夢的人太多了，等一會再睡。") };
   p.dream = { was: m, inv: p.inventory, x: p.x, y: p.y, page: -1, since: g.time };
   const d = p.martial = newMartial(p.character!.attrs), lv = 420;
-  d.exp = DREAM_EXP; d.cultivator = true; d.realm = C.realms.size - 2; d.rankTold = 99; d.threadTold = [...(m.threadTold ?? [])]; d.quests = { done: {} };
+  d.exp = DREAM_EXP; d.cultivator = true; d.realm = C.realms.size - 2; d.rankTold = 99; d.mainStep = "end"; d.threadTold = [...(m.threadTold ?? [])]; d.quests = { done: {} };
   d.skills = Object.fromEntries(["unarmed", "dodge", "parry", "force", "wuleifa"].map((id) => [id, { lv, pts: 0 }]));
   d.maxNeili = d.neili = 6000; d.jiali = 0;
   for (const k of ["qi", "jing", "shen"] as const) d[k].max = d[k].eff = d[k].cur = k === "qi" ? 9000 : 2500;
@@ -104,8 +104,8 @@ export function laidBack(p: Player): void {
 export function wake(g: Game, p: Player): Result {
   rest(g, p); laidBack(p);
   // he promised to keep the bout for one who walks up: whoever is able to is told where
-  const up = p.martial!.exp >= DREAM_UP && !Object.keys(p.martial!.quests?.done ?? {}).some((id) => C.quests.get(id)?.dream);
-  return { ok: true, message: tr(DREAM_WAKES) + (up ? "\n" + tr("（你已經走得上去了。華山雲臺峰，丹房門口。）") : "") };
+  const fought = Object.keys(p.martial!.quests?.done ?? {}).some((id) => C.quests.get(id)?.dream), up = p.martial!.exp >= DREAM_UP && !fought;
+  return { ok: true, message: tr(DREAM_WAKES) + (up ? "\n" + tr("（你已經走得上去了。華山雲臺峰，丹房門口。）") : fought ? "" : "\n" + tr("（你要做的事：走上華山雲臺峰，把那一場打完。）")) };
 }
 /** Each heartbeat. */
 export function dreamBeat(g: Game, p: Player): void {

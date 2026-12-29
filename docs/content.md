@@ -539,6 +539,14 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 - Foes: 響馬 40000 (w), 獨行大盜 110000 (e), 黑衣刺客 210000 (n, by night); bounties for these and for 朱厭 蜚 窮奇 蠱雕 諸懷 猙 馬腹. By fighting alone: 一流 7 h, 宗師 20 h
   (before 8 and 23), bounties and stories not counted.
 
+## The 主線 (owner 2026-12-29: 「任務不怕多，但現在要一條明顯主線帶動所有事」, 「為何主角存在，主角要做什麼」)
+- **Why one is here**: one dreamt of a bout thirty years old on 雲臺峰, against a white-robed old man, and woke before it was finished. **What one is to do**: walk up there oneself and finish it, then come down again. **What one looks for on
+  the way**: an answer to 「你練功，是為了什麼？」. Whose hands one had in the dream (one's own, thirty years on) is told only by the last ending of 沒有打完的那一場 (`meng-zai`): never say it earlier (tested).
+- data/mainline.ts, six parts and 25 steps; rules/mainline.ts works out the step from what one has done, so an old character finds his place, in silence and unpaid. A step wants a chapter (《長生問》, `meng-zai`, 《後來的人》), a master, a first
+  chapter of any 話本, or so many lines in a volume of 《長生錄》: 習武 4, 求壽 5, 還童 3, 問道 4, 長成 8. **So every story with a line in 《長生錄》 carries the main line on: a new story that touches the theme gets its line there.**
+- Between two chapters far apart in 經驗 the page names three people near by whose story leaves a line (`mainWays`), so there is always somebody to go to (tested from 600 to 450,000). 再三年 now opens at 3000 (was 8000), 最後三招 at 10,000 (was 20,000).
+- It gates nothing: any chapter may still be found and done by itself.
+
 ## The theme: from training to growing up (owner 2026-12-23)
 - His words: 「我想把人從習武、求長壽、返老還童，至修仙求道、求長成，作為背後主題，貫串所有劇情」, 「而運天月影的世界設定會穿插其中」. Asked what of the novel may go into this
   public repo he chose: all of the four kinds offered (the stone steps, the rule of 武者 and age, 月影 and the five countries, 大道至簡), 「但要零碎」; its people 「只做傳聞」.

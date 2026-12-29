@@ -5493,7 +5493,7 @@ export const PLAYS_EN: Record<string, string> = {
 "雪裡，有個人走過來，沒有打傘，手裡提著一個花籃，身上一點雪也沒有。是個年輕人，走到面前，跪下來，叫了一聲叔公，然後拿起掃帚，就在前面，把雪掃開，掃出一條路來。": "Through the snow comes somebody, without an umbrella, with a flower basket in his hand, and not a flake upon him. He is quite young. He comes up, and kneels, and says: \"Great-uncle.\" Then he takes a broom, and goes ahead, and sweeps the snow away, and makes a path.",
 "雲在腳底下。雲開了一下，你看見很遠的地方有一片綠的，平平的，一格一格，是田。那裡一定有人在煮飯。你忽然餓得站不住了。": "The clouds are below your feet. They part a moment, and far off you see something green, quite flat, in little squares. Those are fields. Somebody down there will be cooking rice. Suddenly you are so hungry that you cannot stand.",
 "雲棧洞裡看門的小豬妖": "the little pig demon who keeps the door of the Cloud Ladder Cave",
-"雲臺峰上給煉丹房挑炭的樵夫": "the woodcutter who brings charcoal to the elixir chamber on Cloud Terrace Peak",
+"雲臺峰上給煉丹房挑炭的樵夫": "the woodcutter who brings charcoal to the elixir chamber on Yuntai Peak",
 "雷都頭跳上了戲臺，揪住白玉喬，一拳一腳，打得他唇綻齒落。": "Captain Lei had jumped up on the stage and seized Bai Yuqiao, and with a blow and a kick had split his lip and knocked out his teeth.",
 "霧裡什麼都有，有酒樓，有美人，有一枚好大的銅錢，中間那個方洞，像一座城門，走進去，都是金子。還有一個人，指著你罵，罵的，都是你最聽不得的。你把手按在胸口的紙上，按得好緊，走過去了。": "There is everything in that mist. There are wineshops, and lovely women, and a copper coin so great that the square hole in it is like a city gate; and within all is gold. And there is somebody who points at you, and curses, and all that he says is just what you cannot bear to hear. You press your hand upon the paper at your breast, as hard as you can; and walk by.",
 "霸王莊外種田的佃戶": "a tenant farmer outside Overlord Manor",

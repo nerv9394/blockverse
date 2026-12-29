@@ -41,6 +41,7 @@ import { DREAM_AGAIN, DREAM_AGAIN_FOLK } from "./data/dreamagain.js";
 import { TILES } from "./data/tiles.js";
 import { OWN_SIGHTS, type OwnSight } from "./data/ownsights.js";
 import { LONGLIFE, THREAD, type LongVolume } from "./data/longlife.js";
+import { MAIN_PARTS, MAIN_STEPS, type MainPart, type MainStep } from "./data/mainline.js";
 import { GEAR, SETS, withGrades } from "./data/gear.js";
 import { STORY_ARMS, TOLD } from "./data/storyarms.js";
 import { ASIDES } from "./data/asides.js";
@@ -224,6 +225,8 @@ export const C = {
   sets: new Registry<SetDef>("sets", SETS),
   longlife: new Registry<LongVolume>("longlife", LONGLIFE),
   thread: new Registry<{ id: string; sign: string; hou?: true }>("thread", THREAD),
+  main: new Registry<MainStep>("main", MAIN_STEPS),
+  parts: new Registry<MainPart>("parts", MAIN_PARTS),
   recipes: new Registry<Recipe>("recipes", [...RECIPES, ...WILD_RECIPES]),
   races: new Registry<RaceDef>("races", RACES),
   genders: new Registry<GenderDef>("genders", GENDERS),
@@ -284,6 +287,7 @@ export function checkContent(): string[] {
   }
   for (const s of C.sets.list()) need(C.items.filter((i) => i.set === s.id && !i.base).length >= Math.max(...s.steps.map((x) => x.n)), `set ${s.id}: too few pieces`);
   for (const x of C.thread.list()) need(C.quests.has(x.id), `thread: ${x.id}`);
+  for (const s of C.main.list()) { const w = s.want; need(C.parts.has(s.part), `main ${s.id}: part ${s.part}`); if ("quest" in w) need(C.quests.has(w.quest), `main ${s.id}: ${w.quest}`); if ("volume" in w) need((C.longlife.get(w.volume)?.notes.length ?? 0) >= w.count, `main ${s.id}: ${w.volume}`); }
   for (const n of C.npcs.list()) for (const q of Object.keys(n.after ?? {})) need(C.quests.has(q), `npc ${n.id}: after ${q}`);
   for (const v of C.longlife.list()) for (const n of v.notes) need(C.quests.has(n.quest), `longlife ${v.id}: ${n.quest}`);
   for (const r of C.recipes.list()) for (const id of Object.keys(r.inputs)) need(!C.items.has(`${id}~1`), `recipe ${r.id}: ${id} must be raw`);

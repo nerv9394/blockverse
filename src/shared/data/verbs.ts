@@ -15,6 +15,7 @@ export const VERBS: VerbDef[] = [
   { id: "exam", words: ["exam", "考武功"] },
   { id: "teach", words: ["teach", "教武功", "傳授"] },
   { id: "stand", words: ["standin", "離線留身"] },
+  { id: "mainline", words: ["mainline", "主線", "主线"] },
   { id: "guide", words: ["guide", "指引", "引導", "下一步", "提示", "點算"] },
   { id: "socials", words: ["socials", "emotes", "表情", "動作表", "表情指令"] },
   { id: "dazuo", words: ["dazuo", "exercise", "打坐", "坐禪"] },

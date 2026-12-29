@@ -4,10 +4,11 @@ import { RANK_LINES } from "../data/longlife.js";
 import type { Game, Player } from "../game.js";
 import { RANKS } from "../martial.js";
 import { t as tr } from "../i18n.js";
+import { mainTick } from "./mainline.js";
 
 /** The note a story leaves, if it is one of them. */
-export function noteOf(quest: string): { volume: string; line: string } | undefined {
-  for (const v of C.longlife.list()) { const n = v.notes.find((x) => x.quest === quest); if (n) return { volume: v.name, line: n.line }; }
+export function noteOf(quest: string): { id: string; volume: string; line: string } | undefined {
+  for (const v of C.longlife.list()) { const n = v.notes.find((x) => x.quest === quest); if (n) return { id: v.id, volume: v.name, line: n.line }; }
   return undefined;
 }
 /** Where 《長生問》, and after it 《後來的人》 (`hou`), may go on from here: chapters not done whose forerunner is, and whether one is far enough along for them. */
@@ -27,6 +28,7 @@ function threadTick(g: Game, p: Player): void {
 export function rankTick(g: Game, p: Player): void {
   const m = p.martial;
   if (!m) return;
+  mainTick(g, p);
   threadTick(g, p);
   let at = 0;
   RANKS.forEach(([min], i) => { if (m.exp >= min) at = i; });

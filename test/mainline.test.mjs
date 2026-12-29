@@ -50,9 +50,9 @@ test("一生: whoever dies in a dream may be asked at its end, answers outright,
   const en = new Map(readFileSync("i18n/en.tsv", "utf8").split("\n").map((l) => l.split("\t")));
   for (const [k, n] of ALL_LIVES) {
     const x = LIVES[k][n], s = C.sagas.get(k.split(":")[0]), ch = s.chapters.findIndex((_, i) => actKey(s, i) === k); assert.ok(ch >= 0 && s.chapters[ch].act, k);
-    assert.match(x.says.slice(0, 60), /為/, `${x.who}: says it outright`); assert.ok(x.says.length <= 200, x.who); for (const t of [x.who, x.at, x.says, x.later]) assert.ok(en.get(t.replace(/\n/g, "\\n")), t);
+    assert.match(x.says.slice(0, 60), /為/, `${x.who}: says it outright`); assert.ok(x.says.length <= 200, x.who); for (const t of [x.who, x.at, x.says, x.later, ...(x.more ?? []).flatMap((y) => [y.ask, y.says])]) assert.ok(en.get(t.replace(/\n/g, "\\n")), t);
   }
-  assert.equal(new Set(ALL_LIVES.map(([k, n]) => LIVES[k][n].says)).size, ALL_LIVES.length); assert.ok(en.get(LIFE_ASK));
+  assert.equal(new Set(ALL_LIVES.map(([k, n]) => LIVES[k][n].says)).size, ALL_LIVES.length); assert.ok(en.get(LIFE_ASK)); assert.ok(LIVES["shuihu:蓼兒洼"][0].more.length >= 3, "the head of them all is asked more than once");
   const { g, p, m } = hero(5_000), k = "sanguo:敗走麥城", s = C.sagas.get("sanguo"), ch = s.chapters.findIndex((_, i) => actKey(s, i) === k), ask = (x) => g.apply({ type: "saga", player: "p", op: "life", id: "sanguo", ch, ...x }, 0);
   const at = g.world.places.findRoom(s.chapters[ch].room); p.x = at.x; p.y = at.y; assert.ok(!ask({ n: 0 }).ok, "not before the dream"); m.acts = [k]; const pot = m.pot;
   assert.ok(ask({ n: 0 }).ok); assert.ok(m.pot > pot); const then = m.pot; assert.ok(ask({ n: 0 }).ok); assert.equal(m.pot, then); assert.deepEqual(m.lives, [`${k}/0`]);

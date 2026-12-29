@@ -3293,15 +3293,19 @@ function playPage(s: SagaDef, ch: number, i: number, came = "", plain = false, p
   body.push(ways); showSagaSheet(tr("《{0}》・夢中", tr(s.name)), body, [sagaButton(tr("‹ 醒來"), "", () => readSaga(s.id, ch, coming === actKey(s, ch)))]);
 }
 /** One answer of the book of lives. */
-function lifeLines(k: string, n: number): HTMLElement[] { const x = LIVES[k]![n]!; return [sagaEl("div", "life-says", tr(x.says)), sagaEl("div", "life-later", tr("後人說　{0}", tr(x.later)))]; }
+function lifeLines(k: string, n: number, further = LIVES[k]![n]!.more?.map((_, i) => i) ?? []): HTMLElement[] {
+  const x = LIVES[k]![n]!; return [sagaEl("div", "life-says", tr(x.says)), ...further.flatMap((i) => [sagaEl("div", "note-text saga-did", tr(x.more![i]!.ask)), sagaEl("div", "life-says more", tr(x.more![i]!.says))]), sagaEl("div", "life-later", tr("後人說　{0}", tr(x.later)))];
+}
 /** The last thing in a dream (owner 2026-12-30): time stands still, and he who dies here may be asked what his life was for. One who has walked the chapter may come back to it (`lived` 1). `now`: the one asked just now. */
-function lifePage(s: SagaDef, ch: number, lived: 1 | 2, now = -1, seen: number[] = []): void {
+function lifePage(s: SagaDef, ch: number, lived: 1 | 2, now = -1, seen: number[] = [], further: number[] = []): void {
   const k = actKey(s, ch), all = LIVES[k]!, c = s.chapters[ch]!, body: HTMLElement[] = [sagaEl("div", "note-title", tr("第 {0} 回・{1}", ch + 1, tr(c.title)))];
   if (now < 0 && !seen.length) body.push(sagaEl("div", "note-text saga-did", upper(tr(c.act!.do))), sagaEl("div", "note-text saga-text", tr(c.act!.text)), sagaEl("div", "saga-wake", tr("夢快要醒了。這時候，什麼都停了下來。")));
-  else { const x = all[now]!; body.push(sagaEl("div", "note-text saga-text", tr(x.at)), sagaEl("div", "note-text saga-did", tr("你問{0}：「{1}」", tr(x.who), tr(LIFE_ASK))), ...lifeLines(k, now)); }
+  else { const x = all[now]!; body.push(sagaEl("div", "note-text saga-text", tr(x.at)), sagaEl("div", "note-text saga-did", tr("你問{0}：「{1}」", tr(x.who), tr(LIFE_ASK))), ...lifeLines(k, now, further)); }
   const left = all.map((_, n) => n).filter((n) => n !== now && !seen.includes(n)), ways = document.createElement("div"); ways.className = "saga-ways";
+  // the great ones may be asked further, in what order one likes; what is answered stays on the page
+  for (const [i, x] of (all[now]?.more ?? []).entries()) if (!further.includes(i)) ways.append(sagaButton(tr(x.ask), "", () => { lifePage(s, ch, lived, now, seen, [...further, i]); requestAnimationFrame(() => { const b = $("sagaBody"), at = b.querySelectorAll<HTMLElement>(".life-says.more"), q = at[at.length - 1]?.previousElementSibling; if (q) b.scrollTop += q.getBoundingClientRect().top - b.getBoundingClientRect().top - 12; }); }));
   for (const n of left) ways.append(sagaButton(tr("問{0}：「{1}」", tr(all[n]!.who), tr(LIFE_ASK)), "", () => { act({ type: "saga", player: ME, op: "life", id: s.id, ch, n }); lifePage(s, ch, lived, n, now < 0 ? seen : [...seen, now]); $("sagaBody").scrollTop = 0; }));
-  body.push(ways); showSagaSheet(tr("《{0}》・夢中", tr(s.name)), body, [sagaButton(tr("醒過來"), left.length ? "" : "primary", () => sagaEnd(s, ch, lived))]);
+  body.push(ways); showSagaSheet(tr("《{0}》・夢中", tr(s.name)), body, [sagaButton(tr("醒過來"), left.length || (all[now]?.more?.length ?? 0) > further.length ? "" : "primary", () => sagaEnd(s, ch, lived))]);
 }
 /** 一生: all those one has asked, and what they said. */
 function livesPage(): void {

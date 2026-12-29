@@ -3,11 +3,13 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { C } from "../dist/shared/content.js";
 import { Game } from "../dist/shared/game.js";
+import { ALL_LIVES, LIFE_ASK, LIVES } from "../dist/shared/data/lives.js";
+import { actKey } from "../dist/shared/rules/saga.js";
 import { mainMet, mainNow, mainSay, mainWays } from "../dist/shared/rules/mainline.js";
 
 const hero = (exp = 0) => { const g = new Game("mainline"); g.addPlayer("p", "p"); g.apply({ type: "create", player: "p", name: "阿主", race: "human", gender: "male", roll: 5, total: true }, 0); const p = g.players.get("p"); p.martial.exp = exp; return { g, p, m: p.martial, tick: () => (g.apply({ type: "tick", player: "p" }, 0).events ?? []).filter((e) => e.text?.includes("主線")).map((e) => e.text) }; };
 /** Does what a step asks for, without living through it. */
-const pass = (m, s) => { const w = s.want; m.quests ??= { done: {} }; if ("quest" in w) m.quests.done[w.quest] = 1; else if ("master" in w) m.master = "zhanzhao"; else if ("saga" in w) m.sagas = { [C.sagas.list()[0].id]: 1 }; else for (const n of C.longlife.get(w.volume).notes.slice(0, w.count)) m.quests.done[n.quest] = 1; };
+const pass = (m, s) => { const w = s.want; m.quests ??= { done: {} }; if ("quest" in w) m.quests.done[w.quest] = 1; else if ("master" in w) m.master = "zhanzhao"; else if ("saga" in w) m.sagas = { [C.sagas.list()[0].id]: 1 }; else if ("lives" in w) m.lives = ALL_LIVES.slice(0, w.lives).map(([k, n]) => `${k}/${n}`); else for (const n of C.longlife.get(w.volume).notes.slice(0, w.count)) m.quests.done[n.quest] = 1; };
 
 test("the 主線 leads from the first day to the last, one step at a time, and each is told once", () => {
   const { p, m, tick } = hero(); m.quests ??= { done: {} };
@@ -23,13 +25,13 @@ test("the 主線 leads from the first day to the last, one step at a time, and e
   assert.equal(m.mainStep, "end");
 });
 test("an old character finds his place in silence, and is not paid for what is behind him", () => {
-  const { g, p, m, tick } = hero(40_000); m.quests = { ...(m.quests ?? {}), done: {} }; for (const s of C.main.list().slice(0, 6)) pass(m, s); delete m.mainStep; const e = m.exp;
+  const { g, p, m, tick } = hero(40_000); m.quests = { ...(m.quests ?? {}), done: {} }; for (const s of C.main.list().slice(0, 7)) pass(m, s); delete m.mainStep; const e = m.exp;
   assert.deepEqual(tick(), []); assert.equal(m.exp, e); assert.equal(mainNow(p).step.id, "ping"); assert.equal(m.mainStep, "ping");
   assert.equal(Game.load(JSON.parse(JSON.stringify(g.save()))).players.get("p").martial.mainStep, "ping");
 });
 test("whenever a step wants people asked, or more 經驗 first, somebody can be gone to", () => {
-  for (const [exp, upto] of [[600, 4], [1_200, 4], [2_600, 5], [4_000, 6], [9_000, 6], [12_000, 7], [20_000, 8], [40_000, 9], [70_000, 10], [120_000, 11], [250_000, 13], [350_000, 15], [450_000, 17]]) {
-    const { g, p, m } = hero(exp); m.quests = { ...(m.quests ?? {}), done: {} }; const all = C.main.list(); for (const s of all.slice(0, upto)) pass(m, s);
+  for (const [exp, upto] of [[600, "ask-wu"], [1_200, "ask-wu"], [2_600, "three"], [4_000, "ping"], [9_000, "ping"], [12_000, "ask-shou"], [20_000, "ask-tong"], [40_000, "mirror"], [70_000, "bench"], [120_000, "ask-dao"], [250_000, "summit"], [350_000, "ask-cheng"], [450_000, "grown"]]) {
+    const { g, p, m } = hero(exp); m.quests = { ...(m.quests ?? {}), done: {} }; const all = C.main.list(); for (const s of all.slice(0, all.findIndex((x) => x.id === upto))) pass(m, s);
     const now = mainNow(p), ways = mainWays(g, p); assert.ok(ways.length, `${exp} ${now.step.id}`);
     for (const w of ways) { assert.ok(g.questOpen(p, w.quest) && m.exp >= (w.quest.minExp ?? 0), w.quest.id); if (now.quest && !now.short) assert.equal(w.quest.id, now.quest.id); }
   }
@@ -42,4 +44,18 @@ test("enough can be asked before the next chapter's 經驗, and nothing says ear
   for (const s of all) assert.doesNotMatch(s.say, /三十年後|就是你自己/);
   const en = new Map(readFileSync("i18n/en.tsv", "utf8").split("\n").map((l) => l.split("\t")));
   for (const x of [...all.flatMap((s) => [s.name, s.say]), ...C.parts.list().flatMap((x) => [x.name, x.aim])]) assert.ok(en.get(x.replace(/\n/g, "\\n")), x);
+});
+
+test("一生: whoever dies in a dream may be asked at its end, answers outright, and is remembered once", () => {
+  const en = new Map(readFileSync("i18n/en.tsv", "utf8").split("\n").map((l) => l.split("\t")));
+  for (const [k, n] of ALL_LIVES) {
+    const x = LIVES[k][n], s = C.sagas.get(k.split(":")[0]), ch = s.chapters.findIndex((_, i) => actKey(s, i) === k); assert.ok(ch >= 0 && s.chapters[ch].act, k);
+    assert.match(x.says.slice(0, 60), /為/, `${x.who}: says it outright`); assert.ok(x.says.length <= 200, x.who); for (const t of [x.who, x.at, x.says, x.later]) assert.ok(en.get(t.replace(/\n/g, "\\n")), t);
+  }
+  assert.equal(new Set(ALL_LIVES.map(([k, n]) => LIVES[k][n].says)).size, ALL_LIVES.length); assert.ok(en.get(LIFE_ASK));
+  const { g, p, m } = hero(5_000), k = "sanguo:敗走麥城", s = C.sagas.get("sanguo"), ch = s.chapters.findIndex((_, i) => actKey(s, i) === k), ask = (x) => g.apply({ type: "saga", player: "p", op: "life", id: "sanguo", ch, ...x }, 0);
+  const at = g.world.places.findRoom(s.chapters[ch].room); p.x = at.x; p.y = at.y; assert.ok(!ask({ n: 0 }).ok, "not before the dream"); m.acts = [k]; const pot = m.pot;
+  assert.ok(ask({ n: 0 }).ok); assert.ok(m.pot > pot); const then = m.pot; assert.ok(ask({ n: 0 }).ok); assert.equal(m.pot, then); assert.deepEqual(m.lives, [`${k}/0`]);
+  for (const bad of [{ n: 9 }, { n: -1 }, {}, { n: 0, ch: 0 }, { n: 0, id: "__proto__" }]) assert.ok(!ask(bad).ok);
+  p.x += 40; assert.ok(!ask({ n: 0 }).ok);
 });

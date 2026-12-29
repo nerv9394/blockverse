@@ -11,12 +11,15 @@ import { gapOf } from "./party.js";
 import { rumours, type Rumour } from "./rumour.js";
 import { teachersOf } from "./school.js";
 
+/** So many people one has asked in their last hour. */
+const askedOf = (p: Player): number => (p.martial?.lives ?? []).length;
 const linesOf = (p: Player, volume: string): number => { const done = p.martial?.quests?.done ?? {}; return C.longlife.get(volume)?.notes.filter((n) => !!done[n.quest]).length ?? 0; };
 export function mainMet(p: Player, s: MainStep): boolean {
   const m = p.martial, w = s.want; if (!m) return false;
   if ("quest" in w) return !!m.quests?.done[w.quest];
   if ("master" in w) return teachersOf(m).length > 0;
   if ("saga" in w) return Object.values(m.sagas ?? {}).some((n) => n > 0);
+  if ("lives" in w) return askedOf(p) >= w.lives;
   return linesOf(p, w.volume) >= w.count;
 }
 export interface MainNow { step: MainStep; part: MainPart; /** The errand it asks for, whether it is in hand, and the 經驗 still wanting. */ quest?: QuestDef; held?: boolean; short?: number; /** So many of so many asked. */ have?: number; of?: number }
@@ -25,11 +28,12 @@ export function mainNow(p: Player): MainNow | undefined {
   const m = p.martial, step = m && C.main.list().find((s) => !mainMet(p, s)); if (!m || !step) return undefined;
   const part = C.parts.get(step.part)!, w = step.want;
   if ("quest" in w) { const quest = C.quests.get(w.quest); return { step, part, quest, held: actives(m.quests).some((x) => x.id === w.quest), ...(quest && m.exp < (quest.minExp ?? 0) ? { short: quest.minExp } : {}) }; }
+  if ("lives" in w) return { step, part, have: askedOf(p), of: w.lives };
   return "volume" in w ? { step, part, have: linesOf(p, w.volume), of: w.count } : { step, part };
 }
 /** Who can carry it on now, the nearest first: the one of the chapter; or those whose story leaves a line in the volume asked for (in any, while one is not far enough along for the chapter), and, when none of these is within one's strength, those one hears of. */
 export function mainWays(g: Game, p: Player, count = 3): Rumour[] {
-  const m = p.martial, now = mainNow(p); if (!m || !now || "master" in now.step.want || "saga" in now.step.want || now.held) return [];
+  const m = p.martial, now = mainNow(p); if (!m || !now || "master" in now.step.want || "saga" in now.step.want || "lives" in now.step.want || now.held) return [];
   const mine = g.world.places.outside(p.x, p.y), self = g.fighter(p.id), done = m.quests?.done ?? {}, held = new Set(actives(m.quests).map((x) => x.id)), { night } = clockAt(g.time);
   const way = (q: QuestDef | undefined): Rumour | undefined => {
     const s = q && g.npcs.get(q.giver); if (!q || !s || s.dead || held.has(q.id) || m.exp < (q.minExp ?? 0) || !g.questOpen(p, q)) return undefined;
@@ -68,6 +72,8 @@ export function mainTick(g: Game, p: Player): void {
   // (the chapter's sign has been told with it: no need to be reminded of it again)
   if (now?.quest && !now.short && !m.threadTold?.includes(now.quest.id)) (m.threadTold ??= []).push(now.quest.id);
 }
+/** Said when one who dies in a dream has been asked. */
+export function mainAsked(p: Player): string { const now = mainNow(p); return now && "lives" in now.step.want ? "\n" + tr("（主線・{0}：{1}/{2}）", tr(now.step.name), now.have, now.of) : ""; }
 /** Said when a story just lived through was one of those asked for. */
 export function mainCount(p: Player, volume: string): string {
   const now = mainNow(p); return now?.of && "volume" in now.step.want && now.step.want.volume === volume ? tr("（主線・{0}：{1}/{2}）", tr(now.step.name), now.have, now.of) : "";

@@ -542,7 +542,13 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
 ## The 主線 (owner 2026-12-29: 「任務不怕多，但現在要一條明顯主線帶動所有事」, 「為何主角存在，主角要做什麼」)
 - **Why one is here**: one dreamt of a bout thirty years old on 雲臺峰, against a white-robed old man, and woke before it was finished. **What one is to do**: walk up there oneself and finish it, then come down again. **What one looks for on
   the way**: an answer to 「你練功，是為了什麼？」. Whose hands one had in the dream (one's own, thirty years on) is told only by the last ending of 沒有打完的那一場 (`meng-zai`): never say it earlier (tested).
-- data/mainline.ts, six parts and 25 steps; rules/mainline.ts works out the step from what one has done, so an old character finds his place, in silence and unpaid. A step wants a chapter (《長生問》, `meng-zai`, 《後來的人》), a master, a first
+- **The question is 「我這一生，為的是什麼？」** (owner 2026-12-30: 「主角是問我一生為的是什麼？然後遇到劇情是要死的重要 npc，夢回最後都會問一句。而每個 npc 都會答，答案要以 npc 角度去看，後世應該有這些評價」). The old man in white shouts it at the end of the
+  first dream and asks it again on the summit (five answers, a stage of `meng-zai`); the old boxer asks the small form of it, 「你練功，是為了什麼？」.
+- **一生** (data/lives.ts, 43 people of 《三國演義》 and 《水滸傳》 so far; the other books are still to do): when the deed of a chapter's dream is done, time stands still and whoever dies there may be asked (`lifePage`; action `saga` op `life`, kept in
+  `Martial.lives`, 60 潛能 each, a page of their own: 任務 → 一生). How to write one (「你要了解前因後果再去寫」, 「我不想好像記了又好像沒說」): read the chapter and the original first; the answer comes at once and outright (「我為的是…」, tested), then what he did that
+  shows it. 關羽: 「我為的，只是成全我大哥的夢想」; 呂布: 「為的就是我自己…人不為己，天誅地滅」. Some regret, some were wrong, one never had time to think of it. `later` is from the histories, old poems, old critics or what is told, never modern, and may disagree.
+- The steps 臨終一問 (1), 五個人的答案 (5), 十二個人的答案 (12) count them, and point to the next chapter where somebody may be asked (`nextLife`).
+- data/mainline.ts, six parts and 28 steps; rules/mainline.ts works out the step from what one has done, so an old character finds his place, in silence and unpaid. A step wants a chapter (《長生問》, `meng-zai`, 《後來的人》), a master, a first
   chapter of any 話本, or so many lines in a volume of 《長生錄》: 習武 4, 求壽 5, 還童 3, 問道 4, 長成 8. **So every story with a line in 《長生錄》 carries the main line on: a new story that touches the theme gets its line there.**
 - Between two chapters far apart in 經驗 the page names three people near by whose story leaves a line (`mainWays`), so there is always somebody to go to (tested from 600 to 450,000). 再三年 now opens at 3000 (was 8000), 最後三招 at 10,000 (was 20,000).
 - It gates nothing: any chapter may still be found and done by itself.

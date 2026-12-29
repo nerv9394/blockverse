@@ -154,6 +154,8 @@ export interface Martial {
   insight?: number;
   /** The highest rank (place in RANKS) whose line has been told (rules/longlife.ts). */
   rankTold?: number;
+  /** Those one has asked 「你這一生，為的是什麼？」 at the end of a dream (data/lives.ts): "chapter/n". */
+  lives?: string[];
   /** The step of the 主線 one was last told of (rules/mainline.ts); "end" when all is done. */
   mainStep?: string;
   /** Chapters of 《長生問》 one has been reminded of (rules/longlife.ts). */

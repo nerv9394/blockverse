@@ -25,7 +25,7 @@ This file holds the rules. The details are in docs/; read the one you need befor
 ## Story in short
 - The theme behind it all (owner 2026-12-23): 習武 → 求長壽 → 返老還童 → 修仙求道 → 長成. New stories should touch it where they naturally can;
   the main line is 《長生問》 (six chapters), after it 《後來的人》 (seven, without a fight), and 《長生錄》 (data/longlife.ts) gathers a line from each story that speaks to it.
-- **主線** (owner 2026-12-29: one clear main line that drives everything; data/mainline.ts, docs/content.md): one woke from an unfinished bout on 雲臺峰 and is to walk up there and finish it, asking on the way what people train for. A story
+- **主線** (owner 2026-12-29: one clear main line that drives everything; data/mainline.ts, docs/content.md): one woke from an unfinished bout on 雲臺峰 and is to walk up there and finish it, asking on the way 「你這一生，為的是什麼？」, above all those who die at the end of a chapter's dream (data/lives.ts: they answer outright, from what they did). A story
   that touches the theme gets a line in 《長生錄》, and so carries it on. Whose hands one had in the dream is told only at the top.
 - 凡人篇: 《三俠五義》, 唐傳奇, 《水滸傳》, 《三國演義》; 修仙篇: 《西遊記》, 《封神演義》; beasts from 《山海經》; side stories from any
   classical novel, and side errands may cross over. One timeless 江湖, no forced chronology.

@@ -949,6 +949,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}{1}走了。	{0} {1} leaves.
 {0}×{1}（有{2}）	{0}×{1} (have {2})
 {0}×{1}，開價多少？（店裡賣 {2}）	{0}×{1}: how much? (the shops ask {2})
+{0}　{1}	{0}  ({1})
 {0}　{1} 級・{2}	{0}, level {1}, {2}
 {0}　{1}/{2}	{0}  {1}/{2}
 {0}　結局 {1}/{2}	{0} (endings {1}/{2})
@@ -2009,6 +2010,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ✓ {0}（辦過了）	✓ {0} (done)
 ✓ 做過了：{0}	✓ Done: {0}
 ✓ 可交差	✓ ready to report
+✓ 問過{0}：「{1}」	✓ You asked {0}: "{1}"
 ✓ 完成	✓ Complete
 ✓ 收起{0}	✓ Put away {0}
 ✓ 私訊 {0}	✓ Message {0}
@@ -2022,12 +2024,17 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ✧：在公開世界，或者單機開了「AI 幫手」時，人們偶爾會說出沒有寫在劇情裡的話，前面有「✧」。那是由 AI 按他的性情和見識想出來的，只是遊戲裡的虛構回應，不可作真實參考，也不會影響任務	✧: in the public world, or in your own with the AI helper on, people now and then say something that is not in the written story, marked ✧. An AI thinks it up from their temper and wits; it is fiction within the game, not real information, and never affects errands
 ➤ {0}在{1}。	➤ {0} is {1}.
 ➤ {0}有賣（{1}）。	➤ {0} sells it ({1}).
+➤ 《{0}》再走 {1} 回，就到「{2}」。	➤ {0}: {1} more chapters to "{2}".
+➤ 《{0}》第 {1} 回「{2}」，夢的最後有人可以問。	➤ {0}, chapter {1}, "{2}": someone can be asked at the end of the dream.
 ➤ 「{0}」：{1}	➤ "{0}": {1}
+➤ 下一站：{0}，座標 {1}（{2}）。	➤ Next stop: {0}, at {1} ({2}).
 ➤ 去問{0}（{1}），提「{2}」。	➤ Ask {0} ({1}) about "{2}".
 ➤ 去找{0}交差（{1}）。	➤ Report to {0} ({1}).
 ➤ 去找{0}：座標 {1}（{2}）。	➤ Find {0} at {1} ({2}).
+➤ 去找說書先生，追讀一部有人可以問的書：{0}。	➤ Go to the storyteller, and follow a book with someone to ask in it: {0}.
 ➤ 去跟{0}學「{1}」，練到 {2} 級（{3}）。	➤ Learn {1} from {0} up to level {2} ({3}).
 ➤ 可以自己做（動手）。	➤ You can make it yourself (Do).
+➤ 問過 {0}/{1} 個人了。	➤ {0} of {1} asked.
 ➤ 問過 {0}/{1} 個人了。按一個名字，看他在哪裡。	➤ {0} of {1} asked. Tap a name to see where they are.
 ➤ 回去再問問{0}（{1}）。	➤ Go back and ask {0} again ({1}).
 ➤ 想不通就上網找：《{0}》「{1}」。	➤ Stuck? Look it up online: {0}, "{1}".
@@ -2052,19 +2059,26 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 《{0}》・親歷	{0}: lived through
 《{0}》第 {1} 回	{0}, chapter {1}
 《三國志》裡沒有桃園，只說劉備待他們兩個「恩若兄弟」，睡也睡在一張床上。桃花是後來說書的人種上去的。	The Records of the Three Kingdoms have no peach garden. They say only that Liu Bei loved the two like brothers, and that they slept in one bed. The blossoms were planted later, by storytellers.
+《三國演義》有詩記他：「心懷安國恨，眉鎖廟堂憂。」也有人說，天下大亂，壞就壞在他那一句不赦。	A poem in Romance of the Three Kingdoms says he carried the country's grief in his heart. Others say the great disorder came of his one refusal to pardon.
+《三國演義》的詩說他「生死無二志，丈夫何壯哉」。曹操後來養了他的母親，也嫁了他的女兒。	A poem in Romance of the Three Kingdoms praises him for never wavering, in life or death. Cao Cao looked after his mother, and saw his daughter married.
+《三國演義》的詩說：「君臣甘屈膝，一子獨悲傷。」後主到了洛陽，還說這裡很快樂，不想蜀國。	A poem in Romance of the Three Kingdoms says that ruler and ministers were content to kneel, and one son alone grieved. In Luoyang his father said he was so happy that he didn't miss Shu.
+《三國演義》的詩說：「身死因才誤，非關欲退兵。」要他命的不是那句雞肋，是他次次都說了出來。	A poem in Romance of the Three Kingdoms says his talent killed him, not the talk of retreat. It wasn't the chicken rib. It was that he said it out loud, every time.
 《山海經》海外的羽民國人，背上有羽，身子極輕，骨頭也脆。	Of the Winged Land in the Classic of Mountains and Seas: feathers on the back, a body light as air, and bones that break easily.
 《山海經》裡吃人的那幾種身上才有。攤在地上，螞蟻會繞路走。	Only the man-eaters of the Classic of Mountains and Seas have it. Spread on the ground, the ants walk round it.
 《山海經》裡的精衛：樣子像烏鴉，頭上有花紋，白嘴，紅腳。嘴裡總銜著一點東西，一根樹枝，或者一顆小石子。	The jingwei of the Classic of Mountains and Seas: like a crow, with a patterned head, a white beak and red feet. It always has something in its beak, a twig or a pebble.
 《山海經》說有不死民，黑膚長壽。血脈傳到今天，只剩下一口綿長的氣，和一副慢性子。	The old book tells of a deathless people, dark and long-lived. What is left of it in the blood is long breath and a slow temper.
 《山海經》說的駁：樣子像馬，白身黑尾，一隻角，虎的牙和爪子，叫起來像敲鼓。牠吃老虎和豹子。	The bo of the Classic of Mountains and Seas: like a horse, with a white body and a black tail, one horn, and a tiger's teeth and claws. Its cry is like a drum. It eats tigers and leopards.
+《水滸》把他寫成強盜頭子。宋朝人方勺卻把他罵花石綱的話，一句一句記了下來。	Water Margin makes him a bandit king. But Fang Shao, a man of the Song, wrote down word for word what he said against the levies.
 《海內南經》說牠像牛，青黑色，一隻角。脾氣像一堵牆。	The Classic of the Lands Within the Seas says it is like an ox, blue-black, with a single horn. It has the temper of a wall.
 《海內經》：帝俊賜羿彤弓素矰。弓上有九道刻痕，第十道，沒有刻。	The old book says: the god Jun gave Yi a red bow and white arrows. There are nine notches on it. The tenth was never cut.
 《爾雅》說牠像熊，黃白的毛。站起來比門高，坐下來比門寬。	The Erya says it is like a bear, with yellowish white hair. Standing it is taller than a door, and sitting it is wider.
 《西山經》說牠像赤豹，五條尾巴，一隻角，叫起來像敲石頭。	The Classic of the Western Mountains says it is like a red leopard with five tails and one horn, and its cry is like stone struck on stone.
 《西山經》說牠像馬，一隻角，吃虎豹。老虎看見騎著牠的人，會自己讓路。	The classics say it is like a horse with one horn, and eats tigers and leopards. A tiger makes way for whoever rides it.
+《金瓶梅》讓他逃過了獅子樓這一劫，多活了幾年。三十三歲那年，他還是死在自己的貪心上。	The novel "The Plum in the Golden Vase" lets him escape the Lion Tower and live a few years more. At thirty-three he dies of his own appetites all the same.
 《鏡花緣》裡好讓不爭的國度來的，讀書知禮，沉得住氣，就是不愛跟人動手。	From the land where all give way to each other: well read, courteous and calm, and with no love of a fight.
 「{0}」({1}人)	"{0}" ({1} members)
 「{0}」{1}	"{0}" {1}
+「{0}」你問過 {1} 個人，一共有 {2} 個人可以問。	"{0}" You have asked {1}, out of {2} who can be asked.
 「{0}」就照「{1}」的辦法辦。	"{0}" stays {1}.
 「{0}」已經有人用了，你在這裡叫「{1}」。	"{0}" is already taken; here you are "{1}".
 「{0}」已經有其他意思，或者不可以用。	"{0}" already means something else, or can't be used.
@@ -2744,6 +2758,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「俺打他三鞭，他打俺兩鐧。三減二，俺多打了一下。」尉遲恭把馬刷子握得吱吱響，「俺算了好多年。叫他打回來，他不肯，說，早就忘了。忘了？一下雨，他就把左邊肩膀靠在柱子上，以為俺沒有看見。」他把聲音放低，低得還是整條街都聽得見，「俺每次下雨，都叫人送藥去，沒有寫名字。你替俺去西市藥肆問問，那個藥，到底有沒有用？有用，俺就多送。沒有用，俺另外想辦法還他。」	"I gave him three lashes, and he gave me two. Three less two, and I hit him once too often." Yuchi Gong's horse brush creaks in his grip. "I've been reckoning at it for years. I told him to hit me back, and he won't. He's long forgotten it, he says. Forgotten! As soon as it rains he leans his left shoulder on the pillar, and thinks that I don't see." He lowers his voice, and the whole street can still hear it. "Whenever it rains I have medicine sent to him, and no name on it. Go to the chemist's in the Western Market, and ask if that stuff's any good. If it is I'll send more. If it isn't I must find another way to pay him."
 「俺把旗子砍了，把哥哥罵了，還拿腦袋跟他打賭！」李逵抓著頭，「結果，不是他！小乙哥說，學古人，負荊請罪。俺問，荊是什麼？他說，帶刺的。俺說，那好辦，不如割了腦袋爽快。」	"I cut down the flag, and I cursed our brother, and I bet him my head on it!" Li Kui scratches it. "And it wasn't him! Do as the ancients did, says Yan Qing, and go to him with thorns on your back. What's that for, says I. They've got prickles, says he. I'd sooner have my head off, says I, and be done with it."
 「俺收徒弟，不看拳頭，看嗓門。」張飛說，「拳頭小了可以練大，膽子小了，喊出來就是細的。」	"When I take a pupil I don't look at his fists. I listen to his voice," says Zhang Fei. "Small fists can be trained larger. If the courage is small the shout comes out thin."
+「俺為的就是俺哥哥。俺娘給老虎吃了，俺哥告過俺，世上待俺好的，就剩宋江哥哥一個。他叫俺打誰，俺就打誰，俺殺過好多不該殺的，俺也沒有問。他給俺喝毒酒，俺氣了一下，後來想，他一個人走，路上沒有人替他罵街，也不行。那就一起走。」	"For my brother. That's all. A tiger ate my mother. My own brother turned me in to the law. The only one left in the world who was good to me was Brother Song Jiang. Whoever he told me to hit, I hit. I killed lots of folk I shouldn't have, and never asked. He gave me poisoned wine. I was angry for a bit. Then I thought, if he goes alone there'll be nobody to do his cursing for him on the road. That won't do. So we go together."
 「俺老孫只是路過。」	"Old Sun is only passing by."
 「俺老孫看得手都癢了！」	"Old Sun's hands are itching!"
 「俺跟秦二哥，給人畫在門上，一左一右。」尉遲恭悶悶地說，「前天俺在街上走，看見一家把俺們貼反了，兩個都背對著，臉朝外。俺站在那裡看了半天，越看越難過。像吵了架。」	"They've painted me and Brother Qin on their doors, one left, and one right," says Yuchi Gong gloomily. "The other day I was walking down the street, and saw a house where they'd put us up wrong, with our backs to each other. I stood and looked at it for a long time, and it made me sadder and sadder. As if we'd quarrelled."
@@ -2912,6 +2927,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「史大郎是灑家的好兄弟，一身花繡九條龍，手頭又大方。」	"Young Shi is a fine brother, nine dragons on his skin and an open hand."
 「右腳補歪的那雙？」「沒有。」老人說：「那雙不好走路的。我早就想給她補過一次了。」	"The pair with the right one mended crooked?" "Not there." The old man says: "They're no good for walking. I've long been meaning to mend them again."
 「司馬懿搶了幾頭去，照樣做了兩千，運了滿滿的糧。王平將軍的人把舌頭一轉，走不動了；丞相的人來把舌頭一轉，又趕回來了。」老木匠笑完，不笑了，「火燒起來那天，丞相在山上看著。然後下雨了。他說了八個字，我記了一輩子：謀事在人，成事在天。」	"Sima Yi took a few, and made two thousand like them, and loaded them with grain. Our men gave the tongues a turn, and they stood still. Then the chancellor's men gave them another, and drove them all home." The old carpenter laughs, and stops laughing. "The day of the fire he stood on the hill and watched. Then it rained. He said something that I have never forgotten. Man proposes, he said, and heaven disposes."
+「司馬昭之心，路人皆知」，說了一千七百多年。陳壽誇他聰明好學，又說他輕率，自取大禍。陳壽是晉朝的官，這句話，他只能這樣寫。	People have been quoting him for more than seventeen hundred years: "Every passer-by knows what Sima Zhao is after." Chen Shou praised his mind, and then called him reckless. But Chen Shou served the house of Sima. He couldn't write it any other way.
 「吃了一口？」守卒把那把草接回去，少了一點點。他數了數，把剩下的收進懷裡，「一口就夠了。牠是跟我們說，知道了。」	"It ate a mouthful?" The guard takes back the hay. There is a very little less of it. He counts the stalks, and puts the rest in his coat. "One is enough," he says. "It was telling us that it knew."
 「吃了沒有？」寇員外問，「不是和尚也吃。」	"Have you eaten?" asks Squire Kou. "You may eat here without being a monk."
 「吃了這個，長命百歲。」	"Take this, and you'll live to be a hundred."
@@ -3054,6 +3070,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「墨底下，還有別的名字。」判官的指頭停在那一頁上，「大聖塗得急，把一隻不是猴子的，也塗進去了。是花果山腳下一個打漁的老頭，那天剛好也姓侯。他活到今天，三百六十歲了，自己都不好意思。」	"There's another name under the ink." The judge's finger stops on the page. "The Great Sage was in a hurry, and blotted out one who wasn't a monkey. It was an old fisherman below Flower Fruit Mountain, whose name happened to be Hou. He's alive to this day. Three hundred and sixty years old; and quite ashamed of it."
 「壓過人的東西，自己也不好受。」他小聲說，「它一直在路邊打轉，貼到什麼，什麼就動不了：一隻螞蟻，一片葉子。你去勸勸它。六個字，你唸給它聽，它就想起自己是做什麼的了。」	"A thing that has held somebody down isn't happy, either," he says very low. "It goes round and round by the road; and whatever it sticks to can't move: an ant, or a leaf. Go and talk to it. If you say the six words to it, it will remember what it was meant for."
 「士元的才，十倍於亮。他只是等不及，別人慢慢看出來。」	"Shiyuan has ten times my gifts. He only couldn't wait for people to see it by and by."
+「士別三日，刮目相看」說的就是他。喜歡關羽的人恨了他一千多年，江東的百姓卻記得，他進城沒有拿過一樣東西。	"Three days apart, and you must look at a man with new eyes" was said of him. Those who love Guan Yu have hated him for over a thousand years. The people of Jingzhou remembered that he entered their city and took nothing.
 「壯哉此漢！」他也說。你們兩個對看一眼。你說：「他沒有錯。鋸偏一點罷，不要傷到他的心。」鋸子就彎了過去。	"What a man!" says he. The two of you exchange a look. "He's in the right," you say. "Let's go a little to one side, and not hurt his heart." And the saw bends round it.
 「夏侯淵屯兵在山下，自以為穩如泰山。老夫要趁他不備，從山頂殺下去，一刀斬了他。你若肯先替我去打這頭陣，老夫在後接應。」	'Xiahou Yuan camps below the mountain thinking himself as safe as Mount Tai. I'll catch him off guard and come down from the summit to cut him down. If you'll lead the first charge for me, I'll follow behind.'
 「外面是什麼聲音？」	"What is that sound outside?"
@@ -3286,6 +3303,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「客官，在江湖上行走，難免有失手的時候。要是被人打昏、打死，醒來就在城隍廟，身上的錢也會丟。你先去城隍廟認認路吧。」	"Out in the jianghu, sir, everyone slips up sometimes. If you're knocked out or killed, you wake up in the City God temple, and the money on you is lost. Go and learn the way to the temple first."
 「客官，客官？」有人在搖你的肩膀。\n天亮了。你躺在老榕樹底下，手裡什麼也沒有。夢裡那套劍法，一招也想不起來，只記得他最後說的那一句：下一回，你得自己走上來。	"Sir? Sir?" Somebody is shaking your shoulder.\nIt is day. You are lying under the old banyan, and there is nothing in your hand. Of all that swordplay in the dream you can't remember a single stroke, but only the last thing he said: the next time you will have to walk up here by yourself.
 「客官，客官？」有人在搖你的肩膀。\n天亮了。你躺在老榕樹底下，手裡什麼也沒有，胸口還有一點疼。夢裡那套功夫，一招也想不起來，只記得老人最後喊的那一句：下一回，你得自己走上來。	"Sir? Sir?" Somebody is shaking your shoulder.\nIt is day. You lie under the old banyan with nothing in your hands, and your chest still aches a little. Of all you did in the dream not one move comes back to you, only the last thing the old man shouted: next time you must walk up here yourself.
+「客官，客官？」有人在搖你的肩膀。\n天亮了。你躺在老榕樹底下，手裡什麼也沒有，胸口還有一點疼。夢裡那套功夫，一招也想不起來，只記得老人最後喊的那一句：你這一生，為的是什麼？你答不出來。	"Sir? Sir?" Somebody is shaking your shoulder.\nIt is day. You lie under the old banyan with nothing in your hands, and your chest still aches a little. Of all you did in the dream not one move comes back to you, only the last thing the old man shouted: this life of yours, what is it for? You can't answer.
 「客官，廚房的柴用光了！你能不能幫我找五塊木頭回來？城外的樹就挖得到。」	"Sir, the kitchen's out of firewood! Could you find me five pieces of wood? You can dig trees outside town."
 「客官，本店的桌子是新換的……我不是說您，我是說，上一位跟您一樣額上有記號的，酒量也好，脾氣也好，就是拍桌子響了點。」	"Honoured guest, the tables are new... I do not mean you. I mean the last one with a mark on the brow like yours. A good drinker and good company, only when he thumped the table one heard it."
 「客官，裡邊請！住店還是吃飯呀？」	"Come in, come in, sir! Staying the night, or something to eat?"
@@ -3708,6 +3726,30 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「我沒有辦法。我去桃葉渡等你們。」	"I cannot. I will wait for you at Peach Leaf Ferry."
 「我沒有進去。」他打個呵欠，「屋上掀開兩片瓦，一根長竹竿，把節都打通了，頭上綁個豬尿泡，伸到壺裡，吹一口氣，脹滿了，就提上來。瓦，我替你蓋好了。」	"I didn't go in," he yawns. "Two tiles off the roof, and a long bamboo, bored through, with a pig's bladder at the end. Down into the jug with it, and blow, and when it's tight you pull it up. I've put back your tiles."
 「我為什麼在這裡？」他想了想，「有一年，有個孩子說要去學本事，出門的時候天沒亮。我說，你等一等，我去點燈。燈點好了，他已經走遠了。」	"Why I am here?" He considers. "One year a child wanted to go and learn a craft, and left before it was light. Wait, I said, I'll light a lamp for you. When I had lit it he was already far away."
+「我為的是不讓爺爺一個人丟臉。這個國家是他和關公、張公一場一場打下來的，父親一句話就要送給人家。我說城裡還有兵，打一仗，輸了一起死，也有臉去見他。沒有一個人聽。我攔不住他們投降，我只能自己不降。」	"So that my grandfather wouldn't be shamed alone. He and Lord Guan and Lord Zhang won this country battle by battle, and my father is giving it away with a word. I said there were still soldiers in the city. We could fight, and if we lost we could die together and face him. Nobody listened. I can't stop them surrendering. I can only not surrender myself."
+「我為的是丞相交給我的那件事。他到處找人，找到了我，把一生的書都給了我，沒有給別人。他死後三十年，朝裡沒有人想再打，說我好戰，百姓也累了，這些我都知道。皇上投降了，我還想再騙一次，把國家騙回來。差一點就成了。我母親叫我回家，我到現在還沒有回去。」	"For the task the Chancellor gave me. He searched everywhere for someone, and found me, and gave me all the books of his life, and no one else. For thirty years after his death nobody at court wanted to go on fighting. They said I loved war, and the people were tired. I know all that. The emperor surrendered, and still I wanted to try one more trick, and win the country back by it. It nearly worked. My mother wrote asking me to come home. I still haven't gone."
+「我為的是伯符。他和我同年，把整個江東交給弟弟的時候，也把弟弟交給了我。我想在活著的時候，替孫家拿下荊州，再拿下西川，讓他在地下也高興。赤壁那把火，我做到了一半。後來每一步都有個人比我先到。我不甘心的不是輸給他，是時間不夠了。」	"It was for Bofu. He and I were born the same year. When he left the south to his brother, he left his brother to me. I wanted to take Jingzhou for the Sun family while I lived, and then the west, so that he would be glad under the ground. With the fire at Red Cliffs I got halfway. After that, at every step, someone was there before me. What I can't accept isn't losing to him. It's that there was no time left."
+「我為的是保住我家的富貴。我本來是個殺豬的，妹妹進了宮，才有我這個大將軍。宦官要奪我的權，我就想殺他們，又怕妹妹不高興，拖了又拖。他們說我膽小，我偏要一個人走進來，讓人看看。就為了這個面子，把命送了。」	"I did it to keep my family rich. I was a butcher. My sister entered the palace, and that's how I became Grand General. The eunuchs wanted my power, so I meant to kill them, but I was afraid of upsetting my sister, and I put it off and put it off. They called me timid, so I walked in alone to show them. I threw my life away to save face."
+「我為的是報答主公看得起我。我十幾歲就上陣，一個字也不認得，人家叫我吳下阿蒙。是主公叫我讀書，我讀了，才做得成大將。荊州我替他拿回來了，用的是騙人的法子，天下人罵我，我認。那個拿了斗笠的同鄉，我也認。」	"To repay my lord for believing in me. I went to war as a boy and couldn't read a word. People called me 'little Meng of Wu'. My lord told me to study. I did, and that's how I became a commander. I got Jingzhou back for him, and I did it by deceit. If the world curses me for it, I'll own to that. The countryman I had killed for taking a straw hat, I'll own to him too."
+「我為的是報答先帝。我二十七歲，在南陽種田，他來找了我三次。後來在白帝城，他把兒子跟國家都交給我，我答應了。你以為我不知道蜀國小，打不贏嗎？我知道。可是我不去打，就只是在等人來滅我們；我去了，才對得起答應過他的話。我最對不起的是自己的身子，和那些跟我出來、沒有回去的人。」	"To repay the late emperor. I was twenty-seven, farming in Nanyang, and he came to find me three times. Later, in Baidi, he gave his son and his country into my hands, and I said yes. Do you think I don't know that Shu is small, and we can't win? I know. But if I didn't march, we would only be waiting for someone to destroy us. By going, I kept my word to him. What I've wronged most is my own body, and those who came out with me and never went home."
+「我為的是守住這張椅子。我考不上功名，給人笑，才跑到這裡來，好不容易有個地方是我說了算。來一個本事大的，我就怕一次。林沖來，我怕；晁蓋他們七個來，我更怕。我送銀子請他們走，沒有害過他們。結果我越怕丟，丟得越快。」	"To keep this chair. I failed the examinations, and people laughed at me, so I came here. At last there was a place where I had the say. Every time an able man turned up, I was afraid. When Lin Chong came, I was afraid. When Chao Gai and his six came, I was more afraid. I offered them silver to go away. I never harmed them. But the more I feared losing it, the faster I lost it."
+「我為的是守住這道門。曹公就睡在裡面，他信得過我，把命交給我看著。今晚是他自己惹的禍，我知道。可是守門的人不挑這個。我多撐一刻，他就能多跑一里。」	"To hold this gate. Lord Cao sleeps in there. He trusts me, and he gave me his life to look after. Tonight's trouble is his own fault, I know. But a guard doesn't pick and choose. Every moment I hold out, he gets another mile away."
+「我為的是忠義這個名聲。說得直白一點，我怕人家說我是賊。我做過押司，一心想有個清白的出身，所以帶著兄弟們受招安，去打遼國，打方臘，一百零八個人，死得剩下二十幾個。朝廷還是送來毒酒。我怕鐵牛替我造反，壞了這個名聲，把他也叫來喝了。你說我是忠，還是自私？我到現在，也分不清楚。」	"For the name of loyalty. To put it plainly, I was afraid people would call me a bandit. I had been a county clerk, and I longed for a clean name. So I took the amnesty, and led my brothers against Liao, and against Fang La. A hundred and eight of us, and some twenty left. The court sent poisoned wine all the same. I was afraid Iron Ox would rebel for my sake and spoil that name, so I had him drink it too. Was that loyalty, or was it selfish? Even now I can't tell."
+「我為的是我兩個哥哥。我莊上有酒有肉，從前要什麼有什麼，就是沒有人真把我當兄弟。桃園裡說好了同年同月同日死，二哥先走了，我急著替他報仇，天天喝酒，天天打人。今天死在自己的兵手裡，是我自己打出來的，不怨誰。只是大哥又少了一個。」	"For my two brothers. On my farm I had wine and meat and anything I wanted, except someone who truly took me for a brother. In the peach garden we swore to die on the same day. Second Brother went first. I was wild to avenge him, and I drank every day and flogged men every day. Now my own soldiers have killed me. I brought it on myself, and I blame no one. Only, Eldest Brother has lost one more."
+「我為的是找一個配得上天下的主公。我為曹操丟過官，陪他逃命，他卻殺了呂伯奢一家，說寧可他負天下人。我就走了。後來跟了呂布，呂布不聽我的話，才有今天。我看錯了兩次人。再低頭求他，就是第三次了，我不幹。」	"I was looking for a lord who deserved the empire. I gave up my post for Cao Cao and fled with him. Then he killed Lü Boshe's whole family and said he would rather wrong the world than have the world wrong him. So I left. Then I followed Lü Bu, who never listened, and here we are. I've misjudged two men. If I bowed and begged now, that would be a third mistake. No."
+「我為的是把弟弟養大，有個自己的家。爹娘死得早，我一條街一條街地賣炊餅，把他餵得那麼高。人家笑我矮，笑我配不上媳婦，我都當沒聽見。我病的時候跟她說過，你把我治好，等弟弟回來，我一個字也不提。我是真的不會提。」	"To raise my little brother, and have a home of my own. Our parents died young. I sold flatcakes street by street, and fed him till he grew that tall. People laughed at me for being short, and said I didn't deserve my wife. I pretended not to hear. When I was sick, I told her: nurse me back to health, and when my brother comes home I won't say a word. I really wouldn't have."
+「我為的是把父親沒有做完的事做完。他死的時候我十七歲，手裡一個兵也沒有，我用他那顆玉璽換了三千人馬，打下整個江東。我什麼都等不及，也受不了有人比我更得人心，才會去殺那個道士，把自己氣成這樣。要是能慢一點就好了。我才二十六歲。」	"To finish what my father left unfinished. I was seventeen when he died, without a single soldier. I traded his seal for three thousand men, and took the whole southeast. I could never wait for anything, and I couldn't bear anyone being loved more than I was. That's why I killed that priest, and worked myself into this state. If only I had been slower. I'm only twenty-six."
+「我為的是把這個亂七八糟的天下收拾好。人人說我要做皇帝。我要是想做，早就做了。我說過，國家要是沒有我，不知道有幾個人稱帝，幾個人稱王。為了這件事，我殺過不該殺的人，徐州的百姓、呂伯奢一家、華佗，我都記得。你要罵就罵。可是北方這些年，有人種田，有人吃飽，那也是我做的。」	"To put this mess of an empire in order. Everyone says I want to be emperor. If I had wanted it, I'd have done it long ago. I once said that without me, who knows how many men would have called themselves emperor, and how many king. For that I killed people I shouldn't have: the people of Xuzhou, Lü Boshe's family, Hua Tuo. I remember them all. Curse me if you like. But in the north, these years, people have farmed and eaten their fill. That was my doing too."
+「我為的是替大哥打頭陣。我跟曹操是一家人，他犯了事，我替他坐過牢；他起兵，我第一批跟他走。我這輩子打仗就靠一個快字，三天五百里，六天一千里。大哥寫信叫我不要光靠勇，我看了，沒有往心裡去。」	"To be the spearhead for my elder brother. Cao Cao and I are family. When he broke the law, I went to prison for him. When he raised an army, I was among the first to go. All my life I fought by being fast: five hundred li in three days, a thousand in six. He wrote and told me not to rely on courage alone. I read it, and didn't take it to heart."
+「我為的是替自己做一次主。我爹死了沒有錢買棺材，宋江出了錢，我娘就把我給了他。沒有人問過我願不願意。我喜歡張三，那是我自己挑的。撿到那封信的時候，我想，這輩子總算有一樣東西握在我手裡了。我要得太狠，我知道。可是除了那一次，我還有什麼可以拿來要？」	"To decide something for myself, just once. When my father died we had no money for a coffin. Song Jiang paid, and my mother gave me to him. Nobody asked if I wanted it. Zhang San I chose myself. When I found that letter, I thought: at last, one thing in my life is in my own hands. I asked for too much. I know. But when else would I ever have had anything to ask with?"
+「我為的是有個家可以回。我有好差事，有好娘子，人家欺負到頭上，我也忍，心想忍過去就能回家。誤入白虎堂，我忍；刺配滄州，我也忍，連休書都寫了，怕耽誤她。忍到最後，山神廟外面我聽見他們說，要拿我的骨頭回去領賞。我殺了人，才知道，那個家早就沒有了。她也早就沒有了。」	"To have a home to go back to. I had a good post and a good wife. When they walked all over me I bore it, thinking that if I bore it I could go home. They tricked me into the White Tiger Hall, and I bore it. They branded and exiled me, and I bore it. I even wrote her a letter of divorce, so as not to hold her back. Then outside the mountain temple I heard them say they'd take my bones back for the reward. I killed them, and only then knew that the home was gone long ago. So was she."
+「我為的是死得像個皇帝。他們立我的時候我十四歲，什麼都不是我說了算。我知道帶幾百個下人出來，一定會死。可是我在宮裡坐著，等他哪一天來廢我，寫一道詔書說我自己不肖，那跟死了有什麼兩樣？今天天下人都看見了，是他殺的皇帝。他洗不掉。」	"To die like an emperor. I was fourteen when they put me on the throne, and nothing was ever mine to decide. I knew that if I came out with a few hundred servants, I would die. But to sit in the palace until he came to depose me, with an edict in my name saying I was unworthy, how is that different from being dead? Today everyone saw it. He killed an emperor. He'll never wash it off."
+「我為的是漢朝的天子。為了除掉董卓，我連自己府裡養大的女孩子都送了出去。董卓死了，他的部下來求饒，我說一個也不赦。我以為這樣才叫公道，結果把他們逼反了，害了滿城的百姓。呂布叫我走，我不走。天子還在城裡，禍是我闖的。」	"It was for the Han emperor. To be rid of Dong Zhuo I even gave away the girl I had brought up in my own house. When he was dead, his officers begged for mercy, and I said not one would be pardoned. I thought that was justice. It drove them to revolt, and the whole city paid. Lü Bu told me to run. I won't. The emperor is still in the city, and this was my doing."
+「我為的是給孫家打出一片基業。討董卓的時候，十八路人馬都在喝酒，只有我真的去打。後來我撈起那顆玉璽，心就變了，想著這是天命，發了毒誓也不肯交出來。要是我把它交出去，回頭好好打仗，也許不會死在這裡。幸好我還有個兒子。」	"I wanted to win a place in the world for the Sun family. When we marched on Dong Zhuo, eighteen armies sat drinking, and I was the only one who really fought. Then I pulled that seal out of the well, and it changed me. I thought it was my destiny, and swore a false oath rather than give it up. If I had handed it over and gone back to fighting, perhaps I wouldn't be dying here. At least I have a son."
+「我為的是讓江南的百姓喘一口氣。朝廷要花石綱，誰家有一塊好石頭、一棵好樹，官兵拆了房子也要搬走。我家有漆園，也給他們要光了。我喊一聲，幾天就來了幾萬人，你說是我會煽動，還是他們真的活不下去？只是後來，我也蓋了宮殿，也穿了龍袍，也叫人跪我。這一筆，要算在我頭上。」	"To let the people of the south breathe. The court wanted rare rocks and trees. If a family had one fine stone or one good tree, soldiers would tear down the house to take it. I had a lacquer grove, and they stripped that too. I gave one shout, and in a few days tens of thousands came. Was I so good at stirring people up, or could they really not go on living? But later I built a palace too, and wore dragon robes, and made people kneel. That goes on my account."
+「我為的是跟兄弟們一起痛快過日子，論秤分金銀，大碗喝酒。上了梁山，我是寨主，可是每回下山打仗，公明都說哥哥是山寨之主，不可輕動。日子一久，兄弟們認得的都是他。這一回我非要自己去，連旗子給風吹斷了，我也不肯回頭。我爭的，就是這一口氣。」	"To live heartily with my brothers, sharing gold by the scale and drinking wine by the bowl. On Liangshan I was the chief. But every time there was fighting, Gongming said the chief must not lightly leave the camp. In time it was him the brothers knew. This time I had to go myself. Even when the wind broke our banner, I wouldn't turn back. It was my pride I was fighting for."
+「我為的是遇見一個肯聽我說話的人。我讀了一肚子書，本來在村裡教幾個孩子。跟了晁天王，又跟了公明哥哥，我出的主意，他們都信，都照著做。生辰綱是我的主意，騙人上山也有我的主意，害過的人不少。招安那件事，我勸過，沒有勸到底。他走了，再也沒有人來問我：軍師，怎麼辦？」	"To meet someone who would listen to me. I had a head full of books, and taught a few children in a village. Then I followed Chao Gai, and then Brother Gongming, and whatever I advised, they believed and did. The birthday gifts were my idea. So were some of the tricks that brought men up the mountain, and I harmed not a few. About the amnesty, I warned him, but I didn't press it to the end. Now he's gone, and no one will ever again come and ask me: 'Strategist, what shall we do?'"
+「我為的是過好日子。我爹是大將，我一生下來就有富貴，後來當了大將軍，吃的穿的跟皇上一樣。司馬懿關了城門，桓範叫我帶皇上去許昌，跟他打。我想了一夜，打仗會死人，我把兵權交了，回家做個有錢人總可以吧？原來有些東西，不能只要一半。」	"To live well. My father was a great general, and I was born rich. Later I was Grand General, and ate and dressed like the emperor. When Sima Yi shut the city gates, Huan Fan told me to take the emperor to Xuchang and fight. I thought about it all night. War kills people. If I gave up my command, surely I could go home and just be a rich man? It turns out there are things you can't have only half of."
 「我爹。」他說，「起霧那天，他沒有回來。我想，是不是他還沒有走到，鐘就停了？」他抬起頭，「多敲一下，他就多一下的工夫。師父耳朵不好，不會知道的。」	"My father's," he says. "There was a fog, and he didn't come back. I thought that perhaps he hadn't got here yet when the bell stopped." He looks up. "If I strike once more he has that much longer. Our master can't hear well. He won't know."
 「我爹是大夫。他教我的。」那聲音說，「他過世以後，我掛過牌子，掛了一年。人家進來，問：大夫呢？我說，我就是。他們就走了。」停了停，「九姑說的話，跟我說的，一個字也沒有不一樣。」	"My father was a doctor. He taught me," says the voice. "When he was gone I hung out my sign, for a year. People came in and asked where the doctor was. I am the doctor, I said. And they left." There is a pause. "Ninth Aunt says what I used to say. There isn't a word of difference."
 「我爹是抄書的，」她小聲說，「我幫他磨墨，看會的。」	"My father copied books," she says, very low. "I ground his ink for him, and learned it by looking."
@@ -3771,6 +3813,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「我記著呢。」老人解開布包，拿出一塊小小的、黑黑的、硬得像石頭的東西，掰成三塊。三個人慢慢地嚼，誰也咬不動。	"I remember." The old man undoes a cloth and takes out something small and black and hard as stone, and breaks it in three. The three of you chew slowly, and no one can bite through.
 「我認得的字，不到十個。」王將軍說。他蹲下來，用樹枝在地上畫了那座山，畫了那條溪，然後把溪抹掉，看著剩下的那座山。	"I know not ten characters," says General Wang. He squats, and with a twig draws the hill on the ground, and the stream; then he rubs out the stream, and looks at the hill that is left.
 「我認得那張臉，搶我妹子的，就是他！」告狀人說，「可是今天堂上站了兩個，一模一樣。一個說我是包世榮，另一個也說我是包世榮。大人叫我認，我腿都軟了。認錯了，就是我冤枉人。」	"I know that face; it was he who carried off my sister!" says the plaintiff. "But today there were two of them standing in court, and just alike. I am Bao Shirong, says the one; and I am Bao Shirong, says the other. Point him out, said His Lordship; and my knees gave way. If I'm wrong it's I who have wronged somebody."
+「我說了一輩子，為的是天下的百姓。這話是真的，當年曹操的兵追上來，十幾萬百姓跟著我走，我一個也沒有丟下。可是二弟死了，我就把天下放下，只想替他報仇。趙雲勸我，孔明勸我，我都不聽，那一把火，燒掉了多少人家的兒子。你問我為的是什麼？前半輩子為百姓，最後這兩年，只為兩個兄弟。我對不起他們，可是再來一次，我還是放不下。」	"All my life I said it was for the people. That was true. When Cao Cao's army was chasing us, a hundred thousand people walked with me, and I wouldn't leave one behind. But when Second Brother died, I set the empire aside and wanted only revenge. Zhao Yun begged me, Kongming begged me, and I wouldn't listen. How many families lost sons in that fire? You ask what it was for? For the people, most of my life. In these last two years, only for my two brothers. I wronged those men. And if it all came again, I still couldn't let it go."
 「我說了這麼多年雙俠，卻從沒去過茉花村！你去一趟丁家莊大廳，回來說給我聽是什麼樣子。」	"All these years I've told tales of the Twin Heroes and never once been to Mohua Village! Go to the main hall of the Ding manor and come back to tell me what it's like."
 「我說椿樹發芽就回來。」蔣興哥說，「後來我才曉得，樹一發芽，她就天天上樓去望。發第一次，望了一個月；發第二次，還在望。那個人就是那時候，從樓下走過去的。穿的衣服，跟我一個顏色。」	"I said that I'd be back when the tree put out its leaves," says Jiang Xingge. "I learned afterwards that as soon as it did she went up every day to look for me. The first spring she looked for a month; and the second she was still looking. That was when he went by below. He had on a coat of the same colour as mine."
 「我說椿樹發芽就回來。我病在廣東，樹發了兩次芽。」蔣興哥說，「後來在蘇州，有個人跟我喝酒，喝熱了，把外衣一脫，裡頭那件，是我家的。他還跟我說，那位娘子，多好。」他笑得很難看，「我回到家門口，站了半個時辰。我本來要罵的。推開門，看見她瘦成那樣，我想，要是我沒有走呢？十六箱東西，我一箱也沒有開，都給她送去了。」	"I'd be back when the cedar budded, I said. I lay ill in Guangdong, and it budded twice," says Jiang Xingge. "And then in Suzhou somebody drank with me, and grew warm, and threw off his coat; and what he wore beneath it was ours. And he told me how good that lady was." It is not a pleasant smile. "I stood before my own door for an hour. I had meant to curse her. Then I pushed it open, and saw how thin she was; and I thought: and if I hadn't gone? There were sixteen boxes of hers. I didn't open one, and sent them all after her."
@@ -3806,6 +3849,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「我這黑虎跟了我上千年。最近牠的鞍子破了，想找張好虎皮重做一副。」	"This black tiger has been with me over a thousand years. His saddle's worn through lately, and I want a good tiger skin to make a new one."
 「我進去的時候，香爐是冷的。」劉諶說，「一個廟，連看香的人都跑了。我跪下來，本來要說國家的事。說出口的，是小時候祖父抱過我，他的鬍子很扎人。」	"When I went in the censer was cold," says Liu Chen. "Even the man who minds the incense had run away. I knelt down, and meant to speak of the state. What came out was that my grandfather once held me when I was small, and that his beard was so rough."
 「我還沒有想明白。」退下去	"I haven't understood it yet." Withdraw
+「我還沒有想過要為什麼。我是唱曲的，老爺叫我唱，我就唱；叫我敬武都頭的酒，說要把我許給他，我就敬了。那是騙他的，我事後才知道。那天晚上我只是拿著燈，上樓看看出了什麼事。你去問武都頭好不好，他在牆上寫了自己的名字，他記不記得我的？」	"I hadn't got as far as thinking what for. I'm a singing girl. The master told me to sing, and I sang. He told me to pour wine for Constable Wu, and said he'd give me to him, so I poured. It was a trap for him. I only learned that afterward. That night I just took a lamp and went to see what had happened. Would you ask Constable Wu something? He wrote his own name on the wall. Does he remember mine?"
+「我還沒有答案。不過，我知道哪些不是。」	"I have no answer yet. But I know which ones aren't mine."
 「我還留著一枝沒有點過的。」他說，「你夜裡拿去關下，跟守夜的老兵過幾招。不用贏得漂亮，打到他說『明天再來』，就算你懂了。」	"I've still one that was never lit," he says. "Take it below the pass by night, and have a bout with the old soldier on watch. It needn't be handsome. When he says 'come again tomorrow' you'll have understood it."
 「我那個，到哪裡都有人要。」她說，低頭看著懷裡黑黑的那一個，「這一個，只有我。」	"Mine," she says, "will find somebody wherever he goes." She looks down at the black one in her arms. "This one has only me."
 「我那兄弟守著一口井收禮，倒比我會過日子。」	"My brother sits by a well and takes presents for the water. He knows better than I do how to live."
@@ -3990,6 +4035,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「有一隻手？」許漁夫想了想，把自己的手放進水裡，放了很久。「冷不冷？」你問。「冷。」他說，「不過，比昨天好一點。」後來那段河岸，三十年沒有淹死過人。過路的人都說，掉下去的時候，好像有誰在底下托了一把。	"There was a hand?" Xu thinks, and puts his own into the water, and leaves it there for a long time. Is it cold, you ask. "It is," he says. "But not as cold as yesterday." For thirty years after that nobody drowned at that bank. Those who fell in all said the same: it was as if somebody underneath had given them a push.
 「有一點。」他很老實，「下一個，不知道要等幾年。」他看著對岸的燈，「不過，今天晚上那邊有一家人，在吃飯。本來是不吃的。」	"A little," he says honestly. "There is no telling how many years it will be until the next." He looks at a light on the other bank. "But over there a family is at supper tonight. They wouldn't have been."
 「有三等，」他豎起三根指頭，「佛、仙、神聖。他們不生不滅，跟天地山川一樣老。」	"Three kinds," he says, and holds up three fingers. "Buddhas, immortals and holy sages. They are neither born nor die, and are as old as heaven and earth and the hills."
+「有人也是這樣答的。」老人說，「他守著他大哥的一句話，守到頭都沒有了。」他看著你，「那你要記得，別人的夢想也會做不成。做不成的時候，你不要怪他，也不要怪自己。」	"Someone else answered that way," says the old man. "He kept faith with one thing his elder brother said, until he had no head to keep it with." He looks at you. "Then remember that other people's dreams may fail too. When they do, don't blame them, and don't blame yourself."
 「有人叫你多穿一件。」	"Someone says you should put on something warmer."
 「有人嘆氣，就有人會說話。」他說。過了一會兒，水面上來了一條黑魚精，夾著一只請帖盒子，他一棒打開，帖子上寫著：請二舅爺來吃唐僧。	"Whoever sighs can talk," he says. Before long comes a black fish with an invitation box under its fin. He knocks it open. It says: second uncle is requested to come and eat the Tang priest.
 「有人回去掃過門檻。」	"Somebody has been back to sweep the doorsteps."
@@ -4167,13 +4213,31 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「潛能要靠打鬥歷練累積；經驗不夠，武功練到某個地步就再也上不去。」	"Potential comes from fighting and hard knocks; without enough experience, your arts will go only so far and no further."
 「潞州節度使薛嵩有個婢女叫紅線，一夜之間往返七百里，在魏博節度使田承嗣床頭偷走一個金盒，嚇得田承嗣不敢再打潞州的主意。」	"Xue Song, military governor of Luzhou, had a maid called Red Thread who went seven hundred li and back in one night and stole a golden box from beside the bed of Tian Chengsi, governor of Weibo, frightening him out of ever moving against Luzhou again."
 「濟南，有一位秦叔寶，兄台可認得？我想見他，想了好多年了。」那人低頭看看自己的衣服，說：「就在……就是小弟衙門裡的朋友。」單員外高興得搓手，趕緊去寫信，要託他帶。	"In Jinan there's a Qin Shubao. Do you know him? I've longed to meet him for years." The man looks down at his own coat. "He's... he's a friend of mine, in the same yamen," he says. Squire Shan rubs his hands for joy, and hurries off to write a letter, for him to take.
+「灑家為的是心裡過得去。看見有人給欺負，灑家不管，就吃不下飯。金老父女哭，灑家打死了鄭屠，官也丟了；林沖要給人害死，灑家跟了他一路。人家說灑家不像個和尚，灑家也不懂什麼叫修行。今天聽見潮水，才想通了：灑家這輩子沒有騙過自己，這樣就夠了。」	"So that I could live with myself. If I see somebody bullied and do nothing, I can't eat. Old Jin and his daughter were crying, so I beat Butcher Zheng to death, and lost my post. They were going to murder Lin Chong, so I followed him all the way. People say I'm no kind of monk, and I never understood what 'practice' meant. Today I heard the tide, and I saw it. In all my life I never fooled myself. That's enough."
 「火是我祖父點的。劍慢慢挑，不急。」	"My grandfather lit this fire. Take your time choosing."
 「火，若干。水，半河。」寫完了，你看見桌上有一隻蒼蠅，趴在你的帳本上，看得很仔細。	"Fire, a quantity. Water, half a river." When you have written it there is a fly on your book, that seems to be reading very closely.
 「炊餅？」他嚥了一口口水，試著喊了一聲。山谷裡的回聲，把那兩個字送出去很遠。山下有扇窗子開了，有人探出頭來問：「在哪裡？」	"Cakes?" He swallows, and tries to cry them, once. The valley carries it a long way. Down below a window opens, and somebody puts out his head. "Where?"
+「為了別人。有些人的夢想，我想替他們做成。」	"For others. There are people whose dreams I want to help come true."
+「為了心裡過得去。看見不平，不能裝作沒看見。」	"So that I can live with myself. When I see something wrong, I can't pretend I didn't."
+「為了我自己。我想要的，我自己去拿。」	"For myself. What I want, I go and get."
 「為了等你長成。」	'To be here when you had grown up.'
+「為了答應過的事。說了，就要做到。」	"For what I've promised. If I said it, I must do it."
 「為什麼不可以帶包袱？」	"Why may he not bring the bundle?"
 「為什麼？」「看見那口鍘刀，你就說不出話了。」他想了想：「那我還是先看一眼。看過了，就不怕了。」	"Why?" "If you see that chopper you won't be able to speak." He thinks. "Then I'd better take one look first," he says. "Once I've seen it I shan't be afraid."
 「為什麼？」你指指籬笆裡面。三十隻雞，正在啄米。毛臉的看著，看著，拍了一下大腿。	"Why not?" You point inside the fence. Thirty chickens are pecking at their grain. The hairy one looks, and looks; and slaps his thigh.
+「為的就是我自己，有什麼好問的？人不為己，天誅地滅。丁原給我官做，我跟丁原；董卓給我赤兔馬，我就殺了丁原跟董卓；後來為了貂蟬，我又殺了董卓。誰給得多，我就跟誰。今天曹操只要肯用我，我一樣替他打天下。可惜被那個大耳朵的說了一句，他就不敢要我了。」	"For myself, of course. What a question. Look after yourself, or heaven and earth will destroy you. Ding Yuan gave me a post, so I followed him. Dong Zhuo gave me the horse Red Hare, so I killed Ding Yuan and followed Dong Zhuo. Then, for Diaochan, I killed Dong Zhuo. I go with whoever gives more. If Cao Cao would have me today, I'd win him the empire too. But that big-eared fellow said one sentence, and now he doesn't dare."
+「為的是不向我看不起的人低頭。曹操權大，我罵；劉表客氣，我也罵；黃祖是個粗人，我照罵。你說我只要少說一句就能活？我知道。可是少說那一句，活下來的就不是我了。」	"To never bow to people I look down on. Cao Cao had power, and I cursed him. Liu Biao was polite, and I cursed him too. Huang Zu is a brute, and I curse him all the same. You think I could live if I held back one sentence? I know. But hold it back, and the man who lives wouldn't be me."
+「為的是不甘心。我本來是大戶人家的丫頭，老爺要占我的便宜，我去告訴太太，老爺恨我，就一文錢不要，故意把我嫁給全縣最矮的那個人。我做對了那一次，換來一輩子。後來有人對我好，是真是假我都要。我下了毒，那是我的手，我不賴給別人。武大沒有欠我。」	"Because I couldn't accept it. I was a maid in a rich house. The master wanted me, and I told his wife. He hated me for it, and to spite me he gave me away, for nothing, to the shortest man in the county. The one time I did right, it cost me my whole life. Later somebody was good to me, and true or false, I wanted it. The poison was my doing, by my own hand. I won't blame anyone else. Wu Da owed me nothing."
+「為的是報答宋江哥哥。我從前在江上做的不是好買賣，載客載到半路，拿刀跟人家要錢。是哥哥把我當人看，帶我上了山。這回打杭州死了好多兄弟，沒有人進得了城。我只會一樣，就是水。李俊叫我別去，我說，拿這條命報答他，也不算多。」	"To repay Brother Song Jiang. I used to do dirty business on the river. I'd row passengers halfway, pull a knife, and ask for their money. It was he who treated me as a human being, and took me up the mountain. So many brothers have died at Hangzhou, and nobody can get into the city. Water is the one thing I know. Li Jun told me not to go. I said that to repay him with this life was not too much."
+「為的是少幾個人喊疼。我從小看見鄉裡的人病了，只能躺著等死，才去學醫。朝廷叫我做官，我不去，做了官就沒有工夫看病了。我不怕死，曹操的頭痛我也真的能治，是他不敢信我。我只心疼那本書。書燒了，往後還會有很多人，疼得白白的。」	"So that fewer people would cry out in pain. When I was small, people in my village who fell ill could only lie down and wait to die. That's why I studied medicine. The court wanted to make me an official. I refused, because officials have no time to see patients. I'm not afraid to die. I really could have cured Cao Cao's headaches. He didn't dare trust me. It's only the book I grieve for. With it burned, so many people will suffer for nothing."
+「為的是快活。我開生藥舖，有的是錢，縣衙裡上上下下我都餵飽了。看上的東西，花錢買；買不到的，就想辦法。武大？我想都沒有想過他是個人，他只是擋在門口。你問我後不後悔？我只後悔，沒有先打聽清楚他有個弟弟。」	"For pleasure. I had a medicine shop and plenty of money, and I kept the whole county office fed. What I liked, I bought. What I couldn't buy, I found a way to get. Wu Da? It never crossed my mind that he was a person. He was just standing in the doorway. Do I regret it? I only regret not finding out first that he had a brother."
+「為的是我想要什麼，就有什麼。皇帝我換過，京城我燒過，誰不服我就殺誰。你問我值不值？那些年，沒有一個人敢對我說個不字。我只是沒有想到，肯替我殺人的人，也肯殺我。」	"I lived so that whatever I wanted, I had. I changed emperors. I burned the capital. Whoever defied me, I killed. Was it worth it? In all those years not one person dared tell me no. I just never thought that a man willing to kill for me would be willing to kill me."
+「為的是活得體面。漢朝眼看不行了，我有一家老小，就跟了贏的那一邊，官越做越大。我替自己找了個說法，叫天命。說了三十年，說到自己也信了。今天那個年輕人當著兩邊的兵，說我是漢朝的臣子，幫著人偷漢朝的天下。我答不上來。原來我一直知道。」	"To live respectably. The Han was finished, anyone could see it, and I had a family. So I went with the winning side, and rose and rose. I found a name for it: the will of heaven. I said it for thirty years, until I believed it myself. Today that young man said, before both armies, that I was a servant of the Han who helped steal it. I had no answer. So I had known all along."
+「為的是給人看，放牛的孩子也做得成大事。我說話結結巴巴，從小給人笑，看見高山大河，就指著說這裡可以紮營、那裡可以屯糧，他們笑得更大聲。後來我從沒有人走的地方翻過去，滅了一個國家。我太高興了，話說得太多，忘了晉公最怕的，就是有功勞又愛說話的人。」	"To show people that a boy who herded cattle could do great things. I stammer. I've been laughed at since I was small. When I saw mountains and rivers I'd point and say, you could camp here, you could store grain there, and they laughed all the louder. Then I crossed where no one had ever crossed, and destroyed a kingdom. I was too happy. I talked too much. I forgot that what the Duke of Jin fears most is a man with great deeds who likes to talk."
+「為的是證明我不是叛徒。我從前跟馬超，後來才跟了魏王。馬超在對面，我哥哥也在對面，出征的時候人人都怕我會反。我就抬著自己的棺材來了。今天關羽勸我降，我一降，他們說的就都對了。所以我不能降。」	"To prove I'm no traitor. I used to follow Ma Chao, and only later the Prince of Wei. Ma Chao is on the other side. So is my brother. When I set out, everyone feared I would turn. So I came carrying my own coffin. Today Guan Yu asks me to surrender. If I do, everything they said was true. So I can't."
+「為的是證明我不是只會講。我從小讀兵書，跟丞相一談就談到天亮，人人說我有才，就是沒有打過仗。這回丞相給了我街亭，我一定要打一場漂亮的，讓他們閉嘴。王平叫我在路口紮營，我偏要上山，書上說居高臨下，勢如破竹。書上沒有說，山上沒有水。」	"To prove I wasn't all talk. I'd read the books of war since I was a boy. The Chancellor and I would talk until dawn. Everyone said I had talent, only I had never fought. This time he gave me Jieting, and I had to win it beautifully, to shut them up. Wang Ping told me to camp at the crossroads. I insisted on the hill. The book says that from high ground you sweep all before you. The book didn't say there was no water up there."
+「為的是讓人知道我聰明。魏王寫一個字，我猜得出來；他裝睡，我看得出來。每猜中一次，大家看我的眼神就不一樣，我捨不得那個眼神。我什麼都猜得到，連他早晚要殺我，我也猜到了。猜到了，還是忍不住要說。」	"So that people would know I was clever. When the Prince of Wei wrote one word, I guessed it. When he pretended to sleep, I saw through it. Each time I was right, people looked at me differently, and I couldn't give up that look. I could guess anything. I even guessed that he would kill me one day. I guessed it, and I still couldn't keep my mouth shut."
+「為的是讓人知道，鳳雛不比臥龍差。人家見我長得醜，先看輕我三分，連主公也只給我一個小縣做。孔明已經有了大功，我急著要取西川，急得明明覺得這條路不對，還是走了進來。其實主公早就信我了，連自己的馬都給了我。是我自己還不信。」	"To show people that the Young Phoenix was no less than the Sleeping Dragon. I'm ugly, and people thought less of me for it on sight. Even my lord first gave me just a small county. Kongming had already done great things, and I was in a hurry to take the west, in such a hurry that I felt this road was wrong and came down it anyway. My lord had trusted me for a long time. He even gave me his own horse. I was the one who still didn't believe it."
 「無底的船，怎麼畫？」老人試了好幾次。最後他畫了一條船，沒有畫底。過了一會兒，又在船邊的岸上，畫了一雙鞋。	"How does one draw a boat without a bottom?" The old man tries several times. In the end he draws a boat and leaves out the bottom. After a while he adds a pair of shoes, on the bank beside it.
 「無量天尊。這一位，你動不得。」	"Heaven be my witness, this one you may not touch."
 「照實回。」他把衣服理了理，又從懷裡拿出一點錢給你，「你娘不是病著嗎？今天早點回去。」你忽然知道，他不打算回來了。	"What is true," he says. He puts his robe straight, and takes a little money from his bosom, and gives it to you. "Your mother's ill, isn't she? Go home early today." Suddenly you know that he does not mean to come back.
@@ -4284,6 +4348,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「真的那封，叫他不要回來。」農夫慢慢重複了一遍，把兩封信都塞回牆縫裡，真的那封，放在裡面，乾一點的地方。	"The true one told him not to come," the farmer slowly says after you. He puts both letters back in the wall; the true one farther in, where it is drier.
 「真的黑過。」精細鬼說，「你不信就算了。我看過。」	"It really went dark," says Sharp. "Don't believe it, then. I saw it."
 「真的？」他把手從塞子上拿開，像拿開一塊很重的石頭。他抱著葫蘆躺下來，看著外面那些星星，一顆一顆，跟裡面的比。「差不多。」他說，「裡面的，靜一點。」	"Really?" He takes his hand from the stopper as if it had been a heavy stone. He lies down with the gourd in his arms, and looks at the stars outside, one after another, and compares them with those within. "Much the same," he says. "Those inside are quieter."
+「眾人都說，我為的是我自己那份忠義。不是。我為的，只是成全我大哥的夢想。他還在賣草鞋的時候，就跟我們說，要讓天下的百姓過太平日子。別人聽了都笑，我和三弟信了。曹操給我金子、給我官做，大哥一樣也給不起，可是曹操沒有那個夢。我把荊州丟了，最對不起的不是我這顆頭，是他那句話，只怕做不成了。」	"Everyone says I lived for my own loyalty and honor. No. I only wanted to make my elder brother's dream come true. When he was still selling straw sandals, he told us he wanted the people of this empire to live in peace. Others laughed. Third Brother and I believed him. Cao Cao gave me gold and rank. My brother could give me neither. But Cao Cao didn't have that dream. Now I have lost Jingzhou. What I'm sorriest for isn't this head of mine. It's that what he dreamed of may never be done."
 「睡著了？」老人高興得把鋤頭都放下了，「睡得著，那影子就夠大了。」	"Asleep?" The old man was so glad that he put down his hoe. "If one can sleep there, the shade is big enough."
 「督郵大人要看義倉的賬。」倉夫把聲音壓得很低，「他不是來查糧的。他是要在賬上找一筆，好說劉縣尉貪了百姓的米。賬我不識字，糧我認得。你去驛館聽聽他要什麼，再回來看看倉裡有什麼。」	"His Honour the inspector wants to see the books of the granary." The storeman speaks very low. "He hasn't come about the grain. He wants some entry by which he can say that Constable Liu robbed the people of their rice. I can't read the books, but I know my grain. Go to the post house and hear what he wants, and then come back and see what there is."
 「瞇了眼沒有？」老者問，「抹一點，睡一覺就好。」	"Got it in your eyes?" asks the old man. "A dab of this and a night's sleep, and you will be well."
@@ -4788,6 +4853,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「那時候買不起紙筆，我就去河邊揹了一籮沙，折一根柳枝，教他在沙上寫。」岳母說，「寫滿了，一抹，又是新的。他說，娘，我寫得那麼好，抹掉多可惜。我說，抹掉了，還會寫，才是你的。」	"We couldn't buy paper and brushes then; so I carried home a basket of sand from the river, and broke him a willow twig, and taught him to write on that," says Mother Yue. "When it was full one wiped it, and it was new again. What a pity, Mother, he said, I wrote that so well. If you can write it again when it's wiped away, I said, then it's yours."
 「那時候，倒是最和氣的一天。」她摸摸自己長回來的頭髮，「我開店的，記得每個人說話的樣子。你去殿前站一站，今天國王叫大家又戴上帽子紀念，看你不看頭髮，分不分得出，誰是國王。」	"And yet it was the friendliest day we ever had." She strokes her hair, that has grown again. "I keep an inn, and know people by the way they talk. Go and stand before the hall. The King has had them all shave today, in memory of it. See if you can tell, without any hair, which is the King."
 「那時候，我們還是對頭，」黑臉的說，「打了一天，分不出來。他說，這樣罷，你站著給我打，我站著給你打，誰倒了，誰輸。我說好，我先打。三鞭！」他有點不好意思，「我以為他會躲的。」	"We were enemies then," says the black-faced one. "We had fought all day, and neither was the better. Let's do it so, he said: you stand still for me, and I for you, and whoever falls has lost. Good, I said, and I go first. Three of them!" He is a little ashamed. "I thought that he'd dodge."
+「那會很累。」老人說，「有個人答應了一句話，六次出兵，累死在帳裡。」你說你知道，你問過他。「他後悔嗎？」你搖搖頭。老人點點頭：「那就好。答應的時候，慢一點。」	"That will be tiring," says the old man. "There was one who made a promise, marched to war six times for it, and died of weariness in his tent." You say you know that story. "Did he regret it?" You shake your head. The old man nods. "Good. Then be a little slow to promise."
 「那格漏雨。」你說。他蹲下來，跟你一樣高：「漏雨的地方，怎麼反而最乾淨？」你答不出來，臉紅了。他笑笑，沒有再問。	"It lets in the rain there," you say. He squats down, and is of your height. "How is it," he says, "that it's cleanest just where it rains in?" You cannot tell him, and turn red. He smiles, and does not ask again.
 「那條白魚！三更半夜把我騙出建康，弄得我回不了家，只好上山。」	"That white fish! He got me out of Jiankang in the dead of night and saw to it that I could not go home. So up the mountain I went."
 「那條船坐得下十二個。」他看著地上的柴，「我砍斷繩子的時候，船上只有六個。水來得太快了。我划出去，聽見後面有人在叫。我沒有回頭。」他從懷裡摸出一個拴船的鐵環，繩子的斷頭還在上面，「六個空位，我天天數。」	"That boat held twelve." He looks at the wood on the ground. "When I cut the rope there were only six in it. The water came so fast. I pushed off, and heard people calling behind me. I did not look back." From inside his coat he brings out a mooring ring with the cut end of the rope still on it. "Six empty seats. I count them every day."
@@ -5781,6 +5847,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 一片葉子掉在水面上，連轉都沒有轉，就沉下去了。河上只有沙在走，一片往東，一片往西。	A leaf drops on the water, and goes down without so much as turning. On the river only the sand moves, one patch to the east, and one to the west.
 一片開闊的草地，風吹過時草浪一層層地推開。	A wide stretch of grass. When the wind blows, the grass rolls away in waves.
 一片青色的原野，靜得聽不到一點聲音，像在夢裡一樣。	A green plain, so still not a sound can be heard, as if in a dream.
+一生	What It Was For
+一生　{0}/{1}	Lives {0}/{1}
 一百五十步外，一箭射中畫戟的小枝，兩家就都收了兵。最好的一箭，誰也沒有傷到。	At a hundred and fifty paces one arrow struck the small blade of the halberd, and both armies went home. The best shot of all hurt nobody.
 一百五十步，不多不少。從這裡看，戟上的小枝比一根針還細。你忽然明白，他賭的不是箭法，是誰敢不信他。	A hundred and fifty, no more and no less. From here the little blade is finer than a needle. You see now that he was not staking his aim, but who would dare to doubt it.
 一百位花神都投了胎，做了女孩子。百花仙子，生在嶺南一個姓唐的秀才家裡。	The hundred spirits of the flowers were born again as girls. She who ruled them came into the house of a scholar named Tang, in the far south.
@@ -6816,6 +6884,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 主母掩嘴一笑：「我那三個女兒，真真、愛愛、憐憐，客官要哪一個？」說著，屏風後一陣輕笑。	She laughs behind her hand: 'My three daughters, Zhenzhen, Aiai and Lianlian: which would you have, sir?' Soft laughter comes from behind the screen.
 主母笑道：「客官遠來辛苦，留下歇一宿吧。」	She smiles: 'You've come far, sir. Stay the night.'
 主燈	chief lamp
+主燈已經滅了。諸葛亮叫你不要點，坐到他旁邊來。	The main lamp is out. Zhuge Liang tells you not to light it, and to come and sit beside him.
 主燈滅了。姜維拔出劍，紅著眼睛走向魏延	The middle lamp is out. Jiang Wei draws his sword and walks towards Wei Yan, red-eyed
 主簿從凳子上坐了起來：「太早，太早。外面的人還沒有來得及哭。」他又躺了回去。	The secretary sits up on his stools. "Too soon, too soon. The people outside haven't had time to weep." He lies down again.
 主簿把兩張凳子併在一起，躺了上去，蓋上官服。	The secretary pushes two stools together, lies down on them, and covers himself with his robe.
@@ -7020,6 +7089,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 五位叔叔|桅杆	My uncles|The mast
 五位爺要進京請罪，大爺說，做錯了事，就要自己走進去。一路上五爺走在最後面，低著頭，踢石子。到了開封府門口，展爺親自出來接，看見五爺，先說：「五弟，一路辛苦。」五爺看看天，看看地，說：「……還好。」	The five masters were going to the capital, to ask for their punishment. If one has done wrong, said the eldest, one must walk in by oneself. All the way the fifth came last, with his head down, and kicked at stones. At the gate of the court Master Zhan himself came out to receive you. "You've had a tiring journey, brother," he said when he saw the fifth. The fifth looked at the sky, and looked at the ground. "...Not so bad," he said.
 五個人的島，圖上只站得下前面三個。	An island of five, but the picture only has room for the first three.
+五個人的答案	Five Answers
 五個人裡，先說大哥。	Of the five, the eldest first.
 五個兄弟，還差一個二哥。	Of the five brothers one was still missing: the second.
 五個老和尚坐成一排，每個人把自己的饅頭掰了一小塊，放在一只空碗裡。「給他留的。」老和尚說，「他食量大。」	The five old monks sit in a row; and each breaks a small piece off his bun, and lays it in an empty bowl. "That's for him," says the old monk. "He has a great appetite."
@@ -7568,6 +7638,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 他叫人拿紙筆，給吳侯寫了信，薦魯肅接他的位子，又把眾將叫來，說：「不是我不想盡忠報國，是天命到了。」說完昏了過去，慢慢又醒過來，看著艙頂長嘆：「既生瑜，何生亮！」連叫了幾聲。那年他三十六歲。你收拾他的東西，枕頭底下壓著一隻錦囊，是諸葛亮當初給趙雲的，不知道他從哪裡找來，看過多少遍了。	He calls for paper and writes to the Marquis of Wu, naming Lu Su to follow him, and sends for his captains. "It's not that I would not serve to the end. My time is come." He faints, and slowly wakes, and looks up at the cabin roof and sighs: "Since you made Yu, why did you make Liang?" He cries it several times over. He was thirty-six. You gather up his things. Under the pillow is a brocade bag, one of those Zhuge Liang gave Zhao Yun. Where he came by it you do not know, nor how often he had read it.
 他叫你們都到寨外的壕溝裡趴下，旗子放倒，鼓不許響，一個人也不許露頭。然後他自己一個人，騎著馬，提著槍，立在大開的寨門外面。	He has you all lie down in the ditch outside, the flags laid flat, the drums silent, and not a head showing. Then he himself, all alone, sits his horse with his lance before the wide-open gate.
 他叫張遼回去問，曹公聽到前兩件，都笑著點頭；聽到第三件，搖頭說：「那我養他做什麼？」想了很久，還是答應了。二將軍先進城來，在兩位嫂嫂門前跪下，把話從頭說了一遍。甘夫人說：「二叔自己拿主意，不用問我們女人。」你站在旁邊，把那三件事，記在心裡，一件一件，記得很牢。	He sent Zhang Liao back to ask. At the first two Lord Cao smiled and nodded. At the third he shook his head. "Then what do I feed him for?" He thought a long time, and granted it. The Second General came first into the town and knelt at his sisters' door, and told them all of it. "It's for you to decide, Second Uncle," said Lady Gan. "You needn't ask us women." You stood by and learned the three things by heart, one by one, so as never to forget them.
+他叫智多星，算得到生辰綱，也算得到曾頭市。金聖歎說他奸得老實，肯承認自己在用計。	They called him the Resourceful Star. He could plan the birthday gifts and Zengtou. Jin Shengtan said he was crafty, but honest about it: he admitted he was scheming.
 他叫胡老兒拿筆，一句一句寫下來，王婆和那個婦人都說了，大家都畫了字。武大的靈牌在桌上，燈忽然暗了一下。你不敢再看，就跑到街上去了。	He has old Hu take a brush and write it down line by line. Mother Wang told it, and so did the woman, and they all signed. Wu the Elder's tablet is on the table. The lamp sinks for a moment. You dare not look any longer, and run out into the street.
 他吃了一顆，把另一顆遞給你，又縮了回來：「師父的東西，我犯錯就好，你不要。」兩顆都吃了。	He eats one, and holds out the other to you, and draws it back. "It's the master's. I'll be the one who does wrong, and not you." He eats them both.
 他吃了三碗，說：「那隻猴子的棒法真好。要不是這件事，倒可以交個朋友。」	He eats three bowls. "He's a fine hand with that staff, the monkey," he says. "If it weren't for this, one might have made a friend of him."
@@ -7731,6 +7802,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 他年若得報冤仇，血染潯陽江口。	If some year I may pay back what I am owed, blood shall dye the river-mouth at Xunyang.
 他年若得志，威鎮泰山東。	But let him have his day, some year to come: all east of Mount Tai shall go in fear of him.
 他年輕了，等他的人老了。那張長凳，她還是天天擦。	He grew young, and the one who waited for him grew old. She still wipes that bench every day.
+他弟弟打死老虎的故事，誰都會講。是誰把打虎的人養大的，很少有人提。	Everyone can tell how his brother killed the tiger. Hardly anyone mentions who brought up the man who did it.
 他張了張嘴，低頭在箱子裡找，找出一把小錘子，三根釘子。手抖得厲害，釘子掉了一地。	He opens his mouth, then bends to rummage in his box and comes up with a small hammer and three nails. His hands shake so badly that the nails go all over the ground.
 他張了張嘴，忽然笑了，笑得有點想哭。「老伯，」他說，把鍊子取下來，「我們一起走，不急。到了衙門，我跟大人說，是你自己來的。」	He opens his mouth; and suddenly laughs, and is near to crying. "Uncle," he says, and takes off the chain, "we'll walk there together. There's no hurry. And when we come to the court I'll say that you came by yourself."
 他張著嘴，眼睛亮得像那個月亮。「師兄，」他小聲說，「我不走了。」他把手上的繭，都忘了。	His mouth is open, and his eyes are as bright as that moon. "I'm not going, brother," he whispers. He has forgotten all the callus on his hands.
@@ -8016,6 +8088,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 他正要上船，你一把扯住他：「好大膽！黃蓋用苦肉計，闞澤下詐降書，你又來獻連環計，只怕燒不絕！瞞得過曹操，瞞不過我！」他嚇得魂都沒有了，回頭一看是你，才慢慢喘過氣來。	He is just stepping into his boat when you seize him. "What boldness! Huang Gai with his suffering flesh, Kan Ze with his false surrender, and now you with your chains, for fear they shouldn't all burn! You can fool Cao Cao, but not me!" His soul leaves him. He turns, sees that it is you, and slowly breathes again.
 他歪著頭想：「我還沒有長成啊。」「不急，」你說。太陽出來了。有兩個影子，一長一短，把剩下的四招打完了。	He tilts his head and thinks. 'But I haven't yet.' 'There's no hurry,' you say. The sun comes up. Two shadows, one long and one short, go through the last four moves.
 他歪著頭看了半天：「歪嗎？那就歪著。天，也不見得是正的。」你低頭穿針，手有點抖。	He puts his head on one side and looks for a long time. "Crooked? Then let it be. Heaven isn't so straight either." You bend down to thread the needle, and your hand is not quite steady.
+他死後，劉備一提起他就掉眼淚。後人常說，要是他活著守荊州，關羽也許不會敗。	After his death Liu Bei wept whenever his name came up. People often say that if he had lived to help hold Jingzhou, Guan Yu might not have been lost.
+他死的時候二十六歲。李白路過他葬的鸚鵡洲，寫詩說他「落筆超群英」。也有人說，他是自己找死。	He died at twenty-six. Li Bai passed Parrot Isle, where he is buried, and wrote that his brush outdid all the talents of his day. Others say he was asking for it.
 他殺過一莊子已經投降的人	He once killed off a manor that had already surrendered
 他每一步都先看師父的名字	Before each step he looks at his master's name
 他氣得叫人把樹砍了。後來天下都反了，他也不回去，天天喝酒，照著鏡子說，好一顆頭，不知道誰來砍它。你沒有等到那一天，夜裡，跟那個腳破了的女孩子一起，跑了。隔了很多年，你回到這裡，老樹根上，又發了新的枝子，開了花，不多。守花的，換了一個小道士。你走進院子，沒有再往前走。	He was furious, and had the tree cut down. Then all the empire rose; and he never went home, but drank every day, and looked in the mirror. "A fine head," he said. "I wonder who will cut it off?" You did not wait for that day. One night you ran away, with the girl whose feet had bled. Many years later you came back here. From the old root there were new shoots; and they were in flower, only a few. There was another Taoist to keep it, a young one. You came into the court; and went no nearer.
@@ -8642,6 +8716,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 何懼	why fear
 何觀察點點頭：「是個孝子。」你又給他換了一泡好茶，問他濟州府的事，問他路上的事，問他家裡幾口人。你這輩子沒有這樣話多過。	Inspector He nods. "A good son." You make him a fresh pot of the best, and ask about Jizhou, and about the road, and how many he has at home. Never in your life have you talked so much.
 何足畏	what is there to fear
+何進	He Jin
 何進整了整衣冠就要走。主簿陳琳攔在馬前：「這道詔書，一定是十常侍的計，去不得！」袁紹也說：「事情已經洩漏了，將軍還要進宮？」何進笑道：「這是小孩子的見識。我掌天下大權，他們敢怎麼樣？」	He Jin straightens his robes to go. His secretary Chen Lin stands before the horse. "That summons is a trick of the eunuchs. You mustn't go!" "The plan is out," says Yuan Shao, "and you'd still go in?" He Jin laughs. "You talk like children. I hold all the power in the empire. What would they dare do to me?"
 佛祖微笑道：「五個人走了十四年，十萬八千里，每個人都只問我一件事。師父問經。八戒問有沒有飯吃。沙僧什麼都沒有問。那匹馬在旁邊低著頭。只有猴子問：『頭上這個箍，可以拿下來了吧？』我叫他自己摸一摸。」	The Buddha smiles. "Five of them walked fourteen years, a hundred and eight thousand li, and each asked me one thing only. The master asked for the scriptures. Eight Vows asked if there was anything to eat. Sandy the monk asked nothing. The horse hung its head. Only the monkey said: This band on my head, can it come off now? I told him to feel for himself."
 佛祖看著殿外的長階，微微一笑：「他們把經送到了長安，今天要回來了。來的時候走了十四年，回來，只要一陣風。」座下有人問，為什麼不一開始就用風送他們去？佛祖說：「經，本來就在這裡，一卷也沒有少過。要走過來的，是人。」他停了停，「有一個，頭上戴著一樣東西，戴了很久。他大概還沒有發覺。」	The Buddha looks out at the long steps before the hall, and smiles a little. "They have brought the scriptures to Chang'an, and will be back today. Coming here took them fourteen years. For the way back one wind is enough." Why were they not sent upon a wind to begin with, asks one below. "The scriptures were always here," says the Buddha, "and never a scroll was missing. It was the men who had to come." He pauses. "There is one who has worn something on his head for a long time. I think he has not noticed yet."
@@ -8796,6 +8871,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你們保正晁蓋，是東溪村的富戶，不娶妻，只愛打熬筋骨，來投奔他的好漢，都留在莊上住。前天雷都頭在靈官廟的供桌上捉到一個赤條條睡覺的大漢，保正認他做外甥，放了。那人叫劉唐，鬢邊一搭朱砂記，說是有一套富貴，特地送來給他。	Your headman Chao Gai is the rich man of East Brook Village. He never married, and cares only to keep his body hard, and any bold fellow who comes to him may stay. Two days ago Constable Lei took a big man whom he found asleep, stark naked, on the altar of the temple. The headman said it was his nephew, and had him let go. His name is Liu Tang, with a cinnabar mark at his temple, and he has brought him a fortune, he says.
 你們元帥叫孔宣，原來是三山關的總兵，天子派他來擋住姜子牙。他不愛說話，一個人一匹馬，走到陣前，背後五道光，青黃赤白黑，像一把扇子，往前一刷，對面的人，就沒有了。刷完了，他回營，光一抖，掉在地上，叫你綁起來。	Your marshal is Kong Xuan. He was commander at Three Mountain Pass, and the Son of Heaven sent him to stop Jiang Ziya. He does not talk much. He rides out alone before the armies, with five lights behind him, blue, yellow, red, white and black, like a fan; and when he sweeps them forward the man across from him is gone. Then he rides home, and shakes the lights, and whoever it is falls to the ground; and you are to tie him up.
 你們兩個一起飛在半空。「咦，」那人搔搔頭，「打重了。」一個筋斗，不見了。\n白衣老人捂著胸口，隔著風朝你喊：「還是沒有打完！下一回，你得自己走上來！」\n你想答他，低頭一看，腳下的雲給那根棍子捅了個大洞。你往下掉。	The two of you fly through the air together. "Oh," says he, scratching his head, "too hard." One somersault, and he is gone.\nThe old man in white clutches his chest and shouts to you through the wind: "Still not finished! Next time you must walk up here yourself!"\nYou want to answer, and look down: the staff has knocked a great hole in the cloud under your feet. You fall.
+你們兩個一起飛在半空。「咦，」那人搔搔頭，「打重了。」一個筋斗，不見了。\n白衣老人捂著胸口，隔著風朝你喊：「還是沒有打完！下一回，你得自己走上來！先想清楚，你這一生，為的是什麼！」\n你想答他，低頭一看，腳下的雲給那根棍子捅了個大洞。你往下掉。	The two of you fly through the air together. "Oh," says he, scratching his head, "too hard." One somersault, and he is gone.\nThe old man in white clutches his chest and shouts to you through the wind: "Still not finished! Next time, you'll have to walk up here yourself! And first think it over: this life of yours, what is it for?"\nYou want to answer, and look down: the staff has knocked a great hole in the cloud under your feet. You fall.
 你們兩個不說話，看太陽從這座山走到那座山。有一隻松鼠跑到他禪杖上，他動也不動，讓牠坐著。你想，這個人殺過很多人，可是松鼠不怕他。	The two of you do not speak, and watch the sun go from this hill to that. A squirrel runs up on his staff. He does not stir, but lets it sit. This man has killed very many, you think; and yet the squirrel is not afraid of him.
 你們兩個商量著畫。她說要畫樹，你說柿子要畫熟的。她畫門，畫完了看一看，又添了兩筆。門是開著的。	You draw it together. She wants the tree, and you say that the persimmons ought to be ripe ones. She draws the door, looks at it, and adds two strokes. The door is open.
 你們兩個手都很笨，縫到半夜。「這樣夠不夠？」他問。你說，再大一點罷，他走了很多路。縫好了，他把鞋子貼在臉上，貼了一會兒，好像裡面還有腳。	You have clumsy hands, both of you, and sew until midnight. "Is it enough?" he asks. A little larger, you say; he has walked a great deal. When it is done he holds the shoes against his face for a while, as if there were feet in them still.
@@ -9011,12 +9087,14 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你唸得很慢。洞裡那位聽著，小聲問：「平仄……還對嗎？」你說對。他高興得搓了搓手，忽然想起自己是妖怪，趕緊把臉板了起來。	You read it slowly. The one inside listens, and asks in a small voice: 'The tones... are they right?' You say they are. He rubs his paws with pleasure, then remembers he is a monster and puts on a stern face.
 你唸錯了一個字。帳外站崗的兵笑了：「先生，您這是要我們打誰？」	You get one word wrong. The sentry outside laughs. "And whom do you want us to fight, sir?"
 你唸：「我聽你的話，來了敦煌。沒有聽我娘的話。你走的那天，說很快。女兒會走路了，會說話了，問我爹是什麼樣子，我說眉毛斷了一截。今年沒有鹽，我們替人放羊。我寧可嫁給一隻狗，也不要嫁給你。」你停了一下，底下還有一行，很小：「你冷不冷？」他蹲了下去，用袖子蓋住臉。	You read. "I did as you told me, and came to Dunhuang. I did not do as my mother told me. The day you went you said it would be soon. Our daughter can walk now, and can talk, and asks what her father looks like. He has a gap in his eyebrow, I say. There is no salt this year, and we mind sheep for other people. I had rather be a dog's wife than yours." You stop. There is another line below, very small. "Are you cold?" He squats down, and covers his face with his sleeve.
+你問{0}：「{1}」	You ask {0}: "{1}"
 你問他叫什麼名字，他說姓展。後來江湖上說起南俠，說得好像三頭六臂。你總是說，不是的，他就是一個會把麵放涼的人。他後來每次路過，都進來坐。今天他又來了，坐在老位子上，你茶剛泡好。	You asked his name. It was Zhan, he said. When people talk of the Southern Hero now it is as if he had three heads and six arms. Not at all, you always say. He's just somebody who lets his noodles grow cold. He has come in to sit ever since, whenever he passes. He is here again today, in his old place. The tea is just made.
 你問他家在哪裡，娘叫什麼，家裡養幾隻雞。說到第三隻雞的名字，箭頭出來了。「小花。」他說，「……咦？」	Where is his home, you ask him; and what is his mother's name; and how many hens have they? At the name of the third hen the arrowhead is out. "Spotty," he says. "... Eh?"
 你問他是做什麼的。他眼睛就亮了：「選文章的。書店裡賣的那些，是我批的。」他說起文章來，說個不停，說哪一句好，為什麼好，說得口水都出來了，肚子餓，好像也忘了。	What does he do? you ask. And his eyes light up. "I select essays. Those that they sell in the bookshops, with notes, are mine." When he speaks of essays he cannot stop: which line is good, and why it is good; and he grows so eager over it that he seems to have forgotten his hunger.
 你問他為什麼不辯。「哥哥心裡糊塗了，我要是爭，就是要他的命。」他說，「讓我想個辦法，讓他自己明白。」他在附近找了一間客店住下，沒有走遠。	Why does he not defend himself, you ask? "My brother's mind is clouded. If I argued it would be the death of him," he says. "Let me find a way for him to see it by himself." He took a room at an inn close by, and did not go far.
 你問旁邊的人。他說：「夠他再累十二年。」你們都沒有再說話。風從渭水那邊吹過來，涼涼的，有稻子的味道。	You ask your neighbour. "Enough for him to wear himself out twelve years more," he says. After that you neither of you speak. The wind comes over from the Wei River, cool, and smells of ripe grain.
 你問起「{0}」。	You ask about "{0}".
+你問過要走的人了。有人為自己，有人為別人，有人到最後才知道為錯了。\n一個人的答案只夠他自己用。多問幾個，再看看哪些話，你也說得出口。	You have asked someone at the end. Some lived for themselves, some for others, and some learned only at the last that they had lived for the wrong thing.\nOne person's answer is only enough for that person. Ask a few more, and see which words you could say yourself.
 你問：「疼嗎？」他吐出木棍：「你還沒有拔呢，問什麼？」箭頭已經在你手裡了。他過了一會兒才發現，哇的一聲，哭了出來。	"Does it hurt?" you ask. He spits out the stick. "You haven't pulled it yet; what are you asking for?" The arrowhead is in your hand already. It is a moment before he notices; and then he bursts out crying.
 你喊了。後面也有人喊，喊的人越來越多。龍王聽見了，沒有看你們。他聽見了，回頭看了看你，拍拍口袋，是空的，有點不好意思。	You cry it, and somebody behind you does too, and more and more. The Dragon Kings hear it, and do not look. He hears it, and turns to look at you, and pats his pocket. It is empty. He seems a little ashamed.
 你喊了。那人停了一停，說：「俺不怕。」又走了。老太太問：「兒，他說什麼？」「沒什麼，娘，他說嶺上有水。」	You shout it. The man stops for a moment. "I'm not afraid," he says, and goes on. "What did he say, son?" asks the old woman. "Nothing, mother. He says there's water up there."
@@ -9157,6 +9235,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你夢見家裡的稻田。醒過來，臉上一片一片的，是樹葉的影子。蟬叫得很響，一點風也沒有。你想，要是有風就好了。	You dream of the rice fields at home. When you wake the shadows of the leaves lie in patches on your face. The cicadas are very loud, and there is not a breath. If only there were some wind, you think.
 你夢見自己也是客人，坐在末席，沒有人趕你走。這是你在天上一千年，睡得最好的一次。	You dream that you are a guest too, at the lowest table, and nobody sends you away. In a thousand years in heaven it is the best sleep you have had.
 你夢見華山的雲臺峰上，有個白衣老人跟你打一場三十年的架。沒有打完，你就醒了。他喊：「下一回，你得自己走上來！」\n醒來，沒有人認得你，你也什麼都沒有。可是胸口還在疼，那一場是真的。\n你要做的事只有一件：走上雲臺峰，把它打完。只是現在的你，連一隻野狗都打不過。先在青石鎮站穩腳步。	You dreamt of Yuntai Peak on Mount Hua, where an old man in white was fighting you in a bout thirty years old. You woke before it was finished. He shouted: "Next time, you'll have to walk up here yourself!"\nYou woke with nothing, and nobody here knows you. But your chest still hurts. That bout was real.\nThere is one thing for you to do: climb Yuntai Peak, and finish it. Only, as you are now, you couldn't beat a stray dog. Find your feet in Qingshi Town first.
+你夢見華山的雲臺峰上，有個白衣老人跟你打一場三十年的架。沒有打完，你就醒了。他喊：「下一回，你得自己走上來！先想清楚，你這一生，為的是什麼！」\n醒來，沒有人認得你，你也什麼都沒有，那句話你更答不出來。\n你要做的事只有兩件：走上雲臺峰，把那一場打完；上去以前，找到你的答案。只是現在的你，連一隻野狗都打不過。先在青石鎮站穩腳步。	You dreamt of Yuntai Peak on Mount Hua, where an old man in white was fighting you in a bout thirty years old. You woke before it was finished. He shouted: "Next time, you'll have to walk up here yourself! And first think it over: this life of yours, what is it for?"\nYou woke with nothing. Nobody here knows you, and you have no answer to that question.\nThere are two things for you to do: climb Yuntai Peak and finish the bout, and before that, find your answer. Only, as you are now, you couldn't beat a stray dog. Find your feet in Qingshi Town first.
 你大叫：「{0}」	You shout: "{0}"
 你大聲把鹽商騙婚的事說了一遍，堂下看熱鬧的人都嚷起來。管家漲紅了臉，戴著戒指的手指著你，半天說不出話。知縣皺眉道：「既是良家女子，豈可逼她為妾？」	You tell aloud how the salt merchant tricked her into it, and the crowd below begins to shout. The steward goes red, a ringed finger pointing at you, and cannot get a word out. The magistrate frowns: 'If she is a free woman, how can she be forced to be a concubine?'
 你太累了，躺下就睡著了。夢裡好像有人在煮東西，很香。你還在夢裡想，今天不是沒有菜了嗎？	You are so tired that you are asleep as you lie down. In your dream somebody is cooking, and it smells so good. But there was nothing left today, you think, still dreaming.
@@ -9929,6 +10008,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你站在江湖的頂上了。這裡風很大，膝蓋有一點疼。武功能走的路，走到這裡為止。前面要是還有路，就不是用腳走的了。你忽然想起一場很久以前的夢：雪，雲，一桿槍，華山的雲臺峰。	You stand on the top of the rivers and lakes. It is very windy up here, and your knees ache a little. This is as far as martial arts can walk. If there is a road beyond, it isn't one for the feet. All at once you remember a dream of long ago: snow, clouds, a spear, and Yuntai Peak on Mount Hua.
 你站在燈籠底下，看了很久，小聲說了一個字。旁邊有人聽見了，大喊：「她猜中了！」一把就把你拉到桌子上去坐。你這輩子，第一次坐在那裡，有人替你倒茶。	You stand beneath a lantern for a long time, and say one word, very low. Somebody has heard. "She's guessed it!" she shouts; and pulls you down to sit at the table. For the first time in your life you sat there; and somebody poured out tea for you.
 你站在牠面前，把那句話說了出來。海風停了一下。那塊礁石慢慢睜開一隻眼睛，比你整個人還大，看了你很久。然後牠輕輕點了一下頭，整座島跟著沉了一寸，又浮了起來。	You stand before it and say the words. The sea wind stops for a moment. Slowly the rock opens one eye, larger than the whole of you, and looks at you for a long time. Then it gives a small nod. The whole island sinks an inch with it, and rises again.
+你站在華山腳下，抬頭看。風聲跟夢裡一樣。\n這一回，你是自己走來的。白衣老人在雲臺峰的丹房門口等你。他會問你那一句，你一路上問別人的那一句。	You stand at the foot of Mount Hua and look up. The wind sounds just as it did in the dream.\nThis time you came on your own feet. The old man in white is waiting for you at the door of the elixir house on Yuntai Peak. He will ask you that question, the one you have been asking everybody along the way.
 你站在華山腳下，抬頭看。風聲跟夢裡一樣。\n這一回，你是自己走來的。白衣老人在雲臺峰的丹房門口，還在等你。	You stand at the foot of Mount Hua and look up. The wind sounds just as it did in the dream.\nThis time you came on your own feet. The old man in white is still waiting for you, at the door of the elixir house on Yuntai Peak.
 你站在那裡想了一會兒。桃子的汁水從你手指上滴下來，很甜。你還沒有想出來，天已經有一點晚了。	You stand there and think. The juice drips from your fingers, and is sweet. You have not thought of it yet when it is already growing a little late.
 你站在門外，不讓人走近。裡面說話的聲音很低，說了很久。有一次，你聽見大人問：「可有憑據？」	You stand outside, and let nobody come near. They speak very low within, and for a long time. Once you hear the lord ask: "Is there any proof?"
@@ -10311,6 +10391,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你退得太急，踩到後面人的腳。那個人說：「別擠。」他的牙在打架。你們互相看了一眼，誰也沒有笑誰。	You go so fast that you tread on the man behind. "Don't push," he says, his teeth chattering. You look at each other, and neither laughs.
 你送他下山。走到半路，他說：「我在梁山，跟他們七個人發過誓的。」又說：「可是我回來看我娘，就不想走了。」風吹著松樹。你不知道他是在跟你說，還是在跟自己說。	You go down with him. "On Mount Liang I swore an oath with the seven of them," he says on the way. And then: "But I came home to see my mother, and did not want to go again." The wind goes through the pines. You do not know whether he is telling you or himself.
 你送半碗粥去。她接過來，先說：「放下，你也坐。」她吃得很慢，坐得很直，好像旁邊還站著人伺候。窯頂漏雨，你搬了幾塊瓦來補。	You bring her half a bowl of gruel. She takes it. "Put that down," she says first, "and sit too." She eats slowly, and sits very straight, as if there were people standing by to serve her. The roof lets in the rain, and you have brought some tiles to mend it.
+你這一生，為的是什麼？	This life of yours, what was it for?
 你這家店很小，十里八里都沒有人家，走夜路的看見燈，就進來坐坐。你見的人多，會看人：走路先看後面的，是欠了債的；坐下先看門的，是有仇家的。今天來了一個年輕人，穿藍的，進來先看的，是牆角那個咳嗽的老頭。	Your inn is small, and there is no other house for miles. Whoever walks by night and sees the lamp comes in to sit. You see many, and can read them. Who looks behind him as he walks is in debt; who looks at the door when he sits down has enemies. Today came a young man in blue. The first thing that he looked at was the old man coughing in the corner.
 你這家店，門前挑著一面旗，寫了五個字：三碗不過岡。你的酒雖然是村釀，比老酒還厲害，叫透瓶香，又叫出門倒，剛入口又醇又好喝，過一會兒就倒了。近來岡上又出了一隻大蟲，傷了三二十個人。今天晌午，進來一個大漢，拿著哨棒。	Before your inn hangs a flag with five characters: Three Bowls and Not Over the Ridge. Yours is only village brew, but stronger than old wine. It is called Scent Through the Bottle, and also Down at the Door. It goes in mild and sweet, and a little later one is on the ground. And of late there is a tiger on the ridge that has hurt twenty or thirty people. At noon today a big fellow comes in with a cudgel.
 你這間茶坊對著縣衙，什麼人來辦什麼事，你都看得見。今天巳牌時分，縣官退了早衙，外面靜靜的，來了一個從濟州府來的緝捕使臣，姓何，一臉的汗，坐下就問：「今天當值的押司是哪一位？」你一指：「那邊來的就是。」	Your tea house faces the yamen, and you see who comes about what. Toward noon today, the morning court over and all quiet outside, comes a thief-catcher from Jizhou named He, his face all sweat, and asks as he sits down: "Which clerk is on duty today?" You point. "There he comes."
@@ -11256,8 +11337,10 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 其他人	Others
 其狀如牛，蝟毛。打它的時候，你的手比它先疼。	Shaped like an ox, with a hedgehog's quills. When you hit it, your hand hurts first.
 其皮可為甲	Its Hide Makes Armor
+典韋	Dian Wei
 典韋|雙戟|宛城	Dian Wei|the halberds|Wancheng
 典韋手下的一個軍士，今晚輪到你守寨門	one of Dian Wei's men; tonight it is your turn at the camp gate
+典韋靠在寨門上，沒有倒。門外的人還是不敢過來。	Dian Wei leans against the camp gate. He has not fallen, and the men outside still dare not come near.
 冀城裡賣藥的，跟姜家是鄰居	a herb seller in Jicheng, and neighbour to the Jiangs
 冀州	Jizhou
 冀州侯府	The Marquis's Mansion
@@ -11284,6 +11367,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 再做一次	Do it again
 再到故事發生的地方（座標 {0}），回到那一天，親身走一遍	Then go to where it happened ({0}), back to that day, and live through it
 再到故事發生的地方（座標 {0}），在夢裡回到那一天，親身走一遍	Go to where it happened (coordinates {0}); there, in a dream, you may go back to that day and live through it
+再到那裡（座標 {0}）做夢，夢的最後，還有人可以問：「{1}」	Go back there ({0}): at the end of the dream there is someone to ask: "{1}"
 再告	once more
 再告一次	Bring your case once more
 再問 AI	Ask the AI too
@@ -11302,6 +11386,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 再檢查一次刀口	Look over the edges once more
 再求她上馬	Beg her again to mount
 再看	look again
+再看一次	Read again
 再穩一點。	A steadier hand.
 再等一等	Wait a little
 再給他一個梨	Give him another pear
@@ -11862,12 +11947,14 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 劉備得了西川。孫權說：你有了家，借我的荊州，該還了吧？	Liu Bei had the Riverlands. You have a home now, said Sun Quan; and what about Jingzhou, which you borrowed from me?
 劉備投奔荊州劉表，屯兵新野。劉表的妻舅蔡瑁想害劉備，在宴席上埋伏刀斧手。劉備察覺，騎上的盧馬從西門逃出，前面卻是數丈寬的檀溪。他急叫『的盧，今日妨吾矣』，那馬竟一躍三丈，飛身過了檀溪。	Liu Bei took refuge with Liu Biao of Jingzhou and camped at Xinye. Liu Biao's brother-in-law Cai Mao wished him dead and hid axemen at a banquet. Liu Bei sensed it and fled by the west gate on his horse Dilu, only to find the Tan stream, many yards wide, before him. 'Dilu, today you will be my ruin!' he cried, and the horse leapt thirty feet and flew across.
 劉備撥給你一隊人馬，又交給你一包引火之物。	Liu Bei assigns you a company of men and hands you a bundle of tinder.
+劉備早就勸過他：你天天打人，又把他們留在身邊，這是惹禍。陳壽說他「暴而無恩」。戲臺上的人卻最愛他，說他粗，也說他真。	Liu Bei had warned him: "You flog men daily and keep them at your side. You're asking for trouble." Chen Shou called him harsh and without kindness. Yet theatergoers love him best: rough, they say, and true.
 劉備暫時寄身曹營，接了國舅董承的衣帶詔，暗中密謀除曹，表面上卻天天在後園種菜。一日曹操請他青梅煮酒，問天下誰是英雄，說『今天下英雄，惟使君與操耳』。劉備嚇得筷子落地，正好天上打雷，便推說怕雷，掩飾了過去，不久借機帶兵離開了許都。	Sheltering under Cao Cao, Liu Bei had secretly received the emperor's girdle edict from Dong Cheng and was plotting against Cao, while outwardly he tended a vegetable garden. One day Cao Cao invited him to green plums and warm wine and asked who in the world were heroes: 'The only heroes in the world today are you and I.' Liu Bei dropped his chopsticks in fright; thunder rolled just then, and he passed it off as fear of thunder. Soon after he found a pretext to lead troops out of Xudu.
 劉備有了徐州，收留了沒處去的呂布。天子那邊，李傕和郭汜自己打了起來，沒有人看著他了。	Liu Bei had Xuzhou now, and took in Lü Bu, who had nowhere to go. As for the emperor, his two jailers had fallen out and were fighting each other, and nobody was watching him.
 劉備為兩個弟弟報仇，起兵七十五萬伐吳，連勝數陣。孫權起用書生陸遜，眾老將不服。他只守不戰，從春天守到六月，蜀兵熬不過暑氣，把四十多座營寨移進樹林，連綿七百里。陸遜說：是時候了。每人帶一把茅草，順風放火，一夜之間七百里都燒了起來。劉備由趙雲救出，退進白帝城，身邊只剩一百多人。	To avenge his two brothers Liu Bei marched on Wu with seven hundred and fifty thousand men, and won battle after battle. Sun Quan gave the command to a scholar, Lu Xun, and the old generals grumbled. He held his lines and would not fight, from spring until the sixth month. The men of Shu could not bear the heat, and moved their forty camps under the trees, for seven hundred li. Now, said Lu Xun. Every man took a bundle of thatch, and the wind was right, and in one night it was all on fire. Zhao Yun brought Liu Bei off to Baidi with little more than a hundred men.
 劉備營裡的親兵，跟著他去送軍師	a guard of Liu Bei's, gone with him to see the strategist off
 劉備病重，在這裡託孤給諸葛亮。	Here the dying Liu Bei entrusted his son to Zhuge Liang.
 劉備聽說臥龍諸葛亮隱居隆中，帶著關羽、張飛去請。第一次童子說先生出門了；第二次頂著大雪再去，又沒見到；第三次先生正在午睡，劉備在階下靜靜站著等他醒來。諸葛亮被他的誠意打動，出山輔佐，說出三分天下的隆中對。	Liu Bei heard that the Sleeping Dragon, Zhuge Liang, lived hidden at Longzhong, and went with Guan Yu and Zhang Fei to ask him to serve. The first time the boy said the master was out; the second time they came through heavy snow and still missed him; the third time the master was napping, and Liu Bei stood quietly below the steps until he woke. Moved by such sincerity, Zhuge Liang came out to serve him, and laid out his plan to split the empire in three.
+劉備臨死前就說過，馬謖「言過其實，不可大用」。他死的時候，史書說，十萬大軍都為他流淚。	Before he died, Liu Bei had said that Ma Su's words went beyond his deeds, and he should not be given great tasks. When he was executed, the records say, a hundred thousand soldiers wept for him.
 劉備被曹操打敗，兄弟三人失散。關羽保護著兩位嫂嫂困在下邳城外的土山上，張遼前來勸降。關羽約下三事：降漢不降曹；兩位嫂嫂要好生奉養；一旦知道劉備下落，不管千里萬里，便要辭去。曹操一一答應，對關羽三日一小宴、五日一大宴，關羽始終不動心。	Cao Cao routed Liu Bei, and the three brothers were scattered. Guan Yu, guarding his two sisters-in-law, was trapped on Tushan hill outside Xiapi, and Zhang Liao came to urge surrender. Guan Yu set three terms: he would surrender to the Han, not to Cao; his sisters-in-law must be cared for; and the moment he learned where Liu Bei was, he would leave, however far away. Cao Cao agreed to all, and feasted him every few days, but Guan Yu's heart never moved.
 劉備討賊有功，只得了個安喜縣尉的小官。上任不久，督郵來巡察，索要賄賂不成，就想誣陷劉備。張飛大怒，把督郵綁在縣衙前的拴馬樁上，用柳條狠狠抽打。劉備掛了官印在督郵脖子上，與關、張棄官而去。	For his service against the rebels Liu Bei received only the petty post of sheriff of Anxi. Soon an inspector came, demanded a bribe, and when refused meant to frame him. Zhang Fei in a rage tied the inspector to the hitching post before the yamen and thrashed him with willow switches. Liu Bei hung his seal of office round the inspector's neck and left his post with Guan and Zhang.
 劉備起身相迎：「先生從何處來？請坐。」	Liu Bei rises to greet you: "Where do you come from, sir? Please sit."
@@ -12164,6 +12251,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 十三年的家書	A letter after thirteen years
 十九年，杖上的毛都掉光了。他問的是，她好不好。	After nineteen years, with no hair left on the staff, what he asked was: is she well?
 十二三歲，敲鐘輪到他，他就說肚子疼。	Twelve or thirteen. When it is his turn to ring the bell he has a stomach-ache.
+十二個人的答案	Twelve Answers
 十二個蒲團，坐出了十二個深深淺淺的窩。	Twelve cushions, with twelve hollows sat into them, some deep and some shallow.
 十二天到了，他沒有來。你到他家去，他和他太太坐在屋角，對著看，不說話。茅屋沒有冒煙。他九歲的兒子，躺在床上，睡得很沉，怎麼叫也不醒。地上那個盆子，是空的。	The twelve days were up, and he did not come. You went to his house. He and his wife sat in a corner, and looked at one another, and did not speak. There was no smoke from the hut. Their son, who is nine, lay on the bed in a deep sleep, and could not be waked. The bowl upon the floor was empty.
 十二字	Twelve Words
@@ -12337,6 +12425,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 南門外是鎮上進貨的大路。近來有山賊守在路口，挑擔的、趕集的都給搶過，貨進不來，鎮上人心惶惶。	The road beyond the south gate brings the town its goods. Lately a bandit has kept watch there and robbed carriers and market folk alike. Nothing gets in, and people are afraid.
 南門外有山賊攔路，路見不平，正是你這種人該管的事。	Bandits block the road outside the south gate. Righting wrongs on the road is just the thing for someone like you.
 南門山賊	Bandit at the south gate
+南闕的天剛亮。曹髦倒在車前，劍還在手裡。	Dawn at the southern gate. Cao Mao lies before his carriage, the sword still in his hand.
 南陽宛城的市集，天還沒亮，賣菜的、賣羊的已經擺開了攤子。	The market of Wancheng in Nanyang; it's not yet dawn, and the vegetable and sheep sellers have already set out their stalls.
 南陽郊外	Nanyang Outskirts
 南陽郊外的田野。	Fields outside Nanyang.
@@ -12976,6 +13065,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 呂布沒有地方去，是劉備收留了他。他趁張飛喝醉，反過來奪了徐州，叫劉備去住旁邊的小沛。現在袁術派紀靈帶三萬大軍來打小沛，先給呂布送來二十萬斛米，叫他別管。劉備也寫了信來求救。呂布把兩封信看了一遍，說：「小沛亡了，下一個就是我。可是米也收了。」他想了想，把兩個人都請來喝酒。	Lü Bu had nowhere to go, and Liu Bei took him in. While Zhang Fei lay drunk he turned and seized Xuzhou, and sent Liu Bei off to little Xiaopei next door. Now Yuan Shu has sent Ji Ling with thirty thousand men against Xiaopei, and two hundred thousand measures of rice to Lü Bu to look the other way. Liu Bei has written too, for help. Lü Bu read both letters. "If Xiaopei goes, I'm next. But I've taken the rice." He thought a while, and invited them both to drink.
 呂布誅董卓	Lü Bu Kills Dong Zhuo
 呂布退進關去，不出來了。關裡頭，董卓在想另一件事。	Lü Bu went back behind the pass, and did not come out. Behind it Dong Zhuo was thinking of something else.
+呂布還綁著，繩子勒得很緊。他聽見你問，抬起頭來。	Lü Bu is still bound, the ropes very tight. He hears your question and looks up.
 呂方	Lü Fang
 呂方仰慕溫侯，打了一頂一樣的。他說，戴著它，手就不會抖。	Lü Fang admires the Lord of Wen, and had one made just like his. With it on, he says, his hand does not shake.
 呂方喊道：「那位帶弓的朋友！你手要是穩，站在山下，一箭把那團絨絛射斷了！別射著我的馬！」	Lü Fang shouts: 'You there with the bow! If your hand's steady, stand below and shoot through that knot! And mind my horse!'
@@ -13012,6 +13102,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 呂翁收回枕頭，淡淡地說：「人生之適，亦如是矣。」你呆了半晌，好像有什麼東西放下了，心裡一片清明。「我有一套清心的口訣，你要學，我便教你。」	Lü Weng takes the pillow back and says mildly: "Such are the pleasures of a life." You sit stunned a long while; something seems to have been set down, and your heart is clear. "I have a formula for a clear heart. If you want to learn it, I'll teach you."
 呂翁望著灶上的蒸籠，輕輕地說：「黃粱快熟了。」	Lü Weng watches the steamer on the stove and says softly: "The yellow millet's nearly done."
 呂翁閉著眼，好像睡著了，嘴角卻帶著笑。	Lü Weng sits with eyes closed as if asleep, yet with a smile at the corner of his mouth.
+呂蒙	Lü Meng
 呂蒙白衣渡江	The Men in White Cross the River
 呂蒙看見荊州沿江烽火臺嚴密，便裝病辭職，薦年輕沒有名聲的陸遜代替。陸遜寫了一封極其卑下的信去，關羽看完大笑，把荊州的兵調去打樊城。呂蒙把精兵藏在船艙裡，搖櫓的都穿商人的白衣，晝夜趕路，騙過烽火臺，一夜之間拿下荊州。他嚴令不許動百姓一草一木，同鄉借了人家一頂斗笠蓋鎧甲，也流著淚斬了。	Lü Meng saw how well the beacon towers along the river were kept. He pleaded illness and had Lu Xun put in his place, who was young and unknown. Lu Xun wrote a very humble letter, and Guan Yu laughed over it, and moved his men from Jingzhou to Fancheng. Lü Meng hid his best soldiers in the holds, with men in merchants' white at the oars. Day and night they came on, tricked the towers, and had Jingzhou in one night. Nobody was to touch so much as a straw. A man from his own village borrowed a rain hat to cover his armor, and Lü Meng wept, and had him beheaded.
 告別	farewell
@@ -13281,6 +13372,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 哥哥死在一個草人上，妹妹把金斗借了出來。	The brother died of a man of straw, and the sister lent out the golden dipper.
 哥哥狄大暑陣亡了，弟弟小滿一直沒有消息	The elder brother, Di Dashu, fell; of Xiaoman there was never any news
 哥哥的坐騎，是黑的，這一頭是牠的老祖宗。	The brother rode a black one. This is the forefather of its kind.
+哥哥說：「我們為的是活得像個人。從前打到一隻老虎，掉進財主的園子裡，他賴了去，還把我們關進死牢。是梁山的人來救的。」弟弟說：「後來有官做了，有錦襖穿了，想著該替朝廷、替宋江哥哥出一點力。爬山我們最會，就來了。」哥哥又說：「早知道，在山裡打獵也很好。」	The elder says, "We wanted to live like human beings. Once we shot a tiger, and it fell into a rich man's garden. He kept it, and had us thrown in the death cell. It was the men of Liangshan who got us out." The younger says, "Then we had posts, and brocade coats, and thought we ought to do something for the court, and for Brother Song Jiang. Climbing is what we do best, so we came." The elder says, "If we'd known, hunting in the hills was good too."
 哨	pipe up
 哨棒	cudgel
 哪一個是真的	Which of them is real?
@@ -13436,6 +13528,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 問{0}・別人	{0} · others
 問{0}有什麼事	Ask {0} what the matter is
 問{0}有沒有任務	Ask {0} for an errand
+問{0}：「{1}」	Ask {0}: "{1}"
 問一個過路的人	Ask a passer-by
 問一直看著北邊的婦人	Ask the woman who keeps looking to the north
 問一聲：奉先何在？	ask: where is Fengxian?
@@ -13445,6 +13538,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 問二將軍：「這麼晚了，還不睡？」	Ask him: "So late, sir, and not asleep?"
 問二老爺，信上寫什麼	Ask the younger what is in it
 問人（ai <問題>）：遊戲答不了的事，會交給身邊的人答。每個人只按自己的性情和見識回應，不懂的就是不懂；內容由 AI 產生，只是遊戲裡的回應，不可作真實參考	Asking people (ai <question>): what the game cannot answer is put to someone near you. Each answers by his own temper and wits, and does not know what he would not know. The words are made by AI, are only part of the game, and must not be taken as real information
+問他	Ask
 問他下半句要刻什麼	Ask what the other half is to say
 問他今年海上怎麼樣	Ask how the sea is this year
 問他信上寫什麼	Ask him what is in the letter
@@ -13868,6 +13962,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 嘆氣的，唱得真好	The one who sighs can truly sing
 嘆道：「先生與備素不相識……若是見過臥龍先生的人，備方敢相託。」	sighs: "You and I are strangers, sir... only with one who has met Master Sleeping Dragon would I dare trust this."
 嘉德殿	Jiade Hall
+嘉德門裡，何進一個人站著，手還按在沒有拔出來的劍上。	Inside the Jiade Gate He Jin stands alone, his hand still on the sword he never drew.
 嘉會門	Jiahui Gate
 嘩的一聲，繩子全落在地上。郭盛的嘴張得比你還大。過了好一會兒，他指著你：「……曹正！又是曹正！」	Whoosh, and the rope is all on the ground. Guo Sheng's mouth is open wider than yours. It is some time before he points at you. "... Cao Zheng! It's Cao Zheng again!"
 嘯	cry to
@@ -14462,6 +14557,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 在陳塘關總兵府，把那個肉球剖開	In the commander's house at Chentang Pass, cut open the ball of flesh
 在階前唸一遍封國的名字	read out the names of the new states
 在雲臺峰的山道上，老人問你一句話	On the path of Yuntai Peak the old man asks you something
+在雲臺峰的山道上，老人問你：「你這一生，為的是什麼？」	On the path of Yuntai Peak the old man asks you: "This life of yours, what is it for?"
 在靈臺頂上，他不肯下去	On top of the Spirit Terrace, he won't go down
 在靈隱寺的禪堂，坐在道濟坐過的蒲團上，不要說話	In the hall of the Lingyin Temple sit on Daoji's cushion, and do not speak
 在青石鎮的廣場上，抱抱那個孩子	On the square of Qingshi, hold the child
@@ -15056,7 +15152,14 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 夢中・你在一旁看著	Dreaming: you stand by and watch
 夢中・你是{0}	Dreaming: you are {0}
 夢回那一戰	Dream it again
+夢往前走了一段。呂蒙躺在公安的內殿裡，孫權在牆上鑿了個洞，天天來看他吃不吃得下飯。	The dream moves on. Lü Meng lies in the inner hall at Gong'an. Sun Quan has had a hole cut in the wall, and looks in every day to see whether he can eat.
+夢往前走了一段。囚車在往東京的路上，方臘的手腳都上了鐵鍊。	The dream moves on. On the road to the capital Fang La rides in a prison cart, chained hand and foot.
+夢往前走了一段。峴山底下，孫堅身上中了箭，靠著一塊石頭坐著。	The dream moves on a little. Below Mount Xian, Sun Jian sits against a rock with arrows in him.
+夢往前走了一段。江夏的船上，禰衡知道黃祖的人要來了，還在調他的鼓。	The dream moves on. On a boat at Jiangxia, Mi Heng knows Huang Zu's men are coming, and he is still tuning his drum.
+夢往回退了幾天。洛陽宮裡，曹操躺在榻上，正在吩咐把剩下的香分給幾個夫人。	The dream goes back a few days. In the palace at Luoyang, Cao Cao lies on his couch, telling them to share the rest of his incense among his ladies.
+夢快要醒了。這時候，什麼都停了下來。	The dream is about to end. Just then, everything stops.
 夢狼	The Dream of Wolves
+夢的最後，還有人可以問一句：「{0}」（{1}/{2}）	At the end of the dream there is someone still to ask: "{0}" ({1}/{2})
 夢裡是飄上去的。這一回，是走上去的。	In the dream one came floating up. This time one walked.
 夢裡的人	One in a Dream
 夢裡的猴子	Monkey in a dream
@@ -15835,6 +15938,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 她爹在臺上說：「我兒，你自沒眼，不看城裡人村裡人，只顧問他討什麼！過去問曉事的恩官告個標首。」「我怎地不是曉事的？」「你若省得這子弟門庭時，狗頭上生角！」大家都笑了。有人說：「使不得，這個是本縣雷都頭。」他說：「只怕是驢筋頭！」	"My child, have you no eyes?" says her father from the stage. "Can't you tell a townsman from a bumpkin, that you go on asking him? Pass on to some gentleman who knows what's what." "And why don't I know what's what?" "If you know the ways of a house like this, dogs will grow horns!" Everybody laughs. "Don't, that's Constable Lei," says somebody. "Constable Donkey-gristle, more like!" says he.
 她的刀停在你喉嚨前面一寸，收了回去。「不關你的事。」她說，「讓開。」她等著你站起來，沒有趁機過去。	Her blade stops an inch before your throat, and is withdrawn. "This is no business of yours," she says. "Stand aside." She waits for you to get up, and doesn't use the time to go past you.
 她的劍停在半空。她低下頭，這才看見水裡有什麼漂過去：一隻小鞋，一本描紅簿，一頭豬。「我……」她說。水一下子就退了，退得很急，像做錯了事的人。她把劍插在你面前的泥裡，走了。	Her sword stops in the air. She looks down, and only now she sees what is floating by in the water: a little shoe, a copybook, a pig. "I ..." she says. All at once the water goes back, in great haste, like somebody who has done wrong. She sticks her sword in the mud before you, and is gone.
+她的名字，後來成了罵人的話。書裡開頭寫她不肯順從那個大戶的幾行字，記得的人不多。	Her name became an insult. Few remember the lines at the start, where she refused the rich man.
 她的手停住了。「……什麼時候？」你說，婆婆看見的，你在橋那頭站著，他們兩個，一直沒有走，在等。她轉過臉去，說風大，把劍收進鞘裡，收了兩次，才收對。	Her hand stops. "... When?" The old woman saw it, you say. While you stood at the far end the two of them never went. They were waiting. She turns her face away. It's windy, she says, and sheathes her sword; and it takes her two tries.
 她的手冰涼的，膝蓋都破了。「大哥，」她說，「你家在哪裡？」你指了指。她看了一眼那三間瓦房，看了很久，說：「叫家裡人，上高處去。快。」	Her hand is as cold as ice, and her knees are bleeding. "Where do you live, brother?" she says. You point. She looks at those three rooms for a long time. "Tell your people to go up to high ground," she says. "Quickly."
 她的手抖了一下，扶住門框。她沒有問他是死是活。她問：「他吃得飽嗎？」	Her hand trembles, and she holds on to the doorpost. She does not ask whether he is alive or dead. She asks, "Has he enough to eat?"
@@ -16366,6 +16470,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 孫策府裡的醫官，華佗的徒弟	the physician in Sun Ce's house, a pupil of Hua Tuo's
 孫策怒斬于吉	Sun Ce and the Immortal
 孫策打到神亭嶺下，和劉繇隔著一座山。嶺上有一座漢光武帝的廟，他說夢見光武帝召他，要上去燒香。張昭說：「嶺南就是劉繇的營寨，萬一有埋伏？」他說：「神人保佑我，怕什麼！」披了甲，帶著程普、黃蓋、韓當他們，一共十三騎，上了嶺，燒完香，還要過去看看敵人的營。	Sun Ce has come as far as Shenting Ridge, with only a hill between him and Liu Yao. On top is a temple of the Emperor Guangwu, and Sun Ce says that he dreamt the Emperor called him, and will go up to burn incense. "Liu Yao's camp is just south of it," said Zhang Zhao. "What if there's an ambush?" "The gods are with me. What should I fear!" In armour, with Cheng Pu, Huang Gai, Han Dang and the rest, thirteen horsemen in all, he went up, burned his incense, and then must go on to look at the enemy's camp.
+孫策把鏡子推開，臉上的箭傷又滲出血來。他叫你坐近一點。	Sun Ce pushes the mirror away. The arrow wound in his face is bleeding again. He waves you closer.
 孫行者	pilgrim sun
 孫郎	young Sun
 學	learn
@@ -17269,6 +17374,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 小衙內|朱仝|河燈	the little master|Zhu Tong|river lanterns
 小衙內|看燈|珠帽	The young master|The lanterns|The pearl cap
 小西天	Lesser Western Heaven
+小說裡說他是給氣死的。史書說的是另一個人：待人寬厚，老將程普說，跟他來往像喝好酒，不知不覺就醉了。	The novel says he was vexed to death. The histories describe another man, generous to everyone. The old general Cheng Pu said that knowing him was like drinking good wine: you were drunk before you noticed.
 小諸葛	the Little Zhuge
 小豹子看著你	The little leopard looks at you
 小販	Pedlar
@@ -17471,6 +17577,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 山下的平地。	Flat land below.
 山下的松林。	Pine woods at the foot of the mountain.
 山下的水源，被魏軍一斷，山上便沒了水。	The spring below; once Wei cut it off, the hill had no water.
+山下，夏侯淵坐在傘底下，刀還沒有來得及拿起來。	At the foot of the hill Xiahou Yuan sits under his canopy. He had no time to pick up his sword.
 山不高而秀雅，水不深而澄清，地不廣而平坦，林不大而茂盛。猿鶴相親，松篁交翠。	The hills are not high but graceful, the water not deep but clear, the land not broad but level, the woods not large but lush. Apes and cranes live in friendship, pine and bamboo mingle their green.
 山不高，可是兩位老人上去以後，就沒有下來。	It is not a high mountain. But two old men went up, and did not come down.
 山不高，石頭是黑的，燒窯的人喜歡。	Not a high hill. Its stone is black, and the potters like it.
@@ -17720,6 +17827,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 崔生蹲在門檻上，抱著頭：「他問我，我就……我不會說謊。」紅綃站在他後面，手放在他肩上，沒有怪他。	Cui squats on the threshold with his head in his hands. 'He asked me, and I… I am no good at lying.' Hongxiao stands behind him with her hand on his shoulder. She does not blame him.
 崖壁	Cliff
 崖壁。	A cliff.
+崖底下，兩兄弟並排坐著，腰上還繫著同一條藤。	At the foot of the cliff the two brothers sit side by side, the same vine still tied round their waists.
 崖縫裡的野蜂蜜。採的人先跟蜂說了好一會兒的話。	From wild bees in a cleft of the cliff. He who takes it first talks with the bees for a good while.
 崖邊掛著一塊舊氈子，磨得只剩經線。	An old felt hangs on the edge, worn down to the warp.
 崖頭立著一座石碑，約有三丈餘高，上面十個大字：「靈臺方寸山，斜月三星洞」。洞門緊閉，靜悄悄的杳無人跡。	On the clifftop stands a stone tablet over thirty feet high, carved with ten great characters: "Mount Lingtai Fangcun, Cave of the Slanting Moon and Three Stars". The cave door is shut, silent, with no sign of anyone.
@@ -17955,6 +18063,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 師父指指牆角。兩個葫蘆，都劈成了兩半。「大的是我，小的是你。」師父說。你摸摸那個小的，心裡有點捨不得，那是你種的。	The master points to the corner. There are two gourds, each split in half. "The big one was I," he says, "the small one was you." You touch the small one, and are a little sorry. You had grown it yourself.
 師父放一粒金丹在中間，把他的魂魄往荷葉上一推，喝道：「哪吒不成人形，更待何時！」一聲響，跳起來一個人，面如傅粉，比從前還高。他拜了師父，得了火尖槍和風火輪，頭一件事，就是下山去找他父親算帳。後來他們怎麼和好的，是另外一回事了。池子裡還有很多花。你有時候沒有事，也會摘幾片葉子來擺一擺。	The master laid a golden pill in the middle, and pushed the soul down upon the leaves. "Nezha," he cried, "if you will not take shape now, when will you?" There was a sound, and up leaped somebody with a face like powder, taller than before. He bowed to his master, and was given the fire-tipped spear and the wheels of wind and fire; and the first thing he did was to go down, to settle with his father. How they were reconciled is another story. There are many flowers left in the pond. When you have nothing to do you will sometimes pick a few leaves, and lay them out.
 師父放不放人，李逵在大牢裡慢慢地等。	Whether the master would let him go or not, Li Kui had time to wonder, in the great prison.
+師父教得了招式，教不了那個問題。\n茶館的說書先生說，書上那些人，一輩子都走完了，為的是什麼，他們自己最清楚。向他聽一部話本，再走到故事發生的地方，在夢裡回到那一天。	A master can teach you moves, but not the answer to that question.\nThe storyteller in the teahouse says the people in his books have walked their lives to the end, and they know best what it was all for. Hear one of his tales, then walk to where it happened, and go back to that day in a dream.
 師父教得了招式，教不了那個問題。\n茶館的說書先生說，書上那些人，每一個都給問過這句話，只是問法不同。向他聽一部話本，再走到故事發生的地方，看一看他們是怎麼答的。	A master can teach you moves, but not the answer to that question.\nThe storyteller in the teahouse says everyone in his books was asked it too, each in a different way. Hear one of his tales, then walk to where it happened and see how they answered.
 師父早就站在你後面了，鞋子都沒有穿。他蹲下去，把包袱解開，手比平常慢得多。	He is standing behind you already, without his shoes. He stoops and unties the bundle, much more slowly than is his way.
 師父是十二金仙的頭一個，擊金鐘的就是他。大家都怕他那塊番天印，丟出去，像半座山，誰也擋不住。其實它收起來只有拳頭大，放在你這裡，用一塊舊布包著。那塊布，是從前殷郊師兄的一件衣服上撕下來的。師父知道，沒有說什麼。	Your master is the first of the twelve golden immortals, he who strikes the golden bell. Everybody fears that seal of his. When it is thrown it is like half a mountain, and nobody can stop it. But put away it is only as big as a fist, and you keep it, wrapped in an old piece of cloth. It was torn from a coat of brother Yin Jiao's. Your master knows, and has said nothing.
@@ -18033,6 +18142,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 帳裡很久沒有聲音。「你說的，我都知道。」那個人的背影說，「街亭死的人，也有人替他們求情嗎？」他抬起手，擦了擦眼睛，然後把手放下了。	For a long time there is no sound in the tent. 'I know all you say,' says the man with his back to you. 'And who pleads for those who died at Jieting?' He lifts his hand, wipes his eyes, and lets it fall.
 帳裡很暖，都是燈油的味道。這是第六夜了。再有一夜，就是十二年。	The tent is warm and smells of lamp oil. This is the sixth night. One more, and it is twelve years.
 帳裡沒有人。角落裡放著一個小火盆，灰已經冷了。那個杯子還在案上，沒有人敢收，也沒有人敢洗。	There is nobody in the tent. In a corner stands a little brazier, and its ashes are cold. The cup is still on the table. Nobody dares to put it away, and nobody dares to wash it.
+帳裡的燈快滅了。張飛捂著肚子坐起來，酒倒是全醒了。	The lamp in the tent is almost out. Zhang Fei sits up holding his belly, sober at last.
 帳裡的鼾聲停了一下，好像聽見了。然後又響起來。劉備也勸過他，用的是一樣的話。	In the tent the snoring stops a moment, as if somebody had heard. Then it goes on. Liu Bei told him the same, in the same words.
 帶{0}件{1}回來	Bring back {0} {1}
 帶一件布衣，夜裡到城隍廟，替烏盆的冤魂披上	Take a cloth coat to the temple by night and lay it over the ghost of the black pot
@@ -18705,6 +18815,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 往麥城的路	The Road to Maicheng
 往黃河的路	Road to the Yellow River
 征方臘	Campaign Against Fang La
+征方臘以前，一百零八個人一個也沒有少。後來的人讀到這裡，大多會停一停。	Before the war against Fang La not one of the hundred and eight had been lost. Most readers pause here.
 征遼	The Campaign against Liao
 征遼得勝，班師回京，走到雙林渡，天上一行秋雁。燕青正學射箭，張弓搭箭，一連射下十幾隻。宋江看見，說：雁有五常，失了伴的，到死不再配；牠們幾千里地飛來，隊伍整整齊齊，你射下幾隻，牠們心裡怎樣？又說，天上一群，好比我們兄弟。眾人聽了，都不說話。這一路，是一百單八人最後一次同行。	The Liao campaign was won and they were marching home. At Shuanglin Ferry a line of autumn geese went over. Yan Qing was practising with the bow, and brought down a dozen. Geese keep the five virtues, said Song Jiang. One who has lost his mate never takes another. They have flown thousands of miles in good order, and you have shot some of them down. What do you think they feel? They are like us brothers, he said. Nobody spoke. It was the last road that all hundred and eight went together.
 征遼的大軍回來了，要從你這個渡口過。你從來沒有渡過這麼多人，天亮開始，一船一船。他們打了勝仗，可是不太說話，也不唱歌。有的手上纏著布，有的在看河水。今天是秋天，天很高，一點雲也沒有。	The army is coming home from the Liao war, and must cross by your ferry. You never carried so many. You began at daybreak, boat after boat. They have won, and yet they do not talk much, and do not sing. Some have their hands bandaged, and some look at the river. It is autumn. The sky is very high, without a cloud.
@@ -18745,6 +18856,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 後主在漢昭烈廟裡。把話帶給他	The emperor is in the Temple of the First Ruler. Bring him the message
 後人怎麼說	What later ages say
 後人的話	What later readers say
+後人說　{0}	Afterward  {0}
 後來	Afterwards
 後來一個一個都沒有回來。豬，羊，狗，牛，蜈蚣，蛇。跟他們打的那個叫楊戩，會變，他們變什麼，他就變剋他們的。只有袁洪跟他打成平手，兩個都會八九玄功。	And one by one they did not come back. The pig, the goat, the dog, the ox, the centipede, the snake. The one who fought them is called Yang Jian, and can change too; and whatever they turned into, he was what overcomes it. Only Yuan Hong was his match, for both had the same art.
 後來七個姑娘出來洗澡，把衣服搭在架子上，商量洗完了吃他。一隻老鷹飛下來，「呼」的一聲，把七套衣服全叼走了。	Then the seven came out to bathe, and hung their clothes on the rack, and talked of eating him when they had done. An eagle came down, and whoosh, it had flown off with all seven dresses.
@@ -18799,6 +18911,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 後來是劉娘娘生的兒子做了太子，沒有幾年就沒有了。李娘娘宮裡的東西，都收走了，只剩這張床。你留下來看守空房子。那個孩子的哭聲，你還記得，好像就在帳子後面。今天風大，帳子捲了起來，你走過去。	Then it was Lady Liu's son who was made the heir, and in a few years he was gone. Everything in Lady Li's palace was carried away, and only this bed is left. You stayed to look after the empty rooms. You still remember how that child cried, as if it were just behind the curtain. There is a wind today, and the curtain has rolled up. You go over to it.
 後來是朱仝自己告訴你的。在水陸堂前，孩子爬在欄杆上看河燈，笑著。有人從背後拉他的袖子，是雷橫。他回頭跟孩子說：「你在這裡不要動，我去買糖來給你吃。」「你快來，我要到橋上看河燈。」	The rest Zhu Tong himself told you. Before the hall the child was up on the railing, looking at the lamps, laughing. Somebody plucked his sleeve from behind. It was Lei Heng. "Stay here and don't move," he told the child. "I'll go and buy you some sweets." "Come back soon! I want to see the lamps from the bridge."
 後來晉朝的宮殿，天下三分，終歸於晉。	Later the palace of Jin, where the three kingdoms came at last to one.
+後來曹操最疼愛的小兒子病死了，他說：我後悔殺了華佗，害這孩子白白死掉。到今天，人家稱讚好大夫，還是說「華佗再世」。	Later Cao Cao's favorite young son died of illness, and he said: "I regret killing Hua Tuo. It cost this child his life." To this day a good doctor is called "Hua Tuo come back to life".
 後來有人在地裡挖出一件銅器，刻著三十二個字，是打完仗第八天刻的，說武王打商朝，在甲子日的早晨，歲星當空，到第二天天亮，就得了商。三千年了，字還看得清楚。	Somebody afterwards dug a bronze vessel out of the earth, with thirty-two characters on it, cast upon the eighth day after the battle. King Wu smote Shang, it says; on the morning of the day jiazi, with the Year Star in the sky; and before the next day it was his. It is three thousand years ago, and one can still read them.
 後來有人經過湖邊，聽見一個老頭子在唱歌，唱得完全不對，一個老婆婆在屋裡改他。最後一句是這樣的：「走完八千里，門口有盞燈。」	Afterwards somebody passing by the lake heard an old man sing, quite out of tune, and an old woman putting him right from inside the house. The last line goes: "Eight thousand li are over, and a lamp is at the door."
 後來有位仙姑來了，說，破這個陣，不難，進去以前，戒了它，胸口貼一張符，寫上古時候造酒的那個人的名字，就進得去，也出得來。大家都笑了：「就這樣？」她說：「就這樣。你試試看。」	Then there came a lady of the immortals. It wasn't hard to break, she said. Give it up before you go in, and paste a slip upon your breast, with the name of him who first made wine; and you can get in, and get out again. They all laughed. "Is that all?" "That's all," she said. "Try it."
@@ -18824,6 +18937,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 後來藍驍給北俠捉住了，溝裡一直很太平。艾虎那孩子，跟二小姐還定了親，彈弓打出來的緣分。員外老了，還是每天站在門口。有新來的客人，看他一身黑鐵，都忍不住想伸手。他也習慣了，站好了，說：「來罷。」	Afterwards the Northern Hero took Lan Xiao, and it has been peaceful in the gully ever since. That boy Ai Hu was even betrothed to the younger daughter; it was her pellet bow that made the match. The squire is old, and still stands at his gate every day. When there is a new guest, and sees him all black iron, he cannot help putting out a hand. The squire is used to it, and plants himself firmly. "Go on," he says.
 後來觀音坐在蓮臺上來了，大王一槍把她趕走，自己爬上去坐，學她合掌，覺得好玩。蓮花瓣忽然成了刀。他疼得哭，像個真的小孩。她給他戴上五個金圈，手上，腳上，頸子上，叫他跟著去，做善財童子。澗邊的樹還在，樹上那根繩子也還在。	Then came Guanyin on her lotus. The king drove her off with his spear, and climbed up and sat there himself, and put his palms together like her, and thought it great fun. And the petals were knives. He wept with pain, like a real child. She put five golden rings on him, wrists and ankles and neck, and took him with her, to be the Boy of Wealth. The tree by the ravine is still there, and so is the rope.
 後來許褚光著膀子跟他打了二百多回合，搶一條槍，把槍桿折成兩段。丞相打不過，便單人匹馬去跟韓遂聊天，聊的都是老朋友的舊事；又送去一封信，自己先塗塗改改。馬超看了，就不信韓遂了。二十萬人，敗在一封信上。仗打完了，你回去看那棵樹，槍眼還在。你繞到你當時站的那一邊。	Afterwards Xu Chu fought him stripped to the waist for two hundred rounds, and they wrenched at one lance till the shaft broke in two. The Chancellor could not win that way. So he rode out alone and chatted with Han Sui about old friends and old days; and sent him a letter, which he had first blotted and altered himself. Ma Chao saw it, and trusted Han Sui no more. Two hundred thousand men were beaten by a letter. When it was over you went back to the tree. The hole is still there. You walk round to the side where you stood.
+後來誰容不下比自己強的人，大家就叫他「白衣秀士王倫」。	Ever since, a boss who can't bear anyone better than himself has been called "Wang Lun the White-Robed Scholar".
 後來走了好多國家，酒罈子賣掉了，賣給小人國的人蓋房子；花盆也賣掉了。這世上，沒有賣不掉的東西，只有還沒有走到的地方。唐先生一路上，真的救了好幾位姑娘，都是花的名字。他後來沒有跟你們回來。你現在老了，也有人叫你九公了。今天有個年輕的水手，手裡拿著一樣東西，跑來問你。	After that you came to a great many countries, and the wine jars were sold, to people who made houses of them; and so were the flower pots. There is nothing in this world that will not sell; there are only places where one has not yet been. On the way Master Tang truly saved a number of girls, and all had the names of flowers. He did not come home with you. You are old now, and there are some who call you Ninth Uncle too. Today a young sailor comes running with something in his hand, to ask you.
 後來跟他去的人說，走到一座樹林邊，黑霧遮天，分不清東南西北，四面八方都是晁蓋的陰魂，纏住了他。那匹馬，不肯走了。他只好再走舊路，正好撞上浪子燕青，又轉過玉麒麟盧俊義來，喝一聲：「強賊，待走哪裡去！」腿上一朴刀，搠下馬來。他們把馬牽回梁山，宋公明看了又歡喜，又流淚。誰做寨主，卻推了很久。你沒有跟去。你只是在曾頭市口站了一會兒，想跟那個人說，馬已經回去了。	Those who were with him told it later. He had come to the edge of a wood, and a black mist covered the sky, and he could not tell north from south; and on every side was the shade of Chao Gai, which would not let him go. And the horse stood, and would not go on. So he turned back the way he had come, and ran straight into Yan Qing; and round the wood came Lu Junyi, the Jade Unicorn. "Where would you go, robber?" One stroke in the leg, and he was down from his horse. They led it back to Mount Liang, and when Song Gongming saw it he was glad, and wept. As to who should be lord, there they were long in giving way to one another. You did not go with it. You only stood a while at the mouth of Zeng Family Market. You would have liked to tell that man that the horse is home.
 後來還有睦州，烏龍嶺，清溪。在昱嶺關，一天就少了六個；打歙州，又少了兩個；最後那一仗，少了二十幾個。打完了，方臘捉到了，全軍都在慶功。你拿著名冊坐在營前面，念一個，應一個，念到後來，念三四個，才有人應一個。你把筆放下了。有個過路的人停下來，站在你旁邊，伸著手指，在數那些從營裡走出來的人。	After that came Muzhou, and Black Dragon Ridge, and Qingxi. At Yuling Pass there were six fewer in one day, at Shezhou two more, and in the last battle twenty and more. Then it was over, and Fang La was taken, and the army kept the feast. You sit before the camp with your roll. You read a name, and it is answered. Farther down you read three, or four, and one is answered. You have laid down your brush. Somebody who was passing has stopped beside you, and with one finger counts those who come out of the camp.
@@ -19057,6 +19171,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 快活林酒店	The Happy Grove Tavern
 快的打給別人看，慢的打給自己看	Fast is for others to see, slow is for you to see
 快的打給別人看，慢的打給自己看。那個孩子，打得很慢。	Fast is for others to see, and slow is for oneself. The child did it very slowly.
+快要上山了。上面的那個人會問你，你得有話答他。\n再去夢裡問幾個人。問到十二個，你大概就知道，自己不想答的是哪一種了。	It is almost time to climb. The one up there will ask you, and you must have something to say.\nGo and ask a few more in the dreams. By the twelfth you will probably know which answer you don't want to give.
 快走	go quickly
 快跑	run
 快逃	run
@@ -19423,6 +19538,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 打得出，也要	To Make It, and Also
 打得手發麻。你縮回來，心裡想，誰要是走進去，出來的時候骨頭都散了。	It numbs your hand. Whoever goes into that, you think as you draw back, will come out in pieces.
 打拳的老人	Old man at his boxing
+打拳的老人也問你：「你練功，是為了什麼？」你答了，他卻說，以後還有人會再問。\n白衣老人問的是一輩子，他問的是眼前。先從眼前答起：力氣拿來做什麼？\n北門外的東西，鎮上的人還在怕。	The old boxer asked you something too: "What do you train for?" You gave an answer, but he said you would be asked again.\nThe old man in white asked about a whole life. This one asks about today. Start with today: what is strength for?\nThe town is still afraid of the thing outside the north gate.
 打拳的老人問你：「你練功，是為了什麼？」你答了，他卻說，以後還有人會再問。\n要是雲臺峰上的那一個也這樣問，你答得出來嗎？\n先看看力氣拿來做什麼：北門外的東西，鎮上的人還在怕。	The old boxer asked you, "What do you train for?" You gave an answer, but he said you would be asked again.\nIf the one on Yuntai Peak asks it too, will you know what to say?\nStart by seeing what strength is for: the town is still afraid of the thing outside the north gate.
 打拳的老人說：練到頂，也不過是老得比別人慢一點。	The old man at his boxing: get to the very top, and you only grow old a little more slowly than other people.
 打是打得過的。可是這四個人裡，有兩個看著她長大。你把這一張揉掉了。	You could do it. But two of the four saw her grow up. You crumple the slip.
@@ -20952,6 +21068,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 新來的叫王七，大戶人家的少爺，說仰慕道術，揹著書箱就上山來了。師父說：「怕你嬌生慣養，吃不了苦。」他說能。第二天一早，師父給他一把斧頭。一個月下來，他手上腳上都是繭，夜裡在床上嘆氣，你聽見他在收拾東西，又放了回去。	The new one is called Wang Qi, a young gentleman of a great house. He admired the arts of the Way, he said, and came up the mountain with his book box on his back. "You've been brought up softly," said the master. "I fear that you can't bear hardship." He could, he said. Early the next morning the master gave him an axe. In a month he had callus on hands and feet. At night he sighs in bed; and you hear him pack his things, and put them back.
 新來的師兄叫智深，是趙員外送來出家的。樣子很兇，大家都說不要收他，智真長老入了定，回來說：「只管剃度他。這個人上應天星，心地剛直，現在雖然兇頑，將來證果非凡，你們都比不上他。」他晚上不打坐，躺下就睡，打呼像打雷。	The new brother is called Zhishen. Squire Zhao sent him to be a monk. He looks so fierce that they all said not to take him; but Abbot Zhizhen went into his trance, and came back and said: "Shave him all the same. This man answers to a star in heaven, and his heart is straight. Fierce as he is now, he will come to such an end one day as none of you can match." At night he does not sit in meditation. He lies down and sleeps, and his snoring is like thunder.
 新來的滕大尹，都說他斷案如神。梅氏把畫送去了，過了好幾天，沒有消息。然後有一天，大尹的轎子，真的停在倪家門口，全族的人都來看。他下了轎，不理人，對著空氣作揖。	The new magistrate Teng judges like a god, they all say. Mei brought him the picture; and for days there was no word. And then one day his chair truly stopped before the Nis' gate, and the whole clan came to look. He got down, and took no notice of anybody, but bowed to the empty air.
+新墳前面有一棵樹。吳用抬頭看了看樹枝，又把羽扇收好。	There is a tree by the new graves. Wu Yong looks up at the branches, and puts his feather fan away.
 新太尉上任了，叫高俅。你們都認得他，從前是東京街上踢氣毬的，因為一腳鴛鴦拐踢得好，給端王看中了；端王後來做了皇帝，他就做了太尉。今天他點名，所有的教頭都到了，只少了王進，王教頭病了，請了半個月的假。	There is a new marshal, one Gao Qiu. You all know him. He used to play football in the streets of the capital; a trick kick of his pleased Prince Duan; the prince became Emperor, and so he became marshal. Today he calls the roll. All the instructors are here but Wang Jin, who is ill, and has had leave this half month.
 新姑爺	bridegroom
 新娘剛下轎，蓋著紅蓋頭，你還沒有牽到她的手。那個和尚一頭鑽進來，彎下腰，把她往背上一揹，就跑！嗩吶停了一下，你二叔大叫：「和尚搶新娘啦！」	The bride has just got down, beneath her red veil, and you have not even taken her hand. In dives that monk, and bends, and hoists her on his back, and is off! The shawm stops for a moment. "The monk's stolen the bride!" yells your second uncle.
@@ -21102,6 +21219,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 明月笑道：「果子一個不少！師父回來，定要誇我。」他從果樹上輕輕敲下一個人參果，用絲帕包好塞給你：「師父吩咐過，守夜的人可得一個。千萬別讓八戒那樣的人知道。」	Mingyue grins: 'Not one fruit missing! The master will praise me.' He taps a ginseng fruit gently from the tree, wraps it in a silk handkerchief and presses it on you: 'The master said whoever keeps watch may have one. Don't let anyone like Bajie hear of it.'
 明月笑道：「果子一個不少！師父回來，定要誇我。」他從袖裡摸出一把丹砂似的東西塞給你：「這是觀裡的一點心意。」	Mingyue grins: 'Not one fruit missing! The master will praise me.' He presses something like cinnabar into your hand: 'A little thanks from the abbey.'
 明月說，那隻猴子站在前殿，臉漲得通紅，憋了半天，說了一句「老孫吃了」。清風本來要罵，不知怎麼，罵不出來。「後來呢？」「後來，」明月說，「他幫我們挑了三天水。挑得可快了。」	Mingyue says the monkey stood in the front hall, red in the face, and after a long struggle got out: 'I ate them.' Qingfeng had been about to curse him, and somehow could not. 'And then?' 'And then,' says Mingyue, 'he carried water for us for three days. He is very quick at it.'
+明朝人批這一回說：只該殺三個人，其餘的都是多殺的。	A Ming dynasty critic wrote beside this chapter: only three deserved to die, and all the others were killed for nothing.
+明朝人李開先替他寫了一齣戲，裡面有一句，後來人人都會說：「丈夫有淚不輕彈，只因未到傷心處。」	Li Kaixian of the Ming wrote a play about him, with a line everybody came to know: a man does not lightly shed tears, only because he has not yet come to where it truly hurts.
 明知道填不滿，還是天天去。	It knows that it will never be filled, and still goes every day.
 易容|喬裝	disguise|dressing up
 昔日	former days
@@ -21124,6 +21243,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 昨天的傷，睡一覺就好了。茶館裡的老人看著你，嘆了口氣：「年輕，真好。」	Yesterday's hurts are gone after a night's sleep. The old man in the teahouse looks at you and sighs. 'It is good to be young.'
 昨晚，司徒王允說是過生日，把舊日的大臣都請到家裡，喝著喝著，忽然掩面大哭。大家問起來，他說：「今天不是我的生日。我想起董卓欺主弄權，漢家天下就要斷送，所以哭。」滿座的人都跟著哭。只有你拍著手大笑：「滿朝公卿，從夜裡哭到天明，從天明哭到夜裡，能哭死董卓嗎？」你向他借了這口刀。	Last night Minister Wang Yun said it was his birthday, and had the old court to his house. In the midst of the wine he covered his face and wept. When they asked, he said: "It is not my birthday. I was thinking of Dong Zhuo, and how the house of Han is coming to its end." And everyone wept with him. Only you clapped your hands and laughed: "All you lords may weep from dusk till dawn and from dawn till dusk. Will it weep Dong Zhuo to death?" You asked him for the loan of this blade.
 昭慶寺	Zhaoqing Temple
+昭烈廟裡只剩一枝蠟燭。劉諶擦了擦臉，站起來答你。	One candle is left in the temple of Liu Bei. Liu Chen wipes his face, and stands up to answer.
 昭烈廟裡掃落葉的	one who sweeps the leaves at the late Emperor's temple
 是《{0}》。	It is "{0}".
 是一排一排的劃，每五劃一捆。「劉縣尉教我記的，」倉夫說，「不識字也不要緊，一個人來領，就劃一道。」	Rows of strokes, bundled by fives. "Constable Liu taught me," says the storeman. "It doesn't matter if you can't write, he said. One stroke for everyone who comes."
@@ -21184,6 +21304,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 晁蓋死了，宋江暫時坐了他的位子，心裡老是不踏實。一個和尚來做法事，無意中說起了一個名字。	Chao Gai was dead. Song Jiang had taken his seat for the time being, and was never easy in it. A monk who came to say prayers happened to mention a name.
 晁蓋派劉唐送來一百兩黃金和一封書信答謝宋江。宋江只收了一條金子，信卻落在外室閻婆惜手裡。閻婆惜要挾他，要他把金子全交出來，還要寫休書，否則就去告官。兩人爭奪之間，宋江一時激憤殺了她，只好逃亡江湖。	Chao Gai sent Liu Tang with a hundred taels of gold and a letter to thank Song Jiang. Song Jiang took only one bar of the gold, but the letter fell into the hands of his mistress Yan Poxi. She threatened to go to the magistrate unless he handed over all the gold and gave her a written release. In the struggle Song Jiang killed her in a fit of rage, and had to flee into the rivers and lakes.
 晁蓋聽說是為了偷雞，氣得要殺楊雄、石秀。宋江勸住了：祝家莊口口聲聲要捉我們，早晚也有這一仗。	When Chao Gai heard that it was about a stolen cock he was ready to have the two beheaded. Song Jiang stopped him: the Zhus are always saying that they will catch us. It would have come to a fight sooner or later.
+晁蓋臉上的箭已經拔出來了。他的嘴腫著，說得很慢。	The arrow has been pulled from Chao Gai's face. His mouth is swollen, and he speaks slowly.
 晁蓋臨終說：誰捉到射死我的，誰就做梁山之主。梁山兵分五路打曾頭市，曾家求和，又暗中劫寨，都在吳用算中。史文恭騎著照夜玉獅子突圍，天色昏黑，陰風裡彷彿看見晁蓋的影子纏住他，馬不肯走，正撞上埋伏的燕青和盧俊義，一朴刀搠下馬來。盧俊義卻死也不肯坐那把交椅。	Whoever takes the man who shot me shall be master, Chao Gai had said when he died. Mount Liang attacked Zeng Family Market by five roads. The Zengs asked for peace and planned a night raid, and Wu Yong had foreseen both. Shi Wengong broke out on the horse Jade Lion that Lights the Night. It was dark, and in the cold wind the shade of Chao Gai seemed to hang about him, and the horse would not go on. So he rode into Yan Qing and Lu Junyi, who struck him down. But Lu Junyi would rather die than sit in that chair.
 晁蓋莊上的一個老莊客	an old hand on Chao Gai's farm
 時{0}刻	, quarter {0}
@@ -21257,6 +21378,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 智真長老	Abbot Zhizhen
 智真長老合十：「善哉。」	He joins his palms: 'Good.'
 智真長老捻著念珠：「趙員外送來一個人，在渭州打死了人，逃到這裡的。首座他們都說，樣子太兇，留不得。」他笑了笑，「我給他取名叫智深。他問我，出了家，酒還喝不喝得。我說，不可以。他說：洒家曉得了。他說得很快，我就知道，他沒有聽進去。」	The abbot Zhizhen tells his beads. "Squire Zhao has sent us a man. He killed somebody in Weizhou and fled. My monks all say that he looks too fierce to be kept." He smiles. "I have named him Zhishen. He asked me whether a monk may still drink. He may not, I said. 'I've got that,' he said, so quickly that I knew he had not."
+智真長老早就說過，別看他現在兇，將來修成正果的，就是他。明朝人批書，稱他是仁人、智人、勇人，也是佛。	Abbot Zhizhen had said it long before: fierce as he is now, he is the one who will come to the truth. A Ming critic called him kind, wise, brave, and a Buddha.
 智真長老留不住他了，魯智深背著包袱、扛著禪杖，一個人上了路。	The abbot could keep him no longer. Lu Zhishen took his bundle and his monk's staff, and set out alone.
 智真長老的寺院，山門前一座亭子被人打壞了半邊，兩尊金剛也倒在地上。	Abbot Zhizhen's monastery. A pavilion before the gate has half fallen to someone's fists and the two guardian kings lie on the ground.
 暈過去了	unconscious
@@ -21350,6 +21472,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 書童道：「先生醒來吟了一首詩：大夢誰先覺，平生我自知。然後就和劉將軍談了天下三分。」	He says: 'The master woke reciting: Who wakes first from the great dream? I have always known myself. Then he talked with General Liu of the realm split in three.'
 書童道：「這書房，老爺不許人進。」	He says: 'The master lets no one into this study.'
 書童道：「那盤棋我還收著，沒下完。萬歲爺說，他明明把丞相留在眼皮底下了。唉，人留得住，夢怎麼留得住呢？」	The page says: 'I've kept the board as it was, unfinished. His Majesty said he had the Chancellor right under his eye. Ah, you can keep a man, but how would you keep a dream?'
+書裡把她寫成貪心狠毒的女人。後來有一齣老戲叫《活捉》，讓她做了鬼，還回來找張三。	The book makes her greedy and cruel. There is an old play, "Taken Alive", in which her ghost comes back for Zhang San.
 書齋	Study
 書齋主人	Master of the Study
 書齋窗下，窗紙上映出屋裡昏黃的燈光。湊近了，從窗縫可以往裡看。	Under the study window, dim yellow lamplight showing through the paper. Come closer and you can look in through the crack.
@@ -21407,10 +21530,12 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 曹操撥給你一支虎豹騎。	Cao Cao assigns you a squadron of Tiger and Leopard Cavalry.
 曹操撫著長鬚：「孤八十三萬大軍屯在赤壁，戰船都用鐵環連了，穩如平地。只是聽說東吳有人在南屏山上搞什麼祭風……你若肯替孤守住水寨，擋住吳軍，孤保你富貴。」	Cao Cao strokes his long beard: "My eight hundred and thirty thousand are camped at Red Cliffs, the warships chained together with iron rings, steady as dry land. Only I hear someone of Wu is up on Nanping Mountain praying for wind or some such... If you'll hold my river camp for me and stop the Wu army, I guarantee your fortune."
 曹操攤開一張地圖：「天子逃出來了，在洛陽。跟著他的那些人，拿著錐子刻官印，封官封到趕車的，可是沒有一個人想到要送米去。」他手指點在洛陽上，「袁紹的謀士勸他去接，他嫌麻煩，說接了來，事事都要請示。」他笑了，「荀彧勸我去。我叫人先煮一鍋肉湯。」	Cao Cao unrolls a map. "The Son of Heaven has got away, and is in Luoyang. Those who are with him scratch seals of office with an awl, and have made lords of the very carters. But not one of them thought of sending him rice." He sets a finger on Luoyang. "Yuan Shao was advised to fetch him, and thought it a nuisance. One would have to ask leave for everything, he said." He smiles. "Xun Yu advises me to go. I have told them to boil a pot of broth first."
+曹操早就勸過他：做將軍，也要有膽怯的時候。這句話後來成了說給所有武將聽的話。	Cao Cao had warned him: a general must also have times when he is afraid. It became a saying for every soldier.
 曹操死了，曹丕繼位，召弟弟曹植來，限他走七步作一首詩，題目是兄弟，卻不許說出「兄弟」兩個字，作不成就要他的命。曹植走了幾步，念出一首煮豆子的詩來：豆在鍋裡哭，豆萁在鍋下燒，原是一條根上長的，何苦這樣急。曹丕聽了，流下眼淚。他們的母親卞氏從殿後走出來：哥哥為什麼把弟弟逼成這樣？	Cao Cao was dead, and Cao Pi in his place. He sent for his brother Cao Zhi. In seven steps he was to make a poem on brothers without once saying the word, or it would cost his life. Cao Zhi took his steps and spoke a poem about boiling beans. The beans weep in the pot, and beneath it burn the stalks that grew from the same root. Why so fierce? Cao Pi wept. Their mother, Lady Bian, came out from behind the hall. Why does the elder press the younger so hard?
 曹操殺了馬騰，馬超領西涼兵報仇，在潼關殺得曹操割鬚棄袍，繞著一棵大樹躲命，馬超一槍搠在樹上，拔出來時他已經跑遠。後來許褚裸衣上陣，和馬超鬥了二百多回合，搶槍搶得把槍桿折成兩段。曹操打不過便用計，單馬和韓遂在陣前敘舊，又送他一封塗塗改改的信。馬超起了疑心，西涼兵就散了。	Cao Cao had killed Ma Teng, and his son Ma Chao came with the men of Xiliang for revenge. At Tong Pass Cao Cao cut off his beard and threw away his coat, and dodged round a big tree. Ma Chao's spear stuck in the trunk, and by the time he had it out the other was far away. Later Xu Chu fought Ma Chao bare to the waist for over two hundred rounds, until they broke the spear between them. What he could not win by fighting Cao Cao won by craft. He chatted of old times with Han Sui between the lines, and sent him a letter full of blots and changes. Ma Chao grew suspicious, and the army of Xiliang fell apart.
 曹操沒有解劍。他坐在靠門的地方，背貼著牆。三天了，你沒有見他閉過眼睛。他說：「你睡，我聽著。」	Cao Cao keeps his on. He sits by the door with his back to the wall. In three days you have not seen him close his eyes. "You sleep," he says. "I'll listen."
 曹操派周瑜的同窗蔣幹過江勸降。周瑜大擺群英會款待他，假裝喝醉，與他同榻而眠，故意讓他偷看到一封偽造的書信，信上說曹營水軍都督蔡瑁、張允要投降東吳。蔣幹連夜盜信回營，曹操大怒，斬了蔡、張二人，等明白過來已經遲了。	Cao Cao sent Jiang Gan, Zhou Yu's old schoolmate, across the river to urge surrender. Zhou Yu gave a great feast of heroes for him, pretended to be drunk, shared his bed, and let him find a forged letter saying Cao's admirals Cai Mao and Zhang Yun meant to go over to Wu. Jiang Gan stole it back to camp that night, and Cao Cao in fury beheaded the two admirals, realising his mistake too late.
+曹操當時就笑他：要除掉幾個帶頭的宦官，一個獄吏就夠了，何必召外面的兵進京。	Cao Cao laughed at him at the time: to be rid of a few leading eunuchs one jailer would have been enough. Why call armies to the capital?
 曹操當著你的面拆開封口，拆得很小心，沒有把紙撕破。看完，他問你：「他走的時候，回頭了沒有？」	Cao Cao opens it before you, with great care, so that the paper is not torn. When he has read it he asks: "Did he look back when he went?"
 曹操的一個親兵，跑得很快	one of Cao Cao's guards, and quick on your feet
 曹操的信到了東吳：「今統雄兵百萬，上將千員，欲與將軍會獵於江夏。」文官們的臉都白了，張昭說：「不如投降，才是萬安之策。」只有你家魯大夫不說話。他把諸葛先生請來了，一路上囑咐了三遍：見了孫將軍，千萬別說曹操兵多。先生笑著說知道了。	Cao Cao's letter has come to the South: "I lead a million brave men and a thousand captains, and would like to go hunting with you at Jiangxia." The civil officers have gone white. "To submit is the only safe course," said Zhang Zhao. Only your master Lu Su said nothing. He has brought Master Zhuge over, and three times on the way he begged him: when you see General Sun, whatever you do, don't say how many men Cao Cao has. The master smiled and said that he knew.
@@ -21426,6 +21551,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 曹操祭過了典韋，回過頭來，要先除掉身邊的老虎。	Cao Cao made his offerings for Dian Wei. Then he turned to be rid of the tiger at his side.
 曹操站了起來：「這個人敢說大話，一定有本事。讓他去試試，不成再罵不遲。這樣的儀表，華雄怎麼知道他是個弓手？」說著，朝你一招手：「酒。」	Cao Cao has stood up. "One who talks so big must have something in him. Let him try, and scold him afterwards. With that bearing, how should Hua Xiong know he's an archer?" And he beckons to you. "Wine."
 曹操緩緩道：「當年殺錯了人，若是那老頭子還活著，到處去說，天下人如何看孤？寧教我負天下人，休教天下人負我。你明白該怎麼做。」	Cao Cao says slowly: 'I killed the wrong people once. If that old man lives and goes about telling it, how will the world see me? Better that I wrong the world than the world wrong me. You understand what is to be done.'
+曹操聽說于禁降了，龐德死了，嘆氣說：我認識于禁三十年，沒想到到了危難的時候，反而不如龐德。	When Cao Cao heard that Yu Jin had surrendered and Pang De had died, he sighed: "I have known Yu Jin thirty years. Who would have thought that in danger he would fall short of Pang De?"
 曹操與劉備爭奪漢中。老將黃忠年近七十，主動請戰，法正為他出謀劃策，在定軍山上居高臨下。等曹將夏侯淵的兵馬疲憊，法正一揮紅旗，黃忠從山上衝下，一刀把夏侯淵斬為兩段。劉備取了漢中，自立為漢中王，封關、張、趙、馬、黃為五虎上將。	Cao Cao and Liu Bei fought over Hanzhong. The old general Huang Zhong, near seventy, asked for the command, and Fa Zheng planned for him, seizing the heights of Mount Dingjun. When the troops of Cao's general Xiahou Yuan were worn out, Fa Zheng waved the red flag, Huang Zhong charged down the mountain and cut Xiahou Yuan in two with one stroke. Liu Bei took Hanzhong, made himself King of Hanzhong, and named Guan, Zhang, Zhao, Ma and Huang his Five Tiger Generals.
 曹操與劉備聯手圍攻呂布據守的下邳，引沂水、泗水灌城。呂布的部將侯成、宋憲、魏續偷了赤兔馬，趁他熟睡把他綁了獻城。白門樓上呂布求饒，曹操有些心動，劉備卻說『公不見丁建陽、董卓之事乎』，呂布被縊死，陳宮也從容就義。	Cao Cao and Liu Bei besieged Lü Bu in Xiapi and flooded the city with the Yi and Si rivers. Lü Bu's officers stole Red Hare and bound him while he slept, and surrendered the city. On the White Gate Tower Lü Bu begged for his life, and Cao Cao wavered, but Liu Bei said, 'Have you forgotten Ding Yuan and Dong Zhuo?' Lü Bu was strangled, and Chen Gong went calmly to his death.
 曹操舉杯大笑：「對酒當歌，人生幾何！」	Cao Cao raises his cup and laughs aloud: "Sing over your wine; how long is a man's life!"
@@ -21462,6 +21588,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 曹營的大將，善於奔襲，人稱『三日五百，六日一千』。	A great general of Cao's army, famed for swift raids: 'five hundred li in three days, a thousand in six'.
 曹營老卒	Old Soldier of Cao's Camp
 曹營裡管糧的小吏，米缸見底了	a clerk of grain in Cao Cao's camp, and the bins are almost empty
+曹爽	Cao Shuang
+曹爽坐在洛陽的家裡，外面四個角都有人看著。他還在等司馬懿送米來。	Cao Shuang sits at home in Luoyang, with guards at all four corners. He is still waiting for Sima Yi to send him rice.
 曹爽大將軍當了權，天天打獵喝酒，連皇宮裡的東西也敢拿回家。你家老太傅什麼官事也不管了，說生了病，已經好多年沒有出門。今天門上來報，李勝大人要到荊州去上任，來辭行。老太傅本來好好地坐著看書，一聽就笑了：「是曹爽叫他來看我病得怎麼樣。」他把帽子摘了，頭髮抓亂。	General Cao Shuang holds the power now, and hunts and drinks all day, and takes even the palace things home. Your old Grand Tutor sees to no business any more. He is ill, he says, and has not gone out for years. Today the door brings word that Lord Li Sheng, bound for his post in Jingzhou, has come to take his leave. The old master was sitting quite well with a book. When he heard it he smiled. "Cao Shuang has sent him to see how ill I am." He takes off his cap and pulls his hair about.
 曹爽當權，派李勝去看司馬懿病得怎樣。司馬懿披散頭髮坐在床上，兩個丫鬟扶著，把荊州聽成并州，喝粥時流得滿襟都是，指著兩個兒子說：我活不了幾天了，請大將軍多照看。李勝回去一說，曹爽大喜，陪天子出城掃墓去了。人剛走，司馬懿翻身上馬，關了洛陽城門。曹爽想了一夜，說：我不失做個富家翁。三族都沒有留下。	Cao Shuang had the power, and sent Li Sheng to see how ill Sima Yi was. He sat on his bed with his hair down, held up by two maids, and took Jingzhou for Bingzhou, and let his gruel run down his chest. I have not many days left, he said, and pointed at his two sons. Let the general be good to them. Cao Shuang was delighted, and went out of the city with the emperor to visit the tombs. He was hardly gone when Sima Yi was on his horse, and the gates of Luoyang were shut. Cao Shuang thought all night. At least I can still be a rich man, he said. Not one of his kin was left alive.
 曹爽聽了大喜：「這老頭子死了，我就沒有什麼好擔心的了！」沒過多久，他陪皇上出城掃墓，把自己的人全帶去了。他們剛出城門，你家老太傅就下了床，上了馬，帶著兩個兒子，把城門關了，把兵器庫占了。曹爽在城外想了一夜，把劍丟在地上：「我不起兵了，只要做個富家翁就好！」後來他連富家翁也沒有做成。那碗粥，本來是你最拿手的，之後好多年，你都不敢再煮。洛陽城裡的人，跟病人說話，也都學會先看看他的眼睛。	Cao Shuang was overjoyed. "When that old man's dead I've nothing more to worry about!" Not long after he went out of the city with the Emperor to sweep the tombs, and took all his people. They were hardly through the gate when your old master got out of bed and on his horse, and with his two sons shut the gates and took the armoury. Outside, Cao Shuang thought all night, and threw down his sword. "I'll raise no army. Let me but be a rich old gentleman!" He did not get to be even that. The gruel was the thing you made best, and for years after you dared not cook it. And in Luoyang people who talk to the sick have all learned to look first at the eyes.
@@ -22124,6 +22252,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 李袞擦著標槍，一根一根數過去。	Li Gun polishes his javelins, counting them one by one.
 李袞道：「寨主揚言要吞併梁山。依我看……唉，我不說了。」	Li Gun says: 'The chief swears he will swallow Liangshan. If you ask me... no, never mind.'
 李袞道：「我們寨主在山頂作法，你最好別上去。」	Li Gun says: 'Our chief is working his arts on the summit. Better not go up.'
+李贄說，沒有人比宋公明更忠義。金聖歎卻罵了他一整本書，說他是假的。同一個人，讀了幾百年，還沒有讀完。	Li Zhi wrote that no one was ever as loyal as Song Jiang. Jin Shengtan spent a whole book calling him a fraud. Readers have been at him for centuries, and still haven't finished.
 李逵	Li Kui
 李逵|沒面目	Li Kui|No-Face
 李逵|老娘	Li Kui|His mother
@@ -22135,6 +22264,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 李逵吃了苦頭，再三求饒。羅真人見梁山義氣，終於答應放公孫勝下山，傳他五雷天心正法。公孫勝到了高唐州，作法破了高廉的神兵，雷霆大作，高廉大敗被殺。李逵下到枯井裡，背出了奄奄一息的柴進。	Having suffered for it, Li Kui begged forgiveness again and again. Seeing the loyalty of Liangshan, Master Luo at last let Gongsun Sheng go down the mountain and taught him the Five Thunders of the Heart of Heaven. At Gaotang Gongsun Sheng broke Gao Lian's spirit soldiers with his own spells; thunder crashed, Gao Lian was routed and killed, and Li Kui went down a dry well and carried out the half-dead Chai Jin.
 李逵回山路上，投宿劉太公莊，聽說宋江搶了他的女兒，回到忠義堂，二話不說砍倒「替天行道」的杏黃旗，要殺宋江。宋江叫屈，兩人拿腦袋打賭，下山對質。太公搖頭：不是這個人。李逵傻了眼，聽了燕青的話，脫光上身，背一捆荊條回去請罪，又和燕青下山，把冒名的兩個賊殺了，還他女兒。	On the way back Li Kui lodged with old Liu, and heard that Song Jiang had carried off his daughter. In the Hall of Loyalty he cut down the yellow banner, "Doing Right on Heaven's Behalf", without a word, and went for Song Jiang. Song Jiang protested, they wagered their heads, and went down to be confronted. The old man shook his head: this is not the man. Li Kui was dumbfounded. On Yan Qing's advice he stripped to the waist, tied a bundle of thorns to his back, and begged pardon. Then the two went down, killed the impostors, and gave the old man his daughter back.
 李逵回鄉要接老娘上梁山享福。背著瞎眼的老娘走過沂嶺，老娘口渴，李逵去山澗取水，回來時老娘已被老虎吃了。李逵悲憤交加，一口氣殺了兩隻小虎、一隻母虎和一隻公虎，哭著回了山寨。	Li Kui went home to fetch his old mother up to Liangshan to live in comfort. Carrying the blind old woman over Yi Ridge, he went down to a stream for water when she grew thirsty, and came back to find a tiger had eaten her. In grief and fury he killed two cubs, the tigress and the tiger one after another, and went back to the stronghold in tears.
+李逵坐在船頭，兩把板斧擱在腳邊。他看著水，沒有看你。	Li Kui sits in the bow, his two axes by his feet. He watches the water, not you.
 李逵坐在門檻上，兩把板斧放在屋裡，沒有帶出來。	Li Kui sits on his doorstep. His two axes are inside, and he hasn't brought them out.
 李逵小像	Likeness of Li Kui
 李逵張開嘴，沒有聲音。過了很久，他說：「她天天跟俺在一個桌上吃飯。」他低頭看看自己的手，又看看門板，「她敬過俺酒。她什麼也沒有說過。」他站起來，坐下，又站起來。「她家，有幾口人？」他問。你指指門板。最下面，還差一道。	Li Kui opens his mouth, and no sound comes out. It is a long time before he speaks. "She eats at the same table with me, every day," he says. He looks down at his hands, and at the door. "She has drunk to me. She never said a word." He gets up, and sits down, and gets up again. "How many were there in her family?" he asks. You point at the door. There is one wanting yet, at the bottom.
@@ -22264,6 +22394,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 杜牧斜倚欄杆：「來，坐。」	Du Mu, leaning on the rail: 'Come, sit.'
 杜牧笑了笑：「將來老了，大概會寫一句，十年一覺揚州夢。現在還不寫，還沒有醒。」	Du Mu smiles: 'When I'm old I dare say I'll write a line about ten years and one Yangzhou dream. Not yet. I haven't woken up.'
 杜牧道：「你替我夜裡到二十四橋走一趟。聽聽看，是什麼聲音，回來告訴我。最好，就在橋上問她一聲。」	Du Mu says: 'Go to Twenty-Four Bridge for me tonight. Listen for what it was. Best of all, ask her, on the bridge.'
+杜甫寫他：「出師未捷身先死，長使英雄淚滿襟。」陳壽說他治國是一流的，臨陣變化也許不是他的長處。兩千年來，他們兩個的話，大家都還在爭。	Du Fu wrote that he died before his campaign was won, and heroes have wept for it ever since. Chen Shou said he was first-rate at governing, but perhaps not at changing plans in battle. People are still arguing over it.
 杜興	Du Xing
 杜興努力笑了笑，看起來更兇了。	Du Xing does his best to smile, and looks fiercer than ever.
 杜興小聲問人：「我這樣笑，是不是好一點？」	Du Xing asks someone under his breath: 'Is it better if I smile like this?'
@@ -22273,6 +22404,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 杜遷笑道：「從第二把交椅，坐到第八十三把。椅子越來越遠，飯倒是越來越好吃。」	Du Qian laughs: 'From the second chair to the eighty-third. My seat gets further off and the food gets better.'
 杜遷說：「宋萬啊，他跟我，是最早在山上的，王倫的時候就在了。他個子最高，膽子最小，人最好。」你把這幾個字，寫在名字旁邊。名冊上本來是不寫這個的。	"Song Wan?" says Du Qian. "He and I were the first up there, back in Wang Lun's time. He was the tallest, and the most easily frightened, and the kindest." You write it beside the name. It is not what goes into a roll.
 杜遷道：「上山的？登記一下。」	Du Qian says: 'Going up? Put your name down.'
+杭州人在湖邊給他立了廟，叫他金華將軍。宋江聽見他死了，哭得昏了過去，仗還是要打下去。	The people of Hangzhou built him a shrine by the lake, and call him General Jinhua. When Song Jiang heard, he wept until he fainted. The war went on.
 杭州拿下來了，再往前走都是山。	Hangzhou was taken. Ahead there was nothing but mountains.
 杭州有個惡霸馬強，是太監馬朝賢的侄子，仗勢欺人，修了一座霸王莊，強搶民女，私設刑堂，還暗中和襄陽王勾結。地方官都不敢管。	In Hangzhou lived a bully, Ma Qiang, nephew of the eunuch Ma Chaoxian, who used his uncle's power to trample others. He built the Overlord's Manor, carried off people's daughters, kept his own torture hall, and was secretly in league with the Prince of Xiangyang. No local official dared touch him.
 杭州的西湖，天天都有人來玩，有錢的坐船，沒錢的走路。今天來了一位先生，身材高高大大，戴一頂高方巾，穿一件舊直裰，挺著個肚子，腳上一雙厚底破靴，低著頭，走得好快，好像在趕路。他走到你這裡，坐下來，喘氣。你問他，先生遊湖？他說：「嗯，遊湖。」	People come to see the West Lake every day; those with money in boats, and those without on foot. Today came a gentleman, big and tall, in a high square cap and an old gown, with his belly before him, and thick-soled boots with holes in them. He went with his head down, and as fast as if he had a journey to make. He came as far as your stall, and sat down, and panted. "Seeing the lake, sir?" you ask. "Hm," he says. "Seeing the lake."
@@ -22665,6 +22797,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 桑樹	Mulberry Tree
 桑樹。	A mulberry tree.
 桑葉採過一半，籃子放在樹下，人在說話。	The mulberry leaves are half picked. The baskets stand under the trees, and people are talking.
+桓範當場就哭了：你父親那樣的好漢，怎麼生出你們這幾隻小牛來！這句話，成了後人對他的評語。	Huan Fan burst into tears on the spot: "That your father, such a man, should have sired calves like you!" It became the verdict on him.
 桓良	Huan Liang
 桓良嘆道：「太子上山三十多年了，有人說他死了，我不信。」	Huan Liang sighs: "The prince went up the mountain over thirty years ago. Some say he's dead; I don't believe it."
 桓良抬起頭：「客人可曾在山上見過一個吹笙的人？」	Huan Liang looks up: "Have you seen a man playing the sheng up on the mountain, sir?"
@@ -22761,6 +22894,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 椒鹽烤魚	Pepper-and-Salt Fish
 椿樹	cedar
 椿樹發芽	When the tree puts out leaves
+楊修	Yang Xiu
 楊儀	Yang Yi
 楊儀把車上的羽扇擺正，又退後一步看看像不像。	Yang Yi sets the feather fan straight in the carriage, and goes back a step to see if it looks right.
 楊儀拿著一塊白布，擦車上的扶手，擦得很慢：「丞相交代了三件事。不許哭，不許掛孝，一個寨子一個寨子慢慢地退。」他把白布摺起來，塞進袖子裡，「第四件，他叫我把那口箱子打開。箱子裡是一個木頭人，跟真的一樣大。」他轉過頭去，過了一會兒才說，「眼睛刻得最像。我蓋上了，不敢多看。」	Yang Yi wipes the arm of the carriage with a white cloth, very slowly. "The Chancellor laid three things on us. No weeping. No mourning. And to draw off quietly, one camp after another." He folds the cloth and puts it into his sleeve. "The fourth was that I should open that box. There is a man in it, of wood, as large as life." He turns away, and it is a while before he goes on. "The eyes are the most like. I shut the lid again. I did not dare to look long."
@@ -22926,6 +23060,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 樓上租給一位姑娘，姓沈，常州人，一個人來的。她在門口掛出一塊白粉牌，寫著：毘陵女士沈瓊枝，精工顧繡，寫扇作詩。你在秦淮河邊住了一輩子，沒有見過女人自己掛招牌做買賣的。別人都來問你，那種眼神，你懂。你說：「人家是刺繡的。」他們就笑。	You have let your upstairs room to a young lady named Shen, from Changzhou, who came alone. She hung out a white board at the door: "Miss Shen Qiongzhi of Piling. Fine embroidery; fans written, and verses made." You have lived by the Qinhuai all your life, and never saw a woman hang out a sign of her own, and trade. They all come and ask you about her, with that look, and you know what it means. "She embroiders," you say; and they laugh.
 樓下是賣炊餅的擔子，一個矮小的人影正抬頭往上望，好像在等他弟弟。你眨了眨眼，街上只有一個空擔子。	Below is a cake-seller's load, and a very small man looking up, as if waiting for his brother. You blink. There is only an empty carrying pole in the street.
 樓下有人唱蜀地的歌，劉禪的筷子停了一下，又去挾菜。	Somebody sings a song of Shu below. Liu Shan's chopsticks stop for a moment; and then he helps himself again.
+樓下的馬槽邊有一點燭光。玉蘭抱著她的月琴，不敢往樓上看。	By the manger downstairs there is a little candlelight. Yulan holds her moon lute, and dares not look up at the tower.
 樓桑村	Lousang Village
 樓桑村酒保	Lousang Tavern Keeper
 樓梯	ladder
@@ -23314,6 +23449,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 殿上掛著一幅水墨畫，兩頭牛在土牆下打架，一頭掉到井裡死了。王上指著畫說：「拿這個做題目。詩裡不許寫牛打架，不許寫牆，不許寫井。走七步，要作好。作不出來，不要怪我。」子建走了七步，詩已經作好了。	A painting in ink hangs in the hall: two bulls fight below an earthen wall, and one has fallen in the well and died. The King points at it. "Take that. The poem may not say that bulls fight, nor speak of the wall, nor of the well. You have seven steps. If you can't, don't blame me." Zijian walks seven steps, and the poem is made.
 殿上的笏板掉了一塊。冥王臉色鐵青，指著火床。可是階下的鬼卒，一個看一個，沒有人動。很遠的地方，有個老人的聲音，叫了一聲：「兒啊。」	Somebody drops a tablet of office. The King, livid, points to the bed of fire. But the devils below the steps look at one another, and not one of them moves. From very far off an old man's voice calls: 'My son!'
 殿上空蕩蕩的。紂王伏在案上半夢半醒，忽然抬起頭來：「太師？是太師回來了嗎？」他站起來，走了兩步，看清了是你，又慢慢坐下去，坐了很久。那天晚上，鹿臺沒有點燈。	The hall is empty. King Zhou, half asleep on his table, suddenly lifts his head: 'Preceptor? Has the Preceptor come back?' He gets up and takes two steps, sees that it is you, and slowly sits down again, and sits there long. No lamps were lit on the Deer Tower that night.
+殿上都是血。姜維按著胸口，劍撐在地上。	There is blood all over the hall. Jiang Wei presses his chest, leaning on his sword.
 殿上靜了很久。然後有個聲音說：「……都下去。給先生搬個座位來。遠一點，那邊熱。」	For a long time it is quiet in the hall. "... Withdraw, all of you," says a voice. "And bring the gentleman a seat. A little farther off. It's hot there."
 殿上香火冷清，寺裡的和尚看人的眼神不大對勁。	The incense is thin and the monks look at visitors strangely.
 殿前司	Palace Command
@@ -23600,6 +23736,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 水軍望著南岸，搓著手：「今天風忽然轉了，是東南風，暖暖的。有人去稟告丞相，說要小心。丞相笑著說，冬至過了，陽氣回來，有一點東南風，有什麼好怪的？」他咧開嘴，「還有好消息：江東的黃蓋受不了周瑜的氣，今晚帶著糧船來降，船頭插青龍牙旗。大家都在船頭等著看呢。」	The sailor looks at the south shore and rubs his hands. "The wind has gone round today. It's from the southeast, and quite warm. Somebody told the Chancellor to be careful. The solstice is past, he said, and laughed, and the warmth is coming back. What's strange in a little southeast wind?" He grins. "And there's good news. Huang Gai of the South can't bear Zhou Yu any longer, and comes over to us tonight with his grain ships, with a green dragon flag at the bow. We're all out here to see it."
 水軍靠著船舷，一臉高興：「前些日子我吐得連站都站不住。自從船用鐵環連了起來，我三天沒有吐了，昨天還在甲板上騎了馬！」他拍拍腳下的木板，「今天十一月十五，丞相說月色好，要在大船上請客，連我們都有酒。有位先生說，連在一起怕火攻。丞相笑他，說冬天只有西北風，要燒，也是燒他們自己。」	The sailor leans on the rail, as pleased as can be. "Not long ago I was so sick that I couldn't stand. Since they've chained the ships together I haven't been sick for three days, and yesterday I rode a horse on deck!" He stamps on the planks. "It's the fifteenth of the eleventh month. There'll be a fine moon, says the Chancellor, and he's giving a feast on the great ship, and there's wine for us too. Somebody said that ships in chains might be burnt. The Chancellor laughed at him. In winter there's only the northwest wind. If they light a fire it's themselves they'll burn."
 水退了。白娘子和小青沿著江，走回杭州去。走到從前那座橋。	The water went down. Lady White and Little Green walked back along the river to Hangzhou, and came to the old bridge.
+水退了一點。龐德站在關羽的帳前，不肯跪。	The water has gone down a little. Pang De stands before Guan Yu's tent and will not kneel.
 水退了，她們走了，和尚在山上，也沒有贏的樣子。你把泥從屋裡一盆一盆地倒出去。過了幾天，門口多了一包藥，治風寒的，每家都有一包，沒有寫是誰送的。又過了幾天，廟裡也送了米下來，也沒有寫。說書先生講到這裡，只講誰的法力高。你今天曬完了網，爬上山，站在廟門口。	The water fell, and they went away; and the monk upon the mountain did not look as if he had won either. You emptied the mud out of your house, basin after basin. Some days later there was a packet of medicine at the door, against chills, and at every other door too, and no word of who had sent it. And some days after that rice came down from the temple, and no word of that either. When the storytellers come to this they only tell whose magic was the stronger. Today when you had hung up your net you climbed the mountain, and stand at the temple gate.
 水進村了。趁還來得及，救人	The water is in the village. Save them while there is time
 水道	Water Gate
@@ -24124,6 +24261,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 活到後來，誰都像認識的人。	In the end everybody is like somebody one knew.
 活結	slip knot
 活著	stay alive
+活著的人，答案還會改。要走的人，不會再改了。\n話本的夢裡，有些人會死。夢到最後，時間會停一停，你可以問他一句：「你這一生，為的是什麼？」去問第一個人。	The living may still change their answers. Those about to go never will.\nIn the dreams of the storyteller's books, some people die. At the very end of the dream time stands still for a moment, and you may ask them one thing: "This life of yours, what was it for?" Go and ask the first of them.
 活閻羅	the Living King of Hell
 流|流字門	schools|the Gate of Schools
 流沙河	The River of Flowing Sands
@@ -24360,6 +24498,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 湖堤	Lake Causeway
 湖岸	Lakeshore
 湖水	lake
+湖水很暗。張順浮在水門外面，水簾上的銅鈴還在響。	The lake is dark. Zhang Shun floats outside the water gate, and the bronze bells are still ringing.
 湖水浩浩蕩蕩，一眼望不到邊。湖面上霧氣迷濛，偶爾有魚躍出水面。傳說湖底住著龍君。	The lake stretches vast and boundless as far as the eye can see. Mist hangs over the water, and now and then a fish leaps. Legend says the Dragon Lord lives at the bottom.
 湖水裡有一縷很淡的氣味，是蛇，不是魚。她在這橋上等過人，等得很高興。	There is a faint scent in the lake, of a snake and not of a fish. She waited for someone on this bridge, and was happy waiting.
 湖濱街	Lakeside Street
@@ -24604,6 +24743,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 潘三翹著腿，把一錠銀子在手裡拋來拋去：「省城裡，沒有我潘三辦不到的事。衙門裡缺一張紙，我寫；考場裡缺一個人，我找。」他左右看看，「就是缺個會寫字的，要年輕，要聰明，最好家裡窮。聽說樂清有個後生，寫文章又快又好。這種人，三個月，就教出來了。」	Pan San has one leg over the other, and tosses a piece of silver from hand to hand. "There's nothing in the capital that Pan San can't arrange. If they want a paper in the yamen I write it; and if they want a man in the examination I find him." He looks to both sides. "All I lack is somebody who can write; young, and clever, and best of all poor. There's a lad in Yueqing, they say, whose essays are quick and good. In three months I'd have such a one taught."
 潘三道：「衙門裡的事，我替你說合說合，總不叫你吃虧。」	Pan San says: "Anything with the yamen, I'll smooth it over for you; you won't lose by it."
 潘家酒樓	The Pan Tavern
+潘金蓮	Pan Jinlian
 潛	dive
 潛水	go under
 潛能	Potential
@@ -24624,6 +24764,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 潮水正在退。蝦兵站在水裡，手上捧著一塊空白的玉版，眼巴巴地看著你。遠一點的地方，海面上冒了一串泡，又沒有了。	The tide is going out. The shrimp soldier stands in the water with a blank tablet of jade in his hands, and looks at you hopefully. Farther off a string of bubbles rises, and is gone.
 潮水留下的一枚貝，裡頭那一顆不很圓，光倒是很好。	A shell that the tide has left. The pearl in it is not quite round, but the light is very good.
 潮水退了，留下許多小小的、還不會說話的弟子。	The tide has gone out and left a great many very small disciples who cannot talk yet.
+潮水還沒有到。魯智深洗好了澡，坐在禪椅上，看見你，咧開嘴笑了。	The tide has not come yet. Lu Zhishen has bathed, and sits in the meditation chair. He sees you and grins.
 潮頭正從海門那邊過來，一條白線，越來越高。「這潮信日夜兩番來，並不違時刻。今朝是八月十五日，合當三更子時潮來。因不失信，謂之潮信。」他看著，看得很入神。	The head of the tide is just coming up from the sea, a white line, higher and higher. "It comes twice in a day and a night, and never misses its hour. Today is the fifteenth of the eighth month, and it is due at midnight. Because it keeps faith we call it so." He looks and looks, quite lost in it.
 潯陽以下的大江，風帆來來去去。	The great river below Xunyang, sails coming and going.
 潯陽樓	Xunyang Tower
@@ -24813,6 +24954,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 灶上燉著鱸魚，蘆芽剛摘回來，還帶著水。	Perch simmers on the stove. The reed shoots are just picked, and still wet.
 灶是冷的，柴是濕的，煙大得不得了，嗆得你流眼淚。正好。一座人都嚇跑了的城，是沒有人煮飯的。	The stove is cold and the wood is wet, and there is a dreadful smoke that makes your eyes run. That is just right. In a town whose people have all fled nobody cooks dinner.
 灶是新砌的，屋頂還漏著雨。別人蓋房子，先蓋屋頂。他先砌了灶。	The stove is newly built, though the roof still leaks. Other people begin a house with the roof. He began with the stove.
+炊餅擔子還擱在門口。武大郎坐在門檻上，人小小的，很怕吵到別人。	His pole of flatcakes is still by the door. Wu Dalang sits on the threshold, very small, and careful not to disturb anyone.
 炎帝的小女兒，在東海淹死了，變成一隻鳥，天天叼石頭去填海。她爹在岸上看著。	The Flame Emperor's youngest daughter drowned in the Eastern Sea, became a bird, and carries stones to fill it, day after day. Her father watches from the shore.
 炭不夠，他把自己的令條也燒了	He was short of charcoal, and burned his own orders
 炭橋一帶的藥市，還沒走近就聞到藥香。	The drug market by Tanqiao; you smell it before you see it.
@@ -24999,6 +25141,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 燈光從紙後面透過來。兩個字，很小，很好看，像剛剛長出來的東西。你把那一頁合上。那天夜裡，你在果林裡，貼著老猴的耳朵，用他記得的那個調子，叫了他一聲。	The light comes through from behind the paper. Two characters, small and very pretty, like something that has just come up. You shut the page. And that night in the orchard, close to the old monkey's ear, you called him once, in the tune that he remembered.
 燈光照在她臉上。老爺看了很久，忽然把枴杖往地上一敲：「誰想得到，漢家的天下，就在你的手裡！」他領她進了閣子，叫你把門關上，在外面守著。	The light falls on her face. He looks a long time, and strikes the ground with his stick. "Who would have thought it: the empire of Han lies in your hands!" He leads her up to the inner room, and bids you shut the door and watch outside.
 燈光照著他的半邊臉。	The lamp lights up one half of his face.
+燈剔亮了。閻婆惜坐在床沿，那封信掉在她腳邊。	The lamp has been turned up. Yan Poxi sits on the edge of the bed, the letter at her feet.
 燈影下的兩個人	Two in the lamplight
 燈影裡，一隻絨花蝴蝶忽高忽低，一轉眼又不見了。	A velvet butterfly dips and rises among the lantern shadows, and is gone.
 燈把他的影子照在帳子上，很高，手放在背後，手指在一張一合。說要降的人，手指不該是那個樣子的。你跟了他五年，你放心了。	The lamp throws his shadow on the canvas, very tall, his hands behind his back, and the fingers open and close. A man who means to submit does not have such fingers. You have been with him five years, and your mind is easy.
@@ -25287,6 +25430,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 牡丹皮	Tree Peony Bark
 牢城營	The Prison Camp
 牢窗很矮，要蹲下來才看得見裡頭。顏生坐在稻草上，衣服破了，領口還是理得很整齊。「人是我殺的。」他說。你還沒有問。	The prison window is low, and one must squat to see in. Yan sits on the straw. His clothes are torn, but the collar is quite straight. "I killed her," he says. You have not asked yet.
+牢裡很暗。華佗隔著柵欄，先看了看你的臉色，才聽你問。	The cell is dark. Through the bars, Hua Tuo first looks at the color of your face, and only then listens.
 牢裡的獄卒，姓吳，大家叫你吳押獄	a gaoler, called Wu; they all say Gaoler Wu
 牢門破了，解家兄弟救了出來，一家人正要往梁山去。走之前，還有一筆帳沒有算：那隻老虎，那張狀子，和牢裡挨的那些棍子。	The prison is broken open, the brothers are free, and the whole family is about to leave for Liangshan. Before they go there is one account to settle: the tiger, the false charge, and the beatings in the cell.
 牧人把羊往坡上趕：「別靠水邊，前幾天才淹死一頭牛。這條檀溪，看著不寬，底下全是石頭，水一沖，站都站不住。」他往城裡指，「今天襄陽請客，荊州的官都來了。我進城賣羊，東門、南門、北門都多了兵，查得很緊。只有西門沒有人。我問為什麼，那個兵笑，說西門外面有溪，還守什麼？」	The herdsman drives his sheep up the slope. "Keep away from the water. An ox was drowned here only a few days ago. The Tan doesn't look so wide, but it's all stones below, and with that current you can't keep your feet." He points at the city. "There's a feast in Xiangyang today for all the officers of Jingzhou. I went in to sell a sheep. They've more soldiers at the east gate, and the south, and the north, and look at everyone. Only at the west gate there's nobody. Why, I asked. There's the stream outside, says the soldier, and laughs. What should we guard it for?"
@@ -25448,6 +25592,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 獄官倪完	Warden Ni Wan
 獄牆	Prison Walls
 獅子樓	The Lion Tower
+獅子樓下，西門慶躺在街心，臉朝著天。	Below the Lion Tower Ximen Qing lies in the street, face to the sky.
 獅子樓的酒保，說起那天還在發抖。	The waiter of the Lion Tower, still trembling when he tells of that day.
 獅子樓酒保	Lion Tower Waiter
 獅駝國|大鵬	Lion-Camel Kingdom|The Roc
@@ -25594,6 +25739,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 玉華州街上	Streets of Yuhua
 玉蓮花	jade lotus
 玉蓮花|倪繼祖|霸王莊	the jade lotus|Ni Jizu|Bully Manor
+玉蘭	Yulan
 玉蘭，會唱曲子	Yulan, who could sing
 玉虛宮	Jade Void Palace
 玉虛宮中鐘磬聲響，元始天尊開講了。	Bells and chimes ring in the Jade Void Palace; the Primordial Heavenly Lord begins to teach.
@@ -25631,10 +25777,13 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 王佐斷臂	Wang Zuo Cuts Off His Arm
 王佐用左手行禮：「見笑了，還不太習慣。」	Wang Zuo salutes with his left hand. "Forgive me," he says. "I'm not quite used to it yet."
 王佐畫了一隻鳥，畫得不好，可是看得出來，牠朝著南邊。	Wang Zuo has drawn a bird. It is not well done; but one can see that it looks south.
+王倫	Wang Lun
 王倫|老寨子	Wang Lun|The old camp
+王倫坐在地上，背靠著第一把交椅。小嘍囉們都跪到另一邊去了。	Wang Lun sits on the floor with his back against the first chair. All his men are kneeling on the other side.
 王倫安排他們在客館住下。那天夜裡，林沖一個人來敲門。	Wang Lun lodged them in the guest house. That night Lin Chong came alone, and knocked.
 王允	Wang Yun
 王允府家人	Wang Yun's Servant
+王允從宣平門樓上跳下來，站在西涼兵的刀前面，把衣冠理了一理。	Wang Yun has jumped down from the Xuanping Gate. Before the swords of the Xiliang men he straightens his cap and robe.
 王允把那個空刀匣，開了又關，關了又開。	Wang Yun opens the empty case, and shuts it, and opens it again.
 王允把門關好，才開口：「昨晚老夫假說過生日，請了舊日的同僚。說到董卓，滿座都哭了，只有曹操一個人拍著手笑。」他指著牆上一個空了的刀架，「他說，他這些日子低頭伺候董賊，就是為了等一個近身的機會。他向老夫借了那口七星刀。今天一早，他就到相府去了。」	Wang Yun shuts the door before he speaks. "Last night I gave out that it was my birthday, and asked in my old colleagues. When we came to Dong Zhuo everyone at the table wept. Only Cao Cao clapped his hands and laughed." He points to an empty rack on the wall. "All this time he has bowed to that villain, he said, only to get near him once. He borrowed my Seven Star blade. This morning early he went to the Chancellor's house."
 王允說動呂布，假傳獻帝要禪位，騙董卓入朝。董卓坐車到了宮門，伏兵四起，他大叫『吾兒奉先何在』，呂布從車後轉出，一戟刺穿了他的咽喉。百姓聽說董卓死了，在街上歌舞。可是董卓的部將李傕、郭汜隨即反攻長安，王允殉難，天下更亂了。	Wang Yun won Lü Bu over, and they lured Dong Zhuo to court with word that the emperor would abdicate to him. As his carriage reached the palace gate, armed men rose on every side. 'Where is my son Fengxian?' he cried, and Lü Bu stepped from behind the carriage and drove his halberd through his throat. The people danced in the streets. But Dong Zhuo's officers Li Jue and Guo Si struck back at Chang'an, Wang Yun died, and the realm fell into still worse chaos.
@@ -25746,6 +25895,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 王教頭隨手一推，木人樁轉了好幾圈。	Instructor Wang gives the wooden dummy a casual push, and it spins round several times.
 王教頭點點頭：「會裝睡的都打贏了，會吆喝的山賊，也就差不多了。先找張鐵匠弄把劍，把基本劍法練起來，再去問問展昭，他那裡正缺人手。」	Instructor Wang nods: "You've beaten one that pretends to sleep. A bandit who shouts can't be so much harder. First get a sword from Smith Zhang and train your Basic Sword, and then ask Zhan Zhao. He is short of hands."
 王朗	Wang Lang
+王朗倒在馬邊，鬍子上都是土。他喘了很久，才說得出話來。	Wang Lang lies beside his horse, dust in his beard. It takes him a long while to get his breath.
 王朗對著稿子，小聲又唸了一遍，改了一個字。	Wang Lang reads his paper over once more under his breath, and changes a word.
 王朗把剩下的那張紙拿起來，看了很久。「就剩這個。」他說，「也好。七十六歲，總算寫了一篇短的。」	Wang Lang takes up what is left, and looks at it for a long time. "Only that," he says. "Well. I'm seventy-six; and I've written something short at last."
 王朗死了，曹真也連吃敗仗。魏國的皇帝沒有辦法，把一個他不太放心的老頭子請了出來：司馬懿。	Wang Lang was dead, and Cao Zhen lost again and again. The emperor of Wei had no choice but to call back an old man whom he did not quite trust: Sima Yi.
@@ -26292,6 +26442,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 白頭紅腳。牠一出來，兩邊就要打起來了。	White head, red feet. When it comes out, two sides are about to fight.
 白首赤足，見則大兵。皮是紅的，不用染。穿上它走過的村子，都關了門。	White head, red feet; where it is seen, war follows. The hide is red without dye. Villages shut their doors when these walk by.
 白馬|龐統	White horse|Pang Tong
+白馬倒在路邊。龐統坐在樹底下，數了數身上的箭。	The white horse lies by the road. Pang Tong sits under a tree, counting the arrows in him.
 白馬坡	White Horse Slope
 白馬城上的守兵，城外是袁紹的先鋒顏良	a soldier on the wall of Baima, with Yan Liang, the head of Yuan Shao's army, outside
 白馬城下的守兵，還記得那天的事。	A soldier below the walls of Baima who still remembers that day.
@@ -28885,6 +29036,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 綽號青眼虎，沂水縣的都頭，面闊眉濃鬚赤，雙睛碧綠，滴酒不愛。	Known as the Green-Eyed Tiger, constable of Yishui: broad face, red whiskers, emerald eyes, and no liking for wine.
 綽號飛天大聖，也使一面團牌，背插二十四把標槍，手裡一口寶劍。	Called Heaven-Flying Sage: a round shield too, twenty-four javelins on his back and a sword in his hand.
 綽號鬼臉兒，闊臉方腮，眼鮮耳大，模樣兇得嚇哭過孩子，心卻細。	Known as Demon Face: broad jaw, bright eyes, big ears. He has made children cry just by looking at them, and has the most careful heart in the camp.
+綿竹的路上停著一輛囚車。鄧艾坐在裡面，還在看兩邊的山勢。	A prison cart has stopped on the road at Mianzhu. Deng Ai sits in it, still studying the lie of the hills.
 緊箍|花帽|悟空	the band|the cap|Wukong
 緊箍咒念了二十遍，他的頭勒得像個葫蘆。走了沒有多遠，又來了一個老公公，手裡拿著念珠，一路唸經，找老婆，找女兒。	Twenty times the spell was said, till his head was squeezed like a gourd. They have not gone far when there comes an old man with beads in his hand, saying his sutras, and looking for his wife and daughter.
 線上房 online：房間開在伺服器上，誰都不在也不會停、不會分岔。online new [密碼] 開一間，online <房號> <密碼> 加入；角色是新開的，或者用 帶入 把單機角色帶進去	online: the room lives on the server, keeps going when no one's there and never splits. online new [password] opens one, online <code> <password> joins; characters start new, or use bring to bring your single-player character in
@@ -29059,6 +29211,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 罵到後來，毛臉的那個不出聲了。你活了這麼久，知道，不出聲，比出聲要壞。	After a while the hairy one makes no sound any more. You have lived long enough to know that this is worse than when he does.
 罵大王	curses the king
 罵得更兇一點	Abuse him still worse
+罵死他是小說寫的。史書上的王朗是病死的，陳壽稱讚他有學問，為官也愛惜百姓。一個人給記成什麼樣子，有時候要看誰來寫。	Being scolded to death is the novel's invention. In the histories Wang Lang died of illness, and Chen Shou praised his learning. How a man is remembered sometimes depends on who writes it.
 罾口川	The Zengkou Valley
 罾口川漁者	Fisherman of Zengkou
 罾口川邊上打魚的人	a fisherman by Zengkou Stream
@@ -29276,6 +29429,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 老人正在洗筆：「今天不畫了，」他說，「有人等我吃飯。」	The old man is washing his brush: "No more today," he says. "Someone is waiting for me with dinner."
 老人每天把種子翻一遍，像替它們翻身。	Every day the old man turns the seed over, as one turns a sleeper.
 老人沒有回頭：「進來，把腳擦乾淨。」	The old man does not turn round. "Come in, and wipe your feet."
+老人沒有生氣。「老實。」他說，「說這句話的人很多，敢當著別人說的很少。只是你要想好，拿到了以後，跟誰說。」他伸出手，接了一片雪，「我一個人在這裡站了三十年，我知道的。」	The old man isn't angry. "Honest," he says. "Many think it, and few dare say it to someone's face. Only, think about who you'll tell once you've got it." He puts out his hand and catches a snowflake. "I've stood here alone for thirty years. I know."
 老人沒有笑。「我也是，」他說，「我打到第十年，才發現，欺負我的那些人，早就不記得我了。」	The old man does not laugh. 'It was the same with me,' he says. 'It took me ten years to find out that the ones who pushed me around had long forgotten me.'
 老人沒有說話。他提起水桶，走到第五棵旁邊，澆得很慢，澆了很久。「那是我哥哥，」他說，「他沒有趕上。我替他也種了一棵。」	The old man said nothing. He took up his bucket, went to the fifth tree, and watered it slowly, for a long time. "That is my brother," he said. "He came too early for all this. I planted one for him too."
 老人沒有說話，把筆洗乾淨了，一枝一枝收好。	The old man says nothing. He washes his brushes, and puts them away one by one.
@@ -29293,6 +29447,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 老人的筆停住了。過了很久，他問：「有沒有寫字？」你說，寫了，「看過」。他點點頭，點了好幾下。	The brush stops. After a long time he asks: "Any writing?" Yes, you say: "Seen this." He nods, and goes on nodding.
 老人的肩膀鬆了下來。你這才發現，他一直是縮著的，也許縮了好多年。	The old man's shoulders come down. Only now do you see that he has been holding them up, for many years perhaps.
 老人的臉色變了。他一揮手，甲士衝了進去。牆頭上有個黑影一閃，箭像雨一樣追了過去，都落在空的地方。	The old man's face changes. He waves his hand, and the mailed men rush in. A dark shape flickers on the wall. The arrows chase it like rain, and all fall where no one is.
+老人看了你很久。「你問了那麼多人，就為了知道哪些不是？」你說是。「這也算答了。」他說，「我在你這個年紀，連哪些不是，都還不知道。」	The old man looks at you for a long time. "You asked all those people just to learn which ones aren't yours?" You say yes. "That's an answer too," he says. "At your age, I didn't even know which ones weren't."
 老人看了看自己的手：「我年輕的時候，一步就上得了城牆。你別看我現在這樣。」他想了想，「不對，你看看，看看也好。」	The old man looks at his hands. 'When I was young I could be on top of that wall in one step. Never mind how I look now.' He thinks. 'No. Do mind. It is good for you to look.'
 老人看了，看了很久。「那他這半個月，」他說，「還天天來？」你點點頭。他把頭抬起來，對著荊元，很大聲地說：「你彈你的！我看著！」荊元的手停在弦上，停了一會兒，才落下去。	The old man reads it, and reads it for a long time. "And yet he has come every day," he says, "for half a month?" You nod. He raises his head, and says to Jing Yuan, very loudly: "You just play! I am watching!" Jing Yuan's hand rests on the strings a while before it comes down.
 老人看看你的腳：「還沒有走到呢。」他說，「不急。慢慢走，看看樹。」	The old man looks at your feet. "You haven't got here yet," he says. "There is no hurry. Take your time, and look at the trees."
@@ -29311,6 +29466,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 老人站在街上哭了起來：「王爺的女兒，落到這樣。我活到這麼老，看見這種事，心裡受不了。」他帶你去見公主，公主也嘆氣，給了十二萬錢。	The old man stands in the street and weeps. "A prince's daughter, and come to this! That I should have grown so old, only to see such things!" He takes you to the princess; and she sighs as well, and gives you a hundred and twenty thousand.
 老人笑了。「你到現在才問。」他說，「你在夢裡低頭，看見的那雙手，老得多，也穩得多，對不對？」他拉起你的手，放在月光底下。虎口上有一道疤，你記得是哪一年留下的。夢裡，那雙手上也有。那時候，你還沒有這道疤。	The old man laughs. "You took your time to ask," he says. "When you looked down in the dream you saw a pair of hands, much older, and much steadier. Didn't you?" He takes your hand, and holds it in the moonlight. There is a scar between the thumb and the finger, and you remember in what year you got it. In the dream it was on that hand, too. At that time you hadn't got it yet.
 老人笑了：「你比你們將軍聰明。」他端出麻飯，兩碗，香得很。將軍捧著碗，吃著吃著，眼淚掉在鬍子上，也沒有去擦。	The old man laughs. "You're cleverer than your general." He brings out two bowls of sesame rice, that smell very good. The general holds his, and eats; and as he eats the tears run into his beard, and he does not wipe them away.
+老人笑出聲來：「有個大和尚，也是這樣。」他拍拍你的肩膀，「這種人活得最吵，走得最安靜。」	The old man laughs out loud. "There was a big monk just like that." He pats your shoulder. "That kind lives the noisiest, and goes the quietest."
 老人笑瞇瞇的，和氣得很。後腦包著一塊大大的浩然巾，巾子底下，有什麼動了一下。	The old man is all smiles, and most affable. A large kerchief covers the back of his head; and something stirred beneath it.
 老人聽了，點點頭，又點點頭，像在算一筆帳，算對了。	The old man nodded, and nodded again, like one who adds up a sum and finds it right.
 老人聽完，把一塊早就刻好的木牌從懷裡拿出來，插在墳前。上面只有兩個字：迎兒。「可以了，」他說，「有人來認了。」	When he has heard it the old man takes from his coat a small wooden board that has long been ready, and sets it before the grave. There is only a name on it: Ying'er. "Now it may stand," he says. "She has been owned."
@@ -30133,6 +30289,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 臨湖人家的院牆。	The courtyard wall of a house on the lake.
 臨湖的街道，遊人如織。	A street along the lake, thronged with strollers.
 臨湖的豐樂樓，高聳入雲，憑欄一望，整個西湖都在眼底。樓下笙歌不絕。	Fengle Tower soars over the lake; from its rail the whole water lies below you. Music never stops downstairs.
+臨終一問	The Last Question
 臨走，老太太叫住你	As you leave the old lady calls you back
 自報	give your name
 自己	myself
@@ -30239,6 +30396,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 船火兒的板刀麵	Knife Noodles or Dumplings
 船給風吹到一座仙山，松樹底下有白鶴，猿猴拿著靈芝。唐敖上去走走，到晚不回，林之洋找了好幾天，只在石碑上看見一首詩，最後一句說：不願再入紅塵。女兒唐小山十四歲，聽說了，自己出海去找父親，走遍了他走過的地方，找到的是一封信，叫她回去考試，改名閨臣；和一座碑，上面刻著一百個女孩的名字。	A storm drove the ship to an island of immortals, where white cranes stood under the pines, and monkeys carried the herb of life. Tang Ao went for a walk and did not come back by night. Lin Zhiyang looked for him for days, and found only a poem on a stone, that ended: I do not wish to enter the red dust again. His daughter Xiaoshan was fourteen. When she heard she put to sea herself to look for her father, and went wherever he had gone. What she found was a letter, telling her to go home and sit for the examinations; and a tablet with the names of a hundred girls.
 船與船之間搭著的跳板。	A gangplank laid between the boats.
+船艙裡很靜。周瑜看著艙頂，聽見你問，慢慢轉過頭來。	It is quiet in the cabin. Zhou Yu is staring at the ceiling. He hears you, and slowly turns his head.
 船走了一個多月，靠在一座山邊，叫東口山。唐先生下了船，跑得比誰都快，吃了一棵小草，居然站在半空中，站了好一會兒，才掉下來。九公說，那是躡空草。	After more than a month you lay to at a mountain, called Dongkou. Master Tang was ashore, and ran ahead of everybody; and ate a small herb, and there he stood in the empty air, and it was quite a while before he came down. That was the sky-treading grass, said Ninth Uncle.
 船身一歪，一個白影在空中還想翻個身，姿勢極是好看，然後撲通一聲。水面上冒起一串氣泡，接著伸出一隻手，手裡還緊緊握著那把劍。	The boat tips. A white figure still tries to turn a somersault in the air, and very handsomely, and then there is a splash. A string of bubbles rises, and after it a hand, still gripping the sword.
 船輕輕地碰著岸，一下，一下。對面很亮，亮得看不清有什麼。你想起了一些人。船又碰了一下岸。你往後退了一步。	The boat knocks softly against the bank, and again. Over there it is very bright, so bright that one can't see what there is. Some people come to your mind. The boat knocks once more. You take one step back.
@@ -30703,8 +30861,10 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 葉子背面是白的。端午掛在門上，平日拿來燻蚊子。	White on the back of the leaf. At the Dragon Boat Feast it hangs on the door, and on other days it smokes out mosquitoes.
 葉子都長滿了。他病在廣東，回不來，信也沒有到。她不知道。你想，要是有一個人，能替他們帶一句話，就好了。	It is full of leaves. He lies ill in Guangdong, and cannot come home; and his letter never came. She does not know. If only there had been somebody, you think, to carry one word for them.
 著火	Burning
+董卓	Dong Zhuo
 董卓|十常侍	Dong Zhuo|Ten Eunuchs
 董卓|呂布|受禪臺	Dong Zhuo|Lü Bu|the abdication
+董卓倒在車邊，還在往後看，找他的義子。	Dong Zhuo lies by his carriage, still looking behind him for his adopted son.
 董卓在這裡大宴百官，提出廢立天子。	Where Dong Zhuo feasted the officials and proposed to depose the emperor.
 董卓在長安，自稱「尚父」，出入都用天子的排場。他在宴席上殺人，把頭放在盤子裡端給大臣看，大臣的筷子掉了一地，他自己吃喝說笑。你家老爺回到府裡，坐也坐不住。夜深了，月亮很亮，他拄著枴杖走進後花園，對著荼蘼架子掉眼淚。忽然，牡丹亭邊有人長長地嘆了一口氣。	In Chang'an Dong Zhuo calls himself Father of the Realm, and goes out in the state of an emperor. At a feast he had a man killed, and the head brought round on a dish. The ministers dropped their chopsticks, and he went on eating and laughing. Your master came home and could not sit still. It is late, and the moon is bright. Leaning on his stick he goes into the back garden, and weeps before the rose trellis. Then someone by the Peony Pavilion heaves a long sigh.
 董卓帶兵進京，迎回少帝，從此獨攬大權。他用赤兔馬和金珠收買了丁原的義子呂布，呂布殺了丁原，拜董卓為義父。董卓廢了少帝，改立陳留王為獻帝，在京城橫行霸道，夜宿龍床，滿朝文武敢怒不敢言。	Dong Zhuo marched into the capital, brought the young emperor back and took all power for himself. With the horse Red Hare and gold he bought Lü Bu, adopted son of Ding Yuan; Lü Bu killed Ding Yuan and took Dong Zhuo as his father instead. Dong Zhuo deposed the young emperor, set up the Prince of Chenliu as Emperor Xian, and lorded it over the capital, sleeping in the imperial bed while the court seethed in silence.
@@ -30774,6 +30934,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 蓮花洞裡拿葫蘆的小妖伶俐蟲	Smart Bug, the little demon who carries the gourd of the Lotus Cave
 蓼兒洼	Liao'er Hollow
 蓼兒洼守墓人	Keeper of the Tombs
+蓼兒洼的蘆花開著。宋江把空酒杯倒過來，放在桌上。	The reeds are in flower at Liao'er Hollow. Song Jiang turns the empty cup upside down on the table.
 蔡九知府的書信寄往東京，路上走得比別人的信慢。	Prefect Cai the Ninth's letters to the capital travel slower than other people's.
 蔡家兄弟	the Cai brothers
 蔡慶	Cai Qing
@@ -31500,6 +31661,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 要告	will complain
 要告一位王爺謀反，光有賬簿不夠。得有人進去看。	To charge a prince with treason a book was not enough. Someone had to go in and look.
 要和在場的玩家才能組隊。	You can only team up with players who are here.
+要在夢裡走完這一回，才問得到他。	You must live through this chapter in the dream before you can ask.
 要在說書先生那裡，才能開始追讀一部書。	You can only start following a book at the storyteller's.
 要寫一個標題。	Please write a title.
 要寫內容。	Please write something.
@@ -31595,6 +31757,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 解毒丹	antidote pill
 解氏叉法	Xie Family Fork
 解珍	Xie Zhen
+解珍、解寶	Xie Zhen and Xie Bao
 解珍仰天大笑，笑著笑著流下淚來：「這口氣總算出了！兄弟，獵戶人家沒什麼好東西，只有這一路叉法，刺過虎，也刺過熊，你學去吧。」	Xie Zhen laughs at the sky until the tears run: 'At last! Friend, hunters own nothing fine, only this way with a fork. It has taken tigers and bears. Learn it.'
 解珍咬牙道：「明明是我兄弟射的虎，倒成了賊！」	Xie Zhen grinds his teeth: 'We shot that tiger, and we are called the thieves!'
 解珍小像	Likeness of Xie Zhen
@@ -31648,6 +31811,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 許仕林把磚貼在臉上，貼了好一會兒。	Xu Shilin lays the brick to his cheek, and keeps it there for a good while.
 許仕林站在湖邊，穿一件半舊的衣服，看著那座塔：「姑姑說，等我長大了，會告訴我。後來是我自己從別人嘴裡聽到的。」他把手伸出來看看，「小時候有位婆婆帶我來過，我貼在磚上，是熱的。大家都說是太陽曬的。」他笑了一下，「那天，是陰天。」	Xu Shilin stands by the lake in a half-worn gown, and looks at the pagoda. "My aunt always said that she would tell me when I was grown. In the end I heard it from others." He holds out his hand, and looks at it. "An old woman brought me here when I was small, and I laid my hand on the bricks, and they were warm. It's from the sun, everybody said." He smiles a little. "It was a cloudy day."
 許仕林趕緊作揖：「老丈，您這裡……以前是不是有座塔？」	Xu Shilin hurries to bow. "Excuse me," he says. "Wasn't there... a pagoda here once?"
+許劭說他是「治世之能臣，亂世之奸雄」。陳壽稱他「非常之人，超世之傑」。戲臺上，他的臉永遠是白的。	Xu Shao called him an able minister in good times and a crafty hero in bad. Chen Shou called him a man beyond the ordinary. On the stage his face is always painted white, for treachery.
 許宣	Xu Xuan
 許宣|官人	Xu Xuan|husband
 許宣作揖道：「客官要買藥，還是避雨？」	Xu Xuan bows: "Buying medicine, sir, or sheltering from the rain?"
@@ -32186,6 +32350,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 諸葛亮在案上攤開一張地圖，用羽扇指點著。	Zhuge Liang spreads a map on the table and points about it with his feather fan.
 諸葛亮坐在燈下，對著一張畫了一半的地圖：「元直這個人，自己走了，倒把我賣給別人。」他添了一筆，「一個四十七歲的人，下雪天走幾十里路，來找一個沒有見過面的。我在這裡種了十年的田，等的是什麼，連我弟弟都不敢問。」他把筆放下，「明天他要是再來，我想先睡一覺。看他等不等。」	Zhuge Liang sits by the lamp before a map that is half drawn. "Yuanzhi goes away himself, and sells me to somebody else." He adds a stroke. "A man of forty-seven, who walks some tens of li through the snow to look for one whom he has never met. I have ploughed here for ten years. What I am waiting for not even my brother dares to ask." He lays down his brush. "If he comes again tomorrow I should like to have a sleep first. We shall see whether he waits."
 諸葛亮小像	Likeness of Zhuge Liang
+諸葛亮扶著兩個小皇子出去了。劉備睜開眼睛，看見你還在。	Zhuge Liang has led the two young princes out. Liu Bei opens his eyes and sees you still there.
 諸葛亮把羽扇放下了，這很少見。「我教得很慢，」他說，「因為我以前，總是來不及教。」	Zhuge Liang lays down his feather fan, and that is seldom seen. "I teach very slowly," he says; "for in former days I never had time to teach."
 諸葛亮把那張紙摺起來，沒有收，放在燈上燒了。「人家都說，風是我借來的。」他看著那一點火，往西邊歪了一歪，「其實我只是看了二十年的天，知道哪一天會有。你往後學我的，也是這個：不是借，是等。」	Zhuge Liang folds up the paper, and does not put it away, but burns it at the lamp. "They all say that I borrowed the wind," he says; and he watches the small flame lean a little to the west. "In truth I had only looked at the sky for twenty years, and knew on what day it would come. That is what you'll learn from me: not to borrow, but to wait."
 諸葛亮披著頭髮，拿著劍，在燈間慢慢地走。每走一圈，就停下來咳一陣。他把袖子攏得很緊，不讓你看見上面的血。	Zhuge Liang walks slowly among the lamps, hair loose, sword in hand. After each round he stops to cough. He keeps his sleeve gathered tight so that you will not see the blood on it.
@@ -32529,6 +32694,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 走上前去	Walk up to them
 走上前去作證	Step forward, and bear witness
 走上華山雲臺峰，把夢裡那一場打完。	Climb Yuntai Peak on Mount Hua, and finish the bout from your dream.
+走上華山雲臺峰，把夢裡那一場打完。上去以前，先找到一句話的答案：我這一生，為的是什麼？	Climb Yuntai Peak on Mount Hua, and finish the bout from your dream. Before you go up, find the answer to one question: what is this life of mine for?
 走下天梯，一級還一樣（你的武功都還在，還的是別的東西）	Go down the Ladder of Heaven and give one thing back at each step (your skills stay with you: it is other things that you give back)
 走不到五十步，前面的人叫了一聲，腳下全是竹簽。你們退回來，抬著他。他說：「我就知道，寬的都是給人走錯的。」	You have not gone fifty steps when the man in front cries out. There are stakes underfoot everywhere. You carry him back. "I might have known it," he says. "The broad one is always for going wrong."
 走了一天一夜，狼在袋子裡一句話也沒有說。你解開繩子，退後三步。牠出來，看看你，看看東郭先生，看了很久。「不懂你們，」牠說，轉身走了。	You walk a day and a night, and in the bag the wolf says not a word. You undo the rope and step back three paces. It comes out, and looks at you, and at Master Dongguo, for a long time. 'I don't understand you people,' it says, and turns, and goes.
@@ -33165,6 +33331,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 轅門兵卒	Camp Gate Soldier
 轅門外一百五十步插著一枝方天畫戟，呂布說他一箭射中戟上小枝，兩家就罷兵。	A halberd stands a hundred and fifty paces outside the camp gate; Lü Bu said if his arrow hit its side blade, both sides would make peace.
 轅門外第一個舉不起刀的劊子手	the first of the headsmen at the camp gate, who could not lift his sword
+轅門外面天還沒亮。楊修的手給綁在背後，他聞了聞，說雞湯還在鍋裡。	It is still dark outside the camp gate. Yang Xiu's hands are tied behind him. He sniffs, and says the chicken soup is still on the fire.
 轅門射戟	Shooting the Halberd at the Camp Gate
 轅門弓	The Bow of the Camp Gate
 轉世	reborn
@@ -33965,6 +34132,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 那一場|三十年|打完	that bout|thirty years|finish it
 那一場打完了。明天早上起來，要做什麼？\n上得來的人不多，走得回去的更少。山下有人在等。	The bout is over. What will you do when you get up tomorrow?\nFew make it up here, and fewer make it back. Someone is waiting at the foot of the mountain.
 那一場打完了，那句話也答過了。往後的路，你自己走。	The bout is finished, and the question answered. The road from here is your own.
+那一場打完了，那句話你也答了。可是答得出來，跟做得到，是兩件事。\n上得來的人不多，走得回去的更少。山下有人在等。	The bout is finished, and the question answered. But saying it and living it are two different things.\nFew make it up here, and fewer make it back. Someone is waiting at the foot of the mountain.
 那一夜他打鼓打到天亮，兩條胳膊腫了半個月，逢人還要捲起袖子給人看。	He drummed until dawn that night, and his arms were swollen for a fortnight. He still rolls up his sleeves to show people.
 那一夜你看見師父剪了張紙貼在牆上，竟成了月亮，月亮裡還走出人來跳舞。你再也忍不住了，求他隨便教一樣，也不枉來這一趟。	That night you saw your master cut a piece of paper and stick it on the wall, and it became the moon, and someone stepped out of it and danced. You could hold back no longer. Teach me anything, you begged, so that I shall not have come for nothing.
 那一夜你睡得很沉，一覺到天亮。第二天你去謝他，他在牆上用指甲畫了五隻動物，老虎、鹿、熊、猴子、鳥，教隔壁那個人跟著學，說是活動筋骨的。你也跟著學了一隻。	You sleep deep that night, right through till morning. When you go to thank him he has scratched five animals on the wall with his nail, tiger, deer, bear, monkey and bird, and is teaching the man next door to move like them. It keeps the joints supple. You learn one too.
@@ -34217,6 +34385,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 郡王沉聲道：「有事便說，不要囉嗦。」	The prince says gravely: 'If you have business, say it. No chatter.'
 郡王道：「這兩口刀，殺得番人膽寒。如今天下太平，只好掛在牆上了。」	The prince says: 'These two blades froze the enemy's blood. In time of peace they can only hang on a wall.'
 郡馬|郡主	Prince's son-in-law|Princess
+郤正說他身為大將，住的是破房子，家裡沒有多餘的錢。陳壽卻怪他不顧百姓，用兵太多，終於送了命。	Xi Zheng said that this great general lived in a poor house with no money to spare. Chen Shou blamed him for using up the people in too many wars, until it cost him his life.
 部下	follower
 郭排軍	Guard Guo
 郭排軍壓低聲音：「我跟郡王立了軍令狀，說她還活著，郡王不信，要我把人帶來對質。你替我走一趟，把她請上轎，賞錢分你一半！」	Guard Guo whispers: 'I swore to the prince on my head that she's alive. He doesn't believe it and wants her brought here. Go and get her into the sedan chair for me, and half the reward is yours!'
@@ -34288,6 +34457,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 鄒潤得意道：「有一回跟人爭鬧，我一頭撞去，把澗邊一株松樹撞斷了！」	Zou Run says proudly: 'I quarrelled with a man once and butted so hard I broke a pine by the brook!'
 鄒潤摸摸腦後的肉瘤，咧嘴一笑。	Zou Run rubs the lump on his head and grins.
 鄧九公一家歸了周，紂王想起冀州侯蘇護，叫他來打。蘇護心裡早就想投西岐，可是營裡來了一個不請自來的道人。	Deng Jiugong and his house went over to Zhou. The king thought of Su Hu of Jizhou, and sent him. In his heart Su Hu had long been for Xiqi; but a priest whom nobody had asked came to his camp.
+鄧艾	Deng Ai
 鄧艾|空寨|氈子	Deng Ai|empty fort|felt
 鄧艾偷渡陰平	Deng Ai Crosses Yinping
 鄧艾兵到，諸葛瞻父子戰死綿竹。後主聽了譙周的話，決定投降。七個兒子，別的都沒有說話，只有第五子北地王劉諶厲聲說：姜維還在劍閣，城裡還有幾萬兵，應當父子君臣背城一戰，同死社稷，去見先帝！後主把他推出宮門。那天夜裡，劉諶到昭烈廟哭了一場，眼裡流出血來。第二天，後主把自己綁了，抬著棺材出了北門。	Deng Ai came on, and Zhuge Zhan and his son died at Mianzhu. Qiao Zhou advised surrender, and the emperor agreed. Of his seven sons only the fifth, Liu Chen, spoke. Jiang Wei still holds Jiange, he cried, and there are tens of thousands of soldiers in the city. Let us fight with our backs to the wall, and die with our country, and go to meet the first emperor! He was pushed out of the palace. That night Liu Chen went to the temple of his grandfather and wept until his eyes bled. Next day the emperor had himself bound, and went out by the north gate with a coffin.
@@ -34438,6 +34608,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 醒來	Wake up
 醒來的時候，百味八珍都有了缺口，酒甕倒了兩個，人已經不見了，雲上有一串歪歪斜斜的腳印，不是往他自己家去的。大家都嚇哭了，等著挨罰。那個歪著的甕裡，還剩一點底。反正都是要罰的。	When you wake there is a bite out of every dish, two of the jars are overturned, and he is gone. A string of crooked footprints leads off across the clouds, and not toward his own house. They all weep for fear of the punishment. In the jar that lies on its side there is still a little left at the bottom. You will be punished in any case.
 醒木一拍！說書先生：「話說錦毛鼠白玉堂夜入開封府，盜走三寶，留下一張字條……」	Slap goes the block! The storyteller: "Now, the Brocade Rat Bai Yutang slipped into Kaifeng by night, stole the three treasures, and left a note..."
+醒過來	Wake up
 醒酒湯	sobering soup
 醫	medicine
 醫傷 {0}	heals {0}
@@ -34598,6 +34769,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 金老擦著眼睛：「鄭大官人寫了三千貫的文書，要我女兒做妾。錢，我們一文也沒有見過。他娘子把人趕出來，他倒來跟我要那三千貫。」他往門外看了看，「昨天在酒樓上，有位魯提轄聽見我女兒哭，給了我們十五兩銀子，叫我們今天一早就走。他說，別的事，他去說。」	Old Jin wipes his eyes. "Master Zheng wrote a paper for three thousand strings and took my daughter for a concubine. We never saw one copper of it. His wife turned her out, and now he wants the three thousand from me." He looks out of the door. "Yesterday in the wine house a Major Lu heard my girl crying. He gave us fifteen taels, and told us to go first thing this morning. As for the rest, he said, he'd have a word."
 金老父女收拾行李，連夜出城去了。臨行前，翠蓮回頭向你深深一拜。	Old Jin and his daughter pack and leave the city that night. Before going, Cuilian turns and bows deeply to you.
 金老的女兒翠蓮低聲啜泣。	His daughter Cuilian weeps softly.
+金聖歎批書，說宋江每回都攔著他，只有這一回沒有攔住，要讀的人自己去想。	The critic Jin Shengtan told readers to notice: Song Jiang always held him back, and only this once did not. Think about it yourselves, he said.
+金聖歎最喜歡他，說他「一片天真爛漫」。也有人數過他斧頭底下的人，笑不出來。	Jin Shengtan loved him best, and called him pure childlike innocence. Others have counted those under his axes, and could not laugh.
 金臺	The Golden Platform
 金臺三層，高三丈，第一層站二十五個人，都穿黃的，第二層三百六十五個，按著周天的度數。大家從三更就站好了，沒有人說話，旗子在風裡響。丞相從家裡坐車來，武王走在前面，走到臺下，請他上去。你在底下牽馬，看著他的背影，一級一級。	The Golden Terrace has three stages, and is thirty feet high. Upon the first stand twenty-five men, all in yellow; upon the second three hundred and sixty-five, for the degrees of the heavens. You have all been in your places since the third watch, and nobody speaks, and the flags snap in the wind. The minister came by carriage, with King Wu walking before; and at the foot of the terrace the king bade him go up. You hold his horse below, and look at his back, step after step.
 金臺上的禮官，捧著兵符。	The master of rites on the Golden Terrace, holding the tally.
@@ -35214,6 +35387,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 閶門市	Changmen Market
 閶門市上一家車馬行，也替人僱船。掌櫃的手裡拿著一本簿子，記著各處的路程。	A carriage house in the Changmen market that hires boats too. The keeper holds a register with the distances to every place.
 閶門海邊	Changmen Seashore
+閻婆惜	Yan Poxi
 閻家隔壁的老婆婆，夜裡睡不著	the old woman next door to the Yans, who sleeps badly
 閻王|生死|長生	King of Hell|life and death|long life
 闊劍	broad sword
@@ -35456,9 +35630,18 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 陳塘關總兵李靖的夫人懷胎三年零六個月，生下一個肉球。李靖一劍劈開，跳出一個小孩，右手套著金鐲，肚子上圍著一塊紅綾。乾元山金光洞的太乙真人來賀，收他為徒，取名哪吒，那金鐲是乾坤圈，紅綾是混天綾。	The wife of Li Jing, commander of Chentang Pass, carried a child three years and six months and gave birth to a ball of flesh. Li Jing split it with his sword and out jumped a little boy with a gold bracelet on his right arm and a red sash round his belly. The immortal Taiyi of the Golden Light Cave came to congratulate them, took the boy as his disciple and named him Nezha: the bracelet was the Cosmic Ring, the sash the Sky-Stirring Silk.
 陳塘關總兵李靖的府第，堂上掛著一張大弓，弓旁一枝箭，叫做震天箭。	The residence of Li Jing, Commander of Chentang Pass; a great bow hangs in the hall, and beside it an arrow, called the Sky-Shaking Arrow.
 陳塘關總兵李靖，一員威武的大將，眉間卻帶著愁色，不時嘆氣。	Li Jing, commander of Chentang Pass, an imposing general, yet with worry on his brow, sighing every so often.
+陳壽拿他比樊噲，那個替漢高祖擋在前面的人。曹操每次路過，都要停下來祭他。	Chen Shou compared him to Fan Kuai, who stood in front of the first Han emperor. Whenever Cao Cao passed that way, he stopped to make an offering to him.
+陳壽說他「剛而自矜」，敗在太驕傲。民間記得的是另一面，替他蓋的廟，比哪一個皇帝的都多。	Chen Shou called him hard and proud, and said pride undid him. Ordinary people remembered the other side of him. He has more temples than any emperor.
+陳壽說他「勇摯剛毅，孤微發跡」。江東的基業，後來是他兩個兒子做成的。	Chen Shou called him brave, sincere and unbending, a man who rose from nothing. It was his two sons who built the kingdom in the south.
+陳壽說他寬厚、會看人、會待人，把兒子和國家都交給諸葛亮，心裡沒有一點懷疑，是古今君臣的好榜樣。後人惋惜的，是夷陵那一仗。	Chen Shou called him generous, a good judge of people. He left his son and his country to Zhuge Liang without a shadow of doubt, a model for all time. What later people regret is the battle of Yiling.
+陳壽說他有老虎一樣的勇猛，卻「輕狡反覆，唯利是視」。民間還是喜歡他：人中呂布，馬中赤兔。	Chen Shou said he was brave as a tiger, but fickle, and saw nothing but gain. People liked him all the same: "Among men, Lü Bu; among horses, Red Hare."
+陳壽說他立了大功，卻不懂得提防，禍馬上就到了。後來晉朝自己也承認，他是冤枉的。	Chen Shou said he won great merit but didn't see the danger, and disaster came at once. The Jin court later admitted he had been wronged.
+陳壽說他英氣過人，可惜「輕佻果躁，隕身致敗」。他把江東交給弟弟，這一步倒是走得很穩。	Chen Shou said his spirit outshone everyone's, but that he was rash and hasty, and it killed him. Leaving the south to his brother, though, was a very steady move.
+陳壽說，自從有文字記載以來，大概沒有像他這樣殘暴的人。他死的那天，長安人賣了首飾買酒慶祝。	Chen Shou wrote that since records began there had hardly been anyone so cruel. The day he died, people in Chang'an sold their jewels to buy wine and celebrate.
 陳宮	Chen Gong
 陳宮嘆道：「呂布有勇無謀，不聽我言，以至於此。」	He sighs: 'Lü Bu had courage and no sense; he would not listen, and this is the end.'
 陳宮小像	Likeness of Chen Gong
+陳宮已經走到樓梯口了，聽見你問，停了一步。	Chen Gong has reached the top of the stairs. At your question he stops.
 陳宮沒有回頭。他一步一步走下樓去，腳步很穩。樓上那個人站了起來，眼圈是紅的。他要送的，是一個早就不肯再同路的朋友。	Chen Gong does not turn. He goes down the stairs step by step, quite steady. The man above has risen, and his eyes are red. He is seeing off a friend who long ago would not walk his road.
 陳宮淡淡道：「要殺便殺，何必多言。」	He says flatly: 'Kill me if you will; why talk?'
 陳宮聽著，一直看著樓外面。聽到最後，他轉過頭來。這是你頭一次看見他回頭。	Chen Gong listens, and looks out from the tower all the while. When you have done he turns his head. It is the first time that you have seen him look back.
@@ -35601,6 +35784,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 隋煬帝開運河、看瓊花，十八路反王七十二處煙塵。瓦崗寨上，一班兄弟對天發過誓；後來天下只有一個，兄弟卻要分兩邊站。	Emperor Yang dug his canal and went to see a flower, and the land rose in smoke in seventy-two places. On Wagang the brothers swore their oath. But there was only one empire, and in the end they stood on two sides.
 階下	below the stairs
 階下忽然有一個人大聲說：「小將願往，斬華雄的頭，獻到帳下！」身長九尺，紅臉，長鬚，聲音像一口大鐘。袁紹問是誰，你家公孫將軍說：「劉玄德的兄弟關羽，現在做馬弓手。」袁術拍桌子大罵：「欺負我們諸侯沒有大將嗎？一個弓手，也敢胡說，打出去！」	Below the steps a great voice speaks up. "I'll go, and lay Hua Xiong's head before you!" He is nine feet tall, with a red face and a long beard, and a voice like a bell. Who is that? asks Yuan Shao. "Guan Yu, Liu Xuande's brother," says Gongsun Zan. "He is a mounted archer." Yuan Shu bangs the table. "Do you mock us that we have no generals? An archer, and talks like that! Throw him out!"
+隔壁的禪房裡，林沖半邊身子不能動，武松剛餵他喝完藥。	In the next room Lin Chong lies with half his body paralyzed. Wu Song has just given him his medicine.
 隔壁的程咬金，你從小看著他長大，一身的力氣，沒有一樣會做的事。他賣過私鹽，打了官差，坐了三年牢，放出來，連條褲子都沒有，借了他娘的裙子圍著。現在他娘編竹筢，叫他拿出去賣，他坐在街上喊：「賣筢子！」喊得像要打架，嚇得沒有人敢來買。	You have known Cheng Yaojin next door since he was small. He is all strength, and there is not a thing that he can do. He sold smuggled salt, and beat an officer, and was in gaol for three years; and when he came out he had not even trousers, but went about in his mother's skirt. Now his mother makes bamboo rakes, and he is to sell them. He sits in the street, and shouts, "Rakes!" as if he were asking for a fight; and nobody dares to come and buy.
 隔壁秋公公的園子，一年四季都是花。他愛花愛得奇怪，花開的時候，他對著花作揖，叫一聲「花萬歲」；花謝了，他就嘆氣，把花瓣掃起來，裝在乾淨的罈子裡，倒一杯酒，埋了，說是葬花。人家摘他一朵，他會追出去求人家。大家都叫他花癡。他讓你進去，因為你從來不摘。	Grandpa Qiu's garden next door has flowers all the year round. He loves them in a queer way. When one opens he bows to it, and says, "Long live the flower!" And when it falls he sighs, and sweeps up the petals, and puts them in a clean jar, and pours out a cup of wine, and buries it; that is their funeral, he says. If somebody picks one he runs after him, and begs. Everybody calls him flower-mad. You he lets in, because you never pick any.
 隔壁馬先生，愛菊花愛得出名，聽說哪裡有好種，一千里也去買。前些日子他從金陵回來，路上帶回一對姐弟，姓陶。弟弟騎驢，姐姐坐車，說厭倦了城裡，想找個地方住。馬先生高興得很，把南邊的荒園子，讓給他們。你隔著籬笆看，那個弟弟，看花的樣子，像在看親戚。	Master Ma next door is famous for his love of chrysanthemums. If he hears of a good kind he will go a thousand li to buy it. Some time ago he came home from Jinling, and had brought a brother and a sister with him, called Tao. The brother rode a donkey, and the sister a carriage. They were tired of the city, they said, and looked for some place to live. Master Ma was overjoyed, and let them have the waste garden to the south. You look over the fence. That young man looks at flowers as one looks at one's relations.
@@ -35734,7 +35918,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 雪化了。關羽說：大哥去了兩次，禮也夠了。劉備說：你沒聽過齊桓公的故事嗎？	The snow had melted. You have been twice, brother, said Guan Yu, and that is courtesy enough. Have you never heard the tale of Duke Huan of Qi? said Liu Bei.
 雪化的地方先冒出來。牛羊見了，走不動路。	It comes up first where the snow has melted. Cattle and sheep that see it will walk no farther.
 雪原	Snowfield
+雪又開始下了。老人把槍靠在肩上，看著你：「夢裡我問過你一句話，隔著風，不知道你聽見了沒有。」他一個字一個字地說，「你這一生，為的是什麼？」你想起一路上問過的那些人。	It has begun to snow again. The old man rests the spear on his shoulder and looks at you. "I asked you something in the dream. With that wind, I don't know if you heard." He says it word by word: "This life of yours, what is it for?" You think of all the people you have asked along the way.
 雪地	Snow
+雪地裡，關羽的手給綁著，背還是直的。關平站在他旁邊。	In the snow Guan Yu's hands are bound, but his back is straight. Guan Ping stands beside him.
 雪堆	Snowdrift
 雪堆得比人高，堆的時候特地留了一條路。	The snow is piled higher than a man. Whoever piled it took care to leave a way through.
 雪壁	Snow Wall
@@ -35866,6 +36052,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 靈感大王廟	Temple of the Great King of Miracles
 靈感大王怪叫：「今年的童男童女呢？」	The demon shrieks: 'Where are this year's boy and girl?'
 靈感大王舔了舔嘴唇。	The demon licks his lips.
+靈桌前面，潘金蓮跪著，頭髮散了。她聽見你問，先笑了一聲。	Before the altar table Pan Jinlian is kneeling, her hair undone. At your question, first she laughs.
 靈氣入體	Spirit energy
 靈皮	spirit hide
 靈皮睡袋	spirit-hide bedroll
@@ -36373,6 +36560,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 馬謖的家眷	Ma Su's family
 馬謖笑道：「置之死地而後生！魏兵若斷我水道，我軍必死戰。」可是山下的水源，早已被魏兵佔了。	He laughs: 'Put them in a place of death and they will fight for life! If Wei cuts our water, our men will fight to the death.' But the spring below is already in Wei hands.
 馬謖說：「只求丞相照看我的孩子，我死了也沒有遺憾。」說完大哭。丞相擦著眼淚說：「我跟你像兄弟一樣，你的孩子就是我的孩子，不必多說。」左右的人把他推出轅門去。正好蔣參軍從成都來，看見了，大叫：「刀下留人！」跑進來說：「天下還沒有平定，就殺有智謀的人，不可惜嗎？」	"I only ask you to look after my children," says Ma Su, "and then I can die without regret." And he weeps aloud. The Chancellor wipes his eyes. "You and I have been like brothers. Your children are my children. There's no need to say more." They lead him out to the gate. Just then Adviser Jiang comes from Chengdu and sees it, and cries: "Hold your sword!" He runs in. "The world is not yet at peace, and you kill a man of wit. Isn't it a pity?"
+馬謖跪在階下，聽見帳裡有人在哭。	Ma Su kneels below the steps. Inside the tent someone is weeping.
 馬販子掰開馬嘴給你看，順便也看了看你的牙。	The dealer pulls open the horse's mouth to show you, and has a look at your teeth while he is at it.
 馬超|曹操|鬍子	Ma Chao|Cao Cao|beard
 馬超坐在燈邊，看著你手上那半封信	Ma Chao sits by the lamp, and looks at the half letter in your hand
@@ -37084,6 +37272,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 龐府管家滿臉堆笑：「這位大人，借一步說話。」	The Pang steward beams: "Your Honour, a word in private."
 龐府管家笑得眼睛瞇成一條縫：「大人是明白人！太師爺不會虧待大人的。」可是從今往後，開封府的門，再也不會為你開了。	The Pang steward grins until his eyes are slits: "Your Honour is a man of sense! The Grand Preceptor won't treat you badly." But from now on the doors of Kaifeng will never open to you again.
 龐府花園裡澆花的小廝	the boy who waters the flowers in the Pang garden
+龐德	Pang De
 龐德的刀。他抬著棺材來的，回去的時候，棺材是空的，人沒有回去。	Pang De's. He brought his own coffin with him. The coffin went home empty, and he did not go home.
 龐昱	Pang Yu
 龐昱小像	Likeness of Pang Yu
@@ -37168,6 +37357,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （你的{0}給壓住了。換一道剋它的。）	(Your {0} is held down. Draw another that beats his.)
 （你的{0}被他的{1}剋住了）	 (your {0} is beaten by his {1})
 （你要做的事：走上華山雲臺峰，把那一場打完。）	(What you have to do: climb Yuntai Peak on Mount Hua, and finish that bout.)
+（你記下了{0}的答案，潛能 +{1}）	(You remember the answer of {0}. Potential +{1})
 （你這一族的來歷，茶館的說書先生好像知道一些。問他「身世」。）	(The storyteller at the teahouse seems to know something of where your people come from. Ask him about "Your people".)
 （你）	(you)
 （修士才學得到）	(Only a cultivator can learn it)

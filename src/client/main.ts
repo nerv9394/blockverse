@@ -63,6 +63,7 @@ import { performsOf } from "../shared/rules/body.js";
 import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
 import { rumours, type Rumour } from "../shared/rules/rumour.js";
 import { threadNext } from "../shared/rules/longlife.js";
+import { ALL_LIVES, LIFE_ASK, LIVES } from "../shared/data/lives.js";
 import { mainNow, mainSay, mainWays } from "../shared/rules/mainline.js";
 import { nextRoads, roadsOf } from "../shared/rules/roads.js";
 import { doneAt, familyOf, isPupil, mainArts, placesFor, placesTaken, refusal, takesPupils, teachersOf, trialOf, tried, wantsExp } from "../shared/rules/school.js";
@@ -1308,6 +1309,10 @@ function mainLook() {
   let to: { x: number; y: number; name: string; npc?: string } | undefined;
   if (ways[0]) to = { x: ways[0].x, y: ways[0].y, name: C.npcs.get(ways[0].npc)!.name, npc: ways[0].npc };
   else if ("master" in w) { const n = masters(game, p)[0], s = n && npcSpot(n.n.id); if (s) to = { ...spot(s.x, s.y), name: s.name, npc: n!.n.id }; }
+  else if ("lives" in w) {
+    const l = nextLife(), nx = l && (l.ahead > 1 ? sagaNext(l.s.id) : undefined), r = l && game.world.places.findRoom(nx ? nx.room : l.s.chapters[l.ch]!.room), t = C.npcs.list().find((n) => n.sagas), s = t && npcSpot(t.id);
+    if (r) to = { ...spot(r.x, r.y), name: roomLabel(nx ? nx.room : l!.s.chapters[l!.ch]!.room) }; else if (s) to = { ...spot(s.x, s.y), name: s.name, npc: t!.id };
+  }
   else if ("saga" in w) {
     const id = Object.keys(m.sagas ?? {}).find((x) => C.sagas.has(x) && sagaNext(x)), nx = id ? sagaNext(id) : undefined, r = nx && game.world.places.findRoom(nx.room), t = C.npcs.list().find((n) => n.sagas), s = t && npcSpot(t.id);
     if (r) to = { ...spot(r.x, r.y), name: roomLabel(nx!.room) }; else if (s) to = { ...spot(s.x, s.y), name: s.name, npc: t!.id };
@@ -1318,7 +1323,7 @@ function mainLook() {
 }
 function mainOf(): typeof mainAt {
   const p = me(), m = p?.martial; if (!m || p.dream) return undefined;
-  const k = `${p.x},${p.y}|${m.exp}|${m.master ?? ""}${m.tutors?.length ?? 0}|${JSON.stringify(m.sagas ?? {})}|${actives(m.quests).map((x) => x.id + x.progress + (x.stage ?? "")).join()}|${Object.keys(m.quests?.done ?? {}).length}|${Math.floor(game.time / 20)}|${game.world.seed}`;
+  const k = `${p.x},${p.y}|${m.exp}|${m.lives?.length ?? 0}|${m.master ?? ""}${m.tutors?.length ?? 0}|${JSON.stringify(m.sagas ?? {})}|${actives(m.quests).map((x) => x.id + x.progress + (x.stage ?? "")).join()}|${Object.keys(m.quests?.done ?? {}).length}|${Math.floor(game.time / 20)}|${game.world.seed}`;
   if (k !== mainFor) { mainFor = k; mainAt = mainLook(); }
   return mainAt;
 }
@@ -1328,8 +1333,9 @@ function mainWord(a: NonNullable<typeof mainAt>): string {
   if (a.guide) return a.guide.name;
   if (now.held) return tr("「{0}」正在辦", now.quest!.name);
   if (now.short) return tr("經驗 {0}/{1}", me().martial!.exp, now.short) + (go ? tr("，") + go : "");
-  if (now.of) return tr("問過 {0}/{1} 個人", now.have, now.of) + (go ? tr("，") + go : "");
-  if ("saga" in now.step.want && to && !to.npc) return tr("去{0}，{1}", to.name, bearing(to.x, to.y));
+  const there = to && !to.npc ? tr("去{0}，{1}", to.name, bearing(to.x, to.y)) : go;
+  if (now.of) return tr("問過 {0}/{1} 個人", now.have, now.of) + (there ? tr("，") + there : "");
+  if ("saga" in now.step.want) return there;
   return go;
 }
 function mainBar(): void {
@@ -1346,6 +1352,7 @@ function mainPage(): void {
   const next = guide ? tr("➤ 眼前先做「{0}」。", guide.name)
     : now.held ? tr("➤ 「{0}」：{1}", q!.name, game.goalOf(q!, actives(m.quests).find((x) => x.id === q!.id)!.progress, m)) + placeOf(q!)
     : now.short ? tr("➤ 還不是時候：經驗到 {0} 再去（現在 {1}）。先去聽聽別人的答案，練練功夫。", now.short, m.exp)
+    : "lives" in now.step.want ? (() => { const l = nextLife(); return tr("➤ 問過 {0}/{1} 個人了。", now.have, now.of) + (!l ? "\n" + tr("➤ 去找說書先生，追讀一部有人可以問的書：{0}。", lifeBooks()) : (l.ahead > 1 ? "\n" + tr("➤ 《{0}》再走 {1} 回，就到「{2}」。", tr(l.s.name), l.ahead, tr(l.s.chapters[l.ch]!.title)) : "\n" + tr("➤ 《{0}》第 {1} 回「{2}」，夢的最後有人可以問。", tr(l.s.name), l.ch + 1, tr(l.s.chapters[l.ch]!.title))) + (to ? "\n" + tr("➤ 下一站：{0}，座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "")); })()
     : now.of ? tr("➤ 問過 {0}/{1} 個人了。按一個名字，看他在哪裡。", now.have, now.of)
     : to ? tr("➤ 去找{0}：座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "";
   popNote = tr("【要做的事】{0}", tr(now.part.aim)) + "\n\n" + tr("〔{0}　{1}〕", tr(now.part.name), tr(now.step.name)) + "\n" + mainSay(now.step) + "\n\n" + next;
@@ -1353,7 +1360,7 @@ function mainPage(): void {
   if (guide) { const t = guideTarget(); chips.push(t && !(t.x === p.x && t.y === p.y) ? { label: tr("帶路→{0}", t.name), cls: "primary", onTap: () => { showMain(); leadWay(t); } } : { label: tr("指引"), cls: "primary", onTap: () => run("guide") }); }
   else if (now.held) chips.push({ label: `${q!.name}…`, cls: "primary", onTap: () => questOne(q!.id) });
   else if ("master" in now.step.want) chips.push(...masters(game, p).slice(0, 4).flatMap((x): Chip[] => { const s = npcSpot(x.n.id); return s ? [{ label: `${x.n.name}${tr("・")}${stepsTo(s) ? tr("{0} 步", stepsTo(s)) : tr("這裡")}`, cls: "primary", onTap: () => { showMain(); if (stepsTo(s) || s.x !== p.x || s.y !== p.y) leadWay(s); else { menuTitle = x.n.name; npcChips(x.n); } } }] : []; }));
-  else if ("saga" in now.step.want) chips.push(Object.keys(m.sagas ?? {}).some((id) => C.sagas.has(id)) ? { label: tr("話本…"), cls: "primary", onTap: () => openSagas() } : { label: tr("帶路→{0}", to?.name ?? ""), cls: "primary", onTap: () => { const t = C.npcs.list().find((n) => n.sagas), s = t && npcSpot(t.id); showMain(); if (s) leadWay(s); } });
+  else if ("saga" in now.step.want || "lives" in now.step.want) chips.push(("lives" in now.step.want ? !!nextLife() : Object.keys(m.sagas ?? {}).some((id) => C.sagas.has(id))) ? { label: tr("話本…"), cls: "primary", onTap: () => openSagas() } : { label: tr("帶路→{0}", to?.name ?? ""), cls: "primary", onTap: () => { const t = C.npcs.list().find((n) => n.sagas), s = t && npcSpot(t.id); showMain(); if (s) leadWay(s); } });
   else chips.push(...ways.map((r): Chip => { const n = C.npcs.get(r.npc)!, s = game.npcs.get(r.npc)!; return { label: `${n.name}${tr("・")}${stepsTo(s) ? tr("{0} 步", stepsTo(s)) : tr("這裡")}`, cls: now.short ? "" : "primary", onTap: () => { if (s.x === p.x && s.y === p.y) { menuTitle = n.name; npcChips(n); } else { showMain(); openAtlas(r); } } }; }));
   setChips([...chips, { label: tr("走過的路"), onTap: mainPast }, back]);
 }
@@ -1362,7 +1369,7 @@ function mainPast(): void {
   const now = mainNow(me()), all = C.main.list(), at = now ? all.indexOf(now.step) : all.length;
   menuTitle = tr("主線・走過的路");
   popNote = C.parts.list().filter((x) => all.some((s) => s.part === x.id)).map((x) => { const own = all.filter((s) => s.part === x.id), been = own.filter((s) => all.indexOf(s) < at); return !been.length && now?.part.id !== x.id ? "" : tr("〔{0}〕{1}/{2}", tr(x.name), been.length, own.length) + been.map((s) => `\n✓ ${tr(s.name)}`).join("") + (now?.part.id === x.id ? `\n➤ ${tr(now.step.name)}` : ""); }).filter(Boolean).join("\n\n");
-  setChips([{ label: tr("聽過的答案"), onTap: () => longChips() }, subBack(mainPage)]);
+  setChips([{ label: tr("一生　{0}/{1}", me().martial?.lives?.length ?? 0, ALL_LIVES.length), onTap: livesPage }, { label: tr("長生錄"), onTap: () => longChips() }, subBack(mainPage)]);
 }
 /** Which way and how far, in words: 「東北邊約 12 步」. */
 function bearing(x: number, y: number): string {
@@ -1431,7 +1438,7 @@ function questChips(): void {
   setChips([...sec(tr("主線"), [{ label: `${mainOf() ? tr(mainOf()!.now.step.name) : tr("走完了")}…`, cls: "primary", onTap: mainPage }]), ...sec(tr("在辦"), held.map((x): Chip => {
     const q = C.quests.get(x.id)!;
     return { label: `${game.questReady(p, x) ? "✓ " : ""}${x.dare ? `${dareName(x.dare)}${tr("・")}` : ""}${q.name}…`, onTap: () => questOne(x.id) };
-  })), ...sec(tr("查看"), [{ label: tr("江湖傳聞"), cls: held.length ? "" : "primary", onTap: () => { menuTitle = tr("江湖傳聞"); rumourChips(); } }, cmd(tr("全部進度"), "quest"), { label: tr("話本…"), onTap: () => openSagas() }, ...(me().martial?.walls?.length ? [{ label: tr("看過的牆（{0}）", me().martial!.walls!.length), onTap: () => versePage(me().martial!.walls!, true) }] : []), { label: tr("遊歷錄"), onTap: () => roadChips() }, { label: tr("長生錄"), onTap: () => longChips() }]), back]);
+  })), ...sec(tr("查看"), [{ label: tr("江湖傳聞"), cls: held.length ? "" : "primary", onTap: () => { menuTitle = tr("江湖傳聞"); rumourChips(); } }, cmd(tr("全部進度"), "quest"), { label: tr("話本…"), onTap: () => openSagas() }, ...(me().martial?.walls?.length ? [{ label: tr("看過的牆（{0}）", me().martial!.walls!.length), onTap: () => versePage(me().martial!.walls!, true) }] : []), { label: tr("遊歷錄"), onTap: () => roadChips() }, { label: tr("長生錄"), onTap: () => longChips() }, ...(me().martial?.lives?.length ? [{ label: tr("一生　{0}/{1}", me().martial!.lives!.length, ALL_LIVES.length), onTap: livesPage }] : [])]), back]);
 }
 /** 《長生錄》: the lines that stories left, volume by volume; what is still to come is only counted. */
 function longChips(open?: string): void {
@@ -3210,6 +3217,8 @@ function sagaLinks(s: SagaDef, c: SagaChapter): HTMLElement[] {
     else if (done) row(tr("✓ 親歷過了"));
     else if (spot) row(tr("再到故事發生的地方（座標 {0}），在夢裡回到那一天，親身走一遍", coordText(spot.x, spot.y)));
   }
+  const lk = actKey(s, ch), dying = LIVES[lk] ?? [], asked = dying.filter((_, n) => m.lives?.includes(`${lk}/${n}`)).length;
+  if (dying.length && done) row(asked === dying.length ? tr("✓ 問過{0}：「{1}」", dying.map((x) => tr(x.who)).join(tr("、")), tr(LIFE_ASK)) : here ? tr("夢的最後，還有人可以問一句：「{0}」（{1}/{2}）", tr(LIFE_ASK), asked, dying.length) : tr("再到那裡（座標 {0}）做夢，夢的最後，還有人可以問：「{1}」", spot ? coordText(spot.x, spot.y) : "", tr(LIFE_ASK)), asked === dying.length ? sagaButton(tr("再看一次"), "", livesPage) : here ? sagaButton(tr("問他"), "primary", () => lifePage(s, ch, 1)) : undefined);
   const tales = loreOf(s, ch);
   if (tales.length) {
     const by = loreTeller(game, p, s, ch), told = loreHeard(p, s, ch), open = (): void => { if (by) act({ type: "saga", player: ME, op: "lore", id: s.id, ch }); lorePage(s, ch, by); };
@@ -3279,10 +3288,35 @@ function playPage(s: SagaDef, ch: number, i: number, came = "", plain = false, p
   if (!i && !came) { if (play) body.push(para(tr(play.open))); else body.push(para(tr(c.text)), ...(who ? [para(tr("（{0}說過的話，你還記得。）", C.npcs.get(who)!.name), "note-meta")] : [])); }
   const last = !beat || i === play!.beats.length - 1, ways = document.createElement("div"); ways.className = "saga-ways"; if (beat) { if (beat.since && way !== beat.since[0]) body.push(para(tr(beat.since[1]))); body.push(para(tr(beat.text))); }
   const offer = (label: string, on: () => void): void => { const b = sagaButton(label, "", on); ways.append(b); };
-  if (last) offer(upper(tr(c.act!.do)), () => { const first = !me().martial?.acts?.includes(actKey(s, ch)); act({ type: "saga", player: ME, op: "act", id: s.id, ch }); sagaEnd(s, ch, first ? 2 : 1); });
+  if (last) offer(upper(tr(c.act!.do)), () => { const first = !me().martial?.acts?.includes(actKey(s, ch)); act({ type: "saga", player: ME, op: "act", id: s.id, ch }); if (LIVES[actKey(s, ch)]) lifePage(s, ch, first ? 2 : 1); else sagaEnd(s, ch, first ? 2 : 1); });
   else for (const [n, [say, then]] of beat!.ways.entries()) offer(tr(say), () => { ways.remove(); const did = para(tr(say), "saga-did"); playPage(s, ch, i + 1, tr(then), false, [...body.filter((x) => x !== ways), did], n); requestAnimationFrame(() => { const b = $("sagaBody"); b.scrollTop += did.getBoundingClientRect().top - b.getBoundingClientRect().top - 52; }); });
   body.push(ways); showSagaSheet(tr("《{0}》・夢中", tr(s.name)), body, [sagaButton(tr("‹ 醒來"), "", () => readSaga(s.id, ch, coming === actKey(s, ch)))]);
 }
+/** One answer of the book of lives. */
+function lifeLines(k: string, n: number): HTMLElement[] { const x = LIVES[k]![n]!; return [sagaEl("div", "life-says", tr(x.says)), sagaEl("div", "life-later", tr("後人說　{0}", tr(x.later)))]; }
+/** The last thing in a dream (owner 2026-12-30): time stands still, and he who dies here may be asked what his life was for. One who has walked the chapter may come back to it (`lived` 1). `now`: the one asked just now. */
+function lifePage(s: SagaDef, ch: number, lived: 1 | 2, now = -1, seen: number[] = []): void {
+  const k = actKey(s, ch), all = LIVES[k]!, c = s.chapters[ch]!, body: HTMLElement[] = [sagaEl("div", "note-title", tr("第 {0} 回・{1}", ch + 1, tr(c.title)))];
+  if (now < 0 && !seen.length) body.push(sagaEl("div", "note-text saga-did", upper(tr(c.act!.do))), sagaEl("div", "note-text saga-text", tr(c.act!.text)), sagaEl("div", "saga-wake", tr("夢快要醒了。這時候，什麼都停了下來。")));
+  else { const x = all[now]!; body.push(sagaEl("div", "note-text saga-text", tr(x.at)), sagaEl("div", "note-text saga-did", tr("你問{0}：「{1}」", tr(x.who), tr(LIFE_ASK))), ...lifeLines(k, now)); }
+  const left = all.map((_, n) => n).filter((n) => n !== now && !seen.includes(n)), ways = document.createElement("div"); ways.className = "saga-ways";
+  for (const n of left) ways.append(sagaButton(tr("問{0}：「{1}」", tr(all[n]!.who), tr(LIFE_ASK)), "", () => { act({ type: "saga", player: ME, op: "life", id: s.id, ch, n }); lifePage(s, ch, lived, n, now < 0 ? seen : [...seen, now]); $("sagaBody").scrollTop = 0; }));
+  body.push(ways); showSagaSheet(tr("《{0}》・夢中", tr(s.name)), body, [sagaButton(tr("醒過來"), left.length ? "" : "primary", () => sagaEnd(s, ch, lived))]);
+}
+/** 一生: all those one has asked, and what they said. */
+function livesPage(): void {
+  const got = me().martial?.lives ?? [], body: HTMLElement[] = [sagaEl("div", "note-meta", tr("「{0}」你問過 {1} 個人，一共有 {2} 個人可以問。", tr(LIFE_ASK), got.length, ALL_LIVES.length))];
+  let book = "";
+  for (const [k, n] of ALL_LIVES) { if (!got.includes(`${k}/${n}`)) continue; const id = k.split(":")[0]!, s = C.sagas.get(id), ch = s ? s.chapters.findIndex((_, i) => actKey(s, i) === k) : -1; if (!s || ch < 0) continue; if (book !== id) { book = id; body.push(sagaEl("div", "saga-links-head", tr("《{0}》", tr(s.name)))); } body.push(sagaEl("div", "note-title", tr("{0}　{1}", tr(LIVES[k]![n]!.who), tr(s.chapters[ch]!.title))), ...lifeLines(k, n)); }
+  showSagaSheet(tr("一生"), body, []);
+}
+/** Where the next one is who may be asked: of the books one follows, the first chapter not yet asked in; a chapter come to already, or the next that is still ahead. None: a book must be begun. */
+function nextLife(): { s: SagaDef; ch: number; ahead: number } | undefined {
+  const m = me().martial!, got = new Set(m.lives ?? []), out: { s: SagaDef; ch: number; ahead: number }[] = [];
+  for (const [id, read] of Object.entries(m.sagas ?? {})) { const s = C.sagas.get(id); if (!s) continue; const ch = s.chapters.findIndex((c, i) => (LIVES[actKey(s, i)] ?? []).some((_, n) => !got.has(`${actKey(s, i)}/${n}`)) && !!game.world.places.findRoom(c.room)); if (ch >= 0) out.push({ s, ch, ahead: Math.max(0, ch - read + 1) }); }
+  return out.sort((a, b) => a.ahead - b.ahead)[0];
+}
+const lifeBooks = (): string => [...new Set(ALL_LIVES.map(([k]) => k.split(":")[0]!))].map((id) => tr("《{0}》", tr(C.sagas.get(id)!.name))).join(tr("、"));
 /** What is written on the wall here (data/verses.ts): always the Chinese, in brush, in columns from the right; under it what it says, and in another language each line put into it. */
 function versePage(rooms: string[], all_ = false): void {
   const all = rooms.flatMap((r) => VERSES.filter((v) => v.room === r)), body: HTMLElement[] = all_ ? [sagaEl("div", "note-meta", tr("看過 {0} 面寫著字的牆。故事裡寫過字的，不只這些；走到了，記得看看牆。", rooms.length))] : [];
@@ -3311,9 +3345,10 @@ function sagaCome(s: SagaDef, ch: number, told: string): void {
 /* (in English the small deeds are written as they stand in a sentence) */
 function upper(t: string): string { return t.charAt(0).toUpperCase() + t.slice(1); }
 function sagaEnd(s: SagaDef, ch: number, lived: 0 | 1 | 2): void {
+  const after = !!lived && !!LIVES[actKey(s, ch)]; // (what one did there stood on the page before, where he was asked)
   const c = s.chapters[ch]!, en = document.documentElement.lang === "en", [told, rest] = halves(tr(c.text), en), next = ch + 1, read = me().martial?.sagas?.[s.id] ?? 0; coming = "";
   const body: HTMLElement[] = [sagaEl("div", "note-title", tr("第 {0} 回・{1}", ch + 1, tr(c.title)))];
-  if (lived) body.push(sagaEl("div", "note-text saga-did", upper(tr(c.act!.do))), sagaEl("div", "note-text saga-text", tr(c.act!.text)), sagaEl("div", "saga-wake", tr("你醒過來。你還是{0}，還在{1}。", me().name, roomLabel(c.room))), ...(lived > 1 ? [sagaEl("div", "note-meta", tr("（走過這一回，潛能 +{0}）", ACT_POT))] : []), sagaEl("div", "saga-links-head", tr("這一回，書上只寫了這幾句")));
+  if (lived) body.push(...(after ? [] : [sagaEl("div", "note-text saga-did", upper(tr(c.act!.do))), sagaEl("div", "note-text saga-text", tr(c.act!.text))]), sagaEl("div", "saga-wake", tr("你醒過來。你還是{0}，還在{1}。", me().name, roomLabel(c.room))), ...(lived > 1 ? [sagaEl("div", "note-meta", tr("（走過這一回，潛能 +{0}）", ACT_POT))] : []), sagaEl("div", "saga-links-head", tr("這一回，書上只寫了這幾句")));
   body.push(sagaEl("div", lived ? "note-text saga-between" : "note-text saga-text", told ? rest : tr(c.text)), ...(next < read ? [] : me().martial?.sagas?.[s.id] !== undefined ? sagaNextLine(s.id) : []), ...sagaLinks(s, c));
   showSagaSheet(tr("《{0}》", tr(s.name)), body, [sagaButton(tr("‹ 話本"), "", () => openSagas(s.id)), ...(next < read && next < s.chapters.length ? [sagaButton(tr("下一回 ›"), "primary", () => { coming = actKey(s, next); readSaga(s.id, next, true); })] : [])]);
 }

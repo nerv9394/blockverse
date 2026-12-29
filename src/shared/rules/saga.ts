@@ -10,6 +10,8 @@ import { gainPot } from "../combat.js";
 import { aloof, type Martial } from "../martial.js";
 import { ofFamily } from "./school.js";
 import { VERSES, WALL_POT } from "../data/verses.js";
+import { LIVES } from "../data/lives.js";
+import { mainAsked } from "./mainline.js";
 import type { SagaChapter, SagaDef } from "../data/sagas.js";
 
 /** The first chapter from `i` on whose room this world has (others are passed over), or the end. */
@@ -97,7 +99,7 @@ export function sagaGuest(g: Game, p: Player): boolean {
 }
 
 /** The first time a chapter's small thing is done (`SagaChapter.act`) teaches a little. */
-export const ACT_POT = 20;
+export const ACT_POT = 20, LIFE_POT = 60;
 /** Kept in `Martial.acts` by book and title as written, whatever language this copy speaks. */
 export function actKey(s: SagaDef, i: number): string { return `${s.id}:${asWritten("sagas", s).chapters[i].title}`; }
 
@@ -186,6 +188,14 @@ export function sagaRules(g: Game, p: Player, a: Action): Result | undefined {
     const who = loreTeller(g, p, s, i);
     if (!who) return { ok: false, message: tr("要到了故事發生的地方，才聽得見。") };
     g.emit({ to: p.id, text: tellLore(p, who, s, i) });
+    return { ok: true };
+  }
+  // the last thing in a dream: one question to him who dies there (data/lives.ts)
+  if (a.op === "life") {
+    const i = typeof a.ch === "number" && s.chapters[a.ch] ? a.ch : -1, k = i < 0 ? "" : actKey(s, i), n = typeof a.n === "number" ? a.n : -1, him = Object.hasOwn(LIVES, k) ? LIVES[k]![n] : undefined;
+    if (!him) return { ok: false, message: tr("這裡沒有這個人。") };
+    if (!m.acts?.includes(k) || g.world.placeAt(p.x, p.y)?.room !== s.chapters[i]!.room) return { ok: false, message: tr("要在夢裡走完這一回，才問得到他。") };
+    if (!m.lives?.includes(`${k}/${n}`)) { (m.lives ??= []).push(`${k}/${n}`); g.emit({ to: p.id, text: tr("（你記下了{0}的答案，潛能 +{1}）", tr(him.who), gainPot(m, LIFE_POT)) + mainAsked(p) }); }
     return { ok: true };
   }
   if (a.op === "act") {

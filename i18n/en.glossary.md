@@ -50,3 +50,4 @@ Keep these the same in every chunk. Slots {0} {1} stay; $N $n $l (fight texts) s
 One name each (2026-12-29): 二龍山 Double Dragon Mountain, 寶珠寺 Precious Pearl Temple, 曾頭市 Zeng Family Market, 照夜玉獅子 the Jade Lion that Lights the Night, 雙鞭 Twin Whips, 法華寺 Fahua Temple, 翠雲樓 Green Cloud Tower, 替天行道 Doing Right on Heaven's Behalf, 鉤鐮槍 hooked spear, 張都監 Commandant Zhang, 張團練 Commander Zhang, 琵琶亭 Lute Pavilion.
 三國 (2026-12-29): 董太師 Grand Tutor (龐, 聞, 蔡太師 are Grand Preceptor), 中牟 Zhongmu, 許都 Xudu, 曹丞相 the Chancellor.
 阿斗 A Dou, 甘露寺 Sweet Dew Temple, 烏林 Black Wood, 葫蘆口 Gourd Mouth.
+丞相 the Chancellor (Cao Cao and Zhuge Liang alike), 劍閣 Jiange, 西城 West City.

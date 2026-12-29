@@ -2023,6 +2023,7 @@ export class Game {
       if (r.virtueMax !== undefined && (m?.virtue ?? 0) > r.virtueMax) continue;
       if (r.trait && !(p?.character?.traits?.includes(r.trait) || p?.character?.hidden === r.trait)) continue;
       if (r.once && p && s.once?.[r.id]?.includes(p.id)) continue;
+      if (on === "enter" && (r.effect === "spar" || r.effect === "attack") && p && sagaGuest(this, p)) continue; // (come for the story, like preyHere below)
       if (r.chance !== undefined && this.rand() >= r.chance) continue;
       this.doReaction(s, def, r, p, extra.victim);
       return true;

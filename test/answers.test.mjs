@@ -145,3 +145,14 @@ test("every chapter of the 話本 has an errand of its own (owner 2026-12-29: �
   for (const s of C.sagas.list()) s.chapters.forEach((c, i) => { n++; if (!(c.quests ?? []).some((q) => C.quests.has(q))) bad.push(`${s.name} ${i + 1} ${c.title}`); });
   assert.deepEqual(bad, []); assert.ok(n >= 486);
 });
+
+test("one who comes to read a chapter is not set upon at the door, whoever his master is", () => {
+  const met = (reads) => {
+    const g = new Game("guest", CURRENT_GEN); g.addPlayer("p", "p"); g.apply({ type: "create", player: "p", name: "阿試", race: "human", gender: "male", roll: 5, total: true }, 0);
+    const p = g.players.get("p"), m = p.martial, b = g.npcs.get("baiyutang"); m.master = "zhanzhao"; m.exp = 50_000; if (reads) m.sagas = { sanxia: 29 };
+    const said = [], emit = g.emit.bind(g); g.emit = (e) => { said.push(e.text ?? ""); return emit(e); };
+    p.x = b.x; p.y = b.y; g.reactOne(b, C.npcs.get("baiyutang"), "enter", p, {});
+    return said.some((x) => x.includes("小貓的徒弟"));
+  };
+  assert.equal(met(false), true); assert.equal(met(true), false);
+});

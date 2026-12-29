@@ -207,7 +207,7 @@ export const SAGAS: SagaDef[] = [
     id: "sanguo", name: "三國演義",
     intro: "話說天下大勢，分久必合，合久必分。東漢末年，群雄並起，劉備、曹操、孫權各據一方。這部書從諸侯討伐董卓說起。",
     chapters: [
-      { room: "zhj_taoyuan", quests: ["sgb-xiang"], people: ["taoyuan-jiapu", "zhuojun-jiubao"], title: "桃園三結義",
+      { room: "zhj_taoyuan", quests: ["sgb-xiang", "hsa-zhang"], people: ["taoyuan-jiapu", "zhuojun-jiubao"], title: "桃園三結義",
         text: "東漢末年，黃巾賊起，朝廷出榜招募義兵。涿縣賣草鞋的劉備看著榜文長嘆，賣肉的張飛和推車的關羽與他相識，三人意氣相投，在張飛莊後的桃園裡焚香結拜：不求同年同月同日生，但願同年同月同日死。三人招集鄉勇，從此起兵。",
         act: { do: "撮土為香，拜三拜", words: ["結拜", "撮土", "三拜"], text: "花瓣落在你肩上。你彷彿聽見三個聲音，一個溫和，一個沉穩，一個像打雷，齊齊說了同一句話。後來，他們真的差不多做到了。" } },
       { room: "ax_yi", quests: ["sgb-kaicang"], people: ["anxi-duyou"], title: "鞭打督郵",

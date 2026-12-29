@@ -16,12 +16,16 @@ export const GOODS: Good[] = [
   { id: "g-sichou", name: "綢緞", price: 440, level: 20, from: "sz-xiuniang", desc: "蘇州的綢緞，拿在手裡像拿著水。" },
   { id: "g-hujiao", name: "胡椒", price: 620, level: 28, from: "keeper-can-yaopu", desc: "走了兩年才到長安的胡椒。有人拿它當錢存。" },
   { id: "g-haizhu", name: "海珠", price: 900, level: 36, from: "gudasao", desc: "登州海上撈的珠子，裝在小布袋裡，搖一搖，聲音很小。" },
+  // the three far regions (2026-12-29)
+  { id: "g-anju", name: "鞍具", price: 350, level: 14, from: "zhangshiping", desc: "北邊馬販子的鞍子和韁繩，用舊了的比新的貴，因為不磨馬。" },
+  { id: "g-dansha", name: "丹砂", price: 480, level: 22, from: "baqing", desc: "巴郡山裡挖出來的紅。做藥，畫畫，也有人拿去煉長生。" },
+  { id: "g-maotan", name: "胡毯", price: 560, level: 26, from: "kang-sabao", desc: "駱駝馱了三千里的毯子，拍一拍，拍得出沙。" },
 ];
 export const MARKETS: Market[] = [
   { npc: "yanglaoban", town: "青石鎮", wants: ["g-luozhi", "g-ciqi", "g-tieqi"] },
-  { npc: "keeper-bjn-xiangpu", town: "東京", wants: ["g-sichou", "g-longjing", "g-haizhu", "g-hujiao"] },
+  { npc: "keeper-bjn-xiangpu", town: "東京", wants: ["g-sichou", "g-longjing", "g-haizhu", "g-hujiao", "g-maotan"] },
   { npc: "keeper-lyn-shufang", town: "洛陽", wants: ["g-longjing", "g-qiqi", "g-sichou"] },
-  { npc: "zhushilao", town: "臨安", wants: ["g-pihuo", "g-beiyao", "g-luozhi"] },
+  { npc: "zhushilao", town: "臨安", wants: ["g-pihuo", "g-beiyao", "g-luozhi", "g-dansha"] },
   { npc: "sz-xiuniang", town: "蘇州", wants: ["g-beiyao", "g-hujiao", "g-tieqi"] },
   { npc: "wanglao", town: "揚州", wants: ["g-luozhi", "g-pihuo", "g-haizhu"] },
   { npc: "keeper-xyn-tiepu", town: "襄陽", wants: ["g-cubu", "g-longjing", "g-pihuo"] },
@@ -30,7 +34,10 @@ export const MARKETS: Market[] = [
   { npc: "keeper-dmn-yaoshi", town: "大名府", wants: ["g-cubu", "g-longjing", "g-ciqi", "g-sichou"] },
   { npc: "keeper-jzn-kezhan", town: "冀州", wants: ["g-longjing", "g-cubu", "g-tieqi", "g-hujiao"] },
   { npc: "keeper-can-yaopu", town: "長安", wants: ["g-sichou", "g-ciqi", "g-haizhu"] },
-  { npc: "gudasao", town: "登州", wants: ["g-qiqi", "g-sichou", "g-luozhi"] },
+  { npc: "gudasao", town: "登州", wants: ["g-qiqi", "g-sichou", "g-luozhi", "g-anju"] },
+  { npc: "zhangshiping", town: "樓桑村", wants: ["g-longjing", "g-cubu", "g-dansha"] },
+  { npc: "baqing", town: "巴郡", wants: ["g-anju", "g-tieqi", "g-maotan"] },
+  { npc: "kang-sabao", town: "寶象國", wants: ["g-sichou", "g-ciqi", "g-longjing"] },
 ];
 /** 行當: from which level on one is called so. */
 export const TRADERS: [level: number, name: string][] = [[0, "生手"], [5, "小販"], [12, "行商"], [22, "坐賈"], [35, "大賈"], [50, "富甲一方"]];

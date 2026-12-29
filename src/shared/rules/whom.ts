@@ -1,5 +1,6 @@
 // Straight help with an errand (owner 2026-12-27: 「任務的提示可以直接點，就去問誰，或者上網找」): who can tell one more, by which word, and which chapter of which old book it is from, to be looked up outside. Read off the records, so that every errand
 // has it as soon as it is written. The answer itself is still his to say, or not: only where it lies is told.
+import { growsWhere } from "./forage.js";
 import { C } from "../content.js";
 import type { Game, Player } from "../game.js";
 import { closerOf, type ActiveQuest, type QuestDef } from "../quests.js";
@@ -8,7 +9,7 @@ import type { NpcDef } from "../npcs.js";
 
 export interface Whom { npc: NpcDef; topic?: string; x: number; y: number; for: "word" | "foe" | "ware" | "drop" | "done" | "art"; art?: { id: string; lv: number } }
 /** What a thing is dug out of, and whether it can be made. */
-export function wayTo(item: string): { dig?: string; make?: boolean } { const t = C.tiles.list().find((x) => x.drop === item && !!x.hardness); return { ...(t ? { dig: t.name } : {}), ...(C.recipes.list().some((x) => x.output.item === item) ? { make: true } : {}) }; }
+export function wayTo(item: string): { dig?: string; make?: boolean; grows?: string } { const t = C.tiles.list().find((x) => x.drop === item && !!x.hardness); return { ...(t ? { dig: t.name } : {}), ...(C.recipes.list().some((x) => x.output.item === item) ? { make: true } : {}), ...(growsWhere(item)?.region ? { grows: growsWhere(item)!.region! } : {}) }; }
 const has = (text: string, word: string): boolean => word.split("+").every((w) => text.toLowerCase().includes(w.toLowerCase()));
 /** In how many people's answers a word stands: 「回來」 is said by everyone and tells nothing. */
 const spread = new Map<string, number>(); let counted: unknown;

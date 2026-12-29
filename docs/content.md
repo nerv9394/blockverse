@@ -876,7 +876,7 @@ Everyone of the stories (owner 2026-12-27: 「自補完所有故事 npc」, read
 the others (data/ties.ts).
 
 ## 經商 (2026-12-28; owner: 「加入經商，可以講價。凡人無武功越有行，越強越被壓價」)
-- Data `data/trade.ts`: 11 goods, each made in one town, and 13 dealers (people who were there already) with what each town wants. Rules `rules/trade.ts`. A dealer sells only what is made in his town and buys everything else, so nothing
+- Data `data/trade.ts`: 14 goods, each made in one town, and 16 dealers (people who were there already) with what each town wants. Rules `rules/trade.ts`. A dealer sells only what is made in his town and buys everything else, so nothing
   can be turned over on the spot. The price: 0.68 where it is made, else 0.86 plus the distance and 0.2 if wanted, up or down 10 % with the day; each load bought or sold moves it till the next day (`Trade.press`).
 - 行當 (0 to 60, `Trade.xp`) grows by the root of what a sale makes, never by 經驗: a trader stays weak, which is the point. It lets one carry more (12 to 84 loads) and buy dearer goods, and names him 小販 … 富甲一方.
 - The stronger, the worse the price, in every shop and both ways (`squeeze`: 5 % at 10,000 經驗, 10 at 100,000, 18 at most, less one for every eight levels of 行當); below 3,000 經驗 (`isPlain`) one haggles better and learns half as fast again.
@@ -886,9 +886,11 @@ the others (data/ties.ts).
 
 ### 材料行情 (2026-12-29; owner: 「是否與行商有關？相關店會收材料，一般都可接。但會影響物價，商人可以從中取利」)
 `rules/stuff.ts`, tested in test/stuff.test.mjs. No list of orders: it is all in the trade.
-- Who takes what goes by what a shop sells (`kindsOf`): drug shops herbs, inns food, smithies and pawnshops the rest, the 13 dealers everything. Shops pay 0.7 of the fair price, dealers 0.8, and dealers sell at 1.3.
+- Who takes what goes by what a shop sells (`kindsOf`): drug shops herbs, inns food, smithies and pawnshops the rest, the 16 dealers everything. Shops pay 0.7 of the fair price, dealers 0.8, and dealers sell at 1.3.
 - One market for each region and thing, shared by all players of a world (`Game.market`, saved): a piece sold lowers the price for the next (common things by a hundredth, rare ones by a thirtieth), a piece bought raises it, and a fifth of it is gone each day. Half price where it grows, up to 1.6 far away; each region is short of two things for five days (another 1.6), told in the 行商 page and the 行情簿.
 - Dealers sell what grows about them and what they have been flooded with. A run of 200 to 500 steps brings 100 to 800 文 on one kind; rare things want 行當 5. Too many herbs make medicine up to a tenth cheaper there, too few a sixth dearer (`wareRate`; the same with food and arms).
+- The three far regions have a dealer each (2026-12-29), with a good of his own and two errands, a tale with three endings and a thing to bring from another of the three: 巴清 at 巴郡 (丹砂; 《史記・貨殖列傳》's 巴寡婦清: `hsa-dansha`, `hsa-ruxiang`),
+  康薩寶 at 寶象國 (胡毯; a caravan master with letters never delivered, our own story: `hsa-xin`, `hsa-shacong`), 張世平 at 樓桑村 (鞍具; 《三國演義》 ch. 1, the fifty horses: `hsa-zhang`, `hsa-chuanbei`). An errand that wants a wild thing says where it grows (`wayTo`).
 
 ## 符紋 (2026-12-28; data/sigils.ts, rules/sigil.ts, client/pad.ts)
 Owner: 「可以玩附加屬性，用符，但什麼屬性要自己畫，畫出來可以加成，但怎麼畫要在世界探索，基本只有火、水、風，但不是寫中文」, 「但要學符，同要看等級加成」. This is what the game has and others have not: do not turn it into a menu of buttons.

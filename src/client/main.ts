@@ -1408,7 +1408,7 @@ function pointers(q: QuestDef, x: ActiveQuest, brief = false): string {
   const book = x.progress || brief ? undefined : chapterOf(q), way = "bring" in q.goal && !game.questReady(me(), x) ? wayTo(q.goal.bring.item) : {};
   return whomToAsk(game, me(), q, x).map((w) => { const at = tr("座標 {0}，{1}", coordText(w.x, w.y), bearing(w.x, w.y)), night = w.npc.night === true ? tr("（他夜裡才出來。）") : "";
     return "\n" + (w.for === "word" ? (w.topic ? tr("➤ 去問{0}（{1}），提「{2}」。", w.npc.name, at, w.topic) : tr("➤ 回去再問問{0}（{1}）。", w.npc.name, at)) : w.for === "art" ? tr("➤ 去跟{0}學「{1}」，練到 {2} 級（{3}）。", w.npc.name, C.skills.get(w.art!.id)!.name, w.art!.lv, at) : w.for === "drop" ? tr("➤ 打{0}可以得到（{1}）。", w.npc.name, at) : w.for === "foe" ? tr("➤ {0}在{1}。", w.npc.name, at) + foeWay(w.npc) : w.for === "ware" ? tr("➤ {0}有賣（{1}）。", w.npc.name, at) : tr("➤ 去找{0}交差（{1}）。", w.npc.name, at)) + night; }).join("")
-    + (way.dig ? "\n" + tr("➤ 挖{0}就有。", way.dig) : "") + (way.make ? "\n" + tr("➤ 可以自己做（動手）。") : "") + (book ? "\n" + tr("➤ 想不通就上網找：《{0}》「{1}」。", book.book, book.title) : "");
+    + (way.dig ? "\n" + tr("➤ 挖{0}就有。", way.dig) : "") + (way.grows ? "\n" + tr("➤ 長在{0}的野外；也可以向那一帶行商的人買。", tr(LAND.regions.find((r) => r.id === way.grows)!.name)) : "") + (way.make ? "\n" + tr("➤ 可以自己做（動手）。") : "") + (book ? "\n" + tr("➤ 想不通就上網找：《{0}》「{1}」。", book.book, book.title) : "");
 }
 /** A search for the chapter, in a page of its own. */
 function lookUp(q: QuestDef, x: ActiveQuest): Chip[] {

@@ -32,8 +32,13 @@ function mannerOf(n: NpcDef): MannerId {
 }
 const say = (n: NpcDef, line: string): string => tr(line, n.name, C.skills.get(mainArts(n)[0] ?? "")?.name ?? "");
 const one = (n: NpcDef, l: string[]): string => l[seedFromText(n.id) % l.length]!;
-/** 經驗 he wants to see first. */
-export function wantsExp(n: NpcDef): number {
+/** The errand by which he tries those who come, if he has one, and whether it is done. */
+export const trialOf = (n: NpcDef): string | undefined => (n.master ? undefined : OWN_WORDS[n.id]?.trial);
+export const tried = (m: Martial | undefined, n: NpcDef): boolean => { const t = trialOf(n); return !!t && !!m?.quests?.done[t]; };
+const TRIED_SHARE = 0.2;
+/** 經驗 he wants to see first; less from one he has tried. */
+export function wantsExp(n: NpcDef, m?: Martial): number { const w = wantsOf(n); return tried(m, n) ? Math.round(w * TRIED_SHARE / 100) * 100 : w; }
+function wantsOf(n: NpcDef): number {
   if (n.master) return n.master.needExp?.min ?? 0;
   const worth = Math.max(n.exp ?? 0, bestOf(n) ** 3 / 10), want = Math.min(EXP_MOST, worth * EXP_SHARE); return want < 200 ? 0 : Math.round(want / 100) * 100;
 }
@@ -63,7 +68,7 @@ export function refusal(g: Game, p: Player, n: NpcDef): string | undefined {
   if (ap?.needQuest && !m.quests?.done[ap.needQuest.id] && !m.quests?.done[ap.needQuest.or ?? ""]) return ap.needQuest.refuse;
   const manner = MANNERS[mannerOf(n)], virtue = ap ? ap.virtue : manner.virtue;
   if (virtue && (v < (virtue.min ?? -Infinity) || v > (virtue.max ?? Infinity))) return ap ? virtue.refuse : say(n, virtue.refuse);
-  if (!ap && m.exp < wantsExp(n)) { const own = OWN_WORDS[n.id]?.few; return (own ? tr(own) : say(n, one(n, manner.few))) + "\n" + tr("（經驗要到 {0}，你有 {1}。）", wantsExp(n), m.exp); }
+  if (!ap && m.exp < wantsExp(n, m)) { const own = OWN_WORDS[n.id]?.few; return (own ? tr(own) : say(n, one(n, manner.few))) + "\n" + tr("（經驗要到 {0}，你有 {1}。）", wantsExp(n, m), m.exp) + (trialOf(n) && !tried(m, n) && C.quests.has(trialOf(n)!) ? "\n" + tr("（過了他的試煉「{0}」，只要 {1}。）", C.quests.get(trialOf(n)!)!.name, Math.round(wantsExp(n) * TRIED_SHARE / 100) * 100) : ""); }
   if (spurned(g, n.id, p.id)) return tr("{0}轉過身去：「你做過什麼，自己清楚。要我教你？先拿點誠意來賠不是。」（送他幾樣東西，或替他辦事）", n.name);
   if (placesTaken(m) >= placesFor(m) && !(ap?.needCultivator && m.master && !C.npcs.get(m.master)?.master?.needCultivator)) return tr("你現在跟著 {0} 位師父，貪多嚼不爛。學到出師，或者先辭別一位，段位升了也可以多拜一位。", placesTaken(m));
   return undefined;

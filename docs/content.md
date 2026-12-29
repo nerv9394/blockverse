@@ -973,5 +973,7 @@ Owner: 「可以玩附加屬性，用符，但什麼屬性要自己畫，畫出�
   (`NpcDef.master`). For the rest: 經驗 of 2 % of his own (at most 50,000), and for some kinds 正邪 within bounds. What they say goes by kind (`MANNERS`), the famous in their own words (`OWN_WORDS`).
 - Several masters at once: as many as one's rank (1 to 5). `Martial.master` is one's own school (one with a story, if any), `tutors` the rest, `grads` those one is 出師 with: his own arts at 80 % of his level (at most 120); he teaches on and
   takes no place. 辭別 (`farewell`) costs a tenth of the 潛能. One 仙家 never for another. Use `isPupil`, `teachersOf`, `ofFamily`, never `m.master ===`.
+- 拜師試煉: ten of the famous try those who come (`OWN_WORDS[id].trial`, errands `tl-*`, topic 試煉|收徒), each in another way: a shout, a sack carried in time, standing still, walking drunk, telling the truth, a temptation, no sound by
+  night, a word left open, a meal, whom to see first. Done, a fifth of the 經驗 is enough. The refusal and the 拜師 page name it.
 - `teachAfter` stands: an errand done opens his arts without 拜師 and without a place.
 - Screens: 「拜師…」 under 學藝 opens a page first (what he teaches, what he wants); 武功 → 「師父」; 「哪裡學…」 lists those who would have one first.

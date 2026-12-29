@@ -64,7 +64,7 @@ import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
 import { rumours, type Rumour } from "../shared/rules/rumour.js";
 import { threadNext } from "../shared/rules/longlife.js";
 import { nextRoads, roadsOf } from "../shared/rules/roads.js";
-import { doneAt, familyOf, isPupil, mainArts, placesFor, placesTaken, refusal, takesPupils, teachersOf, wantsExp } from "../shared/rules/school.js";
+import { doneAt, familyOf, isPupil, mainArts, placesFor, placesTaken, refusal, takesPupils, teachersOf, trialOf, tried, wantsExp } from "../shared/rules/school.js";
 import { blowsHere, grounded, skySeen } from "../shared/rules/gust.js";
 import { brokenAt, plankAt, plankMarks, troddenAt } from "../shared/rules/planks.js";
 import { PLANK_ROADS } from "../shared/data/planks.js";
@@ -1712,7 +1712,7 @@ function whereChips(): void {
     const frees = (n: NpcDef): boolean => isPupil(m, n.id) || !!n.teaches?.includes(s.id) || (!!n.teachesAnyone && isBasic(s.id)) || teachesAfter(n, m, s.id), closed = (n: NpcDef): string | undefined => refusal(game, p, n);
     const who = C.npcs.filter((n) => !!n.skills?.[s.id] && (takesPupils(n) || !!n.teachesAnyone && isBasic(s.id) || !!n.teaches?.includes(s.id) || !!n.teachAfter?.skills.includes(s.id)) && !n.tale && !!game.npcs.get(n.id)).map((n) => ({ n, z: game.npcs.get(n.id)! })).sort((a, b) => Number(!frees(b.n)) * -1 + Number(!frees(a.n)) || Number(!!closed(a.n)) - Number(!!closed(b.n)) || Math.abs(a.z.x - p.x) + Math.abs(a.z.y - p.y) - Math.abs(b.z.x - p.x) - Math.abs(b.z.y - p.y)).slice(0, 3);
     const need = Object.entries(s.requires ?? {}).map(([x, lv]) => tr("{0} {1} 級", skillName(x), lv)).join(tr("、"));
-    popNote = tr("【{0}】", s.name) + "\n" + (who.length ? who.map(({ n, z }) => tr("{0}：{1}，最高教到 {2} 級{3}", n.name, placeWord(z), n.skills![s.id], frees(n) ? "" : (n.teachAfter?.skills.includes(s.id) ? tr("（替他辦完「{0}」就教，或者拜師）", C.quests.get(n.teachAfter.quest)?.name) : tr("（要先拜師）")) + (m.exp < wantsExp(n) ? tr("（經驗要 {0}）", wantsExp(n)) : ""))).join("\n") : tr("沒聽說有誰肯教。也許是哪個故事走到最後，才有人傳。")) + (s.cultivator && !m.cultivator ? "\n" + tr("（修士才學得到）") : "") + (need ? "\n" + tr("（先要{0}）", need) : "");
+    popNote = tr("【{0}】", s.name) + "\n" + (who.length ? who.map(({ n, z }) => tr("{0}：{1}，最高教到 {2} 級{3}", n.name, placeWord(z), n.skills![s.id], frees(n) ? "" : (n.teachAfter?.skills.includes(s.id) ? tr("（替他辦完「{0}」就教，或者拜師）", C.quests.get(n.teachAfter.quest)?.name) : tr("（要先拜師）")) + (m.exp < wantsExp(n, m) ? tr("（經驗要 {0}）", wantsExp(n, m)) : ""))).join("\n") : tr("沒聽說有誰肯教。也許是哪個故事走到最後，才有人傳。")) + (s.cultivator && !m.cultivator ? "\n" + tr("（修士才學得到）") : "") + (need ? "\n" + tr("（先要{0}）", need) : "");
     stay(whereChips); } }; }, true, sec), subBack(martialChips)]);
 }
 /** 技能: what one can do, by its kind; a tap tells how far it is. */
@@ -4136,14 +4136,14 @@ function goodsChips(id: string, sell: boolean): void {
 }
 /** Before one bows: what he teaches, what he wants, and how many teachers one has; after it, how far one is with him. */
 function schoolPage(n: NpcDef): void {
-  const p = me(), m = p.martial!, mine = isPupil(m, n.id), no = mine ? undefined : refusal(game, p, n), own = new Set(mainArts(n));
+  const p = me(), m = p.martial!, mine = isPupil(m, n.id), no = mine ? undefined : refusal(game, p, n), own = new Set(mainArts(n)), trial = mine || tried(m, n) ? undefined : C.quests.get(trialOf(n) ?? ""), held = !!trial && actives(m.quests).some((x) => x.id === trial.id), here = folkHere(p).some((x) => x.id === n.id);
   menuTitle = mine ? tr("師父・{0}", n.name) : tr("拜師・{0}", n.name);
   const arts = Object.entries(n.skills ?? {}).filter(([id]) => C.skills.has(id)).sort((a, b) => Number(own.has(b[0])) - Number(own.has(a[0])) || b[1] - a[1]);
   const line = ([id, lv]: [string, number]): string => "\n" + tr("・{0}：最高教到 {1} 級，你 {2} 級", skillName(id), lv, m.skills[id]?.lv ?? 0) + (mine && own.has(id) && !m.grads?.includes(n.id) ? tr("（{0} 級出師）", doneAt(n, id)) : "");
   popNote = (no ? no + "\n\n" : "") + tr("【{0}】", familyOf(n)) + "\n" + tr("他教得：") + arts.map(line).join("") + "\n" + (mine ? (m.grads?.includes(n.id) ? tr("你已經出師，隨時可以回來再學，不佔名額。") : tr("學到上面的級數就出師，讓出名額。"))
     : tr("你現在有 {0} 位師父，最多 {1} 位；段位每升一級多一位，出師的不算。", placesTaken(m), placesFor(m)));
   setChips([...(mine ? (m.grads?.includes(n.id) ? [] : [{ label: bidding === n.id ? tr("真的辭別（潛能少一成）") : tr("辭別師父"), cls: "fight", onTap: () => { if (bidding !== n.id) { bidding = n.id; schoolPage(n); return; } bidding = ""; run(`farewell ${n.name}`); showMain(); } }])
-    : no ? [] : [{ label: tr("磕頭拜師"), cls: "primary", onTap: () => { run(`apprentice ${n.name}`); showMain(); } }]), subBack(() => (folkHere(p).some((x) => x.id === n.id) ? npcChips(n) : teachersPage()))]);
+    : no ? (trial && m.exp >= (trial.minExp ?? 0) && here ? [{ label: held ? tr("試煉「{0}」…", trial.name) : tr("接受試煉「{0}」", trial.name), cls: "primary", onTap: () => { if (held) { menuTitle = tr("任務"); questChips(); } else run(`ask ${n.name} about ${topicOf(trial)}`); } }] : []) : [{ label: tr("磕頭拜師"), cls: "primary", onTap: () => { run(`apprentice ${n.name}`); showMain(); } }]), subBack(() => (folkHere(p).some((x) => x.id === n.id) ? npcChips(n) : teachersPage()))]);
 }
 let bidding = "";
 /** 師父: all who have taught one, and where they are. */

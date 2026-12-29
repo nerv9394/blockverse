@@ -6,7 +6,7 @@ import { C } from "../dist/shared/content.js";
 import { MANNERS, OWN_WORDS } from "../dist/shared/data/schools.js";
 import { LOCALE_EN } from "../dist/shared/data/locale_en.js";
 import { RANKS } from "../dist/shared/martial.js";
-import { doneAt, isPupil, mainArts, ofFamily, placesFor, placesTaken, refusal, takesPupils, teachersOf, wantsExp } from "../dist/shared/rules/school.js";
+import { doneAt, isPupil, mainArts, ofFamily, placesFor, placesTaken, refusal, takesPupils, teachersOf, trialOf, tried, wantsExp } from "../dist/shared/rules/school.js";
 import { masters } from "../dist/shared/advice.js";
 import { clockAt } from "../dist/shared/time.js";
 
@@ -42,3 +42,10 @@ test("advice names only those who would have one, and every line has its English
   const { g, p, m } = begin(3000); m.virtue = 0; const l = masters(g, p); assert.ok(l.length > 5); for (const { n } of l.slice(0, 40)) assert.equal(refusal(g, p, n), undefined);
   const d = LOCALE_EN.dict; for (const x of Object.values(MANNERS)) for (const s of [...x.accept, ...x.few, ...(x.virtue ? [x.virtue.refuse] : [])]) assert.ok(d[s], s); for (const [id, x] of Object.entries(OWN_WORDS)) { assert.ok(takesPupils(C.npcs.get(id)), id); assert.ok(d[x.accept], x.accept); if (x.few) { assert.ok(d[x.few], x.few); assert.ok(wantsExp(C.npcs.get(id)) > 0); } }
 });
+test("ten try those who come: a fifth of the 經驗 is enough for one who has done the errand", () => {
+  const { g, p, m, act, at } = begin(); let n = 0; for (const [id, x] of Object.entries(OWN_WORDS)) { if (!x.trial) continue; n++; const d = C.npcs.get(id), q = C.quests.get(x.trial); assert.ok(q, x.trial); assert.equal(q.giver, id); assert.equal(trialOf(d), q.id);
+    const full = wantsExp(d); delete m.master; delete m.tutors; m.virtue = 0; m.quests = { list: [], done: {} }; m.exp = Math.round(full / 5 / 100) * 100; assert.ok((q.minExp ?? 0) <= m.exp, `${id}: ${q.minExp} ${m.exp}`); at(id);
+    const no = act({ type: "apprentice", target: d.name }); assert.ok(!no.ok && no.message.includes(q.name), no.message); m.quests.done[q.id] = 1; assert.ok(tried(m, d)); assert.ok(wantsExp(d, m) <= m.exp && wantsExp(d) === full); const yes = act({ type: "apprentice", target: d.name }); assert.ok(yes.ok, yes.message); assert.equal(refusal(g, p, d), tr2(d)); }
+  assert.equal(n, 10);
+});
+const tr2 = (d) => `你已經是${d.name}的徒弟了。`;

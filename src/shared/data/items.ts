@@ -211,6 +211,7 @@ export const ITEMS: ItemDef[] = [
   { id: "yuchujiu", name: "玉杵臼", places: null, price: 20000 },
   // 臨安 (world generation 36)
   { id: "youdan", name: "油擔", places: null, price: 0 },
+  { id: "xiaomi", name: "裹好的小米袋", places: null, price: 0 },
   { id: "shiliang", name: "十兩銀包", places: null, price: 0 },
   { id: "hanjin", name: "汗巾", places: null, price: 60, armor: 1, slot: "charm" },
   // 洞庭紅 / 鳳臺 (world generation 37)

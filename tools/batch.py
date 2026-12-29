@@ -60,24 +60,36 @@ def main(path):
         if q["hint"]: tsv += [(re.search(r'hint: "([^"]+)"', q["goal"]).group(1), q["hint"]), (re.search(r'text: "([^"]+)"', q["goal"]).group(1), q["text"])]
     if Q: i = quests.rindex("];"); quests = quests[:i] + "\n".join(out) + "\n" + quests[i:]
     # topics: someone with nothing else to talk of shows the word, or no one would ever ask
-    bare = {}
+    bare, epi, asked = {}, open(D + "episodes.ts").read(), open(D + "asked.ts").read()
     for g, t, te, z, e in ASK:
-        i = npcs.index(f'id: "{g}",'); j = npcs.index("ask: {", i); assert j - i < 3500, g; k = j + len("ask: {"); d = 0
-        for end in range(k, len(npcs)):
-            if npcs[end] == "{": d += 1
-            elif npcs[end] == "}":
+        own = f'id: "{g}",'
+        # one made from a row (data/keepers.ts, countryfolk.ts): what he tells besides stands in asked.ts
+        if own not in npcs and own not in epi:
+            line = f'  {js(g)}: {{ '; row = f'{js("~" + t)}: {js(z)}, '; k = asked.find(line)
+            asked = asked[:k + len(line)] + row + asked[k + len(line):] if k >= 0 else asked[:asked.rindex("};")] + line + row[:-2] + " },\n};\n"
+            tsv += [("~" + t, te), (z, e)]; continue
+        src = npcs if own in npcs else epi
+        i = src.index(own); j = src.index("ask: {", i); assert j - i < 3500, g; k = j + len("ask: {"); d = 0
+        for end in range(k, len(src)):
+            if src[end] == "{": d += 1
+            elif src[end] == "}":
                 if d == 0: break
                 d -= 1
-        if g not in bare: bare[g] = not re.search(r'"[^"~][^"]*": "', npcs[k:end])
+        if g not in bare: bare[g] = not re.search(r'"[^"~][^"]*": "', src[k:end])
         key = t if bare[g] else "~" + t
-        npcs = npcs[:k] + f" {js(key)}: {js(z)}," + npcs[k:]; tsv += [(key, te), (z, e)]
+        src = src[:k] + f" {js(key)}: {js(z)}," + src[k:]; tsv += [(key, te), (z, e)]
+        if own in npcs: npcs = src
+        else: epi = src
     for title, q in LINK:
-        i = sagas.index(f'title: "{title}"'); j = sagas.rindex("{ room", 0, i); seg = sagas[j:i]
+        own = f'title: "{title}"'; src = sagas if own in sagas else epi
+        i = src.index(own); j = max(m.start() for m in re.finditer(r"\{\s*room: ", src[:i])); seg = src[j:i]
         if js(q) in seg: continue
-        seg = re.sub(r"quests: \[([^\]]*)\]", lambda m: "quests: [" + (m.group(1) + ", " if m.group(1) else "") + js(q) + "]", seg) if "quests: [" in seg \
-            else re.sub(r'(\{ room: "[^"]+", )', lambda m: m.group(1) + f"quests: [{js(q)}], ", seg)
-        sagas = sagas[:j] + seg + sagas[i:]
-    for f, s in (("npcs.ts", npcs), ("quests.ts", quests), ("sagas.ts", sagas)): open(D + f, "w").write(s)
+        seg = re.sub(r"quests: \[([^\]]*)\]", lambda m: "quests: [" + (m.group(1).rstrip(" ,\n") + ", " if m.group(1).strip() else "") + js(q) + "]", seg) if "quests: [" in seg \
+            else re.sub(r'(\{\s*room: "[^"]+",\s*)', lambda m: m.group(1) + f"quests: [{js(q)}], ", seg, count=1)
+        src = src[:j] + seg + src[i:]
+        if own in sagas: sagas = src
+        else: epi = src
+    for f, s in (("npcs.ts", npcs), ("quests.ts", quests), ("sagas.ts", sagas), ("episodes.ts", epi), ("asked.ts", asked)): open(D + f, "w").write(s)
     T = B + "i18n/en.tsv"; have = {l.split("\t", 1)[0] for l in open(T) if "\t" in l}; k = 0
     with open(T, "a") as f:
         for a, b in tsv:

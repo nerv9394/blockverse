@@ -68,6 +68,7 @@ import { atlasOf, coordsOf, goalsOf, type Goal, type Mark } from "../shared/rule
 import { paintSquares } from "./squares.js";
 import { drawAtlas, type View as Sight } from "./atlas.js";
 import { answersHere, helpLevel, riddleHere, spoken, thoughtOut, waysFor, WISE_PAY, type Riddle } from "../shared/rules/riddle.js";
+import { facing, swayOf, swayWords } from "../shared/rules/sway.js";
 import { choiceLacks, taleAsks, taleChoices, timeLeft, untilNight } from "../shared/rules/tale.js";
 import { FINDS } from "../shared/rules/rogue.js";
 import { canTell, unsized, wayTopic } from "../shared/rules/ways.js";
@@ -1816,9 +1817,9 @@ function act(a: Action): void {
 /** What an errand is about, before one takes it (owner 2026-12-27: 「有一種接不上的感覺…要看了 npc 對白才接任務，或者要有一些前置，否則一頭霧水」): how it came to this, what he asks, what is to be done and where, and what it brings; then yes or not yet. */
 let briefed = false, justTaken = "";
 function briefText(q: QuestDef, x?: ActiveQuest): string {
-  const s = storySoFar(q), n = C.npcs.get(q.giver), book = chapterOf(q), held = x ?? { id: q.id, progress: 0 }, r = q.reward, pay = grown(r, me().martial!.exp), part = (h: string, t?: string) => (t ? tr("【{0}】", h) + "\n" + t : "");
+  const s = storySoFar(q), n = C.npcs.get(q.giver), book = chapterOf(q), against = facing(q).filter((o) => game.npcs.has(o.giver)), held = x ?? { id: q.id, progress: 0 }, r = q.reward, pay = grown(r, me().martial!.exp), part = (h: string, t?: string) => (t ? tr("【{0}】", h) + "\n" + t : "");
   const got = [pay.exp ? tr("經驗 {0}", pay.exp) : "", pay.pot ? tr("潛能 {0}", pay.pot) : "", r.money ? formatMoney(r.money) : "", ...(r.item ? [r.item] : []).concat(r.items ?? []).map((i) => C.items.get(i.id)?.name ?? "")].filter(Boolean).join(tr("、"));
-  return [part(tr("來龍去脈"), [s.after ? tr("接著「{0}」之後的事。", s.after) : "", s.before ? tr(s.before) : "", s.told ?? "", book ? tr("（這是《{0}》「{1}」那一回。）", book.book, book.title) : ""].filter(Boolean).join("\n")), part(tr("{0}託你", n?.name ?? ""), q.intro), part(tr("要做的事"), game.goalOf(q, held.progress, me().martial!) + placeOf(q) + pointers(q, held, true)), got ? part(tr("報酬"), got) : ""].filter(Boolean).join("\n\n");
+  return [part(tr("來龍去脈"), [s.after ? tr("接著「{0}」之後的事。", s.after) : "", s.before ? tr(s.before) : "", s.told ?? "", book ? tr("（這是《{0}》「{1}」那一回。）", book.book, book.title) : ""].filter(Boolean).join("\n")), part(tr("{0}託你", n?.name ?? ""), q.intro), part(tr("要做的事"), game.goalOf(q, held.progress, me().martial!) + placeOf(q) + pointers(q, held, true)), part(tr("正邪"), swayWords(q) + (against.length ? (swayWords(q) ? "\n" : "") + tr("和{0}正好相反：辦成一件，另一件就關上了。", against.map((o) => tr("「{0}」（{1}）", o.name, C.npcs.get(o.giver)?.name ?? "")).join(tr("、"))) : "")), got ? part(tr("報酬"), got) : ""].filter(Boolean).join("\n\n");
 }
 function chapterChip(q: QuestDef, back1: () => void): Chip[] {
   for (const s of C.sagas.list()) { const i = s.chapters.findIndex((c) => c.quests?.includes(q.id)); if (i >= 0) return [{ label: tr("先讀這一回"), onTap: () => { menuTitle = tr(s.chapters[i]!.title); popNote = tr(s.chapters[i]!.text); setChips([{ ...subBack(back1), cls: "back taking" }]); } }]; }
@@ -3064,7 +3065,7 @@ function sagaLinks(s: SagaDef, c: SagaChapter): HTMLElement[] {
     const act = at.here
       ? sagaButton(topic ? tr("問{0}「{1}」", tr(giver.name), tr(topic)) : tr("向{0}接任務", tr(giver.name)), "", () => { $("sagaSheet").hidden = true; run(topic ? `ask ${giver.name} ${topic}` : `quest ${giver.name}`); })
       : undefined;
-    row(tr("「{0}」：{1}", tr(q.name), tr(giver.name)) + (at.here ? "" : tr("（座標 {0}）", coordText(at.x, at.y))), act);
+    row(tr("「{0}」：{1}", tr(q.name), tr(giver.name)) + (swayWords(q) ? tr("（{0}）", swayWords(q)) : "") + (at.here ? "" : tr("（座標 {0}）", coordText(at.x, at.y))), act);
   }
   return [...(lived.length ? [sagaEl("div", "saga-links-head", done ? tr("這一回還有") : tr("親歷這一回（隨你）")), ...lived] : []), ...(rows.length ? [sagaEl("div", "saga-links-head", tr("這一回的任務") + (mark.full ? tr("（✓ 都辦好了，這一回完成了）") : mark.of ? tr("（辦好 {0}/{1}，全部辦好，這一回才算完成）", mark.done, mark.of) : "")), ...rows] : [])];
 }
@@ -3413,14 +3414,14 @@ function mainChips(): Chip[] {
     else if (rid.waits !== undefined && !rid.lacks.length && !rid.words && rid.level < 3) now.unshift({ label: tr("靜靜等著…"), cls: "primary", onTap: riddleChips });
     else if (!asks) now.unshift({ label: tr("想一想…"), cls: "primary", onTap: riddleChips });
   }
-  if (can.length === 1 && !asks && [...can[0].c.do].length <= 9 && !choiceLacks(m, can[0].c)) now.unshift({ label: can[0].c.do, cls: "primary", onTap: pick(can[0]) });
+  if (can.length === 1 && !asks && [...can[0].c.do].length <= 9 && !choiceLacks(m, can[0].c) && !swayOf(C.quests.get(can[0].quest)!, can[0].c)) now.unshift({ label: can[0].c.do, cls: "primary", onTap: pick(can[0]) });
   else if (can.length) now.unshift({ label: tr("怎麼辦？（{0}）", can.length), cls: "primary", onTap: () => {
     const q = C.quests.get(can[0].quest)!, act = actives(me().martial?.quests).find((x) => x.id === q.id);
     if (!act || !taleChoices(game, me()).some((y) => y.c === can[0].c)) { showMain(); return; }
     const st = "tale" in q.goal ? q.goal.tale.stages[act.stage ?? 0] : undefined;
     menuTitle = q.name; const goal = game.goalOf(q, 0, m);
     popNote = [st?.text, st?.text ? goal.replace(st.hint, "").trim() : goal].filter(Boolean).join("\n"); // (what sent one here need not be said once one is here)
-    setChips([...(asks?.act.id === q.id ? [say] : []), ...can.map((x) => { const no = choiceLacks(me().martial!, x.c); return { label: x.c.do + (no ? tr("（{0}）", no) : x.c.money ? tr("（{0}）", formatMoney(x.c.money)) : ""), cls: no ? "line" : "primary line", onTap: pick(x) }; }),
+    setChips([...(asks?.act.id === q.id ? [say] : []), ...can.map((x) => { const no = choiceLacks(me().martial!, x.c); const v = swayOf(C.quests.get(x.quest)!, x.c); return { label: x.c.do + (v ? tr("（{0}）", v > 0 ? tr("正氣 +{0}", v) : tr("邪氣 +{0}", -v)) : "") + (no ? tr("（{0}）", no) : x.c.money ? tr("（{0}）", formatMoney(x.c.money)) : ""), cls: no ? "line" : "primary line", onTap: pick(x) }; }),
       // a bout with bare hands: everything off with one tap
       ...(can.some((x) => x.c.bare) && (m.wield || m.wear) ? [{ label: tr("收起兵器，脫下護甲"), cls: "primary line", onTap: () => { bareHands(); showMain(); } }] : []), back]);
     taleOpen = { quest: q.id, stage: act.stage ?? 0 };

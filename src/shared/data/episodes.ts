@@ -1280,7 +1280,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "董卓廢立",
   {
    room: "lyn_nangong",
-   people: ["wangyun"], title: "孟德獻刀",
+   quests: ["sgb-shima"], people: ["wangyun"], title: "孟德獻刀",
    since: 58,
    text: "司徒王允假託生日，請眾官到家，說起董卓就哭。滿座都哭，只有曹操拍手大笑：哭到明年，能哭死董卓嗎？他借了王允一口七星寶刀，第二天進相府。董卓朝裡躺下，曹操剛拔刀，董卓從衣鏡裡看見他在背後，回頭便問：孟德做什麼？曹操跪下，雙手捧刀：得了口寶刀，獻給恩相。出門上馬，一溜煙去了。",
    act: {
@@ -1298,7 +1298,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "火燒洛陽",
   {
    room: "lyn_gong",
-   people: ["sunjian"], title: "孫堅匿玉璽",
+   quests: ["sgb-gongnv"], people: ["sunjian"], title: "孫堅匿玉璽",
    since: 58,
    text: "董卓燒了洛陽西去，長沙太守孫堅先入城，掃除宮殿，救滅餘火。夜裡看見建章殿南一口井中有五色毫光，撈起一具宮女屍首，頸下錦囊裡裹著傳國玉璽，缺了一角，用黃金補上。他稱病要走，袁紹討璽，他指天發誓：我若藏了此寶，不得好死。後來他果然死在峴山亂箭之下。十八路諸侯，就從這一口井散了。",
    act: {
@@ -1316,7 +1316,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "呂布誅董卓",
   {
    room: "can_g_jinguang",
-   people: ["ca-laozu"], title: "李傕郭汜之亂",
+   quests: ["sgb-zhou"], people: ["ca-laozu"], title: "李傕郭汜之亂",
    since: 58,
    text: "董卓死了，部將李傕、郭汜上表求赦，王允說，天下可以大赦，就是這四個人不赦。謀士賈詡獻計：不如收拾兵馬殺回長安。十幾萬西涼兵打破城門，呂布在青瑣門外招呼王允同走，王允說，國家要緊，我只有一死。他跳下樓去。一句不赦，換來長安十年白骨。",
    act: {
@@ -1334,7 +1334,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "挾天子以令諸侯",
   {
    room: "ws_market",
-   people: ["hucheer"], title: "宛城典韋死戰",
+   quests: ["sgb-ji"], people: ["hucheer"], title: "宛城典韋死戰",
    since: 58,
    text: "曹操取宛城，張繡降了，曹操卻把人家的嬸嬸接進帳中。張繡忍不下這口氣，先叫人把典韋灌醉，偷走他的雙鐵戟，半夜放起火來。典韋赤著身，雙手提著兩個軍人當兵器，死死守住寨門，身上中了數十槍，死了半晌，還沒有人敢從前門進去。曹操的長子、侄兒也死在這一夜。他祭典韋時說：吾折長子愛侄，都沒有這麼痛。",
    act: {
@@ -1352,7 +1352,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "白門樓",
   {
    room: "xd_field",
-   people: ["xudu-yuanding"], title: "許田圍獵",
+   quests: ["sgb-jian"], people: ["xudu-yuanding"], title: "許田圍獵",
    since: 58,
    text: "曹操請獻帝到許田打獵，十萬人圍了二百里。一隻大鹿奔出來，天子三箭不中，曹操討過天子的寶雕弓、金鈚箭，一箭射倒。群臣看見金鈚箭，以為是天子射中，齊聲高呼萬歲。曹操縱馬擋在天子前頭受賀，連弓也不還了。關羽提刀要上前，劉備向他搖了搖頭。",
    act: {
@@ -1406,7 +1406,7 @@ export const EPISODES: [string, string, SagaChapter][] = [
   "小霸王孫策",
   {
    room: "stl_ground",
-   title: "太史慈酣鬥小霸王",
+   quests: ["sgb-ganying"], title: "太史慈酣鬥小霸王",
    since: 58,
    text: "孫策帶十三騎過嶺，到光武廟燒香，順便看看劉繇的營寨。太史慈要追，劉繇的部將都說是誘敵，他一個人就去了，只有一員小將跟著。兩人打了一百個回合，從馬上打到地下，戰袍扯得粉碎，孫策掣了太史慈背上的短戟，太史慈搶了孫策頭上的兜鍪，到兩邊大軍趕來才分開。",
    people: [
@@ -6467,7 +6467,7 @@ export const EPISODE_FOLK: NpcDef[] = [
   chat: [
    "廟祝左手掃帚右手拂塵，自己跟自己打了三個回合。"
   ],
-  ask: {
+  ask: { "~竹竿|日中": "「太史慈說，明天日中一定回來。」廟祝比劃著，「大家都笑，說放走的鳥，哪有自己飛回來的。孫策不說話，叫人在營門口立了一根竹竿，看影子。影子一點一點縮短，他就站在那裡看，一步也沒有離開。」",
    "太史慈|孫策": "「太史慈只帶一個小將就追出來了，劉繇的大將全笑他。」廟祝說，「兩個打到馬都不要了，揪在地上滾，一個搶了頭盔，一個搶了短戟。後來他投了孫策，說去招舊部，明天中午回來。人人說他不會回來。太陽剛到頂，他就到了。」"
   }
  },

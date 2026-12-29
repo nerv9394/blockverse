@@ -67,7 +67,7 @@ import { nextRoads, roadsOf } from "../shared/rules/roads.js";
 import { FIND_REACH, findOn, findsNear, growsWhere, isRare, knows, restAt, restOnWay, restsIn, stove } from "../shared/rules/forage.js";
 import { LAND } from "../shared/data/land.js";
 import { GUESTS, type Guest } from "../shared/data/guests.js";
-import { guestHere } from "../shared/rules/guests.js";
+import { guestHere, guestText } from "../shared/rules/guests.js";
 import { WILD_ITEMS } from "../shared/data/forage.js";
 import { RARE_LEVEL, kindsOf, regionAt, stuffFor, stuffNews, stuffPrice, stuffSum, takesStuff } from "../shared/rules/stuff.js";
 import { atlasOf, coordsOf, goalsOf, type Goal, type Mark } from "../shared/rules/atlas.js";
@@ -820,11 +820,11 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
     const name = C.items.get(id)?.name ?? id;
     return { text: `${name}${n > 1 ? ` × ${n}` : ""}`, pin: C.items.has(id) ? pinOfItem(C.items.get(id)!) : 0, onTap: () => run(`get ${name}`) };
   }), "sys ground");
+  const by = guestHere(game, p);
+  if (by) tapRow(tr("火邊坐著："), [{ text: tr(by.who), onTap: () => guestPage(by) }], "sys ground");
   // what grows close by: a tap gathers it, or walks up to it first
   const wild = (game.world.placeAt(p.x, p.y) ? [] : findsNear(game, p.x, p.y, 5)).filter((f, i, l) => l.findIndex((x) => x.item === f.item) === i).slice(0, 1); // (the nearest is enough: two took two lines)
   if (wild.length) tapRow(tr("路邊有："), wild.map((f) => { const near = Math.max(Math.abs(f.x - p.x), Math.abs(f.y - p.y)) <= FIND_REACH, it = C.items.get(f.item)!; return { text: near ? tr("採{0}", it.name) : tr("{0}（{1}）", it.name, bearing(f.x, f.y)), pin: pinOfItem(it), onTap: () => { if (near) { run("search"); showRoom(true); } else walkTo(f.x, f.y); } }; }), "sys ground");
-  const by = guestHere(game, p);
-  if (by) tapRow(tr("火邊坐著："), [{ text: tr(by.who), onTap: () => guestPage(by) }], "sys ground");
   if (restAt(game, p.x, p.y)) out(tr("這裡有屋頂，也有灶：可以睡一覺，也可以煮東西。"), "sys fire");
   // people: one row, whoever has to do with you first (a thing done to hand in, what an errand seeks, one's master, work to be had), and the rest in a menu of their own. A third
   // name took a second row, and unfolding all of them pushed the words off the page (owner 2026-12-26: 「人物多，資訊變多，同場太亂，要 review」; 2026-12-17: 「人物一多就不好看」).
@@ -1370,7 +1370,7 @@ function threadChips(hou: boolean): void {
 /** 遊歷錄: where one has been and what is left to hear there; of the rest only which way and how far, for finding out. */
 /** Someone at the same fire (rules/guests.ts). */
 function guestPage(x: Guest): void {
-  menuTitle = tr(x.who); popNote = tr(x.text);
+  menuTitle = tr(x.who); popNote = guestText(me(), x);
   setChips([...x.ways.map((w, n): Chip => ({ label: tr(w.do), cls: "line", onTap: () => { act({ type: "guest", player: ME, n }); showRoom(true); showMain(); } })), back]);
 }
 /** 同宿錄: those one has met, a line of each. */

@@ -53,6 +53,8 @@ export interface Martial {
   oil?: { id: string; left: number };
   /** 同宿錄: whom one has met at the places to rest (rules/guests.ts). */
   guests?: string[];
+  /** How one answered them, and when and where: [way, turn, x, y]. */
+  met?: Record<string, [way: number, turn: number, x: number, y: number]>;
   /** 遊歷: places one has been to, by name (rules/roads.ts). */
   roads?: string[];
   /** Ground walked, in squares (rules/atlas.ts), and whether one has the map of the whole 江湖. */

@@ -122,8 +122,10 @@ export class World {
     if (c) { const text = LODE.rooms[c.room]; return { tile: c.tile, room: `wild-lode-${c.room}`, text: { name: tr(text.name), desc: tr(text.desc) } }; }
     return this.sightAt(x, y);
   }
-  private sightAt(x: number, y: number): PlaceCell | null {
-    const bx = Math.floor(x / WILD_BLOCK), by = Math.floor(y / WILD_BLOCK), k = bx * 100_003 + by, h = (n: number) => hash2(this.seed, bx, by, 540 + n);
+  /** The small sight of one block of the country, if it has one. */
+  sightIn(bx: number, by: number): { x: number; y: number; def: WildSight } | null {
+    if (this.gen < 54) return null;
+    const k = bx * 100_003 + by, h = (n: number) => hash2(this.seed, bx, by, 540 + n);
     let s = this.sights.get(k);
     if (s === undefined) {
       s = null;
@@ -141,6 +143,10 @@ export class World {
       }
       this.sights.set(k, s);
     }
+    return s;
+  }
+  private sightAt(x: number, y: number): PlaceCell | null {
+    const s = this.sightIn(Math.floor(x / WILD_BLOCK), Math.floor(y / WILD_BLOCK));
     const c = s?.def.legend[s.def.rows[y - s.y]?.[x - s.x] ?? " "];
     if (!c) return null;
     const text = s!.def.rooms[c.room];

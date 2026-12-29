@@ -51,6 +51,7 @@ import { journeyTick, noteStation, travelRules } from "./rules/travel.js";
 import { allyRules, allyTick, part, ALLY_HEALS, allyFell } from "./rules/ally.js";
 import { loseThrone, takeThrone, throneDay, throneRules } from "./rules/throne.js";
 import { newRoad } from "./rules/roads.js";
+import { forageRules, oilTick, restAt, stove } from "./rules/forage.js";
 import { tread } from "./rules/atlas.js";
 import { askLore } from "./rules/lore.js";
 import { booksNow, sagaHeard, sagaAct, sagaGuest, sagaRules, sagaStep } from "./rules/saga.js";
@@ -901,6 +902,8 @@ export class Game {
         if (mm.money < price) return { ok: false, message: tr("住一晚要 {0}，你身上的錢不夠。", formatMoney(price)) };
         mm.money -= price;
         mm.busy = { kind: "sleep", left: home ? HOME_SLEEP_TICKS : out ? C.items.get(bedroll(p) ?? "")?.bedroll ?? SLEEP_TICKS : SLEEP_TICKS };
+        const roof = out ? restAt(this, p.x, p.y) : undefined;
+        if (roof) { this.room(p, tr("{0}靠著牆坐下，不一會兒就睡著了。", p.name)); return { ok: true, message: tr("你在{0}裡找了個避風的角落，把包袱枕在頭底下，睡了。這裡不收錢，也沒有人催你。", roof) }; }
         if (out) { this.room(p, tr("{0}在火邊鋪開睡袋，鑽了進去。", p.name)); return { ok: true, message: tr("你在火邊鋪開睡袋，鑽了進去。柴火劈啪響著，四周的聲音越來越遠……") }; }
         this.room(p, tr("{0}找了張床鋪躺下，不一會兒就睡著了。", p.name));
         return { ok: true, message: home ? tr("你在{0}這裡找了個角落躺下，一閉眼就睡著了。", home.def.name) : tr("你付了 {0}，要了一間房，倒頭就睡。", formatMoney(price)) };
@@ -1534,7 +1537,7 @@ export class Game {
         return { ok: true };
       }
       case "craft": {
-        const r = C.recipes.find((x) => x.id === a.recipe);
+        const asked = C.recipes.find((x) => x.id === a.recipe), r = asked && !takeFor(p.inventory, asked.inputs) ? C.recipes.find((x) => x.output.item === asked.output.item && !!takeFor(p.inventory, x.inputs)) ?? asked : asked; // (two ways to one thing: the one he has the makings of)
         if (!r) return { ok: false, message: tr("沒有這個配方") };
         const skill = r.skill ?? digSkill();
         const need = r.level ?? 0;
@@ -1547,6 +1550,7 @@ export class Game {
         }
         const with_ = takeFor(p.inventory, r.inputs); if (!with_) return { ok: false, message: tr("不夠材料") };
         if (m?.fight) return { ok: false, message: tr("正在打鬥，做不了東西。") };
+        if (r.fire && !stove(this, p.x, p.y)) return { ok: false, message: tr("這個要有火才做得成。在野外生一堆營火，或者到路上的歇腳處去做。") };
         for (const [item, n] of Object.entries(with_.take)) take(p, item, n);
         const made = m && skill && r.output.count === 1 ? forged(r.output.item, artLevel(m, skill) - need + with_.fine * 8, this.rand()) : r.output.item;
         p.inventory[made] = (p.inventory[made] ?? 0) + r.output.count;
@@ -1556,7 +1560,7 @@ export class Game {
         return { ok: true, message: `+${r.output.count} ${C.items.get(made)?.name}${notes.length ? `\n${notes.join("\n")}` : ""}` };
       }
     }
-    return awayRules(this, p, a) ?? itemRules(this, p, a) ?? gearRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? tradeRules(this, p, a) ?? sigilRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? beastRules(this, p, a) ?? campRules(this, p, a) ?? throneRules(this, p, a) ?? sagaRules(this, p, a) ?? recallRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
+    return awayRules(this, p, a) ?? forageRules(this, p, a) ?? itemRules(this, p, a) ?? gearRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? tradeRules(this, p, a) ?? sigilRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? beastRules(this, p, a) ?? campRules(this, p, a) ?? throneRules(this, p, a) ?? sagaRules(this, p, a) ?? recallRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */
@@ -1627,7 +1631,8 @@ export class Game {
       growPools(m);
       if (this.time % 5 === 0) for (const id of Object.keys(p.inventory)) if (p.inventory[id] > 0) keepStory(m, id);
       recover(m, p.character.attrs, this.time, hurtPools(m));
-      const full = mealTick(m);
+      const full = mealTick(m), dry = oilTick(m);
+      if (dry) this.emit({ to: p.id, text: dry });
       if (full) this.emit({ to: p.id, text: full });
       if (m.busy?.kind === "sleep") { if (sleepStep(m)) this.emit({ to: p.id, text: tr("你一覺睡醒，伸了個懶腰，渾身是勁。") }); }
       else if (m.busy) {

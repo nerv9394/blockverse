@@ -4,6 +4,8 @@
 // It is a counsellor, not an oracle: errands are told only as the quest log tells them; people of places one has not been to are
 // placed by town only; hidden goods, secret arts and riddle words are never mentioned.
 import { nextRoads } from "./rules/roads.js";
+import { growsWhere } from "./rules/forage.js";
+import { LAND } from "./data/land.js";
 import { C } from "./content.js";
 import { potCap, type Fighter } from "./combat.js";
 import type { Game, Player } from "./game.js";
@@ -313,10 +315,12 @@ function aboutThing(g: Game, p: Player, id: string, ctx: AdviceCtx): Advice {
   if (rec) out.push(tr("可以自己做：{0}", Object.entries(rec.inputs).map(([i, n]) => `${C.items.get(i)?.name ?? i}×${n}`).join(tr("、"))) + (rec.skill ? tr("，要{0} {1} 級。", skillName(rec.skill), rec.level ?? 1) : tr("。")));
   const tile = C.tiles.find((t) => t.drop === id);
   if (tile) out.push(tr("野外的{0}可以挖到。", tile.name));
+  const grows = growsWhere(id);
+  if (grows) out.push(grows.region ? tr("長在{0}的野外，走過去，地圖上有綠葉的地方就採得到。", tr(LAND.regions.find((r) => r.id === grows.region)!.name)) : grows.when === "dawn" ? tr("天剛亮的時候，野外採得到。") : grows.when === "night" ? tr("夜裡，野外採得到。") : tr("下雨的時候，野外採得到。"));
   const beast = C.npcs.find((n) => !!n.beast && !!n.drops?.some((d) => d.item === id));
   if (beast) out.push(tr("打{0}有機會得到。", beast.name));
   if (it.catch) out.push(tr("在水邊釣得到。"));
-  if (!shop && !rec && !tile && !beast && !it.catch) out.push(tr("沒聽說哪裡有得買{0}，要自己在江湖上找。", it.name));
+  if (!shop && !rec && !tile && !beast && !it.catch && !grows) out.push(tr("沒聽說哪裡有得買{0}，要自己在江湖上找。", it.name));
   if (have) acts.push({ label: tr("鑑定{0}", it.name), line: `identify ${it.name}` });
   return { text: out.join("\n"), acts };
 }

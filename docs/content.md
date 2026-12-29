@@ -847,6 +847,13 @@ An errand that takes an art names its teacher in `QuestDef.seek`; the teacher sh
 ## 露宿 (owner 2026-12-27: 「合成可合睡袋，在野外可以睡覺，但要生火」)
 `rules/camp.ts`: 睡袋 (`ItemDef.bedroll`; two 狗皮, no craft needed, not used up) and 營火 (`ItemDef.campfire`, two 木頭; 「火要製營火」), lit with `campfire` (生火) on open ground: burns 72 heartbeats, half in rain (`Game.fires`, saved). With both, `sleep` works as at an inn, for nothing. Beasts do not spring at one beside a fire.
 
+## 沿路拾野、歇腳處、材料 (owner 2026-12-29: 「沒關係，讓玩家行。如果遊戲完全自動，就沒有玩家可以玩」, 「可考慮有中轉，或行唔中間可以搵野，因為合成材料現在也很初步，也沒有太大用途」)
+No ride to the next chapter: the player walks. `data/forage.ts`, `rules/forage.ts`, tested in test/forage.test.mjs. No new world generation: nothing of the ground is changed.
+- 23 wild things: a common and a rare one in each of the ten regions, and three by the hour (花露 at dawn, 夜光苔 by night, 雨菇 in the rain). Where they lie comes from the seed and the turn (`FIND_TURN`, three days), about one in fifteen steps; `search` picks up what lies within two steps, for nothing; what was taken is in `Game.searched` as `w:x,y`. A leaf on the map, a line in the room (「路邊有」).
+- 歇腳處: ten of the small sights (data/wilds.ts) have a roof and a stove (`RESTS`): one sleeps there for nothing, cooks, and always finds something. On a way of 120 steps or more the errand and the 話本 name one that lies on it (`restOnWay`); 遊歷錄 walks to the nearest.
+- 16 recipes, some `fire: true` (one's own fire or a stove). `ItemDef.oil`: rubbed on the weapon before a fight, more harm to 妖怪 / 野獸 / 鬼 / 賊 and 惡霸 for 150 heartbeats (`Martial.oil`, one at a time). The best want several regions (山河佩: five). A recipe is thought of only when all its wild things have been met (`knows`); 山野圖誌 (`Martial.wild`, in 遊歷錄) keeps them, the first of each gives 經驗.
+- What is made sells for less than twice what goes into it (tested). New wild things: one more line in WILD_ITEMS, a region or an hour, and a use.
+
 ## 獸穴: beasts all over the country (owner 2026-12-27: 「狗出現的地方太少？其他也是」)
 `data/dens.ts` (kinds by region, near the first town by distance) and `rules/dens.ts`: blocks of 8 cells, 55 in 100 of them a kind's ground by the seed. Bodies (`den-<kind>-<n>`, `NpcDef.den`) enter `Game.npcs` only near a player and leave after him; one killed or tamed leaves its place empty 240 heartbeats. They never attack first, teach 40% of the one of the book, drop the same, count for errands (`countsAs`) and can be tamed (`kindOf`).
 

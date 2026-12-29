@@ -64,6 +64,9 @@ import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
 import { rumours, type Rumour } from "../shared/rules/rumour.js";
 import { threadNext } from "../shared/rules/longlife.js";
 import { nextRoads, roadsOf } from "../shared/rules/roads.js";
+import { FIND_REACH, findOn, findsNear, growsWhere, isRare, knows, restAt, restOnWay, restsIn, stove } from "../shared/rules/forage.js";
+import { LAND } from "../shared/data/land.js";
+import { WILD_ITEMS } from "../shared/data/forage.js";
 import { atlasOf, coordsOf, goalsOf, type Goal, type Mark } from "../shared/rules/atlas.js";
 import { paintSquares } from "./squares.js";
 import { drawAtlas, type View as Sight } from "./atlas.js";
@@ -710,7 +713,7 @@ function hereSig(): string {
   const folk = game.npcsAt(p.x, p.y).map((n) => n.def.id).sort().join(",");
   const others = [...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y && o.character && !o.gone).map((o) => `${o.id}${o.stand ? "=" : o.away ? "~" : ""}`).sort().join(",");
   const pile = JSON.stringify(game.ground.get(`${p.x},${p.y}`) ?? {});
-  return `${p.x},${p.y}|${folk}|${others}|${pile}|${fireAt(game, p.x, p.y) > 0}`;
+  return `${p.x},${p.y}|${folk}|${others}|${pile}|${fireAt(game, p.x, p.y) > 0}|${findsNear(game, p.x, p.y, 5).map((f) => f.item + f.x).join()}`;
 }
 function refreshHere(): void {
   if (!me()?.character || wizard || walkGoal) return;
@@ -814,6 +817,10 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
     const name = C.items.get(id)?.name ?? id;
     return { text: `${name}${n > 1 ? ` × ${n}` : ""}`, pin: C.items.has(id) ? pinOfItem(C.items.get(id)!) : 0, onTap: () => run(`get ${name}`) };
   }), "sys ground");
+  // what grows close by: a tap gathers it, or walks up to it first
+  const wild = findsNear(game, p.x, p.y, 5).filter((f, i, l) => l.findIndex((x) => x.item === f.item) === i).slice(0, 1); // (the nearest is enough: two took two lines)
+  if (wild.length) tapRow(tr("路邊有："), wild.map((f) => { const near = Math.max(Math.abs(f.x - p.x), Math.abs(f.y - p.y)) <= FIND_REACH, it = C.items.get(f.item)!; return { text: near ? tr("採{0}", it.name) : tr("{0}（{1}）", it.name, bearing(f.x, f.y)), pin: pinOfItem(it), onTap: () => { if (near) { run("search"); showRoom(true); } else walkTo(f.x, f.y); } }; }), "sys ground");
+  if (restAt(game, p.x, p.y)) out(tr("這裡有屋頂，也有灶：可以睡一覺，也可以煮東西。"), "sys fire");
   // people: one row, whoever has to do with you first (a thing done to hand in, what an errand seeks, one's master, work to be had), and the rest in a menu of their own. A third
   // name took a second row, and unfolding all of them pushed the words off the page (owner 2026-12-26: 「人物多，資訊變多，同場太亂，要 review」; 2026-12-17: 「人物一多就不好看」).
   // The order changes only with one's errands: names that took turns in one place met the wrong tap (owner 2026-12-23: 「為什麼按華佗但是問的是胡大夫」)
@@ -993,6 +1000,8 @@ function identify(id: string): void {
   if (it.charm) lines.push(tr("  符：修士用 {0} 真元催動{1}", it.charm.neili, [it.charm.stun && tr("，定住敵人 {0} 招", it.charm.stun), it.charm.dmg && tr("，燒傷敵人 {0} 氣", it.charm.dmg), it.charm.heal && tr("，回 {0} 氣", it.charm.heal), it.charm.ward && tr("，{0} 招內受傷減半", it.charm.ward), it.charm.recall && tr("，遁回城隍廟")].filter(Boolean).join("")));
   if (it.wading) lines.push(tr("  戴在身上，水會向兩邊分開，可以在水上走"));
   if (it.steady) lines.push(tr("  佩在身上，不會迷路（喝醉了也不會走錯）"));
+  if (it.oil) lines.push(tr("  動手以前抹在兵器上：對{0}傷害 +{1}%，約 {2} 分鐘", Object.keys(it.oil.against).map((t) => tr(t)).join(tr("、")), Math.max(...Object.values(it.oil.against)), Math.round(it.oil.ticks * TICK_MS / 60000)));
+  if (it.wild) { const g = growsWhere(id), made = C.recipes.list().filter((r) => r.inputs[id] && knows(me().martial, r)).map((r) => C.items.get(r.output.item)!.name); if (g?.region) lines.push(tr("  產地：{0}的野外", tr(LAND.regions.find((r) => r.id === g.region)!.name))); if (made.length) lines.push(tr("  拿來做：{0}", [...new Set(made)].join(tr("、")))); }
   if (it.places) lines.push(tr("  可以放在地上建造（{0}）", C.tiles.get(it.places)?.name ?? it.places));
   lines.push(tr("  價值：{0}", it.price ? formatMoney(it.price) : tr("不值錢")));
   out(lines.join("\n"), "box");
@@ -1354,6 +1363,17 @@ function threadChips(hou: boolean): void {
   setChips([subBack(() => longChips())]);
 }
 /** 遊歷錄: where one has been and what is left to hear there; of the rest only which way and how far, for finding out. */
+/** 山野圖誌: every wild thing, where it grows and what is made of it; of what one has not met only that there is one. */
+function wildChips(): void {
+  const m = me().martial!, met = new Set(m.wild ?? []), when = { dawn: tr("天剛亮的時候"), night: tr("夜裡"), rain: tr("下雨的時候") };
+  menuTitle = tr("遊歷錄・山野圖誌");
+  popNote = tr("野外見過的東西：{0}/{1} 種。走在路上，地圖上有綠葉的地方就有；三天換一批。", met.size, WILD_ITEMS.length) + "\n" + WILD_ITEMS.map((x) => {
+    const g = growsWhere(x.id)!, where = g.region ? tr(LAND.regions.find((r) => r.id === g.region)!.name) : when[g.when!]; if (!met.has(x.id)) return tr("・？？？（{0}）", where);
+    const made = C.recipes.list().filter((r) => r.inputs[x.id]).map((r) => (knows(m, r) ? C.items.get(r.output.item)!.name : "？"));
+    return tr("・{0}（{1}）→ {2}", C.items.get(x.id)!.name, where, [...new Set(made)].join(tr("、")));
+  }).join("\n");
+  setChips([subBack(() => roadChips())]);
+}
 function roadChips(page?: "been" | "left"): void {
   const all = roadsOf(game, me()), been = all.filter((r) => r.been), here = coordText(me().x, me().y);
   menuTitle = tr("遊歷錄");
@@ -1365,10 +1385,11 @@ function roadChips(page?: "been" | "left"): void {
     return;
   }
   // three to look for: the nearest to where one stands, by way and distance only
+  const o = game.world.places.outside(me().x, me().y), away = (r: { x: number; y: number }) => Math.abs(r.x - o.x) + Math.abs(r.y - o.y), nearRest = restsIn(game, o.x - 60, o.y - 60, o.x + 60, o.y + 60).filter((r) => away(r) > 2).sort((a, b) => away(a) - away(b))[0];
   const next = nextRoads(game, me(), 3, all), left = been.reduce((n, r) => n + r.stories - r.done, 0);
   popNote = tr("遊歷錄裡記了 {0} 處地方，天下一共 {1} 處。每記一處新地方都長見識，越遠越多。", been.length, all.length)
     + (next.length ? "\n\n" + tr("聽趕路的人說，還有這些地方你沒記過（你在 {0}）：", here) + next.map((r) => "\n" + tr("・{0}，座標 {1}", bearing(r.x, r.y), coordText(r.x, r.y))).join("") : "\n\n" + tr("天下的路，你都走過了。"));
-  setChips([{ label: tr("走過的地方　{0}", been.length), cls: "line", onTap: () => roadChips("been") }, { label: tr("故事未完的地方　{0}", left), cls: "line", onTap: () => roadChips("left") }, subBack(questChips)]);
+  setChips([{ label: tr("走過的地方　{0}", been.length), cls: "line", onTap: () => roadChips("been") }, { label: tr("故事未完的地方　{0}", left), cls: "line", onTap: () => roadChips("left") }, { label: tr("山野圖誌　{0}/{1}", me().martial!.wild?.length ?? 0, WILD_ITEMS.length), cls: "line", onTap: wildChips }, ...(nearRest ? [{ label: tr("走到最近的歇腳處：{0}（{1}）", nearRest.name, bearing(nearRest.x, nearRest.y)), cls: "line", onTap: () => { walkTo(nearRest.x, nearRest.y, true); showMain(); } }] : []), subBack(questChips)]);
 }
 /** 江湖傳聞: a few untold stories that suit you, who to see and where. */
 function rumourChips(): void {
@@ -1456,10 +1477,10 @@ function openPlace(q: QuestDef): string {
 function placeOf(q: QuestDef): string {
   if ("secret" in q.goal) return openPlace(q);
   const at = "visit" in q.goal ? game.world.places.findRoom(q.goal.visit.room) : null;
-  if (at && "visit" in q.goal) return tr("\n{0}在座標 {1}（{2}）。", q.goal.visit.name, coordText(at.x, at.y), bearing(at.x, at.y));
+  if (at && "visit" in q.goal) return tr("\n{0}在座標 {1}（{2}）。", q.goal.visit.name, coordText(at.x, at.y), bearing(at.x, at.y)) + restLine(at.x, at.y);
   // a tale: where its next part happens
   const x = actives(me().martial?.quests).find((a) => a.id === q.id), room = "tale" in q.goal && !x?.progress ? q.goal.tale.stages[x?.stage ?? 0]?.room : undefined, to = room ? game.world.places.findRoom(room) : null;
-  return to ? tr("\n在 {0}", `${coordText(to.x, to.y)}（${bearing(to.x, to.y)}）`) : "";
+  return to ? tr("\n在 {0}", `${coordText(to.x, to.y)}（${bearing(to.x, to.y)}）`) + restLine(to.x, to.y) : "";
 }
 /** 修行: the next 境界 and what is still in the way (advice.ts `realmTip`). */
 function realmCard(): void {
@@ -1712,7 +1733,8 @@ function hp(): void {
     + (m.army ? tr("  兵馬：{0} 人，士氣 {1}{2}\n", m.army.men, m.army.morale, m.battle ? tr("（正在攻打）") : "") : "")
     + tr("  你現在看起來{0}。", healthWord(m.qi))
     + (m.conditions && Object.keys(m.conditions).length ? tr("\n  狀況：{0}", Object.keys(m.conditions).map((id) => C.conditions.get(id)?.name ?? id).join("、")) : "")
-    + (m.meal && C.meals.get(m.meal.id) ? tr("\n  飽食：{0}（還有約 {1} 分鐘）", C.meals.get(m.meal.id)!.name, Math.max(1, Math.round(m.meal.left * TICK_MS / 60000))) : ""), "box");
+    + (m.meal && C.meals.get(m.meal.id) ? tr("\n  飽食：{0}（還有約 {1} 分鐘）", C.meals.get(m.meal.id)!.name, Math.max(1, Math.round(m.meal.left * TICK_MS / 60000))) : "")
+    + (m.oil && C.items.get(m.oil.id) ? tr("\n  兵器上抹著：{0}（還有約 {1} 分鐘）", C.items.get(m.oil.id)!.name, Math.max(1, Math.round(m.oil.left * TICK_MS / 60000))) : ""), "box");
 }
 
 // what this screen tunes out: channels switched off, players ignored (kept in this browser)
@@ -1797,10 +1819,10 @@ function ignore(name?: string): void {
 
 function recipes(): void {
   const inv = me().inventory;
-  out(tr("合成配方：\n") + C.recipes.list().map((r) => {
+  out(tr("合成配方：\n") + C.recipes.list().filter((r) => knows(me().martial, r)).map((r) => {
     const need = Object.entries(r.inputs).map(([i, n]) => tr("{0}×{1}（有{2}）", C.items.get(i)?.name, n, haveFor(inv, i))).join(" + ");
     const skill = r.skill && r.level ? tr("　〔{0} {1} 級，你有 {2}〕", skillName(r.skill), r.level, artLevel(me().martial!, r.skill)) : "";
-    return `  ${C.items.get(r.output.item)?.name}×${r.output.count}　←　${need}${skill}`;
+    return `  ${C.items.get(r.output.item)?.name}×${r.output.count}　←　${need}${skill}${r.fire ? tr("　〔要有火〕") : ""}`;
   }).join("\n"), "box");
 }
 
@@ -2362,6 +2384,17 @@ function digOn(): boolean {
   againTimer = window.setTimeout(() => { if (digWalk === g) run(line, false, true); }, 220);
   return true;
 }
+/** Said once as one walks by something worth stopping for; the map shows where. */
+const notedFinds = new Set<string>();
+function noteFinds(): void {
+  const p = me(); for (const f of findsNear(game, p.x, p.y, 3)) { const k = `${f.x},${f.y},${f.item}`; const roof = restAt(game, f.x, f.y); if (notedFinds.has(k) || (!roof && !isRare(f.item) && p.martial!.wild?.includes(f.item))) continue; notedFinds.add(k); // (of the common things one knows, the leaf on the map is enough)
+    out(roof ? tr("（路過{0}，可以歇一歇：{1}）", roof, bearing(f.x, f.y)) : tr("（路邊有{0}：{1}）", C.items.get(f.item)!.name, bearing(f.x, f.y)), "sys"); }
+}
+/** On a long way, where one might rest (owner 2026-12-29: 「可考慮有中轉」). */
+function restLine(x: number, y: number): string {
+  const p = me(), a = game.world.places.outside(p.x, p.y), b = game.world.places.outside(x, y), r = restOnWay(game, a, b);
+  return r ? tr("\n路遠，中途可以在{0}歇腳：座標 {1}（{2}）。", r.name, coordText(r.x, r.y), bearing(r.x, r.y)) : "";
+}
 /** Whom the walk is to, if to a person. */
 let follow: { npc: string; left: number } | undefined;
 function walkOn(): boolean {
@@ -2376,6 +2409,7 @@ function walkOn(): boolean {
     if (f && s && f.left > 0 && (s.x !== p.x || s.y !== p.y)) { walkTo(s.x, s.y, true); if (walkGoal) follow = { npc: f.npc, left: f.left - 1 }; }
     return true;
   }
+  noteFinds();
   againTimer = window.setTimeout(() => { if (walkGoal === g) run(d, false, true); }, 200);
   return true;
 }
@@ -3002,7 +3036,7 @@ function sagaNextLine(id: string): HTMLElement[] {
   const p = me();
   // the storyteller says beforehand what it is about and whom to see (owner 2026-12-27: 「說書先生有簡介，在那發生什麼事，再去」), but only the first half of it (rules/saga.ts `halves`)
   const brief = halves(tr(c.text), en)[0];
-  return [sagaEl("div", "saga-links-head", tr("說書先生道：下一回「{0}」", tr(c.title))), ...(c.link ? [sagaEl("div", "note-text saga-between", tr(c.link))] : []), sagaEl("div", "note-text saga-text", brief + tr("……後來怎麼樣，到了那裡便知。")), sagaEl("div", "saga-next", tr("下一回在{0}", roomLabel(nx.room)) + (who.length ? tr("，到了先找{0}", who.join(tr("、"))) : "") + "\n" + tr("座標：{0}（你在 {1}，{2}）", coordText(at.x, at.y), coordText(p.x, p.y), bearing(at.x, at.y)) + (way ? `\n${tr(way)}` : ""))];
+  return [sagaEl("div", "saga-links-head", tr("說書先生道：下一回「{0}」", tr(c.title))), ...(c.link ? [sagaEl("div", "note-text saga-between", tr(c.link))] : []), sagaEl("div", "note-text saga-text", brief + tr("……後來怎麼樣，到了那裡便知。")), sagaEl("div", "saga-next", tr("下一回在{0}", roomLabel(nx.room)) + (who.length ? tr("，到了先找{0}", who.join(tr("、"))) : "") + "\n" + tr("座標：{0}（你在 {1}，{2}）", coordText(at.x, at.y), coordText(p.x, p.y), bearing(at.x, at.y)) + (way ? `\n${tr(way)}` : "") + restLine(at.x, at.y))];
 }
 function showSagaSheet(title: string, body: HTMLElement[], buttons: HTMLButtonElement[]): void {
   $("sagaLabel").textContent = title;
@@ -3442,7 +3476,7 @@ function mainChips(): Chip[] {
   // worn out where there is a bed
   else if (!m.fight && !m.busy && !drill && m.jing.cur < Math.min(30, m.jing.max * 0.3) && folkHere(p).some((n) => n.id === m.master || (bedPrice(n) !== undefined && m.money >= bedPrice(n)!))) now.push(cmd(folkHere(p).some((n) => n.id === m.master) ? tr("在師父家歇宿") : tr("睡一覺"), "sleep", lead ? "" : "primary"));
   // by one's own fire, with a bedroll
-  else if (!m.fight && !m.busy && !drill && fireAt(game, p.x, p.y) && m.jing.cur < m.jing.eff * 0.8 && !noCamp(game, p)) now.push(cmd(tr("露宿"), "sleep", lead ? "" : "primary"));
+  else if (!m.fight && !m.busy && !drill && (fireAt(game, p.x, p.y) || restAt(game, p.x, p.y)) && m.jing.cur < m.jing.eff * 0.8 && !noCamp(game, p)) now.push(cmd(restAt(game, p.x, p.y) ? tr("歇一覺") : tr("露宿"), "sleep", lead ? "" : "primary"));
   else if (!m.fight && !m.busy && !drill && p.inventory.yinghuo && bedroll(p) && !fireAt(game, p.x, p.y) && m.jing.cur < m.jing.eff * 0.8 && fireGround(game, p.x, p.y)) now.push(cmd(tr("點火"), "campfire", lead ? "" : "primary"));
   // a beginner always has the way shown, also with an errand in hand that is not walked to
   if (!m.fight && !m.battle && !drill && (actives(m.quests).length ? !(lead && nextGuideHeld(m)) : true)) now.push(cmd(tr("指引"), "guide", m.exp < BEGINNER && !now.some((x) => x.cls?.includes("primary")) ? "primary" : ""));
@@ -3625,7 +3659,7 @@ function restChips(): void {
   if (!med.length && !food.length && m.neili < 20) popNote += tr("\n身上沒有吃的，也沒有藥。站著不動，氣和精也會慢慢回復；到客店、車馬行或者自己師父那裡睡一覺，回得最快。");
   const bed: Chip[] = folkHere(p).some((n) => n.id === m.master || bedPrice(n) !== undefined) ? [{ label: folkHere(p).some((n) => n.id === m.master) ? tr("在師父家歇宿") : tr("睡一覺"), onTap: () => { run("sleep"); showMain(); } }] : [];
   // out in the open: a fire, and a bedroll beside it
-  if (!bed.length && !m.fight && !noCamp(game, p)) bed.push({ label: tr("鋪開睡袋睡一覺"), onTap: () => { run("sleep"); showMain(); } });
+  if (!bed.length && !m.fight && !noCamp(game, p)) bed.push({ label: restAt(game, p.x, p.y) ? tr("在{0}歇一覺", restAt(game, p.x, p.y)) : tr("鋪開睡袋睡一覺"), onTap: () => { run("sleep"); showMain(); } });
   // (it is always to be seen that one has it, and what is wanting: owner 2026-12-27: 「睡袋不見了？」, when the fire had gone out)
   else if (!bed.length && !m.fight && bedroll(p)) bed.push({ label: fireGround(game, p.x, p.y) ? tr("{0}・要先生火", tr(C.items.get(bedroll(p)!)!.name)) : tr("{0}・要到野外", tr(C.items.get(bedroll(p)!)!.name)), cls: "back", onTap: keep("sleep") });
   const burn = fireAt(game, p.x, p.y);
@@ -3896,6 +3930,7 @@ function itemChips(id: string): void {
   if (it.bedroll) chips.push({ label: tr("鋪開來睡"), cls: "primary", onTap: () => { const ok = !noCamp(game, p); run("sleep"); if (ok) showMain(); else itemChips(id); } });
   if (it.campfire) chips.push({ label: tr("點起來"), cls: "primary", onTap: keep("campfire") });
   if (it.food) chips.push({ label: it.food.heal ? tr("敷") : tr("吃"), cls: "primary", onTap: keep(`eat ${name}`) });
+  if (it.oil) chips.push({ label: tr("抹在兵器上"), cls: "primary", onTap: keep(`use ${name}`) });
   if (it.charm) chips.push({ label: tr("用"), cls: "primary", onTap: keep(`use ${name}`) });
   if (it.spirit && me().martial?.cultivator) chips.push({ label: tr("吸收"), cls: "primary", onTap: keep(`use ${name}`) });
   if (it.liquid) {
@@ -4146,11 +4181,12 @@ function placeChips(): void {
 
 function craftChips(): void {
   const inv = me().inventory;
-  const can: Chip[] = [], not: Chip[] = [];
-  for (const r of C.recipes.list()) {
+  const can: Chip[] = [], not: Chip[] = [], m = me().martial!, all = C.recipes.list(), think = all.filter((r) => knows(m, r)), hot = stove(game, me().x, me().y);
+  if (think.length < all.length) popNote = tr("還有 {0} 樣東西想不出來怎麼做：先到野外，找到沒見過的材料。", all.length - think.length);
+  for (const r of think) {
     const name = C.items.get(r.output.item)?.name ?? r.output.item;
     const out1 = C.items.get(r.output.item), ok = !!takeFor(inv, r.inputs) && (!r.skill || !r.level || artLevel(me().martial!, r.skill) >= r.level);
-    (ok ? can : not).push({ label: tr(name), cls: ok ? "" : "back", ...(out1 ? { pin: pinOfItem(out1) } : {}), onTap: () => { tapLabel = tr("合成{0}", name); run(`craft ${name}`); craftChips(); } });
+    (ok ? can : not).push({ label: tr(name) + (r.fire && !hot ? tr("（要有火）") : ""), cls: ok ? "" : "back", ...(out1 ? { pin: pinOfItem(out1) } : {}), onTap: () => { tapLabel = tr("合成{0}", name); run(`craft ${name}`); craftChips(); } });
   }
   setChips([...sec(tr("現在做得到"), can), ...sec(tr("材料或手藝還不夠"), not), subBack(handChips)]);
 }
@@ -4484,7 +4520,8 @@ function mapSig(): string {
   return `${document.body.dataset.sky}|${p.x},${p.y}|${npcs.join(";")}|${players.join(";")}|${game.world.edits.size}|${[...game.ground.keys()].filter((k) => { const [x, y] = k.split(",").map(Number) as [number, number]; return Math.max(Math.abs(x - p.x), Math.abs(y - p.y)) <= LOOT_FAR; }).join(";")}`;
 }
 /** How far the maps reach from where one stands. */
-const BIG_X = 6, BIG_Y = 4, LOOT_FAR = 14;
+const BIG_X = 6, BIG_Y = 4, LOOT_FAR = 14, SIGHT_WILD = 6;
+const inHouse = (p: { x: number; y: number }): boolean => { const o = game.world.places.outside(p.x, p.y); return o.x !== p.x || o.y !== p.y; };
 function drawMap(): void {
   if (!game || !me()) return;
   lastMapSig = mapSig(); markWays();
@@ -4556,6 +4593,12 @@ function fillMap(mapEl: HTMLElement, rx: number, ry: number): void {
     const cx = Math.max(-rx, Math.min(rx, dx)), cy = Math.max(-ry, Math.min(ry, dy)), cell = cells[(cy + ry) * (rx * 2 + 1) + cx + rx], off = cx !== dx || cy !== dy; if (!cell || cell.querySelector(".loot")) continue;
     const bag = document.createElement("i"); bag.className = off ? "loot off" : "loot"; bag.dataset.pin = String(Math.max(...things.map(pinOfItem))); cell.append(bag); cell.title = [cell.title, things.map((i) => i.name).join(tr("、"))].filter(Boolean).join("・"); if (!off) lies++;
   }
+  // what one could pick up out in the country, and where one may rest (owner 2026-12-29: 「行唔中間可以搵野」)
+  let grows = 0; if (!inHouse(p)) for (let dy = -ry; dy <= ry; dy++) for (let dx = -rx; dx <= rx; dx++) {
+    if (Math.max(Math.abs(dx), Math.abs(dy)) > SIGHT_WILD) continue; const id = findOn(game, p.x + dx, p.y + dy), cell = cells[(dy + ry) * (rx * 2 + 1) + dx + rx]; if (!id || !cell || cell.querySelector(".loot")) continue;
+    const leaf = document.createElement("i"), it = C.items.get(id)!; leaf.className = "loot wild"; leaf.dataset.pin = String(pinOfItem(it)); cell.append(leaf); cell.title = [cell.title, it.name].filter(Boolean).join("・"); grows++;
+  }
+  if (grows && mapEl === bigEl) { const key = document.createElement("div"), leaf = document.createElement("i"); key.className = "legend"; leaf.className = "loot wild"; leaf.dataset.pin = "1"; key.append(leaf, tr(" 可以採的東西")); cells.push(key as unknown as HTMLSpanElement); }
   if (lies && mapEl === bigEl) { const key = document.createElement("div"), bag = document.createElement("i"); key.className = "legend"; bag.className = "loot"; bag.dataset.pin = "0"; key.append(bag, tr(" 地上有東西")); cells.push(key as unknown as HTMLSpanElement); }
   // where the errands in hand lead, every one in a colour of its own: a frame round the square, or, beyond the map, a flag on its edge that points there; on the large map with its name and the steps
   const put: [number, number][] = [], big = mapEl === bigEl, w = rx * 2 + 1, h = ry * 2 + 1, ox = big ? document.documentElement.lang === "en" ? 37 : 25 : 13, oy = big ? 11 : 17;

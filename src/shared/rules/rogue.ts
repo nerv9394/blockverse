@@ -1,4 +1,5 @@
 // Skills outside plain fighting (ES2 backstab, berserk, sneak, steal, search, study, acupuncture).
+import { pickUp } from "./forage.js";
 import { stunFor } from "../martial.js";
 import { C } from "../content.js";
 import { mealGain, type Action, type Game, type Player, type Result } from "../game.js";
@@ -112,6 +113,7 @@ export function rogueRules(g: Game, p: Player, a: Action): Result | undefined {
     }
     case "search": {
       if (m.fight) return { ok: false, message: tr("正在打鬥還找什麼！") };
+      { const got = pickUp(g, p); if (got) return got; } // (what lies in plain sight costs nothing)
       if (m.jing.cur < SEARCH_JING) return { ok: false, message: tr("你精神不夠，找不下去。") };
       m.jing.cur -= SEARCH_JING;
       const k = key(p.x, p.y);

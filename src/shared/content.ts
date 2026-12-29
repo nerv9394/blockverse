@@ -48,6 +48,7 @@ import { BOOK_FOLK } from "./data/books.js";
 import { EPISODE_FOLK } from "./data/episodes.js";
 import { DEEDS, DEED_FOES } from "./data/deeds.js";
 import { ROADS } from "./data/roads.js";
+import { WILD_ITEMS, WILD_RECIPES, WILD_WARES } from "./data/forage.js";
 import { BANKS, BANK_FOLK } from "./data/banks.js";
 import { DAYS, DAY_FOES } from "./data/days.js";
 import { DOORS, DOOR_FOES } from "./data/doors.js";
@@ -109,6 +110,10 @@ export interface ItemDef {
   places: string | null;
   /** What there is to say of it. */
   desc?: string;
+  /** Grows or lies about in the open country (data/forage.ts). */
+  wild?: boolean;
+  /** Rubbed on a weapon before a fight: more harm, in percent, to those with these tags, for so many heartbeats. */
+  oil?: { against: Record<string, number>; ticks: number };
   /** A load to be carried from town to town (data/trade.ts). */
   good?: boolean;
   /** A hide, and its 品階 (data/pin.ts). */
@@ -191,6 +196,8 @@ export interface Recipe {
   /** The craft skill it needs and trains (missing: anyone, trains the basic craft), and the level needed. */
   skill?: string;
   level?: number;
+  /** It wants a fire: one's own, or the stove of a place to rest (rules/forage.ts). */
+  fire?: boolean;
 }
 
 /** A topic every NPC answers, from data/npcs.ts (COMMON_TOPICS). */
@@ -207,11 +214,11 @@ const looked = (i: ItemDef): ItemDef => { const fx = !i.weapon && i.armor === un
 
 export const C = {
   tiles: new Registry<TileDef>("tiles", TILES),
-  items: new Registry<ItemDef>("items", withGrades([...ITEMS, ...goodItems(), ...HIDES, ...GEAR, ...STORY_ARMS, LETTER_BAG, FLOOD_IRON, FEAT_FEATHER, BEAST_NOTE_BOOK, ...galleryItems((id) => ALL_FOLK.find((n) => n.id === id)?.name)].map((i) => (TOLD[i.id] ? { ...i, desc: TOLD[i.id], story: true } : i)).map(looked))),
+  items: new Registry<ItemDef>("items", withGrades([...ITEMS, ...goodItems(), ...HIDES, ...WILD_ITEMS, ...WILD_WARES, ...GEAR, ...STORY_ARMS, LETTER_BAG, FLOOD_IRON, FEAT_FEATHER, BEAST_NOTE_BOOK, ...galleryItems((id) => ALL_FOLK.find((n) => n.id === id)?.name)].map((i) => (TOLD[i.id] ? { ...i, desc: TOLD[i.id], story: true } : i)).map(looked))),
   sets: new Registry<SetDef>("sets", SETS),
   longlife: new Registry<LongVolume>("longlife", LONGLIFE),
   thread: new Registry<{ id: string; sign: string; hou?: true }>("thread", THREAD),
-  recipes: new Registry<Recipe>("recipes", RECIPES),
+  recipes: new Registry<Recipe>("recipes", [...RECIPES, ...WILD_RECIPES]),
   races: new Registry<RaceDef>("races", RACES),
   genders: new Registry<GenderDef>("genders", GENDERS),
   skills: new Registry<SkillDef>("skills", SKILLS),

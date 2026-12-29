@@ -48,6 +48,9 @@ export interface Martial {
   tribulation?: { left: number; to: number };
   /** 車馬行 stood at (NPC ids): where a 轎 or a horse can take you. */
   stations?: string[];
+  /** 山野圖誌: the wild things one has found (rules/forage.ts), and what is rubbed on the weapon now. */
+  wild?: string[];
+  oil?: { id: string; left: number };
   /** 遊歷: places one has been to, by name (rules/roads.ts). */
   roads?: string[];
   /** Ground walked, in squares (rules/atlas.ts), and whether one has the map of the whole 江湖. */

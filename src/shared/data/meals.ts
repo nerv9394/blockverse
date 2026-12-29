@@ -27,4 +27,6 @@ export const MEALS: MealDef[] = [
     text: "酒壯人膽，出手更狠了！", end: "酒意退了，那股膽氣也散了。" },
   { id: "lingqi", name: "靈氣入體", ticks: 300, regen: { jing: 2, qi: 2, shen: 1 }, learn: 10,
     text: "一股靈氣在體內遊走，四肢百骸都暖洋洋的。", end: "體內的靈氣慢慢散去。" },
+  { id: "jingxin", name: "靜心", ticks: 300, regen: { jing: 1 }, learn: 25,
+    text: "茶喝完了，四周的聲音都遠了一點，心裡卻很清楚。（學什麼都快得多）", end: "靜心茶的餘味散了，外頭的聲音又回來了。" },
 ];

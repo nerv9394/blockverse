@@ -45,6 +45,7 @@ export function gearOf(p: Player): Gear {
   for (const id of on) { const it = C.items.get(id); armor += it?.armor ?? 0; add(it?.gives);
     for (const [t, n] of Object.entries(it?.against ?? {})) against[t] = (against[t] ?? 0) + n;
     drinks += it?.drinks ?? 0; shuns.push(...(it?.shuns ?? [])); }
+  for (const [t, n] of Object.entries((m?.oil && C.items.get(m.oil.id)?.oil?.against) || {})) against[t] = (against[t] ?? 0) + n;
   const sets: Gear["sets"] = [];
   const pieces = (ids: string[], set: SetDef) => new Set(ids.filter((id) => C.items.get(id)?.set === set.id).map(plain)).size;
   for (const set of C.sets.list()) {

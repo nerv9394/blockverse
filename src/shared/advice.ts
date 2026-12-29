@@ -316,7 +316,7 @@ function aboutThing(g: Game, p: Player, id: string, ctx: AdviceCtx): Advice {
   const tile = C.tiles.find((t) => t.drop === id);
   if (tile) out.push(tr("野外的{0}可以挖到。", tile.name));
   const grows = growsWhere(id);
-  if (grows) out.push(grows.region ? tr("長在{0}的野外，走過去，地圖上有綠葉的地方就採得到。", tr(LAND.regions.find((r) => r.id === grows.region)!.name)) : grows.when === "dawn" ? tr("天剛亮的時候，野外採得到。") : grows.when === "night" ? tr("夜裡，野外採得到。") : tr("下雨的時候，野外採得到。"));
+  if (grows) out.push(grows.region ? tr("長在{0}的野外，走過去，地圖上有綠葉的地方就採得到。", tr(LAND.regions.find((r) => r.id === grows.region)!.name)) : grows.when === "dawn" ? tr("天剛亮的時候，野外採得到。") : grows.when === "night" ? tr("夜裡，野外採得到。") : grows.when === "gust" ? tr("黃風嶺上，大風停了以後，會從沙裡露出來。") : tr("下雨的時候，野外採得到。"));
   const beast = C.npcs.find((n) => !!n.beast && !!n.drops?.some((d) => d.item === id));
   if (beast) out.push(tr("打{0}有機會得到。", beast.name));
   if (it.catch) out.push(tr("在水邊釣得到。"));

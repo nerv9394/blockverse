@@ -5,6 +5,7 @@ import { Game } from "../dist/shared/game.js";
 import { C } from "../dist/shared/content.js";
 import { LAND } from "../dist/shared/data/land.js";
 import { HOUR_FINDS, REGION_FINDS, RESTS, WILD_ITEMS, WILD_RECIPES, WILD_WARES } from "../dist/shared/data/forage.js";
+import { GUSTS } from "../dist/shared/data/gusts.js";
 import { WILDS } from "../dist/shared/data/wilds.js";
 import { FIND_TURN, findOn, findsNear, growsWhere, knows, restAt, restOnWay, restsIn } from "../dist/shared/rules/forage.js";
 import { gearOf } from "../dist/shared/rules/gear.js";
@@ -16,7 +17,7 @@ const spot = (g, ok = () => true) => { for (let y = -90; y < 90; y++) for (let x
 test("each region has its own two things, and everything wild is good for something", () => {
   assert.deepEqual(Object.keys(REGION_FINDS).sort(), LAND.regions.map((r) => r.id).sort());
   for (const it of WILD_ITEMS) { assert.ok(growsWhere(it.id), `${it.id} grows somewhere`); assert.ok(WILD_RECIPES.some((r) => r.inputs[it.id]), `${it.id} is used`); }
-  assert.equal(new Set([...Object.values(REGION_FINDS).flat(), ...HOUR_FINDS.map((x) => x.item)]).size, WILD_ITEMS.length);
+  assert.equal(new Set([...Object.values(REGION_FINDS).flat(), ...HOUR_FINDS.map((x) => x.item), ...GUSTS.flatMap((x) => x.finds)]).size, WILD_ITEMS.length);
   for (const w of WILD_WARES) assert.ok(WILD_RECIPES.some((r) => r.output.item === w.id), `${w.id} can be made`);
   for (const [id, r] of Object.entries(RESTS)) { const s = WILDS.find((w) => w.id === id), t = Object.values(s.legend).find((c) => c.room === r.room); assert.ok(C.tiles.get(t.tile).walkable, `${id}: one can go in`); }
   // no money machine: sold in a shop, what is made brings less than twice what went in

@@ -942,3 +942,11 @@ Owner: 「可以玩附加屬性，用符，但什麼屬性要自己畫，畫出�
 - A cell with a way through (`to`) cannot be stood on: people and stages belong on the cell before it (test/doorways.test.mjs). The teleporting play tools do not notice; `review.mjs reach` does: read its list of people.
 - Those it still lists are behind something on purpose: 祝家莊 (the siege), 蓬萊 (the crossing), 勞山 (the wall), 沖霄樓 (the net).
 - Repeatable work pays about 20,000 to 35,000 文 an hour by `review.mjs pay`; 木牛運糧, 押鏢・東京 and 賣油 were brought down to that, their roads having grown shorter with the new country.
+
+## 特別場境: 黃風嶺的大風 (2026-12-29, data/gusts.ts, rules/gust.ts)
+- Within 18 squares of 黃風洞 a wind comes by the clock: 13 heartbeats quiet, 3 of warning, 9 of wind (50 seconds in all). It blows away from the cave on every side. Worked out from seed and time; nothing is saved.
+- Only a step of one's own is answered: against it or across it one is pushed back, with it one is carried a step farther. Whoever stands, talks, reads or fights is left alone, so no story is ever disturbed. A solid
+  square between oneself and the cave shelters, one's own stone too. 內功 helps one to hold; 風稜石墜 (`ItemDef.grounds`) always does. Walking by itself waits until it is over.
+- While it blows the maps show only the squares one could touch. When it drops two things lie uncovered near the ridge until the next: 風稜石, or (three in ten) 琉璃片.
+- Errands: `hf-deng` 沙裡的琉璃 (three 琉璃片, 15,000) and after it `hf-qi` 那一口氣 (22,000, three endings), both on the chapter 黃風嶺; a line in 《長生錄》.
+- Another such place: a record in `GUSTS`, its two finds in data/forage.ts, and its label in `wildChips` and advice.ts.

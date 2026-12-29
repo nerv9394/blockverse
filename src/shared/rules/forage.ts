@@ -12,6 +12,7 @@ import { earnQuiet, type Martial } from "../martial.js";
 import { gainPot } from "../combat.js";
 import { roadWorth } from "./roads.js";
 import { fireAt } from "./camp.js";
+import { bared, baredKind } from "./gust.js";
 import { t as tr } from "../i18n.js";
 
 /** Heartbeats until the country has other things to find (three days), how much of the ground has something, how much of that is rare, and how far one may reach for it. */
@@ -28,6 +29,7 @@ export const restKind = (g: Game, x: number, y: number): string | undefined => (
 /** What lies on this cell now. */
 export function findOn(g: Game, x: number, y: number): string | undefined {
   if (inPocket(y) || (g.searched.get(`w:${x},${y}`) ?? -Infinity) > g.time) return undefined;
+  const sand = bared(g, x, y); if (sand) return sand.item;
   const seed = g.world.seed, turn = Math.floor(g.time / FIND_TURN), h = hash2(seed, x, y, 9000 + turn), of = () => REGION_FINDS[regionOf(x, y).id]!;
   if (restAt(g, x, y)) return of()[h < 0.35 ? 1 : 0];
   if (h >= FIND_SHARE + HOUR_SHARE * HOUR_FINDS.length) return undefined;
@@ -47,8 +49,8 @@ export function findsNear(g: Game, x: number, y: number, far = FIND_REACH): Find
 export function pickUp(g: Game, p: Player): Result | undefined {
   if (g.world.placeAt(p.x, p.y)) return undefined;
   const f = findsNear(g, p.x, p.y)[0], it = f && C.items.get(f.item); if (!f || !it) return undefined;
-  const m = p.martial!, rest = restAt(g, f.x, f.y), n = isRare(f.item) ? 1 : g.rand() < 0.4 ? 3 : 2;
-  g.searched.set(`w:${f.x},${f.y}`, (Math.floor(g.time / FIND_TURN) + 1) * FIND_TURN);
+  const m = p.martial!, rest = restAt(g, f.x, f.y), sand = bared(g, f.x, f.y), n = sand || isRare(f.item) ? 1 : g.rand() < 0.4 ? 3 : 2;
+  g.searched.set(`w:${f.x},${f.y}`, sand ? sand.until : (Math.floor(g.time / FIND_TURN) + 1) * FIND_TURN);
   p.inventory[f.item] = (p.inventory[f.item] ?? 0) + n;
   return { ok: true, message: (rest ? tr("你在{0}找了找，有人留下了{1}。（+{2}）", rest, it.name, n) : tr("你蹲下來，採到了{0}。（+{1}）", it.name, n)) + firstOf(m, it) };
 }
@@ -61,14 +63,14 @@ function firstOf(m: Martial, it: ItemDef): string {
 /** Is every wild thing it wants one that p has met with? Only then one thinks of making it. */
 export const knows = (m: Martial | undefined, r: { inputs: Record<string, number> }): boolean => Object.keys(r.inputs).every((id) => !C.items.get(id)?.wild || !!m?.wild?.includes(id));
 /** Rare in its region. */
-export const isRare = (id: string): boolean => Object.values(REGION_FINDS).some((x) => x[1] === id);
+export const isRare = (id: string): boolean => Object.values(REGION_FINDS).some((x) => x[1] === id) || baredKind(id) === "rare";
 /** A fire or a stove here. */
 export const stove = (g: Game, x: number, y: number): boolean => fireAt(g, x, y) > 0 || !!restAt(g, x, y);
 
 /** The region a wild thing grows in, or the hour it shows itself; undefined: not a wild thing. */
-export function growsWhere(id: string): { region?: string; when?: "dawn" | "night" | "rain" } | undefined {
+export function growsWhere(id: string): { region?: string; when?: "dawn" | "night" | "rain" | "gust" } | undefined {
   const r = Object.keys(REGION_FINDS).find((k) => REGION_FINDS[k]!.includes(id)); if (r) return { region: r };
-  const h = HOUR_FINDS.find((x) => x.item === id); return h && { when: h.when };
+  const h = HOUR_FINDS.find((x) => x.item === id); return h ? { when: h.when } : baredKind(id) ? { when: "gust" } : undefined;
 }
 
 export interface Rest { name: string; x: number; y: number }

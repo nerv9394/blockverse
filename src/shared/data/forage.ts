@@ -34,6 +34,8 @@ export const WILD_ITEMS: ItemDef[] = [
   wild("zhenzhubei", "珍珠貝", 120, "潮水留下的一枚貝，裡頭那一顆不很圓，光倒是很好。"),
   wild("hualu", "花露", 40, "天剛亮的時候，從花瓣上一滴一滴收的。太陽一高就沒有了。"),
   wild("yeguangtai", "夜光苔", 40, "白天是一片灰，夜裡自己會亮。"),
+  wild("fenglengshi", "風稜石", 16, "給風沙磨了不知多少年，磨出三道稜。哪一道最利，風就是從哪一面來的。"),
+  wild("liulipian", "琉璃片", 120, "薄薄的一小片，對著光看，裡頭還有一點油的顏色。"),
   wild("yugu", "雨菇", 30, "一下雨就冒出來的菌子，傘還沒有張開的最好。"),
 ];
 /** What is made of them. `oil`: rubbed on a weapon (or round the fists), more harm to those of a kind for a while. */
@@ -51,6 +53,7 @@ export const WILD_WARES: ItemDef[] = [
   { id: "zheshifen", name: "赭石麻藥", places: null, price: 160, oil: { against: { 賊: 20, 惡霸: 20 }, ticks: 150 }, desc: "赭石磨粉，調上花椒，沾到就麻。只對付欺負人的人。" },
   { id: "yeguangpei", name: "夜光佩", places: null, price: 500, armor: 2, slot: "charm", gives: { dodge: 4 }, desc: "一小瓶會亮的苔。走夜路的時候，先看見石頭的是你。" },
   { id: "yesijia", name: "野絲軟甲", places: null, price: 2200, armor: 9, gives: { dodge: 4 }, desc: "野蠶絲夾著雲母，一層壓一層。拿在手裡沒有重量，刀砍上去卻滑開了。" },
+  { id: "fengshizhui", name: "風稜石墜", places: null, price: 480, armor: 2, slot: "charm", gives: { parry: 4 }, grounds: true, desc: "拿在手裡不重，掛在身上，腳就穩了。磨它的風，推不動它。" },
   { id: "shanhepei", name: "山河佩", places: null, price: 4000, armor: 2, slot: "charm", gives: { attack: 4, dodge: 4, parry: 4 }, desc: "中原的錢，關中的石，西域的香，東海的珠，穿在一條江南的絲上。沒有走過這些地方的人，做不出來。" },
 ];
 export const WILD_RECIPES: Recipe[] = [
@@ -69,6 +72,7 @@ export const WILD_RECIPES: Recipe[] = [
   { id: "yeguangpei", inputs: { yeguangtai: 4, yunmu: 1 }, output: { item: "yeguangpei", count: 1 }, skill: "craft", level: 15 },
   { id: "xueliandan", inputs: { xuelian: 1, hualu: 3, lingzhi: 1 }, output: { item: "xueliandan", count: 1 }, skill: "pharmacy", level: 30 },
   { id: "yesijia", inputs: { yecansi: 8, yunmu: 4 }, output: { item: "yesijia", count: 1 }, skill: "craft", level: 25 },
+  { id: "fengshizhui", inputs: { fenglengshi: 5, liulipian: 1 }, output: { item: "fengshizhui", count: 1 }, skill: "craft", level: 8 },
   { id: "shanhepei", inputs: { guqian: 3, yunmu: 2, ruxiang: 2, zhenzhubei: 3, yecansi: 1 }, output: { item: "shanhepei", count: 1 }, skill: "craft", level: 30 },
 ];
 /** The small sights one can rest in (data/wilds.ts): what it is called, and which of its rooms has a roof and a stove. */

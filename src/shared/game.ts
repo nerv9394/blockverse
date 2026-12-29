@@ -52,6 +52,7 @@ import { allyRules, allyTick, part, ALLY_HEALS, allyFell } from "./rules/ally.js
 import { loseThrone, takeThrone, throneDay, throneRules } from "./rules/throne.js";
 import { newRoad } from "./rules/roads.js";
 import { guestRules } from "./rules/guests.js";
+import { gustBeat, gustPush } from "./rules/gust.js";
 import { sellStuff, soundMarket, takesStuff } from "./rules/stuff.js";
 import { forageRules, oilTick, restAt, stove } from "./rules/forage.js";
 import { tread } from "./rules/atlas.js";
@@ -1434,7 +1435,7 @@ export class Game {
         // a door into another place (圖中圖): you come out on its first cell
         const door = this.world.placeAt(nx, ny)?.to;
         const through = door ? this.world.places.doorTarget(door) : null;
-        if (through) { p.x = through.x; p.y = through.y; }
+        if (through) { p.x = through.x; p.y = through.y; } else gustPush(this, p, [dx, dy]);
         this.visited(p, true);
         // those following walk along (and those following them)
         const walked = new Set([p.id]);
@@ -1585,6 +1586,7 @@ export class Game {
       if (w && w.id !== weatherAt(this.world.seed, this.time - 1)?.id) this.emit({ text: w.news });
     }
     this.regrowTiles();
+    gustBeat(this);
     standBeat(this);
     if (this.time % 50 === 0) practiseAll(this);
     this.fadeAway();

@@ -45,7 +45,7 @@ import { waySign } from "./ways.js";
 import { QUEST_MAX, actives, grown, closerOf, type ActiveQuest, type QuestDef } from "../shared/quests.js";
 import type { SagaChapter, SagaDef } from "../shared/data/sagas.js";
 import { degreeNames, virtueName, formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
-import { minuteOf, TICK_MS, clockAt, formatClock, skyLine, weatherLine, weatherSeen } from "../shared/time.js";
+import { minuteOf, TICK_MS, clockAt, formatClock, skyLine } from "../shared/time.js";
 import { setLight } from "./daylight.js";
 import { bedPrice, npcLabel, npcTopics, teachesAfter, type NpcDef } from "../shared/npcs.js";
 import { lessonCost, artLevel, basicSkills, isBasic, pointsFor, skillName } from "../shared/skills.js";
@@ -64,6 +64,7 @@ import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
 import { rumours, type Rumour } from "../shared/rules/rumour.js";
 import { threadNext } from "../shared/rules/longlife.js";
 import { nextRoads, roadsOf } from "../shared/rules/roads.js";
+import { blowsHere, grounded, skySeen } from "../shared/rules/gust.js";
 import { FIND_REACH, findOn, findsNear, growsWhere, isRare, knows, restAt, restOnWay, restsIn, stove } from "../shared/rules/forage.js";
 import { LAND } from "../shared/data/land.js";
 import { GUESTS, type Guest } from "../shared/data/guests.js";
@@ -591,7 +592,7 @@ function updateStatus(): void {
   tag.classList.toggle("linking", linking);
   tag.hidden = !game?.players.get(ME)?.character;
   tag.onclick = () => openWorlds();
-  const here = game?.players.get(ME), seen = game && here ? weatherSeen(game.world.seed, game.time, here.x, here.y) : undefined;
+  const here = game?.players.get(ME), seen = game && here ? skySeen(game, here.x, here.y) : undefined;
   $("clock").textContent = rejoin && mode === "local" ? tr("斷線・重連中")
     : (game ? formatClock(game.time).replace(/^(第\d+日 |Day \d+, hour of )/, "") + (seen ? `・${tr(seen.name)}` : "") : "");
   // your own name comes before the weather (the sky shows that) and the rank (狀態 tells it) where all do not fit
@@ -602,6 +603,7 @@ function updateStatus(): void {
   if (game) {
     setLight(minuteOf(game.time));
     document.body.dataset.weather = seen?.as ?? "clear";
+    if (here && blowsHere(game, here.x, here.y)) document.body.dataset.gust = "1"; else delete document.body.dataset.gust;
     const now = clockAt(game.time); setHour(minuteOf(game.time), now.day, seen?.as ?? "clear");
   }
   fightMode(); duelTick();
@@ -716,7 +718,7 @@ function hereSig(): string {
   const folk = game.npcsAt(p.x, p.y).map((n) => n.def.id).sort().join(",");
   const others = [...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y && o.character && !o.gone).map((o) => `${o.id}${o.stand ? "=" : o.away ? "~" : ""}`).sort().join(",");
   const pile = JSON.stringify(game.ground.get(`${p.x},${p.y}`) ?? {});
-  return `${p.x},${p.y}|${folk}|${others}|${pile}|${fireAt(game, p.x, p.y) > 0}|${findsNear(game, p.x, p.y, 5).map((f) => f.item + f.x).join()}|${guestHere(game, p)?.id ?? ""}`;
+  return `${p.x},${p.y}|${folk}|${others}|${pile}|${fireAt(game, p.x, p.y) > 0}|${findsNear(game, p.x, p.y, 5).map((f) => f.item + f.x).join()}|${guestHere(game, p)?.id ?? ""}|${blowsHere(game, p.x, p.y) > 0}`;
 }
 function refreshHere(): void {
   if (!me()?.character || wizard || walkGoal) return;
@@ -809,7 +811,7 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
       { text: tr("看字條"), onTap: () => run("read") },
     ], "sys exits boxrow");
   }
-  const sky = game.world.isTown(p.x, p.y) || !v.scene ? [skyLine(game.time), weatherLine(game.world.seed, game.time, me())].filter(Boolean).join(locale() === "en" ? " " : "") : "";
+  const sky = game.world.isTown(p.x, p.y) || !v.scene ? [skyLine(game.time), skySeen(game, p.x, p.y)?.sky ?? ""].filter(Boolean).join(locale() === "en" ? " " : "") : "";
   if (sky) out(sky, "sys sky");
   if (v.around) out(v.around, "sys around");
   const details = v.scene ? Object.keys(v.scene.details) : [];
@@ -1004,6 +1006,7 @@ function identify(id: string): void {
   if (it.spirit) lines.push(tr("  靈石：修士握在手裡運功，可吸收 {0} 點真元；修士之間也拿它當錢用", it.spirit));
   if (it.charm) lines.push(tr("  符：修士用 {0} 真元催動{1}", it.charm.neili, [it.charm.stun && tr("，定住敵人 {0} 招", it.charm.stun), it.charm.dmg && tr("，燒傷敵人 {0} 氣", it.charm.dmg), it.charm.heal && tr("，回 {0} 氣", it.charm.heal), it.charm.ward && tr("，{0} 招內受傷減半", it.charm.ward), it.charm.recall && tr("，遁回城隍廟")].filter(Boolean).join("")));
   if (it.wading) lines.push(tr("  戴在身上，水會向兩邊分開，可以在水上走"));
+  if (it.grounds) lines.push(tr("  佩在身上，大風吹不動"));
   if (it.steady) lines.push(tr("  佩在身上，不會迷路（喝醉了也不會走錯）"));
   if (it.oil) lines.push(tr("  動手以前抹在兵器上：對{0}傷害 +{1}%，約 {2} 分鐘", Object.keys(it.oil.against).map((t) => tr(t)).join(tr("、")), Math.max(...Object.values(it.oil.against)), Math.round(it.oil.ticks * TICK_MS / 60000)));
   if (it.wild) { const g = growsWhere(id), made = C.recipes.list().filter((r) => r.inputs[id] && knows(me().martial, r)).map((r) => C.items.get(r.output.item)!.name); if (g?.region) lines.push(tr("  產地：{0}的野外", tr(LAND.regions.find((r) => r.id === g.region)!.name))); if (made.length) lines.push(tr("  拿來做：{0}", [...new Set(made)].join(tr("、")))); }
@@ -1381,7 +1384,7 @@ function guestBook(): void {
 }
 /** 山野圖誌: every wild thing, where it grows and what is made of it; of what one has not met only that there is one. */
 function wildChips(): void {
-  const m = me().martial!, met = new Set(m.wild ?? []), when = { dawn: tr("天剛亮的時候"), night: tr("夜裡"), rain: tr("下雨的時候") };
+  const m = me().martial!, met = new Set(m.wild ?? []), when = { dawn: tr("天剛亮的時候"), night: tr("夜裡"), rain: tr("下雨的時候"), gust: tr("黃風嶺，大風停了以後") };
   menuTitle = tr("遊歷錄・山野圖誌");
   popNote = tr("野外見過的東西：{0}/{1} 種。走在路上，地圖上有綠葉的地方就有；三天換一批。", met.size, WILD_ITEMS.length) + "\n" + WILD_ITEMS.map((x) => {
     const g = growsWhere(x.id)!, where = g.region ? tr(LAND.regions.find((r) => r.id === g.region)!.name) : when[g.when!]; if (!met.has(x.id)) return tr("・？？？（{0}）", where);
@@ -2414,10 +2417,17 @@ function restLine(x: number, y: number): string {
 }
 /** Whom the walk is to, if to a person. */
 let follow: { npc: string; left: number } | undefined;
+let standing = false;
 function walkOn(): boolean {
   const g = walkGoal;
   if (!g) return false;
   const p = me();
+  // in the wind of 黃風嶺 one who walks by himself has the sense to stand still
+  if (blowsHere(game, p.x, p.y) && !grounded(p)) {
+    if (!standing) { standing = true; out(tr("（風太大，先站住，等它過去再走。）"), "sys"); }
+    againTimer = window.setTimeout(() => { if (walkGoal === g) walkOn(); }, 500); return true;
+  }
+  standing = false;
   const d = g.left-- > 0 ? pathStep(p.x, p.y, g.x, g.y, g.span) : null;
   if (!d) {
     walkGoal = null; drawMap();
@@ -2569,7 +2579,7 @@ function runLine(input: string, fromAi: boolean, again: boolean): void {
       out(estimate(game.fighter(ME)!, sized(game, me(), f)) + (t ? sizeUp(game.fighter(ME)!, f, t.def.id) : "") + (t ? tr("（{0}）", tr(PINS[pinOfNpc(t.def)]!)) : ""), "good");
       break;
     }
-    case "time": out(tr("現在是{0}。{1}{2}", formatClock(game.time), skyLine(game.time), weatherLine(game.world.seed, game.time, me())), "sys"); break;
+    case "time": out(tr("現在是{0}。{1}{2}", formatClock(game.time), skyLine(game.time), skySeen(game, me().x, me().y)?.sky ?? ""), "sys"); break;
     case "recipes": recipes(); break;
     case "socials":
       out(tr("表情動作（可以加人名，例如 笑展昭、dunno 小二）：\n{0}", C.socials.list().map((so) => `  ${so.words.find((w) => !/^[\x00-\x7f]+$/.test(w)) ?? so.id}（${so.words.filter((w) => /^[\x00-\x7f]+$/.test(w)).join("/") || so.id}）`).join("\n")), "box");
@@ -4558,7 +4568,7 @@ function mapSig(): string {
   const near = (x: number, y: number) => Math.abs(x - p.x) <= BIG_X && Math.abs(y - p.y) <= BIG_Y;
   const npcs = [...game.npcs.entries()].filter(([, n]) => near(n.x, n.y) && game.npcsAt(n.x, n.y).some((v) => v.s === n)).map(([id, n]) => `${id}@${n.x},${n.y}`);
   const players = [...game.players.values()].filter((o) => near(o.x, o.y)).map((o) => `${o.id}@${o.x},${o.y}${o.away ? "z" : ""}${o.gone ? "g" : ""}`);
-  return `${document.body.dataset.sky}|${p.x},${p.y}|${npcs.join(";")}|${players.join(";")}|${game.world.edits.size}|${[...game.ground.keys()].filter((k) => { const [x, y] = k.split(",").map(Number) as [number, number]; return Math.max(Math.abs(x - p.x), Math.abs(y - p.y)) <= LOOT_FAR; }).join(";")}`;
+  return `${document.body.dataset.sky}|${blowsHere(game, p.x, p.y) > 0}${findsNear(game, p.x, p.y, SIGHT_WILD).length}|${p.x},${p.y}|${npcs.join(";")}|${players.join(";")}|${game.world.edits.size}|${[...game.ground.keys()].filter((k) => { const [x, y] = k.split(",").map(Number) as [number, number]; return Math.max(Math.abs(x - p.x), Math.abs(y - p.y)) <= LOOT_FAR; }).join(";")}`;
 }
 /** How far the maps reach from where one stands. */
 const BIG_X = 6, BIG_Y = 4, LOOT_FAR = 14, SIGHT_WILD = 6;
@@ -4575,7 +4585,7 @@ function markWays(): void {
 }
 function fillMap(mapEl: HTMLElement, rx: number, ry: number): void {
   const p = me();
-  const cells: HTMLSpanElement[] = [];
+  const cells: HTMLSpanElement[] = [], dust = blowsHere(game, p.x, p.y) > 0;
   const seen: { id: string; name: string }[] = [];
   mapEl.style.setProperty("--cols", String(rx * 2 + 1));
   for (let dy = -ry; dy <= ry; dy++) {
@@ -4590,6 +4600,8 @@ function fillMap(mapEl: HTMLElement, rx: number, ry: number): void {
       s.dataset.dx = String(dx);
       s.dataset.dy = String(dy);
       if (walkGoal && walkGoal.x === x && walkGoal.y === y) s.classList.add("goal");
+      // sand in the air: one sees only what one could touch
+      if (dust && Math.max(Math.abs(dx), Math.abs(dy)) > 1) { s.className = "dust"; s.textContent = ""; cells.push(s); continue; }
       const others = [...game.players.values()].filter((o) => o.id !== ME && o.character && !o.gone && o.x === x && o.y === y);
       const npcs = game.npcsAt(x, y);
       if (dx === 0 && dy === 0) { s.className = "me"; s.textContent = ""; }
@@ -4636,7 +4648,7 @@ function fillMap(mapEl: HTMLElement, rx: number, ry: number): void {
   }
   // what one could pick up out in the country, and where one may rest (owner 2026-12-29: 「行唔中間可以搵野」)
   let grows = 0; if (!inHouse(p)) for (let dy = -ry; dy <= ry; dy++) for (let dx = -rx; dx <= rx; dx++) {
-    if (Math.max(Math.abs(dx), Math.abs(dy)) > SIGHT_WILD) continue; const id = findOn(game, p.x + dx, p.y + dy), cell = cells[(dy + ry) * (rx * 2 + 1) + dx + rx]; if (!id || !cell || cell.querySelector(".loot")) continue;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) > (dust ? 1 : SIGHT_WILD)) continue; const id = findOn(game, p.x + dx, p.y + dy), cell = cells[(dy + ry) * (rx * 2 + 1) + dx + rx]; if (!id || !cell || cell.querySelector(".loot")) continue;
     const leaf = document.createElement("i"), it = C.items.get(id)!; leaf.className = "loot wild"; leaf.dataset.pin = String(pinOfItem(it)); cell.append(leaf); cell.title = [cell.title, it.name].filter(Boolean).join("・"); grows++;
   }
   if (grows && mapEl === bigEl) { const key = document.createElement("div"), leaf = document.createElement("i"); key.className = "legend"; leaf.className = "loot wild"; leaf.dataset.pin = "1"; key.append(leaf, tr(" 可以採的東西")); cells.push(key as unknown as HTMLSpanElement); }

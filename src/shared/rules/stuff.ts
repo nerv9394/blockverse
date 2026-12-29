@@ -14,7 +14,7 @@ import { growsWhere, isRare } from "./forage.js";
 import { forHim, goodName, learnTrade, marketOf, tradeLevel, tradeOf } from "./trade.js";
 
 export type StuffKind = "herb" | "food" | "craft";
-const FOOD = new Set(["huajiao", "shimi", "shazao", "shacong", "haiyan", "yugu"]), CRAFT = new Set(["guqian", "zheshi", "songzhi", "yunmu", "tongzi", "yecansi", "zhenzhubei", "yeguangtai"]);
+const FOOD = new Set(["huajiao", "shimi", "shazao", "shacong", "haiyan", "yugu"]), CRAFT = new Set(["fenglengshi", "liulipian", "guqian", "zheshi", "songzhi", "yunmu", "tongzi", "yecansi", "zhenzhubei", "yeguangtai"]);
 export const kindOfStuff = (id: string): StuffKind => (FOOD.has(id) ? "food" : CRAFT.has(id) ? "craft" : "herb");
 /** What a shop works with, by what it sells. A dealer takes everything. */
 export function kindsOf(n: NpcDef): StuffKind[] {

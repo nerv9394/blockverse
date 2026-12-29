@@ -223,7 +223,7 @@ body:has(.scene.wiz) .scenehead { display: none; }
   -webkit-mask: var(--scroll) center / contain no-repeat; mask: var(--scroll) center / contain no-repeat;
   --scroll: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 5h11v14H7zM7 3.4v17.2M18 3.4v17.2M4.8 5H7M4.8 19H7M18 5h2.2M18 19h2.2M10.4 9.4h4.4M10.4 12.4h4.4M10.4 15.4h2.6'/%3E%3C/svg%3E"); }
 /* rain and snow fall over the picture only, never over the words */
-.paint::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--g, 240px); z-index: 1; opacity: 0; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.paint::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--g, 240px); z-index: 1; opacity: 0; background: none; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
 body:is([data-weather="drizzle"], [data-weather="storm"]) .paint::before { opacity: 1; background-image: repeating-linear-gradient(101deg, transparent 0 17px, var(--rain) 17px 17.8px, transparent 17.8px 34px); background-size: 170px 170px; animation: wet .55s linear infinite; }
 body[data-weather="storm"] .paint::before { animation-duration: .32s; background-size: 120px 120px; }
 @keyframes wet { to { background-position: -33px 170px; } }
@@ -496,3 +496,10 @@ html[lang="en"] .chips .kind > b { width: 62px; font-size: 13px; padding-top: 14
 /* what lies between two chapters, before the chapter itself; and in a chapter lived through, what one did */
 .saga-between { font-family: var(--serif); font-size: 16px; line-height: 1.8; color: var(--muted, inherit); border-left: 2px solid currentColor; padding-left: 10px; margin: 6px 0 12px; opacity: .85; }
 .saga-did { font-family: var(--serif); font-size: 16px; line-height: 1.7; opacity: .75; margin: 12px 0 4px; padding-left: 1em; } .saga-did::before { content: "— "; margin-left: -1em; }
+
+/* sand in the air (黃風嶺, rules/gust.ts): the squares beyond one's reach are lost in it */
+.minimap .dust, #minimap .dust { border-radius: 0;  background: repeating-linear-gradient(102deg, color-mix(in srgb, var(--map-desert) 92%, transparent) 0 7px, color-mix(in srgb, var(--map-desert) 78%, var(--map-ink)) 7px 8px); opacity: .93; }
+.minimap .dust > * { display: none; }
+body[data-gust] .paint::before { opacity: 1; transition: opacity .8s linear; background-color: color-mix(in srgb, var(--map-desert) 46%, transparent); background-image: repeating-linear-gradient(176deg, transparent 0 12px, color-mix(in srgb, var(--map-ink) 26%, transparent) 12px 13px, transparent 13px 31px); background-size: 260px 124px; animation: sandblow .5s linear infinite; }
+@keyframes sandblow { to { background-position: 260px -18px; } }
+@media (prefers-reduced-motion: reduce) { body[data-gust] .paint::before { animation: none; } }

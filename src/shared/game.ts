@@ -10,6 +10,7 @@ import { NAME_MAX, nameCut, checkDesc, checkName, readTraits, rollAttributes, tr
 import { SCENE_TILES, DETAILS_MAX, checkSceneText, type Scene } from "./rooms.js";
 import { grown } from "./quests.js";
 import { awayRules } from "./rules/away.js";
+import { lastRules } from "./rules/laststep.js";
 import { noteOf, rankTick } from "./rules/longlife.js";
 import { mainCount } from "./rules/mainline.js";
 import { MEDITATE_MIN, baseMax, canRaise, earnExp, earnQuiet, effLevel, aloof, formatMoney, holdsDegree, karmaOf, meditateStep, sleepStep, SLEEP_TICKS, HOME_SLEEP_TICKS, growPools, neiliCap, newMartial, skillLevel, recover, type BusyKind, type Martial } from "./martial.js";
@@ -87,6 +88,7 @@ export type Action =
   | { type: "scene"; player: string; field: "name" | "desc" | "detail" | "undetail"; text: string; key?: string }
   /** Give up the character: it and everything carried are gone; creation starts again. */
   | { type: "retire"; player: string; confirm: string }
+  | { type: "last"; player: string; op: "say" | "yes" | "no" | "again"; text?: string; confirm?: string }
   /** Only a host issues this, after verifying a guest's journal (see journal.ts). */
   | { type: "admit"; player: string; name: string; character: Character; inventory: Record<string, number>; martial?: Martial }
   /** Host only (shared rooms): a member comes back with a newer copy of their own character from another branch of the
@@ -804,7 +806,7 @@ export class Game {
     if (paint) return paint;
     const night = nightRules(this, p, a);
     if (night) return night;
-    const arena = meleeRules(this, p, a) ?? arenaRules(this, p, a);
+    const arena = lastRules(this, p, a) ?? meleeRules(this, p, a) ?? arenaRules(this, p, a);
     if (arena) return arena;
     const dare = dareRules(this, p, a);
     if (dare) return dare;
@@ -876,10 +878,7 @@ export class Game {
       case "retire": {
         if (a.confirm !== p.character!.name) return { ok: false, message: tr("要確認的話，請打 retire {0}", p.character!.name) };
         const name = p.character!.name;
-        delete p.character;
-        delete p.martial;
-        p.inventory = {};
-        for (const sc of this.scenes.values()) if (sc.owner === p.id) sc.owner = "";
+        this.erase(p);
         return { ok: true, message: tr("{0}決定歸隱江湖，從此再也沒有人見過他。", name) };
       }
       case "dazuo": case "tuna": {
@@ -1698,6 +1697,16 @@ export class Game {
     return !!r && (said(topic, r.name) || /種族|身世|來歷|\brace\b|my people|your people/i.test(topic));
   }
   /** Can this world give this quest to p now? */
+  /** What a player wrote, made safe to show. */
+  ownWords(t: unknown, max: number): string { return oneLine(t, max); }
+  /** A character is gone; `wholly`: nobody remembers there was one (rules/laststep.ts). */
+  erase(p: Player, wholly = false): void {
+    delete p.character; delete p.martial; delete p.dream; p.inventory = {};
+    for (const sc of this.scenes.values()) if (sc.owner === p.id) sc.owner = "";
+    if (!wholly) return;
+    for (const l of Object.values(this.lives)) { l.mem = l.mem.filter((x) => x.who !== p.id); delete l.likes[p.id]; }
+    for (const n of this.npcs.values()) for (const k of Object.keys(n.once ?? {})) n.once![k] = n.once![k]!.filter((x) => x !== p.id);
+  }
   questOpen(p: Player, q: QuestDef): boolean {
     const m = p.martial!;
     if (q.race && !q.race.includes(p.character?.race ?? "")) return false;
@@ -2172,7 +2181,7 @@ export class Game {
           if (blow.condition) this.fightText(a, d, C.conditions.get(blow.condition)?.start.replace(/\$N/g, "$n") ?? "");
           if (!blow.hit) continue;
         } else { a.m.ap -= AP_FULL; if (a.m.qi.cur <= 0) { this.knockOut(a); continue; } if (!own) continue; }
-        if (!kill && d.m.qi.cur < d.m.qi.max * ([a, d].some((f) => ["night", "dream", "melee"].includes(f.m.trial?.kind ?? "") || !!this.npcs.get(f.id)?.seat) ? NIGHT_END : 0.5)) {
+        if (!kill && d.m.qi.cur < d.m.qi.max * ([a, d].some((f) => ["night", "dream", "melee", "last"].includes(f.m.trial?.kind ?? "") || !!this.npcs.get(f.id)?.seat) ? NIGHT_END : 0.5)) {
           delete a.m.fight;
           if (d.m.fight?.target === a.id) delete d.m.fight;
           this.fightText(a, d, tr("$n向後一跳，拱手說：「佩服佩服，是我輸了。」"));

@@ -12,7 +12,7 @@ import { SIGIL_ART, SIGIL_PAPER } from "./sigil.js";
 
 export interface Dream { was: Martial; inv: Record<string, number>; x: number; y: number; /** -1 face to face, 0 the bout, then the sights. */ page: number; since: number; /** Since when the third is there who spoils it, and who he is. */ sage?: { npc: string; at: number } }
 /** From here on one may walk up by oneself (`QuestDef.dream`). */
-export const DREAM_UP = 300_000;
+export const DREAM_UP = 1_500_000;
 export const DREAM_EXP = 3_000_000, SAGE_BEATS = 5, DREAM_BEATS = 24 + SAGE_BEATS;
 /** His 氣: enough that the bout lasts until his third trick, however well one hits. */
 const HIS = 26_000;
@@ -105,7 +105,7 @@ export function wake(g: Game, p: Player): Result {
   rest(g, p); laidBack(p);
   // he promised to keep the bout for one who walks up: whoever is able to is told where
   const fought = Object.keys(p.martial!.quests?.done ?? {}).some((id) => C.quests.get(id)?.dream), up = p.martial!.exp >= DREAM_UP && !fought;
-  return { ok: true, message: tr(DREAM_WAKES) + (up ? "\n" + tr("（你已經走得上去了。華山雲臺峰，丹房門口。）") : fought ? "" : "\n" + tr("（你要做的事：走上華山雲臺峰，把那一場打完。）")) };
+  return { ok: true, message: tr(DREAM_WAKES) + (up ? "\n" + tr("（你已經走得上去了。華山雲臺峰，丹房門口。）") : fought ? "" : "\n" + tr("（你要做的事：從頭走一遍，悟了什麼，再走上華山雲臺峰告訴他。）")) };
 }
 /** Each heartbeat. */
 export function dreamBeat(g: Game, p: Player): void {

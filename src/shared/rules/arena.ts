@@ -1,5 +1,6 @@
 // What a seasoned fighter still has before him (2026-12-22, 「you can do all」): 銅人陣 (a ladder without an end), 門派大比 (five
 // bouts, once in seven days) and 高手榜 (the masters of the world in order, and where you stand among them).
+import { lastTick } from "./laststep.js";
 import { C } from "../content.js";
 import { hash2 } from "../noise.js";
 import { ORE } from "../data/gear.js";
@@ -146,6 +147,7 @@ export function arenaRules(g: Game, p: Player, a: Action): Result | undefined {
 export function arenaTick(g: Game, p: Player): void {
   const m = p.martial, t = m?.trial;
   if (!m || !t || t.kind === "melee") return;
+  if (t.kind === "last") { lastTick(g, p); return; }
   const foe = g.fighter(t.npc), s = g.npcs.get(t.npc);
   if (m.fight?.target === t.npc && foe) return;
   delete m.trial;

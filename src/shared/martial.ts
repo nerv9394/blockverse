@@ -156,6 +156,9 @@ export interface Martial {
   rankTold?: number;
   /** Those one has asked 「你這一生，為的是什麼？」 at the end of a dream (data/lives.ts): "chapter/n". */
   lives?: string[];
+  /** What one said one had understood, on the summit; and the last page (rules/laststep.ts): open to be answered, or gone back from. */
+  wu?: string;
+  last?: "open" | "back";
   /** The step of the 主線 one was last told of (rules/mainline.ts); "end" when all is done. */
   mainStep?: string;
   /** Chapters of 《長生問》 one has been reminded of (rules/longlife.ts). */
@@ -175,7 +178,7 @@ export interface Martial {
   lore?: string[];
   endings?: string[];
   redo?: Record<string, number>;
-  trial?: { kind: "tower" | "dabi" | "spar" | "tale" | "night" | "dream" | "melee"; npc: string; n: number; quest?: string };
+  trial?: { kind: "tower" | "dabi" | "spar" | "tale" | "night" | "dream" | "melee" | "last"; npc: string; n: number; quest?: string; /** (last) how many of the four have come in, and when the last did. */ joined?: number; at?: number; out?: string[] };
   tower?: number;
   /** 混戰台: how often paid today, and how often the last one standing. */
   melee?: { day: number; n: number; won: number };

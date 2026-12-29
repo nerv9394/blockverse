@@ -529,3 +529,9 @@ body[data-gust] .paint::before { opacity: 1; transition: opacity .8s linear; bac
 .life-says { font: 400 18px/1.85 var(--serif); color: var(--ink); margin: 14px 0 12px; padding-left: 12px; border-left: 3px solid var(--ochre); }
 .life-later { font: 400 15px/1.7 var(--serif); color: var(--muted); margin: 0 0 20px; padding-left: 15px; }
 .life-says.more { font-size: 17px; border-left-width: 1px; }
+
+/* one's own words on the summit, and one's name on the last page */
+.popup .wizform.own { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; }
+.popup .wizform.own textarea, #sagaBody .note-input { box-sizing: border-box; width: 100%; min-height: 44px; padding: 10px 12px; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: var(--veil); color: var(--ink); font: 400 17px/1.6 var(--serif); }
+.popup .wizform.own textarea::placeholder, #sagaBody .note-input::placeholder { color: var(--muted); }
+.popup .wizform.own .wizrow { display: flex; justify-content: flex-end; }

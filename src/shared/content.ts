@@ -37,6 +37,7 @@ import type { TraitDef } from "./character.js";
 import type { VerbDef } from "./commands.js";
 import { galleryItems } from "./data/gallery.js";
 import { DREAM_FOLK } from "./data/dream.js";
+import { LAST_FOLK } from "./data/laststep.js";
 import { DREAM_AGAIN, DREAM_AGAIN_FOLK } from "./data/dreamagain.js";
 import { TILES } from "./data/tiles.js";
 import { OWN_SIGHTS, type OwnSight } from "./data/ownsights.js";
@@ -213,7 +214,7 @@ export interface TopicDef { id: string; answer: string }
 /** The tile left behind after digging something out. */
 export const DUG_TILE = "dirt";
 
-const WITHOUT_MATES: NpcDef[] = [...NPCS, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...KEEPER_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...WENDAO_FOLK, ...LATE_FOES, ...MIDWAY_FOLK, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...DOOR_FOES, ...CUP_FOES, ...LEFTOVER_FOES, ...SLEEVE_FOES, ...BEAST_NOTE_FOLK, ...DREAM_FOLK, ...DREAM_AGAIN_FOLK, ...MELEE_FOLK, ...MATE_FOLK].map((n) => (ASKED[n.id] ? { ...n, ask: { ...n.ask, ...ASKED[n.id] } } : n));
+const WITHOUT_MATES: NpcDef[] = [...NPCS, ...LAST_FOLK, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...KEEPER_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...WENDAO_FOLK, ...LATE_FOES, ...MIDWAY_FOLK, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...DOOR_FOES, ...CUP_FOES, ...LEFTOVER_FOES, ...SLEEVE_FOES, ...BEAST_NOTE_FOLK, ...DREAM_FOLK, ...DREAM_AGAIN_FOLK, ...MELEE_FOLK, ...MATE_FOLK].map((n) => (ASKED[n.id] ? { ...n, ask: { ...n.ask, ...ASKED[n.id] } } : n));
 const BOOK: NpcDef[] = withHides(WITHOUT_MATES), ALL_FOLK: NpcDef[] = [...BOOK, ...mateBodies(BOOK), ...denBodies(BOOK)];
 
 /** With what is seen of it (weapons and what is worn). */

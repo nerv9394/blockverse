@@ -58,7 +58,7 @@ export interface Session {
 const CHAT_MAX = 200;
 /** What a guest may ask for: all that is his own to do. Not what only the host says (HOST_ONLY); every action stands in one of the two (tested: until 2026-12-27 a guest could not read a 話本, use a 法寶, hire, ride or fish). */
 export const HOST_ONLY = ["tick", "admit", "restore", "presence", "minds", "utter", "away"];
-export const GUEST_ACTIONS = new Set<Action["type"]>(["guest", "move", "dig", "place", "craft", "create", "describe", "scene", "retire", "dazuo", "tuna", "sleep", "campfire", "stance", "sigil", "haggle", "trade", "array", "halt", "ask", "apprentice", "farewell", "learn", "practice", "enable", "kill", "fight", "jiali", "exert",
+export const GUEST_ACTIONS = new Set<Action["type"]>(["guest", "move", "dig", "place", "craft", "create", "describe", "scene", "retire", "last", "dazuo", "tuna", "sleep", "campfire", "stance", "sigil", "haggle", "trade", "array", "halt", "ask", "apprentice", "farewell", "learn", "practice", "enable", "kill", "fight", "jiali", "exert",
   "buy", "sell", "deposit", "withdraw", "wield", "wear", "unwield", "remove", "temper", "trial", "melee", "night", "picture", "think", "dream", "gift", "eat",
   "quest", "report", "giveup", "dare", "say", "emote", "social",
   "get", "drop", "put", "give", "offer", "deal", "door", "perform", "allyfight", "answer", "choose", "fill",

@@ -2,7 +2,7 @@
 // them; then three sights of what there is to come. The rules are in rules/dream.ts. Shown through tr().
 import type { NpcDef } from "../npcs.js";
 export const DREAM_ROOM = "yt2_path";
-export const DREAM_OPENS = "你還沒有睜開眼，先聽見風聲。雲在腳底下。\n對面站著一個穿白衣的老人，手裡一桿槍，槍尖上停著一片雪。你低頭，看見一雙不是你的手，老得多，也穩得多，握著一口劍。\n「三十年了。」他說，「今天把它打完。」\n（這是夢，輸贏都不要緊。挑一樣兵器，按下去就開打；按「醒來」可以跳過。）";
+export const DREAM_OPENS = "你練了一輩子武。\n人家說你是天才，也有人說你是武痴。別人練十年的，你三個月就會。天下已經沒有對手，只差最後一步，怎麼也踏不出去。\n雲在腳底下。攔在前面的，是一個穿白衣的老人，槍尖上停著一片雪。「三十年了。」他說，「今天把它打完。」\n（輸贏都不要緊。挑一樣兵器，按下去就開打；按「醒來」可以跳過。）";
 /** It is not the old man who ends it (owner 2026-12-28: 「夢回跌下來，是因為大聖突然入來搞局，把兩人都打傷」): 《西遊記》's 齊天大聖 comes by, by the beat from when he bursts in; {0} is the old man. */
 export const DREAM_SAGE = "齊天大聖", SAGE_STAFF = "如意金箍棒";
 export const SAGE_SAYS: Record<number, string> = {
@@ -10,8 +10,8 @@ export const SAGE_SAYS: Record<number, string> = {
   1: "他把棍子迎風一晃，碗口粗細，也不看誰是誰，橫著就掃了過來。白衣老人的槍彎成了一張弓，人飛了出去！",
 };
 export const SAGE_BLOWS: [him: string, me: string] = ["$N一棍橫掃，$n飛了出去！", "$N嘴裡說著「還有一個」，$w已經到了$n胸口。這一下很隨便，也很重！"];
-export const DREAM_ENDS = "你們兩個一起飛在半空。「咦，」那人搔搔頭，「打重了。」一個筋斗，不見了。\n白衣老人捂著胸口，隔著風朝你喊：「還是沒有打完！下一回，你得自己走上來！先想清楚，你這一生，為的是什麼！」\n你想答他，低頭一看，腳下的雲給那根棍子捅了個大洞。你往下掉。";
-export const DREAM_WAKES = "「客官，客官？」有人在搖你的肩膀。\n天亮了。你躺在老榕樹底下，手裡什麼也沒有，胸口還有一點疼。夢裡那套功夫，一招也想不起來，只記得老人最後喊的那一句：你這一生，為的是什麼？你答不出來。";
+export const DREAM_ENDS = "你們兩個一起飛在半空。「咦，」那人搔搔頭，「打重了。」一個筋斗，不見了。\n白衣老人捂著胸口，看著你往下掉，隔著風朝你喊：「你修了一生，到底悟了什麼？悟空悟了，你卻沒有！想明白了，再自己走上來！」\n你想答他，才發現一個字也答不出來。腳下的雲給那根棍子捅了個大洞。你往下掉。";
+export const DREAM_WAKES = "「客官，客官？」有人在搖你的肩膀。\n天亮了。你躺在青石鎮的老榕樹底下，手裡什麼也沒有。那雙練了一輩子的手，又變回了年輕的手，一個繭也沒有。胸口還有一點疼。\n一身的功夫，一招也想不起來了，只記得老人最後那句話：你修了一生，到底悟了什麼？";
 /** What one falls through on the way back: a place, what one sees there, and in small print what it takes. */
 export const DREAM_SIGHTS: { room: string; text: string; how: string }[] = [
   { room: "cb_dock", text: "雲散了一層。底下是一條大江，江上連著船，船上連著火。鼓聲從兩岸壓過來，有人在你耳邊喊：「將軍，往哪裡打？」", how: "（帶得動兵的人，可以攻城、守關、火燒連營。）" },

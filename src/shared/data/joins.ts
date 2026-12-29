@@ -30,4 +30,6 @@ export const JOIN_LINES: Record<JoinSide, Record<JoinSort, string[]>> = {
   },
 };
 /** Those who have a line of their own, by tag. */
-export const JOIN_OWN: Record<string, string> = { "夢裡的猴子": "「俺老孫看得手都癢了！」" };
+export const JOIN_OWN: Record<string, string> = { "夢裡的猴子": "「俺老孫看得手都癢了！」",
+  // the four of the last step (data/laststep.ts)
+  "挑擔的": "「請。」", "扛釘鈀的": "「等等我老豬！」", "大聖": "「這一場，俺老孫認真打！」", "取經的": "「南無阿彌陀佛。」" };

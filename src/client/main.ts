@@ -63,6 +63,8 @@ import { performsOf } from "../shared/rules/body.js";
 import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
 import { rumours, type Rumour } from "../shared/rules/rumour.js";
 import { threadNext } from "../shared/rules/longlife.js";
+import { LAST_ASKS, LAST_GONE, LAST_THIRD } from "../shared/data/laststep.js";
+import { WU_MAX } from "../shared/rules/laststep.js";
 import { ALL_LIVES, LIFE_ASK, LIVES } from "../shared/data/lives.js";
 import { mainNow, mainSay, mainWays } from "../shared/rules/mainline.js";
 import { nextRoads, roadsOf } from "../shared/rules/roads.js";
@@ -283,7 +285,7 @@ function duelTick(): void {
     const sage = here.find((n) => n.def.tags?.includes("夢裡的猴子") && n.s.id === foe.id); if (sage) for (const n of here) if (n.def.tags?.includes("夢裡的人") && team.has(n.s.id)) team.set(n.s.id, "x1"); // 大聖 is everybody's foe (owner 2026-12-28: 「敵人要突變，改為大聖」)
     const one = (id: string): One | undefined => {
       const f = game.fighter(id); if (!f) return undefined; const o = game.players.get(id), n = here.find((x) => x.s.id === id), def = n?.def ?? C.npcs.get(id), way = (f.player ? f.m.stance : f.m.lean?.f) ?? f.m.lastForm, t = f.m.fight?.target ?? "";
-      return { id: id === ME ? "me" : id, name: f.name, side: team.get(id) ?? "foe", tone: ring.length ? team.get(id) ?? "foe" : n?.def.tags?.includes("夢裡的猴子") ? "x3" : sage && n ? "foe" : toneOf(id, team.get(id) ?? "foe"), share: share(f.m.qi), at: t === ME ? "me" : t, down: !!f.m.faint, windup: !!f.m.windup, gear: o ? gearOfPlayer(o.character!.race, f.weapon, wornIds(o.martial).filter((x) => o.inventory[x] > 0).map((x) => C.items.get(x)!).filter(Boolean), C.items.get(o.martial?.wield ?? ""), sigilFx(o.martial!)) : { ...gearOfNpc({ ...def!, name: n?.s.as ?? def!.name }, f.weapon), ...(n?.def.tags?.includes("夢裡的猴子") ? SAGE : {}), ...(sigilFx(f.m) ? { fx: sigilFx(f.m)! } : {}) }, way, wayWord: way ?? "", light: !!f.m.enabled.dodge || (f.m.skills.dodge?.lv ?? 0) >= 60, mount: o ? mateKind(f.m.ride ?? "")?.seat : def?.mount, stuck: !!f.m.stun, air: def?.mount || f.m.ride ? undefined : aloft(f.m, f.weapon?.kind) ?? (def && !o ? (whoOf(def) === "xian" ? "cloud" : whoOf(def) === "qin" ? "wings" : undefined) : undefined) };
+      return { id: id === ME ? "me" : id, name: f.name, side: team.get(id) ?? "foe", tone: ring.length ? team.get(id) ?? "foe" : n?.def.tags?.includes("夢裡的猴子") ? "x3" : sage && n ? "foe" : toneOf(id, team.get(id) ?? "foe"), share: share(f.m.qi), at: t === ME ? "me" : t, down: !!f.m.faint, windup: !!f.m.windup, gear: o ? gearOfPlayer(o.character!.race, f.weapon, wornIds(o.martial).filter((x) => o.inventory[x] > 0).map((x) => C.items.get(x)!).filter(Boolean), C.items.get(o.martial?.wield ?? ""), sigilFx(o.martial!)) : { ...gearOfNpc({ ...def!, name: n?.s.as ?? def!.name }, f.weapon), ...(n?.def.tags?.some((x) => x === "夢裡的猴子" || x === "大聖") ? SAGE : {}), ...(sigilFx(f.m) ? { fx: sigilFx(f.m)! } : {}) }, way, wayWord: way ?? "", light: !!f.m.enabled.dodge || (f.m.skills.dodge?.lv ?? 0) >= 60, mount: o ? mateKind(f.m.ride ?? "")?.seat : def?.mount, stuck: !!f.m.stun, air: def?.mount || f.m.ride ? undefined : aloft(f.m, f.weapon?.kind) ?? (def && !o ? (whoOf(def) === "xian" ? "cloud" : whoOf(def) === "qin" ? "wings" : undefined) : undefined) };
     };
     const list = [...new Set([ME, foe.id, ...(ring.length ? ring : all.filter((x) => team.has(x)))])].slice(0, 12).map(one).filter((x): x is One => !!x), mates = ring.length ? 0 : list.filter((x) => x.side === "me").length - 1, foes = ring.length ? list.length - 2 : list.filter((x) => x.side === "foe").length - 1;
     duel = { id: foe.id, at, mine: share(m.qi), his: share(foe.m.qi), faint: !!m.faint, ...(ring.length ? { ring: m.melee?.won ?? 0 } : {}) };
@@ -292,7 +294,7 @@ function duelTick(): void {
     // what each fights with: the art he strikes by, and those he blocks and steps aside by
     const artsOf = (f: Fighter): string => { const b = attackBasic(f), nm = (id: string) => C.skills.get(f.m.enabled[id] ?? "")?.name; const s = sigilOn(game, f.m); return [s ? tr("符 {0}", tr(s.def.name)) : "", b ? tr("攻 {0}", nm(b.id) ?? b.name) : "", nm("parry") ? tr("守 {0}", nm("parry")) : "", nm("dodge") ? tr("身 {0}", nm("dodge")) : ""].filter(Boolean).join("　"); };
     drawArena({ name: p.character!.name, pic: heroPic(p), share: duel.mine, word: tr("氣 {0}　內 {1}", `${Math.max(0, Math.floor(m.qi.cur))}${m.qi.max < 10_000 ? `/${m.qi.max}` : ""}`, Math.floor(m.neili)), form: mine, beats: !!mine && !!his && BEATS[mine] === his, down: !!m.faint, ap: m.ap ?? 40, pace: paceOf(mate), arts: artsOf(mate), ...(mates ? { more: mates } : {}) },
-      { name: npc?.s.as ?? npc?.def.name ?? foe.name, pic: who?.character ? heroPic(who) : sage ? "h-dasheng-m" : `p-${whoOf({ ...(npc?.def ?? C.npcs.get(foe.id)!), ...(npc?.s.as ? { name: npc.s.as } : {}) })}`, share: duel.his, word: healthWord(foe.m.qi), form: his, beats: !!mine && !!his && BEATS[his] === mine, windup: !!foe.m.windup, down: !!foe.m.faint, ap: foe.m.ap ?? 40, pace: paceOf(foe), arts: artsOf(foe), side: team.get(foe.id), ...(foes && !ring.length ? { more: foes } : {}) }, list, foe.id, (id) => { const f = game.fighter(id); return !!f && !f.m.faint && !game.npcs.get(id)?.dead; }); newBeat = false;
+      { name: npc?.s.as ?? npc?.def.name ?? foe.name, pic: who?.character ? heroPic(who) : sage || npc?.def.tags?.includes("大聖") ? "h-dasheng-m" : `p-${whoOf({ ...(npc?.def ?? C.npcs.get(foe.id)!), ...(npc?.s.as ? { name: npc.s.as } : {}) })}`, share: duel.his, word: healthWord(foe.m.qi), form: his, beats: !!mine && !!his && BEATS[his] === mine, windup: !!foe.m.windup, down: !!foe.m.faint, ap: foe.m.ap ?? 40, pace: paceOf(foe), arts: artsOf(foe), side: team.get(foe.id), ...(foes && !ring.length ? { more: foes } : {}) }, list, foe.id, (id) => { const f = game.fighter(id); return !!f && !f.m.faint && !game.npcs.get(id)?.dead; }); newBeat = false;
     paperBtn.hidden = !(m.skills[SIGIL_ART]?.lv) || !p.inventory[SIGIL_PAPER] || !!p.dream && p.dream.page !== 0 || !!sage; if (paperBtn.hidden && padOpen()) closePad(); paperBtn.textContent = tr("符"); paperBtn.classList.toggle("on", !!sigilOn(game, m));
     return;
   }
@@ -2039,6 +2041,7 @@ function onEventIn(e: SessionEvent): void {
         if (a.type === "report") window.setTimeout(remindBackup, 4000);
         if (a.type === "create" || a.type === "admit") { finishCreation(); return; }
         if (a.type === "retire") { save(); startWizard(); return; }
+        if (a.type === "last" && a.op === "yes") { save(); lastGone(); return; }
         if (a.type === "dream") { showRoom(); showMain(); dreamOver(); if (a.op === "start" && !me().dream) dreamOver(); }
         if (a.type === "move" || a.type === "scene") showRoom(); else { drawMap(); refreshHere(); }
         showEvents(e.events);
@@ -3292,6 +3295,24 @@ function playPage(s: SagaDef, ch: number, i: number, came = "", plain = false, p
   else for (const [n, [say, then]] of beat!.ways.entries()) offer(tr(say), () => { ways.remove(); const did = para(tr(say), "saga-did"); playPage(s, ch, i + 1, tr(then), false, [...body.filter((x) => x !== ways), did], n); requestAnimationFrame(() => { const b = $("sagaBody"); b.scrollTop += did.getBoundingClientRect().top - b.getBoundingClientRect().top - 52; }); });
   body.push(ways); showSagaSheet(tr("《{0}》・夢中", tr(s.name)), body, [sagaButton(tr("‹ 醒來"), "", () => readSaga(s.id, ch, coming === actKey(s, ch)))]);
 }
+/** What one has understood, in one's own words; then the four (rules/laststep.ts). */
+function ownWords(go: () => void): void {
+  menuTitle = tr("你悟了什麼"); sheetResult = ""; popNote = tr("你修了一生，到底悟了什麼？用自己的話說，最多 {0} 個字。", WU_MAX);
+  let said = false; const box = wizField(tr("我悟了……"), WU_MAX, true, (v) => { if (said || !v.trim()) return; said = true; act({ type: "last", player: ME, op: "say", text: v }); if (me().martial?.wu) go(); });
+  setChips([back]); $("popChips").prepend(box); box.classList.add("own"); box.querySelector("button")!.textContent = tr("說出來");
+}
+/** 最後一步: open until it is answered. 是 is asked three times (owner 2026-12-30: 「要三思」), and the last time wants one's name written down; neither way is the black one. */
+function lastPage(asked = 0): void {
+  const p = me(), name = p.character!.name, text = asked < 3 ? tr(LAST_ASKS[asked]!) : tr(LAST_THIRD), body: HTMLElement[] = text.split("\n\n").map((t) => sagaEl("div", "note-text saga-text", t));
+  if (!asked && mode === "local") body.push(sagaEl("div", "note-meta", tr("（想留個底，先選「否」，到 ☰ 的設定裡「備份」。選了「是」，遊戲不會替你留。）")));
+  const no = sagaButton(asked ? tr("否，我回去") : tr("否，回青石鎮"), "", () => { act({ type: "last", player: ME, op: "no" }); $("sagaSheet").hidden = true; showRoom(true); showMain(); });
+  if (asked < 3) { showSagaSheet(tr("最後一步"), body, [no, sagaButton(asked ? tr("是，我要走") : tr("是"), "", () => lastPage(asked + 1))]); return; }
+  const box = document.createElement("input"); box.className = "note-input"; box.maxLength = 16; box.placeholder = name; box.setAttribute("aria-label", tr("你的名字")); body.push(box);
+  const yes = sagaButton(tr("踏出去"), "fight", () => { act({ type: "last", player: ME, op: "yes", confirm: box.value.trim() }); }); yes.disabled = true; box.oninput = () => { yes.disabled = box.value.trim() !== name; };
+  showSagaSheet(tr("最後一步"), body, [no, yes]);
+}
+/** Nothing is left but the snow; then somebody else is born. */
+function lastGone(): void { for (const el of [logEl, liveEl]) el.replaceChildren(); startWizard(); showSagaSheet("", LAST_GONE.split("\n\n").map((_, i) => sagaEl("div", "note-text saga-text", tr(LAST_GONE).split("\n\n")[i] ?? "")), [sagaButton("……", "", () => { $("sagaSheet").hidden = true; })]); }
 /** One answer of the book of lives. */
 function lifeLines(k: string, n: number, further = LIVES[k]![n]!.more?.map((_, i) => i) ?? []): HTMLElement[] {
   const x = LIVES[k]![n]!; return [sagaEl("div", "life-says", tr(x.says)), ...further.flatMap((i) => [sagaEl("div", "note-text saga-did", tr(x.more![i]!.ask)), sagaEl("div", "life-says more", tr(x.more![i]!.says))]), sagaEl("div", "life-later", tr("後人說　{0}", tr(x.later)))];
@@ -3627,7 +3648,7 @@ function mainChips(): Chip[] {
     const st = "tale" in q.goal ? q.goal.tale.stages[act.stage ?? 0] : undefined;
     menuTitle = q.name; const goal = game.goalOf(q, 0, m);
     popNote = [st?.text, st?.text ? goal.replace(st.hint, "").trim() : goal].filter(Boolean).join("\n"); // (what sent one here need not be said once one is here)
-    setChips([...(asks?.act.id === q.id ? [say] : []), ...can.map((x) => { const no = choiceLacks(me().martial!, x.c); const v = swayOf(C.quests.get(x.quest)!, x.c); return { label: x.c.do + (v ? tr("（{0}）", v > 0 ? tr("正氣 +{0}", v) : tr("邪氣 +{0}", -v)) : "") + (no ? tr("（{0}）", no) : x.c.money ? tr("（{0}）", formatMoney(x.c.money)) : ""), cls: no ? "line" : "primary line", onTap: pick(x) }; }),
+    setChips([...(asks?.act.id === q.id ? [say] : []), ...can.map((x) => { if (x.c.own) return { label: x.c.do, cls: "primary line", onTap: () => ownWords(pick(x)) }; const no = choiceLacks(me().martial!, x.c); const v = swayOf(C.quests.get(x.quest)!, x.c); return { label: x.c.do + (v ? tr("（{0}）", v > 0 ? tr("正氣 +{0}", v) : tr("邪氣 +{0}", -v)) : "") + (no ? tr("（{0}）", no) : x.c.money ? tr("（{0}）", formatMoney(x.c.money)) : ""), cls: no ? "line" : "primary line", onTap: pick(x) }; }),
       // a bout with bare hands: everything off with one tap
       ...(can.some((x) => x.c.bare) && (m.wield || m.wear) ? [{ label: tr("收起兵器，脫下護甲"), cls: "primary line", onTap: () => { bareHands(); showMain(); } }] : []), back]);
     taleOpen = { quest: q.id, stage: act.stage ?? 0 };
@@ -3637,6 +3658,8 @@ function mainChips(): Chip[] {
     const q = C.quests.get(x.id);
     if (dareable(q) && !x.dare && !x.progress && !daredSeen.has(q.id) && (dareTerms(game, p, q, 0).odds ?? 0) > 5 && game.npcsAt(p.x, p.y).some((n) => n.def.id === q.giver)) now.unshift({ label: tr("選難度…"), cls: "primary", onTap: () => dareChips(q.id) });
   }
+  if (m.last === "open" && !m.fight) now.unshift({ label: tr("最後一步…"), cls: "primary", onTap: () => lastPage() });
+  else if (m.last === "back" && !m.fight && game.npcsAt(p.x, p.y).some((n) => C.quests.list().some((q) => q.dream && q.giver === n.def.id))) now.unshift({ label: tr("踏出最後一步…"), cls: "primary", onTap: () => { act({ type: "last", player: ME, op: "again" }); lastPage(); } });
   if (m.night && !m.fight) now.unshift(m.night.offer ? { label: tr("夜路・下一里…"), cls: "primary", onTap: nightChips } : { label: tr("接著走夜路"), cls: "primary", onTap: () => run2("take") });
   const dusk = m.fight ? undefined : untilNight(game, p);
   if (dusk !== undefined && mode === "local") now.unshift({ label: restTo ? tr("不等了") : tr("歇到天黑"), cls: restTo ? "fight" : "primary", onTap: () => { if (restTo) stopRepeat(); else restTillDark(); showMain(); } });

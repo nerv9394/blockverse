@@ -30,18 +30,18 @@ test("an old character finds his place in silence, and is not paid for what is b
   assert.equal(Game.load(JSON.parse(JSON.stringify(g.save()))).players.get("p").martial.mainStep, "ping");
 });
 test("whenever a step wants people asked, or more 經驗 first, somebody can be gone to", () => {
-  for (const [exp, upto] of [[600, "ask-wu"], [1_200, "ask-wu"], [2_600, "three"], [4_000, "ping"], [9_000, "ping"], [12_000, "ask-shou"], [20_000, "ask-tong"], [40_000, "mirror"], [70_000, "bench"], [120_000, "ask-dao"], [250_000, "summit"], [350_000, "ask-cheng"], [450_000, "grown"]]) {
+  for (const [exp, upto] of [[600, "ask-wu"], [1_200, "ask-wu"], [2_600, "three"], [4_000, "ping"], [9_000, "ping"], [12_000, "ask-shou"], [20_000, "ask-tong"], [40_000, "mirror"], [70_000, "bench"], [120_000, "ask-dao"], [250_000, "down"], [350_000, "ask-cheng"], [450_000, "grown"], [1_600_000, "summit"]]) {
     const { g, p, m } = hero(exp); m.quests = { ...(m.quests ?? {}), done: {} }; const all = C.main.list(); for (const s of all.slice(0, all.findIndex((x) => x.id === upto))) pass(m, s);
     const now = mainNow(p), ways = mainWays(g, p); assert.ok(ways.length, `${exp} ${now.step.id}`);
     for (const w of ways) { assert.ok(g.questOpen(p, w.quest) && m.exp >= (w.quest.minExp ?? 0), w.quest.id); if (now.quest && !now.short) assert.equal(w.quest.id, now.quest.id); }
   }
 });
-test("enough can be asked before the next chapter's 經驗, and nothing says early whose hands they were", () => {
+test("enough can be asked before the next chapter's 經驗, and the summit stands last", () => {
   const min = (q, s = new Set()) => (!q || s.has(q.id) ? 0 : (s.add(q.id), Math.max(q.minExp ?? 0, q.needs ? min(C.quests.get(q.needs), s) : 0)));
   const all = C.main.list();
   all.forEach((s, i) => { if (!("volume" in s.want)) return; const next = all.slice(i).find((x) => "quest" in x.want), cap = C.quests.get(next.want.quest).minExp ?? 0;
     const can = C.longlife.get(s.want.volume).notes.filter((n) => min(C.quests.get(n.quest)) <= cap && !C.quests.get(n.quest).race); assert.ok(can.length >= s.want.count, `${s.id}: ${can.length}`); });
-  for (const s of all) assert.doesNotMatch(s.say, /三十年後|就是你自己/);
+  assert.equal(all.at(-1).id, "summit");
   const en = new Map(readFileSync("i18n/en.tsv", "utf8").split("\n").map((l) => l.split("\t")));
   for (const x of [...all.flatMap((s) => [s.name, s.say]), ...C.parts.list().flatMap((x) => [x.name, x.aim])]) assert.ok(en.get(x.replace(/\n/g, "\\n")), x);
 });

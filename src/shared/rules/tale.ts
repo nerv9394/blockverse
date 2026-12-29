@@ -1,5 +1,6 @@
 // 有頭有尾的任務 (`goal.tale`): an errand told in stages, where one looks about for clues, follows or sees someone through, and
 // chooses; what is chosen decides how it ends (`QuestDef.endings`). Everything is done by tapping what can be done here.
+import { lastBegin } from "./laststep.js";
 import type { Game, Player, Result } from "../game.js";
 import { C } from "../content.js";
 import { actives, dropActive, type ActiveQuest, type QuestDef } from "../quests.js";
@@ -35,6 +36,8 @@ export interface TaleChoice {
   /** It comes to blows with this one (an NPC with `tale`): a bout, not to the death. Won: `text` is told and `to` follows. Lost: `lost`
    *  is told and one may try again. */
   fight?: string;
+  /** The last bout of all (rules/laststep.ts): said first (`own`: in one's own words), then `open`, then the four, one after another. */
+  last?: boolean; own?: boolean; open?: string;
   /** The bout is fought with empty hands and without armour, from the first blow to the last (charms and shoes do not count). */
   bare?: boolean;
   /** No button: it is done by saying one of these words there (a riddle, answered in one's own words; `do` is only its name for the tools). Clues are never asked for. */
@@ -206,6 +209,7 @@ export function choose(g: Game, p: Player, quest: string, n: number): Result {
     const s = g.npcs.get(c.fight), def = C.npcs.get(c.fight)!, no = unfit(m);
     if (!s || s.m?.fight) return { ok: false, message: tr("{0}正和別人動手，等一等。", def.name) };
     if (no) return { ok: false, message: no };
+    if (c.last) return lastBegin(g, p, quest, n, c);
     if (c.bare && clad(m)) return { ok: false, message: tr("這一場要空手來：先把兵器收起來，護甲也脫了。") };
     s.x = p.x; s.y = p.y; s.m = npcMartial(def); delete s.dead;
     m.trial = { kind: "tale", npc: s.id, n, quest };

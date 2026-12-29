@@ -7,7 +7,7 @@ import type { Action, Game, Player, Result } from "../game.js";
 import { asWritten, said, t as tr } from "../i18n.js";
 import { loreOf, loreTeller, tellLore } from "./lore.js";
 import { gainPot } from "../combat.js";
-import type { Martial } from "../martial.js";
+import { aloof, type Martial } from "../martial.js";
 import { VERSES, WALL_POT } from "../data/verses.js";
 import type { SagaChapter, SagaDef } from "../data/sagas.js";
 
@@ -15,6 +15,21 @@ import type { SagaChapter, SagaDef } from "../data/sagas.js";
 export function nextChapter(g: Game, s: SagaDef, i: number): number {
   while (i < s.chapters.length && !g.world.places.findRoom(s.chapters[i].room)) i++;
   return i;
+}
+
+/** How far one has got with a chapter (owner 2026-12-29: 「每一回都有相關任務，完成話本才會標完整完成，否則只是已讀」): it is complete when its errands are done. Counted are those he has done and those
+ *  he may still do: not one lost, or closed by its opposite, or meant for another race, fate, school or side; of two opposed ones either will do. A chapter with nothing (left) for him to do is complete when it was dreamed. */
+export function chapterMark(g: Game, p: Player, s: SagaDef, i: number): { full: boolean; dreamed: boolean; done: number; of: number } {
+  const c = s.chapters[i]!, m = p.martial, log = m?.quests, did = (id: string): boolean => !!log?.done?.[id], dreamed = !!m?.acts?.includes(actKey(s, i));
+  const facing = (a: string, b: string): boolean => !!C.quests.get(a)?.against?.includes(b) || !!C.quests.get(b)?.against?.includes(a);
+  const mine = (c.quests ?? []).filter((id) => {
+    const q = C.quests.get(id); if (!q) return false; if (did(id)) return true;
+    if (!g.npcs.has(q.giver) || log?.failed?.includes(id) || (q.race && !q.race.includes(p.character?.race ?? "")) || (q.destiny && !q.destiny.includes(p.character?.destiny ?? "")) || (q.mortal && aloof(m))) return false;
+    if (q.family && (m?.master ? C.npcs.get(m.master)?.master?.family : undefined) !== q.family) return false;
+    return !C.quests.list().some((x) => did(x.id) && facing(x.id, id));
+  });
+  const want = mine.filter((id, k) => did(id) || !mine.slice(0, k).some((o) => facing(o, id))), done = want.filter(did).length;
+  return { full: want.length ? done === want.length : dreamed, dreamed, done, of: want.length };
 }
 
 /** `read` chapters of a book as it was in generation `gen`: how many that is now, with the ones written since put in between. One who had

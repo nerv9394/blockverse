@@ -413,6 +413,10 @@ html[lang="en"] .wiz .wizfolk .wizbtn.opt b { font-size: 11px; letter-spacing: 0
 .popup:has(.chip.taking) .popnote { flex: 1 1 auto; min-height: 0; max-height: none; font-size: 15.5px; line-height: 1.5; }
 .popup:has(.chip.taking) { max-height: 90vh; } .popup:has(.chip.taking) > :not(.popnote) { flex: none; }
 /* 親歷: what one may do, one under the other */
+/* a chapter is lived through in a dream: whom one is stays in sight while one reads (owner 2026-12-29) */
+.saga-dream { margin: 14px 0 6px; padding-top: 12px; border-top: 1px dashed var(--muted, currentColor); } .saga-who { font-family: var(--serif); font-size: 18px; line-height: 1.6; color: var(--ochre); margin: 6px 0 4px; }
+.saga-as { position: sticky; top: 0; z-index: 2; font-size: 14px; line-height: 1.5; padding: 6px 0; margin-bottom: 6px; color: var(--ochre); background: var(--desk); border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+.saga-wake { font-family: var(--serif); font-size: 16px; line-height: 1.8; margin: 14px 0 4px; padding-top: 10px; border-top: 1px dashed var(--muted, currentColor); }
 .saga-ways { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 6px; } .saga-ways .chip { width: 100%; min-height: 44px; white-space: normal; text-align: left; line-height: 1.4; }
 
 /* a fire in the open (rules/camp.ts) */

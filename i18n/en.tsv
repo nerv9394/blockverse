@@ -1267,6 +1267,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}見你倒下，嘆了口氣，自己走了。	{0} sees you fall, sighs, and leaves.
 {0}見勢不妙，轉身就走！	{0} sees things going badly and turns to flee!
 {0}託你	{0} asks you
+{0}說著說著，聲音遠了。	As {0} goes on speaking, the voice grows distant. 
 {0}說起《{1}》裡的「{2}」：	{0} speaks of "{2}", from {1}:
 {0}說：{1}	{0} says: {1}
 {0}說：「{1}」	{0} says: "{1}"
@@ -1710,6 +1711,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ‹ 話本	‹ Stories
 ‹ 返回	‹ Back
 ‹ 返回列表	‹ Back to the list
+‹ 醒來	‹ Wake up
 ‹ 開篇	‹ Opening
 ⌨ 再問	⌨ Ask more
 ⌨ 打字	⌨ Type
@@ -1742,6 +1744,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ✓ {0}（辦過了）	✓ {0} (done)
 ✓ 做過了：{0}	✓ Done: {0}
 ✓ 可交差	✓ ready to report
+✓ 完成	✓ Complete
 ✓ 收起{0}	✓ Put away {0}
 ✓ 私訊 {0}	✓ Message {0}
 ✓ 聽過後人怎麼說	✓ Heard what later ages say
@@ -1772,6 +1775,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 、騎牠	 and ride it
 。	.
 《{0}》	{0}
+《{0}》・夢中	{0}: a dream
 《{0}》・親歷	{0}: lived through
 《{0}》第 {1} 回	{0}, chapter {1}
 《三國志》裡沒有桃園，只說劉備待他們兩個「恩若兄弟」，睡也睡在一張床上。桃花是後來說書的人種上去的。	The Records of the Three Kingdoms have no peach garden. They say only that Liu Bei loved the two like brothers, and that they slept in one bed. The blossoms were planted later, by storytellers.
@@ -3887,7 +3891,10 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ・{0}（{1}出，{2}）：	· {0} (from {1}, {2}): 
 ・{0}（{1}）	・{0} ({1})
 ・{0}，座標 {1}	・{0}, at {1}
+・任務 {0}/{1}	, errands {0}/{1}
 ・傳聞：這幾位近來有心事——{0}。	・Rumours: these have something on their minds: {0}.
+・在辦	, in hand
+・完成 {0} 回	, {0} complete
 ・差事：{0}有事找人幫忙。	・Errands: {0} could use some help.
 ・拜師：這幾位也許肯收你——{0}。拜了師，才學得到真正的武功；一次只能有一位師父，不急著決定。	・A master: these might take you in: {0}. Only a master teaches the real arts. You can have but one at a time, so there is no hurry to decide.
 ・故事：《{0}》下一站在{1}，座標 {2}。	・Stories: the next stop of "{0}" is {1}, at {2}.
@@ -3896,7 +3903,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ・裝備：{0}	・Gear: {0}
 ・走過 {0} 回	, {0} lived through
 ・長進 {0}/{1}	, growth {0}/{1}
-・頭一站離這裡約 {0} 步	 · begins about {0} steps from here
+・頭一站離這裡約 {0} 步	 · {0} steps away
 一	1
 一、二、三、四，五。	One, two, three, four, five.
 一、二，一、二。二十把掃帚一起往左，一起往右。你叫一個掃快些，一個掃累了要捶腰，還有一個，專門站著看別人掃。最後那個，大家都搶著要做。	One, two. One, two. Twenty brooms go left together, and right together. You tell one to be quick, and one to be tired and hold his back, and one to do nothing but stand and watch the others. They all want to be that one.
@@ -7252,6 +7259,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你不聽這些人說話：{0}	You're ignoring: {0}
 你不退反進，搶步攻上！	You go forward instead of back, and rush in!
 你丟了盔，丟了甲，還丟了一隻鞋。趙雲回頭看見，說：「鞋子撿回來。」你說太晚了。他笑了，那是你第一次看見他在打仗的時候笑。	You throw off your helmet, your coat of mail, and one shoe. Zhao Yun looks back. "Go and get the shoe." Too late, you say. He smiles. You have never before seen him smile in a battle.
+你也不是{0}，是當時在場的一個人。	and you are not {0} there, but somebody else who was present.
 你也不知道。那孩子走的時候在哭，聽說現在不哭了。不哭，是因為好了，還是因為習慣了？	You do not know. The boy was weeping when he went, and does not weep now, they say. Is that because all is well with him, or because he has grown used to it?
 你也不知道哪裡來的膽子。法師抖得很厲害，嘴裡還在唸經。他拉拉你的衣服，把你拉到他後面去。	Where you had the courage from you do not know. The priest is shaking hard, and still saying his sutra. He tugs at your coat, and pulls you behind him.
 你也不知道好笑什麼。你老伴在屋裡問：「笑什麼？」你說不知道。她也笑了。整個村子，那天傍晚，都在笑。	You do not know what there is to laugh at. "What are you laughing at?" asks your wife indoors. You don't know, you say. And then she laughs too. That evening the whole village was laughing.
@@ -7610,6 +7618,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你坐	you sit
 你坐上了龍椅。殿下的百官跪了一地，卻沒有一個人敢抬頭看你。龐吉笑著第一個喊了萬歲，眼睛裡卻閃著別的光。從今天起，每一天，都會有人來討伐你這個篡位的逆賊。	You sit on the dragon throne. The officials below kneel in rows, yet not one dares raise his head to look at you. Pang Ji is the first to cry "Ten thousand years", smiling, but something else glints in his eyes. From today, every day, someone will come to punish you, the usurping traitor.
 你坐下來。太陽落到兩個牛角中間，停了一下，才下去。	You sit down. The sun sinks between the two horns of the mountain, stops there a moment, and goes down.
+你坐下來歇一歇，眼皮越來越重。夢裡不是今天，是那一天；	You sit down to rest a little, and your eyelids grow heavy. In the dream it is not today, but that day; 
 你坐下來，喝了一口茶。說書先生等你說話，等了很久很久。「不死民！」他終於想起來了，「《山海經》說，其為人黑色，壽，不死。你家裡人，是不是做什麼都特別慢？廣場上那位打拳的老人，倒跟你們是一路。」	You sit down and take a sip of tea. The storyteller waits for you to speak, and waits a long, long time. "The deathless people!" it comes to him at last. "Dark they are, says the old book, and long-lived, and they do not die. Are your family all so slow about everything? The old man who boxes in the square would suit you."
 你坐下來，接過鐵杵，一下，一下。她不問你是誰，你也不問她要磨到什麼時候。太陽落到山後去了，你把鐵杵還給她，好像一點也沒有變細。她卻舉到眼前看了看，很高興：「今天磨了兩個人的份。」	You sit down and take the pestle, stroke, and stroke. She does not ask who you are, and you do not ask her how long it will take. When the sun has gone behind the mountain you give it back, and it does not seem any thinner. But she holds it up to her eye and is very pleased: "Today two people's worth was done."
 你坐了一夜：尊神喝問，你不應；猛虎毒蛇撲來，你不動；大雨雷電，你不驚；夜叉押你妻子來，萬般拷打，她哭著求你說一句話，你仍不語……最後你投生為一個啞女，嫁了人，生了孩兒，丈夫怒你不言，把孩子摔在石上——你心中劇痛，卻咬緊了牙。忽然紫焰穿屋上，大火四起，又倏然而滅。天亮了，你還坐在虎皮上。	You sit all night: a god roars questions at you, and you don't answer; fierce tigers and venomous snakes spring at you, and you don't move; rain, thunder and lightning, and you don't flinch; yakshas drag in your wife and torture her every way, and she weeps and begs you to say one word, and still you are silent... At last you are reborn as a mute girl, marry, bear a child, and your husband, enraged at your silence, dashes the child on a rock; your heart is torn with pain, but you clench your teeth. Suddenly purple flame bursts through the roof, fire rises all round, then all at once dies. It is dawn, and you are still sitting on the tiger skin.
@@ -7674,7 +7683,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你對著墳，把他的名字慢慢念了一遍。江風停了，蘆葦也停了。遠遠的船上，好像有人撥了一下弦，只有一聲，餘音卻很長很長，長得像你要活的日子。你在心裡給那個名字留了一個位子。從今天起，你要記得的人又多了一個。這一次，你不怕了。	Facing the grave you slowly say his name. The river wind stops, and the reeds stop. On a boat far off someone seems to touch a string, one note only, and it rings on and on, as long as the days you have to live. You make room in your heart for the name. From today there is one more for you to remember. This time you are not afraid.
 你對著鏡中千千萬萬個自己，說出了那個字。滿樓的鏡子一齊碎了，像一場大雪落下。耳邊有人大喝一聲，你一驚而醒，原來仍站在萬鏡樓裡，窗外的日色一分也沒有移動。	Facing your thousand thousand selves in the mirrors, you say that word. Every mirror in the tower shatters at once, falling like heavy snow. Someone gives a great shout in your ear, you wake with a start, and you are still standing in the Tower of Ten Thousand Mirrors, the sun outside not moved a hair.
 你就在故事發生的地方。可以回到那一天，親身走一遍（第一次，潛能 +{0}）	You are where it happened. You can go back to that day and live through it (the first time, potential +{0})
+你就在故事發生的地方。可以在夢裡回到那一天，親身走一遍（第一次，潛能 +{0}）	You are where it happened. In a dream you may go back to that day, and live through it (the first time, potential +{0})
 你就在故事發生的地方，可以跟著做一件小事：{0}（第一次做，潛能 +{1}）	You are where the story happened, and can do one small thing they did: {0} (the first time, potential +{1})
+你就站在故事發生的地方。	You stand where it happened.
 你就站在故事發生的地方。再往下，是你自己走進去的。	You stand where it happened. From here on you walk into it yourself.
 你屏住呼吸，無聲無息地向{0}邊走了過去。	Holding your breath, you move silently off to the {0}.
 你已是修道之人，不再過問凡間的兵戈之事。	You walk the road of cultivation now and no longer concern yourself with mortal wars.
@@ -8339,6 +8350,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你站了一會兒。風把一面放倒的旗吹起一角。你發覺手心出了汗。他大概也出了，只是沒有人問。	You stand there. The wind lifts a corner of a flag on the ground. You find that your palms are wet. His were too, probably. Only, nobody asked.
 你站到門前，對著兩張舊畫，不好意思地說：「兩位，讓他進去一下罷。」風把畫紙吹得動了動。你從來沒有跟他們說過話。	You go and stand before the two old pictures. "Gentlemen," you say, rather ashamed, "couldn't you let him in for a moment?" The wind stirs the paper. You had never spoken to them before.
 你站到風口，風從你背上刮過去，像一把冷刀。火苗搖了幾下，慢慢直了起來。丞相的腳步沒有停，可是經過你身邊的時候，慢了一點。	You stand in the gap, and the wind goes over your back like a cold knife. The flame wavers, then slowly stands up straight. The Chancellor does not stop walking, but as he passes you he goes a little slower.
+你站在一旁，看著事情發生。	and you stand by, and see it happen.
 你站在一面鏡子裡頭。四面八方又都是鏡子，每面鏡子裡各是一個世界：有的照見古人，有的照見未來，有的照見你自己小時候。看得久了，竟分不清哪一個是真的你。	You're standing inside a mirror. On every side there are mirrors again, a world in each: some show the ancients, some the future, some yourself as a child. Look long enough, and you can't tell which is the real you.
 你站在上面，並不覺得滑。騎馬的那個看著你，看了很久。他走了十四年，你想，怎麼到了這裡，反而不敢了。	You stand upon it, and do not find it slippery. The one who rode looks at you for a long time. He has been walking for fourteen years, you think; and now that he is here he does not dare.
 你站在兩雙腳印旁邊。六十萬人的路，兩個人站得很直。你站了一會兒，也想問一句什麼，還沒有想好。	You stand beside the two pairs of prints. It was a road for six hundred thousand, and two stood in it very straight. After a while you would like to ask something, too. You have not worked it out yet.
@@ -8731,6 +8743,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你醉醺醺地走錯了路……	You stagger drunkenly the wrong way...
 你醒了很久了。他第一次來，你在崔州平家裡下棋；第二次來，你在江上的小船裡；第三次，他站在階下，你臉朝著牆，數著他的呼吸，數到一千就不數了。這個人四十七歲，半輩子都在逃，連一塊自己的地方也沒有。天下比他強的人很多。可是他們沒有一個人會站在那裡等。	You had been awake for a long time. When he first came you were playing chess at Cui Zhouping's; the second time you were in a boat on the river. The third time he stood below the steps, and with your face to the wall you counted his breaths, and at a thousand you stopped counting. He is forty-seven, half his life has been flight, and he has not a foot of ground of his own. Many in the world are stronger than he. Not one of them would have stood there and waited.
 你醒著。	You are awake.
+你醒過來。你還是{0}，還在{1}。	You wake. You are {0} again, and still at {1}.
 你重新擺好了架子。	You have your guard up again.
 你重新聽{0}說話。	You listen to {0} again.
 你量了三次，三次都不一樣。後來你對棒子說：「老哥，別動。」第四次，它就不動了。	You take them three times, and three times they are different. "Hold still, old brother," you say to the staff at last. The fourth time it does.
@@ -9214,6 +9227,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 入夜，再到河岸看看，是誰坐在那裡	After dark, go to the bank again, and see who is sitting there
 入夜，在平頂山的山坡上，拿葫蘆的事問問自己：放，還是不放	After dark, on the slope of Flat-Top Mountain, decide what is to be done with the gourd
 入夜，馬市口的囚車前	After dark, before the prison cart at the horse market
+入夢，回到那一天	Dream of that day
 入夥|上山|拜師|學藝	join|up the mountain|become a disciple|learn
 入川小路	The Road into Shu
 入川的小路。	The path into Shu.
@@ -9589,10 +9603,12 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 再來一根	one more
 再做一次	Do it again
 再到故事發生的地方（座標 {0}），回到那一天，親身走一遍	Then go to where it happened ({0}), back to that day, and live through it
+再到故事發生的地方（座標 {0}），在夢裡回到那一天，親身走一遍	Go to where it happened (coordinates {0}); there, in a dream, you may go back to that day and live through it
 再告	once more
 再告一次	Bring your case once more
 再問 AI	Ask the AI too
 再問問那位拄拐杖的老人	Ask the old man with the stick
+再夢一次	Dream it again
 再往前就是成都平原。	Beyond lies the plain of Chengdu.
 再往前走一段	Walk on a little farther
 再往前走，他說不定在前面等你	Go on. He may well be waiting ahead
@@ -12330,7 +12346,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 在號舍裡一言不發，把文章做完	In the examination cell, say not a word until the essay is done
 在袁術營前數一數糧堆	Count the grain stacks at Yuan Shu's
 在西岐邊上等老侯爺回家的鄉老	a village elder who waits on the border of Xiqi for the old earl
-在說書先生那裡選一部書開始追讀，然後照著指引一回一回走過去，到了就能讀。不用接任務，也不影響別的事。	Pick a book at the storyteller's to start following it, then walk from chapter to chapter as the hints lead; each one opens when you get there. No errands needed, and nothing else is affected.
+在說書先生那裡選一部書開始追讀，然後照著指引一回一回走過去，到了就能讀。只看故事，不用接任務；把一回的任務辦好，那一回才標「✓ 完成」。	Pick a book at the storyteller's to start following it, then walk from chapter to chapter as the hints lead; each one opens when you get there. For the story alone no errands are needed; a chapter is marked "✓ Complete" when its errands are done.
 在路中間站一會兒	Stand in the middle of the road
 在路口做一個記號	leave a mark at the turning
 在路口站一站，往兩邊看	Stand at the fork and look both ways
@@ -12907,11 +12923,15 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 夢	dream
 夢|車中猴|禾中走	Dream|Monkey in the cart|Walking in the grain
 夢|雪|槍	dream|snow|spear
+夢中・你在一旁看著	Dreaming: you stand by and watch
+夢中・你是{0}	Dreaming: you are {0}
 夢回那一戰	Dream it again
 夢狼	The Dream of Wolves
 夢裡是飄上去的。這一回，是走上去的。	In the dream one came floating up. This time one walked.
 夢裡的人	One in a Dream
 夢裡的猴子	Monkey in a dream
+夢裡，你是{0}。	In the dream you are {0}.
+夢過	Dreamed
 夢醒了，師父還坐在樹下，太陽沒有動過。走到秋天，他們到了一座城，城裡有和尚戴著枷。	He woke, and his master still sat under the tree, and the sun had not moved. By autumn they came to a city, where there were monks in cangues.
 夥計上茶時，總把窗子順手關小一點。	Each time he brings tea he pulls the window a little closer to.
 夥計低聲道：「船就停在那兒。她一層一層打開給大家看，看一層，丟一層。岸上的人都在喊可惜，沒有一個人喊的是她。」	"The boat lay just there," he says softly. "She opened it tray by tray for all to see, and threw in each as they saw it. Everyone on the bank cried out what a pity. Not one of them meant her."
@@ -15482,6 +15502,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 已經在攻打了。	Already attacking.
 已經有人跟著你了，先請他回去吧。	Someone is already with you; send them home first.
 已經離開房間。	You've left the room.
+已讀	Read
 已開啟	on
 已開啟，正在叫醒 AI……過幾秒就好。	On, and waking the AI... it takes a few seconds.
 已開啟：我看不懂你打的內容時，會用這台裝置裡的 Chrome AI 自動轉成指令。	On: when I can't understand what you type, this device's Chrome AI will turn it into a command automatically.
@@ -26579,6 +26600,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 聽趕路的人說，還有這些地方你沒記過（你在 {0}）：	Travellers say there are these that are not in it yet (you are at {0}):
 聽路邊的孩子唱歌	Listen to the children singing by the road
 聽過當事人的話，就能回到那一天，親身走一遍	Once you have heard someone who was there, you can go back to that day and live through it
+聽過當事人的話，就能在夢裡回到那一天，親身走一遍	When you have heard someone who was there, you may go back to that day in a dream, and live through it
 聽那個聲音走遠	Listen to it go
 聽那兩個妖精招供	Listen to the two confess
 聽那首歌	Listen to the song
@@ -28078,6 +28100,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 親手試一試：到了這裡才行（座標 {0}）	Try it yourself: only on the spot (at {0})
 親歷這一回	Live this chapter
 親歷這一回（不必，讀過就算）	Live this chapter (only if you like; reading it is enough)
+親歷這一回（隨你）	Live this chapter (if you like)
 親歷這一回（隨你，親歷過才算走過）	Live this chapter (if you like; only then does it count as lived through)
 親眼看見	own eyes
 覺得不對，想溜	Feel that it's wrong, and slip away
@@ -28238,7 +28261,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 話帶到了	The message is delivered
 話才出口，樓角一張桌上有人輕輕笑了一聲。你回頭看時，只剩一碟吃得乾乾淨淨的魚骨頭，排成一隻老鼠的樣子，底下壓著一錠足夠付三頓飯的金子。	The words are hardly out when someone laughs softly at a corner table. When you look round there is only a dish of fish bones picked clean, laid out in the shape of a rat, and under it a piece of gold enough to pay for three dinners.
 話本	Stories
-話本 saga：只想看故事的話，到茶館找說書先生，選一部書（水滸、三國、西遊、封神、三俠五義）開始追讀，照著提示一回一回走過去，到了故事發生的地方就能讀到那一回，每一回都寫明座標（從青石鎮廣場算起，例如「西 120・北 35」；打開地圖，左上角就是你自己的座標），自己找路過去。不用接任務、不用解謎，也不影響別的事。按「任務」→「話本」看讀到哪裡、重讀讀過的。	Stories (saga): if you only want the tale, find the storyteller at the teahouse, pick a book (Water Margin, Three Kingdoms, Journey to the West, Investiture of the Gods, Seven Heroes and Five Gallants) and start following it. Walk from chapter to chapter as the hints lead: where each part of the story happened, you can read it. Each chapter gives its coordinates, counted from the square of Qingshi Town (such as "W 120 · N 35"); open the map and your own coordinates are in its top-left corner, and find your own way. No errands, no riddles, and nothing else is affected. Quests → Stories shows how far you have read and lets you read again.
+話本 saga：只想看故事的話，到茶館找說書先生，選一部書（水滸、三國、西遊、封神、三俠五義）開始追讀，照著提示一回一回走過去，到了故事發生的地方就能讀到那一回，每一回都寫明座標（從青石鎮廣場算起，例如「西 120・北 35」；打開地圖，左上角就是你自己的座標），自己找路過去。到了那裡，還可以在夢裡回到那一天走一遍。只想看故事的，讀過就好，也不影響別的事；把那一回的任務辦好，目錄上才會標「✓ 完成」。按「任務」→「話本」看讀到哪裡、重讀讀過的。	Stories (saga): if you only want the tale, find the storyteller at the teahouse, pick a book (Water Margin, Three Kingdoms, Journey to the West, Investiture of the Gods, Seven Heroes and Five Gallants) and start following it. Walk from chapter to chapter as the hints lead: where each part of the story happened, you can read it. Each chapter gives its coordinates, counted from the square of Qingshi Town (such as "W 120 · N 35"); open the map and your own coordinates are in its top-left corner, and find your own way. There you may also go back to that day in a dream. If you only want the story, reading is enough, and nothing else is affected; when the errands of a chapter are done as well, the contents mark it "✓ Complete". Quests → Stories shows how far you have read and lets you read again.
 話本…	Stories…
 話說天下大勢，分久必合，合久必分。東漢末年，群雄並起，劉備、曹操、孫權各據一方。這部書從諸侯討伐董卓說起。	It is said that the empire, long divided, must unite, and long united, must divide. At the end of the Eastern Han, warlords rose everywhere, and Liu Bei, Cao Cao and Sun Quan each held a part of the land. The book begins when the lords marched against Dong Zhuo.
 話還沒有說完，人叢裡鑽出一個大漢，睜著眼罵：「哪裡來的囚徒，敢滅俺揭陽鎮的威風！我已經吩咐了，誰也不許賞他，你偏來逞能！」你後來才知道他叫穆春，你來的時候，沒有先去拜見他。	It is not out of your mouth when a big fellow pushes through the crowd, glaring. "Where's this convict from, who dares put Jieyang Town to shame? I'd given orders that nobody was to pay him, and you must show off!" His name was Mu Chun, you learned later. When you came here you had not called on him first.
@@ -33248,6 +33271,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （{0}要到{1}那裡換，一塊 {2}。）	 ({0} can be had from {1}, at {2} each.)
 （{0}說過的話，你還記得。）	(You remember what {0} told you.)
 （{0}）	 ({0})
+（✓ 都辦好了，這一回完成了）	 (✓ all done: this chapter is complete)
 （《{0}》第 {1} 回・{2}：你親手試過了，潛能 +{3}）	({0}, chapter {1}, {2}: you have tried it yourself, potential +{3})
 （《{0}》第 {1} 回・{2}：你跟著做了一遍，潛能 +{3}）	({0}, chapter {1}, {2}: you did as they did, potential +{3})
 （《長生錄》{0}：{1}）	(Book of Long Life, {0}: {1})
@@ -33359,12 +33383,14 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （說書先生講到：「{0}」）	(The storyteller had got as far as: "{0}")
 （誰也不認，見人就咬！）	(It knows neither side, and bites whoever is near!)
 （讀了只是讀了。親歷那一回，或者把那一回的任務辦好，才算走過。）	(To have read a chapter is only to have read it. Live through it, or finish its errand, and it counts as lived through.)
+（讀過、夢過，都只是已讀。把那一回的任務辦好，才算完成；沒有任務的，夢過就算。）	(Read or dreamed, a chapter is only read. It is complete when its errands are done; where there is none, when it was dreamed.)
 （變陣時陣腳有些亂。兵法到 {0} 級就不亂了）	(Forming anew, the ranks are a little disordered. At level {0} of the Art of War they no longer are)
 （豎起毛，朝對面齜牙。）	(Hackles up, teeth bared at the other side.)
 （賺了{0}）	 ({0} made)
 （走路中）{0}	(walking) {0}
 （走過這一回，潛能 +{0}）	(You have lived through this chapter: potential +{0})
 （路上有人數著步子走過去：「一、二、三、四、六。」{0}）	(Someone goes by on the road counting his steps: "One, two, three, four, six." {0})
+（辦好 {0}/{1}，全部辦好，這一回才算完成）	 ({0}/{1} done; the chapter is complete when all are)
 （這一仗不照「{0}」的規矩，「{1}」不算辦成。）	(That fight did not keep to the {0} terms, so "{1}" is not done.)
 （這一招$n已經見過，有了防備）	($n has seen this one, and is ready for it)
 （這份人情，記在你的俠名上了。正邪 −{0}）	(This favour is charged to your name for gallantry. Righteousness −{0})

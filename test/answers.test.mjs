@@ -1,5 +1,5 @@
 import test from "node:test";
-import { actKey, witnessSays, witnesses } from "../dist/shared/rules/saga.js";
+import { actKey, chapterMark, witnessSays, witnesses } from "../dist/shared/rules/saga.js";
 import { PLAYS } from "../dist/shared/data/plays.js";
 import { LATER, WITNESS } from "../dist/shared/data/witness.js";
 import assert from "node:assert/strict";
@@ -112,4 +112,18 @@ test("no inn, teahouse, smithy or shop stands without anybody (owner 2026-12-27:
   const g = new Game("shops", CURRENT_GEN), shop = new Set(["inn", "bank", "store", "smithy", "teahouse", "herbshop", "pawnshop"]), held = new Set([...g.npcs.values()].map((n) => g.world.placeAt(n.x, n.y)?.room)), empty = [];
   for (const p of C.places.list()) for (const l of Object.values(p.legend)) if (l.room && shop.has(l.tile) && !held.has(l.room) && g.world.places.findRoom(l.room)) empty.push(l.room);
   assert.deepEqual([...new Set(empty)], []);
+});
+
+test("a chapter is complete when its errands are done, and only read before that (owner 2026-12-29: 「每一回都有相關任務，完成話本才會標完整完成，否則只是已讀」)", () => {
+  const g = new Game("mark", CURRENT_GEN); g.addPlayer("p", "p"); g.apply({ type: "create", player: "p", name: "阿試", race: "human", gender: "male", roll: 5, total: true }, 0);
+  const p = g.players.get("p"), m = p.martial; m.quests ??= { list: [], done: {} }; m.quests.done ??= {}; m.acts ??= [];
+  let whole = 0;
+  for (const s of C.sagas.list()) s.chapters.forEach((c, i) => {
+    m.quests.done = {}; m.acts = []; const k = chapterMark(g, p, s, i); assert.ok(!k.full && k.done === 0, `${c.title}: nothing done yet`);
+    m.acts = [actKey(s, i)]; assert.equal(chapterMark(g, p, s, i).full, k.of === 0, `${c.title}: a dream is not an errand`);
+    // every errand it counts can be done, and then it is complete; of two opposed ones either will do
+    for (const id of c.quests ?? []) { if (chapterMark(g, p, s, i).full) break; const facing = C.quests.list().some((x) => m.quests.done[x.id] && (x.against?.includes(id) || C.quests.get(id).against?.includes(x.id))); if (!facing) m.quests.done[id] = 1; }
+    assert.ok(chapterMark(g, p, s, i).full, `${c.title}: complete at last`); whole++;
+  });
+  assert.ok(whole > 480);
 });

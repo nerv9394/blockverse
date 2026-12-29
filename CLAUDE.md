@@ -31,7 +31,7 @@ This file holds the rules. The details are in docs/; read the one you need befor
 - Stories and riddles never gate progress. Hints, not answers: a hint never spells a riddle out. But whom to ask, with which word, and which chapter to look up are told straight (rules/whom.ts, owner 2026-12-27). An errand whose people tell little of what went before has its story in data/before.ts (tested). Newcomers are helped, the rest is
   for finding out.
 - Status 2026-12-28: 564 errands, and every one of the 486 chapters of the fifteen 話本 has something to do: an errand, or a small thing done on the
-  spot (`act`). Do not write errands only to fill a count. A chapter's room must be reachable without doing any errand.
+  spot (`act`). The owner wants an errand for every chapter (2026-12-29: 「每一回都有相關任務」): a chapter is complete only when its errands are done (`chapterMark`, rules/saga.ts); 201 have none yet, written book by book, each its own idea and never two alike. A chapter's room must be reachable without doing any errand.
 
 ## Rules of the code
 - `src/shared/` is pure TypeScript with all the rules: no DOM, storage, network, clock or `Math.random`. `src/client/` is only the UI.

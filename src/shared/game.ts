@@ -51,6 +51,7 @@ import { journeyTick, noteStation, travelRules } from "./rules/travel.js";
 import { allyRules, allyTick, part, ALLY_HEALS, allyFell } from "./rules/ally.js";
 import { loseThrone, takeThrone, throneDay, throneRules } from "./rules/throne.js";
 import { newRoad } from "./rules/roads.js";
+import { guestRules } from "./rules/guests.js";
 import { sellStuff, soundMarket, takesStuff } from "./rules/stuff.js";
 import { forageRules, oilTick, restAt, stove } from "./rules/forage.js";
 import { tread } from "./rules/atlas.js";
@@ -95,6 +96,7 @@ export type Action =
   | { type: "sleep"; player: string }
   /** Light a fire where one stands, or feed it (rules/camp.ts). */
   | { type: "campfire"; player: string }
+  | { type: "guest"; player: string; n: number }
   /** Stop 打坐 / 吐納 (and, later, fighting). */
   | { type: "halt"; player: string }
   /** Sent by the host when a guest's link breaks or comes back (never by guests). */
@@ -1565,7 +1567,7 @@ export class Game {
         return { ok: true, message: `+${r.output.count} ${C.items.get(made)?.name}${notes.length ? `\n${notes.join("\n")}` : ""}` };
       }
     }
-    return awayRules(this, p, a) ?? forageRules(this, p, a) ?? itemRules(this, p, a) ?? gearRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? tradeRules(this, p, a) ?? sigilRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? beastRules(this, p, a) ?? campRules(this, p, a) ?? throneRules(this, p, a) ?? sagaRules(this, p, a) ?? recallRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
+    return awayRules(this, p, a) ?? forageRules(this, p, a) ?? guestRules(this, p, a) ?? itemRules(this, p, a) ?? gearRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? tradeRules(this, p, a) ?? sigilRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? beastRules(this, p, a) ?? campRules(this, p, a) ?? throneRules(this, p, a) ?? sagaRules(this, p, a) ?? recallRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */

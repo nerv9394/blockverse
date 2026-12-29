@@ -854,6 +854,9 @@ No ride to the next chapter: the player walks. `data/forage.ts`, `rules/forage.t
 - 16 recipes, some `fire: true` (one's own fire or a stove). `ItemDef.oil`: rubbed on the weapon before a fight, more harm to 妖怪 / 野獸 / 鬼 / 賊 and 惡霸 for 150 heartbeats (`Martial.oil`, one at a time). The best want several regions (山河佩: five). A recipe is thought of only when all its wild things have been met (`knows`); 山野圖誌 (`Martial.wild`, in 遊歷錄) keeps them, the first of each gives 經驗.
 - What is made sells for less than twice what goes into it (tested). New wild things: one more line in WILD_ITEMS, a region or an hour, and a use.
 
+### 同宿的人 (2026-12-29)
+`data/guests.ts`, `rules/guests.ts`, tested in test/guests.test.mjs: at a place to rest there is somebody by the fire six times in ten, by the seed, the place and the turn; twenty of them, our own stories, some only where they belong (`at`). One answers in one of two ways, neither the right one. The first meeting gives a little 經驗 and 潛能, and some leave a wild thing, 正氣 or word of what a region is short of (`news`). Nobody comes twice; 同宿錄 (`Martial.guests`, in 遊歷錄) keeps a line of each. A new one: one more record, and its seven English lines.
+
 ## 獸穴: beasts all over the country (owner 2026-12-27: 「狗出現的地方太少？其他也是」)
 `data/dens.ts` (kinds by region, near the first town by distance) and `rules/dens.ts`: blocks of 8 cells, 55 in 100 of them a kind's ground by the seed. Bodies (`den-<kind>-<n>`, `NpcDef.den`) enter `Game.npcs` only near a player and leave after him; one killed or tamed leaves its place empty 240 heartbeats. They never attack first, teach 40% of the one of the book, drop the same, count for errands (`countsAs`) and can be tamed (`kindOf`).
 

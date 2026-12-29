@@ -23,6 +23,8 @@ export function restAt(g: Game, x: number, y: number): string | undefined {
   const c = g.world.placeAt(x, y) ? null : g.world.wildAt(x, y); if (!c) return undefined;
   const [, id, room] = c.room.split("-"); const r = RESTS[id!]; return r && r.room === room ? tr(r.name) : undefined;
 }
+/** Which of the small sights it is (a key of RESTS), if one may rest on this cell. */
+export const restKind = (g: Game, x: number, y: number): string | undefined => (restAt(g, x, y) ? g.world.wildAt(x, y)!.room.split("-")[1] : undefined);
 /** What lies on this cell now. */
 export function findOn(g: Game, x: number, y: number): string | undefined {
   if (inPocket(y) || (g.searched.get(`w:${x},${y}`) ?? -Infinity) > g.time) return undefined;

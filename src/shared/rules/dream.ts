@@ -77,17 +77,21 @@ function turn(g: Game, p: Player): void {
 function rest(g: Game, p: Player): void {
   for (const id of [p.martial?.trial?.kind === "dream" ? p.martial.trial.npc : undefined, p.dream?.sage?.npc]) { const s = id ? g.npcs.get(id) : undefined; if (s) { delete s.m; delete s.as; delete s.arms; const h = g.homeOf(C.npcs.get(s.id)!); if (h) { s.x = h.x; s.y = h.y; } } }
 }
+/** Is this one in somebody's dream already? */
+const busyIn = (g: Game, id: string): boolean => [...g.players.values()].some((x) => x.dream?.sage?.npc === id || (x.martial?.trial?.kind === "dream" && x.martial.trial.npc === id));
 /** 齊天大聖 bursts in, strikes the one and then the other, and it is over. True when it is. */
 function spoilt(g: Game, p: Player, old: NonNullable<ReturnType<Game["npcs"]["get"]>>): boolean {
   const d = p.dream!, m = p.martial!, him = old.m!;
   if (!d.sage) {
-    const s = [...g.npcs.values()].find((x) => x.id.startsWith("mengsheng-") && !x.m?.fight); if (!s) return true;
+    const s = [...g.npcs.values()].find((x) => x.id.startsWith("mengsheng-") && !x.m?.fight && !busyIn(g, x.id)); if (!s) return true;
     d.sage = { npc: s.id, at: g.time }; dress(s, C.npcs.get(s.id)!, 9_000_000, C.skills.get("houquangun")!, tr(DREAM_SAGE)); s.arms = { ...s.arms!, name: tr(SAGE_STAFF), damage: 90 }; s.x = p.x; s.y = p.y; delete s.dead; s.m!.pfCool = 999; s.m!.fight = { target: old.id, kill: false };
   }
-  const n = g.time - d.sage.at, sage = g.npcs.get(d.sage.npc)!; if (SAGE_SAYS[n]) g.emit({ to: p.id, text: tr(SAGE_SAYS[n]) });
+  const n = g.time - d.sage.at, sage = g.npcs.get(d.sage.npc); if (!sage?.m) return true; // (two dreams at once: the other one took him away, found by tools/fuzz.mjs 2026-12-29)
+  sage.m.fight ??= { target: old.id, kill: false };
+  if (SAGE_SAYS[n]) g.emit({ to: p.id, text: tr(SAGE_SAYS[n]) });
   // both stand till it is their turn, and nobody falls before it
   delete him.windup; delete him.stun; delete m.stun; him.ap = m.ap = g.npcs.get(d.sage.npc)!.m!.ap = -500; delete m.faint; delete him.faint; m.fight = { target: d.sage.npc, kill: false }; him.fight = { target: d.sage.npc, kill: false }; m.qi.cur = Math.max(m.qi.cur, m.qi.max * 0.2); him.qi.cur = Math.max(him.qi.cur, him.qi.max * 0.2);
-  const a = g.fighter(sage.id)!, hit = (at: string, text: string): void => { const f = g.fighter(at)!; f.m.qi.cur = Math.floor(f.m.qi.max * 0.04); sage.m!.fight = { target: at, kill: false }; g.fightText(a, f, tr(text).replace(/\$w/g, tr(SAGE_STAFF)), { name: tr("一棒兩個"), form: "gang", grade: 4, hits: 1 }, { form: "gang", name: tr(SAGE_STAFF), end: "hit", by: "", grade: 4 }); };
+  const a = g.fighter(sage.id), hit = (at: string, text: string): void => { const f = g.fighter(at); if (!a || !f) return; f.m.qi.cur = Math.floor(f.m.qi.max * 0.04); sage.m!.fight = { target: at, kill: false }; g.fightText(a, f, tr(text).replace(/\$w/g, tr(SAGE_STAFF)), { name: tr("一棒兩個"), form: "gang", grade: 4, hits: 1 }, { form: "gang", name: tr(SAGE_STAFF), end: "hit", by: "", grade: 4 }); };
   if (n === 1) hit(old.id, SAGE_BLOWS[0]); if (n === 3) hit(p.id, SAGE_BLOWS[1]);
   return n >= SAGE_BEATS;
 }

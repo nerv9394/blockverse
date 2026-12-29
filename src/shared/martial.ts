@@ -51,6 +51,8 @@ export interface Martial {
   /** 山野圖誌: the wild things one has found (rules/forage.ts), and what is rubbed on the weapon now. */
   wild?: string[];
   oil?: { id: string; left: number };
+  /** 同宿錄: whom one has met at the places to rest (rules/guests.ts). */
+  guests?: string[];
   /** 遊歷: places one has been to, by name (rules/roads.ts). */
   roads?: string[];
   /** Ground walked, in squares (rules/atlas.ts), and whether one has the map of the whole 江湖. */

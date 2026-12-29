@@ -59,3 +59,8 @@ test("夢: there is yellow paper in the dream, and nothing of it stays", async (
   const { packed } = await import("../dist/shared/rules/sigil.js"), { MARKS } = await import("../dist/shared/data/sigils.js"), { g, p, act } = begin(), had = { ...p.inventory }; act({ type: "dream", op: "start" }); act({ type: "dream", op: "next" });
   const r = act({ type: "sigil", op: "draw", path: packed([MARKS[0].line.map(([x, y]) => [x * 0.6 + 15, y * 0.6 + 15])]) }); assert.ok(r.ok, r.message); assert.ok(g.fighter(p.id).harm > 20); act({ type: "dream", op: "wake" }); assert.deepEqual(p.inventory, had); assert.equal(p.martial.sigil, undefined); assert.equal(p.martial.skills.fuwen, undefined);
 });
+test("夢: two dreams at once cannot take each other's great sage away and stop the world (tools/fuzz.mjs, 2026-12-29)", () => {
+  const a = begin(), b = begin(a.g, "q"); for (const x of [a, b]) { x.act({ type: "dream", op: "start" }); x.act({ type: "dream", op: "next" }); }
+  for (let i = 0; i < 60 && !(a.p.dream?.sage && b.p.dream?.sage); i++) a.tick(); assert.ok(a.p.dream?.sage && b.p.dream?.sage); assert.notEqual(a.p.dream.sage.npc, b.p.dream.sage.npc);
+  delete a.g.npcs.get(a.p.dream.sage.npc).m; for (let i = 0; i < 12; i++) a.tick(); assert.ok(!a.p.martial.fight);
+});

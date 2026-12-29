@@ -66,6 +66,8 @@ import { threadNext } from "../shared/rules/longlife.js";
 import { nextRoads, roadsOf } from "../shared/rules/roads.js";
 import { FIND_REACH, findOn, findsNear, growsWhere, isRare, knows, restAt, restOnWay, restsIn, stove } from "../shared/rules/forage.js";
 import { LAND } from "../shared/data/land.js";
+import { GUESTS, type Guest } from "../shared/data/guests.js";
+import { guestHere } from "../shared/rules/guests.js";
 import { WILD_ITEMS } from "../shared/data/forage.js";
 import { RARE_LEVEL, kindsOf, regionAt, stuffFor, stuffNews, stuffPrice, stuffSum, takesStuff } from "../shared/rules/stuff.js";
 import { atlasOf, coordsOf, goalsOf, type Goal, type Mark } from "../shared/rules/atlas.js";
@@ -714,7 +716,7 @@ function hereSig(): string {
   const folk = game.npcsAt(p.x, p.y).map((n) => n.def.id).sort().join(",");
   const others = [...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y && o.character && !o.gone).map((o) => `${o.id}${o.stand ? "=" : o.away ? "~" : ""}`).sort().join(",");
   const pile = JSON.stringify(game.ground.get(`${p.x},${p.y}`) ?? {});
-  return `${p.x},${p.y}|${folk}|${others}|${pile}|${fireAt(game, p.x, p.y) > 0}|${findsNear(game, p.x, p.y, 5).map((f) => f.item + f.x).join()}`;
+  return `${p.x},${p.y}|${folk}|${others}|${pile}|${fireAt(game, p.x, p.y) > 0}|${findsNear(game, p.x, p.y, 5).map((f) => f.item + f.x).join()}|${guestHere(game, p)?.id ?? ""}`;
 }
 function refreshHere(): void {
   if (!me()?.character || wizard || walkGoal) return;
@@ -821,6 +823,8 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   // what grows close by: a tap gathers it, or walks up to it first
   const wild = (game.world.placeAt(p.x, p.y) ? [] : findsNear(game, p.x, p.y, 5)).filter((f, i, l) => l.findIndex((x) => x.item === f.item) === i).slice(0, 1); // (the nearest is enough: two took two lines)
   if (wild.length) tapRow(tr("路邊有："), wild.map((f) => { const near = Math.max(Math.abs(f.x - p.x), Math.abs(f.y - p.y)) <= FIND_REACH, it = C.items.get(f.item)!; return { text: near ? tr("採{0}", it.name) : tr("{0}（{1}）", it.name, bearing(f.x, f.y)), pin: pinOfItem(it), onTap: () => { if (near) { run("search"); showRoom(true); } else walkTo(f.x, f.y); } }; }), "sys ground");
+  const by = guestHere(game, p);
+  if (by) tapRow(tr("火邊坐著："), [{ text: tr(by.who), onTap: () => guestPage(by) }], "sys ground");
   if (restAt(game, p.x, p.y)) out(tr("這裡有屋頂，也有灶：可以睡一覺，也可以煮東西。"), "sys fire");
   // people: one row, whoever has to do with you first (a thing done to hand in, what an errand seeks, one's master, work to be had), and the rest in a menu of their own. A third
   // name took a second row, and unfolding all of them pushed the words off the page (owner 2026-12-26: 「人物多，資訊變多，同場太亂，要 review」; 2026-12-17: 「人物一多就不好看」).
@@ -1364,6 +1368,17 @@ function threadChips(hou: boolean): void {
   setChips([subBack(() => longChips())]);
 }
 /** 遊歷錄: where one has been and what is left to hear there; of the rest only which way and how far, for finding out. */
+/** Someone at the same fire (rules/guests.ts). */
+function guestPage(x: Guest): void {
+  menuTitle = tr(x.who); popNote = tr(x.text);
+  setChips([...x.ways.map((w, n): Chip => ({ label: tr(w.do), cls: "line", onTap: () => { act({ type: "guest", player: ME, n }); showRoom(true); showMain(); } })), back]);
+}
+/** 同宿錄: those one has met, a line of each. */
+function guestBook(): void {
+  const met = me().martial!.guests ?? []; menuTitle = tr("遊歷錄・同宿錄");
+  popNote = tr("路上歇腳，跟你坐過同一堆火的人：{0}/{1}。荒村、野店、茶亭、烽火臺，不知道今晚誰在。", met.length, GUESTS.length) + met.map((id) => GUESTS.find((x) => x.id === id)).filter((x): x is Guest => !!x).map((x) => "\n" + tr("・{0}：{1}", tr(x.who), tr(x.line))).join("");
+  setChips([subBack(() => roadChips())]);
+}
 /** 山野圖誌: every wild thing, where it grows and what is made of it; of what one has not met only that there is one. */
 function wildChips(): void {
   const m = me().martial!, met = new Set(m.wild ?? []), when = { dawn: tr("天剛亮的時候"), night: tr("夜裡"), rain: tr("下雨的時候") };
@@ -1390,7 +1405,7 @@ function roadChips(page?: "been" | "left"): void {
   const next = nextRoads(game, me(), 3, all), left = been.reduce((n, r) => n + r.stories - r.done, 0);
   popNote = tr("遊歷錄裡記了 {0} 處地方，天下一共 {1} 處。每記一處新地方都長見識，越遠越多。", been.length, all.length)
     + (next.length ? "\n\n" + tr("聽趕路的人說，還有這些地方你沒記過（你在 {0}）：", here) + next.map((r) => "\n" + tr("・{0}，座標 {1}", bearing(r.x, r.y), coordText(r.x, r.y))).join("") : "\n\n" + tr("天下的路，你都走過了。"));
-  setChips([{ label: tr("走過的地方　{0}", been.length), cls: "line", onTap: () => roadChips("been") }, { label: tr("故事未完的地方　{0}", left), cls: "line", onTap: () => roadChips("left") }, { label: tr("山野圖誌　{0}/{1}", me().martial!.wild?.length ?? 0, WILD_ITEMS.length), cls: "line", onTap: wildChips }, ...(nearRest ? [{ label: tr("走到最近的歇腳處：{0}（{1}）", nearRest.name, bearing(nearRest.x, nearRest.y)), cls: "line", onTap: () => { walkTo(nearRest.x, nearRest.y, true); showMain(); } }] : []), subBack(questChips)]);
+  setChips([{ label: tr("走過的地方　{0}", been.length), cls: "line", onTap: () => roadChips("been") }, { label: tr("故事未完的地方　{0}", left), cls: "line", onTap: () => roadChips("left") }, { label: tr("山野圖誌　{0}/{1}", me().martial!.wild?.length ?? 0, WILD_ITEMS.length), cls: "line", onTap: wildChips }, { label: tr("同宿錄　{0}/{1}", me().martial!.guests?.length ?? 0, GUESTS.length), cls: "line", onTap: guestBook }, ...(nearRest ? [{ label: tr("走到最近的歇腳處：{0}（{1}）", nearRest.name, bearing(nearRest.x, nearRest.y)), cls: "line", onTap: () => { walkTo(nearRest.x, nearRest.y, true); showMain(); } }] : []), subBack(questChips)]);
 }
 /** 江湖傳聞: a few untold stories that suit you, who to see and where. */
 function rumourChips(): void {

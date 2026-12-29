@@ -19,7 +19,7 @@ import { QUEST_MAX, actives, addActive, dropActive, closerOf, goalText, type Act
 import { feeling, priceTo, spurned, REMEMBER_WORDS, atEase, catchBreath, comeBack, greetAgain, grownUp, kinRules, lastStand, moveWorth, practiseAll, remember, remembers, standBeat, standIn, takePlace, type Life, type Memory, type Stand } from "./rules/kin.js";
 import { answerAbout, letFall } from "./rules/ties.js";
 import { askWay, learnWay } from "./rules/ways.js";
-import { forHim, tradeRules } from "./rules/trade.js";
+import { forHim, marketOf, tradeRules } from "./rules/trade.js";
 import { sigilFade, sigilRules, withSigil } from "./rules/sigil.js";
 import type { Haggle } from "./data/trade.js";
 import { inTalk, turnsOf, bodyOf, gist, mindRules, wonder, noteTurn, type Aside, type Learned, type Turn, type Wonder } from "./rules/minds.js";
@@ -51,6 +51,7 @@ import { journeyTick, noteStation, travelRules } from "./rules/travel.js";
 import { allyRules, allyTick, part, ALLY_HEALS, allyFell } from "./rules/ally.js";
 import { loseThrone, takeThrone, throneDay, throneRules } from "./rules/throne.js";
 import { newRoad } from "./rules/roads.js";
+import { sellStuff, soundMarket, takesStuff } from "./rules/stuff.js";
 import { forageRules, oilTick, restAt, stove } from "./rules/forage.js";
 import { tread } from "./rules/atlas.js";
 import { askLore } from "./rules/lore.js";
@@ -487,6 +488,7 @@ export interface SaveData {
   /** v5: things on the ground, by tile key, and locked doors. */
   ground?: [string, Record<string, number>][];
   fires?: [string, number][];
+  market?: [string, [number, number]][];
   dens?: [string, number][];
   locks?: string[];
   searched?: [string, number][];
@@ -541,6 +543,8 @@ export class Game {
   /** Things lying on the ground, by tile key. */
   readonly ground = new Map<string, Record<string, number>>();
   /** Fires in the open, by tile key: burning until then (rules/camp.ts). */
+  /** 材料行情 (rules/stuff.ts): `region|item` -> [how much too much of it, when that was]. */
+  readonly market = new Map<string, [number, number]>();
   readonly fires = new Map<string, number>();
   /** Places in the 獸穴 that stand empty till then (rules/dens.ts). */
   readonly dens = new Map<string, number>();
@@ -1113,7 +1117,7 @@ export class Game {
         const fromStock = !shop.def.sells?.includes(item.id) && !shop.def.hiddenSells?.includes(item.id);
         if (shop.s.m?.fight) return { ok: false, message: tr("{0}正在打鬥，沒空理你。", shop.def.name) };
         const n = Math.max(1, Math.min(fromStock ? this.stock.get(shop.s.id)![item.id] : IMPORT_CAP, Math.floor(a.count ?? 1)));
-        const cost = shop.def.currency && !fromStock ? (item.price ?? 0) * n : priceTo(this, shop.def.id, p.id, item.price ?? 0) * n;
+        const cost = shop.def.currency && !fromStock ? (item.price ?? 0) * n : priceTo(this, shop.def.id, p.id, item.price ?? 0, item.id) * n;
         if (!(cost > 0)) return { ok: false, message: tr("這樣東西不賣。") };
         const cur = shop.def.currency ? C.items.get(shop.def.currency) : undefined;
         if (cur && !fromStock) {
@@ -1143,6 +1147,7 @@ export class Game {
         if (!item) return { ok: false, message: tr("沒有這樣東西。") };
         const have = p.inventory[item.id] ?? 0;
         if (!have) return { ok: false, message: tr("你身上沒有{0}。", item.name) };
+        if (item.wild) { const who = this.npcsAt(p.x, p.y).filter((x) => takesStuff(x.def, item.id)).sort((x, y) => +!!marketOf(y.def.id) - +!!marketOf(x.def.id))[0]; return who ? sellStuff(this, p, who.def, item.id, a.count ?? 1) : { ok: false, message: tr("這裡沒有人收{0}。藥鋪收藥材，客店收吃的，鐵匠鋪和當舖收別的，行商的人什麼都收。", item.name) }; }
         const shops = this.npcsAt(p.x, p.y).filter((x) => x.def.buys);
         const shop = shops.find((x) => x.def.pawn) ?? shops[0];
         if (!shop) return { ok: false, message: tr("這裡沒有人收貨。") };
@@ -2363,6 +2368,7 @@ export class Game {
       time: this.time,
       ground: [...this.ground.entries()].map(([k, v]) => [k, { ...v }]),
       ...(this.dens.size ? { dens: [...this.dens.entries()] } : {}),
+      ...(this.market.size ? { market: [...this.market.entries()] } : {}),
       ...(this.fires.size ? { fires: [...this.fires.entries()] } : {}),
       locks: [...this.locks],
       searched: [...this.searched.entries()],
@@ -2394,6 +2400,7 @@ export class Game {
     g.time = data.time ?? 0;
     for (const [k, pile] of data.ground ?? []) g.ground.set(k, Object.fromEntries(Object.entries(pile).filter(([id]) => C.items.has(id))));
     for (const [k, t] of data.fires ?? []) g.fires.set(k, t);
+    for (const [k, t] of soundMarket(data.market)) g.market.set(k, t);
     for (const [k, t] of data.dens ?? []) g.dens.set(k, t);
     for (const k of data.locks ?? []) g.locks.add(k);
     for (const [k, t] of data.searched ?? []) g.searched.set(k, t);

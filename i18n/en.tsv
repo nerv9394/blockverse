@@ -925,6 +925,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0} {1}%。	{0} {1}%.
 {0} {1}%。再加一筆，或等一等就成。	{0} {1}%. Add a stroke, or wait a moment and it is done.
 {0} ✕	{0} ✕
+{0} 件　{1}	{0} pieces  {1}
 {0} 塊{1}	{0} {1}
 {0} 擔　{1}	×{0}　{1}
 {0} 月 {1} 日	{1}/{0}
@@ -1103,6 +1104,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}應了一聲：「慢走啊。」	{0} answers: "Mind how you go."
 {0}應道：「吃過了，一碗稀飯，兩根鹹菜。你呢？」	{0} answers: "I have. A bowl of thin rice and some pickles. And you?"
 {0}手上沒停：「忙著呢，改天再聊。」	{0} keeps working: "Busy now. Some other day."
+{0}手上沒有這麼多{1}。	{0} has not so much {1} to hand.
 {0}打了個呵欠。	{0} yawns.
 {0}打量{1}一眼：「上回那一場，你的根基還差一點。練得怎麼樣了？」	{0} looks {1} over: "Last time your footing was not quite there. How is the practice going?"
 {0}打量了你一眼：「江湖上沒聽過閣下的名號。等你做了些俠義之事再說吧。」	{0} looks you over: "I've never heard your name in the jianghu. Come back when you've done some gallant deeds."
@@ -1136,6 +1138,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}握著一塊{1}閉目運功，石上的光芒漸漸黯淡下去。	{0} holds a {1}, closes their eyes and works their qi, and the glow on the stone slowly fades.
 {0}搔搔下巴：「好像在哪聽人說過，記不真了。」	{0} thinks hard: "I heard someone speak of it somewhere. It has gone."
 {0}搖了搖骰盅，往桌上一扣：「買定離手！」……開！{1} 共 {2} 點，{3}。\n{4}	{0} shakes the dice cup and slaps it down on the table: "Bets placed, hands off!"... Open! {1}, {2} in all, {3}.\n{4}
+{0}搖搖手：「{1}？多得沒有地方放了，過幾天再來。」	{0} waves you off. "{1}? I've nowhere left to put it. Come again in some days."
 {0}搖搖頭：「今天的價錢，今天談過了。明天請早。」	{0} shakes a head. "Today's price has been talked over today. Come early tomorrow."
 {0}搖搖頭：「我不跟人同行。」	{0} shakes their head: "I don't travel with anyone."
 {0}搖搖頭：「知之為知之，不知為不知。這個，我不敢亂說。」	{0} says no: "To know what one does not know is also knowing. On this I would rather not guess."
@@ -1151,6 +1154,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}擺手：「舉手之勞，何足掛齒。」	{0} waves it off: "A small thing, not worth a word."
 {0}擺擺手：「問我？我只知道自己那點事。」	{0} waves it off: "Me? I only know my own bit of business."
 {0}擺開架勢，向你逼了過來！	{0} squares up and closes in on you!
+{0}收{1}，價錢看行情。{2}。	{0} takes {1}; the price goes by the market. {2}.
 {0}收拾行裝，出遠門去了。	{0} packs up and leaves on a long journey.
 {0}收當後、現在放售的：	{0} has these pawned goods for sale:
 {0}收貨，{1}。	{0} buys goods, {1}.
@@ -1298,6 +1302,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}身上沒有東西偷。	{0} has nothing to steal.
 {0}躬身道：「謹遵差遣！」	{0} bows: "At your command!"
 {0}轉過身去：「你做過什麼，自己清楚。要我教你？先拿點誠意來賠不是。」（送他幾樣東西，或替他辦事）	{0} turns away: "You know what you did. You want me to teach you? Make amends first." (Give a few presents, or do an errand here.)
+{0}近來缺{1}	{0} is short of {1}
 {0}迷迷糊糊地醒了過來。	{0} groggily comes to.
 {0}退回牆邊，一動也不動，像從來沒有動過。你還差一點，練練再來。	{0} slides back to the wall and stands as if it had never moved. You are not quite there. Train and come again.
 {0}送了{1}{2}	{0} gave {1} {2}
@@ -1979,6 +1984,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 、心得 {0}	, insight {0}
 、騎牠	 and ride it
 。	.
+。\n賣得越多越便宜，過幾天才回來。行商的人出價比店鋪高。	.\nThe more you sell the cheaper it gets, and it takes some days to come back. Travelling dealers pay better than shops.
 《{0}》	{0}
 《{0}》・夢中	{0}: a dream
 《{0}》・親歷	{0}: lived through
@@ -4789,6 +4795,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ・{0}（{1}出，{2}）：	· {0} (from {1}, {2}): 
 ・{0}（{1}）	・{0} ({1})
 ・{0}，座標 {1}	・{0}, at {1}
+・{0}：{1}	・{0}: {1}
 ・任務 {0}/{1}	, errands {0}/{1}
 ・傳聞：這幾位近來有心事——{0}。	・Rumours: these have something on their minds: {0}.
 ・在辦	, in hand
@@ -6530,6 +6537,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 中午以前，到滄州下游河岸站一站，看看來的是誰	Before noon, stand at the lower bank in Cangzhou, and see who comes
 中午到了一座山岡，石頭燙得腳都站不住。你們十一個人都倒在松樹底下，打也不起來了。楊志急得大叫：「這裡是黃泥岡，正是強人出沒的地方！」老都管說他嚇唬人。這時候對面松林裡有人探頭探腦。	At noon you come to a ridge where the stones scorch your feet. All eleven of you drop under the pines, and no beating will get you up. "This is Yellow Mud Ridge!" shouts Yang Zhi, beside himself. "It's the very place for bandits!" He's trying to frighten people, says the old steward. And then somebody peeps out of the pines opposite.
 中午，聽說市場上出了事，有人刺傷了一個小孩，跑了。你想起韋公子出門的時候，臉色好難看。你再也沒有看見他。	At noon you hear that something has happened in the market. Somebody stabbed a child, and ran away. You think of how Master Wei looked when he went out. You did not see him again for a long time.
+中原	the Heartland
 中原在搶天子的時候，江東也有一個年輕人，想拿回父親丟下的東西。	While they fought over the emperor in the north, a young man in the south meant to win back what his father had left.
 中原的錢，關中的石，西域的香，東海的珠，穿在一條江南的絲上。沒有走過這些地方的人，做不出來。	A coin from the heartland, a stone from within the passes, incense from the west and a pearl from the eastern sea, on one thread of the south. Nobody can make it who has not been to these places.
 中品	good
@@ -8656,6 +8664,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你向{0}打聽「{1}」。	You ask {0} about "{1}".
 你向{0}打聽「{1}」。\n{2}	You ask {0} about "{1}".\n{2}
 你向{0}請教了 {1} 次{2}，似乎有些心得。{3}{4}	You ask {0} for instruction in {2} {1} times and seem to get something out of it.{3}{4}
+你向{0}進了 {1} 件{2}，付了{3}。	You buy {1} of {2} from {0}, and pay {3}.
 你向{0}進了 {1} 擔{2}，付了{3}。	You buy {1} loads of {2} from {0} and pay {3}.
 你向女王深深一揖：「陛下厚意，心領了。只是我還有路要走。」女王怔了半晌，終於點了點頭。	You bow deeply to the Queen: "Your Majesty's kindness I take to heart. But I still have a road to walk." The Queen stands stunned a long while, and at last nods.
 你向後一跳，跳出戰圈。	You leap back out of the fight.
@@ -11016,6 +11025,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 出得越多，價錢越往下走，隔天才回來。	The more you sell, the lower the price goes. It comes back the next day.
 出手一次，不中就收手	Strike once, and let it go if you miss
 出手更快，閃得更輕	quicker blows, lighter feet
+出材料	Sell materials
 出槍	Spear
 出洋|坐船|海外	going to sea|taking ship|overseas
 出發那天是十一月，西北風很冷。太尉坐在最大的那隻船上，還帶了歌兒舞女，在中間擺酒。你們聽見上面在唱曲子，下面，兩百多雙腳，一下，一下，踏著水。	You set out in the eleventh month, in a cold northwest wind. The marshal is in the biggest ship of all, and has brought singing girls, and has wine set out amidships. You hear them singing above; and below some hundreds of feet go step, and step, treading the water.
@@ -11715,6 +11725,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 北俠門下	School of the Northern Hero
 北俠除霸	The Northern Hero Rids the Land of a Tyrant
 北固山	Mount Beigu
+北地	the North
 北大街	North Street
 北宋仁宗年間，包公在開封府斷案如神，身邊有一班俠客相助：南俠展昭、北俠歐陽春、雙俠丁氏兄弟，還有陷空島的五鼠。這部書從展昭說起。	In the reign of Renzong of the Northern Song, Judge Bao tried cases like a god in Kaifeng, helped by a band of knights: Zhan Zhao the Southern Hero, Ouyang Chun the Northern Hero, the twin Ding brothers, and the Five Rats of Hollow Island. The book begins with Zhan Zhao.
 北宋末年，湯陰縣有一戶姓岳的老實人家，年過半百，才等到一個兒子。	In the last years of the Northern Song an honest couple named Yue, in Tangyin, were past fifty before they had a son.
@@ -12381,6 +12392,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 各為其主	on two sides of a war
 各省的舉人都到京裡來考，中了就是貢士，只差最後一步。儒林裡流傳著一個笑話：有位學政大人，連蘇軾是誰都不知道，還派人去查他有沒有來應考。	Graduates of every province come to the capital for this one, and those who pass are one step from the end. A joke goes round among scholars: a certain Commissioner did not know who Su Shi was, and had it looked up whether he had sat the examination.
 各省的舉子住在一起，半夜背書，背的都是別人會背的那幾篇。	Candidates from every province lodge together and recite at midnight. They all recite the same few essays.
+各種材料	materials of every kind
 合	tie the
 合+分	unite+divide
 合一幅圖	Make a Picture
@@ -17018,6 +17030,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 山洞怪聲	Strange Sounds in the Cave
 山洞裡一條大蛇，被一個少年抓住尾巴一抖，就變成了槍。槍上還有四個字：瀝泉神矛。	There was a great snake in a cave. A boy caught it by the tail and shook it, and it was a spear, with four words on it: Holy Spear of Dripping Spring.
 山洞裡整整齊齊排著獵叉、鐵鞭、藤牌，乾燥得很。	Forks, iron whips and rattan shields in good order, in a very dry cave.
+山海吃食	food from hill and sea
 山海經|招搖|祝餘|迷穀	Classic of Mountains and Seas|Zhaoyao|zhuyu|mige
 山溝空地	Gully Clearing
 山溝裡一片平坦的空地，地上散落著獵叉、弓箭和曬乾的獸皮，遠處傳來幾聲犬吠。	A flat clearing in the gully, hunting forks, bows, arrows and dried hides scattered about; dogs bark in the distance.
@@ -17244,6 +17257,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 巡街禁軍看了你一眼：「京城重地，不許鬧事。」	The patrolling guardsman gives you a look: "This is the capital; no trouble."
 巡街禁軍看看左右：「元宵那夜，我就在這條街上。有個黑大漢，守在李師師家門口，本來好好的，楊太尉進門，問了他一句，他抓起交椅就打。接著就起火了。我們去追，城外站著五個人，說，梁山泊好漢都在這裡。我當差二十年，頭一次，跑得比賊還快。」	The guard looks about. "I was in this very street that night, at the feast of lanterns. There was a big black fellow, who waited at Li Shishi's door, and was quite well behaved, until Marshal Yang came in, and spoke a word to him; and he picked up a chair, and hit him. And then there was a fire. We went after them. Outside the city stood five men. The heroes of Liangshan are all here, they said. In twenty years of service it was the first time that I ran faster than the robbers."
 巡街禁軍道：「天子腳下，殺人放火的，開封府的狗頭鍘可不認人。」	The patrolling guardsman says: "Beneath the Son of Heaven's feet, Kaifeng's dog-head guillotine doesn't care who you are if you kill or burn."
+工料	stuff for craftsmen
 工藝	Making
 工藝（張鐵匠、楊老闆、韓彰）：基本工藝（挖東西也會練）→ 木工、鍛造、石工、機關	Crafts (Zhang the blacksmith, Boss Yang, Han Zhang): Basic Crafts (digging trains it too) → Carpentry, Forging, Masonry, Mechanisms
 工錢	wages
@@ -17329,6 +17343,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 巴山虎坐在草裡，摸著後腦。「為了一個假葫蘆，」他說，「你跟我打成這樣？」精細鬼從你背後探出頭來：「是真的。」巴山虎看看他，看看葫蘆，又看看你，忽然不敢肯定了。他一邊走，一邊回頭往天上看。	Mountain Tiger sits in the grass, and feels the back of his head. "For a sham gourd," he says, "you put up a fight like that?" Sharp puts out his head from behind you. "It's real." Mountain Tiger looks at him, and at the gourd, and at you, and all at once he isn't sure any more. As he goes off he keeps looking up at the sky over his shoulder.
 巴山虎從大石頭上跳下來，地都震了一下。「拿來。」他伸出一隻手，手掌比葫蘆還大，「能裝天的東西，放在你這種小妖身上，糟蹋了。」精細鬼躲到你背後，只露出葫蘆的一個尖。	Mountain Tiger jumps down from a boulder, and the ground shakes. "Hand it over." He holds out a hand that is larger than the gourd. "A thing that can hold the sky is wasted on a runt like you." Sharp slips behind you, and nothing shows of him but the tip of the gourd.
 巴掌大的一片鰲甲，背面有一圈一圈的紋，數了幾次都數不完。	A flake of turtle shell as big as a palm, with ring upon ring on the inner side. You have tried to count them and never got to the end.
+巴蜀	Bashu
 巴郡	Ba Commandery
 巴郡城牆	Walls of Ba Commandery
 巴郡城門	Gate of Ba Commandery
@@ -21560,6 +21575,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 李鬼眼珠一轉：「好漢饒命！我家有九十歲的老娘……」他看看你的臉色，聲音越來越小：「上一位聽了，給了我十兩銀子。後來他到我家吃飯，才知道我沒有娘。」	Li Gui's eyes slide: 'Spare me, hero! I've a mother of ninety...' He studies your face and his voice sinks: 'The last one gave me ten taels for that. Then he came to my house for a meal, and found out I haven't got a mother.'
 材料	Materials
 材料或手藝還不夠	Not enough material or skill
+材料：	Materials:
 村中	In the Village
 村中小路	Village Path
 村中酒店	The Village Tavern
@@ -22993,6 +23009,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 江上沒有人。可是兩個浪頭從兩邊來，碰在一起，沒有打起來，只是一起平了下去，一起往東流走了。	There is nobody on the river. But two waves come from either side, and meet, and do not break; they only sink down together, and together flow away to the east.
 江上還有別人的爹。他敲了一整夜。	There are other people's fathers on the river, too. He struck the bell all night long.
 江上飄來兩三聲琵琶，婆婆的刀停了一下。	Two or three notes of a pipa drift in from the river. The old woman's knife stops for a moment.
+江南	Jiangnan
 江南方臘起兵造反，佔了八州二十五縣。朝廷派宋江南征。梁山兵馬渡過長江，攻打潤州、常州、蘇州，一路攻城破關。征遼的時候一個人也沒有少，這一次，每打完一仗，名冊上都要劃掉幾個名字。	Fang La rose in revolt in the south and took eight prefectures and twenty-five counties. The court sent Song Jiang against him. The Liangshan army crossed the Yangtze and stormed Runzhou, Changzhou and Suzhou, taking city after city. Against the Liao they had not lost one man. This time, after every battle, there were names to be struck from the roll.
 江南方臘起兵造反，佔了八州二十五縣。朝廷派宋江南征。梁山兵馬渡過長江，攻打潤州、杭州，一路攻城破關，可是兄弟們一個接一個戰死在江南，張順死在湧金門，阮小二投水自盡。	Fang La rose in revolt in the south and took eight prefectures and twenty-five counties. The court sent Song Jiang against him. The Liangshan army crossed the Yangtze and stormed Runzhou and Hangzhou, taking city after city, but brother after brother died in the south: Zhang Shun fell at the Golden Surge Gate, Ruan Xiaoer drowned himself rather than be taken.
 江南江北照得像白天。你看見主公騎在馬上，張苞、關興保著他衝上馬鞍山，四面都是火。後來有人放火燒山，亂竄的時候，一個人從西邊殺進來，白鬍子白袍，是趙老將軍。	North and south of the river it is light as day. You see our lord on his horse, Zhang Bao and Guan Xing cutting him a way up Saddle Hill, with fire on every side. Later, when they had set the hill burning too and all was confusion, a man cut his way in from the west, white beard, white cloak: old General Zhao.
@@ -23256,6 +23273,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 河上只有一座窄橋。老婆婆還沒有走遠，鍋一下一下撞著她的背，像敲鐘。對岸來了一隊鐵甲馬，領頭的千戶勒住韁繩，看看橋，看看你，把狼牙棒橫在鞍上。	There is only one narrow bridge. The old woman has not gone far, and the pot knocks against her back at every step like a bell. On the other bank comes a troop of armored horse. Their captain draws rein, looks at the bridge, and at you, and lays his spiked club across the saddle.
 河上的一座小橋，橋欄上坐著納涼的人。	A small bridge with people sitting along its rail to be cool.
 河中石獸	The Stone Beasts in the River
+河北	Hebei
 河北三絕盧俊義的家，人稱玉麒麟。	The house of Lu Junyi, the Jade Unicorn, finest of Hebei.
 河北的大名府，人稱北京，城池寬闊。	Daming in Hebei, called the Northern Capital, broad and strong.
 河北的藥材都從這裡過，連風都是苦的。	All the herbs of Hebei pass through here. Even the wind is bitter.
@@ -23489,6 +23507,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 海有多深|量海|丞相	how deep|measure|chancellor
 海比田大，大多了	The sea is bigger than the fields, much bigger
 海浪一來，你三隻眼睛；海浪一退，又是兩隻。海說不準。它看過的地方太多了。	A wave comes, and you have three eyes. It goes, and you have two. The sea cannot say. It has seen too many countries.
+海濱	the Seaboard
 海灘	Beach
 海珠	sea pearls
 海的聲音越來越遠。有人在叫賣，是你自己的聲音。	The sound of the sea draws off. Someone is crying his wares, and the voice is your own.
@@ -29729,6 +29748,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 荊棘嶺	Bramble Ridge
 荊棘嶺八百里，沒有人走。嶺上有座小庵，住著四位老人家，沒有事就下棋，下完棋就作詩，作完了互相說好。可是一首詩給同樣的三個人聽，聽了幾百年，再好也沒有新鮮的話可以說了。今天十八公說：「聽說有個東土的聖僧，要從這裡過。」四位都坐直了。	Bramble Ridge is eight hundred li across, and nobody goes there. On it is a little hermitage where four old gentlemen live. When they have nothing to do they play chess; and after chess they make poems, and tell one another how good they are. But if one has read one's poems to the same three for some hundreds of years there is nothing new left to say of them, however good they be. "I hear," said Squire Eighteen today, "that a holy monk from the East is to pass this way." And all four sat up.
 荊棘嶺談詩	Verses on Bramble Ridge
+荊楚	Jingchu
 荒山	Barren Hills
 荒島	Deserted Island
 荒島|龜殼|鼉龍	deserted island|turtle shell|tuolong
@@ -30105,6 +30125,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 藥成了。老嫗吞了靈丹，說：「吾當入洞而告姻戚，為裴郎具帳幃。」後來你才知道，藍橋便是神仙窟，雲英本是玉皇的女仙。你們入了玉峰洞，從此也得了長生之道。	The medicine is done. The old woman swallows the elixir and says: "I will go into the cave and tell the family, and have curtains made ready for Master Pei." Only later do you learn that Blue Bridge is a grotto of immortals, and Yunying was an immortal maid of the Jade Emperor. You go into the Jade Peak Cave and gain the way of long life too.
 藥房	Dispensary
 藥是熬了的，倒在窗外的花盆裡。那盆花，長得特別好。	It was brewed, and poured into the flower pot outside the window. That flower is doing uncommonly well.
+藥材	herbs
 藥材|燕青	herbs|Yan Qing
 藥櫃上那支老參，看年紀，比這條街還大。你向它點了點頭，像見了一位同輩。	That old ginseng on top of the chest is, by the look of it, older than this street. You nod to it as to someone of your own age.
 藥櫃擦得很亮，砒霜那一格空著。	The drawers shine with polishing. The one for arsenic is empty.
@@ -30595,6 +30616,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 西城老軍把一輛木牛推過來：「丞相造的，不吃草，就是認路不行，得有人扶著。街亭營裡等米下鍋，限期送到！」	The old soldier trundles over a wooden ox: 'The Chancellor made it. Eats no grass, but it can't find its own way, so someone must steer. They're waiting for rice at Jieting. Get it there in time!'
 西城老軍抱著掃帚，掃帚在抖，整個城樓都聽得見。「丞相說，城門開著，叫我們扮成百姓掃地。」他說，「丞相彈琴，丞相不怕。可是司馬懿遠遠地看，看得見的不是琴，是我們二十個掃地的。我當了四十年兵，連吃飯都是一個樣子。你去幫幫我們。不用教我們打仗，教我們，怎麼像個沒有事的人。時候不多了，你到城門口來，喊一聲，就開始。」	The old soldier hugs his broom, and the broom rattles, and one can hear it all over the tower. "The gate is to stand open, says the Chancellor, and we are to sweep the street like common people," he says. "The Chancellor plays his zither, and isn't afraid. But what Sima Yi can see from far away is not the zither. It is the twenty of us who sweep. I have been a soldier for forty years. I even eat like one. Come and help us. We needn't be taught to fight. Teach us how to look as if nothing were the matter. There isn't much time. Come to the gate, and give the word, and we begin."
 西城裡一個五十八歲的老軍	an old soldier of fifty-eight in West City
+西域	the Western Regions
 西域|沙漠|駱駝	Western Regions|desert|camels
 西域真的有這樣一座山，紅的，一道一道像火苗，夏天站在底下，雞蛋放在沙裡就熟了。玄奘在山腳下的高昌國住過，國王不讓他走，他絕食了三天。	There truly is such a mountain in the West, red, and furrowed like flames; in summer an egg laid in the sand below it is cooked. Xuanzang stayed in Gaochang at its foot. The king would not let him go, and he fasted for three days.
 西大街	West Street
@@ -30695,6 +30717,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 要在說書先生那裡，才能開始追讀一部書。	You can only start following a book at the storyteller's.
 要寫一個標題。	Please write a title.
 要寫內容。	Please write something.
+要幾件？	How many pieces?
 要幾擔？	How many loads?
 要找{0}交差。	You need to report to {0}.
 要找個鐵匠幫你淬煉（自己動手，鍛造要 {0} 級）。	Find a smith to temper it for you (to do it yourself, Forging must be level {0}).
@@ -31575,6 +31598,10 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 賣古董的，看了價錢	The dealer saw the price
 賣完了豆腐的婆婆	The Old Woman Who Has Sold Her Tofu
 賣弄被逐	Sent Away for Showing Off
+賣得越多，價錢越往下走。	The more you sell, the lower the price goes.
+賣材料…	Sell materials…
+賣材料・{0}	Sell materials · {0}
+賣材料：路上採來的東西，藥鋪收藥材，客店收吃的，鐵匠鋪和當舖收別的，行商的人什麼都收。各地行情不同：出產的地方便宜，越遠越貴，缺貨的地方最貴；賣得多就跌，過幾天才回來，所有人看的是同一個價。行商的人也賣當地的材料，搬到缺它的地方，中間就是你賺的	Selling materials: of what you gather on the road, drug shops take the herbs, inns the food, smithies and pawnshops the rest, and dealers everything. Each region has its own prices: cheap where a thing grows, dearer the farther off, and dearest where it is short. Sell much and it falls, and takes some days to come back; and everybody has the same price. Dealers sell what grows about them too. Carry it to where it is wanted, and what lies between is yours
 賣東西的追了你三條街，要把那一文還你。你跑得很快。他跑得更快。	The seller chases you down three streets to give it back. You run fast. He runs faster.
 賣東西給他…	Sell to them…
 賣柴的人說起那條船	The firewood man speaks of the boat
@@ -31615,6 +31642,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 賣糟醃的唐二哥嗓門最大，吵架和叫賣是一個聲音。	Second Brother Tang, who sells pickles, has the loudest voice. He quarrels and hawks in the same tone.
 賣糟醃的漢子，嗓門大，褲腳一高一低。	A pickle seller with a big voice and one trouser leg higher than the other.
 賣給{0}	Sell to {0}
+賣給{0}…	Sell to {0}…
 賣肉的	The Butcher
 賣花姑娘的腳，老是往城南動	The flower girl's foot keeps jerking toward the south
 賣花巷	Flower Sellers' Lane
@@ -32535,6 +32563,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這裡沒有人做買賣。	No one trades here.
 這裡沒有人可以問。找個人，按他的名字，再按「聊別的」。	There is no one here to ask. Find someone, tap the name, then "Talk of something else".
 這裡沒有人坐莊。	No one here is keeping a bank.
+這裡沒有人收{0}。藥鋪收藥材，客店收吃的，鐵匠鋪和當舖收別的，行商的人什麼都收。	Nobody here takes {0}. Drug shops take herbs, inns take food, smithies and pawnshops take the rest, and dealers take everything.
 這裡沒有人收貨。	No one here buys goods.
 這裡沒有人替你募兵。	No one here will recruit troops for you.
 這裡沒有人能替你打點宮中。	No one here can grease the palace for you.
@@ -32748,6 +32777,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 進度（gain）：上次 gain 之後得到多少經驗和技能	gain: how much experience and skill you've gained since the last gain
 進得去的門不難找。難的是想起來，灶上還燒著水。	A door one may enter is not hard to find. The hard thing is to remember the water on the stove.
 進得越多，價錢越往上走。	The more you buy, the higher the price climbs.
+進材料（這一帶有的）	Buy materials (found hereabouts)
 進村的路	Road into the Village
 進縣城的路	Road into Town
 進臨安城，看看大街上那張告示	Go into Lin'an, and look at the notice in the main street
@@ -33819,6 +33849,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 錘聲|睡不著	hammer|sleepless
 錘聲客店老闆	Host across from the Smithy
 錢	money
+錢不夠。	Not enough money.
 錢不夠，或者挑不動了。	Not enough money, or no room on your shoulders.
 錢不夠，要 {0}	not enough money: {0}
 錢塘江邊的六和寺，寺前江面空闊。到了八月十五，潮水從海上湧來，聲如雷震。	Liuhe Temple on the bank of the Qiantang, the river wide and open before it. On the fifteenth of the eighth month the tide surges in from the sea with a roar like thunder.
@@ -34323,6 +34354,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 關上忽然安靜了。一匹紅馬噴了噴鼻子。過了好一會兒，老卒才吐出一口氣：「上回喊這句的那位，嗓門比你還大，鬍子都豎起來了。」	The pass goes quiet. A red horse snorts. It is some time before the old soldier lets out his breath: 'The last one to shout that was louder than you, and his whiskers stood on end.'
 關上關下，千百枝火把，照得像白天一樣。他們在火光裡打，影子有城牆那麼高。馬超忽然撒手一銅鎚，張飛一閃，從耳朵邊過去了；張飛回身一箭，馬超也閃過了。	Above and below there are torches by the thousand, and it is bright as day. They fight in the blaze, their shadows as tall as the wall. Suddenly Ma Chao lets fly a bronze mace. Zhang Fei sways, and it goes by his ear. Zhang Fei turns and shoots; Ma Chao too is not there.
 關下空地	Ground below the Gate
+關中	Guanzhong
 關中的椒，海邊的鹽，河裡的魚。三樣東西走了幾千里，在一堆火上遇見。	Pepper from within the passes, salt from the sea, and a fish from the river. They have come thousands of li to meet over one fire.
 關二爺死了以後，三將軍在閬中，從早哭到晚，眼淚把衣襟都哭濕了，濕了又是血。大家拿酒勸他，他喝醉了，更加發怒，帳上帳下誰有一點錯，就拿鞭子打，好幾個人給打死了。主公臨走勸過他：「你打了人，又叫他們跟在你身邊，這是取禍的路。」	Since Second Lord Guan died, the Third General has wept at Langzhong from morning to night till his breast was wet, and after the tears came blood. They give him wine to comfort him, and drunk he is fiercer still. Whoever makes the least slip is flogged, and several have died of it. "You beat men and then keep them by you," our lord told him before he went. "That is the way to disaster."
 關內	Inside the Pass
@@ -36086,6 +36118,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 齊天大聖府	Mansion of the Great Sage
 齊天大聖，	The Great Sage Equal to Heaven
 齊眉棍	eyebrow-high staff
+齊魯	Qilu
 齊魯草野	Grassland of Qi and Lu
 齊，魯，燕，晉，衛……每唸一個，就有一個人捧著一包土走下臺階。殿前官看著他們走遠，小聲說：「八百年。八百年以後，他們的子孫還會認得彼此嗎？」	Qi, Lu, Yan, Jin, Wei... At each name a man goes down the steps with a parcel of earth in his hands. The usher watches them go and says low: 'Eight hundred years. And after eight hundred years, will their children still know one another?'
 齋僧二十四年，還差四個就滿一萬。後來死過一回，回來以後，不數了。	For twenty-four years he fed monks, and was four short of ten thousand. Then he died, and came back. Since then he has not counted.
@@ -36182,6 +36215,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （AI 正在幫你想……）	(The AI is thinking...)
 （{0} 次）	 ({0} times)
 （{0} 秒）	 ({0} s)
+（{0}一帶的價錢跌了 {1}%）	 (Prices about {0} are down {1}%)
 （{0}要到{1}那裡換，一塊 {2}。）	 ({0} can be had from {1}, at {2} each.)
 （{0}說過的話，你還記得。）	(You remember what {0} told you.)
 （{0}）	 ({0})
@@ -36191,6 +36225,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （《長生錄》{0}：{1}）	(Book of Long Life, {0}: {1})
 （「{0}」說好的兩日已經過了，改成「平」，照平常的辦法辦就行。）	(The two days for "{0}" are over. It is Plain now; do it the ordinary way.)
 （「{0}」這一仗沒有打贏。明天可以再去，經驗潛能都不會因此扣掉；也可以在「任務」裡把難度改成「平」。）	(You did not win the fight for "{0}". You may try again tomorrow and lose no experience or potential; or make it Plain under Errands.)
+（一件虧{0}）	 ({0} lost on each)
+（一件賺{0}）	 ({0} gained on each)
 （一擔虧{0}）	 (-{0} a load)
 （一擔賺{0}）	 (+{0} a load)
 （一聲嘶吼，撲了進來！）	(With a roar it leaps in!)
@@ -36351,3 +36387,4 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ，開在你的手機上	, on your phone
 ，順便用針逼走了體內的毒	, and draws the poison out of the body with the needle as well
 ；	; 
+；{0}太多了	; there is too much {0}

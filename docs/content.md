@@ -884,6 +884,12 @@ the others (data/ties.ts).
   trader, 2 to 5 % for a master. The dice are of the day, the dealer and the word, so that they cannot be thrown again by reloading.
 - Page: a dealer's menu → 行商… (進貨, 出貨, 講價…, 行情簿 with today's prices in the towns one has dealt in).
 
+### 材料行情 (2026-12-29; owner: 「是否與行商有關？相關店會收材料，一般都可接。但會影響物價，商人可以從中取利」)
+`rules/stuff.ts`, tested in test/stuff.test.mjs. No list of orders: it is all in the trade.
+- Who takes what goes by what a shop sells (`kindsOf`): drug shops herbs, inns food, smithies and pawnshops the rest, the 13 dealers everything. Shops pay 0.7 of the fair price, dealers 0.8, and dealers sell at 1.3.
+- One market for each region and thing, shared by all players of a world (`Game.market`, saved): a piece sold lowers the price for the next (common things by a hundredth, rare ones by a thirtieth), a piece bought raises it, and a fifth of it is gone each day. Half price where it grows, up to 1.6 far away; each region is short of two things for five days (another 1.6), told in the 行商 page and the 行情簿.
+- Dealers sell what grows about them and what they have been flooded with. A run of 200 to 500 steps brings 100 to 800 文 on one kind; rare things want 行當 5. Too many herbs make medicine up to a tenth cheaper there, too few a sixth dearer (`wareRate`; the same with food and arms).
+
 ## 符紋 (2026-12-28; data/sigils.ts, rules/sigil.ts, client/pad.ts)
 Owner: 「可以玩附加屬性，用符，但什麼屬性要自己畫，畫出來可以加成，但怎麼畫要在世界探索，基本只有火、水、風，但不是寫中文」, 「但要學符，同要看等級加成」. This is what the game has and others have not: do not turn it into a menu of buttons.
 - The action carries the drawing (`path`, two digits a coordinate); the shared rule reads it, so host and guest read alike. One stroke = 火 (three tongues) 水 (a wave) 風 (a line that curls up). `LIKE_MIN` 0.66: measured on shaky drawings, 98-100 % read, never as another mark.

@@ -3,6 +3,7 @@
 //  - A player whose link is gone lives on as one of the people: he can be spoken to, sparred with and given things, never killed or robbed, and
 //    hears on coming back what happened meanwhile. Whoever would rather not turns it off (`stand`).
 // All of it is state of this world (`Game.lives`, `Player.stand`); the written records of people (C.npcs) are never changed.
+import { wareRate } from "./stuff.js";
 import { forHim } from "./trade.js";
 import { C } from "../content.js";
 import type { Action, Game, NpcState, Player, Result } from "../game.js";
@@ -86,8 +87,9 @@ export const likes = (g: Game, id: string, uid: string): number => own(own(g.liv
 /** How he feels about this player: "+" a friend, "-" a grudge, "" neither. */
 export const feeling = (g: Game, id: string, uid: string): "+" | "-" | "" => { const n = likes(g, id, uid); return n >= 20 ? "+" : n <= -20 ? "-" : ""; };
 /** What a thing costs you from him: a friend takes a tenth off, one with a grudge asks a fifth more. */
-export function priceTo(g: Game, id: string, uid: string, price: number): number {
-  const f = feeling(g, id, uid), p = f === "+" ? price * 0.9 : f === "-" ? price * 1.2 : price, m = g.players.get(uid)?.martial;
+export function priceTo(g: Game, id: string, uid: string, price: number, item?: string): number {
+  // (a friend's tenth and a full market's are not both to be had: a thing must never be cheaper than what a pawnbroker gives for it)
+  const f = feeling(g, id, uid), full = item ? wareRate(g, id, item) : 1, p = f === "+" ? price * (full < 1 ? 0.9 : 0.9 * full) : f === "-" ? price * 1.2 * full : price * full, m = g.players.get(uid)?.martial;
   return p <= 0 ? 0 : m ? forHim(g, m, id, p, true) : Math.max(1, Math.ceil(p)); // and what one who can fight is squeezed by, and what was agreed on today (rules/trade.ts)
 }
 /** He bears you such a grudge that he will not teach you, till you have made it up to him. */

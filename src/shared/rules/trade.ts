@@ -9,6 +9,7 @@ import { formatMoney, type Martial } from "../martial.js";
 import { hash2 } from "../noise.js";
 import { clockAt } from "../time.js";
 import { like, likes } from "./kin.js";
+import { buyStuff, sellStuff, takesStuff } from "./stuff.js";
 
 export interface Trade {
   /** 行當: points, and all he has made by it. */
@@ -65,7 +66,8 @@ export function goodSum(g: Game, m: Martial, npc: string, good: Good, n: number,
   return forHim(g, m, npc, sum, buying);
 }
 export const sellsGoods = (npc: string): Good[] => GOODS.filter((x) => x.from === npc);
-function learnTrade(m: Martial, made: number): number { if (made <= 0) return 0; const t = tradeOf(m), was = tradeLevel(m); t.xp += Math.max(1, Math.round(Math.sqrt(made) * (isPlain(m) ? 1.5 : m.exp > 1_000_000 ? 0.6 : 1))); t.made += made; return tradeLevel(m) - was; }
+/** `worth`: what it teaches, if not the root of what was made (gathered things are sold in small change). */
+export function learnTrade(m: Martial, made: number, worth = Math.sqrt(Math.max(0, made))): number { if (made <= 0) return 0; const t = tradeOf(m), was = tradeLevel(m); t.xp += Math.max(worth < 1 ? 0 : 1, Math.round(worth * (isPlain(m) ? 1.5 : m.exp > 1_000_000 ? 0.6 : 1))); t.made += made; return tradeLevel(m) - was; }
 
 export function tradeRules(g: Game, p: Player, a: Action): Result | undefined {
   if (a.type !== "haggle" && a.type !== "trade") return undefined;
@@ -74,6 +76,7 @@ export function tradeRules(g: Game, p: Player, a: Action): Result | undefined {
   if (n.def.beast || !mk && !(n.def.sells?.length || n.def.buys) || n.def.currency) return { ok: false, message: tr("{0}不做買賣。", who) };
   if (m.fight || n.s.m?.fight) return { ok: false, message: tr("這時候談不了買賣。") };
   const t = tradeOf(m), day = today(g);
+  if (a.type === "trade" && C.items.get(a.item)?.wild) { if (!t.seen.includes(id) && mk) t.seen.push(id); return a.op === "buy" ? buyStuff(g, p, n.def, a.item, Number(a.count)) : takesStuff(n.def, a.item) ? sellStuff(g, p, n.def, a.item, Number(a.count)) : { ok: false, message: tr("{0}不做這一行。", who) }; }
   if (a.type === "trade") {
     const good = goodOf(a.item); if (!mk || !good) return { ok: false, message: tr("{0}不做這一行。", who) };
     const cnt = Math.floor(Number(a.count)); if (!(cnt >= 1 && cnt <= 200)) return { ok: false, message: tr("要幾擔？") };
@@ -126,6 +129,6 @@ export function tradeRules(g: Game, p: Player, a: Action): Result | undefined {
 /** Kept sound on coming in from elsewhere. */
 export function soundTrade(m: Martial): void {
   const t = m.trade; if (!t) return; const num = (v: unknown, max: number): number => (typeof v === "number" && Number.isFinite(v) ? Math.max(0, Math.min(max, Math.floor(v))) : 0);
-  m.trade = { ...fresh(), xp: num(t.xp, LEVEL_MAX * LEVEL_MAX * 3), made: num(t.made, 1e12), cost: Object.fromEntries(Object.entries(t.cost ?? {}).filter(([k]) => !!goodOf(k)).map(([k, v]) => [k, num(v, 1e6)])), seen: (Array.isArray(t.seen) ? t.seen : []).filter((x) => !!marketOf(x)) };
+  m.trade = { ...fresh(), xp: num(t.xp, LEVEL_MAX * LEVEL_MAX * 3), made: num(t.made, 1e12), cost: Object.fromEntries(Object.entries(t.cost ?? {}).filter(([k]) => !!goodOf(k) || !!C.items.get(k)?.wild).map(([k, v]) => [k, num(v, 1e6)])), seen: (Array.isArray(t.seen) ? t.seen : []).filter((x) => !!marketOf(x)) };
 }
 export const goodName = (id: string): string => tr(goodOf(id)?.name ?? C.items.get(id)?.name ?? id);

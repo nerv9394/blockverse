@@ -1070,7 +1070,7 @@ export const TOWNS: Record<string, Grown> = {
       "~~ ~~~~~~~ ",
       "~~~~~~~~~~~",
       " ~~~~~~~~ ~",
-      "  sssssss  ",
+      "  ssssssD  ",
       " ^^^^:^^^^ ",
       "  ^^^:^^^  ",
     ],

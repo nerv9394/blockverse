@@ -45,6 +45,8 @@ export const TILES: TileDef[] = [
   { id: "door_open", name: "木門（開了）", glyph: "口", color: "#fff3d6", bg: "#8a6a4a", walkable: true,  drop: "mumen", hardness: 2 },
   // 茉花村 and 陷空島 (world generation 4)
   { id: "pier",     name: "木橋", paint: "wood",   glyph: "≡", color: "#ead8b0", bg: "#7d6243", walkable: true,  drop: null, hardness: 0 },
+  // 流沙河: one may step on it, and then it is seen what comes of it (rules/drift.ts)
+  { id: "ruoshui",  name: "弱水", paint: "water",  glyph: "~", color: "#8fbcc6", bg: "#2f667a", walkable: true,  drop: null, hardness: 0 },
   // around interiors (圖中圖): nothing, and nothing to dig
   { id: "void",     name: "虛空", paint: "none",   glyph: " ",  color: "#000000", bg: "#0b0b0d", walkable: false, drop: null, hardness: 0 },
   { id: "fence",    name: "籬笆", paint: "fence",   glyph: "#", color: "#c9b48a", bg: "#4a3d2a", walkable: false, drop: null, hardness: 0 },

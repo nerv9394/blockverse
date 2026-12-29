@@ -30,7 +30,7 @@ This file holds the rules. The details are in docs/; read the one you need befor
 - Episodes follow the originals. A two-sided one gets two opposed errands (`against`); 正 and 邪 are two ways, neither the bad one.
 - Stories and riddles never gate progress. Hints, not answers: a hint never spells a riddle out. But whom to ask, with which word, and which chapter to look up are told straight (rules/whom.ts, owner 2026-12-27). An errand whose people tell little of what went before has its story in data/before.ts (tested). Newcomers are helped, the rest is
   for finding out.
-- Status 2026-12-29: 775 errands, and every one of the 486 chapters of the fifteen 話本 has an errand of its own (owner: 「每一回都有相關任務」; tested): a chapter is
+- Status 2026-12-29: 777 errands, and every one of the 486 chapters of the fifteen 話本 has an errand of its own (owner: 「每一回都有相關任務」; tested): a chapter is
   complete only when its errands are done (`chapterMark`, rules/saga.ts). A new chapter comes with its errand, its own idea, never one like another. A chapter's room must be reachable without doing any errand.
 
 ## Rules of the code
@@ -39,7 +39,7 @@ This file holds the rules. The details are in docs/; read the one you need befor
   A new number or word field of an action must be added to NUMBERS / WORDS of `soundAction` (game.ts).
 - All content is records in registries (`C`, filled from `src/shared/data/*.ts`). Rules read fields and never name a record id.
   `checkContent()` must return `[]`.
-- Same seed, same world: changing `generateTile`, `noise.ts` or a place record means a new world generation (`CURRENT_GEN`, 60 now; a new place needs its spot in data/sites.ts, a town its grid in data/towns.ts).
+- Same seed, same world: changing `generateTile`, `noise.ts` or a place record means a new world generation (`CURRENT_GEN`, 61 now; a new place needs its spot in data/sites.ts, a town its grid in data/towns.ts).
   Replace a place in its old position in the list. Room keys are unique; NPC homes and secret rooms must be walkable.
 - Old saves must keep loading, and unknown ids must not crash them.
 - Text: 台灣書面語 in narration, menus and help; an NPC's quoted words may be in dialect. Lines shown go through `tr("…{0}", x)`, never

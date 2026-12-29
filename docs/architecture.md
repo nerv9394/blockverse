@@ -278,6 +278,9 @@ Moved out of CLAUDE.md word for word on 2026-12-22; add new notes here, the shor
 ## World generation 55 (2026-12-25)
 - One seam of iron (`LODE` in data/wilds.ts, placed by `World.lode`) 14 to 30 steps from the first town in every world, on ground one can walk to: in the usual world the nearest was 92 steps off. Tested on 40 seeds.
 
+## World generation 61 (2026-12-29)
+- 流沙河心 (data/drifts.ts), an interior behind the east end of the bank of 流沙河. Last in the list, so nothing else moves (tested against 60).
+
 ## World generation 60 (2026-12-29)
 - 斜谷棧道 (data/planks.ts), an interior behind a new door in the rock of 斜谷. It comes last in the list, so no other place or interior moves (tested against 59).
 

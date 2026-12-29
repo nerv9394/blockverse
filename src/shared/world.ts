@@ -56,8 +56,9 @@ import { ROAD_STYLE } from "./data/places.js";
  * 57: 柳堤村 by the lake south-west of the first town, where nothing that attacks has its home (data/flood.ts).
  * 58: the 47 places of the later episodes (data/episodes.ts).
  * 59: eight places for the other books (data/books.ts).
- * 60: 斜谷棧道 behind a door in 斜谷 (data/planks.ts); nothing else moves. */
-export const CURRENT_GEN = 60;
+ * 60: 斜谷棧道 behind a door in 斜谷 (data/planks.ts); nothing else moves.
+ * 61: the middle of 流沙河 behind a door on its bank (data/drifts.ts); nothing else moves. */
+export const CURRENT_GEN = 61;
 
 /** Terrain from the seed alone (land.ts). Same seed + same (x, y) => same tile, everywhere. */
 export const generateTile = (seed: number, x: number, y: number): string => landTile(seed, x, y);

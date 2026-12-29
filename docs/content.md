@@ -958,3 +958,12 @@ Owner: 「可以玩附加屬性，用符，但什麼屬性要自己畫，畫出�
 - A bad one breaks: a leap back by 輕功, else a fall (12 % of 氣) to the sand and a climb back. Gaps and footprints stay for the turn, in `Game.searched` (`kb:`, `kt:`, `kc:`), so in a shared world those behind may follow.
 - Walking by itself stops at the near end and never tries a plank nobody has trodden; a held arrow stops too: each untried plank wants a tap of its own. Crossing pays once a turn (`roadWorth`).
 - Errands of the old mender: `xz-ban` 斷了的板 (2,500), `xz-tou` 棧道的另一頭 (8,000, three endings; a line in 《長生錄》). Stories of their own, on no chapter.
+
+## 特別場境: 流沙河 (2026-12-29, data/drifts.ts, rules/drift.ts)
+- Six rows of water, three on each side of a ridge of rock. Nothing floats; patches of sand go east or west by the clock (one square in one or two heartbeats), the same for everybody. One rides on them.
+- A patch bears one six heartbeats (a warning after three); shifting about in the same row gains nothing. Sinking, stepping on water, or being carried against the rock costs 10 % of 氣: from the near half the
+  fisherman's net pulls one back to the bank, from the far half one gets hold of the ridge. A test looks for a way over from many times and seeds, with at most two steps a heartbeat.
+- By night whoever carries the 溫熱的骷髏 (`ItemDef.rafts`, from the errand 流沙河收悟淨) walks over on nine skulls, as in the book. Only the fisherman hints at it.
+- The three places ask three things: 黃風嶺 to stand still, 斜谷 to look, 流沙河 not to stop. A fourth should ask yet another.
+- The tile `ruoshui` is water one may step on. `footing` and `wary` in main.ts serve this and the planks. From the far bank 河源 leads back.
+- Errands of the fisherman: `ls-wang` 下過水的網 (18,000), `ls-jian` 沒有人叫它停 (26,000, three endings; a line in 《長生錄》). On no chapter.

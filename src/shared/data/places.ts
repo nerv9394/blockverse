@@ -3,6 +3,7 @@
 // generation contains needs a new generation (CURRENT_GEN in world.ts), so old worlds stay the same.
 import { BOOK_PLACES } from "./books.js";
 import { PLANK_PLACES } from "./planks.js";
+import { DRIFT_PLACES } from "./drifts.js";
 import { EPISODE_PLACES } from "./episodes.js";
 import { FLOOD_PLACES } from "./flood.js";
 import { LETTER_PLACES } from "./letters.js";
@@ -2596,10 +2597,11 @@ PLACES.push({
     "^^^:^^^",
     "^^^:^^^",
   ],
-  legend: { "~": { tile: "water", room: "lsh2_river" }, "s": { tile: "sand", room: "lsh2_bank" }, "^": { tile: "stone", room: "lsh2_rock" }, ":": { tile: "road", room: "lsh2_path" } },
+  legend: { "~": { tile: "water", room: "lsh2_river" }, "s": { tile: "sand", room: "lsh2_bank" }, "D": { tile: "gate", room: "lsh2_dukou", to: "lsx_in" }, "^": { tile: "stone", room: "lsh2_rock" }, ":": { tile: "road", room: "lsh2_path" } },
   rooms: {
     lsh2_river: { name: "流沙河", desc: "八百流沙界，三千弱水深。鵝毛飄不起，蘆花定底沉。" },
     lsh2_bank: { name: "流沙河岸", desc: "岸邊立著一塊石碑，上刻『流沙河』三個篆字，背面還有四行小字。" },
+    lsh2_dukou: { name: "下水處", desc: "沙岸斜斜地伸進河裡，沒有船。" },
     lsh2_rock: { name: "荒山", desc: "河邊光禿禿的荒山。" },
     lsh2_path: { name: "河邊小路", desc: "通往流沙河的小路。" },
   },
@@ -4552,5 +4554,5 @@ PLACES.push({
 // data」), so records that ended at an older generation are dropped here: the ones above serve only as the base the newer
 // copies are made from. Ids of the records kept never change (a place's scatter order follows the list). ----------
 for (let i = PLACES.length - 1; i >= 0; i--) if (PLACES[i].until !== undefined) PLACES.splice(i, 1);
-PLACES.push(...LETTER_PLACES, ...FLOOD_PLACES, ...EPISODE_PLACES, ...BOOK_PLACES, ...PLANK_PLACES);
+PLACES.push(...LETTER_PLACES, ...FLOOD_PLACES, ...EPISODE_PLACES, ...BOOK_PLACES, ...PLANK_PLACES, ...DRIFT_PLACES);
 growTowns(PLACES);

@@ -112,6 +112,8 @@ export interface ItemDef {
   desc?: string;
   /** Grows or lies about in the open country (data/forage.ts). */
   wild?: boolean;
+  /** Carried by night, it bears one over the 流沙河 (rules/drift.ts). */
+  rafts?: boolean;
   /** Worn, it gives light enough to see by (rules/planks.ts). */
   glows?: boolean;
   /** Worn, it holds one to the ground in a wind (rules/gust.ts). */

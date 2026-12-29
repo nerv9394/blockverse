@@ -508,3 +508,7 @@ body[data-gust] .paint::before { opacity: 1; transition: opacity .8s linear; bac
 .minimap .gap, #minimap .gap { background: radial-gradient(ellipse at center, var(--map-water) 0 52%, transparent 72%); }
 .minimap .trod::after, #minimap .trod::after { content: ""; position: absolute; inset: 22% 26%; pointer-events: none; background: radial-gradient(ellipse 30% 22% at 28% 70%, var(--map-ink) 0 80%, transparent), radial-gradient(ellipse 30% 22% at 72% 30%, var(--map-ink) 0 80%, transparent); opacity: .55; }
 .scenebox .scene > .boards { order: 2; margin: 0; padding: 0 0 0 10px; border: 0; } .scenebox .scene > :not(.boards) + .boards { margin-top: 6px; } .scenebox .scene > .boards + .exits:not(.boards), .scenebox .scene > .boards:not(:has(+ .exits)) { padding-bottom: 6px; border-bottom: 1px dashed var(--rule); }
+
+/* 流沙河 (rules/drift.ts): the patches of sand on the water, each with a stroke the way it goes */
+.minimap .bar, #minimap .bar { background: color-mix(in srgb, var(--map-sand) 88%, var(--map-ink)); border-radius: 0; z-index: 1; }
+.minimap .bar:not(.me)::after, #minimap .bar:not(.me)::after { content: "›"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--map-ink); font: 700 20px/1 system-ui, sans-serif; opacity: .6; } .minimap .bar[data-go="w"]:not(.me)::after { content: "‹"; } #minimap .bar:not(.me)::after { font-size: 11px; }

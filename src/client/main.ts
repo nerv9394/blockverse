@@ -67,6 +67,8 @@ import { nextRoads, roadsOf } from "../shared/rules/roads.js";
 import { blowsHere, grounded, skySeen } from "../shared/rules/gust.js";
 import { brokenAt, plankAt, plankMarks, troddenAt } from "../shared/rules/planks.js";
 import { PLANK_ROADS } from "../shared/data/planks.js";
+import { driftMarks, rafted, riverAt, sandAt } from "../shared/rules/drift.js";
+import { DRIFTS } from "../shared/data/drifts.js";
 import { FIND_REACH, findOn, findsNear, growsWhere, isRare, knows, restAt, restOnWay, restsIn, stove } from "../shared/rules/forage.js";
 import { LAND } from "../shared/data/land.js";
 import { GUESTS, type Guest } from "../shared/data/guests.js";
@@ -720,7 +722,7 @@ function hereSig(): string {
   const folk = game.npcsAt(p.x, p.y).map((n) => n.def.id).sort().join(",");
   const others = [...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y && o.character && !o.gone).map((o) => `${o.id}${o.stand ? "=" : o.away ? "~" : ""}`).sort().join(",");
   const pile = JSON.stringify(game.ground.get(`${p.x},${p.y}`) ?? {});
-  return `${p.x},${p.y}|${folk}|${others}|${pile}|${fireAt(game, p.x, p.y) > 0}|${findsNear(game, p.x, p.y, 5).map((f) => f.item + f.x).join()}|${guestHere(game, p)?.id ?? ""}|${blowsHere(game, p.x, p.y) > 0}|${plankMarks(game, p).map((b) => b.state).join()}`;
+  return `${p.x},${p.y}|${folk}|${others}|${pile}|${fireAt(game, p.x, p.y) > 0}|${findsNear(game, p.x, p.y, 5).map((f) => f.item + f.x).join()}|${guestHere(game, p)?.id ?? ""}|${blowsHere(game, p.x, p.y) > 0}|${footing(p).map((b) => b.state).join()}`;
 }
 function refreshHere(): void {
   if (!me()?.character || wizard || walkGoal) return;
@@ -796,6 +798,10 @@ function placeCn(x: number, y: number): { name: string; desc: string; place: str
   const def = c?.place ? C.places.find((q) => q.name === c.place) : undefined, own = def && asWritten("places", def), text = (c && own?.rooms[c.room]) || c?.text;
   return { name: text?.name ?? wild, desc: text?.desc ?? "", place: c?.place ?? "", kind: artKind(x, y) === "town" && ["grass", "dirt", "sand", "tree", "snow", "desert", "field", "paddy", "reed", "bamboo"].includes(game.world.get(x, y)) ? "field" : artKind(x, y) };
 }
+/** What there is to step on around, where that is the question: the planks of a 棧道, the sand of 流沙河. */
+const footing = (p: Player): { dir: DirId; x: number; y: number; text: string; state: string }[] => (inPocket(p.y) ? [...plankMarks(game, p), ...driftMarks(game, p)] : []);
+/** Ground one does not walk onto by itself: a plank nobody has trodden, the river. */
+const wary = (x: number, y: number): boolean => inPocket(y) && ((!!plankAt(game, x, y) && !troddenAt(game, x, y)) || (!!riverAt(game, x, y) && !rafted(game, me())));
 function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   out(`【${v.title}】`, "title").dataset.kind = artKind(p.x, p.y);
   // the words, clamped to a few lines until tapped; the sky shows in the band and the ways round in the exits, so the panel
@@ -814,7 +820,7 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
     ], "sys exits boxrow");
   }
   const sky = game.world.isTown(p.x, p.y) || !v.scene ? [skyLine(game.time), skySeen(game, p.x, p.y)?.sky ?? ""].filter(Boolean).join(locale() === "en" ? " " : "") : "";
-  if (sky && !plankMarks(game, p).length) out(sky, "sys sky");
+  if (sky && !footing(p).length) out(sky, "sys sky");
   if (v.around) out(v.around, "sys around");
   const details = v.scene ? Object.keys(v.scene.details) : [];
   if (details.length) tapRow(tr("仔細看看："), details.map((d) => ({ text: d, onTap: () => run(`look ${d}`) })), "sys");
@@ -853,7 +859,7 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   if (!v.exits.length) { out(tr("這裡沒有明顯的出口。"), "exits"); return; }
   // ways that lead to the same place stand together before its name, one tap each
   // 棧道: what can be read on each plank stands where the way is named, a line to each, before all else
-  const boards = plankMarks(game, p);
+  const boards = footing(p);
   for (const b of boards) tapRow("", [{ dir: tr(DIRS[b.dir].zh), text: b.text, say: `${tr(DIRS[b.dir].zh)} ${b.text}`, ...(b.state === "gap" ? { cls: "shut" } : {}), onTap: () => run(b.dir) }], "exits boards");
   const ways = v.exits.filter((d) => !boards.some((b) => b.dir === d)).map((d) => {
     const to = describeRoom(game.world, p.x + DIRS[d].dx, p.y + DIRS[d].dy, game.scenes.get(key(p.x + DIRS[d].dx, p.y + DIRS[d].dy)));
@@ -2326,7 +2332,7 @@ let route: { key: string; way: Map<number, Dir4>; shy: boolean } | undefined;
 function pathStep(fx: number, fy: number, tx: number, ty: number, span = WALK_SPAN, dig = false): DirId | null {
   const exp = me().martial?.exp ?? 0, off = (n: { x: number; y: number }, x: number, y: number) => Math.max(Math.abs(n.x - x), Math.abs(n.y - y));
   const foes = [...game.npcs.values()].filter((n) => { const d = C.npcs.get(n.id); return !!d?.aggressive && !d.tale && !n.dead && (d.exp ?? 0) * 2 > exp && off(n, tx, ty) > BERTH && off(n, fx, fy) <= span; });
-  const key = `${tx},${ty},${dig}`, open = (x: number, y: number) => ((x === tx && y === ty) && (!plankAt(game, x, y) || Math.abs(x - fx) + Math.abs(y - fy) === 1 || troddenAt(game, x, y))) || (!(plankAt(game, x, y) && !troddenAt(game, x, y)) && canStep(me(), game.world.get(x, y))) || (dig && diggable(x, y));
+  const key = `${tx},${ty},${dig}`, open = (x: number, y: number) => ((x === tx && y === ty) && (!wary(x, y) || Math.abs(x - fx) + Math.abs(y - fy) === 1)) || (!wary(x, y) && canStep(me(), game.world.get(x, y))) || (dig && diggable(x, y));
   if (route?.key === key) {
     const d = nextStep(route.way, fx, fy), nx = d && fx + DIRS[d].dx, ny = d && fy + DIRS[d].dy;
     if (d && nx !== undefined && ny !== undefined && open(nx, ny) && !(route.shy && foes.some((n) => off(n, nx, ny) <= BERTH && off(n, nx, ny) <= off(n, fx, fy)))) return d;
@@ -2363,7 +2369,7 @@ function boatman(x: number, y: number): { x: number; y: number; name: string } |
 /** The near end of the plank road this spot belongs to. */
 function plankRoadOf(x: number, y: number): { x: number; y: number } | undefined {
   if (!inPocket(y)) return undefined; const w = game.world.places, here = game.world.placeAt(x, y)?.place;
-  for (const r of PLANK_ROADS) { const a = w.findRoom(r.parts[0]!.room), s = a && w.findRoom(r.near); if (s && game.world.placeAt(s.x, s.y)?.place === here) return s; }
+  for (const r of [...PLANK_ROADS, ...DRIFTS]) { const s = w.findRoom(r.near); if (s && game.world.placeAt(s.x, s.y)?.place === here) return s; }
   return undefined;
 }
 function walkTo(x: number, y: number, far = false): void {
@@ -2382,7 +2388,7 @@ function walkTo(x: number, y: number, far = false): void {
   const d = pathStep(p.x, p.y, x, y, span);
   if (!d && inPocket(y) && plankRoadOf(x, y)) {
     // (one's own footprints one may follow; an untried plank one looks at first)
-    const start = plankRoadOf(x, y)!; out(tr("（要過棧道。棧道得自己一步一步走，先看清楚腳邊的板。）"), "sys");
+    const start = plankRoadOf(x, y)!; out(DRIFTS.some((d) => game.world.placeAt(start.x, start.y)?.room === d.near) ? tr("（要過流沙河。河上得自己走，看準了沙再踩。）") : tr("（要過棧道。棧道得自己一步一步走，先看清楚腳邊的板。）"), "sys");
     if (plankRoadOf(p.x, p.y)?.x !== start.x) walkTo(start.x, start.y, true); return;
   }
   if (!d) {
@@ -4578,13 +4584,14 @@ mapEl.onclick = () => bigMap();
 
 /** Who stands where around you (and how the tiles are), so the map is redrawn only when that changes. */
 let lastMapSig = "";
+const driftNear = (p: { x: number; y: number }): boolean => { if (!inPocket(p.y)) return false; const at = game.world.placeAt(p.x, p.y)?.place; return !!at && DRIFTS.some((d) => { const s = game.world.places.findRoom(d.near); return !!s && game.world.placeAt(s.x, s.y)?.place === at; }); };
 function mapSig(): string {
   if (!game || !me()) return "";
   const p = me();
   const near = (x: number, y: number) => Math.abs(x - p.x) <= BIG_X && Math.abs(y - p.y) <= BIG_Y;
   const npcs = [...game.npcs.entries()].filter(([, n]) => near(n.x, n.y) && game.npcsAt(n.x, n.y).some((v) => v.s === n)).map(([id, n]) => `${id}@${n.x},${n.y}`);
   const players = [...game.players.values()].filter((o) => near(o.x, o.y)).map((o) => `${o.id}@${o.x},${o.y}${o.away ? "z" : ""}${o.gone ? "g" : ""}`);
-  return `${document.body.dataset.sky}|${blowsHere(game, p.x, p.y) > 0}${findsNear(game, p.x, p.y, SIGHT_WILD).length}${inPocket(p.y) ? [...game.searched.keys()].filter((k) => k[0] === "k").length : ""}|${p.x},${p.y}|${npcs.join(";")}|${players.join(";")}|${game.world.edits.size}|${[...game.ground.keys()].filter((k) => { const [x, y] = k.split(",").map(Number) as [number, number]; return Math.max(Math.abs(x - p.x), Math.abs(y - p.y)) <= LOOT_FAR; }).join(";")}`;
+  return `${document.body.dataset.sky}|${blowsHere(game, p.x, p.y) > 0}${findsNear(game, p.x, p.y, SIGHT_WILD).length}${inPocket(p.y) ? [...game.searched.keys()].filter((k) => k[0] === "k").length : ""}${driftNear(p) ? game.time : ""}|${p.x},${p.y}|${npcs.join(";")}|${players.join(";")}|${game.world.edits.size}|${[...game.ground.keys()].filter((k) => { const [x, y] = k.split(",").map(Number) as [number, number]; return Math.max(Math.abs(x - p.x), Math.abs(y - p.y)) <= LOOT_FAR; }).join(";")}`;
 }
 /** How far the maps reach from where one stands. */
 const BIG_X = 6, BIG_Y = 4, LOOT_FAR = 14, SIGHT_WILD = 6;
@@ -4617,11 +4624,12 @@ function fillMap(mapEl: HTMLElement, rx: number, ry: number): void {
       s.dataset.dy = String(dy);
       if (walkGoal && walkGoal.x === x && walkGoal.y === y) s.classList.add("goal");
       if (inPocket(y) && plankAt(game, x, y)) { if (brokenAt(game, x, y)) s.classList.add("gap"); else if (troddenAt(game, x, y)) s.classList.add("trod"); }
+      if (inPocket(y) && sandAt(game, x, y)) { s.classList.add("bar"); s.dataset.go = riverAt(game, x, y)!.row.dir > 0 ? "e" : "w"; }
       // sand in the air: one sees only what one could touch
       if (dust && Math.max(Math.abs(dx), Math.abs(dy)) > 1) { s.className = "dust"; s.textContent = ""; cells.push(s); continue; }
       const others = [...game.players.values()].filter((o) => o.id !== ME && o.character && !o.gone && o.x === x && o.y === y);
       const npcs = game.npcsAt(x, y);
-      if (dx === 0 && dy === 0) { s.className = "me"; s.textContent = ""; }
+      if (dx === 0 && dy === 0) { s.className = s.dataset.go ? "me bar" : "me"; s.textContent = ""; }
       else if (others.length) {
         // other players: the first character of their name on their own colour, so each can be told apart
         s.className = others.every((o) => o.away) ? "other away" : "other";
@@ -5225,7 +5233,7 @@ function head(dir: DirId | null): void {
   if (dir === heading) return;
   heading = dir; clearInterval(walkTimer);
   for (const b of document.querySelectorAll<HTMLElement>("#pad [data-dir]")) b.classList.toggle("held", b.dataset.dir === dir);
-  const blind = (): boolean => { const p = me(), d = dir && DIRS[dir]; return !!d && !!plankAt(game, p.x + d.dx, p.y + d.dy) && !troddenAt(game, p.x + d.dx, p.y + d.dy); }; // (an untried plank wants a tap of its own)
+  const blind = (): boolean => { const p = me(), d = dir && DIRS[dir]; return !!d && wary(p.x + d.dx, p.y + d.dy); }; // (an untried plank, or the next patch of sand, wants a tap of its own)
   if (dir) { step(dir); walkTimer = window.setInterval(() => { if (heading && !blind() && !document.querySelector(`#pad .shut[data-dir=${heading}]`)) step(heading); }, 300); } // against a wall once is enough
 }
 function stopWalk(): void { heading = null; clearInterval(walkTimer); document.querySelectorAll("#pad .held").forEach((b) => b.classList.remove("held")); }

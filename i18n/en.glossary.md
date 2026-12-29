@@ -52,3 +52,4 @@ One name each (2026-12-29): 二龍山 Double Dragon Mountain, 寶珠寺 Precious
 阿斗 A Dou, 甘露寺 Sweet Dew Temple, 烏林 Black Wood, 葫蘆口 Gourd Mouth.
 丞相 the Chancellor (Cao Cao and Zhuge Liang alike), 劍閣 Jiange, 西城 West City.
 花果山 Flower-Fruit Mountain, 瑤池 Jade Pool.
+豬八戒 Bajie (never Pigsy), 沙僧 Sandy, 觀音禪院 Guanyin Temple, 五莊觀 Abbey of Five Villages, 清風 Qingfeng, 明月 Mingyue, 雲棧洞 Cloud Ladder Cave, 寶象國 Precious Elephant Kingdom, 平頂山 Flat-Top Mountain, 烏雞國 Wuji, 黑水河 Black Water River, 車遲國 Cart Slow Kingdom, 通天河 Heaven-Reaching River, 一秤金 Pan of Gold, 金兜山 Gold Helmet Mountain.

@@ -13,7 +13,7 @@ for (const q of C.quests.list().filter((x) => "tale" in x.goal && x.id.startsWit
   const run = (path) => { // replays a list of choices; returns what is on offer after it
     const g = new Game("play", CURRENT_GEN); g.addPlayer("p", "p");
     g.apply({ type: "create", player: "p", name: "阿測", race: "human", gender: "male", roll: 5, total: true }, 0);
-    const p = g.players.get("p"), m = p.martial; m.exp = 9_000_000; m.money = 100_000; if (q.realm !== undefined) { m.cultivator = true; m.realm = q.realm; } for (const x of [m.qi, m.jing, m.shen]) x.max = x.eff = x.cur = 90_000; for (const s of ["dodge", "unarmed", "parry", "force"]) m.skills[s] = { lv: 200, pts: 0 };
+    const p = g.players.get("p"), m = p.martial; m.exp = 9_000_000; m.money = 100_000; if (q.realm !== undefined) { m.cultivator = true; m.realm = q.realm; } for (const x of [m.qi, m.jing, m.shen]) x.max = x.eff = x.cur = 90_000; for (const s of ["dodge", "unarmed", "parry", "force"]) m.skills[s] = { lv: 200, pts: 0 }; for (const c of all.flatMap((x) => x.choices)) { if (c.skill) m.skills[c.skill.id] = { lv: 200, pts: 0 }; if (c.item) p.inventory[c.item] = 9; }
     const at = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
     if (q.needs) m.quests = { list: [], done: Object.fromEntries(chain.map((id) => [id, 1])), ends: Object.fromEntries(Object.entries(before).map(([id, e]) => [id, e[way % e.length]])) };
     const dark = () => { while (!clockAt(g.time).night) g.time++; };

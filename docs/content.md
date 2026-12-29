@@ -912,5 +912,6 @@ Owner: 「可以玩附加屬性，用符，但什麼屬性要自己畫，畫出�
   試馬 (獻刀: out of Luoyang against time), 二十個饅頭 (十八路), 畫一條街 (火燒洛陽: ask the city what stood there), 井裡的人 (玉璽: who she was), 兩份請帖 (連環計: which goes first), 道士手裡的布 (a riddle of writing),
   兩盆粥 (where the rice was lost), 推得剛剛好 (讓徐州, comic), 喝一聲 (孫策: 內功 20), 立竿見影 (太史慈: noon, wait), 八十斤 (典韋: drunk), 老母在許都 (陳宮), 那一箭是誰的 (許田: name both, with a bow).
   `tools/batch.py` writes topics to people of npcs.ts and episodes.ts alike, a keeper's or countryman's to data/asked.ts, and links chapters of either file.
+- 三國 parts two and three (`sgc-…` 29, `sgd-…` 22): every one of its 100 chapters has an errand. None shares its idea with another: read them in data/quests.ts before writing one more. 守夜的老兵 (葭萌關) spars by torchlight.
 - **正邪 said beforehand** (owner 2026-12-29: 「任務有影響正邪，先標明」): `sway(q)` (rules/sway.ts) is the least and the most an errand may move it (pay, endings, choices, those one must kill); said under 【正邪】 where an errand is taken, on
   its row in the 話本, and on each choice that moves it; with it, the errand that stands against this one (`facing`).

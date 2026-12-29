@@ -27,7 +27,7 @@ for (const q of list) {
   const night = who.night; const S = q.goal.secret;
   // the hour and weather it wants
   const okTime = (t) => (!night || nightAt(t)) && (!S?.night || nightAt(t)) && (S?.night !== false || !nightAt(t)) && (!S?.shichen || S.shichen.includes(clockAt(t).shichen)) && (!S?.weather || S.weather.includes(weatherAt(g.world.seed, t)?.id));
-  let t = g.time; for (let i = 0; i < 400000 && !(okTime(t) && okTime(t + (S?.shichen ? 3 : 80))); i++) t++; g.time = t;
+  let t = g.time; for (let i = 0; i < 400000 && !(okTime(t) && (S?.weather ? okTime(t + 20) && okTime(t + 40) : okTime(t + (S?.shichen ? 3 : 80)))); i++) t++; g.time = t;
   if (!at(q.giver)) { fail("giver not in this world"); continue; }
   let r;
   for (let i = 0; i < 4 && !held(); i++) { at(q.giver); r = act(q.askTopic ? { type: "ask", target: who.name, topic: q.askTopic.split("|")[0] } : { type: "quest", target: who.name });  }

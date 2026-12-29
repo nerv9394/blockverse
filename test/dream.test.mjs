@@ -35,8 +35,8 @@ test("夢: several may dream at once, each with an old man of his own; one who d
   assert.ok(C.npcs.filter((n) => n.id.startsWith("mengren")).every((n) => n.unranked));
 });
 test("夢: whoever can walk up is told where when he wakes, until he has been there", () => {
-  const { p, act } = begin(); act({ type: "dream", op: "start" }); assert.doesNotMatch(act({ type: "dream", op: "wake" }).message, /雲臺峰/);
-  p.martial.exp = 300_000; act({ type: "dream", op: "start" }); assert.match(act({ type: "dream", op: "wake" }).message, /雲臺峰/);
+  const { p, act } = begin(); act({ type: "dream", op: "start" }); { const w = act({ type: "dream", op: "wake" }).message; assert.match(w, /你要做的事/); assert.doesNotMatch(w, /走得上去了/); }
+  p.martial.exp = 300_000; act({ type: "dream", op: "start" }); assert.match(act({ type: "dream", op: "wake" }).message, /走得上去了/);
   const q = C.quests.find((x) => x.dream); assert.ok(q.minExp <= 300_000); p.martial.quests = { done: { [q.id]: 1 } }; act({ type: "dream", op: "start" }); assert.doesNotMatch(act({ type: "dream", op: "wake" }).message, /雲臺峰/);
 });
 

@@ -579,6 +579,7 @@ function setBar(id: string, cur: number, max: number, scale = max): void {
   b.style.width = `${Math.round(r * 100)}%`;
   b.className = r < 0.3 ? "low" : r < 0.6 ? "mid" : "";
   b.parentElement!.dataset.n = `${Math.max(0, Math.round(cur))}/${max}`; // the numbers, on the bar itself
+  b.parentElement!.classList.toggle("wide", max >= 10_000); // (five digits twice: in the dream the first was cut off)
 }
 
 function updateStatus(): void {
@@ -1231,6 +1232,8 @@ function spotOf(a: { id: string; progress: number; stage?: number }, q: QuestDef
 const pointTo = (): Way | undefined => guideTarget() ?? hereToDo();
 function hereToDo(): Way | undefined {
   const p = me(), m = p?.martial; if (!m || m.fight || m.battle) return undefined;
+  // something to be learnt, and he who teaches it is here: the lesson itself, not 指引 and then the lesson (walked as a newcomer 2026-12-29)
+  if (actives(m.quests).some((a) => { const q = C.quests.get(a.id); return !!q && "skill" in q.goal && !game.questReady(p, a); }) && m.exp < BEGINNER && !m.busy) { const x = trainTip(game, p, adviceCtx())?.acts[0]; if (x?.line && !x.go) return { x: p.x, y: p.y, name: x.label, learn: x.line }; }
   for (const a of actives(m.quests)) {
     const q = C.quests.get(a.id); if (!q || game.questReady(p, a) || !("bring" in q.goal || "kill" in q.goal)) continue;
     const at = spotOf(a, q); if (!at || at.x !== p.x || at.y !== p.y) continue;
@@ -3622,6 +3625,8 @@ function deckChips(): Chip[] {
   // (in a dream there is no second row of breath and medicine, so his ways stand above and his arts below)
   if (p.dream && !p.dream.page && p.martial?.fight && now.length === 8) return now;
   if (p.dream && !p.dream.page && p.martial?.fight && now.length === 7) return [...now.slice(0, 3), now[6]!, ...now.slice(3, 6), { label: "", cls: "gap", onTap: () => {} }];
+  // what one is told to press stands first, whatever else the place offers (walked as a newcomer 2026-12-29: 看老榕樹 had pushed 帶路 into 其他, on the very first screen)
+  if (!me().martial?.fight && !me().martial?.battle && !me().martial?.busy) now.sort((a, b) => Number(!!b.cls?.includes("primary")) - Number(!!a.cls?.includes("primary")));
   const top: Chip[] = [];
   let used = 0;
   while (now.length && used + deckSpan(now[0]) <= DECK_COLS) { used += deckSpan(now[0]); top.push(now.shift()!); }
@@ -4160,7 +4165,8 @@ function npcChips(n: NpcDef, group?: string): void {
   const keep = (line: string) => () => { run(line); npcChips(n, group); };
   const teach: Chip[] = [], ofWhat = new Map<Chip, string>();
   const mine = isPupil(m, n.id);
-  if (takesPupils(n)) teach.push(mine ? { label: m.grads?.includes(n.id) ? tr("師父・已出師") : tr("師父…"), onTap: () => schoolPage(n) } : { label: tr("拜師…"), cls: m.master || refusal(game, me(), n) ? "" : "primary", onTap: () => schoolPage(n) });
+  // (black only before one with an art of his own: a newcomer has one place, and had it been the carpenter's, it was gone)
+  if (takesPupils(n)) teach.push(mine ? { label: m.grads?.includes(n.id) ? tr("師父・已出師") : tr("師父…"), onTap: () => schoolPage(n) } : { label: tr("拜師…"), cls: m.master || m.exp < 100 || !mainArts(n).some((id) => !isBasic(id) && !C.skills.get(id)?.art) || refusal(game, me(), n) ? "" : "primary", onTap: () => schoolPage(n) });
   if (mine || n.teachesAnyone || n.teaches?.length || n.teachAfter) {
     for (const id of Object.keys(n.skills ?? {})) {
       if (mine || (n.teachesAnyone && isBasic(id)) || n.teaches?.includes(id) || teachesAfter(n, m, id)) {
@@ -4459,7 +4465,7 @@ function askDesc(): void {
   wizard!.step = "desc";
   cmdEl.placeholder = tr("外觀描述（可略過）");
   wizCard(3, tr("別人看見你時，看見什麼？"),
-    tr("寫一段外觀描述。寫得具體貼切，會帶出你的特質（最多 {0} 項，每項天賦 +1）：例如虎背熊腰、眼神機靈、身手輕盈、斯文讀書、膽大豪氣、帶點仙氣。只在第一次寫時決定；略過也可以，之後第一次 describe 時再決定。", TRAIT_MAX),
+    tr("寫一段外觀描述。寫得具體貼切，會帶出你的特質（最多 {0} 項，每項天賦 +1）：例如虎背熊腰、眼神機靈、身手輕盈、斯文讀書、膽大豪氣、帶點仙氣。只在第一次寫時決定；略過也可以，以後隨時可以補寫。", TRAIT_MAX),
     [wizField(tr("例如：一身粗布短打，眼神機靈，走路輕得沒有聲音。"), 400, true, (v) => wizardInput(v), () => { out(tr("> 略過"), "echo"); finishWizard(""); })]);
 }
 

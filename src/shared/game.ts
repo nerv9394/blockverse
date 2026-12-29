@@ -1608,7 +1608,7 @@ export class Game {
     for (const n of this.npcs.values()) {
       const def = C.npcs.get(n.id);
       if (!def || n.dead || !this.about(def, n) || n.m?.fight || n.m?.faint) continue;
-      if (![...this.players.values()].some((p) => p.character && p.x === n.x && p.y === n.y)) continue;
+      if (![...this.players.values()].some((p) => p.character && !p.dream && p.x === n.x && p.y === n.y)) continue; // (small talk is not for one who only dreams that he is there)
       if (this.hushed(n)) continue;
       if (this.reactOne(n, def, "idle", undefined, {})) { this.hush(n, ""); continue; }
     }
@@ -1616,7 +1616,7 @@ export class Game {
       const i = seedFromText(n.id);
       const def = C.npcs.get(n.id);
       if (n.dead || !def?.chat?.length || !this.about(def, n) || n.m?.fight || n.m?.faint || hash2(this.world.seed, this.time, i, 31) * NPC_CHAT_EVERY >= 1) continue;
-      if (![...this.players.values()].some((p) => p.character && p.x === n.x && p.y === n.y)) continue;
+      if (![...this.players.values()].some((p) => p.character && !p.dream && p.x === n.x && p.y === n.y)) continue; // (small talk is not for one who only dreams that he is there)
       if (this.hushed(n)) continue;
       // one time in five it is of someone he knows
       const other = hash2(this.world.seed, this.time, i, 33) < 0.2 ? letFall(def, hash2(this.world.seed, this.time, i, 34), this.npcsAt(n.x, n.y).map((x) => x.s.id)) : null;

@@ -22,11 +22,11 @@
 \n有人教過他：{0}。	\nPlayers have taught him: {0}.
 \n江湖奇遇：{0}	\nChance encounters: {0}
 \n激發中：\n{0}	\nEnabled:\n{0}
-\n現在要去：{0}（{1}），按「帶路」自己走過去。	\nNow head for: {0} ({1}); tap "Lead the way" to walk there.
+\n現在要去：{0}（{1}），按「帶路」自己走過去。	\nNow head for: {0} ({1}); tap the black button with → to walk there.
 \n看起來{0}。	\nLooks {0}.
 \n要去的地方在座標 {0}（{1}）。	\nThe place to go to is at {0} ({1}).
 \n記下的線索：	\nClues noted:
-\n說書先生在{0}，按「帶路」自己走過去。	\nThe storyteller is {0}; tap "Lead the way" to walk there.
+\n說書先生在{0}，按「帶路」自己走過去。	\nThe storyteller is {0}; tap the black button with → to walk there.
 \n路遠，中途可以在{0}歇腳：座標 {1}（{2}）。	\nIt is a long way. You might rest at {0}: {1} ({2}).
 \n身上沒有吃的，也沒有藥。站著不動，氣和精也會慢慢回復。	\nYou have no food and no medicine. Stand still and vigour and essence come back slowly.
 \n身上沒有吃的，也沒有藥。站著不動，氣和精也會慢慢回復；到客店、車馬行或者自己師父那裡睡一覺，回得最快。	\nYou have no food and no medicine. Standing still, Vitality and Essence come back slowly. A sleep at an inn, a carriage house or your own master's is the quickest.
@@ -4945,9 +4945,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 【{0}】	[{0}]
 【{0}】你：{1}	[{0}] You: {1}
 【夜路・第 {0} 里】{1}攔在路中間，手裡是{2}。	[Night road, mile {0}] {1} stands in the middle of the road with {2}.
-【指引】下一步：「{0}」\n去{1}找{2}（{3}），按「帶路」自己走過去，到了按{2}→「{4}」。	[Guide] Next: "{0}"\nGo to {1} and find {2} ({3}); tap "Lead the way" to walk there, and when you arrive tap {2} → "{4}".
-【指引】下一步：「{0}」\n去{1}找{2}（{3}），按「帶路」自己走過去，到了按{2}→「接任務」。	[Guide] Next: "{0}"\nGo to {1} and find {2} ({3}); tap "Lead the way" to walk there, and when you arrive tap {2} → "Take errand".
-【指引】你在追讀的書：下一站是{0}（{1}），按「帶路」自己走過去；也可以按「任務」→「話本」看全部。	[Guide] In the book you are following, the next stop is {0} ({1}); tap "Lead the way" to walk there, or Quests → Stories to see them all.
+【指引】下一步：「{0}」\n去{1}找{2}（{3}），按「帶路」自己走過去，到了按{2}→「{4}」。	[Guide] Next: "{0}"\nGo to {1} and find {2} ({3}); tap the black "→ {2}" to walk there, and when you arrive tap {2} → "{4}".
+【指引】下一步：「{0}」\n去{1}找{2}（{3}），按「帶路」自己走過去，到了按{2}→「接任務」。	[Guide] Next: "{0}"\nGo to {1} and find {2} ({3}); tap the black "→ {2}" to walk there, and when you arrive tap {2} → "Take errand".
+【指引】你在追讀的書：下一站是{0}（{1}），按「帶路」自己走過去；也可以按「任務」→「話本」看全部。	[Guide] In the book you are following, the next stop is {0} ({1}); tap the black button with → to walk there, or Quests → Stories to see them all.
 【指引】你在追讀的書：下一站是《{0}》第 {1} 回，在{2}，座標 {3}（你在 {4}，{5}）；按「任務」→「話本」看全部。	[Guide] The book you are following: next is chapter {1} of {0}, at {2}, coordinates {3} (you are at {4}; {5}). Quests → Stories shows them all.
 【指引】你手上的任務是「{0}」：{1}\n做完就回{2}找{3}交差（按{3}→「交差」）。	[Guide] Your errand is "{0}": {1}\nWhen it's done, go back to {2} and report to {3} (tap {3} → "Report").
 【指引】入門的幾步你走完了，往後隨你走：	[Guide] You have taken the first steps. From here the way is yours:
@@ -10309,6 +10309,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你還沒有創建角色。	You have not made a character yet.
 你還沒有數到二十。顏良在傘蓋下剛要開口問他是誰，刀已經到了。他下馬，割了頭，拴在馬頸下，上馬，出陣，像走在沒有人的地方。	You have not reached twenty. Yan Liang under his canopy is just opening his mouth to ask who he is, and the blade is there. He dismounts, cuts off the head, ties it at the horse's neck, mounts, and rides out as if there were nobody about.
 你還沒有睜開眼，先聽見風聲。雲在腳底下。\n對面站著一個穿白衣的老人，手裡一桿槍，槍尖上停著一片雪。你低頭，看見一雙不是你的手，老得多，也穩得多，握著一口劍。\n「三十年了。」他說，「今天把它打完。」	Your eyes are still shut, and the first thing is the wind. There are clouds beneath your feet.\nAcross from you stands an old man in white with a spear in his hand, and a flake of snow rests on its point. You look down, and see a hand that isn't yours, much older, and much steadier, and it holds a sword.\n"Thirty years," he says. "Today we shall finish it."
+你還沒有睜開眼，先聽見風聲。雲在腳底下。\n對面站著一個穿白衣的老人，手裡一桿槍，槍尖上停著一片雪。你低頭，看見一雙不是你的手，老得多，也穩得多，握著一口劍。\n「三十年了。」他說，「今天把它打完。」\n（這是夢，輸贏都不要緊。挑一樣兵器，按下去就開打；按「醒來」可以跳過。）	Your eyes are still shut, and the first thing is the wind. There are clouds beneath your feet.\nAcross from you stands an old man in white with a spear in his hand, and a flake of snow rests on its point. You look down, and see a hand that isn't yours, much older, and much steadier, and it holds a sword.\n"Thirty years," he says. "Today we shall finish it."\n(This is a dream, and it doesn't matter who wins. Choose a weapon, and the fight begins; "Wake up" skips it.)
 你還沒有碰到，它先響了，很輕。水裡有一道白影翻了個身，往湖心去了。	Before you have touched it, it rings, very softly. Something white turns over in the water and makes for the middle of the lake.
 你還沒有角色。	You have no character yet.
 你還沒看過任何紋路。問說書先生「符紋」。	You have not seen a single mark yet. Ask the storyteller about "sigils".
@@ -16833,6 +16834,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 寫「賣瓜」	Write: MELONS
 寫一	write one
 寫一段外觀描述。寫得具體貼切，會帶出你的特質（最多 {0} 項，每項天賦 +1）：例如虎背熊腰、眼神機靈、身手輕盈、斯文讀書、膽大豪氣、帶點仙氣。只在第一次寫時決定；略過也可以，之後第一次 describe 時再決定。	Say how you look. Fitting words bring out your traits (up to {0}, each +1): broad-backed and burly, sharp-eyed, light on your feet, bookish, bold and hearty, a touch of the immortal. Only the first description counts. You may skip it for now.
+寫一段外觀描述。寫得具體貼切，會帶出你的特質（最多 {0} 項，每項天賦 +1）：例如虎背熊腰、眼神機靈、身手輕盈、斯文讀書、膽大豪氣、帶點仙氣。只在第一次寫時決定；略過也可以，以後隨時可以補寫。	Say how you look. Fitting words bring out your traits (up to {0}, each +1): broad-backed and burly, sharp-eyed, light on your feet, bookish, bold and hearty, a touch of the immortal. Only the first description counts. You may skip it, and write one at any time later.
 寫下	write down
 寫了滿滿一張，字字是真的。貼上去半天，過路的看了，都嘆口氣，走了。管事的轎子也過去了，簾子沒有掀。	You fill a whole sheet, and every word is true. It hangs there half the day. Those who go by read it, and sigh, and go on. The official's chair goes by, too, and the curtain does not stir.
 寫信的人還在，有了新的家	She who wrote it is still here, and has a new family

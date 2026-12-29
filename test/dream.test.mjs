@@ -64,3 +64,8 @@ test("夢: two dreams at once cannot take each other's great sage away and stop 
   for (let i = 0; i < 60 && !(a.p.dream?.sage && b.p.dream?.sage); i++) a.tick(); assert.ok(a.p.dream?.sage && b.p.dream?.sage); assert.notEqual(a.p.dream.sage.npc, b.p.dream.sage.npc);
   delete a.g.npcs.get(a.p.dream.sage.npc).m; for (let i = 0; i < 12; i++) a.tick(); assert.ok(!a.p.martial.fight);
 });
+
+test("nobody makes small talk to one who only dreams that he is there", async () => {
+  const { seesEvent } = await import("../dist/shared/game.js"); const lines = new Set(C.npcs.list().flatMap((n) => n.chat ?? []));
+  for (const seed of ["a", "d", "e", "hello", "small"]) { const { p, act, tick } = begin(new Game(seed)); act({ type: "dream", op: "start" }); act({ type: "dream", op: "next", id: "sword" }); for (let i = 0; i < 40 && p.dream; i++) for (const e of tick().events ?? []) assert.ok(!(seesEvent(e, p) && lines.has(e.text)), e.text); }
+});

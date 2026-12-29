@@ -13,24 +13,36 @@ c.add_init_script("try{localStorage.setItem(\"blockverse.dreamt\",\"1\")}catch{}
 g.goto(f"http://localhost:{port}/"); g.wait_for_function("window.__booted"); W(1000)
 g.fill(".wizform input","Alex"); g.click(".wizform button[type=submit]"); W(400)
 for _ in range(2): g.click(".wizbtn.opt >> nth=0"); W(300)
-g.click(".wizbtn.primary"); W(300); g.click(".wizbtn.primary"); W(300); g.click(".wizrow button >> nth=0"); W(1500)
+for _ in range(8):
+  if g.evaluate("()=>!!__me()?.martial"): break
+  g.evaluate("()=>{const v=[...document.querySelectorAll('.wizbtn')].filter(b=>b.offsetParent);(v.find(b=>b.classList.contains('primary'))||v[0])?.click()}"); W(500)
+W(1500)
+E=int(sys.argv[5]) if len(sys.argv)>5 else 0
+if E:
+  g.evaluate("""(e)=>{const p=__me(),m=p.martial,lv=Math.floor(Math.cbrt(e*10)*.95);m.exp=e;m.pot=200;m.money=1200;m.master='zhanzhao';for(const k of ['unarmed','sword','dodge','parry','force'])m.skills[k]={lv,pts:0};
+   const d={};for(const q of __C.quests.list())if(q.guide!==undefined)d[q.id]=1;for(const k of ['zhan-bandit','wang-lili','wang-qiuyu','smith-iron','huatuo-herbs','storyteller-mohua','storyteller-cave'])d[k]=1;for(const q of __C.quests.list())if((q.minExp??0)<(e<100000?60000:150000))d[q.id]=1;m.quests={list:[],done:d,ends:{}};p.inventory.tiejian=1;m.wield='tiejian';const z=__g().npcs.get('zhanzhao');p.x=z.x;p.y=z.y}""",E); W(5000)
 seen=0; last=None; same=0; t=0
 try:
   for i in range(N):
     log=g.inner_text("#log"); new=log[seen:] if len(log)>=seen else log; seen=len(log)
     st=g.evaluate("(()=>{const p=__me(),m=p.martial;return `t${__g().time} (${p.x},${p.y}) exp${m.exp} pot${m.potential??m.pot} 文${m.money} 氣${Math.floor(m.qi.cur)}/${m.qi.max} 精${Math.floor(m.jing.cur)} on:${(m.quests?.list??[]).map(q=>q.id+(q.progress?'*':''))}`})()")
     B=g.evaluate("[...document.querySelectorAll('.deck button,#deck button,#popChips button')].filter(b=>b.offsetParent&&!b.disabled&&b.textContent).map(b=>(b.classList.contains('primary')?'*':'')+b.textContent)")
+    if g.evaluate("()=>{const s=document.querySelector('#sagaSheet');if(!s||s.hidden||!s.offsetParent&&getComputedStyle(s).display=='none')return false;const b=[...s.querySelectorAll('button')].filter(b=>b.offsetParent);const f=b.find(x=>/追讀|跟著|開始|從頭/.test(x.textContent))||b.find(x=>/《三俠/.test(x.textContent));window.__log=b.map(x=>x.textContent.slice(0,24));f?.click();return true}"): W(600); print('   SAGA',g.evaluate('__log')[:12])
+    if g.evaluate("()=>{const s=document.querySelector('#atlasSheet');const b=s&&!s.hidden&&s.querySelector('#atlasRow .primary');if(!b)return false;window.__say=document.querySelector('#atlasSay').textContent;b.click();return true}"): print('   ATLAS',g.evaluate('__say')); W(1200); [W(700) for _ in range(300) if (lambda a:(W(700),a!=g.evaluate('__me().x+","+__me().y'))[1])(g.evaluate('__me().x+","+__me().y'))]; continue
     g.evaluate("()=>[...document.querySelectorAll('.sheet')].filter(x=>x.offsetParent&&!x.hidden).forEach(x=>x.querySelector('.sheet-head button')?.click())"); W(200)
     pick=g.evaluate("""(()=>{const v=q=>[...document.querySelectorAll(q)].filter(b=>b.offsetParent&&!b.disabled);const P=v('#popChips button');const pop=v('#popChips button.primary')[0]||(P.length?P.find(b=>!/^‹|back/.test(b.className+b.textContent))||P[0]:null);const x=pop||v('.foot.primary')[0]||v('button.primary')[0];if(!x)return null;const t=x.textContent;x.click();return (pop?'pop ':'')+t})()""")
     print(f"#{i} {t/1000:.0f}s {st}\n   {new.strip()[-260:]!r}\n   TAP {pick} | {B[:9]}")
     if i<6 or i%10==0: g.screenshot(path=f"{OUT}/{loc[:2]}{i:03d}.png")
     same=same+1 if pick==last else 0; last=pick
-    if pick is None and same>=2: g.evaluate("()=>{const x=[...document.querySelectorAll('.deck button,#deck button')].filter(b=>b.offsetParent&&!b.disabled&&b.textContent)[0];if(__me().dream)x?.click()}")
-    if same>=130: print("STUCK on",pick); break
+    if pick is None and not g.evaluate("!!(__me().martial.fight||__me().martial.busy||__me().martial.faint)"):
+      pick=g.evaluate("""()=>{const v=[...document.querySelectorAll('.deck button,#deck button')].filter(b=>b.offsetParent&&!b.disabled);const x=v.find(b=>/^(指引|Guide)$/.test(b.textContent));if(!x)return null;x.click();return '('+x.textContent+')'}""")
+    if same>=25: print("STUCK on",pick); break
     if pick is None: g.screenshot(path=f"{OUT}/{loc[:2]}none{i}.png")
     d=1600; W(d); t+=d
     for _ in range(40):
-      if not g.evaluate("/走路中|停下|Stop|Walking/.test(document.querySelector('#chips').innerText)"): break
+      q=g.evaluate("(()=>{const p=__me();return p.x+','+p.y+','+(p.martial.busy?1:0)})()")
+      W(500); t+=500
+      if q.endswith('0') and g.evaluate("(()=>{const p=__me();return p.x+','+p.y+','+(p.martial.busy?1:0)})()")==q: break
       W(700); t+=700
 finally: w.kill(); print("errors",errs); g.screenshot(path=f"{OUT}/{loc[:2]}end.png")
 b.close(); p.stop()

@@ -404,3 +404,11 @@ The second step shows all ten peoples in ink, five by two (`askRace`, pictures h
 - 「夢回的裝備太差？外觀不好看」 (2026-12-28): what is worn is drawn as things with a shape of their own (soul.ts): mail in rows of scales that follow the drop, a sash, shoulder guards; an iron cap with a gold rim and a red plume; `trident` for 三叉冠;
   a cloak of bare paper; a dragon with a head; one pendant. No dabs hung about him, no dots or discs flying round him, one dry stroke at most. In the 夢 the great picture wears the kit too (`h-dreamsword/-blade/-spear`, heroes.py).
 - 「技能分類可以拆到掌、腳、輕功等，同一行第一個是基本，之後是武功」 (2026-12-28): `KINDS` / `kindRows` in main.ts: a line for each kind (拳 掌 腿 擒拿 摔跤 劍 刀 … 內功 輕功 招架 讀書 醫術 …), the basic skill outlined first, the arts after it. Used at a teacher's, in 技能… and in 哪裡學…. An art of the bare hand that is not a fist says so in its record (`SkillDef.hand`).
+
+## The newcomer's first ten minutes again (2026-12-29, `python3 tools/walk.py zh-TW 170 [port] [folder]`, taps only what is black)
+- Found and mended: on the very first screen 看老榕樹 (a mark's button, 2026-12-28) had pushed 帶路 into 其他, while the guide said to tap it. What is `primary` now always stands first (`deckChips`), unless one is busy or in a fight.
+- 拜師 is black only before one with a martial art of his own, from 100 經驗, and only for one without a master: a newcomer has one place, and the carpenter would have had it.
+- An errand that wants a skill raised, with its teacher here: the lesson itself is the black button (`hereToDo`), no longer 指引 and then the lesson.
+- The dream says what to do (choose a weapon; it is a dream; 醒來 skips it); nobody makes small talk to a dreamer; 氣 of five digits fits its bar.
+- A narrow button breaks into two lines instead of 「看…」. English: the guide names the button as it looks (`→ Waiter`), not "Lead the way"; the page for one's looks names no typed command.
+- From birth to a master takes about five minutes and 140 taps, a third of them in fights that go on by themselves.

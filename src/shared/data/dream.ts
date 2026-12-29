@@ -2,7 +2,7 @@
 // them; then three sights of what there is to come. The rules are in rules/dream.ts. Shown through tr().
 import type { NpcDef } from "../npcs.js";
 export const DREAM_ROOM = "yt2_path";
-export const DREAM_OPENS = "你還沒有睜開眼，先聽見風聲。雲在腳底下。\n對面站著一個穿白衣的老人，手裡一桿槍，槍尖上停著一片雪。你低頭，看見一雙不是你的手，老得多，也穩得多，握著一口劍。\n「三十年了。」他說，「今天把它打完。」";
+export const DREAM_OPENS = "你還沒有睜開眼，先聽見風聲。雲在腳底下。\n對面站著一個穿白衣的老人，手裡一桿槍，槍尖上停著一片雪。你低頭，看見一雙不是你的手，老得多，也穩得多，握著一口劍。\n「三十年了。」他說，「今天把它打完。」\n（這是夢，輸贏都不要緊。挑一樣兵器，按下去就開打；按「醒來」可以跳過。）";
 /** It is not the old man who ends it (owner 2026-12-28: 「夢回跌下來，是因為大聖突然入來搞局，把兩人都打傷」): 《西遊記》's 齊天大聖 comes by, by the beat from when he bursts in; {0} is the old man. */
 export const DREAM_SAGE = "齊天大聖", SAGE_STAFF = "如意金箍棒";
 export const SAGE_SAYS: Record<number, string> = {

@@ -584,5 +584,9 @@ body.duel:not(.war) .watch:not(.shade)[data-at="yard"] .arena { background-image
 body.duel:not(.war)[data-sky="dawn"] .watch:not(.shade)[data-at="yard"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-yard-dawn.webp"); }
 body.duel:not(.war)[data-sky="dusk"] .watch:not(.shade)[data-at="yard"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-yard-dusk.webp"); }
 body.duel:not(.war)[data-sky="night"] .watch:not(.shade)[data-at="yard"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-yard-night.webp"); }
+body.duel:not(.war) .watch:not(.shade)[data-at="snow"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-snow-day.webp"); }
+body.duel:not(.war)[data-sky="dawn"] .watch:not(.shade)[data-at="snow"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-snow-dawn.webp"); }
+body.duel:not(.war)[data-sky="dusk"] .watch:not(.shade)[data-at="snow"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-snow-dusk.webp"); }
+body.duel:not(.war)[data-sky="night"] .watch:not(.shade)[data-at="snow"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-snow-night.webp"); }
 /* by day it takes the colour of the page, which grows warm towards evening */
 body.duel:not(.war):is([data-sky="day"], [data-sky="dawn"]) .watch:not(.shade) .arena { background-color: var(--paper); background-blend-mode: normal, multiply; }

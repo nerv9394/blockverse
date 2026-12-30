@@ -63,7 +63,20 @@ def yard(I,s,k,c_): # 院子: a white wall and its roofed gate standing open, ba
     [ln(g,[(x+q*82,y+8,1),(x+q*82,440,1)],19,(.0,.3),.92) for q in (-1,1)];ln(g,[(x-92,466,1),(x+92,466,1)],15,(.0,.3),.92);fill(g,[(x-40,428),(x+40,428),(x+40,454),(x-40,454)],.75,.3);roof(g,x,424,146,62,.95);[ln(g,[(x-90-q*14,y+2+q*11,.6),(x,y+4+q*11,1),(x+90+q*14,y+2+q*11,.5)],10,(.1,.6),.6) for q in (0,1)]
     r_=blur(poly(s,[(x-140,424),(x-82,362),(x+82,362),(x+140,424)]),2)[...,None];I=I*(1-r_)+np.array(mix(nr,mist,.35),F)*r_
     I=lay(I,g,dk,.8);g=Sheet(W,H,34);bamboo(g,1010,690,430,-.05,.9,15,20,None);bamboo(g,1090,700,520,-.1,.95,17,22,None);bamboo(g,1160,700,400,.02,.8,14,16,None);willow(g,60,700,600,90,.9,1,None);boulder(g,960,694,84,70,.8);boulder(g,200,700,60,44,.7);I=floor(I,s,mist,nr,HZ+66,.42);return fog(lay(I,g,dk,.84),s,mist,HZ+100,30,.8)
-PLACES={'':lake,'ridge':ridge_,'gate':gate,'camp':camp,'yard':yard}
+def snow(I,s,k,c_): # 雪地: white hills, bare trees, a frozen river nobody can see, and the snow still coming down
+    up,lo,far,nr,edge,mist=c_;wh=dict(dawn=(250,248,252),day=(252,251,249),dusk=(196,172,190),night=(172,148,132))[k];I=I+(np.array(mix(up,nr,.25),F)-I)*(.55*step(HZ,0,s.Y))[...,None]
+    for pts,c,sd in (([(0,300),(150,250),(300,340),(470,460),(640,560),(1200,640)],.30,2),([(0,640),(620,580),(800,450),(930,360),(1060,300),(1200,340)],.22,3)): I=hills(I,s,pts,mix(wh,nr,c),mix(nr,wh,.35),260,sd,1.1)
+    g=Sheet(W,H,41);r=g.r
+    def bare_tree(x,y,h,d):
+        P=[(x,y,1.3),(x+d*h*.05,y-h*.3,1),(x-d*h*.02,y-h*.6,.7),(x+d*h*.1,y-h*.95,.1)];ln(g,P,h*.075,(.1,.5),.95,side=.3)
+        for f,q in ((.32,1),(.42,-1),(.52,1),(.62,-1),(.72,1),(.82,-1)):
+            a=(x+d*h*(.05-abs(f-.35)*.12),y-h*f);l=h*(1.05-f)*.62;e=(a[0]+q*l*.8,a[1]-l*.55);b=((a[0]+e[0])/2,(a[1]+e[1])/2+l*.06);ln(g,[(*a,1),(*b,.7),(*e,.08)],h*.03,(.05,.4),.9);[ln(g,[(a[0]+(e[0]-a[0])*v,a[1]+(e[1]-a[1])*v+l*.03,.9),(a[0]+(e[0]-a[0])*v+q*l*w*.5,a[1]+(e[1]-a[1])*v-l*.36,.05)],h*.014,.1,.85) for v,w in ((.35,-.2),(.55,.4),(.75,.1))]
+    bare_tree(110,700,470,1);bare_tree(1105,706,430,-1);bare_tree(985,650,190,1);[reeds(g,x,y,z,18,1.1,.8) for x,y,z in ((300,668,54),(880,676,60),(760,650,34),(430,652,36))];I=floor(I,s,wh,nr,HZ+6,.16);I=lay(I,g,mix(nr,(30,28,26),.5),.85);b=(np.exp(-((s.Y-712-(s.fbm(160,4)-.5)*22)/15)**2)*.96)[...,None];I=I*(1-b)+np.array(wh,F)*b;z=Sheet(W,H,42);r=z.r
+    for _ in range(9): x=r.uniform(0,W);y=HZ+r.uniform(60,250);l=r.uniform(90,240);ln(z,[(x-l,y,.05),(x,y-r.uniform(4,12),1),(x+l,y+3,.05)],9,(.1,.8),.6)
+    I=lay(I,z,mix(wh,nr,.35),.5);f=np.zeros((H,W),F)
+    for _ in range(230): x,y,q=r.uniform(0,W),r.uniform(0,H),r.choice((2.,3.,4.5),p=(.5,.35,.15));f=np.maximum(f,0);yy,xx=slice(max(0,int(y-9)),int(y+9)),slice(max(0,int(x-9)),int(x+9));f[yy,xx]=np.maximum(f[yy,xx],np.exp(-(np.hypot(s.X[yy,xx]-x,s.Y[yy,xx]-y)/q)**3)*r.uniform(.5,.95))
+    return I+(np.array(mix(wh,(255,255,255),.6),F)-I)*f[...,None]
+PLACES={'':lake,'ridge':ridge_,'gate':gate,'camp':camp,'yard':yard,'snow':snow}
 def stage(p,k):
     up,lo,far,nr,edge,mist=SKY[k];s=Sheet(W,H,77);r=s.r;c=s.fbm(600,5);t=np.clip(s.Y/HZ+(c-.5)*.4,0,1)[...,None];I=np.array(up,F)*(1-t)+np.array(lo,F)*t
     if k=='night': x,y=600,215;d=np.hypot(s.X-x,s.Y-y);I=I+(np.array((214,214,210),F)-I)*(np.exp(-(d/120)**1.2)*.42)[...,None];m=blur(disc(s,x,y,44),1.2)[...,None];I=I*(1-m)+np.array((232,238,240),F)*m

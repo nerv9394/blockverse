@@ -59,3 +59,9 @@ test("一生: whoever dies in a dream may be asked at its end, answers outright,
   for (const bad of [{ n: 9 }, { n: -1 }, {}, { n: 0, ch: 0 }, { n: 0, id: "__proto__" }]) assert.ok(!ask(bad).ok);
   p.x += 40; assert.ok(!ask({ n: 0 }).ok);
 });
+
+test("between two late chapters it is people that carry one on: what is left to gather is never more than a quarter of the next", () => {
+  let have = 0; for (const s of C.main.list()) { const q = "quest" in s.want ? C.quests.get(s.want.quest) : undefined, need = q?.minExp ?? 0; if (have >= 60_000 && need > have) assert.ok(need - have <= need / 4, `${s.id}: ${need - have}`); have = Math.max(have, need) + (q?.reward?.exp ?? 0) + (s.reward?.exp ?? 0); }
+  const { g, p, m, tick } = hero(1_600_000); m.quests = { ...(m.quests ?? {}), done: {} }; for (const s of C.main.list()) if (!("lives" in s.want)) pass(m, s); m.lives = ALL_LIVES.slice(0, 12).map(([k, n]) => `${k}/${n}`);
+  assert.equal(mainNow(p), undefined, "nobody is called back to a step put in later"); assert.deepEqual(tick(), []);
+});

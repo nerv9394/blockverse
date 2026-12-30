@@ -16,6 +16,7 @@ const askedOf = (p: Player): number => (p.martial?.lives ?? []).length;
 const linesOf = (p: Player, volume: string): number => { const done = p.martial?.quests?.done ?? {}; return C.longlife.get(volume)?.notes.filter((n) => !!done[n.quest]).length ?? 0; };
 export function mainMet(p: Player, s: MainStep): boolean {
   const m = p.martial, w = s.want; if (!m) return false;
+  if (s.until && m.quests?.done[s.until]) return true;
   if ("quest" in w) return !!m.quests?.done[w.quest];
   if ("master" in w) return teachersOf(m).length > 0;
   if ("saga" in w) return Object.values(m.sagas ?? {}).some((n) => n > 0);

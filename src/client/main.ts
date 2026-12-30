@@ -1354,7 +1354,7 @@ function mainPage(): void {
   const next = guide ? tr("➤ 眼前先做「{0}」。", guide.name)
     : now.held ? tr("➤ 「{0}」：{1}", q!.name, game.goalOf(q!, actives(m.quests).find((x) => x.id === q!.id)!.progress, m)) + placeOf(q!)
     : now.short ? tr("➤ 還不是時候：經驗到 {0} 再去（現在 {1}）。先去聽聽別人的答案，練練功夫。", now.short, m.exp)
-    : "lives" in now.step.want ? (() => { const l = nextLife(); return tr("➤ 問過 {0}/{1} 個人了。", now.have, now.of) + (!l ? "\n" + tr("➤ 去找說書先生，追讀一部有人可以問的書：{0}。", lifeBooks()) : (l.ahead > 1 ? "\n" + tr("➤ 《{0}》再走 {1} 回，就到「{2}」。", tr(l.s.name), l.ahead, tr(l.s.chapters[l.ch]!.title)) : "\n" + tr("➤ 《{0}》第 {1} 回「{2}」，夢的最後有人可以問。", tr(l.s.name), l.ch + 1, tr(l.s.chapters[l.ch]!.title))) + (to ? "\n" + tr("➤ 下一站：{0}，座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "")); })()
+    : "lives" in now.step.want ? (() => { const l = nextLife(); return tr("➤ 問過 {0}/{1} 個人了。", now.have, now.of) + (!l ? "\n" + tr("➤ 去找說書先生，追讀一部有人可以問的書：{0}。", lifeBooks()) : (l.ahead > 1 ? "\n" + tr("➤ 《{0}》再走 {1} 回，就到「{2}」。", tr(l.s.name), l.ahead, tr(l.s.chapters[l.ch]!.title)) + nearerBook(l.ahead) : "\n" + tr("➤ 《{0}》第 {1} 回「{2}」，夢的最後有人可以問。", tr(l.s.name), l.ch + 1, tr(l.s.chapters[l.ch]!.title))) + (to ? "\n" + tr("➤ 下一站：{0}，座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "")); })()
     : now.of ? tr("➤ 問過 {0}/{1} 個人了。按一個名字，看他在哪裡。", now.have, now.of)
     : to ? tr("➤ 去找{0}：座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "";
   popNote = tr("【要做的事】{0}", tr(now.part.aim)) + "\n\n" + tr("〔{0}　{1}〕", tr(now.part.name), tr(now.step.name)) + "\n" + mainSay(now.step) + "\n\n" + next;
@@ -3340,6 +3340,11 @@ function nextLife(): { s: SagaDef; ch: number; ahead: number } | undefined {
   const m = me().martial!, got = new Set(m.lives ?? []), out: { s: SagaDef; ch: number; ahead: number }[] = [];
   for (const [id, read] of Object.entries(m.sagas ?? {})) { const s = C.sagas.get(id); if (!s) continue; const ch = s.chapters.findIndex((c, i) => (LIVES[actKey(s, i)] ?? []).some((_, n) => !got.has(`${actKey(s, i)}/${n}`)) && !!game.world.places.findRoom(c.room)); if (ch >= 0) out.push({ s, ch, ahead: Math.max(0, ch - read + 1) }); }
   return out.sort((a, b) => a.ahead - b.ahead)[0];
+}
+/** A book one does not follow yet, in which somebody may be asked sooner than in those one does. */
+function nearerBook(ahead: number): string {
+  const m = me().martial!, best = ALL_LIVES.map(([k]) => k).filter((k) => !(k.split(":")[0]! in (m.sagas ?? {}))).map((k) => { const s = C.sagas.get(k.split(":")[0]!)!; return { s, ch: s.chapters.findIndex((_, i) => actKey(s, i) === k) }; }).filter((x) => x.ch >= 0).sort((a, b) => a.ch - b.ch)[0];
+  return best && best.ch + 1 < ahead ? "\n" + tr("➤ 還有一部更近的：《{0}》第 {1} 回就有人可以問，去找說書先生。", tr(best.s.name), best.ch + 1) : "";
 }
 const lifeBooks = (): string => [...new Set(ALL_LIVES.map(([k]) => k.split(":")[0]!))].map((id) => tr("《{0}》", tr(C.sagas.get(id)!.name))).join(tr("、"));
 /** What is written on the wall here (data/verses.ts): always the Chinese, in brush, in columns from the right; under it what it says, and in another language each line put into it. */

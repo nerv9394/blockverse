@@ -7,6 +7,7 @@ import { findWay, nextStep, type Dir4 } from "./path.js";
 import { joinSeen, paperBtn, afterBlows, beat, blowSeen, castSeen, closeArena, drawArena, drawArmies, endArena, foeCard, moreBtn, openArena, picked as onFoe, ring as wayRingBtn, whose, type How, type One, type Side } from "./arena.js";
 import { SAGE, gearOfNpc, gearOfPlayer } from "./soul.js";
 import { showLook } from "./look.js";
+import { pictured, signIcon } from "./signs.js";
 import { closeWatch, watchBout, watching } from "./watch.js";
 import { WATCHES } from "../shared/data/watch.js";
 import type { Move, PerformDef } from "../shared/skills.js";
@@ -2908,7 +2909,7 @@ function setChips(list: Chip[], inline = false): void {
   const popup = $("popup");
   // nothing to choose (a name to type, an empty bag): no menu at all
   popup.hidden = inline || (!list.length && !popNote);
-  bigEl.hidden = !wantBig; if (wantBig) drawMap(); wantBig = false;
+  bigEl.hidden = !wantBig; if (!wantBig) $("mapkey").hidden = true; if (wantBig) drawMap(); wantBig = false;
   if (popup.hidden) { liftLive(); noticesBack(); }
   renderDock(playing);
   if (!inline) {
@@ -4811,6 +4812,8 @@ function fillMap(mapEl: HTMLElement, rx: number, ry: number): void {
   const p = me();
   const cells: HTMLSpanElement[] = [], dust = blowsHere(game, p.x, p.y) > 0;
   const seen: { id: string; name: string }[] = [];
+  // who does not read Chinese has pictures for signs, and faces for people; and under the large map what they are
+  const pics = document.documentElement.lang === "en", named = new Map<string, [Node, string]>(), faceOf = (d: NpcDef): HTMLElement => { const f = document.createElement("i"); f.className = "mapface"; f.style.backgroundPosition = mark(d); return f; };
   mapEl.style.setProperty("--cols", String(rx * 2 + 1));
   for (let dy = -ry; dy <= ry; dy++) {
     for (let dx = -rx; dx <= rx; dx++) {
@@ -4819,7 +4822,7 @@ function fillMap(mapEl: HTMLElement, rx: number, ry: number): void {
       const s = document.createElement("span");
       // the ground is painted under it (client/squares.ts); only a sign is written
       const sign = /[\u3400-\u9fff]/.test(t.glyph) && !t.trap;
-      if (sign) { s.textContent = t.glyph; s.className = "sign"; }
+      if (sign) { s.className = "sign"; if (pics && pictured(t.glyph)) { s.append(signIcon(t.glyph)); s.title = t.name; named.set(t.glyph, [signIcon(t.glyph), t.name]); } else s.textContent = t.glyph; }
       if (game.scenes.has(key(x, y))) { s.textContent = "⌂"; s.className = "sign"; }
       s.dataset.dx = String(dx);
       s.dataset.dy = String(dy);
@@ -4841,17 +4844,18 @@ function fillMap(mapEl: HTMLElement, rx: number, ry: number): void {
         s.title = others.map((o) => o.name).join("、");
         for (const o of others) if (!seen.some((x) => x.id === o.id)) seen.push(o);
       } else if (npcs.length) {
-        s.title = npcs.map((n) => n.def.name).join("、");
+        s.title = npcs.map((n) => n.def.name).join("、"); if (!sign) named.set(npcs[0].s.id, [faceOf(npcs[0].def), npcs[0].def.name]);
         // a shop or hall keeps its sign (客 鐵 藥…); people in it show as a small dot
         if (sign) s.classList.add("hasnpc", ...(npcs.some((n) => n.def.beast) ? ["beast"] : []));
         else {
           s.className = npcs[0].def.beast ? "npc beast" : "npc";
-          s.textContent = [...npcs[0].def.name][0] ?? "?";
+          if (pics) s.replaceChildren(faceOf(npcs[0].def)); else s.textContent = [...npcs[0].def.name][0] ?? "?";
         }
       }
       cells.push(s);
     }
   }
+  if (mapEl === bigEl) { const k = $("mapkey"); k.hidden = !pics || !named.size; k.replaceChildren(...[...named.values()].slice(0, 14).map(([pic, name]) => { const e = document.createElement("span"); e.append(pic, name.charAt(0).toUpperCase() + name.slice(1)); return e; })); }
   if (seen.length && mapEl === bigEl) {
     // who the coloured squares are
     const key = document.createElement("div");

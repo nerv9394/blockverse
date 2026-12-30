@@ -420,3 +420,4 @@ The second step shows all ten peoples in ink, five by two (`askRace`, pictures h
 - 主線 page (2026-12-30): what to do next (➤) stands first, then what the step is about, then the aim of it all. At the foot it was below the fold on a phone.
 
 - English labels (owner 2026-12-30: 「一個中文字可以代表，但英文一個英文字有時很難明白」): a label says what it does, in words any player of games knows, never a word-for-word rendering (去 Travel, 動手 Gather & make, 休養 Recover, 練功 Train, 任務 Quests; 精氣神內 Stamina, Health, Focus, Qi, whole, above the figures). Where a button needs more than the word, the dictionary has 「word（鈕）」 (`onButton`): Meditate: build qi. The list is in i18n/en.glossary.md; tested.
+- The map in English (owner 2026-12-30: 「但人物呢？地圖呢？」): 門 藥 當 錢 are pictures there (client/signs.ts, one for each of the 16 signs; a new sign wants one), people are their own faces instead of the first letter of a name, and under the large map one line says what each is. In Chinese it stays as it was.

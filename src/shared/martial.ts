@@ -71,8 +71,6 @@ export interface Martial {
   walls?: string[];
   /** Small things of the 話本 chapters done (`SagaChapter.act`): "book:title". */
   acts?: string[];
-  /** 觀戰: how many of the blows one read rightly in a chapter's fight, at best (data/watch.ts). */
-  watched?: Record<string, number>;
   /** Chapters whose people one has listened to (rules/saga.ts). */
   heard?: string[];
   /** Chapters of which one has heard what later ages say (rules/lore.ts). */

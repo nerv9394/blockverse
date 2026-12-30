@@ -1,7 +1,6 @@
 // 話本 (owner 2026-12-21: 「玩家可以當睇小說咁追蹤整個主劇情發生…劇情解謎不影響發展，任務不接不做沒影響」): follow a book
 // at the storyteller (`NpcDef.sagas`), then walk to the room of each chapter in turn to read it (`Martial.sagas`: book ->
 // chapters read). Reading changes nothing else: no experience, no money, no quests.
-import { WATCHES } from "../data/watch.js";
 import { LATER, WITNESS } from "../data/witness.js";
 import { C } from "../content.js";
 import type { Action, Game, Player, Result } from "../game.js";
@@ -100,7 +99,7 @@ export function sagaGuest(g: Game, p: Player): boolean {
 }
 
 /** The first time a chapter's small thing is done (`SagaChapter.act`) teaches a little. */
-export const ACT_POT = 20, LIFE_POT = 60, /** For each blow read rightly for the first time; and 心得 for reading them all. */ WATCH_POT = 15, WATCH_INSIGHT = 200;
+export const ACT_POT = 20, LIFE_POT = 60;
 /** Kept in `Martial.acts` by book and title as written, whatever language this copy speaks. */
 export function actKey(s: SagaDef, i: number): string { return `${s.id}:${asWritten("sagas", s).chapters[i].title}`; }
 
@@ -197,15 +196,6 @@ export function sagaRules(g: Game, p: Player, a: Action): Result | undefined {
     if (!him) return { ok: false, message: tr("這裡沒有這個人。") };
     if (!m.acts?.includes(k) || g.world.placeAt(p.x, p.y)?.room !== s.chapters[i]!.room) return { ok: false, message: tr("要在夢裡走完這一回，才問得到他。") };
     if (!m.lives?.includes(`${k}/${n}`)) { (m.lives ??= []).push(`${k}/${n}`); g.emit({ to: p.id, text: tr("（你記下了{0}的答案，潛能 +{1}）", tr(him.who), gainPot(m, LIFE_POT)) + mainAsked(p) }); }
-    return { ok: true };
-  }
-  // the famous fight of a chapter, watched from the first row: what one said was coming, each time (data/watch.ts)
-  if (a.op === "watch") {
-    const i = typeof a.ch === "number" && s.chapters[a.ch] ? a.ch : -1, k = i < 0 ? "" : actKey(s, i), w = Object.hasOwn(WATCHES, k) ? WATCHES[k] : undefined;
-    if (!w || g.world.placeAt(p.x, p.y)?.room !== s.chapters[i]!.room) return { ok: false, message: tr("要到了故事發生的地方才行。") };
-    const said = String(a.text ?? "").split(","); if (said.length !== w.turns.length) return { ok: false };
-    const right = w.turns.filter((t, n) => t.way === said[n]).length, best = m.watched?.[k] ?? 0, all = right === w.turns.length && best < right;
-    if (right > best) { (m.watched ??= {})[k] = right; const pot = gainPot(m, WATCH_POT * (right - best)); if (all) m.insight = (m.insight ?? 0) + WATCH_INSIGHT; g.emit({ to: p.id, text: tr("（觀戰：看準了 {0}/{1} 招，潛能 +{2}）", right, w.turns.length, pot) + (all ? tr("（每一招都看準了，心得 +{0}）", WATCH_INSIGHT) : "") }); }
     return { ok: true };
   }
   if (a.op === "act") {

@@ -1,14 +1,14 @@
-// 觀戰 (owner 2026-12-30: 「甲可以」): the dreams were all made alike, 486 of them with three pages and two choices that change nothing. In a chapter that is a famous fight one now stands in the first row and watches it on the stage, and says what is coming, 剛, 快 or 巧, before it comes: read it off his hands, his feet and his eyes, and off
-// how the little man on the line holds himself. One is still only somebody who was there; what happens is what happened. By book and title as written (`actKey`). The rules are in rules/saga.ts (op `watch`), the page in client/watch.ts. Through tr().
+// 觀戰 (owner 2026-12-30: 「甲可以」, then 「他們自己打就行，不必玩家控制」): the dreams were all made alike, 486 of them with three pages and two choices. In a chapter that is a famous fight one now stands in the first row and it is fought out on the stage before one, with its story running under it; there is nothing to press.
+// One is still only somebody who was there; what happens is what happened. By book and title as written (`actKey`). The page is client/watch.ts. Through tr().
 import type { Form } from "../forms.js";
 
 export interface Fighter_ { id: string; name: string; /** For his picture at the side. */ pic: "jiang" | "bing" | "dao" | "xia"; weapon: { name: string; kind: string; damage: number }; head?: "trident" | "helmet" | "plume" | "band"; plate?: 0 | 1 | 2; horse?: boolean }
 export interface WatchTurn {
   /** Those against him, the one who faces him first. */
   against: string[];
-  /** What one sees, never named. */
+  /** Told while they circle and he gathers himself; `way`: how he stands, and strikes. */
   tell: string; way: Form;
-  /** What it was, and how one could have known. */
+  /** Told as the blow falls. */
   why: string;
   /** Who stops it by coming in at that moment, and what he shouts. */
   comes?: { id: string; line: string };
@@ -19,10 +19,7 @@ export interface WatchTurn {
   /** How much each has left after it, of 1. */
   left?: Record<string, number>;
 }
-export interface Watch { foe: string; folk: Fighter_[]; turns: WatchTurn[]; /** What one has learnt of his ways. */ learnt: string; /** What comes after it, up to the chapter's own small deed. */ end: string }
-
-/** How one tells the three apart, said before the first. */
-export const WATCH_HOW = "看手，看腳，看眼睛。\n剛：先站穩，力氣從腳底上來，慢，重。\n快：腳先到，手上不留力，一下接一下。\n巧：眼睛看一處，手打另一處。";
+export interface Watch { foe: string; folk: Fighter_[]; turns: WatchTurn[]; /** What comes after it, up to the chapter's own small deed. */ end: string }
 
 const horse = true;
 export const WATCHES: Record<string, Watch> = {
@@ -59,7 +56,6 @@ export const WATCHES: Record<string, Watch> = {
         why: "臉上那一戟是虛的。使雙劍的往旁邊一閃，走馬燈就破了一個缺口。呂布倒拖著畫戟，從缺口裡一溜煙回關去了。",
         blows: [{ on: "liubei", end: "dodge" }], left: { zhangfei: 0.65, guanyu: 0.8, liubei: 0.9, lvbu: 0.5 } },
     ],
-    learnt: "呂布的路數：近身用快，追人用剛，要走的時候用巧。",
     end: "八路人馬都看呆了，忘了自己是來打仗的。過了一會兒，不知道是誰先喊了一聲，你們一起追到關下。關上旗子亂搖。你張開嘴，想起剛才那一句。",
   },
 };

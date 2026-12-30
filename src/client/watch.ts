@@ -1,11 +1,10 @@
-// 觀戰 (data/watch.ts): the stage of a fight (arena.ts) lent to a page of its own, where one only watches, and says what is coming before it comes.
+// 觀戰 (data/watch.ts): the stage of a fight (arena.ts) lent to a page of its own, where one only watches: they fight by themselves, and the story runs under it (owner 2026-12-30: 「他們自己打就行，不必玩家控制」).
 import { blowSeen, closeArena, drawArena, joinSeen, openArena, type One, type Side } from "./arena.js";
 import { gearOfNpc, type Gear } from "./soul.js";
-import { FORM_NAME, type Form } from "../shared/forms.js";
+import type { Form } from "../shared/forms.js";
 import type { Fighter_, Watch } from "../shared/data/watch.js";
 import type { NpcDef } from "../shared/npcs.js";
 import { t as tr } from "../shared/i18n.js";
-import { waySign } from "./ways.js";
 
 const ORDER: Form[] = ["gang", "kuai", "qiao"], TONES: Side[] = ["me", "x2", "x4"];
 let shut: (() => void) | undefined;
@@ -16,15 +15,20 @@ export function closeWatch(): void { shut?.(); }
 function gear(f: Fighter_): Gear { const g = gearOfNpc({ id: f.id, name: f.name, desc: "", ids: [], tags: [] } as unknown as NpcDef, f.weapon); return { ...g, plate: f.plate ?? g.plate, head: f.head ?? g.head, boots: true, charm: false }; }
 const div = (cls: string, text = "", tag = "div"): HTMLElement => { const e = document.createElement(tag); e.className = cls; if (text) e.textContent = text; return e; };
 
-/** Watches it through: `done` gets what one said each time. */
-export function watchBout(w: Watch, done: (said: Form[]) => void, leave: () => void): void {
+/** How long a line is left to be read, in ms. */
+const readFor = (t: string): number => 1300 + t.length * (/[\u4e00-\u9fff]/.test(t) ? 105 : 40);
+/** Watches it through to the end. A tap anywhere brings the next line at once. */
+export function watchBout(w: Watch, done: () => void, leave: () => void): void {
   closeWatch(); const arena = document.getElementById("arena")!, home = arena.parentElement!, next = arena.nextSibling;
-  const page = div("watch"), top = div("watchtop"), dots = div("dots"), text = div("watchsay"), row = div("watchrow"), out = div("watchout", tr("‹ 醒來"), "button") as HTMLButtonElement; page.setAttribute("role", "dialog");
+  const page = div("watch"), top = div("watchtop"), dots = div("dots"), text = div("watchsay"), row = div("watchrow"), out = div("watchout", tr("‹ 醒來"), "button") as HTMLButtonElement; page.setAttribute("role", "dialog"); text.setAttribute("aria-live", "polite");
+  const skip = div("watchbtn", tr("跳到最後"), "button") as HTMLButtonElement; row.append(skip);
   top.append(out, dots); page.append(top, arena, text, row); document.body.append(page); document.body.classList.add("watching");
-  const said: Form[] = [], timers: number[] = [], later = (ms: number, f: () => void): void => { timers.push(window.setTimeout(f, ms)); }, hush = (): void => { for (const t of timers.splice(0)) window.clearTimeout(t); };
+  const timers: number[] = [], later = (ms: number, f: () => void): void => { timers.push(window.setTimeout(f, ms)); }, hush = (): void => { for (const t of timers.splice(0)) window.clearTimeout(t); };
   const man = new Map(w.folk.map((f) => [f.id, f])), left: Record<string, number> = {}, down = new Set<string>(); let first = "";
   shut = () => { shut = undefined; hush(); closeArena(); home.insertBefore(arena, next); page.remove(); document.body.classList.remove("watching"); };
-  out.onclick = () => { closeWatch(); leave(); };
+  let step = (): void => undefined; const go = (ms: number, f: () => void): void => { step = f; later(ms, f); };
+  out.onclick = (e) => { e.stopPropagation(); closeWatch(); leave(); }; skip.onclick = (e) => { e.stopPropagation(); closeWatch(); done(); }; page.onclick = () => step();
+  const say = (t: string, cls = ""): void => { for (const p of text.children) p.classList.add("past"); const p = div(cls, t, "p"); text.append(p); text.scrollTo({ top: text.scrollHeight, behavior: "smooth" }); };
   const marks = w.turns.map(() => { const d = div("dot"); dots.append(d); return d; });
   /** Everybody on the line as they are now; `way`: how he stands, while one is to tell. */
   const draw = (against: string[], way?: Form): void => {
@@ -34,23 +38,20 @@ export function watchBout(w: Watch, done: (said: Form[]) => void, leave: () => v
     drawArena({ name: tr(l.name), pic: `p-${l.pic}`, share: left[lead] ?? 1, word: "", down: down.has(lead), ...(against.length > 1 ? { more: against.length - 1 } : {}) }, { name: tr(h.name), pic: `p-${h.pic}`, share: left[w.foe] ?? 1, word: "" }, [...against.map((x, i) => one(x, "me", TONES[i % 3]!)), one(w.foe, "foe", "foe")], w.foe);
   };
   const blow = (from: string, on: string, how: Form, end: "hit" | "block" | "dodge", name = ""): void => blowSeen({ from: from === first ? "me" : from, to: on === first ? "me" : on, how, end, big: end === "hit", name, by: "" });
+  /** They go on trading blows that decide nothing, as long as the line is read. */
+  const spar = (who: string[], ms: number, k = 0): void => { for (let t = 350, n = k; t < ms - 1500; t += 1750, n++) { const x = who[n % who.length]!, f = ORDER[(n * 2 + k) % 3]!; later(t, () => blow(x, w.foe, f, n % 2 ? "dodge" : "block")); later(t + 750, () => blow(w.foe, x, ORDER[(n + k) % 3]!, n % 2 ? "block" : "dodge")); } };
   const turn = (i: number): void => {
-    const t = w.turns[i]!; hush(); const was = i ? w.turns[i - 1]!.against : []; draw(t.against); marks.forEach((d, k) => d.classList.toggle("now", k === i));
-    for (const x of t.against) if (i && !was.includes(x) && was.length && x !== t.against[0]) joinSeen({ name: tr(man.get(x)!.name), what: "", line: "", side: "me", tone: TONES[t.against.indexOf(x) % 3]! });
-    // a few passes first, that say nothing; then he gathers himself
-    later(450, () => { blow(t.against[t.against.length - 1]!, w.foe, ORDER[i % 3]!, "block"); blow(w.foe, t.against[0]!, ORDER[(i + 1) % 3]!, "dodge"); }); later(2300, () => draw(t.against, t.way));
-    text.replaceChildren(div("tell", tr(t.tell), "p"), div("ask", tr("下一招，他要怎麼打？"), "p")); text.scrollTop = 0;
-    row.replaceChildren(...ORDER.map((f) => { const b = div("watchbtn", "", "button") as HTMLButtonElement; b.type = "button"; b.append(waySign(f), div("", tr(FORM_NAME[f]), "span")); b.onclick = () => answer(i, f); return b; }));
+    const t = w.turns[i]!, was = i ? w.turns[i - 1]!.against : []; hush(); draw(t.against); marks.forEach((d, k) => { d.classList.toggle("now", k === i); d.classList.toggle("yes", k < i); });
+    for (const x of t.against) if (i && !was.includes(x) && was[0] === t.against[0]) joinSeen({ name: tr(man.get(x)!.name), what: "", line: "", side: "me", tone: TONES[t.against.indexOf(x) % 3]! });
+    const line = tr(t.tell), ms = readFor(line); say(line); spar(t.against, ms, i); later(ms - 1100, () => draw(t.against, t.way)); go(ms, () => strike(i));
   };
-  const answer = (i: number, f: Form): void => {
-    const t = w.turns[i]!, right = f === t.way; hush(); said.push(f); marks[i]!.classList.add(right ? "yes" : "no"); draw(t.against, t.way);
-    const on = [...t.against, ...(t.comes ? [t.comes.id] : [])];
-    if (t.comes) { draw(on); joinSeen({ name: tr(man.get(t.comes.id)!.name), what: "", line: tr(t.comes.line), side: "me", tone: TONES[on.length - 1]! }); }
-    later(t.comes ? 650 : 150, () => { for (const b of t.blows) blow(b.from ?? w.foe, b.on, t.way, b.end, tr(FORM_NAME[t.way])); });
+  const strike = (i: number): void => {
+    const t = w.turns[i]!, on = [...t.against, ...(t.comes ? [t.comes.id] : [])]; hush(); draw(t.comes ? on : t.against, t.way);
+    if (t.comes) joinSeen({ name: tr(man.get(t.comes.id)!.name), what: "", line: tr(t.comes.line), side: "me", tone: TONES[on.length - 1]! });
+    later(t.comes ? 650 : 100, () => { for (const b of t.blows) blow(b.from ?? w.foe, b.on, t.way, b.end); });
     later(t.comes ? 1500 : 1000, () => { Object.assign(left, t.left ?? {}); if (t.down) down.add(t.down); draw(on); });
-    const say = div("verdict" + (right ? " yes" : ""), "", "p"); say.append(waySign(t.way), div("", right ? tr("看準了，是{0}。", tr(FORM_NAME[t.way])) : tr("是{0}，不是{1}。", tr(FORM_NAME[t.way]), tr(FORM_NAME[f])), "span"));
-    text.replaceChildren(say, div("why", tr(t.why), "p"), ...(t.comes ? [div("why", tr("「{0}」", tr(t.comes.line)), "p")] : [])); text.scrollTop = 0;
-    const on2 = div("watchbtn on", i + 1 < w.turns.length ? tr("接著看") : tr("看完了"), "button") as HTMLButtonElement; on2.type = "button"; on2.onclick = () => { if (i + 1 < w.turns.length) turn(i + 1); else { closeWatch(); done(said); } }; row.replaceChildren(on2);
+    const line = tr(t.why), ms = readFor(line); say(line); if (!t.down && i + 1 < w.turns.length) later(1700, () => spar(t.comes ? [t.comes.id] : t.against, ms - 1700, i + 1));
+    if (i + 1 < w.turns.length) go(ms, () => turn(i + 1)); else { marks[i]!.classList.add("yes"); step = () => undefined; skip.textContent = tr("看完了"); skip.classList.add("on"); }
   };
   turn(0);
 }

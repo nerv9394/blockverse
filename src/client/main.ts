@@ -7,6 +7,8 @@ import { findWay, nextStep, type Dir4 } from "./path.js";
 import { joinSeen, paperBtn, afterBlows, beat, blowSeen, castSeen, closeArena, drawArena, drawArmies, endArena, foeCard, moreBtn, openArena, picked as onFoe, ring as wayRingBtn, whose, type How, type One, type Side } from "./arena.js";
 import { SAGE, gearOfNpc, gearOfPlayer } from "./soul.js";
 import { showLook } from "./look.js";
+import { closeWatch, watchBout, watching } from "./watch.js";
+import { WATCHES, WATCH_HOW } from "../shared/data/watch.js";
 import type { Move, PerformDef } from "../shared/skills.js";
 import { wornIds } from "../shared/rules/gear.js";
 import { chapterOf, storySoFar, wayTo, whomToAsk } from "../shared/rules/whom.js";
@@ -271,7 +273,7 @@ function sigilChips(): void {
 }
 function sigilNote(): void { const n = popNote; showMain(); out(n, "sys"); }
 function duelTick(): void {
-  const p = game?.players.get(ME), m = p?.martial; if (!p || !m || !liveMode()) { if (duel) leaveFight(); return; }
+  const p = game?.players.get(ME), m = p?.martial; if (watching()) { if (liveMode() && !m?.fight) return; closeWatch(); } if (!p || !m || !liveMode()) { if (duel) leaveFight(); return; }
   const at = `${p.x},${p.y}`, foe = m.fight ? game.fighter(m.fight.target) : undefined, share = (x: Pool) => (x.max ? x.cur / x.max : 0);
   const ring = inRing(game, p);
   if (foe) {
@@ -3286,9 +3288,21 @@ function dreamIn(s: SagaDef, ch: number, teller = ""): HTMLElement {
 function sleepPage(s: SagaDef, ch: number): void {
   showSagaSheet(tr("《{0}》", tr(s.name)), [sagaEl("div", "note-title", tr("第 {0} 回・{1}", ch + 1, tr(s.chapters[ch]!.title))), dreamIn(s, ch)], [sagaButton(tr("‹ 回到這一回"), "", () => readSaga(s.id, ch, coming === actKey(s, ch))), sagaButton(tr("入夢，回到那一天"), "primary", () => playPage(s, ch, 0))]);
 }
+/** A famous fight, watched from the first row (data/watch.ts, watch.ts): who one is and how it came to this, how to tell the three ways apart; then the fight; then the chapter's own small deed. */
+function watchPage(s: SagaDef, ch: number, said?: Form[]): void {
+  if (!playsReady()) { void fetchPlays().then(() => watchPage(s, ch, said), () => playPage(s, ch, 0, "", true)); return; }
+  const c = s.chapters[ch]!, k = actKey(s, ch), w = WATCHES[k]!, play = plays![k]!, title = tr("《{0}》・夢中", tr(s.name)), wake = sagaButton(tr("‹ 醒來"), "", () => readSaga(s.id, ch, coming === k)), lines = (t: string, cls = "note-text saga-text"): HTMLElement[] => t.split("\n").map((x) => sagaEl("div", cls, x));
+  const head = [sagaEl("div", "note-title", tr("第 {0} 回・{1}", ch + 1, tr(c.title))), sagaEl("div", "saga-as", tr("夢中・你是{0}", tr(play.as)))];
+  const look = (): void => { $("sagaSheet").hidden = true; watchBout(w, (x) => { act({ type: "saga", player: ME, op: "watch", id: s.id, ch, text: x.join(",") }); watchPage(s, ch, x); }, () => readSaga(s.id, ch, coming === k)); };
+  if (!said) { showSagaSheet(title, [...head, sagaEl("div", "note-text saga-text", tr(play.open)), sagaEl("div", "saga-links-head", tr("觀戰：猜他下一招")), ...lines(tr(WATCH_HOW))], [wake, sagaButton(tr("站到第一排，看"), "primary", look)]); return; }
+  const right = w.turns.filter((t, i) => t.way === said[i]).length, ways = document.createElement("div"); ways.className = "saga-ways";
+  ways.append(sagaButton(upper(tr(c.act!.do)), "", () => { const first = !me().martial?.acts?.includes(k); act({ type: "saga", player: ME, op: "act", id: s.id, ch }); if (LIVES[k]) lifePage(s, ch, first ? 2 : 1); else sagaEnd(s, ch, first ? 2 : 1); }));
+  showSagaSheet(title, [...head, sagaEl("div", "note-text saga-did", tr("你看準了 {0}/{1} 招。", right, w.turns.length)), sagaEl("div", "note-text saga-text", tr(w.learnt)), sagaEl("div", "note-text saga-text", tr(w.end)), ways], [wake, sagaButton(tr("再看一次"), "", look)]);
+}
 /** The chapter lived through, a page at a time: who one is, what happens, what one does, and at the last its own small deed. */
 function playPage(s: SagaDef, ch: number, i: number, came = "", plain = false, past: HTMLElement[] = [], way = -1): void {
   // (if they cannot be had, the chapter is told by its own text)
+  if (!plain && !i && !came && WATCHES[actKey(s, ch)]) { watchPage(s, ch); return; }
   if (!plain && !playsReady()) { void fetchPlays().then(() => playPage(s, ch, i, came), () => playPage(s, ch, i, came, true)); return; }
   const c = s.chapters[ch]!, play = plain ? undefined : plays![actKey(s, ch)], who = witnesses(game, c)[0], beat = play?.beats[i];
   const para = (t: string, cls = "note-text saga-text"): HTMLElement => sagaEl("div", cls, t), body: HTMLElement[] = past.length ? past : [para(tr("第 {0} 回・{1}", ch + 1, tr(c.title)), "note-title"), para(play ? tr("夢中・你是{0}", tr(play.as)) : tr("夢中・你在一旁看著"), "saga-as")];

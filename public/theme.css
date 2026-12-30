@@ -535,3 +535,12 @@ body[data-gust] .paint::before { opacity: 1; transition: opacity .8s linear; bac
 .popup .wizform.own textarea, #sagaBody .note-input { box-sizing: border-box; width: 100%; min-height: 44px; padding: 10px 12px; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: var(--veil); color: var(--ink); font: 400 17px/1.6 var(--serif); }
 .popup .wizform.own textarea::placeholder, #sagaBody .note-input::placeholder { color: var(--muted); }
 .popup .wizform.own .wizrow { display: flex; justify-content: flex-end; }
+
+/* 觀戰 (watch.ts): the stage above, what one sees in words, and at the foot the three to choose from */
+.watch { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; max-width: 720px; margin: 0 auto; background: var(--paper); color: var(--ink); padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+.watchtop { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 14px 0 4px; } .watchout { min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--muted); font: 400 15px/1 var(--serif); }
+.dots { display: flex; gap: 8px; } .dot { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--rule); } .dot.now { box-shadow: inset 0 0 0 2px var(--ink); } .dot.yes { background: var(--mine); box-shadow: none; } .dot.no { background: var(--his); box-shadow: none; }
+body.duel .watch .arena { flex: 0 0 clamp(210px, 42%, 380px); } .watch .arena :is(.seal, .ft, .arts, .ap, .wayring, .arenamore, .arenafu) { display: none !important; } .watch .ring2 { top: 48px; }
+.watchsay { flex: 1 1 0; overflow-y: auto; padding: 14px 18px 8px; font: 400 17px/1.75 var(--serif); } .watchsay p { margin: 0 0 10px; } .watchsay .ask { font-weight: 700; } .watchsay .verdict { display: flex; align-items: center; gap: 4px; font-weight: 700; font-size: 19px; color: var(--his); } .watchsay .verdict.yes { color: var(--mine); }
+.watchrow { display: flex; gap: 10px; padding: 8px 14px 16px; } .watchbtn { flex: 1; min-height: 54px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 4px; background: var(--key, rgba(0, 0, 0, .07)); color: var(--ink); font: 600 19px/1.1 var(--serif); } .watchbtn.on { background: var(--ink); color: var(--paper); }
+.watch .arena .card { min-height: 0; } .watch .arena .card.foe { display: block; }

@@ -211,7 +211,7 @@ export type Action =
   | { type: "post"; player: string; title: string; text: string; kind?: string }
   | { type: "recall"; player: string }
   | { type: "choose"; player: string; id: string; n: number }
-  | { type: "saga"; player: string; op: "follow" | "drop" | "act" | "hear" | "lore" | "wall" | "life"; id: string; ch?: number; n?: number; target?: string }
+  | { type: "saga"; player: string; op: "follow" | "drop" | "act" | "hear" | "lore" | "wall" | "life" | "watch"; id: string; ch?: number; n?: number; target?: string; text?: string }
   | { type: "clan"; player: string; op: "create" | "invite" | "join" | "leave" | "say"; name?: string }
   | { type: "nick"; player: string; nick: string }
   | { type: "breakthrough"; player: string }

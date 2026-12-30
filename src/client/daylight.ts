@@ -17,7 +17,8 @@ export const FADE = 4000, STEP = 160;
 let was = "", light = -1, to = -1, from = 0, since = 0, timer = 0;
 /** In a dream it is the hour of the story (watch.ts), whatever it is outside. */
 let hour = 600, dreamt: number | undefined;
-export function dreamLight(minute?: number): void { if (dreamt === minute) return; dreamt = minute; setLight(hour); }
+/** `now`: one opens one's eyes in it, and it does not grow dark first. */
+export function dreamLight(minute?: number, now = false): void { if (dreamt === minute) return; dreamt = minute; if (now) { clearInterval(timer); timer = 0; light = to = -1; } setLight(hour); }
 /** Told at every heartbeat. */
 export function setLight(minute: number): void {
   hour = minute; minute = dreamt ?? minute;

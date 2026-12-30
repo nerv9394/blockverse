@@ -46,7 +46,7 @@ export function watchBout(w: Watch, done: () => void, leave: () => void): void {
   };
   /** Two armies, seen from the masthead or the wall. */
   const host = (t: Watch["turns"][number], struck: boolean): void => {
-    if (first !== "war") { first = "war"; openArena(true); } const v = t.war!, side = (x: string, n: number, array: typeof v.me[1]) => ({ name: tr(man.get(x)!.name), share: n, word: "", men: Math.round(n * 1000), array, wall: false });
+    if (first !== "war") { first = "war"; openArena(true); } const v = t.war!, side = (x: string, n: number, array: typeof v.me[1]) => ({ name: tr(man.get(x)!.name), share: n > 0 && n < 0.01 ? 1 : n, word: "", men: n > 0 && n < 0.01 ? 1 : Math.round(n * 1000), array, wall: false });
     drawArmies(side(t.against[0]!, struck ? v.after[0] : v.me[0], v.me[1]), side(t.foe ?? w.foe, struck ? v.after[1] : v.foe[0], v.foe[1]), struck);
   };
   const drum = (): void => { const d = div("drumbeat", tr("咚"), "span"); arena.append(d); window.setTimeout(() => d.remove(), 900); arena.classList.remove("shaken"); void arena.offsetWidth; arena.classList.add("shaken"); later(1050, drum); };
@@ -54,7 +54,7 @@ export function watchBout(w: Watch, done: () => void, leave: () => void): void {
   /** They go on trading blows that decide nothing, as long as the line is read. */
   const spar = (who: string[], ms: number, k = 0): void => { for (let t = 350, n = k; t < ms - 1500; t += 1750, n++) { const x = who[n % who.length]!, f = ORDER[(n * 2 + k) % 3]!; later(t, () => blow(x, foe, f, n % 2 ? "dodge" : "block")); later(t + 750, () => blow(foe, x, ORDER[(n + k) % 3]!, n % 2 ? "block" : "dodge")); } };
   const turn = (i: number): void => {
-    const t = w.turns[i]!, before = i ? w.turns[i - 1]!.against : []; hush(); foe = t.foe ?? w.foe; by = t.blows[0]?.from ?? foe; hour = t.hour ?? hour; dreamLight(hour); if (t.war) host(t, false); else draw(t.against); if (t.drum) later(500, drum); marks.forEach((d, k) => { d.classList.toggle("now", k === i); d.classList.toggle("yes", k < i); });
+    const t = w.turns[i]!, before = i ? w.turns[i - 1]!.against : []; hush(); foe = t.foe ?? w.foe; by = t.blows[0]?.from ?? foe; hour = t.hour ?? hour; dreamLight(hour, !i); if (t.war) host(t, false); else draw(t.against); if (t.drum) later(500, drum); marks.forEach((d, k) => { d.classList.toggle("now", k === i); d.classList.toggle("yes", k < i); });
     for (const x of t.against) if (i && !before.includes(x) && before[0] === t.against[0]) joinSeen({ name: tr(man.get(x)!.name), what: "", line: "", side: "me", tone: TONES[t.against.indexOf(x) % 3]! });
     const line = tr(t.tell), ms = readFor(line); say(line); if (t.war) for (let x = 1600; x < ms; x += 1900) later(x, () => host(t, false)); else { if (!t.still) spar(t.against, ms, i); later(ms - 1100, () => draw(t.against, t.way)); } go(ms, () => strike(i));
   };

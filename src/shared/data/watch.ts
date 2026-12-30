@@ -2,13 +2,15 @@
 // One is still only somebody who was there; what happens is what happened. By book and title as written (`actKey`). The page is client/watch.ts. Through tr().
 import type { Form } from "../forms.js";
 
-export interface Fighter_ { id: string; name: string; /** For his picture at the side. */ pic: "jiang" | "bing" | "dao" | "xia" | "shou" | "qin" | "yu" | "she"; /** None: his bare hands. */ weapon?: { name: string; kind: string; damage: number }; head?: "trident" | "helmet" | "plume" | "band" | "crown"; plate?: 0 | 1 | 2; horse?: boolean;
-  /** A beast, and what one sees of it; 大聖 in all his finery. */ beast?: boolean; wings?: boolean; tail?: boolean; sage?: boolean }
+export interface Fighter_ { id: string; name: string; /** For his picture at the side; none: a thing. */ pic?: "jiang" | "bing" | "dao" | "xia" | "shou" | "qin" | "yu" | "she" | "lao" | "fu" | "nv"; /** None: his bare hands. */ weapon?: { name: string; kind: string; damage: number }; head?: "trident" | "helmet" | "plume" | "band" | "crown" | "horns" | "straw"; plate?: 0 | 1 | 2; horse?: boolean;
+  /** A beast, and what one sees of it; 大聖 in all his finery. */ beast?: boolean; wings?: boolean; tail?: boolean; sage?: boolean; /** Something that only rolls. */ ball?: boolean; charm?: boolean }
 export interface WatchTurn {
   /** Those against him, the one who faces him first. */
   against: string[];
   /** Who stands on the right from here on, if it is another than before. */
   foe?: string;
+  /** They do not trade blows while the line is read. */
+  still?: boolean;
   /** The hour has changed. */
   hour?: number;
   /** Told while they circle and he gathers himself; `way`: how he stands, and strikes. */
@@ -18,7 +20,7 @@ export interface WatchTurn {
   /** Who stops it by coming in at that moment, and what he shouts. */
   comes?: { id: string; line: string };
   /** The blow, on whom, and how it ends; it is his unless `from` says otherwise. */
-  blows: { on: string; end: "hit" | "block" | "dodge"; from?: string; /** From afar. */ far?: "arrow" }[];
+  blows: { on: string; end: "hit" | "block" | "dodge"; from?: string; /** From afar. */ far?: "arrow" | "spell" }[];
   /** Who is out of it after that. */
   down?: string;
   /** How much each has left after it, of 1. */
@@ -288,5 +290,174 @@ export const WATCHES: Record<string, Watch> = {
         blows: [{ on: "chaigui", end: "hit", from: "yuefei" }], down: "chaigui", left: { chaigui: 0 } },
     ],
     end: "張邦昌喊拿下，喊斬。滿場的武舉都叫了起來。宗大人一拍桌子：「放他走！」五匹馬一陣風似的出了城門。沒有人中狀元。你收拾桌子，那盒印泥還開著，紅紅的。",
+  },
+  "sanguo:轅門射戟": {
+    foe: "jiling",
+    folk: [
+      { id: "jiling", name: "紀靈", pic: "jiang", weapon: { name: "三尖兩刃刀", kind: "blade", damage: 50 }, head: "helmet", plate: 2 },
+      { id: "zhangfei", name: "張飛", pic: "jiang", weapon: { name: "長劍", kind: "sword", damage: 30 }, head: "band", plate: 0 },
+      { id: "lvbu", name: "呂布", pic: "jiang", weapon: { name: "方天畫戟", kind: "spear", damage: 60 }, head: "trident", plate: 2 },
+      { id: "lvbu2", name: "呂布", pic: "jiang", weapon: { name: "寶雕弓", kind: "archery", damage: 60 }, head: "trident", plate: 2 },
+      { id: "ji", name: "方天畫戟", pic: "bing", weapon: { name: "方天畫戟", kind: "spear", damage: 60 }, head: "helmet", plate: 0 },
+    ],
+    turns: [
+      { against: ["zhangfei"], way: "kuai",
+        tell: "紀靈說：「我奉主公之命，專來捉劉備，怎麼罷得了？」張飛拔出劍來：「我們兵少，看你們也就是小孩子玩意！」酒杯翻了一地。",
+        why: "呂布一隻手就把兩個人隔開了。他臉一沉，回頭朝你喝道：「取我的戟來！」帳子裡一下子靜了，兩邊的臉都白了。",
+        blows: [{ on: "lvbu", end: "block" }], comes: { id: "lvbu", line: "我平生不好鬥，只好解鬥。" } },
+      { against: ["lvbu2"], way: "gang",
+        tell: "他接過戟，掂了掂，卻叫你拿出去，插在轅門外頭，一百五十步。「我一箭射中戟上的小枝，你們兩家就罷兵。射不中，各自回營打去。」",
+        why: "你一步一步地數，把戟插進土裡，插得很深。回頭一看，帳子小得像一個饅頭。你就站在戟旁邊，沒有人叫你走開。",
+        blows: [], foe: "ji", still: true },
+      { against: ["lvbu2"], way: "kuai",
+        tell: "紀靈想：這麼遠，哪裡射得中？劉備在心裡說：但願他射得中。呂布挽起袍袖，搭上箭，把弓扯滿了，叫一聲：「著！」",
+        why: "「噹」的一聲，就在你耳朵旁邊。小枝還在抖。帳上帳下一齊喝采。呂布把弓丟在地上，一手拉一個，大笑：「這是天叫你們兩家罷兵！」",
+        blows: [{ on: "ji", end: "block", from: "lvbu2", far: "arrow" }], foe: "ji", still: true },
+    ],
+    end: "那天誰也沒有打仗。人都散了，你一個人去把戟拔出來，回頭望望帳子，忽然想再走一遍。",
+  },
+  "sanguo:戰長沙": {
+    foe: "guanyu",
+    folk: [
+      { id: "guanyu", name: "關羽", pic: "jiang", weapon: { name: "青龍偃月刀", kind: "blade", damage: 60 }, head: "band", plate: 1, horse: true },
+      { id: "huang", name: "黃忠", pic: "lao", weapon: { name: "大刀", kind: "blade", damage: 55 }, head: "helmet", plate: 2, horse: true },
+      { id: "huang2", name: "黃忠", pic: "lao", weapon: { name: "二石弓", kind: "archery", damage: 60 }, head: "helmet", plate: 2, horse: true },
+    ],
+    turns: [
+      { against: ["huang"], way: "gang",
+        tell: "昨天打了一百回合，誰也沒有贏。今天再戰，又是五六十回合，兩邊的鼓都擂破了。關羽撥馬便走，老將軍追了上去。",
+        why: "忽然馬失前蹄，把老將軍掀在地上。關羽回過馬來，雙手舉起青龍刀。你在城頭上，不敢看。",
+        blows: [{ on: "huang", end: "dodge" }], left: { huang: 0.6, guanyu: 0.8 } },
+      { against: ["huang"], way: "gang",
+        tell: "刀停在半空，很久。「我且饒你性命！」關羽大喝一聲，「快換馬來廝殺！」",
+        why: "老將軍一身是土，牽著馬回來，摸了摸牠的脖子：「這匹馬久不上陣了，不怪牠。」太守問他為什麼不射箭。他說：「明天射。」",
+        blows: [], still: true },
+      { against: ["huang2"], way: "qiao",
+        tell: "那一夜他沒有睡。天亮了，他又出城，三十回合，假裝敗了，把刀掛住，拽開了弓。弦響了，關羽急忙一閃。",
+        why: "沒有箭。再追，弦又響了一聲，還是沒有箭。你旁邊的人都是他教出來的，沒有一個人說話。",
+        blows: [], hour: 385, still: true },
+      { against: ["huang2"], way: "kuai",
+        tell: "追到吊橋邊。老將軍在橋上停下來，這一次，慢慢地搭上了一枝箭。關羽以為又是空的。",
+        why: "弦響，箭到，正射在關羽盔纓的根上。你們百步穿楊的老師，會射偏這幾寸嗎？關羽帶著那枝箭，看了城上很久，撥馬回去了。",
+        blows: [{ on: "guanyu", end: "block", from: "huang2", far: "arrow" }], still: true, hour: 600 },
+    ],
+    end: "昨天那一刀，今天還了。太守大怒，要斬老將軍，一條叫魏延的大漢殺進來，救了他，城也開了。這些都是別人的事。你回到城頭，拿起老將軍的弓，沒有搭箭。",
+  },
+  "sanguo:馬超大戰潼關": {
+    foe: "machao",
+    folk: [
+      { id: "machao", name: "馬超", pic: "jiang", weapon: { name: "長槍", kind: "spear", damage: 55 }, head: "plume", plate: 2, horse: true },
+      { id: "yujin", name: "于禁", pic: "jiang", weapon: { name: "大刀", kind: "blade", damage: 35 }, head: "helmet", plate: 1, horse: true },
+      { id: "litong", name: "李通", pic: "bing", weapon: { name: "長槍", kind: "spear", damage: 28 }, head: "helmet", plate: 1, horse: true },
+      { id: "caocao", name: "曹操", pic: "jiang", weapon: { name: "佩刀", kind: "blade", damage: 20 }, head: "band", plate: 0, horse: true },
+      { id: "xuchu", name: "許褚", pic: "dao", weapon: { name: "大刀", kind: "blade", damage: 55 }, head: "band", plate: 0, horse: true },
+    ],
+    turns: [
+      { against: ["yujin"], way: "gang",
+        tell: "對面陣裡出來一個人，白袍銀鎧，手拿長槍，咬著牙，眼睛是紅的。他父親一家都死在許昌。于禁上去接他。",
+        why: "八九回合，于禁敗了回來。張郃再上，二十回合，也敗了。那個人連氣都沒有喘。",
+        blows: [{ on: "yujin", end: "hit" }], left: { yujin: 0.35 } },
+      { against: ["litong"], way: "kuai",
+        tell: "第三個是李通。他催馬衝得很快，喊得也很大聲。",
+        why: "只幾回合，一槍刺在馬下。白袍的把槍往後一招，西涼兵像潮水一樣衝過來。他帶著一百多騎，直奔中軍，來捉丞相。",
+        blows: [{ on: "litong", end: "hit" }], down: "litong", left: { litong: 0 } },
+      { against: ["caocao"], way: "kuai",
+        tell: "你跟著丞相就跑。後面喊：「穿紅袍的是曹操！」丞相扯掉紅袍。又喊：「長鬍子的是曹操！」他拔出佩刀，把鬍子割了。",
+        why: "又喊：「短鬍子的是曹操！」他扯下一角旗子，把脖子包住。白袍的已經到背後了：「曹操休走！」丞相的馬鞭掉在地上。",
+        blows: [{ on: "caocao", end: "dodge" }], left: { caocao: 0.6 } },
+      { against: ["caocao"], way: "gang",
+        tell: "丞相繞著一棵大樹跑。你躲在樹後面，看見那枝槍舉了起來。",
+        why: "一槍刺在樹上，深得一下子拔不出來。等他拔出來，丞相已經跑遠了。他的臉離你只有一棵樹，臉上都是灰，有兩道白的，是眼淚沖出來的。",
+        blows: [{ on: "caocao", end: "block" }] },
+      { against: ["xuchu"], way: "gang",
+        tell: "過了幾天，許褚來戰他，打了一百多回合，回陣脫了盔甲，光著膀子，提刀又出來。兩邊的兵都看呆了。",
+        why: "他把刀丟了，挾住那枝槍。兩個人在馬上搶一條槍，「啪」的一聲，槍桿斷成兩截，一人拿著半截，還在打。",
+        blows: [{ on: "xuchu", end: "hit" }, { on: "machao", end: "block", from: "xuchu" }, { on: "xuchu", end: "block" }], left: { xuchu: 0.6, machao: 0.7 } },
+    ],
+    end: "打不過，丞相就去跟韓遂聊天，又送去一封自己塗塗改改的信。馬超看了，不信韓遂了，二十萬人敗在一封信上。仗打完了，你回去看那棵樹，槍眼還在。",
+  },
+  "shuoyue:高寵挑滑車": {
+    foe: "wuzhu",
+    folk: [
+      { id: "wuzhu", name: "金兀朮", pic: "jiang", weapon: { name: "金雀斧", kind: "hammer", damage: 55 }, head: "plume", plate: 2, horse: true },
+      { id: "gaochong", name: "高寵", pic: "jiang", weapon: { name: "碗口粗的虎頭槍", kind: "spear", damage: 70 }, head: "helmet", plate: 1, horse: true },
+      { id: "jinbing", name: "金兵", pic: "bing", weapon: { name: "彎刀", kind: "blade", damage: 20 }, head: "helmet", plate: 1, horse: true },
+      { id: "che", name: "鐵滑車", ball: true, plate: 2 },
+      { id: "che2", name: "第十二輛", ball: true, plate: 2 },
+    ],
+    turns: [
+      { against: ["gaochong"], way: "gang",
+        tell: "元帥跟金兀朮打了十幾回合，忽然退了回來。守大旗的高將軍急了：「那個人特別厲害？我去會一會他！」你把馬牽來，他已經衝下去了。",
+        why: "金兀朮一斧頭砍過來，給他一槍撥開，頭盔也打掉了。金兀朮嚇得回頭就跑。",
+        blows: [{ on: "gaochong", end: "block" }, { on: "wuzhu", end: "hit", from: "gaochong" }], left: { wuzhu: 0.5 } },
+      { against: ["gaochong"], way: "kuai",
+        tell: "他追進營去，東邊進，西邊出，像進自己家的院子。山上的人都站了起來，喊好。",
+        why: "出來的時候，他看見斜坡上還有一座營：「那裡一定是糧草，順便燒了它。」你喊得嗓子都啞了，風是往這邊吹的。",
+        blows: [{ on: "jinbing", end: "hit", from: "gaochong" }, { on: "jinbing", end: "hit", from: "gaochong" }], foe: "jinbing", down: "jinbing", left: { jinbing: 0 } },
+      { against: ["gaochong"], way: "gang",
+        tell: "斜坡上有什麼東西，黑黑的，給人推了出來，順著坡往下滾。是鐵做的車，一輛有上千斤。他勒住馬，把槍放平了。",
+        why: "一槍，挑起一輛，從頭上甩了過去。兩輛。三輛。",
+        blows: [{ on: "gaochong", end: "block", from: "che" }, { on: "gaochong", end: "block", from: "che" }, { on: "gaochong", end: "block", from: "che" }], foe: "che", still: true },
+      { against: ["gaochong"], way: "gang",
+        tell: "八輛。九輛。山上喊得震天。你沒有喊，你在看馬。昨天夜裡草不夠，牠沒有吃飽。馬的腿在抖。",
+        why: "十輛。十一輛。他的手還沒有軟。",
+        blows: [{ on: "gaochong", end: "block", from: "che" }, { on: "gaochong", end: "block", from: "che" }], foe: "che", still: true, left: { gaochong: 0.5 } },
+      { against: ["gaochong"], way: "gang",
+        tell: "第十二輛下來了。他又把槍放平了。",
+        why: "馬蹲了下去。",
+        blows: [{ on: "gaochong", end: "hit", from: "che2" }], foe: "che2", still: true, down: "gaochong", left: { gaochong: 0 } },
+    ],
+    end: "夜裡，你跟他的兄弟們下去，把他背了回來，元帥哭了很久。你還在這裡，守著那輛車，跟人家講，是馬，不是他。常有年輕人來，看著那輛車，捲起袖子。",
+  },
+  "xiyou:三打白骨精": {
+    foe: "wukong",
+    folk: [
+      { id: "wukong", name: "孫悟空", pic: "xia", weapon: { name: "如意金箍棒", kind: "staff", damage: 80 }, head: "band", plate: 0 },
+      { id: "popo", name: "老婆婆", pic: "fu", weapon: { name: "竹杖", kind: "staff", damage: 5 }, head: "band", plate: 0 },
+      { id: "gonggong", name: "老公公", pic: "lao", head: "straw", plate: 0 },
+      { id: "baigu", name: "白骨夫人", pic: "nv", head: "band", plate: 0 },
+    ],
+    turns: [
+      { against: ["popo"], way: "gang",
+        tell: "一個八十歲的老婆婆，拄著竹杖，一步一聲地哭過來。猴子一眼就認出來了，舉起棒子，回頭看了他師父一眼。",
+        why: "他知道打下去會怎麼樣。他還是打了。一縷煙從棒子底下跑掉，地上留著一具老婆婆的身子。他師父念起緊箍咒來，念了二十遍。",
+        blows: [{ on: "popo", end: "dodge" }], still: true, down: "popo" },
+      { against: ["gonggong"], way: "qiao",
+        tell: "走了沒有多遠，又來一個老公公，一路唸經，找老婆，找女兒。猴子的頭還勒得像個葫蘆。他唸了個咒，把你和土地都叫到半空裡，要你們作證。",
+        why: "老公公的眼睛很濁，可是裡面那一點光，你認得。那是她第一次學會笑的那天有的。她修了一千年，就想不用再做骨頭。",
+        blows: [], still: true },
+      { against: ["baigu"], way: "gang",
+        tell: "猴子的手停了一停。打，師父會趕他走。不打，師父會死。",
+        why: "這一棒下去，那縷煙沒有再升起來。地上是一堆粉白的骷髏，脊樑骨上有一行字：白骨夫人。",
+        blows: [{ on: "baigu", end: "hit" }], still: true, down: "baigu", left: { baigu: 0 } },
+    ],
+    end: "師父看見了，本來要信了，胖和尚在旁邊說：「他怕你唸咒，變出這個樣子來，遮你的眼睛。」他們吵著走遠了。你下來，站在那堆骨頭旁邊。還是沒有人來收。山坡上有野花。",
+  },
+  "fengshen:哪吒鬧海": {
+    foe: "yecha",
+    folk: [
+      { id: "yecha", name: "巡海夜叉", pic: "dao", weapon: { name: "大斧", kind: "hammer", damage: 40 }, head: "horns", plate: 1 },
+      { id: "nezha", name: "哪吒", pic: "xia", head: "band", plate: 0, charm: true },
+      { id: "aobing", name: "三太子敖丙", pic: "jiang", weapon: { name: "畫桿戟", kind: "spear", damage: 45 }, head: "crown", plate: 2, horse: true },
+    ],
+    turns: [
+      { against: ["nezha"], way: "qiao",
+        tell: "小公子坐在石頭上，把七尺紅綾放在水裡洗澡。他晃一晃，河就搖。水裡出來一個藍臉紅頭髮的：「那孩子！拿什麼東西，把河水都映紅了？」",
+        why: "小公子回頭看看：「你是什麼畜生，也會說話？」那個大怒，一斧頭劈下來。小公子從石頭上跳起來，往旁邊一閃。",
+        blows: [{ on: "nezha", end: "dodge" }], still: true },
+      { against: ["nezha"], way: "kuai",
+        tell: "他把右手上的圈子褪下來，往空中一丟。你想跑過去抱住他，腿不聽話。",
+        why: "圈子落下來，就一下。小公子低著頭看，好像也有點意外：「怎麼一下就壞了。」他坐下來洗圈子，洗得很乾淨。",
+        blows: [{ on: "yecha", end: "hit", from: "nezha", far: "spell" }], down: "yecha", left: { yecha: 0 } },
+      { against: ["nezha"], way: "gang",
+        tell: "水又漲了起來，像山一樣。浪頭上出來一個很體面的，騎著逼水獸，提著畫戟，說是龍王的三太子。他們吵了幾句，都是孩子吵架的話。",
+        why: "三太子一戟刺過來。小公子把七尺紅綾往空中一展，像千百團火，把他裹了下來。",
+        blows: [{ on: "nezha", end: "dodge", from: "aobing" }, { on: "aobing", end: "hit", from: "nezha", far: "spell" }], foe: "aobing", left: { aobing: 0.3 } },
+      { still: true, against: ["nezha"], way: "gang",
+        tell: "他一腳踏住三太子的脖子，提起圈子，照頂門打了一下。",
+        why: "地上現出一條小龍，直直地躺著。他想了一想，說：「抽一根筋，給父親做條腰帶，他一定高興。」他是真的這樣想的。",
+        blows: [{ on: "aobing", end: "hit", from: "nezha" }], foe: "aobing", down: "aobing", left: { aobing: 0 } },
+    ],
+    end: "你跟在他後面走回去，腿都軟了。河又靜下來，水還有一點點紅。後來你一個人回來，找他忘了的鞋，坐在石頭上，把鞋子脫了。",
   },
 };

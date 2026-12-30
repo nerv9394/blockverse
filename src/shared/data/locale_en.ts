@@ -28794,6 +28794,7 @@ export const LOCALE_EN: LocaleDef = { id: "en", name: "English", dict: {
 "這一屆你已經比過了，過幾天再來。": "You have had your turn this time. Come back in a few days.",
 "這一棒下去，那縷煙沒有再升起來。地上是一堆粉白的骷髏，脊樑骨上有一行字：白骨夫人。": "He strikes, and this time no smoke goes up. On the ground lies a heap of chalk-white bones, and along the spine a line of writing: Lady White Bone.",
 "這一棵，後面有根枝子翹起來": "This one has a twig that sticks up behind",
+"這一步的由來": "What this step is about",
 "這一頭的釘子，每根敲三下，深淺一樣。那一頭的，都是先淺後深，像是怕吵到誰。最中間那塊板，兩種釘子都有，一人釘了一半。": "On this side every nail had three blows, and all alike. On the other side each was driven lightly at first, and then hard, as if somebody were not to be woken. In the board at the very middle there are both kinds of nails. Each man had driven half of them.",
 "這七天的賀禮已經給過你了，過幾天再來。": "You have had this week's gift already. Come back in a few days.",
 "這不是完整的進度碼。請整段貼上，從 FCJH 開頭到最後一個字。": "That is not a whole code. Paste all of it, from FCJH to the last letter.",

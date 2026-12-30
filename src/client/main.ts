@@ -1361,7 +1361,7 @@ function mainPage(): void {
     : now.of ? tr("➤ 問過 {0}/{1} 個人了。按一個名字，看他在哪裡。", now.have, now.of)
     : to ? tr("➤ 去找{0}：座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "";
   // (what to do next stands first: at the foot of the page it was below the fold)
-  popNote = tr("〔{0}　{1}〕", tr(now.part.name), tr(now.step.name)) + "\n" + next.replace(/^\n/, "") + "\n\n" + mainSay(now.step) + "\n\n" + tr("【要做的事】{0}", tr(now.part.aim));
+  popNote = tr("〔{0}　{1}〕", tr(now.part.name), tr(now.step.name)) + "\n" + next.replace(/^\n/, "");
   const chips: Chip[] = [];
   if (guide) { const t = guideTarget(); chips.push(t && !(t.x === p.x && t.y === p.y) ? { label: tr("帶路→{0}", t.name), cls: "primary", onTap: () => { showMain(); leadWay(t); } } : { label: tr("指引"), cls: "primary", onTap: () => run("guide") }); }
   else if (now.held) chips.push({ label: `${q!.name}…`, cls: "primary", onTap: () => questOne(q!.id) });
@@ -1372,7 +1372,12 @@ function mainPage(): void {
     if (books && !(l?.begin && z && z.x === p.x && z.y === p.y)) chips.push({ label: tr("話本…"), cls: l?.begin ? "" : "primary", onTap: () => openSagas() });
   }
   else chips.push(...ways.map((r): Chip => { const n = C.npcs.get(r.npc)!, s = game.npcs.get(r.npc)!; return { label: `${n.name}${tr("・")}${stepsTo(s) ? tr("{0} 步", stepsTo(s)) : tr("這裡")}`, cls: now.short ? "" : "primary", onTap: () => { if (s.x === p.x && s.y === p.y) { menuTitle = n.name; npcChips(n); } else { showMain(); openAtlas(r); } } }; }));
-  setChips([...chips, { label: tr("走過的路"), onTap: mainPast }, back]);
+  setChips([...chips, { label: tr("這一步的由來"), onTap: mainWhy }, { label: tr("走過的路"), onTap: mainPast }, back]);
+}
+/** What the step one is at is about, and the aim of it all: a page of its own, so that the main one is only what to do and where. */
+function mainWhy(): void {
+  const a = mainOf(); if (!a) { mainPage(); return; } const { step, part } = a.now; menuTitle = tr("主線・{0}", tr(step.name)); sheetResult = "";
+  popNote = mainSay(step) + "\n\n" + tr("【要做的事】{0}", tr(part.aim)); setChips([subBack(mainPage)]);
 }
 /** The steps behind one, part by part; of what is ahead only how much. */
 function mainPast(): void {
@@ -3035,6 +3040,10 @@ function placePopup(): void {
   pop.style.maxHeight = `${Math.round(Math.min(innerHeight * (!bigEl.hidden ? 1 : $("headFace").hidden ? 0.65 : 0.52), foot - 8))}px`; // one spoken with is to be seen above his menu
   pop.style.left = `${Math.round(ctl.left)}px`;
   pop.style.width = `${Math.round(ctl.width)}px`;
+  // the words leave room for the buttons: three rows of them, or all if they are fewer (owner 2026-12-30: 「hard to control」: in Safari, with the line for typing open, a long note left a strip of 15 px)
+  { const note = $("popNote"), list = $("popChips"), max = parseFloat(pop.style.maxHeight); note.style.maxHeight = "";
+    if (!note.hidden && bigEl.hidden && $("look").hidden && !list.querySelector(".taking")) { const c = getComputedStyle(pop), head = document.querySelector<HTMLElement>(".pophead")!.offsetHeight, tabs = $("popTabs").offsetHeight; note.style.maxHeight = `${Math.max(96, Math.floor(max - head - tabs - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) - 16 - Math.min(list.scrollHeight, 172)))}px`; }
+    moreBelow(note); }
   fitParts();
   liftLive();
 }
@@ -3046,7 +3055,7 @@ function liftLive(): void {
   const views = document.querySelector<HTMLElement>(".views")!.getBoundingClientRect();
   const over = pop.hidden ? 0 : Math.max(0, views.bottom - pop.getBoundingClientRect().top);
   // under the open map there is no room for them: they wait in 記錄, and what a tap did is told in the map's own first line
-  liveEl.classList.toggle("wait", over > 0 && !bigEl.hidden && views.bottom - over - document.querySelector<HTMLElement>(".tabs")!.getBoundingClientRect().bottom < 80);
+  liveEl.classList.toggle("wait", over > 0 && views.bottom - over - document.querySelector<HTMLElement>(".tabs")!.getBoundingClientRect().bottom < (bigEl.hidden ? 44 : 80));
   liveEl.style.bottom = over ? `${Math.round(over + 8)}px` : "";
   const tabs = document.querySelector<HTMLElement>(".tabs")!.getBoundingClientRect(); // the tabs stay clear
   if (over) liveEl.style.maxHeight = `${Math.max(80, Math.round(views.bottom - tabs.bottom - over - 10))}px`;
@@ -3054,6 +3063,7 @@ function liftLive(): void {
 }
 /** Words that go on below fade out at the foot, until one has scrolled to their end. */
 function moreBelow(p: HTMLElement): void { p.classList.toggle("goeson", p.scrollHeight - p.scrollTop - p.clientHeight > 6); }
+$("popNote").addEventListener("scroll", () => moreBelow($("popNote")), { passive: true });
 /** Only notices that fit whole are shown, the newest first; an older one would be a cut strip at the top (owner 2026-12-23: improve the screen). */
 function wholeLive(): void {
   const all = ([...liveEl.children] as HTMLElement[]).filter((x) => !x.classList.contains("aside"));

@@ -1312,7 +1312,7 @@ function mainLook() {
   if (ways[0]) to = { x: ways[0].x, y: ways[0].y, name: C.npcs.get(ways[0].npc)!.name, npc: ways[0].npc };
   else if ("master" in w) { const n = masters(game, p)[0], s = n && npcSpot(n.n.id); if (s) to = { ...spot(s.x, s.y), name: s.name, npc: n!.n.id }; }
   else if ("lives" in w) {
-    const l = nextLife(), nx = l && (l.ahead > 1 ? sagaNext(l.s.id) : undefined), r = l && game.world.places.findRoom(nx ? nx.room : l.s.chapters[l.ch]!.room), t = C.npcs.list().find((n) => n.sagas), s = t && npcSpot(t.id);
+    const l = nextLife(), nx = l && !l.begin && (l.ahead > 1 ? sagaNext(l.s.id) : undefined), r = l && !l.begin && game.world.places.findRoom(nx ? nx.room : l.s.chapters[l.ch]!.room), t = C.npcs.list().find((n) => n.sagas), s = t && npcSpot(t.id);
     if (r) to = { ...spot(r.x, r.y), name: roomLabel(nx ? nx.room : l!.s.chapters[l!.ch]!.room) }; else if (s) to = { ...spot(s.x, s.y), name: s.name, npc: t!.id };
   }
   else if ("saga" in w) {
@@ -1354,15 +1354,20 @@ function mainPage(): void {
   const next = guide ? tr("➤ 眼前先做「{0}」。", guide.name)
     : now.held ? tr("➤ 「{0}」：{1}", q!.name, game.goalOf(q!, actives(m.quests).find((x) => x.id === q!.id)!.progress, m)) + placeOf(q!)
     : now.short ? tr("➤ 還不是時候：經驗到 {0} 再去（現在 {1}）。先去聽聽別人的答案，練練功夫。", now.short, m.exp)
-    : "lives" in now.step.want ? (() => { const l = nextLife(); return tr("➤ 問過 {0}/{1} 個人了。", now.have, now.of) + (!l ? "\n" + tr("➤ 去找說書先生，追讀一部有人可以問的書：{0}。", lifeBooks()) : (l.ahead > 1 ? "\n" + tr("➤ 《{0}》再走 {1} 回，就到「{2}」。", tr(l.s.name), l.ahead, tr(l.s.chapters[l.ch]!.title)) + nearerBook(l.ahead) : "\n" + tr("➤ 《{0}》第 {1} 回「{2}」，夢的最後有人可以問。", tr(l.s.name), l.ch + 1, tr(l.s.chapters[l.ch]!.title))) + (to ? "\n" + tr("➤ 下一站：{0}，座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "")); })()
+    : "lives" in now.step.want ? tr("➤ 問過 {0}/{1} 個人了。", now.have, now.of) + lifeWord() + (to ? "\n" + tr("➤ 下一站：{0}，座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "")
     : now.of ? tr("➤ 問過 {0}/{1} 個人了。按一個名字，看他在哪裡。", now.have, now.of)
     : to ? tr("➤ 去找{0}：座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "";
-  popNote = tr("【要做的事】{0}", tr(now.part.aim)) + "\n\n" + tr("〔{0}　{1}〕", tr(now.part.name), tr(now.step.name)) + "\n" + mainSay(now.step) + "\n\n" + next;
+  // (what to do next stands first: at the foot of the page it was below the fold)
+  popNote = tr("〔{0}　{1}〕", tr(now.part.name), tr(now.step.name)) + "\n" + next.replace(/^\n/, "") + "\n\n" + mainSay(now.step) + "\n\n" + tr("【要做的事】{0}", tr(now.part.aim));
   const chips: Chip[] = [];
   if (guide) { const t = guideTarget(); chips.push(t && !(t.x === p.x && t.y === p.y) ? { label: tr("帶路→{0}", t.name), cls: "primary", onTap: () => { showMain(); leadWay(t); } } : { label: tr("指引"), cls: "primary", onTap: () => run("guide") }); }
   else if (now.held) chips.push({ label: `${q!.name}…`, cls: "primary", onTap: () => questOne(q!.id) });
   else if ("master" in now.step.want) chips.push(...masters(game, p).slice(0, 4).flatMap((x): Chip[] => { const s = npcSpot(x.n.id); return s ? [{ label: `${x.n.name}${tr("・")}${stepsTo(s) ? tr("{0} 步", stepsTo(s)) : tr("這裡")}`, cls: "primary", onTap: () => { showMain(); if (stepsTo(s) || s.x !== p.x || s.y !== p.y) leadWay(s); else { menuTitle = x.n.name; npcChips(x.n); } } }] : []; }));
-  else if ("saga" in now.step.want || "lives" in now.step.want) chips.push(("lives" in now.step.want ? !!nextLife() : Object.keys(m.sagas ?? {}).some((id) => C.sagas.has(id))) ? { label: tr("話本…"), cls: "primary", onTap: () => openSagas() } : { label: tr("帶路→{0}", to?.name ?? ""), cls: "primary", onTap: () => { const t = C.npcs.list().find((n) => n.sagas), s = t && npcSpot(t.id); showMain(); if (s) leadWay(s); } });
+  else if ("saga" in now.step.want || "lives" in now.step.want) {
+    const books = Object.keys(m.sagas ?? {}).some((id) => C.sagas.has(id)), l = "lives" in now.step.want ? nextLife() : undefined, t = C.npcs.list().find((n) => n.sagas), z = t && npcSpot(t.id);
+    if (z && (l ? l.begin : !books)) chips.push(z.x === p.x && z.y === p.y ? { label: tr("話本…"), cls: "primary", onTap: () => openSagas() } : { label: tr("帶路→{0}", t!.name), cls: "primary line", onTap: () => { showMain(); leadWay(z); } });
+    if (books && !(l?.begin && z && z.x === p.x && z.y === p.y)) chips.push({ label: tr("話本…"), cls: l?.begin ? "" : "primary", onTap: () => openSagas() });
+  }
   else chips.push(...ways.map((r): Chip => { const n = C.npcs.get(r.npc)!, s = game.npcs.get(r.npc)!; return { label: `${n.name}${tr("・")}${stepsTo(s) ? tr("{0} 步", stepsTo(s)) : tr("這裡")}`, cls: now.short ? "" : "primary", onTap: () => { if (s.x === p.x && s.y === p.y) { menuTitle = n.name; npcChips(n); } else { showMain(); openAtlas(r); } } }; }));
   setChips([...chips, { label: tr("走過的路"), onTap: mainPast }, back]);
 }
@@ -3335,18 +3340,22 @@ function livesPage(): void {
   for (const [k, n] of ALL_LIVES) { if (!got.includes(`${k}/${n}`)) continue; const id = k.split(":")[0]!, s = C.sagas.get(id), ch = s ? s.chapters.findIndex((_, i) => actKey(s, i) === k) : -1; if (!s || ch < 0) continue; if (book !== id) { book = id; body.push(sagaEl("div", "saga-links-head", tr("《{0}》", tr(s.name)))); } body.push(sagaEl("div", "note-title", tr("{0}　{1}", tr(LIVES[k]![n]!.who), tr(s.chapters[ch]!.title))), ...lifeLines(k, n)); }
   showSagaSheet(tr("一生"), body, []);
 }
-/** Where the next one is who may be asked: of the books one follows, the first chapter not yet asked in; a chapter come to already, or the next that is still ahead. None: a book must be begun. */
-function nextLife(): { s: SagaDef; ch: number; ahead: number } | undefined {
-  const m = me().martial!, got = new Set(m.lives ?? []), out: { s: SagaDef; ch: number; ahead: number }[] = [];
-  for (const [id, read] of Object.entries(m.sagas ?? {})) { const s = C.sagas.get(id); if (!s) continue; const ch = s.chapters.findIndex((c, i) => (LIVES[actKey(s, i)] ?? []).some((_, n) => !got.has(`${actKey(s, i)}/${n}`)) && !!game.world.places.findRoom(c.room)); if (ch >= 0) out.push({ s, ch, ahead: Math.max(0, ch - read + 1) }); }
-  return out.sort((a, b) => a.ahead - b.ahead)[0];
+/** Where the next one is who may be asked: the fewest chapters away, in a book one follows, or (`begin`) in one still to be begun at the storyteller's, whose way there counts as a few chapters. A chapter come to already, or the next that is still ahead. */
+type NextLife = { s: SagaDef; ch: number; ahead: number; begin?: boolean };
+const BEGIN_COST = 3;
+function lifeWays(): NextLife[] {
+  const m = me().martial!, got = new Set(m.lives ?? []), out: NextLife[] = [];
+  for (const id of new Set(ALL_LIVES.map(([k]) => k.split(":")[0]!))) { const s = C.sagas.get(id); if (!s) continue; const read = m.sagas?.[id], ch = s.chapters.findIndex((c, i) => (LIVES[actKey(s, i)] ?? []).some((_, n) => !got.has(`${actKey(s, i)}/${n}`)) && !!game.world.places.findRoom(c.room)); if (ch >= 0) out.push({ s, ch, ahead: Math.max(0, ch - (read ?? 0) + 1), ...(read === undefined ? { begin: true } : {}) }); }
+  const cost = (l: NextLife): number => l.ahead + (l.begin ? BEGIN_COST : 0); return out.sort((a, b) => cost(a) - cost(b));
 }
-/** A book one does not follow yet, in which somebody may be asked sooner than in those one does. */
-function nearerBook(ahead: number): string {
-  const m = me().martial!, best = ALL_LIVES.map(([k]) => k).filter((k) => !(k.split(":")[0]! in (m.sagas ?? {}))).map((k) => { const s = C.sagas.get(k.split(":")[0]!)!; return { s, ch: s.chapters.findIndex((_, i) => actKey(s, i) === k) }; }).filter((x) => x.ch >= 0).sort((a, b) => a.ch - b.ch)[0];
-  return best && best.ch + 1 < ahead ? "\n" + tr("➤ 還有一部更近的：《{0}》第 {1} 回就有人可以問，去找說書先生。", tr(best.s.name), best.ch + 1) : "";
+const nextLife = (): NextLife | undefined => lifeWays()[0];
+/** Where to go for the next answer, in words; and, when a new book is the shorter way, how far it is in the one in hand. */
+function lifeWord(): string {
+  const all = lifeWays(), l = all[0]; if (!l) return "";
+  const book = (x: NextLife): string => tr(x.s.name), title = (x: NextLife): string => tr(x.s.chapters[x.ch]!.title), on = (x: NextLife): string => x.ahead > 1 ? tr("➤ 《{0}》再走 {1} 回，就到「{2}」。", book(x), x.ahead, title(x)) : tr("➤ 《{0}》第 {1} 回「{2}」，夢的最後有人可以問。", book(x), x.ch + 1, title(x));
+  if (!l.begin) return "\n" + on(l);
+  const hand = all.find((x) => !x.begin); return "\n" + tr("➤ 去找說書先生，追讀《{0}》：第 {1} 回就有人可以問。", book(l), l.ch + 1) + (hand ? "\n" + tr("（想先走手上的書也可以。）") + "\n" + on(hand) : "");
 }
-const lifeBooks = (): string => [...new Set(ALL_LIVES.map(([k]) => k.split(":")[0]!))].map((id) => tr("《{0}》", tr(C.sagas.get(id)!.name))).join(tr("、"));
 /** What is written on the wall here (data/verses.ts): always the Chinese, in brush, in columns from the right; under it what it says, and in another language each line put into it. */
 function versePage(rooms: string[], all_ = false): void {
   const all = rooms.flatMap((r) => VERSES.filter((v) => v.room === r)), body: HTMLElement[] = all_ ? [sagaEl("div", "note-meta", tr("看過 {0} 面寫著字的牆。故事裡寫過字的，不只這些；走到了，記得看看牆。", rooms.length))] : [];

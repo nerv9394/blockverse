@@ -416,3 +416,5 @@ The second step shows all ten peoples in ink, five by two (`askRace`, pictures h
 ## 主線 on the screen (2026-12-29)
 - `#mainline`: one line of 44px above the buttons, always there while one walks about (not in a fight, a dream or the chat): the step, and whom to see and which way. A tap opens the page 主線 (`mainPage`): what one is here to do, why this step, where; a second tap closes it.
 - First in 任務 and in 指引; an ochre flag on the maps (`em`); the typed word 主線 / mainline. Within the first town and below 3000 經驗 the black button leads there, after what is in hand; farther off it is a place on the great map, not a ride.
+
+- 主線 page (2026-12-30): what to do next (➤) stands first, then what the step is about, then the aim of it all. At the foot it was below the fold on a phone.

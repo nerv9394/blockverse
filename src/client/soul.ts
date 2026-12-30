@@ -144,7 +144,7 @@ function arm(c: CanvasRenderingContext2D, g: Gear, p: Pose, hue: string, ink: st
     case "archery": c.lineWidth = 3; c.beginPath(); c.arc(-3, 0, 17, -1.15, 1.15); c.stroke(); c.lineWidth = 0.8; c.beginPath(); c.moveTo(4, -15.5); c.lineTo(4 - 9 * p.fist, 0); c.lineTo(4, 15.5); c.stroke(); break;
   }
   c.restore();
-  if (!g.arm && g.beast) for (const i of [0, 1]) { // claws
+  if (!g.arm && g.beast && !g.fish) for (const i of [0, 1]) { // claws
     const f = i ? Math.max(0, -p.fist) : Math.max(0, p.fist), up = p.guard * (i ? -0.5 : 0.3), a = (p.w * 0.5 + (i ? 26 : -20)) * rad, d = p.r * (1.18 + p.reach * 0.7 + 1.1 * f), x = p.x + p.dir * Math.cos(a) * d, y = p.y - Math.sin(a) * d * 0.8 + up * p.r + p.r * 0.15;
     { c.save(); c.translate(x, y); c.scale(p.dir, 1); c.fillStyle = ink; c.globalAlpha = 0.9; for (const j of [-1, 0, 1]) { c.beginPath(); c.moveTo(-4, j * 3 - 1.6); c.quadraticCurveTo(4, j * 4 - 2.4, 9 + 4 * f, j * 4.4 + 2.6); c.quadraticCurveTo(3, j * 4, -4, j * 3 + 1.6); c.fill(); } c.restore(); }
   }

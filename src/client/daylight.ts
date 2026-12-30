@@ -15,8 +15,12 @@ export const heldAt = (minute: number): number => HOLDS.filter(([m]) => minute >
 /** How long it takes, and how often it is repainted meanwhile (a transition in the stylesheet restyled the whole page at every frame, far too much for a phone). */
 export const FADE = 4000, STEP = 160;
 let was = "", light = -1, to = -1, from = 0, since = 0, timer = 0;
+/** In a dream it is the hour of the story (watch.ts), whatever it is outside. */
+let hour = 600, dreamt: number | undefined;
+export function dreamLight(minute?: number): void { if (dreamt === minute) return; dreamt = minute; setLight(hour); }
 /** Told at every heartbeat. */
 export function setLight(minute: number): void {
+  hour = minute; minute = dreamt ?? minute;
   const next = heldAt(minute); if (next === to) return; const first = light < 0; to = next;
   if (first || matchMedia("(prefers-reduced-motion: reduce)").matches) { light = next; paint(light % 1440); return; }
   // night is one colour from 1180 to 235: it is stepped over, or the fade would stand still for most of its time

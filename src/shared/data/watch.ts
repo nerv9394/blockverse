@@ -1,14 +1,19 @@
 // 觀戰 (owner 2026-12-30: 「甲可以」, then 「他們自己打就行，不必玩家控制」): the dreams were all made alike, 486 of them with three pages and two choices. In a chapter that is a famous fight one now stands in the first row and it is fought out on the stage before one, with its story running under it; there is nothing to press.
 // One is still only somebody who was there; what happens is what happened. By book and title as written (`actKey`). The page is client/watch.ts. Through tr().
+import type { Array_ } from "../array.js";
 import type { Form } from "../forms.js";
 
-export interface Fighter_ { id: string; name: string; /** For his picture at the side; none: a thing. */ pic?: "jiang" | "bing" | "dao" | "xia" | "shou" | "qin" | "yu" | "she" | "lao" | "fu" | "nv"; /** None: his bare hands. */ weapon?: { name: string; kind: string; damage: number }; head?: "trident" | "helmet" | "plume" | "band" | "crown" | "horns" | "straw"; plate?: 0 | 1 | 2; horse?: boolean;
+export interface Fighter_ { id: string; name: string; /** For his picture at the side; none: a thing. */ pic?: "jiang" | "bing" | "dao" | "xia" | "shou" | "qin" | "yu" | "she" | "lao" | "fu" | "nv" | "ke"; /** None: his bare hands. */ weapon?: { name: string; kind: string; damage: number }; head?: "trident" | "helmet" | "plume" | "band" | "crown" | "horns" | "straw"; plate?: 0 | 1 | 2; horse?: boolean;
   /** A beast, and what one sees of it; 大聖 in all his finery. */ beast?: boolean; wings?: boolean; tail?: boolean; sage?: boolean; /** Something that only rolls. */ ball?: boolean; charm?: boolean }
 export interface WatchTurn {
   /** Those against him, the one who faces him first. */
   against: string[];
   /** Who stands on the right from here on, if it is another than before. */
   foe?: string;
+  /** Two armies seen from above instead (the names from `against` and `foe`): how many stand, of 1, and how they are drawn up; and how many when the line is told. */
+  war?: { me: [number, Array_]; foe: [number, Array_]; after: [number, number] };
+  /** A drum beats all through it. */
+  drum?: boolean;
   /** They do not trade blows while the line is read. */
   still?: boolean;
   /** The hour has changed. */
@@ -459,5 +464,168 @@ export const WATCHES: Record<string, Watch> = {
         blows: [{ on: "aobing", end: "hit", from: "nezha" }], foe: "aobing", down: "aobing", left: { aobing: 0 } },
     ],
     end: "你跟在他後面走回去，腿都軟了。河又靜下來，水還有一點點紅。後來你一個人回來，找他忘了的鞋，坐在石頭上，把鞋子脫了。",
+  },
+  "sanguo:太史慈酣鬥小霸王": {
+    foe: "sunce",
+    folk: [
+      { id: "sunce", name: "孫策", pic: "jiang", weapon: { name: "長槍", kind: "spear", damage: 50 }, head: "plume", plate: 2, horse: true },
+      { id: "taishi", name: "太史慈", pic: "jiang", weapon: { name: "長槍", kind: "spear", damage: 50 }, head: "helmet", plate: 1, horse: true },
+      { id: "sunce2", name: "孫策", pic: "jiang", weapon: { name: "短戟", kind: "blade", damage: 22 }, head: "band", plate: 0 },
+      { id: "taishi2", name: "太史慈", pic: "jiang", weapon: { name: "孫策的頭盔", kind: "staff", damage: 12 }, head: "band", plate: 0 },
+    ],
+    turns: [
+      { against: ["taishi"], way: "gang",
+        tell: "神亭嶺上，他一個人衝到十三騎的面前：「哪個是孫策？」「你是什麼人？」「我是東萊太史慈，特地來捉孫策！」孫策笑了：「我就是。你們兩個一齊來，我也不怕。」",
+        why: "他說的「兩個」，另一個是你。你的手在抖，你也笑了。兩匹馬已經撞在一起。",
+        blows: [{ on: "taishi", end: "block" }, { on: "sunce", end: "block", from: "taishi" }], left: { taishi: 0.9, sunce: 0.9 } },
+      { against: ["taishi"], way: "qiao",
+        tell: "五十合，不分勝負。程普他們在旁邊暗暗叫好。太史慈忽然撥馬便走，不往營裡去，往山後去。",
+        why: "他是假裝輸的。他有兩個人，人家有十三個，捉了也給搶回去，所以要引到沒有人的地方。孫策知道，還是追了上去。",
+        blows: [{ on: "taishi", end: "dodge" }] },
+      { against: ["taishi"], way: "kuai",
+        tell: "你繞到山後。孫策一槍刺來，太史慈一閃，把槍桿挾住了。他也一槍刺去，孫策也挾住了。兩個人一用力，都滾下馬來，馬不知道跑到哪裡去了。",
+        why: "槍丟了，就用手揪。兩件戰袍扯得粉碎。你從來沒有看過大將這樣打架，像兩個搶棗子的孩子。",
+        blows: [{ on: "taishi", end: "hit" }, { on: "sunce", end: "hit", from: "taishi" }], left: { taishi: 0.6, sunce: 0.6 } },
+      { against: ["taishi2"], way: "kuai",
+        tell: "孫策手快，拔走了太史慈背上的短戟。太史慈也快，搶了孫策頭上的盔。",
+        why: "一個用戟刺，一個用盔擋。噹，噹，噹。你看清楚了，他們兩個都在笑。",
+        blows: [{ on: "taishi2", end: "block" }, { on: "taishi2", end: "block" }, { on: "sunce2", end: "dodge", from: "taishi2" }], foe: "sunce2" },
+    ],
+    end: "兩邊的大隊人馬都到了，才把他們分開。再後來太史慈歸了孫策，孫策解開他的繩子，問：「神亭那時候，你要是捉到我，會怎麼樣？」「那可不知道。」兩個人大笑。他們在草地上滾過的地方，壓出了一個圓，一直不長草。",
+  },
+  "sanguo:宛城典韋死戰": {
+    hour: 1300, foe: "bing",
+    folk: [
+      { id: "bing", name: "張繡的兵", pic: "bing", weapon: { name: "長槍", kind: "spear", damage: 22 }, head: "helmet", plate: 1 },
+      { id: "bing2", name: "張繡的兵", pic: "bing", weapon: { name: "長槍", kind: "spear", damage: 22 }, head: "helmet", plate: 1 },
+      { id: "bing3", name: "張繡的兵", pic: "bing", weapon: { name: "長槍", kind: "spear", damage: 22 }, head: "helmet", plate: 1 },
+      { id: "dian", name: "典韋", pic: "dao", weapon: { name: "你的腰刀", kind: "blade", damage: 22 }, head: "band", plate: 0 },
+      { id: "dian2", name: "典韋", pic: "dao", head: "band", plate: 0 },
+    ],
+    turns: [
+      { against: ["dian"], way: "gang",
+        tell: "二更天，寨後起了火，四面都是喊聲。典將軍跳起來，伸手一摸，八十斤的雙戟不見了。敵兵已經到了轅門，他從你腰上抽走了刀，光著上身衝了出去。",
+        why: "一個人堵在門口，刀落下去，一排槍頭掉在地上，像割蘆葦一樣。砍死了二十幾個，騎馬的才退下去。",
+        blows: [{ on: "bing", end: "hit", from: "dian" }, { on: "bing", end: "hit", from: "dian" }], down: "bing", left: { bing: 0 } },
+      { against: ["dian"], way: "kuai",
+        tell: "騎馬的退了，走路的又到了，兩邊的槍像葦子一樣密。他身上沒有一片甲。",
+        why: "上上下下中了幾十槍，他好像不知道。你的刀砍得缺了口，不能用了。他看了看，丟在地上。",
+        blows: [{ on: "dian", end: "hit", from: "bing2" }, { on: "dian", end: "hit", from: "bing2" }, { on: "bing2", end: "hit", from: "dian" }], foe: "bing2", left: { dian: 0.45, bing2: 0.3 } },
+      { against: ["dian2"], way: "gang",
+        tell: "沒有刀了。他回頭看見你還在：「小子，站在我後面。」這是他對你說的最後一句話。他兩隻手提起兩個敵兵，當兵器用。",
+        why: "又打死了八九個。沒有人敢再走近，他們站得遠遠的，開始放箭。箭像下雨一樣，他還堵在門口。",
+        blows: [{ on: "bing3", end: "hit", from: "dian2" }, { on: "dian2", end: "hit", from: "bing3", far: "arrow" }, { on: "dian2", end: "hit", from: "bing3", far: "arrow" }], foe: "bing3", left: { dian2: 0.15 } },
+      { against: ["dian2"], way: "gang",
+        tell: "寨後的人也殺進來了。背後一槍。",
+        why: "他大叫了幾聲，血流滿地。倒下去很久，還沒有一個人敢從那道門走進來。",
+        blows: [{ on: "dian2", end: "hit", from: "bing3" }], foe: "bing3", still: true, down: "dian2", left: { dian2: 0 } },
+    ],
+    end: "曹公就在那一陣子裡跑掉了。後來他祭典韋，哭著說：「我折了長子、愛侄，都沒有這麼痛，獨獨哭典韋。」今天營寨早就沒有了，變成了市集。你走到從前寨門那個地方，人來人往。",
+  },
+  "shuihu:棒打洪教頭": {
+    hour: 1300, foe: "hong",
+    folk: [
+      { id: "hong", name: "洪教頭", pic: "dao", weapon: { name: "桿棒", kind: "staff", damage: 25 }, head: "band", plate: 0 },
+      { id: "lin", name: "林沖", pic: "xia", weapon: { name: "桿棒", kind: "staff", damage: 25 }, head: "band", plate: 0 },
+    ],
+    turns: [
+      { against: ["lin"], way: "qiao",
+        tell: "月亮上來了，院子裡像白天一樣。兩個人各拿一條棒。林沖脖子上還套著枷，走一步，響一下。",
+        why: "打了四五回合，林沖跳到圈子外面：「小人輸了。」「還沒見輸贏，怎麼就輸了？」「小人多這副枷，只好算輸。」",
+        blows: [{ on: "lin", end: "block" }, { on: "lin", end: "dodge" }] },
+      { against: ["lin"], way: "gang",
+        tell: "大官人給了公人十兩銀子，把枷開了，又把一錠二十五兩的大銀丟在地上：誰贏了，誰拿去。洪教頭把棒舉得高高的，擺了一個很好看的架子，叫「把火燒天」。",
+        why: "林沖把棒橫著，也擺了一個，叫「撥草尋蛇」。低低的，不好看，像在找東西。大官人偷偷看了他一眼：不用顧我的面子，真打。",
+        blows: [], still: true },
+      { against: ["lin"], way: "gang",
+        tell: "洪教頭喝道：「來，來，來！」一步趕上來，一棒劈下。林沖往後退了一步。他再趕上來，又是一棒。林沖又退了一步。",
+        why: "莊客們都以為林教頭怕了。只有你看見，洪教頭的腳步已經亂了。",
+        blows: [{ on: "lin", end: "dodge" }, { on: "lin", end: "dodge" }] },
+      { against: ["lin"], way: "kuai",
+        tell: "第三棒還沒有落下來。林沖的棒從地上跳了起來。",
+        why: "洪教頭來不及收，那一棒轉了半圈，掃在他小腿骨上。他的棒丟了，人撲地倒了。大家笑著去扶，扶了好幾次才扶起來。",
+        blows: [{ on: "hong", end: "hit", from: "lin" }], down: "hong", left: { hong: 0.1 } },
+    ],
+    end: "洪教頭滿臉通紅，自己走出莊去了。大官人把銀子送給林教頭，他推了很久才收。後來莊客們都學會了那一招，只是誰也學不像那個退字。院子裡那堆草，就是你們拿來練的。",
+  },
+  "shuihu:黑旋風鬥浪裡白條": {
+    foe: "likui",
+    folk: [
+      { id: "likui", name: "李逵", pic: "dao", head: "band", plate: 0 },
+      { id: "yuren", name: "漁人", pic: "ke", weapon: { name: "竹篙", kind: "staff", damage: 12 }, head: "straw", plate: 0 },
+      { id: "zhangshun", name: "張順", pic: "xia", head: "band", plate: 0 },
+      { id: "zhangshun2", name: "張順", pic: "xia", head: "band", plate: 0 },
+    ],
+    turns: [
+      { against: ["yuren"], way: "gang",
+        tell: "一個黑大漢要買魚，把船尾的竹笆一拔，一艙活魚都跑了。他又拔第二隻船。七八十個漁人拿著竹篙來打他。",
+        why: "他兩隻手一架，搶了五六根竹篙，像扭蔥一樣都扭斷了，追著人滿岸打。你把秤抱在懷裡，躲在柳樹後面。",
+        blows: [{ on: "likui", end: "block", from: "yuren" }, { on: "yuren", end: "hit" }], down: "yuren", left: { yuren: 0 } },
+      { against: ["zhangshun"], way: "gang",
+        tell: "你的主人張順來了，一身白淨的肉，頭上插著一朵紅花：「你這廝吃了豹子膽，敢來攪亂老爺的道路！」兩個人在岸上扭成一團。",
+        why: "在岸上，主人不是對手，給按住了頭，擂了幾十拳。有兩個客人跑來把他們拉開了。黑大漢拍拍手，走了。",
+        blows: [{ on: "zhangshun", end: "hit" }, { on: "zhangshun", end: "hit" }], left: { zhangshun: 0.4 } },
+      { against: ["zhangshun2"], way: "qiao",
+        tell: "主人脫光了上身，撐一隻小船過來：「千刀萬剮的黑殺才！怕你的不算好漢！」他用竹篙往那人腿上一搠。黑大漢大怒，跳上了船。",
+        why: "你就知道會這樣。主人一篙把船撐到江心，兩隻腳一晃，船底朝了天：「先不跟你打，先叫你喝點水！」",
+        blows: [{ on: "likui", end: "hit", from: "zhangshun2" }], left: { likui: 0.7 } },
+      { against: ["zhangshun2"], way: "kuai",
+        tell: "江水清得發綠，一個渾身黑肉，一個遍體霜膚，在波浪裡翻上翻下。岸上三五百人，沒有一個不喝采。",
+        why: "黑大漢給提起來，又按下去，提起來，又按下去，淹得眼睛都白了。岸上那個黑矮的客人喊：「張二哥，不要動手！這黑大漢是俺們兄弟，你且饒了他！」",
+        blows: [{ on: "likui", end: "hit", from: "zhangshun2" }, { on: "likui", end: "hit", from: "zhangshun2" }], left: { likui: 0.2 } },
+    ],
+    end: "主人把他拖上岸，兩個人坐在地上喘。「你也打得我夠了。」「你也淹得我好了。」「你路上別撞著我！」「我只在水裡等你！」大家都笑了。後來他們一起去喝酒。天氣好的時候，你往江裡看，還是會不知不覺地數起來。",
+  },
+  "fengshen:三霄黃河陣": {
+    foe: "yunxiao",
+    folk: [
+      { id: "yunxiao", name: "雲霄", pic: "nv", weapon: { name: "寶劍", kind: "sword", damage: 40 }, head: "crown", plate: 0, charm: true },
+      { id: "qiongxiao", name: "瓊霄", pic: "nv", weapon: { name: "寶劍", kind: "sword", damage: 35 }, head: "crown", plate: 0, charm: true },
+      { id: "bixiao", name: "碧霄", pic: "nv", weapon: { name: "金蛟剪", kind: "sword", damage: 55 }, head: "crown", plate: 0, charm: true },
+      { id: "yangjian", name: "楊戩", pic: "jiang", weapon: { name: "三尖兩刃刀", kind: "blade", damage: 50 }, head: "crown", plate: 2, horse: true },
+      { id: "daxian", name: "十二位大仙", pic: "lao", weapon: { name: "寶劍", kind: "sword", damage: 45 }, head: "crown", plate: 0, charm: true },
+      { id: "laozi", name: "騎青牛的老人", pic: "lao", weapon: { name: "扁拐", kind: "staff", damage: 30 }, head: "crown", plate: 0, charm: true },
+    ],
+    turns: [
+      { against: ["yangjian"], way: "kuai",
+        tell: "地上畫了一座陣，彎彎曲曲，九曲，像黃河。楊戩騎著馬來了，在陣門口問，這是什麼。瓊霄舉起一只金斗。",
+        why: "金光一閃，他連人帶馬給吸了進去，掉在陣裡，像睡著了一樣。他會七十二變，一樣也沒有來得及用。",
+        blows: [{ on: "yangjian", end: "hit", far: "spell" }], foe: "qiongxiao", still: true, down: "yangjian", left: { yangjian: 0.1 } },
+      { against: ["daxian"], way: "qiao",
+        tell: "後來來了十二位大仙，修了一千年的，兩千年的。他們走進陣裡，每一步都很小心。你在天上看得很清楚，路是活的，會自己轉彎。",
+        why: "三花削掉了，五氣閉住了，一個一個，都躺下來了，跟平常人一樣。碧霄拍手笑。雲霄沒有笑：「他們修了一千年，我也是。」",
+        blows: [{ on: "daxian", end: "hit", far: "spell" }, { on: "daxian", end: "hit", far: "spell" }], still: true, down: "daxian", left: { daxian: 0 } },
+      { against: ["laozi"], way: "gang",
+        tell: "最後來了兩位最老的，一個騎青牛，一個坐九龍車。他們走進陣裡，像走進自己家的院子。碧霄把金蛟剪丟了出去，兩條金龍，頭交著頭，尾絞著尾。",
+        why: "老人把袖子張開。剪刀落在袖子裡，沒有了，連響也沒有響一聲。",
+        blows: [{ on: "laozi", end: "dodge", far: "spell" }], foe: "bixiao", still: true },
+      { against: ["laozi"], way: "gang",
+        tell: "雲霄站在陣眼上，沒有跑。她看看兩個妹妹，把劍拿穩了。她說過很多次不要來，現在她站在最前面。",
+        why: "風大了起來。你想飛下去，翅膀不聽話。三個姑娘的衣服，在風裡，像三朵花。",
+        blows: [{ on: "yunxiao", end: "hit", from: "laozi", far: "spell" }], still: true, down: "yunxiao", left: { yunxiao: 0 } },
+    ],
+    end: "陣破了。你一個人飛回島上，屋子裡還有哥哥那件衣服，疊得好好的。現在城外那片地上，彎彎曲曲的線還看得出來。有時候會有人，沿著它走。",
+  },
+  "shuoyue:梁夫人擂鼓戰金山": {
+    hour: 1300, foe: "jin",
+    folk: [
+      { id: "jin", name: "金兀朮的船隊" },
+      { id: "han", name: "韓家水軍" },
+    ],
+    turns: [
+      { against: ["han"], way: "gang",
+        tell: "八千個人，對十萬人。梁夫人穿著鎧甲，一步一步爬上桅桿頂：「你們只看我的旗，只聽我的鼓。敵人往哪裡，旗就往哪裡。」三更天，他們來了，江上全是船。",
+        why: "頭頂上「咚」的一聲，好像敲在你自己的胸口上。旗子往東一指，你想也沒有想，就跟著往東搖。",
+        blows: [], war: { me: [0.3, "yan"], foe: [1, "fang"], after: [0.3, 0.85] }, drum: true },
+      { against: ["han"], way: "kuai",
+        tell: "第二次衝過來，箭像蝗蟲一樣。有一枝從她耳邊飛過去，釘在桅桿上。她連頭也沒有側一下。",
+        why: "她快，你就快，她重，你就重。八千個人像是一個人在喘氣。你活了五十歲，頭一次覺得，自己好大。",
+        blows: [], war: { me: [0.28, "zhui"], foe: [0.85, "fang"], after: [0.27, 0.6] }, drum: true },
+      { against: ["han"], way: "gang",
+        tell: "第三次。天快亮了，她的影子在發白的天上，比旗子還清楚。手舉起來，落下去，舉起來，落下去。",
+        why: "金兵掉頭了。十萬人的船，慌得走進了黃天蕩，那是個死水港，沒有出路。鼓聲停下來的時候，你的耳朵裡還在響。",
+        blows: [], war: { me: [0.27, "yuan"], foe: [0.6, "yan"], after: [0.26, 0.12] }, drum: true, hour: 385 },
+    ],
+    end: "困了四十八天，有人貪錢，教他們挖開一條老河道，跑了。夫人沒有慶功，她上了一本奏章，說元帥放走了敵人，請朝廷罰他。罰自己丈夫的，你只見過這一個。那面鼓後來留在江邊。你老了，走過去，鼓皮上落了一層灰。",
   },
 };

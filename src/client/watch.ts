@@ -1,5 +1,5 @@
 // 觀戰 (data/watch.ts): the stage of a fight (arena.ts) lent to a page of its own, where one only watches: they fight by themselves, and the story runs under it (owner 2026-12-30: 「他們自己打就行，不必玩家控制」).
-import { blowSeen, closeArena, drawArena, joinSeen, openArena, type One, type Side } from "./arena.js";
+import { blowSeen, closeArena, drawArena, drawArmies, joinSeen, openArena, type One, type Side } from "./arena.js";
 import { SAGE, gearOfNpc, type Gear } from "./soul.js";
 import type { Form } from "../shared/forms.js";
 import type { Fighter_, Watch } from "../shared/data/watch.js";
@@ -31,7 +31,7 @@ export function watchBout(w: Watch, done: () => void, leave: () => void): void {
   top.append(out, dots); page.append(top, arena, text, row); document.body.append(page); document.body.classList.add("watching");
   const timers: number[] = [], later = (ms: number, f: () => void): void => { timers.push(window.setTimeout(f, ms)); }, hush = (): void => { for (const t of timers.splice(0)) window.clearTimeout(t); };
   const man = new Map(w.folk.map((f) => [f.id, f])), left: Record<string, number> = {}, down = new Set<string>(); let first = "", foe = w.foe; if (w.shade) page.classList.add("shade");
-  shut = () => { shut = undefined; hush(); closeArena(); dreamLight(); home.insertBefore(arena, next); page.remove(); document.body.classList.remove("watching"); };
+  shut = () => { shut = undefined; hush(); closeArena(); arena.classList.remove("shaken"); dreamLight(); home.insertBefore(arena, next); page.remove(); document.body.classList.remove("watching"); };
   let step = (): void => undefined; const go = (ms: number, f: () => void): void => { step = f; later(ms, f); };
   out.onclick = (e) => { e.stopPropagation(); closeWatch(); leave(); }; skip.onclick = (e) => { e.stopPropagation(); closeWatch(); done(); }; page.onclick = () => step();
   const say = (t: string, cls = ""): void => { for (const p of text.children) p.classList.add("past"); const p = div(cls, t, "p"); text.append(p); text.scrollTo({ top: text.scrollHeight, behavior: "smooth" }); };
@@ -44,20 +44,26 @@ export function watchBout(w: Watch, done: () => void, leave: () => void): void {
     const l = man.get(lead)!, h = man.get(foe)!;
     drawArena({ name: tr(l.name), pic: l.sage ? "h-dasheng-m" : l.pic && `p-${l.pic}`, share: left[lead] ?? 1, word: "", down: down.has(lead), ...(against.length > 1 ? { more: against.length - 1 } : {}) }, { name: tr(h.name), pic: h.sage ? "h-dasheng-m" : h.pic && `p-${h.pic}`, share: left[foe] ?? 1, word: "", down: down.has(foe) }, [...against.map((x, i) => one(x, "me", TONES[i % 3]!)), one(foe, "foe", "foe")], foe);
   };
+  /** Two armies, seen from the masthead or the wall. */
+  const host = (t: Watch["turns"][number], struck: boolean): void => {
+    if (first !== "war") { first = "war"; openArena(true); } const v = t.war!, side = (x: string, n: number, array: typeof v.me[1]) => ({ name: tr(man.get(x)!.name), share: n, word: "", men: Math.round(n * 1000), array, wall: false });
+    drawArmies(side(t.against[0]!, struck ? v.after[0] : v.me[0], v.me[1]), side(t.foe ?? w.foe, struck ? v.after[1] : v.foe[0], v.foe[1]), struck);
+  };
+  const drum = (): void => { const d = div("drumbeat", tr("咚"), "span"); arena.append(d); window.setTimeout(() => d.remove(), 900); arena.classList.remove("shaken"); void arena.offsetWidth; arena.classList.add("shaken"); later(1050, drum); };
   const blow = (from: string, on: string, how: Form, end: "hit" | "block" | "dodge", far?: "arrow" | "spell"): void => blowSeen({ from: from === first ? "me" : from, to: on === first ? "me" : on, how, end, big: end === "hit", name: "", by: "", ...(far ? { far } : {}) });
   /** They go on trading blows that decide nothing, as long as the line is read. */
   const spar = (who: string[], ms: number, k = 0): void => { for (let t = 350, n = k; t < ms - 1500; t += 1750, n++) { const x = who[n % who.length]!, f = ORDER[(n * 2 + k) % 3]!; later(t, () => blow(x, foe, f, n % 2 ? "dodge" : "block")); later(t + 750, () => blow(foe, x, ORDER[(n + k) % 3]!, n % 2 ? "block" : "dodge")); } };
   const turn = (i: number): void => {
-    const t = w.turns[i]!, before = i ? w.turns[i - 1]!.against : []; hush(); foe = t.foe ?? w.foe; by = t.blows[0]?.from ?? foe; hour = t.hour ?? hour; dreamLight(hour); draw(t.against); marks.forEach((d, k) => { d.classList.toggle("now", k === i); d.classList.toggle("yes", k < i); });
+    const t = w.turns[i]!, before = i ? w.turns[i - 1]!.against : []; hush(); foe = t.foe ?? w.foe; by = t.blows[0]?.from ?? foe; hour = t.hour ?? hour; dreamLight(hour); if (t.war) host(t, false); else draw(t.against); if (t.drum) later(500, drum); marks.forEach((d, k) => { d.classList.toggle("now", k === i); d.classList.toggle("yes", k < i); });
     for (const x of t.against) if (i && !before.includes(x) && before[0] === t.against[0]) joinSeen({ name: tr(man.get(x)!.name), what: "", line: "", side: "me", tone: TONES[t.against.indexOf(x) % 3]! });
-    const line = tr(t.tell), ms = readFor(line); say(line); if (!t.still) spar(t.against, ms, i); later(ms - 1100, () => draw(t.against, t.way)); go(ms, () => strike(i));
+    const line = tr(t.tell), ms = readFor(line); say(line); if (t.war) for (let x = 1600; x < ms; x += 1900) later(x, () => host(t, false)); else { if (!t.still) spar(t.against, ms, i); later(ms - 1100, () => draw(t.against, t.way)); } go(ms, () => strike(i));
   };
   const strike = (i: number): void => {
-    const t = w.turns[i]!, on = [...t.against, ...(t.comes ? [t.comes.id] : [])]; hush(); draw(t.comes ? on : t.against, t.way);
+    const t = w.turns[i]!, on = [...t.against, ...(t.comes ? [t.comes.id] : [])]; hush(); if (t.drum) drum(); if (t.war) host(t, true); else draw(t.comes ? on : t.against, t.way);
     if (t.comes) joinSeen({ name: tr(man.get(t.comes.id)!.name), what: "", line: tr(t.comes.line), side: "me", tone: TONES[on.length - 1]! });
     later(t.comes ? 650 : 100, () => { for (const b of t.blows) blow(b.from ?? foe, b.on, t.way, b.end, b.far); });
-    later(t.comes ? 1500 : 1000, () => { Object.assign(left, t.left ?? {}); if (t.down) down.add(t.down); draw(on); });
-    const line = tr(t.why), ms = readFor(line); say(line); if (!t.down && !t.still && !w.turns[i + 1]?.still && i + 1 < w.turns.length && (w.turns[i + 1]!.foe ?? w.foe) === foe && w.turns[i + 1]!.against[0] === (t.comes?.id ?? t.against[0])) later(1700, () => spar(t.comes ? [t.comes.id] : t.against, ms - 1700, i + 1));
+    if (!t.war) later(t.comes ? 1500 : 1000, () => { Object.assign(left, t.left ?? {}); if (t.down) down.add(t.down); draw(on); });
+    const line = tr(t.why), ms = readFor(line); say(line); if (!t.war && !t.down && !t.still && !w.turns[i + 1]?.still && i + 1 < w.turns.length && (w.turns[i + 1]!.foe ?? w.foe) === foe && w.turns[i + 1]!.against[0] === (t.comes?.id ?? t.against[0])) later(1700, () => spar(t.comes ? [t.comes.id] : t.against, ms - 1700, i + 1));
     if (i + 1 < w.turns.length) go(ms, () => turn(i + 1)); else { marks[i]!.classList.add("yes"); step = () => undefined; skip.textContent = tr("看完了"); skip.classList.add("on"); }
   };
   turn(0);

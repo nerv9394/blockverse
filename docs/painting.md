@@ -119,7 +119,7 @@ Ten peoples, two sexes, in the manner of folk.py but one great figure without a 
 - **How a stroke ends**: dry, its hairs parting, each letting go at its own place (`dry` of a `Pull`). A clean point and a round end were both tried on 2026-12-28; he circled this one: 「一般收尾，我比較中意呢種」.
 
 ## The men of the old books (owner 2026-12-30, tools/ink/greats.py and cloak.py)
-- 呂布, 關羽, 張飛, 趙雲, 哪吒, 孫悟空, 秦瓊, 尉遲恭, 典韋, 馬超, 岳飛, 武松, 林沖, 二郎神, 黃忠, 孫策, 太史慈, 牛魔王, 白玉堂 have a great picture each for the two sides of a fight (`GREAT` in sights.ts, by the Chinese name; the one on the right is turned round, `.pic.foe.own`). Until then all generals shared one.
+- 呂布, 關羽, 張飛, 趙雲, 哪吒, 孫悟空, 秦瓊, 尉遲恭, 典韋, 馬超, 岳飛, 武松, 林沖, 二郎神, 黃忠, 孫策, 太史慈, 牛魔王, 白玉堂, 張遼, 楊再興, 楊志, 燕青, 張清, 紅孩兒 have a great picture each for the two sides of a fight (`GREAT` in sights.ts, by the Chinese name; the one on the right is turned round, `.pic.foe.own`). Until then all generals shared one.
 - Tried in one evening and put away: plates and blades in relief under a light (「裝備要似裝備」), folds by the rules of drapery, the draft written over as splashed ink, eyes as in a comic (then 「人物樣貌沒必要細畫，依靠裝備」), small black shades with a great cloak.
   Then: 「人物畫法外形，最初的比較好」. So **the man is the manner of heroes.py**: a coat of pale wet ink, a row of small scales, no face, at his ease, and one thing that is his (feathers and halberd, beard and crescent blade, the child, the wheels).
 - What stayed of it is **the cloak**: it is the large thing in the picture. Held at the neck it is cloth, its folds open, and it ends in torn ink, scraped paper and drops (`cloak`); a scarf is a sheet that turns over (`silk`). One colour a man. No ring of ink behind him then: the cloak has that place.

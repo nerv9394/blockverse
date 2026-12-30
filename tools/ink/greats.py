@@ -1,4 +1,4 @@
-"""The men of the old books whom one meets in the watched fights: 呂布, 關羽, 張飛, 趙雲, 哪吒, 孫悟空, 秦瓊, 尉遲恭, 典韋, 馬超, 岳飛, 武松, 林沖, 二郎神, 黃忠, 孫策, 太史慈, 牛魔王, 白玉堂 (2026-12-30).
+"""The men of the old books whom one meets in the watched fights: 呂布, 關羽, 張飛, 趙雲, 哪吒, 孫悟空, 秦瓊, 尉遲恭, 典韋, 馬超, 岳飛, 武松, 林沖, 二郎神, 黃忠, 孫策, 太史慈, 牛魔王, 白玉堂, 張遼, 楊再興, 楊志, 燕青, 張清, 紅孩兒 (2026-12-30).
 The owner saw them drawn in five other ways (plates and light, splashed ink over a draft, faces with eyes, black shades) and chose the first: 「人物畫法外形，最初的比較好」: the manner of heroes.py, a coat of pale wet ink, small scales, no face,
 and one thing that is his. From the pictures he sent only the cloak is taken: it is the great thing in the picture, cloth at the neck, ink and drops at its end (cloak.py), and one colour is his.
 `python3 greats.py [name ...]` paints them into public/ink/h-<name>-m.webp; INK_OUT=/dir leaves the paintings there."""
@@ -17,7 +17,10 @@ WAY={ # for each: the way it flies from his neck, its half widths, colour, seed,
  'yuefei':([(0,0),(-120,-10),(-270,30),(-410,-90),(-650,-250)],[34,98,190,280,340],(104,48,96),23,.42),'linchong':([(0,0),(-120,0),(-270,40),(-420,-50),(-640,-190)],[34,96,180,270,330],(150,126,98),24,.42),
  'erlang':([(0,0),(-120,-20),(-270,20),(-410,-110),(-640,-270)],[34,98,190,280,340],(96,186,220),25,.26),
  'huangzhong':([(0,0),(-120,-10),(-270,30),(-410,-90),(-640,-250)],[34,98,190,280,340],(30,120,196),26,.34),'sunce':([(0,0),(-110,-30),(-250,0),(-370,-140),(-540,-290)],[34,94,176,260,300],(34,30,170),27,.42),
- 'taishici':([(0,0),(-115,10),(-260,50),(-400,-50),(-620,-190)],[34,96,180,260,320],(96,124,44),28,.42),'niumowang':([(0,0),(-105,10),(-230,20),(-350,-90),(-520,-260)],[38,100,176,250,300],(52,44,120),29,.5)}
+ 'taishici':([(0,0),(-115,10),(-260,50),(-400,-50),(-620,-190)],[34,96,180,260,320],(96,124,44),28,.42),'niumowang':([(0,0),(-105,10),(-230,20),(-350,-90),(-520,-260)],[38,100,176,250,300],(52,44,120),29,.5),
+ 'zhangliao':([(0,0),(-120,0),(-270,20),(-400,-90),(-600,-260)],[34,98,184,270,320],(104,60,34),30,.55),'yangzaixing':([(0,0),(-120,-30),(-270,10),(-400,-130),(-610,-290)],[34,98,190,280,330],(204,196,188),31,.3),
+ 'yangzhi':([(0,0),(-110,20),(-240,60),(-370,-20),(-560,-160)],[34,90,160,230,280],(92,84,62),32,.5),'yanqing':([(0,0),(-100,-10),(-220,30),(-340,-60),(-520,-210)],[28,74,130,190,230],(60,132,190),33,.34),
+ 'zhangqing':([(0,0),(-110,-10),(-250,30),(-380,-80),(-570,-240)],[32,90,170,250,300],(64,120,84),34,.4),'honghaier':([(0,0),(-100,-30),(-220,-20),(-330,-170),(-470,-350)],[34,92,170,250,290],(30,70,214),35,.2)}
 def flying(n): # the hook for man(back=...)
     def back(m): C,Wd,c,sd,ink=WAY[n];cloak(At(m,-.02,.80),C,Wd,c,sd,.5,1.06,2.6,ink or .4)
     return back
@@ -251,7 +254,60 @@ def baiyutang(f): # 錦毛鼠: white from head to foot, a pale silk scarf in the
     def after(m):
         belt(m,BLUE_);bow(m,-.07,.53,'D',1.4,1.4);tassel(m.s,*m(.06,.52),110,16,-.3,'R');a,b,v,n=shaft(m,.235,.62,.29,.7,15);steel(m,[tuple(b-n*9),tuple(b+v*60-n*14),tuple(b+v*190-n*12),tuple(b+v*250-n*34),tuple(b+v*200+n*10),tuple(b+v*70+n*10),tuple(b+n*7)],.35,[(tuple(b+n*8),.5),(tuple(b+v*110+n*10),1),(tuple(b+v*250-n*30),.1)]);ln(m.s,[(*(b-n*20),1),(*(b+n*20),1)],9,0,.95);sleeve(m,[(.05,.79,.08),(.15,.67,.1),(.235,.625,.13)],.07,.25)
     return man(7581,(212,206,196),BLUE_,.4,1.0,h=800,back=back,look=look,after=after,sword=False,tail=False,ribbon_=False,skirt=.95,headz=.05)
-MEN=('lvbu','guanyu','zhangfei','zhaoyun','nezha','xingzhe','qinqiong','yuchi','dianwei','machao','yuefei','wusong','linchong','erlang','huangzhong','sunce','taishici','niumowang','baiyutang')
+@hero
+def zhangliao(f): # iron-dark mail over ink blue, a cheek guard, the great moon-bladed halberd low: he shouts his own name and the way opens
+    N=(110,62,28)
+    def look(m): helm(m,STEEL);plume(m,.01,1.0,N);m.b([(-.02,.905,.8),(-.03,.86,1),(.0,.825,.5)],.04,.95,(.0,.2),0,col=STEEL);beard(m,18,.08,.016)
+    def after(m):
+        s=m.s;scales(m,.79,9,per=10,t=(.6,.95));plates(m,None);shoulder(m,DARK,STEEL);belt(m,RED);bow(m,-.07,.53,'R',1.4,1.4);a,b,v,n=shaft(m,-.38,.36,.42,.86,18);steel(m,[tuple(b-n*4),tuple(b+v*34-n*16),tuple(b+v*124),tuple(b+v*34+n*16),tuple(b+n*4)],.6,[(tuple(b+v*34+n*15),1),(tuple(b+v*124),.1)])
+        for q in (-1,1): c=b+v*4+n*q*46;steel(m,[tuple(c-v*62+n*q*2),tuple(c-v*24+n*q*20),tuple(c+v*24+n*q*20),tuple(c+v*62+n*q*2),tuple(c+v*24+n*q*4),tuple(c-v*24+n*q*4)],.6,[(tuple(c-v*50+n*q*8),.2),(tuple(c+n*q*20),1),(tuple(c+v*50+n*q*8),.2)]);ln(s,[(*(b+v*10+n*q*10),1),(*(b+v*10+n*q*48),1)],8,0,.9);ln(s,[(*(b-v*8+n*q*10),1),(*(b-v*8+n*q*48),1)],8,0,.9)
+        tassel(s,*(b-v*30),80,22,-.7,'R');sleeve(m,[(.05,.79,.08),(.14,.68,.11),(.222,.7,.12)],.06,.6)
+    return man(7591,N,RED,.85,1.18,h=790,back=flying('zhangliao'),look=look,after=after,sword=False,tail=False,ribbon_=False,skirt=.92)
+@hero
+def yangzaixing(f): # all in white, and what one sees first in the snow is the red upon his spear
+    def look(m): helm(m,RED,STEEL);plume(m,.01,1.0,RED,4)
+    def after(m): scales(m,.79,8,t=(.25,.55));plates(m,RED,4);shoulder(m,None,STEEL);belt(m,RED);bow(m,-.07,.53,'R',1.5,1.5);a,b,v,n=spear(m,-.3,.98,.46,.52,16,130,19);tassel(m.s,*(b-v*10),130,34,-.9,'R');sleeve(m,[(.05,.79,.08),(.13,.69,.1),(.2,.665,.12)],.06,.3)
+    return man(7601,(222,216,210),RED,.35,1.08,h=810,back=flying('yangzaixing'),look=look,after=after,sword=False,tail=False,ribbon_=False,skirt=.92)
+@hero
+def yangzhi(f): # 青面獸: the blue mark over half his face, a hat of felt with a red tuft, the sword of his fathers held out for sale
+    C_=(58,74,96)
+    def look(m):
+        m.head(.018,.89,.054,False);s=m.s;c=m(.04,.888);z=.054*m.h;q=blur(s.warp(disc(s,c[0]+z*.05,c[1]-z*.05,z*.72),z*.2,z*.7),2);s.lift(q*.9);tint(s,q,(128,92,34),1.);felt(m,(196,202,204),DARK);beard(m,14,.05,.018)
+    def after(m):
+        m.b([(.05,.83,.7),(-.02,.74,1),(-.09,.64,.6)],.017,.95,(.0,.3),0,col=DARK);belt(m,OCHRE);bow(m,-.07,.53,'D',1.4,1.4);a,b,v,n=shaft(m,.14,.62,.225,.68,15);steel(m,[tuple(b-n*9),tuple(b+v*50-n*15),tuple(b+v*220-n*15),tuple(b+v*285-n*32),tuple(b+v*236+n*10),tuple(b+v*60+n*11),tuple(b+n*7)],.3,[(tuple(b+n*8),.5),(tuple(b+v*130+n*11),1),(tuple(b+v*285-n*28),.1)]);ln(m.s,[(*(b-n*21),1),(*(b+n*21),1)],10,0,.95);m.b([(.205,.655,.8),(.17,.6,1),(.18,.54,.05)],.014,.95,(.0,.5),0,col=RED)
+        sleeve(m,[(.05,.79,.08),(.13,.67,.11),(.195,.655,.12)],.06,.5)
+    return man(7611,C_,OCHRE,.85,1.2,h=790,back=flying('yangzhi'),look=look,after=after,sword=False,tail=False,ribbon_=False,skirt=.88,headz=.054)
+@hero
+def yanqing(f): # slight, a flower at his temple, the little crossbow; the pedlar's drum hangs at his belt
+    C_=(70,150,196)
+    def look(m):
+        m.head(.018,.89,.049,True);m.b([(-.03,.925,.7),(.012,.94,1),(.06,.922,.6)],.02,.95,(.0,.3),0,col=DARK);strands(m,4,-.03,.88,.24,.14,.015);s=m.s
+        for k in range(5): a=k*1.2566+.3;m.b([(-.022+np.cos(a)*.006,.925+np.sin(a)*.006,.6),(-.022+np.cos(a)*.022,.925+np.sin(a)*.022,1.1),(-.022+np.cos(a)*.03,.925+np.sin(a)*.03,.3)],.022,.95,(.0,.2),0,col=RED)
+    def after(m):
+        s=m.s;belt(m,DARK);bow(m,-.07,.53,'D',1.4,1.4);a,b,v,n=shaft(m,.12,.655,.36,.745,20);c=b-v*18
+        ln(s,[(*(c+n*78-v*44),.3),(*(c+n*46-v*8),.9),(*c,1.2),(*(c-n*46-v*8),.9),(*(c-n*78-v*44),.3)],13,(.0,.2),.95);ln(s,[(*(c+n*78-v*44),.8),(*(c-v*74),.8),(*(c-n*78-v*44),.8)],3,0,.8);ln(s,[(*(c-v*74),1),(*(b+v*34),.6)],5,0,.95)
+        x,y=m(-.02,.44);ln(s,[(x,y-46,.8),(x,y+50,.8)],7,0,.9);q=blur(disc(s,x,y-6,24),1.2);s.lift(q);tint(s,q,RED,1.);s.lay(q*.08);[ln(s,[(x+d*24,y-6,.8),(x+d*44,y+14,.5)],4,0,.9) for d in (-1,1)];[s.lay(blur(disc(s,x+d*45,y+17,6),1)*.95) for d in (-1,1)]
+        sleeve(m,[(.05,.79,.08),(.13,.69,.09),(.2,.675,.11)],.06,.4)
+    return man(7621,C_,DARK,.6,.94,h=790,back=flying('yanqing'),look=look,after=after,sword=False,tail=False,ribbon_=False,skirt=.85,headz=.049)
+@hero
+def zhangqing(f): # 沒羽箭: moss green, the brocade bag at his belt, one arm thrown back, and the stones already on their way
+    C_=(74,118,92)
+    def look(m): m.head(.018,.89,.05,True);m.b([(-.03,.925,.7),(.012,.945,1),(.06,.925,.6)],.024,.95,(.0,.3),0,col=RED);m.b([(-.03,.925,.6),(-.12,.95,1),(-.2,.9,.05)],.018,.9,(.0,.6),0,.05,col=RED);strands(m,4,-.03,.88,.22,.14,.015)
+    def after(m):
+        s=m.s;scales(m,.79,8,t=(.4,.8));plates(m,None,4);shoulder(m,None,GOLD);belt(m,GOLD);bow(m,-.07,.53,'D',1.4,1.4);x,y=m(.055,.45);q=roll(s,[(x-26,y-40),(x+26,y-40),(x+42,y+14),(x+24,y+44),(x-24,y+44),(x-42,y+14)],5);s.lift(q);tint(s,q,RED,.95);s.lay(q*(.05+.5*s.fbm(30,4)));m.b([((x-m(0,0)[0])/m.h-.03,.487,.8),((x-m(0,0)[0])/m.h+.03,.487,.8)],.013,.95,0,0,col=GOLD)
+        spear(m,-.34,.08,-.17,.99,14,110,16);sleeve(m,[(.05,.79,.08),(.16,.74,.1),(.265,.79,.11)],.06,.5)
+        for u,v,z in ((.35,.835,15),(.45,.87,13),(.53,.855,11)): c=m(u,v);q=blur(s.warp(disc(s,*c,z),z*.14,z),1);s.lift(q);s.lay(q*(.55+.5*step(-z,z,s.Y-c[1])));ln(s,[(c[0]-z*6,c[1]+z*1.6,.05),(c[0]-z*3,c[1]+z*.7,.6),(c[0]-z*1.2,c[1],1)],z*.9,(.7,.1),.35)
+    return man(7631,C_,GOLD,.75,1.06,h=790,back=flying('zhangqing'),look=look,after=after,sword=False,tail=False,ribbon_=False,skirt=.86)
+@hero
+def honghaier(f): # the Red Boy: small, barefoot, an apron worked with gold, the spear with a head of flame, and fire behind him for a cloak
+    FL=(28,84,214)
+    def look(m):
+        s=m.s;m.head(.018,.86,.082,False);c=m(.0,.962);z=.05*m.h;q=blur(s.warp(disc(s,*c,z),z*.12,z*.8),1.1);s.lift(q);s.lay(q*.93);m.b([(-.04,.93,.8),(.0,.925,1),(.04,.932,.7)],.02,.95,(.0,.3),0,col=GOLD);m.b([(.0,.99,.8),(-.05,1.06,1),(-.13,1.04,.05)],.018,.95,(.0,.5),0,col=RED)
+    def after(m):
+        s=m.s;m.b([(-.075,.6,.7),(.0,.615,1),(.085,.6,.7)],.026,.95,(.0,.2),0,col=GOLD);belt(m,GOLD);bow(m,-.07,.53,'R',1.5,1.5);[m.b([(-.08+.012*i,.36-.05*i,.4),(.0,.345-.05*i,1),(.09-.01*i,.36-.05*i,.4)],.011,.95,(.0,.4),0,col=GOLD) for i in range(3)]
+        a,b,v,n=shaft(m,-.36,.24,.4,.86,17);p=[tuple(b+v*x+n*y) for x,y in ((-6,-8),(26,-24),(62,-14),(94,-34),(112,-8),(166,-10),(120,10),(88,22),(66,12),(30,26),(-6,8))];q=roll(s,p,2);s.lift(q);tint(s,q,FL,1.);s.lay(q*.06);tassel(s,*(b-v*6),84,24,-.7,'R');sleeve(m,[(.05,.76,.08),(.14,.665,.1),(.21,.69,.11)],.06,.35)
+    return man(7641,(44,46,186),GOLD,.8,1.02,h=640,back=flying('honghaier'),look=look,after=after,sword=False,tail=False,ribbon_=False,skirt=.8,headz=.08)
+MEN=('lvbu','guanyu','zhangfei','zhaoyun','nezha','xingzhe','qinqiong','yuchi','dianwei','machao','yuefei','wusong','linchong','erlang','huangzhong','sunce','taishici','niumowang','baiyutang','zhangliao','yangzaixing','yangzhi','yanqing','zhangqing','honghaier')
 if __name__=='__main__':
     import hashlib,glob,re
     o=os.environ.get('INK_OUT','');o and os.makedirs(o,exist_ok=True);heroes.dashed=lambda s,n:None # no ring of ink behind these: the cloak has its place

@@ -559,3 +559,11 @@ html[lang="en"] .stat { flex-wrap: wrap; padding-top: 14px; } html[lang="en"] .s
 .watch .arena.shaken .ring2 { animation: shaken .28s ease-out; } @keyframes shaken { 0%, 100% { transform: none; } 30% { transform: translateY(3px); } 60% { transform: translateY(-2px); } } @media (prefers-reduced-motion: reduce) { .watch .arena.shaken .ring2 { animation: none; } } body.duel.war .watch .arena { flex: 0 0 clamp(230px, 46%, 400px); }
 /* they face each other */
 .pic.foe.own canvas { transform: scaleX(-1); }
+/* the lake they stand by (tools/ink/stage.py): at dawn, by day, at dusk, by night; armies seen from above, and what is only a shadow on a tent, have none */
+body.duel:not(.war) .watch:not(.shade) .arena { background: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-day.webp") center bottom / cover; }
+body.duel:not(.war)[data-sky="dawn"] .watch:not(.shade) .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-dawn.webp"); }
+body.duel:not(.war)[data-sky="dusk"] .watch:not(.shade) .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-dusk.webp"); }
+body.duel:not(.war)[data-sky="night"] .watch:not(.shade) .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-night.webp"); }
+body:is([data-sky="day"], [data-sky="dawn"]) .watch .pic { background: radial-gradient(ellipse 46% 52% at 50% 54%, rgba(246, 245, 240, .78) 30%, rgba(246, 245, 240, .35) 70%, transparent 100%); }
+/* a shared picture fades out inside its own edge, whatever the height of the stage: no hard line at its top */
+.pic:not(.own) { top: auto; aspect-ratio: 14 / 15; -webkit-mask: radial-gradient(ellipse 50% 58% at 50% 58%, #000 45%, transparent 98%); mask: radial-gradient(ellipse 50% 58% at 50% 58%, #000 45%, transparent 98%); }

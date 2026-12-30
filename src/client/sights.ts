@@ -100,5 +100,6 @@ export const acrossOf = (p: Picture): number => ACROSS_AT[p] ?? 0.5;
 export const spanOf = (p: Picture): [number, number] => SPAN[p] ?? [0.41, 0.89];
 
 /** Those who have a great picture of their own (tools/ink/greats.py), by the name in Chinese. */
-const GREAT: Record<string, string> = { 呂布: "lvbu", 關羽: "guanyu", 張飛: "zhangfei", 趙雲: "zhaoyun", 哪吒: "nezha", 孫悟空: "xingzhe", 萬丈高的悟空: "xingzhe", 秦瓊: "qinqiong", 尉遲恭: "yuchi" };
+const GREAT: Record<string, string> = { 呂布: "lvbu", 關羽: "guanyu", 張飛: "zhangfei", 趙雲: "zhaoyun", 哪吒: "nezha", 孫悟空: "xingzhe", 萬丈高的悟空: "xingzhe", 秦瓊: "qinqiong", 尉遲恭: "yuchi",
+  典韋: "dianwei", 馬超: "machao", 岳飛: "yuefei", 武松: "wusong", 林沖: "linchong", 二郎神: "erlang", 楊戩: "erlang" };
 export const greatOf = (name: string): `h-${string}-m` | undefined => (GREAT[name] ? `h-${GREAT[name]}-m` : undefined);

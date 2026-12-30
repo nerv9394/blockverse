@@ -14,7 +14,8 @@ const id = `b-${(process.env.GITHUB_SHA ?? Date.now().toString(36)).slice(0, 10)
 for (const d of ["client", "shared"]) cpSync(`dist/${d}`, `dist/${id}/${d}`, { recursive: true });
 cpSync("dist/style.css", `dist/${id}/style.css`);
 cpSync("dist/art.css", `dist/${id}/art.css`);
-cpSync("dist/theme.css", `dist/${id}/theme.css`);
+// the pictures a stylesheet names stay in dist/ink, each asked for by its length, so that a changed one is fetched anew
+writeFileSync(`dist/${id}/theme.css`, readFileSync("dist/theme.css", "utf8").replace(/url\("(ink\/[\w-]+\.webp)"\)/g, (_, f) => `url("../${f}?v=${readFileSync(`dist/${f}`).length}")`));
 // the typeface stays in dist/fonts under names that change with their content: a phone keeps it from one build to the next
 writeFileSync(`dist/${id}/fonts.css`, readFileSync("dist/fonts.css", "utf8").replaceAll("url(fonts/", "url(../fonts/"));
 // The loading page (scripts/splash): a missing build folder reloads once, an error at start is told with a button instead of an empty frame (owner

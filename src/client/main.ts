@@ -64,7 +64,7 @@ import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
 import { rumours, type Rumour } from "../shared/rules/rumour.js";
 import { threadNext } from "../shared/rules/longlife.js";
 import { LAST_ASKS, LAST_GONE, LAST_THIRD } from "../shared/data/laststep.js";
-import { WU_MAX } from "../shared/rules/laststep.js";
+import { lastShort, WU_MAX } from "../shared/rules/laststep.js";
 import { ALL_LIVES, LIFE_ASK, LIVES } from "../shared/data/lives.js";
 import { mainNow, mainSay, mainWays } from "../shared/rules/mainline.js";
 import { nextRoads, roadsOf } from "../shared/rules/roads.js";
@@ -3652,7 +3652,7 @@ function mainChips(): Chip[] {
     if (!act || !taleChoices(game, me()).some((y) => y.c === can[0].c)) { showMain(); return; }
     const st = "tale" in q.goal ? q.goal.tale.stages[act.stage ?? 0] : undefined;
     menuTitle = q.name; const goal = game.goalOf(q, 0, m);
-    popNote = [st?.text, st?.text ? goal.replace(st.hint, "").trim() : goal].filter(Boolean).join("\n"); // (what sent one here need not be said once one is here)
+    popNote = [st?.text, st?.text ? goal.replace(st.hint, "").trim() : goal, can.some((x) => x.c.last) && lastShort(me()) ? tr("（還差 {0} 個人的答案。現在答，四師徒會一起動手，沒有人擋得住。）", lastShort(me())) : ""].filter(Boolean).join("\n"); // (what sent one here need not be said once one is here)
     setChips([...(asks?.act.id === q.id ? [say] : []), ...can.map((x) => { if (x.c.own) return { label: x.c.do, cls: "primary line", onTap: () => ownWords(pick(x)) }; const no = choiceLacks(me().martial!, x.c); const v = swayOf(C.quests.get(x.quest)!, x.c); return { label: x.c.do + (v ? tr("（{0}）", v > 0 ? tr("正氣 +{0}", v) : tr("邪氣 +{0}", -v)) : "") + (no ? tr("（{0}）", no) : x.c.money ? tr("（{0}）", formatMoney(x.c.money)) : ""), cls: no ? "line" : "primary line", onTap: pick(x) }; }),
       // a bout with bare hands: everything off with one tap
       ...(can.some((x) => x.c.bare) && (m.wield || m.wear) ? [{ label: tr("收起兵器，脫下護甲"), cls: "primary line", onTap: () => { bareHands(); showMain(); } }] : []), back]);

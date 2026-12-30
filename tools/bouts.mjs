@@ -1,5 +1,6 @@
 // How hard are the bouts of the tales (`TaleChoice.fight`)? Each fought by heroes of the errand's own 經驗, of half as much again and of twice as much, who use their 絕招 and answer now and then:
 //   node tools/bouts.mjs [quest prefix] [rounds]        Wanted: about a third to a half at the errand's own 經驗, clearly better at twice as much.
+const { ALL_LIVES } = await import(new URL("../dist/shared/data/lives.js", import.meta.url).href);
 const PRE = process.argv[2] ?? "", N = Number(process.argv[3] ?? 30), EYE = 0.4;
 const { Game } = await import("../dist/shared/game.js"), { C } = await import("../dist/shared/content.js"), { answerOf, performsOf } = await import("../dist/shared/rules/body.js");
 const { growPools, effLevel, neiliCap } = await import("../dist/shared/martial.js"), { counterOf } = await import("../dist/shared/rules/forms.js").catch(() => ({})), { clockAt } = await import("../dist/shared/time.js");
@@ -24,7 +25,7 @@ for (const q of C.quests.filter((x) => "tale" in x.goal && x.id.startsWith(PRE))
       hero((q.minExp ?? 1000) * k, c.bare || i % 2 ? { b: "unarmed", s: "jingangzhang" } : { w: "tiejian", b: "sword", s: "nanxiajian" });
       const m = p.martial; p.x = at.x; p.y = at.y; while (!!st.night !== !!clockAt(g.time).night && st.night) g.time++;
       m.quests = { list: [{ id: q.id, progress: 0, stage, walked: 999, clues: st.choices.map((x, j) => (x.clue ? j : -1)).filter((x) => x >= 0) }], done: {} };
-      if (c.last) { m.wu = "x"; m.lives = globalThis.LIVES_ ?? []; }
+      if (c.last) { m.wu = "x"; m.lives = ALL_LIVES.slice(0, Number(process.env.LIVES ?? 41)).map(([k, i]) => `${k}/${i}`); }
       const r = g.apply({ type: "choose", player: "p", id: q.id, n }, 0); if (!m.trial) { console.log(q.id, r.message); return; }
       const foe = m.trial.npc; let t = 0;
       for (; t < 600 && m.trial; t++) {

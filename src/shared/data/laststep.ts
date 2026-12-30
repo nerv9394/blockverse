@@ -16,6 +16,11 @@ export const PILGRIMS: Pilgrim[] = [
 /** Said while he chants. */
 export const CHANT = "（經聲不停，還站著的徒弟，氣力慢慢回來。先請唐三藏停下來，或者趕快分出勝負。）";
 export const LAST_OPENS = "老人聽完，沒有說對，也沒有說不對。他把槍插在雪裡，讓開了身子。\n「這句話，不要說給我聽。」他說，「有四個人，走過一條比你長的路，走到底了。說給他們聽。」";
+/** One must have asked more than so many what their life was for (data/lives.ts); with fewer, the four come all at once and nobody can stand against them (owner 2026-12-30: 「玩家要問多過40一生為的是什麼，才可能打贏最後一關，不然最後一戰必會遭合擊，必敗」). */
+export const LAST_LIVES = 40;
+export const LAST_ALL = "山道上，四個人一起走上來，誰也沒有等誰。寶杖、釘鈀、金箍棒同時舉了起來，唐三藏的經聲壓著雪落下來。\n「你說的那句話，是你一個人想出來的。」孫悟空說，「那俺們就四個一起上。」";
+export const LAST_ALL_HITS = ["三樣兵器同時落下來。你擋得住一樣，擋不住三樣。", "你轉身去擋釘鈀，寶杖已經到了背後。", "金箍棒從頭上壓下來，你退了一步，後面也有人。"];
+export const LAST_ALL_LOST = "你跪在雪裡，喘不過氣來。孫悟空伸手把你拉起來：「四個打一個，不公平？俺們走了十四年，幫過的人，個個都站在俺們後頭。你後頭有幾個？」\n「多去問問人。」白衣老人說，「他們一生為的是什麼，聽得夠多了，再上來。」";
 export const LAST_WON = "雪停了。四個人並排站著，孫悟空替師父牽馬，豬悟能在問哪裡有飯吃。\n「你打贏的不是我們。」唐三藏說，「是上一回從這裡掉下去的那個人。他天下第一，心裡卻一個人也沒有。」\n他們往西邊的雲裡走了，走得很慢，還在鬥嘴。\n白衣老人站在你旁邊：「三十年前，我也打贏過他們。最後那一步，我沒有踏。」他看著雲，「我捨不得。所以我一直站在這裡，替後來的人看著這扇門。」他拍拍你的肩膀，「踏不踏，都不算輸。你自己想。」";
 export const LAST_LOST = "你跪在雪裡，喘不過氣來。一隻毛茸茸的手伸到你面前。\n「急什麼！」孫悟空把你拉起來，「俺老孫在山底下壓了五百年，也沒有人說俺輸了。回去歇歇，再來。」\n你抬起頭，雪地上只剩你和白衣老人。";
 /** The last page: what 是 means, asked three times (「要三思」). */

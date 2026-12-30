@@ -89,9 +89,9 @@ export const MAIN_STEPS: MainStep[] = [
   { id: "last-36", part: "hou", name: "三十六個人的答案", want: { lives: 36 }, until: "hl-liu", reward: { exp: 130_000, pot: 12_000 },
     say: "門就在那裡，他還是下山了。\n你也到過那扇門前面，你是掉下來的。問問那些只差一步的人，他們回頭看見了什麼。" },
   { id: "hl-liu", part: "hou", name: "後來的人", want: { quest: "hl-liu" }, say: "聽說他下了山，在種樹。" },
-  { id: "last-40", part: "hou", name: "四十個人的答案", want: { lives: 40 }, until: "hl-wu", reward: { exp: 200_000, pot: 15_000 },
-    say: "樹要幾十年才長大，種樹的人看不到。\n去問最後幾個人。問完了，你心裡大概也有一句自己的話了。" },
+  { id: "last-40", part: "hou", name: "四十一個人的答案", want: { lives: 41 }, until: "meng-zai", reward: { exp: 200_000, pot: 15_000 },
+    say: "樹要幾十年才長大，種樹的人看不到。\n去問最後幾個人。雲臺峰上那四個人，聽得出來你問過多少。少了，他們會一起動手。" },
   { id: "hl-wu", part: "hou", name: "後來的人", want: { quest: "hl-wu" }, say: "天快亮了。廣場上有個老人，好像在等誰。" },
   { id: "summit", part: "zui", name: "雲臺峰", want: { quest: "meng-zai" },
-    say: "你從青石鎮走到這裡，走了一生。這一回，路上的人你都看見了。\n白衣老人在雲臺峰的丹房門口等你。他會再問一次那句話：你修了一生，到底悟了什麼？\n想好了，就走上去。" },
+    say: "你從青石鎮走到這裡，走了一生。這一回，路上的人你都看見了。\n白衣老人在雲臺峰的丹房門口等你。他會再問一次那句話：你修了一生，到底悟了什麼？\n想好了，就走上去。有四個人會攔你，你問過的那些人，會站在你後面。" },
 ];

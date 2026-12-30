@@ -2,7 +2,7 @@
 import { C } from "../content.js";
 import { gainPot } from "../combat.js";
 import { ALL_LIVES, LIVES } from "../data/lives.js";
-import { CHANT, LAST_BACK, LAST_GONE, LAST_LOST, LAST_OPENS, LAST_WON, PILGRIMS } from "../data/laststep.js";
+import { CHANT, LAST_ALL, LAST_ALL_HITS, LAST_ALL_LOST, LAST_BACK, LAST_GONE, LAST_LIVES, LAST_LOST, LAST_OPENS, LAST_WON, PILGRIMS } from "../data/laststep.js";
 import { npcMartial, type Action, type Game, type Player, type Result } from "../game.js";
 import { t as tr } from "../i18n.js";
 import { earnExp } from "../martial.js";
@@ -19,7 +19,11 @@ const JOIN_AT = 0.6, JOIN_AFTER = 24;
 const LIFE_WARMTH = 1, WARMTH_MOST = 40;
 /** What the chanting gives back to those who still stand, in thousandths a heartbeat. */
 const CHANT_HEAL = 6;
+/** What the four take together from him who has asked too few, a heartbeat, as a share of all his 氣. */
+const ALL_HIT = 0.12;
 export const WU_MAX = 60;
+/** So many more must be asked before the four come one by one. */
+export const lastShort = (p: Player): number => Math.max(0, LAST_LIVES + 1 - (p.martial?.lives?.length ?? 0));
 
 const inIt = (p: Player): boolean => p.martial?.trial?.kind === "last";
 const standing = (g: Game, id: string): boolean => { const m = g.npcs.get(id)?.m; return !!m && !m.faint && m.qi.cur >= m.qi.max * LAST_OUT; };
@@ -27,11 +31,11 @@ function home(g: Game, id: string): void { const s = g.npcs.get(id), h = s && g.
 /** Those of the four who are still up, for the screen. */
 export const lastFoes = (g: Game, p: Player): string[] => (inIt(p) ? PILGRIMS.slice(0, p.martial!.trial!.joined ?? 1).map((x) => x.id).filter((id) => !p.martial!.trial!.out?.includes(id) && standing(g, id)) : []);
 
-function enter(g: Game, p: Player, i: number): void {
+function enter(g: Game, p: Player, i: number, quiet = false): void {
   const x = PILGRIMS[i]!, s = g.npcs.get(x.id); if (!s) return;
   s.x = p.x; s.y = p.y; const his = s.m = npcMartial(C.npcs.get(x.id)!); delete s.dead; his.fight = { target: p.id, kill: false };
   p.martial!.fight ??= { target: s.id, kill: false };
-  g.emit({ to: p.id, text: tr(x.joins), scene: true });
+  if (!quiet) g.emit({ to: p.id, text: tr(x.joins), scene: true });
 }
 /** One has said what one understood: the four come up the path. */
 export function lastBegin(g: Game, p: Player, quest: string, n: number, c: TaleChoice): Result {
@@ -42,13 +46,14 @@ export function lastBegin(g: Game, p: Player, quest: string, n: number, c: TaleC
   if (!c.own) m.wu = c.do;
   m.trial = { kind: "last", npc: PILGRIMS[0]!.id, n, quest, joined: 1, at: g.time }; delete m.fight; if (m.busy) delete m.busy;
   g.emit({ to: p.id, text: (c.own ? tr("你說：「{0}」", m.wu!) + "\n" : "") + (c.open ? tr(c.open) + "\n" : "") + tr(LAST_OPENS), scene: true });
-  enter(g, p, 0);
+  if (lastShort(p)) { m.trial.all = true; m.trial.joined = PILGRIMS.length; g.emit({ to: p.id, text: tr(LAST_ALL), scene: true }); PILGRIMS.forEach((_, i) => enter(g, p, i, true)); }
+  else enter(g, p, 0);
   return { ok: true };
 }
 function over(g: Game, p: Player): void { for (const x of PILGRIMS) home(g, x.id); const m = p.martial; if (m) { delete m.trial; delete m.fight; delete m.faint; } }
 function lose(g: Game, p: Player): void {
-  over(g, p); const m = p.martial!; m.qi.eff = Math.max(m.qi.eff, Math.ceil(m.qi.max * 0.6)); m.qi.cur = Math.max(m.qi.cur, Math.ceil(m.qi.max * 0.3));
-  g.emit({ to: p.id, text: tr(LAST_LOST), scene: true });
+  const all = p.martial?.trial?.all; over(g, p); const m = p.martial!; m.qi.eff = Math.max(m.qi.eff, Math.ceil(m.qi.max * 0.6)); m.qi.cur = Math.max(m.qi.cur, Math.ceil(m.qi.max * 0.3));
+  g.emit({ to: p.id, text: all ? tr(LAST_ALL_LOST) + "\n" + tr("（在夢裡問過「你這一生，為的是什麼？」的人要多過 {0} 個，四師徒才會一個一個來。你問過 {1} 個。）", LAST_LIVES, m.lives?.length ?? 0) : tr(LAST_LOST), scene: true });
 }
 function win(g: Game, p: Player, quest: string): void {
   over(g, p); const m = p.martial!, q = C.quests.get(quest), log = m.quests, r = q?.reward; m.qi.eff = m.qi.max; m.qi.cur = m.qi.max;
@@ -67,6 +72,12 @@ export function lastTick(g: Game, p: Player): void {
   const m = p.martial!, t = m.trial!, first = g.npcs.get(PILGRIMS[0]!.id), joined = t.joined ?? 1;
   const spot = PILGRIMS.slice(0, joined).map((x) => g.npcs.get(x.id)).find((s) => !!s && !t.out?.includes(s.id)) ?? first;
   if (!spot || m.faint || p.away || p.gone || p.x !== spot.x || p.y !== spot.y || m.qi.cur < m.qi.max * LAST_OUT) { lose(g, p); return; }
+  if (t.all) {
+    // all at once: none of them tires, and there is no holding out
+    m.qi.cur = Math.max(0, m.qi.cur - Math.ceil(m.qi.max * ALL_HIT)); if (g.time % 2) g.emit({ to: p.id, text: tr(LAST_ALL_HITS[Math.floor(g.rand() * LAST_ALL_HITS.length)]!) });
+    for (const x of PILGRIMS) { const his = g.npcs.get(x.id)!.m ??= npcMartial(C.npcs.get(x.id)!); delete his.faint; his.qi.eff = his.qi.cur = his.qi.max; his.fight = { target: p.id, kill: false }; }
+    m.fight ??= { target: PILGRIMS[0]!.id, kill: false }; if (m.qi.cur < m.qi.max * LAST_OUT) lose(g, p); return;
+  }
   // (he who gave in is written down: a body put away is made anew at the next heartbeat)
   for (const x of PILGRIMS.slice(0, joined)) if (!t.out?.includes(x.id) && !standing(g, x.id)) { (t.out ??= []).push(x.id); if (m.fight?.target === x.id) delete m.fight; const s = g.npcs.get(x.id)!; delete s.m; g.emit({ to: p.id, text: tr(x.yields) }); }
   const up = lastFoes(g, p), monk = PILGRIMS[3]!.id;

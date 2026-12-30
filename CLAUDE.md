@@ -27,7 +27,7 @@ This file holds the rules. The details are in docs/; read the one you need befor
   the main line is 《長生問》 (six chapters), after it 《後來的人》 (seven, without a fight), and 《長生錄》 (data/longlife.ts) gathers a line from each story that speaks to it.
 - **主線** (owner 2026-12-29/30; data/mainline.ts, docs/content.md): one was a 天才武痴, matchless and one step short; the old man on 雲臺峰 asked 「你修了一生，到底悟了什麼？悟空悟了，你卻沒有」, one fell, and wakes at 青石鎮 with nothing, to walk the road
   again and look at people. The dying are asked 「你這一生，為的是什麼？」 at the end of a chapter's dream (data/lives.ts: they answer outright, from what they did, as great as they were). Last, one climbs up, says what one understood, stands against the four
-  pilgrims, and chooses: 是, the character is wiped away; 否, back to 青石鎮 (data/laststep.ts). A story that touches the theme gets a line in 《長生錄》, and so carries it on.
+  pilgrims (more than 40 of the dying must have been asked, or they come all at once and one always loses), and chooses: 是, the character is wiped away; 否, back to 青石鎮 (data/laststep.ts). A story that touches the theme gets a line in 《長生錄》, and so carries it on.
 - 凡人篇: 《三俠五義》, 唐傳奇, 《水滸傳》, 《三國演義》; 修仙篇: 《西遊記》, 《封神演義》; beasts from 《山海經》; side stories from any
   classical novel, and side errands may cross over. One timeless 江湖, no forced chronology.
 - Episodes follow the originals. A two-sided one gets two opposed errands (`against`); 正 and 邪 are two ways, neither the bad one.

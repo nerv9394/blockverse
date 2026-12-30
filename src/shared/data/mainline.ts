@@ -26,7 +26,7 @@ export const MAIN_PARTS: MainPart[] = [
   { id: "hou", name: "六・後來的人", aim: UP },
   { id: "zui", name: "七・最後一步", aim: UP },
   // (on the page when all of it is lived through)
-  { id: "done", name: "走完了", aim: "那句話你答過了，四位也打過了。最後一步踏不踏，白衣老人說，都不算輸。" },
+  { id: "done", name: "走完了", aim: "那句話你答過了，四位也打過了。最後一步踏不踏，你自己想。" },
 ];
 export const MAIN_STEPS: MainStep[] = [
   { id: "wake", part: "wu", name: "先活下來", want: { quest: "cs-yikouqi" },

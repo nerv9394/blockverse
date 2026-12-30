@@ -98,3 +98,7 @@ const SPAN: Record<string, [number, number]> = { "p-mu": [0.42, 0.88], "p-hl1": 
 const ACROSS_AT: Record<string, number> = { "p-daoshi": 0.54, "p-dian": 0.45, "p-gai": 0.45, "p-gong": 0.61, "p-guan": 0.46, "p-gui": 0.42, "p-hl1": 0.45, "p-hl3": 0.45, "p-hl4": 0.54, "p-hl6": 0.61, "p-hl7": 0.35, "p-nv": 0.56, "p-she": 0.55, "p-shusheng": 0.43, "p-xia": 0.55, "p-xian": 0.55, "p-zei": 0.54, "p-zhou": 0.45 };
 export const acrossOf = (p: Picture): number => ACROSS_AT[p] ?? 0.5;
 export const spanOf = (p: Picture): [number, number] => SPAN[p] ?? [0.41, 0.89];
+
+/** Those who have a great picture of their own (tools/ink/greats.py), by the name in Chinese. */
+const GREAT: Record<string, string> = { 呂布: "lvbu", 關羽: "guanyu", 張飛: "zhangfei", 趙雲: "zhaoyun", 哪吒: "nezha", 孫悟空: "xingzhe", 萬丈高的悟空: "xingzhe", 秦瓊: "qinqiong", 尉遲恭: "yuchi" };
+export const greatOf = (name: string): `h-${string}-m` | undefined => (GREAT[name] ? `h-${GREAT[name]}-m` : undefined);

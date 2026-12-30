@@ -16,7 +16,7 @@ import { chapterOf, storySoFar, wayTo, whomToAsk } from "../shared/rules/whom.js
 import { QUEST_WORDS } from "../shared/data/quests.js";
 import { inRing, ringAt } from "../shared/rules/melee.js";
 import { ARRAYS, ARRAY_BUTTON, ARRAY_NAME, arrayClash } from "../shared/array.js";
-import { whoOf } from "./sights.js";
+import { greatOf, whoOf } from "./sights.js";
 import { closePad, markOf, openPad, padOpen } from "./pad.js";
 import type { Fx } from "../shared/data/looks.js";
 import type { SkillDef } from "../shared/skills.js";
@@ -297,7 +297,7 @@ function duelTick(): void {
     // what each fights with: the art he strikes by, and those he blocks and steps aside by
     const artsOf = (f: Fighter): string => { const b = attackBasic(f), nm = (id: string) => C.skills.get(f.m.enabled[id] ?? "")?.name; const s = sigilOn(game, f.m); return [s ? tr("符 {0}", tr(s.def.name)) : "", b ? tr("攻 {0}", nm(b.id) ?? b.name) : "", nm("parry") ? tr("守 {0}", nm("parry")) : "", nm("dodge") ? tr("身 {0}", nm("dodge")) : ""].filter(Boolean).join("　"); };
     drawArena({ name: p.character!.name, pic: heroPic(p), share: duel.mine, word: tr("氣 {0}　內 {1}", `${Math.max(0, Math.floor(m.qi.cur))}${m.qi.max < 10_000 ? `/${m.qi.max}` : ""}`, Math.floor(m.neili)), form: mine, beats: !!mine && !!his && BEATS[mine] === his, down: !!m.faint, ap: m.ap ?? 40, pace: paceOf(mate), arts: artsOf(mate), ...(mates ? { more: mates } : {}) },
-      { name: npc?.s.as ?? npc?.def.name ?? foe.name, pic: who?.character ? heroPic(who) : sage || npc?.def.tags?.includes("大聖") ? "h-dasheng-m" : `p-${whoOf({ ...(npc?.def ?? C.npcs.get(foe.id)!), ...(npc?.s.as ? { name: npc.s.as } : {}) })}`, share: duel.his, word: healthWord(foe.m.qi), form: his, beats: !!mine && !!his && BEATS[his] === mine, windup: !!foe.m.windup, down: !!foe.m.faint, ap: foe.m.ap ?? 40, pace: paceOf(foe), arts: artsOf(foe), side: team.get(foe.id), ...(foes && !ring.length ? { more: foes } : {}) }, list, foe.id, (id) => { const f = game.fighter(id); return !!f && !f.m.faint && !game.npcs.get(id)?.dead; }); newBeat = false;
+      { name: npc?.s.as ?? npc?.def.name ?? foe.name, pic: who?.character ? heroPic(who) : sage || npc?.def.tags?.includes("大聖") ? "h-dasheng-m" : greatOf(npc?.s.as ?? npc?.def.name ?? foe.name) ?? `p-${whoOf({ ...(npc?.def ?? C.npcs.get(foe.id)!), ...(npc?.s.as ? { name: npc.s.as } : {}) })}`, share: duel.his, word: healthWord(foe.m.qi), form: his, beats: !!mine && !!his && BEATS[his] === mine, windup: !!foe.m.windup, down: !!foe.m.faint, ap: foe.m.ap ?? 40, pace: paceOf(foe), arts: artsOf(foe), side: team.get(foe.id), ...(foes && !ring.length ? { more: foes } : {}) }, list, foe.id, (id) => { const f = game.fighter(id); return !!f && !f.m.faint && !game.npcs.get(id)?.dead; }); newBeat = false;
     paperBtn.hidden = !(m.skills[SIGIL_ART]?.lv) || !p.inventory[SIGIL_PAPER] || !!p.dream && p.dream.page !== 0 || !!sage; if (paperBtn.hidden && padOpen()) closePad(); paperBtn.textContent = tr("符"); paperBtn.classList.toggle("on", !!sigilOn(game, m));
     return;
   }

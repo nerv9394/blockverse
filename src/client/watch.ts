@@ -6,6 +6,7 @@ import type { Fighter_, Watch } from "../shared/data/watch.js";
 import type { NpcDef } from "../shared/npcs.js";
 import { t as tr } from "../shared/i18n.js";
 import { dreamLight } from "./daylight.js";
+import { greatOf } from "./sights.js";
 
 const ORDER: Form[] = ["gang", "kuai", "qiao"], TONES: Side[] = ["me", "x2", "x4"];
 let shut: (() => void) | undefined;
@@ -42,7 +43,7 @@ export function watchBout(w: Watch, done: () => void, leave: () => void): void {
     const lead = against[0]!; if (lead !== first || foe !== was) { first = lead; was = foe; openArena(); }
     const idOf = (x: string): string => (x === lead ? "me" : x), one = (x: string, side: Side, tone: Side): One => { const f = man.get(x)!; return { id: idOf(x), name: tr(f.name), side, tone, share: left[x] ?? 1, at: side === "foe" ? "me" : foe, down: down.has(x), windup: x === by && !!way, gear: gear(f), ...(x === by && way ? { way } : {}), wayWord: "", light: false, ...(f.horse ? { mount: "horse" as const } : {}) }; };
     const l = man.get(lead)!, h = man.get(foe)!;
-    drawArena({ name: tr(l.name), pic: l.sage ? "h-dasheng-m" : l.pic && `p-${l.pic}`, share: left[lead] ?? 1, word: "", down: down.has(lead), ...(against.length > 1 ? { more: against.length - 1 } : {}) }, { name: tr(h.name), pic: h.sage ? "h-dasheng-m" : h.pic && `p-${h.pic}`, share: left[foe] ?? 1, word: "", down: down.has(foe) }, [...against.map((x, i) => one(x, "me", TONES[i % 3]!)), one(foe, "foe", "foe")], foe);
+    drawArena({ name: tr(l.name), pic: l.sage ? "h-dasheng-m" : greatOf(l.name) ?? (l.pic && `p-${l.pic}`), share: left[lead] ?? 1, word: "", down: down.has(lead), ...(against.length > 1 ? { more: against.length - 1 } : {}) }, { name: tr(h.name), pic: h.sage ? "h-dasheng-m" : greatOf(h.name) ?? (h.pic && `p-${h.pic}`), share: left[foe] ?? 1, word: "", down: down.has(foe) }, [...against.map((x, i) => one(x, "me", TONES[i % 3]!)), one(foe, "foe", "foe")], foe);
   };
   /** Two armies, seen from the masthead or the wall. */
   const host = (t: Watch["turns"][number], struck: boolean): void => {

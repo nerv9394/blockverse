@@ -557,3 +557,5 @@ html[lang="en"] .stat { flex-wrap: wrap; padding-top: 14px; } html[lang="en"] .s
 /* the drum of 梁夫人 */
 .drumbeat { position: absolute; z-index: 4; left: 0; right: 0; top: 60px; text-align: center; font: 400 64px/1 var(--brush); color: var(--cinnabar); pointer-events: none; animation: drumbeat .9s ease-out both; } html[lang="en"] .drumbeat { font-size: 44px; } @keyframes drumbeat { 0% { opacity: 0; transform: scale(1.7); } 18% { opacity: .85; transform: scale(1); } 100% { opacity: 0; transform: scale(.96); } }
 .watch .arena.shaken .ring2 { animation: shaken .28s ease-out; } @keyframes shaken { 0%, 100% { transform: none; } 30% { transform: translateY(3px); } 60% { transform: translateY(-2px); } } @media (prefers-reduced-motion: reduce) { .watch .arena.shaken .ring2 { animation: none; } } body.duel.war .watch .arena { flex: 0 0 clamp(230px, 46%, 400px); }
+/* they face each other */
+.pic.foe.own canvas { transform: scaleX(-1); }

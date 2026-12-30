@@ -931,14 +931,14 @@ export const WATCHES: Record<string, Watch> = {
     hour: 345, foe: "niu",
     folk: [
       { id: "niu", name: "牛魔王", pic: "dao", weapon: { name: "混鐵棍", kind: "staff", damage: 70 }, head: "horns", plate: 2 },
-      { id: "wukong", name: "孫悟空", pic: "xia", weapon: { name: "如意金箍棒", kind: "staff", damage: 80 }, sage: true },
+      { id: "wukong", name: "孫悟空", pic: "xia", weapon: { name: "如意金箍棒", kind: "staff", damage: 80 }, head: "band", plate: 0 },
       { id: "bajie", name: "豬八戒", pic: "dao", weapon: { name: "九齒釘鈀", kind: "staff", damage: 45 }, head: "band", plate: 0 },
       { id: "tiane", name: "天鵝", pic: "qin", beast: true, wings: true },
       { id: "dongqing", name: "海東青", pic: "qin", beast: true, wings: true },
       { id: "huangying", name: "黃鷹", pic: "qin", beast: true, wings: true },
       { id: "wufeng", name: "烏鳳", pic: "qin", beast: true, wings: true },
       { id: "bainiu", name: "大白牛", pic: "shou", head: "horns", beast: true },
-      { id: "juren", name: "萬丈高的悟空", pic: "xia", weapon: { name: "像鐵柱的棒", kind: "staff", damage: 95 }, sage: true },
+      { id: "juren", name: "萬丈高的悟空", pic: "xia", weapon: { name: "像鐵柱的棒", kind: "staff", damage: 95 }, head: "band", plate: 0 },
       { id: "nezha", name: "哪吒", pic: "xia", weapon: { name: "火尖槍", kind: "spear", damage: 55 }, head: "band", plate: 0, charm: true },
     ],
     turns: [

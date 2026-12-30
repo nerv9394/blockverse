@@ -15,9 +15,9 @@ Keep these the same in every chunk. Slots {0} {1} stay; $N $n $l (fight texts) s
 - 兵馬 troops · 攻城 siege · 守城 hold the walls · 士氣 morale · 糧草 provisions
 
 ## The body
-- 精 Essence (short Ess) · 氣 Vitality (Vit) · 神 Spirit (Spi) · 內力 Inner Force (In) · 真元 True Qi (TQ)
-- 經驗 experience · 潛能 potential · 武功 martial arts · 技藝 crafts · 絕招 special move · 加力 force (add force) · 運氣 channel qi
-- 打坐 meditate · 吐納 breathe (breathing exercise) · 激發 enable · 練功 practise · 學 learn
+- 精 Stamina · 氣 Health · 神 Focus · 內力 Qi · 真元 True Qi (owner 2026-12-30: one Chinese character says it, one English word often does not. So a label says what it does, in words any player of games knows: 去 Travel, 動手 Gather & make, 休養 Recover, 練功 Train, 任務 Quests, 差事 Jobs, 運氣 Regain health, 加力 Hit harder, 逃走 Run away, 剛快巧 Heavy, Quick, Feint, 比試 Spar, 交差 Hand in. What a text says of a button must be the button's own words)
+- 經驗 experience · 潛能 potential · 武功 martial arts · 技藝 crafts · 絕招 special move · 加力 hit harder · 運氣 regain health
+- 打坐 meditate · 吐納 breathe (breathing exercise) · 激發 enable · 練功 train · 學 learn
 - ranks: 不入流 Unranked, 三流 Third-rate, 二流 Second-rate, 一流 First-rate, 宗師 Grandmaster
 - realms: 煉氣 Qi Refining, 築基 Foundation Building, 金丹 Golden Core, 元嬰 Nascent Soul, 化神 Spirit Transformation,
   渡劫 Tribulation Crossing, 飛升 Ascension; stages 初期 early, 中期 middle, 後期 late, 大圓滿 perfected

@@ -546,3 +546,5 @@ body.duel .watch .arena { flex: 0 0 clamp(210px, 42%, 380px); } .watch .arena :i
 .watch .arena .card { min-height: 0; } .watch .arena .card.foe { display: block; }
 /* seen from inside a tent: shadows upon the cloth, thrown by the fires outside */
 .watch.shade .ring2 { background: radial-gradient(ellipse at 50% 78%, #e9c98a55, transparent 70%); } .watch.shade .ring2 canvas.field { filter: grayscale(1) brightness(.35) blur(2.6px); opacity: .62; } .watch.shade .ring2 .pic { display: none; } .watch.shade .struckword { display: none; }
+/* English: the gauges by their whole names, above the figures (owner 2026-12-30: one English word often does not tell what a Chinese character does) */
+html[lang="en"] .stat { flex-wrap: wrap; padding-top: 14px; } html[lang="en"] .stat em { position: absolute; left: 0; top: 0; font-size: 12px; line-height: 14px; font-weight: 600; } html[lang="en"] .stat i::after { left: 0; right: auto; text-align: left; top: 13px; }

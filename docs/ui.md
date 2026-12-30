@@ -418,3 +418,5 @@ The second step shows all ten peoples in ink, five by two (`askRace`, pictures h
 - First in 任務 and in 指引; an ochre flag on the maps (`em`); the typed word 主線 / mainline. Within the first town and below 3000 經驗 the black button leads there, after what is in hand; farther off it is a place on the great map, not a ride.
 
 - 主線 page (2026-12-30): what to do next (➤) stands first, then what the step is about, then the aim of it all. At the foot it was below the fold on a phone.
+
+- English labels (owner 2026-12-30: 「一個中文字可以代表，但英文一個英文字有時很難明白」): a label says what it does, in words any player of games knows, never a word-for-word rendering (去 Travel, 動手 Gather & make, 休養 Recover, 練功 Train, 任務 Quests; 精氣神內 Stamina, Health, Focus, Qi, whole, above the figures). Where a button needs more than the word, the dictionary has 「word（鈕）」 (`onButton`): Meditate: build qi. The list is in i18n/en.glossary.md; tested.

@@ -404,7 +404,7 @@ export function parse(input: string, player: string, at: { x: number; y: number 
     case "haggle": return rest ? { kind: "action", action: { type: "haggle", player, target: rest, op: "start" } } : { kind: "error", message: tr("跟誰講價？例如 講價楊老闆") };
     case "stance": {
       const w = rest.trim().toLowerCase();
-      const form = /剛|刚|gang|hard/.test(w) ? "gang" : /快|kuai|quick|fast/.test(w) ? "kuai" : /巧|qiao|feint|trick/.test(w) ? "qiao" : null;
+      const form = /剛|刚|gang|hard|heavy/.test(w) ? "gang" : /快|kuai|quick|fast/.test(w) ? "kuai" : /巧|qiao|feint|trick/.test(w) ? "qiao" : null;
       return { kind: "action", action: { type: "stance", player, form } };
     }
     case "sleep":

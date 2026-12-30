@@ -3853,6 +3853,8 @@ function sec(label: string, chips: Chip[]): Chip[] { return chips.length ? [{ la
 /** A smaller title within a part: all on the one page (owner 2026-12-28: 「學技不用分開兩頁，在同頁分類」). */
 function mid(label: string, chips: Chip[]): Chip[] { return chips.length ? [{ label, cls: "mid", onTap: () => {} }, ...chips] : []; }
 
+/** A word on a button that needs more said in another language than in Chinese (owner 2026-12-30: 「一個中文字可以代表，但英文一個英文字有時很難明白」): the line 「word（鈕）」 of the dictionary, if there is one. */
+const onButton = (w: string): string => { const k = `${w}（鈕）`, t = tr(k); return t === k ? tr(w) : t; };
 /** 動手: what your hands can do where you stand (pick up, search, fish, dig), and what you can make. */
 function handChips(): void {
   const p = me(), m = p.martial!;
@@ -3971,8 +3973,8 @@ function practiceChips(): void {
   const keep = (line: string) => () => { run(line); menuTitle = tr("練功"); practiceChips(); };
   const inner: Chip[] = [];
   if (effLevel(m, "force") >= 1) {
-    inner.push({ label: tr("打坐"), onTap: keep(`dazuo ${Math.max(10, Math.floor(m.qi.cur * 0.6))}`) });
-    inner.push({ label: tr("吐納"), onTap: keep(`tuna ${Math.max(10, Math.floor(m.jing.cur * 0.6))}`) });
+    inner.push({ label: onButton("打坐"), onTap: keep(`dazuo ${Math.max(10, Math.floor(m.qi.cur * 0.6))}`) });
+    inner.push({ label: onButton("吐納"), onTap: keep(`tuna ${Math.max(10, Math.floor(m.jing.cur * 0.6))}`) });
   }
   if (m.cultivator && C.realms.list()[(m.realm ?? 0) + 1]) inner.push({ label: tr("突破"), cls: m.maxNeili >= C.realms.list()[(m.realm ?? 0) + 1].need ? "primary" : undefined, onTap: breakThrough });
   if (m.busy) inner.push({ label: tr("停"), cls: "fight", onTap: keep("halt") });

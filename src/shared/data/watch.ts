@@ -31,12 +31,12 @@ export interface WatchTurn {
   /** How much each has left after it, of 1. */
   left?: Record<string, number>;
 }
-export interface Watch { /** Seen only as shadows upon the cloth of a tent. */ shade?: boolean; /** The minute of the day it is there; none: broad day. */ hour?: number; foe: string; folk: Fighter_[]; turns: WatchTurn[]; /** What comes after it, up to the chapter's own small deed. */ end: string }
+export interface Watch { /** The ground it is fought on (tools/ink/stage.py); none: by the water. */ at?: "ridge" | "gate" | "camp" | "yard"; /** Seen only as shadows upon the cloth of a tent. */ shade?: boolean; /** The minute of the day it is there; none: broad day. */ hour?: number; foe: string; folk: Fighter_[]; turns: WatchTurn[]; /** What comes after it, up to the chapter's own small deed. */ end: string }
 
 const horse = true;
 export const WATCHES: Record<string, Watch> = {
   "sanguo:三英戰呂布": {
-    foe: "lvbu",
+    at: "gate", foe: "lvbu",
     folk: [
       { id: "lvbu", name: "呂布", pic: "jiang", weapon: { name: "方天畫戟", kind: "spear", damage: 60 }, head: "trident", plate: 2, horse },
       { id: "wuanguo", name: "武安國", pic: "bing", weapon: { name: "鐵錘", kind: "hammer", damage: 40 }, head: "helmet", plate: 1, horse },
@@ -95,7 +95,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "鼓聲停了。沒有人說話，也沒有人敢出去看。你低下頭，那杯酒就在你面前。",
   },
   "sanguo:斬顏良誅文醜": {
-    foe: "yanliang",
+    at: "camp", foe: "yanliang",
     folk: [
       { id: "yanliang", name: "顏良", pic: "jiang", weapon: { name: "大刀", kind: "blade", damage: 50 }, head: "plume", plate: 2, horse: true },
       { id: "songxian", name: "宋憲", pic: "bing", weapon: { name: "長槍", kind: "spear", damage: 25 }, head: "helmet", plate: 1, horse: true },
@@ -124,7 +124,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "後來他知道哥哥在哪裡了，去辭行，曹公躲著不見。他就把送他的金銀一樣一樣封好，只帶了舊人、舊行李，出北門去了。你被派去看那間空屋子，桌上放著漢壽亭侯的印。",
   },
   "sanguo:過五關斬六將": {
-    foe: "guanyu",
+    at: "gate", foe: "guanyu",
     folk: [
       { id: "guanyu", name: "關羽", pic: "jiang", weapon: { name: "青龍偃月刀", kind: "blade", damage: 60 }, head: "band", plate: 1, horse: true },
       { id: "kongxiu", name: "孔秀", pic: "bing", weapon: { name: "長槍", kind: "spear", damage: 25 }, head: "helmet", plate: 1, horse: true },
@@ -158,7 +158,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "後來有三個使者先後追來，都拿著曹公的公文：沿路關隘，不許攔阻。只是遲了一點。今天你又趕著空車，經過第一座關。",
   },
   "sanguo:葭萌關夜戰馬超": {
-    foe: "machao",
+    at: "gate", foe: "machao",
     folk: [
       { id: "machao", name: "馬超", pic: "jiang", weapon: { name: "長槍", kind: "spear", damage: 55 }, head: "plume", plate: 2, horse: true },
       { id: "zhangfei", name: "張飛", pic: "jiang", weapon: { name: "丈八蛇矛", kind: "spear", damage: 55 }, head: "band", plate: 1, horse: true },
@@ -184,7 +184,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "誰也沒有贏誰。主公在陣前喊：「馬孟起，你收兵歇息，我不趕你。」後來馬超投了主公。那兩個人做了一輩子的同事，聽說再也沒有打過。火把一枝一枝熄了，你手裡還剩一枝，沒有點過。",
   },
   "shuihu:景陽岡打虎": {
-    hour: 1100, foe: "hu",
+    at: "ridge", hour: 1100, foe: "hu",
     folk: [
       { id: "hu", name: "吊睛白額大蟲", pic: "shou", beast: true },
       { id: "wusong", name: "武松", pic: "xia", weapon: { name: "哨棒", kind: "staff", damage: 20 }, head: "band", plate: 0 },
@@ -215,7 +215,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "他自己也沒有力氣了，坐在青石上想：要是再跳出一隻來，怎麼打得過？這時候，你們兩個披著虎皮的，從草裡站了起來。「啊呀！我這回完了！」他說。那天是你們扶他下岡的。那塊青石頭，太陽曬了一天，還是暖的。",
   },
   "shuihu:醉打蔣門神": {
-    foe: "jiang",
+    at: "yard", foe: "jiang",
     folk: [
       { id: "jiang", name: "蔣門神", pic: "dao", head: "band", plate: 0 },
       { id: "wusong", name: "武松", pic: "xia", head: "band", plate: 0 },
@@ -237,7 +237,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "蔣門神躺在地上，答應了三件事：把店還給人，賠不是，連夜離開。從那天起，快活林的酒客都喜歡學武二爺走路。你站在門口看，誰是裝的，誰是真的醉了，一眼就看得出來。",
   },
   "xiyou:大戰二郎神": {
-    foe: "erlang",
+    at: "ridge", foe: "erlang",
     folk: [
       { id: "erlang", name: "二郎神", pic: "jiang", weapon: { name: "三尖兩刃刀", kind: "blade", damage: 70 }, head: "crown", plate: 2 },
       { id: "dasheng", name: "齊天大聖", pic: "xia", weapon: { name: "如意金箍棒", kind: "staff", damage: 80 }, sage: true },
@@ -275,7 +275,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "窗子對，門對，神像也對。就是後面豎著一根旗竿。二郎神看見就笑了：「我只見過廟宇，沒見過旗竿豎在後面的。等我先搗窗子，後踢門！」那廟「呼」的一聲就不見了。你後來一直想不通，換了是你，那根尾巴該放在哪裡才好？",
   },
   "shuoyue:槍挑小梁王": {
-    foe: "chaigui",
+    at: "camp", foe: "chaigui",
     folk: [
       { id: "chaigui", name: "小梁王柴桂", pic: "jiang", weapon: { name: "金背大砍刀", kind: "blade", damage: 50 }, head: "crown", plate: 2, horse: true },
       { id: "yuefei", name: "岳飛", pic: "jiang", weapon: { name: "瀝泉槍", kind: "spear", damage: 50 }, head: "band", plate: 0, horse: true },
@@ -297,7 +297,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "張邦昌喊拿下，喊斬。滿場的武舉都叫了起來。宗大人一拍桌子：「放他走！」五匹馬一陣風似的出了城門。沒有人中狀元。你收拾桌子，那盒印泥還開著，紅紅的。",
   },
   "sanguo:轅門射戟": {
-    foe: "jiling",
+    at: "camp", foe: "jiling",
     folk: [
       { id: "jiling", name: "紀靈", pic: "jiang", weapon: { name: "三尖兩刃刀", kind: "blade", damage: 50 }, head: "helmet", plate: 2 },
       { id: "zhangfei", name: "張飛", pic: "jiang", weapon: { name: "長劍", kind: "sword", damage: 30 }, head: "band", plate: 0 },
@@ -322,7 +322,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "那天誰也沒有打仗。人都散了，你一個人去把戟拔出來，回頭望望帳子，忽然想再走一遍。",
   },
   "sanguo:戰長沙": {
-    foe: "guanyu",
+    at: "gate", foe: "guanyu",
     folk: [
       { id: "guanyu", name: "關羽", pic: "jiang", weapon: { name: "青龍偃月刀", kind: "blade", damage: 60 }, head: "band", plate: 1, horse: true },
       { id: "huang", name: "黃忠", pic: "lao", weapon: { name: "大刀", kind: "blade", damage: 55 }, head: "helmet", plate: 2, horse: true },
@@ -349,7 +349,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "昨天那一刀，今天還了。太守大怒，要斬老將軍，一條叫魏延的大漢殺進來，救了他，城也開了。這些都是別人的事。你回到城頭，拿起老將軍的弓，沒有搭箭。",
   },
   "sanguo:馬超大戰潼關": {
-    foe: "machao",
+    at: "gate", foe: "machao",
     folk: [
       { id: "machao", name: "馬超", pic: "jiang", weapon: { name: "長槍", kind: "spear", damage: 55 }, head: "plume", plate: 2, horse: true },
       { id: "yujin", name: "于禁", pic: "jiang", weapon: { name: "大刀", kind: "blade", damage: 35 }, head: "helmet", plate: 1, horse: true },
@@ -382,7 +382,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "打不過，丞相就去跟韓遂聊天，又送去一封自己塗塗改改的信。馬超看了，不信韓遂了，二十萬人敗在一封信上。仗打完了，你回去看那棵樹，槍眼還在。",
   },
   "shuoyue:高寵挑滑車": {
-    foe: "wuzhu",
+    at: "ridge", foe: "wuzhu",
     folk: [
       { id: "wuzhu", name: "金兀朮", pic: "jiang", weapon: { name: "金雀斧", kind: "hammer", damage: 55 }, head: "plume", plate: 2, horse: true },
       { id: "gaochong", name: "高寵", pic: "jiang", weapon: { name: "碗口粗的虎頭槍", kind: "spear", damage: 70 }, head: "helmet", plate: 1, horse: true },
@@ -415,7 +415,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "夜裡，你跟他的兄弟們下去，把他背了回來，元帥哭了很久。你還在這裡，守著那輛車，跟人家講，是馬，不是他。常有年輕人來，看著那輛車，捲起袖子。",
   },
   "xiyou:三打白骨精": {
-    foe: "wukong",
+    at: "ridge", foe: "wukong",
     folk: [
       { id: "wukong", name: "孫悟空", pic: "xia", weapon: { name: "如意金箍棒", kind: "staff", damage: 80 }, head: "band", plate: 0 },
       { id: "popo", name: "老婆婆", pic: "fu", weapon: { name: "竹杖", kind: "staff", damage: 5 }, head: "band", plate: 0 },
@@ -466,7 +466,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "你跟在他後面走回去，腿都軟了。河又靜下來，水還有一點點紅。後來你一個人回來，找他忘了的鞋，坐在石頭上，把鞋子脫了。",
   },
   "sanguo:太史慈酣鬥小霸王": {
-    foe: "sunce",
+    at: "ridge", foe: "sunce",
     folk: [
       { id: "sunce", name: "孫策", pic: "jiang", weapon: { name: "長槍", kind: "spear", damage: 50 }, head: "plume", plate: 2, horse: true },
       { id: "taishi", name: "太史慈", pic: "jiang", weapon: { name: "長槍", kind: "spear", damage: 50 }, head: "helmet", plate: 1, horse: true },
@@ -494,7 +494,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "兩邊的大隊人馬都到了，才把他們分開。再後來太史慈歸了孫策，孫策解開他的繩子，問：「神亭那時候，你要是捉到我，會怎麼樣？」「那可不知道。」兩個人大笑。他們在草地上滾過的地方，壓出了一個圓，一直不長草。",
   },
   "sanguo:宛城典韋死戰": {
-    hour: 1300, foe: "bing",
+    at: "camp", hour: 1300, foe: "bing",
     folk: [
       { id: "bing", name: "張繡的兵", pic: "bing", weapon: { name: "長槍", kind: "spear", damage: 22 }, head: "helmet", plate: 1 },
       { id: "bing2", name: "張繡的兵", pic: "bing", weapon: { name: "長槍", kind: "spear", damage: 22 }, head: "helmet", plate: 1 },
@@ -523,7 +523,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "曹公就在那一陣子裡跑掉了。後來他祭典韋，哭著說：「我折了長子、愛侄，都沒有這麼痛，獨獨哭典韋。」今天營寨早就沒有了，變成了市集。你走到從前寨門那個地方，人來人往。",
   },
   "shuihu:棒打洪教頭": {
-    hour: 1300, foe: "hong",
+    at: "yard", hour: 1300, foe: "hong",
     folk: [
       { id: "hong", name: "洪教頭", pic: "dao", weapon: { name: "桿棒", kind: "staff", damage: 25 }, head: "band", plate: 0 },
       { id: "lin", name: "林沖", pic: "xia", weapon: { name: "桿棒", kind: "staff", damage: 25 }, head: "band", plate: 0 },
@@ -629,7 +629,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "困了四十八天，有人貪錢，教他們挖開一條老河道，跑了。夫人沒有慶功，她上了一本奏章，說元帥放走了敵人，請朝廷罰他。罰自己丈夫的，你只見過這一個。那面鼓後來留在江邊。你老了，走過去，鼓皮上落了一層灰。",
   },
   "sanguo:官渡之戰": {
-    hour: 1380, foe: "wuchao",
+    at: "camp", hour: 1380, foe: "wuchao",
     folk: [
       { id: "wuchao", name: "烏巢守軍" },
       { id: "cao", name: "曹公的五千人" },
@@ -687,7 +687,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "他是諸葛亮的岳父。女婿走的時候囑咐過，有個東吳大將會迷在這裡，不要帶他出來。「老夫一生好善，不忍心。」都督下馬拜了他，退了兵。那些石頭還在江邊，大水沖了又沖，聽說一堆也沒有少。",
   },
   "shuihu:三打祝家莊": {
-    foe: "sunli",
+    at: "gate", foe: "sunli",
     folk: [
       { id: "sunli", name: "孫立", pic: "jiang", weapon: { name: "鐵槍", kind: "spear", damage: 40 }, head: "helmet", plate: 2, horse: true },
       { id: "shixiu", name: "石秀", pic: "xia", weapon: { name: "長槍", kind: "spear", damage: 32 }, head: "band", plate: 0, horse: true },
@@ -717,7 +717,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "欒教師也沒有回來。聽說宋江後來嘆了一口氣：「可惜了欒廷玉那個好漢。」胖大嫂走以前來找你，塞給你一袋米，沒有說話。莊子沒有了，門樓還在。你有時候會站上去望一望。",
   },
   "fengshen:牧野之戰": {
-    hour: 345, foe: "shang",
+    at: "camp", hour: 345, foe: "shang",
     folk: [
       { id: "shang", name: "紂王的七十萬人" },
       { id: "zhou", name: "周兵" },
@@ -776,7 +776,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "四爺把他倒扛在肩上，像扛一條大魚，一邊走，一邊自己掉眼淚。五爺醒來，五個人都在，沒有一個罵他。過了好久，他說：「水好冷。」你把橋修好了。四爺還是愛待在水裡，好幾天才冒出來一次。",
   },
   "suitang:李元霸錘震四平山": {
-    foe: "yuanba",
+    at: "ridge", foe: "yuanba",
     folk: [
       { id: "yuanba", name: "李元霸", pic: "jiang", weapon: { name: "八百斤的雙錘", kind: "hammer", damage: 90 }, head: "band", plate: 1, horse: true },
       { id: "fanwang", name: "十八路反王" },
@@ -806,7 +806,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "打完了，他問你：「他們怎麼一打就壞掉了？」你說，人打壞了，修不好的。他想了很久。回去的路上，天黑下來，雷老是在他頭上響。「天，你欺負我！」你來不及拉住他，錘已經丟上去了，丟得好高好高。他才十二歲。",
   },
   "suitang:秦王三鞭換兩鐧": {
-    foe: "yuchi",
+    at: "camp", foe: "yuchi",
     folk: [
       { id: "yuchi", name: "尉遲恭", pic: "jiang", weapon: { name: "鋼鞭", kind: "whip", damage: 50 }, head: "helmet", plate: 2, horse: true },
       { id: "qin", name: "秦瓊", pic: "jiang", weapon: { name: "雙鐧", kind: "staff", damage: 45 }, head: "helmet", plate: 2, horse: true },
@@ -866,7 +866,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "水裡有人喊：「公覆在此！」韓當聽出了他的聲音，把他拉上船，脫下自己的袍子給他裹上。你們贏了。大家喝了三天的酒，你一個人又回到江邊。靴子，鼓，寫了一半的信，都還在往下漂。",
   },
   "sanguo:七擒孟獲": {
-    foe: "shu",
+    at: "ridge", foe: "shu",
     folk: [
       { id: "shu", name: "丞相的兵" },
       { id: "man", name: "孟獲的洞丁" },
@@ -928,7 +928,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "三千匹，沒有一匹連著的出去。你趴在地上，臉對著一隻馬的眼睛，牠還活著，在看你。你把鐵環解開了，牠站了起來。後來牠跟你一起種蘆葦。這塊地，走上去，有時候還是覺得在抖。",
   },
   "xiyou:三調芭蕉扇": {
-    hour: 345, foe: "niu",
+    at: "ridge", hour: 345, foe: "niu",
     folk: [
       { id: "niu", name: "牛魔王", pic: "dao", weapon: { name: "混鐵棍", kind: "staff", damage: 70 }, head: "horns", plate: 2 },
       { id: "wukong", name: "孫悟空", pic: "xia", weapon: { name: "如意金箍棒", kind: "staff", damage: 80 }, head: "band", plate: 0 },
@@ -962,7 +962,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "洞門開了，那個夫人穿著素衣服出來，兩隻手捧著扇子，跪在地上：「求你們饒了我丈夫的命。」猴子一連搧了四十九扇，斷了火根，把扇子還給她，她一個人去修行了。你從石頭後面走出來。天上有東西掉下來，你沒有見過。",
   },
   "fengshen:四聖破陣": {
-    foe: "tongtian",
+    at: "gate", foe: "tongtian",
     folk: [
       { id: "tongtian", name: "通天教主", pic: "lao", weapon: { name: "青萍劍", kind: "sword", damage: 70 }, head: "crown", plate: 0, charm: true },
       { id: "yuanshi", name: "坐沉香輦的", pic: "lao", weapon: { name: "三寶玉如意", kind: "staff", damage: 45 }, head: "crown", plate: 0, charm: true },
@@ -992,7 +992,7 @@ export const WATCHES: Record<string, Watch> = {
     end: "他借著土遁走了。兩邊的人也走了，田還是田，四座門倒了。你一個人留在臺上等烏雲師兄，等到天黑。四個鉤子還掛在那裡，東一個，西一個，南一個，北一個。你站起來，不知道該往哪邊走。",
   },
   "sanxia:茉花村比劍": {
-    hour: 1000, foe: "zhan",
+    at: "yard", hour: 1000, foe: "zhan",
     folk: [
       { id: "zhan", name: "展昭", pic: "xia", weapon: { name: "巨闕劍", kind: "sword", damage: 50 }, head: "band", plate: 0 },
       { id: "yuehua", name: "丁月華", pic: "nv", weapon: { name: "湛盧劍", kind: "sword", damage: 48 }, head: "band", plate: 0 },

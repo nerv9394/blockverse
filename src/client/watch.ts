@@ -31,7 +31,7 @@ export function watchBout(w: Watch, done: () => void, leave: () => void): void {
   const skip = div("watchbtn", tr("跳到最後"), "button") as HTMLButtonElement; row.append(skip);
   top.append(out, dots); page.append(top, arena, text, row); document.body.append(page); document.body.classList.add("watching");
   const timers: number[] = [], later = (ms: number, f: () => void): void => { timers.push(window.setTimeout(f, ms)); }, hush = (): void => { for (const t of timers.splice(0)) window.clearTimeout(t); };
-  const man = new Map(w.folk.map((f) => [f.id, f])), left: Record<string, number> = {}, down = new Set<string>(); let first = "", foe = w.foe; if (w.shade) page.classList.add("shade");
+  const man = new Map(w.folk.map((f) => [f.id, f])), left: Record<string, number> = {}, down = new Set<string>(); let first = "", foe = w.foe; if (w.shade) page.classList.add("shade"); if (w.at) page.dataset.at = w.at;
   shut = () => { shut = undefined; hush(); closeArena(); arena.classList.remove("shaken"); dreamLight(); home.insertBefore(arena, next); page.remove(); document.body.classList.remove("watching"); };
   let step = (): void => undefined; const go = (ms: number, f: () => void): void => { step = f; later(ms, f); };
   out.onclick = (e) => { e.stopPropagation(); closeWatch(); leave(); }; skip.onclick = (e) => { e.stopPropagation(); closeWatch(); done(); }; page.onclick = () => step();

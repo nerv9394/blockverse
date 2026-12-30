@@ -567,3 +567,22 @@ body.duel:not(.war)[data-sky="night"] .watch:not(.shade) .arena { background-ima
 body:is([data-sky="day"], [data-sky="dawn"]) .watch .pic { background: radial-gradient(ellipse 46% 52% at 50% 54%, rgba(246, 245, 240, .78) 30%, rgba(246, 245, 240, .35) 70%, transparent 100%); }
 /* a shared picture fades out inside its own edge, whatever the height of the stage: no hard line at its top */
 .pic:not(.own) { top: auto; aspect-ratio: 14 / 15; -webkit-mask: radial-gradient(ellipse 50% 58% at 50% 58%, #000 45%, transparent 98%); mask: radial-gradient(ellipse 50% 58% at 50% 58%, #000 45%, transparent 98%); }
+/* the other grounds: a ridge, a pass, a camp, a courtyard */
+body.duel:not(.war) .watch:not(.shade)[data-at="ridge"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-ridge-day.webp"); }
+body.duel:not(.war)[data-sky="dawn"] .watch:not(.shade)[data-at="ridge"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-ridge-dawn.webp"); }
+body.duel:not(.war)[data-sky="dusk"] .watch:not(.shade)[data-at="ridge"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-ridge-dusk.webp"); }
+body.duel:not(.war)[data-sky="night"] .watch:not(.shade)[data-at="ridge"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-ridge-night.webp"); }
+body.duel:not(.war) .watch:not(.shade)[data-at="gate"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-gate-day.webp"); }
+body.duel:not(.war)[data-sky="dawn"] .watch:not(.shade)[data-at="gate"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-gate-dawn.webp"); }
+body.duel:not(.war)[data-sky="dusk"] .watch:not(.shade)[data-at="gate"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-gate-dusk.webp"); }
+body.duel:not(.war)[data-sky="night"] .watch:not(.shade)[data-at="gate"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-gate-night.webp"); }
+body.duel:not(.war) .watch:not(.shade)[data-at="camp"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-camp-day.webp"); }
+body.duel:not(.war)[data-sky="dawn"] .watch:not(.shade)[data-at="camp"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-camp-dawn.webp"); }
+body.duel:not(.war)[data-sky="dusk"] .watch:not(.shade)[data-at="camp"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-camp-dusk.webp"); }
+body.duel:not(.war)[data-sky="night"] .watch:not(.shade)[data-at="camp"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-camp-night.webp"); }
+body.duel:not(.war) .watch:not(.shade)[data-at="yard"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-yard-day.webp"); }
+body.duel:not(.war)[data-sky="dawn"] .watch:not(.shade)[data-at="yard"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-yard-dawn.webp"); }
+body.duel:not(.war)[data-sky="dusk"] .watch:not(.shade)[data-at="yard"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-yard-dusk.webp"); }
+body.duel:not(.war)[data-sky="night"] .watch:not(.shade)[data-at="yard"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-yard-night.webp"); }
+/* by day it takes the colour of the page, which grows warm towards evening */
+body.duel:not(.war):is([data-sky="day"], [data-sky="dawn"]) .watch:not(.shade) .arena { background-color: var(--paper); background-blend-mode: normal, multiply; }

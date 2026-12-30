@@ -29,6 +29,7 @@ for (const q of C.quests.filter((x) => "tale" in x.goal && x.id.startsWith(PRE))
       const r = g.apply({ type: "choose", player: "p", id: q.id, n }, 0); if (!m.trial) { console.log(q.id, r.message); return; }
       const foe = m.trial.npc; let t = 0;
       for (; t < 600 && m.trial; t++) {
+        if (m.trial.hush !== undefined) g.apply({ type: "last", player: "p", op: "on" }, 0);
         if (R() < EYE) {
           const f = g.fighter(foe); if (f?.m.windup && !m.answer) { const pf = C.skills.get(f.m.windup.skill)?.performs?.[f.m.windup.i]; if (pf) g.apply({ type: "answer", player: "p", how: answerOf(pf) }, 0); }
           if (!m.pfCool && R() < 0.4) { const x = performsOf(m)[0]; if (x) g.apply({ type: "perform", player: "p", name: x.p.name }, 0); } else if (m.qi.cur < m.qi.max * 0.6) g.apply({ type: "exert", player: "p", what: "heal" }, 0);

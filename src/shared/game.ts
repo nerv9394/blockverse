@@ -88,7 +88,7 @@ export type Action =
   | { type: "scene"; player: string; field: "name" | "desc" | "detail" | "undetail"; text: string; key?: string }
   /** Give up the character: it and everything carried are gone; creation starts again. */
   | { type: "retire"; player: string; confirm: string }
-  | { type: "last"; player: string; op: "say" | "yes" | "no" | "again"; text?: string; confirm?: string }
+  | { type: "last"; player: string; op: "say" | "yes" | "no" | "again" | "on"; text?: string; confirm?: string }
   /** Only a host issues this, after verifying a guest's journal (see journal.ts). */
   | { type: "admit"; player: string; name: string; character: Character; inventory: Record<string, number>; martial?: Martial }
   /** Host only (shared rooms): a member comes back with a newer copy of their own character from another branch of the

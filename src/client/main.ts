@@ -64,7 +64,7 @@ import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
 import { rumours, type Rumour } from "../shared/rules/rumour.js";
 import { threadNext } from "../shared/rules/longlife.js";
 import { LAST_ASKS, LAST_GONE, LAST_THIRD } from "../shared/data/laststep.js";
-import { lastShort, WU_MAX } from "../shared/rules/laststep.js";
+import { lastHush, lastShort, WU_MAX } from "../shared/rules/laststep.js";
 import { ALL_LIVES, LIFE_ASK, LIVES } from "../shared/data/lives.js";
 import { mainNow, mainSay, mainWays } from "../shared/rules/mainline.js";
 import { nextRoads, roadsOf } from "../shared/rules/roads.js";
@@ -3663,6 +3663,7 @@ function mainChips(): Chip[] {
     const q = C.quests.get(x.id);
     if (dareable(q) && !x.dare && !x.progress && !daredSeen.has(q.id) && (dareTerms(game, p, q, 0).odds ?? 0) > 5 && game.npcsAt(p.x, p.y).some((n) => n.def.id === q.giver)) now.unshift({ label: tr("選難度…"), cls: "primary", onTap: () => dareChips(q.id) });
   }
+  if (lastHush(p)) now.splice(0, now.length, { label: tr("聽完了，再打"), cls: "primary", onTap: () => { act({ type: "last", player: ME, op: "on" }); showMain(); } });
   if (m.last === "open" && !m.fight) now.unshift({ label: tr("最後一步…"), cls: "primary", onTap: () => lastPage() });
   else if (m.last === "back" && !m.fight && game.npcsAt(p.x, p.y).some((n) => C.quests.list().some((q) => q.dream && q.giver === n.def.id))) now.unshift({ label: tr("踏出最後一步…"), cls: "primary", onTap: () => { act({ type: "last", player: ME, op: "again" }); lastPage(); } });
   if (m.night && !m.fight) now.unshift(m.night.offer ? { label: tr("夜路・下一里…"), cls: "primary", onTap: nightChips } : { label: tr("接著走夜路"), cls: "primary", onTap: () => run2("take") });

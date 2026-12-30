@@ -178,7 +178,7 @@ export interface Martial {
   lore?: string[];
   endings?: string[];
   redo?: Record<string, number>;
-  trial?: { kind: "tower" | "dabi" | "spar" | "tale" | "night" | "dream" | "melee" | "last"; npc: string; n: number; quest?: string; /** (last) how many of the four have come in, and when the last did. */ joined?: number; /** (last) all four at once. */ all?: boolean; at?: number; out?: string[] };
+  trial?: { kind: "tower" | "dabi" | "spar" | "tale" | "night" | "dream" | "melee" | "last"; npc: string; n: number; quest?: string; /** (last) how many of the four have come in, and when the last did. */ joined?: number; /** (last) all four at once. */ all?: boolean; /** (last) since when nobody strikes, while the fourth tells who he is. */ hush?: number; at?: number; out?: string[] };
   tower?: number;
   /** 混戰台: how often paid today, and how often the last one standing. */
   melee?: { day: number; n: number; won: number };

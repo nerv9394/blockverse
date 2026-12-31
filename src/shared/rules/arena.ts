@@ -1,5 +1,6 @@
 // What a seasoned fighter still has before him (2026-12-22, 「you can do all」): 銅人陣 (a ladder without an end), 門派大比 (five
 // bouts, once in seven days) and 高手榜 (the masters of the world in order, and where you stand among them).
+import { pastBout } from "./saga.js";
 import { lastTick } from "./laststep.js";
 import { C } from "../content.js";
 import { hash2 } from "../noise.js";
@@ -151,10 +152,11 @@ export function arenaTick(g: Game, p: Player): void {
   const foe = g.fighter(t.npc), s = g.npcs.get(t.npc);
   if (m.fight?.target === t.npc && foe) return;
   delete m.trial;
-  const won = !!foe && !m.faint && p.x === foe.x && p.y === foe.y && (!!foe.m.faint || foe.m.qi.cur < foe.m.qi.max * (t.kind === "night" ? NIGHT_END : 0.5));
+  const won = !!foe && !m.faint && p.x === foe.x && p.y === foe.y && (!!foe.m.faint || foe.m.qi.cur < foe.m.qi.max * (t.kind === "night" || t.kind === "past" ? NIGHT_END : 0.5));
   const tell = (text: string) => g.emit({ to: p.id, text });
   if (t.kind === "tale") { taleBout(g, p, t.quest!, t.n, won); if (s) { s.m = undefined; const h = g.homeOf(C.npcs.get(t.npc)!); if (h) { s.x = h.x; s.y = h.y; } } return; }
   if (t.kind === "night") { if (s) { delete s.m; delete s.as; delete s.arms; const h = g.homeOf(C.npcs.get(t.npc)!); if (h) { s.x = h.x; s.y = h.y; } } nightBout(g, p, won); return; }
+  if (t.kind === "past") { if (s) { delete s.m; delete s.as; delete s.arms; const h = g.homeOf(C.npcs.get(t.npc)!); if (h) { s.x = h.x; s.y = h.y; } } pastBout(g, p, t.quest!, t.n, won); return; }
   if (t.kind === "spar") {
     if (!won) return;
     const list = masters(), at = list.findIndex((x) => x.id === t.npc), was = list.findIndex((x) => x.id === m.beaten);

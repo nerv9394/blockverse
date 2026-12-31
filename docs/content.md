@@ -1032,3 +1032,10 @@ From the 瓦房 on somebody stands at the fence: eight people, our own stories, 
 - Now: 16 to 17 hours to 雲臺峰, hardly ever 45 minutes without something new. The last fight: just arrived 0 in 20; taught all that lesser masters know, 6 in 20; with masters of the first rank (關羽, 真武, 趙雲, 玉鼎真人…) 17 in 20, if one uses 絕招 and 運氣. That is meant: the end of the road asks for a better master.
 - Of the time, 40 % goes in walking, a quarter in reading, a quarter in learning, and a hundredth in fighting (beasts met on the road are not counted).
 
+## 故人 and 從前的你 (2026-12-31)
+Owner: 「重點係劇情都係得個睇，未好快……會唔會主劇情上做多d？唔好咁直接就過」, 「其實話本結合會唔會好d」.
+- **故人** (data/oldfoes.ts, `gr-*`): in his first life the one who plays beat everybody and looked at nobody. One tale in each part of the main line brings him to somebody he beat: 許三 (第三招, lv 47), 沈鐵山 (七分力, 62), 方無咎 (天下第一在此, 86), 了塵 (二百一十二個名字, 130),
+  葉停雲 (沒有打的那一場, 154), 賀蘭歸 (忘了刀的人, 209). Five or six stages over several rooms: find out, say a word, a fight (or another way round it), and at last a proper bout, or an ending without it. Bouts: about 40 to 85 % at the errand's own 經驗. Their steps have `until`, so an older character is not called back.
+- **話本 joined to the main line** (data/oldself.ts, `lifeShut` in rules/saga.ts): whoever dies at the end of a dream answers one who has done an errand of that chapter. A passer-by finds 「從前的你」 in the way (`saga` op `past`, trial kind `past`, `Martial.past`) and must beat him; he is fitted to one's 經驗 and to the arts one really has,
+  so nobody is stuck. What he says changes (under 3, 10, 20, 30 asked), and from 30 on he steps aside and listens. Whoever was asked before this stays asked.
+- Measured (tools/life.mjs): a whole life is now 18 to 23 hours to 雲臺峰 (16 to 17 before), and of about 41 people asked, some 26 were reached by doing an errand of their chapter.

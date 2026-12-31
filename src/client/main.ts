@@ -64,7 +64,7 @@ import { FIRE_WOOD, bedroll, fireAt, fireGround, noCamp } from "../shared/rules/
 import { MATE_MAX, MATE_TOP, isHurt, kindOf, mateKind, mateNeed, tameOdds, type Mate } from "../shared/rules/beasts.js";
 import { MATE_FOOD } from "../shared/data/mates.js";
 import { LORE_POT, loreHeard, loreKind, loreOf, loreTeller, tellsLore } from "../shared/rules/lore.js";
-import { chapterMark, ACT_POT, actKey, canCome, heralds, heardOf, witnessSays, witnesses, halves } from "../shared/rules/saga.js";
+import { chapterMark, lifeShut, oldSelf, ACT_POT, actKey, canCome, heralds, heardOf, witnessSays, witnesses, halves } from "../shared/rules/saga.js";
 import type { Play } from "../shared/data/plays.js";
 import { performsOf } from "../shared/rules/body.js";
 import { AWAY_MAX, AWAY_MIN } from "../shared/rules/away.js";
@@ -74,6 +74,7 @@ import { LAST_ASKS, LAST_GONE, LAST_THIRD } from "../shared/data/laststep.js";
 import { lastHush, lastShort, WU_MAX } from "../shared/rules/laststep.js";
 import { ALL_LIVES, LIFE_ASK, LIVES } from "../shared/data/lives.js";
 import { WORTH } from "../shared/data/worthit.js";
+import { OLD_SELF_ASIDE, OLD_SELF_YIELDS } from "../shared/data/oldself.js";
 import { FAR, gapWarn, lagWord, wants } from "../shared/rules/level.js";
 import { askWord, mainAsk, mainNow, mainSay, levelAt, mainNext, mainWays, mainWith } from "../shared/rules/mainline.js";
 import { nextRoads, roadsOf } from "../shared/rules/roads.js";
@@ -1945,6 +1946,7 @@ function showEvents(events: GameEvent[] | undefined): void {
     if (e.side && !e.blow && !e.art && duel) { const { text, side } = e; afterBlows(() => outBlow(text, side)); continue; }
     if (e.side) { outBlow(e.text, e.side, e.art); shout(e); continue; }
     if (e.scene && e.to === ME) { out(e.text, "good tale"); continue; }
+    if (e.life && e.to === ME) { const s = C.sagas.get(e.life.id), { ch } = e.life; out(e.text, "good tale"); const said = e.text; if (s) afterBlows(() => lifePage(s, ch, 1, -1, [], [], said)); continue; }
     if (e.saga && e.to === ME) { if (e.text) out(e.text, "good"); readSaga(e.saga.id, e.saga.ch, true); continue; }
     if (e.pending) { pendOn(e.text); continue; }
     if (e.learnt) { learntOut(e.text, e === lastLearnt); continue; }
@@ -3381,15 +3383,31 @@ function lifeLines(k: string, n: number, further = LIVES[k]![n]!.more?.map((_, i
   const x = LIVES[k]![n]!; return [sagaEl("div", "life-says", tr(x.says)), ...further.flatMap((i) => [sagaEl("div", "note-text saga-did", tr(x.more![i]!.ask)), sagaEl("div", "life-says more", tr(x.more![i]!.says))]), sagaEl("div", "life-later", tr("後人說　{0}", tr(x.later)))];
 }
 /** The last thing in a dream (owner 2026-12-30): time stands still, and he who dies here may be asked what his life was for. One who has walked the chapter may come back to it (`lived` 1). `now`: the one asked just now. */
-function lifePage(s: SagaDef, ch: number, lived: 1 | 2, now = -1, seen: number[] = [], further: number[] = []): void {
+function lifePage(s: SagaDef, ch: number, lived: 1 | 2, now = -1, seen: number[] = [], further: number[] = [], after = ""): void {
   const k = actKey(s, ch), all = LIVES[k]!, c = s.chapters[ch]!, body: HTMLElement[] = [sagaEl("div", "note-title", tr("第 {0} 回・{1}", ch + 1, tr(c.title)))];
-  if (now < 0 && !seen.length) body.push(sagaEl("div", "note-text saga-did", upper(tr(c.act!.do))), sagaEl("div", "note-text saga-text", tr(c.act!.text)), sagaEl("div", "saga-wake", tr("夢快要醒了。這時候，什麼都停了下來。")));
+  if (now < 0 && !seen.length) body.push(sagaEl("div", "note-text saga-did", upper(tr(c.act!.do))), sagaEl("div", "note-text saga-text", tr(c.act!.text)), sagaEl("div", "saga-wake", tr("夢快要醒了。這時候，什麼都停了下來。")), ...(after ? [sagaEl("div", "note-text saga-text", after)] : []));
   else { const x = all[now]!; body.push(sagaEl("div", "note-text saga-text", tr(x.at)), sagaEl("div", "note-text saga-did", tr("你問{0}：「{1}」", tr(x.who), tr(LIFE_ASK))), ...lifeLines(k, now, further)); }
   const left = all.map((_, n) => n).filter((n) => n !== now && !seen.includes(n)), ways = document.createElement("div"); ways.className = "saga-ways";
+  // nobody answers a passer-by: something done for the people of this chapter, or past the man one used to be (data/oldself.ts)
+  if (now < 0 && lifeShut(me(), s, ch)) {
+    const m = me().martial!, can = lifeErrands(s, ch); body.pop(); // (what was done there has been read; who stands in the way matters now)
+    if (lived === 1) body.splice(1); body.push(sagaEl("div", "note-text saga-text", tr(oldSelf(m).stands)), sagaEl("div", "note-meta", can.length ? tr("要過去，有兩條路：打贏他；或者先替這一回的人辦成一件事，再回來做這個夢，他就不攔你了。") : tr("要過去，就要打贏他。輸了也不要緊，養好了再來。")));
+    ways.append(sagaButton(tr("打贏從前的自己"), "primary", () => { $("sagaSheet").hidden = true; act({ type: "saga", player: ME, op: "past", id: s.id, ch }); }));
+    for (const x of can.slice(0, 3)) ways.append(sagaButton(tr("先去辦「{0}」：{1}，座標 {2}", tr(x.q.name), x.name, coordText(x.x, x.y)), "", () => { $("sagaSheet").hidden = true; showMain(); openAtlas({ quest: x.q, npc: x.q.giver, x: x.x, y: x.y }); }));
+    body.push(ways); showSagaSheet(tr("《{0}》・夢中", tr(s.name)), body, [sagaButton(tr("醒過來"), "", () => sagaEnd(s, ch, lived))]); return;
+  }
+  if (now < 0 && !seen.length && !after && (me().martial?.lives?.length ?? 0) >= OLD_SELF_YIELDS) body.push(sagaEl("div", "note-text saga-text", tr(OLD_SELF_ASIDE)));
   // the great ones may be asked further, in what order one likes; what is answered stays on the page
   for (const [i, x] of (all[now]?.more ?? []).entries()) if (!further.includes(i)) ways.append(sagaButton(tr(x.ask), "", () => { lifePage(s, ch, lived, now, seen, [...further, i]); requestAnimationFrame(() => { const b = $("sagaBody"), at = b.querySelectorAll<HTMLElement>(".life-says.more"), q = at[at.length - 1]?.previousElementSibling; if (q) b.scrollTop += q.getBoundingClientRect().top - b.getBoundingClientRect().top - 12; }); }));
   for (const n of left) ways.append(sagaButton(tr("問{0}：「{1}」", tr(all[n]!.who), tr(LIFE_ASK)), "", () => { act({ type: "saga", player: ME, op: "life", id: s.id, ch, n }); lifePage(s, ch, lived, n, now < 0 ? seen : [...seen, now]); $("sagaBody").scrollTop = 0; }));
   body.push(ways); showSagaSheet(tr("《{0}》・夢中", tr(s.name)), body, [sagaButton(tr("醒過來"), left.length || (all[now]?.more?.length ?? 0) > further.length ? "" : "primary", () => sagaEnd(s, ch, lived))]);
+}
+/** The errands of a chapter one may do now, and where to ask for them. */
+function lifeErrands(s: SagaDef, ch: number): { q: QuestDef; name: string; x: number; y: number }[] {
+  const p = me(), m = p.martial!; return (s.chapters[ch]!.quests ?? []).flatMap((id) => {
+    const q = C.quests.get(id), n = q && C.npcs.get(q.giver), at = n && npcWhere(n.id); if (!q || !n || !at || m.quests?.done[id] || m.quests?.failed?.includes(id) || wants(p, q) || !(actives(m.quests).some((x) => x.id === id) || game.questOpen(p, q))) return [];
+    return [{ q, name: n.name, x: at.x, y: at.y }];
+  });
 }
 /** 一生: all those one has asked, and what they said. */
 function livesPage(): void {
@@ -3411,8 +3429,10 @@ const nextLife = (): NextLife | undefined => lifeWays()[0];
 function lifeWord(): string {
   const all = lifeWays(), l = all[0]; if (!l) return "";
   const book = (x: NextLife): string => tr(x.s.name), title = (x: NextLife): string => tr(x.s.chapters[x.ch]!.title), on = (x: NextLife): string => x.ahead > 1 ? tr("➤ 《{0}》再走 {1} 回，就到「{2}」。", book(x), x.ahead, title(x)) : tr("➤ 《{0}》第 {1} 回「{2}」，夢的最後有人可以問。", book(x), x.ch + 1, title(x));
-  if (!l.begin) return "\n" + on(l);
-  const hand = all.find((x) => !x.begin); return "\n" + tr("➤ 去找說書先生，追讀《{0}》：第 {1} 回就有人可以問。", book(l), l.ch + 1) + (hand ? "\n" + tr("（想先走手上的書也可以。）") + "\n" + on(hand) : "");
+  // (who has done nothing for its people finds somebody in the way)
+  const can = lifeShut(me(), l.s, l.ch) ? lifeErrands(l.s, l.ch) : [], first = can.length ? "\n" + tr("➤ 那一回的人，先替他們辦成一件事，才肯答你：找{0}（座標 {1}），「{2}」。不然，夢裡就要先打贏從前的自己。", can[0]!.name, coordText(can[0]!.x, can[0]!.y), tr(can[0]!.q.name)) : "";
+  if (!l.begin) return "\n" + on(l) + first;
+  const hand = all.find((x) => !x.begin); return "\n" + tr("➤ 去找說書先生，追讀《{0}》：第 {1} 回就有人可以問。", book(l), l.ch + 1) + first + (hand ? "\n" + tr("（想先走手上的書也可以。）") + "\n" + on(hand) : "");
 }
 /** What is written on the wall here (data/verses.ts): always the Chinese, in brush, in columns from the right; under it what it says, and in another language each line put into it. */
 function versePage(rooms: string[], all_ = false): void {

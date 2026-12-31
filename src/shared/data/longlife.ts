@@ -27,6 +27,7 @@ export const THREAD: { id: string; sign: string; hou?: true }[] = [
 
 export const LONGLIFE: LongVolume[] = [
   { id: "wu", name: "習武", about: "有了力氣，要拿它做什麼？", notes: [
+    { quest: "gr-sanzhao", line: "第三招是沒有的。他打空了那一拳，因為你已經轉過身去了。" },
     { quest: "ep-bangwai", line: "榜上三百六十五個名字。臺下的人，只想報一報自己的。" },
     { quest: "ep-chui", line: "二十年的擔子，早就把站樁教給他了。只是沒有人告訴他。" },
     { quest: "ld-4", line: "「在這裡我不做生意。」他有刀，沒有砍過人。" },
@@ -41,6 +42,7 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "cs-yikouqi", line: "打拳的老人說：練到頂，也不過是老得比別人慢一點。" },
   ] },
   { id: "shou", name: "求壽", about: "再給我三年。", notes: [
+    { quest: "gr-qifen", line: "他以為那十二年是別人送的。後來知道，是自己撐下來的，多吃了兩碗飯。" },
     { quest: "bz-3", line: "牠見過很多人，記得幾個，不知道。" },
     { quest: "ep-xian", line: "六十八，六十五。「我這本書上，沒有寫來不及的。」" },
     { quest: "ep-li", line: "變了色的荔枝，裡頭還是甜的。牆腳那根芽，每年冬天死一次。" },
@@ -57,6 +59,7 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "cs-ping", line: "快的打給別人看，慢的打給自己看。那個孩子，打得很慢。" },
   ] },
   { id: "tong", name: "還童", about: "要是能從頭再來一次。", notes: [
+    { quest: "gr-jiaming", line: "他替你當了四年天下第一。他做得比你好，他看每一個人的臉。" },
     { quest: "jnf-toutao", line: "天上的桃子吃了不老。那孩子啃了半個，回頭對你做鬼臉。" },
     { quest: "xy-shoutao", line: "蟠桃園裡少了幾顆桃子，多了一個在樹上睡覺的。" },
     { quest: "wz-shouyuan", line: "三千年一開花，三千年一結果，三千年才熟。果子長得像小孩，不肯看人。" },
@@ -68,6 +71,7 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "cs-changdeng", line: "他一天比一天年輕。她把凳子擦得很亮。" },
   ] },
   { id: "dao", name: "問道", about: "山很高，路只有一個人寬。", notes: [
+    { quest: "gr-tiqiang", line: "二百一十二個名字，旁邊刻的不是武功：左撇子，怕狗，愛唱歌。" },
     { quest: "ep-kong", line: "「抓在手裡的，才會不見。」" },
     { quest: "xin-3", line: "迷了路，就放開韁繩。難的是放開。" },
     { quest: "puti-qiudao", line: "祖師打了你三下。求長生的人，先要聽得懂別人不說的話。" },
@@ -82,6 +86,7 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "cs-shijie", line: "石階走到一半，重的不是腳。" },
   ] },
   { id: "cheng", name: "長成", about: "走得上去，也要走得回來。", notes: [
+    { quest: "gr-weidaode", line: "她等了十五年，等的只是兩個字：忘了。" },
     { quest: "wen-xi", line: "不會渴，水就沒有味道。" },
     { quest: "wen-zhen", line: "磨成的那根針，縫的是下山的人的衣裳。" },
     { quest: "wen-ming", line: "會老，會痛，會有人叫。他說，寫大一點。" },
@@ -125,6 +130,7 @@ export const LONGLIFE: LongVolume[] = [
     { quest: "cs-zhangcheng", line: "求了一輩子長生，原來是要長成。" },
   ] },
   { id: "hou", name: "後來", about: "有人跟在你後頭，走過來了。", notes: [
+    { quest: "gr-helan", line: "這一次，你伸手拉住了他。兩個人一起摔在泥裡。" },
     { quest: "hl-zao", line: "他問你對不對。你替他把左腳，往後挪了半步。" },
     { quest: "hl-qiao", line: "一座橋牢不牢，要看兩邊的人低不低頭。" },
     { quest: "hl-hai", line: "四十七兩銀子，買不到一年。買得到一輛車，和一個天氣不太好的下午。" },

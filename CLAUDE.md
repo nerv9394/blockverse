@@ -26,14 +26,14 @@ This file holds the rules. The details are in docs/; read the one you need befor
 - The theme behind it all (owner 2026-12-23): 習武 → 求長壽 → 返老還童 → 修仙求道 → 長成. New stories should touch it where they naturally can;
   the main line is 《長生問》 (six chapters), after it 《後來的人》 (seven, without a fight), and 《長生錄》 (data/longlife.ts) gathers a line from each story that speaks to it.
 - **主線** (owner 2026-12-29/30; data/mainline.ts, docs/content.md): one was a 天才武痴, matchless and one step short; the old man on 雲臺峰 asked 「你修了一生，到底悟了什麼？悟空悟了，你卻沒有」, one fell, and wakes at 青石鎮 with nothing, to walk the road
-  again and look at people. The dying are asked 「你這一生，為的是什麼？」 at the end of a chapter's dream (data/lives.ts: they answer outright, from what they did, as great as they were). Last, one climbs up, says what one understood, stands against the four
+  again and look at people. In each part one meets a 故人 beaten in that first life (data/oldfoes.ts). The dying are asked 「你這一生，為的是什麼？」 at the end of a chapter's dream (data/lives.ts: they answer outright, from what they did, as great as they were; but only one who has done an errand of that chapter, or beaten 「從前的你」 who stands in the way: data/oldself.ts). Last, one climbs up, says what one understood, stands against the four
   pilgrims (more than 40 of the dying must have been asked, or they come all at once and one always loses; the old man himself is 唐僧, told only there), and chooses: 是, the character is wiped away; 否, back to 青石鎮 (data/laststep.ts). A story that touches the theme gets a line in 《長生錄》, and so carries it on.
 - 凡人篇: 《三俠五義》, 唐傳奇, 《水滸傳》, 《三國演義》; 修仙篇: 《西遊記》, 《封神演義》; beasts from 《山海經》; side stories from any
   classical novel, and side errands may cross over. One timeless 江湖, no forced chronology.
 - Episodes follow the originals. A two-sided one gets two opposed errands (`against`); 正 and 邪 are two ways, neither the bad one.
 - Stories and riddles never gate progress. Hints, not answers: a hint never spells a riddle out. But whom to ask, with which word, and which chapter to look up are told straight (rules/whom.ts, owner 2026-12-27). An errand whose people tell little of what went before has its story in data/before.ts (tested). Newcomers are helped, the rest is
   for finding out.
-- Status 2026-12-29: 787 errands, and every one of the 486 chapters of the fifteen 話本 has an errand of its own (owner: 「每一回都有相關任務」; tested): a chapter is
+- Status 2026-12-29: 793 errands, and every one of the 486 chapters of the fifteen 話本 has an errand of its own (owner: 「每一回都有相關任務」; tested): a chapter is
   complete only when its errands are done (`chapterMark`, rules/saga.ts). A new chapter comes with its errand, its own idea, never one like another. A chapter's room must be reachable without doing any errand.
 
 ## Rules of the code

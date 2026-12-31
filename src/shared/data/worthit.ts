@@ -5,6 +5,17 @@
 // (「會唔會按等級去開放？我 30 級，一次問完，又打唔贏」). The errands themselves stay open to whoever finds them.
 export interface Asked { ask: string; says: string; lv?: number }
 export const WORTH: Record<string, Asked> = {
+  // 故人 (data/oldfoes.ts)
+  "gr-sanzhao": { lv: 47, ask: "輸了那一回，為什麼天天要再輸給人看？",
+    says: "我以為演到像了，就會知道自己輸在哪裡。原來我沒有輸，是沒有人看完。" },
+  "gr-qifen": { lv: 62, ask: "偷了藥還留下錢，那又何必要偷？",
+    says: "他怕人問起那傷是怎麼來的。現在他自己走進來買，還跟我講價。" },
+  "gr-jiaming": { lv: 86, ask: "明知道那個天下第一是假的，為什麼還有這麼多人排隊？",
+    says: "他們又不是來看真假的！「贏過天下第一」這句話，聽起來多響！比我的鼓還響！" },
+  "gr-tiqiang": { lv: 130, ask: "都已經出家了，還刻那些名字做什麼？",
+    says: "貧僧放下的是自己的輸贏。別人的名字，不是貧僧的，不敢放。" },
+  "gr-weidaode": { lv: 154, ask: "一封沒有人拆的信，值得你替她存十五年？",
+    says: "信到了人手裡，才算送到。那一封，我一直覺得，還在路上。" },
   "ep-bangwai": { ask: "打了一輩子仗，榜上卻沒有名字，不冤嗎？",
     says: "冤。可是那天底下有人喊了一聲我的名字，我就覺得，沒有白來。" },
   "ep-chui": { ask: "你打不過那個潑皮，還學拳做什麼？",

@@ -89,12 +89,19 @@ function solve(q) {
   if (!ok) return later(1); if (!see(closerOf(q))) return later(0.5); act({ type: "report", target: C.npcs.get(closerOf(q)).name }); if (!m.quests.done[q.id]) return no("交不了差") || later(1); fresh(q.name); wearBest(); return true;
 }
 function wearBest() { for (const id of Object.keys(p.inventory)) { const it = C.items.get(id); if (!it?.armor) continue; const slot = it.slot, now = slot ? m.worn?.[slot] : m.wear; if (!now || (C.items.get(now)?.armor ?? 0) < it.armor) g.apply({ type: "wear", player: "p", item: id }, 0); } }
+/** Somebody stands before the dying: an errand of the chapter first, when one suits him; or past his former self, so many times as it takes. */
+function past(s, i, c) {
+  if (!S.lifeShut(p, s, i)) return; read(S.oldSelf(m).stands);
+  for (const x of c.quests ?? []) { const q = C.quests.get(x); if (q && g.questOpen(p, q) && fitLevel(q) <= lv() + 5 && solve(q)) { byErrand++; room(c.room); act({ type: "saga", op: "act", id: s.id, ch: i }); return; } }
+  room(c.room); for (let k = 0; k < 6 && S.lifeShut(p, s, i); k++) { mend(0.9); room(c.room); const r = act({ type: "saga", op: "past", id: s.id, ch: i }, "fight"); if (m.trial || m.faint) battle(); if (!r.ok) break; if (S.lifeShut(p, s, i)) byLost++; else { byBout++; read(S.oldSelf(m).won); } }
+}
+let byErrand = 0, byBout = 0, byLost = 0;
 /** One chapter further in a book: to its room, hears it, dreams it, asks who dies there. */
 function chapter(id) {
   const s = C.sagas.get(id); if (m.sagas?.[id] === undefined) { const t = C.npcs.list().find((n) => n.sagas && who(n.id)); see(t.id); act({ type: "saga", op: "follow", id }); read(s.intro); }
   let i = m.sagas[id]; while (i < s.chapters.length && !g.world.places.findRoom(s.chapters[i].room)) i++; const c = s.chapters[i]; if (!c) return false; const was = m.sagas[id]; read(c.link); room(c.room); read(c.text); if (m.sagas[id] === was) { g.visited(p); if (m.sagas[id] === was) { no("話本到了卻讀不到"); m.sagas[id] = i + 1; } }
   const k = S.actKey(s, i), first = S.heralds(g, s, i)[0]; if (first && !m.heard?.includes(k)) { see(first); act({ type: "saga", op: "hear", id, ch: i, target: first }); room(c.room); }
-  if (c.act) { act({ type: "saga", op: "act", id, ch: i }); if (PLAYS[k]) pass("read", Math.min(400, chars(JSON.stringify(PLAYS[k])) / 8)); read(c.act.text); (LIVES[k] ?? []).forEach((x, n) => { read(x.at + x.says + x.later); act({ type: "saga", op: "life", id, ch: i, n }); }); } fresh(`${s.name} ${i + 1} ${c.title}`); return true;
+  if (c.act) { act({ type: "saga", op: "act", id, ch: i }); if (PLAYS[k]) pass("read", Math.min(400, chars(JSON.stringify(PLAYS[k])) / 8)); read(c.act.text); if (LIVES[k]) past(s, i, c); (LIVES[k] ?? []).forEach((x, n) => { read(x.at + x.says + x.later); act({ type: "saga", op: "life", id, ch: i, n }); }); } fresh(`${s.name} ${i + 1} ${c.title}`); return true;
 }
 function toLife() {
   const got = new Set(m.lives ?? []), out = []; for (const id of new Set(Object.keys(LIVES).map((k) => k.split(":")[0]))) { const s = C.sagas.get(id), ch = s.chapters.findIndex((c, i) => (LIVES[S.actKey(s, i)] ?? []).some((_, n) => !got.has(`${S.actKey(s, i)}/${n}`)) && i >= (m.sagas?.[id] ?? 0) && !!g.world.places.findRoom(c.room)); if (ch >= 0) out.push({ id, d: ch - (m.sagas?.[id] ?? 0) + (m.sagas?.[id] === undefined ? 3 : 0) }); }
@@ -115,7 +122,7 @@ let learntAt = -9, potAt = 0, idle = 0; const marks = []; for (let n = 0; n < 60
   else if (!now.short || now.quest && !now.short) { const w = now.step.want; if (w.master) { learn(); did = !!m.master; if (!did) did = side(); } else if (w.saga) did = chapter("sanguo"); else if (w.lives) { const id = toLife(); did = !!id && chapter(id); } else { for (const r of M.mainWays(g, p, 12)) if (!m.quests.done[r.quest.id] && solve(r.quest)) { did = true; break; } } }
   if (!did) did = side(); if (T === t || !did) { idle++; pass("wait", 60); if (idle > 200) { marks.push(["STUCK", hour(), lv(), m.exp]); break; } }
 }
-fresh(); console.log(`種子 ${seed}：玩了 ${hour().toFixed(1)} 小時，${lv()} 級，經驗 ${m.exp}，任務 ${Object.keys(m.quests.done).length}，問過 ${(m.lives ?? []).length} 人，打贏 ${won} 打輸 ${lost}，錢 ${m.money}`);
+fresh(); console.log(`種子 ${seed}：玩了 ${hour().toFixed(1)} 小時，${lv()} 級，經驗 ${m.exp}，任務 ${Object.keys(m.quests.done).length}，問過 ${(m.lives ?? []).length} 人，打贏 ${won} 打輸 ${lost}，問人以前：辦事 ${byErrand} 打贏自己 ${byBout} 打輸自己 ${byLost}，錢 ${m.money}`);
 console.log("主線每一步開始的時候："); for (const [name, h, l, e, q, a] of marks) console.log(`  ${h.toFixed(2).padStart(7)} 小時  ${String(l).padStart(3)} 級  功夫 ${String(a ?? "").padStart(3)}  任務 ${String(q ?? "").padStart(3)}  ${name}`);
 console.log("潛能", m.pot, "最後一戰試了", tries, "次", tryLog.join("；"));
 console.log("時間花在："); for (const [k, v] of Object.entries(spent)) console.log(`  ${k.padEnd(7)} ${(v / 3600).toFixed(1).padStart(6)} 小時 ${(v / T * 100).toFixed(0)}%`);

@@ -26,7 +26,7 @@ test("the 主線 leads from the first day to the last, one step at a time, and e
   assert.equal(m.mainStep, "end");
 });
 test("an old character finds his place in silence, and is not paid for what is behind him", () => {
-  const { g, p, m, tick } = hero(40_000); m.quests = { ...(m.quests ?? {}), done: {} }; for (const s of C.main.list().slice(0, 7)) pass(m, s); delete m.mainStep; const e = m.exp;
+  const { g, p, m, tick } = hero(40_000); m.quests = { ...(m.quests ?? {}), done: {} }; for (const s of C.main.list().slice(0, 8)) pass(m, s); delete m.mainStep; const e = m.exp;
   assert.deepEqual(tick(), []); assert.equal(m.exp, e); assert.equal(mainNow(p).step.id, "ping"); assert.equal(m.mainStep, "ping");
   assert.equal(Game.load(JSON.parse(JSON.stringify(g.save()))).players.get("p").martial.mainStep, "ping");
 });
@@ -55,7 +55,7 @@ test("一生: whoever dies in a dream may be asked at its end, answers outright,
   }
   assert.equal(new Set(ALL_LIVES.map(([k, n]) => LIVES[k][n].says)).size, ALL_LIVES.length); assert.ok(en.get(LIFE_ASK)); assert.ok(LIVES["shuihu:蓼兒洼"][0].more.length >= 3, "the head of them all is asked more than once");
   const { g, p, m } = hero(5_000), k = "sanguo:敗走麥城", s = C.sagas.get("sanguo"), ch = s.chapters.findIndex((_, i) => actKey(s, i) === k), ask = (x) => g.apply({ type: "saga", player: "p", op: "life", id: "sanguo", ch, ...x }, 0);
-  const at = g.world.places.findRoom(s.chapters[ch].room); p.x = at.x; p.y = at.y; assert.ok(!ask({ n: 0 }).ok, "not before the dream"); m.acts = [k]; const pot = m.pot;
+  const at = g.world.places.findRoom(s.chapters[ch].room); p.x = at.x; p.y = at.y; assert.ok(!ask({ n: 0 }).ok, "not before the dream"); m.acts = [k]; assert.ok(!ask({ n: 0 }).ok, "a passer-by is not answered"); const errand = s.chapters[ch].quests[0]; m.quests = { ...(m.quests ?? {}), done: { [errand]: 1 } }; const pot = m.pot;
   assert.ok(ask({ n: 0 }).ok); assert.ok(m.pot > pot); const then = m.pot; assert.ok(ask({ n: 0 }).ok); assert.equal(m.pot, then); assert.deepEqual(m.lives, [`${k}/0`]);
   for (const bad of [{ n: 9 }, { n: -1 }, {}, { n: 0, ch: 0 }, { n: 0, id: "__proto__" }]) assert.ok(!ask(bad).ok);
   p.x += 40; assert.ok(!ask({ n: 0 }).ok);
@@ -143,4 +143,17 @@ test("among what one hears of there is a fight that can be won, when there is an
   const { rumours } = await import("../dist/shared/rules/rumour.js"), { gapOf } = await import("../dist/shared/rules/party.js"); let fights = 0;
   for (const exp of [900, 3_000, 12_000, 60_000]) { const { g, p, m } = hero(exp), lv = levelAt(exp); for (const s of ["unarmed", "dodge", "parry", "force"]) m.skills[s] = { lv, pts: 0 }; const l = rumours(g, p); assert.equal(l.length, 3); assert.equal(new Set(l.map((r) => r.npc)).size, 3); for (const r of l.filter((x) => "kill" in x.quest.goal)) { fights++; assert.ok(gapOf(g.fighter("p"), g.fighter(r.quest.goal.kill.npc)) <= 4); } }
   assert.ok(fights >= 2);
+});
+
+test("從前的你 stands before the dying: past him by a bout or by an errand of the chapter, and never for good", async () => {
+  const { lifeShut, oldSelf } = await import("../dist/shared/rules/saga.js"), { OLD_SELVES, OLD_SELF_YIELDS, OLD_SELF_ASIDE } = await import("../dist/shared/data/oldself.js"), en = new Map(readFileSync("i18n/en.tsv", "utf8").split("\n").map((l) => l.split("\t")));
+  for (const x of OLD_SELVES) for (const t of [x.stands, x.won, x.lost]) assert.ok(en.get(t), t); assert.ok(en.get(OLD_SELF_ASIDE));
+  const { g, p, m } = hero(35_000), s = C.sagas.get("sanguo"), i = s.chapters.findIndex((_, n) => LIVES[actKey(s, n)]), k = actKey(s, i), at = g.world.places.findRoom(s.chapters[i].room), past = () => g.apply({ type: "saga", player: "p", op: "past", id: "sanguo", ch: i }, 0);
+  m.quests = { ...(m.quests ?? {}), done: {} }; assert.ok(!past().ok, "not here, not before the dream"); p.x = at.x; p.y = at.y; m.acts = [k]; m.qi.cur = m.qi.eff = m.qi.max; assert.ok(lifeShut(p, s, i)); assert.ok(past().ok); assert.ok(!past().ok);
+  const foe = g.npcs.get(m.trial.npc); assert.ok(foe.id.startsWith("jiuwo-")); for (let n = 0; n < 300 && m.trial; n++) { m.qi.cur = 1; foe.m.qi.cur = foe.m.qi.max; g.apply({ type: "tick", player: "p" }, 0); } assert.ok(!m.trial); assert.ok(!m.past?.length, "lost: he may come again"); assert.ok(lifeShut(p, s, i));
+  delete m.faint; m.qi.cur = m.qi.eff = m.qi.max; delete m.busy; assert.ok(past().ok); for (let n = 0; n < 30 && m.trial; n++) { m.qi.cur = m.qi.max; const f = g.npcs.get(m.trial.npc); f.m.qi.cur = 1; g.apply({ type: "tick", player: "p" }, 0); }
+  assert.deepEqual(m.past, [k]); assert.ok(!lifeShut(p, s, i)); assert.ok(g.apply({ type: "saga", player: "p", op: "life", id: "sanguo", ch: i, n: 0 }, 0).ok); assert.ok(!past().ok, "nobody there any more");
+  const said = new Set(); for (let n = 0; n < 40; n++) { m.lives = ALL_LIVES.slice(20, 20 + n).map(([a, b]) => `${a}/${b}`); said.add(oldSelf(m).stands); } assert.equal(said.size, OLD_SELVES.length);
+  m.past = []; m.lives = ALL_LIVES.slice(20, 20 + OLD_SELF_YIELDS).map(([a, b]) => `${a}/${b}`); assert.ok(!lifeShut(p, s, i), "in the end he steps aside");
+  for (const [c] of ALL_LIVES) { const b = C.sagas.get(c.split(":")[0]); assert.ok(b.chapters.find((_, n) => actKey(b, n) === c).quests?.length, c); }
 });

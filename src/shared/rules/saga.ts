@@ -12,6 +12,10 @@ import { ofFamily } from "./school.js";
 import { VERSES, WALL_POT } from "../data/verses.js";
 import { LIVES } from "../data/lives.js";
 import { mainAsked } from "./mainline.js";
+import { OLD_SELF, OLD_SELF_ART, OLD_SELF_EXP, OLD_SELF_LEAST, OLD_SELF_QI, OLD_SELF_YIELDS, OLD_SELVES, type OldSelf } from "../data/oldself.js";
+import { arts, dress, unfit } from "./arena.js";
+import { hash2 } from "../noise.js";
+import { artLevel4, expAt } from "./level.js";
 import type { SagaChapter, SagaDef } from "../data/sagas.js";
 
 /** The first chapter from `i` on whose room this world has (others are passed over), or the end. */
@@ -35,6 +39,18 @@ export function chapterMark(g: Game, p: Player, s: SagaDef, i: number): { full: 
   return { full: want.length ? done === want.length : dreamed, dreamed, done, of: want.length };
 }
 
+/** Is there somebody between him and those who die in this chapter? Not for one who has done something for its people, nor who has asked one of them already, nor who got past himself there or has done so often enough (data/oldself.ts). */
+export function lifeShut(p: Player, s: SagaDef, i: number): boolean {
+  const m = p.martial, k = actKey(s, i); if (!m || !Object.hasOwn(LIVES, k)) return false;
+  return (m.lives?.length ?? 0) < OLD_SELF_YIELDS && !m.past?.includes(k) && !m.lives?.some((x) => x.startsWith(`${k}/`)) && !(s.chapters[i]!.quests ?? []).some((q) => m.quests?.done[q]);
+}
+export const oldSelf = (m: Martial): OldSelf => OLD_SELVES.find((x) => (m.lives?.length ?? 0) < x.under) ?? OLD_SELVES.at(-1)!;
+/** The bout with him is over (rules/arena.ts sees it). */
+export function pastBout(g: Game, p: Player, id: string, i: number, won: boolean): void {
+  const m = p.martial!, s = C.sagas.get(id), x = oldSelf(m); if (!s?.chapters[i]) return; const k = actKey(s, i);
+  if (won && !m.past?.includes(k)) (m.past ??= []).push(k);
+  g.emit({ to: p.id, text: tr(won ? x.won : x.lost) + (won ? "" : "\n" + tr("（養好了傷，在這裡打開話本的這一回，按「問他」，可以再來。）")), ...(won ? { life: { id, ch: i } } : { scene: true }) });
+}
 /** `read` chapters of a book as it was in generation `gen`: how many that is now, with the ones written since put in between. One who had
  *  read it all has read it all, but for what was added after its end. */
 export function movedOn(s: SagaDef, read: number, gen: number, ordered = true): number {
@@ -195,8 +211,19 @@ export function sagaRules(g: Game, p: Player, a: Action): Result | undefined {
     const i = typeof a.ch === "number" && s.chapters[a.ch] ? a.ch : -1, k = i < 0 ? "" : actKey(s, i), n = typeof a.n === "number" ? a.n : -1, him = Object.hasOwn(LIVES, k) ? LIVES[k]![n] : undefined;
     if (!him) return { ok: false, message: tr("這裡沒有這個人。") };
     if (!m.acts?.includes(k) || g.world.placeAt(p.x, p.y)?.room !== s.chapters[i]!.room) return { ok: false, message: tr("要在夢裡走完這一回，才問得到他。") };
+    if (lifeShut(p, s, i)) return { ok: false, message: tr("有人站在中間，不讓你過去。替這一回的人辦成一件事，或者打贏他。") };
     if (!m.lives?.includes(`${k}/${n}`)) { (m.lives ??= []).push(`${k}/${n}`); g.emit({ to: p.id, text: tr("（你記下了{0}的答案，潛能 +{1}）", tr(him.who), gainPot(m, LIFE_POT)) + mainAsked(p) }); }
     return { ok: true };
+  }
+  if (a.op === "past") {
+    const i = typeof a.ch === "number" && s.chapters[a.ch] ? a.ch : -1, k = i < 0 ? "" : actKey(s, i);
+    if (!Object.hasOwn(LIVES, k) || !m.acts?.includes(k) || g.world.placeAt(p.x, p.y)?.room !== s.chapters[i]!.room || !lifeShut(p, s, i)) return { ok: false, message: tr("這裡沒有人攔著你。") };
+    const no = unfit(m); if (no) return { ok: false, message: no }; if (m.busy || m.journey || m.faint || m.night || m.trial) return { ok: false, message: tr("現在不是做夢的時候。") };
+    const x = [...g.npcs.values()].find((n) => n.id.startsWith("jiuwo-") && !n.m?.fight && ![...g.players.values()].some((o) => o.martial?.trial?.npc === n.id)); if (!x) return { ok: false, message: tr("今晚做夢的人太多了，等一會再睡。") };
+    const all = arts(); dress(x, C.npcs.get(x.id)!, Math.max(OLD_SELF_LEAST, Math.floor(Math.min(m.exp * OLD_SELF_EXP, expAt(artLevel4(m) * OLD_SELF_ART)))), all[Math.floor(hash2(i, k.length + (m.lives?.length ?? 0), 31) * all.length)]!, tr(OLD_SELF));
+    { const q = x.m!.qi; q.max = q.eff = q.cur = Math.floor(q.max * OLD_SELF_QI); }
+    x.x = p.x; x.y = p.y; delete x.dead; m.trial = { kind: "past", npc: x.id, n: i, quest: s.id }; m.fight = { target: x.id, kill: false }; x.m!.fight = { target: p.id, kill: false };
+    return { ok: true, message: tr("從前的你轉過身來，看著你的手，沒有看你的臉。") };
   }
   if (a.op === "act") {
     const c = typeof a.ch === "number" ? s.chapters[a.ch] : undefined;

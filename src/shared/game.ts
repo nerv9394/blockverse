@@ -217,7 +217,7 @@ export type Action =
   | { type: "post"; player: string; title: string; text: string; kind?: string }
   | { type: "recall"; player: string }
   | { type: "choose"; player: string; id: string; n: number }
-  | { type: "saga"; player: string; op: "follow" | "drop" | "act" | "hear" | "lore" | "wall" | "life"; id: string; ch?: number; n?: number; target?: string }
+  | { type: "saga"; player: string; op: "follow" | "drop" | "act" | "hear" | "lore" | "wall" | "life" | "past"; id: string; ch?: number; n?: number; target?: string }
   | { type: "clan"; player: string; op: "create" | "invite" | "join" | "leave" | "say"; name?: string }
   | { type: "nick"; player: string; nick: string }
   | { type: "breakthrough"; player: string }
@@ -330,6 +330,8 @@ export interface GameEvent {
   cast?: { from: string; at?: string; item: string; how: "strike" | "bind" | "self" | "paper"; hurts: boolean };
   /** A chapter of a 話本 reached (`ch`, or -1 for the book's opening at the storyteller): the screen opens it to read. */
   saga?: { id: string; ch: number };
+  /** One got past oneself in a dream: the page of him who may now be asked. */
+  life?: { id: string; ch: number };
   /** A wall read (`看牆`): the room whose writing the screen shows. */
   wall?: string;
   /** A scene of a story told to one player (a 迷題 come true, a chapter's small thing): it stays on the screen until tapped. */
@@ -2201,7 +2203,7 @@ export class Game {
           if (blow.condition) this.fightText(a, d, C.conditions.get(blow.condition)?.start.replace(/\$N/g, "$n") ?? "");
           if (!blow.hit) continue;
         } else { a.m.ap -= AP_FULL; if (a.m.qi.cur <= 0) { this.knockOut(a); continue; } if (!own) continue; }
-        if (!kill && d.m.qi.cur < d.m.qi.max * ([a, d].some((f) => ["night", "dream", "melee", "last"].includes(f.m.trial?.kind ?? "") || !!this.npcs.get(f.id)?.seat) ? NIGHT_END : 0.5)) {
+        if (!kill && d.m.qi.cur < d.m.qi.max * ([a, d].some((f) => ["night", "dream", "melee", "last", "past"].includes(f.m.trial?.kind ?? "") || !!this.npcs.get(f.id)?.seat) ? NIGHT_END : 0.5)) {
           delete a.m.fight;
           if (d.m.fight?.target === a.id) delete d.m.fight;
           this.fightText(a, d, tr("$n向後一跳，拱手說：「佩服佩服，是我輸了。」"));

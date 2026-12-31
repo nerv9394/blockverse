@@ -1000,6 +1000,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}伸出手來：「又一個時辰了，該結賬了。」你付了 {1}。	{0} holds out a hand: "Another hour gone; time to settle up." You pay {1}.
 {0}伸手接了接：「下雨最好玩了，可以踩水！」	{0} holds out a hand: "Rain is best. You can splash!"
 {0}低低地叫了一聲，倒下去還看著你。你把牠抱到一邊，傷得很重，要養上好一陣子。	{0} gives a low cry and falls, still looking at you. You carry it aside. It is badly hurt and will be long in healing.
+{0}你已經問過了（{1}/{2}）。	You have asked {0} already ({1}/{2}).
 {0}使到一半，腳下一亂，紅著臉停了下來。你指點了他幾處（{1} 級）。	{0} stumbles halfway, stops and turns red. You correct a few points (level {1}).
 {0}使勁揮手：「明天還來玩呀！」	{0} waves hard: "Come and play tomorrow!"
 {0}倒了兩碗酒，一碗推給你：「乾了，就是自家人。{1}，有什麼好藏的！」	{0} pours two bowls of wine, and pushes one over to you. "Drink up, and you're one of us. {1}? What is there to make a secret of!"
@@ -2091,6 +2092,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「{0}」要 {1} 點內力。	"{0}" needs {1} Qi.
 「{0}」要去的地方：{1}（{2}）	Where "{0}" leads: {1} ({2})
 「{0}」辦好了，回來找{1}：{2}（{3}）	"{0}" is done; go back to {1}: {2} ({3})
+「{0}」辦成了，交差就算問過。	"{0}" is done. Report it, and you have your answer.
+「{0}」還沒辦完：{1}	"{0}" is not finished yet: {1}
 「{0}」（{1}）	"{0}" ({1})
 「{0}」（找{1}）	"{0}" (ask {1})
 「{0}」：{1}	"{0}": {1}
@@ -5213,6 +5216,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 〔{0}所見〕{1}	[Only your eyes: {0}] {1}
 〔主線　{0}　{1}〕	[Main story: {0}. {1}]
 〔主線〕	[Main story]
+〔主線・{0}〕	[Main story: {0}]
 〔話本〕《{0}》第 {1} 回「{2}」：你來到了故事發生的地方。	[Story] "{0}", chapter {1}, "{2}": you have come to where it happened.
 〔話本〕《{0}》第 {1} 回起的 {2} 回都在這裡發生：「{3}」……	[Story] "{0}": {2} chapters from chapter {1} happened here: "{3}"…
 ・	, 
@@ -21010,6 +21014,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 指門子老趙	Accuse old Zhao the porter
 按 ☰ 選單的「多人房間」，可以開房、入房。線上房開在伺服器上，誰都不在也不會停。兩人在同一處時，按對方的名字就可以組隊、交易。	In the ☰ menu, under Multiplayer rooms, you can open or join a room. An online room lives on the server and stays up when nobody is there. When two players stand in the same place, tap the other's name to team up or trade. 
 按 ☰ 選單，在「設定」裡可以換語言。	Open the ☰ menu; the language can be changed under Settings. 
+按「問{0}」，替{1}把事情辦完，就算問過了。	Tap "Ask {0}", and finish what {1} has in hand: then you have your answer.
 按一格就走過去；按住一格，看看能做什麼。	Tap a square to go there; hold it for more.
 按九宮八卦走一圈	walk the round of nine palaces and eight trigrams
 按住他的手：「將軍，一百天。」	Lay a hand on his: "General, a hundred days."
@@ -21216,6 +21221,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 接	catch
 接一句詩	Add a line of verse
 接下	Take it on
+接下任務，替{0}把事情辦完，就算問過了。	Take the quest, and finish what {0} has in hand: then you have your answer.
 接下來是裹腳。老宮娥搬了張矮凳子，坐在他面前，把他的腳，放在自己膝蓋上，拿出一條長長的白綾。你把臉轉過去。你自己的，是七歲那年。那天夜裡，你爹也哭了。	And then come the feet. The old one draws up a low stool, and sits down before him, and takes his foot upon his knee, and brings out a long, long strip of white silk. You turn away your face. Yours were done at seven. Your father wept that night, too.
 接他這一刀	Let him come
 接任務	Take quest

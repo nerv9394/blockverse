@@ -6,7 +6,7 @@ import { Game } from "../dist/shared/game.js";
 import { ALL_LIVES, LIFE_ASK, LIVES } from "../dist/shared/data/lives.js";
 import { actKey } from "../dist/shared/rules/saga.js";
 import { WHY_ASK } from "../dist/shared/data/whyask.js";
-import { mainMet, mainNow, mainSay, mainWays } from "../dist/shared/rules/mainline.js";
+import { askWord, mainAsk, mainWith, mainMet, mainNow, mainSay, mainWays } from "../dist/shared/rules/mainline.js";
 
 const hero = (exp = 0) => { const g = new Game("mainline"); g.addPlayer("p", "p"); g.apply({ type: "create", player: "p", name: "阿主", race: "human", gender: "male", roll: 5, total: true }, 0); const p = g.players.get("p"); p.martial.exp = exp; return { g, p, m: p.martial, tick: () => (g.apply({ type: "tick", player: "p" }, 0).events ?? []).filter((e) => e.text?.includes("主線")).map((e) => e.text) }; };
 /** Does what a step asks for, without living through it. */
@@ -74,4 +74,16 @@ test("whoever the main line sends one to, it says what he has to do with the que
   assert.deepEqual(Object.keys(WHY_ASK).filter((x) => !all.includes(x)), []);
   const { g, p, m } = hero(2_600); m.quests = { ...(m.quests ?? {}), done: {} }; const steps = C.main.list(); for (const s of steps.slice(0, steps.findIndex((x) => x.id === "ask-wu"))) pass(m, s);
   const ways = mainWays(g, p); assert.ok(ways.length && ways.every((w) => w.why));
+});
+
+test("whoever the main line sends one to can be asked with the word it gives, and then hands over the errand", () => {
+  const vols = new Set(C.main.list().flatMap((s) => ("volume" in s.want ? [s.want.volume] : []))), ids = new Set();
+  for (const v of C.longlife.list().filter((x) => vols.has(x.id))) for (const n of v.notes) for (let q = C.quests.get(n.quest); q; q = q.needs && C.quests.get(q.needs)) ids.add(q.id);
+  let n = 0; for (const id of ids) { const q = C.quests.get(id); if (!q.askTopic) continue; const w = askWord(q); assert.ok(w && !w.startsWith("~"), id); assert.ok(q.askTopic.split("|").includes(w) || Object.keys(C.npcs.get(q.giver).ask ?? {}).some((k) => k.replace(/^~/, "").split("|").includes(w)), id); n++; }
+  assert.ok(n > 40);
+  const { g, p, m } = hero(6_000); m.quests = { ...(m.quests ?? {}), done: {} }; const steps = C.main.list(); for (const s of steps.slice(0, steps.findIndex((x) => x.id === "ask-wu"))) pass(m, s);
+  const r = g.world.places.findRoom("wd_well"); p.x = r.x; p.y = r.y; const word = mainAsk(g, p, "mozhenpo"); assert.ok(word);
+  g.apply({ type: "ask", player: "p", target: "老婆婆", topic: word }, 0); assert.ok(m.quests.list.some((x) => x.id === "wd-mozhen")); assert.equal(mainAsk(g, p, "mozhenpo"), undefined);
+  assert.equal(mainWith(g, p, "mozhenpo").is, "held"); m.quests.list = []; assert.equal(mainWith(g, p, "mozhenpo").is, "open"); assert.ok(mainWith(g, p, "mozhenpo").why);
+  m.quests.done["wd-mozhen"] = 1; assert.equal(mainWith(g, p, "mozhenpo").is, "done"); assert.equal(mainWith(g, p, "dianxiaoer"), undefined);
 });

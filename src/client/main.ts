@@ -69,7 +69,7 @@ import { threadNext } from "../shared/rules/longlife.js";
 import { LAST_ASKS, LAST_GONE, LAST_THIRD } from "../shared/data/laststep.js";
 import { lastHush, lastShort, WU_MAX } from "../shared/rules/laststep.js";
 import { ALL_LIVES, LIFE_ASK, LIVES } from "../shared/data/lives.js";
-import { mainNow, mainSay, mainWays } from "../shared/rules/mainline.js";
+import { askWord, mainAsk, mainNow, mainSay, mainWays, mainWith } from "../shared/rules/mainline.js";
 import { nextRoads, roadsOf } from "../shared/rules/roads.js";
 import { doneAt, familyOf, isPupil, mainArts, placesFor, placesTaken, refusal, takesPupils, teachersOf, trialOf, tried, wantsExp } from "../shared/rules/school.js";
 import { blowsHere, grounded, skySeen } from "../shared/rules/gust.js";
@@ -1339,6 +1339,9 @@ function mainWord(a: NonNullable<typeof mainAt>): string {
   if (now.held) return tr("「{0}」正在辦", now.quest!.name);
   if (now.short) return tr("經驗 {0}/{1}", me().martial!.exp, now.short) + (go ? tr("，") + go : "");
   const there = to && !to.npc ? tr("去{0}，{1}", to.name, bearing(to.x, to.y)) : go;
+  // one of those asked for is in hand: that, and not somebody else
+  const vol = "volume" in now.step.want ? C.longlife.get(now.step.want.volume)?.notes : undefined, busy = vol && actives(me().martial!.quests).map((x) => C.quests.get(x.id)).find((q) => q && vol.some((n) => n.quest === q.id));
+  if (busy) return tr("問過 {0}/{1} 個人", now.have, now.of) + tr("，") + tr("「{0}」正在辦", busy.name);
   if (now.of) return tr("問過 {0}/{1} 個人", now.have, now.of) + (there ? tr("，") + there : "");
   if ("saga" in now.step.want) return there;
   return go;
@@ -1583,7 +1586,7 @@ function dareChips(id: string, back0?: () => void): void {
   setChips([...([0, 1, 2] as const).filter(may).map((n): Chip => ({ label: line(n), cls: n === now ? "line dare primary" : "line dare", onTap: () => { act({ type: "dare", player: ME, id, n }); showMain(); } })), back0 ? subBack(back0) : back]);
 }
 /** The word to ask an errand's giver for. */
-const topicOf = (q: QuestDef): string => (Object.keys(C.npcs.get(q.giver)?.ask ?? {}).map((k) => k.replace(/^~/, "")).find((k) => k.split("|").some((w) => q.askTopic?.split("|").includes(w))) ?? q.askTopic ?? "").split("|")[0];
+const topicOf = askWord;
 /** An errand just taken that nobody walks one to: where its place lies, said at once (newcomer's walk 2026-12-25: after the first one from the storyteller no button said where to go). */
 let heldQ: { game: unknown; ids: Set<string> } | undefined;
 function tellPlace(): void {
@@ -4406,6 +4409,9 @@ function npcChips(n: NpcDef, group?: string): void {
   // the newcomer's next step may be one that is asked for by a word
   const step = heldHere.length ? undefined : nextGuide();
   if (step?.askTopic && step.giver === n.id && !actives(m.quests).length) quests.push({ label: tr("問{0}", topicOf(step)), cls: "primary", onTap: done(`ask ${n.name} about ${topicOf(step)}`) });
+  // whom the main line sent one to is asked with one tap (owner 2026-12-31: 「所以老婆婆我要問咩？」)
+  const asked = heldHere.length || n.beast ? undefined : mainAsk(game, me(), n.id);
+  if (asked && !quests.some((c) => c.label === tr("問{0}", asked))) quests.push({ label: tr("問{0}", asked), cls: "primary", onTap: done(`ask ${n.name} about ${asked}`) });
   for (const x of unsized(game, me())) if (canTell(n, x)) quests.push({ label: tr("問{0}", wayTopic(x.foe)), cls: x.giver === n.id ? "primary" : "", onTap: keep(`ask ${n.name} about ${wayTopic(x.foe)}`) });
   const asks: Chip[] = npcTopics(n).filter((t) => !quests.some((c) => c.label === tr("問{0}", t))).map((t) => ({ label: tr("問{0}", t), onTap: keep(`ask ${n.name} about ${t}`) }));
   if (tellsLore(game, n)) asks.push({ label: tr("問{0}", tr("這裡的傳說")), onTap: keep(`ask ${n.name} about ${tr("這裡的傳說")}`) });
@@ -4428,6 +4434,11 @@ function npcChips(n: NpcDef, group?: string): void {
   // folds into one button
   const part = (id: string): Chip[] => groups[id].list.length <= (id === "teach" ? 14 : 9) ? groups[id].list : [{ label: tr("{0}（{1} 樣）…", groups[id].label.replace("…", ""), groups[id].list.length), onTap: () => npcChips(n, id) }];
   if (n.arena === "night") popNote = nightNote(m);
+  // how he stands to the main line, said as one opens him (owner 2026-12-31: 「好似同任務無關 or 已完成」)
+  const main = !n.beast && !n.tale ? mainWith(game, me(), n.id) : undefined;
+  if (main && !popNote) popNote = tr("〔主線・{0}〕", tr(main.now.step.name)) + "\n" + (main.is === "held" && actives(m.quests).some((x) => x.id === main.quest.id && game.questReady(me(), x)) ? tr("「{0}」辦成了，交差就算問過。", main.quest.name) : main.is === "held" ? tr("「{0}」還沒辦完：{1}", main.quest.name, game.goalOf(main.quest, actives(m.quests).find((x) => x.id === main.quest.id)!.progress, m))
+    : main.is === "done" ? tr("{0}你已經問過了（{1}/{2}）。", n.name, main.now.have ?? 0, main.now.of ?? 0)
+    : (main.why ? tr(main.why) + "\n" : "") + (main.word ? tr("按「問{0}」，替{1}把事情辦完，就算問過了。", main.word, n.name) : tr("接下任務，替{0}把事情辦完，就算問過了。", n.name)));
   setChips([
     ...sec(tr("找他辦事"), [
     ...quests,

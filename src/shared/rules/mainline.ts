@@ -6,7 +6,7 @@ import type { MainPart, MainStep } from "../data/mainline.js";
 import type { Game, Player } from "../game.js";
 import { t as tr } from "../i18n.js";
 import { earnExp } from "../martial.js";
-import { actives, type QuestDef } from "../quests.js";
+import { QUEST_MAX, actives, type QuestDef } from "../quests.js";
 import { clockAt } from "../time.js";
 import { gapOf } from "./party.js";
 import { rumours, type Rumour } from "./rumour.js";
@@ -79,4 +79,17 @@ export function mainAsked(p: Player): string { const now = mainNow(p); return no
 /** Said when a story just lived through was one of those asked for. */
 export function mainCount(p: Player, volume: string): string {
   const now = mainNow(p); return now?.of && "volume" in now.step.want && now.step.want.volume === volume ? tr("（主線・{0}：{1}/{2}）", tr(now.step.name), now.have, now.of) : "";
+}
+/** The word by which an errand is asked for: as its giver has it among his topics. */
+export const askWord = (q: QuestDef): string => (Object.keys(C.npcs.get(q.giver)?.ask ?? {}).map((k) => k.replace(/^~/, "")).find((k) => k.split("|").some((w) => q.askTopic?.split("|").includes(w))) ?? q.askTopic ?? "").split("|")[0];
+/** How this person stands to the step one is at, told as one speaks to him, so that nobody has to guess whether he has to do with it (owner 2026-12-31: 「所以老婆婆我要問咩？」, 「好似同任務無關 or 已完成」): his errand is still to be taken, by `word` or by the button; or is in hand; or he has been asked. */
+export function mainWith(g: Game, p: Player, npc: string): { now: MainNow; is: "open" | "held" | "done"; quest: QuestDef; word?: string; why?: string } | undefined {
+  const m = p.martial, now = mainNow(p); if (!m || !now || p.dream) return undefined;
+  const notes = "volume" in now.step.want ? C.longlife.get(now.step.want.volume)!.notes : [], mine = (id: string) => (now.quest ? id === now.quest.id : notes.some((n) => { for (let q = C.quests.get(n.quest), i = 0; q && i < 12; q = q.needs ? C.quests.get(q.needs) : undefined, i++) if (q.id === id) return true; return false; }));
+  const held = actives(m.quests).map((x) => C.quests.get(x.id)).find((q) => q?.giver === npc && mine(q.id)); if (held) return { now, is: "held", quest: held };
+  const w = mainWays(g, p, 8).find((r) => r.npc === npc && mine(r.quest.id)); if (w) return { now, is: "open", quest: w.quest, ...(w.quest.askTopic ? { word: askWord(w.quest) } : {}), ...(w.why ? { why: w.why } : {}) };
+  const done = notes.map((n) => C.quests.get(n.quest)).find((q) => q?.giver === npc && m.quests?.done[q.id]); return done && { now, is: "done", quest: done };
+}
+export function mainAsk(g: Game, p: Player, npc: string): string | undefined {
+  return actives(p.martial?.quests).length >= QUEST_MAX ? undefined : mainWith(g, p, npc)?.word;
 }

@@ -1354,11 +1354,13 @@ function mainPage(): void {
   const p = me(), m = p.martial!, a = mainOf(); tapLabel = ""; menuTitle = tr("主線"); sheetResult = "";
   if (!a) { popNote = tr(C.parts.get("done")!.aim); setChips([{ label: tr("走過的路"), onTap: mainPast }, back]); return; }
   const { now, ways, to, guide } = a, q = now.quest;
+  // (a bare name does not say what he has to do with it: owner 2026-12-31: 「練武的人，找老婆婆做什麼？」)
+  const whys = ways.map((r) => (r.why ? "\n" + tr("{0}：{1}", C.npcs.get(r.npc)!.name, tr(r.why)) : "")).join("");
   const next = guide ? tr("➤ 眼前先做「{0}」。", guide.name)
     : now.held ? tr("➤ 「{0}」：{1}", q!.name, game.goalOf(q!, actives(m.quests).find((x) => x.id === q!.id)!.progress, m)) + placeOf(q!)
-    : now.short ? tr("➤ 還不是時候：經驗到 {0} 再去（現在 {1}）。先去聽聽別人的答案，練練功夫。", now.short, m.exp)
+    : now.short ? tr("➤ 還不是時候：經驗到 {0} 再去（現在 {1}）。先去聽聽別人的答案，練練功夫。", now.short, m.exp) + whys
     : "lives" in now.step.want ? tr("➤ 問過 {0}/{1} 個人了。", now.have, now.of) + lifeWord() + (to ? "\n" + tr("➤ 下一站：{0}，座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "")
-    : now.of ? tr("➤ 問過 {0}/{1} 個人了。按一個名字，看他在哪裡。", now.have, now.of)
+    : now.of ? tr("➤ 幫他們把事辦完，就算問過了（{0}/{1}）。", now.have, now.of) + whys
     : to ? tr("➤ 去找{0}：座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "";
   // (what to do next stands first: at the foot of the page it was below the fold)
   popNote = tr("〔{0}　{1}〕", tr(now.part.name), tr(now.step.name)) + "\n" + next.replace(/^\n/, "");

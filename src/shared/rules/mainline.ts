@@ -1,6 +1,7 @@
 // 主線 at work (data/mainline.ts): which step one is at, what it still wants, and who can carry it on.
 import { gainPot } from "../combat.js";
 import { C } from "../content.js";
+import { WHY_ASK } from "../data/whyask.js";
 import type { MainPart, MainStep } from "../data/mainline.js";
 import type { Game, Player } from "../game.js";
 import { t as tr } from "../i18n.js";
@@ -33,7 +34,7 @@ export function mainNow(p: Player): MainNow | undefined {
   return "volume" in w ? { step, part, have: linesOf(p, w.volume), of: w.count } : { step, part };
 }
 /** Who can carry it on now, the nearest first: the one of the chapter; or those whose story leaves a line in the volume asked for (in any, while one is not far enough along for the chapter), and, when none of these is within one's strength, those one hears of. */
-export function mainWays(g: Game, p: Player, count = 3): Rumour[] {
+export function mainWays(g: Game, p: Player, count = 3): (Rumour & { why?: string })[] {
   const m = p.martial, now = mainNow(p); if (!m || !now || "master" in now.step.want || "saga" in now.step.want || "lives" in now.step.want || now.held) return [];
   const mine = g.world.places.outside(p.x, p.y), self = g.fighter(p.id), done = m.quests?.done ?? {}, held = new Set(actives(m.quests).map((x) => x.id)), { night } = clockAt(g.time);
   const way = (q: QuestDef | undefined): Rumour | undefined => {
@@ -48,7 +49,7 @@ export function mainWays(g: Game, p: Player, count = 3): Rumour[] {
     if (done[n.quest]) return [];
     // the story that leaves the line may be the last of several: the first of them not yet lived
     let q = C.quests.get(n.quest); for (let i = 0; q?.needs && !done[q.needs] && i < 12; i++) q = C.quests.get(q.needs);
-    const w = way(q); return w ? [w] : [];
+    const w = way(q), why = WHY_ASK[n.quest]; return w ? [{ ...w, ...(why ? { why } : {}) }] : [];
   }).sort((a, b) => asleep(a) - asleep(b) || far(a) - far(b)).filter((r) => !who.has(r.npc) && !!who.add(r.npc)).slice(0, count);
   return out.length ? out : rumours(g, p, count);
 }

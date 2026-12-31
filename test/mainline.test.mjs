@@ -5,6 +5,7 @@ import { C } from "../dist/shared/content.js";
 import { Game } from "../dist/shared/game.js";
 import { ALL_LIVES, LIFE_ASK, LIVES } from "../dist/shared/data/lives.js";
 import { actKey } from "../dist/shared/rules/saga.js";
+import { WHY_ASK } from "../dist/shared/data/whyask.js";
 import { mainMet, mainNow, mainSay, mainWays } from "../dist/shared/rules/mainline.js";
 
 const hero = (exp = 0) => { const g = new Game("mainline"); g.addPlayer("p", "p"); g.apply({ type: "create", player: "p", name: "阿主", race: "human", gender: "male", roll: 5, total: true }, 0); const p = g.players.get("p"); p.martial.exp = exp; return { g, p, m: p.martial, tick: () => (g.apply({ type: "tick", player: "p" }, 0).events ?? []).filter((e) => e.text?.includes("主線")).map((e) => e.text) }; };
@@ -64,4 +65,13 @@ test("between two late chapters it is people that carry one on: what is left to 
   let have = 0; for (const s of C.main.list()) { const q = "quest" in s.want ? C.quests.get(s.want.quest) : undefined, need = q?.minExp ?? 0; if (have >= 60_000 && need > have) assert.ok(need - have <= need / 4, `${s.id}: ${need - have}`); have = Math.max(have, need) + (q?.reward?.exp ?? 0) + (s.reward?.exp ?? 0); }
   const { g, p, m, tick } = hero(1_600_000); m.quests = { ...(m.quests ?? {}), done: {} }; for (const s of C.main.list()) if (!("lives" in s.want)) pass(m, s); m.lives = ALL_LIVES.slice(0, 12).map(([k, n]) => `${k}/${n}`);
   assert.equal(mainNow(p), undefined, "nobody is called back to a step put in later"); assert.deepEqual(tick(), []);
+});
+
+test("whoever the main line sends one to, it says what he has to do with the question", () => {
+  const en = new Map(readFileSync("i18n/en.tsv", "utf8").split("\n").map((l) => l.split("\t"))), asked = new Set(C.main.list().flatMap((s) => ("volume" in s.want ? [s.want.volume] : [])));
+  const all = C.longlife.list().filter((v) => asked.has(v.id)).flatMap((v) => v.notes.map((n) => n.quest));
+  for (const id of all) { assert.ok(WHY_ASK[id], id); assert.ok(WHY_ASK[id].length <= 45, `${id}: one sentence or two`); assert.ok(en.get(WHY_ASK[id]), id); }
+  assert.deepEqual(Object.keys(WHY_ASK).filter((x) => !all.includes(x)), []);
+  const { g, p, m } = hero(2_600); m.quests = { ...(m.quests ?? {}), done: {} }; const steps = C.main.list(); for (const s of steps.slice(0, steps.findIndex((x) => x.id === "ask-wu"))) pass(m, s);
+  const ways = mainWays(g, p); assert.ok(ways.length && ways.every((w) => w.why));
 });

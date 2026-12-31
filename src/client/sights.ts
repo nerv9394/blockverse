@@ -104,5 +104,6 @@ const GREAT: Record<string, string> = { 呂布: "lvbu", 關羽: "guanyu", 張飛
   典韋: "dianwei", 馬超: "machao", 岳飛: "yuefei", 武松: "wusong", 林沖: "linchong", 二郎神: "erlang", 楊戩: "erlang",
   黃忠: "huangzhong", 孫策: "sunce", 太史慈: "taishici", 牛魔王: "niumowang", 白玉堂: "baiyutang",
   張遼: "zhangliao", 楊再興: "yangzaixing", 楊志: "yangzhi", 燕青: "yanqing", 張清: "zhangqing", 紅孩兒: "honghaier",
-  白娘子: "baisuzhen", 白素貞: "baisuzhen", 小青: "xiaoqing", 法海: "fahai", 觀音: "guanyin", 黃飛虎: "huangfeihu", 魯智深: "luzhishen" };
+  白娘子: "baisuzhen", 白素貞: "baisuzhen", 小青: "xiaoqing", 法海: "fahai", 觀音: "guanyin", 黃飛虎: "huangfeihu", 魯智深: "luzhishen",
+  呂洞賓: "lvdongbin", 鐵拐李: "tieguaili", 孔宣: "kongxuan", 豬八戒: "bajie", 李逵: "likui", 宋江: "songjiang" };
 export const greatOf = (name: string): `h-${string}-m` | undefined => (GREAT[name] ? `h-${GREAT[name]}-m` : undefined);

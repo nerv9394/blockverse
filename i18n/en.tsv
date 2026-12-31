@@ -14,6 +14,7 @@
 \n你會的技藝：\n{0}	\nYour crafts:\n{0}
 \n你的{0}進步了！（現在 {1} 級）	\nYour {0} has improved! (now level {1})
 \n你的行當升到 {0} 級。	\nYour trade rises to level {0}. 
+\n你的行當長了 {0} 級。	\nYour standing in trade rises by {0}.
 \n你覺得真元已到瓶頸，再吸也是白費。	\nYou feel your True Qi has reached its bottleneck; absorbing more is wasted.
 \n做完了，回去找{0}交差。	\nDone; go back and report to {0}.
 \n做過：{0}	\nDone: {0}
@@ -927,6 +928,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0} {1}%。再加一筆，或等一等就成。	{0} {1}%. Add a stroke, or wait a moment and it is done.
 {0} ✕	{0} ✕
 {0} 件　{1}	{0} pieces  {1}
+{0} 份　{1}	{0} for {1}
 {0} 塊{1}	{0} {1}
 {0} 擔　{1}	×{0}　{1}
 {0} 月 {1} 日	{1}/{0}
@@ -1070,6 +1072,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}在告示板上貼了一張告示。	{0} pins a notice to the board.
 {0}在火邊鋪開睡袋，鑽了進去。	{0} unrolls a bedroll by the fire and crawls in.
 {0}在等你…	{0} is waiting…
+{0}在這裡蓋起了一間茅屋。	{0} builds a thatched hut here.
 {0}在那裡練習{1}。	{0} is practising {1}.
 {0}坐上一頂轎子，轎夫吆喝一聲，抬著走了。	{0} gets into a sedan chair; the bearers give a shout and carry it off.
 {0}壓低聲音：「{1}這門本事，不要跟人說是我教的。說了，也沒有人信。」	{0} lowers his voice. "Don't tell anybody that you had {1} from me. If you did nobody would believe it."
@@ -1232,10 +1235,13 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}現在很提防你，過一陣子再說。	{0} is wary of you now; try again later.
 {0}生了一堆火。	{0} lights a fire.
 {0}當然沒有東西要你做。	{0} has nothing for you to do, naturally.
+{0}的{1}。	{1} of {0}. 
 {0}的{1}已經不用你教。	{0} needs no teaching in {1}.
 {0}的傷還沒有好，讓牠歇著吧。	{0} is not healed yet. Let it rest.
 {0}的印子亮了一下：牠喜歡這幾個人。	The mark of the {0} glows for a moment: it likes these people.
 {0}的印子，{1}	Mark of the {0}, with {1}
+{0}的商隊	The caravan from {0}
+{0}的地方就在附近，再走遠一點。	{0}'s land is close by. Go a little farther.
 {0}的弟子	disciple of {0}
 {0}的紋路淡了下去。	The {0} fades away.
 {0}的臉沉了下來：「你這是來買賣的，還是來尋開心的？」	{0}'s face darkens. "Have you come to trade, or to amuse yourself?"
@@ -1302,6 +1308,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}與{1}：{2}	{0} and {1}: {2}
 {0}苦笑：「忙起來哪顧得上，扒兩口冷飯就算一頓。」	{0} smiles wryly: "Who has time? A few mouthfuls of cold rice will do."
 {0}苦笑：「我這點記性，兩門已經學不過來了。」	{0} smiles wryly: "With my memory, two arts are already too many."
+{0}蓋好了。{1}。	The {0} is finished: {1}.
+{0}蓋好了一樣東西。	{0} has finished building something.
 {0}裝不下這麼多（還有 {1} 個空位）。	{0} can't hold that many ({1} spaces left).
 {0}裡沒有「{1}」的招式。換一套武功，或者用絕招。	{0} has no {1} moves. Change your art, or use a finishing move.
 {0}裡沒有這樣東西。	There's no such thing in {0}.
@@ -1358,6 +1366,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}遞給你一件最舊的工具：「我師父給我的，也是這一件。{1}，急不得。」	{0} hands you the oldest of the tools. "My own master gave me this very one. {1} can't be hurried."
 {0}邀請你加入「{1}」。答應就打：clan join {2}	{0} invites you to join "{1}". To accept, type: clan join {2}
 {0}還兇得很。先跟牠打，打到牠沒有力氣，再把獸糧丟過去。	{0} is still fierce. Fight it first, until it has no strength left, and then throw the feed.
+{0}邊・{1}	{0}: {1}
 {0}邊是{1}	{1} to the {0}
 {0}邊是{1}。	To the {0} is {1}.
 {0}邊約 {1} 步	about {1} steps to the {0}
@@ -1394,12 +1403,14 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 {0}，你出身哪一族？	{0}, who are your people?
 {0}，像 {1}%。{2}	{0}: {1}% like it. {2}
 {0}，在{1}（{2}）。	{0}, at {1} ({2}).
+{0}，地從屋子往外 {1} 步。	{0}. The land reaches {1} steps from the house.
 {0}，幾件？	{0}: how many?
 {0}，座標 {1}	{0}, at {1}
 {0}：	{0}: 
 {0}：\n{1}\n（read <號碼> 看內容）	{0}:\n{1}\n(read <number> to read one)
 {0}：{1}	{0}: {1}
 {0}：{1}（{2}）	{0}: {1} ({2})
+{0}：{1}，收 {2} 份	{0}: {1}, yields {2}
 {0}：{1}，最高教到 {2} 級{3}	{0}: {1}, up to level {2}{3}
 {0}：你去過，可是雲霧太重，畫不準在哪裡。	{0}: you have been there, but in such cloud that nobody could draw just where it is.
 ~一擔|字條|走的那夜	the load|the note
@@ -2040,12 +2051,17 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ➤ 問過 {0}/{1} 個人了。	➤ {0} of {1} asked.
 ➤ 問過 {0}/{1} 個人了。按一個名字，看他在哪裡。	➤ {0} of {1} asked. Tap a name to see where they are.
 ➤ 回去再問問{0}（{1}）。	➤ Go back and ask {0} again ({1}).
+➤ 在{0}（{1}）。	➤ It is at {0} ({1}).
 ➤ 想不通就上網找：《{0}》「{1}」。	➤ Stuck? Look it up online: {0}, "{1}".
 ➤ 打{0}可以得到（{1}）。	➤ You can get it by beating {0} ({1}).
 ➤ 挖{0}就有。	➤ Dig: {0}.
 ➤ 每個人都有一句話，你想問他。替他把事辦完，他就答你（{0}/{1}）。	➤ There is something you would like to ask each of them. Finish what he has in hand, and he will answer ({0}/{1}).
 ➤ 眼前先做「{0}」。	➤ For now: "{0}".
 ➤ 這一步約 {0} 級去才合適，你現在約 {1} 級{2}。想現在就去也可以。或者先做這些，正合你的等級：	➤ This step suits about level {0}; you are at about {1}{2}. You may go right now if you like, or do these first, which suit your level:
+➤ 這塊種著{0}，還要{1}。	➤ {0} is growing in this bed, {1} to go.
+➤ 這裡不行：{0}	➤ Not here: {0}
+➤ 這裡可以。材料還不夠：木頭挖樹就有，再合成木板。	➤ This spot will do, but you lack materials. Dig a tree for wood, then craft it into planks.
+➤ 這裡可以，材料也夠了。給它起個名字：	➤ This spot will do, and you have what it takes. Give it a name:
 ➤ 還不是時候：練到約 {0} 級再去（你現在約 {1} 級，經驗 {2}/{3}）。	➤ Not yet: go when you are at about level {0} (you are at about {1}; experience {2}/{3}). 
 ➤ 還不是時候：練到約 {0} 級再去（你現在約 {1} 級，經驗 {2}/{3}）。先去問問別人，練練功夫。	➤ Not yet: go when you are at about level {0} (you are at about {1}; experience {2}/{3}). Ask others first, and train.
 ➤ 長在{0}的野外；也可以向那一帶行商的人買。	➤ It grows in the open country of {0}; or buy it of a dealer thereabouts.
@@ -2054,6 +2070,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 　〔要有火〕	  [wants a fire]
 　受了傷（要敷藥或運氣）	  Wounded (use medicine or circulate)
 　故事 {0}/{1}	  stories {0}/{1}
+　材料：{0}	  Materials: {0}
 　（加力 {0}）	  (force {0})
 、	, 
 、心得 {0}	, insight {0}
@@ -2582,6 +2599,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「你也去打穀場上，把你最好看的那一套打一遍。」他笑著說，「打完，站在那裡，不要動，也不要看有沒有人拍手。你自己就會看見，破綻在哪裡。」	"Go out on the threshing floor, and do the handsomest thing you know," he laughs. "And when you've done stand there, and don't move, and don't look if anybody claps. You'll see for yourself where the holes are."
 「你也去站一站。」他說，「到石陣那邊，起大風的日子，待到風穩下來。不許動手，不許說話。忍得住的人，才知道我那幾個月，是怎麼過的。」	"Go and stand there, too," he says. "By the stones, on a day of strong wind, until the wind is steady. Don't do anything, and don't speak. Only one who can hold still knows what those months were like for me."
 「你也想打？」禰衡把鼓槌丟給你，「漁陽三撾，不難。難的是三下裡面，哪一下不打在鼓上。我那天打完，滿堂的人哭成一片，沒有一個說得出少了什麼。」	"You want to try?" Mi Heng tosses you the sticks. "The Three Beats of Yuyang aren't hard. What's hard is that of the three there's one that doesn't fall on the drum. When I had done that day the whole hall was in tears, and not one of them could say what was missing."
+「你也想有間自己的屋子？」楊老闆把算盤放下，「城裡沒有地了。出了城，離人家十來步以外，野地都是沒主的。我年輕的時候，也想過蓋一間。」他笑了笑，「後來開了這個鋪子，天天看著人家搬木頭。」	"So you would like a house of your own too?" Boss Yang puts down his abacus. "There is no land left in town. But go out of the gate, a dozen steps or so from anybody's door, and the wild belongs to no one. When I was young I thought of building one." He smiles. "Then I opened this shop, and now I watch other people carry timber all day."
 「你也想聽？」他往旁邊挪了挪，窩晃了一下，「上來要好輕功，十五級，不然我們兩個一起掉下去。上來以後，不要說話。我唸，你聽，聽不懂更好。」	"You'd like to hear it, too?" He moves over, and the nest rocks. "It needs lightness to come up here, fifteen levels, or we shall both fall down. And when you're up don't talk. I'll say it, and you listen. It's all the better if you don't understand."
 「你也撿到了。」馬超說，「另外半張在我這裡。曹操寫給韓遂的。我問他，為什麼塗了？他說，送來就是這樣。我不信。」他把那半張拿出來，放在你這半張旁邊，合得上。	"So you have found it," says Ma Chao. "The other half is with me. Cao Cao wrote it to Han Sui. Why is it blotted? I asked him. It came like that, he said. I did not believe him." He takes out his half and lays it by yours, and they fit.
 「你也是個會死的。」牠看著你，「大王去問仙人之前，先問了每一隻猴子一句話：要是還剩一天，你做什麼？你到山前那幾隻那裡去問問，看牠們今天怎麼答。」	"You'll die, too." He looks at you. "Before he went to ask the immortals our king asked every one of us: if there were one day left, what would you do? Go and ask those at the front of the hill, and see what they say today."
@@ -3565,6 +3583,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「後面的塵土，把太陽都遮住了，我要關門，他說，不用關，把旗子放倒，鼓也不要打。」張翼嚥了嚥口水，「然後他一個人，騎著馬，站在門外。我躲在壕溝裡，手裡的弓在抖。他的背，一點都沒有動。曹兵看了他好久，忽然自己往後退了。第二天，主公來看，說他一身都是膽。我想，我那天，是借了一點來用。」	"The dust behind them hid the sun, and I would have shut the gate. Leave it, he said; lay down the flags, and don't beat the drums." Zhang Yi swallows. "And then he sat upon his horse outside the gate, alone. I was in the ditch, and the bow shook in my hand. His back didn't move at all. The Cao soldiers looked at him for a long time; and suddenly they drew back by themselves. The next day our lord came to look. He's all courage, he said. I think that I had borrowed some of it that day."
 「徐先生的娘，寫得一手好字。」農夫說，「曹操手下有個程昱，天天去陪她說話，送她東西，騙得她的回條，一筆一筆學，學了三個月，寫了封信來，叫兒子快去救她。徐先生一看就走了。一個字也沒有疑心。」	"Master Xu's mother wrote a beautiful hand," says the farmer. "Cao Cao had a man called Cheng Yu, who went every day to talk with her, and sent her things, and so got her little notes of thanks, and learned from them stroke by stroke. Three months; and then he wrote the letter: come quickly, and save me. Master Xu saw it, and went. He hadn't a doubt of it."
 「徐教頭那副甲，我在樑上蹲了一夜才到手。學老鼠叫，學得我嗓子都啞了。」	"I crouched on the beam a whole night for that armour. I squeaked like a mouse until I was hoarse."
+「從{0}來的。」領頭的人拍拍帽子上的土，「看見你這裡有柱子拴馬，就停了。有什麼好東西沒有？」	"From {0}." The man in front beats the dust off his hat. "I saw you had a post to tie a horse to, so we stopped. Have you anything good?"
 「從前來找我的，十個有八個是騙我的。」杜少卿靠在河房的欄杆上，「人家說我傻。我不傻，我看得出來。只是有一回，我當那個人是騙子，沒有給；第二天，他老娘真的死了。從那以後，我就不分了。」	"Of ten who used to come to me eight were cheating me." Du Shaoqing leans on the railing. "They called me a fool. I'm no fool; I could tell. Only once I took a man for a cheat, and gave him nothing; and next day his mother was truly dead. Since then I don't distinguish."
 「從前做藥的、畫畫的來買，一年幾十斤。」巴清說，「後來上頭派人來，要一百斤，一千斤。說是煉一種丹，吃了不死。又說是要在地底下，做一條水銀的河，讓一個人躺在裡面，也像活著。我問，到底是要他不死，還是要他死了好看？來的人叫我不要問。」	"It used to be druggists and painters, and some dozens of pounds in a year," says Qing of Ba. "Then somebody was sent from above, and wanted a hundred, and a thousand. It was to make a pill, and whoever took it wouldn't die. And then again it was for a river of quicksilver under the ground, with a man lying in the midst as if he lived. Is he not to die, I asked, or is he to look well when he's dead? I was not to ask, they said."
 「從前我們下山，都要把尾巴藏好。」他說，「現在滿朝的人都知道我們是什麼，沒有人說什麼。」他想了想，「大概，是沒有別人了。」	"When we came down before we always had to hide our tails," he says. "Now the whole court knows what we are, and nobody minds." He thinks. "It's probably that there is nobody else left."
@@ -3612,6 +3631,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「想明白了，別來告訴老夫。」他說，又坐了下去。	"When you have," he says, "don't come and tell me." And he sits down again.
 「想殺他，是真的。」他喘了口氣，「可是整個江東，只有他懂我。」	"I wanted to kill him, that's true." He catches his breath. "But in all the south, he was the only one who understood me."
 「想當皇帝！」孩子大聲說。他娘跑出來，一把捂住他的嘴，抱進去，關了門。門縫裡，她對你搖了搖頭，眼睛是紅的。	"To be Emperor!" says the child, very loud. His mother rushes out, claps a hand over his mouth, carries him in, and shuts the door. Through the crack she shakes her head at you, and her eyes are red.
+「想蓋，就先看看你會不會弄木頭。」楊老闆從櫃臺底下翻出一把舊墨斗，線都乾了，「去劈八塊木板來。木板直不直，我一看就知道你那屋子站不站得住。」	"If you want to build, let us see whether you can work wood." From under the counter Boss Yang digs out an old ink line, its thread quite dry. "Go and split me eight planks. One look at how straight they are, and I will know whether your house will stand."
 「想要一張？」老人把手從圖上挪開一點，「描一張給你，不難。不過沒量過路的人，拿著圖也看不懂。你先替我走兩段：岡下那家酒店，和茉花村的渡口。走的時候，數一數。」	"You want one?" The old man moves his hand a little off the map. "Tracing you a copy is not hard. But one who never measured a road cannot read a map either. Walk two stretches for me first: to the wine shop below the ridge, and to the ferry at Mohua Village. And count as you go."
 「想誰？我想我娘的……哎喲！」他說，「昨天吃了隔夜的蟹。」這一個，是要吃藥的，要快。	"Whom do I miss? I miss my mother's... ow!" he says. "I ate yesterday's crab." That one wants medicine, and quickly.
 「想跑腿？」老驛卒上下看你，看的是鞋。他從皮袋裡摸出一封信，信封的角上畫著一朵四瓣的小花。「這封最近，清平縣。我跑過三趟，那個村子一個人都沒有了。」他把信在手心裡敲了敲，「信不會錯，是人搬了。」	"So you want to run errands?" The old courier looks you up and down, and it is your shoes he looks at. He feels in his bag and brings out a letter. In its corner a small flower with four petals is drawn. "This is the nearest one, Qingping County. I went three times. There is nobody left in that village." He taps the letter on his palm. "The letter isn't wrong. The people have moved."
@@ -4741,6 +4761,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「親賢臣，遠小人。」他唸了一遍，停下來，好像在想那個孩子讀到這裡，會不會跳過去。他把這兩句又寫得大了一點，後來還是照原來的大小抄了。	"Keep near good men, and far from small ones." He says it over and stops, as if wondering whether the child will skip that part. He writes it again a little larger, and in the end copies it the same size as the rest.
 「解下來了？什麼顏色？」你說，灰的，中間有一點點亮。那百姓點點頭，低頭看看自己腳下，也有一塊，顏色不太均勻。「誰沒有一塊呢。」他說。	"He took it off? And what colour was it?" Grey, you say, with a little brightness in the middle. The man nods, and looks down at his own. There is a patch on that, too, that is not quite even. "Who hasn't one?" he says.
 「解珍——解寶——」回聲在山壁上撞了幾次才散。崖上垂著半截藤索，隨風輕輕地盪。這兩兄弟爬了一輩子的山，就這一次沒有下來。	'Xie Zhen! Xie Bao!' The echo strikes the rock wall again and again before it fades. Half a length of vine hangs from the cliff, swinging a little. The brothers climbed hills all their lives. Only from this one they did not come down.
+「討碗水喝。」領頭的說。他喝完了，才把單子拿出來：「我們{0}那邊，近來缺這幾樣。」	"A drink of water, if you please," says the man in front. He drinks it all before he takes out his list. "Back in {0} we are short of these."
 「記住了幾個字？」你說，一個，「空」。禪師搖搖頭：「錯了，是『窩』。你剛才一直在看我的窩。」他笑起來，窩又晃了一下。	"How many words have you kept?" One, you say: emptiness. The master shakes his head. "Wrong. It was 'nest'. You were looking at my nest all the time." He laughs, and it rocks again.
 「記住你今天說的話，」老人說，「以後有人還會問你。」第二天你來得太早，廣場上還沒有人。石板上留著兩個腳印，淺淺的，有隻雞正站在裡面。	'Remember what you said today,' says the old man. 'You will be asked again.' The next day you come too early, and there is no one on the square yet. Two shallow footprints are left in the paving, and a chicken is standing in them.
 「記住你今天說的話，」老人說，「以後有人還會問你。」第二天你來得太早，廣場上還沒有人。石板上留著兩個腳印，淺淺的，朝著鎮口的方向。	'Remember what you said today,' says the old man. 'You will be asked again.' The next day you come too early, and there is no one on the square yet. Two shallow footprints are left in the paving, and they point towards the gate.
@@ -5239,6 +5260,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ・拜師：這幾位也許肯收你——{0}。拜了師，才學得到真正的武功；一次只能有一位師父，不急著決定。	・A master: these might take you in: {0}. Only a master teaches the real arts. You can have but one at a time, so there is no hurry to decide.
 ・故事：《{0}》下一站在{1}，座標 {2}。	・Stories: the next stop of "{0}" is {1}, at {2}.
 ・故事：找說書先生選一部話本追讀（{0}）。	・Stories: pick a book to follow at the storyteller's ({0}).
+・熟了	, ripe
+・空	, empty
 ・練功：{0}	・Training: {0}
 ・裝備：{0}	・Gear: {0}
 ・走過 {0} 回	, {0} lived through
@@ -5830,8 +5853,10 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 一塊突出的崖石，雲霧在腳下翻湧。崖邊立著一塊石碑，上書「崑崙」二字。	A jutting crag, clouds and mist churning below your feet. A stone tablet at the edge reads "Kunlun".
 一塊能坐千人的大盤石，旁邊兩片石崖夾著一泓深水，崖上刻著「虎丘劍池」。山上一座塔，斜斜地立著。	A great flat rock where a thousand could sit. Beside it two cliffs grip a deep pool, and 'Tiger Hill, Sword Pool' is cut in the stone. On the hill a pagoda leans.
 一塊臥虎一樣的大石頭，上面蓋著一張虎皮。皮很舊了，毛卻是順的，一根一根，都朝同一邊。	There is a great rock like a tiger lying down, with a tiger's skin over it. The skin is very old; and yet the fur is smooth, and lies hair by hair the one way.
+一塊自己的地	A Piece of Land of One's Own
 一塊舊船板，幾根釘子，一桶白漆。江上有一條船，搖得很慢，船頭的人一直看著這邊。	An old plank, some nails, and a pot of white paint. There is a boat on the river that goes very slowly, and the man in its bow keeps looking this way.
 一塊菜園子，角落裡有一棵連根拔起的柳樹倒在地上，樹根上還沾著泥。旁邊放著一條六十二斤的水磨禪杖。	A vegetable garden; in one corner lies a willow pulled up by the roots, earth still clinging to them. Beside it rests a water-polished monk's staff weighing sixty-two catties.
+一塊鋪了沙的平地，中間立著一根裹了皮的木樁。	A flat square of sand with a post in the middle, wrapped in hide.
 一夜之間，城裡人人都成了光頭，國王再也不殺和尚了，改叫欽法國。前面的山上，都是霧。	In one night everyone in the city had gone bald. The king killed no more monks, and gave his country a new name. On the mountain ahead there was nothing but mist.
 一夜之間，滿朝文武都改了口，三呼萬歲。{0}登上了龍椅。	Overnight the whole court changes its tune and cries "Ten thousand years" three times. {0} ascends the dragon throne.
 一夜守候	Watching Through the Night
@@ -5954,6 +5979,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 一根舊羽	An Old Feather
 一根針，四個字。她自己動的手。	A needle, four words. She did it with her own hand.
 一根鐵杵磨成一根針。那個老婆婆，磨了多久？	An iron pestle ground down to a needle. How long had that old woman been at it?
+一格蓋一樣，走到哪一格，就蓋在哪一格。	One thing to a cell. It is built on the cell you stand on.
 一桶水潑下去，嗤的一聲，白氣沖天。通紅的銅柱響了一響，裂開一道縫。看火的獄卒扭過頭去，像是什麼也沒看見。	A pail of water goes in with a hiss, and white steam shoots up. The red pillar gives a crack and splits. The jailer on fire-watch turns his head away as if he had seen nothing.
 一條不深不淺的河。	A river, neither deep nor shallow.
 一條九個頭的大蛇，九張人臉，一起看著你。《大荒北經》說牠碰過的地方，都變成沼澤，水又苦又辣。	A great serpent with nine heads, and the nine human faces of them all look at you. The Classic of the Great Wilderness says that whatever it touches turns to a marsh, and the water of it is bitter.
@@ -6320,6 +6346,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 一顆，兩顆，十顆。你把它們放進圍裙裡，越放越重。九千年一顆，你算不出這裡是多少年。	One, two, ten. You put them in your apron, and it grows heavier and heavier. Nine thousand years apiece. You cannot reckon how many years are in there.
 一顧茅廬	First Visit to the Thatched Cottage
 一點也不瘋。他看著丞相，沒有生氣，倒像是在看一個病得很重的人。他說：「你做的事，夫妻兩個，在東窗底下說的。窗子，是開著的。」	They are not mad at all. He looks at the chancellor, and is not angry, but as one looks at somebody who is very ill. "What you did," he says, "the two of you spoke of beneath the east window. And the window was open."
+一點木屑	a few shavings
 一鼎滾油	A cauldron of boiling oil
 一，二，三……他走得不快，也不慢，像在自己家的院子裡。走到第七步，正好踩在一塊磚的當中。你鬆了一口氣，才發覺你也在心裡替他走。	One, two, three... He goes neither fast nor slow, as if in his own courtyard. The seventh falls right in the middle of a tile. You breathe out, and find that you have been walking with him in your heart.
 一，二，三……數到七，你忘了自己在氣什麼。街上有個穿鶴氅的老人朝你點了點頭。	One, two, three ... at seven you have forgotten what you were angry about. An old man in a feathered cloak nods to you across the street.
@@ -6523,6 +6550,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 三國|三國演義|劉備|劉皇叔	Three Kingdoms|Romance of the Three Kingdoms|Liu Bei|Imperial Uncle Liu
 三國演義	Romance of the Three Kingdoms
 三國開篇	The Three Kingdoms Begins
+三塊石頭起的灶。灶膛裡的灰是溫的。	A stove built of three stones. The ashes in it are still warm.
 三塊磚	Three bricks
 三天以後，他溜到廚房來，把皇冠放在米缸上，坐在你旁邊剝蒜：「天還沒有亮，就要起來坐著聽人說話，一句也聽不懂，還不能打瞌睡。」他說，「你這裡好，暖和。」	Three days later he slipped into the kitchen, and put his crown upon the rice jar, and sat down beside you to peel garlic. "I've to get up before it's light, and sit and hear people talk. I don't understand a word, and mustn't fall asleep either. It's nice here," he says. "It's warm."
 三天以後，席家老爺子在棺材裡咳了一聲。羊家的地契，一張一張自己飛到了席家桌上，都化成了良田。席方平不要，全分給了佃戶。夜裡他夢見一個鬼卒，喜孜孜地說：「我升官了！絲帶還我行嗎？」	Three days later old Xi coughed in his coffin. The Yang deeds flew one by one on to the Xi table. Xi Fangping would not have them, and gave the land to the tenants. That night a devil came to him in a dream, beaming: 'I've been promoted! May I have my belt back?'
@@ -7001,6 +7029,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 不要	I don't want it
 不要問，給他倒杯水	Ask nothing, pour him water
 不要應	not answer
+不要這塊地了	Give up this land
+不要這塊地了…	Give up this land…
 不見血	bloodless
 不言	Not a Word
 不許	I forbid it
@@ -7662,6 +7692,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 今天早上有霧。你們趴在蘆葦裡，臉貼著泥。先聽見的不是馬蹄，是鐵環，嘩啦，嘩啦，像下雨。林教頭他們假裝打輸了，往這邊跑。	This morning there is mist. You lie among the reeds, your face in the mud. What you hear first is not hooves. It is iron rings, clash, clash, like rain. Instructor Lin and the rest pretend to be beaten, and run this way.
 今天是七月十五，盂蘭盆大齋，晚上要去看放河燈。你用紅紙做了一盞蓮花的。小衙內頭上戴著兩個珠子頭鬚，穿著綠紗衫，拿在手裡，高興得一直轉圈。	Today is the fifteenth of the seventh month, the Feast of All Souls, and tonight they will go to see the river lamps. You have made one of red paper, a lotus. The little master has two pearl tassels on his head and a green gauze coat, and holds it, and is so happy that he turns round and round.
 今天是許家孩子滿月，你是接生的，坐在上席。孩子胖胖的，不愛哭，眼睛黑亮黑亮。他娘坐在窗前梳頭，許相公拿了一朵珠花，要替她戴，戴了半天，戴歪了，兩個人都笑。小青在門口掛紅布。這時候，門外有人敲木魚，一下，一下。	Today the Xus' child is a month old. You brought him into the world, and have the seat of honour. He is plump, and does not cry much, and his eyes are black and bright. His mother sits at the window and combs her hair. Master Xu has a pearl flower, and would put it in for her, and is a long time about it, and gets it crooked; and both laugh. Little Qing is hanging red cloth at the door. And there is someone outside, beating a wooden fish; one stroke, and one stroke.
+今天有{0}的商隊停在貨棧。	A caravan from {0} is at the trading post today.
 今天有三個外國人來問路，走到街上，看見一個討飯的，衣服都是破的，腳底下，卻踩著一朵五彩的雲，亮得把路都照紅了。讀書的那個說：「怎麼一個乞丐，倒是彩雲？」	Today three foreigners asked you the way. In the street they saw a beggar all in rags; and beneath his feet was a cloud of five colours, so bright that the road shone. "How does a beggar come by a cloud like that?" says the scholar.
 今天有個案子，廟裡的伽藍神像背後，插著一把刀，旁邊死了一個和尚。大家都說是那個借宿的窮書生做的，滿身都是血，他自己也說不清楚。	There is a case today. A monk lies dead in a temple, and there is a knife in the back of the guardian god. It was the poor scholar who had slept there, they all say. He was covered with blood, and cannot explain it himself.
 今天有個案子，要去查一座廟，都搶著要去。大爺說輪流；四爺說抽籤，籤是他做的；三爺說，都去，好！展爺說，請五弟去罷。五爺坐在窗臺上，說：「不要你讓。」	There is a case today, a temple to be looked into, and they all want to go. Take turns, says the eldest. Draw lots, says the fourth, who has made the lots. All of us, splendid! says the third. Let brother Fifth go, says Master Zhan. The fifth sits upon the window sill. "I don't want to be given it," he says.
@@ -7672,6 +7703,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 今天東郭門外演武，梁中書坐在演武廳上，兩邊站滿了官。二月天氣，風和日暖。昨天就聽說，中書相公想抬舉一個新來的配軍，叫楊志，又怕大家不服，所以叫他今天下場比試，全城的軍官都來看，要看他有沒有真本事。	Today there are exercises outside the East Gate. Governor Liang sits in the pavilion with officers ranked on both sides. It is the second month, the wind mild and the sun warm. You heard yesterday that His Excellency would like to raise a new convict named Yang Zhi, and fears that the others will not have it, and so he must fight for it today, and every officer in the city has come to see if he is worth it.
 今天楊志回來了，還帶了一個胖大和尚，背上刺著花。兩個人在林子裡打了四五十回合，打出一個老鄉來。和尚叫魯智深，他說他先去過了，山上那個鄧龍怕他本事大，不肯收，給他一腳踢傷，就把三座關都關上，任你在下面罵，他就是不出來。	Today Yang Zhi is back, and with him a huge fat monk with flowers tattooed on his back. They fought forty or fifty rounds in the wood, and found that they came from the same place. The monk is called Lu Zhishen. He had been up there already, he says. That Deng Long feared one better than himself and would not have him. The monk gave him a kick that hurt him, and he has shut all three gates, and one may curse below as one likes, he will not come out.
 今天樓裡忽然多了一個猴子，拿著棒子，東照照，西照照，奇怪地說：「怎麼沒有我？」一百萬面鏡子，沒有一面照出他來。	Today there is suddenly a monkey in the tower, with a staff. He looks into this one and that one. "How is it that I'm not there?" he says in wonder. Of a million mirrors not one shows him.
+今天沒有商隊經過。	No caravan has come by today.
+今天沒有商隊，明天來看看。	No caravan today. Look again tomorrow.
 今天牡丹開了五大叢，比屋簷還高。外面有人砸門，是城裡張衙內，帶著一群人，喝得醉醺醺的，說好香，要坐在花底下喝酒，還要秋公公把園子賣給他。	Today five great clumps of peonies are out, higher than the eaves. There is a hammering at the gate. It is young lord Zhang from the city with a crowd of people, all drunk. How good it smells, he says; and he will sit beneath the flowers and drink, and Grandpa Qiu shall sell him the garden.
 今天的戲，大王排了好幾天。他自己扮如來，坐在蓮臺上，你們五百個扮羅漢、扮金剛、扮比丘尼，站好不許動，不許笑。你站在第三排，手裡拿著一根木頭做的禪杖。大王說：「等他自己拜。他要拜了，才算數。」	The king has rehearsed today's play for days. He himself is the Buddha on the lotus throne, and five hundred of you are arhats and guardians and nuns, and are to stand still, and not to laugh. You are in the third row, with a wooden staff in your hand. "Wait till he bows of himself," said the king. "Unless he does, it doesn't count."
 今天老方丈叫他去，說：「你不能老是這樣。我給你寫封信，去開封府，找包大人。」他拿著信去了，回來的時候，信還在手裡。他說，門上的人不肯替他通報。	Today the old abbot sent for him. "You can't go on like this," he said. "I'll write you a letter. Go to Lord Bao at Kaifeng." He went with it; and when he came home it was still in his hand. They would not announce him at the gate, he says.
@@ -7832,6 +7865,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 他們下來喝茶。男的會磨鏡子，不太說話，把你桌上那面舊銅鏡拿去，磨得亮亮的，不收錢。她看著鏡子裡的自己，好像看一個認識的人。	They get down for tea. The man can polish mirrors, and does not talk much. He takes the old bronze one from your table, and polishes it bright, and will have no money. She looks at herself in it, as at somebody she knows.
 他們不拿錢，也不拿刀。只要是紙，都收走。一個賣年畫的，一擔子門神都給抱走了。	They take no money, and no knives. But whatever is paper they take. A seller of New Year pictures has lost his whole load of door gods.
 他們不知道有漢，更不用說魏晉	They have never heard of Han, to say nothing of Wei and Jin
+他們不要這個。	They do not want that.
 他們丟下的槍和盔，不知道有多少。張將軍叫我們把橋拆了，回去報功。主公嘆道：「三弟勇是勇，可惜少了一點心思。不拆橋，他怕有埋伏，不敢追。拆了，他就知道我們怕了。」張將軍抓了抓頭。可是你永遠記得那天。你後來一個人走到那座修好的橋上，看看沒有人，深深吸了一口氣。	Nobody could count the spears and helmets they left behind. General Zhang had us pull the bridge down, and went back to tell of it. "My brother is brave," sighed our lord, "but he thinks a little less than he might. With the bridge standing they'd fear an ambush and not dare to follow. Break it, and they know that we're afraid." General Zhang scratched his head. But you will always remember that day. Once, much later, you walked by yourself onto the mended bridge, looked round to see that nobody was there, and drew a very deep breath.
 他們互不相識。	They don't know each other.
 他們互相看看。石匠先站了起來，然後是婆婆，把飯碗往籃子裡一放。「五百個，」她說，「那還蹲在這裡吃什麼飯！」	They look at one another. The stonecutter is the first on his feet, and then the old woman, who puts her bowl in the basket. "Five hundred," she says. "Then what are we squatting here for!"
@@ -7859,6 +7893,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 他們在高地上，一個揉眼睛，一個摀耳朵，轉來轉去，忽然不知道該站在哪裡，像兩個跟大人走散的孩子。	They stand upon a rise, and one rubs his eyes, and one holds his ears, and they turn this way and that, and suddenly do not know where to stand; like two children who have lost the grown-ups in a crowd.
 他們坐在裡面等，從前打過的，殺過的，都坐在一起。頭幾年還吵，後來就不吵了。聞太師跟黃將軍，有一次，還下起棋來。	They sit and wait in there, those who had fought one another, and killed one another, side by side. In the first years they still quarrelled, and then no more. Once the Grand Tutor and General Huang even played chess.
 他們好像沒有聽見。也許你的聲音太小了，也許師父不想聽見。他手裡已經捻起了訣，那猴子抱著頭倒在地上。	They do not seem to hear you. Perhaps your voice was too small, or perhaps the master did not wish to. He has begun to say something under his breath; and the monkey is on the ground, holding his head.
+他們帶來的	What they brought
 他們帶著你們這些人，連夜到了荊州城下。城上的人認得你們的聲音，就把門開了。呂蒙傳令：亂殺一個人，亂拿百姓一樣東西，軍法處置。他有個同鄉拿了人家一頂斗笠，蓋鎧甲擋雨，他哭著斬了。天亮的時候，百姓照樣開門做買賣，荊州已經換了旗子，沿江的烽火臺，一座也沒有亮。你後來常常到江邊來，看那些搖船的人。	They took you along, and came under the walls of Jingzhou that same night. The men on the wall knew your voices and opened the gate. Lü Meng gave the order that whoever killed without cause or took a thing from the people should answer for it by martial law. A man from his own village had taken somebody's straw hat to keep the rain off his armour, and he wept, and had him beheaded. At daybreak people opened their shops as ever, and Jingzhou had changed its flag. Not one tower along the river had been lit. You often come down here since, and look at the men who scull by.
 他們從二更打到天亮，釘鈀跟鐵棒碰出來的火星，照得山都紅了。猴子忽然說：「我現在改邪歸正，保唐僧去西天取經。」大王停住手：「取經人在哪裡？」	They fight from the second watch until dawn, and the sparks between rake and staff light the whole mountain red. "I have mended my ways," says the monkey suddenly, "and am taking the Tang priest to the West for the scriptures." Your king holds his hand. "Where is the pilgrim?"
 他們從山上打到天上，去找觀音，找玉帝，找唐僧，唸緊箍咒，兩個一齊叫頭疼。又打到陰司，地藏菩薩案下的諦聽，伏在地上聽了一會兒，說：「我知道是誰，可是不能當面說。」	They fought from the mountain up to heaven; to Guanyin, to the Jade Emperor, to the priest, who said the spell, and both cried out with pain. They fought down into the world below, and the beast Diting, beneath the desk of the Bodhisattva Dizang, laid its ear to the ground and listened. "I know which it is," it said. "But I must not say it to their faces."
@@ -7900,6 +7935,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 他們自己	themselves
 他們藏著短刀進帳，說有機密的事。看見他鬍子豎著，眼睛睜著，兩個人本來不敢動手，後來聽見他打鼾，像打雷一樣，才走近去。他大叫了一聲。那年他五十五歲。天亮的時候，那兩個人已經帶著東西投東吳去了。你常常想，那一晚，帳裡的鼾聲還在響的時候，要是有個人走到帳門口，說一句話，隨便什麼話。	They went in with short knives hidden, saying it was a secret matter. They saw his beard on end and his eyes open, and at first they dared not. Then they heard him snore, like thunder, and came near. He gave one great cry. He was fifty-five. By daybreak the two were gone over to Wu with what they had taken. You often think of that night: if, while he was still snoring there, somebody had come to the door of the tent and said a word, any word at all.
 他們要的只是磨勒	It is only Mole they want
+他們要的（倉房裡的也算）	What they want (your storehouse counts too)
 他們見了面，都呆住了。大鬍子看著那女子說：「那，那是我呀！」女子看著大鬍子，摸摸自己的下巴，大叫一聲：「俺的鬍子！」	They see one another, and both are struck dumb. "But... but that's me!" says the beard, and stares at the woman. The woman stares at the beard, and feels her own chin. "My whiskers!" she roars.
 他們說是給知府相公送東西的，借路過一過。擔子放在地上，扁擔卻都握在手裡。你走街串巷敲了二十年鑼，挑夫歇下來的時候，手是鬆的。	They're bringing things for the prefect, they say, and only want to pass. The loads are on the ground, but every man still has his pole in his hand. You have walked these streets with your gong for twenty years. When a porter rests, his hands are loose.
 他們說是錦毛鼠，才二十幾歲。後來他的朋友來了，也不罵你，只把一張紙，放在你面前。你把圖畫了，哪裡是活的，哪裡是死的，每一塊。畫到最後一塊板，你的筆停了很久。現在還是你帶路：「跟著我，數著磚。一步，也不要多。」	They said that it was the Sleek Rat. He was only in his twenties. Later his friends came. They didn't curse you, only laid a sheet of paper in front of you. You drew it all, where it lives and where it kills, every board. At the last board your brush stood still for a long time. It is still you who show the way. "Follow me, and count the bricks. And not one step more."
@@ -9548,6 +9584,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你在{0}裡找了個避風的角落，把包袱枕在頭底下，睡了。這裡不收錢，也沒有人催你。	At {0} you find a corner out of the wind, put your bundle under your head, and sleep. It costs nothing here, and nobody hurries you.
 你在{0}身上找到一些錢。	You find some money on {0}.
 你在{0}這裡找了個角落躺下，一閉眼就睡著了。	You lie down in a corner at {0}'s, shut your eyes, and are asleep.
+你在「{0}」借宿一晚。{1}的床，睡起來很踏實。	You stay the night at "{0}". You sleep soundly in {1}'s bed.
 你在人堆裡轉了三圈。每一個孩子都回頭看你，沒有一個穿大紅的。	Three times you go round in the crowd. Every child looks back at you, and not one is in scarlet.
 你在保安堂碾藥。先生姓許，人老實；娘子姓白，看病比誰都準，窮的不收錢，每天門口都排到街上去。大家叫她白娘娘。你只覺得兩件事奇怪，夏天她屋裡特別涼，還有，家裡從來沒有老鼠。今天是端午，青青姐一大早就說不舒服，出門去了。	You grind drugs in the Bao'an Hall. Your master, Xu, is an honest soul; and his wife, Lady Bai, knows what ails people better than anyone, and takes nothing from the poor, and every day they stand out into the street. You only find two things strange. It is so very cool in her room in summer; and there are never any mice in the house. Today is the fifth of the fifth month. Qingqing said early that she was not well, and went out.
 你在公開世界（不用密碼，最多 {0} 人）。	You're in the public world (no password, up to {0} people).
@@ -9654,6 +9691,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你坐在藥簍旁邊等。你接生過羊，知道這種時候不要催。	You sit down beside the basket and wait. You have helped ewes at lambing, and know that at such a time one must not hurry them.
 你坐在車上，左右二十四個人，穿黑衣，光著腳，披著頭髮，拿著劍推車，前面一個人舉著黑旗，像天上的神將。五百人擂鼓，一千人護著，埋伏在路邊。那邊，另一個孔明已經出去了，那個大概是真的，你也不敢說。	You sit in the chair with twenty-four men about it, in black, barefoot, hair down, swords in hand, to push it, and one in front with a black flag, like captains of Heaven. Five hundred beat the drums, a thousand guard you, and you lie hidden by the road. Over there another Kongming has gone out already. That is probably the real one, but you would not swear to it.
 你坐在馬上看，手裡還牽著那根樹枝。旁邊的兄弟說：「我們，贏了？」張將軍回過頭來，嗓子已經啞了，他用手比了一比：拆橋。	You sit on your horse and watch, still holding your branch. "Did we win?" says the man beside you. General Zhang looks round. His voice is quite gone. He says it with his hands: break up the bridge.
+你埋下一節竹鞭。竹子這東西，給它一寸，它自己會要一尺。	You bury a length of bamboo root. Give bamboo an inch and it will take a foot by itself.
 你埋好了，拍拍土。枝上有朵花回頭看了你一眼。說不定是風。	You bury them and pat down the earth. A flower on the branch turns to look at you. Perhaps it is only the wind.
 你埋好了，踩平。明年這棵樹會高一點，不會有人問為什麼。	You bury it, and tread down the earth. Next year the tree will be a little taller, and nobody will ask why.
 你報了一個連自己都不好意思的數。{0}瞪著你，忽然笑了：「行，算你敢開口！」	You name a figure that shames even you. {0} stares, then laughs. "Done, for daring to say it!"
@@ -9735,6 +9773,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你已經是{0}的人，要先 clan leave。	You already belong to {0}; clan leave first.
 你已經是{0}的徒弟了。	You're already {0}'s disciple.
 你已經是秀才了。再上去是舉人，中了就能做官，親戚朋友一夜之間都會多起來。難處不在題目，在熬：吃睡都在那一格號舍裡。	You are a licentiate now. Next comes the provincial graduate, who may hold office and finds overnight how many friends and relations he has. The questions are not the hard part. It is the enduring: one eats and sleeps in that one cell.
+你已經有自己的地方了。	You already have a place of your own.
 你已經累得氣喘吁吁，先休息一下吧。	You're already out of breath; rest a while first.
 你已經讚過{0}。	You've already praised {0}.
 你已經開了房，房號：{0}　密碼：{1}	You've already opened a room. Code: {0}  Password: {1}
@@ -9785,6 +9824,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你從佛像的手臂底下看出去。孫權站在那裡挨罵，三十歲的人了，紫色的鬍子，低著頭，像你打破碗的時候一樣。	You look out from under the Buddha's arm. Sun Quan stands there being scolded, a man of near thirty with a purple beard, his head hanging, just like you when you have broken a bowl.
 你從來沒有在這麼多人面前說過話。你說了自己的名字，說了村子的名字，說了四個月。你發現，你說的時候，他不敢看你。	You have never spoken before so many people. You say your name, and the name of your village, and tell of the four months. As you speak, you find, he does not dare to look at you.
 你從來沒有看見過他。	You have never seen him.
+你從倉房拿了 {0} 份{1}。	You take {0} {1} from the storehouse.
 你從前什麼都笑。現在還笑得出來嗎？	You used to laugh at everything. Can you still?
 你從前在興慶宮當差，那時候夜裡，一千盞燈，歌唱到天亮。現在上皇搬到這邊來了，院子大，人少，草長到臺階上。夜裡只點一盞，他自己挑燈心，挑到沒有了，還坐著。你想替他換一盞，他說：「不用。亮了，看得見她不在。」	You used to serve in the Xingqing Palace, when there were a thousand lamps at night, and singing until dawn. Now the old Emperor has been moved to this side. The courts are large, and people few, and the grass grows up on the steps. At night there is but one lamp. He trims the wick himself, until there is none left, and still he sits. You would bring him another. "No," he says. "If it's bright I can see that she isn't here."
 你從前箭法那麼好，現在開酒店，不想當年嗎？	You used to be such an archer. Now you keep a tavern. Don't you miss it?
@@ -9890,6 +9930,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你手裡還護著一點火。丞相蹲了下來，看著你的手	You still hold a little fire in your hands. The Chancellor crouches down and looks at them
 你才「喂」了一聲，風吹過來，把聲音吹走了。你又不敢大聲。這岡上，還有別的東西在聽。	You have only said "Hey", and the wind carries it off. You dare not call louder. There is something else on this ridge, listening.
 你才划到湖心，就聽見前面撲通撲通，是城上往下丟石頭，射箭的聲音。你停了槳。你叫他的名字，叫得很小聲，怕城上的人聽見，也怕沒有人應。	You had got only to the middle of the lake when you heard splashes ahead, stones and arrows from the wall. You held your oar. You called his name, very softly, for fear that they should hear it on the wall; and for fear that nobody should answer.
+你打下四根柱子，把草一把一把鋪上去。天快黑的時候，你有了一間屋子。\n從這裡往外 {0} 步，都是「{1}」的地方。	You drive in four posts and lay on the thatch, armful by armful. Before dark you have a house.\n{0} steps out from here, on every side, is "{1}".
+你打下木樁，編上枝條。	You drive in the stakes and weave the twigs between them.
 你打不過那個潑皮，還學拳做什麼？	You can't beat that ruffian. Why learn to box at all?
 你打了一桶井水上來，看了看，很清。你想起那幾個穿道袍的，又把它倒掉了，去燒你自己的茶爐。	You draw a bucket from the well and look at it. It is quite clear. Then you think of those in the Taoist robes, and pour it away, and go to light your own tea stove.
 你打了一桶，又打了一桶，把能裝的都裝滿。旁邊的人笑你，說山下就有，急什麼。後來那幾天，他們一個一個來找你，每人只能喝一口。	You fill one bucket and then another, and everything that will hold water. The others laugh. It's just down there, what's the hurry? In the days that came after they came to you one by one, and there was one mouthful for each.
@@ -9909,10 +9951,13 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你找了很久，找不到。火裡看不出哪裡是哪裡。你忽然想起來，爐子的火，你出門前是熄了的。你一向很小心。	You look for a long time and cannot find it. In a fire one cannot tell what is where. It comes to you that you put out your oven before you left. You were always careful.
 你找到了一面寫著字的牆。	You have found a wall with writing on it.
 你把 {0} 件{1}賣給了{2}，得到{3}。	You sell {0} {1} to {2} for {3}.
+你把 {0} 份{1}放進倉房。（{2}/{3}）	You put {0} {1} into the storehouse. ({2}/{3})
 你把 {0} 名兵丁都遣散回家了。	You disband all {0} soldiers and send them home.
 你把 {0} 擔{1}出給{2}，得到{3}。	You sell {0} loads of {1} to {2} and get {3}.
 你把{0}件{1}放進{2}。	You put {0} {1} into {2}.
+你把{0}埋進土裡，輕輕拍平。約 {1} 分鐘後有得收。	You put the {0} into the earth and pat it flat. It will be ready in about {1} minutes. 
 你把{0}抹在纏手的布條上。	You rub {0} into the cloth wound round your hands.
+你把{0}拆了，撿回{1}。	You take down the {0} and keep {1}.
 你把{0}敷在傷口上，覺得好多了。	You apply {0} to your wounds and feel much better.
 你把{0}細細地抹在{1}上。	You rub {0} carefully over {1}.
 你把{0}裝滿了{1}{2}。	You fill {0} with {1}{2}.
@@ -9936,6 +9981,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你把包袱放下，叫孩子閉上眼睛數到一百。他數到六十三，就聽見你說：「好了，走吧。」	You put down the bundle and tell the boy to shut his eyes and count to a hundred. He has got to sixty-three when he hears you say: 'All right. Off we go.'
 你把半盒膏藥放在他手裡。「他說，你的手拉過那張弓，天冷也會痛。一人一半。」老甲士打開盒子聞了聞，抹了一點在指節上。第二天，城裡的藥攤旁邊多了一張凳子。兩個人都不說話，一個看左邊的街，一個看右邊的街。	You put half a box of the plaster in his hand. "He says that your hand drew that bow, and must ache in the cold too. Half for each." The old guardsman opens the box, and smells it, and rubs a little on his knuckles. The next day there was a second stool at the medicine stall in the city. Neither of the two said a word. The one looked up the street, and the other looked down it.
 你把土踩實，在上面種了一棵白菜。那棵白菜後來長得特別好。	You tread the earth down and plant a cabbage on top. It turns out to be a particularly good cabbage.
+你把地整平了，撒上草籽。	You level the ground and scatter grass seed.
 你把外衣摺得四四方方，放在椅子上，兩顆棗子放在外衣上。「誰走累了，」你說，「讓他坐一下。」窗外的風吹進來，一點灰也沒有。	You fold the coat quite square, and lay it on the chair, and the two dates on the coat. "If anybody's tired with walking," you say, "let him sit here a while." The wind comes in at the window, and there is no dust in it at all.
 你把子期的事說了。俞伯牙放聲大哭，到了江邊墳前，焚香再拜，撫琴彈了一曲。彈罷，他取出解手刀割斷琴弦，雙手舉琴，向祭石臺上用力一摔，摔得玉軫拋殘，金徽零亂：「摔碎瑤琴鳳尾寒，子期不在對誰彈！春風滿面皆朋友，欲覓知音難上難。」他把一根斷弦交給你：「子期死了，我終身不復鼓琴。這根弦，你留著吧。」	You tell him about Ziqi. Yu Boya bursts into loud weeping, goes to the grave by the river, burns incense and bows again, then plays a piece on his zither. When it is done, he takes out his knife and cuts the strings, lifts the zither in both hands and dashes it on the offering stone, the jade pegs flying and the gold studs scattered: "I smash the zither, its phoenix tail grows cold; with Ziqi gone, for whom should I play? Spring faces everywhere are friends, but one who truly knows is hard, so hard to find." He hands you a broken string: "Ziqi is dead; I will never play again as long as I live. Keep this string."
 你把它們排在地上，看著它們從紅的變成黑的，要好久。銅柱涼得比人慢。	You lay them out upon the ground and watch them turn from red to black. It takes a long time. Bronze is slower to grow cold than a man.
@@ -9964,6 +10010,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你把牢門鎖好，一路跑到東門外十里牌。酒店門口坐著一個婦人，眉粗眼大，胖面肥腰，插著一頭的釵。你說：「姆姆，解家兄弟在牢裡，要沒命了。」她叫聲苦，叫伙計：「快去尋得二哥家來說話！」	You lock the cell and run all the way to the Ten Li Post outside the East Gate. At the door of the wine shop sits a woman with thick brows and big eyes, broad of face and waist, her hair full of pins. "Aunt," you say, "the Xie brothers are in prison, and it's their life." She cries out, and calls to her man: "Quick, fetch my husband home!"
 你把王子喬的話說了。桓良手中的香跌在地上，老淚縱橫：「太子……太子還在！」	You give Wang Ziqiao's message. The incense falls from Huan Liang's hand, and old tears stream down his face: "The prince... the prince still lives!"
 你把瞎眼婆婆悄悄接進開封府。包拯焚香沐浴，在後堂對她行了大禮，聽她從頭說起那二十年前的冤情：狸貓換太子，冷宮大火，宮女寇珠撞階而死……後來包拯奏明聖上，母子相認，天下大白。郭槐伏法，劉太后自縊。聖上加你為龍圖閣大學士，賜你御前行走：「卿之清正，朕今日方知。」	You quietly bring the blind old woman to Kaifeng. Bao Zheng bathes and burns incense, bows to her with full ceremony in the rear hall, and hears from the beginning the wrong of twenty years ago: the civet cat swapped for the prince, the fire in the cold palace, the palace maid Kou Zhu who dashed herself to death on the steps... Later Bao Zheng reports to the throne, mother and son are reunited, and all is made plain to the realm. Guo Huai is executed and Empress Dowager Liu hangs herself. The Emperor makes you Grand Academician of the Dragon Diagram Pavilion, with leave to attend him: "Your integrity, We see only today."
+你把石片一塊一塊鋪平，踩了踩。	You lay the flat stones one by one and tread them down.
+你把石頭疊起來，退後兩步看看，又挪了一下。	You pile up the stones, step back two paces to look, and shift one a little.
 你把石頭磨平，放下錘子。山晃了一下，又晃了一下，好像在等。你走過去，坐在那塊石頭上。山就不動了。你坐到天亮才起來，石頭是暖的。	You smooth the stone and lay down the hammer. The hill shakes once, and once more, as if it were waiting. You go and sit down on the stone, and it is still. You sit until dawn. When you get up the stone is warm.
 你把碗翻過來。崇黑虎看了一眼，沒有說話，往裡頭倒了半碗酒。	You turn it up. Chong Heihu glances at it, says nothing, and fills it half full of wine.
 你把空碗放在他面前。他看著碗底那兩條線，一條短，一條長，看了半個晚上。後來你看見他在月亮底下睡著了，那條跛腿自己動了動，站起來，往西邊走。他睜著一隻眼睛，沒有攔它。	You put the empty bowl before him. He looks at the two lines on the bottom of it, one short and one long, and looks for half the night. Later you see him asleep in the moonlight; and the lame leg stirs by itself, and gets up, and goes off to the west. He has one eye open; and he does not stop it.
@@ -10012,6 +10060,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你把鏢貨送到了華陰鬥蟲場，收貨的人點驗無誤，在鏢票上蓋了印。	You deliver the goods to the Huayin cricket ring; the receiver checks them over and stamps the waybill.
 你把鏢貨送到了長葉林官道，收貨的人點驗無誤，在鏢票上蓋了印。	You deliver the goods to the Changye Forest road; the receiver checks them over and stamps the waybill.
 你把門打開一條縫。外面站著一個人，穿著很好的袍子，從上到下都在滴水。他的手裡提著一樣東西，圓圓的，用布包著。領子上面，什麼也沒有。他把手抬起來，又想敲，發現門開了，手停在那裡。	You open the gate by a crack. Outside stands a man in a very good robe, dripping from top to bottom. In one hand he carries something round, wrapped in a cloth. Above the collar there is nothing. He lifts the other hand to knock again, finds the gate open, and the hand stops in the air.
+你把門板卸下來，回頭看了一眼。過不了多久，草會長回來的。（撿回{0}）	You lift the door off its hinges and look back once. Before long the grass will grow again. (You keep {0})
 你把靈芝嚼碎了，撬開他的牙關灌下去。過了半頓飯工夫，他喉嚨裡咯了一聲，睜開眼來，第一句話是：「我的孩子們……都過關了嗎？」遠處，一個背劍提花籃的少年，正沒命地奔過來。	You chew the lingzhi soft, force his teeth and get it down. After half a mealtime there is a rattle in his throat, and he opens his eyes. His first words are: 'My children... are they all through the pass?' Far off a lad with a sword and a flower basket comes running for his life.
 你把餅吃完，才拉開繩子，給他作了個揖。他先是要生氣，後來抓抓頭：「算了，餅也沒有白請。你看起來，是真的餓。」	You eat the cake, and only then pull the rope, and bow to him. He is going to be angry; and scratches his head. "Never mind. The cake wasn't wasted. You really did look hungry."
 你把鶴氅的領子拉平，把羽扇放在它手裡。手指是木頭的，有一根刻得特別細，磨得很光。你忽然說：「丞相，路不平，您坐好。」旁邊的人沒有笑你。	You smooth the collar of the crane cloak and set the feather fan in its hand. The fingers are wood, and one is carved very fine and polished smooth. "The road is rough, Chancellor," you find yourself saying. "Sit fast." Nobody laughs at you.
@@ -10033,6 +10082,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你押著一個犯人，從南京到台州過堂。犯人姓萬，冒充中書，膽子小得像老鼠，一路上哭。奇怪的是，跟著來的那一位，叫鳳四老爹，五十多歲，紫臉膛，兩隻眼睛像銅鈴，他跟這個姓萬的，非親非故，只在人家的酒席上見過一面，看他給鎖走了，就說：「我陪你去。」	You are taking a prisoner from Nanjing to Taizhou, to be tried. He is called Wan, and passed himself off for a secretary; and he is as timid as a mouse, and weeps all the way. The strange thing is him who came along. They call him Fourth Master Feng. He is past fifty, with a purple face, and eyes like brass bells. He is neither kin nor friend to this Wan. They had met but once, at somebody's dinner; and when he saw him chained and led off he said: "I'll go with you."
 你押錯了，輸了{0}。	You called it wrong and lose {0}.
 你抽了一塊，揣在懷裡。旁邊賣藕粉的婆婆說：「我奶奶也抽過。」	You pull one out and put it inside your coat. "My grandmother took one, too," says the old woman who sells lotus starch.
+你拆了又蓋，忙了好些天。茅草換成了瓦，門也高了。現在這是一間{0}，地往外寬到 {1} 步。	You pull down and build up, day after day. The thatch is tiles now, and the door is taller. This is a {0}, and the land reaches {1} steps.
 你拉不住。他從椅子上跳上戲臺，揪住白玉喬，一拳一腳，打得他唇綻齒落。大家上去勸開了。你撿起那幾顆牙，包在手帕裡，不知道該還給誰。	You cannot. He leaps from his chair up on the stage, seizes Bai Yuqiao, and with one blow and one kick splits his lip and knocks out his teeth. They got them apart. You picked up the teeth in a handkerchief, and did not know whom to give them to.
 你拉不住，繩子從手裡滑過去，掌心都是血。牠跳過去的時候，回頭看了你一眼，像在說，你看不見嗎？	You cannot. The rope runs through your fingers, and there is blood on your palms. As it leaps it looks back at you, as if to say: can't you see it?
 你拉住了，忽然不知道要說什麼。你想了半天，說：「陛下，我冷。」他看著你，手不抖了。	You have hold of it, and suddenly do not know what to say. You think for a long time. "Your Majesty," you say, "I'm cold." He looks at you, and his hand stops shaking.
@@ -10071,6 +10121,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你挑中了。車從頭頂翻過去，影子把月亮遮了一下。一輛，一輛，又一輛。你記得它們哪一輛偏左。	You have it. The cart goes over your head, and its shadow puts out the moon for a moment. One, and one, and another. You remember which of them swerve to the left.
 你挑著布走到這條路上，聽見前面一聲呼哨，趕緊連擔子帶人滾進草叢裡。六個大漢從樹後跳出來，拿刀的拿刀，拿弓的拿弓。你以為他們看見你了，原來不是，後面來了一個和尚，騎著白馬，一個穿虎皮裙的，牽著馬走在前面。	You were coming along this road with your cloth when there was a whistle ahead, and you rolled into the grass, pack and all. Six big men leap out from behind the trees with swords and bows. You think that they have seen you; but it is not that. Behind you comes a priest on a white horse, and before him, leading it, one in a tiger skin kilt.
 你挑著粥上城。城外四兄弟，每一個都有兩丈多高。拿劍的那個把劍一晃，黑風裡面千萬枝戈矛；抱琵琶的一撥弦，地上就起火。一個腳踩火輪的孩子衝出去，不怕火。	You carry the porridge up to the wall. Outside are four brothers, every one of them over twenty feet tall. The one with the sword waves it, and in the black wind are ten thousand spears. The one with the lute plucks a string, and the ground burns. A child on wheels of fire rushes out. He isn't afraid of fire.
+你挖了下去，挖到半人深，水自己滲了出來。	You dig down until you stand waist deep, and the water comes in by itself.
 你挺直了。背上什麼也沒有寫，可是挺直了以後，好像有一個字正在慢慢浮上來。	You straighten it. There is nothing written there. And yet, now that it is straight, a character seems slowly to come to the surface.
 你捏著{0}唸了幾句咒語，往前一拋，符紙無火自燃！	You hold {0}, chant a few words of a spell and fling it forward, and the paper bursts into flame of itself!
 你捏訣念咒，搖身一變，變成了{0}。野獸都認不出你了。	You form a seal, chant a spell, give a shake, and become {0}. Not even the beasts know you.
@@ -10101,6 +10152,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你提著燈回頭。路還是那條路，回來卻快得多。	You turn back with your lamp. It is the same road, and yet it is much shorter coming home.
 你提著繩子站在元帥後面。那個踩火輪的孩子來得真快，槍尖已經到了馬前。元帥動也不動，只是把肩膀一抖，背後的光，像扇子一樣打開了。	You stand behind the Marshal with your rope. The child on wheels of fire comes very fast, and the point of his spear is already at the horse's chest. The Marshal doesn't move. He only gives his shoulders a shake, and behind him the light opens like a fan.
 你提著那條棒。村道口站著一個都頭，帶著二十把火把。「放下東西。」他說，「裡頭出來的，都是賊贓。」	You have the staff in your hand. At the end of the village road stands a constable with twenty torches. "Put that down," he says. "Whatever comes out of there is stolen goods."
+你插下一段帶芽的枝，澆了水。這裡的地氣好，它長得很快。	You set a budding branch in the ground and water it. The soil is good here, and it grows fast.
 你插了三面，自己退後看了看：這不就是一座怕得要命的城嗎？你又一面一面拔下來。白忙了一場。樓上那個人沒有抬頭，彈錯了一個音，大概是在笑。	You put up three, and step back to look. It is the very picture of a town that is frightened to death. One by one you pull them out again. It was all for nothing. The man upstairs does not raise his head, but he plays a wrong note. He is probably laughing.
 你換絃的時候，那個人說，這是伏羲氏做的瑤琴，梧桐三丈三，截成三段，取中間那一段，浸在水裡七十二天。一個字也沒有錯。大人慢慢地，把背挺直了。	As you put on a new one the man tells of the lute: how Fuxi first made it, of a paulownia thirty-three feet high, cut in three, and the middle part laid in water for seventy-two days. He has not one word wrong. Slowly the master sits up straight.
 你握住{0}運轉真元，一股清涼的靈氣順著掌心流進經脈。{1}	You grip {0} and drive your True Qi, and a cool spirit energy flows from your palm into your meridians.{1}
@@ -10141,6 +10193,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你擦著他的肩膀走過去，走了幾步，又走回來。你說：「先生的帽子歪了。」他伸手去扶，手在抖。你替他扶正了：「江南八十一州百姓的命，都在你手上。」	You brush past his shoulder, go a few steps, and come back. "Your hat is crooked, sir." He puts up his hand, and it shakes. You set it straight for him. "The lives of all the people of the South are in your hands."
 你擺好了。隔壁號舍有人說：「借過，我也想摸一摸。」聲音很老了。	You lay them straight. "Let me by," says somebody in the next cell. "I should like to touch them, too." It is a very old voice.
 你擺正了。轉個身再看，又歪了，一隻朝東，一隻朝西，像剛有人走過。	You set them straight. You turn round, and they are crooked again, one to the east and the other to the west, as if somebody had just walked in them.
+你收了 {0} 份{1}。土還是溫的。	You harvest {0} {1}. The earth is still warm.
 你收了一半，聽見牛二說：「我三十文買一把，也切得肉，切得豆腐！你的有什麼好處？」你心裡想，快走吧，青臉的，別跟他說話。可是他偏偏認真地答了起來。	You are half done when you hear Niu Er. "I can get one for thirty coppers that cuts meat and cuts bean curd! What's so good about yours?" Go, you with the blue face, you think, don't talk to him. But he has begun to answer, quite seriously.
 你收了手。{0}倒在地上喘氣，看著你手裡的獸糧。現在可以馴服牠。	You hold back. {0} lies panting on the ground, its eyes on the feed in your hand. You can tame it now.
 你收到一半，糜夫人按住你的手：「不用收了。二叔要是死，我們也不走。」她把一把剪刀放在袖子裡。	You are half done when Lady Mi lays her hand on yours. "Leave it. If Second Uncle dies, we aren't going anywhere." She has put a pair of scissors in her sleeve.
@@ -10251,6 +10304,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你沉下氣來，一招一招打得又重又實。	You settle your breath, and strike blow by blow, heavy and full.
 你沉腰坐馬，封住門戶。	You sink into your stance and shut every door.
 你沒學過符紋，畫了也不過是一張花紙。（茶館的說書先生會教）	You never learnt sigils: whatever you draw is only a pretty sheet of paper. (The storyteller in the teahouse teaches them)
+你沒有{0}。	You have no {0}.
 你沒有力氣衝鋒。	You haven't the strength to charge.
 你沒有可以拿出來的東西。	You have nothing to bring out.
 你沒有可以放下的方塊。先挖些東西，或者合成木板。	You have no blocks to place. Dig something first, or craft some planks.
@@ -10508,6 +10562,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你精神正好，躺下也睡不著。	You are wide awake. You wouldn't sleep if you lay down.
 你紮得很緊。她忽然問：「他真的，先看杯子底下？」你說真的。她沒有再說話。	You tie them tight. "Does he truly look beneath the cup?" she asks suddenly. Truly, you say. She says no more.
 你紮穩馬步，雙手抱住那個三百斤的石墩，大喝一聲，舉過頭頂，繞場走了一圈，才輕輕放下，面不改色。	You sink into a firm horse stance, wrap both arms round the three-hundred-catty stone, give a great shout and heave it overhead, walk a full circle of the ground, then set it down gently, not a hair out of place.
+你累得抬不起手，先歇一歇。	You are too tired to lift your hands. Rest first.
 你終於支撐不住，倒在地上，真元散了大半……天劫沒有渡過。	At last you can hold out no longer and fall to the ground, most of your True Qi scattered... you have not survived the tribulation.
 你終於走到了靈山腳下，望見大雷音寺的金頂。十萬八千里路，一步一步都是自己走過來的。	At last you reach the foot of the Holy Mountain and see the golden roofs of the Thunderclap Temple. A hundred and eight thousand li, every step walked yourself.
 你給了{0}{1}。	You give {0} {1}.
@@ -10533,6 +10588,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你翻到猴屬那一頁，整整齊齊一片墨，一個名字也看不見。判官苦著臉：「三千年了，每次對賬都對不上。」他啪地把簿子合上：「你的？你的不能看。」	You come to the monkeys: a neat page of solid ink, and not one name to be read. The judge makes a sour face: 'Three thousand years, and the accounts have never balanced.' He claps the book shut: 'Yours? You can't look at yours.'
 你翻身騎上{0}。坐得高，風也大些。（打鬥時攻擊 +{1}，閃避 +{2}）	You swing up onto {0}. It is high up here, and windier. (In fights: attack +{1}, dodge +{2})
 你翻進縣衙，案上已經有人了。一個白衣人坐在公案上剔牙，旁邊一盤魚骨頭。他拿過扇子看了看，抽出一把刀，連扇子帶公文釘在桌上，釘得很正。「你那樣放，他看不見。」他說。	You climb into the yamen, and there is somebody at the table already. A man in white sits on it picking his teeth, with a plate of fish bones beside him. He takes the fan, looks at it, draws a knife, and nails it to the table through all the papers, quite straight. "The way you were going to put it," he says, "he would never have noticed."
+你翻開土，一壟一壟地耙直。	You turn the earth and rake it straight, ridge by ridge.
 你老闆姓鄭，賣肉的，在渭州城裡卻自稱鎮關西。狀元橋下兩間門面，十來個刀手。前些日子他寫了一張三千貫的文書，娶了個賣唱的姑娘，錢沒有給，人玩厭了趕出去，反過來向她老子要那三千貫。今天早上，魯提轄大踏步走進來。	Your master is named Zheng. He sells meat, and calls himself the Terror of the West here in Weizhou. He has two shop fronts below the Scholar's Bridge and ten cutters or so. Some time ago he signed a paper for three thousand strings and took a singing girl to wife. He never paid it; and when he was tired of her he turned her out, and now asks her father for those three thousand. This morning Major Lu comes striding in.
 你老骨頭了，嗓門還在。那幾個罵罵咧咧走了，還在她的招牌上，寫了一行字。你沒有告訴她，自己蹲在那裡，用指甲，一點一點刮掉了。	Your bones are old, but you still have your voice. They went off cursing; and wrote a line beneath her sign. You did not tell her. You squatted there, and scraped it off with your nail, bit by bit.
 你聞到的，是你娘釀的米酒，過年才有的。你看見一扇門，門縫裡有燈。你差一點就走進去了。是那幾匹馬，忽然叫了起來，把韁繩，從你手裡，扯得緊緊的。	What you smell is the rice wine that your mother used to make, for the New Year only. You see a door, and light through the crack. You had all but walked in. It was the horses that neighed all at once, and drew the reins tight in your hand.
@@ -10676,6 +10732,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你講到一半，路邊有個騎馬的少年停下來聽。講完，他沒有說話，掉轉馬頭，往南走了。	Halfway through a boy on a horse stops by the road to listen. When it is done he says nothing, turns his horse, and rides south.
 你講得很有道理，越講越大聲，天都黑了。睜開眼，漢鍾離在打呵欠：「你贏了。」他說，「贏了什麼？」	You are quite right, and louder and louder about it, until it is dark. You open your eyes. Zhongli Quan is yawning. 'You won,' he says. 'What did you win?'
 你識字不夠多（讀書識字要 {0} 級），看不懂{1}。	You can't read well enough (Reading and Writing level {0} needed) to understand {1}.
+你買了 {0} 份{1}，付了{2}。	You buy {0} {1} for {2}.
 你買了一串糖葫蘆，咬一口，抬一下眼。那孩子伏在那人背上，也看見了你。他沒有出聲，只把手裡一根線，輕輕搖了一搖。他們拐進了大相國寺。	You buy a stick of candied haws, take a bite, and lift your eyes. The child on the man's back has seen you too. He makes no sound, but gives a little shake to a thread in his hand. They turn in at the Great Xiangguo Temple.
 你買了一盒別的藥。走出幾步，他在後面說了一聲：「多謝。」你沒有回頭。	You buy a box of something else. A few steps away you hear him say behind you, "Thank you." You do not look back.
 你買了五個人的，又回頭，多買了一份，給那位姓展的。賣魚的問你：「辦喜事？」你說：「還不知道。」	You buy for five; and then go back, and buy one more, for that Master Zhan. "Is there a wedding?" asks the fishmonger. "I don't know yet," you say.
@@ -10904,6 +10961,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你還沒有睜開眼，先聽見風聲。雲在腳底下。\n對面站著一個穿白衣的老人，手裡一桿槍，槍尖上停著一片雪。你低頭，看見一雙不是你的手，老得多，也穩得多，握著一口劍。\n「三十年了。」他說，「今天把它打完。」	Your eyes are still shut, and the first thing is the wind. There are clouds beneath your feet.\nAcross from you stands an old man in white with a spear in his hand, and a flake of snow rests on its point. You look down, and see a hand that isn't yours, much older, and much steadier, and it holds a sword.\n"Thirty years," he says. "Today we shall finish it."
 你還沒有睜開眼，先聽見風聲。雲在腳底下。\n對面站著一個穿白衣的老人，手裡一桿槍，槍尖上停著一片雪。你低頭，看見一雙不是你的手，老得多，也穩得多，握著一口劍。\n「三十年了。」他說，「今天把它打完。」\n（這是夢，輸贏都不要緊。挑一樣兵器，按下去就開打；按「醒來」可以跳過。）	Your eyes are still shut, and the first thing is the wind. There are clouds beneath your feet.\nAcross from you stands an old man in white with a spear in his hand, and a flake of snow rests on its point. You look down, and see a hand that isn't yours, much older, and much steadier, and it holds a sword.\n"Thirty years," he says. "Today we shall finish it."\n(This is a dream, and it doesn't matter who wins. Choose a weapon, and the fight begins; "Wake up" skips it.)
 你還沒有碰到，它先響了，很輕。水裡有一道白影翻了個身，往湖心去了。	Before you have touched it, it rings, very softly. Something white turns over in the water and makes for the middle of the lake.
+你還沒有自己的地方。	You have no place of your own yet.
 你還沒有角色。	You have no character yet.
 你還沒看過任何紋路。問說書先生「符紋」。	You have not seen a single mark yet. Ask the storyteller about "sigils".
 你還沒認得什麼地方，先到處走走吧。	You don't know any places yet; walk around first.
@@ -10928,6 +10986,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 你開的房間 {0}	Your room {0}
 你閒置了一陣子，暫時離線	You were idle for a while and have been let go
 你閒置了一陣子，暫時離開線上房 {0}（世界照樣在）。按任何按鈕或打任何指令就會連回去。	You've been idle a while, so you've stepped out of online room {0} for now (the world carries on). Tap any button or type any command to reconnect.
+你關上自己的門，躺在自己的床上。外面有什麼聲音，都不要緊了。	You shut your own door and lie down in your own bed. Whatever makes that noise outside, it does not matter.
 你陪他找了半天，沒有刀，也沒有劍。綠葉底下，有兩顆紅杏子，香得不得了。「師父叫我找兵器，」他說，「沒有叫我找杏子。」他口水都流下來了。	You have searched with him half the day, and there is neither sword nor spear. But beneath green leaves are two red apricots, that smell wonderful. "The master told me to look for a weapon," he says, "and not for apricots." His mouth is watering.
 你陪他站著。水聲很大，兩個人都沒有說話。	You stand with him. The water is loud, and neither of you speaks.
 你雙眼通紅，大喝一聲：拚了！（出手重了，但防守差了）	Your eyes turn red and you shout: all or nothing! (Your blows are heavier, but your guard is weaker)
@@ -11123,8 +11182,12 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 倉官翻開賬簿：「要糧草？一擔六十文。」	The granary officer opens his ledger: "Provisions? Sixty coins a load."
 倉官道：「一擔糧草，夠兩百五十個兵丁吃一頓。打仗的時候斷了糧，可是要譁變的。」	The granary officer says: "One load of provisions feeds two hundred and fifty soldiers one meal. Run out of food in battle, and they'll mutiny."
 倉官道：「許攸投了曹操，說糧在烏巢。淳于瓊喝醉了酒，曹兵夜裡打著袁軍旗號來，一把火燒光了。」	He says: 'Xu You went over to Cao and told him the grain was at Wuchao. Chunyu Qiong was drunk, and Cao's men came at night under Yuan banners and burned it all.'
+倉房	Storehouse
+倉房 {0}/{1}。	Storehouse {0}/{1}.
+倉房滿了。	The storehouse is full.
 倉裡有一股乾淨的穀子味道。	It smells of clean grain.
 倉裡的糧，比賬上還多三石	There are three piculs more than in the books
+倉裡還有東西，先搬出來。	There are still things in the storehouse. Take them out first.
 倉門上寫著「足」。看倉的人說，那個字是新寫的。	"Full," it says over the granary door. The watchman says the word was painted lately.
 倒了的石碑。	A fallen gravestone.
 倒回	pour it back
@@ -11414,6 +11477,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 先給紀靈倒酒	Pour for Ji Ling first
 先聽他把話說完。	Hear him out first.
 先聽聽當事人：{0}	First, someone who was there: {0}
+先蓋一間茅屋：{0}。	First a thatched hut: {0}.
 先請	after you
 先請員外進去	Let the gentleman go in first
 先請武師進去	Let the fighting man go in first
@@ -12105,6 +12169,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 別的影子都倒在同一邊。只有一道門，影子倒向另一邊，好像它那裡的日頭，是從西邊出來的。	The shadows all fall to one side, but one. At that door the shadow falls the other way, as if the sun there rose in the west.
 別的路，我怕忘了，才畫。那一條，我怕畫了，就得走。	The others I drew for fear of forgetting them. That one I didn't draw for fear that then I should have to walk it.
 別管牠，走	Leave it, and go
+別處的東西在這裡種，不再慢一倍	things from other regions no longer take twice as long here
 別誇口	Don't Boast
 別說	don't tell
 別說大話	don't boast
@@ -12613,6 +12678,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 動|動字門	action|the Gate of Action
 動作 emote <動作>（或 :動作）；表情 socials：看全部表情，例如 笑展昭、dunno、hmm	emote <action> (or :action); socials: see all gestures, for example smile Zhan Zhao, dunno, hmm
 動作快得不合理，疑似外掛。	Actions impossibly fast; suspected cheating.
+動工	Start work
 動手	Gather & make
 動手撕下來重貼	Pull them off, and put them up again
 勝	Victory
@@ -14108,6 +14174,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 商朝陣裡手上還有鎖鍊印子的奴隸	a slave in the ranks of Shang, with the marks of the chain still on his wrists
 商賈	Merchant
 商隊|薩寶	the caravan|sabao
+商隊收了 {0} 份{1}，付給你{2}。	The caravan takes {0} {1} and pays you {2}.
 問 AI	Ask the AI
 問 AI（ai <問題>）：只有電腦上的 Chrome 有，先在 ☰ 選單打開「AI 幫手」。什麼都可以問，例如「ai 講個笑話」。指令和軍師懂的事，遊戲會先處理；AI 說的話只供參考	Ask the AI (ai <question>): only in Chrome on a computer; turn on AI helper in the ☰ menu first. Ask it anything, for example "ai tell me a joke". What a command or the Strategist can handle, the game handles first; do not take the AI's word for everything
 問 ask <人> about <事>：向人打聽，例如 問說書先生五鼠；不說什麼事就會告訴你可以問什麼	ask <person> about <thing>: ask someone, for example ask storyteller about Five Rats; say no thing and they'll tell you what you can ask
@@ -14658,6 +14725,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 四更時分，你的人馬圍住糧屯，束草點火，一齊鼓譟而入。淳于瓊醉臥帳中，還沒爬起來就被撓鉤拖翻。烈焰沖天，三十里外的袁紹出帳一看，北方一片通紅。	At the fourth watch your men ring the stores, light their bundles of straw and rush in with drums and shouts. Chunyu Qiong, drunk in his tent, is hooked and dragged down before he can rise. Flames leap to heaven, and thirty li off Yuan Shao comes out to see the north all red.
 四更的雞	The cock at the fourth watch
 四書集註	Collected Commentaries on the Four Books
+四根柱子，一把茅草。下雨的時候，聽得見每一滴。這是你的。	Four posts and an armful of thatch. When it rains you hear every drop. It is yours.
 四條路在這裡交會。	Four roads meet here.
 四海龍王	The Dragon Kings
 四海龍王上天告狀，把李靖夫婦拿住，要水淹陳塘關。哪吒不願連累父母，當眾說：『一人行事一人當。』剖腹剜腸，剔骨還父，割肉還母，魂魄飄到乾元山。	The dragon kings of the four seas complained to Heaven, seized Li Jing and his wife, and threatened to drown the whole pass. Unwilling to let his parents suffer for him, Nezha declared before them all that one who does a deed should answer for it himself, cut open his belly, gave back his bones to his father and his flesh to his mother, and his soul drifted away to Qianyuan Mountain.
@@ -14785,7 +14853,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 國王追到殿門口，手裡拿著一件小衣服，是他自己小時候的。「外頭冷。」他說。他沒有說別的。	The king comes after you to the door with a little coat in his hand, his own from when he was small. "It is cold out there," he says, and nothing else.
 國王鬆開了手，悟空他們正要上馬，路邊有人說：唐御弟，哪裡走？	The queen had let go of him, and they were about to ride, when someone by the road said: where are you going, brother of the Tang emperor?
 國舅董承，剛從宮裡出來，身上穿著天子賜的錦袍玉帶	Dong Cheng, the Emperor's kinsman, just out of the palace in the brocade robe and jade belt he gave you
+圍了一圈木條的一小塊地，土翻得很鬆。	A little plot with a border of sticks. The earth has been turned loose.
 圍山的魏兵	Wei men round the hill
+圍籬笆	Put up a fence
 圍骰，莊家通吃	a triple; the house takes all
 園丁修著樹枝：「丞相剛滅了呂布回來，氣盛得很。昨天他手下有人勸他，說名聲這樣大了，何不再往上走一步？丞相說，朝廷裡還有不少老臣，先試一試。」他剪下一枝，「今天就說要請天子去打獵。挑了好馬、好鷹、好狗，十萬人。打獵用不著十萬人罷？我看，要看的不是鹿。」	The gardener is cutting branches. "The Chancellor's just back from finishing Lü Bu, and nothing's too high for him. Yesterday one of his people said to him, with such a name why not go one step higher? There are still a good many old ministers at court, said the Chancellor. Let's try them first." He snips off a twig. "And today he'll take the Emperor hunting, with the best horses and hawks and hounds, and a hundred thousand men. Who needs a hundred thousand men to hunt? It isn't the deer he wants to look at."
 園丁把剪刀放下：「我那天是去牽狗的。鹿跑出來，天子射了三箭，都沒有中，丞相把弓借過去，一箭就倒了。大家喊萬歲，丞相騎著馬，擋在前面，笑著受了。」他小聲說，「我在草裡，看得見天子的臉。後來，那張弓，丞相掛在自己腰上，忘了還。那種忘，我們種花的都懂。」	The gardener lays down his shears. "I was there to hold the dogs. The deer ran out; and the Emperor shot three times, and missed. The Chancellor borrowed his bow, and down it went with one arrow. They all shouted long life; and the Chancellor rode in front, and took it with a smile." He lowers his voice. "I was in the grass, and could see the Emperor's face. And then the Chancellor hung that bow at his own waist, and forgot to give it back. We who grow flowers know that kind of forgetting."
@@ -14924,6 +14994,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 在地圖旁邊放一個搖桿，按住拖動就一直走	A joystick beside the map; hold and drag to keep walking
 在坡下坐下來，等天黑	Sit down at the foot of the slope, and wait for the dark
 在城外的路上撒鐵蒺藜	Strew caltrops on the road outside
+在城外的野地裡，可以有一塊自己的地：蓋屋、種藥、存貨、挖池、種樹。離城鎮和有名字的地方要 {0} 步以上，一個人只有一塊。	Out in the wild you may have a piece of land of your own: build a house, grow herbs, keep goods, dig ponds, plant trees. It must be {0} steps or more from any town or named place, and each person has only one.
 在城外等他	Wait for him outside the city
 在城樓上多插幾面旗，壯壯聲勢	Put up more flags on the tower, to look stronger
 在城牆上磕一磕靴子上的泥	knock the mud from your boots on the wall
@@ -15083,6 +15154,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 在臨安的炭橋藥市，幫漢子想想辦法	In the medicine market of Lin'an, help the man think what to do
 在自己的刀柄上插那根草標	Stick that straw on the hilt of your own knife
 在自己的單機世界裡，關掉遊戲以後角色會靜修：回來時精神氣力全滿，最大內力也會長，最多算八個鐘頭。經驗要自己打、自己練。	In a world of your own, your character meditates while the game is closed: you come back fully recovered, with a deeper maximum qi, for up to eight hours. Experience you must earn yourself. 
+在自己的地方合成，更容易做出精品	what you craft on this land is more often a fine piece
+在自己的地方隨時可以煮東西，不用生營火	cook on your land at any time, with no campfire
 在自己的頁面打開	Open on its own page
 在自己頭上拍三下	Slap your own head three times
 在臺下點一枝香	light a stick of incense below the terrace
@@ -15121,7 +15194,10 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 在軟紅堂的柱子上敲一敲	rap on a pillar in the Hall of Soft Red
 在轎子旁邊等	Wait by the chair
 在辦	In hand
+在這一格蓋	Build on this cell
+在這一格蓋…	Build on this cell…
 在這個瀏覽器裡，嵌在別的網頁中的遊戲存不住進度：關掉就要重來。想慢慢玩，請先在它自己的頁面打開。	In this browser a game shown inside another site's page cannot keep its save: close it and you start over. To play for longer, open it on its own page first.
+在這塊地上練功，每次多長進一成半	practice on this land gains fifteen percent more
 在這裡	here it is
 在這裡打了四十年魚，從來沒有下過這口泉。他有一葫蘆燒酒，不賣，只借。	He has fished here for forty years, and has never gone down into this spring. He has a gourd of strong liquor. It is not for sale, but he will lend it.
 在這裡等夜叉將軍上來	Wait here for the general of the patrol to come up
@@ -15197,6 +15273,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 地上的馬蹄印沒有了	The hoofprints are gone
 地上躺著一隻很老的狐狸，毛有些白了。她睜開一隻眼睛，用人的聲音跟你說話。	A very old fox lies on the ground, some of her fur gone white. She opens one eye, and speaks to you in a human voice.
 地上還有九齒的印子，一道一道，很用力。	One can still see the marks of nine teeth, row after row, driven hard.
+地上還有東西，先撿起來。	There are things lying there. Pick them up first.
 地上那錠大銀，是大官人拿出來做彩頭的。洪教頭想要，又怕丟了威風，把棒使得很滿，喝道：「來，來，來！」他一步趕上來，一棒劈下，林沖往後退了一步；他再趕上來，又是一棒，林沖又退了一步。你看見他的腳步已經亂了。後來莊客們都學會了這一招，只是誰也學不像那個退字。院子裡那堆草，就是你們拿來練的。	The big piece of silver on the ground is the prize the lord has put up. Hong wants it, and fears for his glory, and swings with all his might. "Come on, come on, come on!" He springs in and strikes, and Lin Chong goes back one step. He springs in and strikes again, and Lin Chong goes back another. You see that his footing is gone. All the hands learned that stroke later on, only nobody could ever get the going back right. That stack of straw in the yard is what you practise on.
 地名	name of this place
 地圖	Map
@@ -15205,12 +15282,17 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 地圖|西川|曹操	the map|Xichuan|Cao Cao
 地圖　{0}	Map　{0}
 地圖：按一格就自動走過去，按中間看四周	Map: tap a square to walk there, tap the middle to look around
+地寬到 {0} 步，藥圃 {1} 塊，倉房放 {2} 份。	The land reaches {0} steps, with {1} herb plots, and the storehouse holds {2}.
 地府|龍王	Underworld|Dragon King
 地很平，天很大，走了半天好像沒有動。	The land is flat and the sky is large. You have walked half a day and seem not to have moved.
 地是軟的，走一步，陷半寸。	The ground is soft. At each step you sink half an inch.
+地板架高了一尺，老鼠上不來。	The floor stands a foot off the ground, where the rats cannot reach.
 地牢|倪太守|絳貞	Cells|Prefect Ni|Jiangzhen
 地窖	Cellar
 地裡有一塊大石頭，犁到這裡都繞一下，繞了幾代人。	There is a big stone in the field. The plough goes round it. It has gone round it for generations.
+地裡的{0}熟了。	The {0} here is ripe.
+地裡種的也沒有了。	What is growing there is lost too.
+地裡種著{0}，還沒有熟。	{0} is growing here, not yet ripe.
 地道|徹地鼠	tunnels|Earth-Piercing Rat
 地道口	Tunnel Mouth
 地還在微微地抖。水兵說，三十匹鎖在一起衝過來的時候，先聽見的不是馬蹄，是鐵環，嘩啦，嘩啦，像下雨。	The ground is still trembling a little. When thirty come on together, says the marine, it isn't hooves you hear first. It's the rings, clash, clash, like rain.
@@ -15888,6 +15970,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 大娘嗓門大，隔著半條街都聽得見。	A voice that carries half a street.
 大娘笑得直拍腿：「那棵梨樹是當著大家的面長出來的，我還吃了一顆呢，甜！賣梨的回頭一看，車空了，連車把都少了一根。」	She slaps her knee. "That pear tree grew up before our eyes. I ate one of the pears myself, and sweet it was! Then the pear man looked round, and his cart was empty, and one of the shafts gone too."
 大嫂	sister-in-law
+大宅	Great House
 大官人	lord chai
 大官人倒是很想看，說等月亮上來。月亮上來了，院子裡像白天一樣。林沖拿著棒，打了四五回合，跳到圈子外面說：「小人輸了。」「還沒見輸贏，怎麼就輸了？」「小人多這副枷，只好算輸。」	But the lord would like to see it, and says to wait till the moon is up. The moon comes up, and the yard is bright as day. Lin Chong takes a staff, and after four or five passes jumps out of the ring. "I have lost." "Nobody has won yet. How can you have lost?" "I have this cangue on. It must count as lost."
 大官人給了公人十兩銀子，你就去把枷打開了。林沖摸了摸自己的脖子，那裡有一圈紅印。洪教頭更看不起他了，已經把棒舉過了頭。	The lord gives the guards ten taels, and you unlock it. Lin Chong feels his neck, where there is a red ring all round. Hong thinks still less of him, and has his staff already over his head.
@@ -18162,6 +18245,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 就下山了。大概種田，娶親，也過了一輩子。她磨那根針，不是為了我。是我自己，借了去用。	I'd have gone down. A farm, a wife, most likely, and that would have been a life too. She wasn't grinding that needle for me. I borrowed it.
 就他不拜。他一個一個看你們的臉，看到你，停了一下。你手心都是汗，禪杖差點掉了。	He alone does not bow. He looks each of you in the face; and at yours he stops. Your palms are wet, and you all but drop your staff.
 就只是一退，一劈，一縮，一挑。你看得清清楚楚，可是要是問你怎麼做的，你說不出來。就像看見鳥飛一樣。	It was no more than a step back, a stroke, a feint, and a flick. You saw it quite plainly, and if you were asked how it was done you could not say. It was like seeing a bird fly.
+就叫這個	Call it this
 就在這裡	right here
 就在這裡。別走開，也別說話，大約還要 {0} 秒。	It is here. Don't go away and don't speak, for about {0} seconds more.
 就在這裡玩（關掉就不見）	Play here (nothing is kept)
@@ -18186,6 +18270,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 屈申的黑驢看看他，又看看白驢，放心了。	Qu Shen's black donkey looks at him, and at the white one, and is reassured.
 屈申聽完，嘿嘿笑了：「你也看見了？那就行了。」他把一雙特別寬大的繡花鞋包好，叫人給白氏送去，「上回穿過，我知道該做多大。」	Qu Shen hears it, and chuckles. "So you've seen it, too. That's all right, then." He wraps up a pair of embroidered shoes, uncommonly wide ones, and has them sent to Lady Bai. "I've worn hers," he says. "I know what size they ought to be."
 屈申還魂	Two Souls in the Wrong Bodies
+屋子	The house
+屋子、作坊、種的、改過的地，全部都沒有了，只撿得回茅屋的一半材料。以後可以到別處再立業。	The house, the works, the crops and every change to the land will be gone, and you get back only half of what the hut took. You may settle somewhere else later.
+屋子可以蓋成瓦房、大宅，地跟著變寬；旁邊蓋灶、藥圃、水井、倉房、練功場、工坊、暖房、貨棧，各有用處。好的屋子要各地的材料	The house can become a Tiled House and then a Great House, and the land widens with it. Beside it you may build a stove, herb plots, a well, a storehouse, a practice yard, a workshop, a glasshouse and a trading post, each with its use. The better houses want materials from many regions
 屋子塌了，泥裡還看得出門檻。有兩家的門檻掃得乾乾淨淨，旁邊各放著一束草，是今年的，打的結不一樣。	The houses have fallen in, but the doorsteps still show in the mud. Two of them are swept clean, with a bunch of grass laid beside each. The grass is this year's, and the knots are different.
 屋子裡什麼都沒有，鍋是冷的。老太太拿了半碗水請你們喝，手抖得灑了一半，一直問：「真的是他？沒有寫錯？」你唸了三遍給她聽。	There is nothing in the house, and the pot is cold. The old lady offers you half a bowl of water, and spills the half of that. "Is it truly he?" she keeps asking. "It isn't a mistake?" You read it to her three times.
 屋子裡很空，只有一個收拾好的小包袱，好像隨時可以走。	It is very bare, but for one small bundle, ready packed, as if she might leave at any moment.
@@ -18617,6 +18704,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 巡街禁軍看了你一眼：「京城重地，不許鬧事。」	The patrolling guardsman gives you a look: "This is the capital; no trouble."
 巡街禁軍看看左右：「元宵那夜，我就在這條街上。有個黑大漢，守在李師師家門口，本來好好的，楊太尉進門，問了他一句，他抓起交椅就打。接著就起火了。我們去追，城外站著五個人，說，梁山泊好漢都在這裡。我當差二十年，頭一次，跑得比賊還快。」	The guard looks about. "I was in this very street that night, at the feast of lanterns. There was a big black fellow, who waited at Li Shishi's door, and was quite well behaved, until Marshal Yang came in, and spoke a word to him; and he picked up a chair, and hit him. And then there was a fire. We went after them. Outside the city stood five men. The heroes of Liangshan are all here, they said. In twenty years of service it was the first time that I ran faster than the robbers."
 巡街禁軍道：「天子腳下，殺人放火的，開封府的狗頭鍘可不認人。」	The patrolling guardsman says: "Beneath the Son of Heaven's feet, Kaifeng's dog-head guillotine doesn't care who you are if you kill or burn."
+工坊	Workshop
 工料	stuff for craftsmen
 工藝	Making
 工藝（張鐵匠、楊老闆、韓彰）：基本工藝（挖東西也會練）→ 木工、鍛造、石工、機關	Crafts (Zhang the blacksmith, Boss Yang, Han Zhang): Basic Crafts (digging trains it too) → Carpentry, Forging, Masonry, Mechanisms
@@ -18694,6 +18782,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 已經不白了。胸口一塊地方是乾淨的，那裡抱過一個孩子。	It is not white any more. One place on the breast is clean, where a child was held.
 已經動上手了，現在改不了。	The fight is on; it cannot be changed now.
 已經在攻打了。	Already attacking.
+已經是最好的了。	It cannot be made any better.
+已經有一個了。	You have one already.
 已經有人跟著你了，先請他回去吧。	Someone is already with you; send them home first.
 已經離開房間。	You've left the room.
 已讀	Read
@@ -19468,6 +19558,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 往下游去的河岸。	The riverbank going downstream.
 往下看	Look down
 往下看是雲，雲下面是人間。	Below are the clouds, and below the clouds is the world.
+往下看，水裡有一小塊天，還有你。	Look down: in the water there is a small piece of sky, and you.
 往下邳去的門。	The gate toward Xiapi.
 往主公的旗子跑	Run for our lord's flag
 往井裡喊一聲：「再來一根！」	Shout down the well: "One more!"
@@ -19813,7 +19904,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 得罪	forgive me
 從一根鐵杵上磨下來的鐵屑，包在布裡。很輕，可是你知道它有多重。	Filings from an iron pestle, wrapped in cloth. They are light, but you know what they weigh.
 從上次 gain 到現在：\n  {0}	Since your last gain:\n  {0}
+從今天起，這裡叫「{0}」。	From today this place is called "{0}".
 從來沒有見過海的鹽販	The salt pedlar who never saw the sea
+從倉房拿	Take from the storehouse
 從前也有人問我：你走這麼遠，為的是什麼？我到了，才想起來要答。所以我在這裡，替後來的人，先問。	Someone once asked me: you're going so far, what for? Only when I'd got there did I think of answering. So I stand here, and ask those who come after beforehand.
 從前南陽有個年輕人叫宋定伯，夜裡走路遇見了鬼。他一點也不慌，還陪鬼走了一路，最後鬼反而吃了虧。你今夜走的，正是那條路，前面也有一個人影，腳步一點聲音也沒有。	There was once a young man of Nanyang called Song Dingbo, who met a ghost on the road at night. He kept his head and walked along with it, and in the end it was the ghost that came off worse. You are on that same road tonight, and ahead there is a figure whose feet make no sound.
 從前在東宮陪他們讀書的那個書童	he who was once the page that read with them in the Eastern Palace
@@ -20911,8 +21004,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 抽出來看	Draw it out and read
 抽磚	pull a brick
 拄著藜杖的白髮老人，諸葛亮的岳父。女婿交代過：東吳有個大將會走進來，別帶他出去。他還是帶了。	A white-haired old man with a goosefoot staff, the father-in-law of Zhuge Liang. A great general of Wu will lose his way in here, his son-in-law had told him; do not lead him out. He did all the same.
+拆	Take it down
 拆+畫	open+painting
 拆+軸	unmount+scroll
+拆了只撿得回一半材料。	You get back only half the materials.
+拆掉{0}	Take down {0}
 拆開那封信看看	Open the letter
 拈花一笑	A Smile at a Flower
 拉一下空弦	Draw an empty string
@@ -21016,6 +21112,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 拿來合成	be used in crafting
 拿出{0}	Take out {0}
 拿出你自己練的功夫，跟他打完	Show him what you have learned by yourself, and finish it
+拿出來…	Take out…
 拿出來替他點上	Bring it, and put it in his eyes
 拿出拍板，敲一下	Take out the clappers, and give one rap
 拿出繩子來	Take out the rope
@@ -21113,6 +21210,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 挖出來三個貝殼、一隻螃蟹。螃蟹夾了你一下，走了。	You dig up three shells and a crab. The crab nips you, and goes.
 挖哪個方向？例如 挖東、dig e	Dig which way? For example dig e
 挖它的人三十四歲，牙齒都鬆了。吃它的人，手也在抖。	He who digs it is thirty-four, and his teeth are loose. He who eats it has shaking hands too.
+挖池引水	Dig a pond
 挖河盜冠	The Ditch-Digger and the Crown
 挖這格	Dig this square
 挨打減輕	Blows hurt less
@@ -21612,6 +21710,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 攪亂蟠桃會	Chaos at the Peach Banquet
 攪海	Stirring the Sea
 收	put away
+收{0}	Harvest {0}
 收下	take it
 收下布和酒	Take the cloth and the wine
 收下花紅	Take the prize
@@ -21643,6 +21742,13 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 收鐵	Buying Iron
 改一個地名	To change a name
 改一個字	One Word Changed
+改名	Rename
+改名…	Rename…
+改哪一邊？	Which side?
+改地	Shape the land
+改地…	Shape the land…
+改地：在自己的地上可以挖池、種樹、種竹、疊石、鋪路、圍籬笆；種的樹竹砍了會再長	Shape the land: on your own land you may dig ponds, plant trees and bamboo, pile rocks, lay paths and put up fences. Trees and bamboo you planted grow back after cutting
+改身邊的一格，每次費精 {0}。水要用沙 3 份填。樹、竹、石頭，用「挖」就去掉；種的樹竹挖了會再長。	Changes one cell beside you, for {0} stamina each time. Water is filled in with 3 sand. Trees, bamboo and rocks are removed with Dig; trees and bamboo you planted grow back.
 攻 {0}	Hit: {0}
 攻城	siege
 攻城 siege：帶著兵站在要攻打的地方（任務會說在哪裡），下令進攻；每個心跳兩軍廝殺一回	siege: stand with your troops where you mean to attack (the quest says where) and order the assault; the armies clash once every heartbeat
@@ -21682,6 +21788,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 放慢腳步，把這支曲子記住	Go more slowly, and remember the tune
 放手，在旁邊替他數	Let go, and count for him at his side
 放手，讓他走	Let go
+放東西，貨也放得，等好價錢再賣	keep things and trade goods here until the price is right
 放棄	Give up
 放棄 abandon <武功>：廢掉一門武功（要打武功名確認）	abandon <skill>: give up an art (type its name to confirm)
 放棄了就不能回頭。確定的話請打：abandon {0} {1}	Once abandoned there's no going back. If you're sure, type: abandon {0} {1}
@@ -21702,6 +21809,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 放輕腳步，站到階下	step softly and stand below the stairs
 放進 put <物品> in <袋>：例如 放饅頭進布袋（布袋裝 20 件）	put <item> in <bag>: for example put steamed bun in cloth bag (a cloth bag holds 20)
 放進{0}	Put into {0}
+放進倉房	Put into the storehouse
+放進去…	Put in…
 放進湖裡	Put it in the lake
 放開車槓，趴在地上	Let go the shaft and drop to the ground
 放飯	set down rice
@@ -21789,7 +21898,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 敲鑼的老孟	Old Meng of the gong
 敲門	knock
 敲鼓	strike the drum
+整塊地的藥圃都算近水，收成多	every herb plot on the land counts as near water and yields more
 整天坐著，什麼也不做，也叫練功？	Sitting all day and doing nothing: is that training?
+整平種草	Level and sow grass
 整架書都積了灰，只有一格是乾淨的。書童趕緊擋在前面：「客官，那……那一格，漏雨。」	The whole case is thick with it, but for one clean gap. The page steps hastily in front: 'That... that one leaks, sir.'
 整條巷子的人都來了。他只喝了一杯，就靠在柱子上睡著了。後來大家發現，巷尾那家揭不開鍋的寡婦，門口多了一袋米。	The whole lane has come. He drinks but one cup, and is asleep against a pillar. Later it is found that before the door of the widow at the end of the lane, who had nothing for the pot, stands a bag of rice.
 整條澗都紅了。龍王來下雨，雨落在火上，像油一樣。那雷公帶著一身火跳進澗裡，冷水一激，就不動了。大王站在車上，忽然不笑了：「死了？」	The whole ravine is red. The Dragon Kings bring rain; and it falls on that fire like oil. The thunder god leaps burning into the brook, and with the shock of the cold he does not move. The king stands on his cart, and all at once is not laughing. "Is he dead?"
@@ -22237,6 +22348,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 智真長老留不住他了，魯智深背著包袱、扛著禪杖，一個人上了路。	The abbot could keep him no longer. Lu Zhishen took his bundle and his monk's staff, and set out alone.
 智真長老的寺院，山門前一座亭子被人打壞了半邊，兩尊金剛也倒在地上。	Abbot Zhizhen's monastery. A pavilion before the gate has half fallen to someone's fists and the two guardian kings lie on the ground.
 暈過去了	unconscious
+暖房	Glasshouse
 暖暖的，有太陽的味道。包大嫂抓一把給你：「三黑小時候，天天坐在這裡趕雞。你看他坐過的這塊石頭，都磨亮了。」	It is warm, and smells of the sun. Sister Bao gives you a handful: 'When he was little he sat here every day to shoo the hens. Look, he's worn the stone quite shiny.'
 暗盤：有些東西店家不擺出來，問對了話才知道有，要自己打字買（例如 買虎皮）。	Under the counter: some things shopkeepers don't put out; ask the right question to learn they have them, then type the purchase yourself (for example buy tiger skin).
 暴雪	Blizzard
@@ -23207,8 +23319,10 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 李鬼小聲嘀咕：「家裡還有九十歲的老娘……」	He mutters: 'I've a ninety-year-old mother at home...'
 李鬼眼珠一轉：「好漢饒命！我家有九十歲的老娘……」他看看你的臉色，聲音越來越小：「上一位聽了，給了我十兩銀子。後來他到我家吃飯，才知道我沒有娘。」	Li Gui's eyes slide: 'Spare me, hero! I've a mother of ninety...' He studies your face and his voice sinks: 'The last one gave me ten taels for that. Then he came to my house for a meal, and found out I haven't got a mother.'
 材料	Materials
+材料不夠：{0}	Not enough materials: {0}
 材料或手藝還不夠	Not enough material or skill
 材料：	Materials:
+材料：{0}	Materials: {0}
 村中	In the Village
 村中小路	Village Path
 村中酒店	The Village Tavern
@@ -23859,6 +23973,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 楊節級說：「你前天說，叔叔拿話調戲你，今天沒有人，你們兩個當面對一對。」娘子說：「過去的事，提它做什麼？」石秀從包裡拿出和尚和頭陀的衣服，丟在地上：「嫂嫂，你認得嗎？」她看了，臉一下子紅了，沒有話說。	"You told me the other day that he had made free with you," says Warden Yang. "Nobody is here today. Say it to each other's faces." "It's over," says the lady. "Why bring it up?" Shi Xiu takes from his bundle the clothes of the monk and the friar and throws them on the ground. "Sister, do you know these?" She looks. Her face goes red all at once, and she has nothing to say.
 楊老闆	Boss Yang
 楊老闆壓低聲音：「聽說那邊的修士，手上戴一個戒指，一屋子的東西都收得進去。」他看看自己堆滿貨的舖子，嘆了口氣。	Boss Yang lowers his voice. 'They say the cultivators over there wear a ring on one finger, and a whole houseful of things goes into it.' He looks round his crammed shop, and sighs.
+楊老闆把八塊木板並排放在地上，趴下去，瞇起一隻眼睛看。看了很久。「行。」他爬起來，拍拍肚子上的灰，從後面搬出一堆木板和石頭，「這是我留著蓋自己那間的，留了二十年。你拿去。到城外找塊空地，打開「動手」，按「自己的地方」，給它起個名字。」他又說：「蓋好了，記得開個窗。」	Boss Yang lays the eight planks side by side on the floor, gets down on his belly, and shuts one eye. He looks for a long time. "They will do." He gets up, pats the dust off his belly, and brings out a pile of planks and stones from the back. "I was keeping these for a house of my own. I kept them twenty years. Take them. Find open ground outside the town, open "Gather & make", tap A place of your own, and give it a name." Then he adds: "When it is built, remember to put in a window."
 楊老闆把貨架上的繩索重新捲好。	Boss Yang coils the ropes on the shelf neatly again.
 楊老闆拿著尺，量到你肩膀就夠不著了：「衣裳要另外算布錢。鞋……鞋我想想辦法。」	Boss Yang's ruler gets as far as your shoulder and no further: "For clothes I must charge extra cloth. For shoes... I shall think of something about shoes."
 楊老闆收沙、店小二收柴，都是小本生意的開始。	Boss Yang buys sand and the waiter buys firewood: every small business starts somewhere.
@@ -24148,6 +24263,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 正在打鬥，上不了船！	You can't board a boat in the middle of a fight!
 正在打鬥，上不去！	You cannot mount in the middle of a fight!
 正在打鬥，做不了東西。	You can't make things in the middle of a fight.
+正在打鬥，哪有工夫弄這個！	You are fighting. This is no time for that!
 正在打鬥，哪有工夫抹這個！要在動手以前抹好。	You're in a fight. There's no time to rub it on! It must be done before.
 正在打鬥，哪有工夫生火！	In the middle of a fight? No time for a fire!
 正在打鬥，哪有空煉化靈石！	In the middle of a fight, there's no time to refine spirit stones!
@@ -24556,6 +24672,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 水不寬，可是橋斷了的時候，就很寬。	It is not a wide river. But when the bridge is broken it is.
 水中撈月	Moon in the Water
 水中間的小山，長滿了蓼草。	The little hill in the water, covered with knotweed.
+水井	Well
 水來	water has come
 水來了	flood
 水光瀲灩的西湖，遠處雷峰塔的影子映在水裡。	The shimmering waters of West Lake, the shadow of Leifeng Pagoda reflected far off.
@@ -24890,6 +25007,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 沒有座位，隨便坐。石壁上有爪印，有蹄印，也有手印。	There are no seats; sit where you like. On the wall are the marks of claws, of hooves, and of hands.
 沒有打完的那一場	The Bout That Was Never Finished
 沒有打，就散了。張郃、高覽先來降，後來是一營一營地走。袁紹過河的時候，身邊只剩下八百多騎。	There was no battle. It simply came apart. Zhang He and Gao Lan came over first, and then camp after camp just went. When Yuan Shao crossed the river he had eight hundred horse and a few more.
+沒有東西。	Nothing here.
 沒有柱子的橋，像一道虹架在汴河上。底下的船要放倒桅杆，橋上的人都停下來替他們喊。	A bridge without pillars, like a rainbow over the River Bian. Boats must lower their masts to pass, and people on the bridge stop to shout for them.
 沒有樹，沒有路，也沒有人。雪地上踩出一條來回的小徑，一頭是羊圈，另一頭什麼也沒有，只是朝著南邊。	No trees, no road and no people. A path is trodden in the snow, to and fro. At one end is the sheepfold. At the other there is nothing; it only faces south.
 沒有橋的河	The River Without a Bridge
@@ -25906,6 +26024,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 灰闌記	The Chalk Circle
 灰鶴	Grey crane
 灰鶴的嘴差一點就夾住了。水蛇跳上岸，成了一隻花鴇，站在蓼花叢裡，呆呆的。追的人看見是鴇，嫌牠下賤，現了原身，取出彈弓。	The crane's bill all but has it. The snake leaps ashore and is a bustard, standing stupidly among the smartweed. That is too low a bird for the hunter. He takes his own shape, and his crossbow.
+灶	Stove
 灶上永遠有一口大鍋，蒸饅頭用的，大得可以洗澡。	There is always a big pot on the stove for steaming buns, big enough to bathe in.
 灶上燉著一大鍋肉，香氣四溢。廚子說莊主天天大魚大肉，佃戶卻餓得吃樹皮。	A big pot of meat is stewing on the stove, smelling wonderful. The cook says the master eats fish and meat every day while the tenants are reduced to eating bark.
 灶上燉著鱸魚，蘆芽剛摘回來，還帶著水。	Perch simmers on the stove. The reed shoots are just picked, and still wet.
@@ -26208,6 +26327,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 爐上是一鍋水，爐下是一爐火，隔著一層銅，誰也沒有滅了誰。鍋蓋一掀，滿屋子白氣，聞了精神一振。	Above, a pot of water; below, a bed of fire; between them a sheet of bronze, and neither has put out the other. Lift the lid and white steam fills the room, and one breath of it clears the head.
 爐冷了很多年。爐口的磚上有兩雙手印，一大一小，挨在一起。你把手伸進爐膛，摸到底下還有一點點溫。	The furnace has been cold for many years. In the bricks of its mouth are two pairs of handprints, one large, one small, side by side. You reach inside, and at the very bottom it is still a little warm.
 爐壁給火舔了幾十年，舔出一道焦痕：從左邊竄起來，低一低，竄到最高，再低一低，又竄一下才落地。三個火舌，中間那個最高。	Decades of fire have licked a scorch into the furnace wall: up from the left, a dip, up to the very top, a dip, up once more and down to the ground. Three tongues, the middle one the tallest.
+爐子、砧板、刨刀，各在各的地方。	Forge, chopping block and plane, each in its place.
 爐子裡咳嗽了一聲，然後有個沙啞的聲音，貼著爐壁，小聲地說：「好兄弟，別搧這邊。」童子看看你，把扇子，悄悄換到了另一隻手。	There is a cough inside the furnace, and then a hoarse voice says low against the wall: 'There's a good fellow. Don't fan this side.' The boy looks at you, and quietly changes the fan to his other hand.
 爐子裡關了四十九天，出來的，是一雙看得清楚的眼睛。	Forty-nine days shut in the furnace, and what came out was a pair of eyes that saw clearly.
 爐子還是倒了，兩塊火磚掉下去，聽說在人間燒成了一座火焰山。童子被罰下去看山。他臨走跟你說：「我不怪他。關在裡頭四十九天，換了我，出來也要踢一腳的。」	The furnace went over all the same, and two hot bricks fell out of heaven, and they say that on earth they made a mountain of fire. The boy was sent down to mind it. As he left he said to you: 'I don't blame him. After forty-nine days in there I'd have kicked it too.'
@@ -26257,6 +26377,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 牆外有個潑皮在探頭：「客官，我們天天來看。是不是要澆水？我們不敢動，怕又弄壞了。」	A rascal's head comes up behind it. "We come and look every day, sir. Does it want watering? We daren't touch it; we'd only spoil it again."
 牆很高，雪落在上頭，不化。	The walls are high, and snow lies on them and does not melt.
 牆是土的，兄弟是真的。	The walls are only earth, but the brothers were real.
+牆是磚的，梁上刷過桐油，風進不來了。睡一覺，比在客店歇得快。	The walls are brick, the beams rubbed with tung oil, and the wind stays outside. A night here rests you sooner than an inn.
 牆根下許多紅線頭，也不知道是誰掉的。	Many ends of red thread lie at the foot of the wall. Nobody knows who dropped them.
 牆沒有說話。你摸了摸它，很涼，很硬。你決定從門出去。道士在後頭說：「這就對了。」	The wall says nothing. You feel it. It is cold and hard. You decide to take the door. "That is right," says the Taoist behind you.
 牆縫裡有什麼跟著叫了一聲。掌櫃的臉都白了：「別、別叫了，這牆是新砌的！」	Something in the wall chirps back. The innkeeper turns pale. "D-don't! That wall has only just been built!"
@@ -26928,6 +27049,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 玩家	Players
 玩家：	Players:
 玻璃	glass
+玻璃蓋的小屋，冬天裡頭也有露水。	A little house with a glass roof. Even in winter there is dew inside.
 珍品	rare
 珍珠|採珠|老蚌	pearls|pearl diving|the old oyster
 珍珠冠|盜冠|九龍冠	pearl crown|stealing the crown|Nine Dragon Crown
@@ -27019,6 +27141,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 瓦崗寨牆	Walls of Wagang
 瓦崗寨老伙夫	Old Cook of Wagang
 瓦崗寨越來越熱鬧。那位真的皇帝，卻一點也不著急，他正想著看花。	Wagang was busier every day. The real emperor did not let it trouble him. He was thinking of a flower.
+瓦房	Tiled House
 瓦是燒過的，底下壓著一隻小孩的木頭馬。你把瓦蓋了回去。有些主意很聰明，就是不該想出來。	The tile has been through fire. Beneath it is a child's wooden horse. You put the tile back. Some plans are very clever, and ought not to have been thought of.
 瓦片	broken tile
 瓦礫場上的鍋	A pot among the rubble
@@ -27104,6 +27227,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 用著{0}，合起來 {1} 級。	 With {0}, {1} in all.
 用著（按一下收起）	In use (tap to put away)
 用蓮花做的身子，不會老，也不會長大。那孩子願意嗎？	A body of lotus doesn't grow old, and doesn't grow up. Does the boy want that?
+用處：{0}。	Use: {0}.
 用變化的本事換一個模樣，到西岐街上說一聲變	With the art of changes take another shape, and in the street of Xiqi say: I change
 用身子擋住風	Stand in the wind's way
 用身子頂上去	Meet them with your body
@@ -27242,6 +27366,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 當鋪的人把釵包好，忽然說：「另一支呢？」什麼另一支？「這種釵，都是一對的。另一支，當年給了男的。」	The man wraps it up. "And the other one?" he says suddenly. What other? "They come in pairs. The gentleman had the other."
 當陽玉泉山的和尚說，那天夜裡，有個騎赤兔馬的人在空中大叫：「還我頭來！」老和尚普淨問他：「顏良、文醜他們的頭，又跟誰要？」他就懂了。後來他常常在山裡顯聖，百姓替他蓋了廟。	On Jade Spring Mountain the monks tell that on that night a man on a red horse cried in the air: "Give me back my head!" "And of whom," asked the old monk Pujing, "should Yan Liang and Wen Chou ask for theirs?" And he understood. He was often seen in those hills after, and the people built him a temple.
 當面叫破他的名字。如來說過，混世四猴，不入十類之種	Name him to his face. There are four monkeys, the Buddha said, that belong to none of the ten kinds
+疊石	Pile up rocks
 疤|飛叉	Scars|Throwing fork
 疤是溫的	The scar is warm
 疼。鏡子裡的你也皺了皺眉，慢了半拍。你又掐了一下，這回，是鏡子裡的先喊疼。	It hurts. The you in the mirror winces too, half a beat late. You pinch again, and this time it is the one in the mirror who cries out first.
@@ -28212,6 +28337,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 真武道：「我當年在此修道，也曾心灰意冷，想要下山。走到半路，見一個老婆婆磨鐵杵，才知道功到自然成。」	Zhenwu says: "When I cultivated here long ago, I too lost heart and wanted to go down the mountain. Halfway down I saw an old woman grinding an iron pestle, and learnt that with enough effort, anything comes to be."
 真武閉目不語，龜蛇在他腳下一動不動。	Zhenwu closes his eyes and says nothing; the turtle and snake under his feet don't stir.
 真的。字小得像米粒，你趴著看了半天才看見。老爺的臉白了，可是還是用身子擋在石頭前面，像個小孩。	It is so. The words are as small as grains of rice, and you had to lie there for a long time before you saw them. The master has turned white; and yet he stands before the stone with his whole body, like a child.
+真的不要了	Yes, give it up
 真的來了一個婦人，抱著孩子，走到河邊，滑了下去，孩子留在岸上，又哭又踢。你正要跳，水裡好像有人托了她一把，她抓著岸邊，濕淋淋地爬上來了。	And truly a woman came with a child in her arms, and slipped at the river's edge, and the child was left on the bank, and cried and kicked. You were about to leap. It was as if somebody in the water gave her a push from below. She caught hold of the bank, and climbed out, dripping wet.
 真的來了一個，穿著很好的衣裳，臉色跟大家一樣灰。旁邊一個大鬍子的判官扶著他，還有一個拿著引魂旗。	But there truly comes one, in very good clothes, with a face as grey as everyone's. A judge with a great beard supports him, and another walks before with the soul banner.
 真的少了一個。傷口已經收了，很小。你把他的腳包回去，忽然覺得自己的腳也疼。	It is truly gone. The wound has closed already, and is very small. You wrap the foot up again, and your own begins to hurt.
@@ -28842,6 +28968,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 程普說，跟他來往像喝好酒，不知不覺就醉了。	Cheng Pu said that knowing him was like drinking good wine: you were drunk before you noticed.
 稍後再試……	Trying again shortly...
 種	plant
+種…	Sow…
+種一份下去，過些日子收好幾份	sow one, wait a while, harvest several
+種什麼	What to sow
 種地的人直起腰看了看你，又彎下去。	The farmer straightens his back to look at you, and bends down again.
 種子|文王	seed|King Wen
 種子按年分放著。管倉的老人說，仗可以晚一年打，種子不能晚一天下。	The seed is stored by its year. A war can wait a year, says the old keeper, but seed cannot wait a day.
@@ -28850,10 +28979,12 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 種族會稍稍改變你的天賦，也有各自學得快的功夫。差別不大，喜歡哪一族就選哪一族。	Your people shift your attributes a little, and each learns some things faster. The difference is small: pick the one you like.
 種梨	Planting a Pear
 種梨|道士討梨	planting a pear|the Taoist begs a pear
+種樹	Plant a tree
 種樹的老人	Old Man Planting Trees
 種滿楊柳的長堤，柳絮飛起來像下雪。	A long causeway of willows. When the catkins fly it is like snow.
 種瓜的胖和尚	Fat Monk Who Grows Melons
 種當歸的老婦	Old Woman with the Angelica
+種竹	Plant bamboo
 種蔥的老農	Old Man Who Grows Leeks
 種蘆葦的水兵	You and the reed cutters
 稱號「{0}」	the title "{0}"
@@ -28957,6 +29088,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 窄窄的木板橋在一人多高的蘆葦中間穿過，四周只聽到風吹蘆葦的沙沙聲，很容易迷路。北邊就是陷空島。	A narrow plank bridge threads between reeds taller than a man; all you can hear is the rustle of wind in the reeds, and it's easy to get lost. To the north is Hollow Island.
 窄窄的田埂。對面來了人，一個要先跳進田裡。	A very narrow bank. If somebody comes the other way, one of you must jump into the field.
 窗	window
+窗上嵌著雲母，門是赭石刷的，梁下壓著三枚古錢。過路的人看見它，會問一句，這是誰家。	Mica in the windows, red ochre on the door, three old coins under the beam. People passing by stop and ask whose house this is.
 窗上每一頭驢，左耳都大一點	Every donkey in the windows has the left ear bigger
 窗上的劍囊	The Bag in the Window
 窗前擺著琴，琴旁擱著劍，劍穗上打著一個還沒有打完的結。	A lute by the window, a sword by the lute, and on the sword's tassel a knot not yet finished.
@@ -28982,15 +29114,20 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 窺窗	Peeping Through the Window
 立地太歲	the Earth-Bound Demon
 立春前一天，城裡最熱鬧，叫做演春，做生意的都搭起彩樓，敲著鑼鼓到衙門去。你騎在爹的脖子上，看得最清楚。堂上坐著四個穿紅衣服的官。有個人挑著一副擔子走上來，後面跟著一個披頭散髮的孩子，跟你差不多大。	On the day before spring begins the city is at its liveliest. All the shops put up towers of silk, and go to the yamen with gongs and drums. You sit upon father's shoulders, and see better than anyone. Four officers in red are sitting in the hall. A man comes up with a pole and two boxes, and behind him a child with loose hair, of about your age.
+立業	A Home of Your Own
+立業（動手→自己的地方）：在城外離城鎮和名勝 12 步以上的空地，用木板和石頭蓋一間茅屋，四周就是你的地，別人不能挖也不能蓋。每人一塊	A place of your own (Gather & make → A place of your own): on open ground 12 steps or more from any town or named place, build a thatched hut of planks and stone. The land around it is yours, and nobody else may dig or build there. One to a person
 立竿見影	The shadow of a pole
 站住	halt
 站住，把弓舉起來	Stand, and raise your bow
 站出來說：是我叫他變的	Step forward: it was I who asked him
+站到一塊空地上再說。	Stand on open ground first.
 站到五十步外：「老將軍，請射第三箭。」	Stand fifty paces off: "General, the third arrow, if you please."
 站到他旁邊，跟他一起打	Stand beside him and do it with him
 站到外面去守著	Stand outside, and keep watch
+站到屋子裡再動工。	Stand in the house to start work.
 站到第一排，看	Stand in the first row
 站到肉球前面擋住	Stand in front of the ball
+站到要拆的東西上面。	Stand on what you want to take down.
 站到雪停	until the snow stops
 站到雲端上去作證	Stand up in the clouds, and be witness
 站到鹿臺上，當眾說一聲勞民傷財	Stand on the Deer Tower and say before everyone that it breaks the people and wastes the land
@@ -29521,6 +29658,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 粥流了一身，碗底卻乾乾淨淨，碗也沒有缺口。手抖的人，放碗會響，會碰缺。	He had spilled it all over himself; but the bowl is clean, and there is no chip in it. A man whose hand shakes sets down his bowl with a clatter.
 精	Stamina
 精 +{0}	Stamina +{0}
+精 {0}/{1}	Stamina {0}/{1}
 精忠報國	Repay the Country
 精忠報國|背上	Serve the Country with Utmost Loyalty|his back
 精打細算，天生會做買賣。	Careful with every coin, a born trader.
@@ -29676,6 +29814,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 紂王見子牙會降妖，封他為下大夫，叫他監造鹿臺。子牙說鹿臺勞民傷財，直言勸諫，紂王大怒要拿他問罪。子牙跳入水中借水遁走了。妻子馬氏嫌他沒出息，寫了休書離他而去。	Seeing that Ziya could quell demons, the king made him a minister and set him to build the Deer Tower. Ziya said the tower would ruin the people and told the king so to his face; the king in his rage ordered him seized, and Ziya leapt into the water and escaped by water-magic. His wife Ma, disgusted at his failures, divorced him.
 紂王身邊最後一個太監朱昇	Zhu Sheng, the last eunuch at the side of King Zhou
 紂王集結大軍在牧野迎戰，兵卒多是被迫從軍的奴隸，臨陣倒戈。商軍大潰，血流漂杵。周兵直逼朝歌城下。	The tyrant gathered a vast army at Muye, but his soldiers were mostly slaves forced to fight, and they turned their spears at the front. The Shang host broke, blood flowed till the pestles floated, and the Zhou army came up beneath the walls of the capital.
+約 {0} 分鐘	about {0} minutes
 約 {0} 級去才合適（現在約 {1} 級）	suits about level {0} (now {1})
 紅	red
 紅品	red
@@ -30127,6 +30266,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 練功	Train
 練功|年輕	training|young
 練功…	Practise…
+練功場	Practice Yard
 練功是為了什麼	What One Trains For
 練功（潛能 {0}）	Training (potential {0})
 練得手都破了	Practise till your hands are raw
@@ -31404,6 +31544,9 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 自己掏錢買一顆給道士	Buy one for the Taoist out of your own pocket
 自己教字：alias 揍 打（新字）、alias kk 殺野狗（快捷指令）、unalias kk、alias 看全部	Teach your own words: alias punch fight (a new word), alias kk kill wild dog (a shortcut), unalias kk, alias to see them all
 自己會走的腿|借來的身子	the leg that walks by itself|the borrowed body
+自己的地方	A place of your own
+自己的地方…	A place of your own…
+自己的房子|立業|蓋房子|安家	a house of my own|settle down|build a house|home
 自己說…	In my own words…
 自己踩進水裡，把木板拉過來	Wade in yourself, and pull the plank to you
 自幼曾攻經史，長成亦有權謀。	From boyhood I worked at the classics and the histories; grown, I had cunning too.
@@ -32026,9 +32169,13 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 蒼身的牛，叫聲像嬰兒，會吃人。吳王的甲士排開陣來，人人手裡都是它的皮。	A dark ox that cries like a baby and eats men. When the King of Wu's soldiers drew up in line, every one of them held its hide.
 蓄意	on purpose
 蓋	cover
+蓋{0}	Build {0}
 蓋回去	put the lid back
 蓋在沒有字的墳上	Put it on the grave without a name
 蓋在那鍋飯上	Put it over the pot
+蓋成{0}	Rebuild as {0}
+蓋成{0}…	Rebuild as {0}…
+蓋起來	Build it
 蓬萊仙島	Penglai Isle
 蓬萊島烏雲仙帶來的小師弟	the youngest brother whom Wuyunxian brought from Penglai
 蓬萊閣	Penglai Pavilion
@@ -32163,6 +32310,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 藥丸	pill
 藥倒在花盆裡	The medicine went into the flower pot
 藥圃	Herb Plot
+藥圃 {0} 塊：{1} 塊熟了，{2} 塊空著。	Herb plots: {0}, {1} ripe, {2} empty.
+藥圃：種一份，收好幾份；兩步以內有水或者有口井，多收一半；別處的東西種在這裡慢一倍，有暖房就不慢	Herb plot: sow one, harvest several. With water within two steps, or a well, half as much again. What belongs to another region takes twice as long, unless you have a glasshouse
 藥市上的大夫都來了，追著和尚問方子。和尚說：「一半是泥，一半是我騙他要活。他肯信，就活了。你們開方子，寫得那麼好，有沒有跟病人說過，你會好的？」大夫們都不說話。你爹又活了二十年。你後來也做了郎中，方子照書上開，只是抓完了藥，都會多說一句話。沒有人的時候，你也搓過。	All the doctors of Medicine Street came, and ran after the monk for the recipe. "Half's dirt," said he, "and half's my telling him that he'd live. He believed it, and he lived. You write such fine prescriptions. Did you ever tell a patient, you'll get well?" The doctors said nothing. Your father lived for twenty years more. You are a doctor now yourself, and prescribe by the book; only when you have weighed out the drugs you always say one thing more. And when nobody was by you have tried to rub one too.
 藥市街上，爹病得快不行了的小夥計	a shop boy in Medicine Street, whose father is dying
 藥市裡什麼都有：千年的參，百歲的龜，還有一個人在賣「長生」兩個字，寫得很好看。	The market has everything: thousand-year ginseng, a hundred-year tortoise, and a man who sells the words "Long Life", very well written.
@@ -32766,6 +32915,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 要做的事	What to do
 要先 join 朋友的房間，才能帶入角色。	You need to join a friend's room before you can bring in a character.
 要先把{0}練到 {1} 級，才學得了{2}。	You must train {0} to level {1} before you can learn {2}.
+要先把屋子蓋成{0}。	The house must be a {0} first.
 要先把書讀通（讀書識字），再找主持考試的人。考場有考場的規矩。	First master your books (Reading and Writing), then find whoever runs the examinations. The examination hall has its own rules.
 要先變化成別的樣子	you must first change into another shape
 要先關門才能上鎖。	You must close the door before you can lock it.
@@ -32778,6 +32928,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 要告	will complain
 要告一位王爺謀反，光有賬簿不夠。得有人進去看。	To charge a prince with treason a book was not enough. Someone had to go in and look.
 要和在場的玩家才能組隊。	You can only team up with players who are here.
+要回到自己的地方才行。	You must be back on your own land for that.
 要在夢裡走完這一回，才問得到他。	You must live through this chapter in the dream before you can ask.
 要在說書先生那裡，才能開始追讀一部書。	You can only start following a book at the storyteller's.
 要寫一個標題。	Please write a title.
@@ -32797,7 +32948,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 要空手，不穿甲	bare hands, no armour
 要穿戴{0}	you must wear: {0}
 要突破到{0}，非服一顆{1}不可。	To break through to {0}, you must take a {1}.
+要站在倉房裡。	You must stand in the storehouse.
+要站在自己的地上。	You must stand on your own land.
 要站在自己鋪的木地板上才能建立場景。	You must stand on a wooden floor you laid yourself to build a scene.
+要站在藥圃上。	You must stand on a herb plot.
+要站在貨棧裡。	You must stand in the trading post.
 要等天亮	wait until it is light
 要等天黑	wait until it is dark
 要練基本武功，例如 practice sword（練劍）。	Practise a basic skill, for example practice sword.
@@ -32806,6 +32961,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 要說明是哪一種基本武功，例如 enable sword 南俠劍法。	Say which basic skill it's for, for example enable sword Southern Hero Sword.
 見{0}	Meet {0}
 見到了如來。如來叫兩個弟子，帶他們去拿經。	They had seen the Buddha; and he told two of his disciples to take them to the scriptures.
+見商隊…	Meet the caravan…
 見字如面，幾萬遍。	To see my writing is to see my face, tens of thousands of times.
 規矩|過橋	rules|crossing the bridge
 規矩|銀子	Rules|Silver
@@ -33667,6 +33823,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 貧道也問過這條腿。它不答，自己走回去看它娘。後來每年這一天，貧道讓它帶路。	I asked this leg too. It didn't answer. It went home by itself to see its mother. Now, on that day every year, I let it lead the way.
 貧道天天掃地，只看葉子。他放了石頭，貧道才抬頭，看見這條路是有去處的。	I sweep every day, and see only leaves. When he laid his stones I looked up, and saw that this road goes somewhere.
 貨架底下墊著一塊青石，石紋是斜的。你一眼就看出來，那是從你家那邊的山上滾下來的。	Under the shelves lies a slab of green stone with a slanting grain. You know it at a glance: it rolled down from the hills where you were born.
+貨棧	Trading Post
+貨棧：隔天有過路商隊來，高價收他們缺的材料和你做的東西，也賣他們那邊的特產	Trading post: every other day a caravan stops. It pays well for materials it lacks and for things you made, and sells what grows where it comes from
 販棗子的七個人買了一桶，你一瓢，我一瓢，吃著棗子就喝光了。有一個從另一桶裡舀了半瓢，賣酒的追他，另一個又拿瓢來舀，賣酒的一把奪過去，倒回桶裡。你只看見酒，沒有看見別的。	The seven pedlars buy one bucket and drink it off, a gourd for you and a gourd for me, with dates. One of them scoops half a gourdful out of the other; the man runs after him; another comes with a gourd to scoop, and the man snatches it from him and pours it back. You saw the wine. You saw nothing else.
 販洞庭紅	Selling Dongting Reds
 貫通南北的大街，賣剪紙的，賣漆器的，賣香粉的，一家挨著一家。	The street that runs through the city from north to south: paper-cuts, lacquer, face powder, shop after shop.
@@ -33676,6 +33834,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 買 buy <物品> [數量]：例如 買兩個饅頭	buy <item> [amount]: for example buy 2 steamed buns
 買{0}	Buy {0}
 買{0}×{1}・{2}	Buy {0}×{1} · {2}
+買{0}　一份{1}，還有 {2} 份	Buy {0} at {1} each, {2} left
 買一塊薄薄的老桐木板	Buy a thin board of old paulownia
 買一根針不過一文錢。你花這麼多年磨一根，值得嗎？	A needle costs a penny. All these years to grind one: is it worth it?
 買一盒治肩膀的膏藥	Buy a box of plaster for the shoulder
@@ -33709,6 +33868,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 賣	sell
 賣 sell <物品> [數量]：雜貨鋪和鐵匠鋪用半價收；當舖用六成收，還會轉賣	sell <item> [amount]: the general store and the smithy buy at half price; the pawnshop at sixty per cent, and resells it
 賣{0}	Sell {0}
+賣{0}　一份{1}，還要 {2} 份，你有 {3}	Sell {0} at {1} each, they want {2}, you have {3}
 賣什麼給{0}？	What will you sell {0}?
 賣個破綻，掃一棒	leave an opening, then sweep low
 賣傘的人	The umbrella seller
@@ -33852,6 +34012,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 走出去說：她不是人！	Step out and say: she isn't human!
 走出去，告訴外面的人	Go out and tell the people
 走出萬鏡樓	Out of the Tower of Ten Thousand Mirrors
+走到	Walk to
 走到一半，你踩到自己的衣角。武士們忍著笑。這樣不行，他們看出你在忍。你退回門口。	Halfway you step on your own hem. The warriors bite back a laugh. It won't do; they can see that you are holding out. You go back to the door.
 走到匾下，把字看清楚	Go under the board and read it properly
 走到半夜，兩個和尚忽然不見了。天王說：「回舊路！」剛轉過頭，四下裡金鼓齊鳴，一望都是火把。	In the middle of the night the two monks were suddenly gone. "Back the way we came!" said the Heavenly King. They had only just turned when drums and gongs broke out on all sides, and there were torches as far as one could see.
@@ -34346,6 +34507,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 身 {0}	Step: {0}
 身上披著一張虎皮，遠遠看去，真像一隻老虎。他自己知道，所以走路時一直咳嗽。	He wears a tiger skin, and from afar is just like a tiger. He knows it, and so keeps coughing as he walks.
 身上有四處可以穿戴：身、頭、腳、佩（掛在腰間的東西）；湊齊同一套的幾件，會多一份好處（鑑定看得到）	There are four places to wear things: body, head, feet and belt. Several pieces of one set give something extra (identify shows it)
+身上沒有種得活的東西。草藥、靈芝，還有野外採的各地藥草和果子，都種得活。	You have nothing that will grow. Healing herbs, lingzhi, and the herbs and fruits you gather in each region will.
 身上的護身符化成了灰。	The protective charm on you crumbles to ash.
 身上要有{0}	you must have with you: {0}
 身世|你是誰	your story|who are you
@@ -34647,9 +34809,12 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這一屆你勝了 {0} 場。	You won {0} bout(s) this time.
 這一屆你已經比過了，過幾天再來。	You have had your turn this time. Come back in a few days.
 這一帶的田，從前是大家的，後來一塊一塊，都姓了馬。借他一兩，三個月變十兩，還不出來，就拿田，田沒有了，就拿人。莊門口有個太歲，叫馬強，他叔叔是宮裡的總管。你去告過一次，縣裡的老爺，叫你回去跟他說，是你不對。	The land hereabouts used to be everybody's; and then one field after another came to be called Ma. Borrow one tael of him, and in three months it is ten; if you can't pay he takes the field, and when there is no field he takes people. The plague of this place is called Ma Qiang, and his uncle is a chief eunuch in the palace. You went to law once. Go home, said the magistrate, and tell him that you were in the wrong.
+這一格	This cell
+這一格已經有東西了，走開一步，在空的地方蓋。	Something stands on this cell. Step onto an empty one.
 這一棒下去，那縷煙沒有再升起來。地上不是人，是一堆粉白的骷髏，脊樑骨上有一行字：白骨夫人。師父看見了，本來要信了，胖和尚在旁邊說：「他怕你唸咒，變出這個樣子來，遮你的眼睛。」他們吵著走遠了。你下來，站在那堆骨頭旁邊，還是沒有人來收。山坡上有野花。	This time no smoke rises. What lies there is nobody, but a heap of white bones, and on the spine is a line of writing: Lady White Bone. The master saw it, and was about to believe. "He's afraid of your spell," said the fat monk beside him, "and has made this up to blind you." They quarrelled out of hearing. You come down, and stand by the bones. Still nobody comes for them. There are wild flowers on the hillside.
 這一棒下去，那縷煙沒有再升起來。地上是一堆粉白的骷髏，脊樑骨上有一行字：白骨夫人。	He strikes, and this time no smoke goes up. On the ground lies a heap of chalk-white bones, and along the spine a line of writing: Lady White Bone.
 這一棵，後面有根枝子翹起來	This one has a twig that sticks up behind
+這一樣，今天夠了。	They have had enough of that for today.
 這一次他還手了。兩道光絞在一起，像兩條魚在水裡追。沒有聲音，兩口都是寶劍，誰也不肯真的碰到誰。	This time he strikes back. Two lights twist round each other, like two fish chasing in the water. There isn't a sound. Both are precious swords, and neither will truly touch the other.
 這一次，八九個回合。禪杖一響，崔道成掉到橋底下去了。丘小乙回頭就跑，年輕人從後面趕上，只一刀。水很淺，很快又清了。	This time it takes eight or nine rounds. One sound of the staff, and Cui Daocheng is under the bridge. Qiu Xiaoyi turns to run, and the young man is behind him: one cut. The water is shallow. Before long it is clear again.
 這一次，捉到了一個扈三娘，可是秦明、鄧飛都給絆馬索絆倒，陷進去了。天黑，又退兵。宋公明在帳裡坐了一夜，一直說：「我這次下山，連輸了兩陣，又折了許多兄弟，怎麼有臉回去見晁天王？」天亮的時候，吳學究來了，笑嘻嘻的，說有一個人剛來投奔，獻了一條計。你聽不懂他說什麼「裡應外合」。你只是挑起了柴，跟在石秀後面，往那條認得的路，再走一次。	This time you had taken one Hu Sanniang; but Qin Ming and Deng Fei were both brought down by trip ropes, and lost. It grew dark, and again you fell back. Song Gongming sat up in his tent the whole night, saying over and over: "Twice I have lost since I came down, and so many brothers with it. How shall I face Heavenly King Chao?" At daybreak came Master Wu, all smiles. Somebody had just come over to you, he said, and brought a plan. You did not understand what he meant by one blow from within and one from without. You only shouldered your load of wood, and went after Shi Xiu once more along the road that you knew.
@@ -34681,6 +34846,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這個瀏覽器存不了進度，關掉頁面就會不見。可以在 ☰ 的設定裡「備份」，自己收一份。	This browser will not keep your progress: it is gone when the page closes. Under ☰, Settings, Back up lets you keep a copy yourself.
 這個環境無法使用點對點連線。請改用「開房間」（經伺服器），或在一般瀏覽器開這個遊戲。	Peer-to-peer connections can't be used here. Use "Open a room" (through the server) instead, or open the game in an ordinary browser.
 這個瘋和尚，原來也是個好人家的孩子。	This mad monk had once been a child of good family.
+這個種不活。	This will not grow.
 這個要有火才做得成。在野外生一堆營火，或者到路上的歇腳處去做。	This wants a fire. Light a campfire in the open country, or do it at a place to rest by the road.
 這個角色已經帶入過這個世界。	This character has already been brought into this world.
 這個身份屬於另一部裝置，不能用它進來。	This identity belongs to another device and cannot be used to come in.
@@ -34693,6 +34859,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這台裝置用不到 Chrome AI（要電腦版 Chrome，而且電腦夠快）。公開世界的人照樣會用伺服器的 AI，大約十次有一次。	Chrome AI is not available on this device (it needs Chrome on a fairly fast computer). People in the public world still use the server's AI, about one time in ten.
 這台裝置的 Chrome 有內建 AI，可以幫你把自由的說法轉成指令（不用上網、免費）。	This device's Chrome has built-in AI that can turn free phrasing into commands (offline, free).
 這台裝置的 Chrome 有內建 AI，第一次開啟要下載模型（數 GB，請用 Wi-Fi）。	This device's Chrome has built-in AI; turning it on the first time downloads a model (several GB; please use Wi-Fi).
+這塊地	This land
 這天早上宮裡很靜，你在掃臺階。子牙師叔挑著水從旁邊走過，他每天都跟你點點頭。師祖坐在八寶雲光座上，忽然說：「請你師叔姜尚來。」你跑到桃園去叫他，他放下水桶，擦了擦手，以為是水挑少了。	It is quiet in the palace this morning, and you are sweeping the steps. Uncle Ziya went by with his water buckets; he nods to you every day. Then the Patriarch upon his seat of cloud and light said all at once: "Ask your uncle Jiang Shang to come." You ran to the peach orchard to call him. He put down his buckets and wiped his hands. He thought that he had brought too little water.
 這天黃昏，他又到了海邊，這回是西邊的海。他問你，前面還有沒有陸地。你說聽老人講是有的，只是沒有人回來過。他點點頭，開始撿枯松。你想，兩個人撿，總快一點。	One evening he is at the sea again; this time it is the western one. Is there land beyond? The old people say so, you tell him, but nobody has ever come back. He nods, and begins to gather dead pine. It goes faster with two, you think.
 這孩子的師父，外號叫狐狸。	The boy's master went by the name of the Fox.
@@ -34707,6 +34874,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這座樓是照八卦造的，六十四門，門裡有門。地上哪一塊板是空的，哪一根弦連著哪一張弓，你都知道，因為是你裝的。造的時候，他們說是防賊。裝好以後，他們就不讓你回家了。你每天夜裡坐在底下，聽著，希望沒有人來。	This tower is built upon the Eight Trigrams, with sixty-four doors, and doors within the doors. Which board of the floor is hollow, and which string goes to which bow, you know it all, for it was you who fitted them. It was against thieves, they told you when it was built. And when it was done they did not let you go home. You sit below every night, and listen, and hope that nobody will come.
 這座樓有一百萬面鏡子，天花板是鏡子，地板也是，大的小的，方的圓的，每一面裡都有一個世界。你的差事是擦。擦到哪一面，就看見哪一面裡的人在過日子。從來沒有人從裡面出來過，也沒有人從外面進去，所以你一直以為，他們只是畫。	There are a million mirrors in this tower. The ceiling is mirrors, and the floor, great ones and small, square and round, and in each there is a world. Your work is to polish them; and whichever you polish, you see the people in it going about their lives. Nobody ever came out of one, and nobody ever went in, and so you had always thought that they were only pictures.
 這張圖你畫了好幾年，沒有給人看過。童子掛起來的時候，歪了一點，他站起來，把它扶正了。那一下，你心裡動了一動。	You were years drawing this map and have shown it to nobody. The boy hangs it a little crooked, and he gets up and sets it straight. At that something in you stirred.
+這是{0}的地方，不能亂動。	This land belongs to {0}. Leave it be.
 這是他們教你說的最後一句。你進去了，從另一邊的門走掉。你走得很快，背後很靜。你想，他現在大概還拿著刀，站在簷前。	That is the last thing that they taught you to say. You go in, and leave by the door on the other side. You walk fast, and it is quiet behind you. He will be standing before the eaves now, you think, with the sword in his hands.
 這是你第一次抱著東西打仗。你發現自己每一槍都收短了一寸，怕顛著他。三個回合，那個人倒了。孩子沒有醒。	It is the first time that you have fought with something in your arms. You find that you are shortening every thrust by an inch, so as not to jolt him. Three rounds, and the man is down. The child hasn't woken.
 這是你走得最遠的一次：{0} 里。	You have never gone so far: {0} miles.
@@ -34722,6 +34890,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這樣東西	that
 這樣東西不賣。	That's not for sale.
 這樣東西放不了	That can't be placed
+這樣東西要帶在身上。	This you must keep on you.
 這段日子，先問問別人：	Meanwhile, ask some others first:
 這河在你眼裡，不過是一條寬一點的溝。可是聽說有個人在這裡喝了一聲，百萬人都不敢過來。你想，那個人一定比你高。	To your eyes this river is no more than a rather wide ditch. And yet they say that one man shouted here, and a million dared not cross. He must have been taller than you, you think.
 這片蘆花蕩，北邊是陷空島，南邊是茉花村。兩邊立過規矩，中間以蘆花蕩為界，北邊的不過來，南邊的不過去，做了幾十年鄰居，沒有紅過臉。你是南邊的。最近北邊來了一個新的頭目，叫鄧彪，常常把網撒到這邊來。	North of this marsh lies Hollow Island, and south of it Mohua Village. There is an old agreement: the marsh is the border, and those of the north do not come over, nor those of the south. They have been neighbours for some dozens of years, and never had a cross word. You are of the south. Of late there is a new headman in the north, called Deng Biao, who often casts his nets on this side.
@@ -34730,12 +34899,15 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這裡	Here
 這裡不是你的地方。	This isn't your place.
 這裡不能生火。到野外的草地、沙地或泥地上去。	You cannot light a fire here. Go out to grass, sand or bare earth.
+這裡不行，要到城外的野地裡去。	Not here. Go out into the wild, away from town.
 這裡不讓自動複製。進度碼已經放在框裡並選好，長按就能複製。	Copying is not allowed here. The code is in the box, selected: press and hold to copy it.
 這裡做不到。	That can't be done here.
 這裡分不出哪裡是宋，哪裡是遼。草都是一樣的草。	One can't tell here which is Song and which is Liao. The grass is the same grass.
+這裡已經種了{0}。	{0} is already growing here.
 這裡從前叫比丘國，後來人家改叫小子城。	This was Bhiksu Kingdom once. Then people took to calling it Boys' Town.
 這裡是一片空白。畫圖的老人說，他自己也沒有到過。	Here the paper is blank. The old man who drew it says he never got there himself.
 這裡是公開世界，主要給大家聊天交朋友（同時最多 {0} 人）。按上面的「聊天」就能跟大家說話。\n青石鎮廣場中間的老榕樹上掛著意見箱：只有那個箱子是收 bug、修正和改善意見的，開發者會定期來看、在字條下面回覆。其他世界的同一個箱子只是留言箱。	This is the public world, mainly for chatting and making friends (up to {0} people at once). Tap "Chat" at the top to talk to everyone.\nOn the old banyan in the middle of Qingshi Town's square hangs the Feedback Box: it is the only box for bug reports, fixes and ideas for improvement, and the developer comes by regularly to read them and reply under each note. The same box in any other world is just a message box.
+這裡最多 {0} 塊{1}。屋子大了，還可以再開。	{0} of these at most ({1}). A bigger house allows more.
 這裡有屋頂，也有灶：可以睡一覺，也可以煮東西。	There is a roof here, and a stove. One may sleep, and one may cook.
 這裡有這裡的規矩，按「{0}」上場。	There are rules here. Tap "{0}" to begin.
 這裡沒有「{0}」這個人。	There's no one called "{0}" here.
@@ -34759,6 +34931,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這裡沒有混戰台。青石鎮的武館和東京校場各有一座。	There is no melee stage here. There is one at the martial hall of Qingshi Town and one on the drill ground of the Eastern Capital.
 這裡沒有牆。	There is no wall here.
 這裡沒有留言箱。	There's no box here.
+這裡沒有種東西。	Nothing is growing here.
 這裡沒有要攻打或守住的地方。	There's nothing here to attack or hold.
 這裡沒有車馬行，僱不到{0}。	There's no carriage house here; you can't hire a {0}.
 這裡沒有這個人。	There's no such person here.
@@ -34782,6 +34955,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這裡要說一句話，或者把要做的事說出來。是哪一樣？	Something must be said here, or what you want to do must be said aloud. Which is it?
 這裡要說一句話，或者把要做的事說出來：在下面打字就行。自己想到的，交差時經驗潛能多 {0}%。	Something must be said here, or what you want to do must be said aloud: just type it. If you find it out by yourself you get {0}% more experience and potential when you report.
 這裡走得最遠的：{0}	The farthest here: {0}
+這裡近水，多收一半。	Water is near: half as much again.
+這裡近水，收成會好。	Water is near, so it will do well.
 這要{0} {1} 級才做得來。	That takes {0} at level {1}.
 這趟船上有四十多個客人，都帶著貨，只有一個姓文的，空著手來，說是跟著看看海。人家叫他倒運漢，做什麼賠什麼，賣扇子，偏偏那年下了一夏天的雨。有人借他一兩銀子，他全買了橘子，太湖洞庭山的，紅紅的，還有點酸，一簍一簍地抬上來。全船的人都拍手：「文先生的寶貨來了！」	There are more than forty traders on this voyage, all with goods, but for one called Wen, who came with empty hands, to have a look at the sea, he said. Out-of-Luck, they call him. Whatever he deals in he loses by; when he sold fans it rained the whole summer. Someone lent him a tael, and he spent it all on oranges, from the Dongting hills in Lake Tai, red, and a little sour yet; and basket after basket was carried on. The whole ship clapped hands: "Here come Master Wen's treasures!"
 這道門已經鎖上了。	The door is already locked.
@@ -34795,6 +34970,8 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 這部書是誰寫的，有人說姓許，有人說姓陸，是個道士。三百六十五位神，他是怎麼排的，大概只有他自己知道。後來有些廟裡的神，反而是照著這部書補上去的。	Who wrote this book? One Xu, say some; and some say one Lu, a Taoist. How he came to put his three hundred and sixty-five gods in order probably only he knew. And later there were temples that filled up their gods out of this book.
 這門武功	this art
 這門親事就這樣成了。後來聽說，連周都督都沒有料到。劉皇叔和新夫人過了年，悄悄從江邊走了，追兵趕到的時候，船已經開了，岸上的人齊聲喊：「周郎妙計安天下，賠了夫人又折兵！」你掃地的時候，在蒲團底下撿到一個小小的錦囊，不知是誰掉的，已經拆過了。	And so the match was made. They say even Commander Zhou had not looked for it. After the new year Lord Liu and his lady slipped away by the river. When the pursuers came the boats had put off, and the men on the bank chanted together: "Fine plans has Zhou to win the land: he's lost the lady and his men!" Sweeping the floor, you find a little brocade bag under a prayer mat. Somebody dropped it. It has been opened already.
+這附近已經有人蓋了房子。	Someone has already built near here.
+這附近有過路人歇腳的地方，不能占。	There is a shelter for travellers near here. That may not be taken.
 這隻猴子是哪裡來的？有人說，淮河裡從前有個水怪叫無支祁，像猿猴，力氣比九頭象還大，給大禹鎖在山底下。也有人說，是從天竺來的，那裡有一隻會飛的神猴。兩邊都說像自己家的。	Where does this monkey come from? Some say that there was once a water demon in the Huai called Wuzhiqi, like an ape, stronger than nine elephants, whom Yu the Great chained beneath a mountain. And some say that he came from India, where they have a monkey god that flies. Each side finds that he looks like one of theirs.
 這首詩最早是在一本講名人軼事的書裡看到的，曹植自己的集子裡卻沒有。也有人說，就算不是他寫的，他也一定讀過很多遍。	The poem is first found in a book of anecdotes, and not in Cao Zhi's own works. Even if he did not write it, somebody has said, he must have read it many times.
 通天教主	Master of Heavenly Teaching
@@ -35278,6 +35455,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 還沒有可以再做的指令。	There's no command to repeat yet.
 還沒有完。東邊有人喊，棺材裡跳出來一個女的，大手大腳地在街上走，抓住人就問：「我的四百兩銀子呢？我的驢呢？」說話是山西口音。	And that is not the end of it. There is shouting to the east. A woman has leaped out of a coffin, and strides along the street, and seizes whomever she meets: "Where are my four hundred taels? Where's my donkey?" in the broadest Shanxi.
 還沒有已儲存的世界。	No saved worlds yet.
+還沒有熟，約 {0} 分鐘後再來。	Not ripe yet. Come back in about {0} minutes.
 還沒有角色（{0}）	no character yet ({0})
 還沒有走到，一個胖和尚跳進水裡，變成一條鯰魚，在她們腿中間鑽來鑽去。她們又氣又急，抱著身子，光著跑回洞裡去了。	Before you are there a fat monk has leaped into the water, and is a catfish, and darts in and out among their legs. Angry and frightened they hug themselves, and run home to their cave with nothing on.
 還沒看過	Not yet seen
@@ -35463,6 +35641,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 那孩子拿了刀，做了賊，還算你們村的人嗎？	That boy took a knife and went with the bandits. Is he still one of your village?
 那孩子長到七歲了。他打到第三招，停下來，抬頭問你：「你練功，是為了什麼？」	The child is seven now. At the third move he stops, looks up at you and asks: 'What are you training for?'
 那小猴子還是不太會走路，走三步，停一停，想變成什麼。別的猴子把桃子塞給牠，牠捧著，不敢吃，看看老猴。「吃啊。」老猴說。牠咬了一口，眼睛睜得很大。那個草頭神後來又來過一次，沒有帶刀，在空地邊站了站，問：「那個廟呢？」猴子們一起往天上指，指得亂七八糟，他也不追問，摘了個桃子走了。	The little monkey still can't walk very well. It goes three steps, and stops, and thinks of turning into something. The others push peaches at it. It holds them in its arms, and doesn't dare to eat, and looks at the old monkey. "Eat," he says. It takes a bite, and its eyes grow very large. The soldier came once more, without a blade, and stood for a while at the edge of the clearing. "Where is that temple?" he asked. All the monkeys pointed at the sky, each to a different place. He didn't ask again. He picked a peach, and went.
+那已經不是你的地了。	That is no longer your land.
 那師父手裡捻起了訣，嘴裡唸著什麼。猴子抱著頭倒在地上，滾了好久。	The master began to say something under his breath; and the monkey fell down with his head in his hands, and rolled on the ground for a long time.
 那年他牽著娘子的手遊清涼山，兩邊的人都不敢仰視。今天路上的人看了你一眼，讓開了一點地方。	That year he walked over Qingliang Hill with his wife's hand in his, and people did not dare to look. Today they glance at you and make a little room.
 那年冬天，有個公子哥兒把姐姐拉到湖邊，氣她不肯唱，脫了她的鞋，把她丟在那裡走了。她坐在地上哭，偏偏那時候，他掃墓回來，經過。後來姐姐自己把藏在各處的箱子搬出來，替自己贖了身，嫁給了他。你也跟過去了，現在在油店裡幫忙。下雪天，他還沒有回來。你把茶泡好了，等著。	That winter some young lord dragged her to the lakeside; and because she would not sing he took off her shoes, and left her there. She sat upon the ground and wept; and just then he came by, on his way home from the graves. Afterwards she had her boxes brought from all the places where she had hidden them, and bought herself free, and married him. You went with her, and help in the oil shop now. It is snowing, and he is not back yet. You have made the tea, and wait.
@@ -35523,8 +35702,11 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 那碗麵，老人吃了三碗。「三十年沒有吃過熱的了。」他說。店小二問他打哪裡來，他想了想，說：「山上。上面風大。」吃完了，他把碗疊好，在桌上放了一片雪。那片雪不化，店小二不敢收，推到你面前。老人已經走到門口了，回頭看你：「你先回去練功吧。我自己認得路上去。慢慢走，看看樹。」	Of that bowl of noodles the old man had three. "I haven't eaten anything hot for thirty years," he said. The waiter asked him where he came from. He thought about it. "From up the mountain," he said. "It is windy up there." When he had finished he stacked his bowls, and laid a snowflake on the table. It didn't melt. The waiter didn't dare to take it, and pushed it over to you. The old man was at the door already, and looked round. "Go back to your training," he said. "I know the way up. I shall take my time, and look at the trees."
 那裡也有一盞燈，刻得很淺，怕弄疼牠似的。旁邊是兩個字：「是河」。	There is a lamp there too, cut very shallow, as if for fear of hurting it. Beside it are the words: "It's a river."
 那裡供著兩塊牌位，她天天都拜：「尊父李天王之位」，「尊兄哪吒三太子之位」。香煙直直地上去，三百里，不知道他們聞不聞得見。	There are two tablets there, and she bows to them every day: to my honoured father, Heavenly King Li; to my honoured brother, Prince Nezha. The smoke goes straight up, three hundred li. Who knows if they ever smelled it.
+那裡已經是這樣了。	It is like that already.
 那裡已經有人了。一個蒙著臉的人蹲在草裡，一寸一寸地摸著地。聽見你的腳步，他站起來，手裡是一張弓。「那枝箭，」他說，「在你身上。」	Somebody is there already. A man with his face covered squats in the grass, and feels over the ground, inch by inch. At your step he gets up. There is a bow in his hand. "That arrow," he says. "You have it."
 那裡已經有人了，是一個穿紅袍的大官，扶著牆。他看看你，把手帕撕了一半給你。	Somebody is there already, a great officer in a red robe, holding on to the wall. He looks at you, and tears his handkerchief, and gives you half.
+那裡已經蓋了東西，先拆掉。	Something stands there. Take it down first.
+那裡是{0}，先挖掉。	There is {0} there. Dig it away first.
 那裡有：{0}	Over there: {0}
 那裡的人不知道外面過了多少年，也不會老嗎？	They don't know in there how many years have passed outside. Don't they grow old?
 那裡的人也會老。他們只是沒有數。	People grow old there too. It is only that they do not count.
@@ -36104,6 +36286,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 鋤頭下去，土是軟的，好像它沒有抓緊。你抱起它的時候，八朵小花一朵一朵合了起來，像一個人慢慢閉上眼睛。偏殿的窗裡，燈亮了，又滅了。	The hoe goes in, and the soil is soft, as if it were not holding on. As you lift it the eight small flowers close one by one, like someone slowly shutting their eyes. In a side-hall window a lamp is lit, and then put out.
 鋤頭停在半空。	The hoe stopped in the air.
 鋪子門板上了一半，裡面點著一枝蠟燭。幾個徒弟坐在門檻上，你看我，我看你。棺材很新，是老師父自己挑的木頭。旁邊擺著他的拍板。	The shutters are half up, and one candle burns within. A few apprentices sit on the doorstep, and look at one another. The coffin is quite new; the old master chose the wood himself. Beside it lie his clappers.
+鋪路	Lay a path
 鋪開來睡	Spread it and sleep
 鋪開睡袋睡一覺	Sleep in the bedroll
 鋪頭貨架上擺滿日用雜物：繩索、火摺子、乾糧、竹籃，總之樣樣都有一點。	The shelves are crammed with everyday goods: rope, tinder tubes, dry rations, bamboo baskets; a little of everything.
@@ -36446,6 +36629,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 門前的車轍朝北，太師出征還沒有回來。	The wheel ruts before the door run north. The Grand Tutor has not yet come back from the war.
 門前都是絲柳，牆內桃杏尤繁，間以修竹，野鳥格磔其中。院子裡一架木香，一個少女在花下咯咯地笑。	Silk-willows grow before the gate, and inside the wall peach and apricot trees bloom thickly among tall bamboo, wild birds chattering in them. In the yard is a rose trellis, and a girl is giggling under the flowers.
 門口一塊牌：萬僧不阻。底下一本帳，數到九千九百九十六，又往下數。	A board by the door says: No Monk Refused. Below it is a tally that goes to nine thousand nine hundred and ninety-six, and then on.
+門口拴馬的柱子磨得發亮。牆上寫著一行行的數目。	The hitching post is worn bright. The wall is covered with lines of figures.
 門口有人站著。	Someone is standing in the doorway.
 門口正對著五丈原的路。每天傍晚，有一輛小車從那裡回來。後來，沒有回來。	The door faces the road to Wuzhang Plain. Every evening a small carriage used to come home that way. And then it did not.
 門口還留著掛鵝籠的鉤子。	The hooks for the goose cages are still by the doors.
@@ -36591,6 +36775,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 開明橋	Kaiming Bridge
 開春以後，劉備齋戒三日，第三次來到隆中。這次先生在家，正在草堂上午睡。劉備叫關、張在門外等候，自己在階下拱手而立，一直等到先生睡醒。張飛氣得要放火燒屋，被關羽拉住。諸葛亮翻身醒來，吟道『大夢誰先覺，平生我自知』。	When spring came Liu Bei fasted three days and went to Longzhong a third time. This time the master was at home, taking an afternoon nap in his hall. Liu Bei had Guan and Zhang wait outside and stood below the steps with his hands folded until the master woke; Zhang Fei wanted to set the house on fire, and Guan Yu held him back. At last Zhuge Liang turned over and woke, reciting: 'Who wakes first from the great dream? I have known my life all along.'
 開水犀	water-parting rhino horn
+開田	Till a field
 開發者・{0}	Developer · {0}
 開發者還沒有回覆。	No reply from the developer yet.
 開窗叫她：小倩	Open the window and call her: Xiaoqian
@@ -37028,6 +37213,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 隔壁的程咬金，你從小看著他長大，一身的力氣，沒有一樣會做的事。他賣過私鹽，打了官差，坐了三年牢，放出來，連條褲子都沒有，借了他娘的裙子圍著。現在他娘編竹筢，叫他拿出去賣，他坐在街上喊：「賣筢子！」喊得像要打架，嚇得沒有人敢來買。	You have known Cheng Yaojin next door since he was small. He is all strength, and there is not a thing that he can do. He sold smuggled salt, and beat an officer, and was in gaol for three years; and when he came out he had not even trousers, but went about in his mother's skirt. Now his mother makes bamboo rakes, and he is to sell them. He sits in the street, and shouts, "Rakes!" as if he were asking for a fight; and nobody dares to come and buy.
 隔壁秋公公的園子，一年四季都是花。他愛花愛得奇怪，花開的時候，他對著花作揖，叫一聲「花萬歲」；花謝了，他就嘆氣，把花瓣掃起來，裝在乾淨的罈子裡，倒一杯酒，埋了，說是葬花。人家摘他一朵，他會追出去求人家。大家都叫他花癡。他讓你進去，因為你從來不摘。	Grandpa Qiu's garden next door has flowers all the year round. He loves them in a queer way. When one opens he bows to it, and says, "Long live the flower!" And when it falls he sighs, and sweeps up the petals, and puts them in a clean jar, and pours out a cup of wine, and buries it; that is their funeral, he says. If somebody picks one he runs after him, and begs. Everybody calls him flower-mad. You he lets in, because you never pick any.
 隔壁馬先生，愛菊花愛得出名，聽說哪裡有好種，一千里也去買。前些日子他從金陵回來，路上帶回一對姐弟，姓陶。弟弟騎驢，姐姐坐車，說厭倦了城裡，想找個地方住。馬先生高興得很，把南邊的荒園子，讓給他們。你隔著籬笆看，那個弟弟，看花的樣子，像在看親戚。	Master Ma next door is famous for his love of chrysanthemums. If he hears of a good kind he will go a thousand li to buy it. Some time ago he came home from Jinling, and had brought a brother and a sister with him, called Tao. The brother rode a donkey, and the sister a carriage. They were tired of the city, they said, and looked for some place to live. Master Ma was overjoyed, and let them have the waste garden to the south. You look over the fence. That young man looks at flowers as one looks at one's relations.
+隔天就有過路商隊來，出高價收材料和你做的東西	every other day a caravan stops and pays well for materials and what you make
 隔板猜枚	What Is in the Box
 隔牆說話，隔壁聽得見。隔壁也知道你知道。	Next door can hear you through the wall. Next door also knows that you know.
 隔著兩座山說的話，他都聽得見	He hears what is said two mountains away
@@ -37113,10 +37299,14 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 雞肋|楊修|口令	chicken rib|Yang Xiu|password
 雞肋的事是真的，楊修也真的死了，不過是過了好幾個月以後，罪名也不是雞肋。聰明人都說，那罪名才是雞肋。	The chicken rib is true, and Yang Xiu was truly put to death; but it was months later, and on another charge. That charge was the real chicken rib, say clever people.
 雞鳴寺	Jiming Temple
+離{0}太近了。要離城鎮和有名字的地方 {1} 步以上。	Too close to {0}. It must be {1} steps or more from any town or named place.
 離大船還有八尺多，他丟下槍，拔出青釭劍，一跳就上來了，船晃了一晃。你的劍尖離他三尺。他看了一眼，把自己的劍插回鞘裡，朝你身後說：「主母要到哪裡去？」	With eight feet still between, he throws down his lance, draws the Blue Edge, and is aboard at one leap. The ship rocks. Your point is three feet from him. He glances at it, puts his own sword back in its sheath, and says past you: "Where is my lady going?"
+離大路太近了，走開幾步，留點地方。	Too close to the road. Go a few steps off and leave some room.
 離得這麼近，你不知不覺就不敢喘氣了，怕把它吹動。過了很久，胸口痛起來，你才發現，你一直憋著。	So close to it you do not dare to breathe, without knowing it, for fear that it might stir. After a long time your chest aches; and only then do you notice that you have been holding your breath.
 離東京只有四十五里。	It is only forty-five miles to the capital.
 離林子還遠，侯爺就下了車，叫你們停在外面，不要出聲。他自己走進去，走得很輕，站在那個釣魚的後面。釣魚的在唱歌，沒有回頭。	While the wood is still far off the earl gets down, and bids you stop there and make no noise. He walks in alone, very softly, and stands behind the fisherman. The fisherman is singing, and does not look round.
+離水遠。兩步以內挖個池，或者蓋口水井，多收一半。	Water is far off. Dig a pond within two steps, or build a well, for half as much again.
+離水遠了些。旁邊有水或者有口井，會多收一半。	Water is a little far off. With water beside it, or a well, you would get half as much again.
 離燈這麼近，就不敢喘氣	So close to a lamp one does not dare to breathe
 離線以後	When offline
 離線留身（standin on / off）：在多人的世界，你離線幾分鐘後角色會留在鎮上，像其他人一樣過日子，別人可以說話、比試、送東西，不能殺也不能拿；最多留七天，回來時會告訴你發生過什麼	Staying on (standin on / off): in a world with other players, a few minutes after you go offline your character stays in town and lives like everyone else. Others can talk, spar and give things, but not kill or take. He stays seven days at most, and you hear what happened when you come back
@@ -37889,6 +38079,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 騎馬的退了，走路的又到了，兩邊的槍像葦子一樣密。他身上沒有一片甲。	The horse draw back, and the foot come up, with spears on both sides as thick as rushes. He has not a scrap of armour on him.
 騙你	trick
 騙婚	cheated
+騾鈴響到門口就不響了。「{0}的貨，要不要看看？」領頭的問，「你有什麼，也拿出來看看。」	The mule bells stop at the door. "Goods from {0}. Care to look?" asks the man in front. "And show us what you have."
 驅山鐸	Mountain-Driving Bell
 驅山鐸|大聖	Mountain-Driving Bell|Great Sage
 驍騎校尉	Commandant of Valiant Cavalry
@@ -38725,6 +38916,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （正在攻打）	 (attacking)
 （正好給你的{0}剋住。）	(And your {0} beats it.)
 （每天換一批）	(A new handful every day)
+（水土不合，慢一倍）	 (not its soil: twice as long)
 （沒有動靜。不是這句話。）	(Nothing stirs. Those are not the words.)
 （潛能 +{0}）	 (Potential +{0})
 （潛能滿了，先拿去學武功）	 (potential is full: spend it on learning)

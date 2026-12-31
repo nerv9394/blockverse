@@ -6,6 +6,7 @@ import type { Game, NpcState } from "../game.js";
 import { hash2 } from "../noise.js";
 import { regionOf } from "../land.js";
 import { isWalkable } from "../game.js";
+import { homeAt } from "./home.js";
 
 export const DEN_BLOCK = 8, DEN_SHARE = 0.55, DEN_REST = 240;
 export interface Den { kind: string; spots: { x: number; y: number }[] }
@@ -38,7 +39,7 @@ export function densWake(g: Game): void {
   for (const [x, y] of here) for (let bx = x - 1; bx <= x + 1; bx++) for (let by = y - 1; by <= y + 1; by++) {
     const den = denAt(g, bx, by); if (!den) continue;
     den.spots.forEach((at, i) => {
-      const k = `${bx},${by},${i}`; if (out.has(k) || (g.dens.get(k) ?? 0) > g.time || !isWalkable(g.world.get(at.x, at.y))) return;
+      const k = `${bx},${by},${i}`; if (out.has(k) || (g.dens.get(k) ?? 0) > g.time || !isWalkable(g.world.get(at.x, at.y)) || homeAt(g, at.x, at.y)) return;
       for (let n = 1; ; n++) { const id = `den-${den.kind}-${n}`, def = C.npcs.get(id); if (!def) return; if (g.npcs.has(id)) continue; g.npcs.set(id, { id, x: at.x, y: at.y, den: k, m: g.martialOf(def) }); out.add(k); return; }
     });
   }

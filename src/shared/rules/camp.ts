@@ -6,6 +6,7 @@ import type { Action, Game, Player, Result } from "../game.js";
 import { key } from "../world.js";
 import { weatherAt } from "../time.js";
 import { restAt } from "./forage.js";
+import { homeBed } from "./home.js";
 
 export const FIRE_WOOD = 2, FIRE_TICKS = 72;
 const FIRE = "yinghuo", SOFT = new Set(["grass", "sand", "dirt", "snow", "desert", "field", "reed"]);
@@ -19,7 +20,7 @@ export function fireGround(g: Game, x: number, y: number): boolean {
 export const bedroll = (p: Player): string | undefined => Object.keys(p.inventory).filter((id) => p.inventory[id] > 0 && C.items.get(id)?.bedroll).sort((a, b) => C.items.get(a)!.bedroll! - C.items.get(b)!.bedroll!)[0];
 /** Why one cannot sleep out here; undefined: one can. */
 export function noCamp(g: Game, p: Player): string | undefined {
-  if (restAt(g, p.x, p.y)) return undefined; const bag = bedroll(p), lit = fireAt(g, p.x, p.y) > 0; if (bag && lit) return undefined;
+  if (restAt(g, p.x, p.y) || homeBed(g, p.x, p.y)) return undefined; const bag = bedroll(p), lit = fireAt(g, p.x, p.y) > 0; if (bag && lit) return undefined;
   if (!fireGround(g, p.x, p.y)) return tr("這裡沒有地方可以睡。客店、車馬行，還有自己師父那裡，都有床鋪。帶了睡袋，也可以到野外生一堆火，睡在火邊。");
   return bag ? tr("夜裡冷，野獸也多，要先點起營火才能睡。（合成營火：木頭 {0} 塊）", FIRE_WOOD) : lit ? tr("火有了，還要有個睡袋才睡得著。（合成睡袋：皮 2 張，打野獸就有）") : tr("在野外過夜，要有睡袋，還要一堆營火。（合成睡袋：皮 2 張，打野獸就有；合成營火：木頭 {0} 塊）", FIRE_WOOD);
 }

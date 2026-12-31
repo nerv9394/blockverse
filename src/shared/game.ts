@@ -48,6 +48,7 @@ import { fishingRules } from "./rules/fishing.js";
 import { denHome, densForget, densWake } from "./rules/dens.js";
 import { hideLeft } from "./data/pin.js";
 import { takeFor } from "./rules/craft.js";
+import { homeAt, homeBed, homeHas, homeRules, homesMoved, razeHome, soundHomes, workAt, type Home } from "./rules/home.js";
 import { bedroll, campRules, fireAt, firesBurn, noCamp } from "./rules/camp.js";
 import { beastRules, holdBack, mateLearns, rideGives } from "./rules/beasts.js";
 import { journeyTick, noteStation, travelRules } from "./rules/travel.js";
@@ -105,6 +106,8 @@ export type Action =
   | { type: "sleep"; player: string }
   /** Light a fire where one stands, or feed it (rules/camp.ts). */
   | { type: "campfire"; player: string }
+  /** 立業 (rules/home.ts). `name`: what it is called (found, name), or said again to give it up (leave). */
+  | { type: "home"; player: string; op: "found" | "name" | "raise" | "build" | "unbuild" | "sow" | "reap" | "put" | "get" | "shape" | "sell" | "buy" | "leave"; id?: string; name?: string; item?: string; count?: number; dir?: Dir }
   | { type: "guest"; player: string; n: number }
   /** Stop 打坐 / 吐納 (and, later, fighting). */
   | { type: "halt"; player: string }
@@ -453,6 +456,8 @@ export const AWAY_FADE = 150;
 export const DIG_HANDY = 10;
 /** Recipes needing at least this craft level give 1 experience each time. */
 export const CRAFT_EXP_LEVEL = 5;
+/** 立業: so many levels finer in one's own 工坊, and so much more from practice beside one's own post, in percent. */
+export const SHOP_FINE = 12, YARD_MORE = 15;
 /** Points from a lesson, practice or a book, with a 飽食加成 that helps learning (清茶 and the like) and a hidden
  *  trait's perk for that skill (character and skill given). */
 export function mealGain(m: Martial, pts: number, c?: Character, skill?: string): number {
@@ -506,6 +511,7 @@ export interface SaveData {
   searched?: [string, number][];
   /** Dug natural tiles and the time they grow back. */
   regrow?: [string, number][];
+  homes?: [string, Home][];
   stock?: [string, Record<string, number>][];
   board?: BoardNote[];
   /** The public world on the room server (owner 2026-12-18): its box under the banyan takes bug reports and ideas. */
@@ -590,6 +596,8 @@ export class Game {
   readonly searched = new Map<string, number>();
   /** Tile key -> game time a dug tree or ore vein grows back (TileDef.regrow). */
   readonly regrow = new Map<string, number>();
+  /** 立業: the homes of this world, by their owners (rules/home.ts). */
+  readonly homes = new Map<string, Home>();
   /** Where those outside the gates live, found once, in the order of the records. */
   private readonly wildHomes = new Map<string, { x: number; y: number } | null>();
 
@@ -909,13 +917,14 @@ export class Game {
         this.secretCheck(p, tr("睡"));
         if (waiting() > was) return { ok: true, message: tr("你躺了下來，閉上眼睛……") };
         const home = here.find((n) => isPupil(mm, n.def.id)), inn = home ? undefined : here.find((n) => bedPrice(n.def) !== undefined);
-        const out = !home && !inn, cold = out ? noCamp(this, p) : undefined;
+        const own = !home && !inn ? homeBed(this, p.x, p.y) : undefined, out = !home && !inn && !own, cold = out ? noCamp(this, p) : undefined;
         if (cold) return { ok: false, message: cold };
         if (mm.jing.cur >= mm.jing.eff && mm.qi.cur >= mm.qi.max && mm.shen.cur >= mm.shen.eff) return { ok: false, message: tr("你精神正好，躺下也睡不著。") };
         const price = inn ? bedPrice(inn.def)! : 0;
         if (mm.money < price) return { ok: false, message: tr("住一晚要 {0}，你身上的錢不夠。", formatMoney(price)) };
         mm.money -= price;
-        mm.busy = { kind: "sleep", left: home ? HOME_SLEEP_TICKS : out ? C.items.get(bedroll(p) ?? "")?.bedroll ?? SLEEP_TICKS : SLEEP_TICKS };
+        mm.busy = { kind: "sleep", left: home || own && own.lv > 1 ? HOME_SLEEP_TICKS : out ? C.items.get(bedroll(p) ?? "")?.bedroll ?? SLEEP_TICKS : SLEEP_TICKS };
+        if (own) { this.room(p, tr("{0}找了張床鋪躺下，不一會兒就睡著了。", p.name)); return { ok: true, message: own.owner === p.id ? tr("你關上自己的門，躺在自己的床上。外面有什麼聲音，都不要緊了。") : tr("你在「{0}」借宿一晚。{1}的床，睡起來很踏實。", own.name, own.who) }; }
         const roof = out ? restAt(this, p.x, p.y) : undefined;
         if (roof) { this.room(p, tr("{0}靠著牆坐下，不一會兒就睡著了。", p.name)); return { ok: true, message: tr("你在{0}裡找了個避風的角落，把包袱枕在頭底下，睡了。這裡不收錢，也沒有人催你。", roof) }; }
         if (out) { this.room(p, tr("{0}在火邊鋪開睡袋，鑽了進去。", p.name)); return { ok: true, message: tr("你在火邊鋪開睡袋，鑽了進去。柴火劈啪響著，四周的聲音越來越遠……") }; }
@@ -1003,7 +1012,7 @@ export class Game {
         if (kind && C.items.get(mm.wield ?? "")?.weapon?.kind !== kind) return { ok: false, message: tr("練{0}要手上有合適的兵器。", skillName(basic)) };
         if (mm.fight) return { ok: false, message: tr("正在打鬥，還練什麼！") };
         const times = Math.max(1, Math.min(REPEAT_MAX, Math.floor(a.times ?? 1)));
-        let done = 0, up = false, why = "";
+        let done = 0, up = false, why = ""; const yard = homeHas(this, p.x, p.y, "chang");
         for (let i = 0; i < times; i++) {
           const lv = mm.skills[sp]?.lv ?? 0;
           if (lv >= (mm.skills[basic]?.lv ?? 0)) { why = tr("你的{0}火候不夠，{1}練不上去。（先向師父多學{0}）", skillName(basic), skillName(sp)); break; }
@@ -1011,7 +1020,7 @@ export class Game {
           if (mm.qi.cur <= PRACTICE_QI || mm.jing.cur < PRACTICE_JING) { why = tr("你已經累得氣喘吁吁，先休息一下吧。"); break; }
           mm.qi.cur -= PRACTICE_QI;
           mm.jing.cur -= PRACTICE_JING;
-          const r = improve(mm, sp, mealGain(mm, deeper(lv, practiceGain(p.character!.attrs, mm.skills[basic]?.lv ?? 0), 0.4), p.character, sp));
+          const base = mealGain(mm, deeper(lv, practiceGain(p.character!.attrs, mm.skills[basic]?.lv ?? 0), 0.4), p.character, sp), r = improve(mm, sp, yard ? Math.max(base + 1, Math.floor(base * (100 + YARD_MORE) / 100)) : base);
           done += 1;
           if (r.levelled) up = true;
           if (r.capped) { why = tr("你的實戰經驗不夠，再練都沒有進展。（跟人比試、打野獸或做任務可以累積經驗）"); break; }
@@ -1502,6 +1511,7 @@ export class Game {
       }
       case "dig": {
         if (!inReach(p, a.x, a.y)) return { ok: false, message: tr("太遠") };
+        { const own = homeAt(this, a.x, a.y); if (own && own.owner !== p.id) return { ok: false, message: tr("這是{0}的地方，不能亂動。", own.who) }; }
         const tile = C.tiles.get(this.world.get(a.x, a.y));
         // places are kept as they were made, except a vein left there to be mined (`TileDef.mine`)
         if (this.world.isTown(a.x, a.y) && !(tile?.mine && this.world.base(a.x, a.y) === tile.id)) return { ok: false, message: tr("鎮上不可以亂挖。") };
@@ -1518,7 +1528,7 @@ export class Game {
         }
         this.damage.delete(k);
         // trees and ore veins the world made grow back in time (only where nothing else was put since)
-        if (tile.regrow && this.world.base(a.x, a.y) === tile.id) this.regrow.set(k, this.time + tile.regrow);
+        if (tile.regrow && (this.world.base(a.x, a.y) === tile.id || homeAt(this, a.x, a.y)?.grown.includes(`${k}|${tile.id}`))) this.regrow.set(k, this.time + tile.regrow);
         this.world.set(a.x, a.y, DUG_TILE);
         this.scenes.delete(k);
         p.inventory[tile.drop] = (p.inventory[tile.drop] ?? 0) + 1;
@@ -1528,6 +1538,7 @@ export class Game {
       case "place": {
         if (!inReach(p, a.x, a.y)) return { ok: false, message: tr("太遠") };
         if (this.world.isTown(a.x, a.y)) return { ok: false, message: tr("鎮上不可以亂蓋東西。") };
+        { const own = homeAt(this, a.x, a.y); if (own && own.owner !== p.id) return { ok: false, message: tr("這是{0}的地方，不能亂動。", own.who) }; if (own && (workAt(own, a.x, a.y) || own.x === a.x && own.y === a.y)) return { ok: false, message: tr("這格有東西") }; }
         const item = C.items.get(a.item);
         if (!item?.places) return { ok: false, message: tr("這樣東西放不了") };
         if ((p.inventory[a.item] ?? 0) < 1) return { ok: false, message: tr("不夠材料") };
@@ -1555,7 +1566,7 @@ export class Game {
         if (m?.fight) return { ok: false, message: tr("正在打鬥，做不了東西。") };
         if (r.fire && !stove(this, p.x, p.y)) return { ok: false, message: tr("這個要有火才做得成。在野外生一堆營火，或者到路上的歇腳處去做。") };
         for (const [item, n] of Object.entries(with_.take)) take(p, item, n);
-        const made = m && skill && r.output.count === 1 ? forged(r.output.item, artLevel(m, skill) - need + with_.fine * 8, this.rand()) : r.output.item;
+        const made = m && skill && r.output.count === 1 ? forged(r.output.item, artLevel(m, skill) - need + with_.fine * 8 + (homeHas(this, p.x, p.y, "fang") ? SHOP_FINE : 0), this.rand()) : r.output.item;
         p.inventory[made] = (p.inventory[made] ?? 0) + r.output.count;
         // making things trains the craft, as practice trains 武功 (useArt: the trade cannot pass its basic)
         const notes = m && skill ? useArt(m, skill, 2 + Math.floor(need / 3), p.character) : [];
@@ -1563,7 +1574,7 @@ export class Game {
         return { ok: true, message: `+${r.output.count} ${C.items.get(made)?.name}${notes.length ? `\n${notes.join("\n")}` : ""}` };
       }
     }
-    return awayRules(this, p, a) ?? forageRules(this, p, a) ?? guestRules(this, p, a) ?? schoolRules(this, p, a) ?? itemRules(this, p, a) ?? gearRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? tradeRules(this, p, a) ?? sigilRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? beastRules(this, p, a) ?? campRules(this, p, a) ?? throneRules(this, p, a) ?? sagaRules(this, p, a) ?? recallRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
+    return awayRules(this, p, a) ?? forageRules(this, p, a) ?? guestRules(this, p, a) ?? schoolRules(this, p, a) ?? itemRules(this, p, a) ?? gearRules(this, p, a) ?? bodyRules(this, p, a) ?? partyRules(this, p, a) ?? tradeRules(this, p, a) ?? sigilRules(this, p, a) ?? talkRules(this, p, a) ?? rogueRules(this, p, a) ?? societyRules(this, p, a) ?? xianRules(this, p, a) ?? armyRules(this, p, a) ?? cricketRules(this, p, a) ?? diceRules(this, p, a) ?? fishingRules(this, p, a) ?? travelRules(this, p, a) ?? allyRules(this, p, a) ?? beastRules(this, p, a) ?? campRules(this, p, a) ?? homeRules(this, p, a) ?? throneRules(this, p, a) ?? sagaRules(this, p, a) ?? recallRules(this, p, a) ?? { ok: false, message: tr("做不到。") };
   }
 
   /** One heartbeat: time, recovery, 打坐 / 吐納. Everything here must depend only on game state. */
@@ -1706,6 +1717,7 @@ export class Game {
   ownWords(t: unknown, max: number): string { return oneLine(t, max); }
   /** A character is gone; `wholly`: nobody remembers there was one (rules/laststep.ts). */
   erase(p: Player, wholly = false): void {
+    razeHome(this, p.id);
     delete p.character; delete p.martial; delete p.dream; p.inventory = {};
     for (const sc of this.scenes.values()) if (sc.owner === p.id) sc.owner = "";
     if (!wholly) return;
@@ -1977,7 +1989,7 @@ export class Game {
       if (this.world.get(x, y) !== DUG_TILE) { this.regrow.delete(k); continue; } // built over: never mind
       if (this.playerAt(x, y) || [...this.npcs.values()].some((s) => s.x === x && s.y === y)) continue;
       this.regrow.delete(k);
-      this.world.set(x, y, this.world.base(x, y));
+      this.world.set(x, y, homeAt(this, x, y)?.grown.find((s) => s.startsWith(`${k}|`))?.split("|")[1] ?? this.world.base(x, y));
     }
   }
 
@@ -2385,6 +2397,7 @@ export class Game {
       locks: [...this.locks],
       searched: [...this.searched.entries()],
       regrow: [...this.regrow.entries()],
+      ...(this.homes.size ? { homes: structuredClone([...this.homes.entries()]) } : {}),
       stock: [...this.stock.entries()].map(([k, v]) => [k, { ...v }]),
       board: this.board.map((n) => ({ ...n })),
       ...(Object.keys(this.lives).length ? { lives: structuredClone(this.lives) } : {}),
@@ -2417,6 +2430,7 @@ export class Game {
     for (const k of data.locks ?? []) g.locks.add(k);
     for (const [k, t] of data.searched ?? []) g.searched.set(k, t);
     for (const [k, t] of data.regrow ?? []) g.regrow.set(k, t);
+    for (const [id, h] of soundHomes(data.homes)) g.homes.set(id, h);
     for (const [k, v] of data.stock ?? []) g.stock.set(k, { ...v });
     for (const n of data.board ?? []) g.board.push({ ...n });
     g.public = !!data.public;
@@ -2459,6 +2473,7 @@ export class Game {
     for (const [k, t] of [...g.world.edits]) if (covered(k) || (moved && t === DUG_TILE)) g.world.edits.delete(k);
     if (moved) { g.damage.clear(); g.regrow.clear(); g.searched.clear(); }
     for (const m of [g.damage, g.regrow, g.scenes, g.ground] as Map<string, unknown>[]) for (const k of [...m.keys()]) if (covered(k)) m.delete(k);
+    homesMoved(g);
     for (const k of [...g.locks]) if (covered(k)) g.locks.delete(k);
     for (const p of g.players.values()) {
       const m = p.martial;
@@ -2484,7 +2499,7 @@ export class Game {
  *  language's names in them are put into this copy's language before the rules read them (i18n `localize`), so players
  *  of different languages in one room match the same things. Talk on channels, names of players and written text
  *  (describe, post, scenes) are left as typed. */
-const LOCAL_SKIP = new Set(["create", "admit", "restore", "channel", "tell", "shout", "whisper", "nick", "clan", "post", "describe", "scene", "presence", "tick", "team"]);
+const LOCAL_SKIP = new Set(["create", "admit", "restore", "channel", "tell", "shout", "whisper", "nick", "clan", "post", "describe", "scene", "home", "presence", "tick", "team"]);
 const LOCAL_FIELDS = ["target", "item", "skill", "name", "to", "into", "from", "liquid", "words", "special"];
 /** A value that already names a record by id (sell iron, learn smithing) is left alone: ids are never words. */
 function isRecordId(v: string): boolean {

@@ -86,6 +86,13 @@ export const QUESTS: QuestDef[] = [
     reward: { exp: 10, money: 120 },
   },
   {
+    id: "yang-home", name: "一塊自己的地", giver: "yanglaoban", askTopic: "自己的房子|立業|蓋房子|安家", minExp: 100,
+    intro: "「想蓋，就先看看你會不會弄木頭。」楊老闆從櫃臺底下翻出一把舊墨斗，線都乾了，「去劈八塊木板來。木板直不直，我一看就知道你那屋子站不站得住。」",
+    done: "楊老闆把八塊木板並排放在地上，趴下去，瞇起一隻眼睛看。看了很久。「行。」他爬起來，拍拍肚子上的灰，從後面搬出一堆木板和石頭，「這是我留著蓋自己那間的，留了二十年。你拿去。到城外找塊空地，打開「動手」，按「自己的地方」，給它起個名字。」他又說：「蓋好了，記得開個窗。」",
+    goal: { bring: { item: "planks", count: 8 } },
+    reward: { exp: 200, pot: 150, items: [{ id: "planks", count: 20 }, { id: "stone", count: 8 }] },
+  },
+  {
     id: "yang-sand", name: "收沙", giver: "yanglaoban", repeat: true,
     intro: "「我要些沙來做玻璃，河邊沙灘就有，幫我找十份回來吧。」",
     done: "「好沙好沙！這裡是工錢。」",

@@ -56,6 +56,8 @@ import { FLY_NEILI, TRIBULATION_KEEP, TRIBULATION_STRIKES, aloft, tribulationTol
 import { effLevel, canRaise } from "../shared/martial.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
 import { hostRoom, joinRoom, joinServerRoom, newRoomCode, peerAvailable, roomServer } from "./net.js";
+import { CROPS, HOUSES, SHAPES, WORKS } from "../shared/data/home.js";
+import { DAY as HOME_DAY, FAR_OFF, SHAPE_JING, caravanOf, caravanSum, countOf, cropLeft, cropTime, homeAt, homeOf, homeScene, houseOf, isHouse, lacks, mostOf, needWords, noHome, noShape, storable, storedOf, watered, workAt, workOf } from "../shared/rules/home.js";
 import { FIRE_WOOD, bedroll, fireAt, fireGround, noCamp } from "../shared/rules/camp.js";
 import { MATE_MAX, MATE_TOP, isHurt, kindOf, mateKind, mateNeed, tameOdds, type Mate } from "../shared/rules/beasts.js";
 import { MATE_FOOD } from "../shared/data/mates.js";
@@ -94,7 +96,7 @@ import { choiceLacks, taleAsks, taleChoices, timeLeft, untilNight } from "../sha
 import { FINDS } from "../shared/rules/rogue.js";
 import { canTell, unsized, wayTopic } from "../shared/rules/ways.js";
 import { GOODS, MARKETS, type Good, type Haggle } from "../shared/data/trade.js";
-import { goodName, goodPrice, goodSum, isPlain, loadsMax, loadsOf, marketOf, rateCap, rateWith, sellsGoods, squeeze, talkedWith, tradeLevel, traderName } from "../shared/rules/trade.js";
+import { goodName, goodPrice, goodSum, isPlain, loadsMax, loadsOf, marketOf, rateCap, rateWith, sellsGoods, squeeze, talkedWith, tradeLevel, traderName , goodOf } from "../shared/rules/trade.js";
 import { estimate, gapOf, sizeUp } from "../shared/rules/party.js";
 import { banText, dareName, dareTerms, dareTitle, dareable, sized } from "../shared/rules/dare.js";
 import { glimpse, plainSaid, promptSmall, type Said } from "../shared/mindtalk.js";
@@ -744,7 +746,7 @@ function refreshHere(): void {
  *  it was scrolled and the people list left open if it was. */
 function showRoom(quiet = false): void {
   const p = me();
-  const v = describeRoom(game.world, p.x, p.y, game.scenes.get(key(p.x, p.y)));
+  const v = describeRoom(game.world, p.x, p.y, sceneOn(p.x, p.y));
   markSeen();
   if (walkGoal) {
     if (walkLine && walkLine === logEl.lastElementChild) setLine(walkLine, `${walkLine.textContent} → ${v.title}`);
@@ -873,7 +875,7 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   const boards = footing(p);
   for (const b of boards) tapRow("", [{ dir: tr(DIRS[b.dir].zh), text: b.text, say: `${tr(DIRS[b.dir].zh)} ${b.text}`, ...(b.state === "gap" ? { cls: "shut" } : {}), onTap: () => run(b.dir) }], "exits boards");
   const ways = v.exits.filter((d) => !boards.some((b) => b.dir === d)).map((d) => {
-    const to = describeRoom(game.world, p.x + DIRS[d].dx, p.y + DIRS[d].dy, game.scenes.get(key(p.x + DIRS[d].dx, p.y + DIRS[d].dy)));
+    const to = describeRoom(game.world, p.x + DIRS[d].dx, p.y + DIRS[d].dy, sceneOn(p.x + DIRS[d].dx, p.y + DIRS[d].dy));
     return { text: to.title, dir: tr(DIRS[d].zh), say: "", onTap: () => run(d) };
   });
   const names = [...new Set(ways.map((q) => q.text))];
@@ -2701,6 +2703,7 @@ function runLine(input: string, fromAi: boolean, again: boolean): void {
     case "hp": hp(); break;
     case "skills": skillsView(c.target); break;
     case "list": shopList(); break;
+    case "home": homePage(); break;
     case "quest": questView(); break;
     case "board": boardView(c.id); break;
     case "sagas": openSagas(c.id && C.sagas.has(c.id) ? c.id : undefined); break;
@@ -3911,7 +3914,79 @@ function handChips(): void {
   });
   if (!here.length && !dig.length) popNote = town ? tr("鎮上不能挖也不能蓋，出了城門才行。") : tr("這裡沒有什麼好動手的。");
   setChips([...sec(tr("這裡"), here), ...sec(tr("挖"), dig),
-    ...sec(tr("製作"), [{ label: tr("合成…"), onTap: craftChips }, { label: tr("放…"), onTap: placeChips }, cmd(tr("配方"), "recipes")]), back]);
+    ...sec(tr("製作"), [{ label: tr("合成…"), onTap: craftChips }, { label: tr("放…"), onTap: placeChips }, cmd(tr("配方"), "recipes")]), ...sec(tr("立業"), [{ label: homeOf(game, p) ? `${homeOf(game, p)!.name}…` : tr("自己的地方…"), cls: "line", onTap: homePage }]), back]);
+}
+/** What a cell is called and looks like: what somebody wrote of it, or what stands there on somebody's own ground. */
+const sceneOn = (x: number, y: number): ReturnType<typeof homeScene> => game.scenes.get(key(x, y)) ?? homeScene(game, x, y);
+type HomeAct = Omit<Extract<Action, { type: "home" }>, "type" | "player">;
+/** 立業 (rules/home.ts; owner 2026-12-31): one's own ground, all of it from one page, and only what can be done where one stands. */
+const homeAct = (a: HomeAct, then: () => void = homePage) => (): void => { act({ type: "home", player: ME, ...a }); then(); ranAt = menuSeq; };
+const minutes = (ticks: number): string => tr("約 {0} 分鐘", Math.max(1, Math.ceil(ticks * 2 / 60)));
+const thing = (id: string): string => tr(goodOf(id)?.name ?? C.items.get(id)?.name ?? id);
+function homePage(): void {
+  const p = me(), h = homeOf(game, p), up = subBack(handChips); menuTitle = h ? h.name : tr("自己的地方");
+  if (!h) {
+    const why = noHome(game, p), few = lacks(p, HOUSES[0]!.needs).length > 0;
+    popNote = tr("在城外的野地裡，可以有一塊自己的地：蓋屋、種藥、存貨、挖池、種樹。離城鎮和有名字的地方要 {0} 步以上，一個人只有一塊。", FAR_OFF) + "\n" + tr("先蓋一間茅屋：{0}。", needWords(p, HOUSES[0]!.needs)) + "\n" + (why ? tr("➤ 這裡不行：{0}", why) : few ? tr("➤ 這裡可以。材料還不夠：木頭挖樹就有，再合成木板。") : tr("➤ 這裡可以，材料也夠了。給它起個名字："));
+    if (why || few) { setChips([{ label: tr("合成…"), onTap: craftChips }, up]); return; }
+    let said = false; const box = wizField(tr("名字"), 12, false, (v) => { if (said || !v.trim()) return; said = true; homeAct({ op: "found", name: v })(); }); setChips([up]); $("popChips").prepend(box); box.classList.add("own"); box.querySelector("button")!.textContent = tr("蓋起來"); return;
+  }
+  const here = homeAt(game, p.x, p.y) === h, on = here ? workAt(h, p.x, p.y) : undefined, house = here && isHouse(h, p.x, p.y), van = caravanOf(game, h), beds = h.works.filter((w) => w.id === "pu"), ripe = beds.filter((w) => w.crop && !cropLeft(game, h, w)).length, idle = beds.filter((w) => !w.crop).length;
+  popNote = tr("{0}，地從屋子往外 {1} 步。", tr(houseOf(h).name), houseOf(h).reach) + (beds.length ? "\n" + tr("藥圃 {0} 塊：{1} 塊熟了，{2} 塊空著。", beds.length, ripe, idle) : "") + (countOf(h, "cang") ? "\n" + tr("倉房 {0}/{1}。", storedOf(h), houseOf(h).holds) : "") + (van ? "\n" + tr("今天有{0}的商隊停在貨棧。", van.town) : countOf(h, "zhan") ? "\n" + tr("今天沒有商隊，明天來看看。") : "");
+  if (!here) { popNote += "\n" + tr("➤ 在{0}（{1}）。", coordText(h.x, h.y), bearing(h.x, h.y)); setChips([{ label: tr("帶路→{0}", h.name), cls: "primary line", onTap: () => { showMain(); leadWay({ x: h.x, y: h.y, name: h.name }); } }, up]); return; }
+  const now: Chip[] = [];
+  if (on?.id === "pu") {
+    if (!on.crop) now.push({ label: tr("種…"), cls: "primary", onTap: sowPage });
+    else if (cropLeft(game, h, on)) popNote += "\n" + tr("➤ 這塊種著{0}，還要{1}。", thing(on.crop), minutes(cropLeft(game, h, on)));
+    else now.push({ label: tr("收{0}", thing(on.crop)), cls: "primary", onTap: homeAct({ op: "reap" }) });
+  }
+  if (on?.id === "cang") now.push({ label: tr("放進去…"), cls: "primary", onTap: () => storePage(true) }, { label: tr("拿出來…"), cls: "primary", onTap: () => storePage(false) });
+  if (on?.id === "zhan" && van) now.push({ label: tr("見商隊…"), cls: "primary", onTap: caravanPage });
+  if (on?.id === "zao" || on?.id === "fang") now.push({ label: tr("合成…"), cls: "primary", onTap: craftChips });
+  if (house) { now.push({ label: tr("睡一覺"), onTap: () => { run("sleep"); showMain(); } }); const next = HOUSES[h.lv]; if (next) now.push({ label: tr("蓋成{0}…", tr(next.name)), cls: lacks(p, next.needs).length ? "" : "primary", onTap: raisePage }); }
+  if (!on && !house) now.push({ label: tr("在這一格蓋…"), cls: "primary", onTap: buildPage });
+  const go = [...(house ? [] : [{ x: h.x, y: h.y, name: tr("屋子") }]), ...h.works.filter((w) => w !== on).map((w) => ({ x: w.x, y: w.y, name: tr(workOf(w.id)!.name) + (w.id === "pu" ? (w.crop ? (cropLeft(game, h, w) ? tr("・{0}", thing(w.crop)) : tr("・熟了")) : tr("・空")) : "") }))];
+  setChips([...sec(tr("這一格"), now), ...sec(tr("走到"), go.map((t) => ({ label: t.name, onTap: () => { showMain(); walkTo(t.x, t.y); } }))),
+    ...sec(tr("這塊地"), [{ label: tr("改地…"), onTap: () => shapePage() }, { label: tr("改名…"), onTap: renamePage }, ...(on ? [{ label: tr("拆掉{0}", tr(workOf(on.id)!.name)), cls: "fight", onTap: () => { menuTitle = tr("拆掉{0}", tr(workOf(on.id)!.name)); popNote = tr("拆了只撿得回一半材料。") + (on.crop ? tr("地裡種的也沒有了。") : ""); setChips([{ label: tr("拆"), cls: "fight", onTap: homeAct({ op: "unbuild" }) }, subBack(homePage)]); } }] : []), ...(house ? [{ label: tr("不要這塊地了…"), cls: "fight", onTap: leavePage }] : [])]), up]);
+}
+function buildPage(): void {
+  const p = me(), h = homeOf(game, p)!; menuTitle = tr("在這一格蓋"); popNote = tr("一格蓋一樣，走到哪一格，就蓋在哪一格。");
+  setChips([...WORKS.flatMap((w): Chip[] => { const full = countOf(h, w.id) >= mostOf(h, w); if (full && !w.many) return []; const small = h.lv < w.from, ok = !small && !full && !lacks(p, w.needs).length;
+    return [{ label: tr("{0}：{1}", tr(w.name), tr(w.does)), cls: ok ? "line" : "line back", onTap: () => { menuTitle = tr(w.name); popNote = tr(w.desc) + "\n" + tr("用處：{0}。", tr(w.does)) + "\n" + tr("材料：{0}", needWords(p, w.needs)) + (small ? "\n" + tr("要先把屋子蓋成{0}。", tr(HOUSES[w.from - 1]!.name)) : full ? "\n" + tr("這裡最多 {0} 塊{1}。屋子大了，還可以再開。", mostOf(h, w), tr(w.name)) : ""); setChips([...(ok ? [{ label: tr("蓋{0}", tr(w.name)), cls: "primary", onTap: homeAct({ op: "build", id: w.id }) }] : []), subBack(buildPage)]); } }]; }), subBack(homePage)]);
+}
+function raisePage(): void {
+  const p = me(), next = HOUSES[homeOf(game, p)!.lv]!; menuTitle = tr("蓋成{0}", tr(next.name));
+  popNote = tr(next.desc) + "\n" + tr("地寬到 {0} 步，藥圃 {1} 塊，倉房放 {2} 份。", next.reach, next.beds, next.holds) + "\n" + tr("材料：{0}", needWords(p, next.needs)); setChips([...(lacks(p, next.needs).length ? [] : [{ label: tr("動工"), cls: "primary", onTap: homeAct({ op: "raise" }) }]), subBack(homePage)]);
+}
+function sowPage(): void {
+  const p = me(), h = homeOf(game, p)!, on = workAt(h, p.x, p.y)!, have = Object.keys(CROPS).filter((id) => (p.inventory[id] ?? 0) > 0); menuTitle = tr("種什麼");
+  popNote = have.length ? (watered(game, h, on) ? tr("這裡近水，多收一半。") : tr("離水遠。兩步以內挖個池，或者蓋口水井，多收一半。")) : tr("身上沒有種得活的東西。草藥、靈芝，還有野外採的各地藥草和果子，都種得活。");
+  setChips([...have.map((id) => ({ label: tr("{0}：{1}，收 {2} 份", thing(id), minutes(cropTime(h, id)), Math.ceil(CROPS[id]!.yield * (watered(game, h, on) ? 1.5 : 1))) + (cropTime(h, id) > CROPS[id]!.days * HOME_DAY ? tr("（水土不合，慢一倍）") : ""), cls: "line", onTap: homeAct({ op: "sow", item: id }) })), subBack(homePage)]);
+}
+function storePage(into: boolean): void {
+  const p = me(), h = homeOf(game, p)!, from = into ? p.inventory : h.store, ids = Object.keys(from).filter((id) => from[id]! > 0 && (!into || storable(p, id))); menuTitle = into ? tr("放進倉房") : tr("從倉房拿"); popNote = tr("倉房 {0}/{1}。", storedOf(h), houseOf(h).holds) + (ids.length ? "" : tr("沒有東西。"));
+  const much = (id: string): void => { const n = from[id]!; menuTitle = thing(id); popNote = ""; setChips([...[...new Set([1, 5, 10, n])].filter((k) => k <= n).map((k) => ({ label: k === n && n > 1 ? tr("全部 {0}", n) : String(k), cls: k === n ? "primary" : "", onTap: homeAct({ op: into ? "put" : "get", item: id, count: k }, () => storePage(into)) })), subBack(() => storePage(into))]); };
+  setChips([...ids.map((id) => ({ label: `${thing(id)}×${from[id]}`, onTap: () => (from[id] === 1 ? homeAct({ op: into ? "put" : "get", item: id, count: 1 }, () => storePage(into))() : much(id)) })), subBack(homePage)]);
+}
+function caravanPage(): void {
+  const p = me(), h = homeOf(game, p)!, c = caravanOf(game, h); if (!c) { homePage(); return; } menuTitle = tr("{0}的商隊", c.town); popNote = c.says;
+  const line = (x: (typeof c.wants)[number], buying: boolean): Chip => { const own = (p.inventory[x.id] ?? 0) + (h.store[x.id] ?? 0), n = Math.min(x.left, buying ? 99 : own); return { label: buying ? tr("買{0}　一份{1}，還有 {2} 份", thing(x.id), formatMoney(caravanSum(p, x.price, 1, true)), Math.max(0, x.left)) : tr("賣{0}　一份{1}，還要 {2} 份，你有 {3}", thing(x.id), formatMoney(caravanSum(p, x.price, 1, false)), Math.max(0, x.left), own), cls: n > 0 ? "line" : "line back", onTap: () => { if (n <= 0) return; menuTitle = thing(x.id); popNote = tr(C.items.get(x.id)?.desc ?? ""); setChips([...[...new Set([1, 5, n])].filter((k) => k <= n).map((k) => ({ label: tr("{0} 份　{1}", k, formatMoney(caravanSum(p, x.price, k, buying))), cls: k === n ? "primary line" : "line", onTap: homeAct({ op: buying ? "buy" : "sell", item: x.id, count: k }, caravanPage) })), subBack(caravanPage)]); } }; };
+  setChips([...sec(tr("他們要的（倉房裡的也算）"), c.wants.map((x) => line(x, false))), ...sec(tr("他們帶來的"), c.brings.map((x) => line(x, true))), subBack(homePage)]);
+}
+/** The ground: first what, then which side; the same page stays for the next side. */
+function shapePage(id?: string): void {
+  const p = me(), h = homeOf(game, p)!, s = SHAPES.find((x) => x.id === id); menuTitle = s ? tr(s.name) : tr("改地");
+  if (!s) { popNote = tr("改身邊的一格，每次費精 {0}。水要用沙 3 份填。樹、竹、石頭，用「挖」就去掉；種的樹竹挖了會再長。", SHAPE_JING); setChips([...SHAPES.map((x) => ({ label: tr(x.name) + (Object.keys(x.needs).length ? tr("（{0}）", needWords(p, x.needs)) : ""), cls: "line", onTap: () => shapePage(x.id) })), subBack(homePage)]); return; }
+  popNote = tr("精 {0}/{1}", Math.floor(m0().jing.cur), m0().jing.max) + (Object.keys(s.needs).length ? tr("　材料：{0}", needWords(p, s.needs)) : "") + "\n" + tr("改哪一邊？");
+  setChips([...(["n", "s", "w", "e"] as DirId[]).map((d) => { const x = p.x + DIRS[d].dx, y = p.y + DIRS[d].dy, bad = noShape(game, h, p, x, y, s); return { label: tr("{0}邊・{1}", tr(DIRS[d].zh), tr(C.tiles.get(game.world.get(x, y))?.name ?? "")), cls: bad ? "back" : "primary", onTap: () => { if (bad) { popNote = bad; shapeAgain(s.id, bad); return; } homeAct({ op: "shape", id: s.id, dir: d }, () => shapePage(s.id))(); } }; }), subBack(() => shapePage())]);
+}
+const m0 = (): Martial => me().martial!;
+function shapeAgain(id: string, why: string): void { shapePage(id); const n = $("popNote"); n.textContent = why; n.hidden = false; }
+function renamePage(): void {
+  menuTitle = tr("改名"); popNote = ""; let said = false; const box = wizField(tr("名字"), 12, false, (v) => { if (said || !v.trim()) return; said = true; homeAct({ op: "name", name: v })(); }); setChips([subBack(homePage)]); $("popChips").prepend(box); box.classList.add("own"); box.querySelector("button")!.textContent = tr("就叫這個");
+}
+function leavePage(): void {
+  const h = homeOf(game, me())!; menuTitle = tr("不要這塊地了"); popNote = tr("屋子、作坊、種的、改過的地，全部都沒有了，只撿得回茅屋的一半材料。以後可以到別處再立業。"); setChips([{ label: tr("真的不要了"), cls: "fight", onTap: () => { act({ type: "home", player: ME, op: "leave", name: h.name }); showRoom(true); showMain(); } }, subBack(homePage)]);
 }
 /** 休養: everything that mends you, with how you stand on top. */
 function restChips(): void {
@@ -5591,7 +5666,7 @@ function squareMenu(dx: number, dy: number): void {
   const x = p.x + dx, y = p.y + dy;
   const tile = game.world.get(x, y);
   const def = C.tiles.get(tile);
-  const room = describeRoom(game.world, x, y, game.scenes.get(key(x, y)));
+  const room = describeRoom(game.world, x, y, sceneOn(x, y));
   const near = Math.abs(dx) + Math.abs(dy) === 1;
   const dir = (Object.entries(DIRS) as [DirId, { dx: number; dy: number }][]).find(([, v]) => v.dx === dx && v.dy === dy)?.[0];
   void dir;

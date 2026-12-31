@@ -16,6 +16,7 @@ export type Parsed =
   | { kind: "hp" }
   | { kind: "skills"; target?: string }
   | { kind: "list" }
+  | { kind: "home" }
   | { kind: "quest" }
   | { kind: "estimate"; target: string }
   | { kind: "reply"; text: string }
@@ -411,6 +412,10 @@ export function parse(input: string, player: string, at: { x: number; y: number 
       return { kind: "action", action: { type: "sleep", player } };
     case "campfire":
       return { kind: "action", action: { type: "campfire", player } };
+    case "home": {
+      // 立業 <name>: settles here; more is done on its page
+      const name = rest.trim(); return name ? { kind: "action", action: { type: "home", player, op: "found", name } } : { kind: "home" };
+    }
     case "exert":
       return { kind: "action", action: { type: "exert", player } };
     case "list":

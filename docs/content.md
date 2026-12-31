@@ -1006,3 +1006,14 @@ Two halves: what is **put before** one suits his level; what he **goes for himse
 - The chapters of 《長生問》 may be lived in any order (`questOpen`); 《後來的人》 is one man growing old and keeps its order; errands of several parts (`needs`) keep theirs. The last fight still goes one by one only for who has asked 41 of the dying, and that is told beforehand.
 - `fitLevel(quest)`: 江湖傳聞, 附近有事 and the main line meanwhile speak only of what suits one; a book has its own `lv` (西遊, 封神, 東遊 50, 白蛇 45).
 - Errands without a fight pay at once no more than a quarter of what one has (`earnQuiet`), so going early makes nobody a master.
+
+## 立業 (owner 2026-12-31: 材料、合成、經商 first, and 「有無可能俾玩家自己起自己的地方 or 改變地形，當然要在城外特定距離」)
+`data/home.ts`, `rules/home.ts`, the page `homePage` in client/main.ts (動手 → 自己的地方), tested in test/home.test.mjs. It is what the materials are for: what is gathered in ten regions builds the house, the house grows and makes, the caravan buys.
+- One home to a character (`Game.homes`, saved, by player id), on open ground 12 steps or more from any place with a name (`FAR_OFF`), off the roads, 14 from the next home. All of it is tiles over the seed's ground, so no new world generation; if a later one puts a place there, its owner gets everything back (`homesMoved`).
+- 茅屋 (wood and stone, for anybody) → 瓦房 (江南's 桐子, 齊魯's 松脂) → 大宅 (雲母, 赭石, 古錢): the ground 5, 7, 9 cells a side. On it nobody else digs or builds; anyone may walk in, sleep in the house, use the stove.
+- 作 (`WORKS`): 灶 cook, 藥圃 sow, 水井 all beds count as watered, 倉房 a store (loads too), 練功場 practice +15 %, 工坊 finer pieces, 暖房 things of other regions grow in their own time, 貨棧 a caravan every other day.
+- 藥圃 (`CROPS`): a day (ten minutes) for common herbs, five for 靈芝 and 雪蓮; twice that out of their own region; water within two steps gives half as much again. No bed earns more than 250 文 a day (tested).
+- The caravan wants two wild things and one thing made of them (1.5 and 1.3 of the price, 12 and 3 pieces), and brings what grows where it comes from. It is there only that day and its goods are taken by hand: nothing is sold while one is away.
+- 改地 (`SHAPES`): one cell beside one at a time, 10 精 and a little material. Trees and bamboo planted there grow back when cut (`Home.grown`).
+- 楊老闆's errand `yang-home` 一塊自己的地 (eight planks) gives a newcomer the makings of his first hut.
+- A new thing to build: a line in WORKS, its tile in HOME_TILES, and what it does where the rule is.

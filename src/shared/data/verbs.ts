@@ -34,6 +34,7 @@ export const VERBS: VerbDef[] = [
   { id: "stance", words: ["stance", "打法", "招路"] },
   { id: "sleep", words: ["sleep", "睡", "睡覺", "睡一覺", "瞓", "瞓覺", "瞓一覺", "住店", "住一晚", "歇一晚"] },
   { id: "campfire", words: ["campfire", "生火", "生一堆火", "添柴", "生營火"] },
+  { id: "home", words: ["home", "立業", "家業", "安家", "蓋房子"] },
   { id: "exert", words: ["exert", "yun", "運氣", "運功", "療傷"] },
   { id: "list", words: ["list", "價目", "貨品", "價錢"] },
   { id: "buy", words: ["buy", "買"] },

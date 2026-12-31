@@ -1,4 +1,5 @@
 // Tiles (terrain and blocks). Order does not matter; ids do.
+import { HOME_TILES } from "./home.js";
 import type { TileDef } from "../content.js";
 
 // `regrow`: ticks until a dug tree or ore vein comes back where the world made it (288 ticks = one game day).
@@ -59,4 +60,6 @@ export const TILES: TileDef[] = [
   // a 陣 a 修士 lays (陣法): holds whoever walks in, and stays
   { id: "zhen", name: "迷蹤陣", paint: "ring", glyph: "卍", color: "#f5cf86", bg: "#5b7d66", walkable: true, drop: "zhenqi", hardness: 2,
     trap: { stun: 12, keep: true, text: "$N一走進陣中，四周忽然起了一陣白霧，團團轉了半天也走不出來！" } },
+  // 立業: what players build for themselves
+  ...HOME_TILES,
 ];

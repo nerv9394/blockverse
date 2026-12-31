@@ -12,6 +12,7 @@ import { earnQuiet, type Martial } from "../martial.js";
 import { gainPot } from "../combat.js";
 import { roadWorth } from "./roads.js";
 import { fireAt } from "./camp.js";
+import { homeHas } from "./home.js";
 import { bared, baredKind } from "./gust.js";
 import { t as tr } from "../i18n.js";
 
@@ -65,7 +66,7 @@ export const knows = (m: Martial | undefined, r: { inputs: Record<string, number
 /** Rare in its region. */
 export const isRare = (id: string): boolean => Object.values(REGION_FINDS).some((x) => x[1] === id) || baredKind(id) === "rare";
 /** A fire or a stove here. */
-export const stove = (g: Game, x: number, y: number): boolean => fireAt(g, x, y) > 0 || !!restAt(g, x, y);
+export const stove = (g: Game, x: number, y: number): boolean => fireAt(g, x, y) > 0 || !!restAt(g, x, y) || homeHas(g, x, y, "zao");
 
 /** The region a wild thing grows in, or the hour it shows itself; undefined: not a wild thing. */
 export function growsWhere(id: string): { region?: string; when?: "dawn" | "night" | "rain" | "gust" } | undefined {

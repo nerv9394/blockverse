@@ -1380,7 +1380,7 @@ function mainPage(): void {
     if (z && (l ? l.begin : !books)) chips.push(z.x === p.x && z.y === p.y ? { label: tr("話本…"), cls: "primary", onTap: () => openSagas() } : { label: tr("帶路→{0}", t!.name), cls: "primary line", onTap: () => { showMain(); leadWay(z); } });
     if (books && !(l?.begin && z && z.x === p.x && z.y === p.y)) chips.push({ label: tr("話本…"), cls: l?.begin ? "" : "primary", onTap: () => openSagas() });
   }
-  else chips.push(...ways.map((r): Chip => { const n = C.npcs.get(r.npc)!, s = game.npcs.get(r.npc)!; return { label: `${n.name}${tr("・")}${stepsTo(s) ? tr("{0} 步", stepsTo(s)) : tr("這裡")}`, cls: now.short ? "" : "primary", onTap: () => { if (s.x === p.x && s.y === p.y) { menuTitle = n.name; npcChips(n); } else { showMain(); openAtlas(r); } } }; }));
+  else chips.push(...ways.map((r): Chip => { const n = C.npcs.get(r.npc)!, s = game.npcs.get(r.npc)!; return { label: `${n.name}${tr("・")}${later ? tr(r.quest.name) + tr("・") : ""}${stepsTo(s) ? tr("{0} 步", stepsTo(s)) : tr("這裡")}`, cls: now.short ? "" : "primary", onTap: () => { if (s.x === p.x && s.y === p.y) { menuTitle = n.name; npcChips(n); } else { showMain(); openAtlas(r); } } }; }));
   setChips([...chips, { label: tr("這一步的由來"), onTap: mainWhy }, { label: tr("走過的路"), onTap: mainPast }, back]);
 }
 /** What the step one is at is about, and the aim of it all: a page of its own, so that the main one is only what to do and where. */

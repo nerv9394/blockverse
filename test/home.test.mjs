@@ -5,6 +5,8 @@ import { C, checkContent } from "../dist/shared/content.js";
 import { Game } from "../dist/shared/game.js";
 import { CROPS, HOUSES, HOME_TILES, SHAPES, WORKS, CARAVAN_SAYS } from "../dist/shared/data/home.js";
 import { APART, DAY, FAR_OFF, caravanOf, cropLeft, homeAt, homeOf, homesMoved, noHome, storedOf, workAt } from "../dist/shared/rules/home.js";
+import { FOLK, TOGETHER } from "../dist/shared/data/neighbours.js";
+import { GIFT_DAYS, ROOM, callerOf, finds, folkAt, folkLines, folkOf, giftDue, pairOf, stepDue, stepText, strangers } from "../dist/shared/rules/neighbours.js";
 import { stove } from "../dist/shared/rules/forage.js";
 import { noCamp } from "../dist/shared/rules/camp.js";
 
@@ -78,6 +80,38 @@ test("a home is saved and comes back, a broken one is mended, and it goes with i
   // ground that a new place takes is paid for in full
   const n = made("moved"), s = n.g.world.places.findRoom("square"); n.p.inventory = {}; n.h.x = s.x; n.h.y = s.y; homesMoved(n.g); assert.ok(!n.g.homes.size); assert.equal(n.p.inventory.planks, 16);
 });
+/** A good house on level ground, with something for everybody. */
+const village = (seed) => { const x = made(seed), { g, h } = x; h.lv = 3; for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) if (i || j) g.world.set(h.x + i, h.y + j, "grass"); return x; };
+const meet = (x, id) => { const { g, p, act, h } = x; for (let n = 0; n < 60; n++) { g.time += DAY; const f = callerOf(g, h); if (!f) continue; const r = act({ op: "welcome", id: f.id, n: f.id === id ? 0 : 1 }); assert.ok(r.ok, r.message); if (f.id === id) return h.folk.at(-1); } assert.fail(`${id} never came`); };
+const door = (p, l) => { p.x = l.x; p.y = l.y; };
+test("鄰里: nobody comes to a hut; to a better house comes who finds there what he looks for, and one may say no", () => {
+  const x = village("lin1"), { g, p, act, h } = x; h.lv = 1; assert.equal(callerOf(g, h), undefined); h.lv = 2; const f = callerOf(g, h); assert.equal(f?.id, "azheng", "the grass is all there is"); assert.equal(strangers(h).filter((s) => finds(g, h, s)).length, 1);
+  for (const bad of [{ id: "aqiao", n: 0 }, { id: f.id, n: 2 }, { id: f.id }, { n: 0 }, { id: "constructor", n: 0 }]) assert.ok(!act({ op: "welcome", ...bad }).ok); assert.ok(act({ op: "welcome", id: f.id, n: 1 }).ok); assert.equal(callerOf(g, h), undefined, "not again at once"); g.time += 3 * DAY; assert.equal(callerOf(g, h)?.id, "azheng", "he may ask again");
+  assert.ok(act({ op: "welcome", id: "azheng", n: 0 }).ok); const l = h.folk[0]; assert.equal(g.world.get(l.x, l.y), "w-lin"); g.world.set(h.x + 2, h.y, "bamboo"); g.world.set(h.x + 2, h.y + 1, "bamboo"); g.time += DAY; assert.equal(callerOf(g, h)?.id, "aqiao", "bamboo brings the weaver");
+  // his hut is his
+  door(p, l); assert.ok(!act({ op: "build", id: "zao" }).ok); p.inventory.planks = 9; p.x = l.x > h.x ? l.x - 1 : l.x + 1; assert.ok(!g.apply({ type: "place", player: "p", x: l.x, y: l.y, item: "planks" }, 0).ok); assert.ok(!act({ op: "shape", id: "pond", dir: l.x > p.x ? "e" : "w" }).ok);
+  act({ op: "welcome", id: "aqiao", n: 0 }); g.time += 9 * DAY; assert.equal(callerOf(g, h), undefined, "two are as many as a house of tiles has room for");
+});
+test("鄰里: every story can be lived to its end, each way, with what it asks for, in its own time", () => {
+  assert.equal(FOLK.length, 8); assert.equal(new Set(FOLK.map((f) => f.id)).size, 8);
+  for (const f of FOLK) for (const way of [0, 1]) {
+    const x = village(`lin-${f.id}`), { g, p, act, h } = x, s = f.seeks; let n = 0; if (s.work) h.works.push({ id: s.work, x: h.x + 1, y: h.y }); else if (s.tile !== "grass") for (let i = -4; i <= 4 && n < s.count; i++, n++) g.world.set(h.x + i, h.y - 4, s.tile);
+    const l = meet(x, f.id); door(p, l); assert.equal(f.steps.length, 4); assert.ok(!stepDue(g, l), "not on the first day"); let stays = true;
+    for (const st of f.steps) {
+      assert.ok(st.ways.length === 2 && (!st.was || st.was.length === 2)); g.time += st.days * DAY; const due = stepDue(g, l); assert.equal(due, st); assert.ok(stepText(l, due)); assert.ok(!act({ op: "talk", id: f.id, n: 5 }).ok); assert.ok(!act({ op: "talk", id: "nobody", n: 0 }).ok);
+      if (st.wants) { assert.ok(C.items.get(st.wants.item), st.wants.item); delete p.inventory[st.wants.item]; assert.ok(!act({ op: "talk", id: f.id, n: way }).ok, "with empty hands"); p.inventory[st.wants.item] = st.wants.count; }
+      const e = p.martial.exp + (p.martial.insight ?? 0), r = act({ op: "talk", id: f.id, n: way }); assert.ok(r.ok, r.message); assert.ok(p.martial.exp + (p.martial.insight ?? 0) > e); if (st.wants) assert.ok(!p.inventory[st.wants.item]); stays = !st.ways[way].goes; if (st !== f.steps.at(-1)) assert.ok(stays, "nobody leaves before the end"); assert.ok(!act({ op: "talk", id: f.id, n: way }).ok, "once");
+    }
+    assert.equal(!!folkAt(h, l.x, l.y), stays); assert.equal(g.world.get(l.x, l.y), stays ? "w-lin" : "grass"); assert.ok(folkLines(h).some((y) => y.line && y.here === stays)); assert.ok(!strangers(h).some((y) => y.id === f.id));
+    if (stays) { g.time += GIFT_DAYS * DAY; assert.ok(giftDue(g, l)); const had = p.inventory[f.gift.item] ?? 0; assert.ok(act({ op: "gift", id: f.id }).ok); assert.equal(p.inventory[f.gift.item], had + f.gift.count); assert.ok(!act({ op: "gift", id: f.id }).ok); }
+  }
+  for (const f of FOLK) assert.equal(f.steps.at(-1).ways.filter((w) => w.goes).length, 1, `${f.id}: he may go or stay`);
+});
+test("鄰里: two who live side by side are seen together once; all of it is saved, and broken ones are left out", () => {
+  const { g, p, act, h } = village("lin2"); for (const t of TOGETHER) { h.pairs = undefined; h.folk = t.who.map((id, i) => ({ id, x: h.x + 1 + i, y: h.y, step: 0, at: 0, ans: [], gift: 0 })); assert.ok(t.who.every(folkOf)); assert.equal(pairOf(h), t); assert.ok(!act({ op: "pair", id: "x" }).ok); assert.ok(act({ op: "pair", id: t.id }).ok); assert.equal(pairOf(h), undefined); }
+  h.past = [{ id: "laosun", ans: [0, 1, 0, 1] }]; h.next = 5; const back = Game.load(JSON.parse(JSON.stringify(g.save()))).homes.get("p"); assert.deepEqual(back.folk, h.folk); assert.deepEqual([back.past, back.pairs, back.next], [h.past, h.pairs, 5]);
+  const bad = JSON.parse(JSON.stringify(g.save())); Object.assign(bad.homes[0][1], { folk: [null, { id: "nobody", x: 1, y: 1 }, { id: "aqiao", x: 1, y: 2, step: 99, ans: [7, 1] }, 4], past: "x", pairs: ["y"], next: "soon" }); const m = Game.load(bad).homes.get("p"); assert.deepEqual(m.folk, [{ id: "aqiao", x: 1, y: 2, step: 4, at: 0, ans: [1], gift: 0 }]); assert.ok(!m.past && !m.pairs && !m.next); assert.equal(ROOM.length, HOUSES.length);
+});
 test("立業: every line of it can be read in English", () => {
-  const en = new Map(readFileSync("i18n/en.tsv", "utf8").split("\n").map((l) => l.split("\t"))); for (const x of [...HOUSES.flatMap((x) => [x.name, x.desc]), ...WORKS.flatMap((x) => [x.name, x.does, x.desc]), ...SHAPES.flatMap((x) => [x.name, x.said]), ...HOME_TILES.map((x) => x.name), ...CARAVAN_SAYS]) assert.ok(en.get(x), x);
+  const en = new Map(readFileSync("i18n/en.tsv", "utf8").split("\n").map((l) => l.split("\t"))); for (const x of [...HOUSES.flatMap((x) => [x.name, x.desc]), ...WORKS.flatMap((x) => [x.name, x.does, x.desc]), ...SHAPES.flatMap((x) => [x.name, x.said]), ...HOME_TILES.map((x) => x.name), ...CARAVAN_SAYS, ...FOLK.flatMap((f) => [f.name, f.trade, f.rumour, f.comes, f.home, f.gift.says, f.line, ...f.steps.flatMap((s) => [s.text, ...(s.was ?? []), ...s.ways.flatMap((w) => [w.do, w.text])])]), ...TOGETHER.flatMap((t) => [t.text, t.line])]) assert.ok(en.get(x), x);
 });

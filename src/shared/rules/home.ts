@@ -16,6 +16,7 @@ import { clockAt } from "../time.js";
 import { key } from "../world.js";
 import { haveFor, takeFor } from "./craft.js";
 import { growsWhere, isRare } from "./forage.js";
+import { folkAt, folkOf, folkRules, soundFolk, type Living } from "./neighbours.js";
 import { regionAt } from "./stuff.js";
 import { goodOf, learnTrade, loadsMax, loadsOf, squeeze, tradeOf } from "./trade.js";
 
@@ -23,7 +24,8 @@ import { goodOf, learnTrade, loadsMax, loadsOf, squeeze, tradeOf } from "./trade
 export interface Built { id: string; x: number; y: number; crop?: string; at?: number }
 export interface Home { owner: string; who: string; name: string; x: number; y: number; lv: number; works: Built[]; store: Record<string, number>;
   /** Trees planted here grow back when they are cut: "x,y|tile". */ grown: string[];
-  /** What passed between him and the caravan of the day. */ deal?: { day: number; n: Record<string, number> } }
+  /** What passed between him and the caravan of the day. */ deal?: { day: number; n: Record<string, number> };
+  /** 鄰里 (rules/neighbours.ts): who lives here, who has gone, which two were seen together, who was sent away, and from when another may come. */ folk?: Living[]; past?: { id: string; ans: number[] }[]; pairs?: string[]; turned?: string[]; next?: number }
 
 /** Steps from any place of a story, and between two homes; heartbeats of a day; 精 for making over a cell; pieces of a thing a caravan takes and gives. */
 export const FAR_OFF = 12, APART = 14, DAY = 288, SHAPE_JING = 10, WANTS = 12, WANTS_WARE = 3, GIVES = 10, GIVES_RARE = 2;
@@ -89,13 +91,15 @@ export const caravanSum = (p: Player, price: number, n: number, buying: boolean)
 
 /** What stands here, for whoever looks: the name the owner gave it, and what it is. */
 export function homeScene(g: Game, x: number, y: number): Scene | undefined {
-  const h = homeAt(g, x, y); if (!h) return undefined; const w = workAt(h, x, y), house = isHouse(h, x, y); if (!w && !house) return undefined;
+  const h = homeAt(g, x, y); if (!h) return undefined; const w = workAt(h, x, y), house = isHouse(h, x, y);
+  { const l = folkAt(h, x, y), f = l && folkOf(l.id); if (f) return { owner: "", name: tr("{0}家", tr(f.name)), desc: tr("{0}的鄰居，{1}，{2}。", h.name, tr(f.name), tr(f.trade)) + tr(f.home), details: {} }; }
+  if (!w && !house) return undefined;
   const k = w && workOf(w.id)!, grows = w?.crop ? "\n" + (cropLeft(g, h, w) ? tr("地裡種著{0}，還沒有熟。", nameItem(w.crop)) : tr("地裡的{0}熟了。", nameItem(w.crop))) : "";
   return { owner: "", name: house ? h.name : `${h.name}${tr("・")}${tr(k!.name)}`, desc: (house ? tr("{0}的{1}。", h.who, tr(houseOf(h).name)) + tr(houseOf(h).desc) : tr(k!.desc)) + grows, details: {} };
 }
 /** What may be done to a cell next to one: undefined if nothing keeps it from being that. */
 export function noShape(g: Game, h: Home, p: Player, x: number, y: number, s: Shape): string | undefined {
-  if (homeAt(g, x, y) !== h) return tr("那已經不是你的地了。"); if (isHouse(h, x, y) || workAt(h, x, y)) return tr("那裡已經蓋了東西，先拆掉。");
+  if (homeAt(g, x, y) !== h) return tr("那已經不是你的地了。"); if (folkAt(h, x, y)) return tr("那裡住著人。"); if (isHouse(h, x, y) || workAt(h, x, y)) return tr("那裡已經蓋了東西，先拆掉。");
   const was = C.tiles.get(g.world.get(x, y)); if (!was || was.id === s.tile) return tr("那裡已經是這樣了。"); if ((was.hardness ?? 0) > 1) return tr("那裡是{0}，先挖掉。", tr(was.name));
   if (!C.tiles.get(s.tile)!.walkable && (g.playerAt(x, y) || g.npcsAt(x, y).length)) return tr("有人站在那裡"); if (g.ground.get(key(x, y)) && !C.tiles.get(s.tile)!.walkable) return tr("地上還有東西，先撿起來。");
   if (p.martial!.jing.cur < SHAPE_JING) return tr("你累得抬不起手，先歇一歇。"); return undefined;
@@ -105,7 +109,7 @@ export function razeHome(g: Game, id: string): void {
   const h = g.homes.get(id); if (!h) return; const r = houseOf(h).reach; for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const x = h.x + i, y = h.y + j, k = key(x, y); g.regrow.delete(k); if (g.playerAt(x, y) && !isWalkable(g.world.base(x, y))) { g.world.set(x, y, "grass"); continue; } g.world.edits.delete(k); g.scenes.delete(k); } g.homes.delete(id);
 }
 const spotHere = (g: Game, h: Home, p: Player): string | undefined => {
-  if (homeAt(g, p.x, p.y) !== h) return tr("要站在自己的地上。"); if (isHouse(h, p.x, p.y) || workAt(h, p.x, p.y)) return tr("這一格已經有東西了，走開一步，在空的地方蓋。");
+  if (homeAt(g, p.x, p.y) !== h) return tr("要站在自己的地上。"); if (isHouse(h, p.x, p.y) || workAt(h, p.x, p.y) || folkAt(h, p.x, p.y)) return tr("這一格已經有東西了，走開一步，在空的地方蓋。");
   const t = C.tiles.get(g.world.get(p.x, p.y)); return !t?.walkable || t.wade || t.trap || (t.hardness ?? 0) > 1 ? tr("站到一塊空地上再說。") : undefined;
 };
 export const countOf = (h: Home, id: string): number => h.works.filter((w) => w.id === id).length;
@@ -123,6 +127,7 @@ export function homeRules(g: Game, p: Player, a: Action): Result | undefined {
   }
   const h = homeOf(g, p); if (!h) return no(tr("你還沒有自己的地方。"));
   const at = homeAt(g, p.x, p.y) === h, away = (): Result => no(tr("要回到自己的地方才行。")); if (!at) return away();
+  const folk = folkRules(g, p, h, a); if (folk) return folk;
   switch (a.op) {
     case "name": { const name = oneLine(a.name, 40), bad = checkSceneText("name", name); if (bad) return no(bad); h.name = name; return yes(tr("從今天起，這裡叫「{0}」。", name)); }
     case "raise": {
@@ -182,7 +187,7 @@ export const storable = (p: Player, id: string): boolean => { const it = C.items
 export function soundHomes(list: unknown): [string, Home][] {
   const num = (v: unknown): v is number => typeof v === "number" && Number.isInteger(v), bag = (b: unknown): Record<string, number> => Object.fromEntries(Object.entries((b ?? {}) as Record<string, unknown>).filter((e): e is [string, number] => num(e[1]) && e[1] > 0 && (C.items.has(e[0]) || !!goodOf(e[0]))));
   return (Array.isArray(list) ? list : []).filter((e): e is [string, Home] => Array.isArray(e) && typeof e[0] === "string" && num(e[1]?.x) && num(e[1]?.y)).map(([id, h]) => [id, { owner: id, who: oneLine(h.who, 40), name: oneLine(h.name, 40), x: h.x, y: h.y, lv: Math.max(1, Math.min(HOUSES.length, Number(h.lv) || 1)), store: bag(h.store), grown: (h.grown ?? []).filter((k) => typeof k === "string" && !!C.tiles.get(k.split("|")[1] ?? "")),
-    works: (h.works ?? []).filter((w) => !!workOf(w.id) && num(w.x) && num(w.y)).map((w) => ({ id: w.id, x: w.x, y: w.y, ...(w.crop && Object.hasOwn(CROPS, w.crop) ? { crop: w.crop, at: Number(w.at) || 0 } : {}) })), ...(h.deal && num(h.deal.day) ? { deal: { day: h.deal.day, n: { ...h.deal.n } } } : {}) }]);
+    works: (h.works ?? []).filter((w) => !!workOf(w.id) && num(w.x) && num(w.y)).map((w) => ({ id: w.id, x: w.x, y: w.y, ...(w.crop && Object.hasOwn(CROPS, w.crop) ? { crop: w.crop, at: Number(w.at) || 0 } : {}) })), ...soundFolk(h), ...(h.deal && num(h.deal.day) ? { deal: { day: h.deal.day, n: { ...h.deal.n } } } : {}) }]);
 }
 /** When the world is made over (Game.upgrade): a home on ground that a place or a road now covers is given back in what it was built of. */
 export function homesMoved(g: Game): void {

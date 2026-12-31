@@ -57,6 +57,8 @@ import { effLevel, canRaise } from "../shared/martial.js";
 import { GuestSession, HostSession, LocalSession, type Session, type SessionEvent } from "../shared/protocol.js";
 import { hostRoom, joinRoom, joinServerRoom, newRoomCode, peerAvailable, roomServer } from "./net.js";
 import { CROPS, HOUSES, SHAPES, WORKS } from "../shared/data/home.js";
+import { FOLK, type Folk } from "../shared/data/neighbours.js";
+import { callerOf, finds, folkAt, folkLines, folkOf, giftDue, pairOf, roomFor, stepDue, stepText, strangers, type Living } from "../shared/rules/neighbours.js";
 import { DAY as HOME_DAY, FAR_OFF, SHAPE_JING, caravanOf, caravanSum, countOf, cropLeft, cropTime, homeAt, homeOf, homeScene, houseOf, isHouse, lacks, mostOf, needWords, noHome, noShape, storable, storedOf, watered, workAt, workOf } from "../shared/rules/home.js";
 import { FIRE_WOOD, bedroll, fireAt, fireGround, noCamp } from "../shared/rules/camp.js";
 import { MATE_MAX, MATE_TOP, isHurt, kindOf, mateKind, mateNeed, tameOdds, type Mate } from "../shared/rules/beasts.js";
@@ -735,7 +737,7 @@ function hereSig(): string {
   const folk = game.npcsAt(p.x, p.y).map((n) => n.def.id).sort().join(",");
   const others = [...game.players.values()].filter((o) => o.id !== ME && o.x === p.x && o.y === p.y && o.character && !o.gone).map((o) => `${o.id}${o.stand ? "=" : o.away ? "~" : ""}`).sort().join(",");
   const pile = JSON.stringify(game.ground.get(`${p.x},${p.y}`) ?? {});
-  return `${p.x},${p.y}|${folk}|${others}|${pile}|${fireAt(game, p.x, p.y) > 0}|${findsNear(game, p.x, p.y, 5).map((f) => f.item + f.x).join()}|${guestHere(game, p)?.id ?? ""}|${blowsHere(game, p.x, p.y) > 0}|${footing(p).map((b) => b.state).join()}`;
+  return `${p.x},${p.y}|${folk}|${others}|${pile}|${fireAt(game, p.x, p.y) > 0}|${findsNear(game, p.x, p.y, 5).map((f) => f.item + f.x).join()}|${guestHere(game, p)?.id ?? ""}|${folkState(p.x, p.y)}|${blowsHere(game, p.x, p.y) > 0}|${footing(p).map((b) => b.state).join()}`;
 }
 function refreshHere(): void {
   if (!me()?.character || wizard || walkGoal) return;
@@ -845,6 +847,11 @@ function sceneLines(p: Player, v: ReturnType<typeof describeRoom>): void {
   }), "sys ground");
   const by = guestHere(game, p);
   if (by) tapRow(tr("火邊坐著："), [{ text: tr(by.who), onTap: () => guestPage(by) }], "sys ground");
+  // 鄰里: who lives where one stands, and who waits outside one's own fence
+  { const h = homeAt(game, p.x, p.y), mine = !!h && h === homeOf(game, p), l = h && folkAt(h, p.x, p.y), f = l && folkOf(l.id), at = mine ? callerOf(game, h!) : undefined, two = mine ? pairOf(h!) : undefined;
+    if (l && f && mine) tapRow(tr("門口："), [{ text: tr(f.name) + (stepDue(game, l) ? tr("（有話跟你說）") : giftDue(game, l) ? tr("（留了東西）") : ""), onTap: () => folkPage(l) }], "sys ground");
+    if (at) tapRow(tr("籬笆外站著："), [{ text: tr("{0}人", tr(at.trade)), onTap: () => callerPage(at) }], "sys ground");
+    if (two) tapRow(tr("那邊："), [{ text: tr("{0}和{1}在一起", ...(two.who.map((w) => tr(folkOf(w)!.name)) as [string, string])), onTap: () => pairPage(two) }], "sys ground"); }
   // what grows close by: a tap gathers it, or walks up to it first
   const wild = (game.world.placeAt(p.x, p.y) ? [] : findsNear(game, p.x, p.y, 5)).filter((f, i, l) => l.findIndex((x) => x.item === f.item) === i).slice(0, 1); // (the nearest is enough: two took two lines)
   if (wild.length) tapRow(tr("路邊有："), wild.map((f) => { const near = Math.max(Math.abs(f.x - p.x), Math.abs(f.y - p.y)) <= FIND_REACH, it = C.items.get(f.item)!; return { text: near ? tr("採{0}", it.name) : tr("{0}（{1}）", it.name, bearing(f.x, f.y)), pin: pinOfItem(it), onTap: () => { if (near) { run("search"); showRoom(true); } else walkTo(f.x, f.y); } }; }), "sys ground");
@@ -3918,6 +3925,27 @@ function handChips(): void {
 }
 /** What a cell is called and looks like: what somebody wrote of it, or what stands there on somebody's own ground. */
 const sceneOn = (x: number, y: number): ReturnType<typeof homeScene> => game.scenes.get(key(x, y)) ?? homeScene(game, x, y);
+/** What of the neighbours shows where one stands, in short: the page is drawn again when it changes. */
+const folkState = (x: number, y: number): string => { const h = homeAt(game, x, y); if (!h) return ""; const l = folkAt(h, x, y); return `${callerOf(game, h)?.id ?? ""}${pairOf(h)?.id ?? ""}${l ? `${l.id}${l.step}${!!stepDue(game, l)}${giftDue(game, l)}` : ""}`; };
+function callerPage(f: Folk): void {
+  menuTitle = tr("籬笆外"); sheetResult = ""; popNote = tr(f.comes) + "\n" + tr("（{0}，{1}。會住在你的地上，還可以再住 {2} 戶。）", tr(f.name), tr(f.trade), roomFor(homeOf(game, me())!));
+  setChips([{ label: tr("請進來住"), cls: "primary", onTap: homeAct({ op: "welcome", id: f.id, n: 0 }) }, { label: tr("這裡不方便"), onTap: homeAct({ op: "welcome", id: f.id, n: 1 }) }, back]);
+}
+/** A neighbour at his door: his story when it is time for the next of it, what he has left, and if neither, what he is about. */
+/** `after`: what he has just answered or left; it stays till one puts the page away (owner, more than once: what people say is gone too soon). */
+function folkPage(l: Living, after = ""): void {
+  sheetResult = "";
+  const f = folkOf(l.id)!, s = stepDue(game, l), p = me(), short = s?.wants && haveFor(p.inventory, s.wants.item) < s.wants.count; menuTitle = tr(f.name); const gift: Chip[] = giftDue(game, l) && !!folkAt(homeOf(game, p)!, l.x, l.y) ? [{ label: tr("收下門口的東西"), cls: s ? "" : "primary", onTap: homeAct({ op: "gift", id: l.id }, () => folkPage(l, sheetResult || tr(f.gift.says))) }] : [];
+  if (!s || after) { popNote = after || tr(f.home) + (l.step < f.steps.length ? "\n" + tr("{0}正忙著，過些日子再來坐坐。", tr(f.name)) : ""); setChips([...gift, back]); return; }
+  popNote = stepText(l, s) + (s.wants ? "\n" + tr("（要{0} {1}/{2}）", C.items.get(s.wants.item)!.name, haveFor(p.inventory, s.wants.item), s.wants.count) : "");
+  setChips([...(short ? [] : s.ways.map((w, n): Chip => ({ label: tr(w.do), cls: "line", onTap: () => { sheetResult = ""; act({ type: "home", player: ME, op: "talk", id: l.id, n }); folkPage(l, sheetResult || tr(w.text)); ranAt = menuSeq; } }))), ...gift, back]);
+}
+function pairPage(t: NonNullable<ReturnType<typeof pairOf>>): void {
+  menuTitle = tr("那邊"); sheetResult = ""; popNote = tr(t.text); setChips([{ label: tr("在旁邊看一會兒"), cls: "primary", onTap: () => { act({ type: "home", player: ME, op: "pair", id: t.id }); showMain(); } }, back]);
+}
+function folkBook(): void {
+  const h = homeOf(game, me())!, l = folkLines(h), left = FOLK.length - l.length; menuTitle = tr("鄰里錄"); popNote = l.map((x) => `・${x.name}${x.here ? "" : tr("（搬走了）")}\n　${x.line}`).join("\n") + (left ? (l.length ? "\n\n" : "") + tr("（還有 {0} 戶人家的事，沒有聽完。）", left) : ""); setChips([subBack(homePage)]);
+}
 type HomeAct = Omit<Extract<Action, { type: "home" }>, "type" | "player">;
 /** 立業 (rules/home.ts; owner 2026-12-31): one's own ground, all of it from one page, and only what can be done where one stands. */
 const homeAct = (a: HomeAct, then: () => void = homePage) => (): void => { act({ type: "home", player: ME, ...a }); then(); ranAt = menuSeq; };
@@ -3933,6 +3961,8 @@ function homePage(): void {
   }
   const here = homeAt(game, p.x, p.y) === h, on = here ? workAt(h, p.x, p.y) : undefined, house = here && isHouse(h, p.x, p.y), van = caravanOf(game, h), beds = h.works.filter((w) => w.id === "pu"), ripe = beds.filter((w) => w.crop && !cropLeft(game, h, w)).length, idle = beds.filter((w) => !w.crop).length;
   popNote = tr("{0}，地從屋子往外 {1} 步。", tr(houseOf(h).name), houseOf(h).reach) + (beds.length ? "\n" + tr("藥圃 {0} 塊：{1} 塊熟了，{2} 塊空著。", beds.length, ripe, idle) : "") + (countOf(h, "cang") ? "\n" + tr("倉房 {0}/{1}。", storedOf(h), houseOf(h).holds) : "") + (van ? "\n" + tr("今天有{0}的商隊停在貨棧。", van.town) : countOf(h, "zhan") ? "\n" + tr("今天沒有商隊，明天來看看。") : "");
+  const at = callerOf(game, h), wish = strangers(h).filter((f) => !finds(game, h, f)).slice(0, 2);
+  popNote += h.lv < 2 ? "\n" + tr("蓋成瓦房以後，會有人想來作鄰居。") : at ? "\n" + tr("籬笆外站著一個人。") : roomFor(h) > 0 && wish.length ? "\n" + tr("聽過路的人說：{0}。", wish.map((f) => tr(f.rumour)).join(tr("；"))) : "";
   if (!here) { popNote += "\n" + tr("➤ 在{0}（{1}）。", coordText(h.x, h.y), bearing(h.x, h.y)); setChips([{ label: tr("帶路→{0}", h.name), cls: "primary line", onTap: () => { showMain(); leadWay({ x: h.x, y: h.y, name: h.name }); } }, up]); return; }
   const now: Chip[] = [];
   if (on?.id === "pu") {
@@ -3944,10 +3974,13 @@ function homePage(): void {
   if (on?.id === "zhan" && van) now.push({ label: tr("見商隊…"), cls: "primary", onTap: caravanPage });
   if (on?.id === "zao" || on?.id === "fang") now.push({ label: tr("合成…"), cls: "primary", onTap: craftChips });
   if (house) { now.push({ label: tr("睡一覺"), onTap: () => { run("sleep"); showMain(); } }); const next = HOUSES[h.lv]; if (next) now.push({ label: tr("蓋成{0}…", tr(next.name)), cls: lacks(p, next.needs).length ? "" : "primary", onTap: raisePage }); }
-  if (!on && !house) now.push({ label: tr("在這一格蓋…"), cls: "primary", onTap: buildPage });
-  const go = [...(house ? [] : [{ x: h.x, y: h.y, name: tr("屋子") }]), ...h.works.filter((w) => w !== on).map((w) => ({ x: w.x, y: w.y, name: tr(workOf(w.id)!.name) + (w.id === "pu" ? (w.crop ? (cropLeft(game, h, w) ? tr("・{0}", thing(w.crop)) : tr("・熟了")) : tr("・空")) : "") }))];
+  const by = here ? folkAt(h, p.x, p.y) : undefined;
+  if (at) now.push({ label: tr("去籬笆邊看看…"), cls: "primary", onTap: () => callerPage(at) });
+  if (by) now.push({ label: tr("找{0}…", tr(folkOf(by.id)!.name)), cls: "primary", onTap: () => folkPage(by) });
+  if (!on && !house && !by) now.push({ label: tr("在這一格蓋…"), cls: "primary", onTap: buildPage });
+  const go = [...(house ? [] : [{ x: h.x, y: h.y, name: tr("屋子") }]), ...(h.folk ?? []).filter((l) => l !== by).map((l) => ({ x: l.x, y: l.y, name: tr("{0}家", tr(folkOf(l.id)!.name)) + (stepDue(game, l) ? tr("・有話說") : giftDue(game, l) ? tr("・有東西") : "") })), ...h.works.filter((w) => w !== on).map((w) => ({ x: w.x, y: w.y, name: tr(workOf(w.id)!.name) + (w.id === "pu" ? (w.crop ? (cropLeft(game, h, w) ? tr("・{0}", thing(w.crop)) : tr("・熟了")) : tr("・空")) : "") }))];
   setChips([...sec(tr("這一格"), now), ...sec(tr("走到"), go.map((t) => ({ label: t.name, onTap: () => { showMain(); walkTo(t.x, t.y); } }))),
-    ...sec(tr("這塊地"), [{ label: tr("改地…"), onTap: () => shapePage() }, { label: tr("改名…"), onTap: renamePage }, ...(on ? [{ label: tr("拆掉{0}", tr(workOf(on.id)!.name)), cls: "fight", onTap: () => { menuTitle = tr("拆掉{0}", tr(workOf(on.id)!.name)); popNote = tr("拆了只撿得回一半材料。") + (on.crop ? tr("地裡種的也沒有了。") : ""); setChips([{ label: tr("拆"), cls: "fight", onTap: homeAct({ op: "unbuild" }) }, subBack(homePage)]); } }] : []), ...(house ? [{ label: tr("不要這塊地了…"), cls: "fight", onTap: leavePage }] : [])]), up]);
+    ...sec(tr("這塊地"), [...(h.folk?.length || h.past?.length ? [{ label: tr("鄰里錄…"), onTap: folkBook }] : []), { label: tr("改地…"), onTap: () => shapePage() }, { label: tr("改名…"), onTap: renamePage }, ...(on ? [{ label: tr("拆掉{0}", tr(workOf(on.id)!.name)), cls: "fight", onTap: () => { menuTitle = tr("拆掉{0}", tr(workOf(on.id)!.name)); popNote = tr("拆了只撿得回一半材料。") + (on.crop ? tr("地裡種的也沒有了。") : ""); setChips([{ label: tr("拆"), cls: "fight", onTap: homeAct({ op: "unbuild" }) }, subBack(homePage)]); } }] : []), ...(house ? [{ label: tr("不要這塊地了…"), cls: "fight", onTap: leavePage }] : [])]), up]);
 }
 function buildPage(): void {
   const p = me(), h = homeOf(game, p)!; menuTitle = tr("在這一格蓋"); popNote = tr("一格蓋一樣，走到哪一格，就蓋在哪一格。");

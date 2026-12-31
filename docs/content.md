@@ -1017,3 +1017,11 @@ Two halves: what is **put before** one suits his level; what he **goes for himse
 - 改地 (`SHAPES`): one cell beside one at a time, 10 精 and a little material. Trees and bamboo planted there grow back when cut (`Home.grown`).
 - 楊老闆's errand `yang-home` 一塊自己的地 (eight planks) gives a newcomer the makings of his first hut.
 - A new thing to build: a line in WORKS, its tile in HOME_TILES, and what it does where the rule is.
+
+### 鄰里 (2026-12-31; `data/neighbours.ts`, `rules/neighbours.ts`, tested in test/home.test.mjs)
+From the 瓦房 on somebody stands at the fence: eight people, our own stories, two households at a 瓦房 and four at a 大宅. No bodies and no NPC records: they live in `Home.folk`, so every home of a shared world has its own, and any number of homes may have the same.
+- `seeks`: what one looks for on the ground (bamboo, water, trees, grass, a 井, 倉房, 灶, 練功場), which is what the shaping of the land is for; the page tells what people say of two who found nothing yet.
+- Four parts each, a day or two apart, one of them with a thing asked for (`wants`); two answers, neither the wrong one, some remembered in a later part (`was`). At the last, one answer lets him go on his way (his place is free for another), the other keeps him. A gift at the door every two days. 鄰里錄 keeps a line of each.
+- `TOGETHER`: two particular ones side by side are seen together once.
+- What they are about: each has carried something so long that he takes it for the rule (the height of a handle, the second watch, a debt), and learns that he may put it down. Keep that, and never say it in so many words. A new one: a record with its four parts, and its English lines.
+

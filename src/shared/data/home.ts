@@ -25,7 +25,7 @@ const work = (id: string, name: string, glyph: string, bg: string): TileDef => (
 /** Each stands on the map with a sign of its own. */
 export const HOME_TILES: TileDef[] = [
   work("w-wu", "屋子", "家", "#8a5a3a"), work("w-zao", "灶", "灶", "#7a4a35"), work("w-pu", "藥圃", "圃", "#5b7d4a"), work("w-jing", "水井", "井", "#4a6f7d"), work("w-cang", "倉房", "倉", "#75664a"),
-  work("w-chang", "練功場", "練", "#8d7a55"), work("w-fang", "工坊", "工", "#5d5f66"), work("w-nuan", "暖房", "暖", "#6a8f8a"), work("w-zhan", "貨棧", "棧", "#6d5080"),
+  work("w-chang", "練功場", "練", "#8d7a55"), work("w-fang", "工坊", "工", "#5d5f66"), work("w-nuan", "暖房", "暖", "#6a8f8a"), work("w-zhan", "貨棧", "棧", "#6d5080"), work("w-lin", "鄰居家", "鄰", "#6f5d4a"),
 ];
 /** 種: what grows from one of it, after how many days (288 heartbeats each), and how many come up. */
 export const CROPS: Record<string, { days: number; yield: number }> = {

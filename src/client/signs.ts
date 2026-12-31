@@ -24,6 +24,7 @@ const ART: Record<string, string> = {
   工: "M4 6.500L8.500 3l6 5-4 4.500zM12.500 10l8 9-2 2-8.500-8.500",
   暖: "M4 20.500V11a8 7 0 0 1 16 0v9.500zM12 4v16.500M4 12.500h16",
   棧: "M4.500 13V8a6.500 5 0 0 1 13 0v5M2.500 13H22M11 13.500a3.800 3.800 0 1 0 .01 0",
+  鄰: "M2 13l5-5 5 5M3.500 12v8h7v-8M12.500 11l5-5 5 5M14 10v10h7V10",
   卍: "M12 12h3v3H9V8.500h9.500v10h-13V5H15",
 };
 export const pictured = (glyph: string): boolean => glyph in ART;

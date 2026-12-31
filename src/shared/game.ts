@@ -48,6 +48,7 @@ import { fishingRules } from "./rules/fishing.js";
 import { denHome, densForget, densWake } from "./rules/dens.js";
 import { hideLeft } from "./data/pin.js";
 import { takeFor } from "./rules/craft.js";
+import { folkAt } from "./rules/neighbours.js";
 import { homeAt, homeBed, homeHas, homeRules, homesMoved, razeHome, soundHomes, workAt, type Home } from "./rules/home.js";
 import { bedroll, campRules, fireAt, firesBurn, noCamp } from "./rules/camp.js";
 import { beastRules, holdBack, mateLearns, rideGives } from "./rules/beasts.js";
@@ -107,7 +108,7 @@ export type Action =
   /** Light a fire where one stands, or feed it (rules/camp.ts). */
   | { type: "campfire"; player: string }
   /** 立業 (rules/home.ts). `name`: what it is called (found, name), or said again to give it up (leave). */
-  | { type: "home"; player: string; op: "found" | "name" | "raise" | "build" | "unbuild" | "sow" | "reap" | "put" | "get" | "shape" | "sell" | "buy" | "leave"; id?: string; name?: string; item?: string; count?: number; dir?: Dir }
+  | { type: "home"; player: string; op: "found" | "name" | "raise" | "build" | "unbuild" | "sow" | "reap" | "put" | "get" | "shape" | "sell" | "buy" | "leave" | "welcome" | "talk" | "gift" | "pair"; id?: string; n?: number; name?: string; item?: string; count?: number; dir?: Dir }
   | { type: "guest"; player: string; n: number }
   /** Stop 打坐 / 吐納 (and, later, fighting). */
   | { type: "halt"; player: string }
@@ -1538,7 +1539,7 @@ export class Game {
       case "place": {
         if (!inReach(p, a.x, a.y)) return { ok: false, message: tr("太遠") };
         if (this.world.isTown(a.x, a.y)) return { ok: false, message: tr("鎮上不可以亂蓋東西。") };
-        { const own = homeAt(this, a.x, a.y); if (own && own.owner !== p.id) return { ok: false, message: tr("這是{0}的地方，不能亂動。", own.who) }; if (own && (workAt(own, a.x, a.y) || own.x === a.x && own.y === a.y)) return { ok: false, message: tr("這格有東西") }; }
+        { const own = homeAt(this, a.x, a.y); if (own && own.owner !== p.id) return { ok: false, message: tr("這是{0}的地方，不能亂動。", own.who) }; if (own && (workAt(own, a.x, a.y) || folkAt(own, a.x, a.y) || own.x === a.x && own.y === a.y)) return { ok: false, message: tr("這格有東西") }; }
         const item = C.items.get(a.item);
         if (!item?.places) return { ok: false, message: tr("這樣東西放不了") };
         if ((p.inventory[a.item] ?? 0) < 1) return { ok: false, message: tr("不夠材料") };

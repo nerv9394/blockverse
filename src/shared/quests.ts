@@ -147,6 +147,9 @@ export interface QuestLog {
 
 /** How many quests a character may carry at once. */
 export const QUEST_MAX = 5;
+/** Heartbeats one has to wait in silence for an errand that asks it: as many as its story says, but never more than twenty seconds (owner 2026-12-31: 「等 20 秒，快轉就 ok」). */
+export const WAIT_MAX = 10;
+export const waitOf = (s: { waits?: number }): number => Math.min(s.waits ?? 0, WAIT_MAX);
 
 /** The quests in hand. */
 export function actives(log?: QuestLog): ActiveQuest[] {

@@ -1973,9 +1973,9 @@ test("三顧茅廬 (generation 12): leave word, come again in the snow, then wai
   assert.ok(g.apply({ type: "ask", player: "p", target: "童子", topic: "孔明" }).message.includes("三顧茅廬"));
   const yard = g.world.places.findRoom("lz_yard");
   p.x = yard.x; p.y = yard.y;
-  for (let i = 0; i < 20; i++) g.apply({ type: "tick", player: "p" });
+  for (let i = 0; i < 7; i++) g.apply({ type: "tick", player: "p" });
   g.apply({ type: "say", player: "p", text: "先生醒了沒有？" });
-  for (let i = 0; i < 20; i++) g.apply({ type: "tick", player: "p" });
+  for (let i = 0; i < 7; i++) g.apply({ type: "tick", player: "p" });
   assert.equal(cur(m).progress, 0, "speaking started the wait over");
   for (let i = 0; i < 10; i++) g.apply({ type: "tick", player: "p" });
   assert.equal(cur(m).progress, 1, "he wakes");
@@ -2201,7 +2201,7 @@ test("應天府 (generation 17): the 文舉 road from 童生 to 狀元, 范進�
   assert.equal(m.degrees["文舉"], "tongsheng");
   assert.equal(g.apply({ type: "quest", player: "p", target: "周進" }).ok, true);
   room("yt_cell");
-  ticks(10); g.apply({ type: "say", player: "p", text: "好難" }); ticks(20);
+  ticks(7); g.apply({ type: "say", player: "p", text: "好難" }); ticks(7);
   assert.equal(cur(m).progress, 0, "a word in the cell starts it over");
   ticks(5);
   assert.equal(cur(m).progress, 1);
@@ -3002,9 +3002,9 @@ test("generation 35: 杜子春's furnace (silent through the illusions → 修�
   const to = (id) => { const n = g.npcs.get(id); p.x = n.x; p.y = n.y; };
   m.exp = 30_000;
   to("zsdaoshi"); g.apply({ type: "ask", player: "p", target: "老道士", topic: "煉丹" });
-  for (let i = 0; i < 30; i++) g.apply({ type: "tick", player: "p" });
+  for (let i = 0; i < 7; i++) g.apply({ type: "tick", player: "p" });
   g.apply({ type: "say", player: "p", text: "噫！" });
-  for (let i = 0; i < 40; i++) g.apply({ type: "tick", player: "p" });
+  for (let i = 0; i < 7; i++) g.apply({ type: "tick", player: "p" });
   assert.equal(cur(m).progress, 0, "one word and it starts over");
   for (let i = 0; i < 30; i++) g.apply({ type: "tick", player: "p" });
   assert.equal(cur(m).progress, 1);
@@ -3251,9 +3251,9 @@ test("generation 41: 王子喬's word to 緱氏 and the crane at night; 博望 b
   to("huanliang"); g.apply({ type: "ask", player: "p", target: "桓良", topic: "子喬" });
   assert.equal(cur(m).id, "gs-baihe");
   toRoom("gs_peak");
-  for (let i = 0; i < 10; i++) g.apply({ type: "tick", player: "p" });
+  for (let i = 0; i < 7; i++) g.apply({ type: "tick", player: "p" });
   g.apply({ type: "say", player: "p", text: "太子！" });
-  for (let i = 0; i < 20; i++) g.apply({ type: "tick", player: "p" });
+  for (let i = 0; i < 7; i++) g.apply({ type: "tick", player: "p" });
   assert.equal(cur(m).progress ?? 0, 0, "a word starts the wait over");
   while (!clockAt(g.time).night) g.time++;
   for (let i = 0; i < 25; i++) g.apply({ type: "tick", player: "p" });

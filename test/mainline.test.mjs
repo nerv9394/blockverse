@@ -87,3 +87,9 @@ test("whoever the main line sends one to can be asked with the word it gives, an
   assert.equal(mainWith(g, p, "mozhenpo").is, "held"); m.quests.list = []; assert.equal(mainWith(g, p, "mozhenpo").is, "open"); assert.ok(mainWith(g, p, "mozhenpo").why);
   m.quests.done["wd-mozhen"] = 1; assert.equal(mainWith(g, p, "mozhenpo").is, "done"); assert.equal(mainWith(g, p, "dianxiaoer"), undefined);
 });
+
+test("no errand keeps one waiting in silence for more than twenty seconds", async () => {
+  const { WAIT_MAX } = await import("../dist/shared/quests.js"), { TICK_MS } = await import("../dist/shared/time.js"); assert.ok(WAIT_MAX * TICK_MS <= 20_000);
+  const { g, p, m } = hero(6_000), r = g.world.places.findRoom("wd_well"); p.x = r.x; p.y = r.y; m.quests = { list: [{ id: "wd-mozhen", progress: 0 }], done: {}, ends: {} };
+  let n = 0; while (!m.quests.list[0].progress && n < 80) { g.apply({ type: "tick", player: "p" }, 0); n++; } assert.equal(n, WAIT_MAX);
+});

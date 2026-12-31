@@ -5,7 +5,7 @@ import { C } from "../content.js";
 import type { Game, Player, Result } from "../game.js";
 import { said, t as tr } from "../i18n.js";
 import { amountOf, plain, wornIds } from "./gear.js";
-import { actives, type ActiveQuest, type QuestDef } from "../quests.js";
+import { waitOf, actives, type ActiveQuest, type QuestDef } from "../quests.js";
 import { hash2, seedFromText } from "../noise.js";
 import { clockAt, weatherAt } from "../time.js";
 import { taleAsks } from "./tale.js";
@@ -44,7 +44,7 @@ export function riddleHere(g: Game, p: Player): Riddle | undefined {
     if (s.guise && !m.guise) lacks.push(tr("要先變化成別的樣子"));
     if (s.clean && m.taint) lacks.push(tr("手上要乾淨（沒有貪名）"));
     if (s.condition && !m.conditions?.[s.condition]) lacks.push(tr("還不是「{0}」的樣子", C.conditions.get(s.condition)?.name ?? ""));
-    return { act, q, level: helpLevel(q, m.exp), ...(s.words ? { words: s.words } : {}), ...(s.waits ? { waits: Math.max(0, s.waits - (act.waited ?? 0)) } : {}), lacks };
+    return { act, q, level: helpLevel(q, m.exp), ...(s.words ? { words: s.words } : {}), ...(s.waits ? { waits: Math.max(0, waitOf(s) - (act.waited ?? 0)) } : {}), lacks };
   }
   const ask = taleAsks(g, p), q = ask && C.quests.get(ask.act.id);
   if (!ask || !q) return undefined;

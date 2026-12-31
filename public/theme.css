@@ -590,3 +590,6 @@ body.duel:not(.war)[data-sky="dusk"] .watch:not(.shade)[data-at="snow"] .arena {
 body.duel:not(.war)[data-sky="night"] .watch:not(.shade)[data-at="snow"] .arena { background-image: linear-gradient(100deg, var(--mine-wash), transparent 40%, transparent 60%, var(--his-wash)), url("ink/stage-snow-night.webp"); }
 /* by day it takes the colour of the page, which grows warm towards evening */
 body.duel:not(.war):is([data-sky="day"], [data-sky="dawn"]) .watch:not(.shade) .arena { background-color: var(--paper); background-blend-mode: normal, multiply; }
+/* waiting in silence: the time runs along the foot of the button */
+.chip.waiting { position: relative; overflow: hidden; }
+.chip.waiting::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: var(--w, 0%); background: var(--jade); transition: width 2s linear; }

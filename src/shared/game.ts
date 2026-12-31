@@ -17,7 +17,7 @@ import { MEDITATE_MIN, baseMax, canRaise, earnExp, earnQuiet, effLevel, aloof, f
 import { WEATHER_TICKS, clockAt, shichenNews, weatherAt } from "./time.js";
 import { bedPrice, npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./npcs.js";
 
-import { QUEST_MAX, actives, addActive, dropActive, closerOf, goalText, type ActiveQuest, type QuestDef, type SecretAlt } from "./quests.js";
+import { QUEST_MAX, waitOf, actives, addActive, dropActive, closerOf, goalText, type ActiveQuest, type QuestDef, type SecretAlt } from "./quests.js";
 import { feeling, priceTo, spurned, REMEMBER_WORDS, atEase, catchBreath, comeBack, greetAgain, grownUp, kinRules, lastStand, moveWorth, practiseAll, remember, remembers, standBeat, standIn, takePlace, type Life, type Memory, type Stand } from "./rules/kin.js";
 import { answerAbout, letFall } from "./rules/ties.js";
 import { askWay, learnWay } from "./rules/ways.js";
@@ -1909,7 +1909,7 @@ export class Game {
     if (g.waits) {
       if (!beat) return;
       act.waited = (act.waited ?? 0) + 1;
-      if (act.waited < g.waits) return;
+      if (act.waited < waitOf(g)) return;
       delete act.waited;
     }
     act.progress = 1;

@@ -45,7 +45,7 @@ import { C } from "../shared/content.js";
 import { localizeAction, type SaveData, Game, NOTE_KINDS, canStep, seesEvent, type Action, type GameEvent, type Player } from "../shared/game.js";
 import { BEATS, FORMS, FORM_NAME, formOf, performForm, waysOf, type Form } from "../shared/forms.js";
 import { waySign } from "./ways.js";
-import { QUEST_MAX, actives, grown, closerOf, type ActiveQuest, type QuestDef } from "../shared/quests.js";
+import { WAIT_MAX, QUEST_MAX, actives, grown, closerOf, type ActiveQuest, type QuestDef } from "../shared/quests.js";
 import type { SagaChapter, SagaDef } from "../shared/data/sagas.js";
 import { degreeNames, virtueName, formatMoney, healthWord, rankOf, type Martial, type Pool } from "../shared/martial.js";
 import { minuteOf, TICK_MS, clockAt, formatClock, skyLine } from "../shared/time.js";
@@ -1363,7 +1363,7 @@ function mainPage(): void {
     : now.held ? tr("➤ 「{0}」：{1}", q!.name, game.goalOf(q!, actives(m.quests).find((x) => x.id === q!.id)!.progress, m)) + placeOf(q!)
     : now.short ? tr("➤ 還不是時候：經驗到 {0} 再去（現在 {1}）。先去聽聽別人的答案，練練功夫。", now.short, m.exp) + whys
     : "lives" in now.step.want ? tr("➤ 問過 {0}/{1} 個人了。", now.have, now.of) + lifeWord() + (to ? "\n" + tr("➤ 下一站：{0}，座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "")
-    : now.of ? tr("➤ 幫他們把事辦完，就算問過了（{0}/{1}）。", now.have, now.of) + whys
+    : now.of ? tr("➤ 去看看別人怎麼答：替他們把事辦完，就算問過了（{0}/{1}）。", now.have, now.of) + whys
     : to ? tr("➤ 去找{0}：座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "";
   // (what to do next stands first: at the foot of the page it was below the fold)
   popNote = tr("〔{0}　{1}〕", tr(now.part.name), tr(now.step.name)) + "\n" + next.replace(/^\n/, "");
@@ -3682,7 +3682,7 @@ function mainChips(): Chip[] {
   if (!rid) stood = undefined;
   if (rid) {
     if (rid.level === 0 && rid.words && !rid.lacks.length && !asks) { const w = waysFor(rid)[0], right = rid.words.find((x) => !/^[0-9]+$/.test(x)) ?? w; now.unshift({ label: tr("說「{0}」", spoken(right)), cls: "primary", onTap: () => { act({ type: "think", player: ME }); act({ type: "say", player: ME, text: spoken(right) }); showMain(); } }); }
-    else if (rid.waits !== undefined && !rid.lacks.length && !rid.words && rid.level < 3) now.unshift({ label: tr("靜靜等著…"), cls: "primary", onTap: riddleChips });
+    else if (rid.waits !== undefined && !rid.lacks.length && !rid.words && rid.level < 3) now.unshift({ label: tr("靜靜等著…"), cls: "primary waiting", onTap: riddleChips });
     else if (!asks) now.unshift({ label: tr("想一想…"), cls: "primary", onTap: riddleChips });
   }
   if (can.length === 1 && !asks && [...can[0].c.do].length <= 9 && !choiceLacks(m, can[0].c) && !swayOf(C.quests.get(can[0].quest)!, can[0].c)) now.unshift({ label: can[0].c.do, cls: "primary", onTap: pick(can[0]) });
@@ -3727,7 +3727,10 @@ let stood: { quest: string; at: number } | undefined;
 /** The open 想一想 page, and what it had to say: it is written anew when time brings something. */
 let thinking0: { seq: number; key: string } | undefined;
 const riddleKey = (r: Riddle | undefined): string => r ? `${r.act.id}|${r.lacks.join()}|${!!r.words && thoughtOut(r, game.time - (stood?.at ?? game.time))}|${Math.ceil((r.waits ?? 0) / 3)}` : "";
-function riddleTick(): void { if (thinking0?.seq === menuSeq && !$("popup").hidden && riddleKey(riddleHere(game, me())) !== thinking0.key) riddleChips(); }
+function riddleTick(): void {
+  // the wait is seen to pass, on the button itself
+  const w = document.querySelector<HTMLElement>("#deck .chip.waiting, .deck .chip.waiting"), r = w && riddleHere(game, me()); if (w && r?.waits !== undefined) w.style.setProperty("--w", `${Math.min(100, (1 - (r.waits - 1) / WAIT_MAX) * 100)}%`);
+  if (thinking0?.seq === menuSeq && !$("popup").hidden && riddleKey(riddleHere(game, me())) !== thinking0.key) riddleChips(); }
 /** 想一想: what is wanting, and the ways to try, as many as the errand allows (rules/riddle.ts). */
 function riddleChips(): void {
   const r = riddleHere(game, me());

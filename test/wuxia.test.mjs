@@ -196,7 +196,7 @@ test("anyone may learn basic skills from 王教頭; lessons cost 精 and 潛能;
   m.jing.cur = m.jing.max;
   for (let i = 0; i < 30; i++) { m.jing.cur = m.jing.max; g.apply({ type: "learn", player: "p", target: "王教頭", skill: "force", times: 50 }); }
   assert.ok(m.skills.force.lv > 3 && m.skills.force.lv <= 30, `force ${m.skills.force.lv}`);
-  assert.equal(m.pot, 0, "潛能 runs out");
+  assert.ok(m.pot < 5, "潛能 runs out: not enough for another lesson");
   assert.equal(g.apply({ type: "learn", player: "p", target: "王教頭", skill: "force" }).message, "你的潛能已經用完，要先去歷練一番才行。");
 });
 

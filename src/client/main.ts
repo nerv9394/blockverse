@@ -74,7 +74,7 @@ import { LAST_ASKS, LAST_GONE, LAST_THIRD } from "../shared/data/laststep.js";
 import { lastHush, lastShort, WU_MAX } from "../shared/rules/laststep.js";
 import { ALL_LIVES, LIFE_ASK, LIVES } from "../shared/data/lives.js";
 import { WORTH } from "../shared/data/worthit.js";
-import { FAR, gapWarn, wants } from "../shared/rules/level.js";
+import { FAR, gapWarn, lagWord, wants } from "../shared/rules/level.js";
 import { askWord, mainAsk, mainNow, mainSay, levelAt, mainNext, mainWays, mainWith } from "../shared/rules/mainline.js";
 import { nextRoads, roadsOf } from "../shared/rules/roads.js";
 import { doneAt, familyOf, isPupil, mainArts, placesFor, placesTaken, refusal, takesPupils, teachersOf, trialOf, tried, wantsExp } from "../shared/rules/school.js";
@@ -1380,7 +1380,7 @@ function mainPage(): void {
     // (where, and then why: a place alone says nothing of what one is to do there)
     : (to ? tr("➤ 去找{0}：座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "") + whys + "\n" + tr(now.step.say);
   // (what to do next stands first: at the foot of the page it was below the fold)
-  popNote = tr("〔{0}　{1}〕", tr(now.part.name), tr(now.step.name)) + "\n" + next.replace(/^\n/, "");
+  popNote = tr("〔{0}　{1}〕", tr(now.part.name), tr(now.step.name)) + "\n" + next.replace(/^\n/, ""); { const lag = lagWord(m); if (lag) popNote += "\n" + lag; }
   const chips: Chip[] = [];
   if (guide) { const t = guideTarget(); chips.push(t && !(t.x === p.x && t.y === p.y) ? { label: tr("帶路→{0}", t.name), cls: "primary", onTap: () => { showMain(); leadWay(t); } } : { label: tr("指引"), cls: "primary", onTap: () => run("guide") }); }
   else if (now.held) chips.push({ label: `${q!.name}…`, cls: "primary", onTap: () => questOne(q!.id) });

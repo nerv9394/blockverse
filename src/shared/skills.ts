@@ -190,8 +190,17 @@ export const lessonsFor = (lv: number): number => 16 + Math.floor(lv / 2);
 const PLAIN_GAIN = 11;
 /** Points of one lesson (or, with `share`, of a round of practice worth that part of one) at this level. */
 export const deeper = (lv: number, base: number, share = 1): number => Math.max(base, Math.ceil((pointsFor(lv) / lessonsFor(lv)) * share * (share === 1 ? base / PLAIN_GAIN : 1)));
+/** 厚積薄發 (measured 2026-12-31 by tools/life.mjs: whoever followed the main line stood on 雲臺峰 at level 249 with arts of 95, for stories teach 經驗 much faster than anybody can take lessons, and thousands of 潛能 lay unspent):
+ *  the further an art lags behind what one's 經驗 allows, the more a lesson or a round of practice gives; as much as eight times below half of it, nothing extra from nine tenths on. Never more than a level at once. */
+export const CATCH_MOST = 8, CATCH_FROM = 0.5, CATCH_TILL = 0.9, CATCH_CAP = 20;
+export function catchUp(lv: number, exp: number): number {
+  const cap = Math.cbrt(exp * 10); if (cap < CATCH_CAP) return 1; const r = lv / cap;
+  return r >= CATCH_TILL ? 1 : r <= CATCH_FROM ? CATCH_MOST : 1 + (CATCH_MOST - 1) * (CATCH_TILL - r) / (CATCH_TILL - CATCH_FROM);
+}
+/** Points with that taken in. */
+export const caughtUp = (pts: number, lv: number, exp: number): number => { const k = catchUp(lv, exp); return k === 1 ? pts : Math.max(pts, Math.min(pointsFor(lv), Math.round(pts * k))); };
 /** 潛能 a lesson takes: more, the higher one stands. */
-export const lessonPot = (lv: number): number => 1 + Math.floor(lv / 25);
+export const lessonPot = (lv: number, exp = 0): number => Math.round((1 + Math.floor(lv / 25)) * (exp ? (1 + catchUp(lv, exp)) / 2 : 1));
 
 /** 氣 and 精 spent on one round of practice, and points gained by it. */
 export const PRACTICE_QI = 15;

@@ -73,7 +73,7 @@ import { GUARD_CHANCE, exitsFrom, followersOf, gapOf, guardOf, partyRules } from
 import { foundOut, helpLevel, riddleHere, thinkRules, vain, WISE_PAY } from "./rules/riddle.js";
 import { asEnded, choose, taleArrive, taleHint, taleSay, taleTick } from "./rules/tale.js";
 import { answerOf, bodyRules, catchCondition, conditionTick, drinkFrom, easily, hurtPools, mealOf, mealTick, performsOf, stagger, startMeal, unleash } from "./rules/body.js";
-import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, deeper, lessonPot, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
+import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, deeper, caughtUp, lessonPot, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
 import { AP_FULL, attackBasic, costOf, gainPot, movesOf, paceOf, phrase, strike, type Fighter, type Told } from "./combat.js";
 import type { Array_ } from "./array.js";
@@ -985,11 +985,11 @@ export class Game {
           const lv = mm.skills[a.skill]?.lv ?? 0;
           if (lv >= teacherLv) { why = tr("你的{0}已經學得和{1}一樣好，他沒辦法再教你了。", sk.name, n.def.name); break; }
           if (!canRaise(lv, mm.exp)) { why = tr("你的實戰經驗不夠，再學也學不進去。（跟人比試、打野獸或做任務可以累積經驗）"); break; }
-          if (mm.pot < lessonPot(lv)) { why = tr("你的潛能已經用完，要先去歷練一番才行。"); break; }
+          if (mm.pot < lessonPot(lv, mm.exp)) { why = tr("你的潛能已經用完，要先去歷練一番才行。"); break; }
           if (mm.jing.cur < cost) { why = tr("你精神不夠，學不下去了。吃隻燒雞，或者到客店睡一覺，精神回得快。"); break; }
-          mm.pot -= lessonPot(lv);
+          mm.pot -= lessonPot(lv, mm.exp);
           mm.jing.cur -= cost;
-          const r = improve(mm, a.skill, mealGain(mm, deeper(lv, lessonGain(p.character!.attrs)), p.character, a.skill));
+          const r = improve(mm, a.skill, caughtUp(mealGain(mm, deeper(lv, lessonGain(p.character!.attrs)), p.character, a.skill), lv, mm.exp));
           done += 1;
           if (r.levelled) up = true;
           if (r.capped) { why = tr("你的實戰經驗不夠，再學也學不進去。（跟人比試、打野獸或做任務可以累積經驗）"); break; }
@@ -1021,7 +1021,7 @@ export class Game {
           if (mm.qi.cur <= PRACTICE_QI || mm.jing.cur < PRACTICE_JING) { why = tr("你已經累得氣喘吁吁，先休息一下吧。"); break; }
           mm.qi.cur -= PRACTICE_QI;
           mm.jing.cur -= PRACTICE_JING;
-          const base = mealGain(mm, deeper(lv, practiceGain(p.character!.attrs, mm.skills[basic]?.lv ?? 0), 0.4), p.character, sp), r = improve(mm, sp, yard ? Math.max(base + 1, Math.floor(base * (100 + YARD_MORE) / 100)) : base);
+          const base = caughtUp(mealGain(mm, deeper(lv, practiceGain(p.character!.attrs, mm.skills[basic]?.lv ?? 0), 0.4), p.character, sp), lv, mm.exp), r = improve(mm, sp, yard ? Math.max(base + 1, Math.floor(base * (100 + YARD_MORE) / 100)) : base);
           done += 1;
           if (r.levelled) up = true;
           if (r.capped) { why = tr("你的實戰經驗不夠，再練都沒有進展。（跟人比試、打野獸或做任務可以累積經驗）"); break; }

@@ -67,7 +67,7 @@ This file holds the rules. The details are in docs/; read the one you need befor
 3. `node tools/audit.mjs` lists doubled topics and names, chapters with nothing to do, and errands no chapter links.
 4. Look from another side too: `node tools/review.mjs [reach|text|pay|copies]` (can one walk there, is the wording clean, is work paid
    fairly, do two copies agree), and play it as a phone user in a real browser, in Chinese and in English.
-5. Now and then `node tools/fuzz.mjs [steps] [seed]`; `node tools/fights.mjs` and `tools/pace.mjs` for balance;
+5. Now and then `node tools/fuzz.mjs [steps] [seed]`; `node tools/life.mjs [seed] [hours]` lives a whole life (balance; also `tools/fights.mjs`, `tools/pace.mjs`);
    `node tools/roomserver.mjs [port]` to try rooms in a browser; `python3 tools/friends.py` puts three browsers in one
    public world (run it after touching rooms, the wizard, or anything players share).
 6. Note what was built in the right file of docs/ (keep this file short), commit, push to `main`.

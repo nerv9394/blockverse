@@ -1025,3 +1025,10 @@ From the 瓦房 on somebody stands at the fence: eight people, our own stories, 
 - `TOGETHER`: two particular ones side by side are seen together once.
 - What they are about: each has carried something so long that he takes it for the rule (the height of a handle, the second watch, a debt), and learns that he may put it down. Keep that, and never say it in so many words. A new one: a record with its four parts, and its English lines.
 
+## 一世人: a whole life by machine (2026-12-31, `tools/life.mjs`)
+`node tools/life.mjs [seed] [hours] [v]` lives one character from the first morning to the last step through the real rules, does what the page says (newcomer's steps, main line, what is spoken of meanwhile), learns, sleeps, fights, and counts the time a person would need. Run it with two or three seeds after changing rewards, levels, learning or the main line.
+- What it found: whoever followed the main line stood on 雲臺峰 after 15 hours at level 249 with arts of 63 (`artLevel4`), and lost to the first of the four every time. 經驗 comes quickly from stories and roads; lessons did not follow, and 潛能 lay in heaps.
+- So `catchUp` (skills.ts): up to eight times the points for a lesson or a round of practice while an art is below half of what 經驗 allows, nothing extra from nine tenths on; it takes more 潛能 too. `lagWord` tells one whose arts are below 0.7 of his level (0.85 before a fight). One of the three things heard of is a fight that can be won.
+- Now: 16 to 17 hours to 雲臺峰, hardly ever 45 minutes without something new. The last fight: just arrived 0 in 20; taught all that lesser masters know, 6 in 20; with masters of the first rank (關羽, 真武, 趙雲, 玉鼎真人…) 17 in 20, if one uses 絕招 and 運氣. That is meant: the end of the road asks for a better master.
+- Of the time, 40 % goes in walking, a quarter in reading, a quarter in learning, and a hundredth in fighting (beasts met on the road are not counted).
+

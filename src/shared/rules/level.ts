@@ -2,6 +2,7 @@
 import { C } from "../content.js";
 import { WORTH } from "../data/worthit.js";
 import type { Player } from "../game.js";
+import { effLevel, type Martial } from "../martial.js";
 import { t as tr } from "../i18n.js";
 import type { QuestDef } from "../quests.js";
 import { LAST_LIVES } from "../data/laststep.js";
@@ -26,11 +27,23 @@ export function fitLevel(q: QuestDef): number {
 }
 /** So many levels between are nothing to speak of; from so many on it is far too much. */
 export const NEAR = 5, FAR = 20;
+/** The level his arts are really at: the mean of the four a fight is made of, each with the special art laid on it. 經驗 only says how far they may go. */
+export function artLevel4(m: Martial): number {
+  const hit = Math.max(...C.skills.filter((s) => !s.basic && !s.art && (!!s.weapon || s.id === "unarmed")).map((s) => effLevel(m, s.id)), 0);
+  return Math.round((hit + effLevel(m, "dodge") + effLevel(m, "parry") + effLevel(m, "force")) / 6);
+}
+/** Told to one whose arts are far behind his level (owner 2026-12-31: 「我 30 級，又打唔贏」; tools/life.mjs: most of whom the main line led were). "" when they are not. */
+export function lagWord(m: Martial, short = LAG): string {
+  const lv = levelAt(m.exp), art = artLevel4(m); return lv < 20 || art >= lv * short ? "" : tr("（你的等級是 {0}，功夫卻只有約 {1} 級。潛能還有 {2}，去找師父學、自己練，落後越多，學得越快。）", lv, art, m.pot);
+}
+/** Below this part of his level they lag. */
+export const LAG = 0.7;
 /** Nobody is kept from anything for his level (owner 2026-12-31: 「甚至一出生去挑戰最後都可以，但要提醒差距太大」): he is told how far beyond him it is. "" when it is not. */
 export function gapWarn(p: Player, q: QuestDef): string {
   const m = p.martial; if (!m) return ""; const lv = levelAt(m.exp), fit = fitLevel(q), d = fit - lv, asked = (m.lives ?? []).length;
   const gap = d < NEAR ? "" : tr("（差距：這件事約 {0} 級的人去才合適，你現在約 {1} 級。{2}）", fit, lv, d >= FAR ? tr("差得太遠，多半要吃大虧。要去也可以。") : tr("會有點吃力。要去也可以。"));
-  return gap + (q.dream && lastShort(p) ? (gap ? "\n" : "") + tr("（你問過 {0} 個人「這一生，為的是什麼」。不到 {1} 個，最後那一戰，他們會一齊上，一定打不過。）", asked, LAST_LIVES + 1) : "");
+  const lag = foesOf(q).length || q.dream ? lagWord(m, 0.85) : "", sum = [gap, lag].filter(Boolean).join("\n");
+  return sum + (q.dream && lastShort(p) ? (sum ? "\n" : "") + tr("（你問過 {0} 個人「這一生，為的是什麼」。不到 {1} 個，最後那一戰，他們會一齊上，一定打不過。）", asked, LAST_LIVES + 1) : "");
 }
 /** What makes one somebody else (a 修士, an office, the throne) is a matter of standing, not of order, and keeps its threshold: else a birth with 仙緣 would be worth nothing. How much is wanted, if one has not got it. */
 export function wants(p: Player, q: QuestDef): number | undefined {

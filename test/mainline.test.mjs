@@ -126,5 +126,21 @@ test("no order and no level is asked of anybody: one just born may go to any cha
     const { g, p, m } = hero(0), n = g.npcs.get(q.giver); m.quests = { done: {} }; p.x = n.x; p.y = n.y; if (C.npcs.get(q.giver).night !== undefined) continue;
     assert.ok(g.questOpen(p, q), q.id); const warn = gapWarn(p, q); assert.match(warn, /差得太遠/, q.id); assert.equal(g.wouldTake(p, C.npcs.get(q.giver), askWord(q))?.id, q.id);
     const r = g.apply({ type: "ask", player: "p", target: C.npcs.get(q.giver).name, topic: askWord(q) }, 0); assert.ok(m.quests.list.some((x) => x.id === q.id), q.id); assert.ok(r.message.includes(warn), q.id); }
-  const { p, m } = hero(3_000_000), last = C.quests.get("meng-zai"); assert.match(gapWarn(p, last), /一齊上/); m.lives = ALL_LIVES.slice(0, LAST_LIVES + 1).map(([k, n]) => `${k}/${n}`); assert.equal(gapWarn(p, last), "");
+  const { p, m } = hero(3_000_000), last = C.quests.get("meng-zai"); for (const x of ["unarmed", "dodge", "parry", "force"]) m.skills[x] = { lv: 300, pts: 0 }; for (const [b, x] of Object.entries({ unarmed: "jingangzhang", parry: "jingangzhang", dodge: "yanzifei", force: "beixiaxinfa" })) { m.enabled[b] = x; m.skills[x] = { lv: 300, pts: 0 }; } assert.match(gapWarn(p, last), /一齊上/); m.lives = ALL_LIVES.slice(0, LAST_LIVES + 1).map(([k, n]) => `${k}/${n}`); assert.equal(gapWarn(p, last), "");
+});
+
+test("arts keep up with 經驗: the further behind, the more a lesson gives and takes, never more than a level at once; and one who lags is told", async () => {
+  const { catchUp, caughtUp, lessonPot, pointsFor, CATCH_MOST } = await import("../dist/shared/skills.js"), { artLevel4, lagWord, gapWarn, expAt } = await import("../dist/shared/rules/level.js");
+  assert.equal(catchUp(3, 100), 1, "a beginner learns as he did"); assert.equal(catchUp(20, expAt(100)), CATCH_MOST); assert.equal(catchUp(95, expAt(100)), 1); let was = 99; for (let l = 0; l <= 100; l += 5) { const k = catchUp(l, expAt(100)); assert.ok(k <= was); was = k; }
+  for (const l of [1, 10, 40, 90]) assert.ok(caughtUp(500, l, expAt(200)) <= Math.max(500, pointsFor(l))); assert.ok(lessonPot(20, expAt(100)) > lessonPot(20)); assert.equal(lessonPot(98, expAt(100)), lessonPot(98));
+  const { g, p, m } = hero(expAt(60)); m.pot = 500; const arts = (n) => { for (const s of ["unarmed", "dodge", "parry", "force"]) m.skills[s] = { lv: n, pts: 0 }; m.enabled = { unarmed: "jingangzhang", parry: "jingangzhang", dodge: "yanzifei", force: "beixiaxinfa" }; for (const s of new Set(Object.values(m.enabled))) m.skills[s] = { lv: n, pts: 0 }; };
+  arts(60); assert.equal(artLevel4(m), 60); assert.equal(lagWord(m), ""); arts(20); assert.equal(artLevel4(m), 20); assert.match(lagWord(m), /60.*20.*500/); const kill = C.quests.get("jy-dachong"), calm = C.quests.get("wd-mozhen"); assert.match(gapWarn(p, kill), /功夫/); assert.equal(gapWarn(p, calm), "", "no word of it where nobody fights");
+  // through the rules: the same twelve lessons
+  const go = (lv) => { const h = hero(expAt(60)); h.m.skills.unarmed = { lv, pts: 0 }; h.m.pot = 500; const t = C.npcs.list().find((n) => n.teachesAnyone && (n.skills?.unarmed ?? 0) >= 60 && h.g.npcs.has(n.id)), s = h.g.npcs.get(t.id); h.p.x = s.x; h.p.y = s.y; h.m.jing.cur = h.m.jing.eff = h.m.jing.max = 9999; assert.ok(h.g.apply({ type: "learn", player: "p", target: t.name, skill: "unarmed", times: 12 }, 0).ok); return h.m.skills.unarmed.lv - lv; };
+  assert.ok(go(15) >= 3 && go(15) <= 12); assert.ok(go(56) <= 1);
+});
+test("among what one hears of there is a fight that can be won, when there is any", async () => {
+  const { rumours } = await import("../dist/shared/rules/rumour.js"), { gapOf } = await import("../dist/shared/rules/party.js"); let fights = 0;
+  for (const exp of [900, 3_000, 12_000, 60_000]) { const { g, p, m } = hero(exp), lv = levelAt(exp); for (const s of ["unarmed", "dodge", "parry", "force"]) m.skills[s] = { lv, pts: 0 }; const l = rumours(g, p); assert.equal(l.length, 3); assert.equal(new Set(l.map((r) => r.npc)).size, 3); for (const r of l.filter((x) => "kill" in x.quest.goal)) { fights++; assert.ok(gapOf(g.fighter("p"), g.fighter(r.quest.goal.kill.npc)) <= 4); } }
+  assert.ok(fights >= 2);
 });

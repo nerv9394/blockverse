@@ -37,5 +37,10 @@ export function rumours(g: Game, p: Player, count = 3): Rumour[] {
     const word = q.askTopic && Object.keys(C.npcs.get(q.giver)?.ask ?? {}).find((k) => !k.startsWith("~") && k.split("|").some((w) => q.askTopic!.split("|").includes(w)));
     out.push({ quest: q, npc: q.giver, x: at.x, y: at.y, ...(word ? { topic: word.split("|")[0] } : {}) });
   }
+  // one of them a fight, and one that can be won, if there is any (a whole life by tools/life.mjs had four fights in twelve hours)
+  if (count >= 3 && me && !out.some((r) => "kill" in r.quest.goal)) {
+    const can = sorted.find(({ q }) => { const foe = "kill" in q.goal && !who.has(q.giver) ? g.fighter(q.goal.kill.npc) : undefined; if (!foe) return false; const r = gapOf(me, foe); return r >= 0.3 && r <= 1.3; })?.q, s = can && g.npcs.get(can.giver);
+    if (can && s) { const at = g.world.places.outside(s.x, s.y), word = can.askTopic && Object.keys(C.npcs.get(can.giver)?.ask ?? {}).find((k) => !k.startsWith("~") && k.split("|").some((w) => can.askTopic!.split("|").includes(w))); if (out.length >= count) out.pop(); out.push({ quest: can, npc: can.giver, x: at.x, y: at.y, ...(word ? { topic: word.split("|")[0] } : {}) }); }
+  }
   return out;
 }

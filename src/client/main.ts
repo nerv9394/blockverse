@@ -5432,6 +5432,8 @@ function guestReady(): void {
   drawMap();
   const p = game.players.get(ME)!;
   if (p.character) {
+    // whoever had been asked for a name in a world of his own is asked no more (three browsers in one world, 2026-12-31: one who only ever played the public world came back to it without map, keys or a way to walk)
+    if (wizard) { wizard = null; cmdEl.placeholder = tr("輸入指令，例如 look、dig e、help"); showView(view); }
     if (p.news?.length) out(tr("你離線的時候：") + p.news.map((x) => `\n・${deedText(x, true)}`).join(""), "good tale");
     out(tr("歡迎回來，{0}。", p.character.name), "sys");
     showRoom();

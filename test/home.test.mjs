@@ -30,6 +30,10 @@ test("a home stands in open country well away from any town, wants its materials
 test("nobody else digs or builds on it, and what stands there is not built over", () => {
   const { g, p, act, h } = made(), q = born(g, "q", "阿石"); q.x = h.x + 1; q.y = h.y; g.world.set(h.x + 2, h.y, "tree"); q.inventory.planks = 5;
   assert.match(g.apply({ type: "dig", player: "q", x: h.x + 2, y: h.y }, 0).message, /阿木/); assert.match(g.apply({ type: "place", player: "q", x: h.x + 1, y: h.y + 1, item: "planks" }, 0).message, /阿木/); assert.ok(!act({ op: "build", id: "zao" }, "q").ok);
+  q.x = h.x; q.y = h.y; q.martial.jing.cur = 5; assert.match(g.apply({ type: "sleep", player: "q" }, 0).message, /借宿/); delete q.martial.busy;
+  // a guest in the house keeps nobody out; in the open one who is there does, and one who has left the game does not
+  g.world.set(h.x + 1, h.y, "grass"); p.x = h.x + 1; p.y = h.y; assert.ok(g.apply({ type: "move", player: "p", dir: "w" }, 0).ok); assert.deepEqual([p.x, p.y], [h.x, h.y]);
+  for (const [i, t] of [[5, "grass"], [6, "grass"]]) g.world.set(h.x + i, h.y, t); q.x = h.x + 6; q.y = h.y; p.x = h.x + 5; assert.ok(!g.apply({ type: "move", player: "p", dir: "e" }, 0).ok); q.gone = true; assert.ok(g.apply({ type: "move", player: "p", dir: "e" }, 0).ok); delete q.gone;
   p.x = h.x + 1; p.y = h.y; p.inventory.planks = 5; assert.ok(!g.apply({ type: "place", player: "p", x: h.x, y: h.y, item: "planks" }, 0).ok); for (let i = 0; i < 4; i++) g.apply({ type: "dig", player: "p", x: h.x + 2, y: h.y }, 0); assert.notEqual(g.world.get(h.x + 2, h.y), "tree");
 });
 test("each thing built does what it says", () => {

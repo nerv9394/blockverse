@@ -1424,8 +1424,8 @@ export class Game {
           m.qi.cur -= SWIM_QI;
           for (const note of useArt(m, sw, 1, p.character)) this.emit({ to: p.id, text: note });
         }
-        // in the wild people block each other; town rooms hold any number
-        if (!this.world.isTown(nx, ny) && this.playerAt(nx, ny)) return { ok: false };
+        // in the wild people block each other; town rooms and somebody's home hold any number, and whoever has gone from the game is in nobody's way (three browsers in one world, 2026-12-31: a guest in the house kept its owner out)
+        if (!this.world.isTown(nx, ny) && !homeAt(this, nx, ny) && [...this.players.values()].some((o) => o.x === nx && o.y === ny && !o.away && !o.gone)) return { ok: false };
         const foes = this.foesOf(p.id);
         if (foes.length) {
           if (this.rand() >= FLEE_CHANCE) return { ok: false, message: tr("你想走，但是被{0}攔住了！", foes[0].name) };

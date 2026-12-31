@@ -69,7 +69,8 @@ import { threadNext } from "../shared/rules/longlife.js";
 import { LAST_ASKS, LAST_GONE, LAST_THIRD } from "../shared/data/laststep.js";
 import { lastHush, lastShort, WU_MAX } from "../shared/rules/laststep.js";
 import { ALL_LIVES, LIFE_ASK, LIVES } from "../shared/data/lives.js";
-import { askWord, mainAsk, mainNow, mainSay, mainWays, mainWith } from "../shared/rules/mainline.js";
+import { WORTH } from "../shared/data/worthit.js";
+import { askWord, mainAsk, mainNow, mainSay, levelAt, mainNext, mainWays, mainWith } from "../shared/rules/mainline.js";
 import { nextRoads, roadsOf } from "../shared/rules/roads.js";
 import { doneAt, familyOf, isPupil, mainArts, placesFor, placesTaken, refusal, takesPupils, teachersOf, trialOf, tried, wantsExp } from "../shared/rules/school.js";
 import { blowsHere, grounded, skySeen } from "../shared/rules/gust.js";
@@ -1338,6 +1339,7 @@ function mainWord(a: NonNullable<typeof mainAt>): string {
   if (a.guide) return a.guide.name;
   if (now.held) return tr("「{0}」正在辦", now.quest!.name);
   if (now.short) return tr("經驗 {0}/{1}", me().martial!.exp, now.short) + (go ? tr("，") + go : "");
+  const early = now.of && !a.ways.some((r) => r.ask) ? mainNext(me()) : undefined; if (early) return tr("問過 {0}/{1} 個人", now.have, now.of!) + tr("，") + tr("練到約 {0} 級再去（現在約 {1} 級）", early.lv, levelAt(me().martial!.exp));
   const there = to && !to.npc ? tr("去{0}，{1}", to.name, bearing(to.x, to.y)) : go;
   // one of those asked for is in hand: that, and not somebody else
   const vol = "volume" in now.step.want ? C.longlife.get(now.step.want.volume)?.notes : undefined, busy = vol && actives(me().martial!.quests).map((x) => C.quests.get(x.id)).find((q) => q && vol.some((n) => n.quest === q.id));
@@ -1357,13 +1359,14 @@ function mainPage(): void {
   const p = me(), m = p.martial!, a = mainOf(); tapLabel = ""; menuTitle = tr("主線"); sheetResult = "";
   if (!a) { popNote = tr(C.parts.get("done")!.aim); setChips([{ label: tr("走過的路"), onTap: mainPast }, back]); return; }
   const { now, ways, to, guide } = a, q = now.quest;
-  // (a bare name does not say what he has to do with it: owner 2026-12-31: 「練武的人，找老婆婆做什麼？」)
-  const whys = ways.map((r) => (r.why ? "\n" + tr("{0}：{1}", C.npcs.get(r.npc)!.name, tr(r.why)) : "")).join("");
+  // (a bare name does not say what one would want of him: owner 2026-12-31: 「練武的人，找老婆婆做什麼？」, 「現在問的都不貼題」)
+  const lv = levelAt(m.exp), later = ways.some((r) => r.ask) ? undefined : mainNext(p);
+  const whys = ways.map((r) => (r.ask ? "\n" + tr("問{0}：「{1}」", C.npcs.get(r.of ?? r.npc)!.name, tr(r.ask)) : "")).join("");
   const next = guide ? tr("➤ 眼前先做「{0}」。", guide.name)
     : now.held ? tr("➤ 「{0}」：{1}", q!.name, game.goalOf(q!, actives(m.quests).find((x) => x.id === q!.id)!.progress, m)) + placeOf(q!)
-    : now.short ? tr("➤ 還不是時候：經驗到 {0} 再去（現在 {1}）。先去聽聽別人的答案，練練功夫。", now.short, m.exp) + whys
+    : now.short ? tr("➤ 還不是時候：練到約 {0} 級再去（你現在約 {1} 級，經驗 {2}/{3}）。先去問問別人，練練功夫。", levelAt(now.short), lv, m.exp, now.short) + whys
     : "lives" in now.step.want ? tr("➤ 問過 {0}/{1} 個人了。", now.have, now.of) + lifeWord() + (to ? "\n" + tr("➤ 下一站：{0}，座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "")
-    : now.of ? tr("➤ 去看看別人怎麼答：替他們把事辦完，就算問過了（{0}/{1}）。", now.have, now.of) + whys
+    : now.of ? later ? tr("➤ 下一個要問的是{0}，練到約 {1} 級再去（你現在約 {2} 級）。這裡還有別的事可以做：", C.npcs.get(later.npc)!.name, later.lv, lv) : tr("➤ 每個人都有一句話，你想問他。替他把事辦完，他就答你（{0}/{1}）。", now.have, now.of) + whys
     : to ? tr("➤ 去找{0}：座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "";
   // (what to do next stands first: at the foot of the page it was below the fold)
   popNote = tr("〔{0}　{1}〕", tr(now.part.name), tr(now.step.name)) + "\n" + next.replace(/^\n/, "");
@@ -1472,7 +1475,7 @@ function longChips(open?: string): void {
     return;
   }
   const got = v.notes.filter((n) => done[n.quest]), left = v.notes.length - got.length;
-  popNote = `「${v.about}」` + got.map((n) => `\n\n${n.line}\n　　——${C.quests.get(n.quest)!.name}`).join("") + (left ? "\n\n" + tr("（還有 {0} 頁是空的）", left) : "");
+  popNote = `「${v.about}」` + got.map((n) => `\n\n${n.line}\n　　——${C.quests.get(n.quest)!.name}` + (WORTH[n.quest] ? "\n" + tr("問：{0}\n答：{1}", tr(WORTH[n.quest]!.ask), tr(WORTH[n.quest]!.says)) : "")).join("") + (left ? "\n\n" + tr("（還有 {0} 頁是空的）", left) : "");
   setChips([subBack(() => longChips())]);
 }
 /** 《長生問》 (or, `hou`, 《後來的人》): the chapters lived through, and where the next is to be found. */
@@ -4439,9 +4442,9 @@ function npcChips(n: NpcDef, group?: string): void {
   if (n.arena === "night") popNote = nightNote(m);
   // how he stands to the main line, said as one opens him (owner 2026-12-31: 「好似同任務無關 or 已完成」)
   const main = !n.beast && !n.tale ? mainWith(game, me(), n.id) : undefined;
-  if (main && !popNote) popNote = tr("〔主線・{0}〕", tr(main.now.step.name)) + "\n" + (main.is === "held" && actives(m.quests).some((x) => x.id === main.quest.id && game.questReady(me(), x)) ? tr("「{0}」辦成了，交差就算問過。", main.quest.name) : main.is === "held" ? tr("「{0}」還沒辦完：{1}", main.quest.name, game.goalOf(main.quest, actives(m.quests).find((x) => x.id === main.quest.id)!.progress, m))
+  if (main && !popNote) popNote = tr("〔主線・{0}〕", tr(main.now.step.name)) + "\n" + (main.is === "held" && actives(m.quests).some((x) => x.id === main.quest.id && game.questReady(me(), x)) ? tr("「{0}」辦成了，交差就會答你。", main.quest.name) : main.is === "held" ? tr("「{0}」還沒辦完：{1}", main.quest.name, game.goalOf(main.quest, actives(m.quests).find((x) => x.id === main.quest.id)!.progress, m))
     : main.is === "done" ? tr("{0}你已經問過了（{1}/{2}）。", n.name, main.now.have ?? 0, main.now.of ?? 0)
-    : (main.why ? tr(main.why) + "\n" : "") + (main.word ? tr("按「問{0}」，替{1}把事情辦完，就算問過了。", main.word, n.name) : tr("接下任務，替{0}把事情辦完，就算問過了。", n.name)));
+    : (main.ask ? tr("你想問{0}：「{1}」", C.npcs.get(main.of ?? n.id)!.name, tr(main.ask)) + "\n" : "") + (main.is === "early" ? tr("事情不容易。練到約 {0} 級再來（你現在約 {1} 級）。", main.lv!, levelAt(m.exp)) : main.word ? tr("按「問{0}」接下{1}的事，辦完了，就會答你。", main.word, n.name) : tr("接下任務，辦完了，就會答你。")));
   setChips([
     ...sec(tr("找他辦事"), [
     ...quests,

@@ -17,6 +17,7 @@ import { MEDITATE_MIN, baseMax, canRaise, earnExp, earnQuiet, effLevel, aloof, f
 import { WEATHER_TICKS, clockAt, shichenNews, weatherAt } from "./time.js";
 import { bedPrice, npcAnswer, npcMatches, npcTopics, teachesAfter, type NpcDef } from "./npcs.js";
 
+import { WORTH } from "./data/worthit.js";
 import { QUEST_MAX, waitOf, actives, addActive, dropActive, closerOf, goalText, type ActiveQuest, type QuestDef, type SecretAlt } from "./quests.js";
 import { feeling, priceTo, spurned, REMEMBER_WORDS, atEase, catchBreath, comeBack, greetAgain, grownUp, kinRules, lastStand, moveWorth, practiseAll, remember, remembers, standBeat, standIn, takePlace, type Life, type Memory, type Stand } from "./rules/kin.js";
 import { answerAbout, letFall } from "./rules/ties.js";
@@ -1286,6 +1287,8 @@ export class Game {
         if (r.item) keepStory(mm, r.item.id);
         const note = log.done[q.id] ? undefined : noteOf(q.id);
         if (note) this.emit({ to: p.id, text: tr("（《長生錄》{0}：{1}）", note.volume, note.line) });
+        // what one had wanted to ask him, and his answer (data/worthit.ts): before he turns away, and once
+        const asked = note && WORTH[q.id];
         log.done[q.id] = (log.done[q.id] ?? 0) + 1;
         if (note) { const n = mainCount(p, note.id); if (n) this.emit({ to: p.id, text: n }); }
         remember(this, q.giver, p, "errand", q.id);
@@ -1296,7 +1299,7 @@ export class Game {
         if (q.gives && p.inventory[q.gives.id]) take(p, q.gives.id, Math.min(q.gives.count, p.inventory[q.gives.id]));
         const lost = this.closeOpposed(p, q);
         this.room(p, tr("{0}向{1}交了差。", p.name, giver.def.name));
-        return { ok: true, message: tr("{0}\n你完成了任務「{1}」，得到{2}。", say(giver.def, q.done), q.name, got.join("、") || tr("一聲多謝"))
+        return { ok: true, message: (asked ? tr("你問：「{0}」\n{1}：「{2}」", tr(asked.ask), giver.def.name, tr(asked.says)) + "\n\n" : "") + tr("{0}\n你完成了任務「{1}」，得到{2}。", say(giver.def, q.done), q.name, got.join("、") || tr("一聲多謝"))
           + (lost.length ? tr("\n（從此再也辦不成：{0}）", lost.join("、")) : "") };
       }
       case "choose": return choose(this, p, a.id, a.n);

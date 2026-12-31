@@ -1367,7 +1367,8 @@ function mainPage(): void {
     : now.short ? tr("➤ 還不是時候：練到約 {0} 級再去（你現在約 {1} 級，經驗 {2}/{3}）。先去問問別人，練練功夫。", levelAt(now.short), lv, m.exp, now.short) + whys
     : "lives" in now.step.want ? tr("➤ 問過 {0}/{1} 個人了。", now.have, now.of) + lifeWord() + (to ? "\n" + tr("➤ 下一站：{0}，座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "")
     : now.of ? later ? tr("➤ 下一個要問的是{0}，練到約 {1} 級再去（你現在約 {2} 級）。這裡還有別的事可以做：", C.npcs.get(later.npc)!.name, later.lv, lv) : tr("➤ 每個人都有一句話，你想問他。替他把事辦完，他就答你（{0}/{1}）。", now.have, now.of) + whys
-    : to ? tr("➤ 去找{0}：座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "";
+    // (where, and then why: a place alone says nothing of what one is to do there)
+    : (to ? tr("➤ 去找{0}：座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "") + whys + "\n" + tr(now.step.say);
   // (what to do next stands first: at the foot of the page it was below the fold)
   popNote = tr("〔{0}　{1}〕", tr(now.part.name), tr(now.step.name)) + "\n" + next.replace(/^\n/, "");
   const chips: Chip[] = [];
@@ -4444,7 +4445,7 @@ function npcChips(n: NpcDef, group?: string): void {
   const main = !n.beast && !n.tale ? mainWith(game, me(), n.id) : undefined;
   if (main && !popNote) popNote = tr("〔主線・{0}〕", tr(main.now.step.name)) + "\n" + (main.is === "held" && actives(m.quests).some((x) => x.id === main.quest.id && game.questReady(me(), x)) ? tr("「{0}」辦成了，交差就會答你。", main.quest.name) : main.is === "held" ? tr("「{0}」還沒辦完：{1}", main.quest.name, game.goalOf(main.quest, actives(m.quests).find((x) => x.id === main.quest.id)!.progress, m))
     : main.is === "done" ? tr("{0}你已經問過了（{1}/{2}）。", n.name, main.now.have ?? 0, main.now.of ?? 0)
-    : (main.ask ? tr("你想問{0}：「{1}」", C.npcs.get(main.of ?? n.id)!.name, tr(main.ask)) + "\n" : "") + (main.is === "early" ? tr("事情不容易。練到約 {0} 級再來（你現在約 {1} 級）。", main.lv!, levelAt(m.exp)) : main.word ? tr("按「問{0}」接下{1}的事，辦完了，就會答你。", main.word, n.name) : tr("接下任務，辦完了，就會答你。")));
+    : (main.ask ? tr("你想問{0}：「{1}」", C.npcs.get(main.of ?? n.id)!.name, tr(main.ask)) + "\n" : "") + (main.is === "early" ? tr("事情不容易。練到約 {0} 級再來（你現在約 {1} 級）。", main.lv!, levelAt(m.exp)) : !main.ask ? tr("這一步要找的就是{0}。", n.name) + (main.word ? tr("按「問{0}」，聽聽怎麼回事。", main.word) : "") : main.word ? tr("按「問{0}」接下{1}的事，辦完了，就會答你。", main.word, n.name) : tr("接下任務，辦完了，就會答你。")));
   setChips([
     ...sec(tr("找他辦事"), [
     ...quests,

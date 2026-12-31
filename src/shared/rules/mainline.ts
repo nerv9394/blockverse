@@ -56,7 +56,7 @@ export function mainWays(g: Game, p: Player, count = 3): (Rumour & { ask?: strin
     const foe = "kill" in q.goal ? g.fighter(q.goal.kill.npc) : undefined; if (self && foe && gapOf(self, foe) > 1.5) return undefined;
     const at = g.world.places.outside(s.x, s.y); return { quest: q, npc: q.giver, x: at.x, y: at.y };
   };
-  if (now.quest && !now.short) { const w = way(now.quest); return w ? [w] : []; }
+  if (now.quest && !now.short) { const w = way(now.quest), x = WORTH[now.quest.id]; return w ? [{ ...w, ...(x ? { ask: x.ask, of: now.quest.giver } : {}) }] : []; }
   const volume = "volume" in now.step.want ? now.step.want.volume : undefined, who = new Set<string>(), far = (r: Rumour) => Math.abs(r.x - mine.x) + Math.abs(r.y - mine.y);
   const asleep = (r: Rumour) => { const n = C.npcs.get(r.npc)?.night; return n !== undefined && n !== night ? 1 : 0; };
   const out = C.longlife.list().filter((v) => !volume || v.id === volume).flatMap((v) => v.notes).flatMap((n) => {

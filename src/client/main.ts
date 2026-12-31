@@ -70,6 +70,7 @@ import { LAST_ASKS, LAST_GONE, LAST_THIRD } from "../shared/data/laststep.js";
 import { lastHush, lastShort, WU_MAX } from "../shared/rules/laststep.js";
 import { ALL_LIVES, LIFE_ASK, LIVES } from "../shared/data/lives.js";
 import { WORTH } from "../shared/data/worthit.js";
+import { FAR, gapWarn, wants } from "../shared/rules/level.js";
 import { askWord, mainAsk, mainNow, mainSay, levelAt, mainNext, mainWays, mainWith } from "../shared/rules/mainline.js";
 import { nextRoads, roadsOf } from "../shared/rules/roads.js";
 import { doneAt, familyOf, isPupil, mainArts, placesFor, placesTaken, refusal, takesPupils, teachersOf, trialOf, tried, wantsExp } from "../shared/rules/school.js";
@@ -1338,8 +1339,8 @@ function mainWord(a: NonNullable<typeof mainAt>): string {
   const { now, to } = a, go = to ? tr("去找{0}，{1}", to.name, bearing(to.x, to.y)) : "";
   if (a.guide) return a.guide.name;
   if (now.held) return tr("「{0}」正在辦", now.quest!.name);
-  if (now.short) return tr("練到約 {0} 級再去（現在約 {1} 級）", levelAt(now.short), levelAt(me().martial!.exp));
-  const early = now.of && !a.ways.some((r) => r.ask) ? mainNext(me()) : undefined; if (early) return tr("問過 {0}/{1} 個人", now.have, now.of!) + tr("，") + tr("練到約 {0} 級再去（現在約 {1} 級）", early.lv, levelAt(me().martial!.exp));
+  if (now.short) return tr("約 {0} 級去才合適（現在約 {1} 級）", levelAt(now.short), levelAt(me().martial!.exp));
+  const early = now.of && !a.ways.some((r) => r.ask) ? mainNext(me()) : undefined; if (early) return tr("問過 {0}/{1} 個人", now.have, now.of!) + tr("，") + tr("約 {0} 級去才合適（現在約 {1} 級）", early.lv, levelAt(me().martial!.exp));
   const there = to && !to.npc ? tr("去{0}，{1}", to.name, bearing(to.x, to.y)) : go;
   // one of those asked for is in hand: that, and not somebody else
   const vol = "volume" in now.step.want ? C.longlife.get(now.step.want.volume)?.notes : undefined, busy = vol && actives(me().martial!.quests).map((x) => C.quests.get(x.id)).find((q) => q && vol.some((n) => n.quest === q.id));
@@ -1364,9 +1365,9 @@ function mainPage(): void {
   const whys = ways.map((r) => (r.ask ? "\n" + tr("問{0}：「{1}」", C.npcs.get(r.of ?? r.npc)!.name, tr(r.ask)) : "")).join("");
   const next = guide ? tr("➤ 眼前先做「{0}」。", guide.name)
     : now.held ? tr("➤ 「{0}」：{1}", q!.name, game.goalOf(q!, actives(m.quests).find((x) => x.id === q!.id)!.progress, m)) + placeOf(q!)
-    : now.short ? tr("➤ 還不是時候：練到約 {0} 級再去（你現在約 {1} 級，經驗 {2}/{3}）。", levelAt(now.short), lv, m.exp, now.short) + (whys ? "\n" + tr("這段日子，先問問別人：") + whys : tr("先去練功夫、走江湖。這幾件事，你現在正合適："))
+    : now.short ? tr("➤ 這一步約 {0} 級去才合適，你現在約 {1} 級{2}。想現在就去也可以。或者先做這些，正合你的等級：", levelAt(now.short), lv, levelAt(now.short) - lv >= FAR ? tr("，差得很遠") : "")
     : "lives" in now.step.want ? tr("➤ 問過 {0}/{1} 個人了。", now.have, now.of) + lifeWord() + (to ? "\n" + tr("➤ 下一站：{0}，座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "")
-    : now.of ? later ? tr("➤ 下一個要問的是{0}，練到約 {1} 級再去（你現在約 {2} 級）。這裡還有別的事可以做：", C.npcs.get(later.npc)!.name, later.lv, lv) : tr("➤ 每個人都有一句話，你想問他。替他把事辦完，他就答你（{0}/{1}）。", now.have, now.of) + whys
+    : now.of ? later ? tr("➤ 下一個要問的是{0}，約 {1} 級去才合適（你現在約 {2} 級），想早去也可以。這幾件事正合你的等級：", C.npcs.get(later.npc)!.name, later.lv, lv) : tr("➤ 每個人都有一句話，你想問他。替他把事辦完，他就答你（{0}/{1}）。", now.have, now.of) + whys
     // (where, and then why: a place alone says nothing of what one is to do there)
     : (to ? tr("➤ 去找{0}：座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "") + whys + "\n" + tr(now.step.say);
   // (what to do next stands first: at the foot of the page it was below the fold)
@@ -1374,14 +1375,26 @@ function mainPage(): void {
   const chips: Chip[] = [];
   if (guide) { const t = guideTarget(); chips.push(t && !(t.x === p.x && t.y === p.y) ? { label: tr("帶路→{0}", t.name), cls: "primary", onTap: () => { showMain(); leadWay(t); } } : { label: tr("指引"), cls: "primary", onTap: () => run("guide") }); }
   else if (now.held) chips.push({ label: `${q!.name}…`, cls: "primary", onTap: () => questOne(q!.id) });
-  else if (!now.short && "master" in now.step.want) chips.push(...masters(game, p).slice(0, 4).flatMap((x): Chip[] => { const s = npcSpot(x.n.id); return s ? [{ label: `${x.n.name}${tr("・")}${stepsTo(s) ? tr("{0} 步", stepsTo(s)) : tr("這裡")}`, cls: "primary", onTap: () => { showMain(); if (stepsTo(s) || s.x !== p.x || s.y !== p.y) leadWay(s); else { menuTitle = x.n.name; npcChips(x.n); } } }] : []; }));
-  else if (!now.short && ("saga" in now.step.want || "lives" in now.step.want)) {
+  else if ("master" in now.step.want) chips.push(...masters(game, p).slice(0, 4).flatMap((x): Chip[] => { const s = npcSpot(x.n.id); return s ? [{ label: `${x.n.name}${tr("・")}${stepsTo(s) ? tr("{0} 步", stepsTo(s)) : tr("這裡")}`, cls: "primary", onTap: () => { showMain(); if (stepsTo(s) || s.x !== p.x || s.y !== p.y) leadWay(s); else { menuTitle = x.n.name; npcChips(x.n); } } }] : []; }));
+  else if ("saga" in now.step.want || "lives" in now.step.want && !now.short) {
     const books = Object.keys(m.sagas ?? {}).some((id) => C.sagas.has(id)), l = "lives" in now.step.want ? nextLife() : undefined, t = C.npcs.list().find((n) => n.sagas), z = t && npcSpot(t.id);
     if (z && (l ? l.begin : !books)) chips.push(z.x === p.x && z.y === p.y ? { label: tr("話本…"), cls: "primary", onTap: () => openSagas() } : { label: tr("帶路→{0}", t!.name), cls: "primary line", onTap: () => { showMain(); leadWay(z); } });
     if (books && !(l?.begin && z && z.x === p.x && z.y === p.y)) chips.push({ label: tr("話本…"), cls: l?.begin ? "" : "primary", onTap: () => openSagas() });
   }
-  else chips.push(...ways.map((r): Chip => { const n = C.npcs.get(r.npc)!, s = game.npcs.get(r.npc)!; return { label: `${n.name}${tr("・")}${later || now.short ? tr(r.quest.name) + tr("・") : ""}${stepsTo(s) ? tr("{0} 步", stepsTo(s)) : tr("這裡")}`, cls: now.short ? "" : "primary", onTap: () => { if (s.x === p.x && s.y === p.y) { menuTitle = n.name; npcChips(n); } else { showMain(); openAtlas(r); } } }; }));
+  else {
+    const go = (r: Rumour, early = false): Chip => { const n = C.npcs.get(r.npc)!, s = game.npcs.get(r.npc)!; return { label: (early ? tr("現在就去・") : "") + `${n.name}${tr("・")}${!early && (later || now.short) ? tr(r.quest.name) + tr("・") : ""}${stepsTo(s) ? tr("{0} 步", stepsTo(s)) : tr("這裡")}`, cls: early ? "" : "primary", onTap: () => { if (s.x === p.x && s.y === p.y) { menuTitle = n.name; npcChips(n); } else { showMain(); openAtlas(r); } } }; };
+    chips.push(...ways.map((r) => go(r)), ...(later || now.short ? mainWays(game, p, 2, true).filter((r) => !ways.some((w) => w.npc === r.npc)).map((r) => go(r, true)) : []));
+    if ("lives" in now.step.want) chips.push({ label: tr("現在就去・") + tr("話本…"), onTap: () => openSagas() });
+  }
+  if (now.step !== C.main.list().at(-1)) chips.push({ label: tr("直接去最後一步…"), onTap: mainLast });
   setChips([...chips, { label: tr("這一步的由來"), onTap: mainWhy }, { label: tr("走過的路"), onTap: mainPast }, back]);
+}
+/** Nobody has to go in order: straight to the end, if he likes, and told how far that is beyond him. */
+function mainLast(): void {
+  const s = C.main.list().at(-1)!, q = "quest" in s.want ? C.quests.get(s.want.quest) : undefined, at = q && game.npcs.get(q.giver); if (!q || !at) { mainPage(); return; }
+  const name = C.npcs.get(q.giver)!.name, o = game.world.places.outside(at.x, at.y), here = at.x === me().x && at.y === me().y; menuTitle = tr("主線・{0}", tr(s.name)); sheetResult = "";
+  popNote = tr("➤ 去找{0}：座標 {1}（{2}）。", name, coordText(o.x, o.y), bearing(o.x, o.y)) + "\n" + (gapWarn(me(), q) || tr("以你現在的本事，可以去了。"));
+  setChips([{ label: here ? name : tr("看地圖"), cls: "primary", onTap: () => { if (here) npcChips(C.npcs.get(q.giver)!); else { showMain(); openAtlas({ quest: q, npc: q.giver, ...o }); } } }, subBack(mainPage)]);
 }
 /** What the step one is at is about, and the aim of it all: a page of its own, so that the main one is only what to do and where. */
 function mainWhy(): void {
@@ -1484,7 +1497,7 @@ function threadChips(hou: boolean): void {
   const done = me().martial?.quests?.done ?? {}, next = threadNext(me()).filter((x) => !!x.hou === hou);
   menuTitle = hou ? tr("後來的人") : tr("長生問");
   popNote = [hou ? tr("「這樣對不對？」") : tr("「你練功，是為了什麼？」"), C.thread.filter((x) => !!x.hou === hou && !!done[x.id]).map((x) => `・${C.quests.get(x.id)!.name}`).join("\n"),
-    ...next.map((x) => x.sign + (x.ready ? "" : "\n" + tr("（還不是時候。經驗到 {0} 再去。）", x.minExp))), next.length ? "" : hou ? tr("太陽照到石凳上了。") : tr("曲子哼完了。")].filter(Boolean).join("\n\n");
+    ...next.map((x) => x.sign + (x.ready ? "" : "\n" + tr("（約 {0} 級去才合適，想早去也可以。）", levelAt(x.minExp)))), next.length ? "" : hou ? tr("太陽照到石凳上了。") : tr("曲子哼完了。")].filter(Boolean).join("\n\n");
   setChips([subBack(() => longChips())]);
 }
 /** 遊歷錄: where one has been and what is left to hear there; of the rest only which way and how far, for finding out. */
@@ -1981,7 +1994,8 @@ let briefed = false, justTaken = "";
 function briefText(q: QuestDef, x?: ActiveQuest): string {
   const s = storySoFar(q), n = C.npcs.get(q.giver), book = chapterOf(q), against = facing(q).filter((o) => game.npcs.has(o.giver)), held = x ?? { id: q.id, progress: 0 }, r = q.reward, pay = grown(r, me().martial!.exp), part = (h: string, t?: string) => (t ? tr("【{0}】", h) + "\n" + t : "");
   const got = [pay.exp ? tr("經驗 {0}", pay.exp) : "", pay.pot ? tr("潛能 {0}", pay.pot) : "", r.money ? formatMoney(r.money) : "", ...(r.item ? [r.item] : []).concat(r.items ?? []).map((i) => C.items.get(i.id)?.name ?? "")].filter(Boolean).join(tr("、"));
-  return [part(tr("來龍去脈"), [s.after ? tr("接著「{0}」之後的事。", s.after) : "", s.before ? tr(s.before) : "", s.told ?? "", book ? tr("（這是《{0}》「{1}」那一回。）", book.book, book.title) : ""].filter(Boolean).join("\n")), part(tr("{0}託你", n?.name ?? ""), q.intro), part(tr("要做的事"), game.goalOf(q, held.progress, me().martial!) + placeOf(q) + pointers(q, held, true)), part(tr("正邪"), swayWords(q) + (against.length ? (swayWords(q) ? "\n" : "") + tr("和{0}正好相反：辦成一件，另一件就關上了。", against.map((o) => tr("「{0}」（{1}）", o.name, C.npcs.get(o.giver)?.name ?? "")).join(tr("、"))) : "")), got ? part(tr("報酬"), got) : ""].filter(Boolean).join("\n\n");
+  const far = x ? "" : gapWarn(me(), q);
+  return [far, part(tr("來龍去脈"), [s.after ? tr("接著「{0}」之後的事。", s.after) : "", s.before ? tr(s.before) : "", s.told ?? "", book ? tr("（這是《{0}》「{1}」那一回。）", book.book, book.title) : ""].filter(Boolean).join("\n")), part(tr("{0}託你", n?.name ?? ""), q.intro), part(tr("要做的事"), game.goalOf(q, held.progress, me().martial!) + placeOf(q) + pointers(q, held, true)), part(tr("正邪"), swayWords(q) + (against.length ? (swayWords(q) ? "\n" : "") + tr("和{0}正好相反：辦成一件，另一件就關上了。", against.map((o) => tr("「{0}」（{1}）", o.name, C.npcs.get(o.giver)?.name ?? "")).join(tr("、"))) : "")), got ? part(tr("報酬"), got) : ""].filter(Boolean).join("\n\n");
 }
 function chapterChip(q: QuestDef, back1: () => void): Chip[] {
   for (const s of C.sagas.list()) { const i = s.chapters.findIndex((c) => c.quests?.includes(q.id)); if (i >= 0) return [{ label: tr("先讀這一回"), onTap: () => { menuTitle = tr(s.chapters[i]!.title); popNote = tr(s.chapters[i]!.text); setChips([{ ...subBack(back1), cls: "back taking" }]); } }]; }
@@ -4342,7 +4356,7 @@ function schoolPage(n: NpcDef): void {
   popNote = (no ? no + "\n\n" : "") + tr("【{0}】", familyOf(n)) + "\n" + tr("他教得：") + arts.map(line).join("") + "\n" + (mine ? (m.grads?.includes(n.id) ? tr("你已經出師，隨時可以回來再學，不佔名額。") : tr("學到上面的級數就出師，讓出名額。"))
     : tr("你現在有 {0} 位師父，最多 {1} 位；段位每升一級多一位，出師的不算。", placesTaken(m), placesFor(m)));
   setChips([...(mine ? (m.grads?.includes(n.id) ? [] : [{ label: bidding === n.id ? tr("真的辭別（潛能少一成）") : tr("辭別師父"), cls: "fight", onTap: () => { if (bidding !== n.id) { bidding = n.id; schoolPage(n); return; } bidding = ""; run(`farewell ${n.name}`); showMain(); } }])
-    : no ? (trial && m.exp >= (trial.minExp ?? 0) && here ? [{ label: held ? tr("試煉「{0}」…", trial.name) : tr("接受試煉「{0}」", trial.name), cls: "primary", onTap: () => { if (held) { menuTitle = tr("任務"); questChips(); } else run(`ask ${n.name} about ${topicOf(trial)}`); } }] : []) : [{ label: tr("磕頭拜師"), cls: "primary", onTap: () => { run(`apprentice ${n.name}`); showMain(); } }]), subBack(() => (folkHere(p).some((x) => x.id === n.id) ? npcChips(n) : teachersPage()))]);
+    : no ? (trial && here ? [{ label: held ? tr("試煉「{0}」…", trial.name) : tr("接受試煉「{0}」", trial.name), cls: "primary", onTap: () => { if (held) { menuTitle = tr("任務"); questChips(); } else run(`ask ${n.name} about ${topicOf(trial)}`); } }] : []) : [{ label: tr("磕頭拜師"), cls: "primary", onTap: () => { run(`apprentice ${n.name}`); showMain(); } }]), subBack(() => (folkHere(p).some((x) => x.id === n.id) ? npcChips(n) : teachersPage()))]);
 }
 let bidding = "";
 /** 師父: all who have taught one, and where they are. */
@@ -4412,7 +4426,7 @@ function npcChips(n: NpcDef, group?: string): void {
     for (const x of heldHere) { const q = C.quests.get(x.id); if (dareable(q) && !game.questReady(me(), x)) quests.push({ label: heldHere.length > 1 ? tr("難度・{0}…", q.name) : tr("難度：{0}…", dareName(x.dare)), onTap: () => dareChips(q.id, () => npcChips(n)) }); }
     quests.push({ label: tr("交差・還沒辦成"), cls: "back", onTap: keep(`report ${n.name}`) });
   }
-  else if (!n.beast && actives(m.quests).length < QUEST_MAX && C.quests.find((q) => q.giver === n.id && !q.askTopic && game.questOpen(me(), q) && m.exp >= (q.minExp ?? 0))) quests.push({ label: tr("接任務"), cls: "primary", onTap: done(`quest ${n.name}`) });
+  else if (!n.beast && actives(m.quests).length < QUEST_MAX && C.quests.find((q) => q.giver === n.id && !q.askTopic && game.questOpen(me(), q) && !wants(me(), q))) quests.push({ label: tr("接任務"), cls: "primary", onTap: done(`quest ${n.name}`) });
   // the newcomer's next step may be one that is asked for by a word
   const step = heldHere.length ? undefined : nextGuide();
   if (step?.askTopic && step.giver === n.id && !actives(m.quests).length) quests.push({ label: tr("問{0}", topicOf(step)), cls: "primary", onTap: done(`ask ${n.name} about ${topicOf(step)}`) });
@@ -4445,7 +4459,7 @@ function npcChips(n: NpcDef, group?: string): void {
   const main = !n.beast && !n.tale ? mainWith(game, me(), n.id) : undefined;
   if (main && !popNote) popNote = tr("〔主線・{0}〕", tr(main.now.step.name)) + "\n" + (main.is === "held" && actives(m.quests).some((x) => x.id === main.quest.id && game.questReady(me(), x)) ? tr("「{0}」辦成了，交差就會答你。", main.quest.name) : main.is === "held" ? tr("「{0}」還沒辦完：{1}", main.quest.name, game.goalOf(main.quest, actives(m.quests).find((x) => x.id === main.quest.id)!.progress, m))
     : main.is === "done" ? tr("{0}你已經問過了（{1}/{2}）。", n.name, main.now.have ?? 0, main.now.of ?? 0)
-    : (main.ask ? tr("你想問{0}：「{1}」", C.npcs.get(main.of ?? n.id)!.name, tr(main.ask)) + "\n" : "") + (main.is === "early" ? tr("事情不容易。練到約 {0} 級再來（你現在約 {1} 級）。", main.lv!, levelAt(m.exp)) : !main.ask ? tr("這一步要找的就是{0}。", n.name) + (main.word ? tr("按「問{0}」，聽聽怎麼回事。", main.word) : "") : main.word ? tr("按「問{0}」接下{1}的事，辦完了，就會答你。", main.word, n.name) : tr("接下任務，辦完了，就會答你。")));
+    : (main.ask ? tr("你想問{0}：「{1}」", C.npcs.get(main.of ?? n.id)!.name, tr(main.ask)) + "\n" : "") + (gapWarn(me(), main.quest) ? gapWarn(me(), main.quest) + "\n" : "") + (!main.ask ? tr("這一步要找的就是{0}。", n.name) + (main.word ? tr("按「問{0}」，聽聽怎麼回事。", main.word) : "") : main.word ? tr("按「問{0}」接下{1}的事，辦完了，就會答你。", main.word, n.name) : tr("接下任務，辦完了，就會答你。")));
   setChips([
     ...sec(tr("找他辦事"), [
     ...quests,

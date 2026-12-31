@@ -833,9 +833,8 @@ test("some errands wait for experience; parser for quest words", () => {
   const g = new Game("jianghu");
   const p = hero(g);
   p.x = -2; p.y = -3;
-  assert.ok(g.apply({ type: "quest", player: "p", target: "展昭" }).message.includes("火候"));
-  p.martial.exp = 800;
-  assert.equal(g.apply({ type: "quest", player: "p", target: "展昭" }).ok, true);
+  // (nobody is refused for his level, only told: owner 2026-12-31)
+  assert.match(g.apply({ type: "quest", player: "p", target: "展昭" }).message, /差距|比你/); assert.equal(p.martial.quests.list.length, 1);
   const at = { x: 0, y: 0 };
   assert.equal(parse("任務", "p", at).kind, "quest");
   assert.deepEqual(parse("向王教頭攞任務", "p", at).action, { type: "quest", player: "p", target: "王教頭" });
@@ -1702,6 +1701,7 @@ test("劍仙篇: 醉道人 makes a 修士 of one born with 仙緣; realms climb 
   assert.equal(g.apply({ type: "breakthrough", player: "p" }).ok, false, "a mortal has no realm");
   p.character.destiny = "pingfan";
   assert.ok(!(g.apply({ type: "ask", player: "p", target: "醉道人", topic: "仙緣" }).message ?? "").includes("接了任務"), "no 仙緣, too little 江湖");
+  assert.match(g.apply({ type: "ask", player: "p", target: "醉道人", topic: "仙緣" }).message, /資格：經驗 50000/);
   p.character.destiny = "xianyuan";
   assert.ok(g.apply({ type: "ask", player: "p", target: "醉道人", topic: "仙緣" }).message.includes("醉道人的酒"));
   p.inventory.shaojiu = 5;
@@ -3460,8 +3460,6 @@ test("青石鎮 everyday errands: 採藥 pays and comes again; 送信 waits for 
   to("qianzhanggui");
   m.quests.done["guide-temple"] = 1;
   m.exp = 0;
-  assert.equal(g.apply({ type: "quest", player: "p", target: "錢掌櫃" }).ok, false, "not yet");
-  m.exp = 500;
   assert.equal(g.apply({ type: "quest", player: "p", target: "錢掌櫃" }).ok, true);
   assert.equal(cur(m).id, "qian-songxin");
 });

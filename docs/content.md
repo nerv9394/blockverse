@@ -998,7 +998,11 @@ Owner: 「可以玩附加屬性，用符，但什麼屬性要自己畫，畫出�
 - `teachAfter` stands: an errand done opens his arts without 拜師 and without a place.
 - Screens: 「拜師…」 under 學藝 opens a page first (what he teaches, what he wants); 武功 → 「師父」; 「哪裡學…」 lists those who would have one first.
 
-## 等級 (owner 2026-12-31: 「任務太早出現，對只有 30 級的玩家沒意義」)
-628 of the 795 errands opened below level 40, and all the main line's early questions with them. Now (rules/level.ts):
-- A step of the main line has `lv`: the first questions (練功是為了什麼) wait for level 45, 再三年 50, 臨終一問 55, 最後三招 60, and so on to 110 for 問修道的人. Until then its page says the level and names a few errands that suit one. A new step needs its `lv`, never lower than the one before (tested).
-- `fitLevel(quest)`: what is spoken of (江湖傳聞, 附近有事, the main line meanwhile) is only what suits one's level; a book has its own `lv` (西遊, 封神, 東遊 50, 白蛇 45). Nothing is locked by it: whoever finds such an errand himself may take it.
+## 等級 (owner 2026-12-31: 「任務太早出現，對只有 30 級的玩家沒意義」, then 「沒有跟順序的必要，甚至一出生去挑戰最後都可以，但要提醒差距太大」)
+Two halves: what is **put before** one suits his level; what he **goes for himself** is never refused, only warned of (rules/level.ts).
+- `minExp` locks nothing any more: it says whom an errand suits. `gapWarn(player, quest)` tells how far beyond him it is (from 5 levels on; 20 is 「差得太遠」), on the page before one says yes, in the person's menu and when it is taken by command.
+- One thing keeps its threshold: an errand that makes one somebody else (a 修士, an office, the throne: `wants`). That is standing, not order; without it a birth with 仙緣 (3,000 instead of 50,000) would be worth nothing. The refusal says how much is wanted.
+- A step of the main line has `lv` (練功是為了什麼 45, 再三年 50 … 問修道的人 110). Before that its page says so, names what suits one, and offers 「現在就去」 and 「直接去最後一步」. A new step needs its `lv`, never lower than the one before (tested).
+- The chapters of 《長生問》 may be lived in any order (`questOpen`); 《後來的人》 is one man growing old and keeps its order; errands of several parts (`needs`) keep theirs. The last fight still goes one by one only for who has asked 41 of the dying, and that is told beforehand.
+- `fitLevel(quest)`: 江湖傳聞, 附近有事 and the main line meanwhile speak only of what suits one; a book has its own `lv` (西遊, 封神, 東遊 50, 白蛇 45).
+- Errands without a fight pay at once no more than a quarter of what one has (`earnQuiet`), so going early makes nobody a master.

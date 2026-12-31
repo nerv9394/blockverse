@@ -66,6 +66,7 @@ import { askLore } from "./rules/lore.js";
 import { booksNow, sagaHeard, sagaAct, sagaGuest, sagaRules, sagaStep } from "./rules/saga.js";
 import { recallRules } from "./rules/recall.js";
 import { DARE_PAY, barred, dareClock, dareRules, dareStart, dareTick, dareWon, dareable, darePrize } from "./rules/dare.js";
+import { gapWarn, levelAt, wants } from "./rules/level.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, gapOf, guardOf, partyRules } from "./rules/party.js";
 import { foundOut, helpLevel, riddleHere, thinkRules, vain, WISE_PAY } from "./rules/riddle.js";
 import { asEnded, choose, taleArrive, taleHint, taleSay, taleTick } from "./rules/tale.js";
@@ -536,6 +537,7 @@ export interface Clan { name: string; leader: string; members: string[]; invited
 /** Another art or weapon in the hand: in a fight it costs the next blow (owner 2026-12-28), and a way it does not have is given up. */
 function changed(g: Game, p: Player): void { const m = p.martial!, f = g.fighter(p.id); m.streak = 0; if (!m.fight) return; m.spent = true; if (f && m.stance && !waysOf(movesOf(f)).includes(m.stance)) delete m.stance; }
 
+const wantsLine = (q: QuestDef): string => "\n" + tr("（這件事做成了，你就換了一個身份，所以要有資格：經驗 {0}，約 {1} 級。）", q.minExp ?? 0, levelAt(q.minExp ?? 0));
 export class Game {
   readonly world: World;
   readonly players = new Map<string, Player>();
@@ -1479,13 +1481,13 @@ export class Game {
         const way = askWay(this, p, n.def, topic); if (way) { const told = say(n.def, way); this.room(p, tr("{0}向{1}打聽別人的功夫。", p.name, n.def.name)); return { ok: true, message: told }; }
         if (names(topic, tr("這裡的傳說")) || names(topic, "傳說")) { const told = askLore(this, p, n.def); if (told) { this.emit({ to: p.id, text: told, scene: true }); return { ok: true }; } }
         if (!topic) return { ok: true, message: tr("{0}\n（可以問：{1}）", say(n.def, tr("「你想問些什麼？」")), npcTopics(n.def).join("、")) };
-        // an errand lies behind the word, but it is beyond him yet: say so, and by how much
-        const beyond = C.quests.filter((x) => x.giver === n.def.id && !!x.askTopic && names(topic, x.askTopic) && m!.exp < (x.minExp ?? 0) && this.questOpen(p, x)).sort((x, y) => x.minExp! - y.minExp!)[0];
+        // what would make him somebody else keeps its threshold (rules/level.ts, `wants`): say how much is wanted
+        const beyond = this.least(C.quests.filter((x) => x.giver === n.def.id && !!x.askTopic && names(topic, x.askTopic) && !!wants(p, x) && this.questOpen(p, x)));
         // asked about someone he knows (rules/ties.ts); told once in a talk, after that it is a matter to talk on
         const about = npcAnswer(n.def, topic) === null ? answerAbout(n.def, topic, this.minds) : null;
         const known = npcAnswer(n.def, topic) ?? (this.asksOfRace(p, topic) ? this.firstSight(p, n.def) : undefined) ?? (about && turnsOf(this, n.s.id, p.id).some((x) => x.zh === about) ? null : about);
         if (known !== null) noteTurn(this, n.s.id, p.id, topic, known);
-        const reply = say(n.def, known ?? tr("「這件事……我不是很清楚。」")) + (beyond ? tr("\n（{0}打量你一眼，沒有再說下去。這件事你還扛不起，經驗到 {1} 再來。）", n.def.name, beyond.minExp) : "");
+        const reply = say(n.def, known ?? tr("「這件事……我不是很清楚。」")) + (beyond ? wantsLine(beyond) : "");
         if (REMEMBER_WORDS.test(topic) && !beyond && known === null) {
           this.room(p, tr("{0}向{1}打聽「{2}」。", p.name, n.def.name, topic));
           if (!wonder(this, p, n.s, n.def, `own:${gist(topic)}`, topic)) this.emit({ at: [p.x, p.y], text: remembers(this, n.def, p) });
@@ -1722,7 +1724,8 @@ export class Game {
     if (q.virtue && ((q.virtue.min !== undefined && (m.virtue ?? 0) < q.virtue.min) || (q.virtue.max !== undefined && (m.virtue ?? 0) > q.virtue.max))) return false;
     const done = m.quests?.done ?? {};
     if (!q.repeat && done[q.id]) return false;
-    if (q.needs && !done[q.needs]) return false;
+    // (the chapters of the main line may be lived in any order: owner 2026-12-31; 《後來的人》 is one man growing old, and he is not there before his time)
+    if (q.needs && !done[q.needs]) { const ch = C.thread.get(q.id); if (!ch || ch.hou) return false; }
     if (m.quests?.failed?.includes(q.id)) return false;
     if (C.quests.list().some((x) => !!done[x.id] && (x.against?.includes(q.id) || !!q.against?.includes(x.id)))) return false;
     const g = q.goal;
@@ -1746,9 +1749,10 @@ export class Game {
     const mine = C.quests.filter((q) => q.giver === n.id && !q.askTopic && this.questOpen(p, q));
     if (!mine.length && aloof(m) && C.quests.find((q) => q.giver === n.id && !!q.mortal && !m.quests?.done[q.id]))
       return { ok: false, message: tr("你已是修道之人，凡間的功名利祿、恩怨官司，不便再插手了。") };
-    const q = mine.find((x) => m.exp >= (x.minExp ?? 0));
+    // what suits one first; else the least of what is beyond one: nobody is refused for his level, only warned (owner 2026-12-31: 「甚至一出生去挑戰最後都可以，但要提醒差距太大」)
+    const q = mine.find((x) => m.exp >= (x.minExp ?? 0)) ?? this.least(mine.filter((x) => !wants(p, x)));
     if (!q) {
-      if (mine.length) return { ok: false, message: say(n, tr("「你還不夠火候，再練一陣子再來找我。」")) };
+      if (mine.length) return { ok: false, message: say(n, tr("「你還不夠火候，再練一陣子再來找我。」")) + wantsLine(this.least(mine)!) };
       return { ok: false, message: n.beast ? tr("{0}當然沒有東西要你做。", n.name) : say(n, tr("「現在沒有東西要麻煩你。」")) };
     }
     this.takeQuest(p, q);
@@ -1758,12 +1762,13 @@ export class Game {
 
   /** Said with an errand to kill, if it is far beyond one for now (measured 2026-12-23: past 1.5 it is won one time in ten). */
   private tooStrong(p: Player, q: QuestDef): string {
-    if (!("kill" in q.goal)) return "";
+    const far = gapWarn(p, q); if (!("kill" in q.goal)) return far && "\n" + far;
     const id = q.goal.kill.npc, me = this.fighter(p.id), foe = this.fighter(id);
     if (!me || !foe) return "";
     const r = gapOf(me, foe), pick = dareable(q) ? tr("\n（這件事可以挑難的辦，難的報酬多：按「選難度…」看看。）") : "";
     return (r <= 1.5 ? pick : r > 4 ? tr("\n（{0}遠比你厲害，現在去是送死。先練好功夫，任務會一直留著。）", foe.name) : tr("\n（{0}比你高明，現在去勝算不大。任務會一直留著，不急。）", foe.name));
   }
+  private least(l: QuestDef[]): QuestDef | undefined { return [...l].sort((a, b) => (a.minExp ?? 0) - (b.minExp ?? 0))[0]; }
   private takeQuest(p: Player, q: QuestDef): void {
     addActive(p.martial!.quests!, { id: q.id, progress: 0, ...(q.within || ("tale" in q.goal && q.goal.tale.stages[0].within) ? { since: this.time } : {}) });
     if (q.gives && C.items.has(q.gives.id)) p.inventory[q.gives.id] = (p.inventory[q.gives.id] ?? 0) + q.gives.count;
@@ -1772,20 +1777,20 @@ export class Game {
   /** The errand that asking n about `topic` (none: for work) would put in p's hands now: the page tells what it is about before he takes it (owner 2026-12-27: 「有一種接不上的感覺…否則一頭霧水，不知是要做什麼」). */
   wouldTake(p: Player, n: NpcDef, topic?: string): QuestDef | undefined {
     const m = p.martial, held = actives(m?.quests); if (!m || held.length >= QUEST_MAX) return undefined;
-    if (topic === undefined) return held.some((x) => C.quests.get(x.id)?.giver === n.id) ? undefined : C.quests.filter((q) => q.giver === n.id && !q.askTopic && this.questOpen(p, q)).find((x) => m.exp >= (x.minExp ?? 0));
-    const q = this.behind(p, n, topic); return q && !held.some((x) => x.id === q.id) && m.exp >= (q.minExp ?? 0) ? q : undefined;
+    if (topic === undefined) return held.some((x) => C.quests.get(x.id)?.giver === n.id) ? undefined : ((l) => l.find((x) => m.exp >= (x.minExp ?? 0)) ?? this.least(l))(C.quests.filter((q) => q.giver === n.id && !q.askTopic && !wants(p, q) && this.questOpen(p, q)));
+    const q = this.behind(p, n, topic); return q && !held.some((x) => x.id === q.id) ? q : undefined;
   }
   private behind(p: Player, n: NpcDef, topic: string): QuestDef | undefined {
     const m = p.martial!, held = actives(m.quests);
     // several quests may hide behind one word (both sides of a choice): the first not yet in hand, else the one in hand
-    const all = C.quests.filter((x) => x.giver === n.id && !!x.askTopic && names(topic, x.askTopic) && this.questOpen(p, x));
+    const all = C.quests.filter((x) => x.giver === n.id && !!x.askTopic && names(topic, x.askTopic) && !wants(p, x) && this.questOpen(p, x));
     // of the bounties one may take again and again, the one that suits the asker comes first: the strongest he may hope to beat
     // (2026-12-22: always from the top of the list, so the later ones were never reached before one's hands were full)
     const size = (x: QuestDef) => ("kill" in x.goal && x.repeat ? C.npcs.get(x.goal.kill.npc)?.exp ?? 0 : 0);
     const reach = Math.max(300, m.exp * 1.2);
     const order = (x: QuestDef) => { const e = size(x); return !e ? 0 : e <= reach ? 1 - e / (reach + 1) : e / reach; };
     const fit = all.filter((x) => m.exp >= (x.minExp ?? 0)).sort((a, b) => order(a) - order(b));
-    return fit.find((x) => !held.some((h) => h.id === x.id)) ?? fit[0] ?? all[0];
+    return fit.find((x) => !held.some((h) => h.id === x.id)) ?? this.least(all.filter((x) => !fit.includes(x) && !held.some((h) => h.id === x.id))) ?? fit[0] ?? all[0];
   }
   /** p asked n about a topic that hides a quest: offer it (or undefined when there is none to give now). */
   topicQuest(p: Player, n: NpcDef, topic: string): Result | undefined {
@@ -1797,7 +1802,6 @@ export class Game {
     const mine = held.find((x) => x.id === q.id);
     if (mine) return { ok: true, message: tr("{0}\n（任務「{1}」：{2}）", say(n, q.intro), q.name, this.goalOf(q, mine.progress, m)) };
     if (held.length >= QUEST_MAX) return { ok: true, message: tr("{0}\n（{1}似乎有事相託，可是你手上的任務太多了，先做完或放棄幾件吧。）", say(n, n.ask?.[Object.keys(n.ask ?? {}).find((k) => names(topic, k)) ?? ""] ?? ""), n.name).trim() };
-    if (m.exp < (q.minExp ?? 0)) return undefined;
     this.takeQuest(p, q);
     this.secretCheck(p);
     taleArrive(this, p, false);

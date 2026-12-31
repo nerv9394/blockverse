@@ -1,7 +1,11 @@
 // 等級: what a player means by 「我 30 級」, and from which level an errand means anything to him (owner 2026-12-31: 「任務太早出現，對只有 30 級的玩家沒意義」).
 import { C } from "../content.js";
 import { WORTH } from "../data/worthit.js";
+import type { Player } from "../game.js";
+import { t as tr } from "../i18n.js";
 import type { QuestDef } from "../quests.js";
+import { LAST_LIVES } from "../data/laststep.js";
+import { lastShort } from "./laststep.js";
 
 /** The level an art may reach with so much 經驗 (martial.ts, `canRaise`): what a player means by 「我 30 級」. */
 export const levelAt = (exp: number): number => { let l = Math.floor(Math.cbrt(exp * 10)); while (Math.floor((l + 1) ** 3 / 10) <= exp) l++; while (l > 0 && Math.floor(l ** 3 / 10) > exp) l--; return l; };
@@ -19,4 +23,17 @@ let floors: Map<string, number> | undefined;
 export function fitLevel(q: QuestDef): number {
   if (!floors) { floors = new Map(); for (const s of C.sagas.list()) if (s.lv) for (const c of s.chapters) for (const id of c.quests ?? []) floors.set(id, Math.min(s.lv, floors.get(id) ?? s.lv)); }
   return Math.max(levelOf(q.id), floors.get(q.id) ?? 1);
+}
+/** So many levels between are nothing to speak of; from so many on it is far too much. */
+export const NEAR = 5, FAR = 20;
+/** Nobody is kept from anything for his level (owner 2026-12-31: 「甚至一出生去挑戰最後都可以，但要提醒差距太大」): he is told how far beyond him it is. "" when it is not. */
+export function gapWarn(p: Player, q: QuestDef): string {
+  const m = p.martial; if (!m) return ""; const lv = levelAt(m.exp), fit = fitLevel(q), d = fit - lv, asked = (m.lives ?? []).length;
+  const gap = d < NEAR ? "" : tr("（差距：這件事約 {0} 級的人去才合適，你現在約 {1} 級。{2}）", fit, lv, d >= FAR ? tr("差得太遠，多半要吃大虧。要去也可以。") : tr("會有點吃力。要去也可以。"));
+  return gap + (q.dream && lastShort(p) ? (gap ? "\n" : "") + tr("（你問過 {0} 個人「這一生，為的是什麼」。不到 {1} 個，最後那一戰，他們會一齊上，一定打不過。）", asked, LAST_LIVES + 1) : "");
+}
+/** What makes one somebody else (a 修士, an office, the throne) is a matter of standing, not of order, and keeps its threshold: else a birth with 仙緣 would be worth nothing. How much is wanted, if one has not got it. */
+export function wants(p: Player, q: QuestDef): number | undefined {
+  const r = q.reward, need = q.minExp ?? 0; if ((p.martial?.exp ?? 0) >= need) return undefined;
+  return r.cultivator || r.degree || r.throne ? need : undefined;
 }

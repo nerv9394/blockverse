@@ -43,9 +43,9 @@ test("江湖傳聞 names people one can go to now, with stories that suit one, a
   }
   const { g, p } = hero(160_000); assert.ok(rumours(g, p).some((r) => (r.quest.minExp ?? 0) >= 20_000), "something of one's own strength");
 });
-test("asking for what is beyond one says so", () => {
-  const { act, to } = hero(500); to("lukou-zhouzi");
-  assert.match(act({ type: "ask", target: "陸口舟子", topic: "捧刀" }).message, /120000/);
+test("what is beyond one may be taken all the same, and one is told how far beyond", () => {
+  const { act, to, m } = hero(500); to("lukou-zhouzi");
+  assert.match(act({ type: "ask", target: "陸口舟子", topic: "捧刀" }).message, /差得太遠/);
 });
 
 import { ROAD_LEAST, ROAD_MOST, nextRoads, roadWorth, roadsOf } from "../dist/shared/rules/roads.js";

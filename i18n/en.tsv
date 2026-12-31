@@ -2028,6 +2028,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ➤ 《{0}》再走 {1} 回，就到「{2}」。	➤ {0}: {1} more chapters to "{2}".
 ➤ 《{0}》第 {1} 回「{2}」，夢的最後有人可以問。	➤ {0}, chapter {1}, "{2}": someone can be asked at the end of the dream.
 ➤ 「{0}」：{1}	➤ "{0}": {1}
+➤ 下一個要問的是{0}，約 {1} 級去才合適（你現在約 {2} 級），想早去也可以。這幾件事正合你的等級：	➤ The next to be asked is {0}, best at about level {1} (you are at about {2}); you may go earlier if you like. These suit your level:
 ➤ 下一個要問的是{0}，練到約 {1} 級再去（你現在約 {2} 級）。這裡還有別的事可以做：	➤ The next to ask is {0}. Go when you are at about level {1} (you are at about {2}). Meanwhile there are other things to do:
 ➤ 下一站：{0}，座標 {1}（{2}）。	➤ Next stop: {0}, at {1} ({2}).
 ➤ 去問{0}（{1}），提「{2}」。	➤ Ask {0} ({1}) about "{2}".
@@ -2044,6 +2045,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ➤ 挖{0}就有。	➤ Dig: {0}.
 ➤ 每個人都有一句話，你想問他。替他把事辦完，他就答你（{0}/{1}）。	➤ There is something you would like to ask each of them. Finish what he has in hand, and he will answer ({0}/{1}).
 ➤ 眼前先做「{0}」。	➤ For now: "{0}".
+➤ 這一步約 {0} 級去才合適，你現在約 {1} 級{2}。想現在就去也可以。或者先做這些，正合你的等級：	➤ This step suits about level {0}; you are at about {1}{2}. You may go right now if you like, or do these first, which suit your level:
 ➤ 還不是時候：練到約 {0} 級再去（你現在約 {1} 級，經驗 {2}/{3}）。	➤ Not yet: go when you are at about level {0} (you are at about {1}; experience {2}/{3}). 
 ➤ 還不是時候：練到約 {0} 級再去（你現在約 {1} 級，經驗 {2}/{3}）。先去問問別人，練練功夫。	➤ Not yet: go when you are at about level {0} (you are at about {1}; experience {2}/{3}). Ask others first, and train.
 ➤ 長在{0}的野外；也可以向那一帶行商的人買。	➤ It grows in the open country of {0}; or buy it of a dealer thereabouts.
@@ -4913,7 +4915,6 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「還在？」他問，「水到哪裡？」你拿手比了比。他看著你的手，一直看，好像上面真的有水。然後他把鐵環解下來給你：「拿去。船，我自己有辦法。」	"Still there?" he asks. "How high is the water?" You show him with your hand. He keeps looking at the hand, as if there were really water at it. Then he gives you the ring. "Take it. As for a boat, I shall find one."
 「還差十根。」他看著你，「木頭也可以。你幫我找十根木頭來好不好？要直的。那個將軍的槍，就是很直很直的。」	"There are ten more to do." He looks at you. "Wood will do, too. Will you get me ten pieces? Straight ones. That general's spear was so very straight."
 「還我河山。我不怕死，只恨十年功夫，毀在自己人手裡。」	"To win back our rivers and mountains. I'm not afraid to die. I only hate that ten years' work was ruined by our own side."
-「還早。」老人說，「先把下面的路走完，經驗到一百五十萬，再上來找我。那句話，我等你答。」	"Too early," says the old man. "Finish the road below first, and come back up when you have 1,500,000 experience. I'll wait for your answer."
 「還早。」老人說，「武功練到了頂（宗師，經驗三十萬），再上來找我。那一場，我給你留著。」	"It is too early," says the old man. "When you have come to the top of what there is to learn (a grandmaster, 300,000 experience), come up and see me. I am keeping that bout for you."
 「還是亮的？」土地公笑得鬍子都翹起來，「那就好。珠子亮，就是他還走得動。」	"Still bright?" The local god smiles until his beard sticks out. "That's good. If the pearl's bright he can still walk."
 「還是請別人吧。」把匣子推回去	"Give it to somebody else." Push it back
@@ -4961,6 +4962,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 「那個黑黑矮矮的，帶著兩個公人，跑得氣都喘不過來，跳上船就謝天謝地。我在岸上喊：『別坐那條！』風大，沒有聽見。」婆婆把茶碗擦了擦，「後來上頭搖來一條快船，兩邊一對，船火兒就跪下了，說，不知道是哥哥。你說巧不巧。我看，他那晚的茶錢，都是撿來的命。」	"A short dark one, with two guards, came running, quite out of breath, and jumped aboard, and thanked heaven. 'Not that one!' I called from the bank. The wind was high, and he didn't hear." She wipes a bowl. "Then down came a fast boat, and they found out who was who; and the boatman knelt, and hadn't known that it was his brother. What a chance. I'd say that all his tea since then he has had for nothing."
 「那六個賊，名字都怪：眼看喜，耳聽怒，鼻嗅愛，舌嘗思……還有兩個，我老糊塗了。」老婦說，「猴子一棒一個，都打死了。長老怪他。其實哪裡打得死？你看，昨天又有人在路上碰見。」	"Those six thieves had such odd names: Eye That Sees And Is Glad, Ear That Hears And Is Angry, Nose That Smells And Loves, Tongue That Tastes And Longs ... and two more; I'm getting old," says the old woman. "The monkey killed them, one stroke each, and the monk blamed him. But can they be killed? Look, somebody met them on the road only yesterday."
 「那副枷給他一扭，斷成兩半，掉在河裡。」漁人說，「我撈了三年，網破了七次，都是它勾的。這麼好的木頭，沉在水裡，也不爛，也不浮。像還在鎖著什麼。」	"He gave that cangue one twist, and it broke in two, and fell in the river," says the fisherman. "I've fished here for three years, and torn my net seven times, and always on that. It's good wood. It lies on the bottom, and won't rot, and won't float. As if it still had hold of somebody."
+「那句話，你什麼時候答都可以。」老人說，「有人走了一輩子才上來，有人剛睡醒就上來。早上來，不是錯，只是疼一點。」	"You may answer that question whenever you like," the old man says. "Some walk all their lives before they come up here, and some come up as soon as they are awake. To come early is no mistake. It only hurts a little more."
 「那塊玉缺一個角，補了金子。你知道是誰扔的嗎？」曹皇后問，「從前王莽來要，他自己的姑媽，也是把它扔在地上。兩百年後，我扔了第二次。扔的都是女人，扔的都是自己娘家的人來要。」	"That jade wants a corner, and it's mended with gold. Do you know who threw it?" asks Empress Cao. "Wang Mang came for it, and his own aunt flung it on the floor. Two hundred years later I flung it again. Both times it was a woman; and both times it was her own family who had come for it."
 「那天一個黑矮的客人喝醉了，在牆上題了一首詩，說什麼『他時若遂凌雲志，敢笑黃巢不丈夫』。後來聽說是鄆城的宋押司，被抓去要砍頭哩。」	'One day a short dark guest got drunk and wrote a poem on the wall, something about daring to laugh that Huang Chao was no man, if he ever had his way. They say it was Clerk Song of Yuncheng, and he's been taken to be beheaded.'
 「那天七十六個人，各拿各的樂器，沒有一個人出錯。」遲衡山說，「祭完，鎖進櫃裡，說明年再用。明年，有人做官去了；後年，有人死了。鑰匙還在我這裡，我沒有開過。我怕一開，裡面也沒有聲音了。」	"There were seventy-six that day, each with his instrument, and not one went wrong," says Chi Hengshan. "Afterwards we locked them up in a cupboard, for next year. And next year some had gone to their posts; and the year after some were dead. I still have the key. I've never opened it. I was afraid that there might be no sound in them any more."
@@ -8999,6 +9001,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 仙鶴飛過你頭頂，慢了一慢，讓出旁邊一個位置，見你不跟上，才又往前去了。	The cranes pass over your head and slow a little, and leave a place open beside them. When they see that you are not coming, they fly on.
 代州的五台山，五座山峰圍成一圈。	Mount Wutai in Daizhou, five peaks in a ring.
 令箭	arrows
+以你現在的本事，可以去了。	You are up to it now.
 以你現在的樣子，這幾位也許肯收你：	As you are now, these might take you in:
 以你的內功，真元最多到 {0}，內功也要跟著練。	Your inner power will carry it to {0} and no further, so train that as well.
 以你的經驗，功夫最高可以練到 {0} 級：{1}。	Your experience allows skills up to level {0}: {1}. 
@@ -18685,6 +18688,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 差役道：「展爺、盧大爺他們都封了校尉，連白五爺也在這裡掛了名。」	He says: 'Zhan Zhao, Lu Fang and the others were all made officers. Even Fifth Master Bai's name is on the roll here.'
 差役道：「有人看見他夜裡在瓦子裡轉悠。他輕功極好，水性卻稀鬆。你要動手，可別叫他上了房！」	The runner says: 'He's been seen at night, prowling the pleasure ground. His lightness is very fine. If you take him on, don't let him get to the roofs!'
 差役遞給你一盞燈籠：「夜裡州橋最雜，扒手、醉漢、潑皮都有。你去站一班，不用動手，燈籠亮著，他們就不敢了。」	The runner hands you a lantern: 'The Zhou Bridge is the worst at night: pickpockets, drunks, toughs. Stand a watch there. No need to lay hands on anyone. While the lantern's lit they won't dare.'
+差得太遠，多半要吃大虧。要去也可以。	That is much too far: you will most likely come off badly. You may still go.
 差票	warrant
 已收到	Received
 已經不白了。胸口一塊地方是乾淨的，那裡抱過一個孩子。	It is not white any more. One place on the breast is clean, where a child was held.
@@ -22690,6 +22694,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 會做	Will do
 會在新分頁打開，那裡才記得住你的進度。玩過的人，也從這裡回去。	It opens in a new tab, where your progress is remembered. If you have played before, this is the way back too.
 會打的、有手藝的，差不多都收徒弟。走到他面前，按「拜師…」，先看看他教什麼、要什麼。想學某一門，到「哪裡學…」找人。	Almost everybody who can fight, or has a craft, takes disciples. Go up to one, and tap "Become a disciple…", and see first what is taught and what is asked. To learn one particular art look under "Where to learn…".
+會有點吃力。要去也可以。	It will be hard going. You may still go.
 會水性的人，夜裡下到烏雞國御花園的井裡去，別出聲	One who can swim must go down by night, without a sound, into the garden well of Wuji
 會法術的都打完走了。泥還在。	Those who have magic fought it out and went away. The mud's still here.
 會老。他們只是不數。你數了，一年就是一年；不數，今天就是今天。	They do. They just don't count. If you count, a year's a year. If you don't, today is today.
@@ -26953,6 +26958,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 現在只有繁體中文。之後加入其他語言，就可以在這裡切換。	Only Traditional Chinese for now. When other languages are added, you can switch here.
 現在學不了	Not for now
 現在就動手	Do it now
+現在就去・	Go now: 
 現在是{0}。{1}{2}	It is now {0}.{1}{2}
 現在是晚上，四周黑沉沉的。	It is night, and all around is dark.
 現在沒有要去的地方。	There's nowhere you need to go right now.
@@ -27670,6 +27676,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 直抵黃龍	straight to Yellow Dragon
 直拳	Jab
 直挺挺的，很驕傲。可是樹根很深，是真的在這裡長了一百年。	Straight, and very proud. But its roots go deep; it has truly grown here for a hundred years.
+直接去最後一步…	Straight to the last step…
 直接問，她不敢認	Asked outright, she dares not own it
 直接打字就是在 chat 說話；指令前面加 /	Type to talk on chat; put / before a command
 直接說，想看看他的左肩	Say outright that you'd like to see his left shoulder
@@ -27757,6 +27764,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 看善繼的臉	Look at Shanji's face
 看四周	Look around
 看土山上那個人	Watch the man on the hillock
+看地圖	See the map
 看坑底	Look at the bottom
 看坡上的草	Look at the grass on the slope
 看場子中間	See the middle
@@ -29668,6 +29676,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 紂王見子牙會降妖，封他為下大夫，叫他監造鹿臺。子牙說鹿臺勞民傷財，直言勸諫，紂王大怒要拿他問罪。子牙跳入水中借水遁走了。妻子馬氏嫌他沒出息，寫了休書離他而去。	Seeing that Ziya could quell demons, the king made him a minister and set him to build the Deer Tower. Ziya said the tower would ruin the people and told the king so to his face; the king in his rage ordered him seized, and Ziya leapt into the water and escaped by water-magic. His wife Ma, disgusted at his failures, divorced him.
 紂王身邊最後一個太監朱昇	Zhu Sheng, the last eunuch at the side of King Zhou
 紂王集結大軍在牧野迎戰，兵卒多是被迫從軍的奴隸，臨陣倒戈。商軍大潰，血流漂杵。周兵直逼朝歌城下。	The tyrant gathered a vast army at Muye, but his soldiers were mostly slaves forced to fight, and they turned their spears at the front. The Shang host broke, blood flowed till the pestles floated, and the Zhou army came up beneath the walls of the capital.
+約 {0} 級去才合適（現在約 {1} 級）	suits about level {0} (now {1})
 紅	red
 紅品	red
 紅孩兒	Red Boy
@@ -38643,6 +38652,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （任務「{0}」：攻下來了！剩下 {1} 名兵丁。可以回去交差了）	(Quest "{0}": taken! {1} soldiers left. You can go back and report)
 （任務「{0}」：辦成了，可以回去交差了）	(Quest "{0}": done; you can go back and report)
 （低吼一聲，擋在你身前。）	(Growls low and stands before you.)
+（你問過 {0} 個人「這一生，為的是什麼」。不到 {1} 個，最後那一戰，他們會一齊上，一定打不過。）	(You have asked {0} people what their life was for. With fewer than {1}, they all come at once in the last fight, and it cannot be won.)
 （你對符紋多懂了一些。有回應的地方 {0}/{1}）	(You understand sigils a little better. Places that have answered: {0}/{1})
 （你對符紋多懂了一些。潛能 +{0}，有回應的地方 {1}/{2}）	(You understand sigils a little better. Potential +{0}. Places that have answered: {1}/{2})
 （你已是{0}）	(You are now: {0})
@@ -38679,6 +38689,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （對{0}傷害 +{1}%，約 {2} 分鐘）	({1}% more harm to {0}, for about {2} minutes)
 （就是這裡了。任務「{0}」：{1}）	(This is the place. Quest "{0}": {1})
 （山野圖誌：第 {0} 種。經驗 +{1}，潛能 +{2}）	(Book of Wild Things: number {0}. Experience +{1}, potential +{2})
+（差距：這件事約 {0} 級的人去才合適，你現在約 {1} 級。{2}）	(The gap: this suits one of about level {0}, and you are at about {1}. {2})
 （已出師）	 (finished)
 （已有 {0}）	 (you have {0})
 （帶得動兵的人，可以攻城、守關、火燒連營。）	(Those who can lead men may storm towns, hold passes, and set a fleet on fire.)
@@ -38722,6 +38733,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （登基第 {0} 天。歲入 {1} 存進了錢莊。）	(Day {0} of your reign. Revenue of {1} deposited at the bank.)
 （看你一身功夫，貴 {0}%）	 (sees a fighter: {0}% dearer)
 （穿著）	 (worn)
+（約 {0} 級去才合適，想早去也可以。）	(It suits one of about level {0}. You may go earlier if you like.)
 （紅著眼，從旁邊竄了出來！）	(Red-eyed, it darts in from the side!)
 （經聲不停，還站著的徒弟，氣力慢慢回來。先請唐三藏停下來，或者趕快分出勝負。）	(The chanting goes on, and those disciples still standing slowly get their strength back. Make Tang Sanzang stop first, or settle it quickly.)
 （經驗要 {0}）	(takes {0} experience)
@@ -38759,6 +38771,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 （辦好 {0}/{1}，全部辦好，這一回才算完成）	 ({0}/{1} done; the chapter is complete when all are)
 （這一仗不照「{0}」的規矩，「{1}」不算辦成。）	(That fight did not keep to the {0} terms, so "{1}" is not done.)
 （這一招$n已經見過，有了防備）	($n has seen this one, and is ready for it)
+（這件事做成了，你就換了一個身份，所以要有資格：經驗 {0}，約 {1} 級。）	(This would make somebody else of you, and so you must be fit for it: experience {0}, about level {1}.)
 （這份人情，記在你的俠名上了。正邪 −{0}）	(This favour is charged to your name for gallantry. Righteousness −{0})
 （這是《{0}》「{1}」那一回。）	(This is the chapter "{1}" of {0}.)
 （這是夢，輸贏都不要緊。下面三個是你的絕招，按一個試試。想跳過，按「醒來」。）	(This is a dream, and it doesn't matter who wins. The three below are your special moves. Try one. To skip all this, tap "Wake up".)
@@ -38787,6 +38800,7 @@ score 會顯示你的功名和官職。	score shows your rank, title and posts.
 ，可以回去交差了	; you can go back and report
 ，回 {0} 氣	, restoring {0} Health
 ，定住敵人 {0} 招	, binding the enemy for {0} blows
+，差得很遠	, a long way off
 ，有做完可交差的（✓）	, some done and ready to report (✓)
 ，江湖朋友叫我一聲{0}	; friends in the jianghu call me {0}
 ，燒傷敵人 {0} 氣	, burning the enemy for {0} Health

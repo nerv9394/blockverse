@@ -113,9 +113,18 @@ test("nothing is asked of one it means nothing to: the questions wait for their 
   for (const lv of [10, 30, 45, 170]) assert.equal(levelAt(expAt(lv)), lv);
   const { g, p, m } = hero(2_700); m.quests = { ...(m.quests ?? {}), done: {} }; for (const s of steps.slice(0, at("ask-wu"))) pass(m, s);
   assert.equal(mainNow(p).step.id, "ask-wu"); assert.equal(levelAt(mainNow(p).short), 45); assert.equal(mainNext(p), undefined);
-  const ways = mainWays(g, p, 8); assert.ok(ways.length >= 3); assert.ok(ways.every((w) => !w.ask && fitLevel(w.quest) <= 30)); assert.equal(mainWith(g, p, "mozhenpo"), undefined);
+  const ways = mainWays(g, p, 8); assert.ok(ways.length >= 3); assert.ok(ways.every((w) => !w.ask && fitLevel(w.quest) <= 30)); assert.equal(mainWith(g, p, "mozhenpo").is, "open", "though he may go to her now");
   // each step a little further on than the last
   let last = 0; for (const s of steps) { const need = Math.max(s.lv ?? 0, "quest" in s.want ? levelAt(C.quests.get(s.want.quest).minExp ?? 0) : 0); if (!need) continue; assert.ok(need >= last, `${s.id}: ${need} after ${last}`); last = need; }
   for (const [exp, top] of [[800, 20], [2_700, 30], [6_400, 40]]) { const h = hero(exp); for (const r of rumours(h.g, h.p, 40)) assert.ok(fitLevel(r.quest) <= top, r.quest.id); }
   assert.ok(fitLevel(C.quests.get("cs-zaisannian")) >= 50);
+});
+
+test("no order and no level is asked of anybody: one just born may go to any chapter, and to the last step, and is warned", async () => {
+  const { gapWarn } = await import("../dist/shared/rules/level.js"), { LAST_LIVES } = await import("../dist/shared/data/laststep.js").then((x) => (x.LAST_LIVES ? x : import("../dist/shared/rules/laststep.js")));
+  for (const s of C.main.list()) { if (!("quest" in s.want)) continue; const q = C.quests.get(s.want.quest); if (C.thread.get(q.id)?.hou || q.guide !== undefined) continue;
+    const { g, p, m } = hero(0), n = g.npcs.get(q.giver); m.quests = { done: {} }; p.x = n.x; p.y = n.y; if (C.npcs.get(q.giver).night !== undefined) continue;
+    assert.ok(g.questOpen(p, q), q.id); const warn = gapWarn(p, q); assert.match(warn, /差得太遠/, q.id); assert.equal(g.wouldTake(p, C.npcs.get(q.giver), askWord(q))?.id, q.id);
+    const r = g.apply({ type: "ask", player: "p", target: C.npcs.get(q.giver).name, topic: askWord(q) }, 0); assert.ok(m.quests.list.some((x) => x.id === q.id), q.id); assert.ok(r.message.includes(warn), q.id); }
+  const { p, m } = hero(3_000_000), last = C.quests.get("meng-zai"); assert.match(gapWarn(p, last), /一齊上/); m.lives = ALL_LIVES.slice(0, LAST_LIVES + 1).map(([k, n]) => `${k}/${n}`); assert.equal(gapWarn(p, last), "");
 });

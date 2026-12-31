@@ -1483,6 +1483,7 @@ export const BOOKS: SagaDef[] = [
  },
  {
   id: "baishe",
+  lv: 45,
   name: "白蛇傳",
   intro: "西湖邊的故事，說的人多了，結局就有好幾個。有人說她壓在塔下，有人說塔倒了。我們照最老的那幾種說，剩下的，你自己去看。",
   tales: true,
@@ -1722,6 +1723,7 @@ export const BOOKS: SagaDef[] = [
  },
  {
   id: "dongyou",
+  lv: 50,
   name: "東遊記",
   intro: "八個人，有老有少，有男有女，有將軍有乞丐，有國舅有村姑。他們本來誰也不認識誰，後來一起過了一次海。",
   tales: true,

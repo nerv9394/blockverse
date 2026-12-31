@@ -31,6 +31,8 @@ export interface SagaDef {
   id: string;
   /** The book's name, as players ask for it. */
   name: string;
+  /** The level its errands are spoken of from (rules/level.ts); it may be read at any. */
+  lv?: number;
   /** A gathering of separate tales, or a short book: listed after the five long ones. */
   tales?: boolean;
   /** Read at the storyteller when one begins. */
@@ -369,7 +371,7 @@ export const SAGAS: SagaDef[] = [
     ],
   },
   {
-    id: "xiyou", name: "西遊記",
+    id: "xiyou", lv: 50, name: "西遊記",
     intro: "東勝神洲傲來國海外有座花果山，山頂一塊仙石，吸收天地精華，迸出一隻石猴。這部書從他說起，說到他拜師、鬧天宮、被壓五行山，再保唐僧西天取經，九九八十一難，直到靈山。",
     chapters: [
       { room: "hg_path", quests: ["xya-xianshi"], people: ["huaguo-xiaoyao"], title: "仙石孕猴",
@@ -546,7 +548,7 @@ export const SAGAS: SagaDef[] = [
     ],
   },
   {
-    id: "fengshen", name: "封神演義",
+    id: "fengshen", lv: 50, name: "封神演義",
     intro: "商朝末年，紂王無道，寵信妲己。天上定下封神榜，闡教、截教的仙人捲入人間的興亡，姜子牙奉師命下山輔佐周室。這部書從紂王女媧宮進香說起，說到武王伐紂、姜子牙封神。",
     chapters: [
       { room: "nw_gong", quests: ["fs-xiqiang"], people: ["nvwa-tongzi", "nvwa-miaozhu"], title: "女媧宮題詩",

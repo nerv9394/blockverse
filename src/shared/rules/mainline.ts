@@ -9,7 +9,9 @@ import { earnExp } from "../martial.js";
 import { QUEST_MAX, actives, type QuestDef } from "../quests.js";
 import { clockAt } from "../time.js";
 import { gapOf } from "./party.js";
+import { expAt, levelAt, levelOf } from "./level.js";
 import { rumours, type Rumour } from "./rumour.js";
+export { levelAt, levelOf } from "./level.js";
 import { teachersOf } from "./school.js";
 
 /** So many people one has asked in their last hour. */
@@ -28,28 +30,23 @@ export interface MainNow { step: MainStep; part: MainPart; /** The errand it ask
 /** The step one is at; none when all is done (or one is not born). It is worked out from what one has done, so an old character finds his place. */
 export function mainNow(p: Player): MainNow | undefined {
   const m = p.martial, step = m && C.main.list().find((s) => !mainMet(p, s)); if (!m || !step) return undefined;
-  const part = C.parts.get(step.part)!, w = step.want;
-  if ("quest" in w) { const quest = C.quests.get(w.quest); return { step, part, quest, held: actives(m.quests).some((x) => x.id === w.quest), ...(quest && m.exp < (quest.minExp ?? 0) ? { short: quest.minExp } : {}) }; }
-  if ("lives" in w) return { step, part, have: askedOf(p), of: w.lives };
-  return "volume" in w ? { step, part, have: linesOf(p, w.volume), of: w.count } : { step, part };
-}
-/** The level an art may reach with so much 經驗 (martial.ts, `canRaise`): what a player means by 「我 30 級」. */
-export const levelAt = (exp: number): number => { let l = Math.floor(Math.cbrt(exp * 10)); while (Math.floor((l + 1) ** 3 / 10) <= exp) l++; while (l > 0 && Math.floor(l ** 3 / 10) > exp) l--; return l; };
-const foesOf = (q: QuestDef): string[] => "kill" in q.goal ? [q.goal.kill.npc] : "tale" in q.goal ? q.goal.tale.stages.flatMap((s) => s.choices.flatMap((c) => (c.fight ? [c.fight] : []))) : [];
-/** From which level the main line speaks of the one whose story this is: as his record says, or as the errand wants, and well above that where it comes to blows. */
-export function levelOf(quest: string): number {
-  const own = WORTH[quest]?.lv; if (own) return own;
-  let need = 0; for (let q = C.quests.get(quest), i = 0; q && i < 12; q = q.needs ? C.quests.get(q.needs) : undefined, i++) need = Math.max(need, (q.minExp ?? 0) * (foesOf(q).length ? 1.6 : 1));
-  return Math.max(1, levelAt(Math.ceil(need)));
+  const part = C.parts.get(step.part)!, w = step.want, quest = "quest" in w ? C.quests.get(w.quest) : undefined, held = !!quest && actives(m.quests).some((x) => x.id === quest.id);
+  // (a question means nothing to one who has not lived through what it is about: each step waits for its level)
+  const need = Math.max(quest?.minExp ?? 0, step.lv ? expAt(step.lv) : 0), short = !held && m.exp < need ? { short: need } : {};
+  if ("quest" in w) return { step, part, quest, held, ...short };
+  if ("lives" in w) return { step, part, have: askedOf(p), of: w.lives, ...short };
+  return "volume" in w ? { step, part, have: linesOf(p, w.volume), of: w.count, ...short } : { step, part, ...short };
 }
 /** The next one to be asked, when it is too early for all that are left: his errand's giver, and the level. */
 export function mainNext(p: Player): { npc: string; lv: number } | undefined {
-  const now = mainNow(p), m = p.martial; if (!m || !now || !("volume" in now.step.want)) return undefined; const done = m.quests?.done ?? {};
+  const now = mainNow(p), m = p.martial; if (!m || !now || now.short || !("volume" in now.step.want)) return undefined; const done = m.quests?.done ?? {};
   return C.longlife.get(now.step.want.volume)!.notes.filter((n) => !done[n.quest]).map((n) => ({ npc: C.quests.get(n.quest)!.giver, lv: levelOf(n.quest) })).filter((x) => x.lv > levelAt(m.exp)).sort((a, b) => a.lv - b.lv)[0];
 }
 /** Who can carry it on now, the nearest first: the one of the chapter; or those whose story leaves a line in the volume asked for (in any, while one is not far enough along for the chapter), and, when none of these is within one's strength, those one hears of. */
 export function mainWays(g: Game, p: Player, count = 3): (Rumour & { ask?: string; of?: string })[] {
-  const m = p.martial, now = mainNow(p); if (!m || !now || "master" in now.step.want || "saga" in now.step.want || "lives" in now.step.want || now.held) return [];
+  const m = p.martial, now = mainNow(p); if (!m || !now || "master" in now.step.want || "saga" in now.step.want || ("lives" in now.step.want && !now.short) || now.held) return [];
+  // too early to ask anybody anything: what suits one's own strength
+  if (now.short && !now.quest) return rumours(g, p, count);
   const mine = g.world.places.outside(p.x, p.y), self = g.fighter(p.id), done = m.quests?.done ?? {}, held = new Set(actives(m.quests).map((x) => x.id)), { night } = clockAt(g.time);
   const way = (q: QuestDef | undefined): Rumour | undefined => {
     const s = q && g.npcs.get(q.giver); if (!q || !s || s.dead || held.has(q.id) || m.exp < (q.minExp ?? 0) || !g.questOpen(p, q)) return undefined;
@@ -85,7 +82,7 @@ export function mainTick(g: Game, p: Player): void {
   let exp = 0, pot = 0;
   for (const s of all.slice(from, to)) if (s.reward) { exp += earnExp(m, s.reward.exp); pot += gainPot(m, s.reward.pot); }
   const paid = exp || pot ? "\n" + tr("（主線往前一步：經驗 {0}，潛能 {1}）", exp, pot) : "";
-  g.emit({ to: p.id, text: now ? tr("〔主線　{0}　{1}〕", tr(now.part.name), tr(now.step.name)) + "\n" + mainSay(now.step) + paid : tr("〔主線〕") + "\n" + tr(C.parts.get("done")?.aim ?? ""), scene: true });
+  g.emit({ to: p.id, text: now ? tr("〔主線　{0}　{1}〕", tr(now.part.name), tr(now.step.name)) + "\n" + mainSay(now.step) + (now.short ? "\n" + tr("（練到約 {0} 級再去。）", levelAt(now.short)) : "") + paid : tr("〔主線〕") + "\n" + tr(C.parts.get("done")?.aim ?? ""), scene: true });
   // (the chapter's sign has been told with it: no need to be reminded of it again)
   if (now?.quest && !now.short && !m.threadTold?.includes(now.quest.id)) (m.threadTold ??= []).push(now.quest.id);
 }
@@ -100,7 +97,7 @@ export const askWord = (q: QuestDef): string => (Object.keys(C.npcs.get(q.giver)
 /** How this person stands to the step one is at, told as one speaks to him, so that nobody has to guess whether he has to do with it (owner 2026-12-31: 「所以老婆婆我要問咩？」, 「好似同任務無關 or 已完成」): his errand is still to be taken, by `word` or by the button; or is in hand; or he has been asked. */
 export function mainWith(g: Game, p: Player, npc: string): { now: MainNow; is: "open" | "held" | "done" | "early"; quest: QuestDef; word?: string; ask?: string; of?: string; lv?: number } | undefined {
   const m = p.martial, now = mainNow(p); if (!m || !now || p.dream) return undefined;
-  const notes = "volume" in now.step.want ? C.longlife.get(now.step.want.volume)!.notes : [], mine = (id: string) => (now.quest ? id === now.quest.id : notes.some((n) => { for (let q = C.quests.get(n.quest), i = 0; q && i < 12; q = q.needs ? C.quests.get(q.needs) : undefined, i++) if (q.id === id) return true; return false; }));
+  const notes = "volume" in now.step.want && !now.short ? C.longlife.get(now.step.want.volume)!.notes : [], mine = (id: string) => (now.quest ? id === now.quest.id : notes.some((n) => { for (let q = C.quests.get(n.quest), i = 0; q && i < 12; q = q.needs ? C.quests.get(q.needs) : undefined, i++) if (q.id === id) return true; return false; }));
   const held = actives(m.quests).map((x) => C.quests.get(x.id)).find((q) => q?.giver === npc && mine(q.id)); if (held) return { now, is: "held", quest: held };
   const w = mainWays(g, p, 8).find((r) => r.npc === npc && mine(r.quest.id)); if (w) return { now, is: "open", quest: w.quest, ...(w.quest.askTopic ? { word: askWord(w.quest) } : {}), ...(w.ask ? { ask: w.ask, of: w.of } : {}) };
   const done = notes.map((n) => C.quests.get(n.quest)).find((q) => q?.giver === npc && m.quests?.done[q.id]);

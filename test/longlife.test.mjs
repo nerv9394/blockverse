@@ -75,7 +75,7 @@ test("between the chapters: the thread says where next, at the right time and on
   assert.deepEqual(threadNext(h.p).map((x) => [x.id, x.ready]), [["cs-zaisannian", false]]);
   const reminded = () => { const out = []; for (let i = 0; i < 6; i++) out.push(...(h.act({ type: "tick", n: 1 }).events ?? []).map((e) => e.text).filter((t) => t.includes("半首曲子。"))); return out; };
   assert.equal(reminded().length, 0, "too early");
-  h.m.exp = 8_000; assert.equal(reminded().length, 1); assert.equal(reminded().length, 0, "once only");
+  h.m.exp = 13_000; assert.equal(reminded().length, 1); assert.equal(reminded().length, 0, "once only");
   for (const [end, clue] of [["gei", "三年"], ["tu", "第五招"], ["ban", "一年半"]]) {
     const k = hero(600_000); live(k, "cs-yikouqi", () => true); live(k, "cs-zaisannian", (c) => c.to === "=" + end || typeof c.to === "number");
     if (k.m.quests.ends["cs-zaisannian"] !== end) k.m.quests.ends["cs-zaisannian"] = end;

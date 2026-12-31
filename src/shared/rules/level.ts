@@ -1,0 +1,22 @@
+// 等級: what a player means by 「我 30 級」, and from which level an errand means anything to him (owner 2026-12-31: 「任務太早出現，對只有 30 級的玩家沒意義」).
+import { C } from "../content.js";
+import { WORTH } from "../data/worthit.js";
+import type { QuestDef } from "../quests.js";
+
+/** The level an art may reach with so much 經驗 (martial.ts, `canRaise`): what a player means by 「我 30 級」. */
+export const levelAt = (exp: number): number => { let l = Math.floor(Math.cbrt(exp * 10)); while (Math.floor((l + 1) ** 3 / 10) <= exp) l++; while (l > 0 && Math.floor(l ** 3 / 10) > exp) l--; return l; };
+export const foesOf = (q: QuestDef): string[] => "kill" in q.goal ? [q.goal.kill.npc] : "tale" in q.goal ? q.goal.tale.stages.flatMap((s) => s.choices.flatMap((c) => (c.fight ? [c.fight] : []))) : [];
+/** From which level the main line speaks of the one whose story this is: as his record says, or as the errand wants, and well above that where it comes to blows. */
+export function levelOf(quest: string): number {
+  const own = WORTH[quest]?.lv; if (own) return own;
+  let need = 0; for (let q = C.quests.get(quest), i = 0; q && i < 12; q = q.needs ? C.quests.get(q.needs) : undefined, i++) need = Math.max(need, (q.minExp ?? 0) * (foesOf(q).length ? 1.6 : 1));
+  return Math.max(1, levelAt(Math.ceil(need)));
+}
+/** The least 經驗 of a level. */
+export const expAt = (lv: number): number => Math.ceil(lv ** 3 / 10);
+let floors: Map<string, number> | undefined;
+/** The level an errand is spoken of from: its own, or that of the book it belongs to (`SagaDef.lv`: tales of immortals are not for one who has just learnt to stand). It may be taken earlier by whoever finds it himself. */
+export function fitLevel(q: QuestDef): number {
+  if (!floors) { floors = new Map(); for (const s of C.sagas.list()) if (s.lv) for (const c of s.chapters) for (const id of c.quests ?? []) floors.set(id, Math.min(s.lv, floors.get(id) ?? s.lv)); }
+  return Math.max(levelOf(q.id), floors.get(q.id) ?? 1);
+}

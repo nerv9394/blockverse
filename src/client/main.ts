@@ -1338,7 +1338,7 @@ function mainWord(a: NonNullable<typeof mainAt>): string {
   const { now, to } = a, go = to ? tr("去找{0}，{1}", to.name, bearing(to.x, to.y)) : "";
   if (a.guide) return a.guide.name;
   if (now.held) return tr("「{0}」正在辦", now.quest!.name);
-  if (now.short) return tr("經驗 {0}/{1}", me().martial!.exp, now.short) + (go ? tr("，") + go : "");
+  if (now.short) return tr("練到約 {0} 級再去（現在約 {1} 級）", levelAt(now.short), levelAt(me().martial!.exp));
   const early = now.of && !a.ways.some((r) => r.ask) ? mainNext(me()) : undefined; if (early) return tr("問過 {0}/{1} 個人", now.have, now.of!) + tr("，") + tr("練到約 {0} 級再去（現在約 {1} 級）", early.lv, levelAt(me().martial!.exp));
   const there = to && !to.npc ? tr("去{0}，{1}", to.name, bearing(to.x, to.y)) : go;
   // one of those asked for is in hand: that, and not somebody else
@@ -1364,7 +1364,7 @@ function mainPage(): void {
   const whys = ways.map((r) => (r.ask ? "\n" + tr("問{0}：「{1}」", C.npcs.get(r.of ?? r.npc)!.name, tr(r.ask)) : "")).join("");
   const next = guide ? tr("➤ 眼前先做「{0}」。", guide.name)
     : now.held ? tr("➤ 「{0}」：{1}", q!.name, game.goalOf(q!, actives(m.quests).find((x) => x.id === q!.id)!.progress, m)) + placeOf(q!)
-    : now.short ? tr("➤ 還不是時候：練到約 {0} 級再去（你現在約 {1} 級，經驗 {2}/{3}）。先去問問別人，練練功夫。", levelAt(now.short), lv, m.exp, now.short) + whys
+    : now.short ? tr("➤ 還不是時候：練到約 {0} 級再去（你現在約 {1} 級，經驗 {2}/{3}）。", levelAt(now.short), lv, m.exp, now.short) + (whys ? "\n" + tr("這段日子，先問問別人：") + whys : tr("先去練功夫、走江湖。這幾件事，你現在正合適："))
     : "lives" in now.step.want ? tr("➤ 問過 {0}/{1} 個人了。", now.have, now.of) + lifeWord() + (to ? "\n" + tr("➤ 下一站：{0}，座標 {1}（{2}）。", to.name, coordText(to.x, to.y), bearing(to.x, to.y)) : "")
     : now.of ? later ? tr("➤ 下一個要問的是{0}，練到約 {1} 級再去（你現在約 {2} 級）。這裡還有別的事可以做：", C.npcs.get(later.npc)!.name, later.lv, lv) : tr("➤ 每個人都有一句話，你想問他。替他把事辦完，他就答你（{0}/{1}）。", now.have, now.of) + whys
     // (where, and then why: a place alone says nothing of what one is to do there)
@@ -1374,13 +1374,13 @@ function mainPage(): void {
   const chips: Chip[] = [];
   if (guide) { const t = guideTarget(); chips.push(t && !(t.x === p.x && t.y === p.y) ? { label: tr("帶路→{0}", t.name), cls: "primary", onTap: () => { showMain(); leadWay(t); } } : { label: tr("指引"), cls: "primary", onTap: () => run("guide") }); }
   else if (now.held) chips.push({ label: `${q!.name}…`, cls: "primary", onTap: () => questOne(q!.id) });
-  else if ("master" in now.step.want) chips.push(...masters(game, p).slice(0, 4).flatMap((x): Chip[] => { const s = npcSpot(x.n.id); return s ? [{ label: `${x.n.name}${tr("・")}${stepsTo(s) ? tr("{0} 步", stepsTo(s)) : tr("這裡")}`, cls: "primary", onTap: () => { showMain(); if (stepsTo(s) || s.x !== p.x || s.y !== p.y) leadWay(s); else { menuTitle = x.n.name; npcChips(x.n); } } }] : []; }));
-  else if ("saga" in now.step.want || "lives" in now.step.want) {
+  else if (!now.short && "master" in now.step.want) chips.push(...masters(game, p).slice(0, 4).flatMap((x): Chip[] => { const s = npcSpot(x.n.id); return s ? [{ label: `${x.n.name}${tr("・")}${stepsTo(s) ? tr("{0} 步", stepsTo(s)) : tr("這裡")}`, cls: "primary", onTap: () => { showMain(); if (stepsTo(s) || s.x !== p.x || s.y !== p.y) leadWay(s); else { menuTitle = x.n.name; npcChips(x.n); } } }] : []; }));
+  else if (!now.short && ("saga" in now.step.want || "lives" in now.step.want)) {
     const books = Object.keys(m.sagas ?? {}).some((id) => C.sagas.has(id)), l = "lives" in now.step.want ? nextLife() : undefined, t = C.npcs.list().find((n) => n.sagas), z = t && npcSpot(t.id);
     if (z && (l ? l.begin : !books)) chips.push(z.x === p.x && z.y === p.y ? { label: tr("話本…"), cls: "primary", onTap: () => openSagas() } : { label: tr("帶路→{0}", t!.name), cls: "primary line", onTap: () => { showMain(); leadWay(z); } });
     if (books && !(l?.begin && z && z.x === p.x && z.y === p.y)) chips.push({ label: tr("話本…"), cls: l?.begin ? "" : "primary", onTap: () => openSagas() });
   }
-  else chips.push(...ways.map((r): Chip => { const n = C.npcs.get(r.npc)!, s = game.npcs.get(r.npc)!; return { label: `${n.name}${tr("・")}${later ? tr(r.quest.name) + tr("・") : ""}${stepsTo(s) ? tr("{0} 步", stepsTo(s)) : tr("這裡")}`, cls: now.short ? "" : "primary", onTap: () => { if (s.x === p.x && s.y === p.y) { menuTitle = n.name; npcChips(n); } else { showMain(); openAtlas(r); } } }; }));
+  else chips.push(...ways.map((r): Chip => { const n = C.npcs.get(r.npc)!, s = game.npcs.get(r.npc)!; return { label: `${n.name}${tr("・")}${later || now.short ? tr(r.quest.name) + tr("・") : ""}${stepsTo(s) ? tr("{0} 步", stepsTo(s)) : tr("這裡")}`, cls: now.short ? "" : "primary", onTap: () => { if (s.x === p.x && s.y === p.y) { menuTitle = n.name; npcChips(n); } else { showMain(); openAtlas(r); } } }; }));
   setChips([...chips, { label: tr("這一步的由來"), onTap: mainWhy }, { label: tr("走過的路"), onTap: mainPast }, back]);
 }
 /** What the step one is at is about, and the aim of it all: a page of its own, so that the main one is only what to do and where. */
@@ -3505,7 +3505,7 @@ function openSagas(id?: string): void {
     const b = document.createElement("button");
     b.className = "note-row";
     b.append(sagaEl("span", "note-head", tr("《{0}》", tr(s.name))),
-      sagaEl("span", "note-status", read === undefined ? tr("未開始") + firstAt(s) : (done >= total ? tr("讀完") : tr("讀過 {0}/{1} 回", done, total)) + tr("・完成 {0} 回", walked(s, read))));
+      sagaEl("span", "note-status", read === undefined ? tr("未開始") + (s.lv ? tr("・宜約 {0} 級起", s.lv) : "") + firstAt(s) : (done >= total ? tr("讀完") : tr("讀過 {0}/{1} 回", done, total)) + tr("・完成 {0} 回", walked(s, read))));
     b.onclick = () => openSagas(s.id);
     body.push(b);
   }

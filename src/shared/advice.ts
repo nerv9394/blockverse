@@ -16,6 +16,7 @@ import type { NpcDef } from "./npcs.js";
 import { actives, closerOf } from "./quests.js";
 import { estimate, gapOf } from "./rules/party.js";
 import { sized } from "./rules/dare.js";
+import { fitLevel, levelAt } from "./rules/level.js";
 import { rumours } from "./rules/rumour.js";
 import { coordsOf } from "./rules/atlas.js";
 import { slotOf } from "./rules/gear.js";
@@ -245,7 +246,7 @@ function aboutMasters(g: Game, p: Player, text: string, ctx: AdviceCtx): Advice 
 export function nearWork(g: Game, p: Player, count = 2): { n: NpcDef; x: number; y: number; quest: string }[] {
   const m = p.martial!, held = new Set(actives(m.quests).map((x) => x.id)), out = new Map<string, { n: NpcDef; x: number; y: number; d: number; quest: string }>();
   for (const q of C.quests.list()) {
-    if (q.askTopic || q.repeat || q.guide !== undefined || held.has(q.id) || m.exp < (q.minExp ?? 0) || out.has(q.giver) || !g.questOpen(p, q)) continue;
+    if (q.askTopic || q.repeat || q.guide !== undefined || held.has(q.id) || m.exp < (q.minExp ?? 0) || out.has(q.giver) || fitLevel(q) > Math.max(levelAt(m.exp), 10) || !g.questOpen(p, q)) continue;
     const s = [...g.npcs.values()].find((x) => x.id === q.giver && !x.dead), n = C.npcs.get(q.giver);
     if (s && n) out.set(q.giver, { n, x: s.x, y: s.y, d: far(p, g, s.x, s.y), quest: q.id });
   }

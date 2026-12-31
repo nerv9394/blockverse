@@ -3898,7 +3898,7 @@ export const QUESTS_MORE: QuestDef[] = [
     reward: { exp: 200, pot: 200 },
   },
   {
-    id: "cs-zaisannian", name: "再三年", giver: "shuyao", askTopic: "送藥|老拳師", minExp: 3000, needs: "cs-yikouqi",
+    id: "cs-zaisannian", name: "再三年", giver: "shuyao", askTopic: "送藥|老拳師", minExp: 12_500, needs: "cs-yikouqi",
     endings: {
       gei: { done: "「他吃了？」「吃了。」「三年後呢？」他問的是自己。窗外有人在咳嗽，咳得很小聲。他站起來，抓了三帖藥，往客店去了。你從沒看過六十歲的人走得這麼快。", reward: { exp: 1_000, pot: 800 } },
       tu: { done: "他聽完，很久沒有出聲。「我從前，」他說，「也有一個師父，跟我說他嫌苦。」他把手腕上的紅繩緊了緊，「你練功是為了什麼，還記得吧？記住了，後面還有人問。」", reward: { exp: 1_200, pot: 1_200, virtue: 15 } },
@@ -4180,7 +4180,7 @@ export const QUESTS_MORE: QuestDef[] = [
   },
   // ---------- 《長生問》, between its chapters (2026-12-23): not needed for going on ----------
   {
-    id: "cs-ping", name: "最後三招", giver: "aping", askTopic: "師父|那套拳", minExp: 10000, needs: "cs-zaisannian",
+    id: "cs-ping", name: "最後三招", giver: "aping", askTopic: "師父|那套拳", minExp: 21_600, needs: "cs-zaisannian",
     endings: {
       yao: { done: "第二天，武館門口多了一雙小鞋，擺得整整齊齊。王教頭說，那孩子天沒亮就來了，先朝東邊鞠了一個躬，才開始打。", reward: { exp: 1_500, pot: 1_200, virtue: 10 } },
       buzhi: { done: "「那我練到頂，就知道了。」他想了想，又說，「要是到那時候也不知道，我來找你。你不要死喔。」", reward: { exp: 1_500, pot: 1_300 } },

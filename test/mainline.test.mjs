@@ -73,7 +73,7 @@ test("whoever the main line sends one to, it says what he has to do with the que
   for (const id of all) { const x = WORTH[id]; assert.ok(x, id); assert.ok(x.ask.length <= 40 && /？$/.test(x.ask) && x.says.length <= 90, `${id}: a question, and an answer of a sentence or three`); for (const t of [x.ask, x.says]) assert.ok(en.get(t), `${id} ${t}`); }
   assert.equal(new Set(all.map((x) => WORTH[x].ask)).size, all.length, "nobody is asked what another is");
   assert.deepEqual(Object.keys(WORTH).filter((x) => !all.includes(x)), []);
-  const { g, p, m } = hero(2_600); m.quests = { ...(m.quests ?? {}), done: {} }; const steps = C.main.list(); for (const s of steps.slice(0, steps.findIndex((x) => x.id === "ask-wu"))) pass(m, s);
+  const { g, p, m } = hero(9_200); m.quests = { ...(m.quests ?? {}), done: {} }; const steps = C.main.list(); for (const s of steps.slice(0, steps.findIndex((x) => x.id === "ask-wu"))) pass(m, s);
   const ways = mainWays(g, p); assert.ok(ways.length && ways.every((w) => w.ask));
 });
 
@@ -82,7 +82,7 @@ test("whoever the main line sends one to can be asked with the word it gives, an
   for (const v of C.longlife.list().filter((x) => vols.has(x.id))) for (const n of v.notes) for (let q = C.quests.get(n.quest); q; q = q.needs && C.quests.get(q.needs)) ids.add(q.id);
   let n = 0; for (const id of ids) { const q = C.quests.get(id); if (!q.askTopic) continue; const w = askWord(q); assert.ok(w && !w.startsWith("~"), id); assert.ok(q.askTopic.split("|").includes(w) || Object.keys(C.npcs.get(q.giver).ask ?? {}).some((k) => k.replace(/^~/, "").split("|").includes(w)), id); n++; }
   assert.ok(n > 40);
-  const { g, p, m } = hero(6_000); m.quests = { ...(m.quests ?? {}), done: {} }; const steps = C.main.list(); for (const s of steps.slice(0, steps.findIndex((x) => x.id === "ask-wu"))) pass(m, s);
+  const { g, p, m } = hero(9_200); m.quests = { ...(m.quests ?? {}), done: {} }; const steps = C.main.list(); for (const s of steps.slice(0, steps.findIndex((x) => x.id === "ask-wu"))) pass(m, s);
   const r = g.world.places.findRoom("wd_well"); p.x = r.x; p.y = r.y; const word = mainAsk(g, p, "mozhenpo"); assert.ok(word);
   g.apply({ type: "ask", player: "p", target: "老婆婆", topic: word }, 0); assert.ok(m.quests.list.some((x) => x.id === "wd-mozhen")); assert.equal(mainAsk(g, p, "mozhenpo"), undefined);
   assert.equal(mainWith(g, p, "mozhenpo").is, "held"); m.quests.list = []; assert.equal(mainWith(g, p, "mozhenpo").is, "open"); assert.ok(mainWith(g, p, "mozhenpo").ask);
@@ -98,7 +98,7 @@ test("no errand keeps one waiting in silence for more than twenty seconds", asyn
 test("the main line speaks of people as one grows: nobody above one's level, and he answers when his errand is done", () => {
   assert.deepEqual([levelAt(0), levelAt(100), levelAt(2_700), levelAt(3_000), levelAt(1e6)], [0, 10, 30, 31, 215].map((x, i) => (i === 0 ? levelAt(0) : x)));
   const steps = C.main.list(), upto = steps.findIndex((x) => x.id === "ask-wu");
-  let last = 0; for (const exp of [150, 420, 900, 2_700, 6_000, 20_000]) {
+  let last = 0; for (const exp of [9_200, 12_500, 20_000, 60_000]) {
     const { g, p, m } = hero(exp); m.quests = { ...(m.quests ?? {}), done: {} }; for (const s of steps.slice(0, upto)) pass(m, s);
     const ways = mainWays(g, p, 20).filter((w) => w.ask); for (const w of ways) { const id = Object.keys(WORTH).find((k) => WORTH[k].ask === w.ask); assert.ok(levelOf(id) <= levelAt(exp), `${exp} ${id}`); }
     assert.ok(ways.length >= last, "more of them, the further one is"); last = ways.length; const nx = mainNext(p); if (nx) assert.ok(nx.lv > levelAt(exp));
@@ -106,4 +106,16 @@ test("the main line speaks of people as one grows: nobody above one's level, and
   assert.ok(levelOf("wz-zhengtu") > 30 && levelOf("jy-dachong") > 45);
   const { g, p, m } = hero(6_000), r = g.world.places.findRoom("wd_well"); p.x = r.x; p.y = r.y; m.quests = { list: [{ id: "wd-mozhen", progress: 1 }], done: {}, ends: {} };
   const said = g.apply({ type: "report", player: "p" }, 0).message; assert.ok(said.includes(WORTH["wd-mozhen"].says)); assert.ok(said.indexOf(WORTH["wd-mozhen"].says) < said.indexOf("繡花針："), "before she is gone");
+});
+
+test("nothing is asked of one it means nothing to: the questions wait for their level, and what is spoken of meanwhile suits him", async () => {
+  const { expAt, fitLevel } = await import("../dist/shared/rules/level.js"), { rumours } = await import("../dist/shared/rules/rumour.js"), steps = C.main.list(), at = (id) => steps.findIndex((x) => x.id === id);
+  for (const lv of [10, 30, 45, 170]) assert.equal(levelAt(expAt(lv)), lv);
+  const { g, p, m } = hero(2_700); m.quests = { ...(m.quests ?? {}), done: {} }; for (const s of steps.slice(0, at("ask-wu"))) pass(m, s);
+  assert.equal(mainNow(p).step.id, "ask-wu"); assert.equal(levelAt(mainNow(p).short), 45); assert.equal(mainNext(p), undefined);
+  const ways = mainWays(g, p, 8); assert.ok(ways.length >= 3); assert.ok(ways.every((w) => !w.ask && fitLevel(w.quest) <= 30)); assert.equal(mainWith(g, p, "mozhenpo"), undefined);
+  // each step a little further on than the last
+  let last = 0; for (const s of steps) { const need = Math.max(s.lv ?? 0, "quest" in s.want ? levelAt(C.quests.get(s.want.quest).minExp ?? 0) : 0); if (!need) continue; assert.ok(need >= last, `${s.id}: ${need} after ${last}`); last = need; }
+  for (const [exp, top] of [[800, 20], [2_700, 30], [6_400, 40]]) { const h = hero(exp); for (const r of rumours(h.g, h.p, 40)) assert.ok(fitLevel(r.quest) <= top, r.quest.id); }
+  assert.ok(fitLevel(C.quests.get("cs-zaisannian")) >= 50);
 });

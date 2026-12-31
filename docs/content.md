@@ -997,3 +997,8 @@ Owner: 「可以玩附加屬性，用符，但什麼屬性要自己畫，畫出�
   night, a word left open, a meal, whom to see first. Done, a fifth of the 經驗 is enough. The refusal and the 拜師 page name it.
 - `teachAfter` stands: an errand done opens his arts without 拜師 and without a place.
 - Screens: 「拜師…」 under 學藝 opens a page first (what he teaches, what he wants); 武功 → 「師父」; 「哪裡學…」 lists those who would have one first.
+
+## 等級 (owner 2026-12-31: 「任務太早出現，對只有 30 級的玩家沒意義」)
+628 of the 795 errands opened below level 40, and all the main line's early questions with them. Now (rules/level.ts):
+- A step of the main line has `lv`: the first questions (練功是為了什麼) wait for level 45, 再三年 50, 臨終一問 55, 最後三招 60, and so on to 110 for 問修道的人. Until then its page says the level and names a few errands that suit one. A new step needs its `lv`, never lower than the one before (tested).
+- `fitLevel(quest)`: what is spoken of (江湖傳聞, 附近有事, the main line meanwhile) is only what suits one's level; a book has its own `lv` (西遊, 封神, 東遊 50, 白蛇 45). Nothing is locked by it: whoever finds such an errand himself may take it.

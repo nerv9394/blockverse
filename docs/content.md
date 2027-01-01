@@ -1042,3 +1042,10 @@ Owner: 「重點係劇情都係得個睇，未好快……會唔會主劇情上�
 - **Six chapters of 長生問 made longer** (2027-01-01): 再三年, 最後三招, 磨鏡, 長凳, 石階, 歸凡 each got two more stages in the middle: something to find out in several places, or a riddle, and somebody in the way, whom one may fight or win over otherwise (`zs-*` in data/oldfoes.ts).
   The new stages stand at the end of `stages` and are entered by `to`, so that a tale begun before keeps its place. 《後來的人》 stays without a fight.
   A part of a story with several places names those that are left, with 座標, on the errand page and the map (`taleRooms`, rules/tale.ts).
+
+## 路上遇人 (2027-01-01; data/wayfarers.ts, rules/wayfarers.ts)
+Owner: 「路上遇人 如果路想打會變得好煩」, then 「可以」 to this:
+- Twenty people by the road. A walk is never stopped and nobody attacks: a line above the buttons (`#wayside`) says who is there, for 40 steps, and 「停下來」 opens his page; who walks on loses nothing and may meet him again later. 「繼續趕路」 takes up the walk where it was broken off.
+- Two or three answers each, neither the wrong one, one of them always free and without a fight. Four would like a friendly bout (trial kind `way`, to half of one's 氣, fitted to one's arts), and take a no.
+- Counted in steps of open country: the first after 150 to 210, then 250 and more, longer with each one met (`WAY_*`). Once each. Two days later or more he may be met in some town and remembers how he was answered.
+- 遊歷錄 → 路人錄 keeps a line of each. State: `Martial.wayside`.

@@ -30,6 +30,7 @@ This file holds the rules. The details are in docs/; read the one you need befor
   pilgrims (more than 40 of the dying must have been asked, or they come all at once and one always loses; the old man himself is 唐僧, told only there), and chooses: 是, the character is wiped away; 否, back to 青石鎮 (data/laststep.ts). A story that touches the theme gets a line in 《長生錄》, and so carries it on.
 - 凡人篇: 《三俠五義》, 唐傳奇, 《水滸傳》, 《三國演義》; 修仙篇: 《西遊記》, 《封神演義》; beasts from 《山海經》; side stories from any
   classical novel, and side errands may cross over. One timeless 江湖, no forced chronology.
+- 路上遇人 (data/wayfarers.ts) never stop a walk and never attack (owner: a fight on the road would be a nuisance).
 - Episodes follow the originals. A two-sided one gets two opposed errands (`against`); 正 and 邪 are two ways, neither the bad one.
 - Stories and riddles never gate progress. Hints, not answers: a hint never spells a riddle out. But whom to ask, with which word, and which chapter to look up are told straight (rules/whom.ts, owner 2026-12-27). An errand whose people tell little of what went before has its story in data/before.ts (tested). Newcomers are helped, the rest is
   for finding out.

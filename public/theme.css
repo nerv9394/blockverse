@@ -523,6 +523,8 @@ body[data-gust] .paint::before { opacity: 1; transition: opacity .8s linear; bac
 .mainline[hidden] { display: none; }
 .mainline b { flex: none; font-weight: 600; padding-left: 9px; border-left: 3px solid var(--ochre); }
 .mainline span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.wayside b { flex: 1 1 auto; min-width: 0; font-weight: 400; line-height: 1.5; padding-block: 2px; text-align: start; border-left-color: var(--jade, var(--ochre)); }
+.wayside span { flex: none; color: var(--ink); font-weight: 600; }
 .mainline::after { content: "›"; flex: none; color: var(--muted); }
 
 /* 一生: what he said of his own life, large; what others said of him after, small under it */

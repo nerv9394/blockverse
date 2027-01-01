@@ -51,6 +51,8 @@ export interface Martial {
   /** 山野圖誌: the wild things one has found (rules/forage.ts), and what is rubbed on the weapon now. */
   wild?: string[];
   oil?: { id: string; left: number };
+  /** 路上遇人 (rules/wayfarers.ts). */
+  wayside?: import("./rules/wayfarers.js").Wayside;
   /** 同宿錄: whom one has met at the places to rest (rules/guests.ts). */
   guests?: string[];
   /** Teachers beside one's own school (`master`), and those one is done with, 出師 (rules/school.ts). */
@@ -180,7 +182,7 @@ export interface Martial {
   lore?: string[];
   endings?: string[];
   redo?: Record<string, number>;
-  trial?: { kind: "tower" | "dabi" | "spar" | "tale" | "night" | "dream" | "melee" | "last" | "past"; npc: string; n: number; quest?: string; /** (last) how many of the four have come in, and when the last did. */ joined?: number; /** (last) all four at once. */ all?: boolean; /** (last) since when nobody strikes, while the fourth tells who he is. */ hush?: number; at?: number; out?: string[] };
+  trial?: { kind: "tower" | "dabi" | "spar" | "tale" | "night" | "dream" | "melee" | "last" | "past" | "way"; npc: string; n: number; quest?: string; /** (last) how many of the four have come in, and when the last did. */ joined?: number; /** (last) all four at once. */ all?: boolean; /** (last) since when nobody strikes, while the fourth tells who he is. */ hush?: number; at?: number; out?: string[] };
   tower?: number;
   /** 混戰台: how often paid today, and how often the last one standing. */
   melee?: { day: number; n: number; won: number };

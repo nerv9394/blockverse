@@ -75,6 +75,8 @@ import { lastHush, lastShort, WU_MAX } from "../shared/rules/laststep.js";
 import { ALL_LIVES, LIFE_ASK, LIVES } from "../shared/data/lives.js";
 import { WORTH } from "../shared/data/worthit.js";
 import { OLD_SELF_ASIDE, OLD_SELF_YIELDS } from "../shared/data/oldself.js";
+import { againText, wayfarer, waysideHere } from "../shared/rules/wayfarers.js";
+import { WAYFARERS } from "../shared/data/wayfarers.js";
 import { FAR, gapWarn, lagWord, wants } from "../shared/rules/level.js";
 import { askWord, mainAsk, mainNow, mainSay, levelAt, mainNext, mainWays, mainWith } from "../shared/rules/mainline.js";
 import { nextRoads, roadsOf } from "../shared/rules/roads.js";
@@ -1360,6 +1362,7 @@ function mainWord(a: NonNullable<typeof mainAt>): string {
   return go;
 }
 function mainBar(): void {
+  wayLine();
   const el = $("mainline"), p = game?.players.get(ME), m = p?.martial, a = !wizard && p?.character && m && !p.dream && !m.fight && !m.battle && !m.night && view !== "chat" ? mainOf() : undefined;
   el.hidden = !a; if (!a) return;
   const [b, s] = [el.querySelector("b")!, el.querySelector("span")!], name = tr("主線・{0}", tr(a.now.step.name)), word = mainWord(a);
@@ -1516,6 +1519,31 @@ function guestPage(x: Guest): void {
   menuTitle = tr(x.who); popNote = guestText(me(), x);
   setChips([...x.ways.map((w, n): Chip => ({ label: tr(w.do), cls: "line", onTap: () => { act({ type: "guest", player: ME, n }); showRoom(true); showMain(); } })), back]);
 }
+/** Who is by the road, above the buttons for as long as one can still turn back to him: a walk that goes by itself does not redraw the page, and nothing is in its way. */
+function wayLine(): void {
+  const el = $("wayside"), p = game?.players.get(ME), m = p?.martial, w = !wizard && p?.character && m && !p.dream && !m.fight && !m.battle && !m.night && !m.trial && view !== "chat" ? waysideHere(m) : undefined;
+  el.hidden = !w; if (!w) return; const said = w.again ? tr("街邊有人叫你：是{0}，你在路上見過的。", tr(w.x.name)) : tr(w.x.seen);
+  if (el.querySelector("b")!.textContent !== said) { el.querySelector("b")!.textContent = said; el.querySelector("span")!.textContent = tr("停下來"); }
+}
+/** 路上遇人: one stops (and so does a walk that goes by itself), hears him, and answers. */
+function wayPage(): void {
+  const m = me().martial!, w = waysideHere(m); if (!w) { out(tr("他已經走遠了。"), "sys"); showRoom(true); return; } const to = walkGoal; stopRepeat(); if (to) walkWas = { x: to.x, y: to.y }; const { x, again } = w;
+  menuTitle = tr(x.name); sheetResult = ""; const go = (n: number) => (): void => { sheetResult = ""; act({ type: "wayside", player: ME, n }); if (me().martial!.trial) { showMain(); return; } wayDone(x, sheetResult); ranAt = menuSeq; };
+  if (again) { popNote = againText(m, x); go(0)(); return; }
+  popNote = tr(x.text); const lacks = (y: (typeof x.ways)[number]): string => (y.item && !me().inventory[y.item] ? tr("（你沒有{0}。）", C.items.get(y.item)!.name) : y.money && m.money < y.money ? tr("（你身上的錢不夠。）") : "");
+  setChips([...x.ways.map((y, n): Chip => ({ label: tr(y.do) + lacks(y), cls: "line", onTap: lacks(y) ? () => undefined : go(n) })), { label: tr("繼續趕路"), cls: "back", onTap: wayOn }]);
+}
+/** Where one was walking to when one stopped for him: 「繼續趕路」 goes on there. */
+let walkWas: { x: number; y: number } | undefined;
+function wayOn(): void { const to = walkWas; walkWas = undefined; showRoom(true); showMain(); const m = me().martial!; if (to && !m.fight && !m.faint) walkTo(to.x, to.y, true); }
+/** What he said last, until it is put away. */
+function wayDone(x: (typeof WAYFARERS)[number], said: string): void { menuTitle = tr(x.name); sheetResult = ""; popNote = said || tr(x.seen); setChips([{ label: tr("繼續趕路"), cls: "back", onTap: wayOn }]); }
+/** 路人錄: those one has met on the road, a line of each. */
+function wayBook(): void {
+  const met = Object.entries(me().martial!.wayside?.met ?? {}).flatMap(([id, v]) => { const x = wayfarer(id); return x ? [{ x, v }] : []; }); menuTitle = tr("遊歷錄・路人錄");
+  popNote = tr("走長路的時候，路邊遇見的人：{0}/{1}。說過話的，過些日子也許會在哪個鎮上再碰見。", met.length, WAYFARERS.length) + met.map(({ x, v }) => "\n" + tr("・{0}：{1}", tr(x.name), tr(x.line)) + (v[2] ? tr("（後來又見過一面）") : "")).join("");
+  setChips([subBack(() => roadChips())]);
+}
 /** 同宿錄: those one has met, a line of each. */
 function guestBook(): void {
   const met = me().martial!.guests ?? []; menuTitle = tr("遊歷錄・同宿錄");
@@ -1548,7 +1576,7 @@ function roadChips(page?: "been" | "left"): void {
   const next = nextRoads(game, me(), 3, all), left = been.reduce((n, r) => n + r.stories - r.done, 0);
   popNote = tr("遊歷錄裡記了 {0} 處地方，天下一共 {1} 處。每記一處新地方都長見識，越遠越多。", been.length, all.length)
     + (next.length ? "\n\n" + tr("聽趕路的人說，還有這些地方你沒記過（你在 {0}）：", here) + next.map((r) => "\n" + tr("・{0}，座標 {1}", bearing(r.x, r.y), coordText(r.x, r.y))).join("") : "\n\n" + tr("天下的路，你都走過了。"));
-  setChips([{ label: tr("走過的地方　{0}", been.length), cls: "line", onTap: () => roadChips("been") }, { label: tr("故事未完的地方　{0}", left), cls: "line", onTap: () => roadChips("left") }, { label: tr("山野圖誌　{0}/{1}", me().martial!.wild?.length ?? 0, WILD_ITEMS.length), cls: "line", onTap: wildChips }, { label: tr("同宿錄　{0}/{1}", me().martial!.guests?.length ?? 0, GUESTS.length), cls: "line", onTap: guestBook }, ...(nearRest ? [{ label: tr("走到最近的歇腳處：{0}（{1}）", nearRest.name, bearing(nearRest.x, nearRest.y)), cls: "line", onTap: () => { walkTo(nearRest.x, nearRest.y, true); showMain(); } }] : []), subBack(questChips)]);
+  setChips([{ label: tr("走過的地方　{0}", been.length), cls: "line", onTap: () => roadChips("been") }, { label: tr("故事未完的地方　{0}", left), cls: "line", onTap: () => roadChips("left") }, { label: tr("山野圖誌　{0}/{1}", me().martial!.wild?.length ?? 0, WILD_ITEMS.length), cls: "line", onTap: wildChips }, { label: tr("路人錄　{0}/{1}", Object.keys(me().martial!.wayside?.met ?? {}).length, WAYFARERS.length), cls: "line", onTap: wayBook }, { label: tr("同宿錄　{0}/{1}", me().martial!.guests?.length ?? 0, GUESTS.length), cls: "line", onTap: guestBook }, ...(nearRest ? [{ label: tr("走到最近的歇腳處：{0}（{1}）", nearRest.name, bearing(nearRest.x, nearRest.y)), cls: "line", onTap: () => { walkTo(nearRest.x, nearRest.y, true); showMain(); } }] : []), subBack(questChips)]);
 }
 /** 江湖傳聞: a few untold stories that suit you, who to see and where. */
 function rumourChips(): void {
@@ -1951,6 +1979,7 @@ function showEvents(events: GameEvent[] | undefined): void {
     if (e.side && !e.blow && !e.art && duel) { const { text, side } = e; afterBlows(() => outBlow(text, side)); continue; }
     if (e.side) { outBlow(e.text, e.side, e.art); shout(e); continue; }
     if (e.scene && e.to === ME) { out(e.text, "good tale"); continue; }
+    if (e.way && e.to === ME) { const said = e.text, x = wayfarer(e.way); out(said, "good tale"); if (x) afterBlows(() => wayDone(x, said)); continue; }
     if (e.life && e.to === ME) { const s = C.sagas.get(e.life.id), { ch } = e.life; out(e.text, "good tale"); const said = e.text; if (s) afterBlows(() => lifePage(s, ch, 1, -1, [], [], said)); continue; }
     if (e.saga && e.to === ME) { if (e.text) out(e.text, "good"); readSaga(e.saga.id, e.saga.ch, true); continue; }
     if (e.pending) { pendOn(e.text); continue; }
@@ -4956,6 +4985,7 @@ function layoutNav(): void {
   drawMap();
   placePopup();
 }
+$("wayside").onclick = () => wayPage();
 $("mainline").onclick = () => { if (!$("popup").hidden && menuTitle === tr("主線")) showMain(); else mainPage(); };
 $("sideBtn").onclick = () => { mapOn = !mapOn; try { localStorage.setItem("blockverse.mapside", mapOn ? "on" : "off"); } catch { /* ignore */ } showMain(); };
 $("padBtn").onclick = () => { padOn = !padOn; try { localStorage.setItem("blockverse.pad", padOn ? "on" : "off"); } catch { /* ignore */ } showMain(); };

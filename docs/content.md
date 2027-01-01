@@ -1054,3 +1054,7 @@ Owner: 「路上遇人 如果路想打會變得好煩」, then 「可以」 to t
 Below level 60 hardly a tale had a fight in it. Seventeen of them, where somebody stood in the way already, have one more way: to fight him (the other ways stay as they were, and a bout lost may be tried again). They are laid over the errands by `alsoBout` in content.ts, after the choices written there, so a tale begun before keeps its place.
 Bouts: 35 to 80 % at the errand's own 經驗 (`node tools/bouts.mjs`); the four for newcomers are easy. To add another: one record in `ALSO`, one fighter in `ALSO_FOES`, and the English.
 What is said after a bout of a story (won or lost) has a page of its own until it is put away (`GameEvent.told`): it used to be lost between the blows.
+
+## 迷題改寫 (2027-01-01; data/reworked.ts)
+Nearly half of all errands were 「go there and say the word」 (379 of 793), and in 《三俠五義》 one chapter after another. Sixteen of its `sx-*` errands are now tales, each its own idea: who stands where, which of the carpenters, what three old women say, the drum beaten for him or by him, which wooden figure, a boundary pole moved by a flood, a child who asks, a cat's mew, what to write on the pillar, three ways the lanterns run, what to do with a lamp, a boat that leaks, whom the Five Rats hurt, a dog and a lock, clean hands.
+Giver, words of thanks and pay stay as they were; `rework` lays the new goal over the record in data/quests.ts. Words that are the point of a scene are left to be said (寇珠, 威武, 鍘, 站住, 費七). `zx-*` are their fighters. Next where they stand thick: 《封神演義》, 三言二拍, 《聊齋誌異》.

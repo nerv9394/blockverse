@@ -42,6 +42,10 @@ export interface TaleChoice {
   bare?: boolean;
   /** Lying down to sleep here does it too (the pillow of 黃粱一夢). */
   bed?: boolean;
+  /** Only in a borrowed shape (變化). */
+  guise?: boolean;
+  /** It takes one to this room (through the waterfall). */
+  moveTo?: string;
   /** No button: it is done by saying one of these words there (a riddle, answered in one's own words; `do` is only its name for the tools). Clues are never asked for. */
   says?: string[];
   /** Only for one who ended an earlier tale this way. */
@@ -200,6 +204,7 @@ export function taleTick(g: Game, p: Player): void {
 export function choiceLacks(m: NonNullable<Player["martial"]>, c: TaleChoice): string | undefined {
   if (c.skill && artOrLevel(m, c.skill.id) < c.skill.level) return tr("要{0} {1} 級", C.skills.get(c.skill.id)?.name ?? "", c.skill.level);
   if (c.money && m.money < c.money) return tr("錢不夠，要 {0}", formatMoney(c.money));
+  if (c.guise && !m.guise) return tr("要先變化成別的樣子");
   if (c.fight && m.ally) return tr("要一個人上");
   if (c.fight && !m.fight && unfit(m)) return tr("先養足氣血");
   if (c.fight && c.bare && clad(m)) return tr("要空手，不穿甲");
@@ -213,6 +218,7 @@ export function choose(g: Game, p: Player, quest: string, n: number): Result {
   if (m.fight) return { ok: false, message: tr("先顧眼前這一架吧！") };
   if (c.skill && artOrLevel(m, c.skill.id) < c.skill.level) return { ok: false, message: tr("這要{0} {1} 級才做得來。", C.skills.get(c.skill.id)?.name ?? "", c.skill.level) };
   if (c.money && m.money < c.money) return { ok: false, message: tr("你身上的錢不夠。") };
+  if (c.guise && !m.guise) return { ok: false, message: tr("要先變化成別的樣子") };
   if (c.clean && m.taint) return { ok: false, message: tr("你伸出手，又縮了回來。這雙手收過不該收的錢，做不了這件事。") };
   if (c.fight) {
     const s = g.npcs.get(c.fight), def = C.npcs.get(c.fight)!, no = unfit(m);
@@ -232,6 +238,8 @@ export function choose(g: Game, p: Player, quest: string, n: number): Result {
   let more = "";
   if (c.clue) { act.clues = [...found(act), n]; more = tr("（記下線索：{0}）", c.clue); }
   const text = [c.text, more].filter(Boolean).join("\n");
+  const into = c.moveTo ? g.world.places.findRoom(c.moveTo) : undefined;
+  if (into) { p.x = into.x; p.y = into.y; }
   const after = c.to !== undefined ? goTo(g, p, act, c.to) : "";
   g.emit({ to: p.id, text: [text, after].filter(Boolean).join("\n"), scene: true });
   return { ok: true };

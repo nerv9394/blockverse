@@ -131,7 +131,7 @@ test("a chapter is complete when its errands are done, and only read before that
 
 test("what an errand does to one's 正邪 is said before it is taken (owner 2026-12-29: 「任務有影響正邪，先標明」)", async () => {
   const { sway, swayWords, swayOf } = await import("../dist/shared/rules/sway.js"), w = (id) => swayWords(C.quests.get(id));
-  assert.equal(w("aihu-ledger"), "正氣 +20"); assert.equal(w("xd-qiangadou"), "邪氣 +10"); assert.match(w("sgb-kaicang"), /看你怎麼選：正氣 \+15，或邪氣 \+25/); assert.equal(w("wang-qiuyu"), "");
+  assert.equal(w("aihu-ledger"), "正氣 +20"); assert.equal(w("xd-qiangadou"), "邪氣 +10"); assert.match(w("sgb-kaicang"), /看你怎麼選：正氣 \+15，或邪氣 \+25/); assert.equal(w("wang-qiuyu"), ""); assert.match(w("xy-shaosi"), /看你怎麼選：正氣 \+20，或邪氣 \+30/, "drawing back from it counts too");
   for (const q of C.quests.list()) {
     const { lo, hi } = sway(q); assert.ok(Number.isFinite(lo) && Number.isFinite(hi) && lo <= hi, q.id);
     // whatever may move it is told: no way through it that moves it, and nothing said

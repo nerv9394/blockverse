@@ -2158,7 +2158,8 @@ test("花果山 (generation 16): jump through the 水簾 into the cave and back;
   const lh = g.npcs.get("laohou");
   p.x = lh.x; p.y = lh.y;
   assert.ok(g.apply({ type: "ask", player: "p", target: "老猴", topic: "大王" }).message.includes("水簾洞"));
-  g.apply({ type: "emote", player: "p", text: "瞑目蹲身，往瀑布裡一跳" });
+  tell(g, "hg-shuilian", 1); assert.equal(g.world.placeAt(p.x, p.y)?.room, "hg_pool", "washed out again");
+  tell(g, "hg-shuilian", 2, 0);
   assert.equal(g.world.placeAt(p.x, p.y)?.room, "hg_cave", "through the waterfall");
   assert.equal(g.apply({ type: "ferry", player: "p", target: "小猴" }).ok, true);
   assert.equal(g.world.placeAt(p.x, p.y)?.room, "hg_pool");
@@ -2503,7 +2504,7 @@ test("高老莊 and 火焰山 (generation 21): the bride's clothes at night, 取
   assert.equal(p.inventory.xiuyi ?? 0, 0);
   g.apply({ type: "quest", player: "p", target: "高太公" });
   room("gl_cave");
-  g.apply({ type: "say", player: "p", text: "我是取經人的徒弟" });
+  tell(g, "gl-yunzhan", 0, 3, 2);
   to("gaotaigong"); g.apply({ type: "report", player: "p" });
   assert.equal(p.inventory.dingpa, 1);
   // 火焰山
@@ -2512,16 +2513,17 @@ test("高老莊 and 火焰山 (generation 21): the bride's clothes at night, 取
   to("luocha");
   g.apply({ type: "say", player: "p", text: "借扇一用" });
   assert.equal(p.inventory.jiashan, 1);
-  room("hy_foot"); g.apply({ type: "emote", player: "p", text: "舉扇一扇" });
+  room("hy_foot"); tell(g, "hy-yidiao", 1, 1, 1);
   to("hytudi"); assert.ok(g.apply({ type: "report", player: "p" }).message.includes("假扇"));
   assert.equal(g.apply({ type: "quest", player: "p", target: "土地" }).ok, false, "a mortal cannot change shape");
   m.cultivator = true; m.realm = 0;
   g.apply({ type: "quest", player: "p", target: "土地" });
   room("hy_bajiao");
-  g.apply({ type: "emote", player: "p", text: "飛進茶裡" });
-  assert.equal(cur(m).progress, 0, "not in a borrowed shape");
+  assert.equal(g.apply({ type: "choose", player: "p", id: "hy-erdiao", n: 1 }).ok, false, "not in one's own shape");
   m.guise = 10;
-  g.apply({ type: "emote", player: "p", text: "飛進茶裡" });
+  tell(g, "hy-erdiao", 1, 1, 0);
+  assert.ok(!cur(m).progress, "her teeth are quicker");
+  tell(g, "hy-erdiao", 1);
   assert.equal(cur(m).progress, 1);
   to("hytudi"); g.apply({ type: "report", player: "p" });
   assert.equal(p.inventory.bajiaoshan, 1);
@@ -2640,7 +2642,7 @@ test("女兒國 and 西湖 (generation 24): the 子母河 and the 落胎泉; mar
   to("nvwang");
   g.apply({ type: "ask", player: "p", target: "女王", topic: "婚事" });
   g.apply({ type: "ask", player: "p", target: "女王", topic: "婚事" });
-  g.apply({ type: "say", player: "p", text: "陛下厚意，我還要西行取經，告辭了" });
+  { const h = g.world.places.findRoom("nv_palace"); p.x = h.x; p.y = h.y; } tell(g, "nv-cihun", 1, 0); to("nvwang");
   const r = g.apply({ type: "report", player: "p" });
   assert.ok(r.message.includes("招贅為王"));
   assert.equal(p.inventory.tongguanwendie, 1);
@@ -2727,7 +2729,7 @@ test("襄陽王府 (generation 25): break the 銅網陣 with 機關 and take the
   to2("niumowang"); g2.apply({ type: "ask", player: "p", target: "牛魔王", topic: "護扇" });
   const bj = g2.world.places.findRoom("hy_bajiao");
   if (bj) {
-    q.x = bj.x; q.y = bj.y; g2.apply({ type: "say", player: "p", text: "大王叫你小心那猴子" });
+    q.x = bj.x; q.y = bj.y; tell(g2, "hy-hushan", 2, 0);
     to2("niumowang"); assert.ok(g2.apply({ type: "report", player: "p" }).message.includes("二調芭蕉扇"));
   }
 });

@@ -17,7 +17,8 @@ export function sway(q: QuestDef): { lo: number; hi: number } {
     const kept = seen.get(i); if (kept) return kept; if (on.has(i) || !stages[i]) return { lo: Infinity, hi: -Infinity };
     let lo = Infinity, hi = -Infinity; const next = new Set(on).add(i);
     const way = (to: number | string | undefined, own: number): void => {
-      if (to === undefined || to === "!") return; // (stays, or is lost)
+      if (to === undefined || to === "!" && !own) return; // (stays, or is lost)
+      if (to === "!") { lo = Math.min(lo, own); hi = Math.max(hi, own); return; } // (one draws back from it: no pay, and that is all it moves)
       const r = typeof to === "number" ? from(to, next) : { lo: paid(q, to.slice(1)), hi: paid(q, to.slice(1)) };
       lo = Math.min(lo, r.lo + own); hi = Math.max(hi, r.hi + own);
     };

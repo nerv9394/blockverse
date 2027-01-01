@@ -21,6 +21,7 @@ for (const q of C.quests.list().filter((x) => "tale" in x.goal && x.id.startsWit
     at(q.giver);
     const r = g.apply({ type: "ask", player: "p", target: C.npcs.get(q.giver).name, topic: (q.askTopic ?? "任務").split("|")[0] }, 0);
     const act = () => m.quests?.list?.find((x) => x.id === q.id);
+    for (let k = 0; k < 3 && !act(); k++) g.apply({ type: "ask", player: "p", target: C.npcs.get(q.giver).name, topic: (q.askTopic ?? "任務").split("|")[0] }, 0); // (two opposed errands share the word)
     if (!act()) throw new Error(`${q.id} not offered: ${r.message}`);
     const go = (i) => { // stand where choice i of this stage can be made
       if (all[act().stage ?? 0].night) dark();
@@ -30,7 +31,7 @@ for (const q of C.quests.list().filter((x) => "tale" in x.goal && x.id.startsWit
     };
     for (const i of path) {
       if (i < 0) { const st = all[act().stage ?? 0]; g.time += st.within; g.apply({ type: "tick", player: "p" }, 0); if (!act()) return { done: true }; if (act().progress) { const e = act().ending ?? ""; at(q.giver); const rep = g.apply({ type: "report", player: "p", target: C.npcs.get(q.giver).name }, 0); if (!rep.ok) throw new Error(rep.message); ends.add(e); return { done: true }; } continue; } // the time runs out
-      go(i); const word = all[act().stage ?? 0].choices[i].says?.[0];
+      m.guise = 999; go(i); const word = all[act().stage ?? 0].choices[i].says?.[0];
       if (word) { const was = act().stage ?? 0; g.apply({ type: "say", player: "p", text: word }, 0); if (act() && !act().progress && (act().stage ?? 0) === was) throw new Error(`${q.id} ${path}: "${word}" is no answer`); if (act()?.progress) { const e = act().ending ?? ""; at(q.giver); const rep = g.apply({ type: "report", player: "p", target: C.npcs.get(q.giver).name }, 0); if (!rep.ok) throw new Error(rep.message); ends.add(e); return { done: true }; } continue; }
       const ok = taleChoices(g, p).some((x) => x.n === i && x.quest === q.id);
       if (!ok) return { dead: true };

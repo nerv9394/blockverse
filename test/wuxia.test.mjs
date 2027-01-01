@@ -1966,7 +1966,7 @@ test("三顧茅廬 (generation 12): leave word, come again in the snow, then wai
   const tz = g.npcs.get("tongzi");
   p.x = tz.x; p.y = tz.y;
   assert.ok(g.apply({ type: "ask", player: "p", target: "童子", topic: "孔明" }).message.includes("一顧茅廬"));
-  g.apply({ type: "say", player: "p", text: "請轉告先生，我改日再來" });
+  { const gate = g.world.places.findRoom("lz_chaimen"); p.x = gate.x; p.y = gate.y; } tell(g, "lz-yigu", 0); assert.ok(!cur(m).progress, "too many titles"); tell(g, "lz-yigu", 1); p.x = tz.x; p.y = tz.y;
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.ok(g.apply({ type: "ask", player: "p", target: "童子", topic: "孔明" }).message.includes("二顧茅廬"));
   // wait for snow
@@ -2135,7 +2135,7 @@ test("generation 15: 姜子牙's straight hook fishes for 王侯 (打神鞭); �
   p.x = zc.x; p.y = zc.y;
   assert.ok(g.apply({ type: "ask", player: "p", target: "左慈", topic: "柑子" }).message.includes("擲杯戲曹操"));
   p.inventory.ganzi = 1;
-  g.apply({ type: "emote", player: "p", text: "當眾剝開柑子" });
+  { const h = g.world.places.findRoom("xd_palace"); p.x = h.x; p.y = h.y; } tell(g, "zuoci-ganzi", 1, 0); p.x = zc.x; p.y = zc.y;
   assert.equal(cur(m).progress, 1);
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.equal(m.cultivator, true);
@@ -2417,7 +2417,7 @@ test("西城 (generation 19): 空城計: open the gate, then play the 琴 on the
   const room = (id) => { const r = g.world.places.findRoom(id); p.x = r.x; p.y = r.y; };
   to("wangping");
   g.apply({ type: "ask", player: "p", target: "王平", topic: "司馬懿" });
-  room("xc_gate"); g.apply({ type: "say", player: "p", text: "把城門大大打開" });
+  room("xc_gate"); tell(g, "xc-kaicheng", 0); assert.ok(!cur(m).progress, "a crack is not open"); tell(g, "xc-kaicheng", 2, 0);
   to("wangping"); g.apply({ type: "report", player: "p" });
   g.apply({ type: "quest", player: "p", target: "王平" });
   assert.equal(p.inventory.qin, 1);
@@ -2434,7 +2434,6 @@ test("西城 (generation 19): 空城計: open the gate, then play the 琴 on the
 });
 
 test("赤壁 (generation 20): arrows in the fog, the east wind at 三更, fire on the chained ships; 梁山 holds 金沙灘 in three waves", async () => {
-  const { weatherAt, WEATHER_TICKS } = await import("../dist/shared/time.js");
   const g = new Game("chibi");
   const p = hero(g);
   const m = p.martial;
@@ -2445,12 +2444,9 @@ test("赤壁 (generation 20): arrows in the fog, the east wind at 三更, fire o
   to("lusu");
   assert.equal(g.apply({ type: "ferry", player: "p", target: "魯肅" }).ok, true);
   assert.equal(g.world.placeAt(p.x, p.y).room, "cb_river");
-  while (weatherAt(g.world.seed, g.time)?.id === "fog") g.time += WEATHER_TICKS;
-  g.apply({ type: "emote", player: "p", text: "擂鼓吶喊" });
-  assert.equal(cur(m).progress, 0, "no fog, no arrows");
-  while (weatherAt(g.world.seed, g.time)?.id !== "fog") g.time += WEATHER_TICKS;
-  cur(m).since = g.time;
-  g.apply({ type: "emote", player: "p", text: "擂鼓吶喊" });
+  tell(g, "cb-jiejian", 1, 0);
+  assert.equal(cur(m).stage, 1, "under a bright moon one turns back");
+  tell(g, "cb-jiejian", 1, 1, 0);
   assert.equal(cur(m).progress, 1);
   to("zhouyu"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   to("lusu"); g.apply({ type: "ask", player: "p", target: "魯肅", topic: "東風" });

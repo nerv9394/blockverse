@@ -5,6 +5,7 @@ import type { QuestDef } from "../quests.js";
 import { REWORKED_FS } from "./reworkedfs.js";
 import { REWORKED_SY } from "./reworkedsy.js";
 import { REWORKED_SH } from "./reworkedsh.js";
+import { REWORKED_SG } from "./reworkedsg.js";
 
 type Tale = Extract<QuestDef["goal"], { tale: unknown }>["tale"];
 export interface Reworked { stages: Tale["stages"]; endings?: NonNullable<QuestDef["endings"]>; /** What one is told when one takes it, where the old words asked for a word. */ intro?: string }
@@ -206,7 +207,7 @@ export const REWORKED: Record<string, Reworked> = {
 };
 /** An errand with what one does in it written anew. */
 export function rework(q: QuestDef): QuestDef {
-  const r = REWORKED[q.id] ?? REWORKED_FS[q.id] ?? REWORKED_SY[q.id] ?? REWORKED_SH[q.id]; if (!r) return q;
+  const r = REWORKED[q.id] ?? REWORKED_FS[q.id] ?? REWORKED_SY[q.id] ?? REWORKED_SH[q.id] ?? REWORKED_SG[q.id]; if (!r) return q;
   return { ...q, goal: { tale: { stages: r.stages } }, ...(r.intro ? { intro: r.intro } : {}), ...(r.endings ? { endings: r.endings } : {}) } as QuestDef;
 }
 const foe = (id: string, name: string, room: string, desc: string, greet: string, exp: number, qi: number, lv: number, arm = "unarmed", weapon?: { name: string; damage: number }): NpcDef =>
@@ -240,4 +241,9 @@ export const REWORKED_FOES: NpcDef[] = [
   foe("sh-jiangzhong", "躺在交椅上的蔣門神", "mz_kuaihuo", "九尺來長的身子，把一張交椅坐得吱吱響。", "「哪裡來的醉漢？」", 6_900, 1_320, 62),
   foe("sh-guizi", "抱著大刀的劊子手", "jzh_fachang", "刀磨得很亮，他自己不敢照。", "「時辰未到！」", 5_400, 1_200, 58, "blade", { name: "鬼頭刀", damage: 14 }),
   foe("sh-jiaobare", "要跟你摔一跤的焦挺", "lsn_back", "看過一眼，轉過頭，就想不起來他長什麼樣子。", "「來。」", 5_400, 1_200, 58),
+  // 《三國演義》 (data/reworkedsg.ts)
+  foe("sg-huwei", "喊「丞相快走」的虎衛", "hr_narrow", "衣服燒焦了一半，擋在路中間，眼睛卻看著後面。", "「丞相快走！」", 600, 260, 17, "blade", { name: "虎衛刀", damage: 5 }),
+  foe("sg-tanzi", "曹營的探子", "cb_bridge", "滿臉都是灰，眼睛瞇著，還在數。", "「一百，兩百……誰？」", 1_750, 830, 42, "blade", { name: "短刀", damage: 10 }),
+  foe("sg-jiahua", "簾子後面的賈華", "gls_si", "手裡一把刀，臉上一臉的對不起。", "「求求你，裝作沒有看見。」", 2_875, 1_020, 49, "blade", { name: "大砍刀", damage: 11 }),
+  foe("sg-pangde", "小船上的龐德", "fcc_zeng", "白袍白馬的白馬將軍，馬沒有了，只剩下白。", "「良將不怯死以苟免！」", 9_300, 1_540, 71, "blade", { name: "截頭大刀", damage: 15 }),
 ];

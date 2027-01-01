@@ -3,6 +3,7 @@
 import type { NpcDef } from "../npcs.js";
 import type { QuestDef } from "../quests.js";
 import { REWORKED_FS } from "./reworkedfs.js";
+import { REWORKED_SY } from "./reworkedsy.js";
 
 type Tale = Extract<QuestDef["goal"], { tale: unknown }>["tale"];
 export interface Reworked { stages: Tale["stages"]; endings?: NonNullable<QuestDef["endings"]>; /** What one is told when one takes it, where the old words asked for a word. */ intro?: string }
@@ -204,7 +205,7 @@ export const REWORKED: Record<string, Reworked> = {
 };
 /** An errand with what one does in it written anew. */
 export function rework(q: QuestDef): QuestDef {
-  const r = REWORKED[q.id] ?? REWORKED_FS[q.id]; if (!r) return q;
+  const r = REWORKED[q.id] ?? REWORKED_FS[q.id] ?? REWORKED_SY[q.id]; if (!r) return q;
   return { ...q, goal: { tale: { stages: r.stages } }, ...(r.intro ? { intro: r.intro } : {}), ...(r.endings ? { endings: r.endings } : {}) } as QuestDef;
 }
 const foe = (id: string, name: string, room: string, desc: string, greet: string, exp: number, qi: number, lv: number, arm = "unarmed", weapon?: { name: string; damage: number }): NpcDef =>
@@ -225,4 +226,10 @@ export const REWORKED_FOES: NpcDef[] = [
   foe("fz-tuxingsun", "四尺高的土行孫", "xq_field", "滿頭是土，懷裡抱著一個瓜。", "「你踩到我了！」", 3_300, 1_040, 50, "staff", { name: "鑌鐵棍", damage: 13 }),
   foe("fz-yaotianjun", "磕破了頭的姚天君", "xq_zhen", "披著頭髮，額頭都磕破了。", "「還差一盞。」", 5_500, 1_220, 59, "sword", { name: "法劍", damage: 15 }),
   foe("fz-dengji", "要先登記的官", "cg_lutai", "官服是新的，冊子是厚的，懷裡叮叮噹噹地響。", "「按戶！按丁！」", 600, 260, 17, "unarmed"),
+  // 三言二拍, 《聊齋誌異》 (data/reworkedsy.ts)
+  foe("sy-guanshi", "孫家的管事", "gz_liboat", "一手拿算盤，一手拿帳簿，沒有手可以拿兵器。", "「一千兩，點一點。」", 600, 260, 17),
+  foe("sy-ashu", "往床底下鑽的婁阿鼠", "sz_dongyue", "他跑起來是彎著腰的，貼著牆。", "「先生救命！」", 2_250, 900, 44),
+  foe("sy-huyuan", "睜著眼睛睡覺的護院", "sz_fuya", "眼睛睜得很大，裡面不一定有人。", "「……誰？」", 919, 630, 33, "staff", { name: "齊眉棍", damage: 8 }),
+  foe("sy-niutou", "左邊有老毛病的牛頭", "mfu_wang", "鼻子裡噴著氣，叉子握得不太情願。", "「得罪了。」", 2_250, 900, 44, "staff", { name: "鋼叉", damage: 11 }),
+  foe("sy-zei", "排了三天隊的賊", "stx_xing", "蒙著臉，蒙得太高，連眼睛也遮了一半。", "「先來後到！」", 1_750, 830, 42, "blade", { name: "短刀", damage: 10 }),
 ];

@@ -17,6 +17,9 @@ export function hero(g, id = "p", name = "阿明") {
   return p;
 }
 
+/** Taps one choice after another of a tale in hand (p stands where it goes on). */
+const tell = (g, id, ...ns) => { for (const n of ns) { const r = g.apply({ type: "choose", player: "p", id, n }); assert.ok(r.ok, `${id} ${n}: ${r.message}`); } };
+
 test("new characters get 精氣神, 潛能 and some money; ranks and the experience cap", () => {
   const g = new Game("jianghu");
   const p = hero(g);
@@ -2550,7 +2553,7 @@ test("聊齋 and 白虎嶺 (generation 22): refuse the 羅剎 gold and bury 小�
   room("lr_back");
   g.apply({ type: "search", player: "p" });
   assert.equal(p.inventory.xiaoqiangu, 1);
-  g.apply({ type: "emote", player: "p", text: "把骸骨好好安葬" });
+  tell(g, "xq-guizang", 0, 1, 3, 1);
   to("xiaoqian"); g.apply({ type: "report", player: "p" });
   assert.equal(p.inventory.xiaoqiangu ?? 0, 0);
   to("yanchixia");
@@ -2559,7 +2562,8 @@ test("聊齋 and 白虎嶺 (generation 22): refuse the 羅剎 gold and bury 小�
   // 畫皮
   to("taiyuandaoshi");
   g.apply({ type: "ask", player: "p", target: "道士", topic: "邪氣" });
-  room("ty_window"); g.apply({ type: "emote", player: "p", text: "從窗縫偷看" });
+  while (!clockAt(g.time).night) g.time++;
+  room("ty_window"); tell(g, "hp-kuichuang", 1, 0, 0);
   to("taiyuandaoshi"); g.apply({ type: "report", player: "p" });
   g.apply({ type: "quest", player: "p", target: "道士" });
   p.inventory.huapi = 1;
@@ -2792,7 +2796,7 @@ test("generation 28: 嬰寧's 梅花; free 華光's mother or keep her in 酆都
   const room = (id) => { const r = g.world.places.findRoom(id); p.x = r.x; p.y = r.y; };
   to("wangzifu"); g.apply({ type: "ask", player: "p", target: "王子服", topic: "梅花" });
   assert.equal(p.inventory.meihua, 1);
-  room("yn_yard"); g.apply({ type: "say", player: "p", text: "這枝梅花是王子服托我帶來的" });
+  room("yn_yard"); tell(g, "yn-xunmei", 0, 3, 0);
   to("wangzifu"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   m.cultivator = true; m.realm = 0;
   to("panguan"); g.apply({ type: "ask", player: "p", target: "判官", topic: "華光" });
@@ -2849,7 +2853,7 @@ test("華陰縣 (generation 29): 鬥蟲 for stakes (odds by strength, a beaten c
   assert.equal(p.inventory.qingxiangjinchi, 1);
   to("chengming"); g.apply({ type: "report", player: "p" });
   g.apply({ type: "ask", player: "p", target: "成名", topic: "小促織" });
-  room("hy2_yamen"); g.apply({ type: "say", player: "p", text: "獻上一隻小促織" });
+  room("hy2_yamen"); tell(g, "hy2-xiaochong", 0, 2, 0);
   to("chengming"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.equal(p.inventory.xiaocuzhi ?? 0, 0);
 });
@@ -2916,7 +2920,7 @@ test("everyday jobs: 押大小 at the 莊家, 押鏢 for the 威遠鏢局 (in ti
   // 杜十娘: both sides in hand; 一片真心 closes 說合
   to("sunfu"); g.apply({ type: "ask", player: "p", target: "孫富", topic: "十娘" });
   to("dushiniang"); g.apply({ type: "ask", player: "p", target: "杜十娘", topic: "箱子" });
-  g.apply({ type: "say", player: "p", text: "十娘待你一片真心" });
+  { const b = g.world.places.findRoom("gz_liboat"); p.x = b.x; p.y = b.y; } tell(g, "gz-zhenxin", 0, 1, 3, 2, 1); to("dushiniang");
   const r = g.apply({ type: "report", player: "p" });
   assert.ok(r.message.includes("說合"));
   assert.equal(p.inventory.yemingzhu, 1);
@@ -3193,12 +3197,11 @@ test("generation 40: 伯牙's 知音 and 摔琴; 秋先's garden kept or wrecked
   to("boya"); g.apply({ type: "ask", player: "p", target: "俞伯牙", topic: "知音" });
   assert.equal(cur(m).id, "hy-zhiyin");
   while (clockAt(g.time).night) g.time++;
-  g.apply({ type: "say", player: "p", text: "高山流水" });
-  assert.equal(g.apply({ type: "report", player: "p" }).ok, false, "by day there is no tune");
+  assert.equal(g.apply({ type: "choose", player: "p", id: "hy-zhiyin", n: 1 }).ok, false, "by day there is no tune");
   while (!clockAt(g.time).night) g.time++;
-  g.apply({ type: "say", player: "p", text: "峨峨兮若泰山" });
-  assert.equal(g.apply({ type: "report", player: "p" }).ok, false, "the mountain alone is half the tune");
-  g.apply({ type: "say", player: "p", text: "巍巍乎高山，湯湯乎流水" });
+  tell(g, "hy-zhiyin", 1);
+  assert.equal(g.apply({ type: "report", player: "p" }).ok, false, "the mountain alone is not the whole tune");
+  tell(g, "hy-zhiyin", 0, 1);
   const money = m.money;
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.ok(m.money > money);
@@ -3212,7 +3215,7 @@ test("generation 40: 伯牙's 知音 and 摔琴; 秋先's garden kept or wrecked
   to("qiuxian"); g.apply({ type: "ask", player: "p", target: "秋先", topic: "張委" });
   to("zhangwei"); g.apply({ type: "ask", player: "p", target: "張委", topic: "花園" });
   assert.equal(actives(m), 2);
-  toRoom("gy_garden"); g.apply({ type: "say", player: "p", text: "把花都踩爛" });
+  toRoom("gy_garden"); tell(g, "gy-dahua", 0, 1, 3, 0);
   to("zhangwei"); const v = m.virtue ?? 0;
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.ok((m.virtue ?? 0) < v);

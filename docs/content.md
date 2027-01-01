@@ -1039,3 +1039,6 @@ Owner: 「重點係劇情都係得個睇，未好快……會唔會主劇情上�
 - **話本 joined to the main line** (data/oldself.ts, `lifeShut` in rules/saga.ts): whoever dies at the end of a dream answers one who has done an errand of that chapter. A passer-by finds 「從前的你」 in the way (`saga` op `past`, trial kind `past`, `Martial.past`) and must beat him; he is fitted to one's 經驗 and to the arts one really has,
   so nobody is stuck. What he says changes (under 3, 10, 20, 30 asked), and from 30 on he steps aside and listens. Whoever was asked before this stays asked.
 - Measured (tools/life.mjs): a whole life is now 18 to 23 hours to 雲臺峰 (16 to 17 before), and of about 41 people asked, some 26 were reached by doing an errand of their chapter.
+- **Six chapters of 長生問 made longer** (2027-01-01): 再三年, 最後三招, 磨鏡, 長凳, 石階, 歸凡 each got two more stages in the middle: something to find out in several places, or a riddle, and somebody in the way, whom one may fight or win over otherwise (`zs-*` in data/oldfoes.ts).
+  The new stages stand at the end of `stages` and are entered by `to`, so that a tale begun before keeps its place. 《後來的人》 stays without a fight.
+  A part of a story with several places names those that are left, with 座標, on the errand page and the map (`taleRooms`, rules/tale.ts).

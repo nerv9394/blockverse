@@ -4,7 +4,8 @@ import { C } from "../dist/shared/content.js";
 import { Game } from "../dist/shared/game.js";
 import { RANK_LINES, REALM_LINES } from "../dist/shared/data/longlife.js";
 import { RANKS } from "../dist/shared/martial.js";
-import { taleChoices } from "../dist/shared/rules/tale.js";
+import { taleChoices, taleRooms } from "../dist/shared/rules/tale.js";
+import { clockAt } from "../dist/shared/time.js";
 
 function hero(exp) {
   const g = new Game("longlife", 53); g.addPlayer("p", "p");
@@ -20,8 +21,11 @@ function live(h, id, last) {
   const r = act({ type: "ask", target: C.npcs.get(q.giver).name, topic: q.askTopic.split("|")[0] }); assert.match(r.message, /接了任務/, `${id}: ${r.message}`);
   const on = () => m.quests.list.find((x) => x.id === id);
   for (let i = 0; i < 40 && !on().progress; i++) {
-    const st = q.goal.tale.stages[on().stage ?? 0], s = g.world.places.findOpenRoom(st.room, (x, y) => C.tiles.get(g.world.get(x, y))?.walkable); p.x = s.x; p.y = s.y;
-    const can = taleChoices(g, p).filter((x) => x.quest === id), pick = can.find((x) => x.c.clue) ?? can.find((x) => typeof x.c.to === "string" && last(x.c)) ?? can.find((x) => typeof x.c.to === "number") ?? can[0];
+    const st = q.goal.tale.stages[on().stage ?? 0], stand = (room) => { const s = g.world.places.findOpenRoom(room, (x, y) => C.tiles.get(g.world.get(x, y))?.walkable); p.x = s.x; p.y = s.y; };
+    if (st.night) while (!clockAt(g.time).night) g.time++;
+    // (every place of the stage is gone to for what there is to find out; where one may fight or not, one does not)
+    let pick; for (const room of new Set([...st.choices.map((c) => c.room), st.room])) { stand(room ?? st.room); pick = taleChoices(g, p).find((x) => x.quest === id && x.c.clue); if (pick) break; }
+    if (!pick) for (const room of new Set([st.room, ...st.choices.map((c) => c.room ?? st.room)])) { stand(room); const can = taleChoices(g, p).filter((x) => x.quest === id && !x.c.fight); pick = can.find((x) => typeof x.c.to === "string" && last(x.c)) ?? can.find((x) => typeof x.c.to === "number") ?? can[0]; if (pick) break; }
     assert.ok(act({ type: "choose", id, n: pick.n }).ok);
   }
   p.x = giver.x; p.y = giver.y; const e = act({ type: "report", target: C.npcs.get(q.giver).name }); assert.ok(e.ok, e.message);
@@ -124,4 +128,11 @@ test("whoever reaches a 境界 is told who has been waiting, and nobody below it
   const r = g.apply({ type: "breakthrough", player: "p" }, 0);
   assert.equal(r.ok, true); assert.equal(m.realm, 21); assert.ok(r.events.some((e) => e.text?.includes("張果老") && e.text.includes("蓬萊仙島")), "who and where");
   assert.deepEqual(mine.filter((q) => g.questOpen(p, q)).map((q) => q.realm).sort(), [20, 21]);
+});
+
+test("a story with several places to go to names those that are left, and the way on first", () => {
+  const q = C.quests.get("cs-changdeng"), at = (stage, clues, progress = 0) => taleRooms(q, { id: q.id, progress, stage, clues });
+  assert.deepEqual(at(3, []), ["can_xishi", "can_qujiang", "can_pingkang"]); assert.deepEqual(at(3, [1]), ["can_xishi", "can_pingkang"]);
+  assert.deepEqual(at(3, [0, 2]), ["ca_out", "can_qujiang"]); assert.deepEqual(at(3, [], 1), []);
+  for (const x of C.quests.list()) if ("tale" in x.goal) x.goal.tale.stages.forEach((st, i) => { const r = taleRooms(x, { id: x.id, progress: 0, stage: i }); assert.equal(r.length > 0, !!st.room, x.id); });
 });

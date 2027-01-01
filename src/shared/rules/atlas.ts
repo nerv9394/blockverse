@@ -1,5 +1,6 @@
 // 江湖全圖 (owner 2026-12-25: 「全地圖要任務得到，否則要自己開地圖。但某神秘地區還是要不詳盡」): the ground one has walked opens by itself; the whole map is a copy made
 // by 畫地圖的老人 (`reward.atlas`); a few places lie in cloud on every map, and what he has not drawn yet is blank on his (`PlaceDef.misty`, `blank`).
+import { taleRooms } from "./tale.js";
 import { C } from "../content.js";
 import type { Game, Player } from "../game.js";
 import type { Martial } from "../martial.js";
@@ -62,7 +63,7 @@ export function goalsOf(g: Game, p: Player): Goal[] {
     if (g.questReady(p, act)) { const n = live(closerOf(q)); add(q, C.npcs.get(closerOf(q))?.name ?? "", n, true); continue; }
     if ("visit" in goal) add(q, goal.visit.name, g.world.places.findRoom(goal.visit.room));
     else if ("siege" in goal) add(q, goal.siege.name, g.world.places.findRoom(goal.siege.room));
-    else if ("tale" in goal) { const st = goal.tale.stages[act.stage ?? 0], at = st?.room ? g.world.places.findRoom(st.room) : null; add(q, q.name, at); }
+    else if ("tale" in goal) for (const r of taleRooms(q, act)) add(q, q.name, g.world.places.findRoom(r));
     else if ("kill" in goal) { const n = live(goal.kill.npc); if (n) add(q, C.npcs.get(goal.kill.npc)?.name ?? "", n); }
   }
   return out;

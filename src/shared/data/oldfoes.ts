@@ -232,4 +232,11 @@ export const OLD_FOLK: NpcDef[] = [
   foe("gr-sanxiongdi", "揹刀的三兄弟", "xdn_jiuguan", "三個人站成一排，像是一個人。", "「讓路！」", 850_000, 4_000, 140, "blade", { name: "三把刀", damage: 38 }),
   foe("gr-shifu", "磨刀的老人", "xdn_g_xi", "他的腰直起來以後，就不像一個老人了。", "「看著我。」", 900_000, 4_300, 146, "blade", { name: "七個缺口的刀", damage: 40 }),
   foe("gr-helan-bout", "賀蘭歸", "xdn_tuntian", "褲腳還捲在膝蓋上，腳上都是泥。刀在他手裡，像是長出來的。", "他看看刀，看看你，笑了。", 1_100_000, 5_500, 164, "blade", { name: "七個缺口的刀", damage: 43 }),
+  // those who stand in the way in the chapters of 長生問 (2027-01-01: six of them had too little to do)
+  foe("zs-duangun", "帶短棍的隨從", "inn", "他替人擋過很多門，從來不問門裡面是什麼。", "「讓一讓。」", 14_000, 1_250, 72, "staff", { name: "短棍", damage: 16 }),
+  foe("zs-huihuzi", "灰鬍子的拳師", "wuguan", "潭州來的，鞋底磨得很薄，站著的時候，腳跟不著地。", "「柳家，請。」", 25_000, 1_350, 80, "unarmed"),
+  foe("zs-wangfu", "王府的騎士", "ca_out", "衣服上繡著別人家的字。", "「閃開。」", 50_000, 900, 62, "whip", { name: "馬鞭", damage: 22 }),
+  foe("zs-pichai", "劈柴的年輕人", "ca_out", "二十五六歲，左腕一條紅繩。他拿斧頭的樣子，像是拿了六十年。", "「再陪我一會兒。」", 100_000, 1_350, 76, "blade", { name: "劈柴斧", damage: 27 }),
+  foe("zs-bingren", "坐了三十年的人", "kl_steps", "頭髮、鬍子、眉毛都結了冰。眼睛沒有。", "「到這裡就好了。」", 220_000, 2_400, 100, "unarmed"),
+  foe("zs-qiuzhe", "想再年輕一次的人", "wdn_jie", "六十九歲，頭髮染得很黑，髮根是白的。", "「只要一句話。」", 300_000, 2_350, 101, "sword", { name: "細長的劍", damage: 32 }),
 ];

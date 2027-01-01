@@ -137,6 +137,13 @@ export function untilNight(g: Game, p: Player): number | undefined {
   return n;
 }
 
+/** The rooms where a stage has something left for him: first where it goes on (once he has clues enough), then where there is something to find out. A stage that names no room of its own keeps quiet. */
+export function taleRooms(q: QuestDef, act?: ActiveQuest): string[] {
+  const st = taleOf(q)?.[act?.stage ?? 0]; if (!st?.room || act?.progress) return [];
+  const have = act ? found(act) : [], on = st.choices.filter((c) => !c.clue && have.length >= (c.clues ?? 0)), look = st.choices.filter((c, n) => c.clue && !have.includes(n));
+  const all = [...new Set([...on, ...look].map((c) => c.room ?? st.room!))]; return all.length ? all : [st.room];
+}
+
 /** How a tale stands, for the errand page: what to do now, and the clues noted. */
 export function taleHint(q: QuestDef, act?: ActiveQuest): string {
   const all = taleOf(q)!;

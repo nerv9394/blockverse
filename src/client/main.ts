@@ -95,7 +95,7 @@ import { paintSquares } from "./squares.js";
 import { drawAtlas, type View as Sight } from "./atlas.js";
 import { answersHere, helpLevel, riddleHere, spoken, thoughtOut, waysFor, WISE_PAY, type Riddle } from "../shared/rules/riddle.js";
 import { facing, swayOf, swayWords } from "../shared/rules/sway.js";
-import { choiceLacks, taleAsks, taleChoices, timeLeft, untilNight } from "../shared/rules/tale.js";
+import { choiceLacks, taleAsks, taleChoices, taleRooms, timeLeft, untilNight } from "../shared/rules/tale.js";
 import { FINDS } from "../shared/rules/rogue.js";
 import { canTell, unsized, wayTopic } from "../shared/rules/ways.js";
 import { GOODS, MARKETS, type Good, type Haggle } from "../shared/data/trade.js";
@@ -1580,8 +1580,8 @@ function questOne(id: string): void {
   const giver = C.npcs.get(closerOf(q));
   // a place it names openly has its 座標 too (a 迷題 keeps its secret)
   const to = x.progress ? undefined : "visit" in q.goal ? game.world.places.findRoom(q.goal.visit.room)
-    : "tale" in q.goal && q.goal.tale.stages[x.stage ?? 0]?.room ? game.world.places.findRoom(q.goal.tale.stages[x.stage ?? 0].room!) : undefined;
-  popNote = tr("{0}：{1}", q.name, game.goalOf(q, x.progress, p.martial!)) + (to ? tr("\n在 {0}", coordText(to.x, to.y)) : x.progress ? "" : openPlace(q)) + (game.questReady(p, x) && giver ? tr("\n做完了，回去找{0}交差。", giver.name) : "") + "\n" + pointers(q, x);
+    : taleRooms(q, x)[0] ? game.world.places.findRoom(taleRooms(q, x)[0]!) : undefined;
+  popNote = tr("{0}：{1}", q.name, game.goalOf(q, x.progress, p.martial!)) + (to ? taleWays(q, x) || tr("\n在 {0}", coordText(to.x, to.y)) : x.progress ? "" : openPlace(q)) + (game.questReady(p, x) && giver ? tr("\n做完了，回去找{0}交差。", giver.name) : "") + "\n" + pointers(q, x);
   setChips([
     ...(dareable(q) && !game.questReady(p, x) ? [{ label: tr("難度：{0}…", dareName(x.dare)), onTap: () => dareChips(q.id, () => questOne(q.id)) }] : []),
     { label: tr("來龍去脈"), onTap: () => { menuTitle = q.name; popNote = briefText(q, x); setChips([...chapterChip(q, () => questOne(id)), { ...subBack(() => questOne(id)), cls: "back taking" }]); } },
@@ -1633,13 +1633,18 @@ function openPlace(q: QuestDef): string {
   for (const r of Object.keys(pl.rooms)) { const f = game.world.places.findRoom(r); if (!f || !C.tiles.get(game.world.get(f.x, f.y))?.walkable) continue; const o = game.world.places.outside(f.x, f.y), d = Math.abs(o.x) + Math.abs(o.y); if (d < far) { far = d; best = o; } }
   return best ? tr("\n{0}在座標 {1}（{2}）。", tr(pl.name), coordText(best.x, best.y), bearing(best.x, best.y)) : "";
 }
+/** A part of a story with several places to go to: each with its 座標, as long as there is something left there. */
+function taleWays(q: QuestDef, x?: ActiveQuest): string {
+  const all = taleRooms(q, x); if (all.length < 2) return "";
+  return "\n" + tr("還有事可做的地方：") + all.map((r) => { const at = game.world.places.findRoom(r); return at ? "\n・" + tr("{0}，座標 {1}", roomLabel(r), coordText(at.x, at.y)) : ""; }).join("");
+}
 function placeOf(q: QuestDef): string {
   if ("secret" in q.goal) return openPlace(q);
   const at = "visit" in q.goal ? game.world.places.findRoom(q.goal.visit.room) : null;
   if (at && "visit" in q.goal) return tr("\n{0}在座標 {1}（{2}）。", q.goal.visit.name, coordText(at.x, at.y), bearing(at.x, at.y)) + restLine(at.x, at.y);
   // a tale: where its next part happens
-  const x = actives(me().martial?.quests).find((a) => a.id === q.id), room = "tale" in q.goal && !x?.progress ? q.goal.tale.stages[x?.stage ?? 0]?.room : undefined, to = room ? game.world.places.findRoom(room) : null;
-  return to ? tr("\n在 {0}", `${coordText(to.x, to.y)}（${bearing(to.x, to.y)}）`) + restLine(to.x, to.y) : "";
+  const x = actives(me().martial?.quests).find((a) => a.id === q.id), room = taleRooms(q, x)[0], to = room ? game.world.places.findRoom(room) : null;
+  return to ? taleWays(q, x) || tr("\n在 {0}", `${coordText(to.x, to.y)}（${bearing(to.x, to.y)}）`) + restLine(to.x, to.y) : "";
 }
 /** 修行: the next 境界 and what is still in the way (advice.ts `realmTip`). */
 function realmCard(): void {

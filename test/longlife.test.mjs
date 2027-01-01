@@ -23,6 +23,7 @@ function live(h, id, last) {
   for (let i = 0; i < 40 && !on().progress; i++) {
     const st = q.goal.tale.stages[on().stage ?? 0], stand = (room) => { const s = g.world.places.findOpenRoom(room, (x, y) => C.tiles.get(g.world.get(x, y))?.walkable); p.x = s.x; p.y = s.y; };
     if (st.night) while (!clockAt(g.time).night) g.time++;
+    if (st.walk !== undefined) { on().walked = st.walk; const c = taleChoices(g, p).filter((x) => x.quest === id).find((x) => x.c.to !== undefined); assert.ok(act({ type: "choose", id, n: c.n }).ok); continue; } // (on the road)
     // (every place of the stage is gone to for what there is to find out; where one may fight or not, one does not)
     let pick; for (const room of new Set([...st.choices.map((c) => c.room), st.room])) { stand(room ?? st.room); pick = taleChoices(g, p).find((x) => x.quest === id && x.c.clue); if (pick) break; }
     if (!pick) for (const room of new Set([st.room, ...st.choices.map((c) => c.room ?? st.room)])) { stand(room); const can = taleChoices(g, p).filter((x) => x.quest === id && !x.c.fight); pick = can.find((x) => typeof x.c.to === "string" && last(x.c)) ?? can.find((x) => typeof x.c.to === "number") ?? can[0]; if (pick) break; }

@@ -574,7 +574,7 @@ the same root of 佛、道、魔: 正 and 邪 are two ways, neither is the bad o
   asks 「這樣對不對？」. Seven tales `hl-*`, each `needs` the one before, the first 長成: 半步 (500,000, 青石鎮), 第五塊板子 (600,000, 藍橋), 比田還大 (720,000,
   臨安 and the sea), 黑頭髮 (860,000, 應天府), 門檻外 (1,000,000, 勞山), 來不及的樹 (1,200,000, 滄州), 天亮的時候 (1,500,000, the square). 16 endings; the last
   remembers the first answer (`ended`). Never said outright that the seven are one man; what tells it: the blue bundle with one patch more each
-  time, and that he counts 一、二、三、四、六 (why, his mother says in the third). Keepsake 藍布包袱 (`lanbao`).
+  time, and that he counts 一、二、三、四、六 (why, his mother says in the third). Keepsake 藍布包袱 (`lanbao`). Two more stages in the middle of each (2027-01-01), still without a fight, each its own way of doing: counting to a hundred beside him and a lamp at night; a beam that is not lifted by counting, and two hammers by night; a field and the rain on the road to the sea; the hair dyed once more, and who should lead; to whom the other half went, and a cloth that turns out blue; a tree let grow crooked, and twenty-six twigs; the third move (放下, from 一口氣), and a patch cut from the bundle for the next one.
   In `THREAD` marked `hou`, with a button and a reminder of its own. `NpcDef.comes: <errand>`: nobody sees him before somebody in the world has
   lived through that errand, so newcomers do not meet seven strangers with nothing for them.
 - 《長生錄》 (任務 → 長生錄): six volumes, a line for each of 54 stories, noted when it is first reported. Blank pages are counted, never named.

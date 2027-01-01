@@ -233,6 +233,9 @@ export const OLD_FOLK: NpcDef[] = [
   foe("gr-shifu", "磨刀的老人", "xdn_g_xi", "他的腰直起來以後，就不像一個老人了。", "「看著我。」", 900_000, 4_300, 146, "blade", { name: "七個缺口的刀", damage: 40 }),
   foe("gr-helan-bout", "賀蘭歸", "xdn_tuntian", "褲腳還捲在膝蓋上，腳上都是泥。刀在他手裡，像是長出來的。", "他看看刀，看看你，笑了。", 1_100_000, 5_500, 164, "blade", { name: "七個缺口的刀", damage: 43 }),
   // those who stand in the way in the chapters of 長生問 (2027-01-01: six of them had too little to do)
+  foe("zs-xiaozi", "敞著衣襟的年輕人", "square", "嗓門很大，腳底下很浮。", "「打蚊子！」", 150, 120, 5, "unarmed"),
+  foe("zs-shoushi", "收石頭的人", "bj_zhouqiao", "錦袍，五十一歲，鬢邊白了一小片，他用墨塗過。", "「我不想傷你。」", 430_000, 3_500, 119, "unarmed"),
+  foe("zs-zhaoren", "鞋底磨穿了的年輕人", "square", "二十來歲。他只看你的手。", "「請。」", 550_000, 3_900, 126, "sword", { name: "沒有名字的劍", damage: 41 }),
   foe("zs-duangun", "帶短棍的隨從", "inn", "他替人擋過很多門，從來不問門裡面是什麼。", "「讓一讓。」", 14_000, 1_250, 72, "staff", { name: "短棍", damage: 16 }),
   foe("zs-huihuzi", "灰鬍子的拳師", "wuguan", "潭州來的，鞋底磨得很薄，站著的時候，腳跟不著地。", "「柳家，請。」", 25_000, 1_350, 80, "unarmed"),
   foe("zs-wangfu", "王府的騎士", "ca_out", "衣服上繡著別人家的字。", "「閃開。」", 50_000, 900, 62, "whip", { name: "馬鞭", damage: 22 }),

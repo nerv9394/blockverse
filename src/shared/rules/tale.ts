@@ -40,6 +40,8 @@ export interface TaleChoice {
   last?: boolean; own?: boolean; open?: string;
   /** The bout is fought with empty hands and without armour, from the first blow to the last (charms and shoes do not count). */
   bare?: boolean;
+  /** Lying down to sleep here does it too (the pillow of 黃粱一夢). */
+  bed?: boolean;
   /** No button: it is done by saying one of these words there (a riddle, answered in one's own words; `do` is only its name for the tools). Clues are never asked for. */
   says?: string[];
   /** Only for one who ended an earlier tale this way. */

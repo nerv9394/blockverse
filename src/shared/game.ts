@@ -72,7 +72,7 @@ import { DARE_PAY, barred, dareClock, dareRules, dareStart, dareTick, dareWon, d
 import { gapWarn, levelAt, wants } from "./rules/level.js";
 import { GUARD_CHANCE, exitsFrom, followersOf, gapOf, guardOf, partyRules } from "./rules/party.js";
 import { foundOut, helpLevel, riddleHere, thinkRules, vain, WISE_PAY } from "./rules/riddle.js";
-import { asEnded, choose, taleArrive, taleHint, taleSay, taleTick } from "./rules/tale.js";
+import { asEnded, choose, taleArrive, taleChoices, taleHint, taleSay, taleTick } from "./rules/tale.js";
 import { answerOf, bodyRules, catchCondition, conditionTick, drinkFrom, easily, hurtPools, mealOf, mealTick, performsOf, stagger, startMeal, unleash } from "./rules/body.js";
 import { PRACTICE_JING, PRACTICE_QI, REPEAT_MAX, artLevel, cannotLearn, digSkill, improve, useArt, isBasic, deeper, caughtUp, lessonPot, lessonCost, lessonGain, practiceGain, skillName } from "./skills.js";
 import { hash2, seedFromText } from "./noise.js";
@@ -926,6 +926,8 @@ export class Game {
         const waiting = () => actives(mm.quests).filter((x) => x.progress).length, was = waiting();
         this.secretCheck(p, tr("睡"));
         if (waiting() > was) return { ok: true, message: tr("你躺了下來，閉上眼睛……") };
+        const bed = taleChoices(this, p).find((x) => x.c.bed);
+        if (bed) return choose(this, p, bed.quest, bed.n);
         const home = here.find((n) => isPupil(mm, n.def.id)), inn = home ? undefined : here.find((n) => bedPrice(n.def) !== undefined);
         const own = !home && !inn ? homeBed(this, p.x, p.y) : undefined, out = !home && !inn && !own, cold = out ? noCamp(this, p) : undefined;
         if (cold) return { ok: false, message: cold };

@@ -1628,9 +1628,10 @@ test("柳毅傳書 (generation 9): the letter knocked three times on the 社橘 
   assert.equal(p.inventory.jiashu, 1, "she hands over the letter");
   const tree = g.world.places.findRoom("dt_orange");
   p.x = tree.x; p.y = tree.y;
-  g.apply({ type: "emote", player: "p", text: "在樹上叩了一下" });
-  assert.equal(cur(m).progress, 0, "once is not the way");
-  g.apply({ type: "emote", player: "p", text: "解下腰帶，在橘樹上叩了三下" });
+  tell(g, "liuyi-letter", 0);
+  assert.ok(!cur(m).progress && p.inventory.jiashu === 1, "the lake gives the letter back");
+  assert.equal(g.apply({ type: "choose", player: "p", id: "liuyi-letter", n: 3 }).ok, false, "one who cannot swim does not dive");
+  tell(g, "liuyi-letter", 2, 0);
   assert.equal(cur(m).progress, 1);
   p.x = nu.x; p.y = nu.y;
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
@@ -1795,8 +1796,9 @@ test("黃粱一夢 (《枕中記》): 呂翁 lends the 青瓷枕; sleeping on it
   p.x = lv.x; p.y = lv.y;
   assert.ok(g.apply({ type: "ask", player: "p", target: "呂翁", topic: "黃粱" }).message.includes("黃粱一夢"));
   assert.equal(p.inventory.qingcizhen, 1);
-  const r = g.apply({ type: "emote", player: "p", text: "枕著青瓷枕睡下" });
-  assert.ok((r.events ?? []).some((e) => (e.text ?? "").includes("黃粱還沒有蒸熟")));
+  tell(g, "lv-huangliang", 0, 0, 0, 1);
+  const r = g.apply({ type: "choose", player: "p", id: "lv-huangliang", n: 1 });
+  assert.ok([r.message, ...(r.events ?? []).map((e) => e.text)].some((x) => (x ?? "").includes("黃粱還沒有蒸熟")));
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.equal(p.inventory.qingcizhen, undefined, "the pillow goes back");
   m.jing.cur = m.jing.max = 1000; m.exp = 5000; m.pot = 100;
@@ -3302,7 +3304,7 @@ test("generation 41: 王子喬's word to 緱氏 and the crane at night; 博望 b
   assert.equal(p.inventory.xiangli, 6);
 });
 
-test("generation 42: 南柯 — only drunk on the 東廡 does the dream come; 征方臘 against 守幫源洞 (opposed sieges)", () => {
+test("generation 42: 南柯 dreamt on the 東廡; 征方臘 against 守幫源洞 (opposed sieges)", () => {
   const g = new Game("nanke");
   const p = hero(g);
   const m = p.martial;
@@ -3310,14 +3312,7 @@ test("generation 42: 南柯 — only drunk on the 東廡 does the dream come; �
   const toRoom = (r) => { const s = g.world.places.findRoom(r); p.x = s.x; p.y = s.y; };
   to("chunyufen"); g.apply({ type: "ask", player: "p", target: "淳于棼", topic: "槐安國" });
   assert.equal(cur(m).id, "nk-nanke");
-  m.money = 1_000;
-  assert.equal(g.apply({ type: "buy", player: "p", item: "shaojiu" }).ok, true);
-  toRoom("nk_porch");
-  g.apply({ type: "say", player: "p", text: "睡一覺" });
-  assert.equal(cur(m).progress ?? 0, 0, "sober, it is only a nap");
-  g.apply({ type: "eat", player: "p", item: "shaojiu" });
-  assert.ok(m.conditions?.drunk);
-  g.apply({ type: "emote", player: "p", text: "倒頭便睡" });
+  toRoom("nk_porch"); tell(g, "nk-nanke", 0, 1, 1, 1);
   assert.equal(cur(m).progress, 1);
   to("chunyufen"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   // 征方臘 with 梁山's men
@@ -3924,7 +3919,7 @@ test("a sleep: paid at an inn, free at one's master's, nowhere else; it brings b
   m.jing.cur = 1; act({ type: "sleep" }); act({ type: "learn", target: "歐陽春", skill: "dodge" }); assert.ok(!m.busy, "up again for a lesson");
   at("lvweng"); act({ type: "ask", target: "呂翁", topic: "枕" }); assert.ok(p.inventory.qingcizhen);
   at("xiaoer"); m.jing.cur = 1; const d = act({ type: "sleep" }); assert.ok(d.ok);
-  assert.equal(m.quests.list.find((x) => x.id === "lv-huangliang").progress, 1); assert.equal(m.money, 950, "a dream costs nothing");
+  assert.equal(m.quests.list.find((x) => x.id === "lv-huangliang").stage, 1, "the bed is the way in"); assert.equal(m.money, 950, "a dream costs nothing"); tell(g, "lv-huangliang", 0, 1, 0, 0); assert.equal(m.quests.list.find((x) => x.id === "lv-huangliang").progress, 1);
 });
 test("an errand to kill someone far too strong says so", () => {
   const g = new Game("guide"), p = hero(g), m = p.martial; m.quests = { list: [], done: Object.fromEntries(C.quests.filter((q) => q.guide !== undefined).map((q) => [q.id, 1])) };

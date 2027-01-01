@@ -4,6 +4,7 @@ import type { NpcDef } from "../npcs.js";
 import type { QuestDef } from "../quests.js";
 import { REWORKED_FS } from "./reworkedfs.js";
 import { REWORKED_SY } from "./reworkedsy.js";
+import { REWORKED_SH } from "./reworkedsh.js";
 
 type Tale = Extract<QuestDef["goal"], { tale: unknown }>["tale"];
 export interface Reworked { stages: Tale["stages"]; endings?: NonNullable<QuestDef["endings"]>; /** What one is told when one takes it, where the old words asked for a word. */ intro?: string }
@@ -205,7 +206,7 @@ export const REWORKED: Record<string, Reworked> = {
 };
 /** An errand with what one does in it written anew. */
 export function rework(q: QuestDef): QuestDef {
-  const r = REWORKED[q.id] ?? REWORKED_FS[q.id] ?? REWORKED_SY[q.id]; if (!r) return q;
+  const r = REWORKED[q.id] ?? REWORKED_FS[q.id] ?? REWORKED_SY[q.id] ?? REWORKED_SH[q.id]; if (!r) return q;
   return { ...q, goal: { tale: { stages: r.stages } }, ...(r.intro ? { intro: r.intro } : {}), ...(r.endings ? { endings: r.endings } : {}) } as QuestDef;
 }
 const foe = (id: string, name: string, room: string, desc: string, greet: string, exp: number, qi: number, lv: number, arm = "unarmed", weapon?: { name: string; damage: number }): NpcDef =>
@@ -232,4 +233,11 @@ export const REWORKED_FOES: NpcDef[] = [
   foe("sy-huyuan", "睜著眼睛睡覺的護院", "sz_fuya", "眼睛睜得很大，裡面不一定有人。", "「……誰？」", 919, 630, 33, "staff", { name: "齊眉棍", damage: 8 }),
   foe("sy-niutou", "左邊有老毛病的牛頭", "mfu_wang", "鼻子裡噴著氣，叉子握得不太情願。", "「得罪了。」", 2_250, 900, 44, "staff", { name: "鋼叉", damage: 11 }),
   foe("sy-zei", "排了三天隊的賊", "stx_xing", "蒙著臉，蒙得太高，連眼睛也遮了一半。", "「先來後到！」", 1_750, 830, 42, "blade", { name: "短刀", damage: 10 }),
+  // 唐人傳奇, 《水滸傳》 (data/reworkedsh.ts)
+  foe("sh-xianfeng", "檀蘿國的先鋒", "nk_porch", "一身黑甲，腰很細，力氣很大。", "他把兩根長鬚往後一甩。", 600, 260, 17, "blade", { name: "黑刀", damage: 5 }),
+  foe("sh-xueba", "舉著水火棍的公人", "yz_pine", "眼睛不敢看樹上綁著的人。", "「上頭的意思！」", 1_207, 700, 36, "staff", { name: "水火棍", damage: 8 }),
+  foe("sh-tiaojiu", "挑酒的漢子", "hn_top", "扁擔放下來，就是一根棍子。", "「不買就不買，踢我的桶做什麼！」", 2_250, 900, 44, "staff", { name: "扁擔", damage: 10 }),
+  foe("sh-jiangzhong", "躺在交椅上的蔣門神", "mz_kuaihuo", "九尺來長的身子，把一張交椅坐得吱吱響。", "「哪裡來的醉漢？」", 6_900, 1_320, 62),
+  foe("sh-guizi", "抱著大刀的劊子手", "jzh_fachang", "刀磨得很亮，他自己不敢照。", "「時辰未到！」", 5_400, 1_200, 58, "blade", { name: "鬼頭刀", damage: 14 }),
+  foe("sh-jiaobare", "要跟你摔一跤的焦挺", "lsn_back", "看過一眼，轉過頭，就想不起來他長什麼樣子。", "「來。」", 5_400, 1_200, 58),
 ];

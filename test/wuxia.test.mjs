@@ -2244,7 +2244,7 @@ test("應天府 (generation 17): the 文舉 road from 童生 to 狀元, 范進�
   // 會試: 蘇軾 was a 宋 man; 殿試 at 寅時 by the 午門
   to("zhoujin");
   g.apply({ type: "quest", player: "p", target: "周進" });
-  g.apply({ type: "say", player: "p", text: "蘇軾是宋朝人" });
+  { const h = g.world.places.findRoom("yt_hall"); p.x = h.x; p.y = h.y; } tell(g, "yt-huishi", 0, 1, 1, 0); to("zhoujin");
   g.apply({ type: "report", player: "p" });
   assert.equal(m.degrees["文舉"], "jinshi");
   to("huangmen");
@@ -2312,7 +2312,7 @@ test("清平縣 (generation 18): a post (俸祿, troops), cases, a bribe against
   to("zhanghaitang");
   g.apply({ type: "quest", player: "p", target: "張海棠" });
   p.x = court.x; p.y = court.y;
-  g.apply({ type: "say", player: "p", text: "孩子判歸大娘" });
+  tell(g, "qp-shouhui", 0);
   to("madaniang");
   const r = g.apply({ type: "report", player: "p" });
   assert.ok(r.message.includes("灰闌記"), "the true verdict is gone");
@@ -2818,10 +2818,10 @@ test("a shouted line counts for a 迷題 like a said one; a hidden errand when h
   const p = hero(g);
   const m = p.martial;
   m.degrees = { "官職": "zhixian" };
-  const n = g.npcs.get("zhanghaitang"); p.x = n.x; p.y = n.y;
-  g.apply({ type: "quest", player: "p", target: "張海棠" });
-  const c = g.world.places.findRoom("qp_court"); p.x = c.x; p.y = c.y;
-  g.apply({ type: "shout", player: "p", text: "衙役取石灰畫個灰闌" });
+  const n = g.npcs.get("zhixiang"); p.x = n.x; p.y = n.y;
+  g.apply({ type: "ask", player: "p", target: C.npcs.get("zhixiang").name, topic: C.quests.get("yz2-jianzhen").askTopic.split("|")[0] });
+  const c = g.world.places.findRoom("yzc_daming"); p.x = c.x; p.y = c.y;
+  g.apply({ type: "shout", player: "p", text: "第六次" });
   assert.equal(cur(m).progress, 1);
   m.quests.list = [1, 2, 3, 4, 5].map((i) => ({ id: "x" + i, progress: 0 }));
   const md = g.npcs.get("madaniang"); p.x = md.x; p.y = md.y;
@@ -2969,7 +2969,7 @@ test("滄州 (generation 33): the stone beast is found upstream, not downstream;
   to("hegansi"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   to("shuzhaizhu"); g.apply({ type: "ask", player: "p", target: "主人", topic: "鬼" });
   while (!clockAt(g.time).night) g.time++;
-  room("cz_study"); g.apply({ type: "say", player: "p", text: "猶是髮，但稍亂；猶是舌，但稍長，亦何足畏" });
+  room("cz_study"); tell(g, "cz-yigui", 1, 1, 0);
   to("shuzhaizhu"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
 });
 
@@ -2983,11 +2983,11 @@ test("宛市 (generation 34): say you are a ghost too, then spit at the 宛市; 
   g.apply({ type: "tick", player: "p" });
   to("yegui");
   g.apply({ type: "ask", player: "p", target: "夜行人", topic: "誰" });
-  g.apply({ type: "say", player: "p", text: "我亦鬼" });
+  tell(g, "ws-yigui", 1, 1, 1);
   g.apply({ type: "report", player: "p" });
   assert.ok(g.apply({ type: "ask", player: "p", target: "夜行人", topic: "怕" }).message.includes("唾"));
   g.apply({ type: "ask", player: "p", target: "夜行人", topic: "宛市" });
-  room("ws_market"); g.apply({ type: "emote", player: "p", text: "往羊身上吐了一口唾沫" });
+  room("ws_market"); tell(g, "ws-maiyang", 1, 0); assert.ok(!cur(m).progress, "a rope is no use"); tell(g, "ws-maiyang", 1);
   to("yegui");
   const before = m.money;
   assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
@@ -3092,7 +3092,7 @@ test("generation 37: 洞庭紅 sails to 吉零國 for silver, the 鼉龍殼 from
   m.cultivator = true;
   g.apply({ type: "ask", player: "p", target: "蕭史", topic: "吹簫" });
   while (!clockAt(g.time).night) g.time++;
-  toRoom("ft_tai"); g.apply({ type: "say", player: "p", text: "吹簫" });
+  toRoom("ft_tai"); tell(g, "ft-fengming", 1, 0, 1);
   to("xiaoshi"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   assert.ok(p.inventory.fengling);
 });
@@ -3113,9 +3113,9 @@ test("other ways through: 暗盤 (typed buy only), and a 迷題 solved by a thin
   while (!clockAt(g.time).night) g.time++;
   to("yegui"); g.apply({ type: "ask", player: "p", target: "夜行人", topic: "誰" });
   assert.equal(cur(m).id, "ws-yigui");
-  m.guise = 10;
-  toRoom("ws_night"); g.apply({ type: "tick", player: "p" });
-  assert.equal(cur(m).progress, 1);
+  toRoom("ws_night"); assert.equal(g.apply({ type: "choose", player: "p", id: "ws-yigui", n: 2 }).ok, false, "not with one's own face");
+  m.guise = 10; tell(g, "ws-yigui", 2);
+  assert.equal(cur(m).stage, 1);
 });
 
 test("打坐 fills 內力 to twice its maximum, then presses the rest into 最大內力 (nothing thrown away), up to the 內功 cap", () => {
@@ -3249,7 +3249,7 @@ test("generation 41: 王子喬's word to 緱氏 and the crane at night; 博望 b
   g.apply({ type: "tick", player: "p" });
   to("wangziqiao"); g.apply({ type: "ask", player: "p", target: "王子喬", topic: "家人" });
   assert.equal(cur(m).id, "gs-jiaxin");
-  toRoom("gs_village"); g.apply({ type: "say", player: "p", text: "七月七日，在緱氏山頭等他" });
+  toRoom("gs_village"); tell(g, "gs-jiaxin", 1, 1, 1);
   to("wangziqiao"); assert.equal(g.apply({ type: "report", player: "p" }).ok, true);
   to("huanliang"); g.apply({ type: "ask", player: "p", target: "桓良", topic: "子喬" });
   assert.equal(cur(m).id, "gs-baihe");

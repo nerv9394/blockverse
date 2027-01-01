@@ -7,6 +7,7 @@ import { REWORKED_SY } from "./reworkedsy.js";
 import { REWORKED_SH } from "./reworkedsh.js";
 import { REWORKED_SG } from "./reworkedsg.js";
 import { REWORKED_XY } from "./reworkedxy.js";
+import { REWORKED_OT } from "./reworkedot.js";
 
 type Tale = Extract<QuestDef["goal"], { tale: unknown }>["tale"];
 export interface Reworked { stages: Tale["stages"]; endings?: NonNullable<QuestDef["endings"]>; /** What one is told when one takes it, where the old words asked for a word. */ intro?: string }
@@ -208,7 +209,7 @@ export const REWORKED: Record<string, Reworked> = {
 };
 /** An errand with what one does in it written anew. */
 export function rework(q: QuestDef): QuestDef {
-  const r = REWORKED[q.id] ?? REWORKED_FS[q.id] ?? REWORKED_SY[q.id] ?? REWORKED_SH[q.id] ?? REWORKED_SG[q.id] ?? REWORKED_XY[q.id]; if (!r) return q;
+  const r = REWORKED[q.id] ?? REWORKED_FS[q.id] ?? REWORKED_SY[q.id] ?? REWORKED_SH[q.id] ?? REWORKED_SG[q.id] ?? REWORKED_XY[q.id] ?? REWORKED_OT[q.id]; if (!r) return q;
   return { ...q, goal: { tale: { stages: r.stages } }, ...(r.intro ? { intro: r.intro } : {}), ...(r.endings ? { endings: r.endings } : {}) } as QuestDef;
 }
 const foe = (id: string, name: string, room: string, desc: string, greet: string, exp: number, qi: number, lv: number, arm = "unarmed", weapon?: { name: string; damage: number }): NpcDef =>
@@ -250,4 +251,6 @@ export const REWORKED_FOES: NpcDef[] = [
   // 《西遊記》 (data/reworkedxy.ts)
   foe("xj-bajie", "拿著釘鈀的那妖怪", "gl_cave", "長嘴大耳，剛剛吃飽，走路有一點慢。", "「等我把飯吃完。」", 1_207, 700, 36, "staff", { name: "九齒釘鈀", damage: 8 }),
   foe("xj-wujing", "項下掛著骷髏的大漢", "lsh2_bank", "紅髮藍臉，不大說話，一根寶杖比人還高。", "「再來。」", 3_300, 1_040, 50, "staff", { name: "降妖寶杖", damage: 12 }),
+  // outside the books (data/reworkedot.ts)
+  foe("ot-yezu", "看守地牢的獄卒", "fd_prison", "青面，獨角，腰裡一大串鑰匙，走一步響一聲。", "「探監的時辰過了。」", 1_500, 800, 38, "staff", { name: "鐵叉", damage: 10 }),
 ];

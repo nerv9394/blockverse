@@ -170,6 +170,7 @@ function goTo(g: Game, p: Player, act: ActiveQuest, to: number | string): string
   const q = C.quests.get(act.id)!;
   if (typeof to === "number") { enter(g, p, act, to); taleArrive(g, p, false); return ""; }
   if (to === "!" && act.again) { dropActive(p.martial!.quests!, act.id); delete p.martial!.redo?.[act.id]; return tr("（舊事「{0}」沒有走到底。可以再走一遍。）", q.name); }
+  if (to === "!") for (const x of [q.gives ?? []].flat()) { const left = (p.inventory[x.id] ?? 0) - x.count; if (left > 0) p.inventory[x.id] = left; else delete p.inventory[x.id]; } // (what was lent for it does not stay)
   if (to === "!") { dropActive(p.martial!.quests!, act.id); return tr("（任務「{0}」沒有辦成。可以回去重新再接。）", q.name); }
   act.progress = 1;
   if (to.length > 1) act.ending = to.slice(1);

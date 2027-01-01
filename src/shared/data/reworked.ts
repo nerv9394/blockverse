@@ -2,9 +2,11 @@
 // only what one does is another thing each time: to look and then decide, to be caught and get out of it, to choose what one can stand by. Whoever had one of them in hand goes on with it from its beginning. Laid over data/quests.ts by `rework` (content.ts).
 import type { NpcDef } from "../npcs.js";
 import type { QuestDef } from "../quests.js";
+import { REWORKED_FS } from "./reworkedfs.js";
 
 type Tale = Extract<QuestDef["goal"], { tale: unknown }>["tale"];
-export const REWORKED: Record<string, { stages: Tale["stages"]; endings?: NonNullable<QuestDef["endings"]>; /** What one is told when one takes it, where the old words asked for a word. */ intro?: string }> = {
+export interface Reworked { stages: Tale["stages"]; endings?: NonNullable<QuestDef["endings"]>; /** What one is told when one takes it, where the old words asked for a word. */ intro?: string }
+export const REWORKED: Record<string, Reworked> = {
   "sx-shizi": {
     intro: "陳琳道：「來人就在殿上，要問這孩子的來歷。王爺一急，說話就結巴。你先到殿上看一看，孩子們是怎麼站的，再替他答：這孩子排行第幾？答錯一個字，就是滿門的性命！」",
     stages: [
@@ -202,7 +204,7 @@ export const REWORKED: Record<string, { stages: Tale["stages"]; endings?: NonNul
 };
 /** An errand with what one does in it written anew. */
 export function rework(q: QuestDef): QuestDef {
-  const r = REWORKED[q.id]; if (!r) return q;
+  const r = REWORKED[q.id] ?? REWORKED_FS[q.id]; if (!r) return q;
   return { ...q, goal: { tale: { stages: r.stages } }, ...(r.intro ? { intro: r.intro } : {}), ...(r.endings ? { endings: r.endings } : {}) } as QuestDef;
 }
 const foe = (id: string, name: string, room: string, desc: string, greet: string, exp: number, qi: number, lv: number, arm = "unarmed", weapon?: { name: string; damage: number }): NpcDef =>
@@ -215,4 +217,12 @@ export const REWORKED_FOES: NpcDef[] = [
   foe("zx-zhanzhao", "巡夜的展昭", "kf_study", "藍衣，劍沒有出鞘，像是出來散步的。", "「哪一位？」", 4_000, 1_150, 54, "sword", { name: "帶鞘的劍", damage: 12 }),
   foe("zx-shiwei", "刀拿反了的侍衛", "dn_ting", "年紀很輕，帽子大了一號。", "「來……來人！」", 5_400, 1_200, 58, "blade", { name: "領來的第一把刀", damage: 14 }),
   foe("zx-huyuan", "提著褲子的護院", "bw_guard", "一隻手提著褲子，只剩一隻手可以打架。", "「誰！」", 3_600, 1_020, 51),
+  // 《封神演義》 (data/reworkedfs.ts)
+  foe("fz-jiangong", "喝得半醉的監工", "cg_paolao", "鞭子在地上拖出一條線，一條歪的線。", "「誰在那裡？」", 1_750, 830, 42, "whip", { name: "皮鞭", damage: 10 }),
+  foe("fz-zhuibing", "追到午門的將官", "cg_wumen", "他看著地上的大腳印，看得很仔細。", "「看見人沒有？」", 1_750, 830, 42, "blade", { name: "腰刀", damage: 10 }),
+  foe("fz-lutai", "鹿臺的監工", "cg_lutai", "他的鞭子很新，帽子很舊。", "「下來！」", 600, 260, 17, "whip", { name: "新鞭子", damage: 5 }),
+  foe("fz-shouguan", "睡醒了的守將", "sg_gate", "臉上還有椅子的印子。", "「鑰匙！」", 2_250, 900, 44, "blade", { name: "守關的刀", damage: 11 }),
+  foe("fz-tuxingsun", "四尺高的土行孫", "xq_field", "滿頭是土，懷裡抱著一個瓜。", "「你踩到我了！」", 3_300, 1_040, 50, "staff", { name: "鑌鐵棍", damage: 13 }),
+  foe("fz-yaotianjun", "磕破了頭的姚天君", "xq_zhen", "披著頭髮，額頭都磕破了。", "「還差一盞。」", 5_500, 1_220, 59, "sword", { name: "法劍", damage: 15 }),
+  foe("fz-dengji", "要先登記的官", "cg_lutai", "官服是新的，冊子是厚的，懷裡叮叮噹噹地響。", "「按戶！按丁！」", 600, 260, 17, "unarmed"),
 ];

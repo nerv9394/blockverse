@@ -3553,7 +3553,6 @@ export const PLAYS_EN: Record<string, string> = {
 "把筆蘸飽了墨，遞給他": "Dip the brush full, and hand it to him",
 "把繩子收得輕一點": "Draw the rope a little less tight",
 "把耳朵湊近帳子": "Put your ear closer to the tent",
-"把耳朵貼上去聽": "Lay your ear against it",
 "把耳朵貼在牆上": "Put your ear to the wall",
 "把耳朵貼在船底聽": "Lay your ear to the bottom",
 "把耳朵貼在門上聽": "Put your ear to the gate",

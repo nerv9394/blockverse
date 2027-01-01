@@ -1519,6 +1519,8 @@ function guestPage(x: Guest): void {
   menuTitle = tr(x.who); popNote = guestText(me(), x);
   setChips([...x.ways.map((w, n): Chip => ({ label: tr(w.do), cls: "line", onTap: () => { act({ type: "guest", player: ME, n }); showRoom(true); showMain(); } })), back]);
 }
+/** What came of a bout in a story: between the blows it was lost (seen 2027-01-01), so it has a page, until it is put away. */
+function toldPage(name: string, said: string): void { menuTitle = tr(name); sheetResult = ""; popNote = said; setChips([{ label: tr("知道了"), cls: "primary", onTap: () => { showRoom(true); showMain(); } }]); }
 /** Who is by the road, above the buttons for as long as one can still turn back to him: a walk that goes by itself does not redraw the page, and nothing is in its way. */
 function wayLine(): void {
   const el = $("wayside"), p = game?.players.get(ME), m = p?.martial, w = !wizard && p?.character && m && !p.dream && !m.fight && !m.battle && !m.night && !m.trial && view !== "chat" ? waysideHere(m) : undefined;
@@ -1978,7 +1980,8 @@ function showEvents(events: GameEvent[] | undefined): void {
     if (e.blow && !e.side && duel && !duel.over) { sink = logEl; try { out(e.text, "say"); } finally { sink = null; } continue; } // two others at each other: seen on the line, told in the log
     if (e.side && !e.blow && !e.art && duel) { const { text, side } = e; afterBlows(() => outBlow(text, side)); continue; }
     if (e.side) { outBlow(e.text, e.side, e.art); shout(e); continue; }
-    if (e.scene && e.to === ME) { out(e.text, "good tale"); continue; }
+    if (e.scene && !e.told && e.to === ME) { out(e.text, "good tale"); continue; }
+    if (e.told && e.to === ME) { const said = e.text, q = C.quests.get(e.told) ?? C.sagas.get(e.told); out(said, "good tale"); if (q) afterBlows(() => toldPage(q.name, said)); continue; }
     if (e.way && e.to === ME) { const said = e.text, x = wayfarer(e.way); out(said, "good tale"); if (x) afterBlows(() => wayDone(x, said)); continue; }
     if (e.life && e.to === ME) { const s = C.sagas.get(e.life.id), { ch } = e.life; out(e.text, "good tale"); const said = e.text; if (s) afterBlows(() => lifePage(s, ch, 1, -1, [], [], said)); continue; }
     if (e.saga && e.to === ME) { if (e.text) out(e.text, "good"); readSaga(e.saga.id, e.saga.ch, true); continue; }

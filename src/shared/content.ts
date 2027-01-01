@@ -64,6 +64,7 @@ import { LATER, LATE_FOES } from "./data/late.js";
 import { OLD_FOES, OLD_FOLK } from "./data/oldfoes.js";
 import { OLD_SELF_FOLK } from "./data/oldself.js";
 import { WAY_FOLK } from "./data/wayfarers.js";
+import { ALSO_FOES, alsoBout } from "./data/alsobouts.js";
 import { MIDWAY, MIDWAY_FOLK } from "./data/midway.js";
 import { FLOOD_FOLK, FLOOD_IRON, FLOOD_QUESTS } from "./data/flood.js";
 import { LETTER_BAG, LETTER_FOLK, LETTER_QUESTS } from "./data/letters.js";
@@ -217,7 +218,7 @@ export interface TopicDef { id: string; answer: string }
 /** The tile left behind after digging something out. */
 export const DUG_TILE = "dirt";
 
-const WITHOUT_MATES: NpcDef[] = [...NPCS, ...LAST_FOLK, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...KEEPER_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...WENDAO_FOLK, ...LATE_FOES, ...OLD_FOLK, ...OLD_SELF_FOLK, ...WAY_FOLK, ...MIDWAY_FOLK, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...DOOR_FOES, ...CUP_FOES, ...LEFTOVER_FOES, ...SLEEVE_FOES, ...BEAST_NOTE_FOLK, ...DREAM_FOLK, ...DREAM_AGAIN_FOLK, ...MELEE_FOLK, ...MATE_FOLK].map((n) => (ASKED[n.id] ? { ...n, ask: { ...n.ask, ...ASKED[n.id] } } : n));
+const WITHOUT_MATES: NpcDef[] = [...NPCS, ...LAST_FOLK, ...NPCS_MORE, ...COUNTRYFOLK, ...LETTER_FOLK, ...FLOOD_FOLK, ...EPISODE_FOLK, ...KEEPER_FOLK, ...BOOK_FOLK, ...FEAT_FOES, ...WENDAO_FOLK, ...LATE_FOES, ...OLD_FOLK, ...OLD_SELF_FOLK, ...WAY_FOLK, ...ALSO_FOES, ...MIDWAY_FOLK, ...DEED_FOES, ...BANK_FOLK, ...DAY_FOES, ...DOOR_FOES, ...CUP_FOES, ...LEFTOVER_FOES, ...SLEEVE_FOES, ...BEAST_NOTE_FOLK, ...DREAM_FOLK, ...DREAM_AGAIN_FOLK, ...MELEE_FOLK, ...MATE_FOLK].map((n) => (ASKED[n.id] ? { ...n, ask: { ...n.ask, ...ASKED[n.id] } } : n));
 const BOOK: NpcDef[] = withHides(WITHOUT_MATES), ALL_FOLK: NpcDef[] = [...BOOK, ...mateBodies(BOOK), ...denBodies(BOOK)];
 
 /** With what is seen of it (weapons and what is worn). */
@@ -250,7 +251,7 @@ export const C = {
   /** Command words: each record is a command and every way of saying it. */
   verbs: new Registry<VerbDef>("verbs", VERBS),
   /** Errands people give. */
-  quests: new Registry<QuestDef>("quests", [...QUESTS, ...QUESTS_MORE, ...LETTER_QUESTS, ...FLOOD_QUESTS, ...ASIDES, ...FEATS, ...WENDAO, ...LATER, ...OLD_FOES, ...MIDWAY, ...DEEDS, ...ROADS, ...BANKS, ...DAYS, ...DOORS, ...CUPS, ...LEFTOVER, ...SLEEVES, ...DREAM_AGAIN, ...BEAST_NOTES]),
+  quests: new Registry<QuestDef>("quests", [...QUESTS, ...QUESTS_MORE, ...LETTER_QUESTS, ...FLOOD_QUESTS, ...ASIDES, ...FEATS, ...WENDAO, ...LATER, ...OLD_FOES, ...MIDWAY, ...DEEDS, ...ROADS, ...BANKS, ...DAYS, ...DOORS, ...CUPS, ...LEFTOVER, ...SLEEVES, ...DREAM_AGAIN, ...BEAST_NOTES].map(alsoBout)),
   /** How NPCs react to what happens around them (by NPC or by tag). */
   reactions: new Registry<ReactionDef>("reactions", REACTIONS),
   /** Social gestures with a target (笑, 拱手, 拍膊頭…). */

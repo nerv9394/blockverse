@@ -337,6 +337,8 @@ export interface GameEvent {
   life?: { id: string; ch: number };
   /** A friendly bout by the road is over: what he says stays till it is put away. */
   way?: string;
+  /** A bout of a tale is over (the errand), or one in a dream was lost (the book): as above. */
+  told?: string;
   /** A wall read (`看牆`): the room whose writing the screen shows. */
   wall?: string;
   /** A scene of a story told to one player (a 迷題 come true, a chapter's small thing): it stays on the screen until tapped. */

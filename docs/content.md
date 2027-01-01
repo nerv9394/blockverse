@@ -1049,3 +1049,8 @@ Owner: 「路上遇人 如果路想打會變得好煩」, then 「可以」 to t
 - Two or three answers each, neither the wrong one, one of them always free and without a fight. Four would like a friendly bout (trial kind `way`, to half of one's 氣, fitted to one's arts), and take a no.
 - Counted in steps of open country: the first after 150 to 210, then 250 and more, longer with each one met (`WAY_*`). Once each. Two days later or more he may be met in some town and remembers how he was answered.
 - 遊歷錄 → 路人錄 keeps a line of each. State: `Martial.wayside`.
+
+## 也可以打 (2027-01-01; data/alsobouts.ts, `ad-*`)
+Below level 60 hardly a tale had a fight in it. Seventeen of them, where somebody stood in the way already, have one more way: to fight him (the other ways stay as they were, and a bout lost may be tried again). They are laid over the errands by `alsoBout` in content.ts, after the choices written there, so a tale begun before keeps its place.
+Bouts: 35 to 80 % at the errand's own 經驗 (`node tools/bouts.mjs`); the four for newcomers are easy. To add another: one record in `ALSO`, one fighter in `ALSO_FOES`, and the English.
+What is said after a bout of a story (won or lost) has a page of its own until it is put away (`GameEvent.told`): it used to be lost between the blows.

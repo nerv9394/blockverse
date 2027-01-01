@@ -245,9 +245,9 @@ export function taleBout(g: Game, p: Player, quest: string, n: number, won: bool
   const act = actives(p.martial?.quests).find((x) => x.id === quest), c = taleOf(C.quests.get(quest))?.[act?.stage ?? 0]?.choices[n];
   if (!act || !c) return;
   if (won && c.bare && clad(p.martial!)) { g.emit({ to: p.id, text: tr("說好了空手，你卻動了兵器甲冑。這一場不算。"), scene: true }); return; }
-  if (!won) { g.emit({ to: p.id, text: c.lost ?? tr("你敗下陣來。養好了傷，還可以再來。"), scene: true }); return; }
+  if (!won) { g.emit({ to: p.id, text: c.lost ?? tr("你敗下陣來。養好了傷，還可以再來。"), scene: true, told: quest }); return; }
   const after = c.to !== undefined ? goTo(g, p, act, c.to) : "";
-  g.emit({ to: p.id, text: [c.text, after].filter(Boolean).join("\n"), scene: true });
+  g.emit({ to: p.id, text: [c.text, after].filter(Boolean).join("\n"), scene: true, told: quest });
 }
 export function asEnded(q: QuestDef, act?: ActiveQuest): QuestDef {
   const e = act?.ending ? q.endings?.[act.ending] : undefined;

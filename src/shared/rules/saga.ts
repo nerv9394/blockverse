@@ -49,7 +49,7 @@ export const oldSelf = (m: Martial): OldSelf => OLD_SELVES.find((x) => (m.lives?
 export function pastBout(g: Game, p: Player, id: string, i: number, won: boolean): void {
   const m = p.martial!, s = C.sagas.get(id), x = oldSelf(m); if (!s?.chapters[i]) return; const k = actKey(s, i);
   if (won && !m.past?.includes(k)) (m.past ??= []).push(k);
-  g.emit({ to: p.id, text: tr(won ? x.won : x.lost) + (won ? "" : "\n" + tr("（養好了傷，在這裡打開話本的這一回，按「問他」，可以再來。）")), ...(won ? { life: { id, ch: i } } : { scene: true }) });
+  g.emit({ to: p.id, text: tr(won ? x.won : x.lost) + (won ? "" : "\n" + tr("（養好了傷，在這裡打開話本的這一回，按「問他」，可以再來。）")), ...(won ? { life: { id, ch: i } } : { scene: true, told: id }) });
 }
 /** `read` chapters of a book as it was in generation `gen`: how many that is now, with the ones written since put in between. One who had
  *  read it all has read it all, but for what was added after its end. */
